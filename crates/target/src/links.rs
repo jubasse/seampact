@@ -30,6 +30,33 @@ pub struct LinkNeed {
     pub optional: Option<OptionalNeed>,
 }
 
+impl LinkNeed {
+    /// A required need accepting the listed `styles`, in preference order.
+    #[must_use]
+    pub const fn listed(styles: &'static [LinkStyle]) -> Self {
+        Self {
+            styles: NeedStyles::Listed(styles),
+            optional: None,
+        }
+    }
+
+    /// A required need accepting the styles the compatibility data records for the target.
+    #[must_use]
+    pub const fn from_compatibility() -> Self {
+        Self {
+            styles: NeedStyles::FromCompatibility,
+            optional: None,
+        }
+    }
+
+    /// The need made optional: without a link, the target's output uses `own_library`.
+    #[must_use]
+    pub const fn optional(mut self, own_library: &'static str) -> Self {
+        self.optional = Some(OptionalNeed { own_library });
+        self
+    }
+}
+
 /// A consumer's needs, one per consumed kind, in the order the target declares them: the order
 /// the refusals list the kinds in.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
@@ -212,6 +239,22 @@ mod tests {
         styles: NeedStyles::FromCompatibility,
         optional: None,
     };
+
+    #[test]
+    fn the_const_constructors_write_the_needs_they_name() {
+        const STYLES: &[LinkStyle] = &[LinkStyle::StandardSchema];
+        const LISTED: LinkNeed = LinkNeed::listed(STYLES).optional("ajv");
+        const RECORDED: LinkNeed = LinkNeed::from_compatibility();
+
+        assert_eq!(
+            LISTED,
+            LinkNeed {
+                styles: NeedStyles::Listed(&[LinkStyle::StandardSchema]),
+                optional: Some(OptionalNeed { own_library: "ajv" }),
+            }
+        );
+        assert_eq!(RECORDED, NEED);
+    }
 
     #[test]
     fn needs_list_their_kinds_in_declaration_order() {

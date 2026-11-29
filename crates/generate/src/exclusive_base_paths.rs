@@ -1,9 +1,9 @@
 //! The base paths two entries of an exclusive-routing target must not both serve.
 
 use seampact_cli_config::{CliProblem, Problems, entry_where, located_problem};
+use seampact_plan::mounted_base_paths;
 use seampact_target::{BasePathRouting, NO_MOUNT};
 
-use crate::mounted_base_paths::mounted_base_paths;
 use crate::planned_entry::PlannedEntry;
 use crate::stop::Stop;
 

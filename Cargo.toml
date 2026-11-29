@@ -22,6 +22,7 @@ seampact-diagnostics = { path = "crates/diagnostics", version = "2.0.0" }
 seampact-diff = { path = "crates/diff", version = "2.0.0" }
 seampact-diff-table = { path = "crates/diff-table", version = "2.0.0" }
 seampact-editor-schemas = { path = "crates/editor-schemas", version = "2.0.0" }
+seampact-family-typescript = { path = "crates/family-typescript", version = "2.0.0" }
 seampact-finalize = { path = "crates/finalize", version = "2.0.0" }
 seampact-format = { path = "crates/format", version = "2.0.0" }
 seampact-gen-probe = { path = "crates/gen-probe", version = "2.0.0" }
@@ -46,6 +47,7 @@ seampact-pass-tree-schemas = { path = "crates/pass-tree-schemas", version = "2.0
 seampact-pass-tree-shared = { path = "crates/pass-tree-shared", version = "2.0.0" }
 seampact-paths = { path = "crates/paths", version = "2.0.0" }
 seampact-pipeline = { path = "crates/pipeline", version = "2.0.0" }
+seampact-plan = { path = "crates/plan", version = "2.0.0" }
 seampact-span = { path = "crates/span", version = "2.0.0" }
 seampact-target = { path = "crates/target", version = "2.0.0" }
 seampact-templates = { path = "crates/templates", version = "2.0.0" }

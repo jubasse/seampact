@@ -8,24 +8,13 @@ pub(crate) fn oracle_registry() -> Registry {
     seampact_generators::registry().with(&PROBES)
 }
 
-/// The short id a 1.x package name stands for: a generator of the oracle's registry first, then
-/// every first-party target this build has no generator for yet.
+/// The short id a 1.x package name stands for, built or not; `None` for any other name, such as a
+/// probe's, whose package name is its id.
 pub(crate) fn short_id_of_package(package_name: &str) -> Option<String> {
-    let registered = oracle_registry().generators().find_map(|generator| {
-        let metadata = generator.metadata();
-
-        metadata
-            .legacy_names
-            .contains(&package_name)
-            .then(|| metadata.id.as_str().to_owned())
-    });
-
-    registered.or_else(|| {
-        FIRST_PARTY_TARGETS
-            .iter()
-            .find(|target| target.legacy_names.contains(&package_name))
-            .map(|target| target.id.as_str().to_owned())
-    })
+    FIRST_PARTY_TARGETS
+        .iter()
+        .find(|target| target.legacy_names.contains(&package_name))
+        .map(|target| target.id.as_str().to_owned())
 }
 
 #[cfg(test)]

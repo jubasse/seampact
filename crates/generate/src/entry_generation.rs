@@ -150,29 +150,17 @@ fn generate_api(
         None
     };
     let framework_routes = framework_route_check_of(settings);
-    let mut request = GenerateRequest::new(&planned_api.ir)
+    let request = GenerateRequest::new(&planned_api.ir)
+        .with_options(settings.options.as_ref())
         .with_needs(&consumer.needs)
         .with_links(&links)
         .with_artefacts(&consumer.artefacts)
-        .with_framework_routes(&framework_routes)
-        .with_hook_check(hook_boot_check_of(settings))
+        .with_framework_routes(Some(&framework_routes))
+        .with_hook_check(Some(hook_boot_check_of(settings)))
+        .with_mount(settings.mount.as_deref())
+        .with_import_specifiers(style)
+        .with_native_docs_document(native_docs.as_ref())
         .with_installed_runtimes(&consumer.installed_runtimes);
-
-    if let Some(options) = &settings.options {
-        request = request.with_options(options);
-    }
-
-    if let Some(mount) = &settings.mount {
-        request = request.with_mount(mount);
-    }
-
-    if let Some(style) = style {
-        request = request.with_import_specifiers(style);
-    }
-
-    if let Some(document) = &native_docs {
-        request = request.with_native_docs_document(document);
-    }
 
     let generated = match consumer.target.generate(&request) {
         Ok(generated) => generated,

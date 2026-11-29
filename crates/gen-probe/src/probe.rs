@@ -1,10 +1,9 @@
 //! The probe adapter: a generator whose answers are its options.
 
 use seampact_ir::ContractIr;
-use seampact_json::JsonValue;
 use seampact_target::{
     DescriptorSet, GenerateInput, Generated, GeneratedFile, TargetDefinition, TargetFailure,
-    TargetMetadata, parse_options,
+    TargetMetadata,
 };
 
 use crate::ProbeOptions;
@@ -29,10 +28,6 @@ impl TargetDefinition for Probe {
 
     fn metadata(&self) -> &TargetMetadata {
         &self.metadata
-    }
-
-    fn parse_options(&self, raw: Option<&JsonValue>) -> Result<ProbeOptions, TargetFailure> {
-        Ok(parse_options(raw)?)
     }
 
     fn generate(

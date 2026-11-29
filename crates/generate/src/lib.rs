@@ -22,7 +22,6 @@ mod in_app;
 mod link_set;
 mod local_bundle;
 mod merged_documents;
-mod mounted_base_paths;
 mod native_docs_document;
 mod planned_document;
 mod planned_entry;

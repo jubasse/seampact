@@ -1,0 +1,5 @@
+src/client_filled_headers.rs#client_filled_headers_of	packages/core/codegen-core/src/client-filled-headers.ts#clientFilledHeadersOf
+src/query_list_wire.rs#query_list_wire_of	packages/core/codegen-core/src/query-list-wire.ts#queryListWireOf
+src/not_generated_forms.rs#refuse_response_shape	packages/core/codegen-core/src/not-generated-forms.ts#refuseResponseShape
+src/not_generated_forms.rs#refuse_brackets_query_list	packages/core/codegen-core/src/not-generated-forms.ts#refuseBracketsQueryList
+src/mounted_base_paths.rs#mounted_base_paths	packages/core/codegen-core/src/mounted-base-paths.ts#mountedBasePaths

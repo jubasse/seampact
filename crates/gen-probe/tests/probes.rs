@@ -35,7 +35,7 @@ fn the_client_probe_refuses_every_kind_when_asked() {
     let unsupported = options(r#"{ "unsupportedKind": true }"#).unwrap();
     let refused = refused_of(
         PROBE_CLIENT
-            .generate(&GenerateRequest::new(&ir).with_options(&unsupported))
+            .generate(&GenerateRequest::new(&ir).with_options(Some(&unsupported)))
             .unwrap_err(),
     )
     .unwrap();
@@ -88,7 +88,7 @@ fn the_server_probe_echoes_its_request_with_the_defaults_applied() {
     let echo =
         options(r#"{ "echo": true, "files": [{ "path": "a.ts", "contents": "x" }] }"#).unwrap();
     let generated = PROBE_SERVER
-        .generate(&GenerateRequest::new(&ir).with_options(&echo))
+        .generate(&GenerateRequest::new(&ir).with_options(Some(&echo)))
         .unwrap();
     let paths: Vec<&str> = generated
         .files

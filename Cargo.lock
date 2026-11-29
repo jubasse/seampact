@@ -1940,6 +1940,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "seampact-family-typescript"
+version = "2.0.0"
+dependencies = [
+ "indexmap",
+ "seampact-diagnostics",
+ "seampact-ir",
+ "seampact-json",
+ "seampact-naming",
+ "seampact-target",
+]
+
+[[package]]
 name = "seampact-finalize"
 version = "2.0.0"
 dependencies = [
@@ -2000,6 +2012,7 @@ dependencies = [
  "seampact-openapi",
  "seampact-paths",
  "seampact-pipeline",
+ "seampact-plan",
  "seampact-span",
  "seampact-target",
  "seampact-writer",
@@ -2015,6 +2028,7 @@ dependencies = [
  "seampact-gen-probe",
  "seampact-ir",
  "seampact-json",
+ "seampact-plan",
  "seampact-target",
 ]
 
@@ -2298,6 +2312,14 @@ dependencies = [
  "serde",
  "serde_json",
  "thiserror",
+]
+
+[[package]]
+name = "seampact-plan"
+version = "2.0.0"
+dependencies = [
+ "seampact-ir",
+ "seampact-target",
 ]
 
 [[package]]
