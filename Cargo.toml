@@ -46,6 +46,7 @@ seampact-pass-tree-schemas = { path = "crates/pass-tree-schemas", version = "2.0
 seampact-pass-tree-shared = { path = "crates/pass-tree-shared", version = "2.0.0" }
 seampact-paths = { path = "crates/paths", version = "2.0.0" }
 seampact-pipeline = { path = "crates/pipeline", version = "2.0.0" }
+seampact-plan = { path = "crates/plan", version = "2.0.0" }
 seampact-span = { path = "crates/span", version = "2.0.0" }
 seampact-target = { path = "crates/target", version = "2.0.0" }
 seampact-templates = { path = "crates/templates", version = "2.0.0" }

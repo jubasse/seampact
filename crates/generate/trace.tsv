@@ -81,4 +81,3 @@ src/native_docs_document.rs#ambiguous_document_problem	packages/core/cli/src/com
 src/merged_documents.rs#emit_merged_documents	packages/core/cli/src/commands/merged-documents.ts#emitMergedDocuments
 src/merged_documents.rs#merge_input	packages/core/cli/src/commands/merged-documents.ts#mergeInput
 src/merged_documents.rs#merged_text	packages/core/cli/src/commands/merged-documents.ts#mergedText
-src/mounted_base_paths.rs#mounted_base_paths	packages/core/codegen-core/src/mounted-base-paths.ts#mountedBasePaths

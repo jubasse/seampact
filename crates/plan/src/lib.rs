@@ -1,0 +1,15 @@
+//! The language-neutral half of every generator family.
+//!
+//! A family calls these functions from its own `generate`, where its TypeScript calls the
+//! library function, and merges their refusals as its TypeScript does.
+
+mod client_filled_headers;
+mod mounted_base_paths;
+mod not_generated_forms;
+mod query_list_wire;
+pub mod refusal_code;
+
+pub use client_filled_headers::{ClientFilledHeaders, FilledIdempotency, client_filled_headers_of};
+pub use mounted_base_paths::mounted_base_paths;
+pub use not_generated_forms::{refuse_brackets_query_list, refuse_response_shape};
+pub use query_list_wire::{QueryListWire, query_list_wire_of};

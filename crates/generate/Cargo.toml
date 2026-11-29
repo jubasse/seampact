@@ -25,6 +25,7 @@ seampact-load.workspace = true
 seampact-openapi.workspace = true
 seampact-paths.workspace = true
 seampact-pipeline.workspace = true
+seampact-plan.workspace = true
 seampact-span.workspace = true
 seampact-target.workspace = true
 seampact-writer.workspace = true
