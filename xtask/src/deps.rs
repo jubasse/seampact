@@ -1,5 +1,5 @@
 //! The gate step `deps`: the dependency direction of the generator crates, as allow lists over
-//! `cargo tree -e normal` (generators.md section 3).
+//! `cargo tree -e normal` (generators.md section 3, families.md section 4).
 
 use std::collections::BTreeSet;
 use std::process::Command;
@@ -29,6 +29,64 @@ const GENERATOR_BASE_CRATES: [&str; 6] = [
     "seampact-naming",
     "seampact-plan",
 ];
+
+/// A family library and the libraries it may reach beyond the base crates.
+struct LibraryEdges {
+    library: &'static str,
+    reaches: &'static [&'static str],
+}
+
+/// The fixed library-to-library edges (families.md section 4); a library absent from it reaches
+/// only the base crates. Which libraries a target crate reaches is held by review and by cargo's
+/// cycle rule, so a new target needs no row.
+const LIBRARY_EDGES: [LibraryEdges; 7] = [
+    LibraryEdges {
+        library: "seampact-family-validators",
+        reaches: &["seampact-family-typescript"],
+    },
+    LibraryEdges {
+        library: "seampact-family-fetch-client",
+        reaches: &["seampact-family-typescript"],
+    },
+    LibraryEdges {
+        library: "seampact-family-front-queries",
+        reaches: &["seampact-family-typescript", "seampact-family-fetch-client"],
+    },
+    LibraryEdges {
+        library: "seampact-family-node-server",
+        reaches: &["seampact-family-typescript", "seampact-family-validators"],
+    },
+    LibraryEdges {
+        library: "seampact-family-php",
+        reaches: &["seampact-code-model"],
+    },
+    LibraryEdges {
+        library: "seampact-family-python",
+        reaches: &["seampact-code-model"],
+    },
+    LibraryEdges {
+        library: "seampact-family-django",
+        reaches: &["seampact-code-model", "seampact-family-python"],
+    },
+];
+
+/// The libraries `library` may reach: its row of [`LIBRARY_EDGES`], with the rows of those.
+fn libraries_reachable_from(library: &str) -> BTreeSet<&'static str> {
+    let mut reachable = BTreeSet::new();
+    let mut pending = vec![library];
+
+    while let Some(current) = pending.pop() {
+        let row = LIBRARY_EDGES.iter().find(|edges| edges.library == current);
+
+        for reached in row.map_or(&[][..], |edges| edges.reaches) {
+            if reachable.insert(*reached) {
+                pending.push(reached);
+            }
+        }
+    }
+
+    reachable
+}
 
 /// A crate that must not reach another with its default features, as the release binary builds
 /// it, whatever the allow lists say.
@@ -111,16 +169,24 @@ fn dependency_problems(workspace_root: &Utf8Path) -> Result<Vec<String>, String>
         .collect();
     let base_closure = reached_crates(workspace_root, &base_crates)?;
 
+    let family_crate_prefix = format!("{WORKSPACE_PREFIX}{FAMILY_PREFIX}");
+
     for crate_name in &generator_crates {
         let reached = reached_crates(workspace_root, &[crate_name.as_str()])?;
+        let is_library = crate_name.starts_with(&family_crate_prefix);
+        let reachable_libraries = libraries_reachable_from(crate_name);
 
         for dependency in reached
             .iter()
             .filter(|dependency| *dependency != crate_name)
         {
-            let is_family = dependency.starts_with(&format!("{WORKSPACE_PREFIX}{FAMILY_PREFIX}"));
-            // A family library may sit under a target or another library; a target under nothing.
-            let is_allowed = base_closure.contains(dependency) || is_family;
+            // A target may sit on any library; a library on the libraries of its row only.
+            let is_allowed_library = if is_library {
+                reachable_libraries.contains(dependency.as_str())
+            } else {
+                dependency.starts_with(&family_crate_prefix)
+            };
+            let is_allowed = base_closure.contains(dependency) || is_allowed_library;
 
             if !is_allowed {
                 problems.push(format!(
@@ -215,4 +281,30 @@ fn reached_crates(
         .filter(|name| name.starts_with(WORKSPACE_PREFIX))
         .map(str::to_owned)
         .collect())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_library_reaches_its_row_and_the_rows_of_its_libraries() {
+        let reachable = |library: &str| -> Vec<&str> {
+            libraries_reachable_from(library).into_iter().collect()
+        };
+
+        assert_eq!(
+            reachable("seampact-family-front-queries"),
+            ["seampact-family-fetch-client", "seampact-family-typescript"]
+        );
+        assert_eq!(
+            reachable("seampact-family-node-server"),
+            ["seampact-family-typescript", "seampact-family-validators"]
+        );
+        assert_eq!(
+            reachable("seampact-family-django"),
+            ["seampact-code-model", "seampact-family-python"]
+        );
+        assert_eq!(reachable("seampact-family-typescript"), Vec::<&str>::new());
+    }
 }
