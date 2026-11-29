@@ -5,12 +5,13 @@ use std::fmt;
 
 use seampact_ir::ContractIr;
 use seampact_json::JsonValue;
+use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 
 use crate::{
     ArtefactSet, DescriptorSet, FrameworkRouteCheck, GenerateWarning, HookBootCheck,
     ImportSpecifierStyle, LinkSet, NO_MOUNT, NativeDocsDocument, Refusal, ResolvedLinkNeeds,
-    TargetFailure, TargetMetadata, refuse_undeclared_artefacts, refuse_unmet_links,
+    TargetFailure, TargetMetadata, parse_options, refuse_undeclared_artefacts, refuse_unmet_links,
     refuse_unsupported_ir,
 };
 
@@ -82,31 +83,22 @@ impl InstalledRuntimes {
 }
 
 /// What the run planning hands a generator for one entry and api, borrowed for the run.
+///
+/// Each member is set one way, by its `with_<member>` setter taking the member's own type; a
+/// generator reads the members through [`GenerateInput`].
 #[derive(Debug, Clone, Copy)]
-#[non_exhaustive]
 pub struct GenerateRequest<'run> {
-    /// The api's IR, filtered to the entry's operations.
-    pub ir: &'run ContractIr,
-    /// The entry's raw options.
-    pub options: Option<&'run JsonValue>,
-    /// The target's needs, styles read.
-    pub needs: &'run ResolvedLinkNeeds,
-    /// The links of the entry.
-    pub links: &'run LinkSet,
-    /// The switched-on artefacts.
-    pub artefacts: &'run ArtefactSet,
-    /// The entry's framework-route check; the default check when absent.
-    pub framework_routes: Option<&'run FrameworkRouteCheck>,
-    /// The entry's hook boot check level; `error` when absent.
-    pub hook_check: Option<HookBootCheck>,
-    /// The entry's `mount`; no prefix when absent.
-    pub mount: Option<&'run str>,
-    /// The import style of the consumers a provider is linked to; the target's own when absent.
-    pub import_specifiers: Option<ImportSpecifierStyle>,
-    /// The parsed document the `nativeDocs` artefact follows.
-    pub native_docs_document: Option<&'run NativeDocsDocument>,
-    /// The installed versions of the target's runtime packages.
-    pub installed_runtimes: &'run InstalledRuntimes,
+    ir: &'run ContractIr,
+    options: Option<&'run JsonValue>,
+    needs: &'run ResolvedLinkNeeds,
+    links: &'run LinkSet,
+    artefacts: &'run ArtefactSet,
+    framework_routes: Option<&'run FrameworkRouteCheck>,
+    hook_check: Option<HookBootCheck>,
+    mount: Option<&'run str>,
+    import_specifiers: Option<ImportSpecifierStyle>,
+    native_docs_document: Option<&'run NativeDocsDocument>,
+    installed_runtimes: &'run InstalledRuntimes,
 }
 
 static NO_NEEDS: ResolvedLinkNeeds = ResolvedLinkNeeds::NONE;
@@ -116,7 +108,8 @@ static NO_RUNTIMES: InstalledRuntimes = InstalledRuntimes::NONE;
 static DEFAULT_FRAMEWORK_ROUTES: FrameworkRouteCheck = FrameworkRouteCheck::DEFAULT;
 
 impl<'run> GenerateRequest<'run> {
-    /// A request for `ir` with no options, needs, links, artefacts or runtimes.
+    /// A request for `ir`, the api's IR filtered to the entry's operations, with no options,
+    /// needs, links, artefacts or runtimes.
     #[must_use]
     pub fn new(ir: &'run ContractIr) -> Self {
         Self {
@@ -134,14 +127,14 @@ impl<'run> GenerateRequest<'run> {
         }
     }
 
-    /// With the entry's raw options.
+    /// With the entry's raw options; absent options read as `{}`.
     #[must_use]
-    pub const fn with_options(mut self, options: &'run JsonValue) -> Self {
-        self.options = Some(options);
+    pub const fn with_options(mut self, options: Option<&'run JsonValue>) -> Self {
+        self.options = options;
         self
     }
 
-    /// With the target's resolved needs.
+    /// With the target's needs, styles read.
     #[must_use]
     pub const fn with_needs(mut self, needs: &'run ResolvedLinkNeeds) -> Self {
         self.needs = needs;
@@ -162,46 +155,66 @@ impl<'run> GenerateRequest<'run> {
         self
     }
 
-    /// With the entry's framework-route check.
+    /// With the entry's framework-route check; the default check when absent.
     #[must_use]
-    pub const fn with_framework_routes(mut self, check: &'run FrameworkRouteCheck) -> Self {
-        self.framework_routes = Some(check);
+    pub const fn with_framework_routes(
+        mut self,
+        framework_routes: Option<&'run FrameworkRouteCheck>,
+    ) -> Self {
+        self.framework_routes = framework_routes;
         self
     }
 
-    /// With the entry's hook boot check level.
+    /// With the entry's hook boot check level; `error` when absent.
     #[must_use]
-    pub const fn with_hook_check(mut self, level: HookBootCheck) -> Self {
-        self.hook_check = Some(level);
+    pub const fn with_hook_check(mut self, hook_check: Option<HookBootCheck>) -> Self {
+        self.hook_check = hook_check;
         self
     }
 
-    /// With the entry's `mount`.
+    /// With the entry's `mount`; no prefix when absent.
     #[must_use]
-    pub const fn with_mount(mut self, mount: &'run str) -> Self {
-        self.mount = Some(mount);
+    pub const fn with_mount(mut self, mount: Option<&'run str>) -> Self {
+        self.mount = mount;
         self
     }
 
-    /// With the import style of the linked consumers.
+    /// With the import style of the consumers a provider is linked to; the target's own when
+    /// absent.
     #[must_use]
-    pub const fn with_import_specifiers(mut self, style: ImportSpecifierStyle) -> Self {
-        self.import_specifiers = Some(style);
+    pub const fn with_import_specifiers(
+        mut self,
+        import_specifiers: Option<ImportSpecifierStyle>,
+    ) -> Self {
+        self.import_specifiers = import_specifiers;
         self
     }
 
-    /// With the document the `nativeDocs` artefact follows.
+    /// With the parsed document the `nativeDocs` artefact follows.
     #[must_use]
-    pub const fn with_native_docs_document(mut self, document: &'run NativeDocsDocument) -> Self {
-        self.native_docs_document = Some(document);
+    pub const fn with_native_docs_document(
+        mut self,
+        native_docs_document: Option<&'run NativeDocsDocument>,
+    ) -> Self {
+        self.native_docs_document = native_docs_document;
         self
     }
 
-    /// With the installed versions of the runtime packages.
+    /// With the installed versions of the target's runtime packages.
     #[must_use]
-    pub const fn with_installed_runtimes(mut self, runtimes: &'run InstalledRuntimes) -> Self {
-        self.installed_runtimes = runtimes;
+    pub const fn with_installed_runtimes(
+        mut self,
+        installed_runtimes: &'run InstalledRuntimes,
+    ) -> Self {
+        self.installed_runtimes = installed_runtimes;
         self
+    }
+
+    /// The entry's raw options, for a generator that picks its definition by them before the
+    /// checks run.
+    #[must_use]
+    pub const fn options(&self) -> Option<&'run JsonValue> {
+        self.options
     }
 }
 
@@ -236,18 +249,20 @@ pub struct GenerateInput<'run, Options> {
 
 /// What a family implements: the typed half of `defineTarget`.
 pub trait TargetDefinition: Sync {
-    /// The parsed options.
-    type Options;
+    /// The parsed options, read by [`parse_options`](crate::parse_options).
+    type Options: DeserializeOwned;
 
     /// The static metadata.
     fn metadata(&self) -> &TargetMetadata;
 
-    /// Parses the entry's raw options.
+    /// Parses the entry's raw options; a family overrides it only for cross-field checks.
     ///
     /// # Errors
     ///
     /// The refusals of options the target does not take.
-    fn parse_options(&self, raw: Option<&JsonValue>) -> Result<Self::Options, TargetFailure>;
+    fn parse_options(&self, raw: Option<&JsonValue>) -> Result<Self::Options, TargetFailure> {
+        Ok(parse_options::<Self::Options>(raw)?)
+    }
 
     /// Writes the files of one api.
     ///
@@ -375,5 +390,127 @@ impl<Definition: TargetDefinition> Generator for Definition {
         let options = self.parse_options(Some(options))?;
 
         TargetDefinition::describe(self, ir, &options)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{NoOptions, TargetId, TargetRole, refusal_code};
+
+    /// A target that writes what its input holds, one line per member.
+    struct InputRecorder {
+        metadata: TargetMetadata,
+    }
+
+    impl TargetDefinition for InputRecorder {
+        type Options = NoOptions;
+
+        fn metadata(&self) -> &TargetMetadata {
+            &self.metadata
+        }
+
+        fn generate(
+            &self,
+            input: &GenerateInput<'_, NoOptions>,
+        ) -> Result<Generated, TargetFailure> {
+            let recorded = [
+                format!("mount {:?}", input.mount),
+                format!("hook check {}", input.hook_check.as_str()),
+                format!("import specifiers {}", input.import_specifiers.as_str()),
+                format!(
+                    "default routes {}",
+                    std::ptr::eq(input.framework_routes, &raw const DEFAULT_FRAMEWORK_ROUTES)
+                ),
+                format!("native docs {}", input.native_docs_document.is_some()),
+            ];
+
+            Ok(Generated {
+                files: vec![GeneratedFile {
+                    path: "input.txt".to_owned(),
+                    contents: recorded.join("\n"),
+                }],
+                warnings: Vec::new(),
+            })
+        }
+    }
+
+    static RECORDER: InputRecorder = InputRecorder {
+        metadata: TargetMetadata {
+            id: TargetId::new("recorder"),
+            role: TargetRole::Server,
+            ir_support: seampact_ir::IrSupport {
+                kinds: &["httpOperation"],
+                ..TargetMetadata::BASE.ir_support
+            },
+            ..TargetMetadata::BASE
+        },
+    };
+
+    fn tasks_ir() -> ContractIr {
+        let text = std::fs::read_to_string(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../fixtures/expected/reference/ir/tasks.json"
+        ))
+        .unwrap();
+
+        ContractIr::from_json_text(&text).unwrap()
+    }
+
+    fn recorded(request: &GenerateRequest<'_>) -> String {
+        let generated = Generator::generate(&RECORDER, request).unwrap();
+
+        generated.files[0].contents.clone()
+    }
+
+    #[test]
+    fn an_absent_member_reads_as_its_default() {
+        let ir = tasks_ir();
+        let request = GenerateRequest::new(&ir)
+            .with_options(None)
+            .with_framework_routes(None)
+            .with_hook_check(None)
+            .with_mount(None)
+            .with_import_specifiers(None)
+            .with_native_docs_document(None);
+
+        assert_eq!(
+            recorded(&request),
+            "mount \"\"\nhook check error\nimport specifiers js\ndefault routes true\nnative docs false"
+        );
+    }
+
+    #[test]
+    fn each_setter_sets_its_member() {
+        let ir = tasks_ir();
+        let no_options = JsonValue::object([]);
+        let framework_routes = FrameworkRouteCheck::DEFAULT;
+        let request = GenerateRequest::new(&ir)
+            .with_options(Some(&no_options))
+            .with_framework_routes(Some(&framework_routes))
+            .with_hook_check(Some(HookBootCheck::Warn))
+            .with_mount(Some("/v1"))
+            .with_import_specifiers(Some(ImportSpecifierStyle::Extensionless));
+
+        assert_eq!(request.options(), Some(&no_options));
+        assert_eq!(
+            recorded(&request),
+            "mount \"/v1\"\nhook check warn\nimport specifiers extensionless\ndefault routes false\nnative docs false"
+        );
+    }
+
+    #[test]
+    fn the_default_parse_options_refuses_an_unknown_key_by_name() {
+        let ir = tasks_ir();
+        let options = JsonValue::object([("style", JsonValue::text("tabs"))]);
+        let request = GenerateRequest::new(&ir).with_options(Some(&options));
+
+        let refused = match Generator::generate(&RECORDER, &request) {
+            Err(TargetFailure::Refused(refused)) => refused,
+            other => panic!("expected a refusal, got {other:?}"),
+        };
+
+        assert_eq!(refused.0[0].code, refusal_code::OPTIONS_UNKNOWN);
+        assert_eq!(refused.0[0].member.as_deref(), Some("/style"));
     }
 }

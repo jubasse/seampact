@@ -10,6 +10,7 @@ mod compatibility;
 mod descriptors;
 mod framework_route_check;
 mod generate_warning;
+mod generated_json;
 mod generator;
 mod import_specifier;
 mod ir_location;
@@ -67,7 +68,9 @@ pub use links::{
 pub use located_refusals::{
     refuse_inconsistent_ir, refuse_not_generated_yet, refuse_unknown_value_at,
 };
-pub use metadata::{BasePathRouting, GENERATOR_VERSION, TargetId, TargetMetadata, TargetRole};
+pub use metadata::{
+    BasePathRouting, GENERATOR_VERSION, RefusalCodeLists, TargetId, TargetMetadata, TargetRole,
+};
 pub use native_docs_document::NativeDocsDocument;
 pub use need_resolution::resolve_link_needs;
 pub use no_options::NoOptions;

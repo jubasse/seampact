@@ -65,6 +65,45 @@ pub struct ArtefactDeclaration {
     pub missing_need: MissingNeed,
 }
 
+impl ArtefactDeclaration {
+    /// The artefact `id`, on unless switched off, needing no other.
+    #[must_use]
+    pub const fn on(id: ArtefactId) -> Self {
+        Self {
+            id,
+            default: ArtefactDefault::On,
+            needs: &[],
+            missing_need: MissingNeed::Refuse,
+        }
+    }
+
+    /// The artefact `id`, off unless switched on, needing no other.
+    #[must_use]
+    pub const fn off(id: ArtefactId) -> Self {
+        Self {
+            id,
+            default: ArtefactDefault::Off,
+            needs: &[],
+            missing_need: MissingNeed::Refuse,
+        }
+    }
+
+    /// The artefact needing `needs` on, with what happens when one is off.
+    ///
+    /// In a `const fn`, `needs` is a named `const` slice: a slice literal there is a temporary,
+    /// not a `'static` (`E0716`).
+    #[must_use]
+    pub const fn needing(
+        mut self,
+        needs: &'static [ArtefactId],
+        missing_need: MissingNeed,
+    ) -> Self {
+        self.needs = needs;
+        self.missing_need = missing_need;
+        self
+    }
+}
+
 /// The artefact ids an entry switches on, in the order the run planning selected them.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Hash)]
 pub struct ArtefactSet {
@@ -234,6 +273,33 @@ mod tests {
 
     const DOCS: ArtefactId = ArtefactId::new("docs");
     const MISSING: ArtefactId = ArtefactId::new("missing");
+
+    const NEEDING_DOCS: &[ArtefactId] = &[DOCS];
+
+    // The declarations a library builds in a `const fn`, from named `const` slices.
+    const fn declared_by_a_const_fn() -> [ArtefactDeclaration; 3] {
+        [
+            ArtefactDeclaration::on(DOCS),
+            ArtefactDeclaration::off(MISSING),
+            ArtefactDeclaration::off(ArtefactId::new("hooks"))
+                .needing(NEEDING_DOCS, MissingNeed::LeaveOff),
+        ]
+    }
+
+    #[test]
+    fn the_const_constructors_write_the_declarations_they_name() {
+        assert_eq!(
+            declared_by_a_const_fn(),
+            [
+                artefact("docs", ArtefactDefault::On, &[]),
+                artefact("missing", ArtefactDefault::Off, &[]),
+                ArtefactDeclaration {
+                    missing_need: MissingNeed::LeaveOff,
+                    ..artefact("hooks", ArtefactDefault::Off, &[DOCS])
+                },
+            ]
+        );
+    }
 
     #[test]
     fn is_on_answers_for_a_declared_id_only_when_the_set_holds_it() {

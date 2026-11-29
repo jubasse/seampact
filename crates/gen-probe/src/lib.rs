@@ -15,9 +15,9 @@ pub use unsupported_kind_switch::UnsupportedKindSwitch;
 
 use seampact_ir::{IR_REVISION, IR_VERSION, IrSupport};
 use seampact_target::{
-    ArtefactDeclaration, ArtefactDefault, ArtefactId, BasePathRouting, Generator,
-    ImportSpecifierStyle, LinkKind, LinkNeed, LinkNeeds, LinkOffers, LinkStyle, MissingNeed,
-    NeedStyles, OptionalNeed, TargetId, TargetMetadata, TargetRole, TunableBootCheck,
+    ArtefactDeclaration, ArtefactId, BasePathRouting, Generator, ImportSpecifierStyle, LinkKind,
+    LinkNeed, LinkNeeds, LinkOffers, LinkStyle, MissingNeed, TargetId, TargetMetadata, TargetRole,
+    TunableBootCheck,
 };
 
 /// The package version of every twin.
@@ -48,31 +48,13 @@ pub static PROBE_SERVER: Probe = Probe::new(TargetMetadata {
     role: TargetRole::Server,
     ir_support: support(ALL_KINDS),
     artefacts: &[
-        ArtefactDeclaration {
-            id: ROUTES,
-            default: ArtefactDefault::On,
-            needs: &[],
-            missing_need: MissingNeed::Refuse,
-        },
-        ArtefactDeclaration {
-            id: NATIVE_DOCS,
-            default: ArtefactDefault::Off,
-            needs: &[],
-            missing_need: MissingNeed::Refuse,
-        },
-        ArtefactDeclaration {
-            id: HOOKS,
-            default: ArtefactDefault::Off,
-            needs: &[ROUTES],
-            missing_need: MissingNeed::LeaveOff,
-        },
+        ArtefactDeclaration::on(ROUTES),
+        ArtefactDeclaration::off(NATIVE_DOCS),
+        ArtefactDeclaration::off(HOOKS).needing(&[ROUTES], MissingNeed::LeaveOff),
     ],
     consumes: LinkNeeds::new(&[(
         LinkKind::Validators,
-        LinkNeed {
-            styles: NeedStyles::Listed(&[LinkStyle::StandardSchema, LinkStyle::ClassValidator]),
-            optional: Some(OptionalNeed { own_library: "ajv" }),
-        },
+        LinkNeed::listed(&[LinkStyle::StandardSchema, LinkStyle::ClassValidator]).optional("ajv"),
     )]),
     boot_checks: &[TunableBootCheck::FrameworkRoutes, TunableBootCheck::Hooks],
     framework_docs_off_fix: Some("Remove the `probe.docs()` call."),
@@ -95,44 +77,27 @@ pub static PROBE_PROVIDER: Probe = Probe::new(TargetMetadata {
     ..TargetMetadata::BASE
 });
 
+const CLIENT_ARTEFACTS: &[ArtefactDeclaration] = &[
+    ArtefactDeclaration::on(QUERIES),
+    ArtefactDeclaration::on(MUTATIONS).needing(&[QUERIES], MissingNeed::Refuse),
+];
+
+const CLIENT_NEEDS: &[(LinkKind, LinkNeed)] = &[
+    (LinkKind::Client, LinkNeed::listed(&[LinkStyle::Fetch])),
+    (
+        LinkKind::Types,
+        LinkNeed::listed(&[LinkStyle::Typescript]).optional("probe-types"),
+    ),
+];
+
 const fn client_metadata(kinds: &'static [&'static str]) -> TargetMetadata {
     TargetMetadata {
         id: TargetId::new("probe-client"),
         version: PROBE_VERSION,
         role: TargetRole::Client,
         ir_support: support(kinds),
-        artefacts: &[
-            ArtefactDeclaration {
-                id: QUERIES,
-                default: ArtefactDefault::On,
-                needs: &[],
-                missing_need: MissingNeed::Refuse,
-            },
-            ArtefactDeclaration {
-                id: MUTATIONS,
-                default: ArtefactDefault::On,
-                needs: &[QUERIES],
-                missing_need: MissingNeed::Refuse,
-            },
-        ],
-        consumes: LinkNeeds::new(&[
-            (
-                LinkKind::Client,
-                LinkNeed {
-                    styles: NeedStyles::Listed(&[LinkStyle::Fetch]),
-                    optional: None,
-                },
-            ),
-            (
-                LinkKind::Types,
-                LinkNeed {
-                    styles: NeedStyles::Listed(&[LinkStyle::Typescript]),
-                    optional: Some(OptionalNeed {
-                        own_library: "probe-types",
-                    }),
-                },
-            ),
-        ]),
+        artefacts: CLIENT_ARTEFACTS,
+        consumes: LinkNeeds::new(CLIENT_NEEDS),
         import_specifiers: Some(ImportSpecifierStyle::Extensionless),
         ..TargetMetadata::BASE
     }

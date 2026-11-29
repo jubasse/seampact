@@ -81,8 +81,6 @@ pub struct TargetMetadata {
     /// The version the header and the IR support refusals name: [`GENERATOR_VERSION`] for a
     /// first-party generator; a probe keeps its TypeScript twin's.
     pub version: &'static str,
-    /// The 1.x `use` strings of the target, refused with its short id.
-    pub legacy_names: &'static [&'static str],
     /// The role.
     pub role: TargetRole,
     /// The IR the target reads.
@@ -107,18 +105,30 @@ pub struct TargetMetadata {
     pub runtime_packages: &'static [&'static str],
     /// The target's record in the compatibility data, when it has one.
     pub compatibility: Option<CompatibilityKey>,
+    /// The literal refusal codes the target and its libraries can answer.
+    pub refusal_codes: RefusalCodeLists,
+}
+
+/// The literal refusal codes a target can answer, each list a crate's or a module's
+/// `refusal_code::ALL`; the unified refusal list is built from them.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct RefusalCodeLists {
+    /// The list of the target's own crate or module; `Some(&[])` when it has no literal code.
+    pub own: Option<&'static [&'static str]>,
+    /// The lists of its libraries, `seampact_plan::refusal_code::ALL` among them.
+    pub shared: &'static [&'static [&'static str]],
 }
 
 impl TargetMetadata {
     /// The metadata every instance extends (`..TargetMetadata::BASE`): [`GENERATOR_VERSION`],
-    /// empty lists, no link, no boot check and shared base paths.
+    /// empty lists, no link, no boot check, shared base paths and no refusal code list (`own` is
+    /// `None`, which the unified refusal list test refuses for a registered generator).
     ///
     /// An instance sets `id`, `role` and `ir_support` itself: the base reads no declaration
     /// kind, so a target that forgets `ir_support` refuses every contract.
     pub const BASE: Self = Self {
         id: TargetId::new(""),
         version: GENERATOR_VERSION,
-        legacy_names: &[],
         role: TargetRole::Provider,
         ir_support: IrSupport {
             ir_versions: &[IR_VERSION],
@@ -135,5 +145,9 @@ impl TargetMetadata {
         base_paths: BasePathRouting::Shared,
         runtime_packages: &[],
         compatibility: None,
+        refusal_codes: RefusalCodeLists {
+            own: None,
+            shared: &[],
+        },
     };
 }

@@ -45,7 +45,7 @@ impl Generator for UnsupportedKindSwitch {
     }
 
     fn generate(&self, request: &GenerateRequest<'_>) -> Result<Generated, TargetFailure> {
-        Generator::generate(self.chosen(request.options), request)
+        Generator::generate(self.chosen(request.options()), request)
     }
 
     fn describe(
