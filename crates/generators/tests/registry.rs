@@ -26,14 +26,13 @@ fn every_generator_declares_valid_artefacts() {
 }
 
 #[test]
-fn every_first_party_generator_has_a_first_party_short_id() {
-    for generator in registry().generators() {
+fn every_registered_id_is_a_first_party_short_id_or_a_probe_s() {
+    for generator in every_generator().generators() {
         let id = generator.metadata().id;
+        let is_first_party = FIRST_PARTY_TARGETS.iter().any(|target| target.id == id);
+        let is_probe = PROBES.iter().any(|probe| probe.metadata().id == id);
 
-        assert!(
-            FIRST_PARTY_TARGETS.iter().any(|target| target.id == id),
-            "generator {id}"
-        );
+        assert!(is_first_party || is_probe, "generator {id}");
     }
 }
 
