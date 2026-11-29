@@ -18,18 +18,18 @@ Levels: N1 Haiku, N2 Sonnet medium, N3 Sonnet high, N4 Opus medium, N5 Opus high
 
 - `general-purpose` only when a task needs a tool the types lack (WebFetch, an MCP server other than context7, the Agent tool); its prompt starts with "Read `.claude/agents/seampact-<role>.md` first"; note the case in the handoff.
 - The `seampact-writer` type has no shell: an audit or brief that must read develop runs as `seampact-reviewer` in a worktree detached at `origin/develop` (the main worktree stays where it is).
-- Follow-ups on a branch (a CI failure, review fixes, a rebase) go to the agent that wrote it (message the agent); a fresh agent only once that agent is near its call cap.
-- Target PR size (A47): one deliverable, about 3,000 to 4,000 hand-written lines; seams stay small and land first. Past an agent's call cap, a fresh agent continues on the same branch from the report's resume state; the PR opens once the deliverable is done.
+- Follow-ups on a branch (a CI failure, review fixes, a rebase) go to the agent that wrote it (message the agent); a fresh agent only once that agent is near its call cap, continuing on the same branch from the report's resume state.
+- Target PR size (A47): one deliverable, about 3,000 to 4,000 hand-written lines, opened once done; seams stay small and land first.
 - Agent count follows the remaining work, at most 10 at once, never raised back when fewer lanes are open; run them in the background; new or edited agent files load only after a session restart.
 
 ## Rust port
 
 - Levels: port lane N2; derive, loader and lens review N3; design note, a seam that freezes a type, freeze review, security lens and synthesis N5; lead N4, N2 only for a whole wave whose briefs N4 wrote. Each brief lists the TypeScript test cases and what covers each (see "Port lessons").
-- Before a brief: `rg` that every Rust function it calls exists (else a seam item or a grant first); build its context pack (`.work/tools/context-pack.py <prompt>`: the TS bodies of its function list, the `pub fn` lines of the helpers it names); start it only if the window left allows it.
+- Before a brief: `rg` that every Rust function it calls exists (else a seam item or a grant first); build its context pack (`.work/tools/context-pack.py <prompt>`: the TS bodies of its function list, the `pub fn` lines of the helpers it names); start it only if the window left allows it (Pro 5-hour window: three agents take about 75% in an hour, an Opus high note and its review about 30%; one Opus task at a time).
 - One agent per 500-1,000 TypeScript lines, from a complete brief filled from this template:
 
   ```
-  Invoke the skills seampact-rust and seampact-rust-port-ts first.
+  Read first, in one call: .claude/skills/seampact-rust/SKILL.md and .claude/skills/seampact-rust-port-ts/SKILL.md.
   Task: <port of ... to crate ...>; worktree, branch, tip, report path.
   TS files: <paths>; keep their algorithm and function shape (PORTING.md section 1), each function on a trace.tsv line (skips and merges included). Section 2 rows touched: <rows>; write a Rust test on the edge values of each.
   Context pack: <path>, read first in one call; it replaces whole-file reads of the TS files: open one only for what it omits.
@@ -38,24 +38,26 @@ Levels: N1 Haiku, N2 Sonnet medium, N3 Sonnet high, N4 Opus medium, N5 Opus high
   Fixture subset and oracle command: <fixtures>, <command>.
   Skip list: <functions or files never ported>.
   Call cap: <60 | 100 | 140>.
+  Resources: CARGO_BUILD_JOBS=4 NEXTEST_TEST_THREADS=4; gate, workspace build, unglobbed oracle under `flock <WAVE_ROOT>/.cargo-heavy.lock`; a probe that can exhaust memory or time under `ulimit -v` and `timeout`.
   Hand-back: tip, gate and oracle result (counts), functions against trace.tsv, loops used, items for the lead.
   ```
 
-- Lane prompts invoke `seampact-rust` and `seampact-rust-port-ts`; the full `rust-best-practices` and `rust-review` are for design notes and layer reviews only.
+- The `seampact-*` types have no Skill tool: a prompt names the `SKILL.md` paths to read, or the skills are silently skipped. Lanes read `seampact-rust` and `seampact-rust-port-ts`; `rust-best-practices` and `rust-review` (`~/.claude/skills/`) are for design notes and layer reviews only.
+- This machine (16 cores, 30 GB) runs at most two cargo lanes at once, whatever a note's wave plan says; `wave.sh land` also runs under the cargo-heavy lock.
 - For lane PRs merged into the port branch `feat/rust-core`: one review per layer, not per PR; every PR to develop keeps its fresh-agent review. The mechanical checks (`clippy::indexing_slicing`, the trace check, cargo deny and machete) carry the rest.
 
 ### Port lessons
 
-- Oracle first. A TypeScript test that runs the compiler on a contract becomes an oracle fixture, never a hand-written Rust test. Hand-port only what no fixture can reach: fake services, the edge rows of PORTING.md section 2, stable bricks (A47). Each lane report keeps a ledger: every TypeScript test case of its files, with the fixture, the Rust test or the named fixture that covers it.
+- Oracle first. A TypeScript test that runs the compiler on a contract becomes an oracle fixture, never a hand-written Rust test. Hand-port only what no fixture can reach: fake services, the edge rows of PORTING.md section 2, stable bricks (A47). Each lane report keeps a ledger: every TypeScript test case of its files, with the fixture, the Rust test or the named fixture that covers it. A fix that changes an answer gets a case recorded with the TS oracle, not only a Rust test: a Rust-only test lets a fix break parity unseen.
 - Make the oracle reach a lane as early as possible. A layer whose oracle answers only at its last lane makes every earlier lane hand-port its tests (the loader did). Before the lanes, record what an unported neighbour would answer: a half's diagnostics, the schema service's calls.
-- One crate per unit that lanes port in parallel, scaffolded by a seam PR with every shared hook in place (dispatch arm, rule ids, exports). After it, no lane touches a shared file. Parallel lanes in one crate conflicted on `lib.rs`, `trace.tsv` and `Cargo.toml`.
+- One crate per unit that lanes port in parallel, scaffolded by a seam PR with every shared hook in place (dispatch arm, rule ids, exports). After it, no lane touches a shared file. Parallel lanes in one crate conflicted on `lib.rs`, `trace.tsv` and `Cargo.toml`. Parallel fix lanes split by crate too; the one that changes a signature lands first and the other leaves those call sites as they are.
 - The design note splits each unit into briefs of about 1,000 TypeScript lines, one PR each. A relay at the call cap is the next brief, not "continue".
 - A dependent lane starts only once its dependency's land has exited 0 (`wave.sh land ... && wave.sh start ...`). Never judge a land from filtered output.
-- Worktrees live in a durable directory (`WAVE_ROOT` outside `/tmp`). An agent paused at the usage limit first commits its work in progress on its branch.
+- Worktrees live in a durable directory (`WAVE_ROOT` outside `/tmp`). Agents commit each green step and keep the report's resume state current, so one cut by the usage limit or a crash resumes from its transcript by a message to it, losing nothing.
 - Reading an oracle run and adding a `differences.yaml` entry: `crates/oracle/README.md`.
 - Layer end: three handoff lines on what each level cost or saved (defects in the review file a higher level would have caught); the user decides any change.
 - A paused lane with one command left is finished by the lead, not by a fresh agent.
-- Lane reports give Rust code lines, Rust test lines and TypeScript lines apart. Layer 1 came out at 4.4 times the TypeScript against 2.4 budgeted.
+- Lane reports give Rust code lines, Rust test lines and TypeScript lines apart. Layer 1 came out at 4.4 times the TypeScript against 2.4 budgeted, layer 3.3 at 3.3 times its note: budget from the measured code-line ratio (about 2x).
 - An Opus pattern review after the first merged brief of a layer catches test or pattern bloat early. The layer review still runs at the layer end.
 - A planning or review agent that must hand back through `hc send` needs a shell: use `seampact-reviewer` or `seampact-implementer`, not `seampact-writer`.
 
