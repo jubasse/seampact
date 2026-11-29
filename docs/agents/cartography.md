@@ -314,6 +314,7 @@ In pipeline order (ADR 0006 section 1).
 - `crates/diff`: The contract diff: the walk over two contracts, the gate, the deprecations and the text report.
 - `crates/diff-table`: The contract diff's data: the diff codes, the change table, the options and the result types.
 - `crates/editor-schemas`: The editor schemas `compile --editor-schemas` writes: the declarations of each api and the schema files.
+- `crates/family-typescript`: The TypeScript printing basics two or more generator families share: planned names, the api index, property keys and module specifier literals.
 - `crates/finalize`: The finalize stage: the complete draft of one api to its canonical IR and source map, ported from packages/core/compiler/src/finalize.
 - `crates/format`: Formats generated TypeScript and JavaScript over oxc_formatter, as Prettier at 80 columns.
 - `crates/gen-probe`: The three probe generators the oracle's CLI cases run in place of a family, and their options.
@@ -338,6 +339,7 @@ In pipeline order (ADR 0006 section 1).
 - `crates/pass-tree-shared`: The code of the `tree.nodes` half that earlier halves reach: operation names, raw tree readers and the relay origin.
 - `crates/paths`: Validated relative output paths, the clashes of paths a case-insensitive file system reads as one, and the untrusted bundle entry rules.
 - `crates/pipeline`: The pass pipeline: half names, the draft IR, the half outputs and their merge (with the element-owner rule), the derivation table and roles, the schema service trait, the draft delta convention, the readers over the loaded tree (pointers and origins, tree nodes, inherited settings, conventions, units, declared entries) and the half context.
+- `crates/plan`: The language-neutral half of every generator family: the plan parts and the four language-neutral `codegen-core` helpers.
 - `crates/span`: Source spans of the Rust port: file ids, byte ranges, the file table and the conversion to line and UTF-16 column.
 - `crates/target`: What OpenAPI, the CLI and the generator planning share from `codegen-core`: refusals, IR locations and the not-generated fixes.
 - `crates/templates`: The template reader of ADR 0002 section 13: a raw template read into the IR's template, with the slots of its place.
