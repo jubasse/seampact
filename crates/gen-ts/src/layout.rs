@@ -6,7 +6,9 @@ use seampact_diagnostics::InternalError;
 use seampact_family_typescript::{
     ExportNames, declared_type_identifier, require_name, type_script_identifier,
 };
-use seampact_ir::{ContractIr, Direction, EnumId, KnownSchemaRef, Name, OperationId, SchemaId};
+use seampact_ir::{
+    ContractIr, Direction, EnumId, KnownSchemaRef, Name, Operation, OperationId, SchemaId,
+};
 use seampact_naming::{Role, derive_name};
 use seampact_target::{
     ExportRef, IrLocation, LinkStyle, OperationTypeExports, Refusal, Refused, SchemaExports,
@@ -38,6 +40,10 @@ pub const SCHEMAS_NAMESPACE: &str = "schemas";
 
 /// The extension of every generated module.
 pub const MODULE_EXTENSION: &str = ".ts";
+
+/// The export scope of the operation modules: their declarations share one namespace, since the
+/// index re-exports every module flat.
+const OPERATION_MODULES_SCOPE: &str = "operations";
 
 /// The directions of a schema this target knows.
 const KNOWN_DIRECTIONS: &[&str] = &["input", "output"];
@@ -81,7 +87,7 @@ pub fn plan_types_layout(ir: &ContractIr) -> Result<TypesLayout, TargetFailure> 
     let mut enum_type_names: IndexMap<EnumId, String> = IndexMap::new();
     let mut operation_type_names: IndexMap<OperationId, OperationTypeNames> = IndexMap::new();
     let mut schemas_module_names = ExportNames::new(SCHEMAS_MODULE);
-    let mut operation_module_names = ExportNames::new("operations");
+    let mut operation_module_names = ExportNames::new(OPERATION_MODULES_SCOPE);
 
     for (enum_id, declaration) in &ir.enums {
         let location = IrLocation::enum_location(enum_id.as_str()).below(&["name"]);
@@ -124,9 +130,9 @@ pub fn plan_types_layout(ir: &ContractIr) -> Result<TypesLayout, TargetFailure> 
         let location = IrLocation::operation_location(index, operation.id.clone()).below(&["name"]);
         let segments = &operation.name.segments;
         let names = OperationTypeNames {
-            input: operation_type_identifier(segments, Role::Input)?,
-            output: operation_type_identifier(segments, Role::Output)?,
-            errors: operation_type_identifier(segments, Role::Errors)?,
+            input: operation_type_identifier(operation, segments, Role::Input)?,
+            output: operation_type_identifier(operation, segments, Role::Output)?,
+            errors: operation_type_identifier(operation, segments, Role::Errors)?,
         };
 
         operation_module_names.claim(&names.input, &location, &mut refusals);
@@ -224,9 +230,17 @@ fn name_and_directions<'schema>(
     }
 }
 
-fn operation_type_identifier(segments: &[String], role: Role) -> Result<String, TargetFailure> {
-    let derived =
-        derive_name(segments, role, None).map_err(|error| InternalError::new(error.to_string()))?;
+fn operation_type_identifier(
+    operation: &Operation,
+    segments: &[String],
+    role: Role,
+) -> Result<String, TargetFailure> {
+    let derived = derive_name(segments, role, None).map_err(|error| {
+        InternalError::new(format!(
+            "the type names of operation '{}' cannot be derived: {error}",
+            operation.id.as_str()
+        ))
+    })?;
 
     type_script_identifier(&derived)
 }
