@@ -3,16 +3,14 @@
 
 use indexmap::IndexMap;
 use seampact_diagnostics::InternalError;
-use seampact_family_typescript::{
-    ExportNames, declared_type_identifier, require_name, type_script_identifier,
-};
+use seampact_family_typescript::{ExportNames, declared_type_identifier, type_script_identifier};
 use seampact_ir::{
     ContractIr, Direction, EnumId, KnownSchemaRef, Name, Operation, OperationId, SchemaId,
 };
 use seampact_naming::{Role, derive_name};
 use seampact_target::{
     ExportRef, IrLocation, LinkStyle, OperationTypeExports, Refusal, Refused, SchemaExports,
-    TargetFailure, TypesDescriptor, refuse_unknown_value_at,
+    TargetFailure, TypesDescriptor, refuse_unknown_value_at, require_name,
 };
 
 /// The module path of the schemas, without extension, relative to the output root.

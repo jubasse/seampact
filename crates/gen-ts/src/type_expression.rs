@@ -1,13 +1,13 @@
 //! A type use as a TypeScript type, and the context every module writes it in.
 
-use seampact_family_typescript::{NEVER_TYPE, require_name};
+use seampact_family_typescript::NEVER_TYPE;
 use seampact_ir::{
     ContractIr, KnownTypeUseRef, RefTypeUse, ScalarType, ScalarTypeUse, TypeUse, UnknownKeysPolicy,
 };
 use seampact_plan::{refuse_undeclared_enum, refuse_undeclared_schema};
 use seampact_target::{
     IrLocation, NotGeneratedForm, Refusal, TargetFailure, refuse_not_generated_yet,
-    refuse_unknown_value_at,
+    refuse_unknown_value_at, require_name,
 };
 
 use crate::layout::{SCHEMAS_NAMESPACE, TypesLayout};

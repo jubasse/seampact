@@ -2,13 +2,14 @@
 //! the operation declares it.
 
 use indexmap::IndexMap;
-use seampact_family_typescript::{property_key, require_name};
+use seampact_family_typescript::property_key;
 use seampact_ir::{
     InputMediaType, Operation, OperationInput, PagingParamPlacement, Param, TypeUse,
 };
 use seampact_plan::refuse_duplicate_headers;
 use seampact_target::{
     IrLocation, NotGeneratedForm, TargetFailure, refuse_not_generated_yet, refuse_unknown_value_at,
+    require_name,
 };
 
 use crate::sort_param::sort_param_types;
