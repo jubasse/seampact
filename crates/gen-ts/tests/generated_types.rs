@@ -1,7 +1,7 @@
 //! The `ts` target's forms the oracle's `family-ts-*` cases do not reach, on the reference
 //! contract with one edit each.
 
-use seampact_gen_ts::TS;
+use seampact_gen_ts::{TS, TYPES_ARTEFACT};
 use seampact_ir::ContractIr;
 use seampact_json::JsonValue;
 use seampact_target::{
@@ -16,10 +16,8 @@ use serde_json::{Value, json};
 /// The reference contract every test edits.
 const TASKS_API: &str = "tasks";
 
-const TYPES_ARTEFACT: &str = "types";
-
 fn generate_types(ir: &ContractIr) -> Result<Generated, TargetFailure> {
-    let artefacts = ArtefactSet::new([TYPES_ARTEFACT.to_owned()]);
+    let artefacts = ArtefactSet::new([TYPES_ARTEFACT.as_str().to_owned()]);
 
     TS.generate(&GenerateRequest::new(ir).with_artefacts(&artefacts))
 }

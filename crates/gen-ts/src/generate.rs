@@ -2,7 +2,6 @@
 //! constants and the index, or every refusal at once: a form the slice does not use is refused by
 //! name, never approximated (A47).
 
-use seampact_diagnostics::InternalError;
 use seampact_family_typescript::{IndexedModule, api_index_source};
 use seampact_ir::{ContractIr, Operation, OutputEnumForm};
 use seampact_target::{
@@ -22,13 +21,17 @@ use crate::operation_errors::operation_errors_declaration;
 use crate::operation_input::operation_input_declaration;
 use crate::operation_output::operation_output_declaration;
 use crate::schemas_module::schemas_module_source;
+use crate::target::TYPES_ARTEFACT;
 use crate::type_expression::{NamedTypeStyle, TypeContext};
-
-/// The name of the artefact that switches the types on.
-pub const TYPES_ARTEFACT: &str = "types";
 
 type OperationDeclaration =
     fn(&Operation, &IrLocation, &mut TypeContext<'_>) -> Result<String, TargetFailure>;
+
+/// A written module and its file, so the index names the module without reading its path back.
+struct WrittenModule {
+    module: &'static str,
+    file: GeneratedFile,
+}
 
 struct OperationModule {
     module: &'static str,
@@ -58,7 +61,7 @@ const OPERATION_MODULES: &[OperationModule] = &[
 /// Every refusal of the layout and of the forms the target cannot write, or
 /// [`TargetFailure::Internal`] for a name the plan already refused.
 pub fn generate_types(input: &GenerateInput<'_, NoOptions>) -> Result<Generated, TargetFailure> {
-    if !input.artefacts.contains(TYPES_ARTEFACT) {
+    if !input.artefacts.is_on(TYPES_ARTEFACT) {
         return Ok(Generated::default());
     }
 
@@ -68,10 +71,12 @@ pub fn generate_types(input: &GenerateInput<'_, NoOptions>) -> Result<Generated,
 
     refuse_api_forms(ir, &mut refusals);
 
-    let mut files = schemas_file(ir, &layout, &mut refusals)?;
+    let mut modules: Vec<WrittenModule> = Vec::new();
+
+    modules.extend(schemas_file(ir, &layout, &mut refusals)?);
 
     if !ir.operations.is_empty() {
-        files.extend(operation_files(
+        modules.extend(operation_files(
             ir,
             &layout,
             &mut refusals,
@@ -79,13 +84,14 @@ pub fn generate_types(input: &GenerateInput<'_, NoOptions>) -> Result<Generated,
         )?);
     }
 
-    files.extend(api_constants_file(ir, &mut refusals)?);
+    modules.extend(api_constants_file(ir, &mut refusals)?);
 
     if !refusals.is_empty() {
         return Err(Refused(refusals).into());
     }
 
-    let index = index_file(&files, input.import_specifiers)?;
+    let index = index_file(&modules, input.import_specifiers);
+    let mut files: Vec<GeneratedFile> = modules.into_iter().map(|written| written.file).collect();
 
     files.extend(index);
 
@@ -112,53 +118,54 @@ fn refuse_api_forms(ir: &ContractIr, refusals: &mut Vec<Refusal>) {
     }
 }
 
+/// The path of the file of `module`.
+fn module_path(module: &str) -> String {
+    format!("{module}{MODULE_EXTENSION}")
+}
+
+/// The file of `module`, its `source` ended by a newline.
+fn module_file(module: &'static str, source: &str) -> WrittenModule {
+    WrittenModule {
+        module,
+        file: GeneratedFile {
+            path: module_path(module),
+            contents: format!("{source}\n"),
+        },
+    }
+}
+
 fn schemas_file(
     ir: &ContractIr,
     layout: &TypesLayout,
     refusals: &mut Vec<Refusal>,
-) -> Result<Vec<GeneratedFile>, TargetFailure> {
+) -> Result<Option<WrittenModule>, TargetFailure> {
     let mut context = TypeContext::new(ir, layout, refusals, NamedTypeStyle::Bare);
     let source = schemas_module_source(&mut context)?;
 
     if source.is_empty() {
-        return Ok(Vec::new());
+        return Ok(None);
     }
 
-    Ok(vec![GeneratedFile {
-        path: format!("{SCHEMAS_MODULE}{MODULE_EXTENSION}"),
-        contents: format!("{source}\n"),
-    }])
+    Ok(Some(module_file(SCHEMAS_MODULE, &source)))
 }
 
-fn index_file(
-    files: &[GeneratedFile],
-    style: ImportSpecifierStyle,
-) -> Result<Vec<GeneratedFile>, TargetFailure> {
-    if files.is_empty() {
-        return Ok(Vec::new());
+fn index_file(modules: &[WrittenModule], style: ImportSpecifierStyle) -> Option<GeneratedFile> {
+    if modules.is_empty() {
+        return None;
     }
 
-    let mut modules: Vec<IndexedModule> = Vec::new();
+    let indexed_modules: Vec<IndexedModule> = modules
+        .iter()
+        .map(|written| IndexedModule::Whole {
+            module: written.module.to_owned(),
+            namespace: (written.module == SCHEMAS_MODULE).then(|| SCHEMAS_NAMESPACE.to_owned()),
+        })
+        .collect();
 
-    for file in files {
-        let Some(module) = file.path.strip_suffix(MODULE_EXTENSION) else {
-            return Err(InternalError::new(format!(
-                "the generated file {} has no {MODULE_EXTENSION} extension",
-                file.path
-            ))
-            .into());
-        };
-
-        modules.push(IndexedModule::Whole {
-            module: module.to_owned(),
-            namespace: (module == SCHEMAS_MODULE).then(|| SCHEMAS_NAMESPACE.to_owned()),
-        });
-    }
-
-    Ok(vec![GeneratedFile {
-        path: format!("{INDEX_MODULE}{MODULE_EXTENSION}"),
-        contents: api_index_source(&modules, style),
-    }])
+    Some(GeneratedFile {
+        path: module_path(INDEX_MODULE),
+        contents: api_index_source(&indexed_modules, style),
+    })
 }
 
 fn operation_files(
@@ -166,8 +173,8 @@ fn operation_files(
     layout: &TypesLayout,
     refusals: &mut Vec<Refusal>,
     style: ImportSpecifierStyle,
-) -> Result<Vec<GeneratedFile>, TargetFailure> {
-    let mut files: Vec<GeneratedFile> = Vec::new();
+) -> Result<Vec<WrittenModule>, TargetFailure> {
+    let mut files: Vec<WrittenModule> = Vec::new();
 
     for OperationModule {
         module,
@@ -191,10 +198,7 @@ fn operation_files(
 
         parts.extend(declarations);
 
-        files.push(GeneratedFile {
-            path: format!("{module}{MODULE_EXTENSION}"),
-            contents: format!("{}\n", parts.join("\n\n")),
-        });
+        files.push(module_file(module, &parts.join("\n\n")));
     }
 
     Ok(files)
@@ -203,13 +207,12 @@ fn operation_files(
 fn api_constants_file(
     ir: &ContractIr,
     refusals: &mut Vec<Refusal>,
-) -> Result<Vec<GeneratedFile>, TargetFailure> {
+) -> Result<Option<WrittenModule>, TargetFailure> {
     if ir.operations.is_empty() && ir.errors.is_empty() {
-        return Ok(Vec::new());
+        return Ok(None);
     }
 
-    Ok(vec![GeneratedFile {
-        path: format!("{API_CONSTANTS_MODULE}{MODULE_EXTENSION}"),
-        contents: format!("{}\n", api_constants_source(ir, refusals)?),
-    }])
+    let source = api_constants_source(ir, refusals)?;
+
+    Ok(Some(module_file(API_CONSTANTS_MODULE, &source)))
 }

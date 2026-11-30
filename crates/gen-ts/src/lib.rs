@@ -16,7 +16,7 @@ mod sort_param;
 mod target;
 mod type_expression;
 
-pub use target::TypesTarget;
+pub use target::{TYPES_ARTEFACT, TypesTarget};
 
 /// The `ts` target, the instance the registry holds.
 pub static TS: TypesTarget = TypesTarget;
