@@ -28,6 +28,24 @@ impl IrLocation {
         Self::root().below(&["schemas", schema_id])
     }
 
+    /// The location of the enum `enum_id`: `/enums/<enum id>`.
+    #[must_use]
+    pub fn enum_location(enum_id: &str) -> Self {
+        Self::root().below(&["enums", enum_id])
+    }
+
+    /// The location of the paging style `style_id`: `/pagings/<style id>`.
+    #[must_use]
+    pub fn paging_location(style_id: &str) -> Self {
+        Self::root().below(&["pagings", style_id])
+    }
+
+    /// The location of the error code `code` in the errors registry: `/errors/<code>`.
+    #[must_use]
+    pub fn error_location(code: &str) -> Self {
+        Self::root().below(&["errors", code])
+    }
+
     /// The location of the operation at `operation_index` of the IR's `operations`.
     #[must_use]
     pub fn operation_location(operation_index: usize, operation_id: OperationId) -> Self {
@@ -51,6 +69,18 @@ impl IrLocation {
             operation: self.operation.clone(),
         }
     }
+
+    /// The location of the item at `index` of the list `key` below this one: `<this>/<key>/<index>`.
+    #[must_use]
+    pub fn below_index(&self, key: &str, index: usize) -> Self {
+        self.below(&[key, &index.to_string()])
+    }
+
+    /// The location of the item at `index` when this location is a list: `<this>/<index>`.
+    #[must_use]
+    pub fn at_index(&self, index: usize) -> Self {
+        self.below(&[&index.to_string()])
+    }
 }
 
 #[cfg(test)]
@@ -73,5 +103,36 @@ mod tests {
         let schema = IrLocation::schema_location("User");
 
         assert_eq!(schema.below(&[]).member, "/schemas/User/");
+    }
+
+    #[test]
+    fn an_index_below_is_its_decimal_text() {
+        let operation = IrLocation::operation_location(3, OperationId::from_static("getUser"));
+
+        assert_eq!(
+            operation.below_index("responses", 12).member,
+            "/operations/3/responses/12"
+        );
+        assert_eq!(
+            operation.below(&["params", "query"]).at_index(0).member,
+            "/operations/3/params/query/0"
+        );
+        assert_eq!(
+            operation.below_index("responses", 1).operation,
+            Some(OperationId::from_static("getUser"))
+        );
+    }
+
+    #[test]
+    fn a_registry_root_escapes_its_id() {
+        assert_eq!(IrLocation::enum_location("a/b").member, "/enums/a~1b");
+        assert_eq!(
+            IrLocation::paging_location("cursor").member,
+            "/pagings/cursor"
+        );
+        assert_eq!(
+            IrLocation::error_location("api.not_found").member,
+            "/errors/api.not_found"
+        );
     }
 }
