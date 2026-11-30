@@ -5,6 +5,7 @@
 
 use indexmap::IndexMap;
 use seampact_ir::{Operation, PagingParamPlacement, PagingParamStyle, PagingRole};
+use seampact_js::replace_first;
 use seampact_json::{JsonValue, stringify_json};
 use seampact_target::{IrLocation, refuse_unknown_value_at};
 
@@ -78,7 +79,7 @@ pub fn sort_param_types(
         PagingParamStyle::Keyed => {
             for key in &keys {
                 types.insert(
-                    role.name.replacen(KEY_PLACEHOLDER, key, 1),
+                    replace_first(&role.name, KEY_PLACEHOLDER, key),
                     directions.clone(),
                 );
             }
