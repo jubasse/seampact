@@ -83,6 +83,7 @@ const ORIGINAL_SUFFIX = "__oracleOriginal";
 interface Session {
   root: string;
   calls: RecordedCall[];
+  skip: readonly string[];
 }
 
 let session: Session | undefined;
@@ -166,7 +167,7 @@ function argsOf(call: RecordedFunction, args: unknown[]): unknown {
 }
 
 function settle(call: RecordedCall, recording: Session, before: Map<string, FileState>) {
-  call.written = writtenBetween(before, snapshotTree(recording.root));
+  call.written = writtenBetween(before, snapshotTree(recording.root, recording.skip));
 }
 
 function wrapperFor(call: RecordedFunction, original: (...args: unknown[]) => unknown) {
@@ -181,7 +182,7 @@ function wrapperFor(call: RecordedFunction, original: (...args: unknown[]) => un
       args: argsOf(call, args),
       written: {},
     };
-    const before = snapshotTree(recording.root);
+    const before = snapshotTree(recording.root, recording.skip);
 
     recording.calls.push(record);
 
@@ -272,14 +273,18 @@ export function installCallRecording(): void {
   });
 }
 
-/** Runs `run` and returns the recorded calls, with the files each one wrote under `root`. */
+/**
+ * Runs `run` and returns the recorded calls, with the files each one wrote under `root`; the paths of `skip` (links
+ * into the repository) are not walked.
+ */
 export async function recordCalls<T>(
   root: string,
   run: () => Promise<T>,
+  skip: readonly string[] = [],
 ): Promise<{ value: T; calls: RecordedCall[] }> {
   if (session !== undefined) throw new Error("call recording: a recording is already running");
 
-  const recording: Session = { root, calls: [] };
+  const recording: Session = { root, calls: [], skip };
 
   session = recording;
 
