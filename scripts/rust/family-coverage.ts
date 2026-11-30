@@ -5,20 +5,28 @@
 //     scripts/rust/family-coverage.ts
 // It writes one table per crate under `docs/maintainers/rust-design/families/` (the design note
 // `docs/maintainers/rust-design/families.md` says how the briefs read them) and prints, per crate, its function
-// lines, its `throw new Error` sites and its distinct literal refusal codes. No oracle case runs a family yet, so every
-// pair count is 0 and a crate is cut in source order; rerun once the family cases exist.
+// lines, its pair count, whether pairs moved its cut, its `throw new Error` sites and its distinct literal refusal
+// codes. A pair is one family CLI case (`fixtures/cli/family-*`) run under the probe: the functions of the crate the
+// case reached.
 
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadOracleContext } from "../oracle/expected.ts";
+import { isFamilyCase } from "../oracle/first-party-targets.ts";
 import { REPO_ROOT } from "../oracle/fixtures.ts";
-import { coverageTable, cutBriefs, type FunctionUnit } from "./pass-coverage.ts";
-import { listTypeScriptFunctionRanges } from "./trace.ts";
-
-/** The root the file column of a family table is relative to. */
-export const FAMILY_SOURCES_ROOT = "packages";
-/** The per-crate tables of the families. */
-export const FAMILY_TABLES_DIR = "docs/maintainers/rust-design/families";
+import { discoverTargets } from "../oracle/targets.ts";
+import { toolCaseFiles } from "../oracle/tool-cases.ts";
+import {
+  CoverageProbe,
+  coverageTable,
+  cutBriefs,
+  type FunctionUnit,
+  pairsOf,
+  type ReachedFunction,
+} from "./pass-coverage.ts";
+import { toolSourceFileOf } from "./tools-coverage.ts";
+import { FAMILY_SOURCES_ROOT, FAMILY_TABLES_DIR, listTypeScriptFunctionRanges } from "./trace.ts";
 
 const PACKAGES = join(REPO_ROOT, FAMILY_SOURCES_ROOT);
 const CORE = "core/codegen-core/src/";
@@ -208,8 +216,26 @@ export function familyFaultsOf(spec: FamilyCrateSpec): { throws: number; codes: 
   return { throws, codes };
 }
 
-function main(): void {
+/** What each family case reached, one record per case. */
+async function familyRecords(): Promise<ReachedFunction[][]> {
+  const { tools, cache } = await loadOracleContext();
+  const probe = new CoverageProbe(toolSourceFileOf);
+  const records: ReachedFunction[][] = [];
+
+  for (const { tool } of discoverTargets()) {
+    if (tool?.kind !== "cli" || !isFamilyCase(tool.directory)) continue;
+
+    probe.take();
+    await toolCaseFiles(tools, cache, tool);
+    records.push(probe.take());
+  }
+
+  return records;
+}
+
+async function main(): Promise<void> {
   const outputDirectory = join(REPO_ROOT, FAMILY_TABLES_DIR);
+  const records = await familyRecords();
   const everyCode = new Set<string>();
   let everyThrow = 0;
 
@@ -217,7 +243,11 @@ function main(): void {
 
   for (const spec of FAMILY_CRATES) {
     const units = familyUnitsOf(spec);
-    const coverage = cutBriefs(units, []);
+    const pairs = pairsOf(units, records).filter((pair) => pair.size > 0);
+    const coverage = cutBriefs(units, pairs);
+    const withoutPairs = cutBriefs(units, []);
+    const briefWithoutPairs = new Map(withoutPairs.rows.map((row) => [row.unit.id, row.brief]));
+    const hasMoved = coverage.rows.some((row) => row.brief !== briefWithoutPairs.get(row.unit.id));
     const lines = units.reduce((sum, unit) => sum + unit.lines, 0);
     const briefCount = Math.max(...coverage.rows.map((row) => row.brief), 0);
     const briefLines = Array.from({ length: briefCount }, (_, index) =>
@@ -233,12 +263,14 @@ function main(): void {
 
     writeFileSync(join(outputDirectory, `${spec.crate}.tsv`), coverageTable(coverage));
     console.log(
-      `${spec.crate}: ${units.length} functions, ${lines} lines, briefs ${briefLines.join(" ")}, throws ${faults.throws}, codes ${faults.codes.size}`,
+      `${spec.crate}: ${units.length} functions, ${lines} lines, ${coverage.pairCount} pairs, cut ${hasMoved ? "moved" : "unmoved"}, briefs ${briefLines.join(" ")}, throws ${faults.throws}, codes ${faults.codes.size}`,
     );
   }
 
-  console.log(`all: throws ${everyThrow}, distinct codes ${everyCode.size}`);
+  console.log(
+    `all: ${records.length} family cases, throws ${everyThrow}, distinct codes ${everyCode.size}`,
+  );
   writeFileSync(join(outputDirectory, NATIVE_TABLE), nativeTable());
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) main();
+if (process.argv[1] === fileURLToPath(import.meta.url)) await main();
