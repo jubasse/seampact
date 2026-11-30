@@ -314,7 +314,7 @@ In pipeline order (ADR 0006 section 1).
 - `crates/diff`: The contract diff: the walk over two contracts, the gate, the deprecations and the text report.
 - `crates/diff-table`: The contract diff's data: the diff codes, the change table, the options and the result types.
 - `crates/editor-schemas`: The editor schemas `compile --editor-schemas` writes: the declarations of each api and the schema files.
-- `crates/family-typescript`: The TypeScript printing basics two or more generator families share: planned names, the api index, property keys and module specifier literals.
+- `crates/family-typescript`: The TypeScript printing basics two or more generator families share: planned names, the api index, property keys, module specifier and string literals, and union types.
 - `crates/finalize`: The finalize stage: the complete draft of one api to its canonical IR and source map, ported from packages/core/compiler/src/finalize.
 - `crates/format`: Formats generated TypeScript and JavaScript over oxc_formatter, as Prettier at 80 columns.
 - `crates/gen-probe`: The three probe generators the oracle's CLI cases run in place of a family, and their options.
@@ -323,7 +323,7 @@ In pipeline order (ADR 0006 section 1).
 - `crates/generators`: The registry of every first-party generator of the build.
 - `crates/ir`: The seampact IR and source-map types, their open enums, unions and registries, the embedded IR schema files and the canonical document roots.
 - `crates/ir-check`: The strict IR JSON Schema check and the shared JsonValue to serde_json conversion that writes each number from its f64.
-- `crates/js`: JavaScript semantics shared by every port lane: UTF-16 string order, JavaScript object key order, ECMAScript number text and UTF-16 prefixes.
+- `crates/js`: JavaScript semantics shared by every port lane: UTF-16 string order, JavaScript object key order, ECMAScript number text, UTF-16 prefixes and string replace.
 - `crates/json`: JSON values as JavaScript holds them, their canonical text (IR, source map and OpenAPI bytes), the indented text of the oracle's diagnostics and halves, the JS-integer reader, `String(value)` of a value and the JSON Pointer helpers and readers of a value or a member by its kind.
 - `crates/lint`: The contract lint: the core rules over a compiled api and `run_lint`.
 - `crates/load`: The load stage: the workspace readers (disk and memory), authored paths and pack files, the load limits and budget, the load diagnostics, the include fragments, the YAML tree with its plain-scalar resolver, the file store that parses each file and reports its pitfalls, the expansion of `$include`, `$file` and the file form of `$ref` into one layer build per file, the composition of an api's layer builds into its raw tree, and the loader entry that reads a workspace into its raw trees, files, sorted diagnostics and fragments.
@@ -340,9 +340,10 @@ In pipeline order (ADR 0006 section 1).
 - `crates/pass-tree-shared`: The code of the `tree.nodes` half that earlier halves reach: operation names, raw tree readers and the relay origin.
 - `crates/paths`: Validated relative output paths, the clashes of paths a case-insensitive file system reads as one, and the untrusted bundle entry rules.
 - `crates/pipeline`: The pass pipeline: half names, the draft IR, the half outputs and their merge (with the element-owner rule), the derivation table and roles, the schema service trait, the draft delta convention, the readers over the loaded tree (pointers and origins, tree nodes, inherited settings, conventions, units, declared entries) and the half context.
-- `crates/plan`: The language-neutral half of every generator family: the plan parts and the four language-neutral `codegen-core` helpers.
+- `crates/plan`: The language-neutral half of every generator family: the plan parts, the IR-consistency refusals several families share and the four language-neutral `codegen-core` helpers.
 - `crates/span`: Source spans of the Rust port: file ids, byte ranges, the file table and the conversion to line and UTF-16 column.
 - `crates/target`: What OpenAPI, the CLI and the generator planning share from `codegen-core`: refusals, IR locations and the not-generated fixes.
+- `crates/target-testing`: Test helpers the generator targets share as a dev-dependency: the reference IR with one edit, JSON pointers into it, and the refusals and files a target answers.
 - `crates/templates`: The template reader of ADR 0002 section 13: a raw template read into the IR's template, with the slots of its place.
 - `crates/validate`: The validate stage: the authoring tree checked against the authoring JSON Schemas, ported from packages/core/compiler/src/validate.
 - `crates/writer`: Writes and checks generated files: paths, headers, formatting, the manifest and hand edits.
