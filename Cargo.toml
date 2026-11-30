@@ -26,6 +26,7 @@ seampact-family-typescript = { path = "crates/family-typescript", version = "2.0
 seampact-finalize = { path = "crates/finalize", version = "2.0.0" }
 seampact-format = { path = "crates/format", version = "2.0.0" }
 seampact-gen-probe = { path = "crates/gen-probe", version = "2.0.0" }
+seampact-gen-ts = { path = "crates/gen-ts", version = "2.0.0" }
 seampact-generate = { path = "crates/generate", version = "2.0.0" }
 seampact-generators = { path = "crates/generators", version = "2.0.0" }
 seampact-ir = { path = "crates/ir", version = "2.0.0" }
