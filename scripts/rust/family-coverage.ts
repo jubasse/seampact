@@ -25,7 +25,6 @@ import {
   pairsOf,
   type ReachedFunction,
 } from "./pass-coverage.ts";
-import { toolSourceFileOf } from "./tools-coverage.ts";
 import { FAMILY_SOURCES_ROOT, FAMILY_TABLES_DIR, listTypeScriptFunctionRanges } from "./trace.ts";
 
 const PACKAGES = join(REPO_ROOT, FAMILY_SOURCES_ROOT);
@@ -216,10 +215,17 @@ export function familyFaultsOf(spec: FamilyCrateSpec): { throws: number; codes: 
   return { throws, codes };
 }
 
+/** The file a script path counts as, relative to `packages/`; a test file or a path outside it is left out. */
+function familySourceFileOf(path: string): string | undefined {
+  if (!isPortedSource(path) || !path.startsWith(`${PACKAGES}/`)) return undefined;
+
+  return relative(PACKAGES, path);
+}
+
 /** What each family case reached, one record per case. */
 async function familyRecords(): Promise<ReachedFunction[][]> {
   const { tools, cache } = await loadOracleContext();
-  const probe = new CoverageProbe(toolSourceFileOf);
+  const probe = new CoverageProbe(familySourceFileOf);
   const records: ReachedFunction[][] = [];
 
   for (const { tool } of discoverTargets()) {
