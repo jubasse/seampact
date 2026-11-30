@@ -79,6 +79,17 @@ A CLI case whose `cli.json` holds `steps` instead of `argv` runs several command
 - A generated file is any file written under a directory that holds a written `.seampact-manifest.json`; the Rust harness compares such files as `generated` output (generators.md section 5, "Comparison on the Rust side").
 - The `generated` entry rule of `differences.schema.json`: an entry with `applies.output: generated` needs `applies.path` (a literal path, no glob) and both `from` and `to`, the differing token text; the schema refuses the entry otherwise.
 
+## Family cases
+
+`fixtures/cli/family-<id>-<variant>/` are `steps` cases (`generate`, then `check`) that run one first-party TypeScript target of generator layer 3.4, written by `scripts/oracle/family-cases.ts` from one table (run it with the compiler's flags, then `node scripts/oracle/cli.ts write 'cli/family-*'` records them):
+
+- One case per target and `tasks*` api of `fixtures/reference` (`family-<id>-<api directory>`), one per non-default value of each enumerated option (`family-<id>-<option>-<value>`, on the `tasks` api), and one per contract a target refuses forms of (`family-<id>-golden-<name>`).
+- The target's providers are linked as a real app links them: servers read the `ts` types and the `zod` validators, fronts the `fetch` client over the `ts` types.
+- The config names the 1.x package (`@seampact/codegen-zod`). The TypeScript harness links `packages/targets/codegen-*` as `<root>/node_modules/@seampact/codegen-*` (left out of every transcript); the tree holds a stub `package.json` of each framework and library the compatibility check reads. The Rust harness writes each exact 1.x string of the root's config files as its short id before each `argv` step, and maps every 1.x first-party package name in the streams to its short id before the comparison.
+- A Rust `config.target.not-built` answer on a `family-*` case counts as not ported: skipped, never a match.
+
+`scripts/oracle/differential.ts <project directory> <argv...>` runs the TypeScript `runCli` and the Rust binary (`SEAMPACT_BIN`, `target/debug/seampact` by default) on clean copies of one project and compares the exit code, the streams and every written file, generated files as token streams (`generated-tokens.ts`) and manifests by owner and file list. A target with no Rust family yet is reported as not built, not as a difference.
+
 ## Intended differences
 
 `fixtures/expected/differences.yaml` (schema `differences.schema.json`, reader `differences.ts`) lists the differences between the TS oracle and the Rust port that are intended. Matching, for the Rust harness:
