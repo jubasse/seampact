@@ -1,0 +1,7 @@
+outDir: src/__generated__
+sources:
+  contract: { path: ./contract }
+targets:
+  - {"id":"types","use":"@seampact/codegen-ts","apis":["tasksResponses"]}
+  - {"id":"client","use":"@seampact/codegen-fetch","apis":["tasksResponses"],"link":{"types":"types"}}
+  - {"id":"queries","use":"@seampact/codegen-angular","apis":["tasksResponses"],"options":{"query":"fetch"},"link":{"client":"client"}}

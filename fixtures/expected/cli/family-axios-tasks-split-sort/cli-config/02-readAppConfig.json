@@ -1,0 +1,47 @@
+{
+  "function": "readAppConfig",
+  "args": [
+    "<root>/seampact.config.yaml",
+    "seampact.config.yaml",
+    null
+  ],
+  "result": {
+    "status": "read",
+    "config": {
+      "file": "<root>/seampact.config.yaml",
+      "outDir": "<root>/src/__generated__",
+      "sources": {
+        "contract": {
+          "kind": "path",
+          "directory": "<root>/contract"
+        }
+      },
+      "entries": [
+        {
+          "entry": {
+            "id": "types",
+            "use": "@seampact/codegen-ts",
+            "apis": [
+              "tasksSplitSort"
+            ]
+          },
+          "root": "<root>/src/__generated__/types"
+        },
+        {
+          "entry": {
+            "id": "client",
+            "use": "@seampact/codegen-axios",
+            "apis": [
+              "tasksSplitSort"
+            ],
+            "link": {
+              "types": "types"
+            }
+          },
+          "root": "<root>/src/__generated__/client"
+        }
+      ]
+    }
+  },
+  "step": 1
+}

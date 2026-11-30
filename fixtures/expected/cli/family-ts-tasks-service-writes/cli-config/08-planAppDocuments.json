@@ -1,0 +1,50 @@
+{
+  "function": "planAppDocuments",
+  "args": [
+    {
+      "file": "<root>/seampact.config.yaml",
+      "outDir": "<root>/src/__generated__",
+      "sources": {
+        "contract": {
+          "kind": "path",
+          "directory": "<root>/contract"
+        }
+      },
+      "entries": [
+        {
+          "entry": {
+            "id": "types",
+            "use": "@seampact/codegen-ts",
+            "apis": [
+              "tasksServiceWrites"
+            ]
+          },
+          "root": "<root>/src/__generated__/types"
+        }
+      ]
+    },
+    {
+      "types": "provider"
+    },
+    [
+      {
+        "source": "contract",
+        "api": "tasksServiceWrites",
+        "documents": []
+      },
+      {
+        "source": "contract",
+        "api": "tasks",
+        "documents": [
+          "full",
+          "public"
+        ]
+      }
+    ]
+  ],
+  "result": {
+    "status": "planned",
+    "documents": []
+  },
+  "step": 2
+}

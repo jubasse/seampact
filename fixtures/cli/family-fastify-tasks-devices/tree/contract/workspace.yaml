@@ -1,0 +1,4 @@
+workspace:
+  apis:
+    tasksDevices: ./tasks-devices/api.yaml
+  shared: ./shared/base.yaml

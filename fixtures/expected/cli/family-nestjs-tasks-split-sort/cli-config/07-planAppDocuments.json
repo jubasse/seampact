@@ -1,0 +1,75 @@
+{
+  "function": "planAppDocuments",
+  "args": [
+    {
+      "file": "<root>/seampact.config.yaml",
+      "outDir": "<root>/src/__generated__",
+      "sources": {
+        "contract": {
+          "kind": "path",
+          "directory": "<root>/contract"
+        }
+      },
+      "entries": [
+        {
+          "entry": {
+            "id": "types",
+            "use": "@seampact/codegen-ts",
+            "apis": [
+              "tasksSplitSort"
+            ]
+          },
+          "root": "<root>/src/__generated__/types"
+        },
+        {
+          "entry": {
+            "id": "validators",
+            "use": "@seampact/codegen-zod",
+            "apis": [
+              "tasksSplitSort"
+            ]
+          },
+          "root": "<root>/src/__generated__/validators"
+        },
+        {
+          "entry": {
+            "id": "server",
+            "use": "@seampact/codegen-nestjs",
+            "apis": [
+              "tasksSplitSort"
+            ],
+            "link": {
+              "types": "types",
+              "validators": "validators"
+            }
+          },
+          "root": "<root>/src/__generated__/server"
+        }
+      ]
+    },
+    {
+      "types": "provider",
+      "validators": "provider",
+      "server": "server"
+    },
+    [
+      {
+        "source": "contract",
+        "api": "tasksSplitSort",
+        "documents": []
+      }
+    ]
+  ],
+  "result": {
+    "status": "planned",
+    "documents": [
+      {
+        "source": "contract",
+        "api": "tasksSplitSort",
+        "file": "<root>/openapi/tasksSplitSort.yaml",
+        "options": {}
+      }
+    ]
+  },
+  "step": 1
+}

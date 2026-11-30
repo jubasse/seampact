@@ -1,0 +1,56 @@
+{
+  "function": "planAppDocuments",
+  "args": [
+    {
+      "file": "<root>/seampact.config.yaml",
+      "outDir": "<root>/src/__generated__",
+      "sources": {
+        "contract": {
+          "kind": "path",
+          "directory": "<root>/contract"
+        }
+      },
+      "entries": [
+        {
+          "entry": {
+            "id": "types",
+            "use": "@seampact/codegen-ts",
+            "apis": [
+              "tasksDevices"
+            ]
+          },
+          "root": "<root>/src/__generated__/types"
+        },
+        {
+          "entry": {
+            "id": "mocks",
+            "use": "@seampact/codegen-msw",
+            "apis": [
+              "tasksDevices"
+            ],
+            "link": {
+              "types": "types"
+            }
+          },
+          "root": "<root>/src/__generated__/mocks"
+        }
+      ]
+    },
+    {
+      "types": "provider",
+      "mocks": "client"
+    },
+    [
+      {
+        "source": "contract",
+        "api": "tasksDevices",
+        "documents": []
+      }
+    ]
+  ],
+  "result": {
+    "status": "planned",
+    "documents": []
+  },
+  "step": 1
+}

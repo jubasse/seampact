@@ -1,0 +1,73 @@
+{
+  "function": "planAppDocuments",
+  "args": [
+    {
+      "file": "<root>/seampact.config.yaml",
+      "outDir": "<root>/src/__generated__",
+      "sources": {
+        "contract": {
+          "kind": "path",
+          "directory": "<root>/contract"
+        }
+      },
+      "entries": [
+        {
+          "entry": {
+            "id": "types",
+            "use": "@seampact/codegen-ts",
+            "apis": [
+              "tasksSplitSort"
+            ]
+          },
+          "root": "<root>/src/__generated__/types"
+        },
+        {
+          "entry": {
+            "id": "client",
+            "use": "@seampact/codegen-fetch",
+            "apis": [
+              "tasksSplitSort"
+            ],
+            "link": {
+              "types": "types"
+            }
+          },
+          "root": "<root>/src/__generated__/client"
+        },
+        {
+          "entry": {
+            "id": "queries",
+            "use": "@seampact/codegen-angular",
+            "apis": [
+              "tasksSplitSort"
+            ],
+            "options": {
+              "query": "fetch"
+            },
+            "link": {
+              "client": "client"
+            }
+          },
+          "root": "<root>/src/__generated__/queries"
+        }
+      ]
+    },
+    {
+      "types": "provider",
+      "client": "client",
+      "queries": "client"
+    },
+    [
+      {
+        "source": "contract",
+        "api": "tasksSplitSort",
+        "documents": []
+      }
+    ]
+  ],
+  "result": {
+    "status": "planned",
+    "documents": []
+  },
+  "step": 2
+}

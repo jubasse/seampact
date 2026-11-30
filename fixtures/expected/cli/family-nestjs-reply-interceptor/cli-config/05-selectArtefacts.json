@@ -1,0 +1,84 @@
+{
+  "function": "selectArtefacts",
+  "args": [
+    {
+      "id": "server",
+      "use": "@seampact/codegen-nestjs",
+      "apis": [
+        "tasks"
+      ],
+      "options": {
+        "reply": "interceptor"
+      },
+      "link": {
+        "types": "types",
+        "validators": "validators"
+      }
+    },
+    {
+      "metadata": {
+        "packageName": "@seampact/codegen-nestjs",
+        "packageVersion": "1.1.0",
+        "role": "server",
+        "irSupport": {
+          "irVersions": [
+            1
+          ],
+          "irRevision": 6,
+          "kinds": [
+            "httpOperation"
+          ],
+          "features": []
+        },
+        "artefacts": [
+          {
+            "id": "boundary",
+            "defaultOn": true
+          },
+          {
+            "id": "index",
+            "defaultOn": true,
+            "needs": [
+              "boundary"
+            ],
+            "leftOffWithoutNeeds": true
+          },
+          {
+            "id": "nativeDocs",
+            "defaultOn": false,
+            "needs": [
+              "boundary"
+            ]
+          }
+        ],
+        "bootChecks": [
+          "frameworkRoutes",
+          "hooks"
+        ],
+        "frameworkDocsOffFix": "remove the `SwaggerModule.setup` call",
+        "consumes": {
+          "types": {
+            "styles": [
+              "typescript"
+            ]
+          },
+          "validators": {
+            "styles": [
+              "standard-schema",
+              "class-validator"
+            ]
+          }
+        },
+        "provides": {}
+      }
+    }
+  ],
+  "result": {
+    "status": "selected",
+    "artefacts": [
+      "boundary",
+      "index"
+    ]
+  },
+  "step": 1
+}

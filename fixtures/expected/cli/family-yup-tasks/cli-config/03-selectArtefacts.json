@@ -1,0 +1,48 @@
+{
+  "function": "selectArtefacts",
+  "args": [
+    {
+      "id": "validators",
+      "use": "@seampact/codegen-yup",
+      "apis": [
+        "tasks"
+      ]
+    },
+    {
+      "metadata": {
+        "packageName": "@seampact/codegen-yup",
+        "packageVersion": "1.1.0",
+        "role": "provider",
+        "irSupport": {
+          "irVersions": [
+            1
+          ],
+          "irRevision": 6,
+          "kinds": [
+            "httpOperation"
+          ],
+          "features": []
+        },
+        "artefacts": [
+          {
+            "id": "validators",
+            "defaultOn": true
+          }
+        ],
+        "consumes": {},
+        "provides": {
+          "validators": {
+            "style": "standard-schema"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "selected",
+    "artefacts": [
+      "validators"
+    ]
+  },
+  "step": 1
+}

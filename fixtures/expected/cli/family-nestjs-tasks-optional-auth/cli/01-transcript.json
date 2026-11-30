@@ -1,0 +1,7 @@
+{
+  "exit": 1,
+  "stdout": "",
+  "stderr": "tasks-optional-auth/api.yaml:22: access.optional.unsupported: entry 'server', api 'tasksOptionalAuth': Optional authentication in operation 'greeting' is not generated yet. (IR member '/operations/0/access') Fix: Ask the user first: make the access required or public, or remove the operation from `operations`. Docs: https://jubasse.github.io/seampact/troubleshooting/generate/#node-servers\ntasks-optional-auth/api.yaml:26: access.optional.unsupported: entry 'server', api 'tasksOptionalAuth': Optional authentication in operation 'strictGreeting' is not generated yet. (IR member '/operations/1/access') Fix: Ask the user first: make the access required or public, or remove the operation from `operations`. Docs: https://jubasse.github.io/seampact/troubleshooting/generate/#node-servers\n",
+  "written": {},
+  "removed": []
+}

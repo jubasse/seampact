@@ -1,0 +1,48 @@
+{
+  "function": "selectArtefacts",
+  "args": [
+    {
+      "id": "types",
+      "use": "@seampact/codegen-ts",
+      "apis": [
+        "tasksPaging"
+      ]
+    },
+    {
+      "metadata": {
+        "packageName": "@seampact/codegen-ts",
+        "packageVersion": "1.1.0",
+        "role": "provider",
+        "irSupport": {
+          "irVersions": [
+            1
+          ],
+          "irRevision": 6,
+          "kinds": [
+            "httpOperation"
+          ],
+          "features": []
+        },
+        "artefacts": [
+          {
+            "id": "types",
+            "defaultOn": true
+          }
+        ],
+        "consumes": {},
+        "provides": {
+          "types": {
+            "style": "typescript"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "selected",
+    "artefacts": [
+      "types"
+    ]
+  },
+  "step": 2
+}

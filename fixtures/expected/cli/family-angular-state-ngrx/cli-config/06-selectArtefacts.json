@@ -1,0 +1,65 @@
+{
+  "function": "selectArtefacts",
+  "args": [
+    {
+      "id": "queries",
+      "use": "@seampact/codegen-angular",
+      "apis": [
+        "tasks"
+      ],
+      "options": {
+        "query": "fetch",
+        "state": "ngrx"
+      },
+      "link": {
+        "client": "client"
+      }
+    },
+    {
+      "metadata": {
+        "packageName": "@seampact/codegen-angular",
+        "packageVersion": "1.1.0",
+        "role": "client",
+        "irSupport": {
+          "irVersions": [
+            1
+          ],
+          "irRevision": 6,
+          "kinds": [
+            "httpOperation"
+          ],
+          "features": []
+        },
+        "artefacts": [
+          {
+            "id": "queries",
+            "defaultOn": true
+          },
+          {
+            "id": "service",
+            "defaultOn": true,
+            "needs": [
+              "queries"
+            ]
+          }
+        ],
+        "consumes": {
+          "client": {
+            "styles": [
+              "fetch"
+            ]
+          }
+        },
+        "provides": {}
+      }
+    }
+  ],
+  "result": {
+    "status": "selected",
+    "artefacts": [
+      "queries",
+      "service"
+    ]
+  },
+  "step": 1
+}
