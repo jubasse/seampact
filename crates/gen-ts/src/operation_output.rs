@@ -8,16 +8,13 @@ use seampact_ir::{
 };
 use seampact_plan::{
     JSON_MEDIA_TYPE, is_answered_by_boundary, refuse_page_without_paging_style,
-    refuse_response_without_body,
+    refuse_response_shape, refuse_response_without_body,
 };
 use seampact_target::{
     IrLocation, NotGeneratedForm, TargetFailure, refuse_not_generated_yet, refuse_unknown_value_at,
 };
 
 use crate::type_expression::{REFUSED_TYPE, TypeContext, type_expression};
-
-/// The response shapes the target knows and does not generate yet.
-const NOT_GENERATED_SHAPES: &[&str] = &["binary", "redirect"];
 
 /// The payload shapes of a response that has a body.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -113,20 +110,10 @@ fn response_variant(
             payload_variant(response, PayloadShape::List, operation, location, context)
         }
         other => {
-            let shape_location = location.below(&["shape"]);
-            let shape = other.as_str();
-
-            context
-                .refusals
-                .push(if NOT_GENERATED_SHAPES.contains(&shape) {
-                    refuse_not_generated_yet(
-                        NotGeneratedForm::ResponseShape,
-                        &format!("A '{shape}' response"),
-                        &shape_location,
-                    )
-                } else {
-                    refuse_unknown_value_at(&shape_location, shape)
-                });
+            context.refusals.push(refuse_response_shape(
+                other.as_str(),
+                &location.below(&["shape"]),
+            ));
 
             Ok(REFUSED_TYPE.to_owned())
         }
