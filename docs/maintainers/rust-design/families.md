@@ -9,7 +9,7 @@ Two phases, in this order; each family follows the one it links to or imports.
 | Phase | Family | Library crate | Target crates (modules of the library in brackets) | Function lines |
 |---|---|---|---|---|
 | TypeScript | ts (the reference) | `family-typescript` (81) | `gen-ts` (949) | 1,030 |
-| | validators | `family-validators` (1,000) | `gen-zod` (226), `gen-yup` (321), `gen-class-validator` (556) | 2,103 |
+| | validators | `family-validators` (179), its plan part in `seampact-plan` (821) | `gen-zod` (226), `gen-yup` (321), `gen-class-validator` (556) | 2,103 |
 | | node-server | `family-node-server` (3,337 with its two modules) | `gen-fastify` (256), `gen-nestjs` (358), `gen-nextjs` (89), `gen-adonis` (225), `gen-msw` (556), [hono], [express] | 4,821 |
 | | fetch-client | `family-fetch-client` (850 with its module) | `gen-fetch` (297), [axios] | 1,147 |
 | | front-queries | `family-front-queries` (1,027) | `gen-react` (922), `gen-vue` (561), `gen-angular` (587) | 3,097 |
@@ -18,7 +18,7 @@ Two phases, in this order; each family follows the one it links to or imports.
 | | python | `family-python` (2,537), `family-django` (456) | `gen-fastapi` (518), `gen-drf` (1,285), `gen-ninja` (355) | 5,151 non-blank |
 | | jvm | none | `gen-spring-boot` (2,843 non-blank, Kotlin writing Java) | 2,843 non-blank |
 
-- The TypeScript phase totals 12,232 function lines, the 34 of `seampact-plan` included. The code-model phase totals 14,893 non-blank lines of PHP, Python and Kotlin (`families/native.tsv`). Runtime packages are excluded (they stay in their language, like every runtime), and so are the native CLI entry points (layer 3.5).
+- The TypeScript phase totals 12,232 function lines, the 34 of the four `seampact-plan` helpers included; a plan part is counted in its family's row. The code-model phase totals 14,893 non-blank lines of PHP, Python and Kotlin (`families/native.tsv`). Runtime packages are excluded (they stay in their language, like every runtime), and so are the native CLI entry points (layer 3.5).
 - **Order.** `ts` provides the `types` link every server and client case reads, `validators` the link every server reads, and `node-server` imports `validators` (9 imports). `fetch-client` provides the `client` link the fronts read. The code-model phase starts after the last TypeScript family. Inside it, PHP comes first: `family-php` holds the most complete copy of the shared planning (`KeptForms.php` 1,042 lines against 528 in Python and 397 in Kotlin).
 - **First family.** `codegen-ts` is the reference. A later family copies its shape, not the probe's: the probe holds its metadata inline and switches instances (`UnsupportedKindSwitch`, `PROBES: [&dyn Generator; 3]`). Those are oracle devices, not patterns.
 - **Waits, each refused by name.**
@@ -41,7 +41,7 @@ Two phases, in this order; each family follows the one it links to or imports.
 - **Routes.** Route order, path segments, and the segments a router cannot read. Each router's syntax is data: a `RouterSyntax` const in the framework row (parameter form, what it refuses), passed to the plan function. This replaces `node-server/route-order.ts` and `path-segment-refusals.ts`, and the routes half of `RouteHelpers.php` and `route_helpers.py`.
 - **Headers.** Identity, fingerprint, response and client-filled headers.
 - **Paging.** The paging entry, the success reader's page facts, the next-page rule.
-- **Validation rules.** `validators/type-plan`, `schema-plan`, `operation-input-plan`, `validators-plan`, `integer-step` and `wire-name-check`: what every validator library checks, whatever its syntax. `rules-option` is the validators options parser (`parseValidatorsOptions`, codes `options.*`): it stays in `family-validators`.
+- **Validation rules.** `validators/type-plan`, `schema-plan`, `operation-input-plan`, `validators-plan`, `integer-step` and `wire-name-check`: what every validator library checks, whatever its syntax. `rules-option` is the validators options parser (`parseValidatorsOptions`, codes `options.*`): it stays in `family-validators`. So does `layout`, whose `planValidatorsLayout` names the TypeScript exports: the family plans the layout first and passes it to `plan_validators`, which keeps it in the plan; the `ValidatorsLayout` type is the plan's.
 - **Queries.** `front-queries/query-plan`, with the client descriptor and the `infinite` option as arguments; its warnings (`paging.infinite.skipped`) are returned as the TypeScript returns them.
 - **Shared target options.** Typed values with `Deserialize` (`ResponsesMode`, `FrameworkEtagMode`, `CompressionOption`, ...). Each family's `Options` names the fields it takes, typed with them. Options are shared field by field, never through `#[serde(flatten)]`: flatten loses the pointer and turns an unknown key into `options.invalid` (spike).
 - **The four language-neutral `codegen-core` helpers**: `client-filled-headers`, `query-list-wire`, `not-generated-forms`, and `mounted-base-paths`, which moves out of `crates/generate/src/mounted_base_paths.rs` (a family cannot reach `seampact-generate`).
@@ -261,7 +261,7 @@ What exists: the `steps` CLI cases, the `generated` token comparison and its nor
 | Brief | Crates (TSV briefs) | Function lines | Reached by |
 |---|---|---|---|
 | T1 | `gen-ts` | 949 | every `family-ts-*` case; the `types` link of every later case |
-| V1 | `family-validators` | 1,000 | after PV: the validators plan and printing |
+| V1 | `family-validators` and the validators part of `seampact-plan` | 1,000 (179 and 821) | after PV: the validators plan and printing |
 | V2 | `gen-zod`, `gen-yup`, `gen-class-validator` | 1,103 | `family-zod-*`, `-yup-*`, `-class-validator-*` |
 | N1, N2, N3, N4 | `family-node-server` briefs 1 to 4, after PN | 937, 987, 947, 466 | N4 ends with the hono and express modules: `family-hono-*`, `family-express-*` |
 | S1 | `gen-fastify`, `gen-nestjs`, `gen-nextjs`, `gen-adonis` | 928 | their cases |
