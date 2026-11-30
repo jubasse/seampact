@@ -1,0 +1,19 @@
+{
+  "operations": {
+    "listTags": {
+      "access": {
+        "kind": "public",
+        "reason": "test fixture",
+        "origin": {
+          "layer": "api",
+          "pointer": "/surfaces/app/routes/tags/access"
+        }
+      },
+      "callerKinds": [
+        "anonymous"
+      ],
+      "principalRequires": [],
+      "bindings": []
+    }
+  }
+}

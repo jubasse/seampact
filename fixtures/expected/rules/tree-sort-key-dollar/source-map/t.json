@@ -1,0 +1,145 @@
+{
+  "irRevision": 6,
+  "locations": {
+    "api#/api": {
+      "column": 1,
+      "endColumn": 44,
+      "endLine": 1,
+      "file": "api.yaml",
+      "line": 1
+    },
+    "api#/api/version": {
+      "column": 17,
+      "endColumn": 27,
+      "endLine": 1,
+      "file": "api.yaml",
+      "line": 1
+    },
+    "api#/conventions/paging/maxLimit": {
+      "column": 13,
+      "endColumn": 25,
+      "endLine": 4,
+      "file": "api.yaml",
+      "line": 4
+    },
+    "api#/pagings/keyed": {
+      "column": 3,
+      "endColumn": 1,
+      "endLine": 13,
+      "file": "api.yaml",
+      "line": 10
+    },
+    "api#/schemas/Note": {
+      "column": 3,
+      "endColumn": 1,
+      "endLine": 26,
+      "file": "api.yaml",
+      "line": 16
+    },
+    "api#/schemas/Note/properties/a$&b": {
+      "column": 7,
+      "endColumn": 29,
+      "endLine": 22,
+      "file": "api.yaml",
+      "line": 22
+    },
+    "api#/schemas/Note/properties/c$$d": {
+      "column": 7,
+      "endColumn": 29,
+      "endLine": 23,
+      "file": "api.yaml",
+      "line": 23
+    },
+    "api#/schemas/Note/properties/e$`f": {
+      "column": 7,
+      "endColumn": 29,
+      "endLine": 24,
+      "file": "api.yaml",
+      "line": 24
+    },
+    "api#/schemas/Note/properties/g$'h": {
+      "column": 7,
+      "endColumn": 29,
+      "endLine": 25,
+      "file": "api.yaml",
+      "line": 25
+    },
+    "api#/schemas/Note/properties/noteId": {
+      "column": 7,
+      "endColumn": 17,
+      "endLine": 20,
+      "file": "api.yaml",
+      "line": 20
+    },
+    "api#/schemas/Note/properties/text": {
+      "column": 7,
+      "endColumn": 29,
+      "endLine": 21,
+      "file": "api.yaml",
+      "line": 21
+    },
+    "api#/surfaces/app": {
+      "column": 3,
+      "endColumn": 1,
+      "endLine": 37,
+      "file": "api.yaml",
+      "line": 28
+    },
+    "api#/surfaces/app/routes/tags/access": {
+      "column": 9,
+      "endColumn": 43,
+      "endLine": 35,
+      "file": "api.yaml",
+      "line": 35
+    },
+    "api#/surfaces/app/routes/tags/item": {
+      "column": 9,
+      "endColumn": 19,
+      "endLine": 34,
+      "file": "api.yaml",
+      "line": 34
+    },
+    "api#/surfaces/app/routes/tags/ops/list": {
+      "column": 16,
+      "endColumn": 83,
+      "endLine": 36,
+      "file": "api.yaml",
+      "line": 36
+    },
+    "api#/surfaces/app/routes/tags/ops/list/paging": {
+      "column": 24,
+      "endColumn": 37,
+      "endLine": 36,
+      "file": "api.yaml",
+      "line": 36
+    },
+    "api#/surfaces/app/routes/tags/ops/list/sortable/0": {
+      "column": 50,
+      "endColumn": 56,
+      "endLine": 36,
+      "file": "api.yaml",
+      "line": 36
+    },
+    "api#/surfaces/app/routes/tags/ops/list/sortable/1": {
+      "column": 58,
+      "endColumn": 64,
+      "endLine": 36,
+      "file": "api.yaml",
+      "line": 36
+    },
+    "api#/surfaces/app/routes/tags/ops/list/sortable/2": {
+      "column": 66,
+      "endColumn": 72,
+      "endLine": 36,
+      "file": "api.yaml",
+      "line": 36
+    },
+    "api#/surfaces/app/routes/tags/ops/list/sortable/3": {
+      "column": 74,
+      "endColumn": 80,
+      "endLine": 36,
+      "file": "api.yaml",
+      "line": 36
+    }
+  }
+}
