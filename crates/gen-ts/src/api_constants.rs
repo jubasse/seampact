@@ -7,9 +7,10 @@ use std::collections::HashMap;
 
 use indexmap::IndexMap;
 use seampact_family_typescript::type_script_identifier;
-use seampact_ir::{ContractIr, derivation_ids::CACHE_ETAG};
+use seampact_ir::ContractIr;
 use seampact_json::{JsonValue, stringify_json};
 use seampact_naming::{Name, Role, split_name};
+use seampact_plan::is_answered_by_boundary;
 use seampact_target::{IrLocation, Refusal, TargetFailure, refuse_inconsistent_ir};
 
 use crate::http_reason_phrases::reason_phrase;
@@ -99,11 +100,7 @@ fn status_constant_entries(
         let location = IrLocation::operation_location(operation_index, operation.id.clone());
 
         for (response_index, response) in operation.responses.iter().enumerate() {
-            if response
-                .derived_from
-                .as_ref()
-                .is_some_and(|derived| derived.derivation == CACHE_ETAG)
-            {
+            if is_answered_by_boundary(response) {
                 continue;
             }
 

@@ -5,16 +5,16 @@
 use seampact_family_typescript::require_name;
 use seampact_ir::{
     ContractIr, HandlerResultMember, Operation, PagingStyle, Response, ResponseShape,
-    derivation_ids::CACHE_ETAG,
 };
-use seampact_plan::{refuse_page_without_paging_style, refuse_response_without_body};
+use seampact_plan::{
+    JSON_MEDIA_TYPE, is_answered_by_boundary, refuse_page_without_paging_style,
+    refuse_response_without_body,
+};
 use seampact_target::{
     IrLocation, NotGeneratedForm, TargetFailure, refuse_not_generated_yet, refuse_unknown_value_at,
 };
 
 use crate::type_expression::{REFUSED_TYPE, TypeContext, type_expression};
-
-const JSON_MEDIA: &str = "application/json";
 
 /// The response shapes the target knows and does not generate yet.
 const NOT_GENERATED_SHAPES: &[&str] = &["binary", "redirect"];
@@ -53,11 +53,7 @@ pub fn operation_output_declaration(
     let mut variants: Vec<String> = Vec::new();
 
     for (index, response) in operation.responses.iter().enumerate() {
-        if response
-            .derived_from
-            .as_ref()
-            .is_some_and(|derived| derived.derivation == CACHE_ETAG)
-        {
+        if is_answered_by_boundary(response) {
             continue;
         }
 
@@ -167,7 +163,7 @@ fn payload_variant(
 ) -> Result<String, TargetFailure> {
     let status = format!("status: {};", response.status);
 
-    if response.media.as_deref() != Some(JSON_MEDIA) {
+    if response.media.as_deref() != Some(JSON_MEDIA_TYPE) {
         context.refusals.push(refuse_not_generated_yet(
             NotGeneratedForm::ResponseMedia,
             &format!(

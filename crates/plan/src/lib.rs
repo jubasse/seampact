@@ -3,6 +3,7 @@
 //! A family calls these functions from its own `generate`, where its TypeScript calls the
 //! library function, and merges their refusals as its TypeScript does.
 
+mod boundary_answers;
 mod client_filled_headers;
 mod inconsistent_ir;
 mod mounted_base_paths;
@@ -10,6 +11,7 @@ mod not_generated_forms;
 mod query_list_wire;
 pub mod refusal_code;
 
+pub use boundary_answers::{JSON_MEDIA_TYPE, is_answered_by_boundary};
 pub use client_filled_headers::{ClientFilledHeaders, FilledIdempotency, client_filled_headers_of};
 pub use inconsistent_ir::{
     refuse_duplicate_headers, refuse_page_without_paging_style, refuse_response_without_body,
