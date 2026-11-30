@@ -1,4 +1,4 @@
-src/planned_names.rs#require_name	packages/core/codegen-core/src/planned-names.ts#requireName
+../target/src/required_name.rs#require_name	packages/core/codegen-core/src/planned-names.ts#requireName
 src/planned_names.rs#declared_type_identifier	packages/core/codegen-core/src/planned-names.ts#declaredTypeIdentifier
 src/planned_names.rs#type_script_identifier	packages/core/codegen-core/src/planned-names.ts#typeScriptIdentifier
 src/planned_names.rs#new	packages/core/codegen-core/src/planned-names.ts#ExportNames.constructor

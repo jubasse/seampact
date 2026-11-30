@@ -28,6 +28,7 @@ mod parse_options;
 mod refusal;
 pub mod refusal_code;
 mod registry;
+mod required_name;
 mod target_failure;
 mod unknown_value;
 
@@ -84,5 +85,6 @@ pub use registry::{
     EXEC_USE, FIRST_PARTY_TARGETS, FirstPartyTarget, Registry, TargetLookupCode,
     TargetLookupProblem,
 };
+pub use required_name::require_name;
 pub use target_failure::TargetFailure;
 pub use unknown_value::refuse_unknown_value;

@@ -2,7 +2,7 @@
 //! with the unwrapped payload; the boundary adds the envelope and the derived headers, and
 //! answers the derived 304.
 
-use seampact_family_typescript::{require_name, union_or_never};
+use seampact_family_typescript::union_or_never;
 use seampact_ir::{
     ContractIr, HandlerResultMember, Operation, PagingStyle, Response, ResponseShape,
 };
@@ -12,6 +12,7 @@ use seampact_plan::{
 };
 use seampact_target::{
     IrLocation, NotGeneratedForm, TargetFailure, refuse_not_generated_yet, refuse_unknown_value_at,
+    require_name,
 };
 
 use crate::type_expression::{REFUSED_TYPE, TypeContext, type_expression};

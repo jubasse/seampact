@@ -1,9 +1,11 @@
 //! The schemas module: one type per enum and one per schema, used for every direction the schema
 //! has (no slice form depends on the direction).
 
-use seampact_family_typescript::{literal_union, property_key, require_name};
+use seampact_family_typescript::{literal_union, property_key};
 use seampact_ir::{Enum, KnownSchemaRef, ObjectSchema, Property, TypeUse};
-use seampact_target::{IrLocation, NotGeneratedForm, TargetFailure, refuse_not_generated_yet};
+use seampact_target::{
+    IrLocation, NotGeneratedForm, TargetFailure, refuse_not_generated_yet, require_name,
+};
 
 use crate::type_expression::{TypeContext, type_expression};
 

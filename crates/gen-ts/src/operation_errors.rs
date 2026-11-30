@@ -1,9 +1,9 @@
 //! The errors type of an operation: one object per declared error, or `never`.
 
-use seampact_family_typescript::{require_name, string_literal, union_or_never};
+use seampact_family_typescript::{string_literal, union_or_never};
 use seampact_ir::Operation;
 use seampact_plan::refuse_undeclared_error_code;
-use seampact_target::{IrLocation, TargetFailure};
+use seampact_target::{IrLocation, TargetFailure, require_name};
 
 use crate::type_expression::{REFUSED_TYPE, TypeContext, schema_type_reference};
 
