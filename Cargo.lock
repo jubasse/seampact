@@ -2337,6 +2337,8 @@ dependencies = [
 name = "seampact-plan"
 version = "2.0.0"
 dependencies = [
+ "indexmap",
+ "seampact-diagnostics",
  "seampact-ir",
  "seampact-target",
 ]
