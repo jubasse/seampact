@@ -2231,6 +2231,7 @@ dependencies = [
  "indexmap",
  "seampact-diagnostics",
  "seampact-ir",
+ "seampact-js",
  "seampact-json",
  "seampact-pass-tree-nodes",
  "seampact-pass-tree-schemas",
