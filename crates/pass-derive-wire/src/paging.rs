@@ -276,9 +276,10 @@ fn write_sort(
     Ok(())
 }
 
-// A name template with the key at its first placeholder only, as `String.replace` does.
+// A name template with the key at its first placeholder only, as `String.replace` does, `$`
+// patterns in the key included.
 fn keyed_name(template: &str, key: &str) -> String {
-    template.replacen(KEY_PLACEHOLDER, key, 1)
+    seampact_js::replace_first(template, KEY_PLACEHOLDER, key)
 }
 
 // The sort values a style accepts, each a string of exactly the declared keys (ADR 0003 section 9
@@ -408,5 +409,11 @@ mod tests {
             keyed_name("order[{key}]{key}", "createdAt"),
             "order[createdAt]{key}"
         );
+    }
+
+    #[test]
+    fn a_keyed_name_substitutes_the_dollar_patterns_of_a_key() {
+        assert_eq!(keyed_name("order[{key}]", "a$&b"), "order[a{key}b]");
+        assert_eq!(keyed_name("order[{key}]", "a$$b"), "order[a$b]");
     }
 }

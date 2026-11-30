@@ -4,8 +4,9 @@
 //! direction parameter. The IR types the same values as patterns; TypeScript gets the union.
 
 use indexmap::IndexMap;
+use seampact_family_typescript::string_literal;
 use seampact_ir::{Operation, PagingParamPlacement, PagingParamStyle, PagingRole};
-use seampact_json::{JsonValue, stringify_json};
+use seampact_js::replace_first;
 use seampact_target::{IrLocation, refuse_unknown_value_at};
 
 use crate::operation_output::paging_style_of;
@@ -78,7 +79,7 @@ pub fn sort_param_types(
         PagingParamStyle::Keyed => {
             for key in &keys {
                 types.insert(
-                    role.name.replacen(KEY_PLACEHOLDER, key, 1),
+                    replace_first(&role.name, KEY_PLACEHOLDER, key),
                     directions.clone(),
                 );
             }
@@ -92,13 +93,9 @@ pub fn sort_param_types(
         }
         PagingParamStyle::Unknown(value) => {
             context.refusals.push(refuse_unknown_value_at(
-                &IrLocation::root().below(&[
-                    "pagings",
-                    style.id.as_str(),
-                    "request",
-                    &role_index.to_string(),
-                    "style",
-                ]),
+                &IrLocation::paging_location(style.id.as_str())
+                    .below_index("request", role_index)
+                    .below(&["style"]),
                 value.as_str(),
             ));
         }
@@ -110,7 +107,7 @@ pub fn sort_param_types(
 fn union<Value: AsRef<str>>(values: &[Value]) -> String {
     let literals: Vec<String> = values
         .iter()
-        .map(|value| stringify_json(&JsonValue::text(value.as_ref())))
+        .map(|value| string_literal(value.as_ref()))
         .collect();
 
     literals.join(" | ")

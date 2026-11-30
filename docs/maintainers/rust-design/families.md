@@ -26,7 +26,7 @@ Two phases, in this order; each family follows the one it links to or imports.
 | Left out | Where it lands | Until then |
 |---|---|---|
 | A short id whose family is not built | its family's last brief | `config.target.not-built` (generators.md section 3) |
-| The blank-line and width rules of ADR 0031 "Bytes that change once" | once per family after parity, one PR per language | Prettier's settings for TypeScript; the 1.x layout for the code-model languages |
+| The blank-line and width rules of ADR 0031 "Bytes that change once" | once per family after parity, one PR per language | Prettier's default settings for TypeScript (`seampact-format` sets `printWidth` 80 over oxc's defaults, which match Prettier 3's otherwise); the 1.x layout for the code-model languages |
 | `exec`, and whether its protocol carries a plan | 2.0.0 feature after parity | `config.target.exec-not-available`; an `exec` generator does its own planning until then |
 | The `format` config key | 2.0.0 feature after parity | as generators.md section 1 |
 | The runtimes (`@seampact/server-runtime`, the front runtime, the PHP, Python and Spring runtimes) | not ported: generated code imports them | unchanged packages |
@@ -159,6 +159,7 @@ No `Cargo.toml` changes: a module of a library adds no crate. A framework with i
   A brief's checklist names these four. The refusal list needs no edit: it is built from the registry (section 5). `config.target.not-built` stops by itself once the registry has the id.
 - **`legacy_names` has one owner: `FIRST_PARTY_TARGETS`** (`seampact-target`). It lists every short id, built or not, and the lookup reads it already. `TargetMetadata.legacy_names` is removed. Its only reader, `crates/cli/src/oracle/generator_registry.rs`, reads `FIRST_PARTY_TARGETS` (a probe's package name is its id). A registry test requires each registered generator's id to be a `FIRST_PARTY_TARGETS` id or a probe's.
 - **Module layout of a library**: `frameworks/<id>.rs` per row, one module per printed file kind, and `refusal_code.rs`, as `gen-ts` sets them.
+- **Module layout of a target crate**: a target crate holds `target.rs` (the artefact, kind and link constants, the `static` metadata over `TargetMetadata::BASE` or the library's `const fn`, the `TargetDefinition` impl), `generate.rs` (the file list and the one refusal gate), `layout.rs` when `describe` and `generate` share planned names, one module per printed file kind, and `refusal_code.rs`. A form that a `seampact-plan` or library function already refuses is refused through that function, never through a copy.
 
 ## 5. Contract follow-ups
 
@@ -176,11 +177,11 @@ These signatures freeze in seam F, before `gen-ts`.
   - Each family crate has `pub mod refusal_code` with one `pub const` per literal code and `pub const ALL: &[&str]`.
   - The form-derived codes stay `NotGeneratedForm` (`<form>.unsupported`, `seampact-target`), and the lookup codes stay `TargetLookupCode`.
   - `TargetMetadata` gains `refusal_codes: RefusalCodeLists { own: Option<&'static [&'static str]>, shared: &'static [&'static [&'static str]] }`. `own` is the `ALL` of the target's own crate or module; `shared` holds its libraries' lists and `seampact_plan::refusal_code::ALL`. A library's `const fn` sets both from a required `FrameworkRow` field. A target that writes its metadata itself (`gen-ts`, `gen-msw`) extends `TargetMetadata::BASE`, whose `own` is `None`.
-  - `seampact-generators` has the unified-list test, from seam F. It concatenates `seampact_target`'s codes, `NotGeneratedForm::ALL`, `TargetLookupCode::ALL`, `seampact_plan::refusal_code::ALL` and the `refusal_codes` of every generator in `registry()`. It first dedupes the shared lists by identity (`std::ptr::eq` on the slices): the plan's list and a library's list repeat once per target. Then it requires each code to be unique and lowercase dotted, each registered generator's `shared` to include the plan's list, and each generator's `own` to be `Some`. `Some(&[])` is allowed: five targets have no literal code of their own (`gen-ts`, `gen-zod`, `gen-class-validator`, `gen-adonis`, `gen-vue` in the tables), so a non-empty rule would force fake codes. `Some` is the explicit declaration that cannot be forgotten. The list is built from the registry, so no hand-kept line can be missing. The troubleshooting tables (ADR 0031) read the same lists.
+  - `seampact-generators` has the unified-list test, from seam F. It concatenates `seampact_target`'s codes, `NotGeneratedForm::ALL`, `TargetLookupCode::ALL`, `seampact_plan::refusal_code::ALL` and the `refusal_codes` of every generator in `registry()`. It first dedupes the shared lists by content: the plan's list and a library's list repeat once per target, and a `const` slice has no fixed address across crates. Then it requires each code to be unique and lowercase dotted, each registered generator's `shared` to include the plan's list, and each generator's `own` to be `Some`. `Some(&[])` is allowed: a target may have no literal code of its own, so a non-empty rule would force fake codes. A code passed to `refuse_inconsistent_ir` is a literal code. One that two families refuse (`schema.ref.unresolved`, `enum.ref.unresolved`, `error.code.undeclared`, `header.name.duplicate`, `response.page.style.missing`, `response.body.missing`) lives in `seampact_plan::refusal_code` with its refusal function, never in a family's own list; `gen-ts` keeps three (`error.code.words`, `errorCode.key.duplicate`, `status.reasonPhrase.unknown`). `Some` is the explicit declaration that cannot be forgotten. The list is built from the registry, so no hand-kept line can be missing. The troubleshooting tables (ADR 0031) read the same lists.
   - Measured: the TS family sources hold 21 distinct literal `code:` strings, or 50 counting templated and constant ones. Most refusals go through `refuseNotGeneratedYet` with a form, whose code `NotGeneratedForm` already has.
 - **Internal-error arms** (input 14). A `throw new Error` in a family ports as `return Err(TargetFailure::Internal(..))` with the TypeScript's message. Measured: 27 `throw new Error` sites and 56 `throw` statements in the non-test family sources. The review's 97 counted a wider set; these tables are authoritative. At about 4 code lines each, that is about 220 lines, inside the 2 times budget.
-- **`LinkLocation::Relative.path`** (input 13) is free text from `out`. A TypeScript family writes any module specifier through `family_typescript::module_specifier_literal(specifier) -> String` (the JSON string text, a valid JavaScript string literal), never through `format!` with quotes. A code-model family writes it as the code model's string-literal node, escaped by `LanguageRules`. ADR 0031 "External generators" states the rule (this PR).
-- **Reviewed shapes taken as given** (inputs 6 and 7, landing in a fix lane): `ArtefactSet::contains(ArtefactId)` and link kinds in declaration order.
+- **`LinkLocation::Relative.path`** (input 13) is free text from `out`. A TypeScript family writes any module specifier through `family_typescript::module_specifier_literal(specifier) -> String` (the JSON string text, a valid JavaScript string literal), never through `format!` with quotes. This holds for a specifier between two of the target's own modules too (`relative_module_specifier`), so every import line has one shape. A code-model family writes it as the code model's string-literal node, escaped by `LanguageRules`. ADR 0031 "External generators" states the rule (this PR).
+- **Reviewed shapes taken as given** (inputs 6 and 7, landing in a fix lane): `ArtefactSet::is_on(ArtefactId)`, with the artefact id written once as a target's `ArtefactId` constant, and link kinds in declaration order.
 
 ### The layer 3.3 review inputs
 
@@ -191,7 +192,7 @@ These signatures freeze in seam F, before `gen-ts`.
 | 3 `parse_options` default method | section 5, seam F |
 | 4 request members, setters, the `typescript` group | section 5, seam F: private fields, one setter per member, no group |
 | 5 `GeneratedFile::json` | section 5, seam F |
-| 6 `ArtefactSet::contains(ArtefactId)`, 7 link kinds in declaration order | taken as given from the fix lane |
+| 6 `ArtefactSet::is_on(ArtefactId)`, 7 link kinds in declaration order | taken as given from the fix lane |
 | 8 refusal codes | section 5: per-family `refusal_code` modules, the unified-list test in seam F |
 | 9 the probe is not the reference | section 1 |
 | 10 per-family edits outside the crate | section 4: five, named in each brief |
@@ -208,7 +209,7 @@ What exists: the `steps` CLI cases, the `generated` token comparison and its nor
   - for each first-party target, a `steps` case per api of `fixtures/reference` (the `tasks*` apis): `generate`, then `check`;
   - its providers linked as a real app links them (servers: `ts` types and `zod` validators; fronts: `fetch` and `ts`);
   - one case per value of each enumerated option (react's query libraries, `rules`, `responses`, ...);
-  - one case per refusal fixture of `fixtures/rules` that names the target's forms.
+  - one refusal case per compile-clean golden contract whose forms the target refuses (`fixtures/golden/extensions`, `fixtures/golden/bodies`), named `family-<id>-golden-<name>`: no `fixtures/rules` fixture compiles without an error, so none reaches a target.
 
   The TS side records them; seam O reruns `family-coverage.ts` with pairs.
 - **Unbuilt families are not ported, not failures.** On a `family-*` case, a Rust `config.target.not-built` answer counts as not ported: skipped, never a match, as `HalfRun::NotPorted`. So the whole oracle stays green from wave 0. A family's last brief ends with 0 not ported for its `family-<id>-*` cases.
@@ -218,6 +219,7 @@ What exists: the `steps` CLI cases, the `generated` token comparison and its nor
   - Linking under the short id instead would shadow the real `zod`, `fastify`, `vue` or `express` package, which the compatibility check reads from `node_modules`.
   - The rewrite shifts columns on the `use` line only. A diagnostic on that line after the value needs a `differences.yaml` entry.
   - The TypeScript names the package in messages (`@seampact/codegen-zod`), the Rust the short id. Before the compare, the Rust harness maps every 1.x first-party package name in stdout and stderr to its short id, through `FIRST_PARTY_TARGETS`, as it maps the generated header. So `differences.yaml` gets no entry per message.
+  - In a family case's recorded cli-config results, the harness maps on both sides each JSON string that is exactly a 1.x first-party package name to its short id. Object keys and longer strings are left alone; none holds a package name today.
   - Files: seam O adds `crates/cli/src/oracle/family_use.rs` (the rewrite) and edits `crates/oracle/src/tool_run_cli.rs` (the not-built rule) and `crates/oracle/src/tool_subject.rs` (the stdout and stderr mapping). Seam F owns `crates/cli/src/oracle/generator_registry.rs`, `seampact-target`, `seampact-plan`, `family-typescript`, `crates/generators` and `xtask/src/deps.rs`. The two seams share no file.
 - **Probe cases and twins** stay for the run planning. A new probe case or TS twin is added only for a capability no first-party family covers (input 12). A probe case that a family case now covers is kept: it isolates the run planning.
 - **The differential check** of the layer 3.2 correctness lens, reusable per family. Seam O commits it as `scripts/oracle/differential.ts`. It runs the TypeScript `runCli` (through `tool-modules.ts`) and the Rust binary with the same argv on a clean copy of the same project, and compares the exit code, stdout, stderr and every written file (the `generated` comparison for generated files). Each family's correctness lens runs it on `examples/*` and on the option matrix of the family's options type.
@@ -254,7 +256,7 @@ What exists: the `steps` CLI cases, the `generated` token comparison and its nor
 | NC, code model (`code-model-seam`) | N5 | `code-model` (tree, api-declarations builder, printer, `LanguageRules` for PHP, Python and Java), `code-model` in the `deps` base list, the native plan parts, the split of `native.tsv` into planning, builder and idiom rows | after the last TS brief |
 | NO, native oracle | N3 | section 6, code-model phase | beside NC |
 
-**Briefs**, in gain order, about 1,000 function lines each. A brief names its rows with `rg '^<n>\t' docs/maintainers/rust-design/families/<crate>.tsv`, in the "files under" and "name file.ts:a-b" shape of `context-pack.py`. It also names the oracle command `cargo xtask oracle --tool cli 'family-<id>-*'`, the TS tests of its files, the edit checklist of section 4, and the plan part it reads.
+**Briefs**, in gain order, about 1,000 function lines each. A brief names its rows with `rg '^<n>\t' docs/maintainers/rust-design/families/<crate>.tsv`, in the "files under" and "name file.ts:a-b" shape of `context-pack.py`. It also names the oracle command `cargo xtask oracle --tool cli 'cli/family-<id>-*'` (the glob matches the case path, `cli/` included), the TS tests of its files, the edit checklist of section 4, and the plan part it reads. A server brief (N4, S1, S2) reads the case tree's stub `node_modules/@seampact/server-runtime/version.cjs` for the runtime check, and every brief reads the stub `package.json` files the compatibility check reads; the case trees hold them already.
 
 | Brief | Crates (TSV briefs) | Function lines | Reached by |
 |---|---|---|---|
@@ -285,6 +287,7 @@ At most four cargo lanes at once; one PR per brief; port lanes N2 (orchestrator.
 
 ## 10. PORTING.md and docs
 
+- PORTING.md section 2, the `s.replace` row: the Rust column becomes `seampact_js::replace_first(text, pattern, to)`, the first match only, with `$$`, `$&`, `` $` `` and `$'` in `to` substituted as JavaScript does.
 - PORTING.md section 4: the family cases and the `use` rewrite. Section 8: the gate's `deps` and `release` steps, which it ran already and the section did not list (this PR).
 - [generators](generators.md) section 9: its checklist is decided here (this PR).
 - [generators](generators.md) section 2: the plan-member line now says a family calls `seampact-plan` itself and the request has no plan member; the `exec` protocol's plan is decided with `exec` after parity (this PR).

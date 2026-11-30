@@ -7,16 +7,18 @@ use seampact_target::{
     TargetMetadata, TargetRole,
 };
 
-use crate::generate::{TYPES_ARTEFACT, generate_types};
+use crate::generate::generate_types;
 use crate::layout::{plan_types_layout, types_descriptor};
 use crate::refusal_code;
 
 /// The declaration kinds the target reads.
 const KINDS: &[&str] = &["httpOperation"];
 
+/// The artefact that switches the types on.
+pub const TYPES_ARTEFACT: ArtefactId = ArtefactId::new("types");
+
 /// The artefacts an app config can switch: the types, on by default.
-const ARTEFACTS: &[ArtefactDeclaration] =
-    &[ArtefactDeclaration::on(ArtefactId::new(TYPES_ARTEFACT))];
+const ARTEFACTS: &[ArtefactDeclaration] = &[ArtefactDeclaration::on(TYPES_ARTEFACT)];
 
 /// The kinds the target provides: the `types` link, in the `typescript` style.
 const PROVIDED: &[(LinkKind, LinkStyle)] = &[(LinkKind::Types, LinkStyle::Typescript)];

@@ -1,0 +1,197 @@
+openapi: 3.1.0
+info:
+  title: t
+  version: "1"
+x-seampact-api:
+  kind: product
+x-seampact-format: bare
+paths:
+  /v1/tags:
+    get:
+      operationId: listTags
+      parameters:
+        - name: cursor
+          in: query
+          required: false
+          style: form
+          explode: true
+          schema:
+            type: string
+        - name: order[a{key}b]
+          in: query
+          required: false
+          style: form
+          explode: true
+          schema:
+            type: string
+            pattern: ^(?:asc|desc)$
+        - name: order[c$d]
+          in: query
+          required: false
+          style: form
+          explode: true
+          schema:
+            type: string
+            pattern: ^(?:asc|desc)$
+        - name: order[eorder[f]
+          in: query
+          required: false
+          style: form
+          explode: true
+          schema:
+            type: string
+            pattern: ^(?:asc|desc)$
+        - name: order[g]h]
+          in: query
+          required: false
+          style: form
+          explode: true
+          schema:
+            type: string
+            pattern: ^(?:asc|desc)$
+      responses:
+        "200":
+          description: Success.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Note"
+        "400":
+          description: api.schema_invalid
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/api.schema_invalid"
+          x-seampact-errors:
+            - code: api.schema_invalid
+              derivedFrom: input.invalid
+        "500":
+          description: api.internal
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/api.internal"
+          x-seampact-errors:
+            - code: api.internal
+              derivedFrom: response.undeclared
+      security: []
+      x-seampact-access:
+        public: test fixture
+      x-seampact-paging:
+        style: keyed
+        position: cursor
+        roles:
+          cursor: query.cursor
+          sort: query.order[{key}]
+        maxLimit: 50
+        defaultLimit: 50
+        overLimit: reject
+        sortKeys:
+          - key: a$&b
+          - key: c$$d
+          - key: e$`f
+          - key: g$'h
+      x-seampact-maturity:
+        level: experimental
+        source: api
+components:
+  schemas:
+    ApiSchemaInvalidIssue:
+      type: object
+      properties:
+        in:
+          type: string
+          pattern: ^(?:path|query|header|body)$
+        pointer:
+          type: string
+        rule:
+          type: string
+      required:
+        - in
+        - pointer
+        - rule
+    ApiSchemaInvalidParams:
+      type: object
+      properties:
+        issues:
+          type: array
+          items:
+            $ref: "#/components/schemas/ApiSchemaInvalidIssue"
+      required:
+        - issues
+    Note:
+      type: object
+      properties:
+        noteId:
+          type: string
+        text:
+          type: string
+        a$&b:
+          type: string
+        c$$d:
+          type: string
+        e$`f:
+          type: string
+        g$'h:
+          type: string
+      required:
+        - noteId
+        - text
+    api.internal:
+      type: object
+      properties:
+        type:
+          type: string
+          const: api.internal
+        status:
+          type: integer
+          const: 500
+        detail:
+          type: string
+        instance:
+          type: string
+        code:
+          type: string
+          const: api.internal
+        nature:
+          type: string
+        traceId:
+          type: string
+      required:
+        - type
+        - status
+        - code
+        - nature
+      x-seampact-nature:
+        base: failed
+    api.schema_invalid:
+      allOf:
+        - type: object
+          properties:
+            type:
+              type: string
+              const: api.schema_invalid
+            status:
+              type: integer
+              const: 400
+            detail:
+              type: string
+            instance:
+              type: string
+            code:
+              type: string
+              const: api.schema_invalid
+            nature:
+              type: string
+            traceId:
+              type: string
+          required:
+            - type
+            - status
+            - code
+            - nature
+        - $ref: "#/components/schemas/ApiSchemaInvalidParams"
+      x-seampact-nature:
+        base: refused

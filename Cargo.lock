@@ -1998,10 +1998,12 @@ dependencies = [
  "seampact-diagnostics",
  "seampact-family-typescript",
  "seampact-ir",
+ "seampact-js",
  "seampact-json",
  "seampact-naming",
  "seampact-plan",
  "seampact-target",
+ "seampact-target-testing",
  "serde_json",
 ]
 
@@ -2231,6 +2233,7 @@ dependencies = [
  "indexmap",
  "seampact-diagnostics",
  "seampact-ir",
+ "seampact-js",
  "seampact-json",
  "seampact-pass-tree-nodes",
  "seampact-pass-tree-schemas",
@@ -2359,6 +2362,15 @@ dependencies = [
  "serde",
  "serde_json",
  "thiserror",
+]
+
+[[package]]
+name = "seampact-target-testing"
+version = "2.0.0"
+dependencies = [
+ "seampact-ir",
+ "seampact-target",
+ "serde_json",
 ]
 
 [[package]]

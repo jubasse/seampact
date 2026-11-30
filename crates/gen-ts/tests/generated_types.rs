@@ -1,90 +1,30 @@
 //! The `ts` target's forms the oracle's `family-ts-*` cases do not reach, on the reference
 //! contract with one edit each.
 
-use std::error::Error;
-
-use seampact_gen_ts::TS;
+use seampact_gen_ts::{TS, TYPES_ARTEFACT};
 use seampact_ir::ContractIr;
 use seampact_json::JsonValue;
 use seampact_target::{
-    ArtefactSet, Descriptor, GenerateRequest, Generated, Generator, Refusal, TargetFailure,
+    ArtefactSet, Descriptor, GenerateRequest, Generated, Generator, TargetFailure,
+};
+use seampact_target_testing::{
+    TestResult, file_text, json_at_mut, json_items_at_mut, operation_index, reference_ir_with,
+    refusals_of,
 };
 use serde_json::{Value, json};
 
-type TestResult<Output = ()> = Result<Output, Box<dyn Error>>;
-
-const TASKS_IR: &str = concat!(
-    env!("CARGO_MANIFEST_DIR"),
-    "/../../fixtures/expected/reference/ir/tasks.json"
-);
-
-const TYPES_ARTEFACT: &str = "types";
-
-/// The reference `tasks` contract after `edit`, as a decoded IR.
-fn tasks_ir(edit: impl FnOnce(&mut Value) -> TestResult) -> TestResult<ContractIr> {
-    let text = std::fs::read_to_string(TASKS_IR)?;
-    let mut document: Value = serde_json::from_str(&text)?;
-
-    edit(&mut document)?;
-
-    Ok(ContractIr::from_json_text(&document.to_string())?)
-}
-
-fn at<'document>(
-    document: &'document mut Value,
-    pointer: &str,
-) -> TestResult<&'document mut Value> {
-    document
-        .pointer_mut(pointer)
-        .ok_or_else(|| format!("the IR has no {pointer}").into())
-}
-
-fn items_at<'document>(
-    document: &'document mut Value,
-    pointer: &str,
-) -> TestResult<&'document mut Vec<Value>> {
-    at(document, pointer)?
-        .as_array_mut()
-        .ok_or_else(|| format!("{pointer} is no array").into())
-}
-
-fn operation_index(document: &Value, operation_id: &str) -> TestResult<usize> {
-    document
-        .get("operations")
-        .and_then(Value::as_array)
-        .and_then(|operations| {
-            operations
-                .iter()
-                .position(|operation| operation.get("id") == Some(&json!(operation_id)))
-        })
-        .ok_or_else(|| format!("the IR has no operation {operation_id}").into())
-}
+/// The reference contract every test edits.
+const TASKS_API: &str = "tasks";
 
 fn generate_types(ir: &ContractIr) -> Result<Generated, TargetFailure> {
-    let artefacts = ArtefactSet::new([TYPES_ARTEFACT.to_owned()]);
+    let artefacts = ArtefactSet::new([TYPES_ARTEFACT.as_str().to_owned()]);
 
     TS.generate(&GenerateRequest::new(ir).with_artefacts(&artefacts))
 }
 
-fn refusals_of(failure: TargetFailure) -> TestResult<Vec<Refusal>> {
-    match failure {
-        TargetFailure::Refused(refused) => Ok(refused.0),
-        TargetFailure::Internal(error) => Err(format!("expected refusals, got {error}").into()),
-    }
-}
-
-fn file_text(generated: &Generated, path: &str) -> TestResult<String> {
-    generated
-        .files
-        .iter()
-        .find(|file| file.path == path)
-        .map(|file| file.contents.clone())
-        .ok_or_else(|| format!("the target wrote no {path}").into())
-}
-
 /// Replaces the sort role of `listTasks` and the query parameters its style sends.
 fn with_sort_role(document: &mut Value, role: &Value, parameter_names: &[&str]) -> TestResult {
-    let roles = items_at(document, "/pagings/cursor/request")?;
+    let roles = json_items_at_mut(document, "/pagings/cursor/request")?;
     let sort_index = roles
         .iter()
         .position(|candidate| candidate.get("role") == Some(&json!("sort")))
@@ -93,7 +33,7 @@ fn with_sort_role(document: &mut Value, role: &Value, parameter_names: &[&str]) 
     roles.splice(sort_index..=sort_index, [role.clone()]);
 
     let list = operation_index(document, "listTasks")?;
-    let query = items_at(document, &format!("/operations/{list}/params/query"))?;
+    let query = json_items_at_mut(document, &format!("/operations/{list}/params/query"))?;
     let sort_parameter = query
         .iter()
         .find(|parameter| parameter.get("name") == Some(&json!("sort")))
@@ -134,8 +74,8 @@ fn text_header(name: &str) -> Value {
 
 #[test]
 fn a_nullable_opaque_property_generates_as_the_unknown_value_it_already_is() -> TestResult {
-    let ir = tasks_ir(|document| {
-        let properties = items_at(document, "/schemas/PaymentEvent/properties")?;
+    let ir = reference_ir_with(TASKS_API, |document| {
+        let properties = json_items_at_mut(document, "/schemas/PaymentEvent/properties")?;
         let data = properties
             .iter_mut()
             .find(|property| property.get("name") == Some(&json!("data")))
@@ -156,10 +96,10 @@ fn a_nullable_opaque_property_generates_as_the_unknown_value_it_already_is() -> 
 #[test]
 fn a_response_header_the_route_writes_itself_is_refused_by_name() -> TestResult {
     let mut created_index = 0;
-    let ir = tasks_ir(|document| {
+    let ir = reference_ir_with(TASKS_API, |document| {
         created_index = operation_index(document, "createTask")?;
 
-        let headers = items_at(
+        let headers = json_items_at_mut(
             document,
             &format!("/operations/{created_index}/responses/0/headers"),
         )?;
@@ -206,10 +146,10 @@ fn a_response_header_the_route_writes_itself_is_refused_by_name() -> TestResult 
 
 #[test]
 fn two_error_codes_whose_words_give_one_error_code_key_are_refused_by_name() -> TestResult {
-    let ir = tasks_ir(|document| {
-        let not_found = at(document, "/errors/api.not_found")?.clone();
+    let ir = reference_ir_with(TASKS_API, |document| {
+        let not_found = json_at_mut(document, "/errors/api.not_found")?.clone();
 
-        at(document, "/errors")?["api.notFound"] = not_found;
+        json_at_mut(document, "/errors")?["api.notFound"] = not_found;
 
         Ok(())
     })?;
@@ -231,9 +171,9 @@ fn two_error_codes_whose_words_give_one_error_code_key_are_refused_by_name() -> 
 #[test]
 fn a_status_without_a_registered_reason_phrase_is_refused_by_name() -> TestResult {
     let mut get_index = 0;
-    let ir = tasks_ir(|document| {
+    let ir = reference_ir_with(TASKS_API, |document| {
         get_index = operation_index(document, "getTask")?;
-        *at(
+        *json_at_mut(
             document,
             &format!("/operations/{get_index}/responses/0/status"),
         )? = json!(299);
@@ -262,7 +202,7 @@ fn a_status_without_a_registered_reason_phrase_is_refused_by_name() -> TestResul
 
 #[test]
 fn a_pair_sort_parameter_takes_a_declared_key_and_a_direction_only() -> TestResult {
-    let ir = tasks_ir(|document| {
+    let ir = reference_ir_with(TASKS_API, |document| {
         with_sort_role(
             document,
             &json!({ "in": "query", "role": "sort", "name": "sort", "style": "pair" }),
@@ -283,7 +223,7 @@ fn a_pair_sort_parameter_takes_a_declared_key_and_a_direction_only() -> TestResu
 #[test]
 fn a_keyed_sort_parameter_takes_a_direction_per_key_and_replaces_the_first_placeholder_only()
 -> TestResult {
-    let ir = tasks_ir(|document| {
+    let ir = reference_ir_with(TASKS_API, |document| {
         with_sort_role(
             document,
             &json!({ "in": "query", "role": "sort", "name": "sort[{key}]{key}", "style": "keyed" }),
@@ -303,8 +243,8 @@ fn a_keyed_sort_parameter_takes_a_direction_per_key_and_replaces_the_first_place
 
 #[test]
 fn a_page_styles_handler_results_are_typed_beside_the_items() -> TestResult {
-    let ir = tasks_ir(|document| {
-        *at(document, "/pagings/cursor/handlerResult")? =
+    let ir = reference_ir_with(TASKS_API, |document| {
+        *json_at_mut(document, "/pagings/cursor/handlerResult")? =
             json!(["nextCursor", "previousCursor", "total", "more"]);
 
         Ok(())
@@ -327,10 +267,10 @@ fn a_page_styles_handler_results_are_typed_beside_the_items() -> TestResult {
 #[test]
 fn two_headers_that_differ_only_by_a_non_ascii_case_are_declared_twice() -> TestResult {
     let mut search_index = 0;
-    let ir = tasks_ir(|document| {
+    let ir = reference_ir_with(TASKS_API, |document| {
         search_index = operation_index(document, "searchTasks")?;
 
-        let headers = items_at(
+        let headers = json_items_at_mut(
             document,
             &format!("/operations/{search_index}/params/header"),
         )?;
@@ -365,13 +305,13 @@ fn two_headers_that_differ_only_by_a_non_ascii_case_are_declared_twice() -> Test
 
 #[test]
 fn an_integer_like_schema_id_leads_the_descriptor_in_ascending_order() -> TestResult {
-    let ir = tasks_ir(|document| {
+    let ir = reference_ir_with(TASKS_API, |document| {
         for (id, words) in [("10", ["numbered", "ten"]), ("2", ["numbered", "two"])] {
-            let mut schema = at(document, "/schemas/PaymentEvent")?.clone();
+            let mut schema = json_at_mut(document, "/schemas/PaymentEvent")?.clone();
 
             schema["id"] = json!(id);
             schema["name"]["segments"] = json!(words);
-            at(document, "/schemas")?[id] = schema;
+            json_at_mut(document, "/schemas")?[id] = schema;
         }
 
         Ok(())

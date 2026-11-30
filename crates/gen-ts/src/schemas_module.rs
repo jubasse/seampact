@@ -1,9 +1,8 @@
 //! The schemas module: one type per enum and one per schema, used for every direction the schema
 //! has (no slice form depends on the direction).
 
-use seampact_family_typescript::{property_key, require_name};
+use seampact_family_typescript::{literal_union, property_key, require_name};
 use seampact_ir::{Enum, KnownSchemaRef, ObjectSchema, Property, TypeUse};
-use seampact_json::{JsonValue, stringify_json};
 use seampact_target::{IrLocation, NotGeneratedForm, TargetFailure, refuse_not_generated_yet};
 
 use crate::type_expression::{TypeContext, type_expression};
@@ -62,7 +61,7 @@ fn enum_declaration(
     declaration: &Enum,
     context: &mut TypeContext<'_>,
 ) -> Result<String, TargetFailure> {
-    let location = IrLocation::root().below(&["enums", enum_id]);
+    let location = IrLocation::enum_location(enum_id);
 
     if declaration.code_names.is_some() {
         context.refusals.push(refuse_not_generated_yet(
@@ -80,17 +79,8 @@ fn enum_declaration(
         ));
     }
 
-    let values: Vec<String> = declaration
-        .values
-        .iter()
-        .map(|value| stringify_json(&JsonValue::text(value)))
-        .collect();
     let type_name = require_name(&context.layout.enum_type_names, enum_id)?;
-    let union = if values.is_empty() {
-        "never".to_owned()
-    } else {
-        values.join(" | ")
-    };
+    let union = literal_union(&declaration.values);
 
     Ok(format!("export type {type_name} = {union};"))
 }
@@ -106,7 +96,7 @@ fn object_declaration(
     for (index, property) in schema.properties.iter().enumerate() {
         members.push(property_member(
             property,
-            &location.below(&["properties", &index.to_string()]),
+            &location.below_index("properties", index),
             context,
         )?);
     }

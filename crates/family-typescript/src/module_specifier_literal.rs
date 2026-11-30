@@ -1,16 +1,12 @@
 //! A module specifier as a JavaScript string literal.
 
-use seampact_json::write_json_string;
+use crate::string_literal::string_literal;
 
 /// `specifier` as a quoted string literal of an `import` or `export` line: its JSON string text,
 /// which is a valid JavaScript string literal whatever the specifier holds.
 #[must_use]
 pub fn module_specifier_literal(specifier: &str) -> String {
-    let mut literal = String::new();
-
-    write_json_string(&mut literal, specifier);
-
-    literal
+    string_literal(specifier)
 }
 
 #[cfg(test)]

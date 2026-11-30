@@ -6,10 +6,10 @@
 use std::collections::HashMap;
 
 use indexmap::IndexMap;
-use seampact_family_typescript::type_script_identifier;
-use seampact_ir::{ContractIr, derivation_ids::CACHE_ETAG};
-use seampact_json::{JsonValue, stringify_json};
+use seampact_family_typescript::{string_literal, type_script_identifier};
+use seampact_ir::ContractIr;
 use seampact_naming::{Name, Role, split_name};
+use seampact_plan::is_answered_by_boundary;
 use seampact_target::{IrLocation, Refusal, TargetFailure, refuse_inconsistent_ir};
 
 use crate::http_reason_phrases::reason_phrase;
@@ -68,7 +68,7 @@ fn constant_declaration(
         .map(|entry| {
             let value = match &entry.value {
                 ConstantValue::Status(status) => status.to_string(),
-                ConstantValue::ErrorCode(code) => stringify_json(&JsonValue::text(code)),
+                ConstantValue::ErrorCode(code) => string_literal(code),
             };
 
             format!("{}: {value},", entry.key)
@@ -99,18 +99,16 @@ fn status_constant_entries(
         let location = IrLocation::operation_location(operation_index, operation.id.clone());
 
         for (response_index, response) in operation.responses.iter().enumerate() {
-            if response
-                .derived_from
-                .as_ref()
-                .is_some_and(|derived| derived.derivation == CACHE_ETAG)
-            {
+            if is_answered_by_boundary(response) {
                 continue;
             }
 
             if !status_locations.contains_key(&response.status) {
                 status_locations.insert(
                     response.status,
-                    location.below(&["responses", &response_index.to_string(), "status"]),
+                    location
+                        .below_index("responses", response_index)
+                        .below(&["status"]),
                 );
             }
         }
@@ -129,7 +127,7 @@ fn status_constant_entries(
             if !status_locations.contains_key(&status) {
                 status_locations.insert(
                     status,
-                    IrLocation::root().below(&["errors", error.code.as_str(), "http", "status"]),
+                    IrLocation::error_location(error.code.as_str()).below(&["http", "status"]),
                 );
             }
         }
@@ -184,7 +182,7 @@ fn error_code_constant_entries(
 
     for code in ir.errors.keys() {
         let code = code.as_str();
-        let location = IrLocation::root().below(&["errors", code]);
+        let location = IrLocation::error_location(code);
         let words = split_name(code);
 
         if words.is_empty() {

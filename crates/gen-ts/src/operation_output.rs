@@ -2,23 +2,19 @@
 //! with the unwrapped payload; the boundary adds the envelope and the derived headers, and
 //! answers the derived 304.
 
-use seampact_family_typescript::require_name;
+use seampact_family_typescript::{require_name, union_or_never};
 use seampact_ir::{
     ContractIr, HandlerResultMember, Operation, PagingStyle, Response, ResponseShape,
-    derivation_ids::CACHE_ETAG,
+};
+use seampact_plan::{
+    JSON_MEDIA_TYPE, is_answered_by_boundary, refuse_page_without_paging_style,
+    refuse_response_shape, refuse_response_without_body,
 };
 use seampact_target::{
-    IrLocation, NotGeneratedForm, TargetFailure, refuse_inconsistent_ir, refuse_not_generated_yet,
-    refuse_unknown_value_at,
+    IrLocation, NotGeneratedForm, TargetFailure, refuse_not_generated_yet, refuse_unknown_value_at,
 };
 
-use crate::refusal_code;
 use crate::type_expression::{REFUSED_TYPE, TypeContext, type_expression};
-
-const JSON_MEDIA: &str = "application/json";
-
-/// The response shapes the target knows and does not generate yet.
-const NOT_GENERATED_SHAPES: &[&str] = &["binary", "redirect"];
 
 /// The payload shapes of a response that has a body.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -54,28 +50,20 @@ pub fn operation_output_declaration(
     let mut variants: Vec<String> = Vec::new();
 
     for (index, response) in operation.responses.iter().enumerate() {
-        if response
-            .derived_from
-            .as_ref()
-            .is_some_and(|derived| derived.derivation == CACHE_ETAG)
-        {
+        if is_answered_by_boundary(response) {
             continue;
         }
 
         variants.push(response_variant(
             response,
             operation,
-            &location.below(&["responses", &index.to_string()]),
+            &location.below_index("responses", index),
             context,
         )?);
     }
 
     let type_name = &require_name(&context.layout.operation_type_names, &operation.id)?.output;
-    let union = if variants.is_empty() {
-        "never".to_owned()
-    } else {
-        variants.join(" | ")
-    };
+    let union = union_or_never(&variants);
 
     Ok(format!(
         "/** The union of the operation's success responses, as its handler returns them. */\nexport type {type_name} = {union};"
@@ -105,33 +93,43 @@ fn response_variant(
 
     match &response.shape {
         ResponseShape::Empty => Ok(format!("{{ {status} }}")),
-        ResponseShape::Item => {
-            payload_variant(response, PayloadShape::Item, operation, location, context)
-        }
-        ResponseShape::Table => {
-            payload_variant(response, PayloadShape::Table, operation, location, context)
-        }
-        ResponseShape::Page => {
-            payload_variant(response, PayloadShape::Page, operation, location, context)
-        }
-        ResponseShape::List => {
-            payload_variant(response, PayloadShape::List, operation, location, context)
-        }
+        ResponseShape::Item => payload_variant(
+            response,
+            &status,
+            PayloadShape::Item,
+            operation,
+            location,
+            context,
+        ),
+        ResponseShape::Table => payload_variant(
+            response,
+            &status,
+            PayloadShape::Table,
+            operation,
+            location,
+            context,
+        ),
+        ResponseShape::Page => payload_variant(
+            response,
+            &status,
+            PayloadShape::Page,
+            operation,
+            location,
+            context,
+        ),
+        ResponseShape::List => payload_variant(
+            response,
+            &status,
+            PayloadShape::List,
+            operation,
+            location,
+            context,
+        ),
         other => {
-            let shape_location = location.below(&["shape"]);
-            let shape = other.as_str();
-
-            context
-                .refusals
-                .push(if NOT_GENERATED_SHAPES.contains(&shape) {
-                    refuse_not_generated_yet(
-                        NotGeneratedForm::ResponseShape,
-                        &format!("A '{shape}' response"),
-                        &shape_location,
-                    )
-                } else {
-                    refuse_unknown_value_at(&shape_location, shape)
-                });
+            context.refusals.push(refuse_response_shape(
+                other.as_str(),
+                &location.below(&["shape"]),
+            ));
 
             Ok(REFUSED_TYPE.to_owned())
         }
@@ -154,21 +152,20 @@ fn refuse_handler_headers(
                 "The response header '{}', written by the route,",
                 header.name
             ),
-            &location.below(&["headers", &index.to_string()]),
+            &location.below_index("headers", index),
         ));
     }
 }
 
 fn payload_variant(
     response: &Response,
+    status: &str,
     shape: PayloadShape,
     operation: &Operation,
     location: &IrLocation,
     context: &mut TypeContext<'_>,
 ) -> Result<String, TargetFailure> {
-    let status = format!("status: {};", response.status);
-
-    if response.media.as_deref() != Some(JSON_MEDIA) {
+    if response.media.as_deref() != Some(JSON_MEDIA_TYPE) {
         context.refusals.push(refuse_not_generated_yet(
             NotGeneratedForm::ResponseMedia,
             &format!(
@@ -180,11 +177,9 @@ fn payload_variant(
     }
 
     let Some(body) = &response.body else {
-        context.refusals.push(refuse_inconsistent_ir(
-            refusal_code::RESPONSE_BODY_MISSING,
-            &format!("A '{}' response has no body", shape.as_str()),
-            location,
-        ));
+        context
+            .refusals
+            .push(refuse_response_without_body(shape.as_str(), location));
 
         return Ok(REFUSED_TYPE.to_owned());
     };
@@ -210,11 +205,9 @@ fn page_result(
     context: &mut TypeContext<'_>,
 ) -> String {
     let Some(style) = paging_style_of(operation, context.ir) else {
-        context.refusals.push(refuse_inconsistent_ir(
-            refusal_code::RESPONSE_PAGE_STYLE_MISSING,
-            "A page response has no paging style",
-            location,
-        ));
+        context
+            .refusals
+            .push(refuse_page_without_paging_style(location));
 
         return REFUSED_TYPE.to_owned();
     };
@@ -222,12 +215,8 @@ fn page_result(
     let mut members: Vec<String> = Vec::new();
 
     for (index, member) in style.handler_result.iter().enumerate() {
-        let member_location = IrLocation::root().below(&[
-            "pagings",
-            style.id.as_str(),
-            "handlerResult",
-            &index.to_string(),
-        ]);
+        let member_location =
+            IrLocation::paging_location(style.id.as_str()).below_index("handlerResult", index);
 
         if let Some(declaration) = handler_result_member(member) {
             members.push(declaration.to_owned());
