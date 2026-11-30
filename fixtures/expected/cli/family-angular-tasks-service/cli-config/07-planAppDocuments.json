@@ -1,0 +1,81 @@
+{
+  "function": "planAppDocuments",
+  "args": [
+    {
+      "file": "<root>/seampact.config.yaml",
+      "outDir": "<root>/src/__generated__",
+      "sources": {
+        "contract": {
+          "kind": "path",
+          "directory": "<root>/contract"
+        }
+      },
+      "entries": [
+        {
+          "entry": {
+            "id": "types",
+            "use": "@seampact/codegen-ts",
+            "apis": [
+              "tasksService"
+            ]
+          },
+          "root": "<root>/src/__generated__/types"
+        },
+        {
+          "entry": {
+            "id": "client",
+            "use": "@seampact/codegen-fetch",
+            "apis": [
+              "tasksService"
+            ],
+            "link": {
+              "types": "types"
+            }
+          },
+          "root": "<root>/src/__generated__/client"
+        },
+        {
+          "entry": {
+            "id": "queries",
+            "use": "@seampact/codegen-angular",
+            "apis": [
+              "tasksService"
+            ],
+            "options": {
+              "query": "fetch"
+            },
+            "link": {
+              "client": "client"
+            }
+          },
+          "root": "<root>/src/__generated__/queries"
+        }
+      ]
+    },
+    {
+      "types": "provider",
+      "client": "client",
+      "queries": "client"
+    },
+    [
+      {
+        "source": "contract",
+        "api": "tasksService",
+        "documents": []
+      },
+      {
+        "source": "contract",
+        "api": "tasks",
+        "documents": [
+          "full",
+          "public"
+        ]
+      }
+    ]
+  ],
+  "result": {
+    "status": "planned",
+    "documents": []
+  },
+  "step": 1
+}

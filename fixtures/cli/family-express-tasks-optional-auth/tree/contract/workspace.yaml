@@ -1,0 +1,4 @@
+workspace:
+  apis:
+    tasksOptionalAuth: ./tasks-optional-auth/api.yaml
+  shared: ./shared/base.yaml

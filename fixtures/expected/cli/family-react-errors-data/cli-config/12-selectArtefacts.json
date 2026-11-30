@@ -1,0 +1,72 @@
+{
+  "function": "selectArtefacts",
+  "args": [
+    {
+      "id": "queries",
+      "use": "@seampact/codegen-react",
+      "apis": [
+        "tasks"
+      ],
+      "options": {
+        "query": "tanstack",
+        "errors": "data"
+      },
+      "link": {
+        "client": "client"
+      }
+    },
+    {
+      "metadata": {
+        "packageName": "@seampact/codegen-react",
+        "packageVersion": "1.1.0",
+        "role": "client",
+        "irSupport": {
+          "irVersions": [
+            1
+          ],
+          "irRevision": 6,
+          "kinds": [
+            "httpOperation"
+          ],
+          "features": []
+        },
+        "artefacts": [
+          {
+            "id": "queries",
+            "defaultOn": true
+          },
+          {
+            "id": "hooks",
+            "defaultOn": true,
+            "needs": [
+              "queries"
+            ]
+          },
+          {
+            "id": "itemsOf",
+            "defaultOn": false,
+            "needs": [
+              "queries"
+            ]
+          }
+        ],
+        "consumes": {
+          "client": {
+            "styles": [
+              "fetch"
+            ]
+          }
+        },
+        "provides": {}
+      }
+    }
+  ],
+  "result": {
+    "status": "selected",
+    "artefacts": [
+      "queries",
+      "hooks"
+    ]
+  },
+  "step": 2
+}

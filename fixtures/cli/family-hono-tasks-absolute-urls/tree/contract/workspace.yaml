@@ -1,0 +1,4 @@
+workspace:
+  apis:
+    tasksAbsoluteUrls: ./tasks-absolute-urls/api.yaml
+  shared: ./shared/base.yaml

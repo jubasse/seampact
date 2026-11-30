@@ -10,10 +10,20 @@ export const TOOL_TABLES_DIR = "docs/maintainers/rust-design/cli-and-tools";
 /** The per-crate tables of the generator layer; a crate may have a table here and in `TOOL_TABLES_DIR`. */
 export const GENERATOR_TABLES_DIR = "docs/maintainers/rust-design/generators";
 
-const TABLE_DIRECTORIES = [TOOL_TABLES_DIR, GENERATOR_TABLES_DIR];
+/** The per-crate tables of the generator families (layer 3.4); their file column is relative to `FAMILY_SOURCES_ROOT`. */
+export const FAMILY_TABLES_DIR = "docs/maintainers/rust-design/families";
 
 /** The root the file column of a tool table is relative to. */
 export const TOOL_SOURCES_ROOT = "packages/core";
+/** The root the file column of a family table is relative to. */
+export const FAMILY_SOURCES_ROOT = "packages";
+
+const TABLE_DIRECTORIES = [
+  { directory: TOOL_TABLES_DIR, sourcesRoot: TOOL_SOURCES_ROOT },
+  { directory: GENERATOR_TABLES_DIR, sourcesRoot: TOOL_SOURCES_ROOT },
+  { directory: FAMILY_TABLES_DIR, sourcesRoot: FAMILY_SOURCES_ROOT },
+];
+
 /** The module a crate keeps while some of its functions wait for a later brief. */
 export const NOT_PORTED_MODULE = "src/not_ported.rs";
 
@@ -274,8 +284,8 @@ function checkPendingLines(
 }
 
 /**
- * Once a crate's trace has a line, every TypeScript file of its tables (the tools layer's and the generator
- * layer's) has one too, so a file left out of the first brief cannot hide a stub. An empty trace is a crate not
+ * Once a crate's trace has a line, every TypeScript file of its tables (the tools layer's, the generator layer's and
+ * the families') has one too, so a file left out of the first brief cannot hide a stub. An empty trace is a crate not
  * started.
  */
 function checkToolTableFiles(
@@ -289,12 +299,12 @@ function checkToolTableFiles(
   const crateName = crateDirectory.split("/").at(-1) ?? crateDirectory;
   const tracedFiles = new Set(lines.map((line) => line.typeScriptFile));
 
-  return TABLE_DIRECTORIES.flatMap((directory) => {
+  return TABLE_DIRECTORIES.flatMap(({ directory, sourcesRoot }) => {
     const tablePath = join(root, directory, `${crateName}.tsv`);
 
     if (!existsSync(tablePath)) return [];
 
-    return toolTableFiles(readFileSync(tablePath, "utf8"))
+    return toolTableFiles(readFileSync(tablePath, "utf8"), sourcesRoot)
       .filter((file) => !tracedFiles.has(file))
       .map(
         (file) =>
@@ -303,8 +313,8 @@ function checkToolTableFiles(
   });
 }
 
-/** The distinct TypeScript files of a tool table, relative to the repository root. */
-function toolTableFiles(tableText: string): string[] {
+/** The distinct TypeScript files of a table whose file column is relative to `sourcesRoot`, relative to the repository root. */
+function toolTableFiles(tableText: string, sourcesRoot: string): string[] {
   const files = new Set<string>();
 
   for (const row of tableText.split("\n")) {
@@ -313,7 +323,7 @@ function toolTableFiles(tableText: string): string[] {
 
     if (columns[0] === TOOL_TABLE_HEADER || file === undefined || file === "") continue;
 
-    files.add(`${TOOL_SOURCES_ROOT}/${file}`);
+    files.add(`${sourcesRoot}/${file}`);
   }
 
   return [...files];

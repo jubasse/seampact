@@ -18,6 +18,7 @@ use crate::tool_compare::{line_mismatches, unparsable, written_mismatches};
 use crate::tool_discovery::{ToolCaseKind, ToolCasePath};
 use crate::tool_outputs::{CaseOutcome, ComparedOutput, below, output_file};
 use crate::tool_run::{ToolRun, read_json};
+use crate::tool_subject::with_short_ids;
 use crate::{
     CliCase, CliCommand, CliStep, ExpectedWrittenFile, OracleError, OutputKind, RecordedUnit,
     SubjectAnswer, Tool, ToolTally, Transcript, read_cli_case, read_expected_transcript,
@@ -26,6 +27,9 @@ use crate::{
 
 /// The recorded function whose result holds a bundle manifest.
 const FETCH_BUNDLE_FUNCTION: &str = "fetchBundle";
+
+/// The code of the answer a build gives for a first-party target whose family is not ported yet.
+const NOT_BUILT_CODE: &str = "config.target.not-built";
 
 /// The version of the Rust build, which its outputs may name.
 const RUST_VERSION: &str = env!("CARGO_PKG_VERSION");
@@ -84,6 +88,9 @@ impl ToolRun<'_> {
             }
 
             match self.subject.cli(cli_case, command, root) {
+                SubjectAnswer::Ported(transcript) if answers_not_built(cli_case, &transcript) => {
+                    return Ok(Some(CaseOutcome::NotPorted));
+                }
                 SubjectAnswer::Ported(_) => {}
                 SubjectAnswer::NotPorted => return Ok(Some(CaseOutcome::NotPorted)),
                 SubjectAnswer::InternalError { message } => {
@@ -110,6 +117,9 @@ impl ToolRun<'_> {
         let expected = read_expected_transcript(&transcript_path, &expected_text)?;
 
         let transcript = match self.subject.cli(cli_case, command, root) {
+            SubjectAnswer::Ported(transcript) if answers_not_built(cli_case, &transcript) => {
+                return Ok(CaseOutcome::NotPorted);
+            }
             SubjectAnswer::Ported(transcript) => transcript,
             SubjectAnswer::NotPorted => return Ok(CaseOutcome::NotPorted),
             SubjectAnswer::InternalError { message } => {
@@ -117,9 +127,18 @@ impl ToolRun<'_> {
             }
         };
 
+        let packages = self.subject.first_party_packages();
         let root_text = root.as_str();
-        let stdout = without_rust_version(&transcript.stdout.replace(root_text, ROOT_TOKEN));
-        let stderr = without_rust_version(&transcript.stderr.replace(root_text, ROOT_TOKEN));
+        let stdout = with_short_ids(
+            &without_rust_version(&transcript.stdout.replace(root_text, ROOT_TOKEN)),
+            &packages,
+        );
+        let stderr = with_short_ids(
+            &without_rust_version(&transcript.stderr.replace(root_text, ROOT_TOKEN)),
+            &packages,
+        );
+        let expected_stdout = with_short_ids(&expected.stdout, &packages);
+        let expected_stderr = with_short_ids(&expected.stderr, &packages);
         let removed = in_utf16_order(&transcript.removed);
 
         let short_id_of = |package_name: &str| self.subject.target_short_id(package_name);
@@ -132,11 +151,11 @@ impl ToolRun<'_> {
             ),
             (
                 OutputKind::CliStdout,
-                below("/stdout", line_mismatches(&expected.stdout, &stdout)),
+                below("/stdout", line_mismatches(&expected_stdout, &stdout)),
             ),
             (
                 OutputKind::CliStderr,
-                below("/stderr", line_mismatches(&expected.stderr, &stderr)),
+                below("/stderr", line_mismatches(&expected_stderr, &stderr)),
             ),
             (
                 OutputKind::CliFiles,
@@ -573,6 +592,14 @@ fn run_root_of(case: &CliCase) -> Result<RunRoot, OracleError> {
     })
 }
 
+/// Whether the Rust build answered a family case with the refusal of a target it has not built:
+/// the case is not ported yet, never a match or a difference.
+fn answers_not_built(case: &CliCase, transcript: &Transcript) -> bool {
+    case.is_family()
+        && (transcript.stdout.contains(NOT_BUILT_CODE)
+            || transcript.stderr.contains(NOT_BUILT_CODE))
+}
+
 fn exit_mismatches(expected_exit: i32, transcript: &Transcript) -> Vec<Mismatch> {
     if expected_exit == transcript.exit {
         return Vec::new();
@@ -624,6 +651,8 @@ fn in_utf16_order(paths: &[String]) -> Vec<String> {
 
 #[cfg(test)]
 mod tests {
+    use camino::Utf8PathBuf;
+
     use super::*;
 
     #[test]
@@ -634,6 +663,57 @@ mod tests {
 
         assert_eq!(normalized["manifest"]["compiler"], Value::Null);
         assert_eq!(without_manifest_compiler(result.clone(), false), result);
+    }
+
+    fn family_case(path: &str) -> CliCase {
+        CliCase {
+            path: path.to_owned(),
+            directory: Utf8PathBuf::from("x"),
+            steps: Vec::new(),
+            form: crate::CliCaseForm::Steps,
+            cache_directory: ".cache".to_owned(),
+            allow_local: None,
+        }
+    }
+
+    fn answer_with_stderr(stderr: &str) -> Transcript {
+        Transcript {
+            exit: 1,
+            stdout: String::new(),
+            stderr: stderr.to_owned(),
+            written: IndexMap::new(),
+            removed: Vec::new(),
+        }
+    }
+
+    #[test]
+    fn a_not_built_answer_of_a_family_case_is_not_ported() {
+        let answer = answer_with_stderr("error config.target.not-built: the target 'zod'\n");
+
+        assert!(answers_not_built(
+            &family_case("cli/family-zod-tasks"),
+            &answer
+        ));
+    }
+
+    #[test]
+    fn a_not_built_answer_of_another_case_stays_a_comparison() {
+        let answer = answer_with_stderr("error config.target.not-built: the target 'zod'\n");
+
+        assert!(!answers_not_built(
+            &family_case("cli/generate-documents-app"),
+            &answer
+        ));
+    }
+
+    #[test]
+    fn another_answer_of_a_family_case_is_compared() {
+        let answer = answer_with_stderr("error config.target.renamed: the target\n");
+
+        assert!(!answers_not_built(
+            &family_case("cli/family-zod-tasks"),
+            &answer
+        ));
     }
 
     #[test]

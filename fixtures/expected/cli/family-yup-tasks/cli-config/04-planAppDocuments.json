@@ -1,0 +1,45 @@
+{
+  "function": "planAppDocuments",
+  "args": [
+    {
+      "file": "<root>/seampact.config.yaml",
+      "outDir": "<root>/src/__generated__",
+      "sources": {
+        "contract": {
+          "kind": "path",
+          "directory": "<root>/contract"
+        }
+      },
+      "entries": [
+        {
+          "entry": {
+            "id": "validators",
+            "use": "@seampact/codegen-yup",
+            "apis": [
+              "tasks"
+            ]
+          },
+          "root": "<root>/src/__generated__/validators"
+        }
+      ]
+    },
+    {
+      "validators": "provider"
+    },
+    [
+      {
+        "source": "contract",
+        "api": "tasks",
+        "documents": [
+          "full",
+          "public"
+        ]
+      }
+    ]
+  ],
+  "result": {
+    "status": "planned",
+    "documents": []
+  },
+  "step": 1
+}

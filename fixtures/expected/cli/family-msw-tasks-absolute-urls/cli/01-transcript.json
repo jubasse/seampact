@@ -1,0 +1,7 @@
+{
+  "exit": 1,
+  "stdout": "",
+  "stderr": "tasks-absolute-urls/api.yaml:2: wire.urls.absolute.unsupported: entry 'mocks', api 'tasksAbsoluteUrls': Absolute URLs is not generated yet. (IR member '/api/wire/urls') Fix: Ask the user first: set `conventions.urls` to `relative`. Docs: https://jubasse.github.io/seampact/troubleshooting/generate/#every-node-target\n",
+  "written": {},
+  "removed": []
+}

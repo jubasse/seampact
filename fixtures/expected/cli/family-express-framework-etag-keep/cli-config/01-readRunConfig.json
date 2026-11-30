@@ -1,0 +1,64 @@
+{
+  "function": "readRunConfig",
+  "args": [
+    "<root>/seampact.config.yaml",
+    "seampact.config.yaml",
+    null
+  ],
+  "result": {
+    "status": "read",
+    "run": {
+      "kind": "app",
+      "config": {
+        "file": "<root>/seampact.config.yaml",
+        "outDir": "<root>/src/__generated__",
+        "sources": {
+          "contract": {
+            "kind": "path",
+            "directory": "<root>/contract"
+          }
+        },
+        "entries": [
+          {
+            "entry": {
+              "id": "types",
+              "use": "@seampact/codegen-ts",
+              "apis": [
+                "tasks"
+              ]
+            },
+            "root": "<root>/src/__generated__/types"
+          },
+          {
+            "entry": {
+              "id": "validators",
+              "use": "@seampact/codegen-zod",
+              "apis": [
+                "tasks"
+              ]
+            },
+            "root": "<root>/src/__generated__/validators"
+          },
+          {
+            "entry": {
+              "id": "server",
+              "use": "@seampact/codegen-express",
+              "apis": [
+                "tasks"
+              ],
+              "options": {
+                "frameworkEtag": "keep"
+              },
+              "link": {
+                "types": "types",
+                "validators": "validators"
+              }
+            },
+            "root": "<root>/src/__generated__/server"
+          }
+        ]
+      }
+    }
+  },
+  "step": 1
+}

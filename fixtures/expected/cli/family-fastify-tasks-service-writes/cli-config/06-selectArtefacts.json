@@ -1,0 +1,88 @@
+{
+  "function": "selectArtefacts",
+  "args": [
+    {
+      "id": "server",
+      "use": "@seampact/codegen-fastify",
+      "apis": [
+        "tasksServiceWrites"
+      ],
+      "link": {
+        "types": "types",
+        "validators": "validators"
+      }
+    },
+    {
+      "metadata": {
+        "packageName": "@seampact/codegen-fastify",
+        "packageVersion": "1.1.0",
+        "role": "server",
+        "irSupport": {
+          "irVersions": [
+            1
+          ],
+          "irRevision": 6,
+          "kinds": [
+            "httpOperation"
+          ],
+          "features": []
+        },
+        "artefacts": [
+          {
+            "id": "boundary",
+            "defaultOn": true
+          },
+          {
+            "id": "index",
+            "defaultOn": true,
+            "needs": [
+              "boundary"
+            ],
+            "leftOffWithoutNeeds": true
+          },
+          {
+            "id": "validators",
+            "defaultOn": true
+          },
+          {
+            "id": "nativeDocs",
+            "defaultOn": false,
+            "needs": [
+              "boundary"
+            ]
+          }
+        ],
+        "bootChecks": [
+          "frameworkRoutes",
+          "hooks"
+        ],
+        "frameworkDocsOffFix": "remove the `@fastify/swagger` registration",
+        "consumes": {
+          "types": {
+            "styles": [
+              "typescript"
+            ]
+          },
+          "validators": {
+            "styles": [
+              "standard-schema"
+            ],
+            "optional": {
+              "ownLibrary": "ajv"
+            }
+          }
+        },
+        "provides": {}
+      }
+    }
+  ],
+  "result": {
+    "status": "selected",
+    "artefacts": [
+      "boundary",
+      "index",
+      "validators"
+    ]
+  },
+  "step": 1
+}

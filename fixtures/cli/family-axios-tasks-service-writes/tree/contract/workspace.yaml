@@ -1,0 +1,5 @@
+workspace:
+  apis:
+    tasksServiceWrites: ./tasks-service-writes/api.yaml
+    tasks: ./tasks/api.yaml
+  shared: ./shared/base.yaml

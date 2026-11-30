@@ -8,6 +8,21 @@ use crate::{
     BundleCase, CliCase, CliCommand, DiffCase, Fixture, MergeCase, RuleIdRegistry, SubjectAnswer,
 };
 
+/// The name prefix of the cases that run a generator family.
+const FAMILY_CASE_PREFIX: &str = "family-";
+
+impl CliCase {
+    /// Whether this case runs a generator family (`family-<id>-<variant>`), whose config names the
+    /// 1.x package the TypeScript side links.
+    #[must_use]
+    pub fn is_family(&self) -> bool {
+        self.path
+            .rsplit('/')
+            .next()
+            .is_some_and(|name| name.starts_with(FAMILY_CASE_PREFIX))
+    }
+}
+
 /// What emitting OpenAPI documents gave: the documents, or the refusals.
 #[derive(Debug, Clone, PartialEq)]
 pub enum OpenApiAnswer {
@@ -148,10 +163,126 @@ pub trait ToolSubject {
         root: &Utf8Path,
     ) -> SubjectAnswer<Transcript>;
 
-    /// The short id of the target a TypeScript package name names (its `legacy_names`), `None`
-    /// when no generator of the subject's registry has it.
+    /// The short id of the target a 1.x package name names (listed in `FIRST_PARTY_TARGETS`),
+    /// `None` for any other name.
     fn target_short_id(&self, package_name: &str) -> Option<String>;
+
+    /// Every 1.x first-party package name with the short id that stands for it, as
+    /// `FIRST_PARTY_TARGETS` lists them.
+    fn first_party_packages(&self) -> Vec<(String, String)>;
 
     /// The rule ids each tool crate declares.
     fn rule_id_registry(&self) -> RuleIdRegistry;
+}
+
+/// `text` with each 1.x first-party package name written as its short id, as the generated header
+/// is: the TypeScript names the package in its messages, the Rust the short id.
+///
+/// A name inside a longer name or word is left alone.
+pub(crate) fn with_short_ids(text: &str, packages: &[(String, String)]) -> String {
+    let mut rewritten = String::with_capacity(text.len());
+    let mut cursor = 0;
+
+    while let Some(rest) = text.get(cursor..).filter(|rest| !rest.is_empty()) {
+        let before = text.get(..cursor).and_then(|head| head.chars().next_back());
+        let named = packages
+            .iter()
+            .filter(|(name, _)| rest.starts_with(name.as_str()))
+            .filter(|(name, _)| is_standalone(before, rest.get(name.len()..)))
+            .max_by_key(|(name, _)| name.len());
+
+        if let Some((name, short_id)) = named {
+            rewritten.push_str(short_id);
+            cursor += name.len();
+
+            continue;
+        }
+
+        let Some(character) = rest.chars().next() else {
+            break;
+        };
+
+        rewritten.push(character);
+        cursor += character.len_utf8();
+    }
+
+    rewritten
+}
+
+/// Whether a name between `before` and `after` stands alone rather than inside a longer name.
+fn is_standalone(before: Option<char>, after: Option<&str>) -> bool {
+    let continues_before = before.is_some_and(|character| {
+        character.is_alphanumeric() || matches!(character, '_' | '-' | '@' | '/' | '.' | ':')
+    });
+    let continues_after = after
+        .and_then(|tail| tail.chars().next())
+        .is_some_and(|character| {
+            character.is_alphanumeric() || matches!(character, '_' | '-' | '/')
+        });
+
+    !continues_before && !continues_after
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn packages() -> Vec<(String, String)> {
+        [
+            ("@seampact/codegen-zod", "zod"),
+            ("@seampact/codegen-ts", "ts"),
+            ("pypi:seampact-fastapi", "fastapi"),
+        ]
+        .into_iter()
+        .map(|(name, id)| (name.to_owned(), id.to_owned()))
+        .collect()
+    }
+
+    #[test]
+    fn a_package_name_in_a_message_becomes_its_short_id() {
+        let text =
+            "the target '@seampact/codegen-zod' and @seampact/codegen-ts, pypi:seampact-fastapi.";
+
+        assert_eq!(
+            with_short_ids(text, &packages()),
+            "the target 'zod' and ts, fastapi."
+        );
+    }
+
+    #[test]
+    fn a_name_inside_a_longer_name_stays() {
+        let text = "@seampact/codegen-zod-extra x@seampact/codegen-ts @seampact/codegen-zod/dist";
+
+        assert_eq!(with_short_ids(text, &packages()), text);
+    }
+
+    #[test]
+    fn a_short_id_text_is_unchanged() {
+        let text = "the target 'zod' is not built";
+
+        assert_eq!(with_short_ids(text, &packages()), text);
+    }
+
+    #[test]
+    fn multibyte_text_around_a_name_is_kept() {
+        let text = "é « @seampact/codegen-ts » ü";
+
+        assert_eq!(with_short_ids(text, &packages()), "é « ts » ü");
+    }
+
+    #[test]
+    fn a_case_is_a_family_case_by_the_name_of_its_directory() {
+        let case = |path: &str| CliCase {
+            path: path.to_owned(),
+            directory: Utf8Path::new("x").to_owned(),
+            steps: Vec::new(),
+            form: crate::CliCaseForm::Steps,
+            cache_directory: ".cache".to_owned(),
+            allow_local: None,
+        };
+
+        assert!(case("cli/family-zod-tasks").is_family());
+        assert!(!case("cli/generate-documents-app").is_family());
+        assert!(!case("cli/not-family-zod").is_family());
+    }
 }

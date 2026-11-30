@@ -1,0 +1,6 @@
+outDir: src/__generated__
+sources:
+  contract: { path: ./contract }
+targets:
+  - {"id":"types","use":"@seampact/codegen-ts","apis":["tasksDevices"]}
+  - {"id":"client","use":"@seampact/codegen-axios","apis":["tasksDevices"],"link":{"types":"types"}}

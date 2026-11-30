@@ -1,0 +1,7 @@
+{
+  "exit": 1,
+  "stdout": "",
+  "stderr": "tasks-split-sort/api.yaml:10: paging.sort.style.unsupported: entry 'server', api 'tasksSplitSort': The sort style 'split' is not generated yet. (IR member '/pagings/githubPages/request/2/style') Fix: Ask the user first: set the paging style's sort to `style: signed`, or remove the operations that use the style from `operations`. Docs: https://jubasse.github.io/seampact/troubleshooting/generate/#node-servers\n",
+  "written": {},
+  "removed": []
+}

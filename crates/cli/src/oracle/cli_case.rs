@@ -11,6 +11,7 @@ use seampact_oracle::{
 };
 
 use crate::oracle::failed_answer::failed_answer;
+use crate::oracle::family_use::rewrite_first_party_uses;
 use crate::oracle::generator_registry::oracle_registry;
 use crate::run_cli::run_command_with;
 
@@ -62,6 +63,12 @@ pub(crate) fn cli_answer(
     command: &CliCommand,
     root: &Utf8Path,
 ) -> SubjectAnswer<Transcript> {
+    if case.is_family()
+        && let Err(message) = rewrite_first_party_uses(root)
+    {
+        return SubjectAnswer::InternalError { message };
+    }
+
     let before = match files_under(root) {
         Ok(files) => files,
         Err(message) => return SubjectAnswer::InternalError { message },
@@ -119,7 +126,7 @@ pub(crate) fn cli_answer(
 
 /// Every file under `root` by its `/`-separated path relative to `root`, sorted by path; the git
 /// source the harness built is not the command's.
-fn files_under(root: &Utf8Path) -> Result<BTreeMap<String, Vec<u8>>, String> {
+pub(super) fn files_under(root: &Utf8Path) -> Result<BTreeMap<String, Vec<u8>>, String> {
     let mut files = BTreeMap::new();
     let mut directories = vec![root.to_path_buf()];
 

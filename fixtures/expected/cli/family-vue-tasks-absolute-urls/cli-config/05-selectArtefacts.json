@@ -1,0 +1,71 @@
+{
+  "function": "selectArtefacts",
+  "args": [
+    {
+      "id": "queries",
+      "use": "@seampact/codegen-vue",
+      "apis": [
+        "tasksAbsoluteUrls"
+      ],
+      "options": {
+        "query": "tanstack"
+      },
+      "link": {
+        "client": "client"
+      }
+    },
+    {
+      "metadata": {
+        "packageName": "@seampact/codegen-vue",
+        "packageVersion": "1.1.0",
+        "role": "client",
+        "irSupport": {
+          "irVersions": [
+            1
+          ],
+          "irRevision": 6,
+          "kinds": [
+            "httpOperation"
+          ],
+          "features": []
+        },
+        "artefacts": [
+          {
+            "id": "queries",
+            "defaultOn": true
+          },
+          {
+            "id": "composables",
+            "defaultOn": true,
+            "needs": [
+              "queries"
+            ]
+          },
+          {
+            "id": "itemsOf",
+            "defaultOn": false,
+            "needs": [
+              "queries"
+            ]
+          }
+        ],
+        "consumes": {
+          "client": {
+            "styles": [
+              "fetch"
+            ]
+          }
+        },
+        "provides": {}
+      }
+    }
+  ],
+  "result": {
+    "status": "selected",
+    "artefacts": [
+      "queries",
+      "composables"
+    ]
+  },
+  "step": 1
+}

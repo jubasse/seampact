@@ -13,10 +13,10 @@ use seampact_cli_config::{
 use seampact_json::{JsonObject, JsonValue, items_of, object_of, text_of};
 use seampact_oracle::{ROOT_TOKEN, RecordedAnswer, RecordedToolCall, SubjectAnswer};
 use seampact_paths::node_path;
-use seampact_target::TargetRole;
+use seampact_target::{TargetLookupCode, TargetRole};
 
 use super::cli_config::{answer, malformed_call, refused_json};
-use crate::oracle::generator_registry::oracle_registry;
+use crate::oracle::generator_registry::{oracle_registry, short_id_of_package};
 use crate::oracle::json::array_of;
 
 /// The recorded `selectArtefacts(entry, target)`: the target is found by the package name its
@@ -33,10 +33,17 @@ pub(super) fn select_artefacts_answer(call: &RecordedToolCall) -> SubjectAnswer<
     let Some(package_name) = package_name else {
         return malformed_call(call);
     };
-    let Ok(generator) = oracle_registry().lookup(package_name) else {
-        return internal(format!(
-            "no generator of the oracle's registry is {package_name}"
-        ));
+    let use_name = short_id_of_package(package_name).unwrap_or_else(|| package_name.to_owned());
+    let generator = match oracle_registry().lookup(&use_name) {
+        Ok(generator) => generator,
+        Err(problem) if problem.code == TargetLookupCode::NotBuilt => {
+            return SubjectAnswer::NotPorted;
+        }
+        Err(_) => {
+            return internal(format!(
+                "no generator of the oracle's registry is {package_name}"
+            ));
+        }
     };
     let entry = match TargetEntrySettings::from_json(entry) {
         Ok(entry) => entry,

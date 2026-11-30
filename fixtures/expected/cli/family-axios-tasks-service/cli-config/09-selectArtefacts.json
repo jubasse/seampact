@@ -1,0 +1,57 @@
+{
+  "function": "selectArtefacts",
+  "args": [
+    {
+      "id": "client",
+      "use": "@seampact/codegen-axios",
+      "apis": [
+        "tasksService"
+      ],
+      "link": {
+        "types": "types"
+      }
+    },
+    {
+      "metadata": {
+        "packageName": "@seampact/codegen-axios",
+        "packageVersion": "1.1.0",
+        "role": "client",
+        "irSupport": {
+          "irVersions": [
+            1
+          ],
+          "irRevision": 6,
+          "kinds": [
+            "httpOperation"
+          ],
+          "features": []
+        },
+        "artefacts": [
+          {
+            "id": "client",
+            "defaultOn": true
+          }
+        ],
+        "consumes": {
+          "types": {
+            "styles": [
+              "typescript"
+            ]
+          }
+        },
+        "provides": {
+          "client": {
+            "style": "fetch"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "selected",
+    "artefacts": [
+      "client"
+    ]
+  },
+  "step": 2
+}

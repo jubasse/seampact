@@ -1,0 +1,7 @@
+{
+  "exit": 1,
+  "stdout": "",
+  "stderr": "tasks-split-sort/api.yaml:40: mock.page.fact.unsupported: entry 'mocks', api 'tasksSplitSort': A page fact 'next' the handler result does not give in operation 'listNotes' is not generated yet. (IR member '/operations/0/paging') Fix: Remove the operation from the MSW entry's `operations`, or ask the user first to use a paging style whose page facts the handler result gives. Docs: https://jubasse.github.io/seampact/troubleshooting/generate/#clients\n",
+  "written": {},
+  "removed": []
+}

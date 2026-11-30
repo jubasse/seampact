@@ -1,0 +1,75 @@
+{
+  "function": "selectArtefacts",
+  "args": [
+    {
+      "id": "server",
+      "use": "@seampact/codegen-nextjs",
+      "apis": [
+        "tasksService"
+      ],
+      "link": {
+        "types": "types",
+        "validators": "validators"
+      }
+    },
+    {
+      "metadata": {
+        "packageName": "@seampact/codegen-nextjs",
+        "packageVersion": "1.1.0",
+        "role": "server",
+        "irSupport": {
+          "irVersions": [
+            1
+          ],
+          "irRevision": 6,
+          "kinds": [
+            "httpOperation"
+          ],
+          "features": []
+        },
+        "artefacts": [
+          {
+            "id": "boundary",
+            "defaultOn": true
+          },
+          {
+            "id": "index",
+            "defaultOn": true,
+            "needs": [
+              "boundary"
+            ],
+            "leftOffWithoutNeeds": true
+          }
+        ],
+        "bootChecks": [
+          "frameworkRoutes",
+          "hooks"
+        ],
+        "frameworkDocsOffFix": "this framework writes no document of its own; remove the key",
+        "importSpecifiers": "extensionless",
+        "exclusiveBasePaths": true,
+        "consumes": {
+          "types": {
+            "styles": [
+              "typescript"
+            ]
+          },
+          "validators": {
+            "styles": [
+              "standard-schema"
+            ]
+          }
+        },
+        "provides": {}
+      }
+    }
+  ],
+  "result": {
+    "status": "selected",
+    "artefacts": [
+      "boundary",
+      "index"
+    ]
+  },
+  "step": 2
+}

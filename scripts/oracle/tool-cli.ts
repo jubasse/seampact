@@ -19,6 +19,7 @@ import {
 } from "./cli-steps.ts";
 import { type ExpectedFiles, jsonText } from "./expected-text.ts";
 import { buildGitSource, GIT_SOURCE_DIRECTORY, GIT_SOURCE_REPOSITORY } from "./git-source.ts";
+import { isFamilyCase, linkFirstPartyTargets } from "./first-party-targets.ts";
 import { linkProbeGenerators } from "./probe-generators.ts";
 import type { OracleTools } from "./tool-modules.ts";
 
@@ -192,7 +193,7 @@ export async function cliFiles(
     if (existsSync(join(directory, GIT_SOURCE_DIRECTORY)))
       buildGitSource(join(directory, GIT_SOURCE_DIRECTORY), root);
 
-    return await runCase(tools, root, spec);
+    return await runCase(tools, root, spec, isFamilyCase(directory));
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
@@ -225,7 +226,7 @@ async function runCommand(
   };
   const argv = step.argv.map((argument) => argument.replaceAll(ROOT_TOKEN, root));
   const { value: exit, calls } = await withEnvironment(environment, () =>
-    recordCalls(root, () => tools.runCli(argv, io)),
+    recordCalls(root, () => tools.runCli(argv, io), skip),
   );
   const after = snapshotTree(root, skip);
   const transcript = {
@@ -249,8 +250,17 @@ const stepsOf = (spec: CliSpec): CliStep[] =>
     ? spec.steps
     : [{ argv: spec.argv, ...(spec.cwd === undefined ? {} : { cwd: spec.cwd }) }];
 
-async function runCase(tools: OracleTools, root: string, spec: CliSpec): Promise<ExpectedFiles> {
-  const skip = [GIT_SOURCE_REPOSITORY, ...linkProbeGenerators(tools, root)];
+async function runCase(
+  tools: OracleTools,
+  root: string,
+  spec: CliSpec,
+  linksFirstPartyTargets: boolean,
+): Promise<ExpectedFiles> {
+  const skip = [
+    GIT_SOURCE_REPOSITORY,
+    ...linkProbeGenerators(tools, root),
+    ...(linksFirstPartyTargets ? linkFirstPartyTargets(root) : []),
+  ];
   const isStepsCase = "steps" in spec;
   const files: ExpectedFiles = new Map();
   const calls: StepCall[] = [];

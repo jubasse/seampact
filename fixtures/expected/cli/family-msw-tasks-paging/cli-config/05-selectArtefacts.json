@@ -1,0 +1,53 @@
+{
+  "function": "selectArtefacts",
+  "args": [
+    {
+      "id": "mocks",
+      "use": "@seampact/codegen-msw",
+      "apis": [
+        "tasksPaging"
+      ],
+      "link": {
+        "types": "types"
+      }
+    },
+    {
+      "metadata": {
+        "packageName": "@seampact/codegen-msw",
+        "packageVersion": "1.1.0",
+        "role": "client",
+        "irSupport": {
+          "irVersions": [
+            1
+          ],
+          "irRevision": 6,
+          "kinds": [
+            "httpOperation"
+          ],
+          "features": []
+        },
+        "artefacts": [
+          {
+            "id": "handlers",
+            "defaultOn": true
+          }
+        ],
+        "consumes": {
+          "types": {
+            "styles": [
+              "typescript"
+            ]
+          }
+        },
+        "provides": {}
+      }
+    }
+  ],
+  "result": {
+    "status": "selected",
+    "artefacts": [
+      "handlers"
+    ]
+  },
+  "step": 1
+}

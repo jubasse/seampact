@@ -1,0 +1,7 @@
+{
+  "exit": 1,
+  "stdout": "",
+  "stderr": "options.catchAll.unsupported: entry 'server', api 'tasks': The entry sets 'catchAll: false', but on Next.js the api's catch-all route file is its only route: no app route could serve a path it leaves. Fix: Remove 'catchAll' or set it to true. Docs: https://jubasse.github.io/seampact/troubleshooting/generate/\n",
+  "written": {},
+  "removed": []
+}
