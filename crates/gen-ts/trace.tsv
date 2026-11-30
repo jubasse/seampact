@@ -18,7 +18,7 @@ src/module_context.rs#operation_module_context	packages/targets/codegen-ts/src/m
 src/operation_errors.rs#operation_errors_declaration	packages/targets/codegen-ts/src/operation-errors.ts#operationErrorsDeclaration
 src/operation_input.rs#operation_input_declaration	packages/targets/codegen-ts/src/operation-input.ts#operationInputDeclaration
 src/operation_input.rs#params_type	packages/targets/codegen-ts/src/operation-input.ts#paramsType
-src/operation_input.rs#refuse_duplicate_headers	packages/targets/codegen-ts/src/operation-input.ts#refuseDuplicateHeaders
+-	packages/targets/codegen-ts/src/operation-input.ts#refuseDuplicateHeaders	merged: ../plan/src/inconsistent_ir.rs#refuse_duplicate_headers
 src/operation_input.rs#body_type	packages/targets/codegen-ts/src/operation-input.ts#bodyType
 src/operation_output.rs#operation_output_declaration	packages/targets/codegen-ts/src/operation-output.ts#operationOutputDeclaration
 src/operation_output.rs#response_variant	packages/targets/codegen-ts/src/operation-output.ts#responseVariant

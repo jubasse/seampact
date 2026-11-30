@@ -7,12 +7,11 @@ use seampact_ir::{
     ContractIr, HandlerResultMember, Operation, PagingStyle, Response, ResponseShape,
     derivation_ids::CACHE_ETAG,
 };
+use seampact_plan::{refuse_page_without_paging_style, refuse_response_without_body};
 use seampact_target::{
-    IrLocation, NotGeneratedForm, TargetFailure, refuse_inconsistent_ir, refuse_not_generated_yet,
-    refuse_unknown_value_at,
+    IrLocation, NotGeneratedForm, TargetFailure, refuse_not_generated_yet, refuse_unknown_value_at,
 };
 
-use crate::refusal_code;
 use crate::type_expression::{REFUSED_TYPE, TypeContext, type_expression};
 
 const JSON_MEDIA: &str = "application/json";
@@ -180,11 +179,9 @@ fn payload_variant(
     }
 
     let Some(body) = &response.body else {
-        context.refusals.push(refuse_inconsistent_ir(
-            refusal_code::RESPONSE_BODY_MISSING,
-            &format!("A '{}' response has no body", shape.as_str()),
-            location,
-        ));
+        context
+            .refusals
+            .push(refuse_response_without_body(shape.as_str(), location));
 
         return Ok(REFUSED_TYPE.to_owned());
     };
@@ -210,11 +207,9 @@ fn page_result(
     context: &mut TypeContext<'_>,
 ) -> String {
     let Some(style) = paging_style_of(operation, context.ir) else {
-        context.refusals.push(refuse_inconsistent_ir(
-            refusal_code::RESPONSE_PAGE_STYLE_MISSING,
-            "A page response has no paging style",
-            location,
-        ));
+        context
+            .refusals
+            .push(refuse_page_without_paging_style(location));
 
         return REFUSED_TYPE.to_owned();
     };

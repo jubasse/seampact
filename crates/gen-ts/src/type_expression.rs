@@ -4,13 +4,13 @@ use seampact_family_typescript::require_name;
 use seampact_ir::{
     ContractIr, KnownTypeUseRef, RefTypeUse, ScalarType, ScalarTypeUse, TypeUse, UnknownKeysPolicy,
 };
+use seampact_plan::{refuse_undeclared_enum, refuse_undeclared_schema};
 use seampact_target::{
-    IrLocation, NotGeneratedForm, Refusal, TargetFailure, refuse_inconsistent_ir,
-    refuse_not_generated_yet, refuse_unknown_value_at,
+    IrLocation, NotGeneratedForm, Refusal, TargetFailure, refuse_not_generated_yet,
+    refuse_unknown_value_at,
 };
 
 use crate::layout::{SCHEMAS_NAMESPACE, TypesLayout};
-use crate::refusal_code;
 
 /// Stands in for a refused form; the target writes no file once any form is refused.
 pub const REFUSED_TYPE: &str = "never";
@@ -147,11 +147,9 @@ pub fn schema_type_reference(
     context: &mut TypeContext<'_>,
 ) -> Result<String, TargetFailure> {
     if !context.ir.schemas.contains_key(schema_id) {
-        context.refusals.push(refuse_inconsistent_ir(
-            refusal_code::SCHEMA_REF_UNRESOLVED,
-            &format!("The schema '{schema_id}' is not declared"),
-            location,
-        ));
+        context
+            .refusals
+            .push(refuse_undeclared_schema(schema_id, location));
 
         return Ok(REFUSED_TYPE.to_owned());
     }
@@ -229,11 +227,9 @@ fn enum_expression(
     }
 
     if !context.ir.enums.contains_key(enum_id) {
-        context.refusals.push(refuse_inconsistent_ir(
-            refusal_code::ENUM_REF_UNRESOLVED,
-            &format!("The enum '{enum_id}' is not declared"),
-            &location.below(&["enum"]),
-        ));
+        context
+            .refusals
+            .push(refuse_undeclared_enum(enum_id, &location.below(&["enum"])));
 
         return Ok(REFUSED_TYPE.to_owned());
     }

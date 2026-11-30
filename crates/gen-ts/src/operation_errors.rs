@@ -3,9 +3,9 @@
 use seampact_family_typescript::require_name;
 use seampact_ir::Operation;
 use seampact_json::{JsonValue, stringify_json};
-use seampact_target::{IrLocation, TargetFailure, refuse_inconsistent_ir};
+use seampact_plan::refuse_undeclared_error_code;
+use seampact_target::{IrLocation, TargetFailure};
 
-use crate::refusal_code;
 use crate::type_expression::{REFUSED_TYPE, TypeContext, schema_type_reference};
 
 /// The declaration of the errors type of `operation`.
@@ -24,12 +24,8 @@ pub fn operation_errors_declaration(
         let error_location = location.below(&["errors", &index.to_string()]);
 
         let Some(declaration) = context.ir.errors.get(error.code.as_str()) else {
-            context.refusals.push(refuse_inconsistent_ir(
-                refusal_code::ERROR_CODE_UNDECLARED,
-                &format!(
-                    "The error code '{}' is not in the errors registry",
-                    error.code
-                ),
+            context.refusals.push(refuse_undeclared_error_code(
+                error.code.as_str(),
                 &error_location.below(&["code"]),
             ));
             variants.push(REFUSED_TYPE.to_owned());

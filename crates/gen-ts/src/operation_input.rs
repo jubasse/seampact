@@ -1,19 +1,16 @@
 //! The request type of an operation: `{ path, query, headers, body }`, each member present when
 //! the operation declares it.
 
-use std::collections::HashSet;
-
 use indexmap::IndexMap;
 use seampact_family_typescript::{property_key, require_name};
 use seampact_ir::{
     InputMediaType, Operation, OperationInput, PagingParamPlacement, Param, TypeUse,
 };
+use seampact_plan::refuse_duplicate_headers;
 use seampact_target::{
-    IrLocation, NotGeneratedForm, TargetFailure, refuse_inconsistent_ir, refuse_not_generated_yet,
-    refuse_unknown_value_at,
+    IrLocation, NotGeneratedForm, TargetFailure, refuse_not_generated_yet, refuse_unknown_value_at,
 };
 
-use crate::refusal_code;
 use crate::sort_param::sort_param_types;
 use crate::type_expression::{REFUSED_TYPE, TypeContext, type_expression};
 
@@ -62,7 +59,10 @@ pub fn operation_input_declaration(
     if !operation.params.header.is_empty() {
         let header_location = params_location.below(&["header"]);
 
-        refuse_duplicate_headers(&operation.params.header, &header_location, context);
+        context.refusals.extend(refuse_duplicate_headers(
+            &operation.params.header,
+            &header_location,
+        ));
 
         let sort_types = sort_param_types(operation, &PagingParamPlacement::Header, context);
         let headers = params_type(
@@ -123,31 +123,6 @@ fn params_type(
     }
 
     Ok(format!("{{\n{}\n}}", members.join("\n")))
-}
-
-fn refuse_duplicate_headers(
-    headers: &[Param],
-    location: &IrLocation,
-    context: &mut TypeContext<'_>,
-) {
-    let mut seen: HashSet<String> = HashSet::new();
-
-    for (index, header) in headers.iter().enumerate() {
-        let key = header.name.to_lowercase();
-
-        if seen.contains(&key) {
-            context.refusals.push(refuse_inconsistent_ir(
-                refusal_code::HEADER_NAME_DUPLICATE,
-                &format!(
-                    "The header '{}' is declared twice, compared without regard to case",
-                    header.name
-                ),
-                &location.below(&[&index.to_string(), "name"]),
-            ));
-        }
-
-        seen.insert(key);
-    }
 }
 
 fn body_type(
