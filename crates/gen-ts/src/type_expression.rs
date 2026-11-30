@@ -1,6 +1,6 @@
 //! A type use as a TypeScript type, and the context every module writes it in.
 
-use seampact_family_typescript::require_name;
+use seampact_family_typescript::{NEVER_TYPE, require_name};
 use seampact_ir::{
     ContractIr, KnownTypeUseRef, RefTypeUse, ScalarType, ScalarTypeUse, TypeUse, UnknownKeysPolicy,
 };
@@ -13,7 +13,7 @@ use seampact_target::{
 use crate::layout::{SCHEMAS_NAMESPACE, TypesLayout};
 
 /// Stands in for a refused form; the target writes no file once any form is refused.
-pub const REFUSED_TYPE: &str = "never";
+pub const REFUSED_TYPE: &str = NEVER_TYPE;
 
 /// The string formats the TypeScript type is a plain `string` for (ADR 0003 section 8: a
 /// JavaScript `Date` keeps milliseconds only, so `date-time` stays a string).

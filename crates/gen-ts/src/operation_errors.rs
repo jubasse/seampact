@@ -1,8 +1,7 @@
 //! The errors type of an operation: one object per declared error, or `never`.
 
-use seampact_family_typescript::require_name;
+use seampact_family_typescript::{require_name, string_literal, union_or_never};
 use seampact_ir::Operation;
-use seampact_json::{JsonValue, stringify_json};
 use seampact_plan::refuse_undeclared_error_code;
 use seampact_target::{IrLocation, TargetFailure};
 
@@ -35,10 +34,7 @@ pub fn operation_errors_declaration(
 
         let mut members = vec![
             format!("status: {};", declaration.http.status),
-            format!(
-                "code: {};",
-                stringify_json(&JsonValue::text(error.code.as_str()))
-            ),
+            format!("code: {};", string_literal(error.code.as_str())),
         ];
 
         if let Some(params) = &declaration.params {
@@ -53,11 +49,7 @@ pub fn operation_errors_declaration(
     }
 
     let type_name = &require_name(&context.layout.operation_type_names, &operation.id)?.errors;
-    let union = if variants.is_empty() {
-        "never".to_owned()
-    } else {
-        variants.join(" | ")
-    };
+    let union = union_or_never(&variants);
 
     Ok(format!("export type {type_name} = {union};"))
 }

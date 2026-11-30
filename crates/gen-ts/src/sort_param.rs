@@ -4,9 +4,9 @@
 //! direction parameter. The IR types the same values as patterns; TypeScript gets the union.
 
 use indexmap::IndexMap;
+use seampact_family_typescript::string_literal;
 use seampact_ir::{Operation, PagingParamPlacement, PagingParamStyle, PagingRole};
 use seampact_js::replace_first;
-use seampact_json::{JsonValue, stringify_json};
 use seampact_target::{IrLocation, refuse_unknown_value_at};
 
 use crate::operation_output::paging_style_of;
@@ -107,7 +107,7 @@ pub fn sort_param_types(
 fn union<Value: AsRef<str>>(values: &[Value]) -> String {
     let literals: Vec<String> = values
         .iter()
-        .map(|value| stringify_json(&JsonValue::text(value.as_ref())))
+        .map(|value| string_literal(value.as_ref()))
         .collect();
 
     literals.join(" | ")

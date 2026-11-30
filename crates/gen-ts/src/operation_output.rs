@@ -2,7 +2,7 @@
 //! with the unwrapped payload; the boundary adds the envelope and the derived headers, and
 //! answers the derived 304.
 
-use seampact_family_typescript::require_name;
+use seampact_family_typescript::{require_name, union_or_never};
 use seampact_ir::{
     ContractIr, HandlerResultMember, Operation, PagingStyle, Response, ResponseShape,
 };
@@ -63,11 +63,7 @@ pub fn operation_output_declaration(
     }
 
     let type_name = &require_name(&context.layout.operation_type_names, &operation.id)?.output;
-    let union = if variants.is_empty() {
-        "never".to_owned()
-    } else {
-        variants.join(" | ")
-    };
+    let union = union_or_never(&variants);
 
     Ok(format!(
         "/** The union of the operation's success responses, as its handler returns them. */\nexport type {type_name} = {union};"

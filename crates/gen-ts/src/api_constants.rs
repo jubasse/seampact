@@ -6,9 +6,8 @@
 use std::collections::HashMap;
 
 use indexmap::IndexMap;
-use seampact_family_typescript::type_script_identifier;
+use seampact_family_typescript::{string_literal, type_script_identifier};
 use seampact_ir::ContractIr;
-use seampact_json::{JsonValue, stringify_json};
 use seampact_naming::{Name, Role, split_name};
 use seampact_plan::is_answered_by_boundary;
 use seampact_target::{IrLocation, Refusal, TargetFailure, refuse_inconsistent_ir};
@@ -69,7 +68,7 @@ fn constant_declaration(
         .map(|entry| {
             let value = match &entry.value {
                 ConstantValue::Status(status) => status.to_string(),
-                ConstantValue::ErrorCode(code) => stringify_json(&JsonValue::text(code)),
+                ConstantValue::ErrorCode(code) => string_literal(code),
             };
 
             format!("{}: {value},", entry.key)
