@@ -53,4 +53,3 @@ src/compatibility.rs#first_party_packages_of_style	packages/core/spec/src/compat
 src/compatibility.rs#offered_validator_pairs	packages/core/spec/src/compatibility/index.ts#offeredValidatorPairs
 src/compatibility.rs#validator_packages_of	packages/core/spec/src/compatibility/index.ts#validatorPackagesOf
 src/compatibility.rs#validator_providers_of	packages/core/spec/src/compatibility/index.ts#validatorProvidersOf
-src/required_name.rs#require_name	packages/core/codegen-core/src/planned-names.ts#requireName
