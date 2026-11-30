@@ -1998,6 +1998,7 @@ dependencies = [
  "seampact-diagnostics",
  "seampact-family-typescript",
  "seampact-ir",
+ "seampact-js",
  "seampact-json",
  "seampact-naming",
  "seampact-plan",
