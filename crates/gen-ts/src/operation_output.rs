@@ -93,18 +93,38 @@ fn response_variant(
 
     match &response.shape {
         ResponseShape::Empty => Ok(format!("{{ {status} }}")),
-        ResponseShape::Item => {
-            payload_variant(response, PayloadShape::Item, operation, location, context)
-        }
-        ResponseShape::Table => {
-            payload_variant(response, PayloadShape::Table, operation, location, context)
-        }
-        ResponseShape::Page => {
-            payload_variant(response, PayloadShape::Page, operation, location, context)
-        }
-        ResponseShape::List => {
-            payload_variant(response, PayloadShape::List, operation, location, context)
-        }
+        ResponseShape::Item => payload_variant(
+            response,
+            &status,
+            PayloadShape::Item,
+            operation,
+            location,
+            context,
+        ),
+        ResponseShape::Table => payload_variant(
+            response,
+            &status,
+            PayloadShape::Table,
+            operation,
+            location,
+            context,
+        ),
+        ResponseShape::Page => payload_variant(
+            response,
+            &status,
+            PayloadShape::Page,
+            operation,
+            location,
+            context,
+        ),
+        ResponseShape::List => payload_variant(
+            response,
+            &status,
+            PayloadShape::List,
+            operation,
+            location,
+            context,
+        ),
         other => {
             context.refusals.push(refuse_response_shape(
                 other.as_str(),
@@ -139,13 +159,12 @@ fn refuse_handler_headers(
 
 fn payload_variant(
     response: &Response,
+    status: &str,
     shape: PayloadShape,
     operation: &Operation,
     location: &IrLocation,
     context: &mut TypeContext<'_>,
 ) -> Result<String, TargetFailure> {
-    let status = format!("status: {};", response.status);
-
     if response.media.as_deref() != Some(JSON_MEDIA_TYPE) {
         context.refusals.push(refuse_not_generated_yet(
             NotGeneratedForm::ResponseMedia,
