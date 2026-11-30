@@ -6,7 +6,8 @@
 //! order of `Object.keys` and `JSON.stringify`, and [`FiniteNumber`] writes a number as
 //! `String(n)` and `JSON.stringify(n)` do, [`js_number_of_text`] reads a string as `Number(text)`
 //! does, [`is_ecmascript_white_space`] is the `\s` class, [`utf16_prefix`] is
-//! `text.slice(0, units)`, [`regexp_source`] is `RegExp.prototype.source`, and
+//! `text.slice(0, units)`, [`replace_first`] is `text.replace(pattern, replacement)`
+//! with a string pattern, [`regexp_source`] is `RegExp.prototype.source`, and
 //! [`json_parse_error_message`] is what `JSON.parse` throws for a text it refuses.
 //!
 //! Review rule: map indexing (`map[&key]`) panics on a missing key and has no clippy
@@ -17,6 +18,7 @@ mod key_order;
 mod list_index;
 mod number_text;
 mod regexp_source;
+mod replace_first;
 mod string_to_number;
 mod utf16_order;
 mod utf16_prefix;
@@ -29,6 +31,7 @@ pub use key_order::{
 pub use list_index::list_index_of_number_text;
 pub use number_text::FiniteNumber;
 pub use regexp_source::regexp_source;
+pub use replace_first::replace_first;
 pub use string_to_number::js_number_of_text;
 pub use utf16_order::{Utf16Key, cmp_utf16};
 pub use utf16_prefix::utf16_prefix;
