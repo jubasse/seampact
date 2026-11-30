@@ -5,14 +5,19 @@
 
 mod boundary_answers;
 mod client_filled_headers;
+mod collected;
 mod inconsistent_ir;
 mod mounted_base_paths;
 mod not_generated_forms;
+mod not_ported;
 mod query_list_wire;
 pub mod refusal_code;
+mod schema_direction;
+pub mod validators;
 
 pub use boundary_answers::{JSON_MEDIA_TYPE, is_answered_by_boundary};
 pub use client_filled_headers::{ClientFilledHeaders, FilledIdempotency, client_filled_headers_of};
+pub use collected::Collected;
 pub use inconsistent_ir::{
     refuse_duplicate_headers, refuse_page_without_paging_style, refuse_response_without_body,
     refuse_undeclared_enum, refuse_undeclared_error_code, refuse_undeclared_schema,
@@ -20,3 +25,4 @@ pub use inconsistent_ir::{
 pub use mounted_base_paths::mounted_base_paths;
 pub use not_generated_forms::{refuse_brackets_query_list, refuse_response_shape};
 pub use query_list_wire::{QueryListWire, query_list_wire_of};
+pub use schema_direction::SchemaDirection;

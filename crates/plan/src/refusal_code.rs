@@ -20,6 +20,24 @@ pub const SCHEMA_REF_UNRESOLVED: &str = "schema.ref.unresolved";
 /// A reference to an enum the IR does not declare.
 pub const ENUM_REF_UNRESOLVED: &str = "enum.ref.unresolved";
 
+/// A schema reference in a direction the schema's `directions` do not list.
+pub const SCHEMA_DIRECTION_MISSING: &str = "schema.direction.missing";
+
+/// A `minLength` or `maxLength` on a scalar that is not a string.
+pub const SCALAR_LENGTH_MISPLACED: &str = "scalar.length.misplaced";
+
+/// A `pattern` on a scalar that is not a string.
+pub const SCALAR_PATTERN_MISPLACED: &str = "scalar.pattern.misplaced";
+
+/// A numeric bound on a scalar that is neither an integer nor a number.
+pub const SCALAR_BOUND_MISPLACED: &str = "scalar.bound.misplaced";
+
+/// A `multipleOf` step on a scalar that is not an integer.
+pub const SCALAR_MULTIPLE_OF_MISPLACED: &str = "scalar.multipleOf.misplaced";
+
+/// A `multipleOf` step that is not a decimal above zero.
+pub const SCALAR_MULTIPLE_OF_NOT_POSITIVE: &str = "scalar.multipleOf.notPositive";
+
 /// Every literal code of the plan, in declaration order: the list each family's metadata names
 /// among its `shared` lists.
 pub const ALL: &[&str] = &[
@@ -29,4 +47,10 @@ pub const ALL: &[&str] = &[
     RESPONSE_PAGE_STYLE_MISSING,
     SCHEMA_REF_UNRESOLVED,
     ENUM_REF_UNRESOLVED,
+    SCHEMA_DIRECTION_MISSING,
+    SCALAR_LENGTH_MISPLACED,
+    SCALAR_PATTERN_MISPLACED,
+    SCALAR_BOUND_MISPLACED,
+    SCALAR_MULTIPLE_OF_MISPLACED,
+    SCALAR_MULTIPLE_OF_NOT_POSITIVE,
 ];
