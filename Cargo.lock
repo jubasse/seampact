@@ -1991,6 +1991,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "seampact-gen-ts"
+version = "2.0.0"
+dependencies = [
+ "indexmap",
+ "seampact-diagnostics",
+ "seampact-family-typescript",
+ "seampact-ir",
+ "seampact-json",
+ "seampact-naming",
+ "seampact-plan",
+ "seampact-target",
+ "serde_json",
+]
+
+[[package]]
 name = "seampact-generate"
 version = "2.0.0"
 dependencies = [
@@ -2026,6 +2041,7 @@ name = "seampact-generators"
 version = "2.0.0"
 dependencies = [
  "seampact-gen-probe",
+ "seampact-gen-ts",
  "seampact-ir",
  "seampact-json",
  "seampact-plan",
