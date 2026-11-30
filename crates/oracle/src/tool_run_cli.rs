@@ -18,7 +18,7 @@ use crate::tool_compare::{line_mismatches, unparsable, written_mismatches};
 use crate::tool_discovery::{ToolCaseKind, ToolCasePath};
 use crate::tool_outputs::{CaseOutcome, ComparedOutput, below, output_file};
 use crate::tool_run::{ToolRun, read_json};
-use crate::tool_subject::with_short_ids;
+use crate::tool_subject::{with_short_ids, with_short_ids_in_value};
 use crate::{
     CliCase, CliCommand, CliStep, ExpectedWrittenFile, OracleError, OutputKind, RecordedUnit,
     SubjectAnswer, Tool, ToolTally, Transcript, read_cli_case, read_expected_transcript,
@@ -276,6 +276,16 @@ impl ToolRun<'_> {
                 path,
                 problem: "a recorded call holds its result".to_owned(),
             });
+        };
+        let (expected_result, actual_result) = if cli_case.is_family() {
+            let packages = self.subject.first_party_packages();
+
+            (
+                with_short_ids_in_value(&expected_result, &packages),
+                with_short_ids_in_value(&actual_result, &packages),
+            )
+        } else {
+            (expected_result, actual_result)
         };
         let expected_result = without_manifest_compiler(expected_result, is_fetch);
         let actual_result = without_manifest_compiler(actual_result, is_fetch);

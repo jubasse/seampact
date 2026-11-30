@@ -209,6 +209,35 @@ pub(crate) fn with_short_ids(text: &str, packages: &[(String, String)]) -> Strin
     rewritten
 }
 
+/// `value` with each string that is exactly a 1.x first-party package name written as its short
+/// id, as the Rust harness writes a family case's config; any other string is left alone.
+pub(crate) fn with_short_ids_in_value(
+    value: &serde_json::Value,
+    packages: &[(String, String)],
+) -> serde_json::Value {
+    use serde_json::Value;
+
+    match value {
+        Value::String(text) => packages.iter().find(|(name, _)| name == text).map_or_else(
+            || value.clone(),
+            |(_, short_id)| Value::String(short_id.clone()),
+        ),
+        Value::Array(items) => Value::Array(
+            items
+                .iter()
+                .map(|item| with_short_ids_in_value(item, packages))
+                .collect(),
+        ),
+        Value::Object(members) => Value::Object(
+            members
+                .iter()
+                .map(|(key, member)| (key.clone(), with_short_ids_in_value(member, packages)))
+                .collect(),
+        ),
+        Value::Null | Value::Bool(_) | Value::Number(_) => value.clone(),
+    }
+}
+
 /// Whether a name between `before` and `after` stands alone rather than inside a longer name.
 fn is_standalone(before: Option<char>, after: Option<&str>) -> bool {
     let continues_before = before.is_some_and(|character| {
@@ -246,6 +275,26 @@ mod tests {
         assert_eq!(
             with_short_ids(text, &packages()),
             "the target 'zod' and ts, fastapi."
+        );
+    }
+
+    #[test]
+    fn a_json_string_that_is_exactly_a_package_name_becomes_its_short_id() {
+        let value = serde_json::json!({
+            "use": "@seampact/codegen-ts",
+            "uses": ["@seampact/codegen-zod", "@seampact/codegen-zod-extra", "other"],
+            "note": "see @seampact/codegen-ts",
+            "count": 1,
+        });
+
+        assert_eq!(
+            with_short_ids_in_value(&value, &packages()),
+            serde_json::json!({
+                "use": "ts",
+                "uses": ["zod", "@seampact/codegen-zod-extra", "other"],
+                "note": "see @seampact/codegen-ts",
+                "count": 1,
+            })
         );
     }
 
