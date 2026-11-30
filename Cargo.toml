@@ -51,6 +51,7 @@ seampact-pipeline = { path = "crates/pipeline", version = "2.0.0" }
 seampact-plan = { path = "crates/plan", version = "2.0.0" }
 seampact-span = { path = "crates/span", version = "2.0.0" }
 seampact-target = { path = "crates/target", version = "2.0.0" }
+seampact-target-testing = { path = "crates/target-testing", version = "2.0.0" }
 seampact-templates = { path = "crates/templates", version = "2.0.0" }
 seampact-validate = { path = "crates/validate", version = "2.0.0" }
 seampact-writer = { path = "crates/writer", version = "2.0.0" }
