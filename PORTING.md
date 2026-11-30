@@ -35,7 +35,7 @@ Each row is a known trap. Use the shared helper named in the row, never a local 
 | `Math.round(x)`: halves toward +infinity | `f64::round` rounds halves away from zero | use the rounding helper; check negative halves |
 | `parseInt`, `Number(s)`: their own accepted sets (`Number("")` is `0`, `Number("Infinity")` is infinite) | `str::parse::<f64>` accepts `inf`, `NaN` and `infinity`, refuses `""` and surrounding spaces | port the accepted input set exactly, with tests on the edge strings |
 | `trim`, `\s` in a regex: ECMAScript white space, U+FEFF included, U+0085 excluded | `trim` and `char::is_whitespace` use Unicode `White_Space`: U+0085 included, U+FEFF excluded | use the ECMAScript white-space helper |
-| `s.replace("a", "b")` with a string pattern: the first match only | `str::replace` replaces every match | `replacen(pattern, to, 1)` |
+| `s.replace("a", "b")` with a string pattern: the first match only | `str::replace` replaces every match, and `replacen` substitutes no `$` pattern | `seampact_js::replace_first(text, pattern, to)`: the first match only, with `$$`, `$&`, `` $` `` and `$'` in `to` substituted as JavaScript does |
 | `s.normalize("NFC")` | no std equivalent | the `unicode-normalization` crate, NFC |
 | a sort comparator that is not a total order still returns some order | `sort_by` may panic on an inconsistent comparator | write total comparators (tie-break on a unique key) |
 | the `yaml` package resolves plain scalars (`yes`, `0x10`, `.inf`, `~`) by its schema | another YAML crate resolves them differently | the loader keeps the TS resolution, checked by the loader fixtures |
