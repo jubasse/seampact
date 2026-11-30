@@ -62,7 +62,7 @@ fn enum_declaration(
     declaration: &Enum,
     context: &mut TypeContext<'_>,
 ) -> Result<String, TargetFailure> {
-    let location = IrLocation::root().below(&["enums", enum_id]);
+    let location = IrLocation::enum_location(enum_id);
 
     if declaration.code_names.is_some() {
         context.refusals.push(refuse_not_generated_yet(
@@ -106,7 +106,7 @@ fn object_declaration(
     for (index, property) in schema.properties.iter().enumerate() {
         members.push(property_member(
             property,
-            &location.below(&["properties", &index.to_string()]),
+            &location.below_index("properties", index),
             context,
         )?);
     }

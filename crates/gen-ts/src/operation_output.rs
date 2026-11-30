@@ -64,7 +64,7 @@ pub fn operation_output_declaration(
         variants.push(response_variant(
             response,
             operation,
-            &location.below(&["responses", &index.to_string()]),
+            &location.below_index("responses", index),
             context,
         )?);
     }
@@ -153,7 +153,7 @@ fn refuse_handler_headers(
                 "The response header '{}', written by the route,",
                 header.name
             ),
-            &location.below(&["headers", &index.to_string()]),
+            &location.below_index("headers", index),
         ));
     }
 }
@@ -217,12 +217,8 @@ fn page_result(
     let mut members: Vec<String> = Vec::new();
 
     for (index, member) in style.handler_result.iter().enumerate() {
-        let member_location = IrLocation::root().below(&[
-            "pagings",
-            style.id.as_str(),
-            "handlerResult",
-            &index.to_string(),
-        ]);
+        let member_location =
+            IrLocation::paging_location(style.id.as_str()).below_index("handlerResult", index);
 
         if let Some(declaration) = handler_result_member(member) {
             members.push(declaration.to_owned());

@@ -57,7 +57,7 @@ pub fn refuse_duplicate_headers(headers: &[Param], location: &IrLocation) -> Vec
                     "The header '{}' is declared twice, compared without regard to case",
                     header.name
                 ),
-                &location.below(&[&index.to_string(), "name"]),
+                &location.at_index(index).below(&["name"]),
             ));
         }
 

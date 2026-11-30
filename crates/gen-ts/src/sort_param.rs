@@ -92,13 +92,9 @@ pub fn sort_param_types(
         }
         PagingParamStyle::Unknown(value) => {
             context.refusals.push(refuse_unknown_value_at(
-                &IrLocation::root().below(&[
-                    "pagings",
-                    style.id.as_str(),
-                    "request",
-                    &role_index.to_string(),
-                    "style",
-                ]),
+                &IrLocation::paging_location(style.id.as_str())
+                    .below_index("request", role_index)
+                    .below(&["style"]),
                 value.as_str(),
             ));
         }

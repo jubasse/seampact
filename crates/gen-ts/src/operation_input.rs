@@ -100,7 +100,7 @@ fn params_type(
     let mut members: Vec<String> = Vec::new();
 
     for (index, param) in params.iter().enumerate() {
-        let param_location = location.below(&[&index.to_string()]);
+        let param_location = location.at_index(index);
 
         if param.default.is_some() {
             context.refusals.push(refuse_not_generated_yet(
@@ -170,7 +170,7 @@ fn body_type(
     for (index, proof) in proofs.iter().enumerate() {
         let proof_type = type_expression(
             &proof.schema,
-            &location.below(&["proofs", &index.to_string(), "schema"]),
+            &location.below_index("proofs", index).below(&["schema"]),
             context,
         )?;
 

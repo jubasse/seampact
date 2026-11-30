@@ -110,7 +110,9 @@ fn status_constant_entries(
             if !status_locations.contains_key(&response.status) {
                 status_locations.insert(
                     response.status,
-                    location.below(&["responses", &response_index.to_string(), "status"]),
+                    location
+                        .below_index("responses", response_index)
+                        .below(&["status"]),
                 );
             }
         }
@@ -129,7 +131,7 @@ fn status_constant_entries(
             if !status_locations.contains_key(&status) {
                 status_locations.insert(
                     status,
-                    IrLocation::root().below(&["errors", error.code.as_str(), "http", "status"]),
+                    IrLocation::error_location(error.code.as_str()).below(&["http", "status"]),
                 );
             }
         }
@@ -184,7 +186,7 @@ fn error_code_constant_entries(
 
     for code in ir.errors.keys() {
         let code = code.as_str();
-        let location = IrLocation::root().below(&["errors", code]);
+        let location = IrLocation::error_location(code);
         let words = split_name(code);
 
         if words.is_empty() {

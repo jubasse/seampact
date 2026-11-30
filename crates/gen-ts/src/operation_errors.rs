@@ -21,7 +21,7 @@ pub fn operation_errors_declaration(
     let mut variants: Vec<String> = Vec::new();
 
     for (index, error) in operation.errors.iter().enumerate() {
-        let error_location = location.below(&["errors", &index.to_string()]);
+        let error_location = location.below_index("errors", index);
 
         let Some(declaration) = context.ir.errors.get(error.code.as_str()) else {
             context.refusals.push(refuse_undeclared_error_code(
@@ -43,7 +43,7 @@ pub fn operation_errors_declaration(
 
         if let Some(params) = &declaration.params {
             let params_location =
-                IrLocation::root().below(&["errors", error.code.as_str(), "params"]);
+                IrLocation::error_location(error.code.as_str()).below(&["params"]);
             let params_type = schema_type_reference(params.as_str(), &params_location, context)?;
 
             members.push(format!("params: {params_type};"));

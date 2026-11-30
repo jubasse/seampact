@@ -84,7 +84,7 @@ pub fn plan_types_layout(ir: &ContractIr) -> Result<TypesLayout, TargetFailure> 
     let mut operation_module_names = ExportNames::new("operations");
 
     for (enum_id, declaration) in &ir.enums {
-        let location = IrLocation::root().below(&["enums", enum_id.as_str(), "name"]);
+        let location = IrLocation::enum_location(enum_id.as_str()).below(&["name"]);
         let type_name = declared_type_identifier(&declaration.name, &location, &mut refusals)?;
 
         enum_type_names.insert(enum_id.clone(), type_name.clone());
@@ -92,7 +92,7 @@ pub fn plan_types_layout(ir: &ContractIr) -> Result<TypesLayout, TargetFailure> 
     }
 
     for (schema_id, schema) in &ir.schemas {
-        let location = IrLocation::root().below(&["schemas", schema_id.as_str()]);
+        let location = IrLocation::schema_location(schema_id.as_str());
 
         let Ok(known) = KnownSchemaRef::try_from(schema) else {
             refusals.push(refuse_unknown_value_at(
@@ -113,7 +113,7 @@ pub fn plan_types_layout(ir: &ContractIr) -> Result<TypesLayout, TargetFailure> 
         for (index, direction) in directions.iter().enumerate() {
             if !KNOWN_DIRECTIONS.contains(&direction.as_str()) {
                 refusals.push(refuse_unknown_value_at(
-                    &location.below(&["directions", &index.to_string()]),
+                    &location.below_index("directions", index),
                     direction.as_str(),
                 ));
             }
