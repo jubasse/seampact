@@ -39,7 +39,7 @@ const SERVER_RUNTIME_PACKAGE = "@seampact/server-runtime";
 const OPTION_CASE_API = DEFAULT_REFERENCE_API;
 const JSON_INDENT = 2;
 
-const GENERATE_AND_CHECK = { steps: [{ argv: ["generate"] }, { argv: ["check"] }] };
+const GENERATE_AND_CHECK = '{ "steps": [{ "argv": ["generate"] }, { "argv": ["check"] }] }';
 
 type Options = Record<string, unknown>;
 
@@ -407,10 +407,7 @@ function writeCase(familyCase: FamilyCase): void {
   mkdirSync(tree, { recursive: true });
   familyCase.contract(join(tree, CONTRACT_DIRECTORY));
   writeFileSync(join(tree, CONFIG_FILE), configText(familyCase));
-  writeFileSync(
-    join(directory, "cli.json"),
-    `${JSON.stringify(GENERATE_AND_CHECK, null, JSON_INDENT)}\n`,
-  );
+  writeFileSync(join(directory, "cli.json"), `${GENERATE_AND_CHECK}\n`);
 
   if (SERVER_TARGETS.some((record) => record.package === packageOf(familyCase.target.id)))
     writeServerRuntimeStub(tree, generatorVersionOf(familyCase.target));

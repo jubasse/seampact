@@ -1,10 +1,1 @@
-{
-  "steps": [
-    {
-      "argv": ["generate"]
-    },
-    {
-      "argv": ["check"]
-    }
-  ]
-}
+{ "steps": [{ "argv": ["generate"] }, { "argv": ["check"] }] }
