@@ -1,5 +1,6 @@
 //! The context of an operation module: named types are read through the schemas namespace.
 
+use seampact_family_typescript::module_specifier_literal;
 use seampact_ir::ContractIr;
 use seampact_target::{ImportSpecifierStyle, Refusal, relative_module_specifier};
 
@@ -26,7 +27,8 @@ impl OperationModuleContext<'_> {
         let specifier = relative_module_specifier(from_module, SCHEMAS_MODULE, self.style);
 
         vec![format!(
-            "import type * as {SCHEMAS_NAMESPACE} from \"{specifier}\";"
+            "import type * as {SCHEMAS_NAMESPACE} from {};",
+            module_specifier_literal(&specifier)
         )]
     }
 }
