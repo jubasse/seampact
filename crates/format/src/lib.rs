@@ -79,6 +79,9 @@ pub fn format_source(source: &str, kind: SourceKind) -> Result<String, FormatSou
     })
 }
 
+/// Prettier's `printWidth`; oxc's own default is 100.
+const PRETTIER_PRINT_WIDTH: u16 = 80;
+
 /// Why one parse-and-print attempt failed, before the kind is known to the caller.
 enum FailedAttempt {
     Parse(String),
@@ -87,13 +90,31 @@ enum FailedAttempt {
 
 fn format_as(source: &str, source_type: SourceType) -> Result<String, FailedAttempt> {
     let allocator = Allocator::default();
-    let formatted = format(&allocator, source, source_type, JsFormatOptions::default())
+    let options = prettier_options()?;
+    let formatted = format(&allocator, source, source_type, options)
         .map_err(|diagnostic| FailedAttempt::Parse(diagnostic.to_string()))?;
     let printed = formatted
         .print()
         .map_err(|error| FailedAttempt::Print(error.to_string()))?;
 
     Ok(printed.into_code())
+}
+
+/// oxc's defaults match Prettier 3's (double quotes, semicolons, all trailing commas, bracket
+/// spacing, always-parenthesised arrows, 2-space indent, LF, as-needed quote props) except the
+/// line width.
+fn prettier_options() -> Result<JsFormatOptions, FailedAttempt> {
+    let mut options = JsFormatOptions::default();
+
+    let Ok(line_width) = TryFrom::try_from(PRETTIER_PRINT_WIDTH) else {
+        return Err(FailedAttempt::Print(format!(
+            "the line width {PRETTIER_PRINT_WIDTH} is outside the formatter's range"
+        )));
+    };
+
+    options.line_width = line_width;
+
+    Ok(options)
 }
 
 #[cfg(test)]
@@ -106,6 +127,17 @@ mod tests {
             format_source("export const a = {b:1,c:'x'}\n", SourceKind::TypeScript).unwrap();
 
         assert_eq!(formatted, "export const a = { b: 1, c: \"x\" };\n");
+    }
+
+    #[test]
+    fn breaks_a_type_literal_wider_than_eighty_columns() {
+        let source = "export type GetTasksBatchOutput = { status: 200; body: Record<string, schemas.Task>; };\n";
+        let formatted = format_source(source, SourceKind::TypeScript).unwrap();
+
+        assert_eq!(
+            formatted,
+            "export type GetTasksBatchOutput = {\n  status: 200;\n  body: Record<string, schemas.Task>;\n};\n"
+        );
     }
 
     #[test]
