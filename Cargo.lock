@@ -1996,6 +1996,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "seampact-gen-class-validator"
+version = "2.0.0"
+dependencies = [
+ "indexmap",
+ "seampact-diagnostics",
+ "seampact-family-typescript",
+ "seampact-family-validators",
+ "seampact-ir",
+ "seampact-json",
+ "seampact-plan",
+ "seampact-target",
+ "seampact-target-testing",
+ "serde_json",
+]
+
+[[package]]
 name = "seampact-gen-probe"
 version = "2.0.0"
 dependencies = [
@@ -2018,6 +2034,38 @@ dependencies = [
  "seampact-js",
  "seampact-json",
  "seampact-naming",
+ "seampact-plan",
+ "seampact-target",
+ "seampact-target-testing",
+ "serde_json",
+]
+
+[[package]]
+name = "seampact-gen-yup"
+version = "2.0.0"
+dependencies = [
+ "indexmap",
+ "seampact-diagnostics",
+ "seampact-family-typescript",
+ "seampact-family-validators",
+ "seampact-ir",
+ "seampact-json",
+ "seampact-plan",
+ "seampact-target",
+ "seampact-target-testing",
+ "serde_json",
+]
+
+[[package]]
+name = "seampact-gen-zod"
+version = "2.0.0"
+dependencies = [
+ "indexmap",
+ "seampact-diagnostics",
+ "seampact-family-typescript",
+ "seampact-family-validators",
+ "seampact-ir",
+ "seampact-json",
  "seampact-plan",
  "seampact-target",
  "seampact-target-testing",
@@ -2059,8 +2107,11 @@ dependencies = [
 name = "seampact-generators"
 version = "2.0.0"
 dependencies = [
+ "seampact-gen-class-validator",
  "seampact-gen-probe",
  "seampact-gen-ts",
+ "seampact-gen-yup",
+ "seampact-gen-zod",
  "seampact-ir",
  "seampact-json",
  "seampact-plan",
