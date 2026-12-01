@@ -1,0 +1,1 @@
+The `zod` target: Standard Schema validators per schema and direction, with object schemas left unrefined so an app can extend them, and one input validator per operation, offered to the other targets as the `validators` link.

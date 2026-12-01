@@ -1,0 +1,25 @@
+[package]
+name = "seampact-gen-zod"
+description = "The zod target: Standard Schema validators per schema and direction, and one input validator per operation."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+indexmap.workspace = true
+seampact-diagnostics.workspace = true
+seampact-family-typescript.workspace = true
+seampact-family-validators.workspace = true
+seampact-ir.workspace = true
+seampact-json.workspace = true
+seampact-plan.workspace = true
+seampact-target.workspace = true
+
+[dev-dependencies]
+seampact-target-testing.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true
