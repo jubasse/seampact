@@ -5,5 +5,7 @@
 mod runtime_template;
 mod success_envelope;
 
-pub use runtime_template::{AbsentRendering, NamedRuntimeTemplate, RuntimeTemplate};
-pub use success_envelope::{EnvelopeTemplate, SuccessEnvelope};
+pub use runtime_template::{
+    AbsentRendering, NamedRuntimeTemplate, RuntimeTemplate, absent_rendering, runtime_template_of,
+};
+pub use success_envelope::{EnvelopeTemplate, SuccessEnvelope, success_envelope};

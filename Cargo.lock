@@ -2412,6 +2412,7 @@ dependencies = [
  "seampact-js",
  "seampact-json",
  "seampact-target",
+ "seampact-target-testing",
  "serde",
  "serde_json",
 ]
