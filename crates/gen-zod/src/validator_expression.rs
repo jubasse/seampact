@@ -327,3 +327,164 @@ fn scalar_check(check: &ScalarCheck, context: &mut ZodRenderContext) -> String {
         ),
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use seampact_plan::validators::{ScalarPlan, StringFormat};
+
+    use super::*;
+
+    fn context(rules: RulesMode) -> ZodRenderContext {
+        ZodRenderContext::new(rules, SchemaReference::Bare)
+    }
+
+    fn string_with(check: ScalarCheck) -> TypePlan {
+        TypePlan::Scalar(ScalarPlan {
+            base: ScalarBase::String,
+            checks: vec![check],
+        })
+    }
+
+    fn expression(plan: &TypePlan, rules: RulesMode) -> String {
+        validator_expression(plan, &mut context(rules)).unwrap()
+    }
+
+    #[test]
+    fn an_opaque_value_refuses_null_unless_it_is_nullable() {
+        let rules = RulesMode::Native;
+
+        assert_eq!(
+            expression(&TypePlan::Unknown { nullable: true }, rules),
+            "z.unknown()"
+        );
+        assert_eq!(
+            expression(&TypePlan::Unknown { nullable: false }, rules),
+            r#"z.unknown().refine((value) => value !== null, { error: "Expected a value, not null.", params: { rule: "type" } })"#
+        );
+    }
+
+    #[test]
+    fn an_enum_is_never_when_empty_and_any_string_when_open() {
+        let values = vec!["open".to_owned(), "done".to_owned()];
+        let closed = |values: Vec<String>| TypePlan::Enum {
+            values,
+            open_members: false,
+        };
+
+        assert_eq!(
+            expression(&closed(values.clone()), RulesMode::Native),
+            r#"z.enum(["open","done"])"#
+        );
+        assert_eq!(
+            expression(&closed(Vec::new()), RulesMode::Native),
+            "z.never()"
+        );
+        assert_eq!(
+            expression(
+                &TypePlan::Enum {
+                    values,
+                    open_members: true
+                },
+                RulesMode::Native
+            ),
+            "z.string()"
+        );
+    }
+
+    #[test]
+    fn an_array_writes_the_bounds_it_has() {
+        let items = Box::new(string_with(ScalarCheck::Minimum {
+            literal: "0".to_owned(),
+        }));
+        let array = |min_items, max_items| TypePlan::Array {
+            items: items.clone(),
+            min_items,
+            max_items,
+        };
+
+        assert_eq!(
+            expression(&array(Some(1), Some(5)), RulesMode::Native),
+            "z.array(z.string().gte(0)).min(1).max(5)"
+        );
+        assert_eq!(
+            expression(&array(None, Some(0)), RulesMode::Native),
+            "z.array(z.string().gte(0)).max(0)"
+        );
+    }
+
+    #[test]
+    fn a_format_is_the_base_in_native_rules_and_a_check_in_consistent_rules() {
+        let uuid = string_with(ScalarCheck::Format {
+            format: StringFormat::Uuid,
+            message: "Bad id.".to_owned(),
+        });
+
+        assert_eq!(
+            expression(&uuid, RulesMode::Native),
+            r#"z.uuid({ error: "Bad id." })"#
+        );
+        assert_eq!(
+            expression(&uuid, RulesMode::SeampactConsistent),
+            format!(r#"z.string().regex(/{UUID_LAYOUT}/, {{ error: "Bad id." }})"#)
+        );
+    }
+
+    #[test]
+    fn a_length_counts_code_points_through_the_generated_check_in_consistent_rules() {
+        let length = string_with(ScalarCheck::MinLength {
+            limit: 2,
+            message: "Too short.".to_owned(),
+        });
+        let mut consistent = context(RulesMode::SeampactConsistent);
+
+        assert_eq!(
+            validator_expression(&length, &mut consistent).unwrap(),
+            r#"z.string().refine((value) => codePointLength(value) >= 2, { error: "Too short.", params: { rule: "minLength" } })"#
+        );
+        assert_eq!(
+            expression(&length, RulesMode::Native),
+            r#"z.string().min(2, { error: "Too short." })"#
+        );
+
+        let (wire_checks, _) = consistent.into_used();
+
+        assert_eq!(wire_checks.len(), 1);
+    }
+
+    #[test]
+    fn a_refused_plan_reaching_the_renderer_is_an_internal_failure() {
+        let failure = validator_expression(&TypePlan::Refused, &mut context(RulesMode::Native));
+
+        assert!(matches!(failure, Err(TargetFailure::Internal(_))));
+    }
+
+    #[test]
+    fn an_object_writes_its_policy_its_keys_and_its_optional_members() {
+        let object = |unknown_keys| ObjectPlan {
+            unknown_keys,
+            fields: vec![
+                FieldPlan {
+                    key: "title".to_owned(),
+                    r#type: TypePlan::Unknown { nullable: true },
+                    optional: false,
+                },
+                FieldPlan {
+                    key: "due-date".to_owned(),
+                    r#type: TypePlan::Unknown { nullable: true },
+                    optional: true,
+                },
+            ],
+        };
+        let mut rendering = context(RulesMode::Native);
+
+        assert_eq!(
+            object_expression(&object(UnknownKeys::Refuse), &mut rendering).unwrap(),
+            "z.strictObject({\ntitle: z.unknown(),\n\"due-date\": z.unknown().optional(),\n})"
+        );
+        assert!(
+            object_expression(&object(UnknownKeys::Strip), &mut rendering)
+                .unwrap()
+                .starts_with("z.object({")
+        );
+    }
+}

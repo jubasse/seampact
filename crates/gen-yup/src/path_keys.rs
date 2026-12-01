@@ -22,3 +22,30 @@ fn is_unsafe_wire_name(wire_name: &str) -> bool {
 fn wire_name_description(wire_name: &str) -> String {
     format!("The wire name '{wire_name}', which yup's issue path cannot carry exactly,")
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_name_with_a_quote_a_bracket_or_nothing_cannot_be_held() {
+        for unsafe_name in ["", "a\"b", "a[0]", "a]", "["] {
+            assert!(
+                (YUP_WIRE_NAME_LIMIT.is_unsafe)(unsafe_name),
+                "{unsafe_name:?}"
+            );
+        }
+
+        for safe_name in ["a", "c.d", "a b", "a-b", "id"] {
+            assert!(!(YUP_WIRE_NAME_LIMIT.is_unsafe)(safe_name), "{safe_name:?}");
+        }
+    }
+
+    #[test]
+    fn the_description_quotes_the_name() {
+        assert_eq!(
+            (YUP_WIRE_NAME_LIMIT.description)("a[0]"),
+            "The wire name 'a[0]', which yup's issue path cannot carry exactly,"
+        );
+    }
+}

@@ -401,3 +401,164 @@ fn named_test(rule: &str, message: &str, predicate_on_value: &str) -> String {
         string_literal(message)
     )
 }
+
+#[cfg(test)]
+mod tests {
+    use seampact_plan::validators::{ScalarPlan, StringFormat};
+
+    use super::*;
+    use crate::module_rendering::SchemaReference;
+
+    fn rendering(rules: RulesMode) -> ModuleRendering {
+        ModuleRendering::new(rules, SchemaReference::Bare)
+    }
+
+    fn scalar(base: ScalarBase, checks: Vec<ScalarCheck>) -> TypePlan {
+        TypePlan::Scalar(ScalarPlan { base, checks })
+    }
+
+    fn expression(plan: &TypePlan, rules: RulesMode) -> String {
+        validator_expression(plan, &mut rendering(rules)).unwrap()
+    }
+
+    #[test]
+    fn an_opaque_value_is_mixed_and_nullable_only_when_it_is() {
+        assert_eq!(
+            expression(&TypePlan::Unknown { nullable: true }, RulesMode::Native),
+            "yup.mixed().nullable()"
+        );
+        assert_eq!(
+            expression(&TypePlan::Unknown { nullable: false }, RulesMode::Native),
+            "yup.mixed()"
+        );
+    }
+
+    #[test]
+    fn a_closed_enum_is_a_named_test_that_refuses_null_and_an_open_one_any_string() {
+        let enum_plan = |values: Vec<String>, open_members| TypePlan::Enum {
+            values,
+            open_members,
+        };
+
+        assert_eq!(
+            expression(&enum_plan(vec!["a".to_owned()], false), RulesMode::Native),
+            r#"yup.mixed().nullable().test({ name: "enum", message: "Expected one of the declared values.", test: (value) => value === undefined || (["a"] as readonly unknown[]).includes(value) })"#
+        );
+        assert_eq!(
+            expression(&enum_plan(Vec::new(), true), RulesMode::Native),
+            "yup.string().strict()"
+        );
+    }
+
+    #[test]
+    fn an_array_requires_each_item_and_writes_the_bounds_it_has() {
+        let array = TypePlan::Array {
+            items: Box::new(scalar(ScalarBase::Boolean, Vec::new())),
+            min_items: Some(0),
+            max_items: None,
+        };
+
+        assert_eq!(
+            expression(&array, RulesMode::Native),
+            "yup.array().of(yup.boolean().strict().defined()).min(0)"
+        );
+    }
+
+    #[test]
+    fn an_integer_is_held_to_the_safe_range_and_skips_a_value_that_is_no_integer() {
+        let integer = expression(
+            &scalar(
+                ScalarBase::Integer,
+                vec![ScalarCheck::ExclusiveMaximum {
+                    literal: "10".to_owned(),
+                }],
+            ),
+            RulesMode::SeampactConsistent,
+        );
+
+        assert!(integer.starts_with(
+            r#"yup.number().strict().integer().test({ name: "minimum", message: "Expected at least -9007199254740991.", test: (value) => value === undefined || !Number.isInteger(value) || value >= -Number.MAX_SAFE_INTEGER })"#
+        ));
+        assert!(integer.ends_with(
+            r#".test({ name: "exclusiveMaximum", message: "Expected less than 10.", test: (value) => value === undefined || !Number.isInteger(value) || value < 10 })"#
+        ));
+    }
+
+    #[test]
+    fn a_number_must_be_finite_and_its_bounds_use_the_library_in_native_rules() {
+        let number = expression(
+            &scalar(
+                ScalarBase::Number,
+                vec![
+                    ScalarCheck::Minimum {
+                        literal: "0.5".to_owned(),
+                    },
+                    ScalarCheck::ExclusiveMinimum {
+                        literal: "0.5".to_owned(),
+                    },
+                ],
+            ),
+            RulesMode::Native,
+        );
+
+        assert!(number.starts_with(
+            r#"yup.number().strict().test({ name: "type", message: "Expected a finite number.", test: (value) => value === undefined || Number.isFinite(value) })"#
+        ));
+        assert!(number.ends_with(
+            r#".min(0.5, "Expected at least 0.5.").moreThan(0.5, "Expected more than 0.5.")"#
+        ));
+    }
+
+    #[test]
+    fn a_format_and_a_length_use_the_library_in_native_rules_and_named_tests_otherwise() {
+        let date_time = scalar(
+            ScalarBase::String,
+            vec![ScalarCheck::Format {
+                format: StringFormat::DateTime,
+                message: "Bad time.".to_owned(),
+            }],
+        );
+        let mut consistent = rendering(RulesMode::SeampactConsistent);
+
+        assert_eq!(
+            expression(&date_time, RulesMode::Native),
+            r#"yup.string().strict().datetime({ allowOffset: true, message: "Bad time." })"#
+        );
+        assert_eq!(
+            validator_expression(&date_time, &mut consistent).unwrap(),
+            r#"yup.string().strict().test({ name: "format", message: "Bad time.", test: (value) => value === undefined || isDateTime(value) })"#
+        );
+    }
+
+    #[test]
+    fn an_input_object_refuses_unknown_keys_through_the_shared_test_and_an_output_strips_them() {
+        let object = |unknown_keys| ObjectPlan {
+            unknown_keys,
+            fields: vec![FieldPlan {
+                key: "title".to_owned(),
+                r#type: TypePlan::Unknown { nullable: false },
+                optional: true,
+            }],
+        };
+        let mut input = rendering(RulesMode::Native);
+        let mut output = rendering(RulesMode::Native);
+
+        assert_eq!(
+            object_expression(&object(UnknownKeys::Refuse), &mut input).unwrap(),
+            "yup.object({\ntitle: yup.mixed().optional(),\n}).strict().default(undefined).test(unknownKeysTest)"
+        );
+        assert_eq!(
+            object_expression(&object(UnknownKeys::Strip), &mut output).unwrap(),
+            "yup.object({\ntitle: yup.mixed().optional(),\n}).noUnknown().default(undefined)"
+        );
+        assert_eq!(input.source(Vec::new()).support_names.len(), 1);
+        assert!(output.source(Vec::new()).support_names.is_empty());
+    }
+
+    #[test]
+    fn a_refused_plan_reaching_the_renderer_is_an_internal_failure() {
+        let failure = validator_expression(&TypePlan::Refused, &mut rendering(RulesMode::Native));
+
+        assert!(matches!(failure, Err(TargetFailure::Internal(_))));
+    }
+}

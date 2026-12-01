@@ -485,3 +485,151 @@ fn refused_plan_reached() -> TargetFailure {
     )
     .into()
 }
+
+#[cfg(test)]
+mod tests {
+    use seampact_plan::validators::ScalarPlan;
+
+    use super::*;
+
+    fn field(key: &str, plan: TypePlan, optional: bool) -> FieldPlan {
+        FieldPlan {
+            key: key.to_owned(),
+            r#type: plan,
+            optional,
+        }
+    }
+
+    fn declaration(field: &FieldPlan, rules: RulesMode) -> String {
+        field_declaration(field, &mut DtoRenderContext::new(rules, DtoReference::Bare)).unwrap()
+    }
+
+    #[test]
+    fn an_optional_member_skips_its_checks_when_absent_and_an_opaque_required_one_must_be_present()
+    {
+        let opaque = TypePlan::Unknown { nullable: false };
+
+        assert_eq!(
+            declaration(&field("data", opaque.clone(), true), RulesMode::Native),
+            "@contract.ValidateIfPresent()\n@Allow()\n@contract.NotNull()\ndata?: unknown;"
+        );
+        assert_eq!(
+            declaration(&field("data", opaque, false), RulesMode::Native),
+            "@contract.Present()\n@Allow()\n@contract.NotNull()\ndata!: unknown;"
+        );
+        assert_eq!(
+            declaration(
+                &field("data", TypePlan::Unknown { nullable: true }, false),
+                RulesMode::Native
+            ),
+            "@contract.Present()\n@Allow()\ndata!: unknown;"
+        );
+    }
+
+    #[test]
+    fn an_enum_is_a_union_of_its_values_and_never_when_empty() {
+        let enum_field = |values: Vec<String>| {
+            field(
+                "state",
+                TypePlan::Enum {
+                    values,
+                    open_members: false,
+                },
+                false,
+            )
+        };
+
+        assert_eq!(
+            declaration(
+                &enum_field(vec!["open".to_owned(), "done".to_owned()]),
+                RulesMode::Native
+            ),
+            "@IsIn([\"open\",\"done\"])\nstate!: \"open\" | \"done\";"
+        );
+        assert!(
+            declaration(&enum_field(Vec::new()), RulesMode::Native).ends_with("state!: never;")
+        );
+    }
+
+    #[test]
+    fn an_integer_list_checks_each_item_through_the_contract_with_the_safe_range() {
+        let integers = TypePlan::Array {
+            items: Box::new(TypePlan::Scalar(ScalarPlan {
+                base: ScalarBase::Integer,
+                checks: vec![ScalarCheck::Minimum {
+                    literal: "1".to_owned(),
+                }],
+            })),
+            min_items: Some(1),
+            max_items: Some(9),
+        };
+
+        assert_eq!(
+            declaration(&field("ids", integers, false), RulesMode::Native),
+            concat!(
+                "@IsArray()\n@ArrayMinSize(1)\n@ArrayMaxSize(9)\n",
+                "@contract.ArrayItems([contract.scalarTypeCheck(\"integer\"), ",
+                "...contract.safeIntegerChecks(), contract.minimumCheck(1)])\n",
+                "ids!: Array<number>;"
+            )
+        );
+    }
+
+    #[test]
+    fn a_list_of_lists_reaching_the_renderer_is_an_internal_failure() {
+        let nested = TypePlan::Array {
+            items: Box::new(TypePlan::Array {
+                items: Box::new(TypePlan::Unknown { nullable: true }),
+                min_items: None,
+                max_items: None,
+            }),
+            min_items: None,
+            max_items: None,
+        };
+        let mut context = DtoRenderContext::new(RulesMode::Native, DtoReference::Bare);
+
+        assert!(matches!(
+            field_declaration(&field("grid", nested, false), &mut context),
+            Err(TargetFailure::Internal(_))
+        ));
+    }
+
+    #[test]
+    fn a_format_and_a_length_use_the_library_in_native_rules_and_the_contract_otherwise() {
+        let text = TypePlan::Scalar(ScalarPlan {
+            base: ScalarBase::String,
+            checks: vec![
+                ScalarCheck::Format {
+                    format: StringFormat::Uuid,
+                    message: "Bad id.".to_owned(),
+                },
+                ScalarCheck::MaxLength {
+                    limit: 3,
+                    message: "Too long.".to_owned(),
+                },
+            ],
+        });
+
+        assert_eq!(
+            declaration(&field("id", text.clone(), false), RulesMode::Native),
+            "@IsString()\n@IsUUID(\"all\", { message: \"Bad id.\" })\n@MaxLength(3, { message: \"Too long.\" })\nid!: string;"
+        );
+        assert_eq!(
+            declaration(&field("id", text, false), RulesMode::SeampactConsistent),
+            "@IsString()\n@contract.Format(\"uuid\", \"Bad id.\")\n@contract.MaxLength(3, \"Too long.\")\nid!: string;"
+        );
+    }
+
+    #[test]
+    fn a_nested_schema_is_a_validated_object_typed_through_the_transformer() {
+        let nested = TypePlan::Schema {
+            schema_id: seampact_ir::SchemaId::from_static("Task"),
+            export_name: "TaskSchema".to_owned(),
+        };
+
+        assert_eq!(
+            declaration(&field("task", nested, false), RulesMode::Native),
+            "@IsObject()\n@ValidateNested()\n@Type(() => TaskDto)\ntask!: TaskDto;"
+        );
+    }
+}
