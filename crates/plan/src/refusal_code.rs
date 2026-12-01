@@ -38,6 +38,31 @@ pub const SCALAR_MULTIPLE_OF_MISPLACED: &str = "scalar.multipleOf.misplaced";
 /// A `multipleOf` step that is not a decimal above zero.
 pub const SCALAR_MULTIPLE_OF_NOT_POSITIVE: &str = "scalar.multipleOf.notPositive";
 
+/// A deprecation, sunset or successor link header whose operation lacks the deprecation member it
+/// is written from.
+pub const IR_DEPRECATION_HEADERS: &str = "ir.deprecation.headers";
+
+/// A deprecation or sunset header whose date is not a calendar date.
+pub const IR_DEPRECATION_SINCE: &str = "ir.deprecation.since";
+
+/// A successor link header to an operation the api does not declare.
+pub const IR_DEPRECATION_SUCCESSOR: &str = "ir.deprecation.successor";
+
+/// An `ETag` derived from a resource whose `If-Match` writes compare different fields.
+pub const CONCURRENCY_ETAG_FIELD: &str = "concurrency.etag.field";
+
+/// A paged list whose paging style is not declared.
+pub const PAGING_STYLE_UNRESOLVED: &str = "paging.style.unresolved";
+
+/// A page or offset list without a default limit.
+pub const PAGING_DEFAULT_LIMIT_MISSING: &str = "paging.defaultLimit.missing";
+
+/// An operation whose format is not declared.
+pub const FORMAT_UNRESOLVED: &str = "format.unresolved";
+
+/// A response whose shape has no success shape in its format.
+pub const FORMAT_SUCCESS_SHAPE: &str = "format.success.shape";
+
 /// Every literal code of the plan, in declaration order: the list each family's metadata names
 /// among its `shared` lists.
 pub const ALL: &[&str] = &[
@@ -53,4 +78,12 @@ pub const ALL: &[&str] = &[
     SCALAR_BOUND_MISPLACED,
     SCALAR_MULTIPLE_OF_MISPLACED,
     SCALAR_MULTIPLE_OF_NOT_POSITIVE,
+    IR_DEPRECATION_HEADERS,
+    IR_DEPRECATION_SINCE,
+    IR_DEPRECATION_SUCCESSOR,
+    CONCURRENCY_ETAG_FIELD,
+    PAGING_STYLE_UNRESOLVED,
+    PAGING_DEFAULT_LIMIT_MISSING,
+    FORMAT_UNRESOLVED,
+    FORMAT_SUCCESS_SHAPE,
 ];

@@ -3,15 +3,23 @@
 //! A family calls these functions from its own `generate`, where its TypeScript calls the
 //! library function, and merges their refusals as its TypeScript does.
 
+pub mod bodies;
 mod boundary_answers;
 mod client_filled_headers;
 mod collected;
+pub mod headers;
 mod inconsistent_ir;
 mod mounted_base_paths;
 mod not_generated_forms;
+mod not_ported;
+pub mod paging;
 mod query_list_wire;
 pub mod refusal_code;
+pub mod routes;
 mod schema_direction;
+pub mod target_options;
+#[cfg(test)]
+mod test_support;
 pub mod validators;
 
 pub use boundary_answers::{JSON_MEDIA_TYPE, is_answered_by_boundary};
