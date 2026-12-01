@@ -13,7 +13,9 @@ num-bigint.workspace = true
 seampact-diagnostics.workspace = true
 seampact-ir.workspace = true
 seampact-js.workspace = true
+seampact-json.workspace = true
 seampact-target.workspace = true
+serde.workspace = true
 
 [dev-dependencies]
 serde_json.workspace = true

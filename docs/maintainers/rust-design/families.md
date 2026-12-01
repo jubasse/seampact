@@ -10,7 +10,7 @@ Two phases, in this order; each family follows the one it links to or imports.
 |---|---|---|---|---|
 | TypeScript | ts (the reference) | `family-typescript` (81) | `gen-ts` (949) | 1,030 |
 | | validators | `family-validators` (179), its plan part in `seampact-plan` (821) | `gen-zod` (226), `gen-yup` (321), `gen-class-validator` (556) | 2,103 |
-| | node-server | `family-node-server` (3,337 with its two modules) | `gen-fastify` (256), `gen-nestjs` (358), `gen-nextjs` (89), `gen-adonis` (225), `gen-msw` (556), [hono], [express] | 4,821 |
+| | node-server | `family-node-server` (2,582 with its two modules), its plan part in `seampact-plan` (755) | `gen-fastify` (256), `gen-nestjs` (358), `gen-nextjs` (89), `gen-adonis` (225), `gen-msw` (556), [hono], [express] | 4,821 |
 | | fetch-client | `family-fetch-client` (850 with its module) | `gen-fetch` (297), [axios] | 1,147 |
 | | front-queries | `family-front-queries` (1,027) | `gen-react` (922), `gen-vue` (561), `gen-angular` (587) | 3,097 |
 | Code model | the code model | `code-model` | none | new code |
@@ -39,11 +39,12 @@ Two phases, in this order; each family follows the one it links to or imports.
 
 - **Kept and refused forms**: the forms every family of a kind refuses, from the IR and the capability data the family passes.
 - **Routes.** Route order, path segments, and the segments a router cannot read. Each router's syntax is data: a `RouterSyntax` const in the framework row (parameter form, what it refuses), passed to the plan function. This replaces `node-server/route-order.ts` and `path-segment-refusals.ts`, and the routes half of `RouteHelpers.php` and `route_helpers.py`.
-- **Headers.** Identity, fingerprint, response and client-filled headers.
-- **Paging.** The paging entry, the success reader's page facts, the next-page rule.
+- **Headers.** Identity, fingerprint, response and client-filled headers (`node-server/identity-headers`, `fingerprint-headers`, `response-headers`).
+- **Paging.** The paging entry (`node-server/paging-entry`), the success reader's page facts, the next-page rule.
+- **Success bodies.** The format envelope around a handler's payload and where the payload sits (`node-server/success-envelope`), and the IR templates as the boundary runtime renders them. Those come from `template` in `node-server/route-table-source`, whose file also prints (`sourceOf`) and so stays in `family-node-server`'s table; the plan holds `template` because the paging entry and the envelope push its refusals in their walk. `node-server/response-shape` stays in the library: its served shapes are the node-server runtime's.
 - **Validation rules.** `validators/type-plan`, `schema-plan`, `operation-input-plan`, `validators-plan`, `integer-step` and `wire-name-check`: what every validator library checks, whatever its syntax. `rules-option` is the validators options parser (`parseValidatorsOptions`, codes `options.*`): it stays in `family-validators`. So does `layout`, whose `planValidatorsLayout` names the TypeScript exports: the family plans the layout first and passes it to `plan_validators`, which keeps it in the plan; the `ValidatorsLayout` type is the plan's.
 - **Queries.** `front-queries/query-plan`, with the client descriptor and the `infinite` option as arguments; its warnings (`paging.infinite.skipped`) are returned as the TypeScript returns them.
-- **Shared target options.** Typed values with `Deserialize` (`ResponsesMode`, `FrameworkEtagMode`, `CompressionOption`, ...). Each family's `Options` names the fields it takes, typed with them. Options are shared field by field, never through `#[serde(flatten)]`: flatten loses the pointer and turns an unknown key into `options.invalid` (spike).
+- **Shared target options.** Typed values with `Deserialize` (`ResponsesMode`, `FrameworkEtagMode`, `CompressionOption`, ...), in `seampact_plan::target_options`; the parser `node-server/options` stays in `family-node-server`. Each family's `Options` names the fields it takes, typed with them. Options are shared field by field, never through `#[serde(flatten)]`: flatten loses the pointer and turns an unknown key into `options.invalid` (spike).
 - **The four language-neutral `codegen-core` helpers**: `client-filled-headers`, `query-list-wire`, `not-generated-forms`, and `mounted-base-paths`, which moves out of `crates/generate/src/mounted_base_paths.rs` (a family cannot reach `seampact-generate`).
 
 **Where each file goes.** The split above is read from the file headers. Each library's plan seam (section 8) confirms it against the bodies and moves those files to `plan` in `FAMILY_CRATES`. A file that prints TypeScript stays in its library: `route-table`, `boundary-files`, `server-types`, the query and fetch modules, `layout`, `module-source`, `rules-option`, and so on.
@@ -263,7 +264,7 @@ What exists: the `steps` CLI cases, the `generated` token comparison and its nor
 | T1 | `gen-ts` | 949 | every `family-ts-*` case; the `types` link of every later case |
 | V1 | `family-validators` and the validators part of `seampact-plan` | 1,000 (179 and 821) | after PV: the validators plan and printing |
 | V2 | `gen-zod`, `gen-yup`, `gen-class-validator` | 1,103 | `family-zod-*`, `-yup-*`, `-class-validator-*` |
-| N1, N2, N3, N4 | `family-node-server` briefs 1 to 4, after PN | 937, 987, 947, 466 | N4 ends with the hono and express modules: `family-hono-*`, `family-express-*` |
+| N1, N2, N3, N4 | N1 the node-server part of `seampact-plan` with `template` of `route-table-source` (45 lines, in N2's table brief); N2 to N4 `family-node-server` briefs 1 to 3; after PN | 755, 949, 926, 707 | N4 ends with the hono and express modules: `family-hono-*`, `family-express-*` |
 | S1 | `gen-fastify`, `gen-nestjs`, `gen-nextjs`, `gen-adonis` | 928 | their cases |
 | S2 | `gen-msw` | 556 | `family-msw-*` |
 | F1 | `family-fetch-client` (with axios), `gen-fetch`, after PF | 1,147 | `family-fetch-*`, `family-axios-*`; the `client` link |
