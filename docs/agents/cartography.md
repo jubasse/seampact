@@ -315,6 +315,7 @@ In pipeline order (ADR 0006 section 1).
 - `crates/diff-table`: The contract diff's data: the diff codes, the change table, the options and the result types.
 - `crates/editor-schemas`: The editor schemas `compile --editor-schemas` writes: the declarations of each api and the schema files.
 - `crates/family-typescript`: The TypeScript printing basics two or more generator families share: planned names, the api index, property keys, module specifier and string literals, and union types.
+- `crates/family-validators`: The TypeScript validators library every validators target shares: the planned names, the module source, the index file, the options, and the generated wire checks.
 - `crates/finalize`: The finalize stage: the complete draft of one api to its canonical IR and source map, ported from packages/core/compiler/src/finalize.
 - `crates/format`: Formats generated TypeScript and JavaScript over oxc_formatter, as Prettier at 80 columns.
 - `crates/gen-probe`: The three probe generators the oracle's CLI cases run in place of a family, and their options.

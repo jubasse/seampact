@@ -3,38 +3,38 @@ src/query_list_wire.rs#query_list_wire_of	packages/core/codegen-core/src/query-l
 src/not_generated_forms.rs#refuse_response_shape	packages/core/codegen-core/src/not-generated-forms.ts#refuseResponseShape
 src/not_generated_forms.rs#refuse_brackets_query_list	packages/core/codegen-core/src/not-generated-forms.ts#refuseBracketsQueryList
 src/mounted_base_paths.rs#mounted_base_paths	packages/core/codegen-core/src/mounted-base-paths.ts#mountedBasePaths
--	packages/core/codegen-core/src/validators/integer-step.ts#reducedIntegerStep	pending: brief 1
--	packages/core/codegen-core/src/validators/integer-step.ts#greatestCommonDivisor	pending: brief 1
--	packages/core/codegen-core/src/validators/operation-input-plan.ts#planOperationInputs	pending: brief 1
--	packages/core/codegen-core/src/validators/operation-input-plan.ts#operationInputPlan	pending: brief 1
--	packages/core/codegen-core/src/validators/operation-input-plan.ts#refuseQueryForms	pending: brief 1
--	packages/core/codegen-core/src/validators/operation-input-plan.ts#paramsObject	pending: brief 1
--	packages/core/codegen-core/src/validators/operation-input-plan.ts#refuseDuplicateHeaders	pending: brief 1
--	packages/core/codegen-core/src/validators/operation-input-plan.ts#bodyPlan	pending: brief 1
--	packages/core/codegen-core/src/validators/schema-plan.ts#planSchemaModule	pending: brief 1
--	packages/core/codegen-core/src/validators/schema-plan.ts#objectSchemaPlan	pending: brief 1
--	packages/core/codegen-core/src/validators/schema-plan.ts#propertyField	pending: brief 1
--	packages/core/codegen-core/src/validators/schema-plan.ts#refusePropertyForms	pending: brief 1
--	packages/core/codegen-core/src/validators/schema-plan.ts#dependencyOrder	pending: brief 1
--	packages/core/codegen-core/src/validators/type-plan.ts#planTypeUse	pending: brief 1
--	packages/core/codegen-core/src/validators/type-plan.ts#referencedSchemas	pending: brief 1
--	packages/core/codegen-core/src/validators/type-plan.ts#schemaReferencePlan	pending: brief 1
--	packages/core/codegen-core/src/validators/type-plan.ts#refPlan	pending: brief 1
--	packages/core/codegen-core/src/validators/type-plan.ts#enumPlan	pending: brief 1
--	packages/core/codegen-core/src/validators/type-plan.ts#scalarPlan	pending: brief 1
--	packages/core/codegen-core/src/validators/type-plan.ts#refuseScalarForms	pending: brief 1
--	packages/core/codegen-core/src/validators/type-plan.ts#scalarBase	pending: brief 1
--	packages/core/codegen-core/src/validators/type-plan.ts#stringFormat	pending: brief 1
--	packages/core/codegen-core/src/validators/type-plan.ts#lengthChecks	pending: brief 1
--	packages/core/codegen-core/src/validators/type-plan.ts#patternChecks	pending: brief 1
--	packages/core/codegen-core/src/validators/type-plan.ts#characters	pending: brief 1
--	packages/core/codegen-core/src/validators/type-plan.ts#boundChecks	pending: brief 1
--	packages/core/codegen-core/src/validators/type-plan.ts#multipleOfChecks	pending: brief 1
--	packages/core/codegen-core/src/validators/type-plan.ts#isExactLiteral	pending: brief 1
--	packages/core/codegen-core/src/validators/type-plan.ts#isExactNumberLiteral	pending: brief 1
-src/validators/validators_plan.rs#plan_validators_collecting_refusals	packages/core/codegen-core/src/validators/validators-plan.ts#planValidatorsCollectingRefusals	pending: brief 1
-src/validators/validators_plan.rs#plan_validators	packages/core/codegen-core/src/validators/validators-plan.ts#planValidators	pending: brief 1
--	packages/core/codegen-core/src/validators/validators-plan.ts#refuseApiForms	pending: brief 1
-src/validators/wire_name_check.rs#plan_validators_within_wire_names	packages/core/codegen-core/src/validators/wire-name-check.ts#planValidatorsWithinWireNames	pending: brief 1
--	packages/core/codegen-core/src/validators/wire-name-check.ts#refuseUnsafeWireNames	pending: brief 1
--	packages/core/codegen-core/src/validators/wire-name-check.ts#refuseFields	pending: brief 1
+src/validators/integer_step.rs#reduced_integer_step	packages/core/codegen-core/src/validators/integer-step.ts#reducedIntegerStep
+src/validators/integer_step.rs#greatest_common_divisor	packages/core/codegen-core/src/validators/integer-step.ts#greatestCommonDivisor
+src/validators/operation_input_plan.rs#plan_operation_inputs	packages/core/codegen-core/src/validators/operation-input-plan.ts#planOperationInputs
+src/validators/operation_input_plan.rs#operation_input_plan	packages/core/codegen-core/src/validators/operation-input-plan.ts#operationInputPlan
+src/validators/operation_input_plan.rs#refuse_query_forms	packages/core/codegen-core/src/validators/operation-input-plan.ts#refuseQueryForms
+src/validators/operation_input_plan.rs#params_object	packages/core/codegen-core/src/validators/operation-input-plan.ts#paramsObject
+-	packages/core/codegen-core/src/validators/operation-input-plan.ts#refuseDuplicateHeaders	merged: src/inconsistent_ir.rs#refuse_duplicate_headers
+src/validators/operation_input_plan.rs#body_plan	packages/core/codegen-core/src/validators/operation-input-plan.ts#bodyPlan
+src/validators/schema_plan.rs#plan_schema_module	packages/core/codegen-core/src/validators/schema-plan.ts#planSchemaModule
+src/validators/schema_plan.rs#object_schema_plan	packages/core/codegen-core/src/validators/schema-plan.ts#objectSchemaPlan
+src/validators/schema_plan.rs#property_field	packages/core/codegen-core/src/validators/schema-plan.ts#propertyField
+src/validators/schema_plan.rs#refuse_property_forms	packages/core/codegen-core/src/validators/schema-plan.ts#refusePropertyForms
+src/validators/schema_plan.rs#dependency_order	packages/core/codegen-core/src/validators/schema-plan.ts#dependencyOrder
+src/validators/type_plan.rs#plan_type_use	packages/core/codegen-core/src/validators/type-plan.ts#planTypeUse
+src/validators/type_plan.rs#referenced_schemas	packages/core/codegen-core/src/validators/type-plan.ts#referencedSchemas
+src/validators/type_plan.rs#schema_reference_plan	packages/core/codegen-core/src/validators/type-plan.ts#schemaReferencePlan
+src/validators/type_plan.rs#ref_plan	packages/core/codegen-core/src/validators/type-plan.ts#refPlan
+src/validators/type_plan.rs#enum_plan	packages/core/codegen-core/src/validators/type-plan.ts#enumPlan
+src/validators/scalar_plan.rs#scalar_plan	packages/core/codegen-core/src/validators/type-plan.ts#scalarPlan
+src/validators/scalar_plan.rs#refuse_scalar_forms	packages/core/codegen-core/src/validators/type-plan.ts#refuseScalarForms
+src/validators/scalar_plan.rs#scalar_base	packages/core/codegen-core/src/validators/type-plan.ts#scalarBase
+src/validators/scalar_plan.rs#string_format	packages/core/codegen-core/src/validators/type-plan.ts#stringFormat
+src/validators/scalar_plan.rs#length_checks	packages/core/codegen-core/src/validators/type-plan.ts#lengthChecks
+src/validators/scalar_plan.rs#pattern_checks	packages/core/codegen-core/src/validators/type-plan.ts#patternChecks
+src/validators/scalar_plan.rs#characters	packages/core/codegen-core/src/validators/type-plan.ts#characters
+src/validators/scalar_plan.rs#bound_checks	packages/core/codegen-core/src/validators/type-plan.ts#boundChecks
+src/validators/scalar_plan.rs#multiple_of_checks	packages/core/codegen-core/src/validators/type-plan.ts#multipleOfChecks
+src/validators/scalar_plan.rs#is_exact_literal	packages/core/codegen-core/src/validators/type-plan.ts#isExactLiteral
+src/validators/scalar_plan.rs#is_exact_number_literal	packages/core/codegen-core/src/validators/type-plan.ts#isExactNumberLiteral
+src/validators/validators_plan.rs#plan_validators_collecting_refusals	packages/core/codegen-core/src/validators/validators-plan.ts#planValidatorsCollectingRefusals
+src/validators/validators_plan.rs#plan_validators	packages/core/codegen-core/src/validators/validators-plan.ts#planValidators
+src/validators/validators_plan.rs#refuse_api_forms	packages/core/codegen-core/src/validators/validators-plan.ts#refuseApiForms
+src/validators/wire_name_check.rs#plan_validators_within_wire_names	packages/core/codegen-core/src/validators/wire-name-check.ts#planValidatorsWithinWireNames
+src/validators/wire_name_check.rs#refuse_unsafe_wire_names	packages/core/codegen-core/src/validators/wire-name-check.ts#refuseUnsafeWireNames
+src/validators/wire_name_check.rs#refuse_fields	packages/core/codegen-core/src/validators/wire-name-check.ts#refuseFields

@@ -1,0 +1,10 @@
+src/layout.rs#plan_validators_layout	packages/core/codegen-core/src/validators/layout.ts#planValidatorsLayout
+src/layout.rs#known_directions	packages/core/codegen-core/src/validators/layout.ts#knownDirections
+src/layout.rs#validator_name	packages/core/codegen-core/src/validators/layout.ts#validatorName
+src/rules_option.rs#parse_validators_options	packages/core/codegen-core/src/validators/rules-option.ts#parseValidatorsOptions
+src/rules_option.rs#rules_mode_of	packages/core/codegen-core/src/validators/rules-option.ts#isRulesMode
+src/module_source.rs#module_path	packages/core/codegen-core/src/validators/module-source.ts#modulePath
+src/module_source.rs#module_contents	packages/core/codegen-core/src/validators/module-source.ts#moduleContents
+src/index_file.rs#index_file	packages/core/codegen-core/src/validators/index-file.ts#indexFile
+src/layout.rs#validators_descriptor	packages/core/codegen-core/src/validators/layout.ts#validatorsDescriptor
+src/rules_option.rs#refuse_unknown_option	packages/core/codegen-core/src/validators/rules-option.ts#refuseUnknownOption
