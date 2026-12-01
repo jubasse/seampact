@@ -1,6 +1,16 @@
 //! What every validator library checks for one type use, whatever its syntax.
 
-use seampact_ir::SchemaId;
+use seampact_ir::{
+    ContractIr, EnumTypeUse, KnownTypeUseRef, RefTypeUse, SchemaId, TypeUse, UnknownKeysPolicy,
+};
+use seampact_target::{
+    IrLocation, NotGeneratedForm, Refusal, TargetFailure, refuse_inconsistent_ir,
+    refuse_not_generated_yet, refuse_unknown_value_at, require_name,
+};
+
+use crate::validators::ValidatorsLayout;
+use crate::validators::scalar_plan::scalar_plan;
+use crate::{SchemaDirection, refusal_code, refuse_undeclared_enum, refuse_undeclared_schema};
 
 /// The plan of a property, item, body or parameter: the kind, each check under its contract rule
 /// name with the message it reports, and a refused form as [`TypePlan::Refused`] once its refusal
@@ -196,4 +206,194 @@ pub struct ObjectPlan {
     pub unknown_keys: UnknownKeys,
     /// The members.
     pub fields: Vec<FieldPlan>,
+}
+
+/// What a plan walk needs: the IR, the planned names, where refusals go, and the direction its
+/// schema references resolve in.
+pub(super) struct PlanContext<'run> {
+    pub(super) ir: &'run ContractIr,
+    pub(super) layout: &'run ValidatorsLayout,
+    pub(super) refusals: &'run mut Vec<Refusal>,
+    pub(super) direction: SchemaDirection,
+}
+
+/// The plan of a property, item, body or parameter. No value is coerced: query and header
+/// values arrive decoded.
+pub(super) fn plan_type_use(
+    type_use: &TypeUse,
+    location: &IrLocation,
+    context: &mut PlanContext<'_>,
+) -> Result<TypePlan, TargetFailure> {
+    let Ok(known) = KnownTypeUseRef::try_from(type_use) else {
+        context.refusals.push(refuse_unknown_value_at(
+            &location.below(&["kind"]),
+            type_use.tag(),
+        ));
+
+        return Ok(TypePlan::Refused);
+    };
+
+    match known {
+        KnownTypeUseRef::Ref(ref_type) => {
+            refuse_nullable_type(ref_type.nullable, location, context);
+
+            ref_plan(ref_type, location, context)
+        }
+        KnownTypeUseRef::Opaque(opaque_type) => Ok(TypePlan::Unknown {
+            nullable: opaque_type.nullable == Some(true),
+        }),
+        KnownTypeUseRef::File(file_type) => {
+            refuse_nullable_type(file_type.nullable, location, context);
+            context.refusals.push(refuse_not_generated_yet(
+                NotGeneratedForm::TypeFile,
+                "A file type",
+                location,
+            ));
+
+            Ok(TypePlan::Refused)
+        }
+        KnownTypeUseRef::Enum(enum_type) => {
+            refuse_nullable_type(enum_type.nullable, location, context);
+
+            Ok(enum_plan(enum_type, location, context))
+        }
+        KnownTypeUseRef::Scalar(scalar_type) => {
+            refuse_nullable_type(scalar_type.nullable, location, context);
+
+            scalar_plan(scalar_type, location, context)
+        }
+        KnownTypeUseRef::Array(array_type) => {
+            refuse_nullable_type(array_type.nullable, location, context);
+
+            let items = plan_type_use(&array_type.items, &location.below(&["items"]), context)?;
+
+            Ok(TypePlan::Array {
+                items: Box::new(items),
+                min_items: array_type.min_items,
+                max_items: array_type.max_items,
+            })
+        }
+    }
+}
+
+/// An opaque value holds `null` already, so only the other kinds refuse `nullable: true`.
+fn refuse_nullable_type(
+    nullable: Option<bool>,
+    location: &IrLocation,
+    context: &mut PlanContext<'_>,
+) {
+    if nullable != Some(true) {
+        return;
+    }
+
+    context.refusals.push(refuse_not_generated_yet(
+        NotGeneratedForm::TypeNullable,
+        "A nullable type",
+        &location.below(&["nullable"]),
+    ));
+}
+
+/// The schemas a plan refers to, in the order it meets them.
+pub(super) fn referenced_schemas(plan: &TypePlan) -> Vec<&SchemaId> {
+    match plan {
+        TypePlan::Schema { schema_id, .. } => vec![schema_id],
+        TypePlan::Array { items, .. } => referenced_schemas(items),
+        _ => Vec::new(),
+    }
+}
+
+fn schema_reference_plan(
+    schema_id: &SchemaId,
+    location: &IrLocation,
+    context: &mut PlanContext<'_>,
+) -> Result<TypePlan, TargetFailure> {
+    if !context.ir.schemas.contains_key(schema_id) {
+        context
+            .refusals
+            .push(refuse_undeclared_schema(schema_id.as_str(), location));
+
+        return Ok(TypePlan::Refused);
+    }
+
+    let directions = require_name(&context.layout.schema_directions, schema_id)?;
+
+    if !directions.contains(&context.direction) {
+        context.refusals.push(refuse_inconsistent_ir(
+            refusal_code::SCHEMA_DIRECTION_MISSING,
+            &format!(
+                "The schema '{schema_id}' is used in the {} direction, which its `directions` do not list",
+                context.direction.as_str()
+            ),
+            location,
+        ));
+
+        return Ok(TypePlan::Refused);
+    }
+
+    Ok(TypePlan::Schema {
+        schema_id: schema_id.clone(),
+        export_name: require_name(&context.layout.schema_export_names, schema_id)?.clone(),
+    })
+}
+
+fn ref_plan(
+    type_use: &RefTypeUse,
+    location: &IrLocation,
+    context: &mut PlanContext<'_>,
+) -> Result<TypePlan, TargetFailure> {
+    let policy = type_use
+        .unknown_keys
+        .as_ref()
+        .map(|unknown_keys| &unknown_keys.policy);
+    let policy_location = location.below(&["unknownKeys", "policy"]);
+
+    match policy {
+        Some(policy @ (UnknownKeysPolicy::Ignore | UnknownKeysPolicy::Keep)) => {
+            let form = if *policy == UnknownKeysPolicy::Ignore {
+                NotGeneratedForm::UnknownKeysIgnore
+            } else {
+                NotGeneratedForm::UnknownKeysKeep
+            };
+
+            context.refusals.push(refuse_not_generated_yet(
+                form,
+                &format!("The unknown keys policy '{}'", policy.as_str()),
+                &policy_location,
+            ));
+        }
+        Some(UnknownKeysPolicy::Unknown(value)) => context
+            .refusals
+            .push(refuse_unknown_value_at(&policy_location, value.as_str())),
+        Some(UnknownKeysPolicy::Refuse) | None => {}
+    }
+
+    schema_reference_plan(&type_use.schema, &location.below(&["schema"]), context)
+}
+
+fn enum_plan(
+    type_use: &EnumTypeUse,
+    location: &IrLocation,
+    context: &mut PlanContext<'_>,
+) -> TypePlan {
+    if type_use.narrowed_to.is_some() {
+        context.refusals.push(refuse_not_generated_yet(
+            NotGeneratedForm::EnumNarrowedTo,
+            "A narrowed enum",
+            &location.below(&["narrowedTo"]),
+        ));
+    }
+
+    let Some(declaration) = context.ir.enums.get(&type_use.r#enum) else {
+        context.refusals.push(refuse_undeclared_enum(
+            type_use.r#enum.as_str(),
+            &location.below(&["enum"]),
+        ));
+
+        return TypePlan::Refused;
+    };
+
+    TypePlan::Enum {
+        values: declaration.values.clone(),
+        open_members: context.direction == SchemaDirection::Output,
+    }
 }

@@ -9,7 +9,6 @@ mod collected;
 mod inconsistent_ir;
 mod mounted_base_paths;
 mod not_generated_forms;
-mod not_ported;
 mod query_list_wire;
 pub mod refusal_code;
 mod schema_direction;
