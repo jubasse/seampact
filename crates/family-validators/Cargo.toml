@@ -1,0 +1,27 @@
+[package]
+name = "seampact-family-validators"
+description = "The TypeScript validators library every validators target shares: its layout, module source, index file and options."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+indexmap.workspace = true
+seampact-diagnostics.workspace = true
+seampact-family-typescript.workspace = true
+seampact-ir.workspace = true
+seampact-js.workspace = true
+seampact-json.workspace = true
+seampact-naming.workspace = true
+seampact-plan.workspace = true
+seampact-target.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+seampact-target-testing.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true
