@@ -18,6 +18,7 @@ seampact-target.workspace = true
 serde.workspace = true
 
 [dev-dependencies]
+seampact-target-testing.workspace = true
 serde_json.workspace = true
 
 [lints]

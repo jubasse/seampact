@@ -56,12 +56,12 @@ src/validators/wire_name_check.rs#refuse_fields	packages/core/codegen-core/src/v
 -	packages/core/codegen-core/src/node-server/paging-entry.ts#pageTemplateValue	pending: brief 1
 -	packages/core/codegen-core/src/node-server/paging-entry.ts#templateSlots	pending: brief 1
 -	packages/core/codegen-core/src/node-server/paging-entry.ts#slotPath	pending: brief 1
--	packages/core/codegen-core/src/node-server/path-segment-refusals.ts#mixedSegmentRefusals	pending: brief 1
--	packages/core/codegen-core/src/node-server/path-segment-refusals.ts#literalSegmentRefusals	pending: brief 1
--	packages/core/codegen-core/src/node-server/path-segment-refusals.ts#encodedSegmentRefusals	pending: brief 1
--	packages/core/codegen-core/src/node-server/path-segment-refusals.ts#withControlsEscaped	pending: brief 1
--	packages/core/codegen-core/src/node-server/path-segment-refusals.ts#isSentPercentEncoded	pending: brief 1
--	packages/core/codegen-core/src/node-server/path-segment-refusals.ts#segmentRefusals	pending: brief 1
+src/routes/path_segment_refusals.rs#refuse_router_segments	packages/core/codegen-core/src/node-server/path-segment-refusals.ts#mixedSegmentRefusals
+-	packages/core/codegen-core/src/node-server/path-segment-refusals.ts#literalSegmentRefusals	merged: src/routes/path_segment_refusals.rs#refuse_router_segments
+src/routes/path_segment_refusals.rs#encoded_segment_refusals	packages/core/codegen-core/src/node-server/path-segment-refusals.ts#encodedSegmentRefusals
+src/routes/path_segment_refusals.rs#with_controls_escaped	packages/core/codegen-core/src/node-server/path-segment-refusals.ts#withControlsEscaped
+src/routes/path_segment_refusals.rs#is_sent_percent_encoded	packages/core/codegen-core/src/node-server/path-segment-refusals.ts#isSentPercentEncoded
+src/routes/path_segment_refusals.rs#segment_refusals	packages/core/codegen-core/src/node-server/path-segment-refusals.ts#segmentRefusals
 -	packages/core/codegen-core/src/node-server/response-headers.ts#isDeprecationSemantic	pending: brief 1
 src/headers/response_headers.rs#response_header_entries	packages/core/codegen-core/src/node-server/response-headers.ts#responseHeaderEntries	pending: brief 1
 -	packages/core/codegen-core/src/node-server/response-headers.ts#headerEntry	pending: brief 1
@@ -73,7 +73,7 @@ src/headers/response_headers.rs#response_header_entries	packages/core/codegen-co
 -	packages/core/codegen-core/src/node-server/response-headers.ts#sunsetValue	pending: brief 1
 -	packages/core/codegen-core/src/node-server/response-headers.ts#entityTagEntry	pending: brief 1
 -	packages/core/codegen-core/src/node-server/response-headers.ts#isSameOrigin	pending: brief 1
--	packages/core/codegen-core/src/node-server/route-order.ts#compareRouteSpecificity	pending: brief 1
+src/routes/route_order.rs#compare_route_specificity	packages/core/codegen-core/src/node-server/route-order.ts#compareRouteSpecificity
 -	packages/core/codegen-core/src/node-server/success-envelope.ts#successEnvelope	pending: brief 1
 -	packages/core/codegen-core/src/node-server/success-envelope.ts#shapeOf	pending: brief 1
 -	packages/core/codegen-core/src/node-server/success-envelope.ts#envelopeOf	pending: brief 1
