@@ -2,7 +2,7 @@
 //! modules, the copied runtime modules and the class names.
 
 use seampact_diagnostics::InternalError;
-use seampact_family_validators::ModuleNamespace;
+use seampact_family_validators::NamespaceImport;
 use seampact_plan::SchemaDirection;
 use seampact_target::{LinkStyle, TargetFailure};
 
@@ -22,8 +22,8 @@ pub struct NamedImport {
 impl NamedImport {
     /// The import as a module source lists it.
     #[must_use]
-    pub fn namespace(self) -> ModuleNamespace {
-        ModuleNamespace {
+    pub fn namespace(self) -> NamespaceImport {
+        NamespaceImport {
             name: self.name.to_owned(),
             module: self.module.to_owned(),
         }

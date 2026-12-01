@@ -62,7 +62,7 @@ impl ZodRenderContext {
     pub fn wire_check(&mut self, check: WireCheck) -> &'static str {
         self.wire_checks.insert(check);
 
-        check.as_str()
+        check.name()
     }
 
     /// The generated checks the module used, in first-use order.

@@ -9,7 +9,7 @@ use seampact_plan::validators::SchemaPlan;
 use seampact_target::TargetFailure;
 
 use crate::layout::{ADAPTER_IMPORT, dto_class_name, dto_module, dto_namespace};
-use seampact_family_validators::ModuleNamespace;
+use seampact_family_validators::NamespaceImport;
 
 /// The module source of the schema adapters of one direction.
 ///
@@ -38,7 +38,7 @@ pub fn schema_module_source(
         wire_checks: IndexSet::new(),
         namespaces: vec![
             ADAPTER_IMPORT.namespace(),
-            ModuleNamespace {
+            NamespaceImport {
                 name: dtos.to_owned(),
                 module: dto_module(direction).to_owned(),
             },

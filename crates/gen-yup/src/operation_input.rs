@@ -1,7 +1,7 @@
 //! The yup input validator of each planned operation, a Standard Schema over a `yup.object` of
 //! its request members.
 
-use seampact_family_validators::{ModuleNamespace, RulesMode, schema_module};
+use seampact_family_validators::{NamespaceImport, RulesMode, schema_module};
 use seampact_plan::SchemaDirection;
 use seampact_plan::validators::{BodyPlan, OperationInputPlan};
 use seampact_target::TargetFailure;
@@ -29,7 +29,7 @@ pub fn operation_input_module_source(
     }
 
     if rendering.uses_input_schemas {
-        rendering.namespaces.push(ModuleNamespace {
+        rendering.namespaces.push(NamespaceImport {
             name: INPUT_SCHEMAS_NAMESPACE.to_owned(),
             module: schema_module(SchemaDirection::Input).to_owned(),
         });

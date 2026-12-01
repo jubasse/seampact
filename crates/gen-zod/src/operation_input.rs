@@ -1,6 +1,6 @@
 //! The zod input validator of each planned operation, a `z.object` of its request members.
 
-use seampact_family_validators::{ModuleNamespace, ModuleSource, RulesMode, schema_module};
+use seampact_family_validators::{ModuleSource, NamespaceImport, RulesMode, schema_module};
 use seampact_plan::SchemaDirection;
 use seampact_plan::validators::{BodyPlan, OperationInputPlan};
 use seampact_target::TargetFailure;
@@ -28,7 +28,7 @@ pub fn operation_input_module_source(
 
     let (wire_checks, uses_input_schemas) = context.into_used();
     let namespaces = if uses_input_schemas {
-        vec![ModuleNamespace {
+        vec![NamespaceImport {
             name: INPUT_SCHEMAS_NAMESPACE.to_owned(),
             module: schema_module(SchemaDirection::Input).to_owned(),
         }]

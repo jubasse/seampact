@@ -60,7 +60,7 @@ impl TargetDefinition for ClassValidatorTarget {
     }
 
     fn parse_options(&self, raw: Option<&JsonValue>) -> Result<ValidatorsOptions, TargetFailure> {
-        parse_validators_options(raw)
+        parse_validators_options(raw).map_err(TargetFailure::from)
     }
 
     fn generate(

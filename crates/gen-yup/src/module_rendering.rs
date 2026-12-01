@@ -1,7 +1,7 @@
 //! What one yup module being written uses, recorded as its declarations are rendered.
 
 use indexmap::IndexSet;
-use seampact_family_validators::{ModuleNamespace, ModuleSource, RulesMode, WireCheck};
+use seampact_family_validators::{ModuleSource, NamespaceImport, RulesMode, WireCheck};
 
 /// How a module refers to a schema validator.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -37,7 +37,7 @@ pub struct ModuleRendering {
     /// Whether the module referred to an input schema through the namespace.
     pub uses_input_schemas: bool,
     /// The namespaces the module imports.
-    pub namespaces: Vec<ModuleNamespace>,
+    pub namespaces: Vec<NamespaceImport>,
 }
 
 impl ModuleRendering {
@@ -70,7 +70,7 @@ impl ModuleRendering {
     pub fn wire_check(&mut self, check: WireCheck) -> &'static str {
         self.wire_checks.insert(check);
 
-        check.as_str()
+        check.name()
     }
 
     /// Records that the module uses `name` of the support module and names it.
