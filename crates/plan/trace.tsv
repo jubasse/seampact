@@ -38,11 +38,11 @@ src/validators/validators_plan.rs#refuse_api_forms	packages/core/codegen-core/sr
 src/validators/wire_name_check.rs#plan_validators_within_wire_names	packages/core/codegen-core/src/validators/wire-name-check.ts#planValidatorsWithinWireNames
 src/validators/wire_name_check.rs#refuse_unsafe_wire_names	packages/core/codegen-core/src/validators/wire-name-check.ts#refuseUnsafeWireNames
 src/validators/wire_name_check.rs#refuse_fields	packages/core/codegen-core/src/validators/wire-name-check.ts#refuseFields
--	packages/core/codegen-core/src/node-server/fingerprint-headers.ts#fingerprintHeaderNames	pending: brief 1
--	packages/core/codegen-core/src/node-server/identity-headers.ts#operationIdentityHeaders	pending: brief 1
--	packages/core/codegen-core/src/node-server/identity-headers.ts#identityResponseHeaderRefusals	pending: brief 1
--	packages/core/codegen-core/src/node-server/identity-headers.ts#isResponseSide	pending: brief 1
--	packages/core/codegen-core/src/node-server/identity-headers.ts#responseHeaderName	pending: brief 1
+src/headers/fingerprint_headers.rs#fingerprint_header_names	packages/core/codegen-core/src/node-server/fingerprint-headers.ts#fingerprintHeaderNames
+src/headers/identity_headers.rs#operation_identity_headers	packages/core/codegen-core/src/node-server/identity-headers.ts#operationIdentityHeaders
+src/headers/identity_headers.rs#identity_response_header_refusals	packages/core/codegen-core/src/node-server/identity-headers.ts#identityResponseHeaderRefusals
+src/headers/identity_headers.rs#is_response_side	packages/core/codegen-core/src/node-server/identity-headers.ts#isResponseSide
+src/headers/identity_headers.rs#response_header_name	packages/core/codegen-core/src/node-server/identity-headers.ts#responseHeaderName
 -	packages/core/codegen-core/src/node-server/paging-entry.ts#pagingEntry	pending: brief 1
 -	packages/core/codegen-core/src/node-server/paging-entry.ts#positionRoleOf	pending: brief 1
 -	packages/core/codegen-core/src/node-server/paging-entry.ts#refuseRequestRoles	pending: brief 1
@@ -62,17 +62,17 @@ src/routes/path_segment_refusals.rs#encoded_segment_refusals	packages/core/codeg
 src/routes/path_segment_refusals.rs#with_controls_escaped	packages/core/codegen-core/src/node-server/path-segment-refusals.ts#withControlsEscaped
 src/routes/path_segment_refusals.rs#is_sent_percent_encoded	packages/core/codegen-core/src/node-server/path-segment-refusals.ts#isSentPercentEncoded
 src/routes/path_segment_refusals.rs#segment_refusals	packages/core/codegen-core/src/node-server/path-segment-refusals.ts#segmentRefusals
--	packages/core/codegen-core/src/node-server/response-headers.ts#isDeprecationSemantic	pending: brief 1
-src/headers/response_headers.rs#response_header_entries	packages/core/codegen-core/src/node-server/response-headers.ts#responseHeaderEntries	pending: brief 1
--	packages/core/codegen-core/src/node-server/response-headers.ts#headerEntry	pending: brief 1
--	packages/core/codegen-core/src/node-server/response-headers.ts#isRefusal	pending: brief 1
--	packages/core/codegen-core/src/node-server/response-headers.ts#deprecationEntry	pending: brief 1
--	packages/core/codegen-core/src/node-server/response-headers.ts#successorLinkEntry	pending: brief 1
--	packages/core/codegen-core/src/node-server/response-headers.ts#utcMidnight	pending: brief 1
--	packages/core/codegen-core/src/node-server/response-headers.ts#deprecationValue	pending: brief 1
--	packages/core/codegen-core/src/node-server/response-headers.ts#sunsetValue	pending: brief 1
--	packages/core/codegen-core/src/node-server/response-headers.ts#entityTagEntry	pending: brief 1
--	packages/core/codegen-core/src/node-server/response-headers.ts#isSameOrigin	pending: brief 1
+src/headers/response_headers.rs#is_deprecation_semantic	packages/core/codegen-core/src/node-server/response-headers.ts#isDeprecationSemantic
+src/headers/response_headers.rs#response_header_entries	packages/core/codegen-core/src/node-server/response-headers.ts#responseHeaderEntries
+src/headers/response_headers.rs#header_entry	packages/core/codegen-core/src/node-server/response-headers.ts#headerEntry
+-	packages/core/codegen-core/src/node-server/response-headers.ts#isRefusal	skip: a header outcome is an enum of entry and refusal, matched by variant
+src/headers/response_headers.rs#deprecation_entry	packages/core/codegen-core/src/node-server/response-headers.ts#deprecationEntry
+src/headers/response_headers.rs#successor_link_entry	packages/core/codegen-core/src/node-server/response-headers.ts#successorLinkEntry
+src/headers/header_dates.rs#utc_midnight	packages/core/codegen-core/src/node-server/response-headers.ts#utcMidnight
+src/headers/header_dates.rs#deprecation_value	packages/core/codegen-core/src/node-server/response-headers.ts#deprecationValue
+src/headers/header_dates.rs#sunset_value	packages/core/codegen-core/src/node-server/response-headers.ts#sunsetValue
+src/headers/response_headers.rs#entity_tag_entry	packages/core/codegen-core/src/node-server/response-headers.ts#entityTagEntry
+src/headers/response_headers.rs#is_same_origin	packages/core/codegen-core/src/node-server/response-headers.ts#isSameOrigin
 src/routes/route_order.rs#compare_route_specificity	packages/core/codegen-core/src/node-server/route-order.ts#compareRouteSpecificity
 -	packages/core/codegen-core/src/node-server/success-envelope.ts#successEnvelope	pending: brief 1
 -	packages/core/codegen-core/src/node-server/success-envelope.ts#shapeOf	pending: brief 1
