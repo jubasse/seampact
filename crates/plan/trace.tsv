@@ -80,7 +80,7 @@ src/bodies/success_envelope.rs#envelope_of	packages/core/codegen-core/src/node-s
 src/bodies/success_envelope.rs#page_items_path	packages/core/codegen-core/src/node-server/success-envelope.ts#pageItemsPath
 
 src/bodies/runtime_template.rs#runtime_template_of	packages/core/codegen-core/src/node-server/route-table-source.ts#template
--	packages/core/codegen-core/src/node-server/route-table-source.ts#SourceExpression.constructor	skip: printed by family-node-server with the route table, brief N2
--	packages/core/codegen-core/src/node-server/route-table-source.ts#isSlot	skip: read by the route table of family-node-server, brief N2
--	packages/core/codegen-core/src/node-server/route-table-source.ts#jsonValue	skip: the plan keeps the JSON value itself; family-node-server prints it, brief N2
--	packages/core/codegen-core/src/node-server/route-table-source.ts#sourceOf	skip: printed by family-node-server with the route table, brief N2
+-	packages/core/codegen-core/src/node-server/route-table-source.ts#SourceExpression.constructor	merged: ../family-node-server/src/route_table_source.rs#new
+-	packages/core/codegen-core/src/node-server/route-table-source.ts#isSlot	merged: ../family-node-server/src/route_table_source.rs#is_slot
+-	packages/core/codegen-core/src/node-server/route-table-source.ts#jsonValue	merged: ../family-node-server/src/route_table_source.rs#json_value
+-	packages/core/codegen-core/src/node-server/route-table-source.ts#sourceOf	merged: ../family-node-server/src/route_table_source.rs#source_of

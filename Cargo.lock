@@ -1940,6 +1940,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "seampact-family-node-server"
+version = "2.0.0"
+dependencies = [
+ "indexmap",
+ "seampact-diagnostics",
+ "seampact-family-typescript",
+ "seampact-family-validators",
+ "seampact-ir",
+ "seampact-js",
+ "seampact-json",
+ "seampact-naming",
+ "seampact-plan",
+ "seampact-target",
+ "seampact-target-testing",
+ "serde_json",
+]
+
+[[package]]
 name = "seampact-family-typescript"
 version = "2.0.0"
 dependencies = [
