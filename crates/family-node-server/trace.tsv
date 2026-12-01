@@ -1,0 +1,100 @@
+src/server_types.rs#operation_identifier	packages/core/codegen-core/src/node-server/server-types.ts#operationIdentifier
+src/server_types.rs#handler_interface_name	packages/core/codegen-core/src/node-server/server-types.ts#handlerInterfaceName
+src/server_types.rs#import_line	packages/core/codegen-core/src/node-server/server-types.ts#importLine
+src/server_types.rs#unauthenticated_codes	packages/core/codegen-core/src/node-server/server-types.ts#unauthenticatedCodes
+src/server_types.rs#principal_type	packages/core/codegen-core/src/node-server/server-types.ts#principalType
+src/server_types.rs#handler_access_type	packages/core/codegen-core/src/node-server/server-types.ts#handlerAccessType
+src/server_types.rs#requirement_names	packages/core/codegen-core/src/node-server/server-types.ts#requirementNames
+src/server_types.rs#denial_types	packages/core/codegen-core/src/node-server/server-types.ts#denialTypes
+src/type_imports.rs#new	packages/core/codegen-core/src/node-server/server-types.ts#TypeImports.constructor
+src/type_imports.rs#reference	packages/core/codegen-core/src/node-server/server-types.ts#TypeImports.reference
+src/type_imports.rs#lines	packages/core/codegen-core/src/node-server/server-types.ts#TypeImports.lines
+src/route_table_source.rs#new	packages/core/codegen-core/src/node-server/route-table-source.ts#SourceExpression.constructor
+src/route_table_source.rs#is_slot	packages/core/codegen-core/src/node-server/route-table-source.ts#isSlot
+src/route_table_source.rs#json_value	packages/core/codegen-core/src/node-server/route-table-source.ts#jsonValue
+src/route_table_source.rs#source_of	packages/core/codegen-core/src/node-server/route-table-source.ts#sourceOf
+src/options.rs#response_settings_of	packages/core/codegen-core/src/node-server/options.ts#responseSettingsOf
+src/options.rs#option_value	packages/core/codegen-core/src/node-server/options.ts#optionValue
+src/options.rs#responses_mode_of	packages/core/codegen-core/src/node-server/options.ts#isResponsesMode
+src/options.rs#framework_etag_mode_of	packages/core/codegen-core/src/node-server/options.ts#isFrameworkEtagMode
+src/options.rs#compression_option_of	packages/core/codegen-core/src/node-server/options.ts#isCompressionOption
+src/boundary_files.rs#module_file	packages/core/codegen-core/src/node-server/boundary-files.ts#moduleFile
+src/boundary_files.rs#ignored_validators_artefact	packages/core/codegen-core/src/node-server/boundary-files.ts#ignoredValidatorsArtefact
+src/param_rules.rs#scalar_decoding	packages/core/codegen-core/src/node-server/route-table.ts#scalarDecoding
+src/param_rules.rs#param_rule	packages/core/codegen-core/src/node-server/route-table.ts#paramRule
+src/param_rules.rs#encoded_character_length	packages/core/codegen-core/src/node-server/route-table.ts#encodedCharacterLength
+src/param_rules.rs#has_top_level_alternation	packages/core/codegen-core/src/node-server/route-table.ts#hasTopLevelAlternation
+src/param_rules.rs#path_param_rule	packages/core/codegen-core/src/node-server/route-table.ts#pathParamRule
+src/param_rules.rs#list_rule	packages/core/codegen-core/src/node-server/route-table.ts#listRule
+src/param_rules.rs#query_rule	packages/core/codegen-core/src/node-server/route-table.ts#queryRule
+src/module_imports.rs#new	packages/core/codegen-core/src/node-server/route-table.ts#ModuleImports.constructor
+src/module_imports.rs#expression	packages/core/codegen-core/src/node-server/route-table.ts#ModuleImports.expression
+src/module_imports.rs#lines	packages/core/codegen-core/src/node-server/route-table.ts#ModuleImports.lines
+src/param_members.rs#object_param_members	packages/core/codegen-core/src/node-server/route-table.ts#objectParamMembers
+src/param_members.rs#names_of	packages/core/codegen-core/src/node-server/route-table.ts#namesOf
+src/param_members.rs#params_require_a_member	packages/core/codegen-core/src/node-server/route-table.ts#paramsRequireAMember
+src/template_writes_slot.rs#template_writes_slot	packages/core/codegen-core/src/node-server/route-table.ts#templateWritesSlot
+src/framework_routes_value.rs#framework_routes_value	packages/core/codegen-core/src/node-server/route-table.ts#frameworkRoutesValue
+src/operation_entries.rs#input_entry	packages/core/codegen-core/src/node-server/route-table.ts#inputEntry
+src/operation_entries.rs#concurrency_fix	packages/core/codegen-core/src/node-server/route-table.ts#concurrencyFix
+src/operation_entries.rs#version_header_entry	packages/core/codegen-core/src/node-server/route-table.ts#versionHeaderEntry
+src/operation_entries.rs#idempotency_entry	packages/core/codegen-core/src/node-server/route-table.ts#idempotencyEntry
+src/access_entries.rs#subject_type	packages/core/codegen-core/src/node-server/route-table.ts#subjectType
+src/access_entries.rs#value_source	packages/core/codegen-core/src/node-server/route-table.ts#valueSource
+src/access_entries.rs#scope_source	packages/core/codegen-core/src/node-server/route-table.ts#scopeSource
+src/access_entries.rs#credential_source	packages/core/codegen-core/src/node-server/route-table.ts#credentialSource
+src/access_entries.rs#principal_entry	packages/core/codegen-core/src/node-server/route-table.ts#principalEntry
+src/operation_forms.rs#refuse_operation_forms	packages/core/codegen-core/src/node-server/route-table.ts#refuseOperationForms
+src/operation_forms.rs#access_extension_refusals	packages/core/codegen-core/src/node-server/route-table.ts#accessExtensionRefusals
+src/output_shapes.rs#value_shape	packages/core/codegen-core/src/node-server/route-table.ts#valueShape
+src/output_shapes.rs#output_shapes	packages/core/codegen-core/src/node-server/route-table.ts#outputShapes
+src/input_rules_type.rs#input_rules_type_source	packages/core/codegen-core/src/node-server/input-rules-type.ts#inputRulesTypeSource
+src/input_rules_type.rs#parts_with_input	packages/core/codegen-core/src/node-server/input-rules-type.ts#partsWithInput
+src/input_rules_type.rs#part_type	packages/core/codegen-core/src/node-server/input-rules-type.ts#partType
+src/asked_requirements.rs#asked_requirements	packages/core/codegen-core/src/node-server/asked-requirements.ts#askedRequirements
+src/handler_map_module.rs#largest_body_limit	packages/core/codegen-core/src/node-server/handler-map-module.ts#largestBodyLimit
+src/response_shape.rs#served_response_shape	packages/core/codegen-core/src/node-server/response-shape.ts#servedResponseShape
+src/server_runtime_check.rs#server_runtime_refusals	packages/core/codegen-core/src/node-server/server-runtime-check.ts#serverRuntimeRefusals
+src/server_runtime_check.rs#runtime_verdict	packages/core/codegen-core/src/node-server/server-runtime-check.ts#runtimeVerdict
+src/server_runtime_check.rs#install_line	packages/core/codegen-core/src/node-server/server-runtime-check.ts#installLine
+src/server_runtime_check.rs#runtime_missing	packages/core/codegen-core/src/node-server/server-runtime-check.ts#runtimeMissing
+src/server_runtime_check.rs#other_runtime_minor	packages/core/codegen-core/src/node-server/server-runtime-check.ts#otherRuntimeMinor
+src/server_runtime_check.rs#older_runtime_patch	packages/core/codegen-core/src/node-server/server-runtime-check.ts#olderRuntimePatch
+-	packages/core/codegen-core/src/node-server/route-table-source.ts#template	merged: ../plan/src/bodies/runtime_template.rs#runtime_template_of
+-	packages/core/codegen-core/src/node-server/server-runtime-check.ts#nearestRuntimeInstall	skip: the run planning reads the installed runtime version (installed_runtimes_of in crates/generate/src/app_plan.rs) and hands it to the generator
+-	packages/core/codegen-core/src/node-server/server-runtime-check.ts#freshlyLoadedVersionModule	skip: the run planning reads the installed runtime version (installed_runtimes_of in crates/generate/src/app_plan.rs) and hands it to the generator
+-	packages/core/codegen-core/src/node-server/server-runtime-check.ts#installedRuntimeVersion	skip: the run planning reads the installed runtime version (installed_runtimes_of in crates/generate/src/app_plan.rs) and hands it to the generator
+-	packages/core/codegen-core/src/node-server/server-runtime-check.ts#outputDirectoryMissing	skip: no Rust form, the generate request always carries the installed runtimes
+-	packages/core/codegen-core/src/node-server/boundary-files.ts#nodeServerTarget	skip: ported in brief 2 of family-node-server, N3
+-	packages/core/codegen-core/src/node-server/boundary-files.ts#nodeServerBoundaryFiles	skip: ported in brief 2 of family-node-server, N3
+-	packages/core/codegen-core/src/node-server/options.ts#parseNodeServerOptions	skip: ported in brief 2 of family-node-server, N3
+-	packages/core/codegen-core/src/node-server/route-table.ts#handlerForms	skip: ported in brief 2 of family-node-server, N3
+-	packages/core/codegen-core/src/node-server/route-table.ts#errorEntry	skip: ported in brief 2 of family-node-server, N3
+-	packages/core/codegen-core/src/node-server/route-table.ts#errorFormat	skip: ported in brief 2 of family-node-server, N3
+-	packages/core/codegen-core/src/node-server/route-table.ts#accessEntry	skip: ported in brief 2 of family-node-server, N3
+-	packages/core/codegen-core/src/node-server/handler-map-module.ts#handlerMapDeclarations	skip: ported in brief 2 of family-node-server, N3
+-	packages/core/codegen-core/src/node-server/server-types.ts#handlersSource	skip: ported in brief 2 of family-node-server, N3
+-	packages/core/codegen-core/src/node-server/boundary-files.ts#boundaryFiles	skip: ported in brief 2 of family-node-server, N3
+-	packages/core/codegen-core/src/node-server/route-table.ts#routeTableSource	skip: ported in brief 2 of family-node-server, N3
+-	packages/core/codegen-core/src/node-server/server-types.ts#hookTypesSource	skip: ported in brief 2 of family-node-server, N3
+-	packages/core/codegen-core/src/node-server/route-table.ts#routeEntry	skip: ported in brief 3 of family-node-server, N4
+-	packages/targets/codegen-hono/src/hono-module.ts#honoModuleSource	skip: ported in brief 3 of family-node-server, N4
+-	packages/targets/codegen-express/src/express-module.ts#expressModuleSource	skip: ported in brief 3 of family-node-server, N4
+-	packages/core/codegen-core/src/node-server/server-types.ts#requirementParamsType	skip: ported in brief 3 of family-node-server, N4
+-	packages/core/codegen-core/src/node-server/route-table.ts#requirementEntry	skip: ported in brief 3 of family-node-server, N4
+-	packages/core/codegen-core/src/node-server/route-table.ts#tableKeyProperty	skip: ported in brief 3 of family-node-server, N4
+-	packages/core/codegen-core/src/node-server/route-table.ts#signedSource	skip: ported in brief 3 of family-node-server, N4
+-	packages/core/codegen-core/src/node-server/boundary-files.ts#ignoredRulesOption	skip: ported in brief 3 of family-node-server, N4
+-	packages/core/codegen-core/src/node-server/boundary-files.ts#ownValidatorsLibrary	skip: ported in brief 3 of family-node-server, N4
+-	packages/core/codegen-core/src/node-server/route-table.ts#itemValidator	skip: ported in brief 3 of family-node-server, N4
+-	packages/core/codegen-core/src/node-server/boundary-files.ts#validatorsArtefactNeeded	skip: ported in brief 3 of family-node-server, N4
+-	packages/core/codegen-core/src/node-server/boundary-files.ts#writeOwnValidators	skip: ported in brief 3 of family-node-server, N4
+-	packages/core/codegen-core/src/node-server/boundary-files.ts#nativeDocsFiles	skip: ported in brief 3 of family-node-server, N4
+-	packages/core/codegen-core/src/node-server/native-docs-reader.ts#readNativeDocsDocument	skip: ported in brief 3 of family-node-server, N4
+-	packages/core/codegen-core/src/node-server/native-docs-reader.ts#documentLabel	skip: ported in brief 3 of family-node-server, N4
+-	packages/core/codegen-core/src/node-server/native-docs-reader.ts#documentedOperations	skip: ported in brief 3 of family-node-server, N4
+-	packages/core/codegen-core/src/node-server/native-docs-reader.ts#isObject	skip: ported in brief 3 of family-node-server, N4
+-	packages/core/codegen-core/src/node-server/native-docs-runtime-file.ts#nativeDocsRuntimeFile	skip: ported in brief 3 of family-node-server, N4
+-	packages/core/codegen-core/src/node-server/options.ts#refuseUnknownOption	skip: ported in brief 3 of family-node-server, N4
+-	packages/core/codegen-core/src/node-server/own-validators-files.ts#ownValidatorsFiles	skip: ported in brief 3 of family-node-server, N4
+-	packages/core/codegen-core/src/node-server/route-table.ts#classValidatorImports	skip: ported in brief 3 of family-node-server, N4
