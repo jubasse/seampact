@@ -23,7 +23,7 @@ pub enum ResponseHeaderEntry {
     SuccessorLink {
         /// The header's name.
         name: String,
-        /// The successor's path below the mount.
+        /// The successor's path, prefixed with the mount.
         path: String,
         /// The link relation.
         rel: String,

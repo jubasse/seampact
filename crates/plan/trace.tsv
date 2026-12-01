@@ -38,3 +38,43 @@ src/validators/validators_plan.rs#refuse_api_forms	packages/core/codegen-core/sr
 src/validators/wire_name_check.rs#plan_validators_within_wire_names	packages/core/codegen-core/src/validators/wire-name-check.ts#planValidatorsWithinWireNames
 src/validators/wire_name_check.rs#refuse_unsafe_wire_names	packages/core/codegen-core/src/validators/wire-name-check.ts#refuseUnsafeWireNames
 src/validators/wire_name_check.rs#refuse_fields	packages/core/codegen-core/src/validators/wire-name-check.ts#refuseFields
+-	packages/core/codegen-core/src/node-server/fingerprint-headers.ts#fingerprintHeaderNames	pending: brief 1
+-	packages/core/codegen-core/src/node-server/identity-headers.ts#operationIdentityHeaders	pending: brief 1
+-	packages/core/codegen-core/src/node-server/identity-headers.ts#identityResponseHeaderRefusals	pending: brief 1
+-	packages/core/codegen-core/src/node-server/identity-headers.ts#isResponseSide	pending: brief 1
+-	packages/core/codegen-core/src/node-server/identity-headers.ts#responseHeaderName	pending: brief 1
+-	packages/core/codegen-core/src/node-server/paging-entry.ts#pagingEntry	pending: brief 1
+-	packages/core/codegen-core/src/node-server/paging-entry.ts#positionRoleOf	pending: brief 1
+-	packages/core/codegen-core/src/node-server/paging-entry.ts#refuseRequestRoles	pending: brief 1
+-	packages/core/codegen-core/src/node-server/paging-entry.ts#absentRendering	pending: brief 1
+-	packages/core/codegen-core/src/node-server/paging-entry.ts#pageBodyTemplate	pending: brief 1
+-	packages/core/codegen-core/src/node-server/paging-entry.ts#pageBodyLocation	pending: brief 1
+-	packages/core/codegen-core/src/node-server/paging-entry.ts#pageBody	pending: brief 1
+-	packages/core/codegen-core/src/node-server/paging-entry.ts#pageTemplate	pending: brief 1
+-	packages/core/codegen-core/src/node-server/paging-entry.ts#pageHeaderTemplate	pending: brief 1
+-	packages/core/codegen-core/src/node-server/paging-entry.ts#isScalarTemplate	pending: brief 1
+-	packages/core/codegen-core/src/node-server/paging-entry.ts#pageTemplateValue	pending: brief 1
+-	packages/core/codegen-core/src/node-server/paging-entry.ts#templateSlots	pending: brief 1
+-	packages/core/codegen-core/src/node-server/paging-entry.ts#slotPath	pending: brief 1
+-	packages/core/codegen-core/src/node-server/path-segment-refusals.ts#mixedSegmentRefusals	pending: brief 1
+-	packages/core/codegen-core/src/node-server/path-segment-refusals.ts#literalSegmentRefusals	pending: brief 1
+-	packages/core/codegen-core/src/node-server/path-segment-refusals.ts#encodedSegmentRefusals	pending: brief 1
+-	packages/core/codegen-core/src/node-server/path-segment-refusals.ts#withControlsEscaped	pending: brief 1
+-	packages/core/codegen-core/src/node-server/path-segment-refusals.ts#isSentPercentEncoded	pending: brief 1
+-	packages/core/codegen-core/src/node-server/path-segment-refusals.ts#segmentRefusals	pending: brief 1
+-	packages/core/codegen-core/src/node-server/response-headers.ts#isDeprecationSemantic	pending: brief 1
+src/headers/response_headers.rs#response_header_entries	packages/core/codegen-core/src/node-server/response-headers.ts#responseHeaderEntries	pending: brief 1
+-	packages/core/codegen-core/src/node-server/response-headers.ts#headerEntry	pending: brief 1
+-	packages/core/codegen-core/src/node-server/response-headers.ts#isRefusal	pending: brief 1
+-	packages/core/codegen-core/src/node-server/response-headers.ts#deprecationEntry	pending: brief 1
+-	packages/core/codegen-core/src/node-server/response-headers.ts#successorLinkEntry	pending: brief 1
+-	packages/core/codegen-core/src/node-server/response-headers.ts#utcMidnight	pending: brief 1
+-	packages/core/codegen-core/src/node-server/response-headers.ts#deprecationValue	pending: brief 1
+-	packages/core/codegen-core/src/node-server/response-headers.ts#sunsetValue	pending: brief 1
+-	packages/core/codegen-core/src/node-server/response-headers.ts#entityTagEntry	pending: brief 1
+-	packages/core/codegen-core/src/node-server/response-headers.ts#isSameOrigin	pending: brief 1
+-	packages/core/codegen-core/src/node-server/route-order.ts#compareRouteSpecificity	pending: brief 1
+-	packages/core/codegen-core/src/node-server/success-envelope.ts#successEnvelope	pending: brief 1
+-	packages/core/codegen-core/src/node-server/success-envelope.ts#shapeOf	pending: brief 1
+-	packages/core/codegen-core/src/node-server/success-envelope.ts#envelopeOf	pending: brief 1
+-	packages/core/codegen-core/src/node-server/success-envelope.ts#pageItemsPath	pending: brief 1
