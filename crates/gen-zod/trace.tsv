@@ -1,0 +1,17 @@
+src/generate.rs#generate_validators	packages/targets/codegen-zod/src/generate.ts#generateValidators
+src/validator_expression.rs#native_format_validator	packages/targets/codegen-zod/src/validator-expression.ts#NATIVE_FORMAT_VALIDATORS.uuid
+src/validator_expression.rs#native_format_validator	packages/targets/codegen-zod/src/validator-expression.ts#NATIVE_FORMAT_VALIDATORS."date-time"
+src/validator_expression.rs#object_expression	packages/targets/codegen-zod/src/validator-expression.ts#objectExpression
+src/validator_expression.rs#error_option	packages/targets/codegen-zod/src/validator-expression.ts#errorOption
+src/validator_expression.rs#scalar_validator	packages/targets/codegen-zod/src/validator-expression.ts#scalarValidator
+src/validator_expression.rs#field_members	packages/targets/codegen-zod/src/validator-expression.ts#fieldMembers
+src/validator_expression.rs#custom_check	packages/targets/codegen-zod/src/validator-expression.ts#customCheck
+src/validator_expression.rs#native_scalar_validator	packages/targets/codegen-zod/src/validator-expression.ts#nativeScalarValidator
+src/validator_expression.rs#non_null_check	packages/targets/codegen-zod/src/validator-expression.ts#nonNullCheck
+src/operation_input.rs#operation_declaration	packages/targets/codegen-zod/src/operation-input.ts#operationDeclaration
+src/schema_module.rs#schema_module_source	packages/targets/codegen-zod/src/schema-module.ts#schemaModuleSource
+src/validator_expression.rs#native_scalar_check	packages/targets/codegen-zod/src/validator-expression.ts#nativeScalarCheck
+src/operation_input.rs#body_validator	packages/targets/codegen-zod/src/operation-input.ts#bodyValidator
+src/validator_expression.rs#validator_expression	packages/targets/codegen-zod/src/validator-expression.ts#validatorExpression
+src/operation_input.rs#operation_input_module_source	packages/targets/codegen-zod/src/operation-input.ts#operationInputModuleSource
+src/validator_expression.rs#scalar_check	packages/targets/codegen-zod/src/validator-expression.ts#scalarCheck
