@@ -56,7 +56,11 @@ mod tests {
         let mut on_disk: Vec<String> = std::fs::read_dir(RUNTIME_DIRECTORY)
             .unwrap()
             .map(|entry| entry.unwrap().file_name().into_string().unwrap())
-            .filter(|name| name.ends_with(".ts"))
+            .filter(|name| {
+                std::path::Path::new(name)
+                    .extension()
+                    .is_some_and(|extension| extension == "ts")
+            })
             .collect();
 
         on_disk.sort();
