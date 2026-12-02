@@ -5,6 +5,7 @@
 
 pub mod bodies;
 mod boundary_answers;
+pub mod client;
 mod client_filled_headers;
 mod collected;
 pub mod headers;

@@ -63,6 +63,18 @@ pub const FORMAT_UNRESOLVED: &str = "format.unresolved";
 /// A response whose shape has no success shape in its format.
 pub const FORMAT_SUCCESS_SHAPE: &str = "format.success.shape";
 
+/// A query param with no wire form.
+pub const QUERY_WIRE_MISSING: &str = "query.wire.missing";
+
+/// A paging style's `meta` members with no `$meta` slot in the page body to join.
+pub const PAGING_RESPONSE_META_UNPLACED: &str = "paging.response.meta.unplaced";
+
+/// A success body that writes `$payload` other than once.
+pub const SUCCESS_PAYLOAD_COUNT: &str = "success.payload.count";
+
+/// A page body that writes `$items` other than once.
+pub const SUCCESS_ITEMS_COUNT: &str = "success.items.count";
+
 /// Every literal code of the plan, in declaration order: the list each family's metadata names
 /// among its `shared` lists.
 pub const ALL: &[&str] = &[
@@ -86,4 +98,8 @@ pub const ALL: &[&str] = &[
     PAGING_DEFAULT_LIMIT_MISSING,
     FORMAT_UNRESOLVED,
     FORMAT_SUCCESS_SHAPE,
+    QUERY_WIRE_MISSING,
+    PAGING_RESPONSE_META_UNPLACED,
+    SUCCESS_PAYLOAD_COUNT,
+    SUCCESS_ITEMS_COUNT,
 ];
