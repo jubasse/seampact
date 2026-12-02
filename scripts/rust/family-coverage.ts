@@ -62,6 +62,9 @@ export const FAMILY_CRATES: readonly FamilyCrateSpec[] = [
       `${CORE}node-server/response-headers.ts`,
       `${CORE}node-server/route-order.ts`,
       `${CORE}node-server/success-envelope.ts`,
+      `${CORE}fetch-client/operation-plan.ts`,
+      `${CORE}fetch-client/success-reader.ts`,
+      `${CORE}fetch-client/wire-format.ts`,
     ],
   },
   {
@@ -110,7 +113,11 @@ export const FAMILY_CRATES: readonly FamilyCrateSpec[] = [
   { crate: "gen-msw", sources: ["targets/codegen-msw/src/"] },
   {
     crate: "family-fetch-client",
-    sources: [`${CORE}fetch-client/`, "targets/codegen-axios/src/"],
+    sources: [
+      `${CORE}fetch-client/index.ts`,
+      `${CORE}fetch-client/type-namespace.ts`,
+      "targets/codegen-axios/src/",
+    ],
   },
   { crate: "gen-fetch", sources: ["targets/codegen-fetch/src/"] },
   { crate: "family-front-queries", sources: [`${CORE}front-queries/`] },
