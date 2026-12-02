@@ -60,33 +60,34 @@ src/server_runtime_check.rs#install_line	packages/core/codegen-core/src/node-ser
 src/server_runtime_check.rs#runtime_missing	packages/core/codegen-core/src/node-server/server-runtime-check.ts#runtimeMissing
 src/server_runtime_check.rs#other_runtime_minor	packages/core/codegen-core/src/node-server/server-runtime-check.ts#otherRuntimeMinor
 src/server_runtime_check.rs#older_runtime_patch	packages/core/codegen-core/src/node-server/server-runtime-check.ts#olderRuntimePatch
+src/handler_forms.rs#handler_forms	packages/core/codegen-core/src/node-server/route-table.ts#handlerForms
+src/error_entries.rs#error_entry	packages/core/codegen-core/src/node-server/route-table.ts#errorEntry
+src/error_entries.rs#error_format	packages/core/codegen-core/src/node-server/route-table.ts#errorFormat
+src/access_entries.rs#access_entry	packages/core/codegen-core/src/node-server/route-table.ts#accessEntry
+src/handler_map_module.rs#handler_map_declarations	packages/core/codegen-core/src/node-server/handler-map-module.ts#handlerMapDeclarations
+src/handlers_source.rs#handlers_source	packages/core/codegen-core/src/node-server/server-types.ts#handlersSource
+src/route_table.rs#route_table_source	packages/core/codegen-core/src/node-server/route-table.ts#routeTableSource
+src/hook_types_source.rs#hook_types_source	packages/core/codegen-core/src/node-server/server-types.ts#hookTypesSource
+src/route_entry.rs#route_entry	packages/core/codegen-core/src/node-server/route-table.ts#routeEntry
+src/hook_types_source.rs#requirement_params_type	packages/core/codegen-core/src/node-server/server-types.ts#requirementParamsType
+src/requirement_entries.rs#requirement_entry	packages/core/codegen-core/src/node-server/route-table.ts#requirementEntry
+src/route_entry.rs#table_key_property	packages/core/codegen-core/src/node-server/route-table.ts#tableKeyProperty
+src/access_entries.rs#signed_source	packages/core/codegen-core/src/node-server/route-table.ts#signedSource
+src/route_entry.rs#item_validator	packages/core/codegen-core/src/node-server/route-table.ts#itemValidator
+src/route_table.rs#class_validator_imports	packages/core/codegen-core/src/node-server/route-table.ts#classValidatorImports
 -	packages/core/codegen-core/src/node-server/route-table-source.ts#template	merged: ../plan/src/bodies/runtime_template.rs#runtime_template_of
 -	packages/core/codegen-core/src/node-server/server-runtime-check.ts#nearestRuntimeInstall	skip: the run planning reads the installed runtime version (installed_runtimes_of in crates/generate/src/app_plan.rs) and hands it to the generator
 -	packages/core/codegen-core/src/node-server/server-runtime-check.ts#freshlyLoadedVersionModule	skip: the run planning reads the installed runtime version (installed_runtimes_of in crates/generate/src/app_plan.rs) and hands it to the generator
 -	packages/core/codegen-core/src/node-server/server-runtime-check.ts#installedRuntimeVersion	skip: the run planning reads the installed runtime version (installed_runtimes_of in crates/generate/src/app_plan.rs) and hands it to the generator
 -	packages/core/codegen-core/src/node-server/server-runtime-check.ts#outputDirectoryMissing	skip: no Rust form, the generate request always carries the installed runtimes
--	packages/core/codegen-core/src/node-server/boundary-files.ts#nodeServerTarget	skip: ported in brief 2 of family-node-server, N3
--	packages/core/codegen-core/src/node-server/boundary-files.ts#nodeServerBoundaryFiles	skip: ported in brief 2 of family-node-server, N3
--	packages/core/codegen-core/src/node-server/options.ts#parseNodeServerOptions	skip: ported in brief 2 of family-node-server, N3
--	packages/core/codegen-core/src/node-server/route-table.ts#handlerForms	skip: ported in brief 2 of family-node-server, N3
--	packages/core/codegen-core/src/node-server/route-table.ts#errorEntry	skip: ported in brief 2 of family-node-server, N3
--	packages/core/codegen-core/src/node-server/route-table.ts#errorFormat	skip: ported in brief 2 of family-node-server, N3
--	packages/core/codegen-core/src/node-server/route-table.ts#accessEntry	skip: ported in brief 2 of family-node-server, N3
--	packages/core/codegen-core/src/node-server/handler-map-module.ts#handlerMapDeclarations	skip: ported in brief 2 of family-node-server, N3
--	packages/core/codegen-core/src/node-server/server-types.ts#handlersSource	skip: ported in brief 2 of family-node-server, N3
--	packages/core/codegen-core/src/node-server/boundary-files.ts#boundaryFiles	skip: ported in brief 2 of family-node-server, N3
--	packages/core/codegen-core/src/node-server/route-table.ts#routeTableSource	skip: ported in brief 2 of family-node-server, N3
--	packages/core/codegen-core/src/node-server/server-types.ts#hookTypesSource	skip: ported in brief 2 of family-node-server, N3
--	packages/core/codegen-core/src/node-server/route-table.ts#routeEntry	skip: ported in brief 3 of family-node-server, N4
+-	packages/core/codegen-core/src/node-server/boundary-files.ts#nodeServerTarget	skip: ported in brief 3 of family-node-server, N4
+-	packages/core/codegen-core/src/node-server/boundary-files.ts#nodeServerBoundaryFiles	skip: ported in brief 3 of family-node-server, N4
+-	packages/core/codegen-core/src/node-server/options.ts#parseNodeServerOptions	skip: ported in brief 3 of family-node-server, N4
+-	packages/core/codegen-core/src/node-server/boundary-files.ts#boundaryFiles	skip: ported in brief 3 of family-node-server, N4
 -	packages/targets/codegen-hono/src/hono-module.ts#honoModuleSource	skip: ported in brief 3 of family-node-server, N4
 -	packages/targets/codegen-express/src/express-module.ts#expressModuleSource	skip: ported in brief 3 of family-node-server, N4
--	packages/core/codegen-core/src/node-server/server-types.ts#requirementParamsType	skip: ported in brief 3 of family-node-server, N4
--	packages/core/codegen-core/src/node-server/route-table.ts#requirementEntry	skip: ported in brief 3 of family-node-server, N4
--	packages/core/codegen-core/src/node-server/route-table.ts#tableKeyProperty	skip: ported in brief 3 of family-node-server, N4
--	packages/core/codegen-core/src/node-server/route-table.ts#signedSource	skip: ported in brief 3 of family-node-server, N4
 -	packages/core/codegen-core/src/node-server/boundary-files.ts#ignoredRulesOption	skip: ported in brief 3 of family-node-server, N4
 -	packages/core/codegen-core/src/node-server/boundary-files.ts#ownValidatorsLibrary	skip: ported in brief 3 of family-node-server, N4
--	packages/core/codegen-core/src/node-server/route-table.ts#itemValidator	skip: ported in brief 3 of family-node-server, N4
 -	packages/core/codegen-core/src/node-server/boundary-files.ts#validatorsArtefactNeeded	skip: ported in brief 3 of family-node-server, N4
 -	packages/core/codegen-core/src/node-server/boundary-files.ts#writeOwnValidators	skip: ported in brief 3 of family-node-server, N4
 -	packages/core/codegen-core/src/node-server/boundary-files.ts#nativeDocsFiles	skip: ported in brief 3 of family-node-server, N4
@@ -97,4 +98,3 @@ src/server_runtime_check.rs#older_runtime_patch	packages/core/codegen-core/src/n
 -	packages/core/codegen-core/src/node-server/native-docs-runtime-file.ts#nativeDocsRuntimeFile	skip: ported in brief 3 of family-node-server, N4
 -	packages/core/codegen-core/src/node-server/options.ts#refuseUnknownOption	skip: ported in brief 3 of family-node-server, N4
 -	packages/core/codegen-core/src/node-server/own-validators-files.ts#ownValidatorsFiles	skip: ported in brief 3 of family-node-server, N4
--	packages/core/codegen-core/src/node-server/route-table.ts#classValidatorImports	skip: ported in brief 3 of family-node-server, N4
