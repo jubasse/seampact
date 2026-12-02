@@ -80,21 +80,21 @@ src/route_table.rs#class_validator_imports	packages/core/codegen-core/src/node-s
 -	packages/core/codegen-core/src/node-server/server-runtime-check.ts#freshlyLoadedVersionModule	skip: the run planning reads the installed runtime version (installed_runtimes_of in crates/generate/src/app_plan.rs) and hands it to the generator
 -	packages/core/codegen-core/src/node-server/server-runtime-check.ts#installedRuntimeVersion	skip: the run planning reads the installed runtime version (installed_runtimes_of in crates/generate/src/app_plan.rs) and hands it to the generator
 -	packages/core/codegen-core/src/node-server/server-runtime-check.ts#outputDirectoryMissing	skip: no Rust form, the generate request always carries the installed runtimes
--	packages/core/codegen-core/src/node-server/boundary-files.ts#nodeServerTarget	skip: ported in brief 3 of family-node-server, N4
--	packages/core/codegen-core/src/node-server/boundary-files.ts#nodeServerBoundaryFiles	skip: ported in brief 3 of family-node-server, N4
--	packages/core/codegen-core/src/node-server/options.ts#parseNodeServerOptions	skip: ported in brief 3 of family-node-server, N4
--	packages/core/codegen-core/src/node-server/boundary-files.ts#boundaryFiles	skip: ported in brief 3 of family-node-server, N4
--	packages/targets/codegen-hono/src/hono-module.ts#honoModuleSource	skip: ported in brief 3 of family-node-server, N4
--	packages/targets/codegen-express/src/express-module.ts#expressModuleSource	skip: ported in brief 3 of family-node-server, N4
--	packages/core/codegen-core/src/node-server/boundary-files.ts#ignoredRulesOption	skip: ported in brief 3 of family-node-server, N4
--	packages/core/codegen-core/src/node-server/boundary-files.ts#ownValidatorsLibrary	skip: ported in brief 3 of family-node-server, N4
--	packages/core/codegen-core/src/node-server/boundary-files.ts#validatorsArtefactNeeded	skip: ported in brief 3 of family-node-server, N4
--	packages/core/codegen-core/src/node-server/boundary-files.ts#writeOwnValidators	skip: ported in brief 3 of family-node-server, N4
--	packages/core/codegen-core/src/node-server/boundary-files.ts#nativeDocsFiles	skip: ported in brief 3 of family-node-server, N4
--	packages/core/codegen-core/src/node-server/native-docs-reader.ts#readNativeDocsDocument	skip: ported in brief 3 of family-node-server, N4
--	packages/core/codegen-core/src/node-server/native-docs-reader.ts#documentLabel	skip: ported in brief 3 of family-node-server, N4
--	packages/core/codegen-core/src/node-server/native-docs-reader.ts#documentedOperations	skip: ported in brief 3 of family-node-server, N4
--	packages/core/codegen-core/src/node-server/native-docs-reader.ts#isObject	skip: ported in brief 3 of family-node-server, N4
--	packages/core/codegen-core/src/node-server/native-docs-runtime-file.ts#nativeDocsRuntimeFile	skip: ported in brief 3 of family-node-server, N4
--	packages/core/codegen-core/src/node-server/options.ts#refuseUnknownOption	skip: ported in brief 3 of family-node-server, N4
--	packages/core/codegen-core/src/node-server/own-validators-files.ts#ownValidatorsFiles	skip: ported in brief 3 of family-node-server, N4
+src/node_framework.rs#node_server_metadata	packages/core/codegen-core/src/node-server/boundary-files.ts#nodeServerTarget
+src/boundary_files.rs#node_server_boundary_files	packages/core/codegen-core/src/node-server/boundary-files.ts#nodeServerBoundaryFiles
+src/options.rs#parse_node_server_options	packages/core/codegen-core/src/node-server/options.ts#parseNodeServerOptions
+src/boundary_files.rs#boundary_files	packages/core/codegen-core/src/node-server/boundary-files.ts#boundaryFiles
+src/frameworks/hono.rs#hono_module_source	packages/targets/codegen-hono/src/hono-module.ts#honoModuleSource
+src/frameworks/express.rs#express_module_source	packages/targets/codegen-express/src/express-module.ts#expressModuleSource
+src/boundary_files.rs#ignored_rules_option	packages/core/codegen-core/src/node-server/boundary-files.ts#ignoredRulesOption
+src/node_server.rs#own_validators_library	packages/core/codegen-core/src/node-server/boundary-files.ts#ownValidatorsLibrary
+src/boundary_files.rs#validators_artefact_needed	packages/core/codegen-core/src/node-server/boundary-files.ts#validatorsArtefactNeeded
+src/boundary_files.rs#write_own_validators	packages/core/codegen-core/src/node-server/boundary-files.ts#writeOwnValidators
+src/boundary_files.rs#native_docs_files	packages/core/codegen-core/src/node-server/boundary-files.ts#nativeDocsFiles
+src/native_docs_reader.rs#read_native_docs_document	packages/core/codegen-core/src/node-server/native-docs-reader.ts#readNativeDocsDocument
+src/native_docs_reader.rs#document_label	packages/core/codegen-core/src/node-server/native-docs-reader.ts#documentLabel
+src/native_docs_reader.rs#documented_operations	packages/core/codegen-core/src/node-server/native-docs-reader.ts#documentedOperations
+../json/src/access.rs#object_of	packages/core/codegen-core/src/node-server/native-docs-reader.ts#isObject
+src/native_docs_runtime_file.rs#native_docs_runtime_file	packages/core/codegen-core/src/node-server/native-docs-runtime-file.ts#nativeDocsRuntimeFile
+src/options.rs#refuse_unknown_option	packages/core/codegen-core/src/node-server/options.ts#refuseUnknownOption
+src/own_validators_files.rs#own_validators_files	packages/core/codegen-core/src/node-server/own-validators-files.ts#ownValidatorsFiles
