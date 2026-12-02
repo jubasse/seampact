@@ -12,6 +12,7 @@ mod error;
 mod expected;
 mod fixtures;
 mod generated_compare;
+mod generator_version;
 mod glob;
 mod matcher;
 mod raw_text;
