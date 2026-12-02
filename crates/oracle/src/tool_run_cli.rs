@@ -13,6 +13,7 @@ use crate::generated_compare::{
     DOCUMENT_OWNER, GENERATED_MANIFEST_FILE, generated_file_mismatch, generated_file_pointer,
     holding_directory, is_token_compared, manifest_directory, manifest_v2_mismatches,
 };
+use crate::generator_version::RUST_VERSION;
 use crate::run_root::{ROOT_TOKEN, RunRoot, prepared_run_root};
 use crate::tool_compare::{line_mismatches, unparsable, written_mismatches};
 use crate::tool_discovery::{ToolCaseKind, ToolCasePath};
@@ -30,9 +31,6 @@ const FETCH_BUNDLE_FUNCTION: &str = "fetchBundle";
 
 /// The code of the answer a build gives for a first-party target whose family is not ported yet.
 const NOT_BUILT_CODE: &str = "config.target.not-built";
-
-/// The version of the Rust build, which its outputs may name.
-const RUST_VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// What the Rust version is written as before a comparison.
 const VERSION_TOKEN: &str = "<version>";

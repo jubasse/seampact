@@ -6,10 +6,12 @@ use std::fs;
 use std::process::Command;
 
 use camino::{Utf8Path, Utf8PathBuf};
+use serde_json::Value;
 use tempfile::TempDir;
 
 use crate::CliCase;
 use crate::fixtures::{child_directories, child_entries, file_name_of};
+use crate::generator_version::{RECORDED_TYPESCRIPT_VERSION, RUST_VERSION};
 
 /// How every expected text of a CLI case writes the run root.
 pub const ROOT_TOKEN: &str = "<root>";
@@ -24,6 +26,13 @@ const GIT_SOURCE_DIRECTORY: &str = "git-source";
 const RUN_ROOT_PREFIX: &str = "seampact-oracle-cli-";
 
 const MAIN_BRANCH: &str = "main";
+
+/// The directory of the first-party packages a case tree installs as stubs, relative to the root.
+const SEAMPACT_SCOPE_DIRECTORY: &str = "node_modules/@seampact";
+
+const PACKAGE_MANIFEST: &str = "package.json";
+
+const VERSION_MEMBER: &str = "version";
 
 /// The author, committer and dates of `git-source.ts`: the same case gives the same repository
 /// on every machine.
@@ -79,6 +88,7 @@ pub fn prepared_run_root(case: &CliCase) -> Result<RunRoot, String> {
     };
 
     copy_tree(&case.directory.join(TREE_DIRECTORY), root.path())?;
+    restamp_stub_package_versions(root.path())?;
 
     let git_source = case.directory.join(GIT_SOURCE_DIRECTORY);
 
@@ -118,6 +128,52 @@ fn copy_tree(source: &Utf8Path, target: &Utf8Path) -> Result<(), String> {
     }
 
     Ok(())
+}
+
+/// Gives the Rust version to each stub `@seampact/*` package of the tree whose `version` is the
+/// recorded TypeScript one, as the Rust build checks the runtime it finds against its own
+/// version; a stub at any other version is left as written, since a case may test a mismatch.
+fn restamp_stub_package_versions(root: &Utf8Path) -> Result<(), String> {
+    let scope = root.join(SEAMPACT_SCOPE_DIRECTORY);
+
+    if !scope.is_dir() {
+        return Ok(());
+    }
+
+    for package_directory in child_directories(&scope).map_err(|error| error.to_string())? {
+        let manifest = package_directory.join(PACKAGE_MANIFEST);
+
+        if !manifest.is_file() {
+            continue;
+        }
+
+        let text = fs::read_to_string(&manifest)
+            .map_err(|error| format!("cannot read {manifest}: {error}"))?;
+
+        if let Some(restamped) = restamped_manifest(&text) {
+            fs::write(&manifest, restamped)
+                .map_err(|error| format!("cannot write {manifest}: {error}"))?;
+        }
+    }
+
+    Ok(())
+}
+
+/// The text of a `package.json` whose `version` is the recorded TypeScript version, written with
+/// the Rust version; `None` for any other manifest, one that is no JSON object included.
+fn restamped_manifest(text: &str) -> Option<String> {
+    let mut manifest: Value = serde_json::from_str(text).ok()?;
+    let version = manifest.as_object_mut()?.get_mut(VERSION_MEMBER)?;
+
+    if version.as_str() != Some(RECORDED_TYPESCRIPT_VERSION) {
+        return None;
+    }
+
+    *version = Value::from(RUST_VERSION);
+
+    serde_json::to_string_pretty(&manifest)
+        .ok()
+        .map(|restamped| format!("{restamped}\n"))
 }
 
 /// Builds `<root>/git-source.git`: one commit per tag directory in name order, whose tree is that
@@ -216,4 +272,85 @@ fn git(directory: &Utf8Path, arguments: &[&str]) -> Result<(), String> {
         arguments.join(" "),
         String::from_utf8_lossy(&output.stderr).trim()
     ))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn manifest_text(version: &str) -> String {
+        format!(
+            "{{\n  \"name\": \"@seampact/server-runtime\",\n  \"version\": \"{version}\",\n  \"exports\": {{}}\n}}\n"
+        )
+    }
+
+    #[test]
+    fn the_recorded_version_becomes_the_rust_version_and_the_rest_is_kept() {
+        let restamped = restamped_manifest(&manifest_text(RECORDED_TYPESCRIPT_VERSION));
+
+        assert_eq!(
+            restamped,
+            Some(
+                "{\n  \"name\": \"@seampact/server-runtime\",\n  \"version\": \"RUST\",\n  \"exports\": {}\n}\n"
+                    .replace("RUST", RUST_VERSION)
+            )
+        );
+    }
+
+    #[test]
+    fn another_version_or_a_manifest_without_one_is_left_as_written() {
+        assert_eq!(restamped_manifest(&manifest_text("1.4.0")), None);
+        assert_eq!(restamped_manifest(&manifest_text(RUST_VERSION)), None);
+        assert_eq!(restamped_manifest("{ \"name\": \"x\" }"), None);
+        assert_eq!(restamped_manifest("{ \"version\": 1 }"), None);
+        assert_eq!(restamped_manifest("[]"), None);
+        assert_eq!(restamped_manifest("not json"), None);
+    }
+
+    #[test]
+    fn only_the_stub_packages_of_the_seampact_scope_are_restamped() {
+        let directory = tempfile::tempdir().expect("a temporary directory");
+        let root = Utf8Path::from_path(directory.path()).expect("a UTF-8 temporary path");
+        let write_package = |relative: &str, version: &str| {
+            let package = root.join(relative);
+
+            fs::create_dir_all(&package).expect("a package directory");
+            fs::write(package.join(PACKAGE_MANIFEST), manifest_text(version))
+                .expect("a package manifest");
+        };
+
+        write_package(
+            "node_modules/@seampact/server-runtime",
+            RECORDED_TYPESCRIPT_VERSION,
+        );
+        write_package("node_modules/@seampact/old-runtime", "0.9.0");
+        write_package("node_modules/hono", RECORDED_TYPESCRIPT_VERSION);
+
+        restamp_stub_package_versions(root).expect("the stubs are restamped");
+
+        let version_of = |relative: &str| {
+            fs::read_to_string(root.join(relative).join(PACKAGE_MANIFEST)).expect("a manifest")
+        };
+
+        assert_eq!(
+            version_of("node_modules/@seampact/server-runtime"),
+            manifest_text(RUST_VERSION)
+        );
+        assert_eq!(
+            version_of("node_modules/@seampact/old-runtime"),
+            manifest_text("0.9.0")
+        );
+        assert_eq!(
+            version_of("node_modules/hono"),
+            manifest_text(RECORDED_TYPESCRIPT_VERSION)
+        );
+    }
+
+    #[test]
+    fn a_tree_without_stub_packages_is_left_alone() {
+        let directory = tempfile::tempdir().expect("a temporary directory");
+        let root = Utf8Path::from_path(directory.path()).expect("a UTF-8 temporary path");
+
+        assert_eq!(restamp_stub_package_versions(root), Ok(()));
+    }
 }
