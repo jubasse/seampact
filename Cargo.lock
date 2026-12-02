@@ -1954,6 +1954,7 @@ dependencies = [
  "seampact-plan",
  "seampact-target",
  "seampact-target-testing",
+ "serde",
  "serde_json",
 ]
 
@@ -2125,6 +2126,7 @@ dependencies = [
 name = "seampact-generators"
 version = "2.0.0"
 dependencies = [
+ "seampact-family-node-server",
  "seampact-gen-class-validator",
  "seampact-gen-probe",
  "seampact-gen-ts",

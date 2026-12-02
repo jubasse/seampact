@@ -314,7 +314,7 @@ In pipeline order (ADR 0006 section 1).
 - `crates/diff`: The contract diff: the walk over two contracts, the gate, the deprecations and the text report.
 - `crates/diff-table`: The contract diff's data: the diff codes, the change table, the options and the result types.
 - `crates/editor-schemas`: The editor schemas `compile --editor-schemas` writes: the declarations of each api and the schema files.
-- `crates/family-node-server`: The Node server library every server target shares: its options, the route table source and its values, the handler and hook types, the runtime check, and the boundary files.
+- `crates/family-node-server`: The Node server library every server target shares: its options, the route table source and its values, the handler and hook types, the runtime check, the boundary files, the `NodeServer` adapter, and the modules of its thin frameworks, hono and express.
 - `crates/family-typescript`: The TypeScript printing basics two or more generator families share: planned names, the api index, property keys, module specifier and string literals, and union types.
 - `crates/family-validators`: The TypeScript validators library every validators target shares: the planned names, the module source, the index file, the options, and the generated wire checks.
 - `crates/finalize`: The finalize stage: the complete draft of one api to its canonical IR and source map, ported from packages/core/compiler/src/finalize.

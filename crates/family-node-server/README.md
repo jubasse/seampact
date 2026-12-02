@@ -1,1 +1,1 @@
-The Node server library every server target shares: its options, the route table source and its values, the handler and hook types, the runtime check, and the boundary files.
+The Node server library every server target shares: its options, the route table source and its values, the handler and hook types, the runtime check, the boundary files, the `NodeServer` adapter, and the modules of its thin frameworks, hono and express.
