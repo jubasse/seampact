@@ -11,14 +11,16 @@ use seampact_family_node_server::{
     write_own_validators,
 };
 use seampact_family_validators::ValidatorsOptions;
-use seampact_ir::ContractIr;
+use seampact_ir::{ContractIr, OperationId};
 use seampact_json::JsonValue;
 use seampact_target::{
     ArtefactSet, BasePathRouting, CompatibilityMatrix, GENERATOR_VERSION, GenerateRequest,
     Generated, Generator, ImportSpecifierStyle, InstalledRuntimes, LinkKind, LinkLocation, LinkSet,
     NativeDocsDocument, Refusal, TargetFailure, TargetId,
 };
-use seampact_target_testing::{TestResult, reference_ir_with, refusals_of};
+use seampact_target_testing::{
+    TestResult, json_at_mut, operation_index, reference_ir_with, refusals_of,
+};
 use serde_json::json;
 use support::{tasks_ir, types_link, validators_descriptor, validators_link};
 
@@ -177,10 +179,11 @@ fn a_runtime_the_run_planning_did_not_read_is_an_internal_error() -> TestResult 
     Ok(())
 }
 
-#[test]
-fn a_hono_path_segment_the_router_reads_as_syntax_is_refused() -> TestResult {
+fn refusals_of_archive_path(path: &str) -> TestResult<Vec<Refusal>> {
+    let mut archive_index = 0;
     let ir = reference_ir_with("tasks", |document| {
-        document["operations"][0]["path"] = json!("/tasks/:batch");
+        archive_index = operation_index(document, "archiveTask")?;
+        *json_at_mut(document, &format!("/operations/{archive_index}/path"))? = json!(path);
 
         Ok(())
     })?;
@@ -193,7 +196,67 @@ fn a_hono_path_segment_the_router_reads_as_syntax_is_refused() -> TestResult {
     .err()
     .ok_or("generated")?;
 
-    assert!(codes(&refusals_of(failure)?).contains(&"path.segment.literal.unsupported"));
+    let refusals = refusals_of(failure)?;
+    let first = refusals.first().ok_or("no refusal")?;
+
+    assert_eq!(
+        first.member.as_deref(),
+        Some(format!("/operations/{archive_index}/path").as_str())
+    );
+    assert_eq!(
+        first.operation.as_ref().map(OperationId::as_str),
+        Some("archiveTask")
+    );
+
+    Ok(refusals)
+}
+
+#[test]
+fn hono_refuses_a_segment_that_mixes_a_placeholder_with_literal_text() -> TestResult {
+    let refusals = refusals_of_archive_path("/v1/channels/{channelId}/tasks/{taskId}:archive")?;
+
+    assert_eq!(codes(&refusals), ["path.segment.mixed.unsupported"]);
+
+    Ok(())
+}
+
+#[test]
+fn hono_refuses_a_static_segment_that_starts_with_a_colon_or_holds_a_star() -> TestResult {
+    for path in [
+        "/v1/channels/{channelId}/:batch",
+        "/v1/channels/{channelId}/tasks*",
+    ] {
+        let refusals = refusals_of_archive_path(path)?;
+
+        assert_eq!(
+            codes(&refusals),
+            ["path.segment.literal.unsupported"],
+            "{path}"
+        );
+    }
+
+    Ok(())
+}
+
+#[test]
+fn a_target_with_no_own_docs_declares_no_native_docs_artefact() -> TestResult {
+    let ir = tasks_ir()?;
+    let failure = generate_hono(
+        &ir,
+        &links(&ir)?,
+        &artefacts(&["boundary", "index", "nativeDocs"]),
+        &runtimes(JsonValue::text(GENERATOR_VERSION)),
+    )
+    .err()
+    .ok_or("generated")?;
+    let refusals = refusals_of(failure)?;
+
+    assert_eq!(codes(&refusals), ["artefact.unknown"]);
+    assert!(refusals[0].message.contains("'nativeDocs'"));
+    assert_eq!(
+        HONO.metadata().framework_docs_off_fix,
+        Some("this framework writes no document of its own; remove the key")
+    );
 
     Ok(())
 }
