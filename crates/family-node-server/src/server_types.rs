@@ -18,6 +18,13 @@ use crate::type_imports::TypeImports;
 /// The module name of an api's handler interfaces.
 pub const HANDLERS_MODULE: &str = "handlers";
 
+/// The package that exports the hook types of a boundary.
+pub(crate) const HOOKS_PACKAGE: &str = "@seampact/hooks";
+/// The export of the type of what each handler reads of its caller.
+pub(crate) const OPERATION_ACCESS_EXPORT: &str = "OperationAccess";
+/// The export of the type of what each handler receives.
+pub(crate) const HANDLER_INPUTS_EXPORT: &str = "HandlerInputs";
+
 const RESOLVED_SCOPE_TYPE: &str = "ResolvedScope";
 const EMPTY_ACCESS_TYPE: &str = "Record<never, never>";
 const UNAUTHENTICATED_ROLE: &str = "unauthenticated";
@@ -124,8 +131,8 @@ pub fn unauthenticated_codes(ir: &ContractIr, identity_id: &str) -> Vec<String> 
     codes.into_iter().map(str::to_owned).collect()
 }
 
-// The identity an access reads, when it has one.
-fn access_identity(access: &Access) -> Option<&str> {
+/// The identity an access reads, when it has one.
+pub(crate) fn access_identity(access: &Access) -> Option<&str> {
     match access {
         Access::Identity(identity) => Some(identity.identity.as_str()),
         Access::Optional(optional) => Some(optional.identity.as_str()),
@@ -298,35 +305,44 @@ pub fn denial_types<'run>(
     descriptor: &'run TypesDescriptor,
     imports: &'run mut TypeImports<'_>,
 ) -> impl FnMut(&[String]) -> String + 'run {
-    move |codes| {
-        let types: Vec<String> = codes
-            .iter()
-            .map(|code| {
-                let errors = ir
-                    .operations
-                    .iter()
-                    .find(|candidate| {
-                        candidate
-                            .errors
-                            .iter()
-                            .any(|error| error.code.as_str() == code)
-                    })
-                    .and_then(|operation| descriptor.operations.get(operation.id.as_str()))
-                    .map(|exports| &exports.errors);
-                let code_literal = string_literal(code);
+    move |codes| denial_type(ir, descriptor, imports, codes)
+}
 
-                match errors {
-                    None => {
-                        format!("{{ readonly code: {code_literal}; readonly params?: unknown }}")
-                    }
-                    Some(errors) => format!(
-                        "Omit<Extract<{}, {{ code: {code_literal} }}>, \"status\">",
-                        imports.reference(errors)
-                    ),
+/// The denial type of `codes`, as [`denial_types`] writes it, for a caller that uses the imports
+/// between two calls.
+pub fn denial_type(
+    ir: &ContractIr,
+    descriptor: &TypesDescriptor,
+    imports: &mut TypeImports<'_>,
+    codes: &[String],
+) -> String {
+    let types: Vec<String> = codes
+        .iter()
+        .map(|code| {
+            let errors = ir
+                .operations
+                .iter()
+                .find(|candidate| {
+                    candidate
+                        .errors
+                        .iter()
+                        .any(|error| error.code.as_str() == code)
+                })
+                .and_then(|operation| descriptor.operations.get(operation.id.as_str()))
+                .map(|exports| &exports.errors);
+            let code_literal = string_literal(code);
+
+            match errors {
+                None => {
+                    format!("{{ readonly code: {code_literal}; readonly params?: unknown }}")
                 }
-            })
-            .collect();
+                Some(errors) => format!(
+                    "Omit<Extract<{}, {{ code: {code_literal} }}>, \"status\">",
+                    imports.reference(errors)
+                ),
+            }
+        })
+        .collect();
 
-        union_or_never(&types)
-    }
+    union_or_never(&types)
 }

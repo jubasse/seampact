@@ -264,7 +264,7 @@ What exists: the `steps` CLI cases, the `generated` token comparison and its nor
 | T1 | `gen-ts` | 949 | every `family-ts-*` case; the `types` link of every later case |
 | V1 | `family-validators` and the validators part of `seampact-plan` | 1,000 (179 and 821) | after PV: the validators plan and printing |
 | V2 | `gen-zod`, `gen-yup`, `gen-class-validator` | 1,103 | `family-zod-*`, `-yup-*`, `-class-validator-*` |
-| N1, N2, N3, N4 | N1 the node-server part of `seampact-plan` with `template` of `route-table-source` (45 lines, in N2's table brief); N2 to N4 `family-node-server` briefs 1 to 3; after PN | 755, 949, 926, 707 | N4 ends with the hono and express modules: `family-hono-*`, `family-express-*` |
+| N1, N2, N3, N4 | N1 the node-server part of `seampact-plan` with `template` of `route-table-source` (45 lines, in N2's table brief); N2 to N4 `family-node-server` briefs 1 to 3; after PN | 755, 949, 939, 694 | N4 ends with the hono and express modules: `family-hono-*`, `family-express-*` |
 | S1 | `gen-fastify`, `gen-nestjs`, `gen-nextjs`, `gen-adonis` | 928 | their cases |
 | S2 | `gen-msw` | 556 | `family-msw-*` |
 | F1 | `family-fetch-client` (with axios), `gen-fetch`, after PF | 1,147 | `family-fetch-*`, `family-axios-*`; the `client` link |

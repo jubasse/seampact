@@ -8,10 +8,9 @@ use seampact_family_typescript::{module_specifier_literal, string_literal};
 use seampact_ir::{ContractIr, Operation};
 use seampact_target::{ImportSpecifierStyle, LinkStyle, TargetFailure, relative_module_specifier};
 
-use crate::server_types::{HANDLERS_MODULE, operation_identifier};
+use crate::server_types::{HANDLER_INPUTS_EXPORT, HANDLERS_MODULE, operation_identifier};
 
 const INPUT_RULES_EXPORT: &str = "InputRules";
-const HANDLER_INPUTS_EXPORT: &str = "HandlerInputs";
 const CLASS_RULE_EXPORT: &str = "InputRuleClass";
 const SCHEMA_RULE_EXPORT: &str = "InputRuleSchema";
 
