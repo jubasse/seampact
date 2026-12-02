@@ -84,3 +84,34 @@ src/bodies/runtime_template.rs#runtime_template_of	packages/core/codegen-core/sr
 -	packages/core/codegen-core/src/node-server/route-table-source.ts#isSlot	merged: ../family-node-server/src/route_table_source.rs#is_slot
 -	packages/core/codegen-core/src/node-server/route-table-source.ts#jsonValue	merged: ../family-node-server/src/route_table_source.rs#json_value
 -	packages/core/codegen-core/src/node-server/route-table-source.ts#sourceOf	merged: ../family-node-server/src/route_table_source.rs#source_of
+-	packages/core/codegen-core/src/fetch-client/operation-plan.ts#isDerivedNotModified	pending: brief 1
+-	packages/core/codegen-core/src/fetch-client/operation-plan.ts#isPayloadShape	pending: brief 1
+-	packages/core/codegen-core/src/fetch-client/operation-plan.ts#isPlannedQueryWire	pending: brief 1
+-	packages/core/codegen-core/src/fetch-client/operation-plan.ts#methodOf	pending: brief 1
+-	packages/core/codegen-core/src/fetch-client/wire-format.ts#isWholeSlot	pending: brief 1
+-	packages/core/codegen-core/src/fetch-client/operation-plan.ts#refuseNonJsonBody	pending: brief 1
+-	packages/core/codegen-core/src/fetch-client/success-reader.ts#refuseSlotMember	pending: brief 1
+-	packages/core/codegen-core/src/fetch-client/wire-format.ts#carriesCodeWithMergedParams	pending: brief 1
+-	packages/core/codegen-core/src/fetch-client/wire-format.ts#refuseFormatForms	pending: brief 1
+-	packages/core/codegen-core/src/fetch-client/operation-plan.ts#refuseNonSimpleType	pending: brief 1
+-	packages/core/codegen-core/src/fetch-client/operation-plan.ts#successPlans	pending: brief 1
+-	packages/core/codegen-core/src/fetch-client/operation-plan.ts#idempotencyPlan	pending: brief 1
+-	packages/core/codegen-core/src/fetch-client/success-reader.ts#onlyPath	pending: brief 1
+-	packages/core/codegen-core/src/fetch-client/operation-plan.ts#refuseOperationForms	pending: brief 1
+-	packages/core/codegen-core/src/fetch-client/operation-plan.ts#hasJsonBody	pending: brief 1
+-	packages/core/codegen-core/src/fetch-client/success-reader.ts#payloadPathOf	pending: brief 1
+-	packages/core/codegen-core/src/fetch-client/operation-plan.ts#refuseResponseHeaders	pending: brief 1
+-	packages/core/codegen-core/src/fetch-client/wire-format.ts#refuseErrorShape	pending: brief 1
+-	packages/core/codegen-core/src/fetch-client/operation-plan.ts#paramsMembers	pending: brief 1
+-	packages/core/codegen-core/src/fetch-client/operation-plan.ts#errorPlans	pending: brief 1
+-	packages/core/codegen-core/src/fetch-client/operation-plan.ts#planOperation	pending: brief 1
+-	packages/core/codegen-core/src/fetch-client/operation-plan.ts#successPlan	pending: brief 1
+-	packages/core/codegen-core/src/fetch-client/success-reader.ts#walkTemplate	pending: brief 1
+-	packages/core/codegen-core/src/fetch-client/operation-plan.ts#refuseHeaderTaggedUnion	pending: brief 1
+-	packages/core/codegen-core/src/fetch-client/operation-plan.ts#queryPlan	pending: brief 1
+-	packages/core/codegen-core/src/fetch-client/success-reader.ts#addLinkCursors	pending: brief 1
+-	packages/core/codegen-core/src/fetch-client/operation-plan.ts#pagePlan	pending: brief 1
+-	packages/core/codegen-core/src/fetch-client/success-reader.ts#pageReaderOf	pending: brief 1
+-	packages/core/codegen-core/src/fetch-client/success-reader.ts#headerFact	pending: brief 3
+-	packages/core/codegen-core/src/fetch-client/success-reader.ts#refuseReadSlotInText	pending: brief 3
+-	packages/core/codegen-core/src/fetch-client/success-reader.ts#refuseUnreadSlot	pending: brief 3
