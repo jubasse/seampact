@@ -11,7 +11,7 @@ Two phases, in this order; each family follows the one it links to or imports.
 | TypeScript | ts (the reference) | `family-typescript` (81) | `gen-ts` (949) | 1,030 |
 | | validators | `family-validators` (179), its plan part in `seampact-plan` (821) | `gen-zod` (226), `gen-yup` (321), `gen-class-validator` (556) | 2,103 |
 | | node-server | `family-node-server` (2,582 with its two modules), its plan part in `seampact-plan` (755) | `gen-fastify` (256), `gen-nestjs` (358), `gen-nextjs` (89), `gen-adonis` (225), `gen-msw` (556), [hono], [express] | 4,821 |
-| | fetch-client | `family-fetch-client` (850 with its module) | `gen-fetch` (297), [axios] | 1,147 |
+| | fetch-client | `family-fetch-client` (30 with its module), its plan part in `seampact-plan` (820) | `gen-fetch` (297), [axios] | 1,147 |
 | | front-queries | `family-front-queries` (1,027) | `gen-react` (922), `gen-vue` (561), `gen-angular` (587) | 3,097 |
 | Code model | the code model | `code-model` | none | new code |
 | | php | `family-php` (3,560 non-blank) | `gen-laravel` (1,235), `gen-symfony` (1,685), `gen-api-platform` (419) | 6,899 non-blank |
@@ -268,7 +268,7 @@ What exists: the `steps` CLI cases, the `generated` token comparison and its nor
 | N1, N2, N3, N4 | N1 the node-server part of `seampact-plan` with `template` of `route-table-source` (45 lines, in N2's table brief); N2 to N4 `family-node-server` briefs 1 to 3; after PN | 755, 949, 939, 694 | N4 ends with the hono and express modules: `family-hono-*`, `family-express-*` |
 | S1 | `gen-fastify`, `gen-nestjs`, `gen-nextjs`, `gen-adonis` | 928 | their cases |
 | S2 | `gen-msw` | 556 | `family-msw-*` |
-| F1 | `family-fetch-client` (with axios), `gen-fetch`, after PF | 1,147 | `family-fetch-*`, `family-axios-*`; the `client` link |
+| F1 | the fetch-client part of `seampact-plan`, `family-fetch-client` (with axios), `gen-fetch`, after PF | 1,147 (820, 30 and 297) | `family-fetch-*`, `family-axios-*`; the `client` link |
 | Q1 | `family-front-queries`, with the `FrontFramework` table and the shared TanStack hooks half, after PQ | about 1,050 | none alone |
 | Q2 | `gen-react` | about 910 | `family-react-*` |
 | Q3 | `gen-vue`, `gen-angular` | about 1,135 | `family-vue-*`, `family-angular-*` |
