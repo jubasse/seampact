@@ -5,7 +5,9 @@ use seampact_family_validators::ValidatorsOptions;
 use seampact_gen_fastify::FASTIFY_FRAMEWORK;
 use seampact_ir::ContractIr;
 use seampact_target::{ImportSpecifierStyle, Refusal};
-use seampact_target_testing::{TestResult, json_at_mut, operation_index, reference_ir, reference_ir_with};
+use seampact_target_testing::{
+    TestResult, json_at_mut, operation_index, reference_ir, reference_ir_with,
+};
 use serde_json::json;
 
 const REFERENCE_API: &str = "tasks";
