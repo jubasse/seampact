@@ -12,7 +12,7 @@ Two phases, in this order; each family follows the one it links to or imports.
 | | validators | `family-validators` (179), its plan part in `seampact-plan` (821) | `gen-zod` (226), `gen-yup` (321), `gen-class-validator` (556) | 2,103 |
 | | node-server | `family-node-server` (2,582 with its two modules), its plan part in `seampact-plan` (755) | `gen-fastify` (256), `gen-nestjs` (358), `gen-nextjs` (89), `gen-adonis` (225), `gen-msw` (556), [hono], [express] | 4,821 |
 | | fetch-client | `family-fetch-client` (30 with its module), its plan part in `seampact-plan` (820) | `gen-fetch` (297), [axios] | 1,147 |
-| | front-queries | `family-front-queries` (1,027) | `gen-react` (922), `gen-vue` (561), `gen-angular` (587) | 3,097 |
+| | front-queries | `family-front-queries` (728), its plan part in `seampact-plan` (299) | `gen-react` (922), `gen-vue` (561), `gen-angular` (587) | 3,097 |
 | Code model | the code model | `code-model` | none | new code |
 | | php | `family-php` (3,560 non-blank) | `gen-laravel` (1,235), `gen-symfony` (1,685), `gen-api-platform` (419) | 6,899 non-blank |
 | | python | `family-python` (2,537), `family-django` (456) | `gen-fastapi` (518), `gen-drf` (1,285), `gen-ninja` (355) | 5,151 non-blank |
@@ -44,7 +44,7 @@ Two phases, in this order; each family follows the one it links to or imports.
 - **Success bodies.** The format envelope around a handler's payload and where the payload sits (`node-server/success-envelope`), and the IR templates as the boundary runtime renders them. Those come from `template` in `node-server/route-table-source`, whose file also prints (`sourceOf`) and so stays in `family-node-server`'s table; the plan holds `template` because the paging entry and the envelope push its refusals in their walk. `node-server/response-shape` stays in the library: its served shapes are the node-server runtime's.
 - **Validation rules.** `validators/type-plan`, `schema-plan`, `operation-input-plan`, `validators-plan`, `integer-step` and `wire-name-check`: what every validator library checks, whatever its syntax. `rules-option` is the validators options parser (`parseValidatorsOptions`, codes `options.*`): it stays in `family-validators`. So does `layout`, whose `planValidatorsLayout` names the TypeScript exports: the family plans the layout first and passes it to `plan_validators`, which keeps it in the plan; the `ValidatorsLayout` type is the plan's.
 - **Client plan.** `fetch-client/operation-plan`, `success-reader` and `wire-format`, in `seampact_plan::client`: each operation's request and success plan (method, query wire forms, header keys, JSON body, idempotency, budget and deadline, each success's payload path or page facts, the recognised errors), and the wire-format forms a client refuses. The MSW target reads the same plan for its mock answers. `type-namespace` names a TypeScript import and stays in `family-fetch-client`; the client targets' `errorStyle` option is the client descriptor's `ClientErrorStyle` of `seampact-target`.
-- **Queries.** `front-queries/query-plan`, with the client descriptor and the `infinite` option as arguments; its warnings (`paging.infinite.skipped`) are returned as the TypeScript returns them.
+- **Queries.** `front-queries/query-plan` and the next-page rule it reads (`next-page-rule`), in `seampact_plan::queries`, with the client descriptor and the `infinite` option as arguments; its warnings (`paging.infinite.skipped`) are returned as the TypeScript returns them. The front options parser `query-options` stays in `family-front-queries`; the switch values it reads are typed in `target_options`.
 - **Shared target options.** Typed values with `Deserialize` (`ResponsesMode`, `FrameworkEtagMode`, `CompressionOption`, ...), in `seampact_plan::target_options`; the parser `node-server/options` stays in `family-node-server`. Each family's `Options` names the fields it takes, typed with them. Options are shared field by field, never through `#[serde(flatten)]`: flatten loses the pointer and turns an unknown key into `options.invalid` (spike).
 - **The four language-neutral `codegen-core` helpers**: `client-filled-headers`, `query-list-wire`, `not-generated-forms`, and `mounted-base-paths`, which moves out of `crates/generate/src/mounted_base_paths.rs` (a family cannot reach `seampact-generate`).
 
@@ -269,7 +269,7 @@ What exists: the `steps` CLI cases, the `generated` token comparison and its nor
 | S1 | `gen-fastify`, `gen-nestjs`, `gen-nextjs`, `gen-adonis` | 928 | their cases |
 | S2 | `gen-msw` | 556 | `family-msw-*` |
 | F1 | the fetch-client part of `seampact-plan`, `family-fetch-client` (with axios), `gen-fetch`, after PF | 1,147 (820, 30 and 297) | `family-fetch-*`, `family-axios-*`; the `client` link |
-| Q1 | `family-front-queries`, with the `FrontFramework` table and the shared TanStack hooks half, after PQ | about 1,050 | none alone |
+| Q1 | the front-queries part of `seampact-plan` and `family-front-queries`, with the `FrontFramework` table and the shared TanStack hooks half, after PQ | about 1,050 (299 and 728, with the hooks half) | none alone |
 | Q2 | `gen-react` | about 910 | `family-react-*` |
 | Q3 | `gen-vue`, `gen-angular` | about 1,135 | `family-vue-*`, `family-angular-*` |
 
