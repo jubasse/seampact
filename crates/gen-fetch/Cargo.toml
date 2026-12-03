@@ -1,0 +1,15 @@
+[package]
+name = "seampact-gen-fetch"
+description = "The fetch client target: one method per operation over the platform fetch, with its runtime."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+seampact-family-fetch-client.workspace = true
+seampact-target.workspace = true
+
+[lints]
+workspace = true

@@ -22,12 +22,14 @@ seampact-diagnostics = { path = "crates/diagnostics", version = "2.0.0" }
 seampact-diff = { path = "crates/diff", version = "2.0.0" }
 seampact-diff-table = { path = "crates/diff-table", version = "2.0.0" }
 seampact-editor-schemas = { path = "crates/editor-schemas", version = "2.0.0" }
+seampact-family-fetch-client = { path = "crates/family-fetch-client", version = "2.0.0" }
 seampact-family-node-server = { path = "crates/family-node-server", version = "2.0.0" }
 seampact-family-typescript = { path = "crates/family-typescript", version = "2.0.0" }
 seampact-family-validators = { path = "crates/family-validators", version = "2.0.0" }
 seampact-finalize = { path = "crates/finalize", version = "2.0.0" }
 seampact-format = { path = "crates/format", version = "2.0.0" }
 seampact-gen-class-validator = { path = "crates/gen-class-validator", version = "2.0.0" }
+seampact-gen-fetch = { path = "crates/gen-fetch", version = "2.0.0" }
 seampact-gen-probe = { path = "crates/gen-probe", version = "2.0.0" }
 seampact-gen-ts = { path = "crates/gen-ts", version = "2.0.0" }
 seampact-gen-yup = { path = "crates/gen-yup", version = "2.0.0" }
