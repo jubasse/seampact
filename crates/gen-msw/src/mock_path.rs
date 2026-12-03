@@ -4,7 +4,7 @@
 
 use seampact_diagnostics::InternalError;
 use seampact_ir::{ContractIr, Operation};
-use seampact_plan::routes::compare_route_specificity;
+use seampact_plan::routes::{compare_route_specificity, is_whole_placeholder};
 use seampact_target::{
     IrLocation, NotGeneratedForm, Refusal, TargetFailure, refuse_not_generated_yet,
 };
@@ -93,18 +93,6 @@ fn escaped_literal(text: &str) -> Result<String, TargetFailure> {
     Ok(escaped)
 }
 
-/// Whether `segment` is one `{name}` and nothing else, the pattern `^\{[^}]+\}$`.
-fn is_whole_path_param(segment: &str) -> bool {
-    let Some(inner) = segment
-        .strip_prefix('{')
-        .and_then(|after_open| after_open.strip_suffix('}'))
-    else {
-        return false;
-    };
-
-    !inner.is_empty() && !inner.contains('}')
-}
-
 /// Whether `segment` holds `*`, or ends in `:` and one digit or more, the pattern `\*|:\d+$`.
 fn is_unescapable_literal(segment: &str) -> bool {
     if segment.contains(WILDCARD) {
@@ -127,7 +115,7 @@ pub fn unescapable_segment_refusals(ir: &ContractIr) -> Vec<Refusal> {
             operation
                 .path
                 .split('/')
-                .any(|segment| !is_whole_path_param(segment) && is_unescapable_literal(segment))
+                .any(|segment| !is_whole_placeholder(segment) && is_unescapable_literal(segment))
         })
         .map(|(index, operation)| {
             refuse_not_generated_yet(
@@ -171,7 +159,7 @@ fn routes_overlap(left_path: &str, right_path: &str) -> bool {
             .iter()
             .zip(&right_segments)
             .all(|(left, right)| {
-                left == right || is_whole_path_param(left) || is_whole_path_param(right)
+                left == right || is_whole_placeholder(left) || is_whole_placeholder(right)
             })
 }
 
@@ -228,13 +216,6 @@ mod tests {
         assert!(!is_unescapable_literal("tasks:2024a"));
         assert!(!is_unescapable_literal("tasks2024"));
         assert!(!is_unescapable_literal(""));
-    }
-
-    #[test]
-    fn a_whole_param_is_one_braced_name() {
-        assert!(is_whole_path_param("{id}"));
-        assert!(!is_whole_path_param("{}"));
-        assert!(!is_whole_path_param("{id}x"));
     }
 
     #[test]

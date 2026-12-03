@@ -28,5 +28,6 @@ mod path_placeholder;
 mod path_segment_refusals;
 mod route_order;
 
+pub use path_placeholder::is_whole_placeholder;
 pub use path_segment_refusals::{encoded_segment_refusals, refuse_router_segments};
 pub use route_order::compare_route_specificity;
