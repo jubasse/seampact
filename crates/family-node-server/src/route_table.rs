@@ -12,7 +12,7 @@ use seampact_plan::target_options::{CompressionOption, FrameworkEtagMode};
 use seampact_target::{
     ExportRef, FrameworkRouteCheck, GenerateWarning, HookBootCheck, ImportSpecifierStyle,
     IrLocation, Link, LinkStyle, NotGeneratedForm, Refusal, TargetFailure, import_specifier,
-    refuse_not_generated_yet, refuse_unknown_value_at,
+    refuse_not_generated_yet, refuse_unknown_value_at, validators_descriptor_of,
 };
 
 use crate::access_entries::ValidatorLink;
@@ -20,7 +20,6 @@ use crate::error_entries::error_format;
 use crate::framework_routes_value::framework_routes_value;
 use crate::handler_forms::handler_forms;
 use crate::input_rules_type::input_rules_type_source;
-use crate::link_descriptors::validators_descriptor_of;
 use crate::module_imports::ModuleImports;
 use crate::operation_forms::access_extension_refusals;
 use crate::output_shapes::output_shapes;

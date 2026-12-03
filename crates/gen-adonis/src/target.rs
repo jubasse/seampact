@@ -2,9 +2,9 @@
 
 use seampact_family_node_server::{
     AcceptedNodeServerOptions, FrameworkArtefacts, FrameworkRow, NodeFramework, NodeServer,
-    node_server_metadata,
+    node_server_consumes_with_own_validators, node_server_metadata,
 };
-use seampact_target::{BasePathRouting, LinkKind, LinkNeed, LinkNeeds, LinkStyle, TargetId};
+use seampact_target::{BasePathRouting, LinkNeeds, TargetId};
 
 use crate::adonis_module::{ADONIS_MODULE, adonis_module_source};
 use crate::vinejs::vine_own_validators;
@@ -14,13 +14,7 @@ const VINE_LIBRARY: &str = "@vinejs/vine";
 
 /// The operation types are read from a `types` link; the `validators` link may be left out, and
 /// the target then writes `VineJS` validators itself.
-const ADONIS_CONSUMES: LinkNeeds = LinkNeeds::new(&[
-    (LinkKind::Types, LinkNeed::listed(&[LinkStyle::Typescript])),
-    (
-        LinkKind::Validators,
-        LinkNeed::from_compatibility().optional(VINE_LIBRARY),
-    ),
-]);
+const ADONIS_CONSUMES: LinkNeeds = node_server_consumes_with_own_validators!(VINE_LIBRARY);
 
 const ADONIS_ROW: FrameworkRow = FrameworkRow {
     id: TargetId::new("adonis"),

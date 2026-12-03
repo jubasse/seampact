@@ -2,8 +2,8 @@
 //! runtime's `MockPlan` and `ErrorWritings`, in the order the TypeScript's objects hold them.
 
 use indexmap::IndexMap;
+use seampact_family_fetch_client::source_json;
 use seampact_json::{JsonNumber, JsonObject, JsonValue};
-use seampact_plan::client::FactSource;
 
 use crate::error_writings::{ErrorAttachment, ErrorWriting, ErrorWritings};
 use crate::mock_plan::{MockExample, MockPlan};
@@ -97,27 +97,6 @@ fn fact_json(fact: &PageFactWriting) -> JsonValue {
         ("role", JsonValue::text(&fact.role)),
         ("source", source_json(&fact.source)),
     ])
-}
-
-fn source_json(source: &FactSource) -> JsonValue {
-    match source {
-        FactSource::Body { path } => {
-            JsonValue::object([("from", JsonValue::text("body")), ("path", texts(path))])
-        }
-        FactSource::Header { header } => JsonValue::object([
-            ("from", JsonValue::text("header")),
-            ("header", JsonValue::text(header)),
-        ]),
-        FactSource::Link { rel } => JsonValue::object([
-            ("from", JsonValue::text("link")),
-            ("rel", JsonValue::text(rel)),
-        ]),
-        FactSource::LinkParam { rel, param } => JsonValue::object([
-            ("from", JsonValue::text("linkParam")),
-            ("rel", JsonValue::text(rel)),
-            ("param", JsonValue::text(param)),
-        ]),
-    }
 }
 
 fn attachments_json(attachments: &IndexMap<String, ErrorAttachment>) -> JsonValue {

@@ -8,7 +8,7 @@ use seampact_js::js_number_of_text;
 use seampact_json::{JsonNumber, JsonObject, JsonValue, MAX_SAFE_INTEGER};
 use seampact_plan::validators::{
     BodyPlan, ObjectPlan, OperationInputPlan, ScalarBase, ScalarCheck, ScalarPlan, SchemaPlan,
-    SchemasById, StringFormat, TypePlan, UnknownKeys,
+    SchemasById, TypePlan, UnknownKeys,
 };
 use seampact_target::TargetFailure;
 
@@ -204,22 +204,6 @@ fn require_schema<'plan>(
     })
 }
 
-fn json_type(base: ScalarBase) -> &'static str {
-    match base {
-        ScalarBase::String => "string",
-        ScalarBase::Integer => "integer",
-        ScalarBase::Number => "number",
-        ScalarBase::Boolean => "boolean",
-    }
-}
-
-fn format_name(format: StringFormat) -> &'static str {
-    match format {
-        StringFormat::Uuid => "uuid",
-        StringFormat::DateTime => "date-time",
-    }
-}
-
 fn scalar_schema(plan: &ScalarPlan) -> Result<JsonObject, TargetFailure> {
     let is_integer = plan.base == ScalarBase::Integer;
     let checks: Vec<&ScalarCheck> = if is_integer {
@@ -235,7 +219,7 @@ fn scalar_schema(plan: &ScalarPlan) -> Result<JsonObject, TargetFailure> {
     let messages = check_messages(&checks)?;
     let mut schema = JsonObject::new();
 
-    schema.insert("type".to_owned(), JsonValue::text(json_type(plan.base)));
+    schema.insert("type".to_owned(), JsonValue::text(plan.base.as_str()));
 
     for check in &checks {
         let (rule, value) = scalar_rule(check)?;
@@ -282,7 +266,7 @@ fn message_of(check: &ScalarCheck) -> Option<&str> {
 
 fn scalar_rule(check: &ScalarCheck) -> Result<(String, JsonValue), TargetFailure> {
     let rule = match check {
-        ScalarCheck::Format { format, .. } => ("format", JsonValue::text(format_name(*format))),
+        ScalarCheck::Format { format, .. } => ("format", JsonValue::text(format.as_str())),
         ScalarCheck::MinLength { limit, .. } | ScalarCheck::MaxLength { limit, .. } => {
             (check.rule(), count_value(*limit))
         }
@@ -368,7 +352,7 @@ fn finite_bound(rule: &str, bound: f64) -> Result<JsonValue, TargetFailure> {
 #[cfg(test)]
 mod tests {
     use seampact_json::stringify_json;
-    use seampact_plan::validators::FieldPlan;
+    use seampact_plan::validators::{FieldPlan, StringFormat};
 
     use super::*;
 

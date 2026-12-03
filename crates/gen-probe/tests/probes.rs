@@ -1,22 +1,11 @@
 //! The probes answer what their options say, through the generator contract.
 
 use seampact_gen_probe::{PROBE_CLIENT, PROBE_SERVER};
-use seampact_ir::ContractIr;
 use seampact_json::JsonValue;
 use seampact_target::{
     CompatibilityMatrix, GenerateRequest, Generator, Refused, TargetFailure, resolve_link_needs,
 };
-
-type TestResult<Value> = Result<Value, Box<dyn std::error::Error>>;
-
-fn reference_ir() -> TestResult<ContractIr> {
-    let text = std::fs::read_to_string(concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/../../fixtures/expected/reference/ir/tasks.json"
-    ))?;
-
-    Ok(ContractIr::from_json_text(&text)?)
-}
+use seampact_target_testing::{TestResult, reference_ir};
 
 fn refused_of(failure: TargetFailure) -> TestResult<Refused> {
     match failure {
@@ -31,7 +20,7 @@ fn options(text: &str) -> TestResult<JsonValue> {
 
 #[test]
 fn the_client_probe_refuses_every_kind_when_asked() {
-    let ir = reference_ir().unwrap();
+    let ir = reference_ir("tasks").unwrap();
     let unsupported = options(r#"{ "unsupportedKind": true }"#).unwrap();
     let refused = refused_of(
         PROBE_CLIENT
@@ -57,7 +46,7 @@ fn the_client_probe_refuses_every_kind_when_asked() {
 
 #[test]
 fn the_client_probe_refuses_a_missing_client_link() {
-    let ir = reference_ir().unwrap();
+    let ir = reference_ir("tasks").unwrap();
     let matrix = CompatibilityMatrix::parse().unwrap();
     let metadata = PROBE_CLIENT.metadata();
     let needs = resolve_link_needs(&metadata.consumes, metadata.compatibility, &matrix).unwrap();
@@ -84,7 +73,7 @@ fn the_client_probe_refuses_a_missing_client_link() {
 
 #[test]
 fn the_server_probe_echoes_its_request_with_the_defaults_applied() {
-    let ir = reference_ir().unwrap();
+    let ir = reference_ir("tasks").unwrap();
     let echo =
         options(r#"{ "echo": true, "files": [{ "path": "a.ts", "contents": "x" }] }"#).unwrap();
     let generated = PROBE_SERVER

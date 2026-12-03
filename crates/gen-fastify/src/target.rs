@@ -2,9 +2,9 @@
 
 use seampact_family_node_server::{
     AcceptedNodeServerOptions, FrameworkArtefacts, FrameworkRow, NativeDocsPlacement,
-    NodeFramework, NodeServer, node_server_metadata,
+    NodeFramework, NodeServer, node_server_consumes_with_own_validators, node_server_metadata,
 };
-use seampact_target::{BasePathRouting, LinkKind, LinkNeed, LinkNeeds, LinkStyle, TargetId};
+use seampact_target::{BasePathRouting, LinkNeeds, TargetId};
 
 use crate::ajv::ajv_own_validators;
 use crate::fastify_docs_module::{FASTIFY_DOCS_MODULE, fastify_docs_module_source};
@@ -15,13 +15,7 @@ const AJV_LIBRARY: &str = "ajv";
 
 /// The operation types are read from a `types` link; the `validators` link may be left out, and
 /// the target then writes Ajv validators itself.
-const FASTIFY_CONSUMES: LinkNeeds = LinkNeeds::new(&[
-    (LinkKind::Types, LinkNeed::listed(&[LinkStyle::Typescript])),
-    (
-        LinkKind::Validators,
-        LinkNeed::from_compatibility().optional(AJV_LIBRARY),
-    ),
-]);
+const FASTIFY_CONSUMES: LinkNeeds = node_server_consumes_with_own_validators!(AJV_LIBRARY);
 
 const FASTIFY_ROW: FrameworkRow = FrameworkRow {
     id: TargetId::new("fastify"),

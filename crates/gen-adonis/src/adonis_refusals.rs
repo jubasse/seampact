@@ -2,6 +2,7 @@
 //! and a request body its strict JSON bodyparser rejects.
 
 use seampact_ir::{ContractIr, KnownSchemaRef, KnownTypeUseRef, Operation, TypeUse};
+use seampact_plan::routes::is_whole_placeholder;
 use seampact_target::{IrLocation, NotGeneratedForm, Refusal, refuse_not_generated_yet};
 
 /// The refusals of the path and the body of `operation`, at index `index` of the IR.
@@ -34,19 +35,7 @@ pub fn adonis_refusals(ir: &ContractIr, operation: &Operation, index: usize) -> 
 
 /// A segment with a brace that is not exactly one `{name}`.
 fn is_mixed_segment(segment: &str) -> bool {
-    segment.contains('{') && !is_path_param(segment)
-}
-
-/// The pattern `^\{[^}]+\}$`.
-fn is_path_param(segment: &str) -> bool {
-    let Some(inner) = segment
-        .strip_prefix('{')
-        .and_then(|after_open| after_open.strip_suffix('}'))
-    else {
-        return false;
-    };
-
-    !inner.is_empty() && !inner.contains('}')
+    segment.contains('{') && !is_whole_placeholder(segment)
 }
 
 /// A JSON body the bodyparser's strict mode accepts: an object or an array at the top level.

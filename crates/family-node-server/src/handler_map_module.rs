@@ -115,7 +115,9 @@ pub fn handler_map_declarations(
     Ok(lines)
 }
 
-fn response_settings_json(options: &NodeServerOptions) -> String {
+/// The `ResponseSettings` literal of the options, as the generated modules write it.
+#[must_use]
+pub fn response_settings_json(options: &NodeServerOptions) -> String {
     let settings = response_settings_of(options);
 
     stringify_json(&JsonValue::object([

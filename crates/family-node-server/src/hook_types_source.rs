@@ -6,9 +6,9 @@ use seampact_ir::{ContractIr, Idempotency, Identity, Operation, SchemeId};
 use seampact_js::js_key_order;
 use seampact_target::{
     ImportSpecifierStyle, Link, Refusal, TargetFailure, TypesDescriptor, refuse_inconsistent_ir,
+    types_descriptor_of,
 };
 
-use crate::link_descriptors::types_descriptor_of;
 use crate::refusal_code;
 use crate::server_runtime_check::SERVER_RUNTIME_PACKAGE;
 use crate::server_types::{

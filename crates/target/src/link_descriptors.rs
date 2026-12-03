@@ -1,7 +1,7 @@
 //! The descriptors of the links a server module reads.
 
+use crate::{Descriptor, Link, TargetFailure, TypesDescriptor, ValidatorsDescriptor};
 use seampact_diagnostics::InternalError;
-use seampact_target::{Descriptor, Link, TargetFailure, TypesDescriptor, ValidatorsDescriptor};
 
 /// The validators descriptor of a validators link.
 ///

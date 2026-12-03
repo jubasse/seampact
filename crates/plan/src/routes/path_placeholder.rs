@@ -12,7 +12,8 @@ pub(crate) fn contains_placeholder(segment: &str) -> bool {
 }
 
 /// Whether `segment` is one placeholder and nothing else, the pattern `^\{[^}]+\}$`.
-pub(crate) fn is_whole_placeholder(segment: &str) -> bool {
+#[must_use]
+pub fn is_whole_placeholder(segment: &str) -> bool {
     let Some(inner) = segment
         .strip_prefix('{')
         .and_then(|after_open| after_open.strip_suffix('}'))

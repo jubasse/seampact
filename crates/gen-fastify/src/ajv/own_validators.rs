@@ -2,7 +2,9 @@
 //! entry gives no `validators` link: the JSON Schema of each validator, wrapped by the Ajv
 //! adapter.
 
-use seampact_family_node_server::{OwnValidators, OwnValidatorsLibrary, own_validators_files};
+use seampact_family_node_server::{
+    OwnValidators, OwnValidatorsLibrary, own_validators_files, planned_or_refused,
+};
 use seampact_family_validators::{ValidatorsOptions, plan_validators_layout};
 use seampact_ir::ContractIr;
 use seampact_json::JsonValue;
@@ -74,11 +76,5 @@ pub fn ajv_own_validators(
 
 /// The plan, or its refusals; a failure that is no refusal goes up.
 fn planned_validators(ir: &ContractIr) -> Result<Result<ValidatorsPlan, Refused>, TargetFailure> {
-    let planned = plan_validators_layout(ir).and_then(|layout| plan_validators(ir, layout));
-
-    match planned {
-        Ok(plan) => Ok(Ok(plan)),
-        Err(TargetFailure::Refused(refused)) => Ok(Err(refused)),
-        Err(failure) => Err(failure),
-    }
+    planned_or_refused(plan_validators_layout(ir).and_then(|layout| plan_validators(ir, layout)))
 }

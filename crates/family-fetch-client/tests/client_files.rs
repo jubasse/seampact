@@ -4,50 +4,15 @@ use seampact_family_fetch_client::AXIOS;
 use seampact_ir::ContractIr;
 use seampact_json::JsonValue;
 use seampact_target::{
-    ArtefactSet, GenerateRequest, Generated, Generator, Link, LinkKind, LinkSet, Refusal,
-    TargetFailure,
+    ArtefactSet, GenerateRequest, Generated, Generator, LinkKind, LinkSet, Refusal, TargetFailure,
 };
 use seampact_target_testing::{
     TestResult, file_text, json_at_mut, json_items_at_mut, operation_index, reference_ir_with,
-    refusals_of,
+    refusals_of, types_link,
 };
-use serde_json::{Value, json};
+use serde_json::json;
 
 const CLIENT_ARTEFACT_ID: &str = "client";
-
-fn reference(module: &str, export: &str) -> Value {
-    json!({ "module": module, "export": export })
-}
-
-fn types_link(ir: &ContractIr, without: Option<&str>) -> TestResult<Link> {
-    let operations: serde_json::Map<String, Value> = ir
-        .operations
-        .iter()
-        .filter(|operation| Some(operation.id.as_str()) != without)
-        .map(|operation| {
-            let id = operation.id.as_str();
-
-            (
-                id.to_owned(),
-                json!({
-                    "input": reference("operations/input", &format!("{id}Input")),
-                    "output": reference("operations/output", &format!("{id}Output")),
-                    "errors": reference("operations/errors", &format!("{id}Errors")),
-                }),
-            )
-        })
-        .collect();
-
-    Ok(serde_json::from_value(json!({
-        "descriptor": {
-            "kind": "types",
-            "style": "typescript",
-            "schemas": {},
-            "operations": operations,
-        },
-        "location": { "kind": "relative", "path": "types" },
-    }))?)
-}
 
 fn generate_with(
     ir: &ContractIr,

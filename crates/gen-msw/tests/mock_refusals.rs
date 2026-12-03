@@ -2,11 +2,11 @@
 
 use seampact_gen_msw::MSW;
 use seampact_ir::ContractIr;
-use seampact_target::{ArtefactSet, GenerateRequest, Generator, Link, LinkKind, LinkSet, Refusal};
+use seampact_target::{ArtefactSet, GenerateRequest, Generator, LinkKind, LinkSet, Refusal};
 use seampact_target_testing::{
-    TestResult, json_at_mut, reference_ir, reference_ir_with, refusals_of,
+    TestResult, json_at_mut, reference_ir, reference_ir_with, refusals_of, types_link,
 };
-use serde_json::{Value, json};
+use serde_json::json;
 
 const HANDLERS_ARTEFACT_ID: &str = "handlers";
 const PACK_LARAVEL_IR: &str = concat!(
@@ -14,43 +14,10 @@ const PACK_LARAVEL_IR: &str = concat!(
     "/../../fixtures/golden/pack-laravel/tasks.ir.json"
 );
 
-fn reference(module: &str, export: &str) -> Value {
-    json!({ "module": module, "export": export })
-}
-
-fn types_link(ir: &ContractIr) -> TestResult<Link> {
-    let operations: serde_json::Map<String, Value> = ir
-        .operations
-        .iter()
-        .map(|operation| {
-            let id = operation.id.as_str();
-
-            (
-                id.to_owned(),
-                json!({
-                    "input": reference("operations/input", &format!("{id}Input")),
-                    "output": reference("operations/output", &format!("{id}Output")),
-                    "errors": reference("operations/errors", &format!("{id}Errors")),
-                }),
-            )
-        })
-        .collect();
-
-    Ok(serde_json::from_value(json!({
-        "descriptor": {
-            "kind": "types",
-            "style": "typescript",
-            "schemas": {},
-            "operations": operations,
-        },
-        "location": { "kind": "relative", "path": "types" },
-    }))?)
-}
-
 fn refusals_of_generation(ir: &ContractIr) -> TestResult<Vec<Refusal>> {
     let mut links = LinkSet::default();
 
-    links.insert(LinkKind::Types, types_link(ir)?);
+    links.insert(LinkKind::Types, types_link(ir, None)?);
 
     let artefacts = ArtefactSet::new([HANDLERS_ARTEFACT_ID.to_owned()]);
     let request = GenerateRequest::new(ir)
@@ -165,7 +132,7 @@ fn options_naming_validate_requests_are_refused_before_any_file() -> TestResult 
     let ir = reference_ir("tasks")?;
     let mut links = LinkSet::default();
 
-    links.insert(LinkKind::Types, types_link(&ir)?);
+    links.insert(LinkKind::Types, types_link(&ir, None)?);
 
     let artefacts = ArtefactSet::new([HANDLERS_ARTEFACT_ID.to_owned()]);
     let options = seampact_json::JsonValue::object([(

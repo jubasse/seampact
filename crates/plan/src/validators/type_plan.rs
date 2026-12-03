@@ -66,6 +66,19 @@ pub enum ScalarBase {
     Boolean,
 }
 
+impl ScalarBase {
+    /// The JSON type name the base is written as.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::String => "string",
+            Self::Integer => "integer",
+            Self::Number => "number",
+            Self::Boolean => "boolean",
+        }
+    }
+}
+
 /// A scalar's base type and its checks, format checks first.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ScalarPlan {
@@ -82,6 +95,17 @@ pub enum StringFormat {
     Uuid,
     /// `date-time`: RFC 3339 with a time offset.
     DateTime,
+}
+
+impl StringFormat {
+    /// The format name as a JSON Schema `format` keyword writes it.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Uuid => "uuid",
+            Self::DateTime => "date-time",
+        }
+    }
 }
 
 /// One check of a scalar, one variant per contract rule. A string length counts Unicode code
