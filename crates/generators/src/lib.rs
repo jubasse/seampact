@@ -8,6 +8,7 @@ use seampact_family_node_server::{EXPRESS, HONO};
 use seampact_gen_adonis::ADONIS;
 use seampact_gen_class_validator::CLASS_VALIDATOR;
 use seampact_gen_fetch::FETCH;
+use seampact_gen_nestjs::NESTJS;
 use seampact_gen_nextjs::NEXTJS;
 use seampact_gen_fastify::FASTIFY;
 use seampact_gen_ts::TS;
@@ -29,6 +30,7 @@ pub fn registry() -> Registry {
         &AXIOS,
         &NEXTJS,
         &FASTIFY,
+        &NESTJS,
         &ADONIS,
     ])
 }

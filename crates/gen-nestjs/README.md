@@ -1,0 +1,1 @@
+The `nestjs` target: the `nestjs` module of each api, a dynamic module and one composite decorator per operation over the Node server runtime, and the docs for `@nestjs/swagger`; its `reply` option picks who writes a contract route's reply.
