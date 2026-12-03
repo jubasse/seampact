@@ -1721,7 +1721,7 @@ checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
 
 [[package]]
 name = "seampact-authoring"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "camino",
  "indexmap",
@@ -1733,7 +1733,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-bundle"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "camino",
  "flate2",
@@ -1757,7 +1757,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-bundle-fetch"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "camino",
  "indexmap",
@@ -1779,7 +1779,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-bundle-source"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "seampact-json",
  "serde",
@@ -1788,7 +1788,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-cli"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "anyhow",
  "camino",
@@ -1828,7 +1828,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-cli-config"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "camino",
  "indexmap",
@@ -1852,7 +1852,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-compiler"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "camino",
  "indexmap",
@@ -1881,7 +1881,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-diagnostics"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "indexmap",
  "regress",
@@ -1894,7 +1894,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-diff"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "indexmap",
  "num-bigint 0.4.8",
@@ -1910,7 +1910,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-diff-table"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "seampact-diagnostics",
  "seampact-ir",
@@ -1920,7 +1920,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-editor-schemas"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "camino",
  "indexmap",
@@ -1941,7 +1941,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-family-fetch-client"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "indexmap",
  "seampact-diagnostics",
@@ -1959,7 +1959,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-family-node-server"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "indexmap",
  "seampact-diagnostics",
@@ -1978,7 +1978,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-family-typescript"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "seampact-diagnostics",
  "seampact-ir",
@@ -1989,7 +1989,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-family-validators"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "indexmap",
  "seampact-diagnostics",
@@ -2007,7 +2007,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-finalize"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "indexmap",
  "seampact-authoring",
@@ -2024,7 +2024,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-format"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "oxc_allocator",
  "oxc_formatter",
@@ -2034,7 +2034,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-gen-adonis"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "seampact-diagnostics",
  "seampact-family-node-server",
@@ -2050,7 +2050,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-gen-class-validator"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "indexmap",
  "seampact-diagnostics",
@@ -2066,7 +2066,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-gen-fastify"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "seampact-diagnostics",
  "seampact-family-node-server",
@@ -2083,7 +2083,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-gen-fetch"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "seampact-family-fetch-client",
  "seampact-target",
@@ -2091,7 +2091,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-gen-msw"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "indexmap",
  "seampact-diagnostics",
@@ -2110,7 +2110,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-gen-nestjs"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "seampact-diagnostics",
  "seampact-family-node-server",
@@ -2125,7 +2125,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-gen-nextjs"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "seampact-family-node-server",
  "seampact-family-typescript",
@@ -2138,7 +2138,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-gen-probe"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "seampact-diagnostics",
  "seampact-ir",
@@ -2151,7 +2151,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-gen-ts"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "indexmap",
  "seampact-diagnostics",
@@ -2168,7 +2168,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-gen-yup"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "indexmap",
  "seampact-diagnostics",
@@ -2184,7 +2184,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-gen-zod"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "indexmap",
  "seampact-diagnostics",
@@ -2200,7 +2200,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-generate"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "camino",
  "indexmap",
@@ -2231,7 +2231,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-generators"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "seampact-family-fetch-client",
  "seampact-family-node-server",
@@ -2254,7 +2254,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-ir"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "indexmap",
  "seampact-js",
@@ -2266,7 +2266,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-ir-check"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "jsonschema",
  "seampact-ir",
@@ -2277,7 +2277,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-js"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "indexmap",
  "proptest",
@@ -2288,7 +2288,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-json"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "indexmap",
  "seampact-js",
@@ -2299,7 +2299,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-lint"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "indexmap",
  "seampact-authoring",
@@ -2315,7 +2315,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-load"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "camino",
  "indexmap",
@@ -2336,7 +2336,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-naming"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -2345,7 +2345,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-openapi"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "indexmap",
  "proptest",
@@ -2362,7 +2362,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-oracle"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "camino",
  "flate2",
@@ -2381,7 +2381,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-pass-access-identity"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "indexmap",
  "seampact-authoring",
@@ -2394,7 +2394,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-pass-access-rights"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "indexmap",
  "regress",
@@ -2412,7 +2412,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-pass-derive-errors"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "indexmap",
  "regress",
@@ -2430,7 +2430,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-pass-derive-wire"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "indexmap",
  "seampact-diagnostics",
@@ -2445,7 +2445,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-pass-link"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "indexmap",
  "seampact-authoring",
@@ -2456,7 +2456,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-pass-tree-nodes"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "indexmap",
  "seampact-authoring",
@@ -2473,7 +2473,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-pass-tree-schemas"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "indexmap",
  "num-bigint 0.4.8",
@@ -2490,7 +2490,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-pass-tree-shared"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "camino",
  "indexmap",
@@ -2507,7 +2507,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-paths"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "camino",
  "seampact-js",
@@ -2518,7 +2518,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-pipeline"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "camino",
  "indexmap",
@@ -2537,7 +2537,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-plan"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "indexmap",
  "num-bigint 0.4.8",
@@ -2553,7 +2553,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-span"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "indexmap",
  "line-index",
@@ -2563,7 +2563,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-target"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "indexmap",
  "seampact-diagnostics",
@@ -2576,7 +2576,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-target-testing"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "seampact-ir",
  "seampact-target",
@@ -2585,7 +2585,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-templates"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "seampact-diagnostics",
  "seampact-ir",
@@ -2596,7 +2596,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-validate"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "jsonschema",
  "regress",
@@ -2611,7 +2611,7 @@ dependencies = [
 
 [[package]]
 name = "seampact-writer"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "camino",
  "seampact-diagnostics",
@@ -3301,7 +3301,7 @@ checksum = "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
 
 [[package]]
 name = "xtask"
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 dependencies = [
  "anyhow",
  "camino",
