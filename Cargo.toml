@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/*", "xtask"]
 
 [workspace.package]
-version = "2.0.0"
+version = "2.0.0-alpha.1"
 edition = "2024"
 rust-version = "1.99"
 license = "MIT"
@@ -11,62 +11,62 @@ publish = false
 
 [workspace.dependencies]
 # Workspace crates.
-seampact-authoring = { path = "crates/authoring", version = "2.0.0" }
-seampact-bundle = { path = "crates/bundle", version = "2.0.0" }
-seampact-bundle-fetch = { path = "crates/bundle-fetch", version = "2.0.0" }
-seampact-bundle-source = { path = "crates/bundle-source", version = "2.0.0" }
-seampact-cli = { path = "crates/cli", version = "2.0.0" }
-seampact-cli-config = { path = "crates/cli-config", version = "2.0.0" }
-seampact-compiler = { path = "crates/compiler", version = "2.0.0" }
-seampact-diagnostics = { path = "crates/diagnostics", version = "2.0.0" }
-seampact-diff = { path = "crates/diff", version = "2.0.0" }
-seampact-diff-table = { path = "crates/diff-table", version = "2.0.0" }
-seampact-editor-schemas = { path = "crates/editor-schemas", version = "2.0.0" }
-seampact-family-fetch-client = { path = "crates/family-fetch-client", version = "2.0.0" }
-seampact-family-node-server = { path = "crates/family-node-server", version = "2.0.0" }
-seampact-family-typescript = { path = "crates/family-typescript", version = "2.0.0" }
-seampact-family-validators = { path = "crates/family-validators", version = "2.0.0" }
-seampact-finalize = { path = "crates/finalize", version = "2.0.0" }
-seampact-format = { path = "crates/format", version = "2.0.0" }
-seampact-gen-adonis = { path = "crates/gen-adonis", version = "2.0.0" }
-seampact-gen-class-validator = { path = "crates/gen-class-validator", version = "2.0.0" }
-seampact-gen-fetch = { path = "crates/gen-fetch", version = "2.0.0" }
-seampact-gen-fastify = { path = "crates/gen-fastify", version = "2.0.0" }
-seampact-gen-msw = { path = "crates/gen-msw", version = "2.0.0" }
-seampact-gen-nestjs = { path = "crates/gen-nestjs", version = "2.0.0" }
-seampact-gen-nextjs = { path = "crates/gen-nextjs", version = "2.0.0" }
-seampact-gen-probe = { path = "crates/gen-probe", version = "2.0.0" }
-seampact-gen-ts = { path = "crates/gen-ts", version = "2.0.0" }
-seampact-gen-yup = { path = "crates/gen-yup", version = "2.0.0" }
-seampact-gen-zod = { path = "crates/gen-zod", version = "2.0.0" }
-seampact-generate = { path = "crates/generate", version = "2.0.0" }
-seampact-generators = { path = "crates/generators", version = "2.0.0" }
-seampact-ir = { path = "crates/ir", version = "2.0.0" }
-seampact-ir-check = { path = "crates/ir-check", version = "2.0.0" }
-seampact-js = { path = "crates/js", version = "2.0.0" }
-seampact-json = { path = "crates/json", version = "2.0.0" }
-seampact-lint = { path = "crates/lint", version = "2.0.0" }
-seampact-load = { path = "crates/load", version = "2.0.0" }
-seampact-naming = { path = "crates/naming", version = "2.0.0" }
-seampact-openapi = { path = "crates/openapi", version = "2.0.0" }
-seampact-oracle = { path = "crates/oracle", version = "2.0.0" }
-seampact-pass-access-identity = { path = "crates/pass-access-identity", version = "2.0.0" }
-seampact-pass-access-rights = { path = "crates/pass-access-rights", version = "2.0.0" }
-seampact-pass-derive-errors = { path = "crates/pass-derive-errors", version = "2.0.0" }
-seampact-pass-derive-wire = { path = "crates/pass-derive-wire", version = "2.0.0" }
-seampact-pass-link = { path = "crates/pass-link", version = "2.0.0" }
-seampact-pass-tree-nodes = { path = "crates/pass-tree-nodes", version = "2.0.0" }
-seampact-pass-tree-schemas = { path = "crates/pass-tree-schemas", version = "2.0.0" }
-seampact-pass-tree-shared = { path = "crates/pass-tree-shared", version = "2.0.0" }
-seampact-paths = { path = "crates/paths", version = "2.0.0" }
-seampact-pipeline = { path = "crates/pipeline", version = "2.0.0" }
-seampact-plan = { path = "crates/plan", version = "2.0.0" }
-seampact-span = { path = "crates/span", version = "2.0.0" }
-seampact-target = { path = "crates/target", version = "2.0.0" }
-seampact-target-testing = { path = "crates/target-testing", version = "2.0.0" }
-seampact-templates = { path = "crates/templates", version = "2.0.0" }
-seampact-validate = { path = "crates/validate", version = "2.0.0" }
-seampact-writer = { path = "crates/writer", version = "2.0.0" }
+seampact-authoring = { path = "crates/authoring", version = "=2.0.0-alpha.1" }
+seampact-bundle = { path = "crates/bundle", version = "=2.0.0-alpha.1" }
+seampact-bundle-fetch = { path = "crates/bundle-fetch", version = "=2.0.0-alpha.1" }
+seampact-bundle-source = { path = "crates/bundle-source", version = "=2.0.0-alpha.1" }
+seampact-cli = { path = "crates/cli", version = "=2.0.0-alpha.1" }
+seampact-cli-config = { path = "crates/cli-config", version = "=2.0.0-alpha.1" }
+seampact-compiler = { path = "crates/compiler", version = "=2.0.0-alpha.1" }
+seampact-diagnostics = { path = "crates/diagnostics", version = "=2.0.0-alpha.1" }
+seampact-diff = { path = "crates/diff", version = "=2.0.0-alpha.1" }
+seampact-diff-table = { path = "crates/diff-table", version = "=2.0.0-alpha.1" }
+seampact-editor-schemas = { path = "crates/editor-schemas", version = "=2.0.0-alpha.1" }
+seampact-family-fetch-client = { path = "crates/family-fetch-client", version = "=2.0.0-alpha.1" }
+seampact-family-node-server = { path = "crates/family-node-server", version = "=2.0.0-alpha.1" }
+seampact-family-typescript = { path = "crates/family-typescript", version = "=2.0.0-alpha.1" }
+seampact-family-validators = { path = "crates/family-validators", version = "=2.0.0-alpha.1" }
+seampact-finalize = { path = "crates/finalize", version = "=2.0.0-alpha.1" }
+seampact-format = { path = "crates/format", version = "=2.0.0-alpha.1" }
+seampact-gen-adonis = { path = "crates/gen-adonis", version = "=2.0.0-alpha.1" }
+seampact-gen-class-validator = { path = "crates/gen-class-validator", version = "=2.0.0-alpha.1" }
+seampact-gen-fetch = { path = "crates/gen-fetch", version = "=2.0.0-alpha.1" }
+seampact-gen-fastify = { path = "crates/gen-fastify", version = "=2.0.0-alpha.1" }
+seampact-gen-msw = { path = "crates/gen-msw", version = "=2.0.0-alpha.1" }
+seampact-gen-nestjs = { path = "crates/gen-nestjs", version = "=2.0.0-alpha.1" }
+seampact-gen-nextjs = { path = "crates/gen-nextjs", version = "=2.0.0-alpha.1" }
+seampact-gen-probe = { path = "crates/gen-probe", version = "=2.0.0-alpha.1" }
+seampact-gen-ts = { path = "crates/gen-ts", version = "=2.0.0-alpha.1" }
+seampact-gen-yup = { path = "crates/gen-yup", version = "=2.0.0-alpha.1" }
+seampact-gen-zod = { path = "crates/gen-zod", version = "=2.0.0-alpha.1" }
+seampact-generate = { path = "crates/generate", version = "=2.0.0-alpha.1" }
+seampact-generators = { path = "crates/generators", version = "=2.0.0-alpha.1" }
+seampact-ir = { path = "crates/ir", version = "=2.0.0-alpha.1" }
+seampact-ir-check = { path = "crates/ir-check", version = "=2.0.0-alpha.1" }
+seampact-js = { path = "crates/js", version = "=2.0.0-alpha.1" }
+seampact-json = { path = "crates/json", version = "=2.0.0-alpha.1" }
+seampact-lint = { path = "crates/lint", version = "=2.0.0-alpha.1" }
+seampact-load = { path = "crates/load", version = "=2.0.0-alpha.1" }
+seampact-naming = { path = "crates/naming", version = "=2.0.0-alpha.1" }
+seampact-openapi = { path = "crates/openapi", version = "=2.0.0-alpha.1" }
+seampact-oracle = { path = "crates/oracle", version = "=2.0.0-alpha.1" }
+seampact-pass-access-identity = { path = "crates/pass-access-identity", version = "=2.0.0-alpha.1" }
+seampact-pass-access-rights = { path = "crates/pass-access-rights", version = "=2.0.0-alpha.1" }
+seampact-pass-derive-errors = { path = "crates/pass-derive-errors", version = "=2.0.0-alpha.1" }
+seampact-pass-derive-wire = { path = "crates/pass-derive-wire", version = "=2.0.0-alpha.1" }
+seampact-pass-link = { path = "crates/pass-link", version = "=2.0.0-alpha.1" }
+seampact-pass-tree-nodes = { path = "crates/pass-tree-nodes", version = "=2.0.0-alpha.1" }
+seampact-pass-tree-schemas = { path = "crates/pass-tree-schemas", version = "=2.0.0-alpha.1" }
+seampact-pass-tree-shared = { path = "crates/pass-tree-shared", version = "=2.0.0-alpha.1" }
+seampact-paths = { path = "crates/paths", version = "=2.0.0-alpha.1" }
+seampact-pipeline = { path = "crates/pipeline", version = "=2.0.0-alpha.1" }
+seampact-plan = { path = "crates/plan", version = "=2.0.0-alpha.1" }
+seampact-span = { path = "crates/span", version = "=2.0.0-alpha.1" }
+seampact-target = { path = "crates/target", version = "=2.0.0-alpha.1" }
+seampact-target-testing = { path = "crates/target-testing", version = "=2.0.0-alpha.1" }
+seampact-templates = { path = "crates/templates", version = "=2.0.0-alpha.1" }
+seampact-validate = { path = "crates/validate", version = "=2.0.0-alpha.1" }
+seampact-writer = { path = "crates/writer", version = "=2.0.0-alpha.1" }
 # Parse surface and ordered maps; the number features follow the IR types design note, section 3.
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = { version = "1.0.154", features = ["preserve_order", "arbitrary_precision", "float_roundtrip", "unbounded_depth"] }
