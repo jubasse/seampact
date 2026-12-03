@@ -9,6 +9,14 @@ use seampact_ir::{ErrorCode, HttpMethod};
 
 use crate::{FilledIdempotency, QueryListWire};
 
+mod operation_plan;
+mod success_plan;
+mod success_reader;
+mod wire_format;
+
+pub use operation_plan::plan_operation;
+pub use wire_format::refuse_format_forms;
+
 /// One operation's plan, with what the client's method type needs beside it.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PlannedOperation {
