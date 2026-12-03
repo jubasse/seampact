@@ -372,3 +372,78 @@ fn create_client_source(operations: &[ClientOperation], error_style: ClientError
         members.join("\n")
     )
 }
+
+#[cfg(test)]
+mod tests {
+    use seampact_ir::HttpMethod;
+    use seampact_plan::client::OperationPlan;
+
+    use super::*;
+
+    fn operation_with_modules(input: &str, output: &str, errors: &str) -> ClientOperation {
+        let export = |module: &str| ExportRef {
+            module: module.to_owned(),
+            export: "Name".to_owned(),
+        };
+
+        ClientOperation {
+            id: "getTask".to_owned(),
+            method_name: "getTask".to_owned(),
+            method: "get".to_owned(),
+            path: "/tasks".to_owned(),
+            planned: PlannedOperation {
+                plan: OperationPlan {
+                    method: HttpMethod::Get,
+                    path: "/tasks".to_owned(),
+                    query: Vec::new(),
+                    headers: Vec::new(),
+                    has_json_body: false,
+                    idempotency: None,
+                    budget_ms: None,
+                    deadline_header: None,
+                    successes: Vec::new(),
+                    not_modified: false,
+                    errors: Vec::new(),
+                },
+                filled_header_keys: Vec::new(),
+                needs_timeout: false,
+            },
+            types: OperationTypeExports {
+                input: export(input),
+                output: export(output),
+                errors: export(errors),
+            },
+        }
+    }
+
+    #[test]
+    fn sorts_the_type_modules_by_utf16_unit_and_lists_each_once() {
+        let operations = [operation_with_modules("\u{FF5E}", "\u{1F600}", "\u{FF5E}")];
+
+        // U+1F600 is the pair D83D DE00 in UTF-16, which sorts before U+FF5E.
+        assert_eq!(
+            type_namespaces(&operations),
+            ["\u{1F600}".to_owned(), "\u{FF5E}".to_owned()]
+        );
+    }
+
+    #[test]
+    fn a_runtime_name_counts_as_used_only_as_a_whole_word() {
+        assert!(is_used("callOperation", "return callOperation(config)"));
+        assert!(is_used("ContractError", "x instanceof $ContractError"));
+        assert!(is_used("ContractError", "é.ContractError"));
+        assert!(!is_used("callOperation", "callOperationOrThrow(config)"));
+        assert!(!is_used("ContractError", "MyContractError, _ContractError"));
+        assert!(!is_used("CallOptions", "TimedCallOptions"));
+    }
+
+    #[test]
+    fn imports_the_values_before_the_types_in_the_runtime_order() {
+        let body = "SuccessResult<A> callOperationOrThrow ContractError CallResult";
+
+        assert_eq!(
+            runtime_import(body),
+            "import { callOperationOrThrow, ContractError, type CallResult, type SuccessResult } from \"./runtime.js\";"
+        );
+    }
+}

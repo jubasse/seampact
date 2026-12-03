@@ -88,7 +88,7 @@ fn plans_the_reference_list_as_a_cursor_page_with_a_repeated_list_query() -> Tes
         .ok_or("no next fact")?;
 
     assert_eq!(*status, 200);
-    assert!(items.is_empty());
+    assert_eq!(items, &Vec::<String>::new());
     assert_eq!(
         next_link.source,
         FactSource::Link {
@@ -180,7 +180,7 @@ fn a_file_download_is_refused_by_its_shape_and_leaves_no_success() -> TestResult
     })?;
 
     assert!(codes(&refusals).contains(&"response.shape.unsupported"));
-    assert!(planned.plan.successes.is_empty());
+    assert_eq!(planned.plan.successes, []);
 
     Ok(())
 }
@@ -317,7 +317,7 @@ fn a_page_without_a_paging_style_is_refused_as_inconsistent() -> TestResult {
     })?;
 
     assert_eq!(codes(&refusals), ["response.page.style.missing"]);
-    assert!(planned.plan.successes.is_empty());
+    assert_eq!(planned.plan.successes, []);
 
     Ok(())
 }
@@ -403,7 +403,7 @@ fn an_error_format_that_writes_the_code_only_inside_a_text_template_is_refused_b
 fn the_reference_format_has_no_refusal() -> TestResult {
     let ir = reference_ir_with("tasks", |_| Ok(()))?;
 
-    for (_, format) in ir.formats.iter() {
+    for (_, format) in &ir.formats {
         assert_eq!(codes(&refuse_format_forms(format)), Vec::<&str>::new());
     }
 
@@ -424,7 +424,7 @@ fn slot(name: &str, path: &[&str]) -> Value {
     json!({ "kind": "slot", "slot": name, "path": path })
 }
 
-fn named(name: &str, value: Value) -> Value {
+fn named(name: &str, value: &Value) -> Value {
     json!({ "name": { "kind": "text", "text": name }, "value": value })
 }
 
@@ -432,7 +432,7 @@ fn named(name: &str, value: Value) -> Value {
 fn reads_a_payload_below_named_members_of_the_item_body() -> TestResult {
     let (planned, refusals) = plan_with_item_body(json!({
         "kind": "object",
-        "members": [named("data", json!({ "kind": "object", "members": [named("task", slot("payload", &[]))] }))],
+        "members": [named("data", &json!({ "kind": "object", "members": [named("task", &slot("payload", &[]))] }))],
     }))?;
 
     assert_eq!(codes(&refusals), Vec::<&str>::new());
@@ -452,7 +452,7 @@ fn reads_a_payload_below_named_members_of_the_item_body() -> TestResult {
 fn a_payload_written_twice_or_never_is_an_inconsistent_ir() -> TestResult {
     let (twice, twice_refusals) = plan_with_item_body(json!({
         "kind": "object",
-        "members": [named("a", slot("payload", &[])), named("b", slot("payload", &[]))],
+        "members": [named("a", &slot("payload", &[])), named("b", &slot("payload", &[]))],
     }))?;
     let (never, never_refusals) = plan_with_item_body(json!({ "kind": "object", "members": [] }))?;
 
@@ -464,7 +464,8 @@ fn a_payload_written_twice_or_never_is_an_inconsistent_ir() -> TestResult {
     );
     assert_eq!(codes(&never_refusals), ["success.payload.count"]);
     assert!(never_refusals[0].message.contains("0 times"));
-    assert!(twice.plan.successes.is_empty() && never.plan.successes.is_empty());
+    assert_eq!(twice.plan.successes, []);
+    assert_eq!(never.plan.successes, []);
 
     Ok(())
 }
