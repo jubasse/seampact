@@ -79,7 +79,7 @@ pub use options::{
     responses_mode_of,
 };
 pub use output_shapes::{output_shapes, value_shape};
-pub use own_validators_files::{OwnValidatorsLibrary, own_validators_files};
+pub use own_validators_files::{OwnValidatorsLibrary, own_validators_files, planned_or_refused};
 pub use param_members::{ParamMember, names_of, object_param_members, params_require_a_member};
 pub use param_rules::{list_rule, param_rule, path_param_rule, query_rule, scalar_decoding};
 pub use plan_entry_values::{

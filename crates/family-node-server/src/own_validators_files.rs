@@ -60,6 +60,22 @@ struct ModuleDeclarations {
     declarations: Vec<String>,
 }
 
+/// A planning result with its refusals apart: a refusal becomes the `Err` of the inner result,
+/// every other failure goes up.
+///
+/// # Errors
+///
+/// The [`TargetFailure::Internal`] of `planned`.
+pub fn planned_or_refused(
+    planned: Result<ValidatorsPlan, TargetFailure>,
+) -> Result<Result<ValidatorsPlan, Refused>, TargetFailure> {
+    match planned {
+        Ok(plan) => Ok(Ok(plan)),
+        Err(TargetFailure::Refused(refused)) => Ok(Err(refused)),
+        Err(failure) => Err(failure),
+    }
+}
+
 /// The validators a server target writes in its own library, under the boundary's `validators/`
 /// directory when the entry gives no `validators` link: the schemas of each direction, one input
 /// validator per operation, the support module and the generated wire checks. Every refusal of

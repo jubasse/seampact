@@ -32,6 +32,26 @@ pub const NODE_SERVER_CONSUMES: LinkNeeds = LinkNeeds::new(&[
     (LinkKind::Validators, LinkNeed::from_compatibility()),
 ]);
 
+/// What a framework consumes when its `validators` link may be left out: as
+/// [`NODE_SERVER_CONSUMES`], but without a link the target writes its own validators with the
+/// library `$own_library`, a `&'static str` constant as the compatibility data records it. A macro
+/// because the slice of needs must be a constant.
+#[macro_export]
+macro_rules! node_server_consumes_with_own_validators {
+    ($own_library:expr) => {
+        ::seampact_target::LinkNeeds::new(&[
+            (
+                ::seampact_target::LinkKind::Types,
+                ::seampact_target::LinkNeed::listed(&[::seampact_target::LinkStyle::Typescript]),
+            ),
+            (
+                ::seampact_target::LinkKind::Validators,
+                ::seampact_target::LinkNeed::from_compatibility().optional($own_library),
+            ),
+        ])
+    };
+}
+
 const NEEDS_BOUNDARY: &[ArtefactId] = &[BOUNDARY_ARTEFACT];
 
 const BOUNDARY: ArtefactDeclaration = ArtefactDeclaration::on(BOUNDARY_ARTEFACT);

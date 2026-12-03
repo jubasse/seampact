@@ -2,7 +2,9 @@
 //! the entry gives no `validators` link: the shape of each validator, which the `VineJS` adapter
 //! builds into a `VineJS` schema with the rules the `rules` option chooses.
 
-use seampact_family_node_server::{OwnValidators, OwnValidatorsLibrary, own_validators_files};
+use seampact_family_node_server::{
+    OwnValidators, OwnValidatorsLibrary, own_validators_files, planned_or_refused,
+};
 use seampact_family_validators::{RulesMode, ValidatorsOptions, plan_validators_layout};
 use seampact_ir::ContractIr;
 use seampact_json::JsonValue;
@@ -77,12 +79,9 @@ pub fn vine_own_validators(
 /// The plan within the wire names `VineJS` holds, or its refusals; a failure that is no refusal
 /// goes up.
 fn planned_validators(ir: &ContractIr) -> Result<Result<ValidatorsPlan, Refused>, TargetFailure> {
-    let planned = plan_validators_layout(ir)
-        .and_then(|layout| plan_validators_within_wire_names(ir, layout, &VINE_WIRE_NAME_LIMIT));
-
-    match planned {
-        Ok(plan) => Ok(Ok(plan)),
-        Err(TargetFailure::Refused(refused)) => Ok(Err(refused)),
-        Err(failure) => Err(failure),
-    }
+    planned_or_refused(
+        plan_validators_layout(ir).and_then(|layout| {
+            plan_validators_within_wire_names(ir, layout, &VINE_WIRE_NAME_LIMIT)
+        }),
+    )
 }
