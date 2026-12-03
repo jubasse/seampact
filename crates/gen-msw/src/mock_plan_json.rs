@@ -161,3 +161,110 @@ fn error_writing_json(writing: &ErrorWriting) -> JsonValue {
         ("noStore", JsonValue::Bool(writing.no_store)),
     ])
 }
+
+#[cfg(test)]
+mod tests {
+    use seampact_json::stringify_json;
+
+    use super::*;
+
+    fn plan_with(
+        example: Option<MockExample>,
+        errors: IndexMap<String, ErrorAttachment>,
+    ) -> MockPlan {
+        MockPlan {
+            operation: "getTask".to_owned(),
+            member: "getTask".to_owned(),
+            method: "get".to_owned(),
+            route: "/tasks/{id}".to_owned(),
+            path: "/tasks/:id".to_owned(),
+            shadowed_by: Vec::new(),
+            format: "bare".to_owned(),
+            successes: vec![SuccessWriting::Empty { status: 204 }],
+            errors,
+            example,
+        }
+    }
+
+    #[test]
+    fn the_plan_members_keep_the_order_of_the_typescript_object_and_leave_out_an_absent_example() {
+        let text = stringify_json(&mock_plan_json(&plan_with(None, IndexMap::new())));
+
+        assert_eq!(
+            text,
+            r#"{"operation":"getTask","member":"getTask","method":"get","route":"/tasks/{id}","path":"/tasks/:id","shadowedBy":[],"format":"bare","successes":[{"status":204,"shape":"empty"}],"errors":{}}"#
+        );
+    }
+
+    #[test]
+    fn an_example_is_written_as_the_json_stringify_writes_its_numbers_and_keys()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let value: JsonValue =
+            serde_json::from_str(r#"{"b":1e21,"10":0.1,"2":-0,"a":[1.5e-7,100]}"#)
+                .map(|parsed: serde_json::Value| JsonValue::try_from(parsed))??;
+        let example = MockExample {
+            name: "first".to_owned(),
+            status: 200,
+            value,
+        };
+
+        let text = stringify_json(&mock_plan_json(&plan_with(Some(example), IndexMap::new())));
+
+        assert!(
+            text.ends_with(r#""example":{"name":"first","status":200,"value":{"2":0,"10":0.1,"b":1e+21,"a":[1.5e-7,100]}}}"#),
+            "{text}"
+        );
+
+        Ok(())
+    }
+
+    #[test]
+    fn error_writings_list_array_index_codes_first_then_the_others_in_order() {
+        let writing = ErrorWriting {
+            status: 404,
+            media: "application/json".to_owned(),
+            body: JsonObject::new(),
+            merge_params: false,
+            no_store: true,
+        };
+        let codes: IndexMap<String, ErrorWriting> = [
+            ("b".to_owned(), writing.clone()),
+            ("10".to_owned(), writing.clone()),
+            ("2".to_owned(), writing),
+        ]
+        .into_iter()
+        .collect();
+        let writings: ErrorWritings = [("bare".to_owned(), codes)].into_iter().collect();
+        let text = stringify_json(&error_writings_json(&writings));
+
+        let order: Vec<usize> = ["\"2\"", "\"10\"", "\"b\""]
+            .iter()
+            .filter_map(|key| text.find(key))
+            .collect();
+
+        assert_eq!(order.len(), 3);
+        assert!(order.windows(2).all(|pair| pair[0] < pair[1]), "{text}");
+    }
+
+    #[test]
+    fn a_retry_header_is_attached_with_its_name_param_and_unit() {
+        let attachment = ErrorAttachment {
+            retry_header: Some(crate::error_writings::RetryHeaderAttachment {
+                name: "Retry-After".to_owned(),
+                param: "retryAfterMs".to_owned(),
+                unit: "seconds".to_owned(),
+            }),
+        };
+        let errors: IndexMap<String, ErrorAttachment> = [
+            ("api.rate_limited".to_owned(), attachment),
+            ("api.not_found".to_owned(), ErrorAttachment::default()),
+        ]
+        .into_iter()
+        .collect();
+
+        assert_eq!(
+            stringify_json(&attachments_json(&errors)),
+            r#"{"api.rate_limited":{"retryHeader":{"name":"Retry-After","param":"retryAfterMs","unit":"seconds"}},"api.not_found":{}}"#
+        );
+    }
+}

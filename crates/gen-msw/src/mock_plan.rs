@@ -54,7 +54,7 @@ pub struct MockPlan {
 
 /// The first example of `operation` that answers a success: not a request example, not an error's.
 pub fn default_example_of(operation: &Operation) -> Option<MockExample> {
-    for (name, example) in operation.examples.iter() {
+    for (name, example) in &operation.examples {
         let Some(status) = example.status else {
             continue;
         };
@@ -150,4 +150,130 @@ pub fn refuse_missing_types(location: &IrLocation) -> Refusal {
         "The types link has no types for this operation",
         location,
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use seampact_ir::OperationExample;
+    use seampact_target_testing::{TestResult, reference_ir};
+
+    use super::*;
+
+    fn example_of_status(
+        status: Option<i64>,
+        request: Option<bool>,
+        error: Option<&str>,
+    ) -> OperationExample {
+        OperationExample {
+            status,
+            request,
+            error: error.map(|code| seampact_ir::ErrorCode::new(code.to_owned())),
+            value: JsonValue::Object(JsonObject::new()),
+        }
+    }
+
+    #[test]
+    fn the_default_example_is_the_first_success_example() -> TestResult {
+        let ir = reference_ir("tasks")?;
+        let search_tasks = ir
+            .operations
+            .iter()
+            .find(|operation| operation.id.as_str() == "searchTasks")
+            .ok_or("the reference contract has no searchTasks")?;
+
+        assert_eq!(
+            default_example_of(search_tasks).map(|example| example.name),
+            Some("firstPage".to_owned())
+        );
+
+        Ok(())
+    }
+
+    #[test]
+    fn a_request_example_and_an_error_example_are_never_the_default() -> TestResult {
+        let ir = reference_ir("tasks")?;
+        let mut operation = ir
+            .operations
+            .first()
+            .ok_or("the reference contract has no operation")?
+            .clone();
+
+        operation.examples = seampact_ir::IrMap::new();
+        operation.examples.insert(
+            "asked".to_owned(),
+            example_of_status(Some(200), Some(true), None),
+        );
+        operation.examples.insert(
+            "refused".to_owned(),
+            example_of_status(Some(404), None, Some("api.not_found")),
+        );
+        operation
+            .examples
+            .insert("unstated".to_owned(), example_of_status(None, None, None));
+
+        assert_eq!(default_example_of(&operation), None);
+
+        operation.examples.insert(
+            "answered".to_owned(),
+            example_of_status(Some(200), Some(false), None),
+        );
+
+        assert_eq!(
+            default_example_of(&operation).map(|example| example.name),
+            Some("answered".to_owned())
+        );
+
+        Ok(())
+    }
+
+    fn items_example(status: i64) -> MockExample {
+        MockExample {
+            name: "firstPage".to_owned(),
+            status,
+            value: JsonValue::Array(vec![JsonValue::text("t1")]),
+        }
+    }
+
+    fn page_success(status: i64) -> SuccessWriting {
+        SuccessWriting::Page {
+            status,
+            media: "application/json".to_owned(),
+            items: Vec::new(),
+            facts: Vec::new(),
+        }
+    }
+
+    #[test]
+    fn a_list_example_answered_as_a_page_is_the_items_of_the_page_body() {
+        let wrapped = page_wrapped_example(Some(items_example(200)), &[page_success(200)]);
+
+        assert_eq!(
+            wrapped.map(|example| example.value),
+            Some(JsonValue::object([(
+                "items",
+                JsonValue::Array(vec![JsonValue::text("t1")])
+            )]))
+        );
+    }
+
+    #[test]
+    fn an_example_of_another_status_or_shape_is_left_as_written() {
+        let other_status = page_wrapped_example(Some(items_example(200)), &[page_success(201)]);
+        let payload = page_wrapped_example(
+            Some(items_example(200)),
+            &[SuccessWriting::Empty { status: 200 }],
+        );
+        let not_a_list = MockExample {
+            value: JsonValue::text("x"),
+            ..items_example(200)
+        };
+
+        assert_eq!(other_status, Some(items_example(200)));
+        assert_eq!(payload, Some(items_example(200)));
+        assert_eq!(
+            page_wrapped_example(Some(not_a_list.clone()), &[page_success(200)]),
+            Some(not_a_list)
+        );
+        assert_eq!(page_wrapped_example(None, &[page_success(200)]), None);
+    }
 }

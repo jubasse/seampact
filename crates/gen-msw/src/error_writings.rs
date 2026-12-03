@@ -246,3 +246,168 @@ fn error_member_value(
 
     None
 }
+
+#[cfg(test)]
+mod tests {
+    use seampact_ir::{
+        LiteralTemplate, ObjectTemplate, ObjectTemplateMember, PlainMemberName, Slot,
+        SlotMemberName, SlotTemplate,
+    };
+    use seampact_target_testing::{TestResult, reference_ir};
+
+    use super::*;
+
+    fn text_member(name: &str, value: Template) -> ObjectTemplateMember {
+        ObjectTemplateMember {
+            name: MemberName::Text(PlainMemberName {
+                text: name.to_owned(),
+            }),
+            value,
+        }
+    }
+
+    fn slot(name: &str) -> Template {
+        Template::Slot(SlotTemplate {
+            slot: Slot::new(name.to_owned()),
+            path: Vec::new(),
+        })
+    }
+
+    fn code_slots() -> JsonObject {
+        JsonObject::from_members([
+            ("code", JsonValue::text("api.not_found")),
+            ("status", JsonValue::Number(JsonNumber::from_i64(404))),
+        ])
+    }
+
+    #[test]
+    fn an_error_body_holds_its_literals_and_code_slots_and_the_formats_absent_for_a_server_slot()
+    -> TestResult {
+        let ir = reference_ir("tasks")?;
+        let mut format = ir.formats.get("bare").ok_or("no bare format")?.clone();
+
+        format.absent = Absent::Null;
+        format.error.body = Template::Object(ObjectTemplate {
+            members: vec![
+                text_member(
+                    "type",
+                    Template::Literal(LiteralTemplate {
+                        value: JsonValue::text("about:blank"),
+                    }),
+                ),
+                text_member("code", slot("code")),
+                text_member("instance", slot("instance")),
+                ObjectTemplateMember {
+                    name: MemberName::Slot(SlotMemberName {
+                        slot: Slot::new("code".to_owned()),
+                    }),
+                    value: slot("code"),
+                },
+            ],
+            merge: None,
+        });
+
+        let mut refusals = Vec::new();
+        let body = error_body_of(
+            &format,
+            &code_slots(),
+            &IrLocation::root().below(&["formats", "bare", "error", "body"]),
+            &mut refusals,
+        );
+
+        assert_eq!(
+            seampact_json::stringify_json(&JsonValue::Object(body)),
+            r#"{"type":"about:blank","code":"api.not_found","instance":null}"#
+        );
+        assert_eq!(
+            refusals
+                .iter()
+                .map(|refusal| format!("{} {:?}", refusal.code, refusal.member))
+                .collect::<Vec<_>>(),
+            [r#"mock.error.member.unsupported Some("/formats/bare/error/body/members/3")"#]
+        );
+
+        Ok(())
+    }
+
+    #[test]
+    fn a_member_the_code_gives_no_value_is_left_out_when_the_format_omits_absent_members()
+    -> TestResult {
+        let ir = reference_ir("tasks")?;
+        let mut format = ir.formats.get("bare").ok_or("no bare format")?.clone();
+
+        format.absent = Absent::Omit;
+        format.error.body = Template::Object(ObjectTemplate {
+            members: vec![
+                text_member("title", slot("title")),
+                text_member("status", slot("status")),
+            ],
+            merge: None,
+        });
+
+        let body = error_body_of(&format, &code_slots(), &IrLocation::root(), &mut Vec::new());
+
+        assert_eq!(
+            seampact_json::stringify_json(&JsonValue::Object(body)),
+            r#"{"status":404}"#
+        );
+
+        Ok(())
+    }
+
+    #[test]
+    fn a_slot_with_a_path_is_refused_by_kind() {
+        let mut refusals = Vec::new();
+        let template = Template::Slot(SlotTemplate {
+            slot: Slot::new("code".to_owned()),
+            path: vec!["inner".to_owned()],
+        });
+
+        let value =
+            error_member_value(&template, &code_slots(), &IrLocation::root(), &mut refusals);
+
+        assert_eq!(value, None);
+        assert_eq!(
+            refusals
+                .iter()
+                .map(|refusal| refusal.message.as_str())
+                .collect::<Vec<_>>(),
+            ["An error body member of kind 'slot' is not generated yet."]
+        );
+    }
+
+    #[test]
+    fn the_keys_of_a_record_sort_in_utf16_order_not_in_byte_order() {
+        let record: IndexMap<String, i64> = [
+            ("\u{ffff}".to_owned(), 1),
+            ("\u{1f600}".to_owned(), 2),
+            ("b".to_owned(), 3),
+        ]
+        .into_iter()
+        .collect();
+
+        let sorted = sorted_by_key(&record, |value| *value);
+
+        // U+1F600 is the surrogate pair D83D DE00 in JavaScript, which sorts before U+FFFF.
+        assert_eq!(
+            sorted.keys().map(String::as_str).collect::<Vec<_>>(),
+            ["b", "\u{1f600}", "\u{ffff}"]
+        );
+    }
+
+    #[test]
+    fn a_params_merge_body_is_an_object_that_merges_the_params_slot() {
+        let merging = Template::Object(ObjectTemplate {
+            members: Vec::new(),
+            merge: Some(Slot::new("params".to_owned())),
+        });
+        let plain = Template::Object(ObjectTemplate {
+            members: Vec::new(),
+            merge: None,
+        });
+
+        assert!(is_params_merge(&merging));
+        assert!(!is_params_merge(&plain));
+        assert!(!is_params_merge(&slot("params")));
+    }
+}

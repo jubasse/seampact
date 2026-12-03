@@ -245,4 +245,58 @@ mod tests {
         assert!(!routes_overlap("/tasks", "/tasks/{taskId}"));
         assert!(!routes_overlap("/tasks/a{id}", "/tasks/b{id}"));
     }
+
+    fn tasks_with_path(
+        operation_id: &str,
+        path: &str,
+    ) -> Result<ContractIr, Box<dyn std::error::Error>> {
+        let mut ir = seampact_target_testing::reference_ir("tasks")?;
+
+        for operation in &mut ir.operations {
+            if operation.id.as_str() == operation_id {
+                path.clone_into(&mut operation.path);
+            }
+        }
+
+        Ok(ir)
+    }
+
+    #[test]
+    fn a_static_segment_msw_reads_as_syntax_is_refused_by_name()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let ir = tasks_with_path("health", "/v1/health:2024")?;
+
+        let codes: Vec<String> = unescapable_segment_refusals(&ir)
+            .into_iter()
+            .map(|refusal| refusal.code)
+            .collect();
+
+        assert_eq!(codes, ["path.segment.literal.unsupported"]);
+
+        Ok(())
+    }
+
+    #[test]
+    fn a_template_route_lets_through_the_same_method_siblings_that_match_first()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let ir = seampact_target_testing::reference_ir("tasks")?;
+        let mut archive_task = ir
+            .operations
+            .iter()
+            .find(|operation| operation.id.as_str() == "archiveTask")
+            .ok_or("the reference contract has no archiveTask")?
+            .clone();
+
+        archive_task.path = "/v1/channels/{channelId}/tasks/{taskId}".to_owned();
+
+        assert_eq!(
+            shadowing_sibling_paths(&archive_task, &ir)?,
+            [
+                "/v1/channels/:channelId/tasks/batch",
+                "/v1/channels/:channelId/tasks/search"
+            ]
+        );
+
+        Ok(())
+    }
 }
