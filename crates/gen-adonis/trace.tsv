@@ -1,0 +1,13 @@
+src/adonis_module.rs#adonis_module_source	packages/targets/codegen-adonis/src/adonis-module.ts#adonisModuleSource
+src/adonis_refusals.rs#adonis_refusals	packages/targets/codegen-adonis/src/adonis-module.ts#adonisRefusals
+src/adonis_refusals.rs#is_mixed_segment	packages/targets/codegen-adonis/src/adonis-module.ts#isMixedSegment
+src/adonis_refusals.rs#is_strict_json_body	packages/targets/codegen-adonis/src/adonis-module.ts#isStrictJsonBody
+src/vinejs/own_validators.rs#vine_own_validators	packages/targets/codegen-adonis/src/vinejs/own-validators.ts#vineOwnValidators
+src/vinejs/path_keys.rs#wire_name_description	packages/targets/codegen-adonis/src/vinejs/path-keys.ts#VINE_WIRE_NAME_LIMIT.description
+src/vinejs/shape.rs#type_shape	packages/targets/codegen-adonis/src/vinejs/shape.ts#typeShape
+src/vinejs/shape.rs#shape_check	packages/targets/codegen-adonis/src/vinejs/shape.ts#shapeCheck
+src/vinejs/shape.rs#has_vine_rule	packages/targets/codegen-adonis/src/vinejs/shape.ts#hasVineRule
+src/vinejs/shape.rs#object_shape	packages/targets/codegen-adonis/src/vinejs/shape.ts#objectShape
+src/vinejs/shape.rs#operation_input_shape	packages/targets/codegen-adonis/src/vinejs/shape.ts#operationInputShape
+src/vinejs/shape.rs#body_shape	packages/targets/codegen-adonis/src/vinejs/shape.ts#bodyShape
+src/vinejs/shape.rs#require_schema	packages/targets/codegen-adonis/src/vinejs/shape.ts#requireSchema

@@ -28,8 +28,12 @@ seampact-family-typescript = { path = "crates/family-typescript", version = "2.0
 seampact-family-validators = { path = "crates/family-validators", version = "2.0.0" }
 seampact-finalize = { path = "crates/finalize", version = "2.0.0" }
 seampact-format = { path = "crates/format", version = "2.0.0" }
+seampact-gen-adonis = { path = "crates/gen-adonis", version = "2.0.0" }
 seampact-gen-class-validator = { path = "crates/gen-class-validator", version = "2.0.0" }
 seampact-gen-fetch = { path = "crates/gen-fetch", version = "2.0.0" }
+seampact-gen-fastify = { path = "crates/gen-fastify", version = "2.0.0" }
+seampact-gen-nestjs = { path = "crates/gen-nestjs", version = "2.0.0" }
+seampact-gen-nextjs = { path = "crates/gen-nextjs", version = "2.0.0" }
 seampact-gen-probe = { path = "crates/gen-probe", version = "2.0.0" }
 seampact-gen-ts = { path = "crates/gen-ts", version = "2.0.0" }
 seampact-gen-yup = { path = "crates/gen-yup", version = "2.0.0" }

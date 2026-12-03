@@ -1,0 +1,1 @@
+The `adonis` target: the `adonis` module of each api, a boundary and one input accessor per operation over the Node server runtime, with VineJS validators of its own when the entry gives no `validators` link.

@@ -1,0 +1,5 @@
+src/next_module.rs#next_module_source	packages/targets/codegen-nextjs/src/next-module.ts#nextModuleSource
+src/entry_refusals.rs#next_entry_refusals	packages/targets/codegen-nextjs/src/target.ts#nextEntryRefusals
+src/entry_refusals.rs#framework_route_refusals	packages/targets/codegen-nextjs/src/target.ts#frameworkRouteRefusals
+src/entry_refusals.rs#empty_base_path_refusals	packages/targets/codegen-nextjs/src/target.ts#emptyBasePathRefusals
+src/entry_refusals.rs#catch_all_refusals	packages/targets/codegen-nextjs/src/target.ts#catchAllRefusals

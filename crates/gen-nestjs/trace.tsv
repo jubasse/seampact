@@ -1,0 +1,16 @@
+src/nestjs_module.rs#module_class_name	packages/targets/codegen-nestjs/src/nestjs-module.ts#moduleClassName
+src/nestjs_module.rs#operation_source	packages/targets/codegen-nestjs/src/nestjs-module.ts#operationSource
+src/nestjs_module.rs#member_decorators	packages/targets/codegen-nestjs/src/nestjs-module.ts#memberDecorators
+src/nestjs_module.rs#decorator_doc	packages/targets/codegen-nestjs/src/nestjs-module.ts#decoratorDoc
+src/nestjs_module.rs#nestjs_module_source	packages/targets/codegen-nestjs/src/nestjs-module.ts#nestjsModuleSource
+src/nestjs_options.rs#parse_nestjs_options	packages/targets/codegen-nestjs/src/nestjs-options.ts#parseNestjsOptions
+src/nestjs_options.rs#without_reply_option	packages/targets/codegen-nestjs/src/nestjs-options.ts#withoutReplyOption
+src/nestjs_options.rs#reply_option_of	packages/targets/codegen-nestjs/src/nestjs-options.ts#replyOptionOf
+src/nestjs_options.rs#reply_mode_of	packages/targets/codegen-nestjs/src/nestjs-options.ts#isReplyMode
+src/nestjs_options.rs#invalid_reply_refusal	packages/targets/codegen-nestjs/src/nestjs-options.ts#invalidReplyRefusal
+src/target.rs#nestjs_framework	packages/targets/codegen-nestjs/src/target.ts#nestjsTargetOf
+src/target.rs#generate	packages/targets/codegen-nestjs/src/target.ts#target.generate
+src/target.rs#describe	packages/targets/codegen-nestjs/src/target.ts#target.describe
+src/nestjs_docs_module.rs#request_body_of	packages/targets/codegen-nestjs/src/nestjs-docs-module.ts#requestBodyOf
+src/nestjs_docs_module.rs#record_of	packages/targets/codegen-nestjs/src/nestjs-docs-module.ts#isRecord
+src/nestjs_docs_module.rs#nestjs_docs_module_source	packages/targets/codegen-nestjs/src/nestjs-docs-module.ts#nestjsDocsModuleSource

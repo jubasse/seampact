@@ -320,8 +320,12 @@ In pipeline order (ADR 0006 section 1).
 - `crates/family-validators`: The TypeScript validators library every validators target shares: the planned names, the module source, the index file, the options, and the generated wire checks.
 - `crates/finalize`: The finalize stage: the complete draft of one api to its canonical IR and source map, ported from packages/core/compiler/src/finalize.
 - `crates/format`: Formats generated TypeScript and JavaScript over oxc_formatter, as Prettier at 80 columns.
+- `crates/gen-adonis`: The `adonis` target: the `adonis` module of each api, a boundary and one input accessor per operation over the Node server runtime, with VineJS validators of its own when the entry gives no `validators` link.
 - `crates/gen-class-validator`: The `class-validator` target: decorated DTO classes per schema and direction, a Standard Schema adapter over each, and its copied runtime, offered to the other targets as the `validators` link.
+- `crates/gen-fastify`: The `fastify` target: the `fastify` module of each api, a plugin over the Node server runtime, with Ajv validators of its own when the entry gives no `validators` link, and the docs for `@fastify/swagger`.
 - `crates/gen-fetch`: The `fetch` client target: one method per operation over the platform fetch, its runtime copied beside it.
+- `crates/gen-nestjs`: The `nestjs` target: the `nestjs` module of each api, a dynamic module and one composite decorator per operation over the Node server runtime, and the docs for `@nestjs/swagger`; its `reply` option picks who writes a contract route's reply.
+- `crates/gen-nextjs`: The `nextjs` target: the `next` module of each api, a route handler for its catch-all `route.ts` over the Web-standard modules of the Node server runtime.
 - `crates/gen-probe`: The three probe generators the oracle's CLI cases run in place of a family, and their options.
 - `crates/gen-ts`: The `ts` target: the TypeScript types of an api (schemas, operation requests, answers and errors, the `Status` and `ErrorCode` constants), and the `types` descriptor it offers the other targets.
 - `crates/gen-yup`: The `yup` target: yup validators per schema and direction, and one Standard Schema input validator per operation, offered to the other targets as the `validators` link.
