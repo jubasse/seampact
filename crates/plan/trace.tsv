@@ -115,7 +115,6 @@ src/client/success_reader.rs#page_reader_of	packages/core/codegen-core/src/fetch
 src/client/success_reader.rs#header_fact	packages/core/codegen-core/src/fetch-client/success-reader.ts#headerFact
 src/client/success_reader.rs#refuse_read_slot_in_text	packages/core/codegen-core/src/fetch-client/success-reader.ts#refuseReadSlotInText
 src/client/success_reader.rs#refuse_unread_slot	packages/core/codegen-core/src/fetch-client/success-reader.ts#refuseUnreadSlot
-src/type_script_identifier.rs#type_script_identifier	packages/core/codegen-core/src/planned-names.ts#typeScriptIdentifier
 src/queries/query_plan.rs#plan_queries	packages/core/codegen-core/src/front-queries/query-plan.ts#planQueries
 src/queries/query_plan.rs#plan_operation	packages/core/codegen-core/src/front-queries/query-plan.ts#planOperation
 src/queries/query_plan.rs#next_page_of	packages/core/codegen-core/src/front-queries/query-plan.ts#nextPageOf
