@@ -10,6 +10,7 @@ publish.workspace = true
 [dependencies]
 seampact-family-fetch-client.workspace = true
 seampact-family-node-server.workspace = true
+seampact-gen-adonis.workspace = true
 seampact-gen-class-validator.workspace = true
 seampact-gen-fetch.workspace = true
 seampact-gen-nextjs.workspace = true
