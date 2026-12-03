@@ -1,7 +1,7 @@
 //! The target options several targets take (ADR 0016 "Target options"), as typed values.
 //!
 //! A family's `Options` names each field it takes with one of these types; the defaults are the
-//! ones every Node server target writes when the entry leaves the option out.
+//! ones every Node server or front target writes when the entry leaves the option out.
 
 use std::fmt;
 
@@ -117,6 +117,96 @@ struct CompressionThreshold {
     threshold_bytes: u64,
 }
 
+/// How a front target's queries answer a declared error (`errors`): thrown into the query
+/// library's error state, or the whole result returned as data.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum FrontErrors {
+    /// Thrown as the client's `ContractError` (the default).
+    #[default]
+    Throw,
+    /// The whole result returned as data.
+    Data,
+}
+
+impl FrontErrors {
+    /// The value as the options write it.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Throw => "throw",
+            Self::Data => "data",
+        }
+    }
+}
+
+/// What a front target's mutation invalidates (`invalidate`).
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum InvalidateMode {
+    /// The queries of the resource the mutation changes (the default).
+    #[default]
+    Resource,
+    /// Nothing.
+    Off,
+}
+
+impl InvalidateMode {
+    /// The value as the options write it.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Resource => "resource",
+            Self::Off => "off",
+        }
+    }
+}
+
+/// How long a front target's query stays fresh (`staleTime`).
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum StaleTimeMode {
+    /// The query library's own default (the default).
+    #[default]
+    Off,
+    /// The contract's `max-age`.
+    Contract,
+}
+
+impl StaleTimeMode {
+    /// The value as the options write it.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Off => "off",
+            Self::Contract => "contract",
+        }
+    }
+}
+
+/// Whether a front target plans an infinite query for each paged query whose style allows one
+/// (`infinite`).
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum InfiniteMode {
+    /// Planned (the default).
+    #[default]
+    On,
+    /// Not planned.
+    Off,
+}
+
+impl InfiniteMode {
+    /// The value as the options write it.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::On => "on",
+            Self::Off => "off",
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use seampact_json::{JsonValue, from_json_value};
@@ -169,6 +259,28 @@ mod tests {
                 threshold_bytes: 2048
             })
         );
+    }
+
+    #[test]
+    fn reads_the_front_switches_and_defaults_to_their_first_value() {
+        assert_eq!(read::<FrontErrors>("\"data\""), Ok(FrontErrors::Data));
+        assert_eq!(read::<InvalidateMode>("\"off\""), Ok(InvalidateMode::Off));
+        assert_eq!(
+            read::<StaleTimeMode>("\"contract\""),
+            Ok(StaleTimeMode::Contract)
+        );
+        assert_eq!(read::<InfiniteMode>("\"off\""), Ok(InfiniteMode::Off));
+        assert!(read::<FrontErrors>("\"result\"").is_err());
+        assert!(read::<InfiniteMode>("true").is_err());
+
+        let defaults = [
+            FrontErrors::default().as_str(),
+            InvalidateMode::default().as_str(),
+            StaleTimeMode::default().as_str(),
+            InfiniteMode::default().as_str(),
+        ];
+
+        assert_eq!(defaults, ["throw", "resource", "off", "on"]);
     }
 
     #[test]
