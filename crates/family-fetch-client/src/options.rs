@@ -12,15 +12,6 @@ use crate::refusal_code;
 /// The only option name.
 const ERROR_STYLE_KEY: &str = "errorStyle";
 
-/// The style an entry without `errorStyle` gets.
-const DEFAULT_ERROR_STYLE: ClientErrorStyle = ClientErrorStyle::Result;
-
-/// Every style, as the option writes it, in the order the refusal lists them.
-const ERROR_STYLES: [(&str, ClientErrorStyle); 2] = [
-    ("result", ClientErrorStyle::Result),
-    ("throw", ClientErrorStyle::Throw),
-];
-
 /// How a generated method hands back a declared error or an unexpected answer: as a result the
 /// caller checks, or as a thrown `ContractError` carrying it. A network failure or a timeout
 /// rejects in both.
@@ -58,7 +49,7 @@ pub fn parse_fetch_client_options(raw: Option<&JsonValue>) -> Result<FetchClient
         .collect();
 
     let error_style = match options.get(ERROR_STYLE_KEY) {
-        None => Some(DEFAULT_ERROR_STYLE),
+        None => Some(ClientErrorStyle::default()),
         Some(written) => error_style_of(written),
     };
 
@@ -80,14 +71,13 @@ fn error_style_of(written: &JsonValue) -> Option<ClientErrorStyle> {
         return None;
     };
 
-    ERROR_STYLES
+    ClientErrorStyle::ALL
         .into_iter()
-        .find(|(name, _)| name == text)
-        .map(|(_, style)| style)
+        .find(|style| style.as_str() == text)
 }
 
 fn refuse_invalid_error_style(written: Option<&JsonValue>) -> Refusal {
-    let names: Vec<&str> = ERROR_STYLES.iter().map(|(name, _)| *name).collect();
+    let names: Vec<&str> = ClientErrorStyle::ALL.map(ClientErrorStyle::as_str).to_vec();
     let shown = written.map_or_else(|| "undefined".to_owned(), stringify_json);
 
     Refusal::new(

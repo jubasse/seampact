@@ -141,16 +141,6 @@ pub(crate) mod tests {
 
     use super::*;
 
-    pub(crate) fn reference_ir() -> ContractIr {
-        let text = std::fs::read_to_string(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../fixtures/expected/reference/ir/tasks.json"
-        ))
-        .unwrap();
-
-        ContractIr::from_json_text(&text).unwrap()
-    }
-
     pub(crate) fn empty_layout() -> ValidatorsLayout {
         ValidatorsLayout {
             schema_export_names: IndexMap::new(),

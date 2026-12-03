@@ -211,12 +211,11 @@ fn refuse_request_roles(
 #[cfg(test)]
 mod tests {
     use seampact_ir::{HandlerResultMember, UrlRole};
-    use seampact_target_testing::{TestResult, json_at_mut, reference_ir_with};
+    use seampact_target_testing::{TestResult, json_at_mut, reference_ir, reference_ir_with};
     use serde_json::json;
 
     use super::*;
     use crate::bodies::{AbsentRendering, NamedRuntimeTemplate, RuntimeTemplate};
-    use crate::test_support::reference_ir;
 
     fn paging_ir() -> TestResult<ContractIr> {
         reference_ir_with("tasksPaging", |_| Ok(()))
@@ -412,7 +411,7 @@ mod tests {
 
     #[test]
     fn an_unpaged_operation_has_no_entry_and_no_refusal() -> TestResult {
-        let ir = reference_ir();
+        let ir = reference_ir("tasks")?;
 
         let (entry, refusals) = entry_of(&ir, "getTask")?;
 

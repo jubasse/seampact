@@ -9,7 +9,6 @@ use seampact_target::{
 };
 
 use crate::link_descriptors::types_descriptor_of;
-use crate::refusal_code;
 use crate::server_types::{
     HANDLER_INPUTS_EXPORT, HOOKS_PACKAGE, OPERATION_ACCESS_EXPORT, handler_access_type,
     handler_interface_name, import_line, operation_identifier,
@@ -74,7 +73,7 @@ pub fn handlers_source(
         let location = IrLocation::operation_location(index, operation.id.clone());
         let Some(exports) = descriptor.operations.get(operation.id.as_str()) else {
             refusals.push(refuse_inconsistent_ir(
-                refusal_code::LINK_TYPES_OPERATION_MISSING,
+                seampact_plan::refusal_code::LINK_TYPES_OPERATION_MISSING,
                 "The types link has no types for this operation",
                 &location,
             ));

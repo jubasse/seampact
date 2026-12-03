@@ -32,9 +32,6 @@ pub const SCHEME_SIGNATURE_HEADER: &str = "scheme.signature.header";
 /// The validators link has no input validator for an operation.
 pub const LINK_VALIDATORS_OPERATION_MISSING: &str = "link.validators.operation.missing";
 
-/// The types link has no types for an operation.
-pub const LINK_TYPES_OPERATION_MISSING: &str = "link.types.operation.missing";
-
 /// A table response whose operation's resource has no item id property.
 pub const OPERATION_TABLE_ID_PROPERTY_MISSING: &str = "operation.table.idProperty.missing";
 
@@ -77,7 +74,6 @@ pub const ALL: &[&str] = &[
     IDENTITY_UNRESOLVED,
     SCHEME_SIGNATURE_HEADER,
     LINK_VALIDATORS_OPERATION_MISSING,
-    LINK_TYPES_OPERATION_MISSING,
     OPERATION_TABLE_ID_PROPERTY_MISSING,
     OPTIONS_RESPONSES_INVALID,
     OPTIONS_BODY_VALIDATION_INVALID,
