@@ -10,8 +10,8 @@ use seampact_family_validators::{RulesMode, UUID_LAYOUT};
 use seampact_ir::SchemaId;
 use seampact_json::{JsonNumber, JsonObject, JsonValue};
 use seampact_plan::validators::{
-    BodyPlan, ObjectPlan, OperationInputPlan, ScalarCheck, ScalarPlan, SchemaPlan,
-    SchemasById, StringFormat, TypePlan, UnknownKeys,
+    BodyPlan, ObjectPlan, OperationInputPlan, ScalarCheck, ScalarPlan, SchemaPlan, SchemasById,
+    StringFormat, TypePlan, UnknownKeys,
 };
 use seampact_target::TargetFailure;
 

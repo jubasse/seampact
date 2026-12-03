@@ -4,7 +4,7 @@
 
 use seampact_family_node_server::{
     FrameworkModuleInput, SERVER_RUNTIME_PACKAGE, handler_interface_name, largest_body_limit,
-    operation_identifier, response_settings_of,
+    operation_identifier, response_settings_json,
 };
 use seampact_family_typescript::{ExportNames, string_literal};
 use seampact_json::{JsonValue, stringify_json};
@@ -145,7 +145,7 @@ pub fn adonis_module_source(
         String::new(),
         format!(
             "const boundary = createAdonisBoundary<SeampactHooks, Controllers, OperationName, InputRules>(CONTRACT_API, {}, OPERATIONS, {{ appService: () => app, string }});",
-            response_settings_json(input)
+            response_settings_json(input.options)
         ),
         String::new(),
         "/** Adds the api's routes to the router and runs the boot check; call it from start/routes.ts. */".to_owned(),
@@ -179,13 +179,4 @@ fn operations_json(entries: &[OperationEntry]) -> String {
         .collect();
 
     stringify_json(&JsonValue::Array(listed))
-}
-
-fn response_settings_json(input: &FrameworkModuleInput<'_>) -> String {
-    let settings = response_settings_of(input.options);
-
-    stringify_json(&JsonValue::object([
-        ("responses", JsonValue::text(settings.responses.as_str())),
-        ("bodyValidation", JsonValue::Bool(settings.body_validation)),
-    ]))
 }
