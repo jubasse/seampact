@@ -16,7 +16,6 @@ mod input_rules_type;
 mod link_descriptors;
 mod module_imports;
 mod namespace_aliases;
-mod naming_failure;
 mod native_docs_reader;
 mod native_docs_runtime_file;
 mod node_framework;

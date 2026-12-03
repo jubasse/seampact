@@ -57,7 +57,8 @@ pub fn type_script_identifier(name: &seampact_naming::Name) -> Result<String, Ta
     })
 }
 
-fn internal_naming_error(error: &seampact_naming::NamingError) -> TargetFailure {
+/// The internal failure of a naming error.
+pub fn internal_naming_error(error: &seampact_naming::NamingError) -> TargetFailure {
     InternalError::new(error.to_string()).into()
 }
 

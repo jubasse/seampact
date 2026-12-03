@@ -1,8 +1,7 @@
 //! The `client` descriptor the front targets read, and the name of each operation's method.
 
 use indexmap::IndexMap;
-use seampact_diagnostics::InternalError;
-use seampact_family_typescript::type_script_identifier;
+use seampact_family_typescript::{internal_naming_error, type_script_identifier};
 use seampact_ir::{ContractIr, Operation};
 use seampact_naming::{Role, derive_name};
 use seampact_target::{
@@ -67,7 +66,7 @@ pub fn describe_client(
 /// [`TargetFailure::Internal`] for a name the naming rules cannot derive.
 pub fn client_method_name(operation: &Operation) -> Result<String, TargetFailure> {
     let derived = derive_name(&operation.name.segments, Role::Operation, None)
-        .map_err(|error| InternalError::new(error.to_string()))?;
+        .map_err(|error| internal_naming_error(&error))?;
 
     type_script_identifier(&derived)
 }

@@ -3,7 +3,9 @@
 //! app registers.
 
 use indexmap::{IndexMap, IndexSet};
-use seampact_family_typescript::{string_literal, type_script_identifier, union_or_never};
+use seampact_family_typescript::{
+    internal_naming_error, string_literal, type_script_identifier, union_or_never,
+};
 use seampact_ir::{Access, ContractIr, Identity, Operation, Principal};
 use seampact_naming::{Role, derive_name};
 use seampact_target::{
@@ -11,7 +13,6 @@ use seampact_target::{
 };
 
 use crate::asked_requirements::{RequirementMember, asked_requirements};
-use crate::naming_failure::naming_failure;
 use crate::refusal_code;
 use crate::type_imports::TypeImports;
 
@@ -37,7 +38,7 @@ const UNKNOWN_TYPE: &str = "unknown";
 /// [`TargetFailure::Internal`] for a name the naming rules cannot derive.
 pub fn operation_identifier(operation: &Operation) -> Result<String, TargetFailure> {
     let derived = derive_name(&operation.name.segments, Role::Operation, None)
-        .map_err(|error| naming_failure(&error))?;
+        .map_err(|error| internal_naming_error(&error))?;
 
     type_script_identifier(&derived)
 }
@@ -66,8 +67,8 @@ pub fn handler_interface_name(
         words = vec![operation.surface.as_str().to_owned()];
     }
 
-    let derived =
-        derive_name(&words, Role::Endpoints, None).map_err(|error| naming_failure(&error))?;
+    let derived = derive_name(&words, Role::Endpoints, None)
+        .map_err(|error| internal_naming_error(&error))?;
 
     type_script_identifier(&derived)
 }
