@@ -1980,10 +1980,10 @@ dependencies = [
 name = "seampact-family-typescript"
 version = "2.0.0-alpha.1"
 dependencies = [
- "seampact-diagnostics",
  "seampact-ir",
  "seampact-json",
  "seampact-naming",
+ "seampact-plan",
  "seampact-target",
 ]
 
@@ -2545,6 +2545,7 @@ dependencies = [
  "seampact-ir",
  "seampact-js",
  "seampact-json",
+ "seampact-naming",
  "seampact-target",
  "seampact-target-testing",
  "serde",
