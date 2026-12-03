@@ -49,7 +49,9 @@ fn number(value: i64) -> JsonValue {
     JsonValue::Number(JsonNumber::from_i64(value))
 }
 
-fn texts(items: &[String]) -> JsonValue {
+/// A JSON array of the texts in `items`.
+#[must_use]
+pub fn texts(items: &[String]) -> JsonValue {
     JsonValue::Array(items.iter().map(|item| JsonValue::text(item)).collect())
 }
 

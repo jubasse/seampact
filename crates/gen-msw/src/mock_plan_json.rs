@@ -2,7 +2,7 @@
 //! runtime's `MockPlan` and `ErrorWritings`, in the order the TypeScript's objects hold them.
 
 use indexmap::IndexMap;
-use seampact_family_fetch_client::source_json;
+use seampact_family_fetch_client::{source_json, texts};
 use seampact_json::{JsonNumber, JsonObject, JsonValue};
 
 use crate::error_writings::{ErrorAttachment, ErrorWriting, ErrorWritings};
@@ -52,10 +52,6 @@ pub fn error_writings_json(writings: &ErrorWritings) -> JsonValue {
 
 fn number(value: i64) -> JsonValue {
     JsonValue::Number(JsonNumber::from_i64(value))
-}
-
-fn texts(items: &[String]) -> JsonValue {
-    JsonValue::Array(items.iter().map(|item| JsonValue::text(item)).collect())
 }
 
 fn success_json(success: &SuccessWriting) -> JsonValue {
