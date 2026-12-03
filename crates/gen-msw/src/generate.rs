@@ -5,7 +5,7 @@
 
 use indexmap::IndexMap;
 use seampact_diagnostics::InternalError;
-use seampact_family_node_server::{operation_identifier, types_descriptor_of};
+use seampact_family_node_server::operation_identifier;
 use seampact_family_typescript::{IndexedModule, api_index_source};
 use seampact_ir::{ContractIr, UrlForm};
 use seampact_js::cmp_utf16;
@@ -15,7 +15,7 @@ use seampact_plan::routes::{RefusedSegment, RouterSyntax, refuse_router_segments
 use seampact_target::{
     ArtefactId, GenerateInput, Generated, GeneratedFile, ImportSpecifierStyle, IrLocation,
     NoOptions, NotGeneratedForm, OperationTypeExports, Refusal, Refused, TargetFailure,
-    refuse_inconsistent_ir, refuse_not_generated_yet, without_repeats,
+    refuse_inconsistent_ir, refuse_not_generated_yet, types_descriptor_of, without_repeats,
 };
 
 use crate::error_writings::error_writings_of;

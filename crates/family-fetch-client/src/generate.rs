@@ -9,9 +9,10 @@ use seampact_ir::{ContractIr, UrlForm};
 use seampact_js::cmp_utf16;
 use seampact_plan::client::{plan_operation, refuse_format_forms};
 use seampact_target::{
-    ArtefactId, Descriptor, GenerateInput, Generated, GeneratedFile, ImportSpecifierStyle,
-    IrLocation, NotGeneratedForm, OperationTypeExports, Refusal, Refused, TargetFailure,
-    refuse_inconsistent_ir, refuse_not_generated_yet, refuse_unknown_value_at, without_repeats,
+    ArtefactId, GenerateInput, Generated, GeneratedFile, ImportSpecifierStyle, IrLocation,
+    NotGeneratedForm, OperationTypeExports, Refusal, Refused, TargetFailure,
+    refuse_inconsistent_ir, refuse_not_generated_yet, refuse_unknown_value_at, types_descriptor_of,
+    without_repeats,
 };
 
 use crate::client_module::{
@@ -59,13 +60,7 @@ pub fn generate_client(
     let types_link = links.types.as_ref().ok_or_else(|| {
         InternalError::new("The client target reads the types link, which the link check requires.")
     })?;
-    let Descriptor::Types(types_descriptor) = &types_link.descriptor else {
-        return Err(InternalError::new(format!(
-            "the types link holds a '{}' descriptor",
-            types_link.descriptor.kind().as_str()
-        ))
-        .into());
-    };
+    let types_descriptor = types_descriptor_of(types_link)?;
     let mut refusals: Vec<Refusal> = Vec::new();
 
     refuse_api_forms(ir, &mut refusals);

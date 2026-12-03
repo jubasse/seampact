@@ -13,7 +13,6 @@ mod handler_map_module;
 mod handlers_source;
 mod hook_types_source;
 mod input_rules_type;
-mod link_descriptors;
 mod module_imports;
 mod namespace_aliases;
 mod native_docs_reader;
@@ -59,7 +58,6 @@ pub use handler_map_module::{
 pub use handlers_source::{HandlerParameters, handlers_source};
 pub use hook_types_source::hook_types_source;
 pub use input_rules_type::{InputRulesTypeSource, input_rules_type_source};
-pub use link_descriptors::{types_descriptor_of, validators_descriptor_of};
 pub use module_imports::ModuleImports;
 pub use native_docs_reader::{DocumentedOperation, NativeDocsContract, read_native_docs_document};
 pub use native_docs_runtime_file::{NATIVE_DOCS_RUNTIME_DIRECTORY, native_docs_runtime_file};
