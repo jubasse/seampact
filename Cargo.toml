@@ -23,6 +23,7 @@ seampact-diff = { path = "crates/diff", version = "=2.0.0-alpha.1" }
 seampact-diff-table = { path = "crates/diff-table", version = "=2.0.0-alpha.1" }
 seampact-editor-schemas = { path = "crates/editor-schemas", version = "=2.0.0-alpha.1" }
 seampact-family-fetch-client = { path = "crates/family-fetch-client", version = "=2.0.0-alpha.1" }
+seampact-family-front-queries = { path = "crates/family-front-queries", version = "=2.0.0-alpha.1" }
 seampact-family-node-server = { path = "crates/family-node-server", version = "=2.0.0-alpha.1" }
 seampact-family-typescript = { path = "crates/family-typescript", version = "=2.0.0-alpha.1" }
 seampact-family-validators = { path = "crates/family-validators", version = "=2.0.0-alpha.1" }
