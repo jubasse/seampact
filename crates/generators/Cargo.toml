@@ -12,6 +12,7 @@ seampact-family-fetch-client.workspace = true
 seampact-family-node-server.workspace = true
 seampact-gen-class-validator.workspace = true
 seampact-gen-fetch.workspace = true
+seampact-gen-nextjs.workspace = true
 seampact-gen-ts.workspace = true
 seampact-gen-yup.workspace = true
 seampact-gen-zod.workspace = true
