@@ -104,7 +104,8 @@ fn fact_json(fact: &PageFact) -> JsonValue {
     ])
 }
 
-fn source_json(source: &FactSource) -> JsonValue {
+/// The JSON value of where a page fact is read from, as the runtime plan holds it.
+pub fn source_json(source: &FactSource) -> JsonValue {
     match source {
         FactSource::Body { path } => {
             JsonValue::object([("from", JsonValue::text("body")), ("path", texts(path))])

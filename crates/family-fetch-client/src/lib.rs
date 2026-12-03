@@ -24,5 +24,6 @@ pub use describe::{client_method_name, describe_client};
 pub use fetch_client::{FetchClient, GenerateClientFiles, fetch_client_metadata};
 pub use generate::{CLIENT_ARTEFACT, generate_client};
 pub use options::{FetchClientOptions, parse_fetch_client_options};
+pub use plan_json::source_json;
 pub use runtime_module::runtime_module_source;
 pub use type_namespace::type_namespace_name;
