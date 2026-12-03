@@ -16,6 +16,15 @@ const REFERENCE_IR_DIRECTORY: &str = concat!(
     "/../../fixtures/expected/reference/ir"
 );
 
+/// The reference contract `api` (`tasks`, for example), as a decoded IR.
+///
+/// # Errors
+///
+/// When the recorded IR cannot be read or decoded.
+pub fn reference_ir(api: &str) -> TestResult<ContractIr> {
+    reference_ir_with(api, |_| Ok(()))
+}
+
 /// The reference contract `api` (`tasks`, for example) after `edit`, as a decoded IR.
 ///
 /// # Errors

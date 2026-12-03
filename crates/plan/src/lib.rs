@@ -18,8 +18,6 @@ pub mod refusal_code;
 pub mod routes;
 mod schema_direction;
 pub mod target_options;
-#[cfg(test)]
-mod test_support;
 pub mod validators;
 
 pub use boundary_answers::{JSON_MEDIA_TYPE, is_answered_by_boundary};

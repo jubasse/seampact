@@ -363,10 +363,11 @@ fn is_exact_number_literal(literal: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use seampact_ir::{ContractIr, TypeUse};
+    use seampact_target_testing::reference_ir;
 
     use super::*;
     use crate::SchemaDirection;
-    use crate::validators::validators_plan::tests::{empty_layout, reference_ir};
+    use crate::validators::validators_plan::tests::empty_layout;
 
     struct Planned {
         plan: TypePlan,
@@ -374,7 +375,7 @@ mod tests {
     }
 
     fn plan_scalar(written: &str) -> Planned {
-        let ir: ContractIr = reference_ir();
+        let ir: ContractIr = reference_ir("tasks").unwrap();
         let layout = empty_layout();
         let mut refusals = Vec::new();
         let TypeUse::Scalar(type_use) = serde_json::from_str(written).unwrap() else {

@@ -201,11 +201,10 @@ fn page_template_value(
 
 #[cfg(test)]
 mod tests {
-    use seampact_target_testing::{TestResult, reference_ir_with};
+    use seampact_target_testing::{TestResult, reference_ir, reference_ir_with};
     use serde_json::json;
 
     use super::*;
-    use crate::test_support::reference_ir;
 
     fn template(value: serde_json::Value) -> Template {
         serde_json::from_value(value).unwrap()
@@ -254,7 +253,7 @@ mod tests {
 
     #[test]
     fn an_operation_without_a_style_or_a_format_has_no_page_body() -> TestResult {
-        let ir = reference_ir();
+        let ir = reference_ir("tasks")?;
         let mut operation = ir.operations.first().ok_or("no operation")?.clone();
 
         assert_eq!(

@@ -194,13 +194,12 @@ fn page_items_path(
 #[cfg(test)]
 mod tests {
     use seampact_ir::Slot;
-    use seampact_target_testing::{TestResult, json_at_mut, reference_ir_with};
+    use seampact_target_testing::{TestResult, json_at_mut, reference_ir, reference_ir_with};
     use serde_json::{Value, json};
 
     use super::*;
     use crate::bodies::NamedRuntimeTemplate;
     use crate::paging::page_body_template;
-    use crate::test_support::reference_ir;
 
     const GET_TASK: usize = 7;
     const LIST_TASKS: usize = 11;
@@ -253,7 +252,7 @@ mod tests {
 
     #[test]
     fn a_bare_format_has_no_envelope_and_an_empty_payload_path() -> TestResult {
-        let (envelope, refusals) = envelope_for(&reference_ir(), GET_TASK)?;
+        let (envelope, refusals) = envelope_for(&reference_ir("tasks")?, GET_TASK)?;
 
         assert_eq!(refusals, []);
         assert_eq!(
@@ -539,7 +538,7 @@ mod tests {
         assert_eq!(envelope.envelope, None);
         assert_eq!(envelope.payload_path, ["data"]);
 
-        let (bare_page, bare_refusals) = envelope_for(&reference_ir(), LIST_TASKS)?;
+        let (bare_page, bare_refusals) = envelope_for(&reference_ir("tasks")?, LIST_TASKS)?;
 
         assert_eq!(bare_refusals, []);
         assert_eq!(bare_page.payload_path, Vec::<String>::new());

@@ -51,17 +51,12 @@ pub fn client_filled_headers_of(operation: &Operation) -> ClientFilledHeaders {
 
 #[cfg(test)]
 mod tests {
-    use seampact_ir::ContractIr;
+    use seampact_target_testing::reference_ir;
 
     use super::*;
 
     fn operation_with_derived_idempotency() -> Operation {
-        let text = std::fs::read_to_string(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../fixtures/expected/reference/ir/tasks.json"
-        ))
-        .unwrap();
-        let ir = ContractIr::from_json_text(&text).unwrap();
+        let ir = reference_ir("tasks").unwrap();
 
         ir.operations
             .into_iter()
