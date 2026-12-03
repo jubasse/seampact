@@ -2033,6 +2033,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "seampact-gen-adonis"
+version = "2.0.0"
+dependencies = [
+ "seampact-diagnostics",
+ "seampact-family-node-server",
+ "seampact-family-typescript",
+ "seampact-family-validators",
+ "seampact-ir",
+ "seampact-json",
+ "seampact-plan",
+ "seampact-target",
+ "seampact-target-testing",
+ "serde_json",
+]
+
+[[package]]
 name = "seampact-gen-class-validator"
 version = "2.0.0"
 dependencies = [
@@ -2154,6 +2170,7 @@ version = "2.0.0"
 dependencies = [
  "seampact-family-fetch-client",
  "seampact-family-node-server",
+ "seampact-gen-adonis",
  "seampact-gen-class-validator",
  "seampact-gen-fetch",
  "seampact-gen-probe",
