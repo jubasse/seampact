@@ -2065,11 +2065,57 @@ dependencies = [
 ]
 
 [[package]]
+name = "seampact-gen-fastify"
+version = "2.0.0"
+dependencies = [
+ "seampact-diagnostics",
+ "seampact-family-node-server",
+ "seampact-family-typescript",
+ "seampact-family-validators",
+ "seampact-ir",
+ "seampact-js",
+ "seampact-json",
+ "seampact-plan",
+ "seampact-target",
+ "seampact-target-testing",
+ "serde_json",
+]
+
+[[package]]
 name = "seampact-gen-fetch"
 version = "2.0.0"
 dependencies = [
  "seampact-family-fetch-client",
  "seampact-target",
+]
+
+[[package]]
+name = "seampact-gen-nestjs"
+version = "2.0.0"
+dependencies = [
+ "seampact-diagnostics",
+ "seampact-family-node-server",
+ "seampact-family-typescript",
+ "seampact-ir",
+ "seampact-js",
+ "seampact-json",
+ "seampact-naming",
+ "seampact-target",
+ "seampact-target-testing",
+ "serde_json",
+]
+
+[[package]]
+name = "seampact-gen-nextjs"
+version = "2.0.0"
+dependencies = [
+ "seampact-family-node-server",
+ "seampact-family-typescript",
+ "seampact-ir",
+ "seampact-plan",
+ "seampact-target",
+ "seampact-target-testing",
+ "serde_json",
 ]
 
 [[package]]
@@ -2172,7 +2218,10 @@ dependencies = [
  "seampact-family-node-server",
  "seampact-gen-adonis",
  "seampact-gen-class-validator",
+ "seampact-gen-fastify",
  "seampact-gen-fetch",
+ "seampact-gen-nestjs",
+ "seampact-gen-nextjs",
  "seampact-gen-probe",
  "seampact-gen-ts",
  "seampact-gen-yup",
