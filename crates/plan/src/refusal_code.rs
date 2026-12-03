@@ -85,6 +85,9 @@ pub const LINK_CLIENT_OPERATION_MISSING: &str = "link.client.operation.missing";
 /// A paged query whose style gives no next page keeps its plain query: a warning, not a refusal.
 pub const PAGING_INFINITE_SKIPPED: &str = "paging.infinite.skipped";
 
+/// A generated name that another member of the same scope already has.
+pub const NAMES_COLLISION: &str = "names.collision";
+
 /// Every literal code of the plan, in declaration order: the list each family's metadata names
 /// among its `shared` lists.
 pub const ALL: &[&str] = &[
@@ -115,4 +118,5 @@ pub const ALL: &[&str] = &[
     LINK_TYPES_OPERATION_MISSING,
     LINK_CLIENT_OPERATION_MISSING,
     PAGING_INFINITE_SKIPPED,
+    NAMES_COLLISION,
 ];

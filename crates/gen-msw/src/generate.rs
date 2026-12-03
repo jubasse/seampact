@@ -11,6 +11,7 @@ use seampact_ir::{ContractIr, UrlForm};
 use seampact_js::cmp_utf16;
 use seampact_plan::client::{plan_operation, refuse_format_forms};
 use seampact_plan::headers::identity_response_header_refusals;
+use seampact_plan::refusal_code::NAMES_COLLISION;
 use seampact_plan::routes::{RefusedSegment, RouterSyntax, refuse_router_segments};
 use seampact_target::{
     ArtefactId, GenerateInput, Generated, GeneratedFile, ImportSpecifierStyle, IrLocation,
@@ -25,7 +26,6 @@ use crate::mocks_module::{
     HANDLERS_MEMBER, INDEX_MODULE, MOCKS_MODULE, MODULE_EXTENSION, MockedOperation, RUNTIME_MODULE,
     mocks_module_source,
 };
-use crate::refusal_code::NAMES_COLLISION;
 use crate::runtime_module::runtime_module_source;
 
 /// The artefact that switches the handlers on.
