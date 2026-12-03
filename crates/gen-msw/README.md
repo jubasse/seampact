@@ -1,0 +1,1 @@
+The `msw` target: Mock Service Worker 2 handlers per operation, answering the contract's example or the typed success or error a test gives, in the api's wire format, with its runtime copied beside them.

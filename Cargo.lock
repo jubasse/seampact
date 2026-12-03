@@ -2090,6 +2090,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "seampact-gen-msw"
+version = "2.0.0"
+dependencies = [
+ "indexmap",
+ "seampact-diagnostics",
+ "seampact-family-fetch-client",
+ "seampact-family-node-server",
+ "seampact-family-typescript",
+ "seampact-ir",
+ "seampact-js",
+ "seampact-json",
+ "seampact-plan",
+ "seampact-target",
+ "seampact-target-testing",
+ "serde_json",
+ "url",
+]
+
+[[package]]
 name = "seampact-gen-nestjs"
 version = "2.0.0"
 dependencies = [
@@ -2219,6 +2238,7 @@ dependencies = [
  "seampact-gen-class-validator",
  "seampact-gen-fastify",
  "seampact-gen-fetch",
+ "seampact-gen-msw",
  "seampact-gen-nestjs",
  "seampact-gen-nextjs",
  "seampact-gen-probe",

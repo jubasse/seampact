@@ -1,0 +1,28 @@
+[package]
+name = "seampact-gen-msw"
+description = "The msw target: Mock Service Worker 2 handlers per operation, answering the contract's example or the typed success or error a test gives."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+indexmap.workspace = true
+seampact-diagnostics.workspace = true
+seampact-family-fetch-client.workspace = true
+seampact-family-node-server.workspace = true
+seampact-family-typescript.workspace = true
+seampact-ir.workspace = true
+seampact-js.workspace = true
+seampact-json.workspace = true
+seampact-plan.workspace = true
+seampact-target.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+seampact-target-testing.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true
