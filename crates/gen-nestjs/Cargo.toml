@@ -12,7 +12,6 @@ seampact-diagnostics.workspace = true
 seampact-family-node-server.workspace = true
 seampact-family-typescript.workspace = true
 seampact-ir.workspace = true
-seampact-js.workspace = true
 seampact-json.workspace = true
 seampact-naming.workspace = true
 seampact-target.workspace = true

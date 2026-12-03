@@ -2097,7 +2097,6 @@ dependencies = [
  "seampact-family-node-server",
  "seampact-family-typescript",
  "seampact-ir",
- "seampact-js",
  "seampact-json",
  "seampact-naming",
  "seampact-target",
