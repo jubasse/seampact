@@ -324,6 +324,7 @@ In pipeline order (ADR 0006 section 1).
 - `crates/gen-class-validator`: The `class-validator` target: decorated DTO classes per schema and direction, a Standard Schema adapter over each, and its copied runtime, offered to the other targets as the `validators` link.
 - `crates/gen-fastify`: The `fastify` target: the `fastify` module of each api, a plugin over the Node server runtime, with Ajv validators of its own when the entry gives no `validators` link, and the docs for `@fastify/swagger`.
 - `crates/gen-fetch`: The `fetch` client target: one method per operation over the platform fetch, its runtime copied beside it.
+- `crates/gen-msw`: The `msw` target: Mock Service Worker 2 handlers per operation, answering the contract's example or the typed success or error a test gives, in the api's wire format, with its runtime copied beside them.
 - `crates/gen-nestjs`: The `nestjs` target: the `nestjs` module of each api, a dynamic module and one composite decorator per operation over the Node server runtime, and the docs for `@nestjs/swagger`; its `reply` option picks who writes a contract route's reply.
 - `crates/gen-nextjs`: The `nextjs` target: the `next` module of each api, a route handler for its catch-all `route.ts` over the Web-standard modules of the Node server runtime.
 - `crates/gen-probe`: The three probe generators the oracle's CLI cases run in place of a family, and their options.
