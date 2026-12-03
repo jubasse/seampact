@@ -20,7 +20,6 @@ use crate::client_module::{
 };
 use crate::describe::client_method_name;
 use crate::options::FetchClientOptions;
-use crate::refusal_code;
 use crate::runtime_module::runtime_module_source;
 
 /// The artefact that switches the client on.
@@ -175,7 +174,7 @@ fn client_operations(
 
         let Some(types) = types else {
             refusals.push(refuse_inconsistent_ir(
-                refusal_code::LINK_TYPES_OPERATION_MISSING,
+                seampact_plan::refusal_code::LINK_TYPES_OPERATION_MISSING,
                 "The types link has no types for this operation",
                 &location,
             ));

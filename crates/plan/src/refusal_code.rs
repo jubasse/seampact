@@ -75,6 +75,10 @@ pub const SUCCESS_PAYLOAD_COUNT: &str = "success.payload.count";
 /// A page body that writes `$items` other than once.
 pub const SUCCESS_ITEMS_COUNT: &str = "success.items.count";
 
+/// The types link has no types for an operation; the node server and fetch client libraries both
+/// read it.
+pub const LINK_TYPES_OPERATION_MISSING: &str = "link.types.operation.missing";
+
 /// Every literal code of the plan, in declaration order: the list each family's metadata names
 /// among its `shared` lists.
 pub const ALL: &[&str] = &[
@@ -102,4 +106,5 @@ pub const ALL: &[&str] = &[
     PAGING_RESPONSE_META_UNPLACED,
     SUCCESS_PAYLOAD_COUNT,
     SUCCESS_ITEMS_COUNT,
+    LINK_TYPES_OPERATION_MISSING,
 ];
