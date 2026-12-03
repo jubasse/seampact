@@ -10,7 +10,7 @@ use seampact_family_validators::{RulesMode, UUID_LAYOUT};
 use seampact_ir::SchemaId;
 use seampact_json::{JsonNumber, JsonObject, JsonValue};
 use seampact_plan::validators::{
-    BodyPlan, ObjectPlan, OperationInputPlan, ScalarBase, ScalarCheck, ScalarPlan, SchemaPlan,
+    BodyPlan, ObjectPlan, OperationInputPlan, ScalarCheck, ScalarPlan, SchemaPlan,
     SchemasById, StringFormat, TypePlan, UnknownKeys,
 };
 use seampact_target::TargetFailure;
@@ -55,7 +55,7 @@ pub fn type_shape(
         ])),
         TypePlan::Scalar(ScalarPlan { base, checks }) => Ok(JsonValue::object([
             ("kind", JsonValue::text("scalar")),
-            ("base", JsonValue::text(scalar_base_name(*base))),
+            ("base", JsonValue::text(base.as_str())),
             (
                 "checks",
                 JsonValue::Array(
@@ -89,22 +89,6 @@ pub fn type_shape(
     }
 }
 
-fn scalar_base_name(base: ScalarBase) -> &'static str {
-    match base {
-        ScalarBase::String => "string",
-        ScalarBase::Integer => "integer",
-        ScalarBase::Number => "number",
-        ScalarBase::Boolean => "boolean",
-    }
-}
-
-fn format_name(format: StringFormat) -> &'static str {
-    match format {
-        StringFormat::Uuid => "uuid",
-        StringFormat::DateTime => "date-time",
-    }
-}
-
 /// A check as the plan's own data, members in the plan's order.
 fn check_data(check: &ScalarCheck) -> JsonObject {
     let count = |limit: i64| JsonValue::Number(JsonNumber::from_i64(limit));
@@ -113,7 +97,7 @@ fn check_data(check: &ScalarCheck) -> JsonObject {
     JsonObject::from_members(match check {
         ScalarCheck::Format { format, message } => vec![
             rule,
-            ("format", JsonValue::text(format_name(*format))),
+            ("format", JsonValue::text(format.as_str())),
             ("message", JsonValue::text(message)),
         ],
         ScalarCheck::MinLength { limit, message } | ScalarCheck::MaxLength { limit, message } => {
