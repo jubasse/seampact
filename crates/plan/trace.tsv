@@ -115,16 +115,16 @@ src/client/success_reader.rs#page_reader_of	packages/core/codegen-core/src/fetch
 src/client/success_reader.rs#header_fact	packages/core/codegen-core/src/fetch-client/success-reader.ts#headerFact
 src/client/success_reader.rs#refuse_read_slot_in_text	packages/core/codegen-core/src/fetch-client/success-reader.ts#refuseReadSlotInText
 src/client/success_reader.rs#refuse_unread_slot	packages/core/codegen-core/src/fetch-client/success-reader.ts#refuseUnreadSlot
-src/queries/query_plan.rs#plan_queries	packages/core/codegen-core/src/front-queries/query-plan.ts#planQueries	pending: brief 1
--	packages/core/codegen-core/src/front-queries/query-plan.ts#planOperation	pending: brief 1
--	packages/core/codegen-core/src/front-queries/query-plan.ts#nextPageOf	pending: brief 1
--	packages/core/codegen-core/src/front-queries/query-plan.ts#queryNames	pending: brief 1
--	packages/core/codegen-core/src/front-queries/query-plan.ts#freshnessOf	pending: brief 1
--	packages/core/codegen-core/src/front-queries/query-plan.ts#claimNames	pending: brief 1
--	packages/core/codegen-core/src/front-queries/query-plan.ts#MemberNames.constructor	pending: brief 1
--	packages/core/codegen-core/src/front-queries/query-plan.ts#MemberNames.claim	pending: brief 1
--	packages/core/codegen-core/src/front-queries/next-page-rule.ts#nextPageRuleOf	pending: brief 2
--	packages/core/codegen-core/src/front-queries/next-page-rule.ts#pagedPosition	pending: brief 2
--	packages/core/codegen-core/src/front-queries/next-page-rule.ts#requestMember	pending: brief 2
--	packages/core/codegen-core/src/front-queries/next-page-rule.ts#responseRoles	pending: brief 2
--	packages/core/codegen-core/src/front-queries/next-page-rule.ts#roleSlots	pending: brief 2
+src/queries/query_plan.rs#plan_queries	packages/core/codegen-core/src/front-queries/query-plan.ts#planQueries
+src/queries/query_plan.rs#plan_operation	packages/core/codegen-core/src/front-queries/query-plan.ts#planOperation
+src/queries/query_plan.rs#next_page_of	packages/core/codegen-core/src/front-queries/query-plan.ts#nextPageOf
+src/queries/query_plan.rs#query_names	packages/core/codegen-core/src/front-queries/query-plan.ts#queryNames
+src/queries/query_plan.rs#freshness_of	packages/core/codegen-core/src/front-queries/query-plan.ts#freshnessOf
+src/queries/query_plan.rs#claim_names	packages/core/codegen-core/src/front-queries/query-plan.ts#claimNames
+src/queries/query_plan.rs#new	packages/core/codegen-core/src/front-queries/query-plan.ts#MemberNames.constructor
+src/queries/query_plan.rs#claim	packages/core/codegen-core/src/front-queries/query-plan.ts#MemberNames.claim
+src/queries/next_page_rule.rs#next_page_rule_of	packages/core/codegen-core/src/front-queries/next-page-rule.ts#nextPageRuleOf
+src/queries/next_page_rule.rs#paged_position	packages/core/codegen-core/src/front-queries/next-page-rule.ts#pagedPosition
+src/queries/next_page_rule.rs#request_member	packages/core/codegen-core/src/front-queries/next-page-rule.ts#requestMember
+src/queries/next_page_rule.rs#response_roles	packages/core/codegen-core/src/front-queries/next-page-rule.ts#responseRoles
+src/queries/next_page_rule.rs#role_slots	packages/core/codegen-core/src/front-queries/next-page-rule.ts#roleSlots

@@ -1,0 +1,24 @@
+[package]
+name = "seampact-family-front-queries"
+description = "The front queries library every front target shares: its options, the queries modules, the TanStack hooks module, the front runtime and the FrontFramework row."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+seampact-family-fetch-client.workspace = true
+seampact-family-typescript.workspace = true
+seampact-ir.workspace = true
+seampact-js.workspace = true
+seampact-json.workspace = true
+seampact-plan.workspace = true
+seampact-target.workspace = true
+
+[dev-dependencies]
+seampact-target-testing.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

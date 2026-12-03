@@ -1,0 +1,1 @@
+The front queries library every front target shares: its options parser, the queries modules for TanStack Query and plain fetch, the TanStack hooks module, the copied front runtime and the `FrontFramework` row of a framework.

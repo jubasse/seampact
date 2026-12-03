@@ -3,9 +3,9 @@
 
 use std::collections::HashMap;
 
-use seampact_diagnostics::InternalError;
 use seampact_ir::Name;
-use seampact_naming::{IdentifierOptions, Language, assert_role, derive_name, identifier};
+use seampact_naming::{assert_role, derive_name};
+use seampact_plan::{internal_naming_error, type_script_identifier};
 use seampact_target::{IrLocation, Refusal, TargetFailure, refuse_unknown_value_at};
 
 use crate::refusal_code;
@@ -36,30 +36,6 @@ pub fn declared_type_identifier(
         .map_err(|error| internal_naming_error(&error))?;
 
     type_script_identifier(&derived)
-}
-
-/// The TypeScript identifier of a derived type name.
-///
-/// # Errors
-///
-/// [`TargetFailure::Internal`] for a role with no TypeScript identifier or a malformed name.
-pub fn type_script_identifier(name: &seampact_naming::Name) -> Result<String, TargetFailure> {
-    let type_name = identifier(name, Language::TypeScript, &IdentifierOptions::default())
-        .map_err(|error| internal_naming_error(&error))?;
-
-    // Every type role has a TypeScript identifier (ADR 0007 section 4).
-    type_name.ok_or_else(|| {
-        InternalError::new(format!(
-            "the role {} has no TypeScript identifier",
-            name.role.as_str()
-        ))
-        .into()
-    })
-}
-
-/// The internal failure of a naming error.
-pub fn internal_naming_error(error: &seampact_naming::NamingError) -> TargetFailure {
-    InternalError::new(error.to_string()).into()
 }
 
 /// The names one module exports; a second export of one name is refused, naming both members.

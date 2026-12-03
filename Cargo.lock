@@ -1958,6 +1958,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "seampact-family-front-queries"
+version = "2.0.0-alpha.1"
+dependencies = [
+ "seampact-family-fetch-client",
+ "seampact-family-typescript",
+ "seampact-ir",
+ "seampact-js",
+ "seampact-json",
+ "seampact-plan",
+ "seampact-target",
+ "seampact-target-testing",
+ "serde_json",
+]
+
+[[package]]
 name = "seampact-family-node-server"
 version = "2.0.0-alpha.1"
 dependencies = [
@@ -1980,10 +1995,10 @@ dependencies = [
 name = "seampact-family-typescript"
 version = "2.0.0-alpha.1"
 dependencies = [
- "seampact-diagnostics",
  "seampact-ir",
  "seampact-json",
  "seampact-naming",
+ "seampact-plan",
  "seampact-target",
 ]
 
@@ -2545,6 +2560,7 @@ dependencies = [
  "seampact-ir",
  "seampact-js",
  "seampact-json",
+ "seampact-naming",
  "seampact-target",
  "seampact-target-testing",
  "serde",
