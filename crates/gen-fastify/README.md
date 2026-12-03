@@ -1,0 +1,1 @@
+The `fastify` target: the `fastify` module of each api, a plugin over the Node server runtime, with Ajv validators of its own when the entry gives no `validators` link, and the docs for `@fastify/swagger`.

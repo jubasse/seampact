@@ -1,0 +1,15 @@
+src/fastify_module.rs#fastify_module_source	packages/targets/codegen-fastify/src/fastify-module.ts#fastifyModuleSource
+src/ajv/json_schema.rs#type_schema	packages/targets/codegen-fastify/src/ajv/json-schema.ts#typeSchema
+src/ajv/json_schema.rs#object_schema	packages/targets/codegen-fastify/src/ajv/json-schema.ts#objectSchema
+src/ajv/json_schema.rs#operation_input_schema	packages/targets/codegen-fastify/src/ajv/json-schema.ts#operationInputSchema
+src/ajv/json_schema.rs#body_schema	packages/targets/codegen-fastify/src/ajv/json-schema.ts#bodySchema
+src/ajv/json_schema.rs#require_schema	packages/targets/codegen-fastify/src/ajv/json-schema.ts#requireSchema
+src/ajv/json_schema.rs#scalar_schema	packages/targets/codegen-fastify/src/ajv/json-schema.ts#scalarSchema
+src/ajv/json_schema.rs#check_messages	packages/targets/codegen-fastify/src/ajv/json-schema.ts#checkMessages
+src/ajv/json_schema.rs#scalar_rule	packages/targets/codegen-fastify/src/ajv/json-schema.ts#scalarRule
+src/ajv/json_schema.rs#without_bounds	packages/targets/codegen-fastify/src/ajv/json-schema.ts#withoutBounds
+src/ajv/json_schema.rs#safe_integer_bounds	packages/targets/codegen-fastify/src/ajv/json-schema.ts#safeIntegerBounds
+src/ajv/own_validators.rs#ajv_own_validators	packages/targets/codegen-fastify/src/ajv/own-validators.ts#ajvOwnValidators
+src/fastify_docs_module.rs#generated_route_path	packages/targets/codegen-fastify/src/fastify-docs-module.ts#generatedRoutePath
+src/fastify_docs_module.rs#base_path_wildcards	packages/targets/codegen-fastify/src/fastify-docs-module.ts#basePathWildcards
+src/fastify_docs_module.rs#fastify_docs_module_source	packages/targets/codegen-fastify/src/fastify-docs-module.ts#fastifyDocsModuleSource

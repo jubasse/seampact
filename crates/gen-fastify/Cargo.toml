@@ -1,0 +1,26 @@
+[package]
+name = "seampact-gen-fastify"
+description = "The Fastify target: a plugin per api over the Node server runtime, Ajv validators of its own, and the docs for `@fastify/swagger`."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+seampact-diagnostics.workspace = true
+seampact-family-node-server.workspace = true
+seampact-family-typescript.workspace = true
+seampact-family-validators.workspace = true
+seampact-ir.workspace = true
+seampact-js.workspace = true
+seampact-json.workspace = true
+seampact-plan.workspace = true
+seampact-target.workspace = true
+
+[dev-dependencies]
+seampact-target-testing.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true
