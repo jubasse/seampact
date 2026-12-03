@@ -1940,6 +1940,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "seampact-family-fetch-client"
+version = "2.0.0"
+dependencies = [
+ "indexmap",
+ "seampact-diagnostics",
+ "seampact-family-typescript",
+ "seampact-ir",
+ "seampact-js",
+ "seampact-json",
+ "seampact-naming",
+ "seampact-plan",
+ "seampact-target",
+ "seampact-target-testing",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "seampact-family-node-server"
 version = "2.0.0"
 dependencies = [
@@ -2028,6 +2046,14 @@ dependencies = [
  "seampact-target",
  "seampact-target-testing",
  "serde_json",
+]
+
+[[package]]
+name = "seampact-gen-fetch"
+version = "2.0.0"
+dependencies = [
+ "seampact-family-fetch-client",
+ "seampact-target",
 ]
 
 [[package]]
@@ -2126,8 +2152,10 @@ dependencies = [
 name = "seampact-generators"
 version = "2.0.0"
 dependencies = [
+ "seampact-family-fetch-client",
  "seampact-family-node-server",
  "seampact-gen-class-validator",
+ "seampact-gen-fetch",
  "seampact-gen-probe",
  "seampact-gen-ts",
  "seampact-gen-yup",

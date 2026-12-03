@@ -314,12 +314,14 @@ In pipeline order (ADR 0006 section 1).
 - `crates/diff`: The contract diff: the walk over two contracts, the gate, the deprecations and the text report.
 - `crates/diff-table`: The contract diff's data: the diff codes, the change table, the options and the result types.
 - `crates/editor-schemas`: The editor schemas `compile --editor-schemas` writes: the declarations of each api and the schema files.
+- `crates/family-fetch-client`: The fetch client library every client target shares: its options, the client module and its runtime, the `client` descriptor, the `FetchClient` adapter and the axios module.
 - `crates/family-node-server`: The Node server library every server target shares: its options, the route table source and its values, the handler and hook types, the runtime check, the boundary files, the `NodeServer` adapter, and the modules of its thin frameworks, hono and express.
 - `crates/family-typescript`: The TypeScript printing basics two or more generator families share: planned names, the api index, property keys, module specifier and string literals, and union types.
 - `crates/family-validators`: The TypeScript validators library every validators target shares: the planned names, the module source, the index file, the options, and the generated wire checks.
 - `crates/finalize`: The finalize stage: the complete draft of one api to its canonical IR and source map, ported from packages/core/compiler/src/finalize.
 - `crates/format`: Formats generated TypeScript and JavaScript over oxc_formatter, as Prettier at 80 columns.
 - `crates/gen-class-validator`: The `class-validator` target: decorated DTO classes per schema and direction, a Standard Schema adapter over each, and its copied runtime, offered to the other targets as the `validators` link.
+- `crates/gen-fetch`: The `fetch` client target: one method per operation over the platform fetch, its runtime copied beside it.
 - `crates/gen-probe`: The three probe generators the oracle's CLI cases run in place of a family, and their options.
 - `crates/gen-ts`: The `ts` target: the TypeScript types of an api (schemas, operation requests, answers and errors, the `Status` and `ErrorCode` constants), and the `types` descriptor it offers the other targets.
 - `crates/gen-yup`: The `yup` target: yup validators per schema and direction, and one Standard Schema input validator per operation, offered to the other targets as the `validators` link.

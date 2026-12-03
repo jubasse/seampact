@@ -3,8 +3,10 @@
 //! Each layer 3.4 family adds its `static` instances here; a first-party short id whose target is
 //! not registered yet answers `config.target.not-built`.
 
+use seampact_family_fetch_client::AXIOS;
 use seampact_family_node_server::{EXPRESS, HONO};
 use seampact_gen_class_validator::CLASS_VALIDATOR;
+use seampact_gen_fetch::FETCH;
 use seampact_gen_ts::TS;
 use seampact_gen_yup::YUP;
 use seampact_gen_zod::ZOD;
@@ -13,5 +15,14 @@ use seampact_target::Registry;
 /// Every first-party generator, in no meaningful order: a lookup is a scan by short id.
 #[must_use]
 pub fn registry() -> Registry {
-    Registry::new(vec![&TS, &ZOD, &YUP, &CLASS_VALIDATOR, &HONO, &EXPRESS])
+    Registry::new(vec![
+        &TS,
+        &ZOD,
+        &YUP,
+        &CLASS_VALIDATOR,
+        &HONO,
+        &EXPRESS,
+        &FETCH,
+        &AXIOS,
+    ])
 }

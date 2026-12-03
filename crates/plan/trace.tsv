@@ -84,34 +84,34 @@ src/bodies/runtime_template.rs#runtime_template_of	packages/core/codegen-core/sr
 -	packages/core/codegen-core/src/node-server/route-table-source.ts#isSlot	merged: ../family-node-server/src/route_table_source.rs#is_slot
 -	packages/core/codegen-core/src/node-server/route-table-source.ts#jsonValue	merged: ../family-node-server/src/route_table_source.rs#json_value
 -	packages/core/codegen-core/src/node-server/route-table-source.ts#sourceOf	merged: ../family-node-server/src/route_table_source.rs#source_of
--	packages/core/codegen-core/src/fetch-client/operation-plan.ts#isDerivedNotModified	pending: brief 1
--	packages/core/codegen-core/src/fetch-client/operation-plan.ts#isPayloadShape	pending: brief 1
--	packages/core/codegen-core/src/fetch-client/operation-plan.ts#isPlannedQueryWire	pending: brief 1
--	packages/core/codegen-core/src/fetch-client/operation-plan.ts#methodOf	pending: brief 1
--	packages/core/codegen-core/src/fetch-client/wire-format.ts#isWholeSlot	pending: brief 1
--	packages/core/codegen-core/src/fetch-client/operation-plan.ts#refuseNonJsonBody	pending: brief 1
--	packages/core/codegen-core/src/fetch-client/success-reader.ts#refuseSlotMember	pending: brief 1
--	packages/core/codegen-core/src/fetch-client/wire-format.ts#carriesCodeWithMergedParams	pending: brief 1
--	packages/core/codegen-core/src/fetch-client/wire-format.ts#refuseFormatForms	pending: brief 1
--	packages/core/codegen-core/src/fetch-client/operation-plan.ts#refuseNonSimpleType	pending: brief 1
--	packages/core/codegen-core/src/fetch-client/operation-plan.ts#successPlans	pending: brief 1
--	packages/core/codegen-core/src/fetch-client/operation-plan.ts#idempotencyPlan	pending: brief 1
--	packages/core/codegen-core/src/fetch-client/success-reader.ts#onlyPath	pending: brief 1
--	packages/core/codegen-core/src/fetch-client/operation-plan.ts#refuseOperationForms	pending: brief 1
--	packages/core/codegen-core/src/fetch-client/operation-plan.ts#hasJsonBody	pending: brief 1
--	packages/core/codegen-core/src/fetch-client/success-reader.ts#payloadPathOf	pending: brief 1
--	packages/core/codegen-core/src/fetch-client/operation-plan.ts#refuseResponseHeaders	pending: brief 1
--	packages/core/codegen-core/src/fetch-client/wire-format.ts#refuseErrorShape	pending: brief 1
--	packages/core/codegen-core/src/fetch-client/operation-plan.ts#paramsMembers	pending: brief 1
--	packages/core/codegen-core/src/fetch-client/operation-plan.ts#errorPlans	pending: brief 1
--	packages/core/codegen-core/src/fetch-client/operation-plan.ts#planOperation	pending: brief 1
--	packages/core/codegen-core/src/fetch-client/operation-plan.ts#successPlan	pending: brief 1
--	packages/core/codegen-core/src/fetch-client/success-reader.ts#walkTemplate	pending: brief 1
--	packages/core/codegen-core/src/fetch-client/operation-plan.ts#refuseHeaderTaggedUnion	pending: brief 1
--	packages/core/codegen-core/src/fetch-client/operation-plan.ts#queryPlan	pending: brief 1
--	packages/core/codegen-core/src/fetch-client/success-reader.ts#addLinkCursors	pending: brief 1
--	packages/core/codegen-core/src/fetch-client/operation-plan.ts#pagePlan	pending: brief 1
--	packages/core/codegen-core/src/fetch-client/success-reader.ts#pageReaderOf	pending: brief 1
--	packages/core/codegen-core/src/fetch-client/success-reader.ts#headerFact	pending: brief 3
--	packages/core/codegen-core/src/fetch-client/success-reader.ts#refuseReadSlotInText	pending: brief 3
--	packages/core/codegen-core/src/fetch-client/success-reader.ts#refuseUnreadSlot	pending: brief 3
+src/client/success_plan.rs#is_derived_not_modified	packages/core/codegen-core/src/fetch-client/operation-plan.ts#isDerivedNotModified
+src/client/success_plan.rs#payload_shape_of	packages/core/codegen-core/src/fetch-client/operation-plan.ts#isPayloadShape
+src/client/operation_plan.rs#planned_query_wire_of	packages/core/codegen-core/src/fetch-client/operation-plan.ts#isPlannedQueryWire
+src/client/operation_plan.rs#method_of	packages/core/codegen-core/src/fetch-client/operation-plan.ts#methodOf
+src/client/wire_format.rs#is_whole_slot	packages/core/codegen-core/src/fetch-client/wire-format.ts#isWholeSlot
+src/client/success_plan.rs#refuse_non_json_body	packages/core/codegen-core/src/fetch-client/operation-plan.ts#refuseNonJsonBody
+src/client/success_reader.rs#refuse_slot_member	packages/core/codegen-core/src/fetch-client/success-reader.ts#refuseSlotMember
+src/client/wire_format.rs#carries_code_with_merged_params	packages/core/codegen-core/src/fetch-client/wire-format.ts#carriesCodeWithMergedParams
+src/client/wire_format.rs#refuse_format_forms	packages/core/codegen-core/src/fetch-client/wire-format.ts#refuseFormatForms
+src/client/operation_plan.rs#refuse_non_simple_type	packages/core/codegen-core/src/fetch-client/operation-plan.ts#refuseNonSimpleType
+src/client/success_plan.rs#success_plans	packages/core/codegen-core/src/fetch-client/operation-plan.ts#successPlans
+src/client/operation_plan.rs#idempotency_plan	packages/core/codegen-core/src/fetch-client/operation-plan.ts#idempotencyPlan
+src/client/success_reader.rs#only_path	packages/core/codegen-core/src/fetch-client/success-reader.ts#onlyPath
+src/client/operation_plan.rs#refuse_operation_forms	packages/core/codegen-core/src/fetch-client/operation-plan.ts#refuseOperationForms
+src/client/operation_plan.rs#has_json_body	packages/core/codegen-core/src/fetch-client/operation-plan.ts#hasJsonBody
+src/client/success_reader.rs#payload_path_of	packages/core/codegen-core/src/fetch-client/success-reader.ts#payloadPathOf
+src/client/success_plan.rs#refuse_response_headers	packages/core/codegen-core/src/fetch-client/operation-plan.ts#refuseResponseHeaders
+src/client/wire_format.rs#refuse_error_shape	packages/core/codegen-core/src/fetch-client/wire-format.ts#refuseErrorShape
+src/client/operation_plan.rs#params_members	packages/core/codegen-core/src/fetch-client/operation-plan.ts#paramsMembers
+src/client/operation_plan.rs#error_plans	packages/core/codegen-core/src/fetch-client/operation-plan.ts#errorPlans
+src/client/operation_plan.rs#plan_operation	packages/core/codegen-core/src/fetch-client/operation-plan.ts#planOperation
+src/client/success_plan.rs#success_plan	packages/core/codegen-core/src/fetch-client/operation-plan.ts#successPlan
+src/client/success_reader.rs#walk_template	packages/core/codegen-core/src/fetch-client/success-reader.ts#walkTemplate
+src/client/operation_plan.rs#refuse_header_tagged_union	packages/core/codegen-core/src/fetch-client/operation-plan.ts#refuseHeaderTaggedUnion
+src/client/operation_plan.rs#query_plan	packages/core/codegen-core/src/fetch-client/operation-plan.ts#queryPlan
+src/client/success_reader.rs#add_link_cursors	packages/core/codegen-core/src/fetch-client/success-reader.ts#addLinkCursors
+src/client/success_plan.rs#page_plan	packages/core/codegen-core/src/fetch-client/operation-plan.ts#pagePlan
+src/client/success_reader.rs#page_reader_of	packages/core/codegen-core/src/fetch-client/success-reader.ts#pageReaderOf
+src/client/success_reader.rs#header_fact	packages/core/codegen-core/src/fetch-client/success-reader.ts#headerFact
+src/client/success_reader.rs#refuse_read_slot_in_text	packages/core/codegen-core/src/fetch-client/success-reader.ts#refuseReadSlotInText
+src/client/success_reader.rs#refuse_unread_slot	packages/core/codegen-core/src/fetch-client/success-reader.ts#refuseUnreadSlot
