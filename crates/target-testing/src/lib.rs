@@ -4,7 +4,7 @@
 use std::error::Error;
 
 use seampact_ir::ContractIr;
-use seampact_target::{Generated, Refusal, TargetFailure};
+use seampact_target::{Generated, Link, Refusal, TargetFailure};
 use serde_json::{Value, json};
 
 /// The result of a test or a test helper: any failure ends the test with its message.
@@ -40,6 +40,46 @@ pub fn reference_ir_with(
     edit(&mut document)?;
 
     Ok(ContractIr::from_json_text(&document.to_string())?)
+}
+
+/// A types link for `ir`, one entry per operation except `without`, each with the references
+/// `operations/{input,output,errors}` and `<id>Input`, `<id>Output`, `<id>Errors`.
+///
+/// # Errors
+///
+/// When the link cannot be decoded.
+pub fn types_link(ir: &ContractIr, without: Option<&str>) -> TestResult<Link> {
+    let operations: serde_json::Map<String, Value> = ir
+        .operations
+        .iter()
+        .filter(|operation| Some(operation.id.as_str()) != without)
+        .map(|operation| {
+            let id = operation.id.as_str();
+
+            (
+                id.to_owned(),
+                json!({
+                    "input": module_reference("operations/input", &format!("{id}Input")),
+                    "output": module_reference("operations/output", &format!("{id}Output")),
+                    "errors": module_reference("operations/errors", &format!("{id}Errors")),
+                }),
+            )
+        })
+        .collect();
+
+    Ok(serde_json::from_value(json!({
+        "descriptor": {
+            "kind": "types",
+            "style": "typescript",
+            "schemas": {},
+            "operations": operations,
+        },
+        "location": { "kind": "relative", "path": "types" },
+    }))?)
+}
+
+fn module_reference(module: &str, export: &str) -> Value {
+    json!({ "module": module, "export": export })
 }
 
 /// The value at the JSON Pointer `pointer` of `document`.
