@@ -5,14 +5,12 @@ use seampact_family_validators::ValidatorsOptions;
 use seampact_gen_fastify::FASTIFY_FRAMEWORK;
 use seampact_ir::ContractIr;
 use seampact_target::{ImportSpecifierStyle, Refusal};
-use seampact_target_testing::{TestResult, json_at_mut, operation_index, reference_ir_with};
+use seampact_target_testing::{
+    TestResult, json_at_mut, operation_index, reference_ir, reference_ir_with,
+};
 use serde_json::json;
 
 const REFERENCE_API: &str = "tasks";
-
-fn reference_ir() -> TestResult<ContractIr> {
-    reference_ir_with(REFERENCE_API, |_| Ok(()))
-}
 
 fn module_refusals(ir: &ContractIr) -> TestResult<Vec<Refusal>> {
     let mut refusals = Vec::new();
@@ -72,7 +70,7 @@ fn the_own_validators_are_the_schemas_the_support_module_and_the_index() -> Test
         .ok_or("the Fastify framework writes no validators")?;
     let mut refusals = Vec::new();
     let own = own_validators(
-        &reference_ir()?,
+        &reference_ir(REFERENCE_API)?,
         &mut refusals,
         ValidatorsOptions::default(),
         ImportSpecifierStyle::Js,

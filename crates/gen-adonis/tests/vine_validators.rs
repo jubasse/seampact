@@ -6,7 +6,9 @@ use seampact_family_validators::{RulesMode, ValidatorsOptions};
 use seampact_gen_adonis::ADONIS_FRAMEWORK;
 use seampact_ir::ContractIr;
 use seampact_target::{ImportSpecifierStyle, Refusal};
-use seampact_target_testing::{TestResult, json_at_mut, operation_index, reference_ir_with};
+use seampact_target_testing::{
+    TestResult, json_at_mut, operation_index, reference_ir, reference_ir_with,
+};
 use serde_json::json;
 
 const REFERENCE_API: &str = "tasks";
@@ -34,13 +36,9 @@ fn file_text(own: &OwnValidators, path: &str) -> TestResult<String> {
         .ok_or_else(|| format!("no file {path}").into())
 }
 
-fn reference_ir() -> TestResult<ContractIr> {
-    reference_ir_with(REFERENCE_API, |_| Ok(()))
-}
-
 #[test]
 fn writes_each_module_the_support_module_the_wire_checks_and_the_index() -> TestResult {
-    let (own, refusals) = written(&reference_ir()?, RulesMode::Native)?;
+    let (own, refusals) = written(&reference_ir(REFERENCE_API)?, RulesMode::Native)?;
     let own = own.ok_or("no validators")?;
     let paths: Vec<&str> = own.files.iter().map(|file| file.path.as_str()).collect();
 
@@ -63,7 +61,7 @@ fn writes_each_module_the_support_module_the_wire_checks_and_the_index() -> Test
 
 #[test]
 fn native_marks_a_check_vine_has_a_rule_for_and_the_contract_checks_do_not() -> TestResult {
-    let ir = reference_ir()?;
+    let ir = reference_ir(REFERENCE_API)?;
     let (native, _) = written(&ir, RulesMode::Native)?;
     let (consistent, _) = written(&ir, RulesMode::SeampactConsistent)?;
     let native_text = file_text(&native.ok_or("no validators")?, "schemas/input.ts")?;
