@@ -73,13 +73,28 @@ pub struct OperationTypeExports {
 }
 
 /// How a client hands back a declared error or an unexpected answer.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum ClientErrorStyle {
     /// As a result the caller checks.
+    #[default]
     Result,
     /// Thrown as the client's `ContractError`.
     Throw,
+}
+
+impl ClientErrorStyle {
+    /// Every style, in the order a refusal lists them.
+    pub const ALL: [Self; 2] = [Self::Result, Self::Throw];
+
+    /// The name the `errorStyle` option writes.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Result => "result",
+            Self::Throw => "throw",
+        }
+    }
 }
 
 /// What a client provider writes: its public exports, its error style and each operation's method.
