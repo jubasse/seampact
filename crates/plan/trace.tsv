@@ -128,3 +128,4 @@ src/queries/query_plan.rs#plan_queries	packages/core/codegen-core/src/front-quer
 -	packages/core/codegen-core/src/front-queries/next-page-rule.ts#requestMember	pending: brief 2
 -	packages/core/codegen-core/src/front-queries/next-page-rule.ts#responseRoles	pending: brief 2
 -	packages/core/codegen-core/src/front-queries/next-page-rule.ts#roleSlots	pending: brief 2
+src/type_script_identifier.rs#type_script_identifier	packages/core/codegen-core/src/planned-names.ts#typeScriptIdentifier

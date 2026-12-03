@@ -20,6 +20,7 @@ pub mod refusal_code;
 pub mod routes;
 mod schema_direction;
 pub mod target_options;
+mod type_script_identifier;
 pub mod validators;
 
 pub use boundary_answers::{JSON_MEDIA_TYPE, is_answered_by_boundary};
@@ -33,3 +34,4 @@ pub use mounted_base_paths::mounted_base_paths;
 pub use not_generated_forms::{refuse_brackets_query_list, refuse_response_shape};
 pub use query_list_wire::{QueryListWire, query_list_wire_of};
 pub use schema_direction::SchemaDirection;
+pub use type_script_identifier::{internal_naming_error, type_script_identifier};

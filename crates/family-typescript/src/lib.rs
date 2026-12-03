@@ -14,9 +14,8 @@ mod union_type;
 
 pub use api_index::{IndexedModule, api_index_source};
 pub use module_specifier_literal::module_specifier_literal;
-pub use planned_names::{
-    ExportNames, declared_type_identifier, internal_naming_error, type_script_identifier,
-};
+pub use planned_names::{ExportNames, declared_type_identifier};
 pub use property_key::property_key;
+pub use seampact_plan::{internal_naming_error, type_script_identifier};
 pub use string_literal::string_literal;
 pub use union_type::{NEVER_TYPE, literal_union, union_or_never};
