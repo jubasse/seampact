@@ -1,0 +1,12 @@
+/** What a query composable returns: the last data and error of its request as refs, and `refetch` to read it again. */
+export interface QueryState<Data, Failure> {
+readonly data: Readonly<Ref<Data | undefined>>;
+readonly error: Readonly<Ref<Failure | undefined>>;
+readonly isLoading: Readonly<Ref<boolean>>;
+readonly refetch: () => void;
+}
+
+/** The caller's query composable options; `call` passes the client's call options, its `signal` aborting the read too. */
+export interface QueryCallerOptions<Operation extends AnyOperationTypes> {
+readonly call?: Operation["call"];
+}

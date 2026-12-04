@@ -1,0 +1,22 @@
+src/generate.rs#generate_vue_queries	packages/targets/codegen-vue/src/generate.ts#generateVueQueries
+src/generate.rs#queries_and_composables_files	packages/targets/codegen-vue/src/generate.ts#queriesAndComposablesFiles
+src/generate.rs#library_sources	packages/targets/codegen-vue/src/generate.ts#librarySources
+src/generate.rs#refuse_unsupported_artefacts	packages/targets/codegen-vue/src/generate.ts#refuseUnsupportedArtefacts
+src/options.rs#parse_vue_query_options	packages/targets/codegen-vue/src/options.ts#parseVueQueryOptions
+src/composable_options_parameters.rs#mutation_options_parameter	packages/targets/codegen-vue/src/composable-options-parameters.ts#mutationOptionsParameter
+src/composable_options_parameters.rs#reactive_options_parameter	packages/targets/codegen-vue/src/composable-options-parameters.ts#reactiveOptionsParameter
+src/tanstack/queries_module.rs#queries_module_source	packages/targets/codegen-vue/src/tanstack/queries-module.ts#queriesModuleSource
+src/tanstack/composables_module.rs#composable_sources	packages/targets/codegen-vue/src/tanstack/composables-module.ts#composableSources
+-	packages/targets/codegen-vue/src/tanstack/composables-module.ts#composablesModuleSource	merged: ../family-front-queries/src/tanstack_hooks_module.rs#tanstack_hooks_module_source
+src/fetch/composables_module.rs#composable_source	packages/targets/codegen-vue/src/fetch/composables-module.ts#composableSource
+src/fetch/composables_module.rs#composables_module_source	packages/targets/codegen-vue/src/fetch/composables-module.ts#composablesModuleSource
+src/pinia_colada/queries_module.rs#refreshes_resource	packages/targets/codegen-vue/src/pinia-colada/queries-module.ts#refreshesResource
+src/pinia_colada/queries_module.rs#member_sources	packages/targets/codegen-vue/src/pinia-colada/queries-module.ts#memberSources
+src/pinia_colada/queries_module.rs#query_source	packages/targets/codegen-vue/src/pinia-colada/queries-module.ts#querySource
+src/pinia_colada/queries_module.rs#infinite_source	packages/targets/codegen-vue/src/pinia-colada/queries-module.ts#infiniteSource
+src/pinia_colada/composables_module.rs#composable_sources	packages/targets/codegen-vue/src/pinia-colada/composables-module.ts#composableSources
+src/pinia_colada/queries_module.rs#factory_source	packages/targets/codegen-vue/src/pinia-colada/queries-module.ts#factorySource
+src/pinia_colada/queries_module.rs#caller_option_types_source	packages/targets/codegen-vue/src/pinia-colada/queries-module.ts#callerOptionTypesSource
+src/pinia_colada/queries_module.rs#mutation_source	packages/targets/codegen-vue/src/pinia-colada/queries-module.ts#mutationSource
+src/pinia_colada/composables_module.rs#composables_module_source	packages/targets/codegen-vue/src/pinia-colada/composables-module.ts#composablesModuleSource
+src/pinia_colada/queries_module.rs#queries_module_source	packages/targets/codegen-vue/src/pinia-colada/queries-module.ts#queriesModuleSource

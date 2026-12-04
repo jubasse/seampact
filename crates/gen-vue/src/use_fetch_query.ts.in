@@ -1,0 +1,83 @@
+// Reads on mount (at once outside a component), on a request change and on `refetch`; the read is aborted when the
+// scope is disposed and on a request change, and nothing reads after that. The request is compared by its key, so a
+// new object with the same members reads nothing.
+function useFetchQuery<Request, Data>(
+request: MaybeRefOrGetter<Request | null>,
+requestKeyOf: (request: Request) => string,
+fetcher: (request: Request, signal: AbortSignal) => Promise<Data>,
+): QueryState<Data, Error> {
+const data = shallowRef<Data | undefined>(undefined);
+const error = shallowRef<Error | undefined>(undefined);
+const isLoading = shallowRef(false);
+let reading: AbortController | undefined;
+let disposed = false;
+
+const abortReading = () => {
+reading?.abort();
+reading = undefined;
+};
+
+const read = () => {
+if (disposed) return;
+
+const current = toValue(request);
+
+abortReading();
+
+if (current === null) {
+isLoading.value = false;
+
+return;
+}
+
+const controller = new AbortController();
+
+reading = controller;
+isLoading.value = true;
+fetcher(current, controller.signal).then(
+(next) => {
+if (controller.signal.aborted) return;
+
+data.value = next;
+error.value = undefined;
+isLoading.value = false;
+},
+(rejection: unknown) => {
+if (controller.signal.aborted) return;
+
+error.value = asError(rejection);
+isLoading.value = false;
+},
+);
+};
+
+const requestKey = computed(() => {
+const current = toValue(request);
+
+return current === null ? null : requestKeyOf(current);
+});
+
+const watchRequest = () => {
+watch(
+requestKey,
+() => {
+data.value = undefined;
+error.value = undefined;
+read();
+},
+{ immediate: true },
+);
+};
+
+if (getCurrentInstance() === null) watchRequest();
+else onMounted(watchRequest);
+
+if (getCurrentScope() !== undefined) {
+onScopeDispose(() => {
+disposed = true;
+abortReading();
+});
+}
+
+return { data, error, isLoading, refetch: read };
+}

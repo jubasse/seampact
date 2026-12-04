@@ -14,6 +14,7 @@ use seampact_gen_nestjs::NESTJS;
 use seampact_gen_nextjs::NEXTJS;
 use seampact_gen_react::REACT;
 use seampact_gen_ts::TS;
+use seampact_gen_vue::VUE;
 use seampact_gen_yup::YUP;
 use seampact_gen_zod::ZOD;
 use seampact_target::Registry;
@@ -36,5 +37,6 @@ pub fn registry() -> Registry {
         &ADONIS,
         &MSW,
         &REACT,
+        &VUE,
     ])
 }
