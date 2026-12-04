@@ -1,0 +1,32 @@
+// The send of a write feature: writes run side by side and each resolves to the slice it settled; only the latest
+// writes the slice. Each call is its own attempt, so it sends one idempotency key, or the key its call options give.
+// Once the store is destroyed a write still sends, as `mutate` does, but the slice no longer changes.
+function writeSender<Request, Call, Data>(
+send: (request: Request, call: Call, attempt: object) => Promise<Data>,
+write: (slice: OperationSlice<Request, Data, Error>) => void,
+): (request: Request, call: Call) => Promise<OperationSlice<Request, Data, Error>> {
+let latest: object | undefined;
+let destroyed = false;
+
+inject(DestroyRef).onDestroy(() => {
+destroyed = true;
+});
+
+return async (request, call) => {
+const attempt = {};
+
+latest = attempt;
+if (!destroyed) write(pendingSlice(request));
+
+const slice = await new Promise<Data>((resolve) => {
+resolve(send(request, call, attempt));
+}).then(
+(data): OperationSlice<Request, Data, Error> => succeededSlice(request, data),
+(rejection: unknown) => failedSlice(request, asError(rejection)),
+);
+
+if (latest === attempt && !destroyed) write(slice);
+
+return slice;
+};
+}

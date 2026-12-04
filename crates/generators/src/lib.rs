@@ -6,6 +6,7 @@
 use seampact_family_fetch_client::AXIOS;
 use seampact_family_node_server::{EXPRESS, HONO};
 use seampact_gen_adonis::ADONIS;
+use seampact_gen_angular::ANGULAR;
 use seampact_gen_class_validator::CLASS_VALIDATOR;
 use seampact_gen_fastify::FASTIFY;
 use seampact_gen_fetch::FETCH;
@@ -38,5 +39,6 @@ pub fn registry() -> Registry {
         &MSW,
         &REACT,
         &VUE,
+        &ANGULAR,
     ])
 }
