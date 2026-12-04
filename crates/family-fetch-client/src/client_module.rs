@@ -1,7 +1,7 @@
 //! The client module: a plan per operation, the `Client` interface typed from the types link, and
 //! `createClient`.
 
-use seampact_family_typescript::{property_key, string_literal};
+use seampact_family_typescript::{ImportClause, import_statement, property_key, string_literal};
 use seampact_js::cmp_utf16;
 use seampact_json::stringify_json;
 use seampact_plan::client::{PlannedOperation, SuccessPlan};
@@ -94,9 +94,9 @@ pub fn client_module_source(
                 ImportSpecifierStyle::default(),
             );
 
-            format!(
-                "import type * as {} from \"{specifier}\";",
-                type_namespace_name(module)
+            import_statement(
+                ImportClause::TypeNamespace(&type_namespace_name(module)),
+                &specifier,
             )
         })
         .collect();

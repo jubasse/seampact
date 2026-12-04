@@ -1,7 +1,7 @@
 //! The handler map module of an api.
 
 use indexmap::IndexSet;
-use seampact_family_typescript::{ExportNames, string_literal};
+use seampact_family_typescript::{ExportNames, ImportClause, import_statement, string_literal};
 use seampact_ir::ContractIr;
 use seampact_json::{JsonValue, stringify_json};
 use seampact_target::{
@@ -80,9 +80,9 @@ pub fn handler_map_declarations(
         format!(
             "import type {{ HandlerBindings, ResponseSettings }} from \"{SERVER_RUNTIME_PACKAGE}\";"
         ),
-        format!(
-            "import type * as Handlers from \"{}\";",
-            relative_module_specifier(framework_module, HANDLERS_MODULE, style)
+        import_statement(
+            ImportClause::TypeNamespace("Handlers"),
+            &relative_module_specifier(framework_module, HANDLERS_MODULE, style),
         ),
         String::new(),
         "/** The handler objects of the api, keyed by their interface's name. */".to_owned(),
