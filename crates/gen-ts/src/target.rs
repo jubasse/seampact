@@ -1,10 +1,11 @@
 //! The `ts` target as the registry holds it: its metadata, its types descriptor and its files.
 
 use seampact_ir::{ContractIr, IR_REVISION, IR_VERSION, IrSupport};
+use seampact_json::JsonValue;
 use seampact_target::{
     ArtefactDeclaration, ArtefactId, Descriptor, DescriptorSet, GenerateInput, Generated, LinkKind,
     LinkOffers, LinkStyle, NoOptions, RefusalCodeLists, TargetDefinition, TargetFailure, TargetId,
-    TargetMetadata, TargetRole,
+    TargetMetadata, TargetRole, parse_no_options,
 };
 
 use crate::generate::generate_types;
@@ -53,6 +54,10 @@ impl TargetDefinition for TypesTarget {
 
     fn metadata(&self) -> &TargetMetadata {
         &METADATA
+    }
+
+    fn parse_options(&self, raw: Option<&JsonValue>) -> Result<NoOptions, TargetFailure> {
+        parse_no_options(raw).map_err(TargetFailure::from)
     }
 
     fn generate(&self, input: &GenerateInput<'_, NoOptions>) -> Result<Generated, TargetFailure> {

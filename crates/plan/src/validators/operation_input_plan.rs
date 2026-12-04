@@ -8,6 +8,7 @@ use seampact_target::{
     refuse_unknown_value_at, require_name,
 };
 
+use crate::validators::prototype_wire_name::refuse_prototype_wire_name;
 use crate::validators::type_plan::{PlanContext, plan_type_use};
 use crate::validators::{FieldPlan, ObjectPlan, TypePlan, UnknownKeys, ValidatorsLayout};
 use crate::{SchemaDirection, refuse_duplicate_headers};
@@ -190,6 +191,8 @@ fn params_object(
             ));
         }
 
+        refuse_prototype_wire_name(&param.name, &param_location, context.refusals);
+
         fields.push(FieldPlan {
             key: key_form.of(&param.name),
             r#type: plan_type_use(&param.r#type, &param_location.below(&["type"]), context)?,
@@ -253,6 +256,12 @@ fn body_plan(
     let mut proof_fields = Vec::with_capacity(proofs.len());
 
     for (index, proof) in proofs.iter().enumerate() {
+        refuse_prototype_wire_name(
+            &proof.name,
+            &location.below_index("proofs", index),
+            context.refusals,
+        );
+
         proof_fields.push(FieldPlan {
             key: proof.name.clone(),
             r#type: plan_type_use(

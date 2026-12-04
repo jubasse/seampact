@@ -11,7 +11,7 @@ use seampact_family_front_queries::{
     operation_type, operation_types_source, plan_forms, resource_type_source, result_expression,
     settings_type_source, stale_time_member,
 };
-use seampact_family_typescript::{property_key, string_literal};
+use seampact_family_typescript::{ImportClause, import_statement, property_key, string_literal};
 use seampact_plan::queries::{QueryForm, QueryOperation, QueryPlan};
 use seampact_plan::target_options::{FrontErrors, InvalidateMode, StaleTimeMode};
 
@@ -344,11 +344,10 @@ pub fn queries_module_source(
             "import {{ {} }} from \"{PINIA_COLADA_MODULE}\";",
             colada_names.join(", ")
         ),
-        format!("import {{ {client_names} }} from \"{}\";", imports.client),
-        format!(
-            "import {{ {} }} from \"{}\";",
-            runtime_names.join(", "),
-            imports.runtime
+        import_statement(ImportClause::Named(client_names), &imports.client),
+        import_statement(
+            ImportClause::Named(&runtime_names.join(", ")),
+            &imports.runtime,
         ),
     ];
     let mut parts = vec![

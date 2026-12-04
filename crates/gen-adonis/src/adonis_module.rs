@@ -6,7 +6,7 @@ use seampact_family_node_server::{
     FrameworkModuleInput, SERVER_RUNTIME_PACKAGE, handler_interface_name, largest_body_limit,
     operation_identifier, response_settings_json,
 };
-use seampact_family_typescript::{ExportNames, string_literal};
+use seampact_family_typescript::{ExportNames, jsdoc_text, string_literal};
 use seampact_json::{JsonValue, stringify_json};
 use seampact_target::{IrLocation, Refusal, TargetFailure};
 
@@ -96,7 +96,7 @@ pub fn adonis_module_source(
 
             format!(
                 "/** The validated input of '{}': `{name}.input(ctx)`. */\nexport const {name} = boundary.operation<Parameters<Handlers.{}[{}]>[0]>({});",
-                entry.id,
+                jsdoc_text(&entry.id),
                 entry.endpoints,
                 string_literal(&entry.operation),
                 string_literal(&entry.id)

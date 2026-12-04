@@ -127,16 +127,18 @@ impl ToolRun<'_> {
 
         let packages = self.subject.first_party_packages();
         let root_text = root.as_str();
-        let stdout = with_short_ids(
+        let stdout = short_ids_of_family_case(
+            cli_case,
             &without_rust_version(&transcript.stdout.replace(root_text, ROOT_TOKEN)),
             &packages,
         );
-        let stderr = with_short_ids(
+        let stderr = short_ids_of_family_case(
+            cli_case,
             &without_rust_version(&transcript.stderr.replace(root_text, ROOT_TOKEN)),
             &packages,
         );
-        let expected_stdout = with_short_ids(&expected.stdout, &packages);
-        let expected_stderr = with_short_ids(&expected.stderr, &packages);
+        let expected_stdout = short_ids_of_family_case(cli_case, &expected.stdout, &packages);
+        let expected_stderr = short_ids_of_family_case(cli_case, &expected.stderr, &packages);
         let removed = in_utf16_order(&transcript.removed);
 
         let short_id_of = |package_name: &str| self.subject.target_short_id(package_name);
@@ -657,6 +659,20 @@ fn in_utf16_order(paths: &[String]) -> Vec<String> {
     sorted
 }
 
+/// `text` with the first-party package names as short ids when `cli_case` runs a family, whose
+/// 1.x package the TypeScript side names; any other case keeps both sides as written.
+fn short_ids_of_family_case(
+    cli_case: &CliCase,
+    text: &str,
+    packages: &[(String, String)],
+) -> String {
+    if cli_case.is_family() {
+        return with_short_ids(text, packages);
+    }
+
+    text.to_owned()
+}
+
 #[cfg(test)]
 mod tests {
     use camino::Utf8PathBuf;
@@ -682,6 +698,21 @@ mod tests {
             cache_directory: ".cache".to_owned(),
             allow_local: None,
         }
+    }
+
+    #[test]
+    fn a_family_case_compares_package_names_as_short_ids_and_another_case_as_written() {
+        let packages = [("@seampact/codegen-ts".to_owned(), "ts".to_owned())];
+        let text = "linked @seampact/codegen-ts\n";
+
+        assert_eq!(
+            short_ids_of_family_case(&family_case("cli/family-ts-tasks"), text, &packages),
+            "linked ts\n"
+        );
+        assert_eq!(
+            short_ids_of_family_case(&family_case("cli/generate-documents-app"), text, &packages),
+            text
+        );
     }
 
     fn answer_with_stderr(stderr: &str) -> Transcript {

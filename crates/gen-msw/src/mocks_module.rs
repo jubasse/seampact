@@ -2,7 +2,7 @@
 //! `createMocks`.
 
 use seampact_family_fetch_client::type_namespace_name;
-use seampact_family_typescript::property_key;
+use seampact_family_typescript::{ImportClause, import_statement, jsdoc_text, property_key};
 use seampact_js::cmp_utf16;
 use seampact_json::stringify_json;
 use seampact_plan::routes::compare_route_specificity;
@@ -80,9 +80,9 @@ pub fn mocks_module_source(
             ImportSpecifierStyle::default(),
         );
 
-        format!(
-            "import type * as {} from \"{specifier}\";",
-            type_namespace_name(module)
+        import_statement(
+            ImportClause::TypeNamespace(&type_namespace_name(module)),
+            &specifier,
         )
     }));
     import_lines.push(format!(
@@ -138,12 +138,11 @@ fn mocks_interface_source(
     let members: Vec<String> = operations
         .iter()
         .map(|operation| {
-            let route = format!(
+            let route = jsdoc_text(&format!(
                 "{} {}",
                 operation.plan.method.to_uppercase(),
                 operation.plan.route
-            )
-            .replace("*/", "*\\/");
+            ));
 
             format!(
                 "/** `{route}` */\nreadonly {}: {};",

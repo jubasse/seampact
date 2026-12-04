@@ -82,7 +82,13 @@ fn refuse_no_pairs(
 pub fn parse_angular_query_options(
     raw: Option<&JsonValue>,
 ) -> Result<AngularQueryOptions, TargetFailure> {
-    let parsed = parse_front_query_options(raw, &ANGULAR_FRAMEWORK, &ANGULAR_OPTIONS_SPEC)?;
+    // Absent options read as `{}`, so a missing `query` is refused by its own code.
+    let absent = JsonValue::object([]);
+    let parsed = parse_front_query_options(
+        Some(raw.unwrap_or(&absent)),
+        &ANGULAR_FRAMEWORK,
+        &ANGULAR_OPTIONS_SPEC,
+    )?;
 
     if parsed.query != FETCH_LIBRARY {
         return Err(InternalError::new(format!(

@@ -4,7 +4,8 @@
 
 use indexmap::{IndexMap, IndexSet};
 use seampact_family_typescript::{
-    internal_naming_error, string_literal, type_script_identifier, union_or_never,
+    ImportClause, import_statement, internal_naming_error, string_literal, type_script_identifier,
+    union_or_never,
 };
 use seampact_ir::{Access, ContractIr, Identity, Operation, Principal};
 use seampact_naming::{Role, derive_name};
@@ -90,11 +91,7 @@ pub fn import_line(names: &[&str], from: &str, body: &str) -> String {
         .filter(|name| uses_word(body, name))
         .collect();
 
-    format!(
-        "import type {{ {} }} from {};",
-        used.join(", "),
-        seampact_family_typescript::module_specifier_literal(from)
-    )
+    import_statement(ImportClause::TypeNamed(&used.join(", ")), from)
 }
 
 // `new RegExp("\\b" + name + "\\b").test(body)` for a name of word characters.

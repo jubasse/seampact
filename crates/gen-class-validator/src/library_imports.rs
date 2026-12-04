@@ -2,7 +2,7 @@
 //! decorators are rendered, and the import lines that bring them in.
 
 use indexmap::IndexSet;
-use seampact_family_typescript::module_specifier_literal;
+use seampact_family_typescript::{ImportClause, import_statement};
 
 const TRANSFORMER_PACKAGE: &str = "class-transformer";
 const VALIDATOR_PACKAGE: &str = "class-validator";
@@ -52,11 +52,7 @@ fn import_line(names: &IndexSet<&'static str>, module: &str) -> String {
 
     sorted.sort_unstable();
 
-    format!(
-        "import {{ {} }} from {};",
-        sorted.join(", "),
-        module_specifier_literal(module)
-    )
+    import_statement(ImportClause::Named(&sorted.join(", ")), module)
 }
 
 #[cfg(test)]

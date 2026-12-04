@@ -4,6 +4,7 @@
 
 use std::collections::HashMap;
 
+use seampact_family_typescript::{ImportClause, import_statement};
 use seampact_ir::{ContractIr, UrlForm};
 use seampact_plan::headers::identity_response_header_refusals;
 use seampact_plan::mounted_base_paths;
@@ -245,6 +246,9 @@ fn class_validator_imports(
     vec![
         "import { plainToInstance } from \"class-transformer\";".to_owned(),
         "import { getMetadataStorage, validate } from \"class-validator\";".to_owned(),
-        format!("import {{ STRICT_VALIDATION_OPTIONS }} from \"{options_module}\";"),
+        import_statement(
+            ImportClause::Named("STRICT_VALIDATION_OPTIONS"),
+            &options_module,
+        ),
     ]
 }

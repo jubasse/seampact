@@ -3,7 +3,7 @@
 //! returns per operation the fetcher its hook or composable calls. It has no keys and imports no
 //! framework, so server code reads its data with it.
 
-use seampact_family_typescript::{property_key, string_literal};
+use seampact_family_typescript::{ImportClause, import_statement, property_key, string_literal};
 use seampact_plan::queries::{QueryForm, QueryOperation, QueryPlan};
 use seampact_plan::target_options::FrontErrors;
 
@@ -56,11 +56,10 @@ pub fn fetch_queries_module_source(
     };
     let mut parts = vec![
         [
-            format!("import {{ {client_names} }} from \"{}\";", imports.client),
-            format!(
-                "import {{ {} }} from \"{}\";",
-                runtime_names.join(", "),
-                imports.runtime
+            import_statement(ImportClause::Named(client_names), &imports.client),
+            import_statement(
+                ImportClause::Named(&runtime_names.join(", ")),
+                &imports.runtime,
             ),
         ]
         .join("\n"),

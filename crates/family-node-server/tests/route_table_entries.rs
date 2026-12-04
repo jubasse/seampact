@@ -525,6 +525,27 @@ fn shapes_the_output_schemas_as_objects_of_leaves_refs_and_arrays() -> TestResul
 }
 
 #[test]
+fn an_output_property_named_proto_is_refused_instead_of_written_as_a_plain_key() -> TestResult {
+    let ir = edited(|document| {
+        *json_at_mut(document, "/schemas/Health/properties/0/name")? = json!("__proto__");
+
+        Ok(())
+    })?;
+    let mut refusals = Vec::new();
+
+    output_shapes(&ir, &mut refusals);
+
+    assert_eq!(refusals.len(), 1);
+    assert_eq!(refusals[0].code, "wire.name.proto.unsupported");
+    assert_eq!(
+        refusals[0].member.as_deref(),
+        Some("/schemas/Health/properties/0")
+    );
+
+    Ok(())
+}
+
+#[test]
 fn an_output_schema_that_is_not_an_object_or_a_property_that_is_opaque_is_refused() -> TestResult {
     let ir = edited(|document| {
         *json_at_mut(document, "/schemas/Health/properties/0/type")? = json!({ "kind": "opaque", "reason": "kept as sent", "origin": { "layer": "api", "pointer": "/schemas/Health" } });

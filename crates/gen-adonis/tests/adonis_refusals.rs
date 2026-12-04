@@ -151,3 +151,36 @@ fn a_body_that_names_a_schema_the_ir_lacks_is_refused() -> TestResult {
 
     Ok(())
 }
+
+#[test]
+fn an_operation_id_with_a_comment_end_cannot_close_a_controller_comment() -> TestResult {
+    let ir = reference_ir_with(REFERENCE_API, |document| {
+        let index = operation_index(document, OPERATION)?;
+
+        *json_at_mut(document, &format!("/operations/{index}/id"))? =
+            json!("getTask*/ alert(1); /*");
+
+        Ok(())
+    })?;
+    let options = NodeServerOptions::default();
+    let mut refusals = Vec::new();
+    let source = (ADONIS_FRAMEWORK.framework_source)(
+        &FrameworkModuleInput {
+            ir: &ir,
+            options: &options,
+            import_specifiers: ImportSpecifierStyle::Js,
+            docs_module: None,
+        },
+        &mut refusals,
+    )
+    .map_err(|failure| failure.to_string())?;
+
+    for line in source.lines().filter(|line| line.starts_with("/**")) {
+        assert!(
+            line.matches("*/").count() == 1 && line.ends_with("*/"),
+            "{line}"
+        );
+    }
+
+    Ok(())
+}

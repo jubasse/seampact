@@ -3,6 +3,7 @@
 //! operation input as plain data.
 
 use indexmap::{IndexMap, IndexSet};
+use seampact_family_typescript::{ImportClause, import_statement};
 use seampact_family_validators::{
     ModuleSource, OPERATION_INPUT_MODULE, WIRE_CHECKS_MODULE, WIRE_CHECKS_SOURCE, index_file,
     module_contents, module_path, schema_module, validators_descriptor,
@@ -136,10 +137,8 @@ pub fn own_validators_files(
         };
         let specifier =
             relative_module_specifier(&module_path(module), library.support_module(), style);
-        let adapter_import = format!(
-            "import {{ {} }} from \"{specifier}\";",
-            library.adapter_export()
-        );
+        let adapter_import =
+            import_statement(ImportClause::Named(library.adapter_export()), &specifier);
 
         if let Some(contents) = module_contents(module, &source, &adapter_import, style) {
             files.push(GeneratedFile {

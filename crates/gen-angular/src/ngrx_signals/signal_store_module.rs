@@ -11,7 +11,7 @@
 use std::collections::HashSet;
 
 use seampact_family_front_queries::{AS_ERROR_SOURCE, operation_type};
-use seampact_family_typescript::string_literal;
+use seampact_family_typescript::{ImportClause, import_statement, jsdoc_text, string_literal};
 use seampact_plan::queries::{QueryForm, QueryOperation, QueryPlan};
 use seampact_plan::refusal_code::NAMES_COLLISION;
 use seampact_target::{Refusal, TargetFailure};
@@ -148,22 +148,21 @@ pub fn signal_store_module_source(
         ));
     }
 
-    import_lines.push(format!(
-        "import type {{ {api}Operations }} from \"{}\";",
-        imports.queries
+    import_lines.push(import_statement(
+        ImportClause::TypeNamed(&format!("{api}Operations")),
+        &imports.queries,
     ));
 
     if !runtime_names.is_empty() {
-        import_lines.push(format!(
-            "import {{ {} }} from \"{}\";",
-            runtime_names.join(", "),
-            imports.runtime
+        import_lines.push(import_statement(
+            ImportClause::Named(&runtime_names.join(", ")),
+            &imports.runtime,
         ));
     }
 
-    import_lines.push(format!(
-        "import {{ {api}Api }} from \"{}\";",
-        imports.service
+    import_lines.push(import_statement(
+        ImportClause::Named(&format!("{api}Api")),
+        &imports.service,
     ));
 
     let mut parts = vec![
@@ -233,7 +232,7 @@ fn feature_source(operation: &QueryOperation, api: &str) -> Result<String, Targe
 
     Ok(format!(
         "/**\n * The feature of {}, to compose into the app's `signalStore`: the state slice `{base}`\n * and `{method}`, which {what}.\n * It resolves to the slice its call settled.\n */\nexport function {FEATURE_PREFIX}{}({options_parameter}) {{\nreturn signalStoreFeature(\nngrxWithState<{{ {base}: {slice_type} }}>({{ {base}: IDLE_SLICE }}),\nngrxWithMethods((store, api = inject({api}Api)) => {{\nconst send = {sender};\n\nreturn {{\n{method}: (request: {types}[\"request\"], {call_parameter}): Promise<{slice_type}> => send(request, call),\n}};\n}}),\n);\n}}",
-        string_literal(operation.operation_id.as_str()),
+        jsdoc_text(&string_literal(operation.operation_id.as_str())),
         pascal_name(operation)?
     ))
 }

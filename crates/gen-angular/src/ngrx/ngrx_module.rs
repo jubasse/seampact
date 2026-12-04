@@ -9,7 +9,9 @@
 use std::collections::HashSet;
 
 use seampact_family_front_queries::{AS_ERROR_SOURCE, operation_type};
-use seampact_family_typescript::{property_key, string_literal};
+use seampact_family_typescript::{
+    ImportClause, import_statement, jsdoc_text, property_key, string_literal,
+};
 use seampact_plan::queries::{QueryForm, QueryOperation, QueryPlan};
 use seampact_plan::refusal_code::NAMES_COLLISION;
 use seampact_target::{Refusal, TargetFailure};
@@ -182,23 +184,22 @@ pub fn ngrx_module_source(
             .to_owned(),
         r#"import { createActionGroup, props } from "@ngrx/store";"#.to_owned(),
         format!("import {{ {} }} from \"rxjs\";", rxjs_names.join(", ")),
-        format!(
-            "import type {{ {api}Operations }} from \"{}\";",
-            imports.queries
+        import_statement(
+            ImportClause::TypeNamed(&format!("{api}Operations")),
+            &imports.queries,
         ),
     ];
 
     if !runtime_names.is_empty() {
-        import_lines.push(format!(
-            "import {{ {} }} from \"{}\";",
-            runtime_names.join(", "),
-            imports.runtime
+        import_lines.push(import_statement(
+            ImportClause::Named(&runtime_names.join(", ")),
+            &imports.runtime,
         ));
     }
 
-    import_lines.push(format!(
-        "import {{ {api}Api }} from \"{}\";",
-        imports.service
+    import_lines.push(import_statement(
+        ImportClause::Named(&format!("{api}Api")),
+        &imports.service,
     ));
 
     let mut parts = vec![
@@ -288,9 +289,10 @@ fn action_group_source(group: &ActionGroup<'_>, api: &str) -> String {
         })
         .collect();
     let source = string_literal(&group.source);
+    let documented_source = jsdoc_text(&source);
 
     format!(
-        "/** The actions of {source}: per operation the call to send, its success with the data and its failure with the error. */\nexport const {} = createActionGroup({{\nsource: {source},\nevents: {{\n{}\n}},\n}});",
+        "/** The actions of {documented_source}: per operation the call to send, its success with the data and its failure with the error. */\nexport const {} = createActionGroup({{\nsource: {source},\nevents: {{\n{}\n}},\n}});",
         group.name,
         events.join("\n")
     )
