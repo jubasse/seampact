@@ -1,6 +1,6 @@
 //! Free text written inside a `/** ... */` comment.
 
-/// `text` safe inside a JSDoc comment: `*/` becomes `*\/`, so the text cannot close the comment.
+/// `text` safe inside a `JSDoc` comment: `*/` becomes `*\/`, so the text cannot close the comment.
 ///
 /// Line breaks stay as they are: a block comment may span lines.
 #[must_use]

@@ -1,7 +1,7 @@
 //! The TypeScript printing basics two or more generator families share.
 //!
 //! The planned type names and the export names of a module, the api's `index.ts`, object keys
-//! and module specifiers, import lines, JSDoc text, string literals and union types, each written
+//! and module specifiers, import lines, `JSDoc` text, string literals and union types, each written
 //! as the TypeScript families write them.
 
 mod api_index;
