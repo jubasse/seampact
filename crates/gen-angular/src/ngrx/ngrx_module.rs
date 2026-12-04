@@ -9,7 +9,7 @@
 use std::collections::HashSet;
 
 use seampact_family_front_queries::{AS_ERROR_SOURCE, operation_type};
-use seampact_family_typescript::{property_key, string_literal};
+use seampact_family_typescript::{ImportClause, import_statement, property_key, string_literal};
 use seampact_plan::queries::{QueryForm, QueryOperation, QueryPlan};
 use seampact_plan::refusal_code::NAMES_COLLISION;
 use seampact_target::{Refusal, TargetFailure};
@@ -182,23 +182,22 @@ pub fn ngrx_module_source(
             .to_owned(),
         r#"import { createActionGroup, props } from "@ngrx/store";"#.to_owned(),
         format!("import {{ {} }} from \"rxjs\";", rxjs_names.join(", ")),
-        format!(
-            "import type {{ {api}Operations }} from \"{}\";",
-            imports.queries
+        import_statement(
+            ImportClause::TypeNamed(&format!("{api}Operations")),
+            &imports.queries,
         ),
     ];
 
     if !runtime_names.is_empty() {
-        import_lines.push(format!(
-            "import {{ {} }} from \"{}\";",
-            runtime_names.join(", "),
-            imports.runtime
+        import_lines.push(import_statement(
+            ImportClause::Named(&runtime_names.join(", ")),
+            &imports.runtime,
         ));
     }
 
-    import_lines.push(format!(
-        "import {{ {api}Api }} from \"{}\";",
-        imports.service
+    import_lines.push(import_statement(
+        ImportClause::Named(&format!("{api}Api")),
+        &imports.service,
     ));
 
     let mut parts = vec![

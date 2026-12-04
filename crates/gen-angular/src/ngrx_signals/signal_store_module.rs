@@ -11,7 +11,7 @@
 use std::collections::HashSet;
 
 use seampact_family_front_queries::{AS_ERROR_SOURCE, operation_type};
-use seampact_family_typescript::string_literal;
+use seampact_family_typescript::{ImportClause, import_statement, string_literal};
 use seampact_plan::queries::{QueryForm, QueryOperation, QueryPlan};
 use seampact_plan::refusal_code::NAMES_COLLISION;
 use seampact_target::{Refusal, TargetFailure};
@@ -148,22 +148,21 @@ pub fn signal_store_module_source(
         ));
     }
 
-    import_lines.push(format!(
-        "import type {{ {api}Operations }} from \"{}\";",
-        imports.queries
+    import_lines.push(import_statement(
+        ImportClause::TypeNamed(&format!("{api}Operations")),
+        &imports.queries,
     ));
 
     if !runtime_names.is_empty() {
-        import_lines.push(format!(
-            "import {{ {} }} from \"{}\";",
-            runtime_names.join(", "),
-            imports.runtime
+        import_lines.push(import_statement(
+            ImportClause::Named(&runtime_names.join(", ")),
+            &imports.runtime,
         ));
     }
 
-    import_lines.push(format!(
-        "import {{ {api}Api }} from \"{}\";",
-        imports.service
+    import_lines.push(import_statement(
+        ImportClause::Named(&format!("{api}Api")),
+        &imports.service,
     ));
 
     let mut parts = vec![
