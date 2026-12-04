@@ -42,7 +42,7 @@ src/parse_options.rs#parse_options	packages/core/codegen-core/src/no-options.ts#
 src/parse_options.rs#refusal_of	packages/core/codegen-core/src/no-options.ts#refuseUnknownOption
 src/no_options.rs#parse_no_options	packages/core/codegen-core/src/no-options.ts#parseNoOptions
 src/no_options.rs#unknown_option_refusal	packages/core/codegen-core/src/no-options.ts#refuseUnknownOption
--	packages/core/codegen-core/src/no-options.ts#describeValue	skip: serde names the value kind in its own message
+src/no_options.rs#value_kind	packages/core/codegen-core/src/no-options.ts#describeValue
 -	packages/core/spec/src/compatibility/index.ts#isOneOf	skip: serde reads each style and kind into its enum
 src/compatibility.rs#check_styles	packages/core/spec/src/compatibility/index.ts#oneOf
 src/compatibility.rs#check_styles	packages/core/spec/src/compatibility/index.ts#targetOf
