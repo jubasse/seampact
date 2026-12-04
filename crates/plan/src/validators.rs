@@ -7,6 +7,7 @@
 mod integer_step;
 mod layout;
 mod operation_input_plan;
+mod prototype_wire_name;
 mod scalar_plan;
 mod schema_plan;
 mod type_plan;
@@ -15,6 +16,7 @@ mod wire_name_check;
 
 pub use layout::ValidatorsLayout;
 pub use operation_input_plan::{BodyPlan, OperationInputPlan};
+pub use prototype_wire_name::refuse_prototype_wire_name;
 pub use schema_plan::{SchemaPlan, SchemasById};
 pub use type_plan::{
     FieldPlan, ObjectPlan, ScalarBase, ScalarCheck, ScalarPlan, StringFormat, TypePlan, UnknownKeys,

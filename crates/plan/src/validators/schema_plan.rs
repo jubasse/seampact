@@ -11,6 +11,7 @@ use seampact_target::{
 };
 
 use crate::SchemaDirection;
+use crate::validators::prototype_wire_name::refuse_prototype_wire_name;
 use crate::validators::type_plan::{PlanContext, plan_type_use, referenced_schemas};
 use crate::validators::{FieldPlan, ObjectPlan, UnknownKeys, ValidatorsLayout};
 
@@ -131,6 +132,7 @@ fn property_field(
     context: &mut PlanContext<'_>,
 ) -> Result<FieldPlan, TargetFailure> {
     refuse_property_forms(property, location, context.refusals);
+    refuse_prototype_wire_name(&property.name, location, context.refusals);
 
     // A nullable opaque property moves its `nullable` back onto the type use it holds for
     // (ADR 0003 section 2).

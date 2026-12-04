@@ -101,3 +101,41 @@ fn the_own_validators_are_the_schemas_the_support_module_and_the_index() -> Test
 
     Ok(())
 }
+
+#[test]
+fn a_wire_name_that_would_set_the_prototype_is_refused_instead_of_written_unchecked() -> TestResult
+{
+    let ir = reference_ir_with(REFERENCE_API, |document| {
+        *json_at_mut(document, "/schemas/Task/properties/1/name")? = json!("__proto__");
+
+        Ok(())
+    })?;
+    let own_validators = FASTIFY_FRAMEWORK
+        .own_validators
+        .ok_or("the Fastify framework writes no validators")?;
+    let mut refusals = Vec::new();
+    let outcome = own_validators(
+        &ir,
+        &mut refusals,
+        ValidatorsOptions::default(),
+        ImportSpecifierStyle::Js,
+    );
+    let refused_codes: Vec<&str> = match &outcome {
+        Err(seampact_target::TargetFailure::Refused(refused)) => refused
+            .0
+            .iter()
+            .map(|refusal| refusal.code.as_str())
+            .collect(),
+        _ => refusals
+            .iter()
+            .map(|refusal| refusal.code.as_str())
+            .collect(),
+    };
+
+    assert!(
+        refused_codes.contains(&"wire.name.proto.unsupported"),
+        "{refused_codes:?}"
+    );
+
+    Ok(())
+}

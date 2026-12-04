@@ -2,6 +2,7 @@
 //! or to render.
 
 use seampact_ir::{ContractIr, Schema, TypeUse};
+use seampact_plan::validators::refuse_prototype_wire_name;
 use seampact_target::{
     IrLocation, NotGeneratedForm, Refusal, refuse_not_generated_yet, refuse_unknown_value_at,
 };
@@ -102,6 +103,8 @@ pub fn output_shapes(ir: &ContractIr, refusals: &mut Vec<Refusal>) -> SourceValu
             .enumerate()
             .map(|(index, property)| {
                 let property_location = location.below_index("properties", index);
+
+                refuse_prototype_wire_name(&property.name, &property_location, refusals);
 
                 (
                     property.name.as_str(),

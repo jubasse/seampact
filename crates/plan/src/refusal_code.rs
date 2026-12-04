@@ -63,6 +63,9 @@ pub const FORMAT_UNRESOLVED: &str = "format.unresolved";
 /// A response whose shape has no success shape in its format.
 pub const FORMAT_SUCCESS_SHAPE: &str = "format.success.shape";
 
+/// A wire name `__proto__`, which a generated object literal cannot hold as a plain key.
+pub const WIRE_NAME_PROTO_UNSUPPORTED: &str = "wire.name.proto.unsupported";
+
 /// A query param with no wire form.
 pub const QUERY_WIRE_MISSING: &str = "query.wire.missing";
 
@@ -111,6 +114,7 @@ pub const ALL: &[&str] = &[
     PAGING_DEFAULT_LIMIT_MISSING,
     FORMAT_UNRESOLVED,
     FORMAT_SUCCESS_SHAPE,
+    WIRE_NAME_PROTO_UNSUPPORTED,
     QUERY_WIRE_MISSING,
     PAGING_RESPONSE_META_UNPLACED,
     SUCCESS_PAYLOAD_COUNT,
