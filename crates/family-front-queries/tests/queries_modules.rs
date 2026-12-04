@@ -392,3 +392,49 @@ fn a_framework_writes_its_queries_units_and_an_index_that_names_them_and_the_run
         "export * from \"./queries\";\nexport type { PlainHeaders, WithPlainHeaders } from \"./query-runtime\";\n"
     );
 }
+
+const HOSTILE_PATH: &str = "../a\"; x(); //";
+const HOSTILE_LITERAL: &str = r#""../a\"; x(); //""#;
+
+#[test]
+fn a_link_path_with_a_quote_stays_inside_every_import_literal() -> TestResult {
+    let plan = plan_of("tasks")?;
+    let queries_imports = QueriesImports {
+        client: HOSTILE_PATH.to_owned(),
+        runtime: HOSTILE_PATH.to_owned(),
+    };
+    let units_imports = UnitsImports {
+        client: HOSTILE_PATH.to_owned(),
+        queries: HOSTILE_PATH.to_owned(),
+        runtime: HOSTILE_PATH.to_owned(),
+    };
+    let hooks = TanstackHooks {
+        module: "@tanstack/react-query",
+        extra_imports: stub_extra_imports,
+        unit_sources: stub_unit_sources,
+    };
+    let fetch_options = FetchQueriesOptions {
+        errors: FrontErrors::Throw,
+    };
+    let sources = [
+        tanstack_queries_module_source(
+            &plan,
+            TANSTACK_OPTIONS,
+            "tasks",
+            &queries_imports,
+            &ADAPTER,
+        ),
+        fetch_queries_module_source(&plan, fetch_options, &queries_imports),
+        tanstack_hooks_module_source(&plan, &REACT_LIKE, &hooks, None, &units_imports),
+    ];
+
+    for source in sources {
+        assert!(
+            source.contains(&format!("from {HOSTILE_LITERAL};")),
+            "{source}"
+        );
+        assert!(!source.contains(&format!("from \"{HOSTILE_PATH}\"")));
+    }
+
+    Ok(())
+}

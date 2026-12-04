@@ -3,7 +3,7 @@
 //! `create<Api>Queries`, which returns `keys` and an options factory per operation. It imports no
 //! hook, so server code prefetches with it.
 
-use seampact_family_typescript::{property_key, string_literal};
+use seampact_family_typescript::{ImportClause, import_statement, property_key, string_literal};
 use seampact_plan::queries::{QueryForm, QueryOperation, QueryPlan};
 use seampact_plan::target_options::{FrontErrors, InvalidateMode, StaleTimeMode};
 
@@ -122,16 +122,14 @@ pub fn tanstack_queries_module_source(
     };
     let mut parts = vec![
         [
-            format!(
-                "import {{ {} }} from \"{}\";",
-                tanstack_names.join(", "),
-                adapter.module
+            import_statement(
+                ImportClause::Named(&tanstack_names.join(", ")),
+                adapter.module,
             ),
-            format!("import {{ {client_names} }} from \"{}\";", imports.client),
-            format!(
-                "import {{ {} }} from \"{}\";",
-                runtime_names.join(", "),
-                imports.runtime
+            import_statement(ImportClause::Named(client_names), &imports.client),
+            import_statement(
+                ImportClause::Named(&runtime_names.join(", ")),
+                &imports.runtime,
             ),
         ]
         .join("\n"),

@@ -3,6 +3,7 @@
 //! each options factory. What every framework shares is here; a framework gives its package, its
 //! extra imports and the lines of one operation's function.
 
+use seampact_family_typescript::{ImportClause, import_statement};
 use seampact_plan::queries::{QueryOperation, QueryPlan};
 
 use crate::front_framework::FrontFramework;
@@ -72,21 +73,19 @@ pub fn tanstack_hooks_module_source(
         queries_names.push("type WithRequiredCall");
     }
 
-    let mut import_lines = vec![format!(
-        "import {{ {} }} from \"{}\";",
-        tanstack_names.join(", "),
-        hooks.module
+    let mut import_lines = vec![import_statement(
+        ImportClause::Named(&tanstack_names.join(", ")),
+        hooks.module,
     )];
 
     import_lines.extend((hooks.extra_imports)(forms));
-    import_lines.push(format!(
-        "import type {{ Client }} from \"{}\";",
-        imports.client
+    import_lines.push(import_statement(
+        ImportClause::TypeNamed("Client"),
+        &imports.client,
     ));
-    import_lines.push(format!(
-        "import {{ {} }} from \"{}\";",
-        queries_names.join(", "),
-        imports.queries
+    import_lines.push(import_statement(
+        ImportClause::Named(&queries_names.join(", ")),
+        &imports.queries,
     ));
 
     let unit_members: Vec<String> = plan
