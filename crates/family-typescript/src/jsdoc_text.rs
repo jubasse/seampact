@@ -1,11 +1,11 @@
 //! Free text written inside a `/** ... */` comment.
 
-/// `text` safe inside a JSDoc comment: `*/` becomes `*\/` and every line break a space.
+/// `text` safe inside a JSDoc comment: `*/` becomes `*\/`, so the text cannot close the comment.
+///
+/// Line breaks stay as they are: a block comment may span lines.
 #[must_use]
 pub fn jsdoc_text(text: &str) -> String {
     text.replace("*/", "*\\/")
-        .replace("\r\n", " ")
-        .replace(['\r', '\n', '\u{2028}', '\u{2029}'], " ")
 }
 
 #[cfg(test)]
@@ -15,6 +15,7 @@ mod tests {
     #[test]
     fn leaves_ordinary_text_as_written() {
         assert_eq!(jsdoc_text("GET /tasks/{id}"), "GET /tasks/{id}");
+        assert_eq!(jsdoc_text("a\nb\u{2028}c"), "a\nb\u{2028}c");
     }
 
     #[test]
@@ -24,10 +25,5 @@ mod tests {
             "getThing*\\/ alert(1); /*"
         );
         assert_eq!(jsdoc_text("a**/b"), "a**\\/b");
-    }
-
-    #[test]
-    fn line_breaks_fold_to_one_space() {
-        assert_eq!(jsdoc_text("a\r\nb\nc\rd\u{2028}e"), "a b c d e");
     }
 }

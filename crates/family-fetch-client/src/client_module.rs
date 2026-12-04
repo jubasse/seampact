@@ -1,7 +1,9 @@
 //! The client module: a plan per operation, the `Client` interface typed from the types link, and
 //! `createClient`.
 
-use seampact_family_typescript::{ImportClause, import_statement, property_key, string_literal};
+use seampact_family_typescript::{
+    ImportClause, import_statement, jsdoc_text, property_key, string_literal,
+};
 use seampact_js::cmp_utf16;
 use seampact_json::stringify_json;
 use seampact_plan::client::{PlannedOperation, SuccessPlan};
@@ -204,7 +206,7 @@ fn client_interface_source(
                     type_of(&operation.types.errors)
                 )
             };
-            let route = escape_jsdoc(&format!(
+            let route = jsdoc_text(&format!(
                 "{} {}",
                 operation.method.to_uppercase(),
                 operation.path
@@ -227,10 +229,6 @@ fn client_interface_source(
         "/** One method per operation.{thrown} A network failure, a timeout or an abort rejects. */\nexport interface Client {{\n{}\n}}",
         members.join("\n\n")
     )
-}
-
-fn escape_jsdoc(text: &str) -> String {
-    text.replace("*/", "*\\/")
 }
 
 fn success_type(operation: &ClientOperation, type_of: &dyn Fn(&ExportRef) -> String) -> String {

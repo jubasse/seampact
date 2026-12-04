@@ -9,7 +9,9 @@
 use std::collections::HashSet;
 
 use seampact_family_front_queries::{AS_ERROR_SOURCE, operation_type};
-use seampact_family_typescript::{ImportClause, import_statement, property_key, string_literal};
+use seampact_family_typescript::{
+    ImportClause, import_statement, jsdoc_text, property_key, string_literal,
+};
 use seampact_plan::queries::{QueryForm, QueryOperation, QueryPlan};
 use seampact_plan::refusal_code::NAMES_COLLISION;
 use seampact_target::{Refusal, TargetFailure};
@@ -287,9 +289,10 @@ fn action_group_source(group: &ActionGroup<'_>, api: &str) -> String {
         })
         .collect();
     let source = string_literal(&group.source);
+    let documented_source = jsdoc_text(&source);
 
     format!(
-        "/** The actions of {source}: per operation the call to send, its success with the data and its failure with the error. */\nexport const {} = createActionGroup({{\nsource: {source},\nevents: {{\n{}\n}},\n}});",
+        "/** The actions of {documented_source}: per operation the call to send, its success with the data and its failure with the error. */\nexport const {} = createActionGroup({{\nsource: {source},\nevents: {{\n{}\n}},\n}});",
         group.name,
         events.join("\n")
     )

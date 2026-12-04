@@ -8,7 +8,7 @@ use seampact_family_node_server::{
     FrameworkModuleInput, SERVER_RUNTIME_PACKAGE, handler_interface_name, largest_body_limit,
     operation_identifier, response_settings_of,
 };
-use seampact_family_typescript::{ExportNames, string_literal, type_script_identifier};
+use seampact_family_typescript::{ExportNames, jsdoc_text, string_literal, type_script_identifier};
 use seampact_ir::{Access, ContractIr, Operation};
 use seampact_json::{JsonValue, stringify_json};
 use seampact_naming::{Role, derive_name, split_name};
@@ -133,6 +133,8 @@ fn decorator_doc(operation_id: &str, name: &str, members: &[&str]) -> String {
 
         format!("; {} read one part of it or its caller", listed.join(", "))
     };
+
+    let operation_id = jsdoc_text(operation_id);
 
     format!(
         "/** The route of '{operation_id}'; `{name}.input()` is its validated input{member_doc}. */"
