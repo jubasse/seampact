@@ -12,7 +12,7 @@ use seampact_family_front_queries::{
     caller_options_parameter, cells_mutation_source, is_retryable_source,
     mutation_caller_options_source, operation_type, plan_forms,
 };
-use seampact_family_typescript::{property_key, string_literal};
+use seampact_family_typescript::{ImportClause, import_statement, property_key, string_literal};
 use seampact_json::stringify_json;
 use seampact_plan::queries::{QueryForm, QueryOperation, QueryPlan};
 use seampact_plan::target_options::FrontErrors;
@@ -133,18 +133,17 @@ pub fn composables_module_source(
         .collect();
     let mut import_lines = vec![
         format!("import {{ {} }} from \"vue\";", vue_names.join(", ")),
-        format!("import type {{ Client }} from \"{}\";", imports.client),
-        format!(
-            "import {{ {} }} from \"{}\";",
-            queries_names.join(", "),
-            imports.queries
+        import_statement(ImportClause::TypeNamed("Client"), &imports.client),
+        import_statement(
+            ImportClause::Named(&queries_names.join(", ")),
+            &imports.queries,
         ),
     ];
 
     if forms.query {
-        import_lines.push(format!(
-            "import {{ keyRequest }} from \"{}\";",
-            imports.runtime
+        import_lines.push(import_statement(
+            ImportClause::Named("keyRequest"),
+            &imports.runtime,
         ));
     }
 
