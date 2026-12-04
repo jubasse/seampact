@@ -329,6 +329,7 @@ In pipeline order (ADR 0006 section 1).
 - `crates/gen-nestjs`: The `nestjs` target: the `nestjs` module of each api, a dynamic module and one composite decorator per operation over the Node server runtime, and the docs for `@nestjs/swagger`; its `reply` option picks who writes a contract route's reply.
 - `crates/gen-nextjs`: The `nextjs` target: the `next` module of each api, a route handler for its catch-all `route.ts` over the Web-standard modules of the Node server runtime.
 - `crates/gen-probe`: The three probe generators the oracle's CLI cases run in place of a family, and their options.
+- `crates/gen-react`: The react target: queries and hooks for TanStack Query, SWR, RTK Query or plain fetch over the fetch client, with the copied front runtime.
 - `crates/gen-ts`: The `ts` target: the TypeScript types of an api (schemas, operation requests, answers and errors, the `Status` and `ErrorCode` constants), and the `types` descriptor it offers the other targets.
 - `crates/gen-yup`: The `yup` target: yup validators per schema and direction, and one Standard Schema input validator per operation, offered to the other targets as the `validators` link.
 - `crates/gen-zod`: The `zod` target: Standard Schema validators per schema and direction, with object schemas left unrefined so an app can extend them, and one input validator per operation, offered to the other targets as the `validators` link.
