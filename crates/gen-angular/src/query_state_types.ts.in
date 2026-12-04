@@ -1,0 +1,18 @@
+/** What a query member returns: the last data and error of its request as signals, and `refetch` to read it again. */
+export interface QueryReader<Data, Failure> {
+readonly data: Signal<Data | undefined>;
+readonly error: Signal<Failure | undefined>;
+readonly isLoading: Signal<boolean>;
+readonly refetch: () => void;
+}
+
+/**
+ * The caller's query options: `call` passes the client's call options, its `signal` aborting the read too;
+ * `injector` places a reader created outside an injection context; `transferId` reads during server rendering and
+ * hands the data to the browser under that id, which must be the same on both sides.
+ */
+export interface QueryCallerOptions<Operation extends AnyOperationTypes> {
+readonly call?: Operation["call"];
+readonly injector?: Injector;
+readonly transferId?: string;
+}

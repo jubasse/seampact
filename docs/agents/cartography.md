@@ -322,6 +322,7 @@ In pipeline order (ADR 0006 section 1).
 - `crates/finalize`: The finalize stage: the complete draft of one api to its canonical IR and source map, ported from packages/core/compiler/src/finalize.
 - `crates/format`: Formats generated TypeScript and JavaScript over oxc_formatter, as Prettier at 80 columns.
 - `crates/gen-adonis`: The `adonis` target: the `adonis` module of each api, a boundary and one input accessor per operation over the Node server runtime, with VineJS validators of its own when the entry gives no `validators` link.
+- `crates/gen-angular`: The `angular` target: an `HttpClient` service over the fetch client with plain fetch readers, and NgRx or NgRx Signals state fed from the same plan.
 - `crates/gen-class-validator`: The `class-validator` target: decorated DTO classes per schema and direction, a Standard Schema adapter over each, and its copied runtime, offered to the other targets as the `validators` link.
 - `crates/gen-fastify`: The `fastify` target: the `fastify` module of each api, a plugin over the Node server runtime, with Ajv validators of its own when the entry gives no `validators` link, and the docs for `@fastify/swagger`.
 - `crates/gen-fetch`: The `fetch` client target: one method per operation over the platform fetch, its runtime copied beside it.
@@ -331,6 +332,7 @@ In pipeline order (ADR 0006 section 1).
 - `crates/gen-probe`: The three probe generators the oracle's CLI cases run in place of a family, and their options.
 - `crates/gen-react`: The react target: queries and hooks for TanStack Query, SWR, RTK Query or plain fetch over the fetch client, with the copied front runtime.
 - `crates/gen-ts`: The `ts` target: the TypeScript types of an api (schemas, operation requests, answers and errors, the `Status` and `ErrorCode` constants), and the `types` descriptor it offers the other targets.
+- `crates/gen-vue`: The `vue` target: composables over TanStack Query, Pinia Colada or plain fetch, built on the query plan and the fetch client the front targets share.
 - `crates/gen-yup`: The `yup` target: yup validators per schema and direction, and one Standard Schema input validator per operation, offered to the other targets as the `validators` link.
 - `crates/gen-zod`: The `zod` target: Standard Schema validators per schema and direction, with object schemas left unrefined so an app can extend them, and one input validator per operation, offered to the other targets as the `validators` link.
 - `crates/generate`: The run planning of generate and check: run preparation, the app plan, entries, documents, writes and drift.

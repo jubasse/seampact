@@ -1,0 +1,26 @@
+[package]
+name = "seampact-gen-vue"
+description = "The vue target: TanStack Query, Pinia Colada or plain fetch composables over the fetch client, with their query options and the api index."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+seampact-diagnostics.workspace = true
+seampact-family-fetch-client.workspace = true
+seampact-family-front-queries.workspace = true
+seampact-family-typescript.workspace = true
+seampact-ir.workspace = true
+seampact-json.workspace = true
+seampact-plan.workspace = true
+seampact-target.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+seampact-target-testing.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

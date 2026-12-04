@@ -3,7 +3,7 @@
 
 use std::error::Error;
 
-use seampact_ir::ContractIr;
+use seampact_ir::{ContractIr, Operation};
 use seampact_target::{Generated, Link, Refusal, TargetFailure};
 use serde_json::{Value, json};
 
@@ -75,6 +75,46 @@ pub fn types_link(ir: &ContractIr, without: Option<&str>) -> TestResult<Link> {
             "operations": operations,
         },
         "location": { "kind": "relative", "path": "types" },
+    }))?)
+}
+
+/// A link to the fetch client written at `../client`, in the `error_style` (`result` or `throw`).
+/// `method_of` gives the client method of each operation, which a test builds from the operation
+/// id or from the client naming rules.
+///
+/// # Errors
+///
+/// When `method_of` fails or the link cannot be decoded.
+pub fn client_link(
+    ir: &ContractIr,
+    error_style: &str,
+    method_of: impl Fn(&Operation) -> TestResult<String>,
+) -> TestResult<Link> {
+    let mut operations = serde_json::Map::new();
+
+    for operation in &ir.operations {
+        let method = method_of(operation)?;
+
+        operations.insert(
+            operation.id.as_str().to_owned(),
+            json!({ "method": method }),
+        );
+    }
+
+    Ok(serde_json::from_value(json!({
+        "descriptor": {
+            "kind": "client",
+            "style": "fetch",
+            "errorStyle": error_style,
+            "exports": {
+                "createClient": module_reference("index", "createClient"),
+                "Client": module_reference("index", "Client"),
+                "ContractError": module_reference("index", "ContractError"),
+                "CallOptions": module_reference("index", "CallOptions"),
+            },
+            "operations": operations,
+        },
+        "location": { "kind": "relative", "path": "../client" },
     }))?)
 }
 

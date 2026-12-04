@@ -221,10 +221,7 @@ fn comparable_tokens<'text>(path: &str, text: &'text str) -> Vec<&'text str> {
     for (index, token) in tokens.iter().copied().enumerate() {
         let next = tokens.get(index + 1).copied();
         let is_trailing_comma = token == "," && next == Some(">");
-        let is_leading_union_bar = token == "|"
-            && kept
-                .last()
-                .is_some_and(|previous| UNION_START_PREDECESSORS.contains(previous));
+        let is_leading_union_bar = token == "|" && ends_where_a_union_starts(&kept);
 
         if !is_trailing_comma && !is_leading_union_bar {
             kept.push(token);
@@ -232,6 +229,17 @@ fn comparable_tokens<'text>(path: &str, text: &'text str) -> Vec<&'text str> {
     }
 
     kept
+}
+
+/// Whether a `|` after `tokens` starts a union: it follows one of `UNION_START_PREDECESSORS`, or
+/// an arrow, which the tokenizer splits as `=` then `>`.
+fn ends_where_a_union_starts(tokens: &[&str]) -> bool {
+    let follows_arrow = matches!(tokens, [.., "=", ">"]);
+    let follows_start_token = tokens
+        .last()
+        .is_some_and(|previous| UNION_START_PREDECESSORS.contains(previous));
+
+    follows_arrow || follows_start_token
 }
 
 /// The tokens of a JavaScript, TypeScript or JSON text, whitespace aside: a comment, a string or
@@ -546,6 +554,17 @@ mod tests {
             None
         );
         assert!(generated_file_mismatch("a.js", "f(a,)", "f(a)", &no_package).is_some());
+    }
+
+    #[test]
+    fn a_leading_union_bar_after_an_arrow_is_undone() {
+        let expected = "const f = () =>\n  | X\n  | null;\n";
+        let actual = "const f = () => X | null;\n";
+
+        assert_eq!(
+            generated_file_mismatch("a.ts", expected, actual, &no_package),
+            None
+        );
     }
 
     #[test]

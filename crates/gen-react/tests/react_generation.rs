@@ -6,43 +6,10 @@ use seampact_json::JsonValue;
 use seampact_target::{
     ArtefactSet, GenerateRequest, Generated, Generator, Link, LinkKind, LinkSet, TargetFailure,
 };
-use seampact_target_testing::{TestResult, file_text, reference_ir, refusals_of};
-use serde_json::{Map, Value, json};
+use seampact_target_testing::{TestResult, client_link, file_text, reference_ir, refusals_of};
+use serde_json::{Value, json};
 
 const DEFAULT_ARTEFACTS: [&str; 2] = ["queries", "hooks"];
-
-/// A client link whose method of each operation is its id, except the `renamed` ones.
-fn client_link(ir: &ContractIr, error_style: &str, renamed: &[(&str, &str)]) -> TestResult<Link> {
-    let operations: Map<String, Value> = ir
-        .operations
-        .iter()
-        .map(|operation| {
-            let id = operation.id.as_str();
-            let method = renamed
-                .iter()
-                .find(|(renamed_id, _)| *renamed_id == id)
-                .map_or(id, |(_, method)| *method);
-
-            (id.to_owned(), json!({ "method": method }))
-        })
-        .collect();
-
-    Ok(serde_json::from_value(json!({
-        "descriptor": {
-            "kind": "client",
-            "style": "fetch",
-            "errorStyle": error_style,
-            "exports": {
-                "createClient": { "module": "index", "export": "createClient" },
-                "Client": { "module": "index", "export": "Client" },
-                "ContractError": { "module": "index", "export": "ContractError" },
-                "CallOptions": { "module": "index", "export": "CallOptions" }
-            },
-            "operations": operations
-        },
-        "location": { "kind": "relative", "path": "../client" }
-    }))?)
-}
 
 fn generate(
     ir: &ContractIr,
@@ -50,7 +17,14 @@ fn generate(
     error_style: &str,
     artefacts: &[&str],
 ) -> TestResult<Result<Generated, TargetFailure>> {
-    generate_over(ir, options, client_link(ir, error_style, &[])?, artefacts)
+    generate_over(
+        ir,
+        options,
+        client_link(ir, error_style, |operation| {
+            Ok(operation.id.as_str().to_owned())
+        })?,
+        artefacts,
+    )
 }
 
 fn generate_over(
@@ -230,7 +204,12 @@ fn use_client_directive_starts_the_hooks_module_unless_it_is_off() -> TestResult
 fn an_infinite_query_whose_pages_endpoint_is_another_operations_is_refused_with_rtk_query()
 -> TestResult {
     let ir = reference_ir("tasks")?;
-    let link = client_link(&ir, "result", &[("payments", "listTasksPages")])?;
+    let link = client_link(&ir, "result", |operation| {
+        Ok(match operation.id.as_str() {
+            "payments" => "listTasksPages".to_owned(),
+            id => id.to_owned(),
+        })
+    })?;
     let generated = generate_over(&ir, &json!({ "query": "rtk" }), link, &DEFAULT_ARTEFACTS)?;
     let Err(failure) = generated else {
         return Err("the api module was generated".into());

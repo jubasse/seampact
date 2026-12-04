@@ -1,0 +1,109 @@
+/**
+ * The options of a read feature: `transferId` reads during server rendering, which the feature skips by default, and
+ * hands each request's data to the browser under that id, where the first read of the request takes it and sends nothing.
+ */
+export interface ReadFeatureOptions {
+readonly transferId?: string;
+}
+
+interface WaitingRead<Request, Call, Data> {
+readonly request: Request;
+readonly call: Call;
+readonly resolve: (slice: OperationSlice<Request, Data, Error>) => void;
+}
+
+// The send of a read feature: the latest read of a request aborts the one still waiting, which resolves to its
+// failure; reads of other requests run side by side. Only the latest read writes the slice; each resolves to the slice
+// it settled. On the server it reads nothing and resolves to the idle slice, unless given a `transferId`. When the
+// store is destroyed, every waiting read is aborted and resolves to its failure, and the slice no longer changes.
+function readSender<Request, Call, Data>(
+keyOf: (request: Request) => string,
+fetcher: (request: Request, call: Call, signal: AbortSignal) => Promise<Data>,
+write: (slice: OperationSlice<Request, Data, Error>) => void,
+options: ReadFeatureOptions,
+): (request: Request, call: Call) => Promise<OperationSlice<Request, Data, Error>> {
+const transferId = options.transferId;
+const onServer = isPlatformServer(inject(PLATFORM_ID));
+const transferState = inject(TransferState);
+const readsHere = transferId !== undefined || !onServer;
+const transferKeyOf = (request: Request) => makeStateKey<Data | undefined>(`${transferId}:${keyOf(request)}`);
+const asked = new Subject<WaitingRead<Request, Call, Data>>();
+const waiting = new Set<WaitingRead<Request, Call, Data>>();
+let latest: WaitingRead<Request, Call, Data> | undefined;
+let destroyed = false;
+
+const settle = (read: WaitingRead<Request, Call, Data>, slice: OperationSlice<Request, Data, Error>) => {
+waiting.delete(read);
+if (onServer && transferId !== undefined && slice.status === "success") {
+transferState.set(transferKeyOf(read.request), slice.data);
+}
+if (read === latest && !destroyed) write(slice);
+read.resolve(slice);
+};
+
+// The data the server read for this request, taken once.
+const takeTransferred = (request: Request): Data | undefined => {
+if (onServer || transferId === undefined) return undefined;
+
+const transferKey = transferKeyOf(request);
+const data = transferState.get(transferKey, undefined);
+
+transferState.remove(transferKey);
+
+return data;
+};
+
+const subscription = asked
+.pipe(
+latestReadPerRequest(
+(read) => keyOf(read.request),
+(read, superseded) =>
+outcomeOf(
+(signal) => fetcher(read.request, read.call, signal),
+(data) => ({ read, slice: succeededSlice(read.request, data) }),
+(error) => ({ read, slice: failedSlice(read.request, error) }),
+superseded,
+),
+),
+)
+.subscribe(({ read, slice }) => {
+settle(read, slice);
+});
+
+inject(DestroyRef).onDestroy(() => {
+destroyed = true;
+subscription.unsubscribe();
+for (const read of waiting) settle(read, failedSlice(read.request, abortError()));
+});
+
+return (request, call) => {
+if (!readsHere) return Promise.resolve(IDLE_SLICE);
+
+if (destroyed) return Promise.resolve(failedSlice(request, abortError()));
+
+const transferred = takeTransferred(request);
+
+if (transferred !== undefined) {
+const slice = succeededSlice(request, transferred);
+
+// The transferred data is the latest call: no read still waiting writes the slice after it.
+latest = undefined;
+write(slice);
+
+return Promise.resolve(slice);
+}
+
+return new Promise((resolve) => {
+const read = { request, call, resolve };
+
+latest = read;
+waiting.add(read);
+write(pendingSlice(request));
+asked.next(read);
+});
+};
+}
+
+function abortError(): Error {
+return new DOMException("The store was destroyed.", "AbortError");
+}

@@ -30,6 +30,7 @@ seampact-family-validators = { path = "crates/family-validators", version = "=2.
 seampact-finalize = { path = "crates/finalize", version = "=2.0.0-alpha.1" }
 seampact-format = { path = "crates/format", version = "=2.0.0-alpha.1" }
 seampact-gen-adonis = { path = "crates/gen-adonis", version = "=2.0.0-alpha.1" }
+seampact-gen-angular = { path = "crates/gen-angular", version = "=2.0.0-alpha.1" }
 seampact-gen-class-validator = { path = "crates/gen-class-validator", version = "=2.0.0-alpha.1" }
 seampact-gen-fetch = { path = "crates/gen-fetch", version = "=2.0.0-alpha.1" }
 seampact-gen-fastify = { path = "crates/gen-fastify", version = "=2.0.0-alpha.1" }
@@ -39,6 +40,7 @@ seampact-gen-nextjs = { path = "crates/gen-nextjs", version = "=2.0.0-alpha.1" }
 seampact-gen-probe = { path = "crates/gen-probe", version = "=2.0.0-alpha.1" }
 seampact-gen-react = { path = "crates/gen-react", version = "=2.0.0-alpha.1" }
 seampact-gen-ts = { path = "crates/gen-ts", version = "=2.0.0-alpha.1" }
+seampact-gen-vue = { path = "crates/gen-vue", version = "=2.0.0-alpha.1" }
 seampact-gen-yup = { path = "crates/gen-yup", version = "=2.0.0-alpha.1" }
 seampact-gen-zod = { path = "crates/gen-zod", version = "=2.0.0-alpha.1" }
 seampact-generate = { path = "crates/generate", version = "=2.0.0-alpha.1" }

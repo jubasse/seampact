@@ -1,0 +1,30 @@
+/**
+ * The state slice of one operation: its latest call's request and status, with the data once it succeeded or the
+ * error once it failed. `idle` before any call, `pending` while it waits.
+ */
+export type OperationSlice<Request, Data, Failure> =
+| { readonly status: "idle"; readonly request: undefined; readonly data: undefined; readonly error: undefined }
+| { readonly status: "pending"; readonly request: Request; readonly data: undefined; readonly error: undefined }
+| { readonly status: "success"; readonly request: Request; readonly data: Data; readonly error: undefined }
+| { readonly status: "error"; readonly request: Request; readonly data: undefined; readonly error: Failure };
+
+/** The state slice of one operation, from its types. */
+export type SliceOf<Operation extends { request: unknown; data: unknown; error: unknown }> = OperationSlice<
+Operation["request"],
+Operation["data"],
+Operation["error"]
+>;
+
+const IDLE_SLICE = { status: "idle", request: undefined, data: undefined, error: undefined } as const;
+
+function pendingSlice<Request>(request: Request): OperationSlice<Request, never, never> {
+return { status: "pending", request, data: undefined, error: undefined };
+}
+
+function succeededSlice<Request, Data>(request: Request, data: Data): OperationSlice<Request, Data, never> {
+return { status: "success", request, data, error: undefined };
+}
+
+function failedSlice<Request>(request: Request, error: Error): OperationSlice<Request, never, Error> {
+return { status: "error", request, data: undefined, error };
+}

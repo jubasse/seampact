@@ -2064,6 +2064,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "seampact-gen-angular"
+version = "2.0.0-alpha.1"
+dependencies = [
+ "seampact-diagnostics",
+ "seampact-family-fetch-client",
+ "seampact-family-front-queries",
+ "seampact-family-typescript",
+ "seampact-ir",
+ "seampact-json",
+ "seampact-naming",
+ "seampact-plan",
+ "seampact-target",
+ "seampact-target-testing",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "seampact-gen-class-validator"
 version = "2.0.0-alpha.1"
 dependencies = [
@@ -2199,6 +2217,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "seampact-gen-vue"
+version = "2.0.0-alpha.1"
+dependencies = [
+ "seampact-diagnostics",
+ "seampact-family-fetch-client",
+ "seampact-family-front-queries",
+ "seampact-family-typescript",
+ "seampact-ir",
+ "seampact-json",
+ "seampact-plan",
+ "seampact-target",
+ "seampact-target-testing",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "seampact-gen-yup"
 version = "2.0.0-alpha.1"
 dependencies = [
@@ -2268,6 +2303,7 @@ dependencies = [
  "seampact-family-fetch-client",
  "seampact-family-node-server",
  "seampact-gen-adonis",
+ "seampact-gen-angular",
  "seampact-gen-class-validator",
  "seampact-gen-fastify",
  "seampact-gen-fetch",
@@ -2277,6 +2313,7 @@ dependencies = [
  "seampact-gen-probe",
  "seampact-gen-react",
  "seampact-gen-ts",
+ "seampact-gen-vue",
  "seampact-gen-yup",
  "seampact-gen-zod",
  "seampact-ir",

@@ -1,0 +1,30 @@
+// Reads when its request is set or changes and on `refetch`; the read is aborted when the injector is destroyed and
+// on a request change, and nothing reads after that. A `null` request sends nothing.
+function fetchReader<Request, Data>(
+request: () => Request | null,
+requestKeyOf: (request: Request) => string,
+fetcher: (request: Request, signal: AbortSignal) => Promise<Data>,
+options: { readonly injector?: Injector | undefined; readonly transferId?: string | undefined },
+): QueryReader<Data, Error> {
+const injector = options.injector ?? inject(Injector);
+const readsHere = options.transferId !== undefined || !isPlatformServer(injector.get(PLATFORM_ID));
+const params = computed(() => (readsHere ? (request() ?? undefined) : undefined), {
+equal: (left, right) => (left === undefined || right === undefined ? left === right : requestKeyOf(left) === requestKeyOf(right)),
+});
+const reading = resource({
+params,
+loader: ({ params: current, abortSignal }) => fetcher(current, abortSignal),
+injector,
+...(options.transferId === undefined ? {} : { id: options.transferId }),
+});
+const data = computed(() => (reading.hasValue() ? reading.value() : undefined));
+
+return {
+data,
+error: reading.error,
+isLoading: reading.isLoading,
+refetch: () => {
+reading.reload();
+},
+};
+}

@@ -1,0 +1,33 @@
+// Per request key, the latest read wins: a read of the same request aborts the one still waiting, which ends in its
+// failure; reads of other requests run side by side. A request's group closes once none of its reads waits.
+function latestReadPerRequest<Action, Outcome>(
+keyOf: (action: Action) => string,
+read: (action: Action, superseded: Observable<Action>) => Observable<Outcome>,
+): OperatorFunction<Action, Outcome> {
+return (actions) =>
+defer(() => {
+const idleKeys = new Subject<string>();
+
+return actions.pipe(
+groupBy(keyOf, {
+duration: (group) => idleKeys.pipe(filter((idleKey) => idleKey === group.key)),
+}),
+mergeMap((group) => {
+let waiting = 0;
+
+return group.pipe(
+mergeMap((action) => {
+waiting += 1;
+
+return read(action, group.pipe(take(1))).pipe(
+finalize(() => {
+waiting -= 1;
+if (waiting === 0) idleKeys.next(group.key);
+}),
+);
+}),
+);
+}),
+);
+});
+}
