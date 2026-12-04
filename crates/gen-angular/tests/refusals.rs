@@ -2,38 +2,20 @@
 //! their service, and the names the service, the `NgRx` actions and the Signal Store features
 //! would take twice.
 
-use seampact_family_fetch_client::{FetchClientOptions, describe_client};
+use seampact_family_fetch_client::client_method_name;
 use seampact_gen_angular::ANGULAR;
 use seampact_ir::{ContractIr, OperationId};
 use seampact_json::JsonValue;
 use seampact_target::{
-    ArtefactSet, ClientErrorStyle, Descriptor, GenerateRequest, Generator, Link, LinkKind,
-    LinkLocation, LinkSet, Refusal,
+    ArtefactSet, ClientErrorStyle, GenerateRequest, Generator, LinkKind, LinkSet, Refusal,
 };
 use seampact_target_testing::{
-    TestResult, json_at_mut, operation_index, reference_ir, reference_ir_with, refusals_of,
+    TestResult, client_link, json_at_mut, operation_index, reference_ir, reference_ir_with,
+    refusals_of,
 };
 use serde_json::{Value, json};
 
 const BOTH_ARTEFACTS: [&str; 2] = ["queries", "service"];
-
-fn client_link_of(ir: &ContractIr) -> TestResult<Link> {
-    let described = describe_client(
-        ir,
-        &FetchClientOptions {
-            error_style: ClientErrorStyle::Result,
-        },
-    )
-    .map_err(|failure| failure.to_string())?;
-    let descriptor: Descriptor = described.client.ok_or("the client described nothing")?;
-
-    Ok(Link {
-        descriptor,
-        location: LinkLocation::Relative {
-            path: "../client".to_owned(),
-        },
-    })
-}
 
 fn refusals_of_generation(
     ir: &ContractIr,
@@ -42,7 +24,12 @@ fn refusals_of_generation(
 ) -> TestResult<Vec<Refusal>> {
     let mut links = LinkSet::default();
 
-    links.insert(LinkKind::Client, client_link_of(ir)?);
+    links.insert(
+        LinkKind::Client,
+        client_link(ir, ClientErrorStyle::Result.as_str(), |operation| {
+            client_method_name(operation).map_err(|failure| failure.to_string().into())
+        })?,
+    );
 
     let artefact_set = ArtefactSet::new(artefacts.iter().map(|id| (*id).to_owned()));
     let options = match state {

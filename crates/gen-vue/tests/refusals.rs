@@ -1,29 +1,14 @@
 //! What the vue target refuses by name before writing a file: a client that throws its errors,
 //! and `itemsOf` over a library with no infinite query.
 
-use seampact_family_fetch_client::{FetchClientOptions, describe_client};
+use seampact_family_fetch_client::client_method_name;
 use seampact_gen_vue::VUE;
-use seampact_ir::ContractIr;
 use seampact_json::JsonValue;
 use seampact_target::{
-    ArtefactSet, ClientErrorStyle, Descriptor, GenerateRequest, Generator, Link, LinkKind,
-    LinkLocation, LinkSet, Refusal,
+    ArtefactSet, ClientErrorStyle, GenerateRequest, Generator, LinkKind, LinkSet, Refusal,
 };
-use seampact_target_testing::{TestResult, reference_ir, refusals_of};
+use seampact_target_testing::{TestResult, client_link, reference_ir, refusals_of};
 use serde_json::json;
-
-fn client_link_of(ir: &ContractIr, error_style: ClientErrorStyle) -> TestResult<Link> {
-    let described = describe_client(ir, &FetchClientOptions { error_style })
-        .map_err(|failure| failure.to_string())?;
-    let descriptor: Descriptor = described.client.ok_or("the client described nothing")?;
-
-    Ok(Link {
-        descriptor,
-        location: LinkLocation::Relative {
-            path: "../client".to_owned(),
-        },
-    })
-}
 
 fn refusals_of_generation(
     options: &serde_json::Value,
@@ -33,7 +18,12 @@ fn refusals_of_generation(
     let ir = reference_ir("tasks")?;
     let mut links = LinkSet::default();
 
-    links.insert(LinkKind::Client, client_link_of(&ir, error_style)?);
+    links.insert(
+        LinkKind::Client,
+        client_link(&ir, error_style.as_str(), |operation| {
+            client_method_name(operation).map_err(|failure| failure.to_string().into())
+        })?,
+    );
 
     let artefact_set = ArtefactSet::new(artefacts.iter().map(|id| (*id).to_owned()));
     let raw = JsonValue::try_from(options.clone())?;
