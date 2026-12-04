@@ -1,6 +1,8 @@
-//! The descriptors of the links a server module reads.
+//! The descriptors of the links a generated module reads.
 
-use crate::{Descriptor, Link, TargetFailure, TypesDescriptor, ValidatorsDescriptor};
+use crate::{
+    ClientDescriptor, Descriptor, Link, TargetFailure, TypesDescriptor, ValidatorsDescriptor,
+};
 use seampact_diagnostics::InternalError;
 
 /// The validators descriptor of a validators link.
@@ -24,6 +26,18 @@ pub fn types_descriptor_of(link: &Link) -> Result<&TypesDescriptor, TargetFailur
     match &link.descriptor {
         Descriptor::Types(descriptor) => Ok(descriptor),
         other => Err(wrong_descriptor("types", other)),
+    }
+}
+
+/// The client descriptor of a client link.
+///
+/// # Errors
+///
+/// [`TargetFailure::Internal`] when the link holds another kind of descriptor.
+pub fn client_descriptor_of(link: &Link) -> Result<&ClientDescriptor, TargetFailure> {
+    match &link.descriptor {
+        Descriptor::Client(descriptor) => Ok(descriptor),
+        other => Err(wrong_descriptor("client", other)),
     }
 }
 

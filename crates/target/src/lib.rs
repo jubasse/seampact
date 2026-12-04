@@ -62,7 +62,7 @@ pub use import_specifier::{ImportSpecifierStyle, import_specifier, relative_modu
 pub use ir_location::IrLocation;
 pub use ir_support_refusal::refuse_unsupported_ir;
 pub use link_check::{meets_every_need, refuse_unmet_links};
-pub use link_descriptors::{types_descriptor_of, validators_descriptor_of};
+pub use link_descriptors::{client_descriptor_of, types_descriptor_of, validators_descriptor_of};
 pub use link_kind::{LinkKind, LinkStyle};
 pub use links::{
     Link, LinkLocation, LinkNeed, LinkNeeds, LinkOffers, LinkSet, NeedStyles, OptionalNeed,
