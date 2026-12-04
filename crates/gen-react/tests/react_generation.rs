@@ -196,7 +196,7 @@ fn queries_off_writes_no_file() -> TestResult {
     let generated = generate(&ir, &json!({ "query": "tanstack" }), "result", &[])?
         .map_err(|failure| failure.to_string())?;
 
-    assert!(generated.files.is_empty());
+    assert_eq!(generated.files.len(), 0);
 
     Ok(())
 }
@@ -231,9 +231,9 @@ fn an_infinite_query_whose_pages_endpoint_is_another_operations_is_refused_with_
 -> TestResult {
     let ir = reference_ir("tasks")?;
     let link = client_link(&ir, "result", &[("payments", "listTasksPages")])?;
-    let failure = match generate_over(&ir, &json!({ "query": "rtk" }), link, &DEFAULT_ARTEFACTS)? {
-        Ok(_) => return Err("the api module was generated".into()),
-        Err(failure) => failure,
+    let generated = generate_over(&ir, &json!({ "query": "rtk" }), link, &DEFAULT_ARTEFACTS)?;
+    let Err(failure) = generated else {
+        return Err("the api module was generated".into());
     };
     let refusals = refusals_of(failure)?;
 
