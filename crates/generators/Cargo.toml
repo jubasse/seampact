@@ -17,6 +17,7 @@ seampact-gen-fastify.workspace = true
 seampact-gen-msw.workspace = true
 seampact-gen-nestjs.workspace = true
 seampact-gen-nextjs.workspace = true
+seampact-gen-react.workspace = true
 seampact-gen-ts.workspace = true
 seampact-gen-yup.workspace = true
 seampact-gen-zod.workspace = true

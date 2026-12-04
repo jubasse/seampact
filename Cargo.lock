@@ -2165,6 +2165,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "seampact-gen-react"
+version = "2.0.0-alpha.1"
+dependencies = [
+ "seampact-diagnostics",
+ "seampact-family-fetch-client",
+ "seampact-family-front-queries",
+ "seampact-family-typescript",
+ "seampact-ir",
+ "seampact-json",
+ "seampact-plan",
+ "seampact-target",
+ "seampact-target-testing",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "seampact-gen-ts"
 version = "2.0.0-alpha.1"
 dependencies = [
@@ -2258,6 +2275,7 @@ dependencies = [
  "seampact-gen-nestjs",
  "seampact-gen-nextjs",
  "seampact-gen-probe",
+ "seampact-gen-react",
  "seampact-gen-ts",
  "seampact-gen-yup",
  "seampact-gen-zod",

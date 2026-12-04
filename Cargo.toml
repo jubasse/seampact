@@ -37,6 +37,7 @@ seampact-gen-msw = { path = "crates/gen-msw", version = "=2.0.0-alpha.1" }
 seampact-gen-nestjs = { path = "crates/gen-nestjs", version = "=2.0.0-alpha.1" }
 seampact-gen-nextjs = { path = "crates/gen-nextjs", version = "=2.0.0-alpha.1" }
 seampact-gen-probe = { path = "crates/gen-probe", version = "=2.0.0-alpha.1" }
+seampact-gen-react = { path = "crates/gen-react", version = "=2.0.0-alpha.1" }
 seampact-gen-ts = { path = "crates/gen-ts", version = "=2.0.0-alpha.1" }
 seampact-gen-yup = { path = "crates/gen-yup", version = "=2.0.0-alpha.1" }
 seampact-gen-zod = { path = "crates/gen-zod", version = "=2.0.0-alpha.1" }
