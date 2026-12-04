@@ -2,7 +2,7 @@
 //! that waits: asked for, it is refused as not generated yet rather than as an unknown key.
 
 use seampact_json::JsonValue;
-use seampact_target::{IrLocation, NoOptions, Refusal, Refused, parse_options};
+use seampact_target::{IrLocation, NoOptions, Refusal, Refused, parse_no_options};
 
 use crate::refusal_code::OPTIONS_VALIDATE_REQUESTS_UNSUPPORTED;
 
@@ -31,7 +31,7 @@ fn request_validation_refusal() -> Refusal {
 /// `options.validateRequests.unsupported` for `validateRequests`, `options.unknown` for any other
 /// key and `options.invalid` for options that are not an object.
 pub fn parse_msw_mock_options(raw: Option<&JsonValue>) -> Result<NoOptions, Refused> {
-    let Err(Refused(refusals)) = parse_options::<NoOptions>(raw) else {
+    let Err(Refused(refusals)) = parse_no_options(raw) else {
         return Ok(NoOptions {});
     };
 
@@ -80,6 +80,32 @@ mod tests {
         assert_eq!(refusals, vec![request_validation_refusal()]);
         assert_eq!(refusals[0].code, "options.validateRequests.unsupported");
         assert_eq!(refusals[0].member.as_deref(), Some("/validateRequests"));
+    }
+
+    #[test]
+    fn every_other_key_is_still_refused_beside_validate_requests() {
+        let raw = JsonValue::object([
+            ("validateRequests", JsonValue::Bool(true)),
+            ("b", JsonValue::Bool(true)),
+        ]);
+        let Err(Refused(refusals)) = parse_msw_mock_options(Some(&raw)) else {
+            panic!("the options should be refused");
+        };
+        let found: Vec<_> = refusals
+            .iter()
+            .map(|refusal| (refusal.code.as_str(), refusal.member.as_deref()))
+            .collect();
+
+        assert_eq!(
+            found,
+            [
+                (
+                    "options.validateRequests.unsupported",
+                    Some("/validateRequests")
+                ),
+                ("options.unknown", Some("/b")),
+            ]
+        );
     }
 
     #[test]

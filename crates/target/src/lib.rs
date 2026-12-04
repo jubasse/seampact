@@ -76,7 +76,7 @@ pub use metadata::{
 };
 pub use native_docs_document::NativeDocsDocument;
 pub use need_resolution::resolve_link_needs;
-pub use no_options::NoOptions;
+pub use no_options::{NoOptions, parse_no_options};
 pub use not_generated_fixes::{
     GENERATE_TROUBLESHOOTING_URL, GenerateTroubleshootingSection, LINK_TROUBLESHOOTING_URL,
     NotGeneratedForm, troubleshooting_url,

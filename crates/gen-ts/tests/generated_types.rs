@@ -328,3 +328,26 @@ fn an_integer_like_schema_id_leads_the_descriptor_in_ascending_order() -> TestRe
 
     Ok(())
 }
+
+#[test]
+fn every_option_key_is_refused_by_name() {
+    let options = JsonValue::object([("a", JsonValue::Bool(true)), ("b", JsonValue::Bool(true))]);
+    let Err(TargetFailure::Refused(refused)) =
+        seampact_target::TargetDefinition::parse_options(&TS, Some(&options))
+    else {
+        panic!("the options should be refused");
+    };
+    let found: Vec<_> = refused
+        .0
+        .iter()
+        .map(|refusal| (refusal.code.as_str(), refusal.member.as_deref()))
+        .collect();
+
+    assert_eq!(
+        found,
+        [
+            ("options.unknown", Some("/a")),
+            ("options.unknown", Some("/b"))
+        ]
+    );
+}
