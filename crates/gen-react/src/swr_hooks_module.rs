@@ -7,7 +7,7 @@
 //! `useSWRMutation` has no retry: each `trigger` draws a new idempotency key.
 
 use seampact_family_front_queries::{PlanForms, UnitsImports, operation_type, plan_forms};
-use seampact_family_typescript::{property_key, string_literal};
+use seampact_family_typescript::{ImportClause, import_statement, property_key, string_literal};
 use seampact_plan::queries::{QueryForm, QueryOperation, QueryPlan};
 use seampact_plan::target_options::InvalidateMode;
 
@@ -80,21 +80,19 @@ pub(crate) fn hooks_module_source(
         import_lines.push("import useSWRMutation from \"swr/mutation\";".to_owned());
     }
 
-    import_lines.push(format!(
-        "import type {{ Client }} from \"{}\";",
-        imports.client
+    import_lines.push(import_statement(
+        ImportClause::TypeNamed("Client"),
+        &imports.client,
     ));
-    import_lines.push(format!(
-        "import {{ {} }} from \"{}\";",
-        queries_names.join(", "),
-        imports.queries
+    import_lines.push(import_statement(
+        ImportClause::Named(&queries_names.join(", ")),
+        &imports.queries,
     ));
 
     if !runtime_names.is_empty() {
-        import_lines.push(format!(
-            "import {{ {} }} from \"{}\";",
-            runtime_names.join(", "),
-            imports.runtime
+        import_lines.push(import_statement(
+            ImportClause::Named(&runtime_names.join(", ")),
+            &imports.runtime,
         ));
     }
 

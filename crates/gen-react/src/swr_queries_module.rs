@@ -9,7 +9,7 @@ use seampact_family_front_queries::{
     operation_type, operation_types_source, plan_forms, resource_type_source, result_expression,
     settings_type_source,
 };
-use seampact_family_typescript::{property_key, string_literal};
+use seampact_family_typescript::{ImportClause, import_statement, property_key, string_literal};
 use seampact_plan::queries::{QueryForm, QueryOperation, QueryPlan};
 use seampact_plan::target_options::FrontErrors;
 
@@ -74,15 +74,13 @@ pub(crate) fn queries_module_source(
             .push("import type { SWRMutationConfiguration } from \"swr/mutation\";".to_owned());
     }
 
-    import_lines.push(format!(
-        "import {{ {} }} from \"{}\";",
-        client_names.join(", "),
-        imports.client
+    import_lines.push(import_statement(
+        ImportClause::Named(&client_names.join(", ")),
+        &imports.client,
     ));
-    import_lines.push(format!(
-        "import {{ {} }} from \"{}\";",
-        runtime_names.join(", "),
-        imports.runtime
+    import_lines.push(import_statement(
+        ImportClause::Named(&runtime_names.join(", ")),
+        &imports.runtime,
     ));
 
     let mut parts = vec![

@@ -16,7 +16,7 @@ use seampact_family_front_queries::{
     ErrorMember, QueriesImports, next_page_constant_name, next_page_constants, operation_type,
     operation_types_source, plan_forms,
 };
-use seampact_family_typescript::{property_key, string_literal};
+use seampact_family_typescript::{ImportClause, import_statement, property_key, string_literal};
 use seampact_plan::queries::{QueryForm, QueryOperation, QueryPlan};
 use seampact_plan::refusal_code::NAMES_COLLISION;
 use seampact_plan::target_options::{FrontErrors, InvalidateMode};
@@ -113,19 +113,14 @@ pub(crate) fn api_module_source(
 
     parts.push(
         [
-            format!(
-                "import {{ {} }} from \"{rtk_module}\";",
-                rtk_names.join(", ")
+            import_statement(ImportClause::Named(&rtk_names.join(", ")), rtk_module),
+            import_statement(
+                ImportClause::Named(&client_names.join(", ")),
+                &imports.client,
             ),
-            format!(
-                "import {{ {} }} from \"{}\";",
-                client_names.join(", "),
-                imports.client
-            ),
-            format!(
-                "import {{ {} }} from \"{}\";",
-                runtime_names.join(", "),
-                imports.runtime
+            import_statement(
+                ImportClause::Named(&runtime_names.join(", ")),
+                &imports.runtime,
             ),
         ]
         .join("\n"),
