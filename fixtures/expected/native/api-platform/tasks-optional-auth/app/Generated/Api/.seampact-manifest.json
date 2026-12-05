@@ -1,0 +1,173 @@
+{
+  "owner": "api",
+  "files": [
+    {
+      "path": "ApiInternalError.php",
+      "sha256": "73beb7df9d6c3be968945d145db9829577a00e914866ba627b5272691796baf6"
+    },
+    {
+      "path": "ApiPlatform/GreetingProcessor.php",
+      "sha256": "353cfaac8eec97cf1030aa719e9c0171bde5af32a461c4dbcba3f38b404fa148"
+    },
+    {
+      "path": "ApiPlatform/StrictGreetingProcessor.php",
+      "sha256": "cad3e13c6e7df80e9b7d72029041d243a6fa0e8e718d165e90aeebb8bb6b6bad"
+    },
+    {
+      "path": "ApiPlatform/TasksOptionalAuthReplyDecorator.php",
+      "sha256": "66ee516e725a10787607f774af1c18997c7148675347e9240ef4c49f8b5f3db4"
+    },
+    {
+      "path": "ApiPlatform/WelcomeResource.php",
+      "sha256": "1ffaf943999783f18b6090282bd5f40ff02e01c19a1382315dec53eecc45c501"
+    },
+    {
+      "path": "ApiSchemaInvalidError.php",
+      "sha256": "85331acbe226ec050c96017cefe7a7e16d1ac9a6ebe2cc9f032e4b8bd1eca490"
+    },
+    {
+      "path": "ApiUnauthenticatedError.php",
+      "sha256": "c31a03c382a273c040a4f43edee0f9895dce25aee12c222edcd384dc5c612891"
+    },
+    {
+      "path": "GreetingErrors.php",
+      "sha256": "851d3fac5cb50be32f4e044bc3e61aaf97d63a4011cd97925cff25e95099e122"
+    },
+    {
+      "path": "GreetingInput.php",
+      "sha256": "d42222f3e256cb238b85fac7eff86bd70fe8271562154e2bcb574e367e92e62a"
+    },
+    {
+      "path": "GreetingResponse200.php",
+      "sha256": "f93d9284431d80700502bfaf55faed5fae0ec5bf7a9ec49def2cc15f991a8dec"
+    },
+    {
+      "path": "GreetingResult.php",
+      "sha256": "a55cb7761a3e2c10a1cfb6ff08a92f25e6872307de22c6e7491adf0f08703b35"
+    },
+    {
+      "path": "Schemas/ApiSchemaInvalidParams.php",
+      "sha256": "633512448927d3d3b0e541b2a6cdbeecc92bb46229c041dce2a1a60e8a71a615"
+    },
+    {
+      "path": "Schemas/Greeting.php",
+      "sha256": "4e295242e00c47b44b36c2bed6b417be16d928f40bfe7f873b4b1e9ef9b1bdbc"
+    },
+    {
+      "path": "Schemas/IssuesItem.php",
+      "sha256": "989689ba49c90aa16654fd86f3af01f9fa94be50c395a4c02c098c510f34c360"
+    },
+    {
+      "path": "StrictGreetingErrors.php",
+      "sha256": "7038d0fa0a32c18a0f0f9a9e7f4d0a52901ceae1e9f4dc25a2dcfb76b9a75dc3"
+    },
+    {
+      "path": "StrictGreetingInput.php",
+      "sha256": "26c51460de6058b1e9e9fcba9381c6a8e44f0ec84fc499cfdc53342c26f7176c"
+    },
+    {
+      "path": "StrictGreetingResponse200.php",
+      "sha256": "bc0f560f95062ea1b1bbd8fb3184e6f371008c7d2c82d4a3d4925a42610dc5a4"
+    },
+    {
+      "path": "StrictGreetingResult.php",
+      "sha256": "e74efc19abc5104cd348e303e77b5c37b7e28ffd71ceef5ab79e4f56ee00003b"
+    },
+    {
+      "path": "Symfony/Decider.php",
+      "sha256": "f67da2ca578ddf6f890b6e6e74aefc0e4e0fa668738ad6b948775eede2b979f8"
+    },
+    {
+      "path": "Symfony/GreetingInputConstraint.php",
+      "sha256": "dc49473e26b89c21a698d63805dc9eec26a773ec5a3bcf601302050739493245"
+    },
+    {
+      "path": "Symfony/GreetingInputConstraintValidator.php",
+      "sha256": "26dc4c1192484b8f5a8b36e3b7e2cfdbb34bae9f7d33951c547777606efd8ccb"
+    },
+    {
+      "path": "Symfony/ScopeResolver.php",
+      "sha256": "5169646a187f685dbc3d33ead2e286538f1875efb7cff6db5ad3a8796c741a0c"
+    },
+    {
+      "path": "Symfony/SeampactOperation.php",
+      "sha256": "f93b21f9a712a6bdfd2d84d0aed29316f7664d7c095afbd985ed81673953e6a3"
+    },
+    {
+      "path": "Symfony/StrictGreetingInputConstraint.php",
+      "sha256": "94f9bce2ec94ffb02b2b3515fb0a94ab570126dffa5fb5997db32a3d927820ca"
+    },
+    {
+      "path": "Symfony/StrictGreetingInputConstraintValidator.php",
+      "sha256": "e3ab537beafdf5b9448c71612c1f1494d7069a3df22e69e4eb33666db08ed010"
+    },
+    {
+      "path": "Symfony/TasksOptionalAuthAccess.php",
+      "sha256": "a287f1377534305af0d8efaba033487ccc0024cad507dede22693c38ba9fbeec"
+    },
+    {
+      "path": "Symfony/TasksOptionalAuthBoundary.php",
+      "sha256": "fba23304e4e88d3ae9e50eb842c8ee7702769340ca5742cc880e1206e5ab496c"
+    },
+    {
+      "path": "Symfony/TasksOptionalAuthContract.php",
+      "sha256": "591773cac32781f6754ab01ff464249bc99cc3ab251a4db416bd25509bc719eb"
+    },
+    {
+      "path": "Symfony/TasksOptionalAuthControllerPass.php",
+      "sha256": "441a481c18d4033b8e5e3e37b31aecf1f61b323ff509e425ca87458982a6e94d"
+    },
+    {
+      "path": "Symfony/TasksOptionalAuthInputResolver.php",
+      "sha256": "e073cfb9b4064359831d55a23a252722579b94a7b3aaf08ceef1efe97564f506"
+    },
+    {
+      "path": "Symfony/TasksOptionalAuthRouteLoader.php",
+      "sha256": "d66000c20921724564337cd34da9f7d94faa72b479e2ef74866ff1602c4dbcdd"
+    },
+    {
+      "path": "Symfony/TasksOptionalAuthRouteNames.php",
+      "sha256": "e3b9428c436732121c0f656c4ccc5c533614d7fcdffc79e7aef4b441ea505916"
+    },
+    {
+      "path": "Symfony/TasksOptionalAuthSeampactBundle.php",
+      "sha256": "977049ba8e35a5c2c2e38110862f3c6bbc8c9e6e7d9fd6f3a3ae9f4d7db7c48f"
+    },
+    {
+      "path": "Symfony/TasksOptionalAuthSettings.php",
+      "sha256": "8a32dc86c0d32a300fed85aba39f182825f0e9c7bd640cd65f5aa03e3dbc9c20"
+    },
+    {
+      "path": "Symfony/TasksOptionalAuthUrls.php",
+      "sha256": "c47c473e5313b1ca74debc64c599d971e991477603abedd297224d5b1aea32b7"
+    },
+    {
+      "path": "Symfony/UnexpectedErrorListener.php",
+      "sha256": "99192c9e59e04f50f164fdcc2b2e7aedeca09e0cf1ee08ab005ccf788ba8d9b9"
+    },
+    {
+      "path": "Symfony/UserAuthenticateHook.php",
+      "sha256": "a8d51694d38c20f37d5b5b1fcf4218287b64d619a3aec4620d5d20150cb7f127"
+    },
+    {
+      "path": "Symfony/UserCredentials.php",
+      "sha256": "b8e5b1e2da20809d097e63f0ba8bd936c27f00a7307ccb0b412aaa97cbeba17a"
+    },
+    {
+      "path": "Symfony/UserPrincipal.php",
+      "sha256": "6dbbfa6f6a9b976d1af6463d9559c78da0ee1911622508f6411aafdcb6b8df96"
+    },
+    {
+      "path": "Symfony/UserPrincipalMembers.php",
+      "sha256": "ee95552078f70afc4e311ba69826756bac88d6c5e7aed66da4763accb6e43bf0"
+    },
+    {
+      "path": "TasksOptionalAuthContractException.php",
+      "sha256": "8e8e5eb719b12f352ccbad891720a38aca1e7a9c3b1997fa5b728e27684f729c"
+    },
+    {
+      "path": "WelcomeEndpoints.php",
+      "sha256": "3a98c7081aa85dc045cd58edff01fac8616a497b1f38502f6cc030a4124b6c3d"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "owner": "api",
+  "files": [
+    {
+      "path": "ApiDeadlineExceededError.php",
+      "sha256": "5f52b03e67b2cad94870e30b3a1a17883c46c876c3c2840cf059db8f794f2431"
+    },
+    {
+      "path": "ApiForbiddenError.php",
+      "sha256": "e29d2d214390836ddf1ff37673ae9e74643bc342fc4301f75e9f3af649d0129a"
+    },
+    {
+      "path": "ApiIdempotencyInProgressError.php",
+      "sha256": "172cb93b027fc63f7b44f1cec50617d2badf95c0fb18c6302d3dd5adcfdb11dd"
+    },
+    {
+      "path": "ApiIdempotencyKeyReusedError.php",
+      "sha256": "e18f666932ebb2f1e770285c93b182f3efdfb10f442787f3c060b98b39f6841e"
+    },
+    {
+      "path": "ApiInternalError.php",
+      "sha256": "0d93f46a14b189faccca25986875e5d05b361ef1c8d9cf376864cf8a03fe885c"
+    },
+    {
+      "path": "ApiPayloadTooLargeError.php",
+      "sha256": "e742a29f725f42262b535fd4ab7297661cf02f80428bda1ae8bbc8b391a3787a"
+    },
+    {
+      "path": "ApiSchemaInvalidError.php",
+      "sha256": "13e059dd048d57957d74dfe95d10720b6579e5ed602900294392dcee1c90d918"
+    },
+    {
+      "path": "ApiUnauthenticatedError.php",
+      "sha256": "087d12bb41dc465c79dcf98ae54dfbf28d039ddb5a6e48d1357a1e7534dfdf9e"
+    },
+    {
+      "path": "ApiUnsupportedMediaTypeError.php",
+      "sha256": "e678a294de0175cb26fd97cbe5e1ce9929511eb24d76fd1bfbf716c50d91aea4"
+    },
+    {
+      "path": "CreateTaskErrors.php",
+      "sha256": "a3e7ae34b5d584d8b2b1ccaab2503eefbb8745b7addf0d4b7b7ceb38fb506a26"
+    },
+    {
+      "path": "CreateTaskHeaders.php",
+      "sha256": "ff527a39f1992137c34ab369a1570909050a2bd7adda5270aef874711ad4caac"
+    },
+    {
+      "path": "CreateTaskInput.php",
+      "sha256": "2caa0999cad8a6816521a996f4897ba0f7e97d8c5423485a7b458b44d058201e"
+    },
+    {
+      "path": "CreateTaskPath.php",
+      "sha256": "8170fd0963c23fc422b49ef84c38db5394b349ec2a7394483b53380457064d32"
+    },
+    {
+      "path": "CreateTaskRequest.php",
+      "sha256": "759d7df90af09e26b8bdeb5a627b0a01846f02194190b6069b9d6004e2d7d1a4"
+    },
+    {
+      "path": "CreateTaskResponse201.php",
+      "sha256": "5aa02772a8e166d75cc86afee10f24c6916039a05767b338aa72d71c1f593cf4"
+    },
+    {
+      "path": "CreateTaskResult.php",
+      "sha256": "804bcf49fcbc5e03c245df802ab5b70bdaaa68083a9157f699809760d20a4ba7"
+    },
+    {
+      "path": "InternalWritesEndpoints.php",
+      "sha256": "3a75d9383da63ff666a040ec7b239b855f4914cff38615fba471ad137a6e1cd9"
+    },
+    {
+      "path": "Laravel/ServiceAuthenticateHook.php",
+      "sha256": "0ab0c23d43fd9802989c5b20379a25b006895f05c7a31cb0f859c6ce52004376"
+    },
+    {
+      "path": "Laravel/ServiceCredentials.php",
+      "sha256": "87a187237579167460464c8e62c96c5b7bdd445c52d9466aa8f1e3f00bd8dd84"
+    },
+    {
+      "path": "Laravel/ServicePrincipal.php",
+      "sha256": "ab8a962a4887a6bc43bc7371e149ea9ba7663319ea69b146eb3284dc2e5f73ea"
+    },
+    {
+      "path": "Laravel/ServicePrincipalMembers.php",
+      "sha256": "eb72531a80304de54b9c6ad4e659549e53b8df600a29a1d55ead1184e74c11c8"
+    },
+    {
+      "path": "Laravel/TasksServiceWritesAccessMiddleware.php",
+      "sha256": "634806da0b541e9c71083a1b2e76a79c5d98148ee83869cd34ad5dbb717d8495"
+    },
+    {
+      "path": "Laravel/TasksServiceWritesBoundary.php",
+      "sha256": "fbf7f02d8962fda02363f47d3aaf08e7be5259a4fd86a4a307854261ac5380a9"
+    },
+    {
+      "path": "Laravel/TasksServiceWritesContract.php",
+      "sha256": "3fc4c63b2cf7efd7f14471708b8869bd4326be7fcc1d75982c9d467a0f7bdb40"
+    },
+    {
+      "path": "Laravel/TasksServiceWritesInputRules.php",
+      "sha256": "b0dbd558a98e1eaf544fb4f9638f5f351f430efa5d2e2f7da6e98ac74c276015"
+    },
+    {
+      "path": "Laravel/TasksServiceWritesRouteNames.php",
+      "sha256": "4d02c81b5586d827becd7106f1774e4adacb212aac19edf7be34ad24222c3790"
+    },
+    {
+      "path": "Laravel/TasksServiceWritesRoutes.php",
+      "sha256": "7b804c1f2ae845a1d35d9ca80d1c0327b88b1952532f45122c826b681e3b5961"
+    },
+    {
+      "path": "Laravel/TasksServiceWritesSeampactServiceProvider.php",
+      "sha256": "641ec29ad518138301b5727f69b0692408c52e8d666636e647cde081a5e7d86c"
+    },
+    {
+      "path": "Laravel/TasksServiceWritesUrls.php",
+      "sha256": "b43aad38c855e3e0ba15b0c67c27bb562b1a6566ff72913748499e143f19786d"
+    },
+    {
+      "path": "Laravel/UnexpectedErrorListener.php",
+      "sha256": "ef6a2b01cdabce85ee82844cf0a6bf7ae878a49e7cd8d559eafee0ac539c494d"
+    },
+    {
+      "path": "Schemas/ApiForbiddenParams.php",
+      "sha256": "994434e1df36675e9f02d803e09af03e8931d36a800d7065292e55eb5678c1f8"
+    },
+    {
+      "path": "Schemas/ApiPayloadTooLargeParams.php",
+      "sha256": "0cd24a97e42564fa79549a058ec72bba4ed76b5a738624c237e2588b2aee630a"
+    },
+    {
+      "path": "Schemas/ApiSchemaInvalidParams.php",
+      "sha256": "d14defb5bb1363eafc4b2936c8f82df2e570aca29483069af66e13b9144ca2a4"
+    },
+    {
+      "path": "Schemas/CallerServiceParams.php",
+      "sha256": "c1ff4ed034dc19ebc97d4b4792449bd732c6abeac11034c4dd8797c1e259d6dc"
+    },
+    {
+      "path": "Schemas/CreateTask.php",
+      "sha256": "455886643a624806b6d7c6a96aa9b9b3fd8cbde378e4f58f1ebd30c24ef710d2"
+    },
+    {
+      "path": "Schemas/IssuesItem.php",
+      "sha256": "c2149c953a63c6fa5c80b8a453867e167383118d4f4bb2acfe489dea4839a0d4"
+    },
+    {
+      "path": "Schemas/Service.php",
+      "sha256": "3c0e6b2534995a9cc54317669b1429cd01e74ea329cbaa0599bb06a47c891a4f"
+    },
+    {
+      "path": "Schemas/Surface.php",
+      "sha256": "29e3236641eb31aba1f7041759679d956256e30a7379398195260d049862040f"
+    },
+    {
+      "path": "Schemas/Task.php",
+      "sha256": "58d007c7ccdb217d5cefd29f8ea7c481840b877390df50fcdee24cb9ad93c35c"
+    },
+    {
+      "path": "Schemas/TaskState.php",
+      "sha256": "4e298fe6020572abb92fc06c0d5e20a4dc442efadfa5f5e220f4b339825746c8"
+    },
+    {
+      "path": "TasksServiceWritesContractException.php",
+      "sha256": "40b5ffa3f45a08104a7c5b7b7bac226d2b93266ac5c4556153b80e8dd44872b3"
+    },
+    {
+      "path": "config.php",
+      "sha256": "1270d03249acb0b64daa577d88e6d1db27ae66bc1762bafd9d453488292b2bb2"
+    }
+  ]
+}

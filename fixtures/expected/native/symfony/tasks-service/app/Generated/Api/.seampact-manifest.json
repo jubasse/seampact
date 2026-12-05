@@ -1,0 +1,173 @@
+{
+  "owner": "api",
+  "files": [
+    {
+      "path": "ApiDeadlineExceededError.php",
+      "sha256": "27da2458aa3ad70e37961d761a4a703b4c19f9fffe4dc857d92eca63e6bf9869"
+    },
+    {
+      "path": "ApiForbiddenError.php",
+      "sha256": "6756392e25f769e00568958eb4d0a098d0d5fd8440e266424fdba9c1152e60d6"
+    },
+    {
+      "path": "ApiInternalError.php",
+      "sha256": "f93bd6efe849f238d22b057595d9f971a3ca78d532cb59af0f67709e445fcddc"
+    },
+    {
+      "path": "ApiNotFoundError.php",
+      "sha256": "cad222a469f83375d1a235a468affa58234b63100335af64771591db3f03c8ad"
+    },
+    {
+      "path": "ApiSchemaInvalidError.php",
+      "sha256": "2d53df520d6a1316eb9181c2cd7d252a8f9072645c50089cd08cc02d720bd1d5"
+    },
+    {
+      "path": "ApiUnauthenticatedError.php",
+      "sha256": "d168b205ad854abe9a47047d9b791ebe66ec9bfaacd3f4e341aadcd51e934cd1"
+    },
+    {
+      "path": "GetTaskErrors.php",
+      "sha256": "ac354f5e524b75ccf5327724958694c7df4312fb5fd2a64b8481881ccdceb709"
+    },
+    {
+      "path": "GetTaskHeaders.php",
+      "sha256": "ecbfa5e5d1a27cd619f30c61570af99aa8a4a2ca205e87e10add7945a8d67d81"
+    },
+    {
+      "path": "GetTaskInput.php",
+      "sha256": "c5af35be3cfcafb254f67ab931dc0cc5f5551f2d176e54f4997f079d0835e6f5"
+    },
+    {
+      "path": "GetTaskPath.php",
+      "sha256": "d22f59f81ba16ab00a46bf5362ce9f2adddb2c05c307e2e4853d8b2d9e1e55af"
+    },
+    {
+      "path": "GetTaskResponse200.php",
+      "sha256": "520def1b084a6b5ca4500063428616fcc04726494e06972d8d660a2db705a603"
+    },
+    {
+      "path": "GetTaskResult.php",
+      "sha256": "d2151703624a5fcba22ff0e429c72bffb697d0edaa84e2fb95dc370d8c4e8af6"
+    },
+    {
+      "path": "InternalEndpoints.php",
+      "sha256": "267e5257488740cf223b8740b712934707e0ea9a842a072f9d05dc3db3a10eb9"
+    },
+    {
+      "path": "Schemas/ApiForbiddenParams.php",
+      "sha256": "55fc63450335d978c170ed8b83cbb6759b7f9d89779cc240a1736a54d25017b5"
+    },
+    {
+      "path": "Schemas/ApiSchemaInvalidParams.php",
+      "sha256": "4c2ab5659b9595f2053d098115de3a8621bce9d2649fab02d7003f8fec76f689"
+    },
+    {
+      "path": "Schemas/CallerServiceParams.php",
+      "sha256": "040061068a6ea9581bae58f6050850b4dfb4dd101f3e3e2e626ff40ba6a6e1ec"
+    },
+    {
+      "path": "Schemas/IssuesItem.php",
+      "sha256": "c40cad59ecaecfe3e8d9c911212f3bd5a61710249776537221525196d22ce532"
+    },
+    {
+      "path": "Schemas/Service.php",
+      "sha256": "e7889adadadd6ff741e3e120e3760627b6ac5ae24c3324e78e110d73c9a03dab"
+    },
+    {
+      "path": "Schemas/Task.php",
+      "sha256": "f35e22066b50dd566fc851f1b5b3378b5bdd01c7a3dcc2c628cf396b24557d71"
+    },
+    {
+      "path": "Schemas/TaskState.php",
+      "sha256": "843c04489a8ce3a7a506266eb5b8f75172fd505460ca424a5bd56097bfc928fb"
+    },
+    {
+      "path": "Symfony/Decider.php",
+      "sha256": "d2d097bc085b55ebea29bb4fbe7953174afd3974a6418044f75e3351a2f33eae"
+    },
+    {
+      "path": "Symfony/GetTaskInputConstraint.php",
+      "sha256": "caf741d16cb83649cad33db05ad1930d9f7ae01db2973593356513717891af92"
+    },
+    {
+      "path": "Symfony/GetTaskInputConstraintValidator.php",
+      "sha256": "e854086b1d4a93a03a2635fcd98fd10a5414b8c1a77b7487cbe8ddeb7c0af0bf"
+    },
+    {
+      "path": "Symfony/ScopeResolver.php",
+      "sha256": "288aff75d10bfba498754ad076df7d908a277f47f73f3300f735b4de2cce52e0"
+    },
+    {
+      "path": "Symfony/SeampactOperation.php",
+      "sha256": "7b6b3c214ff19be73f02d7f1b9e301784be5a752c8577d8e46078b2e17eb2c46"
+    },
+    {
+      "path": "Symfony/ServiceAuthenticateHook.php",
+      "sha256": "9b568e12da41eac8b4923b924b16ba76d78a07cc72ca8b350490b3a8ebf2975d"
+    },
+    {
+      "path": "Symfony/ServiceCredentials.php",
+      "sha256": "7a5128378debfd25a05d91d43c32fa1e87ce41d6f70224623a51caa867c726e0"
+    },
+    {
+      "path": "Symfony/ServicePrincipal.php",
+      "sha256": "5db65434a1a9a8f10480b48f1fd48e56a2c5fed627f19343c7784ef8c938882f"
+    },
+    {
+      "path": "Symfony/ServicePrincipalMembers.php",
+      "sha256": "47e854d7b5a1359fb89dba57c9a8c3ffd0c8784190cd0454230a520828ec3913"
+    },
+    {
+      "path": "Symfony/TasksServiceAccess.php",
+      "sha256": "c730ce802f4d44c5e21a03108f32d136d32eacbeb9e201b7db96d3ed6e6d1d7b"
+    },
+    {
+      "path": "Symfony/TasksServiceBoundary.php",
+      "sha256": "aa77c3d77737d09e9b914deb527fbfd6a173c8660e1c29c967a55e5efcbebf10"
+    },
+    {
+      "path": "Symfony/TasksServiceContract.php",
+      "sha256": "8ae942154b1fd7acc3cafbddc996ce6c2de0c0e022fc0ff389974c58a836f656"
+    },
+    {
+      "path": "Symfony/TasksServiceControllerPass.php",
+      "sha256": "63f7e983b2c0fd28cc4bdf9659e4095c25cfa7ac7fa917205813962ac25f7d1b"
+    },
+    {
+      "path": "Symfony/TasksServiceInputResolver.php",
+      "sha256": "5896c0429da436cfbb5d9166511fce7350b87e4ebafa2810dbee421de49b9b48"
+    },
+    {
+      "path": "Symfony/TasksServiceInputRules.php",
+      "sha256": "3ae52b5f002fd92040b775fb39fa5666bc68383b3202b593d470575ae25b126c"
+    },
+    {
+      "path": "Symfony/TasksServiceRouteLoader.php",
+      "sha256": "aa03dc729a62bacecb9b6cfd38d47c46e4dd756c84ed8191f5a02edcf958644b"
+    },
+    {
+      "path": "Symfony/TasksServiceRouteNames.php",
+      "sha256": "3711ee381c31ee615083da7d91b1eeb6c53f0f217d7c2ec93fe1781a3e66c9d9"
+    },
+    {
+      "path": "Symfony/TasksServiceSeampactBundle.php",
+      "sha256": "c3d0868fa073e05e55739b87defb9b40c6de3d6393269b3c97b4a9dd2f6e06ce"
+    },
+    {
+      "path": "Symfony/TasksServiceSettings.php",
+      "sha256": "e40fb6a71283059ccc9ac8eadc270f12429d7b6505cdd241cd69b7f4a70b9821"
+    },
+    {
+      "path": "Symfony/TasksServiceUrls.php",
+      "sha256": "0d12cc5656a2070222d4306e91fcbf85e86a1cb8a320d9c6025f211fd14e8047"
+    },
+    {
+      "path": "Symfony/UnexpectedErrorListener.php",
+      "sha256": "b5b5389682eded95d17c654866f4620ea2b99da2c7de42e75eed7c0aecc1efa4"
+    },
+    {
+      "path": "TasksServiceContractException.php",
+      "sha256": "6bc07a9ad8ebb2b299e3a209a55af6143160388a8893166592f7ab5f3cd636e3"
+    }
+  ]
+}

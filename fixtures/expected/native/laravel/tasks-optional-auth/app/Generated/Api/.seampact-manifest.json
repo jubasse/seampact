@@ -1,0 +1,133 @@
+{
+  "owner": "api",
+  "files": [
+    {
+      "path": "ApiInternalError.php",
+      "sha256": "a84ca62d0b9a37bce00989bef95f6f4326dd06032d19b17748cf6b14ccd0f975"
+    },
+    {
+      "path": "ApiSchemaInvalidError.php",
+      "sha256": "b7d17558406c6ef7294af8d3cd86b5c17a4bf28011eb812be0b23a5b697a5d99"
+    },
+    {
+      "path": "ApiUnauthenticatedError.php",
+      "sha256": "061e0bfb8abaa1c6ab4b63018314a3d42aff923ba9da3414570024656e439353"
+    },
+    {
+      "path": "GreetingErrors.php",
+      "sha256": "cc1efb5176efb9b9be29060f1e2ba63d5f9ffc9d2f914db521e44885b3a8f92a"
+    },
+    {
+      "path": "GreetingInput.php",
+      "sha256": "21cf9b783fbfece15924052128ec2558e33c75002c3caf5ae8171d2d8eda66e4"
+    },
+    {
+      "path": "GreetingRequest.php",
+      "sha256": "ed469f6b8ad0f3fe08ab0b428add56ba73509e81d1e230b664f0e3c07c5c3ef6"
+    },
+    {
+      "path": "GreetingResponse200.php",
+      "sha256": "4f2d0a8adba573cc3b177a2a799186ddd127faffa28fae96a932e128a344f856"
+    },
+    {
+      "path": "GreetingResult.php",
+      "sha256": "9c5129000c9906a69fe9f8b2637d9da42841d4af6a41ebb6ff4e300f786028c2"
+    },
+    {
+      "path": "Laravel/TasksOptionalAuthAccessMiddleware.php",
+      "sha256": "172e364646eb0209996370454bee03f48f403602001cc9ae98df140e7f5597f6"
+    },
+    {
+      "path": "Laravel/TasksOptionalAuthBoundary.php",
+      "sha256": "6247287350e2308d5f2fc4964139d14d54e147b1231f07b58e2e766b1c877759"
+    },
+    {
+      "path": "Laravel/TasksOptionalAuthContract.php",
+      "sha256": "f1851b2dc6082a9b80c235aa59ea990e021bbf9d1436bd48dacdb36730b0c257"
+    },
+    {
+      "path": "Laravel/TasksOptionalAuthInputRules.php",
+      "sha256": "444bd6d2faaec39c837871793177d657a8e6c38f4a100a95cb467d353299c3a6"
+    },
+    {
+      "path": "Laravel/TasksOptionalAuthRouteNames.php",
+      "sha256": "28e5ce44ccc73c72b3b1963350918947da164c942bda4e1bfe5ba45e945f60b0"
+    },
+    {
+      "path": "Laravel/TasksOptionalAuthRoutes.php",
+      "sha256": "42fef6bc20a867a5516465f939cc67a1bf751c3c9250347376c276336a21ee93"
+    },
+    {
+      "path": "Laravel/TasksOptionalAuthSeampactServiceProvider.php",
+      "sha256": "0cb1eba84c0c4f527c71e9802c78533e4c2a878746fb32694edc485bf54f447d"
+    },
+    {
+      "path": "Laravel/TasksOptionalAuthUrls.php",
+      "sha256": "2b37cc9fa7446e030f82ec97501dba16546ed8c7eadc4e11ad48eac39452b2ee"
+    },
+    {
+      "path": "Laravel/UnexpectedErrorListener.php",
+      "sha256": "e957ed6a3126780fe9e3f956588816feaf0db732e99c4f2834d22d605b35d86d"
+    },
+    {
+      "path": "Laravel/UserAuthenticateHook.php",
+      "sha256": "6a362242960ab93d4d837dccede05b10a8f86a66ab43367bcda7984a1c9201b2"
+    },
+    {
+      "path": "Laravel/UserCredentials.php",
+      "sha256": "d73fb5cadd977dcd9375b75a9530c133fe6ef66dee618f5e262856544bea383d"
+    },
+    {
+      "path": "Laravel/UserPrincipal.php",
+      "sha256": "254daf46bc936b00a006a6fc82c61ae52a7e0e931f918d7aa93257cbfd9a61f8"
+    },
+    {
+      "path": "Laravel/UserPrincipalMembers.php",
+      "sha256": "4fa20d468b9e466ef7dc8a1558cc5c1cc394be38a9871d597a5575f3dc63db57"
+    },
+    {
+      "path": "Schemas/ApiSchemaInvalidParams.php",
+      "sha256": "1132edd81a7e55fb14fda5fd408767653a696d239e53b9cd54cac6247ea9ab10"
+    },
+    {
+      "path": "Schemas/Greeting.php",
+      "sha256": "d478b9b02692bf6e49cb72126ea5a7176975adce03ccf07f33aceb08da426b5b"
+    },
+    {
+      "path": "Schemas/IssuesItem.php",
+      "sha256": "464d4ddd78643d973d254d235c99278cec4af393cc6b00ffeb5462d411b1c544"
+    },
+    {
+      "path": "StrictGreetingErrors.php",
+      "sha256": "2d8baceb3012b4a5e1367490b00b4b252713c91629cc682ebc9bfc281240e225"
+    },
+    {
+      "path": "StrictGreetingInput.php",
+      "sha256": "d135041850166c03f1730d7430d38ba851548759810eefc439cba9931c0d89ff"
+    },
+    {
+      "path": "StrictGreetingRequest.php",
+      "sha256": "0a338092a8be4c0db1ed93ca27cda95e67eb1a5e2c311eec5420c6b7c791f8de"
+    },
+    {
+      "path": "StrictGreetingResponse200.php",
+      "sha256": "a33b962fac2e846b6745c759390061c6de38f17c427ef5117054777359c1fbbb"
+    },
+    {
+      "path": "StrictGreetingResult.php",
+      "sha256": "78e57993424f7c32dff0f7bc52798fb0c3b49b22611a629b1aa1c8687bdd3d15"
+    },
+    {
+      "path": "TasksOptionalAuthContractException.php",
+      "sha256": "851a1e5190256b07f932302a9429d139d881f8b1920334de4670ce3b2b3ad170"
+    },
+    {
+      "path": "WelcomeEndpoints.php",
+      "sha256": "289b92be654db03d5a232f48e0a003c5a10529b517e8e543e509514b12a9fc5a"
+    },
+    {
+      "path": "config.php",
+      "sha256": "a91c5a6548e91045283de3e666822232a27bb8aa29e25fd4c4394373b734b87b"
+    }
+  ]
+}
