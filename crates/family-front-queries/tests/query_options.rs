@@ -166,12 +166,17 @@ fn options_that_are_not_an_object_are_refused_with_the_libraries() -> TestResult
         );
     }
 
-    assert!(matches!(
-        parse_front_query_options(None, &FRAMEWORK, &SPEC),
-        Err(Refused(_))
-    ));
-
     Ok(())
+}
+
+#[test]
+fn absent_options_are_refused_as_a_missing_query() {
+    let Err(Refused(refusals)) = parse_front_query_options(None, &FRAMEWORK, &SPEC) else {
+        panic!("absent options were parsed");
+    };
+
+    assert_eq!(codes(&refusals), [refusal_code::OPTIONS_QUERY_MISSING]);
+    assert_eq!(members(&refusals), ["/query"]);
 }
 
 #[test]
