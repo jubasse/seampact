@@ -1,0 +1,263 @@
+//! Statements, expressions and type uses in a language's syntax.
+
+use crate::language_rules::{BlockSyntax, LanguageRules, ListSyntax, NullableSyntax};
+use crate::printer::lines::Lines;
+use crate::string_literal::string_literal;
+use crate::tree::{Argument, BinaryOperator, Expression, Statement, TypeUse};
+
+/// The lines of `statements` at `depth` indent levels, each ending with a newline.
+#[must_use]
+pub fn print_statements(statements: &[Statement], depth: usize, rules: &LanguageRules) -> String {
+    let mut lines = Lines::new(rules);
+
+    push_statements(&mut lines, statements, depth);
+
+    lines.into_text()
+}
+
+/// Pushes `statements` at `depth`; an empty body pushes the language's empty-body statement.
+pub(crate) fn push_statements(lines: &mut Lines<'_>, statements: &[Statement], depth: usize) {
+    let rules = lines.rules();
+
+    if statements.is_empty() {
+        if let Some(empty_body) = rules.keywords.empty_body {
+            lines.push(depth, empty_body);
+        }
+
+        return;
+    }
+
+    for statement in statements {
+        push_statement(lines, statement, depth);
+    }
+}
+
+fn push_statement(lines: &mut Lines<'_>, statement: &Statement, depth: usize) {
+    let rules = lines.rules();
+    let terminator = rules.terminator;
+
+    match statement {
+        Statement::Expression(expression) => {
+            let text = print_expression(expression, rules);
+
+            lines.push(depth, &format!("{text}{terminator}"));
+        }
+        Statement::Return(value) => {
+            let keyword = rules.keywords.return_keyword;
+            let text = match value {
+                Some(value) => format!("{keyword} {}{terminator}", print_expression(value, rules)),
+                None => format!("{keyword}{terminator}"),
+            };
+
+            lines.push(depth, &text);
+        }
+        Statement::Assign { target, value } => {
+            let target = print_expression(target, rules);
+            let value = print_expression(value, rules);
+            let assign = rules.operators.assign;
+
+            lines.push(depth, &format!("{target} {assign} {value}{terminator}"));
+        }
+        Statement::If {
+            condition,
+            then,
+            otherwise,
+        } => push_if(lines, condition, then, otherwise, depth),
+        Statement::Throw(exception) => {
+            let keyword = rules.keywords.throw;
+            let exception = print_expression(exception, rules);
+
+            lines.push(depth, &format!("{keyword} {exception}{terminator}"));
+        }
+        Statement::BlankLine => lines.blank(),
+    }
+}
+
+fn push_if(
+    lines: &mut Lines<'_>,
+    condition: &Expression,
+    then: &[Statement],
+    otherwise: &[Statement],
+    depth: usize,
+) {
+    let rules = lines.rules();
+    let condition = print_expression(condition, rules);
+    let if_keyword = rules.keywords.if_keyword;
+    let else_keyword = rules.keywords.else_keyword;
+
+    match rules.control_blocks {
+        BlockSyntax::Colon => {
+            lines.push(depth, &format!("{if_keyword} {condition}:"));
+            push_statements(lines, then, depth + 1);
+
+            if !otherwise.is_empty() {
+                lines.push(depth, &format!("{else_keyword}:"));
+                push_statements(lines, otherwise, depth + 1);
+            }
+        }
+        BlockSyntax::BracesOnSameLine | BlockSyntax::BracesOnNextLine => {
+            lines.push(depth, &format!("{if_keyword} ({condition}) {{"));
+            push_statements(lines, then, depth + 1);
+
+            if otherwise.is_empty() {
+                lines.push(depth, "}");
+
+                return;
+            }
+
+            lines.push(depth, &format!("}} {else_keyword} {{"));
+            push_statements(lines, otherwise, depth + 1);
+            lines.push(depth, "}");
+        }
+    }
+}
+
+/// The text of `expression` on one line.
+#[must_use]
+pub fn print_expression(expression: &Expression, rules: &LanguageRules) -> String {
+    let keywords = &rules.keywords;
+    let operators = &rules.operators;
+
+    match expression {
+        Expression::Name(name) => name.clone(),
+        Expression::Variable(name) => format!("{}{name}", rules.variable_sigil),
+        Expression::This => keywords.this.to_owned(),
+        Expression::StringLiteral(text) => string_literal(text, rules.string_escapes),
+        Expression::Integer(value) => value.to_string(),
+        Expression::Boolean(true) => keywords.true_literal.to_owned(),
+        Expression::Boolean(false) => keywords.false_literal.to_owned(),
+        Expression::Null => keywords.null.to_owned(),
+        Expression::Member { target, name } => {
+            format!(
+                "{}{}{name}",
+                print_expression(target, rules),
+                operators.member
+            )
+        }
+        Expression::StaticMember { class, name } => {
+            format!("{class}{}{name}", operators.static_member)
+        }
+        Expression::Call { callee, arguments } => format!(
+            "{}({})",
+            print_expression(callee, rules),
+            print_arguments(arguments, rules)
+        ),
+        Expression::New { class, arguments } => {
+            let arguments = print_arguments(arguments, rules);
+
+            match keywords.new {
+                Some(new) => format!("{new} {class}({arguments})"),
+                None => format!("{class}({arguments})"),
+            }
+        }
+        Expression::IsNull(value) => {
+            format!(
+                "{} {} {}",
+                operand(value, rules),
+                operators.is_null,
+                keywords.null
+            )
+        }
+        Expression::IsNotNull(value) => format!(
+            "{} {} {}",
+            operand(value, rules),
+            operators.is_not_null,
+            keywords.null
+        ),
+        Expression::Not(value) => format!("{}{}", operators.not, operand(value, rules)),
+        Expression::Binary {
+            left,
+            operator,
+            right,
+        } => format!(
+            "{} {} {}",
+            operand(left, rules),
+            binary_operator(*operator, rules),
+            operand(right, rules)
+        ),
+        Expression::List(items) => print_list(items, rules),
+    }
+}
+
+/// An operand of a test, a negation or a binary operation: in parentheses when it is itself
+/// one of those.
+fn operand(expression: &Expression, rules: &LanguageRules) -> String {
+    let text = print_expression(expression, rules);
+
+    match expression {
+        Expression::Binary { .. }
+        | Expression::IsNull(_)
+        | Expression::IsNotNull(_)
+        | Expression::Not(_) => format!("({text})"),
+        _ => text,
+    }
+}
+
+fn binary_operator(operator: BinaryOperator, rules: &LanguageRules) -> &'static str {
+    let operators = &rules.operators;
+
+    match operator {
+        BinaryOperator::And => operators.and,
+        BinaryOperator::Or => operators.or,
+        BinaryOperator::Equal => operators.equal,
+        BinaryOperator::NotEqual => operators.not_equal,
+    }
+}
+
+fn print_list(items: &[Expression], rules: &LanguageRules) -> String {
+    let items = items
+        .iter()
+        .map(|item| print_expression(item, rules))
+        .collect::<Vec<_>>()
+        .join(", ");
+
+    match rules.lists {
+        ListSyntax::Brackets => format!("[{items}]"),
+        ListSyntax::Call(factory) => format!("{factory}({items})"),
+    }
+}
+
+/// The arguments of a call, a creation or an attribute, comma-separated on one line.
+#[must_use]
+pub fn print_arguments(arguments: &[Argument], rules: &LanguageRules) -> String {
+    arguments
+        .iter()
+        .map(|argument| {
+            let value = print_expression(&argument.value, rules);
+
+            match &argument.name {
+                Some(name) => format!("{name}{}{value}", rules.named_argument),
+                None => value,
+            }
+        })
+        .collect::<Vec<_>>()
+        .join(", ")
+}
+
+/// The text of `type_use`.
+#[must_use]
+pub fn print_type_use(type_use: &TypeUse, rules: &LanguageRules) -> String {
+    match type_use {
+        TypeUse::Named { name, arguments } => match rules.types.generic {
+            Some(generic) if !arguments.is_empty() => {
+                let arguments = arguments
+                    .iter()
+                    .map(|argument| print_type_use(argument, rules))
+                    .collect::<Vec<_>>()
+                    .join(", ");
+
+                format!("{name}{}{arguments}{}", generic.open, generic.close)
+            }
+            _ => name.clone(),
+        },
+        TypeUse::Nullable(inner) => {
+            let inner = print_type_use(inner, rules);
+
+            match rules.types.nullable {
+                NullableSyntax::Prefix(prefix) => format!("{prefix}{inner}"),
+                NullableSyntax::Suffix(suffix) => format!("{inner}{suffix}"),
+                NullableSyntax::Unwritten => inner,
+            }
+        }
+    }
+}

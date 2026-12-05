@@ -1,0 +1,13 @@
+[package]
+name = "seampact-code-model"
+description = "The code model of the PHP, Python and Java generators: the tree, the printer and each language's rules, and the api-declarations builder."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true
