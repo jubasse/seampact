@@ -4,6 +4,7 @@ use seampact_family_node_server::{
     AcceptedNodeServerOptions, NodeServerOptions, parse_node_server_options,
 };
 use seampact_family_validators::RulesMode;
+use seampact_js::FiniteNumber;
 use seampact_json::JsonValue;
 use seampact_plan::target_options::{CompressionOption, FrameworkEtagMode, ResponsesMode};
 use seampact_target::Refusal;
@@ -51,7 +52,7 @@ fn absent_and_empty_options_read_as_the_defaults() -> TestResult {
         framework_etag: FrameworkEtagMode::Strip,
         catch_all: true,
         compression: CompressionOption::Threshold {
-            threshold_bytes: 1024,
+            threshold_bytes: FiniteNumber::from_i64(1024),
         },
         rules: None,
     };
@@ -86,10 +87,26 @@ fn reads_every_option_a_framework_accepts() -> TestResult {
     assert_eq!(
         parsed.compression,
         CompressionOption::Threshold {
-            threshold_bytes: 2048
+            threshold_bytes: FiniteNumber::from_i64(2048)
         }
     );
     assert_eq!(parsed.rules, Some(RulesMode::SeampactConsistent));
+
+    Ok(())
+}
+
+#[test]
+fn a_threshold_beyond_2_pow_53_is_read_as_the_double_it_is() -> TestResult {
+    for bytes in [json!(1e21), json!(1_152_921_504_606_846_976_u64)] {
+        let parsed = parse_node_server_options(
+            Some(&options(
+                json!({ "compression": { "thresholdBytes": bytes } }),
+            )?),
+            &FULL,
+        );
+
+        assert!(parsed.is_ok(), "{bytes}: {parsed:?}");
+    }
 
     Ok(())
 }
@@ -221,7 +238,8 @@ fn a_compression_threshold_is_a_whole_number_of_bytes_from_zero() -> TestResult 
 
     for refused in [
         json!({ "thresholdBytes": -1 }),
-        json!({ "thresholdBytes": 9_007_199_254_740_992_i64 }),
+        json!({ "thresholdBytes": 1.5 }),
+        json!({ "thresholdBytes": -1e21 }),
         json!({ "thresholdBytes": "1" }),
         json!({ "thresholdBytes": 1, "level": 2 }),
         json!("on"),

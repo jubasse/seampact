@@ -5,6 +5,7 @@
 
 use std::fmt;
 
+use seampact_js::FiniteNumber;
 use serde::de::{self, MapAccess, Unexpected, Visitor, value::MapAccessDeserializer};
 use serde::{Deserialize, Deserializer};
 
@@ -53,27 +54,28 @@ impl FrameworkEtagMode {
 }
 
 /// Whether a target whose placement compresses its own replies compresses a body, written
-/// `off` or `{ thresholdBytes: <whole number> }`.
+/// `off` or `{ thresholdBytes: <whole number> }`; the number is the double JavaScript reads, so one
+/// beyond 2^53 is accepted and written as its ECMAScript number text.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum CompressionOption {
     /// No reply is compressed.
     Off,
     /// A body of at least `threshold_bytes` bytes is compressed.
     Threshold {
-        /// The smallest body compressed, in bytes.
-        threshold_bytes: u64,
+        /// The smallest body compressed, in bytes: a non-negative whole number.
+        threshold_bytes: FiniteNumber,
     },
 }
 
 /// The threshold a body is compressed from when the entry leaves `compression` out.
-pub const DEFAULT_COMPRESSION_THRESHOLD_BYTES: u64 = 1024;
+pub const DEFAULT_COMPRESSION_THRESHOLD_BYTES: i64 = 1024;
 
 const COMPRESSION_OFF: &str = "off";
 
 impl Default for CompressionOption {
     fn default() -> Self {
         Self::Threshold {
-            threshold_bytes: DEFAULT_COMPRESSION_THRESHOLD_BYTES,
+            threshold_bytes: FiniteNumber::from_i64(DEFAULT_COMPRESSION_THRESHOLD_BYTES),
         }
     }
 }
@@ -114,7 +116,18 @@ impl<'de> Visitor<'de> for CompressionOptionVisitor {
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields, rename_all = "camelCase")]
 struct CompressionThreshold {
-    threshold_bytes: u64,
+    #[serde(deserialize_with = "whole_threshold")]
+    threshold_bytes: FiniteNumber,
+}
+
+fn whole_threshold<'de, D: Deserializer<'de>>(deserializer: D) -> Result<FiniteNumber, D::Error> {
+    let written = f64::deserialize(deserializer)?;
+
+    FiniteNumber::new(written)
+        .filter(|number| number.is_integer() && number.get() >= 0.0)
+        .ok_or_else(|| {
+            de::Error::invalid_value(Unexpected::Float(written), &"a non-negative whole number")
+        })
 }
 
 /// How a front target's queries answer a declared error (`errors`): thrown into the query
@@ -238,7 +251,7 @@ mod tests {
         assert_eq!(
             CompressionOption::default(),
             CompressionOption::Threshold {
-                threshold_bytes: 1024
+                threshold_bytes: FiniteNumber::from_i64(1024)
             }
         );
     }
@@ -249,14 +262,14 @@ mod tests {
         assert_eq!(
             read("{ \"thresholdBytes\": 2048 }"),
             Ok(CompressionOption::Threshold {
-                threshold_bytes: 2048
+                threshold_bytes: FiniteNumber::from_i64(2048)
             })
         );
         // `Number.isInteger` holds for `2048.0` and `2.048e3`.
         assert_eq!(
             read("{ \"thresholdBytes\": 2.048e3 }"),
             Ok(CompressionOption::Threshold {
-                threshold_bytes: 2048
+                threshold_bytes: FiniteNumber::from_i64(2048)
             })
         );
     }

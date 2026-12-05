@@ -3,10 +3,8 @@
 //! the framework adds, and the readers of one raw option value.
 
 use seampact_family_validators::{RulesMode, parse_validators_options};
-use seampact_js::js_key_order;
-use seampact_json::{
-    JsonNumber, JsonObject, JsonValue, MAX_SAFE_INTEGER, js_integer_in_range, stringify_json,
-};
+use seampact_js::{FiniteNumber, js_key_order};
+use seampact_json::{JsonNumber, JsonObject, JsonValue, stringify_json};
 use seampact_plan::target_options::{
     CompressionOption, DEFAULT_COMPRESSION_THRESHOLD_BYTES, FrameworkEtagMode, ResponsesMode,
 };
@@ -98,7 +96,7 @@ pub fn framework_etag_mode_of(value: &JsonValue) -> Option<FrameworkEtagMode> {
 
 /// The compression option `value` writes, if it is `off` or `{ thresholdBytes: <whole number> }`.
 ///
-/// A threshold beyond 2^53 - 1 is not read: the number is no exact count of bytes.
+/// Any non-negative integer-valued double is read, as the number JavaScript holds.
 #[must_use]
 pub fn compression_option_of(value: &JsonValue) -> Option<CompressionOption> {
     if value.as_text() == Some(COMPRESSION_OFF) {
@@ -117,10 +115,12 @@ pub fn compression_option_of(value: &JsonValue) -> Option<CompressionOption> {
         return None;
     };
 
-    let threshold_bytes = js_integer_in_range(threshold, 0..=MAX_SAFE_INTEGER).ok()?;
+    if !threshold.is_integer() || threshold.to_f64() < 0.0 {
+        return None;
+    }
 
     Some(CompressionOption::Threshold {
-        threshold_bytes: u64::try_from(threshold_bytes).ok()?,
+        threshold_bytes: FiniteNumber::new(threshold.to_f64())?,
     })
 }
 
@@ -154,8 +154,6 @@ struct DefaultOptionValues {
 
 fn default_option_values() -> DefaultOptionValues {
     let defaults = NodeServerOptions::default();
-    let threshold_bytes = i64::try_from(DEFAULT_COMPRESSION_THRESHOLD_BYTES).unwrap_or(i64::MAX);
-
     DefaultOptionValues {
         responses: JsonValue::text(defaults.responses.as_str()),
         body_validation: JsonValue::Bool(defaults.body_validation),
@@ -163,7 +161,7 @@ fn default_option_values() -> DefaultOptionValues {
         catch_all: JsonValue::Bool(defaults.catch_all),
         compression: JsonValue::object([(
             THRESHOLD_BYTES_KEY,
-            JsonValue::Number(JsonNumber::from_i64(threshold_bytes)),
+            JsonValue::Number(JsonNumber::from_i64(DEFAULT_COMPRESSION_THRESHOLD_BYTES)),
         )]),
     }
 }

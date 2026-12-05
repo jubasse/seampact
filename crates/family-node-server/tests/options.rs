@@ -4,6 +4,7 @@ use seampact_family_node_server::{
     NodeServerOptions, compression_option_of, framework_etag_mode_of, option_value,
     response_settings_of, responses_mode_of,
 };
+use seampact_js::FiniteNumber;
 use seampact_json::JsonValue;
 use seampact_plan::target_options::{CompressionOption, FrameworkEtagMode, ResponsesMode};
 use seampact_target_testing::TestResult;
@@ -19,8 +20,11 @@ fn threshold(bytes: &serde_json::Value) -> TestResult<Option<CompressionOption>>
     )?))
 }
 
-fn threshold_of(threshold_bytes: u64) -> CompressionOption {
-    CompressionOption::Threshold { threshold_bytes }
+fn threshold_of(threshold_bytes: f64) -> CompressionOption {
+    CompressionOption::Threshold {
+        threshold_bytes: FiniteNumber::new(threshold_bytes)
+            .unwrap_or_else(|| FiniteNumber::from_i64(0)),
+    }
 }
 
 #[test]
@@ -46,9 +50,10 @@ fn reads_compression_off_or_a_whole_threshold() -> TestResult {
         compression_option_of(&value(json!("off"))?),
         Some(CompressionOption::Off)
     );
-    assert_eq!(threshold(&json!(2048))?, Some(threshold_of(2048)));
-    assert_eq!(threshold(&json!(2048.0))?, Some(threshold_of(2048)));
-    assert_eq!(threshold(&json!(0))?, Some(threshold_of(0)));
+    assert_eq!(threshold(&json!(2048))?, Some(threshold_of(2048.0)));
+    assert_eq!(threshold(&json!(2048.0))?, Some(threshold_of(2048.0)));
+    assert_eq!(threshold(&json!(0))?, Some(threshold_of(0.0)));
+    assert_eq!(threshold(&json!(1e21))?, Some(threshold_of(1e21)));
     assert_eq!(threshold(&json!(-1))?, None);
     assert_eq!(threshold(&json!(1.5))?, None);
     assert_eq!(threshold(&json!("2048"))?, None);

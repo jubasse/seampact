@@ -145,7 +145,9 @@ pub fn parse_front_query_options<Own>(
     framework: &FrontFramework,
     spec: &FrontQueryOptionsSpec<Own>,
 ) -> Result<FrontQueryOptions<Own>, Refused> {
-    let Some(JsonValue::Object(options)) = raw else {
+    // Absent options read as `{}`, so a missing `query` is refused by its own code.
+    let absent = JsonValue::object([]);
+    let JsonValue::Object(options) = raw.unwrap_or(&absent) else {
         return Err(refused(vec![
             Refusal::new(
                 target_refusal_code::OPTIONS_INVALID,

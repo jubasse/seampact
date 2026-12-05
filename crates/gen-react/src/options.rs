@@ -284,6 +284,17 @@ mod tests {
     }
 
     #[test]
+    fn absent_options_are_refused_as_a_missing_query() {
+        let Err(TargetFailure::Refused(refused)) = parse_react_query_options(None) else {
+            panic!("absent options were parsed or failed otherwise");
+        };
+
+        assert_eq!(refused.0.len(), 1);
+        assert_eq!(refused.0[0].code, "options.query.missing");
+        assert_eq!(refused.0[0].member.as_deref(), Some("/query"));
+    }
+
+    #[test]
     fn an_unknown_key_or_switch_value_is_refused_by_name_all_at_once()
     -> Result<(), Box<dyn std::error::Error>> {
         assert_eq!(

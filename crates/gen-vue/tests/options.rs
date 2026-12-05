@@ -25,6 +25,20 @@ fn refusals_for(raw: &Value) -> TestResult<Vec<Refusal>> {
     }
 }
 
+#[test]
+fn absent_options_are_refused_as_a_missing_query() -> TestResult {
+    let Err(failure) = VUE.parse_options(None) else {
+        return Err("absent options were parsed".into());
+    };
+    let refusals = refusals_of(failure)?;
+
+    assert_eq!(refusals.len(), 1);
+    assert_eq!(refusals[0].code, "options.query.missing");
+    assert_eq!(refusals[0].member.as_deref(), Some("/query"));
+
+    Ok(())
+}
+
 fn codes_of(raw: &Value) -> TestResult<Vec<String>> {
     Ok(refusals_for(raw)?
         .into_iter()
