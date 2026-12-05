@@ -2,6 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
+import { listNativeFunctionRanges } from "./native-functions.ts";
 import { checkTraces, listTypeScriptFunctions } from "./trace.ts";
 
 const temporaryRoots: string[] = [];
@@ -280,6 +281,242 @@ describe("checkTraces", () => {
 
     expect(checkTraces(root)).toEqual([
       "xtask/trace.tsv:2: `scripts/a.ts` has no function `other`",
+    ]);
+  });
+});
+
+const PHP_SOURCE = [
+  "<?php",
+  "",
+  "namespace Seampact;",
+  "",
+  "use function Seampact\\helper;",
+  "",
+  "// function inComment() {}",
+  "function freeFunction(int $a): int",
+  "{",
+  "    $text = 'function inString() {}';",
+  '    $quoted = "a {$names["function inInterpolation"]} b";',
+  "    $nowdoc = <<<'TEXT'",
+  "    function inHeredoc() {}",
+  "    TEXT;",
+  "    $callback = function () use ($a) { return $a; };",
+  "    function nestedFunction() {}",
+  "",
+  "    return $a;",
+  "}",
+  "",
+  "interface Names",
+  "{",
+  "    public function abstractMethod(): string;",
+  "}",
+  "",
+  "final class Layout",
+  "{",
+  "    public function __construct(private string $name) {}",
+  "",
+  "    #[Pure]",
+  "    public static function of(string $name): self",
+  "    {",
+  "        return new self($name);",
+  "    }",
+  "",
+  "    private function secret(): void",
+  "    {",
+  "        $anonymous = new class { public function hidden() {} };",
+  "        $class = Layout::class;",
+  "    }",
+  "}",
+  "",
+].join("\n");
+
+const PYTHON_SOURCE = [
+  '"""Module docstring with def inDocstring(): pass."""',
+  "",
+  "# def inComment(): pass",
+  "text = 'def inString(): pass'",
+  "",
+  "def free_function(a):",
+  '    """Doc with def inside(): pass."""',
+  "    def nested_function():",
+  "        return a",
+  "",
+  "    return nested_function()",
+  "",
+  "if True:",
+  "    def conditional_function(): pass",
+  "",
+  "class Layout:",
+  "    @staticmethod",
+  "    def of(name: str,",
+  "           other: str) -> 'Layout':",
+  "        return Layout()",
+  "",
+  "    async def fetch(self):",
+  "        class Local:",
+  "            def hidden(self): pass",
+  "",
+  "    class Inner:",
+  "        def deep(self): pass",
+  "",
+].join("\n");
+
+const KOTLIN_TEMPLATE_OPEN = "$" + "{";
+
+const KOTLIN_SOURCE = [
+  "package seampact",
+  "",
+  "// fun inComment() {}",
+  `val text = "fun inString() {} ${KOTLIN_TEMPLATE_OPEN}listOf("fun inTemplate")}"`,
+  'val raw = """fun inRawString() {}"""',
+  "",
+  "fun freeFunction(a: Int): Int {",
+  "    fun localFunction() = a",
+  "    return localFunction()",
+  "}",
+  "",
+  "private fun String.shout(): String =",
+  "    uppercase()",
+  "        .trim()",
+  "",
+  "fun <T> List<T>.second(): T = this[1]",
+  "",
+  "interface Names {",
+  "    fun abstractMember(): String",
+  '    fun defaulted(): String { return "" }',
+  "}",
+  "",
+  "class Layout(private val name: String) {",
+  '    constructor() : this("") {}',
+  "",
+  "    fun of(name: String): Layout = Layout(name)",
+  "",
+  "    companion object {",
+  "        fun create(): Layout = Layout()",
+  "    }",
+  "",
+  "    class Inner {",
+  "        fun deep() {}",
+  "    }",
+  "}",
+  "",
+  "data class Pair2(val a: Int)",
+  "",
+  "fun afterBodylessClass() {}",
+  "",
+].join("\n");
+
+function namesOf(fileName: string, source: string): string[] {
+  return (listNativeFunctionRanges(fileName, source) ?? []).map((found) => found.name);
+}
+
+describe("listNativeFunctionRanges", () => {
+  it("lists PHP functions and methods, not closures, nested functions, bodiless methods or text", () => {
+    expect(namesOf("Layout.php", PHP_SOURCE)).toEqual([
+      "freeFunction",
+      "Layout.__construct",
+      "Layout.of",
+      "Layout.secret",
+    ]);
+  });
+
+  it("gives the lines of a PHP method from its modifiers to its closing brace", () => {
+    const ranges = listNativeFunctionRanges("Layout.php", PHP_SOURCE) ?? [];
+
+    expect(ranges.find((found) => found.name === "Layout.of")).toEqual({
+      name: "Layout.of",
+      startLine: 31,
+      endLine: 34,
+    });
+  });
+
+  it("lists Python functions and methods, not nested functions, local classes or text", () => {
+    expect(namesOf("layout.py", PYTHON_SOURCE)).toEqual([
+      "free_function",
+      "conditional_function",
+      "Layout.of",
+      "Layout.fetch",
+      "Layout.Inner.deep",
+    ]);
+  });
+
+  it("gives the lines of a Python method with its decorator and its multi-line header", () => {
+    const ranges = listNativeFunctionRanges("layout.py", PYTHON_SOURCE) ?? [];
+
+    expect(ranges.find((found) => found.name === "Layout.of")).toEqual({
+      name: "Layout.of",
+      startLine: 17,
+      endLine: 20,
+    });
+    expect(ranges.find((found) => found.name === "free_function")?.endLine).toBe(11);
+  });
+
+  it("lists Kotlin functions and members, not local functions, bodiless members or text", () => {
+    expect(namesOf("Layout.kt", KOTLIN_SOURCE)).toEqual([
+      "freeFunction",
+      "String.shout",
+      "List.second",
+      "Names.defaulted",
+      "Layout.constructor",
+      "Layout.of",
+      "Layout.create",
+      "Layout.Inner.deep",
+      "afterBodylessClass",
+    ]);
+  });
+
+  it("ends a Kotlin expression body at the line break that does not continue it", () => {
+    const ranges = listNativeFunctionRanges("Layout.kt", KOTLIN_SOURCE) ?? [];
+
+    expect(ranges.find((found) => found.name === "String.shout")).toEqual({
+      name: "String.shout",
+      startLine: 12,
+      endLine: 14,
+    });
+  });
+
+  it("reads any other extension as TypeScript", () => {
+    expect(listNativeFunctionRanges("load.ts", TYPESCRIPT_SOURCE)).toBeUndefined();
+  });
+});
+
+describe("checkTraces on native sources", () => {
+  const nativeFiles = {
+    "php/codegen/src/Layout.php": PHP_SOURCE,
+    "crates/family-php/src/layout.rs":
+      "pub fn free_function() {}\nfn of() {}\nfn secret() {}\nfn new() {}\n",
+  };
+
+  it("checks a line naming a PHP function and the functions of the file", () => {
+    const root = repositoryWith({
+      ...nativeFiles,
+      "crates/family-php/trace.tsv": [
+        "src/layout.rs#free_function\tphp/codegen/src/Layout.php#freeFunction",
+        "src/layout.rs#new\tphp/codegen/src/Layout.php#Layout.__construct",
+        "src/layout.rs#of\tphp/codegen/src/Layout.php#Layout.of",
+        "-\tphp/codegen/src/Layout.php#Layout.secret\tskip: no consumer",
+        "",
+      ].join("\n"),
+    });
+
+    expect(checkTraces(root)).toEqual([]);
+  });
+
+  it("fails on a PHP function missing from the trace and on a name the file lacks", () => {
+    const root = repositoryWith({
+      ...nativeFiles,
+      "crates/family-php/trace.tsv": [
+        "src/layout.rs#free_function\tphp/codegen/src/Layout.php#freeFunction",
+        "src/layout.rs#of\tphp/codegen/src/Layout.php#Layout.hidden",
+        "",
+      ].join("\n"),
+    });
+
+    expect(checkTraces(root)).toEqual([
+      "crates/family-php/trace.tsv:2: `php/codegen/src/Layout.php` has no function `Layout.hidden`",
+      "crates/family-php/trace.tsv: `php/codegen/src/Layout.php#Layout.__construct` has no line",
+      "crates/family-php/trace.tsv: `php/codegen/src/Layout.php#Layout.of` has no line",
+      "crates/family-php/trace.tsv: `php/codegen/src/Layout.php#Layout.secret` has no line",
     ]);
   });
 });
