@@ -91,6 +91,25 @@ pub const PAGING_INFINITE_SKIPPED: &str = "paging.infinite.skipped";
 /// A generated name that another member of the same scope already has.
 pub const NAMES_COLLISION: &str = "names.collision";
 
+/// A format a native server target meets in the IR but the IR does not declare.
+pub const FORMAT_UNDECLARED: &str = "format.undeclared";
+
+/// A format that writes a member URL (`$itemSelf`, or `$self` on an item) for an operation whose
+/// resource has no member route to build it from.
+pub const FORMAT_SELF_MEMBER_ROUTE: &str = "format.self.member-route";
+
+/// An identity the access of an operation names that the IR does not declare.
+pub const IDENTITY_UNDECLARED: &str = "identity.undeclared";
+
+/// A throttle bucket a rule requirement names that the IR does not declare.
+pub const BUCKET_UNDECLARED: &str = "bucket.undeclared";
+
+/// A schema a native server target meets in the IR but the IR does not declare.
+pub const SCHEMA_UNDECLARED: &str = "schema.undeclared";
+
+/// An enum a native server target meets in the IR but the IR does not declare.
+pub const ENUM_UNDECLARED: &str = "enum.undeclared";
+
 /// Every literal code of the plan, in declaration order: the list each family's metadata names
 /// among its `shared` lists.
 pub const ALL: &[&str] = &[
@@ -123,4 +142,10 @@ pub const ALL: &[&str] = &[
     LINK_CLIENT_OPERATION_MISSING,
     PAGING_INFINITE_SKIPPED,
     NAMES_COLLISION,
+    FORMAT_UNDECLARED,
+    FORMAT_SELF_MEMBER_ROUTE,
+    IDENTITY_UNDECLARED,
+    BUCKET_UNDECLARED,
+    SCHEMA_UNDECLARED,
+    ENUM_UNDECLARED,
 ];
