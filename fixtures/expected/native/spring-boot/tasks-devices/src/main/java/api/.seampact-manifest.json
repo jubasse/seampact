@@ -1,0 +1,109 @@
+{
+  "owner": "api",
+  "files": [
+    {
+      "path": "com/example/api/ApiInternalError.java",
+      "sha256": "591042a1fda5d004bcfdb56381656db2e823b8470756b860ab9e3004c8d93bf4"
+    },
+    {
+      "path": "com/example/api/ApiSchemaInvalidError.java",
+      "sha256": "19d61c2d3793cac4a0254fc2cb3ca0723bddcef8af1c4112d9c3175eb6636968"
+    },
+    {
+      "path": "com/example/api/ApiUnauthenticatedError.java",
+      "sha256": "cac7634343f12c6a982b751e2423efcacc67a1d6210054165b477e10edcd6604"
+    },
+    {
+      "path": "com/example/api/DeviceAuthenticateHook.java",
+      "sha256": "aca70621cfbbfe606571382bb92a8ec0906879252ddc419f105fc0674b35eca0"
+    },
+    {
+      "path": "com/example/api/DeviceAuthenticateRequest.java",
+      "sha256": "a5fb9c8bdbdd83854f4538643e7b3f7eac887e7039c030786ab429427f1448d9"
+    },
+    {
+      "path": "com/example/api/DeviceCredentials.java",
+      "sha256": "6a29431dff34f3f3f1d472eec2e5acd7808893a22865a33ceef8122d8b52709c"
+    },
+    {
+      "path": "com/example/api/DevicesEndpoints.java",
+      "sha256": "db7c2c11703c82e3be6c1b9ef7287843adbb4328503f245cdd93ce7c28be8369"
+    },
+    {
+      "path": "com/example/api/StatusErrors.java",
+      "sha256": "9346b738e45bc2708209da776cc0c745f37286c87d26714a80213d3ca659d342"
+    },
+    {
+      "path": "com/example/api/StatusHeaders.java",
+      "sha256": "d307b397df4d45d2c0466fad88d4810a81a00800d7d63f5bf65c4b47c8c36187"
+    },
+    {
+      "path": "com/example/api/StatusInput.java",
+      "sha256": "5379de0b8b77b05d7b9c51f974fcf1d670276f48705d430c16c5e5e12a02cd64"
+    },
+    {
+      "path": "com/example/api/StatusResult.java",
+      "sha256": "579ec2352dd83ce5a5d8eecc34803a9f391a868f0011313514edcbc207a584c5"
+    },
+    {
+      "path": "com/example/api/TasksDevicesContractException.java",
+      "sha256": "ac21b296f529f0552dca4f196cf09d0df84a85414545f3cbdc14dd823f22b18b"
+    },
+    {
+      "path": "com/example/api/TasksDevicesDecider.java",
+      "sha256": "354ce03d4db2c590040a1b25358f77a237500e3d37fd44aa4ad69d63b269ae6f"
+    },
+    {
+      "path": "com/example/api/TasksDevicesRedaction.java",
+      "sha256": "8566d7a5c1582a6b5881fc0f3c3f2a3a016ce3014959ef419367af0fd9b58f8e"
+    },
+    {
+      "path": "com/example/api/TasksDevicesScopeResolver.java",
+      "sha256": "a0310ff9bf0ec2cef3a2bb3288ecba081ad1a7868796a8619e187de0fd9d9edf"
+    },
+    {
+      "path": "com/example/api/TasksDevicesUnexpectedErrorListener.java",
+      "sha256": "e191344f1bb26a783d77adf33c436d75cd3593cd997cc22e1a0bf93b8d1f0911"
+    },
+    {
+      "path": "com/example/api/schemas/ApiSchemaInvalidParams.java",
+      "sha256": "4dbb3f5e7b459459b5c84b9927109f795b2e87aac99f97bb8b98bc3c8b97050c"
+    },
+    {
+      "path": "com/example/api/schemas/DevicePrincipal.java",
+      "sha256": "4394b15bced7a5833fa18a8dc659b4501edfb7b323261ec11a750ef1e0f33995"
+    },
+    {
+      "path": "com/example/api/schemas/DeviceStatus.java",
+      "sha256": "78c03442fb8c4d888689637d1791a866e1812da9e08799904f0d89bf5aa2b592"
+    },
+    {
+      "path": "com/example/api/schemas/IssuesItem.java",
+      "sha256": "884ddbbe698c50b04f511cc2a5bd99774607dcd7b6f32dc80f7ece08d7b000ff"
+    },
+    {
+      "path": "com/example/api/spring/Status.java",
+      "sha256": "6f24e58703b531d5fdc79bb53ff5449f723ea9805020327dd2f791926f2c97be"
+    },
+    {
+      "path": "com/example/api/spring/TasksDevicesContractTable.java",
+      "sha256": "e64d88746f54e53ade5e96531455d43e641151f542acb914c0d194d96cd55713"
+    },
+    {
+      "path": "com/example/api/spring/TasksDevicesSeampactBinding.java",
+      "sha256": "8aa95d19bd3491b446b9bc856ac8cf07f0502fd620f037c12e3fec813e0ee87a"
+    },
+    {
+      "path": "com/example/api/spring/TasksDevicesSeampactConfiguration.java",
+      "sha256": "c6f10d019c81ae7a93b333eb8d35f3c76adb2731b9282aceb3bfe0c9619fd56c"
+    },
+    {
+      "path": "com/example/api/spring/TasksDevicesSecurityConfiguration.java",
+      "sha256": "316c562f704ff756db6239673b038803d83d97e29276ec62f87bd10e3cda3f96"
+    },
+    {
+      "path": "com/example/api/spring/TasksDevicesSecurityMatchers.java",
+      "sha256": "98b931b72569a2e7c29d1acac7c5b3d3b5d7212736bed56d591bfd4882853d7a"
+    }
+  ]
+}
