@@ -273,7 +273,7 @@ What exists: the `steps` CLI cases, the `generated` token comparison and its nor
 | Q2 | `gen-react` | about 910 | `family-react-*` |
 | Q3 | `gen-vue`, `gen-angular` | about 1,135 | `family-vue-*`, `family-angular-*` |
 
-That is 13 TypeScript briefs. The code-model phase is cut by seam NC from `native.tsv`, with the planning twins removed: about 13 briefs over 13,549 lines (PHP planning and builder 4, Laravel and Symfony 3, API Platform with Django 1, Python idioms 2, FastAPI, DRF and Ninja 2, Spring Boot 3), merged where under 500 lines.
+That is 13 TypeScript briefs. The code-model phase is cut from `native.tsv`, with the planning twins removed: 14 briefs over 13,451 lines, listed in [code-model.md](code-model.md) section 5.
 
 ## 9. Wave plan
 
