@@ -199,7 +199,7 @@ impl<'text> PythonScan<'text> {
         }
 
         if matches!(first, ' ' | '\t' | '\r') {
-            return &rest[first.len_utf8()..];
+            return rest.get(first.len_utf8()..).unwrap_or_default();
         }
 
         if first == '\n' {
@@ -208,7 +208,7 @@ impl<'text> PythonScan<'text> {
                 self.at_line_start = true;
             }
 
-            return &rest[first.len_utf8()..];
+            return rest.get(first.len_utf8()..).unwrap_or_default();
         }
 
         let length = self.token_length(rest, first);
