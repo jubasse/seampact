@@ -1,0 +1,29 @@
+{
+  "owner": "api",
+  "files": [
+    {
+      "path": "__init__.py",
+      "sha256": "dbe595dcf004cb635b5870a7dd8e2d068e1dfb44bfa09c9dab7ffb099d35f9a6"
+    },
+    {
+      "path": "contract.py",
+      "sha256": "96e1cd377c9a9ee95163f95b05f5d4c31a712933d16b579eddbe7775552a381f"
+    },
+    {
+      "path": "fastapi.py",
+      "sha256": "486450e20e775dba240f03860fe9087d38f9de2e1fe6667f3c72f3f5554ce9a8"
+    },
+    {
+      "path": "operations.py",
+      "sha256": "67b84dcf792aa641964568a589ef2ce85b1af3f5cfa4fa2df05458ac31946e13"
+    },
+    {
+      "path": "routes.py",
+      "sha256": "b6e1e53c309052cae58eb3d2ba94aa83cbd44211247518783e09497025ca5815"
+    },
+    {
+      "path": "schemas.py",
+      "sha256": "a54b2bcce3f88c207bf1b26c5178ed9b490edf8d859f6bff7f3c5c756f0466d8"
+    }
+  ]
+}

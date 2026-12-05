@@ -1,0 +1,33 @@
+{
+  "owner": "api",
+  "files": [
+    {
+      "path": "__init__.py",
+      "sha256": "dcd8e8077208541d09198d804fe715ed9c96349713ec4fced250e69eff59526d"
+    },
+    {
+      "path": "contract.py",
+      "sha256": "54934f4e7ff9464752832aaaef0d89bc86a0d5f2cfeef140cd8f756017f90036"
+    },
+    {
+      "path": "django.py",
+      "sha256": "ce79a6cb7329132db050d2269a3e33d18d92dc90077c265edfdabb665d41725b"
+    },
+    {
+      "path": "ninja.py",
+      "sha256": "7d2902cf181686797e8b0da499b5c8b35ccd6caf4d42f897dd1247e6486017ec"
+    },
+    {
+      "path": "operations.py",
+      "sha256": "258fea8089b5a2f2b6ed2f718a5c8b0d6cf867240d744fa7d357ca5b72bdaaf6"
+    },
+    {
+      "path": "routes.py",
+      "sha256": "1416ac2892ef3ef15830a575b46e7702cb1a312ae8f896a997aa787dc927231a"
+    },
+    {
+      "path": "schemas.py",
+      "sha256": "d1e94f3d0a0012fa18f56b7f287eb1b20acc46a41a23b7da354e248fb6611933"
+    }
+  ]
+}
