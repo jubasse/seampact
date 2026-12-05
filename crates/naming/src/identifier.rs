@@ -16,6 +16,8 @@ pub enum Style {
     Camel,
     /// `ASSIGN_TASK`.
     UpperSnake,
+    /// `assign_task`.
+    Snake,
 }
 
 /// The case of an operation id, `conventions.operationIds.case` (ADR 0002 section 13).
@@ -65,17 +67,24 @@ pub struct CanonicalIdOptions {
 }
 
 const DEFAULT_ESCAPE_TEXT: &str = "_";
+const DIGIT_PREFIX: &str = "_";
+const PYTHON_MEMBER_DIGIT_PREFIX: &str = "field_";
 
 /// The style of `role` in `language` (ADR 0007 section 4 table), or `None` when the language has
 /// no identifier for it: TypeScript enums are string literal unions.
 #[must_use]
 pub const fn style_of(role: Role, language: Language) -> Option<Style> {
     match role {
-        Role::Operation | Role::Member => Some(Style::Camel),
+        Role::Operation | Role::Member => match language {
+            Language::Python => Some(Style::Snake),
+            Language::TypeScript | Language::Kotlin | Language::Java | Language::Php => {
+                Some(Style::Camel)
+            }
+        },
         Role::EnumMember => match language {
             Language::TypeScript => None,
             Language::Php => Some(Style::Pascal),
-            Language::Kotlin | Language::Java => Some(Style::UpperSnake),
+            Language::Kotlin | Language::Java | Language::Python => Some(Style::UpperSnake),
         },
         Role::Schema
         | Role::Input
@@ -119,12 +128,27 @@ fn join(words: &[String], style: Style) -> String {
 
                 out.push_str(&word.to_uppercase());
             }
+            Style::Snake => {
+                if index > 0 {
+                    out.push('_');
+                }
+
+                out.push_str(word);
+            }
             Style::Camel if index == 0 => out.push_str(word),
             Style::Camel | Style::Pascal => out.push_str(&capitalize(word)),
         }
     }
 
     out
+}
+
+// Pydantic keeps a `_` name as a private attribute, so a Python member takes `field_`.
+fn digit_prefix(role: Role, language: Language) -> &'static str {
+    match (role, language) {
+        (Role::Member, Language::Python) => PYTHON_MEMBER_DIGIT_PREFIX,
+        _ => DIGIT_PREFIX,
+    }
 }
 
 fn is_digit(character: Option<char>) -> bool {
@@ -156,7 +180,7 @@ fn escape_of(options: &IdentifierOptions) -> Result<Escape, NamingError> {
 /// The identifier of `name` in `language`.
 ///
 /// The segments and the suffix words are joined in the style of the role, a leading `_` is added
-/// when the first word starts with a digit, then the escape (a trailing `_` by default) when the
+/// when the first word starts with a digit (`field_` for a Python member), then the escape (a trailing `_` by default) when the
 /// result is a reserved word, or, by role, a shadowed name. `None` when the language has no
 /// identifier for the role (an enum member in TypeScript).
 ///
@@ -195,7 +219,7 @@ pub fn identifier(
     let mut out = join(&words, style);
 
     if is_digit(out.chars().next()) {
-        out = format!("_{out}");
+        out = format!("{}{out}", digit_prefix(name.role, language));
     }
 
     if is_reserved(&out, language, name.role)? {

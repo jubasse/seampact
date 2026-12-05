@@ -28,14 +28,17 @@ pub enum Language {
     Java,
     /// PHP, whose reserved names compare case-insensitively.
     Php,
+    /// Python, whose list holds the soft keywords (`match`, `case`, `type`, `_`) beside the keywords.
+    Python,
 }
 
 /// Every language, in the order the vectors name them.
-pub const LANGUAGES: [Language; 4] = [
+pub const LANGUAGES: [Language; 5] = [
     Language::TypeScript,
     Language::Kotlin,
     Language::Java,
     Language::Php,
+    Language::Python,
 ];
 
 impl Language {
@@ -47,6 +50,7 @@ impl Language {
             Self::Kotlin => "kotlin",
             Self::Java => "java",
             Self::Php => "php",
+            Self::Python => "python",
         }
     }
 }
@@ -85,8 +89,7 @@ struct Lists {
 
 type ListsByLanguage = HashMap<Language, Lists>;
 
-// One entry per language this implementation names, read by its key; the list of another
-// language (`python`) serves that language's own implementation and is not read here.
+// One entry per language this implementation names, read by its key.
 fn read_lists() -> Result<ListsByLanguage, NamingError> {
     let mut file: RawFile = serde_json::from_str(RESERVED_WORDS_JSON)
         .map_err(|error| NamingError::ReservedWords(error.to_string()))?;

@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import ts from "typescript";
+import { listNativeFunctionRanges } from "./native-functions.ts";
 
 export const CRATES_DIR = "crates";
 export const TRACE_FILE = "trace.tsv";
@@ -68,6 +69,15 @@ export interface TypeScriptFunction {
  */
 export function listTypeScriptFunctions(fileName: string, source: string): string[] {
   return listTypeScriptFunctionRanges(fileName, source).map((found) => found.name);
+}
+
+/** The functions of a PHP (`.php`), Python (`.py`) or Kotlin (`.kt`) file, otherwise of a TypeScript one. */
+export function listSourceFunctions(fileName: string, source: string): string[] {
+  const native = listNativeFunctionRanges(fileName, source);
+
+  return native === undefined
+    ? listTypeScriptFunctions(fileName, source)
+    : native.map((found) => found.name);
 }
 
 /** The functions `listTypeScriptFunctions` names, each with the lines of its declaration. */
@@ -446,7 +456,7 @@ function checkTypeScriptCoverage(root: string, traceName: string, lines: TraceLi
       continue;
     }
 
-    const functions = listTypeScriptFunctions(typeScriptFile, readFileSync(absoluteFile, "utf8"));
+    const functions = listSourceFunctions(typeScriptFile, readFileSync(absoluteFile, "utf8"));
     const traced = new Set<string>();
 
     for (const line of fileLines) {

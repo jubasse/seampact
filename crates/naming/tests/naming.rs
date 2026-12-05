@@ -256,7 +256,14 @@ fn adr_0007_examples() {
         let derived = name(owner, table_role, status);
 
         for language in LANGUAGES {
-            assert_eq!(id_of(&derived, language).as_deref(), Some(expected));
+            // Python writes an operation in snake case.
+            let want = if language == Language::Python && table_role == Role::Operation {
+                "assign_task"
+            } else {
+                expected
+            };
+
+            assert_eq!(id_of(&derived, language).as_deref(), Some(want));
         }
 
         assert_eq!(
@@ -282,7 +289,7 @@ fn adr_0007_examples() {
 
     assert_eq!(
         listed,
-        ["List", "List_", "List_", "List_"].map(|text| Some(text.to_owned()))
+        ["List", "List_", "List_", "List_", "List"].map(|text| Some(text.to_owned()))
     );
 
     let schema_list = &all[find(&all, "reserved/schema-list")];
@@ -613,8 +620,15 @@ fn digit_led_identifiers() {
             let got = id_of(&name(&["7up"], every, status), language);
 
             if let Some(text) = got {
+                // A Python member takes `field_`: Pydantic keeps a `_` name as a private attribute.
+                let prefix = if language == Language::Python && every == Role::Member {
+                    "field_7"
+                } else {
+                    "_7"
+                };
+
                 assert!(
-                    text.starts_with("_7"),
+                    text.starts_with(prefix),
                     "{} {}",
                     every.as_str(),
                     language.as_str()
@@ -1112,4 +1126,33 @@ fn case_mapping_of_non_ascii_letters_matches_ecmascript() {
     // `"İ".toLowerCase()` is "i" plus a combining dot, never the keyword `if`.
     assert_eq!(is_reserved("İF", Language::Php, Role::Schema), Ok(false));
     assert_eq!(is_reserved("IF", Language::Php, Role::Schema), Ok(true));
+}
+
+#[test]
+fn python_reserved_names_follow_the_one_x_generator() {
+    // `python/ir/src/seampact/ir/naming/python_reserved.py`: a keyword, a soft keyword and a
+    // builtin escape with a trailing `_`, by role; compared case-sensitively.
+    let escaped = |segments: &[&str], role: Role| {
+        id_of(&name(segments, role, None), Language::Python).expect("an identifier")
+    };
+
+    assert_eq!(escaped(&["class"], Role::Member), "class_");
+    assert_eq!(escaped(&["match"], Role::Member), "match_");
+    assert_eq!(escaped(&["type"], Role::Operation), "type_");
+    assert_eq!(escaped(&["list"], Role::Member), "list_");
+    assert_eq!(escaped(&["list"], Role::Schema), "List");
+    assert_eq!(escaped(&["exception"], Role::Schema), "Exception_");
+    assert_eq!(escaped(&["model", "dump"], Role::Member), "model_dump_");
+    assert_eq!(escaped(&["pass"], Role::EnumMember), "PASS");
+    assert_eq!(escaped(&["2fa"], Role::Member), "field_2fa");
+    assert_eq!(escaped(&["tasks", "list"], Role::Member), "tasks_list");
+    assert_eq!(
+        is_reserved("None", Language::Python, Role::Schema),
+        Ok(true)
+    );
+    assert_eq!(
+        is_reserved("none", Language::Python, Role::Schema),
+        Ok(false)
+    );
+    assert_eq!(is_reserved("_", Language::Python, Role::Member), Ok(true));
 }
