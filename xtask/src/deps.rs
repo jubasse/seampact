@@ -21,13 +21,14 @@ const FAMILY_PREFIX: &str = "family-";
 const TARGET_PREFIX: &str = "gen-";
 
 /// What a family library or a target crate may reach, with everything those reach.
-const GENERATOR_BASE_CRATES: [&str; 6] = [
+const GENERATOR_BASE_CRATES: [&str; 7] = [
     "seampact-target",
     "seampact-ir",
     "seampact-json",
     "seampact-js",
     "seampact-naming",
     "seampact-plan",
+    "seampact-code-model",
 ];
 
 /// A family library and the libraries it may reach beyond the base crates.
@@ -36,10 +37,10 @@ struct LibraryEdges {
     reaches: &'static [&'static str],
 }
 
-/// The fixed library-to-library edges (families.md section 4); a library absent from it reaches
-/// only the base crates. Which libraries a target crate reaches is held by review and by cargo's
+/// The fixed library-to-library edges (families.md section 4, code-model.md section 2); a library
+/// absent from it, such as `family-php` or `family-python`, reaches only the base crates. Which libraries a target crate reaches is held by review and by cargo's
 /// cycle rule, so a new target needs no row.
-const LIBRARY_EDGES: [LibraryEdges; 7] = [
+const LIBRARY_EDGES: [LibraryEdges; 5] = [
     LibraryEdges {
         library: "seampact-family-validators",
         reaches: &["seampact-family-typescript"],
@@ -57,16 +58,8 @@ const LIBRARY_EDGES: [LibraryEdges; 7] = [
         reaches: &["seampact-family-typescript", "seampact-family-validators"],
     },
     LibraryEdges {
-        library: "seampact-family-php",
-        reaches: &["seampact-code-model"],
-    },
-    LibraryEdges {
-        library: "seampact-family-python",
-        reaches: &["seampact-code-model"],
-    },
-    LibraryEdges {
         library: "seampact-family-django",
-        reaches: &["seampact-code-model", "seampact-family-python"],
+        reaches: &["seampact-family-python"],
     },
 ];
 
@@ -303,8 +296,9 @@ mod tests {
         );
         assert_eq!(
             reachable("seampact-family-django"),
-            ["seampact-code-model", "seampact-family-python"]
+            ["seampact-family-python"]
         );
+        assert_eq!(reachable("seampact-family-php"), Vec::<&str>::new());
         assert_eq!(reachable("seampact-family-typescript"), Vec::<&str>::new());
     }
 }

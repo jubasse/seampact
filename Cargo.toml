@@ -17,6 +17,7 @@ seampact-bundle-fetch = { path = "crates/bundle-fetch", version = "=2.0.0-alpha.
 seampact-bundle-source = { path = "crates/bundle-source", version = "=2.0.0-alpha.1" }
 seampact-cli = { path = "crates/cli", version = "=2.0.0-alpha.1" }
 seampact-cli-config = { path = "crates/cli-config", version = "=2.0.0-alpha.1" }
+seampact-code-model = { path = "crates/code-model", version = "=2.0.0-alpha.1" }
 seampact-compiler = { path = "crates/compiler", version = "=2.0.0-alpha.1" }
 seampact-diagnostics = { path = "crates/diagnostics", version = "=2.0.0-alpha.1" }
 seampact-diff = { path = "crates/diff", version = "=2.0.0-alpha.1" }

@@ -309,6 +309,7 @@ In pipeline order (ADR 0006 section 1).
 - `crates/bundle-source`: Where an imported contract bundle comes from: the package, release, git and Maven forms a workspace or a config writes, and their pinned integrity.
 - `crates/cli`: The seampact binary and its library: argument parsing, dispatch, help, the problem printer and the commands.
 - `crates/cli-config`: The CLI's config reading: the app, root, workspace and run configs and the problems they report.
+- `crates/code-model`: The code model of the PHP, Python and Java generators: the tree, the one printer and each language's rules, and the api-declarations builder over the plan.
 - `crates/compiler`: The compiler: the stages in run order (`compile_workspace` with its stop rule, `run_half`), and behind the `oracle` feature the subject `cargo xtask oracle` compiles fixtures and runs halves with.
 - `crates/diagnostics`: Diagnostics of the Rust port: the diagnostic type, its sink, sort order and printed form, and the internal error with its exit code.
 - `crates/diff`: The contract diff: the walk over two contracts, the gate, the deprecations and the text report.

@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { FAMILY_CRATES, familyFilesOf, familyUnitsOf } from "./family-coverage.ts";
+import {
+  FAMILY_CRATES,
+  familyFilesOf,
+  familyUnitsOf,
+  NATIVE_FAMILIES,
+  nativeFilesOf,
+} from "./family-coverage.ts";
 import { GENERATOR_CRATES } from "./generator-coverage.ts";
 import { toolUnitsOf } from "./tools-coverage.ts";
 
@@ -27,5 +33,18 @@ describe("FAMILY_CRATES", () => {
     for (const spec of FAMILY_CRATES)
       for (const unit of familyUnitsOf(spec))
         expect(layer33.has(`${unit.file}#${unit.name}`), `${unit.file}#${unit.name}`).toBe(false);
+  });
+});
+
+describe("NATIVE_FAMILIES", () => {
+  it("cuts only files that exist", () => {
+    for (const family of NATIVE_FAMILIES) {
+      const files = new Set(
+        family.directories.flatMap((directory) => nativeFilesOf(family, directory)),
+      );
+
+      for (const name of Object.keys(family.files))
+        expect(files.has(name), `${family.crate} ${name}`).toBe(true);
+    }
   });
 });
