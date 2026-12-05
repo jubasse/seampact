@@ -1,0 +1,6 @@
+outDir: app/Generated
+openapi: none
+sources:
+  contract: { path: ./contract }
+targets:
+  - {"id":"api","out":"Api","use":"seampact/symfony","api":"tasks","options":{"rules":"seampact-consistent"}}

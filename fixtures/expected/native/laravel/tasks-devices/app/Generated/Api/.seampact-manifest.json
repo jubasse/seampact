@@ -1,0 +1,113 @@
+{
+  "owner": "api",
+  "files": [
+    {
+      "path": "ApiInternalError.php",
+      "sha256": "2797703ffeaa1b676f825247cfd9c94eee8fd9716ce8ad494fdb8820ff522423"
+    },
+    {
+      "path": "ApiSchemaInvalidError.php",
+      "sha256": "f0f0ca164ddcfdb3ddb9c180b3edc2a27f6edacd8d66b26cf1a220b1569a7c42"
+    },
+    {
+      "path": "ApiUnauthenticatedError.php",
+      "sha256": "3fdacb7013210c26e18a2e903290f5a57d8c5f9e15dddaedf34607111222aaa1"
+    },
+    {
+      "path": "DevicesEndpoints.php",
+      "sha256": "386c918c2bc0d0684cac80b25f46ab20b3ad54889b75fa6dd6da77e0a7e119f9"
+    },
+    {
+      "path": "Laravel/DeviceAuthenticateHook.php",
+      "sha256": "f1f32993ea0cdd46da9207e374258eda91f57ac619cb0add7b80efd672e6db06"
+    },
+    {
+      "path": "Laravel/DeviceCredentials.php",
+      "sha256": "ed31739961214663466d32f5d8a82c325fad7a727d450cc3488ddfe5b01dc67a"
+    },
+    {
+      "path": "Laravel/DevicePrincipal.php",
+      "sha256": "f10e7de9697536d2673e00b9a6651b1f0c3775c7792370fbbe867a43ac12b781"
+    },
+    {
+      "path": "Laravel/DevicePrincipalMembers.php",
+      "sha256": "b87f6db382be90e61bfc66ef91ebac8755e5be924168fef361a82d41b58dee59"
+    },
+    {
+      "path": "Laravel/TasksDevicesAccessMiddleware.php",
+      "sha256": "4864a94fd40a79ced9406e730f58f5c836702794416f9548bb03dc02392e2b79"
+    },
+    {
+      "path": "Laravel/TasksDevicesBoundary.php",
+      "sha256": "c20f28afc6701d41a7a0a8fa23ff1352fa9a2044d8a1d21cf320f7e27b91fd6a"
+    },
+    {
+      "path": "Laravel/TasksDevicesContract.php",
+      "sha256": "93aae583c8d04b05465e90749ea0a8461f2a4086aba0d06df93425ede6562032"
+    },
+    {
+      "path": "Laravel/TasksDevicesInputRules.php",
+      "sha256": "41283cbc5292364e30fc294478a50b8b91ccf0093e30c5fa9e46c6e61bfa0fb3"
+    },
+    {
+      "path": "Laravel/TasksDevicesRouteNames.php",
+      "sha256": "398e08c44e752838058285c8a6937bfad021ff7dc0d3268b6d1f36438a05a14c"
+    },
+    {
+      "path": "Laravel/TasksDevicesRoutes.php",
+      "sha256": "5e9125e24bdb148289b136e6ba1e5f84f65d5d1079cf70221f9e4e8b580c5c69"
+    },
+    {
+      "path": "Laravel/TasksDevicesSeampactServiceProvider.php",
+      "sha256": "efc633889b85e7fd2f05d88753f4a97fda3a9ca34fb1eec0f5c7264a71db52ad"
+    },
+    {
+      "path": "Laravel/TasksDevicesUrls.php",
+      "sha256": "23c899f83ab0c874deb68e8c4de2569abbe93eed3253ec7bf5373b153257038e"
+    },
+    {
+      "path": "Laravel/UnexpectedErrorListener.php",
+      "sha256": "ecf21fc00251789ed56a346fcd1e02f26f31ed03fa12c1340a4df3ddd22b6eb9"
+    },
+    {
+      "path": "Schemas/ApiSchemaInvalidParams.php",
+      "sha256": "9c1163cef503a3d6e5a164ee6dd1a9393a836130acca8959cf68d0f64e399880"
+    },
+    {
+      "path": "Schemas/DeviceStatus.php",
+      "sha256": "3e7d91d05079156d451788f28ee11627087d0004dfdb0f1dce50d66fdad9bfc0"
+    },
+    {
+      "path": "Schemas/IssuesItem.php",
+      "sha256": "b68d1947ce473d2903f432331a8307fe584cee2fce383a793287d5ddef56dc04"
+    },
+    {
+      "path": "StatusErrors.php",
+      "sha256": "17cbdb920a480f527e17b3735ecc0ae429b5331480c7dd0c2692a243b40500bb"
+    },
+    {
+      "path": "StatusInput.php",
+      "sha256": "cab98fe976532897765eda11e1296a0e234737bd11ff968269b3cdb429ded84c"
+    },
+    {
+      "path": "StatusRequest.php",
+      "sha256": "e8f481d13f45bb56e4ce932916981746508a210f93e460db1ec71165942fcfe6"
+    },
+    {
+      "path": "StatusResponse200.php",
+      "sha256": "96d24fd55295b6b246642c9710826882da5042d22fad3d2f547e0dd2ba866707"
+    },
+    {
+      "path": "StatusResult.php",
+      "sha256": "1ba6fe43947e32ef108e8a2b4fe8bd2213763593c69f338d1051691bcd33f48d"
+    },
+    {
+      "path": "TasksDevicesContractException.php",
+      "sha256": "cfb544b711ef8b3464189735e554c7ca4ffc055e282663d82f38415e3e71ef9b"
+    },
+    {
+      "path": "config.php",
+      "sha256": "c91bce278d8fda64218073c14f620bed032993cc154cf770b92df2f20b274dc6"
+    }
+  ]
+}

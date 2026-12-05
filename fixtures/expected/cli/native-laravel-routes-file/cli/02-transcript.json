@@ -1,0 +1,7 @@
+{
+  "exit": 1,
+  "stdout": "",
+  "stderr": "config.target.native: entry 'api': The target 'seampact/laravel' is a native target: the runner of its ecosystem (Gradle, Maven, Composer or pip) generates it, not the Node CLI. Fix: Run that runner to generate it; the Node CLI only compiles the contract for it (`seampact compile`).\n",
+  "written": {},
+  "removed": []
+}

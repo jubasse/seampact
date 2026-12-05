@@ -1,0 +1,129 @@
+{
+  "owner": "api",
+  "files": [
+    {
+      "path": "com/example/api/ApiInternalError.java",
+      "sha256": "ee9c434a5222f62f3c9174f46267bb8289f634df502a502dcd2b52687f15c415"
+    },
+    {
+      "path": "com/example/api/ApiSchemaInvalidError.java",
+      "sha256": "a158cc599a1a0cb02e850d6ad8cb816b415c3e340fb9db5e21d69b6b33a6b6a1"
+    },
+    {
+      "path": "com/example/api/ApiUnauthenticatedError.java",
+      "sha256": "820be433b2052e96d2eff2eb2d23a02759f25ece01985a1f7c5c6f910140c070"
+    },
+    {
+      "path": "com/example/api/GreetingErrors.java",
+      "sha256": "3eb42a50af9bd76faaae01970e3e08ef1d8c3b19403bcd593033e94f3a63f9fa"
+    },
+    {
+      "path": "com/example/api/GreetingHeaders.java",
+      "sha256": "4df7be6e49f41a58bd407b0ddc1e08562ea4a71735d09a7bf1c13208d4866a76"
+    },
+    {
+      "path": "com/example/api/GreetingInput.java",
+      "sha256": "4c0c3d006ba8cf198773482af07aad4d17b32017201e3102d24023af47aa5d81"
+    },
+    {
+      "path": "com/example/api/GreetingResult.java",
+      "sha256": "75edea391e1bf480e8c11403185352c7f17b74f7d6b3718d63ea81e2272d7561"
+    },
+    {
+      "path": "com/example/api/StrictGreetingErrors.java",
+      "sha256": "890ba691e08f807c170bfe3d77f8fc2655c8104b91a1f229572f79668cc46b12"
+    },
+    {
+      "path": "com/example/api/StrictGreetingHeaders.java",
+      "sha256": "d4dc1448b47502444dff4d3c0a711c5b6fe25cd28f8fba86a6f6a8692c0f4ce9"
+    },
+    {
+      "path": "com/example/api/StrictGreetingInput.java",
+      "sha256": "71d475911b9ffab870f650d71ecd5524f76e4ecf677592316bbe466d52358b34"
+    },
+    {
+      "path": "com/example/api/StrictGreetingResult.java",
+      "sha256": "f175c9612e789cb85b39324e682712e815799518096a3d9e6cab8801830f2c4e"
+    },
+    {
+      "path": "com/example/api/TasksOptionalAuthContractException.java",
+      "sha256": "afde79bb31ad1b9fb6787110e70f6f014bcf2f2cf5fcdf57936f40cd638cb04b"
+    },
+    {
+      "path": "com/example/api/TasksOptionalAuthDecider.java",
+      "sha256": "93d6eeba3e7fa741bae06136b32a165fbde16d6b6728576723efcb11d87d9e62"
+    },
+    {
+      "path": "com/example/api/TasksOptionalAuthRedaction.java",
+      "sha256": "731f35ae3d256f5d4adcc36781933190900a3e9d7599d72e33d8f0eef9ecb166"
+    },
+    {
+      "path": "com/example/api/TasksOptionalAuthScopeResolver.java",
+      "sha256": "9613ed46cb04e181f70b998c7430934362e79f6fc82549a74700be89a9af839a"
+    },
+    {
+      "path": "com/example/api/TasksOptionalAuthUnexpectedErrorListener.java",
+      "sha256": "1ff2d479adab60971c76e9ef0acb1495288f66c323f8e049d51ce9c62e59b709"
+    },
+    {
+      "path": "com/example/api/UserAuthenticateHook.java",
+      "sha256": "390813b9074ef1fda098b559d30c1b304c10f38570d12db2780e436c26403739"
+    },
+    {
+      "path": "com/example/api/UserAuthenticateRequest.java",
+      "sha256": "da786297aec371b749a27f6d82b24ce1d9717e009cf74c66ca05747199d3f8b2"
+    },
+    {
+      "path": "com/example/api/UserCredentials.java",
+      "sha256": "d5ca0912d510e791186c61a8c0115a2d581a0554ec2104b6eac156c4618bdeca"
+    },
+    {
+      "path": "com/example/api/WelcomeEndpoints.java",
+      "sha256": "bd00b50f288131eac4af84ef06048b5408b1063c05069a2006cf44fb88add59e"
+    },
+    {
+      "path": "com/example/api/schemas/ApiSchemaInvalidParams.java",
+      "sha256": "1e2805cf60d1bee3ac355df5d7d1d8f026d7badf980ab00d6e5c7130e988e618"
+    },
+    {
+      "path": "com/example/api/schemas/Greeting.java",
+      "sha256": "a1e9ba09cb6b022b10920e66abee8e2be3486927e0ed10d8c4cc341b39cbc53b"
+    },
+    {
+      "path": "com/example/api/schemas/IssuesItem.java",
+      "sha256": "49a2c21f334d0dfb3e906d999afffa8d4a95b7380af5f93845e3549ab7fee739"
+    },
+    {
+      "path": "com/example/api/schemas/UserPrincipal.java",
+      "sha256": "f63ccd0561e14afdfed7bd1a546cb8497178ab925c19c90127f850807579e67c"
+    },
+    {
+      "path": "com/example/api/spring/Greeting.java",
+      "sha256": "2284b8116b0d02bf1ee1c9017d24fdd1314fd6b282bdf60c1bce7d83d31b7a56"
+    },
+    {
+      "path": "com/example/api/spring/StrictGreeting.java",
+      "sha256": "7bab9d65e6680d67e1420c2ef90f86ddb42eb644f60acbc9023efbd99589c127"
+    },
+    {
+      "path": "com/example/api/spring/TasksOptionalAuthContractTable.java",
+      "sha256": "05976e6bce2ea881b3d354f325ed45258801fca78ce069c475e455d4908a412a"
+    },
+    {
+      "path": "com/example/api/spring/TasksOptionalAuthSeampactBinding.java",
+      "sha256": "ab00aee4dcde1c904a61b66301cb8239698d2d3a5f8697d33f53df1260b6f287"
+    },
+    {
+      "path": "com/example/api/spring/TasksOptionalAuthSeampactConfiguration.java",
+      "sha256": "d4818b4197bf17db96c577c452d39f61a96652f9da422961234f000b6fa33977"
+    },
+    {
+      "path": "com/example/api/spring/TasksOptionalAuthSecurityConfiguration.java",
+      "sha256": "c3ad2fe1398602241b0e2957eaa95b13d5127bb83308ccec5227c77153aecb9e"
+    },
+    {
+      "path": "com/example/api/spring/TasksOptionalAuthSecurityMatchers.java",
+      "sha256": "6cacb426b06a56d1137e47b6cc7f8fa821e44c27ea5feaa9a9fb81b4d94c1f56"
+    }
+  ]
+}

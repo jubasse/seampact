@@ -15,6 +15,8 @@ mod generated_compare;
 mod generator_version;
 mod glob;
 mod matcher;
+mod native_tokens;
+mod native_tree;
 mod raw_text;
 mod rule_ids;
 mod run;

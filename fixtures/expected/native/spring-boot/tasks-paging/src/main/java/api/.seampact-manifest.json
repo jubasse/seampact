@@ -1,0 +1,217 @@
+{
+  "owner": "api",
+  "files": [
+    {
+      "path": "com/example/api/ApiCursorTooOldError.java",
+      "sha256": "b5c8fea4713f872db81129a0d3f9f2d37df853c9082b759617f48ba015c3dedf"
+    },
+    {
+      "path": "com/example/api/ApiInternalError.java",
+      "sha256": "40fb46ac2107e1527c8926725cc48a1d2f1d8815f5a51d04f9a3b1d3961d9ded"
+    },
+    {
+      "path": "com/example/api/ApiSchemaInvalidError.java",
+      "sha256": "65be38f2dc2eb8db1eea226cea204d570542a587faad000d8e09da7b50c1d310"
+    },
+    {
+      "path": "com/example/api/ApiUnauthenticatedError.java",
+      "sha256": "f2ac7a2b2303fae387e4045d90cb4f25e1f1310a1ec9bb9b7e6f119c51f65203"
+    },
+    {
+      "path": "com/example/api/CappedEndpoints.java",
+      "sha256": "5cd04d7dfc4b0a8abde135bb33261fc0cac16d73b756d571ee26caec5fa85dc7"
+    },
+    {
+      "path": "com/example/api/ChangesEndpoints.java",
+      "sha256": "453d416ebae373d5f5335e0f8cc8160efc086537b05f85e32b114d31f363e59e"
+    },
+    {
+      "path": "com/example/api/EventsEndpoints.java",
+      "sha256": "3e482b1ddb5dd80334a359fd94965ef76c17e86726d67012fd67d82643e4ac19"
+    },
+    {
+      "path": "com/example/api/ListCappedErrors.java",
+      "sha256": "a83d9060a99abd3f377af3b2ef0002a993408e74f4b55daac84b4c4f1d80eeb8"
+    },
+    {
+      "path": "com/example/api/ListCappedHeaders.java",
+      "sha256": "67b43630bfd8f57a70825232ead3f6450cded9a50eb921c8e81c8a1c96ab580a"
+    },
+    {
+      "path": "com/example/api/ListCappedInput.java",
+      "sha256": "ba4249cfe19ad978d40af4c63f1641bb96893606927189e814d0e130699faf52"
+    },
+    {
+      "path": "com/example/api/ListCappedPage.java",
+      "sha256": "4675449622cfe7c87d5769f7980936dae580d64346e0a550dfc09fdaf0beb3a8"
+    },
+    {
+      "path": "com/example/api/ListCappedQuery.java",
+      "sha256": "a3e4df16bf576c50d9293434a48f0417b429d7097f5d869d7f09c57f264c7a41"
+    },
+    {
+      "path": "com/example/api/ListCappedResult.java",
+      "sha256": "6625a18f9b0693372ef43751db1497bc85cc2af43d49ac4837283e4800b2a639"
+    },
+    {
+      "path": "com/example/api/ListChangesErrors.java",
+      "sha256": "dcef2bae67b0aab06e223be262b6aef49b11617890847bc137a9c0f804710332"
+    },
+    {
+      "path": "com/example/api/ListChangesHeaders.java",
+      "sha256": "40c54b708898c9e175271402a9921996f5f62fcbc4edcc9360d15a68d846dcae"
+    },
+    {
+      "path": "com/example/api/ListChangesInput.java",
+      "sha256": "97b7f8399a667c293571c80b1b114f870b444642637ab6267761e4dfd7c07d59"
+    },
+    {
+      "path": "com/example/api/ListChangesPage.java",
+      "sha256": "e6dd493a5edaf85198dc306f03bb32121746a9327177a4eba06ee6cec53fbf07"
+    },
+    {
+      "path": "com/example/api/ListChangesQuery.java",
+      "sha256": "0b22e80caa6a19db00215fff2e1dd7745b5a64bb4f5efc03986ae5ee66d57870"
+    },
+    {
+      "path": "com/example/api/ListChangesResult.java",
+      "sha256": "916427fa09b387b4bfe7a30ef02a9c8979070d86cdb370d9383b5d242c217b15"
+    },
+    {
+      "path": "com/example/api/ListEventsErrors.java",
+      "sha256": "92c5e9e91b09fb5b6c1ee52c50d04d423036968d8ee4e001e3463f4898e665e2"
+    },
+    {
+      "path": "com/example/api/ListEventsHeaders.java",
+      "sha256": "0fcb6d0a05742aefd643e59d22ba0b9b767b317b8bdb7cfff344b83379f4ed63"
+    },
+    {
+      "path": "com/example/api/ListEventsInput.java",
+      "sha256": "d3524b59aeb7dcc3c2bf8915c611d72636c457c4da33f9dd9f9cb32117d08adc"
+    },
+    {
+      "path": "com/example/api/ListEventsPage.java",
+      "sha256": "821ab890f70de6f5eaa99ccf1b7798b6fcebb2eec603ddf62191fa9520cbc538"
+    },
+    {
+      "path": "com/example/api/ListEventsQuery.java",
+      "sha256": "16d0a5327a27eee58d833b58b141497295328a6ac7f8103b00588a05a4e04bd5"
+    },
+    {
+      "path": "com/example/api/ListEventsResult.java",
+      "sha256": "feb717d8ed170448b91aab6ff53df696864b4ff87fcf3f997da639a1d1d54f2c"
+    },
+    {
+      "path": "com/example/api/ListNotesErrors.java",
+      "sha256": "d674e8183789dd958ce44eace9e49b20c18e754a84fc8b4ebe6c69a5b79bf9f3"
+    },
+    {
+      "path": "com/example/api/ListNotesHeaders.java",
+      "sha256": "5f9ec6d12f87ca5e7e89169ea223ce5a80e6c0bf380a3d2a066dfcca408f3731"
+    },
+    {
+      "path": "com/example/api/ListNotesInput.java",
+      "sha256": "81140dddc71aca6fbd83c7f876a347c042ce0a195a478881c967bcd8c3bb2166"
+    },
+    {
+      "path": "com/example/api/ListNotesPage.java",
+      "sha256": "fc5afd130cb12638b82e008f0a6a9fff44a7de9e323e89a35e107bc57686dfb3"
+    },
+    {
+      "path": "com/example/api/ListNotesQuery.java",
+      "sha256": "799aeb2c69d7544355fbeced832e4a80813ca75132f4015fed10240cd60523c2"
+    },
+    {
+      "path": "com/example/api/ListNotesResult.java",
+      "sha256": "c03fd1c7544eb9db9ea104b857d8ea8ee32dbef482904204b937cbb61225f1ad"
+    },
+    {
+      "path": "com/example/api/NotesEndpoints.java",
+      "sha256": "9dffaa3a1089d496741570a889f9b9bbe5ece6dc8f6124f4ab40ff1670b7b77e"
+    },
+    {
+      "path": "com/example/api/TasksPagingContractException.java",
+      "sha256": "eab5b91d0c9f0026127c2f3cf293a25a902f72dcacdf83b80aa30277294be806"
+    },
+    {
+      "path": "com/example/api/TasksPagingDecider.java",
+      "sha256": "ba029800c3107d15cd62c8c4842ac38dd68f22442ea3936cc616435e94a7b847"
+    },
+    {
+      "path": "com/example/api/TasksPagingRedaction.java",
+      "sha256": "a8696a92773ea9438469c7211e6c608dd13cd322afed4775c42b1ccc99332734"
+    },
+    {
+      "path": "com/example/api/TasksPagingScopeResolver.java",
+      "sha256": "e67cc2b0a20196a803773d816416cfdec1ca459c72b0e82332f5fda259fedd8a"
+    },
+    {
+      "path": "com/example/api/TasksPagingUnexpectedErrorListener.java",
+      "sha256": "edfa4d4fe2bcfa4a48d4c102f65c32d9a6a3c069ed811a0ce9cc76ef5f1446a5"
+    },
+    {
+      "path": "com/example/api/UserAuthenticateHook.java",
+      "sha256": "fab1b07554b9819b8477a41a4105e53c469bba25fba6482e5ffec5e79ad2a414"
+    },
+    {
+      "path": "com/example/api/UserAuthenticateRequest.java",
+      "sha256": "925aa3c64c9e1c0731d8a397d9feb277d7174ef11eb7faf369bdc099a43ae2b5"
+    },
+    {
+      "path": "com/example/api/UserCredentials.java",
+      "sha256": "b209bce09c901bf6e12d58acd53dfed8250662a4e56a6f03c8975f00c0158504"
+    },
+    {
+      "path": "com/example/api/schemas/ApiSchemaInvalidParams.java",
+      "sha256": "b2be33664d139c26c13c2639f082aa630637e37fda9e2d130517ca0abe2c94d9"
+    },
+    {
+      "path": "com/example/api/schemas/IssuesItem.java",
+      "sha256": "c5e2ed4b5624644ea4c63df57e8be892040faee71f7c21dee83e8d8866824724"
+    },
+    {
+      "path": "com/example/api/schemas/Note.java",
+      "sha256": "441d9d617578df1d97d3e5879f7794609b46ee3541d5ae7760e1e2e7142357a2"
+    },
+    {
+      "path": "com/example/api/schemas/UserPrincipal.java",
+      "sha256": "e60e72a2f28ddb5149e7983c38323611789cfaeb0bb9ebc1d486250a89e3d08b"
+    },
+    {
+      "path": "com/example/api/spring/ListCapped.java",
+      "sha256": "df44b2bc8daa6065ef8d205a4152ebdedfcd1003d63b4ffa4461ab8e7f5e737f"
+    },
+    {
+      "path": "com/example/api/spring/ListChanges.java",
+      "sha256": "fcb251a0fe7d7742e9772e1dfc72b83769b554ed143ecd1c726de0dac5ef5123"
+    },
+    {
+      "path": "com/example/api/spring/ListEvents.java",
+      "sha256": "fb6e47d36ef4de43870b7bef1d50b7deeb487c20abc4c6f94a1a6c170f0fff92"
+    },
+    {
+      "path": "com/example/api/spring/ListNotes.java",
+      "sha256": "4c75627af851a0da06a31107f195e119c2c6e0bc43ca65d8745bf36bd8b52b63"
+    },
+    {
+      "path": "com/example/api/spring/TasksPagingContractTable.java",
+      "sha256": "724aa5154186deb5f4177ff991f302f7a72e14e2598236a359a65c76cbff82ca"
+    },
+    {
+      "path": "com/example/api/spring/TasksPagingSeampactBinding.java",
+      "sha256": "73e373579a39b0eb032dd87ed06517abc9ba78002076a8b2204188601cc2f266"
+    },
+    {
+      "path": "com/example/api/spring/TasksPagingSeampactConfiguration.java",
+      "sha256": "5e88f22f0309ab2144fa4cbd14ea7230f7a7a79f8feba4695ac809cae1a59c46"
+    },
+    {
+      "path": "com/example/api/spring/TasksPagingSecurityConfiguration.java",
+      "sha256": "2eca90261bf8d4f9842896593ca923e98eaea30283cbc01b276e34759a866c9d"
+    },
+    {
+      "path": "com/example/api/spring/TasksPagingSecurityMatchers.java",
+      "sha256": "87c57d171e21137db2cdfebc2118ba8a67c9dd7020d55ee5bd21cc43d3eabbbb"
+    }
+  ]
+}

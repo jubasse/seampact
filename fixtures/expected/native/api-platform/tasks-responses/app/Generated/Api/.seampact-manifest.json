@@ -1,0 +1,457 @@
+{
+  "owner": "api",
+  "files": [
+    {
+      "path": "ApiCsrfInvalidError.php",
+      "sha256": "a313871e16b30bb347aa9844309d97ea6a04cde567121dde117e3d5321df85ef"
+    },
+    {
+      "path": "ApiIdempotencyInProgressError.php",
+      "sha256": "5c4da23645ee99532f681b819214371b77e4a65a98402198b1df09a5613f1416"
+    },
+    {
+      "path": "ApiIdempotencyKeyReusedError.php",
+      "sha256": "58ae445638875e68e87643c7cfff4562269019cb2f47ca5848baad2ce5c7c4c2"
+    },
+    {
+      "path": "ApiInternalError.php",
+      "sha256": "4f042fe905f42d72f5696c1d88afe9b741cb42f72da58cd08867d2555b2dbb8e"
+    },
+    {
+      "path": "ApiNotFoundError.php",
+      "sha256": "fa3da6a8ab3c40ea0ed1c4694086e76c192f09839f4e808b7cd639b21c2557a9"
+    },
+    {
+      "path": "ApiPayloadTooLargeError.php",
+      "sha256": "603811b0a240a9a7dbd9a705ec628a0ef53cb856831619e9e2d13d1fa35ac2ef"
+    },
+    {
+      "path": "ApiPlatform/DeleteMemoProcessor.php",
+      "sha256": "ee714ad06fdaf35a9151866b119624c5a7cb2be6772b114a4c77f97290588955"
+    },
+    {
+      "path": "ApiPlatform/DigestProcessor.php",
+      "sha256": "bcf39bb118928324e9d7c52181059f5403b74434df4611a0def968383a2bca94"
+    },
+    {
+      "path": "ApiPlatform/GetMemoProcessor.php",
+      "sha256": "05d858a5e1efbe86a1741b2f3b2ad36a36b00c469ec6dca8d726a972e1adef07"
+    },
+    {
+      "path": "ApiPlatform/GetNoteProcessor.php",
+      "sha256": "0a20f5fb8d11a4c43bfcd383123e94727319a792080e8b9d93f1ddfe9d0c882c"
+    },
+    {
+      "path": "ApiPlatform/KeyNoteProcessor.php",
+      "sha256": "cde7fe6b3ef0c9c05f4ebff5452ae647e6820ee91aa946228fe639277cdc7cc6"
+    },
+    {
+      "path": "ApiPlatform/LegacyNoteProcessor.php",
+      "sha256": "1d5faae0de70caa2cfaa788ea6181c63b887406bd5f4e494f981147512060700"
+    },
+    {
+      "path": "ApiPlatform/MemosResource.php",
+      "sha256": "fadefa6014de5023276480d559dca945eea5478bdc638eef3c1416966ea0b4c4"
+    },
+    {
+      "path": "ApiPlatform/NotesResource.php",
+      "sha256": "3feeb276999eebe9a7d502450b9970b18c37469bca0054912219c1b64fe2d960"
+    },
+    {
+      "path": "ApiPlatform/ResponsesResource.php",
+      "sha256": "f4d920239f9c005864383525c9b717b922368c8a6a60e1442493010edde169b5"
+    },
+    {
+      "path": "ApiPlatform/SaveNoteProcessor.php",
+      "sha256": "d11f4c363915f0788cbe3dd5a992aab625618a5e2cf82f55a3347c7502c936de"
+    },
+    {
+      "path": "ApiPlatform/TasksResponsesReplyDecorator.php",
+      "sha256": "e27099dafe94a8bc979f153dca2da76e4e8248dcc628bf71ee38df4f1e490736"
+    },
+    {
+      "path": "ApiPlatform/UpdateNoteProcessor.php",
+      "sha256": "792f0411bfe6583c5407282a88744898524e7fe52cbbe5f1b6b9876df27dd7ac"
+    },
+    {
+      "path": "ApiPreconditionFailedError.php",
+      "sha256": "cf55c78864a460e3ddab9b0d8f8a0cc59fe1646fdd4a129a6d94b73b0fa07999"
+    },
+    {
+      "path": "ApiPreconditionRequiredError.php",
+      "sha256": "d17cb9a80705b43df09891aeffe6ab3cce7b65593d280ebcc3390c7ebac9a566"
+    },
+    {
+      "path": "ApiSchemaInvalidError.php",
+      "sha256": "84d28a6959420a552e5dc0c4cb2d0bcbae561a7653b6d855d20dcdb268f261c8"
+    },
+    {
+      "path": "ApiUnauthenticatedError.php",
+      "sha256": "efd23229ff7e308f2c00d732fbb695f345d026d53ffc263aaccf6fec2e194bd8"
+    },
+    {
+      "path": "ApiUnsupportedMediaTypeError.php",
+      "sha256": "3710f88b554ba85033388f3a4aa13f62eec0fc4fb9246bc85a131d206108a1c1"
+    },
+    {
+      "path": "DeleteMemoErrors.php",
+      "sha256": "ed60e79bc340444421f394456f163caf3160ea97ae81814a9998f168ecf8a038"
+    },
+    {
+      "path": "DeleteMemoHeaders.php",
+      "sha256": "e68a8e3bd828c81ba78068ce3a89c6f853c4cbeb6a4f5712ee1fe4b42b94f37e"
+    },
+    {
+      "path": "DeleteMemoInput.php",
+      "sha256": "659dbc8a1af6062be028a63c5461086eaa1684729d3480ea67d058838d31925c"
+    },
+    {
+      "path": "DeleteMemoPath.php",
+      "sha256": "dac61d1045489e9b6b1661878cb95e5685994bbf9c64c377d29e56a04e38844f"
+    },
+    {
+      "path": "DeleteMemoQuery.php",
+      "sha256": "d5e4514547b494cdd99e67ec245565436e44a744845cc216d7bc273910ec4a07"
+    },
+    {
+      "path": "DeleteMemoResponse204.php",
+      "sha256": "0e90c0b0a8db35d96515637b97dd964d810c33d5c758935030596812358c2611"
+    },
+    {
+      "path": "DeleteMemoResult.php",
+      "sha256": "4b822e42753f89c388b12fa21938efbd418d204a33f62b4b85b75a5c82cb33a8"
+    },
+    {
+      "path": "DigestErrors.php",
+      "sha256": "e7131db5ac76e451c1c677e43e11edff7e0f5fd6d0ae47381bd9163506f8d2d1"
+    },
+    {
+      "path": "DigestInput.php",
+      "sha256": "ca02ea65b3df8d99b8f9245eb456e56048844c94215ca2c7c8096d7689bd28d8"
+    },
+    {
+      "path": "DigestResponse200.php",
+      "sha256": "248e00a7b448fa4791d57a4634cf3ee9671e9bb8f82aa143e76074e3601b6692"
+    },
+    {
+      "path": "DigestResult.php",
+      "sha256": "e818a724ed7e0f4597db1de0ba6ec7499841cdab5997c90bd03eee1dc57b1cd4"
+    },
+    {
+      "path": "GetMemoErrors.php",
+      "sha256": "2397656017ad0c6a9135e790ed89a7247a1feea880ae2e6ef02cccbe2fdd40df"
+    },
+    {
+      "path": "GetMemoInput.php",
+      "sha256": "0cd842cfac5cfc52bfaa25d21609d0badd75a577a416600316641d414a6f9738"
+    },
+    {
+      "path": "GetMemoPath.php",
+      "sha256": "187e10890b58af23509524b18a816ceb12461c73a5533b5e819ac485c439804e"
+    },
+    {
+      "path": "GetMemoResponse200.php",
+      "sha256": "fcce56f33b6393f039d946ee77d4448e5c2240afd052e43f65a17e318379bbd9"
+    },
+    {
+      "path": "GetMemoResult.php",
+      "sha256": "1872f9a654655ce41234ce7a4d1c06cbdbeba5efd3d39346bc97e949fa3b8547"
+    },
+    {
+      "path": "GetNoteErrors.php",
+      "sha256": "6dd918ff500b665c9cf533235a928ed20a330eee8a4814fe4b39d8fbd722a199"
+    },
+    {
+      "path": "GetNoteInput.php",
+      "sha256": "d7ea5ffac22db14bb60d305256aa1fd8b67b08145a3565459fcdf02572488aec"
+    },
+    {
+      "path": "GetNotePath.php",
+      "sha256": "dde82e93d9e7b2e75a0051296e1db11d7f8f9f25d0bedd2118c799f3f7cdf560"
+    },
+    {
+      "path": "GetNoteResponse200.php",
+      "sha256": "57a3fe70a0c168fbc0c88093e68ba638d6bec0313344655cfca03c9efe20fa80"
+    },
+    {
+      "path": "GetNoteResult.php",
+      "sha256": "9e6b0626c8141b054b70352511289125bfe98b44266cb23b1578862e1b975b40"
+    },
+    {
+      "path": "KeyNoteErrors.php",
+      "sha256": "ab7cffb3023e29b1207e5a5de50d531690ae2c6c91774b71692e1850839a4b7f"
+    },
+    {
+      "path": "KeyNoteInput.php",
+      "sha256": "1d2abc77d39fd7dc5bc7af069218558a709d5530cdf93337b70636dde554c8f2"
+    },
+    {
+      "path": "KeyNotePath.php",
+      "sha256": "6b2e59077babdafd3a746f50abe444e1a0881c6bf5496cf84b64b60276f97cc2"
+    },
+    {
+      "path": "KeyNoteResponse200.php",
+      "sha256": "0b4fecdf326be0437c81be82904a96f36fdeea75151d28e5dcd49da4b599bf08"
+    },
+    {
+      "path": "KeyNoteResult.php",
+      "sha256": "dd07b723e979efc9518e232944bec61d018d8fffc47afc1a166cd0d5b56a7281"
+    },
+    {
+      "path": "LegacyNoteErrors.php",
+      "sha256": "91cb4cfaea85f7049d8b149782ea4830ad00ac60037b9ac877f0e3dbf1510b8b"
+    },
+    {
+      "path": "LegacyNoteInput.php",
+      "sha256": "2f2390843c7c8ee50228418686e80915423097e19c98fcb3fb52df35f51327e7"
+    },
+    {
+      "path": "LegacyNotePath.php",
+      "sha256": "751b796ea920c283fbfc671bbf39f168c0e4ab19fc22ac7ee5ebf432800c1553"
+    },
+    {
+      "path": "LegacyNoteResponse200.php",
+      "sha256": "cddf2420249b4604f00caff193d93e49a6d554b87fe8939dbe65e5d1a87b1736"
+    },
+    {
+      "path": "LegacyNoteResult.php",
+      "sha256": "4e2391e6e24c0d217508936cc2e6dcfca04d035ef8ea8588a1d4beeb706b9ec8"
+    },
+    {
+      "path": "MemosEndpoints.php",
+      "sha256": "3c1f950be8f9dc7ada4efcfe7a0c9af379bf85509b76743f703d71f34a1dbb45"
+    },
+    {
+      "path": "NotesEndpoints.php",
+      "sha256": "e08e5a70576325d83c0fb9df641906779bf1b78c7ac4cf98ed73fbd8451d19d8"
+    },
+    {
+      "path": "ResponsesEndpoints.php",
+      "sha256": "a076158ea64368b86a5b28b62d9d6689874139323c0b197d0f08600aca84d6d3"
+    },
+    {
+      "path": "SaveNoteErrors.php",
+      "sha256": "3eb1842d56ada2c2e265f99400b6bf6326352cc21ac5fa6fb60f75a95e5f49a5"
+    },
+    {
+      "path": "SaveNoteHeaders.php",
+      "sha256": "5faec5d1b584b8476d25672d515617293354e2309c6cacc744d144df050257ba"
+    },
+    {
+      "path": "SaveNoteInput.php",
+      "sha256": "ff2838657e2af2774c4624413c8af15fda51078e6299461696598f3b302baccf"
+    },
+    {
+      "path": "SaveNotePath.php",
+      "sha256": "038b75d9cd58dc56a73a9ba5b3d94b99424036f393c80597098c3d5663c5c9f6"
+    },
+    {
+      "path": "SaveNoteResponse200.php",
+      "sha256": "dc6f5a6d880fefd33902461ca40ea1341f4556982e93328c5bd88dc38cd51821"
+    },
+    {
+      "path": "SaveNoteResponse201.php",
+      "sha256": "d24964705160e3a43052bc140680b627321fee41d59bb471cc6a0e20df8f394f"
+    },
+    {
+      "path": "SaveNoteResult.php",
+      "sha256": "f640737982e3c10f4f8526498c66a9650fbaa297be76f58e3a715b9afa2813ad"
+    },
+    {
+      "path": "Schemas/ApiPayloadTooLargeParams.php",
+      "sha256": "f8189f464cf88cc9337dab5770596745c6b0d2c61185bc2d482c796212684e8c"
+    },
+    {
+      "path": "Schemas/ApiSchemaInvalidParams.php",
+      "sha256": "2fe24a08f770283ed6aa833763d1c20f3886921873ae384ecee6d1664a206d64"
+    },
+    {
+      "path": "Schemas/EditNote.php",
+      "sha256": "e95491bb8347d8675c5aad9e6b1fd6db90769a0fd291ed56f19d370351ed1c06"
+    },
+    {
+      "path": "Schemas/IssuesItem.php",
+      "sha256": "dfb23fea1db1f495d225bb95d2830eeaec69c044fb994a51965df0585615bfa8"
+    },
+    {
+      "path": "Schemas/Memo.php",
+      "sha256": "f60e181a7636ff1d5cb8bb3fbd1a3685aedd297780f8ba424e8eeb13e4069f2f"
+    },
+    {
+      "path": "Schemas/Note.php",
+      "sha256": "6a0ba24eb341027366b888e150bb27b8513f42c4e122492c5f164f10a4cdcfe7"
+    },
+    {
+      "path": "Schemas/NoteKey.php",
+      "sha256": "93c6966f59a075f7c732e23bf3f84bb1f26c066331e5447f982bb3525c8f3fac"
+    },
+    {
+      "path": "StateConflictError.php",
+      "sha256": "ce995373ba64cc2e9c51972e5239b38707454ae4d6b1f0643487f493a3d5a42f"
+    },
+    {
+      "path": "Symfony/Decider.php",
+      "sha256": "ef5ed97089300c122750b6e9bec66615651ccbf2484bb3c8e704aa532474c1ef"
+    },
+    {
+      "path": "Symfony/DeleteMemoInputConstraint.php",
+      "sha256": "3679f73f13196f737756a79f819edde931abdec77160ecb089699ef806423793"
+    },
+    {
+      "path": "Symfony/DeleteMemoInputConstraintValidator.php",
+      "sha256": "c6e4dfc7c809ae832cbb82db2b78c0ba216f2a0a4682ccc81aae7e10ce67ede9"
+    },
+    {
+      "path": "Symfony/DigestInputConstraint.php",
+      "sha256": "63ecad42b1007e83265fa96277a89bb63bb7e96205329a1ab3e046010309fbc0"
+    },
+    {
+      "path": "Symfony/DigestInputConstraintValidator.php",
+      "sha256": "8b4c555734bfeee93fae8d1d7fb2a1268c9aba3fb016d8f7425c984fef90af7f"
+    },
+    {
+      "path": "Symfony/GetMemoInputConstraint.php",
+      "sha256": "929b062d404ba774e814a8adbb2ce9c301168b6deb9dac7e8382fb20bbf1d7e4"
+    },
+    {
+      "path": "Symfony/GetMemoInputConstraintValidator.php",
+      "sha256": "179a0b8112f1013441ff90c2069f2b18d00239616e4ed54985b547b0e3d326cc"
+    },
+    {
+      "path": "Symfony/GetNoteInputConstraint.php",
+      "sha256": "dd3dcf04cc372884987eb93d27babfdae7bf26a9e9af2ee9f7942eec8918abfb"
+    },
+    {
+      "path": "Symfony/GetNoteInputConstraintValidator.php",
+      "sha256": "6501ec5ea97c85649c10a64f20331fe8f89b5a306112c88db747b715325969fa"
+    },
+    {
+      "path": "Symfony/KeyNoteInputConstraint.php",
+      "sha256": "3034551af0f38963509a91d41636117366f9b7e65b55e3213a38d4dddb22e5dc"
+    },
+    {
+      "path": "Symfony/KeyNoteInputConstraintValidator.php",
+      "sha256": "3853fddf4001924fc3180edac8bada352fe1c1416070d2291ff44d0dc282df47"
+    },
+    {
+      "path": "Symfony/LegacyNoteInputConstraint.php",
+      "sha256": "15577fab7d7efa50b406ac1a7b08be4f3afff4d5d7b84508345d26b368146ff7"
+    },
+    {
+      "path": "Symfony/LegacyNoteInputConstraintValidator.php",
+      "sha256": "be5e54813f1399b0cfa489a9b6961a76fb680af657869ed93f9ee81ba8d914bf"
+    },
+    {
+      "path": "Symfony/SaveNoteInputConstraint.php",
+      "sha256": "dabf59f8181f10444f75f841ec981b699bbf6a2502ff26d1ceb28b089c184ecb"
+    },
+    {
+      "path": "Symfony/SaveNoteInputConstraintValidator.php",
+      "sha256": "15849a8c2bd3102e91e3273caab0452883e192cf7109df5c34b7819c41f9fd5a"
+    },
+    {
+      "path": "Symfony/ScopeResolver.php",
+      "sha256": "a85d3d2a57022d9bd9b5b2f36fe5bb1c0ee947139d62641dca751d57bef63c99"
+    },
+    {
+      "path": "Symfony/SeampactOperation.php",
+      "sha256": "608a01f6632e173acf0c1fe6bb8cd2fe37377ae71c7b234e3bf2b497621e0730"
+    },
+    {
+      "path": "Symfony/TasksResponsesAccess.php",
+      "sha256": "f582cff4a85c7cf3c1d296455233a3f1bd3abcd1402f51036c2777439f08963a"
+    },
+    {
+      "path": "Symfony/TasksResponsesBoundary.php",
+      "sha256": "e4d1ae6076a1239e9e49babb764ed868feabb15dee079c3b8e264910d963507a"
+    },
+    {
+      "path": "Symfony/TasksResponsesContract.php",
+      "sha256": "ce01b650103a5786906c881d105230e8a7281a27e8553c07f335175a33cd12d1"
+    },
+    {
+      "path": "Symfony/TasksResponsesControllerPass.php",
+      "sha256": "4031ce889ec79267dcee422b04a3b7aa045da668f47010d97a285feba97084b4"
+    },
+    {
+      "path": "Symfony/TasksResponsesInputResolver.php",
+      "sha256": "125c4ff4182192a6c2f6f627e6a3c86146e78c5a5cf49bcab50fe6a496149d4c"
+    },
+    {
+      "path": "Symfony/TasksResponsesRouteLoader.php",
+      "sha256": "49d34e9957bbf12fdb1cb37e5798c77d6855f039e035a0d608e8522a90bd85c6"
+    },
+    {
+      "path": "Symfony/TasksResponsesRouteNames.php",
+      "sha256": "71b959b1875b1f49ce611ab53b33e3eb9efb89077b63848b56ceb1c805af5ba5"
+    },
+    {
+      "path": "Symfony/TasksResponsesSeampactBundle.php",
+      "sha256": "80dfb166e5a0deba6857e9577668e84d0753ae5c2fbfc509695679e8778c78b4"
+    },
+    {
+      "path": "Symfony/TasksResponsesSettings.php",
+      "sha256": "13e5ded985267cbbafc707ad71ca148ba91269b70f49a7d32576054e062a7b4e"
+    },
+    {
+      "path": "Symfony/TasksResponsesUrls.php",
+      "sha256": "200c3b8fda14e496685124ae3944aaef79f9d3c5175ead5093a15bcb221732a7"
+    },
+    {
+      "path": "Symfony/UnexpectedErrorListener.php",
+      "sha256": "9a7e95c9f16b76c460784f6b3850cc3bf24f9aec2462f666d83cb8cd92ed80da"
+    },
+    {
+      "path": "Symfony/UpdateNoteInputConstraint.php",
+      "sha256": "326b7b7de84cc3c2688155befc52e1098667255a3dcf3091d09b58e860089b1d"
+    },
+    {
+      "path": "Symfony/UpdateNoteInputConstraintValidator.php",
+      "sha256": "4fe7c11cfad9e961fd1235991b5d6733251bae9a574219ec124493732a705555"
+    },
+    {
+      "path": "Symfony/UserAuthenticateHook.php",
+      "sha256": "fb33056a61270dfaeede9174a8bd883be7ab710555e9aa704ee1cab6b5ca3cb4"
+    },
+    {
+      "path": "Symfony/UserCredentials.php",
+      "sha256": "677b7f7bc8a81d1dc0b4ce6742c1366976c56d5119ea46d230f342361fb7695b"
+    },
+    {
+      "path": "Symfony/UserPrincipal.php",
+      "sha256": "6d20897f5e4fea720bd8c8eeac2b7adc9208a0eee12008b98ddd3b0a506c2eb5"
+    },
+    {
+      "path": "Symfony/UserPrincipalMembers.php",
+      "sha256": "3a4c7d8be1d73448cf09f49cfae4fdd50fbad698c3e2199ffab3c10f96aff909"
+    },
+    {
+      "path": "TasksResponsesContractException.php",
+      "sha256": "eda332d0204bf7b893e1689942f083f79fe63b990d847f24ece0b00ef7bed147"
+    },
+    {
+      "path": "UpdateNoteErrors.php",
+      "sha256": "bf5aad7195ec42a776d47e0fe8f53f2bf2284d652f5fea6e359d53c756eb1ac0"
+    },
+    {
+      "path": "UpdateNoteHeaders.php",
+      "sha256": "bdbe62bff9d047e13fc5c86a4c10d30f7f7bbc9e20d1913661dc2c403df2fabd"
+    },
+    {
+      "path": "UpdateNoteInput.php",
+      "sha256": "6fae83bf3ef8838bdab6306415550986bbeb570ec2f3894a5099763e80f42a07"
+    },
+    {
+      "path": "UpdateNotePath.php",
+      "sha256": "556e48068c88a985c4322690a4bed755673464dc89105709d2043b2ce4eee17b"
+    },
+    {
+      "path": "UpdateNoteResponse200.php",
+      "sha256": "dd2f2b33686e47a608bf9a862c776ef5768b097207a794ff84162c56f6140652"
+    },
+    {
+      "path": "UpdateNoteResult.php",
+      "sha256": "43e7c539c9d927298fd281cd7c92e3e50985257ba79f275a07923a50ffcf7bc0"
+    }
+  ]
+}

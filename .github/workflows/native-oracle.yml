@@ -1,0 +1,157 @@
+name: Native oracle
+
+# The recorded output of the 1.x native generators (`fixtures/expected/native/`), the TypeScript side of the `native-*`
+# oracle cases that the Rust port's native families are checked against. When a change touches a 1.x generator under
+# `php/`, `python/` or `jvm/` (or what they read: the reference contract, the compiler that bundles it, the recorder),
+# each runtime reruns its generators on the native cases and fails on any difference from the recorded trees. The fix
+# is a re-record commit in the same pull request: `scripts/oracle/native-record.ts --work <directory>`, README
+# "Native cases". `native-oracle` is the one check to require.
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+  # The nightly run has no base, so it runs every row whatever the change: the net under the narrowed paths.
+  schedule:
+    - cron: "30 0 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-oracle-${{ github.event_name }}-${{ github.event_name == 'push' && github.sha || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      native-oracle: ${{ steps.detect.outputs.run }}
+      queue: ${{ steps.detect.outputs.queue }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Full history without file contents: the change list reads commits and trees only, and only the shared
+          # actions are checked out.
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: .github/actions
+          persist-credentials: false
+      - name: Detect a change to a 1.x native generator or to what the recording reads
+        id: detect
+        uses: ./.github/actions/lane-changes
+        with:
+          watched-paths: |
+            ^php/
+            ^python/
+            ^jvm/
+            ^fixtures/reference/
+            ^fixtures/cli/native-
+            ^fixtures/expected/native/
+            ^packages/core/
+            ^scripts/oracle/(native-|family-cases\.ts)
+            ^pnpm-lock\.yaml$
+            ^\.github/actions/
+            ^\.github/workflows/native-oracle\.yml$
+
+  php:
+    needs: changes
+    if: needs.changes.outputs.native-oracle == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: "8.5"
+          tools: composer:2.10.2
+          coverage: none
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Rerun the PHP generators on the native cases and compare with the recorded trees
+        run: >-
+          node --experimental-transform-types --no-warnings --import ./scripts/ir-models/register.ts
+          scripts/oracle/native-record.ts --work "$RUNNER_TEMP/native" --runtime php --verify
+
+  python:
+    needs: changes
+    if: needs.changes.outputs.native-oracle == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: python
+        with:
+          python-version: "3.x"
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.13.6"
+          enable-cache: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Rerun the Python generators on the native cases and compare with the recorded trees
+        env:
+          UV_PYTHON: ${{ steps.python.outputs.python-path }}
+          UV_PYTHON_DOWNLOADS: never
+        run: >-
+          node --experimental-transform-types --no-warnings --import ./scripts/ir-models/register.ts
+          scripts/oracle/native-record.ts --work "$RUNNER_TEMP/native" --runtime python --verify
+
+  jvm:
+    needs: changes
+    if: needs.changes.outputs.native-oracle == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/gradle-retry
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            25
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Rerun the Spring Boot generator on the native cases and compare with the recorded trees
+        run: >-
+          node --experimental-transform-types --no-warnings --import ./scripts/ir-models/register.ts
+          scripts/oracle/native-record.ts --work "$RUNNER_TEMP/native" --runtime jvm --verify
+
+  native-oracle:
+    # Every job this check stands for is listed here, or its failure would not reach the required check.
+    needs: [changes, php, python, jvm]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github/actions
+          persist-credentials: false
+      - uses: ./.github/actions/lane-aggregate
+        with:
+          needs: ${{ toJSON(needs) }}
+          should-run: ${{ needs.changes.outputs.native-oracle }}

@@ -1,0 +1,34 @@
+{
+  "function": "readAppConfig",
+  "args": [
+    "<root>/seampact.config.yaml",
+    "seampact.config.yaml",
+    null
+  ],
+  "result": {
+    "status": "read",
+    "config": {
+      "file": "<root>/seampact.config.yaml",
+      "outDir": "<root>/generated",
+      "sources": {
+        "contract": {
+          "kind": "path",
+          "directory": "<root>/contract"
+        }
+      },
+      "entries": [
+        {
+          "entry": {
+            "id": "api",
+            "out": "api",
+            "use": "pypi:seampact-drf",
+            "api": "tasksService"
+          },
+          "root": "<root>/generated/api"
+        }
+      ],
+      "openapi": "none"
+    }
+  },
+  "step": 1
+}
