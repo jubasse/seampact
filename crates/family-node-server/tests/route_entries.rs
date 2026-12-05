@@ -9,6 +9,7 @@ use seampact_family_node_server::{
     handler_forms, requirement_entry, route_entry, route_table_source, signed_source, source_of,
 };
 use seampact_ir::{Access, ContractIr};
+use seampact_js::FiniteNumber;
 use seampact_plan::target_options::{CompressionOption, FrameworkEtagMode};
 use seampact_target::{
     FrameworkRouteCheck, HookBootCheck, ImportSpecifierStyle, IrLocation, Refusal,
@@ -565,6 +566,42 @@ fn a_table_response_names_the_item_key_and_a_missing_one_is_refused() -> TestRes
 }
 
 #[test]
+fn a_threshold_beyond_2_pow_53_is_written_as_ecmascript_number_text() -> TestResult {
+    let ir = tasks_ir()?;
+    let link = validators_link(&ir, "standard-schema")?;
+
+    for (threshold, written) in [
+        (1e21, "1e+21"),
+        (1_152_921_504_606_846_976.0, "1152921504606847000"),
+        (1024.0, "1024"),
+    ] {
+        let mut options = table_options();
+
+        options.compression = CompressionOption::Threshold {
+            threshold_bytes: FiniteNumber::new(threshold).ok_or("not finite")?,
+        };
+
+        let text = route_table_source(
+            &ir,
+            &link,
+            FROM_FILE,
+            &options,
+            &mut Vec::new(),
+            &mut Vec::new(),
+        )?;
+
+        assert!(
+            text.contains(&format!(
+                r#""compression": {{ "thresholdBytes": {written} }}"#
+            )),
+            "{written}"
+        );
+    }
+
+    Ok(())
+}
+
+#[test]
 fn the_route_table_orders_the_routes_by_specificity_and_applies_the_mount() -> TestResult {
     let ir = tasks_ir()?;
     let link = validators_link(&ir, "standard-schema")?;
@@ -572,7 +609,7 @@ fn the_route_table_orders_the_routes_by_specificity_and_applies_the_mount() -> T
 
     options.mount = "/api".to_owned();
     options.compression = CompressionOption::Threshold {
-        threshold_bytes: 9_007_199_254_740_991,
+        threshold_bytes: FiniteNumber::from_i64(9_007_199_254_740_991),
     };
 
     let mut refusals = Vec::new();
