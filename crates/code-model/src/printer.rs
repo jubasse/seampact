@@ -13,8 +13,8 @@ use crate::language_rules::{
     ParentSyntax, ReturnPosition, ShortDocs, TypePosition,
 };
 use crate::tree::{
-    Attribute, Constant, Declaration, DeclarationKind, EnumCase, Field, Import, Member, Method,
-    Modifier, Parameter, SourceFile, TypeUse, Visibility,
+    Attribute, Constant, Declaration, DeclarationKind, EnumCase, Field, Import, Item, Member,
+    Method, Modifier, Parameter, SourceFile, TypeUse, Visibility,
 };
 use code::push_statements;
 use lines::Lines;
@@ -50,9 +50,13 @@ pub fn print_source_file(file: &SourceFile, rules: &LanguageRules) -> String {
         }
     }
 
-    for declaration in &file.declarations {
+    for item in &file.items {
         push_section_gap(&mut lines, rules.declaration_gap);
-        push_declaration(&mut lines, declaration, 0);
+
+        match item {
+            Item::Declaration(declaration) => push_declaration(&mut lines, declaration, 0),
+            Item::Function(function) => push_method(&mut lines, None, function, 0),
+        }
     }
 
     lines.into_text()
@@ -265,7 +269,9 @@ fn push_members(
         match member {
             Member::Constant(constant) => push_constant(lines, constant, depth),
             Member::Field(field) => push_field(lines, field, depth),
-            Member::Method(method) => push_method(lines, declaration, method, depth),
+            Member::Method(method) => {
+                push_method(lines, Some(&declaration.name), method, depth);
+            }
             Member::EnumCase(case) => {
                 enum_cases_seen += 1;
 
@@ -328,13 +334,14 @@ fn push_field(lines: &mut Lines<'_>, field: &Field, depth: usize) {
     lines.push(depth, &format!("{text}{}", rules.terminator));
 }
 
-fn push_method(lines: &mut Lines<'_>, declaration: &Declaration, method: &Method, depth: usize) {
+/// A method of the declaration named `owner`, or a free function when `owner` is `None`.
+fn push_method(lines: &mut Lines<'_>, owner: Option<&str>, method: &Method, depth: usize) {
     let rules = lines.rules();
 
     push_block_doc(lines, &method.doc, depth, ShortDocs::Block);
     push_attributes(lines, &method.attributes, depth);
 
-    let header = method_header(declaration, method, rules);
+    let header = method_header(owner, method, rules);
 
     let Some(body) = &method.body else {
         let ending = match rules.declaration_blocks {
@@ -366,14 +373,14 @@ fn push_method(lines: &mut Lines<'_>, declaration: &Declaration, method: &Method
     }
 }
 
-fn method_header(declaration: &Declaration, method: &Method, rules: &LanguageRules) -> String {
+fn method_header(owner: Option<&str>, method: &Method, rules: &LanguageRules) -> String {
     let mut words = modifier_words(method.visibility, &method.modifiers, rules);
 
     if let Some(keyword) = rules.methods.keyword {
         words.push(keyword.to_owned());
     }
 
-    let is_constructor = method.name == declaration.name;
+    let is_constructor = owner == Some(method.name.as_str());
 
     if let ReturnPosition::BeforeName { void } = rules.types.return_position
         && !is_constructor
@@ -389,7 +396,7 @@ fn method_header(declaration: &Declaration, method: &Method, rules: &LanguageRul
     let mut parameters: Vec<String> = Vec::new();
     let is_static = method.modifiers.contains(&Modifier::Static);
 
-    if let (Some(receiver), false) = (rules.methods.receiver, is_static) {
+    if let (Some(receiver), false, true) = (rules.methods.receiver, is_static, owner.is_some()) {
         parameters.push(receiver.to_owned());
     }
 

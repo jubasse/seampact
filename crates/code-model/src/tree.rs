@@ -23,8 +23,18 @@ pub struct SourceFile {
     pub doc: Vec<String>,
     /// The imports, in groups printed one blank line apart, each in the order given.
     pub import_groups: Vec<Vec<Import>>,
-    /// The declarations, in the order printed.
-    pub declarations: Vec<Declaration>,
+    /// The top-level items, in the order printed.
+    pub items: Vec<Item>,
+}
+
+/// A top-level item of a file: a type declaration or a free function. Nothing assumes that a
+/// function lives in a class.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Item {
+    /// A class, interface, record or enum.
+    Declaration(Declaration),
+    /// A function outside any declaration (a Python module function).
+    Function(Method),
 }
 
 /// One import line: a PHP `use`, a Python `import` or a Java `import`.

@@ -4,11 +4,19 @@
 //! its language's [`LanguageRules`] ([`PHP`], [`PYTHON`], [`JAVA`]); the 1.x layout of each
 //! language is kept until its formatting change.
 
+mod api_declarations;
 mod language_rules;
 mod languages;
+mod not_ported;
 mod printer;
 mod string_literal;
 mod tree;
+mod type_mapping;
+
+pub use api_declarations::{
+    ApiDeclaration, ApiDeclarations, ApiDeclarationsInput, DeclarationIdioms, DeclarationRole,
+    EnumForm, OperationPart, RecordForm, build_api_declarations,
+};
 
 pub use language_rules::{
     AttributeSyntax, BlockSyntax, CodeLanguage, DeclarationSyntax, DocCommentSyntax,
@@ -23,6 +31,7 @@ pub use printer::{
 pub use string_literal::string_literal;
 pub use tree::{
     Argument, Attribute, BinaryOperator, Constant, Declaration, DeclarationKind, EnumCase,
-    Expression, Field, Import, Member, Method, Modifier, Parameter, SourceFile, Statement, TypeUse,
-    Visibility,
+    Expression, Field, Import, Item, Member, Method, Modifier, Parameter, SourceFile, Statement,
+    TypeUse, Visibility,
 };
+pub use type_mapping::TypeMapping;

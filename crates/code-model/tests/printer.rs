@@ -1,9 +1,9 @@
 //! The printer under the three languages' rules, on small trees, in the 1.x layout.
 
 use seampact_code_model::{
-    Argument, Constant, Declaration, DeclarationKind, EnumCase, Expression, Field, Import, JAVA,
-    Member, Method, Modifier, PHP, PYTHON, Parameter, SourceFile, Statement, TypeUse, Visibility,
-    print_source_file, print_statements,
+    Argument, Constant, Declaration, DeclarationKind, EnumCase, Expression, Field, Import, Item,
+    JAVA, Member, Method, Modifier, PHP, PYTHON, Parameter, SourceFile, Statement, TypeUse,
+    Visibility, print_source_file, print_statements,
 };
 
 /// `if (value is null) { return default; }`, then `return value;`.
@@ -111,7 +111,7 @@ fn a_php_class_keeps_the_nette_layout() {
             path: "Seampact\\Codegen\\Runtime\\ContractException".to_owned(),
             alias: None,
         }]],
-        declarations: vec![error_class()],
+        items: vec![Item::Declaration(error_class())],
     };
 
     assert_eq!(
@@ -181,7 +181,7 @@ fn a_java_record_and_enum_keep_the_javapoet_layout() {
             path: "java.util.List".to_owned(),
             alias: None,
         }]],
-        declarations: vec![record, enumeration],
+        items: vec![Item::Declaration(record), Item::Declaration(enumeration)],
     };
 
     assert_eq!(
@@ -253,7 +253,10 @@ fn a_python_module_keeps_the_ruff_layout() {
                 alias: Some("_operations".to_owned()),
             }],
         ],
-        declarations: vec![dataclass],
+        items: vec![
+            Item::Declaration(dataclass),
+            Item::Function(free_function()),
+        ],
     };
 
     assert_eq!(
@@ -262,6 +265,24 @@ fn a_python_module_keeps_the_ruff_layout() {
          from . import operations as _operations\n\n\n\
          @_dataclasses.dataclass(frozen=True)\nclass Task:\n    \"\"\"One task.\"\"\"\n\
          \x20   title: str | None = None\n\n\
-         \x20   def label(self, prefix: str) -> str:\n        return prefix\n"
+         \x20   def label(self, prefix: str) -> str:\n        return prefix\n\n\n\
+         def schemas() -> list[str]:\n    return []\n"
     );
+}
+
+/// A module-level Python function, outside any declaration.
+fn free_function() -> Method {
+    Method {
+        name: "schemas".to_owned(),
+        doc: Vec::new(),
+        attributes: Vec::new(),
+        visibility: None,
+        modifiers: Vec::new(),
+        parameters: Vec::new(),
+        returns: Some(TypeUse::Named {
+            name: "list".to_owned(),
+            arguments: vec![TypeUse::named("str")],
+        }),
+        body: Some(vec![Statement::Return(Some(Expression::List(Vec::new())))]),
+    }
 }
