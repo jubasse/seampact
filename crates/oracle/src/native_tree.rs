@@ -114,16 +114,20 @@ mod tests {
         std::fs::create_dir_all(native.join("api-platform/tasks/app"))?;
         std::fs::create_dir_all(native.join("laravel/tasks/app"))?;
         std::fs::write(native.join("api-platform/tasks/app/A.php"), "<?php\n")?;
-        std::fs::write(native.join("laravel/tasks/app/B.php"), "<?php\nfinal class B {}\n")?;
+        std::fs::write(
+            native.join("laravel/tasks/app/B.php"),
+            "<?php\nfinal class B {}\n",
+        )?;
 
         Ok(temporary)
     }
 
     #[test]
-    fn a_native_case_reads_the_tree_of_its_target_and_variant() -> Result<(), Box<dyn std::error::Error>>
-    {
+    fn a_native_case_reads_the_tree_of_its_target_and_variant()
+    -> Result<(), Box<dyn std::error::Error>> {
         let temporary = recorded_repository()?;
-        let root = Utf8Path::from_path(temporary.path()).ok_or("the temporary directory is not UTF-8")?;
+        let root =
+            Utf8Path::from_path(temporary.path()).ok_or("the temporary directory is not UTF-8")?;
 
         let tree = read_native_tree(root, "cli/native-laravel-tasks")?;
 
@@ -139,7 +143,8 @@ mod tests {
     #[test]
     fn a_target_id_with_a_hyphen_is_found_whole() -> Result<(), Box<dyn std::error::Error>> {
         let temporary = recorded_repository()?;
-        let root = Utf8Path::from_path(temporary.path()).ok_or("the temporary directory is not UTF-8")?;
+        let root =
+            Utf8Path::from_path(temporary.path()).ok_or("the temporary directory is not UTF-8")?;
 
         let tree = read_native_tree(root, "cli/native-api-platform-tasks")?;
 
@@ -152,7 +157,8 @@ mod tests {
     fn a_variant_with_no_recorded_tree_is_refused_by_name() -> Result<(), Box<dyn std::error::Error>>
     {
         let temporary = recorded_repository()?;
-        let root = Utf8Path::from_path(temporary.path()).ok_or("the temporary directory is not UTF-8")?;
+        let root =
+            Utf8Path::from_path(temporary.path()).ok_or("the temporary directory is not UTF-8")?;
 
         let Err(error) = read_native_tree(root, "cli/native-laravel-routes-file") else {
             return Err("a missing tree is refused".into());

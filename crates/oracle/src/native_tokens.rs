@@ -98,9 +98,7 @@ fn triple_quoted_length(rest: &str, triple: &str) -> usize {
 
     while let Some(offset) = rest.get(search_from..).and_then(|tail| tail.find(triple)) {
         let end = search_from + offset;
-        let is_escaped = rest
-            .get(..end)
-            .is_some_and(|before| before.ends_with('\\'));
+        let is_escaped = rest.get(..end).is_some_and(|before| before.ends_with('\\'));
 
         if !is_escaped {
             return end + triple.len();
@@ -293,7 +291,10 @@ fn word_or_prefixed_string_length(rest: &str) -> usize {
     let word = rest.get(..word_length).unwrap_or_default();
     let is_prefix = PYTHON_STRING_PREFIXES.contains(&word.to_ascii_lowercase().as_str());
 
-    match rest.get(word_length..).and_then(|after| after.chars().next()) {
+    match rest
+        .get(word_length..)
+        .and_then(|after| after.chars().next())
+    {
         Some(quote @ ('"' | '\'')) if is_prefix => {
             let after_prefix = rest.get(word_length..).unwrap_or_default();
 
@@ -362,8 +363,21 @@ mod tests {
         assert_eq!(
             tokens(NativeLanguage::Php, text),
             [
-                "<", "?", "php", "#", "[", "Route", "(", "'/a//b'", ")", "]", "# a comment", "$x",
-                "=", "1", ";"
+                "<",
+                "?",
+                "php",
+                "#",
+                "[",
+                "Route",
+                "(",
+                "'/a//b'",
+                ")",
+                "]",
+                "# a comment",
+                "$x",
+                "=",
+                "1",
+                ";"
             ]
         );
     }
@@ -374,13 +388,7 @@ mod tests {
 
         assert_eq!(
             tokens(NativeLanguage::Java, text),
-            [
-                "String",
-                "a",
-                "=",
-                "\"\"\"\n  x \"quoted\"\n  \"\"\"",
-                ";"
-            ]
+            ["String", "a", "=", "\"\"\"\n  x \"quoted\"\n  \"\"\"", ";"]
         );
         assert_ne!(
             tokens(NativeLanguage::Java, text),
@@ -400,7 +408,10 @@ mod tests {
         );
         assert_eq!(
             tokens(NativeLanguage::Kotlin, compact),
-            tokens(NativeLanguage::Kotlin, "data  class Task( val id: String,\n val title:\nString? )")
+            tokens(
+                NativeLanguage::Kotlin,
+                "data  class Task( val id: String,\n val title:\nString? )"
+            )
         );
     }
 
@@ -423,7 +434,15 @@ mod tests {
         assert_eq!(
             tokens(NativeLanguage::Python, nested),
             [
-                "if", "ready", ":", "<NEWLINE>", "<INDENT>", "run", "(", ")", "<NEWLINE>",
+                "if",
+                "ready",
+                ":",
+                "<NEWLINE>",
+                "<INDENT>",
+                "run",
+                "(",
+                ")",
+                "<NEWLINE>",
                 "<DEDENT>"
             ]
         );
