@@ -14,6 +14,7 @@ use crate::generated_compare::{
     holding_directory, is_token_compared, manifest_directory, manifest_v2_mismatches,
 };
 use crate::generator_version::RUST_VERSION;
+use crate::native_tree::read_native_tree;
 use crate::run_root::{ROOT_TOKEN, RunRoot, prepared_run_root};
 use crate::tool_compare::{line_mismatches, unparsable, written_mismatches};
 use crate::tool_discovery::{ToolCaseKind, ToolCasePath};
@@ -31,6 +32,13 @@ const FETCH_BUNDLE_FUNCTION: &str = "fetchBundle";
 
 /// The code of the answer a build gives for a first-party target whose family is not ported yet.
 const NOT_BUILT_CODE: &str = "config.target.not-built";
+
+/// The exit code a native case expects of each of its commands: the 1.x runtimes pass their own
+/// `generate` and `check`.
+const NATIVE_EXIT: i32 = 0;
+
+/// The command whose written files a native case compares with the recorded tree.
+const GENERATE_COMMAND: &str = "generate";
 
 /// What the Rust version is written as before a comparison.
 const VERSION_TOKEN: &str = "<version>";
@@ -107,6 +115,10 @@ impl ToolRun<'_> {
         position: usize,
         root: &Utf8Path,
     ) -> Result<CaseOutcome, OracleError> {
+        if cli_case.is_native() {
+            return self.native_command_case(cli_case, command, position, root);
+        }
+
         let transcript_file = cli_case.transcript_file(position);
         let transcript_path = self
             .expected_directory(&cli_case.path)
@@ -114,15 +126,9 @@ impl ToolRun<'_> {
         let expected_text = read_text(&transcript_path)?;
         let expected = read_expected_transcript(&transcript_path, &expected_text)?;
 
-        let transcript = match self.subject.cli(cli_case, command, root) {
-            SubjectAnswer::Ported(transcript) if answers_not_built(cli_case, &transcript) => {
-                return Ok(CaseOutcome::NotPorted);
-            }
-            SubjectAnswer::Ported(transcript) => transcript,
-            SubjectAnswer::NotPorted => return Ok(CaseOutcome::NotPorted),
-            SubjectAnswer::InternalError { message } => {
-                return Ok(CaseOutcome::InternalError(message));
-            }
+        let transcript = match self.cli_transcript(cli_case, command, root) {
+            Ok(transcript) => transcript,
+            Err(outcome) => return Ok(outcome),
         };
 
         let packages = self.subject.first_party_packages();
@@ -175,18 +181,76 @@ impl ToolRun<'_> {
             (OutputKind::Generated, split.generated_mismatches),
         ];
 
-        let compared = fields
-            .into_iter()
-            .map(|(output, mismatches)| ComparedOutput {
-                name: transcript_file.clone(),
-                file: output_file(output),
-                mismatches,
-                expected_text: Some(expected_text.clone()),
-                actual_text: None,
-            })
-            .collect();
+        Ok(CaseOutcome::Compared(compared_fields(
+            &transcript_file,
+            fields,
+            Some(&expected_text),
+        )))
+    }
 
-        Ok(CaseOutcome::Compared(compared))
+    /// What the subject answered for `command`: its transcript, or the outcome that ends the case
+    /// (not ported, not built, or an internal error).
+    fn cli_transcript(
+        &self,
+        cli_case: &CliCase,
+        command: &CliCommand,
+        root: &Utf8Path,
+    ) -> Result<Transcript, CaseOutcome> {
+        match self.subject.cli(cli_case, command, root) {
+            SubjectAnswer::Ported(transcript) if answers_not_built(cli_case, &transcript) => {
+                Err(CaseOutcome::NotPorted)
+            }
+            SubjectAnswer::Ported(transcript) => Ok(transcript),
+            SubjectAnswer::NotPorted => Err(CaseOutcome::NotPorted),
+            SubjectAnswer::InternalError { message } => Err(CaseOutcome::InternalError(message)),
+        }
+    }
+
+    /// A command of a native case. The TypeScript CLI refuses a native target, so there is no
+    /// transcript to compare: the exit code must be 0, and the files a `generate` writes are the
+    /// recorded tree of the 1.x runtime, compared as generated output; no other command writes.
+    fn native_command_case(
+        &self,
+        cli_case: &CliCase,
+        command: &CliCommand,
+        position: usize,
+        root: &Utf8Path,
+    ) -> Result<CaseOutcome, OracleError> {
+        let transcript = match self.cli_transcript(cli_case, command, root) {
+            Ok(transcript) => transcript,
+            Err(outcome) => return Ok(outcome),
+        };
+        let recorded_tree = if command.argv.first().map(String::as_str) == Some(GENERATE_COMMAND) {
+            read_native_tree(self.repository_root, &cli_case.path)?
+        } else {
+            IndexMap::new()
+        };
+        let short_id_of = |package_name: &str| self.subject.target_short_id(package_name);
+        let split = split_generated(&recorded_tree, &transcript.written, root, &short_id_of)?;
+        let fields = [
+            (
+                OutputKind::CliExit,
+                exit_mismatches(NATIVE_EXIT, &transcript),
+            ),
+            (
+                OutputKind::CliFiles,
+                [
+                    below(
+                        "/written",
+                        written_mismatches(&split.expected_rest, &split.actual_rest),
+                    ),
+                    below("/written", split.manifest_mismatches),
+                ]
+                .concat(),
+            ),
+            (OutputKind::Generated, split.generated_mismatches),
+        ];
+
+        Ok(CaseOutcome::Compared(compared_fields(
+            &cli_case.transcript_file(position),
+            fields,
+            None,
+        )))
     }
 
     /// Replays the calls of the unit of `tally` recorded under each selected CLI case.
@@ -214,6 +278,12 @@ impl ToolRun<'_> {
             }
 
             let cli_case = read_cli_case(self.repository_root, &case.path)?;
+
+            // The TypeScript calls of a native case are its refusal of the target, not behaviour to match.
+            if cli_case.is_native() {
+                continue;
+            }
+
             let mut names = Vec::new();
 
             files_below(
@@ -309,6 +379,24 @@ impl ToolRun<'_> {
             actual_text: Some(actual_text),
         }]))
     }
+}
+
+/// One compared output per field, all named after the transcript file of the step.
+fn compared_fields<const FIELDS: usize>(
+    transcript_file: &str,
+    fields: [(OutputKind, Vec<Mismatch>); FIELDS],
+    expected_text: Option<&str>,
+) -> Vec<ComparedOutput> {
+    fields
+        .into_iter()
+        .map(|(output, mismatches)| ComparedOutput {
+            name: transcript_file.to_owned(),
+            file: output_file(output),
+            mismatches,
+            expected_text: expected_text.map(str::to_owned),
+            actual_text: None,
+        })
+        .collect()
 }
 
 const fn unit_output(unit: RecordedUnit) -> OutputKind {
@@ -602,10 +690,10 @@ fn run_root_of(case: &CliCase) -> Result<RunRoot, OracleError> {
     })
 }
 
-/// Whether the Rust build answered a family case with the refusal of a target it has not built:
-/// the case is not ported yet, never a match or a difference.
+/// Whether the Rust build answered a family or native case with the refusal of a target it has not
+/// built: the case is not ported yet, never a match or a difference.
 fn answers_not_built(case: &CliCase, transcript: &Transcript) -> bool {
-    case.is_family()
+    case.names_first_party_target()
         && (transcript.stdout.contains(NOT_BUILT_CODE)
             || transcript.stderr.contains(NOT_BUILT_CODE))
 }
@@ -741,6 +829,26 @@ mod tests {
 
         assert!(!answers_not_built(
             &family_case("cli/generate-documents-app"),
+            &answer
+        ));
+    }
+
+    #[test]
+    fn a_not_built_answer_of_a_native_case_is_not_ported() {
+        let answer = answer_with_stderr("error config.target.not-built: the target 'laravel'\n");
+
+        assert!(answers_not_built(
+            &family_case("cli/native-laravel-tasks"),
+            &answer
+        ));
+    }
+
+    #[test]
+    fn another_answer_of_a_native_case_is_compared() {
+        let answer = answer_with_stderr("error config.target.renamed: the target\n");
+
+        assert!(!answers_not_built(
+            &family_case("cli/native-laravel-tasks"),
             &answer
         ));
     }

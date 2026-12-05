@@ -11,6 +11,9 @@ use crate::{
 /// The name prefix of the cases that run a generator family.
 const FAMILY_CASE_PREFIX: &str = "family-";
 
+/// The name prefix of the cases that run a native generator, whose 1.x output the oracle records.
+const NATIVE_CASE_PREFIX: &str = "native-";
+
 impl CliCase {
     /// Whether this case runs a generator family (`family-<id>-<variant>`), whose config names the
     /// 1.x package the TypeScript side links.
@@ -20,6 +23,23 @@ impl CliCase {
             .rsplit('/')
             .next()
             .is_some_and(|name| name.starts_with(FAMILY_CASE_PREFIX))
+    }
+
+    /// Whether this case runs a native generator (`native-<id>-<variant>`): the TypeScript CLI
+    /// refuses a native target, so the 1.x runtime's recorded tree is the expected side.
+    #[must_use]
+    pub fn is_native(&self) -> bool {
+        self.path
+            .rsplit('/')
+            .next()
+            .is_some_and(|name| name.starts_with(NATIVE_CASE_PREFIX))
+    }
+
+    /// Whether this case's config names the 1.x package of a first-party target, which the Rust
+    /// harness writes as its short id: a family case or a native case.
+    #[must_use]
+    pub fn names_first_party_target(&self) -> bool {
+        self.is_family() || self.is_native()
     }
 }
 
@@ -333,5 +353,24 @@ mod tests {
         assert!(case("cli/family-zod-tasks").is_family());
         assert!(!case("cli/generate-documents-app").is_family());
         assert!(!case("cli/not-family-zod").is_family());
+    }
+
+    #[test]
+    fn a_case_is_a_native_case_by_the_name_of_its_directory() {
+        let case = |path: &str| CliCase {
+            path: path.to_owned(),
+            directory: Utf8Path::new("x").to_owned(),
+            steps: Vec::new(),
+            form: crate::CliCaseForm::Steps,
+            cache_directory: ".cache".to_owned(),
+            allow_local: None,
+        };
+
+        assert!(case("cli/native-laravel-tasks").is_native());
+        assert!(case("cli/native-laravel-tasks").names_first_party_target());
+        assert!(case("cli/family-zod-tasks").names_first_party_target());
+        assert!(!case("cli/family-zod-tasks").is_native());
+        assert!(!case("cli/generate-documents-app").names_first_party_target());
+        assert!(!case("cli/not-native-laravel").is_native());
     }
 }

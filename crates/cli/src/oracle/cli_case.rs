@@ -63,7 +63,7 @@ pub(crate) fn cli_answer(
     command: &CliCommand,
     root: &Utf8Path,
 ) -> SubjectAnswer<Transcript> {
-    if case.is_family()
+    if case.names_first_party_target()
         && let Err(message) = rewrite_first_party_uses(root)
     {
         return SubjectAnswer::InternalError { message };
