@@ -133,6 +133,9 @@ const GLOBAL_EXPECTED_FILES: readonly string[] = [
   "diff-table.json",
 ];
 
+// The trees the 1.x native runtimes wrote (`native-record.ts`), the TypeScript side of the native cases: no target owns them.
+const NATIVE_TREES_PREFIX = "native/";
+
 function expectedFilePaths(directory: string, prefix: string, found: string[]): void {
   for (const name of readdirSync(directory)) {
     const child = join(directory, name);
@@ -161,7 +164,9 @@ export function unclaimedExpectedDirectories(targets: ReadonlySet<string>): stri
           index > 0 &&
           OWN_ENTRIES.includes(segment) &&
           targets.has(segments.slice(0, index).join("/")),
-      ) || GLOBAL_EXPECTED_FILES.includes(file)
+      ) ||
+      GLOBAL_EXPECTED_FILES.includes(file) ||
+      file.startsWith(NATIVE_TREES_PREFIX)
     );
   };
 
