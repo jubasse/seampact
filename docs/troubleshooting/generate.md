@@ -105,6 +105,7 @@ The TypeScript types, the validators (Zod, Yup, Valibot, VineJS, class-validator
 | `wire.outputEnums.open.unsupported` | `conventions.outputEnums: open` is not generated yet. Ask the user first: set it to `enum`. |
 | `wire.urls.absolute.unsupported` | The pages and links of a list are written as absolute URLs, which the client, the mocks and the Node servers do not read yet. Ask the user first: set `conventions.urls` to `relative`. |
 | `wire.name.yupPath.unsupported` | Yup: a wire name holds `[`, `]` or `"`, which Yup's issue path cannot carry. Use another validator target, such as Zod. Or ask the user first to rename the member. |
+| `wire.name.proto.unsupported` | A wire name is `__proto__`. The generated checks write it as an object key, which sets the prototype and loses that property's checks. Ask the user first: rename the wire name in the contract. |
 | `link.importSpecifiers.mixed` | One types or validators entry is linked from a Next.js entry, which imports files without `.js`, and from an entry that imports them with `.js`. Give each group of entries its own types or validators entry, with its own `out`, and link each group to its own. |
 | `artefact.unknown` | The entry switches an artefact the target does not declare. Remove it from `artefacts`, or use one of the ids the message lists. |
 | `export.name.duplicate` | Two declarations give the same generated name in one module. Rename one of them in the contract. |
