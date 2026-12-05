@@ -1,0 +1,40 @@
+{
+  "function": "readRunConfig",
+  "args": [
+    "<root>/seampact.config.yaml",
+    "seampact.config.yaml",
+    null
+  ],
+  "result": {
+    "status": "read",
+    "run": {
+      "kind": "app",
+      "config": {
+        "file": "<root>/seampact.config.yaml",
+        "outDir": "<root>/src/main/java",
+        "sources": {
+          "contract": {
+            "kind": "path",
+            "directory": "<root>/contract"
+          }
+        },
+        "entries": [
+          {
+            "entry": {
+              "id": "api",
+              "use": "io.github.jubasse:seampact-spring-boot",
+              "api": "tasks",
+              "options": {
+                "package": "com.example.api",
+                "frameworkEtag": "keep"
+              }
+            },
+            "root": "<root>/src/main/java/api"
+          }
+        ],
+        "openapi": "none"
+      }
+    }
+  },
+  "step": 2
+}

@@ -1,0 +1,6 @@
+outDir: app/Generated
+openapi: none
+sources:
+  contract: { path: ./contract }
+targets:
+  - {"id":"api","out":"Api","use":"seampact/laravel","api":"tasks","options":{"bodyValidation":true}}

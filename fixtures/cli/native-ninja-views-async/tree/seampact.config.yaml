@@ -1,0 +1,6 @@
+outDir: generated
+openapi: none
+sources:
+  contract: { path: ./contract }
+targets:
+  - {"id":"api","out":"api","use":"pypi:seampact-ninja","api":"tasks","options":{"views":"async"}}

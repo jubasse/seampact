@@ -1,0 +1,40 @@
+{
+  "function": "readRunConfig",
+  "args": [
+    "<root>/seampact.config.yaml",
+    "seampact.config.yaml",
+    null
+  ],
+  "result": {
+    "status": "read",
+    "run": {
+      "kind": "app",
+      "config": {
+        "file": "<root>/seampact.config.yaml",
+        "outDir": "<root>/app/Generated",
+        "sources": {
+          "contract": {
+            "kind": "path",
+            "directory": "<root>/contract"
+          }
+        },
+        "entries": [
+          {
+            "entry": {
+              "id": "api",
+              "out": "Api",
+              "use": "seampact/api-platform",
+              "api": "tasks",
+              "options": {
+                "bodyValidation": true
+              }
+            },
+            "root": "<root>/app/Generated/Api"
+          }
+        ],
+        "openapi": "none"
+      }
+    }
+  },
+  "step": 1
+}
