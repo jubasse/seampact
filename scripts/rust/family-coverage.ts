@@ -140,29 +140,212 @@ export const FAMILY_CRATES: readonly FamilyCrateSpec[] = [
   { crate: "gen-angular", sources: ["targets/codegen-angular/src/"] },
 ];
 
+/**
+ * Where a native file's code goes (code-model.md section 5): the shared planning of `seampact-plan`, the
+ * api-declarations builder or the language rules of `code-model`, the library's idioms, a target crate, or nowhere.
+ */
+export type NativeRole = "planning" | "builder" | "language" | "idiom" | "target" | "not-ported";
+
+/** A file's role and the brief that ports it; `skip` for a planning twin ported once from PHP, `-` for none. */
+export type NativeCut = readonly [role: NativeRole, brief: string];
+
 /** A family written in PHP, Python or Kotlin: no TypeScript function ranges, so its table lists files. */
 export interface NativeFamilySpec {
   crate: string;
   /** Source directories, relative to the repository root. */
   directories: readonly string[];
   extension: string;
+  /** The cut of a file the family does not name in `files`. */
+  cut: NativeCut;
+  /** The cut of each other file, by its path below its directory. */
+  files: Readonly<Record<string, NativeCut>>;
+}
+
+const PYTHON_CODEGEN = "seampact/codegen/";
+const SPRING = "kotlin/io/github/jubasse/seampact/springboot/";
+
+/** Each name of `names`, prefixed, with one cut. */
+function cutOf(
+  prefix: string,
+  names: readonly string[],
+  cut: NativeCut,
+): Record<string, NativeCut> {
+  return Object.fromEntries(names.map((name) => [`${prefix}${name}`, cut]));
 }
 
 // The code-model phase of the design note, section 1, in its order.
 export const NATIVE_FAMILIES: readonly NativeFamilySpec[] = [
-  { crate: "family-php", directories: ["php/codegen/src"], extension: ".php" },
-  { crate: "gen-laravel", directories: ["php/laravel/src"], extension: ".php" },
-  { crate: "gen-symfony", directories: ["php/symfony/src"], extension: ".php" },
-  { crate: "gen-api-platform", directories: ["php/api-platform/src"], extension: ".php" },
-  { crate: "family-python", directories: ["python/codegen/src"], extension: ".py" },
-  { crate: "gen-fastapi", directories: ["python/fastapi/src"], extension: ".py" },
-  { crate: "family-django", directories: ["python/django/src"], extension: ".py" },
-  { crate: "gen-drf", directories: ["python/drf/src"], extension: ".py" },
-  { crate: "gen-ninja", directories: ["python/ninja/src"], extension: ".py" },
+  {
+    crate: "family-php",
+    directories: ["php/codegen/src"],
+    extension: ".php",
+    cut: ["builder", "NB"],
+    files: {
+      ...cutOf(
+        "",
+        [
+          "KeptForms.php",
+          "PendingForm.php",
+          "Delivery.php",
+          "FormArrival.php",
+          "FormReleases.php",
+          "IrPlace.php",
+          "Refusals.php",
+        ],
+        ["planning", "NP1"],
+      ),
+      ...cutOf(
+        "",
+        [
+          "HandlerForms.php",
+          "ResponseHeaderEntries.php",
+          "RedactedMembers.php",
+          "RestrictedSortKeys.php",
+          "RouteHelpers.php",
+          "AccessKind.php",
+          "RoutePlaceholder.php",
+          "IntegerStep.php",
+        ],
+        ["planning", "NP2"],
+      ),
+      ...cutOf(
+        "",
+        ["PhpClassFile.php", "PhpNames.php", "PhpTypes.php", "PhpType.php"],
+        ["language", "NL"],
+      ),
+      ...cutOf(
+        "",
+        [
+          "RuntimeClasses.php",
+          "SchemaMemberAttributes.php",
+          "DocComments.php",
+          "PcrePattern.php",
+          "TargetOptions.php",
+          "OptionValues.php",
+          "ArtefactSwitches.php",
+          "BootCheckSwitches.php",
+          "FrameworkEtagMode.php",
+          "FrameworkRouteScope.php",
+          "ResponsesMode.php",
+          "RulesMode.php",
+          "HandlerAccessPlacement.php",
+        ],
+        ["idiom", "NL"],
+      ),
+      // The golden-tree helper of the 1.x tests: the oracle replaces it.
+      "GoldenTree.php": ["not-ported", "-"],
+    },
+  },
+  {
+    crate: "gen-laravel",
+    directories: ["php/laravel/src"],
+    extension: ".php",
+    cut: ["target", "L1"],
+    files: {},
+  },
+  {
+    crate: "gen-symfony",
+    directories: ["php/symfony/src"],
+    extension: ".php",
+    cut: ["target", "S2"],
+    files: cutOf(
+      "",
+      ["BundleFiles.php", "InputConstraintFiles.php", "SchemaConstraints.php", "NumberBounds.php"],
+      ["target", "S1"],
+    ),
+  },
+  {
+    crate: "gen-api-platform",
+    directories: ["php/api-platform/src"],
+    extension: ".php",
+    cut: ["target", "AD"],
+    files: {},
+  },
+  {
+    crate: "family-python",
+    directories: ["python/codegen/src"],
+    extension: ".py",
+    cut: ["idiom", "Y2"],
+    files: {
+      ...cutOf(
+        PYTHON_CODEGEN,
+        [
+          "kept_forms.py",
+          "handler_forms.py",
+          "response_header_forms.py",
+          "redacted_members.py",
+          "restricted_sort_keys.py",
+          "route_helpers.py",
+          "refusals.py",
+        ],
+        ["planning", "skip"],
+      ),
+      ...cutOf(PYTHON_CODEGEN, ["printer.py", "names.py", "source_lines.py"], ["language", "Y1"]),
+      ...cutOf(
+        PYTHON_CODEGEN,
+        ["operation_types.py", "contract_module.py", "input_schemas.py", "credentials_classes.py"],
+        ["builder", "Y1"],
+      ),
+    },
+  },
+  {
+    crate: "gen-fastapi",
+    directories: ["python/fastapi/src"],
+    extension: ".py",
+    cut: ["target", "F1"],
+    files: {},
+  },
+  {
+    crate: "family-django",
+    directories: ["python/django/src"],
+    extension: ".py",
+    cut: ["idiom", "AD"],
+    // The installed Django app (its config, checks and command package) is the launcher's (layer 3.5).
+    files: cutOf(
+      "seampact/django/",
+      ["__init__.py", "apps.py", "checks.py", "management/__init__.py"],
+      ["not-ported", "-"],
+    ),
+  },
+  {
+    crate: "gen-drf",
+    directories: ["python/drf/src"],
+    extension: ".py",
+    cut: ["target", "F2"],
+    files: {},
+  },
+  {
+    crate: "gen-ninja",
+    directories: ["python/ninja/src"],
+    extension: ".py",
+    cut: ["target", "F1"],
+    files: {},
+  },
   {
     crate: "gen-spring-boot",
     directories: ["jvm/seampact-spring-boot/src/main"],
     extension: ".kt",
+    cut: ["target", "J2"],
+    files: {
+      ...cutOf(
+        SPRING,
+        ["KeptForms.kt", "ResponseHeaderEntries.kt", "HandlerForms.kt"],
+        ["planning", "skip"],
+      ),
+      ...cutOf(SPRING, ["JavaLayout.kt", "JavaTypes.kt"], ["language", "J1"]),
+      ...cutOf(
+        SPRING,
+        [
+          "OperationTypes.kt",
+          "SchemaTypes.kt",
+          "HandlerTypes.kt",
+          "SecurityTypes.kt",
+          "ContractTableType.kt",
+          "ContractExceptions.kt",
+        ],
+        ["builder", "J1"],
+      ),
+    },
   },
 ];
 
@@ -183,24 +366,31 @@ function isGeneratorFile(name: string, extension: string): boolean {
   return path.endsWith(extension) && !NOT_GENERATOR_PATHS.some((part) => path.includes(part));
 }
 
-function nativeTable(): string {
-  const rows = ["crate\tfile\tlines"];
+/** The files of a native family, relative to their directory, sorted. */
+export function nativeFilesOf(family: NativeFamilySpec, directory: string): string[] {
+  return readdirSync(join(REPO_ROOT, directory), { recursive: true, encoding: "utf8" })
+    .filter((name) => isGeneratorFile(name, family.extension))
+    .sort();
+}
+
+/** The text of `native.tsv`: each native file, its non-blank lines, its role and its brief. */
+export function nativeTable(): string {
+  const rows = ["crate\tfile\tlines\trole\tbrief"];
 
   for (const family of NATIVE_FAMILIES) {
     let familyLines = 0;
 
     for (const directory of family.directories) {
       const root = join(REPO_ROOT, directory);
-      const files = readdirSync(root, { recursive: true, encoding: "utf8" })
-        .filter((name) => isGeneratorFile(name, family.extension))
-        .sort();
 
-      for (const name of files) {
+      for (const name of nativeFilesOf(family, directory)) {
         const text = readFileSync(join(root, name), "utf8");
         const lines = text.split("\n").filter((line) => line.trim() !== "").length;
 
         familyLines += lines;
-        rows.push([family.crate, join(directory, name), lines].join("\t"));
+        const [role, brief] = family.files[name] ?? family.cut;
+
+        rows.push([family.crate, join(directory, name), lines, role, brief].join("\t"));
       }
     }
 

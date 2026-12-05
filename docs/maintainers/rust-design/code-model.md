@@ -27,11 +27,12 @@ Seam NC of the 2.0.0 port ([families](families.md), sections 1, 3 and 4): the sh
 
 ## 3. The code model
 
-Public surface (`crates/code-model/src/lib.rs`): the tree, `print_source_file`, `print_statements`, `string_literal`, `LanguageRules` with `PHP`, `PYTHON` and `JAVA`, `TypeMapping`, and the builder `build_api_declarations` with its input and output types.
+Public surface (`crates/code-model/src/lib.rs`): the tree, `print_source_file`, `print_statements`, `print_expression`, `print_arguments`, `print_type_use`, `string_literal`, `fits`, `LanguageRules` with its syntax types and `PHP`, `PYTHON` and `JAVA`, `TypeMapping`, and the builder `build_api_declarations` with its input and output types.
 
 **Tree** (`tree.rs` and `tree/`): plain public data, built by struct expressions in the families.
 
-- `SourceFile { namespace: Option<String>, doc: Vec<String>, import_groups: Vec<Vec<Import>>, declarations: Vec<Declaration> }`; `Import { path: String, alias: Option<String> }`; the groups print one blank line apart.
+- `SourceFile { namespace: Option<String>, doc: Vec<String>, import_groups: Vec<Vec<Import>>, items: Vec<Item> }`; `Item::{Declaration(Declaration), Function(Method)}`; `Import { path: String, alias: Option<String> }`; the groups print one blank line apart.
+- The tree does not assume that every declaration lives in a class: a file holds items, and a function is an item of its own, so a later language with structs, tags and free functions extends `Item` and `DeclarationKind` instead of reshaping the tree. Such a language may also take the TypeScript path (text and its own formatter); no rule of it is written before a consumer.
 - `Declaration { kind: DeclarationKind, name, doc: Vec<String>, attributes: Vec<Attribute>, visibility: Option<Visibility>, modifiers: Vec<Modifier>, extends: Vec<TypeUse>, implements: Vec<TypeUse>, members: Vec<Member> }`; `DeclarationKind::{Class, Interface, Record, Enum { backing: Option<TypeUse> }}`.
 - `Member::{Constant(Constant), Field(Field), Method(Method), EnumCase(EnumCase)}`; `Method { name, doc, attributes, visibility, modifiers, parameters: Vec<Parameter>, returns: Option<TypeUse>, body: Option<Vec<Statement>> }` (`None`: abstract or interface method); `Parameter { name, type_use, default, visibility, modifiers }` (a visibility promotes a PHP constructor parameter).
 - `Statement::{Expression, Return(Option<Expression>), Assign { target, value }, If { condition, then, otherwise }, Throw, BlankLine}`.
@@ -44,7 +45,9 @@ Public surface (`crates/code-model/src/lib.rs`): the tree, `print_source_file`, 
 
 **Strings** (`string_literal.rs`): `string_literal(text, StringEscapes) -> String`. PHP as Nette's dumper: single quotes escaping `'` and a backslash before `'`, `\` or the end; double quotes with `\n`, `\r`, `\t`, `\e`, `\\`, `\$`, `\"` and `\u{..}` once a control character appears. Python as `printer.py` (ruff's quote choice, ASCII only). Java as JavaPoet: double quotes, `\"`, `\\`, `\b`, `\t`, `\n`, `\f`, `\r`, other controls `\u00XX`.
 
-**Type mapping** (`type_mapping.rs`): `TypeMapping` is a language's table (`string`, `integer`, `number`, `boolean`, each `format` the target maps, list and map type names); `map_type_use(&seampact_ir::TypeUse, &TypeMapping, &DeclaredNames) -> Result<TypeUse, Refusal>`. The rows come with the PHP builder brief (`PhpTypes.php`), the Python idioms brief (`python_types.py`) and the Spring brief (`JavaTypes.kt`).
+**Type mapping** (`type_mapping.rs`): `TypeMapping { string, integer, number, boolean, formats: &[(format, type)], list, map }`, one `const` per language; brief NL adds `map_type_use(&seampact_ir::TypeUse, &TypeMapping, ...) -> Result<TypeUse, TargetFailure>` and the PHP row (`PhpTypes.php`), Y1 the Python row, J1 the Java row (`JavaTypes.kt`).
+
+**Naming**: PHP and Java names come from `seampact-naming` (`Language::Php`, `Language::Java`) in brief NL. Python has no language in `seampact-naming` yet: brief Y1 needs `Language::Python` there first.
 
 **Builder** (`api_declarations.rs`):
 
@@ -63,18 +66,44 @@ pub struct ApiDeclarationsInput<'run> {
 pub struct ApiDeclarations { pub declarations: Vec<ApiDeclaration> }
 pub struct ApiDeclaration { pub role: DeclarationRole, pub declaration: Declaration }
 pub enum DeclarationRole { Schema(SchemaId), Enum(EnumId), Error(ErrorCode), OperationPart { operation: OperationId, part: OperationPart }, Identity(IdentityId) }
-pub struct DeclarationIdioms { pub record_form: RecordForm, pub enum_form: EnumForm, pub exception_base: &'static str, pub validation_attribute: fn(&ValidationRule) -> Option<Attribute> }
+pub enum OperationPart { Input, Path, Query, Headers, Response(u16), Result, Errors }
+pub struct DeclarationIdioms { pub record_form: RecordForm, pub enum_form: EnumForm, pub exception_base: &'static str, pub validation_attributes: fn(&Refinements) -> Vec<Attribute> }
+pub enum RecordForm { Record, PromotedConstructor, DecoratedClass(&'static str) }
+pub enum EnumForm { Backed, Base(&'static str) }
 ```
 
-The seam builds the enums and the records of the kept object schemas (members, nullability). Errors, operation parts and identities answer an internal failure naming their brief until it lands.
+The body answers an internal failure naming brief NB until NB ports it (`src/not_ported.rs`, as `seampact-plan` does). Each 1.x declaration-shape divergence (Spring's `HandlerTypes` and `SecurityTypes` against PHP's `HandlerAccessTypes` and `IdentityTypes`) becomes a `DeclarationRole` or an idiom field in NB or J1, never a second builder.
 
 ## 4. Native plan parts
 
 `seampact_plan::server_forms`: the planning every native family shares, ported once from PHP.
 
 - `PendingForm` (the 25 forms of `PendingForm.php`), `Delivery::{ContractNeed, Consumer, AfterOneZero, LaterThanOneZero}`, `FormArrival::{InRelease(&'static str), Later(Delivery)}`, `FormRelease { form, arrival }`; a target's releases are a `&'static [FormRelease]` of its row.
-- `AccessKind::{Public, Optional, Identity, Signed}`, `access_kind_of(&ContractIr, &Operation) -> AccessKind`.
+- `AccessKind::{Public, Optional, Identity, Signed}` with `as_str`; brief NP2 adds `access_kind_of(&ContractIr, &Operation) -> AccessKind`.
 - `KeptForms { operations: Vec<KeptOperation>, objects: Vec<SchemaId>, enums: Vec<EnumId>, errors: Vec<ErrorCode>, response_headers: IndexMap<OperationId, Vec<StatusHeaders>> }`, `KeptOperation { index, operation_id }`, objects, enums and errors sorted as 1.x (`ksort`, byte order).
 - `ResponseHeaderEntry { name, value: ResponseHeaderValue::{Text(String), SuccessorLink, EntityTag} }`, `StatusHeaders { status, entries }`.
-- `plan_kept_forms(&ContractIr, &KeptFormsRequest<'_>) -> Result<Collected<KeptForms>, TargetFailure>`, `KeptFormsRequest { target: TargetId, releases: &[FormRelease] }`.
-- `refuse_pending_form(form, description, &IrLocation, FormArrival, target: TargetId) -> Refusal`: the 1.x code `<form>.unsupported` and message ("is not generated by the <target> target yet: <arrival>").
+- `plan_kept_forms(&ContractIr, &KeptFormsRequest<'_>) -> Result<Collected<KeptForms>, TargetFailure>`, `KeptFormsRequest { target: TargetId, releases: &[FormRelease] }`; a stub until NP1.
+- `refuse_pending_form(form_code: &str, description: &str, &IrLocation, FormArrival, TargetId, fix: &str) -> Refusal`: the 1.x code `<form_code>.unsupported` and message ("<description> is not generated by the <target> target yet: <arrival>."), ported here.
+
+## 5. The native table and the brief cut
+
+`families/native.tsv` gives each native file its non-blank lines, its role and its brief, written by `scripts/rust/family-coverage.ts` from `NATIVE_FAMILIES` (a default cut per family, the exceptions by file). Roles: `planning` (`seampact-plan` `server_forms`; a Python or Kotlin twin is `skip`), `builder` (the `code-model` builder, or the idioms over it in a later language), `language` (`code-model` rules, naming and type mapping), `idiom` (the family library), `target` (a `gen-*` crate), `not-ported` (the 1.x golden-tree helper, the installed Django app). Lines: planning 3,077 (1,344 of them twins), builder 2,436, language 944, idiom 1,706, target 6,632, not ported 98; 13,451 lines in 14 briefs.
+
+| Brief | Crates | Rows (`native.tsv` brief column) | Lines | Plan part | Oracle glob |
+|---|---|---|---|---|---|
+| NP1 | `seampact-plan` | `KeptForms`, the pending forms, `IrPlace`, `Refusals` | 1,087 | `server_forms::plan_kept_forms` | none (no target yet; unit tests) |
+| NP2 | `seampact-plan` | handler forms, response headers, redacted members, sort keys, route helpers, access kind, placeholders, integer step | 646 | `server_forms` | none (unit tests) |
+| NL | `code-model`, `family-php` | PHP printer rules, names, types; the PHP idioms, options and row | 640 | none | none (unit tests) |
+| NB | `code-model` | the PHP declaration building | 1,118 | reads `KeptForms` | none (unit tests) |
+| L1 | `gen-laravel` | every Laravel file | 1,235 | none | `cli/native-laravel-*` |
+| S1 | `gen-symfony` | bundle, input constraints, schema constraints, number bounds | 955 | none | `cli/native-symfony-*` |
+| S2 | `gen-symfony` | the rest; registers `symfony` | 730 | none | `cli/native-symfony-*` |
+| AD | `gen-api-platform`, `family-django` | API Platform; the Django emitters | 846 | none | `cli/native-api-platform-*` |
+| Y1 | `code-model`, `family-python` | Python printer rules and names; Python declaration idioms | 887 | none | none (unit tests) |
+| Y2 | `family-python` | the Python idioms (Pydantic, routes, placement, docs, deadlines) | 876 | none | none (unit tests) |
+| F1 | `gen-fastapi`, `gen-ninja` | FastAPI and Ninja | 873 | none | `cli/native-fastapi-*`, `cli/native-ninja-*` |
+| F2 | `gen-drf` | DRF | 1,285 | none | `cli/native-drf-*` |
+| J1 | `code-model`, `gen-spring-boot` | Java layout and types; the Spring declaration idioms | 1,138 | none | none (unit tests) |
+| J2 | `gen-spring-boot` | the Spring target | 1,135 | none | `cli/native-spring-boot-*` |
+
+The order is section 1's: NP1, NP2, NL and NB first (PHP holds the most complete planning), then the PHP targets, then Python, then Spring; at most four at once. The oracle globs follow seam NO's case names (`cli/native-<id>-*`) unless its report renames them. Before the first target brief (L1): the structure lane's P4 and P5, and `scripts/rust/trace.ts` reading PHP, Python and Kotlin functions (P8).
