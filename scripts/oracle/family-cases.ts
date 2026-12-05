@@ -24,24 +24,26 @@ import { EXPECTED_ROOT, FIXTURES_ROOT } from "./fixtures.ts";
 // The script is rerunnable: it replaces every `family-*` case and removes the recorded outputs of a case it no longer
 // writes.
 
-const CASES_ROOT = join(FIXTURES_ROOT, "cli");
-const EXPECTED_CASES_ROOT = join(EXPECTED_ROOT, "cli");
+export const CASES_ROOT = join(FIXTURES_ROOT, "cli");
+export const EXPECTED_CASES_ROOT = join(EXPECTED_ROOT, "cli");
 const REFERENCE_ROOT = join(FIXTURES_ROOT, "reference");
 const TARGETS_ROOT = join(FIXTURES_ROOT, "../packages/targets");
 const REFERENCE_WORKSPACE_FILE = "workspace.yaml";
 const SHARED_DIRECTORY = "shared";
-const CONTRACT_DIRECTORY = "contract";
-const CONFIG_FILE = "seampact.config.yaml";
+
+export const CONTRACT_DIRECTORY = "contract";
+export const CONFIG_FILE = "seampact.config.yaml";
 const OUTPUT_DIRECTORY = "src/__generated__";
 const STUB_VERSION_SUFFIX = ".0.0";
 const DEFAULT_REFERENCE_API = "tasks";
 const SERVER_RUNTIME_PACKAGE = "@seampact/server-runtime";
-const OPTION_CASE_API = DEFAULT_REFERENCE_API;
-const JSON_INDENT = 2;
 
-const GENERATE_AND_CHECK = '{ "steps": [{ "argv": ["generate"] }, { "argv": ["check"] }] }';
+export const OPTION_CASE_API = DEFAULT_REFERENCE_API;
+export const JSON_INDENT = 2;
 
-type Options = Record<string, unknown>;
+export const GENERATE_AND_CHECK = '{ "steps": [{ "argv": ["generate"] }, { "argv": ["check"] }] }';
+
+export type Options = Record<string, unknown>;
 
 /** What a target provides to the targets that read it, which is also the id of its entry. */
 type ProviderKind = "types" | "validators" | "client";
@@ -65,7 +67,7 @@ const LINKED_PROVIDERS: Readonly<Record<ProviderKind, EntrySpec>> = {
 const PROVIDER_ORDER: readonly ProviderKind[] = ["types", "validators", "client"];
 
 /** One value of an enumerated option, as the family cases run it. */
-interface OptionCase {
+export interface OptionCase {
   variant: string;
   options: Options;
 }
@@ -85,7 +87,7 @@ interface FamilyTarget {
 const kebabCase = (name: string): string =>
   name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 
-const optionCase = (name: string, value: unknown, base: Options = {}): OptionCase => ({
+export const optionCase = (name: string, value: unknown, base: Options = {}): OptionCase => ({
   variant: `${kebabCase(name)}-${String(value)}`,
   options: { ...base, [name]: value },
 });
@@ -215,14 +217,14 @@ interface FamilyCase {
   options: Options;
 }
 
-interface ReferenceApi {
+export interface ReferenceApi {
   /** The api's name in `workspace.yaml`. */
   name: string;
   /** Its directory under `fixtures/reference/`, which names the case. */
   directory: string;
 }
 
-function referenceApis(): ReferenceApi[] {
+export function referenceApis(): ReferenceApi[] {
   const workspace: unknown = parse(
     readFileSync(join(REFERENCE_ROOT, REFERENCE_WORKSPACE_FILE), "utf8"),
   );
@@ -240,7 +242,7 @@ const RELAYED_APIS: Readonly<Record<string, readonly string[]>> = {
   tasksServiceWrites: ["tasks"],
 };
 
-function referenceContract(api: ReferenceApi): (destination: string) => void {
+export function referenceContract(api: ReferenceApi): (destination: string) => void {
   return (destination) => {
     const held = [
       api,
