@@ -104,6 +104,15 @@ pub struct FormRelease {
     pub arrival: FormArrival,
 }
 
+/// When `form` arrives for a target whose releases are `releases`, or `None` when this release
+/// of the target generates it (`FormReleases.arrivalOf`).
+pub(super) fn arrival_of(releases: &[FormRelease], form: PendingForm) -> Option<FormArrival> {
+    releases
+        .iter()
+        .find(|release| release.form == form)
+        .map(|release| release.arrival)
+}
+
 /// The refusal of a form `target` does not generate yet (`Refusals::pending`): the code
 /// `<form_code>.unsupported`, the 1.x message with the arrival, at `location`.
 #[must_use]

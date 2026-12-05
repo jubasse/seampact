@@ -128,3 +128,69 @@ src/queries/next_page_rule.rs#paged_position	packages/core/codegen-core/src/fron
 src/queries/next_page_rule.rs#request_member	packages/core/codegen-core/src/front-queries/next-page-rule.ts#requestMember
 src/queries/next_page_rule.rs#response_roles	packages/core/codegen-core/src/front-queries/next-page-rule.ts#responseRoles
 src/queries/next_page_rule.rs#role_slots	packages/core/codegen-core/src/front-queries/next-page-rule.ts#roleSlots
+src/server_forms/pending_form.rs#description	php/codegen/src/Delivery.php#Delivery.description
+-	php/codegen/src/FormArrival.php#FormArrival.__construct	skip: the enum `FormArrival` and its two variants
+-	php/codegen/src/FormArrival.php#FormArrival.inRelease	skip: the enum `FormArrival` and its two variants
+-	php/codegen/src/FormArrival.php#FormArrival.later	skip: the enum `FormArrival` and its two variants
+-	php/codegen/src/IrPlace.php#IrPlace.__construct	skip: `seampact_target::IrLocation` holds the member and the operation
+-	php/codegen/src/IrPlace.php#IrPlace.root	skip: `seampact_target::IrLocation::root`
+-	php/codegen/src/IrPlace.php#IrPlace.ofOperation	skip: `seampact_target::IrLocation::operation_location`
+-	php/codegen/src/IrPlace.php#IrPlace.inEntry	skip: the CLI prints the place of a refusal from its member and operation
+-	php/codegen/src/IrPlace.php#IrPlace.below	skip: `seampact_target::IrLocation::below`
+src/server_forms/reader.rs#read	php/codegen/src/KeptForms.php#KeptForms.__construct
+-	php/codegen/src/KeptForms.php#KeptForms.operations	skip: a field of `KeptForms`
+-	php/codegen/src/KeptForms.php#KeptForms.responseHeaders	skip: a field of `KeptForms`
+-	php/codegen/src/KeptForms.php#KeptForms.objects	skip: a field of `KeptForms`
+-	php/codegen/src/KeptForms.php#KeptForms.enums	skip: a field of `KeptForms`
+-	php/codegen/src/KeptForms.php#KeptForms.errors	skip: a field of `KeptForms`
+src/server_forms/kept_forms.rs#handler_headers	php/codegen/src/KeptForms.php#KeptForms.handlerHeaders
+src/server_forms/reader.rs#pending_with_fix	php/codegen/src/KeptForms.php#KeptForms.pending
+src/server_forms/reader.rs#read_operation	php/codegen/src/KeptForms.php#KeptForms.readOperation
+src/server_forms/reader/path_segments.rs#read_path	php/codegen/src/KeptForms.php#KeptForms.readPath
+src/server_forms/reader/path_segments.rs#with_controls_escaped	php/codegen/src/KeptForms.php#KeptForms.withControlsEscaped
+src/server_forms/reader/access.rs#read_access	php/codegen/src/KeptForms.php#KeptForms.readAccess
+src/server_forms/reader/access.rs#read_credential_schemes	php/codegen/src/KeptForms.php#KeptForms.readCredentialSchemes
+src/server_forms/reader/access.rs#read_identity	php/codegen/src/KeptForms.php#KeptForms.readIdentity
+src/server_forms/reader/access.rs#read_principal_enums	php/codegen/src/KeptForms.php#KeptForms.readPrincipalEnums
+src/server_forms/reader/format.rs#read_format	php/codegen/src/KeptForms.php#KeptForms.readFormat
+src/server_forms/reader/format.rs#read_success_shape	php/codegen/src/KeptForms.php#KeptForms.readSuccessShape
+src/server_forms/reader/format.rs#read_page_templates	php/codegen/src/KeptForms.php#KeptForms.readPageTemplates
+src/server_forms/reader/format.rs#read_member_url_slots	php/codegen/src/KeptForms.php#KeptForms.readMemberUrlSlots
+src/server_forms/reader/format.rs#has_member_route	php/codegen/src/KeptForms.php#KeptForms.memberRouteOf
+src/server_forms/reader/format.rs#member_url_slot_written	php/codegen/src/KeptForms.php#KeptForms.memberUrlSlotWritten
+src/server_forms/reader/format.rs#page_body_templates	php/codegen/src/KeptForms.php#KeptForms.pageBodyTemplates
+src/server_forms/template_slots.rs#slot_path	php/codegen/src/KeptForms.php#KeptForms.slotPath
+src/server_forms/reader/format.rs#read_page_headers	php/codegen/src/KeptForms.php#KeptForms.readPageHeaders
+src/server_forms/template_slots.rs#is_scalar_template	php/codegen/src/KeptForms.php#KeptForms.isScalarTemplate
+src/server_forms/template_slots.rs#template_slots	php/codegen/src/KeptForms.php#KeptForms.templateSlots
+src/server_forms/reader/access.rs#read_signature_scheme	php/codegen/src/KeptForms.php#KeptForms.readSignatureScheme
+src/server_forms/reader.rs#read_waiting_members	php/codegen/src/KeptForms.php#KeptForms.readWaitingMembers
+src/server_forms/reader/access.rs#read_requirements	php/codegen/src/KeptForms.php#KeptForms.readRequirements
+src/server_forms/reader/access.rs#read_access_declarations	php/codegen/src/KeptForms.php#KeptForms.readAccessDeclarations
+src/server_forms/reader/access.rs#read_requirement_declaration	php/codegen/src/KeptForms.php#KeptForms.readRequirementDeclaration
+src/server_forms/reader/access.rs#read_declaration_extensions	php/codegen/src/KeptForms.php#KeptForms.readDeclarationExtensions
+src/server_forms/reader/access.rs#first_read_of	php/codegen/src/KeptForms.php#KeptForms.firstReadOf
+src/server_forms/reader/access.rs#read_bucket	php/codegen/src/KeptForms.php#KeptForms.readBucket
+src/server_forms/reader.rs#read_after_one_zero_members	php/codegen/src/KeptForms.php#KeptForms.readAfterOneZeroMembers
+src/server_forms/reader/types.rs#read_input	php/codegen/src/KeptForms.php#KeptForms.readInput
+src/server_forms/reader/types.rs#read_param	php/codegen/src/KeptForms.php#KeptForms.readParam
+src/server_forms/reader/types.rs#is_form_scalar_list	php/codegen/src/KeptForms.php#KeptForms.isFormScalarList
+src/server_forms/reader/types.rs#read_response	php/codegen/src/KeptForms.php#KeptForms.readResponse
+src/server_forms/reader/types.rs#read_error	php/codegen/src/KeptForms.php#KeptForms.readError
+src/server_forms/reader/types.rs#read_type	php/codegen/src/KeptForms.php#KeptForms.readType
+src/server_forms/reader/types.rs#read_scalar	php/codegen/src/KeptForms.php#KeptForms.readScalar
+src/server_forms/reader/types.rs#read_enum	php/codegen/src/KeptForms.php#KeptForms.readEnum
+src/server_forms/reader/types.rs#read_ref	php/codegen/src/KeptForms.php#KeptForms.readRef
+src/server_forms/reader/types.rs#read_object	php/codegen/src/KeptForms.php#KeptForms.readObject
+src/server_forms/refusals.rs#new	php/codegen/src/Refusals.php#Refusals.__construct
+src/server_forms/refusals.rs#add	php/codegen/src/Refusals.php#Refusals.add
+src/server_forms/refusals.rs#waiting	php/codegen/src/Refusals.php#Refusals.waiting
+src/server_forms/refusals.rs#waiting_with_fix	php/codegen/src/Refusals.php#Refusals.waitingWithFix
+src/server_forms/refusals.rs#waiting_for_release	php/codegen/src/Refusals.php#Refusals.waitingForRelease
+src/server_forms/refusals.rs#pending	php/codegen/src/Refusals.php#Refusals.pending
+src/server_forms/refusals.rs#inconsistent	php/codegen/src/Refusals.php#Refusals.inconsistent
+src/server_forms/refusals.rs#unknown_value	php/codegen/src/Refusals.php#Refusals.unknownValue
+src/server_forms/refusals.rs#is_empty	php/codegen/src/Refusals.php#Refusals.isEmpty
+-	php/codegen/src/Refusals.php#Refusals.throwIfAny	skip: `plan_kept_forms` returns the refusals in `Collected`; the target decides to refuse
+-	php/codegen/runtime/MemberRoute.php#MemberRoute.__construct	skip: a private constructor of a class of one static function
+src/server_forms/member_route.rs#find_member_route	php/codegen/runtime/MemberRoute.php#MemberRoute.find

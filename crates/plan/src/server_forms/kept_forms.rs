@@ -2,12 +2,22 @@
 //! (`KeptForms.php`, `ResponseHeaderEntries.php`).
 
 use indexmap::IndexMap;
-use seampact_ir::{ContractIr, EnumId, ErrorCode, OperationId, SchemaId};
+use seampact_ir::{ContractIr, EnumId, ErrorCode, Operation, OperationId, Param, SchemaId};
 use seampact_target::{TargetFailure, TargetId};
 
 use crate::Collected;
-use crate::not_ported::server_forms_not_ported;
 use crate::server_forms::FormRelease;
+use crate::server_forms::reader::KeptFormsReader;
+
+/// The format of a string that holds a UUID.
+pub const FORMAT_UUID: &str = "uuid";
+
+/// The format of a string that holds a date and time.
+pub const FORMAT_DATE_TIME: &str = "date-time";
+
+/// The derivations of the header params the boundary consumes itself: the credentials and the
+/// CSRF token never reach the handler. A name ending with `.` is a prefix.
+const BOUNDARY_HEADER_DERIVATIONS: [&str; 2] = ["identity.authenticate", "csrf."];
 
 /// One kept operation and its index in the IR.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -73,14 +83,60 @@ pub struct KeptFormsRequest<'run> {
 
 /// The kept forms of `ir`, with the refusals of the forms the target does not generate.
 ///
+/// The IR holds the operations the entry keeps. A form no kept operation carries is neither
+/// generated nor refused; the schemas, enums and errors the kept operations reach are collected.
+///
 /// # Errors
 ///
-/// [`TargetFailure::Internal`] until the PHP planning brief ports the body.
+/// [`TargetFailure::Internal`] when an IR template does not encode, or for a form the brief that
+/// ports `ResponseHeaderEntries.php` and `HandlerForms.php` still owes.
 pub fn plan_kept_forms(
     ir: &ContractIr,
     request: &KeptFormsRequest<'_>,
 ) -> Result<Collected<KeptForms>, TargetFailure> {
-    let _ = (ir, request);
+    KeptFormsReader::new(ir, request).read()
+}
 
-    Err(server_forms_not_ported("plan_kept_forms"))
+/// The header params of `operation` that reach the handler.
+#[must_use]
+pub fn handler_headers(operation: &Operation) -> Vec<&Param> {
+    operation
+        .params
+        .header
+        .iter()
+        .filter(|param| {
+            let derivation = param
+                .derived_from
+                .as_ref()
+                .map_or("", |derived| derived.derivation.as_str());
+
+            !BOUNDARY_HEADER_DERIVATIONS
+                .iter()
+                .any(|consumed| is_consumed_by(consumed, derivation))
+        })
+        .collect()
+}
+
+fn is_consumed_by(consumed: &str, derivation: &str) -> bool {
+    derivation == consumed || (consumed.ends_with('.') && derivation.starts_with(consumed))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_boundary_derivations_name_one_header_or_a_prefix() {
+        assert!(is_consumed_by(
+            "identity.authenticate",
+            "identity.authenticate"
+        ));
+        assert!(!is_consumed_by(
+            "identity.authenticate",
+            "identity.authenticate.x"
+        ));
+        assert!(is_consumed_by("csrf.", "csrf.cookieWrite"));
+        assert!(!is_consumed_by("csrf.", "csrf"));
+        assert!(!is_consumed_by("csrf.", ""));
+    }
 }
