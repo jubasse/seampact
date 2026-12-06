@@ -2112,6 +2112,7 @@ dependencies = [
  "seampact-family-typescript",
  "seampact-family-validators",
  "seampact-ir",
+ "seampact-js",
  "seampact-json",
  "seampact-plan",
  "seampact-target",

@@ -8,7 +8,8 @@
 //! does, [`is_ecmascript_white_space`] is the `\s` class, [`utf16_prefix`] is
 //! `text.slice(0, units)`, [`replace_first`] is `text.replace(pattern, replacement)`
 //! with a string pattern, [`regexp_source`] is `RegExp.prototype.source`, and
-//! [`json_parse_error_message`] is what `JSON.parse` throws for a text it refuses.
+//! [`json_parse_error_message`] is what `JSON.parse` throws for a text it refuses, and
+//! [`OBJECT_PROTOTYPE_NAMES`] lists the names every plain object finds on `Object.prototype`.
 //!
 //! Review rule: map indexing (`map[&key]`) panics on a missing key and has no clippy
 //! lint; use `.get(&key)` and handle the absence.
@@ -17,6 +18,7 @@ mod json_parse_message;
 mod key_order;
 mod list_index;
 mod number_text;
+mod object_prototype;
 mod regexp_source;
 mod replace_first;
 mod string_to_number;
@@ -30,6 +32,7 @@ pub use key_order::{
 };
 pub use list_index::list_index_of_number_text;
 pub use number_text::FiniteNumber;
+pub use object_prototype::OBJECT_PROTOTYPE_NAMES;
 pub use regexp_source::regexp_source;
 pub use replace_first::replace_first;
 pub use string_to_number::js_number_of_text;

@@ -5,28 +5,13 @@ use seampact_ir::{
     Absent, EachTemplate, KnownTemplateRef, KnownTextPartRef, MemberName, ObjectTemplate, Template,
     TextTemplate,
 };
+use seampact_js::OBJECT_PROTOTYPE_NAMES;
 use seampact_json::{JsonObject, JsonValue};
 use seampact_target::{IrLocation, NotGeneratedForm};
 
 use crate::OpenApiError;
 use crate::emit_context::{EmitContext, refuse_not_emitted, refuse_unknown};
 use crate::schemas::nullable_schema;
-
-/// The names `Object.prototype` carries, which the `in` operator finds on any plain object.
-const OBJECT_PROTOTYPE_NAMES: [&str; 12] = [
-    "constructor",
-    "__defineGetter__",
-    "__defineSetter__",
-    "hasOwnProperty",
-    "__lookupGetter__",
-    "__lookupSetter__",
-    "isPrototypeOf",
-    "propertyIsEnumerable",
-    "toString",
-    "valueOf",
-    "__proto__",
-    "toLocaleString",
-];
 
 /// Whether a slot always has a value, may have none, or never has one here.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

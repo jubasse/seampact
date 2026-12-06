@@ -3,23 +3,8 @@
 //! `constructor` is no field name), and a list of lists, whose inner items no decorator reaches.
 
 use seampact_ir::{ContractIr, KnownSchemaRef, KnownTypeUseRef, Param, TypeUse};
+use seampact_js::OBJECT_PROTOTYPE_NAMES;
 use seampact_target::{IrLocation, NotGeneratedForm, Refusal, refuse_not_generated_yet};
-
-/// The names `Object.prototype` carries as own properties.
-const OBJECT_PROTOTYPE_NAMES: [&str; 12] = [
-    "constructor",
-    "__defineGetter__",
-    "__defineSetter__",
-    "hasOwnProperty",
-    "__lookupGetter__",
-    "__lookupSetter__",
-    "isPrototypeOf",
-    "propertyIsEnumerable",
-    "toString",
-    "valueOf",
-    "__proto__",
-    "toLocaleString",
-];
 
 /// The refusals of every member name and list of lists the DTO classes of `ir` would write.
 #[must_use]
