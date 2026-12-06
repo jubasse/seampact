@@ -8,5 +8,4 @@ mod nestjs_options;
 pub mod refusal_code;
 mod target;
 
-pub use nestjs_options::{DEFAULT_REPLY_MODE, NestjsOptions, ReplyMode, parse_nestjs_options};
 pub use target::{NESTJS, NESTJS_HANDLER_FRAMEWORK, NESTJS_INTERCEPTOR_FRAMEWORK, NestjsTarget};

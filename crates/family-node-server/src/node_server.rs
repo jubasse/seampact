@@ -3,8 +3,8 @@
 use seampact_diagnostics::InternalError;
 use seampact_json::JsonValue;
 use seampact_target::{
-    CompatibilityKey, CompatibilityMatrix, GenerateInput, Generated, TargetDefinition,
-    TargetFailure, TargetMetadata,
+    CompatibilityKey, CompatibilityMatrix, GenerateInput, Generated, Refusal, Refused,
+    TargetDefinition, TargetFailure, TargetMetadata,
 };
 
 use crate::boundary_files::node_server_boundary_files;
@@ -29,8 +29,9 @@ impl TargetDefinition for NodeServer {
     }
 
     fn parse_options(&self, raw: Option<&JsonValue>) -> Result<NodeServerOptions, TargetFailure> {
-        parse_node_server_options(raw, &self.framework.accepted_options)
-            .map_err(TargetFailure::from)
+        let parsed = parse_node_server_options(raw, &self.framework.accepted_options);
+
+        refuse_own_options(parsed, raw, self.framework).map_err(TargetFailure::from)
     }
 
     fn generate(
@@ -47,6 +48,31 @@ impl TargetDefinition for NodeServer {
                 package_version: metadata.version,
             },
         )
+    }
+}
+
+/// `parsed` with the refusals of the framework's own keys after those of the shared options; the
+/// own keys are read only from options that are an object.
+fn refuse_own_options(
+    parsed: Result<NodeServerOptions, Refused>,
+    raw: Option<&JsonValue>,
+    framework: &NodeFramework,
+) -> Result<NodeServerOptions, Refused> {
+    let (Some(check), Some(JsonValue::Object(members))) = (framework.check_own_options, raw) else {
+        return parsed;
+    };
+    let mut own_refusals: Vec<Refusal> = Vec::new();
+
+    check(members, &mut own_refusals);
+
+    match parsed {
+        Ok(options) if own_refusals.is_empty() => Ok(options),
+        Ok(_) => Err(Refused(own_refusals)),
+        Err(Refused(mut refusals)) => {
+            refusals.extend(own_refusals);
+
+            Err(Refused(refusals))
+        }
     }
 }
 
