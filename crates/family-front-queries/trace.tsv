@@ -7,7 +7,7 @@ src/operation_sources.rs#operation_type	packages/core/codegen-core/src/front-que
 src/operation_sources.rs#settings_type_source	packages/core/codegen-core/src/front-queries/operation-sources.ts#settingsTypeSource
 src/query_options.rs#parse_front_query_options	packages/core/codegen-core/src/front-queries/query-options.ts#parseFrontQueryOptions
 src/query_options.rs#query_library_of	packages/core/codegen-core/src/front-queries/query-options.ts#queryLibraryOf
-src/query_options.rs#switch_value	packages/core/codegen-core/src/front-queries/query-options.ts#switchValue
+-	packages/core/codegen-core/src/front-queries/query-options.ts#switchValue	skip: read by `read_enumerated_option` of `seampact-plan`, one reader for every enumerated option
 src/query_options.rs#keys_root_of	packages/core/codegen-core/src/front-queries/query-options.ts#keysRootOf
 src/operation_sources.rs#constant_case	packages/core/codegen-core/src/front-queries/operation-sources.ts#constantCase
 src/fetch_mode_sources.rs#caller_options_parameter	packages/core/codegen-core/src/front-queries/fetch-mode-sources.ts#callerOptionsParameter
@@ -39,7 +39,7 @@ src/query_options.rs#refuse_cache_options	packages/core/codegen-core/src/front-q
 src/fetch_queries_module.rs#fetch_queries_module_source	packages/core/codegen-core/src/front-queries/fetch-queries-module.ts#fetchQueriesModuleSource
 src/fetch_queries_module.rs#mutation_source	packages/core/codegen-core/src/front-queries/fetch-queries-module.ts#mutationSource
 src/fetch_mode_sources.rs#cells_mutation_source	packages/core/codegen-core/src/front-queries/fetch-mode-sources.ts#cellsMutationSource
-src/query_options.rs#refuse_invalid_value	packages/core/codegen-core/src/front-queries/query-options.ts#refuseInvalidValue
+-	packages/core/codegen-core/src/front-queries/query-options.ts#refuseInvalidValue	skip: written by `refuse_invalid_word` of `seampact-plan` with the reader
 src/query_options.rs#refuse_unknown_option	packages/core/codegen-core/src/front-queries/query-options.ts#refuseUnknownOption
 src/query_options.rs#refused	packages/core/codegen-core/src/front-queries/query-options.ts#refused
 -	packages/core/codegen-core/src/front-queries/query-options.ts#isRecord	skip: a JSON object is matched as `JsonValue::Object`, which an array and `null` are not

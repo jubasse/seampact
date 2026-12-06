@@ -3,11 +3,17 @@
 //! A family's `Options` names each field it takes with one of these types; the defaults are the
 //! ones every Node server or front target writes when the entry leaves the option out.
 
+mod enumerated_option;
+
 use std::fmt;
 
 use seampact_js::FiniteNumber;
 use serde::de::{self, MapAccess, Unexpected, Visitor, value::MapAccessDeserializer};
 use serde::{Deserialize, Deserializer};
+
+pub use enumerated_option::{
+    EnumeratedOption, read_enumerated_option, read_optional_enumerated_option,
+};
 
 /// What a reply outside the contract does: `strict` refuses it, `warn` sends it and warns.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Deserialize)]
@@ -143,6 +149,10 @@ pub enum FrontErrors {
 }
 
 impl FrontErrors {
+    /// The words of the option with their values, the default first.
+    pub const VALUES: &'static [(&'static str, Self)] =
+        &[("throw", Self::Throw), ("data", Self::Data)];
+
     /// The value as the options write it.
     #[must_use]
     pub const fn as_str(self) -> &'static str {
@@ -165,6 +175,10 @@ pub enum InvalidateMode {
 }
 
 impl InvalidateMode {
+    /// The words of the option with their values, the default first.
+    pub const VALUES: &'static [(&'static str, Self)] =
+        &[("resource", Self::Resource), ("off", Self::Off)];
+
     /// The value as the options write it.
     #[must_use]
     pub const fn as_str(self) -> &'static str {
@@ -187,6 +201,10 @@ pub enum StaleTimeMode {
 }
 
 impl StaleTimeMode {
+    /// The words of the option with their values, the default first.
+    pub const VALUES: &'static [(&'static str, Self)] =
+        &[("off", Self::Off), ("contract", Self::Contract)];
+
     /// The value as the options write it.
     #[must_use]
     pub const fn as_str(self) -> &'static str {
@@ -210,6 +228,9 @@ pub enum InfiniteMode {
 }
 
 impl InfiniteMode {
+    /// The words of the option with their values, the default first.
+    pub const VALUES: &'static [(&'static str, Self)] = &[("on", Self::On), ("off", Self::Off)];
+
     /// The value as the options write it.
     #[must_use]
     pub const fn as_str(self) -> &'static str {

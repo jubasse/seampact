@@ -2,20 +2,17 @@
 //! target shares. Vue has no `"use client"` line and refuses no pair. `fetch` is no library:
 //! composables built on Vue's own `ref` and `watch`, with no cache.
 
-use seampact_diagnostics::InternalError;
 use seampact_family_front_queries::{
     FrontQueryOptionsSpec, SwitchSettings, parse_front_query_options,
 };
 use seampact_json::{JsonObject, JsonValue};
 use seampact_plan::target_options::{FrontErrors, InfiniteMode, InvalidateMode, StaleTimeMode};
 use seampact_target::{Refusal, TargetFailure};
-use serde::Deserialize;
 
-use crate::vue_framework::VUE_FRAMEWORK;
+use crate::vue_framework::VUE_LIBRARIES;
 
 /// The query libraries the vue target offers.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
-#[serde(rename_all = "kebab-case")]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum QueryLibrary {
     /// `TanStack Query`.
     Tanstack,
@@ -26,8 +23,12 @@ pub enum QueryLibrary {
 }
 
 impl QueryLibrary {
-    /// Every library, in the order the options list them.
-    pub const ALL: [Self; 3] = [Self::Tanstack, Self::PiniaColada, Self::Fetch];
+    /// The words of the `query` option with their libraries, in the order the options list them.
+    pub const VALUES: &'static [(&'static str, Self)] = &[
+        ("tanstack", Self::Tanstack),
+        ("pinia-colada", Self::PiniaColada),
+        ("fetch", Self::Fetch),
+    ];
 
     /// The library as the options write it.
     #[must_use]
@@ -40,33 +41,24 @@ impl QueryLibrary {
     }
 }
 
-/// The vue target's options, parsed.
-///
-/// `Deserialize` is the trait bound of a target definition's options; the options are read by
-/// [`parse_vue_query_options`], which words each refusal.
-#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
+/// The vue target's options, parsed by [`parse_vue_query_options`], which words each refusal.
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct VueQueryOptions {
     /// The query library.
     pub query: QueryLibrary,
     /// Declared errors thrown, or returned as data.
-    #[serde(default)]
     pub errors: FrontErrors,
     /// What a mutation invalidates.
-    #[serde(default)]
     pub invalidate: InvalidateMode,
     /// How long a query stays fresh.
-    #[serde(default)]
     pub stale_time: StaleTimeMode,
     /// Whether a paged query gets an infinite query.
-    #[serde(default)]
     pub infinite: InfiniteMode,
     /// The first key segment; the api id when absent.
-    #[serde(skip)]
     pub keys_root: Option<String>,
 }
 
-const VUE_OPTIONS_SPEC: FrontQueryOptionsSpec<()> = FrontQueryOptionsSpec {
+const VUE_OPTIONS_SPEC: FrontQueryOptionsSpec<(), QueryLibrary> = FrontQueryOptionsSpec {
     own_keys: &[],
     read_own_options: read_no_own_options,
     refuse_unsupported_pairs: refuse_no_pairs,
@@ -75,7 +67,7 @@ const VUE_OPTIONS_SPEC: FrontQueryOptionsSpec<()> = FrontQueryOptionsSpec {
 fn read_no_own_options(_raw: &JsonObject, _refusals: &mut Vec<Refusal>) {}
 
 fn refuse_no_pairs(
-    _query: &str,
+    _query: QueryLibrary,
     _switches: SwitchSettings,
     _keys_root: Option<&str>,
 ) -> Vec<Refusal> {
@@ -86,22 +78,12 @@ fn refuse_no_pairs(
 ///
 /// # Errors
 ///
-/// The refusals of the options, all at once; [`TargetFailure::Internal`] when the parsed library
-/// is not one the target lists.
+/// The refusals of the options, all at once.
 pub fn parse_vue_query_options(raw: Option<&JsonValue>) -> Result<VueQueryOptions, TargetFailure> {
-    let parsed = parse_front_query_options(raw, &VUE_FRAMEWORK, &VUE_OPTIONS_SPEC)?;
-    let query = QueryLibrary::ALL
-        .into_iter()
-        .find(|library| library.name() == parsed.query)
-        .ok_or_else(|| {
-            InternalError::new(format!(
-                "the parsed query library '{}' is not one of the vue target's",
-                parsed.query
-            ))
-        })?;
+    let parsed = parse_front_query_options(raw, &VUE_LIBRARIES, &VUE_OPTIONS_SPEC)?;
 
     Ok(VueQueryOptions {
-        query,
+        query: parsed.query,
         errors: parsed.switches.errors,
         invalidate: parsed.switches.invalidate,
         stale_time: parsed.switches.stale_time,

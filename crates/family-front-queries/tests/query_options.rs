@@ -3,38 +3,40 @@
 
 use seampact_family_front_queries::refusal_code;
 use seampact_family_front_queries::{
-    FrontFramework, FrontQueryOptions, FrontQueryOptionsSpec, OptionSwitch, SwitchSettings,
-    parse_front_query_options, switch_value,
+    FrontQueryOptions, FrontQueryOptionsSpec, QueryLibraries, SwitchSettings,
+    parse_front_query_options,
 };
 use seampact_json::JsonValue;
-use seampact_plan::target_options::{FrontErrors, InfiniteMode, InvalidateMode, StaleTimeMode};
+use seampact_plan::target_options::{
+    EnumeratedOption, FrontErrors, InfiniteMode, InvalidateMode, StaleTimeMode,
+    read_enumerated_option,
+};
 use seampact_target::{Refusal, Refused};
 use seampact_target_testing::TestResult;
 use serde_json::{Value, json};
 
-const TANSTACK: &str = "tanstack";
 const FETCH: &str = "fetch";
 const OWN_KEY: &str = "useClientDirective";
 
-static FRAMEWORK: FrontFramework = FrontFramework {
-    id: "react",
-    queries_module: "queries",
-    units_module: "hooks",
-    unit_noun: "hook",
-    units_suffix: "Hooks",
-    client_directive: Some("\"use client\";"),
-    libraries: &[TANSTACK, "swr", FETCH],
-    no_cache_library: FETCH,
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Library {
+    Tanstack,
+    Swr,
+    Fetch,
+}
+
+static FRAMEWORK: QueryLibraries<Library> = QueryLibraries {
+    values: &[
+        ("tanstack", Library::Tanstack),
+        ("swr", Library::Swr),
+        (FETCH, Library::Fetch),
+    ],
+    uncached: FETCH,
 };
 
-static FETCH_ONLY: FrontFramework = FrontFramework {
-    libraries: &[FETCH],
+static FETCH_ONLY: QueryLibraries<Library> = QueryLibraries {
+    values: &[(FETCH, Library::Fetch)],
     ..FRAMEWORK
-};
-
-const OWN_OPTION: OptionSwitch = OptionSwitch {
-    key: OWN_KEY,
-    invalid_code: "options.useClientDirective.invalid",
 };
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -44,27 +46,22 @@ enum DirectiveSwitch {
     Off,
 }
 
-impl seampact_family_front_queries::SwitchValue for DirectiveSwitch {
-    const ALL: &'static [Self] = &[Self::On, Self::Off];
-
-    fn as_str(self) -> &'static str {
-        match self {
-            Self::On => "on",
-            Self::Off => "off",
-        }
-    }
-}
+const OWN_OPTION: EnumeratedOption<DirectiveSwitch> = EnumeratedOption::new(
+    OWN_KEY,
+    &[("on", DirectiveSwitch::On), ("off", DirectiveSwitch::Off)],
+    "options.useClientDirective.invalid",
+);
 
 fn read_own(raw: &seampact_json::JsonObject, refusals: &mut Vec<Refusal>) -> DirectiveSwitch {
-    switch_value(raw, &OWN_OPTION, refusals)
+    read_enumerated_option(raw, &OWN_OPTION, refusals)
 }
 
 fn refuse_swr_stale_time(
-    query: &str,
+    query: Library,
     switches: SwitchSettings,
     _keys_root: Option<&str>,
 ) -> Vec<Refusal> {
-    if query == "swr" && switches.stale_time == StaleTimeMode::Contract {
+    if query == Library::Swr && switches.stale_time == StaleTimeMode::Contract {
         return vec![Refusal::new(
             "options.staleTime.unsupported",
             "swr has no per-query place",
@@ -75,7 +72,7 @@ fn refuse_swr_stale_time(
     Vec::new()
 }
 
-const SPEC: FrontQueryOptionsSpec<DirectiveSwitch> = FrontQueryOptionsSpec {
+const SPEC: FrontQueryOptionsSpec<DirectiveSwitch, Library> = FrontQueryOptionsSpec {
     own_keys: &[OWN_KEY],
     read_own_options: read_own,
     refuse_unsupported_pairs: refuse_swr_stale_time,
@@ -83,14 +80,14 @@ const SPEC: FrontQueryOptionsSpec<DirectiveSwitch> = FrontQueryOptionsSpec {
 
 fn parsed(
     raw: &Value,
-    framework: &FrontFramework,
-) -> TestResult<Result<FrontQueryOptions<DirectiveSwitch>, Refused>> {
+    framework: &QueryLibraries<Library>,
+) -> TestResult<Result<FrontQueryOptions<DirectiveSwitch, Library>, Refused>> {
     let value = JsonValue::try_from(raw.clone())?;
 
     Ok(parse_front_query_options(Some(&value), framework, &SPEC))
 }
 
-fn refusals_of(raw: &Value, framework: &FrontFramework) -> TestResult<Vec<Refusal>> {
+fn refusals_of(raw: &Value, framework: &QueryLibraries<Library>) -> TestResult<Vec<Refusal>> {
     match parsed(raw, framework)? {
         Err(Refused(refusals)) => Ok(refusals),
         Ok(options) => Err(format!("expected refusals, parsed {options:?}").into()),
@@ -116,7 +113,7 @@ fn a_library_alone_reads_every_switch_as_its_default() -> TestResult {
     let options =
         parsed(&json!({ "query": "tanstack" }), &FRAMEWORK)?.map_err(|r| format!("{r}"))?;
 
-    assert_eq!(options.query, TANSTACK);
+    assert_eq!(options.query, Library::Tanstack);
     assert_eq!(options.switches.errors, FrontErrors::Throw);
     assert_eq!(options.switches.invalidate, InvalidateMode::Resource);
     assert_eq!(options.switches.stale_time, StaleTimeMode::Off);
@@ -383,7 +380,7 @@ fn the_library_with_no_cache_parses_with_invalidate_and_infinite_off() -> TestRe
     let options = parsed(&json!({ "query": "fetch", "errors": "data" }), &FRAMEWORK)?
         .map_err(|r| format!("{r}"))?;
 
-    assert_eq!(options.query, FETCH);
+    assert_eq!(options.query, Library::Fetch);
     assert_eq!(options.switches.invalidate, InvalidateMode::Off);
     assert_eq!(options.switches.infinite, InfiniteMode::Off);
     assert_eq!(options.switches.errors, FrontErrors::Data);

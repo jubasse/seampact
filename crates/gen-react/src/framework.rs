@@ -1,6 +1,6 @@
 //! The react framework row of the front queries library.
 
-use seampact_family_front_queries::FrontFramework;
+use seampact_family_front_queries::{FrontFramework, QueryLibraries};
 
 use crate::options::QueryLibrary;
 
@@ -13,8 +13,7 @@ pub(crate) const QUERIES_MODULE: &str = "queries";
 /// The module that holds the hooks, without extension.
 pub(crate) const HOOKS_MODULE: &str = "hooks";
 
-/// What react sets of a front framework: `hooks.ts` over `queries.ts`, a `use client` line and
-/// the four query libraries, `fetch` being no library.
+/// What react sets of a front framework: `hooks.ts` over `queries.ts` and a `use client` line.
 pub(crate) const REACT_FRAMEWORK: FrontFramework = FrontFramework {
     id: "react",
     queries_module: QUERIES_MODULE,
@@ -22,11 +21,10 @@ pub(crate) const REACT_FRAMEWORK: FrontFramework = FrontFramework {
     unit_noun: "hook",
     units_suffix: "Hooks",
     client_directive: Some(CLIENT_DIRECTIVE),
-    libraries: &[
-        QueryLibrary::Tanstack.as_str(),
-        QueryLibrary::Swr.as_str(),
-        QueryLibrary::Rtk.as_str(),
-        QueryLibrary::Fetch.as_str(),
-    ],
-    no_cache_library: QueryLibrary::Fetch.as_str(),
+};
+
+/// The four query libraries of react, `fetch` being no library.
+pub(crate) const REACT_LIBRARIES: QueryLibraries<QueryLibrary> = QueryLibraries {
+    values: QueryLibrary::VALUES,
+    uncached: QueryLibrary::Fetch.as_str(),
 };
