@@ -34,7 +34,7 @@ fn client_exports() -> ClientExports {
 /// [`TargetFailure::Internal`] for an operation name the naming rules cannot derive.
 pub fn describe_client(
     ir: &ContractIr,
-    options: &FetchClientOptions,
+    options: FetchClientOptions,
 ) -> Result<DescriptorSet, TargetFailure> {
     let mut operations: IndexMap<String, ClientOperationExports> = IndexMap::new();
 

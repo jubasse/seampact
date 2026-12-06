@@ -24,7 +24,9 @@ mod type_script_identifier;
 pub mod validators;
 
 pub use boundary_answers::{JSON_MEDIA_TYPE, is_answered_by_boundary};
-pub use client_filled_headers::{ClientFilledHeaders, FilledIdempotency, client_filled_headers_of};
+pub(crate) use client_filled_headers::{
+    ClientFilledHeaders, FilledIdempotency, client_filled_headers_of,
+};
 pub use collected::Collected;
 pub use inconsistent_ir::{
     refuse_duplicate_headers, refuse_page_without_paging_style, refuse_response_without_body,
