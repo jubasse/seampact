@@ -3,7 +3,7 @@
 //! composables built on Vue's own `ref` and `watch`, with no cache.
 
 use seampact_family_front_queries::{
-    FrontQueryOptionsSpec, SwitchSettings, parse_front_query_options,
+    FrontQueryOptionsSpec, parse_front_query_options, refuse_no_pairs,
 };
 use seampact_json::{JsonObject, JsonValue};
 use seampact_plan::target_options::{FrontErrors, InfiniteMode, InvalidateMode, StaleTimeMode};
@@ -61,18 +61,10 @@ pub struct VueQueryOptions {
 const VUE_OPTIONS_SPEC: FrontQueryOptionsSpec<(), QueryLibrary> = FrontQueryOptionsSpec {
     own_keys: &[],
     read_own_options: read_no_own_options,
-    refuse_unsupported_pairs: refuse_no_pairs,
+    refuse_unsupported_pairs: refuse_no_pairs::<QueryLibrary>,
 };
 
 fn read_no_own_options(_raw: &JsonObject, _refusals: &mut Vec<Refusal>) {}
-
-fn refuse_no_pairs(
-    _query: QueryLibrary,
-    _switches: SwitchSettings,
-    _keys_root: Option<&str>,
-) -> Vec<Refusal> {
-    Vec::new()
-}
 
 /// Parses the options, every unknown key or value and a missing `query` refused by name.
 ///

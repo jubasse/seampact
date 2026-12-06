@@ -4,7 +4,7 @@
 //! the service, `state: ngrx-signals` a Signal Store feature per operation.
 
 use seampact_family_front_queries::{
-    FrontQueryOptionsSpec, SwitchSettings, parse_front_query_options,
+    FrontQueryOptionsSpec, parse_front_query_options, refuse_no_pairs,
 };
 use seampact_json::{JsonObject, JsonValue};
 use seampact_plan::target_options::{
@@ -61,16 +61,8 @@ const ANGULAR_OPTIONS_SPEC: FrontQueryOptionsSpec<Option<StateLibrary>, ()> =
     FrontQueryOptionsSpec {
         own_keys: &[STATE_KEY],
         read_own_options: read_state_option,
-        refuse_unsupported_pairs: refuse_no_pairs,
+        refuse_unsupported_pairs: refuse_no_pairs::<()>,
     };
-
-fn refuse_no_pairs(
-    _query: (),
-    _switches: SwitchSettings,
-    _keys_root: Option<&str>,
-) -> Vec<Refusal> {
-    Vec::new()
-}
 
 /// Parses the options, every unknown key or value and a missing `query` refused by name.
 ///

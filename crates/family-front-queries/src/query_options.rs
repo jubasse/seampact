@@ -93,6 +93,16 @@ pub struct FrontQueryOptionsSpec<Own, Library> {
         fn(query: Library, switches: SwitchSettings, keys_root: Option<&str>) -> Vec<Refusal>,
 }
 
+/// The pairs of a target that refuses none.
+#[must_use]
+pub fn refuse_no_pairs<Library>(
+    _query: Library,
+    _switches: SwitchSettings,
+    _keys_root: Option<&str>,
+) -> Vec<Refusal> {
+    Vec::new()
+}
+
 /// Parses a front target's options, every unknown key or value, a missing `query` and each
 /// unsupported pair refused by name.
 ///

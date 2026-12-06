@@ -6,6 +6,7 @@
 
 use seampact_family_typescript::string_literal;
 use seampact_plan::queries::QueryOperation;
+use seampact_plan::target_options::FrontErrors;
 
 const ABORT_ERROR_NAME: &str = "AbortError";
 
@@ -44,11 +45,10 @@ readonly retry?: number;
 /// The rule of which failed write is sent again: a declared error is the server's answer and an
 /// abort the caller's choice, so only another rejection is retried.
 #[must_use]
-pub fn is_retryable_source(throws_errors: bool) -> String {
-    let declared = if throws_errors {
-        "!isContractError(error) && "
-    } else {
-        ""
+pub fn is_retryable_source(errors: FrontErrors) -> String {
+    let declared = match errors {
+        FrontErrors::Throw => "!isContractError(error) && ",
+        FrontErrors::Data => "",
     };
 
     format!(
@@ -165,11 +165,11 @@ mod tests {
     #[test]
     fn only_a_rejection_that_is_neither_a_declared_error_nor_an_abort_is_retried() {
         assert_eq!(
-            is_retryable_source(true),
+            is_retryable_source(FrontErrors::Throw),
             "function isRetryable(error: Error): boolean {\nreturn !isContractError(error) && error.name !== \"AbortError\";\n}"
         );
         assert_eq!(
-            is_retryable_source(false),
+            is_retryable_source(FrontErrors::Data),
             "function isRetryable(error: Error): boolean {\nreturn error.name !== \"AbortError\";\n}"
         );
     }

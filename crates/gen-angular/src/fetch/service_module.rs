@@ -171,7 +171,7 @@ pub fn service_module_source(
 
     if forms.mutation {
         parts.push(AS_ERROR_SOURCE.to_owned());
-        parts.push(is_retryable_source(throws_errors));
+        parts.push(is_retryable_source(errors));
     }
 
     if forms.query {

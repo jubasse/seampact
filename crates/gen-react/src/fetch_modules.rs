@@ -284,7 +284,7 @@ pub(crate) fn hooks_module_source(
     parts.push(AS_ERROR_SOURCE.to_owned());
 
     if forms.mutation {
-        parts.push(is_retryable_source(throws_errors));
+        parts.push(is_retryable_source(options.errors));
     }
 
     if forms.query {

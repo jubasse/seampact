@@ -2,7 +2,8 @@
 //! `createClient`.
 
 use seampact_family_typescript::{
-    ImportClause, import_statement, jsdoc_text, module_path, property_key, string_literal,
+    ImportClause, import_statement, jsdoc_text, literal_union, module_path, property_key,
+    string_literal, union_or_never,
 };
 use seampact_js::cmp_utf16;
 use seampact_json::stringify_json;
@@ -292,16 +293,7 @@ fn fact_type(value: seampact_plan::client::FactValue) -> &'static str {
 }
 
 fn arguments_type(planned: &PlannedOperation, input_type: &str) -> String {
-    let filled: Vec<String> = planned
-        .filled_header_keys
-        .iter()
-        .map(|key| string_literal(key))
-        .collect();
-    let filled_union = if filled.is_empty() {
-        "never".to_owned()
-    } else {
-        filled.join(" | ")
-    };
+    let filled_union = literal_union(&planned.filled_header_keys);
     let input = format!("ClientInput<{input_type}, {filled_union}>");
 
     if planned.needs_timeout {
@@ -325,11 +317,7 @@ fn contract_error_source(
             )
         })
         .collect();
-    let union = if variants.is_empty() {
-        "never".to_owned()
-    } else {
-        variants.join(" | ")
-    };
+    let union = union_or_never(&variants);
 
     [
         format!(

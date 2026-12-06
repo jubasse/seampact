@@ -10,6 +10,7 @@ use seampact_family_node_server::{
 };
 use seampact_family_typescript::{
     ExportNames, jsdoc_text, operation_identifier, string_literal, type_script_identifier,
+    union_or_never,
 };
 use seampact_ir::{Access, ContractIr, Operation};
 use seampact_json::{JsonValue, stringify_json};
@@ -217,11 +218,7 @@ pub fn nestjs_module_source(
         ));
     }
 
-    let error_types = if handler_methods.is_empty() {
-        "never".to_owned()
-    } else {
-        handler_methods.join(" | ")
-    };
+    let error_types = union_or_never(&handler_methods);
     let mut lines = vec![
         format!(
             "import {{ ContractException as BoundaryContractException, createNestBoundary, type ErrorsOf }} from \"{SERVER_RUNTIME_PACKAGE}/nestjs\";"

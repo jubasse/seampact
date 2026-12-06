@@ -3,6 +3,7 @@
 use indexmap::IndexSet;
 use seampact_family_typescript::{
     ExportNames, ImportClause, import_statement, operation_identifier, string_literal,
+    union_or_never,
 };
 use seampact_ir::ContractIr;
 use seampact_json::{JsonValue, stringify_json};
@@ -73,11 +74,7 @@ pub fn handler_map_declarations(
         .iter()
         .map(|operation| operation_identifier(operation).map(|name| string_literal(&name)))
         .collect::<Result<Vec<String>, TargetFailure>>()?;
-    let operation_name_union = if operation_names.is_empty() {
-        "never".to_owned()
-    } else {
-        operation_names.join(" | ")
-    };
+    let operation_name_union = union_or_never(&operation_names);
     let mut lines = vec![
         format!(
             "import type {{ HandlerBindings, ResponseSettings }} from \"{SERVER_RUNTIME_PACKAGE}\";"

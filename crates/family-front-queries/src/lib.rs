@@ -41,6 +41,7 @@ pub use operation_sources::{
 pub use query_libraries::QueryLibraries;
 pub use query_options::{
     FrontQueryOptions, FrontQueryOptionsSpec, SwitchSettings, parse_front_query_options,
+    refuse_no_pairs,
 };
 pub use tanstack_hooks_module::{TanstackHooks, tanstack_hooks_module_source};
 pub use tanstack_queries_module::{
