@@ -201,7 +201,7 @@ impl ApiLayout {
         at: &IrLocation,
         refusals: &mut Refusals,
     ) -> String {
-        let key = class_name.to_lowercase();
+        let key = class_name.to_ascii_lowercase();
 
         match self.claimed.get(&key) {
             None => {
