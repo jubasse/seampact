@@ -2,7 +2,8 @@
 //! runtime's `MockPlan` and `ErrorWritings`, in the order the TypeScript's objects hold them.
 
 use indexmap::IndexMap;
-use seampact_family_fetch_client::{source_json, texts};
+use seampact_family_fetch_client::source_json;
+use seampact_family_typescript::texts;
 use seampact_json::{JsonNumber, JsonObject, JsonValue};
 
 use crate::error_writings::{ErrorAttachment, ErrorWriting, ErrorWritings};

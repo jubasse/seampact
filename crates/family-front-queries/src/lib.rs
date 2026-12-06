@@ -1,7 +1,7 @@
 //! The front queries library every front target shares: the options parser, the refusal of a
 //! client the queries are not generated over yet, the operation sources, the `TanStack Query` and
 //! plain fetch queries modules, the `TanStack` hooks module, the copied front runtime, and the
-//! `FrontFramework` row of a framework.
+//! `FrontFramework` row and the `QueryLibraries` of a framework.
 
 mod client_error_style;
 mod fetch_mode_sources;
@@ -10,6 +10,7 @@ mod front_framework;
 mod front_modules;
 mod front_runtime_file;
 mod operation_sources;
+mod query_libraries;
 mod query_options;
 pub mod refusal_code;
 mod tanstack_hooks_module;
@@ -37,9 +38,10 @@ pub use operation_sources::{
     operation_types_source, plan_forms, resource_type_source, resource_union, result_expression,
     settings_type_source, stale_time_member,
 };
+pub use query_libraries::QueryLibraries;
 pub use query_options::{
-    FrontQueryOptions, FrontQueryOptionsSpec, OptionSwitch, SwitchSettings, SwitchValue,
-    parse_front_query_options, switch_value,
+    FrontQueryOptions, FrontQueryOptionsSpec, SwitchSettings, parse_front_query_options,
+    refuse_no_pairs,
 };
 pub use tanstack_hooks_module::{TanstackHooks, tanstack_hooks_module_source};
 pub use tanstack_queries_module::{

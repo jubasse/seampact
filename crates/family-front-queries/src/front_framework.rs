@@ -1,6 +1,5 @@
-//! The table row of a front framework: the modules it writes, what it calls a hook, and the query
-//! libraries it offers (ADR 0021). A new framework with `TanStack Query` is one row, its hook-line
-//! function and its import module.
+//! The table row of a front framework: the modules it writes and what it calls a hook (ADR 0021).
+//! A new framework with `TanStack Query` is one row, its hook-line function and its import module.
 
 use seampact_target::ArtefactId;
 
@@ -25,9 +24,4 @@ pub struct FrontFramework {
     pub units_suffix: &'static str,
     /// The line a module starts with in a framework that needs one, as `"use client";`.
     pub client_directive: Option<&'static str>,
-    /// The query libraries the framework offers.
-    pub libraries: &'static [&'static str],
-    /// The value with no query library: its units have no cache, so the cache switches and keys
-    /// are refused.
-    pub no_cache_library: &'static str,
 }

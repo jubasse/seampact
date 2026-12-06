@@ -1,8 +1,9 @@
 //! What every front framework's `generate` does the same way: the refusal gate and the plan, the
 //! import specifiers of its modules, and its queries module, units module and api index.
 
-use seampact_family_fetch_client::{INDEX_MODULE, MODULE_EXTENSION};
-use seampact_family_typescript::{IndexedModule, api_index_source};
+use seampact_family_typescript::{
+    INDEX_MODULE, IndexedModule, api_index_source, module_file, module_path, whole_module,
+};
 use seampact_ir::ContractIr;
 use seampact_plan::queries::{PlannedQueries, plan_queries};
 use seampact_plan::target_options::{FrontErrors, InfiniteMode};
@@ -98,8 +99,8 @@ pub fn front_module_imports(
 ) -> FrontImports {
     let client_specifier =
         |from_file: &str| import_specifier(client_link, &client.exports.Client, from_file, style);
-    let queries_file = format!("{}{MODULE_EXTENSION}", framework.queries_module);
-    let units_file = format!("{}{MODULE_EXTENSION}", framework.units_module);
+    let queries_file = module_path(framework.queries_module);
+    let units_file = module_path(framework.units_module);
 
     FrontImports {
         queries: QueriesImports {
@@ -144,23 +145,9 @@ pub fn front_module_files(
     indexed.push(whole_module(framework.queries_module));
     indexed.push(runtime_module);
     files.push(GeneratedFile {
-        path: format!("{INDEX_MODULE}{MODULE_EXTENSION}"),
+        path: module_path(INDEX_MODULE),
         contents: api_index_source(&indexed, style),
     });
 
     files
-}
-
-fn module_file(module: &str, source: &str) -> GeneratedFile {
-    GeneratedFile {
-        path: format!("{module}{MODULE_EXTENSION}"),
-        contents: format!("{source}\n"),
-    }
-}
-
-fn whole_module(module: &str) -> IndexedModule {
-    IndexedModule::Whole {
-        module: module.to_owned(),
-        namespace: None,
-    }
 }

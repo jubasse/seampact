@@ -12,6 +12,9 @@ on:
     branches: [main, develop]
   pull_request:
     branches: [main, develop]
+  merge_group:
+    types: [checks_requested]
+    branches: [main, develop]
   workflow_dispatch:
   # The nightly run has no base, so it runs every row whatever the change: the net under the narrowed paths.
   schedule:

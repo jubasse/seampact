@@ -4,13 +4,14 @@
 //! re-exporting them; or every refusal at once.
 
 use seampact_diagnostics::InternalError;
-use seampact_family_fetch_client::{INDEX_MODULE, MODULE_EXTENSION};
 use seampact_family_front_queries::{
     FRONT_MODULE_SUFFIX, FRONT_RUNTIME_SPECIFIER, FRONT_RUNTIME_TYPE_NAMES, FetchQueriesOptions,
     fetch_queries_module_source, front_module_imports, front_runtime_file,
     refuse_unsupported_client_error_style, runtime_indexed_module,
 };
-use seampact_family_typescript::{IndexedModule, api_index_source};
+use seampact_family_typescript::{
+    INDEX_MODULE, IndexedModule, api_index_source, module_file, module_path, whole_module,
+};
 use seampact_plan::queries::{QueryOperation, QueryPlan, plan_queries};
 use seampact_plan::refusal_code::NAMES_COLLISION;
 use seampact_target::{
@@ -171,7 +172,7 @@ fn queries_and_service_files(
     }
 
     files.push(GeneratedFile {
-        path: format!("{INDEX_MODULE}{MODULE_EXTENSION}"),
+        path: module_path(INDEX_MODULE),
         contents: api_index_source(&indexed, style),
     });
 
@@ -198,20 +199,6 @@ fn service_files(
         module_file(HTTP_CLIENT_FETCH_MODULE, HTTP_CLIENT_FETCH_SOURCE),
         module_file(SERVICE_MODULE, &service),
     ]
-}
-
-fn module_file(module: &str, source: &str) -> GeneratedFile {
-    GeneratedFile {
-        path: format!("{module}{MODULE_EXTENSION}"),
-        contents: format!("{source}\n"),
-    }
-}
-
-fn whole_module(module: &str) -> IndexedModule {
-    IndexedModule::Whole {
-        module: module.to_owned(),
-        namespace: None,
-    }
 }
 
 fn refuse_state_without(options: AngularQueryOptions, with_service: bool) -> Vec<Refusal> {

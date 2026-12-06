@@ -2,8 +2,7 @@
 //! API", "Keys"): the types each operation reads from the client, the `isContractError` guard,
 //! the resource union, the next-page constants and the `keys` object.
 
-use seampact_family_fetch_client::texts;
-use seampact_family_typescript::{literal_union, property_key, string_literal};
+use seampact_family_typescript::{literal_union, property_key, string_literal, texts};
 use seampact_json::{JsonNumber, JsonValue, stringify_json};
 use seampact_plan::queries::{NextPageRule, QueryForm, QueryOperation, QueryPlan, RequestMember};
 use seampact_plan::target_options::{FrontErrors, StaleTimeMode};

@@ -3,9 +3,9 @@
 use seampact_family_node_server::{
     ModuleImports, PrincipalEntry, ValidatorLink, access_extension_refusals, asked_requirements,
     concurrency_fix, credential_source, idempotency_entry, ignored_validators_artefact,
-    input_entry, largest_body_limit, module_file, output_shapes, principal_entry,
-    refuse_operation_forms, scope_source, served_response_shape, source_of, subject_type,
-    value_source, version_header_entry,
+    input_entry, largest_body_limit, output_shapes, principal_entry, refuse_operation_forms,
+    scope_source, served_response_shape, source_of, subject_type, value_source,
+    version_header_entry,
 };
 use seampact_ir::{ContractIr, Operation, ResponseShape, ValueSource};
 use seampact_target::{ImportSpecifierStyle, IrLocation, Link, ValidatorsDescriptor};
@@ -649,10 +649,9 @@ fn asks_the_requires_before_the_field_rights() -> TestResult {
 }
 
 #[test]
-fn names_a_module_file_and_the_warning_of_an_ignored_validators_artefact() {
+fn names_the_warning_of_an_ignored_validators_artefact() {
     let warning = ignored_validators_artefact();
 
-    assert_eq!(module_file("handlers"), "handlers.ts");
     assert_eq!(warning.code, "validators.artefact.ignored");
     assert!(
         warning

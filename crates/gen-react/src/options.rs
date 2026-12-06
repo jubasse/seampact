@@ -2,17 +2,17 @@
 //! library, which is required, the switches every front target shares, and the `"use client"`
 //! line, React's own.
 
-use seampact_diagnostics::InternalError;
 use seampact_family_front_queries::{
-    FrontQueryOptions, FrontQueryOptionsSpec, OptionSwitch, SwitchSettings, SwitchValue,
-    parse_front_query_options, switch_value,
+    FrontQueryOptions, FrontQueryOptionsSpec, SwitchSettings, parse_front_query_options,
 };
 use seampact_json::{JsonObject, JsonValue};
-use seampact_plan::target_options::{FrontErrors, InfiniteMode, InvalidateMode, StaleTimeMode};
+use seampact_plan::target_options::{
+    EnumeratedOption, FrontErrors, InfiniteMode, InvalidateMode, StaleTimeMode,
+    read_enumerated_option,
+};
 use seampact_target::{IrLocation, Refusal, TargetFailure};
-use serde::Deserialize;
 
-use crate::framework::{CLIENT_DIRECTIVE, REACT_FRAMEWORK};
+use crate::framework::{CLIENT_DIRECTIVE, REACT_LIBRARIES};
 use crate::refusal_code;
 use seampact_family_front_queries::refusal_code as front_refusal_code;
 
@@ -23,15 +23,15 @@ const ROOT_KEY: &str = "root";
 /// The libraries `staleTime: contract` has no per-query place in (ADR 0021 "SWR", "RTK Query").
 const NO_STALE_TIME: [QueryLibrary; 2] = [QueryLibrary::Swr, QueryLibrary::Rtk];
 
-const USE_CLIENT_DIRECTIVE_OPTION: OptionSwitch = OptionSwitch {
-    key: USE_CLIENT_DIRECTIVE_KEY,
-    invalid_code: refusal_code::OPTIONS_USE_CLIENT_DIRECTIVE_INVALID,
-};
+const USE_CLIENT_DIRECTIVE_OPTION: EnumeratedOption<UseClientDirective> = EnumeratedOption::new(
+    USE_CLIENT_DIRECTIVE_KEY,
+    UseClientDirective::VALUES,
+    refusal_code::OPTIONS_USE_CLIENT_DIRECTIVE_INVALID,
+);
 
 /// The query library of the hooks; `fetch` is no library: hooks built on React's own state and
 /// effects, with no cache.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
-#[serde(rename_all = "lowercase")]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum QueryLibrary {
     /// `TanStack` Query.
     Tanstack,
@@ -44,6 +44,14 @@ pub(crate) enum QueryLibrary {
 }
 
 impl QueryLibrary {
+    /// The words of the `query` option with their libraries, in the order the options list them.
+    pub(crate) const VALUES: &'static [(&'static str, Self)] = &[
+        ("tanstack", Self::Tanstack),
+        ("swr", Self::Swr),
+        ("rtk", Self::Rtk),
+        ("fetch", Self::Fetch),
+    ];
+
     /// The library as the options write it.
     pub(crate) const fn as_str(self) -> &'static str {
         match self {
@@ -53,17 +61,10 @@ impl QueryLibrary {
             Self::Fetch => "fetch",
         }
     }
-
-    fn named(name: &str) -> Option<Self> {
-        [Self::Tanstack, Self::Swr, Self::Rtk, Self::Fetch]
-            .into_iter()
-            .find(|library| library.as_str() == name)
-    }
 }
 
 /// Whether a hooks module starts with `"use client"`.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Deserialize)]
-#[serde(rename_all = "lowercase")]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub(crate) enum UseClientDirective {
     /// The module starts with the line (the default).
     #[default]
@@ -72,39 +73,25 @@ pub(crate) enum UseClientDirective {
     Off,
 }
 
-impl SwitchValue for UseClientDirective {
-    const ALL: &'static [Self] = &[Self::On, Self::Off];
-
-    fn as_str(self) -> &'static str {
-        match self {
-            Self::On => "on",
-            Self::Off => "off",
-        }
-    }
+impl UseClientDirective {
+    const VALUES: &'static [(&'static str, Self)] = &[("on", Self::On), ("off", Self::Off)];
 }
 
 /// The `keys` option: only its `root` member exists.
-#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
-#[serde(deny_unknown_fields)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct KeysOption {
     /// The first segment of every key.
     pub(crate) root: String,
 }
 
 /// The react target's parsed options.
-#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ReactQueryOptions {
     pub(crate) query: QueryLibrary,
-    #[serde(default)]
     pub(crate) errors: FrontErrors,
-    #[serde(default)]
     pub(crate) invalidate: InvalidateMode,
-    #[serde(default)]
     pub(crate) stale_time: StaleTimeMode,
-    #[serde(default)]
     pub(crate) infinite: InfiniteMode,
-    #[serde(default)]
     pub(crate) use_client_directive: UseClientDirective,
     pub(crate) keys: Option<KeysOption>,
 }
@@ -131,8 +118,7 @@ struct ReactOwnOptions {
 ///
 /// # Errors
 ///
-/// Every refusal at once; [`TargetFailure::Internal`] when the library answers a query library
-/// the target does not list.
+/// Every refusal at once.
 pub(crate) fn parse_react_query_options(
     raw: Option<&JsonValue>,
 ) -> Result<ReactQueryOptions, TargetFailure> {
@@ -146,16 +132,10 @@ pub(crate) fn parse_react_query_options(
         switches,
         own,
         keys_root,
-    } = parse_front_query_options(raw, &REACT_FRAMEWORK, &spec)?;
-    let Some(library) = QueryLibrary::named(query) else {
-        return Err(InternalError::new(format!(
-            "the front options parser answered the query library '{query}', which react does not list"
-        ))
-        .into());
-    };
+    } = parse_front_query_options(raw, &REACT_LIBRARIES, &spec)?;
 
     Ok(ReactQueryOptions {
-        query: library,
+        query,
         errors: switches.errors,
         invalidate: switches.invalidate,
         stale_time: switches.stale_time,
@@ -167,21 +147,19 @@ pub(crate) fn parse_react_query_options(
 
 fn read_own_options(raw: &JsonObject, refusals: &mut Vec<Refusal>) -> ReactOwnOptions {
     ReactOwnOptions {
-        use_client_directive: switch_value(raw, &USE_CLIENT_DIRECTIVE_OPTION, refusals),
+        use_client_directive: read_enumerated_option(raw, &USE_CLIENT_DIRECTIVE_OPTION, refusals),
     }
 }
 
 fn refuse_unsupported_pairs(
-    query: &str,
+    library: QueryLibrary,
     switches: SwitchSettings,
     keys_root: Option<&str>,
 ) -> Vec<Refusal> {
     let mut refusals: Vec<Refusal> = Vec::new();
-    let library = QueryLibrary::named(query);
+    let query = library.as_str();
 
-    if switches.stale_time == StaleTimeMode::Contract
-        && library.is_some_and(|each| NO_STALE_TIME.contains(&each))
-    {
+    if switches.stale_time == StaleTimeMode::Contract && NO_STALE_TIME.contains(&library) {
         refusals.push(
             Refusal::new(
                 front_refusal_code::OPTIONS_STALE_TIME_UNSUPPORTED,
@@ -194,7 +172,7 @@ fn refuse_unsupported_pairs(
         );
     }
 
-    if keys_root.is_some() && library == Some(QueryLibrary::Rtk) {
+    if keys_root.is_some() && library == QueryLibrary::Rtk {
         refusals.push(
             Refusal::new(
                 front_refusal_code::OPTIONS_KEYS_ROOT_UNSUPPORTED,

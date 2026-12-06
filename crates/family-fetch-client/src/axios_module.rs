@@ -1,12 +1,11 @@
 //! The axios client: the fetch client, sending through the app's axios instance. It provides the
 //! same `client` link, so the front targets run over it unchanged.
 
-use seampact_family_typescript::{IndexedModule, api_index_source};
+use seampact_family_typescript::{INDEX_MODULE, IndexedModule, api_index_source, module_path};
 use seampact_target::{
     GenerateInput, Generated, GeneratedFile, ImportSpecifierStyle, TargetFailure, TargetId,
 };
 
-use crate::client_module::{INDEX_MODULE, MODULE_EXTENSION};
 use crate::fetch_client::{FetchClient, fetch_client_metadata};
 use crate::generate::{CLIENT_ARTEFACT, generate_client};
 use crate::options::FetchClientOptions;
@@ -49,7 +48,7 @@ pub fn generate_axios_client(
         }],
         ImportSpecifierStyle::default(),
     );
-    let index_path = format!("{INDEX_MODULE}{MODULE_EXTENSION}");
+    let index_path = module_path(INDEX_MODULE);
 
     for file in &mut generated.files {
         if file.path == index_path {
@@ -58,7 +57,7 @@ pub fn generate_axios_client(
     }
 
     generated.files.push(GeneratedFile {
-        path: format!("{AXIOS_MODULE}{MODULE_EXTENSION}"),
+        path: module_path(AXIOS_MODULE),
         contents: axios_module_source(),
     });
 

@@ -6,7 +6,7 @@ use seampact_family_typescript::module_specifier_literal;
 use seampact_js::cmp_utf16;
 use seampact_target::{ImportSpecifierStyle, relative_module_specifier};
 
-use crate::layout::{MODULE_EXTENSION, WIRE_CHECKS_MODULE};
+use crate::layout::WIRE_CHECKS_MODULE;
 use crate::wire_checks::WireCheck;
 
 /// A module imported whole under a name.
@@ -77,12 +77,6 @@ pub fn module_contents(
     blocks.extend(source.declarations.iter().cloned());
 
     Some(format!("{}\n", blocks.join("\n\n")))
-}
-
-/// The path of the file a module is written to.
-#[must_use]
-pub fn module_path(module: &str) -> String {
-    format!("{module}{MODULE_EXTENSION}")
 }
 
 #[cfg(test)]
@@ -157,10 +151,5 @@ mod tests {
                  export const A = 1;\n"
             )
         );
-    }
-
-    #[test]
-    fn a_module_path_takes_the_ts_extension() {
-        assert_eq!(module_path("schemas/input"), "schemas/input.ts");
     }
 }

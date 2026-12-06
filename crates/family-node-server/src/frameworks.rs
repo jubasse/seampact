@@ -3,5 +3,5 @@
 mod express;
 mod hono;
 
-pub use express::{EXPRESS, EXPRESS_FRAMEWORK};
+pub use express::EXPRESS;
 pub use hono::{HONO, HONO_FRAMEWORK};

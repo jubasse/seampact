@@ -5,13 +5,12 @@ use std::fmt;
 
 use seampact_ir::ContractIr;
 use seampact_json::JsonValue;
-use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 
 use crate::{
     ArtefactSet, DescriptorSet, FrameworkRouteCheck, GenerateWarning, HookBootCheck,
     ImportSpecifierStyle, LinkSet, NO_MOUNT, NativeDocsDocument, Refusal, ResolvedLinkNeeds,
-    TargetFailure, TargetMetadata, parse_options, refuse_undeclared_artefacts, refuse_unmet_links,
+    TargetFailure, TargetMetadata, refuse_undeclared_artefacts, refuse_unmet_links,
     refuse_unsupported_ir,
 };
 
@@ -249,20 +248,19 @@ pub struct GenerateInput<'run, Options> {
 
 /// What a family implements: the typed half of `defineTarget`.
 pub trait TargetDefinition: Sync {
-    /// The parsed options, read by [`parse_options`](crate::parse_options).
-    type Options: DeserializeOwned;
+    /// The parsed options.
+    type Options;
 
     /// The static metadata.
     fn metadata(&self) -> &TargetMetadata;
 
-    /// Parses the entry's raw options; a family overrides it only for cross-field checks.
+    /// Parses the entry's raw options; options that derive `Deserialize` call
+    /// [`parse_options`](crate::parse_options).
     ///
     /// # Errors
     ///
     /// The refusals of options the target does not take.
-    fn parse_options(&self, raw: Option<&JsonValue>) -> Result<Self::Options, TargetFailure> {
-        Ok(parse_options::<Self::Options>(raw)?)
-    }
+    fn parse_options(&self, raw: Option<&JsonValue>) -> Result<Self::Options, TargetFailure>;
 
     /// Writes the files of one api.
     ///
@@ -396,7 +394,7 @@ impl<Definition: TargetDefinition> Generator for Definition {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{NoOptions, TargetId, TargetRole, refusal_code};
+    use crate::{NoOptions, TargetId, TargetRole, parse_options, refusal_code};
 
     /// A target that writes what its input holds, one line per member.
     struct InputRecorder {
@@ -408,6 +406,10 @@ mod tests {
 
         fn metadata(&self) -> &TargetMetadata {
             &self.metadata
+        }
+
+        fn parse_options(&self, raw: Option<&JsonValue>) -> Result<NoOptions, TargetFailure> {
+            Ok(parse_options::<NoOptions>(raw)?)
         }
 
         fn generate(
@@ -500,7 +502,7 @@ mod tests {
     }
 
     #[test]
-    fn the_default_parse_options_refuses_an_unknown_key_by_name() {
+    fn parse_options_refuses_an_unknown_key_by_name() {
         let ir = tasks_ir();
         let options = JsonValue::object([("style", JsonValue::text("tabs"))]);
         let request = GenerateRequest::new(&ir).with_options(Some(&options));

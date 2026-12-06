@@ -1,6 +1,7 @@
 //! An operation's plan as the JSON the client module writes: the members of the runtime's
 //! `OperationPlan`, in the order the TypeScript's plan object holds them.
 
+use seampact_family_typescript::texts;
 use seampact_json::{JsonNumber, JsonValue};
 use seampact_plan::client::{
     ErrorPlan, FactSource, OperationPlan, PageFact, QueryParamPlan, RequestHeaderPlan, SuccessPlan,
@@ -47,12 +48,6 @@ fn array_of<Item>(items: &[Item], json_of: fn(&Item) -> JsonValue) -> JsonValue 
 
 fn number(value: i64) -> JsonValue {
     JsonValue::Number(JsonNumber::from_i64(value))
-}
-
-/// A JSON array of the texts in `items`.
-#[must_use]
-pub fn texts(items: &[String]) -> JsonValue {
-    JsonValue::Array(items.iter().map(|item| JsonValue::text(item)).collect())
 }
 
 fn query_json(param: &QueryParamPlan) -> JsonValue {

@@ -24,8 +24,6 @@ static REACT_LIKE: FrontFramework = FrontFramework {
     unit_noun: "hook",
     units_suffix: "Hooks",
     client_directive: Some("\"use client\";"),
-    libraries: &["tanstack", "fetch"],
-    no_cache_library: "fetch",
 };
 
 const ADAPTER: TanstackAdapter = TanstackAdapter {

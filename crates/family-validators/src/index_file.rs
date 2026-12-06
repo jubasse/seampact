@@ -1,12 +1,11 @@
 //! The api index: each schema module under its direction's namespace, the operation input
 //! validators flat.
 
-use seampact_family_typescript::{IndexedModule, api_index_source};
+use seampact_family_typescript::{INDEX_MODULE, IndexedModule, api_index_source, module_path};
 use seampact_plan::SchemaDirection;
 use seampact_target::{GeneratedFile, ImportSpecifierStyle};
 
-use crate::layout::{INDEX_MODULE, OPERATION_INPUT_MODULE, schema_module, schema_namespace};
-use crate::module_source::module_path;
+use crate::layout::{OPERATION_INPUT_MODULE, schema_module, schema_namespace};
 
 const SCHEMA_DIRECTIONS: [SchemaDirection; 2] = [SchemaDirection::Input, SchemaDirection::Output];
 

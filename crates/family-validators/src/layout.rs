@@ -26,12 +26,6 @@ pub const OPERATION_INPUT_MODULE: &str = "operations/input";
 /// The module path of the generated checks.
 pub const WIRE_CHECKS_MODULE: &str = "wire-checks";
 
-/// The module path of the api's index.
-pub const INDEX_MODULE: &str = "index";
-
-/// The extension of every generated module.
-pub const MODULE_EXTENSION: &str = ".ts";
-
 /// The namespace of the input schema module in the index.
 const SCHEMA_INPUT_NAMESPACE: &str = "inputSchemas";
 

@@ -3,23 +3,22 @@
 //! Angular's `resource()`, with no cache. `state: ngrx` adds `NgRx` action groups and effects over
 //! the service, `state: ngrx-signals` a Signal Store feature per operation.
 
-use seampact_diagnostics::InternalError;
 use seampact_family_front_queries::{
-    FrontQueryOptionsSpec, SwitchSettings, parse_front_query_options,
+    FrontQueryOptionsSpec, parse_front_query_options, refuse_no_pairs,
 };
-use seampact_json::{JsonObject, JsonValue, stringify_json};
-use seampact_plan::target_options::{FrontErrors, InfiniteMode};
-use seampact_target::{IrLocation, Refusal, TargetFailure};
-use serde::Deserialize;
+use seampact_json::{JsonObject, JsonValue};
+use seampact_plan::target_options::{
+    EnumeratedOption, FrontErrors, InfiniteMode, read_optional_enumerated_option,
+};
+use seampact_target::{Refusal, TargetFailure};
 
-use crate::angular_framework::{ANGULAR_FRAMEWORK, FETCH_LIBRARY};
+use crate::angular_framework::ANGULAR_LIBRARIES;
 use crate::refusal_code::OPTIONS_STATE_INVALID;
 
 const STATE_KEY: &str = "state";
 
 /// The state library the generated code feeds, when the app opts in.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
-#[serde(rename_all = "kebab-case")]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum StateLibrary {
     /// `NgRx` action groups and effects.
     Ngrx,
@@ -28,8 +27,9 @@ pub enum StateLibrary {
 }
 
 impl StateLibrary {
-    /// Every state library, in the order the options list them.
-    pub const ALL: [Self; 2] = [Self::Ngrx, Self::NgrxSignals];
+    /// The words of the `state` option with their libraries, in the order the options list them.
+    pub const VALUES: &'static [(&'static str, Self)] =
+        &[("ngrx", Self::Ngrx), ("ngrx-signals", Self::NgrxSignals)];
 
     /// The library as the options write it.
     #[must_use]
@@ -41,56 +41,38 @@ impl StateLibrary {
     }
 }
 
-/// The angular target's options, parsed.
-///
-/// `Deserialize` is the trait bound of a target definition's options; the options are read by
-/// [`parse_angular_query_options`], which words each refusal.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
+/// The angular target's options, parsed by [`parse_angular_query_options`], which words each
+/// refusal.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct AngularQueryOptions {
     /// Declared errors thrown, or returned as data.
-    #[serde(default)]
     pub errors: FrontErrors,
     /// Whether a paged query gets an infinite query; plain fetch has none, so it reads as off.
-    #[serde(default)]
     pub infinite: InfiniteMode,
     /// The state library the generated code feeds; absent, no state code is generated.
-    #[serde(default)]
     pub state: Option<StateLibrary>,
 }
 
-const ANGULAR_OPTIONS_SPEC: FrontQueryOptionsSpec<Option<StateLibrary>> = FrontQueryOptionsSpec {
-    own_keys: &[STATE_KEY],
-    read_own_options: read_state_option,
-    refuse_unsupported_pairs: refuse_no_pairs,
-};
+const STATE_OPTION: EnumeratedOption<StateLibrary> =
+    EnumeratedOption::new(STATE_KEY, StateLibrary::VALUES, OPTIONS_STATE_INVALID)
+        .with_fix("Write 'state: ngrx' or 'state: ngrx-signals', or drop 'state'.");
 
-fn refuse_no_pairs(
-    _query: &str,
-    _switches: SwitchSettings,
-    _keys_root: Option<&str>,
-) -> Vec<Refusal> {
-    Vec::new()
-}
+const ANGULAR_OPTIONS_SPEC: FrontQueryOptionsSpec<Option<StateLibrary>, ()> =
+    FrontQueryOptionsSpec {
+        own_keys: &[STATE_KEY],
+        read_own_options: read_state_option,
+        refuse_unsupported_pairs: refuse_no_pairs::<()>,
+    };
 
 /// Parses the options, every unknown key or value and a missing `query` refused by name.
 ///
 /// # Errors
 ///
-/// The refusals of the options, all at once; [`TargetFailure::Internal`] when the parsed library
-/// is not the one the target lists.
+/// The refusals of the options, all at once.
 pub fn parse_angular_query_options(
     raw: Option<&JsonValue>,
 ) -> Result<AngularQueryOptions, TargetFailure> {
-    let parsed = parse_front_query_options(raw, &ANGULAR_FRAMEWORK, &ANGULAR_OPTIONS_SPEC)?;
-
-    if parsed.query != FETCH_LIBRARY {
-        return Err(InternalError::new(format!(
-            "the parsed query library '{}' is not the angular target's",
-            parsed.query
-        ))
-        .into());
-    }
+    let parsed = parse_front_query_options(raw, &ANGULAR_LIBRARIES, &ANGULAR_OPTIONS_SPEC)?;
 
     Ok(AngularQueryOptions {
         errors: parsed.switches.errors,
@@ -100,29 +82,5 @@ pub fn parse_angular_query_options(
 }
 
 fn read_state_option(raw: &JsonObject, refusals: &mut Vec<Refusal>) -> Option<StateLibrary> {
-    let value = raw.get(STATE_KEY)?;
-    let known = StateLibrary::ALL
-        .into_iter()
-        .find(|state| value.as_text() == Some(state.name()));
-
-    if known.is_some() {
-        return known;
-    }
-
-    let listed: Vec<&str> = StateLibrary::ALL.iter().map(|state| state.name()).collect();
-
-    refusals.push(
-        Refusal::new(
-            OPTIONS_STATE_INVALID,
-            format!(
-                "The option 'state' is {}, not one of {}.",
-                stringify_json(value),
-                listed.join(", ")
-            ),
-            "Write 'state: ngrx' or 'state: ngrx-signals', or drop 'state'.",
-        )
-        .with_member(IrLocation::root().below(&[STATE_KEY]).member),
-    );
-
-    None
+    read_optional_enumerated_option(raw, &STATE_OPTION, refusals)
 }

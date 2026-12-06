@@ -91,6 +91,6 @@ impl TargetDefinition for FetchClient {
         ir: &ContractIr,
         options: &FetchClientOptions,
     ) -> Result<DescriptorSet, TargetFailure> {
-        describe_client(ir, options)
+        describe_client(ir, *options)
     }
 }

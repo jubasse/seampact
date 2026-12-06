@@ -3,10 +3,10 @@
 //! or every refusal at once: a form the slice does not use is refused by name, never approximated
 //! (A47).
 
-use seampact_family_typescript::{IndexedModule, api_index_source};
+use seampact_family_typescript::{INDEX_MODULE, IndexedModule, api_index_source, module_path};
 use seampact_family_validators::{
-    INDEX_MODULE, ModuleSource, OPERATION_INPUT_MODULE, ValidatorsOptions, WIRE_CHECKS_MODULE,
-    WIRE_CHECKS_SOURCE, module_contents, module_path, plan_validators_layout, schema_module,
+    ModuleSource, OPERATION_INPUT_MODULE, VALIDATORS_ARTEFACT, ValidatorsOptions,
+    WIRE_CHECKS_MODULE, WIRE_CHECKS_SOURCE, module_contents, plan_validators_layout, schema_module,
     schema_namespace,
 };
 use seampact_plan::SchemaDirection;
@@ -22,7 +22,6 @@ use crate::layout::{dto_module, dto_namespace};
 use crate::operation_input::operation_input_module_source;
 use crate::runtime_files::validator_runtime_files;
 use crate::schema_module::schema_module_source;
-use crate::target::VALIDATORS_ARTEFACT;
 
 /// The directions the target writes, in the order it writes them.
 const DIRECTIONS: [SchemaDirection; 2] = [SchemaDirection::Input, SchemaDirection::Output];

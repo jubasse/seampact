@@ -1971,7 +1971,6 @@ dependencies = [
 name = "seampact-family-front-queries"
 version = "2.0.0-alpha.1"
 dependencies = [
- "seampact-family-fetch-client",
  "seampact-family-typescript",
  "seampact-ir",
  "seampact-js",
@@ -2087,7 +2086,6 @@ dependencies = [
  "seampact-plan",
  "seampact-target",
  "seampact-target-testing",
- "serde",
  "serde_json",
 ]
 
@@ -2139,7 +2137,6 @@ dependencies = [
  "indexmap",
  "seampact-diagnostics",
  "seampact-family-fetch-client",
- "seampact-family-node-server",
  "seampact-family-typescript",
  "seampact-ir",
  "seampact-js",
@@ -2197,7 +2194,6 @@ name = "seampact-gen-react"
 version = "2.0.0-alpha.1"
 dependencies = [
  "seampact-diagnostics",
- "seampact-family-fetch-client",
  "seampact-family-front-queries",
  "seampact-family-typescript",
  "seampact-ir",
@@ -2205,7 +2201,6 @@ dependencies = [
  "seampact-plan",
  "seampact-target",
  "seampact-target-testing",
- "serde",
  "serde_json",
 ]
 
@@ -2239,7 +2234,6 @@ dependencies = [
  "seampact-plan",
  "seampact-target",
  "seampact-target-testing",
- "serde",
  "serde_json",
 ]
 
@@ -2267,7 +2261,6 @@ dependencies = [
  "seampact-diagnostics",
  "seampact-family-typescript",
  "seampact-family-validators",
- "seampact-ir",
  "seampact-json",
  "seampact-plan",
  "seampact-target",

@@ -28,16 +28,10 @@ pub const OPERATION_ERRORS_MODULE: &str = "operations/errors";
 /// The module path of the `Status` and `ErrorCode` constants.
 pub const API_CONSTANTS_MODULE: &str = "constants";
 
-/// The module path of the api's index.
-pub const INDEX_MODULE: &str = "index";
-
 /// The namespace of the schemas module in the index and in the operation modules: a schema can
 /// share a name with an operation type (a named inline input such as `AssignTaskInput`), so the
 /// schemas are grouped and the operation modules stay flat.
 pub const SCHEMAS_NAMESPACE: &str = "schemas";
-
-/// The extension of every generated module.
-pub const MODULE_EXTENSION: &str = ".ts";
 
 /// The export scope of the operation modules: their declarations share one namespace, since the
 /// index re-exports every module flat.

@@ -9,16 +9,15 @@ publish.workspace = true
 
 [dependencies]
 seampact-diagnostics.workspace = true
-seampact-family-fetch-client.workspace = true
 seampact-family-front-queries.workspace = true
 seampact-family-typescript.workspace = true
 seampact-ir.workspace = true
 seampact-json.workspace = true
 seampact-plan.workspace = true
 seampact-target.workspace = true
-serde.workspace = true
 
 [dev-dependencies]
+seampact-family-fetch-client.workspace = true
 seampact-target-testing.workspace = true
 serde_json.workspace = true
 

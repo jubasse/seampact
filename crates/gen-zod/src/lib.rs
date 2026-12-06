@@ -9,7 +9,9 @@ mod schema_module;
 mod target;
 mod validator_expression;
 
-pub use target::{VALIDATORS_ARTEFACT, ZodTarget};
+use seampact_family_validators::ValidatorsTarget;
+
+use target::ZOD_LIBRARY;
 
 /// The `zod` target, the instance the registry holds.
-pub static ZOD: ZodTarget = ZodTarget;
+pub static ZOD: ValidatorsTarget = ValidatorsTarget::new(ZOD_LIBRARY);

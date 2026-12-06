@@ -5,13 +5,14 @@
 //! cache, so a write refreshes nothing and `refetch` reads again. A mutation hook sends one
 //! idempotency key per `mutate`, kept across the retries its `retry` option asks for.
 
-use seampact_family_fetch_client::texts;
 use seampact_family_front_queries::{
     AS_ERROR_SOURCE, FetchQueriesOptions, MUTATE_OUTCOME_TYPE, QueriesImports, REQUIRED_CALL_TYPE,
     UnitsImports, caller_options_parameter, fetch_queries_module_source, is_retryable_source,
     mutation_caller_options_source, operation_type, plan_forms, retry_check_source,
 };
-use seampact_family_typescript::{ImportClause, import_statement, property_key, string_literal};
+use seampact_family_typescript::{
+    ImportClause, import_statement, property_key, string_literal, texts,
+};
 use seampact_json::stringify_json;
 use seampact_plan::queries::{QueryForm, QueryOperation, QueryPlan};
 use seampact_plan::target_options::FrontErrors;
@@ -283,7 +284,7 @@ pub(crate) fn hooks_module_source(
     parts.push(AS_ERROR_SOURCE.to_owned());
 
     if forms.mutation {
-        parts.push(is_retryable_source(throws_errors));
+        parts.push(is_retryable_source(options.errors));
     }
 
     if forms.query {

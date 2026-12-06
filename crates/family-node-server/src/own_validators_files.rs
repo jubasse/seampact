@@ -3,10 +3,10 @@
 //! operation input as plain data.
 
 use indexmap::{IndexMap, IndexSet};
-use seampact_family_typescript::{ImportClause, import_statement};
+use seampact_family_typescript::{ImportClause, import_statement, module_path};
 use seampact_family_validators::{
     ModuleSource, OPERATION_INPUT_MODULE, WIRE_CHECKS_MODULE, WIRE_CHECKS_SOURCE, index_file,
-    module_contents, module_path, schema_module, validators_descriptor,
+    module_contents, schema_module, validators_descriptor,
 };
 use seampact_ir::ContractIr;
 use seampact_json::{JsonValue, stringify_json};

@@ -5,95 +5,54 @@
 
 use seampact_js::js_key_order;
 use seampact_json::{JsonObject, JsonValue, stringify_json};
-use seampact_plan::target_options::{FrontErrors, InfiniteMode, InvalidateMode, StaleTimeMode};
+use seampact_plan::target_options::{
+    EnumeratedOption, FrontErrors, InfiniteMode, InvalidateMode, StaleTimeMode,
+    read_enumerated_option, read_optional_enumerated_option,
+};
 use seampact_target::{IrLocation, Refusal, Refused, refusal_code as target_refusal_code};
 
-use crate::front_framework::FrontFramework;
+use crate::query_libraries::QueryLibraries;
 use crate::refusal_code;
 
 const QUERY_KEY: &str = "query";
 const KEYS_KEY: &str = "keys";
 const ROOT_KEY: &str = "root";
 
-/// One option that takes one of a fixed set of values.
-#[derive(Debug, Clone, Copy)]
-pub struct OptionSwitch {
-    /// The option's key.
-    pub key: &'static str,
-    /// The code of the refusal of a value outside the set.
-    pub invalid_code: &'static str,
-}
+const ERRORS_KEY: &str = "errors";
+const INVALIDATE_KEY: &str = "invalidate";
+const STALE_TIME_KEY: &str = "staleTime";
+const INFINITE_KEY: &str = "infinite";
 
-const QUERY_OPTION: OptionSwitch = OptionSwitch {
-    key: QUERY_KEY,
-    invalid_code: refusal_code::OPTIONS_QUERY_INVALID,
-};
-const ERRORS_OPTION: OptionSwitch = OptionSwitch {
-    key: "errors",
-    invalid_code: refusal_code::OPTIONS_ERRORS_INVALID,
-};
-const INVALIDATE_OPTION: OptionSwitch = OptionSwitch {
-    key: "invalidate",
-    invalid_code: refusal_code::OPTIONS_INVALIDATE_INVALID,
-};
-const STALE_TIME_OPTION: OptionSwitch = OptionSwitch {
-    key: "staleTime",
-    invalid_code: refusal_code::OPTIONS_STALE_TIME_INVALID,
-};
-const INFINITE_OPTION: OptionSwitch = OptionSwitch {
-    key: "infinite",
-    invalid_code: refusal_code::OPTIONS_INFINITE_INVALID,
-};
+const ERRORS_OPTION: EnumeratedOption<FrontErrors> = EnumeratedOption::new(
+    ERRORS_KEY,
+    FrontErrors::VALUES,
+    refusal_code::OPTIONS_ERRORS_INVALID,
+);
+const INVALIDATE_OPTION: EnumeratedOption<InvalidateMode> = EnumeratedOption::new(
+    INVALIDATE_KEY,
+    InvalidateMode::VALUES,
+    refusal_code::OPTIONS_INVALIDATE_INVALID,
+);
+const STALE_TIME_OPTION: EnumeratedOption<StaleTimeMode> = EnumeratedOption::new(
+    STALE_TIME_KEY,
+    StaleTimeMode::VALUES,
+    refusal_code::OPTIONS_STALE_TIME_INVALID,
+);
+const INFINITE_OPTION: EnumeratedOption<InfiniteMode> = EnumeratedOption::new(
+    INFINITE_KEY,
+    InfiniteMode::VALUES,
+    refusal_code::OPTIONS_INFINITE_INVALID,
+);
 
-const SWITCH_KEYS: [&str; 4] = [
-    ERRORS_OPTION.key,
-    INVALIDATE_OPTION.key,
-    STALE_TIME_OPTION.key,
-    INFINITE_OPTION.key,
-];
+const SWITCH_KEYS: [&str; 4] = [ERRORS_KEY, INVALIDATE_KEY, STALE_TIME_KEY, INFINITE_KEY];
 
 // The options only a query library's cache gives a meaning to (ADR 0021 "Plain fetch"), each with
 // the code of its refusal.
 const CACHE_ONLY_SWITCHES: [(&str, &str); 3] = [
-    (
-        STALE_TIME_OPTION.key,
-        refusal_code::OPTIONS_STALE_TIME_UNSUPPORTED,
-    ),
-    (
-        INVALIDATE_OPTION.key,
-        refusal_code::OPTIONS_INVALIDATE_UNSUPPORTED,
-    ),
-    (
-        INFINITE_OPTION.key,
-        refusal_code::OPTIONS_INFINITE_UNSUPPORTED,
-    ),
+    (STALE_TIME_KEY, refusal_code::OPTIONS_STALE_TIME_UNSUPPORTED),
+    (INVALIDATE_KEY, refusal_code::OPTIONS_INVALIDATE_UNSUPPORTED),
+    (INFINITE_KEY, refusal_code::OPTIONS_INFINITE_UNSUPPORTED),
 ];
-
-/// The values of an option that takes one of a fixed set, the first being its default.
-pub trait SwitchValue: Copy + Default + 'static {
-    /// Every value, in the order the option lists them.
-    const ALL: &'static [Self];
-
-    /// The value as the options write it.
-    fn as_str(self) -> &'static str;
-}
-
-macro_rules! switch_value {
-    ($mode:ident, [$($value:ident),+]) => {
-        impl SwitchValue for $mode {
-            const ALL: &'static [Self] = &[$(Self::$value),+];
-
-            fn as_str(self) -> &'static str {
-                $mode::as_str(self)
-            }
-        }
-    };
-}
-
-switch_value!(FrontErrors, [Throw, Data]);
-switch_value!(InvalidateMode, [Resource, Off]);
-switch_value!(StaleTimeMode, [Off, Contract]);
-switch_value!(InfiniteMode, [On, Off]);
 
 /// The common switches' values.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -111,9 +70,9 @@ pub struct SwitchSettings {
 /// A front target's parsed options: the library, every switch, the target's own options and the
 /// first key segment when renamed.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct FrontQueryOptions<Own> {
-    /// The query library, one of the spec's.
-    pub query: &'static str,
+pub struct FrontQueryOptions<Own, Library> {
+    /// The query library, one of the library table's.
+    pub query: Library,
     /// The common switches; a library with no cache has `invalidate` and `infinite` off.
     pub switches: SwitchSettings,
     /// What the target's own keys read.
@@ -124,14 +83,24 @@ pub struct FrontQueryOptions<Own> {
 
 /// What a front target's options parser is built from.
 #[derive(Debug, Clone, Copy)]
-pub struct FrontQueryOptionsSpec<Own> {
+pub struct FrontQueryOptionsSpec<Own, Library> {
     /// The target's own option keys, listed after the common switches.
     pub own_keys: &'static [&'static str],
-    /// How the target reads its own keys (with [`switch_value`]).
+    /// How the target reads its own keys (with [`read_enumerated_option`]).
     pub read_own_options: fn(raw: &JsonObject, refusals: &mut Vec<Refusal>) -> Own,
     /// The pairs of a library and a setting the target refuses, each by name.
     pub refuse_unsupported_pairs:
-        fn(query: &str, switches: SwitchSettings, keys_root: Option<&str>) -> Vec<Refusal>,
+        fn(query: Library, switches: SwitchSettings, keys_root: Option<&str>) -> Vec<Refusal>,
+}
+
+/// The pairs of a target that refuses none.
+#[must_use]
+pub fn refuse_no_pairs<Library>(
+    _query: Library,
+    _switches: SwitchSettings,
+    _keys_root: Option<&str>,
+) -> Vec<Refusal> {
+    Vec::new()
 }
 
 /// Parses a front target's options, every unknown key or value, a missing `query` and each
@@ -140,11 +109,11 @@ pub struct FrontQueryOptionsSpec<Own> {
 /// # Errors
 ///
 /// [`Refused`] with every refusal at once, in the order the options are read.
-pub fn parse_front_query_options<Own>(
+pub fn parse_front_query_options<Own, Library: Copy>(
     raw: Option<&JsonValue>,
-    framework: &FrontFramework,
-    spec: &FrontQueryOptionsSpec<Own>,
-) -> Result<FrontQueryOptions<Own>, Refused> {
+    libraries: &QueryLibraries<Library>,
+    spec: &FrontQueryOptionsSpec<Own, Library>,
+) -> Result<FrontQueryOptions<Own, Library>, Refused> {
     // Absent options read as `{}`, so a missing `query` is refused by its own code.
     let absent = JsonValue::object([]);
     let JsonValue::Object(options) = raw.unwrap_or(&absent) else {
@@ -154,7 +123,7 @@ pub fn parse_front_query_options<Own>(
                 "The target options are not an object.",
                 format!(
                     "Write the target's `options` as an object with a `query` library: {}.",
-                    framework.libraries.join(", ")
+                    libraries.words().join(", ")
                 ),
             )
             .with_member(""),
@@ -171,18 +140,20 @@ pub fn parse_front_query_options<Own>(
         .filter(|(key, _)| !known_keys.contains(&key.as_str()))
         .map(|(key, _)| refuse_unknown_option(key, &known_keys))
         .collect();
-    let query = query_library_of(options, framework.libraries, &mut refusals);
+    let query = query_library_of(options, libraries, &mut refusals);
     let switches = SwitchSettings {
-        errors: switch_value(options, &ERRORS_OPTION, &mut refusals),
-        invalidate: switch_value(options, &INVALIDATE_OPTION, &mut refusals),
-        stale_time: switch_value(options, &STALE_TIME_OPTION, &mut refusals),
-        infinite: switch_value(options, &INFINITE_OPTION, &mut refusals),
+        errors: read_enumerated_option(options, &ERRORS_OPTION, &mut refusals),
+        invalidate: read_enumerated_option(options, &INVALIDATE_OPTION, &mut refusals),
+        stale_time: read_enumerated_option(options, &STALE_TIME_OPTION, &mut refusals),
+        infinite: read_enumerated_option(options, &INFINITE_OPTION, &mut refusals),
     };
     let own = (spec.read_own_options)(options, &mut refusals);
     let keys_root = keys_root_of(options, &mut refusals);
 
-    if query == Some(framework.no_cache_library) {
-        refuse_cache_options(options, keys_root.as_deref(), framework, &mut refusals);
+    let is_uncached = libraries.is_uncached(options);
+
+    if is_uncached {
+        refuse_cache_options(options, keys_root.as_deref(), libraries, &mut refusals);
     } else if let Some(library) = query {
         refusals.extend((spec.refuse_unsupported_pairs)(
             library,
@@ -196,7 +167,7 @@ pub fn parse_front_query_options<Own>(
     };
 
     // Plain fetch has no cache to refresh and no infinite hook.
-    let library_switches = if library == framework.no_cache_library {
+    let library_switches = if is_uncached {
         SwitchSettings {
             invalidate: InvalidateMode::Off,
             infinite: InfiniteMode::Off,
@@ -214,18 +185,17 @@ pub fn parse_front_query_options<Own>(
     })
 }
 
-fn refuse_cache_options(
+fn refuse_cache_options<Library>(
     raw: &JsonObject,
     keys_root: Option<&str>,
-    framework: &FrontFramework,
+    libraries: &QueryLibraries<Library>,
     refusals: &mut Vec<Refusal>,
 ) {
-    let no_cache = framework.no_cache_library;
-    let libraries = framework
-        .libraries
-        .iter()
-        .filter(|each| **each != no_cache)
-        .copied()
+    let no_cache = libraries.uncached;
+    let cached = libraries
+        .words()
+        .into_iter()
+        .filter(|each| *each != no_cache)
         .collect::<Vec<&str>>()
         .join(", ");
 
@@ -234,10 +204,10 @@ fn refuse_cache_options(
             continue;
         }
 
-        let fix = if libraries.is_empty() {
+        let fix = if cached.is_empty() {
             format!("Drop '{key}'.")
         } else {
-            format!("Drop '{key}', or choose a query library: {libraries}.")
+            format!("Drop '{key}', or choose a query library: {cached}.")
         };
 
         refusals.push(
@@ -266,61 +236,31 @@ fn refuse_cache_options(
     );
 }
 
-fn query_library_of(
+fn query_library_of<Library: Copy>(
     raw: &JsonObject,
-    libraries: &'static [&'static str],
+    libraries: &QueryLibraries<Library>,
     refusals: &mut Vec<Refusal>,
-) -> Option<&'static str> {
-    let Some(value) = raw.get(QUERY_KEY) else {
+) -> Option<Library> {
+    if !raw.contains_key(QUERY_KEY) {
         refusals.push(
             Refusal::new(
                 refusal_code::OPTIONS_QUERY_MISSING,
                 "The option 'query' is missing: the target has no default query library.",
-                format!("Set 'query' to one of {}.", libraries.join(", ")),
+                format!("Set 'query' to one of {}.", libraries.words().join(", ")),
             )
             .with_member(IrLocation::root().below(&[QUERY_KEY]).member),
         );
 
         return None;
-    };
-
-    let library = libraries
-        .iter()
-        .copied()
-        .find(|each| value.as_text() == Some(each));
-
-    if library.is_none() {
-        refusals.push(refuse_invalid_value(&QUERY_OPTION, value, libraries));
     }
 
-    library
-}
+    let option = EnumeratedOption::new(
+        QUERY_KEY,
+        libraries.values,
+        refusal_code::OPTIONS_QUERY_INVALID,
+    );
 
-/// The value the option `option` writes in `raw`, its default when it writes none; a value
-/// outside the set is refused and reads as the default.
-pub fn switch_value<Value: SwitchValue>(
-    raw: &JsonObject,
-    option: &OptionSwitch,
-    refusals: &mut Vec<Refusal>,
-) -> Value {
-    let Some(written) = raw.get(option.key) else {
-        return Value::default();
-    };
-
-    let known = Value::ALL
-        .iter()
-        .copied()
-        .find(|each| written.as_text() == Some(each.as_str()));
-
-    if let Some(value) = known {
-        return value;
-    }
-
-    let values: Vec<&str> = Value::ALL.iter().map(|each| each.as_str()).collect();
-
-    refusals.push(refuse_invalid_value(option, written, &values));
-
-    Value::default()
+    read_optional_enumerated_option(raw, &option, refusals)
 }
 
 fn keys_root_of(raw: &JsonObject, refusals: &mut Vec<Refusal>) -> Option<String> {
@@ -372,21 +312,6 @@ fn keys_root_of(raw: &JsonObject, refusals: &mut Vec<Refusal>) -> Option<String>
     );
 
     None
-}
-
-fn refuse_invalid_value(option: &OptionSwitch, value: &JsonValue, values: &[&str]) -> Refusal {
-    let key = option.key;
-    let listed = values.join(", ");
-
-    Refusal::new(
-        option.invalid_code,
-        format!(
-            "The option '{key}' is {}, not one of {listed}.",
-            stringify_json(value)
-        ),
-        format!("Set '{key}' to one of {listed}."),
-    )
-    .with_member(IrLocation::root().below(&[key]).member)
 }
 
 fn refuse_unknown_option(key: &str, known_keys: &[&str]) -> Refusal {

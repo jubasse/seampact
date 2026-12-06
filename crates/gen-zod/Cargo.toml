@@ -12,7 +12,6 @@ indexmap.workspace = true
 seampact-diagnostics.workspace = true
 seampact-family-typescript.workspace = true
 seampact-family-validators.workspace = true
-seampact-ir.workspace = true
 seampact-json.workspace = true
 seampact-plan.workspace = true
 seampact-target.workspace = true
