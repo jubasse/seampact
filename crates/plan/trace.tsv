@@ -203,3 +203,8 @@ src/server_forms/handler_forms.rs#refuse_response_headers	php/codegen/src/Handle
 -	php/codegen/src/HandlerForms.php#HandlerForms.identityHeaders	skip: `headers::operation_identity_headers`, the one plan of the identity headers of an operation
 -	php/codegen/src/HandlerForms.php#HandlerForms.isResponseSide	skip: `headers::operation_identity_headers` holds the side test
 -	php/codegen/src/HandlerForms.php#HandlerForms.responseHeaderName	skip: `headers::operation_identity_headers` holds the name rule
+src/server_forms/integer_step.rs#integer_step_of_member	php/codegen/src/IntegerStep.php#IntegerStep.ofMember
+src/server_forms/integer_step.rs#is_nonzero_decimal	php/codegen/src/IntegerStep.php#IntegerStep.isNonzeroDecimal
+src/server_forms/integer_step.rs#integer_step_of	php/codegen/src/IntegerStep.php#IntegerStep.of
+src/server_forms/integer_step.rs#without_factor	php/codegen/src/IntegerStep.php#IntegerStep.withoutFactor
+-	php/codegen/src/IntegerStep.php#IntegerStep.__construct	skip: a private constructor of a class of static functions

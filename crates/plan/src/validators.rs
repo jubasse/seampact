@@ -4,7 +4,7 @@
 //! and operation input validators through [`plan_validators`], or one of its two variants, and
 //! renders the plan in its own library.
 
-mod integer_step;
+pub(crate) mod integer_step;
 mod layout;
 mod operation_input_plan;
 mod prototype_wire_name;

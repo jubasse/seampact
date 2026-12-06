@@ -4,6 +4,7 @@
 
 mod access_kind;
 mod handler_forms;
+mod integer_step;
 mod kept_forms;
 mod member_route;
 mod pending_form;
@@ -14,6 +15,7 @@ mod template_slots;
 
 pub use access_kind::{AccessKind, access_kind_of, is_signed, reads_cookie};
 pub use handler_forms::handler_form_warnings;
+pub use integer_step::{integer_step_of, integer_step_of_member, is_nonzero_decimal};
 pub use kept_forms::{
     FORMAT_DATE_TIME, FORMAT_UUID, KeptForms, KeptFormsRequest, KeptOperation, ResponseHeaderEntry,
     ResponseHeaderValue, StatusHeaders, handler_headers, plan_kept_forms,
