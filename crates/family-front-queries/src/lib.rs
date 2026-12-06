@@ -1,7 +1,8 @@
 //! The front queries library every front target shares: the options parser, the refusal of a
 //! client the queries are not generated over yet, the operation sources, the `TanStack Query` and
 //! plain fetch queries modules, the `TanStack` hooks module, the copied front runtime, and the
-//! `FrontFramework` row and the `QueryLibraries` of a framework.
+//! `FrontFramework` row, the `QueryLibraries` of a framework and the `FrontTarget` adapter a
+//! registry entry is.
 
 mod client_error_style;
 mod fetch_mode_sources;
@@ -9,6 +10,7 @@ mod fetch_queries_module;
 mod front_framework;
 mod front_modules;
 mod front_runtime_file;
+mod front_target;
 mod operation_sources;
 mod query_libraries;
 mod query_options;
@@ -31,6 +33,7 @@ pub use front_runtime_file::{
     FRONT_MODULE_SUFFIX, FRONT_RUNTIME_MODULE, FRONT_RUNTIME_SPECIFIER, FRONT_RUNTIME_TYPE_NAMES,
     front_runtime_file,
 };
+pub use front_target::{FrontInput, FrontRow, FrontTarget, front_target_metadata};
 pub use operation_sources::{
     CONTRACT_ERROR_GUARD, ErrorMember, METHOD_RESULT_TYPE, PlanForms, QueriesImports,
     REQUIRED_CALL_TYPE, constant_case, constant_case_of, factory_options_parameter,

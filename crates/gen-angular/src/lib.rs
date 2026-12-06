@@ -15,4 +15,4 @@ pub mod refusal_code;
 mod target;
 
 pub use options::{AngularQueryOptions, StateLibrary};
-pub use target::{ANGULAR, AngularTarget};
+pub use target::ANGULAR;

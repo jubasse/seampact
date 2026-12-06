@@ -1,20 +1,13 @@
-//! The `vue` target as the registry holds it: its metadata, its options and its files.
+//! The `vue` target as the registry holds it: its row, which sets its metadata, its options and
+//! its files.
 
-use seampact_ir::{IR_REVISION, IR_VERSION, IrSupport};
-use seampact_json::JsonValue;
-use seampact_target::{
-    ArtefactDeclaration, ArtefactId, CompatibilityKey, GenerateInput, Generated, LinkKind,
-    LinkNeed, LinkNeeds, MissingNeed, RefusalCodeLists, TargetDefinition, TargetFailure, TargetId,
-    TargetMetadata, TargetRole,
-};
+use seampact_family_front_queries::{FrontRow, FrontTarget};
+use seampact_target::{ArtefactDeclaration, ArtefactId, MissingNeed, TargetId};
 
 use crate::generate::{
     COMPOSABLES_ARTEFACT, ITEMS_OF_ARTEFACT, QUERIES_ARTEFACT, generate_vue_queries,
 };
 use crate::options::{VueQueryOptions, parse_vue_query_options};
-
-/// The declaration kinds the target reads.
-const KINDS: &[&str] = &["httpOperation"];
 
 /// The artefacts `composables` and `itemsOf` need.
 const NEEDS_QUERIES: &[ArtefactId] = &[QUERIES_ARTEFACT];
@@ -27,54 +20,15 @@ const ARTEFACTS: &[ArtefactDeclaration] = &[
     ArtefactDeclaration::off(ITEMS_OF_ARTEFACT).needing(NEEDS_QUERIES, MissingNeed::Refuse),
 ];
 
-/// What the target reads: the client link, in the styles the compatibility data records.
-const CONSUMED: LinkNeeds = LinkNeeds::new(&[(LinkKind::Client, LinkNeed::from_compatibility())]);
-
-static METADATA: TargetMetadata = TargetMetadata {
+const VUE_ROW: FrontRow<VueQueryOptions> = FrontRow {
     id: TargetId::new("vue"),
-    role: TargetRole::Client,
-    ir_support: IrSupport {
-        ir_versions: &[IR_VERSION],
-        ir_revision: IR_REVISION,
-        kinds: KINDS,
-        features: &[],
-    },
+    package: "@seampact/codegen-vue",
     artefacts: ARTEFACTS,
-    consumes: CONSUMED,
-    compatibility: Some(CompatibilityKey::Client("@seampact/codegen-vue")),
-    refusal_codes: RefusalCodeLists {
-        own: Some(&[]),
-        shared: &[
-            seampact_family_front_queries::refusal_code::ALL,
-            seampact_plan::refusal_code::ALL,
-        ],
-    },
-    ..TargetMetadata::BASE
+    own_refusal_codes: &[],
+    parse_options: parse_vue_query_options,
+    generate: generate_vue_queries,
 };
 
-/// The vue target. It reads every type through the `client` link, which the fetch client
-/// provides.
-#[derive(Debug)]
-pub struct VueTarget;
-
-/// The `vue` target, the instance the registry holds.
-pub static VUE: VueTarget = VueTarget;
-
-impl TargetDefinition for VueTarget {
-    type Options = VueQueryOptions;
-
-    fn metadata(&self) -> &TargetMetadata {
-        &METADATA
-    }
-
-    fn parse_options(&self, raw: Option<&JsonValue>) -> Result<VueQueryOptions, TargetFailure> {
-        parse_vue_query_options(raw)
-    }
-
-    fn generate(
-        &self,
-        input: &GenerateInput<'_, VueQueryOptions>,
-    ) -> Result<Generated, TargetFailure> {
-        generate_vue_queries(input)
-    }
-}
+/// The `vue` target, the instance the registry holds. It reads every type through the `client`
+/// link, which the fetch client provides.
+pub static VUE: FrontTarget<VueQueryOptions> = FrontTarget::new(VUE_ROW);

@@ -2,18 +2,17 @@
 //! them, or every refusal at once. `TanStack` Query, SWR and plain fetch get `queries.ts` and
 //! `hooks.ts` unless the artefact is off, RTK Query one `api.ts`.
 
-use seampact_diagnostics::InternalError;
 use seampact_family_front_queries::{
-    FRONT_RUNTIME_SPECIFIER, FRONT_RUNTIME_TYPE_NAMES, FrontImports, FrontModuleSources, ITEMS_OF,
-    QUERIES_ARTEFACT, QueriesImports, front_module_files, front_module_imports, front_runtime_file,
-    plan_front_queries, refuse_items_of_without_infinite, runtime_indexed_module,
+    FRONT_RUNTIME_SPECIFIER, FRONT_RUNTIME_TYPE_NAMES, FrontImports, FrontInput,
+    FrontModuleSources, ITEMS_OF, QueriesImports, front_module_files, front_module_imports,
+    front_runtime_file, plan_front_queries, refuse_items_of_without_infinite,
+    runtime_indexed_module,
 };
 use seampact_family_typescript::{INDEX_MODULE, IndexedModule, api_index_source, module_path};
 use seampact_plan::queries::QueryPlan;
 use seampact_target::{
-    ArtefactId, ArtefactSet, ClientDescriptor, GenerateInput, Generated, GeneratedFile,
-    ImportSpecifierStyle, Link, Refusal, Refused, TargetFailure, client_descriptor_of,
-    import_specifier,
+    ArtefactId, ArtefactSet, ClientDescriptor, Generated, GeneratedFile, ImportSpecifierStyle,
+    Link, Refusal, Refused, TargetFailure, import_specifier,
 };
 
 use crate::fetch_modules;
@@ -55,26 +54,18 @@ struct LibraryFiles<'run> {
 ///
 /// # Errors
 ///
-/// The refusals of the gate, of the plan and of the RTK endpoint names, and
-/// [`TargetFailure::Internal`] for a link the link check should have refused.
+/// The refusals of the gate, of the plan and of the RTK endpoint names.
 pub(crate) fn generate_react_queries(
-    input: &GenerateInput<'_, ReactQueryOptions>,
+    input: &FrontInput<'_, ReactQueryOptions>,
 ) -> Result<Generated, TargetFailure> {
-    if !input.artefacts.is_on(QUERIES_ARTEFACT) {
-        return Ok(Generated::default());
-    }
-
-    let GenerateInput {
+    let FrontInput {
         ir,
-        links,
         options,
         artefacts,
-        ..
-    } = input;
-    let client_link = links.client.as_ref().ok_or_else(|| {
-        InternalError::new("The react target reads the client link, which the link check requires.")
-    })?;
-    let client = client_descriptor_of(client_link)?;
+        import_specifiers,
+        client_link,
+        client,
+    } = *input;
     let planned = plan_front_queries(
         ir,
         client,
@@ -97,7 +88,7 @@ pub(crate) fn generate_react_queries(
         with_items_of: artefacts.is_on(ITEMS_OF_ARTEFACT),
         client_link,
         client,
-        style: input.import_specifiers,
+        style: import_specifiers,
     };
     let files = if options.query == QueryLibrary::Rtk {
         rtk_files(plan, options, ir.api.id.as_str(), &library)

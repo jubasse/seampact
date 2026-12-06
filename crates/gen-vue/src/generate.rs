@@ -1,16 +1,14 @@
 //! The vue files: the front runtime, the queries module, the composables module unless its
 //! artefact is off, and an index re-exporting them; or every refusal at once.
 
-use seampact_diagnostics::InternalError;
 use seampact_family_front_queries::{
-    FRONT_RUNTIME_TYPE_NAMES, FrontImports, FrontModuleSources, ITEMS_OF, TanstackQueriesOptions,
-    front_module_files, front_module_imports, front_runtime_file, plan_front_queries,
-    refuse_items_of_without_infinite, runtime_indexed_module,
+    FRONT_RUNTIME_TYPE_NAMES, FrontImports, FrontInput, FrontModuleSources, ITEMS_OF,
+    TanstackQueriesOptions, front_module_files, front_module_imports, front_runtime_file,
+    plan_front_queries, refuse_items_of_without_infinite, runtime_indexed_module,
 };
 use seampact_plan::queries::QueryPlan;
 use seampact_target::{
-    ArtefactId, ArtefactSet, GenerateInput, Generated, GeneratedFile, ImportSpecifierStyle,
-    LinkKind, Refusal, TargetFailure, client_descriptor_of,
+    ArtefactId, ArtefactSet, Generated, GeneratedFile, ImportSpecifierStyle, Refusal, TargetFailure,
 };
 
 use crate::fetch::composables_module::composables_module_source as fetch_composables_module_source;
@@ -39,27 +37,18 @@ const ITEMS_OF_FIX: &str =
 ///
 /// # Errors
 ///
-/// The refusals of the client's error style, of the options and artefacts, or of the plan;
-/// [`TargetFailure::Internal`] for a broken invariant of the link.
+/// The refusals of the client's error style, of the options and artefacts, or of the plan.
 pub fn generate_vue_queries(
-    input: &GenerateInput<'_, VueQueryOptions>,
+    input: &FrontInput<'_, VueQueryOptions>,
 ) -> Result<Generated, TargetFailure> {
-    if !input.artefacts.is_on(QUERIES_ARTEFACT) {
-        return Ok(Generated::default());
-    }
-
-    let GenerateInput {
+    let FrontInput {
         ir,
-        links,
         options,
         artefacts,
         import_specifiers,
-        ..
-    } = input;
-    let client_link = links.of(LinkKind::Client).ok_or_else(|| {
-        InternalError::new("The vue target reads the client link, which the link check requires.")
-    })?;
-    let client = client_descriptor_of(client_link)?;
+        client_link,
+        client,
+    } = *input;
     let planned = plan_front_queries(
         ir,
         client,
@@ -67,7 +56,7 @@ pub fn generate_vue_queries(
         options.infinite,
         refuse_unsupported_artefacts(options, artefacts),
     )?;
-    let imports = front_module_imports(&VUE_FRAMEWORK, client_link, client, *import_specifiers);
+    let imports = front_module_imports(&VUE_FRAMEWORK, client_link, client, import_specifiers);
     let root = options.keys_root.as_deref().unwrap_or(ir.api.id.as_str());
     let files = queries_and_composables_files(
         &planned.plan,
@@ -77,7 +66,7 @@ pub fn generate_vue_queries(
         ArtefactChoices {
             with_composables: artefacts.is_on(COMPOSABLES_ARTEFACT),
             with_items_of: artefacts.is_on(ITEMS_OF_ARTEFACT),
-            style: *import_specifiers,
+            style: import_specifiers,
         },
     );
     let mut all_files = vec![front_runtime_file()];

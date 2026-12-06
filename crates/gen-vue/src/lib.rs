@@ -15,4 +15,4 @@ mod target;
 mod vue_framework;
 
 pub use options::{QueryLibrary, VueQueryOptions};
-pub use target::{VUE, VueTarget};
+pub use target::VUE;
