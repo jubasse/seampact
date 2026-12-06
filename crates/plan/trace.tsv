@@ -213,3 +213,12 @@ src/server_forms/redacted_members.rs#is_sensitive	php/codegen/src/RedactedMember
 -	php/codegen/src/RedactedMembers.php#RedactedMembers.__construct	skip: a private constructor of a class of static functions
 src/server_forms/restricted_sort_keys.rs#refuse_restricted_sort_keys	php/codegen/src/RestrictedSortKeys.php#RestrictedSortKeys.refuse
 -	php/codegen/src/RestrictedSortKeys.php#RestrictedSortKeys.__construct	skip: a private constructor of a class of one static function
+src/server_forms/route_placeholder.rs#placeholder_names_of	php/codegen/src/RoutePlaceholder.php#RoutePlaceholder.namesOf
+src/server_forms/route_placeholder.rs#positional_name	php/codegen/src/RoutePlaceholder.php#RoutePlaceholder.positionalName
+-	php/codegen/src/RoutePlaceholder.php#RoutePlaceholder.__construct	skip: a private constructor of a class of static functions
+src/server_forms/route_helpers.rs#route_name	php/codegen/src/RouteHelpers.php#RouteHelpers.routeName
+src/server_forms/route_helpers.rs#plan_url_parts	php/codegen/src/RouteHelpers.php#RouteHelpers.addUrlMethod
+-	php/codegen/src/RouteHelpers.php#RouteHelpers.__construct	skip: claims the two class names in the layout and holds the printers, brief NB
+-	php/codegen/src/RouteHelpers.php#RouteHelpers.files	skip: prints the route names and URL builder classes through the code-model tree, brief NB
+-	php/codegen/src/RouteHelpers.php#RouteHelpers.addParameter	skip: types the argument of a path parameter through the PHP type mapping, brief NB
+-	php/codegen/src/RouteHelpers.php#RouteHelpers.constantName	skip: names the route constant with the PHP reserved words, code-model naming of brief NL

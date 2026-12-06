@@ -11,8 +11,10 @@ mod pending_form;
 mod reader;
 mod redacted_members;
 mod refusals;
-mod restricted_sort_keys;
 mod response_header_entries;
+mod restricted_sort_keys;
+mod route_helpers;
+mod route_placeholder;
 mod template_slots;
 
 pub use access_kind::{AccessKind, access_kind_of, is_signed, reads_cookie};
@@ -29,5 +31,9 @@ pub use refusals::{
     Refusals,
 };
 pub use restricted_sort_keys::refuse_restricted_sort_keys;
+pub use route_helpers::{UrlPart, plan_url_parts, route_name};
+pub use route_placeholder::{
+    PLACEHOLDER_MAX_LENGTH, SEGMENT_REQUIREMENT, placeholder_names_of, placeholder_wire_name,
+};
 
 use pending_form::arrival_of;
