@@ -12,7 +12,9 @@ mod target;
 mod validator_expression;
 mod yup_support;
 
-pub use target::{VALIDATORS_ARTEFACT, YupTarget};
+use seampact_family_validators::ValidatorsTarget;
+
+use target::YUP_LIBRARY;
 
 /// The `yup` target, the instance the registry holds.
-pub static YUP: YupTarget = YupTarget;
+pub static YUP: ValidatorsTarget = ValidatorsTarget::new(YUP_LIBRARY);

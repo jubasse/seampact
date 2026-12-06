@@ -5,8 +5,8 @@
 use indexmap::IndexSet;
 use seampact_family_typescript::{module_path, module_specifier_literal};
 use seampact_family_validators::{
-    OPERATION_INPUT_MODULE, ValidatorsOptions, WIRE_CHECKS_MODULE, WIRE_CHECKS_SOURCE, index_file,
-    module_contents, plan_validators_layout, schema_module,
+    OPERATION_INPUT_MODULE, VALIDATORS_ARTEFACT, ValidatorsOptions, WIRE_CHECKS_MODULE,
+    WIRE_CHECKS_SOURCE, index_file, module_contents, plan_validators_layout, schema_module,
 };
 use seampact_plan::SchemaDirection;
 use seampact_plan::validators::plan_validators_within_wire_names;
@@ -20,7 +20,6 @@ use crate::module_rendering::YupModuleSource;
 use crate::operation_input::operation_input_module_source;
 use crate::path_keys::YUP_WIRE_NAME_LIMIT;
 use crate::schema_module::schema_module_source;
-use crate::target::VALIDATORS_ARTEFACT;
 use crate::yup_support::{YUP_SUPPORT_MODULE, YUP_SUPPORT_SOURCE};
 
 /// A module and what it declares.

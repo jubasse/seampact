@@ -4,8 +4,9 @@
 
 use seampact_family_typescript::module_path;
 use seampact_family_validators::{
-    ModuleSource, OPERATION_INPUT_MODULE, ValidatorsOptions, WIRE_CHECKS_MODULE,
-    WIRE_CHECKS_SOURCE, index_file, module_contents, plan_validators_layout, schema_module,
+    ModuleSource, OPERATION_INPUT_MODULE, VALIDATORS_ARTEFACT, ValidatorsOptions,
+    WIRE_CHECKS_MODULE, WIRE_CHECKS_SOURCE, index_file, module_contents, plan_validators_layout,
+    schema_module,
 };
 use seampact_plan::SchemaDirection;
 use seampact_plan::validators::plan_validators;
@@ -14,7 +15,6 @@ use seampact_target::{GenerateInput, Generated, GeneratedFile, TargetFailure};
 use crate::layout::ZOD_IMPORT;
 use crate::operation_input::operation_input_module_source;
 use crate::schema_module::schema_module_source;
-use crate::target::VALIDATORS_ARTEFACT;
 
 /// A module and what it declares.
 struct RenderedModule {

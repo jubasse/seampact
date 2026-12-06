@@ -5,8 +5,9 @@
 
 use seampact_family_typescript::{INDEX_MODULE, IndexedModule, api_index_source, module_path};
 use seampact_family_validators::{
-    ModuleSource, OPERATION_INPUT_MODULE, ValidatorsOptions, WIRE_CHECKS_MODULE,
-    WIRE_CHECKS_SOURCE, module_contents, plan_validators_layout, schema_module, schema_namespace,
+    ModuleSource, OPERATION_INPUT_MODULE, VALIDATORS_ARTEFACT, ValidatorsOptions,
+    WIRE_CHECKS_MODULE, WIRE_CHECKS_SOURCE, module_contents, plan_validators_layout, schema_module,
+    schema_namespace,
 };
 use seampact_plan::SchemaDirection;
 use seampact_plan::validators::plan_validators_collecting_refusals;
@@ -21,7 +22,6 @@ use crate::layout::{dto_module, dto_namespace};
 use crate::operation_input::operation_input_module_source;
 use crate::runtime_files::validator_runtime_files;
 use crate::schema_module::schema_module_source;
-use crate::target::VALIDATORS_ARTEFACT;
 
 /// The directions the target writes, in the order it writes them.
 const DIRECTIONS: [SchemaDirection; 2] = [SchemaDirection::Input, SchemaDirection::Output];

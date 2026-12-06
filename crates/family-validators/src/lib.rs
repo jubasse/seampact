@@ -9,6 +9,7 @@ mod layout;
 mod module_source;
 pub mod refusal_code;
 mod rules_option;
+mod validators_library;
 mod wire_checks;
 
 pub use index_file::index_file;
@@ -18,6 +19,9 @@ pub use layout::{
 };
 pub use module_source::{ModuleSource, NamespaceImport, module_contents};
 pub use rules_option::{RULES_MODES, RulesMode, ValidatorsOptions, parse_validators_options};
+pub use validators_library::{
+    VALIDATORS_ARTEFACT, ValidatorsLibrary, ValidatorsTarget, validators_metadata,
+};
 pub use wire_checks::{
     CODE_POINT_LENGTH, IS_DATE_TIME, IS_INTEGER_MULTIPLE, UUID_LAYOUT, WIRE_CHECKS_SOURCE,
     WireCheck,

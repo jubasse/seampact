@@ -13,7 +13,9 @@ mod runtime_files;
 mod schema_module;
 mod target;
 
-pub use target::{ClassValidatorTarget, VALIDATORS_ARTEFACT};
+use seampact_family_validators::ValidatorsTarget;
+
+use target::CLASS_VALIDATOR_LIBRARY;
 
 /// The `class-validator` target, the instance the registry holds.
-pub static CLASS_VALIDATOR: ClassValidatorTarget = ClassValidatorTarget;
+pub static CLASS_VALIDATOR: ValidatorsTarget = ValidatorsTarget::new(CLASS_VALIDATOR_LIBRARY);
