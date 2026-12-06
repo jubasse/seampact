@@ -208,3 +208,8 @@ src/server_forms/integer_step.rs#is_nonzero_decimal	php/codegen/src/IntegerStep.
 src/server_forms/integer_step.rs#integer_step_of	php/codegen/src/IntegerStep.php#IntegerStep.of
 src/server_forms/integer_step.rs#without_factor	php/codegen/src/IntegerStep.php#IntegerStep.withoutFactor
 -	php/codegen/src/IntegerStep.php#IntegerStep.__construct	skip: a private constructor of a class of static functions
+src/server_forms/redacted_members.rs#is_sensitive	php/codegen/src/RedactedMembers.php#RedactedMembers.isSensitive
+-	php/codegen/src/RedactedMembers.php#RedactedMembers.redact	skip: the constructor attribute and the debug method are printed by the code-model declaration builder (brief NB), which reads `is_sensitive` and `REDACTED`
+-	php/codegen/src/RedactedMembers.php#RedactedMembers.__construct	skip: a private constructor of a class of static functions
+src/server_forms/restricted_sort_keys.rs#refuse_restricted_sort_keys	php/codegen/src/RestrictedSortKeys.php#RestrictedSortKeys.refuse
+-	php/codegen/src/RestrictedSortKeys.php#RestrictedSortKeys.__construct	skip: a private constructor of a class of one static function

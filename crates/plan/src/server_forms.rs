@@ -9,7 +9,9 @@ mod kept_forms;
 mod member_route;
 mod pending_form;
 mod reader;
+mod redacted_members;
 mod refusals;
+mod restricted_sort_keys;
 mod response_header_entries;
 mod template_slots;
 
@@ -21,9 +23,11 @@ pub use kept_forms::{
     ResponseHeaderValue, StatusHeaders, handler_headers, plan_kept_forms,
 };
 pub use pending_form::{Delivery, FormArrival, FormRelease, PendingForm, refuse_pending_form};
+pub use redacted_members::{REDACTED, is_sensitive};
 pub use refusals::{
     ABSOLUTE_URLS_FIX, ARTEFACT_SWITCH_FIX, ERROR_NO_STORE_FIX, EXTENSION_KEYS_FIX, OPERATION_FIX,
     Refusals,
 };
+pub use restricted_sort_keys::refuse_restricted_sort_keys;
 
 use pending_form::arrival_of;
