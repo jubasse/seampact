@@ -3,7 +3,7 @@
 //! headers.
 
 mod fingerprint_headers;
-mod header_dates;
+pub(crate) mod header_dates;
 mod identity_headers;
 mod response_headers;
 

@@ -116,8 +116,8 @@ fn put(document: &mut Value, parent: &str, key: &str, value: Value) -> TestResul
     Ok(())
 }
 
-// The reference contract with only the operations kept. A response header is cleared, since the
-// entries a response writes from its IR headers come with the brief that ports them.
+// The reference contract with only the operations kept. A response header is cleared, so the
+// subset a test keeps never refuses an ETag whose writes it dropped.
 fn keep(document: &mut Value, kept: Kept<'_>) -> TestResult {
     let Kept::Only(ids) = kept else {
         return clear_response_headers(document);
@@ -1457,28 +1457,30 @@ fn a_bucket_the_ir_does_not_declare_is_refused_as_inconsistent() -> TestResult {
 }
 
 #[test]
-fn a_response_that_writes_an_ir_header_is_not_planned_until_its_brief_lands() -> TestResult {
-    let ir = reference_ir_with("tasks", |document| {
-        let index = operation_index(document, "createTask")?;
-
-        put(
-            document,
-            &format!("/operations/{index}/responses/0"),
-            "headers",
-            json!([{"name": "X-Version", "required": false, "type": {"kind": "scalar", "type": "string", "refinements": {}}}]),
-        )
-    })?;
+fn the_headers_a_response_writes_are_kept_by_operation_and_status() -> TestResult {
+    let ir = reference_ir_with("tasksResponses", |_| Ok(()))?;
     let request = KeptFormsRequest {
         target: TARGET,
         releases: &[],
     };
-    let failure = plan_kept_forms(&ir, &request)
-        .err()
-        .map(|failure| failure.to_string());
 
-    assert!(
-        failure.is_some_and(|text| text.contains("response_header_entries_of")),
-        "a response with IR headers answers an internal failure"
+    let collected = plan_kept_forms(&ir, &request)?;
+    let legacy_note = collected
+        .plan
+        .response_headers
+        .get(&OperationId::from_static("legacyNote"))
+        .ok_or("legacyNote writes no response header")?;
+
+    assert_eq!(collected.refusals, []);
+    assert_eq!(legacy_note.len(), 1);
+    assert_eq!(legacy_note[0].status, 200);
+    assert_eq!(
+        legacy_note[0]
+            .entries
+            .iter()
+            .map(|entry| entry.name.as_str())
+            .collect::<Vec<_>>(),
+        ["ETag", "Deprecation", "Sunset", "Link"]
     );
 
     Ok(())

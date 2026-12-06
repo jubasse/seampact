@@ -35,7 +35,7 @@ struct UtcMidnight {
 /// # Errors
 ///
 /// [`TargetFailure::Internal`] when `date` is no calendar date; the caller checks it first.
-pub(super) fn deprecation_value(date: &str) -> Result<String, TargetFailure> {
+pub(crate) fn deprecation_value(date: &str) -> Result<String, TargetFailure> {
     let midnight = utc_midnight(date)?;
 
     Ok(format!("@{}", midnight.days_since_epoch * SECONDS_PER_DAY))
@@ -46,7 +46,7 @@ pub(super) fn deprecation_value(date: &str) -> Result<String, TargetFailure> {
 /// # Errors
 ///
 /// [`TargetFailure::Internal`] when `date` is no calendar date; the caller checks it first.
-pub(super) fn sunset_value(date: &str) -> Result<String, TargetFailure> {
+pub(crate) fn sunset_value(date: &str) -> Result<String, TargetFailure> {
     let midnight = utc_midnight(date)?;
 
     Ok(format!(

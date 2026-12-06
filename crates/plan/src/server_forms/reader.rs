@@ -18,7 +18,7 @@ use seampact_target::{IrLocation, TargetFailure};
 
 use crate::Collected;
 use crate::server_forms::handler_forms::refuse_response_headers;
-use crate::server_forms::response_header_entries::response_header_entries_of;
+use crate::server_forms::response_header_entries::ResponseHeaderEntries;
 use crate::server_forms::{
     ABSOLUTE_URLS_FIX, Delivery, EXTENSION_KEYS_FIX, FormRelease, KeptForms, KeptFormsRequest,
     KeptOperation, OPERATION_FIX, PendingForm, Refusals, ResponseHeaderEntry, StatusHeaders,
@@ -114,7 +114,7 @@ impl<'run> KeptFormsReader<'run> {
             )?;
         }
 
-        refuse_response_headers(ir)?;
+        refuse_response_headers(ir, &mut self.refusals);
 
         Ok(self.into_collected())
     }
@@ -221,7 +221,11 @@ impl<'run> KeptFormsReader<'run> {
 
             self.read_response(response, &response_at);
 
-            let headers = response_header_entries_of(response)?;
+            let headers = ResponseHeaderEntries::new(self.ir, &mut self.refusals).of(
+                operation,
+                response,
+                &response_at,
+            )?;
 
             if !headers.is_empty() {
                 self.record_response_headers(&operation.id, response.status, headers)?;

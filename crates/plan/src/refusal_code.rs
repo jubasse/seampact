@@ -110,6 +110,13 @@ pub const SCHEMA_UNDECLARED: &str = "schema.undeclared";
 /// An enum a native server target meets in the IR but the IR does not declare.
 pub const ENUM_UNDECLARED: &str = "enum.undeclared";
 
+/// A `multipleOf` step on a native server target's member that is not a nonzero step on an
+/// integer.
+pub const MULTIPLE_OF_INVALID: &str = "multipleOf.invalid";
+
+/// A path placeholder that names no path parameter of its operation.
+pub const PATH_PARAM_MISSING: &str = "path.param.missing";
+
 /// Every literal code of the plan, in declaration order: the list each family's metadata names
 /// among its `shared` lists.
 pub const ALL: &[&str] = &[
@@ -148,4 +155,6 @@ pub const ALL: &[&str] = &[
     BUCKET_UNDECLARED,
     SCHEMA_UNDECLARED,
     ENUM_UNDECLARED,
+    MULTIPLE_OF_INVALID,
+    PATH_PARAM_MISSING,
 ];

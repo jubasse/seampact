@@ -194,3 +194,41 @@ src/server_forms/refusals.rs#is_empty	php/codegen/src/Refusals.php#Refusals.isEm
 -	php/codegen/src/Refusals.php#Refusals.throwIfAny	skip: `plan_kept_forms` returns the refusals in `Collected`; the target decides to refuse
 -	php/codegen/runtime/MemberRoute.php#MemberRoute.__construct	skip: a private constructor of a class of one static function
 src/server_forms/member_route.rs#find_member_route	php/codegen/runtime/MemberRoute.php#MemberRoute.find
+src/server_forms/access_kind.rs#access_kind_of	php/codegen/src/AccessKind.php#AccessKind.of
+src/server_forms/access_kind.rs#is_signed	php/codegen/src/AccessKind.php#AccessKind.isSigned
+src/server_forms/access_kind.rs#reads_cookie	php/codegen/src/AccessKind.php#AccessKind.readsCookie
+-	php/codegen/src/AccessKind.php#AccessKind.__construct	skip: a private constructor of a class of static functions
+src/server_forms/handler_forms.rs#handler_form_warnings	php/codegen/src/HandlerForms.php#HandlerForms.warnings
+src/server_forms/handler_forms.rs#refuse_response_headers	php/codegen/src/HandlerForms.php#HandlerForms.refuseResponseHeaders
+-	php/codegen/src/HandlerForms.php#HandlerForms.identityHeaders	skip: `headers::operation_identity_headers`, the one plan of the identity headers of an operation
+-	php/codegen/src/HandlerForms.php#HandlerForms.isResponseSide	skip: `headers::operation_identity_headers` holds the side test
+-	php/codegen/src/HandlerForms.php#HandlerForms.responseHeaderName	skip: `headers::operation_identity_headers` holds the name rule
+src/server_forms/integer_step.rs#integer_step_of_member	php/codegen/src/IntegerStep.php#IntegerStep.ofMember
+src/server_forms/integer_step.rs#is_nonzero_decimal	php/codegen/src/IntegerStep.php#IntegerStep.isNonzeroDecimal
+src/server_forms/integer_step.rs#integer_step_of	php/codegen/src/IntegerStep.php#IntegerStep.of
+src/server_forms/integer_step.rs#without_factor	php/codegen/src/IntegerStep.php#IntegerStep.withoutFactor
+-	php/codegen/src/IntegerStep.php#IntegerStep.__construct	skip: a private constructor of a class of static functions
+src/server_forms/redacted_members.rs#is_sensitive	php/codegen/src/RedactedMembers.php#RedactedMembers.isSensitive
+-	php/codegen/src/RedactedMembers.php#RedactedMembers.redact	skip: the constructor attribute and the debug method are printed by the code-model declaration builder (brief NB), which reads `is_sensitive` and `REDACTED`
+-	php/codegen/src/RedactedMembers.php#RedactedMembers.__construct	skip: a private constructor of a class of static functions
+src/server_forms/restricted_sort_keys.rs#refuse_restricted_sort_keys	php/codegen/src/RestrictedSortKeys.php#RestrictedSortKeys.refuse
+-	php/codegen/src/RestrictedSortKeys.php#RestrictedSortKeys.__construct	skip: a private constructor of a class of one static function
+src/server_forms/route_placeholder.rs#placeholder_names_of	php/codegen/src/RoutePlaceholder.php#RoutePlaceholder.namesOf
+src/server_forms/route_placeholder.rs#positional_name	php/codegen/src/RoutePlaceholder.php#RoutePlaceholder.positionalName
+-	php/codegen/src/RoutePlaceholder.php#RoutePlaceholder.__construct	skip: a private constructor of a class of static functions
+src/server_forms/route_helpers.rs#route_name	php/codegen/src/RouteHelpers.php#RouteHelpers.routeName
+src/server_forms/route_helpers.rs#plan_url_parts	php/codegen/src/RouteHelpers.php#RouteHelpers.addUrlMethod
+-	php/codegen/src/RouteHelpers.php#RouteHelpers.__construct	skip: claims the two class names in the layout and holds the printers, brief NB
+-	php/codegen/src/RouteHelpers.php#RouteHelpers.files	skip: prints the route names and URL builder classes through the code-model tree, brief NB
+-	php/codegen/src/RouteHelpers.php#RouteHelpers.addParameter	skip: types the argument of a path parameter through the PHP type mapping, brief NB
+-	php/codegen/src/RouteHelpers.php#RouteHelpers.constantName	skip: names the route constant with the PHP reserved words, code-model naming of brief NL
+src/server_forms/response_header_entries.rs#new	php/codegen/src/ResponseHeaderEntries.php#ResponseHeaderEntries.__construct
+src/server_forms/response_header_entries.rs#of	php/codegen/src/ResponseHeaderEntries.php#ResponseHeaderEntries.of
+src/server_forms/response_header_entries.rs#deprecation_value_of	php/codegen/src/ResponseHeaderEntries.php#ResponseHeaderEntries.deprecationValue
+src/server_forms/response_header_entries.rs#sunset_value_of	php/codegen/src/ResponseHeaderEntries.php#ResponseHeaderEntries.sunsetValue
+src/server_forms/response_header_entries.rs#entry	php/codegen/src/ResponseHeaderEntries.php#ResponseHeaderEntries.entry
+src/server_forms/response_header_entries.rs#deprecation_entry	php/codegen/src/ResponseHeaderEntries.php#ResponseHeaderEntries.deprecationEntry
+src/server_forms/response_header_entries.rs#successor_link_entry	php/codegen/src/ResponseHeaderEntries.php#ResponseHeaderEntries.successorLinkEntry
+src/server_forms/response_header_entries.rs#entity_tag_entry	php/codegen/src/ResponseHeaderEntries.php#ResponseHeaderEntries.entityTagEntry
+src/server_forms/response_header_entries.rs#is_same_origin	php/codegen/src/ResponseHeaderEntries.php#ResponseHeaderEntries.isSameOrigin
+-	php/codegen/src/ResponseHeaderEntries.php#ResponseHeaderEntries.utcMidnight	skip: `headers::header_dates` computes the midnight and the two header values

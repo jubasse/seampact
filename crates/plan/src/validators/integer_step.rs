@@ -9,10 +9,10 @@ use seampact_target::TargetFailure;
 const MAX_STEP_SCALE: u32 = 1_000_000;
 
 /// The pieces of a decimal literal: the digits before and after the point, and the exponent.
-struct DecimalParts<'literal> {
-    whole_digits: &'literal str,
-    fraction_digits: &'literal str,
-    exponent_text: Option<&'literal str>,
+pub(crate) struct DecimalParts<'literal> {
+    pub(crate) whole_digits: &'literal str,
+    pub(crate) fraction_digits: &'literal str,
+    pub(crate) exponent_text: Option<&'literal str>,
 }
 
 /// An integer is a multiple of `p / 10^d` exactly when it is a multiple of `p / gcd(p, 10^d)`:
@@ -102,7 +102,7 @@ fn too_large(literal: &str) -> TargetFailure {
 }
 
 /// `/^(\d*)\.?(\d*)(?:[eE]([+-]?\d+))?$/`: ASCII digits only, no sign on the mantissa.
-fn decimal_parts(literal: &str) -> Option<DecimalParts<'_>> {
+pub(crate) fn decimal_parts(literal: &str) -> Option<DecimalParts<'_>> {
     let (whole_digits, after_whole) = split_digits(literal);
     let after_point = after_whole.strip_prefix('.').unwrap_or(after_whole);
     let (fraction_digits, tail) = split_digits(after_point);
