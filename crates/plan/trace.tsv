@@ -222,3 +222,13 @@ src/server_forms/route_helpers.rs#plan_url_parts	php/codegen/src/RouteHelpers.ph
 -	php/codegen/src/RouteHelpers.php#RouteHelpers.files	skip: prints the route names and URL builder classes through the code-model tree, brief NB
 -	php/codegen/src/RouteHelpers.php#RouteHelpers.addParameter	skip: types the argument of a path parameter through the PHP type mapping, brief NB
 -	php/codegen/src/RouteHelpers.php#RouteHelpers.constantName	skip: names the route constant with the PHP reserved words, code-model naming of brief NL
+src/server_forms/response_header_entries.rs#new	php/codegen/src/ResponseHeaderEntries.php#ResponseHeaderEntries.__construct
+src/server_forms/response_header_entries.rs#of	php/codegen/src/ResponseHeaderEntries.php#ResponseHeaderEntries.of
+src/server_forms/response_header_entries.rs#deprecation_value_of	php/codegen/src/ResponseHeaderEntries.php#ResponseHeaderEntries.deprecationValue
+src/server_forms/response_header_entries.rs#sunset_value_of	php/codegen/src/ResponseHeaderEntries.php#ResponseHeaderEntries.sunsetValue
+src/server_forms/response_header_entries.rs#entry	php/codegen/src/ResponseHeaderEntries.php#ResponseHeaderEntries.entry
+src/server_forms/response_header_entries.rs#deprecation_entry	php/codegen/src/ResponseHeaderEntries.php#ResponseHeaderEntries.deprecationEntry
+src/server_forms/response_header_entries.rs#successor_link_entry	php/codegen/src/ResponseHeaderEntries.php#ResponseHeaderEntries.successorLinkEntry
+src/server_forms/response_header_entries.rs#entity_tag_entry	php/codegen/src/ResponseHeaderEntries.php#ResponseHeaderEntries.entityTagEntry
+src/server_forms/response_header_entries.rs#is_same_origin	php/codegen/src/ResponseHeaderEntries.php#ResponseHeaderEntries.isSameOrigin
+-	php/codegen/src/ResponseHeaderEntries.php#ResponseHeaderEntries.utcMidnight	skip: `headers::header_dates` computes the midnight and the two header values

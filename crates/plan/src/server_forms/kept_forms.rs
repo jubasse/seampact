@@ -34,9 +34,17 @@ pub enum ResponseHeaderValue {
     /// A fixed text (a deprecation or sunset date already formatted).
     Text(String),
     /// The successor link of a deprecated operation.
-    SuccessorLink,
+    SuccessorLink {
+        /// The successor's path, as the contract writes it.
+        path: String,
+        /// The link relation.
+        rel: String,
+    },
     /// The entity tag of a concurrency version.
-    EntityTag,
+    EntityTag {
+        /// The item property the version is compared with.
+        field: String,
+    },
 }
 
 /// One header a response writes.
@@ -88,8 +96,8 @@ pub struct KeptFormsRequest<'run> {
 ///
 /// # Errors
 ///
-/// [`TargetFailure::Internal`] when an IR template does not encode, or for a form the brief that
-/// ports `ResponseHeaderEntries.php` and `HandlerForms.php` still owes.
+/// [`TargetFailure::Internal`] when an IR template does not encode, or a deprecation date that
+/// passed the calendar-date check has no year, month and day.
 pub fn plan_kept_forms(
     ir: &ContractIr,
     request: &KeptFormsRequest<'_>,

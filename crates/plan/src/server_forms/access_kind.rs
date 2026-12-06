@@ -48,6 +48,7 @@ pub fn access_kind_of(ir: &ContractIr, operation: &Operation) -> AccessKind {
     match &operation.access {
         Access::Public(_) => AccessKind::Public,
         Access::Optional(_) => AccessKind::Optional,
+        // An unknown access fails closed: it asks for an identity.
         Access::Identity(_) | Access::Unknown(_) => AccessKind::Identity,
     }
 }
