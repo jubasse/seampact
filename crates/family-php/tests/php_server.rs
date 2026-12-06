@@ -2,7 +2,7 @@
 
 use seampact_family_php::{
     HandlerAccessPlacement, LARAVEL_RUNTIME, NativeAccessRelease, PhpFramework, PhpFrameworkRow,
-    PhpGenerateInput, PhpServer, refusal_code,
+    PhpGenerateInput, PhpServer, PhpTargetIdioms, no_validation_attributes, refusal_code,
 };
 use seampact_json::JsonValue;
 use seampact_plan::server_forms::Delivery;
@@ -24,6 +24,12 @@ static FRAMEWORK: PhpFramework = PhpFramework::new(PhpFrameworkRow {
     native_access_release: NativeAccessRelease::Delivery(Delivery::Consumer),
     releases: &[],
     handler_access_placement: HandlerAccessPlacement::Request,
+    idioms: PhpTargetIdioms {
+        exception_interfaces: &[],
+        native_page_classes: &[],
+        hook_registration: "tag it",
+        validation_attributes: no_validation_attributes,
+    },
     runtime: &LARAVEL_RUNTIME,
     own_option_keys: &["routes"],
     own_refusal_codes: OWN_CODES,
@@ -99,7 +105,7 @@ fn a_waiting_switch_is_refused_before_anything_is_written() -> TestResult {
 }
 
 #[test]
-fn nothing_refused_reaches_the_layout_which_brief_nb_ports() -> TestResult {
+fn nothing_refused_reaches_the_layout_which_has_no_namespace_yet() -> TestResult {
     let ir = reference_ir("tasks")?;
     let everything = ArtefactSet::new([
         "bootCheck".to_owned(),
@@ -110,10 +116,10 @@ fn nothing_refused_reaches_the_layout_which_brief_nb_ports() -> TestResult {
         &SERVER,
         &GenerateRequest::new(&ir).with_artefacts(&everything),
     )
-    .expect_err("the layout is not ported");
+    .expect_err("the generate input carries no namespace");
 
     assert!(
-        matches!(&failure, TargetFailure::Internal(error) if error.to_string().contains("brief NB")),
+        matches!(&failure, TargetFailure::Internal(error) if error.to_string().contains("PSR-4 namespace")),
         "{failure:?}"
     );
 

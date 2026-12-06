@@ -4,6 +4,7 @@
 
 mod artefact_switches;
 mod boot_check_switches;
+mod declaration_idioms;
 mod framework_route_scope;
 mod generate_prelude;
 mod handler_access_placement;
@@ -20,6 +21,7 @@ pub use artefact_switches::{
     ROUTE_HELPERS_ARTEFACT,
 };
 pub use boot_check_switches::BootCheckSwitches;
+pub use declaration_idioms::{PhpTargetIdioms, no_validation_attributes, php_declaration_idioms};
 pub use framework_route_scope::framework_route_scope_of;
 pub use generate_prelude::PhpPlan;
 pub use handler_access_placement::HandlerAccessPlacement;

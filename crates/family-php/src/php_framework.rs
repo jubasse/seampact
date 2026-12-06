@@ -1,6 +1,7 @@
 //! A PHP framework as its family library holds it: the row of data that sets its metadata, and
 //! the function that writes its files.
 
+use seampact_code_model::DeclarationIdioms;
 use seampact_ir::{IR_REVISION, IR_VERSION, IrSupport};
 use seampact_plan::server_forms::FormRelease;
 use seampact_target::{
@@ -11,6 +12,7 @@ use seampact_target::{
 use crate::artefact_switches::{
     ArtefactSwitches, NativeAccessRelease, PENDING_ARTEFACTS, RELEASED_ARTEFACTS,
 };
+use crate::declaration_idioms::{PhpTargetIdioms, php_declaration_idioms};
 use crate::generate_prelude::PhpPlan;
 use crate::handler_access_placement::HandlerAccessPlacement;
 use crate::options::PhpOptions;
@@ -49,6 +51,8 @@ pub struct PhpFrameworkRow {
     pub releases: &'static [FormRelease],
     /// Where the handler gets the principal and the scopes.
     pub handler_access_placement: HandlerAccessPlacement,
+    /// What differs in the declarations the target writes.
+    pub idioms: PhpTargetIdioms,
     /// The target's own runtime classes.
     pub runtime: &'static RuntimePackage,
     /// The option keys the target reads itself, beside the shared ones.
@@ -64,6 +68,12 @@ pub struct PhpFrameworkRow {
 }
 
 impl PhpFrameworkRow {
+    /// The declaration idioms of the target.
+    #[must_use]
+    pub const fn declaration_idioms(&self) -> DeclarationIdioms {
+        php_declaration_idioms(self.handler_access_placement, &self.idioms)
+    }
+
     /// The artefact switches of the target.
     #[must_use]
     pub const fn artefact_switches(&self) -> ArtefactSwitches {
