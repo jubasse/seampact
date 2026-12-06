@@ -12,7 +12,8 @@ mod refusals;
 mod response_header_entries;
 mod template_slots;
 
-pub use access_kind::AccessKind;
+pub use access_kind::{AccessKind, access_kind_of, is_signed, reads_cookie};
+pub use handler_forms::handler_form_warnings;
 pub use kept_forms::{
     FORMAT_DATE_TIME, FORMAT_UUID, KeptForms, KeptFormsRequest, KeptOperation, ResponseHeaderEntry,
     ResponseHeaderValue, StatusHeaders, handler_headers, plan_kept_forms,

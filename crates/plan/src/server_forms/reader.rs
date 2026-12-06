@@ -114,7 +114,7 @@ impl<'run> KeptFormsReader<'run> {
             )?;
         }
 
-        refuse_response_headers(ir)?;
+        refuse_response_headers(ir, &mut self.refusals);
 
         Ok(self.into_collected())
     }
