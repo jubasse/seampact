@@ -5,5 +5,5 @@ mod php;
 mod python;
 
 pub use java::JAVA;
-pub use php::PHP;
+pub use php::{PHP, PHP_TYPES};
 pub use python::PYTHON;

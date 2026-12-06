@@ -1,0 +1,20 @@
+src/php_class_file.rs#PhpClassFile::new	php/codegen/src/PhpClassFile.php#PhpClassFile.__construct
+src/php_class_file.rs#namespace_of	php/codegen/src/PhpClassFile.php#PhpClassFile.namespaceOf
+src/php_class_file.rs#short_name_of	php/codegen/src/PhpClassFile.php#PhpClassFile.shortNameOf
+src/php_class_file.rs#PhpClassFile::name	php/codegen/src/PhpClassFile.php#PhpClassFile.name
+src/php_class_file.rs#PhpClassFile::alias	php/codegen/src/PhpClassFile.php#PhpClassFile.alias
+src/php_class_file.rs#PhpClassFile::type_name	php/codegen/src/PhpClassFile.php#PhpClassFile.type
+src/php_class_file.rs#PhpClassFile::path	php/codegen/src/PhpClassFile.php#PhpClassFile.path
+src/php_names.rs#php_identifier	php/codegen/src/PhpNames.php#PhpNames.identifier
+src/php_names.rs#php_member_identifier	php/codegen/src/PhpNames.php#PhpNames.memberIdentifier
+src/php_types.rs#php_property_type	php/codegen/src/PhpTypes.php#PhpTypes.ofProperty
+src/php_types.rs#php_param_type	php/codegen/src/PhpTypes.php#PhpTypes.ofParam
+src/php_types.rs#php_param_doc_line	php/codegen/src/PhpTypes.php#PhpTypes.promote
+src/type_mapping.rs#map_type_use	php/codegen/src/PhpTypes.php#PhpTypes.of
+src/type_mapping.rs#is_nullable	php/codegen/src/PhpTypes.php#PhpTypes.isNullable
+src/type_mapping.rs#map_plain_type_use	php/codegen/src/PhpTypes.php#PhpTypes.plain
+src/type_mapping.rs#or_null	php/codegen/src/PhpTypes.php#PhpTypes.orNull
+src/type_mapping.rs#without_null	php/codegen/src/PhpTypes.php#PhpTypes.withoutNull
+src/type_mapping.rs#TypeNames::mapped_type	php/codegen/src/PhpTypes.php#PhpTypes.__construct
+-	php/codegen/src/PhpType.php#PhpType.__construct	skip: a PHP type is the tree's TypeUse; its native and doc forms are php_doc_type and the printer
+-	php/codegen/src/PhpType.php#PhpType.needsDoc	skip: written by php_param_doc_line

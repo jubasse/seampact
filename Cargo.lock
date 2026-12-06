@@ -1856,8 +1856,10 @@ version = "2.0.0-alpha.1"
 dependencies = [
  "seampact-diagnostics",
  "seampact-ir",
+ "seampact-naming",
  "seampact-plan",
  "seampact-target",
+ "serde_json",
 ]
 
 [[package]]
