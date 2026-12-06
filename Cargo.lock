@@ -2242,7 +2242,6 @@ dependencies = [
  "seampact-family-fetch-client",
  "seampact-family-front-queries",
  "seampact-family-typescript",
- "seampact-ir",
  "seampact-json",
  "seampact-plan",
  "seampact-target",

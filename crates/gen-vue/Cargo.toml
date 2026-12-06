@@ -10,7 +10,6 @@ publish.workspace = true
 [dependencies]
 seampact-family-front-queries.workspace = true
 seampact-family-typescript.workspace = true
-seampact-ir.workspace = true
 seampact-json.workspace = true
 seampact-plan.workspace = true
 seampact-target.workspace = true
