@@ -3,11 +3,11 @@ src/nestjs_module.rs#operation_source	packages/targets/codegen-nestjs/src/nestjs
 src/nestjs_module.rs#member_decorators	packages/targets/codegen-nestjs/src/nestjs-module.ts#memberDecorators
 src/nestjs_module.rs#decorator_doc	packages/targets/codegen-nestjs/src/nestjs-module.ts#decoratorDoc
 src/nestjs_module.rs#nestjs_module_source	packages/targets/codegen-nestjs/src/nestjs-module.ts#nestjsModuleSource
-src/nestjs_options.rs#parse_nestjs_options	packages/targets/codegen-nestjs/src/nestjs-options.ts#parseNestjsOptions
-src/nestjs_options.rs#without_reply_option	packages/targets/codegen-nestjs/src/nestjs-options.ts#withoutReplyOption
-src/nestjs_options.rs#reply_option_of	packages/targets/codegen-nestjs/src/nestjs-options.ts#replyOptionOf
-src/nestjs_options.rs#reply_mode_of	packages/targets/codegen-nestjs/src/nestjs-options.ts#isReplyMode
-src/nestjs_options.rs#invalid_reply_refusal	packages/targets/codegen-nestjs/src/nestjs-options.ts#invalidReplyRefusal
+src/nestjs_options.rs#check_reply_option	packages/targets/codegen-nestjs/src/nestjs-options.ts#parseNestjsOptions
+-	packages/targets/codegen-nestjs/src/nestjs-options.ts#withoutReplyOption	skip: the Node server library accepts `reply` as an own key, so no copy of the options is stripped
+src/nestjs_options.rs#selected_reply_mode	packages/targets/codegen-nestjs/src/nestjs-options.ts#replyOptionOf
+-	packages/targets/codegen-nestjs/src/nestjs-options.ts#isReplyMode	skip: read by `read_optional_enumerated_option` of `seampact-plan`, one reader for every enumerated option
+-	packages/targets/codegen-nestjs/src/nestjs-options.ts#invalidReplyRefusal	skip: worded by `read_optional_enumerated_option` of `seampact-plan` from the `reply` option row
 src/target.rs#nestjs_framework	packages/targets/codegen-nestjs/src/target.ts#nestjsTargetOf
 src/target.rs#generate	packages/targets/codegen-nestjs/src/target.ts#target.generate
 src/target.rs#describe	packages/targets/codegen-nestjs/src/target.ts#target.describe

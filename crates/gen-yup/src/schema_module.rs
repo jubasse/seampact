@@ -1,10 +1,10 @@
 //! The yup validators of the schemas planned in one direction, in the plan's dependency order.
 
-use seampact_family_validators::RulesMode;
+use seampact_family_validators::{LibraryModuleSource, RulesMode};
 use seampact_plan::validators::SchemaPlan;
 use seampact_target::TargetFailure;
 
-use crate::module_rendering::{ModuleRendering, SchemaReference, YupModuleSource};
+use crate::module_rendering::{ModuleRendering, SchemaReference};
 use crate::validator_expression::object_expression;
 
 /// The module source of the schema validators of one direction.
@@ -15,7 +15,7 @@ use crate::validator_expression::object_expression;
 pub fn schema_module_source(
     plans: &[SchemaPlan],
     rules: RulesMode,
-) -> Result<YupModuleSource, TargetFailure> {
+) -> Result<LibraryModuleSource, TargetFailure> {
     let mut rendering = ModuleRendering::new(rules, SchemaReference::Bare);
     let mut declarations: Vec<String> = Vec::new();
 

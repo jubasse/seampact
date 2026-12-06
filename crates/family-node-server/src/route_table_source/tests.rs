@@ -1,7 +1,7 @@
 //! The route table's source values and their printing, on the edge values of JavaScript's
 //! `JSON.stringify`, key order and number text.
 
-use seampact_family_node_server::{SourceExpression, SourceValue, is_slot, json_value, source_of};
+use crate::route_table_source::{SourceExpression, SourceValue, is_slot, json_value, source_of};
 use seampact_ir::Template;
 use seampact_js::FiniteNumber;
 use seampact_json::JsonValue;

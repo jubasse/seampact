@@ -1,17 +1,17 @@
 //! The links and lookups the route table and server module tests share.
 
 use seampact_ir::{ContractIr, Operation};
-use seampact_target::{Link, TypesDescriptor, ValidatorsDescriptor};
+use seampact_target::{Link, ValidatorsDescriptor};
 use seampact_target_testing::{TestResult, reference_ir_with};
 use serde_json::{Value, json};
 
-pub const FROM_FILE: &str = "boundary/routes.ts";
+pub(crate) const FROM_FILE: &str = "boundary/routes.ts";
 
-pub fn tasks_ir() -> TestResult<ContractIr> {
+pub(crate) fn tasks_ir() -> TestResult<ContractIr> {
     reference_ir_with("tasks", |_| Ok(()))
 }
 
-pub fn operation<'ir>(ir: &'ir ContractIr, id: &str) -> TestResult<(usize, &'ir Operation)> {
+pub(crate) fn operation<'ir>(ir: &'ir ContractIr, id: &str) -> TestResult<(usize, &'ir Operation)> {
     ir.operations
         .iter()
         .enumerate()
@@ -41,7 +41,7 @@ fn schema_exports(ir: &ContractIr) -> Value {
     Value::Object(schemas)
 }
 
-pub fn validators_descriptor_json(ir: &ContractIr, style: &str) -> Value {
+pub(crate) fn validators_descriptor_json(ir: &ContractIr, style: &str) -> Value {
     let operations: serde_json::Map<String, Value> = ir
         .operations
         .iter()
@@ -63,14 +63,17 @@ pub fn validators_descriptor_json(ir: &ContractIr, style: &str) -> Value {
     })
 }
 
-pub fn validators_link(ir: &ContractIr, style: &str) -> TestResult<Link> {
+pub(crate) fn validators_link(ir: &ContractIr, style: &str) -> TestResult<Link> {
     Ok(serde_json::from_value(json!({
         "descriptor": validators_descriptor_json(ir, style),
         "location": { "kind": "relative", "path": "validators" },
     }))?)
 }
 
-pub fn validators_descriptor(ir: &ContractIr, style: &str) -> TestResult<ValidatorsDescriptor> {
+pub(crate) fn validators_descriptor(
+    ir: &ContractIr,
+    style: &str,
+) -> TestResult<ValidatorsDescriptor> {
     let mut document = validators_descriptor_json(ir, style);
 
     document.as_object_mut().ok_or("no object")?.remove("kind");
@@ -78,7 +81,7 @@ pub fn validators_descriptor(ir: &ContractIr, style: &str) -> TestResult<Validat
     Ok(serde_json::from_value(document)?)
 }
 
-pub fn types_descriptor_json(ir: &ContractIr) -> Value {
+pub(crate) fn types_descriptor_json(ir: &ContractIr) -> Value {
     let operations: serde_json::Map<String, Value> = ir
         .operations
         .iter()
@@ -104,17 +107,9 @@ pub fn types_descriptor_json(ir: &ContractIr) -> Value {
     })
 }
 
-pub fn types_link(ir: &ContractIr) -> TestResult<Link> {
+pub(crate) fn types_link(ir: &ContractIr) -> TestResult<Link> {
     Ok(serde_json::from_value(json!({
         "descriptor": types_descriptor_json(ir),
         "location": { "kind": "relative", "path": "types" },
     }))?)
-}
-
-pub fn types_descriptor(ir: &ContractIr) -> TestResult<TypesDescriptor> {
-    let mut document = types_descriptor_json(ir);
-
-    document.as_object_mut().ok_or("no object")?.remove("kind");
-
-    Ok(serde_json::from_value(document)?)
 }

@@ -17,4 +17,4 @@ mod swr_queries_module;
 mod tanstack_modules;
 mod target;
 
-pub use target::{REACT, ReactTarget};
+pub use target::REACT;

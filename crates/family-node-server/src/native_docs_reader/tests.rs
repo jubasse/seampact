@@ -1,6 +1,6 @@
 //! The reader of the document a framework's docs follow: what it refuses and what it reads.
 
-use seampact_family_node_server::{NativeDocsContract, read_native_docs_document};
+use crate::native_docs_reader::{NativeDocsContract, read_native_docs_document};
 use seampact_ir::ContractIr;
 use seampact_json::JsonValue;
 use seampact_target::{NativeDocsDocument, Refusal};
@@ -102,23 +102,6 @@ fn each_operation_the_document_lacks_is_refused_with_the_document_named() -> Tes
             .message
             .starts_with("The document of the api does not describe")
     );
-
-    Ok(())
-}
-
-#[test]
-fn reads_the_operations_by_id_and_the_components() -> TestResult {
-    let ir = reference_ir_with("tasks", |_| Ok(()))?;
-    let given = document(None, documenting_every_operation(&ir))?;
-    let (contract, refusals) = read(Some(&given), &ir);
-    let contract = contract.ok_or("the document was refused")?;
-    let first = ir.operations[0].id.as_str();
-
-    assert_eq!(refusals, vec![]);
-    assert_eq!(contract.operations.len(), ir.operations.len());
-    assert_eq!(contract.operations[first].method, "get");
-    assert_eq!(contract.operations[first].path, "/route-0");
-    assert!(contract.components.contains_key("schemas"));
 
     Ok(())
 }

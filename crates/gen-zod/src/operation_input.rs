@@ -1,6 +1,8 @@
 //! The zod input validator of each planned operation, a `z.object` of its request members.
 
-use seampact_family_validators::{ModuleSource, NamespaceImport, RulesMode, schema_module};
+use seampact_family_validators::{
+    LibraryModuleSource, ModuleSource, NamespaceImport, RulesMode, schema_module,
+};
 use seampact_plan::SchemaDirection;
 use seampact_plan::validators::{BodyPlan, OperationInputPlan};
 use seampact_target::TargetFailure;
@@ -18,7 +20,7 @@ use crate::validator_expression::{
 pub fn operation_input_module_source(
     plans: &[OperationInputPlan],
     rules: RulesMode,
-) -> Result<ModuleSource, TargetFailure> {
+) -> Result<LibraryModuleSource, TargetFailure> {
     let mut context = ZodRenderContext::new(rules, SchemaReference::InputNamespace);
     let mut declarations: Vec<String> = Vec::new();
 
@@ -36,11 +38,11 @@ pub fn operation_input_module_source(
         Vec::new()
     };
 
-    Ok(ModuleSource {
+    Ok(LibraryModuleSource::without_support(ModuleSource {
         declarations,
         wire_checks,
         namespaces,
-    })
+    }))
 }
 
 fn operation_declaration(

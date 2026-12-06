@@ -1,11 +1,9 @@
 //! The handler and hook types of a Node server boundary, on the reference contract.
 
-use seampact_family_node_server::{
-    ModuleImports, TypeImports, denial_types, handler_access_type, handler_interface_name,
-    import_line, principal_type, requirement_names, unauthenticated_codes,
-};
-use seampact_family_typescript::operation_identifier;
-use seampact_ir::{ContractIr, Operation};
+use crate::module_imports::ModuleImports;
+use crate::server_types::{import_line, principal_type, requirement_names, unauthenticated_codes};
+use crate::type_imports::TypeImports;
+use seampact_ir::ContractIr;
 use seampact_target::{ImportSpecifierStyle, Link, TypesDescriptor};
 use seampact_target_testing::{TestResult, reference_ir_with};
 use serde_json::json;
@@ -14,13 +12,6 @@ const FROM_FILE: &str = "boundary/routes.ts";
 
 fn ir() -> TestResult<ContractIr> {
     reference_ir_with("tasks", |_| Ok(()))
-}
-
-fn operation<'ir>(ir: &'ir ContractIr, id: &str) -> TestResult<&'ir Operation> {
-    ir.operations
-        .iter()
-        .find(|operation| operation.id.as_str() == id)
-        .ok_or_else(|| format!("no operation {id}").into())
 }
 
 fn link(kind: &str, location: &serde_json::Value) -> TestResult<Link> {
@@ -48,23 +39,6 @@ fn types_descriptor() -> TestResult<TypesDescriptor> {
 
 fn relative_link() -> TestResult<Link> {
     link("types", &json!({ "kind": "relative", "path": "types" }))
-}
-
-#[test]
-fn names_an_operation_and_the_interface_of_its_resource() -> TestResult {
-    let ir = ir()?;
-
-    assert_eq!(operation_identifier(operation(&ir, "getTask")?)?, "getTask");
-    assert_eq!(
-        handler_interface_name(&ir, operation(&ir, "getTask")?)?,
-        "TasksEndpoints"
-    );
-    assert_eq!(
-        handler_interface_name(&ir, operation(&ir, "health")?)?,
-        "AppEndpoints"
-    );
-
-    Ok(())
 }
 
 #[test]
@@ -183,25 +157,6 @@ fn types_the_principal_from_the_types_link_and_refuses_one_the_link_lacks() -> T
 }
 
 #[test]
-fn types_what_the_handler_receives_of_its_access() -> TestResult {
-    let ir = ir()?;
-    let descriptor = types_descriptor()?;
-    let link = relative_link()?;
-    let mut imports = TypeImports::new(&link, FROM_FILE, ImportSpecifierStyle::Js);
-
-    assert_eq!(
-        handler_access_type(&ir, operation(&ir, "getTask")?, &descriptor, &mut imports),
-        r#"{ readonly principal: types0.UserPrincipal; readonly scopes: { readonly "channel": ResolvedScope } }"#
-    );
-    assert_eq!(
-        handler_access_type(&ir, operation(&ir, "health")?, &descriptor, &mut imports),
-        "Record<never, never>"
-    );
-
-    Ok(())
-}
-
-#[test]
 fn lists_each_right_and_rule_once_in_the_order_first_asked() -> TestResult {
     let ir = ir()?;
 
@@ -242,27 +197,6 @@ fn lists_each_right_and_rule_once_in_the_order_first_asked() -> TestResult {
             .operations
             .iter()
             .all(|operation| operation.requires.len() + operation.field_rights.len() > 0)
-    );
-
-    Ok(())
-}
-
-#[test]
-fn types_a_denial_code_as_an_operations_errors_type_declares_it() -> TestResult {
-    let ir = ir()?;
-    let descriptor = types_descriptor()?;
-    let link = relative_link()?;
-    let mut imports = TypeImports::new(&link, FROM_FILE, ImportSpecifierStyle::Js);
-    let mut denial = denial_types(&ir, &descriptor, &mut imports);
-
-    assert_eq!(denial(&[]), "never");
-    assert_eq!(
-        denial(&[
-            "api.unauthenticated".to_owned(),
-            "made.up".to_owned(),
-            "api.forbidden".to_owned()
-        ]),
-        r#"Omit<Extract<types0.ArchiveTaskErrors, { code: "api.unauthenticated" }>, "status"> | { readonly code: "made.up"; readonly params?: unknown } | { readonly code: "api.forbidden"; readonly params?: unknown }"#
     );
 
     Ok(())

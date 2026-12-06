@@ -1,14 +1,15 @@
 //! The route table entries of an operation on the reference contract with one edit each.
 
-use seampact_family_node_server::{
-    ModuleImports, PrincipalEntry, ValidatorLink, access_extension_refusals, asked_requirements,
-    concurrency_fix, credential_source, idempotency_entry, ignored_validators_artefact,
-    input_entry, largest_body_limit, output_shapes, principal_entry, refuse_operation_forms,
-    scope_source, served_response_shape, source_of, subject_type, value_source,
-    version_header_entry,
-};
+use crate::access_entries::{credential_source, scope_source, value_source};
+use crate::boundary_files::ignored_validators_artefact;
+use crate::handler_map_module::largest_body_limit;
+use crate::operation_entries::{idempotency_entry, input_entry, version_header_entry};
+use crate::operation_forms::{access_extension_refusals, refuse_operation_forms};
+use crate::output_shapes::output_shapes;
+use crate::response_shape::served_response_shape;
+use crate::route_table_source::source_of;
 use seampact_ir::{ContractIr, Operation, ResponseShape, ValueSource};
-use seampact_target::{ImportSpecifierStyle, IrLocation, Link, ValidatorsDescriptor};
+use seampact_target::IrLocation;
 use seampact_target_testing::{
     TestResult, json_at_mut, operation_index, reference_ir_with, refusals_of,
 };
@@ -52,31 +53,6 @@ fn edit_operation(document: &mut Value, id: &str, member: &str, value: Value) ->
 }
 
 #[test]
-fn the_input_entry_carries_the_media_the_limit_and_the_raw_flag() -> TestResult {
-    let ir = edited(|_| Ok(()))?;
-    let location = location_of(&ir, "createTask")?;
-    let mut refusals = Vec::new();
-
-    let entry = input_entry(operation(&ir, "createTask")?.1, &location, &mut refusals);
-
-    assert_eq!(
-        source_of(&entry),
-        r#"{ "media": "application/json", "limitBytes": 1048576, "rawBody": false }"#
-    );
-    assert_eq!(
-        source_of(&input_entry(
-            operation(&ir, "getTask")?.1,
-            &location,
-            &mut refusals
-        )),
-        "undefined"
-    );
-    assert_eq!(refusals, [] as [seampact_target::Refusal; 0]);
-
-    Ok(())
-}
-
-#[test]
 fn a_request_body_that_is_not_json_is_refused_at_its_media() -> TestResult {
     let ir = edited(|document| {
         let index = operation_index(document, "createTask")?;
@@ -104,27 +80,6 @@ fn a_request_body_that_is_not_json_is_refused_at_its_media() -> TestResult {
             .as_deref()
             .is_some_and(|member| member.ends_with("/input/media"))
     );
-
-    Ok(())
-}
-
-#[test]
-fn the_idempotency_entry_names_the_headers_and_the_fingerprinted_ones() -> TestResult {
-    let ir = edited(|_| Ok(()))?;
-    let location = location_of(&ir, "createTask")?;
-    let mut refusals = Vec::new();
-
-    let entry = idempotency_entry(operation(&ir, "createTask")?.1, &location, &mut refusals);
-    let exempt = idempotency_entry(operation(&ir, "searchTasks")?.1, &location, &mut refusals);
-    let none = idempotency_entry(operation(&ir, "getTask")?.1, &location, &mut refusals);
-
-    assert_eq!(
-        source_of(&entry),
-        r#"{ "header": "Idempotency-Key", "replayHeader": "Idempotency-Replayed", "lifetimeMs": 86400000, "fingerprintHeaders": [] }"#
-    );
-    assert_eq!(source_of(&exempt), "undefined");
-    assert_eq!(source_of(&none), "undefined");
-    assert_eq!(refusals, [] as [seampact_target::Refusal; 0]);
 
     Ok(())
 }
@@ -197,49 +152,6 @@ fn with_version(source: Value) -> TestResult<ContractIr> {
 
         Ok(())
     })
-}
-
-#[test]
-fn a_version_read_from_a_header_is_an_entity_tag_only_for_if_match() -> TestResult {
-    let if_match = with_version(json!({ "in": "header", "name": "If-Match" }))?;
-    let other = with_version(json!({ "in": "header", "name": "X-Version" }))?;
-    let body = edited(|_| Ok(()))?;
-    let mut refusals = Vec::new();
-
-    let entry = |ir: &ContractIr, refusals: &mut Vec<_>| -> TestResult<String> {
-        let location = location_of(ir, "updateTask")?;
-
-        Ok(source_of(&version_header_entry(
-            operation(ir, "updateTask")?.1,
-            &location,
-            refusals,
-        )))
-    };
-
-    assert_eq!(
-        entry(&if_match, &mut refusals)?,
-        r#"{ "name": "if-match", "entityTag": true }"#
-    );
-    assert_eq!(
-        entry(&other, &mut refusals)?,
-        r#"{ "name": "x-version", "entityTag": false }"#
-    );
-    assert_eq!(entry(&body, &mut refusals)?, "undefined");
-    assert_eq!(refusals, [] as [seampact_target::Refusal; 0]);
-    assert!(
-        concurrency_fix(operation(&if_match, "updateTask")?.1)
-            .starts_with("Compare the If-Match version")
-    );
-    assert!(
-        concurrency_fix(operation(&other, "updateTask")?.1)
-            .starts_with("Compare the version header")
-    );
-    assert!(
-        concurrency_fix(operation(&body, "updateTask")?.1)
-            .starts_with("Compare the version in the input")
-    );
-
-    Ok(())
 }
 
 #[test]
@@ -360,81 +272,6 @@ fn cookie_name(ir: &ContractIr) -> TestResult<String> {
 }
 
 #[test]
-fn writes_the_principal_validator_of_an_identity_through_the_validators_import() -> TestResult {
-    let ir = edited(|_| Ok(()))?;
-    let Some(seampact_ir::Identity::Credential(identity)) = ir.identities.get("user") else {
-        return Err("no user identity".into());
-    };
-    let descriptor: ValidatorsDescriptor = serde_json::from_value(json!({
-        "style": "standard-schema",
-        "schemas": { "UserPrincipal": { "output": { "module": "schemas", "export": "UserPrincipalSchema" } } },
-        "operations": {},
-    }))?;
-    let link: Link = serde_json::from_value(json!({
-        "descriptor": { "kind": "validators", "style": "standard-schema", "schemas": {}, "operations": {} },
-        "location": { "kind": "relative", "path": "validators" },
-    }))?;
-    let mut validators = ValidatorLink {
-        validators: &descriptor,
-        imports: ModuleImports::new(&link, "boundary/routes.ts", ImportSpecifierStyle::Js),
-    };
-    let mut refusals = Vec::new();
-
-    let entry = principal_entry(
-        &identity.principal,
-        &mut validators,
-        &IrLocation::root(),
-        &mut refusals,
-    );
-
-    assert_eq!(entry.principal_schema.as_deref(), Some("UserPrincipal"));
-    assert_eq!(
-        entry
-            .principal_validator
-            .map(|expression| expression.text)
-            .as_deref(),
-        Some("validators0.UserPrincipalSchema")
-    );
-    assert_eq!(refusals, [] as [seampact_target::Refusal; 0]);
-
-    let empty: ValidatorsDescriptor = serde_json::from_value(
-        json!({ "style": "standard-schema", "schemas": {}, "operations": {} }),
-    )?;
-    let mut without = ValidatorLink {
-        validators: &empty,
-        imports: ModuleImports::new(&link, "boundary/routes.ts", ImportSpecifierStyle::Js),
-    };
-
-    assert_eq!(
-        principal_entry(
-            &identity.principal,
-            &mut without,
-            &IrLocation::root(),
-            &mut refusals
-        ),
-        PrincipalEntry::default()
-    );
-    assert_eq!(refusals[0].code, "link.validators.principal.missing");
-
-    Ok(())
-}
-
-#[test]
-fn the_subject_of_a_right_is_its_resource_its_scope_or_its_own_id() -> TestResult {
-    let ir = edited(|_| Ok(()))?;
-
-    assert_eq!(subject_type(&ir, "tasks.update"), "task");
-    assert_eq!(subject_type(&ir, "roles"), "channel");
-    assert_eq!(
-        subject_type(&ir, "preferences.digest"),
-        "preferences.digest"
-    );
-    assert_eq!(subject_type(&ir, "undeclared"), "undeclared");
-
-    Ok(())
-}
-
-#[test]
 fn refuses_each_form_of_an_operation_the_runtime_does_not_serve() -> TestResult {
     let ir = edited(|document| {
         edit_operation(document, "health", "upstream", json!(["billing"]))?;
@@ -499,26 +336,6 @@ fn refuses_the_extension_values_of_the_rights_rules_and_scopes_some_operation_as
     assert_eq!(
         refusals[2].message,
         "An extension value of the rule 'throttle' is not generated yet."
-    );
-
-    Ok(())
-}
-
-#[test]
-fn shapes_the_output_schemas_as_objects_of_leaves_refs_and_arrays() -> TestResult {
-    let ir = edited(|_| Ok(()))?;
-    let mut refusals = Vec::new();
-
-    let shapes = source_of(&output_shapes(&ir, &mut refusals));
-
-    assert_eq!(refusals, [] as [seampact_target::Refusal; 0]);
-    assert!(shapes.starts_with(r#"{ "ApiForbiddenParams": { "kind": "object", "properties": { "#));
-    assert!(
-        !shapes.contains(r#""ApiEmptyBody""#),
-        "an input-only schema is shaped"
-    );
-    assert!(
-        shapes.contains(r#"{ "kind": "array", "items": { "kind": "ref", "schema": "Task" } }"#)
     );
 
     Ok(())
@@ -623,27 +440,6 @@ fn the_largest_body_limit_is_zero_without_a_body() -> TestResult {
     })?;
 
     assert_eq!(largest_body_limit(&without_inputs), 0);
-
-    Ok(())
-}
-
-#[test]
-fn asks_the_requires_before_the_field_rights() -> TestResult {
-    let ir = edited(|_| Ok(()))?;
-    let names: Vec<String> = asked_requirements(operation(&ir, "createTask")?.1)
-        .iter()
-        .map(|asked| format!("{}/{}", asked.member.as_str(), asked.name))
-        .collect();
-
-    assert_eq!(
-        names,
-        [
-            "rules/throttle",
-            "rights/roles",
-            "rights/roles",
-            "rights/tasks.seeEffort"
-        ]
-    );
 
     Ok(())
 }

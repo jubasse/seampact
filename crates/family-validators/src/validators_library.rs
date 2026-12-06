@@ -11,6 +11,7 @@ use seampact_target::{
 
 use crate::layout::validators_descriptor;
 use crate::rules_option::{ValidatorsOptions, parse_validators_options};
+use crate::shared_generation::{ValidatorsRendering, generate_shared_validators};
 
 /// The declaration kinds a validators target reads.
 const KINDS: &[&str] = &["httpOperation"];
@@ -20,6 +21,16 @@ pub const VALIDATORS_ARTEFACT: ArtefactId = ArtefactId::new("validators");
 
 /// The artefacts an app config can switch: the validators, on by default.
 const ARTEFACTS: &[ArtefactDeclaration] = &[ArtefactDeclaration::on(VALIDATORS_ARTEFACT)];
+
+/// How a library writes its files: the shared skeleton over its renderers, or a skeleton of its
+/// own.
+#[derive(Debug, Clone, Copy)]
+pub enum ValidatorsGeneration {
+    /// The shared skeleton of schema modules, operation input module, checks, support and index.
+    Shared(ValidatorsRendering),
+    /// A library whose files do not follow that skeleton writes them itself.
+    Own(fn(&GenerateInput<'_, ValidatorsOptions>) -> Result<Generated, TargetFailure>),
+}
 
 /// What a validators library sets, as data.
 #[derive(Debug, Clone, Copy)]
@@ -32,8 +43,8 @@ pub struct ValidatorsLibrary {
     pub provided: &'static [(LinkKind, LinkStyle)],
     /// Plans the export names of the api; a library that limits wire names plans them within it.
     pub plan_layout: fn(&ContractIr) -> Result<ValidatorsLayout, TargetFailure>,
-    /// Writes the files of one api when the artefact is on.
-    pub generate: fn(&GenerateInput<'_, ValidatorsOptions>) -> Result<Generated, TargetFailure>,
+    /// How the library writes the files of one api when the artefact is on.
+    pub generation: ValidatorsGeneration,
 }
 
 /// The metadata of a validators target: it reads the declaration kinds of an HTTP api and
@@ -92,7 +103,10 @@ impl TargetDefinition for ValidatorsTarget {
         &self,
         input: &GenerateInput<'_, ValidatorsOptions>,
     ) -> Result<Generated, TargetFailure> {
-        (self.library.generate)(input)
+        match &self.library.generation {
+            ValidatorsGeneration::Shared(rendering) => generate_shared_validators(input, rendering),
+            ValidatorsGeneration::Own(generate) => generate(input),
+        }
     }
 
     fn describe(

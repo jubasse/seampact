@@ -166,3 +166,6 @@ pub fn response_header_value(entry: &ResponseHeaderEntry) -> SourceValue {
         ]),
     }
 }
+
+#[cfg(test)]
+mod tests;

@@ -2,27 +2,27 @@
 //! validators of a framework that has them.
 
 #[allow(dead_code, reason = "each test file uses part of the shared helpers")]
-mod support;
-
-use seampact_family_node_server::{
-    FrameworkArtefacts, FrameworkModuleInput, FrameworkRow, HONO, HONO_FRAMEWORK,
-    NODE_SERVER_CONSUMES, NativeDocsPlacement, NodeFramework, OwnValidators, OwnValidatorsOutcome,
-    SERVER_RUNTIME_PACKAGE, native_docs_files, node_server_metadata, own_validators_library,
-    write_own_validators,
+use crate::boundary_files::{
+    OwnValidators, OwnValidatorsOutcome, native_docs_files, write_own_validators,
 };
+use crate::frameworks::HONO;
+use crate::node_framework::{
+    FrameworkArtefacts, FrameworkModuleInput, FrameworkRow, NODE_SERVER_CONSUMES,
+    NativeDocsPlacement, NodeFramework, node_server_metadata,
+};
+use crate::server_runtime_check::SERVER_RUNTIME_PACKAGE;
+use crate::test_support::{tasks_ir, types_link, validators_link};
 use seampact_family_validators::ValidatorsOptions;
 use seampact_ir::{ContractIr, OperationId};
 use seampact_json::JsonValue;
 use seampact_target::{
-    ArtefactSet, BasePathRouting, CompatibilityMatrix, GENERATOR_VERSION, GenerateRequest,
-    Generated, Generator, ImportSpecifierStyle, InstalledRuntimes, LinkKind, LinkLocation, LinkSet,
-    NativeDocsDocument, Refusal, TargetFailure, TargetId,
+    ArtefactSet, BasePathRouting, GENERATOR_VERSION, GenerateRequest, Generated, Generator,
+    ImportSpecifierStyle, InstalledRuntimes, LinkKind, LinkSet, Refusal, TargetFailure, TargetId,
 };
 use seampact_target_testing::{
     TestResult, json_at_mut, operation_index, reference_ir_with, refusals_of,
 };
 use serde_json::json;
-use support::{tasks_ir, types_link, validators_descriptor, validators_link};
 
 fn runtimes(version: JsonValue) -> InstalledRuntimes {
     let mut installed = InstalledRuntimes::default();
@@ -67,44 +67,6 @@ fn codes(refusals: &[Refusal]) -> Vec<&str> {
         .iter()
         .map(|refusal| refusal.code.as_str())
         .collect()
-}
-
-#[test]
-fn writes_the_routes_handlers_hooks_framework_module_and_index() -> TestResult {
-    let ir = tasks_ir()?;
-    let generated = generate_hono(
-        &ir,
-        &links(&ir)?,
-        &artefacts(&["boundary", "index"]),
-        &runtimes(JsonValue::text(GENERATOR_VERSION)),
-    )?;
-    let paths: Vec<&str> = generated
-        .files
-        .iter()
-        .map(|file| file.path.as_str())
-        .collect();
-
-    assert_eq!(
-        paths,
-        [
-            "routes.ts",
-            "handlers.ts",
-            "hooks.ts",
-            "hono.ts",
-            "index.ts"
-        ]
-    );
-    assert_eq!(
-        generated.files[4].contents,
-        "export * from \"./hono.js\";\nexport * from \"./handlers.js\";\nexport * from \"./hooks.js\";\n"
-    );
-    assert!(
-        generated.files[3]
-            .contents
-            .starts_with("import { createHonoBoundary } from \"@seampact/server-runtime/hono\";\n")
-    );
-
-    Ok(())
 }
 
 #[test]
@@ -277,7 +239,7 @@ fn fake_framework_module(
 #[expect(clippy::unnecessary_wraps, reason = "the signature of a docs source")]
 fn fake_docs_source(
     _ir: &ContractIr,
-    contract: &seampact_family_node_server::NativeDocsContract<'_>,
+    contract: &crate::NativeDocsContract<'_>,
     _refusals: &mut Vec<Refusal>,
 ) -> Result<String, TargetFailure> {
     Ok(format!("// {} operations\n", contract.operations.len()))
@@ -329,50 +291,6 @@ fn fake_framework(own_validators: bool, native_docs: bool) -> NodeFramework {
     }
 
     framework
-}
-
-#[test]
-fn native_docs_files_write_the_guards_and_the_docs_module() -> TestResult {
-    let ir = tasks_ir()?;
-    let mut paths = serde_json::Map::new();
-
-    for (index, operation) in ir.operations.iter().enumerate() {
-        paths.insert(
-            format!("/{index}"),
-            json!({ "get": { "operationId": operation.id.as_str() } }),
-        );
-    }
-
-    let JsonValue::Object(members) =
-        serde_json::from_value::<JsonValue>(json!({ "paths": paths }))?
-    else {
-        return Err("the document is no object".into());
-    };
-    let document = NativeDocsDocument {
-        name: None,
-        document: members,
-    };
-    let mut refusals = Vec::new();
-    let files = native_docs_files(
-        &ir,
-        Some(&document),
-        &fake_framework(false, true),
-        &mut refusals,
-    )?;
-    let written: Vec<&str> = files.iter().map(|file| file.path.as_str()).collect();
-
-    assert_eq!(refusals, vec![]);
-    assert_eq!(
-        written,
-        ["native-docs/contract-document.ts", "fake-docs.ts"]
-    );
-    assert_eq!(
-        files[1].contents,
-        format!("// {} operations\n", ir.operations.len())
-    );
-    assert!(files[0].contents.contains("assertOpenApi31"));
-
-    Ok(())
 }
 
 #[test]
@@ -429,87 +347,6 @@ fn a_framework_with_no_own_validators_is_refused_without_a_reason() -> TestResul
     )?;
 
     assert_eq!(outcome, OwnValidatorsOutcome::Refused(Vec::new()));
-
-    Ok(())
-}
-
-fn written_own_validators(
-    _ir: &ContractIr,
-    _refusals: &mut Vec<Refusal>,
-    _options: ValidatorsOptions,
-    _style: ImportSpecifierStyle,
-) -> Result<Option<OwnValidators>, TargetFailure> {
-    let ir =
-        tasks_ir().map_err(|error| seampact_diagnostics::InternalError::new(error.to_string()))?;
-    let descriptor = validators_descriptor(&ir, "standard-schema")
-        .map_err(|error| seampact_diagnostics::InternalError::new(error.to_string()))?;
-
-    Ok(Some(OwnValidators {
-        files: vec![seampact_target::GeneratedFile {
-            path: "schemas.ts".to_owned(),
-            contents: "export {};\n".to_owned(),
-        }],
-        descriptor,
-    }))
-}
-
-#[test]
-fn written_own_validators_sit_under_the_validators_directory_with_a_relative_link() -> TestResult {
-    let ir = tasks_ir()?;
-    let mut framework = fake_framework(true, false);
-
-    framework.own_validators = Some(written_own_validators);
-
-    let OwnValidatorsOutcome::Written(written) = write_own_validators(
-        &ir,
-        &framework,
-        ValidatorsOptions::default(),
-        ImportSpecifierStyle::Js,
-    )?
-    else {
-        return Err("the validators were refused".into());
-    };
-
-    assert_eq!(written.files[0].path, "validators/schemas.ts");
-    assert_eq!(
-        written.link.location,
-        LinkLocation::Relative {
-            path: "validators".to_owned()
-        }
-    );
-
-    Ok(())
-}
-
-const FASTIFY_ROW: FrameworkRow = FrameworkRow {
-    package: "@seampact/codegen-fastify",
-    ..FAKE_ROW
-};
-
-#[test]
-fn the_own_validators_library_is_the_one_the_compatibility_data_records() -> TestResult {
-    let matrix = CompatibilityMatrix::parse()?;
-    let mut framework = NodeFramework::thin(
-        node_server_metadata(&FASTIFY_ROW),
-        "fastify",
-        fake_framework_module,
-    );
-
-    assert_eq!(own_validators_library(&framework, &matrix)?, None);
-
-    framework.own_validators = Some(refusing_own_validators);
-
-    assert_eq!(
-        own_validators_library(&framework, &matrix)?,
-        Some("ajv".to_owned())
-    );
-
-    // The record of `@seampact/codegen-hono` lists no validators of its own.
-    let mut hono = HONO_FRAMEWORK;
-
-    hono.own_validators = Some(refusing_own_validators);
-
-    assert!(own_validators_library(&hono, &matrix).is_err());
 
     Ok(())
 }

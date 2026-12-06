@@ -2,18 +2,19 @@
 //! the wrapper that reads the `reply` option and hands the entry to the one that serves it.
 
 use seampact_family_node_server::{
-    FrameworkArtefacts, FrameworkModuleInput, FrameworkRow, HandlerParameters,
-    NODE_SERVER_CONSUMES, NativeDocsPlacement, NodeFramework, NodeServer, node_server_metadata,
+    AcceptedNodeServerOptions, FrameworkArtefacts, FrameworkModuleInput, FrameworkRow,
+    HandlerParameters, NODE_SERVER_CONSUMES, NativeDocsPlacement, NodeFramework, NodeServer,
+    node_server_metadata,
 };
 use seampact_json::JsonValue;
 use seampact_target::{
-    BasePathRouting, DescriptorSet, GenerateRequest, Generated, Generator, Refusal, TargetFailure,
-    TargetId, TargetMetadata,
+    BasePathRouting, DescriptorSet, GenerateRequest, Generated, Generator, Refusal,
+    TargetDefinition, TargetFailure, TargetId, TargetMetadata,
 };
 
 use crate::nestjs_docs_module::{NESTJS_DOCS_MODULE, nestjs_docs_module_source};
 use crate::nestjs_module::{NESTJS_MODULE, nestjs_module_source};
-use crate::nestjs_options::{ReplyMode, parse_nestjs_options, without_reply_option};
+use crate::nestjs_options::{REPLY_KEY, ReplyMode, check_reply_option, selected_reply_mode};
 use crate::refusal_code;
 
 /// The `NestJS` target reads the validator styles the compatibility data records for it, Standard
@@ -62,6 +63,12 @@ const fn nestjs_framework(
             docs_source: nestjs_docs_module_source,
         }),
         handler_parameters: HandlerParameters::InputThenDecorated,
+        accepted_options: AcceptedNodeServerOptions {
+            compression: false,
+            rules: false,
+            target_keys: &[REPLY_KEY],
+        },
+        check_own_options: Some(check_reply_option),
         ..NodeFramework::thin(
             node_server_metadata(&NESTJS_ROW),
             NESTJS_MODULE,
@@ -79,13 +86,13 @@ static NESTJS_INTERCEPTOR: NodeServer = NodeServer {
 };
 
 /// The `NestJS` target: its own option `reply` picks the Node server target whose `nestjs` module
-/// passes that reply mode to the boundary.
+/// passes that reply mode to the boundary. That target reads every option, `reply` included, once.
 #[derive(Debug)]
 pub struct NestjsTarget;
 
 impl NestjsTarget {
-    fn served_by(reply: ReplyMode) -> &'static NodeServer {
-        match reply {
+    fn served_by(options: Option<&JsonValue>) -> &'static NodeServer {
+        match selected_reply_mode(options) {
             ReplyMode::Handler => &NESTJS_HANDLER,
             ReplyMode::Interceptor => &NESTJS_INTERCEPTOR,
         }
@@ -98,21 +105,21 @@ impl Generator for NestjsTarget {
     }
 
     fn generate(&self, request: &GenerateRequest<'_>) -> Result<Generated, TargetFailure> {
-        let options = parse_nestjs_options(request.options())?;
-        let without_reply = request.options().map(without_reply_option);
-
-        Self::served_by(options.reply).generate(&request.with_options(without_reply.as_ref()))
+        Generator::generate(Self::served_by(request.options()), request)
     }
 
+    // The generic describe reads no options of a target that provides nothing; this one refuses
+    // them, as `generate` does.
     fn describe(
         &self,
         ir: &seampact_ir::ContractIr,
         options: &JsonValue,
     ) -> Result<DescriptorSet, TargetFailure> {
-        let parsed = parse_nestjs_options(Some(options))?;
-        let without_reply = without_reply_option(options);
+        let served = Self::served_by(Some(options));
 
-        Self::served_by(parsed.reply).describe(ir, &without_reply)
+        TargetDefinition::parse_options(served, Some(options))?;
+
+        Generator::describe(served, ir, options)
     }
 }
 

@@ -488,3 +488,6 @@ fn cache_entry(operation: &Operation) -> SourceValue {
         ("vary", SourceValue::List(vary)),
     ])
 }
+
+#[cfg(test)]
+mod tests;

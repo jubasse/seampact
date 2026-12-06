@@ -128,3 +128,6 @@ pub fn source_of(value: &SourceValue) -> String {
         }
     }
 }
+
+#[cfg(test)]
+mod tests;

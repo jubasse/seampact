@@ -2,7 +2,6 @@
 //! per operation, the shared `yup-support` module, and the `validators` descriptor the other
 //! targets link to.
 
-mod generate;
 mod layout;
 mod module_rendering;
 mod operation_input;

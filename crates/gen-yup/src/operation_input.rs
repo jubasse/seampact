@@ -1,14 +1,12 @@
 //! The yup input validator of each planned operation, a Standard Schema over a `yup.object` of
 //! its request members.
 
-use seampact_family_validators::{NamespaceImport, RulesMode, schema_module};
+use seampact_family_validators::{LibraryModuleSource, NamespaceImport, RulesMode, schema_module};
 use seampact_plan::SchemaDirection;
 use seampact_plan::validators::{BodyPlan, OperationInputPlan};
 use seampact_target::TargetFailure;
 
-use crate::module_rendering::{
-    INPUT_SCHEMAS_NAMESPACE, ModuleRendering, SchemaReference, YupModuleSource,
-};
+use crate::module_rendering::{INPUT_SCHEMAS_NAMESPACE, ModuleRendering, SchemaReference};
 use crate::validator_expression::{field_members, object_expression, validator_expression};
 use crate::yup_support::STANDARD_SCHEMA_OF;
 
@@ -20,7 +18,7 @@ use crate::yup_support::STANDARD_SCHEMA_OF;
 pub fn operation_input_module_source(
     plans: &[OperationInputPlan],
     rules: RulesMode,
-) -> Result<YupModuleSource, TargetFailure> {
+) -> Result<LibraryModuleSource, TargetFailure> {
     let mut rendering = ModuleRendering::new(rules, SchemaReference::InputNamespace);
     let mut declarations: Vec<String> = Vec::new();
 

@@ -204,3 +204,6 @@ pub fn query_rule(
         ("decoding", SourceValue::text(decoding)),
     ])
 }
+
+#[cfg(test)]
+mod tests;

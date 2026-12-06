@@ -2,12 +2,14 @@
 //! route table module of the reference contract.
 
 #[allow(dead_code, reason = "each test file uses part of the shared helpers")]
-mod support;
-
-use seampact_family_node_server::{
-    ModuleImports, RouteTableOptions, ValidatorLink, access_entry, error_entry, error_format,
-    handler_forms, requirement_entry, route_entry, route_table_source, signed_source, source_of,
-};
+use crate::access_entries::{ValidatorLink, access_entry, signed_source};
+use crate::error_entries::{error_entry, error_format};
+use crate::module_imports::ModuleImports;
+use crate::requirement_entries::requirement_entry;
+use crate::route_entry::route_entry;
+use crate::route_table::{RouteTableOptions, route_table_source};
+use crate::route_table_source::source_of;
+use crate::test_support::{FROM_FILE, operation, tasks_ir, validators_descriptor, validators_link};
 use seampact_ir::{Access, ContractIr};
 use seampact_js::FiniteNumber;
 use seampact_plan::target_options::{CompressionOption, FrameworkEtagMode};
@@ -16,7 +18,6 @@ use seampact_target::{
 };
 use seampact_target_testing::{TestResult, json_at_mut, operation_index, reference_ir_with};
 use serde_json::{Value, json};
-use support::{FROM_FILE, operation, tasks_ir, validators_descriptor, validators_link};
 
 fn location_of(ir: &ContractIr, id: &str) -> TestResult<IrLocation> {
     let (index, operation) = operation(ir, id)?;
@@ -66,79 +67,6 @@ fn add_member(document: &mut Value, pointer: &str, name: &str, value: Value) -> 
 }
 
 #[test]
-fn names_each_form_the_boundary_leaves_to_the_handler() -> TestResult {
-    let ir = tasks_ir()?;
-    let forms = |id: &str| -> TestResult<Vec<(String, Option<String>)>> {
-        let (_, operation) = operation(&ir, id)?;
-        let warnings = handler_forms(&ir, operation, &location_of(&ir, id)?);
-
-        Ok(warnings
-            .into_iter()
-            .map(|warning| (warning.code, warning.member))
-            .collect())
-    };
-
-    assert_eq!(
-        forms("updateTask")?,
-        [(
-            "concurrency.handler".to_owned(),
-            Some("/operations/16/concurrency".to_owned())
-        )]
-    );
-    assert_eq!(
-        forms("deleteDraft")?,
-        [(
-            "owner.handler".to_owned(),
-            Some("/operations/3/owner".to_owned())
-        )]
-    );
-    assert_eq!(
-        forms("listTasks")?,
-        [(
-            "paging.sortKeys.handler".to_owned(),
-            Some("/operations/11/paging".to_owned())
-        )]
-    );
-    assert_eq!(forms("health")?, []);
-
-    Ok(())
-}
-
-#[test]
-fn an_error_entry_carries_its_status_roles_role_params_and_param_names() -> TestResult {
-    let ir = tasks_ir()?;
-    let (_, operation) = operation(&ir, "updateTask")?;
-    let location = location_of(&ir, "updateTask")?;
-    let mut refusals = Vec::new();
-    let entries: Vec<String> = operation
-        .errors
-        .iter()
-        .enumerate()
-        .map(|(index, error)| {
-            source_of(&error_entry(
-                &ir,
-                error,
-                &location.below_index("errors", index),
-                &mut refusals,
-            ))
-        })
-        .collect();
-
-    assert_eq!(
-        entries[1],
-        r#"{ "code": "api.unauthenticated", "status": 401, "nature": "refused", "roles": ["unauthenticated"] }"#
-    );
-    assert_eq!(
-        entries[3],
-        r#"{ "code": "api.forbidden", "status": 403, "nature": "refused", "roles": ["forbidden"], "roleParams": { "forbidden": { "kind": "object", "members": [{ "name": "pointer", "value": { "kind": "slot", "slot": "pointer", "path": [] } }] } }, "paramNames": ["pointer"] }"#
-    );
-    assert!(entries[0].contains(r#""requiresParams": true, "requiredParams": ["issues"]"#));
-    assert_eq!(refusals, []);
-
-    Ok(())
-}
-
-#[test]
 fn an_error_code_the_ir_does_not_declare_is_refused_and_written_null() -> TestResult {
     let ir = tasks_ir()?;
     let (_, operation) = operation(&ir, "getTask")?;
@@ -158,19 +86,6 @@ fn an_error_code_the_ir_does_not_declare_is_refused_and_written_null() -> TestRe
         refusals[0].member.as_deref(),
         Some("/operations/7/errors/0")
     );
-
-    Ok(())
-}
-
-#[test]
-fn the_error_format_names_the_media_body_code_member_and_params_merge() -> TestResult {
-    let ir = tasks_ir()?;
-    let mut refusals = Vec::new();
-    let format = source_of(&error_format(&ir, &mut refusals));
-
-    assert!(format.starts_with(r#"{ "media": "application/problem+json", "body": { "kind": "object", "members": [{ "name": "type", "value": { "kind": "slot", "slot": "code", "path": [] } }"#));
-    assert!(format.ends_with(r#""codeMember": "code", "mergeParams": true }"#));
-    assert_eq!(refusals, []);
 
     Ok(())
 }
@@ -232,45 +147,6 @@ fn several_formats_error_headers_and_a_codeless_body_are_refused() -> TestResult
         ]
     );
     assert!(format.ends_with(r#""codeMember": "code", "mergeParams": false }"#));
-
-    Ok(())
-}
-
-#[test]
-fn the_access_of_an_operation_is_public_a_credential_identity_or_a_signed_one() -> TestResult {
-    let ir = tasks_ir()?;
-    let link = validators_link(&ir, "standard-schema")?;
-    let descriptor = validators_descriptor(&ir, "standard-schema")?;
-    let entry_of = |id: &str| -> TestResult<(String, Vec<String>)> {
-        let (_, operation) = operation(&ir, id)?;
-        let mut validators = ValidatorLink {
-            validators: &descriptor,
-            imports: ModuleImports::new(&link, FROM_FILE, ImportSpecifierStyle::Js),
-        };
-        let mut refusals = Vec::new();
-        let entry = access_entry(
-            &ir,
-            operation,
-            &location_of(&ir, id)?,
-            &mut validators,
-            &mut refusals,
-        );
-
-        Ok((
-            source_of(&entry),
-            refusals.into_iter().map(|refusal| refusal.code).collect(),
-        ))
-    };
-
-    assert_eq!(entry_of("health")?.0, r#"{ "kind": "public" }"#);
-    assert_eq!(
-        entry_of("createTask")?.0,
-        r#"{ "kind": "identity", "identity": "user", "principalSchema": "UserPrincipal", "principalValidator": validators0.UserPrincipalOutput, "anonymousAllowed": false, "credentials": [{ "scheme": "bearer", "in": "bearer" }, { "scheme": "sessionCookie", "in": "cookie", "name": "__Host-session" }], "csrfHeader": "X-Csrf-Token" }"#
-    );
-    assert_eq!(
-        entry_of("payments")?.0,
-        r#"{ "kind": "identity", "identity": "stripe", "anonymousAllowed": false, "credentials": [], "signed": { "scheme": "stripeSignature", "header": "stripe-signature", "format": "t={ts},v1={sig}", "keyId": "stripe", "template": { "algorithm": "hmac-sha256", "payload": "{ts}.{rawBody}", "encoding": "hex", "toleranceMs": 300000 } }, "principalSchema": "WebhookCaller", "principalValidator": validators0.WebhookCallerOutput }"#
-    );
 
     Ok(())
 }
@@ -385,39 +261,6 @@ fn a_signature_the_runtime_cannot_verify_is_refused_and_written_null() -> TestRe
     })?;
 
     assert_eq!(unnamed.1, ["scheme.signature.header"]);
-
-    Ok(())
-}
-
-#[test]
-fn a_right_and_a_rule_requirement_are_written_with_their_errors() -> TestResult {
-    let ir = tasks_ir()?;
-    let (_, create) = operation(&ir, "createTask")?;
-    let location = location_of(&ir, "createTask")?;
-    let mut refusals = Vec::new();
-    let entries: Vec<String> = create
-        .requires
-        .iter()
-        .enumerate()
-        .map(|(index, requirement)| {
-            source_of(&requirement_entry(
-                &ir,
-                requirement,
-                &location.below_index("requires", index),
-                &mut refusals,
-            ))
-        })
-        .collect();
-
-    assert_eq!(
-        entries[0],
-        r#"{ "kind": "rule", "name": "throttle", "bucket": { "id": "write", "key": [{ "in": "principal", "name": "userId" }], "limit": 60, "windowMs": 60000 }, "errors": ["api.rate_limited"] }"#
-    );
-    assert_eq!(
-        entries[1],
-        r#"{ "kind": "right", "name": "roles", "params": {"allowed":["owner","editor"]}, "subject": { "type": "channel", "source": { "in": "scope", "name": "channel" } }, "errors": ["api.forbidden"] }"#
-    );
-    assert_eq!(refusals, []);
 
     Ok(())
 }

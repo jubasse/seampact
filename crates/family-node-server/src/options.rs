@@ -396,3 +396,9 @@ fn refuse_unknown_option(key: &str, known_keys: &[&str]) -> Refusal {
     )
     .with_member(IrLocation::root().below(&[key]).member)
 }
+
+#[cfg(test)]
+mod tests;
+
+#[cfg(test)]
+mod value_readers_tests;

@@ -1,6 +1,6 @@
 //! The zod validators of the schemas planned in one direction, in the plan's dependency order.
 
-use seampact_family_validators::{ModuleSource, RulesMode};
+use seampact_family_validators::{LibraryModuleSource, ModuleSource, RulesMode};
 use seampact_plan::validators::SchemaPlan;
 use seampact_target::TargetFailure;
 
@@ -14,7 +14,7 @@ use crate::validator_expression::{SchemaReference, ZodRenderContext, object_expr
 pub fn schema_module_source(
     plans: &[SchemaPlan],
     rules: RulesMode,
-) -> Result<ModuleSource, TargetFailure> {
+) -> Result<LibraryModuleSource, TargetFailure> {
     let mut context = ZodRenderContext::new(rules, SchemaReference::Bare);
     let mut declarations: Vec<String> = Vec::new();
 
@@ -28,9 +28,9 @@ pub fn schema_module_source(
 
     let (wire_checks, _) = context.into_used();
 
-    Ok(ModuleSource {
+    Ok(LibraryModuleSource::without_support(ModuleSource {
         declarations,
         wire_checks,
         namespaces: Vec::new(),
-    })
+    }))
 }

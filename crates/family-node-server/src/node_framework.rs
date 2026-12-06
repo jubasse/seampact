@@ -3,6 +3,7 @@
 
 use seampact_family_validators::ValidatorsOptions;
 use seampact_ir::{ContractIr, IR_REVISION, IR_VERSION, IrSupport};
+use seampact_json::JsonObject;
 use seampact_target::{
     ArtefactDeclaration, ArtefactId, BasePathRouting, CompatibilityKey, FrameworkRouteCheck,
     ImportSpecifierStyle, LinkKind, LinkNeed, LinkNeeds, LinkStyle, MissingNeed,
@@ -192,6 +193,10 @@ pub struct PlacementEntry<'run> {
     pub mount: &'run str,
 }
 
+/// Reads the keys `accepted_options` lets the framework own from the entry's options and pushes
+/// the refusal of each value it does not take.
+pub type OwnOptionsCheck = fn(&JsonObject, &mut Vec<Refusal>);
+
 /// The refusals of what the entry asks and the placement cannot serve, such as a boot check its
 /// framework gives no hook for; read before any file is written.
 pub type EntryRefusals = fn(&PlacementEntry<'_>) -> Vec<Refusal>;
@@ -215,6 +220,9 @@ pub struct NodeFramework {
     pub own_validators: Option<OwnValidatorsSource>,
     /// What the entry's `options` may name beyond the options every Node server target takes.
     pub accepted_options: AcceptedNodeServerOptions,
+    /// Reads the keys of `accepted_options.target_keys`; the refusals follow those of the options
+    /// every Node server target takes.
+    pub check_own_options: Option<OwnOptionsCheck>,
     /// The refusals of what the entry asks and the placement cannot serve.
     pub entry_refusals: Option<EntryRefusals>,
 }
@@ -240,6 +248,7 @@ impl NodeFramework {
                 rules: false,
                 target_keys: &[],
             },
+            check_own_options: None,
             entry_refusals: None,
         }
     }

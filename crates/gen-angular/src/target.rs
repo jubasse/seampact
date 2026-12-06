@@ -1,19 +1,12 @@
-//! The `angular` target as the registry holds it: its metadata, its options and its files.
+//! The `angular` target as the registry holds it: its row, which sets its metadata, its options
+//! and its files.
 
-use seampact_ir::{IR_REVISION, IR_VERSION, IrSupport};
-use seampact_json::JsonValue;
-use seampact_target::{
-    ArtefactDeclaration, ArtefactId, CompatibilityKey, GenerateInput, Generated, LinkKind,
-    LinkNeed, LinkNeeds, MissingNeed, RefusalCodeLists, TargetDefinition, TargetFailure, TargetId,
-    TargetMetadata, TargetRole,
-};
+use seampact_family_front_queries::{FrontRow, FrontTarget};
+use seampact_target::{ArtefactDeclaration, ArtefactId, MissingNeed, TargetId};
 
 use crate::generate::{QUERIES_ARTEFACT, SERVICE_ARTEFACT, generate_angular_queries};
 use crate::options::{AngularQueryOptions, parse_angular_query_options};
 use crate::refusal_code;
-
-/// The declaration kinds the target reads.
-const KINDS: &[&str] = &["httpOperation"];
 
 /// The artefact `service` needs.
 const NEEDS_QUERIES: &[ArtefactId] = &[QUERIES_ARTEFACT];
@@ -24,54 +17,15 @@ const ARTEFACTS: &[ArtefactDeclaration] = &[
     ArtefactDeclaration::on(SERVICE_ARTEFACT).needing(NEEDS_QUERIES, MissingNeed::Refuse),
 ];
 
-/// What the target reads: the client link, in the styles the compatibility data records.
-const CONSUMED: LinkNeeds = LinkNeeds::new(&[(LinkKind::Client, LinkNeed::from_compatibility())]);
-
-static METADATA: TargetMetadata = TargetMetadata {
+const ANGULAR_ROW: FrontRow<AngularQueryOptions> = FrontRow {
     id: TargetId::new("angular"),
-    role: TargetRole::Client,
-    ir_support: IrSupport {
-        ir_versions: &[IR_VERSION],
-        ir_revision: IR_REVISION,
-        kinds: KINDS,
-        features: &[],
-    },
+    package: "@seampact/codegen-angular",
     artefacts: ARTEFACTS,
-    consumes: CONSUMED,
-    compatibility: Some(CompatibilityKey::Client("@seampact/codegen-angular")),
-    refusal_codes: RefusalCodeLists {
-        own: Some(refusal_code::ALL),
-        shared: &[
-            seampact_family_front_queries::refusal_code::ALL,
-            seampact_plan::refusal_code::ALL,
-        ],
-    },
-    ..TargetMetadata::BASE
+    own_refusal_codes: refusal_code::ALL,
+    parse_options: parse_angular_query_options,
+    generate: generate_angular_queries,
 };
 
-/// The angular target. It reads every type through the `client` link, which the fetch client
-/// provides.
-#[derive(Debug)]
-pub struct AngularTarget;
-
-/// The `angular` target, the instance the registry holds.
-pub static ANGULAR: AngularTarget = AngularTarget;
-
-impl TargetDefinition for AngularTarget {
-    type Options = AngularQueryOptions;
-
-    fn metadata(&self) -> &TargetMetadata {
-        &METADATA
-    }
-
-    fn parse_options(&self, raw: Option<&JsonValue>) -> Result<AngularQueryOptions, TargetFailure> {
-        parse_angular_query_options(raw)
-    }
-
-    fn generate(
-        &self,
-        input: &GenerateInput<'_, AngularQueryOptions>,
-    ) -> Result<Generated, TargetFailure> {
-        generate_angular_queries(input)
-    }
-}
+/// The `angular` target, the instance the registry holds. It reads every type through the `client`
+/// link, which the fetch client provides.
+pub static ANGULAR: FrontTarget<AngularQueryOptions> = FrontTarget::new(ANGULAR_ROW);

@@ -5,7 +5,7 @@ src/server_types.rs#unauthenticated_codes	packages/core/codegen-core/src/node-se
 src/server_types.rs#principal_type	packages/core/codegen-core/src/node-server/server-types.ts#principalType
 src/server_types.rs#handler_access_type	packages/core/codegen-core/src/node-server/server-types.ts#handlerAccessType
 src/server_types.rs#requirement_names	packages/core/codegen-core/src/node-server/server-types.ts#requirementNames
-src/server_types.rs#denial_types	packages/core/codegen-core/src/node-server/server-types.ts#denialTypes
+-	packages/core/codegen-core/src/node-server/server-types.ts#denialTypes	skip: the ported callers write each denial type through `denial_type`, which takes the imports between two calls
 src/type_imports.rs#new	packages/core/codegen-core/src/node-server/server-types.ts#TypeImports.constructor
 src/type_imports.rs#reference	packages/core/codegen-core/src/node-server/server-types.ts#TypeImports.reference
 src/type_imports.rs#lines	packages/core/codegen-core/src/node-server/server-types.ts#TypeImports.lines
@@ -87,7 +87,7 @@ src/boundary_files.rs#boundary_files	packages/core/codegen-core/src/node-server/
 src/frameworks/hono.rs#hono_module_source	packages/targets/codegen-hono/src/hono-module.ts#honoModuleSource
 src/frameworks/express.rs#express_module_source	packages/targets/codegen-express/src/express-module.ts#expressModuleSource
 src/boundary_files.rs#ignored_rules_option	packages/core/codegen-core/src/node-server/boundary-files.ts#ignoredRulesOption
-src/node_server.rs#own_validators_library	packages/core/codegen-core/src/node-server/boundary-files.ts#ownValidatorsLibrary
+-	packages/core/codegen-core/src/node-server/boundary-files.ts#ownValidatorsLibrary	skip: no ported target reads the library the compatibility data records for its own validators
 src/boundary_files.rs#validators_artefact_needed	packages/core/codegen-core/src/node-server/boundary-files.ts#validatorsArtefactNeeded
 src/boundary_files.rs#write_own_validators	packages/core/codegen-core/src/node-server/boundary-files.ts#writeOwnValidators
 src/boundary_files.rs#native_docs_files	packages/core/codegen-core/src/node-server/boundary-files.ts#nativeDocsFiles

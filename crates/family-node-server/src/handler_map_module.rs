@@ -124,3 +124,6 @@ pub fn response_settings_json(options: &NodeServerOptions) -> String {
         ("bodyValidation", JsonValue::Bool(settings.body_validation)),
     ]))
 }
+
+#[cfg(test)]
+mod tests;

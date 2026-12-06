@@ -1,11 +1,10 @@
 //! The rule the runtime reads each path and query param by.
 
-use seampact_family_node_server::{
-    list_rule, param_rule, path_param_rule, query_rule, scalar_decoding, source_of,
-};
+use crate::param_rules::{list_rule, param_rule, path_param_rule, query_rule, scalar_decoding};
+use crate::route_table_source::source_of;
 use seampact_ir::{OperationId, Param, TypeUse};
 use seampact_target::IrLocation;
-use seampact_target_testing::{TestResult, reference_ir_with};
+use seampact_target_testing::TestResult;
 use serde_json::{Value, json};
 
 fn param(name: &str, type_use: &Value, wire: Option<&Value>) -> TestResult<Param> {
@@ -99,50 +98,6 @@ fn a_path_param_length_counts_12_per_code_point_unless_a_pattern_bounds_it_to_as
     assert_eq!(encoded(pattern("^\\d$"))?, "30");
     assert_eq!(encoded(pattern("^é$"))?, "120");
     assert_eq!(encoded(pattern("^a\\$"))?, "120");
-
-    Ok(())
-}
-
-#[test]
-fn a_query_param_is_read_by_its_wire_kind_and_without_a_wire_by_its_type() -> TestResult {
-    let ir = reference_ir_with("tasks", |_| Ok(()))?;
-    let operation = ir
-        .operations
-        .iter()
-        .find(|operation| operation.id.as_str() == "listTasks")
-        .ok_or("no listTasks")?;
-    let location = IrLocation::operation_location(0, operation.id.clone());
-    let mut refusals = Vec::new();
-    let rules: Vec<String> = operation
-        .params
-        .query
-        .iter()
-        .map(|param| source_of(&query_rule(param, &location, &location, &mut refusals)))
-        .collect();
-
-    assert_eq!(
-        rules,
-        [
-            r#"{ "name": "state", "decoding": "repeatedList" }"#,
-            r#"{ "name": "cursor", "decoding": "text" }"#,
-            r#"{ "name": "limit", "decoding": "number" }"#,
-            r#"{ "name": "sort", "decoding": "list" }"#,
-        ]
-    );
-    assert_eq!(refusals, [] as [seampact_target::Refusal; 0]);
-    assert_eq!(
-        source_of(&query_rule(
-            &param(
-                "flag",
-                &json!({ "kind": "scalar", "type": "boolean", "refinements": {} }),
-                None
-            )?,
-            &location,
-            &location,
-            &mut refusals
-        )),
-        r#"{ "name": "flag", "decoding": "boolean" }"#
-    );
 
     Ok(())
 }

@@ -3,20 +3,18 @@
 //! effects over the service or with `state: ngrx-signals` its Signal Store features, and an index
 //! re-exporting them; or every refusal at once.
 
-use seampact_diagnostics::InternalError;
 use seampact_family_front_queries::{
     FRONT_MODULE_SUFFIX, FRONT_RUNTIME_SPECIFIER, FRONT_RUNTIME_TYPE_NAMES, FetchQueriesOptions,
-    fetch_queries_module_source, front_module_imports, front_runtime_file,
-    refuse_unsupported_client_error_style, runtime_indexed_module,
+    FrontInput, fetch_queries_module_source, front_module_imports, front_runtime_file,
+    plan_front_queries, runtime_indexed_module,
 };
 use seampact_family_typescript::{
     INDEX_MODULE, IndexedModule, api_index_source, module_file, module_path, whole_module,
 };
-use seampact_plan::queries::{QueryOperation, QueryPlan, plan_queries};
+use seampact_plan::queries::{QueryOperation, QueryPlan};
 use seampact_plan::refusal_code::NAMES_COLLISION;
 use seampact_target::{
-    ArtefactId, GenerateInput, Generated, GeneratedFile, ImportSpecifierStyle, LinkKind, Refusal,
-    Refused, TargetFailure, client_descriptor_of,
+    ArtefactId, Generated, GeneratedFile, ImportSpecifierStyle, Refusal, Refused, TargetFailure,
 };
 
 use crate::angular_framework::ANGULAR_FRAMEWORK;
@@ -45,36 +43,19 @@ const SERVICE_MODULE: &str = ANGULAR_FRAMEWORK.units_module;
 ///
 /// # Errors
 ///
-/// The refusals of the client's error style, of the plan, or of the options, artefacts and names;
-/// [`TargetFailure::Internal`] for a broken invariant of the link.
+/// The refusals of the client's error style, of the plan, or of the options, artefacts and names.
 pub fn generate_angular_queries(
-    input: &GenerateInput<'_, AngularQueryOptions>,
+    input: &FrontInput<'_, AngularQueryOptions>,
 ) -> Result<Generated, TargetFailure> {
-    if !input.artefacts.is_on(QUERIES_ARTEFACT) {
-        return Ok(Generated::default());
-    }
-
-    let GenerateInput {
+    let FrontInput {
         ir,
-        links,
         options,
         artefacts,
         import_specifiers,
-        ..
-    } = input;
-    let client_link = links.of(LinkKind::Client).ok_or_else(|| {
-        InternalError::new(
-            "The angular target reads the client link, which the link check requires.",
-        )
-    })?;
-    let client = client_descriptor_of(client_link)?;
-    let refusals = refuse_unsupported_client_error_style(options.errors, client.error_style);
-
-    if !refusals.is_empty() {
-        return Err(Refused(refusals).into());
-    }
-
-    let planned = plan_queries(ir, client, options.infinite)?;
+        client_link,
+        client,
+    } = *input;
+    let planned = plan_front_queries(ir, client, options.errors, options.infinite, Vec::new())?;
     let with_service = artefacts.is_on(SERVICE_ARTEFACT);
     let mut target_refusals: Vec<Refusal> = Vec::new();
 
@@ -98,13 +79,13 @@ pub fn generate_angular_queries(
         return Err(Refused(target_refusals).into());
     }
 
-    let imports = front_module_imports(&ANGULAR_FRAMEWORK, client_link, client, *import_specifiers);
+    let imports = front_module_imports(&ANGULAR_FRAMEWORK, client_link, client, import_specifiers);
     let files = queries_and_service_files(
         &planned.plan,
         *options,
         &imports,
         with_service,
-        *import_specifiers,
+        import_specifiers,
     )?;
     let mut all_files = vec![front_runtime_file()];
 

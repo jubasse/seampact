@@ -1,4 +1,4 @@
-src/generate.rs#generate_validators	packages/targets/codegen-zod/src/generate.ts#generateValidators
+-	packages/targets/codegen-zod/src/generate.ts#generateValidators	skip: written by `generate_shared_validators` of `seampact-family-validators`, over the rendering row of this target
 src/validator_expression.rs#native_format_validator	packages/targets/codegen-zod/src/validator-expression.ts#NATIVE_FORMAT_VALIDATORS.uuid
 src/validator_expression.rs#native_format_validator	packages/targets/codegen-zod/src/validator-expression.ts#NATIVE_FORMAT_VALIDATORS."date-time"
 src/validator_expression.rs#object_expression	packages/targets/codegen-zod/src/validator-expression.ts#objectExpression

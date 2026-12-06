@@ -1,8 +1,9 @@
 //! The generate-time check of the runtime package, against an app that installs it at a given
 //! version (the run planning reads the version and hands it to the generator).
 
-use seampact_family_node_server::{
-    RuntimeGenerator, RuntimeVerdict, SERVER_RUNTIME_PACKAGE, refusal_code, runtime_verdict,
+use crate::refusal_code;
+use crate::server_runtime_check::{
+    RuntimeGenerator, RuntimeVerdict, SERVER_RUNTIME_PACKAGE, runtime_verdict,
     server_runtime_refusals,
 };
 use seampact_json::JsonValue;

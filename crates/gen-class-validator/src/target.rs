@@ -1,6 +1,6 @@
 //! The `class-validator` target as the registry holds it: its row of the validators library.
 
-use seampact_family_validators::{ValidatorsLibrary, plan_validators_layout};
+use seampact_family_validators::{ValidatorsGeneration, ValidatorsLibrary, plan_validators_layout};
 use seampact_target::LinkKind;
 
 use crate::generate::generate_validators;
@@ -16,5 +16,5 @@ pub(crate) const CLASS_VALIDATOR_LIBRARY: ValidatorsLibrary = ValidatorsLibrary 
     style: CLASS_VALIDATOR_STYLE,
     provided: PROVIDED,
     plan_layout: plan_validators_layout,
-    generate: generate_validators,
+    generation: ValidatorsGeneration::Own(generate_validators),
 };

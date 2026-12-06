@@ -401,3 +401,6 @@ pub fn native_docs_files(
         },
     ])
 }
+
+#[cfg(test)]
+mod tests;

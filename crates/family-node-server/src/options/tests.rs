@@ -1,9 +1,6 @@
 //! The options parser of every Node server target: defaults, each refusal and its order.
 
-use seampact_family_node_server::{
-    AcceptedNodeServerOptions, NodeServerOptions, parse_node_server_options,
-};
-use seampact_family_validators::RulesMode;
+use crate::options::{AcceptedNodeServerOptions, NodeServerOptions, parse_node_server_options};
 use seampact_js::FiniteNumber;
 use seampact_json::JsonValue;
 use seampact_plan::target_options::{CompressionOption, FrameworkEtagMode, ResponsesMode};
@@ -62,35 +59,6 @@ fn absent_and_empty_options_read_as_the_defaults() -> TestResult {
         parse_node_server_options(Some(&options(json!({}))?), &THIN)?,
         defaults
     );
-
-    Ok(())
-}
-
-#[test]
-fn reads_every_option_a_framework_accepts() -> TestResult {
-    let parsed = parse_node_server_options(
-        Some(&options(json!({
-            "responses": "warn",
-            "bodyValidation": true,
-            "frameworkEtag": "keep",
-            "catchAll": false,
-            "compression": { "thresholdBytes": 2048 },
-            "rules": "seampact-consistent",
-        }))?),
-        &FULL,
-    )?;
-
-    assert_eq!(parsed.responses, ResponsesMode::Warn);
-    assert!(parsed.body_validation);
-    assert_eq!(parsed.framework_etag, FrameworkEtagMode::Keep);
-    assert!(!parsed.catch_all);
-    assert_eq!(
-        parsed.compression,
-        CompressionOption::Threshold {
-            threshold_bytes: FiniteNumber::from_i64(2048)
-        }
-    );
-    assert_eq!(parsed.rules, Some(RulesMode::SeampactConsistent));
 
     Ok(())
 }

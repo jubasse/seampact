@@ -1,7 +1,9 @@
 //! What one yup module being written uses, recorded as its declarations are rendered.
 
 use indexmap::IndexSet;
-use seampact_family_validators::{ModuleSource, NamespaceImport, RulesMode, WireCheck};
+use seampact_family_validators::{
+    LibraryModuleSource, ModuleSource, NamespaceImport, RulesMode, WireCheck,
+};
 
 /// How a module refers to a schema validator.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -15,15 +17,6 @@ pub enum SchemaReference {
 /// The namespace a module imports the input schema validators under; validator exports end in
 /// `Schema`, so none can take it.
 pub const INPUT_SCHEMAS_NAMESPACE: &str = "inputSchemas";
-
-/// A module's source and the names it takes from the yup support module.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct YupModuleSource {
-    /// The declarations, the generated checks and the namespaces the module imports.
-    pub source: ModuleSource,
-    /// The names the module imports from the support module.
-    pub support_names: IndexSet<&'static str>,
-}
 
 /// How a module refers to a schema validator, to a generated check and to the shared support, so
 /// it can import what it uses, and which rules it renders.
@@ -82,8 +75,8 @@ impl ModuleRendering {
 
     /// The module's source, with what the rendering recorded.
     #[must_use]
-    pub fn source(self, declarations: Vec<String>) -> YupModuleSource {
-        YupModuleSource {
+    pub fn source(self, declarations: Vec<String>) -> LibraryModuleSource {
+        LibraryModuleSource {
             source: ModuleSource {
                 declarations,
                 wire_checks: self.wire_checks,
