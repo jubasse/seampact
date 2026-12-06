@@ -1854,11 +1854,13 @@ dependencies = [
 name = "seampact-code-model"
 version = "2.0.0-alpha.1"
 dependencies = [
+ "indexmap",
  "seampact-diagnostics",
  "seampact-ir",
  "seampact-naming",
  "seampact-plan",
  "seampact-target",
+ "seampact-target-testing",
  "serde_json",
 ]
 
@@ -2007,6 +2009,7 @@ dependencies = [
 name = "seampact-family-php"
 version = "2.0.0-alpha.1"
 dependencies = [
+ "seampact-code-model",
  "seampact-diagnostics",
  "seampact-ir",
  "seampact-json",

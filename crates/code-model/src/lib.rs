@@ -5,6 +5,9 @@
 //! language is kept until its formatting change.
 
 mod api_declarations;
+mod api_interface;
+mod api_layout;
+mod doc_comments;
 mod language_rules;
 mod languages;
 mod not_ported;
@@ -18,9 +21,12 @@ mod type_mapping;
 
 pub use api_declarations::{
     ApiDeclaration, ApiDeclarations, ApiDeclarationsInput, DeclarationIdioms, DeclarationRole,
-    EnumForm, OperationPart, RecordForm, build_api_declarations,
+    EnumForm, HandlerAccessForm, IdentityPart, OperationPart, RecordForm, build_api_declarations,
 };
 
+pub use api_interface::api_interface_declaration;
+pub use api_layout::{ApiLayout, IdentityClasses, OperationNames};
+pub use doc_comments::doc_comment_of;
 pub use language_rules::{
     AttributeSyntax, BlockSyntax, CodeLanguage, DeclarationSyntax, DocCommentSyntax,
     EnumCaseSyntax, FileSyntax, GenericSyntax, ImportSyntax, Keywords, LanguageRules, ListSyntax,

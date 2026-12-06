@@ -105,13 +105,26 @@ impl PhpClassFile {
         qualified(namespace)
     }
 
-    /// `class_name` for a type declaration (an extended, implemented or declared type), written
-    /// fully qualified and shortened by the printer through its `use` line; claims the short name
-    /// as [`PhpClassFile::name`] does.
+    /// `class_name` as a type declaration writes it (a parameter, return, extended or implemented
+    /// type): [`PhpClassFile::name`], and a class below the file's own namespace that stays
+    /// qualified is written relative to it (`Schemas\Task`), as Nette simplifies a type.
     pub fn type_name(&mut self, class_name: &str) -> String {
-        self.name(class_name);
+        let written = self.name(class_name);
 
-        class_name.to_owned()
+        let Some(qualified_name) = written.strip_prefix(NAMESPACE_SEPARATOR) else {
+            return written;
+        };
+
+        if self.namespace.is_empty() {
+            return written;
+        }
+
+        let namespace_prefix = format!("{}{NAMESPACE_SEPARATOR}", self.namespace);
+
+        match strip_prefix_ignore_case(qualified_name, &namespace_prefix) {
+            Some(relative) => relative.to_owned(),
+            None => written,
+        }
     }
 
     /// The `use` lines of the file, sorted as the 1.x printer writes them: by imported name with
@@ -177,10 +190,20 @@ fn namespace_of(class_name: &str) -> &str {
 /// The short name of `class_name`: what follows its last backslash, the whole name when it has
 /// none.
 #[must_use]
-fn short_name_of(class_name: &str) -> &str {
+pub(crate) fn short_name_of(class_name: &str) -> &str {
     class_name
         .rsplit_once(NAMESPACE_SEPARATOR)
         .map_or(class_name, |(_, short)| short)
+}
+
+fn strip_prefix_ignore_case<'name>(name: &'name str, prefix: &str) -> Option<&'name str> {
+    let head = name.get(..prefix.len())?;
+
+    if head.eq_ignore_ascii_case(prefix) {
+        return name.get(prefix.len()..);
+    }
+
+    None
 }
 
 fn qualified(name: &str) -> String {
@@ -212,12 +235,20 @@ mod tests {
     }
 
     #[test]
-    fn a_type_declaration_stays_qualified_and_imports_its_short_name() {
+    fn a_type_declaration_is_the_short_name_of_an_imported_class() {
         let mut file = PhpClassFile::new("App\\Symfony\\TasksRouteLoader");
         let loader = "Symfony\\Component\\Config\\Loader\\Loader";
 
-        assert_eq!(file.type_name(loader), loader);
+        assert_eq!(file.type_name(loader), "Loader");
         assert_eq!(file.imports(), vec![import(loader)]);
+    }
+
+    #[test]
+    fn a_type_declaration_below_the_own_namespace_is_written_relative_to_it() {
+        let mut file = PhpClassFile::new("App\\Api\\Task");
+
+        assert_eq!(file.type_name("App\\Api\\Schemas\\Task"), "Schemas\\Task");
+        assert_eq!(file.type_name("App\\Other\\Task"), "\\App\\Other\\Task");
     }
 
     #[test]

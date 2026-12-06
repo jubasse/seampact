@@ -3,8 +3,8 @@
 use seampact_diagnostics::InternalError;
 use seampact_ir::Name as IrName;
 use seampact_naming::{
-    IdentifierOptions, Language, Name, NameSource, Role, SegmentsOptions, SegmentsResult,
-    identifier, segments_of,
+    IdentifierOptions, Language, Name, NameSource, NamingError, Role, SegmentsOptions,
+    SegmentsResult, identifier, segments_of,
 };
 use seampact_target::TargetFailure;
 
@@ -19,14 +19,8 @@ pub fn php_identifier(
     role: Role,
     status: Option<i64>,
 ) -> Result<String, TargetFailure> {
-    let name = Name {
-        segments: segments.to_vec(),
-        role,
-        status,
-    };
-    let written = identifier(&name, Language::Php, &IdentifierOptions::default())
+    let written = checked_php_identifier(segments, role, status)
         .map_err(|error| InternalError::new(error.to_string()))?;
-
     written.ok_or_else(|| {
         InternalError::new(format!(
             "PHP has no identifier for the role {}.",
@@ -34,6 +28,26 @@ pub fn php_identifier(
         ))
         .into()
     })
+}
+
+/// The PHP identifier of a name, or the naming rule it breaks; `None` for a role PHP writes no
+/// identifier for. For a caller that refuses a malformed name instead of failing on it.
+///
+/// # Errors
+///
+/// [`NamingError`] for a malformed name.
+pub(crate) fn checked_php_identifier(
+    segments: &[String],
+    role: Role,
+    status: Option<i64>,
+) -> Result<Option<String>, NamingError> {
+    let name = Name {
+        segments: segments.to_vec(),
+        role,
+        status,
+    };
+
+    identifier(&name, Language::Php, &IdentifierOptions::default())
 }
 
 /// The member identifier of a wire name, or of its `code_name` when it has one; `None` when it
@@ -58,8 +72,8 @@ pub fn php_member_identifier(
     php_identifier(&segments, Role::Member, None).map(Some)
 }
 
-// The segments of a written name; none when it yields no segment.
-fn split_wire_name(wire_name: &str) -> Result<Vec<String>, TargetFailure> {
+/// The segments of a written name; none when it yields no segment.
+pub(crate) fn split_wire_name(wire_name: &str) -> Result<Vec<String>, TargetFailure> {
     let split = segments_of(wire_name, NameSource::Name, &SegmentsOptions::default())
         .map_err(|error| InternalError::new(error.to_string()))?;
 

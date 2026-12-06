@@ -21,7 +21,7 @@ impl<'rules> Lines<'rules> {
         self.rules
     }
 
-    /// Pushes `text` at `depth` indent levels; an empty text is a blank line.
+    /// Pushes `text` at `depth` indent levels, each of its lines; an empty text is a blank line.
     pub(crate) fn push(&mut self, depth: usize, text: &str) {
         if text.is_empty() {
             self.blank();
@@ -31,7 +31,14 @@ impl<'rules> Lines<'rules> {
 
         let indent = " ".repeat(depth * self.rules.indent_width);
 
-        self.lines.push(format!("{indent}{text}"));
+        // A text of several lines keeps its own relative indentation under the first one's.
+        for line in text.split('\n') {
+            if line.is_empty() {
+                self.lines.push(String::new());
+            } else {
+                self.lines.push(format!("{indent}{line}"));
+            }
+        }
     }
 
     pub(crate) fn blank(&mut self) {
