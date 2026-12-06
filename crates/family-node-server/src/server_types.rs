@@ -32,18 +32,6 @@ const EMPTY_ACCESS_TYPE: &str = "Record<never, never>";
 const UNAUTHENTICATED_ROLE: &str = "unauthenticated";
 const UNKNOWN_TYPE: &str = "unknown";
 
-/// The name of an operation's method, decorator and handler member (ADR 0007 `operation` role).
-///
-/// # Errors
-///
-/// [`TargetFailure::Internal`] for a name the naming rules cannot derive.
-pub fn operation_identifier(operation: &Operation) -> Result<String, TargetFailure> {
-    let derived = derive_name(&operation.name.segments, Role::Operation, None)
-        .map_err(|error| internal_naming_error(&error))?;
-
-    type_script_identifier(&derived)
-}
-
 /// The name of the handler interface of the resource `operation` belongs to, else of its surface.
 ///
 /// # Errors

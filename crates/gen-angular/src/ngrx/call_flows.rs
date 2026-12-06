@@ -2,9 +2,10 @@
 //! success or failure, the latest read per request key, the request key of a read, and a write
 //! that sends the idempotency key its caller gives.
 
-use seampact_family_fetch_client::texts;
 use seampact_family_front_queries::operation_type;
-use seampact_family_typescript::{internal_naming_error, string_literal, type_script_identifier};
+use seampact_family_typescript::{
+    internal_naming_error, string_literal, texts, type_script_identifier,
+};
 use seampact_json::stringify_json;
 use seampact_naming::{Role, derive_name, split_name};
 use seampact_plan::queries::{QueryForm, QueryOperation};

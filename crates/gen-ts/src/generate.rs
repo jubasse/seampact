@@ -2,7 +2,9 @@
 //! constants and the index, or every refusal at once: a form the slice does not use is refused by
 //! name, never approximated (A47).
 
-use seampact_family_typescript::{IndexedModule, api_index_source};
+use seampact_family_typescript::{
+    INDEX_MODULE, IndexedModule, api_index_source, module_file, module_path,
+};
 use seampact_ir::{ContractIr, Operation, OutputEnumForm};
 use seampact_target::{
     GenerateInput, Generated, GeneratedFile, ImportSpecifierStyle, IrLocation, NoOptions,
@@ -12,9 +14,8 @@ use seampact_target::{
 
 use crate::api_constants::api_constants_source;
 use crate::layout::{
-    API_CONSTANTS_MODULE, INDEX_MODULE, MODULE_EXTENSION, OPERATION_ERRORS_MODULE,
-    OPERATION_INPUT_MODULE, OPERATION_OUTPUT_MODULE, SCHEMAS_MODULE, SCHEMAS_NAMESPACE,
-    TypesLayout, plan_types_layout,
+    API_CONSTANTS_MODULE, OPERATION_ERRORS_MODULE, OPERATION_INPUT_MODULE, OPERATION_OUTPUT_MODULE,
+    SCHEMAS_MODULE, SCHEMAS_NAMESPACE, TypesLayout, plan_types_layout,
 };
 use crate::module_context::operation_module_context;
 use crate::operation_errors::operation_errors_declaration;
@@ -118,19 +119,10 @@ fn refuse_api_forms(ir: &ContractIr, refusals: &mut Vec<Refusal>) {
     }
 }
 
-/// The path of the file of `module`.
-fn module_path(module: &str) -> String {
-    format!("{module}{MODULE_EXTENSION}")
-}
-
-/// The file of `module`, its `source` ended by a newline.
-fn module_file(module: &'static str, source: &str) -> WrittenModule {
+fn written_module(module: &'static str, source: &str) -> WrittenModule {
     WrittenModule {
         module,
-        file: GeneratedFile {
-            path: module_path(module),
-            contents: format!("{source}\n"),
-        },
+        file: module_file(module, source),
     }
 }
 
@@ -146,7 +138,7 @@ fn schemas_file(
         return Ok(None);
     }
 
-    Ok(Some(module_file(SCHEMAS_MODULE, &source)))
+    Ok(Some(written_module(SCHEMAS_MODULE, &source)))
 }
 
 fn index_file(modules: &[WrittenModule], style: ImportSpecifierStyle) -> Option<GeneratedFile> {
@@ -198,7 +190,7 @@ fn operation_files(
 
         parts.extend(declarations);
 
-        files.push(module_file(module, &parts.join("\n\n")));
+        files.push(written_module(module, &parts.join("\n\n")));
     }
 
     Ok(files)
@@ -214,5 +206,5 @@ fn api_constants_file(
 
     let source = api_constants_source(ir, refusals)?;
 
-    Ok(Some(module_file(API_CONSTANTS_MODULE, &source)))
+    Ok(Some(written_module(API_CONSTANTS_MODULE, &source)))
 }

@@ -4,7 +4,9 @@ use std::collections::BTreeSet;
 
 use indexmap::IndexMap;
 use seampact_diagnostics::InternalError;
-use seampact_family_typescript::{ExportNames, IndexedModule, api_index_source};
+use seampact_family_typescript::{
+    ExportNames, INDEX_MODULE, IndexedModule, api_index_source, module_path,
+};
 use seampact_ir::{ContractIr, UrlForm};
 use seampact_js::cmp_utf16;
 use seampact_plan::client::{plan_operation, refuse_format_forms};
@@ -15,10 +17,7 @@ use seampact_target::{
     without_repeats,
 };
 
-use crate::client_module::{
-    CLIENT_MODULE, ClientOperation, INDEX_MODULE, MODULE_EXTENSION, RUNTIME_MODULE,
-    client_module_source,
-};
+use crate::client_module::{CLIENT_MODULE, ClientOperation, RUNTIME_MODULE, client_module_source};
 use crate::describe::client_method_name;
 use crate::options::FetchClientOptions;
 use crate::runtime_module::runtime_module_source;
@@ -74,18 +73,18 @@ pub fn generate_client(
 
     let files = vec![
         GeneratedFile {
-            path: format!("{RUNTIME_MODULE}{MODULE_EXTENSION}"),
+            path: module_path(RUNTIME_MODULE),
             contents: runtime_module_source(),
         },
         GeneratedFile {
-            path: format!("{CLIENT_MODULE}{MODULE_EXTENSION}"),
+            path: module_path(CLIENT_MODULE),
             contents: format!(
                 "{}\n",
                 client_module_source(&operations, types_link, options.error_style)
             ),
         },
         GeneratedFile {
-            path: format!("{INDEX_MODULE}{MODULE_EXTENSION}"),
+            path: module_path(INDEX_MODULE),
             contents: api_index_source(&indexed_modules(), ImportSpecifierStyle::default()),
         },
     ];

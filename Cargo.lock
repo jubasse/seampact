@@ -1971,7 +1971,6 @@ dependencies = [
 name = "seampact-family-front-queries"
 version = "2.0.0-alpha.1"
 dependencies = [
- "seampact-family-fetch-client",
  "seampact-family-typescript",
  "seampact-ir",
  "seampact-js",
@@ -2139,7 +2138,6 @@ dependencies = [
  "indexmap",
  "seampact-diagnostics",
  "seampact-family-fetch-client",
- "seampact-family-node-server",
  "seampact-family-typescript",
  "seampact-ir",
  "seampact-js",
@@ -2197,7 +2195,6 @@ name = "seampact-gen-react"
 version = "2.0.0-alpha.1"
 dependencies = [
  "seampact-diagnostics",
- "seampact-family-fetch-client",
  "seampact-family-front-queries",
  "seampact-family-typescript",
  "seampact-ir",

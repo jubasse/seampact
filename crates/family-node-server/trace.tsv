@@ -1,4 +1,4 @@
-src/server_types.rs#operation_identifier	packages/core/codegen-core/src/node-server/server-types.ts#operationIdentifier
+-	packages/core/codegen-core/src/node-server/server-types.ts#operationIdentifier	skip: written by `operation_identifier` of `seampact-family-typescript`, which every TypeScript family shares
 src/server_types.rs#handler_interface_name	packages/core/codegen-core/src/node-server/server-types.ts#handlerInterfaceName
 src/server_types.rs#import_line	packages/core/codegen-core/src/node-server/server-types.ts#importLine
 src/server_types.rs#unauthenticated_codes	packages/core/codegen-core/src/node-server/server-types.ts#unauthenticatedCodes
@@ -18,7 +18,7 @@ src/options.rs#option_value	packages/core/codegen-core/src/node-server/options.t
 src/options.rs#responses_mode_of	packages/core/codegen-core/src/node-server/options.ts#isResponsesMode
 src/options.rs#framework_etag_mode_of	packages/core/codegen-core/src/node-server/options.ts#isFrameworkEtagMode
 src/options.rs#compression_option_of	packages/core/codegen-core/src/node-server/options.ts#isCompressionOption
-src/boundary_files.rs#module_file	packages/core/codegen-core/src/node-server/boundary-files.ts#moduleFile
+-	packages/core/codegen-core/src/node-server/boundary-files.ts#moduleFile	skip: written by `module_path` of `seampact-family-typescript`, which every TypeScript family shares
 src/boundary_files.rs#ignored_validators_artefact	packages/core/codegen-core/src/node-server/boundary-files.ts#ignoredValidatorsArtefact
 src/param_rules.rs#scalar_decoding	packages/core/codegen-core/src/node-server/route-table.ts#scalarDecoding
 src/param_rules.rs#param_rule	packages/core/codegen-core/src/node-server/route-table.ts#paramRule

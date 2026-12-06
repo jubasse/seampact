@@ -2,8 +2,9 @@
 
 use seampact_family_node_server::{
     ModuleImports, TypeImports, denial_types, handler_access_type, handler_interface_name,
-    import_line, operation_identifier, principal_type, requirement_names, unauthenticated_codes,
+    import_line, principal_type, requirement_names, unauthenticated_codes,
 };
+use seampact_family_typescript::operation_identifier;
 use seampact_ir::{ContractIr, Operation};
 use seampact_target::{ImportSpecifierStyle, Link, TypesDescriptor};
 use seampact_target_testing::{TestResult, reference_ir_with};

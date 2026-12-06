@@ -16,14 +16,11 @@ mod runtime_module;
 mod type_namespace;
 
 pub use axios_module::{AXIOS, AXIOS_MODULE, axios_module_source, generate_axios_client};
-pub use client_module::{
-    CLIENT_MODULE, ClientOperation, INDEX_MODULE, MODULE_EXTENSION, RUNTIME_MODULE,
-    client_module_source,
-};
+pub use client_module::{CLIENT_MODULE, ClientOperation, RUNTIME_MODULE, client_module_source};
 pub use describe::{client_method_name, describe_client};
 pub use fetch_client::{FetchClient, GenerateClientFiles, fetch_client_metadata};
 pub use generate::{CLIENT_ARTEFACT, generate_client};
 pub use options::{FetchClientOptions, parse_fetch_client_options};
-pub use plan_json::{source_json, texts};
+pub use plan_json::source_json;
 pub use runtime_module::runtime_module_source;
 pub use type_namespace::type_namespace_name;

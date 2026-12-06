@@ -9,7 +9,6 @@ publish.workspace = true
 
 [dependencies]
 seampact-diagnostics.workspace = true
-seampact-family-fetch-client.workspace = true
 seampact-family-front-queries.workspace = true
 seampact-family-typescript.workspace = true
 seampact-ir.workspace = true

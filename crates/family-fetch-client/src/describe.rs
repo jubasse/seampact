@@ -1,7 +1,7 @@
 //! The `client` descriptor the front targets read, and the name of each operation's method.
 
 use indexmap::IndexMap;
-use seampact_family_typescript::{internal_naming_error, type_script_identifier};
+use seampact_family_typescript::{INDEX_MODULE, internal_naming_error, type_script_identifier};
 use seampact_ir::{ContractIr, Operation};
 use seampact_naming::{Role, derive_name};
 use seampact_target::{
@@ -9,7 +9,6 @@ use seampact_target::{
     LinkStyle, TargetFailure,
 };
 
-use crate::client_module::INDEX_MODULE;
 use crate::options::FetchClientOptions;
 
 /// The client's public names, all read from the api's index module.

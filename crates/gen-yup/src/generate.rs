@@ -3,10 +3,10 @@
 //! the slice does not use is refused by name, never approximated (A47).
 
 use indexmap::IndexSet;
-use seampact_family_typescript::module_specifier_literal;
+use seampact_family_typescript::{module_path, module_specifier_literal};
 use seampact_family_validators::{
     OPERATION_INPUT_MODULE, ValidatorsOptions, WIRE_CHECKS_MODULE, WIRE_CHECKS_SOURCE, index_file,
-    module_contents, module_path, plan_validators_layout, schema_module,
+    module_contents, plan_validators_layout, schema_module,
 };
 use seampact_plan::SchemaDirection;
 use seampact_plan::validators::plan_validators_within_wire_names;

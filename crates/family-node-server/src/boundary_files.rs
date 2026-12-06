@@ -3,7 +3,7 @@
 //! generated code imports from `@seampact/server-runtime`.
 
 use seampact_diagnostics::InternalError;
-use seampact_family_typescript::{IndexedModule, api_index_source};
+use seampact_family_typescript::{INDEX_MODULE, api_index_source, module_path, whole_module};
 use seampact_family_validators::ValidatorsOptions;
 use seampact_ir::ContractIr;
 use seampact_target::{
@@ -36,10 +36,8 @@ pub const INDEX_ARTEFACT: ArtefactId = ArtefactId::new("index");
 pub const OWN_VALIDATORS_ARTEFACT: ArtefactId = ArtefactId::new("validators");
 
 const OWN_VALIDATORS_DIRECTORY: &str = "validators";
-const MODULE_EXTENSION: &str = ".ts";
 const ROUTES_MODULE: &str = "routes";
 const HOOKS_MODULE: &str = "hooks";
-const INDEX_MODULE: &str = "index";
 
 /// The validators a target writes itself: files relative to the validators directory, and what
 /// they provide.
@@ -67,12 +65,6 @@ pub enum OwnValidatorsOutcome {
     Refused(Vec<Refusal>),
     /// The files and their link.
     Written(Box<WrittenOwnValidators>),
-}
-
-/// The path of the module `module`, relative to the output root.
-#[must_use]
-pub fn module_file(module: &str) -> String {
-    format!("{module}{MODULE_EXTENSION}")
 }
 
 /// The warning for a target whose own validators are listed while a validators link is given.
@@ -273,7 +265,7 @@ fn boundary_files(
     let routes = route_table_source(
         ir,
         validators,
-        &module_file(ROUTES_MODULE),
+        &module_path(ROUTES_MODULE),
         &RouteTableOptions {
             generator_version: framework.metadata.version.to_owned(),
             with_item_validators: options.body_validation,
@@ -291,7 +283,7 @@ fn boundary_files(
     let handlers = handlers_source(
         ir,
         types,
-        &module_file(HANDLERS_MODULE),
+        &module_path(HANDLERS_MODULE),
         framework.handler_parameters,
         &mut refusals,
         *import_specifiers,
@@ -299,7 +291,7 @@ fn boundary_files(
     let hooks = hook_types_source(
         ir,
         types,
-        &module_file(HOOKS_MODULE),
+        &module_path(HOOKS_MODULE),
         &mut refusals,
         *import_specifiers,
     )?;
@@ -329,19 +321,19 @@ fn boundary_files(
 
     let mut files = vec![
         GeneratedFile {
-            path: module_file(ROUTES_MODULE),
+            path: module_path(ROUTES_MODULE),
             contents: routes,
         },
         GeneratedFile {
-            path: module_file(HANDLERS_MODULE),
+            path: module_path(HANDLERS_MODULE),
             contents: handlers,
         },
         GeneratedFile {
-            path: module_file(HOOKS_MODULE),
+            path: module_path(HOOKS_MODULE),
             contents: hooks,
         },
         GeneratedFile {
-            path: module_file(framework.framework_module),
+            path: module_path(framework.framework_module),
             contents: framework_module,
         },
     ];
@@ -370,15 +362,8 @@ fn index_file(
     indexed.push(whole_module(HOOKS_MODULE));
 
     GeneratedFile {
-        path: module_file(INDEX_MODULE),
+        path: module_path(INDEX_MODULE),
         contents: api_index_source(&indexed, style),
-    }
-}
-
-fn whole_module(module: &str) -> IndexedModule {
-    IndexedModule::Whole {
-        module: module.to_owned(),
-        namespace: None,
     }
 }
 
@@ -411,7 +396,7 @@ pub fn native_docs_files(
     Ok(vec![
         native_docs_runtime_file(),
         GeneratedFile {
-            path: module_file(placement.docs_module),
+            path: module_path(placement.docs_module),
             contents: source,
         },
     ])

@@ -3,13 +3,12 @@
 //! `hooks.ts` unless the artefact is off, RTK Query one `api.ts`.
 
 use seampact_diagnostics::InternalError;
-use seampact_family_fetch_client::{INDEX_MODULE, MODULE_EXTENSION};
 use seampact_family_front_queries::{
     FRONT_RUNTIME_SPECIFIER, FRONT_RUNTIME_TYPE_NAMES, FrontImports, FrontModuleSources, ITEMS_OF,
     QUERIES_ARTEFACT, QueriesImports, front_module_files, front_module_imports, front_runtime_file,
     plan_front_queries, refuse_items_of_without_infinite, runtime_indexed_module,
 };
-use seampact_family_typescript::{IndexedModule, api_index_source};
+use seampact_family_typescript::{INDEX_MODULE, IndexedModule, api_index_source, module_path};
 use seampact_plan::queries::QueryPlan;
 use seampact_target::{
     ArtefactId, ArtefactSet, ClientDescriptor, GenerateInput, Generated, GeneratedFile,
@@ -171,7 +170,7 @@ fn rtk_files(
     reducer_path: &str,
     library: &LibraryFiles<'_>,
 ) -> Vec<GeneratedFile> {
-    let api_file = format!("{RTK_API_MODULE}{MODULE_EXTENSION}");
+    let api_file = module_path(RTK_API_MODULE);
     let hooks = if library.with_hooks {
         RtkHooks::Hooks
     } else {
@@ -201,7 +200,7 @@ fn rtk_files(
             contents: format!("{source}\n"),
         },
         GeneratedFile {
-            path: format!("{INDEX_MODULE}{MODULE_EXTENSION}"),
+            path: module_path(INDEX_MODULE),
             contents: api_index_source(&indexed, library.style),
         },
     ]

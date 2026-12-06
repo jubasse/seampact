@@ -2,10 +2,10 @@
 //! validators and the generated checks they share, or every refusal at once: a form the slice
 //! does not use is refused by name, never approximated (A47).
 
+use seampact_family_typescript::module_path;
 use seampact_family_validators::{
     ModuleSource, OPERATION_INPUT_MODULE, ValidatorsOptions, WIRE_CHECKS_MODULE,
-    WIRE_CHECKS_SOURCE, index_file, module_contents, module_path, plan_validators_layout,
-    schema_module,
+    WIRE_CHECKS_SOURCE, index_file, module_contents, plan_validators_layout, schema_module,
 };
 use seampact_plan::SchemaDirection;
 use seampact_plan::validators::plan_validators;

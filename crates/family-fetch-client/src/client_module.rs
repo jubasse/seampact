@@ -2,7 +2,7 @@
 //! `createClient`.
 
 use seampact_family_typescript::{
-    ImportClause, import_statement, jsdoc_text, property_key, string_literal,
+    ImportClause, import_statement, jsdoc_text, module_path, property_key, string_literal,
 };
 use seampact_js::cmp_utf16;
 use seampact_json::stringify_json;
@@ -18,10 +18,6 @@ use crate::type_namespace::type_namespace_name;
 pub const CLIENT_MODULE: &str = "client";
 /// The module that holds the runtime.
 pub const RUNTIME_MODULE: &str = "runtime";
-/// The api's index module.
-pub const INDEX_MODULE: &str = "index";
-/// The extension of every generated module.
-pub const MODULE_EXTENSION: &str = ".ts";
 
 const MODULE_SUFFIX: &str = ".js";
 
@@ -73,7 +69,7 @@ pub fn client_module_source(
     types_link: &Link,
     error_style: ClientErrorStyle,
 ) -> String {
-    let client_file = format!("{CLIENT_MODULE}{MODULE_EXTENSION}");
+    let client_file = module_path(CLIENT_MODULE);
     let namespaces = type_namespaces(operations);
     let type_of = |export_ref: &ExportRef| {
         format!(

@@ -5,8 +5,9 @@
 
 use indexmap::IndexMap;
 use seampact_diagnostics::InternalError;
-use seampact_family_node_server::operation_identifier;
-use seampact_family_typescript::{IndexedModule, api_index_source};
+use seampact_family_typescript::{
+    INDEX_MODULE, IndexedModule, api_index_source, module_path, operation_identifier,
+};
 use seampact_ir::{ContractIr, UrlForm};
 use seampact_js::cmp_utf16;
 use seampact_plan::client::{plan_operation, refuse_format_forms};
@@ -23,8 +24,7 @@ use crate::error_writings::error_writings_of;
 use crate::mock_path::unescapable_segment_refusals;
 use crate::mock_plan::{mock_plan_of, refuse_missing_types};
 use crate::mocks_module::{
-    HANDLERS_MEMBER, INDEX_MODULE, MOCKS_MODULE, MODULE_EXTENSION, MockedOperation, RUNTIME_MODULE,
-    mocks_module_source,
+    HANDLERS_MEMBER, MOCKS_MODULE, MockedOperation, RUNTIME_MODULE, mocks_module_source,
 };
 use crate::runtime_module::runtime_module_source;
 
@@ -85,18 +85,18 @@ pub fn generate_mocks(input: &GenerateInput<'_, NoOptions>) -> Result<Generated,
 
     let files = vec![
         GeneratedFile {
-            path: format!("{RUNTIME_MODULE}{MODULE_EXTENSION}"),
+            path: module_path(RUNTIME_MODULE),
             contents: runtime_module_source(),
         },
         GeneratedFile {
-            path: format!("{MOCKS_MODULE}{MODULE_EXTENSION}"),
+            path: module_path(MOCKS_MODULE),
             contents: format!(
                 "{}\n",
                 mocks_module_source(&operations, &error_writings, types_link)
             ),
         },
         GeneratedFile {
-            path: format!("{INDEX_MODULE}{MODULE_EXTENSION}"),
+            path: module_path(INDEX_MODULE),
             contents: api_index_source(&indexed_modules(), ImportSpecifierStyle::default()),
         },
     ];

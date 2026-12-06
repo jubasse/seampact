@@ -2,7 +2,7 @@
 //! the caller's read-only `principal` and `scopes`.
 
 use indexmap::IndexMap;
-use seampact_family_typescript::{ExportNames, string_literal};
+use seampact_family_typescript::{ExportNames, operation_identifier, string_literal};
 use seampact_ir::ContractIr;
 use seampact_target::{
     ImportSpecifierStyle, IrLocation, Link, Refusal, TargetFailure, refuse_inconsistent_ir,
@@ -11,7 +11,7 @@ use seampact_target::{
 
 use crate::server_types::{
     HANDLER_INPUTS_EXPORT, HOOKS_PACKAGE, OPERATION_ACCESS_EXPORT, handler_access_type,
-    handler_interface_name, import_line, operation_identifier,
+    handler_interface_name, import_line,
 };
 use crate::type_imports::TypeImports;
 

@@ -2,7 +2,9 @@
 //! `createMocks`.
 
 use seampact_family_fetch_client::type_namespace_name;
-use seampact_family_typescript::{ImportClause, import_statement, jsdoc_text, property_key};
+use seampact_family_typescript::{
+    ImportClause, import_statement, jsdoc_text, module_path, property_key,
+};
 use seampact_js::cmp_utf16;
 use seampact_json::stringify_json;
 use seampact_plan::routes::compare_route_specificity;
@@ -18,10 +20,6 @@ use crate::mock_plan_json::{error_writings_json, mock_plan_json};
 pub const MOCKS_MODULE: &str = "mocks";
 /// The module that holds the runtime.
 pub const RUNTIME_MODULE: &str = "runtime";
-/// The api's index module.
-pub const INDEX_MODULE: &str = "index";
-/// The extension of every generated module.
-pub const MODULE_EXTENSION: &str = ".ts";
 
 /// The member of `Mocks` that lists every default handler, so no operation may take its name.
 pub const HANDLERS_MEMBER: &str = "handlers";
@@ -45,7 +43,7 @@ pub fn mocks_module_source(
     error_writings: &ErrorWritings,
     types_link: &Link,
 ) -> String {
-    let mocks_file = format!("{MOCKS_MODULE}{MODULE_EXTENSION}");
+    let mocks_file = module_path(MOCKS_MODULE);
     let type_of = |export_ref: &ExportRef| {
         format!(
             "{}.{}",

@@ -6,13 +6,14 @@
 //! again. A mutation composable sends one idempotency key per `mutate`, kept across the retries
 //! its `retry` option asks for.
 
-use seampact_family_fetch_client::texts;
 use seampact_family_front_queries::{
     AS_ERROR_SOURCE, MUTATE_OUTCOME_TYPE, REQUIRED_CALL_TYPE, ReactiveCells, UnitsImports,
     caller_options_parameter, cells_mutation_source, is_retryable_source,
     mutation_caller_options_source, operation_type, plan_forms,
 };
-use seampact_family_typescript::{ImportClause, import_statement, property_key, string_literal};
+use seampact_family_typescript::{
+    ImportClause, import_statement, property_key, string_literal, texts,
+};
 use seampact_json::stringify_json;
 use seampact_plan::queries::{QueryForm, QueryOperation, QueryPlan};
 use seampact_plan::target_options::FrontErrors;

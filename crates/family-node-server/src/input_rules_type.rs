@@ -4,11 +4,11 @@
 //! takes it, so a misspelt operation, a wrong part, a missing member or another library's schema
 //! does not compile. class-validator registers a class, checked on its members only.
 
-use seampact_family_typescript::{module_specifier_literal, string_literal};
+use seampact_family_typescript::{module_specifier_literal, operation_identifier, string_literal};
 use seampact_ir::{ContractIr, Operation};
 use seampact_target::{ImportSpecifierStyle, LinkStyle, TargetFailure, relative_module_specifier};
 
-use crate::server_types::{HANDLER_INPUTS_EXPORT, HANDLERS_MODULE, operation_identifier};
+use crate::server_types::{HANDLER_INPUTS_EXPORT, HANDLERS_MODULE};
 
 const INPUT_RULES_EXPORT: &str = "InputRules";
 const CLASS_RULE_EXPORT: &str = "InputRuleClass";
