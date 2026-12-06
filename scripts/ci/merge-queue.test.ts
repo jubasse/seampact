@@ -48,6 +48,7 @@ const REQUIRED_CHECKS = [
   "docs-site",
   "release",
   "generation-determinism",
+  "native-oracle",
 ] as const;
 
 const MERGE_GROUP_ACTIVITY = "checks_requested";
