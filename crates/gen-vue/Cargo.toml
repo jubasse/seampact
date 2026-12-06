@@ -15,7 +15,6 @@ seampact-ir.workspace = true
 seampact-json.workspace = true
 seampact-plan.workspace = true
 seampact-target.workspace = true
-serde.workspace = true
 
 [dev-dependencies]
 seampact-family-fetch-client.workspace = true

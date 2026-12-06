@@ -2086,7 +2086,6 @@ dependencies = [
  "seampact-plan",
  "seampact-target",
  "seampact-target-testing",
- "serde",
  "serde_json",
 ]
 
@@ -2202,7 +2201,6 @@ dependencies = [
  "seampact-plan",
  "seampact-target",
  "seampact-target-testing",
- "serde",
  "serde_json",
 ]
 
@@ -2236,7 +2234,6 @@ dependencies = [
  "seampact-plan",
  "seampact-target",
  "seampact-target-testing",
- "serde",
  "serde_json",
 ]
 
@@ -2264,7 +2261,6 @@ dependencies = [
  "seampact-diagnostics",
  "seampact-family-typescript",
  "seampact-family-validators",
- "seampact-ir",
  "seampact-json",
  "seampact-plan",
  "seampact-target",
