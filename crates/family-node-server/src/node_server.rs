@@ -1,10 +1,8 @@
 //! The Node server adapter: a registry entry is a `static` instance of it over a framework's row.
 
-use seampact_diagnostics::InternalError;
 use seampact_json::JsonValue;
 use seampact_target::{
-    CompatibilityKey, CompatibilityMatrix, GenerateInput, Generated, Refusal, Refused,
-    TargetDefinition, TargetFailure, TargetMetadata,
+    GenerateInput, Generated, Refusal, Refused, TargetDefinition, TargetFailure, TargetMetadata,
 };
 
 use crate::boundary_files::node_server_boundary_files;
@@ -73,37 +71,5 @@ fn refuse_own_options(
 
             Err(Refused(refusals))
         }
-    }
-}
-
-/// The library the compatibility data records for the validators `framework` writes itself;
-/// `None` for a framework that writes none.
-///
-/// # Errors
-///
-/// [`TargetFailure::Internal`] when the framework writes its own validators and the compatibility
-/// data records none for it.
-pub fn own_validators_library(
-    framework: &NodeFramework,
-    matrix: &CompatibilityMatrix,
-) -> Result<Option<String>, TargetFailure> {
-    if framework.own_validators.is_none() {
-        return Ok(None);
-    }
-
-    let package = match framework.metadata.compatibility {
-        Some(CompatibilityKey::Server(package) | CompatibilityKey::Client(package)) => package,
-        None => framework.metadata.id.as_str(),
-    };
-    let recorded = matrix
-        .server_target(package)
-        .map_err(|error| InternalError::new(error.to_string()))?;
-
-    match recorded.own_validators.first() {
-        Some(own_validator) => Ok(Some(own_validator.library.clone())),
-        None => Err(InternalError::new(format!(
-            "{package} writes its own validators, and the compatibility matrix records none for it."
-        ))
-        .into()),
     }
 }

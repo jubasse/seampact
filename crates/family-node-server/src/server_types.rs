@@ -286,16 +286,6 @@ pub fn requirement_names(ir: &ContractIr) -> Vec<RequirementName<'_>> {
 
 /// The denial type of a list of codes: each code with its params as an operation's errors type
 /// declares them, or the union of what the code carries when no operation declares it.
-pub fn denial_types<'run>(
-    ir: &'run ContractIr,
-    descriptor: &'run TypesDescriptor,
-    imports: &'run mut TypeImports<'_>,
-) -> impl FnMut(&[String]) -> String + 'run {
-    move |codes| denial_type(ir, descriptor, imports, codes)
-}
-
-/// The denial type of `codes`, as [`denial_types`] writes it, for a caller that uses the imports
-/// between two calls.
 pub fn denial_type(
     ir: &ContractIr,
     descriptor: &TypesDescriptor,
@@ -332,3 +322,6 @@ pub fn denial_type(
 
     union_or_never(&types)
 }
+
+#[cfg(test)]
+mod tests;

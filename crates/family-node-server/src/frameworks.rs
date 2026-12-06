@@ -4,4 +4,4 @@ mod express;
 mod hono;
 
 pub use express::EXPRESS;
-pub use hono::{HONO, HONO_FRAMEWORK};
+pub use hono::HONO;

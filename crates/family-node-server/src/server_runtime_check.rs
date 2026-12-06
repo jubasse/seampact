@@ -171,3 +171,6 @@ fn older_runtime_patch(installed: &str, generator: &RuntimeGenerator<'_>) -> Ref
         ),
     )
 }
+
+#[cfg(test)]
+mod tests;

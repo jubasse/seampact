@@ -214,3 +214,6 @@ fn operation_declarations(
         })
         .collect()
 }
+
+#[cfg(test)]
+mod tests;

@@ -252,3 +252,9 @@ fn class_validator_imports(
         ),
     ]
 }
+
+#[cfg(test)]
+mod tests;
+
+#[cfg(test)]
+mod values_tests;

@@ -136,3 +136,6 @@ fn documented_operations(paths: &JsonObject) -> IndexMap<&str, DocumentedOperati
 
     operations
 }
+
+#[cfg(test)]
+mod tests;
