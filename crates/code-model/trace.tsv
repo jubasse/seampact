@@ -15,6 +15,7 @@ src/type_mapping.rs#is_nullable	php/codegen/src/PhpTypes.php#PhpTypes.isNullable
 src/type_mapping.rs#map_plain_type_use	php/codegen/src/PhpTypes.php#PhpTypes.plain
 src/type_mapping.rs#or_null	php/codegen/src/PhpTypes.php#PhpTypes.orNull
 src/type_mapping.rs#without_null	php/codegen/src/PhpTypes.php#PhpTypes.withoutNull
-src/type_mapping.rs#TypeNames::mapped_type	php/codegen/src/PhpTypes.php#PhpTypes.__construct
+-	php/codegen/src/PhpTypes.php#PhpTypes.__construct	skip: the names of the api's classes are the TypeNames parameter of map_type_use
 -	php/codegen/src/PhpType.php#PhpType.__construct	skip: a PHP type is the tree's TypeUse; its native and doc forms are php_doc_type and the printer
 -	php/codegen/src/PhpType.php#PhpType.needsDoc	skip: written by php_param_doc_line
+-	php/codegen/src/PhpNames.php#PhpNames.__construct	skip: a private constructor of a class of static functions

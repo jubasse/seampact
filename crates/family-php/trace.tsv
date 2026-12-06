@@ -1,0 +1,28 @@
+src/runtime_classes.rs#RuntimeClasses::new	php/codegen/src/RuntimeClasses.php#RuntimeClasses.__construct
+src/runtime_classes.rs#RuntimeClasses::name	php/codegen/src/RuntimeClasses.php#RuntimeClasses.name
+src/artefact_switches.rs#ArtefactSwitches::new	php/codegen/src/ArtefactSwitches.php#ArtefactSwitches.__construct
+src/artefact_switches.rs#ArtefactSwitches::route_helpers_on	php/codegen/src/ArtefactSwitches.php#ArtefactSwitches.routeHelpersOn
+src/artefact_switches.rs#ArtefactSwitches::read	php/codegen/src/ArtefactSwitches.php#ArtefactSwitches.read
+src/artefact_switches.rs#ArtefactSwitches::read_known	php/codegen/src/ArtefactSwitches.php#ArtefactSwitches.readKnown
+-	php/codegen/src/BootCheckSwitches.php#BootCheckSwitches.__construct	skip: the fields of BootCheckSwitches
+src/boot_check_switches.rs#BootCheckSwitches::of	php/codegen/src/BootCheckSwitches.php#BootCheckSwitches.of
+src/boot_check_switches.rs#BootCheckSwitches::to_json	php/codegen/src/BootCheckSwitches.php#BootCheckSwitches.toArray
+-	php/codegen/src/DocComments.php#DocComments.__construct	skip: a private constructor of a class of static functions
+src/doc_comments.rs#doc_comment_of	php/codegen/src/DocComments.php#DocComments.of
+src/framework_route_scope.rs#framework_route_scope_of	php/codegen/src/FrameworkRouteScope.php#FrameworkRouteScope.of
+-	php/codegen/src/OptionValues.php#OptionValues.__construct	skip: the unknown keys are refused by refuse_unknown_keys of options.rs, which reads the raw options once
+src/options.rs#refuse_unknown_keys	php/codegen/src/OptionValues.php#OptionValues.__construct
+-	php/codegen/src/OptionValues.php#OptionValues.target	skip: the target id is a parameter of parse_php_options
+-	php/codegen/src/OptionValues.php#OptionValues.has	skip: JsonObject::contains_key
+-	php/codegen/src/OptionValues.php#OptionValues.value	skip: JsonObject::get
+-	php/codegen/src/OptionValues.php#OptionValues.choice	skip: read_enumerated_option of seampact-plan reads an enumerated option straight into its enum
+src/options.rs#read_flag	php/codegen/src/OptionValues.php#OptionValues.flag
+-	php/codegen/src/OptionValues.php#OptionValues.refuse	skip: the refusals of options.rs are built where they are found, a Refusal at the option's member
+-	php/codegen/src/OptionValues.php#OptionValues.shown	skip: stringify_json of seampact-json
+-	php/codegen/src/PcrePattern.php#PcrePattern.__construct	skip: a private constructor of a class of static functions
+src/pcre_pattern.rs#pcre_pattern_of	php/codegen/src/PcrePattern.php#PcrePattern.of
+src/pcre_pattern.rs#refuse_pcre_delimiter	php/codegen/src/PcrePattern.php#PcrePattern.refuse
+-	php/codegen/src/SchemaMemberAttributes.php#SchemaMemberAttributes.addTo	skip: the attributes of a schema member are the validation_attributes of the DeclarationIdioms of the api-declarations builder
+-	php/codegen/src/TargetOptions.php#TargetOptions.__construct	skip: the fields of PhpOptions
+src/options.rs#parse_php_options	php/codegen/src/TargetOptions.php#TargetOptions.read
+src/options.rs#read_indent	php/codegen/src/TargetOptions.php#TargetOptions.indentOf
