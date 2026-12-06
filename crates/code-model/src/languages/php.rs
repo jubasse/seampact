@@ -6,6 +6,7 @@ use crate::language_rules::{
     ModifierSyntax, NullableSyntax, Operators, ParentSyntax, ReturnPosition, ShortDocs,
     StringEscapes, TypePosition, TypeSyntax,
 };
+use crate::type_mapping::TypeMapping;
 
 /// PHP: 4 spaces (the 1.x `indent` default), Nette's 120-column wrap length, PSR-12 braces.
 pub const PHP: LanguageRules = LanguageRules {
@@ -84,4 +85,17 @@ pub const PHP: LanguageRules = LanguageRules {
     enum_cases: EnumCaseSyntax::Case { keyword: "case" },
     lists: ListSyntax::Brackets,
     constant_keyword: "const",
+};
+
+/// The PHP types of the IR's type uses (`PhpTypes.php`): `array` for a list, with a `list<T>`
+/// `PHPDoc`, and for a map, which no PHP target writes yet.
+pub const PHP_TYPES: TypeMapping = TypeMapping {
+    string: "string",
+    integer: "int",
+    number: "float",
+    boolean: "bool",
+    formats: &[("date-time", "DateTimeImmutable")],
+    list: "array",
+    map: "array",
+    opaque: "mixed",
 };

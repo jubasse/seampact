@@ -16,7 +16,7 @@ const ESCAPE_CHARACTER: char = '\u{1B}';
 ///
 /// PHP follows Nette's dumper: single quotes, escaping `'` and a backslash before `'`, `\` or
 /// the end, unless a control or format character needs double quotes, which escape `\n`, `\r`,
-/// `\t`, `\e`, `\\`, `"`, `$` and write any other such character as `\u{X}`. Python follows the
+/// `\t`, `\e`, `\\`, `"`, `$` and write any other such character as `\xXX` (one byte) or `\u{X}`. Python follows the
 /// 1.x `printer.py`: ruff's quote choice, ASCII only. Java follows `JavaPoet`: double quotes, the
 /// Java escapes, other ISO controls as `\uXXXX`; a newline stays an escape inside one literal.
 #[must_use]
@@ -46,9 +46,7 @@ fn php_string_literal(text: &str) -> String {
             BACKSLASH => literal.push_str("\\\\"),
             DOUBLE_QUOTE => literal.push_str("\\\""),
             '$' => literal.push_str("\\$"),
-            special if is_php_special(special) => {
-                let _ = write!(literal, "\\u{{{:X}}}", u32::from(special));
-            }
+            special if is_php_special(special) => push_php_special(&mut literal, special),
             plain => literal.push(plain),
         }
     }
@@ -56,6 +54,17 @@ fn php_string_literal(text: &str) -> String {
     literal.push(DOUBLE_QUOTE);
 
     literal
+}
+
+// A one-byte character is `\xXX`, a longer one `\u{X}`, as Nette's dumper writes them.
+fn push_php_special(literal: &mut String, special: char) {
+    let code_point = u32::from(special);
+
+    if special.is_ascii() {
+        let _ = write!(literal, "\\x{code_point:02X}");
+    } else {
+        let _ = write!(literal, "\\u{{{code_point:X}}}");
+    }
 }
 
 fn php_single_quoted(text: &str) -> String {
@@ -188,6 +197,7 @@ mod tests {
         assert_eq!(string_literal(r"a\", StringEscapes::Php), r"'a\\'");
         assert_eq!(string_literal(r"a\\b", StringEscapes::Php), r"'a\\\b'");
         assert_eq!(string_literal("café $x", StringEscapes::Php), "'café $x'");
+        assert_eq!(string_literal(r"a\'", StringEscapes::Php), r"'a\\\''");
     }
 
     #[test]
@@ -198,7 +208,11 @@ mod tests {
         );
         assert_eq!(
             string_literal("\u{1}\u{200B}", StringEscapes::Php),
-            r#""\u{1}\u{200B}""#
+            r#""\x01\u{200B}""#
+        );
+        assert_eq!(
+            string_literal("\u{7F}\u{85}\u{E000}", StringEscapes::Php),
+            r#""\x7F\u{85}\u{E000}""#
         );
     }
 

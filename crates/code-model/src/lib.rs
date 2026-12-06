@@ -8,6 +8,9 @@ mod api_declarations;
 mod language_rules;
 mod languages;
 mod not_ported;
+mod php_class_file;
+mod php_names;
+mod php_types;
 mod printer;
 mod string_literal;
 mod tree;
@@ -24,7 +27,10 @@ pub use language_rules::{
     MethodSyntax, ModifierSyntax, NullableSyntax, Operators, ParentSyntax, ReturnPosition,
     ShortDocs, StringEscapes, TypePosition, TypeSyntax, fits,
 };
-pub use languages::{JAVA, PHP, PYTHON};
+pub use languages::{JAVA, PHP, PHP_TYPES, PYTHON};
+pub use php_class_file::PhpClassFile;
+pub use php_names::{php_identifier, php_member_identifier};
+pub use php_types::{php_doc_type, php_param_doc_line, php_param_type, php_property_type};
 pub use printer::{
     print_arguments, print_expression, print_source_file, print_statements, print_type_use,
 };
@@ -34,4 +40,4 @@ pub use tree::{
     Expression, Field, Import, Item, Member, Method, Modifier, Parameter, SourceFile, Statement,
     TypeUse, Visibility,
 };
-pub use type_mapping::TypeMapping;
+pub use type_mapping::{TypeMapping, TypeNames, map_type_use};

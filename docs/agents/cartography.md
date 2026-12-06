@@ -318,6 +318,7 @@ In pipeline order (ADR 0006 section 1).
 - `crates/family-fetch-client`: The fetch client library every client target shares: its options, the client module and its runtime, the `client` descriptor, the `FetchClient` adapter and the axios module.
 - `crates/family-front-queries`: The front queries library every front target shares: its options parser, the queries modules for TanStack Query and plain fetch, the TanStack hooks module, the copied front runtime and the `FrontFramework` row of a framework.
 - `crates/family-node-server`: The Node server library every server target shares: its options, the route table source and its values, the handler and hook types, the runtime check, the boundary files, the `NodeServer` adapter, and the modules of its thin frameworks, hono and express.
+- `crates/family-php`: The PHP server library every PHP target shares: its options, artefact and boot check switches, runtime classes, idioms, generate prelude and the `PhpServer` adapter.
 - `crates/family-typescript`: The TypeScript printing basics two or more generator families share: planned names, the api index, property keys, module specifier and string literals, and union types.
 - `crates/family-validators`: The TypeScript validators library every validators target shares: the planned names, the module source, the index file, the options, and the generated wire checks.
 - `crates/finalize`: The finalize stage: the complete draft of one api to its canonical IR and source map, ported from packages/core/compiler/src/finalize.
