@@ -9,7 +9,7 @@ pub const GENERATE_TROUBLESHOOTING_URL: &str =
 pub const LINK_TROUBLESHOOTING_URL: &str =
     "https://jubasse.github.io/seampact/troubleshooting/link/";
 
-/// A section of the generate troubleshooting page that holds the Node targets' refusals.
+/// A section of the generate troubleshooting page that holds the refusals of a family of targets.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum GenerateTroubleshootingSection {
     /// `clients`.
@@ -22,6 +22,12 @@ pub enum GenerateTroubleshootingSection {
     EveryServer,
     /// `openapi-documents`.
     OpenapiDocuments,
+    /// `php`.
+    Php,
+    /// `python`.
+    Python,
+    /// `spring-boot-php-and-python`.
+    SpringBootPhpAndPython,
 }
 
 impl GenerateTroubleshootingSection {
@@ -34,6 +40,9 @@ impl GenerateTroubleshootingSection {
             Self::EveryNodeTarget => "every-node-target",
             Self::EveryServer => "every-server",
             Self::OpenapiDocuments => "openapi-documents",
+            Self::Php => "php",
+            Self::Python => "python",
+            Self::SpringBootPhpAndPython => "spring-boot-php-and-python",
         }
     }
 }
@@ -274,6 +283,58 @@ pub enum NotGeneratedForm {
     OpenapiExampleShape,
     /// `openapi.example.empty`.
     OpenapiExampleEmpty,
+    /// `access.signed`, refused by the native server targets.
+    AccessSigned,
+    /// `bucket.key`, refused by the native server targets.
+    BucketKey,
+    /// `cache`, refused by the native server targets.
+    Cache,
+    /// `deadline`, refused by the native server targets.
+    Deadline,
+    /// `enum.open`, refused by the native server targets.
+    EnumOpen,
+    /// `error.noStore`, refused by the native server targets.
+    ErrorNoStore,
+    /// `error.retryHeader`, refused by the native server targets.
+    ErrorRetryHeader,
+    /// `extensionKeys`, refused by the native server targets.
+    ExtensionKeys,
+    /// `format.string`, refused by the native server targets.
+    FormatString,
+    /// `format.wide`, refused by the native server targets.
+    FormatWide,
+    /// `idempotency`, refused by the native server targets.
+    Idempotency,
+    /// `input.fields`, refused by the native server targets.
+    InputFields,
+    /// `input.form`, refused by the native server targets.
+    InputForm,
+    /// `input.multipart`, refused by the native server targets.
+    InputMultipart,
+    /// `input.rawBody`, refused by the native server targets.
+    InputRawBody,
+    /// `paging`, refused by the native server targets.
+    Paging,
+    /// `param.path.structured`, refused by the native server targets.
+    ParamPathStructured,
+    /// `param.query.structured`, refused by the native server targets.
+    ParamQueryStructured,
+    /// `param.header.structured`, refused by the native server targets.
+    ParamHeaderStructured,
+    /// `relays`, refused by the native server targets.
+    Relays,
+    /// `requires.right`, refused by the native server targets.
+    RequiresRight,
+    /// `requires.rule`, refused by the native server targets.
+    RequiresRule,
+    /// `throttle`, refused by the native server targets.
+    Throttle,
+    /// `type.opaque`, refused by the native server targets.
+    TypeOpaque,
+    /// `type.sensitive`, refused by the native server targets.
+    TypeSensitive,
+    /// `urls.absolute`, refused by the native server targets.
+    UrlsAbsolute,
 }
 
 /// The row of a form in the TypeScript table.
@@ -285,7 +346,8 @@ struct NotGeneratedFix {
 }
 
 impl NotGeneratedForm {
-    /// Every form, in the order of the TypeScript table.
+    /// Every form, in the order of the TypeScript table, then the forms only the native server
+    /// targets refuse.
     pub const ALL: &'static [Self] = &[
         Self::TypeNullable,
         Self::TypeFile,
@@ -403,6 +465,32 @@ impl NotGeneratedForm {
         Self::OpenapiExampleStatus,
         Self::OpenapiExampleShape,
         Self::OpenapiExampleEmpty,
+        Self::AccessSigned,
+        Self::BucketKey,
+        Self::Cache,
+        Self::Deadline,
+        Self::EnumOpen,
+        Self::ErrorNoStore,
+        Self::ErrorRetryHeader,
+        Self::ExtensionKeys,
+        Self::FormatString,
+        Self::FormatWide,
+        Self::Idempotency,
+        Self::InputFields,
+        Self::InputForm,
+        Self::InputMultipart,
+        Self::InputRawBody,
+        Self::Paging,
+        Self::ParamPathStructured,
+        Self::ParamQueryStructured,
+        Self::ParamHeaderStructured,
+        Self::Relays,
+        Self::RequiresRight,
+        Self::RequiresRule,
+        Self::Throttle,
+        Self::TypeOpaque,
+        Self::TypeSensitive,
+        Self::UrlsAbsolute,
     ];
 
     /// The key of the form in the TypeScript table, the prefix of its refusal code.
@@ -1009,6 +1097,136 @@ impl NotGeneratedForm {
                 fix: "Remove the example of the response without a body: it changes only the document.",
                 section: GenerateTroubleshootingSection::OpenapiDocuments,
             },
+            Self::AccessSigned => NotGeneratedFix {
+                key: "access.signed",
+                fix: "Ask the user first: remove the operation from the entry's `operations` filter.",
+                section: GenerateTroubleshootingSection::EveryServer,
+            },
+            Self::BucketKey => NotGeneratedFix {
+                key: "bucket.key",
+                fix: "Ask the user first: remove the operation from the entry's `operations` filter.",
+                section: GenerateTroubleshootingSection::SpringBootPhpAndPython,
+            },
+            Self::Cache => NotGeneratedFix {
+                key: "cache",
+                fix: "Ask the user first: remove the operation from the entry's `operations` filter.",
+                section: GenerateTroubleshootingSection::EveryServer,
+            },
+            Self::Deadline => NotGeneratedFix {
+                key: "deadline",
+                fix: "Ask the user first: remove the operation from the entry's `operations` filter.",
+                section: GenerateTroubleshootingSection::EveryServer,
+            },
+            Self::EnumOpen => NotGeneratedFix {
+                key: "enum.open",
+                fix: "Ask the user first: remove the operation from the entry's `operations` filter.",
+                section: GenerateTroubleshootingSection::Python,
+            },
+            Self::ErrorNoStore => NotGeneratedFix {
+                key: "error.noStore",
+                fix: "Ask the user first: drop `sensitive` from the values in the error's params, or remove the operations that answer the error from `operations`.",
+                section: GenerateTroubleshootingSection::Php,
+            },
+            Self::ErrorRetryHeader => NotGeneratedFix {
+                key: "error.retryHeader",
+                fix: "Ask the user first: remove the operation from the entry's `operations` filter.",
+                section: GenerateTroubleshootingSection::EveryServer,
+            },
+            Self::ExtensionKeys => NotGeneratedFix {
+                key: "extensionKeys",
+                fix: "Ask the user first: remove the api's `extensions` declarations and the extension values that use them.",
+                section: GenerateTroubleshootingSection::SpringBootPhpAndPython,
+            },
+            Self::FormatString => NotGeneratedFix {
+                key: "format.string",
+                fix: "Ask the user first: remove the operation from the entry's `operations` filter.",
+                section: GenerateTroubleshootingSection::EveryServer,
+            },
+            Self::FormatWide => NotGeneratedFix {
+                key: "format.wide",
+                fix: "Ask the user first: remove the operation from the entry's `operations` filter.",
+                section: GenerateTroubleshootingSection::EveryServer,
+            },
+            Self::Idempotency => NotGeneratedFix {
+                key: "idempotency",
+                fix: "Ask the user first: remove the operation from the entry's `operations` filter.",
+                section: GenerateTroubleshootingSection::EveryServer,
+            },
+            Self::InputFields => NotGeneratedFix {
+                key: "input.fields",
+                fix: "Ask the user first: remove the operation from the entry's `operations` filter.",
+                section: GenerateTroubleshootingSection::EveryServer,
+            },
+            Self::InputForm => NotGeneratedFix {
+                key: "input.form",
+                fix: "Ask the user first: remove the operation from the entry's `operations` filter.",
+                section: GenerateTroubleshootingSection::Php,
+            },
+            Self::InputMultipart => NotGeneratedFix {
+                key: "input.multipart",
+                fix: "Ask the user first: remove the operation from the entry's `operations` filter.",
+                section: GenerateTroubleshootingSection::Php,
+            },
+            Self::InputRawBody => NotGeneratedFix {
+                key: "input.rawBody",
+                fix: "Ask the user first: remove the operation from the entry's `operations` filter.",
+                section: GenerateTroubleshootingSection::EveryServer,
+            },
+            Self::Paging => NotGeneratedFix {
+                key: "paging",
+                fix: "Ask the user first: remove the operation from the entry's `operations` filter.",
+                section: GenerateTroubleshootingSection::EveryServer,
+            },
+            Self::ParamPathStructured => NotGeneratedFix {
+                key: "param.path.structured",
+                fix: "Ask the user first: remove the operation from the entry's `operations` filter.",
+                section: GenerateTroubleshootingSection::Python,
+            },
+            Self::ParamQueryStructured => NotGeneratedFix {
+                key: "param.query.structured",
+                fix: "Ask the user first: remove the operation from the entry's `operations` filter.",
+                section: GenerateTroubleshootingSection::EveryServer,
+            },
+            Self::ParamHeaderStructured => NotGeneratedFix {
+                key: "param.header.structured",
+                fix: "Ask the user first: remove the operation from the entry's `operations` filter.",
+                section: GenerateTroubleshootingSection::Python,
+            },
+            Self::Relays => NotGeneratedFix {
+                key: "relays",
+                fix: "Ask the user first: remove the operation from the entry's `operations` filter.",
+                section: GenerateTroubleshootingSection::EveryServer,
+            },
+            Self::RequiresRight => NotGeneratedFix {
+                key: "requires.right",
+                fix: "Ask the user first: remove the operation from the entry's `operations` filter.",
+                section: GenerateTroubleshootingSection::EveryServer,
+            },
+            Self::RequiresRule => NotGeneratedFix {
+                key: "requires.rule",
+                fix: "Ask the user first: remove the operation from the entry's `operations` filter.",
+                section: GenerateTroubleshootingSection::EveryServer,
+            },
+            Self::Throttle => NotGeneratedFix {
+                key: "throttle",
+                fix: "Ask the user first: remove the operation from the entry's `operations` filter.",
+                section: GenerateTroubleshootingSection::EveryServer,
+            },
+            Self::TypeOpaque => NotGeneratedFix {
+                key: "type.opaque",
+                fix: "Ask the user first: remove the operation from the entry's `operations` filter.",
+                section: GenerateTroubleshootingSection::EveryServer,
+            },
+            Self::TypeSensitive => NotGeneratedFix {
+                key: "type.sensitive",
+                fix: "Ask the user first: remove the operation from the entry's `operations` filter.",
+                section: GenerateTroubleshootingSection::EveryServer,
+            },
+            Self::UrlsAbsolute => NotGeneratedFix {
+                key: "urls.absolute",
+                fix: "Ask the user first: set `conventions.urls` to `relative`.",
+                section: GenerateTroubleshootingSection::Php,
+            },
         }
     }
 }
@@ -1022,6 +1240,48 @@ pub fn troubleshooting_url(section: GenerateTroubleshootingSection) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The forms the native server targets refuse, which no TypeScript target does.
+    const NATIVE_FORM_KEYS: [&str; 26] = [
+        "access.signed",
+        "bucket.key",
+        "cache",
+        "deadline",
+        "enum.open",
+        "error.noStore",
+        "error.retryHeader",
+        "extensionKeys",
+        "format.string",
+        "format.wide",
+        "idempotency",
+        "input.fields",
+        "input.form",
+        "input.multipart",
+        "input.rawBody",
+        "paging",
+        "param.path.structured",
+        "param.query.structured",
+        "param.header.structured",
+        "relays",
+        "requires.right",
+        "requires.rule",
+        "throttle",
+        "type.opaque",
+        "type.sensitive",
+        "urls.absolute",
+    ];
+
+    #[test]
+    fn every_native_form_is_listed_with_its_code_and_a_fix() {
+        for key in NATIVE_FORM_KEYS {
+            let form = NotGeneratedForm::ALL
+                .iter()
+                .find(|form| form.as_str() == key)
+                .unwrap_or_else(|| panic!("the form '{key}' is not in NotGeneratedForm::ALL"));
+
+            assert!(form.fix().starts_with("Ask the user first: "), "{key}");
+        }
+    }
 
     #[test]
     fn every_form_has_its_own_key() {
