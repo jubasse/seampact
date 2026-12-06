@@ -29,8 +29,18 @@ impl TargetDefinition for PhpServer {
     }
 
     fn generate(&self, input: &GenerateInput<'_, PhpOptions>) -> Result<Generated, TargetFailure> {
-        let plan = refusal_gate(php_generate_prelude(self.framework, input)?)?;
+        let plan = refusal_gate(php_generate_prelude(
+            self.framework,
+            input,
+            psr4_namespace_of(input),
+        )?)?;
 
         (self.framework.row.generate)(&PhpGenerateInput { input, plan: &plan })
     }
+}
+
+/// The PSR-4 namespace of the entry's output directory, which `composer.json` gives; `None` while
+/// the generate input carries none.
+const fn psr4_namespace_of<'run>(_input: &GenerateInput<'run, PhpOptions>) -> Option<&'run str> {
+    None
 }

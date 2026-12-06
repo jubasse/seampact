@@ -1,6 +1,8 @@
 //! Statements, expressions and type uses in a language's syntax.
 
-use crate::language_rules::{BlockSyntax, LanguageRules, ListSyntax, NullableSyntax};
+use std::fmt::Write;
+
+use crate::language_rules::{BlockSyntax, CodeLanguage, LanguageRules, ListSyntax, NullableSyntax};
 use crate::printer::lines::Lines;
 use crate::string_literal::string_literal;
 use crate::tree::{Argument, BinaryOperator, Expression, Statement, TypeUse};
@@ -112,7 +114,7 @@ fn push_if(
     }
 }
 
-/// The text of `expression` on one line.
+/// The text of `expression`: one line, but a PHP keyed list, which spans several.
 #[must_use]
 pub fn print_expression(expression: &Expression, rules: &LanguageRules) -> String {
     let keywords = &rules.keywords;
@@ -176,6 +178,12 @@ pub fn print_expression(expression: &Expression, rules: &LanguageRules) -> Strin
             operand(right, rules)
         ),
         Expression::List(items) => print_list(items, rules),
+        Expression::Map(entries) => print_map(entries, rules),
+        Expression::Conditional {
+            condition,
+            then,
+            otherwise,
+        } => print_conditional(condition, then, otherwise, rules),
     }
 }
 
@@ -214,6 +222,62 @@ fn print_list(items: &[Expression], rules: &LanguageRules) -> String {
     match rules.lists {
         ListSyntax::Brackets => format!("[{items}]"),
         ListSyntax::Call(factory) => format!("{factory}({items})"),
+    }
+}
+
+/// A keyed list: one entry per line in PHP, the way 1.x wrote it, one line elsewhere.
+fn print_map(entries: &[(Expression, Expression)], rules: &LanguageRules) -> String {
+    let written: Vec<(String, String)> = entries
+        .iter()
+        .map(|(key, value)| (print_expression(key, rules), print_expression(value, rules)))
+        .collect();
+
+    match rules.language {
+        CodeLanguage::Php => {
+            let indent = " ".repeat(rules.indent_width);
+            let mut text = String::from("[\n");
+
+            for (key, value) in &written {
+                let _ = writeln!(text, "{indent}{key} => {value},");
+            }
+
+            text.push(']');
+
+            text
+        }
+        CodeLanguage::Python => {
+            let items: Vec<String> = written
+                .iter()
+                .map(|(key, value)| format!("{key}: {value}"))
+                .collect();
+
+            format!("{{{}}}", items.join(", "))
+        }
+        CodeLanguage::Java => {
+            let items: Vec<String> = written
+                .iter()
+                .flat_map(|(key, value)| [key.clone(), value.clone()])
+                .collect();
+
+            format!("Map.of({})", items.join(", "))
+        }
+    }
+}
+
+/// A choice between two values: `a if c else b` in Python, `c ? a : b` elsewhere.
+fn print_conditional(
+    condition: &Expression,
+    then: &Expression,
+    otherwise: &Expression,
+    rules: &LanguageRules,
+) -> String {
+    let condition = print_expression(condition, rules);
+    let then = print_expression(then, rules);
+    let otherwise = print_expression(otherwise, rules);
+
+    match rules.language {
+        CodeLanguage::Python => format!("{then} if {condition} else {otherwise}"),
+        CodeLanguage::Php | CodeLanguage::Java => format!("{condition} ? {then} : {otherwise}"),
     }
 }
 

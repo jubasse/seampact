@@ -10,7 +10,7 @@ use std::fmt::Write as _;
 
 use crate::language_rules::{
     BlockSyntax, DocCommentSyntax, EnumCaseSyntax, ImportSyntax, LanguageRules, ModifierSyntax,
-    ParentSyntax, ReturnPosition, ShortDocs, TypePosition,
+    ParentSyntax, ReturnPosition, ShortDocs, TypePosition, fits,
 };
 use crate::tree::{
     Attribute, Constant, Declaration, DeclarationKind, EnumCase, Field, Import, Item, Member,
@@ -220,6 +220,10 @@ fn parents(declaration: &Declaration, rules: &LanguageRules) -> String {
 
 fn open_block(lines: &mut Lines<'_>, header: &str, blocks: BlockSyntax, depth: usize) {
     match blocks {
+        // A header over several lines, a wrapped parameter list, keeps its brace on the last one.
+        BlockSyntax::BracesOnNextLine if header.contains('\n') => {
+            lines.push(depth, &format!("{header} {{"));
+        }
         BlockSyntax::BracesOnNextLine => {
             lines.push(depth, header);
             lines.push(depth, "{");
@@ -341,7 +345,7 @@ fn push_method(lines: &mut Lines<'_>, owner: Option<&str>, method: &Method, dept
     push_block_doc(lines, &method.doc, depth, ShortDocs::Block);
     push_attributes(lines, &method.attributes, depth);
 
-    let header = method_header(owner, method, rules);
+    let header = method_header(owner, method, rules, depth);
 
     let Some(body) = &method.body else {
         let ending = match rules.declaration_blocks {
@@ -373,7 +377,12 @@ fn push_method(lines: &mut Lines<'_>, owner: Option<&str>, method: &Method, dept
     }
 }
 
-fn method_header(owner: Option<&str>, method: &Method, rules: &LanguageRules) -> String {
+fn method_header(
+    owner: Option<&str>,
+    method: &Method,
+    rules: &LanguageRules,
+    depth: usize,
+) -> String {
     let mut words = modifier_words(method.visibility, &method.modifiers, rules);
 
     if let Some(keyword) = rules.methods.keyword {
@@ -407,12 +416,22 @@ fn method_header(owner: Option<&str>, method: &Method, rules: &LanguageRules) ->
             .map(|parameter| print_parameter(parameter, rules)),
     );
 
-    let mut header = format!(
+    let one_line = format!(
         "{} {}({})",
         words.join(" "),
         method.name,
         parameters.join(", ")
     );
+    let mut header = if wraps_parameters(method, rules, &one_line, depth) {
+        format!(
+            "{} {}({})",
+            words.join(" "),
+            method.name,
+            wrapped_parameters(method, rules)
+        )
+    } else {
+        one_line
+    };
 
     if let (ReturnPosition::AfterParameters { separator }, Some(returns)) =
         (rules.types.return_position, &method.returns)
@@ -424,17 +443,25 @@ fn method_header(owner: Option<&str>, method: &Method, rules: &LanguageRules) ->
 }
 
 fn print_parameter(parameter: &Parameter, rules: &LanguageRules) -> String {
-    let mut words: Vec<String> = parameter
+    let mut words = parameter_attributes(parameter, rules);
+
+    words.push(parameter_declaration(parameter, rules));
+
+    words.join(" ")
+}
+
+fn parameter_attributes(parameter: &Parameter, rules: &LanguageRules) -> Vec<String> {
+    parameter
         .attributes
         .iter()
         .map(|attribute| attribute_text(attribute, rules))
-        .collect();
+        .collect()
+}
 
-    words.extend(modifier_words(
-        parameter.visibility,
-        &parameter.modifiers,
-        rules,
-    ));
+// The parameter without its attributes: modifiers, typed name and default.
+fn parameter_declaration(parameter: &Parameter, rules: &LanguageRules) -> String {
+    let mut words = modifier_words(parameter.visibility, &parameter.modifiers, rules);
+
     words.push(typed_name(
         &parameter.name,
         parameter.type_use.as_ref(),
@@ -454,6 +481,42 @@ fn print_parameter(parameter: &Parameter, rules: &LanguageRules) -> String {
         } else {
             let _ = write!(text, " {assign} {default}");
         }
+    }
+
+    text
+}
+
+// A PHP parameter list wraps, one parameter per line, when a parameter is promoted or carries an
+// attribute, and when the header does not fit the line.
+fn wraps_parameters(method: &Method, rules: &LanguageRules, one_line: &str, depth: usize) -> bool {
+    if !matches!(rules.declaration_blocks, BlockSyntax::BracesOnNextLine) {
+        return false;
+    }
+
+    let has_promoted_or_attributed = method
+        .parameters
+        .iter()
+        .any(|parameter| parameter.visibility.is_some() || !parameter.attributes.is_empty());
+
+    if has_promoted_or_attributed {
+        return true;
+    }
+
+    let indent = " ".repeat(depth * rules.indent_width);
+
+    !method.parameters.is_empty() && !fits(rules, &format!("{indent}{one_line}"))
+}
+
+fn wrapped_parameters(method: &Method, rules: &LanguageRules) -> String {
+    let indent = " ".repeat(rules.indent_width);
+    let mut text = String::from("\n");
+
+    for parameter in &method.parameters {
+        for attribute in parameter_attributes(parameter, rules) {
+            let _ = writeln!(text, "{indent}{attribute}");
+        }
+
+        let _ = writeln!(text, "{indent}{},", parameter_declaration(parameter, rules));
     }
 
     text
@@ -536,16 +599,22 @@ fn modifier_words(
         Visibility::Protected => "protected",
         Visibility::Private => "private",
     });
-    let modifiers = modifiers.iter().map(|modifier| match modifier {
+    let word = |modifier: &Modifier| match modifier {
         Modifier::Final => "final",
         Modifier::Abstract => "abstract",
         Modifier::Readonly => "readonly",
         Modifier::Static => "static",
-    });
+    };
+    // `final` and `abstract` come before the visibility, `static` and `readonly` after it.
+    let (before, after): (Vec<&Modifier>, Vec<&Modifier>) = modifiers
+        .iter()
+        .partition(|modifier| matches!(modifier, Modifier::Final | Modifier::Abstract));
 
-    visibility
+    before
         .into_iter()
-        .chain(modifiers)
+        .map(word)
+        .chain(visibility)
+        .chain(after.into_iter().map(word))
         .map(str::to_owned)
         .collect()
 }

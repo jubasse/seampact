@@ -8,6 +8,7 @@ license.workspace = true
 publish.workspace = true
 
 [dependencies]
+indexmap.workspace = true
 seampact-diagnostics.workspace = true
 seampact-ir.workspace = true
 seampact-naming.workspace = true
@@ -15,6 +16,7 @@ seampact-plan.workspace = true
 seampact-target.workspace = true
 
 [dev-dependencies]
+seampact-target-testing.workspace = true
 serde_json.workspace = true
 
 [lints]

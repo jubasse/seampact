@@ -19,3 +19,57 @@ src/type_mapping.rs#without_null	php/codegen/src/PhpTypes.php#PhpTypes.withoutNu
 -	php/codegen/src/PhpType.php#PhpType.__construct	skip: a PHP type is the tree's TypeUse; its native and doc forms are php_doc_type and the printer
 -	php/codegen/src/PhpType.php#PhpType.needsDoc	skip: written by php_param_doc_line
 -	php/codegen/src/PhpNames.php#PhpNames.__construct	skip: a private constructor of a class of static functions
+-	php/codegen/src/DocComments.php#DocComments.__construct	skip: a private constructor of a class of static functions
+src/doc_comments.rs#doc_comment_of	php/codegen/src/DocComments.php#DocComments.of
+src/api_interface.rs#api_interface_declaration	php/codegen/src/ApiInterfaceFile.php#ApiInterfaceFile.extending
+-	php/codegen/src/ApiInterfaceFile.php#ApiInterfaceFile.__construct	skip: a private constructor of a class of static functions
+src/api_layout.rs#new	php/codegen/src/ApiLayout.php#ApiLayout.__construct
+src/api_layout.rs#schema_class	php/codegen/src/ApiLayout.php#ApiLayout.schemaClass
+src/api_layout.rs#enum_class	php/codegen/src/ApiLayout.php#ApiLayout.enumClass
+src/api_layout.rs#error_class	php/codegen/src/ApiLayout.php#ApiLayout.errorClass
+src/api_layout.rs#error_factory	php/codegen/src/ApiLayout.php#ApiLayout.errorFactory
+src/api_layout.rs#operation	php/codegen/src/ApiLayout.php#ApiLayout.operation
+src/api_layout.rs#claim	php/codegen/src/ApiLayout.php#ApiLayout.claim
+src/api_layout.rs#operation_names_of	php/codegen/src/ApiLayout.php#ApiLayout.operationNamesOf
+src/api_layout.rs#endpoints_owner	php/codegen/src/ApiLayout.php#ApiLayout.endpointsOwner
+src/api_layout.rs#type_identifier	php/codegen/src/ApiLayout.php#ApiLayout.typeIdentifier
+src/api_layout.rs#claim_identities	php/codegen/src/IdentityTypes.php#IdentityTypes.claimed
+-	php/codegen/src/OperationNames.php#OperationNames.__construct	skip: the fields of OperationNames
+-	php/codegen/src/ContractClass.php#ContractClass.__construct	skip: the contract class prints a Nette-dumped array of the whole IR with the target's boundary names; it comes with brief L1
+-	php/codegen/src/ContractClass.php#ContractClass.file	skip: the contract class comes with brief L1
+-	php/codegen/src/ContractClass.php#ContractClass.irView	skip: the contract class comes with brief L1
+-	php/codegen/src/ContractClass.php#ContractClass.types	skip: the contract class comes with brief L1
+-	php/codegen/src/ContractClass.php#ContractClass.operationTypes	skip: the contract class comes with brief L1
+-	php/codegen/src/ContractClass.php#ContractClass.paramMembers	skip: the contract class comes with brief L1
+-	php/codegen/src/ContractClass.php#ContractClass.identityTypes	skip: the contract class comes with brief L1
+src/api_declarations/identity_declarations.rs#schemes_of	php/codegen/src/ContractClass.php#ContractClass.schemesOf
+-	php/codegen/src/ContractExceptions.php#ContractExceptions.__construct	skip: the idioms' exception_interfaces and the layout are the builder's input
+src/api_declarations/exception_declarations.rs#exception_declarations	php/codegen/src/ContractExceptions.php#ContractExceptions.files
+src/api_declarations/exception_declarations.rs#error_declaration	php/codegen/src/ContractExceptions.php#ContractExceptions.errorFile
+-	php/codegen/src/HandlerAccessTypes.php#HandlerAccessTypes.__construct	skip: the layout is the builder's input
+src/api_declarations/handler_access_declarations.rs#principal_class	php/codegen/src/HandlerAccessTypes.php#HandlerAccessTypes.principalClass
+-	php/codegen/src/HandlerAccessTypes.php#HandlerAccessTypes.anonymousAllowed	skip: an optional access is read where the principal is promoted (promote_handler_access)
+-	php/codegen/src/HandlerAccessTypes.php#HandlerAccessTypes.inputTypes	skip: the members the contract class lists for the runtime (brief L1 with ContractClass)
+src/api_declarations/handler_access_declarations.rs#promote_handler_access	php/codegen/src/HandlerAccessTypes.php#HandlerAccessTypes.promoteOnInput
+-	php/codegen/src/HandlerAccessTypes.php#HandlerAccessTypes.addInputAccessors	skip: promote_handler_access builds each accessor beside its member
+src/api_declarations/handler_access_declarations.rs#scopes_declaration	php/codegen/src/HandlerAccessTypes.php#HandlerAccessTypes.scopesFile
+-	php/codegen/src/IdentityTypes.php#IdentityTypes.__construct	skip: the layout, the idioms and the builder's input
+src/api_declarations/identity_declarations.rs#identity_declarations	php/codegen/src/IdentityTypes.php#IdentityTypes.files
+-	php/codegen/src/IdentityTypes.php#IdentityTypes.principalAccessors	skip: the members the contract class lists for the runtime (brief L1 with ContractClass)
+src/api_declarations/identity_declarations.rs#principal_declarations	php/codegen/src/IdentityTypes.php#IdentityTypes.principalFiles
+src/api_declarations/identity_declarations.rs#principal_properties	php/codegen/src/IdentityTypes.php#IdentityTypes.principalProperties
+-	php/codegen/src/IdentityTypes.php#IdentityTypes.schemeMembers	skip: credentials_declaration names each scheme's member where it writes it
+src/api_declarations/identity_declarations.rs#hook_declaration	php/codegen/src/IdentityTypes.php#IdentityTypes.hookFile
+src/api_declarations/identity_declarations.rs#credentials_declaration	php/codegen/src/IdentityTypes.php#IdentityTypes.credentialsFile
+-	php/codegen/src/OperationTypes.php#OperationTypes.__construct	skip: the layout, the idioms and the builder's input
+src/api_declarations/operation_declarations.rs#operation_part_declarations	php/codegen/src/OperationTypes.php#OperationTypes.files
+src/api_declarations/operation_declarations.rs#params_declaration	php/codegen/src/OperationTypes.php#OperationTypes.paramsFile
+src/api_declarations/operation_declarations.rs#response_declaration	php/codegen/src/OperationTypes.php#OperationTypes.responseFile
+src/api_declarations/operation_declarations.rs#native_page_class	php/codegen/src/OperationTypes.php#OperationTypes.nativePageClass
+src/api_declarations/operation_declarations.rs#page_declaration	php/codegen/src/OperationTypes.php#OperationTypes.pageFile
+src/api_declarations/operation_declarations.rs#errors_declaration	php/codegen/src/OperationTypes.php#OperationTypes.errorsFile
+-	php/codegen/src/OperationTypes.php#OperationTypes.paramsClassOf	skip: read where an error's params class is written (error_declaration, error_factory_method)
+-	php/codegen/src/SchemaTypes.php#SchemaTypes.__construct	skip: the layout, the idioms and the builder's input
+src/api_declarations/schema_declarations.rs#schema_declarations	php/codegen/src/SchemaTypes.php#SchemaTypes.files
+src/api_declarations/schema_declarations.rs#enum_declaration	php/codegen/src/SchemaTypes.php#SchemaTypes.enumFile
+src/api_declarations/schema_declarations.rs#object_declaration	php/codegen/src/SchemaTypes.php#SchemaTypes.objectFile

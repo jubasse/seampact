@@ -7,8 +7,6 @@ src/artefact_switches.rs#read_known	php/codegen/src/ArtefactSwitches.php#Artefac
 -	php/codegen/src/BootCheckSwitches.php#BootCheckSwitches.__construct	skip: the fields of BootCheckSwitches
 src/boot_check_switches.rs#of	php/codegen/src/BootCheckSwitches.php#BootCheckSwitches.of
 src/boot_check_switches.rs#to_json	php/codegen/src/BootCheckSwitches.php#BootCheckSwitches.toArray
--	php/codegen/src/DocComments.php#DocComments.__construct	skip: a private constructor of a class of static functions
-src/doc_comments.rs#doc_comment_of	php/codegen/src/DocComments.php#DocComments.of
 src/framework_route_scope.rs#framework_route_scope_of	php/codegen/src/FrameworkRouteScope.php#FrameworkRouteScope.of
 src/options.rs#refuse_unknown_keys	php/codegen/src/OptionValues.php#OptionValues.__construct
 -	php/codegen/src/OptionValues.php#OptionValues.target	skip: the target id is a parameter of parse_php_options

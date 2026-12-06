@@ -62,6 +62,18 @@ pub enum Expression {
     },
     /// A list literal: `[a, b]` in PHP and Python, `List.of(a, b)` in Java.
     List(Vec<Expression>),
+    /// A keyed list, one entry per line: `['a' => 1]` in PHP, `{"a": 1}` in Python,
+    /// `Map.of("a", 1)` in Java.
+    Map(Vec<(Expression, Expression)>),
+    /// A choice between two values: `c ? a : b`, `a if c else b`.
+    Conditional {
+        /// The condition.
+        condition: Box<Expression>,
+        /// The value when it holds.
+        then: Box<Expression>,
+        /// The value when it does not.
+        otherwise: Box<Expression>,
+    },
 }
 
 /// An argument of a call, a creation or an attribute; named when `name` is present.
