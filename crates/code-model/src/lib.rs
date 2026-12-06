@@ -28,11 +28,9 @@ pub use language_rules::{
     ShortDocs, StringEscapes, TypePosition, TypeSyntax, fits,
 };
 pub use languages::{JAVA, PHP, PHP_TYPES, PYTHON};
-pub use php_class_file::{PhpClassFile, namespace_of, short_name_of};
+pub use php_class_file::PhpClassFile;
 pub use php_names::{php_identifier, php_member_identifier};
-pub use php_types::{
-    FIELD_CLASS, php_doc_type, php_param_doc_line, php_param_type, php_property_type,
-};
+pub use php_types::{php_doc_type, php_param_doc_line, php_param_type, php_property_type};
 pub use printer::{
     print_arguments, print_expression, print_source_file, print_statements, print_type_use,
 };
@@ -42,4 +40,4 @@ pub use tree::{
     Expression, Field, Import, Item, Member, Method, Modifier, Parameter, SourceFile, Statement,
     TypeUse, Visibility,
 };
-pub use type_mapping::{TypeMapping, TypeNames, map_type_use, or_null, without_null};
+pub use type_mapping::{TypeMapping, TypeNames, map_type_use};

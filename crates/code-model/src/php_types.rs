@@ -10,7 +10,7 @@ use crate::tree::TypeUse;
 use crate::type_mapping::{TypeMapping, TypeNames, map_type_use, or_null, without_null};
 
 /// The class a member both optional and nullable is typed with.
-pub const FIELD_CLASS: &str = "Seampact\\Hooks\\Field";
+pub(crate) const FIELD_CLASS: &str = "Seampact\\Hooks\\Field";
 
 /// What the `PHPDoc` writes for the PHP type of an array.
 const DOC_LIST: &str = "list";

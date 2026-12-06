@@ -168,7 +168,7 @@ impl PhpClassFile {
 
 /// The namespace of `class_name`: what precedes its last backslash, empty when it has none.
 #[must_use]
-pub fn namespace_of(class_name: &str) -> &str {
+fn namespace_of(class_name: &str) -> &str {
     class_name
         .rsplit_once(NAMESPACE_SEPARATOR)
         .map_or("", |(namespace, _)| namespace)
@@ -177,7 +177,7 @@ pub fn namespace_of(class_name: &str) -> &str {
 /// The short name of `class_name`: what follows its last backslash, the whole name when it has
 /// none.
 #[must_use]
-pub fn short_name_of(class_name: &str) -> &str {
+fn short_name_of(class_name: &str) -> &str {
     class_name
         .rsplit_once(NAMESPACE_SEPARATOR)
         .map_or(class_name, |(_, short)| short)

@@ -4,7 +4,7 @@ use seampact_plan::server_forms::{Delivery, Refusals};
 use seampact_target::IrLocation;
 
 /// The delimiters tried in order; a pattern holding every one of them is refused by name.
-pub const PCRE_DELIMITERS: [char; 8] = ['/', '#', '~', '%', '!', '@', ';', ','];
+const PCRE_DELIMITERS: [char; 8] = ['/', '#', '~', '%', '!', '@', ';', ','];
 
 const DELIMITER_FORM: &str = "pattern.delimiter";
 

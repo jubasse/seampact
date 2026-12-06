@@ -74,7 +74,7 @@ pub fn map_type_use(
 
 /// `type_use` admitting null, unchanged when it already does.
 #[must_use]
-pub fn or_null(type_use: TypeUse, types: &TypeMapping) -> TypeUse {
+pub(crate) fn or_null(type_use: TypeUse, types: &TypeMapping) -> TypeUse {
     match type_use {
         TypeUse::Nullable(_) => type_use,
         TypeUse::Named { ref name, .. } if name == types.opaque => type_use,
@@ -84,7 +84,7 @@ pub fn or_null(type_use: TypeUse, types: &TypeMapping) -> TypeUse {
 
 /// `type_use` without its null alternative.
 #[must_use]
-pub fn without_null(type_use: TypeUse) -> TypeUse {
+pub(crate) fn without_null(type_use: TypeUse) -> TypeUse {
     match type_use {
         TypeUse::Nullable(inner) => *inner,
         plain @ TypeUse::Named { .. } => plain,

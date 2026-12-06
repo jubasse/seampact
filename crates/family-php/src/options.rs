@@ -17,7 +17,7 @@ use crate::refusal_code;
 use crate::rules_mode::RulesMode;
 
 /// The number of spaces of one indentation level when the entry leaves `indent` out.
-pub const DEFAULT_INDENT_SPACES: usize = 4;
+pub(crate) const DEFAULT_INDENT_SPACES: usize = 4;
 
 const MAX_INDENT_SPACES_BYTE: u8 = 8;
 const INDENT_KEY: &str = "indent";
@@ -32,7 +32,7 @@ const PER_RESOURCE: &str = "perResource";
 const NAMING_KEYS: [&str; 3] = ["suffixes", "escape", "enumCase"];
 
 /// Every key the shared options read, the ones refused by name included.
-pub const SHARED_OPTION_KEYS: [&str; 11] = [
+pub(crate) const SHARED_OPTION_KEYS: [&str; 11] = [
     INDENT_KEY,
     LAYOUT_KEY,
     RULES_KEY,
@@ -116,7 +116,7 @@ impl Default for PhpOptions {
 ///
 /// [`Refused`] with every refusal found: an option that is not an object, an unknown key, a value
 /// outside its set, and each option a PHP target refuses by name.
-pub fn parse_php_options(
+pub(crate) fn parse_php_options(
     raw: Option<&JsonValue>,
     target: TargetId,
     own_keys: &[&str],

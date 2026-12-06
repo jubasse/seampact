@@ -23,10 +23,10 @@ pub use artefact_switches::{
 pub use boot_check_switches::BootCheckSwitches;
 pub use doc_comments::doc_comment_of;
 pub use framework_route_scope::framework_route_scope_of;
-pub use generate_prelude::{PhpPlan, php_generate_prelude, refusal_gate};
+pub use generate_prelude::PhpPlan;
 pub use handler_access_placement::HandlerAccessPlacement;
-pub use options::{DEFAULT_INDENT_SPACES, PhpOptions, SHARED_OPTION_KEYS, parse_php_options};
-pub use pcre_pattern::{PCRE_DELIMITERS, pcre_pattern_of, refuse_pcre_delimiter};
+pub use options::PhpOptions;
+pub use pcre_pattern::{pcre_pattern_of, refuse_pcre_delimiter};
 pub use php_framework::{
     PhpFramework, PhpFrameworkRow, PhpGenerate, PhpGenerateInput, php_server_metadata,
 };

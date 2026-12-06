@@ -22,7 +22,7 @@ pub struct PhpPlan {
 ///
 /// [`TargetFailure::Internal`] when the kept forms cannot be planned, and, once nothing is
 /// refused, until brief NB ports the layout of the api's classes, which the layout step needs.
-pub fn php_generate_prelude(
+pub(crate) fn php_generate_prelude(
     framework: &PhpFramework,
     input: &GenerateInput<'_, PhpOptions>,
 ) -> Result<Collected<PhpPlan>, TargetFailure> {
@@ -58,7 +58,7 @@ pub fn php_generate_prelude(
 /// # Errors
 ///
 /// [`TargetFailure::Refused`] with the refusals of `collected`.
-pub fn refusal_gate(collected: Collected<PhpPlan>) -> Result<PhpPlan, TargetFailure> {
+pub(crate) fn refusal_gate(collected: Collected<PhpPlan>) -> Result<PhpPlan, TargetFailure> {
     if collected.refusals.is_empty() {
         return Ok(collected.plan);
     }
