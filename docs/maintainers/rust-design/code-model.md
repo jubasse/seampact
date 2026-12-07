@@ -62,17 +62,31 @@ pub struct ApiDeclarationsInput<'run> {
     pub rules: &'run LanguageRules,
     pub types: &'run TypeMapping,
     pub idioms: &'run DeclarationIdioms,
+    pub target: TargetId,        // named by the refusals
+    pub layout: &'run ApiLayout, // class names, with the identities the target claimed
 }
 pub struct ApiDeclarations { pub declarations: Vec<ApiDeclaration> }
-pub struct ApiDeclaration { pub role: DeclarationRole, pub declaration: Declaration }
-pub enum DeclarationRole { Schema(SchemaId), Enum(EnumId), Error(ErrorCode), OperationPart { operation: OperationId, part: OperationPart }, Identity(IdentityId) }
-pub enum OperationPart { Input, Path, Query, Headers, Response(u16), Result, Errors }
-pub struct DeclarationIdioms { pub record_form: RecordForm, pub enum_form: EnumForm, pub exception_base: &'static str, pub validation_attributes: fn(&Refinements) -> Vec<Attribute> }
+pub struct ApiDeclaration { pub role: DeclarationRole, pub declaration: Declaration, pub namespace: Option<String>, pub imports: Vec<Import> }
+pub enum DeclarationRole { Schema(SchemaId), Enum(EnumId), Error(ErrorCode), ErrorBase, OperationPart { operation: OperationId, part: OperationPart }, Identity { identity: IdentityId, part: IdentityPart } }
+pub enum IdentityPart { Hook, Credentials, Principal, PrincipalMembers }
+pub enum OperationPart { Input, Path, Query, Headers, Response(u16), Result, Errors, Page, Scopes }
+pub struct DeclarationIdioms {
+    pub record_form: RecordForm,
+    pub enum_form: EnumForm,
+    pub exception_base: &'static str,
+    pub validation_attributes: fn(&Refinements) -> Vec<Attribute>,
+    pub handler_access: HandlerAccessForm, // OnInput | OnRequest
+    pub exception_interfaces: &'static [&'static str],
+    pub native_page_classes: &'static [(&'static str, &'static str)], // (paging style id, class)
+    pub authenticate_hook: &'static str,
+    pub authenticate_call: &'static str,
+    pub hook_registration: &'static str,
+}
 pub enum RecordForm { Record, PromotedConstructor, DecoratedClass(&'static str) }
 pub enum EnumForm { Backed, Base(&'static str) }
 ```
 
-The body answers an internal failure naming brief NB until NB ports it (`src/not_ported.rs`, as `seampact-plan` does). Each 1.x declaration-shape divergence (Spring's `HandlerTypes` and `SecurityTypes` against PHP's `HandlerAccessTypes` and `IdentityTypes`) becomes a `DeclarationRole` or an idiom field in NB or J1, never a second builder.
+An `ApiDeclaration` carries its file's `namespace` and `imports`, because the `use` lines of a printed file cannot be recovered from the tree. The target claims the identities in `ApiLayout` before it builds (`claim_identities`, with its own namespace), and the builder declares only the claimed ones. The builder builds the PHP forms (`PromotedConstructor`, `Backed`) and refuses the other `record_form` and `enum_form` with an internal failure naming J1 or Y1. Each 1.x declaration-shape divergence (Spring's `HandlerTypes` and `SecurityTypes` against PHP's `HandlerAccessTypes` and `IdentityTypes`) becomes a `DeclarationRole` or an idiom field in J1, never a second builder.
 
 ## 4. Native plan parts
 
