@@ -17,12 +17,12 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@astrojs/starlight": "0.42.8",
-    "astro": "7.4.5",
+    "@astrojs/starlight": "0.43.2",
+    "astro": "7.4.13",
     "mdast-util-from-markdown": "2.1.0",
     "mdast-util-gfm": "3.1.0",
     "micromark-extension-gfm": "3.0.0",
-    "starlight-links-validator": "0.27.0",
+    "starlight-links-validator": "0.27.1",
     "unist-util-visit": "5.2.0"
   },
   "devDependencies": {
