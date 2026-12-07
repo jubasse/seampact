@@ -3,6 +3,7 @@
 
 mod code;
 mod lines;
+mod php_forms;
 
 pub use code::{print_arguments, print_expression, print_statements, print_type_use};
 
@@ -16,7 +17,7 @@ use crate::tree::{
     Attribute, Constant, Declaration, DeclarationKind, EnumCase, Field, Import, Item, Member,
     Method, Modifier, Parameter, SourceFile, TypeUse, Visibility,
 };
-use code::push_statements;
+use code::{print_expression_at, push_statements};
 use lines::Lines;
 
 const PYTHON_SIBLING_PREFIX: &str = ".";
@@ -56,6 +57,7 @@ pub fn print_source_file(file: &SourceFile, rules: &LanguageRules) -> String {
         match item {
             Item::Declaration(declaration) => push_declaration(&mut lines, declaration, 0),
             Item::Function(function) => push_method(&mut lines, None, function, 0),
+            Item::Script(statements) => push_statements(&mut lines, statements, 0),
         }
     }
 
@@ -308,13 +310,13 @@ fn push_constant(lines: &mut Lines<'_>, constant: &Constant, depth: usize) {
 
     words.push(name);
 
-    let value = print_expression(&constant.value, rules);
     let assign = rules.operators.assign;
+    let definition = format!("{} {assign} ", words.join(" "));
+    // A PHP array decides its wrapping from the column its value starts at, not counting the
+    // indentation of the member.
+    let value = print_expression_at(&constant.value, rules, definition.len());
 
-    lines.push(
-        depth,
-        &format!("{} {assign} {value}{}", words.join(" "), rules.terminator),
-    );
+    lines.push(depth, &format!("{definition}{value}{}", rules.terminator));
 }
 
 fn push_field(lines: &mut Lines<'_>, field: &Field, depth: usize) {

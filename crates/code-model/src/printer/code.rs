@@ -4,7 +4,8 @@ use std::fmt::Write;
 
 use crate::language_rules::{BlockSyntax, CodeLanguage, LanguageRules, ListSyntax, NullableSyntax};
 use crate::printer::lines::Lines;
-use crate::string_literal::string_literal;
+use crate::printer::php_forms::print_array;
+use crate::string_literal::{php_exported_string, string_literal};
 use crate::tree::{Argument, BinaryOperator, Expression, Statement, TypeUse};
 
 /// The lines of `statements` at `depth` indent levels, each ending with a newline.
@@ -47,7 +48,10 @@ fn push_statement(lines: &mut Lines<'_>, statement: &Statement, depth: usize) {
         Statement::Return(value) => {
             let keyword = rules.keywords.return_keyword;
             let text = match value {
-                Some(value) => format!("{keyword} {}{terminator}", print_expression(value, rules)),
+                Some(value) => format!(
+                    "{keyword} {}{terminator}",
+                    print_expression_at(value, rules, keyword.len() + 1)
+                ),
                 None => format!("{keyword}{terminator}"),
             };
 
@@ -72,7 +76,39 @@ fn push_statement(lines: &mut Lines<'_>, statement: &Statement, depth: usize) {
             lines.push(depth, &format!("{keyword} {exception}{terminator}"));
         }
         Statement::BlankLine => lines.blank(),
+        Statement::Comment(text) => {
+            let marker = rules.line_comment;
+
+            lines.push(depth, &format!("{marker} {text}"));
+        }
+        Statement::ForEach {
+            collection,
+            value,
+            body,
+        } => push_for_each(lines, collection, value, body, depth),
     }
+}
+
+/// PHP's `foreach (collection as $value) {`, whatever the language's rules.
+fn push_for_each(
+    lines: &mut Lines<'_>,
+    collection: &Expression,
+    value: &str,
+    body: &[Statement],
+    depth: usize,
+) {
+    let rules = lines.rules();
+    let collection = print_expression(collection, rules);
+
+    lines.push(
+        depth,
+        &format!(
+            "foreach ({collection} as {}{value}) {{",
+            rules.variable_sigil
+        ),
+    );
+    push_statements(lines, body, depth + 1);
+    lines.push(depth, "}");
 }
 
 fn push_if(
@@ -114,9 +150,20 @@ fn push_if(
     }
 }
 
-/// The text of `expression`: one line, but a PHP keyed list, which spans several.
+/// The text of `expression`: one line, but a PHP array or keyed list, which may span several.
 #[must_use]
 pub fn print_expression(expression: &Expression, rules: &LanguageRules) -> String {
+    print_expression_at(expression, rules, 0)
+}
+
+/// The text of `expression` starting `column` characters into its line, which a PHP array
+/// reads to decide whether it fits.
+#[must_use]
+pub(crate) fn print_expression_at(
+    expression: &Expression,
+    rules: &LanguageRules,
+    column: usize,
+) -> String {
     let keywords = &rules.keywords;
     let operators = &rules.operators;
 
@@ -184,6 +231,32 @@ pub fn print_expression(expression: &Expression, rules: &LanguageRules) -> Strin
             then,
             otherwise,
         } => print_conditional(condition, then, otherwise, rules),
+        Expression::Number(text) => text.clone(),
+        Expression::ExportedString(text) => php_exported_string(text),
+        Expression::Index { target, index } => format!(
+            "{}[{}]",
+            print_expression(target, rules),
+            print_expression(index, rules)
+        ),
+        Expression::Spread(value) => format!("...{}", print_expression(value, rules)),
+        Expression::Parenthesized(value) => format!("({})", print_expression(value, rules)),
+        Expression::Coalesce { value, fallback } => format!(
+            "{} ?? {}",
+            print_expression(value, rules),
+            print_expression(fallback, rules)
+        ),
+        Expression::Concat(parts) => parts
+            .iter()
+            .map(|part| print_expression(part, rules))
+            .collect::<Vec<_>>()
+            .join(" . "),
+        Expression::InstanceOf { value, class } => {
+            format!("{} instanceof {class}", print_expression(value, rules))
+        }
+        Expression::Throw(exception) => {
+            format!("{} {}", keywords.throw, print_expression(exception, rules))
+        }
+        Expression::Array { layout, entries } => print_array(*layout, entries, rules, column),
     }
 }
 

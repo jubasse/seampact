@@ -74,6 +74,86 @@ pub enum Expression {
         /// The value when it does not.
         otherwise: Box<Expression>,
     },
+    // The forms below are PHP's: no other language builds them, and a printer under another
+    // language's rules writes them the PHP way.
+    /// A number written as given, such as the text of a PHP float (`1.5`, `1.0E+25`).
+    Number(String),
+    /// A string as PHP's `var_export` writes it: single quotes, `\\` and `\'` escaped, nothing
+    /// else, where [`Expression::StringLiteral`] writes it as Nette's dumper does.
+    ExportedString(String),
+    /// An element of an array: `$a['k']`.
+    Index {
+        /// The array.
+        target: Box<Expression>,
+        /// The key.
+        index: Box<Expression>,
+    },
+    /// An array or argument unpacked in place: `...$a`.
+    Spread(Box<Expression>),
+    /// An expression in parentheses: `($a ?? false)`.
+    Parenthesized(Box<Expression>),
+    /// The value, or the fallback when it is null or unset: `$a ?? $b`.
+    Coalesce {
+        /// The value.
+        value: Box<Expression>,
+        /// What stands when the value is null or unset.
+        fallback: Box<Expression>,
+    },
+    /// Strings joined: `$a . 'b' . self::C`.
+    Concat(Vec<Expression>),
+    /// A type test: `$a instanceof B`.
+    InstanceOf {
+        /// The tested value.
+        value: Box<Expression>,
+        /// The class as written.
+        class: String,
+    },
+    /// A throw used as a value: `$a ?: throw new E()`.
+    Throw(Box<Expression>),
+    /// A PHP array, written as Nette's dumper or one entry per line.
+    Array {
+        /// How the array is laid out.
+        layout: ArrayLayout,
+        /// The entries, in order.
+        entries: Vec<ArrayEntry>,
+    },
+}
+
+/// One entry of a PHP array.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ArrayEntry {
+    /// The key: an integer or a string literal; `None` takes the next integer key.
+    pub key: Option<Expression>,
+    /// The value.
+    pub value: Expression,
+}
+
+impl ArrayEntry {
+    /// An entry with the next integer key.
+    #[must_use]
+    pub fn listed(value: Expression) -> Self {
+        Self { key: None, value }
+    }
+
+    /// An entry under `key`.
+    #[must_use]
+    pub fn keyed(key: Expression, value: Expression) -> Self {
+        Self {
+            key: Some(key),
+            value,
+        }
+    }
+}
+
+/// How a PHP array is laid out.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ArrayLayout {
+    /// As Nette's dumper writes a value: on one line when it fits the line width and holds no
+    /// newline, else one entry per line with a trailing comma; the keys of a list are left out.
+    Wrapped,
+    /// One entry per line, always, with a trailing comma; `[]` when empty. A nested
+    /// [`ArrayLayout::Wrapped`] array is written as the dumper writes it on its own.
+    OnePerLine,
 }
 
 /// An argument of a call, a creation or an attribute; named when `name` is present.

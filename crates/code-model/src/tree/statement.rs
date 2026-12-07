@@ -29,4 +29,15 @@ pub enum Statement {
     Throw(Expression),
     /// A blank line where the 1.x output has one.
     BlankLine,
+    /// A line comment.
+    Comment(String),
+    /// A loop over the values of a collection (PHP's `foreach`).
+    ForEach {
+        /// The collection.
+        collection: Expression,
+        /// The variable each value is bound to, without its sigil.
+        value: String,
+        /// The statements run for each value.
+        body: Vec<Statement>,
+    },
 }

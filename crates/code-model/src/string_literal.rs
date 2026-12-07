@@ -182,6 +182,24 @@ fn java_string_literal(text: &str) -> String {
     literal
 }
 
+/// The literal of `text` as PHP's `var_export` writes it: single quotes with `\` and `'`
+/// escaped and nothing else, a NUL byte as `" . "\0" . "` between two literals.
+#[must_use]
+pub(crate) fn php_exported_string(text: &str) -> String {
+    let pieces: Vec<String> = text
+        .split('\0')
+        .map(|piece| {
+            let escaped = piece
+                .replace(BACKSLASH, "\\\\")
+                .replace(SINGLE_QUOTE, "\\'");
+
+            format!("{SINGLE_QUOTE}{escaped}{SINGLE_QUOTE}")
+        })
+        .collect();
+
+    pieces.join(" . \"\\0\" . ")
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

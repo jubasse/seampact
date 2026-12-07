@@ -42,8 +42,8 @@ pub use printer::{
 };
 pub use string_literal::string_literal;
 pub use tree::{
-    Argument, Attribute, BinaryOperator, Constant, Declaration, DeclarationKind, EnumCase,
-    Expression, Field, Import, Item, Member, Method, Modifier, Parameter, SourceFile, Statement,
-    TypeUse, Visibility,
+    Argument, ArrayEntry, ArrayLayout, Attribute, BinaryOperator, Constant, Declaration,
+    DeclarationKind, EnumCase, Expression, Field, Import, Item, Member, Method, Modifier,
+    Parameter, SourceFile, Statement, TypeUse, Visibility,
 };
 pub use type_mapping::{TypeMapping, TypeNames, map_type_use};
