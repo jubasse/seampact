@@ -32,7 +32,7 @@ pub use api_declarations::{
 };
 
 pub use api_interface::api_interface_declaration;
-pub use api_layout::{ApiLayout, IdentityClasses, OperationNames};
+pub use api_layout::{ApiLayout, IdentityClasses, OperationNames, identity_of};
 pub use contract_class::{BoundaryNames, ContractClassInput, contract_class_declaration};
 pub use doc_comments::doc_comment_of;
 pub use language_rules::{
@@ -42,7 +42,7 @@ pub use language_rules::{
     ShortDocs, StringEscapes, TypePosition, TypeSyntax, fits,
 };
 pub use languages::{JAVA, PHP, PHP_TYPES, PYTHON};
-pub use php_class_file::PhpClassFile;
+pub use php_class_file::{PhpClassFile, short_name_of};
 pub use php_names::{php_identifier, php_member_identifier};
 pub use php_types::{php_doc_type, php_param_doc_line, php_param_type, php_property_type};
 pub use printer::{

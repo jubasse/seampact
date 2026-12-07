@@ -15,6 +15,7 @@ seampact-gen-angular.workspace = true
 seampact-gen-class-validator.workspace = true
 seampact-gen-fetch.workspace = true
 seampact-gen-fastify.workspace = true
+seampact-gen-laravel.workspace = true
 seampact-gen-msw.workspace = true
 seampact-gen-nestjs.workspace = true
 seampact-gen-nextjs.workspace = true

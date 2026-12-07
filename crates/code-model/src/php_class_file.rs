@@ -202,7 +202,7 @@ pub(crate) fn namespace_of(class_name: &str) -> &str {
 /// The short name of `class_name`: what follows its last backslash, the whole name when it has
 /// none.
 #[must_use]
-pub(crate) fn short_name_of(class_name: &str) -> &str {
+pub fn short_name_of(class_name: &str) -> &str {
     class_name
         .rsplit_once(NAMESPACE_SEPARATOR)
         .map_or(class_name, |(_, short)| short)

@@ -584,7 +584,8 @@ impl ApiLayout {
 }
 
 /// The identity an operation's access reads, `None` for a public route.
-pub(crate) fn identity_of(operation: &Operation) -> Option<&IdentityId> {
+#[must_use]
+pub fn identity_of(operation: &Operation) -> Option<&IdentityId> {
     match &operation.access {
         Access::Identity(access) => Some(&access.identity),
         Access::Optional(access) => Some(&access.identity),

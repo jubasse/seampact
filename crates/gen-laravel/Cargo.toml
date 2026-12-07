@@ -1,0 +1,25 @@
+[package]
+name = "seampact-gen-laravel"
+description = "The Laravel target: FormRequests with their rules, the route table, the boundary middleware and the service provider over the PHP server library."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+indexmap.workspace = true
+seampact-code-model.workspace = true
+seampact-diagnostics.workspace = true
+seampact-family-php.workspace = true
+seampact-ir.workspace = true
+seampact-json.workspace = true
+seampact-naming.workspace = true
+seampact-plan.workspace = true
+seampact-target.workspace = true
+
+[dev-dependencies]
+seampact-target-testing.workspace = true
+
+[lints]
+workspace = true
