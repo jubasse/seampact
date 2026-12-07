@@ -6,21 +6,6 @@
 /// The `indent` option is not a number of spaces from 1 to 8.
 pub const OPTIONS_INDENT_INVALID: &str = "options.indent.invalid";
 
-/// The `rules` option is not one of the modes.
-pub const OPTIONS_RULES_INVALID: &str = "options.rules.invalid";
-
-/// The `responses` option is not one of the modes.
-pub const OPTIONS_RESPONSES_INVALID: &str = "options.responses.invalid";
-
-/// The `frameworkEtag` option is not one of the modes.
-pub const OPTIONS_FRAMEWORK_ETAG_INVALID: &str = "options.frameworkEtag.invalid";
-
-/// The `bodyValidation` option is not true or false.
-pub const OPTIONS_BODY_VALIDATION_INVALID: &str = "options.bodyValidation.invalid";
-
-/// The `catchAll` option is not true or false.
-pub const OPTIONS_CATCH_ALL_INVALID: &str = "options.catchAll.invalid";
-
 /// The `layout` option is set; a PHP target takes no other layout than one file per class.
 pub const OPTIONS_LAYOUT_UNSUPPORTED: &str = "options.layout.unsupported";
 
@@ -46,11 +31,6 @@ pub const PATTERN_DELIMITER_UNSUPPORTED: &str = "pattern.delimiter.unsupported";
 /// Every code of this module, in declaration order.
 pub const ALL: &[&str] = &[
     OPTIONS_INDENT_INVALID,
-    OPTIONS_RULES_INVALID,
-    OPTIONS_RESPONSES_INVALID,
-    OPTIONS_FRAMEWORK_ETAG_INVALID,
-    OPTIONS_BODY_VALIDATION_INVALID,
-    OPTIONS_CATCH_ALL_INVALID,
     OPTIONS_LAYOUT_UNSUPPORTED,
     OPTIONS_HANDLERS_UNSUPPORTED,
     OPTIONS_NAMING_UNSUPPORTED,

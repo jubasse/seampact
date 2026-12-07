@@ -35,18 +35,6 @@ pub const LINK_VALIDATORS_OPERATION_MISSING: &str = "link.validators.operation.m
 /// A table response whose operation's resource has no item id property.
 pub const OPERATION_TABLE_ID_PROPERTY_MISSING: &str = "operation.table.idProperty.missing";
 
-/// The `responses` option is not one of the modes.
-pub const OPTIONS_RESPONSES_INVALID: &str = "options.responses.invalid";
-
-/// The `bodyValidation` option is not a boolean.
-pub const OPTIONS_BODY_VALIDATION_INVALID: &str = "options.bodyValidation.invalid";
-
-/// The `frameworkEtag` option is not one of the modes.
-pub const OPTIONS_FRAMEWORK_ETAG_INVALID: &str = "options.frameworkEtag.invalid";
-
-/// The `catchAll` option is not a boolean.
-pub const OPTIONS_CATCH_ALL_INVALID: &str = "options.catchAll.invalid";
-
 /// The `compression` option is neither `off` nor a whole threshold.
 pub const OPTIONS_COMPRESSION_INVALID: &str = "options.compression.invalid";
 
@@ -75,10 +63,6 @@ pub const ALL: &[&str] = &[
     SCHEME_SIGNATURE_HEADER,
     LINK_VALIDATORS_OPERATION_MISSING,
     OPERATION_TABLE_ID_PROPERTY_MISSING,
-    OPTIONS_RESPONSES_INVALID,
-    OPTIONS_BODY_VALIDATION_INVALID,
-    OPTIONS_FRAMEWORK_ETAG_INVALID,
-    OPTIONS_CATCH_ALL_INVALID,
     OPTIONS_COMPRESSION_INVALID,
     ARTEFACT_VALIDATORS_NEEDED,
     NATIVE_DOCS_DOCUMENT_MISSING,
