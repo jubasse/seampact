@@ -7,14 +7,13 @@
 
 use seampact_json::{JsonObject, JsonValue, stringify_json};
 use seampact_plan::target_options::{
-    EnumeratedOption, FrameworkEtagMode, ResponsesMode, read_enumerated_option,
+    EnumeratedOption, FrameworkEtagMode, ResponsesMode, RulesMode, read_enumerated_option,
 };
 use seampact_target::{
     IrLocation, Refusal, Refused, TargetId, refusal_code as target_refusal_code,
 };
 
 use crate::refusal_code;
-use crate::rules_mode::RulesMode;
 
 /// The number of spaces of one indentation level when the entry leaves `indent` out.
 pub(crate) const DEFAULT_INDENT_SPACES: usize = 4;

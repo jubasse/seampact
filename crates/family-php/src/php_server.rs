@@ -1,9 +1,10 @@
 //! The PHP server adapter: a registry entry is a `static` instance of it over a framework's row.
 
 use seampact_json::JsonValue;
+use seampact_plan::refusal_gate;
 use seampact_target::{GenerateInput, Generated, TargetDefinition, TargetFailure, TargetMetadata};
 
-use crate::generate_prelude::{php_generate_prelude, refusal_gate};
+use crate::generate_prelude::php_generate_prelude;
 use crate::options::{PhpOptions, parse_php_options};
 use crate::php_framework::{PhpFramework, PhpGenerateInput};
 

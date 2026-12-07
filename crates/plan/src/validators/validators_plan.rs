@@ -2,14 +2,14 @@
 
 use seampact_ir::{ContractIr, OutputEnumForm};
 use seampact_target::{
-    IrLocation, NotGeneratedForm, Refusal, Refused, TargetFailure, refuse_not_generated_yet,
+    IrLocation, NotGeneratedForm, Refusal, TargetFailure, refuse_not_generated_yet,
     refuse_unknown_value_at, without_repeats,
 };
 
 use crate::validators::operation_input_plan::plan_operation_inputs;
 use crate::validators::schema_plan::plan_schema_module;
 use crate::validators::{OperationInputPlan, SchemaPlan, ValidatorsLayout};
-use crate::{Collected, SchemaDirection};
+use crate::{Collected, SchemaDirection, refusal_gate};
 
 /// What every validators target writes for one api, whatever its library: the planned names, the
 /// schema validators of each direction and one input validator per operation.
@@ -89,11 +89,10 @@ pub fn plan_validators(
     let collected = plan_validators_collecting_refusals(ir, layout)?;
 
     // A schema used in both directions is planned twice; its refusals are reported once.
-    if !collected.refusals.is_empty() {
-        return Err(Refused(without_repeats(collected.refusals)).into());
-    }
-
-    Ok(collected.plan)
+    refusal_gate(Collected {
+        plan: collected.plan,
+        refusals: without_repeats(collected.refusals),
+    })
 }
 
 fn refuse_api_forms(ir: &ContractIr, refusals: &mut Vec<Refusal>) {

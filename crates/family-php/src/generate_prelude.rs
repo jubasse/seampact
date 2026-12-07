@@ -95,19 +95,6 @@ pub(crate) fn plan_layout(
     })
 }
 
-/// The plan when nothing is refused, else every refusal.
-///
-/// # Errors
-///
-/// [`TargetFailure::Refused`] with the refusals of `collected`.
-pub(crate) fn refusal_gate(collected: Collected<PhpPlan>) -> Result<PhpPlan, TargetFailure> {
-    if collected.refusals.is_empty() {
-        return Ok(collected.plan);
-    }
-
-    Err(Refused(collected.refusals).into())
-}
-
 fn namespace_not_available() -> TargetFailure {
     seampact_diagnostics::InternalError::new(
         "php_generate_prelude has no PSR-4 namespace to name the api's classes under: the run planning sets it on the generate request of a PHP target",

@@ -19,7 +19,8 @@ pub use layout::{
     schema_namespace, validators_descriptor,
 };
 pub use module_source::{ModuleSource, NamespaceImport, module_contents};
-pub use rules_option::{RULES_MODES, RulesMode, ValidatorsOptions, parse_validators_options};
+pub use rules_option::{RULES_MODES, ValidatorsOptions, parse_validators_options};
+pub use seampact_plan::target_options::RulesMode;
 pub use shared_generation::{
     LibraryModuleSource, SupportModule, ValidatorsRendering, generate_shared_validators,
 };
