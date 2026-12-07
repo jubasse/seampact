@@ -10,6 +10,7 @@ use seampact_gen_angular::ANGULAR;
 use seampact_gen_class_validator::CLASS_VALIDATOR;
 use seampact_gen_fastify::FASTIFY;
 use seampact_gen_fetch::FETCH;
+use seampact_gen_laravel::LARAVEL;
 use seampact_gen_msw::MSW;
 use seampact_gen_nestjs::NESTJS;
 use seampact_gen_nextjs::NEXTJS;
@@ -34,6 +35,7 @@ pub fn registry() -> Registry {
         &AXIOS,
         &NEXTJS,
         &FASTIFY,
+        &LARAVEL,
         &NESTJS,
         &ADONIS,
         &MSW,

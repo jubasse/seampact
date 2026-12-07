@@ -7,14 +7,14 @@ use seampact_ir::{
     Access, ContractIr, Identity, ObjectSchema, Principal, Property, Schema, SchemeId,
     TypeUse as IrTypeUse,
 };
-use seampact_plan::server_forms::{Delivery, is_sensitive};
+use seampact_plan::server_forms::{Delivery, KeptForms, is_sensitive};
 use seampact_target::{IrLocation, TargetFailure};
 
 use crate::api_declarations::declaration_parts::{
     Constructor, accessor_method, class_members, debug_info_method, final_readonly_class,
     interface_declaration, redacted_constant, redacted_unless_null, redaction,
 };
-use crate::api_declarations::file_names::{FileNames, class_type};
+use crate::api_declarations::file_names::{FileNames, UnimportedNames, class_type};
 use crate::api_declarations::{Builder, DeclarationRole, IdentityPart};
 use crate::api_layout::IdentityClasses;
 use crate::php_class_file::PhpClassFile;
@@ -75,7 +75,7 @@ impl Builder<'_> {
         let mut constructor = Constructor::default();
         let mut entries = Vec::new();
 
-        for scheme in self.schemes_of(identity) {
+        for scheme in schemes_of(self.input.ir, self.input.kept, identity) {
             let Ok(Some(member)) = php_member_identifier(scheme.as_str(), None) else {
                 self.refusals.inconsistent(
                     "scheme.no-segment",
@@ -112,40 +112,6 @@ impl Builder<'_> {
             &file,
             declaration,
         );
-    }
-
-    // The schemes the kept operations read the identity through, sorted.
-    fn schemes_of(&self, identity: &str) -> Vec<SchemeId> {
-        let mut schemes: Vec<SchemeId> = Vec::new();
-
-        for kept in &self.input.kept.operations {
-            let Some(operation) = self.input.ir.operations.get(kept.index) else {
-                continue;
-            };
-            let known = match &operation.access {
-                Access::Identity(access) => Some((&access.identity, &access.schemes)),
-                Access::Optional(access) => Some((&access.identity, &access.schemes)),
-                _ => None,
-            };
-
-            let Some((read, access_schemes)) = known else {
-                continue;
-            };
-
-            if read.as_str() != identity {
-                continue;
-            }
-
-            for scheme in access_schemes {
-                if !schemes.contains(scheme) {
-                    schemes.push(scheme.clone());
-                }
-            }
-        }
-
-        schemes.sort_by(|left, right| left.as_str().cmp(right.as_str()));
-
-        schemes
     }
 
     // The interface with one accessor per principal member, and the generated principal class
@@ -222,6 +188,12 @@ impl Builder<'_> {
 
                 php_property_type(property, self.input.types, &mut names)?
             };
+            // The interface is another file, which imports nothing for the type.
+            let interface_type = {
+                let mut names = UnimportedNames::new(self.input.layout, &interface_file);
+
+                php_property_type(property, self.input.types, &mut names)?
+            };
 
             constructor.promote(&member, member_type.clone(), self.input.types);
 
@@ -231,7 +203,7 @@ impl Builder<'_> {
 
             interface_methods.push(Method {
                 body: None,
-                ..accessor_method(&member, Vec::new(), member_type.clone())
+                ..accessor_method(&member, Vec::new(), interface_type)
             });
             accessors.push(accessor_method(&member, Vec::new(), member_type));
         }
@@ -265,6 +237,40 @@ impl Builder<'_> {
     }
 }
 
+// The schemes the kept operations read the identity through, sorted.
+pub(crate) fn schemes_of(ir: &ContractIr, kept: &KeptForms, identity: &str) -> Vec<SchemeId> {
+    let mut schemes: Vec<SchemeId> = Vec::new();
+
+    for kept_operation in &kept.operations {
+        let Some(operation) = ir.operations.get(kept_operation.index) else {
+            continue;
+        };
+        let known = match &operation.access {
+            Access::Identity(access) => Some((&access.identity, &access.schemes)),
+            Access::Optional(access) => Some((&access.identity, &access.schemes)),
+            _ => None,
+        };
+
+        let Some((read, access_schemes)) = known else {
+            continue;
+        };
+
+        if read.as_str() != identity {
+            continue;
+        }
+
+        for scheme in access_schemes {
+            if !schemes.contains(scheme) {
+                schemes.push(scheme.clone());
+            }
+        }
+    }
+
+    schemes.sort_by(|left, right| left.as_str().cmp(right.as_str()));
+
+    schemes
+}
+
 fn identity_role(identity: &str, part: IdentityPart) -> DeclarationRole {
     DeclarationRole::Identity {
         identity: seampact_ir::IdentityId::new(identity.to_owned()),
@@ -273,7 +279,7 @@ fn identity_role(identity: &str, part: IdentityPart) -> DeclarationRole {
 }
 
 // The properties of the identity's principal schema, each with its place.
-fn principal_properties<'ir>(
+pub(crate) fn principal_properties<'ir>(
     ir: &'ir ContractIr,
     identity: &str,
 ) -> Vec<(&'ir Property, IrLocation)> {

@@ -36,6 +36,7 @@ seampact-gen-angular = { path = "crates/gen-angular", version = "=2.0.0-alpha.1"
 seampact-gen-class-validator = { path = "crates/gen-class-validator", version = "=2.0.0-alpha.1" }
 seampact-gen-fetch = { path = "crates/gen-fetch", version = "=2.0.0-alpha.1" }
 seampact-gen-fastify = { path = "crates/gen-fastify", version = "=2.0.0-alpha.1" }
+seampact-gen-laravel = { path = "crates/gen-laravel", version = "=2.0.0-alpha.1" }
 seampact-gen-msw = { path = "crates/gen-msw", version = "=2.0.0-alpha.1" }
 seampact-gen-nestjs = { path = "crates/gen-nestjs", version = "=2.0.0-alpha.1" }
 seampact-gen-nextjs = { path = "crates/gen-nextjs", version = "=2.0.0-alpha.1" }

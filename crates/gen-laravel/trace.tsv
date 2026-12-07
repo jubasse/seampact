@@ -1,0 +1,73 @@
+src/php/boundary.rs#boundary_declarations	php/laravel/src/BoundaryClasses.php#BoundaryClasses.files
+-	php/laravel/src/BoundaryClasses.php#BoundaryClasses.__construct	skip: the names and the boot check switches are the input of boundary_declarations
+src/php/boundary.rs#middleware_declaration	php/laravel/src/BoundaryClasses.php#BoundaryClasses.middlewareFile
+src/php/boundary.rs#provider_declaration	php/laravel/src/BoundaryClasses.php#BoundaryClasses.providerFile
+src/php/boundary.rs#tag_value	php/laravel/src/BoundaryClasses.php#BoundaryClasses.tagLiteral
+src/php/boundary.rs#class_name_method	php/laravel/src/BoundaryClasses.php#BoundaryClasses.contractMethod
+src/php/endpoints.rs#endpoints_declarations	php/laravel/src/EndpointsTypes.php#EndpointsTypes.files
+-	php/laravel/src/EndpointsTypes.php#EndpointsTypes.__construct	skip: the names are the input of endpoints_declarations
+src/php/form_request.rs#form_request_declaration	php/laravel/src/FormRequests.php#FormRequests.file
+-	php/laravel/src/FormRequests.php#FormRequests.__construct	skip: the names and the rules mode are the input of form_request_declaration
+src/php/form_request.rs#contract_steps	php/laravel/src/FormRequests.php#FormRequests.contractSteps
+src/php/form_request.rs#handler_access	php/laravel/src/FormRequests.php#FormRequests.handlerAccess
+src/php/form_request.rs#for_test_method	php/laravel/src/FormRequests.php#FormRequests.forTest
+src/php/rule_expressions.rs#rules_array	php/laravel/src/FormRequests.php#FormRequests.rulesArray
+src/generate.rs#generate_laravel	php/laravel/src/LaravelGenerator.php#LaravelGenerator.generate
+-	php/laravel/src/LaravelGenerator.php#LaravelGenerator.irSupport	skip: php_server_metadata states the IR support of every PHP server
+-	php/laravel/src/LaravelGenerator.php#LaravelGenerator.handlerWarnings	skip: handler_form_warnings of the plan, called from generate_laravel
+-	php/laravel/src/LaravelGenerator.php#LaravelGenerator.nativePageClasses	skip: the row lists the pack's paginators by style id; the pack layer test of the IR is not ported
+src/convention/options.rs#read	php/laravel/src/LaravelOptions.php#LaravelOptions.parse
+-	php/laravel/src/LaravelOptions.php#LaravelOptions.__construct	skip: the fields of LaravelOptions
+-	php/laravel/src/LaravelReleases.php#LaravelReleases.arrivalOf	skip: the row LARAVEL_RELEASES lists the forms that wait
+src/php/replies.rs#decorate_replies	php/laravel/src/LaravelReplies.php#LaravelReplies.results
+src/php/replies.rs#decorate_replies	php/laravel/src/LaravelReplies.php#LaravelReplies.exceptions
+-	php/laravel/src/LaravelReplies.php#LaravelReplies.__construct	skip: the names are the input of decorate_replies
+src/php/replies.rs#responsable	php/laravel/src/LaravelReplies.php#LaravelReplies.responsable
+src/php/replies.rs#rendering_base	php/laravel/src/LaravelReplies.php#LaravelReplies.renderingBase
+-	php/laravel/src/LaravelReplies.php#LaravelReplies.classOf	skip: the tree holds the declaration, so no class is looked up in a file
+-	php/laravel/src/MemberRules.php#MemberRules.__construct	skip: the planner's fields
+-	php/laravel/src/MemberRules.php#MemberRules.rules	skip: the rules field of RulePlan
+-	php/laravel/src/MemberRules.php#MemberRules.nativeNames	skip: the native_names field of RulePlan
+src/convention/rule_plan.rs#param	php/laravel/src/MemberRules.php#MemberRules.param
+src/convention/rule_plan.rs#refuse_unknown_query	php/laravel/src/MemberRules.php#MemberRules.refuseUnknownQuery
+src/convention/rule_plan.rs#body	php/laravel/src/MemberRules.php#MemberRules.body
+src/convention/rule_plan.rs#member	php/laravel/src/MemberRules.php#MemberRules.member
+src/convention/rule_plan.rs#json_type_of	php/laravel/src/MemberRules.php#MemberRules.jsonTypeOf
+src/convention/rule_plan.rs#scalar	php/laravel/src/MemberRules.php#MemberRules.scalar
+src/convention/rule_plan.rs#number	php/laravel/src/MemberRules.php#MemberRules.number
+src/convention/rule_plan.rs#string	php/laravel/src/MemberRules.php#MemberRules.string
+src/convention/rule_plan.rs#enumeration	php/laravel/src/MemberRules.php#MemberRules.enum
+src/convention/rule_plan.rs#object	php/laravel/src/MemberRules.php#MemberRules.object
+src/convention/rule_plan.rs#list	php/laravel/src/MemberRules.php#MemberRules.list
+src/convention/rule_plan.rs#add_native	php/laravel/src/MemberRules.php#MemberRules.addNative
+src/php/rule_expressions.rs#construct	php/laravel/src/MemberRules.php#MemberRules.construct
+src/php/rule_expressions.rs#position	php/laravel/src/MemberRules.php#MemberRules.position
+src/php/rule_expressions.rs#blank_strings	php/laravel/src/MemberRules.php#MemberRules.blankStrings
+src/php/rule_expressions.rs#string_list	php/laravel/src/MemberRules.php#MemberRules.stringList
+src/php/rule_expressions.rs#class_name	php/laravel/src/MemberRules.php#MemberRules.runtimeName
+src/php/rule_expressions.rs#number_literal	php/laravel/src/MemberRules.php#MemberRules.numberLiteral
+src/php/names.rs#claim	php/laravel/src/PhpLayout.php#PhpLayout.__construct
+-	php/laravel/src/PhpLayout.php#PhpLayout.layout	skip: the layout field of LaravelNames
+-	php/laravel/src/PhpLayout.php#PhpLayout.contractClass	skip: class_of(ClassRole::Contract)
+-	php/laravel/src/PhpLayout.php#PhpLayout.routesClass	skip: class_of(ClassRole::Routes)
+-	php/laravel/src/PhpLayout.php#PhpLayout.operationClasses	skip: the requests of LaravelNames, read in boundary_names_of
+-	php/laravel/src/PhpLayout.php#PhpLayout.schemaClass	skip: ApiLayout::schema_class
+-	php/laravel/src/PhpLayout.php#PhpLayout.enumClass	skip: ApiLayout::enum_class
+-	php/laravel/src/PhpLayout.php#PhpLayout.errorClass	skip: ApiLayout::error_class
+-	php/laravel/src/PhpLayout.php#PhpLayout.operation	skip: ApiLayout::operation
+src/php/names.rs#request	php/laravel/src/PhpLayout.php#PhpLayout.request
+-	php/laravel/src/PhpLayout.php#PhpLayout.identities	skip: ApiLayout::identities
+-	php/laravel/src/PhpLayout.php#PhpLayout.unexpectedErrorListener	skip: class_of(ClassRole::UnexpectedErrorListener)
+-	php/laravel/src/PhpLayout.php#PhpLayout.inputRules	skip: class_of(ClassRole::InputRules)
+src/php/names.rs#runtime	php/laravel/src/PhpLayout.php#PhpLayout.runtime
+-	php/laravel/src/RouteTable.php#RouteTable.__construct	skip: the names, the options and the mount are the input of the route functions
+src/convention/route_plan.rs#plan_route	php/laravel/src/RouteTable.php#RouteTable.add
+src/php/route_table.rs#route_table_declaration	php/laravel/src/RouteTable.php#RouteTable.tableFile
+src/php/route_files.rs#routes_script	php/laravel/src/RouteTable.php#RouteTable.routesFile
+src/php/route_files.rs#config_script	php/laravel/src/RouteTable.php#RouteTable.configFile
+src/convention/route_plan.rs#route_defaults	php/laravel/src/RouteTable.php#RouteTable.defaults
+-	php/laravel/src/RouteTable.php#RouteTable.skipsForgeryCheck	skip: the cookieless field of RouteEntry, set in plan_route
+-	php/laravel/src/RouteTable.php#RouteTable.routeName	skip: route_name of the plan, set in plan_route
+src/convention/route_plan.rs#ordered	php/laravel/src/RouteTable.php#RouteTable.ordered
+-	php/laravel/src/RouteTable.php#RouteTable.segmentRequirements	skip: written inline in route_statement
+src/convention/route_plan.rs#refuse_segment	php/laravel/src/RouteTable.php#RouteTable.refusePath

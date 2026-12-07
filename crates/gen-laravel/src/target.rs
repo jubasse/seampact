@@ -1,0 +1,55 @@
+//! The `laravel` target as the registry holds it: its framework row over the PHP server adapter.
+
+use seampact_family_php::{
+    HandlerAccessPlacement, LARAVEL_RUNTIME, NativeAccessRelease, PhpFramework, PhpFrameworkRow,
+    PhpServer, PhpTargetIdioms, no_validation_attributes,
+};
+use seampact_plan::server_forms::Delivery;
+use seampact_target::{BasePathRouting, TargetId};
+
+use crate::convention::{LARAVEL_RELEASES, OPTIONS_ROUTES_INVALID, ROUTES_KEY};
+use crate::generate::generate_laravel;
+
+/// The interface Laravel's exception handler reads to leave a declared error unreported.
+const SHOULDNT_REPORT: &str = "Illuminate\\Contracts\\Debug\\ShouldntReport";
+
+/// The paging styles of `@seampact/pack-laravel` whose handler answers Laravel's paginator.
+const PACK_PAGINATORS: &[(&str, &str)] = &[
+    (
+        "laravelPages",
+        "Illuminate\\Contracts\\Pagination\\LengthAwarePaginator",
+    ),
+    (
+        "laravelCursor",
+        "Illuminate\\Contracts\\Pagination\\CursorPaginator",
+    ),
+];
+
+const LARAVEL_ROW: PhpFrameworkRow = PhpFrameworkRow {
+    id: TargetId::new("laravel"),
+    boundary_release: None,
+    native_access_release: NativeAccessRelease::Delivery(Delivery::Consumer),
+    releases: LARAVEL_RELEASES,
+    handler_access_placement: HandlerAccessPlacement::Request,
+    idioms: PhpTargetIdioms {
+        exception_interfaces: &[SHOULDNT_REPORT],
+        native_page_classes: PACK_PAGINATORS,
+        hook_registration: "bind it in the container",
+        validation_attributes: no_validation_attributes,
+    },
+    runtime: &LARAVEL_RUNTIME,
+    own_option_keys: &[ROUTES_KEY],
+    own_refusal_codes: &[OPTIONS_ROUTES_INVALID],
+    compatibility_package: "seampact/laravel",
+    base_paths: BasePathRouting::Shared,
+    framework_docs_off_fix: None,
+    generate: generate_laravel,
+};
+
+/// The Laravel framework: its row and the metadata it sets.
+pub static LARAVEL_FRAMEWORK: PhpFramework = PhpFramework::new(LARAVEL_ROW);
+
+/// The Laravel target, the instance the registry holds.
+pub static LARAVEL: PhpServer = PhpServer {
+    framework: &LARAVEL_FRAMEWORK,
+};

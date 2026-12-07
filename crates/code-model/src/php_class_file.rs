@@ -2,7 +2,7 @@
 
 use std::collections::HashMap;
 
-use crate::tree::Import;
+use crate::tree::{Declaration, Import, Item, SourceFile};
 
 const NAMESPACE_SEPARATOR: char = '\\';
 const PHP_FILE_EXTENSION: &str = ".php";
@@ -111,6 +111,18 @@ impl PhpClassFile {
     pub fn type_name(&mut self, class_name: &str) -> String {
         let written = self.name(class_name);
 
+        self.relative_type(written)
+    }
+
+    /// `class_name` as a type declaration writes it in a file that imports nothing for it: fully
+    /// qualified, and relative to the file's own namespace when it is below it (`Schemas\Task`),
+    /// as Nette prints a type it has no `use` for.
+    #[must_use]
+    pub fn unimported_type_name(&self, class_name: &str) -> String {
+        self.relative_type(qualified(class_name))
+    }
+
+    fn relative_type(&self, written: String) -> String {
         let Some(qualified_name) = written.strip_prefix(NAMESPACE_SEPARATOR) else {
             return written;
         };
@@ -143,6 +155,18 @@ impl PhpClassFile {
                 alias: (short_name_of(imported) != alias).then(|| alias.clone()),
             })
             .collect()
+    }
+
+    /// The source file holding `declaration`: this file's namespace and the `use` lines its
+    /// names need.
+    #[must_use]
+    pub fn source_file(&self, declaration: Declaration) -> SourceFile {
+        SourceFile {
+            namespace: (!self.namespace.is_empty()).then(|| self.namespace.clone()),
+            doc: Vec::new(),
+            import_groups: vec![self.imports()],
+            items: vec![Item::Declaration(declaration)],
+        }
     }
 
     /// The relative path of the file under the output directory, from the namespace below
@@ -181,7 +205,7 @@ impl PhpClassFile {
 
 /// The namespace of `class_name`: what precedes its last backslash, empty when it has none.
 #[must_use]
-fn namespace_of(class_name: &str) -> &str {
+pub(crate) fn namespace_of(class_name: &str) -> &str {
     class_name
         .rsplit_once(NAMESPACE_SEPARATOR)
         .map_or("", |(namespace, _)| namespace)
@@ -190,7 +214,7 @@ fn namespace_of(class_name: &str) -> &str {
 /// The short name of `class_name`: what follows its last backslash, the whole name when it has
 /// none.
 #[must_use]
-pub(crate) fn short_name_of(class_name: &str) -> &str {
+pub fn short_name_of(class_name: &str) -> &str {
     class_name
         .rsplit_once(NAMESPACE_SEPARATOR)
         .map_or(class_name, |(_, short)| short)

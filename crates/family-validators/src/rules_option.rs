@@ -6,8 +6,6 @@ use seampact_plan::target_options::RulesMode;
 use seampact_target::{IrLocation, Refusal, Refused, refusal_code as target_refusal_code};
 use serde::Deserialize;
 
-use crate::refusal_code;
-
 /// The only option name.
 const RULES_KEY: &str = "rules";
 
@@ -80,7 +78,7 @@ fn refuse_invalid_rules(written: Option<&JsonValue>) -> Refusal {
     let shown = written.map_or_else(|| "undefined".to_owned(), stringify_json);
 
     Refusal::new(
-        refusal_code::OPTIONS_RULES_INVALID,
+        seampact_plan::refusal_code::OPTIONS_RULES_INVALID,
         format!(
             "The option '{RULES_KEY}' is {shown}, not one of {}.",
             modes.join(", ")

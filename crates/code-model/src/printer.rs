@@ -3,20 +3,21 @@
 
 mod code;
 mod lines;
+mod php_forms;
 
 pub use code::{print_arguments, print_expression, print_statements, print_type_use};
 
 use std::fmt::Write as _;
 
 use crate::language_rules::{
-    BlockSyntax, DocCommentSyntax, EnumCaseSyntax, ImportSyntax, LanguageRules, ModifierSyntax,
-    ParentSyntax, ReturnPosition, ShortDocs, TypePosition, fits,
+    BlockSyntax, CodeLanguage, DocCommentSyntax, EnumCaseSyntax, ImportSyntax, LanguageRules,
+    ModifierSyntax, ParentSyntax, ReturnPosition, ShortDocs, TypePosition, fits,
 };
 use crate::tree::{
     Attribute, Constant, Declaration, DeclarationKind, EnumCase, Field, Import, Item, Member,
     Method, Modifier, Parameter, SourceFile, TypeUse, Visibility,
 };
-use code::push_statements;
+use code::{print_expression_at, push_statements};
 use lines::Lines;
 
 const PYTHON_SIBLING_PREFIX: &str = ".";
@@ -56,6 +57,7 @@ pub fn print_source_file(file: &SourceFile, rules: &LanguageRules) -> String {
         match item {
             Item::Declaration(declaration) => push_declaration(&mut lines, declaration, 0),
             Item::Function(function) => push_method(&mut lines, None, function, 0),
+            Item::Script(statements) => push_statements(&mut lines, statements, 0),
         }
     }
 
@@ -261,13 +263,20 @@ fn push_members(
     let mut enum_cases_seen = 0;
 
     for member in members {
+        let first_line_of_member = lines.len();
+        let mut is_property_run = false;
+
         if let Some(previous) = previous {
-            let is_new_group = std::mem::discriminant(*member) != std::mem::discriminant(previous)
-                || matches!(member, Member::Method(_));
+            let is_same_kind = std::mem::discriminant(*member) == std::mem::discriminant(previous);
+            let is_new_group = !is_same_kind || matches!(member, Member::Method(_));
 
             if is_new_group {
                 lines.blank();
             }
+
+            is_property_run = is_same_kind
+                && matches!(member, Member::Constant(_) | Member::Field(_))
+                && lines.rules().language == CodeLanguage::Php;
         }
 
         match member {
@@ -286,8 +295,42 @@ fn push_members(
             }
         }
 
+        if is_property_run
+            && !is_one_line_property_after_one_line_property(lines, first_line_of_member, depth)
+        {
+            lines.insert_blank(first_line_of_member);
+        }
+
         previous = Some(member);
     }
+}
+
+/// Whether Nette leaves the two constants or properties just printed together: the line before
+/// the member and its first line both start with a word character, and its first line holds a
+/// `;`. A doc comment, a value spanning lines or a closing bracket keeps the blank line.
+fn is_one_line_property_after_one_line_property(
+    lines: &Lines<'_>,
+    first_line_of_member: usize,
+    depth: usize,
+) -> bool {
+    let indentation = depth * lines.rules().indent_width;
+    let written = |index: usize| {
+        lines
+            .line(index)
+            .map(|line| line.chars().skip(indentation).collect::<String>())
+    };
+    let starts_with_word = |line: &str| {
+        line.chars()
+            .next()
+            .is_some_and(|first| first.is_alphanumeric() || first == '_')
+    };
+    let previous = first_line_of_member
+        .checked_sub(1)
+        .and_then(written)
+        .unwrap_or_default();
+    let first = written(first_line_of_member).unwrap_or_default();
+
+    starts_with_word(&previous) && starts_with_word(&first) && first.contains(';')
 }
 
 fn push_constant(lines: &mut Lines<'_>, constant: &Constant, depth: usize) {
@@ -308,13 +351,13 @@ fn push_constant(lines: &mut Lines<'_>, constant: &Constant, depth: usize) {
 
     words.push(name);
 
-    let value = print_expression(&constant.value, rules);
     let assign = rules.operators.assign;
+    let definition = format!("{} {assign} ", words.join(" "));
+    // A PHP array decides its wrapping from the column its value starts at, not counting the
+    // indentation of the member.
+    let value = print_expression_at(&constant.value, rules, definition.len());
 
-    lines.push(
-        depth,
-        &format!("{} {assign} {value}{}", words.join(" "), rules.terminator),
-    );
+    lines.push(depth, &format!("{definition}{value}{}", rules.terminator));
 }
 
 fn push_field(lines: &mut Lines<'_>, field: &Field, depth: usize) {
@@ -422,22 +465,26 @@ fn method_header(
         method.name,
         parameters.join(", ")
     );
-    let mut header = if wraps_parameters(method, rules, &one_line, depth) {
-        format!(
-            "{} {}({})",
-            words.join(" "),
-            method.name,
-            wrapped_parameters(method, rules)
-        )
-    } else {
-        one_line
+    // Nette measures the signature with its return type.
+    let return_suffix = match (rules.types.return_position, &method.returns) {
+        (ReturnPosition::AfterParameters { separator }, Some(returns)) => {
+            format!("{separator}{}", print_type_use(returns, rules))
+        }
+        _ => String::new(),
     };
+    let mut header =
+        if wraps_parameters(method, rules, &format!("{one_line}{return_suffix}"), depth) {
+            format!(
+                "{} {}({})",
+                words.join(" "),
+                method.name,
+                wrapped_parameters(method, rules)
+            )
+        } else {
+            one_line
+        };
 
-    if let (ReturnPosition::AfterParameters { separator }, Some(returns)) =
-        (rules.types.return_position, &method.returns)
-    {
-        let _ = write!(header, "{separator}{}", print_type_use(returns, rules));
-    }
+    header.push_str(&return_suffix);
 
     header
 }

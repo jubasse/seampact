@@ -117,6 +117,21 @@ pub const MULTIPLE_OF_INVALID: &str = "multipleOf.invalid";
 /// A path placeholder that names no path parameter of its operation.
 pub const PATH_PARAM_MISSING: &str = "path.param.missing";
 
+/// The `rules` option is not one of the rule modes.
+pub const OPTIONS_RULES_INVALID: &str = "options.rules.invalid";
+
+/// The `responses` option is not one of the modes.
+pub const OPTIONS_RESPONSES_INVALID: &str = "options.responses.invalid";
+
+/// The `bodyValidation` option is not a boolean.
+pub const OPTIONS_BODY_VALIDATION_INVALID: &str = "options.bodyValidation.invalid";
+
+/// The `frameworkEtag` option is not one of the modes.
+pub const OPTIONS_FRAMEWORK_ETAG_INVALID: &str = "options.frameworkEtag.invalid";
+
+/// The `catchAll` option is not a boolean.
+pub const OPTIONS_CATCH_ALL_INVALID: &str = "options.catchAll.invalid";
+
 /// Every literal code of the plan, in declaration order: the list each family's metadata names
 /// among its `shared` lists.
 pub const ALL: &[&str] = &[
@@ -157,4 +172,9 @@ pub const ALL: &[&str] = &[
     ENUM_UNDECLARED,
     MULTIPLE_OF_INVALID,
     PATH_PARAM_MISSING,
+    OPTIONS_RULES_INVALID,
+    OPTIONS_RESPONSES_INVALID,
+    OPTIONS_BODY_VALIDATION_INVALID,
+    OPTIONS_FRAMEWORK_ETAG_INVALID,
+    OPTIONS_CATCH_ALL_INVALID,
 ];

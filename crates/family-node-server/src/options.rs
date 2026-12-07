@@ -287,7 +287,7 @@ fn read_written_options(
 
     if responses.is_none() {
         refusals.push(refuse_invalid_option(&InvalidOption {
-            code: refusal_code::OPTIONS_RESPONSES_INVALID,
+            code: seampact_plan::refusal_code::OPTIONS_RESPONSES_INVALID,
             key: RESPONSES_KEY,
             written: written.responses,
             expected: "one of strict, warn",
@@ -297,7 +297,7 @@ fn read_written_options(
 
     if body_validation.is_none() {
         refusals.push(refuse_invalid_option(&InvalidOption {
-            code: refusal_code::OPTIONS_BODY_VALIDATION_INVALID,
+            code: seampact_plan::refusal_code::OPTIONS_BODY_VALIDATION_INVALID,
             key: BODY_VALIDATION_KEY,
             written: written.body_validation,
             expected: "true or false",
@@ -307,7 +307,7 @@ fn read_written_options(
 
     if framework_etag.is_none() {
         refusals.push(refuse_invalid_option(&InvalidOption {
-            code: refusal_code::OPTIONS_FRAMEWORK_ETAG_INVALID,
+            code: seampact_plan::refusal_code::OPTIONS_FRAMEWORK_ETAG_INVALID,
             key: FRAMEWORK_ETAG_KEY,
             written: written.framework_etag,
             expected: "one of strip, keep",
@@ -317,7 +317,7 @@ fn read_written_options(
 
     if catch_all.is_none() {
         refusals.push(refuse_invalid_option(&InvalidOption {
-            code: refusal_code::OPTIONS_CATCH_ALL_INVALID,
+            code: seampact_plan::refusal_code::OPTIONS_CATCH_ALL_INVALID,
             key: CATCH_ALL_KEY,
             written: written.catch_all,
             expected: "true or false",

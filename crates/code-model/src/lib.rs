@@ -7,25 +7,33 @@
 mod api_declarations;
 mod api_interface;
 mod api_layout;
+mod contract_class;
 mod doc_comments;
 mod language_rules;
 mod languages;
 mod not_ported;
 mod php_class_file;
+mod php_float;
 mod php_names;
 mod php_types;
 mod printer;
+mod route_helpers;
 mod string_literal;
 mod tree;
 mod type_mapping;
 
+pub use api_declarations::declaration_parts::{
+    class_declaration, class_members, doc_lines, interface_declaration, method, parameter,
+    positional, public_constant, public_method, self_constant, this_member,
+};
 pub use api_declarations::{
     ApiDeclaration, ApiDeclarations, ApiDeclarationsInput, DeclarationIdioms, DeclarationRole,
     EnumForm, HandlerAccessForm, IdentityPart, OperationPart, RecordForm, build_api_declarations,
 };
 
 pub use api_interface::api_interface_declaration;
-pub use api_layout::{ApiLayout, IdentityClasses, OperationNames};
+pub use api_layout::{ApiLayout, IdentityClasses, OperationNames, identity_of};
+pub use contract_class::{BoundaryNames, ContractClassInput, contract_class_declaration};
 pub use doc_comments::doc_comment_of;
 pub use language_rules::{
     AttributeSyntax, BlockSyntax, CodeLanguage, DeclarationSyntax, DocCommentSyntax,
@@ -34,16 +42,19 @@ pub use language_rules::{
     ShortDocs, StringEscapes, TypePosition, TypeSyntax, fits,
 };
 pub use languages::{JAVA, PHP, PHP_TYPES, PYTHON};
-pub use php_class_file::PhpClassFile;
+pub use php_class_file::{PhpClassFile, short_name_of};
 pub use php_names::{php_identifier, php_member_identifier};
 pub use php_types::{php_doc_type, php_param_doc_line, php_param_type, php_property_type};
 pub use printer::{
     print_arguments, print_expression, print_source_file, print_statements, print_type_use,
 };
+pub use route_helpers::{
+    RouteHelperClasses, RouteHelpersInput, claim_route_helper_classes, route_helper_declarations,
+};
 pub use string_literal::string_literal;
 pub use tree::{
-    Argument, Attribute, BinaryOperator, Constant, Declaration, DeclarationKind, EnumCase,
-    Expression, Field, Import, Item, Member, Method, Modifier, Parameter, SourceFile, Statement,
-    TypeUse, Visibility,
+    Argument, ArrayEntry, ArrayLayout, Attribute, BinaryOperator, Constant, Declaration,
+    DeclarationKind, EnumCase, Expression, Field, Import, Item, Member, Method, Modifier,
+    Parameter, SourceFile, Statement, TypeUse, Visibility,
 };
 pub use type_mapping::{TypeMapping, TypeNames, map_type_use};

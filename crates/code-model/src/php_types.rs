@@ -69,7 +69,12 @@ pub fn php_doc_type(type_use: &TypeUse, types: &TypeMapping) -> String {
     match type_use {
         TypeUse::Named { name, arguments } if arguments.is_empty() => name.clone(),
         TypeUse::Named { name, arguments } => {
-            let written_name = if name == types.list { DOC_LIST } else { name };
+            // A list and a map share the PHP name `array`; only the one-argument form is a list.
+            let written_name = if name == types.list && arguments.len() == 1 {
+                DOC_LIST
+            } else {
+                name
+            };
             let written_arguments: Vec<String> = arguments
                 .iter()
                 .map(|argument| php_doc_type(argument, types))
@@ -212,6 +217,16 @@ mod tests {
             php_param_doc_line("tags", &written, &PHP_TYPES).as_deref(),
             Some("@param list<int>|null $tags")
         );
+    }
+
+    #[test]
+    fn a_map_keeps_the_array_name_in_its_doc_where_a_list_writes_list() {
+        let map = TypeUse::Named {
+            name: "array".to_owned(),
+            arguments: vec![TypeUse::named("string"), TypeUse::named("Task")],
+        };
+
+        assert_eq!(php_doc_type(&map, &PHP_TYPES), "array<string, Task>");
     }
 
     #[test]

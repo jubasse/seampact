@@ -51,7 +51,7 @@ const RULES_OPTION: EnumeratedOption<RulesMode> = EnumeratedOption::new(
         ("native", RulesMode::Native),
         ("seampact-consistent", RulesMode::SeampactConsistent),
     ],
-    refusal_code::OPTIONS_RULES_INVALID,
+    seampact_plan::refusal_code::OPTIONS_RULES_INVALID,
 )
 .with_fix("Set 'rules' to 'native' (the default) or another listed value.")
 .with_quoted_words();
@@ -62,7 +62,7 @@ const RESPONSES_OPTION: EnumeratedOption<ResponsesMode> = EnumeratedOption::new(
         ("strict", ResponsesMode::Strict),
         ("warn", ResponsesMode::Warn),
     ],
-    refusal_code::OPTIONS_RESPONSES_INVALID,
+    seampact_plan::refusal_code::OPTIONS_RESPONSES_INVALID,
 )
 .with_fix("Set 'responses' to 'strict' (the default) or another listed value.")
 .with_quoted_words();
@@ -73,7 +73,7 @@ const FRAMEWORK_ETAG_OPTION: EnumeratedOption<FrameworkEtagMode> = EnumeratedOpt
         ("strip", FrameworkEtagMode::Strip),
         ("keep", FrameworkEtagMode::Keep),
     ],
-    refusal_code::OPTIONS_FRAMEWORK_ETAG_INVALID,
+    seampact_plan::refusal_code::OPTIONS_FRAMEWORK_ETAG_INVALID,
 )
 .with_fix("Set 'frameworkEtag' to 'strip' (the default) or another listed value.")
 .with_quoted_words();

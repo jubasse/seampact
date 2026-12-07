@@ -10,7 +10,7 @@ pub use declaration::{
     Attribute, Constant, Declaration, DeclarationKind, EnumCase, Field, Member, Method, Modifier,
     Parameter, Visibility,
 };
-pub use expression::{Argument, BinaryOperator, Expression};
+pub use expression::{Argument, ArrayEntry, ArrayLayout, BinaryOperator, Expression};
 pub use statement::Statement;
 pub use type_use::TypeUse;
 
@@ -35,6 +35,8 @@ pub enum Item {
     Declaration(Declaration),
     /// A function outside any declaration (a Python module function).
     Function(Method),
+    /// Statements at the top level of the file (a PHP routes or config script).
+    Script(Vec<Statement>),
 }
 
 /// One import line: a PHP `use`, a Python `import` or a Java `import`.
