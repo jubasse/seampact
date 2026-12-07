@@ -35,13 +35,13 @@ src/api_layout.rs#endpoints_owner	php/codegen/src/ApiLayout.php#ApiLayout.endpoi
 src/api_layout.rs#type_identifier	php/codegen/src/ApiLayout.php#ApiLayout.typeIdentifier
 src/api_layout.rs#claim_identities	php/codegen/src/IdentityTypes.php#IdentityTypes.claimed
 -	php/codegen/src/OperationNames.php#OperationNames.__construct	skip: the fields of OperationNames
--	php/codegen/src/ContractClass.php#ContractClass.__construct	skip: the contract class prints a Nette-dumped array of the whole IR with the target's boundary names; it comes with brief L1
--	php/codegen/src/ContractClass.php#ContractClass.file	skip: the contract class comes with brief L1
--	php/codegen/src/ContractClass.php#ContractClass.irView	skip: the contract class comes with brief L1
--	php/codegen/src/ContractClass.php#ContractClass.types	skip: the contract class comes with brief L1
--	php/codegen/src/ContractClass.php#ContractClass.operationTypes	skip: the contract class comes with brief L1
--	php/codegen/src/ContractClass.php#ContractClass.paramMembers	skip: the contract class comes with brief L1
--	php/codegen/src/ContractClass.php#ContractClass.identityTypes	skip: the contract class comes with brief L1
+-	php/codegen/src/ContractClass.php#ContractClass.__construct	skip: the fields of ContractClassInput
+src/contract_class.rs#contract_class_declaration	php/codegen/src/ContractClass.php#ContractClass.file
+src/contract_class.rs#ir_view	php/codegen/src/ContractClass.php#ContractClass.irView
+src/contract_class.rs#types	php/codegen/src/ContractClass.php#ContractClass.types
+src/contract_class.rs#operation_types	php/codegen/src/ContractClass.php#ContractClass.operationTypes
+src/contract_class.rs#param_members	php/codegen/src/ContractClass.php#ContractClass.paramMembers
+src/contract_class.rs#identity_types	php/codegen/src/ContractClass.php#ContractClass.identityTypes
 src/api_declarations/identity_declarations.rs#schemes_of	php/codegen/src/ContractClass.php#ContractClass.schemesOf
 -	php/codegen/src/ContractExceptions.php#ContractExceptions.__construct	skip: the idioms' exception_interfaces and the layout are the builder's input
 src/api_declarations/exception_declarations.rs#exception_declarations	php/codegen/src/ContractExceptions.php#ContractExceptions.files
@@ -55,7 +55,7 @@ src/api_declarations/handler_access_declarations.rs#promote_handler_access	php/c
 src/api_declarations/handler_access_declarations.rs#scopes_declaration	php/codegen/src/HandlerAccessTypes.php#HandlerAccessTypes.scopesFile
 -	php/codegen/src/IdentityTypes.php#IdentityTypes.__construct	skip: the layout, the idioms and the builder's input
 src/api_declarations/identity_declarations.rs#identity_declarations	php/codegen/src/IdentityTypes.php#IdentityTypes.files
--	php/codegen/src/IdentityTypes.php#IdentityTypes.principalAccessors	skip: the members the contract class lists for the runtime (brief L1 with ContractClass)
+src/contract_class.rs#principal_accessors	php/codegen/src/IdentityTypes.php#IdentityTypes.principalAccessors
 src/api_declarations/identity_declarations.rs#principal_declarations	php/codegen/src/IdentityTypes.php#IdentityTypes.principalFiles
 src/api_declarations/identity_declarations.rs#principal_properties	php/codegen/src/IdentityTypes.php#IdentityTypes.principalProperties
 -	php/codegen/src/IdentityTypes.php#IdentityTypes.schemeMembers	skip: credentials_declaration names each scheme's member where it writes it

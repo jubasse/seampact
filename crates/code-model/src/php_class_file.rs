@@ -2,7 +2,7 @@
 
 use std::collections::HashMap;
 
-use crate::tree::Import;
+use crate::tree::{Declaration, Import, Item, SourceFile};
 
 const NAMESPACE_SEPARATOR: char = '\\';
 const PHP_FILE_EXTENSION: &str = ".php";
@@ -145,6 +145,18 @@ impl PhpClassFile {
             .collect()
     }
 
+    /// The source file holding `declaration`: this file's namespace and the `use` lines its
+    /// names need.
+    #[must_use]
+    pub fn source_file(&self, declaration: Declaration) -> SourceFile {
+        SourceFile {
+            namespace: (!self.namespace.is_empty()).then(|| self.namespace.clone()),
+            doc: Vec::new(),
+            import_groups: vec![self.imports()],
+            items: vec![Item::Declaration(declaration)],
+        }
+    }
+
     /// The relative path of the file under the output directory, from the namespace below
     /// `root_namespace`; `None` when the class is not below that namespace.
     #[must_use]
@@ -181,7 +193,7 @@ impl PhpClassFile {
 
 /// The namespace of `class_name`: what precedes its last backslash, empty when it has none.
 #[must_use]
-fn namespace_of(class_name: &str) -> &str {
+pub(crate) fn namespace_of(class_name: &str) -> &str {
     class_name
         .rsplit_once(NAMESPACE_SEPARATOR)
         .map_or("", |(namespace, _)| namespace)

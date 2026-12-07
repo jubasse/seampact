@@ -52,6 +52,21 @@ impl<'rules> Lines<'rules> {
         }
     }
 
+    /// How many lines are pushed.
+    pub(crate) fn len(&self) -> usize {
+        self.lines.len()
+    }
+
+    /// The pushed line at `index`, indentation included.
+    pub(crate) fn line(&self, index: usize) -> Option<&str> {
+        self.lines.get(index).map(String::as_str)
+    }
+
+    /// Inserts a blank line before the pushed line at `index`.
+    pub(crate) fn insert_blank(&mut self, index: usize) {
+        self.lines.insert(index, String::new());
+    }
+
     pub(crate) fn is_empty(&self) -> bool {
         self.lines.is_empty()
     }

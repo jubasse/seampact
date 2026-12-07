@@ -78,7 +78,7 @@ impl Constructor {
 }
 
 /// The lines of a doc comment text.
-pub(crate) fn doc_lines(text: &str) -> Vec<String> {
+pub fn doc_lines(text: &str) -> Vec<String> {
     text.split('\n').map(str::to_owned).collect()
 }
 
@@ -93,11 +93,8 @@ pub(crate) fn final_readonly_class(name: &str, doc: Vec<String>) -> Declaration 
 }
 
 /// A class with the doc `doc` and no member yet.
-pub(crate) fn class_declaration(
-    name: &str,
-    doc: Vec<String>,
-    modifiers: Vec<Modifier>,
-) -> Declaration {
+#[must_use]
+pub fn class_declaration(name: &str, doc: Vec<String>, modifiers: Vec<Modifier>) -> Declaration {
     Declaration {
         kind: DeclarationKind::Class,
         name: name.to_owned(),
@@ -112,7 +109,8 @@ pub(crate) fn class_declaration(
 }
 
 /// An interface with the doc `doc` and no member yet.
-pub(crate) fn interface_declaration(name: &str, doc: Vec<String>) -> Declaration {
+#[must_use]
+pub fn interface_declaration(name: &str, doc: Vec<String>) -> Declaration {
     Declaration {
         kind: DeclarationKind::Interface,
         ..class_declaration(name, doc, Vec::new())
@@ -120,7 +118,8 @@ pub(crate) fn interface_declaration(name: &str, doc: Vec<String>) -> Declaration
 }
 
 /// A public method with no parameter.
-pub(crate) fn public_method(
+#[must_use]
+pub fn public_method(
     name: &str,
     doc: Vec<String>,
     returns: Option<TypeUse>,
@@ -138,6 +137,41 @@ pub(crate) fn public_method(
     }
 }
 
+/// A method `name` of `visibility`, with its doc lines, parameters, return type and body.
+#[must_use]
+pub fn method(
+    name: &str,
+    visibility: Visibility,
+    doc: Vec<String>,
+    parameters: Vec<Parameter>,
+    returns: Option<TypeUse>,
+    body: Option<Vec<Statement>>,
+) -> Method {
+    Method {
+        name: name.to_owned(),
+        doc,
+        attributes: Vec::new(),
+        visibility: Some(visibility),
+        modifiers: Vec::new(),
+        parameters,
+        returns,
+        body,
+    }
+}
+
+/// A parameter `name` of `type_use`, promoted by nothing and given no default.
+#[must_use]
+pub fn parameter(name: &str, type_use: Option<TypeUse>) -> Parameter {
+    Parameter {
+        name: name.to_owned(),
+        attributes: Vec::new(),
+        visibility: None,
+        modifiers: Vec::new(),
+        type_use,
+        default: None,
+    }
+}
+
 /// The accessor `name()` of the member of that name: `return $this->name;`.
 pub(crate) fn accessor_method(name: &str, doc: Vec<String>, returns: TypeUse) -> Method {
     public_method(
@@ -149,7 +183,8 @@ pub(crate) fn accessor_method(name: &str, doc: Vec<String>, returns: TypeUse) ->
 }
 
 /// `$this->name`.
-pub(crate) fn this_member(name: &str) -> Expression {
+#[must_use]
+pub fn this_member(name: &str) -> Expression {
     Expression::Member {
         target: Box::new(Expression::This),
         name: name.to_owned(),
@@ -157,10 +192,23 @@ pub(crate) fn this_member(name: &str) -> Expression {
 }
 
 /// `self::name`.
-pub(crate) fn self_constant(name: &str) -> Expression {
+#[must_use]
+pub fn self_constant(name: &str) -> Expression {
     Expression::StaticMember {
         class: SELF_CLASS.to_owned(),
         name: name.to_owned(),
+    }
+}
+
+/// A public constant `name` of `value`, with the doc lines `doc`.
+#[must_use]
+pub fn public_constant(name: &str, doc: Vec<String>, value: Expression) -> Constant {
+    Constant {
+        name: name.to_owned(),
+        doc,
+        visibility: Some(Visibility::Public),
+        type_use: None,
+        value,
     }
 }
 
@@ -249,12 +297,12 @@ fn may_be_null(parameter: &Parameter) -> bool {
 }
 
 /// A named argument-free call argument list of positional values.
-pub(crate) fn positional(values: Vec<Expression>) -> Vec<Argument> {
+pub fn positional(values: Vec<Expression>) -> Vec<Argument> {
     values.into_iter().map(Argument::positional).collect()
 }
 
 /// The members `constants`, then `methods`, in the order Nette prints them.
-pub(crate) fn class_members(constants: Vec<Constant>, methods: Vec<Method>) -> Vec<Member> {
+pub fn class_members(constants: Vec<Constant>, methods: Vec<Method>) -> Vec<Member> {
     constants
         .into_iter()
         .map(Member::Constant)

@@ -3,9 +3,9 @@
 
 pub(crate) mod declaration_parts;
 mod exception_declarations;
-mod file_names;
+pub(crate) mod file_names;
 pub(crate) mod handler_access_declarations;
-mod identity_declarations;
+pub(crate) mod identity_declarations;
 mod operation_declarations;
 mod schema_declarations;
 
@@ -58,6 +58,8 @@ pub struct ApiDeclaration {
     pub namespace: Option<String>,
     /// The imports its names need, sorted as the language writes them.
     pub imports: Vec<Import>,
+    /// The names its file claimed, for a target that decorates the declaration and needs more.
+    pub names: PhpClassFile,
 }
 
 /// What an api declaration declares.
@@ -237,6 +239,7 @@ impl Builder<'_> {
             declaration,
             namespace,
             imports: file.imports(),
+            names: file.clone(),
         });
     }
 }
