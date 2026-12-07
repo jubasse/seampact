@@ -111,6 +111,18 @@ impl PhpClassFile {
     pub fn type_name(&mut self, class_name: &str) -> String {
         let written = self.name(class_name);
 
+        self.relative_type(written)
+    }
+
+    /// `class_name` as a type declaration writes it in a file that imports nothing for it: fully
+    /// qualified, and relative to the file's own namespace when it is below it (`Schemas\Task`),
+    /// as Nette prints a type it has no `use` for.
+    #[must_use]
+    pub fn unimported_type_name(&self, class_name: &str) -> String {
+        self.relative_type(qualified(class_name))
+    }
+
+    fn relative_type(&self, written: String) -> String {
         let Some(qualified_name) = written.strip_prefix(NAMESPACE_SEPARATOR) else {
             return written;
         };

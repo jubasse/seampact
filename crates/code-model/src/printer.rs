@@ -465,22 +465,26 @@ fn method_header(
         method.name,
         parameters.join(", ")
     );
-    let mut header = if wraps_parameters(method, rules, &one_line, depth) {
-        format!(
-            "{} {}({})",
-            words.join(" "),
-            method.name,
-            wrapped_parameters(method, rules)
-        )
-    } else {
-        one_line
+    // Nette measures the signature with its return type.
+    let return_suffix = match (rules.types.return_position, &method.returns) {
+        (ReturnPosition::AfterParameters { separator }, Some(returns)) => {
+            format!("{separator}{}", print_type_use(returns, rules))
+        }
+        _ => String::new(),
     };
+    let mut header =
+        if wraps_parameters(method, rules, &format!("{one_line}{return_suffix}"), depth) {
+            format!(
+                "{} {}({})",
+                words.join(" "),
+                method.name,
+                wrapped_parameters(method, rules)
+            )
+        } else {
+            one_line
+        };
 
-    if let (ReturnPosition::AfterParameters { separator }, Some(returns)) =
-        (rules.types.return_position, &method.returns)
-    {
-        let _ = write!(header, "{separator}{}", print_type_use(returns, rules));
-    }
+    header.push_str(&return_suffix);
 
     header
 }

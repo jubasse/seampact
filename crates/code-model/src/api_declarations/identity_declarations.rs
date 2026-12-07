@@ -14,7 +14,7 @@ use crate::api_declarations::declaration_parts::{
     Constructor, accessor_method, class_members, debug_info_method, final_readonly_class,
     interface_declaration, redacted_constant, redacted_unless_null, redaction,
 };
-use crate::api_declarations::file_names::{FileNames, class_type};
+use crate::api_declarations::file_names::{FileNames, UnimportedNames, class_type};
 use crate::api_declarations::{Builder, DeclarationRole, IdentityPart};
 use crate::api_layout::IdentityClasses;
 use crate::php_class_file::PhpClassFile;
@@ -188,6 +188,12 @@ impl Builder<'_> {
 
                 php_property_type(property, self.input.types, &mut names)?
             };
+            // The interface is another file, which imports nothing for the type.
+            let interface_type = {
+                let mut names = UnimportedNames::new(self.input.layout, &interface_file);
+
+                php_property_type(property, self.input.types, &mut names)?
+            };
 
             constructor.promote(&member, member_type.clone(), self.input.types);
 
@@ -197,7 +203,7 @@ impl Builder<'_> {
 
             interface_methods.push(Method {
                 body: None,
-                ..accessor_method(&member, Vec::new(), member_type.clone())
+                ..accessor_method(&member, Vec::new(), interface_type)
             });
             accessors.push(accessor_method(&member, Vec::new(), member_type));
         }

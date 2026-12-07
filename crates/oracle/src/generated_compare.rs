@@ -39,8 +39,11 @@ const HEADER_SUFFIX: &str = "\". Do not edit.";
 /// What a Python generator's `use` string starts with; its header names the distribution without it.
 const PYPI_PREFIX: &str = "pypi:";
 
-/// The property a generated route table prints the generator package's version under.
-const GENERATOR_VERSION_KEY: &str = "generatorVersion";
+/// The properties a generated file prints the generator's version under, each with the token
+/// that joins it to its value: a TypeScript route table's `generatorVersion:` and the
+/// `GENERATED_BY =` constant of a PHP contract class.
+const GENERATOR_VERSION_PROPERTIES: [(&str, &str); 2] =
+    [("generatorVersion", ":"), ("GENERATED_BY", "=")];
 
 /// What the generator's own version is written as, in a `generatorVersion` property, before a
 /// comparison.
@@ -202,7 +205,7 @@ fn typescript_short_id(generator: &str, short_id_of: &dyn Fn(&str) -> Option<Str
         .unwrap_or_else(|| package_name.to_owned())
 }
 
-/// The tokens with the string that follows each `generatorVersion:` and is exactly `version`
+/// The tokens with the string that follows each version property and is exactly `version`
 /// replaced by one fixed token; another string, key or text that merely holds the version is kept.
 fn with_generator_version_token<'text>(
     mut tokens: Vec<&'text str>,
@@ -212,7 +215,8 @@ fn with_generator_version_token<'text>(
         .windows(3)
         .enumerate()
         .filter(|(_, window)| {
-            matches!(window, [GENERATOR_VERSION_KEY, ":", literal] if is_string_of(literal, version))
+            matches!(window, [key, joiner, literal]
+                if GENERATOR_VERSION_PROPERTIES.contains(&(*key, *joiner)) && is_string_of(literal, version))
         })
         .map(|(start, _)| start + 2)
         .collect();
@@ -690,6 +694,27 @@ mod tests {
             &format!("'{RUST_VERSION}'"),
             "generatorVersion"
         ));
+    }
+
+    #[test]
+    fn the_generated_by_constant_of_a_php_class_follows_the_same_rule() {
+        let class = |version: &str| {
+            format!("<?php\nfinal class A {{ public const GENERATED_BY = '{version}'; }}\n")
+        };
+
+        assert!(
+            generated_file_mismatch(
+                "A.php",
+                &class(RECORDED_TYPESCRIPT_VERSION),
+                &class(RUST_VERSION),
+                &no_package,
+            )
+            .is_none()
+        );
+        assert!(
+            generated_file_mismatch("A.php", &class("1.4.0"), &class(RUST_VERSION), &no_package)
+                .is_some()
+        );
     }
 
     #[test]
