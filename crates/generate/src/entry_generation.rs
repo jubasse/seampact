@@ -160,7 +160,8 @@ fn generate_api(
         .with_mount(settings.mount.as_deref())
         .with_import_specifiers(style)
         .with_native_docs_document(native_docs.as_ref())
-        .with_installed_runtimes(&consumer.installed_runtimes);
+        .with_installed_runtimes(&consumer.installed_runtimes)
+        .with_psr4_namespace(planned_api.psr4_namespace.as_deref());
 
     let generated = match consumer.target.generate(&request) {
         Ok(generated) => generated,

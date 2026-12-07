@@ -7,15 +7,22 @@ use seampact_family_php::{
 use seampact_json::JsonValue;
 use seampact_plan::server_forms::Delivery;
 use seampact_target::{
-    ArtefactSet, BasePathRouting, CompatibilityKey, GenerateRequest, Generated, Generator, Refused,
-    TargetDefinition, TargetFailure, TargetId,
+    ArtefactSet, BasePathRouting, CompatibilityKey, GenerateRequest, Generated, GeneratedFile,
+    Generator, Refused, TargetDefinition, TargetFailure, TargetId,
 };
 use seampact_target_testing::{TestResult, reference_ir};
 
 const OWN_CODES: &[&str] = &["options.routes.invalid"];
 
-fn never_called(_input: &PhpGenerateInput<'_>) -> Result<Generated, TargetFailure> {
-    Err(seampact_diagnostics::InternalError::new("the row's generate is not called").into())
+#[expect(clippy::unnecessary_wraps, reason = "the signature of PhpGenerate")]
+fn write_the_namespace(input: &PhpGenerateInput<'_>) -> Result<Generated, TargetFailure> {
+    Ok(Generated {
+        files: vec![GeneratedFile {
+            path: "namespace.txt".to_owned(),
+            contents: input.input.psr4_namespace.unwrap_or_default().to_owned(),
+        }],
+        warnings: Vec::new(),
+    })
 }
 
 static FRAMEWORK: PhpFramework = PhpFramework::new(PhpFrameworkRow {
@@ -36,7 +43,7 @@ static FRAMEWORK: PhpFramework = PhpFramework::new(PhpFrameworkRow {
     own_refusal_codes: OWN_CODES,
     base_paths: BasePathRouting::Shared,
     framework_docs_off_fix: None,
-    generate: never_called,
+    generate: write_the_namespace,
 });
 
 static SERVER: PhpServer = PhpServer {
@@ -110,18 +117,30 @@ fn a_waiting_switch_is_refused_before_anything_is_written() -> TestResult {
 }
 
 #[test]
-fn nothing_refused_reaches_the_layout_which_has_no_namespace_yet() -> TestResult {
+fn a_run_with_nothing_refused_reaches_the_rows_generate_with_its_namespace() -> TestResult {
     let ir = reference_ir("tasks")?;
-    let everything = ArtefactSet::new([
-        "bootCheck".to_owned(),
-        "accessHooks".to_owned(),
-        "routeHelpers".to_owned(),
-    ]);
+    let everything = every_artefact();
+    let generated = Generator::generate(
+        &SERVER,
+        &GenerateRequest::new(&ir)
+            .with_artefacts(&everything)
+            .with_psr4_namespace(Some("App\\Generated")),
+    )?;
+
+    assert_eq!(generated.files[0].contents, "App\\Generated");
+
+    Ok(())
+}
+
+#[test]
+fn a_run_without_a_namespace_fails_internally_naming_it() -> TestResult {
+    let ir = reference_ir("tasks")?;
+    let everything = every_artefact();
     let failure = Generator::generate(
         &SERVER,
         &GenerateRequest::new(&ir).with_artefacts(&everything),
     )
-    .expect_err("the generate input carries no namespace");
+    .expect_err("the request carries no namespace");
 
     assert!(
         matches!(&failure, TargetFailure::Internal(error) if error.to_string().contains("PSR-4 namespace")),
@@ -129,4 +148,12 @@ fn nothing_refused_reaches_the_layout_which_has_no_namespace_yet() -> TestResult
     );
 
     Ok(())
+}
+
+fn every_artefact() -> ArtefactSet {
+    ArtefactSet::new([
+        "bootCheck".to_owned(),
+        "accessHooks".to_owned(),
+        "routeHelpers".to_owned(),
+    ])
 }

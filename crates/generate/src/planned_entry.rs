@@ -18,6 +18,8 @@ pub struct PlannedApi {
     pub ir: ContractIr,
     /// The output directory of this api.
     pub root: Utf8PathBuf,
+    /// The PSR-4 namespace of the output directory; set for a PHP target.
+    pub psr4_namespace: Option<String>,
     /// The file and line of each declaration; absent for an api read from a bundle.
     pub located: Option<IndexMap<String, Location>>,
 }

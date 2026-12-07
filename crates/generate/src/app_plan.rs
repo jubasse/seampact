@@ -7,8 +7,10 @@ use seampact_cli_config::{
     TargetEntrySettings, check_app_compatibility, default_document_directory, entry_where,
     located_problem, open_api_api_names, print_warnings, read_runtime_version, select_artefacts,
 };
+use seampact_ir::ContractIr;
 use seampact_target::{
-    CompatibilityMatrix, InstalledRuntimes, Registry, TargetMetadata, resolve_link_needs,
+    CompatibilityKey, CompatibilityMatrix, InstalledRuntimes, Registry, TargetMetadata,
+    resolve_link_needs,
 };
 
 use crate::api_refs::{
@@ -25,6 +27,7 @@ use crate::framework_docs::framework_docs_problems;
 use crate::framework_route_check::unread_framework_route_key_problems;
 use crate::planned_document::{PlannedDocument, plan_documents};
 use crate::planned_entry::{PlannedApi, PlannedEntry};
+use crate::psr4_namespaces::Psr4Namespaces;
 use crate::stop::Stop;
 use crate::{GenerateError, PlanInputs};
 
@@ -73,6 +76,9 @@ pub fn plan_app<'run>(
 
     print_warnings(io, &compatibility.warnings);
     config_problems.extend(compatibility.problems);
+
+    let psr4 = php_namespaces(config, &planned, io, &mut config_problems)?;
+
     Problems::refuse_any(config_problems)?;
     Problems::refuse_any(unknown_source_problems(config))?;
 
@@ -87,7 +93,7 @@ pub fn plan_app<'run>(
         return Err(Problems::new(add_qualify_fix(compiled.problems, &refs)).into());
     }
 
-    plan_each_entry(&mut planned, &compiled.apis)?;
+    plan_each_entry(&mut planned, &compiled.apis, psr4.as_ref())?;
 
     let mut link_problems = unprovided_kind_problems(&planned);
 
@@ -183,7 +189,37 @@ fn resolve_targets<'config>(
     Ok(targets)
 }
 
-fn plan_each_entry(planned: &mut [PlannedEntry], compiled: &[CompiledApi]) -> Result<(), Problems> {
+/// The PSR-4 entries of the app's `composer.json` when an entry is a PHP target, with the problem
+/// of an `outDir` they do not hold added to `problems`.
+fn php_namespaces(
+    config: &LoadedAppConfig,
+    planned: &[PlannedEntry],
+    io: &dyn CliIo,
+    problems: &mut Vec<CliProblem>,
+) -> Result<Option<Psr4Namespaces>, GenerateError> {
+    if !planned.iter().any(is_php_entry) {
+        return Ok(None);
+    }
+
+    let psr4 = Psr4Namespaces::read(io)?;
+
+    problems.extend(psr4.out_dir_problem(&config.out_dir, config.file.as_str()));
+
+    Ok(Some(psr4))
+}
+
+fn is_php_entry(entry: &PlannedEntry) -> bool {
+    matches!(
+        entry.target.metadata().compatibility,
+        Some(CompatibilityKey::Php(_))
+    )
+}
+
+fn plan_each_entry(
+    planned: &mut [PlannedEntry],
+    compiled: &[CompiledApi],
+    psr4: Option<&Psr4Namespaces>,
+) -> Result<(), Problems> {
     let mut problems = Vec::new();
 
     for entry in planned {
@@ -193,7 +229,7 @@ fn plan_each_entry(planned: &mut [PlannedEntry], compiled: &[CompiledApi]) -> Re
         ));
         problems.extend(framework_docs_problems(&entry.settings, entry.target));
 
-        match plan_entry_apis(entry, compiled) {
+        match plan_entry_apis(entry, compiled, psr4) {
             Ok(apis) => entry.apis = apis,
             Err(refused) => problems.extend(refused),
         }
@@ -205,6 +241,7 @@ fn plan_each_entry(planned: &mut [PlannedEntry], compiled: &[CompiledApi]) -> Re
 fn plan_entry_apis(
     entry: &PlannedEntry,
     compiled: &[CompiledApi],
+    psr4: Option<&Psr4Namespaces>,
 ) -> Result<Vec<PlannedApi>, Problems> {
     let settings = &entry.settings;
     let resolved = resolve_entry_apis(settings, compiled)?;
@@ -225,21 +262,48 @@ fn plan_entry_apis(
                     ..problem
                 }));
             }
-            Ok(ir) => apis.push(PlannedApi {
-                api: each.api.clone(),
-                source: each.source.clone(),
-                ir,
-                root: if settings.apis.is_none() {
-                    entry.root.clone()
-                } else {
-                    entry.root.join(&each.api)
-                },
-                located: each.lint_input.as_ref().map(|input| input.located.clone()),
-            }),
+            Ok(ir) => match planned_api_of(entry, each, ir, psr4) {
+                Ok(planned) => apis.push(planned),
+                Err(refused) => problems.push(*refused),
+            },
         }
     }
 
     Problems::refuse_any(problems)?;
 
     Ok(apis)
+}
+
+/// The api of `entry` that `resolved` names, writing `ir`; its namespace is read from `psr4` for
+/// a PHP entry.
+fn planned_api_of(
+    entry: &PlannedEntry,
+    resolved: &CompiledApi,
+    ir: ContractIr,
+    psr4: Option<&Psr4Namespaces>,
+) -> Result<PlannedApi, Box<CliProblem>> {
+    let settings = &entry.settings;
+    let root = if settings.apis.is_none() {
+        entry.root.clone()
+    } else {
+        entry.root.join(&resolved.api)
+    };
+    let psr4_namespace = psr4
+        .filter(|_| is_php_entry(entry))
+        .map(|namespaces| {
+            namespaces.namespace_of(&root, &entry_where(&settings.id, Some(&resolved.api)))
+        })
+        .transpose()?;
+
+    Ok(PlannedApi {
+        api: resolved.api.clone(),
+        source: resolved.source.clone(),
+        ir,
+        root,
+        psr4_namespace,
+        located: resolved
+            .lint_input
+            .as_ref()
+            .map(|input| input.located.clone()),
+    })
 }

@@ -110,7 +110,7 @@ pub(crate) fn refusal_gate(collected: Collected<PhpPlan>) -> Result<PhpPlan, Tar
 
 fn namespace_not_available() -> TargetFailure {
     seampact_diagnostics::InternalError::new(
-        "php_generate_prelude has no PSR-4 namespace to name the api's classes under: the generate input carries none yet",
+        "php_generate_prelude has no PSR-4 namespace to name the api's classes under: the run planning sets it on the generate request of a PHP target",
     )
     .into()
 }

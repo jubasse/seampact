@@ -98,6 +98,7 @@ pub struct GenerateRequest<'run> {
     import_specifiers: Option<ImportSpecifierStyle>,
     native_docs_document: Option<&'run NativeDocsDocument>,
     installed_runtimes: &'run InstalledRuntimes,
+    psr4_namespace: Option<&'run str>,
 }
 
 static NO_NEEDS: ResolvedLinkNeeds = ResolvedLinkNeeds::NONE;
@@ -123,6 +124,7 @@ impl<'run> GenerateRequest<'run> {
             import_specifiers: None,
             native_docs_document: None,
             installed_runtimes: &NO_RUNTIMES,
+            psr4_namespace: None,
         }
     }
 
@@ -209,6 +211,14 @@ impl<'run> GenerateRequest<'run> {
         self
     }
 
+    /// With the PSR-4 namespace the app's `composer.json` gives the entry's output directory; set
+    /// for a PHP target, absent for the others.
+    #[must_use]
+    pub const fn with_psr4_namespace(mut self, psr4_namespace: Option<&'run str>) -> Self {
+        self.psr4_namespace = psr4_namespace;
+        self
+    }
+
     /// The entry's raw options, for a generator that picks its definition by them before the
     /// checks run.
     #[must_use]
@@ -244,6 +254,9 @@ pub struct GenerateInput<'run, Options> {
     pub native_docs_document: Option<&'run NativeDocsDocument>,
     /// The installed versions of the runtime packages.
     pub installed_runtimes: &'run InstalledRuntimes,
+    /// The PSR-4 namespace of the entry's output directory in the app's `composer.json`; present
+    /// for a PHP target.
+    pub psr4_namespace: Option<&'run str>,
 }
 
 /// What a family implements: the typed half of `defineTarget`.
@@ -362,6 +375,7 @@ impl<Definition: TargetDefinition> Generator for Definition {
                 .unwrap_or_default(),
             native_docs_document: request.native_docs_document,
             installed_runtimes: request.installed_runtimes,
+            psr4_namespace: request.psr4_namespace,
         };
 
         TargetDefinition::generate(self, &input)
@@ -425,6 +439,7 @@ mod tests {
                     std::ptr::eq(input.framework_routes, &raw const DEFAULT_FRAMEWORK_ROUTES)
                 ),
                 format!("native docs {}", input.native_docs_document.is_some()),
+                format!("psr4 namespace {:?}", input.psr4_namespace),
             ];
 
             Ok(Generated {
@@ -478,7 +493,7 @@ mod tests {
 
         assert_eq!(
             recorded(&request),
-            "mount \"\"\nhook check error\nimport specifiers js\ndefault routes true\nnative docs false"
+            "mount \"\"\nhook check error\nimport specifiers js\ndefault routes true\nnative docs false\npsr4 namespace None"
         );
     }
 
@@ -492,12 +507,13 @@ mod tests {
             .with_framework_routes(Some(&framework_routes))
             .with_hook_check(Some(HookBootCheck::Warn))
             .with_mount(Some("/v1"))
-            .with_import_specifiers(Some(ImportSpecifierStyle::Extensionless));
+            .with_import_specifiers(Some(ImportSpecifierStyle::Extensionless))
+            .with_psr4_namespace(Some("App\\Generated"));
 
         assert_eq!(request.options(), Some(&no_options));
         assert_eq!(
             recorded(&request),
-            "mount \"/v1\"\nhook check warn\nimport specifiers extensionless\ndefault routes false\nnative docs false"
+            "mount \"/v1\"\nhook check warn\nimport specifiers extensionless\ndefault routes false\nnative docs false\npsr4 namespace Some(\"App\\\\Generated\")"
         );
     }
 
