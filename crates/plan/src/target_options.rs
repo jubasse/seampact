@@ -59,6 +59,30 @@ impl FrameworkEtagMode {
     }
 }
 
+/// Whose value rules the generated validation uses: `native` renders the framework's or the
+/// validator library's own rule wherever it has one, `seampact-consistent` renders the generated
+/// checks, which give the contract's verdict on every target.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum RulesMode {
+    /// The framework's or the library's own rules (the default).
+    #[default]
+    Native,
+    /// The generated checks.
+    SeampactConsistent,
+}
+
+impl RulesMode {
+    /// The mode as the option writes it.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Native => "native",
+            Self::SeampactConsistent => "seampact-consistent",
+        }
+    }
+}
+
 /// Whether a target whose placement compresses its own replies compresses a body, written
 /// `off` or `{ thresholdBytes: <whole number> }`; the number is the double JavaScript reads, so one
 /// beyond 2^53 is accepted and written as its ECMAScript number text.
@@ -263,6 +287,20 @@ mod tests {
         );
         assert!(read::<ResponsesMode>("\"loose\"").is_err());
         assert!(read::<FrameworkEtagMode>("\"Strip\"").is_err());
+    }
+
+    #[test]
+    fn reads_the_rules_mode_by_the_word_the_option_writes() {
+        assert_eq!(
+            read::<RulesMode>("\"seampact-consistent\""),
+            Ok(RulesMode::SeampactConsistent)
+        );
+        assert_eq!(
+            RulesMode::SeampactConsistent.as_str(),
+            "seampact-consistent"
+        );
+        assert_eq!(RulesMode::default(), RulesMode::Native);
+        assert!(read::<RulesMode>("\"SeampactConsistent\"").is_err());
     }
 
     #[test]

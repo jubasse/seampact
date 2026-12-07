@@ -13,7 +13,6 @@ mod pcre_pattern;
 mod php_framework;
 mod php_server;
 pub mod refusal_code;
-mod rules_mode;
 mod runtime_classes;
 
 pub use artefact_switches::{
@@ -31,7 +30,6 @@ pub use php_framework::{
     PhpFramework, PhpFrameworkRow, PhpGenerate, PhpGenerateInput, php_server_metadata,
 };
 pub use php_server::PhpServer;
-pub use rules_mode::RulesMode;
 pub use runtime_classes::{
     API_PLATFORM_RUNTIME, LARAVEL_RUNTIME, RuntimeClasses, RuntimePackage, SHARED_RUNTIME,
     SYMFONY_RUNTIME,

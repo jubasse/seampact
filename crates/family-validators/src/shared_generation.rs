@@ -16,9 +16,10 @@ use crate::layout::{
     OPERATION_INPUT_MODULE, WIRE_CHECKS_MODULE, plan_validators_layout, schema_module,
 };
 use crate::module_source::{ModuleSource, module_contents};
-use crate::rules_option::{RulesMode, ValidatorsOptions};
+use crate::rules_option::ValidatorsOptions;
 use crate::validators_library::VALIDATORS_ARTEFACT;
 use crate::wire_checks::WIRE_CHECKS_SOURCE;
+use seampact_plan::target_options::RulesMode;
 
 /// A module's source and the names it takes from the library's support module.
 #[derive(Debug, Clone, PartialEq, Eq)]

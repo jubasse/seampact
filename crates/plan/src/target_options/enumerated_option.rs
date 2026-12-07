@@ -3,6 +3,15 @@
 use seampact_json::{JsonObject, stringify_json};
 use seampact_target::{IrLocation, Refusal};
 
+/// How the message of a refused word lists the words of the option.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum WordListing {
+    /// `plain, loud`.
+    Bare,
+    /// `'plain', 'loud'`.
+    Quoted,
+}
+
 /// One option that takes one of a fixed set of words: its key, the words with their values, and the
 /// code of the refusal of a word outside the set.
 #[derive(Debug, Clone, Copy)]
@@ -11,6 +20,7 @@ pub struct EnumeratedOption<Value: 'static> {
     values: &'static [(&'static str, Value)],
     invalid_code: &'static str,
     fix: Option<&'static str>,
+    listing: WordListing,
 }
 
 impl<Value> EnumeratedOption<Value> {
@@ -27,6 +37,16 @@ impl<Value> EnumeratedOption<Value> {
             values,
             invalid_code,
             fix: None,
+            listing: WordListing::Bare,
+        }
+    }
+
+    /// The same option whose refusal message quotes each listed word, `not one of 'plain', 'loud'`.
+    #[must_use]
+    pub const fn with_quoted_words(self) -> Self {
+        Self {
+            listing: WordListing::Quoted,
+            ..self
         }
     }
 
@@ -83,10 +103,18 @@ fn refuse_invalid_word<Value>(option: &EnumeratedOption<Value>, written: &str) -
     let fix = option
         .fix
         .map_or_else(|| format!("Set '{key}' to one of {listed}."), str::to_owned);
+    let message_listed = match option.listing {
+        WordListing::Bare => listed,
+        WordListing::Quoted => option
+            .words()
+            .map(|word| format!("'{word}'"))
+            .collect::<Vec<String>>()
+            .join(", "),
+    };
 
     Refusal::new(
         option.invalid_code,
-        format!("The option '{key}' is {written}, not one of {listed}."),
+        format!("The option '{key}' is {written}, not one of {message_listed}."),
         fix,
     )
     .with_member(IrLocation::root().below(&[key]).member)
@@ -152,6 +180,22 @@ mod tests {
             "The option 'tone' is \"quiet\", not one of plain, loud."
         );
         assert_eq!(refusal.fix, "Set 'tone' to one of plain, loud.");
+    }
+
+    #[test]
+    fn an_option_with_quoted_words_lists_them_quoted_in_the_message_only() {
+        const QUOTED: EnumeratedOption<Tone> = TONE.with_quoted_words();
+
+        let mut refusals = Vec::new();
+        let quiet = object_of(&[("tone", JsonValue::text("quiet"))]);
+
+        read_enumerated_option(&quiet, &QUOTED, &mut refusals);
+
+        assert_eq!(
+            refusals[0].message,
+            "The option 'tone' is \"quiet\", not one of 'plain', 'loud'."
+        );
+        assert_eq!(refusals[0].fix, "Set 'tone' to one of plain, loud.");
     }
 
     #[test]

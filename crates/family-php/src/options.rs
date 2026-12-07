@@ -7,14 +7,13 @@
 
 use seampact_json::{JsonObject, JsonValue, stringify_json};
 use seampact_plan::target_options::{
-    EnumeratedOption, FrameworkEtagMode, ResponsesMode, read_enumerated_option,
+    EnumeratedOption, FrameworkEtagMode, ResponsesMode, RulesMode, read_enumerated_option,
 };
 use seampact_target::{
     IrLocation, Refusal, Refused, TargetId, refusal_code as target_refusal_code,
 };
 
 use crate::refusal_code;
-use crate::rules_mode::RulesMode;
 
 /// The number of spaces of one indentation level when the entry leaves `indent` out.
 pub(crate) const DEFAULT_INDENT_SPACES: usize = 4;
@@ -54,7 +53,8 @@ const RULES_OPTION: EnumeratedOption<RulesMode> = EnumeratedOption::new(
     ],
     refusal_code::OPTIONS_RULES_INVALID,
 )
-.with_fix("Set 'rules' to 'native' (the default) or another listed value.");
+.with_fix("Set 'rules' to 'native' (the default) or another listed value.")
+.with_quoted_words();
 
 const RESPONSES_OPTION: EnumeratedOption<ResponsesMode> = EnumeratedOption::new(
     RESPONSES_KEY,
@@ -64,7 +64,8 @@ const RESPONSES_OPTION: EnumeratedOption<ResponsesMode> = EnumeratedOption::new(
     ],
     refusal_code::OPTIONS_RESPONSES_INVALID,
 )
-.with_fix("Set 'responses' to 'strict' (the default) or another listed value.");
+.with_fix("Set 'responses' to 'strict' (the default) or another listed value.")
+.with_quoted_words();
 
 const FRAMEWORK_ETAG_OPTION: EnumeratedOption<FrameworkEtagMode> = EnumeratedOption::new(
     FRAMEWORK_ETAG_KEY,
@@ -74,7 +75,8 @@ const FRAMEWORK_ETAG_OPTION: EnumeratedOption<FrameworkEtagMode> = EnumeratedOpt
     ],
     refusal_code::OPTIONS_FRAMEWORK_ETAG_INVALID,
 )
-.with_fix("Set 'frameworkEtag' to 'strip' (the default) or another listed value.");
+.with_fix("Set 'frameworkEtag' to 'strip' (the default) or another listed value.")
+.with_quoted_words();
 
 /// The shared options of a PHP framework target entry, parsed.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -434,6 +436,23 @@ mod tests {
             refusals[0].message
         );
         assert!(refusals[0].message.ends_with("'enumCase', 'routes'."));
+    }
+
+    #[test]
+    fn a_word_outside_an_enumerated_option_is_refused_with_the_words_quoted() {
+        let Err(Refused(refusals)) = parse(&written(&[("rules", JsonValue::text("strict"))]), &[])
+        else {
+            panic!("the option was not refused");
+        };
+
+        assert_eq!(
+            refusals[0].message,
+            "The option 'rules' is \"strict\", not one of 'native', 'seampact-consistent'."
+        );
+        assert_eq!(
+            refusals[0].fix,
+            "Set 'rules' to 'native' (the default) or another listed value."
+        );
     }
 
     #[test]

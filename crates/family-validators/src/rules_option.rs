@@ -2,6 +2,7 @@
 
 use seampact_js::js_key_order;
 use seampact_json::{JsonValue, stringify_json};
+use seampact_plan::target_options::RulesMode;
 use seampact_target::{IrLocation, Refusal, Refused, refusal_code as target_refusal_code};
 use serde::Deserialize;
 
@@ -9,31 +10,6 @@ use crate::refusal_code;
 
 /// The only option name.
 const RULES_KEY: &str = "rules";
-
-/// `native` renders the validator library's own rule wherever it has one, so the library
-/// behaves as its users know it; `seampact-consistent` renders the generated checks, which give
-/// the contract's verdict on every target.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Deserialize)]
-pub enum RulesMode {
-    /// The library's own rules; the default.
-    #[default]
-    #[serde(rename = "native")]
-    Native,
-    /// The generated checks.
-    #[serde(rename = "seampact-consistent")]
-    SeampactConsistent,
-}
-
-impl RulesMode {
-    /// The mode as the option writes it.
-    #[must_use]
-    pub const fn as_str(self) -> &'static str {
-        match self {
-            Self::Native => "native",
-            Self::SeampactConsistent => "seampact-consistent",
-        }
-    }
-}
 
 /// Every rules mode, in the order the refusal lists them.
 pub const RULES_MODES: [RulesMode; 2] = [RulesMode::Native, RulesMode::SeampactConsistent];

@@ -1,9 +1,10 @@
 //! The PHP server adapter: a registry entry is a `static` instance of it over a framework's row.
 
 use seampact_json::JsonValue;
+use seampact_plan::refusal_gate;
 use seampact_target::{GenerateInput, Generated, TargetDefinition, TargetFailure, TargetMetadata};
 
-use crate::generate_prelude::{php_generate_prelude, refusal_gate};
+use crate::generate_prelude::php_generate_prelude;
 use crate::options::{PhpOptions, parse_php_options};
 use crate::php_framework::{PhpFramework, PhpGenerateInput};
 
@@ -32,15 +33,9 @@ impl TargetDefinition for PhpServer {
         let plan = refusal_gate(php_generate_prelude(
             self.framework,
             input,
-            psr4_namespace_of(input),
+            input.psr4_namespace,
         )?)?;
 
         (self.framework.row.generate)(&PhpGenerateInput { input, plan: &plan })
     }
-}
-
-/// The PSR-4 namespace of the entry's output directory, which `composer.json` gives; `None` while
-/// the generate input carries none.
-const fn psr4_namespace_of<'run>(_input: &GenerateInput<'run, PhpOptions>) -> Option<&'run str> {
-    None
 }

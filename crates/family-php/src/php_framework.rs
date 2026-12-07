@@ -5,8 +5,8 @@ use seampact_code_model::DeclarationIdioms;
 use seampact_ir::{IR_REVISION, IR_VERSION, IrSupport};
 use seampact_plan::server_forms::FormRelease;
 use seampact_target::{
-    BasePathRouting, GenerateInput, Generated, RefusalCodeLists, TargetFailure, TargetId,
-    TargetMetadata, TargetRole, TunableBootCheck,
+    BasePathRouting, CompatibilityKey, GenerateInput, Generated, RefusalCodeLists, TargetFailure,
+    TargetId, TargetMetadata, TargetRole, TunableBootCheck,
 };
 
 use crate::artefact_switches::{
@@ -42,6 +42,8 @@ pub type PhpGenerate = fn(&PhpGenerateInput<'_>) -> Result<Generated, TargetFail
 pub struct PhpFrameworkRow {
     /// The target's short id.
     pub id: TargetId,
+    /// The Composer package of the target's record in the compatibility data.
+    pub compatibility_package: &'static str,
     /// The release that brings the boot check and the hooks access, such as `symfony-2`; `None`
     /// once the target generates them.
     pub boundary_release: Option<&'static str>,
@@ -103,6 +105,7 @@ pub const fn php_server_metadata(row: &PhpFrameworkRow) -> TargetMetadata {
         boot_checks: PHP_SERVER_BOOT_CHECKS,
         framework_docs_off_fix: row.framework_docs_off_fix,
         base_paths: row.base_paths,
+        compatibility: Some(CompatibilityKey::Php(row.compatibility_package)),
         refusal_codes: RefusalCodeLists {
             own: Some(row.own_refusal_codes),
             shared: &[seampact_plan::refusal_code::ALL, crate::refusal_code::ALL],

@@ -29,11 +29,11 @@ seampact-plan.workspace = true
 seampact-span.workspace = true
 seampact-target.workspace = true
 seampact-writer.workspace = true
+serde_json.workspace = true
 thiserror.workspace = true
 
 [dev-dependencies]
 seampact-gen-probe.workspace = true
-serde_json.workspace = true
 tempfile.workspace = true
 
 [lints]
