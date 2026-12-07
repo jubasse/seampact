@@ -50,6 +50,8 @@ pub enum CompatibilityKey {
     Server(&'static str),
     /// A `clientTargets` record, by its package.
     Client(&'static str),
+    /// A `phpTargets` record, by its Composer package.
+    Php(&'static str),
 }
 
 /// A first-party provider of a link kind.

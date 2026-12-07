@@ -7,8 +7,8 @@ use seampact_family_php::{
 use seampact_json::JsonValue;
 use seampact_plan::server_forms::Delivery;
 use seampact_target::{
-    ArtefactSet, BasePathRouting, GenerateRequest, Generated, Generator, Refused, TargetDefinition,
-    TargetFailure, TargetId,
+    ArtefactSet, BasePathRouting, CompatibilityKey, GenerateRequest, Generated, Generator, Refused,
+    TargetDefinition, TargetFailure, TargetId,
 };
 use seampact_target_testing::{TestResult, reference_ir};
 
@@ -20,6 +20,7 @@ fn never_called(_input: &PhpGenerateInput<'_>) -> Result<Generated, TargetFailur
 
 static FRAMEWORK: PhpFramework = PhpFramework::new(PhpFrameworkRow {
     id: TargetId::new("laravel"),
+    compatibility_package: "seampact/laravel",
     boundary_release: None,
     native_access_release: NativeAccessRelease::Delivery(Delivery::Consumer),
     releases: &[],
@@ -53,6 +54,10 @@ fn the_metadata_is_a_server_over_the_http_operation_kind_with_the_php_artefacts(
 
     assert_eq!(metadata.id.as_str(), "laravel");
     assert_eq!(metadata.ir_support.kinds, ["httpOperation"]);
+    assert_eq!(
+        metadata.compatibility,
+        Some(CompatibilityKey::Php("seampact/laravel"))
+    );
     assert_eq!(artefacts, ["bootCheck", "accessHooks", "routeHelpers"]);
     assert_eq!(metadata.refusal_codes.own, Some(OWN_CODES));
     assert!(

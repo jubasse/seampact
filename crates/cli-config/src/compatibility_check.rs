@@ -554,6 +554,8 @@ fn matrix_record_of<'matrix>(
 ) -> Option<&'matrix TargetCompatibility> {
     let package = match target.metadata().compatibility? {
         CompatibilityKey::Server(package) | CompatibilityKey::Client(package) => package,
+        // A PHP record has no framework majors to check yet.
+        CompatibilityKey::Php(_) => return None,
     };
 
     matrix
