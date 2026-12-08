@@ -5,7 +5,7 @@
 use std::collections::BTreeSet;
 
 use seampact_code_model::{
-    ArrayEntry, ArrayLayout, Expression, Import, Item, SourceFile, Statement, call_on,
+    ArrayEntry, ArrayLayout, Expression, Import, ImportKind, Item, SourceFile, Statement, call_on,
     class_constant, dumped, exported, function_call, short_name_of, static_call,
 };
 use seampact_ir::ContractIr;
@@ -70,7 +70,11 @@ pub(crate) fn routes_script(
         import_groups: vec![
             imports
                 .into_iter()
-                .map(|path| Import { path, alias: None })
+                .map(|path| Import {
+                    path,
+                    alias: None,
+                    kind: ImportKind::Class,
+                })
                 .collect(),
         ],
         items: vec![Item::Script(statements)],

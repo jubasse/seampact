@@ -36,7 +36,25 @@ pub(super) fn print_array(
     match layout {
         ArrayLayout::Wrapped => dump_array(entries, rules, 0, column),
         ArrayLayout::OnePerLine => one_per_line(entries, rules, 0),
+        ArrayLayout::Inline => inline_array(entries, rules),
     }
+}
+
+/// The array on one line, its keys as written.
+fn inline_array(entries: &[ArrayEntry], rules: &LanguageRules) -> String {
+    let parts: Vec<String> = entries
+        .iter()
+        .map(|entry| {
+            let value = print_expression_at(&entry.value, rules, 0);
+
+            match &entry.key {
+                Some(key) => format!("{}{KEY_ARROW}{value}", print_expression_at(key, rules, 0)),
+                None => value,
+            }
+        })
+        .collect();
+
+    format!("[{}]", parts.join(ENTRY_SEPARATOR))
 }
 
 /// The array as Nette's dumper writes it at nesting `level`, starting `column` characters into

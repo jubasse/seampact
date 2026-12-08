@@ -1,9 +1,9 @@
 //! The printer under the three languages' rules, on small trees, in the 1.x layout.
 
 use seampact_code_model::{
-    Argument, Constant, Declaration, DeclarationKind, EnumCase, Expression, Field, Import, Item,
-    JAVA, Member, Method, Modifier, PHP, PYTHON, Parameter, SourceFile, Statement, TypeUse,
-    Visibility, print_source_file, print_statements,
+    Argument, Constant, Declaration, DeclarationKind, EnumCase, Expression, Field, Import,
+    ImportKind, Item, JAVA, Member, Method, Modifier, PHP, PYTHON, Parameter, SourceFile,
+    Statement, TypeUse, Visibility, print_source_file, print_statements,
 };
 
 /// `if (value is null) { return default; }`, then `return value;`.
@@ -110,6 +110,7 @@ fn a_php_class_keeps_the_nette_layout() {
         import_groups: vec![vec![Import {
             path: "Seampact\\Codegen\\Runtime\\ContractException".to_owned(),
             alias: None,
+            kind: ImportKind::Class,
         }]],
         items: vec![Item::Declaration(error_class())],
     };
@@ -180,6 +181,7 @@ fn a_java_record_and_enum_keep_the_javapoet_layout() {
         import_groups: vec![vec![Import {
             path: "java.util.List".to_owned(),
             alias: None,
+            kind: ImportKind::Class,
         }]],
         items: vec![Item::Declaration(record), Item::Declaration(enumeration)],
     };
@@ -247,10 +249,12 @@ fn a_python_module_keeps_the_ruff_layout() {
             vec![Import {
                 path: "dataclasses".to_owned(),
                 alias: Some("_dataclasses".to_owned()),
+                kind: ImportKind::Class,
             }],
             vec![Import {
                 path: ".operations".to_owned(),
                 alias: Some("_operations".to_owned()),
+                kind: ImportKind::Class,
             }],
         ],
         items: vec![

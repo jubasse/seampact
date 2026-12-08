@@ -1,14 +1,14 @@
 //! The `laravel` target as the registry holds it: its framework row over the PHP server adapter.
 
 use seampact_family_php::{
-    HandlerAccessPlacement, LARAVEL_RUNTIME, NativeAccessRelease, PhpFramework, PhpFrameworkRow,
-    PhpServer, PhpTargetIdioms, no_validation_attributes,
+    HandlerAccessPlacement, LARAVEL_RUNTIME, NativeAccessRelease, PHP_SERVER_RELEASES,
+    PhpFramework, PhpFrameworkRow, PhpServer, PhpTargetIdioms, no_validation_attributes,
 };
 use seampact_ir::{ContractIr, Layer};
 use seampact_plan::server_forms::Delivery;
 use seampact_target::{BasePathRouting, TargetId};
 
-use crate::convention::{LARAVEL_RELEASES, OPTIONS_ROUTES_INVALID, ROUTES_KEY};
+use crate::convention::{OPTIONS_ROUTES_INVALID, ROUTES_KEY};
 use crate::generate::generate_laravel;
 
 /// The interface Laravel's exception handler reads to leave a declared error unreported.
@@ -53,7 +53,7 @@ const LARAVEL_ROW: PhpFrameworkRow = PhpFrameworkRow {
     id: TargetId::new("laravel"),
     boundary_release: None,
     native_access_release: NativeAccessRelease::Delivery(Delivery::Consumer),
-    releases: LARAVEL_RELEASES,
+    releases: PHP_SERVER_RELEASES,
     handler_access_placement: HandlerAccessPlacement::Request,
     idioms: PhpTargetIdioms {
         exception_interfaces: &[SHOULDNT_REPORT],

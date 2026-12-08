@@ -47,7 +47,7 @@ pub use php_class_file::{PhpClassFile, short_name_of};
 pub use php_names::{php_identifier, php_member_identifier};
 pub use php_syntax::{
     call_on, class_constant, dumped, exported, function_call, index_of, instance, member_of,
-    static_call, static_member, variable,
+    named_argument, static_call, static_member, variable,
 };
 pub use php_types::{php_doc_type, php_param_doc_line, php_param_type, php_property_type};
 pub use printer::{
@@ -59,8 +59,8 @@ pub use route_helpers::{
 pub use string_literal::string_literal;
 pub use tree::{
     Argument, ArrayEntry, ArrayLayout, Attribute, BinaryOperator, Closure, ClosureBody, Constant,
-    Declaration, DeclarationKind, EnumCase, Expression, Field, Import, InterpolatedPart, Item,
-    LogicalOperator, MatchArm, Member, Method, Modifier, Parameter, SourceFile, Statement, TypeUse,
-    Visibility,
+    Declaration, DeclarationKind, EnumCase, Expression, Field, Import, ImportKind,
+    InterpolatedPart, Item, LogicalOperator, MatchArm, Member, Method, Modifier, Parameter,
+    SourceFile, Statement, TypeUse, Visibility,
 };
 pub use type_mapping::{TypeMapping, TypeNames, map_type_use};

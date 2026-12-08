@@ -50,4 +50,16 @@ pub struct Import {
     pub path: String,
     /// The local alias, when the import renames the path.
     pub alias: Option<String>,
+    /// What the path names; a function import is PHP's `use function`.
+    pub kind: ImportKind,
+}
+
+/// What an import names.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum ImportKind {
+    /// A class, a namespace or a module.
+    #[default]
+    Class,
+    /// A function (PHP's `use function`).
+    Function,
 }

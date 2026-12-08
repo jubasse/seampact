@@ -136,3 +136,27 @@ fn a_keyed_loop_binds_the_key_and_the_value_and_continue_ends_a_round() {
         "foreach ($definitions as $id => $definition) {\n    continue;\n}\n"
     );
 }
+
+#[test]
+fn an_inline_array_stays_on_one_line_whatever_its_width() {
+    let long = "x".repeat(130);
+    let array = Expression::Array {
+        layout: seampact_code_model::ArrayLayout::Inline,
+        entries: vec![
+            seampact_code_model::ArrayEntry::keyed(dumped("a"), dumped(&long)),
+            seampact_code_model::ArrayEntry::listed(Expression::Integer(1)),
+        ],
+    };
+
+    assert_eq!(
+        print_expression(&array, &PHP),
+        format!("['a' => '{long}', 1]")
+    );
+}
+
+#[test]
+fn an_append_target_is_the_array_with_empty_brackets() {
+    let append = Expression::Append(Box::new(variable("implementing")));
+
+    assert_eq!(print_expression(&append, &PHP), "$implementing[]");
+}

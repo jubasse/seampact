@@ -95,3 +95,12 @@ pub fn member_of(target: Expression, member: &str) -> Expression {
         name: member.to_owned(),
     }
 }
+
+/// The named argument `name: value`.
+#[must_use]
+pub fn named_argument(name: &str, value: Expression) -> Argument {
+    Argument {
+        name: Some(name.to_owned()),
+        value,
+    }
+}

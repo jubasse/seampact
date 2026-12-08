@@ -2,7 +2,7 @@
 
 use std::collections::HashMap;
 
-use crate::tree::{Declaration, Import, Item, SourceFile};
+use crate::tree::{Declaration, Import, ImportKind, Item, SourceFile};
 
 const NAMESPACE_SEPARATOR: char = '\\';
 const PHP_FILE_EXTENSION: &str = ".php";
@@ -21,6 +21,8 @@ pub struct PhpClassFile {
     taken: HashMap<String, String>,
     // Each alias in use with what it imports, in the order imported.
     uses: Vec<(String, String)>,
+    // Each function imported with `use function`.
+    function_uses: Vec<String>,
 }
 
 impl PhpClassFile {
@@ -38,6 +40,7 @@ impl PhpClassFile {
             short_name,
             taken,
             uses: Vec::new(),
+            function_uses: Vec::new(),
         }
     }
 
@@ -139,6 +142,15 @@ impl PhpClassFile {
         }
     }
 
+    /// Imports the function `function`, as `use function`, once.
+    pub fn use_function(&mut self, function: &str) {
+        let imported = function.trim_start_matches(NAMESPACE_SEPARATOR);
+
+        if !self.function_uses.iter().any(|known| known == imported) {
+            self.function_uses.push(imported.to_owned());
+        }
+    }
+
     /// The `use` lines of the file, sorted as the 1.x printer writes them: by imported name with
     /// each backslash read as a space, a class of the file's own namespace left out.
     #[must_use]
@@ -153,6 +165,24 @@ impl PhpClassFile {
             .map(|(alias, imported)| Import {
                 path: imported.clone(),
                 alias: (short_name_of(imported) != alias).then(|| alias.clone()),
+                kind: ImportKind::Class,
+            })
+            .collect()
+    }
+
+    /// The `use function` lines of the file, sorted by imported name.
+    #[must_use]
+    pub fn function_imports(&self) -> Vec<Import> {
+        let mut sorted: Vec<&String> = self.function_uses.iter().collect();
+
+        sorted.sort();
+
+        sorted
+            .into_iter()
+            .map(|imported| Import {
+                path: imported.clone(),
+                alias: None,
+                kind: ImportKind::Function,
             })
             .collect()
     }
@@ -164,7 +194,7 @@ impl PhpClassFile {
         SourceFile {
             namespace: (!self.namespace.is_empty()).then(|| self.namespace.clone()),
             doc: Vec::new(),
-            import_groups: vec![self.imports()],
+            import_groups: self.import_groups(),
             items: vec![Item::Declaration(declaration)],
         }
     }
@@ -180,6 +210,18 @@ impl PhpClassFile {
             "{}{PHP_FILE_EXTENSION}",
             relative.replace(NAMESPACE_SEPARATOR, "/")
         ))
+    }
+
+    // The class imports, then the function imports when there are any, one blank line apart.
+    fn import_groups(&self) -> Vec<Vec<Import>> {
+        let mut groups = vec![self.imports()];
+        let functions = self.function_imports();
+
+        if !functions.is_empty() {
+            groups.push(functions);
+        }
+
+        groups
     }
 
     fn add_use(&mut self, imported: &str, alias: Option<&str>) {
@@ -247,6 +289,7 @@ mod tests {
         Import {
             path: path.to_owned(),
             alias: None,
+            kind: ImportKind::Class,
         }
     }
 
@@ -361,6 +404,7 @@ mod tests {
                 Import {
                     path: "Vendor\\Http".to_owned(),
                     alias: Some("Web".to_owned()),
+                    kind: ImportKind::Class,
                 },
                 import("Vendor\\Routing"),
             ]

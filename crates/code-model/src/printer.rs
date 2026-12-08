@@ -14,8 +14,8 @@ use crate::language_rules::{
     ModifierSyntax, ParentSyntax, ReturnPosition, ShortDocs, TypePosition, fits,
 };
 use crate::tree::{
-    Attribute, Constant, Declaration, DeclarationKind, EnumCase, Field, Import, Item, Member,
-    Method, Modifier, Parameter, SourceFile, TypeUse, Visibility,
+    Attribute, Constant, Declaration, DeclarationKind, EnumCase, Field, Import, ImportKind, Item,
+    Member, Method, Modifier, Parameter, SourceFile, TypeUse, Visibility,
 };
 use code::{print_expression_at, push_statements};
 use lines::Lines;
@@ -75,6 +75,9 @@ fn import_line(import: &Import, rules: &LanguageRules) -> String {
     let alias = import.alias.as_deref();
 
     match (rules.imports, alias) {
+        (ImportSyntax::PhpUse, None) if import.kind == ImportKind::Function => {
+            format!("use function {path};")
+        }
         (ImportSyntax::PhpUse, None) => format!("use {path};"),
         (ImportSyntax::PhpUse, Some(alias)) => format!("use {path} as {alias};"),
         (ImportSyntax::JavaImport, _) => format!("import {path};"),

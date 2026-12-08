@@ -274,6 +274,7 @@ pub(crate) fn print_expression_at(
         Expression::Closure(closure) => print_closure(closure, rules),
         Expression::Interpolated(parts) => print_interpolated(parts, rules),
         Expression::Logical { operator, operands } => print_logical(*operator, operands, rules),
+        Expression::Append(target) => format!("{}[]", print_expression(target, rules)),
         Expression::Match { subject, arms } => print_match(subject, arms, rules),
         Expression::NewOnePerLine { class, arguments } => {
             print_new_one_per_line(class, arguments, rules)

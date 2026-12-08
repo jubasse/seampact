@@ -137,6 +137,8 @@ pub enum Expression {
         /// The arms, in order.
         arms: Vec<MatchArm>,
     },
+    /// An element appended to an array: `$a[]`, the target of an assignment.
+    Append(Box<Expression>),
     /// An instance creation with one argument per line and a trailing comma.
     NewOnePerLine {
         /// The class as written.
@@ -230,6 +232,9 @@ pub enum ArrayLayout {
     /// One entry per line, always, with a trailing comma; `[]` when empty. A nested
     /// [`ArrayLayout::Wrapped`] array is written as the dumper writes it on its own.
     OnePerLine,
+    /// One line, always, whatever its width, with no trailing comma: an array written inside code
+    /// rather than dumped as a value.
+    Inline,
 }
 
 /// An argument of a call, a creation or an attribute; named when `name` is present.
