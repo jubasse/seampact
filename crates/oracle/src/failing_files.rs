@@ -58,6 +58,28 @@ impl FailingFiles {
         });
     }
 
+    /// Appends the files of `later`, a run that came after this one; a file that continues the
+    /// last one here is counted into it, as [`Self::note`] does.
+    pub(crate) fn absorb(&mut self, later: Self) {
+        for file in later.files {
+            match self.files.last_mut() {
+                Some(last)
+                    if last.first.fixture == file.first.fixture
+                        && last.first.file == file.first.file =>
+                {
+                    last.mismatches += file.mismatches;
+
+                    for kind in file.kinds {
+                        if !last.kinds.contains(&kind) {
+                            last.kinds.push(kind);
+                        }
+                    }
+                }
+                _ => self.files.push(file),
+            }
+        }
+    }
+
     /// The failing files, in run order.
     #[must_use]
     pub fn files(&self) -> &[FailingFile] {

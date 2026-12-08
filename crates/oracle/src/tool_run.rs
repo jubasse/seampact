@@ -6,6 +6,7 @@ use seampact_json::JsonValue;
 
 use crate::differences::{DIFFERENCES_FILE, read_differences};
 use crate::expected::files_below;
+use crate::job_threads::{run_in_job_order, thread_cap_from_environment};
 use crate::matcher::{ComparedFile, DifferenceLedger, MatchOutcome};
 use crate::tool_discovery::{ToolCaseKind, ToolCasePath, discover_tool_cases};
 use crate::tool_outputs::{
@@ -44,46 +45,62 @@ const DIFF_TABLE_CASE: &str = "diff-table";
 
 /// Runs every selected tool case of the repository at `repository_root` with `subject`.
 ///
+/// The tools run on at most `SEAMPACT_ORACLE_THREADS` threads (4 by default); the verdict is the
+/// one a run tool after tool gives.
+///
 /// # Errors
 ///
-/// When a case file or an expected file cannot be read or has another shape, or a CLI case's run
-/// root cannot be prepared.
+/// When a case file or an expected file cannot be read or has another shape, a CLI case's run
+/// root cannot be prepared, or `SEAMPACT_ORACLE_THREADS` is not a whole number of at least 1.
 pub fn run_tools(
     repository_root: &Utf8Path,
     selection: &ToolSelection,
     subject: &dyn ToolSubject,
 ) -> Result<ToolVerdict, OracleError> {
+    let thread_cap = thread_cap_from_environment()?;
     let differences = read_differences(repository_root, &repository_root.join(DIFFERENCES_FILE))?;
     let cases = discover_tool_cases(repository_root)?;
-    let mut run = ToolRun {
-        repository_root,
-        case_glob: selection.case_glob.as_ref(),
-        subject,
-        ledger: DifferenceLedger::new(differences.differences),
-        verdict: ToolVerdict::default(),
-    };
+    let ledger = DifferenceLedger::new(differences.differences);
+    let tools: Vec<Tool> = Tool::ALL
+        .into_iter()
+        .filter(|tool| selection.tool.is_none_or(|selected| selected == *tool))
+        .collect();
 
-    for tool in Tool::ALL {
-        if selection.tool.is_some_and(|selected| selected != tool) {
-            continue;
-        }
-
+    let finished = run_in_job_order(&tools, thread_cap, |&tool| {
+        let mut run = ToolRun {
+            repository_root,
+            case_glob: selection.case_glob.as_ref(),
+            subject,
+            ledger: ledger.clone(),
+            verdict: ToolVerdict::default(),
+        };
         let mut tally = ToolTally::new(tool);
 
         run.run_tool(&mut tally, &cases)?;
-        run.verdict.tallies.push(tally);
+
+        Ok::<_, OracleError>((tally, run))
+    })?;
+
+    // Each tool ran on its own copy of the ledger and the verdict; they join in tool order.
+    let mut ledger = ledger;
+    let mut verdict = ToolVerdict::default();
+
+    for tool_run in finished {
+        let (tally, run) = tool_run?;
+
+        ledger.absorb(run.ledger);
+        verdict.absorb(tally, run.verdict);
     }
 
-    let stale: Vec<String> = run
-        .ledger
+    let stale: Vec<String> = ledger
         .stale_ids()
         .into_iter()
         .map(|id| format!("difference {id} matched no mismatch: delete it from {DIFFERENCES_FILE}"))
         .collect();
 
-    run.verdict.problems.extend(stale);
+    verdict.problems.extend(stale);
 
-    Ok(run.verdict)
+    Ok(verdict)
 }
 
 /// The state of one tool run.

@@ -68,6 +68,18 @@ impl ToolVerdict {
         self.first_failure.is_none() && self.problems.is_empty()
     }
 
+    /// Adds `tally` and the `later` verdict of the tool it counts, which ran after what is here.
+    pub(crate) fn absorb(&mut self, tally: ToolTally, later: Self) {
+        self.tallies.push(tally);
+
+        if self.first_failure.is_none() {
+            self.first_failure = later.first_failure;
+        }
+
+        self.failing_files.absorb(later.failing_files);
+        self.problems.extend(later.problems);
+    }
+
     /// The cases selected over every tool.
     #[must_use]
     pub fn cases(&self) -> usize {

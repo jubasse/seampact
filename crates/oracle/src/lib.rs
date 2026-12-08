@@ -15,6 +15,7 @@ mod fixtures;
 mod generated_compare;
 mod generator_version;
 mod glob;
+mod job_threads;
 mod matcher;
 mod native_tokens;
 mod native_tree;
