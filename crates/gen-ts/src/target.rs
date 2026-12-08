@@ -1,11 +1,11 @@
 //! The `ts` target as the registry holds it: its metadata, its types descriptor and its files.
 
-use seampact_ir::{ContractIr, IR_REVISION, IR_VERSION, IrSupport};
+use seampact_ir::ContractIr;
 use seampact_json::JsonValue;
 use seampact_target::{
     ArtefactDeclaration, ArtefactId, Descriptor, DescriptorSet, GenerateInput, Generated, LinkKind,
     LinkOffers, LinkStyle, NoOptions, RefusalCodeLists, TargetDefinition, TargetFailure, TargetId,
-    TargetMetadata, TargetRole, parse_no_options,
+    TargetMetadata, TargetRole, current_ir_support, parse_no_options,
 };
 
 use crate::generate::generate_types;
@@ -27,12 +27,7 @@ const PROVIDED: &[(LinkKind, LinkStyle)] = &[(LinkKind::Types, LinkStyle::Typesc
 static METADATA: TargetMetadata = TargetMetadata {
     id: TargetId::new("ts"),
     role: TargetRole::Provider,
-    ir_support: IrSupport {
-        ir_versions: &[IR_VERSION],
-        ir_revision: IR_REVISION,
-        kinds: KINDS,
-        features: &[],
-    },
+    ir_support: current_ir_support(KINDS),
     artefacts: ARTEFACTS,
     provides: LinkOffers::new(PROVIDED),
     refusal_codes: RefusalCodeLists {

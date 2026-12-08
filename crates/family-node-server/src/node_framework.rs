@@ -2,13 +2,13 @@
 //! metadata, and the placement that adds its files to the shared boundary.
 
 use seampact_family_validators::ValidatorsOptions;
-use seampact_ir::{ContractIr, IR_REVISION, IR_VERSION, IrSupport};
+use seampact_ir::ContractIr;
 use seampact_json::JsonObject;
 use seampact_target::{
     ArtefactDeclaration, ArtefactId, BasePathRouting, CompatibilityKey, FrameworkRouteCheck,
     ImportSpecifierStyle, LinkKind, LinkNeed, LinkNeeds, LinkStyle, MissingNeed,
     NATIVE_DOCS_ARTEFACT, Refusal, RefusalCodeLists, TargetFailure, TargetId, TargetMetadata,
-    TargetRole, TunableBootCheck,
+    TargetRole, TunableBootCheck, current_ir_support,
 };
 
 use crate::boundary_files::{
@@ -115,12 +115,7 @@ pub const fn node_server_metadata(row: &FrameworkRow) -> TargetMetadata {
     TargetMetadata {
         id: row.id,
         role: TargetRole::Server,
-        ir_support: IrSupport {
-            ir_versions: &[IR_VERSION],
-            ir_revision: IR_REVISION,
-            kinds: KINDS,
-            features: &[],
-        },
+        ir_support: current_ir_support(KINDS),
         artefacts,
         consumes: row.consumes,
         boot_checks: NODE_SERVER_BOOT_CHECKS,

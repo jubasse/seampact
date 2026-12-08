@@ -2,12 +2,12 @@
 //! sets the metadata every front target shares and runs the prelude of its `generate`.
 
 use seampact_diagnostics::InternalError;
-use seampact_ir::{ContractIr, IR_REVISION, IR_VERSION, IrSupport};
+use seampact_ir::ContractIr;
 use seampact_json::JsonValue;
 use seampact_target::{
     ArtefactDeclaration, ArtefactSet, ClientDescriptor, CompatibilityKey, GenerateInput, Generated,
     ImportSpecifierStyle, Link, LinkKind, LinkNeed, LinkNeeds, RefusalCodeLists, TargetDefinition,
-    TargetFailure, TargetId, TargetMetadata, TargetRole, client_descriptor_of,
+    TargetFailure, TargetId, TargetMetadata, TargetRole, client_descriptor_of, current_ir_support,
 };
 
 use crate::front_framework::QUERIES_ARTEFACT;
@@ -62,12 +62,7 @@ pub const fn front_target_metadata<Options>(row: &FrontRow<Options>) -> TargetMe
     TargetMetadata {
         id: row.id,
         role: TargetRole::Client,
-        ir_support: IrSupport {
-            ir_versions: &[IR_VERSION],
-            ir_revision: IR_REVISION,
-            kinds: KINDS,
-            features: &[],
-        },
+        ir_support: current_ir_support(KINDS),
         artefacts: row.artefacts,
         consumes: CLIENT_CONSUMED,
         compatibility: Some(CompatibilityKey::Client(row.package)),

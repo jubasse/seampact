@@ -13,11 +13,10 @@ pub use probe::Probe;
 pub use probe_options::ProbeOptions;
 pub use unsupported_kind_switch::UnsupportedKindSwitch;
 
-use seampact_ir::{IR_REVISION, IR_VERSION, IrSupport};
 use seampact_target::{
     ArtefactDeclaration, ArtefactId, BasePathRouting, Generator, ImportSpecifierStyle, LinkKind,
     LinkNeed, LinkNeeds, LinkOffers, LinkStyle, MissingNeed, TargetId, TargetMetadata, TargetRole,
-    TunableBootCheck,
+    TunableBootCheck, current_ir_support,
 };
 
 /// The package version of every twin.
@@ -32,21 +31,12 @@ const MUTATIONS: ArtefactId = ArtefactId::new("mutations");
 /// Every declaration kind of the IR, the known values of its `DeclarationKind` open enum.
 const ALL_KINDS: &[&str] = &["httpOperation"];
 
-const fn support(kinds: &'static [&'static str]) -> IrSupport<'static> {
-    IrSupport {
-        ir_versions: &[IR_VERSION],
-        ir_revision: IR_REVISION,
-        kinds,
-        features: &[],
-    }
-}
-
 /// A server: consumes optional validators, writes routes, native docs and hooks.
 pub static PROBE_SERVER: Probe = Probe::new(TargetMetadata {
     id: TargetId::new("probe-server"),
     version: PROBE_VERSION,
     role: TargetRole::Server,
-    ir_support: support(ALL_KINDS),
+    ir_support: current_ir_support(ALL_KINDS),
     artefacts: &[
         ArtefactDeclaration::on(ROUTES),
         ArtefactDeclaration::off(NATIVE_DOCS),
@@ -68,7 +58,7 @@ pub static PROBE_PROVIDER: Probe = Probe::new(TargetMetadata {
     id: TargetId::new("probe-provider"),
     version: PROBE_VERSION,
     role: TargetRole::Provider,
-    ir_support: support(ALL_KINDS),
+    ir_support: current_ir_support(ALL_KINDS),
     provides: LinkOffers::new(&[
         (LinkKind::Validators, LinkStyle::StandardSchema),
         (LinkKind::Types, LinkStyle::Typescript),
@@ -95,7 +85,7 @@ const fn client_metadata(kinds: &'static [&'static str]) -> TargetMetadata {
         id: TargetId::new("probe-client"),
         version: PROBE_VERSION,
         role: TargetRole::Client,
-        ir_support: support(kinds),
+        ir_support: current_ir_support(kinds),
         artefacts: CLIENT_ARTEFACTS,
         consumes: LinkNeeds::new(CLIENT_NEEDS),
         import_specifiers: Some(ImportSpecifierStyle::Extensionless),

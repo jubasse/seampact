@@ -1,12 +1,12 @@
 //! The fetch client adapter: a registry entry is a `static` instance of it over the files its
 //! target writes.
 
-use seampact_ir::{ContractIr, IR_REVISION, IR_VERSION, IrSupport};
+use seampact_ir::ContractIr;
 use seampact_json::JsonValue;
 use seampact_target::{
     ArtefactDeclaration, DescriptorSet, GenerateInput, Generated, LinkKind, LinkNeed, LinkNeeds,
     LinkOffers, LinkStyle, RefusalCodeLists, TargetDefinition, TargetFailure, TargetId,
-    TargetMetadata, TargetRole,
+    TargetMetadata, TargetRole, current_ir_support,
 };
 
 use crate::describe::describe_client;
@@ -37,12 +37,7 @@ pub const fn fetch_client_metadata(id: TargetId) -> TargetMetadata {
     TargetMetadata {
         id,
         role: TargetRole::Client,
-        ir_support: IrSupport {
-            ir_versions: &[IR_VERSION],
-            ir_revision: IR_REVISION,
-            kinds: KINDS,
-            features: &[],
-        },
+        ir_support: current_ir_support(KINDS),
         artefacts: ARTEFACTS,
         consumes: CONSUMED,
         provides: LinkOffers::new(PROVIDED),

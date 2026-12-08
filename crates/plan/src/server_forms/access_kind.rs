@@ -85,16 +85,9 @@ pub fn reads_cookie(ir: &ContractIr, operation: &Operation) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use seampact_target_testing::{TestResult, reference_ir};
+    use seampact_target_testing::{TestResult, operation_named, reference_ir};
 
     use super::*;
-
-    fn operation_named<'ir>(ir: &'ir ContractIr, id: &str) -> TestResult<&'ir Operation> {
-        ir.operations
-            .iter()
-            .find(|operation| operation.id.as_str() == id)
-            .ok_or_else(|| format!("the reference IR has no operation {id}").into())
-    }
 
     #[test]
     fn the_kinds_are_listed_in_the_order_the_targets_write_them() {

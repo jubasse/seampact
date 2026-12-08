@@ -61,6 +61,8 @@ fn location_text(location: &IrLocation) -> String {
 mod tests {
     use seampact_ir::OperationId;
 
+    use crate::GENERATE_TROUBLESHOOTING_URL;
+
     use super::*;
 
     #[test]
@@ -93,8 +95,8 @@ mod tests {
         assert_eq!(refusal.message, "A nullable value is not generated yet.");
         assert_eq!(refusal.fix, form.fix());
         assert_eq!(
-            refusal.docs.as_deref(),
-            Some("https://jubasse.github.io/seampact/troubleshooting/generate/#every-node-target")
+            refusal.docs,
+            Some(format!("{GENERATE_TROUBLESHOOTING_URL}#every-node-target"))
         );
     }
 }

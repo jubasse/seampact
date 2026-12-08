@@ -1,12 +1,12 @@
 //! The row of a validators library and the adapter that makes it a target.
 
-use seampact_ir::{ContractIr, IR_REVISION, IR_VERSION, IrSupport};
+use seampact_ir::ContractIr;
 use seampact_json::JsonValue;
 use seampact_plan::validators::ValidatorsLayout;
 use seampact_target::{
     ArtefactDeclaration, ArtefactId, Descriptor, DescriptorSet, GenerateInput, Generated, LinkKind,
     LinkOffers, LinkStyle, RefusalCodeLists, TargetDefinition, TargetFailure, TargetId,
-    TargetMetadata, TargetRole,
+    TargetMetadata, TargetRole, current_ir_support,
 };
 
 use crate::layout::validators_descriptor;
@@ -54,12 +54,7 @@ pub const fn validators_metadata(row: &ValidatorsLibrary) -> TargetMetadata {
     TargetMetadata {
         id: TargetId::new(row.id),
         role: TargetRole::Provider,
-        ir_support: IrSupport {
-            ir_versions: &[IR_VERSION],
-            ir_revision: IR_REVISION,
-            kinds: KINDS,
-            features: &[],
-        },
+        ir_support: current_ir_support(KINDS),
         artefacts: ARTEFACTS,
         provides: LinkOffers::new(row.provided),
         refusal_codes: RefusalCodeLists {

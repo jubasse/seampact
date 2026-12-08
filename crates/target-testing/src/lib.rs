@@ -42,6 +42,18 @@ pub fn reference_ir_with(
     Ok(ContractIr::from_json_text(&document.to_string())?)
 }
 
+/// The operation `id` of `ir`.
+///
+/// # Errors
+///
+/// When the IR has no such operation.
+pub fn operation_named<'ir>(ir: &'ir ContractIr, id: &str) -> TestResult<&'ir Operation> {
+    ir.operations
+        .iter()
+        .find(|operation| operation.id.as_str() == id)
+        .ok_or_else(|| format!("the IR has no operation {id}").into())
+}
+
 /// A types link for `ir`, one entry per operation except `without`, each with the references
 /// `operations/{input,output,errors}` and `<id>Input`, `<id>Output`, `<id>Errors`.
 ///

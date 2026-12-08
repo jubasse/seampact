@@ -7,15 +7,17 @@
 use indexmap::IndexSet;
 use seampact_ir::derivation_ids::CONCURRENCY_VERSION;
 use seampact_ir::{
-    ContractIr, Deprecation, Operation, Origin, Response, ResponseHeader, ResponseHeaderSemantic,
-    ValueSourceIn, is_ir_calendar_date,
+    ContractIr, Deprecation, Operation, Origin, Response, ResponseHeader, ValueSourceIn,
+    is_ir_calendar_date,
 };
 use seampact_target::{
     IrLocation, NotGeneratedForm, Refusal, TargetFailure, refuse_inconsistent_ir,
     refuse_not_generated_yet,
 };
 
+use super::deprecation_semantic::DeprecationSemantic;
 use super::header_dates::{deprecation_value, sunset_value};
+use super::same_origin::is_same_origin;
 use crate::refusal_code;
 
 /// One response header the boundary writes from the route table.
@@ -86,35 +88,6 @@ enum HeaderOutcome {
     Refused(Refusal),
 }
 
-/// The headers that carry the deprecation of an operation.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum DeprecationSemantic {
-    Deprecation,
-    Sunset,
-    SuccessorLink,
-}
-
-impl DeprecationSemantic {
-    fn as_str(self) -> &'static str {
-        match self {
-            Self::Deprecation => "deprecation",
-            Self::Sunset => "sunset",
-            Self::SuccessorLink => "successorLink",
-        }
-    }
-}
-
-fn is_deprecation_semantic(
-    semantic: Option<&ResponseHeaderSemantic>,
-) -> Option<DeprecationSemantic> {
-    match semantic {
-        Some(ResponseHeaderSemantic::Deprecation) => Some(DeprecationSemantic::Deprecation),
-        Some(ResponseHeaderSemantic::Sunset) => Some(DeprecationSemantic::Sunset),
-        Some(ResponseHeaderSemantic::SuccessorLink) => Some(DeprecationSemantic::SuccessorLink),
-        _ => None,
-    }
-}
-
 fn header_entry(
     ir: &ContractIr,
     operation: &Operation,
@@ -122,7 +95,7 @@ fn header_entry(
     location: &IrLocation,
     mount: &str,
 ) -> Result<Option<HeaderOutcome>, TargetFailure> {
-    if let Some(semantic) = is_deprecation_semantic(header.semantic.as_ref()) {
+    if let Some(semantic) = DeprecationSemantic::of(header.semantic.as_ref()) {
         return deprecation_entry(ir, operation, &header.name, semantic, mount, location).map(Some);
     }
 
@@ -296,30 +269,14 @@ fn entity_tag_entry(
     ))
 }
 
-fn is_same_origin(left: Option<&Origin>, right: Option<&Origin>) -> bool {
-    matches!(
-        (left, right),
-        (Some(left_origin), Some(right_origin))
-            if left_origin.layer == right_origin.layer
-                && left_origin.pointer == right_origin.pointer
-    )
-}
-
 #[cfg(test)]
 mod tests {
-    use seampact_target_testing::{TestResult, json_at_mut, reference_ir_with};
+    use seampact_target_testing::{TestResult, json_at_mut, operation_named, reference_ir_with};
     use serde_json::json;
 
     use super::*;
 
     const MOUNT: &str = "/api";
-
-    fn operation_named<'ir>(ir: &'ir ContractIr, id: &str) -> TestResult<&'ir Operation> {
-        ir.operations
-            .iter()
-            .find(|operation| operation.id.as_str() == id)
-            .ok_or_else(|| format!("the IR has no operation {id}").into())
-    }
 
     fn entries_of(
         ir: &ContractIr,
@@ -510,27 +467,5 @@ mod tests {
         );
 
         Ok(())
-    }
-
-    #[test]
-    fn only_a_layer_and_pointer_both_equal_make_two_origins_the_same() {
-        let origin = |layer: &str, pointer: &str| -> Origin {
-            serde_json::from_value(json!({ "layer": layer, "pointer": pointer })).unwrap()
-        };
-
-        assert!(is_same_origin(
-            Some(&origin("api", "/a")),
-            Some(&origin("api", "/a"))
-        ));
-        assert!(!is_same_origin(
-            Some(&origin("api", "/a")),
-            Some(&origin("shared", "/a"))
-        ));
-        assert!(!is_same_origin(
-            Some(&origin("api", "/a")),
-            Some(&origin("api", "/b"))
-        ));
-        assert!(!is_same_origin(None, None));
-        assert!(!is_same_origin(Some(&origin("api", "/a")), None));
     }
 }
