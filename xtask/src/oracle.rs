@@ -2,6 +2,7 @@
 //! the tool runs with the CLI's tool subject.
 
 use std::fmt;
+use std::num::NonZeroUsize;
 use std::thread;
 use std::time::Duration;
 
@@ -12,7 +13,7 @@ use seampact_json::JsonValue;
 use seampact_oracle::{
     Compilation, Fixture, HalfInput, HalfOutput, OracleError, OracleSubject, RecordedCall,
     RuleIdRegistry, Selection, SubjectAnswer, Tool, ToolSelection, ToolVerdict, Verdict,
-    run_oracle, run_tools,
+    WORKER_STACK_BYTES, run_oracle, run_tools, thread_cap_from_environment,
 };
 
 use crate::outcome::{StepOutcome, StepReport};
@@ -186,13 +187,14 @@ pub fn run_oracle_task(
     workspace_root: &Utf8Path,
     request: &OracleRequest,
 ) -> Result<OracleOutcome, OracleError> {
+    let thread_cap = thread_cap_from_environment()?;
     let tool_selection = ToolSelection {
         tool: request.tool,
         case_glob: request.selection.fixture_glob.clone(),
     };
 
     if request.tool.is_some() {
-        let tools = run_tools(workspace_root, &tool_selection, &CliToolSubject)?;
+        let tools = run_tools(workspace_root, &tool_selection, &CliToolSubject, thread_cap)?;
 
         refuse_empty_tool_run(&tools)?;
 
@@ -209,7 +211,8 @@ pub fn run_oracle_task(
         });
     }
 
-    let (compiler, tools) = run_compiler_beside_tools(workspace_root, request, &tool_selection);
+    let (compiler, tools) =
+        run_compiler_beside_tools(workspace_root, request, &tool_selection, thread_cap);
     let tools = tools?;
 
     // A glob may select tool cases only: the compiler's usage error stands when it selects none.
@@ -238,19 +241,30 @@ type CompilerRun = Result<Verdict, OracleError>;
 /// What the tool runs gave.
 type ToolsRun = Result<ToolVerdict, OracleError>;
 
-/// The compiler run and the tool runs at the same time: the compiler runs on the caller's thread
-/// and the tools on their own, so neither waits for the other. A tools thread that cannot start or
-/// panics is the tools' error.
+/// The compiler run and the tool runs at the same time, within `thread_cap` threads: the compiler
+/// runs on the caller's thread and counts as one, so the tools get the others (at least one). The
+/// tools are coordinated from a thread of their own that waits while its workers run. A tools
+/// thread that cannot start or panics is the tools' error.
 fn run_compiler_beside_tools(
     workspace_root: &Utf8Path,
     request: &OracleRequest,
     tool_selection: &ToolSelection,
+    thread_cap: NonZeroUsize,
 ) -> (CompilerRun, ToolsRun) {
+    let tool_threads =
+        NonZeroUsize::new(thread_cap.get().saturating_sub(1)).unwrap_or(NonZeroUsize::MIN);
+
     thread::scope(|scope| {
         let tools_thread = thread::Builder::new()
             .name("oracle-tools".to_owned())
+            .stack_size(WORKER_STACK_BYTES)
             .spawn_scoped(scope, || {
-                run_tools(workspace_root, tool_selection, &CliToolSubject)
+                run_tools(
+                    workspace_root,
+                    tool_selection,
+                    &CliToolSubject,
+                    tool_threads,
+                )
             });
         let compiler = run_compiler(workspace_root, &request.selection);
         let tools = tools_thread

@@ -104,3 +104,51 @@ impl fmt::Display for ToolVerdict {
         Ok(())
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn failure(fixture: &str) -> FirstFailure {
+        FirstFailure {
+            fixture: fixture.to_owned(),
+            file: "ir.json".to_owned(),
+            pointer: None,
+            summary: "differs".to_owned(),
+            expected_context: Vec::new(),
+            actual_context: Vec::new(),
+        }
+    }
+
+    fn verdict_failing_at(fixture: &str, problem: &str) -> ToolVerdict {
+        ToolVerdict {
+            first_failure: Some(failure(fixture)),
+            problems: vec![problem.to_owned()],
+            ..ToolVerdict::default()
+        }
+    }
+
+    #[test]
+    fn tools_join_in_order_the_earliest_failure_stands_and_problems_follow_it() {
+        let mut joined = ToolVerdict::default();
+
+        joined.absorb(ToolTally::new(Tool::Openapi), ToolVerdict::default());
+        joined.absorb(
+            ToolTally::new(Tool::Lint),
+            verdict_failing_at("lint-case", "first"),
+        );
+        joined.absorb(
+            ToolTally::new(Tool::Cli),
+            verdict_failing_at("cli-case", "second"),
+        );
+
+        let tools: Vec<Tool> = joined.tallies.iter().map(|tally| tally.tool).collect();
+
+        assert_eq!(tools, vec![Tool::Openapi, Tool::Lint, Tool::Cli]);
+        assert_eq!(
+            joined.first_failure.map(|failure| failure.fixture),
+            Some("lint-case".to_owned())
+        );
+        assert_eq!(joined.problems, vec!["first", "second"]);
+    }
+}

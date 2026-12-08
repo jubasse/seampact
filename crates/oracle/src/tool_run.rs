@@ -1,12 +1,14 @@
 //! One tool run: every selected tool case run by a [`ToolSubject`] and compared with its expected
 //! files under the intended differences, one tally per tool.
 
+use std::num::NonZeroUsize;
+
 use camino::{Utf8Path, Utf8PathBuf};
 use seampact_json::JsonValue;
 
 use crate::differences::{DIFFERENCES_FILE, read_differences};
 use crate::expected::files_below;
-use crate::job_threads::{run_in_job_order, thread_cap_from_environment};
+use crate::job_threads::run_in_job_order;
 use crate::matcher::{ComparedFile, DifferenceLedger, MatchOutcome};
 use crate::tool_discovery::{ToolCaseKind, ToolCasePath, discover_tool_cases};
 use crate::tool_outputs::{
@@ -45,19 +47,19 @@ const DIFF_TABLE_CASE: &str = "diff-table";
 
 /// Runs every selected tool case of the repository at `repository_root` with `subject`.
 ///
-/// The tools run on at most `SEAMPACT_ORACLE_THREADS` threads (4 by default); the verdict is the
-/// one a run tool after tool gives.
+/// The tools run on at most `thread_cap` threads; the verdict is the one a run tool after tool
+/// gives.
 ///
 /// # Errors
 ///
 /// When a case file or an expected file cannot be read or has another shape, a CLI case's run
-/// root cannot be prepared, or `SEAMPACT_ORACLE_THREADS` is not a whole number of at least 1.
+/// root cannot be prepared, or a worker thread cannot start or panicked.
 pub fn run_tools(
     repository_root: &Utf8Path,
     selection: &ToolSelection,
     subject: &dyn ToolSubject,
+    thread_cap: NonZeroUsize,
 ) -> Result<ToolVerdict, OracleError> {
-    let thread_cap = thread_cap_from_environment()?;
     let differences = read_differences(repository_root, &repository_root.join(DIFFERENCES_FILE))?;
     let cases = discover_tool_cases(repository_root)?;
     let ledger = DifferenceLedger::new(differences.differences);
@@ -110,7 +112,7 @@ pub fn run_tools(
 
 /// The tools that take longest, in the order they should start: with a thread cap below the tool
 /// count, the others fill the remaining threads.
-const SLOWEST_FIRST: [Tool; 2] = [Tool::CliConfig, Tool::Cli];
+const SLOWEST_FIRST: [Tool; 3] = [Tool::CliConfig, Tool::Cli, Tool::Lint];
 
 /// Where `tool` starts: the slowest tools first, the others after them in [`Tool::ALL`] order.
 fn start_rank(tool: Tool) -> usize {

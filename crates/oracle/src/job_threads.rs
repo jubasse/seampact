@@ -2,30 +2,35 @@
 //! depends on thread timing.
 
 use std::env::{self, VarError};
+use std::num::NonZeroUsize;
 use std::sync::atomic::{AtomicUsize, Ordering};
-use std::thread;
+use std::thread::{self, ScopedJoinHandle};
 
 use crate::OracleError;
 
-/// The variable that sets how many tools run at the same time.
-pub(crate) const THREADS_VARIABLE: &str = "SEAMPACT_ORACLE_THREADS";
+/// The variable that sets how many threads an oracle run uses.
+pub const THREADS_VARIABLE: &str = "SEAMPACT_ORACLE_THREADS";
 
 /// The threads a run uses without [`THREADS_VARIABLE`]: the machine is shared with other builds.
-const DEFAULT_THREADS: usize = 4;
+const DEFAULT_THREADS: NonZeroUsize = NonZeroUsize::new(4).unwrap();
+
+/// The stack of a worker thread: the tools ran on the 8 MiB main thread before, and a spawned
+/// thread has 2 MiB by default, too little for the deepest tool in a debug build.
+pub const WORKER_STACK_BYTES: usize = 8 * 1024 * 1024;
 
 /// The thread cap `setting` (the value of [`THREADS_VARIABLE`]) names, the default when absent.
 ///
 /// # Errors
 ///
 /// A usage error when the setting is not a whole number of at least one.
-pub(crate) fn thread_cap(setting: Option<&str>) -> Result<usize, OracleError> {
+pub(crate) fn thread_cap(setting: Option<&str>) -> Result<NonZeroUsize, OracleError> {
     let Some(text) = setting else {
         return Ok(DEFAULT_THREADS);
     };
 
-    match text.trim().parse::<usize>() {
-        Ok(cap) if cap > 0 => Ok(cap),
-        _ => Err(OracleError::Usage {
+    match text.trim().parse::<NonZeroUsize>() {
+        Ok(cap) => Ok(cap),
+        Err(_) => Err(OracleError::Usage {
             problem: format!(
                 "{THREADS_VARIABLE} is {text:?}: set it to a whole number of at least 1, or unset it"
             ),
@@ -33,12 +38,12 @@ pub(crate) fn thread_cap(setting: Option<&str>) -> Result<usize, OracleError> {
     }
 }
 
-/// The thread cap of the process environment.
+/// The thread cap of the process environment: [`THREADS_VARIABLE`], 4 when it is not set.
 ///
 /// # Errors
 ///
 /// A usage error when [`THREADS_VARIABLE`] is not UTF-8 or not a whole number of at least one.
-pub(crate) fn thread_cap_from_environment() -> Result<usize, OracleError> {
+pub fn thread_cap_from_environment() -> Result<NonZeroUsize, OracleError> {
     match env::var(THREADS_VARIABLE) {
         Ok(setting) => thread_cap(Some(&setting)),
         Err(VarError::NotPresent) => thread_cap(None),
@@ -60,7 +65,7 @@ pub(crate) fn thread_cap_from_environment() -> Result<usize, OracleError> {
 /// When a thread cannot be started or a job panicked.
 pub(crate) fn run_in_job_order<Job, Output>(
     jobs: &[Job],
-    thread_cap: usize,
+    thread_cap: NonZeroUsize,
     start_rank: impl Fn(&Job) -> usize,
     run: impl Fn(&Job) -> Output + Sync,
 ) -> Result<Vec<Output>, OracleError>
@@ -73,13 +78,14 @@ where
     claim_order.sort_by_key(|(_, job)| start_rank(job));
 
     let next_claim = AtomicUsize::new(0);
-    let worker_count = thread_cap.min(jobs.len());
+    let worker_count = thread_cap.get().min(jobs.len());
 
     let finished_by_worker: Vec<Vec<(usize, Output)>> = thread::scope(|scope| {
         let workers = (0..worker_count)
             .map(|_| {
                 thread::Builder::new()
                     .name("oracle-tool".to_owned())
+                    .stack_size(WORKER_STACK_BYTES)
                     .spawn_scoped(scope, || {
                         let mut finished = Vec::new();
 
@@ -93,9 +99,13 @@ where
             .collect::<Result<Vec<_>, _>>()
             .map_err(|source| OracleError::Thread { source })?;
 
-        workers
+        // Every worker is joined before the first panic is reported: a handle dropped unjoined
+        // after a panic would make the scope itself panic.
+        let joined: Vec<_> = workers.into_iter().map(ScopedJoinHandle::join).collect();
+
+        joined
             .into_iter()
-            .map(|worker| worker.join().map_err(|_| OracleError::WorkerPanicked))
+            .map(|worker| worker.map_err(|_| OracleError::WorkerPanicked))
             .collect::<Result<Vec<_>, _>>()
     })?;
 
@@ -123,11 +133,15 @@ mod tests {
 
     use super::*;
 
+    fn cap(threads: usize) -> NonZeroUsize {
+        NonZeroUsize::new(threads).unwrap()
+    }
+
     #[test]
     fn the_cap_defaults_and_reads_a_whole_number() {
         assert_eq!(thread_cap(None).unwrap(), DEFAULT_THREADS);
-        assert_eq!(thread_cap(Some("2")).unwrap(), 2);
-        assert_eq!(thread_cap(Some(" 8 ")).unwrap(), 8);
+        assert_eq!(thread_cap(Some("2")).unwrap().get(), 2);
+        assert_eq!(thread_cap(Some(" 8 ")).unwrap().get(), 8);
     }
 
     #[test]
@@ -150,7 +164,7 @@ mod tests {
         // The first jobs sleep longest, so they finish last.
         let results = run_in_job_order(
             &jobs,
-            4,
+            cap(4),
             |_| 0,
             |job| {
                 thread::sleep(Duration::from_millis((12 - job) * 3));
@@ -172,7 +186,7 @@ mod tests {
 
         let results = run_in_job_order(
             &jobs,
-            1,
+            cap(1),
             |job| usize::from(*job),
             |job| {
                 claimed.lock().unwrap().push(*job);
@@ -191,12 +205,24 @@ mod tests {
         let jobs = [1_u8, 2];
 
         assert_eq!(
-            run_in_job_order(&jobs, 16, |_| 0, |job| *job).unwrap(),
+            run_in_job_order(&jobs, cap(16), |_| 0, |job| *job).unwrap(),
             vec![1, 2]
         );
         assert_eq!(
-            run_in_job_order(&[] as &[u8], 4, |_| 0, |job| *job).unwrap(),
+            run_in_job_order(&[] as &[u8], cap(4), |_| 0, |job| *job).unwrap(),
             Vec::<u8>::new()
+        );
+    }
+
+    #[test]
+    fn panicking_jobs_give_an_error_even_when_several_workers_panic() {
+        let jobs: Vec<u8> = (0..6).collect();
+
+        let result = run_in_job_order(&jobs, cap(3), |_| 0, |_| -> u8 { panic!("a job fails") });
+
+        assert!(
+            matches!(result, Err(OracleError::WorkerPanicked)),
+            "{result:?}"
         );
     }
 }

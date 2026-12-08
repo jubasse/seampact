@@ -6,6 +6,7 @@ mod support;
 
 use std::fmt::Write as _;
 use std::fs;
+use std::num::NonZeroUsize;
 
 use camino::{Utf8Path, Utf8PathBuf};
 use indexmap::IndexMap;
@@ -202,7 +203,7 @@ fn run_native_case(name: &str, subject: &NativeSubject) -> ToolVerdict {
         case_glob: None,
     };
 
-    run_tools(&root, &selection, subject).unwrap()
+    run_tools(&root, &selection, subject, NonZeroUsize::MIN).unwrap()
 }
 
 #[test]
