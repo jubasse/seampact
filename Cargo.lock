@@ -2162,6 +2162,7 @@ dependencies = [
  "seampact-plan",
  "seampact-target",
  "seampact-target-testing",
+ "serde_json",
 ]
 
 [[package]]

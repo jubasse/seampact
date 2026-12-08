@@ -15,7 +15,7 @@ src/php/rule_expressions.rs#rules_array	php/laravel/src/FormRequests.php#FormReq
 src/generate.rs#generate_laravel	php/laravel/src/LaravelGenerator.php#LaravelGenerator.generate
 -	php/laravel/src/LaravelGenerator.php#LaravelGenerator.irSupport	skip: php_server_metadata states the IR support of every PHP server
 -	php/laravel/src/LaravelGenerator.php#LaravelGenerator.handlerWarnings	skip: handler_form_warnings of the plan, called from generate_laravel
--	php/laravel/src/LaravelGenerator.php#LaravelGenerator.nativePageClasses	skip: the row lists the pack's paginators by style id; the pack layer test of the IR is not ported
+src/target.rs#pack_paginators_of	php/laravel/src/LaravelGenerator.php#LaravelGenerator.nativePageClasses
 src/convention/options.rs#read	php/laravel/src/LaravelOptions.php#LaravelOptions.parse
 -	php/laravel/src/LaravelOptions.php#LaravelOptions.__construct	skip: the fields of LaravelOptions
 -	php/laravel/src/LaravelReleases.php#LaravelReleases.arrivalOf	skip: the row LARAVEL_RELEASES lists the forms that wait

@@ -4,6 +4,7 @@ use seampact_family_php::{
     HandlerAccessPlacement, LARAVEL_RUNTIME, NativeAccessRelease, PhpFramework, PhpFrameworkRow,
     PhpServer, PhpTargetIdioms, no_validation_attributes,
 };
+use seampact_ir::{ContractIr, Layer};
 use seampact_plan::server_forms::Delivery;
 use seampact_target::{BasePathRouting, TargetId};
 
@@ -13,17 +14,40 @@ use crate::generate::generate_laravel;
 /// The interface Laravel's exception handler reads to leave a declared error unreported.
 const SHOULDNT_REPORT: &str = "Illuminate\\Contracts\\Debug\\ShouldntReport";
 
+/// The pack whose layer holds the paging styles Laravel answers with its paginators.
+const LARAVEL_PACK_NAME: &str = "@seampact/pack-laravel";
+
+const PAGES_PAGINATOR: (&str, &str) = (
+    "laravelPages",
+    "Illuminate\\Contracts\\Pagination\\LengthAwarePaginator",
+);
+
+const CURSOR_PAGINATOR: (&str, &str) = (
+    "laravelCursor",
+    "Illuminate\\Contracts\\Pagination\\CursorPaginator",
+);
+
 /// The paging styles of `@seampact/pack-laravel` whose handler answers Laravel's paginator.
-const PACK_PAGINATORS: &[(&str, &str)] = &[
-    (
-        "laravelPages",
-        "Illuminate\\Contracts\\Pagination\\LengthAwarePaginator",
-    ),
-    (
-        "laravelCursor",
-        "Illuminate\\Contracts\\Pagination\\CursorPaginator",
-    ),
-];
+const PACK_PAGINATORS: &[(&str, &str)] = &[PAGES_PAGINATOR, CURSOR_PAGINATOR];
+
+/// The paginators of the pack's styles that `ir` holds from the pack's own layer: a style of the
+/// same id an api declares itself keeps its generated page.
+pub(crate) fn pack_paginators_of(ir: &ContractIr) -> &'static [(&'static str, &'static str)] {
+    let from_pack = |(style, _): &(&str, &str)| {
+        ir.pagings
+            .get(*style)
+            .is_some_and(|paging| {
+                matches!(&paging.origin.layer, Layer::Pack(name) if name.as_str() == LARAVEL_PACK_NAME)
+            })
+    };
+
+    match (from_pack(&PAGES_PAGINATOR), from_pack(&CURSOR_PAGINATOR)) {
+        (true, true) => PACK_PAGINATORS,
+        (true, false) => &[PAGES_PAGINATOR],
+        (false, true) => &[CURSOR_PAGINATOR],
+        (false, false) => &[],
+    }
+}
 
 const LARAVEL_ROW: PhpFrameworkRow = PhpFrameworkRow {
     id: TargetId::new("laravel"),
