@@ -489,7 +489,7 @@ fn method_header(
     header
 }
 
-fn print_parameter(parameter: &Parameter, rules: &LanguageRules) -> String {
+pub(crate) fn print_parameter(parameter: &Parameter, rules: &LanguageRules) -> String {
     let mut words = parameter_attributes(parameter, rules);
 
     words.push(parameter_declaration(parameter, rules));

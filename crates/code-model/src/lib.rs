@@ -15,6 +15,7 @@ mod not_ported;
 mod php_class_file;
 mod php_float;
 mod php_names;
+mod php_syntax;
 mod php_types;
 mod printer;
 mod route_helpers;
@@ -44,6 +45,10 @@ pub use language_rules::{
 pub use languages::{JAVA, PHP, PHP_TYPES, PYTHON};
 pub use php_class_file::{PhpClassFile, short_name_of};
 pub use php_names::{php_identifier, php_member_identifier};
+pub use php_syntax::{
+    call_on, class_constant, dumped, exported, function_call, index_of, instance, member_of,
+    static_call, static_member, variable,
+};
 pub use php_types::{php_doc_type, php_param_doc_line, php_param_type, php_property_type};
 pub use printer::{
     print_arguments, print_expression, print_source_file, print_statements, print_type_use,
@@ -53,8 +58,9 @@ pub use route_helpers::{
 };
 pub use string_literal::string_literal;
 pub use tree::{
-    Argument, ArrayEntry, ArrayLayout, Attribute, BinaryOperator, Constant, Declaration,
-    DeclarationKind, EnumCase, Expression, Field, Import, Item, Member, Method, Modifier,
-    Parameter, SourceFile, Statement, TypeUse, Visibility,
+    Argument, ArrayEntry, ArrayLayout, Attribute, BinaryOperator, Closure, ClosureBody, Constant,
+    Declaration, DeclarationKind, EnumCase, Expression, Field, Import, InterpolatedPart, Item,
+    LogicalOperator, MatchArm, Member, Method, Modifier, Parameter, SourceFile, Statement, TypeUse,
+    Visibility,
 };
 pub use type_mapping::{TypeMapping, TypeNames, map_type_use};

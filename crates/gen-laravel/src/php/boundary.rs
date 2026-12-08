@@ -6,8 +6,8 @@
 
 use seampact_code_model::{
     ArrayEntry, ArrayLayout, Declaration, Expression, Method, Modifier, PhpClassFile, Statement,
-    TypeUse, Visibility, api_interface_declaration, class_declaration, class_members, doc_lines,
-    method, public_constant,
+    TypeUse, Visibility, api_interface_declaration, class_constant, class_declaration,
+    class_members, doc_lines, dumped, function_call, method, public_constant, static_member,
 };
 use seampact_family_php::BootCheckSwitches;
 use seampact_ir::ContractIr;
@@ -16,7 +16,6 @@ use seampact_target::TargetFailure;
 use crate::convention::ClassRole;
 use crate::php::names::LaravelNames;
 use crate::php::route_files::CONFIG_FILE;
-use crate::php::syntax::{class_constant, dumped, function_call, static_member};
 
 const STRING_TYPE: &str = "string";
 

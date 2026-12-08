@@ -10,7 +10,10 @@ pub use declaration::{
     Attribute, Constant, Declaration, DeclarationKind, EnumCase, Field, Member, Method, Modifier,
     Parameter, Visibility,
 };
-pub use expression::{Argument, ArrayEntry, ArrayLayout, BinaryOperator, Expression};
+pub use expression::{
+    Argument, ArrayEntry, ArrayLayout, BinaryOperator, Closure, ClosureBody, Expression,
+    InterpolatedPart, LogicalOperator, MatchArm,
+};
 pub use statement::Statement;
 pub use type_use::TypeUse;
 

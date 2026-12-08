@@ -6,8 +6,9 @@
 
 use seampact_code_model::{
     Declaration, Expression, Method, Modifier, OperationNames, PhpClassFile, Statement, TypeUse,
-    Visibility, class_declaration, class_members, doc_lines, identity_of, method, parameter,
-    php_member_identifier, public_constant, self_constant,
+    Visibility, call_on, class_constant, class_declaration, class_members, doc_lines, dumped,
+    identity_of, instance, member_of, method, parameter, php_member_identifier, public_constant,
+    self_constant, static_call, variable,
 };
 use seampact_diagnostics::InternalError;
 use seampact_ir::{Access, ContractIr, Operation};
@@ -18,9 +19,6 @@ use seampact_target::{IrLocation, TargetFailure};
 use crate::convention::plan_operation_rules;
 use crate::php::names::LaravelNames;
 use crate::php::rule_expressions::{native_names_array, rules_array};
-use crate::php::syntax::{
-    call_on, class_constant, dumped, instance, member_of, static_call, variable,
-};
 
 const FORM_REQUEST: &str = "Illuminate\\Foundation\\Http\\FormRequest";
 const VALIDATOR: &str = "Illuminate\\Contracts\\Validation\\Validator";

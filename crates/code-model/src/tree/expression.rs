@@ -1,5 +1,7 @@
 //! An expression of a statement, an argument or an initializer.
 
+use crate::tree::{Modifier, Parameter, Statement, TypeUse};
+
 /// An expression; the printer writes each form in the language's own syntax.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Expression {
@@ -117,6 +119,80 @@ pub enum Expression {
         /// The entries, in order.
         entries: Vec<ArrayEntry>,
     },
+    /// A PHP closure: `static fn (array $a): bool => $a !== []`, `function () { ... }`.
+    Closure(Box<Closure>),
+    /// A double-quoted PHP string with embedded expressions: `"a {$b} c"`.
+    Interpolated(Vec<InterpolatedPart>),
+    /// Operands joined by one logical operator, none parenthesised: `$a && !$b || $c`.
+    Logical {
+        /// The operator between every two operands.
+        operator: LogicalOperator,
+        /// The operands, in order.
+        operands: Vec<Expression>,
+    },
+    /// A PHP `match`: `match ($a) { 'x' => 1, default => 2 }`.
+    Match {
+        /// The matched value.
+        subject: Box<Expression>,
+        /// The arms, in order.
+        arms: Vec<MatchArm>,
+    },
+    /// An instance creation with one argument per line and a trailing comma.
+    NewOnePerLine {
+        /// The class as written.
+        class: String,
+        /// The constructor's arguments.
+        arguments: Vec<Argument>,
+    },
+}
+
+/// A PHP closure.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Closure {
+    /// Its modifiers: `static`.
+    pub modifiers: Vec<Modifier>,
+    /// Its parameters.
+    pub parameters: Vec<Parameter>,
+    /// Its return type.
+    pub returns: Option<TypeUse>,
+    /// What it runs.
+    pub body: ClosureBody,
+}
+
+/// What a closure runs.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum ClosureBody {
+    /// An arrow function's value: `fn () => value`.
+    Value(Expression),
+    /// A block of statements: `function () { ... }`.
+    Statements(Vec<Statement>),
+}
+
+/// A piece of an interpolated string.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum InterpolatedPart {
+    /// Text, escaped for a double-quoted string.
+    Text(String),
+    /// An expression written in braces: `{$name}`.
+    Embedded(Expression),
+}
+
+/// The logical operators of [`Expression::Logical`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum LogicalOperator {
+    /// `&&`.
+    And,
+    /// `||`.
+    Or,
+}
+
+/// An arm of a PHP `match`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct MatchArm {
+    /// The matched value; `None` for the `default` arm.
+    pub condition: Option<Expression>,
+    /// The arm's value.
+    pub value: Expression,
 }
 
 /// One entry of a PHP array.
