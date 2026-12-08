@@ -8,7 +8,6 @@ Repository conventions every agent follows. Your task prompt adds the task, the 
 - Product decisions are in `docs/decisions.md` (cited as `A<n>`), design in `docs/adr/`.
 - Read a decision by grepping its anchor (`rg -n 'id="a44"' docs/decisions.md`), then the lines after it; never read `docs/decisions.md` whole.
 - Read the grammar and the IR by section file: `docs/grammar/` (ADR 0002, one `<NN>-<slug>.md` per section NN, plus `example.md`) and `docs/ir/` (ADR 0004, same naming). The ADR keeps the summary and a section-to-file table.
-- Search first (`rg`), then read the needed range; never re-read a file already read in the session.
 - Run `pnpm install --frozen-lockfile` first.
 
 ## Git
@@ -22,6 +21,7 @@ Repository conventions every agent follows. Your task prompt adds the task, the 
 - Local gate: the affected tests (`pnpm vitest run <paths>`) and `pnpm typecheck`; for `jvm/`, `./gradlew :<module>:test` there; for `python/`, from `python/` with `UV_PYTHON_INSTALL_BIN=0`: `uv run --locked mypy` and `uv run --locked pytest <paths>`. Before hand-back, also `pnpm exec eslint` on the `.ts` files you touched: the pre-commit hook runs biome only, and eslint rules (blank lines between statements) fail CI.
 - CI is the full gate: lint, format, checklist, cartography and the target matrix run there, not locally. A CI failure on your branch comes back to you as a follow-up.
 - The pre-commit hook (installed by `pnpm install`) refuses added lines citing `LD-<n>` or `.work/`, then formats and lints with biome the staged files it handles; a file that also has unstaged changes is skipped, so stage whole files.
+- PRs to `feat/rust-core` have no GitHub CI: `cargo xtask gate` is their full gate.
 - A test failure is a flake only once that test passes alone (name it in the hand-back); otherwise it is a failure.
 - Stop on a classifier refusal and report it; never work around it.
 
@@ -50,7 +50,6 @@ Repository conventions every agent follows. Your task prompt adds the task, the 
 ## Shell output
 
 - Batch independent reads, searches and checks in one message (read the 3-5 files a step needs at once), chain shell steps with `&&`, and print only what you will use.
-- RTK is opt-in and usually the right choice for output past about ten lines you do not filter yourself (`rtk err <cmd>`, `rtk test <cmd>`, `rtk read -m 40 <file>`). Stay raw when you filter the output yourself (`| grep`, `| head`), when it is a few lines, or when exactness matters: complete searches, diffs and logs under review, JSON, env values, debugging, security. Never pipe rtk output into another tool.
 
 ## Development phase (A47)
 
@@ -58,7 +57,7 @@ Repository conventions every agent follows. Your task prompt adds the task, the 
 - Proofs come in the version's testing phase, before its release: point to an existing unit test, http suite case or CI job first (`rg` the checklist id); write a new one only when none covers the behaviour.
 - Unit tests for bricks that will not move (IR format, YAML reader, naming); other code is covered by the end-to-end slice; a bug fix still gets a test that failed before.
 - A case no consumer needs yet is refused by name with a diagnostic, never modelled.
-- One deliverable per PR (about 3,000 to 4,000 hand-written lines); at the call cap, relay on the same branch; a seam others wait on stays small and lands first.
+- One PR per feature when the oracle or an end-to-end case covers it, whatever its size; at the call cap, relay on the same branch; a seam others wait on stays small and lands first.
 
 ## Rust (2.0.0 port)
 
