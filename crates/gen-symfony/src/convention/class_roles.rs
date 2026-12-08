@@ -7,7 +7,7 @@ pub(crate) const PLACEMENT_NAMESPACE_SEGMENT: &str = "Symfony";
 
 /// A class the symfony target names once per api.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) enum ClassRole {
+pub enum ClassRole {
     /// The bundle the app lists in `config/bundles.php`.
     Bundle,
     /// The compiler pass that points each endpoints interface at its service.

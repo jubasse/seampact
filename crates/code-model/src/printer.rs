@@ -690,8 +690,41 @@ fn push_attributes(lines: &mut Lines<'_>, attributes: &[Attribute], depth: usize
     let rules = lines.rules();
 
     for attribute in attributes {
-        lines.push(depth, &attribute_text(attribute, rules));
+        lines.push(depth, &declaration_attribute_text(attribute, rules));
     }
+}
+
+// A PHP attribute of a declaration wraps as Nette's dumper wraps arguments: two or more
+// arguments go one per line, with a trailing comma, when they hold a newline or are longer than
+// the line width (the name and the brackets are not counted).
+fn declaration_attribute_text(attribute: &Attribute, rules: &LanguageRules) -> String {
+    let one_line = print_arguments(&attribute.arguments, rules);
+    let wraps = rules.language == CodeLanguage::Php
+        && attribute.arguments.len() > 1
+        && (one_line.contains('\n') || one_line.len() > rules.line_width);
+
+    if !wraps {
+        return attribute_text(attribute, rules);
+    }
+
+    let indentation = " ".repeat(rules.indent_width);
+    let arguments: Vec<String> = attribute
+        .arguments
+        .iter()
+        .map(|argument| {
+            print_arguments(std::slice::from_ref(argument), rules)
+                .replace('\n', &format!("\n{indentation}"))
+        })
+        .collect();
+    let syntax = rules.attributes;
+
+    format!(
+        "{}{}(\n{indentation}{},\n){}",
+        syntax.open,
+        attribute.name,
+        arguments.join(&format!(",\n{indentation}")),
+        syntax.close
+    )
 }
 
 fn attribute_text(attribute: &Attribute, rules: &LanguageRules) -> String {

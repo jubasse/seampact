@@ -63,6 +63,25 @@ const LIBRARY_EDGES: [LibraryEdges; 5] = [
     },
 ];
 
+/// A target that runs on another target's placement, and so reaches its crate.
+struct TargetEdge {
+    target: &'static str,
+    builds_on: &'static str,
+}
+
+/// The targets that build on another target's crate: `api-platform` runs on the Symfony placement.
+const TARGET_EDGES: [TargetEdge; 1] = [TargetEdge {
+    target: "seampact-gen-api-platform",
+    builds_on: "seampact-gen-symfony",
+}];
+
+/// Whether `target` may reach the target crate `dependency`.
+fn builds_on(target: &str, dependency: &str) -> bool {
+    TARGET_EDGES
+        .iter()
+        .any(|edge| edge.target == target && edge.builds_on == dependency)
+}
+
 /// The libraries `library` may reach: its row of [`LIBRARY_EDGES`], with the rows of those.
 fn libraries_reachable_from(library: &str) -> BTreeSet<&'static str> {
     let mut reachable = BTreeSet::new();
@@ -173,11 +192,12 @@ fn dependency_problems(workspace_root: &Utf8Path) -> Result<Vec<String>, String>
             .iter()
             .filter(|dependency| *dependency != crate_name)
         {
-            // A target may sit on any library; a library on the libraries of its row only.
+            // A target may sit on any library and on the target it builds on; a library on the
+            // libraries of its row only.
             let is_allowed_library = if is_library {
                 reachable_libraries.contains(dependency.as_str())
             } else {
-                dependency.starts_with(&family_crate_prefix)
+                dependency.starts_with(&family_crate_prefix) || builds_on(crate_name, dependency)
             };
             let is_allowed = base_closure.contains(dependency) || is_allowed_library;
 
@@ -300,5 +320,18 @@ mod tests {
         );
         assert_eq!(reachable("seampact-family-php"), Vec::<&str>::new());
         assert_eq!(reachable("seampact-family-typescript"), Vec::<&str>::new());
+    }
+
+    #[test]
+    fn only_api_platform_builds_on_another_target() {
+        assert!(builds_on(
+            "seampact-gen-api-platform",
+            "seampact-gen-symfony"
+        ));
+        assert!(!builds_on("seampact-gen-laravel", "seampact-gen-symfony"));
+        assert!(!builds_on(
+            "seampact-gen-api-platform",
+            "seampact-gen-laravel"
+        ));
     }
 }

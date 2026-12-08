@@ -20,7 +20,9 @@ use seampact_target::TargetFailure;
 
 use crate::convention::ClassRole;
 use crate::php::names::{PlacedOperation, SymfonyNames};
-use crate::php::syntax::{class_name_of, private_constant, string_type};
+use crate::php::syntax::{
+    chained, class_name_of, inline, private_constant, service_set, string_type,
+};
 
 const PACKAGE_NAMESPACE: &str = "Symfony\\Component\\DependencyInjection\\Loader\\Configurator";
 const CONFIGURATOR_FUNCTIONS: [&str; 4] = ["param", "service", "tagged_iterator", "tagged_locator"];
@@ -60,6 +62,9 @@ pub(crate) struct BundleInput<'run> {
     pub body_validation: bool,
     /// The boot check's switches, `None` when it is off.
     pub boot_check: Option<BootCheckSwitches>,
+    /// The controllers of a framework's own routes the boot check accepts, none for a target
+    /// that adds no framework route.
+    pub framework_route_controllers: &'run [&'static str],
 }
 
 /// The bundle class and the file that claimed its names.
@@ -69,6 +74,7 @@ pub(crate) struct BundleInput<'run> {
 /// [`TargetFailure::Internal`] for a runtime class the runtime lacks.
 pub(crate) fn bundle_declaration(
     input: &BundleInput<'_>,
+    flavour_statements: impl FnOnce(&mut PhpClassFile) -> Result<Vec<Statement>, TargetFailure>,
 ) -> Result<(PhpClassFile, Declaration), TargetFailure> {
     let names = input.names;
     let mut file = PhpClassFile::new(names.class_of(ClassRole::Bundle)?);
@@ -130,7 +136,7 @@ pub(crate) fn bundle_declaration(
     });
     let methods = vec![
         configure_method(input, &mut file, &alias),
-        load_extension_method(input, &mut file, &hooks)?,
+        load_extension_method(input, &mut file, &hooks, flavour_statements)?,
         build_method(input, &mut file)?,
         boot_method(input, &mut file)?,
     ];
@@ -265,21 +271,14 @@ fn configure_method(input: &BundleInput<'_>, file: &mut PhpClassFile, alias: &st
     )
 }
 
-// `$services->set(<id>, <class>::class)` with the calls chained after it.
-fn service_set(id: Expression, class: Expression) -> Expression {
-    call_on(variable("services"), "set", vec![id, class])
-}
-
-fn chained(target: Expression, calls: Vec<(&str, Vec<Expression>)>) -> Expression {
-    calls.into_iter().fold(target, |chain, (name, arguments)| {
-        call_on(chain, name, arguments)
-    })
-}
-
-fn inline(entries: Vec<ArrayEntry>) -> Expression {
+// The controllers as `var_export` writes the list.
+fn framework_controllers(controllers: &[&str]) -> Expression {
     Expression::Array {
-        layout: ArrayLayout::Inline,
-        entries,
+        layout: ArrayLayout::Exported,
+        entries: controllers
+            .iter()
+            .map(|controller| ArrayEntry::listed(exported(controller)))
+            .collect(),
     }
 }
 
@@ -291,6 +290,7 @@ fn load_extension_method(
     input: &BundleInput<'_>,
     file: &mut PhpClassFile,
     hooks: &str,
+    flavour_statements: impl FnOnce(&mut PhpClassFile) -> Result<Vec<Statement>, TargetFailure>,
 ) -> Result<Method, TargetFailure> {
     let names = input.names;
     let invalid = file.name(INVALID_CONFIGURATION);
@@ -306,7 +306,9 @@ fn load_extension_method(
     let listener = class_name_of(file, names.class_of(ClassRole::UnexpectedErrorListener)?);
     let decider = class_name_of(file, names.class_of(ClassRole::Decider)?);
     let scope_resolver = class_name_of(file, names.class_of(ClassRole::ScopeResolver)?);
-    let input_rules = class_name_of(file, names.class_of(ClassRole::InputRules)?);
+    let input_rules = names
+        .input_rules()
+        .map(|class_name| class_name_of(file, class_name));
     let contract_settings = file.name(&names.runtime("ContractSettings")?);
     let matcher = file.name(&names.runtime("KindRequestMatcher")?);
     let boot_check_pass = file.name(&names.runtime("BootCheckPass")?);
@@ -327,6 +329,9 @@ fn load_extension_method(
     let service = |argument: Expression| function_call("service", vec![argument]);
     let service_of = |constant: &str| service(self_constant(constant));
     let tagged = |function: &str, suffix: &str| function_call(function, vec![tag(suffix)]);
+    let input_rules_argument = input_rules
+        .as_ref()
+        .map(|_| ArrayEntry::listed(tagged("tagged_iterator", "INPUT_RULES_TAG_SUFFIX")));
 
     let mut body = vec![
         Statement::Assign {
@@ -410,7 +415,7 @@ fn load_extension_method(
                 "args",
                 vec![Expression::Array {
                     layout: ArrayLayout::OnePerLine,
-                    entries: vec![
+                    entries: [
                         ArrayEntry::listed(function_call(
                             "tagged_locator",
                             vec![
@@ -428,8 +433,10 @@ fn load_extension_method(
                             Vec::new(),
                         )),
                         ArrayEntry::listed(function_call("param", vec![dumped("kernel.debug")])),
-                        ArrayEntry::listed(tagged("tagged_iterator", "INPUT_RULES_TAG_SUFFIX")),
-                    ],
+                    ]
+                    .into_iter()
+                    .chain(input_rules_argument)
+                    .collect(),
                 }],
             )],
         )),
@@ -490,11 +497,16 @@ fn load_extension_method(
         },
     ];
 
-    for (interface, suffix) in [
+    let mut autoconfigured = vec![
         (decider, "DECIDERS_TAG_SUFFIX"),
         (scope_resolver, "SCOPE_RESOLVERS_TAG_SUFFIX"),
-        (input_rules, "INPUT_RULES_TAG_SUFFIX"),
-    ] {
+    ];
+
+    if let Some(interface) = input_rules.clone() {
+        autoconfigured.push((interface, "INPUT_RULES_TAG_SUFFIX"));
+    }
+
+    for (interface, suffix) in autoconfigured {
         body.push(Statement::Expression(chained(
             call_on(
                 variable("builder"),
@@ -528,45 +540,57 @@ fn load_extension_method(
     }
 
     if let Some(switches) = input.boot_check {
-        let warmer = class_name_of(file, &names.runtime("HookCheckWarmer")?);
-        let checks = file.name(&names.runtime("WarmerChecks")?);
-        let case = if switches.hooks {
-            "HooksAndInputRules"
-        } else {
-            "InputRulesOnly"
-        };
         let route_check = class_name_of(file, &names.runtime("RouteCheck")?);
 
-        body.push(Statement::Expression(chained(
-            service_set(service_constant("HOOK_CHECK_WARMER_SERVICE"), warmer),
-            vec![
-                (
-                    "args",
-                    vec![inline(vec![
-                        ArrayEntry::listed(service_of("HOOKS_SERVICE")),
-                        ArrayEntry::listed(contract.clone()),
-                        ArrayEntry::listed(static_member(&checks, case)),
-                    ])],
-                ),
-                ("tag", vec![dumped("kernel.cache_warmer")]),
-            ],
-        )));
+        // The warmer also checks the input rules, which no switch of the boot check turns off.
+        if switches.hooks || input_rules.is_some() {
+            let warmer = class_name_of(file, &names.runtime("HookCheckWarmer")?);
+            let checks = file.name(&names.runtime("WarmerChecks")?);
+            let case = if switches.hooks {
+                "HooksAndInputRules"
+            } else {
+                "InputRulesOnly"
+            };
+
+            body.push(Statement::Expression(chained(
+                service_set(service_constant("HOOK_CHECK_WARMER_SERVICE"), warmer),
+                vec![
+                    (
+                        "args",
+                        vec![inline(vec![
+                            ArrayEntry::listed(service_of("HOOKS_SERVICE")),
+                            ArrayEntry::listed(contract.clone()),
+                            ArrayEntry::listed(static_member(&checks, case)),
+                        ])],
+                    ),
+                    ("tag", vec![dumped("kernel.cache_warmer")]),
+                ],
+            )));
+        }
+
+        let mut route_check_arguments = vec![
+            ArrayEntry::listed(service(dumped(".inner"))),
+            ArrayEntry::listed(contract),
+            ArrayEntry::listed(static_member(&route_loader_name, "RESOURCE")),
+            ArrayEntry::listed(Expression::Boolean(switches.framework_routes)),
+        ];
+
+        if !input.framework_route_controllers.is_empty() {
+            route_check_arguments.push(ArrayEntry::listed(framework_controllers(
+                input.framework_route_controllers,
+            )));
+        }
+
         body.push(Statement::Expression(chained(
             service_set(service_constant("ROUTE_CHECK_SERVICE"), route_check),
             vec![
                 ("decorate", vec![dumped("routing.loader")]),
-                (
-                    "args",
-                    vec![inline(vec![
-                        ArrayEntry::listed(service(dumped(".inner"))),
-                        ArrayEntry::listed(contract),
-                        ArrayEntry::listed(static_member(&route_loader_name, "RESOURCE")),
-                        ArrayEntry::listed(Expression::Boolean(switches.framework_routes)),
-                    ])],
-                ),
+                ("args", vec![inline(route_check_arguments)]),
             ],
         )));
     }
+
+    body.extend(flavour_statements(file)?);
 
     let mut config_parameter = parameter("config", Some(TypeUse::named("array")));
 

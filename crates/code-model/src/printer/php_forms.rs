@@ -11,6 +11,9 @@ const EMPTY_ARRAY: &str = "[]";
 const ENTRY_SEPARATOR: &str = ", ";
 const KEY_ARROW: &str = " => ";
 
+/// The indentation `var_export` gives each entry, whatever the file's.
+const EXPORTED_INDENT: &str = "  ";
+
 /// The nesting depth Nette's dumper multiplies by [`DUMPER_INDENT_LENGTH`] when it tests a line
 /// against the wrap length.
 type Level = usize;
@@ -37,7 +40,27 @@ pub(super) fn print_array(
         ArrayLayout::Wrapped => dump_array(entries, rules, 0, column),
         ArrayLayout::OnePerLine => one_per_line(entries, rules, 0),
         ArrayLayout::Inline => inline_array(entries, rules),
+        ArrayLayout::Exported => exported_array(entries, rules),
     }
+}
+
+/// The array as `var_export` writes it: the keys always written, the indentation fixed.
+fn exported_array(entries: &[ArrayEntry], rules: &LanguageRules) -> String {
+    let mut text = String::from("array (\n");
+
+    for (entry, key) in entries.iter().zip(&resolved_keys(entries)) {
+        let value = print_expression_at(&entry.value, rules, 0);
+
+        let _ = writeln!(
+            text,
+            "{EXPORTED_INDENT}{}{KEY_ARROW}{value},",
+            key_text(key, rules)
+        );
+    }
+
+    text.push(')');
+
+    text
 }
 
 /// The array on one line, its keys as written.
@@ -139,7 +162,7 @@ fn one_per_line(entries: &[ArrayEntry], rules: &LanguageRules, depth: usize) -> 
                 layout: ArrayLayout::Wrapped,
                 entries,
             } => dump_array(entries, rules, 0, 0),
-            other => print_expression_at(other, rules, 0),
+            other => print_expression_at(other, rules, 0).replace('\n', &format!("\n{inner}")),
         };
 
         let _ = writeln!(text, "{inner}{key_part}{value},");

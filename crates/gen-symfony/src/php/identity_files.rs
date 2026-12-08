@@ -24,8 +24,7 @@ pub(crate) fn api_identity_declarations(
     names: &SymfonyNames,
 ) -> Result<Vec<(PhpClassFile, Declaration)>, TargetFailure> {
     let api = names.api_key();
-
-    Ok(vec![
+    let mut declarations = vec![
         operation_attribute(names)?,
         api_interface_declaration(
             names.class_of(ClassRole::Decider)?,
@@ -44,14 +43,19 @@ pub(crate) fn api_identity_declarations(
                 "Told of every failure api '{api}' answers with its 500: alias this interface to your listener."
             ),
         ),
-        api_interface_declaration(
-            names.class_of(ClassRole::InputRules)?,
+    ];
+
+    if let Some(input_rules) = names.input_rules() {
+        declarations.push(api_interface_declaration(
+            input_rules,
             &names.runtime("InputRules")?,
             &format!(
                 "The app's input rules of api '{api}', one class per operation and input part: implement it, with autoconfiguration on."
             ),
-        ),
-    ])
+        ));
+    }
+
+    Ok(declarations)
 }
 
 fn operation_attribute(names: &SymfonyNames) -> Result<(PhpClassFile, Declaration), TargetFailure> {

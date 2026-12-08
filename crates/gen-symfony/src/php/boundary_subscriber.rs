@@ -3,16 +3,15 @@
 //! each operation, and tells the runtime which attributes and checks the api has.
 
 use seampact_code_model::{
-    Argument, Declaration, Expression, InterpolatedPart, MatchArm, Modifier, PhpClassFile,
-    Statement, TypeUse, Visibility, class_declaration, class_members, doc_lines, exported,
-    instance, method, parameter,
+    Argument, Declaration, Expression, InterpolatedPart, MatchArm, Modifier, PhpClassFile, TypeUse,
+    class_declaration, class_members, doc_lines, exported, instance, parameter,
 };
 use seampact_family_php::BootCheckSwitches;
 use seampact_target::TargetFailure;
 
 use crate::convention::ClassRole;
 use crate::php::names::{PlacedOperation, SymfonyNames};
-use crate::php::syntax::{class_name_of, exclude_attribute, string_type};
+use crate::php::syntax::{class_name_of, exclude_attribute, protected_returning, string_type};
 
 const CONSTRAINT_CLASS: &str = "Symfony\\Component\\Validator\\Constraint";
 const LOGIC_EXCEPTION: &str = "\\LogicException";
@@ -27,6 +26,7 @@ pub(crate) fn boundary_subscriber_declaration(
     names: &SymfonyNames,
     operations: &[PlacedOperation<'_>],
     boot_check: Option<BootCheckSwitches>,
+    parent_class: &str,
 ) -> Result<(PhpClassFile, Declaration), TargetFailure> {
     let mut file = PhpClassFile::new(names.class_of(ClassRole::Boundary)?);
     let mut declaration = class_declaration(
@@ -37,7 +37,7 @@ pub(crate) fn boundary_subscriber_declaration(
         )),
         vec![Modifier::Final],
     );
-    let parent = file.type_name(&names.runtime("BoundarySubscriber")?);
+    let parent = file.type_name(parent_class);
 
     declaration.attributes = vec![exclude_attribute(&mut file)];
     declaration.extends = vec![TypeUse::named(&parent)];
@@ -75,7 +75,7 @@ pub(crate) fn boundary_subscriber_declaration(
     let attribute = class_name_of(&mut file, names.class_of(ClassRole::OperationAttribute)?);
     let exception = class_name_of(&mut file, names.layout.contract_exception());
     let checks_hooks = boot_check.is_some_and(|switches| switches.hooks);
-    let checks_rules = boot_check.is_some();
+    let checks_rules = boot_check.is_some() && names.input_rules().is_some();
 
     declaration.members = class_members(
         Vec::new(),
@@ -119,19 +119,4 @@ pub(crate) fn boundary_subscriber_declaration(
     );
 
     Ok((file, declaration))
-}
-
-fn protected_returning(
-    name: &str,
-    returns: TypeUse,
-    value: Expression,
-) -> seampact_code_model::Method {
-    method(
-        name,
-        Visibility::Protected,
-        Vec::new(),
-        Vec::new(),
-        Some(returns),
-        Some(vec![Statement::Return(Some(value))]),
-    )
 }

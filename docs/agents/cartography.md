@@ -325,6 +325,7 @@ In pipeline order (ADR 0006 section 1).
 - `crates/format`: Formats generated TypeScript and JavaScript over oxc_formatter, as Prettier at 80 columns.
 - `crates/gen-adonis`: The `adonis` target: the `adonis` module of each api, a boundary and one input accessor per operation over the Node server runtime, with VineJS validators of its own when the entry gives no `validators` link.
 - `crates/gen-angular`: The `angular` target: an `HttpClient` service over the fetch client with plain fetch readers, and NgRx or NgRx Signals state fed from the same plan.
+- `crates/gen-api-platform`: The `api-platform` target: the API Platform resources, the processors and the reply decorator beside the Symfony placement.
 - `crates/gen-class-validator`: The `class-validator` target: decorated DTO classes per schema and direction, a Standard Schema adapter over each, and its copied runtime, offered to the other targets as the `validators` link.
 - `crates/gen-fastify`: The `fastify` target: the `fastify` module of each api, a plugin over the Node server runtime, with Ajv validators of its own when the entry gives no `validators` link, and the docs for `@fastify/swagger`.
 - `crates/gen-fetch`: The `fetch` client target: one method per operation over the platform fetch, its runtime copied beside it.
