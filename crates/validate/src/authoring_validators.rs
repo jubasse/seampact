@@ -140,15 +140,15 @@ impl AuthoringValidators {
         let Some(pointer) = fragment_pointer(location) else {
             return (None, None);
         };
-        let Some(end) = pointer.rfind(PROPERTY_NAMES_SEGMENT) else {
+        let Some((parent_pointer, _inner_keywords)) = pointer.rsplit_once(PROPERTY_NAMES_SEGMENT)
+        else {
             return (None, None);
         };
-        let property_names_pointer = &pointer[..end + PROPERTY_NAMES_SEGMENT.len()];
-        let parent_pointer = &pointer[..end];
+        let property_names_pointer = format!("{parent_pointer}{PROPERTY_NAMES_SEGMENT}");
 
         (
             document.pointer(parent_pointer),
-            document.pointer(property_names_pointer),
+            document.pointer(&property_names_pointer),
         )
     }
 }
