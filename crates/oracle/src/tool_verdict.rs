@@ -2,6 +2,7 @@
 
 use std::fmt;
 
+use crate::failing_files::FailingFiles;
 use crate::{FirstFailure, Tool};
 
 /// The counts of one tool.
@@ -54,6 +55,8 @@ pub struct ToolVerdict {
     pub tallies: Vec<ToolTally>,
     /// The first mismatch no difference accepts.
     pub first_failure: Option<FirstFailure>,
+    /// Every file with a mismatch no difference accepts, each with its first mismatch.
+    pub failing_files: FailingFiles,
     /// The problems that fail the run besides mismatches: internal errors, stale differences.
     pub problems: Vec<String>,
 }

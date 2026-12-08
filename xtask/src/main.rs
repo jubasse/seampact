@@ -25,7 +25,7 @@ use seampact_oracle::{FixtureGlob, Tool};
 use crate::gate::GateMode;
 use crate::outcome::StepOutcome;
 
-const USAGE: &str = "usage: cargo xtask (gate [--fail-fast] | oracle [<glob>] [--half <name> | --tool <name>] [--time-limit <seconds>])";
+const USAGE: &str = "usage: cargo xtask (gate [--fail-fast] | oracle [<glob>] [--half <name> | --tool <name>] [--time-limit <seconds>] [--all-mismatches])";
 
 /// The exit code of a command line that names no known task or selects nothing.
 const EXIT_USAGE: u8 = 2;
@@ -41,6 +41,9 @@ const TOOL_FLAG: &str = "--tool";
 
 /// The flag that sets the seconds one fixture may take.
 const TIME_LIMIT_FLAG: &str = "--time-limit";
+
+/// The flag that lists every failing file of a failing fixture, not the first mismatch only.
+const ALL_MISMATCHES_FLAG: &str = "--all-mismatches";
 
 fn main() -> ExitCode {
     match run() {
@@ -116,6 +119,10 @@ fn oracle_task(
         Ok(verdict) => {
             println!("{verdict}");
 
+            if request.listing == oracle::MismatchListing::EveryFile {
+                print!("{}", verdict.failing_files_listing());
+            }
+
             Ok(if verdict.passed() {
                 ExitCode::SUCCESS
             } else {
@@ -127,11 +134,13 @@ fn oracle_task(
     }
 }
 
-/// The request of `oracle [<glob>] [--half <name> | --tool <name>] [--time-limit <seconds>]`, or
+/// The request of `oracle [<glob>] [--half <name> | --tool <name>] [--time-limit <seconds>]
+/// [--all-mismatches]`, or
 /// `None` when the arguments are not that.
 fn oracle_request(arguments: &[String]) -> Option<oracle::OracleRequest> {
     let mut selection = oracle::default_selection();
     let mut tool = None;
+    let mut listing = oracle::MismatchListing::FirstOnly;
     let mut remaining = arguments.iter();
 
     while let Some(argument) = remaining.next() {
@@ -139,6 +148,12 @@ fn oracle_request(arguments: &[String]) -> Option<oracle::OracleRequest> {
             let seconds: u64 = remaining.next()?.parse().ok()?;
 
             selection.fixture_time_limit = Some(Duration::from_secs(seconds));
+
+            continue;
+        }
+
+        if argument == ALL_MISMATCHES_FLAG {
+            listing = oracle::MismatchListing::EveryFile;
 
             continue;
         }
@@ -170,7 +185,11 @@ fn oracle_request(arguments: &[String]) -> Option<oracle::OracleRequest> {
         selection.fixture_glob = Some(FixtureGlob::new(argument));
     }
 
-    Some(oracle::OracleRequest { selection, tool })
+    Some(oracle::OracleRequest {
+        selection,
+        tool,
+        listing,
+    })
 }
 
 fn usage_error(problem: Option<&str>) -> ExitCode {
@@ -248,6 +267,15 @@ mod tests {
         for refused in ["a b", "--half", "--half a --half b", "--all"] {
             assert!(oracle_request(&arguments(refused)).is_none(), "{refused}");
         }
+    }
+
+    #[test]
+    fn the_oracle_lists_every_failing_file_only_when_asked() {
+        let default = oracle_request(&[]).unwrap();
+        let asked = oracle_request(&arguments("golden/* --all-mismatches")).unwrap();
+
+        assert_eq!(default.listing, oracle::MismatchListing::FirstOnly);
+        assert_eq!(asked.listing, oracle::MismatchListing::EveryFile);
     }
 
     #[test]

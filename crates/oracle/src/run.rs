@@ -9,9 +9,7 @@ use indexmap::IndexMap;
 use seampact_json::{JsonObject, JsonValue, indented_json};
 use serde_json::Value;
 
-use crate::compare::{
-    Mismatch, MismatchKind, mismatch_context, only_in_one, text_beyond_accepted, text_mismatches,
-};
+use crate::compare::{Mismatch, MismatchKind, only_in_one, text_beyond_accepted, text_mismatches};
 use crate::differences::{DIFFERENCES_FILE, read_differences};
 use crate::expected::{
     DIAGNOSTICS_FILE, ExpectedFiles, RecordedCall, expected_directory_of, expected_fixture_paths,
@@ -749,7 +747,7 @@ impl Run<'_> {
         tally.failing_files += 1;
     }
 
-    /// Keeps the first failure of the run only.
+    /// Keeps the first failure of the run, and every failing file with its first mismatch.
     fn note_failure(
         &mut self,
         fixture: &Fixture,
@@ -758,9 +756,14 @@ impl Run<'_> {
         outcome: &MatchOutcome,
         texts: (Option<&str>, Option<&str>),
     ) {
+        let failure = || FirstFailure::new(&fixture.path, name, mismatch, outcome, texts);
+
+        self.verdict
+            .failing_files
+            .note(&fixture.path, name, mismatch.kind, failure);
+
         if self.verdict.first_failure.is_none() {
-            self.verdict.first_failure =
-                Some(first_failure(fixture, name, mismatch, outcome, texts));
+            self.verdict.first_failure = Some(failure());
         }
     }
 
@@ -868,34 +871,6 @@ fn compiled_only(actual_text: &str) -> Mismatch {
             expected: None,
             actual: None,
         },
-    }
-}
-
-fn first_failure(
-    fixture: &Fixture,
-    name: &str,
-    mismatch: &Mismatch,
-    outcome: &MatchOutcome,
-    (expected_text, actual_text): (Option<&str>, Option<&str>),
-) -> FirstFailure {
-    let (expected_context, actual_context) = mismatch_context(expected_text, actual_text, mismatch);
-
-    let summary = match outcome {
-        MatchOutcome::Ambiguous(entry_ids) => format!(
-            "{}; matched by more than one difference: {}",
-            mismatch.summary(),
-            entry_ids.join(", ")
-        ),
-        MatchOutcome::Accepted | MatchOutcome::Unmatched => mismatch.summary(),
-    };
-
-    FirstFailure {
-        fixture: fixture.path.clone(),
-        file: name.to_owned(),
-        pointer: mismatch.pointer.clone(),
-        summary,
-        expected_context,
-        actual_context,
     }
 }
 

@@ -107,6 +107,16 @@ pub fn default_selection() -> Selection {
     }
 }
 
+/// How much of the failing files a run lists.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum MismatchListing {
+    /// The first mismatch only, as the verdict prints it.
+    #[default]
+    FirstOnly,
+    /// Every failing file of every failing fixture, after the verdict.
+    EveryFile,
+}
+
 /// What one oracle task compares: the compiler's selection, and the one tool when `--tool` names
 /// it (the compiler is then left out).
 #[derive(Debug, Clone, Default)]
@@ -116,6 +126,8 @@ pub struct OracleRequest {
     pub selection: Selection,
     /// The one tool run alone.
     pub tool: Option<Tool>,
+    /// What the run lists of its failing files.
+    pub listing: MismatchListing,
 }
 
 /// The verdicts of one oracle task: the compiler's when it ran, the tools' when they ran.
@@ -130,6 +142,21 @@ impl OracleOutcome {
     pub fn passed(&self) -> bool {
         self.compiler.as_ref().is_none_or(Verdict::passed)
             && self.tools.as_ref().is_none_or(ToolVerdict::passed)
+    }
+}
+
+impl OracleOutcome {
+    /// Every failing file of every failing fixture, the compiler's then the tools', capped per
+    /// fixture and per file; empty when nothing fails.
+    pub fn failing_files_listing(&self) -> String {
+        let compiler = self.compiler.as_ref().map(|verdict| &verdict.failing_files);
+        let tools = self.tools.as_ref().map(|verdict| &verdict.failing_files);
+
+        [compiler, tools]
+            .into_iter()
+            .flatten()
+            .map(ToString::to_string)
+            .collect()
     }
 }
 
@@ -226,6 +253,7 @@ pub fn oracle_gate_step(workspace_root: &Utf8Path) -> StepReport {
     let request = OracleRequest {
         selection: default_selection(),
         tool: None,
+        listing: MismatchListing::FirstOnly,
     };
 
     match run_oracle_task(workspace_root, &request) {
