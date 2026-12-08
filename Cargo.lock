@@ -2249,7 +2249,6 @@ dependencies = [
  "seampact-diagnostics",
  "seampact-family-php",
  "seampact-ir",
- "seampact-naming",
  "seampact-plan",
  "seampact-target",
  "seampact-target-testing",
