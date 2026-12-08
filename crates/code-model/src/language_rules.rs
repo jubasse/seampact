@@ -1,16 +1,7 @@
 //! What the printer needs to know of a language: its layout, block, comment, string, keyword,
 //! operator, type and import syntax. A language is one `const` of this type (`languages/`).
 
-/// The languages the code model prints.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum CodeLanguage {
-    /// PHP 8.
-    Php,
-    /// Python 3.
-    Python,
-    /// Java 17.
-    Java,
-}
+use seampact_target::CodeLanguage;
 
 /// The syntax rules of one language. The values are the 1.x layout of its printer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -90,6 +81,10 @@ pub struct FileSyntax {
     pub opening: &'static [&'static str],
     /// The keyword of the namespace or package line, when the language has one.
     pub namespace_keyword: Option<&'static str>,
+    /// What separates the segments of a qualified class name (`\` in PHP, `.` elsewhere).
+    pub namespace_separator: char,
+    /// The extension of a file holding one class, with its dot.
+    pub extension: &'static str,
 }
 
 /// How a body opens and closes.

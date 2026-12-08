@@ -1,10 +1,12 @@
 //! Java as the 1.x Spring Boot generator prints it through `JavaPoet`.
 
+use seampact_target::CodeLanguage;
+
 use crate::language_rules::{
-    AttributeSyntax, BlockSyntax, CodeLanguage, DeclarationSyntax, DocCommentSyntax,
-    EnumCaseSyntax, FileSyntax, GenericSyntax, ImportSyntax, Keywords, LanguageRules, ListSyntax,
-    MethodSyntax, ModifierSyntax, NullableSyntax, Operators, ParentSyntax, ReturnPosition,
-    ShortDocs, StringEscapes, TypePosition, TypeSyntax,
+    AttributeSyntax, BlockSyntax, DeclarationSyntax, DocCommentSyntax, EnumCaseSyntax, FileSyntax,
+    GenericSyntax, ImportSyntax, Keywords, LanguageRules, ListSyntax, MethodSyntax, ModifierSyntax,
+    NullableSyntax, Operators, ParentSyntax, ReturnPosition, ShortDocs, StringEscapes,
+    TypePosition, TypeSyntax,
 };
 
 /// Java: 4 spaces (the 1.x `indent` default), `JavaPoet`'s 100-column limit, braces on the
@@ -16,6 +18,8 @@ pub const JAVA: LanguageRules = LanguageRules {
     file: FileSyntax {
         opening: &[],
         namespace_keyword: Some("package"),
+        namespace_separator: '.',
+        extension: ".java",
     },
     declaration_gap: 1,
     declaration_blocks: BlockSyntax::BracesOnSameLine,

@@ -2,7 +2,9 @@
 
 use std::fmt::Write;
 
-use crate::language_rules::{BlockSyntax, CodeLanguage, LanguageRules, ListSyntax, NullableSyntax};
+use seampact_target::CodeLanguage;
+
+use crate::language_rules::{BlockSyntax, LanguageRules, ListSyntax, NullableSyntax};
 use crate::printer::lines::Lines;
 use crate::printer::php_forms::print_array;
 use crate::printer::print_parameter;

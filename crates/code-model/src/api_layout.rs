@@ -15,10 +15,10 @@ use seampact_naming::Role;
 use seampact_plan::server_forms::{KeptForms, Refusals};
 use seampact_target::{IrLocation, TargetFailure};
 
-use crate::php_class_file::short_name_of;
-use crate::php_names::{checked_php_identifier, php_identifier, split_wire_name};
+use crate::class_file::short_name_of;
+use crate::identifier_names::{checked_identifier_of, identifier_of, split_wire_name};
+use crate::language_rules::LanguageRules;
 
-const NAMESPACE_SEPARATOR: &str = "\\";
 const SCHEMAS_NAMESPACE_SEGMENT: &str = "Schemas";
 const CONTRACT_EXCEPTION_SUFFIX: &str = "ContractException";
 const RESULT_SEGMENT: &str = "result";
@@ -74,6 +74,7 @@ pub struct IdentityClasses {
 /// name claimed once.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ApiLayout {
+    rules: LanguageRules,
     namespace: String,
     schemas_namespace: String,
     api_type_name: String,
@@ -97,15 +98,17 @@ impl ApiLayout {
     /// [`TargetFailure::Internal`] for a name the IR should not hold.
     pub fn new(
         ir: &ContractIr,
+        rules: &LanguageRules,
         namespace: &str,
         kept: &KeptForms,
         refusals: &mut Refusals,
     ) -> Result<Self, TargetFailure> {
-        let schemas_namespace =
-            format!("{namespace}{NAMESPACE_SEPARATOR}{SCHEMAS_NAMESPACE_SEGMENT}");
-        let api_type_name = php_identifier(&ir.api.name.segments, Role::Schema, None)?;
+        let separator = rules.file.namespace_separator;
+        let schemas_namespace = format!("{namespace}{separator}{SCHEMAS_NAMESPACE_SEGMENT}");
+        let api_type_name = identifier_of(rules, &ir.api.name.segments, Role::Schema, None)?;
 
         let mut layout = Self {
+            rules: *rules,
             namespace: namespace.to_owned(),
             schemas_namespace,
             api_type_name,
@@ -123,6 +126,12 @@ impl ApiLayout {
         layout.claim_operations(ir, kept, refusals)?;
 
         Ok(layout)
+    }
+
+    /// The language's rules the names follow.
+    #[must_use]
+    pub const fn rules(&self) -> &LanguageRules {
+        &self.rules
     }
 
     /// The root namespace the api's classes are written under.
@@ -209,7 +218,10 @@ impl ApiLayout {
             }
             Some(previous) => refusals.add(
                 "name.collision",
-                format!("The PHP class '{class_name}' would be written for both {previous} and {owner}."),
+                format!(
+                    "The {} class '{class_name}' would be written for both {previous} and {owner}.",
+                    self.rules.language.display_name()
+                ),
                 "Rename one of them in the contract (a schema name, an operation's `operationId` or a property's `codeName`).",
                 at,
             ),
@@ -270,14 +282,16 @@ impl ApiLayout {
             split if split.is_empty() => vec![id.to_owned()],
             split => split,
         };
+        let rules = self.rules;
         let class_in = |extra: &[&str]| -> Result<String, TargetFailure> {
             let mut words = segments.clone();
 
             words.extend(extra.iter().map(|word| (*word).to_owned()));
 
             Ok(format!(
-                "{namespace}{NAMESPACE_SEPARATOR}{}",
-                php_identifier(&words, Role::Schema, None)?
+                "{namespace}{}{}",
+                rules.file.namespace_separator,
+                identifier_of(&rules, &words, Role::Schema, None)?
             ))
         };
 
@@ -315,10 +329,10 @@ impl ApiLayout {
         kept: &KeptForms,
         refusals: &mut Refusals,
     ) -> Result<(), TargetFailure> {
-        let exception = format!(
-            "{}{NAMESPACE_SEPARATOR}{}{CONTRACT_EXCEPTION_SUFFIX}",
-            self.namespace, self.api_type_name
-        );
+        let exception = self.in_root(&format!(
+            "{}{CONTRACT_EXCEPTION_SUFFIX}",
+            self.api_type_name
+        ));
 
         self.contract_exception = self.claim(
             &exception,
@@ -339,7 +353,7 @@ impl ApiLayout {
                 continue;
             };
             let at = IrLocation::enum_location(enum_id.as_str()).below(&["name"]);
-            let Some(simple_name) = Self::type_identifier(&enumeration.name, &at, refusals) else {
+            let Some(simple_name) = self.type_identifier(&enumeration.name, &at, refusals) else {
                 continue;
             };
             let class = self.in_schemas(&simple_name);
@@ -355,7 +369,7 @@ impl ApiLayout {
                 continue;
             };
             let at = IrLocation::schema_location(schema_id.as_str()).below(&["name"]);
-            let Some(simple_name) = Self::type_identifier(&object.name, &at, refusals) else {
+            let Some(simple_name) = self.type_identifier(&object.name, &at, refusals) else {
                 continue;
             };
             let class = self.in_schemas(&simple_name);
@@ -384,11 +398,7 @@ impl ApiLayout {
                 continue;
             }
 
-            let class = format!(
-                "{}{NAMESPACE_SEPARATOR}{}",
-                self.namespace,
-                php_identifier(&segments, Role::Error, None)?
-            );
+            let class = self.in_root(&identifier_of(&self.rules, &segments, Role::Error, None)?);
             let claimed = self.claim(
                 &class,
                 &format!("the exception of error '{code}'"),
@@ -397,8 +407,10 @@ impl ApiLayout {
             );
 
             self.error_classes.insert(code.clone(), claimed);
-            self.error_factories
-                .insert(code.clone(), php_identifier(&segments, Role::Member, None)?);
+            self.error_factories.insert(
+                code.clone(),
+                identifier_of(&self.rules, &segments, Role::Member, None)?,
+            );
         }
 
         Ok(())
@@ -438,7 +450,7 @@ impl ApiLayout {
                     &names.endpoints,
                     &format!(
                         "the endpoints interface {}",
-                        short_name_of(&names.endpoints)
+                        short_name_of(&self.rules, &names.endpoints)
                     ),
                     &name_at,
                     refusals,
@@ -465,7 +477,8 @@ impl ApiLayout {
         let mut responses = IndexMap::new();
 
         for response in &operation.responses {
-            let class = self.in_root(&php_identifier(
+            let class = self.in_root(&identifier_of(
+                &self.rules,
                 segments,
                 Role::Response,
                 Some(response.status),
@@ -480,14 +493,14 @@ impl ApiLayout {
             responses.insert(response.status, claimed);
         }
 
-        let method = php_identifier(segments, Role::Operation, None)?;
+        let method = identifier_of(&self.rules, segments, Role::Operation, None)?;
         let input = self.claim_in_root(segments, Role::Input, &owner_of_type, at, refusals)?;
         let path = self.claim_in_root(segments, Role::Path, &owner_of_type, at, refusals)?;
         let query = self.claim_in_root(segments, Role::Query, &owner_of_type, at, refusals)?;
         let headers = self.claim_in_root(segments, Role::Headers, &owner_of_type, at, refusals)?;
         let result = self.claim_suffixed(segments, RESULT_SEGMENT, &owner_of_type, at, refusals)?;
         let errors = self.claim_in_root(segments, Role::Errors, &owner_of_type, at, refusals)?;
-        let endpoints = self.in_root(&php_identifier(owner, Role::Endpoints, None)?);
+        let endpoints = self.in_root(&identifier_of(&self.rules, owner, Role::Endpoints, None)?);
 
         let page = if operation.paging.is_some() {
             let owner = format!("the page of operation '{id}'");
@@ -527,7 +540,7 @@ impl ApiLayout {
         at: &IrLocation,
         refusals: &mut Refusals,
     ) -> Result<String, TargetFailure> {
-        let class = self.in_root(&php_identifier(segments, role, None)?);
+        let class = self.in_root(&identifier_of(&self.rules, segments, role, None)?);
 
         Ok(self.claim(&class, owner, at, refusals))
     }
@@ -549,26 +562,34 @@ impl ApiLayout {
     }
 
     fn in_root(&self, simple_name: &str) -> String {
-        format!("{}{NAMESPACE_SEPARATOR}{simple_name}", self.namespace)
+        format!(
+            "{}{}{simple_name}",
+            self.namespace, self.rules.file.namespace_separator
+        )
     }
 
     fn in_schemas(&self, simple_name: &str) -> String {
         format!(
-            "{}{NAMESPACE_SEPARATOR}{simple_name}",
-            self.schemas_namespace
+            "{}{}{simple_name}",
+            self.schemas_namespace, self.rules.file.namespace_separator
         )
     }
 
     // The identifier of a type's name, or a refusal when the name is not one ADR 0007 builds an
     // identifier from.
-    fn type_identifier(name: &IrName, at: &IrLocation, refusals: &mut Refusals) -> Option<String> {
+    fn type_identifier(
+        &self,
+        name: &IrName,
+        at: &IrLocation,
+        refusals: &mut Refusals,
+    ) -> Option<String> {
         let Ok(role) = Role::from_str(name.role.as_str()) else {
             refusals.unknown_value(&at.below(&["role"]), name.role.as_str());
 
             return None;
         };
 
-        match checked_php_identifier(&name.segments, role, name.status) {
+        match checked_identifier_of(&self.rules, &name.segments, role, name.status) {
             Ok(identifier) => identifier,
             Err(error) => {
                 refusals.inconsistent(

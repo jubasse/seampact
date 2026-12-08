@@ -92,17 +92,16 @@ fn native_language_of(entry: &PlannedEntry) -> Option<CodeLanguage> {
 }
 
 fn no_resolver_problem(entry: &PlannedEntry, language: CodeLanguage) -> Option<CliProblem> {
-    let language_name = match language {
-        CodeLanguage::Php => return None,
-        CodeLanguage::Python => "Python",
-        CodeLanguage::Java => "Java",
-    };
+    if language == CodeLanguage::Php {
+        return None;
+    }
 
     Some(located_problem(
         NO_RESOLVER_CODE,
         format!(
-            "Target '{}' generates {language_name}, whose output namespace seampact cannot read from the project yet.",
-            entry.settings.id
+            "Target '{}' generates {}, whose output namespace seampact cannot read from the project yet.",
+            entry.settings.id,
+            language.display_name()
         ),
         "Use a target of a language seampact resolves, or wait for this language's generator to land.",
         entry_where(&entry.settings.id, None),

@@ -10,3 +10,15 @@ pub enum CodeLanguage {
     /// Java 17.
     Java,
 }
+
+impl CodeLanguage {
+    /// The language as a message writes it.
+    #[must_use]
+    pub const fn display_name(self) -> &'static str {
+        match self {
+            Self::Php => "PHP",
+            Self::Python => "Python",
+            Self::Java => "Java",
+        }
+    }
+}

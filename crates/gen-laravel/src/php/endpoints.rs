@@ -4,7 +4,7 @@
 
 use indexmap::IndexMap;
 use seampact_code_model::{
-    Declaration, Member, PhpClassFile, TypeUse, Visibility, doc_comment_of, doc_lines,
+    ClassFile, Declaration, Member, PHP, TypeUse, Visibility, doc_comment_of, doc_lines,
     interface_declaration, method, parameter,
 };
 use seampact_ir::ContractIr;
@@ -26,8 +26,8 @@ pub(crate) fn endpoints_declarations(
     ir: &ContractIr,
     kept: &KeptForms,
     names: &LaravelNames,
-) -> Result<Vec<(PhpClassFile, Declaration)>, TargetFailure> {
-    let mut interfaces: IndexMap<String, (PhpClassFile, Declaration)> = IndexMap::new();
+) -> Result<Vec<(ClassFile, Declaration)>, TargetFailure> {
+    let mut interfaces: IndexMap<String, (ClassFile, Declaration)> = IndexMap::new();
 
     for kept_operation in &kept.operations {
         let (Some(operation), Some(operation_names)) = (
@@ -40,7 +40,7 @@ pub(crate) fn endpoints_declarations(
         let (file, declaration) = interfaces
             .entry(operation_names.endpoints.clone())
             .or_insert_with(|| {
-                let file = PhpClassFile::new(&operation_names.endpoints);
+                let file = ClassFile::new(&PHP, &operation_names.endpoints);
                 let declaration =
                     interface_declaration(file.short_name(), vec![INTERFACE_DOC.to_owned()]);
 

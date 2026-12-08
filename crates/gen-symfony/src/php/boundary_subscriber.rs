@@ -3,8 +3,8 @@
 //! each operation, and tells the runtime which attributes and checks the api has.
 
 use seampact_code_model::{
-    Argument, Declaration, Expression, InterpolatedPart, MatchArm, Modifier, PhpClassFile, TypeUse,
-    class_declaration, class_members, doc_lines, exported, instance, parameter,
+    Argument, ClassFile, Declaration, Expression, InterpolatedPart, MatchArm, Modifier, PHP,
+    TypeUse, class_declaration, class_members, doc_lines, exported, instance, parameter,
 };
 use seampact_family_php::BootCheckSwitches;
 use seampact_target::TargetFailure;
@@ -27,8 +27,8 @@ pub(crate) fn boundary_subscriber_declaration(
     operations: &[PlacedOperation<'_>],
     boot_check: Option<BootCheckSwitches>,
     parent_class: &str,
-) -> Result<(PhpClassFile, Declaration), TargetFailure> {
-    let mut file = PhpClassFile::new(names.class_of(ClassRole::Boundary)?);
+) -> Result<(ClassFile, Declaration), TargetFailure> {
+    let mut file = ClassFile::new(&PHP, names.class_of(ClassRole::Boundary)?);
     let mut declaration = class_declaration(
         file.short_name(),
         doc_lines(&format!(

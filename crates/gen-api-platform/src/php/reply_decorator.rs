@@ -2,10 +2,10 @@
 //! the api's contract class and id, and the runtime base writes the reply of a generated result.
 
 use seampact_code_model::{
-    Modifier, PhpClassFile, TypeUse, class_declaration, class_members, doc_lines, exported,
+    ClassFile, Modifier, PHP, TypeUse, class_declaration, class_members, doc_lines, exported,
 };
 use seampact_gen_symfony::{
-    ClassFile, ClassRole, FlavourInput, class_name_of, exclude_attribute, protected_returning,
+    ClassRole, FlavourInput, GeneratedClass, class_name_of, exclude_attribute, protected_returning,
     string_type,
 };
 use seampact_target::TargetFailure;
@@ -19,9 +19,9 @@ use crate::php::{ApiPlatformPlacement, runtime_class};
 /// [`TargetFailure::Internal`] for a runtime class the runtime lacks.
 pub(crate) fn reply_decorator_declaration(
     input: &FlavourInput<'_, ApiPlatformPlacement>,
-) -> Result<ClassFile, TargetFailure> {
+) -> Result<GeneratedClass, TargetFailure> {
     let names = input.names;
-    let mut file = PhpClassFile::new(input.claimed.reply_decorator_class());
+    let mut file = ClassFile::new(&PHP, input.claimed.reply_decorator_class());
     let mut declaration = class_declaration(
         file.short_name(),
         doc_lines(&format!(

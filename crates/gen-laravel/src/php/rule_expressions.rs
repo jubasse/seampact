@@ -2,7 +2,7 @@
 //! `var_export` strings, and the arrays that hold them (`MemberRules.php`, `FormRequests.php`).
 
 use seampact_code_model::{
-    Argument, ArrayEntry, ArrayLayout, Expression, PhpClassFile, dumped, exported, instance,
+    Argument, ArrayEntry, ArrayLayout, ClassFile, Expression, dumped, exported, instance,
     static_member, variable,
 };
 use seampact_target::TargetFailure;
@@ -19,7 +19,7 @@ const MAX_SMALL_INTEGER_DIGITS: usize = 18;
 /// The `contractRules()` array: each rule key and its rules, one per line.
 pub(super) fn rules_array(
     plan: &RulePlan,
-    file: &mut PhpClassFile,
+    file: &mut ClassFile,
     names: &LaravelNames,
 ) -> Result<Expression, TargetFailure> {
     let mut entries = Vec::with_capacity(plan.rules.len());
@@ -77,7 +77,7 @@ pub(super) fn native_names_array(plan: &RulePlan) -> Expression {
 
 fn rule_expression(
     spec: &RuleSpec,
-    file: &mut PhpClassFile,
+    file: &mut ClassFile,
     names: &LaravelNames,
 ) -> Result<Expression, TargetFailure> {
     match spec {
@@ -90,7 +90,7 @@ fn rule_expression(
 
 fn generated_expression(
     rule: &GeneratedRule,
-    file: &mut PhpClassFile,
+    file: &mut ClassFile,
     names: &LaravelNames,
 ) -> Result<Expression, TargetFailure> {
     let mut writer = RuleWriter { file, names };
@@ -203,7 +203,7 @@ fn generated_expression(
 
 // What claims the runtime class names in the file while a rule is written.
 struct RuleWriter<'file, 'names> {
-    file: &'file mut PhpClassFile,
+    file: &'file mut ClassFile,
     names: &'names LaravelNames,
 }
 

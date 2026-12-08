@@ -4,7 +4,7 @@
 
 use indexmap::IndexMap;
 use seampact_code_model::{
-    Declaration, Member, PhpClassFile, TypeUse, Visibility, doc_lines, interface_declaration,
+    ClassFile, Declaration, Member, PHP, TypeUse, Visibility, doc_lines, interface_declaration,
     method, parameter,
 };
 
@@ -19,8 +19,8 @@ const INPUT_PARAMETER: &str = "input";
 pub(crate) fn endpoints_declarations(
     names: &SymfonyNames,
     operations: &[PlacedOperation<'_>],
-) -> Vec<(PhpClassFile, Declaration)> {
-    let mut interfaces: IndexMap<String, (PhpClassFile, Declaration)> = IndexMap::new();
+) -> Vec<(ClassFile, Declaration)> {
+    let mut interfaces: IndexMap<String, (ClassFile, Declaration)> = IndexMap::new();
 
     for placed in operations {
         let operation = placed.operation;
@@ -30,7 +30,7 @@ pub(crate) fn endpoints_declarations(
         let (file, declaration) = interfaces
             .entry(operation_names.endpoints.clone())
             .or_insert_with(|| {
-                let file = PhpClassFile::new(&operation_names.endpoints);
+                let file = ClassFile::new(&PHP, &operation_names.endpoints);
                 let declaration =
                     interface_declaration(file.short_name(), doc_lines(INTERFACE_DOC));
 

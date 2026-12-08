@@ -3,14 +3,14 @@
 //! handler, which the endpoints interface names.
 
 use seampact_code_model::{
-    Argument, Expression, InterpolatedPart, Modifier, Parameter, PhpClassFile, Statement, TypeUse,
-    Visibility, call_on, class_declaration, class_members, doc_lines, exported, instance,
+    Argument, ClassFile, Expression, InterpolatedPart, Modifier, PHP, Parameter, Statement,
+    TypeUse, Visibility, call_on, class_declaration, class_members, doc_lines, exported, instance,
     member_of, method, parameter, variable,
 };
 use seampact_diagnostics::InternalError;
 use seampact_gen_symfony::{
-    ClassFile, ClassRole, FlavourInput, PlacedOperation, exclude_attribute, protected_returning,
-    string_type,
+    ClassRole, FlavourInput, GeneratedClass, PlacedOperation, exclude_attribute,
+    protected_returning, string_type,
 };
 use seampact_target::TargetFailure;
 
@@ -30,7 +30,7 @@ const OBJECT_TYPE: &str = "object";
 /// names.
 pub(crate) fn processor_declarations(
     input: &FlavourInput<'_, ApiPlatformPlacement>,
-) -> Result<Vec<ClassFile>, TargetFailure> {
+) -> Result<Vec<GeneratedClass>, TargetFailure> {
     input
         .operations
         .iter()
@@ -41,7 +41,7 @@ pub(crate) fn processor_declarations(
 fn processor_declaration(
     input: &FlavourInput<'_, ApiPlatformPlacement>,
     placed: &PlacedOperation<'_>,
-) -> Result<ClassFile, TargetFailure> {
+) -> Result<GeneratedClass, TargetFailure> {
     let operation_id = placed.operation.id.as_str();
     let names = input.names;
     let operation_names = names.layout.operation(operation_id).ok_or_else(|| {
@@ -49,7 +49,7 @@ fn processor_declaration(
             "The operation '{operation_id}' has no PHP names; it is not a kept operation."
         ))
     })?;
-    let mut file = PhpClassFile::new(input.claimed.processor_class(operation_id)?);
+    let mut file = ClassFile::new(&PHP, input.claimed.processor_class(operation_id)?);
     let mut declaration = class_declaration(
         file.short_name(),
         doc_lines(&format!(

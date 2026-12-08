@@ -17,9 +17,9 @@ use crate::api_declarations::declaration_parts::{
 use crate::api_declarations::file_names::{FileNames, UnimportedNames, class_type};
 use crate::api_declarations::{Builder, DeclarationRole, IdentityPart};
 use crate::api_layout::IdentityClasses;
-use crate::php_class_file::PhpClassFile;
-use crate::php_names::php_member_identifier;
-use crate::php_types::php_property_type;
+use crate::class_file::ClassFile;
+use crate::identifier_names::member_identifier_of;
+use crate::languages::php_property_type;
 use crate::tree::{Expression, Member, Method, TypeUse, Visibility};
 
 const CREDENTIALS_DEBUG_DOC: &str =
@@ -40,7 +40,7 @@ impl Builder<'_> {
 
     fn hook_declaration(&mut self, identity: &str, classes: &IdentityClasses) {
         let idioms = self.input.idioms;
-        let mut file = PhpClassFile::new(&classes.hook);
+        let mut file = ClassFile::new(self.input.rules, &classes.hook);
         let mut declaration = interface_declaration(file.short_name(), Vec::new());
 
         declaration.extends = vec![class_type(&mut file, idioms.authenticate_hook)];
@@ -65,7 +65,7 @@ impl Builder<'_> {
     }
 
     fn credentials_declaration(&mut self, identity: &str, classes: &IdentityClasses) {
-        let file = PhpClassFile::new(&classes.credentials);
+        let file = ClassFile::new(self.input.rules, &classes.credentials);
         let mut declaration = final_readonly_class(
             file.short_name(),
             vec![format!(
@@ -76,7 +76,8 @@ impl Builder<'_> {
         let mut entries = Vec::new();
 
         for scheme in schemes_of(self.input.ir, self.input.kept, identity) {
-            let Ok(Some(member)) = php_member_identifier(scheme.as_str(), None) else {
+            let Ok(Some(member)) = member_identifier_of(self.input.rules, scheme.as_str(), None)
+            else {
                 self.refusals.inconsistent(
                     "scheme.no-segment",
                     &format!("The scheme '{scheme}' yields no name segment"),
@@ -121,14 +122,14 @@ impl Builder<'_> {
         identity: &str,
         classes: &IdentityClasses,
     ) -> Result<(), TargetFailure> {
-        let interface_file = PhpClassFile::new(&classes.principal_members);
+        let interface_file = ClassFile::new(self.input.rules, &classes.principal_members);
         let mut interface = interface_declaration(
             interface_file.short_name(),
             vec![format!(
                 "The principal members of identity '{identity}' the boundary reads; its authenticate hook returns an object implementing it."
             )],
         );
-        let mut file = PhpClassFile::new(&classes.principal);
+        let mut file = ClassFile::new(self.input.rules, &classes.principal);
         let mut declaration = final_readonly_class(
             file.short_name(),
             vec![format!(
@@ -158,7 +159,11 @@ impl Builder<'_> {
         let mut sensitive = Vec::new();
 
         for (property, at) in properties {
-            let Some(member) = php_member_identifier(&property.name, property.code_name.as_ref())?
+            let Some(member) = member_identifier_of(
+                self.input.rules,
+                &property.name,
+                property.code_name.as_ref(),
+            )?
             else {
                 self.refusals.inconsistent(
                     "property.no-segment",

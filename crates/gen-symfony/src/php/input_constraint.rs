@@ -3,8 +3,8 @@
 //! input.
 
 use seampact_code_model::{
-    Argument, ArrayEntry, ArrayLayout, Declaration, Expression, Modifier, PhpClassFile, Statement,
-    TypeUse, Visibility, class_declaration, class_members, exported, instance, method,
+    Argument, ArrayEntry, ArrayLayout, ClassFile, Declaration, Expression, Modifier, PHP,
+    Statement, TypeUse, Visibility, class_declaration, class_members, exported, instance, method,
     named_argument as named, static_call, static_member,
 };
 use seampact_ir::{ContractIr, Operation};
@@ -45,14 +45,14 @@ pub(crate) struct InputConstraintInput<'run> {
 pub(crate) fn input_constraint_declarations(
     input: &InputConstraintInput<'_>,
     refusals: &mut Refusals,
-) -> Result<Vec<(PhpClassFile, Declaration)>, TargetFailure> {
+) -> Result<Vec<(ClassFile, Declaration)>, TargetFailure> {
     let names = input.names;
     let operation_id = input.operation.id.as_str();
     let (constraint_class, validator_class) = names.input_constraint(operation_id)?;
     let plan =
         InputPlanner::new(input.ir, input.rules, refusals).plan(input.operation, input.at)?;
 
-    let mut constraint_file = PhpClassFile::new(constraint_class);
+    let mut constraint_file = ClassFile::new(&PHP, constraint_class);
     let constraint_parent = constraint_file.type_name(&names.runtime("InputConstraint")?);
     let mut constraint = class_declaration(
         constraint_file.short_name(),
@@ -64,7 +64,7 @@ pub(crate) fn input_constraint_declarations(
 
     constraint.extends = vec![TypeUse::named(&constraint_parent)];
 
-    let mut validator_file = PhpClassFile::new(validator_class);
+    let mut validator_file = ClassFile::new(&PHP, validator_class);
     let validator_parent = validator_file.type_name(&names.runtime("InputConstraintValidator")?);
     let shape_type = validator_file.type_name(&names.runtime("InputShape")?);
     let shape = ShapeWriter {
@@ -101,7 +101,7 @@ pub(crate) fn input_constraint_declarations(
 
 // Writes the plan as `new InputShape(...)`, naming each class through the validator's file.
 struct ShapeWriter<'run> {
-    file: &'run mut PhpClassFile,
+    file: &'run mut ClassFile,
     names: &'run SymfonyNames,
 }
 

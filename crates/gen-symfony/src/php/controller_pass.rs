@@ -4,7 +4,7 @@
 
 use indexmap::IndexSet;
 use seampact_code_model::{
-    BinaryOperator, Declaration, Expression, LogicalOperator, Modifier, PhpClassFile, Statement,
+    BinaryOperator, ClassFile, Declaration, Expression, LogicalOperator, Modifier, PHP, Statement,
     TypeUse, Visibility, call_on, class_declaration, class_members, doc_lines, dumped,
     function_call, method, parameter, public_constant, self_constant, variable,
 };
@@ -29,8 +29,8 @@ const CONTROLLER_TAG: &str = "controller.service_arguments";
 pub(crate) fn controller_pass_declaration(
     names: &SymfonyNames,
     operations: &[PlacedOperation<'_>],
-) -> Result<(PhpClassFile, Declaration), TargetFailure> {
-    let mut file = PhpClassFile::new(names.class_of(ClassRole::ControllerPass)?);
+) -> Result<(ClassFile, Declaration), TargetFailure> {
+    let mut file = ClassFile::new(&PHP, names.class_of(ClassRole::ControllerPass)?);
     let mut declaration = class_declaration(
         file.short_name(),
         doc_lines(PASS_DOC),

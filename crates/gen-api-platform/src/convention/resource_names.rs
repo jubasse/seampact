@@ -2,7 +2,7 @@
 //! after its endpoints interface, the processor after the operation's input, and the resource's
 //! short name is the item schema its success responses name, else the resource's own name.
 
-use seampact_code_model::short_name_of;
+use seampact_code_model::{PHP, short_name_of};
 use seampact_ir::{Operation, TypeUse};
 
 const ENDPOINTS_SUFFIX: &str = "Endpoints";
@@ -12,13 +12,13 @@ const SUCCESS_STATUSES: std::ops::Range<i64> = 200..300;
 /// The name of the resource of the endpoints interface `endpoints`: its short name without
 /// `Endpoints`.
 pub(crate) fn resource_group_name(endpoints: &str) -> String {
-    without_suffix(short_name_of(endpoints), ENDPOINTS_SUFFIX)
+    without_suffix(short_name_of(&PHP, endpoints), ENDPOINTS_SUFFIX)
 }
 
 /// The name of the processor of an operation whose input class is `input_class`: its short name
 /// without `Input`.
 pub(crate) fn processor_name(input_class: &str) -> String {
-    without_suffix(short_name_of(input_class), INPUT_SUFFIX)
+    without_suffix(short_name_of(&PHP, input_class), INPUT_SUFFIX)
 }
 
 /// The API Platform short name of the resource of `endpoints` that serves `operations`: the
