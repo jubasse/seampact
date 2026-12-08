@@ -235,6 +235,10 @@ pub enum ArrayLayout {
     /// One line, always, whatever its width, with no trailing comma: an array written inside code
     /// rather than dumped as a value.
     Inline,
+    /// As PHP's `var_export` writes it: `array (`, each entry on a line two spaces in as
+    /// `key => value,` with its integer key written, then `)`. Its values are scalars, since
+    /// `var_export` writes a nested array differently.
+    Exported,
 }
 
 /// An argument of a call, a creation or an attribute; named when `name` is present.

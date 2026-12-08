@@ -3,8 +3,8 @@
 //! routes and config scripts use.
 
 use seampact_code_model::{
-    Argument, ArrayEntry, ArrayLayout, Constant, Declaration, DeclarationKind, Expression, Item,
-    PHP, SourceFile, Statement, Visibility, print_expression, print_source_file,
+    Argument, ArrayEntry, ArrayLayout, Attribute, Constant, Declaration, DeclarationKind,
+    Expression, Item, PHP, SourceFile, Statement, Visibility, print_expression, print_source_file,
 };
 
 fn text(value: &str) -> Expression {
@@ -318,4 +318,111 @@ fn a_script_prints_its_statements_at_the_top_level_with_a_loop() {
         print_source_file(&file, &PHP),
         "<?php\n\ndeclare(strict_types=1);\n\n// The routes.\nforeach (self::ROUTES as $route) {\n    register($route);\n}\n"
     );
+}
+
+#[test]
+fn an_exported_array_is_var_export_with_its_keys_written() {
+    let controllers = Expression::Array {
+        layout: ArrayLayout::Exported,
+        entries: vec![
+            ArrayEntry::listed(Expression::ExportedString("a.b".to_owned())),
+            ArrayEntry::listed(Expression::ExportedString("it's".to_owned())),
+        ],
+    };
+
+    assert_eq!(
+        print_expression(&controllers, &PHP),
+        "array (\n  0 => 'a.b',\n  1 => 'it\\'s',\n)"
+    );
+}
+
+#[test]
+fn a_value_over_several_lines_stays_inside_its_one_per_line_entry() {
+    let operations = Expression::Array {
+        layout: ArrayLayout::OnePerLine,
+        entries: vec![ArrayEntry::listed(Expression::NewOnePerLine {
+            class: "Get".to_owned(),
+            arguments: vec![Argument {
+                name: Some("name".to_owned()),
+                value: text("a"),
+            }],
+        })],
+    };
+
+    assert_eq!(
+        print_expression(&operations, &PHP),
+        "[\n    new Get(\n        name: 'a',\n    ),\n]"
+    );
+}
+
+// The class line a declaration holding `attribute` prints.
+fn attribute_lines(attribute: Attribute) -> String {
+    let declaration = Declaration {
+        kind: DeclarationKind::Class,
+        name: "C".to_owned(),
+        doc: Vec::new(),
+        attributes: vec![attribute],
+        visibility: None,
+        modifiers: Vec::new(),
+        extends: Vec::new(),
+        implements: Vec::new(),
+        members: Vec::new(),
+    };
+    let file = SourceFile {
+        namespace: None,
+        doc: Vec::new(),
+        import_groups: Vec::new(),
+        items: vec![Item::Declaration(declaration)],
+    };
+    let printed = print_source_file(&file, &PHP);
+
+    printed
+        .split_once("declare(strict_types=1);\n\n")
+        .map(|(_, rest)| rest.to_owned())
+        .unwrap_or_default()
+}
+
+fn named(name: &str, value: Expression) -> Argument {
+    Argument {
+        name: Some(name.to_owned()),
+        value,
+    }
+}
+
+#[test]
+fn an_attribute_of_several_arguments_wraps_when_one_holds_a_newline_or_the_line_is_long() {
+    let short = Attribute {
+        name: "Resource".to_owned(),
+        arguments: vec![named("a", text("x")), named("b", text("y"))],
+    };
+    let with_newline = Attribute {
+        name: "Resource".to_owned(),
+        arguments: vec![
+            named("a", text("x")),
+            named(
+                "b",
+                Expression::Array {
+                    layout: ArrayLayout::OnePerLine,
+                    entries: vec![ArrayEntry::listed(text("y"))],
+                },
+            ),
+        ],
+    };
+    let long = Attribute {
+        name: "Resource".to_owned(),
+        arguments: vec![
+            named("a", text(&"x".repeat(80))),
+            named("b", text(&"y".repeat(40))),
+        ],
+    };
+
+    assert_eq!(
+        attribute_lines(short),
+        "#[Resource(a: 'x', b: 'y')]\nclass C\n{\n}\n"
+    );
+    assert_eq!(
+        attribute_lines(with_newline),
+        "#[Resource(\n    a: 'x',\n    b: [\n        'y',\n    ],\n)]\nclass C\n{\n}\n"
+    );
+    assert!(attribute_lines(long).starts_with("#[Resource(\n    a: 'xxx"));
 }
