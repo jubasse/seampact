@@ -7,8 +7,8 @@ use seampact_family_php::{
 use seampact_json::JsonValue;
 use seampact_plan::server_forms::Delivery;
 use seampact_target::{
-    ArtefactSet, BasePathRouting, CompatibilityKey, GenerateRequest, Generated, GeneratedFile,
-    Generator, Refused, TargetDefinition, TargetFailure, TargetId,
+    ArtefactSet, BasePathRouting, CodeLanguage, CompatibilityKey, GenerateRequest, Generated,
+    GeneratedFile, Generator, Refused, TargetDefinition, TargetFailure, TargetId,
 };
 use seampact_target_testing::{TestResult, reference_ir};
 
@@ -19,7 +19,7 @@ fn write_the_namespace(input: &PhpGenerateInput<'_>) -> Result<Generated, Target
     Ok(Generated {
         files: vec![GeneratedFile {
             path: "namespace.txt".to_owned(),
-            contents: input.input.psr4_namespace.unwrap_or_default().to_owned(),
+            contents: input.input.output_namespace.unwrap_or_default().to_owned(),
         }],
         warnings: Vec::new(),
     })
@@ -63,7 +63,10 @@ fn the_metadata_is_a_server_over_the_http_operation_kind_with_the_php_artefacts(
     assert_eq!(metadata.ir_support.kinds, ["httpOperation"]);
     assert_eq!(
         metadata.compatibility,
-        Some(CompatibilityKey::Php("seampact/laravel"))
+        Some(CompatibilityKey::Native {
+            language: CodeLanguage::Php,
+            package: "seampact/laravel"
+        })
     );
     assert_eq!(artefacts, ["bootCheck", "accessHooks", "routeHelpers"]);
     assert_eq!(metadata.refusal_codes.own, Some(OWN_CODES));
@@ -124,7 +127,7 @@ fn a_run_with_nothing_refused_reaches_the_rows_generate_with_its_namespace() -> 
         &SERVER,
         &GenerateRequest::new(&ir)
             .with_artefacts(&everything)
-            .with_psr4_namespace(Some("App\\Generated")),
+            .with_output_namespace(Some("App\\Generated")),
     )?;
 
     assert_eq!(generated.files[0].contents, "App\\Generated");

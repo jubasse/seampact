@@ -33,7 +33,7 @@ impl TargetDefinition for PhpServer {
         let plan = refusal_gate(php_generate_prelude(
             self.framework,
             input,
-            input.psr4_namespace,
+            input.output_namespace,
         )?)?;
 
         (self.framework.row.generate)(&PhpGenerateInput { input, plan: &plan })

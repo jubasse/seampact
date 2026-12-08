@@ -6,6 +6,7 @@
 //! [`refuse_unknown_value_at`] or [`refuse_inconsistent_ir`].
 
 mod artefacts;
+mod code_language;
 mod compatibility;
 mod descriptors;
 mod framework_route_check;
@@ -37,6 +38,7 @@ pub use artefacts::{
     ArtefactDeclaration, ArtefactDefault, ArtefactId, ArtefactSet, MissingNeed,
     NATIVE_DOCS_ARTEFACT, artefact_declaration_problems, refuse_undeclared_artefacts,
 };
+pub use code_language::CodeLanguage;
 pub use compatibility::{
     CompatibilityError, CompatibilityKey, CompatibilityMatrix, FirstPartyProvider,
     FrameworkSupport, IncompatibleMajor, LibrarySelector, LibrarySupport,
