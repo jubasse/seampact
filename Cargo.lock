@@ -2115,6 +2115,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "seampact-gen-api-platform"
+version = "2.0.0-alpha.1"
+dependencies = [
+ "indexmap",
+ "seampact-code-model",
+ "seampact-diagnostics",
+ "seampact-family-php",
+ "seampact-gen-symfony",
+ "seampact-ir",
+ "seampact-plan",
+ "seampact-target",
+]
+
+[[package]]
 name = "seampact-gen-class-validator"
 version = "2.0.0-alpha.1"
 dependencies = [
@@ -2362,6 +2376,7 @@ dependencies = [
  "seampact-family-node-server",
  "seampact-gen-adonis",
  "seampact-gen-angular",
+ "seampact-gen-api-platform",
  "seampact-gen-class-validator",
  "seampact-gen-fastify",
  "seampact-gen-fetch",

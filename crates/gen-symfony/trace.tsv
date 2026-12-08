@@ -68,7 +68,7 @@ src/convention/constraint_plan.rs#holds_objects	php/symfony/src/SchemaConstraint
 -	php/symfony/src/SymfonyGenerator.php#SymfonyGenerator.__construct	skip: the row is the target's static data
 -	php/symfony/src/SymfonyGenerator.php#SymfonyGenerator.irSupport	skip: the row's metadata declares it
 -	php/symfony/src/SymfonyGenerator.php#SymfonyGenerator.handlerWarnings	skip: handler_form_warnings of the plan crate, called by generate_symfony
-src/generate.rs#generate_symfony	php/symfony/src/SymfonyGenerator.php#SymfonyGenerator.generate
+src/generate.rs#generate_with_flavour	php/symfony/src/SymfonyGenerator.php#SymfonyGenerator.generate
 -	php/symfony/src/SymfonyPlacement.php#SymfonyPlacement.__construct	skip: SymfonyNames::claim builds the names
 src/php/names.rs#claim	php/symfony/src/SymfonyPlacement.php#SymfonyPlacement.layout
 src/generate.rs#boundary_names_of	php/symfony/src/SymfonyPlacement.php#SymfonyPlacement.contractClass

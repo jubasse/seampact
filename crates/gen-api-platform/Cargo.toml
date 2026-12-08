@@ -1,0 +1,21 @@
+[package]
+name = "seampact-gen-api-platform"
+description = "The API Platform target: the resources, the processors and the reply decorator beside the Symfony placement."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+indexmap.workspace = true
+seampact-code-model.workspace = true
+seampact-diagnostics.workspace = true
+seampact-family-php.workspace = true
+seampact-gen-symfony.workspace = true
+seampact-ir.workspace = true
+seampact-plan.workspace = true
+seampact-target.workspace = true
+
+[lints]
+workspace = true

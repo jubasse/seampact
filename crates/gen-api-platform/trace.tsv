@@ -1,0 +1,32 @@
+-	php/api-platform/src/ApiPlatformFlavour.php#ApiPlatformFlavour.__construct	skip: the claimed placement is the flavour's `Claimed` type, handed back to its functions
+-	php/api-platform/src/ApiPlatformFlavour.php#ApiPlatformFlavour.target	skip: the target id is the id of the framework row
+-	php/api-platform/src/ApiPlatformFlavour.php#ApiPlatformFlavour.package	skip: the package is the compatibility package of the framework row
+-	php/api-platform/src/ApiPlatformFlavour.php#ApiPlatformFlavour.boundaryParent	skip: the `boundary_parent` field of the flavour holds it
+-	php/api-platform/src/ApiPlatformFlavour.php#ApiPlatformFlavour.refusesInputRules	skip: the `input_rules` field of the flavour holds it
+-	php/api-platform/src/ApiPlatformFlavour.php#ApiPlatformFlavour.frameworkRouteControllers	skip: the `framework_route_controllers` field of the flavour holds it
+src/target.rs#api_platform_files	php/api-platform/src/ApiPlatformFlavour.php#ApiPlatformFlavour.files
+src/php/bundle_services.rs#bundle_services	php/api-platform/src/ApiPlatformFlavour.php#ApiPlatformFlavour.bundleStatements
+src/php/bundle_services.rs#reply_decorator	php/api-platform/src/ApiPlatformFlavour.php#ApiPlatformFlavour.replyDecorator
+src/php/bundle_services.rs#metadata_check	php/api-platform/src/ApiPlatformFlavour.php#ApiPlatformFlavour.metadataCheck
+src/php/placement.rs#claim_placement	php/api-platform/src/ApiPlatformFlavour.php#ApiPlatformFlavour.namesOf
+-	php/api-platform/src/ApiPlatformGenerator.php#ApiPlatformGenerator.__construct	skip: the Symfony generation is `generate_with_flavour`, called with the flavour
+-	php/api-platform/src/ApiPlatformGenerator.php#ApiPlatformGenerator.irSupport	skip: the metadata of the PHP server library answers the IR support
+-	php/api-platform/src/ApiPlatformGenerator.php#ApiPlatformGenerator.handlerWarnings	skip: handler_form_warnings runs inside generate_with_flavour
+src/target.rs#generate_api_platform	php/api-platform/src/ApiPlatformGenerator.php#ApiPlatformGenerator.generate
+src/php/placement.rs#claim_placement	php/api-platform/src/ApiPlatformPlacement.php#ApiPlatformPlacement.__construct
+src/php/placement.rs#groups	php/api-platform/src/ApiPlatformPlacement.php#ApiPlatformPlacement.groups
+-	php/api-platform/src/ApiPlatformPlacement.php#ApiPlatformPlacement.resourceClass	skip: each group of the placement carries its resource class
+src/php/placement.rs#processor_class	php/api-platform/src/ApiPlatformPlacement.php#ApiPlatformPlacement.processorClass
+src/convention/resource_names.rs#resource_short_name	php/api-platform/src/ApiPlatformPlacement.php#ApiPlatformPlacement.shortName
+src/convention/resource_names.rs#resource_group_name	php/api-platform/src/ApiPlatformPlacement.php#ApiPlatformPlacement.groupName
+src/convention/resource_names.rs#processor_name	php/api-platform/src/ApiPlatformPlacement.php#ApiPlatformPlacement.operationName
+-	php/api-platform/src/OperationSwitches.php#OperationSwitches.__construct	skip: a private constructor that keeps the class from being created
+-	php/api-platform/src/ProcessorFile.php#ProcessorFile.__construct	skip: the placement is the input of processor_declarations
+src/php/processor.rs#processor_declaration	php/api-platform/src/ProcessorFile.php#ProcessorFile.file
+-	php/api-platform/src/ReplyDecoratorFile.php#ReplyDecoratorFile.__construct	skip: the placement is the input of reply_decorator_declaration
+src/php/reply_decorator.rs#reply_decorator_declaration	php/api-platform/src/ReplyDecoratorFile.php#ReplyDecoratorFile.file
+-	php/api-platform/src/ResourceFile.php#ResourceFile.__construct	skip: the placement, the routes and the indentation are the input of resource_declarations
+src/php/resource.rs#resource_declaration	php/api-platform/src/ResourceFile.php#ResourceFile.file
+src/php/resource.rs#operation_expression	php/api-platform/src/ResourceFile.php#ResourceFile.operation
+-	php/api-platform/src/ResourceFile.php#ResourceFile.indent	skip: the code model's printer indents the operations
+src/php/resource.rs#uri_variables	php/api-platform/src/ResourceFile.php#ResourceFile.uriVariables

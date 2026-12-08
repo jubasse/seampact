@@ -3,16 +3,15 @@
 //! each operation, and tells the runtime which attributes and checks the api has.
 
 use seampact_code_model::{
-    Argument, Declaration, Expression, InterpolatedPart, MatchArm, Modifier, PhpClassFile,
-    Statement, TypeUse, Visibility, class_declaration, class_members, doc_lines, exported,
-    instance, method, parameter,
+    Argument, Declaration, Expression, InterpolatedPart, MatchArm, Modifier, PhpClassFile, TypeUse,
+    class_declaration, class_members, doc_lines, exported, instance, parameter,
 };
 use seampact_family_php::BootCheckSwitches;
 use seampact_target::TargetFailure;
 
 use crate::convention::ClassRole;
 use crate::php::names::{PlacedOperation, SymfonyNames};
-use crate::php::syntax::{class_name_of, exclude_attribute, string_type};
+use crate::php::syntax::{class_name_of, exclude_attribute, protected_returning, string_type};
 
 const CONSTRAINT_CLASS: &str = "Symfony\\Component\\Validator\\Constraint";
 const LOGIC_EXCEPTION: &str = "\\LogicException";
@@ -120,19 +119,4 @@ pub(crate) fn boundary_subscriber_declaration(
     );
 
     Ok((file, declaration))
-}
-
-fn protected_returning(
-    name: &str,
-    returns: TypeUse,
-    value: Expression,
-) -> seampact_code_model::Method {
-    method(
-        name,
-        Visibility::Protected,
-        Vec::new(),
-        Vec::new(),
-        Some(returns),
-        Some(vec![Statement::Return(Some(value))]),
-    )
 }

@@ -19,6 +19,6 @@ pub use flavour::{ClassFile, FlavourClaim, FlavourInput, SymfonyFlavour};
 pub use generate::generate_with_flavour;
 pub use php::{
     InputRulesSupport, PlacedOperation, SymfonyNames, chained, class_name_of, exclude_attribute,
-    inline, service_set, string_type,
+    inline, protected_returning, service_set, string_type,
 };
 pub use target::{SYMFONY, SYMFONY_FRAMEWORK, SYMFONY_ROW};

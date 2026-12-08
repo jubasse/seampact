@@ -29,4 +29,7 @@ pub use names::{InputRulesSupport, PlacedOperation, SymfonyNames};
 pub(crate) use route_loader::{LoaderDefaults, route_loader_declaration};
 pub(crate) use schema_constraints::add_schema_constraints;
 pub(crate) use settings::settings_declaration;
-pub use syntax::{chained, class_name_of, exclude_attribute, inline, service_set, string_type};
+pub use syntax::{
+    chained, class_name_of, exclude_attribute, inline, protected_returning, service_set,
+    string_type,
+};
