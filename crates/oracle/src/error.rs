@@ -53,12 +53,17 @@ pub enum OracleError {
         /// What selects nothing.
         problem: String,
     },
-    /// The thread that watches the per-fixture time limit could not be started.
-    #[error("cannot start the time limit watcher: {source}")]
+    /// A thread of the run (the time limit watcher, a tool worker) could not be started.
+    #[error("cannot start a thread: {source}")]
     Thread {
         /// The I/O failure.
         source: std::io::Error,
     },
+    /// A tool worker thread panicked: the run has no verdict.
+    #[error(
+        "a tool worker thread panicked: rerun with --tool to find the tool, then report the bug"
+    )]
+    WorkerPanicked,
     /// The differences file is invalid.
     #[error("{path} is invalid:\n{}", problems.iter().map(|problem| format!("  {problem}")).collect::<Vec<_>>().join("\n"))]
     InvalidDifferences {

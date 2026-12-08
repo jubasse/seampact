@@ -1,11 +1,14 @@
 //! One tool run: every selected tool case run by a [`ToolSubject`] and compared with its expected
 //! files under the intended differences, one tally per tool.
 
+use std::num::NonZeroUsize;
+
 use camino::{Utf8Path, Utf8PathBuf};
 use seampact_json::JsonValue;
 
 use crate::differences::{DIFFERENCES_FILE, read_differences};
 use crate::expected::files_below;
+use crate::job_threads::run_in_job_order;
 use crate::matcher::{ComparedFile, DifferenceLedger, MatchOutcome};
 use crate::tool_discovery::{ToolCaseKind, ToolCasePath, discover_tool_cases};
 use crate::tool_outputs::{
@@ -44,46 +47,79 @@ const DIFF_TABLE_CASE: &str = "diff-table";
 
 /// Runs every selected tool case of the repository at `repository_root` with `subject`.
 ///
+/// The tools run on at most `thread_cap` threads; the verdict is the one a run tool after tool
+/// gives.
+///
 /// # Errors
 ///
-/// When a case file or an expected file cannot be read or has another shape, or a CLI case's run
-/// root cannot be prepared.
+/// When a case file or an expected file cannot be read or has another shape, a CLI case's run
+/// root cannot be prepared, or a worker thread cannot start or panicked.
 pub fn run_tools(
     repository_root: &Utf8Path,
     selection: &ToolSelection,
     subject: &dyn ToolSubject,
+    thread_cap: NonZeroUsize,
 ) -> Result<ToolVerdict, OracleError> {
     let differences = read_differences(repository_root, &repository_root.join(DIFFERENCES_FILE))?;
     let cases = discover_tool_cases(repository_root)?;
-    let mut run = ToolRun {
-        repository_root,
-        case_glob: selection.case_glob.as_ref(),
-        subject,
-        ledger: DifferenceLedger::new(differences.differences),
-        verdict: ToolVerdict::default(),
-    };
+    let ledger = DifferenceLedger::new(differences.differences);
+    let tools: Vec<Tool> = Tool::ALL
+        .into_iter()
+        .filter(|tool| selection.tool.is_none_or(|selected| selected == *tool))
+        .collect();
 
-    for tool in Tool::ALL {
-        if selection.tool.is_some_and(|selected| selected != tool) {
-            continue;
-        }
+    let finished = run_in_job_order(
+        &tools,
+        thread_cap,
+        |&tool| start_rank(tool),
+        |&tool| {
+            let mut run = ToolRun {
+                repository_root,
+                case_glob: selection.case_glob.as_ref(),
+                subject,
+                ledger: ledger.clone(),
+                verdict: ToolVerdict::default(),
+            };
+            let mut tally = ToolTally::new(tool);
 
-        let mut tally = ToolTally::new(tool);
+            run.run_tool(&mut tally, &cases)?;
 
-        run.run_tool(&mut tally, &cases)?;
-        run.verdict.tallies.push(tally);
+            Ok::<_, OracleError>((tally, run))
+        },
+    )?;
+
+    // Each tool ran on its own copy of the ledger and the verdict; they join in tool order.
+    let mut ledger = ledger;
+    let mut verdict = ToolVerdict::default();
+
+    for tool_run in finished {
+        let (tally, run) = tool_run?;
+
+        ledger.absorb(run.ledger);
+        verdict.absorb(tally, run.verdict);
     }
 
-    let stale: Vec<String> = run
-        .ledger
+    let stale: Vec<String> = ledger
         .stale_ids()
         .into_iter()
         .map(|id| format!("difference {id} matched no mismatch: delete it from {DIFFERENCES_FILE}"))
         .collect();
 
-    run.verdict.problems.extend(stale);
+    verdict.problems.extend(stale);
 
-    Ok(run.verdict)
+    Ok(verdict)
+}
+
+/// The tools that take longest, in the order they should start: with a thread cap below the tool
+/// count, the others fill the remaining threads.
+const SLOWEST_FIRST: [Tool; 3] = [Tool::CliConfig, Tool::Cli, Tool::Lint];
+
+/// Where `tool` starts: the slowest tools first, the others after them in [`Tool::ALL`] order.
+fn start_rank(tool: Tool) -> usize {
+    SLOWEST_FIRST
+        .iter()
+        .position(|slow| *slow == tool)
+        .unwrap_or(SLOWEST_FIRST.len())
 }
 
 /// The state of one tool run.

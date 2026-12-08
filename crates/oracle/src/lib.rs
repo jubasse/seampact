@@ -15,6 +15,7 @@ mod fixtures;
 mod generated_compare;
 mod generator_version;
 mod glob;
+mod job_threads;
 mod matcher;
 mod native_tokens;
 mod native_tree;
@@ -56,6 +57,7 @@ pub use generated_compare::{
     manifest_v2_mismatches,
 };
 pub use glob::{FixtureGlob, entry_glob_matches};
+pub use job_threads::{THREADS_VARIABLE, WORKER_STACK_BYTES, thread_cap_from_environment};
 pub use matcher::{ComparedFile, DifferenceLedger, MatchOutcome, entry_matches};
 pub use rule_ids::{
     RULE_COVERAGE_FILE, RuleIdCheck, RuleIdRegistry, StagePorting, StageRuleIds, check_rule_ids,

@@ -58,6 +58,28 @@ impl FailingFiles {
         });
     }
 
+    /// Appends the files of `later`, a run that came after this one; a file that continues the
+    /// last one here is counted into it, as [`Self::note`] does.
+    pub(crate) fn absorb(&mut self, later: Self) {
+        for file in later.files {
+            match self.files.last_mut() {
+                Some(last)
+                    if last.first.fixture == file.first.fixture
+                        && last.first.file == file.first.file =>
+                {
+                    last.mismatches += file.mismatches;
+
+                    for kind in file.kinds {
+                        if !last.kinds.contains(&kind) {
+                            last.kinds.push(kind);
+                        }
+                    }
+                }
+                _ => self.files.push(file),
+            }
+        }
+    }
+
     /// The failing files, in run order.
     #[must_use]
     pub fn files(&self) -> &[FailingFile] {
@@ -203,6 +225,44 @@ mod tests {
         assert!(listing.contains("  2 more files"), "{listing}");
         assert!(!listing.contains("f11.json"), "{listing}");
         assert_eq!(files.files().len(), MAX_FILES_PER_CASE + 3);
+    }
+
+    #[test]
+    fn a_run_that_continues_the_last_file_is_counted_into_it() {
+        let mut earlier = FailingFiles::default();
+        let mut later = FailingFiles::default();
+
+        earlier.note("one", "ir.json", MismatchKind::Value, || {
+            failure("one", "ir.json")
+        });
+        earlier.note("one", "ir.json", MismatchKind::Added, || {
+            failure("one", "ir.json")
+        });
+        later.note("one", "ir.json", MismatchKind::Added, || {
+            failure("one", "ir.json")
+        });
+        later.note("one", "ir.json", MismatchKind::Removed, || {
+            failure("one", "ir.json")
+        });
+        later.note("two", "ir.json", MismatchKind::Value, || {
+            failure("two", "ir.json")
+        });
+
+        earlier.absorb(later);
+
+        let files = earlier.files();
+
+        assert_eq!(files.len(), 2, "{earlier}");
+        assert_eq!(files[0].mismatches, 4);
+        assert_eq!(
+            files[0].kinds,
+            vec![
+                MismatchKind::Value,
+                MismatchKind::Added,
+                MismatchKind::Removed
+            ]
+        );
+        assert_eq!(files[1].first.fixture, "two");
     }
 
     #[test]

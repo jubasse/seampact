@@ -144,7 +144,7 @@ pub struct Transcript {
 /// The tools of layer 3.2 the oracle checks beside the compiler.
 ///
 /// Every answer may be [`SubjectAnswer::NotPorted`] while the entry it calls is a stub.
-pub trait ToolSubject {
+pub trait ToolSubject: Sync {
     /// Emits the documents of the IR `ir` under the raw emitter options `options` (the defaults
     /// when absent).
     fn openapi(&self, ir: &JsonValue, options: Option<&JsonValue>) -> SubjectAnswer<OpenApiAnswer>;

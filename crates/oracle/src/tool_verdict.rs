@@ -68,6 +68,18 @@ impl ToolVerdict {
         self.first_failure.is_none() && self.problems.is_empty()
     }
 
+    /// Adds `tally` and the `later` verdict of the tool it counts, which ran after what is here.
+    pub(crate) fn absorb(&mut self, tally: ToolTally, later: Self) {
+        self.tallies.push(tally);
+
+        if self.first_failure.is_none() {
+            self.first_failure = later.first_failure;
+        }
+
+        self.failing_files.absorb(later.failing_files);
+        self.problems.extend(later.problems);
+    }
+
     /// The cases selected over every tool.
     #[must_use]
     pub fn cases(&self) -> usize {
@@ -90,5 +102,53 @@ impl fmt::Display for ToolVerdict {
         }
 
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn failure(fixture: &str) -> FirstFailure {
+        FirstFailure {
+            fixture: fixture.to_owned(),
+            file: "ir.json".to_owned(),
+            pointer: None,
+            summary: "differs".to_owned(),
+            expected_context: Vec::new(),
+            actual_context: Vec::new(),
+        }
+    }
+
+    fn verdict_failing_at(fixture: &str, problem: &str) -> ToolVerdict {
+        ToolVerdict {
+            first_failure: Some(failure(fixture)),
+            problems: vec![problem.to_owned()],
+            ..ToolVerdict::default()
+        }
+    }
+
+    #[test]
+    fn tools_join_in_order_the_earliest_failure_stands_and_problems_follow_it() {
+        let mut joined = ToolVerdict::default();
+
+        joined.absorb(ToolTally::new(Tool::Openapi), ToolVerdict::default());
+        joined.absorb(
+            ToolTally::new(Tool::Lint),
+            verdict_failing_at("lint-case", "first"),
+        );
+        joined.absorb(
+            ToolTally::new(Tool::Cli),
+            verdict_failing_at("cli-case", "second"),
+        );
+
+        let tools: Vec<Tool> = joined.tallies.iter().map(|tally| tally.tool).collect();
+
+        assert_eq!(tools, vec![Tool::Openapi, Tool::Lint, Tool::Cli]);
+        assert_eq!(
+            joined.first_failure.map(|failure| failure.fixture),
+            Some("lint-case".to_owned())
+        );
+        assert_eq!(joined.problems, vec!["first", "second"]);
     }
 }
