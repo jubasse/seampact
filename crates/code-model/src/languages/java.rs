@@ -58,6 +58,7 @@ pub const JAVA: LanguageRules = LanguageRules {
     attributes: AttributeSyntax {
         open: "@",
         close: "",
+        grouped_on_parameters: false,
     },
     named_argument: " = ",
     types: TypeSyntax {

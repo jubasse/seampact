@@ -40,4 +40,17 @@ pub enum Statement {
         /// The statements run for each value.
         body: Vec<Statement>,
     },
+    /// A loop over the keys and values of a collection (PHP's `foreach ($a as $k => $v)`).
+    ForEachEntry {
+        /// The collection.
+        collection: Expression,
+        /// The variable each key is bound to, without its sigil.
+        key: String,
+        /// The variable each value is bound to, without its sigil.
+        value: String,
+        /// The statements run for each entry.
+        body: Vec<Statement>,
+    },
+    /// A loop's next round: `continue;`.
+    Continue,
 }

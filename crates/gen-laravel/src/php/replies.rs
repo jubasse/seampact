@@ -5,14 +5,13 @@
 
 use seampact_code_model::{
     ApiDeclaration, ApiLayout, Declaration, DeclarationRole, Expression, Member, Method,
-    OperationPart, PhpClassFile, Statement, TypeUse, Visibility, doc_lines, method, parameter,
-    this_member,
+    OperationPart, PhpClassFile, Statement, TypeUse, Visibility, call_on, doc_lines, dumped,
+    method, parameter, static_call, this_member, variable,
 };
 use seampact_ir::ContractIr;
 use seampact_target::TargetFailure;
 
 use crate::php::names::LaravelNames;
-use crate::php::syntax::{call_on, dumped, static_call, variable};
 
 const RESPONSABLE: &str = "Illuminate\\Contracts\\Support\\Responsable";
 const REQUEST: &str = "Illuminate\\Http\\Request";

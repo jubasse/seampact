@@ -18,7 +18,7 @@ src/generate.rs#generate_laravel	php/laravel/src/LaravelGenerator.php#LaravelGen
 src/target.rs#pack_paginators_of	php/laravel/src/LaravelGenerator.php#LaravelGenerator.nativePageClasses
 src/convention/options.rs#read	php/laravel/src/LaravelOptions.php#LaravelOptions.parse
 -	php/laravel/src/LaravelOptions.php#LaravelOptions.__construct	skip: the fields of LaravelOptions
--	php/laravel/src/LaravelReleases.php#LaravelReleases.arrivalOf	skip: the row LARAVEL_RELEASES lists the forms that wait
+-	php/laravel/src/LaravelReleases.php#LaravelReleases.arrivalOf	skip: PHP_SERVER_RELEASES of the PHP library lists the forms that wait
 src/php/replies.rs#decorate_replies	php/laravel/src/LaravelReplies.php#LaravelReplies.results
 src/php/replies.rs#decorate_replies	php/laravel/src/LaravelReplies.php#LaravelReplies.exceptions
 -	php/laravel/src/LaravelReplies.php#LaravelReplies.__construct	skip: the names are the input of decorate_replies

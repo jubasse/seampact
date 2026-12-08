@@ -1,7 +1,10 @@
 //! The rule plan as PHP: `new TypeRule(...)` with its runtime constants, Laravel's own rules as
 //! `var_export` strings, and the arrays that hold them (`MemberRules.php`, `FormRequests.php`).
 
-use seampact_code_model::{Argument, ArrayEntry, ArrayLayout, Expression, PhpClassFile};
+use seampact_code_model::{
+    Argument, ArrayEntry, ArrayLayout, Expression, PhpClassFile, dumped, exported, instance,
+    static_member, variable,
+};
 use seampact_target::TargetFailure;
 
 use crate::convention::{
@@ -9,7 +12,6 @@ use crate::convention::{
     Presence, RulePlan, RuleSpec,
 };
 use crate::php::names::LaravelNames;
-use crate::php::syntax::{dumped, exported, instance, static_member, variable};
 
 const INPUT_PARAMETER: &str = "input";
 const MAX_SMALL_INTEGER_DIGITS: usize = 18;

@@ -15,6 +15,7 @@ use seampact_gen_msw::MSW;
 use seampact_gen_nestjs::NESTJS;
 use seampact_gen_nextjs::NEXTJS;
 use seampact_gen_react::REACT;
+use seampact_gen_symfony::SYMFONY;
 use seampact_gen_ts::TS;
 use seampact_gen_vue::VUE;
 use seampact_gen_yup::YUP;
@@ -36,6 +37,7 @@ pub fn registry() -> Registry {
         &NEXTJS,
         &FASTIFY,
         &LARAVEL,
+        &SYMFONY,
         &NESTJS,
         &ADONIS,
         &MSW,

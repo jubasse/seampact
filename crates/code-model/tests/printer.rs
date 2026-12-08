@@ -1,9 +1,9 @@
 //! The printer under the three languages' rules, on small trees, in the 1.x layout.
 
 use seampact_code_model::{
-    Argument, Constant, Declaration, DeclarationKind, EnumCase, Expression, Field, Import, Item,
-    JAVA, Member, Method, Modifier, PHP, PYTHON, Parameter, SourceFile, Statement, TypeUse,
-    Visibility, print_source_file, print_statements,
+    Argument, Constant, Declaration, DeclarationKind, EnumCase, Expression, Field, Import,
+    ImportKind, Item, JAVA, Member, Method, Modifier, PHP, PYTHON, Parameter, SourceFile,
+    Statement, TypeUse, Visibility, print_source_file, print_statements,
 };
 
 /// `if (value is null) { return default; }`, then `return value;`.
@@ -110,6 +110,7 @@ fn a_php_class_keeps_the_nette_layout() {
         import_groups: vec![vec![Import {
             path: "Seampact\\Codegen\\Runtime\\ContractException".to_owned(),
             alias: None,
+            kind: ImportKind::Class,
         }]],
         items: vec![Item::Declaration(error_class())],
     };
@@ -180,6 +181,7 @@ fn a_java_record_and_enum_keep_the_javapoet_layout() {
         import_groups: vec![vec![Import {
             path: "java.util.List".to_owned(),
             alias: None,
+            kind: ImportKind::Class,
         }]],
         items: vec![Item::Declaration(record), Item::Declaration(enumeration)],
     };
@@ -247,10 +249,12 @@ fn a_python_module_keeps_the_ruff_layout() {
             vec![Import {
                 path: "dataclasses".to_owned(),
                 alias: Some("_dataclasses".to_owned()),
+                kind: ImportKind::Class,
             }],
             vec![Import {
                 path: ".operations".to_owned(),
                 alias: Some("_operations".to_owned()),
+                kind: ImportKind::Class,
             }],
         ],
         items: vec![
@@ -285,4 +289,45 @@ fn free_function() -> Method {
         }),
         body: Some(vec![Statement::Return(Some(Expression::List(Vec::new())))]),
     }
+}
+
+#[test]
+fn a_php_parameter_groups_its_attributes_in_one_bracket_pair() {
+    let parameter = Parameter {
+        name: "secret".to_owned(),
+        attributes: ["Assert\\NotNull", "\\SensitiveParameter"]
+            .map(|name| seampact_code_model::Attribute {
+                name: name.to_owned(),
+                arguments: Vec::new(),
+            })
+            .to_vec(),
+        visibility: None,
+        modifiers: Vec::new(),
+        type_use: Some(TypeUse::named("string")),
+        default: None,
+    };
+    let method = Method {
+        name: "open".to_owned(),
+        doc: Vec::new(),
+        attributes: Vec::new(),
+        visibility: Some(Visibility::Public),
+        modifiers: Vec::new(),
+        parameters: vec![parameter],
+        returns: None,
+        body: Some(Vec::new()),
+    };
+    let printed = print_source_file(
+        &SourceFile {
+            namespace: None,
+            doc: Vec::new(),
+            import_groups: Vec::new(),
+            items: vec![Item::Function(method)],
+        },
+        &PHP,
+    );
+
+    assert!(
+        printed.contains("    #[Assert\\NotNull, \\SensitiveParameter]\n"),
+        "printed: {printed}"
+    );
 }

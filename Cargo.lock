@@ -2240,6 +2240,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "seampact-gen-symfony"
+version = "2.0.0-alpha.1"
+dependencies = [
+ "indexmap",
+ "regress",
+ "seampact-code-model",
+ "seampact-diagnostics",
+ "seampact-family-php",
+ "seampact-ir",
+ "seampact-plan",
+ "seampact-target",
+ "seampact-target-testing",
+]
+
+[[package]]
 name = "seampact-gen-ts"
 version = "2.0.0-alpha.1"
 dependencies = [
@@ -2349,6 +2364,7 @@ dependencies = [
  "seampact-gen-nextjs",
  "seampact-gen-probe",
  "seampact-gen-react",
+ "seampact-gen-symfony",
  "seampact-gen-ts",
  "seampact-gen-vue",
  "seampact-gen-yup",

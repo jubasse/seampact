@@ -14,8 +14,8 @@ use crate::language_rules::{
     ModifierSyntax, ParentSyntax, ReturnPosition, ShortDocs, TypePosition, fits,
 };
 use crate::tree::{
-    Attribute, Constant, Declaration, DeclarationKind, EnumCase, Field, Import, Item, Member,
-    Method, Modifier, Parameter, SourceFile, TypeUse, Visibility,
+    Attribute, Constant, Declaration, DeclarationKind, EnumCase, Field, Import, ImportKind, Item,
+    Member, Method, Modifier, Parameter, SourceFile, TypeUse, Visibility,
 };
 use code::{print_expression_at, push_statements};
 use lines::Lines;
@@ -75,6 +75,9 @@ fn import_line(import: &Import, rules: &LanguageRules) -> String {
     let alias = import.alias.as_deref();
 
     match (rules.imports, alias) {
+        (ImportSyntax::PhpUse, None) if import.kind == ImportKind::Function => {
+            format!("use function {path};")
+        }
         (ImportSyntax::PhpUse, None) => format!("use {path};"),
         (ImportSyntax::PhpUse, Some(alias)) => format!("use {path} as {alias};"),
         (ImportSyntax::JavaImport, _) => format!("import {path};"),
@@ -489,7 +492,7 @@ fn method_header(
     header
 }
 
-fn print_parameter(parameter: &Parameter, rules: &LanguageRules) -> String {
+pub(crate) fn print_parameter(parameter: &Parameter, rules: &LanguageRules) -> String {
     let mut words = parameter_attributes(parameter, rules);
 
     words.push(parameter_declaration(parameter, rules));
@@ -498,6 +501,23 @@ fn print_parameter(parameter: &Parameter, rules: &LanguageRules) -> String {
 }
 
 fn parameter_attributes(parameter: &Parameter, rules: &LanguageRules) -> Vec<String> {
+    let syntax = rules.attributes;
+
+    if syntax.grouped_on_parameters && !parameter.attributes.is_empty() {
+        let bodies: Vec<String> = parameter
+            .attributes
+            .iter()
+            .map(|attribute| attribute_body(attribute, rules))
+            .collect();
+
+        return vec![format!(
+            "{}{}{}",
+            syntax.open,
+            bodies.join(", "),
+            syntax.close
+        )];
+    }
+
     parameter
         .attributes
         .iter()
@@ -676,16 +696,24 @@ fn push_attributes(lines: &mut Lines<'_>, attributes: &[Attribute], depth: usize
 
 fn attribute_text(attribute: &Attribute, rules: &LanguageRules) -> String {
     let syntax = rules.attributes;
+
+    format!(
+        "{}{}{}",
+        syntax.open,
+        attribute_body(attribute, rules),
+        syntax.close
+    )
+}
+
+// The name and the arguments, without the brackets.
+fn attribute_body(attribute: &Attribute, rules: &LanguageRules) -> String {
     let arguments = if attribute.arguments.is_empty() {
         String::new()
     } else {
         format!("({})", print_arguments(&attribute.arguments, rules))
     };
 
-    format!(
-        "{}{}{arguments}{}",
-        syntax.open, attribute.name, syntax.close
-    )
+    format!("{}{arguments}", attribute.name)
 }
 
 /// The doc of a constant, a field or an enum case.

@@ -5,8 +5,12 @@ use std::fmt::Write;
 use crate::language_rules::{BlockSyntax, CodeLanguage, LanguageRules, ListSyntax, NullableSyntax};
 use crate::printer::lines::Lines;
 use crate::printer::php_forms::print_array;
+use crate::printer::print_parameter;
 use crate::string_literal::{php_exported_string, string_literal};
-use crate::tree::{Argument, BinaryOperator, Expression, Statement, TypeUse};
+use crate::tree::{
+    Argument, BinaryOperator, Closure, ClosureBody, Expression, InterpolatedPart, LogicalOperator,
+    MatchArm, Modifier, Statement, TypeUse,
+};
 
 /// The lines of `statements` at `depth` indent levels, each ending with a newline.
 #[must_use]
@@ -85,28 +89,38 @@ fn push_statement(lines: &mut Lines<'_>, statement: &Statement, depth: usize) {
             collection,
             value,
             body,
-        } => push_for_each(lines, collection, value, body, depth),
+        } => {
+            let binding = format!("{}{value}", rules.variable_sigil);
+
+            push_for_each(lines, collection, &binding, body, depth);
+        }
+        Statement::ForEachEntry {
+            collection,
+            key,
+            value,
+            body,
+        } => {
+            let sigil = rules.variable_sigil;
+            let binding = format!("{sigil}{key} => {sigil}{value}");
+
+            push_for_each(lines, collection, &binding, body, depth);
+        }
+        Statement::Continue => lines.push(depth, &format!("continue{terminator}")),
     }
 }
 
-/// PHP's `foreach (collection as $value) {`, whatever the language's rules.
+/// PHP's `foreach (collection as binding) {`, whatever the language's rules.
 fn push_for_each(
     lines: &mut Lines<'_>,
     collection: &Expression,
-    value: &str,
+    binding: &str,
     body: &[Statement],
     depth: usize,
 ) {
     let rules = lines.rules();
     let collection = print_expression(collection, rules);
 
-    lines.push(
-        depth,
-        &format!(
-            "foreach ({collection} as {}{value}) {{",
-            rules.variable_sigil
-        ),
-    );
+    lines.push(depth, &format!("foreach ({collection} as {binding}) {{"));
     push_statements(lines, body, depth + 1);
     lines.push(depth, "}");
 }
@@ -257,7 +271,157 @@ pub(crate) fn print_expression_at(
             format!("{} {}", keywords.throw, print_expression(exception, rules))
         }
         Expression::Array { layout, entries } => print_array(*layout, entries, rules, column),
+        Expression::Closure(closure) => print_closure(closure, rules),
+        Expression::Interpolated(parts) => print_interpolated(parts, rules),
+        Expression::Logical { operator, operands } => print_logical(*operator, operands, rules),
+        Expression::Append(target) => format!("{}[]", print_expression(target, rules)),
+        Expression::Match { subject, arms } => print_match(subject, arms, rules),
+        Expression::NewOnePerLine { class, arguments } => {
+            print_new_one_per_line(class, arguments, rules)
+        }
     }
+}
+
+/// The operands joined by the operator, none parenthesised.
+fn print_logical(
+    operator: LogicalOperator,
+    operands: &[Expression],
+    rules: &LanguageRules,
+) -> String {
+    let joiner = match operator {
+        LogicalOperator::And => rules.operators.and,
+        LogicalOperator::Or => rules.operators.or,
+    };
+    let operands: Vec<String> = operands
+        .iter()
+        .map(|operand| print_expression(operand, rules))
+        .collect();
+
+    operands.join(&format!(" {joiner} "))
+}
+
+/// `static fn (parameters): returns => value`, or `function (parameters): returns { ... }`.
+fn print_closure(closure: &Closure, rules: &LanguageRules) -> String {
+    let parameters: Vec<String> = closure
+        .parameters
+        .iter()
+        .map(|parameter| print_parameter(parameter, rules))
+        .collect();
+    let static_word = if closure.modifiers.contains(&Modifier::Static) {
+        "static "
+    } else {
+        ""
+    };
+    let returns = closure
+        .returns
+        .as_ref()
+        .map_or_else(String::new, |returns| {
+            format!(": {}", print_type_use(returns, rules))
+        });
+    let parameters = parameters.join(", ");
+
+    match &closure.body {
+        ClosureBody::Value(value) => format!(
+            "{static_word}fn ({parameters}){returns} => {}",
+            print_expression(value, rules)
+        ),
+        ClosureBody::Statements(statements) => {
+            let mut lines = Lines::new(rules);
+
+            push_statements(&mut lines, statements, 1);
+
+            format!(
+                "{static_word}function ({parameters}){returns} {{\n{}}}",
+                lines.into_text()
+            )
+        }
+    }
+}
+
+/// A double-quoted string: text escaped as PHP reads it, an embedded expression in braces.
+fn print_interpolated(parts: &[InterpolatedPart], rules: &LanguageRules) -> String {
+    let mut text = String::from("\"");
+
+    for part in parts {
+        match part {
+            InterpolatedPart::Text(literal) => text.push_str(&escape_double_quoted(literal)),
+            InterpolatedPart::Embedded(expression) => {
+                let _ = write!(text, "{{{}}}", print_expression(expression, rules));
+            }
+        }
+    }
+
+    text.push('"');
+
+    text
+}
+
+fn escape_double_quoted(literal: &str) -> String {
+    let mut escaped = String::with_capacity(literal.len());
+
+    for character in literal.chars() {
+        match character {
+            '\\' => escaped.push_str("\\\\"),
+            '"' => escaped.push_str("\\\""),
+            '$' => escaped.push_str("\\$"),
+            '\n' => escaped.push_str("\\n"),
+            '\r' => escaped.push_str("\\r"),
+            '\t' => escaped.push_str("\\t"),
+            other => escaped.push(other),
+        }
+    }
+
+    escaped
+}
+
+/// `match (subject) {` with one arm per line, each ending with a comma.
+fn print_match(subject: &Expression, arms: &[MatchArm], rules: &LanguageRules) -> String {
+    let indent = " ".repeat(rules.indent_width);
+    let mut text = format!("match ({}) {{\n", print_expression(subject, rules));
+
+    for arm in arms {
+        let condition = arm.condition.as_ref().map_or_else(
+            || "default".to_owned(),
+            |condition| print_expression(condition, rules),
+        );
+
+        let _ = writeln!(
+            text,
+            "{indent}{condition} => {},",
+            print_expression(&arm.value, rules)
+        );
+    }
+
+    text.push('}');
+
+    text
+}
+
+/// `new Class(` with one argument per line and a trailing comma.
+fn print_new_one_per_line(class: &str, arguments: &[Argument], rules: &LanguageRules) -> String {
+    let indent = " ".repeat(rules.indent_width);
+    let keyword = rules
+        .keywords
+        .new
+        .map_or_else(String::new, |new| format!("{new} "));
+    let mut text = format!("{keyword}{class}(\n");
+
+    for argument in arguments {
+        let value = print_expression(&argument.value, rules).replace('\n', &format!("\n{indent}"));
+
+        match &argument.name {
+            Some(name) => {
+                let _ = writeln!(text, "{indent}{name}{}{value},", rules.named_argument);
+            }
+            None => {
+                let _ = writeln!(text, "{indent}{value},");
+            }
+        }
+    }
+
+    text.push(')');
+
+    text
 }
 
 /// An operand of a test, a negation or a binary operation: in parentheses when it is itself

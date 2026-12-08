@@ -10,7 +10,6 @@ mod replies;
 mod route_files;
 mod route_table;
 mod rule_expressions;
-mod syntax;
 
 pub(crate) use boundary::{BoundaryInput, boundary_declarations};
 pub(crate) use endpoints::endpoints_declarations;

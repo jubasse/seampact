@@ -11,6 +11,7 @@ mod handler_access_placement;
 mod options;
 mod pcre_pattern;
 mod php_framework;
+mod php_releases;
 mod php_server;
 pub mod refusal_code;
 mod runtime_classes;
@@ -29,6 +30,7 @@ pub use pcre_pattern::{pcre_pattern_of, refuse_pcre_delimiter};
 pub use php_framework::{
     PhpFramework, PhpFrameworkRow, PhpGenerate, PhpGenerateInput, php_server_metadata,
 };
+pub use php_releases::PHP_SERVER_RELEASES;
 pub use php_server::PhpServer;
 pub use runtime_classes::{
     API_PLATFORM_RUNTIME, LARAVEL_RUNTIME, RuntimeClasses, RuntimePackage, SHARED_RUNTIME,

@@ -4,8 +4,9 @@
 
 use seampact_code_model::{
     ArrayEntry, ArrayLayout, Declaration, Expression, Method, Modifier, PhpClassFile, Statement,
-    TypeUse, Visibility, class_declaration, class_members, doc_lines, method, public_constant,
-    self_constant,
+    TypeUse, Visibility, call_on, class_constant, class_declaration, class_members, doc_lines,
+    dumped, exported, function_call, index_of, method, public_constant, self_constant, static_call,
+    variable,
 };
 use seampact_ir::ContractIr;
 use seampact_plan::server_forms::{AccessKind, SEGMENT_REQUIREMENT};
@@ -15,9 +16,6 @@ use crate::convention::{
     ClassRole, LaravelOptions, RouteDefault, RouteEntry, RoutePlan, SettingValue, route_defaults,
 };
 use crate::php::names::LaravelNames;
-use crate::php::syntax::{
-    call_on, class_constant, dumped, exported, function_call, index_of, static_call, variable,
-};
 
 /// The Laravel facade the routes are registered on.
 pub(crate) const ROUTE_FACADE: &str = "Illuminate\\Support\\Facades\\Route";

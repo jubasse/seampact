@@ -5,7 +5,7 @@
 //! unexpected-error listener interface.
 //!
 //! `convention` holds what Laravel decides as plain data (the route plan, the rule plan, the
-//! class roles, the options, the releases); `php` prints it through the code model.
+//! class roles, the options); `php` prints it through the code model.
 
 mod convention;
 mod generate;

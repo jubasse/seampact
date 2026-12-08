@@ -5,7 +5,8 @@
 use std::collections::BTreeSet;
 
 use seampact_code_model::{
-    ArrayEntry, ArrayLayout, Expression, Import, Item, SourceFile, Statement, short_name_of,
+    ArrayEntry, ArrayLayout, Expression, Import, ImportKind, Item, SourceFile, Statement, call_on,
+    class_constant, dumped, exported, function_call, short_name_of, static_call,
 };
 use seampact_ir::ContractIr;
 use seampact_plan::server_forms::{AccessKind, SEGMENT_REQUIREMENT};
@@ -17,7 +18,6 @@ use crate::convention::{
 };
 use crate::php::names::LaravelNames;
 use crate::php::route_table::{FORGERY_MIDDLEWARE, ROUTE_FACADE};
-use crate::php::syntax::{call_on, class_constant, dumped, exported, function_call, static_call};
 
 /// The path of the routes script under the output directory.
 pub(crate) const ROUTES_FILE: &str = "routes.php";
@@ -70,7 +70,11 @@ pub(crate) fn routes_script(
         import_groups: vec![
             imports
                 .into_iter()
-                .map(|path| Import { path, alias: None })
+                .map(|path| Import {
+                    path,
+                    alias: None,
+                    kind: ImportKind::Class,
+                })
                 .collect(),
         ],
         items: vec![Item::Script(statements)],

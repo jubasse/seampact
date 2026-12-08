@@ -1,0 +1,53 @@
+//! The small pieces the symfony classes are written from: the `#[Exclude]` mark of a class the
+//! bundle registers itself, private constants and the names of a class and its constants.
+
+use seampact_code_model::{
+    Attribute, Constant, Expression, Method, Modifier, PhpClassFile, TypeUse, Visibility,
+    class_constant, doc_lines,
+};
+
+const EXCLUDE_ATTRIBUTE: &str = "Symfony\\Component\\DependencyInjection\\Attribute\\Exclude";
+const STRING_TYPE: &str = "string";
+
+/// `#[Exclude]`: an app's resource import, such as the skeleton's `App\: resource: '../src/'`,
+/// then skips the class, so its autowired definition never replaces the bundle's.
+pub(super) fn exclude_attribute(file: &mut PhpClassFile) -> Attribute {
+    Attribute {
+        name: file.name(EXCLUDE_ATTRIBUTE),
+        arguments: Vec::new(),
+    }
+}
+
+/// A private constant `name` of `value`, with the doc lines of `doc` (none for an empty text).
+pub(super) fn private_constant(name: &str, doc: &str, value: Expression) -> Constant {
+    Constant {
+        name: name.to_owned(),
+        doc: if doc.is_empty() {
+            Vec::new()
+        } else {
+            doc_lines(doc)
+        },
+        visibility: Some(Visibility::Private),
+        type_use: None,
+        value,
+    }
+}
+
+/// `Name::class`, the name as `file` writes it.
+pub(super) fn class_name_of(file: &mut PhpClassFile, class_name: &str) -> Expression {
+    let written = file.name(class_name);
+
+    class_constant(&written)
+}
+
+/// The `string` type.
+pub(super) fn string_type() -> TypeUse {
+    TypeUse::named(STRING_TYPE)
+}
+
+/// A static method, as its other modifiers say.
+pub(super) fn made_static(mut method: Method) -> Method {
+    method.modifiers.push(Modifier::Static);
+
+    method
+}

@@ -2,11 +2,10 @@
 //! the function that writes its files.
 
 use seampact_code_model::DeclarationIdioms;
-use seampact_ir::{IR_REVISION, IR_VERSION, IrSupport};
 use seampact_plan::server_forms::FormRelease;
 use seampact_target::{
     BasePathRouting, CompatibilityKey, GenerateInput, Generated, RefusalCodeLists, TargetFailure,
-    TargetId, TargetMetadata, TargetRole, TunableBootCheck,
+    TargetId, TargetMetadata, TargetRole, TunableBootCheck, current_ir_support,
 };
 
 use crate::artefact_switches::{
@@ -95,12 +94,7 @@ pub const fn php_server_metadata(row: &PhpFrameworkRow) -> TargetMetadata {
     TargetMetadata {
         id: row.id,
         role: TargetRole::Server,
-        ir_support: IrSupport {
-            ir_versions: &[IR_VERSION],
-            ir_revision: IR_REVISION,
-            kinds: KINDS,
-            features: &[],
-        },
+        ir_support: current_ir_support(KINDS),
         artefacts,
         boot_checks: PHP_SERVER_BOOT_CHECKS,
         framework_docs_off_fix: row.framework_docs_off_fix,
