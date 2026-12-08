@@ -207,6 +207,9 @@ pub struct AttributeSyntax {
     pub open: &'static str,
     /// What follows the arguments.
     pub close: &'static str,
+    /// Whether the attributes of one parameter share one `open`...`close` pair, separated by
+    /// commas (PHP).
+    pub grouped_on_parameters: bool,
 }
 
 /// How a type is written.

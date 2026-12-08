@@ -5,6 +5,7 @@
 //! A static segment holding `{`, `}` or `?`, or one mixing a placeholder with text, is refused.
 
 use seampact_ir::Operation;
+use seampact_plan::routes::contains_placeholder;
 use seampact_plan::server_forms::{Refusals, placeholder_names_of, placeholder_wire_name};
 use seampact_target::{IrLocation, TargetFailure};
 
@@ -125,7 +126,7 @@ fn symfony_path(
             continue;
         }
 
-        if holds_placeholder(segment) {
+        if contains_placeholder(segment) {
             refusals.add(
                 MIXED_CODE,
                 format!(
@@ -156,9 +157,4 @@ fn symfony_path(
     }
 
     Ok(Some((written.join("/"), kinds)))
-}
-
-// A `{`, then no brace, then a `}`: a placeholder inside the segment.
-fn holds_placeholder(segment: &str) -> bool {
-    segment.split('{').skip(1).any(|after| after.contains('}'))
 }

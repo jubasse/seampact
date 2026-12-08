@@ -65,9 +65,14 @@ fn attach(
     if let Some(prefix) = &alias_prefix
         && let Some(parameter) = constructor_parameter(built, member)
     {
-        for constraint in &constraints.constraints {
-            parameter.attributes.push(attribute_of(constraint, prefix));
-        }
+        // The constraints come before `#[\SensitiveParameter]`, which the redaction already added.
+        let constraint_attributes: Vec<Attribute> = constraints
+            .constraints
+            .iter()
+            .map(|constraint| attribute_of(constraint, prefix))
+            .collect();
+
+        parameter.attributes.splice(0..0, constraint_attributes);
     }
 
     // A rule no attribute can write is named on the class, never refused.

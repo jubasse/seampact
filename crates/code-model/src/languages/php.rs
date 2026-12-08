@@ -58,6 +58,7 @@ pub const PHP: LanguageRules = LanguageRules {
     attributes: AttributeSyntax {
         open: "#[",
         close: "]",
+        grouped_on_parameters: true,
     },
     named_argument: ": ",
     types: TypeSyntax {

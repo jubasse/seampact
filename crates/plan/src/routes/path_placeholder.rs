@@ -1,7 +1,8 @@
 //! The `{name}` placeholders of a contract path segment.
 
 /// Whether `segment` holds a placeholder, the pattern `\{[^}]+\}`.
-pub(crate) fn contains_placeholder(segment: &str) -> bool {
+#[must_use]
+pub fn contains_placeholder(segment: &str) -> bool {
     segment.match_indices('{').any(|(open, _)| {
         let closing = segment
             .get(open + 1..)

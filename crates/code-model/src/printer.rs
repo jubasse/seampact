@@ -501,6 +501,23 @@ pub(crate) fn print_parameter(parameter: &Parameter, rules: &LanguageRules) -> S
 }
 
 fn parameter_attributes(parameter: &Parameter, rules: &LanguageRules) -> Vec<String> {
+    let syntax = rules.attributes;
+
+    if syntax.grouped_on_parameters && !parameter.attributes.is_empty() {
+        let bodies: Vec<String> = parameter
+            .attributes
+            .iter()
+            .map(|attribute| attribute_body(attribute, rules))
+            .collect();
+
+        return vec![format!(
+            "{}{}{}",
+            syntax.open,
+            bodies.join(", "),
+            syntax.close
+        )];
+    }
+
     parameter
         .attributes
         .iter()
@@ -679,16 +696,24 @@ fn push_attributes(lines: &mut Lines<'_>, attributes: &[Attribute], depth: usize
 
 fn attribute_text(attribute: &Attribute, rules: &LanguageRules) -> String {
     let syntax = rules.attributes;
+
+    format!(
+        "{}{}{}",
+        syntax.open,
+        attribute_body(attribute, rules),
+        syntax.close
+    )
+}
+
+// The name and the arguments, without the brackets.
+fn attribute_body(attribute: &Attribute, rules: &LanguageRules) -> String {
     let arguments = if attribute.arguments.is_empty() {
         String::new()
     } else {
         format!("({})", print_arguments(&attribute.arguments, rules))
     };
 
-    format!(
-        "{}{}{arguments}{}",
-        syntax.open, attribute.name, syntax.close
-    )
+    format!("{}{arguments}", attribute.name)
 }
 
 /// The doc of a constant, a field or an enum case.

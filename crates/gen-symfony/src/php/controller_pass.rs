@@ -18,7 +18,6 @@ const PASS_INTERFACE: &str =
     "Symfony\\Component\\DependencyInjection\\Compiler\\CompilerPassInterface";
 const CONTAINER_BUILDER: &str = "Symfony\\Component\\DependencyInjection\\ContainerBuilder";
 const PASS_DOC: &str = "Points each endpoints interface at the one service implementing it, a controller the routes name by\nthe interface; an interface that no service, or several, implement is left to the boot check, which refuses it.";
-const PRIORITY_DOC: &str = "Before Symfony's controller argument pass (priority 0), which reads the `controller.service_arguments` tag.";
 const PRIORITY: i64 = 1;
 const CONTROLLER_TAG: &str = "controller.service_arguments";
 
@@ -56,11 +55,7 @@ pub(crate) fn controller_pass_declaration(
 
     declaration.members = class_members(
         vec![
-            public_constant(
-                "PRIORITY",
-                doc_lines(PRIORITY_DOC),
-                Expression::Integer(PRIORITY),
-            ),
+            public_constant("PRIORITY", Vec::new(), Expression::Integer(PRIORITY)),
             private_constant("ENDPOINTS", "", Expression::List(listed)),
         ],
         vec![method(

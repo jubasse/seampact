@@ -290,3 +290,44 @@ fn free_function() -> Method {
         body: Some(vec![Statement::Return(Some(Expression::List(Vec::new())))]),
     }
 }
+
+#[test]
+fn a_php_parameter_groups_its_attributes_in_one_bracket_pair() {
+    let parameter = Parameter {
+        name: "secret".to_owned(),
+        attributes: ["Assert\\NotNull", "\\SensitiveParameter"]
+            .map(|name| seampact_code_model::Attribute {
+                name: name.to_owned(),
+                arguments: Vec::new(),
+            })
+            .to_vec(),
+        visibility: None,
+        modifiers: Vec::new(),
+        type_use: Some(TypeUse::named("string")),
+        default: None,
+    };
+    let method = Method {
+        name: "open".to_owned(),
+        doc: Vec::new(),
+        attributes: Vec::new(),
+        visibility: Some(Visibility::Public),
+        modifiers: Vec::new(),
+        parameters: vec![parameter],
+        returns: None,
+        body: Some(Vec::new()),
+    };
+    let printed = print_source_file(
+        &SourceFile {
+            namespace: None,
+            doc: Vec::new(),
+            import_groups: Vec::new(),
+            items: vec![Item::Function(method)],
+        },
+        &PHP,
+    );
+
+    assert!(
+        printed.contains("    #[Assert\\NotNull, \\SensitiveParameter]\n"),
+        "printed: {printed}"
+    );
+}

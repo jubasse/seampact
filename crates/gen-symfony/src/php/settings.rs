@@ -39,7 +39,11 @@ pub(crate) fn settings_declaration(
     );
     let contract_settings = file.type_name(&names.runtime("ContractSettings")?);
     let env_value = file.name(&names.runtime("EnvValue")?);
-    let public_origin = file.name(&names.runtime("PublicOrigin")?);
+    let public_origin = if writes_absolute_urls {
+        Some(file.name(&names.runtime("PublicOrigin")?))
+    } else {
+        None
+    };
     let container_type = file.type_name(CONTAINER_BUILDER);
 
     declaration.attributes = vec![exclude_attribute(&mut file)];
@@ -66,7 +70,7 @@ pub(crate) fn settings_declaration(
         responses_value(),
         responses_refusal(),
         body_validation_of(),
-        public_origin_method(&alias, &public_origin, writes_absolute_urls),
+        public_origin_method(&alias, public_origin.as_deref()),
     ];
 
     declaration.members = class_members(constants, methods);
@@ -435,10 +439,10 @@ fn body_validation_of() -> Method {
     ))
 }
 
-fn public_origin_method(alias: &str, public_origin: &str, writes_absolute_urls: bool) -> Method {
+fn public_origin_method(alias: &str, public_origin: Option<&str>) -> Method {
     let origin = variable("origin");
 
-    if !writes_absolute_urls {
+    let Some(public_origin) = public_origin else {
         let set = this_member("publicOrigin");
 
         return method(
@@ -474,7 +478,7 @@ fn public_origin_method(alias: &str, public_origin: &str, writes_absolute_urls: 
                 Statement::Return(Some(Expression::Null)),
             ]),
         );
-    }
+    };
 
     method(
         "publicOrigin",
