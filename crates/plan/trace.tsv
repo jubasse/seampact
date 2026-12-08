@@ -62,7 +62,7 @@ src/routes/path_segment_refusals.rs#encoded_segment_refusals	packages/core/codeg
 src/routes/path_segment_refusals.rs#with_controls_escaped	packages/core/codegen-core/src/node-server/path-segment-refusals.ts#withControlsEscaped
 src/routes/path_segment_refusals.rs#is_sent_percent_encoded	packages/core/codegen-core/src/node-server/path-segment-refusals.ts#isSentPercentEncoded
 src/routes/path_segment_refusals.rs#segment_refusals	packages/core/codegen-core/src/node-server/path-segment-refusals.ts#segmentRefusals
-src/headers/response_headers.rs#is_deprecation_semantic	packages/core/codegen-core/src/node-server/response-headers.ts#isDeprecationSemantic
+src/headers/deprecation_semantic.rs#of	packages/core/codegen-core/src/node-server/response-headers.ts#isDeprecationSemantic
 src/headers/response_headers.rs#response_header_entries	packages/core/codegen-core/src/node-server/response-headers.ts#responseHeaderEntries
 src/headers/response_headers.rs#header_entry	packages/core/codegen-core/src/node-server/response-headers.ts#headerEntry
 -	packages/core/codegen-core/src/node-server/response-headers.ts#isRefusal	skip: a header outcome is an enum of entry and refusal, matched by variant
@@ -72,7 +72,7 @@ src/headers/header_dates.rs#utc_midnight	packages/core/codegen-core/src/node-ser
 src/headers/header_dates.rs#deprecation_value	packages/core/codegen-core/src/node-server/response-headers.ts#deprecationValue
 src/headers/header_dates.rs#sunset_value	packages/core/codegen-core/src/node-server/response-headers.ts#sunsetValue
 src/headers/response_headers.rs#entity_tag_entry	packages/core/codegen-core/src/node-server/response-headers.ts#entityTagEntry
-src/headers/response_headers.rs#is_same_origin	packages/core/codegen-core/src/node-server/response-headers.ts#isSameOrigin
+src/headers/same_origin.rs#is_same_origin	packages/core/codegen-core/src/node-server/response-headers.ts#isSameOrigin
 src/routes/route_order.rs#compare_route_specificity	packages/core/codegen-core/src/node-server/route-order.ts#compareRouteSpecificity
 src/bodies/success_envelope.rs#success_envelope	packages/core/codegen-core/src/node-server/success-envelope.ts#successEnvelope
 src/bodies/success_envelope.rs#shape_of	packages/core/codegen-core/src/node-server/success-envelope.ts#shapeOf
@@ -230,5 +230,5 @@ src/server_forms/response_header_entries.rs#entry	php/codegen/src/ResponseHeader
 src/server_forms/response_header_entries.rs#deprecation_entry	php/codegen/src/ResponseHeaderEntries.php#ResponseHeaderEntries.deprecationEntry
 src/server_forms/response_header_entries.rs#successor_link_entry	php/codegen/src/ResponseHeaderEntries.php#ResponseHeaderEntries.successorLinkEntry
 src/server_forms/response_header_entries.rs#entity_tag_entry	php/codegen/src/ResponseHeaderEntries.php#ResponseHeaderEntries.entityTagEntry
-src/server_forms/response_header_entries.rs#is_same_origin	php/codegen/src/ResponseHeaderEntries.php#ResponseHeaderEntries.isSameOrigin
+src/headers/same_origin.rs#is_same_origin	php/codegen/src/ResponseHeaderEntries.php#ResponseHeaderEntries.isSameOrigin
 -	php/codegen/src/ResponseHeaderEntries.php#ResponseHeaderEntries.utcMidnight	skip: `headers::header_dates` computes the midnight and the two header values
