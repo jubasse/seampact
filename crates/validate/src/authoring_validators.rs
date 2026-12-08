@@ -125,7 +125,35 @@ impl AuthoringValidators {
 
         document.pointer(parent)
     }
+
+    /// The `propertyNames` schema a location inside it names, and the schema that holds it.
+    ///
+    /// jsonschema reports a failing name at the keyword inside `propertyNames` (its `pattern`),
+    /// where Ajv reports `propertyNames` itself.
+    pub(crate) fn property_names_schemas_at(
+        &self,
+        location: &Uri<String>,
+    ) -> (Option<&Value>, Option<&Value>) {
+        let Some(document) = self.documents.get(&document_uri(location)) else {
+            return (None, None);
+        };
+        let Some(pointer) = fragment_pointer(location) else {
+            return (None, None);
+        };
+        let Some((parent_pointer, _inner_keywords)) = pointer.rsplit_once(PROPERTY_NAMES_SEGMENT)
+        else {
+            return (None, None);
+        };
+        let property_names_pointer = format!("{parent_pointer}{PROPERTY_NAMES_SEGMENT}");
+
+        (
+            document.pointer(parent_pointer),
+            document.pointer(&property_names_pointer),
+        )
+    }
 }
+
+const PROPERTY_NAMES_SEGMENT: &str = "/propertyNames";
 
 // The document a location is in: the location without its fragment.
 fn document_uri(location: &Uri<String>) -> String {

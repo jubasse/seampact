@@ -195,6 +195,11 @@ fn schemas_of(
     let Some(location) = error.absolute_keyword_location() else {
         return (None, None);
     };
+
+    if matches!(error.kind(), ValidationErrorKind::PropertyNames { .. }) {
+        return schemas.property_names_schemas_at(location);
+    }
+
     let keyword_schema = schemas.schema_at(location);
     let parent_schema = schemas.parent_schema_at(location);
 
