@@ -1,0 +1,88 @@
+-	php/symfony/src/AccessTableFile.php#AccessTableFile.__construct	skip: the names are the input of access_table_declaration
+src/php/access_table.rs#access_table_declaration	php/symfony/src/AccessTableFile.php#AccessTableFile.file
+src/php/access_table.rs#row	php/symfony/src/AccessTableFile.php#AccessTableFile.row
+-	php/symfony/src/ApiIdentityFiles.php#ApiIdentityFiles.__construct	skip: the names are the input of api_identity_declarations
+src/php/identity_files.rs#api_identity_declarations	php/symfony/src/ApiIdentityFiles.php#ApiIdentityFiles.files
+src/php/identity_files.rs#operation_attribute	php/symfony/src/ApiIdentityFiles.php#ApiIdentityFiles.operationAttribute
+-	php/symfony/src/BundleFiles.php#BundleFiles.__construct	skip: the placement, options and flavour are the input of bundle_declaration
+src/php/bundle.rs#bundle_declaration	php/symfony/src/BundleFiles.php#BundleFiles.files
+src/php/bundle.rs#bundle_declaration	php/symfony/src/BundleFiles.php#BundleFiles.bundle
+src/php/controller_pass.rs#controller_pass_declaration	php/symfony/src/BundleFiles.php#BundleFiles.controllerPass
+src/php/settings.rs#settings_declaration	php/symfony/src/BundleFiles.php#BundleFiles.settings
+src/php/boundary_subscriber.rs#boundary_subscriber_declaration	php/symfony/src/BundleFiles.php#BundleFiles.boundary
+-	php/symfony/src/BundleFiles.php#BundleFiles.frameworkControllersArgument	skip: the plain flavour accepts no framework controller, so the argument is never written
+src/php/settings.rs#settings_declaration	php/symfony/src/BundleFiles.php#BundleFiles.writesAbsoluteUrls
+src/php/syntax.rs#exclude_attribute	php/symfony/src/BundleWiredClass.php#BundleWiredClass.excludeFromResourceLoading
+-	php/symfony/src/EndpointsInterfaces.php#EndpointsInterfaces.__construct	skip: the names are the input of endpoints_declarations
+src/php/endpoints.rs#endpoints_declarations	php/symfony/src/EndpointsInterfaces.php#EndpointsInterfaces.files
+-	php/symfony/src/GenerateCommand.php#GenerateCommand.__construct	skip: the command of the PHP generator process, not a generated file
+-	php/symfony/src/GenerateCommand.php#GenerateCommand.configure	skip: the command of the PHP generator process, not a generated file
+-	php/symfony/src/GenerateCommand.php#GenerateCommand.execute	skip: the command of the PHP generator process, not a generated file
+-	php/symfony/src/InputConstraintFiles.php#InputConstraintFiles.__construct	skip: the names are the input of input_constraint_declarations
+src/php/input_constraint.rs#input_constraint_declarations	php/symfony/src/InputConstraintFiles.php#InputConstraintFiles.files
+src/php/input_constraint.rs#input_shape	php/symfony/src/InputConstraintFiles.php#InputConstraintFiles.inputShape
+src/convention/input_plan.rs#params	php/symfony/src/InputConstraintFiles.php#InputConstraintFiles.params
+src/convention/input_plan.rs#member	php/symfony/src/InputConstraintFiles.php#InputConstraintFiles.member
+src/convention/input_plan.rs#scalar	php/symfony/src/InputConstraintFiles.php#InputConstraintFiles.scalar
+src/convention/input_plan.rs#format_check_of	php/symfony/src/InputConstraintFiles.php#InputConstraintFiles.format
+src/convention/input_plan.rs#string_rules	php/symfony/src/InputConstraintFiles.php#InputConstraintFiles.stringRules
+src/convention/input_plan.rs#number_rules	php/symfony/src/InputConstraintFiles.php#InputConstraintFiles.numberRules
+src/convention/number_bounds.rs#rule_constant	php/symfony/src/InputConstraintFiles.php#InputConstraintFiles.ruleConstant
+src/convention/input_plan.rs#object	php/symfony/src/InputConstraintFiles.php#InputConstraintFiles.object
+src/convention/input_plan.rs#list	php/symfony/src/InputConstraintFiles.php#InputConstraintFiles.list
+src/convention/input_plan.rs#enumeration	php/symfony/src/InputConstraintFiles.php#InputConstraintFiles.enumValues
+src/php/input_constraint.rs#member	php/symfony/src/InputConstraintFiles.php#InputConstraintFiles.rendered
+-	php/symfony/src/InputConstraintFiles.php#InputConstraintFiles.ordered	skip: the arguments are pushed in the constructor's order by member
+src/php/input_constraint.rs#native_constraint	php/symfony/src/InputConstraintFiles.php#InputConstraintFiles.symfonyConstraint
+src/php/input_constraint.rs#construct	php/symfony/src/InputConstraintFiles.php#InputConstraintFiles.construct
+-	php/symfony/src/InputConstraintFiles.php#InputConstraintFiles.listed	skip: the code model's array layouts print the entries
+src/php/input_constraint.rs#runtime_case	php/symfony/src/InputConstraintFiles.php#InputConstraintFiles.runtimeCase
+-	php/symfony/src/InputResolverFile.php#InputResolverFile.__construct	skip: the names are the input of input_resolver_declaration
+src/php/input_resolver.rs#input_resolver_declaration	php/symfony/src/InputResolverFile.php#InputResolverFile.file
+-	php/symfony/src/NumberBounds.php#NumberBounds.__construct	skip: a static class in the PHP; the bounds are an enum
+src/convention/number_bounds.rs#valid_bounds	php/symfony/src/NumberBounds.php#NumberBounds.of
+src/convention/number_bounds.rs#declared_bounds	php/symfony/src/NumberBounds.php#NumberBounds.declared
+src/convention/number_bounds.rs#is_decimal	php/symfony/src/NumberBounds.php#NumberBounds.isDecimal
+-	php/symfony/src/PlainSymfony.php#PlainSymfony.target	skip: the flavour's id is the target's row
+-	php/symfony/src/PlainSymfony.php#PlainSymfony.package	skip: the compatibility package is the target's row
+-	php/symfony/src/PlainSymfony.php#PlainSymfony.boundaryParent	skip: the plain flavour's parent is the runtime boundary subscriber
+-	php/symfony/src/PlainSymfony.php#PlainSymfony.refusesInputRules	skip: the plain flavour accepts input rules
+-	php/symfony/src/PlainSymfony.php#PlainSymfony.frameworkRouteControllers	skip: the plain flavour accepts no framework controller
+-	php/symfony/src/PlainSymfony.php#PlainSymfony.files	skip: the plain flavour adds no file
+-	php/symfony/src/PlainSymfony.php#PlainSymfony.bundleStatements	skip: the plain flavour adds no bundle statement
+-	php/symfony/src/RouteLoaderFile.php#RouteLoaderFile.__construct	skip: the names are the input of route_loader_declaration
+src/php/route_loader.rs#route_loader_declaration	php/symfony/src/RouteLoaderFile.php#RouteLoaderFile.file
+src/convention/route_loader_plan.rs#plan_loader_routes	php/symfony/src/RouteLoaderFile.php#RouteLoaderFile.pathsByOperation
+src/convention/route_loader_plan.rs#plan_loader_routes	php/symfony/src/RouteLoaderFile.php#RouteLoaderFile.ordered
+src/convention/route_loader_plan.rs#symfony_path	php/symfony/src/RouteLoaderFile.php#RouteLoaderFile.symfonyPath
+-	php/symfony/src/RouteLoaderFile.php#RouteLoaderFile.refuse	skip: Refusals::add of the plan crate
+-	php/symfony/src/SchemaConstraints.php#SchemaConstraints.__construct	skip: the rules mode is the input of add_schema_constraints
+src/php/schema_constraints.rs#add_schema_constraints	php/symfony/src/SchemaConstraints.php#SchemaConstraints.addTo
+src/convention/constraint_plan.rs#constraints	php/symfony/src/SchemaConstraints.php#SchemaConstraints.constraints
+src/convention/constraint_plan.rs#leave_out_date_time_string_rules	php/symfony/src/SchemaConstraints.php#SchemaConstraints.leaveOutDateTimeStringRules
+src/convention/constraint_plan.rs#string_rules	php/symfony/src/SchemaConstraints.php#SchemaConstraints.stringRules
+src/convention/constraint_plan.rs#number_rules	php/symfony/src/SchemaConstraints.php#SchemaConstraints.numberRules
+src/convention/constraint_plan.rs#list_rules	php/symfony/src/SchemaConstraints.php#SchemaConstraints.listRules
+src/convention/constraint_plan.rs#holds_objects	php/symfony/src/SchemaConstraints.php#SchemaConstraints.holdsObjects
+-	php/symfony/src/SeampactCommandsBundle.php#SeampactCommandsBundle.loadExtension	skip: the bundle of the PHP generator's own commands, not a generated file
+-	php/symfony/src/SymfonyGenerator.php#SymfonyGenerator.__construct	skip: the row is the target's static data
+-	php/symfony/src/SymfonyGenerator.php#SymfonyGenerator.irSupport	skip: the row's metadata declares it
+-	php/symfony/src/SymfonyGenerator.php#SymfonyGenerator.handlerWarnings	skip: handler_form_warnings of the plan crate, called by generate_symfony
+src/generate.rs#generate_symfony	php/symfony/src/SymfonyGenerator.php#SymfonyGenerator.generate
+-	php/symfony/src/SymfonyPlacement.php#SymfonyPlacement.__construct	skip: SymfonyNames::claim builds the names
+src/php/names.rs#claim	php/symfony/src/SymfonyPlacement.php#SymfonyPlacement.layout
+src/generate.rs#boundary_names_of	php/symfony/src/SymfonyPlacement.php#SymfonyPlacement.contractClass
+src/generate.rs#boundary_names_of	php/symfony/src/SymfonyPlacement.php#SymfonyPlacement.routesClass
+src/generate.rs#boundary_names_of	php/symfony/src/SymfonyPlacement.php#SymfonyPlacement.identities
+src/generate.rs#boundary_names_of	php/symfony/src/SymfonyPlacement.php#SymfonyPlacement.operationClasses
+src/php/names.rs#api_key	php/symfony/src/SymfonyPlacement.php#SymfonyPlacement.apiKeyOf
+src/php/names.rs#placed_operations	php/symfony/src/SymfonyPlacement.php#SymfonyPlacement.operations
+-	php/symfony/src/SymfonyPlacement.php#SymfonyPlacement.names	skip: the layout's operation names are read where used
+src/php/names.rs#input_constraint	php/symfony/src/SymfonyPlacement.php#SymfonyPlacement.inputConstraint
+src/php/names.rs#input_constraint	php/symfony/src/SymfonyPlacement.php#SymfonyPlacement.inputConstraintValidator
+-	php/symfony/src/SymfonyPlacement.php#SymfonyPlacement.routeName	skip: route_name of the plan crate
+src/php/names.rs#class_of	php/symfony/src/SymfonyPlacement.php#SymfonyPlacement.unexpectedErrorListener
+src/php/names.rs#class_of	php/symfony/src/SymfonyPlacement.php#SymfonyPlacement.inputRules
+src/php/names.rs#runtime	php/symfony/src/SymfonyPlacement.php#SymfonyPlacement.runtime
+src/php/names.rs#claim	php/symfony/src/SymfonyPlacement.php#SymfonyPlacement.constraintsOf
+-	php/symfony/src/SymfonyReleases.php#SymfonyReleases.arrivalOf	skip: PHP_SERVER_RELEASES of the PHP library lists the forms that wait
