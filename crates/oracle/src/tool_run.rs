@@ -66,20 +66,25 @@ pub fn run_tools(
         .filter(|tool| selection.tool.is_none_or(|selected| selected == *tool))
         .collect();
 
-    let finished = run_in_job_order(&tools, thread_cap, |&tool| {
-        let mut run = ToolRun {
-            repository_root,
-            case_glob: selection.case_glob.as_ref(),
-            subject,
-            ledger: ledger.clone(),
-            verdict: ToolVerdict::default(),
-        };
-        let mut tally = ToolTally::new(tool);
+    let finished = run_in_job_order(
+        &tools,
+        thread_cap,
+        |&tool| start_rank(tool),
+        |&tool| {
+            let mut run = ToolRun {
+                repository_root,
+                case_glob: selection.case_glob.as_ref(),
+                subject,
+                ledger: ledger.clone(),
+                verdict: ToolVerdict::default(),
+            };
+            let mut tally = ToolTally::new(tool);
 
-        run.run_tool(&mut tally, &cases)?;
+            run.run_tool(&mut tally, &cases)?;
 
-        Ok::<_, OracleError>((tally, run))
-    })?;
+            Ok::<_, OracleError>((tally, run))
+        },
+    )?;
 
     // Each tool ran on its own copy of the ledger and the verdict; they join in tool order.
     let mut ledger = ledger;
@@ -101,6 +106,18 @@ pub fn run_tools(
     verdict.problems.extend(stale);
 
     Ok(verdict)
+}
+
+/// The tools that take longest, in the order they should start: with a thread cap below the tool
+/// count, the others fill the remaining threads.
+const SLOWEST_FIRST: [Tool; 2] = [Tool::CliConfig, Tool::Cli];
+
+/// Where `tool` starts: the slowest tools first, the others after them in [`Tool::ALL`] order.
+fn start_rank(tool: Tool) -> usize {
+    SLOWEST_FIRST
+        .iter()
+        .position(|slow| *slow == tool)
+        .unwrap_or(SLOWEST_FIRST.len())
 }
 
 /// The state of one tool run.
