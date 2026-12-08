@@ -25,7 +25,7 @@ enum SegmentKind {
 
 /// One route of the loader.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(crate) struct LoaderRoute {
+pub struct LoaderRoute {
     /// The operation's id.
     pub operation_id: String,
     /// The HTTP method, upper case.

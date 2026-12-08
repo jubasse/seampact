@@ -6,14 +6,14 @@
 
 use indexmap::IndexMap;
 use seampact_code_model::{
-    ApiDeclaration, ApiDeclarationsInput, BoundaryNames, ContractClassInput, Declaration, PHP,
-    PHP_TYPES, PhpClassFile, RouteHelpersInput, build_api_declarations, claim_route_helper_classes,
+    ApiDeclaration, ApiDeclarationsInput, BoundaryNames, ContractClassInput, PHP, PHP_TYPES,
+    RouteHelpersInput, build_api_declarations, claim_route_helper_classes,
     contract_class_declaration, php_member_identifier, print_source_file,
     route_helper_declarations,
 };
 use seampact_diagnostics::InternalError;
 use seampact_family_php::{
-    ArtefactSwitches, BootCheckSwitches, PhpGenerateInput, framework_route_scope_of,
+    ArtefactSwitches, BootCheckSwitches, PhpGenerateInput, RuntimeClasses, framework_route_scope_of,
 };
 use seampact_ir::{Access, ContractIr};
 use seampact_plan::server_forms::{Refusals, handler_form_warnings, refuse_restricted_sort_keys};
@@ -23,6 +23,7 @@ use seampact_target::{
 };
 
 use crate::convention::{ClassRole, plan_loader_routes};
+use crate::flavour::{ClassFile, FlavourClaim, FlavourInput, SymfonyFlavour};
 use crate::php::{
     BundleInput, InputConstraintInput, LoaderDefaults, PlacedOperation, SymfonyNames,
     access_table_declaration, add_schema_constraints, api_identity_declarations,
@@ -30,15 +31,12 @@ use crate::php::{
     endpoints_declarations, input_constraint_declarations, input_resolver_declaration,
     placed_operations, route_loader_declaration, settings_declaration,
 };
-use crate::target::SYMFONY_FRAMEWORK;
 
 const INPUT_PRINCIPAL: &str = "inputPrincipal";
 const INPUT_SCOPES: &str = "inputScopes";
 
-type ClassFile = (PhpClassFile, Declaration);
-
-/// Writes the files of the entry: every class one file under its PSR-4 directory, sorted by
-/// path.
+/// Writes the files of the entry on the placement of `flavour`: every class one file under its
+/// PSR-4 directory, sorted by path.
 ///
 /// # Errors
 ///
@@ -48,17 +46,30 @@ type ClassFile = (PhpClassFile, Declaration);
     clippy::too_many_lines,
     reason = "one straight-line tree of the generation steps in order, one per class group"
 )]
-pub(crate) fn generate_symfony(input: &PhpGenerateInput<'_>) -> Result<Generated, TargetFailure> {
+pub fn generate_with_flavour<Claimed>(
+    flavour: &SymfonyFlavour<Claimed>,
+    input: &PhpGenerateInput<'_>,
+) -> Result<Generated, TargetFailure> {
     let generate = input.input;
     let ir = generate.ir;
     let options = &generate.options;
-    let target = SYMFONY_FRAMEWORK.row.id;
+    let target = flavour.framework.row.id;
     let mut found: Vec<Refusal> = Vec::new();
     let mut claim_refusals = Refusals::new(target);
     let mut names = SymfonyNames::claim(
         ir,
         &input.plan.kept,
         input.plan.layout.clone(),
+        flavour.input_rules,
+        &mut claim_refusals,
+    )?;
+    let operations = placed_operations(ir, &input.plan.kept, &names.layout);
+    let claimed = (flavour.claim)(
+        &FlavourClaim {
+            ir,
+            operations: &operations,
+        },
+        &mut names.layout,
         &mut claim_refusals,
     )?;
     let route_helper_classes = ArtefactSwitches::route_helpers_on(generate.artefacts).then(|| {
@@ -72,7 +83,7 @@ pub(crate) fn generate_symfony(input: &PhpGenerateInput<'_>) -> Result<Generated
 
     found.extend(claim_refusals.into_refusals());
 
-    let idioms = SYMFONY_FRAMEWORK.row.declaration_idioms();
+    let idioms = flavour.framework.row.declaration_idioms();
     let built = build_api_declarations(&ApiDeclarationsInput {
         ir,
         kept: &input.plan.kept,
@@ -95,7 +106,6 @@ pub(crate) fn generate_symfony(input: &PhpGenerateInput<'_>) -> Result<Generated
              }| (names, declaration),
         )
         .collect();
-    let operations = placed_operations(ir, &input.plan.kept, &names.layout);
     let boot_check = BootCheckSwitches::of(
         generate.artefacts,
         generate.hook_check,
@@ -134,23 +144,40 @@ pub(crate) fn generate_symfony(input: &PhpGenerateInput<'_>) -> Result<Generated
         },
     )?);
     classes.push(input_resolver_declaration(&names, &operations)?);
-    classes.push(bundle_declaration(&BundleInput {
+
+    let flavour_input = FlavourInput {
         ir,
         names: &names,
         operations: &operations,
-        responses: options.responses,
-        body_validation: options.body_validation,
+        claimed: &claimed,
+        routes: &routes,
+        indent_spaces: options.indent_spaces,
         boot_check,
-    })?);
+    };
+
+    classes.push(bundle_declaration(
+        &BundleInput {
+            ir,
+            names: &names,
+            operations: &operations,
+            responses: options.responses,
+            body_validation: options.body_validation,
+            boot_check,
+            framework_route_controllers: flavour.framework_route_controllers,
+        },
+        |bundle_file| (flavour.bundle_statements)(bundle_file, &flavour_input),
+    )?);
     classes.push(controller_pass_declaration(&names, &operations)?);
     classes.push(settings_declaration(ir, &names)?);
     classes.push(boundary_subscriber_declaration(
         &names,
         &operations,
         boot_check,
+        &RuntimeClasses::new(flavour.framework.row.runtime).name(flavour.boundary_parent)?,
     )?);
     classes.push(access_table_declaration(ir, &names, &operations)?);
     classes.extend(api_identity_declarations(&names)?);
+    classes.extend((flavour.files)(&flavour_input)?);
 
     let mut operation_refusals = Refusals::new(target);
 
@@ -274,7 +301,7 @@ fn boundary_names_of(
         unexpected_error_listener: names
             .class_of(ClassRole::UnexpectedErrorListener)?
             .to_owned(),
-        input_rules: Some(names.class_of(ClassRole::InputRules)?.to_owned()),
+        input_rules: names.input_rules().map(str::to_owned),
         operation_classes,
     })
 }

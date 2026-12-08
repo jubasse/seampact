@@ -27,6 +27,7 @@ pub(crate) fn boundary_subscriber_declaration(
     names: &SymfonyNames,
     operations: &[PlacedOperation<'_>],
     boot_check: Option<BootCheckSwitches>,
+    parent_class: &str,
 ) -> Result<(PhpClassFile, Declaration), TargetFailure> {
     let mut file = PhpClassFile::new(names.class_of(ClassRole::Boundary)?);
     let mut declaration = class_declaration(
@@ -37,7 +38,7 @@ pub(crate) fn boundary_subscriber_declaration(
         )),
         vec![Modifier::Final],
     );
-    let parent = file.type_name(&names.runtime("BoundarySubscriber")?);
+    let parent = file.type_name(parent_class);
 
     declaration.attributes = vec![exclude_attribute(&mut file)];
     declaration.extends = vec![TypeUse::named(&parent)];
@@ -75,7 +76,7 @@ pub(crate) fn boundary_subscriber_declaration(
     let attribute = class_name_of(&mut file, names.class_of(ClassRole::OperationAttribute)?);
     let exception = class_name_of(&mut file, names.layout.contract_exception());
     let checks_hooks = boot_check.is_some_and(|switches| switches.hooks);
-    let checks_rules = boot_check.is_some();
+    let checks_rules = boot_check.is_some() && names.input_rules().is_some();
 
     declaration.members = class_members(
         Vec::new(),

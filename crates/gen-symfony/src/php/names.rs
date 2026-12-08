@@ -20,16 +20,25 @@ const CONFIGURATION_ALIAS_PREFIX: &str = "seampact_";
 
 /// A kept operation with the names the layout gives it.
 #[derive(Debug, Clone, Copy)]
-pub(crate) struct PlacedOperation<'ir> {
+pub struct PlacedOperation<'ir> {
     /// Its position in the IR.
     pub index: usize,
     /// The operation.
     pub operation: &'ir Operation,
 }
 
+/// Whether the target generates the interface the app implements to add input rules.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum InputRulesSupport {
+    /// The placement claims the input rules interface.
+    Accepted,
+    /// The target refuses app input rules by name, so the placement has no such interface.
+    Refused,
+}
+
 /// The names of one api's classes.
 #[derive(Debug, Clone)]
-pub(crate) struct SymfonyNames {
+pub struct SymfonyNames {
     /// The layout, with the placement classes, the constraints and the identities claimed.
     pub layout: ApiLayout,
     api_key: String,
@@ -49,6 +58,7 @@ impl SymfonyNames {
         ir: &ContractIr,
         kept: &KeptForms,
         mut layout: ApiLayout,
+        input_rules: InputRulesSupport,
         refusals: &mut Refusals,
     ) -> Result<Self, TargetFailure> {
         let symfony_namespace = format!("{}\\{PLACEMENT_NAMESPACE_SEGMENT}", layout.namespace());
@@ -57,6 +67,10 @@ impl SymfonyNames {
         let mut classes = Vec::with_capacity(ClassRole::ALL.len());
 
         for role in ClassRole::ALL {
+            if role == ClassRole::InputRules && input_rules == InputRulesSupport::Refused {
+                continue;
+            }
+
             let class_name = format!("{symfony_namespace}\\{}", role.class_name(&api_type_name));
 
             classes.push((
@@ -116,7 +130,8 @@ impl SymfonyNames {
     }
 
     /// The api key: the lower-case words of the api's name joined by `_`.
-    pub(crate) fn api_key(&self) -> &str {
+    #[must_use]
+    pub fn api_key(&self) -> &str {
         &self.api_key
     }
 
@@ -130,12 +145,21 @@ impl SymfonyNames {
     /// # Errors
     ///
     /// [`TargetFailure::Internal`] when the role was not claimed.
-    pub(crate) fn class_of(&self, role: ClassRole) -> Result<&str, TargetFailure> {
+    pub fn class_of(&self, role: ClassRole) -> Result<&str, TargetFailure> {
         self.classes
             .iter()
             .find(|(known, _)| *known == role)
             .map(|(_, class_name)| class_name.as_str())
             .ok_or_else(|| InternalError::new(format!("The role {role:?} has no class.")).into())
+    }
+
+    /// The input rules interface, `None` for a target that refuses app input rules.
+    #[must_use]
+    pub fn input_rules(&self) -> Option<&str> {
+        self.classes
+            .iter()
+            .find(|(known, _)| *known == ClassRole::InputRules)
+            .map(|(_, class_name)| class_name.as_str())
     }
 
     /// The input constraint and its validator of a kept operation.
@@ -163,7 +187,7 @@ impl SymfonyNames {
     /// # Errors
     ///
     /// [`TargetFailure::Internal`] when no runtime package holds the class.
-    pub(crate) fn runtime(&self, simple_name: &str) -> Result<String, TargetFailure> {
+    pub fn runtime(&self, simple_name: &str) -> Result<String, TargetFailure> {
         self.runtime.name(simple_name)
     }
 }

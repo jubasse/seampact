@@ -2,8 +2,8 @@
 //! bundle registers itself, private constants and the names of a class and its constants.
 
 use seampact_code_model::{
-    Attribute, Constant, Expression, Method, Modifier, PhpClassFile, TypeUse, Visibility,
-    class_constant, doc_lines,
+    ArrayEntry, ArrayLayout, Attribute, Constant, Expression, Method, Modifier, PhpClassFile,
+    TypeUse, Visibility, call_on, class_constant, doc_lines, variable,
 };
 
 const EXCLUDE_ATTRIBUTE: &str = "Symfony\\Component\\DependencyInjection\\Attribute\\Exclude";
@@ -11,7 +11,7 @@ const STRING_TYPE: &str = "string";
 
 /// `#[Exclude]`: an app's resource import, such as the skeleton's `App\: resource: '../src/'`,
 /// then skips the class, so its autowired definition never replaces the bundle's.
-pub(super) fn exclude_attribute(file: &mut PhpClassFile) -> Attribute {
+pub fn exclude_attribute(file: &mut PhpClassFile) -> Attribute {
     Attribute {
         name: file.name(EXCLUDE_ATTRIBUTE),
         arguments: Vec::new(),
@@ -34,14 +34,15 @@ pub(super) fn private_constant(name: &str, doc: &str, value: Expression) -> Cons
 }
 
 /// `Name::class`, the name as `file` writes it.
-pub(super) fn class_name_of(file: &mut PhpClassFile, class_name: &str) -> Expression {
+pub fn class_name_of(file: &mut PhpClassFile, class_name: &str) -> Expression {
     let written = file.name(class_name);
 
     class_constant(&written)
 }
 
 /// The `string` type.
-pub(super) fn string_type() -> TypeUse {
+#[must_use]
+pub fn string_type() -> TypeUse {
     TypeUse::named(STRING_TYPE)
 }
 
@@ -50,4 +51,27 @@ pub(super) fn made_static(mut method: Method) -> Method {
     method.modifiers.push(Modifier::Static);
 
     method
+}
+
+/// `$services->set(<id>, <class>::class)`, the calls of a bundle's `loadExtension` chain after it.
+#[must_use]
+pub fn service_set(id: Expression, class: Expression) -> Expression {
+    call_on(variable("services"), "set", vec![id, class])
+}
+
+/// `target` with each of `calls` chained after it, in order.
+#[must_use]
+pub fn chained(target: Expression, calls: Vec<(&str, Vec<Expression>)>) -> Expression {
+    calls.into_iter().fold(target, |chain, (name, arguments)| {
+        call_on(chain, name, arguments)
+    })
+}
+
+/// An array written on one line, as code writes it.
+#[must_use]
+pub fn inline(entries: Vec<ArrayEntry>) -> Expression {
+    Expression::Array {
+        layout: ArrayLayout::Inline,
+        entries,
+    }
 }
