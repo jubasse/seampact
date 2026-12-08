@@ -73,6 +73,7 @@ pub use located_refusals::{
 };
 pub use metadata::{
     BasePathRouting, GENERATOR_VERSION, RefusalCodeLists, TargetId, TargetMetadata, TargetRole,
+    current_ir_support,
 };
 pub use native_docs_document::NativeDocsDocument;
 pub use need_resolution::resolve_link_needs;

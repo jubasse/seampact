@@ -98,9 +98,8 @@ fn push_literal(parts: &mut Vec<UrlPart>, literal: String) {
 
 #[cfg(test)]
 mod tests {
-    use seampact_ir::ContractIr;
     use seampact_target::TargetId;
-    use seampact_target_testing::{TestResult, reference_ir};
+    use seampact_target_testing::{TestResult, operation_named, reference_ir};
 
     use super::*;
 
@@ -108,13 +107,6 @@ mod tests {
 
     fn variable(wire_name: &str) -> Option<String> {
         (wire_name != "no identifier").then(|| wire_name.to_owned())
-    }
-
-    fn operation_named<'ir>(ir: &'ir ContractIr, id: &str) -> TestResult<&'ir Operation> {
-        ir.operations
-            .iter()
-            .find(|operation| operation.id.as_str() == id)
-            .ok_or_else(|| format!("the reference IR has no operation {id}").into())
     }
 
     #[test]

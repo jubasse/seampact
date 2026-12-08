@@ -9,12 +9,14 @@
 use indexmap::IndexSet;
 use seampact_ir::derivation_ids::CONCURRENCY_VERSION;
 use seampact_ir::{
-    ContractIr, Deprecation, Operation, Origin, Response, ResponseHeader, ResponseHeaderSemantic,
-    ValueSourceIn, is_ir_calendar_date,
+    ContractIr, Deprecation, Operation, Origin, Response, ResponseHeader, ValueSourceIn,
+    is_ir_calendar_date,
 };
 use seampact_target::{IrLocation, TargetFailure};
 
+use crate::headers::deprecation_semantic::DeprecationSemantic;
 use crate::headers::header_dates::{deprecation_value, sunset_value};
+use crate::headers::same_origin::is_same_origin;
 use crate::refusal_code::{
     CONCURRENCY_ETAG_FIELD, IR_DEPRECATION_HEADERS, IR_DEPRECATION_SINCE, IR_DEPRECATION_SUCCESSOR,
 };
@@ -25,33 +27,6 @@ const SUCCESSOR_OTHER_API_FORM: &str = "deprecated.successor.otherApi";
 
 /// The form of the refusal of an `ETag` no `If-Match` write of this api versions.
 const ETAG_WITHOUT_WRITE_FORM: &str = "concurrency.etag.withoutWrite";
-
-/// The headers that carry the deprecation of an operation.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum DeprecationSemantic {
-    Deprecation,
-    Sunset,
-    SuccessorLink,
-}
-
-impl DeprecationSemantic {
-    const fn as_str(self) -> &'static str {
-        match self {
-            Self::Deprecation => "deprecation",
-            Self::Sunset => "sunset",
-            Self::SuccessorLink => "successorLink",
-        }
-    }
-
-    fn of(semantic: Option<&ResponseHeaderSemantic>) -> Option<Self> {
-        match semantic {
-            Some(ResponseHeaderSemantic::Deprecation) => Some(Self::Deprecation),
-            Some(ResponseHeaderSemantic::Sunset) => Some(Self::Sunset),
-            Some(ResponseHeaderSemantic::SuccessorLink) => Some(Self::SuccessorLink),
-            _ => None,
-        }
-    }
-}
 
 /// The reader of the response headers of an IR, which refuses by name a header it cannot write.
 pub(super) struct ResponseHeaderEntries<'run> {
@@ -287,15 +262,6 @@ fn entity_tag(name: &str, field: &str) -> ResponseHeaderEntry {
     }
 }
 
-fn is_same_origin(left: Option<&Origin>, right: Option<&Origin>) -> bool {
-    matches!(
-        (left, right),
-        (Some(left_origin), Some(right_origin))
-            if left_origin.layer == right_origin.layer
-                && left_origin.pointer == right_origin.pointer
-    )
-}
-
 // RFC 9745: `@` and the unix seconds of the day at 00:00:00 UTC; `None` for a text that is no
 // calendar date.
 fn deprecation_value_of(date: &str) -> Result<Option<String>, TargetFailure> {
@@ -319,7 +285,7 @@ fn sunset_value_of(date: &str) -> Result<Option<String>, TargetFailure> {
 #[cfg(test)]
 mod tests {
     use seampact_target::{Refusal, TargetId};
-    use seampact_target_testing::{TestResult, json_at_mut, reference_ir_with};
+    use seampact_target_testing::{TestResult, json_at_mut, operation_named, reference_ir_with};
     use serde_json::json;
 
     use super::*;
@@ -329,13 +295,6 @@ mod tests {
 
     fn responses_ir() -> TestResult<ContractIr> {
         reference_ir_with("tasksResponses", |_| Ok(()))
-    }
-
-    fn operation_named<'ir>(ir: &'ir ContractIr, id: &str) -> TestResult<&'ir Operation> {
-        ir.operations
-            .iter()
-            .find(|operation| operation.id.as_str() == id)
-            .ok_or_else(|| format!("the IR has no operation {id}").into())
     }
 
     fn entries_of(

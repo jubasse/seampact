@@ -1,11 +1,10 @@
 //! The `msw` target as the registry holds it: its metadata, its options and its files.
 
-use seampact_ir::{IR_REVISION, IR_VERSION, IrSupport};
 use seampact_json::JsonValue;
 use seampact_target::{
     ArtefactDeclaration, GenerateInput, Generated, LinkKind, LinkNeed, LinkNeeds, LinkStyle,
     NoOptions, RefusalCodeLists, TargetDefinition, TargetFailure, TargetId, TargetMetadata,
-    TargetRole,
+    TargetRole, current_ir_support,
 };
 
 use crate::generate::{HANDLERS_ARTEFACT, generate_mocks};
@@ -25,12 +24,7 @@ const CONSUMED: LinkNeeds =
 static METADATA: TargetMetadata = TargetMetadata {
     id: TargetId::new("msw"),
     role: TargetRole::Client,
-    ir_support: IrSupport {
-        ir_versions: &[IR_VERSION],
-        ir_revision: IR_REVISION,
-        kinds: KINDS,
-        features: &[],
-    },
+    ir_support: current_ir_support(KINDS),
     artefacts: ARTEFACTS,
     consumes: CONSUMED,
     refusal_codes: RefusalCodeLists {

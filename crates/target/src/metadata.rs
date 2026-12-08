@@ -119,6 +119,18 @@ pub struct RefusalCodeLists {
     pub shared: &'static [&'static [&'static str]],
 }
 
+/// The support of the IR version and revision this build reads, for a target that handles `kinds`
+/// and no feature.
+#[must_use]
+pub const fn current_ir_support(kinds: &'static [&'static str]) -> IrSupport<'static> {
+    IrSupport {
+        ir_versions: &[IR_VERSION],
+        ir_revision: IR_REVISION,
+        kinds,
+        features: &[],
+    }
+}
+
 impl TargetMetadata {
     /// The metadata every instance extends (`..TargetMetadata::BASE`): [`GENERATOR_VERSION`],
     /// empty lists, no link, no boot check, shared base paths and no refusal code list (`own` is
@@ -130,12 +142,7 @@ impl TargetMetadata {
         id: TargetId::new(""),
         version: GENERATOR_VERSION,
         role: TargetRole::Provider,
-        ir_support: IrSupport {
-            ir_versions: &[IR_VERSION],
-            ir_revision: IR_REVISION,
-            kinds: &[],
-            features: &[],
-        },
+        ir_support: current_ir_support(&[]),
         artefacts: &[],
         consumes: LinkNeeds::NONE,
         provides: LinkOffers::NONE,

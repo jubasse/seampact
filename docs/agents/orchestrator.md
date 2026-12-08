@@ -19,7 +19,7 @@ Levels: N1 Haiku, N2 Sonnet medium, N3 Sonnet high, N4 Opus medium, N5 Opus high
 - `general-purpose` only when a task needs a tool the types lack (WebFetch, an MCP server other than context7, the Agent tool); its prompt starts with "Read `.claude/agents/seampact-<role>.md` first"; note the case in the handoff.
 - The `seampact-writer` type has no shell: an audit or brief that must read develop runs as `seampact-reviewer` in a worktree detached at `origin/develop` (the main worktree stays where it is).
 - Follow-ups on a branch (a CI failure, review fixes, a rebase) go to the agent that wrote it (message the agent); a fresh agent only once that agent is near its call cap, continuing on the same branch from the report's resume state.
-- Target PR size (A47): one deliverable, about 3,000 to 4,000 hand-written lines, opened once done; seams stay small and land first.
+- Target PR size (A47): one PR per feature when the oracle or an end-to-end case covers it, whatever its size; seams stay small and land first.
 - Agent count follows the remaining work, at most 10 at once, never raised back when fewer lanes are open; run them in the background; new or edited agent files load only after a session restart.
 
 ## Rust port

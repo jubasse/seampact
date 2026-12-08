@@ -5,9 +5,10 @@
 
 use indexmap::IndexMap;
 use seampact_code_model::{
-    ApiDeclaration, ApiDeclarationsInput, BoundaryNames, ContractClassInput, Declaration, PHP,
-    PHP_TYPES, PhpClassFile, RouteHelpersInput, build_api_declarations, claim_route_helper_classes,
-    contract_class_declaration, print_source_file, route_helper_declarations,
+    ApiDeclaration, ApiDeclarationsInput, BoundaryNames, ContractClassInput, Declaration,
+    DeclarationIdioms, PHP, PHP_TYPES, PhpClassFile, RouteHelpersInput, build_api_declarations,
+    claim_route_helper_classes, contract_class_declaration, print_source_file,
+    route_helper_declarations,
 };
 use seampact_diagnostics::InternalError;
 use seampact_family_php::{
@@ -28,7 +29,7 @@ use crate::php::{
     config_script, decorate_replies, endpoints_declarations, form_request_declaration,
     route_table_declaration, routes_script,
 };
-use crate::target::LARAVEL_FRAMEWORK;
+use crate::target::{LARAVEL_FRAMEWORK, pack_paginators_of};
 
 const REQUEST_ROLE: &str = "request";
 
@@ -59,7 +60,10 @@ pub(crate) fn generate_laravel(input: &PhpGenerateInput<'_>) -> Result<Generated
 
     found.extend(claim_refusals.into_refusals());
 
-    let idioms = LARAVEL_FRAMEWORK.row.declaration_idioms();
+    let idioms = DeclarationIdioms {
+        native_page_classes: pack_paginators_of(ir),
+        ..LARAVEL_FRAMEWORK.row.declaration_idioms()
+    };
     let built = build_api_declarations(&ApiDeclarationsInput {
         ir,
         kept: &input.plan.kept,

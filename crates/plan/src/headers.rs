@@ -2,10 +2,12 @@
 //! idempotency fingerprint digests and the response headers written from a response's own IR
 //! headers.
 
+pub(crate) mod deprecation_semantic;
 mod fingerprint_headers;
 pub(crate) mod header_dates;
 mod identity_headers;
 mod response_headers;
+pub(crate) mod same_origin;
 
 pub use fingerprint_headers::fingerprint_header_names;
 pub use identity_headers::{
