@@ -334,6 +334,7 @@ In pipeline order (ADR 0006 section 1).
 - `crates/gen-nextjs`: The `nextjs` target: the `next` module of each api, a route handler for its catch-all `route.ts` over the Web-standard modules of the Node server runtime.
 - `crates/gen-probe`: The three probe generators the oracle's CLI cases run in place of a family, and their options.
 - `crates/gen-react`: The react target: queries and hooks for TanStack Query, SWR, RTK Query or plain fetch over the fetch client, with the copied front runtime.
+- `crates/gen-symfony`: The `symfony` target: the input constraint of each operation, the route loader, the bundle with its boundary subscriber and the access table, over the PHP server library.
 - `crates/gen-ts`: The `ts` target: the TypeScript types of an api (schemas, operation requests, answers and errors, the `Status` and `ErrorCode` constants), and the `types` descriptor it offers the other targets.
 - `crates/gen-vue`: The `vue` target: composables over TanStack Query, Pinia Colada or plain fetch, built on the query plan and the fetch client the front targets share.
 - `crates/gen-yup`: The `yup` target: yup validators per schema and direction, and one Standard Schema input validator per operation, offered to the other targets as the `validators` link.
