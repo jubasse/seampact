@@ -1,7 +1,8 @@
-//! The oracle task: the harness of `seampact-oracle` run with the compiler subject, then the tool
-//! runs with the CLI's tool subject.
+//! The oracle task: the harness of `seampact-oracle` run with the compiler subject, and beside it
+//! the tool runs with the CLI's tool subject.
 
 use std::fmt;
+use std::thread;
 use std::time::Duration;
 
 use camino::Utf8Path;
@@ -201,19 +202,15 @@ pub fn run_oracle_task(
         });
     }
 
-    let compiler = match compiler_subject() {
-        Some(subject) => run_oracle(workspace_root, &request.selection, &*subject),
-        None => run_oracle(workspace_root, &request.selection, &NothingPortedSubject),
-    };
-
     if request.selection.half.is_some() {
         return Ok(OracleOutcome {
-            compiler: Some(compiler?),
+            compiler: Some(run_compiler(workspace_root, &request.selection)?),
             tools: None,
         });
     }
 
-    let tools = run_tools(workspace_root, &tool_selection, &CliToolSubject)?;
+    let (compiler, tools) = run_compiler_beside_tools(workspace_root, request, &tool_selection);
+    let tools = tools?;
 
     // A glob may select tool cases only: the compiler's usage error stands when it selects none.
     let compiler = match compiler {
@@ -225,6 +222,43 @@ pub fn run_oracle_task(
     Ok(OracleOutcome {
         compiler,
         tools: Some(tools),
+    })
+}
+
+fn run_compiler(workspace_root: &Utf8Path, selection: &Selection) -> Result<Verdict, OracleError> {
+    match compiler_subject() {
+        Some(subject) => run_oracle(workspace_root, selection, &*subject),
+        None => run_oracle(workspace_root, selection, &NothingPortedSubject),
+    }
+}
+
+/// What the compiler run gave.
+type CompilerRun = Result<Verdict, OracleError>;
+
+/// What the tool runs gave.
+type ToolsRun = Result<ToolVerdict, OracleError>;
+
+/// The compiler run and the tool runs at the same time: the compiler runs on the caller's thread
+/// and the tools on their own, so neither waits for the other. A tools thread that cannot start or
+/// panics is the tools' error.
+fn run_compiler_beside_tools(
+    workspace_root: &Utf8Path,
+    request: &OracleRequest,
+    tool_selection: &ToolSelection,
+) -> (CompilerRun, ToolsRun) {
+    thread::scope(|scope| {
+        let tools_thread = thread::Builder::new()
+            .name("oracle-tools".to_owned())
+            .spawn_scoped(scope, || {
+                run_tools(workspace_root, tool_selection, &CliToolSubject)
+            });
+        let compiler = run_compiler(workspace_root, &request.selection);
+        let tools = tools_thread
+            .map_err(|source| OracleError::Thread { source })
+            .and_then(|tools_thread| tools_thread.join().map_err(|_| OracleError::WorkerPanicked))
+            .and_then(|tools| tools);
+
+        (compiler, tools)
     })
 }
 
