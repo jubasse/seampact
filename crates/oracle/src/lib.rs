@@ -10,6 +10,7 @@ mod compare;
 mod differences;
 mod error;
 mod expected;
+mod failing_files;
 mod fixtures;
 mod generated_compare;
 mod generator_version;
@@ -45,6 +46,7 @@ pub use expected::{
     DIAGNOSTICS_FILE, ExpectedFiles, OutputFile, OutputKind, RecordedCall, expected_directory_of,
     expected_fixture_paths, read_expected_files, read_schema_calls, schema_calls_file,
 };
+pub use failing_files::{FailingFile, FailingFiles};
 pub use fixtures::{
     EXPECTED_DIRECTORY, ExcludedFixtures, FIXTURES_DIRECTORY, Fixture, discover_fixtures,
     read_excluded,

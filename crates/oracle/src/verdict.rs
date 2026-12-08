@@ -2,6 +2,9 @@
 
 use std::fmt;
 
+use crate::compare::{Mismatch, mismatch_context};
+use crate::failing_files::FailingFiles;
+use crate::matcher::MatchOutcome;
 use crate::{RuleIdCheck, StagePorting};
 
 /// The first mismatch no difference accepts, with the lines around it.
@@ -19,6 +22,38 @@ pub struct FirstFailure {
     pub expected_context: Vec<String>,
     /// The compiled lines around it, numbered.
     pub actual_context: Vec<String>,
+}
+
+impl FirstFailure {
+    /// The failure of `mismatch` in `file` of `fixture`, with the lines of both texts around it.
+    pub(crate) fn new(
+        fixture: &str,
+        file: &str,
+        mismatch: &Mismatch,
+        outcome: &MatchOutcome,
+        (expected_text, actual_text): (Option<&str>, Option<&str>),
+    ) -> Self {
+        let (expected_context, actual_context) =
+            mismatch_context(expected_text, actual_text, mismatch);
+
+        let summary = match outcome {
+            MatchOutcome::Ambiguous(entry_ids) => format!(
+                "{}; matched by more than one difference: {}",
+                mismatch.summary(),
+                entry_ids.join(", ")
+            ),
+            MatchOutcome::Accepted | MatchOutcome::Unmatched => mismatch.summary(),
+        };
+
+        Self {
+            fixture: fixture.to_owned(),
+            file: file.to_owned(),
+            pointer: mismatch.pointer.clone(),
+            summary,
+            expected_context,
+            actual_context,
+        }
+    }
 }
 
 /// The schema service calls replayed against the subject's service.
@@ -45,6 +80,8 @@ pub struct Verdict {
     pub not_ported: usize,
     /// The first mismatch no difference accepts.
     pub first_failure: Option<FirstFailure>,
+    /// Every file with a mismatch no difference accepts, each with its first mismatch.
+    pub failing_files: FailingFiles,
     /// The problems that fail the run besides mismatches: stale differences, the tree.
     pub problems: Vec<String>,
     /// The rule ids of the subject's stages against the coverage keys.

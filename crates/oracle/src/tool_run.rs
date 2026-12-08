@@ -4,7 +4,6 @@
 use camino::{Utf8Path, Utf8PathBuf};
 use seampact_json::JsonValue;
 
-use crate::compare::mismatch_context;
 use crate::differences::{DIFFERENCES_FILE, read_differences};
 use crate::expected::files_below;
 use crate::matcher::{ComparedFile, DifferenceLedger, MatchOutcome};
@@ -189,32 +188,20 @@ impl ToolRun<'_> {
 
                 has_failure = true;
 
-                if self.verdict.first_failure.is_some() {
-                    continue;
-                }
-
-                let (expected_context, actual_context) = mismatch_context(
+                let texts = (
                     output.expected_text.as_deref(),
                     output.actual_text.as_deref(),
-                    mismatch,
                 );
-                let summary = match &match_outcome {
-                    MatchOutcome::Ambiguous(entry_ids) => format!(
-                        "{}; matched by more than one difference: {}",
-                        mismatch.summary(),
-                        entry_ids.join(", ")
-                    ),
-                    MatchOutcome::Accepted | MatchOutcome::Unmatched => mismatch.summary(),
-                };
+                let failure =
+                    || FirstFailure::new(case, &output.name, mismatch, &match_outcome, texts);
 
-                self.verdict.first_failure = Some(FirstFailure {
-                    fixture: case.to_owned(),
-                    file: output.name.clone(),
-                    pointer: mismatch.pointer.clone(),
-                    summary,
-                    expected_context,
-                    actual_context,
-                });
+                self.verdict
+                    .failing_files
+                    .note(case, &output.name, mismatch.kind, failure);
+
+                if self.verdict.first_failure.is_none() {
+                    self.verdict.first_failure = Some(failure());
+                }
             }
         }
 

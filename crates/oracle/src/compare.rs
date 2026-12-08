@@ -34,6 +34,21 @@ pub enum MismatchKind {
     Unparsable,
 }
 
+impl MismatchKind {
+    /// The kind in one word, for listings.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Value => "value",
+            Self::Added => "added",
+            Self::Removed => "removed",
+            Self::MemberOrder => "member order",
+            Self::Text => "text",
+            Self::Unparsable => "unparsable",
+        }
+    }
+}
+
 /// One difference between an expected file and the compiled one.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Mismatch {
