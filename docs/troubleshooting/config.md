@@ -64,6 +64,7 @@ Codes that start with `config.` come from `seampact.config.yaml`. Each line name
 | `config.php.autoload-missing` | PHP: no PSR-4 entry of `composer.json` holds `outDir`. Add one, such as `"App\\Generated\\": "src/Generated/"`, then run `composer dump-autoload`. |
 | `config.php.namespace-invalid` | PHP: a folder name is not a PHP namespace name. An entry `id` such as `laravel-api` needs an `out` such as `LaravelApi`. Use letters, digits and `_`. |
 | `config.php.namespace-ambiguous` | PHP: `composer.json` maps the folder to two namespaces. Map it to one. |
+| `config.namespace.language-unsupported` | The target generates a language (Python or Java) whose output namespace seampact cannot read from the project yet. Use a target of a supported language, or wait for that language's generator. |
 | `config.artefacts.none` | Every artefact of the entry is off, so it would generate nothing. Remove the entry. |
 | `config.frameworkDocs.unsupported` | DRF cannot switch its framework's document off, because seampact does not own it. Remove `frameworkDocs: off`, and remove your own schema view if you want no document. |
 | `config.root.unsupported` | Python: a monorepo root config lists this app, and the Python `seampact` does not read root configs yet. Remove the app from the root's `apps`, or generate it with the Node CLI. |
