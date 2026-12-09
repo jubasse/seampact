@@ -64,14 +64,6 @@ impl DifferenceLedger {
         Self { entries }
     }
 
-    /// Adds what `other`, a copy of this ledger that ran on its own, has matched and compared.
-    pub(crate) fn absorb(&mut self, other: Self) {
-        for (entry, other_entry) in self.entries.iter_mut().zip(other.entries) {
-            entry.was_in_scope |= other_entry.was_in_scope;
-            entry.matched_mismatches += other_entry.matched_mismatches;
-        }
-    }
-
     /// Records that `compared` was compared, so the entries in its scope can go stale.
     pub fn record_compared(&mut self, compared: ComparedFile<'_>) {
         for entry in &mut self.entries {

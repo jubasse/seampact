@@ -9,16 +9,18 @@ use seampact_json::JsonValue;
 use crate::differences::{DIFFERENCES_FILE, read_differences};
 use crate::expected::files_below;
 use crate::job_threads::run_in_job_order;
-use crate::matcher::{ComparedFile, DifferenceLedger, MatchOutcome};
+use crate::matcher::DifferenceLedger;
 use crate::tool_discovery::{ToolCaseKind, ToolCasePath, discover_tool_cases};
+use crate::tool_job::{ToolJob, ToolWork};
 use crate::tool_outputs::{
     CaseOutcome, NamedOutput, OutputFormat, api_output_file, compare_outputs, expected_output,
     json_output, output_file,
 };
+use crate::tool_settlement::ToolSettlement;
 use crate::{
-    BundleAnswer, EXPECTED_DIRECTORY, FIXTURES_DIRECTORY, FirstFailure, Fixture, FixtureGlob,
-    OpenApiAnswer, OracleError, OutputKind, SubjectAnswer, Tool, ToolSubject, ToolTally,
-    ToolVerdict, discover_fixtures, read_bundle_case, read_diff_case, read_merge_case,
+    BundleAnswer, EXPECTED_DIRECTORY, FIXTURES_DIRECTORY, Fixture, FixtureGlob, OpenApiAnswer,
+    OracleError, OutputKind, SubjectAnswer, Tool, ToolSubject, ToolTally, ToolVerdict,
+    discover_fixtures, read_bundle_case, read_diff_case, read_merge_case,
 };
 
 /// What a tool run compares.
@@ -47,8 +49,9 @@ const DIFF_TABLE_CASE: &str = "diff-table";
 
 /// Runs every selected tool case of the repository at `repository_root` with `subject`.
 ///
-/// The tools run on at most `thread_cap` threads; the verdict is the one a run tool after tool
-/// gives.
+/// Every case of every selected tool is a job: the jobs of all tools share the `thread_cap`
+/// threads, and their outcomes are settled afterwards in tool and case order, so the verdict is
+/// the one a run case after case gives.
 ///
 /// # Errors
 ///
@@ -62,59 +65,52 @@ pub fn run_tools(
 ) -> Result<ToolVerdict, OracleError> {
     let differences = read_differences(repository_root, &repository_root.join(DIFFERENCES_FILE))?;
     let cases = discover_tool_cases(repository_root)?;
-    let ledger = DifferenceLedger::new(differences.differences);
     let tools: Vec<Tool> = Tool::ALL
         .into_iter()
         .filter(|tool| selection.tool.is_none_or(|selected| selected == *tool))
         .collect();
+    let context = ToolRun {
+        repository_root,
+        case_glob: selection.case_glob.as_ref(),
+        subject,
+    };
 
-    let finished = run_in_job_order(
-        &tools,
-        thread_cap,
-        |&tool| start_rank(tool),
-        |&tool| {
-            let mut run = ToolRun {
-                repository_root,
-                case_glob: selection.case_glob.as_ref(),
-                subject,
-                ledger: ledger.clone(),
-                verdict: ToolVerdict::default(),
-            };
-            let mut tally = ToolTally::new(tool);
+    let mut jobs = Vec::new();
 
-            run.run_tool(&mut tally, &cases)?;
-
-            Ok::<_, OracleError>((tally, run))
-        },
-    )?;
-
-    // Each tool ran on its own copy of the ledger and the verdict; they join in tool order.
-    let mut ledger = ledger;
-    let mut verdict = ToolVerdict::default();
-
-    for tool_run in finished {
-        let (tally, run) = tool_run?;
-
-        ledger.absorb(run.ledger);
-        verdict.absorb(tally, run.verdict);
+    for &tool in &tools {
+        jobs.extend(context.plan_tool(tool, &cases)?);
     }
 
-    let stale: Vec<String> = ledger
-        .stale_ids()
-        .into_iter()
-        .map(|id| format!("difference {id} matched no mismatch: delete it from {DIFFERENCES_FILE}"))
-        .collect();
+    let outcomes = run_in_job_order(
+        &jobs,
+        thread_cap,
+        |job| start_rank(job.tool),
+        |job| job.run(&context),
+    )?;
 
-    verdict.problems.extend(stale);
+    let mut settlement = ToolSettlement::new(DifferenceLedger::new(differences.differences));
+    let mut tallies = Vec::with_capacity(tools.len());
+    let mut outcomes = jobs.iter().zip(outcomes).peekable();
 
-    Ok(verdict)
+    for tool in tools {
+        let mut tally = ToolTally::new(tool);
+
+        while let Some((job, outcome)) = outcomes.next_if(|(job, _)| job.tool == tool) {
+            settlement.settle(&mut tally, &job.case, outcome?);
+        }
+
+        tallies.push(tally);
+    }
+
+    Ok(settlement.into_verdict(tallies))
 }
 
-/// The tools that take longest, in the order they should start: with a thread cap below the tool
-/// count, the others fill the remaining threads.
+/// The tools that take longest, in the order their cases should start: with fewer threads than
+/// cases, the others fill the threads left.
 const SLOWEST_FIRST: [Tool; 3] = [Tool::CliConfig, Tool::Cli, Tool::Lint];
 
-/// Where `tool` starts: the slowest tools first, the others after them in [`Tool::ALL`] order.
+/// Where the jobs of `tool` start: the slowest tools first, the others after them in
+/// [`Tool::ALL`] order.
 fn start_rank(tool: Tool) -> usize {
     SLOWEST_FIRST
         .iter()
@@ -122,34 +118,31 @@ fn start_rank(tool: Tool) -> usize {
         .unwrap_or(SLOWEST_FIRST.len())
 }
 
-/// The state of one tool run.
+/// What the cases of one tool run share: the repository, the case selection and the subject.
 pub(crate) struct ToolRun<'run> {
     pub(crate) repository_root: &'run Utf8Path,
     pub(crate) case_glob: Option<&'run FixtureGlob>,
     pub(crate) subject: &'run dyn ToolSubject,
-    ledger: DifferenceLedger,
-    verdict: ToolVerdict,
 }
 
 impl ToolRun<'_> {
-    fn run_tool(
-        &mut self,
-        tally: &mut ToolTally,
-        cases: &[ToolCasePath],
-    ) -> Result<(), OracleError> {
-        match tally.tool {
-            Tool::Openapi => self.run_openapi(tally, cases),
+    /// The jobs of `tool`, one per selected case, in case order.
+    fn plan_tool(&self, tool: Tool, cases: &[ToolCasePath]) -> Result<Vec<ToolJob>, OracleError> {
+        match tool {
+            Tool::Openapi => self.plan_openapi(cases),
             Tool::OpenapiMerge => {
-                self.run_cases(tally, cases, ToolCaseKind::Merge, Self::merge_case)
+                Ok(self.plan_cases(tool, cases, ToolCaseKind::Merge, &ToolWork::Merge))
             }
-            Tool::Lint => self.run_lint(tally),
-            Tool::DiffTable => self.run_diff_table(tally),
-            Tool::Diff => self.run_cases(tally, cases, ToolCaseKind::Diff, Self::diff_case),
-            Tool::Bundle => self.run_cases(tally, cases, ToolCaseKind::Bundle, Self::bundle_case),
+            Tool::Lint => self.plan_lint(),
+            Tool::DiffTable => Ok(self.plan_diff_table()),
+            Tool::Diff => Ok(self.plan_cases(tool, cases, ToolCaseKind::Diff, &ToolWork::Diff)),
+            Tool::Bundle => {
+                Ok(self.plan_cases(tool, cases, ToolCaseKind::Bundle, &ToolWork::Bundle))
+            }
             Tool::CliConfig | Tool::EditorSchemas | Tool::BundleFetch => {
-                self.run_recorded(tally, cases)
+                self.plan_recorded(tool, cases)
             }
-            Tool::Cli => self.run_cases(tally, cases, ToolCaseKind::Cli, Self::cli_case),
+            Tool::Cli => Ok(self.plan_cases(tool, cases, ToolCaseKind::Cli, &ToolWork::Cli)),
         }
     }
 
@@ -163,136 +156,82 @@ impl ToolRun<'_> {
         self.repository_root.join(EXPECTED_DIRECTORY).join(path)
     }
 
-    fn run_cases(
-        &mut self,
-        tally: &mut ToolTally,
+    /// One job of `work` per selected case of `kind`, in case order.
+    fn plan_cases(
+        &self,
+        tool: Tool,
         cases: &[ToolCasePath],
         kind: ToolCaseKind,
-        run_case: fn(&Self, &str) -> Result<CaseOutcome, OracleError>,
-    ) -> Result<(), OracleError> {
-        for case in cases {
-            if case.kind != kind || !self.selects(&case.path) {
-                continue;
-            }
-
-            let outcome = run_case(self, &case.path)?;
-
-            self.settle(tally, &case.path, outcome);
-        }
-
-        Ok(())
+        work: &ToolWork,
+    ) -> Vec<ToolJob> {
+        cases
+            .iter()
+            .filter(|case| case.kind == kind && self.selects(&case.path))
+            .map(|case| ToolJob::new(tool, case.path.as_str(), work.clone()))
+            .collect()
     }
 
-    /// Counts one case and takes its mismatches into the ledger; the first failing one is named.
-    pub(crate) fn settle(&mut self, tally: &mut ToolTally, case: &str, outcome: CaseOutcome) {
-        tally.cases += 1;
+    fn plan_openapi(&self, cases: &[ToolCasePath]) -> Result<Vec<ToolJob>, OracleError> {
+        let mut jobs = Vec::new();
 
-        let outputs = match outcome {
-            CaseOutcome::NotPorted => {
-                tally.not_ported += 1;
-
-                return;
-            }
-            CaseOutcome::InternalError(message) => {
-                tally.differing += 1;
-                self.verdict.problems.push(format!(
-                    "{} case {case}: internal error: {message}",
-                    tally.tool.as_str()
-                ));
-
-                return;
-            }
-            CaseOutcome::Compared(outputs) => outputs,
-        };
-
-        let mut has_failure = false;
-
-        for output in &outputs {
-            let compared = ComparedFile {
-                fixture: case,
-                file: &output.file,
-            };
-
-            self.ledger.record_compared(compared);
-
-            for mismatch in &output.mismatches {
-                let match_outcome = self.ledger.take(compared, mismatch);
-
-                if match_outcome == MatchOutcome::Accepted {
-                    continue;
-                }
-
-                has_failure = true;
-
-                let texts = (
-                    output.expected_text.as_deref(),
-                    output.actual_text.as_deref(),
-                );
-                let failure =
-                    || FirstFailure::new(case, &output.name, mismatch, &match_outcome, texts);
-
-                self.verdict
-                    .failing_files
-                    .note(case, &output.name, mismatch.kind, failure);
-
-                if self.verdict.first_failure.is_none() {
-                    self.verdict.first_failure = Some(failure());
-                }
-            }
-        }
-
-        if has_failure {
-            tally.differing += 1;
-        } else {
-            tally.matching += 1;
-        }
-    }
-
-    fn run_openapi(
-        &mut self,
-        tally: &mut ToolTally,
-        cases: &[ToolCasePath],
-    ) -> Result<(), OracleError> {
         for fixture in discover_fixtures(self.repository_root)? {
             if !self.selects(&fixture.path) {
                 continue;
             }
 
-            let options = read_optional_json(&fixture.directory.join(OPENAPI_OPTIONS_FILE))?;
+            for api in self.expected_api_names(&fixture)? {
+                let case = fixture.path.clone();
+                let work = ToolWork::OpenapiFixture {
+                    fixture: fixture.clone(),
+                    api,
+                };
 
-            for (api, ir) in self.expected_irs(&fixture)? {
-                let outcome = self.openapi_case(&fixture.path, &api, &ir, options.as_ref())?;
-
-                self.settle(tally, &fixture.path, outcome);
+                jobs.push(ToolJob::new(Tool::Openapi, case, work));
             }
         }
 
-        for case in cases {
-            if case.kind != ToolCaseKind::Openapi || !self.selects(&case.path) {
-                continue;
-            }
+        jobs.extend(self.plan_cases(
+            Tool::Openapi,
+            cases,
+            ToolCaseKind::Openapi,
+            &ToolWork::OpenapiConverted,
+        ));
 
-            let directory = self
-                .repository_root
-                .join(FIXTURES_DIRECTORY)
-                .join(&case.path);
-            let ir_path = directory.join(CONVERTED_IR_FILE);
-            let ir = read_optional_json(&ir_path)?.ok_or_else(|| OracleError::Shape {
-                path: ir_path.clone(),
-                problem: "a converted OpenAPI case holds its IR".to_owned(),
-            })?;
-            let options = read_optional_json(&directory.join(OPENAPI_OPTIONS_FILE))?;
-            let api = self.converted_api_name(&case.path, &ir, &ir_path)?;
-            let outcome = self.openapi_case(&case.path, &api, &ir, options.as_ref())?;
-
-            self.settle(tally, &case.path, outcome);
-        }
-
-        Ok(())
+        Ok(jobs)
     }
 
-    /// Each api of `fixture` with an expected IR, and that IR, in api name order.
-    fn expected_irs(&self, fixture: &Fixture) -> Result<Vec<(String, JsonValue)>, OracleError> {
+    /// The api of `fixture` the job names, converted from its expected IR.
+    pub(crate) fn fixture_openapi_case(
+        &self,
+        fixture: &Fixture,
+        api: &str,
+    ) -> Result<CaseOutcome, OracleError> {
+        let options = read_optional_json(&fixture.directory.join(OPENAPI_OPTIONS_FILE))?;
+        let ir = read_json(
+            &self
+                .expected_directory(&fixture.path)
+                .join(format!("ir/{api}.json")),
+        )?;
+
+        self.openapi_case(&fixture.path, api, &ir, options.as_ref())
+    }
+
+    /// A converted OpenAPI case: the IR it holds, converted for the api its expected files name.
+    pub(crate) fn converted_openapi_case(&self, case: &str) -> Result<CaseOutcome, OracleError> {
+        let directory = self.repository_root.join(FIXTURES_DIRECTORY).join(case);
+        let ir_path = directory.join(CONVERTED_IR_FILE);
+        let ir = read_optional_json(&ir_path)?.ok_or_else(|| OracleError::Shape {
+            path: ir_path.clone(),
+            problem: "a converted OpenAPI case holds its IR".to_owned(),
+        })?;
+        let options = read_optional_json(&directory.join(OPENAPI_OPTIONS_FILE))?;
+        let api = self.converted_api_name(case, &ir, &ir_path)?;
+
+        self.openapi_case(case, &api, &ir, options.as_ref())
+    }
+
+    /// Each api of `fixture` with an expected IR, in api name order.
+    fn expected_api_names(&self, fixture: &Fixture) -> Result<Vec<String>, OracleError> {
         let mut names = Vec::new();
 
         files_below(
@@ -302,19 +241,14 @@ impl ToolRun<'_> {
         )?;
         names.sort();
 
-        names
+        Ok(names
             .iter()
             .filter_map(|name| {
                 let api = name.strip_prefix("ir/")?.strip_suffix(".json")?;
 
-                Some((api, name))
+                Some(api.to_owned())
             })
-            .map(|(api, name)| {
-                let ir = read_json(&self.expected_directory(&fixture.path).join(name))?;
-
-                Ok((api.to_owned(), ir))
-            })
-            .collect()
+            .collect())
     }
 
     /// The api a converted case's expected files name: the one entry of its `openapi/`, else the
@@ -422,7 +356,7 @@ impl ToolRun<'_> {
         )
     }
 
-    fn merge_case(&self, case: &str) -> Result<CaseOutcome, OracleError> {
+    pub(crate) fn merge_case(&self, case: &str) -> Result<CaseOutcome, OracleError> {
         let merge_case = read_merge_case(self.repository_root, case)?;
         let directory = self.expected_directory(case);
         let merged_name = "openapi-merge/merged.yaml";
@@ -467,51 +401,74 @@ impl ToolRun<'_> {
         )
     }
 
-    fn run_lint(&mut self, tally: &mut ToolTally) -> Result<(), OracleError> {
+    fn plan_lint(&self) -> Result<Vec<ToolJob>, OracleError> {
+        let mut jobs = Vec::new();
+
         for fixture in discover_fixtures(self.repository_root)? {
             if !self.selects(&fixture.path) {
                 continue;
             }
 
-            for (api, _) in self.expected_irs(&fixture)? {
-                let directory = self.expected_directory(&fixture.path);
-                let name = format!("lint/{api}.json");
-                let file = api_output_file(OutputKind::Lint, &api);
-                let expected: Vec<NamedOutput> =
-                    expected_output(&directory, &name, file.clone(), OutputFormat::Json)?
-                        .into_iter()
-                        .collect();
-
-                // An api the linter reports nothing for has no file.
-                let actual_of = |diagnostics: JsonValue| {
-                    let is_empty =
-                        matches!(&diagnostics, JsonValue::Array(items) if items.is_empty());
-
-                    if is_empty {
-                        return Vec::new();
-                    }
-
-                    vec![json_output(name.clone(), file.clone(), &diagnostics)]
+            for api in self.expected_api_names(&fixture)? {
+                let case = fixture.path.clone();
+                let work = ToolWork::Lint {
+                    fixture: fixture.clone(),
+                    api,
                 };
-                let outcome = compared_outcome(
-                    &directory,
-                    self.subject.lint(&fixture, &api),
-                    expected,
-                    actual_of,
-                )?;
 
-                self.settle(tally, &fixture.path, outcome);
+                jobs.push(ToolJob::new(Tool::Lint, case, work));
             }
         }
 
-        Ok(())
+        Ok(jobs)
     }
 
-    fn run_diff_table(&mut self, tally: &mut ToolTally) -> Result<(), OracleError> {
+    pub(crate) fn lint_case(
+        &self,
+        fixture: &Fixture,
+        api: &str,
+    ) -> Result<CaseOutcome, OracleError> {
+        let directory = self.expected_directory(&fixture.path);
+        let name = format!("lint/{api}.json");
+        let file = api_output_file(OutputKind::Lint, api);
+        let expected: Vec<NamedOutput> =
+            expected_output(&directory, &name, file.clone(), OutputFormat::Json)?
+                .into_iter()
+                .collect();
+
+        // An api the linter reports nothing for has no file.
+        let actual_of = |diagnostics: JsonValue| {
+            let is_empty = matches!(&diagnostics, JsonValue::Array(items) if items.is_empty());
+
+            if is_empty {
+                return Vec::new();
+            }
+
+            vec![json_output(name.clone(), file.clone(), &diagnostics)]
+        };
+
+        compared_outcome(
+            &directory,
+            self.subject.lint(fixture, api),
+            expected,
+            actual_of,
+        )
+    }
+
+    /// The global diff table, a job only when no glob selects cases.
+    fn plan_diff_table(&self) -> Vec<ToolJob> {
         if self.case_glob.is_some() {
-            return Ok(());
+            return Vec::new();
         }
 
+        vec![ToolJob::new(
+            Tool::DiffTable,
+            DIFF_TABLE_CASE,
+            ToolWork::DiffTable,
+        )]
+    }
+
+    pub(crate) fn diff_table_case(&self) -> Result<CaseOutcome, OracleError> {
         let directory = self.repository_root.join(EXPECTED_DIRECTORY);
         let file = output_file(OutputKind::DiffTable);
         let expected: Vec<NamedOutput> = expected_output(
@@ -529,14 +486,11 @@ impl ToolRun<'_> {
                 &table,
             )]
         };
-        let outcome = compared_outcome(&directory, self.subject.diff_table(), expected, actual_of)?;
 
-        self.settle(tally, DIFF_TABLE_CASE, outcome);
-
-        Ok(())
+        compared_outcome(&directory, self.subject.diff_table(), expected, actual_of)
     }
 
-    fn diff_case(&self, case: &str) -> Result<CaseOutcome, OracleError> {
+    pub(crate) fn diff_case(&self, case: &str) -> Result<CaseOutcome, OracleError> {
         let diff_case = read_diff_case(self.repository_root, case)?;
         let directory = self.expected_directory(case);
         let result_file = output_file(OutputKind::DiffResult);
@@ -580,7 +534,7 @@ impl ToolRun<'_> {
         )
     }
 
-    fn bundle_case(&self, case: &str) -> Result<CaseOutcome, OracleError> {
+    pub(crate) fn bundle_case(&self, case: &str) -> Result<CaseOutcome, OracleError> {
         let bundle_case = read_bundle_case(self.repository_root, case)?;
         let directory = self.expected_directory(case);
         let mut expected = Vec::new();

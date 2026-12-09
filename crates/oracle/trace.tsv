@@ -62,4 +62,4 @@ src/tool_cases.rs#kept_operations	scripts/oracle/tool-cases.ts#keepOperations
 src/tool_cases.rs#diff_side	scripts/oracle/tool-cases.ts#sideIrs
 src/tool_run.rs#diff_case	scripts/oracle/tool-cases.ts#diffFilesOf
 src/tool_run.rs#openapi_case	scripts/oracle/tool-cases.ts#openApiCaseFiles
-src/tool_run.rs#run_tool	scripts/oracle/tool-cases.ts#toolCaseFiles
+src/tool_run.rs#plan_tool	scripts/oracle/tool-cases.ts#toolCaseFiles
