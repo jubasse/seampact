@@ -150,43 +150,53 @@ impl ToolSubject for NativeSubject {
 
 /// A repository holding one native case, `native-laravel-tasks`, and its recorded tree.
 fn native_repository(name: &str) -> Utf8PathBuf {
+    native_repository_of(name, &["tasks"])
+}
+
+/// A repository holding the native case `native-laravel-<api>` and its recorded tree, for each api.
+fn native_repository_of(name: &str, apis: &[&str]) -> Utf8PathBuf {
     let root = scratch_directory(name);
-    let files = [
-        (
-            "scripts/oracle/excluded.json",
-            r#"{ "fixtures": {}, "halves": {} }"#,
-        ),
-        (
-            "fixtures/expected/differences.yaml",
-            "version: 1\ndifferences: []\n",
-        ),
-        (
-            "fixtures/cli/native-laravel-tasks/cli.json",
-            r#"{ "steps": [{ "argv": ["generate"] }, { "argv": ["check"] }] }"#,
-        ),
-        (
-            "fixtures/cli/native-laravel-tasks/tree/seampact.config.yaml",
-            "outDir: app/Generated\n",
-        ),
-        (
-            "fixtures/expected/native/laravel/tasks/app/Generated/Api/A.php",
-            RECORDED_TEXT,
-        ),
-    ];
     let recorded_manifest = format!(
         "{{\"owner\":\"api\",\"files\":[{{\"path\":\"{GENERATED_FILE}\",\"sha256\":\"{}\"}}]}}\n",
         sha256_hex(RECORDED_TEXT.as_bytes())
     );
-
     let schema = fs::read_to_string(repository_root().join(SCHEMA_FILE)).unwrap();
+    let mut files = vec![
+        (
+            "scripts/oracle/excluded.json".to_owned(),
+            r#"{ "fixtures": {}, "halves": {} }"#.to_owned(),
+        ),
+        (
+            "fixtures/expected/differences.yaml".to_owned(),
+            "version: 1\ndifferences: []\n".to_owned(),
+        ),
+        (SCHEMA_FILE.to_owned(), schema),
+    ];
 
-    let manifest_file =
-        format!("fixtures/expected/native/laravel/tasks/{GENERATED_DIRECTORY}/{MANIFEST_FILE}");
+    for api in apis {
+        let recorded_directory = format!("fixtures/expected/native/laravel/{api}");
 
-    for (file, text) in files.into_iter().chain([
-        (SCHEMA_FILE, schema.as_str()),
-        (manifest_file.as_str(), recorded_manifest.as_str()),
-    ]) {
+        files.extend([
+            (
+                format!("fixtures/cli/native-laravel-{api}/cli.json"),
+                r#"{ "steps": [{ "argv": ["generate"] }, { "argv": ["check"] }] }"#.to_owned(),
+            ),
+            (
+                format!("fixtures/cli/native-laravel-{api}/tree/seampact.config.yaml"),
+                "outDir: app/Generated\n".to_owned(),
+            ),
+            (
+                format!("{recorded_directory}/{GENERATED_DIRECTORY}/{GENERATED_FILE}"),
+                RECORDED_TEXT.to_owned(),
+            ),
+            (
+                format!("{recorded_directory}/{GENERATED_DIRECTORY}/{MANIFEST_FILE}"),
+                recorded_manifest.clone(),
+            ),
+        ]);
+    }
+
+    for (file, text) in files {
         let path = root.join(file);
 
         fs::create_dir_all(path.parent().unwrap()).unwrap();
@@ -266,4 +276,29 @@ fn a_command_that_exits_non_zero_differs_whatever_the_typescript_refusal_said() 
     let verdict = run_native_case("native-exit", &subject);
 
     assert!(!verdict.passed());
+}
+
+#[test]
+fn the_verdict_of_many_cases_is_the_same_on_one_thread_and_on_several() {
+    let apis = ["orders", "tasks", "users", "billing", "audit"];
+    let changed = NativeSubject::writing(&RECORDED_TEXT.replace("= 1", "= 2"));
+    let root = native_repository_of("native-threads", &apis);
+    let selection = ToolSelection {
+        tool: Some(Tool::Cli),
+        case_glob: None,
+    };
+
+    let alone = run_tools(&root, &selection, &changed, NonZeroUsize::MIN).unwrap();
+    let shared = run_tools(&root, &selection, &changed, NonZeroUsize::new(4).unwrap()).unwrap();
+
+    assert_eq!(shared, alone);
+    assert_eq!(
+        alone.first_failure.map(|failure| failure.fixture),
+        Some("cli/native-laravel-audit".to_owned()),
+        "the first failure is the first case in path order"
+    );
+    assert_eq!(
+        alone.tallies.first().map(|tally| tally.differing),
+        Some(apis.len())
+    );
 }
