@@ -21,6 +21,8 @@ pub struct Declaration {
     pub extends: Vec<TypeUse>,
     /// The interfaces it implements; Python lists them after `extends`.
     pub implements: Vec<TypeUse>,
+    /// The subtypes a Java `sealed` type permits; empty for none.
+    pub permits: Vec<TypeUse>,
     /// Its members, in the order printed.
     pub members: Vec<Member>,
 }
@@ -34,6 +36,8 @@ pub enum DeclarationKind {
     Interface,
     /// A record: a Java `record` whose fields are its components; a class elsewhere.
     Record,
+    /// A Java annotation type: `@interface`, its methods the annotation's attributes.
+    AnnotationType,
     /// An enum, backed by `backing` when the language writes one (`enum E: string` in PHP).
     Enum {
         /// The backing type.
@@ -52,6 +56,8 @@ pub enum Member {
     Method(Method),
     /// An enum case.
     EnumCase(EnumCase),
+    /// A type nested in the declaration (Java).
+    Declaration(Declaration),
 }
 
 /// A class constant: `const` in PHP, `static final` in Java, a class attribute in Python.
@@ -105,6 +111,10 @@ pub struct Method {
     pub parameters: Vec<Parameter>,
     /// Its return type; `None` writes none (Java writes `void`).
     pub returns: Option<TypeUse>,
+    /// The exceptions it declares (`throws` in Java).
+    pub throws: Vec<TypeUse>,
+    /// The value an annotation attribute takes when the annotation gives none (Java `default`).
+    pub default_value: Option<Expression>,
     /// Its body; `None` for an abstract or interface method.
     pub body: Option<Vec<Statement>>,
 }
@@ -170,4 +180,8 @@ pub enum Modifier {
     Readonly,
     /// `static`.
     Static,
+    /// `sealed` (Java).
+    Sealed,
+    /// `transient` (Java).
+    Transient,
 }

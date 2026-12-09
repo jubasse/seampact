@@ -579,6 +579,8 @@ impl Builder<'_> {
         };
 
         Method {
+            throws: Vec::new(),
+            default_value: None,
             name: factory.to_owned(),
             doc: Vec::new(),
             attributes: Vec::new(),

@@ -31,6 +31,7 @@ fn map(entries: Vec<(Expression, Expression)>) -> Expression {
 // The line a class holding one constant `VALUE` of `value` prints, constant included.
 fn constant_text(value: Expression) -> String {
     let declaration = Declaration {
+        permits: Vec::new(),
         kind: DeclarationKind::Class,
         name: "C".to_owned(),
         doc: Vec::new(),
@@ -358,6 +359,7 @@ fn a_value_over_several_lines_stays_inside_its_one_per_line_entry() {
 // The class line a declaration holding `attribute` prints.
 fn attribute_lines(attribute: Attribute) -> String {
     let declaration = Declaration {
+        permits: Vec::new(),
         kind: DeclarationKind::Class,
         name: "C".to_owned(),
         doc: Vec::new(),

@@ -1,5 +1,7 @@
 //! A type as a declaration, a member or a parameter writes it.
 
+use crate::tree::Attribute;
+
 /// A written type: a name with its type arguments, or a nullable type.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum TypeUse {
@@ -13,6 +15,13 @@ pub enum TypeUse {
     },
     /// A type that admits null: `?T` in PHP, `T | None` in Python, `T` in Java.
     Nullable(Box<TypeUse>),
+    /// A type with annotations written before it: `@NotNull String` in Java.
+    Annotated {
+        /// The annotations, in the order written.
+        attributes: Vec<Attribute>,
+        /// The annotated type.
+        inner: Box<TypeUse>,
+    },
 }
 
 impl TypeUse {
@@ -22,6 +31,19 @@ impl TypeUse {
         Self::Named {
             name: name.to_owned(),
             arguments: Vec::new(),
+        }
+    }
+
+    /// This type with `attributes` written before it.
+    #[must_use]
+    pub fn annotated(self, attributes: Vec<Attribute>) -> Self {
+        if attributes.is_empty() {
+            return self;
+        }
+
+        Self::Annotated {
+            attributes,
+            inner: Box::new(self),
         }
     }
 

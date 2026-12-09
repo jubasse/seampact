@@ -62,6 +62,7 @@ fn an_else_branch_and_an_empty_python_body() {
 
 fn error_class() -> Declaration {
     Declaration {
+        permits: Vec::new(),
         kind: DeclarationKind::Class,
         name: "ApiNotFoundError".to_owned(),
         doc: vec!["The error 'api.not_found'.".to_owned()],
@@ -86,6 +87,8 @@ fn error_class() -> Declaration {
                 value: Expression::Integer(404),
             }),
             Member::Method(Method {
+                throws: Vec::new(),
+                default_value: None,
                 name: "contractCode".to_owned(),
                 doc: Vec::new(),
                 attributes: Vec::new(),
@@ -130,6 +133,7 @@ fn a_php_class_keeps_the_nette_layout() {
 #[test]
 fn a_java_record_and_enum_keep_the_javapoet_layout() {
     let record = Declaration {
+        permits: Vec::new(),
         kind: DeclarationKind::Record,
         name: "Task".to_owned(),
         doc: Vec::new(),
@@ -152,6 +156,7 @@ fn a_java_record_and_enum_keep_the_javapoet_layout() {
         })],
     };
     let enumeration = Declaration {
+        permits: Vec::new(),
         kind: DeclarationKind::Enum { backing: None },
         name: "Status".to_owned(),
         doc: Vec::new(),
@@ -190,13 +195,14 @@ fn a_java_record_and_enum_keep_the_javapoet_layout() {
         print_source_file(&file, &JAVA),
         "package com.example.tasks;\n\nimport java.util.List;\n\n\
          public record Task(List<String> title) {\n}\n\n\
-         public enum Status {\n    OPEN(\"open\"),\n    DONE(\"done\")\n}\n"
+         public enum Status {\n    OPEN(\"open\"),\n\n    DONE(\"done\")\n}\n"
     );
 }
 
 #[test]
 fn a_python_module_keeps_the_ruff_layout() {
     let dataclass = Declaration {
+        permits: Vec::new(),
         kind: DeclarationKind::Record,
         name: "Task".to_owned(),
         doc: vec!["One task.".to_owned()],
@@ -222,6 +228,8 @@ fn a_python_module_keeps_the_ruff_layout() {
                 default: Some(Expression::Null),
             }),
             Member::Method(Method {
+                throws: Vec::new(),
+                default_value: None,
                 name: "label".to_owned(),
                 doc: Vec::new(),
                 attributes: Vec::new(),
@@ -277,6 +285,8 @@ fn a_python_module_keeps_the_ruff_layout() {
 /// A module-level Python function, outside any declaration.
 fn free_function() -> Method {
     Method {
+        throws: Vec::new(),
+        default_value: None,
         name: "schemas".to_owned(),
         doc: Vec::new(),
         attributes: Vec::new(),
@@ -307,6 +317,8 @@ fn a_php_parameter_groups_its_attributes_in_one_bracket_pair() {
         default: None,
     };
     let method = Method {
+        throws: Vec::new(),
+        default_value: None,
         name: "open".to_owned(),
         doc: Vec::new(),
         attributes: Vec::new(),

@@ -130,6 +130,8 @@ impl Builder<'_> {
 
 fn abstract_method(name: &str, returns: &str) -> Method {
     Method {
+        throws: Vec::new(),
+        default_value: None,
         modifiers: vec![Modifier::Abstract],
         ..public_method(name, Vec::new(), Some(TypeUse::named(returns)), None)
     }

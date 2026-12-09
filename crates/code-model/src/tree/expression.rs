@@ -109,6 +109,13 @@ pub enum Expression {
         /// What stands when the value is null or unset.
         fallback: Box<Expression>,
     },
+    /// A method used as a function value: `operationIds::contains` in Java.
+    MethodReference {
+        /// What the method belongs to.
+        target: Box<Expression>,
+        /// The method's name.
+        name: String,
+    },
     /// Strings joined: `$a . 'b' . self::C`.
     Concat(Vec<Expression>),
     /// A type test: `$a instanceof B`.

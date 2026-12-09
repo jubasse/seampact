@@ -65,6 +65,8 @@ impl Constructor {
     /// The constructor method, its body `body`.
     pub(crate) fn into_method(self, visibility: Visibility, body: Vec<Statement>) -> Method {
         Method {
+            throws: Vec::new(),
+            default_value: None,
             name: CONSTRUCTOR.to_owned(),
             doc: self.doc,
             attributes: Vec::new(),
@@ -96,6 +98,7 @@ pub(crate) fn final_readonly_class(name: &str, doc: Vec<String>) -> Declaration 
 #[must_use]
 pub fn class_declaration(name: &str, doc: Vec<String>, modifiers: Vec<Modifier>) -> Declaration {
     Declaration {
+        permits: Vec::new(),
         kind: DeclarationKind::Class,
         name: name.to_owned(),
         doc,
@@ -112,6 +115,7 @@ pub fn class_declaration(name: &str, doc: Vec<String>, modifiers: Vec<Modifier>)
 #[must_use]
 pub fn interface_declaration(name: &str, doc: Vec<String>) -> Declaration {
     Declaration {
+        permits: Vec::new(),
         kind: DeclarationKind::Interface,
         ..class_declaration(name, doc, Vec::new())
     }
@@ -126,6 +130,8 @@ pub fn public_method(
     body: Option<Vec<Statement>>,
 ) -> Method {
     Method {
+        throws: Vec::new(),
+        default_value: None,
         name: name.to_owned(),
         doc,
         attributes: Vec::new(),
@@ -148,6 +154,8 @@ pub fn method(
     body: Option<Vec<Statement>>,
 ) -> Method {
     Method {
+        throws: Vec::new(),
+        default_value: None,
         name: name.to_owned(),
         doc,
         attributes: Vec::new(),
@@ -292,7 +300,7 @@ fn may_be_null(parameter: &Parameter) -> bool {
     match &parameter.type_use {
         Some(TypeUse::Nullable(_)) => true,
         Some(TypeUse::Named { name, .. }) => name == MIXED_TYPE,
-        None => false,
+        Some(TypeUse::Annotated { .. }) | None => false,
     }
 }
 
