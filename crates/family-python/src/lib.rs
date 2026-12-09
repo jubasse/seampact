@@ -15,7 +15,9 @@ mod redacted_reprs;
 pub use contract_module::{ContractModuleInput, contract_module};
 pub use credentials_classes::{CredentialsNames, credentials_class, identity_credentials};
 pub use declaration_idioms::{frozen_dataclass, frozen_keyword_dataclass};
-pub use input_schemas::{INPUT_PARTS, PROOFS_PART, input_schema_id};
+pub use input_schemas::{
+    INPUT_PARTS, PROOFS_PART, input_schema_id, proof_models, with_input_schemas,
+};
 pub use name_claims::NameClaims;
 pub use operation_layout::{OperationTypeNames, OperationTypesLayout, RequestAddition};
 pub use operation_types::{OperationTypesInput, operation_types_module};

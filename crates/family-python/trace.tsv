@@ -16,6 +16,13 @@ src/credentials_classes.rs#identity_credentials	python/codegen/src/seampact/code
 src/credentials_classes.rs#credentials_class	python/codegen/src/seampact/codegen/credentials_classes.py#credentials_class
 src/credentials_classes.rs#scheme_attributes	python/codegen/src/seampact/codegen/credentials_classes.py#_scheme_attributes
 src/input_schemas.rs#input_schema_id	python/codegen/src/seampact/codegen/input_schemas.py#input_schema_id
+src/input_schemas.rs#with_input_schemas	python/codegen/src/seampact/codegen/input_schemas.py#with_input_schemas
+src/input_schemas.rs#proofs_object	python/codegen/src/seampact/codegen/input_schemas.py#_proofs_object
+src/input_schemas.rs#part_params	python/codegen/src/seampact/codegen/input_schemas.py#_part_params
+src/input_schemas.rs#object	python/codegen/src/seampact/codegen/input_schemas.py#_object
+src/input_schemas.rs#param_member	python/codegen/src/seampact/codegen/input_schemas.py#_param_member
+src/input_schemas.rs#member	python/codegen/src/seampact/codegen/input_schemas.py#_member
+src/input_schemas.rs#proof_models	python/codegen/src/seampact/codegen/input_schemas.py#proof_models
 -	python/codegen/src/seampact/codegen/operation_types.py#_Emission.__init__	skip: the fields of Emission
 src/operation_types.rs#operation_types_module	python/codegen/src/seampact/codegen/operation_types.py#_Emission.text
 src/operation_types.rs#errors	python/codegen/src/seampact/codegen/operation_types.py#_Emission._errors

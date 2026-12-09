@@ -14,6 +14,7 @@ use seampact_json::{JsonValue, object_of};
 use seampact_plan::server_forms::{Refusals, handler_headers};
 use seampact_target::{IrLocation, TargetFailure};
 
+use crate::input_schemas::PROOFS_PART;
 use crate::python_names::{ApiNames, member_identifier, part_attributes};
 
 /// The IR members the runtime reads beside the operations; the others stay out of the module.
@@ -38,7 +39,6 @@ const CONTRACT_NAME: &str = "CONTRACT";
 const PATH_PART: &str = "path";
 const QUERY_PART: &str = "query";
 const HEADER_PART: &str = "header";
-const PROOFS_PART: &str = "proofs";
 
 /// The module of the api's generated schemas, imported when a right or rule declares params.
 const SCHEMAS_MODULE: &str = ".schemas";

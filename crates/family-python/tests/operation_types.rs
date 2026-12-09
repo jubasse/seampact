@@ -6,12 +6,12 @@ use std::fs;
 use indexmap::IndexMap;
 use seampact_code_model::{PYTHON, identifier_of, print_source_file};
 use seampact_family_python::{
-    ApiNames, INPUT_PARTS, NameClaims, OperationTypeNames, OperationTypesInput,
-    OperationTypesLayout, api_names, identity_credentials, input_schema_id, operation_types_module,
+    NameClaims, OperationTypeNames, OperationTypesInput, OperationTypesLayout, api_names,
+    identity_credentials, operation_types_module, with_input_schemas,
 };
-use seampact_ir::{ContractIr, Operation, ResponseShape};
+use seampact_ir::{ContractIr, ResponseShape};
 use seampact_naming::{NameSource, Role, SegmentsOptions, SegmentsResult, segments_of};
-use seampact_plan::server_forms::{Refusals, handler_headers};
+use seampact_plan::server_forms::Refusals;
 use seampact_target::{TargetFailure, TargetId};
 use seampact_target_testing::{TestResult, reference_ir};
 
@@ -136,43 +136,12 @@ fn layout_of(
     })
 }
 
-// The input parts the 1.x `with_input_schemas` adds as object schemas, named by their role.
-fn with_input_classes(ir: &ContractIr, names: &mut ApiNames) -> Result<(), TargetFailure> {
-    for operation in &ir.operations {
-        for (part, role) in INPUT_PARTS
-            .iter()
-            .zip([Role::Path, Role::Query, Role::Headers])
-        {
-            if !has_params(operation, part) {
-                continue;
-            }
-
-            names.schema_classes.insert(
-                input_schema_id(operation.id.as_str(), part),
-                identifier_of(&PYTHON, &operation.name.segments, role, None)?,
-            );
-        }
-    }
-
-    Ok(())
-}
-
-fn has_params(operation: &Operation, part: &str) -> bool {
-    match part {
-        "path" => !operation.params.path.is_empty(),
-        "query" => !operation.params.query.is_empty(),
-        _ => !handler_headers(operation).is_empty(),
-    }
-}
-
 fn assert_operations_match(api: &str, oracle_case: &str) -> TestResult {
     let ir = reference_ir(api)?;
     let mut refusals = Refusals::new(TargetId::new("fastapi"));
-    let mut names = api_names(&ir, &mut refusals)?;
-
-    with_input_classes(&ir, &mut names)?;
-
     let layout = layout_of(&ir, &mut refusals)?;
+    let ir = with_input_schemas(&ir, &layout);
+    let names = api_names(&ir, &mut refusals)?;
     let file = operation_types_module(
         &OperationTypesInput {
             ir: &ir,

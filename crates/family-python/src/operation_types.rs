@@ -330,7 +330,7 @@ impl Emission<'_, '_> {
         let id = operation.id.as_str();
         let mut annotations: Vec<(&str, String)> = Vec::new();
 
-        for part in INPUT_PARTS {
+        for (part, _) in INPUT_PARTS {
             let schema_id = input_schema_id(id, part);
 
             if let Some(class) = self.input.names.schema_classes.get(&schema_id) {
