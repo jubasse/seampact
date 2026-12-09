@@ -2276,6 +2276,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "seampact-gen-spring-boot"
+version = "2.0.0-alpha.1"
+
+[[package]]
 name = "seampact-gen-symfony"
 version = "2.0.0-alpha.1"
 dependencies = [

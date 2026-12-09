@@ -1,0 +1,11 @@
+[package]
+name = "seampact-gen-spring-boot"
+description = "The Spring Boot target: the Java records, results, exceptions, endpoints, composed annotations, security beans and contract table over the code model."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
