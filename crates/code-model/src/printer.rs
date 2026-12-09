@@ -341,7 +341,9 @@ fn push_members(
 
         if let Some(previous) = previous {
             let is_same_kind = std::mem::discriminant(*member) == std::mem::discriminant(previous);
-            let is_new_group = !is_same_kind || matches!(member, Member::Method(_));
+            let is_new_group = !is_same_kind
+                || (matches!(member, Member::Method(_))
+                    && !is_stub_after_stub(previous, member, lines.rules()));
 
             if is_new_group {
                 lines.blank();
@@ -376,6 +378,18 @@ fn push_members(
 
         previous = Some(member);
     }
+}
+
+/// Whether ruff keeps two `: ...` methods of a Python class together, as a protocol lists them.
+fn is_stub_after_stub(previous: &Member, member: &Member, rules: &LanguageRules) -> bool {
+    matches!(rules.declaration_blocks, BlockSyntax::Colon)
+        && matches!(
+            (previous, member),
+            (
+                Member::Method(Method { body: None, .. }),
+                Member::Method(Method { body: None, .. })
+            )
+        )
 }
 
 /// Whether Nette leaves the two constants or properties just printed together: the line before
