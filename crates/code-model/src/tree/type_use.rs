@@ -41,6 +41,19 @@ impl TypeUse {
             return self;
         }
 
+        if let Self::Annotated {
+            attributes: mut written,
+            inner,
+        } = self
+        {
+            written.extend(attributes);
+
+            return Self::Annotated {
+                attributes: written,
+                inner,
+            };
+        }
+
         Self::Annotated {
             attributes,
             inner: Box::new(self),
