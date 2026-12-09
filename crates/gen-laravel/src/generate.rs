@@ -5,8 +5,8 @@
 
 use indexmap::IndexMap;
 use seampact_code_model::{
-    ApiDeclaration, ApiDeclarationsInput, BoundaryNames, ClassFile, ContractClassInput,
-    Declaration, DeclarationIdioms, PHP, PHP_TYPES, RouteHelpersInput, build_api_declarations,
+    ApiDeclaration, ApiDeclarationsInput, BoundaryNames, ContractClassInput, Declaration,
+    DeclarationIdioms, PHP, PHP_TYPES, PhpClassFile, RouteHelpersInput, build_api_declarations,
     claim_route_helper_classes, contract_class_declaration, print_source_file,
     route_helper_declarations,
 };
@@ -78,7 +78,7 @@ pub(crate) fn generate_laravel(input: &PhpGenerateInput<'_>) -> Result<Generated
     found.extend(built.refusals);
     decorate_replies(&mut declarations, ir, &names)?;
 
-    let mut classes: Vec<(ClassFile, Declaration)> = declarations
+    let mut classes: Vec<(PhpClassFile, Declaration)> = declarations
         .into_iter()
         .map(
             |ApiDeclaration {
@@ -158,7 +158,7 @@ fn operation_classes(
     options: &LaravelOptions,
     names: &LaravelNames,
     operation_refusals: &mut Refusals,
-) -> Result<(Vec<(ClassFile, Declaration)>, RoutePlan), TargetFailure> {
+) -> Result<(Vec<(PhpClassFile, Declaration)>, RoutePlan), TargetFailure> {
     let generate = input.input;
     let ir = generate.ir;
     let mut classes = Vec::new();
@@ -219,7 +219,7 @@ fn printed_files(
     names: &LaravelNames,
     options: &LaravelOptions,
     route_plan: &RoutePlan,
-    classes: Vec<(ClassFile, Declaration)>,
+    classes: Vec<(PhpClassFile, Declaration)>,
 ) -> Result<Vec<GeneratedFile>, TargetFailure> {
     let rules = PHP.with_indent_width(options.indent_spaces);
     let root_namespace = names.layout.namespace().to_owned();
@@ -247,7 +247,7 @@ fn printed_files(
 }
 
 fn class_file(
-    file: &ClassFile,
+    file: &PhpClassFile,
     declaration: Declaration,
     root_namespace: &str,
     rules: &seampact_code_model::LanguageRules,

@@ -15,7 +15,7 @@ use crate::api_declarations::declaration_parts::{
 };
 use crate::api_declarations::file_names::FileNames;
 use crate::api_layout::ApiLayout;
-use crate::class_file::{ClassFile, namespace_of};
+use crate::class_file::{PhpClassFile, namespace_of};
 use crate::identifier_names::member_identifier_of;
 use crate::language_rules::LanguageRules;
 use crate::tree::{
@@ -93,9 +93,9 @@ pub fn route_helper_declarations(
     classes: &RouteHelperClasses,
     input: &RouteHelpersInput<'_>,
     refusals: &mut Refusals,
-) -> Result<Vec<(ClassFile, Declaration)>, TargetFailure> {
+) -> Result<Vec<(PhpClassFile, Declaration)>, TargetFailure> {
     let api_id = input.ir.api.id.as_str();
-    let route_names_file = ClassFile::new(input.layout.rules(), &classes.route_names);
+    let route_names_file = PhpClassFile::new(input.layout.rules(), &classes.route_names);
     let mut route_names = class_declaration(
         route_names_file.short_name(),
         vec![format!(
@@ -103,7 +103,7 @@ pub fn route_helper_declarations(
         )],
         vec![Modifier::Final],
     );
-    let mut urls_file = ClassFile::new(input.layout.rules(), &classes.urls);
+    let mut urls_file = PhpClassFile::new(input.layout.rules(), &classes.urls);
     let mut urls = class_declaration(
         urls_file.short_name(),
         urls_doc(api_id),
@@ -185,7 +185,7 @@ fn constant_name(operation: &Operation) -> Result<String, TargetFailure> {
 
 // The static method building the operation's path, or `None` when the path is refused.
 fn url_method(
-    file: &mut ClassFile,
+    file: &mut PhpClassFile,
     method_name: &str,
     operation: &Operation,
     input: &RouteHelpersInput<'_>,
@@ -271,7 +271,7 @@ fn path_variables(
 }
 
 fn path_parameter(
-    file: &mut ClassFile,
+    file: &mut PhpClassFile,
     variable: &str,
     ir_type: &IrTypeUse,
     input: &RouteHelpersInput<'_>,

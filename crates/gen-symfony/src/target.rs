@@ -1,7 +1,7 @@
 //! The `symfony` target as the registry holds it: its framework row over the PHP server adapter.
 
 use seampact_code_model::ApiLayout;
-use seampact_code_model::{ClassFile, Statement};
+use seampact_code_model::{PhpClassFile, Statement};
 use seampact_family_php::{
     HandlerAccessPlacement, NativeAccessRelease, PHP_SERVER_RELEASES, PhpFramework,
     PhpFrameworkRow, PhpGenerateInput, PhpServer, PhpTargetIdioms, SYMFONY_RUNTIME,
@@ -79,7 +79,7 @@ fn add_no_files(_input: &FlavourInput<'_, ()>) -> Result<Vec<GeneratedClass>, Ta
     reason = "the plain flavour fills the fallible signature of a flavour function"
 )]
 fn register_no_services(
-    _file: &mut ClassFile,
+    _file: &mut PhpClassFile,
     _input: &FlavourInput<'_, ()>,
 ) -> Result<Vec<Statement>, TargetFailure> {
     Ok(Vec::new())

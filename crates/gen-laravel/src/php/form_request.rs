@@ -5,10 +5,10 @@
 //! request for a unit test that calls the handler directly.
 
 use seampact_code_model::{
-    ClassFile, Declaration, Expression, Method, Modifier, OperationNames, PHP, Statement, TypeUse,
-    Visibility, call_on, class_constant, class_declaration, class_members, doc_lines, dumped,
-    identity_of, instance, member_identifier_of, member_of, method, parameter, public_constant,
-    self_constant, static_call, variable,
+    Declaration, Expression, Method, Modifier, OperationNames, PHP, PhpClassFile, Statement,
+    TypeUse, Visibility, call_on, class_constant, class_declaration, class_members, doc_lines,
+    dumped, identity_of, instance, member_identifier_of, member_of, method, parameter,
+    public_constant, self_constant, static_call, variable,
 };
 use seampact_diagnostics::InternalError;
 use seampact_ir::{Access, ContractIr, Operation};
@@ -53,13 +53,13 @@ pub(crate) struct FormRequestInput<'run> {
 pub(crate) fn form_request_declaration(
     input: &FormRequestInput<'_>,
     refusals: &mut Refusals,
-) -> Result<(ClassFile, Declaration), TargetFailure> {
+) -> Result<(PhpClassFile, Declaration), TargetFailure> {
     let operation = input.operation;
     let operation_id = operation.id.as_str();
     let operation_names = input.names.layout.operation(operation_id).ok_or_else(|| {
         InternalError::new(format!("The operation '{operation_id}' has no names."))
     })?;
-    let mut file = ClassFile::new(&PHP, input.names.request(operation_id)?);
+    let mut file = PhpClassFile::new(&PHP, input.names.request(operation_id)?);
     let extends = file.type_name(FORM_REQUEST);
     let mut declaration = class_declaration(
         file.short_name(),
@@ -111,7 +111,7 @@ struct RequestWriter<'run> {
 impl RequestWriter<'_> {
     fn runtime_class(
         &self,
-        file: &mut ClassFile,
+        file: &mut PhpClassFile,
         simple_name: &str,
     ) -> Result<String, TargetFailure> {
         Ok(file.name(&self.input.names.runtime(simple_name)?))
@@ -119,7 +119,7 @@ impl RequestWriter<'_> {
 
     // `BoundaryState::required($this, self::API)`: who is calling, read from the boundary state
     // of this api, never from the wire input.
-    fn boundary_state(&self, file: &mut ClassFile) -> Result<Expression, TargetFailure> {
+    fn boundary_state(&self, file: &mut PhpClassFile) -> Result<Expression, TargetFailure> {
         let state = self.runtime_class(file, "BoundaryState")?;
 
         Ok(static_call(
@@ -129,7 +129,7 @@ impl RequestWriter<'_> {
         ))
     }
 
-    fn core_methods(&self, file: &mut ClassFile) -> Result<Vec<Method>, TargetFailure> {
+    fn core_methods(&self, file: &mut PhpClassFile) -> Result<Vec<Method>, TargetFailure> {
         let mark = self.runtime_class(file, "BoundaryMark")?;
         let tree = self.runtime_class(file, "InputTree")?;
         let input_tree = || {
@@ -191,7 +191,7 @@ impl RequestWriter<'_> {
 
     // Steps 6 to 8: a failed validation is the contract's 400, a passed one runs step 7 and
     // builds the typed input.
-    fn contract_steps(&self, file: &mut ClassFile) -> Result<Vec<Method>, TargetFailure> {
+    fn contract_steps(&self, file: &mut PhpClassFile) -> Result<Vec<Method>, TargetFailure> {
         let form_steps = self.runtime_class(file, "FormSteps")?;
         let state = self.runtime_class(file, "BoundaryState")?;
         let input_class = file.name(&self.operation_names.input);
@@ -271,7 +271,7 @@ impl RequestWriter<'_> {
     }
 
     // Who is calling: the principal, the scopes, and the request a unit test builds.
-    fn handler_access(&self, file: &mut ClassFile) -> Result<Vec<Method>, TargetFailure> {
+    fn handler_access(&self, file: &mut PhpClassFile) -> Result<Vec<Method>, TargetFailure> {
         let operation = self.input.operation;
         let mut methods = Vec::new();
         let principal_class = self.principal_class(operation);
@@ -320,7 +320,7 @@ impl RequestWriter<'_> {
 
     fn principal_method(
         &self,
-        file: &mut ClassFile,
+        file: &mut PhpClassFile,
         operation: &Operation,
         principal_class: &str,
     ) -> Result<Method, TargetFailure> {
@@ -366,7 +366,7 @@ impl RequestWriter<'_> {
     // caller and scopes given.
     fn for_test_method(
         &self,
-        file: &mut ClassFile,
+        file: &mut PhpClassFile,
         principal_class: Option<&str>,
     ) -> Result<Method, TargetFailure> {
         let operation = self.input.operation;
@@ -444,7 +444,7 @@ impl RequestWriter<'_> {
 
     fn contract_rules(
         &self,
-        file: &mut ClassFile,
+        file: &mut PhpClassFile,
         rules: Expression,
     ) -> Result<Method, TargetFailure> {
         let tree_type = TypeUse::named(&file.type_name(&self.input.names.runtime("InputTree")?));

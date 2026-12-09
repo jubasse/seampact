@@ -11,7 +11,7 @@ use crate::api_declarations::declaration_parts::{
 };
 use crate::api_declarations::file_names::FileNames;
 use crate::api_declarations::{Builder, DeclarationRole};
-use crate::class_file::ClassFile;
+use crate::class_file::PhpClassFile;
 use crate::contract_facts::enum_case_segments;
 use crate::doc_comment_of;
 use crate::identifier_names::{identifier_of, member_identifier_of};
@@ -36,7 +36,7 @@ impl Builder<'_> {
                 continue;
             };
 
-            let file = ClassFile::new(self.input.rules, class);
+            let file = PhpClassFile::new(self.input.rules, class);
             let declaration = self.enum_declaration(&file, enum_id, enumeration)?;
 
             self.push(DeclarationRole::Enum(enum_id.clone()), &file, declaration);
@@ -50,7 +50,7 @@ impl Builder<'_> {
                 continue;
             };
 
-            let mut file = ClassFile::new(self.input.rules, class);
+            let mut file = PhpClassFile::new(self.input.rules, class);
             let declaration = self.object_declaration(&mut file, schema_id, object)?;
 
             self.push(
@@ -65,7 +65,7 @@ impl Builder<'_> {
 
     fn enum_declaration(
         &mut self,
-        file: &ClassFile,
+        file: &PhpClassFile,
         enum_id: &EnumId,
         enumeration: &Enum,
     ) -> Result<Declaration, TargetFailure> {
@@ -127,7 +127,7 @@ impl Builder<'_> {
 
     fn object_declaration(
         &mut self,
-        file: &mut ClassFile,
+        file: &mut PhpClassFile,
         schema_id: &SchemaId,
         schema: &ObjectSchema,
     ) -> Result<Declaration, TargetFailure> {

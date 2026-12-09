@@ -5,8 +5,8 @@
 //! unexpected-error listener to, and the interface its input rules implement.
 
 use seampact_code_model::{
-    ArrayEntry, ArrayLayout, ClassFile, Declaration, Expression, Method, Modifier, PHP, Statement,
-    TypeUse, Visibility, api_interface_declaration, class_constant, class_declaration,
+    ArrayEntry, ArrayLayout, Declaration, Expression, Method, Modifier, PHP, PhpClassFile,
+    Statement, TypeUse, Visibility, api_interface_declaration, class_constant, class_declaration,
     class_members, doc_lines, dumped, function_call, method, public_constant, static_member,
 };
 use seampact_family_php::BootCheckSwitches;
@@ -38,7 +38,7 @@ pub(crate) struct BoundaryInput<'run> {
 /// [`TargetFailure::Internal`] for a runtime class the runtime lacks.
 pub(crate) fn boundary_declarations(
     input: &BoundaryInput<'_>,
-) -> Result<Vec<(ClassFile, Declaration)>, TargetFailure> {
+) -> Result<Vec<(PhpClassFile, Declaration)>, TargetFailure> {
     let names = input.names;
     let api_id = input.ir.api.id.as_str();
     let (listener_file, listener) = api_interface_declaration(
@@ -82,8 +82,8 @@ fn middleware_declaration(
     role: ClassRole,
     runtime_base: &str,
     purpose: &str,
-) -> Result<(ClassFile, Declaration), TargetFailure> {
-    let mut file = ClassFile::new(&PHP, input.names.class_of(role)?);
+) -> Result<(PhpClassFile, Declaration), TargetFailure> {
+    let mut file = PhpClassFile::new(&PHP, input.names.class_of(role)?);
     let extends = file.type_name(&input.names.runtime(runtime_base)?);
     let mut declaration = class_declaration(
         file.short_name(),
@@ -109,10 +109,10 @@ fn middleware_declaration(
 
 fn provider_declaration(
     input: &BoundaryInput<'_>,
-) -> Result<(ClassFile, Declaration), TargetFailure> {
+) -> Result<(PhpClassFile, Declaration), TargetFailure> {
     let names = input.names;
     let api_id = input.ir.api.id.as_str();
-    let mut file = ClassFile::new(&PHP, names.class_of(ClassRole::ServiceProvider)?);
+    let mut file = PhpClassFile::new(&PHP, names.class_of(ClassRole::ServiceProvider)?);
     let extends = file.type_name(&names.runtime("ContractServiceProvider")?);
     let mut declaration = class_declaration(
         file.short_name(),
@@ -183,7 +183,7 @@ fn tag_value(hooks: &str, api_id: &str, suffix_constant: &str) -> Expression {
 }
 
 // `protected function <name>(): string { return <Class>::class; }`.
-fn class_name_method(file: &mut ClassFile, name: &str, class_name: &str) -> Method {
+fn class_name_method(file: &mut PhpClassFile, name: &str, class_name: &str) -> Method {
     let written = file.name(class_name);
 
     method(

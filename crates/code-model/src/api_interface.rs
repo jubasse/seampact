@@ -3,7 +3,7 @@
 //! one runtime never share one binding (`ApiInterfaceFile.php`).
 
 use crate::api_declarations::declaration_parts::{doc_lines, interface_declaration};
-use crate::class_file::ClassFile;
+use crate::class_file::PhpClassFile;
 use crate::language_rules::LanguageRules;
 use crate::tree::{Declaration, TypeUse};
 
@@ -15,8 +15,8 @@ pub fn api_interface_declaration(
     class_name: &str,
     runtime_interface: &str,
     comment: &str,
-) -> (ClassFile, Declaration) {
-    let mut file = ClassFile::new(rules, class_name);
+) -> (PhpClassFile, Declaration) {
+    let mut file = PhpClassFile::new(rules, class_name);
     let mut declaration = interface_declaration(file.short_name(), doc_lines(comment));
 
     declaration.extends = vec![TypeUse::named(&file.type_name(runtime_interface))];

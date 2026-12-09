@@ -3,7 +3,7 @@
 //! requires and the scopes it resolves. The per-kind request matchers read the kind from it.
 
 use seampact_code_model::{
-    ArrayEntry, ArrayLayout, ClassFile, Declaration, Expression, Member, Modifier, PHP,
+    ArrayEntry, ArrayLayout, Declaration, Expression, Member, Modifier, PHP, PhpClassFile,
     class_declaration, doc_lines, dumped, public_constant,
 };
 use seampact_diagnostics::InternalError;
@@ -26,8 +26,8 @@ pub(crate) fn access_table_declaration(
     ir: &ContractIr,
     names: &SymfonyNames,
     operations: &[PlacedOperation<'_>],
-) -> Result<(ClassFile, Declaration), TargetFailure> {
-    let file = ClassFile::new(&PHP, names.class_of(ClassRole::Access)?);
+) -> Result<(PhpClassFile, Declaration), TargetFailure> {
+    let file = PhpClassFile::new(&PHP, names.class_of(ClassRole::Access)?);
     let mut declaration = class_declaration(
         file.short_name(),
         doc_lines(&format!(

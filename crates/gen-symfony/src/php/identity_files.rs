@@ -4,7 +4,7 @@
 //! autoconfigures or looks up, so one api never runs another's handlers, hooks or listener.
 
 use seampact_code_model::{
-    Argument, Attribute, ClassFile, Declaration, Expression, Modifier, PHP, TypeUse,
+    Argument, Attribute, Declaration, Expression, Modifier, PHP, PhpClassFile, TypeUse,
     api_interface_declaration, class_declaration, doc_lines,
 };
 use seampact_target::TargetFailure;
@@ -22,7 +22,7 @@ const ATTRIBUTE_TARGET: &str = "\\Attribute::TARGET_METHOD";
 /// [`TargetFailure::Internal`] for a runtime class the runtime lacks.
 pub(crate) fn api_identity_declarations(
     names: &SymfonyNames,
-) -> Result<Vec<(ClassFile, Declaration)>, TargetFailure> {
+) -> Result<Vec<(PhpClassFile, Declaration)>, TargetFailure> {
     let api = names.api_key();
     let mut declarations = vec![
         operation_attribute(names)?,
@@ -62,8 +62,8 @@ input_rules,
     Ok(declarations)
 }
 
-fn operation_attribute(names: &SymfonyNames) -> Result<(ClassFile, Declaration), TargetFailure> {
-    let mut file = ClassFile::new(&PHP, names.class_of(ClassRole::OperationAttribute)?);
+fn operation_attribute(names: &SymfonyNames) -> Result<(PhpClassFile, Declaration), TargetFailure> {
+    let mut file = PhpClassFile::new(&PHP, names.class_of(ClassRole::OperationAttribute)?);
     let parent = file.type_name(&names.runtime("OperationMark")?);
     let mut declaration = class_declaration(
         file.short_name(),
