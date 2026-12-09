@@ -11,8 +11,9 @@ use crate::api_declarations::declaration_parts::{
 };
 use crate::api_declarations::file_names::class_type;
 use crate::api_declarations::{Builder, DeclarationRole, OperationPart};
-use crate::api_layout::{OperationNames, identity_of};
+use crate::api_layout::OperationNames;
 use crate::class_file::ClassFile;
+use crate::contract_facts::identity_of;
 use crate::identifier_names::member_identifier_of;
 use crate::tree::{Method, TypeUse, Visibility};
 use crate::type_mapping::TypeMapping;

@@ -9,6 +9,7 @@ mod api_interface;
 mod api_layout;
 mod class_file;
 mod contract_class;
+mod contract_facts;
 mod doc_comments;
 mod identifier_names;
 mod language_rules;
@@ -30,9 +31,13 @@ pub use api_declarations::{
 };
 
 pub use api_interface::api_interface_declaration;
-pub use api_layout::{ApiLayout, IdentityClasses, OperationNames, identity_of};
+pub use api_layout::{ApiLayout, IdentityClasses, OperationNames};
 pub use class_file::{ClassFile, short_name_of};
 pub use contract_class::{BoundaryNames, ContractClassInput, contract_class_declaration};
+pub use contract_facts::{
+    AccessIdentity, NameCase, NameClaims, access_identity, endpoints_owner, enum_case_segments,
+    identity_of, is_signed, principal_schema, schemes_of, type_identifier,
+};
 pub use doc_comments::doc_comment_of;
 pub use identifier_names::{identifier_of, member_identifier_of};
 pub use language_rules::{

@@ -3,11 +3,8 @@
 //! nullable string per scheme, redacted when dumped, and the principal class its hook returns
 //! with the interface of its member accessors (`IdentityTypes.php`).
 
-use seampact_ir::{
-    Access, ContractIr, Identity, ObjectSchema, Principal, Property, Schema, SchemeId,
-    TypeUse as IrTypeUse,
-};
-use seampact_plan::server_forms::{Delivery, KeptForms, is_sensitive};
+use seampact_ir::{ContractIr, IdentityId, ObjectSchema, Property, Schema, TypeUse as IrTypeUse};
+use seampact_plan::server_forms::{Delivery, is_sensitive};
 use seampact_target::{IrLocation, TargetFailure};
 
 use crate::api_declarations::declaration_parts::{
@@ -18,6 +15,7 @@ use crate::api_declarations::file_names::{FileNames, UnimportedNames, class_type
 use crate::api_declarations::{Builder, DeclarationRole, IdentityPart};
 use crate::api_layout::IdentityClasses;
 use crate::class_file::ClassFile;
+use crate::contract_facts::{principal_schema, schemes_of};
 use crate::identifier_names::member_identifier_of;
 use crate::languages::php_property_type;
 use crate::tree::{Expression, Member, Method, TypeUse, Visibility};
@@ -31,8 +29,8 @@ impl Builder<'_> {
     pub(crate) fn identity_declarations(&mut self) -> Result<(), TargetFailure> {
         for (identity, classes) in self.input.layout.identities() {
             self.hook_declaration(identity.as_str(), classes);
-            self.credentials_declaration(identity.as_str(), classes);
-            self.principal_declarations(identity.as_str(), classes)?;
+            self.credentials_declaration(identity, classes);
+            self.principal_declarations(identity, classes)?;
         }
 
         Ok(())
@@ -64,7 +62,7 @@ impl Builder<'_> {
         );
     }
 
-    fn credentials_declaration(&mut self, identity: &str, classes: &IdentityClasses) {
+    fn credentials_declaration(&mut self, identity: &IdentityId, classes: &IdentityClasses) {
         let file = ClassFile::new(self.input.rules, &classes.credentials);
         let mut declaration = final_readonly_class(
             file.short_name(),
@@ -109,7 +107,7 @@ impl Builder<'_> {
         );
 
         self.push(
-            identity_role(identity, IdentityPart::Credentials),
+            identity_role(identity.as_str(), IdentityPart::Credentials),
             &file,
             declaration,
         );
@@ -119,7 +117,7 @@ impl Builder<'_> {
     // implementing it.
     fn principal_declarations(
         &mut self,
-        identity: &str,
+        identity: &IdentityId,
         classes: &IdentityClasses,
     ) -> Result<(), TargetFailure> {
         let interface_file = ClassFile::new(self.input.rules, &classes.principal_members);
@@ -149,7 +147,7 @@ impl Builder<'_> {
                     "The principal of identity '{identity}' is not an object schema with at least one member, so the boundary cannot tell its callers apart."
                 ),
                 "Declare the principal as an object schema with the members that identify a caller (an id).",
-                &IrLocation::root().below(&["identities", identity, "principal"]),
+                &IrLocation::root().below(&["identities", identity.as_str(), "principal"]),
             );
         }
 
@@ -228,52 +226,18 @@ impl Builder<'_> {
         interface.members = interface_methods.into_iter().map(Member::Method).collect();
 
         self.push(
-            identity_role(identity, IdentityPart::PrincipalMembers),
+            identity_role(identity.as_str(), IdentityPart::PrincipalMembers),
             &interface_file,
             interface,
         );
         self.push(
-            identity_role(identity, IdentityPart::Principal),
+            identity_role(identity.as_str(), IdentityPart::Principal),
             &file,
             declaration,
         );
 
         Ok(())
     }
-}
-
-// The schemes the kept operations read the identity through, sorted.
-pub(crate) fn schemes_of(ir: &ContractIr, kept: &KeptForms, identity: &str) -> Vec<SchemeId> {
-    let mut schemes: Vec<SchemeId> = Vec::new();
-
-    for kept_operation in &kept.operations {
-        let Some(operation) = ir.operations.get(kept_operation.index) else {
-            continue;
-        };
-        let known = match &operation.access {
-            Access::Identity(access) => Some((&access.identity, &access.schemes)),
-            Access::Optional(access) => Some((&access.identity, &access.schemes)),
-            _ => None,
-        };
-
-        let Some((read, access_schemes)) = known else {
-            continue;
-        };
-
-        if read.as_str() != identity {
-            continue;
-        }
-
-        for scheme in access_schemes {
-            if !schemes.contains(scheme) {
-                schemes.push(scheme.clone());
-            }
-        }
-    }
-
-    schemes.sort_by(|left, right| left.as_str().cmp(right.as_str()));
-
-    schemes
 }
 
 fn identity_role(identity: &str, part: IdentityPart) -> DeclarationRole {
@@ -286,21 +250,16 @@ fn identity_role(identity: &str, part: IdentityPart) -> DeclarationRole {
 // The properties of the identity's principal schema, each with its place.
 pub(crate) fn principal_properties<'ir>(
     ir: &'ir ContractIr,
-    identity: &str,
+    identity: &IdentityId,
 ) -> Vec<(&'ir Property, IrLocation)> {
-    let principal = match ir.identities.get(identity) {
-        Some(Identity::Credential(credential)) => &credential.principal,
-        Some(Identity::Signed(signed)) => &signed.principal,
-        _ => return Vec::new(),
-    };
-    let Principal::Schema(declared) = principal else {
+    let Some(schema_id) = principal_schema(ir, identity) else {
         return Vec::new();
     };
-    let Some(Schema::Object(schema)) = ir.schemas.get(declared.schema.as_str()) else {
+    let Some(Schema::Object(schema)) = ir.schemas.get(schema_id.as_str()) else {
         return Vec::new();
     };
 
-    object_properties(schema, declared.schema.as_str())
+    object_properties(schema, schema_id.as_str())
 }
 
 fn object_properties<'ir>(

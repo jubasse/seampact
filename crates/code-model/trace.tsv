@@ -31,8 +31,8 @@ src/api_layout.rs#error_factory	php/codegen/src/ApiLayout.php#ApiLayout.errorFac
 src/api_layout.rs#operation	php/codegen/src/ApiLayout.php#ApiLayout.operation
 src/api_layout.rs#claim	php/codegen/src/ApiLayout.php#ApiLayout.claim
 src/api_layout.rs#operation_names_of	php/codegen/src/ApiLayout.php#ApiLayout.operationNamesOf
-src/api_layout.rs#endpoints_owner	php/codegen/src/ApiLayout.php#ApiLayout.endpointsOwner
-src/api_layout.rs#type_identifier	php/codegen/src/ApiLayout.php#ApiLayout.typeIdentifier
+src/contract_facts.rs#endpoints_owner	php/codegen/src/ApiLayout.php#ApiLayout.endpointsOwner
+src/contract_facts.rs#type_identifier	php/codegen/src/ApiLayout.php#ApiLayout.typeIdentifier
 src/api_layout.rs#claim_identities	php/codegen/src/IdentityTypes.php#IdentityTypes.claimed
 -	php/codegen/src/OperationNames.php#OperationNames.__construct	skip: the fields of OperationNames
 -	php/codegen/src/ContractClass.php#ContractClass.__construct	skip: the fields of ContractClassInput
@@ -42,7 +42,7 @@ src/contract_class.rs#types	php/codegen/src/ContractClass.php#ContractClass.type
 src/contract_class.rs#operation_types	php/codegen/src/ContractClass.php#ContractClass.operationTypes
 src/contract_class.rs#param_members	php/codegen/src/ContractClass.php#ContractClass.paramMembers
 src/contract_class.rs#identity_types	php/codegen/src/ContractClass.php#ContractClass.identityTypes
-src/api_declarations/identity_declarations.rs#schemes_of	php/codegen/src/ContractClass.php#ContractClass.schemesOf
+src/contract_facts.rs#schemes_of	php/codegen/src/ContractClass.php#ContractClass.schemesOf
 -	php/codegen/src/ContractExceptions.php#ContractExceptions.__construct	skip: the idioms' exception_interfaces and the layout are the builder's input
 src/api_declarations/exception_declarations.rs#exception_declarations	php/codegen/src/ContractExceptions.php#ContractExceptions.files
 src/api_declarations/exception_declarations.rs#error_declaration	php/codegen/src/ContractExceptions.php#ContractExceptions.errorFile

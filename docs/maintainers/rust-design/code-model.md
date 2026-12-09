@@ -56,7 +56,7 @@ Public surface (`crates/code-model/src/lib.rs`): the tree, `print_source_file`, 
 
 **Naming**: PHP and Java names come from `seampact-naming` (`Language::Php`, `Language::Java`) in brief NL. Python has no language in `seampact-naming` yet: brief Y1 needs `Language::Python` there first.
 
-**Builder** (`api_declarations.rs`):
+**PHP-family builder** (`api_declarations.rs`):
 
 ```rust
 pub fn build_api_declarations(
@@ -93,7 +93,7 @@ pub enum RecordForm { Record, PromotedConstructor, DecoratedClass(&'static str) 
 pub enum EnumForm { Backed, Base(&'static str) }
 ```
 
-An `ApiDeclaration` carries its file's `namespace` and `imports`, because the `use` lines of a printed file cannot be recovered from the tree. The target claims the identities in `ApiLayout` before it builds (`claim_identities`, with its own namespace), and the builder declares only the claimed ones. The builder builds the PHP forms (`PromotedConstructor`, `Backed`) and refuses the other `record_form` and `enum_form` with an internal failure naming J1 or Y1. Each 1.x declaration-shape divergence (Spring's `HandlerTypes` and `SecurityTypes` against PHP's `HandlerAccessTypes` and `IdentityTypes`) becomes a `DeclarationRole` or an idiom field in J1, never a second builder.
+An `ApiDeclaration` carries its file's `namespace` and `imports`, because the `use` lines of a printed file cannot be recovered from the tree. The target claims the identities in `ApiLayout` before it builds (`claim_identities`, with its own namespace), and the builder declares only the claimed ones. The builder is the PHP-family builder, shared by the three PHP targets; it refuses any other `record_form` or `enum_form` by name, and a family whose declaration shapes differ (Python's one-module dataclasses and aliases in `family-python`, Spring's records, nested sealed arms and annotation types in `gen-spring-boot`) builds its own tree over the code model instead of extending it. Every family reads the IR facts that are not a shape (`enum_case_segments`, `type_identifier`, `NameClaims`, `access_identity`, `is_signed`, `schemes_of`, `principal_schema`, `endpoints_owner`) from `crates/code-model/src/contract_facts.rs`, never a private copy; the layout and file types (`ApiLayout`, `ClassFile`) are PHP's, and Java and Python keep theirs (`JavaFile`, `python_import_groups`).
 
 ## 4. Native plan parts
 
