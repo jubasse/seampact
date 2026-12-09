@@ -18,12 +18,13 @@ use crate::native_tree::read_native_tree;
 use crate::run_root::{ROOT_TOKEN, RunRoot, prepared_run_root};
 use crate::tool_compare::{line_mismatches, unparsable, written_mismatches};
 use crate::tool_discovery::{ToolCaseKind, ToolCasePath};
+use crate::tool_job::{ToolJob, ToolWork};
 use crate::tool_outputs::{CaseOutcome, ComparedOutput, below, output_file};
 use crate::tool_run::{ToolRun, read_json};
 use crate::tool_subject::{with_short_ids, with_short_ids_in_value};
 use crate::{
     CliCase, CliCommand, CliStep, ExpectedWrittenFile, OracleError, OutputKind, RecordedUnit,
-    SubjectAnswer, Tool, ToolTally, Transcript, read_cli_case, read_expected_transcript,
+    SubjectAnswer, Tool, Transcript, read_cli_case, read_expected_transcript,
     read_recorded_tool_file,
 };
 
@@ -253,13 +254,13 @@ impl ToolRun<'_> {
         )))
     }
 
-    /// Replays the calls of the unit of `tally` recorded under each selected CLI case.
-    pub(crate) fn run_recorded(
-        &mut self,
-        tally: &mut ToolTally,
+    /// One job per recorded call of the unit of `tool` under each selected CLI case.
+    pub(crate) fn plan_recorded(
+        &self,
+        tool: Tool,
         cases: &[ToolCasePath],
-    ) -> Result<(), OracleError> {
-        let unit = match tally.tool {
+    ) -> Result<Vec<ToolJob>, OracleError> {
+        let unit = match tool {
             Tool::CliConfig => RecordedUnit::CliConfig,
             Tool::EditorSchemas => RecordedUnit::EditorSchemas,
             Tool::BundleFetch => RecordedUnit::BundleFetch,
@@ -269,18 +270,17 @@ impl ToolRun<'_> {
             | Tool::DiffTable
             | Tool::Diff
             | Tool::Bundle
-            | Tool::Cli => return Ok(()),
+            | Tool::Cli => return Ok(Vec::new()),
         };
+        let mut jobs = Vec::new();
 
         for case in cases {
             if case.kind != ToolCaseKind::Cli || !self.selects(&case.path) {
                 continue;
             }
 
-            let cli_case = read_cli_case(self.repository_root, &case.path)?;
-
             // The TypeScript calls of a native case are its refusal of the target, not behaviour to match.
-            if cli_case.is_native() {
+            if read_cli_case(self.repository_root, &case.path)?.is_native() {
                 continue;
             }
 
@@ -293,14 +293,24 @@ impl ToolRun<'_> {
             )?;
             names.sort();
 
-            for name in names {
-                let outcome = self.recorded_case(&cli_case, unit, &name)?;
-
-                self.settle(tally, &case.path, outcome);
-            }
+            jobs.extend(names.into_iter().map(|name| {
+                ToolJob::new(tool, case.path.as_str(), ToolWork::Recorded { unit, name })
+            }));
         }
 
-        Ok(())
+        Ok(jobs)
+    }
+
+    /// Replays the recorded call `name` of the CLI case at `case_path`.
+    pub(crate) fn recorded_case_named(
+        &self,
+        case_path: &str,
+        unit: RecordedUnit,
+        name: &str,
+    ) -> Result<CaseOutcome, OracleError> {
+        let cli_case = read_cli_case(self.repository_root, case_path)?;
+
+        self.recorded_case(&cli_case, unit, name)
     }
 
     fn recorded_case(
