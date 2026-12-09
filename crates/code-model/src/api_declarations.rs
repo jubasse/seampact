@@ -15,7 +15,7 @@ use seampact_plan::server_forms::{KeptForms, Refusals};
 use seampact_target::{TargetFailure, TargetId};
 
 use crate::api_layout::ApiLayout;
-use crate::class_file::ClassFile;
+use crate::class_file::PhpClassFile;
 use crate::language_rules::LanguageRules;
 use crate::not_ported::builder_not_ported;
 use crate::tree::{Attribute, Declaration, Import};
@@ -59,7 +59,7 @@ pub struct ApiDeclaration {
     /// The imports its names need, sorted as the language writes them.
     pub imports: Vec<Import>,
     /// The names its file claimed, for a target that decorates the declaration and needs more.
-    pub names: ClassFile,
+    pub names: PhpClassFile,
 }
 
 /// What an api declaration declares.
@@ -231,7 +231,7 @@ struct Builder<'run> {
 impl Builder<'_> {
     /// Adds `declaration` of `role`, written in `file`, with the namespace and imports `file`
     /// claimed.
-    fn push(&mut self, role: DeclarationRole, file: &ClassFile, declaration: Declaration) {
+    fn push(&mut self, role: DeclarationRole, file: &PhpClassFile, declaration: Declaration) {
         let namespace = (!file.namespace().is_empty()).then(|| file.namespace().to_owned());
 
         self.declarations.push(ApiDeclaration {

@@ -4,9 +4,9 @@
 //! with `Replies::thrown`, its params read from `contractParams()`.
 
 use seampact_code_model::{
-    ApiDeclaration, ApiLayout, ClassFile, Declaration, DeclarationRole, Expression, Member, Method,
-    OperationPart, Statement, TypeUse, Visibility, call_on, doc_lines, dumped, method, parameter,
-    static_call, this_member, variable,
+    ApiDeclaration, ApiLayout, Declaration, DeclarationRole, Expression, Member, Method,
+    OperationPart, PhpClassFile, Statement, TypeUse, Visibility, call_on, doc_lines, dumped,
+    method, parameter, static_call, this_member, variable,
 };
 use seampact_ir::ContractIr;
 use seampact_target::TargetFailure;
@@ -68,7 +68,7 @@ fn params_class_of(ir: &ContractIr, layout: &ApiLayout, code: &str) -> Option<St
 }
 
 fn responsable(
-    file: &mut ClassFile,
+    file: &mut PhpClassFile,
     declaration: &mut Declaration,
     names: &LaravelNames,
     api_id: &str,
@@ -102,7 +102,7 @@ fn responsable(
 }
 
 fn rendering_base(
-    file: &mut ClassFile,
+    file: &mut PhpClassFile,
     declaration: &mut Declaration,
     names: &LaravelNames,
     api_id: &str,
@@ -141,7 +141,7 @@ fn rendering_base(
     Ok(())
 }
 
-fn contract_params_method(file: &mut ClassFile, params_class: &str) -> Method {
+fn contract_params_method(file: &mut PhpClassFile, params_class: &str) -> Method {
     method(
         CONTRACT_PARAMS_METHOD,
         Visibility::Public,

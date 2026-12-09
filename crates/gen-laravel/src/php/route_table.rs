@@ -3,10 +3,10 @@
 //! puts each route behind the access middleware and the app's list for its access kind.
 
 use seampact_code_model::{
-    ArrayEntry, ArrayLayout, ClassFile, Declaration, Expression, Method, Modifier, PHP, Statement,
-    TypeUse, Visibility, call_on, class_constant, class_declaration, class_members, doc_lines,
-    dumped, exported, function_call, index_of, method, public_constant, self_constant, static_call,
-    variable,
+    ArrayEntry, ArrayLayout, Declaration, Expression, Method, Modifier, PHP, PhpClassFile,
+    Statement, TypeUse, Visibility, call_on, class_constant, class_declaration, class_members,
+    doc_lines, dumped, exported, function_call, index_of, method, public_constant, self_constant,
+    static_call, variable,
 };
 use seampact_ir::ContractIr;
 use seampact_plan::server_forms::{AccessKind, SEGMENT_REQUIREMENT};
@@ -41,9 +41,9 @@ pub(crate) fn route_table_declaration(
     names: &LaravelNames,
     options: &LaravelOptions,
     plan: &RoutePlan,
-) -> Result<(ClassFile, Declaration), TargetFailure> {
+) -> Result<(PhpClassFile, Declaration), TargetFailure> {
     let api_id = ir.api.id.as_str();
-    let mut file = ClassFile::new(&PHP, names.class_of(ClassRole::Routes)?);
+    let mut file = PhpClassFile::new(&PHP, names.class_of(ClassRole::Routes)?);
     let mut declaration = class_declaration(
         file.short_name(),
         vec![format!(
@@ -111,7 +111,7 @@ fn empty_list() -> Expression {
     }
 }
 
-fn routes_array(plan: &RoutePlan, file: &mut ClassFile) -> Expression {
+fn routes_array(plan: &RoutePlan, file: &mut PhpClassFile) -> Expression {
     let entries = plan
         .ordered()
         .into_iter()
@@ -124,7 +124,7 @@ fn routes_array(plan: &RoutePlan, file: &mut ClassFile) -> Expression {
     }
 }
 
-fn route_array(route: &RouteEntry, file: &mut ClassFile) -> Expression {
+fn route_array(route: &RouteEntry, file: &mut PhpClassFile) -> Expression {
     let placeholders = route
         .placeholders
         .iter()
@@ -181,7 +181,7 @@ fn route_array(route: &RouteEntry, file: &mut ClassFile) -> Expression {
 fn register_method(
     names: &LaravelNames,
     plan: &RoutePlan,
-    file: &mut ClassFile,
+    file: &mut PhpClassFile,
 ) -> Result<Method, TargetFailure> {
     let route_facade = file.name(ROUTE_FACADE);
     let access = file.name(names.class_of(ClassRole::AccessMiddleware)?);

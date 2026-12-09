@@ -11,7 +11,7 @@ use crate::tree::{Declaration, Import, ImportKind, Item, SourceFile};
 /// A short name belongs to the first class written with it, the type itself first; a later class
 /// with that short name stays fully qualified, so a written name never changes meaning.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct ClassFile {
+pub struct PhpClassFile {
     // What separates the segments of a qualified name, and the extension of the file's path.
     separator: char,
     extension: &'static str,
@@ -26,7 +26,7 @@ pub struct ClassFile {
     function_uses: Vec<String>,
 }
 
-impl ClassFile {
+impl PhpClassFile {
     /// The file of the class `class_name` in `rules`' language, fully qualified without a leading
     /// separator.
     #[must_use]
@@ -111,7 +111,7 @@ impl ClassFile {
     }
 
     /// `class_name` as a type declaration writes it (a parameter, return, extended or implemented
-    /// type): [`ClassFile::name`], and a class below the file's own namespace that stays
+    /// type): [`PhpClassFile::name`], and a class below the file's own namespace that stays
     /// qualified is written relative to it (`Schemas\Task`), as Nette simplifies a type.
     pub fn type_name(&mut self, class_name: &str) -> String {
         let written = self.name(class_name);
@@ -304,8 +304,8 @@ mod tests {
 
     const FIELD: &str = "Seampact\\Hooks\\Field";
 
-    fn file_of(class_name: &str) -> ClassFile {
-        ClassFile::new(&PHP, class_name)
+    fn file_of(class_name: &str) -> PhpClassFile {
+        PhpClassFile::new(&PHP, class_name)
     }
 
     fn import(path: &str) -> Import {

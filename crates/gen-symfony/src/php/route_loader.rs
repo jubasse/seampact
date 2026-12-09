@@ -4,8 +4,8 @@
 //! operation id under `_seampact_operation`.
 
 use seampact_code_model::{
-    Argument, ArrayEntry, ArrayLayout, ClassFile, Declaration, Expression, Modifier, PHP,
-    Parameter, Statement, TypeUse, Visibility, call_on, class_declaration, class_members,
+    Argument, ArrayEntry, ArrayLayout, Declaration, Expression, Modifier, PHP, Parameter,
+    PhpClassFile, Statement, TypeUse, Visibility, call_on, class_declaration, class_members,
     doc_lines, dumped, index_of, instance, method, named_argument, parameter, public_constant,
     self_constant, variable,
 };
@@ -47,8 +47,8 @@ pub(crate) fn route_loader_declaration(
     names: &SymfonyNames,
     routes: &[LoaderRoute],
     defaults: LoaderDefaults,
-) -> Result<(ClassFile, Declaration), TargetFailure> {
-    let mut file = ClassFile::new(&PHP, names.class_of(ClassRole::RouteLoader)?);
+) -> Result<(PhpClassFile, Declaration), TargetFailure> {
+    let mut file = PhpClassFile::new(&PHP, names.class_of(ClassRole::RouteLoader)?);
     let api_key = names.api_key();
     let mut declaration = class_declaration(
         file.short_name(),

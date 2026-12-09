@@ -3,7 +3,7 @@
 //! handler, which the endpoints interface names.
 
 use seampact_code_model::{
-    Argument, ClassFile, Expression, InterpolatedPart, Modifier, PHP, Parameter, Statement,
+    Argument, Expression, InterpolatedPart, Modifier, PHP, Parameter, PhpClassFile, Statement,
     TypeUse, Visibility, call_on, class_declaration, class_members, doc_lines, exported, instance,
     member_of, method, parameter, variable,
 };
@@ -49,7 +49,7 @@ fn processor_declaration(
             "The operation '{operation_id}' has no PHP names; it is not a kept operation."
         ))
     })?;
-    let mut file = ClassFile::new(&PHP, input.claimed.processor_class(operation_id)?);
+    let mut file = PhpClassFile::new(&PHP, input.claimed.processor_class(operation_id)?);
     let mut declaration = class_declaration(
         file.short_name(),
         doc_lines(&format!(

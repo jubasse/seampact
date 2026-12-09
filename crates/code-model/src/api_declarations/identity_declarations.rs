@@ -14,7 +14,7 @@ use crate::api_declarations::declaration_parts::{
 use crate::api_declarations::file_names::{FileNames, UnimportedNames, class_type};
 use crate::api_declarations::{Builder, DeclarationRole, IdentityPart};
 use crate::api_layout::IdentityClasses;
-use crate::class_file::ClassFile;
+use crate::class_file::PhpClassFile;
 use crate::contract_facts::{principal_schema, schemes_of};
 use crate::identifier_names::member_identifier_of;
 use crate::languages::php_property_type;
@@ -38,7 +38,7 @@ impl Builder<'_> {
 
     fn hook_declaration(&mut self, identity: &str, classes: &IdentityClasses) {
         let idioms = self.input.idioms;
-        let mut file = ClassFile::new(self.input.rules, &classes.hook);
+        let mut file = PhpClassFile::new(self.input.rules, &classes.hook);
         let mut declaration = interface_declaration(file.short_name(), Vec::new());
 
         declaration.extends = vec![class_type(&mut file, idioms.authenticate_hook)];
@@ -63,7 +63,7 @@ impl Builder<'_> {
     }
 
     fn credentials_declaration(&mut self, identity: &IdentityId, classes: &IdentityClasses) {
-        let file = ClassFile::new(self.input.rules, &classes.credentials);
+        let file = PhpClassFile::new(self.input.rules, &classes.credentials);
         let mut declaration = final_readonly_class(
             file.short_name(),
             vec![format!(
@@ -120,14 +120,14 @@ impl Builder<'_> {
         identity: &IdentityId,
         classes: &IdentityClasses,
     ) -> Result<(), TargetFailure> {
-        let interface_file = ClassFile::new(self.input.rules, &classes.principal_members);
+        let interface_file = PhpClassFile::new(self.input.rules, &classes.principal_members);
         let mut interface = interface_declaration(
             interface_file.short_name(),
             vec![format!(
                 "The principal members of identity '{identity}' the boundary reads; its authenticate hook returns an object implementing it."
             )],
         );
-        let mut file = ClassFile::new(self.input.rules, &classes.principal);
+        let mut file = PhpClassFile::new(self.input.rules, &classes.principal);
         let mut declaration = final_readonly_class(
             file.short_name(),
             vec![format!(

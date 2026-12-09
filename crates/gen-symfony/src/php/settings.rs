@@ -4,8 +4,8 @@
 //! accepted values, never the value.
 
 use seampact_code_model::{
-    ArrayEntry, ArrayLayout, ClassFile, Declaration, Expression, InterpolatedPart, LogicalOperator,
-    Method, Modifier, PHP, Statement, TypeUse, Visibility, class_declaration, class_members,
+    ArrayEntry, ArrayLayout, Declaration, Expression, InterpolatedPart, LogicalOperator, Method,
+    Modifier, PHP, PhpClassFile, Statement, TypeUse, Visibility, class_declaration, class_members,
     doc_lines, dumped, function_call, index_of, instance, method, parameter, public_constant,
     self_constant, static_call, this_member, variable,
 };
@@ -28,8 +28,8 @@ const SETTINGS_DOC: &str = "The '{alias}' bundle configuration, a literal value 
 pub(crate) fn settings_declaration(
     ir: &ContractIr,
     names: &SymfonyNames,
-) -> Result<(ClassFile, Declaration), TargetFailure> {
-    let mut file = ClassFile::new(&PHP, names.class_of(ClassRole::Settings)?);
+) -> Result<(PhpClassFile, Declaration), TargetFailure> {
+    let mut file = PhpClassFile::new(&PHP, names.class_of(ClassRole::Settings)?);
     let alias = names.configuration_alias();
     let writes_absolute_urls = ir.api.wire.urls == UrlForm::Absolute;
     let mut declaration = class_declaration(

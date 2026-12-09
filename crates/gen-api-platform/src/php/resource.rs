@@ -4,7 +4,7 @@
 //! generated processor with its own request handling off.
 
 use seampact_code_model::{
-    ArrayEntry, ArrayLayout, Attribute, ClassFile, Expression, Modifier, PHP, class_constant,
+    ArrayEntry, ArrayLayout, Attribute, Expression, Modifier, PHP, PhpClassFile, class_constant,
     class_declaration, doc_lines, exported, instance, named_argument,
 };
 use seampact_gen_symfony::{FlavourInput, GeneratedClass, inline};
@@ -39,7 +39,7 @@ fn resource_declaration(
     input: &FlavourInput<'_, ApiPlatformPlacement>,
     group: &ResourceGroup,
 ) -> Result<GeneratedClass, TargetFailure> {
-    let mut file = ClassFile::new(&PHP, &group.resource_class);
+    let mut file = PhpClassFile::new(&PHP, &group.resource_class);
     let operations: Vec<&Operation> = input
         .operations
         .iter()
@@ -91,7 +91,7 @@ fn resource_declaration(
 
 fn operation_expression(
     input: &FlavourInput<'_, ApiPlatformPlacement>,
-    file: &mut ClassFile,
+    file: &mut PhpClassFile,
     operation: &ResourceOperation,
 ) -> Result<Expression, TargetFailure> {
     let class_name = file.name(operation.operation_class);
@@ -137,7 +137,7 @@ fn switch_entry(switch: &OperationSwitch) -> ArrayEntry {
 }
 
 // A link per placeholder; the Link class is imported even for an operation without one.
-fn uri_variables(file: &mut ClassFile, operation: &ResourceOperation) -> Vec<ArrayEntry> {
+fn uri_variables(file: &mut PhpClassFile, operation: &ResourceOperation) -> Vec<ArrayEntry> {
     let link = file.name(LINK);
     let resource = file.short_name().to_owned();
 

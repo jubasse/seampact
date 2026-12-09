@@ -15,7 +15,7 @@ use crate::api_declarations::file_names::{FileNames, class_type};
 use crate::api_declarations::handler_access_declarations::InputAccess;
 use crate::api_declarations::{Builder, DeclarationRole, OperationPart};
 use crate::api_layout::OperationNames;
-use crate::class_file::{ClassFile, short_name_of};
+use crate::class_file::{PhpClassFile, short_name_of};
 use crate::doc_comment_of;
 use crate::identifier_names::member_identifier_of;
 use crate::languages::php_param_type;
@@ -130,7 +130,7 @@ impl Builder<'_> {
             }
 
             let class = part.class(names);
-            let mut file = ClassFile::new(self.input.rules, class);
+            let mut file = PhpClassFile::new(self.input.rules, class);
             let declaration = self.params_declaration(&mut file, part, &params, operation, at)?;
 
             self.push(
@@ -144,7 +144,7 @@ impl Builder<'_> {
         self.input_declaration(operation, names, &input_members)?;
         self.scopes_declaration(operation, names, at)?;
 
-        let result = ClassFile::new(self.input.rules, &names.result);
+        let result = PhpClassFile::new(self.input.rules, &names.result);
         let result_declaration = interface_declaration(
             result.short_name(),
             vec![format!(
@@ -162,7 +162,7 @@ impl Builder<'_> {
             let Some(class) = names.responses.get(&response.status) else {
                 continue;
             };
-            let mut file = ClassFile::new(self.input.rules, class);
+            let mut file = PhpClassFile::new(self.input.rules, class);
             let response_at = at.below(&["responses", &index.to_string()]);
             let declaration =
                 self.response_declaration(&mut file, names, response, operation, &response_at)?;
@@ -178,7 +178,7 @@ impl Builder<'_> {
         if let Some(page) = &names.page
             && self.native_page_class(operation).is_none()
         {
-            let mut file = ClassFile::new(self.input.rules, page);
+            let mut file = PhpClassFile::new(self.input.rules, page);
             let declaration = self.page_declaration(&mut file, operation, at)?;
 
             self.push(
@@ -195,7 +195,7 @@ impl Builder<'_> {
 
     fn params_declaration(
         &mut self,
-        file: &mut ClassFile,
+        file: &mut PhpClassFile,
         part: ParamsPart,
         params: &[&Param],
         operation: &Operation,
@@ -266,7 +266,7 @@ impl Builder<'_> {
         names: &OperationNames,
         input_members: &[(&'static str, String)],
     ) -> Result<(), TargetFailure> {
-        let mut file = ClassFile::new(self.input.rules, &names.input);
+        let mut file = PhpClassFile::new(self.input.rules, &names.input);
         let mut declaration = final_readonly_class(
             file.short_name(),
             vec![format!(
@@ -328,7 +328,7 @@ impl Builder<'_> {
 
     fn response_declaration(
         &mut self,
-        file: &mut ClassFile,
+        file: &mut PhpClassFile,
         names: &OperationNames,
         response: &Response,
         operation: &Operation,
@@ -420,7 +420,7 @@ impl Builder<'_> {
     // and links.
     fn page_declaration(
         &mut self,
-        file: &mut ClassFile,
+        file: &mut PhpClassFile,
         operation: &Operation,
         at: &IrLocation,
     ) -> Result<Declaration, TargetFailure> {
@@ -500,7 +500,7 @@ impl Builder<'_> {
 
     fn errors_declaration(&mut self, operation: &Operation, names: &OperationNames) {
         let layout = self.input.layout;
-        let mut file = ClassFile::new(self.input.rules, &names.errors);
+        let mut file = PhpClassFile::new(self.input.rules, &names.errors);
         let mut declaration = final_readonly_class(
             file.short_name(),
             vec![format!(
@@ -546,7 +546,7 @@ impl Builder<'_> {
     }
 
     // `return new self(<code>, $params);`, or with `null` for a code that declares no params.
-    fn error_factory_method(&self, file: &mut ClassFile, factory: &str, code: &str) -> Method {
+    fn error_factory_method(&self, file: &mut PhpClassFile, factory: &str, code: &str) -> Method {
         let params_class = self
             .input
             .ir

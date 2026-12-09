@@ -3,7 +3,7 @@
 //! processor, and the metadata check when the boot check is on.
 
 use seampact_code_model::{
-    Argument, ArrayEntry, ClassFile, Expression, Statement, exported, function_call, instance,
+    Argument, ArrayEntry, Expression, PhpClassFile, Statement, exported, function_call, instance,
 };
 use seampact_gen_symfony::{FlavourInput, chained, class_name_of, inline, service_set};
 use seampact_target::TargetFailure;
@@ -26,7 +26,7 @@ const CACHE_WARMER_TAG: &str = "kernel.cache_warmer";
 /// [`TargetFailure::Internal`] for a runtime class the runtime lacks or an operation with no
 /// processor.
 pub(crate) fn bundle_services(
-    file: &mut ClassFile,
+    file: &mut PhpClassFile,
     input: &FlavourInput<'_, ApiPlatformPlacement>,
 ) -> Result<Vec<Statement>, TargetFailure> {
     let api = input.ir.api.id.as_str();
@@ -66,7 +66,11 @@ pub(crate) fn bundle_services(
     Ok(statements)
 }
 
-fn reply_decorator(file: &mut ClassFile, placement: &ApiPlatformPlacement, api: &str) -> Statement {
+fn reply_decorator(
+    file: &mut PhpClassFile,
+    placement: &ApiPlatformPlacement,
+    api: &str,
+) -> Statement {
     Statement::Expression(chained(
         service_set(
             exported(&format!("seampact.{api}.reply_decorator")),
@@ -93,7 +97,7 @@ fn reply_decorator(file: &mut ClassFile, placement: &ApiPlatformPlacement, api: 
 }
 
 fn metadata_check(
-    file: &mut ClassFile,
+    file: &mut PhpClassFile,
     input: &FlavourInput<'_, ApiPlatformPlacement>,
     api: &str,
 ) -> Result<Statement, TargetFailure> {

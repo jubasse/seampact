@@ -4,7 +4,7 @@
 //! the placement's, and the services its bundle registers. The Symfony target is the plain
 //! flavour; `api-platform` is another.
 
-use seampact_code_model::{ApiLayout, ClassFile, Declaration, Statement};
+use seampact_code_model::{ApiLayout, Declaration, PhpClassFile, Statement};
 use seampact_family_php::{BootCheckSwitches, PhpFramework};
 use seampact_ir::ContractIr;
 use seampact_plan::server_forms::Refusals;
@@ -14,7 +14,7 @@ use crate::convention::LoaderRoute;
 use crate::php::{InputRulesSupport, PlacedOperation, SymfonyNames};
 
 /// A class of the tree with the file that names it.
-pub type GeneratedClass = (ClassFile, Declaration);
+pub type GeneratedClass = (PhpClassFile, Declaration);
 
 /// What a flavour reads to claim its class names.
 #[derive(Debug, Clone, Copy)]
@@ -77,5 +77,5 @@ pub struct SymfonyFlavour<Claimed: 'static> {
     ///
     /// [`TargetFailure::Internal`] for a runtime class the runtime lacks.
     pub bundle_statements:
-        fn(&mut ClassFile, &FlavourInput<'_, Claimed>) -> Result<Vec<Statement>, TargetFailure>,
+        fn(&mut PhpClassFile, &FlavourInput<'_, Claimed>) -> Result<Vec<Statement>, TargetFailure>,
 }

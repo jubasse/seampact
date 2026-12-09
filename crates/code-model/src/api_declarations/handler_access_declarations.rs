@@ -12,7 +12,7 @@ use crate::api_declarations::declaration_parts::{
 use crate::api_declarations::file_names::class_type;
 use crate::api_declarations::{Builder, DeclarationRole, OperationPart};
 use crate::api_layout::OperationNames;
-use crate::class_file::ClassFile;
+use crate::class_file::PhpClassFile;
 use crate::contract_facts::identity_of;
 use crate::identifier_names::member_identifier_of;
 use crate::tree::{Method, TypeUse, Visibility};
@@ -47,7 +47,7 @@ impl Builder<'_> {
     pub(crate) fn promote_handler_access(
         &self,
         constructor: &mut Constructor,
-        input_file: &mut ClassFile,
+        input_file: &mut PhpClassFile,
         operation: &Operation,
         names: &OperationNames,
     ) -> InputAccess {
@@ -124,7 +124,7 @@ impl Builder<'_> {
             return Ok(());
         };
 
-        let mut file = ClassFile::new(self.input.rules, class);
+        let mut file = PhpClassFile::new(self.input.rules, class);
         let resolved_scope = class_type(&mut file, RESOLVED_SCOPE);
         let id = &operation.id;
         let mut declaration = final_readonly_class(

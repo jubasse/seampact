@@ -2,7 +2,7 @@
 //! the api's contract class and id, and the runtime base writes the reply of a generated result.
 
 use seampact_code_model::{
-    ClassFile, Modifier, PHP, TypeUse, class_declaration, class_members, doc_lines, exported,
+    Modifier, PHP, PhpClassFile, TypeUse, class_declaration, class_members, doc_lines, exported,
 };
 use seampact_gen_symfony::{
     ClassRole, FlavourInput, GeneratedClass, class_name_of, exclude_attribute, protected_returning,
@@ -21,7 +21,7 @@ pub(crate) fn reply_decorator_declaration(
     input: &FlavourInput<'_, ApiPlatformPlacement>,
 ) -> Result<GeneratedClass, TargetFailure> {
     let names = input.names;
-    let mut file = ClassFile::new(&PHP, input.claimed.reply_decorator_class());
+    let mut file = PhpClassFile::new(&PHP, input.claimed.reply_decorator_class());
     let mut declaration = class_declaration(
         file.short_name(),
         doc_lines(&format!(

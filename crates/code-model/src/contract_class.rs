@@ -15,7 +15,7 @@ use seampact_target::{
 use crate::api_declarations::declaration_parts::{class_declaration, public_constant};
 use crate::api_declarations::identity_declarations::principal_properties;
 use crate::api_layout::ApiLayout;
-use crate::class_file::ClassFile;
+use crate::class_file::PhpClassFile;
 use crate::contract_facts::schemes_of;
 use crate::identifier_names::member_identifier_of;
 use crate::language_rules::LanguageRules;
@@ -87,8 +87,8 @@ pub struct ContractClassInput<'run> {
 /// identifier exists for.
 pub fn contract_class_declaration(
     input: &ContractClassInput<'_>,
-) -> Result<(ClassFile, Declaration), TargetFailure> {
-    let file = ClassFile::new(input.layout.rules(), &input.names.contract_class);
+) -> Result<(PhpClassFile, Declaration), TargetFailure> {
+    let file = PhpClassFile::new(input.layout.rules(), &input.names.contract_class);
     let api = input.ir.api.id.as_str();
     let mut declaration = class_declaration(
         file.short_name(),

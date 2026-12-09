@@ -4,10 +4,10 @@
 //! that never passed the boundary has none stored, which is refused.
 
 use seampact_code_model::{
-    Argument, ClassFile, Declaration, Expression, InterpolatedPart, LogicalOperator, Modifier, PHP,
-    Statement, TypeUse, Visibility, call_on, class_declaration, class_members, doc_lines,
-    function_call, instance, member_of, method, parameter, public_constant, self_constant,
-    variable,
+    Argument, Declaration, Expression, InterpolatedPart, LogicalOperator, Modifier, PHP,
+    PhpClassFile, Statement, TypeUse, Visibility, call_on, class_declaration, class_members,
+    doc_lines, function_call, instance, member_of, method, parameter, public_constant,
+    self_constant, variable,
 };
 use seampact_target::TargetFailure;
 
@@ -31,8 +31,8 @@ const BYPASSED_TAIL: &str = ", but no checked input of that operation is stored:
 pub(crate) fn input_resolver_declaration(
     names: &SymfonyNames,
     operations: &[PlacedOperation<'_>],
-) -> Result<(ClassFile, Declaration), TargetFailure> {
-    let mut file = ClassFile::new(&PHP, names.class_of(ClassRole::InputResolver)?);
+) -> Result<(PhpClassFile, Declaration), TargetFailure> {
+    let mut file = PhpClassFile::new(&PHP, names.class_of(ClassRole::InputResolver)?);
     let mut declaration = class_declaration(
         file.short_name(),
         doc_lines("Hands each contract handler the input the boundary checked for its operation."),

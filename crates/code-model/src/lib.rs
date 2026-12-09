@@ -32,7 +32,7 @@ pub use api_declarations::{
 
 pub use api_interface::api_interface_declaration;
 pub use api_layout::{ApiLayout, IdentityClasses, OperationNames};
-pub use class_file::{ClassFile, short_name_of};
+pub use class_file::{PhpClassFile, short_name_of};
 pub use contract_class::{BoundaryNames, ContractClassInput, contract_class_declaration};
 pub use contract_facts::{
     AccessIdentity, NameCase, NameClaims, access_identity, endpoints_owner, enum_case_segments,
