@@ -267,7 +267,7 @@ fn a_python_module_keeps_the_ruff_layout() {
         print_source_file(&file, &PYTHON),
         "\"\"\"The api's schemas.\"\"\"\n\nimport dataclasses as _dataclasses\n\n\
          from . import operations as _operations\n\n\n\
-         @_dataclasses.dataclass(frozen=True)\nclass Task:\n    \"\"\"One task.\"\"\"\n\
+         @_dataclasses.dataclass(frozen=True)\nclass Task:\n    \"\"\"One task.\"\"\"\n\n\
          \x20   title: str | None = None\n\n\
          \x20   def label(self, prefix: str) -> str:\n        return prefix\n\n\n\
          def schemas() -> list[str]:\n    return []\n"

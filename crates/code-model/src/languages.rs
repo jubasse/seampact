@@ -12,3 +12,4 @@ pub use php::{
     static_call, static_member, variable,
 };
 pub use python::PYTHON;
+pub(crate) use python::python_data_text;

@@ -62,4 +62,7 @@ pub enum ImportKind {
     Class,
     /// A function (PHP's `use function`).
     Function,
+    /// A name of a module, `from <module> import <name>` (Python); the path is
+    /// `<module>.<name>`, and consecutive names of one module share a statement.
+    Member,
 }

@@ -48,13 +48,19 @@ pub fn print_source_file(file: &SourceFile, rules: &LanguageRules) -> String {
     for group in file.import_groups.iter().filter(|group| !group.is_empty()) {
         push_section_gap(&mut lines, 1);
 
-        for import in group {
-            lines.push(0, &import_line(import, rules));
+        for line in import_lines(group, rules) {
+            lines.push(0, &line);
         }
     }
 
-    for item in &file.items {
-        push_section_gap(&mut lines, rules.declaration_gap);
+    for (position, item) in file.items.iter().enumerate() {
+        // Statements right after the header sit one blank line below it; a definition two.
+        let gap = match item {
+            Item::Script(_) if position == 0 => 1,
+            _ => rules.declaration_gap,
+        };
+
+        push_section_gap(&mut lines, gap);
 
         match item {
             Item::Declaration(declaration) => push_declaration(&mut lines, declaration, 0),
@@ -70,6 +76,63 @@ fn push_section_gap(lines: &mut Lines<'_>, gap: usize) {
     if !lines.is_empty() {
         lines.blanks(gap);
     }
+}
+
+/// The lines of one import group: consecutive names of one module share a `from` statement.
+fn import_lines(group: &[Import], rules: &LanguageRules) -> Vec<String> {
+    let mut written: Vec<String> = Vec::new();
+    let mut position = 0;
+
+    while let Some(import) = group.get(position) {
+        position += 1;
+
+        let Some((module, first_name)) = member_import(import) else {
+            written.push(import_line(import, rules));
+
+            continue;
+        };
+        let mut names: Vec<&str> = vec![first_name];
+
+        while let Some((next_module, name)) = group.get(position).and_then(member_import)
+            && next_module == module
+        {
+            names.push(name);
+            position += 1;
+        }
+
+        written.extend(from_import_lines(module, &names, rules));
+    }
+
+    written
+}
+
+// The module and the name of a `from <module> import <name>` import.
+fn member_import(import: &Import) -> Option<(&str, &str)> {
+    if import.kind != ImportKind::Member {
+        return None;
+    }
+
+    import
+        .path
+        .rsplit_once('.')
+        .map(|(module, name)| (if module.is_empty() { "." } else { module }, name))
+}
+
+// One line when it fits, else the names in parentheses, one per line with a trailing comma.
+fn from_import_lines(module: &str, names: &[&str], rules: &LanguageRules) -> Vec<String> {
+    let single = format!("from {module} import {}", names.join(", "));
+
+    if fits(rules, &single) {
+        return vec![single];
+    }
+
+    let indent = " ".repeat(rules.indent_width);
+    let mut written = vec![format!("from {module} import (")];
+
+    written.extend(names.iter().map(|name| format!("{indent}{name},")));
+    written.push(")".to_owned());
+
+    written
 }
 
 fn import_line(import: &Import, rules: &LanguageRules) -> String {
@@ -109,11 +172,16 @@ fn push_declaration(lines: &mut Lines<'_>, declaration: &Declaration, depth: usi
 
     open_block(lines, &header, rules.declaration_blocks, depth);
 
+    let members = body_members(declaration, rules);
+
     if matches!(rules.doc_comment, DocCommentSyntax::Docstring) && !declaration.doc.is_empty() {
         push_docstring(lines, &declaration.doc, body_depth);
-    }
 
-    let members = body_members(declaration, rules);
+        // ruff keeps one blank line between a class docstring and its first member.
+        if !members.is_empty() {
+            lines.blank();
+        }
+    }
 
     push_members(lines, declaration, &members, body_depth);
 
@@ -477,6 +545,13 @@ fn method_header(
         }
         _ => String::new(),
     };
+    if matches!(rules.declaration_blocks, BlockSyntax::Colon) {
+        let ending = if method.body.is_some() { ":" } else { ": ..." };
+        let head = format!("{} {}", words.join(" "), method.name);
+
+        return colon_header(&head, &parameters, &return_suffix, ending, rules, depth);
+    }
+
     let mut header =
         if wraps_parameters(method, rules, &format!("{one_line}{return_suffix}"), depth) {
             format!(
@@ -492,6 +567,47 @@ fn method_header(
     header.push_str(&return_suffix);
 
     header
+}
+
+// A Python signature as ruff splits it: on one line when it fits with its ending, else the
+// parameters hugged on one line between the brackets when that fits (never with a bare `*`),
+// else one per line with a trailing comma.
+fn colon_header(
+    head: &str,
+    parameters: &[String],
+    return_suffix: &str,
+    ending: &str,
+    rules: &LanguageRules,
+    depth: usize,
+) -> String {
+    const KEYWORD_ONLY_MARKER: &str = "*";
+
+    let indent = " ".repeat(depth * rules.indent_width);
+    let inner = " ".repeat(rules.indent_width);
+    let joined = parameters.join(", ");
+    let single = format!("{head}({joined}){return_suffix}");
+
+    if fits(rules, &format!("{indent}{single}{ending}")) {
+        return single;
+    }
+
+    let hugged = format!("{indent}{inner}{joined}");
+
+    if fits(rules, &hugged)
+        && !parameters
+            .iter()
+            .any(|parameter| parameter == KEYWORD_ONLY_MARKER)
+    {
+        return format!("{head}(\n{inner}{joined}\n){return_suffix}");
+    }
+
+    let mut text = format!("{head}(\n");
+
+    for parameter in parameters {
+        let _ = writeln!(text, "{inner}{parameter},");
+    }
+
+    format!("{text}){return_suffix}")
 }
 
 pub(crate) fn print_parameter(parameter: &Parameter, rules: &LanguageRules) -> String {

@@ -1,6 +1,6 @@
 //! A statement of a method body.
 
-use crate::tree::Expression;
+use crate::tree::{Expression, TypeUse};
 
 /// A statement; the printer writes the language's terminator and block syntax.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -53,4 +53,22 @@ pub enum Statement {
     },
     /// A loop's next round: `continue;`.
     Continue,
+    /// A name bound to a value under a declared type, `NAME: T = value` (Python).
+    Declare {
+        /// The name, written as given.
+        name: String,
+        /// The declared type.
+        type_use: TypeUse,
+        /// The value.
+        value: Expression,
+    },
+    /// A name for a union of types, `type Name = A | B` (Python).
+    TypeAlias {
+        /// The alias.
+        name: String,
+        /// The alternatives, in order.
+        alternatives: Vec<TypeUse>,
+    },
+    /// A value yielded by a generator, a tuple when there are several: `yield a, b` (Python).
+    Yield(Vec<Expression>),
 }
