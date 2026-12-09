@@ -2,7 +2,7 @@
 //! per enum (`SchemaTypes.php`).
 
 use seampact_ir::{Enum, EnumId, ObjectSchema, Property, Schema, SchemaId, TypeUse as IrTypeUse};
-use seampact_naming::{NameSource, Role, SegmentsOptions, SegmentsResult, segments_of};
+use seampact_naming::Role;
 use seampact_plan::server_forms::is_sensitive;
 use seampact_target::{IrLocation, TargetFailure};
 
@@ -12,6 +12,7 @@ use crate::api_declarations::declaration_parts::{
 use crate::api_declarations::file_names::FileNames;
 use crate::api_declarations::{Builder, DeclarationRole};
 use crate::class_file::ClassFile;
+use crate::contract_facts::enum_case_segments;
 use crate::doc_comment_of;
 use crate::identifier_names::{identifier_of, member_identifier_of};
 use crate::languages::php_property_type;
@@ -75,7 +76,7 @@ impl Builder<'_> {
         for (position, value) in enumeration.values.iter().enumerate() {
             let at = IrLocation::enum_location(enum_id.as_str())
                 .below(&["values", &position.to_string()]);
-            let segments = enum_value_segments(enumeration, value, position)?;
+            let segments = enum_case_segments(enumeration, value, position)?;
 
             if segments.is_empty() {
                 self.refusals.inconsistent(
@@ -213,30 +214,4 @@ fn property_refinements(property: &Property) -> seampact_ir::Refinements {
         IrTypeUse::Scalar(scalar) => scalar.refinements.clone(),
         _ => seampact_ir::Refinements::default(),
     }
-}
-
-fn enum_value_segments(
-    enumeration: &Enum,
-    value: &str,
-    position: usize,
-) -> Result<Vec<String>, TargetFailure> {
-    if let Some(code_name) = enumeration
-        .code_names
-        .as_ref()
-        .and_then(|code_names| code_names.get(value))
-    {
-        return Ok(code_name.segments.clone());
-    }
-
-    let options = SegmentsOptions {
-        code_name: None,
-        position: Some(position + 1),
-    };
-    let split = segments_of(value, NameSource::EnumValue, &options)
-        .map_err(|error| seampact_diagnostics::InternalError::new(error.to_string()))?;
-
-    Ok(match split {
-        SegmentsResult::Segments(segments) => segments,
-        SegmentsResult::NoSegment => Vec::new(),
-    })
 }

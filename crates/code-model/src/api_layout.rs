@@ -3,20 +3,17 @@
 //! types under `<namespace>`. A target claims its own placement classes here too, so two
 //! classes taking one name are refused by name.
 
-use std::collections::HashMap;
-use std::str::FromStr;
-
 use indexmap::IndexMap;
 use seampact_ir::{
-    Access, ContractIr, EnumId, ErrorCode, IdentityId, Name as IrName, Operation, OperationId,
-    Schema, SchemaId,
+    ContractIr, EnumId, ErrorCode, IdentityId, Operation, OperationId, Schema, SchemaId,
 };
 use seampact_naming::Role;
 use seampact_plan::server_forms::{KeptForms, Refusals};
 use seampact_target::{IrLocation, TargetFailure};
 
 use crate::class_file::short_name_of;
-use crate::identifier_names::{checked_identifier_of, identifier_of, split_wire_name};
+use crate::contract_facts::{NameCase, NameClaims, endpoints_owner, identity_of, type_identifier};
+use crate::identifier_names::{identifier_of, split_wire_name};
 use crate::language_rules::LanguageRules;
 
 const SCHEMAS_NAMESPACE_SEGMENT: &str = "Schemas";
@@ -85,8 +82,7 @@ pub struct ApiLayout {
     error_factories: IndexMap<ErrorCode, String>,
     operation_names: IndexMap<OperationId, OperationNames>,
     identities: IndexMap<IdentityId, IdentityClasses>,
-    // Each claimed class lowercased, and what claimed it.
-    claimed: HashMap<String, String>,
+    claimed: NameClaims,
 }
 
 impl ApiLayout {
@@ -119,7 +115,7 @@ impl ApiLayout {
             error_factories: IndexMap::new(),
             operation_names: IndexMap::new(),
             identities: IndexMap::new(),
-            claimed: HashMap::new(),
+            claimed: NameClaims::new(NameCase::Insensitive, rules.language),
         };
 
         layout.claim_api_forms(ir, kept, refusals)?;
@@ -210,22 +206,7 @@ impl ApiLayout {
         at: &IrLocation,
         refusals: &mut Refusals,
     ) -> String {
-        let key = class_name.to_ascii_lowercase();
-
-        match self.claimed.get(&key) {
-            None => {
-                self.claimed.insert(key, owner.to_owned());
-            }
-            Some(previous) => refusals.add(
-                "name.collision",
-                format!(
-                    "The {} class '{class_name}' would be written for both {previous} and {owner}.",
-                    self.rules.language.display_name()
-                ),
-                "Rename one of them in the contract (a schema name, an operation's `operationId` or a property's `codeName`).",
-                at,
-            ),
-        }
+        self.claimed.claim(class_name, owner, at, refusals);
 
         class_name.to_owned()
     }
@@ -353,7 +334,8 @@ impl ApiLayout {
                 continue;
             };
             let at = IrLocation::enum_location(enum_id.as_str()).below(&["name"]);
-            let Some(simple_name) = self.type_identifier(&enumeration.name, &at, refusals) else {
+            let Some(simple_name) = type_identifier(&self.rules, &enumeration.name, &at, refusals)
+            else {
                 continue;
             };
             let class = self.in_schemas(&simple_name);
@@ -369,7 +351,8 @@ impl ApiLayout {
                 continue;
             };
             let at = IrLocation::schema_location(schema_id.as_str()).below(&["name"]);
-            let Some(simple_name) = self.type_identifier(&object.name, &at, refusals) else {
+            let Some(simple_name) = type_identifier(&self.rules, &object.name, &at, refusals)
+            else {
                 continue;
             };
             let class = self.in_schemas(&simple_name);
@@ -574,65 +557,4 @@ impl ApiLayout {
             self.schemas_namespace, self.rules.file.namespace_separator
         )
     }
-
-    // The identifier of a type's name, or a refusal when the name is not one ADR 0007 builds an
-    // identifier from.
-    fn type_identifier(
-        &self,
-        name: &IrName,
-        at: &IrLocation,
-        refusals: &mut Refusals,
-    ) -> Option<String> {
-        let Ok(role) = Role::from_str(name.role.as_str()) else {
-            refusals.unknown_value(&at.below(&["role"]), name.role.as_str());
-
-            return None;
-        };
-
-        match checked_identifier_of(&self.rules, &name.segments, role, name.status) {
-            Ok(identifier) => identifier,
-            Err(error) => {
-                refusals.inconsistent(
-                    "name.invalid",
-                    &format!("The name is not one ADR 0007 builds an identifier from ({error})"),
-                    at,
-                );
-
-                None
-            }
-        }
-    }
-}
-
-/// The identity an operation's access reads, `None` for a public route.
-#[must_use]
-pub fn identity_of(operation: &Operation) -> Option<&IdentityId> {
-    match &operation.access {
-        Access::Identity(access) => Some(&access.identity),
-        Access::Optional(access) => Some(&access.identity),
-        _ => None,
-    }
-}
-
-// A resource's operations share one interface; one without a resource joins its surface's, as
-// on the Spring target.
-fn endpoints_owner(
-    ir: &ContractIr,
-    operation: &Operation,
-) -> Result<Option<Vec<String>>, TargetFailure> {
-    if let Some(resource) = &operation.resource {
-        let segments = split_wire_name(&resource.r#type)?;
-
-        if !segments.is_empty() {
-            return Ok(Some(segments));
-        }
-    }
-
-    if let Some(surface) = ir.api.surfaces.get(operation.surface.as_str()) {
-        return Ok(Some(surface.name.segments.clone()));
-    }
-
-    let segments = split_wire_name(operation.surface.as_str())?;
-
-    Ok((!segments.is_empty()).then_some(segments))
 }

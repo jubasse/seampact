@@ -5,7 +5,7 @@
 
 use indexmap::IndexMap;
 use seampact_diagnostics::InternalError;
-use seampact_ir::{ContractIr, Operation, OperationId, Param, Schema};
+use seampact_ir::{ContractIr, IdentityId, Operation, OperationId, Param, Schema};
 use seampact_json::{JsonNumber, JsonValue};
 use seampact_plan::server_forms::{KeptForms, ResponseHeaderValue, StatusHeaders, handler_headers};
 use seampact_target::{
@@ -13,9 +13,10 @@ use seampact_target::{
 };
 
 use crate::api_declarations::declaration_parts::{class_declaration, public_constant};
-use crate::api_declarations::identity_declarations::{principal_properties, schemes_of};
+use crate::api_declarations::identity_declarations::principal_properties;
 use crate::api_layout::ApiLayout;
 use crate::class_file::ClassFile;
+use crate::contract_facts::schemes_of;
 use crate::identifier_names::member_identifier_of;
 use crate::language_rules::LanguageRules;
 use crate::languages::php_float_text;
@@ -411,7 +412,7 @@ fn identity_types(input: &ContractClassInput<'_>) -> Result<Expression, TargetFa
     for (identity, classes) in input.layout.identities() {
         let mut schemes = Vec::new();
 
-        for scheme in schemes_of(input.ir, input.kept, identity.as_str()) {
+        for scheme in schemes_of(input.ir, input.kept, identity) {
             let member = member_identifier_of(input.layout.rules(), scheme.as_str(), None)?;
 
             schemes.push(ArrayEntry::keyed(
@@ -420,7 +421,7 @@ fn identity_types(input: &ContractClassInput<'_>) -> Result<Expression, TargetFa
             ));
         }
 
-        let accessors = principal_accessors(input.layout.rules(), input.ir, identity.as_str())?;
+        let accessors = principal_accessors(input.layout.rules(), input.ir, identity)?;
 
         let entry = map(vec![
             ("hook", text(&classes.hook)),
@@ -441,7 +442,7 @@ fn identity_types(input: &ContractClassInput<'_>) -> Result<Expression, TargetFa
 fn principal_accessors(
     rules: &LanguageRules,
     ir: &ContractIr,
-    identity: &str,
+    identity: &IdentityId,
 ) -> Result<Expression, TargetFailure> {
     let mut accessors = Vec::new();
 
