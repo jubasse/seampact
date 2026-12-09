@@ -81,6 +81,9 @@ pub enum Expression {
     /// A JSON value written as a Python literal in ruff's layout: a non-empty object or array
     /// one item per line with a trailing comma, a long string cut into parenthesised parts.
     Data(JsonValue),
+    /// A dictionary with one entry per line and a trailing comma: `{"a": B, "c": D}` laid out
+    /// as ruff keeps a dictionary with a magic trailing comma (Python).
+    DictionaryOnePerLine(Vec<(Expression, Expression)>),
     // The forms below are PHP's: no other language builds them, and a printer under another
     // language's rules writes them the PHP way.
     /// A number written as given, such as the text of a PHP float (`1.5`, `1.0E+25`).

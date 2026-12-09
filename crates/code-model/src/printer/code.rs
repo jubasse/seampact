@@ -266,6 +266,7 @@ pub(crate) fn print_expression_at(
             otherwise,
         } => print_conditional(condition, then, otherwise, rules),
         Expression::Data(value) => python_data_text(value, rules, column, 0, 0),
+        Expression::DictionaryOnePerLine(entries) => print_dictionary_one_per_line(entries, rules),
         Expression::Number(text) => text.clone(),
         Expression::ExportedString(text) => php_exported_string(text),
         Expression::Index { target, index } => format!(
@@ -437,6 +438,28 @@ fn print_match(subject: &Expression, arms: &[MatchArm], rules: &LanguageRules) -
             text,
             "{indent}{condition} => {},",
             print_expression(&arm.value, rules)
+        );
+    }
+
+    text.push('}');
+
+    text
+}
+
+/// `{` with one `key: value` entry per line, each ending with a comma, then `}`.
+fn print_dictionary_one_per_line(
+    entries: &[(Expression, Expression)],
+    rules: &LanguageRules,
+) -> String {
+    let indent = " ".repeat(rules.indent_width);
+    let mut text = String::from("{\n");
+
+    for (key, value) in entries {
+        let _ = writeln!(
+            text,
+            "{indent}{}: {},",
+            print_expression(key, rules),
+            print_expression(value, rules)
         );
     }
 
