@@ -4,7 +4,7 @@
 //! a placement class never share a namespace. Two classes taking one name are refused by name.
 
 use indexmap::IndexMap;
-use seampact_code_model::{ApiLayout, php_identifier};
+use seampact_code_model::{ApiLayout, PHP, identifier_of};
 use seampact_diagnostics::InternalError;
 use seampact_family_php::{LARAVEL_RUNTIME, RuntimeClasses};
 use seampact_ir::{ContractIr, Operation};
@@ -138,5 +138,5 @@ fn request_identifier(operation: &Operation) -> Result<String, TargetFailure> {
 
     segments.push(REQUEST_SEGMENT.to_owned());
 
-    php_identifier(&segments, Role::Schema, None)
+    identifier_of(&PHP, &segments, Role::Schema, None)
 }

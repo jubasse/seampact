@@ -7,8 +7,8 @@
 //! check, and the worker refusal of its `boot()`.
 
 use seampact_code_model::{
-    Argument, ArrayEntry, ArrayLayout, BinaryOperator, Closure, ClosureBody, Declaration,
-    Expression, Field, InterpolatedPart, Member, Method, Modifier, Parameter, PhpClassFile,
+    Argument, ArrayEntry, ArrayLayout, BinaryOperator, ClassFile, Closure, ClosureBody,
+    Declaration, Expression, Field, InterpolatedPart, Member, Method, Modifier, PHP, Parameter,
     Statement, TypeUse, Visibility, call_on, class_declaration, class_members, doc_lines, dumped,
     exported, function_call, index_of, instance, method, parameter, public_constant, self_constant,
     static_call, static_member, variable,
@@ -74,10 +74,10 @@ pub(crate) struct BundleInput<'run> {
 /// [`TargetFailure::Internal`] for a runtime class the runtime lacks.
 pub(crate) fn bundle_declaration(
     input: &BundleInput<'_>,
-    flavour_statements: impl FnOnce(&mut PhpClassFile) -> Result<Vec<Statement>, TargetFailure>,
-) -> Result<(PhpClassFile, Declaration), TargetFailure> {
+    flavour_statements: impl FnOnce(&mut ClassFile) -> Result<Vec<Statement>, TargetFailure>,
+) -> Result<(ClassFile, Declaration), TargetFailure> {
     let names = input.names;
-    let mut file = PhpClassFile::new(names.class_of(ClassRole::Bundle)?);
+    let mut file = ClassFile::new(&PHP, names.class_of(ClassRole::Bundle)?);
     let alias = names.configuration_alias();
     let api_id = input.ir.api.id.as_str();
     let hooks = file.name(&names.runtime("Hooks")?);
@@ -161,7 +161,7 @@ fn scalar_node(name: &str) -> Expression {
     clippy::too_many_lines,
     reason = "one straight-line tree of a single PHP method, no branch to split"
 )]
-fn configure_method(input: &BundleInput<'_>, file: &mut PhpClassFile, alias: &str) -> Method {
+fn configure_method(input: &BundleInput<'_>, file: &mut ClassFile, alias: &str) -> Method {
     let invalid = file.name(INVALID_CONFIGURATION);
     let definition_type = file.type_name(DEFINITION_CONFIGURATOR);
     let operation_ids = self_constant("OPERATION_IDS");
@@ -288,9 +288,9 @@ fn framework_controllers(controllers: &[&str]) -> Expression {
 )]
 fn load_extension_method(
     input: &BundleInput<'_>,
-    file: &mut PhpClassFile,
+    file: &mut ClassFile,
     hooks: &str,
-    flavour_statements: impl FnOnce(&mut PhpClassFile) -> Result<Vec<Statement>, TargetFailure>,
+    flavour_statements: impl FnOnce(&mut ClassFile) -> Result<Vec<Statement>, TargetFailure>,
 ) -> Result<Method, TargetFailure> {
     let names = input.names;
     let invalid = file.name(INVALID_CONFIGURATION);
@@ -610,7 +610,7 @@ fn load_extension_method(
     ))
 }
 
-fn build_method(input: &BundleInput<'_>, file: &mut PhpClassFile) -> Result<Method, TargetFailure> {
+fn build_method(input: &BundleInput<'_>, file: &mut ClassFile) -> Result<Method, TargetFailure> {
     let names = input.names;
     let container_type = file.type_name(CONTAINER_BUILDER);
     let pass_config = file.name(PASS_CONFIG);
@@ -670,7 +670,7 @@ fn build_method(input: &BundleInput<'_>, file: &mut PhpClassFile) -> Result<Meth
     ))
 }
 
-fn boot_method(input: &BundleInput<'_>, file: &mut PhpClassFile) -> Result<Method, TargetFailure> {
+fn boot_method(input: &BundleInput<'_>, file: &mut ClassFile) -> Result<Method, TargetFailure> {
     let names = input.names;
     let redaction = file.name(&names.runtime("DumpRedaction")?);
     let regeneration = file.name(&names.runtime("Regeneration")?);

@@ -9,8 +9,8 @@ use crate::api_declarations::declaration_parts::{
 };
 use crate::api_declarations::file_names::class_type;
 use crate::api_declarations::{Builder, DeclarationRole};
+use crate::class_file::ClassFile;
 use crate::doc_comment_of;
-use crate::php_class_file::PhpClassFile;
 use crate::tree::{Constant, Expression, Member, Method, Modifier, Statement, TypeUse, Visibility};
 
 const CONTRACT_CODE_METHOD: &str = "contractCode";
@@ -34,7 +34,7 @@ impl Builder<'_> {
                 continue;
             };
 
-            let mut file = PhpClassFile::new(class);
+            let mut file = ClassFile::new(self.input.rules, class);
             let declaration = self.error_declaration(&mut file, code, error);
 
             self.push(DeclarationRole::Error(code.clone()), &file, declaration);
@@ -43,7 +43,7 @@ impl Builder<'_> {
 
     fn exception_base_declaration(&mut self) {
         let layout = self.input.layout;
-        let mut file = PhpClassFile::new(layout.contract_exception());
+        let mut file = ClassFile::new(self.input.rules, layout.contract_exception());
         let mut declaration = class_declaration(
             file.short_name(),
             vec![format!(
@@ -71,7 +71,7 @@ impl Builder<'_> {
 
     fn error_declaration(
         &self,
-        file: &mut PhpClassFile,
+        file: &mut ClassFile,
         code: &ErrorCode,
         error: &ErrorDecl,
     ) -> crate::tree::Declaration {

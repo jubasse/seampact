@@ -5,7 +5,7 @@ use std::fs;
 
 use seampact_code_model::{
     ApiLayout, BoundaryNames, ContractClassInput, PHP, PHP_TYPES, RouteHelpersInput,
-    claim_route_helper_classes, contract_class_declaration, php_identifier, print_source_file,
+    claim_route_helper_classes, contract_class_declaration, identifier_of, print_source_file,
     route_helper_declarations,
 };
 use seampact_ir::ContractIr;
@@ -41,7 +41,7 @@ fn api(case: &str, contract: &str) -> TestResult<Api> {
     )?
     .plan;
     let mut refusals = Refusals::new(TARGET);
-    let mut layout = ApiLayout::new(&ir, NAMESPACE, &kept, &mut refusals)?;
+    let mut layout = ApiLayout::new(&ir, &PHP, NAMESPACE, &kept, &mut refusals)?;
 
     layout.claim_identities(&ir, &kept, LARAVEL_NAMESPACE, &mut refusals)?;
 
@@ -82,7 +82,7 @@ fn boundary_names(api: &Api, api_type: &str) -> TestResult<BoundaryNames> {
                 "request".to_owned(),
                 format!(
                     "{NAMESPACE}\\{}",
-                    php_identifier(&segments, Role::Schema, None)?
+                    identifier_of(&PHP, &segments, Role::Schema, None)?
                 ),
             )],
         );

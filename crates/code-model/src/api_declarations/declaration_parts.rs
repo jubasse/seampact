@@ -4,7 +4,7 @@
 
 use seampact_plan::server_forms::REDACTED;
 
-use crate::php_types::php_param_doc_line;
+use crate::languages::php_param_doc_line;
 use crate::tree::{
     Argument, Attribute, Constant, Declaration, DeclarationKind, Expression, Member, Method,
     Modifier, Parameter, Statement, TypeUse, Visibility,

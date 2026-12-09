@@ -3,18 +3,20 @@
 //! one runtime never share one binding (`ApiInterfaceFile.php`).
 
 use crate::api_declarations::declaration_parts::{doc_lines, interface_declaration};
-use crate::php_class_file::PhpClassFile;
+use crate::class_file::ClassFile;
+use crate::language_rules::LanguageRules;
 use crate::tree::{Declaration, TypeUse};
 
 /// The interface `class_name` extending the runtime interface `runtime_interface`, with the doc
 /// `comment`, and the file that claimed its names, for the target to add its own.
 #[must_use]
 pub fn api_interface_declaration(
+    rules: &LanguageRules,
     class_name: &str,
     runtime_interface: &str,
     comment: &str,
-) -> (PhpClassFile, Declaration) {
-    let mut file = PhpClassFile::new(class_name);
+) -> (ClassFile, Declaration) {
+    let mut file = ClassFile::new(rules, class_name);
     let mut declaration = interface_declaration(file.short_name(), doc_lines(comment));
 
     declaration.extends = vec![TypeUse::named(&file.type_name(runtime_interface))];
@@ -25,10 +27,12 @@ pub fn api_interface_declaration(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::PHP;
 
     #[test]
     fn the_interface_extends_the_runtime_one_through_an_import() {
         let (file, declaration) = api_interface_declaration(
+            &PHP,
             "App\\Api\\TasksUnexpectedErrorListener",
             "Seampact\\Hooks\\UnexpectedErrorListener",
             "The api's listener.",

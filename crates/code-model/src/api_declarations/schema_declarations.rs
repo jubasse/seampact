@@ -11,10 +11,10 @@ use crate::api_declarations::declaration_parts::{
 };
 use crate::api_declarations::file_names::FileNames;
 use crate::api_declarations::{Builder, DeclarationRole};
+use crate::class_file::ClassFile;
 use crate::doc_comment_of;
-use crate::php_class_file::PhpClassFile;
-use crate::php_names::{php_identifier, php_member_identifier};
-use crate::php_types::php_property_type;
+use crate::identifier_names::{identifier_of, member_identifier_of};
+use crate::languages::php_property_type;
 use crate::tree::{
     Declaration, DeclarationKind, EnumCase, Expression, Member, TypeUse, Visibility,
 };
@@ -35,7 +35,7 @@ impl Builder<'_> {
                 continue;
             };
 
-            let file = PhpClassFile::new(class);
+            let file = ClassFile::new(self.input.rules, class);
             let declaration = self.enum_declaration(&file, enum_id, enumeration)?;
 
             self.push(DeclarationRole::Enum(enum_id.clone()), &file, declaration);
@@ -49,7 +49,7 @@ impl Builder<'_> {
                 continue;
             };
 
-            let mut file = PhpClassFile::new(class);
+            let mut file = ClassFile::new(self.input.rules, class);
             let declaration = self.object_declaration(&mut file, schema_id, object)?;
 
             self.push(
@@ -64,7 +64,7 @@ impl Builder<'_> {
 
     fn enum_declaration(
         &mut self,
-        file: &PhpClassFile,
+        file: &ClassFile,
         enum_id: &EnumId,
         enumeration: &Enum,
     ) -> Result<Declaration, TargetFailure> {
@@ -87,7 +87,7 @@ impl Builder<'_> {
                 continue;
             }
 
-            let case = php_identifier(&segments, Role::EnumMember, None)?;
+            let case = identifier_of(self.input.rules, &segments, Role::EnumMember, None)?;
 
             if let Some((_, taken_by)) = cases
                 .iter()
@@ -126,7 +126,7 @@ impl Builder<'_> {
 
     fn object_declaration(
         &mut self,
-        file: &mut PhpClassFile,
+        file: &mut ClassFile,
         schema_id: &SchemaId,
         schema: &ObjectSchema,
     ) -> Result<Declaration, TargetFailure> {
@@ -142,7 +142,11 @@ impl Builder<'_> {
         for (index, property) in schema.properties.iter().enumerate() {
             let at = IrLocation::schema_location(schema_id.as_str())
                 .below(&["properties", &index.to_string()]);
-            let Some(member) = php_member_identifier(&property.name, property.code_name.as_ref())?
+            let Some(member) = member_identifier_of(
+                self.input.rules,
+                &property.name,
+                property.code_name.as_ref(),
+            )?
             else {
                 self.refusals.inconsistent(
                     "property.no-segment",

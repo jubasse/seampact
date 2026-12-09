@@ -4,8 +4,8 @@
 //! attribute can write is named in the class's comment, never refused.
 
 use seampact_code_model::{
-    ApiDeclaration, Argument, Attribute, DeclarationRole, Expression, Member, Parameter, exported,
-    instance, php_member_identifier,
+    ApiDeclaration, Argument, Attribute, DeclarationRole, Expression, Member, PHP, Parameter,
+    exported, instance, member_identifier_of,
 };
 use seampact_ir::{ContractIr, Property, Schema};
 use seampact_plan::target_options::RulesMode;
@@ -40,7 +40,8 @@ pub(crate) fn add_schema_constraints(
         };
 
         for property in &schema.properties {
-            let Some(member) = php_member_identifier(&property.name, property.code_name.as_ref())?
+            let Some(member) =
+                member_identifier_of(&PHP, &property.name, property.code_name.as_ref())?
             else {
                 continue;
             };

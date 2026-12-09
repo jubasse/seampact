@@ -1,10 +1,12 @@
 //! Python as the 1.x `printer.py` writes it for ruff: 4 spaces within 120 columns.
 
+use seampact_target::CodeLanguage;
+
 use crate::language_rules::{
-    AttributeSyntax, BlockSyntax, CodeLanguage, DeclarationSyntax, DocCommentSyntax,
-    EnumCaseSyntax, FileSyntax, ImportSyntax, Keywords, LanguageRules, ListSyntax, MethodSyntax,
-    ModifierSyntax, NullableSyntax, Operators, ParentSyntax, ReturnPosition, StringEscapes,
-    TypePosition, TypeSyntax,
+    AttributeSyntax, BlockSyntax, DeclarationSyntax, DocCommentSyntax, EnumCaseSyntax, FileSyntax,
+    ImportSyntax, Keywords, LanguageRules, ListSyntax, MethodSyntax, ModifierSyntax,
+    NullableSyntax, Operators, ParentSyntax, ReturnPosition, StringEscapes, TypePosition,
+    TypeSyntax,
 };
 
 /// Python: 4 spaces, 120 columns (`LINE_LENGTH` of `printer.py`), two blank lines between
@@ -16,6 +18,8 @@ pub const PYTHON: LanguageRules = LanguageRules {
     file: FileSyntax {
         opening: &[],
         namespace_keyword: None,
+        namespace_separator: '.',
+        extension: ".py",
     },
     declaration_gap: 2,
     declaration_blocks: BlockSyntax::Colon,

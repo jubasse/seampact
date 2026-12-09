@@ -1,7 +1,7 @@
 //! The steps every PHP target runs before it writes a file: the artefact switches, the forms the
 //! entry keeps and the refusals of the ones it does not generate.
 
-use seampact_code_model::ApiLayout;
+use seampact_code_model::{ApiLayout, PHP};
 use seampact_ir::ContractIr;
 use seampact_plan::Collected;
 use seampact_plan::server_forms::{KeptForms, KeptFormsRequest, Refusals, plan_kept_forms};
@@ -87,7 +87,7 @@ pub(crate) fn plan_layout(
     target: seampact_target::TargetId,
 ) -> Result<Collected<ApiLayout>, TargetFailure> {
     let mut refusals = Refusals::new(target);
-    let layout = ApiLayout::new(ir, namespace, kept, &mut refusals)?;
+    let layout = ApiLayout::new(ir, &PHP, namespace, kept, &mut refusals)?;
 
     Ok(Collected {
         plan: layout,

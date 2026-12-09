@@ -9,9 +9,11 @@ pub use code::{print_arguments, print_expression, print_statements, print_type_u
 
 use std::fmt::Write as _;
 
+use seampact_target::CodeLanguage;
+
 use crate::language_rules::{
-    BlockSyntax, CodeLanguage, DocCommentSyntax, EnumCaseSyntax, ImportSyntax, LanguageRules,
-    ModifierSyntax, ParentSyntax, ReturnPosition, ShortDocs, TypePosition, fits,
+    BlockSyntax, DocCommentSyntax, EnumCaseSyntax, ImportSyntax, LanguageRules, ModifierSyntax,
+    ParentSyntax, ReturnPosition, ShortDocs, TypePosition, fits,
 };
 use crate::tree::{
     Attribute, Constant, Declaration, DeclarationKind, EnumCase, Field, Import, ImportKind, Item,

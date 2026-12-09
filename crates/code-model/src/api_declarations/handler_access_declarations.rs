@@ -12,8 +12,8 @@ use crate::api_declarations::declaration_parts::{
 use crate::api_declarations::file_names::class_type;
 use crate::api_declarations::{Builder, DeclarationRole, OperationPart};
 use crate::api_layout::{OperationNames, identity_of};
-use crate::php_class_file::PhpClassFile;
-use crate::php_names::php_member_identifier;
+use crate::class_file::ClassFile;
+use crate::identifier_names::member_identifier_of;
 use crate::tree::{Method, TypeUse, Visibility};
 use crate::type_mapping::TypeMapping;
 
@@ -46,7 +46,7 @@ impl Builder<'_> {
     pub(crate) fn promote_handler_access(
         &self,
         constructor: &mut Constructor,
-        input_file: &mut PhpClassFile,
+        input_file: &mut ClassFile,
         operation: &Operation,
         names: &OperationNames,
     ) -> InputAccess {
@@ -123,7 +123,7 @@ impl Builder<'_> {
             return Ok(());
         };
 
-        let mut file = PhpClassFile::new(class);
+        let mut file = ClassFile::new(self.input.rules, class);
         let resolved_scope = class_type(&mut file, RESOLVED_SCOPE);
         let id = &operation.id;
         let mut declaration = final_readonly_class(
@@ -139,7 +139,7 @@ impl Builder<'_> {
         for (index, scope) in operation.scopes.iter().enumerate() {
             let scope_at = at.below(&["scopes", &index.to_string()]);
             let scope_name = scope.scope.as_str();
-            let Some(member) = php_member_identifier(scope_name, None)? else {
+            let Some(member) = member_identifier_of(self.input.rules, scope_name, None)? else {
                 self.refusals.inconsistent(
                     "scope.no-segment",
                     &format!("The scope '{scope_name}' yields no name segment"),

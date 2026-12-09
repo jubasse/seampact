@@ -2,7 +2,7 @@
 //! bundle registers itself, private constants and the names of a class and its constants.
 
 use seampact_code_model::{
-    ArrayEntry, ArrayLayout, Attribute, Constant, Expression, Method, Modifier, PhpClassFile,
+    ArrayEntry, ArrayLayout, Attribute, ClassFile, Constant, Expression, Method, Modifier,
     Statement, TypeUse, Visibility, call_on, class_constant, doc_lines, method, variable,
 };
 
@@ -12,7 +12,7 @@ const STRING_TYPE: &str = "string";
 /// `#[Exclude]`: an app's resource import, such as the skeleton's `App\: resource: '../src/'`,
 /// then skips the class, so its autowired definition never replaces the bundle's.
 #[must_use]
-pub fn exclude_attribute(file: &mut PhpClassFile) -> Attribute {
+pub fn exclude_attribute(file: &mut ClassFile) -> Attribute {
     Attribute {
         name: file.name(EXCLUDE_ATTRIBUTE),
         arguments: Vec::new(),
@@ -36,7 +36,7 @@ pub(super) fn private_constant(name: &str, doc: &str, value: Expression) -> Cons
 
 /// `Name::class`, the name as `file` writes it.
 #[must_use]
-pub fn class_name_of(file: &mut PhpClassFile, class_name: &str) -> Expression {
+pub fn class_name_of(file: &mut ClassFile, class_name: &str) -> Expression {
     let written = file.name(class_name);
 
     class_constant(&written)

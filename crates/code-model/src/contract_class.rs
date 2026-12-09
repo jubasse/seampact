@@ -15,9 +15,10 @@ use seampact_target::{
 use crate::api_declarations::declaration_parts::{class_declaration, public_constant};
 use crate::api_declarations::identity_declarations::{principal_properties, schemes_of};
 use crate::api_layout::ApiLayout;
-use crate::php_class_file::PhpClassFile;
-use crate::php_float::php_float_text;
-use crate::php_names::php_member_identifier;
+use crate::class_file::ClassFile;
+use crate::identifier_names::member_identifier_of;
+use crate::language_rules::LanguageRules;
+use crate::languages::php_float_text;
 use crate::tree::{ArrayEntry, ArrayLayout, Declaration, Expression, Member, Modifier};
 
 /// The IR members the runtime reads; the others stay out of the constant.
@@ -85,8 +86,8 @@ pub struct ContractClassInput<'run> {
 /// identifier exists for.
 pub fn contract_class_declaration(
     input: &ContractClassInput<'_>,
-) -> Result<(PhpClassFile, Declaration), TargetFailure> {
-    let file = PhpClassFile::new(&input.names.contract_class);
+) -> Result<(ClassFile, Declaration), TargetFailure> {
+    let file = ClassFile::new(input.layout.rules(), &input.names.contract_class);
     let api = input.ir.api.id.as_str();
     let mut declaration = class_declaration(
         file.short_name(),
@@ -234,7 +235,11 @@ fn schema_types(input: &ContractClassInput<'_>) -> Result<Expression, TargetFail
         let mut members = Vec::new();
 
         for property in &schema.properties {
-            let member = php_member_identifier(&property.name, property.code_name.as_ref())?;
+            let member = member_identifier_of(
+                input.layout.rules(),
+                &property.name,
+                property.code_name.as_ref(),
+            )?;
 
             members.push(ArrayEntry::keyed(
                 php_array_key(&property.name),
@@ -296,7 +301,7 @@ fn operation_types(input: &ContractClassInput<'_>) -> Result<Expression, TargetF
                     text(part),
                     map(vec![
                         ("class", text(class)),
-                        ("members", param_members(&params)?),
+                        ("members", param_members(input.layout.rules(), &params)?),
                     ]),
                 ));
             }
@@ -346,11 +351,11 @@ fn operation_id_text(operation: &Operation) -> &str {
     operation.id.as_str()
 }
 
-fn param_members(params: &[&Param]) -> Result<Expression, TargetFailure> {
+fn param_members(rules: &LanguageRules, params: &[&Param]) -> Result<Expression, TargetFailure> {
     let mut members = Vec::new();
 
     for param in params {
-        let member = php_member_identifier(&param.name, None)?;
+        let member = member_identifier_of(rules, &param.name, None)?;
 
         members.push(ArrayEntry::keyed(
             php_array_key(&param.name),
@@ -407,7 +412,7 @@ fn identity_types(input: &ContractClassInput<'_>) -> Result<Expression, TargetFa
         let mut schemes = Vec::new();
 
         for scheme in schemes_of(input.ir, input.kept, identity.as_str()) {
-            let member = php_member_identifier(scheme.as_str(), None)?;
+            let member = member_identifier_of(input.layout.rules(), scheme.as_str(), None)?;
 
             schemes.push(ArrayEntry::keyed(
                 php_array_key(scheme.as_str()),
@@ -415,7 +420,7 @@ fn identity_types(input: &ContractClassInput<'_>) -> Result<Expression, TargetFa
             ));
         }
 
-        let accessors = principal_accessors(input.ir, identity.as_str())?;
+        let accessors = principal_accessors(input.layout.rules(), input.ir, identity.as_str())?;
 
         let entry = map(vec![
             ("hook", text(&classes.hook)),
@@ -433,11 +438,16 @@ fn identity_types(input: &ContractClassInput<'_>) -> Result<Expression, TargetFa
 }
 
 // The accessor of each member of the identity's principal, by the member's wire name.
-fn principal_accessors(ir: &ContractIr, identity: &str) -> Result<Expression, TargetFailure> {
+fn principal_accessors(
+    rules: &LanguageRules,
+    ir: &ContractIr,
+    identity: &str,
+) -> Result<Expression, TargetFailure> {
     let mut accessors = Vec::new();
 
     for (property, _) in principal_properties(ir, identity) {
-        if let Some(accessor) = php_member_identifier(&property.name, property.code_name.as_ref())?
+        if let Some(accessor) =
+            member_identifier_of(rules, &property.name, property.code_name.as_ref())?
         {
             accessors.push(ArrayEntry::keyed(
                 php_array_key(&property.name),

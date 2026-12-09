@@ -5,8 +5,8 @@
 use std::collections::BTreeSet;
 
 use seampact_code_model::{
-    ArrayEntry, ArrayLayout, Expression, Import, ImportKind, Item, SourceFile, Statement, call_on,
-    class_constant, dumped, exported, function_call, short_name_of, static_call,
+    ArrayEntry, ArrayLayout, Expression, Import, ImportKind, Item, PHP, SourceFile, Statement,
+    call_on, class_constant, dumped, exported, function_call, short_name_of, static_call,
 };
 use seampact_ir::ContractIr;
 use seampact_plan::server_forms::{AccessKind, SEGMENT_REQUIREMENT};
@@ -59,8 +59,8 @@ pub(crate) fn routes_script(
         statements.push(Statement::Expression(route_statement(
             route,
             api_id,
-            short_name_of(access_class),
-            short_name_of(&kind_middleware_class),
+            short_name_of(&PHP, access_class),
+            short_name_of(&PHP, &kind_middleware_class),
         )));
     }
 
@@ -88,7 +88,7 @@ fn route_statement(
     kind_middleware: &str,
 ) -> Expression {
     let action = Expression::List(vec![
-        class_constant(short_name_of(&route.action.endpoints_class)),
+        class_constant(short_name_of(&PHP, &route.action.endpoints_class)),
         exported(&route.action.method_name),
     ]);
     let registered = static_call(
@@ -132,7 +132,7 @@ fn route_statement(
         chain = call_on(
             chain,
             "withoutMiddleware",
-            vec![class_constant(short_name_of(FORGERY_MIDDLEWARE))],
+            vec![class_constant(short_name_of(&PHP, FORGERY_MIDDLEWARE))],
         );
     }
 

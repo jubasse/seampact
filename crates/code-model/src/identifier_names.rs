@@ -1,4 +1,4 @@
-//! The PHP identifiers of IR names and wire names (ADR 0007 sections 4 and 5, PHP column).
+//! The identifiers of IR names and wire names in a language (ADR 0007 sections 4 and 5).
 
 use seampact_diagnostics::InternalError;
 use seampact_ir::Name as IrName;
@@ -6,37 +6,42 @@ use seampact_naming::{
     IdentifierOptions, Language, Name, NameSource, NamingError, Role, SegmentsOptions,
     SegmentsResult, identifier, segments_of,
 };
-use seampact_target::TargetFailure;
+use seampact_target::{CodeLanguage, TargetFailure};
 
-/// The PHP identifier of the name made of `segments`, its `role` and, for a response, its
-/// `status`.
+use crate::language_rules::LanguageRules;
+
+/// The identifier in `rules`' language of the name made of `segments`, its `role` and, for a
+/// response, its `status`.
 ///
 /// # Errors
 ///
 /// [`TargetFailure::Internal`] for a malformed name: the IR holds none, so it is a bug.
-pub fn php_identifier(
+pub fn identifier_of(
+    rules: &LanguageRules,
     segments: &[String],
     role: Role,
     status: Option<i64>,
 ) -> Result<String, TargetFailure> {
-    let written = checked_php_identifier(segments, role, status)
+    let written = checked_identifier_of(rules, segments, role, status)
         .map_err(|error| InternalError::new(error.to_string()))?;
     written.ok_or_else(|| {
         InternalError::new(format!(
-            "PHP has no identifier for the role {}.",
+            "{} has no identifier for the role {}.",
+            rules.language.display_name(),
             role.as_str()
         ))
         .into()
     })
 }
 
-/// The PHP identifier of a name, or the naming rule it breaks; `None` for a role PHP writes no
-/// identifier for. For a caller that refuses a malformed name instead of failing on it.
+/// The identifier of a name, or the naming rule it breaks; `None` for a role the language writes
+/// no identifier for. For a caller that refuses a malformed name instead of failing on it.
 ///
 /// # Errors
 ///
 /// [`NamingError`] for a malformed name.
-pub(crate) fn checked_php_identifier(
+pub(crate) fn checked_identifier_of(
+    rules: &LanguageRules,
     segments: &[String],
     role: Role,
     status: Option<i64>,
@@ -47,7 +52,19 @@ pub(crate) fn checked_php_identifier(
         status,
     };
 
-    identifier(&name, Language::Php, &IdentifierOptions::default())
+    identifier(
+        &name,
+        naming_language(rules.language),
+        &IdentifierOptions::default(),
+    )
+}
+
+fn naming_language(language: CodeLanguage) -> Language {
+    match language {
+        CodeLanguage::Php => Language::Php,
+        CodeLanguage::Python => Language::Python,
+        CodeLanguage::Java => Language::Java,
+    }
 }
 
 /// The member identifier of a wire name, or of its `code_name` when it has one; `None` when it
@@ -56,7 +73,8 @@ pub(crate) fn checked_php_identifier(
 /// # Errors
 ///
 /// [`TargetFailure::Internal`] for a malformed name.
-pub fn php_member_identifier(
+pub fn member_identifier_of(
+    rules: &LanguageRules,
     wire_name: &str,
     code_name: Option<&IrName>,
 ) -> Result<Option<String>, TargetFailure> {
@@ -69,7 +87,7 @@ pub fn php_member_identifier(
         return Ok(None);
     }
 
-    php_identifier(&segments, Role::Member, None).map(Some)
+    identifier_of(rules, &segments, Role::Member, None).map(Some)
 }
 
 /// The segments of a written name; none when it yields no segment.
@@ -88,6 +106,7 @@ mod tests {
     use seampact_ir::NameRole;
 
     use super::*;
+    use crate::PHP;
 
     fn segments(words: &[&str]) -> Vec<String> {
         words.iter().map(|word| (*word).to_owned()).collect()
@@ -96,19 +115,19 @@ mod tests {
     #[test]
     fn an_identifier_follows_the_role_and_escapes_a_reserved_word() {
         assert_eq!(
-            php_identifier(&segments(&["task", "list"]), Role::Schema, None).as_deref(),
+            identifier_of(&PHP, &segments(&["task", "list"]), Role::Schema, None).as_deref(),
             Ok("TaskList")
         );
         assert_eq!(
-            php_identifier(&segments(&["due", "date"]), Role::Member, None).as_deref(),
+            identifier_of(&PHP, &segments(&["due", "date"]), Role::Member, None).as_deref(),
             Ok("dueDate")
         );
         assert_eq!(
-            php_identifier(&segments(&["list"]), Role::Schema, None).as_deref(),
+            identifier_of(&PHP, &segments(&["list"]), Role::Schema, None).as_deref(),
             Ok("List_")
         );
         assert_eq!(
-            php_identifier(&segments(&["class"]), Role::Member, None).as_deref(),
+            identifier_of(&PHP, &segments(&["class"]), Role::Member, None).as_deref(),
             Ok("class")
         );
     }
@@ -116,11 +135,11 @@ mod tests {
     #[test]
     fn a_malformed_name_is_an_internal_failure() {
         assert!(matches!(
-            php_identifier(&segments(&["Bad Segment"]), Role::Member, None),
+            identifier_of(&PHP, &segments(&["Bad Segment"]), Role::Member, None),
             Err(TargetFailure::Internal(_))
         ));
         assert!(matches!(
-            php_identifier(&segments(&["ok"]), Role::Response, None),
+            identifier_of(&PHP, &segments(&["ok"]), Role::Response, None),
             Err(TargetFailure::Internal(_))
         ));
     }
@@ -134,18 +153,18 @@ mod tests {
         };
 
         assert_eq!(
-            php_member_identifier("deadline-date", Some(&code_name)),
+            member_identifier_of(&PHP, "deadline-date", Some(&code_name)),
             Ok(Some("dueOn".to_owned()))
         );
         assert_eq!(
-            php_member_identifier("deadline-date", None),
+            member_identifier_of(&PHP, "deadline-date", None),
             Ok(Some("deadlineDate".to_owned()))
         );
     }
 
     #[test]
     fn a_wire_name_without_a_segment_has_no_member_identifier() {
-        assert_eq!(php_member_identifier("$$", None), Ok(None));
-        assert_eq!(php_member_identifier("", None), Ok(None));
+        assert_eq!(member_identifier_of(&PHP, "$$", None), Ok(None));
+        assert_eq!(member_identifier_of(&PHP, "", None), Ok(None));
     }
 }

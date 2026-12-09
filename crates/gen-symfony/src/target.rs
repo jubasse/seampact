@@ -1,7 +1,7 @@
 //! The `symfony` target as the registry holds it: its framework row over the PHP server adapter.
 
 use seampact_code_model::ApiLayout;
-use seampact_code_model::{PhpClassFile, Statement};
+use seampact_code_model::{ClassFile, Statement};
 use seampact_family_php::{
     HandlerAccessPlacement, NativeAccessRelease, PHP_SERVER_RELEASES, PhpFramework,
     PhpFrameworkRow, PhpGenerateInput, PhpServer, PhpTargetIdioms, SYMFONY_RUNTIME,
@@ -10,7 +10,7 @@ use seampact_family_php::{
 use seampact_plan::server_forms::{Delivery, Refusals};
 use seampact_target::{BasePathRouting, Generated, TargetFailure, TargetId};
 
-use crate::flavour::{ClassFile, FlavourClaim, FlavourInput, SymfonyFlavour};
+use crate::flavour::{FlavourClaim, FlavourInput, GeneratedClass, SymfonyFlavour};
 use crate::generate::generate_with_flavour;
 use crate::php::InputRulesSupport;
 
@@ -70,7 +70,7 @@ fn claim_nothing(
     clippy::unnecessary_wraps,
     reason = "the plain flavour fills the fallible signature of a flavour function"
 )]
-fn add_no_files(_input: &FlavourInput<'_, ()>) -> Result<Vec<ClassFile>, TargetFailure> {
+fn add_no_files(_input: &FlavourInput<'_, ()>) -> Result<Vec<GeneratedClass>, TargetFailure> {
     Ok(Vec::new())
 }
 
@@ -79,7 +79,7 @@ fn add_no_files(_input: &FlavourInput<'_, ()>) -> Result<Vec<ClassFile>, TargetF
     reason = "the plain flavour fills the fallible signature of a flavour function"
 )]
 fn register_no_services(
-    _file: &mut PhpClassFile,
+    _file: &mut ClassFile,
     _input: &FlavourInput<'_, ()>,
 ) -> Result<Vec<Statement>, TargetFailure> {
     Ok(Vec::new())

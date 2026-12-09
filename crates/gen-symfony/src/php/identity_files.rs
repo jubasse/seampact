@@ -4,7 +4,7 @@
 //! autoconfigures or looks up, so one api never runs another's handlers, hooks or listener.
 
 use seampact_code_model::{
-    Argument, Attribute, Declaration, Expression, Modifier, PhpClassFile, TypeUse,
+    Argument, Attribute, ClassFile, Declaration, Expression, Modifier, PHP, TypeUse,
     api_interface_declaration, class_declaration, doc_lines,
 };
 use seampact_target::TargetFailure;
@@ -22,21 +22,24 @@ const ATTRIBUTE_TARGET: &str = "\\Attribute::TARGET_METHOD";
 /// [`TargetFailure::Internal`] for a runtime class the runtime lacks.
 pub(crate) fn api_identity_declarations(
     names: &SymfonyNames,
-) -> Result<Vec<(PhpClassFile, Declaration)>, TargetFailure> {
+) -> Result<Vec<(ClassFile, Declaration)>, TargetFailure> {
     let api = names.api_key();
     let mut declarations = vec![
         operation_attribute(names)?,
         api_interface_declaration(
+            &PHP,
             names.class_of(ClassRole::Decider)?,
             &names.runtime("Decider")?,
             &format!("A decider of api '{api}': implement it, with autoconfiguration on."),
         ),
         api_interface_declaration(
+            &PHP,
             names.class_of(ClassRole::ScopeResolver)?,
             &names.runtime("ScopeResolver")?,
             &format!("A scope resolver of api '{api}': implement it, with autoconfiguration on."),
         ),
         api_interface_declaration(
+            &PHP,
             names.class_of(ClassRole::UnexpectedErrorListener)?,
             &names.runtime("UnexpectedErrorListener")?,
             &format!(
@@ -47,7 +50,8 @@ pub(crate) fn api_identity_declarations(
 
     if let Some(input_rules) = names.input_rules() {
         declarations.push(api_interface_declaration(
-            input_rules,
+            &PHP,
+input_rules,
             &names.runtime("InputRules")?,
             &format!(
                 "The app's input rules of api '{api}', one class per operation and input part: implement it, with autoconfiguration on."
@@ -58,8 +62,8 @@ pub(crate) fn api_identity_declarations(
     Ok(declarations)
 }
 
-fn operation_attribute(names: &SymfonyNames) -> Result<(PhpClassFile, Declaration), TargetFailure> {
-    let mut file = PhpClassFile::new(names.class_of(ClassRole::OperationAttribute)?);
+fn operation_attribute(names: &SymfonyNames) -> Result<(ClassFile, Declaration), TargetFailure> {
+    let mut file = ClassFile::new(&PHP, names.class_of(ClassRole::OperationAttribute)?);
     let parent = file.type_name(&names.runtime("OperationMark")?);
     let mut declaration = class_declaration(
         file.short_name(),

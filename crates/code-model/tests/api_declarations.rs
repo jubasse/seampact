@@ -68,7 +68,7 @@ fn build(
         },
     )?;
     let mut refusals = Refusals::new(target);
-    let mut layout = ApiLayout::new(ir, NAMESPACE, &kept.plan, &mut refusals)?;
+    let mut layout = ApiLayout::new(ir, &PHP, NAMESPACE, &kept.plan, &mut refusals)?;
 
     if let Some(namespace) = identities_namespace {
         layout.claim_identities(ir, &kept.plan, namespace, &mut refusals)?;

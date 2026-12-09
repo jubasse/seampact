@@ -8,8 +8,7 @@ use indexmap::IndexMap;
 use seampact_code_model::{
     ApiDeclaration, ApiDeclarationsInput, BoundaryNames, ContractClassInput, PHP, PHP_TYPES,
     RouteHelpersInput, build_api_declarations, claim_route_helper_classes,
-    contract_class_declaration, php_member_identifier, print_source_file,
-    route_helper_declarations,
+    contract_class_declaration, member_identifier_of, print_source_file, route_helper_declarations,
 };
 use seampact_diagnostics::InternalError;
 use seampact_family_php::{
@@ -23,7 +22,7 @@ use seampact_target::{
 };
 
 use crate::convention::{ClassRole, plan_loader_routes};
-use crate::flavour::{ClassFile, FlavourClaim, FlavourInput, SymfonyFlavour};
+use crate::flavour::{FlavourClaim, FlavourInput, GeneratedClass, SymfonyFlavour};
 use crate::php::{
     BundleInput, InputConstraintInput, LoaderDefaults, PlacedOperation, SymfonyNames,
     access_table_declaration, add_schema_constraints, api_identity_declarations,
@@ -98,7 +97,7 @@ pub fn generate_with_flavour<Claimed>(
     found.extend(built.refusals);
     add_schema_constraints(&mut declarations, ir, options.rules)?;
 
-    let mut classes: Vec<ClassFile> = declarations
+    let mut classes: Vec<GeneratedClass> = declarations
         .into_iter()
         .map(
             |ApiDeclaration {
@@ -129,7 +128,7 @@ pub fn generate_with_flavour<Claimed>(
         .map(|placed| (placed.index, placed.operation))
         .collect();
     let routes = plan_loader_routes(&placed_in_ir, generate.mount, &mut route_refusals, |wire| {
-        php_member_identifier(wire, None)
+        member_identifier_of(&PHP, wire, None)
     })?;
 
     classes.push(route_loader_declaration(
@@ -234,7 +233,7 @@ pub fn generate_with_flavour<Claimed>(
 fn printed_files(
     names: &SymfonyNames,
     indent_spaces: usize,
-    classes: Vec<ClassFile>,
+    classes: Vec<GeneratedClass>,
 ) -> Result<Vec<GeneratedFile>, TargetFailure> {
     let rules = PHP.with_indent_width(indent_spaces);
     let root_namespace = names.layout.namespace().to_owned();

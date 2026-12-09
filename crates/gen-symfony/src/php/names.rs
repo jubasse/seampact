@@ -4,7 +4,7 @@
 //! identities. Two classes taking one name are refused by name.
 
 use indexmap::IndexMap;
-use seampact_code_model::{ApiLayout, short_name_of};
+use seampact_code_model::{ApiLayout, PHP, short_name_of};
 use seampact_diagnostics::InternalError;
 use seampact_family_php::{RuntimeClasses, SYMFONY_RUNTIME};
 use seampact_ir::{ContractIr, Operation};
@@ -90,7 +90,7 @@ impl SymfonyNames {
             };
             let constraint = format!(
                 "{symfony_namespace}\\{}{CONSTRAINT_SUFFIX}",
-                short_name_of(&operation_names.input)
+                short_name_of(&PHP, &operation_names.input)
             );
             let at = IrLocation::operation_location(kept_operation.index, operation.id.clone())
                 .below(&["name"]);

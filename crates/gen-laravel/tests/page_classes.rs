@@ -28,7 +28,7 @@ fn tasks_response_after(edit: impl FnOnce(&mut Value)) -> TestResult<String> {
         &LARAVEL,
         &GenerateRequest::new(&ir)
             .with_artefacts(&everything)
-            .with_psr4_namespace(Some("App\\Tasks")),
+            .with_output_namespace(Some("App\\Tasks")),
     )?;
     let path = generated
         .files

@@ -3,7 +3,7 @@
 
 use serde::Deserialize;
 
-use crate::{LinkKind, LinkStyle};
+use crate::{CodeLanguage, LinkKind, LinkStyle};
 
 /// The JSON of `spec/compatibility/matrix.json`, compiled in.
 const MATRIX_JSON: &str = include_str!("../../../packages/core/spec/compatibility/matrix.json");
@@ -50,8 +50,13 @@ pub enum CompatibilityKey {
     Server(&'static str),
     /// A `clientTargets` record, by its package.
     Client(&'static str),
-    /// A `phpTargets` record, by its Composer package.
-    Php(&'static str),
+    /// A native target's record (`phpTargets` for PHP), by its package manager's package.
+    Native {
+        /// The language the target generates.
+        language: CodeLanguage,
+        /// The package: the Composer package of a PHP target.
+        package: &'static str,
+    },
 }
 
 /// A first-party provider of a link kind.

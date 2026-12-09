@@ -15,8 +15,9 @@ use crate::api_declarations::declaration_parts::{
 };
 use crate::api_declarations::file_names::FileNames;
 use crate::api_layout::ApiLayout;
-use crate::php_class_file::{PhpClassFile, namespace_of};
-use crate::php_names::php_member_identifier;
+use crate::class_file::{ClassFile, namespace_of};
+use crate::identifier_names::member_identifier_of;
+use crate::language_rules::LanguageRules;
 use crate::tree::{
     Argument, Constant, Declaration, Expression, Member, Method, Modifier, Parameter, Statement,
     TypeUse, Visibility,
@@ -61,17 +62,18 @@ pub fn claim_route_helper_classes(
     contract_class: &str,
     refusals: &mut Refusals,
 ) -> RouteHelperClasses {
-    let namespace = namespace_of(contract_class).to_owned();
+    let namespace = namespace_of(layout.rules(), contract_class).to_owned();
+    let separator = layout.rules().file.namespace_separator;
     let api_type_name = layout.api_type_name().to_owned();
     let at = IrLocation::root().below(&["api", "name"]);
     let route_names = layout.claim(
-        &format!("{namespace}\\{api_type_name}{ROUTE_NAMES_SUFFIX}"),
+        &format!("{namespace}{separator}{api_type_name}{ROUTE_NAMES_SUFFIX}"),
         "the api's route names",
         &at,
         refusals,
     );
     let urls = layout.claim(
-        &format!("{namespace}\\{api_type_name}{URLS_SUFFIX}"),
+        &format!("{namespace}{separator}{api_type_name}{URLS_SUFFIX}"),
         "the api's URL builders",
         &at,
         refusals,
@@ -91,9 +93,9 @@ pub fn route_helper_declarations(
     classes: &RouteHelperClasses,
     input: &RouteHelpersInput<'_>,
     refusals: &mut Refusals,
-) -> Result<Vec<(PhpClassFile, Declaration)>, TargetFailure> {
+) -> Result<Vec<(ClassFile, Declaration)>, TargetFailure> {
     let api_id = input.ir.api.id.as_str();
-    let route_names_file = PhpClassFile::new(&classes.route_names);
+    let route_names_file = ClassFile::new(input.layout.rules(), &classes.route_names);
     let mut route_names = class_declaration(
         route_names_file.short_name(),
         vec![format!(
@@ -101,7 +103,7 @@ pub fn route_helper_declarations(
         )],
         vec![Modifier::Final],
     );
-    let mut urls_file = PhpClassFile::new(&classes.urls);
+    let mut urls_file = ClassFile::new(input.layout.rules(), &classes.urls);
     let mut urls = class_declaration(
         urls_file.short_name(),
         urls_doc(api_id),
@@ -183,7 +185,7 @@ fn constant_name(operation: &Operation) -> Result<String, TargetFailure> {
 
 // The static method building the operation's path, or `None` when the path is refused.
 fn url_method(
-    file: &mut PhpClassFile,
+    file: &mut ClassFile,
     method_name: &str,
     operation: &Operation,
     input: &RouteHelpersInput<'_>,
@@ -195,7 +197,7 @@ fn url_method(
         operation.id, input.mount, operation.path
     )];
     let wire_values = file.name(input.wire_values_class);
-    let variables = path_variables(operation)?;
+    let variables = path_variables(input.layout.rules(), operation)?;
     let variable_of = |wire_name: &str| {
         variables
             .iter()
@@ -251,7 +253,10 @@ fn url_method(
 }
 
 // Each path parameter's wire name with its argument name, `None` when the name yields none.
-fn path_variables(operation: &Operation) -> Result<Vec<(String, Option<String>)>, TargetFailure> {
+fn path_variables(
+    rules: &LanguageRules,
+    operation: &Operation,
+) -> Result<Vec<(String, Option<String>)>, TargetFailure> {
     operation
         .params
         .path
@@ -259,14 +264,14 @@ fn path_variables(operation: &Operation) -> Result<Vec<(String, Option<String>)>
         .map(|param| {
             Ok((
                 param.name.clone(),
-                php_member_identifier(&param.name, None)?,
+                member_identifier_of(rules, &param.name, None)?,
             ))
         })
         .collect()
 }
 
 fn path_parameter(
-    file: &mut PhpClassFile,
+    file: &mut ClassFile,
     variable: &str,
     ir_type: &IrTypeUse,
     input: &RouteHelpersInput<'_>,

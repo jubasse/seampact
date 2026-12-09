@@ -7,16 +7,13 @@
 mod api_declarations;
 mod api_interface;
 mod api_layout;
+mod class_file;
 mod contract_class;
 mod doc_comments;
+mod identifier_names;
 mod language_rules;
 mod languages;
 mod not_ported;
-mod php_class_file;
-mod php_float;
-mod php_names;
-mod php_syntax;
-mod php_types;
 mod printer;
 mod route_helpers;
 mod string_literal;
@@ -34,22 +31,21 @@ pub use api_declarations::{
 
 pub use api_interface::api_interface_declaration;
 pub use api_layout::{ApiLayout, IdentityClasses, OperationNames, identity_of};
+pub use class_file::{ClassFile, short_name_of};
 pub use contract_class::{BoundaryNames, ContractClassInput, contract_class_declaration};
 pub use doc_comments::doc_comment_of;
+pub use identifier_names::{identifier_of, member_identifier_of};
 pub use language_rules::{
-    AttributeSyntax, BlockSyntax, CodeLanguage, DeclarationSyntax, DocCommentSyntax,
-    EnumCaseSyntax, FileSyntax, GenericSyntax, ImportSyntax, Keywords, LanguageRules, ListSyntax,
-    MethodSyntax, ModifierSyntax, NullableSyntax, Operators, ParentSyntax, ReturnPosition,
-    ShortDocs, StringEscapes, TypePosition, TypeSyntax, fits,
+    AttributeSyntax, BlockSyntax, DeclarationSyntax, DocCommentSyntax, EnumCaseSyntax, FileSyntax,
+    GenericSyntax, ImportSyntax, Keywords, LanguageRules, ListSyntax, MethodSyntax, ModifierSyntax,
+    NullableSyntax, Operators, ParentSyntax, ReturnPosition, ShortDocs, StringEscapes,
+    TypePosition, TypeSyntax, fits,
 };
-pub use languages::{JAVA, PHP, PHP_TYPES, PYTHON};
-pub use php_class_file::{PhpClassFile, short_name_of};
-pub use php_names::{php_identifier, php_member_identifier};
-pub use php_syntax::{
-    call_on, class_constant, dumped, exported, function_call, index_of, instance, member_of,
-    named_argument, static_call, static_member, variable,
+pub use languages::{
+    JAVA, PHP, PHP_TYPES, PYTHON, call_on, class_constant, dumped, exported, function_call,
+    index_of, instance, member_of, named_argument, php_doc_type, php_param_doc_line,
+    php_param_type, php_property_type, static_call, static_member, variable,
 };
-pub use php_types::{php_doc_type, php_param_doc_line, php_param_type, php_property_type};
 pub use printer::{
     print_arguments, print_expression, print_source_file, print_statements, print_type_use,
 };

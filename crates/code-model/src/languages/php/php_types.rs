@@ -114,19 +114,19 @@ mod tests {
     use serde_json::json;
 
     use super::*;
-    use crate::{PHP_TYPES, PhpClassFile};
+    use crate::{ClassFile, PHP, PHP_TYPES};
 
     const TASK_CLASS: &str = "App\\Schemas\\Task";
 
     /// The names of an app: `Task` and `Status` classes, claimed in one file.
     struct AppNames {
-        file: PhpClassFile,
+        file: ClassFile,
     }
 
     impl AppNames {
         fn for_class(class_name: &str) -> Self {
             Self {
-                file: PhpClassFile::new(class_name),
+                file: ClassFile::new(&PHP, class_name),
             }
         }
     }

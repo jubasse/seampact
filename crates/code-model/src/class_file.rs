@@ -1,19 +1,20 @@
-//! The class names one generated PHP file writes, and the `use` lines they need.
+//! The class names one generated file writes, and the import lines they need.
 
 use std::collections::HashMap;
 
+use crate::language_rules::LanguageRules;
 use crate::tree::{Declaration, Import, ImportKind, Item, SourceFile};
 
-const NAMESPACE_SEPARATOR: char = '\\';
-const PHP_FILE_EXTENSION: &str = ".php";
-
-/// One generated PHP file holding one class-like type: its namespace and the `use` lines its
-/// names need.
+/// One generated file holding one class-like type: its namespace and the import lines its names
+/// need.
 ///
 /// A short name belongs to the first class written with it, the type itself first; a later class
 /// with that short name stays fully qualified, so a written name never changes meaning.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct PhpClassFile {
+pub struct ClassFile {
+    // What separates the segments of a qualified name, and the extension of the file's path.
+    separator: char,
+    extension: &'static str,
     class_name: String,
     namespace: String,
     short_name: String,
@@ -25,18 +26,22 @@ pub struct PhpClassFile {
     function_uses: Vec<String>,
 }
 
-impl PhpClassFile {
-    /// The file of the class `class_name`, fully qualified without a leading backslash.
+impl ClassFile {
+    /// The file of the class `class_name` in `rules`' language, fully qualified without a leading
+    /// separator.
     #[must_use]
-    pub fn new(class_name: &str) -> Self {
-        let short_name = short_name_of(class_name).to_owned();
+    pub fn new(rules: &LanguageRules, class_name: &str) -> Self {
+        let separator = rules.file.namespace_separator;
+        let short_name = short_name_after(separator, class_name).to_owned();
         let mut taken = HashMap::new();
 
         taken.insert(short_name.to_ascii_lowercase(), class_name.to_owned());
 
         Self {
+            separator,
+            extension: rules.file.extension,
             class_name: class_name.to_owned(),
-            namespace: namespace_of(class_name).to_owned(),
+            namespace: namespace_after(separator, class_name).to_owned(),
             short_name,
             taken,
             uses: Vec::new(),
@@ -66,23 +71,23 @@ impl PhpClassFile {
     /// free, claimed for the rest of the file (imported from another namespace), else the fully
     /// qualified name.
     pub fn name(&mut self, class_name: &str) -> String {
-        let key = short_name_of(class_name).to_ascii_lowercase();
+        let key = self.short_name_of(class_name).to_ascii_lowercase();
 
         let Some(claimed_by) = self.taken.get(&key) else {
             self.taken.insert(key, class_name.to_owned());
 
-            if namespace_of(class_name) != self.namespace {
-                self.add_use(class_name.trim_start_matches(NAMESPACE_SEPARATOR), None);
+            if namespace_after(self.separator, class_name) != self.namespace {
+                self.add_use(class_name.trim_start_matches(self.separator), None);
             }
 
-            return short_name_of(class_name).to_owned();
+            return self.short_name_of(class_name).to_owned();
         };
 
         if claimed_by.eq_ignore_ascii_case(class_name) {
-            return short_name_of(claimed_by).to_owned();
+            return self.short_name_of(claimed_by).to_owned();
         }
 
-        qualified(class_name)
+        self.qualified(class_name)
     }
 
     /// The prefix to write before the names of `namespace` in this file's code: `alias`, imported
@@ -93,10 +98,7 @@ impl PhpClassFile {
 
         let Some(claimed_by) = self.taken.get(&key) else {
             self.taken.insert(key, namespace.to_owned());
-            self.add_use(
-                namespace.trim_start_matches(NAMESPACE_SEPARATOR),
-                Some(alias),
-            );
+            self.add_use(namespace.trim_start_matches(self.separator), Some(alias));
 
             return alias.to_owned();
         };
@@ -105,11 +107,11 @@ impl PhpClassFile {
             return alias.to_owned();
         }
 
-        qualified(namespace)
+        self.qualified(namespace)
     }
 
     /// `class_name` as a type declaration writes it (a parameter, return, extended or implemented
-    /// type): [`PhpClassFile::name`], and a class below the file's own namespace that stays
+    /// type): [`ClassFile::name`], and a class below the file's own namespace that stays
     /// qualified is written relative to it (`Schemas\Task`), as Nette simplifies a type.
     pub fn type_name(&mut self, class_name: &str) -> String {
         let written = self.name(class_name);
@@ -122,11 +124,11 @@ impl PhpClassFile {
     /// as Nette prints a type it has no `use` for.
     #[must_use]
     pub fn unimported_type_name(&self, class_name: &str) -> String {
-        self.relative_type(qualified(class_name))
+        self.relative_type(self.qualified(class_name))
     }
 
     fn relative_type(&self, written: String) -> String {
-        let Some(qualified_name) = written.strip_prefix(NAMESPACE_SEPARATOR) else {
+        let Some(qualified_name) = written.strip_prefix(self.separator) else {
             return written;
         };
 
@@ -134,7 +136,7 @@ impl PhpClassFile {
             return written;
         }
 
-        let namespace_prefix = format!("{}{NAMESPACE_SEPARATOR}", self.namespace);
+        let namespace_prefix = format!("{}{}", self.namespace, self.separator);
 
         match strip_prefix_ignore_case(qualified_name, &namespace_prefix) {
             Some(relative) => relative.to_owned(),
@@ -144,7 +146,7 @@ impl PhpClassFile {
 
     /// Imports the function `function`, as `use function`, once.
     pub fn use_function(&mut self, function: &str) {
-        let imported = function.trim_start_matches(NAMESPACE_SEPARATOR);
+        let imported = function.trim_start_matches(self.separator);
 
         if !self.function_uses.iter().any(|known| known == imported) {
             self.function_uses.push(imported.to_owned());
@@ -157,14 +159,14 @@ impl PhpClassFile {
     pub fn imports(&self) -> Vec<Import> {
         let mut sorted: Vec<&(String, String)> = self.uses.iter().collect();
 
-        sorted.sort_by_key(|(_, imported)| imported.replace(NAMESPACE_SEPARATOR, " "));
+        sorted.sort_by_key(|(_, imported)| imported.replace(self.separator, " "));
 
         sorted
             .into_iter()
             .filter(|(alias, imported)| !self.is_in_own_namespace(alias, imported))
             .map(|(alias, imported)| Import {
                 path: imported.clone(),
-                alias: (short_name_of(imported) != alias).then(|| alias.clone()),
+                alias: (self.short_name_of(imported) != alias).then(|| alias.clone()),
                 kind: ImportKind::Class,
             })
             .collect()
@@ -204,11 +206,12 @@ impl PhpClassFile {
     #[must_use]
     pub fn path(&self, root_namespace: &str) -> Option<String> {
         let below_root = self.class_name.strip_prefix(root_namespace)?;
-        let relative = below_root.strip_prefix(NAMESPACE_SEPARATOR)?;
+        let relative = below_root.strip_prefix(self.separator)?;
 
         Some(format!(
-            "{}{PHP_FILE_EXTENSION}",
-            relative.replace(NAMESPACE_SEPARATOR, "/")
+            "{}{}",
+            relative.replace(self.separator, "/"),
+            self.extension
         ))
     }
 
@@ -225,7 +228,7 @@ impl PhpClassFile {
     }
 
     fn add_use(&mut self, imported: &str, alias: Option<&str>) {
-        let alias = alias.unwrap_or_else(|| short_name_of(imported));
+        let alias = alias.unwrap_or_else(|| self.short_name_of(imported));
 
         match self.uses.iter_mut().find(|(known, _)| known == alias) {
             Some(existing) => imported.clone_into(&mut existing.1),
@@ -238,27 +241,49 @@ impl PhpClassFile {
         let resolved = if self.namespace.is_empty() {
             alias.to_owned()
         } else {
-            format!("{}{NAMESPACE_SEPARATOR}{alias}", self.namespace)
+            format!("{}{}{alias}", self.namespace, self.separator)
         };
 
         resolved.eq_ignore_ascii_case(imported)
     }
+
+    fn short_name_of<'name>(&self, class_name: &'name str) -> &'name str {
+        short_name_after(self.separator, class_name)
+    }
+
+    // The name written from the root, with the separator before it.
+    fn qualified(&self, name: &str) -> String {
+        format!(
+            "{}{}",
+            self.separator,
+            name.trim_start_matches(self.separator)
+        )
+    }
 }
 
-/// The namespace of `class_name`: what precedes its last backslash, empty when it has none.
+/// The namespace of `class_name` in `rules`' language: what precedes its last separator, empty
+/// when it has none.
 #[must_use]
-pub(crate) fn namespace_of(class_name: &str) -> &str {
+pub(crate) fn namespace_of<'name>(rules: &LanguageRules, class_name: &'name str) -> &'name str {
+    namespace_after(rules.file.namespace_separator, class_name)
+}
+
+/// The short name of `class_name` in `rules`' language: what follows its last separator, the whole
+/// name when it has none.
+#[must_use]
+pub fn short_name_of<'name>(rules: &LanguageRules, class_name: &'name str) -> &'name str {
+    short_name_after(rules.file.namespace_separator, class_name)
+}
+
+fn namespace_after(separator: char, class_name: &str) -> &str {
     class_name
-        .rsplit_once(NAMESPACE_SEPARATOR)
+        .rsplit_once(separator)
         .map_or("", |(namespace, _)| namespace)
 }
 
-/// The short name of `class_name`: what follows its last backslash, the whole name when it has
-/// none.
-#[must_use]
-pub fn short_name_of(class_name: &str) -> &str {
+fn short_name_after(separator: char, class_name: &str) -> &str {
     class_name
-        .rsplit_once(NAMESPACE_SEPARATOR)
+        .rsplit_once(separator)
         .map_or(class_name, |(_, short)| short)
 }
 
@@ -272,18 +297,16 @@ fn strip_prefix_ignore_case<'name>(name: &'name str, prefix: &str) -> Option<&'n
     None
 }
 
-fn qualified(name: &str) -> String {
-    format!(
-        "{NAMESPACE_SEPARATOR}{}",
-        name.trim_start_matches(NAMESPACE_SEPARATOR)
-    )
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::PHP;
 
     const FIELD: &str = "Seampact\\Hooks\\Field";
+
+    fn file_of(class_name: &str) -> ClassFile {
+        ClassFile::new(&PHP, class_name)
+    }
 
     fn import(path: &str) -> Import {
         Import {
@@ -295,7 +318,7 @@ mod tests {
 
     #[test]
     fn a_free_short_name_is_imported() {
-        let mut file = PhpClassFile::new("App\\Schemas\\Task");
+        let mut file = file_of("App\\Schemas\\Task");
 
         assert_eq!(file.name(FIELD), "Field");
         assert_eq!(file.imports(), vec![import(FIELD)]);
@@ -303,7 +326,7 @@ mod tests {
 
     #[test]
     fn a_type_declaration_is_the_short_name_of_an_imported_class() {
-        let mut file = PhpClassFile::new("App\\Symfony\\TasksRouteLoader");
+        let mut file = file_of("App\\Symfony\\TasksRouteLoader");
         let loader = "Symfony\\Component\\Config\\Loader\\Loader";
 
         assert_eq!(file.type_name(loader), "Loader");
@@ -312,7 +335,7 @@ mod tests {
 
     #[test]
     fn a_type_declaration_below_the_own_namespace_is_written_relative_to_it() {
-        let mut file = PhpClassFile::new("App\\Api\\Task");
+        let mut file = file_of("App\\Api\\Task");
 
         assert_eq!(file.type_name("App\\Api\\Schemas\\Task"), "Schemas\\Task");
         assert_eq!(file.type_name("App\\Other\\Task"), "\\App\\Other\\Task");
@@ -320,7 +343,7 @@ mod tests {
 
     #[test]
     fn a_same_namespace_class_keeps_its_short_name_from_a_later_import() {
-        let mut file = PhpClassFile::new("App\\Schemas\\Task");
+        let mut file = file_of("App\\Schemas\\Task");
 
         assert_eq!(file.name("App\\Schemas\\Field"), "Field");
         assert_eq!(file.name(FIELD), "\\Seampact\\Hooks\\Field");
@@ -329,7 +352,7 @@ mod tests {
 
     #[test]
     fn a_same_namespace_class_after_an_import_of_its_short_name_stays_qualified() {
-        let mut file = PhpClassFile::new("App\\Schemas\\Task");
+        let mut file = file_of("App\\Schemas\\Task");
 
         assert_eq!(file.name(FIELD), "Field");
         assert_eq!(file.name("App\\Schemas\\Field"), "\\App\\Schemas\\Field");
@@ -337,7 +360,7 @@ mod tests {
 
     #[test]
     fn the_types_own_short_name_is_never_imported() {
-        let mut file = PhpClassFile::new("App\\Schemas\\Field");
+        let mut file = file_of("App\\Schemas\\Field");
 
         assert_eq!(file.name(FIELD), "\\Seampact\\Hooks\\Field");
         assert_eq!(file.imports(), Vec::new());
@@ -345,7 +368,7 @@ mod tests {
 
     #[test]
     fn a_name_is_the_same_short_name_each_time_and_case_does_not_tell_two_names_apart() {
-        let mut file = PhpClassFile::new("App\\Schemas\\Task");
+        let mut file = file_of("App\\Schemas\\Task");
 
         assert_eq!(file.name(FIELD), "Field");
         assert_eq!(file.name(FIELD), "Field");
@@ -355,8 +378,8 @@ mod tests {
 
     #[test]
     fn a_global_class_is_imported_from_a_namespaced_file_and_not_from_the_global_one() {
-        let mut namespaced = PhpClassFile::new("App\\Task");
-        let mut global = PhpClassFile::new("Task");
+        let mut namespaced = file_of("App\\Task");
+        let mut global = file_of("Task");
 
         assert_eq!(namespaced.name("DateTimeImmutable"), "DateTimeImmutable");
         assert_eq!(namespaced.imports(), vec![import("DateTimeImmutable")]);
@@ -366,7 +389,7 @@ mod tests {
 
     #[test]
     fn imports_are_sorted_with_backslashes_read_as_spaces() {
-        let mut file = PhpClassFile::new("App\\Task");
+        let mut file = file_of("App\\Task");
 
         file.name("Vendor\\Zeta\\Zed");
         file.name("Vendor\\Alpha\\Beta\\Deep");
@@ -392,7 +415,7 @@ mod tests {
 
     #[test]
     fn a_namespace_alias_is_imported_once_and_a_taken_alias_stays_qualified() {
-        let mut file = PhpClassFile::new("App\\Task");
+        let mut file = file_of("App\\Task");
 
         assert_eq!(file.alias("Vendor\\Routing", "Routing"), "Routing");
         assert_eq!(file.alias("Vendor\\Routing", "Routing"), "Routing");
@@ -413,7 +436,7 @@ mod tests {
 
     #[test]
     fn the_path_follows_the_namespace_below_the_root() {
-        let file = PhpClassFile::new("App\\Tasks\\Schemas\\Field");
+        let file = file_of("App\\Tasks\\Schemas\\Field");
 
         assert_eq!(
             file.path("App\\Tasks").as_deref(),

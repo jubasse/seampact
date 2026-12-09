@@ -23,6 +23,7 @@ mod link_set;
 mod local_bundle;
 mod merged_documents;
 mod native_docs_document;
+mod output_namespaces;
 mod planned_document;
 mod planned_entry;
 mod psr4_namespaces;

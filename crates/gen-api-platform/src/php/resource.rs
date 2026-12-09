@@ -4,10 +4,10 @@
 //! generated processor with its own request handling off.
 
 use seampact_code_model::{
-    ArrayEntry, ArrayLayout, Attribute, Expression, Modifier, PhpClassFile, class_constant,
+    ArrayEntry, ArrayLayout, Attribute, ClassFile, Expression, Modifier, PHP, class_constant,
     class_declaration, doc_lines, exported, instance, named_argument,
 };
-use seampact_gen_symfony::{ClassFile, FlavourInput, inline};
+use seampact_gen_symfony::{FlavourInput, GeneratedClass, inline};
 use seampact_ir::Operation;
 use seampact_target::TargetFailure;
 
@@ -27,7 +27,7 @@ const LINK: &str = "ApiPlatform\\Metadata\\Link";
 /// [`TargetFailure::Internal`] for an operation with no processor or no API Platform class.
 pub(crate) fn resource_declarations(
     input: &FlavourInput<'_, ApiPlatformPlacement>,
-) -> Result<Vec<ClassFile>, TargetFailure> {
+) -> Result<Vec<GeneratedClass>, TargetFailure> {
     input
         .claimed
         .groups()
@@ -38,8 +38,8 @@ pub(crate) fn resource_declarations(
 fn resource_declaration(
     input: &FlavourInput<'_, ApiPlatformPlacement>,
     group: &ResourceGroup,
-) -> Result<ClassFile, TargetFailure> {
-    let mut file = PhpClassFile::new(&group.resource_class);
+) -> Result<GeneratedClass, TargetFailure> {
+    let mut file = ClassFile::new(&PHP, &group.resource_class);
     let operations: Vec<&Operation> = input
         .operations
         .iter()
@@ -91,7 +91,7 @@ fn resource_declaration(
 
 fn operation_expression(
     input: &FlavourInput<'_, ApiPlatformPlacement>,
-    file: &mut PhpClassFile,
+    file: &mut ClassFile,
     operation: &ResourceOperation,
 ) -> Result<Expression, TargetFailure> {
     let class_name = file.name(operation.operation_class);
@@ -137,7 +137,7 @@ fn switch_entry(switch: &OperationSwitch) -> ArrayEntry {
 }
 
 // A link per placeholder; the Link class is imported even for an operation without one.
-fn uri_variables(file: &mut PhpClassFile, operation: &ResourceOperation) -> Vec<ArrayEntry> {
+fn uri_variables(file: &mut ClassFile, operation: &ResourceOperation) -> Vec<ArrayEntry> {
     let link = file.name(LINK);
     let resource = file.short_name().to_owned();
 

@@ -5,7 +5,8 @@ use seampact_family_php::{
     API_PLATFORM_RUNTIME, PhpFramework, PhpFrameworkRow, PhpGenerateInput, PhpServer,
 };
 use seampact_gen_symfony::{
-    ClassFile, FlavourInput, InputRulesSupport, SYMFONY_ROW, SymfonyFlavour, generate_with_flavour,
+    FlavourInput, GeneratedClass, InputRulesSupport, SYMFONY_ROW, SymfonyFlavour,
+    generate_with_flavour,
 };
 use seampact_target::{Generated, TargetFailure, TargetId};
 
@@ -51,7 +52,7 @@ fn generate_api_platform(input: &PhpGenerateInput<'_>) -> Result<Generated, Targ
 // The reply decorator, a resource per endpoints interface and a processor per operation.
 fn api_platform_files(
     input: &FlavourInput<'_, ApiPlatformPlacement>,
-) -> Result<Vec<ClassFile>, TargetFailure> {
+) -> Result<Vec<GeneratedClass>, TargetFailure> {
     let mut files = vec![reply_decorator_declaration(input)?];
 
     files.extend(resource_declarations(input)?);

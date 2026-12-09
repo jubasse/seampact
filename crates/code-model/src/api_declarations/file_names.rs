@@ -3,7 +3,7 @@
 use seampact_ir::{EnumId, SchemaId};
 
 use crate::api_layout::ApiLayout;
-use crate::php_class_file::PhpClassFile;
+use crate::class_file::ClassFile;
 use crate::tree::TypeUse;
 use crate::type_mapping::TypeNames;
 
@@ -11,11 +11,11 @@ use crate::type_mapping::TypeNames;
 /// each class written in the file claimed in it.
 pub(crate) struct FileNames<'file> {
     layout: &'file ApiLayout,
-    file: &'file mut PhpClassFile,
+    file: &'file mut ClassFile,
 }
 
 impl<'file> FileNames<'file> {
-    pub(crate) fn new(layout: &'file ApiLayout, file: &'file mut PhpClassFile) -> Self {
+    pub(crate) fn new(layout: &'file ApiLayout, file: &'file mut ClassFile) -> Self {
         Self { layout, file }
     }
 }
@@ -42,11 +42,11 @@ impl TypeNames for FileNames<'_> {
 /// file's namespace lets Nette print it, so the file claims no name.
 pub(crate) struct UnimportedNames<'file> {
     layout: &'file ApiLayout,
-    file: &'file PhpClassFile,
+    file: &'file ClassFile,
 }
 
 impl<'file> UnimportedNames<'file> {
-    pub(crate) fn new(layout: &'file ApiLayout, file: &'file PhpClassFile) -> Self {
+    pub(crate) fn new(layout: &'file ApiLayout, file: &'file ClassFile) -> Self {
         Self { layout, file }
     }
 }
@@ -74,6 +74,6 @@ impl TypeNames for UnimportedNames<'_> {
 }
 
 /// The type a declaration of the file writes for `class_name`, claimed in the file.
-pub(crate) fn class_type(file: &mut PhpClassFile, class_name: &str) -> TypeUse {
+pub(crate) fn class_type(file: &mut ClassFile, class_name: &str) -> TypeUse {
     TypeUse::named(&file.type_name(class_name))
 }
