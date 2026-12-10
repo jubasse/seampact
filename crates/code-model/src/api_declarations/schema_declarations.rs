@@ -116,6 +116,7 @@ impl Builder<'_> {
         }
 
         Ok(Declaration {
+            permits: Vec::new(),
             kind: DeclarationKind::Enum {
                 backing: Some(TypeUse::named(ENUM_BACKING_TYPE)),
             },

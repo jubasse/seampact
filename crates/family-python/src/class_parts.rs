@@ -22,6 +22,7 @@ pub(crate) fn class_declaration(
         modifiers: Vec::new(),
         extends: bases,
         implements: Vec::new(),
+        permits: Vec::new(),
         members,
     }
 }
@@ -77,6 +78,8 @@ pub(crate) fn method(
         modifiers: Vec::new(),
         parameters,
         returns: Some(returns),
+        throws: Vec::new(),
+        default_value: None,
         body,
     }
 }

@@ -91,7 +91,11 @@ pub fn member_identifier_of(
 }
 
 /// The segments of a written name; none when it yields no segment.
-pub(crate) fn split_wire_name(wire_name: &str) -> Result<Vec<String>, TargetFailure> {
+///
+/// # Errors
+///
+/// [`TargetFailure::Internal`] for a name the naming rules cannot split.
+pub fn split_wire_name(wire_name: &str) -> Result<Vec<String>, TargetFailure> {
     let split = segments_of(wire_name, NameSource::Name, &SegmentsOptions::default())
         .map_err(|error| InternalError::new(error.to_string()))?;
 

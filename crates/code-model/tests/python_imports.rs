@@ -24,6 +24,7 @@ fn empty_class() -> Item {
         modifiers: Vec::new(),
         extends: Vec::new(),
         implements: Vec::new(),
+        permits: Vec::new(),
         members: Vec::new(),
     })
 }

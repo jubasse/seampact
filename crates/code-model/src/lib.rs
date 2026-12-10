@@ -11,6 +11,7 @@ mod class_file;
 mod contract_class;
 mod contract_facts;
 mod doc_comments;
+mod expression_builders;
 mod identifier_names;
 mod language_rules;
 mod languages;
@@ -39,7 +40,10 @@ pub use contract_facts::{
     identity_of, is_signed, principal_schema, schemes_of, type_identifier,
 };
 pub use doc_comments::doc_comment_of;
-pub use identifier_names::{identifier_of, member_identifier_of};
+pub use expression_builders::{
+    call_on, function_call, instance, member_of, named_argument, static_call, static_member,
+};
+pub use identifier_names::{identifier_of, member_identifier_of, split_wire_name};
 pub use language_rules::{
     AttributeSyntax, BlockSyntax, DeclarationSyntax, DocCommentSyntax, EnumCaseSyntax, FileSyntax,
     GenericSyntax, ImportSyntax, Keywords, LanguageRules, ListSyntax, MethodSyntax, ModifierSyntax,
@@ -47,10 +51,10 @@ pub use language_rules::{
     TypePosition, TypeSyntax, fits,
 };
 pub use languages::{
-    JAVA, PHP, PHP_TYPES, PYTHON, call_on, class_constant, dumped, exported, function_call,
-    index_of, instance, member_of, named_argument, php_doc_type, php_param_doc_line,
-    php_param_type, php_property_type, python_import_groups, python_local_imports, static_call,
-    static_member, variable,
+    JAVA, JAVA_TYPES, JavaFile, JavaTypeMapper, PHP, PHP_TYPES, PYTHON, Presence, RecordComponent,
+    boxed, class_constant, dumped, exported, index_of, is_decimal, java_classes, php_doc_type,
+    php_param_doc_line, php_param_type, php_property_type, python_import_groups,
+    python_local_imports, record_members, redacted_to_string, variable,
 };
 pub use printer::{
     print_arguments, print_expression, print_source_file, print_statements, print_type_use,
@@ -65,4 +69,4 @@ pub use tree::{
     InterpolatedPart, Item, LogicalOperator, MatchArm, Member, Method, Modifier, Parameter,
     SourceFile, Statement, TypeUse, Visibility,
 };
-pub use type_mapping::{TypeMapping, TypeNames, map_type_use};
+pub use type_mapping::{TypeMapping, TypeNames, is_nullable, map_type_use};

@@ -78,7 +78,7 @@ pub(crate) fn or_null(type_use: TypeUse, types: &TypeMapping) -> TypeUse {
     match type_use {
         TypeUse::Nullable(_) => type_use,
         TypeUse::Named { ref name, .. } if name == types.opaque => type_use,
-        plain @ TypeUse::Named { .. } => plain.nullable(),
+        plain @ (TypeUse::Named { .. } | TypeUse::Annotated { .. }) => plain.nullable(),
     }
 }
 
@@ -87,12 +87,13 @@ pub(crate) fn or_null(type_use: TypeUse, types: &TypeMapping) -> TypeUse {
 pub(crate) fn without_null(type_use: TypeUse) -> TypeUse {
     match type_use {
         TypeUse::Nullable(inner) => *inner,
-        plain @ TypeUse::Named { .. } => plain,
+        plain @ (TypeUse::Named { .. } | TypeUse::Annotated { .. }) => plain,
     }
 }
 
 /// Whether the use itself admits null; an opaque value admits it without being nullable.
-fn is_nullable(type_use: &IrTypeUse) -> bool {
+#[must_use]
+pub fn is_nullable(type_use: &IrTypeUse) -> bool {
     let Ok(known) = KnownTypeUseRef::try_from(type_use) else {
         return false;
     };

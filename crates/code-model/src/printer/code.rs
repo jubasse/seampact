@@ -8,7 +8,7 @@ use crate::language_rules::{BlockSyntax, LanguageRules, ListSyntax, NullableSynt
 use crate::languages::python_data_text;
 use crate::printer::lines::Lines;
 use crate::printer::php_forms::print_array;
-use crate::printer::print_parameter;
+use crate::printer::{attribute_text, print_parameter};
 use crate::string_literal::{php_exported_string, string_literal};
 use crate::tree::{
     Argument, BinaryOperator, Closure, ClosureBody, Expression, InterpolatedPart, LogicalOperator,
@@ -222,13 +222,7 @@ pub(crate) fn print_expression_at(
         Expression::Boolean(true) => keywords.true_literal.to_owned(),
         Expression::Boolean(false) => keywords.false_literal.to_owned(),
         Expression::Null => keywords.null.to_owned(),
-        Expression::Member { target, name } => {
-            format!(
-                "{}{}{name}",
-                print_expression(target, rules),
-                operators.member
-            )
-        }
+        Expression::Member { target, name } => print_member(target, name, rules),
         Expression::StaticMember { class, name } => {
             format!("{class}{}{name}", operators.static_member)
         }
@@ -281,11 +275,10 @@ pub(crate) fn print_expression_at(
             print_expression(value, rules),
             print_expression(fallback, rules)
         ),
-        Expression::Concat(parts) => parts
-            .iter()
-            .map(|part| print_expression(part, rules))
-            .collect::<Vec<_>>()
-            .join(" . "),
+        Expression::MethodReference { target, name } => {
+            format!("{}::{name}", print_expression(target, rules))
+        }
+        Expression::Concat(parts) => print_concat(parts, rules),
         Expression::InstanceOf { value, class } => {
             format!("{} instanceof {class}", print_expression(value, rules))
         }
@@ -300,6 +293,62 @@ pub(crate) fn print_expression_at(
         Expression::Match { subject, arms } => print_match(subject, arms, rules),
         Expression::NewOnePerLine { class, arguments } => {
             print_new_one_per_line(class, arguments, rules)
+        }
+        Expression::ContinuedCall { callee, arguments } => {
+            print_continued_call(callee, arguments, rules)
+        }
+    }
+}
+
+/// `target.name`, the member operator being the language's.
+fn print_member(target: &Expression, name: &str, rules: &LanguageRules) -> String {
+    format!(
+        "{}{}{name}",
+        print_expression(target, rules),
+        rules.operators.member
+    )
+}
+
+/// `callee(first,` then each other argument on its own line, `)` after the last.
+fn print_continued_call(
+    callee: &Expression,
+    arguments: &[Argument],
+    rules: &LanguageRules,
+) -> String {
+    let printed: Vec<String> = arguments
+        .iter()
+        .map(|argument| print_arguments(std::slice::from_ref(argument), rules))
+        .collect();
+
+    format!(
+        "{}({})",
+        print_expression(callee, rules),
+        printed.join(",\n")
+    )
+}
+
+/// Java's `name -> value`, `(a, b) -> value` or `name -> { ... }`.
+fn print_lambda(closure: &Closure, rules: &LanguageRules) -> String {
+    let names: Vec<&str> = closure
+        .parameters
+        .iter()
+        .map(|parameter| parameter.name.as_str())
+        .collect();
+    let parameters = match names.as_slice() {
+        [only] => (*only).to_owned(),
+        _ => format!("({})", names.join(", ")),
+    };
+
+    match &closure.body {
+        ClosureBody::Value(value) => {
+            format!("{parameters} -> {}", print_expression(value, rules))
+        }
+        ClosureBody::Statements(statements) => {
+            let mut lines = Lines::new(rules);
+
+            push_statements(&mut lines, statements, 1);
+
+            format!("{parameters} -> {{\n{}}}", lines.into_text())
         }
     }
 }
@@ -324,6 +373,10 @@ fn print_logical(
 
 /// `static fn (parameters): returns => value`, or `function (parameters): returns { ... }`.
 fn print_closure(closure: &Closure, rules: &LanguageRules) -> String {
+    if rules.language == CodeLanguage::Java {
+        return print_lambda(closure, rules);
+    }
+
     let parameters: Vec<String> = closure
         .parameters
         .iter()
@@ -513,6 +566,20 @@ fn one_per_line_value(argument: &Argument, rules: &LanguageRules) -> String {
     python_data_text(value, rules, rules.indent_width, name_width, 1)
 }
 
+/// Strings joined by what the language joins them with: Java's `+`, PHP's `.`.
+fn print_concat(parts: &[Expression], rules: &LanguageRules) -> String {
+    let joiner = match rules.language {
+        CodeLanguage::Java => " + ",
+        CodeLanguage::Php | CodeLanguage::Python => " . ",
+    };
+    let parts: Vec<String> = parts
+        .iter()
+        .map(|part| print_expression(part, rules))
+        .collect();
+
+    parts.join(joiner)
+}
+
 /// An operand of a test, a negation or a binary operation: in parentheses when it is itself
 /// one of those.
 fn operand(expression: &Expression, rules: &LanguageRules) -> String {
@@ -640,6 +707,31 @@ pub fn print_type_use(type_use: &TypeUse, rules: &LanguageRules) -> String {
             }
             _ => name.clone(),
         },
+        TypeUse::Annotated { attributes, inner } => {
+            let annotations: Vec<String> = attributes
+                .iter()
+                .map(|attribute| attribute_text(attribute, rules))
+                .collect();
+
+            let annotations = annotations.join(" ");
+
+            // A qualified name takes its annotations before its last word: `a.b. @A C`.
+            if let TypeUse::Named { name, arguments } = inner.as_ref()
+                && let Some((qualifier, simple_name)) = name.rsplit_once('.')
+            {
+                let simple = TypeUse::Named {
+                    name: simple_name.to_owned(),
+                    arguments: arguments.clone(),
+                };
+
+                return format!(
+                    "{qualifier}. {annotations} {}",
+                    print_type_use(&simple, rules)
+                );
+            }
+
+            format!("{annotations} {}", print_type_use(inner, rules))
+        }
         TypeUse::Nullable(inner) => {
             let inner = print_type_use(inner, rules);
 

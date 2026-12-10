@@ -205,6 +205,8 @@ impl Builder<'_> {
             }
 
             interface_methods.push(Method {
+                throws: Vec::new(),
+                default_value: None,
                 body: None,
                 ..accessor_method(&member, Vec::new(), interface_type)
             });

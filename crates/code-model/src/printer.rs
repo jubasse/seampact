@@ -2,6 +2,7 @@
 //! (no blank-line or width rule of its own).
 
 mod code;
+mod java_forms;
 mod lines;
 mod php_forms;
 
@@ -20,6 +21,7 @@ use crate::tree::{
     Member, Method, Modifier, Parameter, SourceFile, TypeUse, Visibility,
 };
 use code::{print_expression_at, push_statements};
+use java_forms::push_java_declaration;
 use lines::Lines;
 
 const PYTHON_SIBLING_PREFIX: &str = ".";
@@ -63,6 +65,9 @@ pub fn print_source_file(file: &SourceFile, rules: &LanguageRules) -> String {
         push_section_gap(&mut lines, gap);
 
         match item {
+            Item::Declaration(declaration) if rules.language == CodeLanguage::Java => {
+                push_java_declaration(&mut lines, declaration, 0, None);
+            }
             Item::Declaration(declaration) => push_declaration(&mut lines, declaration, 0),
             Item::Function(function) => push_method(&mut lines, None, function, 0),
             Item::Script(statements) => push_statements(&mut lines, statements, 0),
@@ -210,7 +215,7 @@ fn declaration_header(declaration: &Declaration, rules: &LanguageRules) -> Strin
     let mut words = modifier_words(declaration.visibility, &declaration.modifiers, rules);
     let keyword = match declaration.kind {
         DeclarationKind::Class => syntax.class,
-        DeclarationKind::Interface => syntax.interface,
+        DeclarationKind::Interface | DeclarationKind::AnnotationType => syntax.interface,
         DeclarationKind::Record => syntax.record,
         DeclarationKind::Enum { .. } => syntax.enumeration,
     };
@@ -368,6 +373,7 @@ fn push_members(
 
                 push_enum_case(lines, case, depth, is_last, has_members_after);
             }
+            Member::Declaration(nested) => push_declaration(lines, nested, depth),
         }
 
         if is_property_run
@@ -803,6 +809,8 @@ fn modifier_words(
         Modifier::Abstract => "abstract",
         Modifier::Readonly => "readonly",
         Modifier::Static => "static",
+        Modifier::Sealed => "sealed",
+        Modifier::Transient => "transient",
     };
     // `final` and `abstract` come before the visibility, `static` and `readonly` after it.
     let (before, after): (Vec<&Modifier>, Vec<&Modifier>) = modifiers
@@ -859,7 +867,7 @@ fn declaration_attribute_text(attribute: &Attribute, rules: &LanguageRules) -> S
     )
 }
 
-fn attribute_text(attribute: &Attribute, rules: &LanguageRules) -> String {
+pub(crate) fn attribute_text(attribute: &Attribute, rules: &LanguageRules) -> String {
     let syntax = rules.attributes;
 
     format!(
