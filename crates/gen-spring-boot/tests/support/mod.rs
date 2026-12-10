@@ -4,7 +4,7 @@
 
 use std::fs;
 
-use seampact_code_model::{JAVA, print_source_file};
+use seampact_code_model::{JAVA, identity_of, principal_schema, print_source_file};
 use seampact_gen_spring_boot::{GeneratedType, SpringLayout};
 use seampact_ir::ContractIr;
 use seampact_plan::server_forms::{KeptForms, KeptFormsRequest, Refusals, plan_kept_forms};
@@ -28,7 +28,7 @@ pub struct Reference {
 
 pub fn reference() -> TestResult<Reference> {
     let ir = reference_ir("tasks")?;
-    let kept = plan_kept_forms(
+    let mut kept = plan_kept_forms(
         &ir,
         &KeptFormsRequest {
             target: TARGET,
@@ -36,6 +36,21 @@ pub fn reference() -> TestResult<Reference> {
         },
     )?
     .plan;
+
+    // The Spring target also keeps the principal schema of each identity a kept operation reads,
+    // which the shared plan leaves to the PHP identity module.
+    for kept_operation in &kept.operations {
+        let principal = ir
+            .operations
+            .get(kept_operation.index)
+            .and_then(identity_of)
+            .and_then(|identity| principal_schema(&ir, identity))
+            .cloned();
+
+        if let Some(schema) = principal.filter(|schema| !kept.objects.contains(schema)) {
+            kept.objects.push(schema);
+        }
+    }
 
     Ok(Reference { ir, kept })
 }

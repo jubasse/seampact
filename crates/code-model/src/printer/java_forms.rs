@@ -36,14 +36,6 @@ struct Segment {
     text: String,
 }
 
-/// Whether a list may wrap right after its opening parenthesis (a method's parameters) or only
-/// after a comma (a record's components).
-#[derive(Clone, Copy, PartialEq, Eq)]
-enum OpeningWrap {
-    Allowed,
-    Never,
-}
-
 /// The modifiers a Java interface or annotation type gives its members, which `JavaPoet` leaves
 /// out when it writes them.
 #[derive(Clone, Copy)]
@@ -114,14 +106,7 @@ pub(crate) fn push_java_declaration(
 
         lines.push(
             depth,
-            &wrap_segments(
-                &format!("{head}("),
-                segments,
-                &tail,
-                OpeningWrap::Never,
-                depth,
-                rules,
-            ),
+            &wrap_segments(&format!("{head}("), segments, &tail, depth, rules),
         );
     } else {
         lines.push(depth, &format!("{head}{tail}"));
@@ -211,11 +196,26 @@ fn record_components(declaration: &Declaration, rules: &LanguageRules) -> Vec<St
             let annotated = field
                 .type_use
                 .clone()
-                .map(|type_use| type_use.annotated(field.attributes.clone()));
+                .map(|type_use| annotated_after(&field.attributes, type_use));
 
             typed_name(&field.name, annotated.as_ref(), rules)
         })
         .collect()
+}
+
+// The component's own annotations come before the ones its type carries, as `JavaPoet` writes a
+// parameter's annotations before its type's.
+fn annotated_after(attributes: &[Attribute], type_use: TypeUse) -> TypeUse {
+    match type_use {
+        TypeUse::Annotated {
+            attributes: type_attributes,
+            inner,
+        } => TypeUse::Annotated {
+            attributes: [attributes, type_attributes.as_slice()].concat(),
+            inner,
+        },
+        plain => plain.annotated(attributes.to_vec()),
+    }
 }
 
 fn typed_name(name: &str, type_use: Option<&TypeUse>, rules: &LanguageRules) -> String {
@@ -515,14 +515,7 @@ fn method_header(
         .unwrap_or_default();
     let ending = format!("{default_clause}{closing}");
 
-    wrap_segments(
-        &prefix,
-        segments,
-        &ending,
-        OpeningWrap::Allowed,
-        depth,
-        rules,
-    )
+    wrap_segments(&prefix, segments, &ending, depth, rules)
 }
 
 fn parameter_text(parameter: &Parameter, rules: &LanguageRules) -> String {
@@ -572,7 +565,6 @@ fn wrap_segments(
     prefix: &str,
     mut segments: Vec<Segment>,
     ending: &str,
-    opening_wrap: OpeningWrap,
     depth: usize,
     rules: &LanguageRules,
 ) -> String {
@@ -589,13 +581,12 @@ fn wrap_segments(
 
     last.text.push_str(ending);
 
-    for (index, segment) in segments.iter().enumerate() {
-        let may_wrap = index > 0 || opening_wrap == OpeningWrap::Allowed;
+    for segment in &segments {
         let width = segment.text.chars().count();
         let separator_width = segment.separator.chars().count();
         let overflows = column + separator_width + width > rules.line_width;
 
-        if may_wrap && overflows {
+        if overflows {
             text.push('\n');
             text.push_str(&continuation);
 

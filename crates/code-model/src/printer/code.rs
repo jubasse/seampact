@@ -713,7 +713,24 @@ pub fn print_type_use(type_use: &TypeUse, rules: &LanguageRules) -> String {
                 .map(|attribute| attribute_text(attribute, rules))
                 .collect();
 
-            format!("{} {}", annotations.join(" "), print_type_use(inner, rules))
+            let annotations = annotations.join(" ");
+
+            // A qualified name takes its annotations before its last word: `a.b. @A C`.
+            if let TypeUse::Named { name, arguments } = inner.as_ref()
+                && let Some((qualifier, simple_name)) = name.rsplit_once('.')
+            {
+                let simple = TypeUse::Named {
+                    name: simple_name.to_owned(),
+                    arguments: arguments.clone(),
+                };
+
+                return format!(
+                    "{qualifier}. {annotations} {}",
+                    print_type_use(&simple, rules)
+                );
+            }
+
+            format!("{annotations} {}", print_type_use(inner, rules))
         }
         TypeUse::Nullable(inner) => {
             let inner = print_type_use(inner, rules);
