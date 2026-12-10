@@ -1,3 +1,19 @@
 //! The `spring-boot` target: per api, the records of the schemas and operations, the sealed
 //! results, the exceptions, the endpoints interfaces, the composed annotations, the Spring
 //! Security beans and the contract table, printed through the Java rules of the code model.
+
+mod contract_exceptions;
+mod java_declarations;
+mod java_file_names;
+mod member_names;
+mod schema_types;
+mod spring_layout;
+
+pub use contract_exceptions::{contract_exception, contract_exception_base};
+pub use java_file_names::{GeneratedType, JavaFileNames};
+pub use member_names::MemberNames;
+pub use schema_types::{enum_type, generated_record, object_record, redaction_type};
+pub use spring_layout::{
+    ApiClasses, IdentityRequestClasses, OperationClasses, Packages, RUNTIME_PACKAGE, SpringLayout,
+    runtime_class,
+};

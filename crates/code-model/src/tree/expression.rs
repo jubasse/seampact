@@ -161,6 +161,14 @@ pub enum Expression {
         /// The constructor's arguments.
         arguments: Vec<Argument>,
     },
+    /// A call whose arguments after the first each start a line, at the statement's own indent:
+    /// Java's `String.join("", "a",` over lines, for a text kept in chunks.
+    ContinuedCall {
+        /// The called function.
+        callee: Box<Expression>,
+        /// The arguments, the first on the call's line.
+        arguments: Vec<Argument>,
+    },
 }
 
 /// A PHP closure.

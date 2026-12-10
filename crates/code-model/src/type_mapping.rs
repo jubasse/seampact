@@ -92,7 +92,8 @@ pub(crate) fn without_null(type_use: TypeUse) -> TypeUse {
 }
 
 /// Whether the use itself admits null; an opaque value admits it without being nullable.
-pub(crate) fn is_nullable(type_use: &IrTypeUse) -> bool {
+#[must_use]
+pub fn is_nullable(type_use: &IrTypeUse) -> bool {
     let Ok(known) = KnownTypeUseRef::try_from(type_use) else {
         return false;
     };

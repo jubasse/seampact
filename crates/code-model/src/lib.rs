@@ -43,7 +43,7 @@ pub use doc_comments::doc_comment_of;
 pub use expression_builders::{
     call_on, function_call, instance, member_of, named_argument, static_call, static_member,
 };
-pub use identifier_names::{identifier_of, member_identifier_of};
+pub use identifier_names::{identifier_of, member_identifier_of, split_wire_name};
 pub use language_rules::{
     AttributeSyntax, BlockSyntax, DeclarationSyntax, DocCommentSyntax, EnumCaseSyntax, FileSyntax,
     GenericSyntax, ImportSyntax, Keywords, LanguageRules, ListSyntax, MethodSyntax, ModifierSyntax,
@@ -69,4 +69,4 @@ pub use tree::{
     InterpolatedPart, Item, LogicalOperator, MatchArm, Member, Method, Modifier, Parameter,
     SourceFile, Statement, TypeUse, Visibility,
 };
-pub use type_mapping::{TypeMapping, TypeNames, map_type_use};
+pub use type_mapping::{TypeMapping, TypeNames, is_nullable, map_type_use};
