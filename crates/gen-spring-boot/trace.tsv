@@ -1,0 +1,69 @@
+src/contract_exceptions.rs#contract_exception_base	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractExceptions.kt#ContractExceptions.baseType
+src/contract_exceptions.rs#contract_exception	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractExceptions.kt#ContractExceptions.exceptionType
+src/contract_exceptions.rs#serial_version_constant	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractExceptions.kt#ContractExceptions.serialVersionField
+src/contract_exceptions.rs#abstract_accessor	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractExceptions.kt#ContractExceptions.abstractAccessor
+src/contract_exceptions.rs#constant_accessor	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractExceptions.kt#ContractExceptions.constant
+src/contract_table.rs#contract_table_type	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractTableType.kt#contractTableType
+src/contract_table.rs#contract_table	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractTableType.kt#contractTable
+src/contract_table.rs#settings_object	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractTableType.kt#settings
+src/contract_table.rs#fingerprint_headers	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractTableType.kt#fingerprintHeaders
+src/contract_table.rs#without_tooling_members	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractTableType.kt#withoutToolingMembers
+src/contract_table.rs#is_fingerprinted	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractTableType.kt#isFingerprinted
+src/handler_types.rs#endpoints_types	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerTypes.kt#endpointsTypes
+src/handler_types.rs#composed_annotation	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerTypes.kt#composedAnnotation
+src/handler_types.rs#attribute_method	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerTypes.kt#attribute
+src/handler_types.rs#request_method	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerTypes.kt#requestMethod
+src/spring_pattern.rs#spring_pattern	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerTypes.kt#springPattern
+src/spring_pattern.rs#with_controls_escaped	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerTypes.kt#withControlsEscaped
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerTypes.kt#refusePath	skip: the refusal is added where spring_pattern refuses the segment
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt#javaIdentifier	merged: ../code-model/src/identifier_names.rs#identifier_of
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt#memberIdentifier	merged: ../code-model/src/identifier_names.rs#member_identifier_of
+src/spring_layout.rs#runtime_class	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt#JavaLayout.runtime
+src/spring_layout.rs#schema_class	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt#JavaLayout.schemaClass
+src/spring_layout.rs#enum_class	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt#JavaLayout.enumClass
+src/spring_layout.rs#error_class	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt#JavaLayout.errorClass
+src/spring_layout.rs#error_arm	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt#JavaLayout.errorArm
+src/spring_layout.rs#operation	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt#JavaLayout.operation
+src/spring_layout.rs#identity	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt#JavaLayout.identity
+src/spring_layout.rs#principal_class	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt#JavaLayout.principalClass
+src/spring_layout.rs#operation_classes_of	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt#JavaLayout.operationNamesOf
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt#JavaLayout.endpointsOwner	merged: ../code-model/src/contract_facts.rs#endpoints_owner
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt#JavaLayout.typeIdentifier	merged: ../code-model/src/contract_facts.rs#type_identifier
+src/spring_layout.rs#claim	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt#JavaLayout.claim
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt#identityOf	merged: ../code-model/src/contract_facts.rs#identity_of
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt#credentialSchemes	skip: read only by the authenticate request builders, ported with them
+../code-model/src/languages/java/java_types.rs#of	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt#Presence.of
+../code-model/src/languages/java/java_types.rs#member_type	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt#TypeMapper.memberType
+../code-model/src/languages/java/java_types.rs#schema_reference	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt#TypeMapper.schemaReference
+../code-model/src/languages/java/java_types.rs#required	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt#TypeMapper.required
+../code-model/src/languages/java/java_types.rs#value_type	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt#TypeMapper.valueType
+../code-model/src/languages/java/java_types.rs#array_type	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt#TypeMapper.arrayType
+../code-model/src/languages/java/java_types.rs#scalar_type	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt#TypeMapper.scalarType
+../code-model/src/languages/java/java_types.rs#bound_annotations	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt#TypeMapper.boundAnnotations
+../code-model/src/languages/java/java_types.rs#bound	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt#TypeMapper.bound
+../code-model/src/languages/java/java_types.rs#whole_literal	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt#TypeMapper.wholeLiteral
+../code-model/src/languages/java/java_types.rs#is_decimal	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt#TypeUse.isDecimal
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt#TypeUse.isSensitive	merged: ../plan/src/server_forms/redacted_members.rs#is_sensitive
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt#TypeUse.isNullable	merged: ../code-model/src/type_mapping.rs#is_nullable
+../code-model/src/languages/java/record_components.rs#record_members	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt#recordConstructor
+../code-model/src/languages/java/record_components.rs#redacted_to_string	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt#redactedToString
+src/operation_types.rs#input_types	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/OperationTypes.kt#OperationTypes.inputTypes
+src/operation_types.rs#scopes_record	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/OperationTypes.kt#OperationTypes.scopesType
+src/operation_types.rs#param_components	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/OperationTypes.kt#OperationTypes.paramComponents
+src/operation_types.rs#result_types	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/OperationTypes.kt#OperationTypes.resultTypes
+src/operation_types.rs#page_item_type	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/OperationTypes.kt#OperationTypes.pageItemType
+src/operation_types.rs#response_body	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/OperationTypes.kt#OperationTypes.responseBody
+src/operation_types.rs#errors_type	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/OperationTypes.kt#OperationTypes.errorsType
+../code-model/src/languages/java/java_types.rs#boxed	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/OperationTypes.kt#TypeName.boxedArgument
+src/schema_types.rs#object_record	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SchemaTypes.kt#objectRecord
+src/schema_types.rs#generated_record	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SchemaTypes.kt#generatedRecord
+src/schema_types.rs#enum_type	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SchemaTypes.kt#enumType
+src/schema_types.rs#redaction_type	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SchemaTypes.kt#redactionType
+src/member_names.rs#claim	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SchemaTypes.kt#MemberNames.claim
+src/security_types.rs#security_matchers_class	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt#JavaLayout.securityMatchers
+src/security_types.rs#security_configuration_class	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt#JavaLayout.securityConfiguration
+src/security_types.rs#security_types	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt#securityTypes
+src/security_types.rs#matchers_type	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt#matchersType
+src/security_types.rs#matcher_kinds_of	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt#accessKindsOf
+src/security_types.rs#security_configuration_type	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt#securityConfigurationType
+src/security_types.rs#bean_method	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt#securityBean

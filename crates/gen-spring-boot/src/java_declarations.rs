@@ -2,7 +2,7 @@
 
 use seampact_code_model::{
     Argument, Attribute, Declaration, DeclarationKind, Expression, Method, Modifier, Statement,
-    TypeUse, Visibility, class_declaration, java_classes,
+    TypeUse, Visibility, class_declaration, java_classes, named_argument,
 };
 
 /// A public type of `kind` named `name`, with no member yet.
@@ -34,6 +34,12 @@ pub fn override_annotation() -> Attribute {
 #[must_use]
 pub fn value_annotation(name: &str, value: Expression) -> Attribute {
     annotation(name, vec![Argument::positional(value)])
+}
+
+/// An annotation with a single member `member`, written with its name.
+#[must_use]
+pub fn member_annotation(name: &str, member: &str, value: Expression) -> Attribute {
+    annotation(name, vec![named_argument(member, value)])
 }
 
 /// A method with a visibility, modifiers, a return type and a body, and nothing else yet.
