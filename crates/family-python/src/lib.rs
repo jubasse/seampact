@@ -11,6 +11,7 @@ mod matrix_row;
 mod module_imports;
 mod operation_layout;
 mod operation_types;
+mod placement_lines;
 mod pydantic_forms;
 mod pydantic_layout;
 mod python_names;
@@ -28,6 +29,10 @@ pub use input_schemas::{
 pub use matrix_row::{MATRIX_ROW_MISSING, refuse_missing_matrix_row};
 pub use operation_layout::{OperationTypeNames, OperationTypesLayout, RequestAddition};
 pub use operation_types::{OperationTypesInput, operation_types_module};
+pub use placement_lines::{
+    add_operation_call, credentials_types, operation_types_arguments, tuple_literal,
+    unexpected_error_listener,
+};
 pub use pydantic_forms::refuse_unserved_forms;
 pub use pydantic_layout::api_layout;
 pub use python_names::{ApiNames, api_names, member_identifier, part_attributes};
