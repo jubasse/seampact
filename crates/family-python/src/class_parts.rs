@@ -1,8 +1,8 @@
 //! The small pieces of a Python class the operation types are built from.
 
 use seampact_code_model::{
-    Attribute, Constant, Declaration, DeclarationKind, Expression, Field, Member, Method, Modifier,
-    Parameter, Statement, TypeUse,
+    Argument, Attribute, Constant, Declaration, DeclarationKind, Expression, Field, Member, Method,
+    Modifier, Parameter, Statement, TypeUse,
 };
 
 /// A class named `name` with its docstring line, decorators, bases and members.
@@ -111,4 +111,20 @@ pub(crate) fn python_repr(value: &str) -> String {
     }
 
     format!("'{}'", escaped.replace('\'', "\\'"))
+}
+
+/// The type `name` applied to `arguments`, such as `list[str]`.
+pub(crate) fn generic(name: &str, arguments: Vec<TypeUse>) -> TypeUse {
+    TypeUse::Named {
+        name: name.to_owned(),
+        arguments,
+    }
+}
+
+/// A call of the function `callee` with positional `arguments`.
+pub(crate) fn call(callee: &str, arguments: Vec<Expression>) -> Expression {
+    Expression::Call {
+        callee: Box::new(Expression::Name(callee.to_owned())),
+        arguments: arguments.into_iter().map(Argument::positional).collect(),
+    }
 }
