@@ -78,7 +78,9 @@ pub(crate) fn or_null(type_use: TypeUse, types: &TypeMapping) -> TypeUse {
     match type_use {
         TypeUse::Nullable(_) => type_use,
         TypeUse::Named { ref name, .. } if name == types.opaque => type_use,
-        plain @ (TypeUse::Named { .. } | TypeUse::Annotated { .. }) => plain.nullable(),
+        plain @ (TypeUse::Named { .. }
+        | TypeUse::Annotated { .. }
+        | TypeUse::WithMetadata { .. }) => plain.nullable(),
     }
 }
 
@@ -87,7 +89,9 @@ pub(crate) fn or_null(type_use: TypeUse, types: &TypeMapping) -> TypeUse {
 pub(crate) fn without_null(type_use: TypeUse) -> TypeUse {
     match type_use {
         TypeUse::Nullable(inner) => *inner,
-        plain @ (TypeUse::Named { .. } | TypeUse::Annotated { .. }) => plain,
+        plain @ (TypeUse::Named { .. }
+        | TypeUse::Annotated { .. }
+        | TypeUse::WithMetadata { .. }) => plain,
     }
 }
 

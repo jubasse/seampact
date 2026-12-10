@@ -84,6 +84,17 @@ pub enum Expression {
     /// A dictionary with one entry per line and a trailing comma: `{"a": B, "c": D}` laid out
     /// as ruff keeps a dictionary with a magic trailing comma (Python).
     DictionaryOnePerLine(Vec<(Expression, Expression)>),
+    /// A Python tuple: `(a, b)`, `(a,)` for one item, `()` for none.
+    Tuple(Vec<Expression>),
+    /// A call that Python's formatter splits over lines when it does not fit one (Python).
+    SplitCall {
+        /// What is called.
+        callee: Box<Expression>,
+        /// The arguments, each on one line unless it is itself a split call or a dictionary.
+        arguments: Vec<Argument>,
+        /// How the call splits.
+        split: CallSplit,
+    },
     // The forms below are PHP's: no other language builds them, and a printer under another
     // language's rules writes them the PHP way.
     /// A number written as given, such as the text of a PHP float (`1.5`, `1.0E+25`).
@@ -264,6 +275,15 @@ pub enum ArrayLayout {
     /// `key => value,` with its integer key written, then `)`. Its values are scalars, since
     /// `var_export` writes a nested array differently.
     Exported,
+}
+
+/// How a [`Expression::SplitCall`] splits when it does not fit one line.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum CallSplit {
+    /// The arguments hugged on one indented line when they fit there, else one per line.
+    HugOrExplode,
+    /// One argument per line, with a trailing comma.
+    Explode,
 }
 
 /// An argument of a call, a creation or an attribute; named when `name` is present.

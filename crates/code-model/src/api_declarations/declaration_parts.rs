@@ -300,7 +300,7 @@ fn may_be_null(parameter: &Parameter) -> bool {
     match &parameter.type_use {
         Some(TypeUse::Nullable(_)) => true,
         Some(TypeUse::Named { name, .. }) => name == MIXED_TYPE,
-        Some(TypeUse::Annotated { .. }) | None => false,
+        Some(TypeUse::Annotated { .. } | TypeUse::WithMetadata { .. }) | None => false,
     }
 }
 

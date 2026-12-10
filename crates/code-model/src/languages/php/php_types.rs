@@ -83,6 +83,7 @@ pub fn php_doc_type(type_use: &TypeUse, types: &TypeMapping) -> String {
             format!("{written_name}<{}>", written_arguments.join(", "))
         }
         TypeUse::Annotated { inner, .. } => php_doc_type(inner, types),
+        TypeUse::WithMetadata { base, .. } => php_doc_type(base, types),
         TypeUse::Nullable(inner) => {
             let doc = php_doc_type(inner, types);
 

@@ -2,6 +2,8 @@
 
 use crate::tree::Attribute;
 
+use crate::tree::Expression;
+
 /// A written type: a name with its type arguments, or a nullable type.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum TypeUse {
@@ -21,6 +23,16 @@ pub enum TypeUse {
         attributes: Vec<Attribute>,
         /// The annotated type.
         inner: Box<TypeUse>,
+    },
+    /// A type with metadata, `typing.Annotated[base, metadata...]` in Python: a language
+    /// without it prints the base alone.
+    WithMetadata {
+        /// The written name of the annotation type, such as `_typing.Annotated`.
+        name: String,
+        /// The annotated type.
+        base: Box<TypeUse>,
+        /// The metadata, each written as an expression.
+        metadata: Vec<Expression>,
     },
 }
 

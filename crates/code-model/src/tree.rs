@@ -11,7 +11,7 @@ pub use declaration::{
     Parameter, Visibility,
 };
 pub use expression::{
-    Argument, ArrayEntry, ArrayLayout, BinaryOperator, Closure, ClosureBody, Expression,
+    Argument, ArrayEntry, ArrayLayout, BinaryOperator, CallSplit, Closure, ClosureBody, Expression,
     InterpolatedPart, LogicalOperator, MatchArm,
 };
 pub use statement::Statement;
