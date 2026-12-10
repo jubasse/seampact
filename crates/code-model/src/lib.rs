@@ -53,7 +53,7 @@ pub use language_rules::{
 pub use languages::{
     JAVA, JAVA_TYPES, JavaFile, JavaTypeMapper, PHP, PHP_TYPES, PYTHON, Presence, RecordComponent,
     boxed, class_constant, dumped, exported, index_of, is_decimal, java_classes, php_doc_type,
-    php_param_doc_line, php_param_type, php_property_type, python_import_groups,
+    php_param_doc_line, php_param_type, php_property_type, python_float_text, python_import_groups,
     python_local_imports, record_members, redacted_to_string, variable,
 };
 pub use printer::{

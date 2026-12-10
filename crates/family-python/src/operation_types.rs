@@ -21,16 +21,13 @@ use crate::class_parts::{
 use crate::credentials_classes::credentials_class;
 use crate::declaration_idioms::{frozen_dataclass, frozen_keyword_dataclass};
 use crate::input_schemas::{INPUT_PARTS, input_schema_id};
-use crate::module_imports::{TYPING_ALIAS, module_import};
+use crate::module_imports::{ABC_ALIAS, HOOKS_ALIAS, PYDANTIC_ALIAS, TYPING_ALIAS, module_import};
 use crate::operation_layout::{OperationTypeNames, OperationTypesLayout, RequestAddition};
 use crate::python_names::{ApiNames, member_identifier};
 use crate::redacted_reprs::{redacted_marker_class, redacted_reprs};
 
 const SCHEMAS_ALIAS: &str = "_schemas";
-const PYDANTIC_ALIAS: &str = "_pydantic";
 const DATACLASSES_ALIAS: &str = "_dataclasses";
-const ABC_ALIAS: &str = "_abc";
-const HOOKS_ALIAS: &str = "_hooks";
 
 // The fields of an `<Op>Errors` class: an error factory's name never starts with `_` and a letter.
 const ERRORS_CODE_FIELD: &str = "_code";

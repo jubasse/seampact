@@ -27,6 +27,18 @@ pub(crate) fn class_declaration(
     }
 }
 
+/// A class named `name` with no docstring, its bases and members.
+pub(crate) fn undocumented_class(
+    name: &str,
+    bases: Vec<TypeUse>,
+    members: Vec<Member>,
+) -> Declaration {
+    Declaration {
+        doc: Vec::new(),
+        ..class_declaration(name, String::new(), Vec::new(), bases, members)
+    }
+}
+
 /// An annotated class attribute, `name: type_use`.
 pub(crate) fn field(name: &str, type_use: TypeUse, default: Option<Expression>) -> Member {
     Member::Field(Field {
@@ -126,6 +138,14 @@ pub(crate) fn call(callee: &str, arguments: Vec<Expression>) -> Expression {
     Expression::Call {
         callee: Box::new(Expression::Name(callee.to_owned())),
         arguments: arguments.into_iter().map(Argument::positional).collect(),
+    }
+}
+
+/// A call of the function `callee` with `arguments`, named or not.
+pub(crate) fn call_with(callee: &str, arguments: Vec<Argument>) -> Expression {
+    Expression::Call {
+        callee: Box::new(Expression::Name(callee.to_owned())),
+        arguments,
     }
 }
 

@@ -1,4 +1,4 @@
-//! The contract forms the Pydantic targets, FastAPI and Ninja, do not generate yet, each
+//! The contract forms the Pydantic targets, `FastAPI` and Ninja, do not generate yet, each
 //! refused by name: a body other than JSON, a binary or redirect response, native access, and a
 //! sort key restricted by a right. The forms no Python target serves are refused by the kept
 //! forms, and unions and other schema forms by the schema models.
@@ -34,7 +34,7 @@ pub fn refuse_unserved_forms(ir: &ContractIr, refusals: &mut Refusals) {
                     Delivery::Consumer,
                 ),
                 ResponseShape::Unknown(unknown) => {
-                    refusals.unknown_value(&shape_at, unknown.as_str())
+                    refusals.unknown_value(&shape_at, unknown.as_str());
                 }
                 ResponseShape::Item
                 | ResponseShape::Table

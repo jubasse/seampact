@@ -187,7 +187,9 @@ fn python_number_text(number: &JsonNumber) -> String {
     python_float_text(value)
 }
 
-fn python_float_text(value: f64) -> String {
+/// The text Python's `repr` writes for `value`.
+#[must_use]
+pub fn python_float_text(value: f64) -> String {
     let scientific = format!("{value:e}");
     let Some((mantissa, exponent)) = scientific.split_once('e') else {
         return scientific;

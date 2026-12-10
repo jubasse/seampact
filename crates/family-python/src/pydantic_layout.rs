@@ -1,4 +1,4 @@
-//! The Python names of one api's package on the Pydantic targets, FastAPI and Ninja: per
+//! The Python names of one api's package on the Pydantic targets, `FastAPI` and Ninja: per
 //! operation its request, input parts, results, typed errors, page and scopes, and its handler
 //! method; the credentials class of each identity an operation reads, with one attribute per
 //! scheme; the endpoints protocol of each resource (an operation without a resource joins its
@@ -156,7 +156,7 @@ fn operation_names(
     refusals: &mut Refusals,
 ) -> Result<OperationTypeNames, TargetFailure> {
     let segments = &operation.name.segments;
-    let owned = format!("a type of operation '{}'", operation.id);
+    let claimant = format!("a type of operation '{}'", operation.id);
     let name_at = at.below(&["name"]);
     let mut responses: IndexMap<i64, String> = IndexMap::new();
 
@@ -180,7 +180,7 @@ fn operation_names(
             claims,
             &with_segments(segments, extra),
             role,
-            &owned,
+            &claimant,
             &name_at,
             refusals,
         )

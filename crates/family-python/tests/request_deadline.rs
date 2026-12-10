@@ -41,11 +41,13 @@ fn the_deadline_property_is_the_one_x_property() -> TestResult {
         ..SourceFile::default()
     };
     let oracle = fs::read_to_string(ORACLE)?;
-    let start = oracle.find(PROPERTY_START).ok_or("no deadline property")?;
-    let end = oracle[start..]
-        .find(PROPERTY_END)
-        .ok_or("no property end")?
-        + PROPERTY_END.len();
+    let (_, after_start) = oracle
+        .split_once(PROPERTY_START)
+        .ok_or("no deadline property")?;
+    let (inside, _) = after_start
+        .split_once(PROPERTY_END)
+        .ok_or("no property end")?;
+    let property = format!("{PROPERTY_START}{inside}{PROPERTY_END}");
 
     assert!(refusals.is_empty());
     assert_eq!(addition.imports.len(), 1);
@@ -55,7 +57,7 @@ fn the_deadline_property_is_the_one_x_property() -> TestResult {
     );
     assert_eq!(
         print_source_file(&class, &PYTHON),
-        format!("class Request:\n{}", &oracle[start..start + end])
+        format!("class Request:\n{property}")
     );
 
     Ok(())

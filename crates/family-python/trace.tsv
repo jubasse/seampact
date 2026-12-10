@@ -58,7 +58,8 @@ src/request_deadline.rs#deadline_read	python/codegen/src/seampact/codegen/reques
 src/pydantic_layout.rs#api_layout	python/codegen/src/seampact/codegen/pydantic_layout.py#api_layout
 src/pydantic_layout.rs#operation_names	python/codegen/src/seampact/codegen/pydantic_layout.py#_operation_names
 -	python/codegen/src/seampact/codegen/pydantic_layout.py#_endpoints_owner	merged: ../code-model/src/contract_facts.rs#endpoints_owner
--	python/codegen/src/seampact/codegen/pydantic_layout.py#_Claims.claim	merged: ../code-model/src/contract_facts.rs#NameClaims.claim
+-	python/codegen/src/seampact/codegen/pydantic_layout.py#_Claims.__init__	skip: the fields of NameClaims
+-	python/codegen/src/seampact/codegen/pydantic_layout.py#_Claims.claim	merged: ../code-model/src/contract_facts.rs#claim
 src/operation_layout.rs#endpoints_owners	python/codegen/src/seampact/codegen/pydantic_layout.py#ApiLayout.endpoints_owners
 src/placement_lines.rs#tuple_literal	python/codegen/src/seampact/codegen/placement_lines.py#tuple_literal
 src/placement_lines.rs#credentials_types	python/codegen/src/seampact/codegen/placement_lines.py#credentials_types
@@ -70,3 +71,26 @@ src/native_docs_file.rs#refuse_framework_clashes	python/codegen/src/seampact/cod
 src/native_docs_file.rs#operations_by_id	python/codegen/src/seampact/codegen/native_docs_file.py#_operations_by_id
 src/native_docs_file.rs#reached_components	python/codegen/src/seampact/codegen/native_docs_file.py#reached_components
 src/native_docs_file.rs#reach	python/codegen/src/seampact/codegen/native_docs_file.py#_reach
+src/pydantic_models.rs#pydantic_schemas_module	python/codegen/src/seampact/codegen/pydantic_models.py#pydantic_schemas_module
+src/pydantic_models.rs#new	python/codegen/src/seampact/codegen/pydantic_models.py#_Emission.__init__
+src/pydantic_models.rs#pydantic_schemas_module	python/codegen/src/seampact/codegen/pydantic_models.py#_Emission.text
+src/pydantic_models.rs#dependency_order	python/codegen/src/seampact/codegen/pydantic_models.py#_Emission._dependency_order
+src/pydantic_models.rs#enums	python/codegen/src/seampact/codegen/pydantic_models.py#_Emission._enum
+src/pydantic_models.rs#model	python/codegen/src/seampact/codegen/pydantic_models.py#_Emission._model
+src/pydantic_models.rs#redacted_repr_args	python/codegen/src/seampact/codegen/pydantic_models.py#_Emission._redacted_repr_args
+src/pydantic_models.rs#declare_redacted	python/codegen/src/seampact/codegen/pydantic_models.py#_Emission._declare_redacted
+src/pydantic_models.rs#member	python/codegen/src/seampact/codegen/pydantic_models.py#_Emission._member
+src/pydantic_models.rs#annotation	python/codegen/src/seampact/codegen/pydantic_models.py#_Emission.annotation
+src/pydantic_models.rs#enum_use	python/codegen/src/seampact/codegen/pydantic_models.py#_Emission._enum_use
+src/pydantic_models.rs#scalar	python/codegen/src/seampact/codegen/pydantic_models.py#_Emission._scalar
+src/pydantic_models.rs#scalar_base	python/codegen/src/seampact/codegen/pydantic_models.py#_Emission._scalar_base
+src/pydantic_models.rs#value_rules	python/codegen/src/seampact/codegen/pydantic_models.py#_Emission._value_rules
+src/pydantic_models.rs#length_rules	python/codegen/src/seampact/codegen/pydantic_models.py#_Emission._length_rules
+-	python/codegen/src/seampact/codegen/pydantic_models.py#_joined	merged: ../code-model/src/printer/split_lines.rs#joined
+-	python/codegen/src/seampact/codegen/pydantic_models.py#_wrapped_in	merged: ../code-model/src/printer/split_lines.rs#wrapped_in
+-	python/codegen/src/seampact/codegen/pydantic_models.py#_wrapped	merged: ../code-model/src/printer/split_lines.rs#wrapped
+src/pydantic_models.rs#referenced_schema	python/codegen/src/seampact/codegen/pydantic_models.py#_referenced_schemas
+src/pydantic_models.rs#is_sensitive	python/codegen/src/seampact/codegen/pydantic_models.py#_is_sensitive
+-	python/codegen/src/seampact/codegen/pydantic_models.py#_use_nullable	merged: ../code-model/src/type_mapping.rs#is_nullable
+src/pydantic_models.rs#length_arguments	python/codegen/src/seampact/codegen/pydantic_models.py#_length_arguments
+src/number_literal.rs#number_literal	python/codegen/src/seampact/codegen/pydantic_models.py#number_literal

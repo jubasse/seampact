@@ -2,7 +2,7 @@
 //! each kept operation, taken by its `operationId` from the seampact OpenAPI document the runner
 //! hands the generator, with the path and method it sits under, and the document's components
 //! those operations reach. The runtime places each object at that path under the entry's `mount`
-//! in the framework's own document (FastAPI's, Django Ninja's).
+//! in the framework's own document (`FastAPI`'s, Django Ninja's).
 
 use std::collections::BTreeMap;
 
@@ -162,7 +162,7 @@ fn operations_by_id(document: &JsonObject) -> IndexMap<String, JsonValue> {
         return found;
     };
 
-    for (path, item) in paths.iter() {
+    for (path, item) in paths {
         let JsonValue::Object(item) = item else {
             continue;
         };
