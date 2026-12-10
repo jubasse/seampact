@@ -1,8 +1,8 @@
 //! The small pieces of a Python class the operation types are built from.
 
 use seampact_code_model::{
-    Attribute, Constant, Declaration, DeclarationKind, Expression, Field, Member, Method, Modifier,
-    Parameter, Statement, TypeUse,
+    Argument, Attribute, Constant, Declaration, DeclarationKind, Expression, Field, Member, Method,
+    Modifier, Parameter, Statement, TypeUse,
 };
 
 /// A class named `name` with its docstring line, decorators, bases and members.
@@ -24,6 +24,18 @@ pub(crate) fn class_declaration(
         implements: Vec::new(),
         permits: Vec::new(),
         members,
+    }
+}
+
+/// A class named `name` with no docstring, its bases and members.
+pub(crate) fn undocumented_class(
+    name: &str,
+    bases: Vec<TypeUse>,
+    members: Vec<Member>,
+) -> Declaration {
+    Declaration {
+        doc: Vec::new(),
+        ..class_declaration(name, String::new(), Vec::new(), bases, members)
     }
 }
 
@@ -111,4 +123,39 @@ pub(crate) fn python_repr(value: &str) -> String {
     }
 
     format!("'{}'", escaped.replace('\'', "\\'"))
+}
+
+/// The type `name` applied to `arguments`, such as `list[str]`.
+pub(crate) fn generic(name: &str, arguments: Vec<TypeUse>) -> TypeUse {
+    TypeUse::Named {
+        name: name.to_owned(),
+        arguments,
+    }
+}
+
+/// A call of the function `callee` with positional `arguments`.
+pub(crate) fn call(callee: &str, arguments: Vec<Expression>) -> Expression {
+    Expression::Call {
+        callee: Box::new(Expression::Name(callee.to_owned())),
+        arguments: arguments.into_iter().map(Argument::positional).collect(),
+    }
+}
+
+/// A call of the function `callee` with `arguments`, named or not.
+pub(crate) fn call_with(callee: &str, arguments: Vec<Argument>) -> Expression {
+    Expression::Call {
+        callee: Box::new(Expression::Name(callee.to_owned())),
+        arguments,
+    }
+}
+
+/// `super().method(arguments)`.
+pub(crate) fn super_call(method: &str, arguments: Vec<Expression>) -> Expression {
+    Expression::Call {
+        callee: Box::new(Expression::Member {
+            target: Box::new(call("super", Vec::new())),
+            name: method.to_owned(),
+        }),
+        arguments: arguments.into_iter().map(Argument::positional).collect(),
+    }
 }

@@ -71,4 +71,13 @@ pub enum Statement {
     },
     /// A value yielded by a generator, a tuple when there are several: `yield a, b` (Python).
     Yield(Vec<Expression>),
+    /// A loop over an iterable, `for binding in iterable:` (Python).
+    ForIn {
+        /// The names the items are bound to, written as given (`name, value`).
+        binding: String,
+        /// What is iterated.
+        iterable: Expression,
+        /// The statements run for each item.
+        body: Vec<Statement>,
+    },
 }

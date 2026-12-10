@@ -5,6 +5,7 @@ mod code;
 mod java_forms;
 mod lines;
 mod php_forms;
+mod split_lines;
 
 pub use code::{print_arguments, print_expression, print_statements, print_type_use};
 
@@ -23,6 +24,7 @@ use crate::tree::{
 use code::{print_expression_at, push_statements};
 use java_forms::push_java_declaration;
 use lines::Lines;
+use split_lines::split_field_lines;
 
 const PYTHON_SIBLING_PREFIX: &str = ".";
 
@@ -469,6 +471,21 @@ fn push_field(lines: &mut Lines<'_>, field: &Field, depth: usize) {
         let assign = rules.operators.assign;
 
         let _ = write!(text, " {assign} {}", print_expression(default, rules));
+    }
+
+    if rules.language == CodeLanguage::Python {
+        let indent = depth * rules.indent_width;
+
+        if let Some(split) = split_field_lines(field, &text, rules, indent) {
+            let relative: Vec<String> = split
+                .iter()
+                .map(|line| line.chars().skip(indent).collect())
+                .collect();
+
+            lines.push(depth, &relative.join("\n"));
+
+            return;
+        }
     }
 
     lines.push(depth, &format!("{text}{}", rules.terminator));

@@ -6,8 +6,8 @@
 
 use indexmap::IndexMap;
 use seampact_code_model::{
-    Argument, Declaration, DeclarationKind, Expression, Import, ImportKind, InterpolatedPart, Item,
-    Member, Method, SourceFile, Statement, TypeUse, access_identity, identity_of, is_signed,
+    Argument, Declaration, DeclarationKind, Expression, Import, InterpolatedPart, Item, Member,
+    Method, SourceFile, Statement, TypeUse, access_identity, identity_of, is_signed,
     principal_schema, python_import_groups, python_local_imports, this_member,
 };
 use seampact_ir::{ContractIr, KnownTypeUseRef, Operation, ResponseShape, TypeUse as IrTypeUse};
@@ -15,21 +15,19 @@ use seampact_plan::server_forms::{Delivery, Refusals};
 use seampact_target::{IrLocation, TargetFailure};
 
 use crate::class_parts::{
-    class_declaration, class_method, constant, field, method, parameter, python_repr,
+    class_declaration, class_method, constant, field, generic, method, parameter, python_repr,
+    super_call,
 };
 use crate::credentials_classes::credentials_class;
 use crate::declaration_idioms::{frozen_dataclass, frozen_keyword_dataclass};
 use crate::input_schemas::{INPUT_PARTS, input_schema_id};
+use crate::module_imports::{ABC_ALIAS, HOOKS_ALIAS, PYDANTIC_ALIAS, TYPING_ALIAS, module_import};
 use crate::operation_layout::{OperationTypeNames, OperationTypesLayout, RequestAddition};
 use crate::python_names::{ApiNames, member_identifier};
 use crate::redacted_reprs::{redacted_marker_class, redacted_reprs};
 
 const SCHEMAS_ALIAS: &str = "_schemas";
-const TYPING_ALIAS: &str = "_typing";
-const PYDANTIC_ALIAS: &str = "_pydantic";
 const DATACLASSES_ALIAS: &str = "_dataclasses";
-const ABC_ALIAS: &str = "_abc";
-const HOOKS_ALIAS: &str = "_hooks";
 
 // The fields of an `<Op>Errors` class: an error factory's name never starts with `_` and a letter.
 const ERRORS_CODE_FIELD: &str = "_code";
@@ -118,14 +116,6 @@ pub fn operation_types_module(
         },
         items: emission.items,
     })
-}
-
-fn module_import(path: &str, alias: &str) -> Import {
-    Import {
-        path: path.to_owned(),
-        alias: Some(alias.to_owned()),
-        kind: ImportKind::Class,
-    }
 }
 
 struct Emission<'run, 'input> {
@@ -780,23 +770,7 @@ fn handler_method(name: &str, request: &str, returns: &str) -> Method {
     )
 }
 
-fn generic(name: &str, arguments: Vec<TypeUse>) -> TypeUse {
-    TypeUse::Named {
-        name: name.to_owned(),
-        arguments,
-    }
-}
-
 // `super().__init__(arguments)`
 fn super_init(arguments: Vec<Expression>) -> Statement {
-    Statement::Expression(Expression::Call {
-        callee: Box::new(Expression::Member {
-            target: Box::new(Expression::Call {
-                callee: Box::new(Expression::Name("super".to_owned())),
-                arguments: Vec::new(),
-            }),
-            name: "__init__".to_owned(),
-        }),
-        arguments: arguments.into_iter().map(Argument::positional).collect(),
-    })
+    Statement::Expression(super_call("__init__", arguments))
 }

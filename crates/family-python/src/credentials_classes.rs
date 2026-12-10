@@ -7,13 +7,12 @@ use seampact_code_model::{
     Attribute, Declaration, DeclarationKind, Expression, Field, Member, Method, NameClaims,
     Statement, TypeUse, identifier_of, identity_of, schemes_of,
 };
-use seampact_diagnostics::InternalError;
 use seampact_ir::{ContractIr, IdentityId, SchemeId};
-use seampact_naming::{NameSource, Role, SegmentsOptions, SegmentsResult, segments_of};
+use seampact_naming::Role;
 use seampact_plan::server_forms::{KeptForms, Refusals};
 use seampact_target::{IrLocation, TargetFailure};
 
-use crate::python_names::member_identifier;
+use crate::python_names::{member_identifier, split_name};
 
 const REDACTED: &str = "[redacted]";
 const CREDENTIALS_SEGMENT: &str = "credentials";
@@ -163,16 +162,6 @@ fn first_reading_places<'ir>(
     }
 
     places
-}
-
-fn split_name(written: &str) -> Result<Vec<String>, TargetFailure> {
-    let split = segments_of(written, NameSource::Name, &SegmentsOptions::default())
-        .map_err(|error| InternalError::new(error.to_string()))?;
-
-    match split {
-        SegmentsResult::Segments(segments) => Ok(segments),
-        SegmentsResult::NoSegment => Ok(Vec::new()),
-    }
 }
 
 fn scheme_attributes(

@@ -355,7 +355,7 @@ fn is_primitive(type_use: &TypeUse) -> bool {
             arguments.is_empty() && PRIMITIVES.iter().any(|(primitive, _)| primitive == name)
         }
         TypeUse::Annotated { inner, .. } => is_primitive(inner),
-        TypeUse::Nullable(_) => false,
+        TypeUse::Nullable(_) | TypeUse::WithMetadata { .. } => false,
     }
 }
 

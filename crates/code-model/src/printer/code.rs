@@ -8,6 +8,7 @@ use crate::language_rules::{BlockSyntax, LanguageRules, ListSyntax, NullableSynt
 use crate::languages::python_data_text;
 use crate::printer::lines::Lines;
 use crate::printer::php_forms::print_array;
+use crate::printer::split_lines::push_split;
 use crate::printer::{attribute_text, print_parameter};
 use crate::string_literal::{php_exported_string, string_literal};
 use crate::tree::{
@@ -47,6 +48,9 @@ fn push_statement(lines: &mut Lines<'_>, statement: &Statement, depth: usize) {
     let terminator = rules.terminator;
 
     match statement {
+        Statement::Expression(expression @ Expression::SplitCall { .. }) => {
+            push_split(lines, depth, "", expression, terminator);
+        }
         Statement::Expression(expression) => {
             let text = print_expression(expression, rules);
 
@@ -64,13 +68,7 @@ fn push_statement(lines: &mut Lines<'_>, statement: &Statement, depth: usize) {
 
             lines.push(depth, &text);
         }
-        Statement::Assign { target, value } => {
-            let target = print_expression(target, rules);
-            let value = print_expression(value, rules);
-            let assign = rules.operators.assign;
-
-            lines.push(depth, &format!("{target} {assign} {value}{terminator}"));
-        }
+        Statement::Assign { target, value } => push_assign(lines, target, value, depth),
         Statement::If {
             condition,
             then,
@@ -115,9 +113,8 @@ fn push_statement(lines: &mut Lines<'_>, statement: &Statement, depth: usize) {
             value,
         } => {
             let definition = format!("{name}: {} = ", print_type_use(type_use, rules));
-            let value = print_expression_at(value, rules, definition.len());
 
-            lines.push(depth, &format!("{definition}{value}{terminator}"));
+            push_definition(lines, &definition, value, depth);
         }
         Statement::TypeAlias { name, alternatives } => {
             let alternatives: Vec<String> = alternatives
@@ -130,6 +127,16 @@ fn push_statement(lines: &mut Lines<'_>, statement: &Statement, depth: usize) {
                 &format!("type {name} = {}{terminator}", alternatives.join(" | ")),
             );
         }
+        Statement::ForIn {
+            binding,
+            iterable,
+            body,
+        } => {
+            let iterable = print_expression(iterable, rules);
+
+            lines.push(depth, &format!("for {binding} in {iterable}:"));
+            push_statements(lines, body, depth + 1);
+        }
         Statement::Yield(values) => {
             let values: Vec<String> = values
                 .iter()
@@ -139,6 +146,47 @@ fn push_statement(lines: &mut Lines<'_>, statement: &Statement, depth: usize) {
             lines.push(depth, &format!("yield {}{terminator}", values.join(", ")));
         }
     }
+}
+
+/// `target = value`, the value split over lines when it is a split call.
+fn push_assign(lines: &mut Lines<'_>, target: &Expression, value: &Expression, depth: usize) {
+    let rules = lines.rules();
+    let target = print_expression(target, rules);
+    let assign = rules.operators.assign;
+
+    if matches!(value, Expression::SplitCall { .. }) {
+        push_split(
+            lines,
+            depth,
+            &format!("{target} {assign} "),
+            value,
+            rules.terminator,
+        );
+
+        return;
+    }
+
+    let value = print_expression(value, rules);
+
+    lines.push(
+        depth,
+        &format!("{target} {assign} {value}{}", rules.terminator),
+    );
+}
+
+/// `definition` then `value`, the value split over lines when it is a split call.
+fn push_definition(lines: &mut Lines<'_>, definition: &str, value: &Expression, depth: usize) {
+    let rules = lines.rules();
+
+    if matches!(value, Expression::SplitCall { .. }) {
+        push_split(lines, depth, definition, value, rules.terminator);
+
+        return;
+    }
+
+    let value = print_expression_at(value, rules, definition.len());
+
+    lines.push(depth, &format!("{definition}{value}{}", rules.terminator));
 }
 
 /// PHP's `foreach (collection as binding) {`, whatever the language's rules.
@@ -226,11 +274,26 @@ pub(crate) fn print_expression_at(
         Expression::StaticMember { class, name } => {
             format!("{class}{}{name}", operators.static_member)
         }
-        Expression::Call { callee, arguments } => format!(
+        Expression::Call { callee, arguments }
+        | Expression::SplitCall {
+            callee, arguments, ..
+        } => format!(
             "{}({})",
             print_expression(callee, rules),
             print_arguments(arguments, rules)
         ),
+        Expression::Tuple(items) => print_tuple(items, rules),
+        Expression::Set(items) => {
+            let written: Vec<String> = items
+                .iter()
+                .map(|item| print_expression(item, rules))
+                .collect();
+
+            format!("{{{}}}", written.join(", "))
+        }
+        Expression::Contains { item, collection } => {
+            format!("{} in {}", operand(item, rules), operand(collection, rules))
+        }
         Expression::New { class, arguments } => {
             let arguments = print_arguments(arguments, rules);
 
@@ -618,6 +681,19 @@ fn print_list(items: &[Expression], rules: &LanguageRules) -> String {
     }
 }
 
+/// A Python tuple: its items in parentheses, a trailing comma after a single one.
+fn print_tuple(items: &[Expression], rules: &LanguageRules) -> String {
+    let written: Vec<String> = items
+        .iter()
+        .map(|item| print_expression(item, rules))
+        .collect();
+
+    match written.as_slice() {
+        [only] => format!("({only},)"),
+        _ => format!("({})", written.join(", ")),
+    }
+}
+
 /// A keyed list: one entry per line in PHP, the way 1.x wrote it, one line elsewhere.
 fn print_map(entries: &[(Expression, Expression)], rules: &LanguageRules) -> String {
     let written: Vec<(String, String)> = entries
@@ -731,6 +807,29 @@ pub fn print_type_use(type_use: &TypeUse, rules: &LanguageRules) -> String {
             }
 
             format!("{annotations} {}", print_type_use(inner, rules))
+        }
+        TypeUse::WithMetadata {
+            name,
+            base,
+            metadata,
+        } => {
+            let base = print_type_use(base, rules);
+
+            match rules.types.generic {
+                Some(generic) => {
+                    let mut items = vec![base];
+
+                    items.extend(metadata.iter().map(|item| print_expression(item, rules)));
+
+                    format!(
+                        "{name}{}{}{}",
+                        generic.open,
+                        items.join(", "),
+                        generic.close
+                    )
+                }
+                None => base,
+            }
         }
         TypeUse::Nullable(inner) => {
             let inner = print_type_use(inner, rules);
