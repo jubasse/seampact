@@ -128,3 +128,14 @@ pub(crate) fn call(callee: &str, arguments: Vec<Expression>) -> Expression {
         arguments: arguments.into_iter().map(Argument::positional).collect(),
     }
 }
+
+/// `super().method(arguments)`.
+pub(crate) fn super_call(method: &str, arguments: Vec<Expression>) -> Expression {
+    Expression::Call {
+        callee: Box::new(Expression::Member {
+            target: Box::new(call("super", Vec::new())),
+            name: method.to_owned(),
+        }),
+        arguments: arguments.into_iter().map(Argument::positional).collect(),
+    }
+}

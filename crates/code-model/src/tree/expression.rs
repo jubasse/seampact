@@ -84,6 +84,15 @@ pub enum Expression {
     /// A dictionary with one entry per line and a trailing comma: `{"a": B, "c": D}` laid out
     /// as ruff keeps a dictionary with a magic trailing comma (Python).
     DictionaryOnePerLine(Vec<(Expression, Expression)>),
+    /// A Python set display, `{a, b}`.
+    Set(Vec<Expression>),
+    /// A membership test, `item in collection` (Python).
+    Contains {
+        /// The tested value.
+        item: Box<Expression>,
+        /// What it is looked up in.
+        collection: Box<Expression>,
+    },
     /// A Python tuple: `(a, b)`, `(a,)` for one item, `()` for none.
     Tuple(Vec<Expression>),
     /// A call that Python's formatter splits over lines when it does not fit one (Python).

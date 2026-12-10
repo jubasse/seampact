@@ -16,6 +16,7 @@ use seampact_target::{IrLocation, TargetFailure};
 
 use crate::class_parts::{
     class_declaration, class_method, constant, field, generic, method, parameter, python_repr,
+    super_call,
 };
 use crate::credentials_classes::credentials_class;
 use crate::declaration_idioms::{frozen_dataclass, frozen_keyword_dataclass};
@@ -774,14 +775,5 @@ fn handler_method(name: &str, request: &str, returns: &str) -> Method {
 
 // `super().__init__(arguments)`
 fn super_init(arguments: Vec<Expression>) -> Statement {
-    Statement::Expression(Expression::Call {
-        callee: Box::new(Expression::Member {
-            target: Box::new(Expression::Call {
-                callee: Box::new(Expression::Name("super".to_owned())),
-                arguments: Vec::new(),
-            }),
-            name: "__init__".to_owned(),
-        }),
-        arguments: arguments.into_iter().map(Argument::positional).collect(),
-    })
+    Statement::Expression(super_call("__init__", arguments))
 }

@@ -127,6 +127,16 @@ fn push_statement(lines: &mut Lines<'_>, statement: &Statement, depth: usize) {
                 &format!("type {name} = {}{terminator}", alternatives.join(" | ")),
             );
         }
+        Statement::ForIn {
+            binding,
+            iterable,
+            body,
+        } => {
+            let iterable = print_expression(iterable, rules);
+
+            lines.push(depth, &format!("for {binding} in {iterable}:"));
+            push_statements(lines, body, depth + 1);
+        }
         Statement::Yield(values) => {
             let values: Vec<String> = values
                 .iter()
@@ -273,6 +283,17 @@ pub(crate) fn print_expression_at(
             print_arguments(arguments, rules)
         ),
         Expression::Tuple(items) => print_tuple(items, rules),
+        Expression::Set(items) => {
+            let written: Vec<String> = items
+                .iter()
+                .map(|item| print_expression(item, rules))
+                .collect();
+
+            format!("{{{}}}", written.join(", "))
+        }
+        Expression::Contains { item, collection } => {
+            format!("{} in {}", operand(item, rules), operand(collection, rules))
+        }
         Expression::New { class, arguments } => {
             let arguments = print_arguments(arguments, rules);
 
