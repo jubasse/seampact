@@ -9,6 +9,7 @@ mod declaration_idioms;
 mod input_schemas;
 mod matrix_row;
 mod module_imports;
+mod native_docs_file;
 mod operation_layout;
 mod operation_types;
 mod placement_lines;
@@ -27,6 +28,9 @@ pub use input_schemas::{
     INPUT_PARTS, PROOFS_PART, input_schema_id, proof_models, with_input_schemas,
 };
 pub use matrix_row::{MATRIX_ROW_MISSING, refuse_missing_matrix_row};
+pub use native_docs_file::{
+    FrameworkDocument, NATIVE_DOCS_FILE, native_docs_file, reached_components,
+};
 pub use operation_layout::{OperationTypeNames, OperationTypesLayout, RequestAddition};
 pub use operation_types::{OperationTypesInput, operation_types_module};
 pub use placement_lines::{
