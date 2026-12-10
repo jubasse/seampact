@@ -5,8 +5,9 @@ use indexmap::IndexMap;
 use seampact_code_model::{
     PYTHON, enum_case_segments, identifier_of, member_identifier_of, type_identifier,
 };
+use seampact_diagnostics::InternalError;
 use seampact_ir::{ContractIr, Enum, EnumId, Name, ObjectSchema, Param, Schema, SchemaId};
-use seampact_naming::Role;
+use seampact_naming::{NameSource, Role, SegmentsOptions, SegmentsResult, segments_of};
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{IrLocation, TargetFailure};
 
@@ -250,5 +251,20 @@ fn refuse_collisions(placed: &[(String, IrLocation)], kind: &str, refusals: &mut
             "Rename one of them in the contract, or give one a `codeName`.",
             at,
         );
+    }
+}
+
+/// The name segments of `written`; none when it has no word.
+///
+/// # Errors
+///
+/// [`TargetFailure::Internal`] for a name the naming rules cannot split.
+pub(crate) fn split_name(written: &str) -> Result<Vec<String>, TargetFailure> {
+    let split = segments_of(written, NameSource::Name, &SegmentsOptions::default())
+        .map_err(|error| InternalError::new(error.to_string()))?;
+
+    match split {
+        SegmentsResult::Segments(segments) => Ok(segments),
+        SegmentsResult::NoSegment => Ok(Vec::new()),
     }
 }

@@ -35,6 +35,12 @@ pub struct OperationTypeNames {
 pub struct OperationTypesLayout {
     /// The api's contract exception base.
     pub contract_error: String,
+    /// The dataclass of the handler factories the placement takes, one per endpoints protocol.
+    pub handler_factories: String,
+    /// The protocol of the listener that hears of the api's unexpected errors.
+    pub unexpected_error_listener: String,
+    /// The function that places the api in an app.
+    pub bind_function: String,
     /// The exception of each error code.
     pub error_classes: IndexMap<String, String>,
     /// The factory of each error code on a typed errors class.
@@ -43,6 +49,18 @@ pub struct OperationTypesLayout {
     pub operations: IndexMap<String, OperationTypeNames>,
     /// The credentials class of each identity, by identity id.
     pub credentials: IndexMap<String, CredentialsNames>,
+}
+
+impl OperationTypesLayout {
+    /// Each endpoints protocol and the attribute of the handler factories that builds it, in
+    /// operation order.
+    #[must_use]
+    pub fn endpoints_owners(&self) -> IndexMap<&str, &str> {
+        self.operations
+            .values()
+            .map(|names| (names.endpoints.as_str(), names.owner_attribute.as_str()))
+            .collect()
+    }
 }
 
 /// What a target adds to an operation's request class, such as the deadline property.
