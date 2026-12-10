@@ -35,6 +35,7 @@ fn the_deadline_property_is_the_one_x_property() -> TestResult {
             modifiers: Vec::new(),
             extends: Vec::new(),
             implements: Vec::new(),
+            permits: Vec::new(),
             members: addition.methods.into_iter().map(Member::Method).collect(),
         })],
         ..SourceFile::default()

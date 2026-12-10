@@ -98,6 +98,8 @@ fn deadline_property(header: &str, read: Expression) -> Method {
         modifiers: Vec::new(),
         parameters: Vec::new(),
         returns: Some(TypeUse::named(&format!("{DEADLINE_ALIAS}.RequestDeadline")).nullable()),
+        throws: Vec::new(),
+        default_value: None,
         body: Some(vec![Statement::Return(Some(read))]),
     }
 }
