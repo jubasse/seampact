@@ -44,6 +44,8 @@ fn method(
         modifiers: Vec::new(),
         parameters,
         returns: Some(TypeUse::named(returns)),
+        throws: Vec::new(),
+        default_value: None,
         body,
     }
 }
@@ -59,6 +61,7 @@ fn class_with(name: &str, members: Vec<Member>) -> SourceFile {
             modifiers: Vec::new(),
             extends: Vec::new(),
             implements: Vec::new(),
+            permits: Vec::new(),
             members,
         })],
         ..SourceFile::default()

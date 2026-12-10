@@ -117,6 +117,8 @@ pub fn credentials_class(
             modifiers: Vec::new(),
             parameters: Vec::new(),
             returns: Some(TypeUse::named("str")),
+            throws: Vec::new(),
+            default_value: None,
             body: Some(vec![Statement::Return(Some(Expression::StringLiteral(
                 shown,
             )))]),
@@ -134,6 +136,7 @@ pub fn credentials_class(
         modifiers: Vec::new(),
         extends: Vec::new(),
         implements: Vec::new(),
+        permits: Vec::new(),
         members,
     }
 }
