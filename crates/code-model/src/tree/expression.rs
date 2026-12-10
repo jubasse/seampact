@@ -1,5 +1,7 @@
 //! An expression of a statement, an argument or an initializer.
 
+use seampact_json::JsonValue;
+
 use crate::tree::{Modifier, Parameter, Statement, TypeUse};
 
 /// An expression; the printer writes each form in the language's own syntax.
@@ -76,6 +78,12 @@ pub enum Expression {
         /// The value when it does not.
         otherwise: Box<Expression>,
     },
+    /// A JSON value written as a Python literal in ruff's layout: a non-empty object or array
+    /// one item per line with a trailing comma, a long string cut into parenthesised parts.
+    Data(JsonValue),
+    /// A dictionary with one entry per line and a trailing comma: `{"a": B, "c": D}` laid out
+    /// as ruff keeps a dictionary with a magic trailing comma (Python).
+    DictionaryOnePerLine(Vec<(Expression, Expression)>),
     // The forms below are PHP's: no other language builds them, and a printer under another
     // language's rules writes them the PHP way.
     /// A number written as given, such as the text of a PHP float (`1.5`, `1.0E+25`).
@@ -177,6 +185,8 @@ pub enum InterpolatedPart {
     Text(String),
     /// An expression written in braces: `{$name}`.
     Embedded(Expression),
+    /// An expression written with its `repr`: `{self.name!r}` (Python).
+    Repr(Expression),
 }
 
 /// The logical operators of [`Expression::Logical`].

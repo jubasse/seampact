@@ -1,0 +1,44 @@
+src/python_names.rs#api_names	python/codegen/src/seampact/codegen/names.py#api_names
+src/python_names.rs#member_identifier	python/codegen/src/seampact/codegen/names.py#member_identifier
+src/python_names.rs#part_attributes	python/codegen/src/seampact/codegen/names.py#part_attributes
+src/python_names.rs#object_members	python/codegen/src/seampact/codegen/names.py#_object_members
+src/python_names.rs#enum_member	python/codegen/src/seampact/codegen/names.py#_enum_member
+-	python/codegen/src/seampact/codegen/names.py#_type_identifier	merged: ../code-model/src/contract_facts.rs#type_identifier
+src/python_names.rs#refuse_collisions	python/codegen/src/seampact/codegen/names.py#_refuse_collisions
+src/contract_module.rs#contract_module	python/codegen/src/seampact/codegen/contract_module.py#contract_module
+src/contract_module.rs#ir_view	python/codegen/src/seampact/codegen/contract_module.py#ir_view
+src/contract_module.rs#params_classes	python/codegen/src/seampact/codegen/contract_module.py#_params_classes
+-	python/codegen/src/seampact/codegen/contract_module.py#_params_models	skip: the params_models argument is built in contract_module
+src/contract_module.rs#operation_members	python/codegen/src/seampact/codegen/contract_module.py#_operation_members
+src/contract_module.rs#part	python/codegen/src/seampact/codegen/contract_module.py#_part
+src/contract_module.rs#proofs	python/codegen/src/seampact/codegen/contract_module.py#_proofs
+src/credentials_classes.rs#identity_credentials	python/codegen/src/seampact/codegen/credentials_classes.py#identity_credentials
+src/credentials_classes.rs#credentials_class	python/codegen/src/seampact/codegen/credentials_classes.py#credentials_class
+src/credentials_classes.rs#scheme_attributes	python/codegen/src/seampact/codegen/credentials_classes.py#_scheme_attributes
+src/input_schemas.rs#input_schema_id	python/codegen/src/seampact/codegen/input_schemas.py#input_schema_id
+src/input_schemas.rs#with_input_schemas	python/codegen/src/seampact/codegen/input_schemas.py#with_input_schemas
+src/input_schemas.rs#proofs_object	python/codegen/src/seampact/codegen/input_schemas.py#_proofs_object
+src/input_schemas.rs#part_params	python/codegen/src/seampact/codegen/input_schemas.py#_part_params
+src/input_schemas.rs#object	python/codegen/src/seampact/codegen/input_schemas.py#_object
+src/input_schemas.rs#param_member	python/codegen/src/seampact/codegen/input_schemas.py#_param_member
+src/input_schemas.rs#member	python/codegen/src/seampact/codegen/input_schemas.py#_member
+src/input_schemas.rs#proof_models	python/codegen/src/seampact/codegen/input_schemas.py#proof_models
+-	python/codegen/src/seampact/codegen/operation_types.py#_Emission.__init__	skip: the fields of Emission
+src/operation_types.rs#operation_types_module	python/codegen/src/seampact/codegen/operation_types.py#_Emission.text
+src/operation_types.rs#errors	python/codegen/src/seampact/codegen/operation_types.py#_Emission._errors
+src/operation_types.rs#params_class	python/codegen/src/seampact/codegen/operation_types.py#_Emission._params_class
+src/operation_types.rs#operation	python/codegen/src/seampact/codegen/operation_types.py#_Emission._operation
+src/operation_types.rs#credentials	python/codegen/src/seampact/codegen/operation_types.py#_Emission._credentials
+src/operation_types.rs#scopes	python/codegen/src/seampact/codegen/operation_types.py#_Emission._scopes
+src/operation_types.rs#input_class	python/codegen/src/seampact/codegen/operation_types.py#_Emission._input
+src/operation_types.rs#request	python/codegen/src/seampact/codegen/operation_types.py#_Emission._request
+-	python/codegen/src/seampact/codegen/operation_types.py#_Emission._is_signed	merged: ../code-model/src/contract_facts.rs#is_signed
+src/operation_types.rs#redacted	python/codegen/src/seampact/codegen/operation_types.py#_Emission._redacted_reprs
+src/operation_types.rs#principal	python/codegen/src/seampact/codegen/operation_types.py#_Emission._principal
+src/operation_types.rs#response	python/codegen/src/seampact/codegen/operation_types.py#_Emission._response
+src/operation_types.rs#type_of	python/codegen/src/seampact/codegen/operation_types.py#_Emission._type_of
+src/operation_types.rs#page	python/codegen/src/seampact/codegen/operation_types.py#_Emission._page
+src/operation_types.rs#page_fact	python/codegen/src/seampact/codegen/operation_types.py#_Emission._page_fact
+src/operation_types.rs#typed_errors	python/codegen/src/seampact/codegen/operation_types.py#_Emission._typed_errors
+src/operation_types.rs#endpoints	python/codegen/src/seampact/codegen/operation_types.py#_Emission._endpoints
+src/operation_types.rs#operation_types_module	python/codegen/src/seampact/codegen/operation_types.py#operation_types_module

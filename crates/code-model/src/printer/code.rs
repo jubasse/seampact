@@ -5,6 +5,7 @@ use std::fmt::Write;
 use seampact_target::CodeLanguage;
 
 use crate::language_rules::{BlockSyntax, LanguageRules, ListSyntax, NullableSyntax};
+use crate::languages::python_data_text;
 use crate::printer::lines::Lines;
 use crate::printer::php_forms::print_array;
 use crate::printer::print_parameter;
@@ -108,6 +109,35 @@ fn push_statement(lines: &mut Lines<'_>, statement: &Statement, depth: usize) {
             push_for_each(lines, collection, &binding, body, depth);
         }
         Statement::Continue => lines.push(depth, &format!("continue{terminator}")),
+        Statement::Declare {
+            name,
+            type_use,
+            value,
+        } => {
+            let definition = format!("{name}: {} = ", print_type_use(type_use, rules));
+            let value = print_expression_at(value, rules, definition.len());
+
+            lines.push(depth, &format!("{definition}{value}{terminator}"));
+        }
+        Statement::TypeAlias { name, alternatives } => {
+            let alternatives: Vec<String> = alternatives
+                .iter()
+                .map(|alternative| print_type_use(alternative, rules))
+                .collect();
+
+            lines.push(
+                depth,
+                &format!("type {name} = {}{terminator}", alternatives.join(" | ")),
+            );
+        }
+        Statement::Yield(values) => {
+            let values: Vec<String> = values
+                .iter()
+                .map(|value| print_expression(value, rules))
+                .collect();
+
+            lines.push(depth, &format!("yield {}{terminator}", values.join(", ")));
+        }
     }
 }
 
@@ -215,20 +245,8 @@ pub(crate) fn print_expression_at(
                 None => format!("{class}({arguments})"),
             }
         }
-        Expression::IsNull(value) => {
-            format!(
-                "{} {} {}",
-                operand(value, rules),
-                operators.is_null,
-                keywords.null
-            )
-        }
-        Expression::IsNotNull(value) => format!(
-            "{} {} {}",
-            operand(value, rules),
-            operators.is_not_null,
-            keywords.null
-        ),
+        Expression::IsNull(value) => null_test(value, operators.is_null, rules),
+        Expression::IsNotNull(value) => null_test(value, operators.is_not_null, rules),
         Expression::Not(value) => format!("{}{}", operators.not, operand(value, rules)),
         Expression::Binary {
             left,
@@ -247,6 +265,8 @@ pub(crate) fn print_expression_at(
             then,
             otherwise,
         } => print_conditional(condition, then, otherwise, rules),
+        Expression::Data(value) => python_data_text(value, rules, column, 0, 0),
+        Expression::DictionaryOnePerLine(entries) => print_dictionary_one_per_line(entries, rules),
         Expression::Number(text) => text.clone(),
         Expression::ExportedString(text) => php_exported_string(text),
         Expression::Index { target, index } => format!(
@@ -342,13 +362,20 @@ fn print_closure(closure: &Closure, rules: &LanguageRules) -> String {
 
 /// A double-quoted string: text escaped as PHP reads it, an embedded expression in braces.
 fn print_interpolated(parts: &[InterpolatedPart], rules: &LanguageRules) -> String {
-    let mut text = String::from("\"");
+    let is_python = rules.language == CodeLanguage::Python;
+    let mut text = String::from(if is_python { "f\"" } else { "\"" });
 
     for part in parts {
         match part {
+            InterpolatedPart::Text(literal) if is_python => {
+                text.push_str(&escape_f_string_text(literal));
+            }
             InterpolatedPart::Text(literal) => text.push_str(&escape_double_quoted(literal)),
             InterpolatedPart::Embedded(expression) => {
                 let _ = write!(text, "{{{}}}", print_expression(expression, rules));
+            }
+            InterpolatedPart::Repr(expression) => {
+                let _ = write!(text, "{{{}!r}}", print_expression(expression, rules));
             }
         }
     }
@@ -356,6 +383,26 @@ fn print_interpolated(parts: &[InterpolatedPart], rules: &LanguageRules) -> Stri
     text.push('"');
 
     text
+}
+
+// The text of a Python f-string: escapes of a double-quoted literal, braces doubled.
+fn escape_f_string_text(literal: &str) -> String {
+    let mut escaped = String::with_capacity(literal.len());
+
+    for character in literal.chars() {
+        match character {
+            '\\' => escaped.push_str("\\\\"),
+            '"' => escaped.push_str("\\\""),
+            '\n' => escaped.push_str("\\n"),
+            '\r' => escaped.push_str("\\r"),
+            '\t' => escaped.push_str("\\t"),
+            '{' => escaped.push_str("{{"),
+            '}' => escaped.push_str("}}"),
+            other => escaped.push(other),
+        }
+    }
+
+    escaped
 }
 
 fn escape_double_quoted(literal: &str) -> String {
@@ -399,6 +446,28 @@ fn print_match(subject: &Expression, arms: &[MatchArm], rules: &LanguageRules) -
     text
 }
 
+/// `{` with one `key: value` entry per line, each ending with a comma, then `}`.
+fn print_dictionary_one_per_line(
+    entries: &[(Expression, Expression)],
+    rules: &LanguageRules,
+) -> String {
+    let indent = " ".repeat(rules.indent_width);
+    let mut text = String::from("{\n");
+
+    for (key, value) in entries {
+        let _ = writeln!(
+            text,
+            "{indent}{}: {},",
+            print_expression(key, rules),
+            print_expression(value, rules)
+        );
+    }
+
+    text.push('}');
+
+    text
+}
+
 /// `new Class(` with one argument per line and a trailing comma.
 fn print_new_one_per_line(class: &str, arguments: &[Argument], rules: &LanguageRules) -> String {
     let indent = " ".repeat(rules.indent_width);
@@ -409,7 +478,7 @@ fn print_new_one_per_line(class: &str, arguments: &[Argument], rules: &LanguageR
     let mut text = format!("{keyword}{class}(\n");
 
     for argument in arguments {
-        let value = print_expression(&argument.value, rules).replace('\n', &format!("\n{indent}"));
+        let value = one_per_line_value(argument, rules).replace('\n', &format!("\n{indent}"));
 
         match &argument.name {
             Some(name) => {
@@ -424,6 +493,24 @@ fn print_new_one_per_line(class: &str, arguments: &[Argument], rules: &LanguageR
     text.push(')');
 
     text
+}
+
+// `value is None`, `value === null`: the operand, the language's test and its null.
+fn null_test(value: &Expression, test: &str, rules: &LanguageRules) -> String {
+    format!("{} {test} {}", operand(value, rules), rules.keywords.null)
+}
+
+// A data literal reads the width of its line: its indentation, the argument's name and the comma.
+fn one_per_line_value(argument: &Argument, rules: &LanguageRules) -> String {
+    let Expression::Data(value) = &argument.value else {
+        return print_expression(&argument.value, rules);
+    };
+    let name_width = argument
+        .name
+        .as_ref()
+        .map_or(0, |name| name.chars().count() + rules.named_argument.len());
+
+    python_data_text(value, rules, rules.indent_width, name_width, 1)
 }
 
 /// An operand of a test, a negation or a binary operation: in parentheses when it is itself

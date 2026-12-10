@@ -73,3 +73,20 @@ src/api_declarations/operation_declarations.rs#errors_declaration	php/codegen/sr
 src/api_declarations/schema_declarations.rs#schema_declarations	php/codegen/src/SchemaTypes.php#SchemaTypes.files
 src/api_declarations/schema_declarations.rs#enum_declaration	php/codegen/src/SchemaTypes.php#SchemaTypes.enumFile
 src/api_declarations/schema_declarations.rs#object_declaration	php/codegen/src/SchemaTypes.php#SchemaTypes.objectFile
+src/string_literal.rs#python_string_literal	python/codegen/src/seampact/codegen/printer.py#string_literal
+src/string_literal.rs#push_python_escaped	python/codegen/src/seampact/codegen/printer.py#_escaped
+src/languages/python/python_data.rs#data_lines	python/codegen/src/seampact/codegen/printer.py#literal_lines
+src/languages/python/python_data.rs#bracketed_items	python/codegen/src/seampact/codegen/printer.py#_bracketed_items
+src/languages/python/python_data.rs#string_lines	python/codegen/src/seampact/codegen/printer.py#_string_lines
+src/languages/python/python_data.rs#string_parts	python/codegen/src/seampact/codegen/printer.py#_string_parts
+src/languages/python/python_data.rs#python_number_text	python/codegen/src/seampact/codegen/printer.py#_scalar_literal
+-	python/codegen/src/seampact/codegen/printer.py#PythonModule.imported	skip: the imports of a SourceFile are the tree's Import list
+-	python/codegen/src/seampact/codegen/printer.py#PythonModule.add_block	skip: the blocks of a module are the items of its SourceFile
+src/printer.rs#print_source_file	python/codegen/src/seampact/codegen/printer.py#PythonModule.text
+src/languages/python/python_imports.rs#python_import_groups	python/codegen/src/seampact/codegen/printer.py#PythonModule._import_lines
+src/printer.rs#python_import_line	python/codegen/src/seampact/codegen/printer.py#_import_line
+src/languages/python/python_imports.rs#section_of	python/codegen/src/seampact/codegen/printer.py#_section
+src/printer.rs#colon_header	python/codegen/src/seampact/codegen/printer.py#bracketed
+src/language_rules.rs#fits	python/codegen/src/seampact/codegen/printer.py#fits
+src/languages/python/python_imports.rs#python_local_imports	python/codegen/src/seampact/codegen/source_lines.py#with_local_imports
+src/languages/python/python_imports.rs#member_rank	python/codegen/src/seampact/codegen/source_lines.py#_member_order
