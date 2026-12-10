@@ -6,7 +6,6 @@ mod contract_module;
 mod credentials_classes;
 mod declaration_idioms;
 mod input_schemas;
-mod name_claims;
 mod operation_layout;
 mod operation_types;
 mod python_names;
@@ -18,7 +17,6 @@ pub use declaration_idioms::{frozen_dataclass, frozen_keyword_dataclass};
 pub use input_schemas::{
     INPUT_PARTS, PROOFS_PART, input_schema_id, proof_models, with_input_schemas,
 };
-pub use name_claims::NameClaims;
 pub use operation_layout::{OperationTypeNames, OperationTypesLayout, RequestAddition};
 pub use operation_types::{OperationTypesInput, operation_types_module};
 pub use python_names::{ApiNames, api_names, member_identifier, part_attributes};

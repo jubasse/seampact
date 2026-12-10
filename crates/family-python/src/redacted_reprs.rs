@@ -2,7 +2,7 @@
 //! `__rich_repr__` of a generated dataclass that print its sensitive members through it.
 
 use seampact_code_model::{
-    Declaration, Expression, InterpolatedPart, Member, Method, Statement, TypeUse,
+    Declaration, Expression, InterpolatedPart, Member, Method, Statement, TypeUse, this_member,
 };
 
 use crate::class_parts::{class_declaration, method};
@@ -41,10 +41,6 @@ pub(crate) fn redacted_reprs(
     redacted: &[&str],
     abc_alias: &str,
 ) -> Vec<Member> {
-    let this_member = |member: &str| Expression::Member {
-        target: Box::new(Expression::This),
-        name: member.to_owned(),
-    };
     let mut parts = vec![InterpolatedPart::Text(format!("{class_name}("))];
 
     for (position, member) in members.iter().enumerate() {

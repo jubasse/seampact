@@ -4,16 +4,15 @@
 
 use indexmap::IndexMap;
 use seampact_code_model::{
-    Attribute, Declaration, DeclarationKind, Expression, Field, Member, Method, Statement, TypeUse,
-    identifier_of, identity_of,
+    Attribute, Declaration, DeclarationKind, Expression, Field, Member, Method, NameClaims,
+    Statement, TypeUse, identifier_of, identity_of, schemes_of,
 };
 use seampact_diagnostics::InternalError;
-use seampact_ir::ContractIr;
+use seampact_ir::{ContractIr, IdentityId, SchemeId};
 use seampact_naming::{NameSource, Role, SegmentsOptions, SegmentsResult, segments_of};
-use seampact_plan::server_forms::Refusals;
+use seampact_plan::server_forms::{KeptForms, Refusals};
 use seampact_target::{IrLocation, TargetFailure};
 
-use crate::name_claims::NameClaims;
 use crate::python_names::member_identifier;
 
 const REDACTED: &str = "[redacted]";
@@ -37,53 +36,39 @@ pub struct CredentialsNames {
 /// [`TargetFailure::Internal`] for a name the IR should not hold.
 pub fn identity_credentials(
     ir: &ContractIr,
-    kept_operations: &[&str],
+    kept: &KeptForms,
     claims: &mut NameClaims,
     refusals: &mut Refusals,
 ) -> Result<IndexMap<String, CredentialsNames>, TargetFailure> {
-    let mut schemes_by_identity: IndexMap<String, IndexMap<String, IrLocation>> = IndexMap::new();
-
-    for (index, operation) in ir.operations.iter().enumerate() {
-        let Some(identity) = identity_of(operation) else {
-            continue;
-        };
-
-        if !kept_operations.contains(&operation.id.as_str()) {
-            continue;
-        }
-
-        let at = IrLocation::operation_location(index, operation.id.clone())
-            .below(&["access", "schemes"]);
-        let schemes = schemes_by_identity.entry(identity.to_string()).or_default();
-
-        for scheme in scheme_ids_of(operation) {
-            schemes.entry(scheme).or_insert_with(|| at.clone());
-        }
-    }
-
-    schemes_by_identity.sort_keys();
-
+    let mut reading_places = first_reading_places(ir, kept);
     let mut credentials: IndexMap<String, CredentialsNames> = IndexMap::new();
 
-    for (identity, schemes) in &schemes_by_identity {
-        let mut segments = split_name(identity)?;
+    reading_places.sort_by(|left, _, right, _| left.as_str().cmp(right.as_str()));
+
+    for (identity, at) in &reading_places {
+        let mut segments = split_name(identity.as_str())?;
 
         if segments.is_empty() {
-            segments = vec![identity.clone()];
+            segments = vec![identity.to_string()];
         }
 
         segments.push(CREDENTIALS_SEGMENT.to_owned());
 
-        let class_name = claims.claim(
-            identifier_of(&seampact_code_model::PYTHON, &segments, Role::Schema, None)?,
+        let class_name =
+            identifier_of(&seampact_code_model::PYTHON, &segments, Role::Schema, None)?;
+
+        claims.claim(
+            &class_name,
             &format!("the credentials of identity '{identity}'"),
-            &IrLocation::root().below(&["identities", identity]),
+            &IrLocation::root().below(&["identities", identity.as_str()]),
             refusals,
         );
-        let attributes = scheme_attributes(identity, schemes, refusals)?;
+
+        let schemes = schemes_of(ir, kept, identity);
+        let attributes = scheme_attributes(identity.as_str(), &schemes, at, refusals)?;
 
         credentials.insert(
-            identity.clone(),
+            identity.to_string(),
             CredentialsNames {
                 class_name,
                 attributes,
@@ -153,16 +138,28 @@ pub fn credentials_class(
     }
 }
 
-fn scheme_ids_of(operation: &seampact_ir::Operation) -> Vec<String> {
-    match &operation.access {
-        seampact_ir::Access::Identity(access) => {
-            access.schemes.iter().map(ToString::to_string).collect()
-        }
-        seampact_ir::Access::Optional(access) => {
-            access.schemes.iter().map(ToString::to_string).collect()
-        }
-        _ => Vec::new(),
+// Each identity a kept operation reads, with where the first such operation reads its schemes.
+fn first_reading_places<'ir>(
+    ir: &'ir ContractIr,
+    kept: &KeptForms,
+) -> IndexMap<&'ir IdentityId, IrLocation> {
+    let mut places: IndexMap<&IdentityId, IrLocation> = IndexMap::new();
+
+    for kept_operation in &kept.operations {
+        let Some(operation) = ir.operations.get(kept_operation.index) else {
+            continue;
+        };
+        let Some(identity) = identity_of(operation) else {
+            continue;
+        };
+
+        places.entry(identity).or_insert_with(|| {
+            IrLocation::operation_location(kept_operation.index, operation.id.clone())
+                .below(&["access", "schemes"])
+        });
     }
+
+    places
 }
 
 fn split_name(written: &str) -> Result<Vec<String>, TargetFailure> {
@@ -177,16 +174,14 @@ fn split_name(written: &str) -> Result<Vec<String>, TargetFailure> {
 
 fn scheme_attributes(
     identity: &str,
-    schemes: &IndexMap<String, IrLocation>,
+    schemes: &[SchemeId],
+    at: &IrLocation,
     refusals: &mut Refusals,
 ) -> Result<IndexMap<String, String>, TargetFailure> {
-    let mut sorted: Vec<(&String, &IrLocation)> = schemes.iter().collect();
     let mut attributes: IndexMap<String, String> = IndexMap::new();
 
-    sorted.sort_by_key(|(scheme, _)| scheme.as_str());
-
-    for (scheme, at) in sorted {
-        let Some(attribute) = member_identifier(scheme, None)? else {
+    for scheme in schemes {
+        let Some(attribute) = member_identifier(scheme.as_str(), None)? else {
             refusals.inconsistent(
                 "scheme.no-segment",
                 &format!("The scheme '{scheme}' yields no name segment"),
@@ -209,7 +204,7 @@ fn scheme_attributes(
             continue;
         }
 
-        attributes.insert(scheme.clone(), attribute);
+        attributes.insert(scheme.to_string(), attribute);
     }
 
     Ok(attributes)

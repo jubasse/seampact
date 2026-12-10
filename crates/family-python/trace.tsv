@@ -3,7 +3,7 @@ src/python_names.rs#member_identifier	python/codegen/src/seampact/codegen/names.
 src/python_names.rs#part_attributes	python/codegen/src/seampact/codegen/names.py#part_attributes
 src/python_names.rs#object_members	python/codegen/src/seampact/codegen/names.py#_object_members
 src/python_names.rs#enum_member	python/codegen/src/seampact/codegen/names.py#_enum_member
-src/python_names.rs#type_identifier	python/codegen/src/seampact/codegen/names.py#_type_identifier
+-	python/codegen/src/seampact/codegen/names.py#_type_identifier	merged: ../code-model/src/contract_facts.rs#type_identifier
 src/python_names.rs#refuse_collisions	python/codegen/src/seampact/codegen/names.py#_refuse_collisions
 src/contract_module.rs#contract_module	python/codegen/src/seampact/codegen/contract_module.py#contract_module
 src/contract_module.rs#ir_view	python/codegen/src/seampact/codegen/contract_module.py#ir_view
@@ -32,7 +32,7 @@ src/operation_types.rs#credentials	python/codegen/src/seampact/codegen/operation
 src/operation_types.rs#scopes	python/codegen/src/seampact/codegen/operation_types.py#_Emission._scopes
 src/operation_types.rs#input_class	python/codegen/src/seampact/codegen/operation_types.py#_Emission._input
 src/operation_types.rs#request	python/codegen/src/seampact/codegen/operation_types.py#_Emission._request
-src/operation_types.rs#is_signed	python/codegen/src/seampact/codegen/operation_types.py#_Emission._is_signed
+-	python/codegen/src/seampact/codegen/operation_types.py#_Emission._is_signed	merged: ../code-model/src/contract_facts.rs#is_signed
 src/operation_types.rs#redacted	python/codegen/src/seampact/codegen/operation_types.py#_Emission._redacted_reprs
 src/operation_types.rs#principal	python/codegen/src/seampact/codegen/operation_types.py#_Emission._principal
 src/operation_types.rs#response	python/codegen/src/seampact/codegen/operation_types.py#_Emission._response

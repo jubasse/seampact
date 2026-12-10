@@ -1,13 +1,12 @@
 //! The Python names of one api (ADR 0007 sections 4 and 5): a class per object schema and per
 //! enum, an attribute per object member and an upper snake case member per enum value.
 
-use std::str::FromStr;
-
 use indexmap::IndexMap;
-use seampact_code_model::{PYTHON, identifier_of, member_identifier_of};
-use seampact_diagnostics::InternalError;
+use seampact_code_model::{
+    PYTHON, enum_case_segments, identifier_of, member_identifier_of, type_identifier,
+};
 use seampact_ir::{ContractIr, Enum, EnumId, Name, ObjectSchema, Param, Schema, SchemaId};
-use seampact_naming::{NameSource, Role, SegmentsOptions, SegmentsResult, segments_of};
+use seampact_naming::Role;
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{IrLocation, TargetFailure};
 
@@ -56,14 +55,16 @@ pub fn api_names(ir: &ContractIr, refusals: &mut Refusals) -> Result<ApiNames, T
 
     for (schema_id, object) in &objects {
         let at = IrLocation::schema_location(schema_id.as_str()).below(&["name"]);
-        let class = type_identifier(&object.name, &at, refusals)?;
+        let class = type_identifier(&PYTHON, &object.name, &at, refusals)
+            .unwrap_or_else(|| PLACEHOLDER_CLASS.to_owned());
 
         names.schema_classes.insert(schema_id.to_string(), class);
     }
 
     for (enum_id, enumeration) in &enums {
         let at = IrLocation::enum_location(enum_id.as_str()).below(&["name"]);
-        let class = type_identifier(&enumeration.name, &at, refusals)?;
+        let class = type_identifier(&PYTHON, &enumeration.name, &at, refusals)
+            .unwrap_or_else(|| PLACEHOLDER_CLASS.to_owned());
 
         names.enum_classes.insert(enum_id.to_string(), class);
     }
@@ -191,11 +192,7 @@ fn enum_members(
 
     for (index, value) in enumeration.values.iter().enumerate() {
         let value_at = at.below_index("values", index);
-        let code_name = enumeration
-            .code_names
-            .as_ref()
-            .and_then(|code_names| code_names.get(value.as_str()));
-        let member = enum_member(value, index + 1, code_name, &value_at, refusals)?;
+        let member = enum_member(enumeration, value, index, &value_at, refusals)?;
 
         members.insert(value.clone(), member);
     }
@@ -212,16 +209,13 @@ fn enum_members(
 }
 
 fn enum_member(
+    enumeration: &Enum,
     value: &str,
-    position: usize,
-    code_name: Option<&Name>,
+    index: usize,
     at: &IrLocation,
     refusals: &mut Refusals,
 ) -> Result<String, TargetFailure> {
-    let segments = match code_name {
-        Some(code_name) => code_name.segments.clone(),
-        None => enum_value_segments(value, position)?,
-    };
+    let segments = enum_case_segments(enumeration, value, index)?;
 
     if segments.is_empty() {
         refusals.inconsistent(
@@ -234,35 +228,6 @@ fn enum_member(
     }
 
     identifier_of(&PYTHON, &segments, Role::EnumMember, None)
-}
-
-// The segments of an enum value written without a code name; none when it has no segment.
-fn enum_value_segments(value: &str, position: usize) -> Result<Vec<String>, TargetFailure> {
-    let options = SegmentsOptions {
-        code_name: None,
-        position: Some(position),
-    };
-    let split = segments_of(value, NameSource::EnumValue, &options)
-        .map_err(|error| InternalError::new(error.to_string()))?;
-
-    match split {
-        SegmentsResult::Segments(segments) => Ok(segments),
-        SegmentsResult::NoSegment => Ok(Vec::new()),
-    }
-}
-
-fn type_identifier(
-    name: &Name,
-    at: &IrLocation,
-    refusals: &mut Refusals,
-) -> Result<String, TargetFailure> {
-    let Ok(role) = Role::from_str(name.role.as_str()) else {
-        refusals.unknown_value(&at.below(&["role"]), name.role.as_str());
-
-        return Ok(PLACEHOLDER_CLASS.to_owned());
-    };
-
-    identifier_of(&PYTHON, &name.segments, role, name.status)
 }
 
 // Two identifiers of one kind that are equal, the first place named by every later one.

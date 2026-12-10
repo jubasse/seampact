@@ -7,12 +7,10 @@
 use indexmap::IndexMap;
 use seampact_code_model::{
     Argument, Declaration, DeclarationKind, Expression, Import, ImportKind, InterpolatedPart, Item,
-    Member, Method, SourceFile, Statement, TypeUse, python_import_groups, python_local_imports,
+    Member, Method, SourceFile, Statement, TypeUse, access_identity, identity_of, is_signed,
+    principal_schema, python_import_groups, python_local_imports, this_member,
 };
-use seampact_ir::{
-    Access, ContractIr, Identity, KnownTypeUseRef, Operation, Principal, ResponseShape,
-    TypeUse as IrTypeUse,
-};
+use seampact_ir::{ContractIr, KnownTypeUseRef, Operation, ResponseShape, TypeUse as IrTypeUse};
 use seampact_plan::server_forms::{Delivery, Refusals};
 use seampact_target::{IrLocation, TargetFailure};
 
@@ -350,7 +348,9 @@ impl Emission<'_, '_> {
             .map(|(part, annotation)| field(part, TypeUse::named(annotation), None))
             .collect();
 
-        if annotations.iter().any(|(part, _)| *part == BODY_MEMBER) && self.is_signed(operation) {
+        if annotations.iter().any(|(part, _)| *part == BODY_MEMBER)
+            && self.reads_signed_identity(operation)
+        {
             let listed: Vec<&str> = annotations.iter().map(|(part, _)| *part).collect();
 
             members.extend(self.redacted(&names.input, &listed, &[BODY_MEMBER]));
@@ -408,19 +408,8 @@ impl Emission<'_, '_> {
         ));
     }
 
-    fn is_signed(&self, operation: &Operation) -> bool {
-        match &operation.access {
-            Access::Identity(access) => self.is_signed_identity(access.identity.as_str()),
-            Access::Optional(access) => self.is_signed_identity(access.identity.as_str()),
-            _ => false,
-        }
-    }
-
-    fn is_signed_identity(&self, identity: &str) -> bool {
-        matches!(
-            self.input.ir.identities.get(identity),
-            Some(Identity::Signed(_))
-        )
+    fn reads_signed_identity(&self, operation: &Operation) -> bool {
+        identity_of(operation).is_some_and(|identity| is_signed(self.input.ir, identity))
     }
 
     // Who is calling and a signed body are printed `[redacted]`.
@@ -441,17 +430,8 @@ impl Emission<'_, '_> {
     }
 
     fn principal(&mut self, operation: &Operation, at: &IrLocation) -> Option<TypeUse> {
-        let (identity, is_optional) = match &operation.access {
-            Access::Identity(access) => (access.identity.as_str(), false),
-            Access::Optional(access) => (access.identity.as_str(), true),
-            _ => return None,
-        };
-        let declared = match self.input.ir.identities.get(identity) {
-            Some(Identity::Credential(credential)) => Some(&credential.principal),
-            Some(Identity::Signed(signed)) => Some(&signed.principal),
-            _ => None,
-        };
-        let Some(Principal::Schema(principal)) = declared else {
+        let access = access_identity(operation)?;
+        let Some(principal_id) = principal_schema(self.input.ir, access.identity) else {
             self.refusals.waiting(
                 "identity.principal",
                 "A principal that is not one schema",
@@ -461,15 +441,10 @@ impl Emission<'_, '_> {
 
             return Some(TypeUse::named(OBJECT_TYPE));
         };
-        let Some(name) = self
-            .input
-            .names
-            .schema_classes
-            .get(principal.schema.as_str())
-        else {
+        let Some(name) = self.input.names.schema_classes.get(principal_id.as_str()) else {
             self.refusals.inconsistent(
                 "principal.schema.missing",
-                &format!("No object schema '{}'", principal.schema),
+                &format!("No object schema '{principal_id}'"),
                 at,
             );
 
@@ -477,7 +452,7 @@ impl Emission<'_, '_> {
         };
         let written = TypeUse::named(&format!("{SCHEMAS_ALIAS}.{name}"));
 
-        Some(if is_optional {
+        Some(if access.optional {
             written.nullable()
         } else {
             written
@@ -809,13 +784,6 @@ fn generic(name: &str, arguments: Vec<TypeUse>) -> TypeUse {
     TypeUse::Named {
         name: name.to_owned(),
         arguments,
-    }
-}
-
-fn this_member(name: &str) -> Expression {
-    Expression::Member {
-        target: Box::new(Expression::This),
-        name: name.to_owned(),
     }
 }
 

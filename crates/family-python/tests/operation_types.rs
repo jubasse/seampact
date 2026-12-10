@@ -4,15 +4,15 @@
 use std::fs;
 
 use indexmap::IndexMap;
-use seampact_code_model::{PYTHON, identifier_of, print_source_file};
+use seampact_code_model::{NameCase, NameClaims, PYTHON, identifier_of, print_source_file};
 use seampact_family_python::{
-    NameClaims, OperationTypeNames, OperationTypesInput, OperationTypesLayout, api_names,
-    identity_credentials, operation_types_module, with_input_schemas,
+    OperationTypeNames, OperationTypesInput, OperationTypesLayout, api_names, identity_credentials,
+    operation_types_module, with_input_schemas,
 };
 use seampact_ir::{ContractIr, ResponseShape};
 use seampact_naming::{NameSource, Role, SegmentsOptions, SegmentsResult, segments_of};
-use seampact_plan::server_forms::Refusals;
-use seampact_target::{TargetFailure, TargetId};
+use seampact_plan::server_forms::{KeptFormsRequest, Refusals, plan_kept_forms};
+use seampact_target::{CodeLanguage, TargetFailure, TargetId};
 use seampact_target_testing::{TestResult, reference_ir};
 
 const ORACLE: &str = concat!(
@@ -119,12 +119,15 @@ fn layout_of(
         );
     }
 
-    let kept: Vec<&str> = ir
-        .operations
-        .iter()
-        .map(|operation| operation.id.as_str())
-        .collect();
-    let mut claims = NameClaims::new("operation types");
+    let kept = plan_kept_forms(
+        ir,
+        &KeptFormsRequest {
+            target: TargetId::new("fastapi"),
+            releases: &[],
+        },
+    )?
+    .plan;
+    let mut claims = NameClaims::new(NameCase::Sensitive, CodeLanguage::Python);
     let credentials = identity_credentials(ir, &kept, &mut claims, refusals)?;
 
     Ok(OperationTypesLayout {
