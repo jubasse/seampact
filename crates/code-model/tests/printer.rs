@@ -62,15 +62,9 @@ fn an_else_branch_and_an_empty_python_body() {
 
 fn error_class() -> Declaration {
     Declaration {
-        permits: Vec::new(),
-        kind: DeclarationKind::Class,
-        name: "ApiNotFoundError".to_owned(),
         doc: vec!["The error 'api.not_found'.".to_owned()],
-        attributes: Vec::new(),
-        visibility: None,
         modifiers: vec![Modifier::Final],
         extends: vec![TypeUse::named("TasksContractException")],
-        implements: Vec::new(),
         members: vec![
             Member::Constant(Constant {
                 name: "CODE".to_owned(),
@@ -87,21 +81,16 @@ fn error_class() -> Declaration {
                 value: Expression::Integer(404),
             }),
             Member::Method(Method {
-                throws: Vec::new(),
-                default_value: None,
-                name: "contractCode".to_owned(),
-                doc: Vec::new(),
-                attributes: Vec::new(),
                 visibility: Some(Visibility::Public),
-                modifiers: Vec::new(),
-                parameters: Vec::new(),
                 returns: Some(TypeUse::named("string")),
                 body: Some(vec![Statement::Return(Some(Expression::StaticMember {
                     class: "self".to_owned(),
                     name: "CODE".to_owned(),
                 }))]),
+                ..Method::new("contractCode")
             }),
         ],
+        ..Declaration::new(DeclarationKind::Class, "ApiNotFoundError")
     }
 }
 
@@ -133,15 +122,7 @@ fn a_php_class_keeps_the_nette_layout() {
 #[test]
 fn a_java_record_and_enum_keep_the_javapoet_layout() {
     let record = Declaration {
-        permits: Vec::new(),
-        kind: DeclarationKind::Record,
-        name: "Task".to_owned(),
-        doc: Vec::new(),
-        attributes: Vec::new(),
         visibility: Some(Visibility::Public),
-        modifiers: Vec::new(),
-        extends: Vec::new(),
-        implements: Vec::new(),
         members: vec![Member::Field(Field {
             name: "title".to_owned(),
             doc: Vec::new(),
@@ -154,17 +135,10 @@ fn a_java_record_and_enum_keep_the_javapoet_layout() {
             }),
             default: None,
         })],
+        ..Declaration::new(DeclarationKind::Record, "Task")
     };
     let enumeration = Declaration {
-        permits: Vec::new(),
-        kind: DeclarationKind::Enum { backing: None },
-        name: "Status".to_owned(),
-        doc: Vec::new(),
-        attributes: Vec::new(),
         visibility: Some(Visibility::Public),
-        modifiers: Vec::new(),
-        extends: Vec::new(),
-        implements: Vec::new(),
         members: vec![
             Member::EnumCase(EnumCase {
                 name: "OPEN".to_owned(),
@@ -179,6 +153,7 @@ fn a_java_record_and_enum_keep_the_javapoet_layout() {
                 value: Some(Expression::StringLiteral("done".to_owned())),
             }),
         ],
+        ..Declaration::new(DeclarationKind::Enum { backing: None }, "Status")
     };
     let file = SourceFile {
         namespace: Some("com.example.tasks".to_owned()),
@@ -202,9 +177,6 @@ fn a_java_record_and_enum_keep_the_javapoet_layout() {
 #[test]
 fn a_python_module_keeps_the_ruff_layout() {
     let dataclass = Declaration {
-        permits: Vec::new(),
-        kind: DeclarationKind::Record,
-        name: "Task".to_owned(),
         doc: vec!["One task.".to_owned()],
         attributes: vec![seampact_code_model::Attribute {
             name: "_dataclasses.dataclass".to_owned(),
@@ -213,10 +185,6 @@ fn a_python_module_keeps_the_ruff_layout() {
                 value: Expression::Boolean(true),
             }],
         }],
-        visibility: None,
-        modifiers: Vec::new(),
-        extends: Vec::new(),
-        implements: Vec::new(),
         members: vec![
             Member::Field(Field {
                 name: "title".to_owned(),
@@ -228,13 +196,6 @@ fn a_python_module_keeps_the_ruff_layout() {
                 default: Some(Expression::Null),
             }),
             Member::Method(Method {
-                throws: Vec::new(),
-                default_value: None,
-                name: "label".to_owned(),
-                doc: Vec::new(),
-                attributes: Vec::new(),
-                visibility: None,
-                modifiers: Vec::new(),
                 parameters: vec![Parameter {
                     name: "prefix".to_owned(),
                     attributes: Vec::new(),
@@ -247,8 +208,10 @@ fn a_python_module_keeps_the_ruff_layout() {
                 body: Some(vec![Statement::Return(Some(Expression::Variable(
                     "prefix".to_owned(),
                 )))]),
+                ..Method::new("label")
             }),
         ],
+        ..Declaration::new(DeclarationKind::Record, "Task")
     };
     let file = SourceFile {
         namespace: None,
@@ -285,19 +248,12 @@ fn a_python_module_keeps_the_ruff_layout() {
 /// A module-level Python function, outside any declaration.
 fn free_function() -> Method {
     Method {
-        throws: Vec::new(),
-        default_value: None,
-        name: "schemas".to_owned(),
-        doc: Vec::new(),
-        attributes: Vec::new(),
-        visibility: None,
-        modifiers: Vec::new(),
-        parameters: Vec::new(),
         returns: Some(TypeUse::Named {
             name: "list".to_owned(),
             arguments: vec![TypeUse::named("str")],
         }),
         body: Some(vec![Statement::Return(Some(Expression::List(Vec::new())))]),
+        ..Method::new("schemas")
     }
 }
 
@@ -317,16 +273,10 @@ fn a_php_parameter_groups_its_attributes_in_one_bracket_pair() {
         default: None,
     };
     let method = Method {
-        throws: Vec::new(),
-        default_value: None,
-        name: "open".to_owned(),
-        doc: Vec::new(),
-        attributes: Vec::new(),
         visibility: Some(Visibility::Public),
-        modifiers: Vec::new(),
         parameters: vec![parameter],
-        returns: None,
         body: Some(Vec::new()),
+        ..Method::new("open")
     };
     let printed = print_source_file(
         &SourceFile {

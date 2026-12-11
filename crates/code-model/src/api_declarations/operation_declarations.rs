@@ -579,16 +579,12 @@ impl Builder<'_> {
         };
 
         Method {
-            throws: Vec::new(),
-            default_value: None,
-            name: factory.to_owned(),
-            doc: Vec::new(),
-            attributes: Vec::new(),
             visibility: Some(Visibility::Public),
             modifiers: vec![Modifier::Static],
             parameters,
             returns: Some(TypeUse::named(SELF_TYPE)),
             body: Some(vec![Statement::Return(Some(created))]),
+            ..Method::new(factory)
         }
     }
 }

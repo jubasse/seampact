@@ -171,19 +171,14 @@ pub fn redacted_to_string(
     parts.push(Expression::StringLiteral(pending_text));
 
     Method {
-        name: "toString".to_owned(),
-        doc: Vec::new(),
         attributes: vec![Attribute {
             name: OVERRIDE.to_owned(),
             arguments: Vec::new(),
         }],
         visibility: Some(Visibility::Public),
-        modifiers: Vec::new(),
-        parameters: Vec::new(),
         returns: Some(TypeUse::named(STRING)),
-        throws: Vec::new(),
-        default_value: None,
         body: Some(vec![Statement::Return(Some(Expression::Concat(parts)))]),
+        ..Method::new("toString")
     }
 }
 

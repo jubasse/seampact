@@ -109,34 +109,21 @@ pub fn credentials_class(
         let shown = format!("{}({})", names.class_name, rendered.join(", "));
 
         members.push(Member::Method(Method {
-            name: "__repr__".to_owned(),
-            doc: Vec::new(),
-            attributes: Vec::new(),
-            visibility: None,
-            modifiers: Vec::new(),
-            parameters: Vec::new(),
             returns: Some(TypeUse::named("str")),
-            throws: Vec::new(),
-            default_value: None,
             body: Some(vec![Statement::Return(Some(Expression::StringLiteral(
                 shown,
             )))]),
+            ..Method::new("__repr__")
         }));
     }
 
     Declaration {
-        kind: DeclarationKind::Class,
-        name: names.class_name.clone(),
         doc: vec![format!(
             "The credentials a request presents for identity '{identity}', one per scheme, None when absent."
         )],
         attributes: vec![decorator],
-        visibility: None,
-        modifiers: Vec::new(),
-        extends: Vec::new(),
-        implements: Vec::new(),
-        permits: Vec::new(),
         members,
+        ..Declaration::new(DeclarationKind::Class, names.class_name.clone())
     }
 }
 

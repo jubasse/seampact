@@ -27,6 +27,25 @@ pub struct Declaration {
     pub members: Vec<Member>,
 }
 
+impl Declaration {
+    /// A declaration of `kind` named `name`, with every other part empty.
+    #[must_use]
+    pub fn new(kind: DeclarationKind, name: impl Into<String>) -> Self {
+        Self {
+            kind,
+            name: name.into(),
+            doc: Vec::new(),
+            attributes: Vec::new(),
+            visibility: None,
+            modifiers: Vec::new(),
+            extends: Vec::new(),
+            implements: Vec::new(),
+            permits: Vec::new(),
+            members: Vec::new(),
+        }
+    }
+}
+
 /// What a declaration declares.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum DeclarationKind {
@@ -117,6 +136,25 @@ pub struct Method {
     pub default_value: Option<Expression>,
     /// Its body; `None` for an abstract or interface method.
     pub body: Option<Vec<Statement>>,
+}
+
+impl Method {
+    /// A method named `name`, with every other part empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            doc: Vec::new(),
+            attributes: Vec::new(),
+            visibility: None,
+            modifiers: Vec::new(),
+            parameters: Vec::new(),
+            returns: None,
+            throws: Vec::new(),
+            default_value: None,
+            body: None,
+        }
+    }
 }
 
 /// A parameter of a method.

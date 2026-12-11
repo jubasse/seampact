@@ -27,16 +27,8 @@ fn the_deadline_property_is_the_one_x_property() -> TestResult {
         .ok_or("the operation reads a deadline header")?;
     let class = SourceFile {
         items: vec![Item::Declaration(Declaration {
-            kind: DeclarationKind::Class,
-            name: "Request".to_owned(),
-            doc: Vec::new(),
-            attributes: Vec::new(),
-            visibility: None,
-            modifiers: Vec::new(),
-            extends: Vec::new(),
-            implements: Vec::new(),
-            permits: Vec::new(),
             members: addition.methods.into_iter().map(Member::Method).collect(),
+            ..Declaration::new(DeclarationKind::Class, "Request")
         })],
         ..SourceFile::default()
     };

@@ -86,7 +86,6 @@ pub fn deadline_addition(
 
 fn deadline_property(header: &str, read: Expression) -> Method {
     Method {
-        name: "deadline".to_owned(),
         doc: vec![format!(
             "When the caller stops waiting, from its '{header}' header; None when it sent none."
         )],
@@ -94,13 +93,9 @@ fn deadline_property(header: &str, read: Expression) -> Method {
             name: "property".to_owned(),
             arguments: Vec::new(),
         }],
-        visibility: None,
-        modifiers: Vec::new(),
-        parameters: Vec::new(),
         returns: Some(TypeUse::named(&format!("{DEADLINE_ALIAS}.RequestDeadline")).nullable()),
-        throws: Vec::new(),
-        default_value: None,
         body: Some(vec![Statement::Return(Some(read))]),
+        ..Method::new("deadline")
     }
 }
 

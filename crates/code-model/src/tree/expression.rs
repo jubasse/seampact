@@ -104,10 +104,11 @@ pub enum Expression {
         /// How the call splits.
         split: CallSplit,
     },
+    /// A number written as given, in every language: a float (`1.5`, `1.0E+25`) or a Java `long`
+    /// (`1L`).
+    Number(String),
     // The forms below are PHP's: no other language builds them, and a printer under another
     // language's rules writes them the PHP way.
-    /// A number written as given, such as the text of a PHP float (`1.5`, `1.0E+25`).
-    Number(String),
     /// A string as PHP's `var_export` writes it: single quotes, `\\` and `\'` escaped, nothing
     /// else, where [`Expression::StringLiteral`] writes it as Nette's dumper does.
     ExportedString(String),

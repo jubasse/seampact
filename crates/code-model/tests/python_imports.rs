@@ -15,18 +15,7 @@ fn module_import(path: &str, alias: &str) -> Import {
 }
 
 fn empty_class() -> Item {
-    Item::Declaration(Declaration {
-        kind: DeclarationKind::Class,
-        name: "A".to_owned(),
-        doc: Vec::new(),
-        attributes: Vec::new(),
-        visibility: None,
-        modifiers: Vec::new(),
-        extends: Vec::new(),
-        implements: Vec::new(),
-        permits: Vec::new(),
-        members: Vec::new(),
-    })
+    Item::Declaration(Declaration::new(DeclarationKind::Class, "A"))
 }
 
 #[test]

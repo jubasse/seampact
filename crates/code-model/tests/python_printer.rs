@@ -37,32 +37,18 @@ fn method(
     body: Option<Vec<Statement>>,
 ) -> Method {
     Method {
-        name: name.to_owned(),
-        doc: Vec::new(),
-        attributes: Vec::new(),
-        visibility: None,
-        modifiers: Vec::new(),
         parameters,
         returns: Some(TypeUse::named(returns)),
-        throws: Vec::new(),
-        default_value: None,
         body,
+        ..Method::new(name)
     }
 }
 
 fn class_with(name: &str, members: Vec<Member>) -> SourceFile {
     SourceFile {
         items: vec![Item::Declaration(Declaration {
-            kind: DeclarationKind::Class,
-            name: name.to_owned(),
-            doc: Vec::new(),
-            attributes: Vec::new(),
-            visibility: None,
-            modifiers: Vec::new(),
-            extends: Vec::new(),
-            implements: Vec::new(),
-            permits: Vec::new(),
             members,
+            ..Declaration::new(DeclarationKind::Class, name)
         })],
         ..SourceFile::default()
     }
