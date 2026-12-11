@@ -12,7 +12,7 @@ pub(crate) const PYDANTIC_ALIAS: &str = "_pydantic";
 pub const ABC_ALIAS: &str = "_abc";
 
 /// The alias of the `seampact.hooks` module.
-pub(crate) const HOOKS_ALIAS: &str = "_hooks";
+pub const HOOKS_ALIAS: &str = "_hooks";
 
 /// `import path as alias`, so no framework name sits bare beside the contract's names.
 #[must_use]

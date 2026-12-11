@@ -525,6 +525,10 @@ fn method_header(
 ) -> String {
     let mut words = modifier_words(method.visibility, &method.modifiers, rules);
 
+    if method.modifiers.contains(&Modifier::Async) && rules.modifiers == ModifierSyntax::Unwritten {
+        words.push("async".to_owned());
+    }
+
     if let Some(keyword) = rules.methods.keyword {
         words.push(keyword.to_owned());
     }
@@ -813,6 +817,7 @@ fn modifier_words(
         Modifier::Abstract => "abstract",
         Modifier::Readonly => "readonly",
         Modifier::Static => "static",
+        Modifier::Async => "async",
         Modifier::Sealed => "sealed",
         Modifier::Transient => "transient",
     };

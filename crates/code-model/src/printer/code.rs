@@ -56,6 +56,11 @@ fn push_statement(lines: &mut Lines<'_>, statement: &Statement, depth: usize) {
 
             lines.push(depth, &format!("{text}{terminator}"));
         }
+        Statement::Return(Some(value @ Expression::SplitCall { .. })) => {
+            let head = format!("{} ", rules.keywords.return_keyword);
+
+            push_split(lines, depth, &head, value, terminator);
+        }
         Statement::Return(value) => {
             let keyword = rules.keywords.return_keyword;
             let text = match value {
@@ -289,6 +294,7 @@ pub(crate) fn print_expression_at(
             print_arguments(arguments, rules)
         ),
         Expression::Tuple(items) | Expression::TupleOnePerLine(items) => print_tuple(items, rules),
+        Expression::Await(call) => format!("await {}", print_expression(call, rules)),
         Expression::Set(items) => {
             let written: Vec<String> = items
                 .iter()

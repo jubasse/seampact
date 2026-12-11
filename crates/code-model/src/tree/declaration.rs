@@ -218,6 +218,8 @@ pub enum Modifier {
     Readonly,
     /// `static`.
     Static,
+    /// `async` (Python).
+    Async,
     /// `sealed` (Java).
     Sealed,
     /// `transient` (Java).
