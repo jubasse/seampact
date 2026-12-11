@@ -264,10 +264,6 @@ pub fn print_expression(expression: &Expression, rules: &LanguageRules) -> Strin
 /// The text of `expression` starting `column` characters into its line, which a PHP array
 /// reads to decide whether it fits.
 #[must_use]
-#[expect(
-    clippy::too_many_lines,
-    reason = "one arm per expression form, each a call to its own printer"
-)]
 pub(crate) fn print_expression_at(
     expression: &Expression,
     rules: &LanguageRules,
