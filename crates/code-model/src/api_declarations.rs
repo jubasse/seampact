@@ -17,7 +17,6 @@ use seampact_target::{TargetFailure, TargetId};
 use crate::api_layout::ApiLayout;
 use crate::class_file::PhpClassFile;
 use crate::language_rules::LanguageRules;
-use crate::not_ported::builder_not_ported;
 use crate::tree::{Attribute, Declaration, Import};
 use crate::type_mapping::TypeMapping;
 
@@ -128,10 +127,6 @@ pub enum OperationPart {
 /// How a family's language declares what the builder decides.
 #[derive(Debug, Clone, Copy)]
 pub struct DeclarationIdioms {
-    /// How a record is declared.
-    pub record_form: RecordForm,
-    /// How an enum is declared.
-    pub enum_form: EnumForm,
     /// The runtime class an error's exception extends.
     pub exception_base: &'static str,
     /// The validation attributes of a member's refinements.
@@ -168,26 +163,6 @@ pub enum HandlerAccessForm {
     OnRequest,
 }
 
-/// How a record is declared.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum RecordForm {
-    /// A Java `record`.
-    Record,
-    /// A final readonly class with a promoted constructor (PHP).
-    PromotedConstructor,
-    /// A class with annotated fields under a decorator (a Python dataclass), named here.
-    DecoratedClass(&'static str),
-}
-
-/// How an enum is declared.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum EnumForm {
-    /// A backed enum (`enum E: string`, an enum with a value constructor).
-    Backed,
-    /// A class extending the named base (`StrEnum`).
-    Base(&'static str),
-}
-
 /// The declarations of the api `input` describes, with the refusals found while building them.
 ///
 /// The enums and objects come first, then the exceptions, the operations in the kept order and
@@ -195,13 +170,10 @@ pub enum EnumForm {
 ///
 /// # Errors
 ///
-/// [`TargetFailure::Internal`] for a name the IR should not hold, and for a declaration form the
-/// language of `input` has no builder for yet: a Java record, a Python dataclass or base enum.
+/// [`TargetFailure::Internal`] for a name the IR should not hold.
 pub fn build_api_declarations(
     input: &ApiDeclarationsInput<'_>,
 ) -> Result<Collected<ApiDeclarations>, TargetFailure> {
-    require_php_forms(input.idioms)?;
-
     let mut builder = Builder {
         input,
         refusals: Refusals::new(input.target),
@@ -242,15 +214,4 @@ impl Builder<'_> {
             names: file.clone(),
         });
     }
-}
-
-// Only the PHP forms have a builder; a Java record or a Python class form is refused by name.
-fn require_php_forms(idioms: &DeclarationIdioms) -> Result<(), TargetFailure> {
-    if matches!(idioms.record_form, RecordForm::PromotedConstructor)
-        && matches!(idioms.enum_form, EnumForm::Backed)
-    {
-        return Ok(());
-    }
-
-    Err(builder_not_ported("build_api_declarations"))
 }
