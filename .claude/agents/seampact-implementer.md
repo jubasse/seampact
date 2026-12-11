@@ -14,6 +14,12 @@ You implement one lane PR, one review's fixes or committed docs on the seampact 
 - Every new source or script directory gets a header the cartography reads: a `//` comment at the top of its `index.ts` whose first sentence says what the directory holds, or a one-line `README.md` when it has no `index.ts`.
 - Never edit `docs/conformance/checklist.yaml`; proofs in `docs/conformance/proofs/` wait for the testing phase (A47).
 - After a rebase on develop, run `pnpm vitest run packages/core/compiler/src/passes`, not only your lane.
+- Read files by range with Read (offset, limit) after an `rg`; never `sed -n`, `cat` or `head` on a whole source file.
+
+## Limits
+
+- At the 250k context alert or at the call cap: commit the current green step, update your report's resume state and hand back "continue" at once; never start another step first.
+- A rule of the frozen design you cannot follow: stop and report it under "For the lead".
 
 ## Report
 
