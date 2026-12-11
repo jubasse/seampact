@@ -199,6 +199,14 @@ pub enum Expression {
         /// The arguments, the first on the call's line.
         arguments: Vec<Argument>,
     },
+    /// A call whose arguments each start a line, at the statement's own indent: Java's
+    /// `Map.ofEntries(` over lines, for a table of entries.
+    LinesCall {
+        /// The called function.
+        callee: Box<Expression>,
+        /// The arguments, one per line.
+        arguments: Vec<Argument>,
+    },
 }
 
 /// A PHP closure.

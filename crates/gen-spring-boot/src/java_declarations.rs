@@ -59,3 +59,21 @@ pub fn java_method(
         ..Method::new(name)
     }
 }
+
+/// `@Override public String <name>() { return "<text>"; }`.
+#[must_use]
+pub fn override_text_method(name: &str, text: &str) -> Method {
+    let mut method = java_method(
+        name,
+        Visibility::Public,
+        Vec::new(),
+        Some(TypeUse::named(java_classes::STRING)),
+        Some(vec![Statement::Return(Some(Expression::StringLiteral(
+            text.to_owned(),
+        )))]),
+    );
+
+    method.attributes = vec![override_annotation()];
+
+    method
+}

@@ -365,6 +365,7 @@ pub(crate) fn print_expression_at(
         Expression::ContinuedCall { callee, arguments } => {
             print_continued_call(callee, arguments, rules)
         }
+        Expression::LinesCall { callee, arguments } => print_lines_call(callee, arguments, rules),
     }
 }
 
@@ -390,6 +391,20 @@ fn print_continued_call(
 
     format!(
         "{}({})",
+        print_expression(callee, rules),
+        printed.join(",\n")
+    )
+}
+
+/// `callee(` then each argument on its own line, `)` after the last.
+fn print_lines_call(callee: &Expression, arguments: &[Argument], rules: &LanguageRules) -> String {
+    let printed: Vec<String> = arguments
+        .iter()
+        .map(|argument| print_arguments(std::slice::from_ref(argument), rules))
+        .collect();
+
+    format!(
+        "{}(\n{})",
         print_expression(callee, rules),
         printed.join(",\n")
     )
@@ -546,6 +561,10 @@ fn escape_double_quoted(literal: &str) -> String {
 
 /// `match (subject) {` with one arm per line, each ending with a comma.
 fn print_match(subject: &Expression, arms: &[MatchArm], rules: &LanguageRules) -> String {
+    if rules.language == CodeLanguage::Java {
+        return print_switch(subject, arms, rules);
+    }
+
     let indent = " ".repeat(rules.indent_width);
     let mut text = format!("match ({}) {{\n", print_expression(subject, rules));
 
@@ -558,6 +577,30 @@ fn print_match(subject: &Expression, arms: &[MatchArm], rules: &LanguageRules) -
         let _ = writeln!(
             text,
             "{indent}{condition} => {},",
+            print_expression(&arm.value, rules)
+        );
+    }
+
+    text.push('}');
+
+    text
+}
+
+/// Java's `switch (subject) {` with one `case condition -> value;` per line, the `default` arm
+/// without a condition.
+fn print_switch(subject: &Expression, arms: &[MatchArm], rules: &LanguageRules) -> String {
+    let indent = " ".repeat(rules.indent_width);
+    let mut text = format!("switch ({}) {{\n", print_expression(subject, rules));
+
+    for arm in arms {
+        let label = arm.condition.as_ref().map_or_else(
+            || "default".to_owned(),
+            |condition| format!("case {}", print_expression(condition, rules)),
+        );
+
+        let _ = writeln!(
+            text,
+            "{indent}{label} -> {};",
             print_expression(&arm.value, rules)
         );
     }

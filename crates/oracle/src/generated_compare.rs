@@ -45,6 +45,9 @@ const PYPI_PREFIX: &str = "pypi:";
 const GENERATOR_VERSION_PROPERTIES: [(&str, &str); 2] =
     [("generatorVersion", ":"), ("GENERATED_BY", "=")];
 
+/// The tokens that lead to the version literal of a Java binding: `generatorVersion() { return`.
+const JAVA_VERSION_METHOD_TOKENS: [&str; 5] = ["generatorVersion", "(", ")", "{", "return"];
+
 /// What the generator's own version is written as, in a `generatorVersion` property, before a
 /// comparison.
 const GENERATOR_VERSION_TOKEN: &str = "\"<generator-version>\"";
@@ -221,7 +224,19 @@ fn with_generator_version_token<'text>(
         .map(|(start, _)| start + 2)
         .collect();
 
-    for position in literal_positions {
+    let method_positions: Vec<usize> = tokens
+        .windows(JAVA_VERSION_METHOD_TOKENS.len() + 1)
+        .enumerate()
+        .filter(|(_, window)| {
+            window.starts_with(&JAVA_VERSION_METHOD_TOKENS)
+                && window
+                    .last()
+                    .is_some_and(|literal| is_string_of(literal, version))
+        })
+        .map(|(start, _)| start + JAVA_VERSION_METHOD_TOKENS.len())
+        .collect();
+
+    for position in literal_positions.into_iter().chain(method_positions) {
         if let Some(token) = tokens.get_mut(position) {
             *token = GENERATOR_VERSION_TOKEN;
         }
@@ -694,6 +709,23 @@ mod tests {
             &format!("'{RUST_VERSION}'"),
             "generatorVersion"
         ));
+    }
+
+    #[test]
+    fn the_generator_version_method_of_a_java_binding_follows_the_same_rule() {
+        let binding = |version: &str| {
+            format!("final class A {{ String generatorVersion() {{ return \"{version}\"; }} }}\n")
+        };
+
+        assert!(
+            generated_file_mismatch(
+                "A.java",
+                &binding(RECORDED_TYPESCRIPT_VERSION),
+                &binding(RUST_VERSION),
+                &no_package,
+            )
+            .is_none()
+        );
     }
 
     #[test]

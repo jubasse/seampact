@@ -67,3 +67,68 @@ src/security_types.rs#matchers_type	jvm/seampact-spring-boot/src/main/kotlin/io/
 src/security_types.rs#matcher_kinds_of	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt#accessKindsOf
 src/security_types.rs#security_configuration_type	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt#securityConfigurationType
 src/security_types.rs#bean_method	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt#securityBean
+src/authenticate_requests.rs#authenticate_request_types	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/AuthenticateRequests.kt#authenticateRequestTypes
+src/spring_paging.rs#is_spring_page_list	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt#isSpringPageList
+src/spring_paging.rs#uses_spring_pages	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt#usesSpringPages
+src/spring_paging.rs#spring_sort_properties	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt#springSortProperties
+src/spring_paging.rs#check_spring_sort_keys	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt#checkSpringSortKeys
+src/spring_paging.rs#page_record	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt#pageRecord
+src/spring_boot_options.rs#parse_spring_boot_options	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt#SpringBootOptions.parse
+src/spring_boot_options.rs#refuse_unknown_keys	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt#SpringBootOptions.unknownKey
+src/spring_boot_options.rs#read_package	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt#SpringBootOptions.packageOf
+src/spring_boot_options.rs#read_indent	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt#SpringBootOptions.indentOf
+src/spring_boot_options.rs#read_flag	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt#SpringBootOptions.booleanValue
+src/spring_boot_options.rs#read_spring_security	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt#SpringBootOptions.springSecurityOf
+src/spring_boot_options.rs#refuse_unsupported_keys	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt#SpringBootOptions.namingOptionRefused
+src/spring_boot_options.rs#refuse_unsupported	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt#SpringBootOptions.refusal
+src/hook_types.rs#authenticate_hook_types	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt#authenticateHookTypes
+src/hook_types.rs#api_hook_types	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt#apiHookTypes
+src/hook_types.rs#api_hook_type	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt#apiHookType
+src/binding_type.rs#binding_type	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt#bindingType
+src/binding_type.rs#hook_type_method	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt#hookTypeMethod
+src/binding_type.rs#spring_page_methods	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt#springPageMethods
+src/binding_type.rs#entries_expression	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt#mapEntries
+src/binding_type.rs#map_of	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt#mapExpression
+src/binding_type.rs#params_table	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt#requirementParamsEntries
+src/binding_type.rs#entries_method	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt#mapMethod
+src/binding_type.rs#contract_code_method	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt#contractCodeMethod
+src/binding_type.rs#authenticate_method	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt#authenticateMethod
+src/configuration_type.rs#configuration_type	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt#configurationType
+src/boundary_bean.rs#registration_prefix	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt#registrationPrefix
+src/boundary_bean.rs#boundary_bean_name	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt#boundaryBeanName
+src/configuration_type.rs#registration_statements	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt#bean
+src/artefact_switches.rs#refuse_waiting_switches	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootEntry.kt#checkArtefact
+src/generate.rs#route_json	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootEntry.kt#FrameworkRoute.toJson
+src/generate.rs#generate_spring_boot	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootTarget.kt#SpringBootTarget.generate
+src/generate.rs#api_types	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootTarget.kt#SpringBootTarget.javaTypes
+src/generate.rs#boundary_types	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootTarget.kt#SpringBootTarget.boundaryTypes
+src/generate.rs#path_of	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootTarget.kt#SpringBootTarget.javaFile
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/FormatForms.kt#checkSuccessFormat	skip: the shared server_forms plan reads the success formats
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/FormatForms.kt#successShapeOf	skip: the shared server_forms plan reads the success formats
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/FormatForms.kt#slotPath	skip: the shared server_forms plan reads the success formats
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt#NativeDocs.of	skip: nativeDocs is not declared, so the app config refuses the artefact before the target runs
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt#springdocOperation	skip: nativeDocs is not declared, so the app config refuses the artefact before the target runs
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt#springdocContent	skip: nativeDocs is not declared, so the app config refuses the artefact before the target runs
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt#implementationSchema	skip: nativeDocs is not declared, so the app config refuses the artefact before the target runs
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt#springdocHiddenInput	skip: nativeDocs is not declared, so the app config refuses the artefact before the target runs
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt#checkPaging	skip: the shared server_forms plan checks the paging forms
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt#checkRestrictedSortKeys	skip: the shared server_forms plan checks the paging forms
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt#checkPageTemplates	skip: the shared server_forms plan checks the paging forms
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt#checkSlots	skip: the shared server_forms plan checks the paging forms
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt#templateSlots	skip: the shared server_forms plan checks the paging forms
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt#isScalarTemplate	skip: the shared server_forms plan checks the paging forms
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootEntry.kt#checkEntry	skip: the shared plan and the app config check the entry
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootEntry.kt#waitingEntryMember	skip: the shared plan and the app config check the entry
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt#SpringBootOptions.pointer	skip: the shared option readers and the unsupported-key refusal cover it
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt#SpringBootOptions.refuseLayout	skip: the shared option readers and the unsupported-key refusal cover it
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt#SpringBootOptions.refuseHandlers	skip: the shared option readers and the unsupported-key refusal cover it
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt#SpringBootOptions.enumValue	skip: the shared option readers and the unsupported-key refusal cover it
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt#Refusals.add	skip: the shared Refusals of seampact_plan
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt#Refusals.waiting	skip: the shared Refusals of seampact_plan
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt#Refusals.unknownValue	skip: the shared Refusals of seampact_plan
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt#Refusals.inconsistent	skip: the shared Refusals of seampact_plan
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt#Refusals.throwIfAny	skip: the shared Refusals of seampact_plan
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt#IrPlace.below	skip: the shared Refusals of seampact_plan
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt#IrPlace.ofOperation	skip: the shared Refusals of seampact_plan
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootTarget.kt#SpringBootTarget.handlerWarnings	skip: handler_form_warnings of the shared plan; the properties file waits for frameworkDocs in GenerateInput
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootTarget.kt#SpringBootTarget.frameworkDocsFiles	skip: handler_form_warnings of the shared plan; the properties file waits for frameworkDocs in GenerateInput

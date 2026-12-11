@@ -18,6 +18,7 @@ use seampact_gen_nestjs::NESTJS;
 use seampact_gen_nextjs::NEXTJS;
 use seampact_gen_ninja::NINJA;
 use seampact_gen_react::REACT;
+use seampact_gen_spring_boot::SPRING_BOOT;
 use seampact_gen_symfony::SYMFONY;
 use seampact_gen_ts::TS;
 use seampact_gen_vue::VUE;
@@ -41,6 +42,7 @@ pub fn registry() -> Registry {
         &FASTIFY,
         &LARAVEL,
         &SYMFONY,
+        &SPRING_BOOT,
         &API_PLATFORM,
         &NESTJS,
         &ADONIS,
