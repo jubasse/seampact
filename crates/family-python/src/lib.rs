@@ -14,6 +14,7 @@ mod number_literal;
 mod operation_layout;
 mod operation_types;
 mod placement_lines;
+mod placement_parts;
 mod pydantic_forms;
 mod pydantic_layout;
 mod pydantic_models;
@@ -47,6 +48,12 @@ pub use placement_lines::{
     add_operation_call, credentials_types, operation_types_arguments, tuple_literal,
     unexpected_error_listener,
 };
+pub use placement_parts::{
+    GENERATED_BY_NAME, PLACEMENT_NAME, factory_of, generated_by_statement,
+    handler_factories_declaration, hook_factories_parameter, keyword_only_marker, name_expression,
+    named_argument, operation_registration, optional_parameter, or_empty_mapping, runtime_call,
+    runtime_name, text_expression, typed_parameter, typing_final_declaration,
+};
 pub use pydantic_forms::refuse_unserved_forms;
 pub use pydantic_layout::api_layout;
 pub use pydantic_models::{PYDANTIC_MAJOR, PYDANTIC_PACKAGE, RulesMode, pydantic_schemas_module};
@@ -60,10 +67,13 @@ pub use python_framework::{
 };
 pub use python_names::{ApiNames, api_names, member_identifier, part_attributes};
 pub use python_options::{
-    INDENT_SPACES, PythonOptions, RunTimeDefaults, parse_python_options, read_rules_option,
-    read_run_time_defaults, refuse_unknown_options, refuse_unsupported_option_values,
+    INDENT_SPACES, PythonOptions, RunTimeDefaults, parse_python_options, read_choice,
+    read_rules_option, read_run_time_defaults, refuse_unknown_options,
+    refuse_unsupported_option_values,
 };
 pub use python_server::PythonServer;
 pub use request_deadline::{deadline_addition, deadline_additions};
-pub use route_helpers_module::{NAMES_REGISTERED, route_helpers_module};
+pub use route_helpers_module::{
+    NAMES_REGISTERED, NAMES_REGISTERED_UNDER_NAMESPACE, route_helpers_module,
+};
 pub use routes::{RouteEntry, RouteSegment, route_table};

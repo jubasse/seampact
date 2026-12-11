@@ -1,0 +1,13 @@
+src/generate.rs#generate_ninja	python/ninja/src/seampact/ninja/generator.py#NinjaGenerator.generate
+-	python/ninja/src/seampact/ninja/generator.py#NinjaGenerator.ir_support	skip: the library's python_server_metadata sets it
+-	python/ninja/src/seampact/ninja/generator.py#NinjaGenerator.framework_docs_off_fix	skip: a field of the framework row
+-	python/ninja/src/seampact/ninja/generator.py#NinjaGenerator.handler_warnings	skip: handler_form_warnings of the plan, returned with the files
+src/options.rs#read_options	python/ninja/src/seampact/ninja/options.py#ninja_options
+src/placement_module.rs#placement_module	python/ninja/src/seampact/ninja/placement_module.py#placement_module
+src/placement_module.rs#router_path	python/ninja/src/seampact/ninja/placement_module.py#router_path
+src/placement_module.rs#placement	python/ninja/src/seampact/ninja/placement_module.py#_placement
+src/placement_module.rs#native_docs_argument	python/ninja/src/seampact/ninja/placement_module.py#_native_docs
+src/placement_module.rs#handler_call	python/ninja/src/seampact/ninja/placement_module.py#_handler_call
+src/placement_module.rs#view	python/ninja/src/seampact/ninja/placement_module.py#_view
+src/placement_module.rs#bind_function	python/ninja/src/seampact/ninja/placement_module.py#_bind
+src/placement_module.rs#add_operation	python/ninja/src/seampact/ninja/placement_module.py#_add_operation

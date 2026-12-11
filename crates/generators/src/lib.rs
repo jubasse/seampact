@@ -16,6 +16,7 @@ use seampact_gen_laravel::LARAVEL;
 use seampact_gen_msw::MSW;
 use seampact_gen_nestjs::NESTJS;
 use seampact_gen_nextjs::NEXTJS;
+use seampact_gen_ninja::NINJA;
 use seampact_gen_react::REACT;
 use seampact_gen_symfony::SYMFONY;
 use seampact_gen_ts::TS;
@@ -48,5 +49,6 @@ pub fn registry() -> Registry {
         &VUE,
         &ANGULAR,
         &FASTAPI,
+        &NINJA,
     ])
 }

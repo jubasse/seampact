@@ -256,8 +256,9 @@ pub fn read_run_time_defaults(options: &JsonObject, refusals: &mut Refusals) -> 
     }
 }
 
-// A word outside the set is refused at `/options/<key>` and reads as the default.
-fn read_choice<Value: Copy + Default>(
+/// The word `options` writes for `option`, its default when it writes none; a word outside the
+/// set is refused at `/options/<key>` and reads as the default.
+pub fn read_choice<Value: Copy + Default>(
     options: &JsonObject,
     option: &EnumeratedOption<Value>,
     key: &str,

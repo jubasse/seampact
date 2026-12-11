@@ -12,7 +12,4 @@ pub use crate::python_options::{
 
 /// Every literal code of the Python library, in declaration order: the list each Python
 /// target's metadata names among its `shared` lists.
-pub const ALL: &[&str] = &[
-    MATRIX_ROW_MISSING,
-    OPTIONS_INDENT_UNSUPPORTED,
-];
+pub const ALL: &[&str] = &[MATRIX_ROW_MISSING, OPTIONS_INDENT_UNSUPPORTED];

@@ -103,3 +103,4 @@ src/python_options.rs#read_choice	python/fastapi/src/seampact/fastapi/options.py
 src/python_options.rs#read_flag	python/fastapi/src/seampact/fastapi/options.py#_OptionValues.flag
 src/python_artefacts.rs#framework_routes_check_of	python/fastapi/src/seampact/fastapi/options.py#_framework_routes_check
 src/python_artefacts.rs#PythonArtefactSwitches::read	python/fastapi/src/seampact/fastapi/options.py#_read_artefacts
+src/placement_parts.rs#handler_factories_declaration	python/ninja/src/seampact/ninja/placement_module.py#_handler_factories

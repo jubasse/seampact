@@ -21,6 +21,10 @@ use crate::routes::RouteEntry;
 /// The docstring of the route names class on a target that registers the names as they are.
 pub const NAMES_REGISTERED: &str = "The route name of each operation, as the target registers it.";
 
+/// The docstring of the route names class on a target that registers the names under a
+/// namespace, as Ninja's `urls_namespace`.
+pub const NAMES_REGISTERED_UNDER_NAMESPACE: &str = "The route name of each operation, under the NinjaAPI's urls_namespace: reverse \"<namespace>:<name>\".";
+
 const WIRE_VALUES_MODULE: &str = "seampact.codegen.runtime.wire_values";
 const WIRE_VALUES_ALIAS: &str = "_wire_values";
 const FINAL_TYPE: &str = "Final";

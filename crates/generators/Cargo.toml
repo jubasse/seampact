@@ -19,6 +19,7 @@ seampact-gen-fastapi.workspace = true
 seampact-gen-fastify.workspace = true
 seampact-gen-laravel.workspace = true
 seampact-gen-msw.workspace = true
+seampact-gen-ninja.workspace = true
 seampact-gen-nestjs.workspace = true
 seampact-gen-nextjs.workspace = true
 seampact-gen-react.workspace = true

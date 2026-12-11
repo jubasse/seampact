@@ -7,15 +7,18 @@
 
 use indexmap::IndexMap;
 use seampact_code_model::{
-    Argument, CallSplit, Declaration, Expression, Item, Member, Method, Modifier, Parameter,
-    SourceFile, Statement, TypeUse, python_import_groups, python_local_imports,
+    Argument, CallSplit, Expression, Item, Method, Modifier, SourceFile, Statement, TypeUse,
+    python_import_groups, python_local_imports,
 };
 use seampact_diagnostics::InternalError;
 use seampact_family_python::{
-    ABC_ALIAS, HOOKS_ALIAS, NATIVE_DOCS_FILE, OperationTypesLayout, PYDANTIC_MAJOR,
-    PYDANTIC_PACKAGE, RUNTIME_VERSION, RouteEntry, TYPING_ALIAS, add_operation_call,
-    class_declaration, credentials_types, field, frozen_keyword_dataclass, module_import,
-    operation_types_arguments, parameter, tuple_literal, unexpected_error_listener,
+    ABC_ALIAS, GENERATED_BY_NAME, HOOKS_ALIAS, NATIVE_DOCS_FILE, OperationTypeNames,
+    OperationTypesLayout, PLACEMENT_NAME, PYDANTIC_MAJOR, PYDANTIC_PACKAGE, PythonOptions,
+    RUNTIME_VERSION, RouteEntry, TYPING_ALIAS, credentials_types, factory_of,
+    generated_by_statement, handler_factories_declaration, hook_factories_parameter,
+    keyword_only_marker, module_import, name_expression, named_argument, operation_registration,
+    optional_parameter, or_empty_mapping, runtime_call, runtime_name, text_expression,
+    tuple_literal, typed_parameter, typing_final_declaration, unexpected_error_listener,
 };
 use seampact_ir::ContractIr;
 use seampact_target::{
@@ -35,11 +38,8 @@ const PATHLIB_ALIAS: &str = "_pathlib";
 const CALL_PREFIX: &str = "_call_";
 const CONTRACT_MODULE: &str = "contract";
 const SCHEMAS_MODULE: &str = "schemas";
-const PLACEMENT_NAME: &str = "PLACEMENT";
-const GENERATED_BY_NAME: &str = "GENERATED_BY";
 const HANDLER_FACTORIES_DOC: &str =
     "The FastAPI dependency that builds each endpoints protocol's handlers; None fails the boot.";
-const KEYWORD_ONLY_MARKER: &str = "*";
 
 /// What the placement module reads.
 pub(crate) struct PlacementInput<'run> {
@@ -49,7 +49,7 @@ pub(crate) struct PlacementInput<'run> {
     pub(crate) proof_models: &'run IndexMap<String, String>,
     pub(crate) routes: &'run [RouteEntry],
     pub(crate) options: &'run FastApiOptions,
-    pub(crate) generate: &'run GenerateInput<'run, seampact_family_python::PythonOptions>,
+    pub(crate) generate: &'run GenerateInput<'run, PythonOptions>,
     pub(crate) matrix: &'run CompatibilityMatrix,
 }
 
@@ -109,9 +109,13 @@ pub(crate) fn placement_module(input: &PlacementInput<'_>) -> Result<SourceFile,
     imports.extend(python_local_imports(local_modules, &root_names));
 
     let mut items = vec![
-        Item::Script(vec![generated_by()]),
+        Item::Script(vec![generated_by_statement(RUNTIME_VERSION)]),
         Item::Script(vec![placement(input)]),
-        Item::Declaration(handler_factories(layout)),
+        Item::Declaration(handler_factories_declaration(
+            layout,
+            RUNTIME_ALIAS,
+            HANDLER_FACTORIES_DOC,
+        )),
         Item::Declaration(unexpected_error_listener(
             ir.api.id.as_str(),
             HOOKS_ALIAS,
@@ -136,7 +140,7 @@ pub(crate) fn placement_module(input: &PlacementInput<'_>) -> Result<SourceFile,
 fn operation_names<'layout>(
     layout: &'layout OperationTypesLayout,
     operation_id: &str,
-) -> Result<&'layout seampact_family_python::OperationTypeNames, TargetFailure> {
+) -> Result<&'layout OperationTypeNames, TargetFailure> {
     layout.operations.get(operation_id).ok_or_else(|| {
         InternalError::new(format!(
             "the layout names no types for operation '{operation_id}'"
@@ -145,138 +149,103 @@ fn operation_names<'layout>(
     })
 }
 
-fn typing_final() -> TypeUse {
-    TypeUse::named(&format!("{TYPING_ALIAS}.Final"))
+fn runtime(member: &str) -> Expression {
+    runtime_name(RUNTIME_ALIAS, member)
 }
 
-fn runtime(name: &str) -> Expression {
-    Expression::Name(format!("{RUNTIME_ALIAS}.{name}"))
-}
-
-fn text(value: &str) -> Expression {
-    Expression::StringLiteral(value.to_owned())
-}
-
-fn named(name: &str, value: Expression) -> Argument {
-    Argument {
-        name: Some(name.to_owned()),
-        value,
-    }
-}
-
-fn runtime_call(name: &str, arguments: Vec<Argument>) -> Expression {
-    Expression::SplitCall {
-        callee: Box::new(runtime(name)),
-        arguments,
-        split: CallSplit::HugOrExplode,
-    }
-}
-
-fn generated_by() -> Statement {
-    Statement::Declare {
-        name: GENERATED_BY_NAME.to_owned(),
-        type_use: typing_final(),
-        value: text(RUNTIME_VERSION),
-    }
+fn call_of_runtime(callee: &str, arguments: Vec<Argument>) -> Expression {
+    runtime_call(RUNTIME_ALIAS, callee, arguments)
 }
 
 fn placement(input: &PlacementInput<'_>) -> Statement {
-    let generate = input.generate;
     let boot = input.options.switches.boot_check;
     let defaults = input.options.defaults;
     let routes: Vec<Expression> = input.routes.iter().map(route_expression).collect();
     let mut arguments = vec![
-        named("api", text(input.ir.api.id.as_str())),
-        named(
-            "generated_by",
-            Expression::Name(GENERATED_BY_NAME.to_owned()),
-        ),
-        named("mount", text(generate.mount)),
-        named("routes", Expression::TupleOnePerLine(routes)),
-        named(
-            "error_base",
-            Expression::Name(input.layout.contract_error.clone()),
-        ),
-        named(
+        named_argument("api", text_expression(input.ir.api.id.as_str())),
+        named_argument("generated_by", name_expression(GENERATED_BY_NAME)),
+        named_argument("mount", text_expression(input.generate.mount)),
+        named_argument("routes", Expression::TupleOnePerLine(routes)),
+        named_argument("error_base", name_expression(&input.layout.contract_error)),
+        named_argument(
             "defaults",
-            runtime_call(
+            call_of_runtime(
                 "TargetDefaults",
                 vec![
-                    named(
+                    named_argument(
                         "responses",
                         runtime(&format!(
                             "ResponsesMode.{}",
                             defaults.responses.as_str().to_uppercase()
                         )),
                     ),
-                    named(
+                    named_argument(
                         "body_validation",
                         Expression::Boolean(defaults.body_validation),
                     ),
-                    named(
+                    named_argument(
                         "framework_etag",
                         runtime(&format!(
                             "FrameworkEtagMode.{}",
                             defaults.framework_etag.as_str().to_uppercase()
                         )),
                     ),
-                    named("catch_all", Expression::Boolean(defaults.catch_all)),
+                    named_argument("catch_all", Expression::Boolean(defaults.catch_all)),
                 ],
             ),
         ),
-        named(
+        named_argument(
             "boot_check",
-            runtime_call(
+            call_of_runtime(
                 "BootCheckSwitches",
                 vec![
-                    named("enabled", Expression::Boolean(boot.enabled)),
-                    named(
+                    named_argument("enabled", Expression::Boolean(boot.enabled)),
+                    named_argument(
                         "framework_routes",
                         runtime(&format!(
                             "FrameworkRoutesCheck.{}",
                             boot.framework_routes.runtime_member()
                         )),
                     ),
-                    named(
+                    named_argument(
                         "hooks",
                         runtime(&format!("HooksCheck.{}", boot.hooks.runtime_member())),
                     ),
                 ],
             ),
         ),
-        named(
+        named_argument(
             "framework_routes",
-            Expression::TupleOnePerLine(framework_routes(generate.framework_routes)),
+            Expression::TupleOnePerLine(framework_routes(input.generate.framework_routes)),
         ),
-        named(
+        named_argument(
             "frameworks",
             Expression::TupleOnePerLine(accepted_frameworks(input.matrix)),
         ),
         credentials_types(RUNTIME_ALIAS, input.layout),
     ];
 
-    arguments.extend(framework_document(input));
+    arguments.extend(native_docs_argument(input));
 
-    Statement::Declare {
-        name: PLACEMENT_NAME.to_owned(),
-        type_use: typing_final(),
-        value: Expression::SplitCall {
+    typing_final_declaration(
+        PLACEMENT_NAME,
+        Expression::SplitCall {
             callee: Box::new(runtime("ApiPlacement")),
             arguments,
             split: CallSplit::Explode,
         },
-    }
+    )
 }
 
 fn route_expression(route: &RouteEntry) -> Expression {
     let methods: Vec<&str> = route.methods.iter().map(String::as_str).collect();
 
-    runtime_call(
+    call_of_runtime(
         "OperationRoute",
         vec![
-            Argument::positional(text(route.operation_id.as_str())),
-            Argument::positional(text(&route.name)),
-            Argument::positional(text(&route.path())),
+            Argument::positional(text_expression(route.operation_id.as_str())),
+            Argument::positional(text_expression(&route.name)),
+            Argument::positional(text_expression(&route.path())),
             Argument::positional(tuple_literal(&methods)),
         ],
     )
@@ -291,14 +260,17 @@ fn framework_routes(check: &FrameworkRouteCheck) -> Vec<Expression> {
 }
 
 fn framework_route_rule(allowed: &FrameworkRouteAllowance) -> Expression {
-    let method = allowed.method.as_deref().map_or(Expression::Null, text);
+    let method = allowed
+        .method
+        .as_deref()
+        .map_or(Expression::Null, text_expression);
 
-    runtime_call(
+    call_of_runtime(
         "FrameworkRouteRule",
         vec![
-            named("path", text(&allowed.path)),
-            named("method", method),
-            named("reason", text(&allowed.reason)),
+            named_argument("path", text_expression(&allowed.path)),
+            named_argument("method", method),
+            named_argument("reason", text_expression(&allowed.reason)),
         ],
     )
 }
@@ -336,72 +308,42 @@ fn framework_support(framework: &PythonFrameworkSupport) -> Expression {
 }
 
 fn accepted_framework(package: &str, unit: &str, accepted: &[&str]) -> Expression {
-    runtime_call(
+    call_of_runtime(
         "AcceptedFramework",
         vec![
-            named("package", text(package)),
-            named("unit", runtime(&format!("VersionUnit.{unit}"))),
-            named("accepted", tuple_literal(accepted)),
+            named_argument("package", text_expression(package)),
+            named_argument("unit", runtime(&format!("VersionUnit.{unit}"))),
+            named_argument("accepted", tuple_literal(accepted)),
         ],
     )
 }
 
-// `frameworkDocs: off` and `nativeDocs` are not written yet: the generate input does not carry
-// the entry's `frameworkDocs` switch, so only `nativeDocs` is.
-fn framework_document(input: &PlacementInput<'_>) -> Vec<Argument> {
+// With `nativeDocs`, seampact's operation objects for FastAPI's document, read from the
+// generated file. `frameworkDocs: off` is not written: the generate input does not carry the
+// entry's `frameworkDocs` switch.
+fn native_docs_argument(input: &PlacementInput<'_>) -> Option<Argument> {
     if !input.options.switches.native_docs {
-        return Vec::new();
+        return None;
     }
 
     let file_path = Expression::Call {
         callee: Box::new(Expression::Member {
             target: Box::new(Expression::Call {
-                callee: Box::new(Expression::Name(format!("{PATHLIB_ALIAS}.Path"))),
-                arguments: vec![Argument::positional(Expression::Name(
-                    "__file__".to_owned(),
-                ))],
+                callee: Box::new(name_expression(&format!("{PATHLIB_ALIAS}.Path"))),
+                arguments: vec![Argument::positional(name_expression("__file__"))],
             }),
             name: "with_name".to_owned(),
         }),
-        arguments: vec![Argument::positional(text(NATIVE_DOCS_FILE))],
+        arguments: vec![Argument::positional(text_expression(NATIVE_DOCS_FILE))],
     };
 
-    vec![named(
+    Some(named_argument(
         "native_docs",
         Expression::Call {
             callee: Box::new(runtime("read_native_docs")),
             arguments: vec![Argument::positional(file_path)],
         },
-    )]
-}
-
-fn handler_factories(layout: &OperationTypesLayout) -> Declaration {
-    let members: Vec<Member> = layout
-        .endpoints_owners()
-        .into_iter()
-        .map(|(endpoints, attribute)| {
-            field(
-                attribute,
-                TypeUse::Nullable(Box::new(factory_of(TypeUse::named(endpoints)))),
-                None,
-            )
-        })
-        .collect();
-
-    class_declaration(
-        &layout.handler_factories,
-        HANDLER_FACTORIES_DOC.to_owned(),
-        vec![frozen_keyword_dataclass()],
-        Vec::new(),
-        members,
-    )
-}
-
-fn factory_of(produced: TypeUse) -> TypeUse {
-    TypeUse::Named {
-        name: format!("{RUNTIME_ALIAS}.Factory"),
-        arguments: vec![produced],
-    }
+    ))
 }
 
 fn call_function(
@@ -412,8 +354,8 @@ fn call_function(
     let call = Expression::Call {
         callee: Box::new(runtime("call_handler")),
         arguments: vec![
-            Argument::positional(Expression::Name(format!("endpoints.{}", names.method))),
-            Argument::positional(Expression::Name("request".to_owned())),
+            Argument::positional(name_expression(&format!("endpoints.{}", names.method))),
+            Argument::positional(name_expression("request")),
         ],
     };
 
@@ -431,97 +373,77 @@ fn call_function(
     })
 }
 
-fn typed_parameter(name: &str, type_use: TypeUse) -> Parameter {
-    parameter(name, Some(type_use))
-}
-
-fn defaulted_none(name: &str, type_use: TypeUse) -> Parameter {
-    Parameter {
-        default: Some(Expression::Null),
-        ..typed_parameter(name, TypeUse::Nullable(Box::new(type_use)))
-    }
-}
-
-fn hook_factories(name: &str, hook: &str) -> Parameter {
-    let mapping = TypeUse::Named {
-        name: format!("{ABC_ALIAS}.Mapping"),
-        arguments: vec![
-            TypeUse::named("str"),
-            factory_of(TypeUse::named(&format!("{HOOKS_ALIAS}.{hook}"))),
-        ],
-    };
-
-    defaulted_none(name, mapping)
-}
-
 fn bind_function(input: &PlacementInput<'_>) -> Result<Method, TargetFailure> {
     let layout = input.layout;
+    let hook_parameter =
+        |name: &str, hook: &str| hook_factories_parameter(RUNTIME_ALIAS, name, hook);
+    let runtime_type = |member: &str| TypeUse::named(&format!("{RUNTIME_ALIAS}.{member}"));
     let parameters = vec![
-        typed_parameter(
-            "target",
-            TypeUse::named(&format!("{RUNTIME_ALIAS}.BindTarget")),
-        ),
-        parameter(KEYWORD_ONLY_MARKER, None),
+        typed_parameter("target", runtime_type("BindTarget")),
+        keyword_only_marker(),
         typed_parameter("handlers", TypeUse::named(&layout.handler_factories)),
-        defaulted_none("app", TypeUse::named(&format!("{RUNTIME_ALIAS}.App"))),
-        hook_factories("authenticate", "AuthenticateHook"),
-        hook_factories("deciders", "DecideHook"),
-        hook_factories("scope_resolvers", "ResolveScopeHook"),
-        defaulted_none(
+        optional_parameter("app", runtime_type("App")),
+        hook_parameter("authenticate", "AuthenticateHook"),
+        hook_parameter("deciders", "DecideHook"),
+        hook_parameter("scope_resolvers", "ResolveScopeHook"),
+        optional_parameter(
             "idempotency_store",
-            factory_of(TypeUse::named(&format!("{HOOKS_ALIAS}.IdempotencyStore"))),
+            factory_of(
+                RUNTIME_ALIAS,
+                TypeUse::named(&format!("{HOOKS_ALIAS}.IdempotencyStore")),
+            ),
         ),
-        defaulted_none(
+        optional_parameter(
             "on_unexpected_error",
-            factory_of(TypeUse::named(&layout.unexpected_error_listener)),
+            factory_of(
+                RUNTIME_ALIAS,
+                TypeUse::named(&layout.unexpected_error_listener),
+            ),
         ),
-        defaulted_none(
-            "responses",
-            TypeUse::named(&format!("{RUNTIME_ALIAS}.ResponsesMode")),
-        ),
-        defaulted_none("body_validation", TypeUse::named("bool")),
-        defaulted_none(
+        optional_parameter("responses", runtime_type("ResponsesMode")),
+        optional_parameter("body_validation", TypeUse::named("bool")),
+        optional_parameter(
             "operations",
             TypeUse::Named {
                 name: format!("{ABC_ALIAS}.Mapping"),
-                arguments: vec![
-                    TypeUse::named("str"),
-                    TypeUse::named(&format!("{RUNTIME_ALIAS}.OperationSettings")),
-                ],
+                arguments: vec![TypeUse::named("str"), runtime_type("OperationSettings")],
             },
         ),
-        defaulted_none("public_origin", TypeUse::named("str")),
+        optional_parameter("public_origin", TypeUse::named("str")),
     ];
-    let hooks = runtime_call(
+    let hooks = call_of_runtime(
         "HookFactories",
         vec![
-            named("authenticate", or_empty("authenticate")),
-            named("deciders", or_empty("deciders")),
-            named("scope_resolvers", or_empty("scope_resolvers")),
-            named("idempotency_store", name_of("idempotency_store")),
-            named("on_unexpected_error", name_of("on_unexpected_error")),
+            named_argument("authenticate", or_empty_mapping("authenticate")),
+            named_argument("deciders", or_empty_mapping("deciders")),
+            named_argument("scope_resolvers", or_empty_mapping("scope_resolvers")),
+            named_argument("idempotency_store", name_expression("idempotency_store")),
+            named_argument(
+                "on_unexpected_error",
+                name_expression("on_unexpected_error"),
+            ),
         ],
     );
-    let settings = runtime_call(
+    let settings = call_of_runtime(
         "RunSettings",
         vec![
-            named("responses", name_of("responses")),
-            named("body_validation", name_of("body_validation")),
-            named("operations", or_empty("operations")),
-            named("public_origin", name_of("public_origin")),
+            named_argument("responses", name_expression("responses")),
+            named_argument("body_validation", name_expression("body_validation")),
+            named_argument("operations", or_empty_mapping("operations")),
+            named_argument("public_origin", name_expression("public_origin")),
         ],
     );
     let binding = Statement::Assign {
-        target: name_of("binding"),
+        target: name_expression("binding"),
         value: Expression::SplitCall {
             callee: Box::new(runtime("api_binding")),
             arguments: vec![
-                Argument::positional(name_of(PLACEMENT_NAME)),
-                Argument::positional(Expression::Name(format!("_{CONTRACT_MODULE}.CONTRACT"))),
-                Argument::positional(name_of("target")),
-                named("app", name_of("app")),
-                named("hooks", hooks),
-                named("settings", settings),
+                Argument::positional(name_expression(PLACEMENT_NAME)),
+                Argument::positional(name_expression(&format!("_{CONTRACT_MODULE}.CONTRACT"))),
+                Argument::positional(name_expression("target")),
+                named_argument("app", name_expression("app")),
+                named_argument("hooks", hooks),
+                named_argument("settings", settings),
             ],
             split: CallSplit::Explode,
         },
@@ -535,7 +457,7 @@ fn bind_function(input: &PlacementInput<'_>) -> Result<Method, TargetFailure> {
     body.push(Statement::BlankLine);
     body.push(Statement::Expression(Expression::Call {
         callee: Box::new(runtime("bind_api")),
-        arguments: vec![Argument::positional(name_of("binding"))],
+        arguments: vec![Argument::positional(name_expression("binding"))],
     }));
 
     Ok(Method {
@@ -550,16 +472,6 @@ fn bind_function(input: &PlacementInput<'_>) -> Result<Method, TargetFailure> {
     })
 }
 
-fn name_of(name: &str) -> Expression {
-    Expression::Name(name.to_owned())
-}
-
-// `name or {}`.
-fn or_empty(name: &str) -> Expression {
-    Expression::Name(format!("{name} or {{}}"))
-}
-
-// One `add_operation` call, split as ruff splits it.
 fn add_operation(
     input: &PlacementInput<'_>,
     operation_id: &str,
@@ -569,16 +481,13 @@ fn add_operation(
         .proof_models
         .get(operation_id)
         .map(|model| format!("_{SCHEMAS_MODULE}.{model}"));
-    let types = operation_types_arguments(input.layout, operation_id, proofs.as_deref())?;
-    let arguments = vec![
-        Argument::positional(name_of("binding")),
-        Argument::positional(text(operation_id)),
-        Argument::positional(Expression::Name(format!(
-            "handlers.{}",
-            names.owner_attribute
-        ))),
-        Argument::positional(Expression::Name(format!("{CALL_PREFIX}{}", names.method))),
-    ];
 
-    Ok(add_operation_call(RUNTIME_ALIAS, arguments, types))
+    operation_registration(
+        RUNTIME_ALIAS,
+        input.layout,
+        operation_id,
+        proofs.as_deref(),
+        Vec::new(),
+        &format!("{CALL_PREFIX}{}", names.method),
+    )
 }

@@ -10,8 +10,8 @@ src/options.rs#read_options	python/fastapi/src/seampact/fastapi/options.py#read_
 -	python/fastapi/src/seampact/fastapi/options.py#_refuse_boot_check_value	skip: the app config refuses a bootCheck value outside its set
 src/placement_module.rs#placement_module	python/fastapi/src/seampact/fastapi/placement_module.py#placement_module
 src/placement_module.rs#placement	python/fastapi/src/seampact/fastapi/placement_module.py#_placement
-src/placement_module.rs#framework_document	python/fastapi/src/seampact/fastapi/placement_module.py#_framework_document
+src/placement_module.rs#native_docs_argument	python/fastapi/src/seampact/fastapi/placement_module.py#_framework_document
 src/placement_module.rs#accepted_frameworks	python/fastapi/src/seampact/fastapi/placement_module.py#_accepted_frameworks
-src/placement_module.rs#handler_factories	python/fastapi/src/seampact/fastapi/placement_module.py#_handler_factories
 src/placement_module.rs#bind_function	python/fastapi/src/seampact/fastapi/placement_module.py#_bind
 src/placement_module.rs#add_operation	python/fastapi/src/seampact/fastapi/placement_module.py#_add_operation
+-	python/fastapi/src/seampact/fastapi/placement_module.py#_handler_factories	merged: ../family-python/src/placement_parts.rs#handler_factories_declaration
