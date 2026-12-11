@@ -65,31 +65,17 @@ fn assert_prints_as_oracle(relative_path: &str, declaration: Declaration) -> Tes
 
 fn declaration(kind: DeclarationKind, name: &str) -> Declaration {
     Declaration {
-        kind,
-        name: name.to_owned(),
-        doc: Vec::new(),
-        attributes: Vec::new(),
         visibility: Some(Visibility::Public),
-        modifiers: Vec::new(),
-        extends: Vec::new(),
-        implements: Vec::new(),
-        permits: Vec::new(),
-        members: Vec::new(),
+        ..Declaration::new(kind, name)
     }
 }
 
 fn method(name: &str, returns: Option<TypeUse>, body: Option<Vec<Statement>>) -> Method {
     Method {
-        name: name.to_owned(),
-        doc: Vec::new(),
-        attributes: Vec::new(),
         visibility: Some(Visibility::Public),
-        modifiers: Vec::new(),
-        parameters: Vec::new(),
         returns,
-        throws: Vec::new(),
-        default_value: None,
         body,
+        ..Method::new(name)
     }
 }
 

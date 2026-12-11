@@ -179,7 +179,7 @@ fn push_declaration(lines: &mut Lines<'_>, declaration: &Declaration, depth: usi
 
     open_block(lines, &header, rules.declaration_blocks, depth);
 
-    let members = body_members(declaration, rules);
+    let members = &declaration.members;
 
     if matches!(rules.doc_comment, DocCommentSyntax::Docstring) && !declaration.doc.is_empty() {
         push_docstring(lines, &declaration.doc, body_depth);
@@ -190,26 +190,11 @@ fn push_declaration(lines: &mut Lines<'_>, declaration: &Declaration, depth: usi
         }
     }
 
-    push_members(lines, declaration, &members, body_depth);
+    push_members(lines, declaration, members, body_depth);
 
     let is_body_empty = members.is_empty() && declaration.doc.is_empty();
 
     close_block(lines, rules.declaration_blocks, depth, is_body_empty);
-}
-
-/// The members printed in the body: a Java record's fields are its header's components.
-fn body_members<'tree>(
-    declaration: &'tree Declaration,
-    rules: &LanguageRules,
-) -> Vec<&'tree Member> {
-    let is_java_record =
-        declaration.kind == DeclarationKind::Record && rules.declarations.record == "record";
-
-    declaration
-        .members
-        .iter()
-        .filter(|member| !(is_java_record && matches!(member, Member::Field(_))))
-        .collect()
 }
 
 fn declaration_header(declaration: &Declaration, rules: &LanguageRules) -> String {
@@ -225,22 +210,6 @@ fn declaration_header(declaration: &Declaration, rules: &LanguageRules) -> Strin
     words.push(keyword.to_owned());
 
     let mut header = format!("{} {}", words.join(" "), declaration.name);
-
-    if declaration.kind == DeclarationKind::Record && syntax.record == "record" {
-        let components = declaration
-            .members
-            .iter()
-            .filter_map(|member| match member {
-                Member::Field(field) => {
-                    Some(typed_name(&field.name, field.type_use.as_ref(), rules))
-                }
-                _ => None,
-            })
-            .collect::<Vec<_>>()
-            .join(", ");
-
-        let _ = write!(header, "({components})");
-    }
 
     if let (
         DeclarationKind::Enum {
@@ -332,7 +301,7 @@ fn close_block(lines: &mut Lines<'_>, blocks: BlockSyntax, depth: usize, is_body
 fn push_members(
     lines: &mut Lines<'_>,
     declaration: &Declaration,
-    members: &[&Member],
+    members: &[Member],
     depth: usize,
 ) {
     let mut previous: Option<&Member> = None;
@@ -347,7 +316,7 @@ fn push_members(
         let mut is_property_run = false;
 
         if let Some(previous) = previous {
-            let is_same_kind = std::mem::discriminant(*member) == std::mem::discriminant(previous);
+            let is_same_kind = std::mem::discriminant(member) == std::mem::discriminant(previous);
             let is_new_group = !is_same_kind
                 || (matches!(member, Member::Method(_))
                     && !is_stub_after_stub(previous, member, lines.rules()));

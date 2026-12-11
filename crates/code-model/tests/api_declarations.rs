@@ -5,8 +5,8 @@ use std::fs;
 
 use seampact_code_model::{
     ApiDeclaration, ApiDeclarationsInput, ApiLayout, Argument, Attribute, DeclarationIdioms,
-    DeclarationRole, EnumForm, Expression, HandlerAccessForm, IdentityPart, Item, OperationPart,
-    PHP, PHP_TYPES, RecordForm, SourceFile, build_api_declarations, print_source_file,
+    DeclarationRole, Expression, HandlerAccessForm, IdentityPart, Item, OperationPart, PHP,
+    PHP_TYPES, SourceFile, build_api_declarations, print_source_file,
 };
 use seampact_ir::{ContractIr, EnumId, ErrorCode, IdentityId, OperationId, SchemaId};
 use seampact_plan::server_forms::{KeptFormsRequest, Refusals, plan_kept_forms};
@@ -27,8 +27,6 @@ fn no_attributes(_: &seampact_ir::Refinements) -> Vec<seampact_code_model::Attri
 
 fn idioms(handler_access: HandlerAccessForm) -> DeclarationIdioms {
     DeclarationIdioms {
-        record_form: RecordForm::PromotedConstructor,
-        enum_form: EnumForm::Backed,
         exception_base: "\\RuntimeException",
         validation_attributes: no_attributes,
         handler_access,
@@ -484,22 +482,6 @@ fn two_operations_taking_one_class_name_are_refused_by_the_layout() -> TestResul
         "The PHP class 'App\\Generated\\Api\\ArchiveTaskResponse200' would be written for both the 200 result of operation 'archiveTask' and the 200 result of operation 'assignTask'."
     );
     assert_eq!(refusals[0].member.as_deref(), Some("/operations/1/name"));
-
-    Ok(())
-}
-
-#[test]
-fn only_the_php_forms_have_a_builder_and_the_others_are_refused_by_name() -> TestResult {
-    let ir = reference_ir("tasks")?;
-    let record = DeclarationIdioms {
-        record_form: RecordForm::Record,
-        ..idioms(HandlerAccessForm::OnRequest)
-    };
-
-    assert!(matches!(
-        build(&ir, &record, None),
-        Err(error) if error.to_string().contains("Java and Python forms")
-    ));
 
     Ok(())
 }

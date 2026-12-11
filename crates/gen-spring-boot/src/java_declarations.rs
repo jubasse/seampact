@@ -52,15 +52,10 @@ pub fn java_method(
     body: Option<Vec<Statement>>,
 ) -> Method {
     Method {
-        name: name.to_owned(),
-        doc: Vec::new(),
-        attributes: Vec::new(),
         visibility: Some(visibility),
         modifiers,
-        parameters: Vec::new(),
         returns,
-        throws: Vec::new(),
-        default_value: None,
         body,
+        ..Method::new(name)
     }
 }

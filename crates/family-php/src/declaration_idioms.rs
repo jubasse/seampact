@@ -2,7 +2,7 @@
 //! promoted constructor per record, a backed enum, `RuntimeException` as the exception base, and
 //! the hook interface and call of the shared runtime.
 
-use seampact_code_model::{Attribute, DeclarationIdioms, EnumForm, HandlerAccessForm, RecordForm};
+use seampact_code_model::{Attribute, DeclarationIdioms, HandlerAccessForm};
 use seampact_ir::Refinements;
 
 use crate::handler_access_placement::HandlerAccessPlacement;
@@ -44,8 +44,6 @@ pub const fn php_declaration_idioms(
     target: &PhpTargetIdioms,
 ) -> DeclarationIdioms {
     DeclarationIdioms {
-        record_form: RecordForm::PromotedConstructor,
-        enum_form: EnumForm::Backed,
         exception_base: EXCEPTION_BASE,
         validation_attributes: target.validation_attributes,
         handler_access: match placement {

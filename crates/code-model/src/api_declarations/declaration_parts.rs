@@ -65,16 +65,11 @@ impl Constructor {
     /// The constructor method, its body `body`.
     pub(crate) fn into_method(self, visibility: Visibility, body: Vec<Statement>) -> Method {
         Method {
-            throws: Vec::new(),
-            default_value: None,
-            name: CONSTRUCTOR.to_owned(),
             doc: self.doc,
-            attributes: Vec::new(),
             visibility: Some(visibility),
-            modifiers: Vec::new(),
             parameters: self.parameters,
-            returns: None,
             body: Some(body),
+            ..Method::new(CONSTRUCTOR)
         }
     }
 }
@@ -98,16 +93,9 @@ pub(crate) fn final_readonly_class(name: &str, doc: Vec<String>) -> Declaration 
 #[must_use]
 pub fn class_declaration(name: &str, doc: Vec<String>, modifiers: Vec<Modifier>) -> Declaration {
     Declaration {
-        permits: Vec::new(),
-        kind: DeclarationKind::Class,
-        name: name.to_owned(),
         doc,
-        attributes: Vec::new(),
-        visibility: None,
         modifiers,
-        extends: Vec::new(),
-        implements: Vec::new(),
-        members: Vec::new(),
+        ..Declaration::new(DeclarationKind::Class, name)
     }
 }
 
@@ -130,16 +118,11 @@ pub fn public_method(
     body: Option<Vec<Statement>>,
 ) -> Method {
     Method {
-        throws: Vec::new(),
-        default_value: None,
-        name: name.to_owned(),
         doc,
-        attributes: Vec::new(),
         visibility: Some(Visibility::Public),
-        modifiers: Vec::new(),
-        parameters: Vec::new(),
         returns,
         body,
+        ..Method::new(name)
     }
 }
 
@@ -154,16 +137,12 @@ pub fn method(
     body: Option<Vec<Statement>>,
 ) -> Method {
     Method {
-        throws: Vec::new(),
-        default_value: None,
-        name: name.to_owned(),
         doc,
-        attributes: Vec::new(),
         visibility: Some(visibility),
-        modifiers: Vec::new(),
         parameters,
         returns,
         body,
+        ..Method::new(name)
     }
 }
 

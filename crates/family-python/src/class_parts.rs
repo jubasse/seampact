@@ -14,16 +14,11 @@ pub(crate) fn class_declaration(
     members: Vec<Member>,
 ) -> Declaration {
     Declaration {
-        kind: DeclarationKind::Class,
-        name: name.to_owned(),
         doc: vec![doc],
         attributes: decorators,
-        visibility: None,
-        modifiers: Vec::new(),
         extends: bases,
-        implements: Vec::new(),
-        permits: Vec::new(),
         members,
+        ..Declaration::new(DeclarationKind::Class, name)
     }
 }
 
@@ -83,16 +78,10 @@ pub(crate) fn method(
     body: Option<Vec<Statement>>,
 ) -> Method {
     Method {
-        name: name.to_owned(),
-        doc: Vec::new(),
-        attributes: Vec::new(),
-        visibility: None,
-        modifiers: Vec::new(),
         parameters,
         returns: Some(returns),
-        throws: Vec::new(),
-        default_value: None,
         body,
+        ..Method::new(name)
     }
 }
 
