@@ -95,6 +95,13 @@ pub enum Expression {
     },
     /// A Python tuple: `(a, b)`, `(a,)` for one item, `()` for none.
     Tuple(Vec<Expression>),
+    /// A Python tuple with one item per line and a trailing comma, as ruff keeps one with a
+    /// magic trailing comma; `()` for none. Laid out where a class attribute, a declaration or an
+    /// assignment holds it; elsewhere it is written as a [`Expression::Tuple`].
+    TupleOnePerLine(Vec<Expression>),
+    /// A Python list with one item per line and a trailing comma, laid out as
+    /// [`Expression::TupleOnePerLine`] is; `[]` for none.
+    ListOnePerLine(Vec<Expression>),
     /// A call that Python's formatter splits over lines when it does not fit one (Python).
     SplitCall {
         /// What is called.
