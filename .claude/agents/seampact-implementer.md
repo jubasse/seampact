@@ -18,7 +18,7 @@ You implement one lane PR, one review's fixes or committed docs on the seampact 
 
 ## Limits
 
-- At the 250k context alert or at the call cap: commit the current green step, update your report's resume state and hand back "continue" at once; never start another step first.
+- At the call cap or the 250k context alert: stop as AGENTS.md "Long tasks" says, at once; count your calls as you go.
 - A rule of the frozen design you cannot follow: stop and report it under "For the lead".
 
 ## Report

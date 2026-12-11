@@ -36,10 +36,9 @@ Repository conventions every agent follows. Your task prompt adds the task, the 
 ## Long tasks
 
 - Call cap: the task prompt sets it from what the task must load first: light (report and a few files) 60, medium (review file, several passes, ADR sections) 100, heavy (cross-language parity, generators, wide spec) 140; without one, 100. A cap, not a target.
-- Checkpoint at about 70% of the cap (40, 70 or 100 calls): relay only if more than about 40 calls of work clearly remain, otherwise finish within the cap. A fresh setup reloads about 70k tokens in about 25 calls, so a shorter remainder costs more to relay than to finish.
-- At the cap with work left: under about 30 calls, hand back "continue" and the lead resumes you by message; relay only a longer remainder.
-- Context guard: at the 250k context alert, finish the current green step, then hand back as at the cap.
-- To relay: stop at the next green commit, update the resume state of your report or review file (files understood, files left to edit) and hand back "continue". The lead starts a fresh agent.
+- At about 70% of the cap: update the resume state of your report or review file, then go on.
+- At the cap or the 250k context alert, whichever comes first, always the same stop, never one more step: commit what is green (stash the rest, naming the stash), update the resume state (done, next, files understood, files left to edit, calls you estimate are left) and hand back "continue". You never choose between finishing, relaying or being resumed.
+- The lead chooses: a short remainder (under about 30 calls) resumes you by message, context kept; a longer one goes to a fresh agent on the same branch (a fresh setup costs about 25 calls and 70k tokens).
 - Resumed task: read that resume state, run `git diff --stat` against the base, and read only the files you edit or review.
 
 ## Hand-back
