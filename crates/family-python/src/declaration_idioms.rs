@@ -19,6 +19,19 @@ pub fn frozen_keyword_dataclass() -> Attribute {
     dataclass_with(&["frozen", "slots", "kw_only"])
 }
 
+/// A frozen, keyword-only dataclass with slots whose `__repr__` the class writes itself.
+#[must_use]
+pub fn frozen_keyword_dataclass_with_own_repr() -> Attribute {
+    let mut decorator = dataclass_with(&["frozen", "slots", "kw_only"]);
+
+    decorator.arguments.push(Argument {
+        name: Some("repr".to_owned()),
+        value: Expression::Boolean(false),
+    });
+
+    decorator
+}
+
 fn dataclass_with(options: &[&str]) -> Attribute {
     Attribute {
         name: DATACLASS_DECORATOR.to_owned(),

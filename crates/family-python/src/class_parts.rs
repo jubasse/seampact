@@ -24,11 +24,8 @@ pub fn class_declaration(
 }
 
 /// A class named `name` with no docstring, its bases and members.
-pub(crate) fn undocumented_class(
-    name: &str,
-    bases: Vec<TypeUse>,
-    members: Vec<Member>,
-) -> Declaration {
+#[must_use]
+pub fn undocumented_class(name: &str, bases: Vec<TypeUse>, members: Vec<Member>) -> Declaration {
     Declaration {
         doc: Vec::new(),
         ..class_declaration(name, String::new(), Vec::new(), bases, members)
@@ -75,7 +72,8 @@ pub fn parameter(name: &str, type_use: Option<TypeUse>) -> Parameter {
 }
 
 /// A method; a `None` body is an abstract one, written `: ...`.
-pub(crate) fn method(
+#[must_use]
+pub fn method(
     name: &str,
     parameters: Vec<Parameter>,
     returns: TypeUse,
@@ -90,7 +88,8 @@ pub(crate) fn method(
 }
 
 /// A `@classmethod`: no receiver, the class passed as the first parameter `cls`.
-pub(crate) fn class_method(
+#[must_use]
+pub fn class_method(
     name: &str,
     parameters: Vec<Parameter>,
     returns: TypeUse,
@@ -108,7 +107,8 @@ pub(crate) fn class_method(
 }
 
 /// `value` as Python's `repr` writes a string, for the text of a message.
-pub(crate) fn python_repr(value: &str) -> String {
+#[must_use]
+pub fn python_repr(value: &str) -> String {
     let escaped = value.replace('\\', "\\\\");
 
     if escaped.contains('\'') && !escaped.contains('"') {
@@ -128,7 +128,8 @@ pub fn generic(name: &str, arguments: Vec<TypeUse>) -> TypeUse {
 }
 
 /// A call of the function `callee` with positional `arguments`.
-pub(crate) fn call(callee: &str, arguments: Vec<Expression>) -> Expression {
+#[must_use]
+pub fn call(callee: &str, arguments: Vec<Expression>) -> Expression {
     Expression::Call {
         callee: Box::new(Expression::Name(callee.to_owned())),
         arguments: arguments.into_iter().map(Argument::positional).collect(),
@@ -144,7 +145,8 @@ pub(crate) fn call_with(callee: &str, arguments: Vec<Argument>) -> Expression {
 }
 
 /// `super().method(arguments)`.
-pub(crate) fn super_call(method: &str, arguments: Vec<Expression>) -> Expression {
+#[must_use]
+pub fn super_call(method: &str, arguments: Vec<Expression>) -> Expression {
     Expression::Call {
         callee: Box::new(Expression::Member {
             target: Box::new(call("super", Vec::new())),

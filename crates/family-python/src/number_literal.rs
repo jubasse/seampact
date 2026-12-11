@@ -10,7 +10,7 @@ use seampact_ir::ScalarType;
 /// # Errors
 ///
 /// [`InternalError`] for a literal that is not a decimal number.
-pub(crate) fn number_literal(literal: &str, scalar: &ScalarType) -> Result<String, InternalError> {
+pub fn number_literal(literal: &str, scalar: &ScalarType) -> Result<String, InternalError> {
     if matches!(scalar, ScalarType::Integer)
         && let Some(whole) = whole_number_text(literal)
     {

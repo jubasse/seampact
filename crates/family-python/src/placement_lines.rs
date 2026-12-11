@@ -2,11 +2,13 @@
 //! placement, the api's unexpected-error listener protocol, a tuple of strings, and each
 //! operation's `add_operation` call with the generated types it hands the runtime.
 
+use indexmap::IndexMap;
 use seampact_code_model::{Argument, CallSplit, Declaration, Expression, Statement, TypeUse};
 use seampact_diagnostics::InternalError;
 use seampact_target::TargetFailure;
 
 use crate::class_parts::class_declaration;
+use crate::credentials_classes::CredentialsNames;
 use crate::module_imports::TYPING_ALIAS;
 use crate::operation_layout::OperationTypesLayout;
 
@@ -32,8 +34,21 @@ pub fn tuple_literal(items: &[&str]) -> Expression {
 /// per scheme, one identity per line.
 #[must_use]
 pub fn credentials_types(runtime: &str, layout: &OperationTypesLayout) -> Argument {
-    let entries = layout
-        .credentials
+    Argument {
+        name: Some(CREDENTIALS_ARGUMENT.to_owned()),
+        value: credentials_dictionary(runtime, "", &layout.credentials),
+    }
+}
+
+/// The dictionary of each identity's `CredentialsType`, one identity per line; `class_prefix` is
+/// written before each credentials class (the alias of its module, with its dot).
+#[must_use]
+pub fn credentials_dictionary(
+    runtime: &str,
+    class_prefix: &str,
+    credentials_by_identity: &IndexMap<String, CredentialsNames>,
+) -> Expression {
+    let entries = credentials_by_identity
         .iter()
         .map(|(identity, credentials)| {
             let attributes = credentials
@@ -52,7 +67,10 @@ pub fn credentials_types(runtime: &str, layout: &OperationTypesLayout) -> Argume
                 Expression::SplitCall {
                     callee: Box::new(Expression::Name(format!("{runtime}.{CREDENTIALS_TYPE}"))),
                     arguments: vec![
-                        Argument::positional(Expression::Name(credentials.class_name.clone())),
+                        Argument::positional(Expression::Name(format!(
+                            "{class_prefix}{}",
+                            credentials.class_name
+                        ))),
                         Argument::positional(Expression::Map(attributes)),
                     ],
                     split: CallSplit::HugOrExplode,
@@ -61,10 +79,7 @@ pub fn credentials_types(runtime: &str, layout: &OperationTypesLayout) -> Argume
         })
         .collect();
 
-    Argument {
-        name: Some(CREDENTIALS_ARGUMENT.to_owned()),
-        value: Expression::DictionaryOnePerLine(entries),
-    }
+    Expression::DictionaryOnePerLine(entries)
 }
 
 /// The api's unexpected-error listener protocol, a subclass of the hooks' own.

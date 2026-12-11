@@ -319,7 +319,7 @@ fn push_members(
             let is_same_kind = std::mem::discriminant(member) == std::mem::discriminant(previous);
             let is_new_group = !is_same_kind
                 || (matches!(member, Member::Method(_))
-                    && !is_stub_after_stub(previous, member, lines.rules()));
+                    && !is_stub_after_stub(declaration, previous, member, lines.rules()));
 
             if is_new_group {
                 lines.blank();
@@ -357,9 +357,16 @@ fn push_members(
     }
 }
 
-/// Whether ruff keeps two `: ...` methods of a Python class together, as a protocol lists them.
-fn is_stub_after_stub(previous: &Member, member: &Member, rules: &LanguageRules) -> bool {
-    matches!(rules.declaration_blocks, BlockSyntax::Colon)
+/// Whether ruff keeps two `: ...` methods of a Python protocol (an interface declaration)
+/// together; a class lists them with a blank line between.
+fn is_stub_after_stub(
+    declaration: &Declaration,
+    previous: &Member,
+    member: &Member,
+    rules: &LanguageRules,
+) -> bool {
+    declaration.kind == DeclarationKind::Interface
+        && matches!(rules.declaration_blocks, BlockSyntax::Colon)
         && matches!(
             (previous, member),
             (

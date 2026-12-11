@@ -329,6 +329,7 @@ In pipeline order (ADR 0006 section 1).
 - `crates/gen-angular`: The `angular` target: an `HttpClient` service over the fetch client with plain fetch readers, and NgRx or NgRx Signals state fed from the same plan.
 - `crates/gen-api-platform`: The `api-platform` target: the API Platform resources, the processors and the reply decorator beside the Symfony placement.
 - `crates/gen-class-validator`: The `class-validator` target: decorated DTO classes per schema and direction, a Standard Schema adapter over each, and its copied runtime, offered to the other targets as the `validators` link.
+- `crates/gen-drf`: The `drf` target: per api one Python package with the schemas, the operation types, the contract, the route helpers, the URLconf, the typed settings, the Django boundary and the Django REST Framework serializers and views, over the Python and Django libraries.
 - `crates/gen-fastapi`: The `fastapi` target: per api one Python package with the schemas, the operation types, the contract, the route helpers and the FastAPI placement, over the Python server library.
 - `crates/gen-fastify`: The `fastify` target: the `fastify` module of each api, a plugin over the Node server runtime, with Ajv validators of its own when the entry gives no `validators` link, and the docs for `@fastify/swagger`.
 - `crates/gen-fetch`: The `fetch` client target: one method per operation over the platform fetch, its runtime copied beside it.
