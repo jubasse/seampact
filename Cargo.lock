@@ -2176,6 +2176,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "seampact-gen-fastapi"
+version = "2.0.0-alpha.1"
+dependencies = [
+ "indexmap",
+ "seampact-code-model",
+ "seampact-diagnostics",
+ "seampact-family-python",
+ "seampact-ir",
+ "seampact-plan",
+ "seampact-target",
+ "seampact-target-testing",
+]
+
+[[package]]
 name = "seampact-gen-fastify"
 version = "2.0.0-alpha.1"
 dependencies = [
@@ -2261,6 +2275,22 @@ dependencies = [
  "seampact-target",
  "seampact-target-testing",
  "serde_json",
+]
+
+[[package]]
+name = "seampact-gen-ninja"
+version = "2.0.0-alpha.1"
+dependencies = [
+ "indexmap",
+ "seampact-code-model",
+ "seampact-diagnostics",
+ "seampact-family-django",
+ "seampact-family-python",
+ "seampact-ir",
+ "seampact-naming",
+ "seampact-plan",
+ "seampact-target",
+ "seampact-target-testing",
 ]
 
 [[package]]
@@ -2424,12 +2454,14 @@ dependencies = [
  "seampact-gen-angular",
  "seampact-gen-api-platform",
  "seampact-gen-class-validator",
+ "seampact-gen-fastapi",
  "seampact-gen-fastify",
  "seampact-gen-fetch",
  "seampact-gen-laravel",
  "seampact-gen-msw",
  "seampact-gen-nestjs",
  "seampact-gen-nextjs",
+ "seampact-gen-ninja",
  "seampact-gen-probe",
  "seampact-gen-react",
  "seampact-gen-symfony",

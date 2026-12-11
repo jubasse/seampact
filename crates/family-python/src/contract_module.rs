@@ -33,6 +33,10 @@ const IR_VIEW_MEMBERS: [&str; 12] = [
     "enums",
 ];
 
+/// The version of the Python runtime the generated code is stamped with, the one of
+/// `python/codegen/src/seampact/codegen/runtime/version.py`.
+pub const RUNTIME_VERSION: &str = "1.1.0";
+
 /// The name the module binds the contract to.
 const CONTRACT_NAME: &str = "CONTRACT";
 

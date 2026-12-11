@@ -62,7 +62,8 @@ pub fn constant(name: &str, type_use: Option<TypeUse>, value: Expression) -> Mem
 }
 
 /// A parameter with an optional annotation and no default.
-pub(crate) fn parameter(name: &str, type_use: Option<TypeUse>) -> Parameter {
+#[must_use]
+pub fn parameter(name: &str, type_use: Option<TypeUse>) -> Parameter {
     Parameter {
         name: name.to_owned(),
         attributes: Vec::new(),

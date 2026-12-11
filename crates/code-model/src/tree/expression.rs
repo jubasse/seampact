@@ -102,6 +102,8 @@ pub enum Expression {
     /// A Python list with one item per line and a trailing comma, laid out as
     /// [`Expression::TupleOnePerLine`] is; `[]` for none.
     ListOnePerLine(Vec<Expression>),
+    /// A Python `await` of a call.
+    Await(Box<Expression>),
     /// A call that Python's formatter splits over lines when it does not fit one (Python).
     SplitCall {
         /// What is called.

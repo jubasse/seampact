@@ -41,6 +41,12 @@ const FORMAT_TYPES: [(&str, &str); 4] = [
     ("decimal", "WireDecimal"),
 ];
 
+/// The distribution of the models' validation library.
+pub const PYDANTIC_PACKAGE: &str = "pydantic";
+
+/// The major of that library the generated models are written for.
+pub const PYDANTIC_MAJOR: &str = "2";
+
 /// Where the value rules of a model member are written.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum RulesMode {

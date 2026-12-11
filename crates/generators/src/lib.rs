@@ -9,12 +9,14 @@ use seampact_gen_adonis::ADONIS;
 use seampact_gen_angular::ANGULAR;
 use seampact_gen_api_platform::API_PLATFORM;
 use seampact_gen_class_validator::CLASS_VALIDATOR;
+use seampact_gen_fastapi::FASTAPI;
 use seampact_gen_fastify::FASTIFY;
 use seampact_gen_fetch::FETCH;
 use seampact_gen_laravel::LARAVEL;
 use seampact_gen_msw::MSW;
 use seampact_gen_nestjs::NESTJS;
 use seampact_gen_nextjs::NEXTJS;
+use seampact_gen_ninja::NINJA;
 use seampact_gen_react::REACT;
 use seampact_gen_symfony::SYMFONY;
 use seampact_gen_ts::TS;
@@ -46,5 +48,7 @@ pub fn registry() -> Registry {
         &REACT,
         &VUE,
         &ANGULAR,
+        &FASTAPI,
+        &NINJA,
     ])
 }

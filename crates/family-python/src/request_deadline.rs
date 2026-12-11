@@ -2,20 +2,48 @@
 //! header: the instant the caller stops waiting, read from the header its input already holds,
 //! so every target fills it alike and the handler asks it for the time left.
 
+use indexmap::IndexMap;
 use seampact_code_model::{Attribute, Expression, Method, Statement, TypeUse, this_member};
-use seampact_ir::{KnownTypeUseRef, Operation, Param, ScalarType};
+use seampact_ir::{ContractIr, KnownTypeUseRef, Operation, Param, ScalarType};
 use seampact_plan::server_forms::{Delivery, Refusals};
 use seampact_target::{IrLocation, TargetFailure};
 
 use crate::class_parts::call;
 use crate::module_imports::module_import;
-use crate::operation_layout::RequestAddition;
+use crate::operation_layout::{OperationTypesLayout, RequestAddition};
 use crate::python_names::member_identifier;
 
 const DEADLINE_MODULE: &str = "seampact.codegen.runtime.deadline";
 const DEADLINE_ALIAS: &str = "_deadline";
 const DATE_TIME_FORMAT: &str = "date-time";
 const DEADLINE_HEADER_MEMBER: &str = "deadlineHeader";
+
+/// The addition of each operation of `layout` that reads a deadline header, by operation id.
+///
+/// # Errors
+///
+/// [`TargetFailure::Internal`] for a name the IR should not hold.
+pub fn deadline_additions(
+    ir: &ContractIr,
+    layout: &OperationTypesLayout,
+    refusals: &mut Refusals,
+) -> Result<IndexMap<String, RequestAddition>, TargetFailure> {
+    let mut additions = IndexMap::new();
+
+    for (index, operation) in ir.operations.iter().enumerate() {
+        if !layout.operations.contains_key(operation.id.as_str()) {
+            continue;
+        }
+
+        let at = IrLocation::operation_location(index, operation.id.clone());
+
+        if let Some(addition) = deadline_addition(operation, &at, refusals)? {
+            additions.insert(operation.id.to_string(), addition);
+        }
+    }
+
+    Ok(additions)
+}
 
 /// What the request class of `operation` gains: its `deadline` property, or `None` when the
 /// operation reads no deadline header or the header is refused.

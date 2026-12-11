@@ -43,6 +43,11 @@ pub fn python_import_groups(imports: &[Import]) -> Vec<Vec<Import>> {
             .push(import.clone());
     }
 
+    // Ruff writes `from . import <module>` lines before the `from .operations import` one.
+    if let Some(siblings) = sections.get_mut(&ImportSection::Sibling) {
+        siblings.sort_by_key(|import| import.kind == ImportKind::Member);
+    }
+
     sections.into_values().collect()
 }
 

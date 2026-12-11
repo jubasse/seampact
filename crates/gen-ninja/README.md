@@ -1,0 +1,1 @@
+The `ninja` target: per api one Python package with the schemas, the operation types, the contract, the route helpers, the Django boundary and the Django Ninja placement, over the Python and Django libraries.

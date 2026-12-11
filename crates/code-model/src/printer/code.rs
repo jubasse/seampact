@@ -56,6 +56,11 @@ fn push_statement(lines: &mut Lines<'_>, statement: &Statement, depth: usize) {
 
             lines.push(depth, &format!("{text}{terminator}"));
         }
+        Statement::Return(Some(value @ Expression::SplitCall { .. })) => {
+            let head = format!("{} ", rules.keywords.return_keyword);
+
+            push_split(lines, depth, &head, value, terminator);
+        }
         Statement::Return(value) => {
             let keyword = rules.keywords.return_keyword;
             let text = match value {
@@ -289,14 +294,8 @@ pub(crate) fn print_expression_at(
             print_arguments(arguments, rules)
         ),
         Expression::Tuple(items) | Expression::TupleOnePerLine(items) => print_tuple(items, rules),
-        Expression::Set(items) => {
-            let written: Vec<String> = items
-                .iter()
-                .map(|item| print_expression(item, rules))
-                .collect();
-
-            format!("{{{}}}", written.join(", "))
-        }
+        Expression::Await(call) => format!("await {}", print_expression(call, rules)),
+        Expression::Set(items) => print_set(items, rules),
         Expression::Contains { item, collection } => {
             format!("{} in {}", operand(item, rules), operand(collection, rules))
         }
@@ -688,6 +687,15 @@ fn print_list(items: &[Expression], rules: &LanguageRules) -> String {
 }
 
 /// A Python tuple: its items in parentheses, a trailing comma after a single one.
+fn print_set(items: &[Expression], rules: &LanguageRules) -> String {
+    let written: Vec<String> = items
+        .iter()
+        .map(|item| print_expression(item, rules))
+        .collect();
+
+    format!("{{{}}}", written.join(", "))
+}
+
 fn print_tuple(items: &[Expression], rules: &LanguageRules) -> String {
     let written: Vec<String> = items
         .iter()
