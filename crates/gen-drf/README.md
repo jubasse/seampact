@@ -1,0 +1,1 @@
+The `drf` target: per api one Python package with the schemas, the operation types, the contract, the route helpers, the URLconf, the typed settings, the Django boundary and the Django REST Framework serializers and views, over the Python and Django libraries.

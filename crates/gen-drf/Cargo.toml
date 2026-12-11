@@ -1,0 +1,25 @@
+[package]
+name = "seampact-gen-drf"
+description = "The Django REST Framework target: the schemas, operation types, contract, routes, URLconf, settings, boundary and placement of an api over the Python and Django libraries."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+indexmap.workspace = true
+seampact-code-model.workspace = true
+seampact-diagnostics.workspace = true
+seampact-family-django.workspace = true
+seampact-family-python.workspace = true
+seampact-ir.workspace = true
+seampact-naming.workspace = true
+seampact-plan.workspace = true
+seampact-target.workspace = true
+
+[dev-dependencies]
+seampact-target-testing.workspace = true
+
+[lints]
+workspace = true

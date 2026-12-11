@@ -1,0 +1,84 @@
+src/generate.rs#generate_drf	python/drf/src/seampact/drf/generator.py#DrfGenerator.generate
+-	python/drf/src/seampact/drf/generator.py#DrfGenerator.ir_support	skip: the library's python_server_metadata sets it
+-	python/drf/src/seampact/drf/generator.py#DrfGenerator.framework_docs_off_fix	skip: a field of the framework row
+-	python/drf/src/seampact/drf/generator.py#DrfGenerator.handler_warnings	skip: handler_form_warnings of the plan, returned with the files
+src/generate.rs#view_expression	python/drf/src/seampact/drf/generator.py#_view_of
+src/generate.rs#operations_by_resource	python/drf/src/seampact/drf/generator.py#_operations_by_resource
+src/generate.rs#refuse_input_media	python/drf/src/seampact/drf/generator.py#_refuse_input_media
+src/generate.rs#refuse_restricted_sort_keys_of	python/drf/src/seampact/drf/generator.py#_refuse_restricted_sort_keys
+src/api_layout.rs#api_layout	python/drf/src/seampact/drf/api_layout.py#api_layout
+src/api_layout.rs#operation_names	python/drf/src/seampact/drf/api_layout.py#_operation_names
+-	python/drf/src/seampact/drf/api_layout.py#handler_headers	merged: ../plan/src/server_forms/kept_forms.rs#handler_headers
+-	python/drf/src/seampact/drf/api_layout.py#_boundary_header	merged: ../plan/src/server_forms/kept_forms.rs#handler_headers
+-	python/drf/src/seampact/drf/api_layout.py#_owner	merged: ../code-model/src/contract_facts.rs#endpoints_owner
+-	python/drf/src/seampact/drf/api_layout.py#NameClaims.__init__	merged: ../code-model/src/contract_facts.rs#new
+-	python/drf/src/seampact/drf/api_layout.py#NameClaims.owned_name	merged: ../code-model/src/contract_facts.rs#claim
+-	python/drf/src/seampact/drf/api_layout.py#NameClaims.name	merged: ../code-model/src/contract_facts.rs#claim
+-	python/drf/src/seampact/drf/api_layout.py#principal_schema	merged: ../code-model/src/contract_facts.rs#principal_schema
+-	python/drf/src/seampact/drf/expressions.py#call	merged: ../code-model/src/printer/split_lines.rs#split_lines
+-	python/drf/src/seampact/drf/expressions.py#flat	merged: ../code-model/src/printer/split_lines.rs#split_lines
+-	python/drf/src/seampact/drf/expressions.py#lines	merged: ../code-model/src/printer/split_lines.rs#split_lines
+src/python_types.rs#new	python/drf/src/seampact/drf/python_types.py#PythonTypes.__init__
+src/python_types.rs#annotation	python/drf/src/seampact/drf/python_types.py#PythonTypes.annotation
+src/python_types.rs#nullable	python/drf/src/seampact/drf/python_types.py#PythonTypes._nullable
+src/python_types.rs#base	python/drf/src/seampact/drf/python_types.py#PythonTypes.base
+src/python_types.rs#scalar	python/drf/src/seampact/drf/python_types.py#PythonTypes._scalar
+src/python_types.rs#enumeration	python/drf/src/seampact/drf/python_types.py#PythonTypes._enum
+src/python_types.rs#object	python/drf/src/seampact/drf/python_types.py#PythonTypes._object
+src/python_types.rs#use_nullable	python/drf/src/seampact/drf/python_types.py#use_nullable
+src/serializer_fields.rs#new	python/drf/src/seampact/drf/serializer_fields.py#SerializerFields.__init__
+src/serializer_fields.rs#serializers_call	python/drf/src/seampact/drf/serializer_fields.py#SerializerFields._serializers
+src/serializer_fields.rs#field	python/drf/src/seampact/drf/serializer_fields.py#SerializerFields.field
+src/serializer_fields.rs#field_of	python/drf/src/seampact/drf/serializer_fields.py#SerializerFields._field
+src/serializer_fields.rs#scalar	python/drf/src/seampact/drf/serializer_fields.py#SerializerFields._scalar
+src/serializer_fields.rs#lengths	python/drf/src/seampact/drf/serializer_fields.py#SerializerFields._lengths
+src/serializer_fields.rs#refuse_unchecked_under_native	python/drf/src/seampact/drf/serializer_fields.py#SerializerFields._refuse_unchecked_under_native
+src/serializer_fields.rs#length_validators	python/drf/src/seampact/drf/serializer_fields.py#SerializerFields._length_validators
+src/serializer_fields.rs#pattern	python/drf/src/seampact/drf/serializer_fields.py#SerializerFields._pattern
+src/serializer_fields.rs#number_validators	python/drf/src/seampact/drf/serializer_fields.py#_number_validators
+src/serializer_fields.rs#rule_presence	python/drf/src/seampact/drf/serializer_fields.py#_rule_values
+src/serializer_fields.rs#length_validator	python/drf/src/seampact/drf/serializer_fields.py#_length_validator
+src/serializer_fields.rs#native_bounds	python/drf/src/seampact/drf/serializer_fields.py#_native_bounds
+src/serializer_fields.rs#bound_literal	python/drf/src/seampact/drf/serializer_fields.py#_bound_literal
+src/serializer_fields.rs#validators_argument	python/drf/src/seampact/drf/serializer_fields.py#_validators
+-	python/drf/src/seampact/drf/operation_types.py#_Emission.__init__	skip: the struct literal of operations_module
+src/operation_types.rs#credentials	python/drf/src/seampact/drf/operation_types.py#_Emission._credentials
+src/operation_types.rs#operations_module	python/drf/src/seampact/drf/operation_types.py#_Emission.text
+src/operation_types.rs#dataclass	python/drf/src/seampact/drf/operation_types.py#_Emission.dataclass
+src/operation_types.rs#schemas	python/drf/src/seampact/drf/operation_types.py#_Emission.schemas
+src/operation_types.rs#exceptions	python/drf/src/seampact/drf/operation_types.py#_Emission._exceptions
+src/operation_types.rs#params_class	python/drf/src/seampact/drf/operation_types.py#_Emission._params_class
+src/operation_types.rs#operation	python/drf/src/seampact/drf/operation_types.py#_Emission._operation
+src/operation_types.rs#part	python/drf/src/seampact/drf/operation_types.py#_Emission._part
+src/operation_types.rs#is_signed	python/drf/src/seampact/drf/operation_types.py#_Emission._is_signed
+src/operation_types.rs#caller	python/drf/src/seampact/drf/operation_types.py#_Emission._caller
+src/operation_types.rs#principal	python/drf/src/seampact/drf/operation_types.py#_Emission._principal
+src/operation_types.rs#results	python/drf/src/seampact/drf/operation_types.py#_Emission._results
+src/operation_types.rs#response_body	python/drf/src/seampact/drf/operation_types.py#_Emission._response_body
+src/operation_types.rs#page	python/drf/src/seampact/drf/operation_types.py#_Emission._page
+src/operation_types.rs#errors	python/drf/src/seampact/drf/operation_types.py#_Emission._errors
+src/operation_types.rs#protocols	python/drf/src/seampact/drf/operation_types.py#_Emission._protocols
+src/operation_types.rs#operations_module	python/drf/src/seampact/drf/operation_types.py#operations_module
+-	python/drf/src/seampact/drf/dataclass_schemas.py#FrozenDataclasses.__init__	skip: Default derives the unset marker
+src/dataclass_schemas.rs#declare	python/drf/src/seampact/drf/dataclass_schemas.py#FrozenDataclasses.block
+src/dataclass_schemas.rs#is_sensitive_use	python/drf/src/seampact/drf/dataclass_schemas.py#is_sensitive_use
+src/dataclass_schemas.rs#dataclass_schemas_module	python/drf/src/seampact/drf/dataclass_schemas.py#dataclass_schemas_module
+src/dataclass_schemas.rs#dataclass_block	python/drf/src/seampact/drf/dataclass_schemas.py#_dataclass
+src/dataclass_schemas.rs#member	python/drf/src/seampact/drf/dataclass_schemas.py#_member
+-	python/drf/src/seampact/drf/drf_module.py#_Emission.__init__	skip: the struct literal of drf_module
+src/drf_module.rs#drf_module	python/drf/src/seampact/drf/drf_module.py#_Emission.text
+src/serializer_fields.rs#schema_serializer	python/drf/src/seampact/drf/drf_module.py#_Emission._schema_serializer
+src/drf_module.rs#schema_serializer_block	python/drf/src/seampact/drf/drf_module.py#_Emission._schema_serializer_block
+src/drf_module.rs#serializer	python/drf/src/seampact/drf/drf_module.py#_Emission._serializer
+src/drf_module.rs#input_serializers	python/drf/src/seampact/drf/drf_module.py#_Emission._input_serializers
+src/drf_module.rs#params	python/drf/src/seampact/drf/drf_module.py#_Emission._params
+src/drf_module.rs#base_view	python/drf/src/seampact/drf/drf_module.py#_Emission._base_view
+src/drf_module.rs#credentials_types	python/drf/src/seampact/drf/drf_module.py#_Emission._credentials_types
+src/drf_module.rs#handlers_builder	python/drf/src/seampact/drf/drf_module.py#_Emission._handlers_builder
+src/drf_module.rs#view	python/drf/src/seampact/drf/drf_module.py#_Emission._view
+src/drf_module.rs#view_method	python/drf/src/seampact/drf/drf_module.py#_Emission._view_method
+src/drf_module.rs#input_expression	python/drf/src/seampact/drf/drf_module.py#_Emission._input
+src/drf_module.rs#principal_class	python/drf/src/seampact/drf/drf_module.py#_Emission._principal_class
+src/drf_module.rs#view_class	python/drf/src/seampact/drf/drf_module.py#view_class
+src/drf_module.rs#read_schemas	python/drf/src/seampact/drf/drf_module.py#_read_schemas
+src/drf_module.rs#drf_module	python/drf/src/seampact/drf/drf_module.py#drf_module

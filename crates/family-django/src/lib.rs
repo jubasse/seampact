@@ -8,7 +8,7 @@ mod urls_module;
 
 pub use boundary_module::{
     BoundaryBase, BoundaryInput, DJANGO_BOUNDARY_BASE, ModelFramework, SETTINGS_MODULE,
-    boundary_module,
+    allowed_framework_routes, boundary_module,
 };
 pub use settings_module::{SettingsKey, settings_module};
 pub use target_options::{

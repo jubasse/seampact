@@ -56,7 +56,9 @@ fn push_statement(lines: &mut Lines<'_>, statement: &Statement, depth: usize) {
 
             lines.push(depth, &format!("{text}{terminator}"));
         }
-        Statement::Return(Some(value @ Expression::SplitCall { .. })) => {
+        Statement::Return(Some(
+            value @ (Expression::SplitCall { .. } | Expression::DictionaryOnePerLine(_)),
+        )) => {
             let head = format!("{} ", rules.keywords.return_keyword);
 
             push_split(lines, depth, &head, value, terminator);
@@ -79,12 +81,7 @@ fn push_statement(lines: &mut Lines<'_>, statement: &Statement, depth: usize) {
             then,
             otherwise,
         } => push_if(lines, condition, then, otherwise, depth),
-        Statement::Throw(exception) => {
-            let keyword = rules.keywords.throw;
-            let exception = print_expression(exception, rules);
-
-            lines.push(depth, &format!("{keyword} {exception}{terminator}"));
-        }
+        Statement::Throw(exception) => push_throw(lines, exception, depth),
         Statement::BlankLine => lines.blank(),
         Statement::Comment(text) => {
             let marker = rules.line_comment;
@@ -151,6 +148,29 @@ fn push_statement(lines: &mut Lines<'_>, statement: &Statement, depth: usize) {
             lines.push(depth, &format!("yield {}{terminator}", values.join(", ")));
         }
     }
+}
+
+/// `raise exception` or its language's keyword, a split call laid out over lines when it does
+/// not fit one.
+fn push_throw(lines: &mut Lines<'_>, exception: &Expression, depth: usize) {
+    let rules = lines.rules();
+    let keyword = rules.keywords.throw;
+
+    if matches!(exception, Expression::SplitCall { .. }) {
+        push_split(
+            lines,
+            depth,
+            &format!("{keyword} "),
+            exception,
+            rules.terminator,
+        );
+
+        return;
+    }
+
+    let text = print_expression(exception, rules);
+
+    lines.push(depth, &format!("{keyword} {text}{}", rules.terminator));
 }
 
 /// `target = value`, the value split over lines when it is a split call.

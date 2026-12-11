@@ -8,12 +8,13 @@ use seampact_code_model::{
 use crate::class_parts::{class_declaration, method};
 
 /// The marker class of a module.
-pub(crate) const REDACTED_CLASS: &str = "_Redacted";
+pub const REDACTED_CLASS: &str = "_Redacted";
 
 const REDACTED: &str = "[redacted]";
 
 /// The module-level marker class; a module declares it once, before its first use.
-pub(crate) fn redacted_marker_class() -> Declaration {
+#[must_use]
+pub fn redacted_marker_class() -> Declaration {
     let repr = method(
         "__repr__",
         Vec::new(),
@@ -35,7 +36,8 @@ pub(crate) fn redacted_marker_class() -> Declaration {
 /// The `__repr__` and `__rich_repr__` of the dataclass `class_name`: its `members` in order, each
 /// one in `redacted` printed `[redacted]`, the others by their own `repr`; `abc_alias` is the
 /// alias `collections.abc` is imported under.
-pub(crate) fn redacted_reprs(
+#[must_use]
+pub fn redacted_reprs(
     class_name: &str,
     members: &[&str],
     redacted: &[&str],

@@ -19,6 +19,7 @@ mod pydantic_forms;
 mod pydantic_layout;
 mod pydantic_models;
 mod python_artefacts;
+mod python_files;
 mod python_framework;
 mod python_names;
 mod python_options;
@@ -30,10 +31,15 @@ mod route_helpers_module;
 mod routes;
 
 pub use boot_check_hooks::hooks_fail_the_boot;
-pub use class_parts::{class_declaration, constant, field, generic, parameter};
+pub use class_parts::{
+    call, class_declaration, class_method, constant, field, generic, method, parameter,
+    python_repr, super_call, undocumented_class,
+};
 pub use contract_module::{ContractModuleInput, RUNTIME_VERSION, contract_module};
 pub use credentials_classes::{CredentialsNames, credentials_class, identity_credentials};
-pub use declaration_idioms::{frozen_dataclass, frozen_keyword_dataclass};
+pub use declaration_idioms::{
+    frozen_dataclass, frozen_keyword_dataclass, frozen_keyword_dataclass_with_own_repr,
+};
 pub use input_schemas::{
     INPUT_PARTS, PROOFS_PART, input_schema_id, proof_models, with_input_schemas,
 };
@@ -42,11 +48,12 @@ pub use module_imports::{ABC_ALIAS, HOOKS_ALIAS, TYPING_ALIAS, module_import};
 pub use native_docs_file::{
     FrameworkDocument, NATIVE_DOCS_FILE, native_docs_file, reached_components,
 };
+pub use number_literal::number_literal;
 pub use operation_layout::{OperationTypeNames, OperationTypesLayout, RequestAddition};
 pub use operation_types::{OperationTypesInput, operation_types_module};
 pub use placement_lines::{
-    add_operation_call, credentials_types, operation_types_arguments, tuple_literal,
-    unexpected_error_listener,
+    add_operation_call, credentials_dictionary, credentials_types, operation_types_arguments,
+    tuple_literal, unexpected_error_listener,
 };
 pub use placement_parts::{
     GENERATED_BY_NAME, PLACEMENT_NAME, factory_of, generated_by_statement,
@@ -61,6 +68,7 @@ pub use python_artefacts::{
     ACCESS_HOOKS_ARTEFACT, BOOT_CHECK_ARTEFACT, BootCheckSwitches, FrameworkRoutesCheck,
     HooksCheck, PYTHON_SERVER_ARTEFACTS, PythonArtefactSwitches, ROUTE_HELPERS_ARTEFACT,
 };
+pub use python_files::{package_module, printed_module};
 pub use python_framework::{
     PythonFramework, PythonFrameworkRow, PythonGenerate, PythonGenerateInput,
     python_server_metadata,
@@ -72,6 +80,7 @@ pub use python_options::{
     refuse_unsupported_option_values,
 };
 pub use python_server::PythonServer;
+pub use redacted_reprs::{REDACTED_CLASS, redacted_marker_class, redacted_reprs};
 pub use request_deadline::{deadline_addition, deadline_additions};
 pub use route_helpers_module::{
     NAMES_REGISTERED, NAMES_REGISTERED_UNDER_NAMESPACE, route_helpers_module,
