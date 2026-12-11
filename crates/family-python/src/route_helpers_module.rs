@@ -64,7 +64,8 @@ pub fn route_helpers_module(
     for (index, entry) in ordered {
         let operation = operation_at(ir, index)?;
         let at = IrLocation::operation_location(index, operation.id.clone());
-        let constant_name = identifier_of(&PYTHON, &operation.name.segments, Role::EnumMember, None)?;
+        let constant_name =
+            identifier_of(&PYTHON, &operation.name.segments, Role::EnumMember, None)?;
 
         constants.push(constant(
             &constant_name,

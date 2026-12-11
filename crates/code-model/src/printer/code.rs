@@ -295,14 +295,7 @@ pub(crate) fn print_expression_at(
         ),
         Expression::Tuple(items) | Expression::TupleOnePerLine(items) => print_tuple(items, rules),
         Expression::Await(call) => format!("await {}", print_expression(call, rules)),
-        Expression::Set(items) => {
-            let written: Vec<String> = items
-                .iter()
-                .map(|item| print_expression(item, rules))
-                .collect();
-
-            format!("{{{}}}", written.join(", "))
-        }
+        Expression::Set(items) => print_set(items, rules),
         Expression::Contains { item, collection } => {
             format!("{} in {}", operand(item, rules), operand(collection, rules))
         }
@@ -694,6 +687,15 @@ fn print_list(items: &[Expression], rules: &LanguageRules) -> String {
 }
 
 /// A Python tuple: its items in parentheses, a trailing comma after a single one.
+fn print_set(items: &[Expression], rules: &LanguageRules) -> String {
+    let written: Vec<String> = items
+        .iter()
+        .map(|item| print_expression(item, rules))
+        .collect();
+
+    format!("{{{}}}", written.join(", "))
+}
+
 fn print_tuple(items: &[Expression], rules: &LanguageRules) -> String {
     let written: Vec<String> = items
         .iter()

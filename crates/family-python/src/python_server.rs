@@ -40,9 +40,6 @@ impl TargetDefinition for PythonServer {
             },
         )?;
 
-        (self.framework.row.generate)(&PythonGenerateInput {
-            input,
-            kept: &kept,
-        })
+        (self.framework.row.generate)(&PythonGenerateInput { input, kept: &kept })
     }
 }

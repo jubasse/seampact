@@ -1,7 +1,7 @@
 //! The namespace of each native entry's output directory, read from its language's project file.
 //!
-//! PHP reads the PSR-4 entries of the app's `composer.json`; another native language is refused
-//! by name until its resolver exists.
+//! PHP reads the PSR-4 entries of the app's `composer.json`; Python needs none; another native
+//! language is refused by name until its resolver exists.
 
 use camino::Utf8Path;
 use seampact_cli_config::{CliIo, CliProblem, LoadedAppConfig, entry_where, located_problem};
@@ -92,7 +92,8 @@ fn native_language_of(entry: &PlannedEntry) -> Option<CodeLanguage> {
 }
 
 fn no_resolver_problem(entry: &PlannedEntry, language: CodeLanguage) -> Option<CliProblem> {
-    if language == CodeLanguage::Php {
+    // Python modules import each other relatively, so a Python entry needs no namespace.
+    if matches!(language, CodeLanguage::Php | CodeLanguage::Python) {
         return None;
     }
 

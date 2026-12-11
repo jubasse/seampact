@@ -94,3 +94,12 @@ src/pydantic_models.rs#is_sensitive	python/codegen/src/seampact/codegen/pydantic
 -	python/codegen/src/seampact/codegen/pydantic_models.py#_use_nullable	merged: ../code-model/src/type_mapping.rs#is_nullable
 src/pydantic_models.rs#length_arguments	python/codegen/src/seampact/codegen/pydantic_models.py#_length_arguments
 src/number_literal.rs#number_literal	python/codegen/src/seampact/codegen/pydantic_models.py#number_literal
+src/route_helpers_module.rs#route_helpers_module	python/codegen/src/seampact/codegen/route_helpers.py#route_helpers_module
+src/route_helpers_module.rs#url_method	python/codegen/src/seampact/codegen/route_helpers.py#_url_method
+src/route_helpers_module.rs#annotation_of	python/codegen/src/seampact/codegen/route_helpers.py#_annotation
+src/python_options.rs#refuse_unknown_options	python/fastapi/src/seampact/fastapi/options.py#_OptionValues.refuse_unknown
+src/python_options.rs#refuse_unsupported_option_values	python/fastapi/src/seampact/fastapi/options.py#_OptionValues.refuse_unsupported
+src/python_options.rs#read_choice	python/fastapi/src/seampact/fastapi/options.py#_OptionValues.choice
+src/python_options.rs#read_flag	python/fastapi/src/seampact/fastapi/options.py#_OptionValues.flag
+src/python_artefacts.rs#framework_routes_check_of	python/fastapi/src/seampact/fastapi/options.py#_framework_routes_check
+src/python_artefacts.rs#PythonArtefactSwitches::read	python/fastapi/src/seampact/fastapi/options.py#_read_artefacts
