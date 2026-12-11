@@ -24,7 +24,7 @@ use crate::tree::{
 use code::{print_expression_at, push_statements};
 use java_forms::push_java_declaration;
 use lines::Lines;
-use split_lines::split_field_lines;
+use split_lines::{is_split_form, push_split, split_field_lines};
 
 const PYTHON_SIBLING_PREFIX: &str = ".";
 
@@ -417,6 +417,13 @@ fn push_constant(lines: &mut Lines<'_>, constant: &Constant, depth: usize) {
 
     let assign = rules.operators.assign;
     let definition = format!("{} {assign} ", words.join(" "));
+
+    if rules.language == CodeLanguage::Python && is_split_form(&constant.value) {
+        push_split(lines, depth, &definition, &constant.value, rules.terminator);
+
+        return;
+    }
+
     // A PHP array decides its wrapping from the column its value starts at, not counting the
     // indentation of the member.
     let value = print_expression_at(&constant.value, rules, definition.len());
@@ -435,6 +442,17 @@ fn push_field(lines: &mut Lines<'_>, field: &Field, depth: usize) {
     words.push(typed_name(&field.name, field.type_use.as_ref(), rules));
 
     let mut text = words.join(" ");
+
+    if let Some(default) = &field.default
+        && rules.language == CodeLanguage::Python
+        && is_split_form(default)
+    {
+        let definition = format!("{text} {} ", rules.operators.assign);
+
+        push_split(lines, depth, &definition, default, rules.terminator);
+
+        return;
+    }
 
     if let Some(default) = &field.default {
         let assign = rules.operators.assign;

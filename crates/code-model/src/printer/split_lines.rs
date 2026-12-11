@@ -8,6 +8,16 @@ use crate::tree::{CallSplit, Expression, Field, TypeUse};
 
 const OR_NONE: &str = " | None";
 
+/// Whether `value` is written over several lines by [`split_lines`]: a split call, a
+/// one-per-line dictionary or a one-per-line tuple.
+pub(crate) fn is_split_form(value: &Expression) -> bool {
+    match value {
+        Expression::SplitCall { .. } | Expression::DictionaryOnePerLine(_) => true,
+        Expression::TupleOnePerLine(items) | Expression::ListOnePerLine(items) => !items.is_empty(),
+        _ => false,
+    }
+}
+
 /// Pushes `head`, `value` and `tail` at `depth`, split over lines when `value` is a split call.
 pub(crate) fn push_split(
     lines: &mut Lines<'_>,
@@ -45,6 +55,12 @@ pub(crate) fn split_lines(
         } => call_lines(callee, arguments, *split, rules, indent, head, tail),
         Expression::DictionaryOnePerLine(entries) => {
             dictionary_lines(entries, rules, indent, head, tail)
+        }
+        Expression::TupleOnePerLine(items) if !items.is_empty() => {
+            items_lines(items, ('(', ')'), rules, indent, head, tail)
+        }
+        Expression::ListOnePerLine(items) if !items.is_empty() => {
+            items_lines(items, ('[', ']'), rules, indent, head, tail)
         }
         other => vec![format!(
             "{}{head}{}{tail}",
@@ -111,6 +127,32 @@ fn call_lines(
     }
 
     lines.push(closing);
+
+    lines
+}
+
+fn items_lines(
+    items: &[Expression],
+    (open, close): (char, char),
+    rules: &LanguageRules,
+    indent: usize,
+    head: &str,
+    tail: &str,
+) -> Vec<String> {
+    let padding = " ".repeat(indent);
+    let mut lines = vec![format!("{padding}{head}{open}")];
+
+    for item in items {
+        lines.extend(split_lines(
+            item,
+            rules,
+            indent + rules.indent_width,
+            "",
+            ",",
+        ));
+    }
+
+    lines.push(format!("{padding}{close}{tail}"));
 
     lines
 }

@@ -154,7 +154,10 @@ fn push_assign(lines: &mut Lines<'_>, target: &Expression, value: &Expression, d
     let target = print_expression(target, rules);
     let assign = rules.operators.assign;
 
-    if matches!(value, Expression::SplitCall { .. }) {
+    if matches!(
+        value,
+        Expression::SplitCall { .. } | Expression::ListOnePerLine(_)
+    ) {
         push_split(
             lines,
             depth,
@@ -178,7 +181,10 @@ fn push_assign(lines: &mut Lines<'_>, target: &Expression, value: &Expression, d
 fn push_definition(lines: &mut Lines<'_>, definition: &str, value: &Expression, depth: usize) {
     let rules = lines.rules();
 
-    if matches!(value, Expression::SplitCall { .. }) {
+    if matches!(
+        value,
+        Expression::SplitCall { .. } | Expression::TupleOnePerLine(_)
+    ) {
         push_split(lines, depth, definition, value, rules.terminator);
 
         return;
@@ -282,7 +288,7 @@ pub(crate) fn print_expression_at(
             print_expression(callee, rules),
             print_arguments(arguments, rules)
         ),
-        Expression::Tuple(items) => print_tuple(items, rules),
+        Expression::Tuple(items) | Expression::TupleOnePerLine(items) => print_tuple(items, rules),
         Expression::Set(items) => {
             let written: Vec<String> = items
                 .iter()
@@ -315,7 +321,7 @@ pub(crate) fn print_expression_at(
             binary_operator(*operator, rules),
             operand(right, rules)
         ),
-        Expression::List(items) => print_list(items, rules),
+        Expression::List(items) | Expression::ListOnePerLine(items) => print_list(items, rules),
         Expression::Map(entries) => print_map(entries, rules),
         Expression::Conditional {
             condition,

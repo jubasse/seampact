@@ -6,7 +6,8 @@ use seampact_code_model::{
 };
 
 /// A class named `name` with its docstring line, decorators, bases and members.
-pub(crate) fn class_declaration(
+#[must_use]
+pub fn class_declaration(
     name: &str,
     doc: String,
     decorators: Vec<Attribute>,
@@ -35,7 +36,8 @@ pub(crate) fn undocumented_class(
 }
 
 /// An annotated class attribute, `name: type_use`.
-pub(crate) fn field(name: &str, type_use: TypeUse, default: Option<Expression>) -> Member {
+#[must_use]
+pub fn field(name: &str, type_use: TypeUse, default: Option<Expression>) -> Member {
     Member::Field(Field {
         name: name.to_owned(),
         doc: Vec::new(),
@@ -48,7 +50,8 @@ pub(crate) fn field(name: &str, type_use: TypeUse, default: Option<Expression>) 
 }
 
 /// A class attribute assigned once, `name = value`, or `name: type_use = value`.
-pub(crate) fn constant(name: &str, type_use: Option<TypeUse>, value: Expression) -> Member {
+#[must_use]
+pub fn constant(name: &str, type_use: Option<TypeUse>, value: Expression) -> Member {
     Member::Constant(Constant {
         name: name.to_owned(),
         doc: Vec::new(),
@@ -115,7 +118,8 @@ pub(crate) fn python_repr(value: &str) -> String {
 }
 
 /// The type `name` applied to `arguments`, such as `list[str]`.
-pub(crate) fn generic(name: &str, arguments: Vec<TypeUse>) -> TypeUse {
+#[must_use]
+pub fn generic(name: &str, arguments: Vec<TypeUse>) -> TypeUse {
     TypeUse::Named {
         name: name.to_owned(),
         arguments,

@@ -1,0 +1,23 @@
+src/boundary_module.rs#boundary_module	python/django/src/seampact/django/emitters/boundary_module.py#boundary_module
+src/boundary_module.rs#handler_resources	python/django/src/seampact/django/emitters/boundary_module.py#_handler_resources
+src/boundary_module.rs#accepted_frameworks	python/django/src/seampact/django/emitters/boundary_module.py#_accepted_frameworks
+src/boundary_module.rs#model_framework	python/django/src/seampact/django/emitters/boundary_module.py#_model_framework
+src/boundary_module.rs#framework_route	python/django/src/seampact/django/emitters/boundary_module.py#_framework_routes
+-	python/django/src/seampact/django/emitters/boundary_module.py#_tuple_attribute	skip: Expression::TupleOnePerLine writes the tuple, `()` when empty
+src/settings_module.rs#settings_module	python/django/src/seampact/django/emitters/settings_module.py#settings_module
+src/target_options.rs#run_time_options	python/django/src/seampact/django/emitters/target_options.py#DjangoTargetOptions.run_time_options
+src/target_options.rs#django_target_options	python/django/src/seampact/django/emitters/target_options.py#django_target_options
+src/target_options.rs#refuse_native_access	python/django/src/seampact/django/emitters/target_options.py#_artefacts
+-	python/django/src/seampact/django/emitters/target_options.py#_is_switch	skip: the app config refuses an artefact the target does not declare before the target runs
+-	python/django/src/seampact/django/emitters/target_options.py#_boot_check	skip: the boot check reads the parsed artefacts and the hook level in django_target_options
+-	python/django/src/seampact/django/emitters/target_options.py#OptionReader.__init__	skip: the options and the refusals are parameters of the readers
+src/target_options.rs#refuse_key	python/django/src/seampact/django/emitters/target_options.py#OptionReader.refuse
+src/target_options.rs#read_choice	python/django/src/seampact/django/emitters/target_options.py#OptionReader.choice
+src/target_options.rs#read_flag	python/django/src/seampact/django/emitters/target_options.py#OptionReader.flag
+src/target_options.rs#option_location	python/django/src/seampact/django/emitters/target_options.py#_at
+-	python/django/src/seampact/django/emitters/target_options.py#_shown	merged: ../json/src/canonical.rs#stringify_json
+-	python/django/src/seampact/django/emitters/urls_module.py#ContractPath.first	skip: ContractPath keeps its first entry apart
+src/urls_module.rs#django_route	python/django/src/seampact/django/emitters/urls_module.py#ContractPath.django_route
+src/urls_module.rs#contract_paths	python/django/src/seampact/django/emitters/urls_module.py#contract_paths
+src/urls_module.rs#routes_named_by_path	python/django/src/seampact/django/emitters/urls_module.py#routes_named_by_path
+src/urls_module.rs#urls_module	python/django/src/seampact/django/emitters/urls_module.py#urls_module
