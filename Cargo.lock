@@ -2464,6 +2464,7 @@ dependencies = [
  "seampact-gen-ninja",
  "seampact-gen-probe",
  "seampact-gen-react",
+ "seampact-gen-spring-boot",
  "seampact-gen-symfony",
  "seampact-gen-ts",
  "seampact-gen-vue",

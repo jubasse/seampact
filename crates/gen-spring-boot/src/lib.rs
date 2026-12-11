@@ -2,19 +2,34 @@
 //! results, the exceptions, the endpoints interfaces, the composed annotations, the Spring
 //! Security beans and the contract table, printed through the Java rules of the code model.
 
+mod access_params;
+mod artefact_switches;
+mod authenticate_requests;
+mod binding_type;
+mod boundary_bean;
+mod configuration_type;
 mod contract_exceptions;
 mod contract_table;
+mod generate;
 mod handler_types;
+mod hook_classes;
+mod hook_types;
 mod java_declarations;
 mod java_file_names;
 mod member_names;
 mod operation_types;
 mod page_forms;
+mod refusal_code;
+mod response_headers_json;
 mod schema_types;
 mod security_types;
+mod spring_boot_options;
+mod spring_kept_forms;
 mod spring_layout;
+mod spring_paging;
 mod spring_pattern;
 mod springdoc_forms;
+mod target;
 
 pub use contract_exceptions::{contract_exception, contract_exception_base};
 pub use contract_table::{ContractTableSettings, contract_table_type, fingerprint_headers};
@@ -28,9 +43,11 @@ pub use security_types::{
     SECURITY_REFUSALS, SpringSecurityMode, security_configuration_class, security_matchers_class,
     security_types,
 };
+pub use spring_boot_options::SpringBootOptions;
 pub use spring_layout::{
     ApiClasses, IdentityRequestClasses, OperationClasses, Packages, RUNTIME_PACKAGE, SpringLayout,
     runtime_class,
 };
 pub use spring_pattern::spring_pattern;
 pub use springdoc_forms::SpringdocForms;
+pub use target::{SPRING_BOOT, SpringBootServer};

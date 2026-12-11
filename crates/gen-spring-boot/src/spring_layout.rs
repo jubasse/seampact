@@ -229,6 +229,12 @@ impl<'run> SpringLayout<'run> {
         self.identity_classes.get(identity_id)
     }
 
+    /// The identities the kept operations read with their classes, in the order the operations
+    /// first read them.
+    pub fn identities(&self) -> impl Iterator<Item = (&IdentityId, &IdentityRequestClasses)> {
+        self.identity_classes.iter()
+    }
+
     /// The class of an identity's principal schema; `None` for an identity whose principal is not
     /// one schema.
     #[must_use]
