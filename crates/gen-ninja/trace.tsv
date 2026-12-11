@@ -11,3 +11,4 @@ src/placement_module.rs#handler_call	python/ninja/src/seampact/ninja/placement_m
 src/placement_module.rs#view	python/ninja/src/seampact/ninja/placement_module.py#_view
 src/placement_module.rs#bind_function	python/ninja/src/seampact/ninja/placement_module.py#_bind
 src/placement_module.rs#add_operation	python/ninja/src/seampact/ninja/placement_module.py#_add_operation
+-	python/ninja/src/seampact/ninja/placement_module.py#_handler_factories	merged: ../family-python/src/placement_parts.rs#handler_factories_declaration

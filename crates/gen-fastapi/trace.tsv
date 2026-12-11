@@ -1,4 +1,3 @@
--	python/fastapi/src/seampact/fastapi/__init__.py#__all__	skip: a Python package marker
 src/generate.rs#generate_fastapi	python/fastapi/src/seampact/fastapi/generator.py#FastApiGenerator.generate
 -	python/fastapi/src/seampact/fastapi/generator.py#FastApiGenerator.ir_support	skip: the library's python_server_metadata sets it
 -	python/fastapi/src/seampact/fastapi/generator.py#FastApiGenerator.framework_docs_off_fix	skip: a field of the framework row
@@ -15,3 +14,9 @@ src/placement_module.rs#accepted_frameworks	python/fastapi/src/seampact/fastapi/
 src/placement_module.rs#bind_function	python/fastapi/src/seampact/fastapi/placement_module.py#_bind
 src/placement_module.rs#add_operation	python/fastapi/src/seampact/fastapi/placement_module.py#_add_operation
 -	python/fastapi/src/seampact/fastapi/placement_module.py#_handler_factories	merged: ../family-python/src/placement_parts.rs#handler_factories_declaration
+-	python/fastapi/src/seampact/fastapi/options.py#_OptionValues.refuse_unknown	merged: ../family-python/src/python_options.rs#refuse_unknown_options
+-	python/fastapi/src/seampact/fastapi/options.py#_OptionValues.refuse_unsupported	merged: ../family-python/src/python_options.rs#refuse_unsupported_option_values
+-	python/fastapi/src/seampact/fastapi/options.py#_OptionValues.choice	merged: ../family-python/src/python_options.rs#read_choice
+-	python/fastapi/src/seampact/fastapi/options.py#_OptionValues.flag	merged: ../family-python/src/python_options.rs#read_flag
+-	python/fastapi/src/seampact/fastapi/options.py#_framework_routes_check	merged: ../family-python/src/python_artefacts.rs#framework_routes_check_of
+-	python/fastapi/src/seampact/fastapi/options.py#_read_artefacts	merged: ../family-python/src/python_artefacts.rs#read
