@@ -329,12 +329,14 @@ In pipeline order (ADR 0006 section 1).
 - `crates/gen-angular`: The `angular` target: an `HttpClient` service over the fetch client with plain fetch readers, and NgRx or NgRx Signals state fed from the same plan.
 - `crates/gen-api-platform`: The `api-platform` target: the API Platform resources, the processors and the reply decorator beside the Symfony placement.
 - `crates/gen-class-validator`: The `class-validator` target: decorated DTO classes per schema and direction, a Standard Schema adapter over each, and its copied runtime, offered to the other targets as the `validators` link.
+- `crates/gen-fastapi`: The `fastapi` target: per api one Python package with the schemas, the operation types, the contract, the route helpers and the FastAPI placement, over the Python server library.
 - `crates/gen-fastify`: The `fastify` target: the `fastify` module of each api, a plugin over the Node server runtime, with Ajv validators of its own when the entry gives no `validators` link, and the docs for `@fastify/swagger`.
 - `crates/gen-fetch`: The `fetch` client target: one method per operation over the platform fetch, its runtime copied beside it.
 - `crates/gen-laravel`: The `laravel` target: the FormRequest of each operation with its rules, the route table, the boundary middleware and the service provider, over the PHP server library.
 - `crates/gen-msw`: The `msw` target: Mock Service Worker 2 handlers per operation, answering the contract's example or the typed success or error a test gives, in the api's wire format, with its runtime copied beside them.
 - `crates/gen-nestjs`: The `nestjs` target: the `nestjs` module of each api, a dynamic module and one composite decorator per operation over the Node server runtime, and the docs for `@nestjs/swagger`; its `reply` option picks who writes a contract route's reply.
 - `crates/gen-nextjs`: The `nextjs` target: the `next` module of each api, a route handler for its catch-all `route.ts` over the Web-standard modules of the Node server runtime.
+- `crates/gen-ninja`: The `ninja` target: per api one Python package with the schemas, the operation types, the contract, the route helpers, the Django boundary and the Django Ninja placement, over the Python and Django libraries.
 - `crates/gen-probe`: The three probe generators the oracle's CLI cases run in place of a family, and their options.
 - `crates/gen-react`: The react target: queries and hooks for TanStack Query, SWR, RTK Query or plain fetch over the fetch client, with the copied front runtime.
 - `crates/gen-spring-boot`: The `spring-boot` target: the Java records, sealed results, exceptions, endpoints interfaces, composed annotations, Spring Security beans and the contract table, printed through the code model.
