@@ -17,7 +17,7 @@ Levels: N1 Haiku, N2 Sonnet medium, N3 Sonnet high, N4 Opus medium, N5 Opus high
 | `.work/` brief or decision synthesis | `seampact-writer` | N5 for design, else N4 |
 
 - `general-purpose` only when a task needs a tool the types lack (WebFetch, an MCP server other than context7, the Agent tool); its prompt starts with "Read `.claude/agents/seampact-<role>.md` first"; note the case in the handoff.
-- The `seampact-writer` type has no shell: an audit or brief that must read develop runs as `seampact-reviewer` in a worktree detached at `origin/develop` (the main worktree stays where it is).
+- The `seampact-writer` type has no shell: its prompt carries the git output it needs (commit SHAs, `git show --stat`, a diff saved to a file it can read); an audit or brief that must read develop runs as `seampact-reviewer` in a worktree detached at `origin/develop` (the main worktree stays where it is).
 - Follow-ups on a branch (a CI failure, review fixes, a rebase) go to the agent that wrote it (message the agent); after a "continue", a remainder under about 30 calls resumes it by message, a longer one goes to a fresh agent on the same branch from the report's resume state (setup about 25 calls, 110k tokens).
 - Target PR size (A47): one PR per feature when the oracle or an end-to-end case covers it, whatever its size; seams stay small and land first.
 - Agent count follows the remaining work, at most 10 at once, never raised back when fewer lanes are open; run them in the background; new or edited agent files load only after a session restart.
