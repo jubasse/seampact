@@ -90,7 +90,7 @@ A docs prompt also states the audience (AI agents and mid-to-advanced developers
 
 ## Merge loop
 
-- Rebase on develop, push (force with lease after a rebase, saying why), open the PR (title imperative under 70 characters, body why and behaviour, 3-6 bullets), review, post the "## Comment", wait for CI in the background (`.work/tools/wait-ci.sh <n>`, then no pending check-run on either page), squash-merge.
+- Rebase on develop, push (force with lease after a rebase, saying why), open the PR (as the lead rules say), review, post the "## Comment", wait for CI in the background (`.work/tools/wait-ci.sh <n>`, then no pending check-run on either page), squash-merge.
 - After each merge, the next branch rebases and runs `pnpm vitest run packages/core/compiler/src/passes`: a stricter pass breaks other lanes' test contracts.
 - After each merge, message the agents still working on other branches to rebase before their hand-back.
 - `gh` often hits TLS timeouts: check the state before retrying.
