@@ -5,7 +5,7 @@ use std::fs;
 use camino::{Utf8Path, Utf8PathBuf};
 use seampact_cli_config::CliIo;
 use seampact_cli_config::{
-    ReadAppConfigOutcome, ResolvedSource, is_strictly_inside, read_app_config,
+    ReadAppConfigOutcome, ResolvedSource, display_path, is_strictly_inside, read_app_config,
 };
 use seampact_diagnostics::InternalError;
 use seampact_editor_schemas::{DEFAULT_EDITOR_SCHEMAS_DIRECTORY, write_editor_schemas};
@@ -17,7 +17,7 @@ use seampact_load::{LoadOptions, load_workspace};
 use seampact_paths::node_path;
 
 use crate::compile_command::{PlannedEditorSchemas, plan_sources_editor_schemas};
-use crate::config_location::{ConfigLocation, display_path};
+use crate::config_location::ConfigLocation;
 use crate::git_ignore::GitIgnoreChange;
 use crate::init_command::{
     DEFAULT_IGNORE_ENTRY, EditorSchemasPolicy, InitWrite, ignore_file_link_problem,
@@ -96,7 +96,7 @@ pub(crate) fn init_modelines(
             None => node_path::resolve(&app_root, INSTALLED_AUTHORING_SCHEMAS),
         };
 
-        edits.extend(modeline_edits(directory, &schema_directory, io)?);
+        edits.extend(modeline_edits(directory, &schema_directory, &app_root, io)?);
 
         let Some(plan) = plan else {
             continue;
@@ -106,8 +106,7 @@ pub(crate) fn init_modelines(
             ignore_entries.push(ignore_entry(&app_root, directory, &plan.directory));
         } else {
             io.stdout(&format!(
-                "The editor schemas of source '{name}' are outside {}, so its .gitignore does not list them.\n",
-                display_path(io.cwd(), &app_root)
+                "The editor schemas of source '{name}' are outside {app_root}, so its .gitignore does not list them.\n"
             ));
         }
     }
@@ -125,7 +124,7 @@ pub(crate) fn init_modelines(
         fs::write(&edit.file, &edit.text).map_err(|error| CliError::io(&edit.file, &error))?;
         io.stdout(&format!(
             "Wrote the modeline of {}.\n",
-            display_path(io.cwd(), &edit.file)
+            display_path(&app_root, &edit.file)
         ));
     }
 
@@ -152,6 +151,7 @@ pub(crate) fn init_modelines(
 fn modeline_edits(
     source_directory: &Utf8Path,
     schema_directory: &Utf8Path,
+    app_root: &Utf8Path,
     io: &mut dyn CliIo,
 ) -> Result<Vec<ModelineEdit>, CliError> {
     // compile_sources refused a directory without an entry file already.
@@ -186,7 +186,7 @@ fn modeline_edits(
         io.stdout(&format!(
             "Left {} without a modeline: {}.\n",
             display_path(
-                io.cwd(),
+                app_root,
                 &node_path::resolve(source_directory, &left_out.file)
             ),
             left_out.reason

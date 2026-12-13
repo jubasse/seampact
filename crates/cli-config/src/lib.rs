@@ -19,6 +19,7 @@ mod config_schema;
 mod config_value;
 mod config_waits;
 mod diff_settings;
+mod display_path;
 mod document_plan;
 mod error;
 mod find_root_config;
@@ -71,6 +72,7 @@ pub use compatibility_check::{
 };
 pub use config_value::{ConfigValueError, config_value};
 pub use diff_settings::DiffSettings;
+pub use display_path::{display_directory, display_file_in, display_path, project_directory};
 pub use document_plan::{
     ApiDocuments, PlannedAppDocument, default_document_directory, open_api_api_names,
     plan_app_documents,

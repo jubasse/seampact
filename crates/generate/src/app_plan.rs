@@ -16,7 +16,7 @@ use crate::api_refs::{
     add_qualify_fix, entry_api_refs, resolve_entry_apis, sources_holding_refs,
     unknown_source_problems,
 };
-use crate::compile_sources::{CompiledApi, compile_sources};
+use crate::compile_sources::{CompiledApi, LintInput, compile_sources};
 use crate::entry_links::{
     order_entries, pairing_problems, unconsumed_kind_problems, unknown_link_entry_problems,
     unprovided_kind_problems,
@@ -278,9 +278,6 @@ fn planned_api_of(
         ir,
         root,
         output_namespace,
-        located: resolved
-            .lint_input
-            .as_ref()
-            .map(|input| input.located.clone()),
+        located: resolved.lint_input.as_ref().map(LintInput::project_located),
     })
 }
