@@ -22,8 +22,6 @@ const KINDS: &[&str] = &["httpOperation"];
 /// The Maven coordinates of the target's record in the compatibility data.
 const COMPATIBILITY_PACKAGE: &str = "io.github.jubasse:seampact-spring-boot";
 
-const FRAMEWORK_DOCS_OFF_FIX: &str = "the spring-boot target does not write the properties file that turns springdoc's document off yet; remove the key";
-
 /// The boot checks the target generates that its app config entry may tune.
 const BOOT_CHECKS: &[TunableBootCheck] =
     &[TunableBootCheck::FrameworkRoutes, TunableBootCheck::Hooks];
@@ -50,7 +48,6 @@ const SPRING_BOOT_METADATA: TargetMetadata = TargetMetadata {
     ir_support: current_ir_support(KINDS),
     artefacts: ARTEFACTS,
     boot_checks: BOOT_CHECKS,
-    framework_docs_off_fix: Some(FRAMEWORK_DOCS_OFF_FIX),
     compatibility: Some(CompatibilityKey::Native {
         language: CodeLanguage::Java,
         package: COMPATIBILITY_PACKAGE,

@@ -10,6 +10,7 @@ mod boundary_bean;
 mod configuration_type;
 mod contract_exceptions;
 mod contract_table;
+mod framework_docs_file;
 mod generate;
 mod handler_types;
 mod hook_classes;

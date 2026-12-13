@@ -103,7 +103,14 @@ pub(crate) fn generate_drf(input: &PythonGenerateInput<'_>) -> Result<Generated,
         &resources,
         &[SettingsKey::new(ACCESS_KEY_NAME, ACCESS_KEY_ANNOTATION)],
     );
-    let boundary = boundary_file(ir, &layout, &options, &matrix, generate.framework_routes);
+    let boundary = boundary_file(
+        ir,
+        &layout,
+        &options,
+        &matrix,
+        generate.framework_routes,
+        generate.allow_untested,
+    );
     let placement = drf_module(
         &DrfModuleInput {
             ir,
@@ -162,6 +169,7 @@ fn boundary_file(
     options: &DrfOptions,
     matrix: &CompatibilityMatrix,
     framework_routes: &FrameworkRouteCheck,
+    allow_untested: &[String],
 ) -> SourceFile {
     let handler_resources = operations_by_resource(layout);
 
@@ -175,7 +183,7 @@ fn boundary_file(
             .python_targets
             .iter()
             .find(|row| row.package == COMPATIBILITY_PACKAGE),
-        allow_untested: &[],
+        allow_untested,
         framework_routes: framework_routes.allowed_routes(),
         base: BOUNDARY_BASE,
         settings_module: Some(SETTINGS_MODULE),

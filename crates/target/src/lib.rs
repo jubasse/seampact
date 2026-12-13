@@ -9,6 +9,7 @@ mod artefacts;
 mod code_language;
 mod compatibility;
 mod descriptors;
+mod framework_docs;
 mod framework_route_check;
 mod generate_warning;
 mod generated_json;
@@ -52,6 +53,7 @@ pub use descriptors::{
     DescriptorSet, ExportRef, OperationTypeExports, OperationValidatorExports, SchemaExports,
     TypesDescriptor, ValidatorsDescriptor,
 };
+pub use framework_docs::FrameworkDocs;
 pub use framework_route_check::{
     FrameworkRouteAllowance, FrameworkRouteCheck, FrameworkRouteScope, HookBootCheck, NO_MOUNT,
     RouteCheckOrigin, TunableBootCheck,

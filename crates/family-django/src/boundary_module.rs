@@ -260,7 +260,7 @@ fn accepted_framework(framework: &PythonFrameworkSupport, allow_untested: &[Stri
         named("unit", version_unit(unit)),
         named(
             "accepted",
-            string_tuple(&accepted_units(framework, allow_untested)),
+            string_tuple(&framework.accepted_units(allow_untested)),
         ),
     ];
 
@@ -273,22 +273,6 @@ fn accepted_framework(framework: &PythonFrameworkSupport, allow_untested: &[Stri
     }
 
     runtime_call(ACCEPTED_FRAMEWORK, arguments)
-}
-
-// The units `generate` accepts: the tested ones, then those the entry's `allowUntested` names.
-fn accepted_units(framework: &PythonFrameworkSupport, allow_untested: &[String]) -> Vec<String> {
-    let prefix = format!("{}@", framework.id);
-    let mut accepted = framework.tested.clone();
-
-    accepted.extend(
-        allow_untested
-            .iter()
-            .filter_map(|item| item.strip_prefix(&prefix))
-            .filter(|unit| !framework.tested.iter().any(|tested| tested == unit))
-            .map(str::to_owned),
-    );
-
-    accepted
 }
 
 fn model_framework(model: ModelFramework<'_>) -> Expression {

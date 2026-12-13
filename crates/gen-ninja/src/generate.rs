@@ -91,7 +91,14 @@ pub(crate) fn generate_ninja(input: &PythonGenerateInput<'_>) -> Result<Generate
         },
         &mut refusals,
     )?;
-    let boundary = boundary_file(ir, &api_class, &options, &matrix, generate.framework_routes);
+    let boundary = boundary_file(
+        ir,
+        &api_class,
+        &options,
+        &matrix,
+        generate.framework_routes,
+        generate.allow_untested,
+    );
     let proofs = proof_models(&layout, &names);
     let placement = placement_module(&PlacementInput {
         ir,
@@ -154,6 +161,7 @@ fn boundary_file(
     options: &NinjaOptions,
     matrix: &CompatibilityMatrix,
     framework_routes: &FrameworkRouteCheck,
+    allow_untested: &[String],
 ) -> SourceFile {
     boundary_module(&BoundaryInput {
         api: ir.api.id.as_str(),
@@ -165,7 +173,7 @@ fn boundary_file(
             .python_targets
             .iter()
             .find(|row| row.package == COMPATIBILITY_PACKAGE),
-        allow_untested: &[],
+        allow_untested,
         framework_routes: framework_routes.allowed_routes(),
         base: BOUNDARY_BASE,
         settings_module: None,

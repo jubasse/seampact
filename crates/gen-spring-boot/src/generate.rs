@@ -1,6 +1,7 @@
 //! The spring-boot target's files for one api (`SpringBootTarget.generate`): its types, the
 //! endpoints interfaces, the composed annotations, the results, the exceptions, the per-api hook
-//! interfaces, and the boundary's registration and contract table, sorted by path.
+//! interfaces, the boundary's registration and contract table and, under `frameworkDocs: off`, the
+//! properties file that turns springdoc's document off, sorted by path.
 
 use seampact_code_model::{JAVA, print_source_file};
 use seampact_ir::Schema;
@@ -23,6 +24,7 @@ use crate::boundary_bean::boundary_bean_name;
 use crate::configuration_type::configuration_type;
 use crate::contract_exceptions::{contract_exception, contract_exception_base};
 use crate::contract_table::{ContractTableSettings, contract_table_type};
+use crate::framework_docs_file::framework_docs_file;
 use crate::handler_types::{composed_annotation, endpoints_types};
 use crate::hook_types::{api_hook_types, authenticate_hook_types};
 use crate::java_file_names::GeneratedType;
@@ -98,6 +100,10 @@ pub(crate) fn generate_spring_boot(
             path: path_of(&generated.class_name),
             contents: print_source_file(&generated.source_file, &rules),
         })
+        .chain(framework_docs_file(
+            ir.api.id.as_str(),
+            input.framework_docs,
+        ))
         .collect();
 
     files.sort_by(|first, second| first.path.cmp(&second.path));
@@ -246,7 +252,7 @@ fn table_settings(
         body_validation: options.body_validation,
         framework_etag: options.framework_etag.as_str().to_owned(),
         catch_all: options.catch_all,
-        framework_docs: None,
+        framework_docs: Some(input.framework_docs.as_str().to_owned()),
         framework_routes: framework_routes_json(input.framework_routes),
         mount: input.mount.to_owned(),
         boot_check: Some(boot_check_json(input)),
