@@ -18,7 +18,6 @@ You implement one lane PR, one review's fixes or committed docs on the seampact 
 
 ## Limits
 
-- 250k context alert or 200 calls: stop at once, AGENTS.md "Long tasks".
 - A rule of the frozen design you cannot follow: stop and report it under "For the lead".
 
 ## Report

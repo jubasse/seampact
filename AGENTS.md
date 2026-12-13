@@ -35,10 +35,9 @@ Repository conventions every agent follows. Your task prompt adds the task, the 
 
 ## Long tasks
 
-- Context alerts measure your own context. At 150k: update your report's resume state (done, next, files understood, files left to edit, estimated calls left), then go on.
-- At 250k or 200 calls (runaway guard): stop. At most 5 more calls, only: one wait for a gate already running, commit what is green (stash the rest, named), update the resume state, hand back "continue". No edit, fix, new gate or test run, or reading; being almost done is no exception.
-- The lead, not you, chooses next: a remainder under about 30 calls resumes you by message, context kept; a longer one goes to a fresh agent on the same branch (setup about 25 calls, 110k tokens).
-- Resumed task: read that resume state, run `git diff --stat` against the base, and read only the files you edit or review.
+- At the 150k alert: update your report's resume state (done, next, files understood, files left to edit, estimated calls left), then go on.
+- At the 250k alert or 200 calls: stop. At most 5 more calls, only: one wait for a gate already running, commit what is green (stash the rest, named), update the resume state, hand back "continue"; the lead decides what follows. No edit, fix, new gate or test run, or reading; being almost done is no exception.
+- Resumed: read the resume state, `git diff --stat` against the base, and only the files you edit or review.
 
 ## Hand-back
 
