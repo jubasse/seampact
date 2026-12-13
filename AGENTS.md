@@ -35,10 +35,9 @@ Repository conventions every agent follows. Your task prompt adds the task, the 
 
 ## Long tasks
 
-- Call cap: the task prompt sets it from what the task must load first: light (report and a few files) 60, medium (review file, several passes, ADR sections) 100, heavy (cross-language parity, generators, wide spec) 140; without one, 100. A cap, not a target.
-- At about 70% of the cap: update the resume state of your report or review file, then go on.
-- At the cap or the 250k context alert, whichever comes first, always the same stop, never one more step: commit what is green (stash the rest, naming the stash), update the resume state (done, next, files understood, files left to edit, calls you estimate are left) and hand back "continue". You never choose between finishing, relaying or being resumed.
-- The lead chooses: a short remainder (under about 30 calls) resumes you by message, context kept; a longer one goes to a fresh agent on the same branch (a fresh setup costs about 25 calls and 70k tokens).
+- The context alerts measure your own context. At the 150k alert: update the resume state of your report or review file (done, next, files understood, files left to edit, calls you estimate are left), then go on.
+- At the 250k alert, or at 200 calls as a runaway guard, stop. Only these steps remain, in at most 5 calls: wait once for a gate already running, commit what is green (stash the rest, naming the stash), update the resume state with your estimate of calls left, hand back "continue". No code edit, no fix of a failing test or gate, no new gate or test run, no reading to understand something: being almost done never extends the stop. You never choose between finishing, relaying or being resumed.
+- The lead chooses: a short remainder (under about 30 calls) resumes you by message, context kept; a longer one goes to a fresh agent on the same branch (a fresh setup costs about 25 calls and 110k tokens).
 - Resumed task: read that resume state, run `git diff --stat` against the base, and read only the files you edit or review.
 
 ## Hand-back
@@ -56,7 +55,7 @@ Repository conventions every agent follows. Your task prompt adds the task, the 
 - Proofs come in the version's testing phase, before its release: point to an existing unit test, http suite case or CI job first (`rg` the checklist id); write a new one only when none covers the behaviour.
 - Unit tests for bricks that will not move (IR format, YAML reader, naming); other code is covered by the end-to-end slice; a bug fix still gets a test that failed before.
 - A case no consumer needs yet is refused by name with a diagnostic, never modelled.
-- One PR per feature when the oracle or an end-to-end case covers it, whatever its size; at the call cap, relay on the same branch; a seam others wait on stays small and lands first.
+- One PR per feature when the oracle or an end-to-end case covers it, whatever its size; at the stop, relay on the same branch; a seam others wait on stays small and lands first.
 
 ## Rust (2.0.0 port)
 

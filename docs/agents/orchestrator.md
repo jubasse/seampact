@@ -18,7 +18,7 @@ Levels: N1 Haiku, N2 Sonnet medium, N3 Sonnet high, N4 Opus medium, N5 Opus high
 
 - `general-purpose` only when a task needs a tool the types lack (WebFetch, an MCP server other than context7, the Agent tool); its prompt starts with "Read `.claude/agents/seampact-<role>.md` first"; note the case in the handoff.
 - The `seampact-writer` type has no shell: an audit or brief that must read develop runs as `seampact-reviewer` in a worktree detached at `origin/develop` (the main worktree stays where it is).
-- Follow-ups on a branch (a CI failure, review fixes, a rebase) go to the agent that wrote it (message the agent); a fresh agent only once that agent is near its call cap, continuing on the same branch from the report's resume state.
+- Follow-ups on a branch (a CI failure, review fixes, a rebase) go to the agent that wrote it (message the agent); a fresh agent only once that agent has stopped at its context alert, continuing on the same branch from the report's resume state.
 - Target PR size (A47): one PR per feature when the oracle or an end-to-end case covers it, whatever its size; seams stay small and land first.
 - Agent count follows the remaining work, at most 10 at once, never raised back when fewer lanes are open; run them in the background; new or edited agent files load only after a session restart.
 
@@ -37,7 +37,6 @@ Levels: N1 Haiku, N2 Sonnet medium, N3 Sonnet high, N4 Opus medium, N5 Opus high
   TS test cases to port, as a list: <behaviour per line>.
   Fixture subset and oracle command: <fixtures>, <command>.
   Skip list: <functions or files never ported>.
-  Call cap: <60 | 100 | 140>.
   Resources: CARGO_BUILD_JOBS=4 NEXTEST_TEST_THREADS=4; gate, workspace build, unglobbed oracle under `flock <WAVE_ROOT>/.cargo-heavy.lock`; a probe that can exhaust memory or time under `ulimit -v` and `timeout`.
   Hand-back: tip, gate and oracle result (counts), functions against trace.tsv, loops used, items for the lead.
   ```
@@ -51,7 +50,7 @@ Levels: N1 Haiku, N2 Sonnet medium, N3 Sonnet high, N4 Opus medium, N5 Opus high
 - Oracle first. A TypeScript test that runs the compiler on a contract becomes an oracle fixture, never a hand-written Rust test. Hand-port only what no fixture can reach: fake services, the edge rows of PORTING.md section 2, stable bricks (A47). Each lane report keeps a ledger: every TypeScript test case of its files, with the fixture, the Rust test or the named fixture that covers it. A fix that changes an answer gets a case recorded with the TS oracle, not only a Rust test: a Rust-only test lets a fix break parity unseen.
 - Make the oracle reach a lane as early as possible. A layer whose oracle answers only at its last lane makes every earlier lane hand-port its tests (the loader did). Before the lanes, record what an unported neighbour would answer: a half's diagnostics, the schema service's calls.
 - One crate per unit that lanes port in parallel, scaffolded by a seam PR with every shared hook in place (dispatch arm, rule ids, exports). After it, no lane touches a shared file. Parallel lanes in one crate conflicted on `lib.rs`, `trace.tsv` and `Cargo.toml`. Parallel fix lanes split by crate too; the one that changes a signature lands first and the other leaves those call sites as they are.
-- The design note splits each unit into briefs of about 1,000 TypeScript lines, one PR each. A relay at the call cap is the next brief, not "continue".
+- The design note splits each unit into briefs of about 1,000 TypeScript lines, one PR each. A relay at the stop is the next brief, not "continue".
 - A dependent lane starts only once its dependency's land has exited 0 (`wave.sh land ... && wave.sh start ...`). Never judge a land from filtered output.
 - Worktrees live in a durable directory (`WAVE_ROOT` outside `/tmp`). Agents commit each green step and keep the report's resume state current, so one cut by the usage limit or a crash resumes from its transcript by a message to it, losing nothing.
 - Reading an oracle run and adding a `differences.yaml` entry: `crates/oracle/README.md`.
@@ -72,7 +71,7 @@ Levels: N1 Haiku, N2 Sonnet medium, N3 Sonnet high, N4 Opus medium, N5 Opus high
 
 ## Prompt
 
-One line each, in this order: task and PR or lane; worktree, branch and tip, lane id, report or review output path (absolute, review files named `pr<n>.iter<k>[.<lens>].md`); inputs (review file or brief section, decision ids to grep, ADR or grammar section files) with "read only the cited ranges"; owned paths and lead grants; call cap (60, 100, 140); first step (rebase, known gate failure); trailer `Co-Authored-By: Claude <Model> 5.5 <noreply@anthropic.com>`; the gates to end with; the return (max lines: tip, gate result, per-finding status, items for the lead). Never repeat AGENTS.md or the role file.
+One line each, in this order: task and PR or lane; worktree, branch and tip, lane id, report or review output path (absolute, review files named `pr<n>.iter<k>[.<lens>].md`); inputs (review file or brief section, decision ids to grep, ADR or grammar section files) with "read only the cited ranges"; owned paths and lead grants; first step (rebase, known gate failure); trailer `Co-Authored-By: Claude <Model> 5.5 <noreply@anthropic.com>`; the gates to end with; the return (max lines: tip, gate result, per-finding status, items for the lead). Never repeat AGENTS.md or the role file.
 
 A docs prompt also states the audience (AI agents and mid-to-advanced developers: light on jargon, code that speaks for itself, short sentences) and that no information is lost: move or rewrite, never drop, and a moved fact leaves a link at its old place.
 
