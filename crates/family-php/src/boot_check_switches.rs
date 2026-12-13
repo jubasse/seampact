@@ -1,9 +1,7 @@
 //! Which checks the boot check runs (ADR 0012 and the entry's `artefacts.bootCheck`).
 
 use seampact_json::JsonValue;
-use seampact_target::{ArtefactSet, FrameworkRouteCheck, HookBootCheck};
-
-use crate::artefact_switches::BOOT_CHECK_ARTEFACT;
+use seampact_target::{ArtefactSet, BOOT_CHECK_ARTEFACT, FrameworkRouteCheck, HookBootCheck};
 
 /// The checks the boot check runs: `bootCheck` on runs them all, `false` none, and the object
 /// form turns `frameworkRoutes` or `hooks` off.

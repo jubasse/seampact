@@ -52,6 +52,15 @@ impl fmt::Display for ArtefactId {
 /// The artefact whose document the target follows, `nativeDocs`.
 pub const NATIVE_DOCS_ARTEFACT: ArtefactId = ArtefactId::new("nativeDocs");
 
+/// The server boot check, `bootCheck`.
+pub const BOOT_CHECK_ARTEFACT: ArtefactId = ArtefactId::new("bootCheck");
+
+/// The access hooks a server target's boundary calls, `accessHooks`.
+pub const ACCESS_HOOKS_ARTEFACT: ArtefactId = ArtefactId::new("accessHooks");
+
+/// The route helpers module of a server target, `routeHelpers`.
+pub const ROUTE_HELPERS_ARTEFACT: ArtefactId = ArtefactId::new("routeHelpers");
+
 /// One artefact a target can write, switched by the app config's `artefacts` entry.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct ArtefactDeclaration {

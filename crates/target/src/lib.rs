@@ -35,8 +35,9 @@ mod target_failure;
 mod unknown_value;
 
 pub use artefacts::{
-    ArtefactDeclaration, ArtefactDefault, ArtefactId, ArtefactSet, MissingNeed,
-    NATIVE_DOCS_ARTEFACT, artefact_declaration_problems, refuse_undeclared_artefacts,
+    ACCESS_HOOKS_ARTEFACT, ArtefactDeclaration, ArtefactDefault, ArtefactId, ArtefactSet,
+    BOOT_CHECK_ARTEFACT, MissingNeed, NATIVE_DOCS_ARTEFACT, ROUTE_HELPERS_ARTEFACT,
+    artefact_declaration_problems, refuse_undeclared_artefacts,
 };
 pub use code_language::CodeLanguage;
 pub use compatibility::{

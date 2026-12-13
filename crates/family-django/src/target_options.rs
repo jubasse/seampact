@@ -14,11 +14,11 @@ use seampact_code_model::Expression;
 use seampact_family_python::{hooks_fail_the_boot, option_location, read_choice, read_flag};
 use seampact_json::{JsonObject, JsonValue, stringify_json};
 use seampact_plan::refusal_code::{OPTIONS_FRAMEWORK_ETAG_INVALID, OPTIONS_RESPONSES_INVALID};
-use seampact_plan::server_forms::{ARTEFACT_SWITCH_FIX, Delivery, Refusals};
+use seampact_plan::server_forms::{Delivery, Refusals, refuse_native_access};
 use seampact_plan::target_options::{EnumeratedOption, FrameworkEtagMode, ResponsesMode};
 use seampact_target::{
-    ArtefactId, ArtefactSet, FrameworkRouteCheck, HookBootCheck, IrLocation, TargetId,
-    refusal_code as target_refusal_code,
+    ACCESS_HOOKS_ARTEFACT, ArtefactSet, BOOT_CHECK_ARTEFACT, FrameworkRouteCheck, HookBootCheck,
+    ROUTE_HELPERS_ARTEFACT, TargetId, refusal_code as target_refusal_code,
 };
 
 /// The refusal code of a naming option, which a Django target does not take.
@@ -27,15 +27,7 @@ pub const OPTIONS_NAMING_UNSUPPORTED: &str = "options.naming.unsupported";
 /// The refusal code of the `layout` option, which a Django target does not take.
 pub const OPTIONS_LAYOUT_UNSUPPORTED: &str = "options.layout.unsupported";
 
-/// The `bootCheck` artefact.
-pub const BOOT_CHECK_ARTEFACT: ArtefactId = ArtefactId::new("bootCheck");
-
-/// The `accessHooks` artefact.
-pub const ACCESS_HOOKS_ARTEFACT: ArtefactId = ArtefactId::new("accessHooks");
-
-/// The `routeHelpers` artefact.
-pub const ROUTE_HELPERS_ARTEFACT: ArtefactId = ArtefactId::new("routeHelpers");
-
+const NATIVE_ACCESS_DESCRIPTION: &str = "Native access instead of hooks ('accessHooks: false')";
 const HANDLERS_KEY: &str = "handlers";
 const PER_RESOURCE: &str = "perResource";
 const INDENT_KEY: &str = "indent";
@@ -215,7 +207,7 @@ pub fn django_target_options(
     );
     let catch_all = read_flag(options, CATCH_ALL_KEY, true, stringify_json, refusals);
 
-    refuse_native_access(input.artefacts, refusals);
+    refuse_native_access(input.artefacts, NATIVE_ACCESS_DESCRIPTION, refusals);
 
     DjangoTargetOptions {
         responses,
@@ -306,19 +298,4 @@ fn refuse_unsupported_values(options: &JsonObject, refusals: &mut Refusals) {
 
 fn is_four(value: &JsonValue) -> bool {
     matches!(value, JsonValue::Number(number) if (number.to_f64() - INDENT_SPACES).abs() < f64::EPSILON)
-}
-
-// An accessHooks switched off asks for native access, which waits for a consumer.
-fn refuse_native_access(artefacts: &ArtefactSet, refusals: &mut Refusals) {
-    if artefacts.is_on(ACCESS_HOOKS_ARTEFACT) {
-        return;
-    }
-
-    refusals.waiting_with_fix(
-        "artefacts.accessHooks",
-        "Native access instead of hooks ('accessHooks: false')",
-        &IrLocation::root().below(&["artefacts", ACCESS_HOOKS_ARTEFACT.as_str()]),
-        Delivery::Consumer,
-        ARTEFACT_SWITCH_FIX,
-    );
 }

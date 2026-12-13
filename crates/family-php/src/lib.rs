@@ -16,10 +16,7 @@ mod php_server;
 pub mod refusal_code;
 mod runtime_classes;
 
-pub use artefact_switches::{
-    ACCESS_HOOKS_ARTEFACT, ArtefactSwitches, BOOT_CHECK_ARTEFACT, NativeAccessRelease,
-    ROUTE_HELPERS_ARTEFACT,
-};
+pub use artefact_switches::{ArtefactSwitches, NativeAccessRelease};
 pub use boot_check_switches::BootCheckSwitches;
 pub use declaration_idioms::{PhpTargetIdioms, no_validation_attributes, php_declaration_idioms};
 pub use framework_route_scope::framework_route_scope_of;

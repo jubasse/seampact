@@ -1,22 +1,16 @@
 //! The artefacts a Python server target declares and what its entry's switches ask: the boot
 //! check with its parts, the hooks access, the route helpers and the native docs.
 
-use seampact_plan::server_forms::{ARTEFACT_SWITCH_FIX, Delivery, Refusals};
+use seampact_plan::server_forms::{Refusals, refuse_native_access};
 use seampact_target::{
-    ArtefactDeclaration, ArtefactId, ArtefactSet, FrameworkRouteCheck, FrameworkRouteScope,
-    HookBootCheck, IrLocation, NATIVE_DOCS_ARTEFACT,
+    ACCESS_HOOKS_ARTEFACT, ArtefactDeclaration, ArtefactSet, BOOT_CHECK_ARTEFACT,
+    FrameworkRouteCheck, FrameworkRouteScope, HookBootCheck, NATIVE_DOCS_ARTEFACT,
+    ROUTE_HELPERS_ARTEFACT,
 };
 
 use crate::boot_check_hooks::hooks_fail_the_boot;
 
-/// The `bootCheck` artefact.
-pub const BOOT_CHECK_ARTEFACT: ArtefactId = ArtefactId::new("bootCheck");
-
-/// The `accessHooks` artefact.
-pub const ACCESS_HOOKS_ARTEFACT: ArtefactId = ArtefactId::new("accessHooks");
-
-/// The `routeHelpers` artefact.
-pub const ROUTE_HELPERS_ARTEFACT: ArtefactId = ArtefactId::new("routeHelpers");
+const NATIVE_ACCESS_DESCRIPTION: &str = "The artefact switch 'accessHooks: false'";
 
 /// The artefacts a Python server target declares: the boot check, the hooks access and the route
 /// helpers on by default, the native docs off.
@@ -101,15 +95,7 @@ impl PythonArtefactSwitches {
         framework_routes: &FrameworkRouteCheck,
         refusals: &mut Refusals,
     ) -> Self {
-        if !artefacts.is_on(ACCESS_HOOKS_ARTEFACT) {
-            refusals.waiting_with_fix(
-                "artefacts.accessHooks",
-                "The artefact switch 'accessHooks: false'",
-                &IrLocation::root().below(&["artefacts", ACCESS_HOOKS_ARTEFACT.as_str()]),
-                Delivery::Consumer,
-                ARTEFACT_SWITCH_FIX,
-            );
-        }
+        refuse_native_access(artefacts, NATIVE_ACCESS_DESCRIPTION, refusals);
 
         Self {
             boot_check: boot_check_of(artefacts, hook_check, framework_routes, refusals),

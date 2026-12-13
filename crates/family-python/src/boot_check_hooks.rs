@@ -1,14 +1,8 @@
 //! The `artefacts.bootCheck.hooks` level, read the same on every Python target: `error` (the
 //! default) or `off`; `warn` is refused by name until a consumer needs it.
 
-use seampact_plan::server_forms::{ARTEFACT_SWITCH_FIX, Delivery, Refusals};
-use seampact_target::{HookBootCheck, IrLocation};
-
-const ARTEFACTS_KEY: &str = "artefacts";
-const BOOT_CHECK_KEY: &str = "bootCheck";
-const HOOKS_KEY: &str = "hooks";
-const WARN_FORM: &str = "artefacts.bootCheck.hooks.warn";
-const WARN_DESCRIPTION: &str = "'bootCheck.hooks: warn' (start with hooks missing)";
+use seampact_plan::server_forms::{Refusals, refuse_hooks_warn};
+use seampact_target::HookBootCheck;
 
 /// Whether a missing hook fails the boot; `warn` is refused and reads as the default, `error`.
 pub fn hooks_fail_the_boot(hook_check: HookBootCheck, refusals: &mut Refusals) -> bool {
@@ -16,13 +10,7 @@ pub fn hooks_fail_the_boot(hook_check: HookBootCheck, refusals: &mut Refusals) -
         HookBootCheck::Off => false,
         HookBootCheck::Error => true,
         HookBootCheck::Warn => {
-            refusals.waiting_with_fix(
-                WARN_FORM,
-                WARN_DESCRIPTION,
-                &IrLocation::root().below(&[ARTEFACTS_KEY, BOOT_CHECK_KEY, HOOKS_KEY]),
-                Delivery::Consumer,
-                ARTEFACT_SWITCH_FIX,
-            );
+            refuse_hooks_warn(refusals);
 
             true
         }

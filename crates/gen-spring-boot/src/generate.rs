@@ -10,13 +10,13 @@ use seampact_plan::server_forms::{
     refuse_restricted_sort_keys,
 };
 use seampact_target::{
-    FrameworkRouteAllowance, FrameworkRouteCheck, FrameworkRouteScope, GENERATOR_VERSION,
-    GenerateInput, Generated, GeneratedFile, HookBootCheck, IrLocation, Refusal, Refused,
-    TargetFailure,
+    BOOT_CHECK_ARTEFACT, FrameworkRouteAllowance, FrameworkRouteCheck, FrameworkRouteScope,
+    GENERATOR_VERSION, GenerateInput, Generated, GeneratedFile, HookBootCheck, IrLocation, Refusal,
+    Refused, TargetFailure,
 };
 
 use crate::access_params::AccessParams;
-use crate::artefact_switches::{BOOT_CHECK_ARTEFACT, refuse_waiting_switches};
+use crate::artefact_switches::refuse_waiting_switches;
 use crate::authenticate_requests::authenticate_request_types;
 use crate::binding_type::binding_type;
 use crate::boundary_bean::boundary_bean_name;
