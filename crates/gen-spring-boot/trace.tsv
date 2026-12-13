@@ -76,8 +76,8 @@ src/spring_paging.rs#page_record	jvm/seampact-spring-boot/src/main/kotlin/io/git
 src/spring_boot_options.rs#parse_spring_boot_options	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt#SpringBootOptions.parse
 src/spring_boot_options.rs#refuse_unknown_keys	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt#SpringBootOptions.unknownKey
 src/spring_boot_options.rs#read_package	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt#SpringBootOptions.packageOf
-src/spring_boot_options.rs#read_indent	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt#SpringBootOptions.indentOf
-src/spring_boot_options.rs#read_flag	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt#SpringBootOptions.booleanValue
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt#SpringBootOptions.indentOf	merged: ../plan/src/target_options/indent_option.rs#read_indent_option
+-	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt#SpringBootOptions.booleanValue	merged: ../plan/src/target_options/flag_option.rs#read_flag_option
 src/spring_boot_options.rs#read_spring_security	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt#SpringBootOptions.springSecurityOf
 src/spring_boot_options.rs#refuse_unsupported_keys	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt#SpringBootOptions.namingOptionRefused
 src/spring_boot_options.rs#refuse_unsupported	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt#SpringBootOptions.refusal

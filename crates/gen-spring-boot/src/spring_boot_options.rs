@@ -1,10 +1,11 @@
 //! The options of a spring-boot target entry (`SpringBootOptions.kt`, ADR 0022 "Options and
 //! registration").
 
-use seampact_json::{JsonObject, JsonValue, js_integer_in_range, stringify_json};
+use seampact_json::{JsonObject, JsonValue, stringify_json};
 use seampact_plan::refusal_code as plan_refusal_code;
 use seampact_plan::target_options::{
-    EnumeratedOption, FrameworkEtagMode, ResponsesMode, read_enumerated_option,
+    EnumeratedOption, FrameworkEtagMode, ResponsesMode, read_enumerated_option, read_flag_option,
+    read_indent_option,
 };
 use seampact_target::{IrLocation, Refusal, Refused, refusal_code as target_refusal_code};
 
@@ -14,7 +15,7 @@ use crate::security_types::SpringSecurityMode;
 /// The number of spaces of one indentation level when the entry leaves `indent` out.
 pub const DEFAULT_INDENT_SPACES: usize = 4;
 
-const MAX_INDENT_SPACES: i64 = 8;
+const INDENT_INVALID_CODE: &str = "options.indent.invalid";
 const PACKAGE_KEY: &str = "package";
 const INDENT_KEY: &str = "indent";
 const LAYOUT_KEY: &str = "layout";
@@ -167,11 +168,22 @@ pub(crate) fn parse_spring_boot_options(
     };
     let mut refusals = refuse_unknown_keys(options);
     let package_name = read_package(options, &mut refusals);
-    let indent_spaces = read_indent(options, &mut refusals);
+    let indent_spaces = read_indent_option(
+        options,
+        DEFAULT_INDENT_SPACES,
+        INDENT_INVALID_CODE,
+        &mut refusals,
+    );
     let responses = read_enumerated_option(options, &RESPONSES_OPTION, &mut refusals);
     let framework_etag = read_enumerated_option(options, &FRAMEWORK_ETAG_OPTION, &mut refusals);
-    let body_validation = read_flag(options, BODY_VALIDATION_KEY, false, &mut refusals);
-    let catch_all = read_flag(options, CATCH_ALL_KEY, true, &mut refusals);
+    let body_validation = read_flag_option(
+        options,
+        BODY_VALIDATION_KEY,
+        false,
+        stringify_json,
+        &mut refusals,
+    );
+    let catch_all = read_flag_option(options, CATCH_ALL_KEY, true, stringify_json, &mut refusals);
     let spring_security = read_spring_security(options, &mut refusals);
 
     refuse_unsupported_keys(options, &mut refusals);
@@ -260,62 +272,6 @@ fn is_java_package_name(name: &str) -> bool {
             && characters.all(|rest| rest.is_alphanumeric() || rest == '_' || rest == '$')
             && !JAVA_RESERVED_WORDS.contains(&segment)
     })
-}
-
-fn read_indent(options: &JsonObject, refusals: &mut Vec<Refusal>) -> usize {
-    let Some(written) = options.get(INDENT_KEY) else {
-        return DEFAULT_INDENT_SPACES;
-    };
-    let spaces = match written {
-        JsonValue::Number(number) => js_integer_in_range(number, 1..=MAX_INDENT_SPACES)
-            .ok()
-            .and_then(|spaces| usize::try_from(spaces).ok()),
-        _ => None,
-    };
-
-    if let Some(spaces) = spaces {
-        return spaces;
-    }
-
-    refusals.push(
-        Refusal::new(
-            "options.indent.invalid",
-            format!(
-                "The option 'indent' is {}, not a number of spaces from 1 to {MAX_INDENT_SPACES}.",
-                stringify_json(written)
-            ),
-            format!(
-                "Set 'indent' to a whole number of spaces, or leave it out for {DEFAULT_INDENT_SPACES}."
-            ),
-        )
-        .with_member(IrLocation::root().below(&[INDENT_KEY]).member),
-    );
-
-    DEFAULT_INDENT_SPACES
-}
-
-fn read_flag(options: &JsonObject, key: &str, default: bool, refusals: &mut Vec<Refusal>) -> bool {
-    let Some(written) = options.get(key) else {
-        return default;
-    };
-
-    if let JsonValue::Bool(flag) = written {
-        return *flag;
-    }
-
-    refusals.push(
-        Refusal::new(
-            format!("options.{key}.invalid"),
-            format!(
-                "The option '{key}' is {}, not true or false.",
-                stringify_json(written)
-            ),
-            format!("Set '{key}' to true or false (the default is {default})."),
-        )
-        .with_member(IrLocation::root().below(&[key]).member),
-    );
-
-    default
 }
 
 fn read_spring_security(options: &JsonObject, refusals: &mut Vec<Refusal>) -> SpringSecurityMode {

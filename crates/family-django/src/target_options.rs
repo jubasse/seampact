@@ -11,18 +11,13 @@
 //! default, so a switch in the other state is a switch the entry wrote.
 
 use seampact_code_model::Expression;
-use seampact_family_python::hooks_fail_the_boot;
+use seampact_family_python::{hooks_fail_the_boot, option_location, read_choice, read_flag};
 use seampact_json::{JsonObject, JsonValue, stringify_json};
-use seampact_plan::refusal_code::{
-    OPTIONS_BODY_VALIDATION_INVALID, OPTIONS_CATCH_ALL_INVALID, OPTIONS_FRAMEWORK_ETAG_INVALID,
-    OPTIONS_RESPONSES_INVALID,
-};
+use seampact_plan::refusal_code::{OPTIONS_FRAMEWORK_ETAG_INVALID, OPTIONS_RESPONSES_INVALID};
 use seampact_plan::server_forms::{ARTEFACT_SWITCH_FIX, Delivery, Refusals};
-use seampact_plan::target_options::{
-    EnumeratedOption, FrameworkEtagMode, ResponsesMode, read_enumerated_option,
-};
+use seampact_plan::target_options::{EnumeratedOption, FrameworkEtagMode, ResponsesMode};
 use seampact_target::{
-    ArtefactId, ArtefactSet, FrameworkRouteCheck, HookBootCheck, IrLocation, Refusal, TargetId,
+    ArtefactId, ArtefactSet, FrameworkRouteCheck, HookBootCheck, IrLocation, TargetId,
     refusal_code as target_refusal_code,
 };
 
@@ -41,7 +36,6 @@ pub const ACCESS_HOOKS_ARTEFACT: ArtefactId = ArtefactId::new("accessHooks");
 /// The `routeHelpers` artefact.
 pub const ROUTE_HELPERS_ARTEFACT: ArtefactId = ArtefactId::new("routeHelpers");
 
-const OPTIONS_KEY: &str = "options";
 const HANDLERS_KEY: &str = "handlers";
 const PER_RESOURCE: &str = "perResource";
 const INDENT_KEY: &str = "indent";
@@ -209,8 +203,8 @@ pub fn django_target_options(
     let body_validation = read_flag(
         options,
         BODY_VALIDATION_KEY,
-        OPTIONS_BODY_VALIDATION_INVALID,
         false,
+        stringify_json,
         refusals,
     );
     let framework_etag = read_choice(
@@ -219,13 +213,7 @@ pub fn django_target_options(
         FRAMEWORK_ETAG_KEY,
         refusals,
     );
-    let catch_all = read_flag(
-        options,
-        CATCH_ALL_KEY,
-        OPTIONS_CATCH_ALL_INVALID,
-        true,
-        refusals,
-    );
+    let catch_all = read_flag(options, CATCH_ALL_KEY, true, stringify_json, refusals);
 
     refuse_native_access(input.artefacts, refusals);
 
@@ -292,10 +280,6 @@ fn remove_key_fix(key: &str) -> String {
     format!("Remove '{key}' from the target's `options`.")
 }
 
-fn option_location(key: &str) -> IrLocation {
-    IrLocation::root().below(&[OPTIONS_KEY, key])
-}
-
 // `handlers` other than `perResource` and `indent` other than 4 wait for a consumer.
 fn refuse_unsupported_values(options: &JsonObject, refusals: &mut Refusals) {
     if let Some(handlers) = options
@@ -337,54 +321,4 @@ fn refuse_native_access(artefacts: &ArtefactSet, refusals: &mut Refusals) {
         Delivery::Consumer,
         ARTEFACT_SWITCH_FIX,
     );
-}
-
-// A word outside the set is refused at `/options/<key>` and reads as the default.
-fn read_choice<Value: Copy + Default>(
-    options: &JsonObject,
-    option: &EnumeratedOption<Value>,
-    key: &str,
-    refusals: &mut Refusals,
-) -> Value {
-    let mut found: Vec<Refusal> = Vec::new();
-    let value = read_enumerated_option(options, option, &mut found);
-
-    for refusal in found {
-        refusals.add(
-            &refusal.code,
-            refusal.message,
-            &refusal.fix,
-            &option_location(key),
-        );
-    }
-
-    value
-}
-
-fn read_flag(
-    options: &JsonObject,
-    key: &str,
-    invalid_code: &str,
-    default: bool,
-    refusals: &mut Refusals,
-) -> bool {
-    let Some(written) = options.get(key) else {
-        return default;
-    };
-
-    if let JsonValue::Bool(flag) = written {
-        return *flag;
-    }
-
-    refusals.add(
-        invalid_code,
-        format!(
-            "The option '{key}' is {}, not true or false.",
-            stringify_json(written)
-        ),
-        &format!("Set '{key}' to true or false (the default is {default})."),
-        &option_location(key),
-    );
-
-    default
 }

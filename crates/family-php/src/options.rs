@@ -8,6 +8,7 @@
 use seampact_json::{JsonObject, JsonValue, stringify_json};
 use seampact_plan::target_options::{
     EnumeratedOption, FrameworkEtagMode, ResponsesMode, RulesMode, read_enumerated_option,
+    read_flag_option, read_indent_option,
 };
 use seampact_target::{
     IrLocation, Refusal, Refused, TargetId, refusal_code as target_refusal_code,
@@ -18,7 +19,6 @@ use crate::refusal_code;
 /// The number of spaces of one indentation level when the entry leaves `indent` out.
 pub(crate) const DEFAULT_INDENT_SPACES: usize = 4;
 
-const MAX_INDENT_SPACES_BYTE: u8 = 8;
 const INDENT_KEY: &str = "indent";
 const LAYOUT_KEY: &str = "layout";
 const RULES_KEY: &str = "rules";
@@ -137,12 +137,23 @@ pub(crate) fn parse_php_options(
     };
 
     let mut refusals = refuse_unknown_keys(options, target, own_keys);
-    let indent_spaces = read_indent(options, &mut refusals);
+    let indent_spaces = read_indent_option(
+        options,
+        DEFAULT_INDENT_SPACES,
+        refusal_code::OPTIONS_INDENT_INVALID,
+        &mut refusals,
+    );
     let rules = read_enumerated_option(options, &RULES_OPTION, &mut refusals);
     let responses = read_enumerated_option(options, &RESPONSES_OPTION, &mut refusals);
     let framework_etag = read_enumerated_option(options, &FRAMEWORK_ETAG_OPTION, &mut refusals);
-    let body_validation = read_flag(options, BODY_VALIDATION_KEY, false, &mut refusals);
-    let catch_all = read_flag(options, CATCH_ALL_KEY, true, &mut refusals);
+    let body_validation = read_flag_option(
+        options,
+        BODY_VALIDATION_KEY,
+        false,
+        stringify_json,
+        &mut refusals,
+    );
+    let catch_all = read_flag_option(options, CATCH_ALL_KEY, true, stringify_json, &mut refusals);
 
     refuse_unsupported_keys(options, target, &mut refusals);
 
@@ -184,70 +195,6 @@ fn refuse_unknown_keys(options: &JsonObject, target: TargetId, own_keys: &[&str]
             .with_member(IrLocation::root().below(&[key]).member)
         })
         .collect()
-}
-
-fn read_indent(options: &JsonObject, refusals: &mut Vec<Refusal>) -> usize {
-    let Some(written) = options.get(INDENT_KEY) else {
-        return DEFAULT_INDENT_SPACES;
-    };
-
-    if let Some(spaces) = indent_spaces_of(written) {
-        return spaces;
-    }
-
-    refusals.push(
-        Refusal::new(
-            refusal_code::OPTIONS_INDENT_INVALID,
-            format!(
-                "The option 'indent' is {}, not a number of spaces from 1 to {MAX_INDENT_SPACES_BYTE}.",
-                stringify_json(written)
-            ),
-            format!(
-                "Set 'indent' to a whole number of spaces, or leave it out for {DEFAULT_INDENT_SPACES}."
-            ),
-        )
-        .with_member(format!("/{INDENT_KEY}")),
-    );
-
-    DEFAULT_INDENT_SPACES
-}
-
-fn indent_spaces_of(written: &JsonValue) -> Option<usize> {
-    let JsonValue::Number(number) = written else {
-        return None;
-    };
-
-    if !number.is_integer() {
-        return None;
-    }
-
-    (1..=MAX_INDENT_SPACES_BYTE)
-        .find(|spaces| (f64::from(*spaces)..f64::from(*spaces) + 1.0).contains(&number.to_f64()))
-        .map(usize::from)
-}
-
-fn read_flag(options: &JsonObject, key: &str, default: bool, refusals: &mut Vec<Refusal>) -> bool {
-    let Some(written) = options.get(key) else {
-        return default;
-    };
-
-    if let JsonValue::Bool(flag) = written {
-        return *flag;
-    }
-
-    refusals.push(
-        Refusal::new(
-            format!("options.{key}.invalid"),
-            format!(
-                "The option '{key}' is {}, not true or false.",
-                stringify_json(written)
-            ),
-            format!("Set '{key}' to true or false (the default is {default})."),
-        )
-        .with_member(format!("/{key}")),
-    );
-
-    default
 }
 
 fn refuse_unsupported_keys(options: &JsonObject, target: TargetId, refusals: &mut Vec<Refusal>) {

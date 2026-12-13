@@ -4,6 +4,8 @@
 //! ones every Node server or front target writes when the entry leaves the option out.
 
 mod enumerated_option;
+mod flag_option;
+mod indent_option;
 
 use std::fmt;
 
@@ -14,6 +16,8 @@ use serde::{Deserialize, Deserializer};
 pub use enumerated_option::{
     EnumeratedOption, read_enumerated_option, read_optional_enumerated_option,
 };
+pub use flag_option::read_flag_option;
+pub use indent_option::read_indent_option;
 
 /// What a reply outside the contract does: `strict` refuses it, `warn` sends it and warns.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Deserialize)]

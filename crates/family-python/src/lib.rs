@@ -75,8 +75,8 @@ pub use python_framework::{
 };
 pub use python_names::{ApiNames, api_names, member_identifier, part_attributes};
 pub use python_options::{
-    INDENT_SPACES, PythonOptions, RunTimeDefaults, parse_python_options, read_choice,
-    read_rules_option, read_run_time_defaults, refuse_unknown_options,
+    INDENT_SPACES, PythonOptions, RunTimeDefaults, option_location, parse_python_options,
+    read_choice, read_flag, read_rules_option, read_run_time_defaults, refuse_unknown_options,
     refuse_unsupported_option_values,
 };
 pub use python_server::PythonServer;
