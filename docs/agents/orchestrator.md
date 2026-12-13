@@ -41,7 +41,7 @@ Levels: N1 Haiku, N2 Sonnet medium, N3 Sonnet high, N4 Opus medium, N5 Opus high
   Hand-back: tip, gate and oracle result (counts), functions against trace.tsv, loops used, items for the lead.
   ```
 
-- The `seampact-*` types have no Skill tool: a prompt names the `SKILL.md` paths to read, or the skills are silently skipped. Lanes read `seampact-rust` and `seampact-rust-port-ts`; `rust-best-practices` and `rust-review` (`~/.claude/skills/`) are for design notes and layer reviews only.
+- Only `seampact-writer` lacks the Skill tool; a prompt still names the `SKILL.md` paths so lanes read them in one call. Lanes read `seampact-rust` and `seampact-rust-port-ts`; `rust-best-practices` and `rust-review` (`~/.claude/skills/`) are for design notes and layer reviews only.
 - This machine (16 cores, 30 GB) runs at most two cargo lanes at once, whatever a note's wave plan says; `wave.sh land` also runs under the cargo-heavy lock.
 - For lane PRs merged into the port branch `feat/rust-core`: one review per layer, not per PR; every PR to develop keeps its fresh-agent review. The mechanical checks (`clippy::indexing_slicing`, the trace check, cargo deny and machete) carry the rest.
 
