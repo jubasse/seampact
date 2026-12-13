@@ -54,7 +54,6 @@ Repository conventions every agent follows. Your task prompt adds the task, the 
 - Proofs come in the version's testing phase, before its release: point to an existing unit test, http suite case or CI job first (`rg` the checklist id); write a new one only when none covers the behaviour.
 - Unit tests for bricks that will not move (IR format, YAML reader, naming); other code is covered by the end-to-end slice; a bug fix still gets a test that failed before.
 - A case no consumer needs yet is refused by name with a diagnostic, never modelled.
-- One PR per feature when the oracle or an end-to-end case covers it, whatever its size; at the stop, relay on the same branch; a seam others wait on stays small and lands first.
 
 ## Rust (2.0.0 port)
 
