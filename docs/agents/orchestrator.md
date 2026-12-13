@@ -4,7 +4,7 @@ For the lead session only: subagents never read this file. The lead reads it onc
 
 ## Agents
 
-Spawn and message agents as the global AGENTS.md "Sub-agents" table says (Herdr or the Agent tool); the table below gives each task's type and level.
+Spawn and message agents as the mode file named by the SessionStart hook says (agents-native.md or agents-herdr.md); the table below gives each task's type and level.
 
 Levels: N1 Haiku, N2 Sonnet medium, N3 Sonnet high, N4 Opus medium, N5 Opus high.
 
