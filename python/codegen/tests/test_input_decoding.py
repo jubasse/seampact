@@ -74,6 +74,7 @@ def _read(parts: Sequence[bytes], declared_length: str | None, coding: str | Non
 
 
 _BOMB = gzip.compress(b"0" * 100_000)
+_TWO_MEMBERS = gzip.compress(b"ab") + gzip.compress(b"cd")
 
 
 @pytest.mark.parametrize(
@@ -91,6 +92,14 @@ _BOMB = gzip.compress(b"0" * 100_000)
         ([b"abcd"], None, "br", 4, BodyRead(b"", UNSUPPORTED_MEDIA_TYPE_ROLE)),
         ([b"not gzip"], None, "gzip", 100, BodyRead(b"", SCHEMA_INVALID_ROLE)),
         ([gzip.compress(b"abcd")[:-4]], None, "gzip", 100, BodyRead(b"", SCHEMA_INVALID_ROLE)),
+        ([_TWO_MEMBERS], None, "gzip", 100, BodyRead(b"abcd")),
+        ([_TWO_MEMBERS[:10], _TWO_MEMBERS[10:]], None, "gzip", 100, BodyRead(b"abcd")),
+        ([gzip.compress(b"ab"), gzip.compress(b"cd")], None, "gzip", 100, BodyRead(b"abcd")),
+        ([_TWO_MEMBERS], None, "gzip", 3, BodyRead(b"", PAYLOAD_TOO_LARGE_ROLE)),
+        ([gzip.compress(b"abcd") + b"xx"], None, "gzip", 100, BodyRead(b"", SCHEMA_INVALID_ROLE)),
+        ([gzip.compress(b"abcd"), b"xx"], None, "gzip", 100, BodyRead(b"", SCHEMA_INVALID_ROLE)),
+        ([_TWO_MEMBERS[:-4]], None, "gzip", 100, BodyRead(b"", SCHEMA_INVALID_ROLE)),
+        ([zlib.compress(b"abcd") + b"xx"], None, "deflate", 100, BodyRead(b"", SCHEMA_INVALID_ROLE)),
     ],
 )
 def test_the_body_read_is_bounded_and_decoded(

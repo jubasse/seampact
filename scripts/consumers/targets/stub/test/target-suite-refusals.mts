@@ -74,6 +74,7 @@ export const TARGET_SUITE_REFUSALS: Readonly<Record<string, string>> = {
   "corrupt-gzip-body-answers-bad-request": STUB_REASON,
   "decide-hook-throws-answers-internal-error": STUB_REASON,
   "gzip-body-above-limit-once-inflated": STUB_REASON,
+  "gzip-body-of-several-members-is-read-whole": STUB_REASON,
   "restricted-output-field-absent-in-nested-array": STUB_REASON,
   "scope-resolver-throws-answers-internal-error": STUB_REASON,
   "unknown-content-encoding-unsupported": STUB_REASON,

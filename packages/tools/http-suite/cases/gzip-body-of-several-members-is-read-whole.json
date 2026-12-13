@@ -1,0 +1,57 @@
+{
+  "id": "gzip-body-of-several-members-is-read-whole",
+  "title": "A gzip body made of several members is read whole, and bytes after its last member answer 400 in the api's error format",
+  "checks": ["CHK-029"],
+  "profiles": ["default"],
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/channels/10000000-0000-4000-8000-000000000001/tasks",
+        "headers": {
+          "authorization": "Bearer {{userToken}}",
+          "idempotency-key": "{{uuid:members}}"
+        },
+        "body": {
+          "title": "sent in three members"
+        },
+        "compress": "gzip",
+        "compressedMembers": 3
+      },
+      "expect": {
+        "status": 201,
+        "body": {
+          "title": "sent in three members"
+        }
+      },
+      "title": "three members, each holding a part of the JSON text"
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/channels/10000000-0000-4000-8000-000000000001/tasks",
+        "headers": {
+          "authorization": "Bearer {{userToken}}",
+          "idempotency-key": "{{uuid:trailing}}"
+        },
+        "body": {
+          "title": "followed by stray bytes"
+        },
+        "compress": "gzip",
+        "trailingText": "xx"
+      },
+      "expect": {
+        "status": 400,
+        "headers": {
+          "content-type": {
+            "contains": ["application/problem+json"]
+          }
+        },
+        "body": {
+          "code": "api.schema_invalid"
+        }
+      },
+      "title": "bytes after the member that start no member"
+    }
+  ]
+}
