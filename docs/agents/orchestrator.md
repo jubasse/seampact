@@ -4,7 +4,7 @@ For the lead session only: subagents never read this file. The lead reads it onc
 
 ## Agents
 
-Spawn and message agents as the global AGENTS.md "Sub-agents" table says (Herdr or the Agent tool); the table below gives each task's type and level.
+Spawn and message agents as the mode file named by the SessionStart hook says (agents-native.md or agents-herdr.md); the table below gives each task's type and level.
 
 Levels: N1 Haiku, N2 Sonnet medium, N3 Sonnet high, N4 Opus medium, N5 Opus high.
 
@@ -41,7 +41,7 @@ Levels: N1 Haiku, N2 Sonnet medium, N3 Sonnet high, N4 Opus medium, N5 Opus high
   Hand-back: tip, gate and oracle result (counts), functions against trace.tsv, loops used, items for the lead.
   ```
 
-- The `seampact-*` types have no Skill tool: a prompt names the `SKILL.md` paths to read, or the skills are silently skipped. Lanes read `seampact-rust` and `seampact-rust-port-ts`; `rust-best-practices` and `rust-review` (`~/.claude/skills/`) are for design notes and layer reviews only.
+- Only `seampact-writer` lacks the Skill tool; a prompt still names the `SKILL.md` paths so lanes read them in one call. Lanes read `seampact-rust` and `seampact-rust-port-ts`; `rust-best-practices` and `rust-review` (`~/.claude/skills/`) are for design notes and layer reviews only.
 - This machine (16 cores, 30 GB) runs at most two cargo lanes at once, whatever a note's wave plan says; `wave.sh land` also runs under the cargo-heavy lock.
 - For lane PRs merged into the port branch `feat/rust-core`: one review per layer, not per PR; every PR to develop keeps its fresh-agent review. The mechanical checks (`clippy::indexing_slicing`, the trace check, cargo deny and machete) carry the rest.
 
@@ -58,7 +58,7 @@ Levels: N1 Haiku, N2 Sonnet medium, N3 Sonnet high, N4 Opus medium, N5 Opus high
 - A paused lane with one command left is finished by the lead, not by a fresh agent.
 - Lane reports give Rust code lines, Rust test lines and TypeScript lines apart. Layer 1 came out at 4.4 times the TypeScript against 2.4 budgeted, layer 3.3 at 3.3 times its note: budget from the measured code-line ratio (about 2x).
 - An Opus pattern review after the first merged brief of a layer catches test or pattern bloat early. The layer review still runs at the layer end.
-- A planning or review agent that must hand back through `hc send` needs a shell: use `seampact-reviewer` or `seampact-implementer`, not `seampact-writer`.
+- In herdr mode, a planning or review agent that must hand back through `hc send` needs a shell: use `seampact-reviewer` or `seampact-implementer`, not `seampact-writer`.
 
 ## Economy
 
@@ -90,7 +90,7 @@ A docs prompt also states the audience (AI agents and mid-to-advanced developers
 
 ## Merge loop
 
-- Rebase on develop, push (force with lease after a rebase, saying why), open the PR (title imperative under 70 characters, body why and behaviour, 3-6 bullets), review, post the "## Comment", wait for CI in the background (`.work/tools/wait-ci.sh <n>`, then no pending check-run on either page), squash-merge.
+- Rebase on develop, push (force with lease after a rebase, saying why), open the PR (as the lead rules say), review, post the "## Comment", wait for CI in the background (`.work/tools/wait-ci.sh <n>`, then no pending check-run on either page), squash-merge.
 - After each merge, the next branch rebases and runs `pnpm vitest run packages/core/compiler/src/passes`: a stricter pass breaks other lanes' test contracts.
 - After each merge, message the agents still working on other branches to rebase before their hand-back.
 - `gh` often hits TLS timeouts: check the state before retrying.

@@ -26,7 +26,7 @@ You implement one lane PR, one review's fixes or committed docs on the seampact 
 
 ## Before hand-back
 
-Run this on your own diff, fix what it finds, then run the end-of-PR gate: `pnpm install --frozen-lockfile`, the local gate of AGENTS.md "Gates" on the packages you touched and the packages that import them, and a clean tree. Lint, format, checklist and the matrix run in CI, not locally: several agents share one machine. When you add, move or remove a source directory, run `node scripts/cartography/cli.ts --write` and commit `docs/agents/cartography.md`.
+Run this on your own diff, fix what it finds, then run the end-of-PR gate: `pnpm install --frozen-lockfile`, the local gate of AGENTS.md "Gates" (Rust: AGENTS.md "Rust") on the packages you touched and the packages that import them, and a clean tree. When you add, move or remove a source directory, run `node scripts/cartography/cli.ts --write` and commit `docs/agents/cartography.md`.
 
 - No silent drop or fallback: every input is used, refused with a diagnostic, or listed as out of scope.
 - Every value a pass stores is copied (`pipelineCopy`), never kept by reference.
