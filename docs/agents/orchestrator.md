@@ -58,7 +58,7 @@ Levels: N1 Haiku, N2 Sonnet medium, N3 Sonnet high, N4 Opus medium, N5 Opus high
 - A paused lane with one command left is finished by the lead, not by a fresh agent.
 - Lane reports give Rust code lines, Rust test lines and TypeScript lines apart. Layer 1 came out at 4.4 times the TypeScript against 2.4 budgeted, layer 3.3 at 3.3 times its note: budget from the measured code-line ratio (about 2x).
 - An Opus pattern review after the first merged brief of a layer catches test or pattern bloat early. The layer review still runs at the layer end.
-- A planning or review agent that must hand back through `hc send` needs a shell: use `seampact-reviewer` or `seampact-implementer`, not `seampact-writer`.
+- In herdr mode, a planning or review agent that must hand back through `hc send` needs a shell: use `seampact-reviewer` or `seampact-implementer`, not `seampact-writer`.
 
 ## Economy
 
