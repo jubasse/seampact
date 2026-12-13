@@ -1,20 +1,13 @@
 //! The artefact switches a PHP framework target reads (ADR 0023 and 0024 "Refused by name or
 //! waiting").
 
-use seampact_plan::server_forms::{ARTEFACT_SWITCH_FIX, Delivery, Refusals};
-use seampact_target::{ArtefactDeclaration, ArtefactId, ArtefactSet, HookBootCheck, IrLocation};
-
-/// The `bootCheck` artefact.
-pub const BOOT_CHECK_ARTEFACT: ArtefactId = ArtefactId::new("bootCheck");
-
-/// The `accessHooks` artefact.
-pub const ACCESS_HOOKS_ARTEFACT: ArtefactId = ArtefactId::new("accessHooks");
-
-/// The `routeHelpers` artefact.
-pub const ROUTE_HELPERS_ARTEFACT: ArtefactId = ArtefactId::new("routeHelpers");
+use seampact_plan::server_forms::{ARTEFACT_SWITCH_FIX, Delivery, Refusals, refuse_hooks_warn};
+use seampact_target::{
+    ACCESS_HOOKS_ARTEFACT, ArtefactDeclaration, ArtefactId, ArtefactSet, BOOT_CHECK_ARTEFACT,
+    HookBootCheck, IrLocation, ROUTE_HELPERS_ARTEFACT,
+};
 
 const ARTEFACTS_KEY: &str = "artefacts";
-const HOOKS_KEY: &str = "hooks";
 
 /// The artefacts of a PHP framework target whose boundary release is out: all on by default.
 pub(crate) const RELEASED_ARTEFACTS: &[ArtefactDeclaration] = &[
@@ -141,19 +134,6 @@ impl ArtefactSwitches {
             refusals.waiting_for_release(&form, &switch, at, release, ARTEFACT_SWITCH_FIX);
         }
     }
-}
-
-// `bootCheck.hooks: warn`, which a target whose boundary is out still refuses.
-fn refuse_hooks_warn(refusals: &mut Refusals) {
-    let at = IrLocation::root().below(&[ARTEFACTS_KEY, BOOT_CHECK_ARTEFACT.as_str(), HOOKS_KEY]);
-
-    refusals.waiting_with_fix(
-        "artefacts.bootCheck.hooks.warn",
-        "'bootCheck.hooks: warn' (start with hooks missing)",
-        &at,
-        Delivery::Consumer,
-        ARTEFACT_SWITCH_FIX,
-    );
 }
 
 #[cfg(test)]

@@ -60,7 +60,8 @@ pub struct ContractTableSettings {
     pub framework_etag: String,
     /// Whether the boundary answers the routes no operation matches.
     pub catch_all: bool,
-    /// What happens to the framework's own docs routes; `None` keeps them.
+    /// What happens to the framework's own docs routes, as written (`keep` or `off`); `None`
+    /// reads as `keep`.
     pub framework_docs: Option<String>,
     /// The framework routes the boot check knows, each as its JSON object.
     pub framework_routes: Vec<JsonValue>,

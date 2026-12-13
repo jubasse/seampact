@@ -3,15 +3,15 @@
 use std::collections::HashMap;
 
 use seampact_cli_config::{
-    CheckLevel, CliProblem, HookBootCheckLevel, PlannedAppDocument, Problems, TargetEntrySettings,
-    entry_where, hook_check_level_of, located_problem,
+    CheckLevel, CliProblem, FrameworkDocsSwitch, HookBootCheckLevel, PlannedAppDocument, Problems,
+    TargetEntrySettings, entry_where, hook_check_level_of, located_problem,
 };
 use seampact_diagnostics::InternalError;
 use seampact_json::JsonValue;
 use seampact_target::{
-    DescriptorSet, GENERATE_TROUBLESHOOTING_URL, GenerateRequest, GenerateWarning, HookBootCheck,
-    ImportSpecifierStyle, LINK_TROUBLESHOOTING_URL, LinkSet, NATIVE_DOCS_ARTEFACT, Refusal,
-    TargetFailure,
+    DescriptorSet, FrameworkDocs, GENERATE_TROUBLESHOOTING_URL, GenerateRequest, GenerateWarning,
+    HookBootCheck, ImportSpecifierStyle, LINK_TROUBLESHOOTING_URL, LinkSet, NATIVE_DOCS_ARTEFACT,
+    Refusal, TargetFailure,
 };
 use seampact_writer::{HeaderSource, check_generated_paths, finish_files};
 
@@ -155,6 +155,8 @@ fn generate_api(
         .with_needs(&consumer.needs)
         .with_links(&links)
         .with_artefacts(&consumer.artefacts)
+        .with_allow_untested(&settings.allow_untested)
+        .with_framework_docs(Some(framework_docs_of(settings)))
         .with_framework_routes(Some(&framework_routes))
         .with_hook_check(Some(hook_boot_check_of(settings)))
         .with_mount(settings.mount.as_deref())
@@ -212,6 +214,13 @@ fn refusal_stop(
     )?;
 
     Ok(Problems::new(problems).into())
+}
+
+fn framework_docs_of(entry: &TargetEntrySettings) -> FrameworkDocs {
+    match entry.framework_docs {
+        Some(FrameworkDocsSwitch::Off) => FrameworkDocs::Off,
+        Some(FrameworkDocsSwitch::Keep) | None => FrameworkDocs::Keep,
+    }
 }
 
 fn hook_boot_check_of(entry: &TargetEntrySettings) -> HookBootCheck {

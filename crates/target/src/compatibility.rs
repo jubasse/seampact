@@ -191,6 +191,26 @@ pub struct PythonFrameworkSupport {
     pub incompatible: Vec<PythonIncompatible>,
 }
 
+impl PythonFrameworkSupport {
+    /// The units `generate` accepts: the tested ones, then those the entry's `allowUntested`
+    /// items (`<id>@<unit>`) name.
+    #[must_use]
+    pub fn accepted_units(&self, allow_untested: &[String]) -> Vec<String> {
+        let prefix = format!("{}@", self.id);
+        let mut accepted = self.tested.clone();
+
+        accepted.extend(
+            allow_untested
+                .iter()
+                .filter_map(|item| item.strip_prefix(&prefix))
+                .filter(|unit| !self.tested.iter().any(|tested| tested == unit))
+                .map(str::to_owned),
+        );
+
+        accepted
+    }
+}
+
 /// The unit a Python framework's versions are tested by.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Deserialize)]
 #[serde(rename_all = "lowercase")]

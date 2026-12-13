@@ -42,7 +42,7 @@ pub fn api_layout(
     let mut claims = NameClaims::new(NameCase::Sensitive, CodeLanguage::Python);
     let api_segments = &ir.api.name.segments;
     let at_api = IrLocation::root().below(&["api", "name"]);
-    let contract_error = claimed(
+    let contract_error = claimed_identifier(
         &mut claims,
         &with_segments(api_segments, &[CONTRACT_SEGMENT]),
         Role::Error,
@@ -50,7 +50,7 @@ pub fn api_layout(
         &at_api,
         refusals,
     )?;
-    let handler_factories = claimed(
+    let handler_factories = claimed_identifier(
         &mut claims,
         &with_segments(api_segments, &HANDLER_FACTORIES_SEGMENTS),
         Role::Schema,
@@ -58,7 +58,7 @@ pub fn api_layout(
         &at_api,
         refusals,
     )?;
-    let unexpected_error_listener = claimed(
+    let unexpected_error_listener = claimed_identifier(
         &mut claims,
         &with_segments(api_segments, &UNEXPECTED_ERROR_LISTENER_SEGMENTS),
         Role::Schema,
@@ -83,7 +83,7 @@ pub fn api_layout(
             continue;
         }
 
-        let class_name = claimed(
+        let class_name = claimed_identifier(
             &mut claims,
             &segments,
             Role::Error,
@@ -176,7 +176,7 @@ fn operation_names(
     }
 
     let mut in_root = |extra: &[&str], role: Role| {
-        claimed(
+        claimed_identifier(
             claims,
             &with_segments(segments, extra),
             role,
@@ -231,18 +231,23 @@ fn operation_names(
     })
 }
 
-// The identifier of `segments` in `role`, claimed for `owner`.
-fn claimed(
+/// The Python identifier of `segments` in `role`, claimed in `claims` for `claimant`.
+///
+/// # Errors
+///
+/// [`TargetFailure::Internal`] when the segments give no identifier; a name taken twice is a
+/// refusal in `refusals`.
+pub fn claimed_identifier(
     claims: &mut NameClaims,
     segments: &[String],
     role: Role,
-    owner: &str,
+    claimant: &str,
     at: &IrLocation,
     refusals: &mut Refusals,
 ) -> Result<String, TargetFailure> {
     let class_name = identifier_of(&PYTHON, segments, role, None)?;
 
-    claims.claim(&class_name, owner, at, refusals);
+    claims.claim(&class_name, claimant, at, refusals);
 
     Ok(class_name)
 }

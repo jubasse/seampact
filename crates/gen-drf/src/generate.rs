@@ -8,8 +8,8 @@ use indexmap::IndexMap;
 use seampact_code_model::{Expression, SourceFile};
 use seampact_diagnostics::InternalError;
 use seampact_family_django::{
-    BoundaryBase, BoundaryInput, SETTINGS_MODULE, SettingsKey, allowed_framework_routes,
-    boundary_module, contract_paths, routes_named_by_path, settings_module, urls_module,
+    BoundaryBase, BoundaryInput, SETTINGS_MODULE, SettingsKey, boundary_module, contract_paths,
+    routes_named_by_path, settings_module, urls_module,
 };
 use seampact_family_python::{
     ContractModuleInput, NAMES_REGISTERED, PythonGenerateInput, RUNTIME_VERSION, api_names,
@@ -103,7 +103,14 @@ pub(crate) fn generate_drf(input: &PythonGenerateInput<'_>) -> Result<Generated,
         &resources,
         &[SettingsKey::new(ACCESS_KEY_NAME, ACCESS_KEY_ANNOTATION)],
     );
-    let boundary = boundary_file(ir, &layout, &options, &matrix, generate.framework_routes);
+    let boundary = boundary_file(
+        ir,
+        &layout,
+        &options,
+        &matrix,
+        generate.framework_routes,
+        generate.allow_untested,
+    );
     let placement = drf_module(
         &DrfModuleInput {
             ir,
@@ -162,6 +169,7 @@ fn boundary_file(
     options: &DrfOptions,
     matrix: &CompatibilityMatrix,
     framework_routes: &FrameworkRouteCheck,
+    allow_untested: &[String],
 ) -> SourceFile {
     let handler_resources = operations_by_resource(layout);
 
@@ -175,8 +183,8 @@ fn boundary_file(
             .python_targets
             .iter()
             .find(|row| row.package == COMPATIBILITY_PACKAGE),
-        allow_untested: &[],
-        framework_routes: &allowed_framework_routes(framework_routes),
+        allow_untested,
+        framework_routes: framework_routes.allowed_routes(),
         base: BOUNDARY_BASE,
         settings_module: Some(SETTINGS_MODULE),
         model_framework: None,

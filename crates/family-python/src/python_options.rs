@@ -7,12 +7,12 @@
 
 use seampact_json::{JsonObject, JsonValue, stringify_json};
 use seampact_plan::refusal_code::{
-    OPTIONS_BODY_VALIDATION_INVALID, OPTIONS_CATCH_ALL_INVALID, OPTIONS_FRAMEWORK_ETAG_INVALID,
-    OPTIONS_RESPONSES_INVALID, OPTIONS_RULES_INVALID,
+    OPTIONS_FRAMEWORK_ETAG_INVALID, OPTIONS_RESPONSES_INVALID, OPTIONS_RULES_INVALID,
 };
 use seampact_plan::server_forms::Refusals;
 use seampact_plan::target_options::{
     EnumeratedOption, FrameworkEtagMode, ResponsesMode, RulesMode, read_enumerated_option,
+    read_flag_option,
 };
 use seampact_target::{IrLocation, Refusal, TargetId, refusal_code as target_refusal_code};
 
@@ -236,8 +236,8 @@ pub fn read_run_time_defaults(options: &JsonObject, refusals: &mut Refusals) -> 
         body_validation: read_flag(
             options,
             BODY_VALIDATION_KEY,
-            OPTIONS_BODY_VALIDATION_INVALID,
             false,
+            python_value_repr,
             refusals,
         ),
         framework_etag: read_choice(
@@ -246,13 +246,7 @@ pub fn read_run_time_defaults(options: &JsonObject, refusals: &mut Refusals) -> 
             FRAMEWORK_ETAG_KEY,
             refusals,
         ),
-        catch_all: read_flag(
-            options,
-            CATCH_ALL_KEY,
-            OPTIONS_CATCH_ALL_INVALID,
-            true,
-            refusals,
-        ),
+        catch_all: read_flag(options, CATCH_ALL_KEY, true, python_value_repr, refusals),
     }
 }
 
@@ -267,6 +261,31 @@ pub fn read_choice<Value: Copy + Default>(
     let mut found: Vec<Refusal> = Vec::new();
     let value = read_enumerated_option(options, option, &mut found);
 
+    refuse_at_option(found, key, refusals);
+
+    value
+}
+
+/// The flag `options` writes for `key`, `default` when it writes none; a value that is not a
+/// boolean is refused at `/options/<key>` and reads as `default`. `describe_value` writes it into
+/// the message.
+pub fn read_flag(
+    options: &JsonObject,
+    key: &str,
+    default: bool,
+    describe_value: fn(&JsonValue) -> String,
+    refusals: &mut Refusals,
+) -> bool {
+    let mut found: Vec<Refusal> = Vec::new();
+    let flag = read_flag_option(options, key, default, describe_value, &mut found);
+
+    refuse_at_option(found, key, refusals);
+
+    flag
+}
+
+// What a shared reader found for the option `key`, placed at `/options/<key>`.
+fn refuse_at_option(found: Vec<Refusal>, key: &str, refusals: &mut Refusals) {
     for refusal in found {
         refusals.add(
             &refusal.code,
@@ -275,39 +294,6 @@ pub fn read_choice<Value: Copy + Default>(
             &option_location(key),
         );
     }
-
-    value
-}
-
-fn read_flag(
-    options: &JsonObject,
-    key: &str,
-    invalid_code: &str,
-    default: bool,
-    refusals: &mut Refusals,
-) -> bool {
-    let Some(written) = options.get(key) else {
-        return default;
-    };
-
-    if let JsonValue::Bool(flag) = written {
-        return *flag;
-    }
-
-    refusals.add(
-        invalid_code,
-        format!(
-            "The option '{key}' is {}, not true or false.",
-            python_value_repr(written)
-        ),
-        &format!(
-            "Set '{key}' to true or false (the default is {}).",
-            if default { "true" } else { "false" }
-        ),
-        &option_location(key),
-    );
-
-    default
 }
 
 fn remove_key_fix(key: &str) -> String {

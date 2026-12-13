@@ -1,14 +1,14 @@
 //! The options and artefact switches a Django target reads, each refusal as the 1.x target
 //! worded it.
 
-use seampact_family_django::{
-    ACCESS_HOOKS_ARTEFACT, BOOT_CHECK_ARTEFACT, DjangoOptionsInput, DjangoTargetOptions,
-    ROUTE_HELPERS_ARTEFACT, django_target_options,
-};
+use seampact_family_django::{DjangoOptionsInput, DjangoTargetOptions, django_target_options};
 use seampact_json::{JsonNumber, JsonObject, JsonValue};
 use seampact_plan::server_forms::Refusals;
 use seampact_plan::target_options::{FrameworkEtagMode, ResponsesMode};
-use seampact_target::{ArtefactSet, FrameworkRouteCheck, HookBootCheck, Refusal, TargetId};
+use seampact_target::{
+    ACCESS_HOOKS_ARTEFACT, ArtefactSet, BOOT_CHECK_ARTEFACT, FrameworkRouteCheck, HookBootCheck,
+    ROUTE_HELPERS_ARTEFACT, Refusal, TargetId,
+};
 
 const TARGET: TargetId = TargetId::new("ninja");
 

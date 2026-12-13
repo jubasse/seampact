@@ -8,7 +8,7 @@ use seampact_json::JsonValue;
 use serde::{Deserialize, Serialize};
 
 use crate::{
-    ArtefactSet, DescriptorSet, FrameworkRouteCheck, GenerateWarning, HookBootCheck,
+    ArtefactSet, DescriptorSet, FrameworkDocs, FrameworkRouteCheck, GenerateWarning, HookBootCheck,
     ImportSpecifierStyle, LinkSet, NO_MOUNT, NativeDocsDocument, Refusal, ResolvedLinkNeeds,
     TargetFailure, TargetMetadata, refuse_undeclared_artefacts, refuse_unmet_links,
     refuse_unsupported_ir,
@@ -92,6 +92,8 @@ pub struct GenerateRequest<'run> {
     needs: &'run ResolvedLinkNeeds,
     links: &'run LinkSet,
     artefacts: &'run ArtefactSet,
+    allow_untested: &'run [String],
+    framework_docs: Option<FrameworkDocs>,
     framework_routes: Option<&'run FrameworkRouteCheck>,
     hook_check: Option<HookBootCheck>,
     mount: Option<&'run str>,
@@ -118,6 +120,8 @@ impl<'run> GenerateRequest<'run> {
             needs: &NO_NEEDS,
             links: &NO_LINKS,
             artefacts: &NO_ARTEFACTS,
+            allow_untested: &[],
+            framework_docs: None,
             framework_routes: None,
             hook_check: None,
             mount: None,
@@ -153,6 +157,20 @@ impl<'run> GenerateRequest<'run> {
     #[must_use]
     pub const fn with_artefacts(mut self, artefacts: &'run ArtefactSet) -> Self {
         self.artefacts = artefacts;
+        self
+    }
+
+    /// With the entry's `allowUntested` items; none when absent.
+    #[must_use]
+    pub const fn with_allow_untested(mut self, allow_untested: &'run [String]) -> Self {
+        self.allow_untested = allow_untested;
+        self
+    }
+
+    /// With the entry's `frameworkDocs`; `keep` when absent.
+    #[must_use]
+    pub const fn with_framework_docs(mut self, framework_docs: Option<FrameworkDocs>) -> Self {
+        self.framework_docs = framework_docs;
         self
     }
 
@@ -242,6 +260,10 @@ pub struct GenerateInput<'run, Options> {
     pub links: &'run LinkSet,
     /// The switched-on artefacts, each declared.
     pub artefacts: &'run ArtefactSet,
+    /// The `allowUntested` items of the entry: framework versions it accepts without a tested row.
+    pub allow_untested: &'run [String],
+    /// What the entry asks of the framework's own OpenAPI document.
+    pub framework_docs: FrameworkDocs,
     /// The framework-route check.
     pub framework_routes: &'run FrameworkRouteCheck,
     /// The hook boot check level.
@@ -364,6 +386,8 @@ impl<Definition: TargetDefinition> Generator for Definition {
             needs: request.needs,
             links: request.links,
             artefacts: request.artefacts,
+            allow_untested: request.allow_untested,
+            framework_docs: request.framework_docs.unwrap_or_default(),
             framework_routes: request
                 .framework_routes
                 .unwrap_or(&DEFAULT_FRAMEWORK_ROUTES),
@@ -442,11 +466,22 @@ mod tests {
                 format!("output namespace {:?}", input.output_namespace),
             ];
 
+            let entry_asks = [
+                format!("allow untested {:?}", input.allow_untested),
+                format!("framework docs {}", input.framework_docs.as_str()),
+            ];
+
             Ok(Generated {
-                files: vec![GeneratedFile {
-                    path: "input.txt".to_owned(),
-                    contents: recorded.join("\n"),
-                }],
+                files: vec![
+                    GeneratedFile {
+                        path: "input.txt".to_owned(),
+                        contents: recorded.join("\n"),
+                    },
+                    GeneratedFile {
+                        path: "entry.txt".to_owned(),
+                        contents: entry_asks.join("\n"),
+                    },
+                ],
                 warnings: Vec::new(),
             })
         }
@@ -514,6 +549,32 @@ mod tests {
         assert_eq!(
             recorded(&request),
             "mount \"/v1\"\nhook check warn\nimport specifiers extensionless\ndefault routes false\nnative docs false\noutput namespace Some(\"App\\\\Generated\")"
+        );
+    }
+
+    #[test]
+    fn the_entry_asks_default_to_none_untested_and_kept_docs() {
+        let ir = tasks_ir();
+        let generated = Generator::generate(&RECORDER, &GenerateRequest::new(&ir)).unwrap();
+
+        assert_eq!(
+            generated.files[1].contents,
+            "allow untested []\nframework docs keep"
+        );
+    }
+
+    #[test]
+    fn the_entry_asks_reach_the_input() {
+        let ir = tasks_ir();
+        let allow_untested = ["django@6".to_owned()];
+        let request = GenerateRequest::new(&ir)
+            .with_allow_untested(&allow_untested)
+            .with_framework_docs(Some(FrameworkDocs::Off));
+        let generated = Generator::generate(&RECORDER, &request).unwrap();
+
+        assert_eq!(
+            generated.files[1].contents,
+            "allow untested [\"django@6\"]\nframework docs off"
         );
     }
 

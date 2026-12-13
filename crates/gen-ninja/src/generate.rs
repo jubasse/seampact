@@ -2,7 +2,7 @@
 //! contract, the route helpers, the Django boundary, the placement and the native docs.
 
 use indexmap::IndexMap;
-use seampact_code_model::{Item, PYTHON, SourceFile, identifier_of, print_source_file};
+use seampact_code_model::{PYTHON, SourceFile, identifier_of};
 use seampact_diagnostics::InternalError;
 use seampact_family_django::{
     BoundaryBase, BoundaryInput, ModelFramework, boundary_module, contract_paths,
@@ -11,16 +11,15 @@ use seampact_family_django::{
 use seampact_family_python::{
     ContractModuleInput, FrameworkDocument, NAMES_REGISTERED_UNDER_NAMESPACE, OperationTypesInput,
     PYDANTIC_MAJOR, PYDANTIC_PACKAGE, PythonGenerateInput, RUNTIME_VERSION, api_layout, api_names,
-    contract_module, deadline_additions, native_docs_file, operation_types_module, proof_models,
-    pydantic_schemas_module, refuse_missing_matrix_row, refuse_unserved_forms,
-    route_helpers_module, route_table, with_input_schemas,
+    contract_module, deadline_additions, native_docs_file, operation_types_module, package_module,
+    printed_module, proof_models, pydantic_schemas_module, refuse_missing_matrix_row,
+    refuse_unserved_forms, route_helpers_module, route_table, with_input_schemas,
 };
 use seampact_ir::ContractIr;
 use seampact_naming::Role;
 use seampact_plan::server_forms::{Refusals, handler_form_warnings};
 use seampact_target::{
-    CompatibilityMatrix, FrameworkRouteAllowance, FrameworkRouteCheck, Generated, GeneratedFile,
-    Refused, TargetFailure,
+    CompatibilityMatrix, FrameworkRouteCheck, Generated, Refused, TargetFailure,
 };
 
 use crate::options::{NinjaOptions, read_options};
@@ -28,6 +27,7 @@ use crate::placement_module::{PlacementInput, placement_module};
 use crate::target::{COMPATIBILITY_PACKAGE, NINJA_ID};
 
 const FRAMEWORKS: &str = "Django and Django Ninja";
+const PACKAGE_TARGET_TITLE: &str = "Ninja";
 const NINJA_DOCUMENT: FrameworkDocument<'static> = FrameworkDocument {
     target: "ninja",
     framework: "Django Ninja",
@@ -91,7 +91,14 @@ pub(crate) fn generate_ninja(input: &PythonGenerateInput<'_>) -> Result<Generate
         },
         &mut refusals,
     )?;
-    let boundary = boundary_file(ir, &api_class, &options, &matrix, generate.framework_routes);
+    let boundary = boundary_file(
+        ir,
+        &api_class,
+        &options,
+        &matrix,
+        generate.framework_routes,
+        generate.allow_untested,
+    );
     let proofs = proof_models(&layout, &names);
     let placement = placement_module(&PlacementInput {
         ir,
@@ -102,19 +109,22 @@ pub(crate) fn generate_ninja(input: &PythonGenerateInput<'_>) -> Result<Generate
         options: &options,
     })?;
     let mut files = vec![
-        printed("__init__.py", &package_module(ir.api.id.as_str())),
-        printed("schemas.py", &schemas),
-        printed("operations.py", &operations),
-        printed("contract.py", &contract),
-        printed("django.py", &boundary),
-        printed("ninja.py", &placement),
+        printed_module(
+            "__init__.py",
+            &package_module(ir.api.id.as_str(), PACKAGE_TARGET_TITLE),
+        ),
+        printed_module("schemas.py", &schemas),
+        printed_module("operations.py", &operations),
+        printed_module("contract.py", &contract),
+        printed_module("django.py", &boundary),
+        printed_module("ninja.py", &placement),
     ];
 
     if options.shared.route_helpers {
         let helpers =
             route_helpers_module(ir, &routes, NAMES_REGISTERED_UNDER_NAMESPACE, &mut refusals)?;
 
-        files.push(printed("routes.py", &helpers));
+        files.push(printed_module("routes.py", &helpers));
     }
 
     if options.native_docs {
@@ -151,6 +161,7 @@ fn boundary_file(
     options: &NinjaOptions,
     matrix: &CompatibilityMatrix,
     framework_routes: &FrameworkRouteCheck,
+    allow_untested: &[String],
 ) -> SourceFile {
     boundary_module(&BoundaryInput {
         api: ir.api.id.as_str(),
@@ -162,8 +173,8 @@ fn boundary_file(
             .python_targets
             .iter()
             .find(|row| row.package == COMPATIBILITY_PACKAGE),
-        allow_untested: &[],
-        framework_routes: &allowed_framework_routes(framework_routes),
+        allow_untested,
+        framework_routes: framework_routes.allowed_routes(),
         base: BOUNDARY_BASE,
         settings_module: None,
         model_framework: Some(ModelFramework {
@@ -171,29 +182,4 @@ fn boundary_file(
             major: PYDANTIC_MAJOR,
         }),
     })
-}
-
-fn allowed_framework_routes(check: &FrameworkRouteCheck) -> Vec<FrameworkRouteAllowance> {
-    match check {
-        FrameworkRouteCheck::On { allowed, .. } => allowed.clone(),
-        FrameworkRouteCheck::Off => Vec::new(),
-    }
-}
-
-fn package_module(api: &str) -> SourceFile {
-    SourceFile {
-        namespace: None,
-        doc: vec![format!(
-            "The generated code of api '{api}' for the Ninja target."
-        )],
-        import_groups: Vec::new(),
-        items: Vec::<Item>::new(),
-    }
-}
-
-fn printed(path: &str, file: &SourceFile) -> GeneratedFile {
-    GeneratedFile {
-        path: path.to_owned(),
-        contents: print_source_file(file, &PYTHON),
-    }
 }

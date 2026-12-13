@@ -13,8 +13,7 @@ use seampact_family_python::{
     ABC_ALIAS, TYPING_ALIAS, class_declaration, constant, generic, module_import, tuple_literal,
 };
 use seampact_target::{
-    FrameworkRouteAllowance, FrameworkRouteCheck, PythonFrameworkSupport,
-    PythonTargetCompatibility, PythonVersionUnit,
+    FrameworkRouteAllowance, PythonFrameworkSupport, PythonTargetCompatibility, PythonVersionUnit,
 };
 
 use crate::target_options::RunTimeOption;
@@ -87,15 +86,6 @@ pub struct BoundaryInput<'run> {
     pub settings_module: Option<&'run str>,
     /// The package and major of the generated models, when the target has them.
     pub model_framework: Option<ModelFramework<'run>>,
-}
-
-/// The routes the entry's `frameworkRoutes` check lets through; none when the check is off.
-#[must_use]
-pub fn allowed_framework_routes(check: &FrameworkRouteCheck) -> Vec<FrameworkRouteAllowance> {
-    match check {
-        FrameworkRouteCheck::On { allowed, .. } => allowed.clone(),
-        FrameworkRouteCheck::Off => Vec::new(),
-    }
 }
 
 /// The `django` module of `input`'s api.
@@ -270,7 +260,7 @@ fn accepted_framework(framework: &PythonFrameworkSupport, allow_untested: &[Stri
         named("unit", version_unit(unit)),
         named(
             "accepted",
-            string_tuple(&accepted_units(framework, allow_untested)),
+            string_tuple(&framework.accepted_units(allow_untested)),
         ),
     ];
 
@@ -283,22 +273,6 @@ fn accepted_framework(framework: &PythonFrameworkSupport, allow_untested: &[Stri
     }
 
     runtime_call(ACCEPTED_FRAMEWORK, arguments)
-}
-
-// The units `generate` accepts: the tested ones, then those the entry's `allowUntested` names.
-fn accepted_units(framework: &PythonFrameworkSupport, allow_untested: &[String]) -> Vec<String> {
-    let prefix = format!("{}@", framework.id);
-    let mut accepted = framework.tested.clone();
-
-    accepted.extend(
-        allow_untested
-            .iter()
-            .filter_map(|item| item.strip_prefix(&prefix))
-            .filter(|unit| !framework.tested.iter().any(|tested| tested == unit))
-            .map(str::to_owned),
-    );
-
-    accepted
 }
 
 fn model_framework(model: ModelFramework<'_>) -> Expression {

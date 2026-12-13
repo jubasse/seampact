@@ -9,6 +9,7 @@ mod artefacts;
 mod code_language;
 mod compatibility;
 mod descriptors;
+mod framework_docs;
 mod framework_route_check;
 mod generate_warning;
 mod generated_json;
@@ -35,8 +36,9 @@ mod target_failure;
 mod unknown_value;
 
 pub use artefacts::{
-    ArtefactDeclaration, ArtefactDefault, ArtefactId, ArtefactSet, MissingNeed,
-    NATIVE_DOCS_ARTEFACT, artefact_declaration_problems, refuse_undeclared_artefacts,
+    ACCESS_HOOKS_ARTEFACT, ArtefactDeclaration, ArtefactDefault, ArtefactId, ArtefactSet,
+    BOOT_CHECK_ARTEFACT, MissingNeed, NATIVE_DOCS_ARTEFACT, ROUTE_HELPERS_ARTEFACT,
+    artefact_declaration_problems, refuse_undeclared_artefacts,
 };
 pub use code_language::CodeLanguage;
 pub use compatibility::{
@@ -51,6 +53,7 @@ pub use descriptors::{
     DescriptorSet, ExportRef, OperationTypeExports, OperationValidatorExports, SchemaExports,
     TypesDescriptor, ValidatorsDescriptor,
 };
+pub use framework_docs::FrameworkDocs;
 pub use framework_route_check::{
     FrameworkRouteAllowance, FrameworkRouteCheck, FrameworkRouteScope, HookBootCheck, NO_MOUNT,
     RouteCheckOrigin, TunableBootCheck,

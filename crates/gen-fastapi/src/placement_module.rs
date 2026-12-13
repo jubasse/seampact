@@ -22,8 +22,8 @@ use seampact_family_python::{
 };
 use seampact_ir::ContractIr;
 use seampact_target::{
-    CompatibilityMatrix, FrameworkRouteAllowance, FrameworkRouteCheck, GenerateInput,
-    PythonFrameworkSupport, PythonVersionUnit, TargetFailure,
+    CompatibilityMatrix, FrameworkDocs, FrameworkRouteAllowance, FrameworkRouteCheck,
+    GenerateInput, PythonFrameworkSupport, PythonVersionUnit, TargetFailure,
 };
 
 use crate::options::FastApiOptions;
@@ -220,11 +220,15 @@ fn placement(input: &PlacementInput<'_>) -> Statement {
         ),
         named_argument(
             "frameworks",
-            Expression::TupleOnePerLine(accepted_frameworks(input.matrix)),
+            Expression::TupleOnePerLine(accepted_frameworks(
+                input.matrix,
+                input.generate.allow_untested,
+            )),
         ),
         credentials_types(RUNTIME_ALIAS, input.layout),
     ];
 
+    arguments.extend(framework_docs_argument(input));
     arguments.extend(native_docs_argument(input));
 
     typing_final_declaration(
@@ -277,7 +281,7 @@ fn framework_route_rule(allowed: &FrameworkRouteAllowance) -> Expression {
 
 // The matrix row's frameworks (FastAPI by minor, Starlette by major), then Pydantic, which the
 // generated models are written for.
-fn accepted_frameworks(matrix: &CompatibilityMatrix) -> Vec<Expression> {
+fn accepted_frameworks(matrix: &CompatibilityMatrix, allow_untested: &[String]) -> Vec<Expression> {
     let row = matrix
         .python_targets
         .iter()
@@ -285,7 +289,7 @@ fn accepted_frameworks(matrix: &CompatibilityMatrix) -> Vec<Expression> {
     let mut accepted: Vec<Expression> = row
         .into_iter()
         .flat_map(|row| std::iter::once(&row.framework).chain(row.companions.iter()))
-        .map(framework_support)
+        .map(|framework| framework_support(framework, allow_untested))
         .collect();
 
     accepted.push(accepted_framework(
@@ -297,14 +301,15 @@ fn accepted_frameworks(matrix: &CompatibilityMatrix) -> Vec<Expression> {
     accepted
 }
 
-fn framework_support(framework: &PythonFrameworkSupport) -> Expression {
+fn framework_support(framework: &PythonFrameworkSupport, allow_untested: &[String]) -> Expression {
     let unit = match framework.unit {
         PythonVersionUnit::Major => "MAJOR",
         PythonVersionUnit::Minor => "MINOR",
     };
-    let tested: Vec<&str> = framework.tested.iter().map(String::as_str).collect();
+    let accepted = framework.accepted_units(allow_untested);
+    let accepted: Vec<&str> = accepted.iter().map(String::as_str).collect();
 
-    accepted_framework(&framework.package, unit, &tested)
+    accepted_framework(&framework.package, unit, &accepted)
 }
 
 fn accepted_framework(package: &str, unit: &str, accepted: &[&str]) -> Expression {
@@ -318,9 +323,19 @@ fn accepted_framework(package: &str, unit: &str, accepted: &[&str]) -> Expressio
     )
 }
 
+// Under `frameworkDocs: off`, the switch that turns FastAPI's own document off.
+fn framework_docs_argument(input: &PlacementInput<'_>) -> Option<Argument> {
+    match input.generate.framework_docs {
+        FrameworkDocs::Keep => None,
+        FrameworkDocs::Off => Some(named_argument(
+            "framework_docs",
+            runtime("FrameworkDocs.OFF"),
+        )),
+    }
+}
+
 // With `nativeDocs`, seampact's operation objects for FastAPI's document, read from the
-// generated file. `frameworkDocs: off` is not written: the generate input does not carry the
-// entry's `frameworkDocs` switch.
+// generated file.
 fn native_docs_argument(input: &PlacementInput<'_>) -> Option<Argument> {
     if !input.options.switches.native_docs {
         return None;

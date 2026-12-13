@@ -285,6 +285,11 @@ fn plain_scalar(scalar: &ScalarType) -> &'static str {
 }
 
 /// Whether the use itself allows null.
+///
+/// Unlike the code model's `is_nullable`, which reads an opaque use as never nullable because the
+/// PHP and Java types of an opaque value admit null on their own, an opaque use counts here when it
+/// writes `nullable`: the Python annotation of an opaque value is `object`, which is written
+/// `object | None` for a use that asks for it.
 pub(crate) fn use_nullable(type_use: &IrTypeUse) -> bool {
     let Ok(known) = KnownTypeUseRef::try_from(type_use) else {
         return false;
