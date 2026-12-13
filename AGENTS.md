@@ -21,7 +21,6 @@ Repository conventions every agent follows. Your task prompt adds the task, the 
 - Local gate: the affected tests (`pnpm vitest run <paths>`) and `pnpm typecheck`; for `jvm/`, `./gradlew :<module>:test` there; for `python/`, from `python/` with `UV_PYTHON_INSTALL_BIN=0`: `uv run --locked mypy` and `uv run --locked pytest <paths>`. Before hand-back, also `pnpm exec eslint` on the `.ts` files you touched: the pre-commit hook runs biome only, and eslint rules (blank lines between statements) fail CI.
 - CI is the full gate: lint, format, checklist, cartography and the target matrix run there, not locally. A CI failure on your branch comes back to you as a follow-up.
 - The pre-commit hook (installed by `pnpm install`) refuses added lines citing `LD-<n>` or `.work/`, then formats and lints with biome the staged files it handles; a file that also has unstaged changes is skipped, so stage whole files.
-- PRs to `feat/rust-core` have no GitHub CI: `cargo xtask gate` is their full gate.
 - A test failure is a flake only once that test passes alone (name it in the hand-back); otherwise it is a failure.
 - Stop on a classifier refusal and report it; never work around it.
 
@@ -59,7 +58,7 @@ Repository conventions every agent follows. Your task prompt adds the task, the 
 
 - Rust work follows [PORTING.md](PORTING.md) and the skills `seampact-rust` (how Rust is written here) and `seampact-rust-port-ts` (the port procedure).
 - Toolchain from rustup (`export PATH=$HOME/.cargo/bin:$PATH`); the target dir stays inside your worktree (`unset CARGO_TARGET_DIR RUSTC_WRAPPER`).
-- The gate of a Rust change is PORTING.md section 8 plus the oracle.
+- The gate of a Rust change is PORTING.md section 8 plus the oracle (`cargo xtask gate`); PRs to `feat/rust-core` have no GitHub CI.
 
 ## Code style
 
