@@ -9,11 +9,14 @@ use seampact_bundle_fetch::BundleSourceFailure;
 use seampact_cli_config::CliIo;
 use seampact_cli_config::unlocated_problem;
 use seampact_cli_config::{
-    CliProblem, LoadedAppConfig, ReadAppConfigOutcome, ResolvedSource, read_app_config,
+    CliProblem, LoadedAppConfig, ReadAppConfigOutcome, ResolvedSource, display_directory,
+    project_directory, read_app_config,
 };
 use seampact_generate::source_entry_file;
 use seampact_generate::source_reader;
-use seampact_generate::{bundle_problem, no_workspace_problem, print_source_diagnostics};
+use seampact_generate::{
+    FailureFiles, bundle_problem, no_workspace_problem, print_source_diagnostics,
+};
 use seampact_paths::node_path;
 
 use crate::config_location::ConfigLocation;
@@ -96,10 +99,12 @@ pub(crate) fn bundle_command(
         SourceChoice::Refused(problem) => return Ok(refuse(io, &[problem])),
         SourceChoice::Chosen(source) => source,
     };
+    let project = project_directory(&config.file);
+    let directory_name = display_directory(&project, &source.directory);
     let Some(entry) = source_entry_file(&source.directory) else {
         return Ok(refuse(
             io,
-            &[no_workspace_problem(&source.name, &source.directory)],
+            &[no_workspace_problem(&source.name, &directory_name)],
         ));
     };
     let output = resolved_output(io.cwd(), &options.output);
@@ -116,20 +121,26 @@ pub(crate) fn bundle_command(
     match written {
         BundleWriteResult::Failed { failures, compiled } => {
             if let Some(compiled) = compiled {
-                print_source_diagnostics(io, &source.name, &source.directory, &compiled)?;
+                print_source_diagnostics(io, &source.name, &directory_name, &compiled)?;
             }
 
             let location = format!("source '{}'", source.name);
             let problems: Vec<CliProblem> = failures
                 .into_iter()
                 .map(BundleSourceFailure::from)
-                .map(|failure| bundle_problem(&failure, &location))
+                .map(|failure| {
+                    bundle_problem(
+                        &failure,
+                        &location,
+                        &FailureFiles::in_source(&project, &directory_name),
+                    )
+                })
                 .collect();
 
             Ok(refuse(io, &problems))
         }
         BundleWriteResult::Written { manifest, compiled } => {
-            print_source_diagnostics(io, &source.name, &source.directory, &compiled)?;
+            print_source_diagnostics(io, &source.name, &directory_name, &compiled)?;
 
             let names: Vec<&str> = manifest.apis.iter().map(|api| api.name.as_str()).collect();
 

@@ -52,6 +52,22 @@ differences:
       output: diagnostics
       pointer: /apis/*/diagnostics/0/related/0/origin
     change: member-order
+  - id: cli-source-diagnostic-paths-text
+    reason: The Rust CLI shows every file path of a diagnostic relative to the directory of the app config, so a contract diagnostic names its file under the source directory and the `In source` heading names that directory, where the TS CLI shows the file relative to the source directory and the absolute directory.
+    decision: docs/adr/0031-rust-core.md#bytes-that-change-once
+    applies:
+      fixtures: ["cli/compile-error", "cli/compile-error-editor-schemas", "cli/lint-error", "cli/lint-warning", "cli/explain-requires", "cli/family-*", "converted/cli/generate-refusals/target-refusals", "converted/cli/import-specifier-styles/client-refused-by-ir-support"]
+      output: cli-stderr
+      pointer: /stderr/*
+    change: value
+  - id: cli-local-source-directory-text
+    reason: The Rust CLI shows the directory of a refused or empty local source relative to the directory of the app config, where the TS CLI shows its absolute path.
+    decision: docs/adr/0031-rust-core.md#bytes-that-change-once
+    applies:
+      fixtures: ["cli/compile-local-refused", "converted/cli/check-command/source-without-workspace"]
+      output: cli-stderr
+      pointer: /stderr/0
+    change: value
   - id: cli-config-yaml-syntax-text
     reason: The Rust CLI parses a config with saphyr-parser, so the YAML syntax error of `seampact.config.yaml` has its wording and its column, where the TS CLI prints the yaml package's.
     decision: docs/adr/0031-rust-core.md#bytes-that-change-once

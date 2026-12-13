@@ -11,6 +11,7 @@ use seampact_bundle_fetch::{
 };
 use seampact_bundle_source::BundleSource;
 use seampact_cli_config::CliIo;
+use seampact_cli_config::display_directory;
 use seampact_cli_config::located_problem;
 use seampact_cli_config::{CliProblem, LoadedAppConfig, ResolvedSource};
 use seampact_compiler::{PipelineOptions, PipelineResult};
@@ -22,7 +23,9 @@ use seampact_pipeline::PipelineDeclared;
 use seampact_span::{Location, SourceFiles};
 
 use crate::GenerateError;
+use crate::failure_files::FailureFiles;
 use crate::local_bundle::{LocalBundleOutcome, LocalBundles, verify_local_bundle};
+use crate::project_locations::project_locations;
 use crate::source_reader::source_reader;
 use crate::workspace_api_names::{SINGLE_API_ENTRY, WORKSPACE_ENTRY, source_entry_file};
 
@@ -37,8 +40,19 @@ pub struct LintInput {
     pub declared: Vec<PipelineDeclared>,
     /// The spans of the declarations.
     pub spans: Locations,
-    /// The spans as file, line and column, which print and locate editor declarations.
+    /// The spans as file, line and column, the file relative to the source directory, which
+    /// locates editor declarations.
     pub located: IndexMap<String, Location>,
+    /// The source directory as [`display_directory`] names it from the project root.
+    pub directory_name: String,
+}
+
+impl LintInput {
+    /// The spans with each file named from the project root, which diagnostics print.
+    #[must_use]
+    pub fn project_located(&self) -> IndexMap<String, Location> {
+        project_locations(&self.located, &self.directory_name)
+    }
 }
 
 /// One api of a source, compiled or read from a bundle.
@@ -171,11 +185,13 @@ fn take_bundle(
     let (manifest, irs) = match fetched {
         BundleFetchResult::Failed { failures, .. } => {
             compiled.failed = true;
-            compiled.problems.extend(
-                failures
-                    .iter()
-                    .map(|failure| bundle_problem(failure, &format!("source '{name}'"))),
-            );
+            compiled.problems.extend(failures.iter().map(|failure| {
+                bundle_problem(
+                    failure,
+                    &format!("source '{name}'"),
+                    &FailureFiles::in_bundle(&run.config_directory, name),
+                )
+            }));
 
             return Ok(());
         }
@@ -205,11 +221,11 @@ fn take_bundle(
 
 /// A `path` source whose directory holds no contract entry file.
 #[must_use]
-pub fn no_workspace_problem(name: &str, directory: &Utf8Path) -> CliProblem {
+pub fn no_workspace_problem(name: &str, directory_name: &str) -> CliProblem {
     located_problem(
         "config.source.no-workspace",
         format!(
-            "The directory {directory} holds neither `{WORKSPACE_ENTRY}` nor `{SINGLE_API_ENTRY}`."
+            "The directory {directory_name} holds neither `{WORKSPACE_ENTRY}` nor `{SINGLE_API_ENTRY}`."
         ),
         &format!(
             "Point the source's `path` at the contract directory: the one holding `{WORKSPACE_ENTRY}`, or `{SINGLE_API_ENTRY}` for a single api."
@@ -225,12 +241,14 @@ fn compile_source(
     compiled: &mut CompiledSources,
     io: &mut dyn CliIo,
 ) -> Result<(), GenerateError> {
+    let directory_name = display_directory(&run.config_directory, directory);
+
     if run.local_sources == LocalSourcePolicy::Refuse {
         compiled.failed = true;
         compiled.problems.push(located_problem(
             "config.source.local",
             format!(
-                "The source '{name}' is a local path ({directory}), and local sources are refused here ({}).",
+                "The source '{name}' is a local path ({directory_name}), and local sources are refused here ({}).",
                 local_source_refusal_reason(&run.environment)
             ),
             "Use a pinned bundle source instead: `{ package, version, integrity }`, `{ release: { url }, integrity }` or `{ git: { url, tag, directory }, integrity }`.",
@@ -244,7 +262,7 @@ fn compile_source(
         compiled.failed = true;
         compiled
             .problems
-            .push(no_workspace_problem(name, directory));
+            .push(no_workspace_problem(name, &directory_name));
 
         return Ok(());
     };
@@ -270,6 +288,7 @@ fn compile_source(
                     bundle_problem(
                         failure,
                         &format!("source '{name}', workspace.imports.{}", each.name),
+                        &FailureFiles::in_bundle(&run.config_directory, &each.name),
                     )
                 })
             }));
@@ -279,7 +298,7 @@ fn compile_source(
         WorkspaceImportsResult::Compiled(result) => result,
     };
 
-    if print_source_diagnostics(io, name, directory, &result)? {
+    if print_source_diagnostics(io, name, &directory_name, &result)? {
         compiled.failed = true;
     }
 
@@ -300,6 +319,7 @@ fn compile_source(
                 declared: api.declared.clone().unwrap_or_default(),
                 spans: api.locations.clone(),
                 located,
+                directory_name: directory_name.clone(),
             }),
         });
     }
@@ -311,30 +331,46 @@ fn compile_source(
     Ok(())
 }
 
-/// The problem of a bundle failure at `location`; the failing file is named, quoted, when the
-/// message does not already.
+/// The problem of a bundle failure at `location`; the failing file is named from the project
+/// root through `files`: a quoted mention in the message or the fix is renamed, a bare one is
+/// prose and stays, and a message that does not name the file gets it after, quoted.
 #[must_use]
-pub fn bundle_problem(failure: &BundleSourceFailure, location: &str) -> CliProblem {
-    let file = match &failure.file {
-        Some(file)
-            if !failure.message.contains(file.as_str())
-                && !failure.message.contains(&quote_text(file)) =>
-        {
-            format!(" (file {})", quote_text(file))
-        }
-        Some(_) | None => String::new(),
+pub fn bundle_problem(
+    failure: &BundleSourceFailure,
+    location: &str,
+    files: &FailureFiles<'_>,
+) -> CliProblem {
+    let Some(file) = &failure.file else {
+        return located_problem(
+            failure.code.as_str(),
+            failure.message.clone(),
+            &failure.fix,
+            location.to_owned(),
+        );
     };
+    let named = files.name_of(file);
+    let message =
+        if failure.message.contains(file.as_str()) || failure.message.contains(&quote_text(file)) {
+            renamed_quoted_file(&failure.message, file, &named)
+        } else {
+            format!("{} (file {})", failure.message, quote_text(&named))
+        };
 
     located_problem(
         failure.code.as_str(),
-        format!("{}{file}", failure.message),
-        &failure.fix,
+        message,
+        &renamed_quoted_file(&failure.fix, file, &named),
         location.to_owned(),
     )
 }
 
-/// Prints a compiled source's diagnostics on stderr under the source's name; true when one is an
-/// error.
+/// `text` with the quoted form of `file` replaced by the quoted form of `named`.
+fn renamed_quoted_file(text: &str, file: &str, named: &str) -> String {
+    text.replace(&quote_text(file), &quote_text(named))
+}
+
+/// Prints a compiled source's diagnostics on stderr under the source's name, their files named
+/// from the project root under `directory_name`; true when one is an error.
 ///
 /// # Errors
 ///
@@ -342,23 +378,29 @@ pub fn bundle_problem(failure: &BundleSourceFailure, location: &str) -> CliProbl
 pub fn print_source_diagnostics(
     io: &mut dyn CliIo,
     name: &str,
-    directory: &Utf8Path,
+    directory_name: &str,
     result: &PipelineResult,
 ) -> Result<bool, GenerateError> {
     let files = &result.source_files;
     let mut printed = vec![printed_diagnostics(
         &result.diagnostics,
-        &files
-            .locations(&result.locations)
-            .map_err(|error| InternalError::new(error.to_string()))?,
+        &project_locations(
+            &files
+                .locations(&result.locations)
+                .map_err(|error| InternalError::new(error.to_string()))?,
+            directory_name,
+        ),
     )];
 
     for api in &result.apis {
         printed.push(printed_diagnostics(
             &api.diagnostics,
-            &files
-                .locations(&api.locations)
-                .map_err(|error| InternalError::new(error.to_string()))?,
+            &project_locations(
+                &files
+                    .locations(&api.locations)
+                    .map_err(|error| InternalError::new(error.to_string()))?,
+                directory_name,
+            ),
         ));
     }
 
@@ -366,7 +408,7 @@ pub fn print_source_diagnostics(
 
     if !printed.is_empty() {
         io.stderr(&format!(
-            "In source '{name}' ({directory}):\n{}\n",
+            "In source '{name}' ({directory_name}):\n{}\n",
             printed.join("\n")
         ));
     }
@@ -406,21 +448,28 @@ mod tests {
 
     #[test]
     fn a_failing_file_the_message_does_not_name_is_added_quoted_and_inert() {
+        let project = Utf8Path::new("/work/app");
         let problem = bundle_problem(
             &failure_in("sources/a\u{1b}[2Jb", "It failed."),
             "source 's'",
+            &FailureFiles::in_bundle(project, "s"),
         );
 
-        assert_eq!(problem.message, "It failed. (file 'sources/a\\u001B[2Jb')");
+        assert_eq!(
+            problem.message,
+            "It failed. (file 's/sources/a\\u001B[2Jb')"
+        );
     }
 
     #[test]
-    fn a_failing_file_the_message_quotes_is_not_added_again() {
+    fn a_failing_file_the_message_quotes_is_renamed_not_added_again() {
+        let project = Utf8Path::new("/work/app");
         let problem = bundle_problem(
             &failure_in("sources/a\u{1b}b", "The file 'sources/a\\u001Bb' failed."),
             "source 's'",
+            &FailureFiles::in_bundle(project, "s"),
         );
 
-        assert_eq!(problem.message, "The file 'sources/a\\u001Bb' failed.");
+        assert_eq!(problem.message, "The file 's/sources/a\\u001Bb' failed.");
     }
 }

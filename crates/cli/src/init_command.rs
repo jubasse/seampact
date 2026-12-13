@@ -8,14 +8,14 @@ use camino::{Utf8Path, Utf8PathBuf};
 use seampact_bundle_fetch::{LocalSourcePolicy, local_source_policy, local_source_refusal_reason};
 use seampact_cli_config::CliIo;
 use seampact_cli_config::{CliProblem, RootDiscovery, find_root_config, is_path_taken};
-use seampact_cli_config::{located_problem, unlocated_problem};
+use seampact_cli_config::{display_path, located_problem, unlocated_problem};
 use seampact_editor_schemas::DEFAULT_EDITOR_SCHEMAS_DIRECTORY;
 use seampact_generate::run_environment;
 use seampact_paths::RelativeOutputPath;
 use seampact_paths::node_path;
 
 use crate::compile_command::{CompileOutputs, EditorSchemasMode, compile_command};
-use crate::config_location::{APP_CONFIG_FILE_NAME, ConfigLocation, config_location, display_path};
+use crate::config_location::{APP_CONFIG_FILE_NAME, ConfigLocation, config_location};
 use crate::git_ignore::{GitIgnoreChange, git_ignore_with_entries};
 use crate::init_modelines::init_modelines;
 use crate::init_starter::{

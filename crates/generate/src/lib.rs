@@ -13,6 +13,7 @@ mod entry_generation;
 mod entry_links;
 mod error;
 mod exclusive_base_paths;
+mod failure_files;
 mod filter_operations;
 mod framework_docs;
 mod framework_route_check;
@@ -26,6 +27,7 @@ mod native_docs_document;
 mod output_namespaces;
 mod planned_document;
 mod planned_entry;
+mod project_locations;
 mod psr4_namespaces;
 mod refusal_problem;
 mod run_preparation;
@@ -38,8 +40,8 @@ mod write_plan;
 pub use api_refs::{add_qualify_fix, entry_api_refs, sources_holding_refs, used_sources};
 pub use app_plan::AppPlan;
 pub use compile_sources::{
-    CompiledApi, bundle_problem, compile_sources, no_workspace_problem, print_source_diagnostics,
-    run_environment,
+    CompiledApi, LintInput, bundle_problem, compile_sources, no_workspace_problem,
+    print_source_diagnostics, run_environment,
 };
 pub use contract_position::origin_position;
 pub use emitted_app_document::EmittedAppDocument;
@@ -49,9 +51,11 @@ pub use entry_links::{
     unprovided_kind_problems,
 };
 pub use error::GenerateError;
+pub use failure_files::FailureFiles;
 pub use framework_route_check::unread_framework_route_key_problems;
 pub use generated_output::GeneratedOutput;
 pub use local_bundle::LocalBundles;
+pub use project_locations::project_locations;
 pub use run_preparation::{PlanInputs, RunConfigLocation, prepare_run};
 pub use source_reader::source_reader;
 pub use stop::Stop;

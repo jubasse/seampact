@@ -30,7 +30,7 @@ src/run_cli.rs#listed	packages/core/cli/src/run-cli.ts#listed
 -	packages/core/cli/src/error-code.ts#errorCode	skip: the Rust readers match std::io::ErrorKind
 -	packages/core/cli/src/is-record.ts#isRecord	skip: the Rust readers match JsonValue::Object and YamlKind::Mapping
 src/config_location.rs#config_location	packages/core/cli/src/commands/config-location.ts#configLocation
-src/config_location.rs#display_path	packages/core/cli/src/commands/config-location.ts#displayPath
+-	packages/core/cli/src/commands/config-location.ts#displayPath	merged: ../cli-config/src/display_path.rs#display_path
 -	packages/core/cli/src/commands/workspace-api-names.ts#sourceEntryFile	merged: ../generate/src/workspace_api_names.rs#source_entry_file
 -	packages/core/cli/src/commands/workspace-api-names.ts#workspaceApiNames	merged: ../generate/src/workspace_api_names.rs#workspace_api_names
 -	packages/core/cli/src/commands/workspace-api-names.ts#singleApiName	merged: ../generate/src/workspace_api_names.rs#single_api_name

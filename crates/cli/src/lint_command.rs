@@ -74,6 +74,7 @@ pub(crate) fn lint_command(location: &ConfigLocation, io: &mut dyn CliIo) -> Res
             locations: &input.spans,
             source_files,
         })?;
+        let located = input.project_located();
         let error_count = diagnostics.iter().filter(|each| is_error(each)).count();
 
         errors += error_count;
@@ -84,7 +85,7 @@ pub(crate) fn lint_command(location: &ConfigLocation, io: &mut dyn CliIo) -> Res
                 "In source '{}', api '{}':\n{}\n",
                 each.source,
                 each.api,
-                print_diagnostics(&diagnostics, &input.located)
+                print_diagnostics(&diagnostics, &located)
             ));
         }
     }
