@@ -8,7 +8,6 @@ import java.io.InputStream;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
-import java.util.zip.GZIPInputStream;
 import java.util.zip.InflaterInputStream;
 
 /**
@@ -55,7 +54,7 @@ final class BodyReader {
         if (coding == null || coding.isBlank() || IDENTITY.equalsIgnoreCase(coding.trim())) return sent;
 
         InputStream decoded = switch (coding.trim().toLowerCase(Locale.ROOT)) {
-            case GZIP -> gzipStream(sent);
+            case GZIP -> new GzipMembersInputStream(sent);
             case DEFLATE -> new InflaterInputStream(new ByteArrayInputStream(sent));
             default -> throw new BodyRefusedException(Refused.UNSUPPORTED_CODING);
         };
@@ -75,14 +74,6 @@ final class BodyReader {
         if (codings.size() > 1) throw new BodyRefusedException(Refused.UNSUPPORTED_CODING);
 
         return codings.isEmpty() ? null : codings.get(0);
-    }
-
-    private static InputStream gzipStream(byte[] sent) throws BodyRefusedException {
-        try {
-            return new GZIPInputStream(new ByteArrayInputStream(sent));
-        } catch (IOException corrupt) {
-            throw new BodyRefusedException(Refused.CORRUPT);
-        }
     }
 
     private static byte[] readBounded(InputStream input, long limitBytes) throws IOException, BodyRefusedException {
