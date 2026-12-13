@@ -8,7 +8,7 @@ use indexmap::IndexMap;
 use seampact_code_model::{
     NameCase, NameClaims, PYTHON, endpoints_owner, identifier_of, split_wire_name,
 };
-use seampact_family_python::{CredentialsNames, identity_credentials};
+use seampact_family_python::{CredentialsNames, claimed_identifier, identity_credentials};
 use seampact_ir::{ContractIr, ErrorCode, Operation};
 use seampact_naming::Role;
 use seampact_plan::server_forms::{KeptForms, Refusals, handler_headers};
@@ -247,20 +247,4 @@ fn operation_names(
         owner,
         responses,
     })
-}
-
-// The identifier of `segments` in `role`, claimed for `claimant`.
-fn claimed_identifier(
-    claims: &mut NameClaims,
-    segments: &[String],
-    role: Role,
-    claimant: &str,
-    at: &IrLocation,
-    refusals: &mut Refusals,
-) -> Result<String, TargetFailure> {
-    let class_name = identifier_of(&PYTHON, segments, role, None)?;
-
-    claims.claim(&class_name, claimant, at, refusals);
-
-    Ok(class_name)
 }

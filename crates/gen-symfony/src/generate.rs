@@ -16,10 +16,7 @@ use seampact_family_php::{
 };
 use seampact_ir::{Access, ContractIr};
 use seampact_plan::server_forms::{Refusals, handler_form_warnings, refuse_restricted_sort_keys};
-use seampact_target::{
-    FrameworkRouteAllowance, FrameworkRouteCheck, Generated, GeneratedFile, IrLocation, Refusal,
-    Refused, TargetFailure,
-};
+use seampact_target::{Generated, GeneratedFile, IrLocation, Refusal, Refused, TargetFailure};
 
 use crate::convention::{ClassRole, plan_loader_routes};
 use crate::flavour::{FlavourClaim, FlavourInput, GeneratedClass, SymfonyFlavour};
@@ -117,7 +114,7 @@ pub fn generate_with_flavour<Claimed>(
         kept: &input.plan.kept,
         layout: &names.layout,
         names: &boundary_names_of(ir, &names, &operations)?,
-        framework_routes: allowed_framework_routes(generate.framework_routes),
+        framework_routes: generate.framework_routes.allowed_routes(),
         framework_route_scope: framework_route_scope_of(generate.framework_routes),
         mount: generate.mount,
     })?);
@@ -256,13 +253,6 @@ fn printed_files(
     files.sort_by(|first, second| first.path.cmp(&second.path));
 
     Ok(files)
-}
-
-fn allowed_framework_routes(check: &FrameworkRouteCheck) -> &[FrameworkRouteAllowance] {
-    match check {
-        FrameworkRouteCheck::On { allowed, .. } => allowed,
-        FrameworkRouteCheck::Off => &[],
-    }
 }
 
 // The names the boundary runtime reads of the target: the contract class, the route loader that

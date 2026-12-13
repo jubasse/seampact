@@ -62,7 +62,7 @@ pub use placement_parts::{
     runtime_name, text_expression, typed_parameter, typing_final_declaration,
 };
 pub use pydantic_forms::refuse_unserved_forms;
-pub use pydantic_layout::api_layout;
+pub use pydantic_layout::{api_layout, claimed_identifier};
 pub use pydantic_models::{PYDANTIC_MAJOR, PYDANTIC_PACKAGE, RulesMode, pydantic_schemas_module};
 pub use python_artefacts::{
     BootCheckSwitches, FrameworkRoutesCheck, HooksCheck, PYTHON_SERVER_ARTEFACTS,

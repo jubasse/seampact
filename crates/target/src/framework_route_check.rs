@@ -57,6 +57,15 @@ impl FrameworkRouteCheck {
         scope: FrameworkRouteScope::Contract,
         origin: RouteCheckOrigin::Default,
     };
+
+    /// The routes the check lets through outside the contract; none when the check is off.
+    #[must_use]
+    pub fn allowed_routes(&self) -> &[FrameworkRouteAllowance] {
+        match self {
+            Self::On { allowed, .. } => allowed,
+            Self::Off => &[],
+        }
+    }
 }
 
 /// The TypeScript's shape: `{ "status": "on", "allowed", "scope", "written"?: true }` or
@@ -137,5 +146,28 @@ impl HookBootCheck {
             Self::Warn => "warn",
             Self::Off => "off",
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn allowed_routes_are_the_allow_list_of_an_on_check_and_none_when_off() {
+        let allowance = FrameworkRouteAllowance {
+            method: None,
+            path: "/admin/**".to_owned(),
+            reason: "admin".to_owned(),
+        };
+        let on = FrameworkRouteCheck::On {
+            allowed: vec![allowance.clone()],
+            scope: FrameworkRouteScope::Contract,
+            origin: RouteCheckOrigin::Written,
+        };
+
+        assert_eq!(on.allowed_routes(), [allowance]);
+        assert_eq!(FrameworkRouteCheck::Off.allowed_routes(), []);
+        assert_eq!(FrameworkRouteCheck::DEFAULT.allowed_routes(), []);
     }
 }

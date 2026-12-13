@@ -13,8 +13,7 @@ use seampact_family_python::{
     ABC_ALIAS, TYPING_ALIAS, class_declaration, constant, generic, module_import, tuple_literal,
 };
 use seampact_target::{
-    FrameworkRouteAllowance, FrameworkRouteCheck, PythonFrameworkSupport,
-    PythonTargetCompatibility, PythonVersionUnit,
+    FrameworkRouteAllowance, PythonFrameworkSupport, PythonTargetCompatibility, PythonVersionUnit,
 };
 
 use crate::target_options::RunTimeOption;
@@ -87,15 +86,6 @@ pub struct BoundaryInput<'run> {
     pub settings_module: Option<&'run str>,
     /// The package and major of the generated models, when the target has them.
     pub model_framework: Option<ModelFramework<'run>>,
-}
-
-/// The routes the entry's `frameworkRoutes` check lets through; none when the check is off.
-#[must_use]
-pub fn allowed_framework_routes(check: &FrameworkRouteCheck) -> Vec<FrameworkRouteAllowance> {
-    match check {
-        FrameworkRouteCheck::On { allowed, .. } => allowed.clone(),
-        FrameworkRouteCheck::Off => Vec::new(),
-    }
 }
 
 /// The `django` module of `input`'s api.

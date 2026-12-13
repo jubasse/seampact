@@ -7,7 +7,7 @@
 //! The artefact switches arrive parsed, as an [`ArtefactSet`] over the target's declarations:
 //! the app config refuses an artefact the target does not declare before the target runs, so the
 //! 1.x refusal of an unknown switch has no counterpart here. The target declares
-//! [`BOOT_CHECK_ARTEFACT`], [`ACCESS_HOOKS_ARTEFACT`] and [`ROUTE_HELPERS_ARTEFACT`] on by
+//! [`BOOT_CHECK_ARTEFACT`], [`ACCESS_HOOKS_ARTEFACT`](seampact_target::ACCESS_HOOKS_ARTEFACT) and [`ROUTE_HELPERS_ARTEFACT`] on by
 //! default, so a switch in the other state is a switch the entry wrote.
 
 use seampact_code_model::Expression;
@@ -17,8 +17,8 @@ use seampact_plan::refusal_code::{OPTIONS_FRAMEWORK_ETAG_INVALID, OPTIONS_RESPON
 use seampact_plan::server_forms::{Delivery, Refusals, refuse_native_access};
 use seampact_plan::target_options::{EnumeratedOption, FrameworkEtagMode, ResponsesMode};
 use seampact_target::{
-    ACCESS_HOOKS_ARTEFACT, ArtefactSet, BOOT_CHECK_ARTEFACT, FrameworkRouteCheck, HookBootCheck,
-    ROUTE_HELPERS_ARTEFACT, TargetId, refusal_code as target_refusal_code,
+    ArtefactSet, BOOT_CHECK_ARTEFACT, FrameworkRouteCheck, HookBootCheck, ROUTE_HELPERS_ARTEFACT,
+    TargetId, refusal_code as target_refusal_code,
 };
 
 /// The refusal code of a naming option, which a Django target does not take.

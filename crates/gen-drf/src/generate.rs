@@ -8,8 +8,8 @@ use indexmap::IndexMap;
 use seampact_code_model::{Expression, SourceFile};
 use seampact_diagnostics::InternalError;
 use seampact_family_django::{
-    BoundaryBase, BoundaryInput, SETTINGS_MODULE, SettingsKey, allowed_framework_routes,
-    boundary_module, contract_paths, routes_named_by_path, settings_module, urls_module,
+    BoundaryBase, BoundaryInput, SETTINGS_MODULE, SettingsKey, boundary_module, contract_paths,
+    routes_named_by_path, settings_module, urls_module,
 };
 use seampact_family_python::{
     ContractModuleInput, NAMES_REGISTERED, PythonGenerateInput, RUNTIME_VERSION, api_names,
@@ -176,7 +176,7 @@ fn boundary_file(
             .iter()
             .find(|row| row.package == COMPATIBILITY_PACKAGE),
         allow_untested: &[],
-        framework_routes: &allowed_framework_routes(framework_routes),
+        framework_routes: framework_routes.allowed_routes(),
         base: BOUNDARY_BASE,
         settings_module: Some(SETTINGS_MODULE),
         model_framework: None,

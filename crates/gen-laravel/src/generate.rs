@@ -16,10 +16,7 @@ use seampact_family_php::{
 };
 use seampact_ir::{ContractIr, Operation};
 use seampact_plan::server_forms::{Refusals, handler_form_warnings, refuse_restricted_sort_keys};
-use seampact_target::{
-    FrameworkRouteAllowance, FrameworkRouteCheck, Generated, GeneratedFile, IrLocation, Refusal,
-    Refused, TargetFailure,
-};
+use seampact_target::{Generated, GeneratedFile, IrLocation, Refusal, Refused, TargetFailure};
 
 use crate::convention::{
     ClassRole, LaravelOptions, RouteAction, RoutePlan, RoutesForm, plan_route,
@@ -89,7 +86,7 @@ pub(crate) fn generate_laravel(input: &PhpGenerateInput<'_>) -> Result<Generated
 
     classes.extend(endpoints_declarations(ir, &input.plan.kept, &names)?);
 
-    let framework_routes = allowed_framework_routes(generate.framework_routes);
+    let framework_routes = generate.framework_routes.allowed_routes();
     let boundary_names = boundary_names_of(ir, &names)?;
 
     classes.push(contract_class_declaration(&ContractClassInput {
@@ -263,13 +260,6 @@ fn class_file(
         path,
         contents: print_source_file(&file.source_file(declaration), rules),
     })
-}
-
-fn allowed_framework_routes(check: &FrameworkRouteCheck) -> &[FrameworkRouteAllowance] {
-    match check {
-        FrameworkRouteCheck::On { allowed, .. } => allowed,
-        FrameworkRouteCheck::Off => &[],
-    }
 }
 
 // The names the boundary runtime reads of the target: the contract and route table classes,
