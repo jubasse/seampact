@@ -570,9 +570,23 @@ function compressedBody(
 
   if (!headers.has(CONTENT_ENCODING_HEADER)) headers.set(CONTENT_ENCODING_HEADER, request.compress);
 
-  const compressed = gzipSync(body);
+  const members = splitIntoMembers(body, request.compressedMembers ?? 1).map((part) =>
+    gzipSync(part),
+  );
+  const compressed = Buffer.concat([...members, Buffer.from(request.trailingText ?? "")]);
 
   return compressed.subarray(0, compressed.byteLength - (request.cutCompressedBytes ?? 0));
+}
+
+function splitIntoMembers(body: string, memberCount: number): string[] {
+  const partLength = Math.ceil(body.length / memberCount);
+  const parts: string[] = [];
+
+  for (let start = 0; start < body.length; start += partLength) {
+    parts.push(body.slice(start, start + partLength));
+  }
+
+  return parts;
 }
 
 function queryOf(

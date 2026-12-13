@@ -276,6 +276,18 @@ describe("parseSuiteCase", () => {
       "at '/steps/0/request/cutCompressedBytes': `cutCompressedBytes` needs `compress`",
     ],
     [
+      "several members without a compression",
+      minimalCase({
+        steps: [
+          {
+            request: { method: "POST", path: "/", bodyText: "{}", compressedMembers: 2 },
+            expect: { status: 400 },
+          },
+        ],
+      }),
+      "at '/steps/0/request/compressedMembers': `compressedMembers` needs `compress`",
+    ],
+    [
       "a negative signature age",
       minimalCase({
         steps: [

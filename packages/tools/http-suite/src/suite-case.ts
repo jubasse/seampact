@@ -63,7 +63,9 @@ export interface RequestSignature {
  * `content-type: application/json` unless `headers` names another content type; `bodyText` is sent as written,
  * for a body that is not valid JSON, with the same default content type. `compress` sends the body compressed in
  * that coding, with `content-encoding` naming it unless `headers` names another; `cutCompressedBytes` then drops that
- * many bytes from the end of the compressed body, a stream cut before its end.
+ * many bytes from the end of the compressed body, a stream cut before its end; `compressedMembers` splits the body
+ * text into that many parts (2 or more), each compressed as its own member of one stream; `trailingText` is appended
+ * after the compressed body, bytes that start no member.
  */
 export interface StepRequest {
   readonly method: string;
@@ -74,6 +76,8 @@ export interface StepRequest {
   readonly bodyText?: string;
   readonly compress?: BodyCoding;
   readonly cutCompressedBytes?: number;
+  readonly compressedMembers?: number;
+  readonly trailingText?: string;
   readonly sign?: RequestSignature;
 }
 
@@ -247,6 +251,8 @@ const REQUEST_MEMBERS = [
   "bodyText",
   "compress",
   "cutCompressedBytes",
+  "compressedMembers",
+  "trailingText",
   "sign",
 ];
 const SIGN_MEMBERS = ["scheme", "header", "secret", "ageSeconds"];
@@ -568,6 +574,14 @@ function readRequest(reader: JsonReader, value: unknown, pointer: string): StepR
     reader.fail(`${pointer}/cutCompressedBytes`, "`cutCompressedBytes` needs `compress`");
   }
 
+  if (object.compressedMembers !== undefined && object.compress === undefined) {
+    reader.fail(`${pointer}/compressedMembers`, "`compressedMembers` needs `compress`");
+  }
+
+  if (object.trailingText !== undefined && object.compress === undefined) {
+    reader.fail(`${pointer}/trailingText`, "`trailingText` needs `compress`");
+  }
+
   return {
     method: patternAt(reader, object.method, `${pointer}/method`, HTTP_METHOD),
     path,
@@ -593,6 +607,18 @@ function readRequest(reader: JsonReader, value: unknown, pointer: string): StepR
             `${pointer}/cutCompressedBytes`,
           ),
         }),
+    ...(object.compressedMembers === undefined
+      ? {}
+      : {
+          compressedMembers: memberCountAt(
+            reader,
+            object.compressedMembers,
+            `${pointer}/compressedMembers`,
+          ),
+        }),
+    ...(object.trailingText === undefined
+      ? {}
+      : { trailingText: stringAt(reader, object.trailingText, `${pointer}/trailingText`) }),
     ...(object.sign === undefined
       ? {}
       : { sign: readSignature(reader, object.sign, `${pointer}/sign`) }),
@@ -602,6 +628,14 @@ function readRequest(reader: JsonReader, value: unknown, pointer: string): StepR
 function cutBytesAt(reader: JsonReader, value: unknown, pointer: string): number {
   if (!Number.isInteger(value) || Number(value) < 1) {
     reader.fail(pointer, "`cutCompressedBytes` is a whole number of bytes, 1 or more");
+  }
+
+  return Number(value);
+}
+
+function memberCountAt(reader: JsonReader, value: unknown, pointer: string): number {
+  if (!Number.isInteger(value) || Number(value) < 2) {
+    reader.fail(pointer, "`compressedMembers` is a whole number of members, 2 or more");
   }
 
   return Number(value);
