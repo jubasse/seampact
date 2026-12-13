@@ -24,6 +24,7 @@ final class FormStepsTest extends TestCase
         'headers.x-trace' => ['Required' => 'required'],
         'query.limit' => ['Integer' => 'type'],
         'path.channelId' => ['Uuid' => 'format'],
+        'body.task~1title' => ['Required' => 'required'],
     ];
 
     public function testAFailedRuleAtDepthIsMappedToItsPointerAndContractRuleName(): void
@@ -92,6 +93,13 @@ final class FormStepsTest extends TestCase
         $tree->record('body.' . InputTree::escape('a.b/c'), 'type');
 
         self::assertSame([['in' => 'body', 'pointer' => '/a.b~1c', 'rule' => 'type']], self::issues([], $tree));
+    }
+
+    public function testALaravelRuleFailedOnAKeyWithADotIsMappedToThatOneKey(): void
+    {
+        $issues = self::issues(['body.task~1title' => ['Required' => []]]);
+
+        self::assertSame([['in' => 'body', 'pointer' => '/task.title', 'rule' => 'required']], $issues);
     }
 
     public function testNoMoreThanTheCapIsRendered(): void
