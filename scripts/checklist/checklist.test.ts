@@ -854,8 +854,8 @@ describe("checklist release scope", () => {
       expect(releaseGateTargets(item("CHK-004"), ITEMS_DEFERRED)).toContain("axios");
     });
 
-    it("gives the input rules case one id on the Node and PHP servers, in the checklist and the case", () => {
-      const nodeAndPhp = [
+    it("gives the input rules case one id on the Node, PHP and Spring servers, in the checklist and the case", () => {
+      const deliveredTargets = [
         "adonis",
         "express",
         "fastify",
@@ -863,6 +863,7 @@ describe("checklist release scope", () => {
         "laravel",
         "nestjs",
         "nextjs",
+        "spring-boot",
         "symfony",
       ];
       const inputRules = parseSuiteCase(
@@ -872,11 +873,10 @@ describe("checklist release scope", () => {
         "input-rules",
       );
 
-      expect(expandTargets(item("CHK-190").targets)).toEqual(nodeAndPhp);
+      expect(expandTargets(item("CHK-190").targets)).toEqual(deliveredTargets);
       expect(inputRules.checks).toEqual([
-        { id: "CHK-190", targets: expect.arrayContaining(nodeAndPhp) },
+        { id: "CHK-190", targets: expect.arrayContaining(deliveredTargets) },
       ]);
-      expect(checkIdsForTarget(inputRules.checks, "spring-boot")).toEqual([]);
     });
   });
 
