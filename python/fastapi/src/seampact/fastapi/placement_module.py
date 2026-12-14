@@ -83,7 +83,7 @@ def placement_module(
             ]
         )
 
-    module.add_block(_bind(ir, layout, proof_models, routes))
+    module.add_block(_bind(ir, layout, proof_models, routes, options))
 
     return module.text()
 
@@ -211,7 +211,11 @@ def _handler_factories(layout: ApiLayout) -> list[str]:
 
 
 def _bind(
-    ir: ContractIR, layout: ApiLayout, proof_models: Mapping[str, str], routes: Sequence[RouteEntry]
+    ir: ContractIR,
+    layout: ApiLayout,
+    proof_models: Mapping[str, str],
+    routes: Sequence[RouteEntry],
+    options: FastApiOptions,
 ) -> list[str]:
     def factories(hook: str) -> str:
         return f"{_ABC}.Mapping[str, {_RUNTIME}.Factory[{_HOOKS}.{hook}]] | None = None"
@@ -230,6 +234,7 @@ def _bind(
         "body_validation: bool | None = None",
         f"operations: {_ABC}.Mapping[str, {_RUNTIME}.OperationSettings] | None = None",
         "public_origin: str | None = None",
+        *([f"input_rules: {_RUNTIME}.InputRules | None = None"] if options.input_rules else []),
     ]
     head = [
         *bracketed("", f"def {layout.bind_function}", parameters, " -> None:"),
@@ -263,6 +268,7 @@ def _bind(
         f"{INDENT * 2}app=app,",
         *bracketed(INDENT * 2, f"hooks={_RUNTIME}.HookFactories", hooks, ","),
         *bracketed(INDENT * 2, f"settings={_RUNTIME}.RunSettings", settings, ","),
+        *([f"{INDENT * 2}input_rules=input_rules or {{}},"] if options.input_rules else []),
         f"{INDENT})",
         "",
         *lines,

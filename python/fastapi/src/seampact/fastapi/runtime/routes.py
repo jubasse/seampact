@@ -225,9 +225,8 @@ def _input_dependency(
     builder: InputBuilder,
     rules: PydanticOperationRules | None,
 ) -> Callable[..., Awaitable[object]]:
+    """Steps 6 to 8b on the boundary's decoded tree; without the access mark for its own operation it fails closed."""
     rules_step = None if rules is None else _rules_step(binding, rules)
-
-    """Steps 6 to 8 on the boundary's decoded tree; without the access mark for its own operation it fails closed."""
 
     async def contract_input(request: fastapi.Request, admitted: Annotated[None, fastapi.Depends(access)]) -> object:
         state = state_of(request.scope, binding.api)

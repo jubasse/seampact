@@ -58,6 +58,7 @@ def test_options_outside_the_target_are_refused_by_name(repository_root: Path) -
         "layout": "flat",
         "suffixes": {},
         "rules": "loose",
+        "inputRules": "yes",
         "catchAll": "yes",
         "routes": "file",
     }
@@ -68,9 +69,24 @@ def test_options_outside_the_target_are_refused_by_name(repository_root: Path) -
         "options.layout.unsupported",
         "options.naming.unsupported",
         "options.rules.invalid",
+        "options.inputRules.invalid",
         "options.catchAll.invalid",
         "options.unknown",
     }
+
+
+def test_an_unknown_option_is_refused_with_the_list_the_target_takes(repository_root: Path) -> None:
+    generator = FastApiGenerator()
+    ir = read_ir(json.dumps(_ir_json(repository_root)), generator.ir_support())
+
+    with pytest.raises(GenerationRefusedError) as refused:
+        generator.generate(ir, reference_entry("tasks", {"routes": "file"}))
+
+    [problem] = refused.value.problems
+    assert problem.message == (
+        "The option 'routes' is not one the fastapi target knows; it takes 'handlers', 'indent', 'rules', "
+        "'inputRules', 'responses', 'bodyValidation', 'frameworkEtag', 'catchAll'."
+    )
 
 
 def test_artefacts_the_target_does_not_take_yet_are_refused_by_name(repository_root: Path) -> None:

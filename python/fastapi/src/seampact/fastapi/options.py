@@ -1,8 +1,8 @@
 """The options and artefact switches of a fastapi target entry (ADR 0026 "Options and registration" and "What the
 shape-imposing features turn off with"), each unknown key or value outside its set refused by name: `handlers`
-(`perResource` only), `indent` (the four spaces ruff writes), `rules`, and the run-time defaults `responses`,
-`bodyValidation`, `frameworkEtag` and `catchAll`; the naming options and `layout` are refused. The artefacts are
-`bootCheck`, `accessHooks` (`false` waits for a consumer), `routeHelpers` and `nativeDocs`."""
+(`perResource` only), `indent` (the four spaces ruff writes), `rules`, `inputRules` (off by default), and the run-time
+defaults `responses`, `bodyValidation`, `frameworkEtag` and `catchAll`; the naming options and `layout` are refused.
+The artefacts are `bootCheck`, `accessHooks` (`false` waits for a consumer), `routeHelpers` and `nativeDocs`."""
 
 from collections.abc import Mapping
 from dataclasses import dataclass
@@ -21,6 +21,7 @@ _HANDLERS: Final = "handlers"
 _PER_RESOURCE: Final = "perResource"
 _INDENT: Final = "indent"
 _RULES: Final = "rules"
+_INPUT_RULES: Final = "inputRules"
 _RESPONSES: Final = "responses"
 _BODY_VALIDATION: Final = "bodyValidation"
 _FRAMEWORK_ETAG: Final = "frameworkEtag"
@@ -31,6 +32,7 @@ _KNOWN_KEYS: Final = (
     _HANDLERS,
     _INDENT,
     _RULES,
+    _INPUT_RULES,
     _RESPONSES,
     _BODY_VALIDATION,
     _FRAMEWORK_ETAG,
@@ -38,6 +40,7 @@ _KNOWN_KEYS: Final = (
     _LAYOUT,
     *_NAMING_KEYS,
 )
+_LISTED_KEYS: Final = 8  # the keys before `layout`, which the unknown-option message names
 _BOOT_CHECK: Final = "bootCheck"
 _ACCESS_HOOKS: Final = "accessHooks"
 _ROUTE_HELPERS: Final = "routeHelpers"
@@ -52,6 +55,7 @@ _BOOT_CHECK_KEYS: Final = (_FRAMEWORK_ROUTES, _HOOKS)
 @dataclass(frozen=True, slots=True)
 class FastApiOptions:
     rules: RulesMode
+    input_rules: bool
     defaults: TargetDefaults
     boot_check: BootCheckSwitches
     route_helpers: bool
@@ -68,6 +72,7 @@ def read_options(
 
     return FastApiOptions(
         rules=values.choice(_RULES, RulesMode.NATIVE),
+        input_rules=values.flag(_INPUT_RULES, default=False),
         defaults=TargetDefaults(
             responses=values.choice(_RESPONSES, ResponsesMode.STRICT),
             body_validation=values.flag(_BODY_VALIDATION, default=False),
@@ -92,7 +97,7 @@ class _OptionValues:
                     "options.unknown",
                     key,
                     f"The option '{key}' is not one the fastapi target knows; it takes "
-                    f"'{"', '".join(_KNOWN_KEYS[:7])}'.",
+                    f"'{"', '".join(_KNOWN_KEYS[:_LISTED_KEYS])}'.",
                     f"Remove '{key}' from the target's `options`.",
                 )
 

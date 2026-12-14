@@ -89,6 +89,7 @@ def test_options_outside_the_target_are_refused_by_name(repository_root: Path) -
         "layout": "flat",
         "suffixes": {},
         "rules": "loose",
+        "inputRules": "yes",
         "views": "threads",
         "catchAll": "yes",
         "routes": "file",
@@ -100,10 +101,25 @@ def test_options_outside_the_target_are_refused_by_name(repository_root: Path) -
         "options.layout.unsupported",
         "options.naming.unsupported",
         "options.rules.invalid",
+        "options.inputRules.invalid",
         "options.views.invalid",
         "options.catchAll.invalid",
         "options.unknown",
     }
+
+
+def test_an_unknown_option_is_refused_with_the_list_the_target_takes(repository_root: Path) -> None:
+    generator = NinjaGenerator()
+    ir = read_ir(json.dumps(_ir_json(repository_root)), generator.ir_support())
+
+    with pytest.raises(GenerationRefusedError) as refused:
+        generator.generate(ir, reference_entry("tasks", {"routes": "file"}))
+
+    [problem] = refused.value.problems
+    assert problem.message == (
+        "The option 'routes' is not one the ninja target knows; it takes 'handlers', 'indent', 'rules', "
+        "'inputRules', 'views', 'responses', 'bodyValidation', 'frameworkEtag', 'catchAll'."
+    )
 
 
 def test_artefacts_the_target_does_not_take_are_refused_by_name(repository_root: Path) -> None:
