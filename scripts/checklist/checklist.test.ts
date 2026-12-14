@@ -9,7 +9,6 @@ import {
   INPUT_RULES_CASE_ID,
   inputRulesNotYetRefusal,
 } from "../../packages/tools/http-suite/src/input-rules-case.ts";
-import { checkIdsForTarget } from "../../packages/tools/http-suite/src/scoped-check.ts";
 import {
   outsideTargetsReason,
   parseSuiteCase,
