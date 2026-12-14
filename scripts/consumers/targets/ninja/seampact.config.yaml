@@ -8,6 +8,7 @@ openapi:
     full: openapi/tasks.full.yaml
 sources:
   contract: { path: contract }
+  inputRules: { path: input-rules-contract }
 targets:
   - id: tasks
     out: tasks
@@ -59,3 +60,8 @@ targets:
     use: pypi:seampact-ninja
     api: tasksSplitSort
     options: { views: sync }
+  - id: inputRules
+    out: input_rules
+    use: pypi:seampact-ninja
+    api: inputRules
+    options: { inputRules: true, views: sync }

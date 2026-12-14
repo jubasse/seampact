@@ -38,5 +38,6 @@ MIDDLEWARE = [
     "generated.tasks_responses.django.TasksResponsesBoundary",
     "generated.tasks_paging.django.TasksPagingBoundary",
     "generated.tasks_split_sort.django.TasksSplitSortBoundary",
+    "generated.input_rules.django.InputRulesBoundary",
     "django.middleware.common.CommonMiddleware",
 ]

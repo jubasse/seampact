@@ -4,6 +4,7 @@ outDir: generated
 openapi: none
 sources:
   contract: { path: contract }
+  inputRules: { path: input-rules-contract }
 targets:
   - id: tasks
     out: tasks
@@ -70,3 +71,8 @@ targets:
     options: { views: sync }
     artefacts:
       bootCheck: { frameworkRoutes: false }
+  - id: inputRules
+    out: input_rules
+    use: pypi:seampact-ninja
+    api: inputRules
+    options: { inputRules: true, views: sync }

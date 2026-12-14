@@ -15,6 +15,7 @@ from handlers import (
     TasksHandlers,
     WelcomeHandlers,
 )
+from input_rules_app import InputRulesHandlers
 from responses_handlers import MemosHandlers as ResponsesMemosHandlers
 from responses_handlers import NotesHandlers as ResponsesNotesHandlers
 from responses_handlers import ResponsesHandlers
@@ -64,6 +65,10 @@ def welcome_handlers(request: HttpRequest) -> WelcomeHandlers:
 
 def notes_handlers(request: HttpRequest) -> NotesHandlers:
     return NotesHandlers()
+
+
+def input_rules_handlers(request: HttpRequest) -> InputRulesHandlers:
+    return InputRulesHandlers()
 
 
 def responses_handlers(request: HttpRequest) -> ResponsesHandlers:
