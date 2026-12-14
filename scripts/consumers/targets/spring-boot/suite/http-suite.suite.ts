@@ -10,7 +10,6 @@ import type { ContractIR } from "../../../../../packages/core/spec/src/ir/index.
 import {
   loadSuiteCases,
   packProfileOf,
-  refusalsOf,
   reportFileOf,
   runBootSuite,
   runSuite,
@@ -23,12 +22,10 @@ import {
 } from "../../../../../packages/tools/http-suite/src/index.ts";
 import { type ConsumerBootApp, runBootProfileOnApps } from "../../../boot-apps.ts";
 import { type RunningApp, startSpringApp } from "./spring-app.ts";
-import { SPRING_SUITE_REFUSALS } from "./suite-refusals.ts";
 
 const TARGET = "spring-boot";
 const SUITE_TIMEOUT_MS = 600_000;
 const BOOT_TIMEOUT_MS = 120_000;
-const TARGET_PROFILES: readonly SuiteProfile[] = ["default", "hand-written", "boot"];
 const GOLDEN_DIRECTORY = join(import.meta.dirname, "../../../../../fixtures/golden");
 const LIST_TASKS_PATH = "/v1/channels/10000000-0000-4000-8000-000000000001/tasks";
 
@@ -89,7 +86,6 @@ function describeHttpProfile(profile: SuiteProfile): void {
         profile,
         credentials,
         cases,
-        refusals: refusalsOf(cases, SPRING_SUITE_REFUSALS),
       });
       writeSuiteReport(report, reportFileOf(reportDirectory, profile));
     }, SUITE_TIMEOUT_MS);
@@ -98,7 +94,7 @@ function describeHttpProfile(profile: SuiteProfile): void {
       await app?.close();
     });
 
-    testEachCase(cases, () => report, SPRING_SUITE_REFUSALS, test);
+    testEachCase(cases, () => report, {}, test);
   });
 }
 
@@ -113,10 +109,6 @@ function describePackProfile(pack: string, packJarPath: string): void {
     [packGoldenIr(pack, "tasks"), packGoldenIr(pack, "tasksService")],
     `@seampact/${pack}`,
   );
-  const refusals = {
-    ...profile.refusals,
-    ...refusalsOf(profile.cases, SPRING_SUITE_REFUSALS),
-  };
 
   describe(`http suite, ${profile.profile} profile`, () => {
     let app: RunningApp | undefined;
@@ -131,7 +123,7 @@ function describePackProfile(pack: string, packJarPath: string): void {
         credentials,
         cases: profile.cases,
         reader: profile.reader,
-        refusals,
+        refusals: profile.refusals,
       });
       writeSuiteReport(report, reportFileOf(reportDirectory, profile.profile));
     }, SUITE_TIMEOUT_MS);
@@ -140,7 +132,7 @@ function describePackProfile(pack: string, packJarPath: string): void {
       await app?.close();
     });
 
-    testEachCase(profile.cases, () => report, refusals, test);
+    testEachCase(profile.cases, () => report, profile.refusals, test);
   });
 }
 
@@ -192,7 +184,7 @@ describe("under responses: warn, a handler's null page", () => {
 
 // A variant built from another app config boots that config's jar (`boot-apps.ts`); the other cases boot the first.
 function runBootProfile(cases: readonly SuiteCase[]): Promise<SuiteReport> {
-  return runBootProfileOnApps(TARGET, cases, SPRING_SUITE_REFUSALS, (app, appCases, refusals) =>
+  return runBootProfileOnApps(TARGET, cases, {}, (app, appCases, refusals) =>
     runBootSuite({
       target: TARGET,
       cases: appCases,
@@ -239,13 +231,5 @@ describe("http suite, boot profile", () => {
     writeSuiteReport(report, reportFileOf(reportDirectory, "boot"));
   }, SUITE_TIMEOUT_MS);
 
-  testEachCase(cases, () => report, SPRING_SUITE_REFUSALS, test);
-});
-
-test("every refusal names a case of a profile the target runs", () => {
-  const caseIds = new Set(
-    TARGET_PROFILES.flatMap((profile) => loadSuiteCases(profile).map((suiteCase) => suiteCase.id)),
-  );
-
-  expect(Object.keys(SPRING_SUITE_REFUSALS).filter((id) => !caseIds.has(id))).toEqual([]);
+  testEachCase(cases, () => report, {}, test);
 });

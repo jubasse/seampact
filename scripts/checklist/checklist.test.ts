@@ -881,7 +881,7 @@ describe("checklist release scope", () => {
   });
 
   describe("a case refused by a declared deferral", () => {
-    const target = "spring-boot";
+    const target = "fastapi";
     const inputRules = parseSuiteCase(
       JSON.parse(
         readFileSync(join(REPO, "packages/tools/http-suite/cases/input-rules.json"), "utf8"),
@@ -915,7 +915,7 @@ describe("checklist release scope", () => {
     }
 
     const declaredReason = inputRulesNotYetRefusal(target, "1.2.0")[INPUT_RULES_CASE_ID] ?? "";
-    const refusedId = `${noTest("CHK-079", target)} (its suite run refused the id)`;
+    const refusedId = `${noTest("CHK-074", target)} (its suite run refused the id)`;
 
     it("no longer turns a profile id refused when the release scope declares it", () => {
       const out = runRefusing(declaredReason, { declaredDeferrals: DECLARED_DEFERRALS });
@@ -939,7 +939,7 @@ describe("checklist release scope", () => {
       const out = runRefusing(declaredReason, {
         declaredDeferrals: DECLARED_DEFERRALS.map((deferral) => ({
           ...deferral,
-          targets: ["fastapi"],
+          targets: ["drf"],
         })),
       });
 
@@ -950,7 +950,7 @@ describe("checklist release scope", () => {
       const directory = mkdtempSync(join(tmpdir(), "checklist-deferral-"));
       const citing: CaseResult = {
         ...refusedResult(inputRules, declaredReason, target),
-        checks: ["CHK-079"],
+        checks: ["CHK-074"],
       };
 
       mkdirSync(join(directory, target));
@@ -966,7 +966,6 @@ describe("checklist release scope", () => {
 
     it("holds in the repository: each declared target's consumer refuses the case with the reason", async () => {
       const refusals = {
-        "spring-boot": "spring-boot/suite/suite-refusals.ts",
         fastapi: "fastapi/suite/suite-refusals.ts",
         drf: "drf/suite/suite-refusals.ts",
         ninja: "ninja/suite/suite-refusals.ts",

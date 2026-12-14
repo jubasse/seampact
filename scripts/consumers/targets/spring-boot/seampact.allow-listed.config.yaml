@@ -4,6 +4,7 @@ outDir: build/generated/sources/seampact/main
 openapi: none
 sources:
   contract: { path: contract }
+  inputRules: { path: input-rules-contract }
 targets:
   - id: tasks
     use: io.github.jubasse:seampact-spring-boot
@@ -65,6 +66,13 @@ targets:
     use: io.github.jubasse:seampact-spring-boot
     api: tasksSplitSort
     options: { package: com.example.taskssplitsort.api, springSecurity: false }
+    frameworkRoutes:
+      - { path: "/__seampact/**", reason: "The http suite's control routes (ADR 0015); not part of the api." }
+      - { method: GET, path: /v1/unlisted, reason: "The boot variant's framework route outside the contract." }
+  - id: inputRules
+    use: io.github.jubasse:seampact-spring-boot
+    api: inputRules
+    options: { package: com.example.inputrules.api, springSecurity: false, inputRules: true }
     frameworkRoutes:
       - { path: "/__seampact/**", reason: "The http suite's control routes (ADR 0015); not part of the api." }
       - { method: GET, path: /v1/unlisted, reason: "The boot variant's framework route outside the contract." }
