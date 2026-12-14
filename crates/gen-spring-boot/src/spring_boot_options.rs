@@ -9,6 +9,7 @@ use seampact_plan::target_options::{
 };
 use seampact_target::{IrLocation, Refusal, Refused, refusal_code as target_refusal_code};
 
+use crate::input_rules_types::InputRulesMode;
 use crate::refusal_code;
 use crate::security_types::SpringSecurityMode;
 
@@ -24,13 +25,14 @@ const BODY_VALIDATION_KEY: &str = "bodyValidation";
 const FRAMEWORK_ETAG_KEY: &str = "frameworkEtag";
 const CATCH_ALL_KEY: &str = "catchAll";
 const SPRING_SECURITY_KEY: &str = "springSecurity";
+const INPUT_RULES_KEY: &str = "inputRules";
 const MATCHERS_KEY: &str = "matchers";
 const HANDLERS_KEY: &str = "handlers";
 const PER_RESOURCE: &str = "perResource";
 const NAMING_KEYS: [&str; 3] = ["suffixes", "escape", "enumCase"];
 
 /// The keys the target knows, in the order its refusal lists them.
-const KNOWN_KEYS: [&str; 12] = [
+const KNOWN_KEYS: [&str; 13] = [
     PACKAGE_KEY,
     INDENT_KEY,
     LAYOUT_KEY,
@@ -39,6 +41,7 @@ const KNOWN_KEYS: [&str; 12] = [
     FRAMEWORK_ETAG_KEY,
     CATCH_ALL_KEY,
     SPRING_SECURITY_KEY,
+    INPUT_RULES_KEY,
     HANDLERS_KEY,
     NAMING_KEYS[0],
     NAMING_KEYS[1],
@@ -142,6 +145,8 @@ pub struct SpringBootOptions {
     pub catch_all: bool,
     /// Whether the Spring Security beans are generated, and the opt-in customizer with them.
     pub spring_security: SpringSecurityMode,
+    /// Whether the input rule interfaces are written (transitional, off by default).
+    pub input_rules: InputRulesMode,
 }
 
 /// The options of a spring-boot target entry (`SpringBootOptions.parse`).
@@ -185,6 +190,7 @@ pub(crate) fn parse_spring_boot_options(
     );
     let catch_all = read_flag_option(options, CATCH_ALL_KEY, true, stringify_json, &mut refusals);
     let spring_security = read_spring_security(options, &mut refusals);
+    let input_rules = read_input_rules(options, &mut refusals);
 
     refuse_unsupported_keys(options, &mut refusals);
 
@@ -197,6 +203,7 @@ pub(crate) fn parse_spring_boot_options(
             framework_etag,
             catch_all,
             spring_security,
+            input_rules,
         }),
         _ => Err(Refused(refusals)),
     }
@@ -306,6 +313,14 @@ fn read_spring_security(options: &JsonObject, refusals: &mut Vec<Refusal>) -> Sp
     );
 
     SpringSecurityMode::Off
+}
+
+fn read_input_rules(options: &JsonObject, refusals: &mut Vec<Refusal>) -> InputRulesMode {
+    if read_flag_option(options, INPUT_RULES_KEY, false, stringify_json, refusals) {
+        InputRulesMode::On
+    } else {
+        InputRulesMode::Off
+    }
 }
 
 fn refuse_unsupported_keys(options: &JsonObject, refusals: &mut Vec<Refusal>) {

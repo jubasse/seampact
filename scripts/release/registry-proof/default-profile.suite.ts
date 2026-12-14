@@ -24,7 +24,6 @@ import {
   type RunningApp,
   startSpringApp,
 } from "../../consumers/targets/spring-boot/suite/spring-app.ts";
-import { SPRING_SUITE_REFUSALS } from "../../consumers/targets/spring-boot/suite/suite-refusals.ts";
 
 const PROFILE: SuiteProfile = "default";
 const SUITE_TIMEOUT_MS = 600_000;
@@ -39,7 +38,7 @@ interface ProofTarget {
 }
 
 const PROOF_TARGETS: Readonly<Record<string, ProofTarget>> = {
-  "spring-boot": { start: (jar) => startSpringApp(jar), refusals: SPRING_SUITE_REFUSALS },
+  "spring-boot": { start: (jar) => startSpringApp(jar), refusals: {} },
   laravel: {
     start: (appDirectory) => startLaravelApp(appDirectory),
     refusals: LARAVEL_SUITE_REFUSALS,

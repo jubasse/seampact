@@ -63,6 +63,9 @@ else
   cp -R "$repository/fixtures/reference" "$destination/contract"
 fi
 
+# The `input-rules` case's contract, the second source of every config (ADR 0028 "Tests").
+cp -R "$repository/packages/tools/http-suite/contracts/input-rules" "$destination/input-rules-contract"
+
 case "$variant" in
   allow-listed | route-check-off | hook-check-off)
     cp "$here/seampact.$variant.config.yaml" "$destination/seampact.config.yaml"

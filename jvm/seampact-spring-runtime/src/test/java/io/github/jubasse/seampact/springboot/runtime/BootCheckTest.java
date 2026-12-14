@@ -139,6 +139,50 @@ class BootCheckTest {
                 + " generates, TasksDecider for the api 'tasks'."), world.problems());
     }
 
+    record ListTasksInput() {}
+
+    interface ListTasksInputRules extends InputRules<ListTasksInput> {}
+
+    static final class ListTasksRules implements ListTasksInputRules {
+        @Override
+        public void check(ListTasksInput input, org.springframework.validation.Errors errors) {}
+    }
+
+    @Test
+    void aSingleInputRuleBeanStartsAndNoRuleBeanIsNoProblem() {
+        World with = new World();
+        with.inputRules = Map.of("listTasks", ListTasksInputRules.class);
+        with.beans.put("rules", new ListTasksRules());
+        World without = new World();
+        without.inputRules = Map.of("listTasks", ListTasksInputRules.class);
+
+        assertEquals(List.of(), with.problems());
+        assertEquals(List.of(), without.problems());
+    }
+
+    @Test
+    void twoInputRuleBeansForOneOperationAreNamedWithTheFix() {
+        World world = new World("{\"bootCheck\": {\"hooks\": \"off\"}}");
+        world.inputRules = Map.of("listTasks", ListTasksInputRules.class);
+        world.beans.put("rules", new ListTasksRules());
+        world.beans.put("rulesToo", new ListTasksRules());
+
+        assertEquals(List.of("operation 'listTasks': two input rule beans are registered (rules, rulesToo); fix: keep one bean implementing ListTasksInputRules."),
+                world.problems());
+    }
+
+    @Test
+    void anInputRuleBeanOfNoGeneratedInterfaceIsNamed() {
+        World world = new World();
+        world.beans.put("stray", new InputRules<ListTasksInput>() {
+            @Override
+            public void check(ListTasksInput input, org.springframework.validation.Errors errors) {}
+        });
+
+        assertEquals(List.of("the bean 'stray' implements InputRules but no interface an api generates for an operation, so no operation runs it;"
+                + " fix: implement the <Operation>InputRules interface of the operation whose input it checks."), world.problems());
+    }
+
     @Test
     void anIdempotentOperationNeedsExactlyOneStore() {
         World none = new World();
@@ -464,6 +508,7 @@ class BootCheckTest {
         final String table;
         RequestMappingHandlerMapping mapping = new RequestMappingHandlerMapping();
         SeampactBoundary boundary;
+        Map<String, Class<?>> inputRules = Map.of();
 
         World() {
             this("{}");
@@ -493,7 +538,7 @@ class BootCheckTest {
         void check() {
             Map<String, Class<? extends Annotation>> annotations = Map.of("listTasks", ListTasksOperation.class, "createTask", CreateTaskOperation.class);
             TasksTestBinding binding = new TasksTestBinding(Map.of()).withAnnotations(annotations)
-                    .withAuthenticateHooks(Map.of("session", SessionAuthenticate.class)).withHookTypes(TasksDecider.class, TasksScopeResolver.class);
+                    .withAuthenticateHooks(Map.of("session", SessionAuthenticate.class)).withHookTypes(TasksDecider.class, TasksScopeResolver.class).withInputRules(inputRules);
             if (mapping != null) beans.put("mapping", mapping);
             StaticListableBeanFactory factory = new StaticListableBeanFactory(beans);
             boundary = new SeampactBoundary(table, binding, factory, environment);

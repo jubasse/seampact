@@ -11,8 +11,8 @@ import tools.jackson.databind.node.MissingNode;
 
 /**
  * Steps 2 to 8 (ADR 0022 "Placement"), after Spring Security and before Spring binds any argument: it first checks
- * that the handler Spring chose carries the operation the raw path matched, then runs the access steps and step 6.
- * A refusal is written by the boundary and the handler never runs. The steps run on the `REQUEST` dispatch only; a
+ * that the handler Spring chose carries the operation the raw path matched, then runs the access steps, step 6, the
+ * idempotency claim and the app's input rules (step 8b, ADR 0028). A refusal is written by the boundary and the handler never runs. The steps run on the `REQUEST` dispatch only; a
  * contract handler reached again by a forward, an include or an error dispatch is a violation. A hook that throws is
  * the api's 500, except Spring Security's `AccessDeniedException`, which the exception resolver answers.
  */
@@ -58,6 +58,7 @@ public final class BoundaryInterceptor implements HandlerInterceptor {
             AccessSteps.run(boundary, exchange, request);
             InputStep.run(boundary, exchange, request);
             if (IdempotencyStep.begin(boundary, exchange)) return false;
+            InputRulesStep.run(boundary, exchange);
         } catch (ContractRefusal refusal) {
             boundary.writeRefusal(exchange, refusal);
             return false;

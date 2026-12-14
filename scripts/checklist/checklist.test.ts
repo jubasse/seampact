@@ -9,7 +9,6 @@ import {
   INPUT_RULES_CASE_ID,
   inputRulesNotYetRefusal,
 } from "../../packages/tools/http-suite/src/input-rules-case.ts";
-import { checkIdsForTarget } from "../../packages/tools/http-suite/src/scoped-check.ts";
 import {
   outsideTargetsReason,
   parseSuiteCase,
@@ -854,8 +853,8 @@ describe("checklist release scope", () => {
       expect(releaseGateTargets(item("CHK-004"), ITEMS_DEFERRED)).toContain("axios");
     });
 
-    it("gives the input rules case one id on the Node and PHP servers, in the checklist and the case", () => {
-      const nodeAndPhp = [
+    it("gives the input rules case one id on the Node, PHP and Spring servers, in the checklist and the case", () => {
+      const deliveredTargets = [
         "adonis",
         "express",
         "fastify",
@@ -863,6 +862,7 @@ describe("checklist release scope", () => {
         "laravel",
         "nestjs",
         "nextjs",
+        "spring-boot",
         "symfony",
       ];
       const inputRules = parseSuiteCase(
@@ -872,16 +872,15 @@ describe("checklist release scope", () => {
         "input-rules",
       );
 
-      expect(expandTargets(item("CHK-190").targets)).toEqual(nodeAndPhp);
+      expect(expandTargets(item("CHK-190").targets)).toEqual(deliveredTargets);
       expect(inputRules.checks).toEqual([
-        { id: "CHK-190", targets: expect.arrayContaining(nodeAndPhp) },
+        { id: "CHK-190", targets: expect.arrayContaining(deliveredTargets) },
       ]);
-      expect(checkIdsForTarget(inputRules.checks, "spring-boot")).toEqual([]);
     });
   });
 
   describe("a case refused by a declared deferral", () => {
-    const target = "spring-boot";
+    const target = "fastapi";
     const inputRules = parseSuiteCase(
       JSON.parse(
         readFileSync(join(REPO, "packages/tools/http-suite/cases/input-rules.json"), "utf8"),
@@ -915,7 +914,7 @@ describe("checklist release scope", () => {
     }
 
     const declaredReason = inputRulesNotYetRefusal(target, "1.2.0")[INPUT_RULES_CASE_ID] ?? "";
-    const refusedId = `${noTest("CHK-079", target)} (its suite run refused the id)`;
+    const refusedId = `${noTest("CHK-074", target)} (its suite run refused the id)`;
 
     it("no longer turns a profile id refused when the release scope declares it", () => {
       const out = runRefusing(declaredReason, { declaredDeferrals: DECLARED_DEFERRALS });
@@ -939,7 +938,7 @@ describe("checklist release scope", () => {
       const out = runRefusing(declaredReason, {
         declaredDeferrals: DECLARED_DEFERRALS.map((deferral) => ({
           ...deferral,
-          targets: ["fastapi"],
+          targets: ["drf"],
         })),
       });
 
@@ -950,7 +949,7 @@ describe("checklist release scope", () => {
       const directory = mkdtempSync(join(tmpdir(), "checklist-deferral-"));
       const citing: CaseResult = {
         ...refusedResult(inputRules, declaredReason, target),
-        checks: ["CHK-079"],
+        checks: ["CHK-074"],
       };
 
       mkdirSync(join(directory, target));
@@ -966,7 +965,6 @@ describe("checklist release scope", () => {
 
     it("holds in the repository: each declared target's consumer refuses the case with the reason", async () => {
       const refusals = {
-        "spring-boot": "spring-boot/suite/suite-refusals.ts",
         fastapi: "fastapi/suite/suite-refusals.ts",
         drf: "drf/suite/suite-refusals.ts",
         ninja: "ninja/suite/suite-refusals.ts",

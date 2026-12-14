@@ -4,6 +4,7 @@ outDir: build/generated/sources/seampact/main
 openapi: none
 sources:
   contract: { path: contract }
+  inputRules: { path: input-rules-contract }
 targets:
   - id: tasks
     use: io.github.jubasse:seampact-spring-boot
@@ -57,5 +58,11 @@ targets:
     use: io.github.jubasse:seampact-spring-boot
     api: tasksSplitSort
     options: { package: com.example.taskssplitsort.api, springSecurity: false }
+    artefacts:
+      bootCheck: { frameworkRoutes: false }
+  - id: inputRules
+    use: io.github.jubasse:seampact-spring-boot
+    api: inputRules
+    options: { package: com.example.inputrules.api, springSecurity: false, inputRules: true }
     artefacts:
       bootCheck: { frameworkRoutes: false }

@@ -24,6 +24,8 @@ const CREDENTIALS_SEGMENT: &str = "credentials";
 const AUTHENTICATE_SEGMENT: &str = "authenticate";
 const REQUEST_SEGMENT: &str = "request";
 const HOOK_SEGMENT: &str = "hook";
+const INPUT_SEGMENT: &str = "input";
+const RULES_SEGMENT: &str = "rules";
 
 /// The three packages of one api's classes.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -115,6 +117,7 @@ pub struct SpringLayout<'run> {
     error_arms: IndexMap<ErrorCode, String>,
     operation_classes: IndexMap<OperationId, OperationClasses>,
     identity_classes: IndexMap<IdentityId, IdentityRequestClasses>,
+    input_rules_classes: IndexMap<OperationId, String>,
     claimed: NameClaims,
 }
 
@@ -150,6 +153,7 @@ impl<'run> SpringLayout<'run> {
             error_arms: IndexMap::new(),
             operation_classes: IndexMap::new(),
             identity_classes: IndexMap::new(),
+            input_rules_classes: IndexMap::new(),
             claimed: NameClaims::new(NameCase::Sensitive, CodeLanguage::Java),
         };
 
@@ -233,6 +237,51 @@ impl<'run> SpringLayout<'run> {
     /// first read them.
     pub fn identities(&self) -> impl Iterator<Item = (&IdentityId, &IdentityRequestClasses)> {
         self.identity_classes.iter()
+    }
+
+    /// The input rules interface of each operation with input, once [`Self::claim_input_rules`]
+    /// ran, in operation order.
+    pub fn input_rules_classes(&self) -> impl Iterator<Item = (&str, &str)> {
+        self.input_rules_classes
+            .iter()
+            .map(|(operation_id, class)| (operation_id.as_str(), class.as_str()))
+    }
+
+    /// Claims the input rules interface of each kept operation that takes input: written only
+    /// under the `inputRules` option, so a name it takes never refuses an api that leaves it off.
+    ///
+    /// # Errors
+    ///
+    /// [`TargetFailure::Internal`] for a name the IR should not hold.
+    pub fn claim_input_rules(&mut self, refusals: &mut Refusals) -> Result<(), TargetFailure> {
+        for kept_operation in &self.kept.operations {
+            let Some(operation) = self.ir.operations.get(kept_operation.index) else {
+                continue;
+            };
+
+            if !takes_input(operation) || !self.operation_classes.contains_key(&operation.id) {
+                continue;
+            }
+
+            let at = IrLocation::operation_location(kept_operation.index, operation.id.clone())
+                .below(&["name"]);
+            let class = schema_role_class(
+                &self.packages.operations,
+                &operation.name.segments,
+                &[INPUT_SEGMENT, RULES_SEGMENT],
+            )?;
+            let claimed = self.claim(
+                class,
+                &format!("the input rules of operation '{}'", operation.id),
+                &at,
+                refusals,
+            );
+
+            self.input_rules_classes
+                .insert(operation.id.clone(), claimed);
+        }
+
+        Ok(())
     }
 
     /// The class of an identity's principal schema; `None` for an identity whose principal is not
@@ -495,6 +544,14 @@ impl<'run> SpringLayout<'run> {
             ),
         })
     }
+}
+
+// An operation with a parameter or a body: the rest has nothing for a rule to read.
+fn takes_input(operation: &Operation) -> bool {
+    operation.input.is_some()
+        || !operation.params.path.is_empty()
+        || !operation.params.query.is_empty()
+        || !operation.params.header.is_empty()
 }
 
 fn identity_request_classes(

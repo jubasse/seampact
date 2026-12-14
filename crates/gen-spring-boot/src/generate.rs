@@ -27,6 +27,7 @@ use crate::contract_table::{ContractTableSettings, contract_table_type};
 use crate::framework_docs_file::framework_docs_file;
 use crate::handler_types::{composed_annotation, endpoints_types};
 use crate::hook_types::{api_hook_types, authenticate_hook_types};
+use crate::input_rules_types::{InputRulesMode, input_rules_types};
 use crate::java_file_names::GeneratedType;
 use crate::operation_types::OperationTypes;
 use crate::response_headers_json::response_headers_json;
@@ -76,7 +77,11 @@ pub(crate) fn generate_spring_boot(
 
     let kept = spring_kept_forms(ir, planned.plan);
     let mut layout_refusals = Refusals::new(SPRING_BOOT_ID);
-    let layout = SpringLayout::new(ir, &kept, &options.package_name, &mut layout_refusals)?;
+    let mut layout = SpringLayout::new(ir, &kept, &options.package_name, &mut layout_refusals)?;
+
+    if options.input_rules == InputRulesMode::On {
+        layout.claim_input_rules(&mut layout_refusals)?;
+    }
 
     found.extend(layout_refusals.into_refusals());
 
@@ -221,6 +226,7 @@ fn boundary_types(
     let mut types = authenticate_hook_types(layout);
 
     types.extend(api_hook_types(layout));
+    types.extend(input_rules_types(layout));
     types.push(contract_table_type(
         layout,
         &table_settings(input, layout.kept()),

@@ -36,7 +36,7 @@ const inputRulesReasonOn = (target: string): string =>
 export const DECLARED_DEFERRALS: readonly DeclaredDeferral[] = [
   {
     caseId: INPUT_RULES_CASE_ID,
-    targets: ["spring-boot", "fastapi", "drf", "ninja", "api-platform"],
+    targets: ["fastapi", "drf", "ninja", "api-platform"],
     reasonOn: inputRulesReasonOn,
   },
 ];

@@ -99,6 +99,12 @@ pub fn binding_type(
         .members
         .extend(members.into_iter().map(Member::Method));
 
+    if layout.input_rules_classes().next().is_some() {
+        binding
+            .members
+            .push(Member::Method(builder.input_rules_types()));
+    }
+
     let paging = SpringPaging::new(layout.ir());
 
     if paging.uses_spring_pages(layout) {
@@ -314,6 +320,22 @@ impl BindingBuilder<'_, '_> {
         let value = self.any_class();
 
         self.entries_method("authenticateHooks", Self::string_type(), value, entries)
+    }
+
+    // The input rules interface of each operation that takes input, by operation id.
+    fn input_rules_types(&mut self) -> Method {
+        let layout = self.layout;
+        let mut entries = Vec::new();
+
+        for (operation_id, rules_class) in layout.input_rules_classes() {
+            let literal = self.class_literal(rules_class);
+
+            entries.push(self.entry(Self::text(operation_id), literal));
+        }
+
+        let value = self.any_class();
+
+        self.entries_method("inputRulesTypes", Self::string_type(), value, entries)
     }
 
     // A params schema the layout names no record for was refused while the layout was built.
