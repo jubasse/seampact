@@ -7,8 +7,8 @@
 
 use indexmap::IndexMap;
 use seampact_code_model::{
-    Argument, CallSplit, Expression, Item, Method, Modifier, SourceFile, Statement, TypeUse,
-    python_import_groups, python_local_imports,
+    Argument, CallSplit, Expression, Item, Method, Modifier, Parameter, SourceFile, Statement,
+    TypeUse, python_import_groups, python_local_imports,
 };
 use seampact_diagnostics::InternalError;
 use seampact_family_python::{
@@ -393,7 +393,7 @@ fn bind_function(input: &PlacementInput<'_>) -> Result<Method, TargetFailure> {
     let hook_parameter =
         |name: &str, hook: &str| hook_factories_parameter(RUNTIME_ALIAS, name, hook);
     let runtime_type = |member: &str| TypeUse::named(&format!("{RUNTIME_ALIAS}.{member}"));
-    let parameters = vec![
+    let mut parameters = vec![
         typed_parameter("target", runtime_type("BindTarget")),
         keyword_only_marker(),
         typed_parameter("handlers", TypeUse::named(&layout.handler_factories)),
@@ -426,6 +426,9 @@ fn bind_function(input: &PlacementInput<'_>) -> Result<Method, TargetFailure> {
         ),
         optional_parameter("public_origin", TypeUse::named("str")),
     ];
+
+    parameters.extend(input_rules_parameter(input));
+
     let hooks = call_of_runtime(
         "HookFactories",
         vec![
@@ -448,18 +451,22 @@ fn bind_function(input: &PlacementInput<'_>) -> Result<Method, TargetFailure> {
             named_argument("public_origin", name_expression("public_origin")),
         ],
     );
+    let mut binding_arguments = vec![
+        Argument::positional(name_expression(PLACEMENT_NAME)),
+        Argument::positional(name_expression(&format!("_{CONTRACT_MODULE}.CONTRACT"))),
+        Argument::positional(name_expression("target")),
+        named_argument("app", name_expression("app")),
+        named_argument("hooks", hooks),
+        named_argument("settings", settings),
+    ];
+
+    binding_arguments.extend(input_rules_argument(input));
+
     let binding = Statement::Assign {
         target: name_expression("binding"),
         value: Expression::SplitCall {
             callee: Box::new(runtime("api_binding")),
-            arguments: vec![
-                Argument::positional(name_expression(PLACEMENT_NAME)),
-                Argument::positional(name_expression(&format!("_{CONTRACT_MODULE}.CONTRACT"))),
-                Argument::positional(name_expression("target")),
-                named_argument("app", name_expression("app")),
-                named_argument("hooks", hooks),
-                named_argument("settings", settings),
-            ],
+            arguments: binding_arguments,
             split: CallSplit::Explode,
         },
     };
@@ -485,6 +492,24 @@ fn bind_function(input: &PlacementInput<'_>) -> Result<Method, TargetFailure> {
         body: Some(body),
         ..Method::new(layout.bind_function.clone())
     })
+}
+
+// With `inputRules`, the keyword `bind_<api>()` takes the app's input rules through.
+fn input_rules_parameter(input: &PlacementInput<'_>) -> Option<Parameter> {
+    input.options.input_rules.then(|| {
+        optional_parameter(
+            "input_rules",
+            TypeUse::named(&format!("{RUNTIME_ALIAS}.InputRules")),
+        )
+    })
+}
+
+// With `inputRules`, the rules `bind_<api>()` hands to `api_binding`.
+fn input_rules_argument(input: &PlacementInput<'_>) -> Option<Argument> {
+    input
+        .options
+        .input_rules
+        .then(|| named_argument("input_rules", or_empty_mapping("input_rules")))
 }
 
 fn add_operation(

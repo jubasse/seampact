@@ -39,6 +39,9 @@ const PER_RESOURCE: &str = "perResource";
 const INDENT_KEY: &str = "indent";
 const LAYOUT_KEY: &str = "layout";
 const RULES_KEY: &str = "rules";
+
+/// The key of the transitional option that makes a placement take the app's input rules.
+pub const INPUT_RULES_KEY: &str = "inputRules";
 const RESPONSES_KEY: &str = "responses";
 const BODY_VALIDATION_KEY: &str = "bodyValidation";
 const FRAMEWORK_ETAG_KEY: &str = "frameworkEtag";
@@ -226,6 +229,13 @@ pub fn refuse_unsupported_option_values(
 /// The `rules` option; a word outside the set is refused and reads as the default.
 pub fn read_rules_option(options: &JsonObject, refusals: &mut Refusals) -> RulesMode {
     read_choice(options, &RULES_OPTION, RULES_KEY, refusals)
+}
+
+/// The transitional `inputRules` option: whether the placement takes the app's own input rules.
+/// Off by default, so an api that registers none keeps its generated text; a value that is not a
+/// boolean is refused and reads as off.
+pub fn read_input_rules_option(options: &JsonObject, refusals: &mut Refusals) -> bool {
+    read_flag(options, INPUT_RULES_KEY, false, python_value_repr, refusals)
 }
 
 /// The run-time defaults of `options`; a value outside its set is refused and reads as its

@@ -17,6 +17,7 @@ seampact-plan.workspace = true
 seampact-target.workspace = true
 
 [dev-dependencies]
+seampact-json.workspace = true
 seampact-target-testing.workspace = true
 
 [lints]
