@@ -1,11 +1,13 @@
-"""The `user` and `service` hook factories of the shared hook doubles: they read their bearer token through FastAPI
-`Security` schemes (`OAuth2PasswordBearer`, `HTTPBearer`), as an app's own security layer does, and the hook decides."""
+"""The `user` and `service` hook factories of the shared hook doubles, and the `inputRules` api's `user` hook: they read
+their bearer token through FastAPI `Security` schemes (`OAuth2PasswordBearer`, `HTTPBearer`), as an app's own security
+layer does, and the hook decides."""
 
 from typing import Annotated, Final
 
 from fastapi import Security
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer, OAuth2PasswordBearer
 from hook_doubles import ServiceHook, TokenUser, UserHook, user_id_of
+from input_rules_app import InputRulesUserHook
 
 from seampact.hooks import AuthenticateRequest
 
@@ -24,10 +26,18 @@ class BearerServiceHook(ServiceHook):
         return self._token
 
 
-def user_hook(bearer: Annotated[str | None, Security(_USER_BEARER)]) -> UserHook:
+def _signed_in(bearer: str | None) -> TokenUser | None:
     user_id = None if bearer is None else user_id_of(bearer)
 
-    return UserHook(None if bearer is None or user_id is None else TokenUser(user_id, bearer))
+    return None if bearer is None or user_id is None else TokenUser(user_id, bearer)
+
+
+def user_hook(bearer: Annotated[str | None, Security(_USER_BEARER)]) -> UserHook:
+    return UserHook(_signed_in(bearer))
+
+
+def input_rules_user_hook(bearer: Annotated[str | None, Security(_USER_BEARER)]) -> InputRulesUserHook:
+    return InputRulesUserHook(_signed_in(bearer))
 
 
 def service_hook(

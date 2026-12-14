@@ -17,6 +17,7 @@ from hook_doubles import (
     TasksUnexpectedErrors,
     UserHook,
 )
+from input_rules_app import InputRulesUserHook
 from seampact_consumer_suite.file_idempotency_store import FileIdempotencyStore
 
 _IDEMPOTENCY_STORE_FILE: Final = Path(__file__).parent / "suite-idempotency.json"
@@ -24,6 +25,10 @@ _IDEMPOTENCY_STORE_FILE: Final = Path(__file__).parent / "suite-idempotency.json
 
 def user_hook(request: HttpRequest) -> UserHook:
     return UserHook(getattr(request, "auth", None))
+
+
+def input_rules_user_hook(request: HttpRequest) -> InputRulesUserHook:
+    return InputRulesUserHook(getattr(request, "auth", None))
 
 
 def device_hook(request: HttpRequest) -> DeviceHook:

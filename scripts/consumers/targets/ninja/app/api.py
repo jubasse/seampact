@@ -8,6 +8,7 @@ from typing import Final
 import hooks
 from auth import suite_token_auth
 from django.http import HttpRequest
+from generated.input_rules.ninja import InputRulesHandlerFactories, bind_input_rules
 from generated.tasks.ninja import TasksHandlerFactories, bind_tasks
 from generated.tasks_absolute_urls.ninja import TasksAbsoluteUrlsHandlerFactories, bind_tasks_absolute_urls
 from generated.tasks_devices.ninja import TasksDevicesHandlerFactories, bind_tasks_devices
@@ -22,6 +23,7 @@ from handler_factories import (
     devices_handlers,
     drafts_handlers,
     hooks_handlers,
+    input_rules_handlers,
     internal_handlers,
     internal_writes_handlers,
     notes_handlers,
@@ -33,6 +35,7 @@ from handler_factories import (
     welcome_handlers,
 )
 from hook_doubles import CALLER_SERVICE_RIGHT, OVERRIDDEN_RIGHT
+from input_rules_app import INPUT_RULES
 from ninja import NinjaAPI
 from paging_factories import (
     paging_capped_handlers,
@@ -167,6 +170,18 @@ def create_api() -> NinjaAPI:
         handlers=TasksSplitSortHandlerFactories(notes=split_sort_notes_handlers),
         authenticate={USER_IDENTITY: paging_user_hook},
         on_unexpected_error=paging_unexpected_errors,
+    )
+    bind_input_rules(
+        api,
+        prefix="",
+        handlers=InputRulesHandlerFactories(app=input_rules_handlers),
+        authenticate={USER_IDENTITY: hooks.input_rules_user_hook},
+        deciders={"roles": hooks.tasks_decider},
+        scope_resolvers={CHANNEL_SCOPE: hooks.channel_resolver},
+        idempotency_store=hooks.idempotency_store,
+        on_unexpected_error=hooks.unexpected_errors,
+        access={IDENTITY_ACCESS: seampact_ninja.AccessSettings(auth=suite_token_auth)},
+        input_rules=INPUT_RULES,
     )
 
     return api

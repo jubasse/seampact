@@ -9,6 +9,7 @@ from typing import Final
 from control import control_router
 from fastapi import APIRouter, FastAPI, Request
 from fastapi.responses import JSONResponse
+from generated.input_rules.fastapi import InputRulesHandlerFactories, bind_input_rules
 from generated.tasks.fastapi import TasksHandlerFactories, bind_tasks
 from generated.tasks_absolute_urls.fastapi import TasksAbsoluteUrlsHandlerFactories, bind_tasks_absolute_urls
 from generated.tasks_devices.fastapi import TasksDevicesHandlerFactories, bind_tasks_devices
@@ -42,7 +43,8 @@ from hook_doubles import (
 from responses_handlers import MemosHandlers as ResponsesMemosHandlers
 from responses_handlers import NotesHandlers as ResponsesNotesHandlers
 from responses_handlers import ResponsesHandlers
-from hooks import service_hook, user_hook
+from hooks import input_rules_user_hook, service_hook, user_hook
+from input_rules_app import INPUT_RULES, InputRulesHandlers
 from paging_apis import bind_paging_apis
 from seampact_consumer_suite.boot_variant import (
     MISMATCHED_MOUNT,
@@ -173,6 +175,16 @@ def create_app() -> FastAPI:
         authenticate={USER_IDENTITY: user_hook},
         idempotency_store=_idempotency_store,
         on_unexpected_error=TasksUnexpectedErrors,
+    )
+    bind_input_rules(
+        app,
+        handlers=InputRulesHandlerFactories(app=InputRulesHandlers),
+        authenticate={USER_IDENTITY: input_rules_user_hook},
+        deciders={"roles": TasksDecider},
+        scope_resolvers={CHANNEL_SCOPE: ChannelResolver},
+        idempotency_store=_idempotency_store,
+        on_unexpected_error=TasksUnexpectedErrors,
+        input_rules=INPUT_RULES,
     )
     bind_paging_apis(app)
 

@@ -14,9 +14,10 @@ from seampact.codegen.runtime.access_steps import AccessState
 from seampact.codegen.runtime.contract import HEADER_PART, PATH_PART, PROOFS_PART, QUERY_PART, ApiContract
 from seampact.codegen.runtime.failures import BoundaryFailureError
 from seampact.codegen.runtime.input_decoding import DecodedInput, Issue, schema_invalid
+from seampact.codegen.runtime.input_rules import MAX_RENDERED_ISSUES
 from seampact.codegen.runtime.ir_view import ir_map, ir_maps, ir_string
 from seampact.codegen.runtime.page_reply import cursor_issues
-from seampact.codegen.runtime.pydantic.issues import MAX_RENDERED_ISSUES, body_issues, part_issues, proof_issues
+from seampact.codegen.runtime.pydantic.issues import body_issues, part_issues, proof_issues
 from seampact.codegen.runtime.run_settings import OperationTypes
 from seampact.codegen.runtime.wire_codec import WireCodec
 from seampact.codegen.runtime.wire_values import raw_query
@@ -51,11 +52,22 @@ class InputBuilder:
         }
         body_type = input_fields.get(_BODY_FIELD)
         self._body = None if body_type is None else pydantic.TypeAdapter[object](body_type)
+        self._body_model = body_type if _is_model(body_type) else None
         self._proofs_model = types.proofs if _is_model(types.proofs) else None
         self._proof_types = {
             ir_string(proof, "name") or "": ir_map(proof, "schema")
             for proof in ir_maps(ir_map(contract.operation(operation_id), "input"), "proofs")
         }
+
+    def part_models(self) -> Mapping[str, type[pydantic.BaseModel]]:
+        """The generated model of each input part an app's rules can extend, by registration name: `path`, `query` and
+        `headers` when declared, and `body` when the body is one model."""
+        models = dict(self._part_models)
+
+        if self._body_model is not None:
+            models[_BODY_FIELD] = self._body_model
+
+        return models
 
     def build(self, decoded: DecodedInput, access: AccessState, raw_query_string: str) -> object:
         """Raises the operation's `schemaInvalid` refusal with every issue at once."""

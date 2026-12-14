@@ -83,7 +83,7 @@ def placement_module(
     for route in routes:
         module.add_block(_view(layout, route, options.views))
 
-    module.add_block(_bind(ir, layout, proof_models, routes))
+    module.add_block(_bind(ir, layout, proof_models, routes, options))
 
     return module.text()
 
@@ -199,7 +199,11 @@ def _view(layout: ApiLayout, route: RouteEntry, views: ViewsMode) -> list[str]:
 
 
 def _bind(
-    ir: ContractIR, layout: ApiLayout, proof_models: Mapping[str, str], routes: Sequence[RouteEntry]
+    ir: ContractIR,
+    layout: ApiLayout,
+    proof_models: Mapping[str, str],
+    routes: Sequence[RouteEntry],
+    options: NinjaOptions,
 ) -> list[str]:
     def factories(hook: str) -> str:
         return f"{_ABC}.Mapping[str, {_RUNTIME}.Factory[{_HOOKS}.{hook}]] | None = None"
@@ -219,6 +223,7 @@ def _bind(
         "body_validation: bool | None = None",
         f"operations: {_ABC}.Mapping[str, {_RUNTIME}.OperationSettings] | None = None",
         "public_origin: str | None = None",
+        *([f"input_rules: {_RUNTIME}.InputRules | None = None"] if options.input_rules else []),
     ]
     settings = [
         "responses=responses",
@@ -241,6 +246,7 @@ def _bind(
         f"{INDENT * 2}on_unexpected_error=on_unexpected_error,",
         f"{INDENT * 2}access=access or {{}},",
         *bracketed(INDENT * 2, f"settings={_RUNTIME}.RunSettings", settings, ","),
+        *([f"{INDENT * 2}input_rules=input_rules or {{}},"] if options.input_rules else []),
         f"{INDENT})",
         "",
     ]

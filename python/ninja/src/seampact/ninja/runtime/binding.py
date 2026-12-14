@@ -3,6 +3,7 @@ contract operation with its view and handler call, then `bind_api`, which builds
 `api_operation()` per contract route, adds it to the app's `NinjaAPI`, wraps its `on_exception`, and registers the
 binding as the api's run-time values, which the boundary and the boot check read."""
 
+import logging
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from typing import Final
@@ -15,6 +16,7 @@ from seampact.codegen.runtime.access_steps import AccessHooks
 from seampact.codegen.runtime.contract import ApiContract
 from seampact.codegen.runtime.failures import BoundaryFailureError
 from seampact.codegen.runtime.pydantic.contract_input import InputBuilder
+from seampact.codegen.runtime.pydantic.input_rules import InputRules, PydanticOperationRules, operation_rules
 from seampact.codegen.runtime.run_settings import OperationTypes, RunSettings
 from seampact.django.runtime.api_configuration import register_configuration
 from seampact.django.runtime.api_settings import is_idempotency_store
@@ -46,6 +48,7 @@ class BoundOperation:
     call: Callable[..., object]
     types: OperationTypes
     inputs: InputBuilder
+    rules: PydanticOperationRules | None
 
 
 @dataclass(slots=True, kw_only=True)
@@ -64,6 +67,7 @@ class ApiBinding:
     on_unexpected_error: Factory[UnexpectedErrorListener] | None
     access: Mapping[str, AccessSettings]
     settings: RunSettings
+    input_rules: InputRules = field(default_factory=dict)
     operations: dict[str, BoundOperation] = field(default_factory=dict)
     on_exception: Callable[..., object] | None = None
 
@@ -127,6 +131,7 @@ def api_binding(
     on_unexpected_error: Factory[UnexpectedErrorListener] | None,
     access: Mapping[str, AccessSettings],
     settings: RunSettings,
+    input_rules: InputRules | None = None,
 ) -> ApiBinding:
     """Raises `BindingError` when `api` is not a `NinjaAPI`, or when the api was already bound on it."""
     if not isinstance(api, NinjaAPI):
@@ -155,6 +160,7 @@ def api_binding(
         on_unexpected_error=on_unexpected_error,
         access=dict(access),
         settings=settings,
+        input_rules={operation_id: dict(parts) for operation_id, parts in (input_rules or {}).items()},
     )
 
 
@@ -167,13 +173,11 @@ def add_operation[E, R](
     types: OperationTypes,
 ) -> None:
     """Records one contract operation: its route, its view, the factory of its endpoints and its handler call."""
+    inputs = InputBuilder(binding.contract, operation_id, types)
+    logger = logging.getLogger(f"seampact.{binding.placement.api}")
+    rules = operation_rules(binding.contract, operation_id, inputs, binding.input_rules, logger)
     binding.operations[operation_id] = BoundOperation(
-        binding.placement.route(operation_id),
-        view,
-        handlers,
-        call,
-        types,
-        InputBuilder(binding.contract, operation_id, types),
+        binding.placement.route(operation_id), view, handlers, call, types, inputs, rules
     )
 
 

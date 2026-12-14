@@ -1,6 +1,6 @@
 # ADR 0028: App input rules
 
-Status: accepted, delivered on the Node and PHP servers by #425, #428, #433, #435; Spring Boot in 2.0.0 (transitional `inputRules` generator option); Python and API Platform in 1.2.0
+Status: accepted, delivered on the Node and PHP servers by #425, #428, #433, #435; Spring Boot, FastAPI and Ninja in 2.0.0 (transitional `inputRules` generator option); DRF and API Platform in 2.0.0
 
 ## Context
 
@@ -127,8 +127,8 @@ A rule can only refuse:
 | Ajv (Fastify) | A validate function compiled by the app's own Ajv instance, with its keywords added by `ajv.addKeyword`; a keyword on an object checks across members. The runtime awaits it when the schema is `$async`. | `errors[].keyword`, with `instancePath` | same |
 | Laravel | A class implementing the generated `<Api>InputRules`: `operationId()`, `part()` and `rules()` in Laravel syntax, with `ValidationRule` classes (failing through `$fail`), built-in rules and `Rule::exists`. The runtime calls `Validator::make` on the part's array. | the failed rule's class short name, or the built-in rule name, first letter lowered (`EndAfterStart` gives `endAfterStart`, `After` gives `after`) | container tag `seampact.<api>.input_rules` |
 | Symfony | A class implementing the generated `<Api>InputRules`: `operationId()`, `part()` and `constraints()`. Any constraint, including custom ones whose validator gets services by DI. The shortest cross-member form is a class-level constraint or `Callback` whose violation uses `atPath('end')`. The runtime calls `validate($part, $constraints)`, which runs only those constraints. | `payload['rule']`, else a code set with `setCode()`, else the custom constraint's short class name, first letter lowered | autoconfiguration, as `Decider` |
-| Pydantic (FastAPI, Ninja), 1.2.0 | A subclass of the part's generated model (`<Op>Path`, `<Op>Query`, `<Op>Headers`, or the body's schema model), with `@field_validator` or `@model_validator`, raising `PydanticCustomError(name, ...)`. The runtime validates the copy §2 defines. A failing field validator hides the model-level one, as Pydantic does. | the error type | `bind_<api>(..., input_rules={"<operationId>": {"<part>": Model}})`, keyword-only, beside `access` and `operations` |
-| DRF, 1.2.0 | A subclass of the generated serializer or the app's own, with `validate()` or `validate_<field>()`, raising `ValidationError(..., code=name)`. A bare message lands under `non_field_errors` and points at the part root. | `ErrorDetail.code` | `settings.SEAMPACT["<api>"]["input_rules"]`, dotted paths |
+| Pydantic (FastAPI, Ninja), 2.0.0 | A subclass of the part's generated model (`<Op>Path`, `<Op>Query`, `<Op>Headers`, or the body's schema model), with `@field_validator` or `@model_validator`, raising `PydanticCustomError(name, ...)`. The runtime validates the copy §2 defines. A failing field validator hides the model-level one, as Pydantic does. | the error type | `bind_<api>(..., input_rules={"<operationId>": {"<part>": Model}})`, keyword-only, beside `access` and `operations` |
+| DRF, 2.0.0 | A subclass of the generated serializer or the app's own, with `validate()` or `validate_<field>()`, raising `ValidationError(..., code=name)`. A bare message lands under `non_field_errors` and points at the part root. | `ErrorDetail.code` | `settings.SEAMPACT["<api>"]["input_rules"]`, dotted paths |
 | Spring Boot, 2.0.0 | A bean implementing the generated per-operation `<Operation>InputRules`, which extends Spring's `Validator`, over the operation's input record. The runtime builds a `BeanPropertyBindingResult` and calls `ValidationUtils.invokeValidator`. A per-operation interface, since a generic one is erased and cannot be told apart by type. A field error's first path segment names the part (`body.end` gives `body`, pointer `/end`; a parameter component gives its declared part: `path`, `query` or `headers`). A global error (`reject`) points at `in: body`, pointer `""`; on an operation without a body it is a fault of the rule: a 500, logged once per rule with the fix "use `rejectValue` on a part member". | the error code | a bean, found by its interface |
 
 **Async** runs where the library is async: zod, yup, class-validator, VineJS and Ajv `$async` schemas on Node. Pydantic, DRF, Laravel, Symfony and Spring rules are synchronous, as their libraries are. A rule that needs an async read on those targets stays in the handler.
@@ -194,7 +194,7 @@ PHP checks when the container or the route cache is built, as ADR 0012 "The boot
 ### 9. Delivery
 
 - **1.1.0:** the Node targets and the two PHP targets.
-- **1.2.0:** Python and Spring Boot. Their suite case stays deferred by name until then.
+- **2.0.0:** Python and Spring Boot, behind the transitional `inputRules` generator option. A target's suite case stays deferred by name until it is delivered.
 - **No half delivery:** if Node and PHP are not ready together, the feature moves whole to 1.2.0.
 
 ## Consequences

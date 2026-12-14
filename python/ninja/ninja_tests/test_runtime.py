@@ -60,12 +60,14 @@ def _served(
     include_prefix: str = "",
     handlers: Mapping[str, object] = MappingProxyType({}),
     package: str = "tasks",
+    root: str = _GOLDEN_ROOT,
     **bind_values: object,
 ) -> Iterator[NinjaAPI]:
-    """The golden api (`tasks`, or the async `tasks_service`) bound on `api`, served by a root URLconf of its own
-    that includes `api.urls` at `include_prefix`; only the handler factories in `handlers` are given."""
+    """The golden api (`tasks`, or the async `tasks_service`; `root` names another package holding the api) bound on
+    `api`, served by a root URLconf of its own that includes `api.urls` at `include_prefix`; only the handler
+    factories in `handlers` are given."""
     monkeypatch.setattr(binding_module, "_bindings", {})
-    golden_package = f"{_GOLDEN_ROOT}.{package}"
+    golden_package = f"{root}.{package}"
     api_name = package.title().replace("_", "")
     placement = importlib.import_module(f"{golden_package}.ninja")
     factories_type = getattr(placement, f"{api_name}HandlerFactories")

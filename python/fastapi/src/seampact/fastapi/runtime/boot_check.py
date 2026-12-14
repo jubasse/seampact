@@ -1,6 +1,6 @@
 """The boot check of one api (ADR 0026 "The boot check"), run by the boundary on `lifespan.startup`, else once on the
 first request. It lists every problem at once: the runtime version (G3), a FastAPI minor or a Starlette or Pydantic
-major `generate` did not accept, the hooks, the handler factories, the public origin,
+major `generate` did not accept, the hooks, the handler factories, the app's input rules, the public origin,
 a contract request another route would take (Starlette's public `matches()` over `app.routes`, then over an
 `APIRouter` target's routes), an app route or a `frontend()` route under a base path that `frameworkRoutes` does not
 allow-list, the boundary not first in `app.user_middleware`, an `HTTPException` handler added after bind, and a
@@ -18,6 +18,7 @@ from seampact.codegen.runtime.framework_versions import framework_version_proble
 from seampact.codegen.runtime.hook_check import HookFixes, hook_problems
 from seampact.codegen.runtime.idempotency import enforces_idempotency
 from seampact.codegen.runtime.public_origin import public_origin_problem
+from seampact.codegen.runtime.pydantic.input_rules import pydantic_rule_problems
 from seampact.codegen.runtime.version import other_version_problem
 from seampact.fastapi.runtime.api_binding import ApiBinding
 from seampact.fastapi.runtime.exception_map import is_wrapped, takes_http_exception
@@ -52,6 +53,13 @@ def boot_problems(binding: ApiBinding) -> list[str]:
         problems += _hook_problems(binding)
 
     problems += _handler_problems(binding)
+    problems += pydantic_rule_problems(
+        binding.contract,
+        {route.operation_id: route for route in binding.placement.routes},
+        binding.input_builders,
+        binding.input_rules,
+        f"bind_{binding.api}",
+    )
     problems += _public_origin_problems(binding)
     problems += _route_problems(binding)
 

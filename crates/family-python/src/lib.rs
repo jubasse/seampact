@@ -75,9 +75,9 @@ pub use python_framework::{
 };
 pub use python_names::{ApiNames, api_names, member_identifier, part_attributes};
 pub use python_options::{
-    INDENT_SPACES, PythonOptions, RunTimeDefaults, option_location, parse_python_options,
-    read_choice, read_flag, read_rules_option, read_run_time_defaults, refuse_unknown_options,
-    refuse_unsupported_option_values,
+    INDENT_SPACES, INPUT_RULES_KEY, PythonOptions, RunTimeDefaults, option_location,
+    parse_python_options, read_choice, read_flag, read_input_rules_option, read_rules_option,
+    read_run_time_defaults, refuse_unknown_options, refuse_unsupported_option_values,
 };
 pub use python_server::PythonServer;
 pub use redacted_reprs::{REDACTED_CLASS, redacted_marker_class, redacted_reprs};

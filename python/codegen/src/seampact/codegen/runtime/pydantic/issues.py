@@ -9,9 +9,8 @@ from pydantic import ValidationError
 
 from seampact.codegen.runtime.contract import HEADER_PART, ApiContract
 from seampact.codegen.runtime.input_decoding import Issue
+from seampact.codegen.runtime.input_rules import MAX_RENDERED_ISSUES
 from seampact.codegen.runtime.ir_view import IrMap, ir_map, ir_string
-
-MAX_RENDERED_ISSUES: Final = 100
 
 _CONTRACT_RULES: Final = frozenset(
     {
@@ -54,19 +53,23 @@ _TYPE_RULE: Final = "type"
 
 def part_issues(in_: str, members: Mapping[str, str], error: ValidationError) -> list[Issue]:
     """The issues of a path, query or header model, whose members `members` maps from wire name to attribute."""
+    return [
+        Issue(in_, part_pointer(in_, members, detail["loc"]), contract_rule(detail["type"]))
+        for detail in error.errors()
+    ][:MAX_RENDERED_ISSUES]
+
+
+def part_pointer(in_: str, members: Mapping[str, str], location: Sequence[int | str]) -> str:
+    """The JSON pointer of a Pydantic location in a path, query or header model, `members` mapping wire names to
+    attributes."""
     wire_names = {attribute: wire_name for wire_name, attribute in members.items()}
-    issues: list[Issue] = []
+    first = str(location[0]) if location else ""
+    rest = "".join(f"/{_escaped(str(step))}" for step in location[1:])
+    wire_name = wire_names.get(first, first)
+    # Header names are case-insensitive: a header issue names its header in lower case, as the wire reads it.
+    named = wire_name.lower() if in_ == HEADER_PART else wire_name
 
-    for detail in error.errors():
-        location = detail["loc"]
-        first = str(location[0]) if location else ""
-        rest = "".join(f"/{_escaped(str(step))}" for step in location[1:])
-        wire_name = wire_names.get(first, first)
-        # Header names are case-insensitive: a header issue names its header in lower case, as the wire reads it.
-        named = wire_name.lower() if in_ == HEADER_PART else wire_name
-        issues.append(Issue(in_, f"/{_escaped(named)}{rest}", contract_rule(detail["type"])))
-
-    return issues[:MAX_RENDERED_ISSUES]
+    return f"/{_escaped(named)}{rest}"
 
 
 def body_issues(contract: ApiContract, type_use: IrMap, error: ValidationError) -> list[Issue]:
@@ -105,7 +108,20 @@ def contract_rule(error_type: str) -> str:
 
 def body_pointer(contract: ApiContract, type_use: IrMap, location: Sequence[int | str]) -> str:
     """The JSON pointer of a Pydantic location in a body of `type_use`, attributes read back to wire names."""
+    return _walked_body(contract, type_use, location)[0]
+
+
+def mapped_body_pointer(contract: ApiContract, type_use: IrMap, location: Sequence[int | str]) -> str:
+    """`body_pointer` cut before the first member the contract does not name, so an app's own member points at its
+    nearest mapped parent."""
+    return _walked_body(contract, type_use, location)[1]
+
+
+def _walked_body(contract: ApiContract, type_use: IrMap, location: Sequence[int | str]) -> tuple[str, str]:
+    """The whole pointer of a location and the part of it before the first member that has no wire name."""
     pointer = ""
+    mapped = ""
+    lost = False
     current = type_use
 
     for step in location:
@@ -114,8 +130,10 @@ def body_pointer(contract: ApiContract, type_use: IrMap, location: Sequence[int 
         if kind == "ref" and isinstance(step, str):
             schema_id = ir_string(current, "schema") or ""
             wire_names = {attribute: wire for wire, attribute in contract.members.get(schema_id, {}).items()}
+            lost = lost or step not in wire_names
             wire_name = wire_names.get(step, step)
             pointer += f"/{_escaped(wire_name)}"
+            mapped += "" if lost else f"/{_escaped(wire_name)}"
             current = _member_type(contract, schema_id, wire_name)
             continue
 
@@ -123,8 +141,9 @@ def body_pointer(contract: ApiContract, type_use: IrMap, location: Sequence[int 
             current = ir_map(current, "items")
 
         pointer += f"/{_escaped(str(step))}"
+        mapped += "" if lost else f"/{_escaped(str(step))}"
 
-    return pointer
+    return pointer, mapped
 
 
 def _member_type(contract: ApiContract, schema_id: str, wire_name: str) -> IrMap:

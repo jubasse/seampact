@@ -19,10 +19,11 @@ from seampact.codegen.runtime.hook_check import hook_needs
 from seampact.codegen.runtime.idempotency import enforces_idempotency
 from seampact.codegen.runtime.public_origin import configured_origin
 from seampact.codegen.runtime.pydantic.contract_input import InputBuilder
+from seampact.codegen.runtime.pydantic.input_rules import PydanticOperationRules, operation_rules
 from seampact.codegen.runtime.run_settings import OperationTypes
 from seampact.fastapi.runtime.api_binding import ApiBinding, is_unexpected_error_listener
 from seampact.fastapi.runtime.handler_call import call_handler
-from seampact.fastapi.runtime.input_features import featured_input
+from seampact.fastapi.runtime.input_features import RulesStep, abandon_claim, featured_input
 from seampact.fastapi.runtime.placement import Factory, OperationRoute
 from seampact.fastapi.runtime.request_state import RequestState, state_of
 from seampact.hooks import (
@@ -54,7 +55,10 @@ def add_operation[E, R](
     `handlers` builds; a missing factory answers the api's 500, and the boot check names it."""
     route = binding.placement.route(operation_id)
     access = _access_dependency(binding, route)
-    contract_input = _input_dependency(binding, route, access, InputBuilder(binding.contract, operation_id, types))
+    builder = InputBuilder(binding.contract, operation_id, types)
+    rules = operation_rules(binding.contract, operation_id, builder, binding.input_rules, binding.logger)
+    contract_input = _input_dependency(binding, route, access, builder, rules)
+    binding.input_builders[operation_id] = builder
     binding.handler_factories[operation_id] = handlers
     binding.dependencies += [access, contract_input]
 
@@ -215,9 +219,14 @@ def _request_view(request: fastapi.Request, state: RequestState) -> RequestView:
 
 
 def _input_dependency(
-    binding: ApiBinding, route: OperationRoute, access: Callable[..., Awaitable[None]], builder: InputBuilder
+    binding: ApiBinding,
+    route: OperationRoute,
+    access: Callable[..., Awaitable[None]],
+    builder: InputBuilder,
+    rules: PydanticOperationRules | None,
 ) -> Callable[..., Awaitable[object]]:
-    """Steps 6 to 8 on the boundary's decoded tree; without the access mark for its own operation it fails closed."""
+    """Steps 6 to 8b on the boundary's decoded tree; without the access mark for its own operation it fails closed."""
+    rules_step = None if rules is None else _rules_step(binding, rules)
 
     async def contract_input(request: fastapi.Request, admitted: Annotated[None, fastapi.Depends(access)]) -> object:
         state = state_of(request.scope, binding.api)
@@ -234,7 +243,7 @@ def _input_dependency(
                 "admitted the request; remove any dependency override of the generated dependencies."
             )
 
-        typed = await featured_input(state, state.access, state.hooks, builder)
+        typed = await featured_input(state, state.access, state.hooks, builder, rules_step)
         state.typed_request = typed
 
         return typed
@@ -242,6 +251,13 @@ def _input_dependency(
     contract_input.__name__ = f"seampact_{binding.api}_{route.operation_id}_input"
 
     return contract_input
+
+
+def _rules_step(binding: ApiBinding, rules: PydanticOperationRules) -> RulesStep:
+    async def step(typed: object, state: RequestState) -> None:
+        await rules.refuse(typed, lambda: abandon_claim(binding, state))
+
+    return step
 
 
 def _endpoint[E, R](

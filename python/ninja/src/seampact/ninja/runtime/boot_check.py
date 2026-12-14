@@ -2,7 +2,7 @@
 `bind_<api>()`, so the check reads them from the binding: a missing call, a missing handler factory, the hooks the
 contract needs, the idempotency store, the `responses`, `body_validation` and per-operation settings, the access kinds
 and the roles their `auth=` and throttles answer with, the public origin, an `on_exception` replaced after the call,
-and in sync views an `async def` factory or method."""
+the app's input rules, and in sync views an `async def` factory or method."""
 
 import inspect
 from collections.abc import Callable, Collection, Mapping
@@ -15,6 +15,7 @@ from seampact.codegen.runtime.access_steps import UNAUTHENTICATED_ROLE
 from seampact.codegen.runtime.hook_check import HookFixes, hook_needs, hook_problems
 from seampact.codegen.runtime.idempotency import enforces_idempotency
 from seampact.codegen.runtime.public_origin import public_origin_problem
+from seampact.codegen.runtime.pydantic.input_rules import pydantic_rule_problems
 from seampact.codegen.runtime.run_settings import OperationSettings
 from seampact.django.runtime.api_settings import SETTINGS_NAME, SettingsError, api_settings
 from seampact.django.runtime.boot_check import async_methods, built_classes, responses_problems
@@ -61,6 +62,13 @@ def binding_problems(api: str, body_validation: bool) -> list[str]:
         )
 
     problems += _handler_problems(binding)
+    problems += pydantic_rule_problems(
+        binding.contract,
+        binding.operations,
+        {operation_id: bound.inputs for operation_id, bound in binding.operations.items()},
+        binding.input_rules,
+        f"bind_{api}",
+    )
     problems += responses_problems(f"bind_{api}(responses=...)", binding.settings.responses)
     problems += _operation_settings_problems(binding)
     problems += _access_problems(binding)

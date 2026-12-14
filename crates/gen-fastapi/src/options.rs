@@ -2,20 +2,22 @@
 //! refusal collected and each refused value read as its default.
 
 use seampact_family_python::{
-    PythonArtefactSwitches, PythonGenerateInput, RulesMode, RunTimeDefaults, read_rules_option,
-    read_run_time_defaults, refuse_unknown_options, refuse_unsupported_option_values,
+    INPUT_RULES_KEY, PythonArtefactSwitches, PythonGenerateInput, RulesMode, RunTimeDefaults,
+    read_input_rules_option, read_rules_option, read_run_time_defaults, refuse_unknown_options,
+    refuse_unsupported_option_values,
 };
 use seampact_plan::server_forms::Refusals;
 use seampact_plan::target_options::RulesMode as PlanRulesMode;
 
 use crate::target::FASTAPI_ID;
 
-const OWN_OPTION_KEYS: &[&str] = &["rules"];
+const OWN_OPTION_KEYS: &[&str] = &["rules", INPUT_RULES_KEY];
 
 /// The options and artefact switches of one fastapi entry.
 #[derive(Debug, Clone, Copy)]
 pub(crate) struct FastApiOptions {
     pub(crate) rules: RulesMode,
+    pub(crate) input_rules: bool,
     pub(crate) defaults: RunTimeDefaults,
     pub(crate) switches: PythonArtefactSwitches,
 }
@@ -38,6 +40,7 @@ pub(crate) fn read_options(
 
     FastApiOptions {
         rules,
+        input_rules: read_input_rules_option(values, refusals),
         defaults: read_run_time_defaults(values, refusals),
         switches: PythonArtefactSwitches::read(
             generate.artefacts,

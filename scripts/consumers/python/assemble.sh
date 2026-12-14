@@ -6,6 +6,8 @@
 # its contract at the bundle that `bundle.sh` wrote to <bundled> (for pack-laravel, the bundle of
 # fixtures/golden/pack-laravel/contract), committed into the local git repository <work>/contract-repo
 # (<work>/contract-repo-pack-laravel) with the tag v1.0.0. The app directory is new.
+# A config that lists the `input-rules` case's contract as its `inputRules` source reads it from the bundle `bundle.sh`
+# wrote to the `input-rules` directory beside <bundled>, committed the same way into <work>/contract-repo-input-rules.
 # With SEAMPACT_CONSUMER_BINARY set to a compiler binary, the app's pyproject.toml pins it as `[tool.seampact.binary]`,
 # which the runner needs for `nativeDocs` until the binary is published.
 set -eu
@@ -21,6 +23,9 @@ suite_package="$here/suite/seampact_consumer_suite"
 spring_boot="$here/../targets/spring-boot"
 contract_repo="$work/contract-repo"
 paged_lists="$here/paged-lists/reference_paged_lists.py"
+input_rules_bundled="$(dirname "$bundled")/input-rules"
+input_rules_repo="$work/contract-repo-input-rules"
+input_rules_source='  inputRules: { path: input-rules-contract }'
 
 case "$variant" in
   "") app="$work/app"; config="seampact.config.yaml" ;;
@@ -63,3 +68,20 @@ fi
 integrity=$(cat "$bundled/integrity")
 "$spring_boot/contract-source.sh" "$app" \
   "  contract:\n    git: { url: \"$contract_repo\", tag: v1.0.0, directory: bundle }\n    integrity: \"$integrity\""
+
+# The case's contract is read from its bundle too, in the configs that serve its api.
+if grep -qxF "$input_rules_source" "$app/seampact.config.yaml"; then
+  if [ ! -d "$input_rules_repo" ]; then
+    mkdir -p "$input_rules_repo"
+    cp -R "$input_rules_bundled/bundle" "$input_rules_repo/bundle"
+    git -C "$input_rules_repo" init -q
+    git -C "$input_rules_repo" add bundle
+    git -C "$input_rules_repo" -c user.name=seampact -c user.email=seampact@localhost commit -qm "Bundle the input-rules contract."
+    git -C "$input_rules_repo" tag v1.0.0
+  fi
+
+  input_rules_integrity=$(cat "$input_rules_bundled/integrity")
+  input_rules_lines="  inputRules:\n    git: { url: \"$input_rules_repo\", tag: v1.0.0, directory: bundle }\n    integrity: \"$input_rules_integrity\""
+  awk -v marker="$input_rules_source" -v lines="$input_rules_lines" '$0 == marker { print lines; next } { print }' "$app/seampact.config.yaml" > "$app/seampact.config.yaml.new"
+  mv "$app/seampact.config.yaml.new" "$app/seampact.config.yaml"
+fi
