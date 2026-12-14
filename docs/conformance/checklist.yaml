@@ -1123,7 +1123,7 @@ items:
     fact: An app input rule runs after the contract's validation and the claim, answers the operation's schema-invalid role with the rule's name and pointer, and releases the claim.
     frs: [FR-5]
     scenario: SCN-130
-    targets: [nestjs, fastify, express, adonis, hono, nextjs, laravel, symfony, spring-boot]
+    targets: [nestjs, fastify, express, adonis, hono, nextjs, laravel, symfony, spring-boot, fastapi, ninja]
 not_in_checklist:
   - source: "A4, A16"
     reason: Development process decisions (how features are framed, what research may inform); nothing to test in the product.

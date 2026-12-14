@@ -853,15 +853,17 @@ describe("checklist release scope", () => {
       expect(releaseGateTargets(item("CHK-004"), ITEMS_DEFERRED)).toContain("axios");
     });
 
-    it("gives the input rules case one id on the Node, PHP and Spring servers, in the checklist and the case", () => {
+    it("gives the input rules case one id on the Node, PHP, Spring and Python servers, in the checklist and the case", () => {
       const deliveredTargets = [
         "adonis",
         "express",
+        "fastapi",
         "fastify",
         "hono",
         "laravel",
         "nestjs",
         "nextjs",
+        "ninja",
         "spring-boot",
         "symfony",
       ];
@@ -880,7 +882,7 @@ describe("checklist release scope", () => {
   });
 
   describe("a case refused by a declared deferral", () => {
-    const target = "fastapi";
+    const target = "drf";
     const inputRules = parseSuiteCase(
       JSON.parse(
         readFileSync(join(REPO, "packages/tools/http-suite/cases/input-rules.json"), "utf8"),
@@ -938,7 +940,7 @@ describe("checklist release scope", () => {
       const out = runRefusing(declaredReason, {
         declaredDeferrals: DECLARED_DEFERRALS.map((deferral) => ({
           ...deferral,
-          targets: ["drf"],
+          targets: ["api-platform"],
         })),
       });
 
@@ -965,9 +967,7 @@ describe("checklist release scope", () => {
 
     it("holds in the repository: each declared target's consumer refuses the case with the reason", async () => {
       const refusals = {
-        fastapi: "fastapi/suite/suite-refusals.ts",
         drf: "drf/suite/suite-refusals.ts",
-        ninja: "ninja/suite/suite-refusals.ts",
         "api-platform": "api-platform/suite/suite-refusals.ts",
       };
       const [deferral] = DECLARED_DEFERRALS;

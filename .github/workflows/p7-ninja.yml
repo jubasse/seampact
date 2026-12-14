@@ -165,10 +165,11 @@ jobs:
           persist-credentials: false
       - name: Restore or build the compiler binary
         uses: ./.github/actions/compiler-binary
-      - name: Bundle the reference contract and its pack-laravel variant
+      - name: Bundle the reference contract, its pack-laravel variant and the input-rules contract
         run: |
           scripts/consumers/php/bundle.sh packages/tools/binary/dist/bin/seampact-linux-x64 "$RUNNER_TEMP/bundles/reference"
           scripts/consumers/php/bundle.sh packages/tools/binary/dist/bin/seampact-linux-x64 "$RUNNER_TEMP/bundles/pack-laravel" fixtures/golden/pack-laravel/contract
+          scripts/consumers/php/bundle.sh packages/tools/binary/dist/bin/seampact-linux-x64 "$RUNNER_TEMP/bundles/input-rules" packages/tools/http-suite/contracts/input-rules
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ninja-contract-bundle

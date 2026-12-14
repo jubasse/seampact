@@ -13,7 +13,9 @@
         "nextjs",
         "laravel",
         "symfony",
-        "spring-boot"
+        "spring-boot",
+        "fastapi",
+        "ninja"
       ]
     }
   ],
