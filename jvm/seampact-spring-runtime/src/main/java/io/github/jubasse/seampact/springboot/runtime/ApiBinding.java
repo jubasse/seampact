@@ -33,6 +33,14 @@ public interface ApiBinding {
     /** The authenticate hook interface of each identity the kept operations authenticate with. */
     Map<String, Class<?>> authenticateHooks();
 
+    /**
+     * The input rules interface of each operation that takes input, by operation id: the boundary calls the bean
+     * implementing it at step 8b. Only an api generated with the `inputRules` option overrides it.
+     */
+    default Map<String, Class<?>> inputRulesTypes() {
+        return Map.of();
+    }
+
     /** The generated params record of each right the kept operations ask that declares params. */
     Map<String, Class<?>> rightParamsTypes();
 

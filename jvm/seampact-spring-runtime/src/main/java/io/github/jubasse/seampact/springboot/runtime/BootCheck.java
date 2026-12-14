@@ -17,6 +17,7 @@ import org.springframework.boot.web.server.servlet.ServletWebServerFactory;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.AnnotatedElementUtils;
+import org.springframework.validation.Validator;
 import org.springframework.web.servlet.HandlerMapping;
 import org.springframework.web.servlet.handler.AbstractUrlHandlerMapping;
 import org.springframework.web.servlet.mvc.method.RequestMappingInfoHandlerMapping;
@@ -65,6 +66,7 @@ public final class BootCheck implements SmartInitializingSingleton {
         List<String> problems = new ArrayList<>();
 
         if (bootCheck.path("hooks").asBoolean(true)) hookProblems(problems);
+        inputRulesProblems(problems);
         Map<String, List<String>> bound = boundHandlers();
         List<ContractRoute> unbound = unboundRoutes(bound);
         boolean warnsOnUnbound = UnboundOperations.warns(boundary.apiId(), boundary.environment());
@@ -136,6 +138,25 @@ public final class BootCheck implements SmartInitializingSingleton {
         }
 
         problems.addAll(found);
+    }
+
+    // Input rules are optional, so a missing bean is no problem (ADR 0028 "The boot check"); a bean no operation calls, and two
+    // beans for one operation, are, at every `bootCheck.hooks` level.
+    private void inputRulesProblems(List<String> problems) {
+        List<Class<?>> generatedTypes = appBindings().stream().flatMap(binding -> binding.inputRulesTypes().values().stream()).toList();
+
+        for (String bean : ApiHookBeans.unkeyed(boundary.beans(), InputRules.class, generatedTypes)) {
+            problems.add("the bean '" + bean + "' implements InputRules but no interface an api generates for an operation, so no operation runs it;"
+                    + " fix: implement the <Operation>InputRules interface of the operation whose input it checks.");
+        }
+
+        boundary.binding().inputRulesTypes().forEach((operationId, rulesType) -> {
+            List<String> names = new ArrayList<>(ApiHookBeans.of(boundary.beans(), rulesType.asSubclass(Validator.class)).keySet());
+            if (names.size() > 1) {
+                problems.add("operation '" + operationId + "': two input rule beans are registered (" + String.join(", ", names)
+                        + "); fix: keep one bean implementing " + rulesType.getSimpleName() + ".");
+            }
+        });
     }
 
     // A hook bean implementing none of the interfaces the app's apis generate from its runtime type, which no api calls.

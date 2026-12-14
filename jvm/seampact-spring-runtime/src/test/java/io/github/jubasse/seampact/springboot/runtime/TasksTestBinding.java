@@ -22,6 +22,7 @@ final class TasksTestBinding implements ApiBinding {
     private final Map<String, Class<? extends Annotation>> annotations;
     private final Authenticator authenticator;
     private final Map<String, Class<?>> authenticateHooks;
+    private final Map<String, Class<?>> inputRulesTypes;
     private final Class<? extends Decider> deciderType;
     private final Class<? extends ScopeResolver> scopeResolverType;
 
@@ -36,40 +37,47 @@ final class TasksTestBinding implements ApiBinding {
     }
 
     TasksTestBinding(Map<String, Class<?>> rightParamsTypes, Map<String, Class<?>> inputTypes, Map<Class<?>, Integer> successArms) {
-        this(rightParamsTypes, inputTypes, successArms, Map.of(), Map.of(), Decider.class, ScopeResolver.class, (identity, credentials, csrfToken) -> {
+        this(rightParamsTypes, inputTypes, successArms, Map.of(), Map.of(), Map.of(), Decider.class, ScopeResolver.class, (identity, credentials, csrfToken) -> {
             throw new UnsupportedOperationException("the test binding authenticates no one");
         });
     }
 
     private TasksTestBinding(Map<String, Class<?>> rightParamsTypes, Map<String, Class<?>> inputTypes, Map<Class<?>, Integer> successArms,
-            Map<String, Class<? extends Annotation>> annotations, Map<String, Class<?>> authenticateHooks, Class<? extends Decider> deciderType,
+            Map<String, Class<? extends Annotation>> annotations, Map<String, Class<?>> authenticateHooks, Map<String, Class<?>> inputRulesTypes,
+            Class<? extends Decider> deciderType,
             Class<? extends ScopeResolver> scopeResolverType, Authenticator authenticator) {
         this.rightParamsTypes = Map.copyOf(rightParamsTypes);
         this.inputTypes = Map.copyOf(inputTypes);
         this.successArms = Map.copyOf(successArms);
         this.annotations = Map.copyOf(annotations);
         this.authenticateHooks = Map.copyOf(authenticateHooks);
+        this.inputRulesTypes = Map.copyOf(inputRulesTypes);
         this.deciderType = deciderType;
         this.scopeResolverType = scopeResolverType;
         this.authenticator = authenticator;
     }
 
     TasksTestBinding withAnnotations(Map<String, Class<? extends Annotation>> composed) {
-        return new TasksTestBinding(rightParamsTypes, inputTypes, successArms, composed, authenticateHooks, deciderType, scopeResolverType, authenticator);
+        return new TasksTestBinding(rightParamsTypes, inputTypes, successArms, composed, authenticateHooks, inputRulesTypes, deciderType, scopeResolverType, authenticator);
     }
 
     /** The hook interface each identity's authenticate hook bean implements. */
     TasksTestBinding withAuthenticateHooks(Map<String, Class<?>> hooks) {
-        return new TasksTestBinding(rightParamsTypes, inputTypes, successArms, annotations, hooks, deciderType, scopeResolverType, authenticator);
+        return new TasksTestBinding(rightParamsTypes, inputTypes, successArms, annotations, hooks, inputRulesTypes, deciderType, scopeResolverType, authenticator);
     }
 
     /** The api's own decider and scope resolver interfaces, as its generated code declares them. */
     TasksTestBinding withHookTypes(Class<? extends Decider> decider, Class<? extends ScopeResolver> scopeResolver) {
-        return new TasksTestBinding(rightParamsTypes, inputTypes, successArms, annotations, authenticateHooks, decider, scopeResolver, authenticator);
+        return new TasksTestBinding(rightParamsTypes, inputTypes, successArms, annotations, authenticateHooks, inputRulesTypes, decider, scopeResolver, authenticator);
+    }
+
+    /** The input rules interface of each operation, as its generated code declares them. */
+    TasksTestBinding withInputRules(Map<String, Class<?>> rules) {
+        return new TasksTestBinding(rightParamsTypes, inputTypes, successArms, annotations, authenticateHooks, rules, deciderType, scopeResolverType, authenticator);
     }
 
     TasksTestBinding withAuthenticator(Authenticator hook) {
-        return new TasksTestBinding(rightParamsTypes, inputTypes, successArms, annotations, authenticateHooks, deciderType, scopeResolverType, hook);
+        return new TasksTestBinding(rightParamsTypes, inputTypes, successArms, annotations, authenticateHooks, inputRulesTypes, deciderType, scopeResolverType, hook);
     }
 
     @Override
@@ -100,6 +108,11 @@ final class TasksTestBinding implements ApiBinding {
     @Override
     public Map<String, Class<?>> authenticateHooks() {
         return authenticateHooks;
+    }
+
+    @Override
+    public Map<String, Class<?>> inputRulesTypes() {
+        return inputRulesTypes;
     }
 
     @Override
