@@ -15,7 +15,7 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 from seampact.codegen.runtime.contract import NOT_FOUND_ROLE
 from seampact.codegen.runtime.cors_preflight import is_cors_preflight
 from seampact.codegen.runtime.failures import BoundaryFailureError, ContractRefusal, failure_place
-from seampact.codegen.runtime.idempotency import abandon_idempotency, settle_idempotency
+from seampact.codegen.runtime.idempotency import settle_idempotency
 from seampact.codegen.runtime.input_decoding import IncomingRequest, decode_input
 from seampact.codegen.runtime.raw_target import RawTarget, asgi_raw_target, without_origin
 from seampact.codegen.runtime.replies import Reply, error_reply, internal_error_reply, role_reply
@@ -24,6 +24,7 @@ from seampact.fastapi.runtime.api_binding import ApiBinding
 from seampact.fastapi.runtime.boot_check import BootCheckError, boot_problems, override_problems
 from seampact.fastapi.runtime.exception_roles import exception_reply
 from seampact.fastapi.runtime.handler_call import call_handler
+from seampact.fastapi.runtime.input_features import abandon_claim
 from seampact.fastapi.runtime.request_state import RequestState, scope_states
 
 _HTTP: Final = "http"
@@ -134,12 +135,12 @@ class ContractBoundary:
         try:
             await self.app(scope, received.replay(), checked.send)
         except Exception as failure:
-            await self._abandon_claim(state)
+            await abandon_claim(self.binding, state)
             await self._failed(state, checked, failure, send)
             return
 
         await checked.finish()
-        await self._abandon_claim(state)
+        await abandon_claim(self.binding, state)
 
     async def _settle_claim(self, state: RequestState, reply: Reply) -> None:
         """The claimed idempotency record completed with the reply about to go out, before its last byte, so a retry
@@ -152,21 +153,6 @@ class ContractBoundary:
 
         state.idempotency = None
         failure = await settle_idempotency(state.contract, state.operation_id, claimed, reply, store, call_handler)
-
-        if failure is not None:
-            await self.binding.tell_store_failure(state.operation_id, failure.reason, failure.cause, state.listener)
-
-    async def _abandon_claim(self, state: RequestState) -> None:
-        """A claimed key whose reply was never settled (a failure, a reply streamed past the check) is released, so a
-        retry runs again instead of waiting for the key's lifetime."""
-        claimed = state.idempotency
-        store = state.idempotency_store
-
-        if claimed is None or store is None:
-            return
-
-        state.idempotency = None
-        failure = await abandon_idempotency(claimed, store, call_handler)
 
         if failure is not None:
             await self.binding.tell_store_failure(state.operation_id, failure.reason, failure.cause, state.listener)

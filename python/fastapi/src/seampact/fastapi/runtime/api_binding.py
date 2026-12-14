@@ -12,6 +12,8 @@ from typing import TypeGuard
 import fastapi
 
 from seampact.codegen.runtime.contract import ApiContract
+from seampact.codegen.runtime.pydantic.contract_input import InputBuilder
+from seampact.codegen.runtime.pydantic.input_rules import InputRules
 from seampact.codegen.runtime.reply_verdict import ResponsesMode
 from seampact.codegen.runtime.run_settings import RunSettings
 from seampact.fastapi.runtime.placement import ApiPlacement, BindTarget, Factory, HookFactories
@@ -24,9 +26,10 @@ class BindingError(TypeError):
 
 @dataclass(slots=True, kw_only=True)
 class ApiBinding:
-    """`boot_problems` is None until the boot check ran; `route_entry` is what `target.routes` gained when the api's
-    router was included; `dependencies` are the generated access and input dependencies an override must not
-    replace."""
+    """`input_rules` are the app's rules by operation and part, and `input_builders` the typed input of each operation
+    they extend; `boot_problems` is None until the boot check ran; `route_entry` is what `target.routes` gained when
+    the api's router was included; `dependencies` are the generated access and input dependencies an override must
+    not replace."""
 
     placement: ApiPlacement
     contract: ApiContract
@@ -39,6 +42,8 @@ class ApiBinding:
     dependencies: list[Callable[..., object]] = field(default_factory=list)
     route_entry: object | None = None
     wrapped_handlers: dict[object, object] = field(default_factory=dict)
+    input_rules: InputRules = field(default_factory=dict)
+    input_builders: dict[str, InputBuilder] = field(default_factory=dict)
     boot_problems: list[str] | None = None
 
     @property
@@ -140,6 +145,7 @@ def api_binding(
     app: fastapi.FastAPI | None,
     hooks: HookFactories,
     settings: RunSettings,
+    input_rules: InputRules | None = None,
 ) -> ApiBinding:
     """Raises `BindingError` when the app cannot be told or `operations=` names an operation the api does not keep."""
     bound_app = _app_of(placement, target, app)
@@ -153,7 +159,13 @@ def api_binding(
         )
 
     return ApiBinding(
-        placement=placement, contract=contract, app=bound_app, target=target, hooks=hooks, settings=settings
+        placement=placement,
+        contract=contract,
+        app=bound_app,
+        target=target,
+        hooks=hooks,
+        settings=settings,
+        input_rules={operation_id: dict(parts) for operation_id, parts in (input_rules or {}).items()},
     )
 
 
