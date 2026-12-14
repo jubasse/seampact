@@ -23,7 +23,7 @@ from seampact.codegen.runtime.pydantic.checked_input import CheckedInput, checke
 from seampact.codegen.runtime.replies import error_reply
 from seampact.codegen.runtime.sync_driver import call_without_suspension, run_without_suspension
 from seampact.django.runtime.contract_replies import django_response, unexpected_response
-from seampact.django.runtime.idempotency_records import ReplayedReplyError, claim_idempotency
+from seampact.django.runtime.idempotency_records import ReplayedReplyError, abandon_claim, claim_idempotency
 from seampact.django.runtime.request_state import BoundaryState, raw_headers, state_of
 from seampact.hooks import RequestView
 from seampact.ninja.runtime.binding import ApiBinding, BoundOperation, binding_of
@@ -87,6 +87,7 @@ def _served(request: HttpRequest, binding: ApiBinding, operation_id: str) -> Htt
     state.admitted_operation = operation_id
     checked = run_without_suspension(_checked(request, state, bound, access, hooks, call_without_suspension))
     claim_idempotency(request, state, access.principal)
+    run_without_suspension(_refused_by_rules(request, state, bound, checked, call_without_suspension))
     endpoints = _handlers(binding, bound)(request)
     result = bound.call(endpoints, checked.typed)
     context = _reply_context(request, binding, state, checked, access, hooks, call_without_suspension)
@@ -104,6 +105,7 @@ async def _served_async(request: HttpRequest, binding: ApiBinding, operation_id:
     state.admitted_operation = operation_id
     checked = await _checked(request, state, bound, access, hooks, call_handler_async)
     await sync_to_async(claim_idempotency)(request, state, access.principal)
+    await _refused_by_rules(request, state, bound, checked, call_handler_async)
     endpoints = await sync_to_async(_handlers(binding, bound))(request)
     result: object = bound.call(endpoints, checked.typed)
     awaited = await result if isinstance(result, Awaitable) else result
@@ -111,6 +113,20 @@ async def _served_async(request: HttpRequest, binding: ApiBinding, operation_id:
     reply = await result_reply(binding.contract, operation_id, bound.types, awaited, context)
 
     return django_response(request, binding.contract, reply)
+
+
+async def _refused_by_rules(
+    request: HttpRequest, state: BoundaryState, bound: BoundOperation, checked: CheckedInput, call: HookCaller
+) -> None:
+    """Step 8b: the app's input rules, which release the claim when they refuse; `call` runs the release as the view
+    does, in its thread for an async view."""
+    if bound.rules is None:
+        return
+
+    async def abandon() -> None:
+        await call(lambda _: abandon_claim(request, state), None)
+
+    await bound.rules.refuse(checked.typed, abandon)
 
 
 def _bound(placement: ApiPlacement) -> ApiBinding:

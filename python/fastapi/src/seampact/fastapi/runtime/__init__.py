@@ -7,6 +7,7 @@ from seampact.codegen.runtime.access_steps import CredentialsType
 from seampact.codegen.runtime.framework_routes import FrameworkRouteRule
 from seampact.codegen.runtime.framework_versions import AcceptedFramework, VersionUnit
 from seampact.codegen.runtime.native_docs import NativeDocsError, read_native_docs
+from seampact.codegen.runtime.pydantic.input_rules import InputRules
 from seampact.codegen.runtime.reply_verdict import FrameworkEtagMode, ResponsesMode
 from seampact.codegen.runtime.run_settings import OperationSettings, OperationTypes, RunSettings
 from seampact.fastapi.runtime.api_binding import ApiBinding, BindingError, api_binding
@@ -47,6 +48,7 @@ __all__ = [
     "FrameworkRoutesCheck",
     "HookFactories",
     "HooksCheck",
+    "InputRules",
     "NativeDocsError",
     "OperationRoute",
     "OperationSettings",

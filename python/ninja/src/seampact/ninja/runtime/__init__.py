@@ -4,6 +4,7 @@ framework-neutral steps come from `seampact.codegen.runtime` and the shared boun
 
 from seampact.codegen.runtime.access_steps import CredentialsType
 from seampact.codegen.runtime.native_docs import NativeDocsError, read_native_docs
+from seampact.codegen.runtime.pydantic.input_rules import InputRules
 from seampact.codegen.runtime.reply_verdict import ResponsesMode
 from seampact.codegen.runtime.run_settings import OperationSettings, OperationTypes, RunSettings
 from seampact.ninja.runtime.binding import ApiBinding, BindingError, add_operation, api_binding, bind_api
@@ -24,6 +25,7 @@ __all__ = [
     "BindingError",
     "CredentialsType",
     "Factory",
+    "InputRules",
     "NativeDocsError",
     "NinjaAuth",
     "NinjaContractBoundary",
