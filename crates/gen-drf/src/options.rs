@@ -2,19 +2,22 @@
 //! switch is not offered, each refusal collected and each refused value read as its default.
 
 use seampact_family_django::{DjangoOptionsInput, DjangoTargetOptions, django_target_options};
-use seampact_family_python::{PythonGenerateInput, RulesMode, read_rules_option};
+use seampact_family_python::{
+    INPUT_RULES_KEY, PythonGenerateInput, RulesMode, read_input_rules_option, read_rules_option,
+};
 use seampact_plan::server_forms::Refusals;
 use seampact_plan::target_options::RulesMode as PlanRulesMode;
 
 use crate::target::DRF_ID;
 
-const OWN_OPTION_KEYS: &[&str] = &["rules"];
+const OWN_OPTION_KEYS: &[&str] = &["rules", INPUT_RULES_KEY];
 
 /// The options and artefact switches of one drf entry.
 #[derive(Debug, Clone, Copy)]
 pub(crate) struct DrfOptions {
     pub(crate) shared: DjangoTargetOptions,
     pub(crate) rules: RulesMode,
+    pub(crate) input_rules: bool,
 }
 
 /// The entry's options and artefacts; every refusal goes to `refusals`.
@@ -37,5 +40,9 @@ pub(crate) fn read_options(input: &PythonGenerateInput<'_>, refusals: &mut Refus
         PlanRulesMode::SeampactConsistent => RulesMode::SeampactConsistent,
     };
 
-    DrfOptions { shared, rules }
+    DrfOptions {
+        shared,
+        rules,
+        input_rules: read_input_rules_option(values, refusals),
+    }
 }

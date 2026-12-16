@@ -4,7 +4,7 @@ type; the generated serializer then runs the value rules; each issue keeps its `
 bounded by `MAX_RENDERED_ISSUES`; the handler gets the input as frozen dataclasses."""
 
 import dataclasses
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from typing import Final
 
 from rest_framework.exceptions import ErrorDetail
@@ -36,6 +36,9 @@ _RULES: Final = {
     "max_length": "maxLength",
 }
 _ITEM_RULES: Final = {"min_length": "minItems", "max_length": "maxItems", "empty": "minItems"}
+
+type RuleName = Callable[[str, IrMap], str]
+"""The rule an error code names, given the type use of the member that carries it."""
 
 
 @dataclasses.dataclass(slots=True)
@@ -91,8 +94,19 @@ def typed_parts(contract: ApiContract, operation_id: str, decoded: DecodedInput)
     return TypedParts(tree, issues)
 
 
-def serializer_issues(contract: ApiContract, operation_id: str, errors: Mapping[str, object]) -> list[Issue]:
-    """The serializer's errors as issues in wire names."""
+def contract_rule(code: str, type_use: IrMap) -> str:
+    """The contract's rule for a DRF or Django error code; an array's length rules are its own."""
+    rules = _ITEM_RULES if ir_string(type_use, "kind") == "array" else {}
+
+    return rules.get(code) or _RULES.get(code) or code
+
+
+def serializer_issues(
+    contract: ApiContract, operation_id: str, errors: Mapping[str, object], rule_name: RuleName = contract_rule
+) -> list[Issue]:
+    """The serializer's errors as issues in wire names, each rule named by `rule_name`. An error under a key the
+    contract does not name (`non_field_errors`, a member the app's serializer adds) points at its nearest mapped
+    parent."""
     operation = contract.operation(operation_id)
     params = ir_map(operation, "params")
     issues: list[Issue] = []
@@ -104,13 +118,19 @@ def serializer_issues(contract: ApiContract, operation_id: str, errors: Mapping[
 
         if isinstance(part_errors, Mapping):
             for attribute, found in part_errors.items():
-                name = wire_names.get(str(attribute), str(attribute))
-                issues += _issues(contract, issue_in, _param_pointer(issue_in, name), types.get(name, {}), found)
+                name = wire_names.get(str(attribute))
+
+                if name is None:
+                    issues += _issues(contract, issue_in, "", {}, found, rule_name)
+                else:
+                    issues += _issues(
+                        contract, issue_in, _param_pointer(issue_in, name), types.get(name, {}), found, rule_name
+                    )
 
     body_errors = errors.get(_BODY)
 
     if body_errors is not None:
-        issues += _issues(contract, _BODY, "", ir_map(ir_map(operation, "input"), "schema"), body_errors)
+        issues += _issues(contract, _BODY, "", ir_map(ir_map(operation, "input"), "schema"), body_errors, rule_name)
 
     return issues
 
@@ -140,14 +160,14 @@ def built_input[I](input_type: type[I], validated: Mapping[str, object]) -> I:
     return built
 
 
-def _issues(contract: ApiContract, issue_in: str, pointer: str, type_use: IrMap, found: object) -> list[Issue]:
+def _issues(
+    contract: ApiContract, issue_in: str, pointer: str, type_use: IrMap, found: object, rule_name: RuleName
+) -> list[Issue]:
     if isinstance(found, ErrorDetail):
-        rules = _ITEM_RULES if ir_string(type_use, "kind") == "array" else {}
-        code = str(found.code)
-        return [Issue(issue_in, pointer, rules.get(code) or _RULES.get(code) or code)]
+        return [Issue(issue_in, pointer, rule_name(str(found.code), type_use))]
 
     if isinstance(found, list):
-        return [issue for item in found for issue in _issues(contract, issue_in, pointer, type_use, item)]
+        return [issue for item in found for issue in _issues(contract, issue_in, pointer, type_use, item, rule_name)]
 
     if not isinstance(found, Mapping):
         return [Issue(issue_in, pointer, TYPE_RULE)]
@@ -157,7 +177,7 @@ def _issues(contract: ApiContract, issue_in: str, pointer: str, type_use: IrMap,
         return [
             issue
             for index, item in found.items()
-            for issue in _issues(contract, issue_in, f"{pointer}/{index}", items, item)
+            for issue in _issues(contract, issue_in, f"{pointer}/{index}", items, item, rule_name)
         ]
 
     schema_id = ir_string(type_use, "schema") or ""
@@ -169,8 +189,14 @@ def _issues(contract: ApiContract, issue_in: str, pointer: str, type_use: IrMap,
     issues: list[Issue] = []
 
     for attribute, item in found.items():
-        name = wire_names.get(str(attribute), str(attribute))
-        issues += _issues(contract, issue_in, f"{pointer}/{_escaped(name)}", ir_map(properties.get(name), "type"), item)
+        name = wire_names.get(str(attribute))
+
+        if name is None:
+            issues += _issues(contract, issue_in, pointer, {}, item, rule_name)
+        else:
+            issues += _issues(
+                contract, issue_in, f"{pointer}/{_escaped(name)}", ir_map(properties.get(name), "type"), item, rule_name
+            )
 
     return issues
 

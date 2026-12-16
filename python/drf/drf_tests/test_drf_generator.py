@@ -141,6 +141,17 @@ def test_seampact_consistent_rules_are_generated_validators(repository_root: Pat
     assert {path for path in native if native[path] != consistent[path]} == {"drf.py"}
 
 
+def test_input_rules_add_the_settings_key_and_nothing_else(repository_root: Path) -> None:
+    ir = contract(reference_ir(repository_root, "tasks"))
+    off = {file.path: file.contents for file in generated_files(ir)}
+    on = {file.path: file.contents for file in generated_files(ir, options={"inputRules": True})}
+
+    assert "input_rules" not in off["settings.py"]
+    assert "input_rules: _abc.Mapping[str, _abc.Mapping[str, str]]" in on["settings.py"]
+    assert '"input_rules"' in on["settings.py"]
+    assert {path for path in off if off[path] != on[path]} == {"settings.py"}
+
+
 def _serializer_attributes_ir(repository_root: Path) -> dict[str, JsonValue]:
     """The reference contract reduced to `createTask`, whose body gains members named after serializer attributes."""
     ir = reference_ir(repository_root, "tasks")
@@ -188,6 +199,7 @@ def test_members_named_like_serializer_attributes_validate_and_type_check(reposi
         ({"handlers": "perOperation"}, {}, "options.handlers.unsupported"),
         ({"indent": 2}, {}, "options.indent.unsupported"),
         ({"rules": "strict"}, {}, "options.rules.invalid"),
+        ({"inputRules": "yes"}, {}, "options.inputRules.invalid"),
         ({"catchAll": "no"}, {}, "options.catchAll.invalid"),
         ({"enumCase": "lower"}, {}, "options.naming.unsupported"),
         ({"layout": "flat"}, {}, "options.layout.unsupported"),

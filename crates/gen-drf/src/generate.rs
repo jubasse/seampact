@@ -42,8 +42,26 @@ const BOUNDARY_BASE: BoundaryBase = BoundaryBase {
 // DRF's own names for the classes an app sets per access kind.
 const ACCESS_KEY_NAME: &str = "access";
 const ACCESS_KEY_ANNOTATION: &str = "_abc.Mapping[str, _abc.Mapping[str, _abc.Sequence[str]]]";
+// The dotted path of the serializer of each operation's input part, which the app's input rules
+// extend; the key exists only when the entry turns `inputRules` on.
+const INPUT_RULES_KEY_NAME: &str = "input_rules";
+const INPUT_RULES_KEY_ANNOTATION: &str = "_abc.Mapping[str, _abc.Mapping[str, str]]";
 const DRF_MODULE_PATH: &str = ".drf";
 const DRF_MODULE_ALIAS: &str = "_drf";
+
+/// The keys of `settings.SEAMPACT["<api>"]` DRF adds to the shared ones.
+fn target_settings_keys(options: &DrfOptions) -> Vec<SettingsKey> {
+    let mut keys = vec![SettingsKey::new(ACCESS_KEY_NAME, ACCESS_KEY_ANNOTATION)];
+
+    if options.input_rules {
+        keys.push(SettingsKey::new(
+            INPUT_RULES_KEY_NAME,
+            INPUT_RULES_KEY_ANNOTATION,
+        ));
+    }
+
+    keys
+}
 
 /// Writes the files of the entry, sorted by path.
 ///
@@ -101,7 +119,7 @@ pub(crate) fn generate_drf(input: &PythonGenerateInput<'_>) -> Result<Generated,
         ir.api.id.as_str(),
         &layout.api_class,
         &resources,
-        &[SettingsKey::new(ACCESS_KEY_NAME, ACCESS_KEY_ANNOTATION)],
+        &target_settings_keys(&options),
     );
     let boundary = boundary_file(
         ir,

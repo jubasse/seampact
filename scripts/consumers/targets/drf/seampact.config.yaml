@@ -4,6 +4,7 @@ outDir: generated
 openapi: none
 sources:
   contract: { path: contract }
+  inputRules: { path: input-rules-contract }
 targets:
   - id: tasks
     out: tasks
@@ -45,3 +46,8 @@ targets:
     out: tasks_split_sort
     use: pypi:seampact-drf
     api: tasksSplitSort
+  - id: inputRules
+    out: input_rules
+    use: pypi:seampact-drf
+    api: inputRules
+    options: { inputRules: true }

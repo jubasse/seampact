@@ -316,7 +316,7 @@ def _failing_stream() -> Iterator[bytes]:
 @pytest.fixture(scope="module")
 def package(repository_root: Path, tmp_path_factory: pytest.TempPathFactory) -> ModuleType:
     directory = tmp_path_factory.mktemp("boundary") / _PACKAGE
-    write_package(generated_files(contract(_served_ir(repository_root))), directory)
+    write_package(generated_files(contract(_served_ir(repository_root)), options={"inputRules": True}), directory)
     imported = imported_package(directory, _PACKAGE)
     operations = importlib.import_module(f"{_PACKAGE}.operations")
 

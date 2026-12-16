@@ -36,7 +36,7 @@ const inputRulesReasonOn = (target: string): string =>
 export const DECLARED_DEFERRALS: readonly DeclaredDeferral[] = [
   {
     caseId: INPUT_RULES_CASE_ID,
-    targets: ["drf", "api-platform"],
+    targets: ["api-platform"],
     reasonOn: inputRulesReasonOn,
   },
 ];

@@ -15,7 +15,8 @@
         "symfony",
         "spring-boot",
         "fastapi",
-        "ninja"
+        "ninja",
+        "drf"
       ]
     }
   ],
