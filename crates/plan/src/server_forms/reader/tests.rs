@@ -1298,6 +1298,67 @@ fn an_open_enum_a_union_a_map_and_kept_unknown_keys_are_refused_by_name() -> Tes
     assert_refused_at(&collected, "schema.map.unsupported", "/schemas/Task")
 }
 
+fn plan_a_map_response_for_target(target: TargetId) -> TestResult<Collected<KeptForms>> {
+    let ir = reference_ir_with("tasks", |document| {
+        keep(document, Kept::Only(&["getTask"]))?;
+        put(
+            document,
+            "/operations/0/responses/0",
+            "body",
+            json!({"kind": "ref", "schema": "Task"}),
+        )?;
+        schema_of_kind(
+            document,
+            "Task",
+            "map",
+            json!({"values": {"kind": "scalar", "type": "string", "refinements": {}}}),
+        )
+    })?;
+    let request = KeptFormsRequest {
+        target,
+        releases: &[],
+    };
+
+    Ok(plan_kept_forms(&ir, &request)?)
+}
+
+#[test]
+fn a_target_that_writes_maps_collects_the_map_schema_it_reaches() -> TestResult {
+    let collected = plan_a_map_response_for_target(TargetId::new("laravel"))?;
+
+    assert_eq!(codes_of(&collected), Vec::<&str>::new());
+    assert_eq!(
+        collected
+            .plan
+            .maps
+            .iter()
+            .map(SchemaId::as_str)
+            .collect::<Vec<_>>(),
+        ["Task"]
+    );
+    assert!(
+        !collected
+            .plan
+            .objects
+            .iter()
+            .any(|id| id.as_str() == "Task")
+    );
+
+    Ok(())
+}
+
+#[test]
+fn a_target_that_does_not_write_maps_refuses_the_map_schema() -> TestResult {
+    for target in ["symfony", "api-platform", "spring-boot"] {
+        let collected = plan_a_map_response_for_target(TargetId::new(target))?;
+
+        assert_refused_at(&collected, "schema.map.unsupported", "/schemas/Task")?;
+        assert!(collected.plan.maps.is_empty(), "target {target}");
+    }
+
+    Ok(())
+}
+
 #[test]
 fn a_property_default_and_a_sensitive_property_are_refused_by_name() -> TestResult {
     let collected = plan_only(&["getChannel"], Releases::AllIn(RELEASE), |document| {
