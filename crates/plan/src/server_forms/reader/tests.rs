@@ -1360,7 +1360,7 @@ fn a_map_outside_an_object_property_is_refused_even_where_maps_are_written() -> 
     let collected = plan_a_map_for_target(TargetId::new("laravel"), false)?;
 
     assert_refused_at(&collected, "schema.map.unsupported", "/schemas/CreateTask")?;
-    assert!(collected.plan.maps.is_empty());
+    assert_eq!(collected.plan.maps, Vec::<SchemaId>::new());
 
     Ok(())
 }
