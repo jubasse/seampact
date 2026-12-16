@@ -17,6 +17,11 @@ export interface PackVariant {
   /** The pack's directory name, `pack-<name>` under `fixtures/golden`. */
   name: string;
   edits: TextEdit[];
+  /**
+   * A pack kept frozen as test data under `fixtures/frozen-packs/<name>`, installed in the variant's own
+   * `node_modules` so the variant resolves it before the workspace's pack, which moves on.
+   */
+  frozenPack?: string;
 }
 
 const SHARED_HEADER = "# shared/base.yaml: the workspace's shared file, seen by both apis\n";
@@ -65,11 +70,14 @@ const DROP_SCHEMA_INVALID_BINDING: TextEdit = {
   replace: "",
 };
 
+export const FROZEN_PACKS_DIRECTORY = "fixtures/frozen-packs";
+
 export const PACK_VARIANTS: readonly PackVariant[] = [
   { name: "crud-rights", edits: [listPack("crud-rights")] },
   {
     name: "laravel",
     edits: [listPack("laravel"), ...usePagingStyle("laravelPages"), DROP_LIST_SORT],
+    frozenPack: "pack-laravel",
   },
   { name: "hal", edits: [listPack("hal"), ...usePagingStyle("halPages"), DROP_SEARCH_EXAMPLES] },
   {
@@ -98,11 +106,13 @@ function applyEdit(text: string, edit: TextEdit, variant: string): string {
 
 /**
  * The variant contracts, keyed by repository-relative path, from the reference files (keyed by path under the
- * reference) and the golden directory they are written under.
+ * reference), the golden directory they are written under and the frozen packs' files (keyed by path under
+ * `fixtures/frozen-packs`).
  */
 export function packVariantFiles(
   reference: ReadonlyMap<string, string>,
   goldenDirectory: string,
+  frozenPacks: ReadonlyMap<string, string> = new Map(),
 ): Map<string, string> {
   const generated = new Map<string, string>();
 
@@ -122,6 +132,17 @@ export function packVariantFiles(
 
     for (const [file, text] of files) {
       generated.set(`${goldenDirectory}/pack-${variant.name}/contract/${file}`, text);
+    }
+
+    for (const [file, text] of frozenPacks) {
+      const [packDirectory = "", ...inside] = file.split("/");
+
+      if (packDirectory !== variant.frozenPack) continue;
+
+      generated.set(
+        `${goldenDirectory}/pack-${variant.name}/contract/node_modules/@seampact/${packDirectory}/${inside.join("/")}`,
+        text.replace(/\r\n/g, "\n"),
+      );
     }
   }
 
