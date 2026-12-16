@@ -66,7 +66,7 @@ final class SymfonyGenerator implements Generator, HandlerWarningGenerator
     public function generate(ContractIR $ir, TargetEntry $entry): array
     {
         $refusals = new Refusals($entry->id, $this->flavour->target(), $this->flavour->package());
-        $options = TargetOptions::read(new OptionValues($entry->options, $this->flavour->target(), TargetOptions::KEYS, $refusals), $entry->namespace);
+        $options = TargetOptions::read(new OptionValues($entry->options, $this->flavour->target(), [...TargetOptions::KEYS, ...$this->flavour->ownOptionKeys()], $refusals), $entry->namespace);
         (new ArtefactSwitches($this->flavour->target(), null, Delivery::Consumer))->read($entry->artefacts, $refusals);
         $kept = new KeptForms($ir, $refusals, new SymfonyReleases());
         $refusals->throwIfAny();
@@ -75,7 +75,7 @@ final class SymfonyGenerator implements Generator, HandlerWarningGenerator
         }
 
         $layout = new ApiLayout($ir, $options->namespace, $kept, $refusals);
-        $placement = new SymfonyPlacement($layout, $kept, $this->flavour);
+        $placement = new SymfonyPlacement($layout, $kept, $this->flavour, $options);
         $refusals->throwIfAny();
 
         $types = new PhpTypes($layout);

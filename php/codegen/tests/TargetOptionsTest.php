@@ -35,6 +35,24 @@ final class TargetOptionsTest extends TestCase
         self::assertTrue($refusals->isEmpty());
     }
 
+    public function testTheInputRulesFlagIsReadWhenTheTargetKnowsItsKey(): void
+    {
+        $refusals = new Refusals('server', 'api-platform', 'seampact/api-platform');
+        $values = new OptionValues((object) ['inputRules' => true], 'api-platform', [...TargetOptions::KEYS, TargetOptions::INPUT_RULES], $refusals);
+        $options = TargetOptions::read($values, self::NAMESPACE);
+
+        self::assertTrue($options?->inputRules);
+        self::assertTrue($refusals->isEmpty());
+    }
+
+    public function testTheInputRulesKeyIsUnknownToATargetThatDoesNotListIt(): void
+    {
+        $refusals = new Refusals('server', 'laravel', 'seampact/laravel');
+        TargetOptions::read(new OptionValues((object) ['inputRules' => true], 'laravel', TargetOptions::KEYS, $refusals), self::NAMESPACE);
+
+        self::assertFalse($refusals->isEmpty());
+    }
+
     /**
      * @param array<string, mixed> $raw
      * @param list<string> $codes

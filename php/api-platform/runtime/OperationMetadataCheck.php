@@ -14,8 +14,8 @@ use Symfony\Component\HttpKernel\CacheWarmer\CacheWarmerInterface;
  * The metadata part of the api's boot check (ADR 0029 "The boot check"), run by `cache:warmup`: API Platform's final
  * metadata of each generated resource, as an app's metadata extension left it, must keep every switch that turns off
  * API Platform's own request handling, the generated processor and no provider, and set neither security expression
- * that needs a denormalized object. A service tagged as app input rules is refused by name, since this target runs
- * none yet (ADR 0029 "App input rules"). Every problem is listed at once, then thrown.
+ * that needs a denormalized object. A service tagged as app input rules is refused by name when the api is generated
+ * without the transitional `inputRules` option, since the target then runs none (ADR 0029 "App input rules"). Every problem is listed at once, then thrown.
  */
 #[Exclude]
 final class OperationMetadataCheck implements CacheWarmerInterface
@@ -30,7 +30,7 @@ final class OperationMetadataCheck implements CacheWarmerInterface
 
     public const INPUT_RULES_TAG_SUFFIX = '.input_rules';
     public const INPUT_RULES_REFUSAL = 'input.rules.unsupported';
-    public const INPUT_RULES_RELEASE = '1.2.0';
+    public const INPUT_RULES_RELEASE = '2.0.0';
 
     /**
      * @param list<class-string> $resourceClasses the api's generated resources

@@ -26,6 +26,9 @@ final readonly class TargetOptions
     private const PER_RESOURCE = 'perResource';
     private const NAMING_KEYS = ['suffixes', 'escape', 'enumCase'];
 
+    /** The transitional option of a target that takes the app's input rules only when asked; the targets that list it among their own keys read it here. */
+    public const INPUT_RULES = 'inputRules';
+
     /** Every key these options read, the ones refused by name included. */
     public const KEYS = [
         self::INDENT, self::LAYOUT, self::RULES, self::RESPONSES, self::BODY_VALIDATION,
@@ -40,6 +43,7 @@ final readonly class TargetOptions
         public bool $bodyValidation,
         public FrameworkEtagMode $frameworkEtag,
         public bool $catchAll,
+        public bool $inputRules = false,
     ) {
     }
 
@@ -52,6 +56,7 @@ final readonly class TargetOptions
         $etag = $values->choice(self::FRAMEWORK_ETAG, FrameworkEtagMode::Strip);
         $bodyValidation = $values->flag(self::BODY_VALIDATION, false);
         $catchAll = $values->flag(self::CATCH_ALL, true);
+        $inputRules = $values->flag(self::INPUT_RULES, false);
         $target = $values->target();
 
         if ($values->has(self::LAYOUT)) {
@@ -68,11 +73,11 @@ final readonly class TargetOptions
             }
         }
 
-        if ($indent === null || $rules === null || $responses === null || $etag === null || $bodyValidation === null || $catchAll === null) {
+        if ($indent === null || $rules === null || $responses === null || $etag === null || $bodyValidation === null || $catchAll === null || $inputRules === null) {
             return null;
         }
 
-        return new self($psr4Namespace, $indent, $rules, $responses, $bodyValidation, $etag, $catchAll);
+        return new self($psr4Namespace, $indent, $rules, $responses, $bodyValidation, $etag, $catchAll, $inputRules);
     }
 
     private static function indentOf(OptionValues $values): ?int

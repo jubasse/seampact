@@ -59,10 +59,15 @@ final class ApiPlatformFlavour implements SymfonyFlavour
         return ApiPlatformBoundarySubscriber::class;
     }
 
-    /** App input rules wait for 1.2.0 (ADR 0029 "App input rules"): the placement generates no interface, and the boot check refuses a tagged service. */
-    public function refusesInputRules(): bool
+    public function ownOptionKeys(): array
     {
-        return true;
+        return [TargetOptions::INPUT_RULES];
+    }
+
+    /** Without the transitional `inputRules` option the placement generates no interface, and the metadata check refuses a tagged service. */
+    public function refusesInputRules(TargetOptions $options): bool
+    {
+        return !$options->inputRules;
     }
 
     public function frameworkRouteControllers(): array
@@ -123,9 +128,15 @@ final class ApiPlatformFlavour implements SymfonyFlavour
             $processors[] = var_export($operation->id, true) . ' => ' . $file->name($names->processorClass($operation->id)) . '::class';
         }
 
-        return '$services->set(' . var_export("seampact.{$names->placement->layout->ir->api->id}.metadata_check", true) . ', ' . $file->name(OperationMetadataCheck::class) . '::class)->autowire()->args([\'$api\' => '
-            . var_export($names->placement->layout->ir->api->id, true)
-            . ', \'$resourceClasses\' => [' . implode(', ', $resources) . '], \'$processors\' => [' . implode(', ', $processors) . '], \'$inputRules\' => new ' . $file->name(TaggedIteratorArgument::class) . '(' . var_export(Hooks::tag($names->placement->layout->ir->api->id, OperationMetadataCheck::INPUT_RULES_TAG_SUFFIX), true) . ')])->tag(\'kernel.cache_warmer\');';
+        $api = $names->placement->layout->ir->api->id;
+        $arguments = '\'$api\' => ' . var_export($api, true)
+            . ', \'$resourceClasses\' => [' . implode(', ', $resources) . '], \'$processors\' => [' . implode(', ', $processors) . ']';
+        // With the input rules on, the Symfony boot check lists the tagged services; the metadata check refuses them only when the target runs none.
+        if ($names->placement->inputRules() === null) {
+            $arguments .= ', \'$inputRules\' => new ' . $file->name(TaggedIteratorArgument::class) . '(' . var_export(Hooks::tag($api, OperationMetadataCheck::INPUT_RULES_TAG_SUFFIX), true) . ')';
+        }
+
+        return '$services->set(' . var_export("seampact.{$api}.metadata_check", true) . ', ' . $file->name(OperationMetadataCheck::class) . '::class)->autowire()->args([' . $arguments . '])->tag(\'kernel.cache_warmer\');';
     }
 
     private function namesOf(SymfonyPlacement $placement): ApiPlatformPlacement
