@@ -10,9 +10,11 @@ use Seampact\Codegen\PhpType;
 use Seampact\Codegen\PhpTypes;
 use Seampact\Codegen\Tests\Support\AppTypeNames;
 use Seampact\Codegen\Tests\Support\ReferenceIr;
+use Seampact\Ir\Model\MapSchema;
 use Seampact\Ir\Model\ObjectSchema;
 use Seampact\Ir\Model\Param;
 use Seampact\Ir\Model\Property;
+use Seampact\Ir\Model\RefTypeUse;
 
 final class PhpTypesTest extends TestCase
 {
@@ -43,6 +45,25 @@ final class PhpTypesTest extends TestCase
         self::assertSame('?DateTimeImmutable', $type->doc);
         self::assertFalse($type->needsDoc());
         self::assertSame(['DateTimeImmutable' => 'DateTimeImmutable'], $file->namespace->getUses());
+    }
+
+    public function testAMapSchemaIsAnArrayWhoseDocKeysByStringWithTheValuesType(): void
+    {
+        $document = ReferenceIr::keeping(ReferenceIr::document(), ['getTask']);
+        $schemas = get_object_vars($document)['schemas'] ?? null;
+        $task = $schemas instanceof \stdClass ? (get_object_vars($schemas)['Task'] ?? null) : null;
+        self::assertInstanceOf(\stdClass::class, $task);
+        $task->kind = 'map';
+        $task->values = json_decode('{"kind":"array","items":{"kind":"scalar","type":"string","refinements":{}}}', false, 512, JSON_THROW_ON_ERROR);
+        unset($task->properties);
+        $ir = ReferenceIr::read($document);
+        $map = $ir->schemas['Task'] ?? null;
+        self::assertInstanceOf(MapSchema::class, $map);
+
+        $type = (new PhpTypes(new AppTypeNames(), ['Task' => $map]))->of(new RefTypeUse('Task'), new PhpClassFile('App\\Types\\Holder'));
+
+        self::assertSame('array', $type->native);
+        self::assertSame('array<string, list<string>>', $type->doc);
     }
 
     public function testAnOptionalParameterIsNullableAndARequiredOneIsNot(): void

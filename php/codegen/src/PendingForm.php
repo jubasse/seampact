@@ -35,4 +35,5 @@ enum PendingForm
     case BinaryResponse;
     case RedirectResponse;
     case Union;
+    case Map;
 }
