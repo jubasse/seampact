@@ -198,7 +198,7 @@ The Data column lists what the boundary produces for each role. A datum marked r
 
 | Role | Default code | Status | Nature | Data, and the default code's params |
 |---|---|---|---|---|
-| `schemaInvalid` | `api.schema_invalid` | 400 | refused | `issues` (required): a list of `{ in, pointer, rule }`, where `in` is `path`, `query`, `header` or `body` |
+| `schemaInvalid` | `api.schema_invalid` | 400 | refused | `issues` (required): a list of `{ in, pointer, rule, field?, message? }`, where `in` is `path`, `query`, `header` or `body`; `field` is the input's name as the target's framework writes it (Laravel: the dotted path, `tags.0.name`; a parameter's name outside the body), `message` the framework's own message text. A target that does not fill `field` or `message` refuses a binding that reads it by path, naming the role, the member and the target |
 | `unauthenticated` | `api.unauthenticated` | 401 | refused | none |
 | `forbidden` | `api.forbidden` | 403 | refused | `pointer`: the restricted input field; required on an operation with a rejected restricted input field, absent otherwise |
 | `csrfInvalid` | `api.csrf_invalid` | 403 | refused | none |
