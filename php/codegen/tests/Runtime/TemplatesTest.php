@@ -119,6 +119,63 @@ final class TemplatesTest extends TestCase
         self::assertFalse(Templates::render($each, [], false)->present);
     }
 
+    /** @return array<string, mixed> */
+    private static function groupByField(): array
+    {
+        return [
+            'kind' => 'group',
+            'of' => 'issues',
+            'by' => ['kind' => 'slot', 'slot' => 'item', 'path' => ['field']],
+            'as' => ['kind' => 'slot', 'slot' => 'item', 'path' => ['message']],
+        ];
+    }
+
+    public function testAKeyedEachGroupsTheMessagesByKeyInTheOrderTheKeysFirstOccur(): void
+    {
+        $issues = [
+            ['field' => 'title', 'message' => 'The title field is required.'],
+            ['field' => 'tags.0', 'message' => 'The tags.0 field must be a string.'],
+            ['field' => 'title', 'message' => 'The title field must be at least 3 characters.'],
+        ];
+
+        $rendered = Templates::render(self::groupByField(), ['issues' => $issues], false);
+
+        self::assertSame(
+            '{"title":["The title field is required.","The title field must be at least 3 characters."],"tags.0":["The tags.0 field must be a string."]}',
+            json_encode($rendered->value, JSON_THROW_ON_ERROR),
+        );
+    }
+
+    public function testAKeyedEachWritesAnObjectWhenEmptyAndWhenEveryKeyIsAnInteger(): void
+    {
+        self::assertSame('{}', json_encode(Templates::render(self::groupByField(), ['issues' => []], false)->value, JSON_THROW_ON_ERROR));
+
+        $issues = [['field' => 0, 'message' => 'a'], ['field' => 1, 'message' => 'b']];
+
+        self::assertSame('{"0":["a"],"1":["b"]}', json_encode(Templates::render(self::groupByField(), ['issues' => $issues], false)->value, JSON_THROW_ON_ERROR));
+    }
+
+    public function testAKeyedEachDropsAnElementWithoutKeyOrValueAndHasNoValueWithoutItsList(): void
+    {
+        $issues = [['message' => 'no field'], ['field' => 'title'], ['field' => 'title', 'message' => 'kept']];
+
+        self::assertSame('{"title":["kept"]}', json_encode(Templates::render(self::groupByField(), ['issues' => $issues], false)->value, JSON_THROW_ON_ERROR));
+        self::assertFalse(Templates::render(self::groupByField(), [], false)->present);
+    }
+
+    public function testAKeyedEachKeyMayBeATextOverSlots(): void
+    {
+        $template = self::groupByField();
+        $template['by'] = ['kind' => 'text', 'parts' => [
+            ['kind' => 'slot', 'slot' => 'item', 'path' => ['in']],
+            ['kind' => 'text', 'text' => ':'],
+            ['kind' => 'slot', 'slot' => 'item', 'path' => ['pointer']],
+        ]];
+        $issues = [['in' => 'query', 'pointer' => '/page', 'message' => 'bad']];
+
+        self::assertSame('{"query:\/page":["bad"]}', json_encode(Templates::render($template, ['issues' => $issues], false)->value, JSON_THROW_ON_ERROR));
+    }
+
     public function testATemplateOfAnUnknownKindIsALogicError(): void
     {
         $this->expectException(\LogicException::class);

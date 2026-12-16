@@ -30,6 +30,7 @@ final class Templates
             'text' => self::text($template, $slots),
             'literal' => Rendered::of(is_array($template) ? ($template['value'] ?? null) : null),
             'each' => self::each($template, $slots, $writeNulls),
+            'group' => self::group($template, $slots, $writeNulls),
             default => throw new \LogicException('seampact: the template kind ' . var_export(Ir::string($template, 'kind'), true) . ' is not one the boundary renders.'),
         };
     }
@@ -110,6 +111,56 @@ final class Templates
         }
 
         return Rendered::of($items);
+    }
+
+    /**
+     * A keyed `$each`: an object whose members, named by the key of each element, hold the arrays of what `as` renders.
+     * An element whose key or `as` has no value is dropped. The result is an object even when empty, or when every key
+     * is a decimal integer, since a PHP array with keys 0..n would encode as a list.
+     *
+     * @param array<string, mixed> $slots
+     */
+    private static function group(mixed $template, array $slots, bool $writeNulls): Rendered
+    {
+        $source = $slots[Ir::string($template, 'of') ?? ''] ?? null;
+        if (!is_array($source)) {
+            return Rendered::missing();
+        }
+
+        /** @var array<string, list<mixed>> $groups */
+        $groups = [];
+        $perItem = Ir::map($slots, self::ITEM_SLOTS);
+        foreach (array_values($source) as $index => $item) {
+            /** @var array<string, mixed> $bound */
+            $bound = [...$slots, self::ITEM_SLOT => $item, ...Ir::map($perItem, $index)];
+            $key = self::groupKey(Ir::map($template, 'by'), $bound);
+            $value = self::render(Ir::map($template, 'as'), $bound, $writeNulls);
+            if ($key === null || !$value->present) {
+                continue;
+            }
+            $groups[$key][] = $value->value;
+        }
+
+        $object = new \stdClass();
+        foreach ($groups as $key => $values) {
+            $object->{(string) $key} = $values;
+        }
+
+        return Rendered::of($object);
+    }
+
+    /**
+     * @param array<array-key, mixed> $by
+     * @param array<string, mixed> $slots
+     */
+    private static function groupKey(array $by, array $slots): ?string
+    {
+        $key = Ir::string($by, 'kind') === 'text' ? self::text($by, $slots) : self::slot($by, $slots);
+        if (!$key->present || !(is_string($key->value) || is_int($key->value) || is_float($key->value))) {
+            return null;
+        }
+
+        return (string) $key->value;
     }
 
     /** @param array<string, mixed> $slots */
