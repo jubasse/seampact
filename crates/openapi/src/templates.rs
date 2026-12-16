@@ -1,9 +1,10 @@
 //! The templates of a wire format and the schemas of the slots they write.
 
 use indexmap::IndexMap;
+use seampact_diagnostics::InternalError;
 use seampact_ir::{
-    Absent, EachTemplate, KnownTemplateRef, KnownTextPartRef, MemberName, ObjectTemplate, Template,
-    TextTemplate,
+    Absent, ArrayTemplate, EachTemplate, KnownTemplateRef, KnownTextPartRef, MemberName,
+    ObjectTemplate, Template, TextTemplate,
 };
 use seampact_js::OBJECT_PROTOTYPE_NAMES;
 use seampact_json::{JsonObject, JsonValue};
@@ -11,6 +12,7 @@ use seampact_target::{IrLocation, NotGeneratedForm};
 
 use crate::OpenApiError;
 use crate::emit_context::{EmitContext, refuse_not_emitted, refuse_unknown};
+use crate::json_value::integer_value;
 use crate::schemas::nullable_schema;
 
 /// Whether a slot always has a value, may have none, or never has one here.
@@ -100,17 +102,54 @@ pub(crate) fn template_schema(
             object_template_schema(context, object, slots, absent, location)
         }
         KnownTemplateRef::Each(each) => each_schema(context, each, slots, absent, location),
-        KnownTemplateRef::Array(_) => {
+        KnownTemplateRef::Array(array) => {
+            array_template_schema(context, array, slots, absent, location)
+        }
+    }
+}
+
+/// The schema of an array template: its items in order, each always written, since an item with no
+/// value would shift the others.
+fn array_template_schema(
+    context: &mut EmitContext<'_>,
+    template: &ArrayTemplate,
+    slots: &SlotSchemas,
+    absent: &Absent,
+    location: &IrLocation,
+) -> Result<Option<SlotValue>, OpenApiError> {
+    let mut items: Vec<JsonValue> = Vec::with_capacity(template.items.len());
+
+    for (index, item) in template.items.iter().enumerate() {
+        let item_location = location.below(&["items", &index.to_string()]);
+        let Some(value) = template_schema(context, item, slots, absent, &item_location)? else {
+            return Ok(None);
+        };
+
+        if value.presence != SlotPresence::Always {
             refuse_not_emitted(
                 context,
                 NotGeneratedForm::OpenapiTemplateArray,
-                "An 'array' template",
-                location,
+                "An 'array' item that may have no value",
+                &item_location,
             );
 
-            Ok(None)
+            return Ok(None);
         }
+
+        items.push(JsonValue::Object(value.schema));
     }
+
+    let count = i64::try_from(items.len()).map_err(|_| {
+        InternalError::new("an 'array' template holds more items than an integer counts")
+    })?;
+    let schema = JsonObject::from_members([
+        ("type", JsonValue::text("array")),
+        ("prefixItems", JsonValue::Array(items)),
+        ("items", JsonValue::Bool(false)),
+        ("minItems", integer_value(count)),
+    ]);
+
+    Ok(Some(SlotValue::always(schema)))
 }
 
 /// The JSON a template writes with the slot values `values`, or `None` when a part is refused.
@@ -579,6 +618,46 @@ mod tests {
         let names: Vec<&str> = properties.keys().map(String::as_str).collect();
 
         assert_eq!(names, ["2", "10", "b", "a"]);
+
+        Ok(())
+    }
+
+    #[test]
+    fn an_array_template_is_a_tuple_of_its_items_in_order() -> Result<(), Box<dyn std::error::Error>>
+    {
+        let ir = fixture_ir()?;
+        let options = EmitterOptions::default();
+        let mut context = create_emit_context(&ir, &options);
+        let template: ArrayTemplate = serde_json::from_value(serde_json::json!({
+            "kind": "array",
+            "items": [
+                {"kind": "literal", "value": 1},
+                {"kind": "literal", "value": 2},
+            ],
+        }))?;
+        let value = array_template_schema(
+            &mut context,
+            &template,
+            &SlotSchemas::new(),
+            &Absent::Omit,
+            &IrLocation::root(),
+        )?
+        .ok_or("refused")?;
+        let constant = |number: i64| {
+            JsonValue::Object(JsonObject::from_members([("const", integer_value(number))]))
+        };
+        let expected = JsonObject::from_members([
+            ("type", JsonValue::text("array")),
+            (
+                "prefixItems",
+                JsonValue::Array(vec![constant(1), constant(2)]),
+            ),
+            ("items", JsonValue::Bool(false)),
+            ("minItems", integer_value(2)),
+        ]);
+
+        assert_eq!(value.schema, expected);
+        assert_eq!(value.presence, SlotPresence::Always);
 
         Ok(())
     }
