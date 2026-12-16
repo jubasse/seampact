@@ -142,6 +142,8 @@ src/server_forms/reader.rs#read	php/codegen/src/KeptForms.php#KeptForms.__constr
 -	php/codegen/src/KeptForms.php#KeptForms.responseHeaders	skip: a field of `KeptForms`
 -	php/codegen/src/KeptForms.php#KeptForms.objects	skip: a field of `KeptForms`
 -	php/codegen/src/KeptForms.php#KeptForms.enums	skip: a field of `KeptForms`
+-	php/codegen/src/KeptForms.php#KeptForms.maps	skip: a field of `KeptForms`
+src/server_forms/reader/map_capability.rs#read_map	php/codegen/src/KeptForms.php#KeptForms.readMap
 -	php/codegen/src/KeptForms.php#KeptForms.errors	skip: a field of `KeptForms`
 src/server_forms/kept_forms.rs#handler_headers	php/codegen/src/KeptForms.php#KeptForms.handlerHeaders
 src/server_forms/reader.rs#pending_with_fix	php/codegen/src/KeptForms.php#KeptForms.pending

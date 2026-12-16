@@ -6,6 +6,7 @@
 
 use std::collections::BTreeMap;
 use std::fs;
+use std::path::Path;
 
 use camino::{Utf8Path, Utf8PathBuf};
 
@@ -108,7 +109,7 @@ fn the_laravel_pack_writes_its_422_body_with_a_map_for_the_errors() -> TestResul
     let fixture = Utf8PathBuf::from(FIXTURE);
     let (_guard, root) = empty_directory()?;
 
-    copy_directory(&fixture.join("contract"), &root.join("contract"))?;
+    copy_directory(&fixture.join("notes"), &root.join("notes"))?;
     copy_directory(
         Utf8Path::new(PACK),
         &root.join("node_modules/@seampact/pack-laravel"),
@@ -161,7 +162,10 @@ fn same_content(
     produced: &str,
     expected: &str,
 ) -> Result<bool, Box<dyn std::error::Error>> {
-    if !path.ends_with(".json") {
+    if !Path::new(path)
+        .extension()
+        .is_some_and(|extension| extension.eq_ignore_ascii_case("json"))
+    {
         return Ok(produced == expected);
     }
 

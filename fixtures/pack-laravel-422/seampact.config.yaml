@@ -3,7 +3,7 @@ openapi:
   notes: openapi/notes.yaml
 sources:
   notes:
-    path: ./contract
+    path: ./notes
 targets:
   - id: notes
     use: laravel
