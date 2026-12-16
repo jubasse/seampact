@@ -61,6 +61,7 @@ MIDDLEWARE = [
     "generated.tasks_responses.django.TasksResponsesBoundary",
     "generated.tasks_paging.django.TasksPagingBoundary",
     "generated.tasks_split_sort.django.TasksSplitSortBoundary",
+    "generated.input_rules.django.InputRulesBoundary",
     "django.middleware.common.CommonMiddleware",
 ]
 
@@ -159,5 +160,15 @@ SEAMPACT = {
         "handlers": {"notes": "paging_factories.split_sort_notes_handlers"},
         "authenticate": {USER_IDENTITY: "paging_factories.paging_user_hook"},
         "on_unexpected_error": "paging_factories.paging_unexpected_errors",
+    },
+    "inputRules": {
+        "handlers": {"app": "input_rules_app.input_rules_handlers"},
+        "authenticate": {USER_IDENTITY: "input_rules_app.input_rules_user_hook"},
+        "deciders": {"roles": "hooks.tasks_decider"},
+        "scope_resolvers": {CHANNEL_SCOPE: "hooks.channel_resolver"},
+        "idempotency_store": "hooks.idempotency_store",
+        "on_unexpected_error": "hooks.unexpected_errors",
+        "access": {"identity": _SUITE_TOKEN_AUTHENTICATION},
+        "input_rules": {"scheduleTask": {"body": "input_rules_app.ScheduleTaskBodyRules"}},
     },
 }
