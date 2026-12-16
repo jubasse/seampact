@@ -2,7 +2,7 @@
 
 use seampact_json::JsonValue;
 
-use crate::tree::{Modifier, Parameter, Statement, TypeUse};
+use crate::tree::{Attribute, Modifier, Parameter, Statement, TypeUse};
 
 /// An expression; the printer writes each form in the language's own syntax.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -207,6 +207,10 @@ pub enum Expression {
         /// The arguments, one per line.
         arguments: Vec<Argument>,
     },
+    /// An annotation used as the value of an annotation member: `@ApiResponse(code = "200")`.
+    Annotation(Attribute),
+    /// Several annotations as the value of an annotation member, one per line inside braces.
+    AnnotationArray(Vec<Attribute>),
 }
 
 /// A PHP closure.

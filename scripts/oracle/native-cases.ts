@@ -47,6 +47,8 @@ export interface NativeCase {
   /** Copies the case's contract into `tree/contract/`. */
   contract: (destination: string) => void;
   options: Options;
+  /** The entry's `artefacts` member; absent when the case switches none. */
+  artefacts?: Options;
 }
 
 export function allNativeCases(): NativeCase[] {
@@ -67,7 +69,7 @@ export function allNativeCases(): NativeCase[] {
         options: target.baseOptions,
       });
 
-    for (const { variant, options } of target.optionCases)
+    for (const { variant, options, artefacts } of target.optionCases)
       cases.push({
         name: `${NATIVE_CASE_PREFIX}${target.id}-${variant}`,
         variant,
@@ -75,6 +77,7 @@ export function allNativeCases(): NativeCase[] {
         api: optionApi.name,
         contract: referenceContract(optionApi),
         options: { ...target.baseOptions, ...options },
+        ...(artefacts === undefined ? {} : { artefacts }),
       });
   }
 
@@ -83,7 +86,7 @@ export function allNativeCases(): NativeCase[] {
 
 /** The entry of a native case's config, in the 1.x shape of a native entry. */
 export function entryOf(nativeCase: NativeCase): Record<string, unknown> {
-  const { target, api, options } = nativeCase;
+  const { target, api, options, artefacts } = nativeCase;
 
   return {
     id: NATIVE_ENTRY_ID,
@@ -91,6 +94,7 @@ export function entryOf(nativeCase: NativeCase): Record<string, unknown> {
     use: target.use,
     api,
     ...(Object.keys(options).length === 0 ? {} : { options }),
+    ...(artefacts === undefined ? {} : { artefacts }),
   };
 }
 

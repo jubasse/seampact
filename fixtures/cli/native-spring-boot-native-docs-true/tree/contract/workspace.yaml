@@ -1,0 +1,4 @@
+workspace:
+  apis:
+    tasks: ./tasks/api.yaml
+  shared: ./shared/base.yaml

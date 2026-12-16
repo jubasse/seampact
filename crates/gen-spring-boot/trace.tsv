@@ -106,11 +106,11 @@ src/generate.rs#path_of	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubas
 -	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/FormatForms.kt#checkSuccessFormat	skip: the shared server_forms plan reads the success formats
 -	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/FormatForms.kt#successShapeOf	skip: the shared server_forms plan reads the success formats
 -	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/FormatForms.kt#slotPath	skip: the shared server_forms plan reads the success formats
--	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt#NativeDocs.of	skip: nativeDocs is not declared, so the app config refuses the artefact before the target runs
--	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt#springdocOperation	skip: nativeDocs is not declared, so the app config refuses the artefact before the target runs
--	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt#springdocContent	skip: nativeDocs is not declared, so the app config refuses the artefact before the target runs
--	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt#implementationSchema	skip: nativeDocs is not declared, so the app config refuses the artefact before the target runs
--	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt#springdocHiddenInput	skip: nativeDocs is not declared, so the app config refuses the artefact before the target runs
+src/generate.rs#generate_spring_boot	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt#NativeDocs.of
+src/springdoc.rs#operation_annotation	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt#springdocOperation
+src/springdoc.rs#springdoc_content	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt#springdocContent
+src/springdoc.rs#implementation_schema	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt#implementationSchema
+src/springdoc.rs#hidden_input_annotation	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt#springdocHiddenInput
 -	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt#checkPaging	skip: the shared server_forms plan checks the paging forms
 -	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt#checkRestrictedSortKeys	skip: the shared server_forms plan checks the paging forms
 -	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt#checkPageTemplates	skip: the shared server_forms plan checks the paging forms

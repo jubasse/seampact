@@ -12,8 +12,8 @@ use seampact_plan::server_forms::{
 };
 use seampact_target::{
     BOOT_CHECK_ARTEFACT, FrameworkRouteAllowance, FrameworkRouteCheck, FrameworkRouteScope,
-    GENERATOR_VERSION, GenerateInput, Generated, GeneratedFile, HookBootCheck, IrLocation, Refusal,
-    Refused, TargetFailure,
+    GENERATOR_VERSION, GenerateInput, Generated, GeneratedFile, HookBootCheck, IrLocation,
+    NATIVE_DOCS_ARTEFACT, Refusal, Refused, TargetFailure,
 };
 
 use crate::access_params::AccessParams;
@@ -37,6 +37,8 @@ use crate::spring_boot_options::SpringBootOptions;
 use crate::spring_kept_forms::spring_kept_forms;
 use crate::spring_layout::SpringLayout;
 use crate::spring_paging::SpringPaging;
+use crate::springdoc::Springdoc;
+use crate::springdoc_forms::SpringdocForms;
 use crate::target::{RELEASES, SPRING_BOOT_ID};
 
 const JAVA_EXTENSION: &str = ".java";
@@ -90,7 +92,13 @@ pub(crate) fn generate_spring_boot(
     }
 
     let mut refusals = Refusals::new(SPRING_BOOT_ID);
-    let mut types = api_types(&layout, input.mount, &mut refusals)?;
+    let springdoc_forms = Springdoc;
+    let springdoc: Option<&dyn SpringdocForms> = if input.artefacts.is_on(NATIVE_DOCS_ARTEFACT) {
+        Some(&springdoc_forms)
+    } else {
+        None
+    };
+    let mut types = api_types(&layout, input.mount, springdoc, &mut refusals)?;
 
     types.extend(boundary_types(&layout, input)?);
 
@@ -132,6 +140,7 @@ fn path_of(class_name: &str) -> String {
 fn api_types(
     layout: &SpringLayout<'_>,
     mount: &str,
+    springdoc: Option<&dyn SpringdocForms>,
     refusals: &mut Refusals,
 ) -> Result<Vec<GeneratedType>, TargetFailure> {
     let ir = layout.ir();
@@ -170,7 +179,12 @@ fn api_types(
         types.extend(composed_annotation(layout, operation, mount, &at, refusals));
     }
 
-    types.extend(endpoints_types(layout, None, &operation_types, refusals)?);
+    types.extend(endpoints_types(
+        layout,
+        springdoc,
+        &operation_types,
+        refusals,
+    )?);
 
     Ok(types)
 }

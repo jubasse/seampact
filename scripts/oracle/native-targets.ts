@@ -99,6 +99,7 @@ export const NATIVE_TARGETS: readonly NativeTarget[] = [
       optionCase("catchAll", false),
       optionCase("springSecurity", true),
       { variant: "spring-security-matchers", options: { springSecurity: { matchers: true } } },
+      { variant: "native-docs-true", options: {}, artefacts: { nativeDocs: true } },
     ],
     projectFiles: {},
     refusedApis: {},

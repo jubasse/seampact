@@ -70,6 +70,8 @@ const PROVIDER_ORDER: readonly ProviderKind[] = ["types", "validators", "client"
 export interface OptionCase {
   variant: string;
   options: Options;
+  /** The entry's `artefacts` member, for the native cases that switch an artefact on. */
+  artefacts?: Options;
 }
 
 interface FamilyTarget {
