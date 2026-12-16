@@ -17,7 +17,10 @@ const FIXTURE: &str = concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/../../fixtures/pack-laravel-422"
 );
-const PACK: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../packages/packs/pack-laravel");
+const PACK: &str = concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/../../packages/packs/pack-laravel"
+);
 const UPDATE_VARIABLE: &str = "UPDATE_PACK_LARAVEL_GOLDEN";
 const INPUT_FILES: [&str; 2] = ["seampact.config.yaml", "composer.json"];
 const COMPILED_DIRECTORIES: [&str; 2] = ["ir", "openapi"];
@@ -139,12 +142,31 @@ fn the_laravel_pack_writes_its_422_body_with_a_map_for_the_errors() -> TestResul
     );
 
     for (path, text) in &produced {
-        assert_eq!(
-            Some(text),
-            expected.get(path),
+        let expected_text = expected
+            .get(path)
+            .ok_or("a produced file is not expected")?;
+
+        assert!(
+            same_content(path, text, expected_text)?,
             "{path} differs; rerun with {UPDATE_VARIABLE}=1 to rewrite it"
         );
     }
 
     Ok(())
+}
+
+// A JSON file compares as a value: the committed copy is formatted by the repository's formatter.
+fn same_content(
+    path: &str,
+    produced: &str,
+    expected: &str,
+) -> Result<bool, Box<dyn std::error::Error>> {
+    if !path.ends_with(".json") {
+        return Ok(produced == expected);
+    }
+
+    let produced_value: serde_json::Value = serde_json::from_str(produced)?;
+    let expected_value: serde_json::Value = serde_json::from_str(expected)?;
+
+    Ok(produced_value == expected_value)
 }
