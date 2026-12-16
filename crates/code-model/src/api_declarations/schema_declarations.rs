@@ -1,7 +1,9 @@
 //! The value types of the kept schemas: a `final readonly` class per object and a backed enum
 //! per enum (`SchemaTypes.php`).
 
-use seampact_ir::{Enum, EnumId, ObjectSchema, Property, Schema, SchemaId, TypeUse as IrTypeUse};
+use seampact_ir::{
+    ContractIr, Enum, EnumId, ObjectSchema, Property, Schema, SchemaId, TypeUse as IrTypeUse,
+};
 use seampact_naming::Role;
 use seampact_plan::server_forms::is_sensitive;
 use seampact_target::{IrLocation, TargetFailure};
@@ -19,6 +21,7 @@ use crate::languages::php_property_type;
 use crate::tree::{
     Declaration, DeclarationKind, EnumCase, Expression, Member, TypeUse, Visibility,
 };
+use crate::type_mapping::TypeNames;
 
 const ENUM_BACKING_TYPE: &str = "string";
 
@@ -51,7 +54,7 @@ impl Builder<'_> {
             };
 
             let mut file = PhpClassFile::new(self.input.rules, class);
-            let declaration = self.object_declaration(&mut file, schema_id, object)?;
+            let declaration = self.object_declaration(ir, &mut file, schema_id, object)?;
 
             self.push(
                 DeclarationRole::Schema(schema_id.clone()),
@@ -128,6 +131,7 @@ impl Builder<'_> {
 
     fn object_declaration(
         &mut self,
+        ir: &ContractIr,
         file: &mut PhpClassFile,
         schema_id: &SchemaId,
         schema: &ObjectSchema,
@@ -179,7 +183,11 @@ impl Builder<'_> {
             members.push((member.clone(), property.name.clone()));
 
             let type_use = {
-                let mut names = FileNames::new(self.input.layout, file);
+                let mut names = MapAwareNames {
+                    files: FileNames::new(self.input.layout, file),
+                    ir,
+                    maps: &self.input.kept.maps,
+                };
 
                 php_property_type(property, self.input.types, &mut names)?
             };
@@ -214,5 +222,37 @@ fn property_refinements(property: &Property) -> seampact_ir::Refinements {
     match &property.r#type {
         IrTypeUse::Scalar(scalar) => scalar.refinements.clone(),
         _ => seampact_ir::Refinements::default(),
+    }
+}
+
+/// The names of an object's file, which also write a kept map schema as the language's map.
+struct MapAwareNames<'run, 'file> {
+    files: FileNames<'file>,
+    ir: &'run ContractIr,
+    maps: &'run [SchemaId],
+}
+
+impl TypeNames for MapAwareNames<'_, '_> {
+    fn schema_type(&mut self, schema: &SchemaId) -> Option<String> {
+        self.files.schema_type(schema)
+    }
+
+    fn enum_type(&mut self, enumeration: &EnumId) -> Option<String> {
+        self.files.enum_type(enumeration)
+    }
+
+    fn mapped_type(&mut self, mapped: &str) -> String {
+        self.files.mapped_type(mapped)
+    }
+
+    fn map_values(&self, schema: &SchemaId) -> Option<IrTypeUse> {
+        if !self.maps.contains(schema) {
+            return None;
+        }
+
+        match self.ir.schemas.get(schema.as_str())? {
+            Schema::Map(map) => Some(map.values.clone()),
+            _ => None,
+        }
     }
 }

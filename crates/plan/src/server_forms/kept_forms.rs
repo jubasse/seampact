@@ -72,6 +72,8 @@ pub struct KeptForms {
     pub operations: Vec<KeptOperation>,
     /// The object schemas the kept operations reach, sorted by id in byte order (1.x `ksort`).
     pub objects: Vec<SchemaId>,
+    /// The map schemas they reach, for a target that writes them, sorted the same way.
+    pub maps: Vec<SchemaId>,
     /// The enums they reach, sorted the same way.
     pub enums: Vec<EnumId>,
     /// The errors they reach, sorted the same way.

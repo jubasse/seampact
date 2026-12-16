@@ -1,0 +1,37 @@
+# A notes api under pack-laravel, with no binding of its own for a schema-invalid input: the pack answers 422.
+api:
+  name: notes
+  version: 1
+  kind: product
+  maturity: provisional
+  summary: A small notes api.
+
+packs: ['@seampact/pack-laravel']
+
+schemas:
+  NoteId: { type: string, format: uuid }
+  Note:
+    type: object
+    required: [noteId, title]
+    properties:
+      noteId: NoteId
+      title: { type: string, minLength: 1, maxLength: 100 }
+  CreateNote:
+    type: object
+    required: [title]
+    properties:
+      title: { type: string, minLength: 1, maxLength: 100 }
+
+surfaces:
+  app:
+    prefix: /v{version}
+    access: { public: "Anyone may call this api: it has no accounts." }
+    routes:
+      notes:
+        kind: collection
+        id: { noteId: NoteId }
+        item: Note
+        ops:
+          list: { paging: { laravelPages: { maxLimit: 50 } } }
+          get: {}
+          create: { input: CreateNote }

@@ -74,7 +74,7 @@ final class LaravelGenerator implements Generator, HandlerWarningGenerator
         $refusals->throwIfAny();
 
         $layout = new PhpLayout($ir, $options->namespace, $kept, $refusals);
-        $types = new PhpTypes($layout);
+        $types = new PhpTypes($layout, $kept->maps());
         $operationTypes = new OperationTypes($layout->api, $types, $refusals, new HandlerAccessTypes($layout, $refusals), HandlerAccessPlacement::Request, self::nativePageClasses($ir));
         $formRequests = new FormRequests($layout, $options->rules, $refusals);
         $mount = $entry->mount ?? '';

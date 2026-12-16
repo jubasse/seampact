@@ -8,6 +8,7 @@ use Nette\PhpGenerator\Method;
 use Nette\PhpGenerator\PromotedParameter;
 use Seampact\Ir\Model\ArrayTypeUse;
 use Seampact\Ir\Model\EnumTypeUse;
+use Seampact\Ir\Model\MapSchema;
 use Seampact\Ir\Model\OpaqueTypeUse;
 use Seampact\Ir\Model\Param;
 use Seampact\Ir\Model\Property;
@@ -28,7 +29,8 @@ final class PhpTypes
     private const DATE_TIME_CLASS = 'DateTimeImmutable';
     private const MIXED = 'mixed';
 
-    public function __construct(private readonly TypeNames $names)
+    /** @param array<string, MapSchema> $maps the map schemas written inline as `array<string, V>`, by schema id */
+    public function __construct(private readonly TypeNames $names, private readonly array $maps = [])
     {
     }
 
@@ -88,6 +90,12 @@ final class PhpTypes
             $items = $this->of($type->items, $file);
 
             return new PhpType('array', 'list<' . $items->doc . '>');
+        }
+
+        if ($type instanceof RefTypeUse && isset($this->maps[$type->schema])) {
+            $values = $this->of($this->maps[$type->schema]->values, $file);
+
+            return new PhpType('array', 'array<string, ' . $values->doc . '>');
         }
 
         $className = match (true) {

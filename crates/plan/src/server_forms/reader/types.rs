@@ -1,6 +1,8 @@
 //! The data forms of an operation: its input, parameters, responses and errors, and the types,
 //! enums and schemas they reach.
 
+use std::mem;
+
 use seampact_ir::{
     EnumTypeUse, ErrorCode, InputMediaType, ObjectSchema, OperationInput, Param, QueryStyle,
     QueryWireKind, Response, ResponseShape, ScalarType, ScalarTypeUse, Schema, SchemaId, TypeUse,
@@ -379,10 +381,7 @@ impl KeptFormsReader<'_> {
             Some(Schema::Union(_)) => {
                 self.pending(PendingForm::Union, "schema.union", "A union", &schema_at);
             }
-            Some(Schema::Map(_)) => {
-                self.refusals
-                    .waiting("schema.map", "A map", &schema_at, Delivery::AfterOneZero);
-            }
+            Some(Schema::Map(map)) => self.read_map(schema_id, map, &schema_at),
             Some(Schema::Object(schema)) => self.read_object(schema_id, schema, &schema_at),
             Some(Schema::Unknown(unknown)) => self
                 .refusals
@@ -419,7 +418,10 @@ impl KeptFormsReader<'_> {
                 );
             }
 
+            let outside_property = mem::replace(&mut self.in_object_property, true);
+
             self.read_type(&property.r#type, &property_at.below(&["type"]));
+            self.in_object_property = outside_property;
         }
     }
 }

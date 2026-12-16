@@ -98,6 +98,11 @@ final class KeptForms
     /** @var array<string, ObjectSchema> */
     private array $objects = [];
 
+    /** @var array<string, MapSchema> the map schemas a target that writes them reaches */
+    private array $maps = [];
+
+    private bool $inObjectProperty = false;
+
     /** @var array<string, Enum_> */
     private array $enums = [];
 
@@ -144,6 +149,7 @@ final class KeptForms
         HandlerForms::refuseResponseHeaders($ir, $refusals);
 
         ksort($this->objects);
+        ksort($this->maps);
         ksort($this->enums);
         ksort($this->errors);
     }
@@ -168,6 +174,12 @@ final class KeptForms
     public function objects(): array
     {
         return $this->objects;
+    }
+
+    /** @return array<string, MapSchema> */
+    public function maps(): array
+    {
+        return $this->maps;
     }
 
     /** @return array<string, Enum_> */
@@ -1014,10 +1026,38 @@ final class KeptForms
         match (true) {
             $schema === null => $this->refusals->inconsistent('schema.undeclared', "The schema '{$type->schema}' is not declared", $at),
             $schema instanceof UnionSchema => $this->pending(PendingForm::Union, 'schema.union', 'A union', $schemaAt),
-            $schema instanceof MapSchema => $this->refusals->waiting('schema.map', 'A map', $schemaAt, Delivery::AfterOneZero),
+            $schema instanceof MapSchema => $this->readMap($type->schema, $schema, $schemaAt),
             $schema instanceof ObjectSchema => $this->readObject($type->schema, $schema, $schemaAt),
             default => $this->refusals->unknownValue($schemaAt->below('kind'), $schema->tag()),
         };
+    }
+
+    // A map schema the target writes: its values are read like any type, its keys are refused (a PHP array keys by string).
+    private function readMap(string $schemaId, MapSchema $schema, IrPlace $at): void
+    {
+        if ($this->releases->arrivalOf(PendingForm::Map) !== null) {
+            $this->pending(PendingForm::Map, 'schema.map', 'A map', $at);
+
+            return;
+        }
+
+        if (!$this->inObjectProperty) {
+            $this->refusals->waiting('schema.map', 'A map outside an object property', $at, Delivery::AfterOneZero);
+
+            return;
+        }
+
+        if (isset($this->maps[$schemaId])) {
+            return;
+        }
+
+        $this->maps[$schemaId] = $schema;
+
+        if ($schema->keys !== null) {
+            $this->refusals->waiting('schema.map.keys', 'A map with typed keys', $at->below('keys'), Delivery::AfterOneZero);
+        }
+
+        $this->readType($schema->values, $at->below('values'));
     }
 
     private function readObject(string $schemaId, ObjectSchema $schema, IrPlace $at): void
@@ -1036,7 +1076,10 @@ final class KeptForms
             if ($property->default !== null) {
                 $this->refusals->waiting('property.default', "The default of property '{$property->name}'", $propertyAt->below('default'), Delivery::AfterOneZero);
             }
+            $outside = $this->inObjectProperty;
+            $this->inObjectProperty = true;
             $this->readType($property->type, $propertyAt->below('type'));
+            $this->inObjectProperty = $outside;
         }
     }
 }

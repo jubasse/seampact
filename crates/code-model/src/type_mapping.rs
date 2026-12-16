@@ -46,6 +46,12 @@ pub trait TypeNames {
     /// The name to write for `mapped`, a type a mapping names that may need an import, such as
     /// the type of a format; a builtin type is answered unchanged.
     fn mapped_type(&mut self, mapped: &str) -> String;
+
+    /// The value type of the map schema `schema`, `None` for a schema that is no map the target
+    /// writes inline as the language's map type.
+    fn map_values(&self, _schema: &SchemaId) -> Option<IrTypeUse> {
+        None
+    }
 }
 
 /// The written type of `type_use` under `types`: the scalar of its JSON type or its format, an
@@ -135,10 +141,22 @@ fn map_plain_type_use(
             .enum_type(&enumeration.r#enum)
             .map(|name| TypeUse::named(&name))
             .ok_or_else(|| no_written_type(type_use.tag())),
-        KnownTypeUseRef::Ref(reference) => names
-            .schema_type(&reference.schema)
-            .map(|name| TypeUse::named(&name))
-            .ok_or_else(|| no_written_type(type_use.tag())),
+        KnownTypeUseRef::Ref(reference) => {
+            if let Some(values) = names.map_values(&reference.schema) {
+                return Ok(TypeUse::Named {
+                    name: types.map.to_owned(),
+                    arguments: vec![
+                        TypeUse::named(types.string),
+                        map_type_use(&values, types, names)?,
+                    ],
+                });
+            }
+
+            names
+                .schema_type(&reference.schema)
+                .map(|name| TypeUse::named(&name))
+                .ok_or_else(|| no_written_type(type_use.tag()))
+        }
         KnownTypeUseRef::Opaque(_) => Ok(TypeUse::named(types.opaque)),
         KnownTypeUseRef::Scalar(scalar) => map_scalar(scalar, types, names),
         KnownTypeUseRef::File(_) => Err(no_written_type(type_use.tag())),
