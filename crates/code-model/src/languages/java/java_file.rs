@@ -68,6 +68,21 @@ impl JavaFile {
         }
     }
 
+    /// The fully qualified class `written` stands for in this file: a short name this file
+    /// claimed (with its nested classes), else `written` itself, a name already qualified.
+    #[must_use]
+    pub fn qualified_class(&self, written: &str) -> String {
+        let (first, nested) = match written.find(SEPARATOR) {
+            Some(position) => written.split_at(position),
+            None => (written, ""),
+        };
+
+        match self.taken.get(first) {
+            Some(top_level) => format!("{top_level}{nested}"),
+            None => written.to_owned(),
+        }
+    }
+
     /// The import lines of the file, in the order `JavaPoet` writes them.
     #[must_use]
     pub fn imports(&self) -> Vec<Import> {

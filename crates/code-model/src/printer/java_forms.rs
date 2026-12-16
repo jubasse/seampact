@@ -275,6 +275,7 @@ fn annotation_text(attribute: &Attribute, rules: &LanguageRules) -> String {
         .arguments
         .iter()
         .map(|argument| print_arguments(std::slice::from_ref(argument), rules))
+        .map(|text| text.replace('\n', &format!("\n{continuation}")))
         .collect();
 
     format!(

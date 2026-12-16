@@ -30,6 +30,7 @@ mod spring_kept_forms;
 mod spring_layout;
 mod spring_paging;
 mod spring_pattern;
+mod springdoc;
 mod springdoc_forms;
 mod target;
 
@@ -52,5 +53,6 @@ pub use spring_layout::{
     runtime_class,
 };
 pub use spring_pattern::spring_pattern;
+pub use springdoc::Springdoc;
 pub use springdoc_forms::SpringdocForms;
 pub use target::{SPRING_BOOT, SpringBootServer};

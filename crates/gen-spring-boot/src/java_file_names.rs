@@ -18,6 +18,7 @@ pub struct GeneratedType {
 
 /// The class names of one file under construction: each class it names is written short and
 /// imported, as `JavaPoet` writes it, and the schema and enum classes come from the layout.
+#[derive(Clone)]
 pub struct JavaFileNames<'layout, 'run> {
     layout: &'layout SpringLayout<'run>,
     class_name: String,
@@ -38,6 +39,12 @@ impl<'layout, 'run> JavaFileNames<'layout, 'run> {
     /// The name to write for the class `class_name`, imported when it needs one.
     pub fn name(&mut self, class_name: &str) -> String {
         self.file.name(class_name)
+    }
+
+    /// The fully qualified class `written` stands for in this file.
+    #[must_use]
+    pub fn qualified_class(&self, written: &str) -> String {
+        self.file.qualified_class(written)
     }
 
     /// The layout the classes are named by.

@@ -1,21 +1,22 @@
 //! The artefact switches of the spring-boot target (`SpringBootEntry.kt`, `checkArtefact`): the
 //! boot check and the hooks access come with the target, and what it does not generate yet is
 //! refused by name.
-//!
-//! `nativeDocs` is not declared: the springdoc annotations are not generated yet, so the app
-//! config refuses the artefact before the target runs.
+//! `nativeDocs` is declared off: the entry switches the springdoc annotations on.
 
 use seampact_plan::server_forms::{Refusals, refuse_hooks_warn, refuse_native_access};
 use seampact_target::{
     ACCESS_HOOKS_ARTEFACT, ArtefactDeclaration, ArtefactSet, BOOT_CHECK_ARTEFACT, HookBootCheck,
+    NATIVE_DOCS_ARTEFACT,
 };
 
 const NATIVE_ACCESS_DESCRIPTION: &str = "The artefact switch 'accessHooks: false' (native access)";
 
-/// The artefacts of the target: the boot check and the hooks access, both on by default.
+/// The artefacts of the target: the boot check and the hooks access, on by default, and the
+/// springdoc annotations, off.
 pub const ARTEFACTS: &[ArtefactDeclaration] = &[
     ArtefactDeclaration::on(BOOT_CHECK_ARTEFACT),
     ArtefactDeclaration::on(ACCESS_HOOKS_ARTEFACT),
+    ArtefactDeclaration::off(NATIVE_DOCS_ARTEFACT),
 ];
 
 /// Refuses each switch the entry wrote that the target waits to generate: native access

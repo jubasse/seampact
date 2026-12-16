@@ -4,14 +4,16 @@
 mod support;
 
 use seampact_gen_spring_boot::{
-    GeneratedType, OperationTypes, PageForms, SpringLayout, composed_annotation, endpoints_types,
-    spring_pattern,
+    GeneratedType, OperationTypes, PageForms, SpringLayout, Springdoc, composed_annotation,
+    endpoints_types, spring_pattern,
 };
 use seampact_ir::{Operation, Response};
 use seampact_target::{IrLocation, TargetFailure};
 use seampact_target_testing::TestResult;
 
-use support::{assert_prints_as_oracle, layout, reference, refusals};
+use support::{assert_prints_as_oracle, assert_prints_as_oracle_in, layout, reference, refusals};
+
+const NATIVE_DOCS_TREE: &str = "native-docs-true";
 
 struct NoSpringPages;
 
@@ -41,6 +43,25 @@ fn every_endpoints_interface_prints_as_its_oracle_file() -> TestResult {
 
     for interface in &interfaces {
         assert_prints_as_oracle(interface)?;
+    }
+
+    assert!(!interfaces.is_empty(), "no endpoints interface was built");
+    assert_eq!(refusals.into_refusals(), Vec::new());
+
+    Ok(())
+}
+
+#[test]
+fn springdoc_annotates_every_endpoints_interface_as_its_oracle_file() -> TestResult {
+    let reference = reference()?;
+    let layout = layout(&reference)?;
+    let pages = NoSpringPages;
+    let operation_types = OperationTypes::new(&layout, &pages);
+    let mut refusals = refusals();
+    let interfaces = endpoints_types(&layout, Some(&Springdoc), &operation_types, &mut refusals)?;
+
+    for interface in &interfaces {
+        assert_prints_as_oracle_in(NATIVE_DOCS_TREE, interface)?;
     }
 
     assert!(!interfaces.is_empty(), "no endpoints interface was built");

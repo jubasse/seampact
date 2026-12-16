@@ -12,9 +12,12 @@ use crate::printer::split_lines::push_split;
 use crate::printer::{attribute_text, print_parameter};
 use crate::string_literal::{php_exported_string, string_literal};
 use crate::tree::{
-    Argument, BinaryOperator, Closure, ClosureBody, Expression, InterpolatedPart, LogicalOperator,
-    MatchArm, Modifier, Statement, TypeUse,
+    Argument, Attribute, BinaryOperator, Closure, ClosureBody, Expression, InterpolatedPart,
+    LogicalOperator, MatchArm, Modifier, Statement, TypeUse,
 };
+
+/// The levels an annotation array's entries sit below the member that holds the array.
+const ANNOTATION_ARRAY_ENTRY_LEVELS: usize = 2;
 
 /// The lines of `statements` at `depth` indent levels, each ending with a newline.
 #[must_use]
@@ -386,7 +389,20 @@ pub(crate) fn print_expression_at(
             print_continued_call(callee, arguments, rules)
         }
         Expression::LinesCall { callee, arguments } => print_lines_call(callee, arguments, rules),
+        Expression::Annotation(attribute) => attribute_text(attribute, rules),
+        Expression::AnnotationArray(attributes) => print_annotation_array(attributes, rules),
     }
+}
+
+// The annotations one per line inside braces, each indented below the member that holds them.
+fn print_annotation_array(attributes: &[Attribute], rules: &LanguageRules) -> String {
+    let entry_indent = " ".repeat(ANNOTATION_ARRAY_ENTRY_LEVELS * rules.indent_width);
+    let entries: Vec<String> = attributes
+        .iter()
+        .map(|attribute| format!("{entry_indent}{}", attribute_text(attribute, rules)))
+        .collect();
+
+    format!("{{\n{}\n}}", entries.join(",\n"))
 }
 
 /// `target.name`, the member operator being the language's.
