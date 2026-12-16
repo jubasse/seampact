@@ -7,7 +7,11 @@ namespace Seampact\ApiPlatform\Tests;
 use PHPUnit\Framework\TestCase;
 use Seampact\ApiPlatform\ApiPlatformFlavour;
 use Seampact\ApiPlatform\ApiPlatformGenerator;
+use Seampact\Codegen\FrameworkEtagMode;
 use Seampact\Codegen\GoldenTree;
+use Seampact\Codegen\ResponsesMode;
+use Seampact\Codegen\RulesMode;
+use Seampact\Codegen\TargetOptions;
 use Seampact\Codegen\Tests\Support\OtherTimeZone;
 use Seampact\Codegen\Tests\Support\PhpLint;
 use Seampact\Codegen\Tests\Support\ReferenceContract;
@@ -52,10 +56,41 @@ final class GoldenTest extends TestCase
         self::assertSame(self::withoutInputRules($symfonyUnchanged), $apiPlatformUnchanged);
     }
 
-    public function testNoInputRulesInterfaceIsGeneratedAndTheFlavourRefusesThem(): void
+    public function testNoInputRulesInterfaceIsGeneratedAndTheFlavourRefusesThemByDefault(): void
     {
-        self::assertTrue((new ApiPlatformFlavour())->refusesInputRules());
+        self::assertTrue((new ApiPlatformFlavour())->refusesInputRules(self::optionsOf(false)));
         self::assertSame([], array_filter(array_keys(self::byPath(self::apiPlatformFiles())), static fn (string $path): bool => str_contains($path, 'InputRules')));
+    }
+
+    public function testTheInputRulesOptionGeneratesTheSymfonyInterfaceAndDropsTheTaggedServiceRefusal(): void
+    {
+        $generator = new ApiPlatformGenerator();
+        $entry = ReferenceContract::entry(ApiPlatformGenerator::PACKAGE, 'tasks', self::NAMESPACE, ['inputRules' => true]);
+        $files = self::byPath($generator->generate(self::ir($generator), $entry));
+        $symfony = self::byPath((new SymfonyGenerator())->generate(self::ir(new SymfonyGenerator()), ReferenceContract::entry(SymfonyGenerator::PACKAGE, 'tasks', self::NAMESPACE)));
+        $bundle = self::contentsEndingWith($files, 'TasksSeampactBundle.php');
+
+        self::assertFalse((new ApiPlatformFlavour())->refusesInputRules(self::optionsOf(true)));
+        self::assertNotSame('', self::contentsEndingWith($files, 'TasksInputRules.php'));
+        self::assertSame(self::contentsEndingWith($symfony, 'TasksInputRules.php'), self::contentsEndingWith($files, 'TasksInputRules.php'));
+        self::assertStringNotContainsString('$inputRules', $bundle);
+    }
+
+    /** @param array<string, string> $files */
+    private static function contentsEndingWith(array $files, string $suffix): string
+    {
+        foreach ($files as $path => $contents) {
+            if (str_ends_with($path, $suffix)) {
+                return $contents;
+            }
+        }
+
+        return '';
+    }
+
+    private static function optionsOf(bool $inputRules): TargetOptions
+    {
+        return new TargetOptions(self::NAMESPACE, TargetOptions::DEFAULT_INDENT_SPACES, RulesMode::Native, ResponsesMode::Strict, false, FrameworkEtagMode::Strip, true, $inputRules);
     }
 
     public function testASecondRunUnderAnotherTimeZoneWritesTheSameTree(): void

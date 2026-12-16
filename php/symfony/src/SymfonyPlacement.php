@@ -14,6 +14,7 @@ use Seampact\Codegen\OperationNames;
 use Seampact\Codegen\PhpClassFile;
 use Seampact\Codegen\RouteHelpers;
 use Seampact\Codegen\RuntimeClasses;
+use Seampact\Codegen\TargetOptions;
 use Seampact\Ir\Model\Operation;
 
 /**
@@ -57,7 +58,7 @@ final class SymfonyPlacement implements BoundaryNames
     /** @var array<string, array{string, string}> each operation's input constraint and its validator */
     private array $inputConstraints = [];
 
-    public function __construct(public readonly ApiLayout $layout, KeptForms $kept, public readonly SymfonyFlavour $flavour)
+    public function __construct(public readonly ApiLayout $layout, KeptForms $kept, public readonly SymfonyFlavour $flavour, TargetOptions $options)
     {
         $this->namespace = $layout->namespace;
         $this->symfonyNamespace = "{$layout->namespace}\\Symfony";
@@ -82,7 +83,7 @@ final class SymfonyPlacement implements BoundaryNames
         $this->scopeResolver = $unprefixed('ScopeResolver', "the api's scope resolver interface");
         $this->unexpectedErrorListener = $unprefixed('UnexpectedErrorListener', "the api's unexpected-error listener interface");
         // A flavour that refuses app input rules by name has no interface for the app to implement.
-        $this->inputRules = $flavour->refusesInputRules() ? null : $placed('InputRules', "the api's input rules interface");
+        $this->inputRules = $flavour->refusesInputRules($options) ? null : $placed('InputRules', "the api's input rules interface");
 
         foreach ($kept->operations() as [$index, $operation]) {
             $names = $layout->operation($operation->id);

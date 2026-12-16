@@ -8,6 +8,7 @@ mod declaration_idioms;
 mod framework_route_scope;
 mod generate_prelude;
 mod handler_access_placement;
+mod input_rules_option;
 mod options;
 mod pcre_pattern;
 mod php_framework;
@@ -22,6 +23,7 @@ pub use declaration_idioms::{PhpTargetIdioms, no_validation_attributes, php_decl
 pub use framework_route_scope::framework_route_scope_of;
 pub use generate_prelude::PhpPlan;
 pub use handler_access_placement::HandlerAccessPlacement;
+pub use input_rules_option::{INPUT_RULES_KEY, read_input_rules_option};
 pub use options::PhpOptions;
 pub use pcre_pattern::{pcre_pattern_of, refuse_pcre_delimiter};
 pub use php_framework::{

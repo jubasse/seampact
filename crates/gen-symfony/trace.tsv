@@ -46,7 +46,8 @@ src/convention/number_bounds.rs#is_decimal	php/symfony/src/NumberBounds.php#Numb
 -	php/symfony/src/PlainSymfony.php#PlainSymfony.target	skip: the flavour's id is the target's row
 -	php/symfony/src/PlainSymfony.php#PlainSymfony.package	skip: the compatibility package is the target's row
 -	php/symfony/src/PlainSymfony.php#PlainSymfony.boundaryParent	skip: the plain flavour's parent is the runtime boundary subscriber
--	php/symfony/src/PlainSymfony.php#PlainSymfony.refusesInputRules	skip: the plain flavour accepts input rules
+-	php/symfony/src/PlainSymfony.php#PlainSymfony.ownOptionKeys	skip: the `own_option_keys` of the framework row holds it
+src/flavour.rs#support	php/symfony/src/PlainSymfony.php#PlainSymfony.refusesInputRules
 -	php/symfony/src/PlainSymfony.php#PlainSymfony.frameworkRouteControllers	skip: the plain flavour accepts no framework controller
 -	php/symfony/src/PlainSymfony.php#PlainSymfony.files	skip: the plain flavour adds no file
 -	php/symfony/src/PlainSymfony.php#PlainSymfony.bundleStatements	skip: the plain flavour adds no bundle statement

@@ -31,7 +31,12 @@ final class PlainSymfony implements SymfonyFlavour
         return $placement->runtime('BoundarySubscriber');
     }
 
-    public function refusesInputRules(): bool
+    public function ownOptionKeys(): array
+    {
+        return [];
+    }
+
+    public function refusesInputRules(TargetOptions $options): bool
     {
         return false;
     }

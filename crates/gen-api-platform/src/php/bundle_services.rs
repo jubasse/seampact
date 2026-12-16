@@ -118,29 +118,36 @@ fn metadata_check(
     }
 
     let check = class_name_of(file, &runtime_class("OperationMetadataCheck")?);
-    let tagged_iterator = file.name(TAGGED_ITERATOR_ARGUMENT);
-    let input_rules_tag = format!("{HOOK_TAG_PREFIX}{api}{INPUT_RULES_TAG_SUFFIX}");
+    let mut arguments = vec![
+        ArrayEntry::keyed(exported("$api"), exported(api)),
+        ArrayEntry::keyed(exported("$resourceClasses"), inline(resources)),
+        ArrayEntry::keyed(exported("$processors"), inline(processors)),
+    ];
+
+    // With the input rules on, the Symfony boot check lists the tagged services itself.
+    if input.names.input_rules().is_none() {
+        arguments.push(tagged_input_rules_argument(file, api));
+    }
 
     Ok(Statement::Expression(chained(
         service_set(exported(&format!("seampact.{api}.metadata_check")), check),
         vec![
             ("autowire", Vec::new()),
-            (
-                "args",
-                vec![inline(vec![
-                    ArrayEntry::keyed(exported("$api"), exported(api)),
-                    ArrayEntry::keyed(exported("$resourceClasses"), inline(resources)),
-                    ArrayEntry::keyed(exported("$processors"), inline(processors)),
-                    ArrayEntry::keyed(
-                        exported("$inputRules"),
-                        instance(
-                            &tagged_iterator,
-                            vec![Argument::positional(exported(&input_rules_tag))],
-                        ),
-                    ),
-                ])],
-            ),
+            ("args", vec![inline(arguments)]),
             ("tag", vec![exported(CACHE_WARMER_TAG)]),
         ],
     )))
+}
+
+fn tagged_input_rules_argument(file: &mut PhpClassFile, api: &str) -> ArrayEntry {
+    let tagged_iterator = file.name(TAGGED_ITERATOR_ARGUMENT);
+    let input_rules_tag = format!("{HOOK_TAG_PREFIX}{api}{INPUT_RULES_TAG_SUFFIX}");
+
+    ArrayEntry::keyed(
+        exported("$inputRules"),
+        instance(
+            &tagged_iterator,
+            vec![Argument::positional(exported(&input_rules_tag))],
+        ),
+    )
 }

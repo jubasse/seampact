@@ -15,7 +15,7 @@ mod php;
 mod target;
 
 pub use convention::{ClassRole, LoaderRoute};
-pub use flavour::{FlavourClaim, FlavourInput, GeneratedClass, SymfonyFlavour};
+pub use flavour::{FlavourClaim, FlavourInput, GeneratedClass, InputRulesPolicy, SymfonyFlavour};
 pub use generate::generate_with_flavour;
 pub use php::{
     InputRulesSupport, PlacedOperation, SymfonyNames, chained, class_name_of, exclude_attribute,

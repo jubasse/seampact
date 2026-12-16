@@ -10,9 +10,10 @@ use seampact_family_php::{
 use seampact_plan::server_forms::{Delivery, Refusals};
 use seampact_target::{BasePathRouting, Generated, TargetFailure, TargetId};
 
-use crate::flavour::{FlavourClaim, FlavourInput, GeneratedClass, SymfonyFlavour};
+use crate::flavour::{
+    FlavourClaim, FlavourInput, GeneratedClass, InputRulesPolicy, SymfonyFlavour,
+};
 use crate::generate::generate_with_flavour;
-use crate::php::InputRulesSupport;
 
 /// How the app registers a hook, a sentence ending the hook interface's comment.
 const HOOK_REGISTRATION: &str = "register one service implementing it, with autoconfiguration on";
@@ -43,7 +44,7 @@ pub const SYMFONY_ROW: PhpFrameworkRow = PhpFrameworkRow {
 static PLAIN_SYMFONY: SymfonyFlavour<()> = SymfonyFlavour {
     framework: &SYMFONY_FRAMEWORK,
     boundary_parent: "BoundarySubscriber",
-    input_rules: InputRulesSupport::Accepted,
+    input_rules: InputRulesPolicy::Always,
     framework_route_controllers: &[],
     claim: claim_nothing,
     files: add_no_files,
