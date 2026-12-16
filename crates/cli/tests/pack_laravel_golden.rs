@@ -109,7 +109,9 @@ fn the_laravel_pack_writes_its_422_body_with_a_map_for_the_errors() -> TestResul
     let fixture = Utf8PathBuf::from(FIXTURE);
     let (_guard, root) = empty_directory()?;
 
-    copy_directory(&fixture.join("notes"), &root.join("notes"))?;
+    // Named apart from `api.yaml` so the oracle does not take the fixture for a contract of its own.
+    fs::create_dir_all(root.join("notes"))?;
+    fs::copy(fixture.join("notes.api.yaml"), root.join("notes/api.yaml"))?;
     copy_directory(
         Utf8Path::new(PACK),
         &root.join("node_modules/@seampact/pack-laravel"),
