@@ -72,6 +72,50 @@ public data class ErrorShape(
     public val headers: List<HeaderTemplate>,
 )
 
+/** The member name of a group template: a slot or a text template over slots. */
+@Serializable(with = GroupKeySerializer::class)
+public sealed interface GroupKey {
+    /** The tag member 'kind': it picks the variant. */
+    public val kind: String
+
+    /** A variant this IR revision does not know, kept raw; its tag is the raw object's. */
+    public data class Unknown(override val kind: String, public val raw: JsonObject) : GroupKey {
+        init {
+            require(kind !in setOf("slot", "text")) { "GroupKey.Unknown: \"" + kind + "\" is a known kind" }
+            require(raw["kind"] == JsonPrimitive(kind)) { "GroupKey.Unknown: raw's kind is not \"" + kind + "\"" }
+        }
+    }
+}
+
+internal object GroupKeySerializer : IrUnionSerializer<GroupKey>("GroupKey", "kind") {
+    override fun decodeKnown(json: Json, tag: String, element: JsonObject): GroupKey? = when (tag) {
+        "slot" -> json.decodeFromJsonElement(SlotGroupKey.serializer(), element)
+        "text" -> json.decodeFromJsonElement(TextGroupKey.serializer(), element)
+        else -> null
+    }
+
+    override fun unknown(tag: String, element: JsonObject): GroupKey = GroupKey.Unknown(tag, element)
+
+    override fun encode(json: Json, value: GroupKey): JsonElement = when (value) {
+        is SlotGroupKey -> json.encodeToJsonElement(SlotGroupKey.serializer(), value)
+        is TextGroupKey -> json.encodeToJsonElement(TextGroupKey.serializer(), value)
+        is GroupKey.Unknown -> value.raw
+    }
+}
+
+/** An object grouping the elements of an array slot by a text key, each member an array of `as` (ADR 0002 section 13). */
+@Serializable
+public data class GroupTemplate(
+    @Required @EncodeDefault public override val kind: String = "group",
+    public val of: Slot,
+    public val by: GroupKey,
+    @SerialName("as") public val as_: Template,
+) : Template {
+    init {
+        require(kind == "group") { "GroupTemplate: kind is \"group\", got \"" + kind + "\"" }
+    }
+}
+
 /** What a handler returns beside a page's items. */
 @Serializable(with = HandlerResultMemberSerializer::class)
 public sealed interface HandlerResultMember {
@@ -426,6 +470,17 @@ public data class Shape(
 public typealias Slot = String
 
 @Serializable
+public data class SlotGroupKey(
+    @Required @EncodeDefault public override val kind: String = "slot",
+    public val slot: Slot,
+    public val path: List<String>,
+) : GroupKey {
+    init {
+        require(kind == "slot") { "SlotGroupKey: kind is \"slot\", got \"" + kind + "\"" }
+    }
+}
+
+@Serializable
 public data class SlotMemberName(
     @Required @EncodeDefault public override val kind: String = "slot",
     public val slot: Slot,
@@ -474,7 +529,7 @@ public sealed interface Template {
     /** A variant this IR revision does not know, kept raw; its tag is the raw object's. */
     public data class Unknown(override val kind: String, public val raw: JsonObject) : Template {
         init {
-            require(kind !in setOf("slot", "text", "literal", "object", "array", "each")) { "Template.Unknown: \"" + kind + "\" is a known kind" }
+            require(kind !in setOf("slot", "text", "literal", "object", "array", "each", "group")) { "Template.Unknown: \"" + kind + "\" is a known kind" }
             require(raw["kind"] == JsonPrimitive(kind)) { "Template.Unknown: raw's kind is not \"" + kind + "\"" }
         }
     }
@@ -488,6 +543,7 @@ internal object TemplateSerializer : IrUnionSerializer<Template>("Template", "ki
         "object" -> json.decodeFromJsonElement(ObjectTemplate.serializer(), element)
         "array" -> json.decodeFromJsonElement(ArrayTemplate.serializer(), element)
         "each" -> json.decodeFromJsonElement(EachTemplate.serializer(), element)
+        "group" -> json.decodeFromJsonElement(GroupTemplate.serializer(), element)
         else -> null
     }
 
@@ -500,7 +556,18 @@ internal object TemplateSerializer : IrUnionSerializer<Template>("Template", "ki
         is ObjectTemplate -> json.encodeToJsonElement(ObjectTemplate.serializer(), value)
         is ArrayTemplate -> json.encodeToJsonElement(ArrayTemplate.serializer(), value)
         is EachTemplate -> json.encodeToJsonElement(EachTemplate.serializer(), value)
+        is GroupTemplate -> json.encodeToJsonElement(GroupTemplate.serializer(), value)
         is Template.Unknown -> value.raw
+    }
+}
+
+@Serializable
+public data class TextGroupKey(
+    @Required @EncodeDefault public override val kind: String = "text",
+    public val parts: List<TextPart>,
+) : GroupKey {
+    init {
+        require(kind == "text") { "TextGroupKey: kind is \"text\", got \"" + kind + "\"" }
     }
 }
 

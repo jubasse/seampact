@@ -4,7 +4,7 @@ use seampact_json::JsonValue;
 use serde::{Deserialize, Serialize};
 
 use crate::{
-    Absent, FormatId, HandlerResultMember, IrMap, MemberName, MetaFill, Origin, PagingId,
+    Absent, FormatId, GroupKey, HandlerResultMember, IrMap, MemberName, MetaFill, Origin, PagingId,
     PagingParamPlacement, PagingParamStyle, PagingPosition, PagingRole, Slot, Template, TextPart,
     TypeUse, UrlRole, ValueSource, integers,
 };
@@ -298,6 +298,39 @@ pub struct ArrayTemplate {
 pub struct EachTemplate {
     /// The `of` member.
     pub of: Slot,
+
+    /// The `as` member.
+    pub r#as: Box<Template>,
+}
+
+/// The `SlotGroupKey` definition.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SlotGroupKey {
+    /// The `slot` member.
+    pub slot: Slot,
+
+    /// The `path` member.
+    pub path: Vec<String>,
+}
+
+/// The `TextGroupKey` definition.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct TextGroupKey {
+    /// The `parts` member.
+    pub parts: Vec<TextPart>,
+}
+
+/// The `GroupTemplate` definition.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GroupTemplate {
+    /// The `of` member.
+    pub of: Slot,
+
+    /// The `by` member.
+    pub by: GroupKey,
 
     /// The `as` member.
     pub r#as: Box<Template>,

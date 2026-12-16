@@ -27,6 +27,7 @@ abstract readonly class Template
             'object' => ObjectTemplate::fromJson($members),
             'array' => ArrayTemplate::fromJson($members),
             'each' => EachTemplate::fromJson($members),
+            'group' => GroupTemplate::fromJson($members),
             default => new TemplateUnknown($tag, $members),
         };
     }

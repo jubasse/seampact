@@ -8,14 +8,15 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use crate::{
     ApplicationSignature, ArrayTemplate, ArrayTypeUse, BasicScheme, BearerScheme, BodyUnionTag,
     CatalogueEnumSource, CookieScheme, CredentialIdentity, DerivedCsrf, DerivedIdempotency,
-    EachTemplate, EnumTypeUse, ExemptCsrf, ExemptIdempotency, FileTypeUse, HeaderScheme,
-    HeaderUnionTag, IdentityAccess, IgnoreKeysPolicy, IgnoreUnknownQuery, KeepKeysPolicy,
-    LabelApiVersion, LiteralTemplate, MapSchema, NoSubject, ObjectSchema, ObjectTemplate,
-    OpaqueTypeUse, OptionalAccess, PathApiVersion, PlainMemberName, PlainTextPart, PublicAccess,
-    QueryScheme, RefTypeUse, RefuseUnknownQuery, ResourceSubject, RightRequirement,
+    EachTemplate, EnumTypeUse, ExemptCsrf, ExemptIdempotency, FileTypeUse, GroupTemplate,
+    HeaderScheme, HeaderUnionTag, IdentityAccess, IgnoreKeysPolicy, IgnoreUnknownQuery,
+    KeepKeysPolicy, LabelApiVersion, LiteralTemplate, MapSchema, NoSubject, ObjectSchema,
+    ObjectTemplate, OpaqueTypeUse, OptionalAccess, PathApiVersion, PlainMemberName, PlainTextPart,
+    PublicAccess, QueryScheme, RefTypeUse, RefuseUnknownQuery, ResourceSubject, RightRequirement,
     RuleRequirement, ScalarTypeUse, SchemaPrincipal, ScopeSubject, SignatureScheme, SignedIdentity,
-    SlotMemberName, SlotTemplate, SlotTextPart, SourceSchemeKey, TemplateSignature, TextTemplate,
-    UnionSchema, ValueSchemeKey, VariantsPrincipal, VocabularyEnumSource,
+    SlotGroupKey, SlotMemberName, SlotTemplate, SlotTextPart, SourceSchemeKey, TemplateSignature,
+    TextGroupKey, TextTemplate, UnionSchema, ValueSchemeKey, VariantsPrincipal,
+    VocabularyEnumSource,
 };
 
 /// A variant of a union that this IR revision does not know, kept as read.
@@ -432,6 +433,13 @@ ir_unions! {
         Object(ObjectTemplate) = "object",
         Array(ArrayTemplate) = "array",
         Each(EachTemplate) = "each",
+        Group(GroupTemplate) = "group",
+    }
+    /// The member name of a group template: a slot or a text template over slots.
+    GroupKey, known: KnownGroupKey, known_ref: KnownGroupKeyRef,
+    tag: "kind", must_act: false {
+        Slot(SlotGroupKey) = "slot",
+        Text(TextGroupKey) = "text",
     }
     /// A part of a text template: literal text, or a slot with its path.
     TextPart, known: KnownTextPart, known_ref: KnownTextPartRef,

@@ -226,6 +226,49 @@ class EnumSourceUnknown(EnumSource, UnknownVariant):
         return thaw_object(self.raw)
 
 
+class GroupKey(ABC):
+    """The member name of a group template: a slot or a text template over slots."""
+
+    __slots__ = ()
+
+    kind: str
+    """The tag member 'kind': it picks the variant."""
+
+    @staticmethod
+    def from_json(value: object) -> GroupKey:
+        members = read_object(value, "GroupKey")
+        tag = union_tag(members, "kind", "GroupKey")
+        match tag:
+            case "slot":
+                return SlotGroupKey.from_json(members)
+            case "text":
+                return TextGroupKey.from_json(members)
+            case _:
+                return GroupKeyUnknown(kind=tag, raw=freeze_object(members, "GroupKey"))
+
+    @abstractmethod
+    def to_json(self) -> dict[str, JsonValue]: ...
+
+
+@final
+@dataclass(frozen=True, slots=True, kw_only=True)
+class GroupKeyUnknown(GroupKey, UnknownVariant):
+    """A variant of GroupKey this IR revision does not know, kept raw; its tag is the raw object's."""
+
+    kind: str
+    raw: Mapping[str, FrozenJson]
+
+    def __post_init__(self) -> None:
+        if self.kind in ("slot", "text"):
+            raise IrModelError("GroupKeyUnknown: the kind is a known one")
+        if self.raw.get("kind") != self.kind:
+            raise IrModelError("GroupKeyUnknown: raw does not carry the kind")
+        object.__setattr__(self, "raw", freeze_object(self.raw, "GroupKeyUnknown.raw"))
+
+    def to_json(self) -> dict[str, JsonValue]:
+        return thaw_object(self.raw)
+
+
 class Idempotency(ABC):
     """The idempotency key of an unsafe operation: derived settings, or an exemption with its reason. Must act: an
     unknown tag makes the IR invalid for every reader.
@@ -748,6 +791,8 @@ class Template(ABC):
                 return ArrayTemplate.from_json(members)
             case "each":
                 return EachTemplate.from_json(members)
+            case "group":
+                return GroupTemplate.from_json(members)
             case _:
                 return TemplateUnknown(kind=tag, raw=freeze_object(members, "Template"))
 
@@ -764,7 +809,7 @@ class TemplateUnknown(Template, UnknownVariant):
     raw: Mapping[str, FrozenJson]
 
     def __post_init__(self) -> None:
-        if self.kind in ("slot", "text", "literal", "object", "array", "each"):
+        if self.kind in ("slot", "text", "literal", "object", "array", "each", "group"):
             raise IrModelError("TemplateUnknown: the kind is a known one")
         if self.raw.get("kind") != self.kind:
             raise IrModelError("TemplateUnknown: raw does not carry the kind")
@@ -3045,6 +3090,37 @@ class FileTypeUse(TypeUse):
 
 type FormatId = str
 """The id of a wire format: its catalogue key (ADR 0004 section 9, ADR 0002 section 4)."""
+
+
+@final
+@dataclass(frozen=True, slots=True, kw_only=True)
+class GroupTemplate(Template):
+    """An object grouping the elements of an array slot by a text key, each member an array of `as` (ADR 0002 section
+    13).
+    """
+
+    kind: Literal["group"] = _dataclass_field(default="group", init=False)
+    of: Slot
+    by: GroupKey
+    as_: Template
+
+    @staticmethod
+    def from_json(value: object) -> GroupTemplate:
+        members = read_object(value, "GroupTemplate")
+        expect_tag(members, "kind", "group", "GroupTemplate")
+        return GroupTemplate(
+            of=required(members, "of", "GroupTemplate", string_reader("GroupTemplate.of")),
+            by=required(members, "by", "GroupTemplate", GroupKey.from_json),
+            as_=required(members, "as", "GroupTemplate", Template.from_json),
+        )
+
+    def to_json(self) -> dict[str, JsonValue]:
+        json: dict[str, JsonValue] = {}
+        json["kind"] = self.kind
+        json["of"] = self.of
+        json["by"] = self.by.to_json()
+        json["as"] = self.as_.to_json()
+        return json
 
 
 class HandlerResultMember(StrEnum):
@@ -6818,6 +6894,38 @@ type Slot = str
 
 @final
 @dataclass(frozen=True, slots=True, kw_only=True)
+class SlotGroupKey(GroupKey):
+    kind: Literal["slot"] = _dataclass_field(default="slot", init=False)
+    slot: Slot
+    path: tuple[str, ...]
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "path", copy_list(self.path))
+
+    @staticmethod
+    def from_json(value: object) -> SlotGroupKey:
+        members = read_object(value, "SlotGroupKey")
+        expect_tag(members, "kind", "slot", "SlotGroupKey")
+        return SlotGroupKey(
+            slot=required(members, "slot", "SlotGroupKey", string_reader("SlotGroupKey.slot")),
+            path=required(
+                members,
+                "path",
+                "SlotGroupKey",
+                list_reader("SlotGroupKey.path", string_reader("SlotGroupKey.path[]")),
+            ),
+        )
+
+    def to_json(self) -> dict[str, JsonValue]:
+        json: dict[str, JsonValue] = {}
+        json["kind"] = self.kind
+        json["slot"] = self.slot
+        json["path"] = encode_list(self.path, encode_plain)
+        return json
+
+
+@final
+@dataclass(frozen=True, slots=True, kw_only=True)
 class SlotMemberName(MemberName):
     kind: Literal["slot"] = _dataclass_field(default="slot", init=False)
     slot: Slot
@@ -7132,6 +7240,30 @@ class TemplateSignature(SignatureVerify):
         if self.tolerance_ms is not None:
             json["toleranceMs"] = self.tolerance_ms
         json["key"] = self.key.to_json()
+        return json
+
+
+@final
+@dataclass(frozen=True, slots=True, kw_only=True)
+class TextGroupKey(GroupKey):
+    kind: Literal["text"] = _dataclass_field(default="text", init=False)
+    parts: tuple[TextPart, ...]
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "parts", copy_list(self.parts))
+
+    @staticmethod
+    def from_json(value: object) -> TextGroupKey:
+        members = read_object(value, "TextGroupKey")
+        expect_tag(members, "kind", "text", "TextGroupKey")
+        return TextGroupKey(
+            parts=required(members, "parts", "TextGroupKey", list_reader("TextGroupKey.parts", TextPart.from_json)),
+        )
+
+    def to_json(self) -> dict[str, JsonValue]:
+        json: dict[str, JsonValue] = {}
+        json["kind"] = self.kind
+        json["parts"] = encode_list(self.parts, encode_model)
         return json
 
 

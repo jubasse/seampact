@@ -1,7 +1,7 @@
 //! The slots a read template writes.
 
 use seampact_diagnostics::InternalError;
-use seampact_ir::{MemberName, Template, TextPart};
+use seampact_ir::{GroupKey, MemberName, Template, TextPart};
 
 use crate::site::TemplateSlotUse;
 
@@ -26,6 +26,17 @@ fn text_part_slots(parts: &[TextPart]) -> Result<Vec<TemplateSlotUse>, InternalE
     }
 
     Ok(used)
+}
+
+fn group_key_slots(key: &GroupKey) -> Result<Vec<TemplateSlotUse>, InternalError> {
+    match key {
+        GroupKey::Slot(slot) => Ok(vec![TemplateSlotUse {
+            slot: slot.slot.as_str().to_owned(),
+            path: slot.path.clone(),
+        }]),
+        GroupKey::Text(text) => text_part_slots(&text.parts),
+        GroupKey::Unknown(kind) => Err(unknown_kind("group key", kind.tag())),
+    }
 }
 
 fn whole_slot(slot: &str) -> TemplateSlotUse {
@@ -84,6 +95,14 @@ pub fn template_slots(template: &Template) -> Result<Vec<TemplateSlotUse>, Inter
             let mut used = vec![whole_slot(each.of.as_str())];
 
             used.extend(template_slots(&each.r#as)?);
+
+            Ok(used)
+        }
+        Template::Group(group) => {
+            let mut used = vec![whole_slot(group.of.as_str())];
+
+            used.extend(group_key_slots(&group.by)?);
+            used.extend(template_slots(&group.r#as)?);
 
             Ok(used)
         }

@@ -1457,7 +1457,8 @@ export type KnownTemplate =
   | LiteralTemplate
   | ObjectTemplate
   | ArrayTemplate
-  | EachTemplate;
+  | EachTemplate
+  | GroupTemplate;
 
 /** A template of the template language (ADR 0002 sections 13 and 14). */
 export type Template = KnownTemplate | UnknownVariant<"kind">;
@@ -1530,6 +1531,31 @@ export interface ArrayTemplate {
 export interface EachTemplate {
   kind: "each";
   of: Slot;
+  as: Template;
+}
+
+/** The member name of a group template: a slot or a text template over slots. */
+export type KnownGroupKey = SlotGroupKey | TextGroupKey;
+
+/** The member name of a group template: a slot or a text template over slots. */
+export type GroupKey = KnownGroupKey | UnknownVariant<"kind">;
+
+export interface SlotGroupKey {
+  kind: "slot";
+  slot: Slot;
+  path: string[];
+}
+
+export interface TextGroupKey {
+  kind: "text";
+  parts: TextPart[];
+}
+
+/** An object grouping the elements of an array slot by a text key, each member an array of `as` (ADR 0002 section 13). */
+export interface GroupTemplate {
+  kind: "group";
+  of: Slot;
+  by: GroupKey;
   as: Template;
 }
 
@@ -1752,5 +1778,6 @@ export interface IrUnionMap {
   Template: { union: Template; known: KnownTemplate };
   TextPart: { union: TextPart; known: KnownTextPart };
   MemberName: { union: MemberName; known: KnownMemberName };
+  GroupKey: { union: GroupKey; known: KnownGroupKey };
   ApiVersion: { union: ApiVersion; known: KnownApiVersion };
 }
