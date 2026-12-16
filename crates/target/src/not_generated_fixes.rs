@@ -1029,7 +1029,7 @@ impl NotGeneratedForm {
             },
             Self::OpenapiTemplateArray => NotGeneratedFix {
                 key: "openapi.template.array",
-                fix: "Ask the user first: write the list with `$each` instead of an `array` template, or leave the api out of the app's `openapi` map (`openapi: none` writes no document).",
+                fix: "Ask the user first: give every item of the `array` template a value that is always written, or leave the api out of the app's `openapi` map (`openapi: none` writes no document).",
                 section: GenerateTroubleshootingSection::OpenapiDocuments,
             },
             Self::OpenapiTemplateEach => NotGeneratedFix {
