@@ -45,8 +45,11 @@ DISTRIBUTION: Final = "seampact-drf"
 
 # DRF's own names for the classes an app sets per access kind (ADR 0027 "DRF").
 _ACCESS_KEY: Final = SettingsKey("access", "_abc.Mapping[str, _abc.Mapping[str, _abc.Sequence[str]]]")
-# The boundary base whose boot check also reads the `access` setting.
+# The app's input rules (ADR 0028), as dotted paths to serializer classes, off unless the entry asks for them.
+_INPUT_RULES_KEY: Final = SettingsKey("input_rules", "_abc.Mapping[str, _abc.Mapping[str, str]]")
 _RULES: Final = "rules"
+_INPUT_RULES: Final = "inputRules"
+# The boundary base whose boot check also reads the `access` and `input_rules` settings.
 _BOUNDARY_BASE: Final = BoundaryBase("seampact.drf.runtime", "_drf_runtime", "DrfContractBoundary")
 
 
@@ -62,8 +65,10 @@ class DrfGenerator:
 
     def generate(self, ir: ContractIR, entry: TargetEntry) -> Sequence[GeneratedFile]:
         refusals = Refusals(entry.id, TARGET, DISTRIBUTION)
-        options = django_target_options(TARGET, (_RULES,), entry.options, entry.artefacts, refusals)
-        rules = OptionReader(entry.options, refusals).choice(_RULES, RulesMode.NATIVE)
+        options = django_target_options(TARGET, (_RULES, _INPUT_RULES), entry.options, entry.artefacts, refusals)
+        reader = OptionReader(entry.options, refusals)
+        rules = reader.choice(_RULES, RulesMode.NATIVE)
+        input_rules = reader.flag(_INPUT_RULES, default=False)
         refuse_kept_forms(ir, refusals)
         refuse_missing_matrix_row(entry, refusals, "Django and DRF")
         names = api_names(ir, refusals)
@@ -74,13 +79,14 @@ class DrfGenerator:
         _refuse_restricted_sort_keys(ir, refusals)
 
         resources = [owner.key for owner in layout.owners.values()]
+        settings_keys = [_ACCESS_KEY, *([_INPUT_RULES_KEY] if input_rules else [])]
         files = {
             "__init__.py": PythonModule(f"The generated code of api '{ir.api.id}' for the DRF target.").text(),
             "schemas.py": dataclass_schemas_module(ir, names, refusals),
             "operations.py": operations_module(ir, names, layout, refusals),
             "contract.py": contract_module(ir, names, entry.mount or "", refusals),
             "urls.py": urls_module(ir.api.id, paths, lambda module, path: _view_of(ir, module, path)),
-            "settings.py": settings_module(ir.api.id, layout.api_class, resources, [_ACCESS_KEY]),
+            "settings.py": settings_module(ir.api.id, layout.api_class, resources, settings_keys),
             "django.py": boundary_module(
                 ir.api.id,
                 layout.api_class,
