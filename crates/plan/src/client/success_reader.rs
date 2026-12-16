@@ -547,7 +547,7 @@ fn walk_template(
                 NotGeneratedForm::FormatTemplate,
                 &format!("An '{}' template in a success body", template.tag()),
                 location,
-            ))
+            ));
         }
         Template::Unknown(_) => {
             refusals.push(refuse_unknown_value_at(

@@ -98,6 +98,10 @@ pub const FORMAT_UNDECLARED: &str = "format.undeclared";
 /// resource has no member route to build it from.
 pub const FORMAT_SELF_MEMBER_ROUTE: &str = "format.self.member-route";
 
+/// A `schemaInvalid` role binding that reads an issue member (`field`, `message`) the target does
+/// not fill.
+pub const ERROR_ISSUE_MEMBER_UNFILLED: &str = "error.issue.member.unfilled";
+
 /// An identity the access of an operation names that the IR does not declare.
 pub const IDENTITY_UNDECLARED: &str = "identity.undeclared";
 
