@@ -856,6 +856,7 @@ describe("checklist release scope", () => {
     it("gives the input rules case one id on the Node, PHP, Spring and Python servers, in the checklist and the case", () => {
       const deliveredTargets = [
         "adonis",
+        "drf",
         "express",
         "fastapi",
         "fastify",
@@ -882,7 +883,7 @@ describe("checklist release scope", () => {
   });
 
   describe("a case refused by a declared deferral", () => {
-    const target = "drf";
+    const target = "api-platform";
     const inputRules = parseSuiteCase(
       JSON.parse(
         readFileSync(join(REPO, "packages/tools/http-suite/cases/input-rules.json"), "utf8"),
@@ -940,7 +941,7 @@ describe("checklist release scope", () => {
       const out = runRefusing(declaredReason, {
         declaredDeferrals: DECLARED_DEFERRALS.map((deferral) => ({
           ...deferral,
-          targets: ["api-platform"],
+          targets: ["drf"],
         })),
       });
 
@@ -967,7 +968,6 @@ describe("checklist release scope", () => {
 
     it("holds in the repository: each declared target's consumer refuses the case with the reason", async () => {
       const refusals = {
-        drf: "drf/suite/suite-refusals.ts",
         "api-platform": "api-platform/suite/suite-refusals.ts",
       };
       const [deferral] = DECLARED_DEFERRALS;
