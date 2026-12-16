@@ -1,0 +1,1 @@
+A notes contract under `@seampact/pack-laravel` that binds nothing for a schema-invalid input, with the IR, the OpenAPI document and the Laravel output it compiles to (checked by `crates/cli/tests/pack_laravel_golden.rs`, which rewrites them under `UPDATE_PACK_LARAVEL_GOLDEN=1`).

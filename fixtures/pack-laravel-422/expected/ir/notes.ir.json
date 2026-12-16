@@ -1,0 +1,1343 @@
+{
+  "api": {
+    "compat": {
+      "policy": "none"
+    },
+    "docs": {
+      "summary": "A small notes api."
+    },
+    "documents": {},
+    "extensions": {},
+    "id": "notes",
+    "kind": "product",
+    "maturity": "provisional",
+    "name": {
+      "role": "schema",
+      "segments": ["notes"]
+    },
+    "origin": {
+      "layer": "api",
+      "pointer": "/api"
+    },
+    "pathVersion": {
+      "origin": {
+        "layer": "api",
+        "pointer": "/api/version"
+      },
+      "value": "prefix"
+    },
+    "surfaces": {
+      "app": {
+        "name": {
+          "role": "schema",
+          "segments": ["app"]
+        },
+        "origin": {
+          "layer": "api",
+          "pointer": "/surfaces/app"
+        },
+        "pathVersion": "prefix",
+        "prefix": "/v1"
+      }
+    },
+    "version": {
+      "kind": "path",
+      "number": 1
+    },
+    "wire": {
+      "int64": "string",
+      "outputEnums": "enum",
+      "urls": "relative"
+    }
+  },
+  "buckets": {},
+  "conventions": {
+    "errors.derived": {
+      "origin": {
+        "layer": "pack:@seampact/pack-laravel",
+        "pointer": "/conventions/errors/derived"
+      },
+      "value": {
+        "schemaInvalid": {
+          "code": "api.validation_failed",
+          "params": {
+            "errors": {
+              "$as": "$item.message",
+              "$by": "$item.field",
+              "$each": "$issues"
+            }
+          }
+        }
+      }
+    },
+    "format": {
+      "origin": {
+        "layer": "pack:@seampact/pack-laravel",
+        "pointer": "/conventions/format"
+      },
+      "value": "laravel"
+    },
+    "paging.default": {
+      "origin": {
+        "layer": "pack:@seampact/pack-laravel",
+        "pointer": "/conventions/paging/default"
+      },
+      "value": "laravelPages"
+    }
+  },
+  "enums": {},
+  "errors": {
+    "api.internal": {
+      "code": "api.internal",
+      "default": "undeclaredStatus",
+      "docs": {},
+      "family": "api",
+      "http": {
+        "status": 500
+      },
+      "nature": "failed",
+      "origin": {
+        "layer": "core",
+        "pointer": "/errors/api.internal"
+      }
+    },
+    "api.not_found": {
+      "code": "api.not_found",
+      "default": "notFound",
+      "docs": {},
+      "family": "api",
+      "http": {
+        "status": 404
+      },
+      "nature": "refused",
+      "origin": {
+        "layer": "core",
+        "pointer": "/errors/api.not_found"
+      }
+    },
+    "api.payload_too_large": {
+      "code": "api.payload_too_large",
+      "default": "payloadTooLarge",
+      "docs": {},
+      "family": "api",
+      "http": {
+        "status": 413
+      },
+      "nature": "refused",
+      "origin": {
+        "layer": "core",
+        "pointer": "/errors/api.payload_too_large"
+      },
+      "params": "ApiPayloadTooLargeParams"
+    },
+    "api.unsupported_media_type": {
+      "code": "api.unsupported_media_type",
+      "default": "unsupportedMediaType",
+      "docs": {},
+      "family": "api",
+      "http": {
+        "status": 415
+      },
+      "nature": "refused",
+      "origin": {
+        "layer": "core",
+        "pointer": "/errors/api.unsupported_media_type"
+      }
+    },
+    "api.validation_failed": {
+      "code": "api.validation_failed",
+      "docs": {},
+      "example": {
+        "errors": {
+          "title": ["The title field is required."]
+        }
+      },
+      "family": "api",
+      "http": {
+        "status": 422
+      },
+      "nature": "refused",
+      "origin": {
+        "layer": "pack:@seampact/pack-laravel",
+        "pointer": "/errors/api.validation_failed"
+      },
+      "params": "ApiValidationFailedParams",
+      "title": "The given data was invalid."
+    }
+  },
+  "extensionKeys": {},
+  "features": [],
+  "formats": {
+    "laravel": {
+      "absent": "omit",
+      "error": {
+        "body": {
+          "kind": "object",
+          "members": [
+            {
+              "name": {
+                "kind": "text",
+                "text": "message"
+              },
+              "value": {
+                "kind": "slot",
+                "path": [],
+                "slot": "title"
+              }
+            },
+            {
+              "name": {
+                "kind": "text",
+                "text": "code"
+              },
+              "value": {
+                "kind": "slot",
+                "path": [],
+                "slot": "code"
+              }
+            },
+            {
+              "name": {
+                "kind": "text",
+                "text": "detail"
+              },
+              "value": {
+                "kind": "slot",
+                "path": [],
+                "slot": "detail"
+              }
+            }
+          ],
+          "merge": "params"
+        },
+        "headers": [],
+        "media": "application/json"
+      },
+      "id": "laravel",
+      "media": "application/json",
+      "meta": {},
+      "origin": {
+        "layer": "pack:@seampact/pack-laravel",
+        "pointer": "/formats/laravel"
+      },
+      "success": {
+        "item": {
+          "body": {
+            "kind": "object",
+            "members": [
+              {
+                "name": {
+                  "kind": "text",
+                  "text": "data"
+                },
+                "value": {
+                  "kind": "slot",
+                  "path": [],
+                  "slot": "payload"
+                }
+              }
+            ]
+          },
+          "headers": []
+        },
+        "list": {
+          "body": {
+            "kind": "object",
+            "members": [
+              {
+                "name": {
+                  "kind": "text",
+                  "text": "data"
+                },
+                "value": {
+                  "kind": "slot",
+                  "path": [],
+                  "slot": "payload"
+                }
+              }
+            ]
+          },
+          "headers": []
+        },
+        "page": {
+          "body": {
+            "kind": "object",
+            "members": [
+              {
+                "name": {
+                  "kind": "text",
+                  "text": "data"
+                },
+                "value": {
+                  "kind": "slot",
+                  "path": [],
+                  "slot": "items"
+                }
+              },
+              {
+                "name": {
+                  "kind": "text",
+                  "text": "meta"
+                },
+                "value": {
+                  "kind": "slot",
+                  "path": [],
+                  "slot": "meta"
+                }
+              }
+            ]
+          },
+          "headers": []
+        },
+        "table": {
+          "body": {
+            "kind": "object",
+            "members": [
+              {
+                "name": {
+                  "kind": "text",
+                  "text": "data"
+                },
+                "value": {
+                  "kind": "slot",
+                  "path": [],
+                  "slot": "payload"
+                }
+              }
+            ]
+          },
+          "headers": []
+        }
+      }
+    }
+  },
+  "headers": {},
+  "identities": {},
+  "irRevision": 6,
+  "irVersion": 1,
+  "kinds": ["httpOperation"],
+  "lint": {
+    "allows": [],
+    "rules": {}
+  },
+  "natures": {},
+  "operations": [
+    {
+      "access": {
+        "kind": "public",
+        "origin": {
+          "layer": "api",
+          "pointer": "/surfaces/app/access"
+        },
+        "reason": "Anyone may call this api: it has no accounts."
+      },
+      "bindings": [],
+      "callerKinds": ["anonymous"],
+      "docs": {},
+      "errors": [
+        {
+          "code": "api.payload_too_large",
+          "derivedFrom": {
+            "derivation": "body.limit",
+            "from": [
+              {
+                "layer": "api",
+                "pointer": "/surfaces/app/routes/notes/ops/create/input"
+              }
+            ]
+          },
+          "roles": [
+            {
+              "params": {
+                "kind": "object",
+                "members": [
+                  {
+                    "name": {
+                      "kind": "text",
+                      "text": "limitBytes"
+                    },
+                    "value": {
+                      "kind": "slot",
+                      "path": [],
+                      "slot": "limitBytes"
+                    }
+                  }
+                ]
+              },
+              "role": "payloadTooLarge"
+            }
+          ]
+        },
+        {
+          "code": "api.unsupported_media_type",
+          "derivedFrom": {
+            "derivation": "body.media",
+            "from": [
+              {
+                "layer": "api",
+                "pointer": "/surfaces/app/routes/notes/ops/create/input"
+              }
+            ]
+          },
+          "roles": [
+            {
+              "role": "unsupportedMediaType"
+            }
+          ]
+        },
+        {
+          "code": "api.validation_failed",
+          "derivedFrom": {
+            "derivation": "input.invalid",
+            "from": [
+              {
+                "layer": "api",
+                "pointer": "/surfaces/app/routes/notes/ops/create"
+              },
+              {
+                "layer": "pack:@seampact/pack-laravel",
+                "pointer": "/conventions/errors/derived/schemaInvalid"
+              }
+            ]
+          },
+          "roles": [
+            {
+              "params": {
+                "kind": "object",
+                "members": [
+                  {
+                    "name": {
+                      "kind": "text",
+                      "text": "errors"
+                    },
+                    "value": {
+                      "as": {
+                        "kind": "slot",
+                        "path": ["message"],
+                        "slot": "item"
+                      },
+                      "by": {
+                        "kind": "slot",
+                        "path": ["field"],
+                        "slot": "item"
+                      },
+                      "kind": "group",
+                      "of": "issues"
+                    }
+                  }
+                ]
+              },
+              "role": "schemaInvalid"
+            }
+          ]
+        },
+        {
+          "code": "api.internal",
+          "derivedFrom": {
+            "derivation": "response.undeclared",
+            "from": [
+              {
+                "layer": "api",
+                "pointer": "/surfaces/app/routes/notes/ops/create"
+              }
+            ]
+          },
+          "roles": [
+            {
+              "role": "undeclaredStatus"
+            }
+          ]
+        }
+      ],
+      "examples": {},
+      "extensions": {},
+      "features": [],
+      "fieldRights": [],
+      "format": "laravel",
+      "id": "createNote",
+      "input": {
+        "bodyLimitBytes": 1048576,
+        "media": "application/json",
+        "origin": {
+          "layer": "api",
+          "pointer": "/surfaces/app/routes/notes/ops/create/input"
+        },
+        "rawBody": false,
+        "schema": {
+          "kind": "ref",
+          "schema": "CreateNote"
+        }
+      },
+      "internal": false,
+      "kind": "httpOperation",
+      "maturity": {
+        "level": "provisional",
+        "origin": {
+          "layer": "api",
+          "pointer": "/api/maturity"
+        },
+        "source": "api"
+      },
+      "method": "post",
+      "name": {
+        "role": "operation",
+        "segments": ["create", "note"]
+      },
+      "op": "create",
+      "origin": {
+        "layer": "api",
+        "pointer": "/surfaces/app/routes/notes/ops/create"
+      },
+      "params": {
+        "header": [],
+        "path": [],
+        "query": []
+      },
+      "path": "/v1/notes",
+      "principalRequires": [],
+      "requires": [],
+      "resource": {
+        "idProperty": "noteId",
+        "type": "notes"
+      },
+      "responses": [
+        {
+          "body": {
+            "kind": "ref",
+            "schema": "Note"
+          },
+          "derivedFrom": {
+            "derivation": "response.format",
+            "from": [
+              {
+                "layer": "pack:@seampact/pack-laravel",
+                "pointer": "/formats/laravel"
+              }
+            ]
+          },
+          "headers": [],
+          "media": "application/json",
+          "origin": {
+            "layer": "api",
+            "pointer": "/surfaces/app/routes/notes/item"
+          },
+          "shape": "item",
+          "status": 201
+        }
+      ],
+      "safe": false,
+      "scopes": [],
+      "surface": "app",
+      "tags": [],
+      "unknownQuery": {
+        "policy": "refuse"
+      },
+      "upstream": []
+    },
+    {
+      "access": {
+        "kind": "public",
+        "origin": {
+          "layer": "api",
+          "pointer": "/surfaces/app/access"
+        },
+        "reason": "Anyone may call this api: it has no accounts."
+      },
+      "bindings": [],
+      "callerKinds": ["anonymous"],
+      "docs": {},
+      "errors": [
+        {
+          "code": "api.not_found",
+          "derivedFrom": {
+            "derivation": "member.notFound",
+            "from": [
+              {
+                "layer": "api",
+                "pointer": "/surfaces/app/routes/notes/ops/get"
+              }
+            ]
+          },
+          "roles": [
+            {
+              "role": "notFound"
+            }
+          ]
+        },
+        {
+          "code": "api.validation_failed",
+          "derivedFrom": {
+            "derivation": "input.invalid",
+            "from": [
+              {
+                "layer": "api",
+                "pointer": "/surfaces/app/routes/notes/ops/get"
+              },
+              {
+                "layer": "pack:@seampact/pack-laravel",
+                "pointer": "/conventions/errors/derived/schemaInvalid"
+              }
+            ]
+          },
+          "roles": [
+            {
+              "params": {
+                "kind": "object",
+                "members": [
+                  {
+                    "name": {
+                      "kind": "text",
+                      "text": "errors"
+                    },
+                    "value": {
+                      "as": {
+                        "kind": "slot",
+                        "path": ["message"],
+                        "slot": "item"
+                      },
+                      "by": {
+                        "kind": "slot",
+                        "path": ["field"],
+                        "slot": "item"
+                      },
+                      "kind": "group",
+                      "of": "issues"
+                    }
+                  }
+                ]
+              },
+              "role": "schemaInvalid"
+            }
+          ]
+        },
+        {
+          "code": "api.internal",
+          "derivedFrom": {
+            "derivation": "response.undeclared",
+            "from": [
+              {
+                "layer": "api",
+                "pointer": "/surfaces/app/routes/notes/ops/get"
+              }
+            ]
+          },
+          "roles": [
+            {
+              "role": "undeclaredStatus"
+            }
+          ]
+        }
+      ],
+      "examples": {},
+      "extensions": {},
+      "features": [],
+      "fieldRights": [],
+      "format": "laravel",
+      "id": "getNote",
+      "internal": false,
+      "kind": "httpOperation",
+      "maturity": {
+        "level": "provisional",
+        "origin": {
+          "layer": "api",
+          "pointer": "/api/maturity"
+        },
+        "source": "api"
+      },
+      "method": "get",
+      "name": {
+        "role": "operation",
+        "segments": ["get", "note"]
+      },
+      "op": "get",
+      "origin": {
+        "layer": "api",
+        "pointer": "/surfaces/app/routes/notes/ops/get"
+      },
+      "params": {
+        "header": [],
+        "path": [
+          {
+            "name": "noteId",
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/notes/id/noteId"
+            },
+            "required": true,
+            "type": {
+              "format": "uuid",
+              "kind": "scalar",
+              "refinements": {},
+              "type": "string"
+            }
+          }
+        ],
+        "query": []
+      },
+      "path": "/v1/notes/{noteId}",
+      "principalRequires": [],
+      "requires": [],
+      "resource": {
+        "idParam": "noteId",
+        "idProperty": "noteId",
+        "type": "notes"
+      },
+      "responses": [
+        {
+          "body": {
+            "kind": "ref",
+            "schema": "Note"
+          },
+          "derivedFrom": {
+            "derivation": "response.format",
+            "from": [
+              {
+                "layer": "pack:@seampact/pack-laravel",
+                "pointer": "/formats/laravel"
+              }
+            ]
+          },
+          "headers": [],
+          "media": "application/json",
+          "origin": {
+            "layer": "api",
+            "pointer": "/surfaces/app/routes/notes/item"
+          },
+          "shape": "item",
+          "status": 200
+        }
+      ],
+      "safe": true,
+      "scopes": [],
+      "surface": "app",
+      "tags": [],
+      "unknownQuery": {
+        "policy": "refuse"
+      },
+      "upstream": []
+    },
+    {
+      "access": {
+        "kind": "public",
+        "origin": {
+          "layer": "api",
+          "pointer": "/surfaces/app/access"
+        },
+        "reason": "Anyone may call this api: it has no accounts."
+      },
+      "bindings": [],
+      "callerKinds": ["anonymous"],
+      "docs": {},
+      "errors": [
+        {
+          "code": "api.validation_failed",
+          "derivedFrom": {
+            "derivation": "input.invalid",
+            "from": [
+              {
+                "layer": "api",
+                "pointer": "/surfaces/app/routes/notes/ops/list"
+              },
+              {
+                "layer": "api",
+                "pointer": "/surfaces/app/routes/notes/ops/list/paging"
+              },
+              {
+                "layer": "pack:@seampact/pack-laravel",
+                "pointer": "/conventions/errors/derived/schemaInvalid"
+              }
+            ]
+          },
+          "roles": [
+            {
+              "params": {
+                "kind": "object",
+                "members": [
+                  {
+                    "name": {
+                      "kind": "text",
+                      "text": "errors"
+                    },
+                    "value": {
+                      "as": {
+                        "kind": "slot",
+                        "path": ["message"],
+                        "slot": "item"
+                      },
+                      "by": {
+                        "kind": "slot",
+                        "path": ["field"],
+                        "slot": "item"
+                      },
+                      "kind": "group",
+                      "of": "issues"
+                    }
+                  }
+                ]
+              },
+              "role": "schemaInvalid"
+            }
+          ]
+        },
+        {
+          "code": "api.internal",
+          "derivedFrom": {
+            "derivation": "response.undeclared",
+            "from": [
+              {
+                "layer": "api",
+                "pointer": "/surfaces/app/routes/notes/ops/list"
+              }
+            ]
+          },
+          "roles": [
+            {
+              "role": "undeclaredStatus"
+            }
+          ]
+        }
+      ],
+      "examples": {},
+      "extensions": {},
+      "features": [],
+      "fieldRights": [],
+      "format": "laravel",
+      "id": "listNotes",
+      "internal": false,
+      "kind": "httpOperation",
+      "maturity": {
+        "level": "provisional",
+        "origin": {
+          "layer": "api",
+          "pointer": "/api/maturity"
+        },
+        "source": "api"
+      },
+      "method": "get",
+      "name": {
+        "role": "operation",
+        "segments": ["list", "notes"]
+      },
+      "op": "list",
+      "origin": {
+        "layer": "api",
+        "pointer": "/surfaces/app/routes/notes/ops/list"
+      },
+      "paging": {
+        "defaultLimit": 50,
+        "maxLimit": 50,
+        "origin": {
+          "layer": "api",
+          "pointer": "/surfaces/app/routes/notes/ops/list/paging"
+        },
+        "overLimit": "reject",
+        "sortKeys": [],
+        "style": "laravelPages"
+      },
+      "params": {
+        "header": [],
+        "path": [],
+        "query": [
+          {
+            "derivedFrom": {
+              "derivation": "paging.params",
+              "from": [
+                {
+                  "layer": "api",
+                  "pointer": "/surfaces/app/routes/notes/ops/list/paging"
+                },
+                {
+                  "layer": "pack:@seampact/pack-laravel",
+                  "pointer": "/pagings/laravelPages"
+                }
+              ]
+            },
+            "name": "page",
+            "required": false,
+            "type": {
+              "kind": "scalar",
+              "refinements": {
+                "minimum": "1"
+              },
+              "type": "integer"
+            },
+            "wire": {
+              "brackets": false,
+              "explode": true,
+              "kind": "number",
+              "style": "form"
+            }
+          },
+          {
+            "derivedFrom": {
+              "derivation": "paging.params",
+              "from": [
+                {
+                  "layer": "api",
+                  "pointer": "/surfaces/app/routes/notes/ops/list/paging"
+                },
+                {
+                  "layer": "pack:@seampact/pack-laravel",
+                  "pointer": "/pagings/laravelPages"
+                }
+              ]
+            },
+            "name": "per_page",
+            "required": false,
+            "type": {
+              "kind": "scalar",
+              "refinements": {
+                "maximum": "50",
+                "minimum": "1"
+              },
+              "type": "integer"
+            },
+            "wire": {
+              "brackets": false,
+              "explode": true,
+              "kind": "number",
+              "style": "form"
+            }
+          }
+        ]
+      },
+      "path": "/v1/notes",
+      "principalRequires": [],
+      "requires": [],
+      "resource": {
+        "idProperty": "noteId",
+        "type": "notes"
+      },
+      "responses": [
+        {
+          "body": {
+            "kind": "ref",
+            "schema": "Note"
+          },
+          "derivedFrom": {
+            "derivation": "response.format",
+            "from": [
+              {
+                "layer": "pack:@seampact/pack-laravel",
+                "pointer": "/formats/laravel"
+              }
+            ]
+          },
+          "headers": [],
+          "media": "application/json",
+          "origin": {
+            "layer": "api",
+            "pointer": "/surfaces/app/routes/notes/item"
+          },
+          "shape": "page",
+          "status": 200
+        }
+      ],
+      "safe": true,
+      "scopes": [],
+      "surface": "app",
+      "tags": [],
+      "unknownQuery": {
+        "policy": "refuse"
+      },
+      "upstream": []
+    }
+  ],
+  "packs": [
+    {
+      "name": "@seampact/pack-laravel",
+      "version": "1.1.0"
+    }
+  ],
+  "pagings": {
+    "laravelPages": {
+      "absent": "null",
+      "handlerResult": ["total"],
+      "id": "laravelPages",
+      "origin": {
+        "layer": "pack:@seampact/pack-laravel",
+        "pointer": "/pagings/laravelPages"
+      },
+      "position": "page",
+      "request": [
+        {
+          "base": 1,
+          "in": "query",
+          "name": "page",
+          "role": "page"
+        },
+        {
+          "in": "query",
+          "name": "per_page",
+          "role": "limit"
+        }
+      ],
+      "response": {
+        "body": {
+          "kind": "object",
+          "members": [
+            {
+              "name": {
+                "kind": "text",
+                "text": "data"
+              },
+              "value": {
+                "kind": "slot",
+                "path": [],
+                "slot": "items"
+              }
+            },
+            {
+              "name": {
+                "kind": "text",
+                "text": "links"
+              },
+              "value": {
+                "kind": "object",
+                "members": [
+                  {
+                    "name": {
+                      "kind": "text",
+                      "text": "first"
+                    },
+                    "value": {
+                      "kind": "slot",
+                      "path": [],
+                      "slot": "first"
+                    }
+                  },
+                  {
+                    "name": {
+                      "kind": "text",
+                      "text": "last"
+                    },
+                    "value": {
+                      "kind": "slot",
+                      "path": [],
+                      "slot": "last"
+                    }
+                  },
+                  {
+                    "name": {
+                      "kind": "text",
+                      "text": "prev"
+                    },
+                    "value": {
+                      "kind": "slot",
+                      "path": [],
+                      "slot": "previous"
+                    }
+                  },
+                  {
+                    "name": {
+                      "kind": "text",
+                      "text": "next"
+                    },
+                    "value": {
+                      "kind": "slot",
+                      "path": [],
+                      "slot": "next"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": {
+                "kind": "text",
+                "text": "meta"
+              },
+              "value": {
+                "kind": "object",
+                "members": [
+                  {
+                    "name": {
+                      "kind": "text",
+                      "text": "current_page"
+                    },
+                    "value": {
+                      "kind": "slot",
+                      "path": [],
+                      "slot": "page"
+                    }
+                  },
+                  {
+                    "name": {
+                      "kind": "text",
+                      "text": "from"
+                    },
+                    "value": {
+                      "kind": "slot",
+                      "path": [],
+                      "slot": "from"
+                    }
+                  },
+                  {
+                    "name": {
+                      "kind": "text",
+                      "text": "last_page"
+                    },
+                    "value": {
+                      "kind": "slot",
+                      "path": [],
+                      "slot": "totalPages"
+                    }
+                  },
+                  {
+                    "name": {
+                      "kind": "text",
+                      "text": "path"
+                    },
+                    "value": {
+                      "kind": "slot",
+                      "path": [],
+                      "slot": "path"
+                    }
+                  },
+                  {
+                    "name": {
+                      "kind": "text",
+                      "text": "per_page"
+                    },
+                    "value": {
+                      "kind": "slot",
+                      "path": [],
+                      "slot": "limit"
+                    }
+                  },
+                  {
+                    "name": {
+                      "kind": "text",
+                      "text": "to"
+                    },
+                    "value": {
+                      "kind": "slot",
+                      "path": [],
+                      "slot": "to"
+                    }
+                  },
+                  {
+                    "name": {
+                      "kind": "text",
+                      "text": "total"
+                    },
+                    "value": {
+                      "kind": "slot",
+                      "path": [],
+                      "slot": "total"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "headers": [],
+        "links": [],
+        "meta": []
+      }
+    }
+  },
+  "rights": {},
+  "rules": {},
+  "scalars": {},
+  "schemas": {
+    "ApiPayloadTooLargeParams": {
+      "directions": ["output"],
+      "docs": {},
+      "examples": [],
+      "extensions": {},
+      "id": "ApiPayloadTooLargeParams",
+      "kind": "object",
+      "name": {
+        "role": "params",
+        "segments": ["api", "payload", "too", "large"]
+      },
+      "origin": {
+        "layer": "core",
+        "pointer": "/errors/api.payload_too_large/params"
+      },
+      "properties": [
+        {
+          "deprecated": false,
+          "docs": {},
+          "extensions": {},
+          "name": "limitBytes",
+          "nullable": false,
+          "optional": true,
+          "origin": {
+            "layer": "core",
+            "pointer": "/errors/api.payload_too_large/params/limitBytes"
+          },
+          "sensitive": false,
+          "type": {
+            "kind": "scalar",
+            "refinements": {
+              "minimum": "0"
+            },
+            "type": "integer"
+          }
+        }
+      ]
+    },
+    "ApiValidationFailedParams": {
+      "directions": ["output"],
+      "docs": {},
+      "examples": [],
+      "extensions": {},
+      "id": "ApiValidationFailedParams",
+      "kind": "object",
+      "name": {
+        "role": "params",
+        "segments": ["api", "validation", "failed"]
+      },
+      "origin": {
+        "layer": "pack:@seampact/pack-laravel",
+        "pointer": "/errors/api.validation_failed/params"
+      },
+      "properties": [
+        {
+          "deprecated": false,
+          "docs": {},
+          "extensions": {},
+          "name": "errors",
+          "nullable": false,
+          "optional": false,
+          "origin": {
+            "layer": "pack:@seampact/pack-laravel",
+            "pointer": "/errors/api.validation_failed/params/errors"
+          },
+          "sensitive": false,
+          "type": {
+            "kind": "ref",
+            "schema": "ApiValidationFailedParamsErrors"
+          }
+        }
+      ]
+    },
+    "ApiValidationFailedParamsErrors": {
+      "directions": ["output"],
+      "docs": {},
+      "examples": [],
+      "extensions": {},
+      "id": "ApiValidationFailedParamsErrors",
+      "kind": "map",
+      "name": {
+        "role": "property",
+        "segments": ["api", "validation", "failed", "params", "errors"]
+      },
+      "origin": {
+        "layer": "pack:@seampact/pack-laravel",
+        "pointer": "/errors/api.validation_failed/params/errors"
+      },
+      "values": {
+        "items": {
+          "kind": "scalar",
+          "refinements": {},
+          "type": "string"
+        },
+        "kind": "array"
+      }
+    },
+    "CreateNote": {
+      "directions": ["input"],
+      "docs": {},
+      "examples": [],
+      "extensions": {},
+      "id": "CreateNote",
+      "kind": "object",
+      "name": {
+        "role": "schema",
+        "segments": ["create", "note"]
+      },
+      "origin": {
+        "layer": "api",
+        "pointer": "/schemas/CreateNote"
+      },
+      "properties": [
+        {
+          "deprecated": false,
+          "docs": {},
+          "extensions": {},
+          "name": "title",
+          "nullable": false,
+          "optional": false,
+          "origin": {
+            "layer": "api",
+            "pointer": "/schemas/CreateNote/properties/title"
+          },
+          "sensitive": false,
+          "type": {
+            "kind": "scalar",
+            "refinements": {
+              "maxLength": 100,
+              "minLength": 1
+            },
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "Note": {
+      "directions": ["output"],
+      "docs": {},
+      "examples": [],
+      "extensions": {},
+      "id": "Note",
+      "kind": "object",
+      "name": {
+        "role": "schema",
+        "segments": ["note"]
+      },
+      "origin": {
+        "layer": "api",
+        "pointer": "/schemas/Note"
+      },
+      "properties": [
+        {
+          "deprecated": false,
+          "docs": {},
+          "extensions": {},
+          "name": "noteId",
+          "nullable": false,
+          "optional": false,
+          "origin": {
+            "layer": "api",
+            "pointer": "/schemas/Note/properties/noteId"
+          },
+          "sensitive": false,
+          "type": {
+            "format": "uuid",
+            "kind": "scalar",
+            "refinements": {},
+            "type": "string"
+          }
+        },
+        {
+          "deprecated": false,
+          "docs": {},
+          "extensions": {},
+          "name": "title",
+          "nullable": false,
+          "optional": false,
+          "origin": {
+            "layer": "api",
+            "pointer": "/schemas/Note/properties/title"
+          },
+          "sensitive": false,
+          "type": {
+            "kind": "scalar",
+            "refinements": {
+              "maxLength": 100,
+              "minLength": 1
+            },
+            "type": "string"
+          }
+        }
+      ]
+    }
+  },
+  "schemes": {},
+  "scopes": {},
+  "services": {}
+}

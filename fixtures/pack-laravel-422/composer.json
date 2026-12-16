@@ -1,0 +1,4 @@
+{
+  "name": "seampact/pack-laravel-422-fixture",
+  "autoload": { "psr-4": { "App\\Generated\\": "Generated/" } }
+}
