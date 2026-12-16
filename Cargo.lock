@@ -2154,8 +2154,10 @@ dependencies = [
  "seampact-family-php",
  "seampact-gen-symfony",
  "seampact-ir",
+ "seampact-json",
  "seampact-plan",
  "seampact-target",
+ "seampact-target-testing",
 ]
 
 [[package]]

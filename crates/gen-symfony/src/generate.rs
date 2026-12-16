@@ -52,11 +52,12 @@ pub fn generate_with_flavour<Claimed>(
     let target = flavour.framework.row.id;
     let mut found: Vec<Refusal> = Vec::new();
     let mut claim_refusals = Refusals::new(target);
+    let input_rules = flavour.input_rules.support(options, &mut found);
     let mut names = SymfonyNames::claim(
         ir,
         &input.plan.kept,
         input.plan.layout.clone(),
-        flavour.input_rules,
+        input_rules,
         &mut claim_refusals,
     )?;
     let operations = placed_operations(ir, &input.plan.kept, &names.layout);

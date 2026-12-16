@@ -2,7 +2,8 @@
 -	php/api-platform/src/ApiPlatformFlavour.php#ApiPlatformFlavour.target	skip: the target id is the id of the framework row
 -	php/api-platform/src/ApiPlatformFlavour.php#ApiPlatformFlavour.package	skip: the package is the compatibility package of the framework row
 -	php/api-platform/src/ApiPlatformFlavour.php#ApiPlatformFlavour.boundaryParent	skip: the `boundary_parent` field of the flavour holds it
--	php/api-platform/src/ApiPlatformFlavour.php#ApiPlatformFlavour.refusesInputRules	skip: the `input_rules` field of the flavour holds it
+-	php/api-platform/src/ApiPlatformFlavour.php#ApiPlatformFlavour.ownOptionKeys	skip: the `own_option_keys` of the framework row holds it
+../gen-symfony/src/flavour.rs#support	php/api-platform/src/ApiPlatformFlavour.php#ApiPlatformFlavour.refusesInputRules
 -	php/api-platform/src/ApiPlatformFlavour.php#ApiPlatformFlavour.frameworkRouteControllers	skip: the `framework_route_controllers` field of the flavour holds it
 src/target.rs#api_platform_files	php/api-platform/src/ApiPlatformFlavour.php#ApiPlatformFlavour.files
 src/php/bundle_services.rs#bundle_services	php/api-platform/src/ApiPlatformFlavour.php#ApiPlatformFlavour.bundleStatements
