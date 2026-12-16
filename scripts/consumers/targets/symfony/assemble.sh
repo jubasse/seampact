@@ -51,8 +51,8 @@ if [ ! -d "$contract_repo" ]; then
   git -C "$contract_repo" tag v1.0.0
 fi
 
-# The API Platform lane builds no input-rules bundle (its derived app serves no input-rules api), so the bundle is
-# committed only when `bundle.sh` wrote it; a Symfony config that lists the source without it fails at generation.
+# The bundle is committed only when `bundle.sh` wrote it; a Symfony config that lists the source without it fails
+# at generation.
 has_input_rules_bundle=false
 if [ -d "$input_rules_bundled/bundle" ]; then
   has_input_rules_bundle=true

@@ -16,7 +16,8 @@
         "spring-boot",
         "fastapi",
         "ninja",
-        "drf"
+        "drf",
+        "api-platform"
       ]
     }
   ],

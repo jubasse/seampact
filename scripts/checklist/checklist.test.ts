@@ -28,6 +28,7 @@ import { formatProblem } from "./model.ts";
 import {
   DECLARED_DEFERRALS,
   DEFERRED_TARGETS,
+  type DeclaredDeferral,
   declaredDeferralProblems,
   ITEMS_DEFERRED,
   indexItemsDeferred,
@@ -856,6 +857,7 @@ describe("checklist release scope", () => {
     it("gives the input rules case one id on the Node, PHP, Spring and Python servers, in the checklist and the case", () => {
       const deliveredTargets = [
         "adonis",
+        "api-platform",
         "drf",
         "express",
         "fastapi",
@@ -917,10 +919,13 @@ describe("checklist release scope", () => {
     }
 
     const declaredReason = inputRulesNotYetRefusal(target, "1.2.0")[INPUT_RULES_CASE_ID] ?? "";
+    const inputRulesDeferrals: readonly DeclaredDeferral[] = [
+      { caseId: INPUT_RULES_CASE_ID, targets: [target], reasonOn: () => declaredReason },
+    ];
     const refusedId = `${noTest("CHK-074", target)} (its suite run refused the id)`;
 
     it("no longer turns a profile id refused when the release scope declares it", () => {
-      const out = runRefusing(declaredReason, { declaredDeferrals: DECLARED_DEFERRALS });
+      const out = runRefusing(declaredReason, { declaredDeferrals: inputRulesDeferrals });
 
       expect(out).not.toContain(refusedId);
     });
@@ -931,7 +936,7 @@ describe("checklist release scope", () => {
 
     it("keeps the id refused when the refusal gives another reason than the declared one", () => {
       const out = runRefusing("the sample app does not serve it", {
-        declaredDeferrals: DECLARED_DEFERRALS,
+        declaredDeferrals: inputRulesDeferrals,
       });
 
       expect(out).toContain(refusedId);
@@ -939,9 +944,9 @@ describe("checklist release scope", () => {
 
     it("keeps the id refused on a target the deferral does not name", () => {
       const out = runRefusing(declaredReason, {
-        declaredDeferrals: DECLARED_DEFERRALS.map((deferral) => ({
+        declaredDeferrals: inputRulesDeferrals.map((deferral) => ({
           ...deferral,
-          targets: ["drf"],
+          targets: ["fastapi"],
         })),
       });
 
@@ -961,26 +966,12 @@ describe("checklist release scope", () => {
         JSON.stringify(suiteReportOf({ target, profile: "default" }, [plain, citing])),
       );
 
-      expect(gateOver(directory, { declaredDeferrals: DECLARED_DEFERRALS }, REPO)).toContain(
+      expect(gateOver(directory, { declaredDeferrals: inputRulesDeferrals }, REPO)).toContain(
         refusedId,
       );
     });
 
-    it("holds in the repository: each declared target's consumer refuses the case with the reason", async () => {
-      const refusals = {
-        "api-platform": "api-platform/suite/suite-refusals.ts",
-      };
-      const [deferral] = DECLARED_DEFERRALS;
-
-      expect(Object.keys(refusals).sort()).toEqual([...(deferral?.targets ?? [])].sort());
-
-      for (const [declaredTarget, file] of Object.entries(refusals)) {
-        const loaded = await import(`../consumers/targets/${file}`);
-        const [table] = Object.values<Record<string, string>>(loaded);
-
-        expect(table?.[INPUT_RULES_CASE_ID]).toBe(deferral?.reasonOn(declaredTarget));
-      }
-
+    it("holds in the repository: every declared deferral names a server", () => {
       expect(declaredDeferralProblems(DECLARED_DEFERRALS)).toEqual([]);
     });
 

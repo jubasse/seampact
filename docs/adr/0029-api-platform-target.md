@@ -136,7 +136,7 @@ The Symfony target's boot check runs. Its container part is ADR 0024's less the 
 
 ### App input rules
 
-Step 8b is refused by name on this target in 1.1.0: the generator emits no `<Api>InputRules` interfaces for an API Platform api, and the boot check refuses a rules service tagged for one, naming the 1.2.0 release that brings them. The http-suite's input-rules case stays skipped by name on the API Platform consumer. When rules come, they run as on Symfony, at `kernel.controller` right after `IdempotencyStep::begin`, with the same `abandon` on a refusal: the spike found that place already before API Platform's deserialize, so no decorator is needed.
+Step 8b runs as on Symfony, at `kernel.controller` right after `IdempotencyStep::begin`, with the same `abandon` on a refusal: the spike found that place already before API Platform's deserialize, so no decorator is needed. Until 2.0.0 it is behind the transitional `inputRules` target option, off by default; with the option off, the generator emits no `<Api>InputRules` interfaces and the boot check refuses a rules service tagged for the api.
 
 ### The Laravel flavour
 
@@ -160,7 +160,7 @@ At run time: `api-platform/symfony` 5 and the Symfony lines of ADR 0024 that it 
 
 ### The consumer and the proof
 
-The sample app lives in `scripts/consumers/targets/api-platform/`, a Symfony skeleton with API Platform 5 and the Symfony consumer's security setup, with the pack in its contract. Its workflow runs the Symfony consumer's jobs (the `node`-absent build, the boot step, the http-suite under php-fpm behind nginx) and ends with the lane's aggregate job. The proof is a green suite row per matrix entry, the input-rules case skipped by name, and the suite's JSON-LD and Hydra rows, the 422 violation body and nested item `@id` included.
+The sample app lives in `scripts/consumers/targets/api-platform/`, a Symfony skeleton with API Platform 5 and the Symfony consumer's security setup, with the pack in its contract. Its workflow runs the Symfony consumer's jobs (the `node`-absent build, the boot step, the http-suite under php-fpm behind nginx) and ends with the lane's aggregate job. The proof is a green suite row per matrix entry, the input-rules case, and the suite's JSON-LD and Hydra rows, the 422 violation body and nested item `@id` included.
 
 ### Delivery
 

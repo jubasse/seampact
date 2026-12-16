@@ -1,10 +1,6 @@
 // What the release gate does not require in the version it gates (1.1.0): the checklist items it leaves out, each
 // with its reason, and the declared deferrals of a suite case a server refuses until a later version. A release
 // policy over the checklist, which stays the list of facts.
-import {
-  INPUT_RULES_CASE_ID,
-  inputRulesNotYetRefusal,
-} from "../../packages/tools/http-suite/src/input-rules-case.ts";
 import type { Item, Problem } from "./model.ts";
 import { CONCRETE_TARGETS, expandTargets, SERVER_TARGETS } from "./targets.ts";
 
@@ -28,18 +24,7 @@ export interface DeclaredDeferral {
   readonly reasonOn: (target: string) => string;
 }
 
-const INPUT_RULES_RELEASE = "1.2.0";
-
-const inputRulesReasonOn = (target: string): string =>
-  inputRulesNotYetRefusal(target, INPUT_RULES_RELEASE)[INPUT_RULES_CASE_ID] ?? "";
-
-export const DECLARED_DEFERRALS: readonly DeclaredDeferral[] = [
-  {
-    caseId: INPUT_RULES_CASE_ID,
-    targets: ["api-platform"],
-    reasonOn: inputRulesReasonOn,
-  },
-];
+export const DECLARED_DEFERRALS: readonly DeclaredDeferral[] = [];
 
 /** Whether a report's refused case is a declared deferral on [target]: its id and its exact reason. */
 export function isDeclaredDeferral(
