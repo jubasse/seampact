@@ -10,11 +10,13 @@ from typing import Final
 
 import pydantic
 
-from seampact.codegen.runtime.contract import HEADER_PART, PATH_PART, QUERY_PART, ApiContract
+from seampact.codegen.runtime.contract import ApiContract
 from seampact.codegen.runtime.failures import BoundaryFailureError
 from seampact.codegen.runtime.input_decoding import Issue
 from seampact.codegen.runtime.input_rules import (
+    BODY_PART,
     RULE_PARTS,
+    WIRE_PART,
     InputRuleSets,
     PartCheck,
     RuleNameLog,
@@ -30,8 +32,6 @@ type InputRules = InputRuleSets[type[pydantic.BaseModel]]
 generated model (`<Op>Path`, `<Op>Query`, `<Op>Headers`, or the body's schema model)."""
 
 _INPUT_FIELD: Final = "input"
-_BODY_PART: Final = "body"
-_WIRE_PART: Final = {"path": PATH_PART, "query": QUERY_PART, "headers": HEADER_PART, _BODY_PART: _BODY_PART}
 # Pydantic's own errors for a bare `ValueError` or `assert`, which name no rule.
 _UNNAMED: Final = frozenset({"value_error", "assertion_error"})
 
@@ -65,7 +65,7 @@ class PydanticPartCheck:
         except pydantic.ValidationError as error:
             return [
                 Issue(
-                    _WIRE_PART[self._part],
+                    WIRE_PART[self._part],
                     self._pointer(detail["loc"]),
                     self._names.rendered(self._operation_id, self._part, detail["type"], _UNNAMED),
                 )
@@ -141,7 +141,7 @@ def pydantic_rule_problems(
 
         return _async_validator_problem(rules, part)
 
-    return input_rule_problems(contract, kept, rule_sets, problem_of, bind_name)
+    return input_rule_problems(contract, kept, rule_sets, problem_of, f"{bind_name}(input_rules=...)")
 
 
 def _async_validator_problem(model: type[pydantic.BaseModel], part: str) -> str | None:
@@ -160,12 +160,12 @@ def _async_validator_problem(model: type[pydantic.BaseModel], part: str) -> str 
 
 
 def _pointer_of(contract: ApiContract, operation_id: str, part: str) -> Callable[[Sequence[int | str]], str]:
-    if part == _BODY_PART:
+    if part == BODY_PART:
         type_use = ir_map(ir_map(contract.operation(operation_id), "input"), "schema")
 
         return lambda location: mapped_body_pointer(contract, type_use, location)
 
-    wire_part = _WIRE_PART[part]
+    wire_part = WIRE_PART[part]
     members = contract.part_members(operation_id, wire_part)
     attributes = set(members.values())
 

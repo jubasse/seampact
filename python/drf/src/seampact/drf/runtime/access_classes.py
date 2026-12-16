@@ -96,10 +96,11 @@ def _classes[B](setting: str, paths: object, base: type[B]) -> list[type[B]]:
     if isinstance(paths, str) or not isinstance(paths, Sequence) or not all(isinstance(path, str) for path in paths):
         raise SettingsError(f"{setting} must be a list of dotted paths to {base.__name__} subclasses.")
 
-    return [_imported_class(setting, path, base) for path in paths]
+    return [imported_class(setting, path, base) for path in paths]
 
 
-def _imported_class[B](setting: str, path: str, base: type[B]) -> type[B]:
+def imported_class[B](setting: str, path: str, base: type[B]) -> type[B]:
+    """The class `path` names, a subclass of `base`; raises `SettingsError` naming `setting` and the fix."""
     try:
         imported: object = import_string(path)
     except ImportError as missing:

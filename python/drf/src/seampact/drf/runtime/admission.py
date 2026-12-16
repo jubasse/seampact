@@ -37,8 +37,9 @@ from seampact.codegen.runtime.version_token import with_sent_version
 from seampact.codegen.runtime.wire_codec import WireCodec
 from seampact.django.runtime.api_configuration import configuration_of
 from seampact.django.runtime.contract_replies import django_response
-from seampact.django.runtime.idempotency_records import claim_idempotency
+from seampact.django.runtime.idempotency_records import abandon_claim, claim_idempotency
 from seampact.django.runtime.request_state import BoundaryState, raw_headers, state_of
+from seampact.drf.runtime.input_rules import refuse_by_input_rules
 from seampact.drf.runtime.serializers import ContractSerializer
 from seampact.drf.runtime.typed_input import built_input, rendered, serializer_issues, typed_parts
 from seampact.hooks import RequestView, ResolvedScope
@@ -69,6 +70,7 @@ class ContractAdmission:
             validated = self._validated(serializer, dataclasses.replace(handed, body=restricted_body))
 
         claim_idempotency(self._request, self._state, self._admitted.principal)
+        self._refused_by_rules(validated)
 
         return built_input(input_type, validated)
 
@@ -134,6 +136,14 @@ class ContractAdmission:
             reply = declared_error_reply(contract, operation_id, result)
 
         return django_response(self._request, contract, reply)
+
+    def _refused_by_rules(self, validated: Mapping[str, object]) -> None:
+        """Step 8b: the app's input rules on the parts the handler receives; a refusal releases the claim first."""
+        state = self._state
+
+        refuse_by_input_rules(
+            state.contract, state.operation_id, validated, lambda: abandon_claim(self._request, state)
+        )
 
     def _checked_version(self) -> DecodedInput:
         """The decoded input, after the version check of an operation that reads its version from a header, so a

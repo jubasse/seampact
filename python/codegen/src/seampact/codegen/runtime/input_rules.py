@@ -8,12 +8,15 @@ import re
 from collections.abc import Awaitable, Callable, Mapping
 from typing import Final, Protocol
 
-from seampact.codegen.runtime.contract import ApiContract
+from seampact.codegen.runtime.contract import HEADER_PART, PATH_PART, QUERY_PART, ApiContract
 from seampact.codegen.runtime.failures import BoundaryFailureError
 from seampact.codegen.runtime.input_decoding import Issue, schema_invalid
 
 MAX_RENDERED_ISSUES: Final = 100
 RULE_PARTS: Final = ("path", "query", "headers", "body")
+BODY_PART: Final = "body"
+# The contract's name of each part an app registers rules on; the contract calls the headers `header`.
+WIRE_PART: Final = {"path": PATH_PART, "query": QUERY_PART, "headers": HEADER_PART, BODY_PART: BODY_PART}
 APP_RULE_PREFIX: Final = "app."
 INVALID_RULE: Final = "app.invalid"
 _NAME: Final = re.compile(r"[A-Za-z][A-Za-z0-9_.-]{0,63}")
@@ -101,15 +104,16 @@ def input_rule_problems(
     kept: Mapping[str, object],
     rule_sets: InputRuleSets[object],
     problem_of: Callable[[str, str, object], str | None],
-    bind_name: str,
+    registration: str,
 ) -> list[str]:
     """The boot problems of the registered rules: an operation the api does not keep (misspelt, or left out by the
     entry's `operations` filter), a relay operation, and what `problem_of(operation_id, part, rules)` finds in one
-    registration (a part without input, a model that does not extend its generated part model)."""
+    registration (a part without input, a model that does not extend its generated part model). `registration` names
+    where the app registered the rules, as the problems quote it."""
     problems: list[str] = []
 
     for operation_id, parts in rule_sets.items():
-        where = f"{bind_name}(input_rules=...) for operation '{operation_id}'"
+        where = f"{registration} for operation '{operation_id}'"
 
         if operation_id not in kept:
             problems.append(
