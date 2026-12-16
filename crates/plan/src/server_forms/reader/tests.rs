@@ -1298,21 +1298,36 @@ fn an_open_enum_a_union_a_map_and_kept_unknown_keys_are_refused_by_name() -> Tes
     assert_refused_at(&collected, "schema.map.unsupported", "/schemas/Task")
 }
 
-fn plan_a_map_response_for_target(target: TargetId) -> TestResult<Collected<KeptForms>> {
+// A `Task` response whose `labels` member (a property) or whole body is the map `CreateTask`.
+fn plan_a_map_for_target(target: TargetId, as_property: bool) -> TestResult<Collected<KeptForms>> {
     let ir = reference_ir_with("tasks", |document| {
         keep(document, Kept::Only(&["getTask"]))?;
-        put(
-            document,
-            "/operations/0/responses/0",
-            "body",
-            json!({"kind": "ref", "schema": "Task"}),
-        )?;
         schema_of_kind(
             document,
-            "Task",
+            "CreateTask",
             "map",
             json!({"values": {"kind": "scalar", "type": "string", "refinements": {}}}),
-        )
+        )?;
+
+        if !as_property {
+            return put(
+                document,
+                "/operations/0/responses/0",
+                "body",
+                json!({"kind": "ref", "schema": "CreateTask"}),
+            );
+        }
+
+        let mut labels = json_at_mut(document, "/schemas/Task/properties/0")?.clone();
+
+        labels["name"] = json!("labels");
+        labels["type"] = json!({"kind": "ref", "schema": "CreateTask"});
+        json_at_mut(document, "/schemas/Task/properties")?
+            .as_array_mut()
+            .ok_or("the properties are no array")?
+            .push(labels);
+
+        Ok(())
     })?;
     let request = KeptFormsRequest {
         target,
@@ -1323,8 +1338,8 @@ fn plan_a_map_response_for_target(target: TargetId) -> TestResult<Collected<Kept
 }
 
 #[test]
-fn a_target_that_writes_maps_collects_the_map_schema_it_reaches() -> TestResult {
-    let collected = plan_a_map_response_for_target(TargetId::new("laravel"))?;
+fn a_target_that_writes_maps_collects_the_map_property_it_reaches() -> TestResult {
+    let collected = plan_a_map_for_target(TargetId::new("laravel"), true)?;
 
     assert_eq!(codes_of(&collected), Vec::<&str>::new());
     assert_eq!(
@@ -1334,15 +1349,18 @@ fn a_target_that_writes_maps_collects_the_map_schema_it_reaches() -> TestResult 
             .iter()
             .map(SchemaId::as_str)
             .collect::<Vec<_>>(),
-        ["Task"]
+        ["CreateTask"]
     );
-    assert!(
-        !collected
-            .plan
-            .objects
-            .iter()
-            .any(|id| id.as_str() == "Task")
-    );
+
+    Ok(())
+}
+
+#[test]
+fn a_map_outside_an_object_property_is_refused_even_where_maps_are_written() -> TestResult {
+    let collected = plan_a_map_for_target(TargetId::new("laravel"), false)?;
+
+    assert_refused_at(&collected, "schema.map.unsupported", "/schemas/CreateTask")?;
+    assert!(collected.plan.maps.is_empty());
 
     Ok(())
 }
@@ -1350,9 +1368,9 @@ fn a_target_that_writes_maps_collects_the_map_schema_it_reaches() -> TestResult 
 #[test]
 fn a_target_that_does_not_write_maps_refuses_the_map_schema() -> TestResult {
     for target in ["symfony", "api-platform", "spring-boot"] {
-        let collected = plan_a_map_response_for_target(TargetId::new(target))?;
+        let collected = plan_a_map_for_target(TargetId::new(target), true)?;
 
-        assert_refused_at(&collected, "schema.map.unsupported", "/schemas/Task")?;
+        assert_refused_at(&collected, "schema.map.unsupported", "/schemas/CreateTask")?;
         assert!(collected.plan.maps.is_empty(), "target {target}");
     }
 

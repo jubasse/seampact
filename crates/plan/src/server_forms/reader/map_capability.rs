@@ -10,12 +10,23 @@ use crate::server_forms::reader::KeptFormsReader;
 const MAP_TARGETS: [&str; 1] = ["laravel"];
 
 impl KeptFormsReader<'_> {
-    // A map schema the target writes: its values are read like any type, its keys are refused
+    // A map schema the target writes, as the type of an object property only: its values are read like any type, its keys are refused
     // (a PHP array keys by string).
     pub(super) fn read_map(&mut self, schema_id: &SchemaId, map: &MapSchema, at: &IrLocation) {
         if !generates_maps(self.target) {
             self.refusals
                 .waiting("schema.map", "A map", at, Delivery::AfterOneZero);
+
+            return;
+        }
+
+        if !self.in_object_property {
+            self.refusals.waiting(
+                "schema.map",
+                "A map outside an object property",
+                at,
+                Delivery::AfterOneZero,
+            );
 
             return;
         }

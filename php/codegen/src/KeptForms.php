@@ -101,6 +101,8 @@ final class KeptForms
     /** @var array<string, MapSchema> the map schemas a target that writes them reaches */
     private array $maps = [];
 
+    private bool $inObjectProperty = false;
+
     /** @var array<string, Enum_> */
     private array $enums = [];
 
@@ -1039,6 +1041,12 @@ final class KeptForms
             return;
         }
 
+        if (!$this->inObjectProperty) {
+            $this->refusals->waiting('schema.map', 'A map outside an object property', $at, Delivery::AfterOneZero);
+
+            return;
+        }
+
         if (isset($this->maps[$schemaId])) {
             return;
         }
@@ -1068,7 +1076,10 @@ final class KeptForms
             if ($property->default !== null) {
                 $this->refusals->waiting('property.default', "The default of property '{$property->name}'", $propertyAt->below('default'), Delivery::AfterOneZero);
             }
+            $outside = $this->inObjectProperty;
+            $this->inObjectProperty = true;
             $this->readType($property->type, $propertyAt->below('type'));
+            $this->inObjectProperty = $outside;
         }
     }
 }

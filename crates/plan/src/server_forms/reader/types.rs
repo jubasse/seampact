@@ -1,6 +1,8 @@
 //! The data forms of an operation: its input, parameters, responses and errors, and the types,
 //! enums and schemas they reach.
 
+use std::mem;
+
 use seampact_ir::{
     EnumTypeUse, ErrorCode, InputMediaType, ObjectSchema, OperationInput, Param, QueryStyle,
     QueryWireKind, Response, ResponseShape, ScalarType, ScalarTypeUse, Schema, SchemaId, TypeUse,
@@ -416,7 +418,10 @@ impl KeptFormsReader<'_> {
                 );
             }
 
+            let outside_property = mem::replace(&mut self.in_object_property, true);
+
             self.read_type(&property.r#type, &property_at.below(&["type"]));
+            self.in_object_property = outside_property;
         }
     }
 }
