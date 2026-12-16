@@ -972,6 +972,14 @@ fn check_member_names(
     )
 }
 
+// The reader refuses a keyed `$each` outside an error role's params, so a format never holds one.
+fn group_in_format_template() -> PassError {
+    InternalError::new(
+        "a format template holds a group template, which the reader refuses".to_owned(),
+    )
+    .into()
+}
+
 fn duplicate_member_name(
     template: &Template,
     resource_type: Option<&str>,
@@ -1010,6 +1018,7 @@ fn duplicate_member_name(
             Ok(None)
         }
         KnownTemplateRef::Each(each) => duplicate_member_name(&each.r#as, resource_type),
+        KnownTemplateRef::Group(_) => Err(group_in_format_template()),
         KnownTemplateRef::Slot(_) | KnownTemplateRef::Text(_) | KnownTemplateRef::Literal(_) => {
             Ok(None)
         }
@@ -1068,6 +1077,7 @@ fn check_slot_values(
 
             check_slot_values(check, written, &each.r#as, inner.as_ref(), scope)
         }
+        KnownTemplateRef::Group(_) => Err(group_in_format_template()),
         KnownTemplateRef::Slot(_) | KnownTemplateRef::Text(_) | KnownTemplateRef::Literal(_) => {
             Ok(())
         }

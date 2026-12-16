@@ -11,8 +11,8 @@
 use seampact_ir::Template;
 use seampact_json::JsonValue;
 use seampact_templates::{
-    TemplateFault, TemplateRule, TemplateSite, TemplateSlot, TemplateSlotKind, template_read,
-    template_slots, template_uses,
+    TemplateFault, TemplateRule, TemplateSite, TemplateSlot, TemplateSlotKind,
+    role_params_template_read, template_read, template_slots, template_uses,
 };
 
 fn slot(name: &str, kind: TemplateSlotKind) -> TemplateSlot {
@@ -61,6 +61,17 @@ impl Read {
 }
 
 fn read_with(value: &str, slots: &[TemplateSlot], each_slots: &[TemplateSlot]) -> Read {
+    read_in(value, slots, each_slots, template_read)
+}
+
+type Reader = fn(&mut TemplateSite<'_>, &JsonValue, &str) -> Option<Template>;
+
+fn read_in(
+    value: &str,
+    slots: &[TemplateSlot],
+    each_slots: &[TemplateSlot],
+    reader: Reader,
+) -> Read {
     let mut faults = Vec::new();
     let template = {
         let mut report = |fault: TemplateFault| faults.push(fault);
@@ -74,7 +85,7 @@ fn read_with(value: &str, slots: &[TemplateSlot], each_slots: &[TemplateSlot]) -
             report: &mut report,
         };
 
-        template_read(&mut site, &json(value), "/t")
+        reader(&mut site, &json(value), "/t")
     };
 
     Read { template, faults }
@@ -379,4 +390,85 @@ fn rules_are_spelled_as_the_callers_map_them() {
             "template-name"
         ]
     );
+}
+
+fn read_params(value: &str) -> Read {
+    read_in(
+        value,
+        &place_slots(),
+        &element_slots(),
+        role_params_template_read,
+    )
+}
+
+#[test]
+fn a_keyed_each_reads_to_a_group_in_role_params() {
+    let result =
+        read_params(r#"{"errors":{"$each":"$list","$by":"$item.field","$as":"$item.message"}}"#);
+    let template = result.template.expect("a template");
+
+    assert_eq!(result.faults, Vec::<TemplateFault>::new());
+    assert_eq!(
+        template_json(&template),
+        serde_json::json!({
+            "kind": "object",
+            "members": [{
+                "name": {"kind": "text", "text": "errors"},
+                "value": {
+                    "kind": "group",
+                    "of": "list",
+                    "by": {"kind": "slot", "slot": "item", "path": ["field"]},
+                    "as": {"kind": "slot", "slot": "item", "path": ["message"]}
+                }
+            }]
+        })
+    );
+    assert_eq!(
+        template_slots(&template).expect("slots").len(),
+        3,
+        "the list, the key and the value"
+    );
+}
+
+#[test]
+fn a_keyed_each_key_may_be_a_text_over_slots() {
+    let result =
+        read_params(r#"{"$each":"$list","$by":"${item.in}:${item.pointer}","$as":"$item"}"#);
+    let template = result.template.expect("a template");
+
+    assert_eq!(result.faults, Vec::<TemplateFault>::new());
+    assert_eq!(template_json(&template)["by"]["kind"], "text");
+}
+
+#[test]
+fn a_keyed_each_outside_role_params_is_refused_with_its_place() {
+    let result = read(r#"{"$each":"$list","$by":"$item.field","$as":"$item"}"#);
+
+    assert!(result.template.is_none());
+    assert_eq!(result.rules(), [("template-syntax", "/t")]);
+    assert!(
+        result.faults[0]
+            .message
+            .contains("no consumer needs it in a role binding yet"),
+        "message: {}",
+        result.faults[0].message
+    );
+}
+
+#[test]
+fn a_keyed_each_key_that_names_no_slot_is_refused() {
+    for key in [r#""plain""#, "3", r#"{"a":"$item"}"#] {
+        let result = read_params(&format!(r#"{{"$each":"$list","$by":{key},"$as":"$item"}}"#));
+
+        assert!(result.template.is_none(), "key {key}");
+        assert_eq!(result.rules(), [("template-syntax", "/t/$by")], "key {key}");
+    }
+}
+
+#[test]
+fn a_keyed_each_without_its_as_is_refused() {
+    let result = read_params(r#"{"$each":"$list","$by":"$item.field"}"#);
+
+    assert!(result.template.is_none());
+    assert_eq!(result.rules(), [("template-syntax", "/t")]);
 }

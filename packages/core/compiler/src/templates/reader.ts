@@ -150,6 +150,12 @@ export function templateSlots(template: IrWriter.Template): TemplateSlotUse[] {
       return template.items.flatMap(templateSlots);
     case "each":
       return [{ slot: template.of, path: [] }, ...templateSlots(template.as)];
+    case "group":
+      return [
+        { slot: template.of, path: [] },
+        ...templateSlots(template.by),
+        ...templateSlots(template.as),
+      ];
   }
 }
 

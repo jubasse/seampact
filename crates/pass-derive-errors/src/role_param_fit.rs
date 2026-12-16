@@ -9,7 +9,7 @@ use std::collections::HashSet;
 use seampact_diagnostics::InternalError;
 use seampact_diagnostics::quote_text;
 use seampact_ir::{
-    ArrayTypeUse, DecimalLiteral, EnumTypeUse, IrMap, KnownSchemaRef, KnownTypeUseRef,
+    ArrayTypeUse, DecimalLiteral, EnumTypeUse, IrMap, KnownSchemaRef, KnownTypeUseRef, MapSchema,
     ObjectSchema, Property, RefTypeUse, Refinements, ScalarType, ScalarTypeUse, Schema, SchemaId,
     SchemaRef, TypeUse,
 };
@@ -129,6 +129,26 @@ pub(crate) fn derive_errors_object_of_use<'schemas>(
     match KnownSchemaRef::try_from(schema)? {
         KnownSchemaRef::Object(object) => Ok(Some(object)),
         KnownSchemaRef::Map(_) | KnownSchemaRef::Union(_) => Ok(None),
+    }
+}
+
+/// The map schema a use names, if it names one.
+///
+/// # Errors
+///
+/// An internal error as [`derive_errors_object_of_use`].
+pub(crate) fn derive_errors_map_of_use<'schemas>(
+    schemas: &'schemas IrMap<SchemaId, Schema>,
+    use_: &KnownTypeUseRef<'_>,
+) -> Result<Option<&'schemas MapSchema>, InternalError> {
+    let KnownTypeUseRef::Ref(reference) = use_ else {
+        return Ok(None);
+    };
+    let schema = derive_errors_schema_of(schemas, &reference.schema)?;
+
+    match KnownSchemaRef::try_from(schema)? {
+        KnownSchemaRef::Map(map) => Ok(Some(map)),
+        KnownSchemaRef::Object(_) | KnownSchemaRef::Union(_) => Ok(None),
     }
 }
 

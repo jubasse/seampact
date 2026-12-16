@@ -121,7 +121,7 @@ pub fn runtime_template_of(
 
             RuntimeTemplate::Object { members }
         }
-        Template::Text(_) | Template::Array(_) | Template::Unknown(_) => {
+        Template::Text(_) | Template::Array(_) | Template::Group(_) | Template::Unknown(_) => {
             refusals.push(refuse_not_generated_yet(
                 NotGeneratedForm::FormatTemplate,
                 &format!("A '{}' template", node.tag()),

@@ -5,10 +5,18 @@ use seampact_diagnostics::quote_text;
 
 use crate::site::{TemplateFault, TemplateRule, TemplateSite, TemplateSlot, TemplateSlotKind};
 
+/// Whether a place takes the keyed `$each`, which only an error role's params need yet.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum KeyedEach {
+    Taken,
+    Refused,
+}
+
 /// One reading of a template: its site, whether it is inside `$as`, and the faults so far.
 pub(crate) struct Reading<'site, 'caller> {
     pub(crate) site: &'site mut TemplateSite<'caller>,
     pub(crate) in_each: bool,
+    pub(crate) keyed: KeyedEach,
     pub(crate) faults: usize,
 }
 
@@ -175,6 +183,29 @@ pub(crate) fn refuse_syntax<T>(
         pointer: pointer.to_owned(),
         message,
         fix: "Write $name for a slot, ${name} inside a longer text, $$ for a literal $, and { $each: $slot, $as: <template> } for an array.".to_owned(),
+    });
+
+    None
+}
+
+/// Reports a fault of the keyed `$each` and answers `None`, the template that is refused.
+pub(crate) fn refuse_keyed<T>(
+    reading: &mut Reading<'_, '_>,
+    pointer: &str,
+    why: &str,
+    fix: &str,
+) -> Option<T> {
+    let message = format!(
+        "The template of {} is not valid: {why}.",
+        reading.site.owner
+    );
+
+    reading.faults += 1;
+    (reading.site.report)(TemplateFault {
+        rule: TemplateRule::Syntax,
+        pointer: pointer.to_owned(),
+        message,
+        fix: fix.to_owned(),
     });
 
     None
