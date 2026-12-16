@@ -3,6 +3,7 @@
 
 mod access;
 mod format;
+mod issue_members;
 mod path_segments;
 mod types;
 
@@ -14,7 +15,7 @@ use seampact_ir::{
     ContractIr, Direction, EnumId, ErrorCode, FormatId, HttpMethod, IdentityId, Operation,
     OperationId, Param, ResponseShape, SchemaId, UnknownQuery, UrlForm, ValueSourceIn,
 };
-use seampact_target::{IrLocation, TargetFailure};
+use seampact_target::{IrLocation, TargetFailure, TargetId};
 
 use crate::Collected;
 use crate::server_forms::handler_forms::refuse_response_headers;
@@ -46,6 +47,7 @@ impl ParamPart {
 /// The state of one walk of the kept operations.
 pub(super) struct KeptFormsReader<'run> {
     ir: &'run ContractIr,
+    target: TargetId,
     releases: &'run [FormRelease],
     refusals: Refusals,
     operations: Vec<KeptOperation>,
@@ -64,6 +66,7 @@ impl<'run> KeptFormsReader<'run> {
     pub(super) fn new(ir: &'run ContractIr, request: &KeptFormsRequest<'run>) -> Self {
         Self {
             ir,
+            target: request.target,
             releases: request.releases,
             refusals: Refusals::new(request.target),
             operations: Vec::new(),
@@ -189,9 +192,7 @@ impl<'run> KeptFormsReader<'run> {
         }
 
         self.read_responses(operation, at)?;
-        self.read_operation_errors(operation, at);
-
-        Ok(())
+        self.read_operation_errors(operation, at)
     }
 
     fn read_params(&mut self, operation: &Operation, at: &IrLocation) {
@@ -268,7 +269,11 @@ impl<'run> KeptFormsReader<'run> {
         Ok(())
     }
 
-    fn read_operation_errors(&mut self, operation: &Operation, at: &IrLocation) {
+    fn read_operation_errors(
+        &mut self,
+        operation: &Operation,
+        at: &IrLocation,
+    ) -> Result<(), TargetFailure> {
         for (error_index, error) in operation.errors.iter().enumerate() {
             let error_at = at.below_index("errors", error_index);
 
@@ -282,7 +287,15 @@ impl<'run> KeptFormsReader<'run> {
             }
 
             self.read_error(&error.code, &error_at);
+
+            for (role_index, binding) in error.roles.iter().flatten().enumerate() {
+                let binding_at = error_at.below_index("roles", role_index);
+
+                self.read_issue_member_reads(binding, &binding_at, self.target)?;
+            }
         }
+
+        Ok(())
     }
 
     fn read_waiting_members(&mut self, operation: &Operation, at: &IrLocation) {

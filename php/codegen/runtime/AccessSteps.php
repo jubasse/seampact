@@ -102,13 +102,14 @@ final class AccessSteps
         return new ContractRefusal($state->contract->api, $code, $params);
     }
 
-    /** @param list<array{in: string, pointer: string, rule: string}> $issues */
+    /** @param list<array{in: string, pointer: string, rule: string, message?: string}> $issues */
     public static function schemaInvalid(BoundaryState $state, array $issues): ContractRefusal
     {
         $code = $state->contract->roleCode($state->operationId, self::SCHEMA_INVALID_ROLE)
             ?? throw new \LogicException("seampact: operation '{$state->operationId}' declares no code for the role 'schemaInvalid'.");
+        $template = $state->contract->roleParams($state->operationId, $code, self::SCHEMA_INVALID_ROLE);
 
-        return new ContractRefusal($state->contract->api, $code, Replies::roleParams($state->contract, $state->operationId, $code, self::SCHEMA_INVALID_ROLE, ['issues' => $issues]));
+        return new ContractRefusal($state->contract->api, $code, Replies::roleParams($state->contract, $state->operationId, $code, self::SCHEMA_INVALID_ROLE, ['issues' => IssueMembers::forTemplate($template, $issues)]));
     }
 
     private static function authenticate(Request $request, BoundaryState $state): void

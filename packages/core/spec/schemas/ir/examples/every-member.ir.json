@@ -63,7 +63,31 @@
           "headers": []
         },
         "list": {
-          "body": { "kind": "array", "items": [{ "kind": "slot", "slot": "payload", "path": [] }] },
+          "body": {
+            "kind": "array",
+            "items": [
+              { "kind": "slot", "slot": "payload", "path": [] },
+              {
+                "kind": "group",
+                "of": "issues",
+                "by": { "kind": "slot", "slot": "item", "path": ["field"] },
+                "as": { "kind": "slot", "slot": "item", "path": ["message"] }
+              },
+              {
+                "kind": "group",
+                "of": "issues",
+                "by": {
+                  "kind": "text",
+                  "parts": [
+                    { "kind": "slot", "slot": "item", "path": ["in"] },
+                    { "kind": "text", "text": ":" },
+                    { "kind": "slot", "slot": "item", "path": ["pointer"] }
+                  ]
+                },
+                "as": { "kind": "slot", "slot": "item", "path": ["message"] }
+              }
+            ]
+          },
           "headers": [
             {
               "name": "X-Count",

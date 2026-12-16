@@ -3,23 +3,25 @@
 //! binding answers.
 
 use std::collections::{HashMap, HashSet};
+use std::sync::OnceLock;
 
 use seampact_diagnostics::{InternalError, quote_text};
 use seampact_ir::{
-    ArrayTemplate, EachTemplate, KnownMemberNameRef, KnownTemplateRef, KnownTextPartRef,
-    KnownTypeUseRef, ObjectSchema, ObjectTemplate, ScalarType, ScalarTypeUse, SlotTemplate,
-    Template, TextTemplate, TypeUse,
+    ArrayTemplate, EachTemplate, GroupTemplate, KnownGroupKeyRef, KnownMemberNameRef,
+    KnownTemplateRef, KnownTextPartRef, KnownTypeUseRef, ObjectSchema, ObjectTemplate, ScalarType,
+    ScalarTypeUse, SlotTemplate, Template, TextTemplate, TypeUse,
 };
 use seampact_json::{JsonValue, stringify_json};
-use seampact_pipeline::{PassError, pointer_below};
+use seampact_pipeline::{ISSUE_SCHEMA_ID, PassError, pointer_below};
 
 use crate::report::{DeriveErrorsProblem, DeriveErrorsReporter, DeriveErrorsRule};
 use crate::role_param_fit::{
     DeriveErrorsFit, DeriveErrorsJsonKind, DeriveErrorsKinds, DeriveErrorsMisfitKind,
     DeriveErrorsMisfitReason, DeriveErrorsTyped, derive_errors_describe_kinds,
-    derive_errors_kinds_fit, derive_errors_kinds_of, derive_errors_member_misfits,
-    derive_errors_misfit, derive_errors_misfit_reason, derive_errors_no_refinements,
-    derive_errors_object_of_use, derive_errors_ref_use, derive_errors_scalar_use,
+    derive_errors_kinds_fit, derive_errors_kinds_of, derive_errors_map_of_use,
+    derive_errors_member_misfits, derive_errors_misfit, derive_errors_misfit_reason,
+    derive_errors_no_refinements, derive_errors_object_of_use, derive_errors_ref_use,
+    derive_errors_scalar_use,
 };
 use crate::role_params::{
     DERIVE_ERRORS_ITEM_SLOT, DeriveErrorsRoleParamsSite, derive_errors_datum_always,
@@ -134,6 +136,33 @@ pub(crate) fn derive_errors_check_role_param_types(
     Ok(check.faults == 0)
 }
 
+/// The members of an issue a target may fill beyond the schema every contract shares: the input's
+/// name as its framework writes it, and the framework's message.
+const FRAMEWORK_ISSUE_MEMBERS: [&str; 2] = ["field", "message"];
+
+fn framework_text_use() -> &'static ScalarTypeUse {
+    static TEXT_USE: OnceLock<ScalarTypeUse> = OnceLock::new();
+
+    TEXT_USE.get_or_init(string_use)
+}
+
+// A read of `$item.field` or `$item.message` types as an optional text, while the issue schema
+// keeps its three members.
+fn framework_issue_member<'use_>(
+    use_: &KnownTypeUseRef<'_>,
+    member: &str,
+) -> Option<DeriveErrorsTyped<'use_>> {
+    let KnownTypeUseRef::Ref(reference) = use_ else {
+        return None;
+    };
+
+    (reference.schema.as_str() == ISSUE_SCHEMA_ID && FRAMEWORK_ISSUE_MEMBERS.contains(&member))
+        .then(|| DeriveErrorsTyped {
+            use_: KnownTypeUseRef::Scalar(framework_text_use()),
+            nullable: false,
+        })
+}
+
 fn slot_value<'check>(
     check: &TypedCheck<'check>,
     position: &Position<'check>,
@@ -173,6 +202,13 @@ fn slot_value<'check>(
                 .find(|candidate| candidate.name == *member)
         });
         let Some(property) = property else {
+            if let Some(typed) = framework_issue_member(&use_, member) {
+                return Ok(SlotValue::Found {
+                    typed,
+                    always: false,
+                });
+            }
+
             return Ok(SlotValue::Missing(MissingSlotMember {
                 datum: read,
                 member: member.clone(),
@@ -346,6 +382,7 @@ fn always_valued(
             Ok(true)
         }
         KnownTemplateRef::Each(each) => slot_always(check, position, each.of.as_str(), &[]),
+        KnownTemplateRef::Group(group) => slot_always(check, position, group.of.as_str(), &[]),
         KnownTemplateRef::Object(object) => {
             for member in &object.members {
                 if always_valued(check, position, &KnownTemplateRef::try_from(&member.value)?)? {
@@ -400,6 +437,9 @@ fn check_value(
             position,
             reporter,
         ),
+        KnownTemplateRef::Group(group) => {
+            check_group_value(check, group, accepted, position, reporter)
+        }
     }
 }
 
@@ -714,22 +754,10 @@ fn check_items(
         }
         ListTemplate::Each(each) => each,
     };
-    let mapped = slot_value(check, position, each.of.as_str(), &[])?;
-    let item = match mapped {
-        SlotValue::Found {
-            typed:
-                DeriveErrorsTyped {
-                    use_: KnownTypeUseRef::Array(array),
-                    ..
-                },
-            ..
-        } => Some(KnownTypeUseRef::try_from(&*array.items)?),
-        SlotValue::Found { .. } | SlotValue::Missing(_) => None,
-    };
     let as_position = Position {
         param: position.param.clone(),
         pointer: pointer_below(&position.pointer, &["$as"]),
-        item,
+        item: element_use(check, position, each.of.as_str())?,
     };
 
     check_value(
@@ -739,6 +767,143 @@ fn check_items(
         &as_position,
         reporter,
     )
+}
+
+// The type use of the element `$item` reads inside the `$as` of an `$each` over `of`.
+fn element_use<'check>(
+    check: &TypedCheck<'check>,
+    position: &Position<'check>,
+    of: &str,
+) -> Result<Option<KnownTypeUseRef<'check>>, PassError> {
+    Ok(match slot_value(check, position, of, &[])? {
+        SlotValue::Found {
+            typed:
+                DeriveErrorsTyped {
+                    use_: KnownTypeUseRef::Array(array),
+                    ..
+                },
+            ..
+        } => Some(KnownTypeUseRef::try_from(&*array.items)?),
+        SlotValue::Found { .. } | SlotValue::Missing(_) => None,
+    })
+}
+
+// A keyed `$each` fills a map of arrays: the key reads a text or a number, and `$as` fits the
+// arrays' items.
+fn check_group_value(
+    check: &mut TypedCheck<'_>,
+    group: &GroupTemplate,
+    accepted: &DeriveErrorsTyped<'_>,
+    position: &Position<'_>,
+    reporter: &mut DeriveErrorsReporter<'_, '_>,
+) -> Result<(), PassError> {
+    let what = format!("a keyed $each over ${}", group.of);
+    let schemas = check.site.schemas;
+    let Some(map) = derive_errors_map_of_use(schemas, &accepted.use_)? else {
+        let kinds = derive_errors_describe_kinds(&derive_errors_kinds_of(accepted)?);
+
+        refuse_type(
+            check,
+            position,
+            &what,
+            &derive_errors_misfit_reason(format!(
+                "the param's type ({kinds}) is no map of arrays, which a keyed $each fills"
+            )),
+            reporter,
+        )?;
+
+        return Ok(());
+    };
+    let KnownTypeUseRef::Array(array) = KnownTypeUseRef::try_from(&map.values)? else {
+        refuse_type(
+            check,
+            position,
+            &what,
+            &derive_errors_misfit_reason(
+                "the param's map has no array values, which a keyed $each writes".to_owned(),
+            ),
+            reporter,
+        )?;
+
+        return Ok(());
+    };
+    let item_position = Position {
+        item: element_use(check, position, group.of.as_str())?,
+        ..position.clone()
+    };
+
+    check_group_key(check, group, &item_position, reporter)?;
+
+    let as_position = Position {
+        pointer: pointer_below(&position.pointer, &["$as"]),
+        ..item_position
+    };
+    let items = DeriveErrorsTyped {
+        use_: KnownTypeUseRef::try_from(&*array.items)?,
+        nullable: false,
+    };
+
+    check_value(
+        check,
+        &KnownTemplateRef::try_from(&*group.r#as)?,
+        &items,
+        &as_position,
+        reporter,
+    )
+}
+
+// The key is a text or a number: any other value has no text form to name a member with.
+fn check_group_key(
+    check: &mut TypedCheck<'_>,
+    group: &GroupTemplate,
+    position: &Position<'_>,
+    reporter: &mut DeriveErrorsReporter<'_, '_>,
+) -> Result<(), PassError> {
+    let key_position = Position {
+        pointer: pointer_below(&position.pointer, &["$by"]),
+        ..position.clone()
+    };
+    let parts: Vec<(&str, &[String])> = match KnownGroupKeyRef::try_from(&group.by)? {
+        KnownGroupKeyRef::Slot(slot) => vec![(slot.slot.as_str(), slot.path.as_slice())],
+        KnownGroupKeyRef::Text(text) => {
+            let mut slots = Vec::new();
+
+            for part in &text.parts {
+                if let KnownTextPartRef::Slot(slot) = KnownTextPartRef::try_from(part)? {
+                    slots.push((slot.slot.as_str(), slot.path.as_slice()));
+                }
+            }
+
+            slots
+        }
+    };
+
+    for (slot, path) in parts {
+        let typed = match slot_value(check, &key_position, slot, path)? {
+            SlotValue::Missing(missing) => {
+                refuse_unknown_path(check, &key_position, &missing, reporter)?;
+
+                continue;
+            }
+            SlotValue::Found { typed, .. } => typed,
+        };
+        let kinds = derive_errors_kinds_of(&DeriveErrorsTyped {
+            nullable: false,
+            ..typed
+        })?;
+
+        if has_no_text_form(&kinds) {
+            refuse_type(
+                check,
+                &key_position,
+                &format!("a $by reading ${slot}"),
+                &derive_errors_misfit_reason("it has no text form".to_owned()),
+                reporter,
+            )?;
+        }
+    }
+
+    Ok(())
 }
 
 fn check_object(

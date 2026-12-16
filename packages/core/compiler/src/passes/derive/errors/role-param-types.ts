@@ -207,6 +207,7 @@ function alwaysValued(check: TypedCheck, position: Position, template: Template)
         (part) => part.kind === "text" || slotAlways(part.slot, part.path),
       );
     case "each":
+    case "group":
       return slotAlways(template.of, []);
     case "object":
       return template.members.some((member) => alwaysValued(check, position, member.value));

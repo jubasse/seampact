@@ -542,11 +542,13 @@ fn walk_template(
                 );
             }
         }
-        Template::Array(_) | Template::Each(_) => refusals.push(refuse_not_generated_yet(
-            NotGeneratedForm::FormatTemplate,
-            &format!("An '{}' template in a success body", template.tag()),
-            location,
-        )),
+        Template::Array(_) | Template::Each(_) | Template::Group(_) => {
+            refusals.push(refuse_not_generated_yet(
+                NotGeneratedForm::FormatTemplate,
+                &format!("An '{}' template in a success body", template.tag()),
+                location,
+            ));
+        }
         Template::Unknown(_) => {
             refusals.push(refuse_unknown_value_at(
                 &location.below(&["kind"]),

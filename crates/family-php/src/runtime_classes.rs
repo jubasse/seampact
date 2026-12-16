@@ -96,6 +96,7 @@ pub const SHARED_RUNTIME: RuntimePackage = RuntimePackage {
         "InputRuleSet",
         "InputRulesLookup",
         "Ir",
+        "IssueMembers",
         "MemberRoute",
         "Nullability",
         "OpaqueValue",

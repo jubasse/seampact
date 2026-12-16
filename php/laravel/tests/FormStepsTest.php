@@ -6,6 +6,7 @@ namespace Seampact\Laravel\Tests;
 
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Http\Request;
+use Illuminate\Support\MessageBag;
 use PHPUnit\Framework\TestCase;
 use Seampact\Codegen\Runtime\ApiContract;
 use Seampact\Codegen\Runtime\BoundaryState;
@@ -115,14 +116,57 @@ final class FormStepsTest extends TestCase
         self::assertSame('/items/0/name', $issues[0]['pointer']);
     }
 
+    public function testAKeyedBindingGroupsTheValidatorsMessagesByDottedField(): void
+    {
+        $body = self::bodyOf(FormStepsKeyedContract::class, [
+            'body.title' => ['Required' => [], 'Max' => []],
+            'body.items.2.name' => ['Required' => []],
+        ], ['body.title' => ['The title field is required.', 'The title field must not be greater than 5.'], 'body.items.2.name' => ['The items.2.name field is required.']]);
+
+        self::assertSame(
+            '{"errors":{"title":["The title field is required.","The title field must not be greater than 5."],"items.2.name":["The items.2.name field is required."]}}',
+            $body,
+        );
+    }
+
+    public function testAnIssueWithoutAValidatorMessageGetsADefaultOneUnderItsField(): void
+    {
+        $tree = self::tree();
+        $tree->record('body.title', 'type');
+
+        self::assertSame('{"errors":{"title":["The title field is invalid."]}}', self::bodyOf(FormStepsKeyedContract::class, [], [], $tree));
+    }
+
+    public function testAByNameBindingNeverAnswersTheFieldOrMessageMembers(): void
+    {
+        $issues = self::issues(['body.title' => ['Required' => []]]);
+
+        self::assertSame([['in' => 'body', 'pointer' => '/title', 'rule' => 'required']], $issues);
+    }
+
     /**
      * @param array<string, array<string, list<mixed>>> $failedByLaravel
      * @return list<array{in: string, pointer: string, rule: string}>
      */
     private static function issues(array $failedByLaravel, ?InputTree $tree = null): array
     {
+        $body = json_decode(self::bodyOf(FormStepsContract::class, $failedByLaravel, [], $tree), true, 512, JSON_THROW_ON_ERROR);
+        self::assertIsArray($body);
+        /** @var list<array{in: string, pointer: string, rule: string}> $listed */
+        $listed = $body['issues'];
+
+        return $listed;
+    }
+
+    /**
+     * @param class-string $contractClass
+     * @param array<string, array<string, list<mixed>>> $failedByLaravel
+     * @param array<string, list<string>> $messages
+     */
+    private static function bodyOf(string $contractClass, array $failedByLaravel, array $messages, ?InputTree $tree = null): string
+    {
         $request = Request::create('/v1/tasks', 'POST');
-        $contract = ApiContract::of(FormStepsContract::class);
+        $contract = ApiContract::of($contractClass);
         $request->attributes->set(BoundaryState::attributeName('tasks'), new BoundaryState($contract, 'createTask', [], new RequestView('POST', '/v1/tasks', []), new class implements HookLookup {
             public function authenticateHook(ApiContract $contract, string $identity): never
             {
@@ -163,16 +207,11 @@ final class FormStepsTest extends TestCase
 
         $validator = (new self('stub'))->createStub(Validator::class);
         $validator->method('failed')->willReturn($failedByLaravel);
+        $validator->method('errors')->willReturn(new MessageBag($messages));
 
         $refusal = FormSteps::failed($request, 'tasks', $validator, self::NATIVE_RULE_NAMES);
 
-        self::assertSame('api.invalid', $refusal->contractCode);
-        $body = json_decode(json_encode($refusal->params, JSON_THROW_ON_ERROR), true, 512, JSON_THROW_ON_ERROR);
-        self::assertIsArray($body);
-        /** @var list<array{in: string, pointer: string, rule: string}> $listed */
-        $listed = $body['issues'];
-
-        return $listed;
+        return json_encode($refusal->params, JSON_THROW_ON_ERROR);
     }
 
     private static function tree(): InputTree

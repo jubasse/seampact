@@ -54,10 +54,11 @@ pub use declarations::{
 pub use document::to_json_value;
 pub use error::IrError;
 pub use formats::{
-    ArrayTemplate, EachTemplate, ErrorShape, HeaderTemplate, LiteralTemplate, MetaMember,
-    NamedTemplate, ObjectTemplate, ObjectTemplateMember, PagingLink, PagingRequestRole,
-    PagingResponse, PagingStyle, PlainMemberName, PlainTextPart, Shape, SlotMemberName,
-    SlotTemplate, SlotTextPart, SuccessShapes, TextTemplate, WireFormat,
+    ArrayTemplate, EachTemplate, ErrorShape, GroupTemplate, HeaderTemplate, LiteralTemplate,
+    MetaMember, NamedTemplate, ObjectTemplate, ObjectTemplateMember, PagingLink, PagingRequestRole,
+    PagingResponse, PagingStyle, PlainMemberName, PlainTextPart, Shape, SlotGroupKey,
+    SlotMemberName, SlotTemplate, SlotTextPart, SuccessShapes, TextGroupKey, TextTemplate,
+    WireFormat,
 };
 pub use ids::{
     BucketId, DecimalLiteral, DerivationId, DocumentId, EnumId, ErrorCode, ExtensionKey,
@@ -112,17 +113,17 @@ pub use support::{
     check_ir_support,
 };
 pub use unions::{
-    Access, ApiVersion, Csrf, EnumSource, Idempotency, Identity, KeysPolicy, KnownAccess,
+    Access, ApiVersion, Csrf, EnumSource, GroupKey, Idempotency, Identity, KeysPolicy, KnownAccess,
     KnownAccessRef, KnownApiVersion, KnownApiVersionRef, KnownCsrf, KnownCsrfRef, KnownEnumSource,
-    KnownEnumSourceRef, KnownIdempotency, KnownIdempotencyRef, KnownIdentity, KnownIdentityRef,
-    KnownKeysPolicy, KnownKeysPolicyRef, KnownMemberName, KnownMemberNameRef, KnownPrincipal,
-    KnownPrincipalRef, KnownRequirement, KnownRequirementRef, KnownRightSubject,
-    KnownRightSubjectRef, KnownSchema, KnownSchemaRef, KnownScheme, KnownSchemeKey,
-    KnownSchemeKeyRef, KnownSchemeRef, KnownSignatureVerify, KnownSignatureVerifyRef,
-    KnownTemplate, KnownTemplateRef, KnownTextPart, KnownTextPartRef, KnownTypeUse,
-    KnownTypeUseRef, KnownUnionTag, KnownUnionTagRef, KnownUnknownQuery, KnownUnknownQueryRef,
-    MemberName, NarrowUnionError, Principal, Requirement, RightSubject, Schema, Scheme, SchemeKey,
-    SignatureVerify, Template, TextPart, TypeUse, UNIONS, UnionEntry, UnionTag, UnknownQuery,
-    UnknownVariant, union_tags,
+    KnownEnumSourceRef, KnownGroupKey, KnownGroupKeyRef, KnownIdempotency, KnownIdempotencyRef,
+    KnownIdentity, KnownIdentityRef, KnownKeysPolicy, KnownKeysPolicyRef, KnownMemberName,
+    KnownMemberNameRef, KnownPrincipal, KnownPrincipalRef, KnownRequirement, KnownRequirementRef,
+    KnownRightSubject, KnownRightSubjectRef, KnownSchema, KnownSchemaRef, KnownScheme,
+    KnownSchemeKey, KnownSchemeKeyRef, KnownSchemeRef, KnownSignatureVerify,
+    KnownSignatureVerifyRef, KnownTemplate, KnownTemplateRef, KnownTextPart, KnownTextPartRef,
+    KnownTypeUse, KnownTypeUseRef, KnownUnionTag, KnownUnionTagRef, KnownUnknownQuery,
+    KnownUnknownQueryRef, MemberName, NarrowUnionError, Principal, Requirement, RightSubject,
+    Schema, Scheme, SchemeKey, SignatureVerify, Template, TextPart, TypeUse, UNIONS, UnionEntry,
+    UnionTag, UnknownQuery, UnknownVariant, union_tags,
 };
 pub use version::{IR_REVISION, IR_VERSION};

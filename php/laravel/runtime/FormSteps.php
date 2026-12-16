@@ -43,11 +43,15 @@ final class FormSteps
         }
 
         $failed = $validator->failed();
+        $messages = $validator->errors()->messages();
         foreach ($failed as $attribute => $rules) {
+            // The validator adds one message per failed rule, in the order `failed()` lists them.
+            $position = 0;
             foreach (is_array($rules) ? array_keys($rules) : [] as $laravelRule) {
                 $contractRule = self::nativeRule($nativeRuleNames, (string) $attribute, (string) $laravelRule);
+                $message = $messages[$attribute][$position++] ?? null;
                 if ($contractRule !== null) {
-                    $issues[] = self::issueAt((string) $attribute, $contractRule);
+                    $issues[] = self::issueAt((string) $attribute, $contractRule, is_string($message) ? $message : null);
                 }
             }
         }
@@ -60,8 +64,8 @@ final class FormSteps
     /**
      * The issues a 400 answers: listed by part, without repeats, capped.
      *
-     * @param list<array{in: string, pointer: string, rule: string}> $issues
-     * @return list<array{in: string, pointer: string, rule: string}>
+     * @param list<array{in: string, pointer: string, rule: string, message?: string}> $issues
+     * @return list<array{in: string, pointer: string, rule: string, message?: string}>
      */
     public static function rendered(array $issues): array
     {
@@ -108,7 +112,7 @@ final class FormSteps
      * The issue of a request sending both cursors of a Stripe-style pair, which no Laravel rule sees: listed with the
      * failed rules' issues, or alone when every rule passed.
      *
-     * @return list<array{in: string, pointer: string, rule: string}>
+     * @return list<array{in: string, pointer: string, rule: string, message?: string}>
      */
     private static function cursorIssues(BoundaryState $state, Request $request, string $api): array
     {
@@ -136,17 +140,19 @@ final class FormSteps
         return null;
     }
 
-    /** @return array{in: string, pointer: string, rule: string} */
-    private static function issueAt(string $attribute, string $rule): array
+    /** @return array{in: string, pointer: string, rule: string, message?: string} */
+    private static function issueAt(string $attribute, string $rule, ?string $message): array
     {
         [$part, $pointer] = InputTree::placeOf($attribute);
+        $issue = ['in' => $part, 'pointer' => $pointer, 'rule' => $rule];
 
-        return ['in' => $part, 'pointer' => $pointer, 'rule' => $rule];
+        // The validator's own text; the boundary writes it only where a binding reads `$item.message`.
+        return $message === null ? $issue : [...$issue, 'message' => $message];
     }
 
     /**
-     * @param list<array{in: string, pointer: string, rule: string}> $issues
-     * @return list<array{in: string, pointer: string, rule: string}>
+     * @param list<array{in: string, pointer: string, rule: string, message?: string}> $issues
+     * @return list<array{in: string, pointer: string, rule: string, message?: string}>
      */
     private static function unique(array $issues): array
     {

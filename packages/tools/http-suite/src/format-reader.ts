@@ -230,6 +230,8 @@ function invert(
       return invertEach(template, value, bindings, pointer);
     case "object":
       return invertObject(template, value, bindings, pointer, strict);
+    case "group":
+      return [`${at(pointer)}: a keyed $each only stands in an error role's params`];
   }
 }
 

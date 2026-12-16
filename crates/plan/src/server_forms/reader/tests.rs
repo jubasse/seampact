@@ -1495,3 +1495,96 @@ fn a_top_level_pointer_is_one_non_empty_member_below_the_root() {
     assert!(!is_top_level_pointer("/name/"));
     assert!(!is_top_level_pointer("name"));
 }
+
+// Every `schemaInvalid` binding of the reference contract fills `errors` from the issue member.
+fn read_issue_member_in_schema_invalid_params(document: &mut Value, member: &str) -> TestResult {
+    let operations = json_at_mut(document, "/operations")?
+        .as_array_mut()
+        .ok_or("the operations are no array")?;
+
+    for operation in operations {
+        let Some(errors) = operation.get_mut("errors").and_then(Value::as_array_mut) else {
+            continue;
+        };
+
+        for error in errors {
+            let Some(roles) = error.get_mut("roles").and_then(Value::as_array_mut) else {
+                continue;
+            };
+
+            for role in roles
+                .iter_mut()
+                .filter(|role| role["role"] == "schemaInvalid")
+            {
+                role["params"] = json!({"kind": "object", "members": [
+                    {"name": {"kind": "text", "text": "errors"}, "value": {
+                        "kind": "group", "of": "issues",
+                        "by": {"kind": "slot", "slot": "item", "path": [member]},
+                        "as": {"kind": "slot", "slot": "item", "path": ["rule"]},
+                    }},
+                ]});
+            }
+        }
+    }
+
+    Ok(())
+}
+
+fn plan_for_target(target: TargetId, member: &str) -> TestResult<Collected<KeptForms>> {
+    let ir = reference_ir_with("tasks", |document| {
+        read_issue_member_in_schema_invalid_params(document, member)
+    })?;
+    let request = KeptFormsRequest {
+        target,
+        releases: &[],
+    };
+
+    Ok(plan_kept_forms(&ir, &request)?)
+}
+
+#[test]
+fn a_schema_invalid_binding_reading_an_issue_member_is_refused_where_the_target_does_not_fill_it()
+-> TestResult {
+    for member in ["field", "message"] {
+        let collected = plan_for_target(TARGET, member)?;
+        let refusal = refusal_of(&collected, "error.issue.member.unfilled")?;
+
+        assert_eq!(
+            refusal.message,
+            format!(
+                "The role 'schemaInvalid' fills 'errors' from '$item.{member}', which the test target does not fill."
+            )
+        );
+        assert!(
+            refusal
+                .member
+                .as_deref()
+                .is_some_and(|at| at.ends_with("/roles/0/params")),
+            "{:?}",
+            refusal.member
+        );
+    }
+
+    Ok(())
+}
+
+#[test]
+fn a_target_that_fills_the_issue_members_accepts_a_binding_reading_them() -> TestResult {
+    for member in ["field", "message"] {
+        let collected = plan_for_target(TargetId::new("laravel"), member)?;
+
+        assert_eq!(codes_of(&collected), Vec::<&str>::new(), "member {member}");
+    }
+
+    Ok(())
+}
+
+#[test]
+fn a_schema_invalid_binding_reading_other_issue_members_is_accepted_on_every_target() -> TestResult
+{
+    let collected = plan_for_target(TARGET, "pointer")?;
+
+    assert_eq!(codes_of(&collected), Vec::<&str>::new());
+
+    Ok(())
+}

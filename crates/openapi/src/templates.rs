@@ -105,6 +105,16 @@ pub(crate) fn template_schema(
         KnownTemplateRef::Array(array) => {
             array_template_schema(context, array, slots, absent, location)
         }
+        KnownTemplateRef::Group(_) => {
+            refuse_not_emitted(
+                context,
+                NotGeneratedForm::OpenapiTemplateArray,
+                "A 'group' template",
+                location,
+            );
+
+            Ok(None)
+        }
     }
 }
 
@@ -192,7 +202,10 @@ pub(crate) fn render_template(
         KnownTemplateRef::Object(object) => {
             render_object_template(context, object, values, location)
         }
-        KnownTemplateRef::Text(_) | KnownTemplateRef::Each(_) | KnownTemplateRef::Array(_) => {
+        KnownTemplateRef::Text(_)
+        | KnownTemplateRef::Each(_)
+        | KnownTemplateRef::Array(_)
+        | KnownTemplateRef::Group(_) => {
             refuse_not_emitted(
                 context,
                 NotGeneratedForm::OpenapiExampleTemplate,

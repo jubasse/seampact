@@ -161,7 +161,8 @@
         { "$ref": "#/$defs/LiteralTemplate" },
         { "$ref": "#/$defs/ObjectTemplate" },
         { "$ref": "#/$defs/ArrayTemplate" },
-        { "$ref": "#/$defs/EachTemplate" }
+        { "$ref": "#/$defs/EachTemplate" },
+        { "$ref": "#/$defs/GroupTemplate" }
       ]
     },
     "SlotTemplate": {
@@ -256,6 +257,40 @@
       "properties": {
         "kind": { "type": "string", "const": "each" },
         "of": { "$ref": "#/$defs/Slot" },
+        "as": { "$ref": "#/$defs/Template" }
+      }
+    },
+    "GroupKey": {
+      "type": "object",
+      "description": "The member name of a group template: a slot or a text template over slots.",
+      "discriminator": { "propertyName": "kind" },
+      "oneOf": [{ "$ref": "#/$defs/SlotGroupKey" }, { "$ref": "#/$defs/TextGroupKey" }]
+    },
+    "SlotGroupKey": {
+      "type": "object",
+      "required": ["kind", "slot", "path"],
+      "properties": {
+        "kind": { "type": "string", "const": "slot" },
+        "slot": { "$ref": "#/$defs/Slot" },
+        "path": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "TextGroupKey": {
+      "type": "object",
+      "required": ["kind", "parts"],
+      "properties": {
+        "kind": { "type": "string", "const": "text" },
+        "parts": { "type": "array", "items": { "$ref": "#/$defs/TextPart" } }
+      }
+    },
+    "GroupTemplate": {
+      "type": "object",
+      "description": "An object grouping the elements of an array slot by a text key, each member an array of `as` (ADR 0002 section 13).",
+      "required": ["kind", "of", "by", "as"],
+      "properties": {
+        "kind": { "type": "string", "const": "group" },
+        "of": { "$ref": "#/$defs/Slot" },
+        "by": { "$ref": "#/$defs/GroupKey" },
         "as": { "$ref": "#/$defs/Template" }
       }
     }

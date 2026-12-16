@@ -15,6 +15,13 @@ pub fn template_slots(node: &Template) -> Vec<&str> {
 
             slots
         }
+        Template::Group(group) => {
+            let mut slots = vec![group.of.as_str()];
+
+            slots.extend(template_slots(&group.r#as));
+
+            slots
+        }
         Template::Object(object) => object
             .members
             .iter()

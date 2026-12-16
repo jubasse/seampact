@@ -18,7 +18,7 @@ use seampact_pipeline::{
     derivation_param_of_datum, pointer_below,
 };
 use seampact_templates::{
-    TemplateFault, TemplateSite, TemplateSlot, TemplateSlotKind, template_read,
+    TemplateFault, TemplateSite, TemplateSlot, TemplateSlotKind, role_params_template_read,
 };
 
 use crate::report::{DeriveErrorsProblem, DeriveErrorsReporter, DeriveErrorsRule};
@@ -181,6 +181,13 @@ fn nested_each_pointer(
             }
 
             nested_each_pointer(&each.r#as, &pointer_below(pointer, &["$as"]), true)
+        }
+        KnownTemplateRef::Group(group) => {
+            if in_each {
+                return Ok(Some(pointer.to_owned()));
+            }
+
+            nested_each_pointer(&group.r#as, &pointer_below(pointer, &["$as"]), true)
         }
         KnownTemplateRef::Array(array) => {
             for (index, item) in array.items.iter().enumerate() {
@@ -349,7 +356,7 @@ fn read_written(
             report: &mut report,
         };
 
-        template_read(&mut template_site, raw, &pointer)
+        role_params_template_read(&mut template_site, raw, &pointer)
     };
     let faulted = !faults.is_empty();
 

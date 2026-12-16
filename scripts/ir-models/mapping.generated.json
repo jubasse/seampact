@@ -452,6 +452,18 @@
       "php": "FormatId",
       "python": "FormatId"
     },
+    "GroupKey": {
+      "construct": "union",
+      "kotlin": "GroupKey",
+      "php": "GroupKey",
+      "python": "GroupKey"
+    },
+    "GroupTemplate": {
+      "construct": "struct",
+      "kotlin": "GroupTemplate",
+      "php": "GroupTemplate",
+      "python": "GroupTemplate"
+    },
     "HandlerResultMember": {
       "construct": "openEnum",
       "kotlin": "HandlerResultMember",
@@ -1298,6 +1310,12 @@
       "php": "Slot",
       "python": "Slot"
     },
+    "SlotGroupKey": {
+      "construct": "struct",
+      "kotlin": "SlotGroupKey",
+      "php": "SlotGroupKey",
+      "python": "SlotGroupKey"
+    },
     "SlotMemberName": {
       "construct": "struct",
       "kotlin": "SlotMemberName",
@@ -1369,6 +1387,12 @@
       "kotlin": "TemplateSignature",
       "php": "TemplateSignature",
       "python": "TemplateSignature"
+    },
+    "TextGroupKey": {
+      "construct": "struct",
+      "kotlin": "TextGroupKey",
+      "php": "TextGroupKey",
+      "python": "TextGroupKey"
     },
     "TextPart": {
       "construct": "union",

@@ -34,7 +34,10 @@ type Template =
   | { kind: 'literal'; value: unknown }
   | { kind: 'object'; members: { name: string | { slot: Slot }; value: Template }[]; merge?: Slot }
   | { kind: 'array'; items: Template[] }
-  | { kind: 'each'; of: Slot; as: Template };
+  | { kind: 'each'; of: Slot; as: Template }
+  | { kind: 'group'; of: Slot; by: GroupKey; as: Template };   // '{ $each, $by, $as }': an object of arrays
 ```
+
+A `group` template groups the elements of an array slot by the text `by` gives (the `slot` or `text` arm above), each member an array of `as`; it appears only in error-role params. `GroupKey` is `{ kind: 'slot'; slot: Slot; path: string[] }` or `{ kind: 'text'; parts: TextPart[] }`, the `slot` and `text` forms of a template. A new arm of a closed union is additive (ADR 0005): older readers refuse it by name.
 
 An `object` template either wraps (the payload under a member, `{ data: $payload, meta: $meta }`) or merges (`merge: 'payload'`, the payload's own members beside the format's members, as JSON-LD puts `@context`, `@id` and `@type` beside an item's fields). An `each` template maps every element of an array slot, as Hydra's `member`, JSON:API's resource objects and HAL's `_embedded` need. Each response records its media type and its `shape`, so a target finds the template without guessing: `item`, `table` and `list` read the format; `page` reads the operation's paging style's `body` when it has one, and otherwise the format's `page` shape with the style's `meta` members in its `$meta`. The IR stores the unwrapped payload and the format and style references only; nothing restates the envelope (FR-42). `handlerResult` lists what the handler returns beside the items, so a target types the handler's page result without reading templates. The slot catalogue, the roles and who fills each one are ADR 0002 sections 13 and 14; the members of the `bare` error body (RFC 9457) are ADR 0006 section 7.

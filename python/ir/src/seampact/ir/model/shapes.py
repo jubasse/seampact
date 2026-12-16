@@ -286,6 +286,10 @@ _SHAPES: Final[dict[str, Shape]] = {
     ),
     "FieldWireKind": OpenEnumShape(("number", "boolean", "list", "text", "object", "file", "json"), False),
     "FileTypeUse": StructShape(MappingProxyType({"docs": NamedShape("Docs")})),
+    "GroupKey": UnionShape("kind", False, MappingProxyType({"slot": "SlotGroupKey", "text": "TextGroupKey"})),
+    "GroupTemplate": StructShape(
+        MappingProxyType({"of": NamedShape("Slot"), "by": NamedShape("GroupKey"), "as": NamedShape("Template")}),
+    ),
     "HandlerResultMember": OpenEnumShape(
         ("nextCursor", "previousCursor", "total", "more", "nextSince", "complete"),
         False,
@@ -870,6 +874,7 @@ _SHAPES: Final[dict[str, Shape]] = {
             },
         ),
     ),
+    "SlotGroupKey": StructShape(MappingProxyType({"slot": NamedShape("Slot")})),
     "SlotMemberName": StructShape(MappingProxyType({"slot": NamedShape("Slot")})),
     "SlotTemplate": StructShape(MappingProxyType({"slot": NamedShape("Slot")})),
     "SlotTextPart": StructShape(MappingProxyType({"slot": NamedShape("Slot")})),
@@ -912,12 +917,14 @@ _SHAPES: Final[dict[str, Shape]] = {
                 "object": "ObjectTemplate",
                 "array": "ArrayTemplate",
                 "each": "EachTemplate",
+                "group": "GroupTemplate",
             },
         ),
     ),
     "TemplateSignature": StructShape(
         MappingProxyType({"encoding": NamedShape("SignatureEncoding"), "key": NamedShape("SchemeKey")}),
     ),
+    "TextGroupKey": StructShape(MappingProxyType({"parts": ItemsShape(NamedShape("TextPart"))})),
     "TextPart": UnionShape("kind", False, MappingProxyType({"text": "PlainTextPart", "slot": "SlotTextPart"})),
     "TextTemplate": StructShape(MappingProxyType({"parts": ItemsShape(NamedShape("TextPart"))})),
     "TypeUse": UnionShape(

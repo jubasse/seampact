@@ -10,7 +10,7 @@ mod site;
 mod slot_syntax;
 mod slots;
 
-pub use reader::template_read;
+pub use reader::{role_params_template_read, template_read};
 pub use site::{
     TemplateFault, TemplateRule, TemplateSite, TemplateSlot, TemplateSlotKind, TemplateSlotUse,
 };

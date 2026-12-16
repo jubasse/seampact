@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, posix } from "node:path";
 import type { GoldenCompiler } from "./compiler.ts";
 import { type GoldenOpenApi, goldenOpenApiFiles } from "./openapi.ts";
-import { PACK_VARIANTS, packVariantFiles } from "./pack-variants.ts";
+import { FROZEN_PACKS_DIRECTORY, PACK_VARIANTS, packVariantFiles } from "./pack-variants.ts";
 import { generateScaleFiles, SCALE_DIRECTORY } from "./scale.ts";
 
 // The golden checker: compiles every case, writes each api's IR and side table as `finalizeSerializeJson` gives
@@ -129,7 +129,14 @@ export function packVariantContracts(root: string): Map<string, string> {
     ]),
   );
 
-  return packVariantFiles(reference, GOLDEN_DIRECTORY);
+  const frozenPacks = new Map(
+    filesBelow(root, FROZEN_PACKS_DIRECTORY).map((path) => [
+      posix.relative(FROZEN_PACKS_DIRECTORY, path),
+      readFileSync(join(root, path), "utf8"),
+    ]),
+  );
+
+  return packVariantFiles(reference, GOLDEN_DIRECTORY, frozenPacks);
 }
 
 function filesBelow(root: string, directory: string): string[] {

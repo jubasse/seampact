@@ -16,7 +16,7 @@ final readonly class TemplateUnknown extends Template
         public string $kind,
         \stdClass $raw,
     ) {
-        if (in_array($kind, ['slot', 'text', 'literal', 'object', 'array', 'each'], true)) {
+        if (in_array($kind, ['slot', 'text', 'literal', 'object', 'array', 'each', 'group'], true)) {
             throw new IrModelException('TemplateUnknown: the kind is a known one');
         }
         if (($raw->{'kind'} ?? null) !== $kind) {

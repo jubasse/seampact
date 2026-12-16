@@ -70,8 +70,10 @@
 | `Shape.headers` | Kept: written order (A33) |
 | `SignedIdentity.errors` | Sorted by code: a set |
 | `SignedIdentity.headers` | Sorted by `header`, then `for` |
+| `SlotGroupKey.path` | Kept: the path is the value |
 | `SlotTemplate.path` | Kept: the path is the value |
 | `SlotTextPart.path` | Kept: the path is the value |
+| `TextGroupKey.parts` | Kept: the parts are the value |
 | `TextTemplate.parts` | Kept: the parts are the value |
 | `UnionSchema.directions` | Sorted by value |
 | `UnionSchema.variants` | Sorted by tag |

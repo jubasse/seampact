@@ -17,6 +17,9 @@ pub fn template_writes_slot(node: &Template, slot: &str) -> bool {
             .iter()
             .any(|item| template_writes_slot(item, slot)),
         Template::Each(each) => template_writes_slot(&each.r#as, slot),
+        Template::Group(group) => {
+            group.of.as_str() == slot || template_writes_slot(&group.r#as, slot)
+        }
         Template::Object(object) => object.members.iter().any(|member| {
             matches!(&member.name, MemberName::Slot(written) if written.slot.as_str() == slot)
                 || template_writes_slot(&member.value, slot)
