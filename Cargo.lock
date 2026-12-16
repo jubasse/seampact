@@ -2185,6 +2185,7 @@ dependencies = [
  "seampact-family-django",
  "seampact-family-python",
  "seampact-ir",
+ "seampact-json",
  "seampact-naming",
  "seampact-plan",
  "seampact-target",
