@@ -1,8 +1,19 @@
 # Laravel API Resources and paginators: data wrapping, length-aware and cursor pages.
 pack: { name: '@seampact/pack-laravel', version: 1.1.0, extends: [] }
 
+errors:
+  api.validation_failed:
+    status: 422
+    nature: refused
+    title: The given data was invalid.
+    params:
+      errors: { type: object, additionalProperties: { type: array, items: { type: string } } }
+    example: { errors: { title: [The title field is required.] } }
+
 formats:
   laravel:
+    error:
+      body: { message: $title, code: $code, detail: $detail, $merge: $params }
     success:
       item: { body: { data: $payload } }
       table: { body: { data: $payload } }
@@ -33,4 +44,9 @@ pagings:
 
 conventions:
   format: laravel
+  errors:
+    derived:
+      schemaInvalid:
+        code: api.validation_failed
+        params: { errors: { $each: $issues, $by: $item.field, $as: $item.message } }
   paging: { default: laravelPages }
