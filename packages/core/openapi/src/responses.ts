@@ -11,6 +11,7 @@ import {
 import { type ExampleSet, responseExamples } from "./examples.js";
 import { isJsonObject, type JsonObject } from "./json-value.js";
 import { pageBodySchema } from "./paging.js";
+import { addRecordSlots, ITEM_RECORD_SLOTS } from "./record-slots.js";
 import { typeUseSchema } from "./schemas.js";
 import { templateSchema } from "./templates.js";
 
@@ -173,6 +174,11 @@ function responseBodySchema(
   }
 
   const slots = successSlots(context, operation, response.status, response.body);
+
+  if (shape === "item") {
+    addRecordSlots(context, slots, ITEM_RECORD_SLOTS, operation, response.body);
+  }
+
   const payloadSchema = payloadSchemaOf(shape, payload);
 
   slots.set(PAYLOAD_SLOT, { schema: payloadSchema, presence: "always" });
