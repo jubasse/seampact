@@ -1,0 +1,46 @@
+# A notes api under pack-jsonapi: a JSON:API record, a page[number] list and one route kept bare.
+api:
+  name: notes
+  version: 1
+  kind: product
+  maturity: provisional
+  summary: A small notes api.
+
+packs: ['@seampact/pack-jsonapi']
+
+schemas:
+  NoteId: { type: string, format: uuid }
+  Note:
+    type: object
+    required: [noteId, title]
+    properties:
+      noteId: NoteId
+      title: { type: string, minLength: 1, maxLength: 100 }
+  CreateNote:
+    type: object
+    required: [title]
+    properties:
+      title: { type: string, minLength: 1, maxLength: 100 }
+  Health:
+    type: object
+    required: [status]
+    properties:
+      status: { type: string }
+
+surfaces:
+  app:
+    prefix: /v{version}
+    access: { public: "Anyone may call this api: it has no accounts." }
+    routes:
+      health:
+        method: get
+        output: Health
+        format: bare
+      notes:
+        kind: collection
+        id: { noteId: NoteId }
+        item: Note
+        ops:
+          list: { paging: { jsonapiPages: { maxLimit: 50 } } }
+          get: {}
+          create: { input: CreateNote }

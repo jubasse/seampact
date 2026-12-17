@@ -1,0 +1,1 @@
+A notes contract under `@seampact/pack-jsonapi` with the IR, the OpenAPI document and the Laravel output it compiles to (checked by `crates/cli/tests/pack_jsonapi_golden.rs`, which rewrites them under `UPDATE_PACK_JSONAPI_GOLDEN=1`).

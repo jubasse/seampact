@@ -253,6 +253,8 @@ return new ListNotesResponse200(new LengthAwarePaginator($notes->items(), $notes
 
 The page and the limit in the reply are the request's, never the paginator's own. Cursor paging answers a `CursorPaginator` the same way. Without the pack, a list returns the generated `<Operation>Page` class.
 
+With `@seampact/pack-jsonapi`, the list is paged with `page[number]` and `page[size]`, and the boundary writes each record as a JSON:API resource object (`type`, `id`, `attributes`, `links`) with the `links` and `meta` of the page, as `application/vnd.api+json`. Your handler returns the same records and page facts as without the pack; relationships and `include` are not written yet.
+
 ## Signed webhooks
 
 A route signed by a sender (Stripe style) reaches your authenticate hook with the raw body and the signature fields. Check them with `seampact/signed-webhooks`:
