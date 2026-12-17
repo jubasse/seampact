@@ -43,10 +43,26 @@ fn a_config_problem_names_the_config_from_its_own_directory() -> TestResult {
 }
 
 #[test]
-fn a_missing_config_is_named_from_its_own_directory() -> TestResult {
+fn a_missing_config_is_named_as_typed_from_the_working_directory() -> TestResult {
     let (_guard, root) = empty_directory()?;
 
     let (exit, io) = run(&root, &["compile", "--config", "proj/nowhere.yaml"])?;
+
+    assert_eq!(exit, EXIT_REFUSED, "{}", io.stderr);
+    assert!(
+        io.stderr.contains("No app config at proj/nowhere.yaml."),
+        "{}",
+        io.stderr
+    );
+
+    Ok(())
+}
+
+#[test]
+fn a_missing_config_beside_the_working_directory_is_named_by_its_file() -> TestResult {
+    let (_guard, root) = empty_directory()?;
+
+    let (exit, io) = run(&root, &["compile", "--config", "nowhere.yaml"])?;
 
     assert_eq!(exit, EXIT_REFUSED, "{}", io.stderr);
     assert!(
