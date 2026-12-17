@@ -4,6 +4,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import type { AccessGrant, CheckState } from "./access-checks.js";
 import type { BoundaryHooks, UnexpectedErrorContext } from "./boundary-hooks.js";
 import type { ContractApi, ContractRoute, ResponsesMode } from "./contract-route.js";
+import type { RecordLoaders } from "./record-loaders.js";
 
 /** The state of one contract request, opened before any check runs. */
 export interface BoundaryContext {
@@ -12,6 +13,8 @@ export interface BoundaryContext {
   readonly pathParams: Readonly<Record<string, string>>;
   readonly hooks: BoundaryHooks;
   readonly bodyValidation: boolean;
+  /** NestJS only: the record loaders of the module options. */
+  readonly loaders?: RecordLoaders;
   mode: ResponsesMode;
   /** True while the boundary writes its own reply, which skips the contract checks. */
   boundaryWriting: boolean;
