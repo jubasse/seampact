@@ -19,7 +19,7 @@ final class LaravelReleases implements FormReleases
             PendingForm::Throttle, PendingForm::RetryHeader, PendingForm::DerivedResponseHeader, PendingForm::ErrorNoStore,
             PendingForm::Paging, PendingForm::PagingParam, PendingForm::PageResponse, PendingForm::Cache, PendingForm::SignedAccess,
             PendingForm::RawBody, PendingForm::Opaque, PendingForm::Sensitive, PendingForm::AbsoluteUrls, PendingForm::Deadline,
-            PendingForm::Relays, PendingForm::Map => null,
+            PendingForm::Relays, PendingForm::Map, PendingForm::RecordWire => null,
             PendingForm::Multipart, PendingForm::File, PendingForm::BinaryResponse, PendingForm::RedirectResponse => FormArrival::later(Delivery::Consumer),
             PendingForm::ListResponse => FormArrival::later(Delivery::AfterOneZero),
             PendingForm::Union => FormArrival::later(Delivery::ContractNeed),

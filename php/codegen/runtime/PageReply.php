@@ -111,6 +111,10 @@ final class PageReply
         if ($resource !== null) {
             $slots[ResourceIris::RESOURCE_SLOT] = $resource;
         }
+        $collection = ResourceIris::collectionName($state);
+        if ($collection !== null) {
+            $slots[ResourceIris::COLLECTION_SLOT] = $collection;
+        }
         $memberRoute = ResourceIris::memberRoute($state);
         $slots[Templates::ITEM_SLOTS] = array_map(static fn (mixed $item): array => self::itemSlots($state, $memberRoute, $item), $items);
         $slots['status'] = $status;
@@ -134,8 +138,9 @@ final class PageReply
     private static function itemSlots(BoundaryState $state, ?array $memberRoute, mixed $item): array
     {
         $memberUrl = ResourceIris::memberUrl($state, $memberRoute, $item);
+        $record = ResourceIris::recordSlots($state, $item, ResourceIris::ITEM_ID_SLOT, ResourceIris::ITEM_FIELDS_SLOT);
 
-        return $memberUrl === null ? [] : [ResourceIris::ITEM_SELF_SLOT => $memberUrl];
+        return $memberUrl === null ? $record : [ResourceIris::ITEM_SELF_SLOT => $memberUrl, ...$record];
     }
 
     /** @return array<array-key, mixed> the paging style of the operation */

@@ -1,0 +1,582 @@
+openapi: 3.1.0
+info:
+  title: notes
+  version: "1"
+  summary: A small notes api.
+x-seampact-api:
+  kind: product
+x-seampact-format: jsonapi
+paths:
+  /v1/health:
+    get:
+      operationId: health
+      responses:
+        "200":
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+        "400":
+          description: api.schema_invalid
+          content:
+            application/problem+json:
+              schema:
+                allOf:
+                  - type: object
+                    properties:
+                      type:
+                        type: string
+                        const: api.schema_invalid
+                      status:
+                        type: integer
+                        const: 400
+                      detail:
+                        type: string
+                      instance:
+                        type: string
+                      code:
+                        type: string
+                        const: api.schema_invalid
+                      nature:
+                        type: string
+                      traceId:
+                        type: string
+                    required:
+                      - type
+                      - status
+                      - code
+                      - nature
+                  - $ref: "#/components/schemas/ApiSchemaInvalidParams"
+                x-seampact-nature:
+                  base: refused
+          x-seampact-errors:
+            - code: api.schema_invalid
+              derivedFrom: input.invalid
+        "500":
+          description: api.internal
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                properties:
+                  type:
+                    type: string
+                    const: api.internal
+                  status:
+                    type: integer
+                    const: 500
+                  detail:
+                    type: string
+                  instance:
+                    type: string
+                  code:
+                    type: string
+                    const: api.internal
+                  nature:
+                    type: string
+                  traceId:
+                    type: string
+                required:
+                  - type
+                  - status
+                  - code
+                  - nature
+                x-seampact-nature:
+                  base: failed
+          x-seampact-errors:
+            - code: api.internal
+              derivedFrom: response.undeclared
+      security: []
+      x-seampact-access:
+        public: "Anyone may call this api: it has no accounts."
+      x-seampact-maturity:
+        level: provisional
+        source: api
+      x-seampact-format: bare
+  /v1/notes:
+    get:
+      operationId: listNotes
+      parameters:
+        - name: "page[number]"
+          in: query
+          required: false
+          style: form
+          explode: true
+          schema:
+            type: integer
+            minimum: 1
+        - name: "page[size]"
+          in: query
+          required: false
+          style: form
+          explode: true
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 50
+      responses:
+        "200":
+          description: Success.
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        type:
+                          const: notes
+                        id:
+                          type: string
+                        attributes:
+                          type: object
+                          properties:
+                            title:
+                              type: string
+                              minLength: 1
+                              maxLength: 100
+                          required:
+                            - title
+                        links:
+                          type: object
+                          properties:
+                            self:
+                              type: string
+                              format: uri-reference
+                          required:
+                            - self
+                      required:
+                        - type
+                        - id
+                        - attributes
+                        - links
+                  links:
+                    type: object
+                    properties:
+                      self:
+                        type: string
+                        format: uri-reference
+                      first:
+                        type: string
+                        format: uri-reference
+                      prev:
+                        type: string
+                        format: uri-reference
+                      next:
+                        type: string
+                        format: uri-reference
+                      last:
+                        type: string
+                        format: uri-reference
+                    required:
+                      - self
+                      - first
+                      - last
+                  meta:
+                    type: object
+                    properties:
+                      total:
+                        type: integer
+                    required:
+                      - total
+                required:
+                  - data
+                  - links
+                  - meta
+        "400":
+          description: api.schema_invalid
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/api.schema_invalid"
+          x-seampact-errors:
+            - code: api.schema_invalid
+              derivedFrom: input.invalid
+        "500":
+          description: api.internal
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/api.internal"
+          x-seampact-errors:
+            - code: api.internal
+              derivedFrom: response.undeclared
+      security: []
+      x-seampact-access:
+        public: "Anyone may call this api: it has no accounts."
+      x-seampact-paging:
+        style: jsonapiPages
+        position: page
+        roles:
+          page: "query.page[number]"
+          limit: "query.page[size]"
+          sort: query.sort
+        maxLimit: 50
+        defaultLimit: 50
+        overLimit: reject
+        sortKeys: []
+      x-seampact-maturity:
+        level: provisional
+        source: api
+    post:
+      operationId: createNote
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              $ref: "#/components/schemas/CreateNote"
+      responses:
+        "201":
+          description: Success.
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      type:
+                        const: notes
+                      id:
+                        type: string
+                      attributes:
+                        type: object
+                        properties:
+                          title:
+                            type: string
+                            minLength: 1
+                            maxLength: 100
+                        required:
+                          - title
+                      links:
+                        type: object
+                        properties:
+                          self:
+                            type: string
+                            format: uri-reference
+                        required:
+                          - self
+                    required:
+                      - type
+                      - id
+                      - attributes
+                      - links
+                required:
+                  - data
+        "400":
+          description: api.schema_invalid
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/api.schema_invalid"
+          x-seampact-errors:
+            - code: api.schema_invalid
+              derivedFrom: input.invalid
+        "413":
+          description: api.payload_too_large
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/api.payload_too_large"
+          x-seampact-errors:
+            - code: api.payload_too_large
+              derivedFrom: body.limit
+        "415":
+          description: api.unsupported_media_type
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/api.unsupported_media_type"
+          x-seampact-errors:
+            - code: api.unsupported_media_type
+              derivedFrom: body.media
+        "500":
+          description: api.internal
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/api.internal"
+          x-seampact-errors:
+            - code: api.internal
+              derivedFrom: response.undeclared
+      security: []
+      x-seampact-access:
+        public: "Anyone may call this api: it has no accounts."
+      x-seampact-maturity:
+        level: provisional
+        source: api
+  "/v1/notes/{noteId}":
+    get:
+      operationId: getNote
+      parameters:
+        - name: noteId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Success.
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      type:
+                        const: notes
+                      id:
+                        type: string
+                      attributes:
+                        type: object
+                        properties:
+                          title:
+                            type: string
+                            minLength: 1
+                            maxLength: 100
+                        required:
+                          - title
+                      links:
+                        type: object
+                        properties:
+                          self:
+                            type: string
+                            format: uri-reference
+                        required:
+                          - self
+                    required:
+                      - type
+                      - id
+                      - attributes
+                      - links
+                required:
+                  - data
+        "400":
+          description: api.schema_invalid
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/api.schema_invalid"
+          x-seampact-errors:
+            - code: api.schema_invalid
+              derivedFrom: input.invalid
+        "404":
+          description: api.not_found
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/api.not_found"
+          x-seampact-errors:
+            - code: api.not_found
+              derivedFrom: member.notFound
+        "500":
+          description: api.internal
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/api.internal"
+          x-seampact-errors:
+            - code: api.internal
+              derivedFrom: response.undeclared
+      security: []
+      x-seampact-access:
+        public: "Anyone may call this api: it has no accounts."
+      x-seampact-maturity:
+        level: provisional
+        source: api
+components:
+  schemas:
+    ApiPayloadTooLargeParams:
+      type: object
+      properties:
+        limitBytes:
+          type: integer
+          minimum: 0
+    ApiSchemaInvalidIssue:
+      type: object
+      properties:
+        in:
+          type: string
+          pattern: "^(?:path|query|header|body)$"
+        pointer:
+          type: string
+        rule:
+          type: string
+      required:
+        - in
+        - pointer
+        - rule
+    ApiSchemaInvalidParams:
+      type: object
+      properties:
+        issues:
+          type: array
+          items:
+            $ref: "#/components/schemas/ApiSchemaInvalidIssue"
+      required:
+        - issues
+    CreateNote:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 100
+      required:
+        - title
+    Health:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    Note:
+      type: object
+      properties:
+        noteId:
+          type: string
+          format: uuid
+        title:
+          type: string
+          minLength: 1
+          maxLength: 100
+      required:
+        - noteId
+        - title
+    api.internal:
+      type: object
+      properties:
+        errors:
+          type: array
+          prefixItems:
+            - type: object
+              properties:
+                status:
+                  type: string
+                code:
+                  type: string
+                  const: api.internal
+                detail:
+                  type: string
+              required:
+                - status
+                - code
+          items: false
+          minItems: 1
+      required:
+        - errors
+      x-seampact-nature:
+        base: failed
+    api.not_found:
+      type: object
+      properties:
+        errors:
+          type: array
+          prefixItems:
+            - type: object
+              properties:
+                status:
+                  type: string
+                code:
+                  type: string
+                  const: api.not_found
+                detail:
+                  type: string
+              required:
+                - status
+                - code
+          items: false
+          minItems: 1
+      required:
+        - errors
+      x-seampact-nature:
+        base: refused
+    api.payload_too_large:
+      type: object
+      properties:
+        errors:
+          type: array
+          prefixItems:
+            - type: object
+              properties:
+                status:
+                  type: string
+                code:
+                  type: string
+                  const: api.payload_too_large
+                detail:
+                  type: string
+                meta:
+                  $ref: "#/components/schemas/ApiPayloadTooLargeParams"
+              required:
+                - status
+                - code
+                - meta
+          items: false
+          minItems: 1
+      required:
+        - errors
+      x-seampact-nature:
+        base: refused
+    api.schema_invalid:
+      type: object
+      properties:
+        errors:
+          type: array
+          prefixItems:
+            - type: object
+              properties:
+                status:
+                  type: string
+                code:
+                  type: string
+                  const: api.schema_invalid
+                detail:
+                  type: string
+                meta:
+                  $ref: "#/components/schemas/ApiSchemaInvalidParams"
+              required:
+                - status
+                - code
+                - meta
+          items: false
+          minItems: 1
+      required:
+        - errors
+      x-seampact-nature:
+        base: refused
+    api.unsupported_media_type:
+      type: object
+      properties:
+        errors:
+          type: array
+          prefixItems:
+            - type: object
+              properties:
+                status:
+                  type: string
+                code:
+                  type: string
+                  const: api.unsupported_media_type
+                detail:
+                  type: string
+              required:
+                - status
+                - code
+          items: false
+          minItems: 1
+      required:
+        - errors
+      x-seampact-nature:
+        base: refused

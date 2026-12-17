@@ -207,10 +207,10 @@ impl KeptFormsReader<'_> {
         let Some(body) = &response.body else {
             return;
         };
-        let supported_media = response
-            .media
-            .as_deref()
-            .is_some_and(|media| SUPPORTED_RESPONSE_MEDIA.contains(&media));
+        let record_wire_media = self.record_wire_media();
+        let supported_media = response.media.as_deref().is_some_and(|media| {
+            SUPPORTED_RESPONSE_MEDIA.contains(&media) || record_wire_media.contains(&media)
+        });
 
         if !supported_media {
             self.refusals.waiting(

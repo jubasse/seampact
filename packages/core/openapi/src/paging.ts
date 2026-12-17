@@ -9,6 +9,7 @@ import {
 } from "./emit-context.js";
 import { valueSourceText } from "./ir-text.js";
 import { copyOptional, type JsonObject, type JsonValue, setDefined } from "./json-value.js";
+import { addRecordSlots, ELEMENT_RECORD_SLOTS } from "./record-slots.js";
 import { type SlotValue, templateSchema } from "./templates.js";
 
 // The paging row of ADR 0004 section 12: `x-seampact-paging` on a list operation, the default of the limit
@@ -141,8 +142,10 @@ export function pageBodySchema(
 
   for (const [slot, value] of roleSlots) slots.set(slot, value);
 
-  // Inside `$each` over the records: the record and its member URL (`$itemId` and `$itemFields` wait for a consumer).
+  // Inside `$each` over the records: the record, its id and fields, and its member URL.
   const element = new Map(slots);
+
+  addRecordSlots(context, element, ELEMENT_RECORD_SLOTS, operation, itemUse);
 
   element.set(ITEM_SLOT, { schema: itemSchema, presence: "always" });
   element.set(ITEM_SELF_SLOT, { schema: urlSchema(context), presence: "always" });

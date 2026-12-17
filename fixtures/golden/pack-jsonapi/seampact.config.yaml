@@ -1,0 +1,11 @@
+outDir: Generated
+openapi:
+  notes: openapi/notes.yaml
+sources:
+  notes:
+    path: ./notes
+targets:
+  - id: notes
+    use: laravel
+    api: notes
+    out: Notes

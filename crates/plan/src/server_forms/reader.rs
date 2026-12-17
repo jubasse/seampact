@@ -6,6 +6,7 @@ mod format;
 mod issue_members;
 mod map_capability;
 mod path_segments;
+mod record_wire;
 mod types;
 
 use std::collections::HashSet;

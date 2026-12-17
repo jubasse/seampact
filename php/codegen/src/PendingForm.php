@@ -36,4 +36,5 @@ enum PendingForm
     case RedirectResponse;
     case Union;
     case Map;
+    case RecordWire;
 }

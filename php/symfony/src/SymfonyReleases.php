@@ -21,7 +21,7 @@ final class SymfonyReleases implements FormReleases
             PendingForm::DerivedResponseHeader, PendingForm::Sensitive, PendingForm::ErrorNoStore, PendingForm::Opaque,
             PendingForm::AbsoluteUrls => null,
             PendingForm::Multipart, PendingForm::File, PendingForm::BinaryResponse, PendingForm::RedirectResponse => FormArrival::later(Delivery::Consumer),
-            PendingForm::ListResponse, PendingForm::Map => FormArrival::later(Delivery::AfterOneZero),
+            PendingForm::ListResponse, PendingForm::Map, PendingForm::RecordWire => FormArrival::later(Delivery::AfterOneZero),
             PendingForm::Union => FormArrival::later(Delivery::ContractNeed),
         };
     }
