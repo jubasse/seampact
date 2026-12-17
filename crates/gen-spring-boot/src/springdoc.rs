@@ -76,8 +76,10 @@ impl SpringdocForms for Springdoc {
                     NATIVE_DOCS_BODY_FORM,
                     &format!(
                         "springdoc's schema of the response body '{}'",
-                        body.as_ref()
-                            .map_or_else(|| "null".to_owned(), |body| print_type_use(body, &JAVA))
+                        body.as_ref().map_or_else(
+                            || "null".to_owned(),
+                            |body| qualified_type_text(body, &scratch)
+                        )
                     ),
                     &at.below(&["responses", &response_index.to_string(), "body"]),
                     Delivery::Consumer,
@@ -256,6 +258,29 @@ fn body_schema(body: &TypeUse, scratch: &JavaFileNames<'_, '_>) -> Option<BodySc
     }
 
     None
+}
+
+// The type as 1.x names it in a refusal: every class fully qualified, no annotation.
+fn qualified_type_text(type_use: &TypeUse, scratch: &JavaFileNames<'_, '_>) -> String {
+    match bare_type(type_use) {
+        TypeUse::Named { name, arguments } if arguments.is_empty() => scratch.qualified_class(name),
+        TypeUse::Named { name, arguments } => {
+            let arguments: Vec<String> = arguments
+                .iter()
+                .map(|argument| qualified_type_text(argument, scratch))
+                .collect();
+
+            format!(
+                "{}<{}>",
+                scratch.qualified_class(name),
+                arguments.join(", ")
+            )
+        }
+        bare
+        @ (TypeUse::Nullable(_) | TypeUse::Annotated { .. } | TypeUse::WithMetadata { .. }) => {
+            print_type_use(bare, &JAVA)
+        }
+    }
 }
 
 // The written name of a type with no type argument.
