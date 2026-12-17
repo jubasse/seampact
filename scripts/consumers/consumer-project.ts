@@ -9,6 +9,7 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 import { isMap, isSeq, parse, parseDocument, stringify } from "yaml";
+import { ADAPTER_PACKAGES } from "./packed-packages.ts";
 import type { ValidatorChoice } from "./validator-choice.ts";
 
 // The file that marks a directory as a consumer this script made, holding the monorepo commit it was built from.
@@ -440,15 +441,27 @@ function isVersionMap(value: unknown): value is Record<string, string> {
 }
 
 // Lists every tarball as a dependency and maps every `@seampact/*` to its tarball, so the packages' own
-// dependencies on each other resolve to the same files, one copy each (ADR 0011 "Unpublished installs").
-export function useTarballs(directory: string, tarballs: ReadonlyMap<string, string>): void {
+// dependencies on each other resolve to the same files, one copy each (ADR 0011 "Unpublished installs"). With a
+// `target`, an adapter is a dependency only of its own consumer, so the other consumers install none (CHK-098).
+export function useTarballs(
+  directory: string,
+  tarballs: ReadonlyMap<string, string>,
+  target?: string,
+): void {
   const manifestFile = join(directory, PACKAGE_FILE);
   const manifest: ConsumerManifest = JSON.parse(readFileSync(manifestFile, "utf8"));
+  const specifierOf = (file: string): string => `file:./${VENDOR_DIRECTORY}/${file}`;
   const specifiers = Object.fromEntries(
-    [...tarballs].map(([name, file]) => [name, `file:./${VENDOR_DIRECTORY}/${file}`]),
+    [...tarballs].map(([name, file]) => [name, specifierOf(file)]),
+  );
+  const listed = Object.fromEntries(
+    Object.entries(specifiers).filter(
+      ([name]) =>
+        target === undefined || !ADAPTER_PACKAGES.includes(name) || name === `@seampact/${target}`,
+    ),
   );
 
-  manifest.dependencies = { ...manifest.dependencies, ...specifiers };
+  manifest.dependencies = { ...manifest.dependencies, ...listed };
   writeFileSync(manifestFile, `${JSON.stringify(manifest, null, 2)}\n`);
 
   const settingsFile = join(directory, PNPM_SETTINGS_FILE);

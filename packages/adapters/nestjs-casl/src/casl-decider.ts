@@ -6,9 +6,9 @@ import { ForbiddenException } from "@nestjs/common";
 import type { Awaitable, DecideHook, RequirementRequest } from "@seampact/hooks";
 import { type CaslRight, caslRightOf, type RightTable } from "./right-mapping.js";
 
-export interface CaslDeciderOptions {
+export interface CaslDeciderOptions<Request extends RequirementRequest = RequirementRequest> {
   /** Builds the ability of the request's principal, which is null for an anonymous caller. */
-  readonly abilityFor: (request: RequirementRequest) => Awaitable<AnyAbility>;
+  readonly abilityFor: (request: Request) => Awaitable<AnyAbility>;
   /** Overrides of the default `<resource>.<action>` mapping, by right name. */
   readonly rights?: RightTable;
 }
@@ -20,7 +20,9 @@ const POINTER_PREFIX = "/";
  * throws the framework's `ForbiddenException`, which the boundary answers with the right's first declared code. A
  * rule (throttle, proof) is not a CASL question and is refused with a message naming it.
  */
-export function createCaslDecider(options: CaslDeciderOptions): DecideHook<RequirementRequest> {
+export function createCaslDecider<Request extends RequirementRequest = RequirementRequest>(
+  options: CaslDeciderOptions<Request>,
+): DecideHook<Request> {
   return {
     decide: async (request) => {
       if (request.kind === "rule") {

@@ -179,3 +179,22 @@ test("the front overlay alone adds no server entry, so its Vitest config runs th
   expect(existsSync(join(directory, "vitest.config.mts"))).toBe(true);
   expect(existsSync(join(directory, "test/server.mts"))).toBe(false);
 });
+
+test("lists an adapter as a dependency only of its own consumer", () => {
+  const tarballs = new Map([
+    ["@seampact/spec", "spec.tgz"],
+    ["@seampact/nestjs-casl", "nestjs-casl.tgz"],
+  ]);
+  const dependenciesOf = (target: string): string[] => {
+    const directory = appWith(undefined);
+
+    useTarballs(directory, tarballs, target);
+
+    return Object.keys(
+      JSON.parse(readFileSync(join(directory, "package.json"), "utf8")).dependencies ?? {},
+    );
+  };
+
+  expect(dependenciesOf("nestjs")).toEqual(["@seampact/spec"]);
+  expect(dependenciesOf("nestjs-casl")).toEqual(["@seampact/spec", "@seampact/nestjs-casl"]);
+});
