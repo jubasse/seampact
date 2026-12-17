@@ -1,0 +1,71 @@
+{
+  "name": "seampact/laravel-spatie",
+  "description": "A seampact decide hook for generated Laravel servers that answers rights with spatie/laravel-permission through Laravel's Gate, the permission team set from a resolved scope.",
+  "type": "library",
+  "license": "MIT",
+  "keywords": ["laravel", "spatie", "permission", "authorization", "seampact", "api-contract"],
+  "homepage": "https://jubasse.github.io/seampact/backend/laravel/",
+  "support": {
+    "docs": "https://jubasse.github.io/seampact/",
+    "issues": "https://github.com/jubasse/seampact/issues",
+    "source": "https://github.com/jubasse/seampact"
+  },
+  "require": {
+    "php": ">=8.3.36 <8.4 || >=8.4.27 <8.5 || >=8.5.12",
+    "illuminate/auth": "^13.0",
+    "illuminate/contracts": "^13.0",
+    "illuminate/database": "^13.0",
+    "seampact/codegen": "self.version",
+    "seampact/hooks": "self.version",
+    "seampact/ir": "self.version",
+    "spatie/laravel-permission": "^8.0"
+  },
+  "require-dev": {
+    "orchestra/testbench": "^11.0",
+    "phpstan/phpstan": "2.2.16",
+    "phpunit/phpunit": "11.5.56"
+  },
+  "repositories": [
+    {
+      "type": "path",
+      "url": "../codegen",
+      "options": {
+        "symlink": false
+      }
+    },
+    {
+      "type": "path",
+      "url": "../ir",
+      "options": {
+        "symlink": false
+      }
+    },
+    {
+      "type": "path",
+      "url": "../hooks",
+      "options": {
+        "symlink": false
+      }
+    }
+  ],
+  "autoload": {
+    "psr-4": {
+      "Seampact\\LaravelSpatie\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Seampact\\LaravelSpatie\\Tests\\": "tests/"
+    }
+  },
+  "config": {
+    "platform": {
+      "php": "8.3.36"
+    },
+    "sort-packages": true
+  },
+  "scripts": {
+    "test": "phpunit",
+    "analyse": "phpstan analyse"
+  }
+}

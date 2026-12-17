@@ -6,7 +6,9 @@ name: Laravel target
 # generated tree with the committed golden, which PHPStan analyses against Laravel 13 and `php -l` lints. The consumer
 # is then generated with Node removed from the runner, from the reference contract's bundle in a local git repository,
 # and served by PHP's built-in server to the shared http suite, on the same two PHP versions ("The consumer and the
-# proof"); a variant generated from the contract with `@seampact/pack-laravel` applied runs the `pack:laravel` profile. They run only when the change touches the PHP packages, the reference contract, the consumer, the binary,
+# proof"); a variant generated from the contract with `@seampact/pack-laravel` applied runs the `pack:laravel` profile. The
+# spatie adapter `seampact/laravel-spatie` is tested and analysed with the packages; its consumer, the Laravel app with the
+# adapter installed, runs the `hand-written` profile and the adapter's own conformance file. They run only when the change touches the PHP packages, the reference contract, the consumer, the binary,
 # the http suite or this workflow; `laravel` is the one check to require.
 
 on:
@@ -59,6 +61,7 @@ jobs:
             ^packages/tools/binary/
             ^packages/tools/http-suite/
             ^scripts/consumers/targets/laravel/
+            ^scripts/consumers/targets/laravel-spatie/
             ^scripts/consumers/php/
             ^scripts/consumers/targets/spring-boot/(contract-source\.sh|credentials\.json)$
             ^scripts/consumers/served-app\.ts$
@@ -76,7 +79,7 @@ jobs:
       fail-fast: false
       matrix:
         php-version: ["8.5"]
-        package: [codegen, laravel]
+        package: [codegen, laravel, laravel-spatie]
     steps: &packages-steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -139,7 +142,7 @@ jobs:
       fail-fast: false
       matrix:
         php-version: ["8.3"]
-        package: [codegen, laravel]
+        package: [codegen, laravel, laravel-spatie]
     steps: *packages-steps
 
   # The reference contract and its pack-laravel variant bundled once by the compiler binary, so the consumer jobs fetch
@@ -252,6 +255,74 @@ jobs:
           retention-days: 90
           if-no-files-found: warn
 
+  # The spatie adapter's consumer: the default app with seampact/laravel-spatie and spatie/laravel-permission installed,
+  # which the shared hand-written profile serves with the adapter off and the adapter's conformance file with it on.
+  e2e-spatie:
+    name: e2e spatie (PHP ${{ matrix.php-version }})
+    needs: [changes, contract-bundle]
+    if: needs.changes.outputs.laravel == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: ["8.5"]
+    env:
+      WORK: ${{ github.workspace }}/../laravel-consumer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ matrix.php-version }}
+          tools: composer:2.10.2
+          coverage: none
+      - uses: ./.github/actions/composer-cache
+        with:
+          dependency-hash: ${{ hashFiles('php/*/composer.json', 'scripts/consumers/targets/laravel/composer.json') }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: laravel-contract-bundle
+          path: ${{ runner.temp }}/bundles
+      - name: Assemble, install and generate the spatie consumer
+        shell: bash
+        run: |
+          set -euo pipefail
+          scripts/consumers/targets/laravel/assemble.sh "$WORK" "$RUNNER_TEMP/bundles/reference" laravel-spatie
+          cd "$WORK/app-laravel-spatie"
+          bash "$GITHUB_WORKSPACE/.github/actions/composer-cache/composer-with-retry.sh" update --no-interaction --no-progress --no-plugins --no-scripts
+          bash "$GITHUB_WORKSPACE/.github/actions/composer-cache/composer-with-retry.sh" audit --no-interaction
+          vendor/bin/seampact generate
+          php artisan route:cache
+          php artisan config:cache
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Run the hand-written profile, then the adapter's conformance file
+        env:
+          SEAMPACT_LARAVEL_APP: ${{ env.WORK }}/app-laravel-spatie
+          SEAMPACT_LARAVEL_ALLOW_LISTED_APP: ${{ env.WORK }}/app-laravel-spatie
+          SEAMPACT_LARAVEL_ROUTE_CHECK_OFF_APP: ${{ env.WORK }}/app-laravel-spatie
+          SEAMPACT_LARAVEL_HOOK_CHECK_OFF_APP: ${{ env.WORK }}/app-laravel-spatie
+          SEAMPACT_LARAVEL_PACK_APP: ${{ env.WORK }}/app-laravel-spatie
+          SEAMPACT_LARAVEL_REPORTS: ${{ github.workspace }}/reports
+          SEAMPACT_LARAVEL_SPATIE_APP: ${{ env.WORK }}/app-laravel-spatie
+        run: |
+          pnpm vitest run --config scripts/consumers/targets/laravel/suite/vitest.config.ts -t "http suite, hand-written profile"
+          pnpm vitest run --config scripts/consumers/targets/laravel-spatie/suite/vitest.config.ts
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: laravel-spatie-http-suite-php${{ matrix.php-version }}
+          overwrite: true
+          path: reports
+          retention-days: 90
+          if-no-files-found: warn
+
   e2e-queue:
     name: e2e (PHP ${{ matrix.php-version }})
     needs: [changes, contract-bundle]
@@ -269,7 +340,7 @@ jobs:
   # The required check: a skipped job passes only when the change filter said skip; a failed or cancelled one fails.
   laravel:
     # Every job this check stands for is listed here, or its failure would not reach the required check.
-    needs: [changes, packages, packages-queue, contract-bundle, e2e, e2e-queue]
+    needs: [changes, packages, packages-queue, contract-bundle, e2e, e2e-spatie, e2e-queue]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
