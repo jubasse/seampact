@@ -13,9 +13,7 @@
     "maturity": "provisional",
     "name": {
       "role": "schema",
-      "segments": [
-        "notes"
-      ]
+      "segments": ["notes"]
     },
     "origin": {
       "layer": "api",
@@ -32,9 +30,7 @@
       "app": {
         "name": {
           "role": "schema",
-          "segments": [
-            "app"
-          ]
+          "segments": ["app"]
         },
         "origin": {
           "layer": "api",
@@ -496,9 +492,7 @@
   "identities": {},
   "irRevision": 6,
   "irVersion": 1,
-  "kinds": [
-    "httpOperation"
-  ],
+  "kinds": ["httpOperation"],
   "lint": {
     "allows": [],
     "rules": {}
@@ -515,9 +509,7 @@
         "reason": "Anyone may call this api: it has no accounts."
       },
       "bindings": [],
-      "callerKinds": [
-        "anonymous"
-      ],
+      "callerKinds": ["anonymous"],
       "docs": {},
       "errors": [
         {
@@ -653,10 +645,7 @@
       "method": "post",
       "name": {
         "role": "operation",
-        "segments": [
-          "create",
-          "note"
-        ]
+        "segments": ["create", "note"]
       },
       "op": "create",
       "origin": {
@@ -719,9 +708,7 @@
         "reason": "Anyone may call this api: it has no accounts."
       },
       "bindings": [],
-      "callerKinds": [
-        "anonymous"
-      ],
+      "callerKinds": ["anonymous"],
       "docs": {},
       "errors": [
         {
@@ -811,10 +798,7 @@
       "method": "get",
       "name": {
         "role": "operation",
-        "segments": [
-          "get",
-          "note"
-        ]
+        "segments": ["get", "note"]
       },
       "op": "get",
       "origin": {
@@ -893,9 +877,7 @@
         "reason": "Anyone may call this api: it has no accounts."
       },
       "bindings": [],
-      "callerKinds": [
-        "anonymous"
-      ],
+      "callerKinds": ["anonymous"],
       "docs": {},
       "errors": [
         {
@@ -968,9 +950,7 @@
       "method": "get",
       "name": {
         "role": "operation",
-        "segments": [
-          "health"
-        ]
+        "segments": ["health"]
       },
       "origin": {
         "layer": "api",
@@ -1028,9 +1008,7 @@
         "reason": "Anyone may call this api: it has no accounts."
       },
       "bindings": [],
-      "callerKinds": [
-        "anonymous"
-      ],
+      "callerKinds": ["anonymous"],
       "docs": {},
       "errors": [
         {
@@ -1107,10 +1085,7 @@
       "method": "get",
       "name": {
         "role": "operation",
-        "segments": [
-          "list",
-          "notes"
-        ]
+        "segments": ["list", "notes"]
       },
       "op": "list",
       "origin": {
@@ -1246,9 +1221,7 @@
   "pagings": {
     "jsonapiPages": {
       "absent": "omit",
-      "handlerResult": [
-        "total"
-      ],
+      "handlerResult": ["total"],
       "id": "jsonapiPages",
       "origin": {
         "layer": "pack:@seampact/pack-jsonapi",
@@ -1454,9 +1427,7 @@
   "scalars": {},
   "schemas": {
     "ApiPayloadTooLargeParams": {
-      "directions": [
-        "output"
-      ],
+      "directions": ["output"],
       "docs": {},
       "examples": [],
       "extensions": {},
@@ -1464,12 +1435,7 @@
       "kind": "object",
       "name": {
         "role": "params",
-        "segments": [
-          "api",
-          "payload",
-          "too",
-          "large"
-        ]
+        "segments": ["api", "payload", "too", "large"]
       },
       "origin": {
         "layer": "core",
@@ -1499,9 +1465,7 @@
       ]
     },
     "ApiSchemaInvalidIssue": {
-      "directions": [
-        "output"
-      ],
+      "directions": ["output"],
       "docs": {},
       "examples": [],
       "extensions": {},
@@ -1509,12 +1473,7 @@
       "kind": "object",
       "name": {
         "role": "schema",
-        "segments": [
-          "api",
-          "schema",
-          "invalid",
-          "issue"
-        ]
+        "segments": ["api", "schema", "invalid", "issue"]
       },
       "origin": {
         "layer": "core",
@@ -1583,9 +1542,7 @@
       ]
     },
     "ApiSchemaInvalidParams": {
-      "directions": [
-        "output"
-      ],
+      "directions": ["output"],
       "docs": {},
       "examples": [],
       "extensions": {},
@@ -1593,11 +1550,7 @@
       "kind": "object",
       "name": {
         "role": "params",
-        "segments": [
-          "api",
-          "schema",
-          "invalid"
-        ]
+        "segments": ["api", "schema", "invalid"]
       },
       "origin": {
         "layer": "core",
@@ -1627,9 +1580,7 @@
       ]
     },
     "CreateNote": {
-      "directions": [
-        "input"
-      ],
+      "directions": ["input"],
       "docs": {},
       "examples": [],
       "extensions": {},
@@ -1637,10 +1588,7 @@
       "kind": "object",
       "name": {
         "role": "schema",
-        "segments": [
-          "create",
-          "note"
-        ]
+        "segments": ["create", "note"]
       },
       "origin": {
         "layer": "api",
@@ -1671,9 +1619,7 @@
       ]
     },
     "Health": {
-      "directions": [
-        "output"
-      ],
+      "directions": ["output"],
       "docs": {},
       "examples": [],
       "extensions": {},
@@ -1681,9 +1627,7 @@
       "kind": "object",
       "name": {
         "role": "schema",
-        "segments": [
-          "health"
-        ]
+        "segments": ["health"]
       },
       "origin": {
         "layer": "api",
@@ -1711,9 +1655,7 @@
       ]
     },
     "Note": {
-      "directions": [
-        "output"
-      ],
+      "directions": ["output"],
       "docs": {},
       "examples": [],
       "extensions": {},
@@ -1721,9 +1663,7 @@
       "kind": "object",
       "name": {
         "role": "schema",
-        "segments": [
-          "note"
-        ]
+        "segments": ["note"]
       },
       "origin": {
         "layer": "api",
