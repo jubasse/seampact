@@ -12,6 +12,7 @@ use crate::emit_context::{EmitContext, refuse_inconsistent, refuse_not_emitted, 
 use crate::ir_text::value_source_text;
 use crate::json_value::{copy_optional, optional_integer, optional_text, set_defined};
 use crate::parameters::ParameterPlace;
+use crate::record_slots::{RecordSlotNames, add_record_slots};
 use crate::templates::{SlotSchemas, SlotValue, template_schema};
 use crate::{ExtensionName, OpenApiError};
 
@@ -269,8 +270,16 @@ pub(crate) fn page_body_schema(
         slots.insert(slot.clone(), value.clone());
     }
 
-    // Inside `$each` over the records: the record and its member URL (`$itemId` and `$itemFields` wait for a consumer).
+    // Inside `$each` over the records: the record, its id and fields, and its member URL.
     let mut element = slots.clone();
+
+    add_record_slots(
+        context,
+        &mut element,
+        RecordSlotNames::Element,
+        operation,
+        item_use,
+    )?;
 
     element.insert(ITEM_SLOT.to_owned(), SlotValue::always(item_schema.clone()));
     element.insert(

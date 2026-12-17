@@ -44,7 +44,7 @@ src/responses.rs#payload_schema_of	packages/core/openapi/src/responses.ts#payloa
 src/responses.rs#success_response	packages/core/openapi/src/responses.ts#successResponse
 src/errors.rs#retry_headers	packages/core/openapi/src/errors.ts#retryHeaders
 src/errors.rs#error_item	packages/core/openapi/src/errors.ts#errorItem
-src/errors.rs#error_code_reference	packages/core/openapi/src/errors.ts#errorCodeReference
+src/errors.rs#error_code_schema	packages/core/openapi/src/errors.ts#errorCodeReference
 src/templates.rs#members_writing_slot	packages/core/openapi/src/templates.ts#membersWritingSlot
 src/templates.rs#member_name_of	packages/core/openapi/src/templates.ts#memberNameOf
 src/operation_marks.rs#write_deprecation	packages/core/openapi/src/operation-marks.ts#writeDeprecation

@@ -57,8 +57,10 @@ pub(crate) struct EmitContext<'ir> {
     pub(crate) pending_components: VecDeque<ComponentRequest<'ir>>,
     /// The security schemes the operations name.
     pub(crate) security_schemes: IndexSet<SchemeId>,
-    /// The format each error code component is written in; one document holds one body per code.
-    pub(crate) error_code_formats: IndexMap<String, String>,
+    /// The formats each error code is answered in across the document's operations.
+    pub(crate) error_code_formats: IndexMap<String, IndexSet<String>>,
+    /// The format most of the document's operations use, whose body the error code components hold.
+    pub(crate) document_format: Option<String>,
 }
 
 /// An empty context for one document of `ir`.
@@ -74,6 +76,7 @@ pub(crate) fn create_emit_context<'ir>(
         pending_components: VecDeque::new(),
         security_schemes: IndexSet::new(),
         error_code_formats: IndexMap::new(),
+        document_format: None,
     }
 }
 
@@ -185,12 +188,23 @@ pub(crate) fn refuse_inconsistent(
 /// An IR of the golden fixtures, for the tests of the modules that need a context.
 #[cfg(test)]
 pub(crate) fn fixture_ir() -> Result<ContractIr, Box<dyn std::error::Error>> {
+    fixture_ir_edited(|_| {})
+}
+
+/// The same IR with its JSON document edited first.
+#[cfg(test)]
+pub(crate) fn fixture_ir_edited(
+    edit: impl FnOnce(&mut serde_json::Value),
+) -> Result<ContractIr, Box<dyn std::error::Error>> {
     let path = concat!(
         env!("CARGO_MANIFEST_DIR"),
         "/../../fixtures/expected/golden/every-default/contract/ir/ledger.json"
     );
+    let mut document: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(path)?)?;
 
-    Ok(ContractIr::from_json_text(&std::fs::read_to_string(path)?)?)
+    edit(&mut document);
+
+    Ok(ContractIr::from_json_text(&document.to_string())?)
 }
 
 #[cfg(test)]

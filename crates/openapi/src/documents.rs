@@ -16,7 +16,7 @@ use crate::emit_context::{
     EmitContext, create_emit_context, refuse_inconsistent, refuse_unknown,
     write_consumer_extensions, write_extension,
 };
-use crate::errors::error_responses;
+use crate::errors::{error_code_formats_of, error_responses};
 use crate::examples::{ExampleSet, collect_examples};
 use crate::json_value::{optional_text, set_defined};
 use crate::operation_marks::write_operation_marks;
@@ -206,6 +206,11 @@ fn build_document(
         .map(|entry| entry.operation.format.as_str())
         .collect();
     let document_format = most_used_format(&formats);
+
+    context.error_code_formats =
+        error_code_formats_of(selected.iter().map(|entry| entry.operation));
+    context.document_format = document_format.map(str::to_owned);
+
     let paths = paths_object(context, &selected, document_format)?;
     let schemas = drain_schema_components(context)?;
     let security_schemes = security_schemes_component(context);
@@ -546,7 +551,7 @@ fn responses_object<'ir>(
     location: &IrLocation,
 ) -> Result<JsonObject, OpenApiError> {
     let mut success = success_responses(context, operation, examples, location)?;
-    let mut errors = error_responses(context, operation, location);
+    let mut errors = error_responses(context, operation, location)?;
     let statuses: BTreeSet<i64> = success.keys().chain(errors.keys()).copied().collect();
     let mut responses = JsonObject::new();
 

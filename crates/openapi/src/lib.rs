@@ -22,6 +22,7 @@ mod operation_marks;
 mod paging;
 mod parameters;
 mod prefix_document;
+mod record_slots;
 mod responses;
 mod rights;
 mod schemas;
