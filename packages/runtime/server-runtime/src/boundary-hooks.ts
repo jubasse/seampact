@@ -11,7 +11,7 @@ import type {
   ResolveScopeHook,
   ResolveScopeRequest,
 } from "@seampact/hooks";
-import { ContractError, unexpectedError } from "./contract-error.js";
+import { unexpectedError } from "./contract-error.js";
 import type { ContractApi, ContractRoute } from "./contract-route.js";
 import { runtimeLogOf } from "./runtime-logger.js";
 
@@ -80,7 +80,10 @@ export function resolvedHooks(registered: RegisteredHooks | undefined): Boundary
 /** How the framework placement recognizes its own denial exceptions thrown inside a decide hook. */
 export type FrameworkDenialTest = (error: unknown) => boolean;
 
-/** One hook's answer, or the exception it threw or rejected with. */
+/**
+ * One hook's answer, or the exception it threw or rejected with. A framework denial thrown inside a decide hook
+ * answers the denial `{ deny: { code } }` of the first declared code, as a decider that returned it would.
+ */
 export async function callHook<Result>(
   call: () => Result | Promise<Result>,
   failure: {
@@ -89,12 +92,12 @@ export async function callHook<Result>(
     /** The first declared denial code, answered for a framework denial thrown inside a decide hook. */
     readonly denialCode?: string;
   },
-): Promise<Result> {
+): Promise<Result | { readonly deny: { readonly code: string } }> {
   try {
     return await call();
   } catch (error) {
     if (failure.denialCode !== undefined && failure.isFrameworkDenial(error)) {
-      throw new ContractError(failure.denialCode);
+      return { deny: { code: failure.denialCode } };
     }
 
     throw unexpectedError(failure.route, error);

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { authorizeRequest, type CheckState } from "./access-checks.js";
+import { authorizeRequest, type CheckState, decide } from "./access-checks.js";
 import { type RegisteredHooks, resolvedHooks } from "./boundary-hooks.js";
 import { ContractError } from "./contract-error.js";
 import type { ContractApi, ContractRoute } from "./contract-route.js";
@@ -147,6 +147,36 @@ describe("a hook that fails", () => {
     });
 
     expect((await refusalOf(state)).code).toBe(FORBIDDEN_CODE);
+  });
+
+  test("a framework denial thrown inside a decide hook for an output field is a denial, not a failure", async () => {
+    const state = stateFor(REQUIRE_RIGHT, {
+      deciders: [
+        {
+          names: "all",
+          decider: {
+            decide: () => {
+              throw new RangeError("the framework's own denial");
+            },
+          },
+        },
+      ],
+    });
+
+    const denial = await decide(
+      state,
+      { principal: null, scopes: [] },
+      {
+        kind: "right",
+        name: "tasks.seeEffort",
+        errors: [FORBIDDEN_CODE],
+        purpose: { kind: "field", pointer: "/effort", direction: "output" },
+        holder: {},
+      },
+    );
+
+    expect(denial).toMatchObject({ code: FORBIDDEN_CODE });
+    expect(denial?.unexpectedCause).toBeUndefined();
   });
 
   test("a framework denial thrown inside an authenticate hook is still a 500", async () => {
