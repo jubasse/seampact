@@ -1,4 +1,4 @@
-// The shared runtime of the generated Node and Web-standard server boundaries (ADR 0025): the 33 framework-neutral
+// The shared runtime of the generated Node and Web-standard server boundaries (ADR 0025): the 34 framework-neutral
 // modules at this root export, the transport modules at `/node` and `/web`, and one placement per framework at
 // `/express`, `/fastify`, `/nestjs`, `/adonis` and `/hono`. Every api of an app shares it; what must tell two apis
 // apart is keyed by the api's route table or generated per api.
@@ -26,6 +26,7 @@ export * from "./input-rules.js";
 export * from "./outgoing-verdict.js";
 export * from "./page-reply.js";
 export * from "./plain-object.js";
+export * from "./record-loaders.js";
 export * from "./replay-retention.js";
 export * from "./reply-headers.js";
 export * from "./retry-after.js";

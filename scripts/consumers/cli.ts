@@ -132,7 +132,7 @@ function runConsumer({ target, validators, targetOptions, pack, directory }: Run
   const tarballs = packPackages(REPOSITORY_ROOT, join(directory, VENDOR_DIRECTORY));
 
   runLocalStep("list the tarballs in the consumer's package.json", () =>
-    useTarballs(directory, tarballs),
+    useTarballs(directory, tarballs, target),
   );
 
   runStep({

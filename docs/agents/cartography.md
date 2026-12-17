@@ -8,6 +8,7 @@ The workspace packages, the compiler stages and one line per source directory, t
 
 | Package | Directory | Role | Description |
 |---|---|---|---|
+| `@seampact/nestjs-casl` | `packages/adapters/nestjs-casl` | adapter | A decide hook for seampact-generated NestJS servers that answers rights and field rights with CASL abilities. |
 | `@seampact/cli` | `packages/core/cli` | core | The seampact command: compile a YAML API contract and generate typed server code, validators, OpenAPI and clients, then check them in CI. |
 | `@seampact/codegen-core` | `packages/core/codegen-core` | core | The API the seampact code generators are written against, for writing your own generator. |
 | `@seampact/compiler` | `packages/core/compiler` | core | Compiles a seampact YAML API contract into the IR the generators read, reporting errors with file, line and column. |
@@ -76,6 +77,10 @@ In pipeline order (ADR 0006 section 1).
 | finalize | `packages/core/compiler/src/finalize` |
 
 ## Source directories
+
+### `@seampact/nestjs-casl`
+
+- `packages/adapters/nestjs-casl/src`: The optional CASL adapter of the hooks: a decide hook that answers the rights and field rights of a seampact api with CASL abilities, for NestJS servers.
 
 ### `@seampact/cli`
 
@@ -153,7 +158,7 @@ In pipeline order (ADR 0006 section 1).
 
 ### `@seampact/server-runtime`
 
-- `packages/runtime/server-runtime/src`: The shared runtime of the generated Node and Web-standard server boundaries (ADR 0025): the 33 framework-neutral modules at this root export, the transport modules at `/node` and `/web`, and one placement per framework at `/express`, `/fastify`, `/nestjs`, `/adonis` and `/hono`.
+- `packages/runtime/server-runtime/src`: The shared runtime of the generated Node and Web-standard server boundaries (ADR 0025): the 34 framework-neutral modules at this root export, the transport modules at `/node` and `/web`, and one placement per framework at `/express`, `/fastify`, `/nestjs`, `/adonis` and `/hono`.
 
 ### `@seampact/signed-webhooks`
 

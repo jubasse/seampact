@@ -31,8 +31,12 @@ export const PACKED_PACKAGES: readonly string[] = [
   "packages/targets/codegen-adonis",
   "packages/runtime/signed-webhooks",
   "packages/runtime/idempotency-memory",
+  "packages/adapters/nestjs-casl",
   "packages/tools/http-suite",
 ];
+
+// The adapters among them: a consumer lists one as a dependency only when the consumer is the adapter's own.
+export const ADAPTER_PACKAGES: readonly string[] = ["@seampact/nestjs-casl"];
 
 export const BUILD_CONFIG = "tsconfig.build.json";
 

@@ -100,6 +100,7 @@ import { handlerReply } from "./handler-reply.js";
 import { beginIdempotency } from "./idempotency.js";
 import { checkRestrictedInput, validateRequestInput } from "./input-checks.js";
 import { type InputRuleSets, inputRulesProblems, runInputRules } from "./input-rules.js";
+import { LOADERS_OPTION, type RecordLoaders, recordLoadersProblems } from "./record-loaders.js";
 import { nestRuntimeLogger } from "./nestjs-logger.js";
 import { everyRouteHandler, expressRouteListing, routeEntries } from "./node-express-routes.js";
 import { installOutgoingCheck } from "./node-outgoing-check.js";
@@ -168,6 +169,12 @@ export interface SeampactModuleOptions<InputRules = InputRuleSets> {
    * boot, `warn` logs them once, for a test module that holds some controllers only; their routes answer the api's 404.
    */
   readonly unboundOperations?: UnboundOperations;
+  /**
+   * The record of a resource, loaded by id before a route check and handed to the decider as `subject.record`, so a
+   * right can depend on the record (an own-record condition). Keyed by the type of the right's subject; a resource
+   * without a loader is checked with its id only.
+   */
+  readonly loaders?: RecordLoaders;
 }
 
 /** The value of the `unboundOperations` option of `SeampactModule.forRoot`. */
@@ -279,6 +286,7 @@ type InputPart = "path" | "query" | "headers" | "body";
 interface RequestSettings {
   readonly responses: ResponsesMode;
   readonly bodyValidation: boolean;
+  readonly loaders?: RecordLoaders;
 }
 
 interface OperationMetadata {
@@ -330,6 +338,7 @@ const MODULE_OPTION_NAMES: readonly string[] = [
   BODY_VALIDATION_OPTION,
   UNBOUND_OPERATIONS_OPTION,
   INPUT_RULES_OPTION,
+  LOADERS_OPTION,
 ];
 const UNBOUND_OPERATIONS_VALUES: readonly unknown[] = [
   "error",
@@ -456,6 +465,7 @@ function checkState(context: BoundaryContext, request: ExpressRequest): CheckSta
     hooks: context.hooks,
     isFrameworkDenial,
     fixes: NEST_FIXES,
+    ...(context.loaders === undefined ? {} : { loaders: context.loaders }),
   };
 }
 
@@ -535,6 +545,7 @@ export function createNestBoundary<Hooks extends RegisteredHooks, InputRules = I
         pathParams: matched.pathParams,
         hooks,
         bodyValidation: settings.bodyValidation,
+        ...(settings.loaders === undefined ? {} : { loaders: settings.loaders }),
         mode: settings.responses,
         boundaryWriting: false,
       };
@@ -580,6 +591,7 @@ export function createNestBoundary<Hooks extends RegisteredHooks, InputRules = I
     return {
       responses: moduleOptions.responses ?? options.responses,
       bodyValidation: moduleOptions.bodyValidation ?? options.bodyValidation,
+      ...(moduleOptions.loaders === undefined ? {} : { loaders: moduleOptions.loaders }),
     };
   }
 
@@ -2006,6 +2018,7 @@ function moduleOptionsProblems(moduleOptions: unknown): BootProblem[] {
     ...responsesProblems(moduleOptions[RESPONSES_OPTION]),
     ...bodyValidationProblems(moduleOptions[BODY_VALIDATION_OPTION]),
     ...unboundOperationsProblems(moduleOptions[UNBOUND_OPERATIONS_OPTION]),
+    ...recordLoadersProblems(moduleOptions[LOADERS_OPTION]),
   ];
 }
 

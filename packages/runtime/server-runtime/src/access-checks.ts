@@ -37,6 +37,7 @@ import {
   validateRequest,
 } from "./input-issues.js";
 import { isPlainObject } from "./plain-object.js";
+import type { RecordLoaders } from "./record-loaders.js";
 import { sha256Hex } from "./sha256.js";
 import { parseSignatureHeader } from "./signature-header.js";
 import type { PlatformFixes } from "./transport-checks.js";
@@ -52,6 +53,8 @@ export interface CheckState {
   readonly hooks: BoundaryHooks;
   readonly isFrameworkDenial: FrameworkDenialTest;
   readonly fixes: PlatformFixes;
+  /** The record loaders the app registered, by resource type. */
+  readonly loaders?: RecordLoaders;
 }
 
 /**
@@ -485,7 +488,7 @@ export async function decide(
     name: question.name,
     ...(question.params === undefined ? {} : { params: question.params }),
     principal: grant.principal ?? null,
-    ...subjectMember(state, grant, question),
+    ...(await subjectMember(state, grant, question)),
     scopes: grant.scopes,
     ...(question.proof === undefined ? {} : { proof: question.proof.value }),
     ...(question.bucket === undefined
@@ -507,22 +510,51 @@ export async function decide(
   return denialOf(state.route, decision, question.errors);
 }
 
-function subjectMember(
+async function subjectMember(
   state: CheckState,
   grant: AccessGrant,
   question: DecideQuestion,
-): { subject?: SubjectRef } {
+): Promise<{ subject?: SubjectRef }> {
   if (question.subject === undefined) return {};
 
   const id = sourceValue(state, question.subject.source, grant, question);
+  const record = question.holder ?? (await loadedRecord(state, grant, question.subject.type, id));
 
   return {
     subject: {
       type: question.subject.type,
       id,
-      ...(question.holder === undefined ? {} : { record: question.holder }),
+      ...(record === undefined ? {} : { record }),
     },
   };
+}
+
+// The record a loader registered for the resource answers; none registered or none found leaves the id alone.
+async function loadedRecord(
+  state: CheckState,
+  grant: AccessGrant,
+  type: string,
+  id: unknown,
+): Promise<unknown> {
+  const loader =
+    state.loaders !== undefined && Object.hasOwn(state.loaders, type)
+      ? state.loaders[type]
+      : undefined;
+
+  if (loader === undefined || id === undefined || id === null) return undefined;
+
+  const record: unknown = await callHook(
+    () =>
+      loader(id, {
+        principal: grant.principal,
+        scopes: grant.scopes,
+        operation: operationRef(state),
+        request: requestView(state),
+      }),
+    { route: state.route, isFrameworkDenial: state.isFrameworkDenial },
+  );
+
+  return record === null ? undefined : record;
 }
 
 async function throttleBucket(

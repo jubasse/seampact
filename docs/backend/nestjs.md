@@ -202,6 +202,36 @@ Authenticate, decide, scope resolver, idempotency store and unexpected-error lis
 
 Call your guard logic from a decide hook and let it throw `UnauthorizedException` or `ForbiddenException`: seampact answers the right's first declared denial code. See [Use your framework's own auth](node-hooks.md#use-your-frameworks-own-auth).
 
+### Answer rights with CASL
+
+`@seampact/nestjs-casl` is an optional decide hook that answers rights with [CASL](https://casl.js.org) abilities. Install it with `@casl/ability` 7, and give it a function that builds the ability of the principal (`null` for an anonymous caller):
+
+```ts
+import { createCaslDecider } from "@seampact/nestjs-casl";
+
+const caslDecider = createCaslDecider({
+  abilityFor: (request) => abilityOf(request.principal),
+  rights: { "tasks.archive": { action: "update" } },
+});
+
+NotesNest.SeampactModule.forRoot(
+  {
+    ...notesHooks(),
+    deciders: [
+      { names: ["tasks.read", "tasks.update", "tasks.seeEffort"], decider: caslDecider },
+      { names: "all", decider: ruleDecider },
+    ],
+  },
+  { loaders: { task: (id) => tasks.findById(String(id)) } },
+);
+```
+
+- A right `<resource>.<action>` asks CASL for the action on the right's subject type, or on the resource when the right has no subject. `rights` overrides the action or the subject type of one right name; a right that is not `<resource>.<action>` and has no entry stops with a message naming it.
+- A refusal answers the right's first declared denial code, as for NestJS's own `ForbiddenException`.
+- A restricted field is checked with CASL's `permittedFieldsOf`, so a rule listing fields allows those only.
+- A loader registered under a subject type loads the record before the route check and hands it to the ability as the subject, so conditions such as `{ ownerId: userId }` work. Without a loader, CASL sees the type alone and a conditioned rule allows.
+- Rules (throttles, proofs) are not CASL questions: give them another decider, as above.
+
 ## Options
 
 Set these in `options:` of the `server` entry.
@@ -216,12 +246,13 @@ Set these in `options:` of the `server` entry.
 
 Every option of this target is in the [config reference](../configuration/reference.md#codegen-nestjs). Entry keys shared by the Node servers: [`mount`](../configuration/reference.md#mount), [`frameworkRoutes`](../configuration/reference.md#framework-routes) and the [boot check](../configuration/reference.md#boot-check).
 
-`forRoot(hooks, { logger, responses, bodyValidation, unboundOperations, inputRules })` changes some of these at startup, for example `forRoot(notesHooks(), { bodyValidation: process.env.NODE_ENV !== "production" })`. A `responses()` decorator on a controller or a method still wins. A wrong value stops the app at boot.
+`forRoot(hooks, { logger, responses, bodyValidation, unboundOperations, inputRules, loaders })` changes some of these at startup, for example `forRoot(notesHooks(), { bodyValidation: process.env.NODE_ENV !== "production" })`. A `responses()` decorator on a controller or a method still wins. A wrong value stops the app at boot.
 
 - `logger` takes `warn` and `error` functions. By default seampact writes through NestJS's `Logger` under the context `Seampact:<api>`, so `app.useLogger(...)` applies.
 - `bodyValidation: true` needs the validators generated with the target option `bodyValidation: true`.
 - `unboundOperations: "warn"` is for tests (below).
 - `inputRules` takes your own rules (below).
+- `loaders` registers a record loader per resource (see [Answer rights with CASL](#answer-rights-with-casl)).
 
 ## Add your own rules
 
