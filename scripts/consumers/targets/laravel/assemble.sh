@@ -1,13 +1,15 @@
 #!/bin/sh
 # Assembles the Laravel consumer in <work>: `assemble.sh <work> <bundled>
-# [allow-listed|route-check-off|hook-check-off|pack-laravel]` copies the app into <work>/app (or <work>/app-<variant>
-# for a boot variant's app, built from `seampact.<variant>.config.yaml`, or <work>/app-pack-laravel, whose paged
-# lists answer Laravel's paginators from `pack-laravel/app`), points its path repositories at the repository's php/
-# packages, and points its contract at the bundle that `bundle.sh` wrote to
-# <bundled> (for pack-laravel, the bundle of fixtures/golden/pack-laravel/contract), committed into the local git
-# repository <work>/contract-repo (<work>/contract-repo-pack-laravel) with the tag v1.0.0. The `input-rules` case's
-# contract, which a config lists as its `inputRules` source, is the bundle `bundle.sh` wrote to the `input-rules`
-# directory beside <bundled>, committed the same way into <work>/contract-repo-input-rules. The app directory is new.
+# [allow-listed|route-check-off|hook-check-off|pack-laravel|laravel-spatie]` copies the app into <work>/app (or
+# <work>/app-<variant> for a boot variant's app, built from `seampact.<variant>.config.yaml`, or <work>/app-pack-laravel,
+# whose paged lists answer Laravel's paginators from `pack-laravel/app`, or <work>/app-laravel-spatie, the default app
+# with `seampact/laravel-spatie` and spatie/laravel-permission installed and the overlay of `../laravel-spatie`),
+# points its path repositories at the repository's php/ packages, and points its contract at the bundle that
+# `bundle.sh` wrote to <bundled> (for pack-laravel, the bundle of fixtures/golden/pack-laravel/contract), committed
+# into the local git repository <work>/contract-repo (<work>/contract-repo-pack-laravel) with the tag v1.0.0. The
+# `input-rules` case's contract, which a config lists as its `inputRules` source, is the bundle `bundle.sh` wrote to
+# the `input-rules` directory beside <bundled>, committed the same way into <work>/contract-repo-input-rules. The app
+# directory is new.
 set -eu
 
 work="$1"
@@ -25,7 +27,8 @@ case "$variant" in
   "") app="$work/app"; config="seampact.config.yaml" ;;
   allow-listed | route-check-off | hook-check-off) app="$work/app-$variant"; config="seampact.$variant.config.yaml" ;;
   pack-laravel) app="$work/app-pack-laravel"; config="seampact.config.yaml"; contract_repo="$work/contract-repo-pack-laravel" ;;
-  *) echo "usage: assemble.sh <work> <bundled> [allow-listed|route-check-off|hook-check-off|pack-laravel]" >&2; exit 1 ;;
+  laravel-spatie) app="$work/app-laravel-spatie"; config="seampact.config.yaml" ;;
+  *) echo "usage: assemble.sh <work> <bundled> [allow-listed|route-check-off|hook-check-off|pack-laravel|laravel-spatie]" >&2; exit 1 ;;
 esac
 
 if [ -e "$app" ]; then
@@ -62,6 +65,21 @@ mkdir -p "$app/bootstrap/cache" "$app/storage/logs" "$app/storage/framework/cach
 
 sed -e "s#\"\.\./\.\./php/suite\"#\"$suite_package\"#" -e "s#\"\.\./\.\./\.\./\.\./php/#\"$repo/php/#" "$app/composer.json" > "$app/composer.json.new"
 mv "$app/composer.json.new" "$app/composer.json"
+
+# The adapter's overlay: its models, provider and migrations, the provider listed before the suite's, and the packages
+# the adapter and spatie need, added by Composer so the manifest is not merged by hand.
+if [ "$variant" = "laravel-spatie" ]; then
+  overlay="$here/../laravel-spatie"
+  cp -R "$overlay/app/." "$app/app/"
+  cp -R "$overlay/database" "$app/"
+  awk '$0 == "    App\\Providers\\SuiteServiceProvider::class," { print "    App\\Spatie\\SpatieAdapterServiceProvider::class," } { print }' "$app/bootstrap/providers.php" > "$app/bootstrap/providers.php.new"
+  mv "$app/bootstrap/providers.php.new" "$app/bootstrap/providers.php"
+  (
+    cd "$app"
+    composer config repositories.laravel-spatie --json "{\"type\":\"path\",\"url\":\"$repo/php/laravel-spatie\",\"options\":{\"symlink\":false,\"versions\":{\"seampact/laravel-spatie\":\"dev-develop\"}}}" --no-interaction
+    composer require --no-update --no-interaction seampact/laravel-spatie:dev-develop spatie/laravel-permission:^8.0
+  )
+fi
 
 integrity=$(cat "$bundled/integrity")
 "$here/../spring-boot/contract-source.sh" "$app" \
