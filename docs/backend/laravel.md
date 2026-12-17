@@ -206,6 +206,35 @@ Gate::define('notes.update', [NotePolicy::class, 'update']);
 - The arguments are the subject first, then the other scopes, then the request. A scope is the value its resolver loaded: load the model in the resolver and the Policy receives it. A scope with no loaded value arrives as its `SubjectRef` or `ResolvedScope`, never as the raw id, so a client cannot pick the Policy.
 - A denial answers the right's first denial code, as `Gate::authorize()` in a decider does. `Response::denyAsNotFound()` answers the operation's `notFound` code when the operation declares one, else the first denial code.
 
+#### Answer rights with spatie/laravel-permission
+
+`seampact/laravel-spatie` is an optional decider that answers rights with [spatie/laravel-permission](https://spatie.be/docs/laravel-permission) through the Gate. Install it beside `spatie/laravel-permission` 8, give it the rights it answers and a function that returns the Eloquent user (using `HasRoles`) of the request's principal, and tag it:
+
+```php
+use Seampact\LaravelSpatie\PermissionMapping;
+use Seampact\LaravelSpatie\SpatieDecider;
+use Seampact\LaravelSpatie\SpatieDeciderOptions;
+
+$this->app->singleton(SpatieDecider::class, fn ($app) => new SpatieDecider(
+    $app->make(Gate::class),
+    $app->make(PermissionRegistrar::class),
+    $app->make(Repository::class),
+    new SpatieDeciderOptions(
+        rights: ['notes.read', 'notes.update', 'notes.seeDraft'],
+        userFor: fn (RequirementRequest $request) => User::findOrFail($request->principal()?->userId),
+        permissions: new PermissionMapping(['notes.seeDraft' => ['field' => 'notes.read']]),
+        teamScope: 'workspace',
+    ),
+));
+$this->app->tag([SpatieDecider::class], NotesSeampactServiceProvider::DECIDERS_TAG);
+```
+
+- A right asks the permission of the same name, or the one `permissions` maps it to. A field or a sort key asks the route right's permission unless its entry has a `field` or `sortKey` name.
+- `userFor` is required: the generated principal is never the model, and no guard user is read in its place. For an anonymous caller (`null` principal) it throws `AuthorizationException`, or returns a user without permissions.
+- `teamScope` names the scope whose id is spatie's permission team: the decider sets it before each decision and drops the user's cached `roles` and `permissions`, so a user checked in two teams in one process answers each team's own grant. A right without that scope sets no team. Set it only with `permission.teams` on; the decider stops at boot with a message naming the scope otherwise. Without `teamScope`, permissions are global, so keep `permission.teams` off.
+- A denial throws `AuthorizationException`: the right's first denial code, as with `GateDecider`.
+- Rules (throttles, proofs) are not permissions: give them another decider, as the `rights` list does here.
+
 ## Add your own rules
 
 Your own rules, such as "the end comes after the start", are written in Laravel's validation syntax: see [Add your own rules](../types-and-validation/laravel-rules.md#add-your-own-rules).

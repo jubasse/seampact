@@ -423,6 +423,7 @@ In pipeline order (ADR 0006 section 1).
 - `php/hooks`: seampact/hooks
 - `php/ir`: seampact/ir
 - `php/laravel`: seampact/laravel
+- `php/laravel-spatie`: seampact/laravel-spatie
 - `php/signed-webhooks`: seampact/signed-webhooks
 - `php/symfony`: seampact/symfony
 
