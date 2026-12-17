@@ -1,0 +1,1 @@
+The Pint check of the Laravel target: `check.ts` generates three Laravel cases with the Rust binary and runs `pint --test` with the default `laravel` preset on what it wrote; run it as its header says, with Pint 1.32 installed by `composer require --dev laravel/pint:~1.32.0`.

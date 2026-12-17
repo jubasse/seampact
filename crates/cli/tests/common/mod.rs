@@ -1,7 +1,6 @@
 // The streams and environment a test runs a command line with.
 
 use std::ffi::OsString;
-use std::fs;
 
 use camino::{Utf8Path, Utf8PathBuf};
 use seampact_cli::{CliError, run_command};
@@ -78,22 +77,4 @@ pub fn empty_directory() -> Result<(tempfile::TempDir, Utf8PathBuf), Box<dyn std
         .map_err(|path| format!("not a UTF-8 path: {}", path.display()))?;
 
     Ok((guard, path))
-}
-
-/// Copies the directory `from` and everything below it to `to`.
-pub fn copy_directory(from: &Utf8Path, to: &Utf8Path) -> TestResult {
-    fs::create_dir_all(to)?;
-
-    for entry in from.read_dir_utf8()? {
-        let entry = entry?;
-        let target = to.join(entry.file_name());
-
-        if entry.file_type()?.is_dir() {
-            copy_directory(entry.path(), &target)?;
-        } else {
-            fs::copy(entry.path(), target)?;
-        }
-    }
-
-    Ok(())
 }

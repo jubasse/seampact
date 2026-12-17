@@ -12,7 +12,7 @@ use camino::{Utf8Path, Utf8PathBuf};
 
 mod common;
 
-use common::{TestResult, copy_directory, empty_directory, run};
+use common::{TestResult, empty_directory, run};
 
 const FIXTURE: &str = concat!(
     env!("CARGO_MANIFEST_DIR"),
@@ -29,6 +29,23 @@ const GENERATED_DIRECTORY: &str = "Generated";
 const VERSION_PLACEHOLDER: &str = "{version}";
 
 type FileTexts = BTreeMap<String, String>;
+
+fn copy_directory(from: &Utf8Path, to: &Utf8Path) -> TestResult {
+    fs::create_dir_all(to)?;
+
+    for entry in from.read_dir_utf8()? {
+        let entry = entry?;
+        let target = to.join(entry.file_name());
+
+        if entry.file_type()?.is_dir() {
+            copy_directory(entry.path(), &target)?;
+        } else {
+            fs::copy(entry.path(), target)?;
+        }
+    }
+
+    Ok(())
+}
 
 // Every file under `directory`, keyed by its path below `base`; the generator's version is a
 // placeholder so a release stamp moves nothing, and the manifests (which hash the version) are left.
