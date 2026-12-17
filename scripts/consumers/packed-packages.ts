@@ -31,6 +31,7 @@ export const PACKED_PACKAGES: readonly string[] = [
   "packages/targets/codegen-adonis",
   "packages/runtime/signed-webhooks",
   "packages/runtime/idempotency-memory",
+  "packages/adapters/nestjs-casl",
   "packages/tools/http-suite",
 ];
 
