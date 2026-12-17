@@ -161,6 +161,7 @@ The shared Node server options, and:
 | `responses` | `strict` or `warn`. Replaces the generated mode. |
 | `bodyValidation` | `true` or `false`. Needs the validators generated with the target option `bodyValidation`. |
 | `unboundOperations` | `error` or `warn`. `warn` lets an app boot with a route that has no controller method, for tests. |
+| `loaders` | An object of functions by subject type: `(id, context) => record`. The record reaches the decide hook as `subject.record`. |
 
 Guide: [NestJS](../backend/nestjs.md).
 
