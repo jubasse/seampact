@@ -177,6 +177,12 @@ fn push_declaration(lines: &mut Lines<'_>, declaration: &Declaration, depth: usi
     let header = declaration_header(declaration, rules);
     let body_depth = depth + 1;
 
+    if rules.follows_pint() && declaration.members.is_empty() {
+        lines.push(depth, &format!("{header} {{}}"));
+
+        return;
+    }
+
     open_block(lines, &header, rules.declaration_blocks, depth);
 
     let members = &declaration.members;
@@ -347,9 +353,11 @@ fn push_members(
             Member::Declaration(nested) => push_declaration(lines, nested, depth),
         }
 
-        if is_property_run
-            && !is_one_line_property_after_one_line_property(lines, first_line_of_member, depth)
-        {
+        // Pint separates every property and constant from the one before it.
+        let keeps_one_liners_together = !lines.rules().follows_pint()
+            && is_one_line_property_after_one_line_property(lines, first_line_of_member, depth);
+
+        if is_property_run && !keeps_one_liners_together {
             lines.insert_blank(first_line_of_member);
         }
 
@@ -504,6 +512,12 @@ fn push_method(lines: &mut Lines<'_>, owner: Option<&str>, method: &Method, dept
 
         return;
     };
+
+    if rules.follows_pint() && body.is_empty() {
+        lines.push(depth, &format!("{header} {{}}"));
+
+        return;
+    }
 
     open_block(lines, &header, rules.declaration_blocks, depth);
 

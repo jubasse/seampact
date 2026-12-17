@@ -177,6 +177,7 @@ fn generate_api(
         version: metadata.version,
         short_id: metadata.id.as_str(),
         api_id: planned_api.ir.api.id.as_str(),
+        style: metadata.code_style,
     };
     let files = match check_generated_paths(generated.files)
         .and_then(|checked| finish_files(checked, &header))

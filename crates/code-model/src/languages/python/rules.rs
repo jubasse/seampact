@@ -1,6 +1,6 @@
 //! Python as the 1.x `printer.py` writes it for ruff: 4 spaces within 120 columns.
 
-use seampact_target::CodeLanguage;
+use seampact_target::{CodeLanguage, CodeStyle};
 
 use crate::language_rules::{
     AttributeSyntax, BlockSyntax, DeclarationSyntax, DocCommentSyntax, EnumCaseSyntax, FileSyntax,
@@ -85,4 +85,5 @@ pub const PYTHON: LanguageRules = LanguageRules {
     enum_cases: EnumCaseSyntax::Assignment,
     lists: ListSyntax::Brackets,
     constant_keyword: "",
+    style: CodeStyle::Standard,
 };

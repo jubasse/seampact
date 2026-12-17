@@ -72,6 +72,17 @@ pub enum BasePathRouting {
     Exclusive,
 }
 
+/// The layout of the source a target writes, where a language has a house formatter the output
+/// must pass untouched.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
+pub enum CodeStyle {
+    /// The layout of the 1.x printers (PSR-12 through Nette for PHP).
+    #[default]
+    Standard,
+    /// PHP laid out as Laravel Pint's default `laravel` preset leaves it.
+    LaravelPint,
+}
+
 /// What a generator declares about itself; static, so the registry reads it without running
 /// anything.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -99,6 +110,8 @@ pub struct TargetMetadata {
     /// How the relative imports of the target's files, and of its linked providers' files for it,
     /// name their modules; `js` when absent.
     pub import_specifiers: Option<ImportSpecifierStyle>,
+    /// How the target's code is laid out.
+    pub code_style: CodeStyle,
     /// How the server routes the apis of one app.
     pub base_paths: BasePathRouting,
     /// The runtime packages whose installed versions the run planning reads for the target.
@@ -149,6 +162,7 @@ impl TargetMetadata {
         boot_checks: &[],
         framework_docs_off_fix: None,
         import_specifiers: None,
+        code_style: CodeStyle::Standard,
         base_paths: BasePathRouting::Shared,
         runtime_packages: &[],
         compatibility: None,

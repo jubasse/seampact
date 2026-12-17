@@ -1,6 +1,6 @@
 //! Java as the 1.x Spring Boot generator prints it through `JavaPoet`.
 
-use seampact_target::CodeLanguage;
+use seampact_target::{CodeLanguage, CodeStyle};
 
 use crate::language_rules::{
     AttributeSyntax, BlockSyntax, DeclarationSyntax, DocCommentSyntax, EnumCaseSyntax, FileSyntax,
@@ -93,4 +93,5 @@ pub const JAVA: LanguageRules = LanguageRules {
     enum_cases: EnumCaseSyntax::Constructor,
     lists: ListSyntax::Call("List.of"),
     constant_keyword: "static final",
+    style: CodeStyle::Standard,
 };

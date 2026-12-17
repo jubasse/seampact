@@ -1,12 +1,14 @@
 //! The `laravel` target as the registry holds it: its framework row over the PHP server adapter.
 
+use seampact_code_model::PHP_LARAVEL;
 use seampact_family_php::{
     HandlerAccessPlacement, LARAVEL_RUNTIME, NativeAccessRelease, PHP_SERVER_RELEASES,
     PhpFramework, PhpFrameworkRow, PhpServer, PhpTargetIdioms, no_validation_attributes,
+    php_server_metadata,
 };
 use seampact_ir::{ContractIr, Layer};
 use seampact_plan::server_forms::Delivery;
-use seampact_target::{BasePathRouting, TargetId};
+use seampact_target::{BasePathRouting, TargetId, TargetMetadata};
 
 use crate::convention::{OPTIONS_ROUTES_INVALID, ROUTES_KEY};
 use crate::generate::generate_laravel;
@@ -70,8 +72,15 @@ const LARAVEL_ROW: PhpFrameworkRow = PhpFrameworkRow {
     generate: generate_laravel,
 };
 
-/// The Laravel framework: its row and the metadata it sets.
-pub static LARAVEL_FRAMEWORK: PhpFramework = PhpFramework::new(LARAVEL_ROW);
+/// The Laravel framework: its row and the metadata it sets, its files laid out as Laravel Pint
+/// leaves them.
+pub static LARAVEL_FRAMEWORK: PhpFramework = PhpFramework {
+    metadata: TargetMetadata {
+        code_style: PHP_LARAVEL.style,
+        ..php_server_metadata(&LARAVEL_ROW)
+    },
+    row: LARAVEL_ROW,
+};
 
 /// The Laravel target, the instance the registry holds.
 pub static LARAVEL: PhpServer = PhpServer {

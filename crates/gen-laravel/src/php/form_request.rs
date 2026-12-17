@@ -5,9 +5,9 @@
 //! request for a unit test that calls the handler directly.
 
 use seampact_code_model::{
-    Declaration, Expression, Method, Modifier, OperationNames, PHP, PhpClassFile, Statement,
-    TypeUse, Visibility, call_on, class_constant, class_declaration, class_members, doc_lines,
-    dumped, identity_of, instance, member_identifier_of, member_of, method, parameter,
+    Declaration, Expression, Method, Modifier, OperationNames, PHP_LARAVEL, PhpClassFile,
+    Statement, TypeUse, Visibility, call_on, class_constant, class_declaration, class_members,
+    doc_lines, dumped, identity_of, instance, member_identifier_of, member_of, method, parameter,
     public_constant, self_constant, static_call, variable,
 };
 use seampact_diagnostics::InternalError;
@@ -59,7 +59,7 @@ pub(crate) fn form_request_declaration(
     let operation_names = input.names.layout.operation(operation_id).ok_or_else(|| {
         InternalError::new(format!("The operation '{operation_id}' has no names."))
     })?;
-    let mut file = PhpClassFile::new(&PHP, input.names.request(operation_id)?);
+    let mut file = PhpClassFile::new(&PHP_LARAVEL, input.names.request(operation_id)?);
     let extends = file.type_name(FORM_REQUEST);
     let mut declaration = class_declaration(
         file.short_name(),
@@ -400,7 +400,9 @@ impl RequestWriter<'_> {
 
             for scope in &operation.scopes {
                 // A scope without a name segment is refused where the scopes class is written.
-                if let Some(member) = member_identifier_of(&PHP, scope.scope.as_str(), None)? {
+                if let Some(member) =
+                    member_identifier_of(&PHP_LARAVEL, scope.scope.as_str(), None)?
+                {
                     scope_accessors.push(call_on(variable("scopes"), &member, Vec::new()));
                 }
             }

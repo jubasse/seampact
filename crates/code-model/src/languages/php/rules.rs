@@ -1,6 +1,6 @@
 //! PHP as the 1.x generators print it through Nette's `PsrPrinter`.
 
-use seampact_target::CodeLanguage;
+use seampact_target::{CodeLanguage, CodeStyle};
 
 use crate::language_rules::{
     AttributeSyntax, BlockSyntax, DeclarationSyntax, DocCommentSyntax, EnumCaseSyntax, FileSyntax,
@@ -90,7 +90,11 @@ pub const PHP: LanguageRules = LanguageRules {
     enum_cases: EnumCaseSyntax::Case { keyword: "case" },
     lists: ListSyntax::Brackets,
     constant_keyword: "const",
+    style: CodeStyle::Standard,
 };
+
+/// PHP laid out as Laravel Pint's default `laravel` preset leaves it, for the Laravel target.
+pub const PHP_LARAVEL: LanguageRules = PHP.with_style(CodeStyle::LaravelPint);
 
 /// The PHP types of the IR's type uses (`PhpTypes.php`): `array` for a list, with a `list<T>`
 /// `PHPDoc`, and for a map, which no PHP target writes yet.

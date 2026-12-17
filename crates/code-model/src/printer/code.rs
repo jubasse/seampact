@@ -717,6 +717,7 @@ fn one_per_line_value(argument: &Argument, rules: &LanguageRules) -> String {
 fn print_concat(parts: &[Expression], rules: &LanguageRules) -> String {
     let joiner = match rules.language {
         CodeLanguage::Java => " + ",
+        CodeLanguage::Php if rules.follows_pint() => ".",
         CodeLanguage::Php | CodeLanguage::Python => " . ",
     };
     let parts: Vec<String> = parts

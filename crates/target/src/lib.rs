@@ -77,8 +77,8 @@ pub use located_refusals::{
     refuse_inconsistent_ir, refuse_not_generated_yet, refuse_unknown_value_at,
 };
 pub use metadata::{
-    BasePathRouting, GENERATOR_VERSION, RefusalCodeLists, TargetId, TargetMetadata, TargetRole,
-    current_ir_support,
+    BasePathRouting, CodeStyle, GENERATOR_VERSION, RefusalCodeLists, TargetId, TargetMetadata,
+    TargetRole, current_ir_support,
 };
 pub use native_docs_document::NativeDocsDocument;
 pub use need_resolution::resolve_link_needs;

@@ -9,4 +9,4 @@ mod rules;
 pub(crate) use php_float::php_float_text;
 pub use php_syntax::{class_constant, dumped, exported, index_of, variable};
 pub use php_types::{php_doc_type, php_param_doc_line, php_param_type, php_property_type};
-pub use rules::{PHP, PHP_TYPES};
+pub use rules::{PHP, PHP_LARAVEL, PHP_TYPES};
