@@ -66,6 +66,18 @@ final class WireCodecTest extends TestCase
         self::assertSame([null], WireCodec::encode($contract, self::OPAQUE, [null]));
     }
 
+    public function testAnAppResourceWritesTheWireOfAPlainRecordOfTheSameValues(): void
+    {
+        $contract = ApiContract::of(OpaqueMembersContract::class);
+        $event = ['kind' => 'ref', 'schema' => 'event'];
+        $model = (object) ['payload' => null, 'meta' => ['a' => 1]];
+
+        self::assertEquals(
+            WireCodec::encode($contract, $event, new OpaqueMembersEvent(null, ['a' => 1])),
+            WireCodec::encode($contract, $event, new OpaqueMembersResource($model)),
+        );
+    }
+
     public function testAnObjectMemberTakesNullOnlyWhereItsOpaqueTypeIsNullable(): void
     {
         $contract = ApiContract::of(OpaqueMembersContract::class);

@@ -19,6 +19,7 @@ final class WireCodec
     private const DATE_TIME_OFFSET = 'P';
     private const SECONDS_PER_MINUTE = 60;
     private const OPAQUE = 'opaque';
+    private const RESOURCE_RECORD_METHOD = 'seampactRecord';
 
     private function __construct()
     {
@@ -157,11 +158,12 @@ final class WireCodec
     {
         [, $members] = self::schemaClass($contract, $schemaId);
         $properties = get_object_vars($value);
+        $resourceRecord = self::resourceRecord($value);
         $encoded = new \stdClass();
         foreach (Ir::maps($contract->declaration('schemas', $schemaId), 'properties') as $member) {
             $wireName = Ir::string($member, 'name') ?? '';
             $property = Ir::string($members, $wireName);
-            $held = $property === null ? null : ($properties[$property] ?? null);
+            $held = $resourceRecord !== null ? ($resourceRecord[$wireName] ?? null) : ($property === null ? null : ($properties[$property] ?? null));
             if ($held instanceof Field) {
                 if ($held->isAbsent()) {
                     continue;
@@ -174,6 +176,17 @@ final class WireCodec
         }
 
         return $encoded;
+    }
+
+    /**
+     * The record an app resource holds, by wire name, when the handler answers one in place of the generated class: a
+     * generated resource base class gives it through `seampactRecord()`, so the wire is the one a plain record writes.
+     *
+     * @return ?array<string, mixed>
+     */
+    private static function resourceRecord(object $value): ?array
+    {
+        return method_exists($value, self::RESOURCE_RECORD_METHOD) ? $value->{self::RESOURCE_RECORD_METHOD}() : null;
     }
 
     /** @return array{class-string, array<array-key, mixed>} */
