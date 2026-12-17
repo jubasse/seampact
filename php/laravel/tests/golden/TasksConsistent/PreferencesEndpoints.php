@@ -11,6 +11,7 @@ interface PreferencesEndpoints
 {
     /**
      * Operation 'getPreferences'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiUnauthenticatedError
      * @throws ApiNotFoundError

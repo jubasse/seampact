@@ -15,8 +15,8 @@ use Seampact\Codegen\Runtime\Nullability;
 use Seampact\Codegen\Runtime\Presence;
 use Seampact\Laravel\Runtime\BlankStrings;
 use Seampact\Laravel\Runtime\BoundaryMark;
-use Seampact\Laravel\Runtime\FormSteps;
 use Seampact\Laravel\Runtime\FormatRule;
+use Seampact\Laravel\Runtime\FormSteps;
 use Seampact\Laravel\Runtime\HandlerTestRequest;
 use Seampact\Laravel\Runtime\InputTree;
 use Seampact\Laravel\Runtime\Position;
@@ -104,7 +104,7 @@ final class CreateTaskRequest extends FormRequest
      */
     public static function forTest(CreateTaskInput $input, UserPrincipal $principal, CreateTaskScopes $scopes): self
     {
-        return HandlerTestRequest::admitted(new self(), TasksContract::class, self::OPERATION_ID, $input, $principal, [$scopes->channel()]);
+        return HandlerTestRequest::admitted(new self, TasksContract::class, self::OPERATION_ID, $input, $principal, [$scopes->channel()]);
     }
 
     /**

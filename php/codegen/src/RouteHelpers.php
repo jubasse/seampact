@@ -29,7 +29,7 @@ final class RouteHelpers
     private readonly string $urlsClass;
 
     /** @param string $mount the entry's `mount`, written before every contract path; empty for none */
-    public function __construct(private readonly BoundaryNames $names, private readonly PhpTypes $types, private readonly Refusals $refusals, private readonly string $mount)
+    public function __construct(private readonly BoundaryNames $names, private readonly PhpTypes $types, private readonly Refusals $refusals, private readonly string $mount, private readonly PhpStyle $style = PhpStyle::Standard)
     {
         $layout = $names->layout();
         $namespace = PhpClassFile::namespaceOf($names->contractClass());
@@ -81,7 +81,8 @@ final class RouteHelpers
     {
         $method = $class->addMethod($methodName)->setStatic()->setReturnType('string')
             ->addComment("The path of operation '{$operation->id}', `{$this->mount}{$operation->path}`.");
-        $wireValues = $file->name($this->names->runtime(self::WIRE_VALUES));
+        // Under the Pint style an import nothing uses is a violation: the class is claimed where a segment needs it.
+        $wireValues = $this->style === PhpStyle::Standard ? $file->name($this->names->runtime(self::WIRE_VALUES)) : null;
         $parameters = [];
         foreach ($operation->params->path as $position => $param) {
             $parameters[$param->name] = [$position, $param];
@@ -108,6 +109,7 @@ final class RouteHelpers
                 return;
             }
 
+            $wireValues ??= $file->name($this->names->runtime(self::WIRE_VALUES));
             $parts[] = var_export($literal, true);
             $parts[] = "{$wireValues}::pathSegment(" . var_export($wireName, true) . ", \${$variable})";
             $literal = '';

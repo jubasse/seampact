@@ -70,7 +70,7 @@ final class FormRequestRulesTest extends TestCase
     {
         $schema = (string) file_get_contents(self::$generatedDirectory . '/Seampact/Behaviour/Native/Schemas/GetTasksBatchInput.php');
         self::assertStringContainsString('public Field $note,', $schema);
-        self::assertStringContainsString('@param Field<string> $note', $schema);
+        self::assertStringContainsString('@param  Field<string>  $note', $schema);
 
         self::assertSame([], $this->issues(['ids' => [], 'note' => null]));
         self::assertSame([], $this->issues(['ids' => []]));

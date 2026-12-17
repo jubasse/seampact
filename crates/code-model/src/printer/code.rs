@@ -284,6 +284,17 @@ pub fn print_expression(expression: &Expression, rules: &LanguageRules) -> Strin
     print_expression_at(expression, rules, 0)
 }
 
+/// A construction; Pint writes a named class without arguments bare: `new self`.
+fn print_new(class: &str, arguments: &[Argument], rules: &LanguageRules) -> String {
+    let arguments = print_arguments(arguments, rules);
+
+    match rules.keywords.new {
+        Some(new) if arguments.is_empty() && rules.follows_pint() => format!("{new} {class}"),
+        Some(new) => format!("{new} {class}({arguments})"),
+        None => format!("{class}({arguments})"),
+    }
+}
+
 /// The text of `expression` starting `column` characters into its line, which a PHP array
 /// reads to decide whether it fits.
 #[must_use]
@@ -322,14 +333,7 @@ pub(crate) fn print_expression_at(
         Expression::Contains { item, collection } => {
             format!("{} in {}", operand(item, rules), operand(collection, rules))
         }
-        Expression::New { class, arguments } => {
-            let arguments = print_arguments(arguments, rules);
-
-            match keywords.new {
-                Some(new) => format!("{new} {class}({arguments})"),
-                None => format!("{class}({arguments})"),
-            }
-        }
+        Expression::New { class, arguments } => print_new(class, arguments, rules),
         Expression::IsNull(value) => null_test(value, operators.is_null, rules),
         Expression::IsNotNull(value) => null_test(value, operators.is_not_null, rules),
         Expression::Not(value) => format!("{}{}", operators.not, operand(value, rules)),
@@ -717,6 +721,7 @@ fn one_per_line_value(argument: &Argument, rules: &LanguageRules) -> String {
 fn print_concat(parts: &[Expression], rules: &LanguageRules) -> String {
     let joiner = match rules.language {
         CodeLanguage::Java => " + ",
+        CodeLanguage::Php if rules.follows_pint() => ".",
         CodeLanguage::Php | CodeLanguage::Python => " . ",
     };
     let parts: Vec<String> = parts

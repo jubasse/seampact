@@ -3,7 +3,7 @@
 //! puts each route behind the access middleware and the app's list for its access kind.
 
 use seampact_code_model::{
-    ArrayEntry, ArrayLayout, Declaration, Expression, Method, Modifier, PHP, PhpClassFile,
+    ArrayEntry, ArrayLayout, Declaration, Expression, Method, Modifier, PHP_LARAVEL, PhpClassFile,
     Statement, TypeUse, Visibility, call_on, class_constant, class_declaration, class_members,
     doc_lines, dumped, exported, function_call, index_of, method, public_constant, self_constant,
     static_call, variable,
@@ -43,7 +43,7 @@ pub(crate) fn route_table_declaration(
     plan: &RoutePlan,
 ) -> Result<(PhpClassFile, Declaration), TargetFailure> {
     let api_id = ir.api.id.as_str();
-    let mut file = PhpClassFile::new(&PHP, names.class_of(ClassRole::Routes)?);
+    let mut file = PhpClassFile::new(&PHP_LARAVEL, names.class_of(ClassRole::Routes)?);
     let mut declaration = class_declaration(
         file.short_name(),
         vec![format!(
@@ -232,7 +232,16 @@ fn register_method(
             ))),
         ])],
     );
-    let body = if plan.any_cookieless() {
+    let body = if plan.all_cookieless() {
+        // Every entry carries the key: reading it with a fallback would be an always-true check.
+        let forgery = file.name(FORGERY_MIDDLEWARE);
+
+        vec![Statement::Expression(call_on(
+            registration,
+            "withoutMiddleware",
+            vec![class_constant(&forgery)],
+        ))]
+    } else if plan.any_cookieless() {
         let forgery = file.name(FORGERY_MIDDLEWARE);
 
         vec![

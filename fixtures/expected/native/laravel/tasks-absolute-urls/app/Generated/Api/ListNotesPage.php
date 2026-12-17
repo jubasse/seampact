@@ -13,7 +13,7 @@ use App\Generated\Api\Schemas\Note;
 final readonly class ListNotesPage
 {
     /**
-     * @param list<Note> $items
+     * @param  list<Note>  $items
      */
     public function __construct(
         public array $items,

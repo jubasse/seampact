@@ -1,7 +1,7 @@
 //! What the printer needs to know of a language: its layout, block, comment, string, keyword,
 //! operator, type and import syntax. A language is one `const` of this type (`languages/`).
 
-use seampact_target::CodeLanguage;
+use seampact_target::{CodeLanguage, CodeStyle};
 
 /// The syntax rules of one language. The values are the 1.x layout of its printer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -54,6 +54,8 @@ pub struct LanguageRules {
     pub lists: ListSyntax,
     /// What declares a class constant.
     pub constant_keyword: &'static str,
+    /// The house formatter whose layout the printed source follows.
+    pub style: CodeStyle,
 }
 
 impl LanguageRules {
@@ -64,6 +66,18 @@ impl LanguageRules {
             indent_width,
             ..self
         }
+    }
+
+    /// These rules laid out as `style` lays the source out.
+    #[must_use]
+    pub const fn with_style(self, style: CodeStyle) -> Self {
+        Self { style, ..self }
+    }
+
+    /// Whether the source is laid out as Laravel Pint's `laravel` preset leaves it.
+    #[must_use]
+    pub const fn follows_pint(&self) -> bool {
+        matches!(self.style, CodeStyle::LaravelPint)
     }
 }
 

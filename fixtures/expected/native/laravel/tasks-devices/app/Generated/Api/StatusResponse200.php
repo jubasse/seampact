@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
 /**
  * The 200 reply of operation 'status'.
  */
-final readonly class StatusResponse200 implements StatusResult, Responsable
+final readonly class StatusResponse200 implements Responsable, StatusResult
 {
     public function __construct(
         public DeviceStatus $body,
@@ -22,7 +22,7 @@ final readonly class StatusResponse200 implements StatusResult, Responsable
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

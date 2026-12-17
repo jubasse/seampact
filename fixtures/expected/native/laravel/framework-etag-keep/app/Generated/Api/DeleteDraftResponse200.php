@@ -22,7 +22,7 @@ final readonly class DeleteDraftResponse200 implements DeleteDraftResult, Respon
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

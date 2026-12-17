@@ -5,8 +5,6 @@ declare(strict_types=1);
 
 namespace App\Generated\Api\Laravel;
 
-use Seampact\Codegen\Runtime\WireValues;
-
 /**
  * The path of each operation of api 'tasksDevices', as the contract defines it.
  *

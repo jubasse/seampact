@@ -33,7 +33,7 @@ final readonly class GreetingErrors implements GreetingResult, Responsable
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

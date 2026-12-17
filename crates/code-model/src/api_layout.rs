@@ -9,7 +9,7 @@ use seampact_ir::{
 };
 use seampact_naming::Role;
 use seampact_plan::server_forms::{KeptForms, Refusals};
-use seampact_target::{IrLocation, TargetFailure};
+use seampact_target::{CodeStyle, IrLocation, TargetFailure};
 
 use crate::class_file::short_name_of;
 use crate::contract_facts::{NameCase, NameClaims, endpoints_owner, identity_of, type_identifier};
@@ -122,6 +122,14 @@ impl ApiLayout {
         layout.claim_operations(ir, kept, refusals)?;
 
         Ok(layout)
+    }
+
+    /// This layout with its rules laid out as `style`: the files built from it follow that style.
+    #[must_use]
+    pub fn with_style(mut self, style: CodeStyle) -> Self {
+        self.rules = self.rules.with_style(style);
+
+        self
     }
 
     /// The language's rules the names follow.

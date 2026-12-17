@@ -22,7 +22,7 @@ final readonly class LegacyNoteResponse200 implements LegacyNoteResult, Responsa
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

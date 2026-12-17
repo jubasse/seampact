@@ -15,8 +15,8 @@ use Seampact\Golden\TasksConsistent\Laravel\UserPrincipal;
 use Seampact\Laravel\Runtime\BlankStrings;
 use Seampact\Laravel\Runtime\BoundaryMark;
 use Seampact\Laravel\Runtime\EnumRule;
-use Seampact\Laravel\Runtime\FormSteps;
 use Seampact\Laravel\Runtime\FormatRule;
+use Seampact\Laravel\Runtime\FormSteps;
 use Seampact\Laravel\Runtime\HandlerTestRequest;
 use Seampact\Laravel\Runtime\InputTree;
 use Seampact\Laravel\Runtime\NumberRule;
@@ -101,7 +101,7 @@ final class ListTasksRequest extends FormRequest
      */
     public static function forTest(ListTasksInput $input, UserPrincipal $principal, ListTasksScopes $scopes): self
     {
-        return HandlerTestRequest::admitted(new self(), TasksContract::class, self::OPERATION_ID, $input, $principal, [$scopes->channel()]);
+        return HandlerTestRequest::admitted(new self, TasksContract::class, self::OPERATION_ID, $input, $principal, [$scopes->channel()]);
     }
 
     /**

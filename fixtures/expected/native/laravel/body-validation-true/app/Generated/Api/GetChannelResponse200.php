@@ -22,7 +22,7 @@ final readonly class GetChannelResponse200 implements GetChannelResult, Responsa
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

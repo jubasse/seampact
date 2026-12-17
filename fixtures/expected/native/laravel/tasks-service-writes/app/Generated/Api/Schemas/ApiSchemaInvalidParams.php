@@ -11,7 +11,7 @@ namespace App\Generated\Api\Schemas;
 final readonly class ApiSchemaInvalidParams
 {
     /**
-     * @param list<IssuesItem> $issues
+     * @param  list<IssuesItem>  $issues
      */
     public function __construct(
         public array $issues,

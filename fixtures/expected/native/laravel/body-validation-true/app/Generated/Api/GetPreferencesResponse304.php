@@ -16,7 +16,7 @@ use Symfony\Component\HttpFoundation\Response;
 final readonly class GetPreferencesResponse304 implements GetPreferencesResult, Responsable
 {
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

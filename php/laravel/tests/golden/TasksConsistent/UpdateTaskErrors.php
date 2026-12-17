@@ -15,7 +15,7 @@ use Symfony\Component\HttpFoundation\Response;
 /**
  * A declared error of operation 'updateTask', returned by its handler instead of thrown.
  */
-final readonly class UpdateTaskErrors implements UpdateTaskResult, Responsable
+final readonly class UpdateTaskErrors implements Responsable, UpdateTaskResult
 {
     private function __construct(
         public string $code,
@@ -79,7 +79,7 @@ final readonly class UpdateTaskErrors implements UpdateTaskResult, Responsable
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

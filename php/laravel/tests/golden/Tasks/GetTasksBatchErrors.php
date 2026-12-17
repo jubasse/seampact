@@ -53,7 +53,7 @@ final readonly class GetTasksBatchErrors implements GetTasksBatchResult, Respons
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

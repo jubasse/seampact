@@ -11,6 +11,7 @@ interface ChannelsEndpoints
 {
     /**
      * Operation 'getChannel'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiUnauthenticatedError
      * @throws ApiNotFoundError

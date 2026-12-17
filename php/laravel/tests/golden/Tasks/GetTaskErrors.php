@@ -42,7 +42,7 @@ final readonly class GetTaskErrors implements GetTaskResult, Responsable
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

@@ -11,7 +11,7 @@ namespace App\Generated\Api\Schemas;
 final readonly class RolesParams
 {
     /**
-     * @param list<Role> $allowed
+     * @param  list<Role>  $allowed
      */
     public function __construct(
         public array $allowed,

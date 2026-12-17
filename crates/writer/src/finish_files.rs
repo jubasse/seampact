@@ -2,7 +2,7 @@
 
 use seampact_format::{SourceKind, format_source};
 use seampact_json::{JsonValue, indented_json, write_json_string};
-use seampact_target::{GeneratedFile, Refusal, Refused, refusal_code};
+use seampact_target::{CodeStyle, GeneratedFile, Refusal, Refused, refusal_code};
 
 use crate::repeated_json_key::first_repeated_key;
 
@@ -50,6 +50,8 @@ pub struct HeaderSource<'header> {
     pub short_id: &'header str,
     /// The api the file was generated from.
     pub api_id: &'header str,
+    /// How the target lays out its source.
+    pub style: CodeStyle,
 }
 
 /// The one line every generated file with comment syntax starts with, without the comment marker.
@@ -81,7 +83,7 @@ pub fn finish_files(
     let mut refusals: Vec<Refusal> = Vec::new();
 
     for file in files {
-        match finish_file(file, &header_line) {
+        match finish_file(file, &header_line, header.style) {
             Ok(done) => finished.push(done),
             Err(refusal) => refusals.push(*refusal),
         }
@@ -147,7 +149,11 @@ fn finishing_of(path: &str) -> Option<Finishing> {
         .map(|(_, finishing)| *finishing)
 }
 
-fn finish_file(file: GeneratedFile, header_line: &str) -> Result<GeneratedFile, Box<Refusal>> {
+fn finish_file(
+    file: GeneratedFile,
+    header_line: &str,
+    style: CodeStyle,
+) -> Result<GeneratedFile, Box<Refusal>> {
     let Some(finishing) = finishing_of(&file.path) else {
         let known: Vec<&str> = FINISHING_BY_EXTENSION
             .iter()
@@ -174,7 +180,7 @@ fn finish_file(file: GeneratedFile, header_line: &str) -> Result<GeneratedFile, 
         }
         Finishing::Json => json_rewritten(&file.contents)
             .map_err(|reason| Box::new(format_failed(&file.path, &reason)))?,
-        Finishing::Php => php_headed(&file, header_line)?,
+        Finishing::Php => php_headed(&file, header_line, style)?,
         Finishing::LineComment(comment) => format!("{comment} {header_line}\n{}", file.contents),
     };
 
@@ -203,8 +209,13 @@ fn json_rewritten(contents: &str) -> Result<String, String> {
     Ok(indented_json(&value))
 }
 
-/// The file with the header on the line after its `<?php` open tag; CRLF is read as LF.
-fn php_headed(file: &GeneratedFile, header_line: &str) -> Result<String, Box<Refusal>> {
+/// The file with the header on the line after its `<?php` open tag, after a blank line under the
+/// Pint style; CRLF is read as LF.
+fn php_headed(
+    file: &GeneratedFile,
+    header_line: &str,
+    style: CodeStyle,
+) -> Result<String, Box<Refusal>> {
     let contents = file.contents.replace("\r\n", "\n");
 
     let Some(rest) = contents.strip_prefix(PHP_OPEN_TAG_LINE) else {
@@ -218,7 +229,12 @@ fn php_headed(file: &GeneratedFile, header_line: &str) -> Result<String, Box<Ref
         )));
     };
 
-    Ok(format!("{PHP_OPEN_TAG_LINE}// {header_line}\n{rest}"))
+    let gap = match style {
+        CodeStyle::Standard => "",
+        CodeStyle::LaravelPint => "\n",
+    };
+
+    Ok(format!("{PHP_OPEN_TAG_LINE}{gap}// {header_line}\n{rest}"))
 }
 
 #[cfg(test)]
@@ -231,6 +247,7 @@ mod tests {
             version: "2.0.0",
             short_id: "probe-server",
             api_id: "tasks",
+            style: CodeStyle::Standard,
         });
 
         assert_eq!(

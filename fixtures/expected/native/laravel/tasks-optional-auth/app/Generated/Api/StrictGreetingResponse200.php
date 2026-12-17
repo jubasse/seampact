@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
 /**
  * The 200 reply of operation 'strictGreeting'.
  */
-final readonly class StrictGreetingResponse200 implements StrictGreetingResult, Responsable
+final readonly class StrictGreetingResponse200 implements Responsable, StrictGreetingResult
 {
     public function __construct(
         public Greeting $body,
@@ -22,7 +22,7 @@ final readonly class StrictGreetingResponse200 implements StrictGreetingResult, 
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

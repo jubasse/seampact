@@ -10,7 +10,7 @@ namespace Seampact\Golden\TasksConsistent\Schemas;
 final readonly class TaskQuery
 {
     /**
-     * @param list<TaskState>|null $states
+     * @param  list<TaskState>|null  $states
      */
     public function __construct(
         public ?string $text,

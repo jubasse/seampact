@@ -12,6 +12,7 @@ interface HooksEndpoints
 {
     /**
      * Operation 'payments'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiUnauthenticatedError
      * @throws ApiPayloadTooLargeError

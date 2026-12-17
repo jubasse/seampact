@@ -6,9 +6,9 @@
 use indexmap::IndexMap;
 use seampact_code_model::{
     ApiDeclaration, ApiDeclarationsInput, BoundaryNames, ContractClassInput, Declaration,
-    DeclarationIdioms, PHP, PHP_TYPES, PhpClassFile, RouteHelpersInput, build_api_declarations,
-    claim_route_helper_classes, contract_class_declaration, print_source_file,
-    route_helper_declarations,
+    DeclarationIdioms, PHP_LARAVEL, PHP_TYPES, PhpClassFile, RouteHelpersInput,
+    build_api_declarations, claim_route_helper_classes, contract_class_declaration,
+    print_source_file, route_helper_declarations,
 };
 use seampact_diagnostics::InternalError;
 use seampact_family_php::{
@@ -64,7 +64,7 @@ pub(crate) fn generate_laravel(input: &PhpGenerateInput<'_>) -> Result<Generated
     let built = build_api_declarations(&ApiDeclarationsInput {
         ir,
         kept: &input.plan.kept,
-        rules: &PHP,
+        rules: &PHP_LARAVEL,
         types: &PHP_TYPES,
         idioms: &idioms,
         target,
@@ -218,7 +218,7 @@ fn printed_files(
     route_plan: &RoutePlan,
     classes: Vec<(PhpClassFile, Declaration)>,
 ) -> Result<Vec<GeneratedFile>, TargetFailure> {
-    let rules = PHP.with_indent_width(options.indent_spaces);
+    let rules = PHP_LARAVEL.with_indent_width(options.indent_spaces);
     let root_namespace = names.layout.namespace().to_owned();
     let mut files = Vec::with_capacity(classes.len() + 2);
 

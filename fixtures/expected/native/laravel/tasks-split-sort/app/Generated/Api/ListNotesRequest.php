@@ -96,7 +96,7 @@ final class ListNotesRequest extends FormRequest
      */
     public static function forTest(ListNotesInput $input, UserPrincipal $principal): self
     {
-        return HandlerTestRequest::admitted(new self(), TasksSplitSortContract::class, self::OPERATION_ID, $input, $principal, []);
+        return HandlerTestRequest::admitted(new self, TasksSplitSortContract::class, self::OPERATION_ID, $input, $principal, []);
     }
 
     /**

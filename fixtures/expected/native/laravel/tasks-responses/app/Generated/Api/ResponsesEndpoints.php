@@ -12,6 +12,7 @@ interface ResponsesEndpoints
 {
     /**
      * Operation 'digest'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiInternalError
      */

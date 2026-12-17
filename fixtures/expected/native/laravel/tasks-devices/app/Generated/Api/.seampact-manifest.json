@@ -15,7 +15,7 @@
     },
     {
       "path": "DevicesEndpoints.php",
-      "sha256": "386c918c2bc0d0684cac80b25f46ab20b3ad54889b75fa6dd6da77e0a7e119f9"
+      "sha256": "fb669cb87cf8f8fdc245403b4ba2c3f02936264a8fd1436ced77fdf5dfb34914"
     },
     {
       "path": "Laravel/DeviceAuthenticateHook.php",
@@ -55,7 +55,7 @@
     },
     {
       "path": "Laravel/TasksDevicesRoutes.php",
-      "sha256": "5e9125e24bdb148289b136e6ba1e5f84f65d5d1079cf70221f9e4e8b580c5c69"
+      "sha256": "0695bba42e88ccdaad43dd8dfd6c0a76ad2c67c17b03582bdd365920a413a3a4"
     },
     {
       "path": "Laravel/TasksDevicesSeampactServiceProvider.php",
@@ -63,7 +63,7 @@
     },
     {
       "path": "Laravel/TasksDevicesUrls.php",
-      "sha256": "23c899f83ab0c874deb68e8c4de2569abbe93eed3253ec7bf5373b153257038e"
+      "sha256": "8435a37baa9aa8e140d671d22feb1b3262b2ee748f0d48658d71d876668c7d73"
     },
     {
       "path": "Laravel/UnexpectedErrorListener.php",
@@ -71,7 +71,7 @@
     },
     {
       "path": "Schemas/ApiSchemaInvalidParams.php",
-      "sha256": "9c1163cef503a3d6e5a164ee6dd1a9393a836130acca8959cf68d0f64e399880"
+      "sha256": "6499ad7525df8a97ea782f9d2213863b19fe7730286e2799d576e3ea575976f3"
     },
     {
       "path": "Schemas/DeviceStatus.php",
@@ -83,7 +83,7 @@
     },
     {
       "path": "StatusErrors.php",
-      "sha256": "17cbdb920a480f527e17b3735ecc0ae429b5331480c7dd0c2692a243b40500bb"
+      "sha256": "e00fd7b8feee33552a213eaef252eabc2d4952b5209aad3cfb3ff028af6ed35b"
     },
     {
       "path": "StatusInput.php",
@@ -91,11 +91,11 @@
     },
     {
       "path": "StatusRequest.php",
-      "sha256": "e8f481d13f45bb56e4ce932916981746508a210f93e460db1ec71165942fcfe6"
+      "sha256": "3811b0fdec86bee92befdefc63d07b72d441053aaed58754bd835adf969921c3"
     },
     {
       "path": "StatusResponse200.php",
-      "sha256": "96d24fd55295b6b246642c9710826882da5042d22fad3d2f547e0dd2ba866707"
+      "sha256": "fb112e58fd45fd0a86894c4a19c7622c70a775caf6e94457e858054846bda950"
     },
     {
       "path": "StatusResult.php",
@@ -107,7 +107,7 @@
     },
     {
       "path": "config.php",
-      "sha256": "c91bce278d8fda64218073c14f620bed032993cc154cf770b92df2f20b274dc6"
+      "sha256": "00f24c5b64b5653aae7ecc3287b1d134e53ef70d30d93c7481e80e66f033aefb"
     }
   ]
 }

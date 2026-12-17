@@ -33,6 +33,7 @@ final class IdentityTypes
         private readonly ContractClass $contract,
         private readonly Refusals $refusals,
         private readonly string $registration,
+        private readonly PhpStyle $style = PhpStyle::Standard,
     ) {
     }
 
@@ -142,7 +143,9 @@ final class IdentityTypes
             if ($property->sensitive || RedactedMembers::isSensitive($property->type)) {
                 $sensitive[] = $member;
             }
-            $interface->addMethod($member)->setPublic()->setReturnType($memberType->native)->setReturnNullable($memberType->nullable);
+            // The interface is another file: it imports nothing for the type, except under the Pint style.
+            $interfaceType = $this->style === PhpStyle::LaravelPint ? $types->ofProperty($property, $interfaceFile) : $memberType;
+            $interface->addMethod($member)->setPublic()->setReturnType($interfaceType->native)->setReturnNullable($interfaceType->nullable);
             $class->addMethod($member)->setPublic()->setReturnType($memberType->native)->setReturnNullable($memberType->nullable)
                 ->setBody("return \$this->{$member};");
         }

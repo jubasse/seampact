@@ -196,7 +196,10 @@ fn url_method(
         "The path of operation '{}', `{}{}`.",
         operation.id, input.mount, operation.path
     )];
-    let wire_values = file.name(input.wire_values_class);
+    // Under the Pint style an import nothing uses is a violation: claim the class where a path
+    // segment needs it.
+    let mut wire_values =
+        (!input.layout.rules().follows_pint()).then(|| file.name(input.wire_values_class));
     let variables = path_variables(input.layout.rules(), operation)?;
     let variable_of = |wire_name: &str| {
         variables
@@ -228,6 +231,11 @@ fn url_method(
                 })?;
 
                 parameters.push(path_parameter(file, &variable, &param.r#type, input)?);
+
+                let wire_values = wire_values
+                    .get_or_insert_with(|| file.name(input.wire_values_class))
+                    .clone();
+
                 written.push(path_segment_call(&wire_values, &wire_name, &variable));
             }
         }

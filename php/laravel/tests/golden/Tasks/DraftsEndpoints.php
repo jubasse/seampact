@@ -11,6 +11,7 @@ interface DraftsEndpoints
 {
     /**
      * Operation 'getDraft'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiUnauthenticatedError
      * @throws ApiNotFoundError

@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
 /**
  * The 200 reply of operation 'updatePreferences'.
  */
-final readonly class UpdatePreferencesResponse200 implements UpdatePreferencesResult, Responsable
+final readonly class UpdatePreferencesResponse200 implements Responsable, UpdatePreferencesResult
 {
     public function __construct(
         public Preferences $body,
@@ -22,7 +22,7 @@ final readonly class UpdatePreferencesResponse200 implements UpdatePreferencesRe
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

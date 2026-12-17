@@ -21,7 +21,7 @@ final readonly class CreateTaskResponse201 implements CreateTaskResult, Responsa
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

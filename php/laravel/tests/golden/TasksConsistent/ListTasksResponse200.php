@@ -7,7 +7,6 @@ namespace Seampact\Golden\TasksConsistent;
 use Illuminate\Contracts\Support\Responsable;
 use Illuminate\Http\Request;
 use Seampact\Codegen\Runtime\Replies;
-use Seampact\Golden\TasksConsistent\Schemas\Task;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -21,7 +20,7 @@ final readonly class ListTasksResponse200 implements ListTasksResult, Responsabl
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

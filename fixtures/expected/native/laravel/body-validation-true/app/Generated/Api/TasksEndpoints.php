@@ -12,6 +12,7 @@ interface TasksEndpoints
 {
     /**
      * Operation 'archiveTask'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiUnauthenticatedError
      * @throws ApiCsrfInvalidError
@@ -27,6 +28,7 @@ interface TasksEndpoints
 
     /**
      * Operation 'assignTask'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiUnauthenticatedError
      * @throws ApiCsrfInvalidError
@@ -42,6 +44,7 @@ interface TasksEndpoints
 
     /**
      * Operation 'createTask'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiUnauthenticatedError
      * @throws ApiCsrfInvalidError
@@ -58,6 +61,7 @@ interface TasksEndpoints
 
     /**
      * Operation 'getTask'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiUnauthenticatedError
      * @throws ApiNotFoundError
@@ -67,6 +71,7 @@ interface TasksEndpoints
 
     /**
      * Operation 'getTasksBatch'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiUnauthenticatedError
      * @throws ApiNotFoundError
@@ -78,6 +83,7 @@ interface TasksEndpoints
 
     /**
      * Operation 'listTasks'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiUnauthenticatedError
      * @throws ApiNotFoundError
@@ -87,6 +93,7 @@ interface TasksEndpoints
 
     /**
      * Operation 'purgeTask'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiReauthenticationRequiredError
      * @throws ApiUnauthenticatedError
@@ -102,6 +109,7 @@ interface TasksEndpoints
 
     /**
      * Search the channel's tasks with a structured query.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiUnauthenticatedError
      * @throws ApiCsrfInvalidError
@@ -115,6 +123,7 @@ interface TasksEndpoints
 
     /**
      * Operation 'updateTask'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiUnauthenticatedError
      * @throws ApiCsrfInvalidError

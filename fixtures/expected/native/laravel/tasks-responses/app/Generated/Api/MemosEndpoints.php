@@ -12,6 +12,7 @@ interface MemosEndpoints
 {
     /**
      * Operation 'deleteMemo'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiUnauthenticatedError
      * @throws ApiCsrfInvalidError
@@ -25,6 +26,7 @@ interface MemosEndpoints
 
     /**
      * Operation 'getMemo'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiUnauthenticatedError
      * @throws ApiNotFoundError

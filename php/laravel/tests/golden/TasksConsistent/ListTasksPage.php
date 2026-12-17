@@ -12,7 +12,7 @@ use Seampact\Golden\TasksConsistent\Schemas\Task;
 final readonly class ListTasksPage
 {
     /**
-     * @param list<Task> $items
+     * @param  list<Task>  $items
      */
     public function __construct(
         public array $items,

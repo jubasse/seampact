@@ -11,7 +11,7 @@ namespace App\Generated\Api\Schemas;
 final readonly class TaskSearchResult
 {
     /**
-     * @param list<Task> $items
+     * @param  list<Task>  $items
      */
     public function __construct(
         public array $items,

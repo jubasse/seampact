@@ -12,6 +12,7 @@ interface NotesEndpoints
 {
     /**
      * Operation 'getNote'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiUnauthenticatedError
      * @throws ApiNotFoundError
@@ -21,6 +22,7 @@ interface NotesEndpoints
 
     /**
      * Operation 'keyNote'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiUnauthenticatedError
      * @throws ApiNotFoundError
@@ -30,6 +32,7 @@ interface NotesEndpoints
 
     /**
      * Operation 'legacyNote'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiUnauthenticatedError
      * @throws ApiNotFoundError
@@ -39,6 +42,7 @@ interface NotesEndpoints
 
     /**
      * Operation 'saveNote'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiUnauthenticatedError
      * @throws ApiCsrfInvalidError
@@ -53,6 +57,7 @@ interface NotesEndpoints
 
     /**
      * Operation 'updateNote'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiUnauthenticatedError
      * @throws ApiCsrfInvalidError

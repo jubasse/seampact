@@ -1,7 +1,7 @@
 //! The header and the formatting each extension selects, with the refusals of the three other
 //! writers' tests: an unknown extension, an unsafe header field and a PHP file without its tag.
 
-use seampact_target::GeneratedFile;
+use seampact_target::{CodeStyle, GeneratedFile};
 use seampact_writer::{HeaderSource, finish_files};
 
 use crate::support::file;
@@ -13,6 +13,7 @@ fn header_source() -> HeaderSource<'static> {
         version: "2.0.0",
         short_id: "probe-server",
         api_id: "tasks",
+        style: CodeStyle::Standard,
     }
 }
 
@@ -104,6 +105,26 @@ fn a_php_file_gets_the_header_after_its_open_tag_and_crlf_is_read_as_lf() {
 }
 
 #[test]
+fn a_php_file_of_the_pint_style_leaves_a_blank_line_after_its_open_tag() {
+    let header = HeaderSource {
+        style: CodeStyle::LaravelPint,
+        ..header_source()
+    };
+    let done = match finish_files(
+        vec![file("a.php", "<?php\n\ndeclare(strict_types=1);\n")],
+        &header,
+    ) {
+        Ok(files) => files,
+        Err(refused) => panic!("refused: {refused:?}"),
+    };
+
+    assert_eq!(
+        done[0].contents,
+        format!("<?php\n\n// {HEADER}\n\ndeclare(strict_types=1);\n")
+    );
+}
+
+#[test]
 fn a_php_file_must_start_with_its_open_tag_on_a_line_of_its_own() {
     let problems = refused(
         &[file("a.php", "<?php declare(strict_types=1);\n")],
@@ -187,6 +208,7 @@ fn a_header_field_that_would_leave_the_comment_line_is_refused_once() {
             version,
             short_id,
             api_id,
+            style: CodeStyle::Standard,
         };
         let problems = refused(&[file("a.php", "<?php\n"), file("b.ts", "")], &header);
 

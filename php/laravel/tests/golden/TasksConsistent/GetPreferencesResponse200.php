@@ -21,7 +21,7 @@ final readonly class GetPreferencesResponse200 implements GetPreferencesResult, 
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

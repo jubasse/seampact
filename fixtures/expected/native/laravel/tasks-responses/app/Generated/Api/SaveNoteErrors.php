@@ -15,7 +15,7 @@ use Symfony\Component\HttpFoundation\Response;
 /**
  * A declared error of operation 'saveNote', returned by its handler instead of thrown.
  */
-final readonly class SaveNoteErrors implements SaveNoteResult, Responsable
+final readonly class SaveNoteErrors implements Responsable, SaveNoteResult
 {
     private function __construct(
         public string $code,
@@ -69,7 +69,7 @@ final readonly class SaveNoteErrors implements SaveNoteResult, Responsable
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

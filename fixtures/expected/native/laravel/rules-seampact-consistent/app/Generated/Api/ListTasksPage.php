@@ -13,7 +13,7 @@ use App\Generated\Api\Schemas\Task;
 final readonly class ListTasksPage
 {
     /**
-     * @param list<Task> $items
+     * @param  list<Task>  $items
      */
     public function __construct(
         public array $items,

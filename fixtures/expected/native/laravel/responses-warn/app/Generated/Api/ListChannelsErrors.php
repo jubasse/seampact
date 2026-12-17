@@ -38,7 +38,7 @@ final readonly class ListChannelsErrors implements ListChannelsResult, Responsab
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

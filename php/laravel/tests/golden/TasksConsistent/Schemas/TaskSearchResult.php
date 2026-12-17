@@ -10,7 +10,7 @@ namespace Seampact\Golden\TasksConsistent\Schemas;
 final readonly class TaskSearchResult
 {
     /**
-     * @param list<Task> $items
+     * @param  list<Task>  $items
      */
     public function __construct(
         public array $items,

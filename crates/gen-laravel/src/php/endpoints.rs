@@ -4,7 +4,7 @@
 
 use indexmap::IndexMap;
 use seampact_code_model::{
-    Declaration, Member, PHP, PhpClassFile, TypeUse, Visibility, doc_comment_of, doc_lines,
+    Declaration, Member, PHP_LARAVEL, PhpClassFile, TypeUse, Visibility, doc_comment_of, doc_lines,
     interface_declaration, method, parameter,
 };
 use seampact_ir::ContractIr;
@@ -40,7 +40,7 @@ pub(crate) fn endpoints_declarations(
         let (file, declaration) = interfaces
             .entry(operation_names.endpoints.clone())
             .or_insert_with(|| {
-                let file = PhpClassFile::new(&PHP, &operation_names.endpoints);
+                let file = PhpClassFile::new(&PHP_LARAVEL, &operation_names.endpoints);
                 let declaration =
                     interface_declaration(file.short_name(), vec![INTERFACE_DOC.to_owned()]);
 

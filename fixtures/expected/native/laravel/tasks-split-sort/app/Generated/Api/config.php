@@ -3,12 +3,14 @@
 
 declare(strict_types=1);
 
+use App\Generated\Api\Laravel\TasksSplitSortRoutes;
+
 // The run-time settings of api 'tasksSplitSort', read as config('seampact.tasksSplitSort.*'); an operation's own settings go under 'operations'.
 return [
-    'responses' => env('SEAMPACT_TASKS_SPLIT_SORT_RESPONSES', \App\Generated\Api\Laravel\TasksSplitSortRoutes::DEFAULTS['responses']),
-    'body_validation' => env('SEAMPACT_TASKS_SPLIT_SORT_BODY_VALIDATION', \App\Generated\Api\Laravel\TasksSplitSortRoutes::DEFAULTS['body_validation']),
-    'framework_etag' => env('SEAMPACT_TASKS_SPLIT_SORT_FRAMEWORK_ETAG', \App\Generated\Api\Laravel\TasksSplitSortRoutes::DEFAULTS['framework_etag']),
-    'catch_all' => env('SEAMPACT_TASKS_SPLIT_SORT_CATCH_ALL', \App\Generated\Api\Laravel\TasksSplitSortRoutes::DEFAULTS['catch_all']),
+    'responses' => env('SEAMPACT_TASKS_SPLIT_SORT_RESPONSES', TasksSplitSortRoutes::DEFAULTS['responses']),
+    'body_validation' => env('SEAMPACT_TASKS_SPLIT_SORT_BODY_VALIDATION', TasksSplitSortRoutes::DEFAULTS['body_validation']),
+    'framework_etag' => env('SEAMPACT_TASKS_SPLIT_SORT_FRAMEWORK_ETAG', TasksSplitSortRoutes::DEFAULTS['framework_etag']),
+    'catch_all' => env('SEAMPACT_TASKS_SPLIT_SORT_CATCH_ALL', TasksSplitSortRoutes::DEFAULTS['catch_all']),
     'public_origin' => env('SEAMPACT_TASKS_SPLIT_SORT_PUBLIC_ORIGIN'),
     'middleware' => [
         'public' => [],

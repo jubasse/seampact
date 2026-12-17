@@ -13,7 +13,7 @@ use App\Generated\Api\Schemas\Channel;
 final readonly class ListChannelsPage
 {
     /**
-     * @param list<Channel> $items
+     * @param  list<Channel>  $items
      */
     public function __construct(
         public array $items,

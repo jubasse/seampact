@@ -13,7 +13,7 @@ use Symfony\Component\HttpFoundation\Response;
 /**
  * The 200 reply of operation 'searchTasks'.
  */
-final readonly class SearchTasksResponse200 implements SearchTasksResult, Responsable
+final readonly class SearchTasksResponse200 implements Responsable, SearchTasksResult
 {
     public function __construct(
         public TaskSearchResult $body,
@@ -21,7 +21,7 @@ final readonly class SearchTasksResponse200 implements SearchTasksResult, Respon
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

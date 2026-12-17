@@ -122,9 +122,13 @@ final class RouteTable
             . "->where(array_fill_keys(\$route['placeholders'], " . var_export(RoutePlaceholder::SEGMENT_REQUIREMENT, true) . '))'
             . "->middleware([{$access}::class, ...{$kindMiddleware}::of(self::API, {$kind})]);";
         $anyCookieless = array_filter($this->routes, fn (array $kept): bool => $this->skipsForgeryCheck($kept['operation'])) !== [];
-        $body = $anyCookieless
-            ? "\t\$registered = {$registration}\n\tif (\$route['cookieless'] ?? false) {\n\t\t\$registered->withoutMiddleware(" . $file->name(self::FORGERY_MIDDLEWARE) . "::class);\n\t}\n"
-            : "\t{$registration}\n";
+        $allCookieless = $this->routes !== [] && array_filter($this->routes, fn (array $kept): bool => !$this->skipsForgeryCheck($kept['operation'])) === [];
+        // Every entry carries the key: reading it with a fallback would be an always-true check.
+        $body = match (true) {
+            $allCookieless => "\t" . rtrim($registration, ';') . '->withoutMiddleware(' . $file->name(self::FORGERY_MIDDLEWARE) . "::class);\n",
+            $anyCookieless => "\t\$registered = {$registration}\n\tif (\$route['cookieless'] ?? false) {\n\t\t\$registered->withoutMiddleware(" . $file->name(self::FORGERY_MIDDLEWARE) . "::class);\n\t}\n",
+            default => "\t{$registration}\n",
+        };
         $class->addMethod('register')->setStatic()->setReturnType('void')
             ->addComment('Registers every contract route, in order, inside the caller\'s route group, each behind the access middleware and the app\'s list for its access kind.')
             ->setBody("foreach (self::ROUTES as \$route) {\n{$body}}");
@@ -179,7 +183,7 @@ final class RouteTable
         $prefix = 'SEAMPACT_' . strtoupper((string) preg_replace(['/(?<=[a-z0-9])(?=[A-Z])/', '/[^A-Za-z0-9]+/'], '_', $api)) . '_';
         $indent = str_repeat(' ', $this->options->indentSpaces);
         $lines = [];
-        $defaults = '\\' . $this->layout->routeTable . '::DEFAULTS';
+        $defaults = PhpClassFile::shortNameOf($this->layout->routeTable) . '::DEFAULTS';
         foreach ([...array_keys($this->defaults()), self::PUBLIC_ORIGIN] as $name) {
             $variable = var_export($prefix . strtoupper($name), true);
             $fallback = $name === self::PUBLIC_ORIGIN ? '' : ", {$defaults}[" . var_export($name, true) . ']';
@@ -191,7 +195,7 @@ final class RouteTable
         }
         $lines[] = "{$indent}],";
 
-        return new GeneratedFile(self::CONFIG_FILE, "<?php\n\ndeclare(strict_types=1);\n\n"
+        return new GeneratedFile(self::CONFIG_FILE, "<?php\n\ndeclare(strict_types=1);\n\nuse {$this->layout->routeTable};\n\n"
             . "// The run-time settings of api '{$api}', read as config('seampact.{$api}.*'); an operation's own settings go under 'operations'.\n"
             . "return [\n" . implode("\n", $lines) . "\n];\n");
     }

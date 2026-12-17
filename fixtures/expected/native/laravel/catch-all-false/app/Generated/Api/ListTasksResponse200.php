@@ -5,7 +5,6 @@ declare(strict_types=1);
 
 namespace App\Generated\Api;
 
-use App\Generated\Api\Schemas\Task;
 use Illuminate\Contracts\Support\Responsable;
 use Illuminate\Http\Request;
 use Seampact\Codegen\Runtime\Replies;
@@ -22,7 +21,7 @@ final readonly class ListTasksResponse200 implements ListTasksResult, Responsabl
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

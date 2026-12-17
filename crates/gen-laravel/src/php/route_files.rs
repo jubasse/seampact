@@ -153,7 +153,8 @@ pub(crate) fn config_script(
 ) -> Result<SourceFile, TargetFailure> {
     let api_id = ir.api.id.as_str();
     let prefix = config_env_prefix(api_id);
-    let defaults = format!("\\{}", names.class_of(ClassRole::Routes)?);
+    let routes_class = names.class_of(ClassRole::Routes)?;
+    let defaults = short_name_of(&PHP, routes_class).to_owned();
     let mut entries: Vec<ArrayEntry> = Vec::new();
 
     for default in route_defaults(options) {
@@ -213,7 +214,11 @@ pub(crate) fn config_script(
     Ok(SourceFile {
         namespace: None,
         doc: Vec::new(),
-        import_groups: Vec::new(),
+        import_groups: vec![vec![Import {
+            path: routes_class.to_owned(),
+            alias: None,
+            kind: ImportKind::Class,
+        }]],
         items: vec![Item::Script(statements)],
     })
 }

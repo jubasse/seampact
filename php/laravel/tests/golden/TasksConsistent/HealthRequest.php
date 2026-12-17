@@ -75,7 +75,7 @@ final class HealthRequest extends FormRequest
      */
     public static function forTest(HealthInput $input): self
     {
-        return HandlerTestRequest::admitted(new self(), TasksContract::class, self::OPERATION_ID, $input, null, []);
+        return HandlerTestRequest::admitted(new self, TasksContract::class, self::OPERATION_ID, $input, null, []);
     }
 
     /**

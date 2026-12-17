@@ -16,7 +16,7 @@ use Symfony\Component\HttpFoundation\Response;
 /**
  * A declared error of operation 'searchTasks', returned by its handler instead of thrown.
  */
-final readonly class SearchTasksErrors implements SearchTasksResult, Responsable
+final readonly class SearchTasksErrors implements Responsable, SearchTasksResult
 {
     private function __construct(
         public string $code,
@@ -65,7 +65,7 @@ final readonly class SearchTasksErrors implements SearchTasksResult, Responsable
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

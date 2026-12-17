@@ -12,6 +12,7 @@ interface DraftsEndpoints
 {
     /**
      * Operation 'deleteDraft'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiUnauthenticatedError
      * @throws ApiCsrfInvalidError
@@ -24,6 +25,7 @@ interface DraftsEndpoints
 
     /**
      * Operation 'getDraft'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiUnauthenticatedError
      * @throws ApiNotFoundError

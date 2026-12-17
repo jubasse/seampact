@@ -4,7 +4,7 @@
 //! a placement class never share a namespace. Two classes taking one name are refused by name.
 
 use indexmap::IndexMap;
-use seampact_code_model::{ApiLayout, PHP, identifier_of};
+use seampact_code_model::{ApiLayout, PHP, PHP_LARAVEL, identifier_of};
 use seampact_diagnostics::InternalError;
 use seampact_family_php::{LARAVEL_RUNTIME, RuntimeClasses};
 use seampact_ir::{ContractIr, Operation};
@@ -36,9 +36,10 @@ impl LaravelNames {
     pub(crate) fn claim(
         ir: &ContractIr,
         kept: &KeptForms,
-        mut layout: ApiLayout,
+        layout: ApiLayout,
         refusals: &mut Refusals,
     ) -> Result<Self, TargetFailure> {
+        let mut layout = layout.with_style(PHP_LARAVEL.style);
         let namespace = layout.namespace().to_owned();
         let laravel_namespace = format!("{namespace}\\{PLACEMENT_NAMESPACE_SEGMENT}");
         let api_type_name = layout.api_type_name().to_owned();

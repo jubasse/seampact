@@ -10,7 +10,7 @@ namespace Seampact\Golden\TasksConsistent\Schemas;
 final readonly class GetTasksBatchInput
 {
     /**
-     * @param list<string> $ids
+     * @param  list<string>  $ids
      */
     public function __construct(
         public array $ids,

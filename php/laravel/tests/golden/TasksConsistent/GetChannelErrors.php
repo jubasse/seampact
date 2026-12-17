@@ -42,7 +42,7 @@ final readonly class GetChannelErrors implements GetChannelResult, Responsable
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

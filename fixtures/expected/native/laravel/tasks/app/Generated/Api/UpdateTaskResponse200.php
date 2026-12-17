@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
 /**
  * The 200 reply of operation 'updateTask'.
  */
-final readonly class UpdateTaskResponse200 implements UpdateTaskResult, Responsable
+final readonly class UpdateTaskResponse200 implements Responsable, UpdateTaskResult
 {
     public function __construct(
         public Task $body,
@@ -22,7 +22,7 @@ final readonly class UpdateTaskResponse200 implements UpdateTaskResult, Responsa
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {
