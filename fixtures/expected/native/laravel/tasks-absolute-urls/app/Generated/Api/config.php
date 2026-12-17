@@ -3,12 +3,14 @@
 
 declare(strict_types=1);
 
+use App\Generated\Api\Laravel\TasksAbsoluteUrlsRoutes;
+
 // The run-time settings of api 'tasksAbsoluteUrls', read as config('seampact.tasksAbsoluteUrls.*'); an operation's own settings go under 'operations'.
 return [
-    'responses' => env('SEAMPACT_TASKS_ABSOLUTE_URLS_RESPONSES', \App\Generated\Api\Laravel\TasksAbsoluteUrlsRoutes::DEFAULTS['responses']),
-    'body_validation' => env('SEAMPACT_TASKS_ABSOLUTE_URLS_BODY_VALIDATION', \App\Generated\Api\Laravel\TasksAbsoluteUrlsRoutes::DEFAULTS['body_validation']),
-    'framework_etag' => env('SEAMPACT_TASKS_ABSOLUTE_URLS_FRAMEWORK_ETAG', \App\Generated\Api\Laravel\TasksAbsoluteUrlsRoutes::DEFAULTS['framework_etag']),
-    'catch_all' => env('SEAMPACT_TASKS_ABSOLUTE_URLS_CATCH_ALL', \App\Generated\Api\Laravel\TasksAbsoluteUrlsRoutes::DEFAULTS['catch_all']),
+    'responses' => env('SEAMPACT_TASKS_ABSOLUTE_URLS_RESPONSES', TasksAbsoluteUrlsRoutes::DEFAULTS['responses']),
+    'body_validation' => env('SEAMPACT_TASKS_ABSOLUTE_URLS_BODY_VALIDATION', TasksAbsoluteUrlsRoutes::DEFAULTS['body_validation']),
+    'framework_etag' => env('SEAMPACT_TASKS_ABSOLUTE_URLS_FRAMEWORK_ETAG', TasksAbsoluteUrlsRoutes::DEFAULTS['framework_etag']),
+    'catch_all' => env('SEAMPACT_TASKS_ABSOLUTE_URLS_CATCH_ALL', TasksAbsoluteUrlsRoutes::DEFAULTS['catch_all']),
     'public_origin' => env('SEAMPACT_TASKS_ABSOLUTE_URLS_PUBLIC_ORIGIN'),
     'middleware' => [
         'public' => [],

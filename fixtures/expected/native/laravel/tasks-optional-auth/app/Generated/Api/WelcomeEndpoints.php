@@ -12,6 +12,7 @@ interface WelcomeEndpoints
 {
     /**
      * Operation 'greeting'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiInternalError
      */
@@ -19,6 +20,7 @@ interface WelcomeEndpoints
 
     /**
      * Operation 'strictGreeting'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiUnauthenticatedError
      * @throws ApiInternalError

@@ -3,12 +3,14 @@
 
 declare(strict_types=1);
 
+use App\Generated\Api\Laravel\TasksOptionalAuthRoutes;
+
 // The run-time settings of api 'tasksOptionalAuth', read as config('seampact.tasksOptionalAuth.*'); an operation's own settings go under 'operations'.
 return [
-    'responses' => env('SEAMPACT_TASKS_OPTIONAL_AUTH_RESPONSES', \App\Generated\Api\Laravel\TasksOptionalAuthRoutes::DEFAULTS['responses']),
-    'body_validation' => env('SEAMPACT_TASKS_OPTIONAL_AUTH_BODY_VALIDATION', \App\Generated\Api\Laravel\TasksOptionalAuthRoutes::DEFAULTS['body_validation']),
-    'framework_etag' => env('SEAMPACT_TASKS_OPTIONAL_AUTH_FRAMEWORK_ETAG', \App\Generated\Api\Laravel\TasksOptionalAuthRoutes::DEFAULTS['framework_etag']),
-    'catch_all' => env('SEAMPACT_TASKS_OPTIONAL_AUTH_CATCH_ALL', \App\Generated\Api\Laravel\TasksOptionalAuthRoutes::DEFAULTS['catch_all']),
+    'responses' => env('SEAMPACT_TASKS_OPTIONAL_AUTH_RESPONSES', TasksOptionalAuthRoutes::DEFAULTS['responses']),
+    'body_validation' => env('SEAMPACT_TASKS_OPTIONAL_AUTH_BODY_VALIDATION', TasksOptionalAuthRoutes::DEFAULTS['body_validation']),
+    'framework_etag' => env('SEAMPACT_TASKS_OPTIONAL_AUTH_FRAMEWORK_ETAG', TasksOptionalAuthRoutes::DEFAULTS['framework_etag']),
+    'catch_all' => env('SEAMPACT_TASKS_OPTIONAL_AUTH_CATCH_ALL', TasksOptionalAuthRoutes::DEFAULTS['catch_all']),
     'public_origin' => env('SEAMPACT_TASKS_OPTIONAL_AUTH_PUBLIC_ORIGIN'),
     'middleware' => [
         'public' => [],

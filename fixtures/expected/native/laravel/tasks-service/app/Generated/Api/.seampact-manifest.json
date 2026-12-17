@@ -27,7 +27,7 @@
     },
     {
       "path": "GetTaskErrors.php",
-      "sha256": "cea53e3a55be4c6bc42f40016b071d0d5a81ce34b37f8edc39b6b971af421b68"
+      "sha256": "7258c019206d0190e6ca9c548c091fc3d8ac7278b690fe67be73e3d5a0395cca"
     },
     {
       "path": "GetTaskHeaders.php",
@@ -43,11 +43,11 @@
     },
     {
       "path": "GetTaskRequest.php",
-      "sha256": "0d5122e33a638e52eed2cc14c2e11b84ed227f6219e0748924107e2529d5fd35"
+      "sha256": "85ba1b74329d66bd95082246e6e373cb07690128a1ca99a0ca750d38f3ae85eb"
     },
     {
       "path": "GetTaskResponse200.php",
-      "sha256": "7797f80226ac909662030a08dff6599c892dac2764f07ecb27101fe879fe49c3"
+      "sha256": "acfd46f4c08c5addc5da22b53661c4156addd3725bed1b9f936df8db80186802"
     },
     {
       "path": "GetTaskResult.php",
@@ -55,7 +55,7 @@
     },
     {
       "path": "InternalEndpoints.php",
-      "sha256": "2a3ffc4eaeaafa64f8868f0bdd2abdf08516d11a6250545b18f0e136e818dbaa"
+      "sha256": "38d18a9762b609205a34c2f86c98c8894d56cb742728e0846591708fa787a41e"
     },
     {
       "path": "Laravel/ServiceAuthenticateHook.php",
@@ -71,7 +71,7 @@
     },
     {
       "path": "Laravel/ServicePrincipalMembers.php",
-      "sha256": "4c9438a6c63f7a4aea00034ba00dd0ade1237d0eaf37e9ad5338de5ca436834a"
+      "sha256": "7db1d6906c72abde5e8561a62b51e9d03d2be39d5d888999b7a23a4ee8d3a415"
     },
     {
       "path": "Laravel/TasksServiceAccessMiddleware.php",
@@ -95,7 +95,7 @@
     },
     {
       "path": "Laravel/TasksServiceRoutes.php",
-      "sha256": "45d594ec94ecf6ece671caf7184d324c5d4f79252e19f641ffe1de80f4a68433"
+      "sha256": "2a32b1211e99f5864e61979e4b248b623ccb762cade3787cad35cafe9909fa68"
     },
     {
       "path": "Laravel/TasksServiceSeampactServiceProvider.php",
@@ -115,11 +115,11 @@
     },
     {
       "path": "Schemas/ApiSchemaInvalidParams.php",
-      "sha256": "d1f61c22d709cbbb52e7d127a9cf9836c09b8fcab0ce867d633e5b5b2ff215c2"
+      "sha256": "268b0baafccb798355ebd3d38ec50ec3bd17b1b7f8820d58342787e33d76f538"
     },
     {
       "path": "Schemas/CallerServiceParams.php",
-      "sha256": "b09b2fa60685de2558b435c98264e4cc30a5b02f5e79796588e8c23bf0cb2674"
+      "sha256": "c0cdcbbe4a9c937b8c4971a260ca06547027cecf87d48271b81b414a4ac812cc"
     },
     {
       "path": "Schemas/IssuesItem.php",
@@ -143,7 +143,7 @@
     },
     {
       "path": "config.php",
-      "sha256": "3ca976fcb832d23ae3909997eb04b4d99a1dede2154c5d9cd6399d4ebe7f1b1e"
+      "sha256": "8aa396ee17b7d5b84d116f544c45dc064d4291e1de40009b825a4764b42d95bc"
     }
   ]
 }

@@ -12,6 +12,7 @@ interface InternalWritesEndpoints
 {
     /**
      * Operation 'createTask'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiUnauthenticatedError
      * @throws ApiForbiddenError

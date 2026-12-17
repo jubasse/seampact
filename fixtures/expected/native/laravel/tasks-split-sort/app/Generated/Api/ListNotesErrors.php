@@ -38,7 +38,7 @@ final readonly class ListNotesErrors implements ListNotesResult, Responsable
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

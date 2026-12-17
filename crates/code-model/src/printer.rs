@@ -5,6 +5,7 @@ mod code;
 mod java_forms;
 mod lines;
 mod php_forms;
+mod pint_doc;
 mod split_lines;
 
 pub use code::{print_arguments, print_expression, print_statements, print_type_use};
@@ -24,6 +25,7 @@ use crate::tree::{
 use code::{print_expression_at, push_statements};
 use java_forms::push_java_declaration;
 use lines::Lines;
+use pint_doc::pint_doc_lines;
 use split_lines::{is_split_form, push_split, split_field_lines};
 
 const PYTHON_SIBLING_PREFIX: &str = ".";
@@ -939,6 +941,15 @@ fn push_block_doc(lines: &mut Lines<'_>, doc: &[String], depth: usize, short: Sh
     } = lines.rules().doc_comment
     else {
         return;
+    };
+
+    let pint_doc: Vec<String>;
+    let doc = if lines.rules().follows_pint() {
+        pint_doc = pint_doc_lines(doc);
+
+        pint_doc.as_slice()
+    } else {
+        doc
     };
 
     if let ([only_line], ShortDocs::OneLine) = (doc, short) {

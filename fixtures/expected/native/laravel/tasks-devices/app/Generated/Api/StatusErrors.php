@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
 /**
  * A declared error of operation 'status', returned by its handler instead of thrown.
  */
-final readonly class StatusErrors implements StatusResult, Responsable
+final readonly class StatusErrors implements Responsable, StatusResult
 {
     private function __construct(
         public string $code,
@@ -38,7 +38,7 @@ final readonly class StatusErrors implements StatusResult, Responsable
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

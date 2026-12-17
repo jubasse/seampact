@@ -12,6 +12,7 @@ interface DevicesEndpoints
 {
     /**
      * Operation 'status'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiUnauthenticatedError
      * @throws ApiInternalError

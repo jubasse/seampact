@@ -17,7 +17,7 @@ use Symfony\Component\HttpFoundation\Response;
 final readonly class GetTasksBatchResponse200 implements GetTasksBatchResult, Responsable
 {
     /**
-     * @param array<string, Task> $body
+     * @param  array<string, Task>  $body
      */
     public function __construct(
         public array $body,
@@ -25,7 +25,7 @@ final readonly class GetTasksBatchResponse200 implements GetTasksBatchResult, Re
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

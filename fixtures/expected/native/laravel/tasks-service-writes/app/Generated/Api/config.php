@@ -3,12 +3,14 @@
 
 declare(strict_types=1);
 
+use App\Generated\Api\Laravel\TasksServiceWritesRoutes;
+
 // The run-time settings of api 'tasksServiceWrites', read as config('seampact.tasksServiceWrites.*'); an operation's own settings go under 'operations'.
 return [
-    'responses' => env('SEAMPACT_TASKS_SERVICE_WRITES_RESPONSES', \App\Generated\Api\Laravel\TasksServiceWritesRoutes::DEFAULTS['responses']),
-    'body_validation' => env('SEAMPACT_TASKS_SERVICE_WRITES_BODY_VALIDATION', \App\Generated\Api\Laravel\TasksServiceWritesRoutes::DEFAULTS['body_validation']),
-    'framework_etag' => env('SEAMPACT_TASKS_SERVICE_WRITES_FRAMEWORK_ETAG', \App\Generated\Api\Laravel\TasksServiceWritesRoutes::DEFAULTS['framework_etag']),
-    'catch_all' => env('SEAMPACT_TASKS_SERVICE_WRITES_CATCH_ALL', \App\Generated\Api\Laravel\TasksServiceWritesRoutes::DEFAULTS['catch_all']),
+    'responses' => env('SEAMPACT_TASKS_SERVICE_WRITES_RESPONSES', TasksServiceWritesRoutes::DEFAULTS['responses']),
+    'body_validation' => env('SEAMPACT_TASKS_SERVICE_WRITES_BODY_VALIDATION', TasksServiceWritesRoutes::DEFAULTS['body_validation']),
+    'framework_etag' => env('SEAMPACT_TASKS_SERVICE_WRITES_FRAMEWORK_ETAG', TasksServiceWritesRoutes::DEFAULTS['framework_etag']),
+    'catch_all' => env('SEAMPACT_TASKS_SERVICE_WRITES_CATCH_ALL', TasksServiceWritesRoutes::DEFAULTS['catch_all']),
     'public_origin' => env('SEAMPACT_TASKS_SERVICE_WRITES_PUBLIC_ORIGIN'),
     'middleware' => [
         'public' => [],

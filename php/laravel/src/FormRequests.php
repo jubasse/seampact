@@ -164,7 +164,7 @@ final class FormRequests
 
         $testRequest = $file->name($this->layout->runtime('HandlerTestRequest'));
         $contract = $file->name($this->layout->contract);
-        $method->setBody("return {$testRequest}::admitted(new self(), {$contract}::class, self::OPERATION_ID, \$input, {$principal}, [" . implode(', ', $scopes) . ']);');
+        $method->setBody("return {$testRequest}::admitted(new self, {$contract}::class, self::OPERATION_ID, \$input, {$principal}, [" . implode(', ', $scopes) . ']);');
     }
 
     /** @param array<string, list<string>> $rules */

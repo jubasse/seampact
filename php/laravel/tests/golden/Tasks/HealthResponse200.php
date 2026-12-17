@@ -21,7 +21,7 @@ final readonly class HealthResponse200 implements HealthResult, Responsable
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

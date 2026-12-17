@@ -16,7 +16,7 @@ use Symfony\Component\HttpFoundation\Response;
 final readonly class DeleteMemoResponse204 implements DeleteMemoResult, Responsable
 {
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

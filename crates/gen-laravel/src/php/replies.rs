@@ -5,8 +5,8 @@
 
 use seampact_code_model::{
     ApiDeclaration, ApiLayout, Declaration, DeclarationRole, Expression, Member, Method,
-    OperationPart, PhpClassFile, Statement, TypeUse, Visibility, call_on, doc_lines, dumped,
-    method, parameter, static_call, this_member, variable,
+    OperationPart, PHP_LARAVEL, PhpClassFile, Statement, TypeUse, Visibility, call_on, doc_lines,
+    dumped, method, parameter, print_type_use, static_call, this_member, variable,
 };
 use seampact_ir::ContractIr;
 use seampact_target::TargetFailure;
@@ -76,6 +76,11 @@ fn responsable(
     declaration
         .implements
         .push(TypeUse::named(&file.type_name(RESPONSABLE)));
+
+    // Pint keeps the implemented interfaces in alphabetical order.
+    declaration
+        .implements
+        .sort_by_key(|implemented| print_type_use(implemented, &PHP_LARAVEL).to_ascii_lowercase());
 
     let replies = file.name(&names.runtime("Replies")?);
     let request = file.name(REQUEST);

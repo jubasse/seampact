@@ -11,6 +11,7 @@ interface TasksEndpoints
 {
     /**
      * Operation 'getTask'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiUnauthenticatedError
      * @throws ApiNotFoundError
@@ -20,6 +21,7 @@ interface TasksEndpoints
 
     /**
      * Operation 'getTasksBatch'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiUnauthenticatedError
      * @throws ApiNotFoundError

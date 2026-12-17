@@ -86,7 +86,7 @@ final class StatusRequest extends FormRequest
      */
     public static function forTest(StatusInput $input, DevicePrincipal $principal): self
     {
-        return HandlerTestRequest::admitted(new self(), TasksDevicesContract::class, self::OPERATION_ID, $input, $principal, []);
+        return HandlerTestRequest::admitted(new self, TasksDevicesContract::class, self::OPERATION_ID, $input, $principal, []);
     }
 
     /**

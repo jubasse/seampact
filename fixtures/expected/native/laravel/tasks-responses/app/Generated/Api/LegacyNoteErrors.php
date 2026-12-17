@@ -43,7 +43,7 @@ final readonly class LegacyNoteErrors implements LegacyNoteResult, Responsable
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

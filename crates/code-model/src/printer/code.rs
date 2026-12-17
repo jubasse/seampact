@@ -326,6 +326,10 @@ pub(crate) fn print_expression_at(
             let arguments = print_arguments(arguments, rules);
 
             match keywords.new {
+                // Pint writes a named class without arguments bare: `new self`.
+                Some(new) if arguments.is_empty() && rules.follows_pint() => {
+                    format!("{new} {class}")
+                }
                 Some(new) => format!("{new} {class}({arguments})"),
                 None => format!("{class}({arguments})"),
             }

@@ -15,7 +15,7 @@ use Symfony\Component\HttpFoundation\Response;
 /**
  * A declared error of operation 'updateNote', returned by its handler instead of thrown.
  */
-final readonly class UpdateNoteErrors implements UpdateNoteResult, Responsable
+final readonly class UpdateNoteErrors implements Responsable, UpdateNoteResult
 {
     private function __construct(
         public string $code,
@@ -79,7 +79,7 @@ final readonly class UpdateNoteErrors implements UpdateNoteResult, Responsable
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

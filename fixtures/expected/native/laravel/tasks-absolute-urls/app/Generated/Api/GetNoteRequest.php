@@ -15,8 +15,8 @@ use Seampact\Codegen\Runtime\Nullability;
 use Seampact\Codegen\Runtime\Presence;
 use Seampact\Laravel\Runtime\BlankStrings;
 use Seampact\Laravel\Runtime\BoundaryMark;
-use Seampact\Laravel\Runtime\FormSteps;
 use Seampact\Laravel\Runtime\FormatRule;
+use Seampact\Laravel\Runtime\FormSteps;
 use Seampact\Laravel\Runtime\HandlerTestRequest;
 use Seampact\Laravel\Runtime\InputTree;
 use Seampact\Laravel\Runtime\Position;
@@ -91,7 +91,7 @@ final class GetNoteRequest extends FormRequest
      */
     public static function forTest(GetNoteInput $input, UserPrincipal $principal): self
     {
-        return HandlerTestRequest::admitted(new self(), TasksAbsoluteUrlsContract::class, self::OPERATION_ID, $input, $principal, []);
+        return HandlerTestRequest::admitted(new self, TasksAbsoluteUrlsContract::class, self::OPERATION_ID, $input, $principal, []);
     }
 
     /**

@@ -15,7 +15,7 @@ use Symfony\Component\HttpFoundation\Response;
 final readonly class PurgeTaskResponse204 implements PurgeTaskResult, Responsable
 {
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

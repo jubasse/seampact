@@ -43,7 +43,7 @@ final readonly class KeyNoteErrors implements KeyNoteResult, Responsable
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

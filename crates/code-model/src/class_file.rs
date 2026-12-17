@@ -2,6 +2,8 @@
 
 use std::collections::HashMap;
 
+use seampact_target::CodeStyle;
+
 use crate::language_rules::LanguageRules;
 use crate::tree::{Declaration, Import, ImportKind, Item, SourceFile};
 
@@ -15,6 +17,7 @@ pub struct PhpClassFile {
     // What separates the segments of a qualified name, and the extension of the file's path.
     separator: char,
     extension: &'static str,
+    style: CodeStyle,
     class_name: String,
     namespace: String,
     short_name: String,
@@ -40,6 +43,7 @@ impl PhpClassFile {
         Self {
             separator,
             extension: rules.file.extension,
+            style: rules.style,
             class_name: class_name.to_owned(),
             namespace: namespace_after(separator, class_name).to_owned(),
             short_name,
@@ -154,12 +158,13 @@ impl PhpClassFile {
     }
 
     /// The `use` lines of the file, sorted as the 1.x printer writes them: by imported name with
-    /// each backslash read as a space, a class of the file's own namespace left out.
+    /// each backslash read as a space (ignoring case under the Pint style), a class of the file's
+    /// own namespace left out.
     #[must_use]
     pub fn imports(&self) -> Vec<Import> {
         let mut sorted: Vec<&(String, String)> = self.uses.iter().collect();
 
-        sorted.sort_by_key(|(_, imported)| imported.replace(self.separator, " "));
+        sorted.sort_by_key(|(_, imported)| self.import_order_key(imported));
 
         sorted
             .into_iter()
@@ -172,12 +177,13 @@ impl PhpClassFile {
             .collect()
     }
 
-    /// The `use function` lines of the file, sorted by imported name.
+    /// The `use function` lines of the file, sorted by imported name (ignoring case under the
+    /// Pint style).
     #[must_use]
     pub fn function_imports(&self) -> Vec<Import> {
         let mut sorted: Vec<&String> = self.function_uses.iter().collect();
 
-        sorted.sort();
+        sorted.sort_by_key(|imported| self.function_order_key(imported));
 
         sorted
             .into_iter()
@@ -225,6 +231,22 @@ impl PhpClassFile {
         }
 
         groups
+    }
+
+    fn import_order_key(&self, imported: &str) -> String {
+        let spaced = imported.replace(self.separator, " ");
+
+        match self.style {
+            CodeStyle::Standard => spaced,
+            CodeStyle::LaravelPint => spaced.to_ascii_lowercase(),
+        }
+    }
+
+    fn function_order_key(&self, imported: &str) -> String {
+        match self.style {
+            CodeStyle::Standard => imported.to_owned(),
+            CodeStyle::LaravelPint => imported.to_ascii_lowercase(),
+        }
     }
 
     fn add_use(&mut self, imported: &str, alias: Option<&str>) {
@@ -300,7 +322,7 @@ fn strip_prefix_ignore_case<'name>(name: &'name str, prefix: &str) -> Option<&'n
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::PHP;
+    use crate::{PHP, PHP_LARAVEL};
 
     const FIELD: &str = "Seampact\\Hooks\\Field";
 
@@ -410,6 +432,32 @@ mod tests {
                 "Vendor\\Alpha\\Gamma",
                 "Vendor\\Zeta\\Zed"
             ]
+        );
+    }
+
+    #[test]
+    fn imports_are_sorted_ignoring_case_under_the_pint_style_only() {
+        let order_of = |rules: &LanguageRules| {
+            let mut file = PhpClassFile::new(rules, "App\\Task");
+
+            file.name("Vendor\\FormSteps");
+            file.name("Vendor\\FormatRule");
+
+            file.imports()
+                .into_iter()
+                .map(|import| import.path)
+                .collect::<Vec<String>>()
+        };
+
+        assert_eq!(
+            order_of(&PHP),
+            ["Vendor\\FormSteps", "Vendor\\FormatRule"],
+            "default style"
+        );
+        assert_eq!(
+            order_of(&PHP_LARAVEL),
+            ["Vendor\\FormatRule", "Vendor\\FormSteps"],
+            "pint style"
         );
     }
 

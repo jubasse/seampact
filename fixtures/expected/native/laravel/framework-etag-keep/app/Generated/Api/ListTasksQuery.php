@@ -13,8 +13,8 @@ use App\Generated\Api\Schemas\TaskState;
 final readonly class ListTasksQuery
 {
     /**
-     * @param list<TaskState>|null $state
-     * @param list<string>|null $sort
+     * @param  list<TaskState>|null  $state
+     * @param  list<string>|null  $sort
      */
     public function __construct(
         public ?array $state,

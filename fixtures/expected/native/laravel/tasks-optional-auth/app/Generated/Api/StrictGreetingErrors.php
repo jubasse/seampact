@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
 /**
  * A declared error of operation 'strictGreeting', returned by its handler instead of thrown.
  */
-final readonly class StrictGreetingErrors implements StrictGreetingResult, Responsable
+final readonly class StrictGreetingErrors implements Responsable, StrictGreetingResult
 {
     private function __construct(
         public string $code,
@@ -38,7 +38,7 @@ final readonly class StrictGreetingErrors implements StrictGreetingResult, Respo
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

@@ -102,6 +102,11 @@ impl RoutePlan {
     pub(crate) fn any_cookieless(&self) -> bool {
         self.entries.iter().any(|entry| entry.cookieless)
     }
+
+    /// Whether the plan has routes and every one of them skips the CSRF middleware.
+    pub(crate) fn all_cookieless(&self) -> bool {
+        !self.entries.is_empty() && self.entries.iter().all(|entry| entry.cookieless)
+    }
 }
 
 // PHP compares arrays by their count first, then element by element.

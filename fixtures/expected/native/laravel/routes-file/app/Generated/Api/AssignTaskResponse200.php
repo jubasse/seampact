@@ -22,7 +22,7 @@ final readonly class AssignTaskResponse200 implements AssignTaskResult, Responsa
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

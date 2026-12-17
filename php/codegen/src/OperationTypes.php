@@ -31,6 +31,7 @@ final class OperationTypes
         private readonly HandlerAccessTypes $handlerAccess,
         private readonly HandlerAccessPlacement $handlerAccessPlacement,
         private readonly array $nativePageClasses = [],
+        private readonly PhpStyle $style = PhpStyle::Standard,
     )
     {
     }
@@ -150,7 +151,12 @@ final class OperationTypes
             return $file;
         }
 
-        $body = $this->types->of($response->body, $file);
+        // Under the Pint style the page class replaces the body, so the items' import would stay unused.
+        $discardsBody = $this->style === PhpStyle::LaravelPint
+            && $response->shape->value === ResponseShape::Page
+            && $names->page !== null
+            && $this->nativePageClass($operation) === null;
+        $body = $this->types->of($response->body, $discardsBody ? new PhpClassFile($names->responses[$response->status]) : $file);
         if ($response->shape->value === ResponseShape::Table) {
             $body = new PhpType('array', "array<string, {$body->doc}>");
         }

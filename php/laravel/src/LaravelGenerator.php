@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Seampact\Laravel;
 
-use Nette\PhpGenerator\PsrPrinter;
 use Seampact\Codegen\ArtefactSwitches;
 use Seampact\Codegen\BootCheckSwitches;
 use Seampact\Codegen\ContractClass;
@@ -19,6 +18,7 @@ use Seampact\Codegen\IrPlace;
 use Seampact\Codegen\KeptForms;
 use Seampact\Codegen\OperationTypes;
 use Seampact\Codegen\PhpClassFile;
+use Seampact\Codegen\PhpStyle;
 use Seampact\Codegen\PhpTypes;
 use Seampact\Codegen\Refusals;
 use Seampact\Codegen\RestrictedSortKeys;
@@ -75,13 +75,13 @@ final class LaravelGenerator implements Generator, HandlerWarningGenerator
 
         $layout = new PhpLayout($ir, $options->namespace, $kept, $refusals);
         $types = new PhpTypes($layout, $kept->maps());
-        $operationTypes = new OperationTypes($layout->api, $types, $refusals, new HandlerAccessTypes($layout, $refusals), HandlerAccessPlacement::Request, self::nativePageClasses($ir));
+        $operationTypes = new OperationTypes($layout->api, $types, $refusals, new HandlerAccessTypes($layout, $refusals), HandlerAccessPlacement::Request, self::nativePageClasses($ir), PhpStyle::LaravelPint);
         $formRequests = new FormRequests($layout, $options->rules, $refusals);
         $mount = $entry->mount ?? '';
         $routes = new RouteTable($layout, $options, $refusals, $mount);
         $replies = new LaravelReplies($layout, $operationTypes);
         $contract = new ContractClass($layout, $kept, $entry->frameworkRoutes, $mount, FrameworkRouteScope::of($entry->artefacts));
-        $routeHelpers = ArtefactSwitches::routeHelpersOn($entry->artefacts) ? new RouteHelpers($layout, $types, $refusals, $mount) : null;
+        $routeHelpers = ArtefactSwitches::routeHelpersOn($entry->artefacts) ? new RouteHelpers($layout, $types, $refusals, $mount, PhpStyle::LaravelPint) : null;
 
         $exceptionFiles = (new ContractExceptions($layout->api, $operationTypes, [self::SHOULDNT_REPORT]))->files($kept);
         $replies->exceptions($exceptionFiles, $kept);
@@ -91,7 +91,7 @@ final class LaravelGenerator implements Generator, HandlerWarningGenerator
             ...$exceptionFiles,
             ...(new EndpointsTypes($layout))->files($kept),
             $contract->file(),
-            ...(new IdentityTypes($layout, $contract, $refusals, self::HOOK_REGISTRATION))->files(),
+            ...(new IdentityTypes($layout, $contract, $refusals, self::HOOK_REGISTRATION, PhpStyle::LaravelPint))->files(),
             ...(new BoundaryClasses($layout, BootCheckSwitches::of($entry->artefacts)))->files(),
         ];
 
@@ -115,7 +115,7 @@ final class LaravelGenerator implements Generator, HandlerWarningGenerator
 
         $refusals->throwIfAny();
 
-        $printer = new PsrPrinter();
+        $printer = new PintPrinter();
         $printer->indentation = str_repeat(' ', $options->indentSpaces);
         $files = array_map(
             static fn (PhpClassFile $file): GeneratedFile => new GeneratedFile($file->path($options->namespace), $printer->printFile($file->file)),

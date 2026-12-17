@@ -70,6 +70,10 @@ final class LaravelReplies
     {
         $class = self::classOf($file);
         $class->addImplement($file->type(self::RESPONSABLE));
+        // Pint keeps the implemented interfaces in alphabetical order.
+        $implements = $class->getImplements();
+        usort($implements, static fn (string $first, string $second): int => strcasecmp(PhpClassFile::shortNameOf($first), PhpClassFile::shortNameOf($second)));
+        $class->setImplements($implements);
         $replies = $file->name($this->layout->runtime('Replies'));
         $request = $file->name(self::REQUEST);
         $method = $class->addMethod('toResponse')->setReturnType($file->type(self::RESPONSE))

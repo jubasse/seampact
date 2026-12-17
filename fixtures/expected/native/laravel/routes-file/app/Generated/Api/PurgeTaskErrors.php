@@ -74,7 +74,7 @@ final readonly class PurgeTaskErrors implements PurgeTaskResult, Responsable
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

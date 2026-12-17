@@ -88,7 +88,7 @@ final class GetPreferencesRequest extends FormRequest
      */
     public static function forTest(GetPreferencesInput $input, UserPrincipal $principal): self
     {
-        return HandlerTestRequest::admitted(new self(), TasksContract::class, self::OPERATION_ID, $input, $principal, []);
+        return HandlerTestRequest::admitted(new self, TasksContract::class, self::OPERATION_ID, $input, $principal, []);
     }
 
     /**

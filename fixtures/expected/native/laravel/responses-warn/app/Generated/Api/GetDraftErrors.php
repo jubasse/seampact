@@ -43,7 +43,7 @@ final readonly class GetDraftErrors implements GetDraftResult, Responsable
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

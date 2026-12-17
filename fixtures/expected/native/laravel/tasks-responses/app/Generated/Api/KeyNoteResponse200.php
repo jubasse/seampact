@@ -22,7 +22,7 @@ final readonly class KeyNoteResponse200 implements KeyNoteResult, Responsable
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

@@ -90,7 +90,7 @@ final class ListChannelsRequest extends FormRequest
      */
     public static function forTest(ListChannelsInput $input, UserPrincipal $principal): self
     {
-        return HandlerTestRequest::admitted(new self(), TasksContract::class, self::OPERATION_ID, $input, $principal, []);
+        return HandlerTestRequest::admitted(new self, TasksContract::class, self::OPERATION_ID, $input, $principal, []);
     }
 
     /**

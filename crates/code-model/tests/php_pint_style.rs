@@ -96,6 +96,52 @@ fn a_concatenation_drops_the_spaces_around_its_dot_in_the_pint_style() {
 }
 
 #[test]
+fn a_new_without_arguments_drops_its_parentheses_in_the_pint_style() {
+    let statements = vec![Statement::Return(Some(Expression::New {
+        class: "self".to_owned(),
+        arguments: Vec::new(),
+    }))];
+
+    assert_eq!(
+        print_statements(&statements, 0, &PHP_LARAVEL),
+        "return new self;\n"
+    );
+    assert_eq!(
+        print_statements(&statements, 0, &PHP),
+        "return new self();\n"
+    );
+}
+
+#[test]
+fn a_method_doc_is_aligned_and_separated_in_the_pint_style() {
+    let method = Method {
+        visibility: Some(Visibility::Public),
+        doc: vec![
+            "Operation 'a'.".to_owned(),
+            "@param Request $request".to_owned(),
+            "@throws AError".to_owned(),
+        ],
+        body: Some(Vec::new()),
+        ..Method::new("handle")
+    };
+    let file = file_of(Declaration {
+        members: vec![Member::Method(method)],
+        ..Declaration::new(DeclarationKind::Class, "Thing")
+    });
+    let pint = "     * Operation 'a'.\n     *\n     * @param  Request  $request\n     *\n     * @throws AError\n";
+    let standard = "     * Operation 'a'.\n     * @param Request $request\n     * @throws AError\n";
+
+    assert!(
+        print_source_file(&file, &PHP_LARAVEL).contains(pint),
+        "pint style"
+    );
+    assert!(
+        print_source_file(&file, &PHP).contains(standard),
+        "default style"
+    );
+}
+
+#[test]
 fn the_pint_style_changes_nothing_but_the_style_of_the_rules() {
     assert_eq!(PHP_LARAVEL.language, PHP.language);
     assert_eq!(PHP_LARAVEL.indent_width, PHP.indent_width);

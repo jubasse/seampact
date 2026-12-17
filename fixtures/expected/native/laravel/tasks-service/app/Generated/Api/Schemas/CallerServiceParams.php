@@ -11,7 +11,7 @@ namespace App\Generated\Api\Schemas;
 final readonly class CallerServiceParams
 {
     /**
-     * @param list<Service> $allowed
+     * @param  list<Service>  $allowed
      */
     public function __construct(
         public array $allowed,

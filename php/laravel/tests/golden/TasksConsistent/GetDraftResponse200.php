@@ -21,7 +21,7 @@ final readonly class GetDraftResponse200 implements GetDraftResult, Responsable
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

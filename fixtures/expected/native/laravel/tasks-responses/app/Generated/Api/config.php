@@ -3,12 +3,14 @@
 
 declare(strict_types=1);
 
+use App\Generated\Api\Laravel\TasksResponsesRoutes;
+
 // The run-time settings of api 'tasksResponses', read as config('seampact.tasksResponses.*'); an operation's own settings go under 'operations'.
 return [
-    'responses' => env('SEAMPACT_TASKS_RESPONSES_RESPONSES', \App\Generated\Api\Laravel\TasksResponsesRoutes::DEFAULTS['responses']),
-    'body_validation' => env('SEAMPACT_TASKS_RESPONSES_BODY_VALIDATION', \App\Generated\Api\Laravel\TasksResponsesRoutes::DEFAULTS['body_validation']),
-    'framework_etag' => env('SEAMPACT_TASKS_RESPONSES_FRAMEWORK_ETAG', \App\Generated\Api\Laravel\TasksResponsesRoutes::DEFAULTS['framework_etag']),
-    'catch_all' => env('SEAMPACT_TASKS_RESPONSES_CATCH_ALL', \App\Generated\Api\Laravel\TasksResponsesRoutes::DEFAULTS['catch_all']),
+    'responses' => env('SEAMPACT_TASKS_RESPONSES_RESPONSES', TasksResponsesRoutes::DEFAULTS['responses']),
+    'body_validation' => env('SEAMPACT_TASKS_RESPONSES_BODY_VALIDATION', TasksResponsesRoutes::DEFAULTS['body_validation']),
+    'framework_etag' => env('SEAMPACT_TASKS_RESPONSES_FRAMEWORK_ETAG', TasksResponsesRoutes::DEFAULTS['framework_etag']),
+    'catch_all' => env('SEAMPACT_TASKS_RESPONSES_CATCH_ALL', TasksResponsesRoutes::DEFAULTS['catch_all']),
     'public_origin' => env('SEAMPACT_TASKS_RESPONSES_PUBLIC_ORIGIN'),
     'middleware' => [
         'public' => [],

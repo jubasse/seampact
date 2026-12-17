@@ -43,7 +43,7 @@ final readonly class GetNoteErrors implements GetNoteResult, Responsable
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

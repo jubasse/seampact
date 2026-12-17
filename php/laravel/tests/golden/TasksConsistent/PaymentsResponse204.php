@@ -15,7 +15,7 @@ use Symfony\Component\HttpFoundation\Response;
 final readonly class PaymentsResponse204 implements PaymentsResult, Responsable
 {
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

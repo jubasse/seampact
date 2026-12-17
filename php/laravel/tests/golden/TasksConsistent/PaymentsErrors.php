@@ -48,7 +48,7 @@ final readonly class PaymentsErrors implements PaymentsResult, Responsable
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

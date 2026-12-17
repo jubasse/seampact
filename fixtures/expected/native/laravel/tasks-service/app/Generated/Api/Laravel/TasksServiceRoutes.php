@@ -46,10 +46,7 @@ final class TasksServiceRoutes
     public static function register(): void
     {
         foreach (self::ROUTES as $route) {
-            $registered = Route::match([$route['method']], $route['uri'], $route['action'])->name($route['name'])->where(array_fill_keys($route['placeholders'], '[^/]++'))->middleware([TasksServiceAccessMiddleware::class, ...KindMiddleware::of(self::API, $route['access'])]);
-            if ($route['cookieless'] ?? false) {
-                $registered->withoutMiddleware(PreventRequestForgery::class);
-            }
+            Route::match([$route['method']], $route['uri'], $route['action'])->name($route['name'])->where(array_fill_keys($route['placeholders'], '[^/]++'))->middleware([TasksServiceAccessMiddleware::class, ...KindMiddleware::of(self::API, $route['access'])])->withoutMiddleware(PreventRequestForgery::class);
         }
     }
 }

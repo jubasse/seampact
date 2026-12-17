@@ -76,7 +76,7 @@ final class DigestRequest extends FormRequest
      */
     public static function forTest(DigestInput $input): self
     {
-        return HandlerTestRequest::admitted(new self(), TasksResponsesContract::class, self::OPERATION_ID, $input, null, []);
+        return HandlerTestRequest::admitted(new self, TasksResponsesContract::class, self::OPERATION_ID, $input, null, []);
     }
 
     /**

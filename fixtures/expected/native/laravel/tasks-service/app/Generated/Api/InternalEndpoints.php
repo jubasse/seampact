@@ -12,6 +12,7 @@ interface InternalEndpoints
 {
     /**
      * Operation 'getTask'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiUnauthenticatedError
      * @throws ApiForbiddenError

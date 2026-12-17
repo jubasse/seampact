@@ -43,7 +43,7 @@ final readonly class GetPreferencesErrors implements GetPreferencesResult, Respo
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

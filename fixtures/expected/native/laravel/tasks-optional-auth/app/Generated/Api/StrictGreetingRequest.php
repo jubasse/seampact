@@ -86,7 +86,7 @@ final class StrictGreetingRequest extends FormRequest
      */
     public static function forTest(StrictGreetingInput $input, ?UserPrincipal $principal): self
     {
-        return HandlerTestRequest::admitted(new self(), TasksOptionalAuthContract::class, self::OPERATION_ID, $input, $principal, []);
+        return HandlerTestRequest::admitted(new self, TasksOptionalAuthContract::class, self::OPERATION_ID, $input, $principal, []);
     }
 
     /**

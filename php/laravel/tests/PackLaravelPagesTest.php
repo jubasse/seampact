@@ -29,7 +29,7 @@ final class PackLaravelPagesTest extends TestCase
         self::assertArrayNotHasKey('ListTasksPage.php', $files);
         $response = $files['ListTasksResponse200.php'] ?? '';
         self::assertStringContainsString('use Illuminate\\Contracts\\Pagination\\LengthAwarePaginator;', $response);
-        self::assertStringContainsString('@param LengthAwarePaginator<int, Task> $body', $response);
+        self::assertStringContainsString('@param  LengthAwarePaginator<int, Task>  $body', $response);
     }
 
     public function testTheBoundaryReadsTheItemsAndTotalOrCursorsOfAPaginator(): void

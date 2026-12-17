@@ -21,7 +21,7 @@ final readonly class GetTaskResponse200 implements GetTaskResult, Responsable
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

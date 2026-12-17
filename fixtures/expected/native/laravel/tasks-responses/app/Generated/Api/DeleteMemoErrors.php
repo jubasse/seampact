@@ -63,7 +63,7 @@ final readonly class DeleteMemoErrors implements DeleteMemoResult, Responsable
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

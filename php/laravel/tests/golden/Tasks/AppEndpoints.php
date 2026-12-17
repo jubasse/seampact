@@ -11,6 +11,7 @@ interface AppEndpoints
 {
     /**
      * Operation 'health'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiInternalError
      */

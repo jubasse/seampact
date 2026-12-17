@@ -355,7 +355,13 @@ impl Builder<'_> {
             return Ok(declaration);
         };
 
-        let mut body = {
+        let mut body = if self.discards_mapped_body(response, names, operation) {
+            // The page class replaces the body, so the items' import would stay unused.
+            let mut scratch = file.clone();
+            let mut file_names = FileNames::new(self.input.layout, &mut scratch);
+
+            map_type_use(body_type_use, self.input.types, &mut file_names)?
+        } else {
             let mut file_names = FileNames::new(self.input.layout, file);
 
             map_type_use(body_type_use, self.input.types, &mut file_names)?
@@ -402,6 +408,20 @@ impl Builder<'_> {
         declaration.members = redacted_class_members(constructor, &sensitive, Vec::new());
 
         Ok(declaration)
+    }
+
+    // Under the Pint style an unused import is a violation: a page class of the target's own
+    // takes the place of the mapped body, which then imports nothing.
+    fn discards_mapped_body(
+        &self,
+        response: &Response,
+        names: &OperationNames,
+        operation: &Operation,
+    ) -> bool {
+        self.input.rules.follows_pint()
+            && response.shape == ResponseShape::Page
+            && names.page.is_some()
+            && self.native_page_class(operation).is_none()
     }
 
     fn native_page_class(&self, operation: &Operation) -> Option<&'static str> {

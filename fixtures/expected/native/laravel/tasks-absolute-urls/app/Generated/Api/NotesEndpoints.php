@@ -12,6 +12,7 @@ interface NotesEndpoints
 {
     /**
      * Operation 'getNote'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiUnauthenticatedError
      * @throws ApiNotFoundError
@@ -21,6 +22,7 @@ interface NotesEndpoints
 
     /**
      * Operation 'listNotes'.
+     *
      * @throws ApiSchemaInvalidError
      * @throws ApiUnauthenticatedError
      * @throws ApiInternalError

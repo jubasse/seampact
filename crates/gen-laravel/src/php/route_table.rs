@@ -232,7 +232,16 @@ fn register_method(
             ))),
         ])],
     );
-    let body = if plan.any_cookieless() {
+    let body = if plan.all_cookieless() {
+        // Every entry carries the key: reading it with a fallback would be an always-true check.
+        let forgery = file.name(FORGERY_MIDDLEWARE);
+
+        vec![Statement::Expression(call_on(
+            registration,
+            "withoutMiddleware",
+            vec![class_constant(&forgery)],
+        ))]
+    } else if plan.any_cookieless() {
         let forgery = file.name(FORGERY_MIDDLEWARE);
 
         vec![

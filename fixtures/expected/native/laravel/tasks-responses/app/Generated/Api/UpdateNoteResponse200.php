@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
 /**
  * The 200 reply of operation 'updateNote'.
  */
-final readonly class UpdateNoteResponse200 implements UpdateNoteResult, Responsable
+final readonly class UpdateNoteResponse200 implements Responsable, UpdateNoteResult
 {
     public function __construct(
         public Note $body,
@@ -22,7 +22,7 @@ final readonly class UpdateNoteResponse200 implements UpdateNoteResult, Responsa
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

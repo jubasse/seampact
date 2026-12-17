@@ -120,7 +120,7 @@ impl Builder<'_> {
         identity: &IdentityId,
         classes: &IdentityClasses,
     ) -> Result<(), TargetFailure> {
-        let interface_file = PhpClassFile::new(self.input.rules, &classes.principal_members);
+        let mut interface_file = PhpClassFile::new(self.input.rules, &classes.principal_members);
         let mut interface = interface_declaration(
             interface_file.short_name(),
             vec![format!(
@@ -191,8 +191,12 @@ impl Builder<'_> {
 
                 php_property_type(property, self.input.types, &mut names)?
             };
-            // The interface is another file, which imports nothing for the type.
-            let interface_type = {
+            let interface_type = if self.input.rules.follows_pint() {
+                let mut names = FileNames::new(self.input.layout, &mut interface_file);
+
+                php_property_type(property, self.input.types, &mut names)?
+            } else {
+                // The interface is another file, which imports nothing for the type.
                 let mut names = UnimportedNames::new(self.input.layout, &interface_file);
 
                 php_property_type(property, self.input.types, &mut names)?

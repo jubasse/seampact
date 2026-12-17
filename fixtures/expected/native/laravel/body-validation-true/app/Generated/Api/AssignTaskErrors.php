@@ -75,7 +75,7 @@ final readonly class AssignTaskErrors implements AssignTaskResult, Responsable
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {

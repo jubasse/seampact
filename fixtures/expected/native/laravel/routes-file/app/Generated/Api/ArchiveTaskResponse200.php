@@ -22,7 +22,7 @@ final readonly class ArchiveTaskResponse200 implements ArchiveTaskResult, Respon
     }
 
     /**
-     * @param Request $request
+     * @param  Request  $request
      */
     public function toResponse($request): Response
     {
