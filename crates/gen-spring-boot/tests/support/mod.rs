@@ -28,7 +28,11 @@ pub struct Reference {
 }
 
 pub fn reference() -> TestResult<Reference> {
-    let ir = reference_ir("tasks")?;
+    reference_of(reference_ir("tasks")?)
+}
+
+/// `ir` and the forms its operations keep.
+pub fn reference_of(ir: ContractIr) -> TestResult<Reference> {
     let mut kept = plan_kept_forms(
         &ir,
         &KeptFormsRequest {

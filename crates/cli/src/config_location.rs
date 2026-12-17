@@ -14,6 +14,24 @@ pub(crate) struct ConfigLocation {
     pub(crate) display_name: String,
 }
 
+/// The location a command reads: as [`config_location`], except that a config file that does
+/// not exist is named from `cwd`, the path the user typed, as the TypeScript CLI does.
+pub(crate) fn command_config_location(
+    cwd: &Utf8Path,
+    config_option: Option<&str>,
+) -> ConfigLocation {
+    let location = config_location(cwd, config_option);
+
+    if location.file.is_file() {
+        return location;
+    }
+
+    ConfigLocation {
+        display_name: display_path(cwd, &location.file),
+        file: location.file,
+    }
+}
+
 /// The app config named by `--config`, else the default file, resolved against `cwd`; problems
 /// name it from its own directory, the project root.
 pub(crate) fn config_location(cwd: &Utf8Path, config_option: Option<&str>) -> ConfigLocation {

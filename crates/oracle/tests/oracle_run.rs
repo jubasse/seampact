@@ -706,3 +706,47 @@ fn the_baseline_schema_wording_of_the_rust_cli_is_accepted_by_the_committed_diff
         MatchOutcome::Accepted
     );
 }
+
+#[test]
+fn a_diagnostic_file_path_from_the_config_directory_is_accepted_by_the_committed_differences() {
+    assert_eq!(
+        committed_outcome_for_cli_text(
+            "cli/compile-error",
+            OutputKind::CliStderr,
+            "/stderr/1",
+            "api.yaml:7:3: error seampact/validate/invalid-value: 'kind' is 'nonsense', not one of its values. Fix: Write one of \"product\", \"service\".",
+            "contract/api.yaml:7:3: error seampact/validate/invalid-value: 'kind' is 'nonsense', not one of its values. Fix: Write one of \"product\", \"service\".",
+        ),
+        MatchOutcome::Accepted
+    );
+}
+
+#[test]
+fn the_source_directory_heading_from_the_config_directory_is_accepted_by_the_committed_differences()
+{
+    assert_eq!(
+        committed_outcome_for_cli_text(
+            "cli/compile-error",
+            OutputKind::CliStderr,
+            "/stderr/0",
+            "In source 'notes' (<root>/contract):",
+            "In source 'notes' (contract):",
+        ),
+        MatchOutcome::Accepted
+    );
+}
+
+#[test]
+fn a_refused_local_source_directory_from_the_config_directory_is_accepted_by_the_committed_differences()
+ {
+    assert_eq!(
+        committed_outcome_for_cli_text(
+            "cli/compile-local-refused",
+            OutputKind::CliStderr,
+            "/stderr/0",
+            "config.source.local: source 'notes': The source 'notes' is a local path (<root>/contract), and local sources are refused here (SEAMPACT_ALLOW_LOCAL=false). Fix: Use a pinned bundle source instead.",
+            "config.source.local: source 'notes': The source 'notes' is a local path (contract), and local sources are refused here (SEAMPACT_ALLOW_LOCAL=false). Fix: Use a pinned bundle source instead.",
+        ),
+        MatchOutcome::Accepted
+    );
+}

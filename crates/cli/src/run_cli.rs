@@ -16,7 +16,7 @@ use crate::bundle_command::{BundleCommandOptions, BundleOutputFlag, bundle_comma
 use crate::check_command::check_command;
 use crate::command::Command;
 use crate::compile_command::{CompileOutputs, EditorSchemasMode, compile_command};
-use crate::config_location::{ConfigLocation, config_location};
+use crate::config_location::{ConfigLocation, command_config_location, config_location};
 use crate::diff_command::diff_command;
 use crate::explain_command::explain_command;
 use crate::generate_command::{GenerateOptions, generate_command};
@@ -429,7 +429,7 @@ fn plugin_run_of(parsed: &ParsedArgs, io: &dyn CliIo) -> Result<PluginRun, Strin
         }
 
         return Ok(PluginRun {
-            location: config_location(io.cwd(), config),
+            location: command_config_location(io.cwd(), config),
             text_file: None,
             local_bundles,
         });
@@ -475,7 +475,7 @@ fn config_location_of(
     parsed: &ParsedArgs,
     io: &dyn CliIo,
 ) -> crate::config_location::ConfigLocation {
-    config_location(io.cwd(), parsed.text("config"))
+    command_config_location(io.cwd(), parsed.text("config"))
 }
 
 /// Prints a `cli.usage` problem and the usage text, and answers the usage exit code.
