@@ -5,6 +5,7 @@
 mod boundary;
 mod endpoints;
 mod form_request;
+mod json_api_resource;
 mod names;
 mod replies;
 mod route_files;
@@ -14,6 +15,7 @@ mod rule_expressions;
 pub(crate) use boundary::{BoundaryInput, boundary_declarations};
 pub(crate) use endpoints::endpoints_declarations;
 pub(crate) use form_request::{FormRequestInput, form_request_declaration};
+pub(crate) use json_api_resource::{accept_resources, json_api_resource_declaration};
 pub(crate) use names::LaravelNames;
 pub(crate) use replies::decorate_replies;
 pub(crate) use route_files::{CONFIG_FILE, ROUTES_FILE, config_script, routes_script};

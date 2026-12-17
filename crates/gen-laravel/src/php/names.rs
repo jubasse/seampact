@@ -13,6 +13,7 @@ use seampact_plan::server_forms::{KeptForms, Refusals};
 use seampact_target::{IrLocation, TargetFailure};
 
 use crate::convention::{ClassRole, PLACEMENT_NAMESPACE_SEGMENT};
+use crate::php::json_api_resource::{JsonApiCollection, json_api_collections};
 
 const REQUEST_SEGMENT: &str = "request";
 
@@ -23,6 +24,7 @@ pub(crate) struct LaravelNames {
     pub layout: ApiLayout,
     classes: Vec<(ClassRole, String)>,
     requests: IndexMap<String, String>,
+    json_api_resources: Vec<(JsonApiCollection, String)>,
     runtime: RuntimeClasses,
 }
 
@@ -81,10 +83,28 @@ impl LaravelNames {
 
         layout.claim_identities(ir, kept, &laravel_namespace, refusals)?;
 
+        let mut json_api_resources = Vec::new();
+
+        for collection in json_api_collections(ir, kept)? {
+            let class_name = format!("{namespace}\\{}", collection.class_name());
+            let claimed = layout.claim(
+                &class_name,
+                &format!(
+                    "the JSON:API resource of collection '{}'",
+                    collection.resource_type
+                ),
+                &api_name_at,
+                refusals,
+            );
+
+            json_api_resources.push((collection, claimed));
+        }
+
         Ok(Self {
             layout,
             classes,
             requests,
+            json_api_resources,
             runtime: RuntimeClasses::new(&LARAVEL_RUNTIME),
         })
     }
@@ -122,6 +142,11 @@ impl LaravelNames {
     /// Every `FormRequest` by operation id.
     pub(crate) fn requests(&self) -> &IndexMap<String, String> {
         &self.requests
+    }
+
+    /// The JSON:API resource class of each collection the pack renders.
+    pub(crate) fn json_api_resources(&self) -> &[(JsonApiCollection, String)] {
+        &self.json_api_resources
     }
 
     /// The full name of the runtime class `simple_name`.

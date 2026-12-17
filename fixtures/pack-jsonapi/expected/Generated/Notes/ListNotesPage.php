@@ -14,7 +14,7 @@ use App\Generated\Notes\Schemas\Note;
 final readonly class ListNotesPage
 {
     /**
-     * @param  list<Note>  $items
+     * @param  list<Note|NotesJsonApiResource>  $items
      */
     public function __construct(
         public array $items,
