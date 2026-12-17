@@ -13,12 +13,12 @@ use Seampact\Codegen\Runtime\Replies;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * The 200 reply of operation 'getNote'.
+ * The 201 reply of operation 'createNote'.
  */
-final readonly class GetNoteResponse200 implements GetNoteResult, Responsable
+final readonly class CreateNoteResponse201 implements CreateNoteResult, Responsable
 {
     public function __construct(
-        public Note $body,
+        public Note|NotesJsonApiResource $body,
     ) {}
 
     /**

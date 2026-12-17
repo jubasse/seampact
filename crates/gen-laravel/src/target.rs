@@ -6,7 +6,7 @@ use seampact_family_php::{
     PhpFramework, PhpFrameworkRow, PhpServer, PhpTargetIdioms, no_validation_attributes,
     php_server_metadata,
 };
-use seampact_ir::{ContractIr, Layer};
+use seampact_ir::{ContractIr, Layer, Origin};
 use seampact_plan::server_forms::Delivery;
 use seampact_target::{BasePathRouting, TargetId, TargetMetadata};
 
@@ -18,6 +18,14 @@ const SHOULDNT_REPORT: &str = "Illuminate\\Contracts\\Debug\\ShouldntReport";
 
 /// The pack whose layer holds the paging styles Laravel answers with its paginators.
 const LARAVEL_PACK_NAME: &str = "@seampact/pack-laravel";
+
+/// The pack whose records the boundary writes as JSON:API resource objects.
+pub(crate) const JSONAPI_PACK_NAME: &str = "@seampact/pack-jsonapi";
+
+/// Whether `origin` is the layer of the pack named `pack_name`.
+pub(crate) fn is_from_pack(origin: &Origin, pack_name: &str) -> bool {
+    matches!(&origin.layer, Layer::Pack(name) if name.as_str() == pack_name)
+}
 
 const PAGES_PAGINATOR: (&str, &str) = (
     "laravelPages",
@@ -38,9 +46,7 @@ pub(crate) fn pack_paginators_of(ir: &ContractIr) -> &'static [(&'static str, &'
     let from_pack = |(style, _): &(&str, &str)| {
         ir.pagings
             .get(*style)
-            .is_some_and(|paging| {
-                matches!(&paging.origin.layer, Layer::Pack(name) if name.as_str() == LARAVEL_PACK_NAME)
-            })
+            .is_some_and(|paging| is_from_pack(&paging.origin, LARAVEL_PACK_NAME))
     };
 
     match (from_pack(&PAGES_PAGINATOR), from_pack(&CURSOR_PAGINATOR)) {

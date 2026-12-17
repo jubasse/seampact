@@ -284,6 +284,8 @@ The page and the limit in the reply are the request's, never the paginator's own
 
 With `@seampact/pack-jsonapi`, the list is paged with `page[number]` and `page[size]`, and the boundary writes each record as a JSON:API resource object (`type`, `id`, `attributes`, `links`) with the `links` and `meta` of the page, as `application/vnd.api+json`. Your handler returns the same records and page facts as without the pack; relationships and `include` are not written yet.
 
+Under the pack, each collection also gets an optional `abstract class <Collection>JsonApiResource` (`NotesJsonApiResource`) that extends Laravel's `JsonApiResource`: its `$attributes` are the record's fields without the id, `toType` is the collection's name, `toId` reads the id property, and it declares no relationship and ignores `include` and `fields[...]` in the query string, so Laravel never answers what the contract does not declare. Extend it with your own model type and override any method; seampact generates no model. A handler may put such a resource where it puts the record (the `body` of a reply, the items of a page): the boundary reads its attributes and id, and the wire is the one the record writes.
+
 ## Signed webhooks
 
 A route signed by a sender (Stripe style) reaches your authenticate hook with the raw body and the signature fields. Check them with `seampact/signed-webhooks`:

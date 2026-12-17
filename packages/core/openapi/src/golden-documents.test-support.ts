@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import type { ContractIR } from "@seampact/spec/ir";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { parse } from "yaml";
@@ -22,10 +22,8 @@ export interface GoldenDocument {
 }
 
 export function goldenDocuments(): GoldenDocument[] {
-  // A case checked by the Rust golden tests alone keeps its documents under `expected/`: no `openapi/` here.
   return readdirSync(GOLDEN_DIRECTORY, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
-    .filter((entry) => existsSync(new URL(`${entry.name}/${OPENAPI_DIRECTORY}/`, GOLDEN_DIRECTORY)))
     .flatMap((entry) => {
       const directory = new URL(`${entry.name}/${OPENAPI_DIRECTORY}/`, GOLDEN_DIRECTORY);
 

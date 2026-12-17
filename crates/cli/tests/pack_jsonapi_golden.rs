@@ -1,7 +1,7 @@
 //! The golden of `@seampact/pack-jsonapi` on the Laravel target: a notes contract whose records are
 //! JSON:API resource objects, whose list pages with `page[number]` and `page[size]`, and whose health
 //! route keeps the bare format, so the media type, the record and page slots and the mixed error
-//! formats are written. The files under `fixtures/golden/pack-jsonapi/expected` are the compiled
+//! formats are written. The files under `fixtures/pack-jsonapi/expected` are the compiled
 //! IR, the OpenAPI document and the generated PHP; `UPDATE_PACK_JSONAPI_GOLDEN=1` rewrites them.
 
 mod common;
@@ -11,10 +11,7 @@ use common::TestResult;
 use golden_support::PackGolden;
 
 const GOLDEN: PackGolden = PackGolden {
-    fixture: concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/../../fixtures/golden/pack-jsonapi"
-    ),
+    fixture: concat!(env!("CARGO_MANIFEST_DIR"), "/../../fixtures/pack-jsonapi"),
     pack: "pack-jsonapi",
     api: "notes",
     update_variable: "UPDATE_PACK_JSONAPI_GOLDEN",

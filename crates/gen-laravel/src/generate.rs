@@ -22,9 +22,10 @@ use crate::convention::{
     ClassRole, LaravelOptions, RouteAction, RoutePlan, RoutesForm, plan_route,
 };
 use crate::php::{
-    BoundaryInput, CONFIG_FILE, FormRequestInput, LaravelNames, ROUTES_FILE, boundary_declarations,
-    config_script, decorate_replies, endpoints_declarations, form_request_declaration,
-    route_table_declaration, routes_script,
+    BoundaryInput, CONFIG_FILE, FormRequestInput, LaravelNames, ROUTES_FILE, accept_resources,
+    boundary_declarations, config_script, decorate_replies, endpoints_declarations,
+    form_request_declaration, json_api_resource_declaration, route_table_declaration,
+    routes_script,
 };
 use crate::target::{LARAVEL_FRAMEWORK, pack_paginators_of};
 
@@ -74,6 +75,7 @@ pub(crate) fn generate_laravel(input: &PhpGenerateInput<'_>) -> Result<Generated
 
     found.extend(built.refusals);
     decorate_replies(&mut declarations, ir, &names)?;
+    accept_resources(&mut declarations, &names)?;
 
     let mut classes: Vec<(PhpClassFile, Declaration)> = declarations
         .into_iter()
@@ -85,6 +87,10 @@ pub(crate) fn generate_laravel(input: &PhpGenerateInput<'_>) -> Result<Generated
         .collect();
 
     classes.extend(endpoints_declarations(ir, &input.plan.kept, &names)?);
+
+    for (collection, class_name) in names.json_api_resources() {
+        classes.push(json_api_resource_declaration(collection, class_name));
+    }
 
     let framework_routes = generate.framework_routes.allowed_routes();
     let boundary_names = boundary_names_of(ir, &names)?;
