@@ -157,6 +157,7 @@ src/server_forms/reader/access.rs#read_principal_enums	php/codegen/src/KeptForms
 src/server_forms/reader/format.rs#read_format	php/codegen/src/KeptForms.php#KeptForms.readFormat
 src/server_forms/reader/format.rs#read_success_shape	php/codegen/src/KeptForms.php#KeptForms.readSuccessShape
 src/server_forms/reader/format.rs#read_page_templates	php/codegen/src/KeptForms.php#KeptForms.readPageTemplates
+src/server_forms/reader/record_wire.rs#writes_record_wire	php/codegen/src/KeptForms.php#KeptForms.writesRecordWire
 src/server_forms/reader/format.rs#read_member_url_slots	php/codegen/src/KeptForms.php#KeptForms.readMemberUrlSlots
 src/server_forms/reader/format.rs#has_member_route	php/codegen/src/KeptForms.php#KeptForms.memberRouteOf
 src/server_forms/reader/format.rs#member_url_slot_written	php/codegen/src/KeptForms.php#KeptForms.memberUrlSlotWritten

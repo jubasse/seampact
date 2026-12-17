@@ -21,7 +21,7 @@ const PAGE_SLOT: &str = "page";
 
 /// The slots a page template may write that the page reply fills: the response roles, the
 /// request path and status, the format's `$meta` (ADR 0002 section 14), `$resource` and
-/// `$itemSelf`. `$collection` and the other item id slots are not yet.
+/// `$itemSelf`. `$collection` and the item id slots only on a target that writes the record wire.
 const RENDERED_PAGE_SLOTS: [&str; 23] = [
     "items",
     "nextCursor",
@@ -127,17 +127,22 @@ impl KeptFormsReader<'_> {
             return Ok(());
         }
 
-        self.read_success_envelope(&shape.body, &shape_at.below(&["body"]))
+        self.read_success_envelope(&shape.body, response_shape, &shape_at.below(&["body"]))
     }
 
     fn read_success_envelope(
         &mut self,
         template: &Template,
+        response_shape: &ResponseShape,
         body_at: &IrLocation,
     ) -> Result<(), TargetFailure> {
         let body = template_json(template)?;
+        let payload_written = self
+            .envelope_payload_slots()
+            .iter()
+            .any(|slot| slot_path(&body, slot).is_some());
 
-        if slot_path(&body, PAYLOAD_SLOT).is_none() {
+        if !payload_written {
             self.refusals.waiting(
                 "format.success.envelope",
                 "A success envelope that does not write `$payload` under named members or merge it",
@@ -153,8 +158,10 @@ impl KeptFormsReader<'_> {
             return Ok(());
         }
 
+        let record_slots = self.record_envelope_slots(response_shape);
+
         for slot in template_slots(&body) {
-            if !ENVELOPE_SLOTS.contains(&slot.as_str()) {
+            if !ENVELOPE_SLOTS.contains(&slot.as_str()) && !record_slots.contains(&slot.as_str()) {
                 self.refusals.waiting(
                     "format.success.slot",
                     &format!("The success envelope slot '${slot}'"),
@@ -237,6 +244,7 @@ impl KeptFormsReader<'_> {
         let rendered_slots: Vec<&str> = RENDERED_PAGE_SLOTS
             .into_iter()
             .filter(|slot| !(offset_style && *slot == PAGE_SLOT))
+            .chain(self.record_page_slots().iter().copied())
             .collect();
 
         for (template, template_at) in templates {

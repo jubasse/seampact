@@ -63,6 +63,12 @@ final class KeptForms
     private const JSON_MEDIA = 'application/json';
     // The response media the replies write: JSON, and JSON-LD, which `pack-api-platform` declares for its items and pages.
     private const SUPPORTED_RESPONSE_MEDIA = [self::JSON_MEDIA, 'application/ld+json'];
+    // The media, envelope slots and page slots only a target that writes the record wire (a JSON:API resource object) fills.
+    private const RECORD_WIRE_MEDIA = ['application/vnd.api+json'];
+    private const FIELDS_SLOT = 'fields';
+    private const ITEM_ENVELOPE_RECORD_SLOTS = ['collection', 'id', self::FIELDS_SLOT];
+    private const COLLECTION_ENVELOPE_RECORD_SLOTS = ['collection'];
+    private const RECORD_PAGE_SLOTS = ['collection', 'itemId', 'itemFields'];
     public const MEMBER_ROUTE_RULE = 'format.self.member-route';
     private const PAGING_PARAMS_DERIVATION = 'paging.params';
     private const QUERY_PART = 'query';
@@ -211,6 +217,12 @@ final class KeptForms
 
             return true;
         }));
+    }
+
+    // Whether the target fills the record slots (`$id`, `$fields`, `$collection`) and writes the record media.
+    private function writesRecordWire(): bool
+    {
+        return $this->releases->arrivalOf(PendingForm::RecordWire) === null;
     }
 
     private function pending(PendingForm $form, string $code, string $description, IrPlace $at, string $fix = Refusals::OPERATION_FIX): void
@@ -431,8 +443,9 @@ final class KeptForms
         }
 
         $body = $shape->body->toJson();
-        $payloadPath = self::slotPath($body, self::PAYLOAD_SLOT);
-        if ($payloadPath === null) {
+        $recordWire = $this->writesRecordWire();
+        $payloadWritten = self::slotPath($body, self::PAYLOAD_SLOT) !== null || ($recordWire && self::slotPath($body, self::FIELDS_SLOT) !== null);
+        if (!$payloadWritten) {
             $this->refusals->waiting('format.success.envelope', 'A success envelope that does not write `$payload` under named members or merge it', $shapeAt->below('body'), Delivery::AfterOneZero);
 
             return;
@@ -441,8 +454,13 @@ final class KeptForms
             return;
         }
 
+        $recordSlots = match (true) {
+            !$recordWire => [],
+            $shapeName === 'item' => self::ITEM_ENVELOPE_RECORD_SLOTS,
+            default => self::COLLECTION_ENVELOPE_RECORD_SLOTS,
+        };
         foreach (self::templateSlots($body) as $slot) {
-            if (!in_array($slot, self::ENVELOPE_SLOTS, true)) {
+            if (!in_array($slot, self::ENVELOPE_SLOTS, true) && !in_array($slot, $recordSlots, true)) {
                 $this->refusals->waiting('format.success.slot', "The success envelope slot '\${$slot}'", $shapeAt->below('body'), Delivery::AfterOneZero);
             }
         }
@@ -485,6 +503,9 @@ final class KeptForms
         $renderedSlots = $style->position->value === PagingPosition::Offset
             ? array_diff(self::RENDERED_PAGE_SLOTS, [self::PAGE_SLOT])
             : self::RENDERED_PAGE_SLOTS;
+        if ($this->writesRecordWire()) {
+            $renderedSlots = [...$renderedSlots, ...self::RECORD_PAGE_SLOTS];
+        }
 
         foreach ($templates as [$template, $templateAt]) {
             $unrendered = array_values(array_unique(array_diff(self::templateSlots($template->toJson()), $renderedSlots)));
@@ -934,7 +955,12 @@ final class KeptForms
         }
 
         if (!in_array($response->media, self::SUPPORTED_RESPONSE_MEDIA, true)) {
-            $this->refusals->waiting('response.media', "A '" . ($response->media ?? 'missing') . "' response body", $at->below('media'), Delivery::AfterOneZero);
+            $description = "A '" . ($response->media ?? 'missing') . "' response body";
+            if (in_array($response->media, self::RECORD_WIRE_MEDIA, true)) {
+                $this->pending(PendingForm::RecordWire, 'response.media', $description, $at->below('media'));
+            } else {
+                $this->refusals->waiting('response.media', $description, $at->below('media'), Delivery::AfterOneZero);
+            }
         }
 
         $this->readType($response->body, $at->below('body'));
