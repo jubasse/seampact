@@ -11,10 +11,7 @@ use common::TestResult;
 use golden_support::PackGolden;
 
 const GOLDEN: PackGolden = PackGolden {
-    fixture: concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/../../fixtures/pack-jsonapi"
-    ),
+    fixture: concat!(env!("CARGO_MANIFEST_DIR"), "/../../fixtures/pack-jsonapi"),
     pack: "pack-jsonapi",
     api: "notes",
     update_variable: "UPDATE_PACK_JSONAPI_GOLDEN",
