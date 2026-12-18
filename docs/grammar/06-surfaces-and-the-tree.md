@@ -99,7 +99,7 @@ A group's path parameters are not member ids, so they derive no `notFound` (ADR 
 #### Relationships
 
 ```yaml
-# notes/api.yaml (excerpt)
+# notes/api.yaml (excerpt: a node under routes)
 notes:
   kind: collection
   id: { noteId: NoteId }

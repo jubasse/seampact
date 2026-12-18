@@ -38,6 +38,65 @@
           ],
           "$comment": "ADR 0002 section 13"
         },
+        "request": {
+          "type": "object",
+          "properties": {
+            "include": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string",
+                  "minLength": 1,
+                  "$comment": "ADR 0002 section 13",
+                  "description": "The include query parameter."
+                },
+                "style": {
+                  "enum": [
+                    "comma",
+                    "repeat"
+                  ],
+                  "$comment": "ADR 0002 section 13"
+                },
+                "$include": {
+                  "$ref": "common.schema.json#/$defs/include"
+                }
+              },
+              "additionalProperties": false,
+              "if": {
+                "properties": {
+                  "$include": true
+                },
+                "required": [
+                  "$include"
+                ]
+              },
+              "else": {
+                "properties": {
+                  "query": true
+                },
+                "required": [
+                  "query"
+                ]
+              },
+              "$comment": "ADR 0002 section 13"
+            },
+            "$include": {
+              "$ref": "common.schema.json#/$defs/include"
+            }
+          },
+          "additionalProperties": false,
+          "$comment": "ADR 0002 section 13"
+        },
+        "identifier": {
+          "$ref": "common.schema.json#/$defs/template",
+          "$comment": "ADR 0002 section 13",
+          "description": "One related record, as it appears in $linkage."
+        },
+        "relationship": {
+          "$ref": "common.schema.json#/$defs/template",
+          "$comment": "ADR 0002 section 13",
+          "description": "One included relationship's value."
+        },
         "success": {
           "type": "object",
           "properties": {
