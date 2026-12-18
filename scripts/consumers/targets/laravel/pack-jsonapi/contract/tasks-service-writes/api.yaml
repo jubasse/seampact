@@ -12,3 +12,4 @@ surfaces:
     requires: [{ right: callerService, params: { allowed: [catalog] } }]
     routes:
       createTask: { relays: tasks.createTask }
+      getTask: { relays: tasks.getTask }
