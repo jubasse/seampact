@@ -76,6 +76,7 @@ export function packProfileOf(
       format ?? bareFormat(ir),
       paging,
       contracts.flatMap((contract) => contract.operations),
+      routeFormatsOf(contracts),
     ),
     contracts,
   );
@@ -129,6 +130,21 @@ function pagingOfPack(ir: ContractIR, packageName: string, layer: string): Pagin
   }
 
   return chosen;
+}
+
+// The formats the routes of the contracts answer in: a route may keep `bare` (or another format) under the pack's.
+function routeFormatsOf(contracts: readonly ContractIR[]): Record<string, WireFormat> {
+  const formats: Record<string, WireFormat> = {};
+
+  for (const contract of contracts) {
+    for (const operation of contract.operations) {
+      const format = contract.formats[operation.format];
+
+      if (format !== undefined) formats[operation.format] = format;
+    }
+  }
+
+  return formats;
 }
 
 function bareFormat(ir: ContractIR): WireFormat {

@@ -21,6 +21,8 @@ const ERROR_STATUS_FLOOR = 400;
 const PAYLOAD_SLOT = "payload";
 const ITEMS_SLOT = "items";
 const ITEM_SLOT = "item";
+const ITEM_RECORD_SLOTS: RecordSlots = { id: "id", fields: "fields" };
+const ELEMENT_RECORD_SLOTS: RecordSlots = { id: "itemId", fields: "itemFields" };
 const PARAMS_SLOT = "params";
 const CODE_SLOT = "code";
 const BARE_ERROR_SLOTS = ["code", "nature", "title", "status", "detail", "instance", "traceId"];
@@ -61,17 +63,73 @@ interface SuccessShape {
 interface Bindings {
   readonly values: Map<string, JsonValue>;
   readonly texts: Map<string, string>;
+  /** The record's id member, to rebuild a record a format writes as its id and fields (`$id`, `$fields`). */
+  readonly idProperty: string | undefined;
+}
+
+/** The slots a record is written as when its id stands apart from its other members. */
+interface RecordSlots {
+  readonly id: string;
+  readonly fields: string;
 }
 
 /**
  * The reader of `format` and, when the api pages, of the page body of `paging`, for the operations of the target;
- * refuses a template it cannot invert.
+ * refuses a template it cannot invert. An operation that sets one of `routeFormats` (a route that keeps `bare`, say)
+ * is read in that format, with no paging style.
  */
 export function formatReaderOf(
   format: WireFormat,
   paging: PagingStyle | undefined,
   operations: readonly Operation[],
+  routeFormats: Readonly<Record<string, WireFormat>> = {},
 ): FormatReader {
+  const readers = new Map([[format.id, shapesOf(format, paging)]]);
+
+  for (const routeFormat of Object.values(routeFormats)) {
+    if (!readers.has(routeFormat.id)) readers.set(routeFormat.id, shapesOf(routeFormat, undefined));
+  }
+
+  return {
+    formatId: format.id,
+    media: format.media,
+    errorMedia: format.error.media,
+    read: (status, body, request) => {
+      const operation = operationAnswering(operations, request);
+      const operationFormat =
+        operation === undefined ? format : formatOf(operation, format, routeFormats);
+
+      if (status >= ERROR_STATUS_FLOOR) return readError(operationFormat, body);
+
+      const shapes = readers.get(operationFormat.id) ?? {};
+      const expected = expectedShapeOf(operationFormat.id, operation, status, request);
+
+      if ("failures" in expected) return { json: body, failures: expected.failures };
+
+      if (BYPASSED_SHAPES.includes(expected.shape)) return { json: body, failures: [] };
+
+      const shape = shapes[expected.shape];
+
+      if (shape === undefined) {
+        return {
+          json: body,
+          failures: [`the suite cannot read the response shape '${expected.shape}'`],
+        };
+      }
+
+      const resource = expected.operation.resource;
+      const idProperty = resource?.idProperty ?? resource?.idParam;
+
+      return readSuccess(format.id, expected.shape, shape, body, idProperty);
+    },
+  };
+}
+
+// The shapes of a format: its own, a page through the paging style when there is one; refuses what it cannot invert.
+function shapesOf(
+  format: WireFormat,
+  paging: PagingStyle | undefined,
+): Readonly<Record<string, SuccessShape>> {
   const shapes: Readonly<Record<string, SuccessShape>> = {
     page: { template: paging?.response.body ?? format.success.page.body, readSlot: ITEMS_SLOT },
     item: { template: format.success.item.body, readSlot: PAYLOAD_SLOT },
@@ -86,39 +144,29 @@ export function formatReaderOf(
   refuseUninvertible(format.id, "error", format.error.body);
   refuseCodeOnlyInText(format.id, format.error.body);
 
-  return {
-    formatId: format.id,
-    media: format.media,
-    errorMedia: format.error.media,
-    read: (status, body, request) => {
-      if (status >= ERROR_STATUS_FLOOR) return readError(format, body);
-
-      const expected = expectedShapeOf(format.id, operations, status, request);
-
-      if (typeof expected !== "string") return { json: body, failures: expected.failures };
-
-      if (BYPASSED_SHAPES.includes(expected)) return { json: body, failures: [] };
-
-      const shape = shapes[expected];
-
-      if (shape === undefined) {
-        return { json: body, failures: [`the suite cannot read the response shape '${expected}'`] };
-      }
-
-      return readSuccess(format.id, expected, shape, body);
-    },
-  };
+  return shapes;
 }
 
-// The shape the operation answering the request declares for the status, or why there is none.
+// The format the operation answers in, when the reader knows it; else the profile's, which then fails the read.
+function formatOf(
+  operation: Operation,
+  format: WireFormat,
+  routeFormats: Readonly<Record<string, WireFormat>>,
+): WireFormat {
+  return Object.hasOwn(routeFormats, operation.format)
+    ? (routeFormats[operation.format] ?? format)
+    : format;
+}
+
+// The operation answering the request and the shape it declares for the status, or why there is none.
 function expectedShapeOf(
   formatId: string,
-  operations: readonly Operation[],
+  operation: Operation | undefined,
   status: number,
   request: SentRequest,
-): string | { readonly failures: readonly string[] } {
-  const operation = operationAnswering(operations, request);
-
+):
+  | { readonly operation: Operation; readonly shape: string }
+  | { readonly failures: readonly string[] } {
   if (operation === undefined) {
     return {
       failures: [
@@ -141,7 +189,7 @@ function expectedShapeOf(
     return { failures: [`the operation '${operation.id}' declares no ${status} response`] };
   }
 
-  return response.shape;
+  return { operation, shape: response.shape };
 }
 
 function readSuccess(
@@ -149,10 +197,11 @@ function readSuccess(
   shapeName: string,
   shape: SuccessShape,
   body: JsonValue,
+  idProperty: string | undefined,
 ): ReadBody {
-  const bindings = emptyBindings();
+  const bindings: Bindings = { ...emptyBindings(), idProperty };
   const failures = invert(shape.template, body, bindings, "", true);
-  const read = bindings.values.get(shape.readSlot);
+  const read = bindings.values.get(shape.readSlot) ?? recordOf(bindings, ITEM_RECORD_SLOTS);
 
   if (failures.length > 0 || read === undefined) {
     return {
@@ -195,11 +244,26 @@ function readError(format: WireFormat, body: JsonValue): ReadBody {
 }
 
 function emptyBindings(): Bindings {
-  return { values: new Map(), texts: new Map() };
+  return { values: new Map(), texts: new Map(), idProperty: undefined };
 }
 
 function copyOf(bindings: Bindings): Bindings {
-  return { values: new Map(bindings.values), texts: new Map(bindings.texts) };
+  return {
+    values: new Map(bindings.values),
+    texts: new Map(bindings.texts),
+    idProperty: bindings.idProperty,
+  };
+}
+
+// A record written as its id and its other members: the members with the id put back first.
+function recordOf(bindings: Bindings, slots: RecordSlots): JsonValue | undefined {
+  const fields = bindings.values.get(slots.fields);
+  const id = bindings.values.get(slots.id) ?? bindings.texts.get(slots.id);
+
+  if (bindings.idProperty === undefined || fields === undefined || !isJsonObject(fields))
+    return undefined;
+
+  return id === undefined ? { ...fields } : { [bindings.idProperty]: id, ...fields };
 }
 
 // Returns what does not match; a slot reads whatever stands where it is written, and must read the same value
@@ -352,7 +416,11 @@ function invertEach(
     const elementBindings = copyOf(bindings);
 
     failures.push(...invert(template.as, element, elementBindings, `${pointer}/${index}`, false));
-    elements.push(elementBindings.values.get(ITEM_SLOT) ?? element);
+    elements.push(
+      elementBindings.values.get(ITEM_SLOT) ??
+        recordOf(elementBindings, ELEMENT_RECORD_SLOTS) ??
+        element,
+    );
   });
 
   return [...failures, ...invertSlot(template.of, elements, bindings, pointer)];

@@ -1,0 +1,28 @@
+{
+  "id": "pack-jsonapi-error-code",
+  "title": "An error of the JSON:API format is one item of its errors array, told by its code",
+  "checks": ["CHK-107"],
+  "profiles": ["pack:jsonapi"],
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/v1/unknown",
+        "headers": {
+          "authorization": "Bearer {{userToken}}"
+        }
+      },
+      "expect": {
+        "status": 404,
+        "body": {
+          "errors": [
+            {
+              "code": "api.not_found",
+              "status": "404"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
