@@ -122,6 +122,29 @@
         "media": "application/problem+json",
         "body": { "kind": "slot", "slot": "payload", "path": [] },
         "headers": []
+      },
+      "request": { "include": { "in": "query", "name": "include", "style": "comma" } },
+      "identifier": {
+        "kind": "object",
+        "members": [
+          {
+            "name": { "kind": "text", "text": "type" },
+            "value": { "kind": "slot", "slot": "collection", "path": [] }
+          },
+          {
+            "name": { "kind": "text", "text": "id" },
+            "value": { "kind": "slot", "slot": "id", "path": [] }
+          }
+        ]
+      },
+      "relationship": {
+        "kind": "object",
+        "members": [
+          {
+            "name": { "kind": "text", "text": "data" },
+            "value": { "kind": "slot", "slot": "linkage", "path": [] }
+          }
+        ]
       }
     }
   },
@@ -884,7 +907,56 @@
       "method": "get",
       "path": "/v1/getTask",
       "safe": true,
-      "params": { "path": [], "query": [], "header": [] },
+      "resource": {
+        "type": "tasks",
+        "idParam": "taskId",
+        "idProperty": "taskId",
+        "relationships": [
+          {
+            "name": "subtasks",
+            "field": "subtasks",
+            "many": true,
+            "target": {
+              "type": "tasks",
+              "idParam": "taskId",
+              "idProperty": "taskId",
+              "item": { "kind": "ref", "schema": "Task" },
+              "memberPath": "/v1/tasks/{taskId}"
+            },
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/tasks/relationships/subtasks"
+            }
+          }
+        ]
+      },
+      "include": {
+        "param": "include",
+        "derivedFrom": {
+          "derivation": "format.include",
+          "from": [{ "layer": "base", "pointer": "/formats/bare/request/include" }]
+        }
+      },
+      "params": {
+        "path": [],
+        "query": [
+          {
+            "name": "include",
+            "type": {
+              "kind": "array",
+              "items": { "kind": "scalar", "type": "string", "refinements": {} },
+              "nullable": false
+            },
+            "required": false,
+            "wire": { "kind": "list", "style": "form", "explode": false, "brackets": false },
+            "derivedFrom": {
+              "derivation": "format.include",
+              "from": [{ "layer": "base", "pointer": "/formats/bare/request/include" }]
+            }
+          }
+        ],
+        "header": []
+      },
       "unknownQuery": { "policy": "refuse" },
       "access": {
         "kind": "optional",

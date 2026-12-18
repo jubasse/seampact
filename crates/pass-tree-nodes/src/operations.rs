@@ -548,6 +548,7 @@ fn resource_of(
                 r#type: resource_type.to_owned(),
                 id_param: None,
                 id_property: None,
+                relationships: None,
             }));
         }
 
@@ -560,6 +561,7 @@ fn resource_of(
             r#type: resource_type.to_owned(),
             id_param: if on_member { id_param } else { None },
             id_property,
+            relationships: None,
         }));
     }
 

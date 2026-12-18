@@ -639,7 +639,46 @@
       "properties": {
         "type": { "type": "string" },
         "idParam": { "type": "string" },
-        "idProperty": { "type": "string" }
+        "idProperty": { "type": "string" },
+        "relationships": {
+          "type": "array",
+          "minItems": 1,
+          "description": "The records the resource refers to, sorted by name; absent when there is none (ADR 0004 section 7).",
+          "items": { "$ref": "#/$defs/Relationship" }
+        }
+      }
+    },
+    "RelationshipTarget": {
+      "type": "object",
+      "description": "The collection a relationship points to, self-contained so a target reads no other operation; 'memberPath' is the member url path, absent when the api has no member 'get' of the target.",
+      "required": ["type", "idParam", "idProperty", "item"],
+      "properties": {
+        "type": { "type": "string", "description": "The '$collection' value of the target." },
+        "idParam": { "type": "string" },
+        "idProperty": { "type": "string" },
+        "item": { "$ref": "schemas.schema.json#/$defs/TypeUse" },
+        "memberPath": { "type": "string" }
+      }
+    },
+    "Relationship": {
+      "type": "object",
+      "description": "A relationship of a resource (invariants ir.relationship.field and ir.relationship.target): 'field' is the optional item property that carries the related records, a list for 'many', nullable otherwise.",
+      "required": ["name", "field", "many", "target", "origin"],
+      "properties": {
+        "name": { "type": "string" },
+        "field": { "type": "string" },
+        "many": { "type": "boolean" },
+        "target": { "$ref": "#/$defs/RelationshipTarget" },
+        "origin": { "$ref": "common.schema.json#/$defs/Origin" }
+      }
+    },
+    "OperationInclude": {
+      "type": "object",
+      "description": "The derived include query parameter, also listed in params.query with derivedFrom 'format.include' (invariant ir.operation.include).",
+      "required": ["param", "derivedFrom"],
+      "properties": {
+        "param": { "type": "string" },
+        "derivedFrom": { "$ref": "common.schema.json#/$defs/DerivedFrom" }
       }
     },
     "OperationExample": {
@@ -722,6 +761,7 @@
         "owner": { "$ref": "#/$defs/Owner" },
         "cache": { "$ref": "#/$defs/Cache" },
         "paging": { "$ref": "#/$defs/Paging" },
+        "include": { "$ref": "#/$defs/OperationInclude" },
         "filteredBy": { "$ref": "common.schema.json#/$defs/RightId" },
         "degradable": { "$ref": "#/$defs/Degradable" },
         "budgetMs": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },

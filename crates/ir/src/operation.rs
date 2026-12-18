@@ -824,6 +824,62 @@ pub struct OperationResource {
     /// The `idProperty` member.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub id_property: Option<String>,
+
+    /// The `relationships` member.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub relationships: Option<Vec<Relationship>>,
+}
+
+/// The collection a relationship points to, self-contained so a target reads no other operation; 'memberPath' is the member url path, absent when the api has no member 'get' of the target.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RelationshipTarget {
+    /// The '$collection' value of the target.
+    pub r#type: String,
+
+    /// The `idParam` member.
+    pub id_param: String,
+
+    /// The `idProperty` member.
+    pub id_property: String,
+
+    /// The `item` member.
+    pub item: TypeUse,
+
+    /// The `memberPath` member.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub member_path: Option<String>,
+}
+
+/// A relationship of a resource (invariants ir.relationship.field and ir.relationship.target): 'field' is the optional item property that carries the related records, a list for 'many', nullable otherwise.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Relationship {
+    /// The `name` member.
+    pub name: String,
+
+    /// The `field` member.
+    pub field: String,
+
+    /// The `many` member.
+    pub many: bool,
+
+    /// The `target` member.
+    pub target: RelationshipTarget,
+
+    /// The `origin` member.
+    pub origin: Origin,
+}
+
+/// The derived include query parameter, also listed in params.query with derivedFrom 'format.include' (invariant ir.operation.include).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct OperationInclude {
+    /// The `param` member.
+    pub param: String,
+
+    /// The `derivedFrom` member.
+    pub derived_from: DerivedFrom,
 }
 
 /// A route example; with 'error', 'value' holds the code's params.
@@ -942,6 +998,10 @@ pub struct Operation {
     /// The `paging` member.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub paging: Option<Paging>,
+
+    /// The `include` member.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub include: Option<OperationInclude>,
 
     /// The `filteredBy` member.
     #[serde(default, skip_serializing_if = "Option::is_none")]

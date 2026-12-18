@@ -292,6 +292,9 @@ fn core_bare() -> WireFormat {
         },
         meta: IrMap::new(),
         error: bare_error(),
+        request: None,
+        identifier: None,
+        relationship: None,
     }
 }
 /// Reads a declared format; absent when it is refused (reported) or declared nowhere (`format-unknown`).
@@ -331,6 +334,9 @@ fn format_of(
         success,
         meta: meta.into_iter().collect(),
         error,
+        request: None,
+        identifier: None,
+        relationship: None,
     }))
 }
 /// What a slot with no value writes: `null` when `absent` is written null, else omitted.

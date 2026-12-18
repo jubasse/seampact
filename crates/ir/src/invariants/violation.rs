@@ -61,6 +61,14 @@ pub enum IrInvariantId {
     ErrorRetryHeader,
     /// An error code whose params carry a sensitive value is never stored.
     ErrorSensitiveNoStore,
+    /// A relationship's field is an optional property of the item, typed as the relationship says.
+    RelationshipField,
+    /// A relationship's target is self-consistent and matches the api's resource of that type.
+    RelationshipTarget,
+    /// A format that writes a relationship slot has the templates and the include role it needs.
+    FormatRelationshipTemplates,
+    /// An operation's include parameter against its format and its resource.
+    OperationInclude,
 }
 
 impl IrInvariantId {
@@ -96,6 +104,10 @@ impl IrInvariantId {
             Self::ErrorRoleParams => "ir.error.role-params",
             Self::ErrorRetryHeader => "ir.error.retry-header",
             Self::ErrorSensitiveNoStore => "ir.error.sensitive-no-store",
+            Self::RelationshipField => "ir.relationship.field",
+            Self::RelationshipTarget => "ir.relationship.target",
+            Self::FormatRelationshipTemplates => "ir.format.relationship-templates",
+            Self::OperationInclude => "ir.operation.include",
         }
     }
 }
