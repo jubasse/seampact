@@ -3,8 +3,8 @@
 # Spring Boot with Gradle (the plugin from the Gradle Plugin Portal) and with Maven from Maven Central, Laravel from
 # Packagist and FastAPI from PyPI. The Spring Boot plugins resolve the compiler from Maven Central and FastAPI from
 # the seampact-compiler wheel, each through the pin it ships; the binary the Laravel and FastAPI consumers bundle the
-# contract with comes from the GitHub release, checked against its SHA256SUMS. Started by hand once the six PHP
-# mirrors are on Packagist. It publishes nothing and reads no secret.
+# contract with comes from the GitHub release, checked against its SHA256SUMS. Started by hand once every PHP
+# mirror is on Packagist. It publishes nothing and reads no secret.
 name: post-release
 
 on:
