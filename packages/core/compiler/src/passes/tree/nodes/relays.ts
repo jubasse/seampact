@@ -80,7 +80,7 @@ interface RelayTarget {
 
 /**
  * The members of a relay route copied from the public operation: method, safety, path, params, input, success
- * responses, paging, concurrency, format and `relays`. Undefined when the target is refused (reported); the
+ * responses, paging, concurrency, format, the resource the format renders and `relays`. Undefined when the target is refused (reported); the
  * copied format and paging style are pushed to `declarations`.
  */
 export function treeNodesRelayShape(
@@ -121,6 +121,7 @@ export function treeNodesRelayShape(
           },
         }),
     ...(operation.format === undefined ? {} : { format: operation.format }),
+    ...(operation.resource === undefined ? {} : { resource: pipelineCopy(operation.resource) }),
     relays: { kind: TREE_NODES_OPERATION_KIND, api, id: target.id },
   };
 }

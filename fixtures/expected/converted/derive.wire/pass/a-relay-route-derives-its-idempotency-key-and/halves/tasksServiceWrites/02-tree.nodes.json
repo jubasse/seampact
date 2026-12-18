@@ -401,6 +401,10 @@
         }
       },
       "format": "bare",
+      "resource": {
+        "type": "tasks",
+        "idProperty": "taskId"
+      },
       "relays": {
         "kind": "httpOperation",
         "api": "tasks",

@@ -1194,6 +1194,10 @@
           "right": "callerService"
         }
       ],
+      "resource": {
+        "idProperty": "taskId",
+        "type": "tasks"
+      },
       "responses": [
         {
           "body": {

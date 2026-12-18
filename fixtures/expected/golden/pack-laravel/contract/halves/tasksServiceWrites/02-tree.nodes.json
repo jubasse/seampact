@@ -954,6 +954,10 @@
         }
       },
       "format": "laravel",
+      "resource": {
+        "type": "tasks",
+        "idProperty": "taskId"
+      },
       "relays": {
         "kind": "httpOperation",
         "api": "tasks",
