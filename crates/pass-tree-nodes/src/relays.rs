@@ -9,9 +9,9 @@ use seampact_diagnostics::{
 };
 use seampact_ir::{
     ContractIr, DerivationId, DerivedFrom, FormatId, HttpMethod, ImportedIr, IrClosedCheck,
-    IrClosedDeclaration, IrMap, Operation, OperationId, OperationRef, Origin, Paging, PagingId,
-    PagingStyle, Param, Params, Response, ResponseHeader, SortKey, SurfaceId, ValueSource,
-    WireFormat, check_ir_closed_declaration, derivation_ids,
+    IrClosedDeclaration, IrMap, Operation, OperationId, OperationRef, OperationResource, Origin,
+    Paging, PagingId, PagingStyle, Param, Params, Response, ResponseHeader, SortKey, SurfaceId,
+    ValueSource, WireFormat, check_ir_closed_declaration, derivation_ids,
 };
 use seampact_json::JsonValue;
 use seampact_pass_tree_shared::{
@@ -137,6 +137,14 @@ impl RelayedOperation<'_> {
         .ok_or_else(|| InternalError::new("a relayed operation has no surface"))
     }
 
+    /// The resource the operation's format renders.
+    fn resource(&self) -> Option<&OperationResource> {
+        match self {
+            Self::Draft(operation) => operation.resource.as_ref(),
+            Self::Imported(operation) => operation.resource.as_ref(),
+        }
+    }
+
     /// The id of the format the operation writes.
     fn format(&self) -> Option<&FormatId> {
         match self {
@@ -204,7 +212,7 @@ struct ImportedMissing {
 }
 
 /// The members of a relay route copied from the public operation: method, safety, path, params, input, success
-/// responses, paging, concurrency, format and `relays`.
+/// responses, paging, concurrency, format, the resource the format renders and `relays`.
 ///
 /// `None` when the target is refused (reported); the copied format and paging style are pushed to `declarations`.
 pub(crate) fn tree_nodes_relay_shape<'node, 'raw>(
@@ -265,6 +273,7 @@ pub(crate) fn tree_nodes_relay_shape<'node, 'raw>(
         paging,
         concurrency,
         format: operation.format().cloned(),
+        resource: operation.resource().cloned(),
         relays: Some(OperationRef {
             kind: TREE_NODES_OPERATION_KIND,
             api: source.api.clone(),
@@ -1022,7 +1031,54 @@ mod tests {
         Layer, Origin, OverLimitPolicy, Paging, PagingId, PagingToken, RightId, SortKey,
     };
 
+    use std::error::Error;
+
+    use seampact_ir::{OperationId, OperationResource};
+    use seampact_pass_tree_shared::TREE_NODES_OPERATION_KIND;
+    use seampact_pipeline::testing::{FakeSchemaService, HalfFixture};
+    use seampact_pipeline::{DraftIr, DraftOperation};
+
     use super::{copied_paging, path_under_prefix};
+
+    #[test]
+    fn a_relay_route_keeps_the_resource_its_public_operation_renders() -> Result<(), Box<dyn Error>>
+    {
+        let resource = OperationResource {
+            r#type: "tasks".to_owned(),
+            id_param: Some("taskId".to_owned()),
+            id_property: None,
+        };
+        let mut public = DraftIr::new();
+
+        public.operations.push(DraftOperation {
+            kind: Some(TREE_NODES_OPERATION_KIND),
+            id: Some(OperationId::new("getTask".to_owned())),
+            origin: Some(origin_in("/surfaces/public/routes/getTask")),
+            resource: Some(resource.clone()),
+            ..DraftOperation::default()
+        });
+
+        let mut fixture = HalfFixture::from_json(
+            r#"{
+              "api": {"name": "svc", "version": 1, "kind": "service"},
+              "surfaces": {"internal": {"prefix": "/internal/v{version}", "routes": {
+                "getTask": {"relays": "tasks.getTask"}}}}
+            }"#,
+        )?
+        .with_relayed("tasks", public);
+        let schemas = FakeSchemaService::new();
+        let draft = DraftIr::new();
+        let output = fixture.with_context(|context| crate::run(&draft, context, &schemas))??;
+        let relayed: Vec<Option<&OperationResource>> = output
+            .operations
+            .iter()
+            .map(|operation| operation.resource.as_ref())
+            .collect();
+
+        assert_eq!(relayed, [Some(&resource)]);
+
+        Ok(())
+    }
 
     fn origin_in(pointer: &str) -> Origin {
         Origin {
