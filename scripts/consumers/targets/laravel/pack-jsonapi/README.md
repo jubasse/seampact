@@ -1,0 +1,3 @@
+The pack-jsonapi variant of the Laravel consumer: the reference contract under `@seampact/pack-jsonapi` (`contract/`, bundled by `../../php/bundle.sh`) and the files `assemble.sh <work> <bundled> pack-jsonapi` copies over the app, whose item and list controllers return resources that extend the generated `JsonApiResource` base over Eloquent models built from the app's records.
+
+`contract/` is the reference with the pack listed, the `jsonapiPages` paging style on the tasks list and `format: bare` on the routes whose output is no collection item (the health probe, the search result, the preferences, the device status, both greetings and the digest), which the JSON:API template cannot render.
