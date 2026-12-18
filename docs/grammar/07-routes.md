@@ -52,6 +52,19 @@ export:
       headers: { Location: Url, Retry-After: RetryAfterSeconds }
 ```
 
+#### The include parameter
+
+A format may declare an `include` request role (section 13), and the compiler then derives the include parameter on the operations whose response renders relationships (section 6, "Relationships").
+
+- Derivation: the compiler derives the parameter on an operation if and only if the operation is safe, its success payload is its resource's item or a page of it (not another `output`), its format declares `request.include`, its success shape writes `$relationships` or `$itemRelationships` (the format's `item` for an item, the paging style's body or the format's `page` for a page), and its resource has relationships. A batch read or an unpaged list whose shape writes neither gets none.
+- The parameter is optional and a list of an enum of the relationship names in name order, named by ADR 0007 from the resource and the role (`NotesInclude`), without `uniqueItems`: duplicates are removed, not refused. An authored `query` field or a derived paging, sort or filter parameter of the same name is a compile error naming both.
+- Wire: the role's `style` (`comma` by default, or `repeat`), not `conventions.query.lists`. `include=` (present and empty) is the empty set on every target, an exception to the `comma` empty-value case above; the key sent twice (`include=a&include=b`) answers 400 from the `schemaInvalid` role on every target. An unknown name, a dotted path or an empty item inside a non-empty value (`include=a,,b`) answers 400 from the `schemaInvalid` role.
+- Refusal: under a format that declares `request.include`, an operation with no derived include parameter answers 400 from the `schemaInvalid` role to a request that carries that key, whatever `unknownQuery` says.
+- Handler: it receives the requested names as a set (duplicates removed, request order). For each requested relationship the field must be present, `[]` for an empty to-many and `null` for an empty to-one; a requested field left out is an internal error (500) the boundary names with the operation and the relationship. A filled field that was not requested is not rendered.
+- Visibility: on an operation with the include parameter, the relationship fields leave every record slot (`$payload`, `$item`, `$items`, `$fields`, `$itemFields`) and reach the wire only through the relationship slots; a target item's own relationship fields leave `$fields` in `identifier` and `$itemFields` over `$included` alike. On any other operation the field is an ordinary optional field.
+- Field rights: the output projection (ADR 0003 section 6, per pointer, so `Note.author.email` is projected on the notes operation) applies to the handler's record before the boundary moves related records into `included` and before deduplication. The target collection's own access is not checked for included records; a contract that needs it does not declare the relationship.
+- Relay: a relay copies the include parameter and the resource with its relationships. A relationship's `memberPath` is kept only when the service api relays the target's member `get`, rewritten to that relay route's path; otherwise it is left out, and `$itemSelf` or `$self` over that target is refused by name, naming the missing relay.
+
 #### Bodies beyond JSON
 
 Uploads, downloads, form posts and redirects are part of the contract, typed like any body ([A39](../decisions.md#a39)), and every target renders them with its framework's own mechanism (ADR 0012).

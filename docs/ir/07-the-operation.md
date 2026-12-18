@@ -6,7 +6,8 @@ interface Operation {
   id: string;  name: Name;                   // 'assignTask'
   surface: SurfaceId;
   op?: 'list' | 'get' | 'create' | 'update' | 'delete' | 'batch';   // the ops shorthand it came from
-  resource?: { type: string; idParam?: string; idProperty?: string };   // the collection or single it belongs to: '$collection' value, member id parameter, item id property
+  resource?: { type: string; idParam?: string; idProperty?: string;      // the collection or single it belongs to: '$collection' value, member id parameter, item id property
+               relationships?: Relationship[] };                         // sorted by name; absent when none
   features: Feature[];                       // must-understand features this operation uses (ADR 0005)
   method: 'get' | 'post' | 'put' | 'patch' | 'delete';
   path: string;                              // '/v1/channels/{channelId}/tasks/{taskId}/assign'
@@ -35,6 +36,7 @@ interface Operation {
   owner?: { kind: 'caller'; origin };
   cache?: Cache;
   paging?: Paging;
+  include?: { param: string; derivedFrom };    // the derived include query parameter, also in params.query with derivedFrom 'format.include'
   filteredBy?: RightId;
   degradable?: { paths: string[]; header?: string; origin };   // header: irRevision 4
   budgetMs?: number;  deadlineHeader?: string;
@@ -48,6 +50,12 @@ interface Operation {
   tags: string[];
   examples: Record<string, { status?: number; request?: true; error?: ErrorCode; value: unknown }>;   // error: value holds the code's params
   docs; extensions; origin;
+}
+
+interface Relationship {
+  name: string; field: string; many: boolean;   // field: the item property that carries the related records (optional; a list for many, nullable for a to-one)
+  target: { type: string; idParam: string; idProperty: string; item: TypeUse; memberPath?: string };   // self-contained: the target collection's '$collection' value, id parameter, id property, item and member url path
+  origin;
 }
 
 type Access =
@@ -118,5 +126,7 @@ interface Paging {
   origin;
 }
 ```
+
+- `resource.relationships` and `include` (grammar 06 and 07) carry the relationships of a resource and the include parameter of an operation. A `Relationship` is self-contained, so a target renders linkage and included records without reading another operation: `target.memberPath` is kept only when the api (or, on a relay, the service api relays) has the target's member `get`. An operation lists the must-understand feature `relationships` if and only if its format declares `request.include`, whether `include` is set (it renders relationships) or not (it refuses the key with 400); `bare` declares none, so an operation under it never lists the feature. The invariants: `ir.relationship.field` (the field is an optional item property, a list for `many`, nullable for a to-one), `ir.relationship.target` (self-consistent, and equal to the api's resource of that type when one exists), `ir.operation.include` (set if and only if the derivation of grammar 07 holds, and then the operation's format has `identifier` and `relationship`). A target may refuse an include role of `style: repeat` by name.
 
 - `Cache.noStore` is set on an operation whose responses carry a sensitive value (ADR 0003 section 6, invariant `ir.cache.sensitive-no-store`): a property marked sensitive, or a scalar use marked sensitive (section 5), reached from a body through array items, JSON content, object properties, map keys and values and union variants, or from a response header's type. Without a `cache`, the compiler writes `{ family: never, noStore: true }` located at the value, derivation `cache.sensitive`. A value outside a field of the body (a whole scalar body or its items, a map key, a response header) is no-store under `conventions.cache.sensitiveElsewhere: noStore`, the default, and a compile error under `refuse` (ADR 0002 section 13), so the IR never holds one without `noStore`. An error code whose params carry a sensitive value follows the same convention through `ErrorDecl.noStore` (section 4, invariant `ir.error.sensitive-no-store`): a target writes `Cache-Control: no-store` on every response of that code, whatever the operation's `cache`.

@@ -86,8 +86,13 @@ formats:
 | `success.item`, `success.table`, `success.list`, `success.page` | one per response shape: `{ body, headers }`. `body` is a template, `$payload` by default (`$items` for `page`); `headers` maps a header name to a template. `item` is one record or any non-list body, `table` the id-keyed object of a `batch` read, `list` an unpaged list, `page` a paged list, whose paging style adds members to it or replaces its body (section 14) |
 | `meta` | the meta fields, each `{ fill, schema }`: `fill` is `now`, `traceId`, `degraded`, a `principal.<field>` source, or `handler`; `handler` and `principal.<field>` then need `schema` |
 | `error` | `{ media, body, headers }`; `media` defaults to the format's. A format without `error` uses the `bare` error. The body must write `$code`, as a member or inside a text template (`'https://errors.acme.com/${code}'`), so a client can tell the code; a format whose error writes no `$code` is a compile error naming the format, unless `conventions.errors.requireCode` is `false` |
+| `request.include` | `{ query: <name>, style: comma \| repeat }`: the include request role (section 7, "The include parameter") |
+| `identifier` | the template of one related record as it appears in `$linkage` |
+| `relationship` | the template of one included relationship's value |
 
 A shape left out uses its default (`body: $payload`, or `$items` for a page, and no headers), so `bare` writes only its error.
+
+`identifier` and `relationship` have no default. A format whose own templates write `$relationships` or `$itemRelationships` without both keys, or without `request.include`, is a compile error naming the missing key. The same check runs per operation on the shape it renders, a paging style body included: an operation whose rendered shape writes a relationship slot under a format that lacks `identifier`, `relationship` or `request.include` is a compile error naming the operation, the style and the missing key. `identifier` takes only the slots `$collection`, `$id`, `$fields` and `$self`, and `relationship` only `$linkage`; any other slot there is a compile error naming the template. Inside `identifier`, `$self` is the related record's member URL, with no request-URL fallback.
 
 #### Templates
 
@@ -117,13 +122,21 @@ The slots are a closed set:
 | `$meta` | the object of the format's `meta` fields; in `success.page`, joined by the `meta` members of the paging style (section 14) | success shapes, paging styles |
 | `$items` | the page's records, as the handler returns them | `success.page`, paging styles |
 | `$status` | the HTTP status | everywhere |
-| `$self` | the URL of what the body describes: the member URL (built from `$id`) when the body is the collection's item, which has the id property; the current page of a paged list, the request URL otherwise | everywhere |
+| `$self` | the URL of what the body describes: the member URL (built from `$id`) when the body is the collection's item, which has the id property; the current page of a paged list, the request URL otherwise; in `identifier`, the related record's member URL with no request-URL fallback | everywhere |
 | `$path` | the request path, without the query | everywhere |
 | `$resource` | the item schema's `typeName` (ADR 0003 section 6), or its name (`Task`) | success shapes, paging styles |
 | `$collection` | the collection's or single's `resourceType`, or its node name (`tasks`); also a member name; in `item`, only on an operation that belongs to a collection or single | `item`, `table`, `list`, paging styles |
 | `$id`, `$fields` | the record's id, and the record without its id member | `item` |
 | `$item`, `$itemId`, `$itemFields`, `$itemSelf` | inside `$as`: the element, its id, the element without its id member, its member URL | `$as` |
+| `$relationships` | an object, one member per requested relationship in name order, named by the relationship and valued by `relationship`; no value when the request carries no include parameter or an empty one | `item` |
+| `$itemRelationships` | the same for the element; no value for an element of `$included` (one level) | `$as` over `$items` |
+| `$linkage` | to-one: the `identifier` of the related record, or JSON `null`; to-many: the array of their `identifier`s, `[]` when empty. Always has a value, and its `null` is written whatever `absent` says | `relationship` only |
+| `$included` | the distinct related records of every requested relationship of the body's primary records, with any (collection, id) pair of the primary data left out; no value when the request carries no include parameter, `[]` when it carries one (even empty) and nothing remains | `item`, `success.page`, paging style bodies; refused inside `$as`, `identifier` and `relationship` |
+| `$itemCollection` | the element's `$collection` value; not a name slot | `$as` |
+| `$collection`, `$id`, `$fields`, `$self` in `identifier` | the related record's collection value, id, the record without its id, and its member URL (refused as `$itemSelf` is when the target has no member route) | `identifier` only |
 | `$code`, `$nature`, `$title`, `$detail`, `$instance`, `$traceId`, `$params` | the error's code, nature, written title (a slot with no value when the code has none: a member holding only `$title` is then left out, or written `null` under `absent: null`), optional text, optional occurrence reference, optional trace id, and its params object | `error` |
 | `$<role>` | a paging response role (section 14) or an error-role datum (section 11) | paging styles, role params |
 
 `$id`, `$fields`, `$itemId`, `$itemFields` and `$itemSelf` read the item property named by the collection's `idProperty`, or else named like its `id` parameter (`taskId`); a format that uses one on an operation whose item lacks that property fails to compile, naming the operation and the property. The batch table is keyed by the same property. The URL slots (`$self`, `$itemSelf` and the URL roles of section 14) are relative references by default; `conventions.urls: absolute` writes absolute URLs, each starting with one public origin (scheme, host, optional port) configured on the target, never the request's `Host` or forwarded headers; a target without one refuses to generate or to start, naming the setting. `bare` (format) is reserved: a declared `bare` replaces the default. The names `never` (cache family) and `none` (paging style) are reserved, and so are the portable format names in `scalars` (ADR 0003 section 8).
+
+Relationship slots (section 6, "Relationships"): traversal is the primary records in body order, then the relationships in name order, then the linkage order, and the first occurrence wins; the dedup key is the `$collection` value and the id as rendered text (`1` and `"1"` are one record on every target). Inside `{ $each: $included, $as }`, `$itemId`, `$itemFields` and `$itemSelf` read the related record with its own target's id property and member URL. A `$each` over a slot without a value has no value, and its member follows `absent`. A format that wants HAL's `_embedded` writes `identifier: { $merge: $fields, _links: { self: { href: $self } } }`, `relationship: $linkage` and an item member `_embedded: $relationships`.
