@@ -1,6 +1,6 @@
-dir	skills/seampact-fix-error		
+dir	skills/seampact-fix-error		Fix a seampact error or a failed seampact command.
 sub	skills/seampact-fix-error/references	
-file	skills/seampact-fix-error/SKILL.md	name: seampact-fix-error
+file	skills/seampact-fix-error/SKILL.md	Fix a seampact error or a failed seampact command.
 doc	skills/seampact-fix-error/SKILL.md	#	Fix a seampact error		generate
 doc	skills/seampact-fix-error/SKILL.md	##	Common cases		generate
 doc	skills/seampact-fix-error/SKILL.md	##	Never		generate

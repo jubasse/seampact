@@ -1,5 +1,5 @@
-dir	.claude/skills/seampact-rust		
-file	.claude/skills/seampact-rust/SKILL.md	name: seampact-rust
+dir	.claude/skills/seampact-rust		How Rust is written in seampact's 2.0.0 Rust core, beyond...
+file	.claude/skills/seampact-rust/SKILL.md	How Rust is written in seampact's 2.0.0 Rust core, beyond what PORTING.md and clippy enforce.
 doc	.claude/skills/seampact-rust/SKILL.md	#	Rust in seampact		xtask
 doc	.claude/skills/seampact-rust/SKILL.md	##	Lints		
 doc	.claude/skills/seampact-rust/SKILL.md	##	Ownership		

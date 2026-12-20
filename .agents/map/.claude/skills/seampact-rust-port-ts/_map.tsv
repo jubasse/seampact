@@ -1,3 +1,3 @@
-dir	.claude/skills/seampact-rust-port-ts		
-file	.claude/skills/seampact-rust-port-ts/SKILL.md	name: seampact-rust-port-ts
+dir	.claude/skills/seampact-rust-port-ts		The procedure for porting a seampact TypeScript module to...
+file	.claude/skills/seampact-rust-port-ts/SKILL.md	The procedure for porting a seampact TypeScript module to Rust for 2.0.0, from a port brief to a green oracle and a hand-back.
 doc	.claude/skills/seampact-rust-port-ts/SKILL.md	#	Porting a TypeScript module to Rust		oracle xtask

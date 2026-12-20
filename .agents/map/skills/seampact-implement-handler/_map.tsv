@@ -1,6 +1,6 @@
-dir	skills/seampact-implement-handler		
+dir	skills/seampact-implement-handler		Write or fix the handler code behind a seampact-generated...
 sub	skills/seampact-implement-handler/references	
-file	skills/seampact-implement-handler/SKILL.md	name: seampact-implement-handler
+file	skills/seampact-implement-handler/SKILL.md	Write or fix the handler code behind a seampact-generated API.
 doc	skills/seampact-implement-handler/SKILL.md	#	Implement a handler		generate
 doc	skills/seampact-implement-handler/SKILL.md	##	Rules that save a round trip		
 doc	skills/seampact-implement-handler/SKILL.md	##	Stop and ask the user		generate
