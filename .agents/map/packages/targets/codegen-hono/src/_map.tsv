@@ -1,0 +1,7 @@
+dir	packages/targets/codegen-hono/src		The Hono server target: a `registerRoutes` function per a...
+file	packages/targets/codegen-hono/src/hono-module.ts	
+sym	packages/targets/codegen-hono/src/hono-module.ts	HONO_MODULE	constant	private		
+sym	packages/targets/codegen-hono/src/hono-module.ts	honoModuleSource	function	export		
+file	packages/targets/codegen-hono/src/index.ts	The Hono server target: a `registerRoutes` function per api that places the shared request checks of `@seampact/server-runtime`, in their...
+file	packages/targets/codegen-hono/src/target.ts	
+sym	packages/targets/codegen-hono/src/target.ts	target	constant	export	2	The Hono target, as the CLI loads it.

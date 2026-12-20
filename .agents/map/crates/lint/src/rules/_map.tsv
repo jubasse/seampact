@@ -1,0 +1,40 @@
+dir	crates/lint/src/rules		The core rules, one module each, in the order of the gram...
+file	crates/lint/src/rules/cookie_without_csrf.rs	A cookie scheme without `csrf` (grammar section 9).
+sym	crates/lint/src/rules/cookie_without_csrf.rs	check	function	pub(crate)		The findings of the rule `seampact/cookie-without-csrf`.
+file	crates/lint/src/rules/credential_name.rs	A property named like a credential and not `sensitive` (ADR 0003 section 6).
+sym	crates/lint/src/rules/credential_name.rs	CREDENTIAL_PAIRS	constant	private		The last two words (`apiKey`, `private_key`).
+sym	crates/lint/src/rules/credential_name.rs	CREDENTIAL_WORDS	constant	private		The last word of a credential name (`accessToken`, `clientSecret`); `tokenType` ends in `type` and is not one.
+sym	crates/lint/src/rules/credential_name.rs	PAIR_WORDS	constant	private		How many trailing words a pair names.
+sym	crates/lint/src/rules/credential_name.rs	check	function	pub(crate)		The findings of the rule `seampact/credential-name`.
+sym	crates/lint/src/rules/credential_name.rs	looks_like_credential	function	pub(crate)		Whether a property name ends in a credential word or pair, in any case style.
+file	crates/lint/src/rules/mod.rs	The core rules, one module each, in the order of the grammar table.
+sym	crates/lint/src/rules/mod.rs	cookie_without_csrf	module	pub(crate)		
+sym	crates/lint/src/rules/mod.rs	credential_name	module	pub(crate)		
+sym	crates/lint/src/rules/mod.rs	not_found_role	module	pub(crate)		
+sym	crates/lint/src/rules/mod.rs	redundant_maturity	module	pub(crate)		
+sym	crates/lint/src/rules/mod.rs	subtree_exception	module	pub(crate)		
+sym	crates/lint/src/rules/mod.rs	unused_declaration	module	pub(crate)		
+file	crates/lint/src/rules/not_found_role.rs	A declared 404 code beside the derived notFound code on a route (grammar section 11).
+sym	crates/lint/src/rules/not_found_role.rs	CompetingRoutes	struct	private		The routes that list one competing code.
+sym	crates/lint/src/rules/not_found_role.rs	NOT_FOUND_STATUS	constant	private		
+sym	crates/lint/src/rules/not_found_role.rs	SUBJECT_DERIVATIONS	constant	private		A scope, right or rule answers a parent or a subject: its 404 sits beside the member 404 on purpose.
+sym	crates/lint/src/rules/not_found_role.rs	answers_not_found_role	function	private		
+sym	crates/lint/src/rules/not_found_role.rs	attached_by_every_only	function	private	2	
+sym	crates/lint/src/rules/not_found_role.rs	attached_for_the_member	function	private		
+sym	crates/lint/src/rules/not_found_role.rs	check	function	pub(crate)		The findings of the rule `seampact/not-found-role`.
+sym	crates/lint/src/rules/not_found_role.rs	competing_codes	function	private		
+sym	crates/lint/src/rules/not_found_role.rs	fix_of	function	private		
+sym	crates/lint/src/rules/not_found_role.rs	takes_not_found_role	function	private		
+file	crates/lint/src/rules/redundant_maturity.rs	A stated maturity equal to the derived one (grammar section 10).
+sym	crates/lint/src/rules/redundant_maturity.rs	check	function	pub(crate)		The findings of the rule `seampact/redundant-maturity`.
+sym	crates/lint/src/rules/redundant_maturity.rs	derived_level	function	private		The maturity an operation derives when it states none (grammar 10): its owning service's, else the api's.
+file	crates/lint/src/rules/subtree_exception.rs	A safety exception written on a node that is neither a route nor a surface root.
+sym	crates/lint/src/rules/subtree_exception.rs	Exception	struct	private		One exception an operation carries.
+sym	crates/lint/src/rules/subtree_exception.rs	TREE_PREFIX	constant	private		The tree of grammar 08: an exception written elsewhere, as the api-wide `conventions.query.unknownKeys`, is a convention, not a node, so ...
+sym	crates/lint/src/rules/subtree_exception.rs	check	function	pub(crate)		The findings of the rule `seampact/subtree-exception`.
+sym	crates/lint/src/rules/subtree_exception.rs	exception_at	function	private		The exception written at `origin`, when the contract wrote it on a node of the tree.
+sym	crates/lint/src/rules/subtree_exception.rs	exceptions_of	function	private		
+sym	crates/lint/src/rules/subtree_exception.rs	is_surface_root	function	private		A surface root is `/surfaces/<name>`, the one place above a route an exception is meant for.
+file	crates/lint/src/rules/unused_declaration.rs	A declaration no operation, identity or convention reaches (ADR 0004 section 2).
+sym	crates/lint/src/rules/unused_declaration.rs	check	function	pub(crate)		The findings of the rule `seampact/unused-declaration`.
+sym	crates/lint/src/rules/unused_declaration.rs	is_authored_layer	function	private		The layers the contract's authors own, less `shared`: the runner sees one api, and a shared file, like a pack, offers entries to every ap...

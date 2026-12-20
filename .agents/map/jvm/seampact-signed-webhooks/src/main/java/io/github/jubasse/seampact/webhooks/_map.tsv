@@ -1,0 +1,54 @@
+dir	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks		
+file	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/EmptySignatureSecretException.java	
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/EmptySignatureSecretException.java	EmptySignatureSecretException	class	public		The lookup returned an empty or null secret (an unset environment variable): anyone can compute a MAC with an empty secret, so the check ...
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/EmptySignatureSecretException.java	EmptySignatureSecretException.EmptySignatureSecretException	method	public	2	
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/EmptySignatureSecretException.java	EmptySignatureSecretException.printable	method	private	2	
+file	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SecretLookup.java	
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SecretLookup.java	SecretLookup	interface	public		The secrets currently valid for a key id: one, or several during a rotation.
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SecretLookup.java	SecretLookup.secretsFor	method	public		The secret bytes, none when the key id is unknown.
+file	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureEncoding.java	
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureEncoding.java	SignatureEncoding	enum	public		How a candidate signature is written in the header (ADR 0013).
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureEncoding.java	SignatureEncoding.SignatureEncoding	method	public	2	
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureEncoding.java	SignatureEncoding.fromIrName	method	public		The encoding the IR names; another name is refused with the names this helper reads.
+file	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureFailure.java	
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureFailure.java	SignatureFailure	enum	public		Why a signature failed; the authenticate hook answers its declared 401 for each of them.
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureFailure.java	SignatureFailure.SignatureFailure	method	public	2	
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureFailure.java	SignatureFailure.code	method	public	5	The code every ecosystem's helper uses for this failure.
+file	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignaturePayloadInvalidException.java	
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignaturePayloadInvalidException.java	SignaturePayloadInvalidException	class	public		The signed payload does not hold `{rawBody}` exactly once and `{ts}` at most once (grammar section 09): a payload without the body would ...
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignaturePayloadInvalidException.java	SignaturePayloadInvalidException.SignaturePayloadInvalidException	method	public	2	
+file	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureScheme.java	
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureScheme.java	SignatureScheme.SignatureScheme	method	public	2	A scheme checked against its template.
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureScheme.java	SignatureScheme.SignatureScheme	method	public	3	A scheme with no timestamp tolerance.
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureScheme.java	SignatureScheme.occurrences	method	private	3	
+file	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureToleranceInvalidException.java	
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureToleranceInvalidException.java	SignatureToleranceInvalidException	class	public		The scheme's tolerance is negative, which refuses every request, or is given for a payload that signs no `{ts}` (grammar section 09 refus...
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureToleranceInvalidException.java	SignatureToleranceInvalidException.SignatureToleranceInvalidException	method	private	2	
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureToleranceInvalidException.java	SignatureToleranceInvalidException.negative	method	package	2	
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureToleranceInvalidException.java	SignatureToleranceInvalidException.withoutTimestamp	method	package		
+file	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureVerification.java	
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureVerification.java	SignatureVerification	class	public		The verifier's answer: verified, or the failure that refused the request.
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureVerification.java	SignatureVerification.SignatureVerification	method	private	3	
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureVerification.java	SignatureVerification.failed	method	public		
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureVerification.java	SignatureVerification.failure	method	public	8	Why the request was refused; empty when it is verified.
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureVerification.java	SignatureVerification.isVerified	method	public		
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureVerification.java	SignatureVerification.toString	method	public		
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureVerification.java	SignatureVerification.verified	method	public	2	
+file	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/TemplateSignatureVerifier.java	
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/TemplateSignatureVerifier.java	TemplateSignatureVerifier	class	public		Verifies a template-signed request (ADR 0013 "Where the verification happens"): rebuilds the signed payload from the raw bytes, computes ...
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/TemplateSignatureVerifier.java	TemplateSignatureVerifier.TemplateSignatureVerifier	method	public	2	
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/TemplateSignatureVerifier.java	TemplateSignatureVerifier.TemplateSignatureVerifier	method	public	3	A verifier on the system clock.
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/TemplateSignatureVerifier.java	TemplateSignatureVerifier.anySecretMatches	method	private	2	Every secret against every candidate, without stopping at the first match.
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/TemplateSignatureVerifier.java	TemplateSignatureVerifier.decodeCandidate	method	private	2	
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/TemplateSignatureVerifier.java	TemplateSignatureVerifier.decodedCandidates	method	private	2	A candidate that does not decode in the declared encoding, or decodes to the wrong length, never matches.
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/TemplateSignatureVerifier.java	TemplateSignatureVerifier.hmacSha256	method	private	2	
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/TemplateSignatureVerifier.java	TemplateSignatureVerifier.signedPayload	method	private	2	The payload template with `{ts}` replaced by the timestamp text as received and `{rawBody}`, which the scheme holds exactly once, by the ...
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/TemplateSignatureVerifier.java	TemplateSignatureVerifier.timestampFailure	method	private	2	
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/TemplateSignatureVerifier.java	TemplateSignatureVerifier.usableSecrets	method	private	2	Before any hashing, so an unusable secret never reaches the MAC.
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/TemplateSignatureVerifier.java	TemplateSignatureVerifier.verify	method	public		
+file	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/TimestampWithoutToleranceException.java	
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/TimestampWithoutToleranceException.java	TimestampWithoutToleranceException	class	public		The scheme signs `{ts}` without a tolerance (ADR 0013 requires one): a replay of any age would pass.
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/TimestampWithoutToleranceException.java	TimestampWithoutToleranceException.TimestampWithoutToleranceException	method	public	2	
+file	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/UnsupportedSignatureAlgorithmException.java	
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/UnsupportedSignatureAlgorithmException.java	UnsupportedSignatureAlgorithmException	class	public		The scheme names a MAC algorithm this helper does not compute; the IR's algorithm enum is open.
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/UnsupportedSignatureAlgorithmException.java	UnsupportedSignatureAlgorithmException.UnsupportedSignatureAlgorithmException	method	public	2	

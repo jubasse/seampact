@@ -1,0 +1,3 @@
+dir	scripts/consumers/targets/nextjs/app/seampact-control/hook-calls		
+file	scripts/consumers/targets/nextjs/app/seampact-control/hook-calls/route.tsx	
+sym	scripts/consumers/targets/nextjs/app/seampact-control/hook-calls/route.tsx	runtime	constant	export		

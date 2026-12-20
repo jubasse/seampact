@@ -1,0 +1,29 @@
+dir	docs/adr/0012-access-hooks		
+file	docs/adr/0012-access-hooks/01-one-neutral-typed-hook-per.md	Every server target generates exactly three hook interfaces (FR-25), unless the app turns accessHooks off for native access (below).
+doc	docs/adr/0012-access-hooks/01-one-neutral-typed-hook-per.md	###	One neutral, typed hook per concern		
+file	docs/adr/0012-access-hooks/02-your-controller-the-generated-utilities.md	No target generates the framework controller ([A41](../../decisions.md#a41)).
+doc	docs/adr/0012-access-hooks/02-your-controller-the-generated-utilities.md	###	Your controller, the generated utilities around it		
+file	docs/adr/0012-access-hooks/03-registration-and-per-right-overrides.md	Each target registers hooks through its framework's own mechanism (A30): providers and a dynamic module in NestJS, options of the generat...
+doc	docs/adr/0012-access-hooks/03-registration-and-per-right-overrides.md	###	Registration and per-right overrides		
+file	docs/adr/0012-access-hooks/04-the-boot-check.md	The app config's artefacts.bootCheck.hooks sets the level for missing hooks: error refuses to start, warn logs them and starts, off start...
+doc	docs/adr/0012-access-hooks/04-the-boot-check.md	###	The boot check		
+file	docs/adr/0012-access-hooks/05-the-check-order.md	The order is fixed in every target and stops at the first failure (FR-5):
+doc	docs/adr/0012-access-hooks/05-the-check-order.md	###	The check order		
+file	docs/adr/0012-access-hooks/06-restricted-fields.md	- On output, a field whose right the caller lacks is absent, never null.
+doc	docs/adr/0012-access-hooks/06-restricted-fields.md	###	Restricted fields		
+file	docs/adr/0012-access-hooks/07-errors-the-handler-answers.md	A handler answers any code its operation lists through a typed error result that the target generates per operation, and the boundary ren...
+doc	docs/adr/0012-access-hooks/07-errors-the-handler-answers.md	###	Errors the handler answers		
+file	docs/adr/0012-access-hooks/08-open-tenancy.md	A route runs in zero, one or several nested scopes (A23).
+doc	docs/adr/0012-access-hooks/08-open-tenancy.md	###	Open tenancy		
+file	docs/adr/0012-access-hooks/09-custom-metadata.md	Extension values declared on rights, rules, scopes and operations (ADR 0008) are meant to reach the hook requests and the route metadata,...
+doc	docs/adr/0012-access-hooks/09-custom-metadata.md	###	Custom metadata		
+file	docs/adr/0012-access-hooks/10-optional-adapters.md	An adapter is a separate package that implements one or more hooks with a library (ADR 0009).
+doc	docs/adr/0012-access-hooks/10-optional-adapters.md	###	Optional adapters		nestjs-casl
+file	docs/adr/0012-access-hooks/11-native-security-layers.md	A framework's own security layer often runs before the boundary: a global NestJS APPGUARD (Passport, ThrottlerGuard), Spring Security's f...
+doc	docs/adr/0012-access-hooks/11-native-security-layers.md	###	Native security layers		
+file	docs/adr/0012-access-hooks/12-native-access-instead-of-hooks.md	An app that keeps its framework's native access (Spring Security rules, Laravel Policies on routes, Symfony accesscontrol) and wants seam...
+doc	docs/adr/0012-access-hooks/12-native-access-instead-of-hooks.md	###	Native access instead of hooks		generate
+file	docs/adr/0012-access-hooks/13-target-obligations.md	Each target's own ADR states, besides its placement above:
+doc	docs/adr/0012-access-hooks/13-target-obligations.md	###	Target obligations		
+file	docs/adr/0012-access-hooks/14-failures-inside-hooks.md	- A hook may throw the generated exception of one of its declared codes, as a handler may.
+doc	docs/adr/0012-access-hooks/14-failures-inside-hooks.md	###	Failures inside hooks		

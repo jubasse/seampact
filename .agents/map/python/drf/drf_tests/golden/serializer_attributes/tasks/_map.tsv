@@ -1,0 +1,82 @@
+dir	python/drf/drf_tests/golden/serializer_attributes/tasks		The generated code of api 'tasks' for the DRF target.
+file	python/drf/drf_tests/golden/serializer_attributes/tasks/__init__.py	The generated code of api 'tasks' for the DRF target.
+file	python/drf/drf_tests/golden/serializer_attributes/tasks/contract.py	The contract of api 'tasks' as its boundary reads it.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/contract.py	CONTRACT	variable	public		
+file	python/drf/drf_tests/golden/serializer_attributes/tasks/django.py	The Django boundary of api 'tasks': list TasksBoundary first in MIDDLEWARE.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/django.py	TasksBoundary	class	public	2	The boundary middleware of api 'tasks'.
+file	python/drf/drf_tests/golden/serializer_attributes/tasks/drf.py	The DRF placement of api 'tasks': its serializers, views and exception handler.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/drf.py	CreateTaskHeadersSerializer	class	public		The fields of the headers of operation 'createTask', built in get_fields().
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/drf.py	CreateTaskPathSerializer	class	public		The fields of the path of operation 'createTask', built in get_fields().
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/drf.py	CreateTaskRequestSerializer	class	public		The fields of the input of operation 'createTask', built in get_fields().
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/drf.py	CreateTaskSerializer	class	public		The fields of schema 'CreateTask', built in get_fields().
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/drf.py	CreateTaskView	class	public		The contract path `/v1/channels/{channelId}/tasks`.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/drf.py	TasksView	class	public		The base of the contract views of api 'tasks'.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/drf.py	_tasks_handlers	function	protected		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/drf.py	contract_exception_handler	function	public		
+file	python/drf/drf_tests/golden/serializer_attributes/tasks/operations.py	The operation types, exceptions and handler protocols of api 'tasks'.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/operations.py	ApiCsrfInvalidError	class	public		The error 'api.csrf_invalid'.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/operations.py	ApiForbiddenError	class	public		The error 'api.forbidden'.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/operations.py	ApiIdempotencyInProgressError	class	public		The error 'api.idempotency_in_progress'.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/operations.py	ApiIdempotencyKeyReusedError	class	public		The error 'api.idempotency_key_reused'.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/operations.py	ApiInternalError	class	public		The error 'api.internal'.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/operations.py	ApiNotFoundError	class	public		The error 'api.not_found'.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/operations.py	ApiPayloadTooLargeError	class	public		The error 'api.payload_too_large'.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/operations.py	ApiRateLimitedError	class	public		The error 'api.rate_limited'.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/operations.py	ApiReauthenticationRequiredError	class	public		The error 'api.reauthentication_required'.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/operations.py	ApiSchemaInvalidError	class	public		The error 'api.schema_invalid'.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/operations.py	ApiUnauthenticatedError	class	public		The error 'api.unauthenticated'.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/operations.py	ApiUnsupportedMediaTypeError	class	public		The error 'api.unsupported_media_type'.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/operations.py	CreateTaskErrors	class	public		A declared error of operation 'createTask', returned instead of raised.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/operations.py	CreateTaskHeaders	class	public		The headers parameters of operation 'createTask'.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/operations.py	CreateTaskInput	class	public		The input of operation 'createTask', as its handler reads it.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/operations.py	CreateTaskPath	class	public		The path parameters of operation 'createTask'.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/operations.py	CreateTaskRequest	class	public		What the handler of operation 'createTask' is called with.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/operations.py	CreateTaskResponse201	class	public		The 201 reply of operation 'createTask'.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/operations.py	CreateTaskResult	variable	public		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/operations.py	CreateTaskScopes	class	public		The scopes operation 'createTask' runs in, outermost first.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/operations.py	StateConflictError	class	public		The error 'state.conflict'.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/operations.py	TasksContractError	class	public		A declared error of api 'tasks', raised by a handler or a hook instead of returned.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/operations.py	TasksEndpoints	class	public		The handlers of 'tasks'; a factory builds them per request.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/operations.py	UserCredentials	class	public		The credentials a request presents for identity 'user', one per scheme, None when absent.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/operations.py	_Redacted	class	protected		Stands for a sensitive value in a `repr`.
+file	python/drf/drf_tests/golden/serializer_attributes/tasks/routes.py	The route names and contract paths of api 'tasks'.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/routes.py	TasksRouteNames	class	public		The route name of each operation, as the target registers it.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/routes.py	TasksUrls	class	public		The path of each operation, each value encoded as one segment.
+file	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	The schema types of api 'tasks'.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	ApiEmptyBody	class	public		The schema 'ApiEmptyBody', which has no member.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	ApiForbiddenParams	class	public		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	ApiPayloadTooLargeParams	class	public		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	ApiRateLimitedParams	class	public		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	ApiSchemaInvalidParams	class	public		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	ArchiveTask	class	public		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	AssignTaskInput	class	public		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	Channel	class	public		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	CreateTask	class	public		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	Draft	class	public		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	GetTasksBatchInput	class	public		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	Health	class	public		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	IssuesItem	class	public	2	
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	PaymentEvent	class	public		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	Preferences	class	public		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	ReauthIntent	class	public		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	RecentAuthParams	class	public		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	Role	class	public		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	RolesParams	class	public		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	Service	class	public		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	ServicePrincipal	class	public		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	Surface	class	public		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	Task	class	public		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	TaskQuery	class	public		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	TaskSearchResult	class	public		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	TaskState	class	public		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	UpdatePreferences	class	public		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	UpdateTask	class	public		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	UserPrincipal	class	public		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/schemas.py	WebhookCaller	class	public		
+file	python/drf/drf_tests/golden/serializer_attributes/tasks/settings.py	The settings of api 'tasks', read from settings.SEAMPACT["tasks"].
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/settings.py	SETTINGS_KEYS	variable	public		
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/settings.py	TasksHandlerSettings	class	public		The dotted path of each handler factory, which builds the handlers from the HttpRequest.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/settings.py	TasksOperationSettings	class	public		What one operation sets over the api's settings.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/settings.py	TasksSettings	class	public		The value of settings.SEAMPACT["tasks"].
+file	python/drf/drf_tests/golden/serializer_attributes/tasks/urls.py	The URL patterns of api 'tasks': include them at "" in the root URLconf.
+sym	python/drf/drf_tests/golden/serializer_attributes/tasks/urls.py	urlpatterns	variable	public		

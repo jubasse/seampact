@@ -1,0 +1,53 @@
+dir	crates/gen-symfony/src		The `symfony` target: per api, the value types, the contr...
+sub	crates/gen-symfony/src/convention	
+sub	crates/gen-symfony/src/php	
+file	crates/gen-symfony/src/convention.rs	What Symfony decides, as plain data: the input shape of each operation, the constraints of a schema member and the number bounds.
+sym	crates/gen-symfony/src/convention.rs	class_roles	module	private		
+sym	crates/gen-symfony/src/convention.rs	constraint_plan	module	private		
+sym	crates/gen-symfony/src/convention.rs	input_plan	module	private		
+sym	crates/gen-symfony/src/convention.rs	number_bounds	module	private		
+sym	crates/gen-symfony/src/convention.rs	route_loader_plan	module	private		
+file	crates/gen-symfony/src/flavour.rs	What a target that runs on the Symfony placement changes in it (`SymfonyFlavour.php`): the row it reports as, the class its boundary subs...
+sym	crates/gen-symfony/src/flavour.rs	FlavourClaim	struct	pub		What a flavour reads to claim its class names.
+sym	crates/gen-symfony/src/flavour.rs	FlavourInput	struct	pub		What a flavour writes from: the placement's names, the routes, and what it claimed.
+sym	crates/gen-symfony/src/flavour.rs	GeneratedClass	typedef	pub		A class of the tree with the file that names it.
+sym	crates/gen-symfony/src/flavour.rs	InputRulesPolicy	enum	pub		When a flavour generates the input rules interface the app implements.
+sym	crates/gen-symfony/src/flavour.rs	InputRulesPolicy.support	method	pub(crate)		What the flavour does for an entry with `options`.
+sym	crates/gen-symfony/src/flavour.rs	SymfonyFlavour	struct	pub	2	What a target that runs on the Symfony placement changes in it.
+file	crates/gen-symfony/src/generate.rs	The symfony target's files for one api (`SymfonyGenerator.php`): the declarations of the shared builder with their Symfony Validator attr...
+sym	crates/gen-symfony/src/generate.rs	INPUT_PRINCIPAL	constant	private		
+sym	crates/gen-symfony/src/generate.rs	INPUT_SCOPES	constant	private		
+sym	crates/gen-symfony/src/generate.rs	boundary_names_of	function	private	2	The names the boundary runtime reads of the target: the contract class, the route loader that holds the route table, the listener and rul...
+sym	crates/gen-symfony/src/generate.rs	generate_with_flavour	function	pub		
+sym	crates/gen-symfony/src/generate.rs	principal_class	function	private	2	The generated principal class of the operation's identity, `None` on a public route.
+sym	crates/gen-symfony/src/generate.rs	printed_files	function	private	2	Every class as a file under its PSR-4 directory, sorted by path.
+file	crates/gen-symfony/src/lib.rs	The `symfony` target: per api, the value types, the controller interfaces, the results and exceptions of the shared declarations, then th...
+sym	crates/gen-symfony/src/lib.rs	convention	module	private	2	
+sym	crates/gen-symfony/src/lib.rs	flavour	module	private		
+sym	crates/gen-symfony/src/lib.rs	generate	module	private		
+sym	crates/gen-symfony/src/lib.rs	php	module	private	2	
+sym	crates/gen-symfony/src/lib.rs	target	module	private	2	
+file	crates/gen-symfony/src/php.rs	Everything the symfony target prints, through the code model and the PHP family library: the endpoints interfaces, the input constraints,...
+sym	crates/gen-symfony/src/php.rs	access_table	module	private		
+sym	crates/gen-symfony/src/php.rs	boundary_subscriber	module	private		
+sym	crates/gen-symfony/src/php.rs	bundle	module	private	2	
+sym	crates/gen-symfony/src/php.rs	controller_pass	module	private		
+sym	crates/gen-symfony/src/php.rs	endpoints	module	private	2	
+sym	crates/gen-symfony/src/php.rs	identity_files	module	private		
+sym	crates/gen-symfony/src/php.rs	input_constraint	module	private		
+sym	crates/gen-symfony/src/php.rs	input_resolver	module	private		
+sym	crates/gen-symfony/src/php.rs	names	module	private		
+sym	crates/gen-symfony/src/php.rs	route_loader	module	private		
+sym	crates/gen-symfony/src/php.rs	schema_constraints	module	private		
+sym	crates/gen-symfony/src/php.rs	settings	module	private		
+sym	crates/gen-symfony/src/php.rs	syntax	module	private		
+file	crates/gen-symfony/src/target.rs	The `symfony` target as the registry holds it: its framework row over the PHP server adapter.
+sym	crates/gen-symfony/src/target.rs	HOOK_REGISTRATION	constant	private		How the app registers a hook, a sentence ending the hook interface's comment.
+sym	crates/gen-symfony/src/target.rs	PLAIN_SYMFONY	variable	private		The flavour of the Symfony target: the placement as it is.
+sym	crates/gen-symfony/src/target.rs	SYMFONY	variable	pub		The Symfony target, the instance the registry holds.
+sym	crates/gen-symfony/src/target.rs	SYMFONY_FRAMEWORK	variable	pub	2	The Symfony framework: its row and the metadata it sets.
+sym	crates/gen-symfony/src/target.rs	SYMFONY_ROW	constant	pub		The row of the Symfony framework, which a target on its placement changes in part.
+sym	crates/gen-symfony/src/target.rs	add_no_files	function	private	2	
+sym	crates/gen-symfony/src/target.rs	claim_nothing	function	private	2	
+sym	crates/gen-symfony/src/target.rs	generate_symfony	function	private	2	
+sym	crates/gen-symfony/src/target.rs	register_no_services	function	private	2	

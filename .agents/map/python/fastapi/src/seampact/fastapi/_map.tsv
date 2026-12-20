@@ -1,0 +1,55 @@
+dir	python/fastapi/src/seampact/fastapi		The FastAPI target of seampact (ADR 0026): the generator ...
+sub	python/fastapi/src/seampact/fastapi/runtime	The FastAPI placement runtime the generated code imports ...
+file	python/fastapi/src/seampact/fastapi/__init__.py	The FastAPI target of seampact (ADR 0026): the generator `seampact generate` finds through the `seampact.generators`
+file	python/fastapi/src/seampact/fastapi/generator.py	The fastapi target (ADR 0026), which `seampact generate` finds through the `seampact.generators` entry point of
+sym	python/fastapi/src/seampact/fastapi/generator.py	DISTRIBUTION	variable	public		
+sym	python/fastapi/src/seampact/fastapi/generator.py	FastApiGenerator	class	public		
+sym	python/fastapi/src/seampact/fastapi/generator.py	TARGET	variable	public		
+sym	python/fastapi/src/seampact/fastapi/generator.py	_FASTAPI_DOCUMENT	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/generator.py	_HTTP_OPERATION	variable	protected		
+file	python/fastapi/src/seampact/fastapi/options.py	The options and artefact switches of a fastapi target entry (ADR 0026 "Options and registration" and "What the
+sym	python/fastapi/src/seampact/fastapi/options.py	FastApiOptions	class	public		
+sym	python/fastapi/src/seampact/fastapi/options.py	INDENT_SPACES	variable	public		
+sym	python/fastapi/src/seampact/fastapi/options.py	_ACCESS_HOOKS	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/options.py	_ARTEFACTS	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/options.py	_BODY_VALIDATION	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/options.py	_BOOT_CHECK	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/options.py	_BOOT_CHECK_KEYS	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/options.py	_CATCH_ALL	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/options.py	_FRAMEWORK_ETAG	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/options.py	_FRAMEWORK_ROUTES	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/options.py	_HANDLERS	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/options.py	_HOOKS	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/options.py	_INDENT	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/options.py	_INPUT_RULES	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/options.py	_KNOWN_KEYS	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/options.py	_LAYOUT	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/options.py	_LISTED_KEYS	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/options.py	_NAMING_KEYS	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/options.py	_NATIVE_DOCS	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/options.py	_OptionValues	class	protected	2	
+sym	python/fastapi/src/seampact/fastapi/options.py	_PER_RESOURCE	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/options.py	_RESPONSES	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/options.py	_ROUTE_HELPERS	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/options.py	_RULES	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/options.py	_STRICT_ROUTES	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/options.py	_boot_check	function	protected	2	`bootCheck`: a boolean, or `{ frameworkRoutes, hooks }`; a value outside its set is refused and reads as the
+sym	python/fastapi/src/seampact/fastapi/options.py	_framework_routes_check	function	protected	2	
+sym	python/fastapi/src/seampact/fastapi/options.py	_read_artefacts	function	protected	2	Refuses the artefacts the target does not take yet; returns whether the route helpers are on.
+sym	python/fastapi/src/seampact/fastapi/options.py	_refuse_boot_check_value	function	protected	4	
+sym	python/fastapi/src/seampact/fastapi/options.py	read_options	function	public		
+file	python/fastapi/src/seampact/fastapi/placement_module.py	The `fastapi` module of an api's package (ADR 0026 "Placement" and "Routes"): `GENERATED_BY`, the api's placement
+sym	python/fastapi/src/seampact/fastapi/placement_module.py	_ABC	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/placement_module.py	_BIND_DOC	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/placement_module.py	_CALL_PREFIX	variable	protected		Each operation's coroutine: no module alias starts so, whatever the operation's name.
+sym	python/fastapi/src/seampact/fastapi/placement_module.py	_CONTRACT_MODULE	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/placement_module.py	_HOOKS	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/placement_module.py	_RUNTIME	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/placement_module.py	_SCHEMAS_MODULE	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/placement_module.py	_accepted_frameworks	function	protected	2	The matrix row's frameworks (FastAPI by minor, Starlette by major) with the entry's `allowUntested` units, then
+sym	python/fastapi/src/seampact/fastapi/placement_module.py	_add_operation	function	protected	2	One `add_operation` call, split as ruff splits it: the call on one line when it fits, else one argument per
+sym	python/fastapi/src/seampact/fastapi/placement_module.py	_bind	function	protected	2	
+sym	python/fastapi/src/seampact/fastapi/placement_module.py	_framework_document	function	protected	2	`frameworkDocs: off` and `nativeDocs`, each written only when the entry asks for it.
+sym	python/fastapi/src/seampact/fastapi/placement_module.py	_handler_factories	function	protected	2	
+sym	python/fastapi/src/seampact/fastapi/placement_module.py	_placement	function	protected	2	
+sym	python/fastapi/src/seampact/fastapi/placement_module.py	placement_module	function	public		

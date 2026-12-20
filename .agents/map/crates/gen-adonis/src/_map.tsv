@@ -1,0 +1,30 @@
+dir	crates/gen-adonis/src		The `adonis` target: the `adonis` module of each api, the...
+sub	crates/gen-adonis/src/vinejs	
+file	crates/gen-adonis/src/adonis_module.rs	The `adonis` module of one api: the boundary built from its route table over the `AdonisJS` placement of the Node server runtime, the fix...
+sym	crates/gen-adonis/src/adonis_module.rs	ADONIS_MODULE	constant	pub		The module name of the api's framework module.
+sym	crates/gen-adonis/src/adonis_module.rs	FIXED_EXPORTS	constant	private		The fixed exports; an operation of the same name takes the reserved-name suffix.
+sym	crates/gen-adonis/src/adonis_module.rs	LOCAL_NAMES	constant	private		The module's own local names, which an operation accessor must not shadow either.
+sym	crates/gen-adonis/src/adonis_module.rs	OperationEntry	struct	private		One operation as the module's `OPERATIONS` table lists it.
+sym	crates/gen-adonis/src/adonis_module.rs	RESERVED_SUFFIX	constant	private		
+sym	crates/gen-adonis/src/adonis_module.rs	adonis_module_source	function	pub		The source of the `adonis` module; pushes the refusals of the forms and names.
+sym	crates/gen-adonis/src/adonis_module.rs	operations_json	function	private	2	
+file	crates/gen-adonis/src/adonis_refusals.rs	The forms the `AdonisJS` target refuses by name: a path segment its router reads as one param, and a request body its strict JSON bodypar...
+sym	crates/gen-adonis/src/adonis_refusals.rs	adonis_refusals	function	pub		The refusals of the path and the body of `operation`, at index `index` of the IR.
+sym	crates/gen-adonis/src/adonis_refusals.rs	is_mixed_segment	function	private	2	A segment with a brace that is not exactly one `{name}`.
+sym	crates/gen-adonis/src/adonis_refusals.rs	is_strict_json_body	function	private	2	A JSON body the bodyparser's strict mode accepts: an object or an array at the top level.
+file	crates/gen-adonis/src/lib.rs	The `adonis` target: the `adonis` module of each api, the boundary built from its route table over the `AdonisJS` placement of the Node s...
+sym	crates/gen-adonis/src/lib.rs	adonis_module	module	private		
+sym	crates/gen-adonis/src/lib.rs	adonis_refusals	module	private		
+sym	crates/gen-adonis/src/lib.rs	target	module	private	2	
+sym	crates/gen-adonis/src/lib.rs	vinejs	module	private		
+file	crates/gen-adonis/src/target.rs	The `adonis` target as the registry holds it: its framework row over the Node server adapter.
+sym	crates/gen-adonis/src/target.rs	ADONIS	variable	pub		The `AdonisJS` target, the instance the registry holds.
+sym	crates/gen-adonis/src/target.rs	ADONIS_CONSUMES	constant	private		The operation types are read from a `types` link; the `validators` link may be left out, and the target then writes `VineJS` validators i...
+sym	crates/gen-adonis/src/target.rs	ADONIS_FRAMEWORK	variable	pub		The `AdonisJS` framework: with no `validators` link it writes `VineJS` validators itself, and those take the `rules` option.
+sym	crates/gen-adonis/src/target.rs	ADONIS_ROW	constant	private		
+sym	crates/gen-adonis/src/target.rs	VINE_LIBRARY	constant	private		The library of the validators the target writes itself, as the compatibility data records it.
+file	crates/gen-adonis/src/vinejs.rs	The `VineJS` validators the `AdonisJS` target writes itself when its entry gives no `validators` link: the shape rendered from the shared...
+sym	crates/gen-adonis/src/vinejs.rs	own_validators	module	private		
+sym	crates/gen-adonis/src/vinejs.rs	path_keys	module	private		
+sym	crates/gen-adonis/src/vinejs.rs	shape	module	private	2	
+sym	crates/gen-adonis/src/vinejs.rs	support	module	private		

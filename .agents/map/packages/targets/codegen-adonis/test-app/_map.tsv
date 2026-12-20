@@ -1,0 +1,36 @@
+dir	packages/targets/codegen-adonis/test-app		An AdonisJS app around the generated reference boundary, ...
+file	packages/targets/codegen-adonis/test-app/README.md	An AdonisJS app around the generated reference boundary, booted in process on AdonisJS 7 and 6 by the live boundary test.
+file	packages/targets/codegen-adonis/test-app/reference-app.js	An AdonisJS app around the generated `tasks` boundary, for the live boundary test: every operation bound on controllers built from the sh...
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	APP_KEY	constant	private		
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	APP_ROOT	constant	private		
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	AppExceptionHandler	class	private		
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	AppExceptionHandler.handle	method	public		
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	AppExceptionHandler.report	method	public		
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	AppReply	class	export		Thrown by a handler to make the app's exception handler write a reply, lazily or with Node's `writeHead`.
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	AppReply.constructor	method	public		
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	AppServerMiddleware	class	private		Server middleware: a header on every reply, and the refusals shield and auth raise before the boundary.
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	AppServerMiddleware.handle	method	public	4	
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	CONTROLLER_METHODS	variable	private		The controller methods of each handler interface of the `tasks` api.
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	DEFAULT_ANSWERS	constant	private		
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	DROP_PARSED_BODY_HEADER	constant	export		A request header that makes the app drop the body the bodyparser read, as an app without its middleware would.
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	DropParsedBodyMiddleware	class	private		Router middleware after the bodyparser: with the header, the request keeps no raw body.
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	DropParsedBodyMiddleware.handle	method	public	3	
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	HOST	constant	private		
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	RenderedByHelper	class	export		Thrown by a handler to make the app's exception handler call the generated `renderContractError`.
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	RenderedByHelper.constructor	method	public	2	
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	TasksAdonis	variable	private		The generated module, imported once the app exists, as an app's preloaded start/routes.ts imports it.
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	USER_TOKEN_PREFIX	constant	private		
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	answer	function	private	2	
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	authenticateByBearer	function	private	2	
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	calls	variable	export		What the hooks and handlers saw, read by the test.
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	controllerModule	function	private		
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	frameworkRefusal	function	export		A framework refusal as AdonisJS packages raise it, matched by its `code` and `status`.
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	majorConfig	function	private		AdonisJS 7 needs an encryption config, a module AdonisJS 6 does not ship.
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	memoryIdempotencyStore	function	private		
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	registration	function	export	2	The registration the app passes to `registerRoutes`.
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	resetScenario	function	export	2	
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	sampleTask	function	private		
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	scenario	constant	export	2	How the hooks and handlers answer; the test replaces members and calls `resetScenario` between tests.
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	scenario.decide	method	public		
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	startReferenceApp	function	export		Boots the app on a free port; `app` and `router` let the test run the boot check again.
+sym	packages/targets/codegen-adonis/test-app/reference-app.js	writeAppReply	function	private	2	The `writeHead` form passes its headers as an argument, an ETag included, as AdonisJS's own writer does.

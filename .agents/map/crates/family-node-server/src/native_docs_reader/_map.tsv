@@ -1,0 +1,6 @@
+dir	crates/family-node-server/src/native_docs_reader		
+file	crates/family-node-server/src/native_docs_reader/tests.rs	The reader of the document a framework's docs follow: what it refuses and what it reads.
+sym	crates/family-node-server/src/native_docs_reader/tests.rs	document	function	private	2	
+sym	crates/family-node-server/src/native_docs_reader/tests.rs	documenting_every_operation	function	private		
+sym	crates/family-node-server/src/native_docs_reader/tests.rs	operation_ids	function	private		
+sym	crates/family-node-server/src/native_docs_reader/tests.rs	read	function	private		

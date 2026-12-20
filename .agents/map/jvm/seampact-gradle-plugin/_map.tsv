@@ -1,0 +1,14 @@
+dir	jvm/seampact-gradle-plugin		The Gradle plugin that generates the Spring Boot code of ...
+sub	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle	
+file	jvm/seampact-gradle-plugin/README.md	The Gradle plugin that generates the Spring Boot code of a seampact contract from a pinned bundle or the pinned compiler.
+file	jvm/seampact-gradle-plugin/build.gradle.kts	seampact-gradle-plugin (ADR 0010, ADR 0011): the Gradle plugin `io.github.jubasse.seampact`.
+sym	jvm/seampact-gradle-plugin/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-gradle-plugin/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-gradle-plugin/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-gradle-plugin/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-gradle-plugin/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-gradle-plugin/build.gradle.kts	<lambda>	method	public	-	The jars the TestKit sample app compiles against besides Spring Boot: seampact-hooks, which is not published yet.
+sym	jvm/seampact-gradle-plugin/build.gradle.kts	publishedModules	constant	public		The modules a TestKit build resolves from the root build's file repository: the runtime the plugin adds.
+sym	jvm/seampact-gradle-plugin/build.gradle.kts	repositoryRoot	constant	public		
+sym	jvm/seampact-gradle-plugin/build.gradle.kts	sampleAppClasspath	constant	public		The jars the TestKit sample app compiles against besides Spring Boot: seampact-hooks, which is not published yet.
+sym	jvm/seampact-gradle-plugin/build.gradle.kts	testGradle	constant	public		`-PtestGradle=<version>` runs the TestKit builds on that Gradle release (CI passes the 8.14 floor); without it they run on this build's G...

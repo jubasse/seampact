@@ -1,0 +1,22 @@
+dir	packages/targets/codegen-adonis/src/vinejs		The VineJS validators the AdonisJS target writes itself w...
+file	packages/targets/codegen-adonis/src/vinejs/index.ts	The VineJS validators the AdonisJS target writes itself when its entry gives no `validators` link: the shape rendered from the shared val...
+file	packages/targets/codegen-adonis/src/vinejs/own-validators.ts	
+sym	packages/targets/codegen-adonis/src/vinejs/own-validators.ts	vineOwnValidators	function	export		The VineJS validators of one api, written under the boundary's `validators/` directory when the entry gives no `validators` link: the sha...
+file	packages/targets/codegen-adonis/src/vinejs/path-keys.ts	
+sym	packages/targets/codegen-adonis/src/vinejs/path-keys.ts	VINE_WIRE_NAME_LIMIT	constant	export		VineJS writes the path of an issue as one dotted string, `a.0.c`: a name with a dot or a bracket, or an empty one, cannot be told from a ...
+file	packages/targets/codegen-adonis/src/vinejs/shape.ts	
+sym	packages/targets/codegen-adonis/src/vinejs/shape.ts	Shape	alias	export		
+sym	packages/targets/codegen-adonis/src/vinejs/shape.ts	ShapeCheck	alias	export	2	
+sym	packages/targets/codegen-adonis/src/vinejs/shape.ts	ShapeField	interface	export	2	
+sym	packages/targets/codegen-adonis/src/vinejs/shape.ts	VINE_NATIVE_RULES	constant	private		The contract rules VineJS has a rule of its own for: `minLength`, `maxLength`, `pattern`, `minimum`, `maximum`, and the `uuid` format.
+sym	packages/targets/codegen-adonis/src/vinejs/shape.ts	bodyShape	function	private	2	The proof fields extend the schema's object and keep its strictness.
+sym	packages/targets/codegen-adonis/src/vinejs/shape.ts	hasVineRule	function	private	2	
+sym	packages/targets/codegen-adonis/src/vinejs/shape.ts	objectShape	function	export	2	
+sym	packages/targets/codegen-adonis/src/vinejs/shape.ts	operationInputShape	function	export		The request object of one operation: `{ path, query, headers, body }`, each present when the operation declares it.
+sym	packages/targets/codegen-adonis/src/vinejs/shape.ts	requireSchema	function	private	3	
+sym	packages/targets/codegen-adonis/src/vinejs/shape.ts	shapeCheck	function	private	2	
+sym	packages/targets/codegen-adonis/src/vinejs/shape.ts	typeShape	function	export		
+file	packages/targets/codegen-adonis/src/vinejs/vine-support.ts	
+sym	packages/targets/codegen-adonis/src/vinejs/vine-support.ts	VINE_STANDARD_SCHEMA	constant	export		
+sym	packages/targets/codegen-adonis/src/vinejs/vine-support.ts	VINE_SUPPORT_MODULE	constant	export		The generated module the VineJS validators share: a checked source of this package, one directory above both `src` and `dist`, read when ...
+sym	packages/targets/codegen-adonis/src/vinejs/vine-support.ts	VINE_SUPPORT_SOURCE	constant	export		

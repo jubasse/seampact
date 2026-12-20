@@ -1,0 +1,14 @@
+dir	crates/family-node-server/src/boundary_files		
+file	crates/family-node-server/src/boundary_files/tests.rs	The Node server boundary: what its entry refuses, the files it writes, and the docs and own validators of a framework that has them.
+sym	crates/family-node-server/src/boundary_files/tests.rs	DOCS_MODULE	constant	private		
+sym	crates/family-node-server/src/boundary_files/tests.rs	FAKE_ROW	constant	private		
+sym	crates/family-node-server/src/boundary_files/tests.rs	artefacts	function	private		
+sym	crates/family-node-server/src/boundary_files/tests.rs	codes	function	private		
+sym	crates/family-node-server/src/boundary_files/tests.rs	fake_docs_source	function	private		
+sym	crates/family-node-server/src/boundary_files/tests.rs	fake_framework	function	private		
+sym	crates/family-node-server/src/boundary_files/tests.rs	fake_framework_module	function	private		
+sym	crates/family-node-server/src/boundary_files/tests.rs	generate_hono	function	private		
+sym	crates/family-node-server/src/boundary_files/tests.rs	links	function	private		
+sym	crates/family-node-server/src/boundary_files/tests.rs	refusals_of_archive_path	function	private		
+sym	crates/family-node-server/src/boundary_files/tests.rs	refusing_own_validators	function	private		
+sym	crates/family-node-server/src/boundary_files/tests.rs	runtimes	function	private		

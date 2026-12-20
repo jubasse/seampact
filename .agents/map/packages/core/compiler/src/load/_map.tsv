@@ -1,0 +1,236 @@
+dir	packages/core/compiler/src/load		The load stage (ADR 0006 section 1): contract workspaces ...
+file	packages/core/compiler/src/load/budget.ts	
+sym	packages/core/compiler/src/load/budget.ts	LoadBudget	class	export		The one budget of a load.
+sym	packages/core/compiler/src/load/budget.ts	LoadBudget.charge	method	public	4	Charges `units` of work; false once the budget is spent.
+sym	packages/core/compiler/src/load/budget.ts	LoadBudget.chargeText	method	public		Charges the characters of an admitted string; false once the budget is spent.
+sym	packages/core/compiler/src/load/budget.ts	LoadBudget.constructor	method	public		
+sym	packages/core/compiler/src/load/budget.ts	LoadBudget.exhaust	method	private	3	
+sym	packages/core/compiler/src/load/budget.ts	LoadBudget.exhausted	method	public		
+sym	packages/core/compiler/src/load/budget.ts	loadWorkOf	function	export		The work of writing a pointer (or any key built from authored text): one unit, plus one per 256 characters, so a node under a very long k...
+file	packages/core/compiler/src/load/compose.ts	
+sym	packages/core/compiler/src/load/compose.ts	DECLARATIONS	constant	private		Declarations are never overridden: one name declared by two layers is an error.
+sym	packages/core/compiler/src/load/compose.ts	DIRECTIVES	constant	private		Keys that direct the loader and are not part of what the layers declare.
+sym	packages/core/compiler/src/load/compose.ts	LEAF_MAPS	constant	private		Maps of named entries merge per entry, each entry being a leaf.
+sym	packages/core/compiler/src/load/compose.ts	Merged	interface	export		
+sym	packages/core/compiler/src/load/compose.ts	UNIONS	constant	private		`errors.every` is a union of every layer's list.
+sym	packages/core/compiler/src/load/compose.ts	mergeLayers	function	export		Merges an api's layers.
+file	packages/core/compiler/src/load/cpu-bound.ts	Test helper: asserts a CPU-time bound, which machine load does not stretch like wall-clock time.
+sym	packages/core/compiler/src/load/cpu-bound.ts	LINEAR_CPU_BUDGET_MILLISECONDS	constant	export		About 7x the slowest linear case alone, so loaded CPUs pass; a quadratic or exponential load needs minutes.
+sym	packages/core/compiler/src/load/cpu-bound.ts	MICROSECONDS_PER_MILLISECOND	constant	private		
+sym	packages/core/compiler/src/load/cpu-bound.ts	cpuMilliseconds	function	private		
+sym	packages/core/compiler/src/load/cpu-bound.ts	withinCpuBudget	function	export		Runs `f`, then fails when it used more than `ms` of CPU time; the bound is checked once `f` returns, so it never interrupts a run.
+file	packages/core/compiler/src/load/expand.ts	
+sym	packages/core/compiler/src/load/expand.ts	Expander	class	export		
+sym	packages/core/compiler/src/load/expand.ts	Expander.constructor	method	public		
+sym	packages/core/compiler/src/load/expand.ts	Expander.expandLayer	method	public		Expands a whole file as one layer, its scalars typed from `root` (by default, the root schema of the layer's kind).
+sym	packages/core/compiler/src/load/expand.ts	Expander.finishRefs	method	public	2	Expands the schema files reached only through `$ref`, once the layer's names are known.
+sym	packages/core/compiler/src/load/expand.ts	FileRef	interface	private		
+sym	packages/core/compiler/src/load/expand.ts	JsonFile	alias	private		A `$file` JSON file, parsed and made safe once per real path, then charged per use.
+sym	packages/core/compiler/src/load/expand.ts	LayerBuild	interface	export		One layer file, expanded.
+sym	packages/core/compiler/src/load/expand.ts	MapKeys	interface	private		The keys one mapping received, its own and those its `$include`s merged, in order.
+sym	packages/core/compiler/src/load/expand.ts	NULL_SPELLINGS	constant	private		
+sym	packages/core/compiler/src/load/expand.ts	RefUse	interface	export		
+sym	packages/core/compiler/src/load/expand.ts	SCHEMA_FILE_KIND	constant	private		
+sym	packages/core/compiler/src/load/expand.ts	Scope	interface	private		
+sym	packages/core/compiler/src/load/expand.ts	StackEntry	interface	private		One file of the `$include`/`$file` chain: `key` is the real path, `shown` the written one.
+sym	packages/core/compiler/src/load/expand.ts	keyString	function	export		
+sym	packages/core/compiler/src/load/expand.ts	mapIndex	function	export		
+sym	packages/core/compiler/src/load/expand.ts	mapIndexes	constant	private		A mapping's pairs by key (the first of a duplicated key, as a scan finds it), built once per mapping: a lookup by name never rescans a la...
+sym	packages/core/compiler/src/load/expand.ts	navigate	function	export		
+sym	packages/core/compiler/src/load/expand.ts	shownTarget	function	private		
+file	packages/core/compiler/src/load/fragments.ts	
+sym	packages/core/compiler/src/load/fragments.ts	LoadFragment	interface	export		One file an include site or a file `$ref` brings into the workspace, with the kind of mapping that site expects (ADR 0002 section 3): the...
+sym	packages/core/compiler/src/load/fragments.ts	SITE_DIGITS	constant	private		Wide enough for any line or column a load budget admits.
+sym	packages/core/compiler/src/load/fragments.ts	fragmentKey	function	private	2	Sortable as text: each part is fixed-width or separated by a character no path holds.
+sym	packages/core/compiler/src/load/fragments.ts	loadSortFragments	function	export		The fragments by file, pointer, then site; one entry per distinct site and kind.
+file	packages/core/compiler/src/load/golden.ts	Test helper: loads a fixture directory and compares the printed diagnostics with expected.txt.
+sym	packages/core/compiler/src/load/golden.ts	FIXTURES	constant	export		
+sym	packages/core/compiler/src/load/golden.ts	expectGolden	function	export		
+sym	packages/core/compiler/src/load/golden.ts	loadFixture	function	export		
+sym	packages/core/compiler/src/load/golden.ts	must	function	export		
+file	packages/core/compiler/src/load/index.ts	The load stage (ADR 0006 section 1): contract workspaces read into located raw trees.
+file	packages/core/compiler/src/load/json.ts	
+sym	packages/core/compiler/src/load/json.ts	RESERVED_KEYS	constant	export		Keys refused wherever an author writes one (`seampact/load/reserved-key`).
+sym	packages/core/compiler/src/load/json.ts	asObject	function	export		
+sym	packages/core/compiler/src/load/json.ts	cloneJson	function	export		A deep copy, so a merged tree never shares a node with a layer tree (a layer is cached and shared by every api that builds on it).
+sym	packages/core/compiler/src/load/json.ts	isReservedKey	function	export		
+sym	packages/core/compiler/src/load/json.ts	jsonObject	function	export		An empty mapping with no prototype.
+sym	packages/core/compiler/src/load/json.ts	ownValue	function	export		The value of an own key, never one inherited.
+sym	packages/core/compiler/src/load/json.ts	setKey	function	export		
+sym	packages/core/compiler/src/load/json.ts	showValue	function	export		For messages: a value as its author would recognise it, whatever its type.
+file	packages/core/compiler/src/load/limits.ts	Bounds on what one load reads and builds, so a hostile or broken contract fails with a located diagnostic instead of exhausting time, mem...
+sym	packages/core/compiler/src/load/limits.ts	LOAD_MAX_DEPTH	constant	export		Levels of nesting, counted through `$include` and `$file`, and files in one chain of `$include`, `$file` or pack `extends` (`seampact/loa...
+sym	packages/core/compiler/src/load/limits.ts	LOAD_MAX_FILE_BYTES	constant	export		Bytes in one file; a larger file is refused unread (`seampact/load/file-too-large`).
+sym	packages/core/compiler/src/load/limits.ts	LOAD_MAX_TEXT	constant	export		Characters (UTF-16 code units) of the strings one load admits, keys included, counted for each use of a file and each api a string reache...
+sym	packages/core/compiler/src/load/limits.ts	LOAD_MAX_WORK	constant	export		Units of work one load may do, every api together (`seampact/load/expansion-limit`): a node built, an `$include` target or `$file` site, ...
+file	packages/core/compiler/src/load/loader.ts	
+sym	packages/core/compiler/src/load/loader.ts	ApiState	interface	private		
+sym	packages/core/compiler/src/load/loader.ts	LoadOptions	interface	export		
+sym	packages/core/compiler/src/load/loader.ts	LoadResult	interface	export		
+sym	packages/core/compiler/src/load/loader.ts	Loader	class	private	2	
+sym	packages/core/compiler/src/load/loader.ts	Loader.applyList	method	private	4	
+sym	packages/core/compiler/src/load/loader.ts	Loader.badShape	method	private	4	
+sym	packages/core/compiler/src/load/loader.ts	Loader.constructor	method	public		
+sym	packages/core/compiler/src/load/loader.ts	Loader.entryLayer	method	private	2	The entry file, read as a workspace file when it holds `workspace:` and as an api file otherwise.
+sym	packages/core/compiler/src/load/loader.ts	Loader.findPack	method	private	2	Keyed by the file that wrote the reference: the same text resolves against that file.
+sym	packages/core/compiler/src/load/loader.ts	Loader.layer	method	private	27	
+sym	packages/core/compiler/src/load/loader.ts	Loader.loadApi	method	private	3	
+sym	packages/core/compiler/src/load/loader.ts	Loader.loadPack	method	private	3	
+sym	packages/core/compiler/src/load/loader.ts	Loader.packLayerId	method	private	3	A pack's layer id, `pack:<name>`, built here only.
+sym	packages/core/compiler/src/load/loader.ts	Loader.parseAs	method	private		Parses a file as part of `layer`: what parsing finds (P1 to P5, P9, syntax) is that layer's.
+sym	packages/core/compiler/src/load/loader.ts	Loader.resolvePackage	method	private	2	Walks `node_modules` from the workspace root upward with the reader (ADR 0008).
+sym	packages/core/compiler/src/load/loader.ts	Loader.run	method	public	2	
+sym	packages/core/compiler/src/load/loader.ts	Loader.visit	method	private	2	
+sym	packages/core/compiler/src/load/loader.ts	Loader.workspaceMode	method	private	2	
+sym	packages/core/compiler/src/load/loader.ts	PACKAGE_NAME	constant	private		npm's package-name grammar (validate-npm-package-name, new names): an optional `@scope/`, then lowercase URL-safe characters, no leading ...
+sym	packages/core/compiler/src/load/loader.ts	PACKAGE_NAME_MAX	constant	private		
+sym	packages/core/compiler/src/load/loader.ts	PACK_KEYS	constant	private		The keys a pack may hold (ADR 0002 section 1, table of file kinds).
+sym	packages/core/compiler/src/load/loader.ts	PROVISIONAL_PACK	constant	private		The layer a pack file is read under until its manifest names it; never a layer of a raw tree.
+sym	packages/core/compiler/src/load/loader.ts	PackBuild	interface	private		
+sym	packages/core/compiler/src/load/loader.ts	loadWorkspace	function	export		
+sym	packages/core/compiler/src/load/loader.ts	writtenIn	function	private		ADR 0002 section 2, rule 3: a relative path resolves against the file that wrote it, which is an included file when an `$include` brought...
+file	packages/core/compiler/src/load/pack-files.ts	A file of a package resolved from a `node_modules` at or above the workspace root (the loader's pack walk): the package directory, then t...
+sym	packages/core/compiler/src/load/pack-files.ts	PACKS_DIRECTORY_IN_SOURCES	constant	private		The bundle's packs directory below its sources directory: `.packs`.
+sym	packages/core/compiler/src/load/pack-files.ts	PACK_FILE	constant	export		
+sym	packages/core/compiler/src/load/pack-files.ts	PACK_LAYER_PREFIX	constant	export		
+sym	packages/core/compiler/src/load/pack-files.ts	packFileParts	function	export		The package name and the path inside the package of a pack file, or undefined for a file in no pack package.
+sym	packages/core/compiler/src/load/pack-files.ts	packLayerIdOf	function	export		A pack's layer id, `pack:<name>`.
+sym	packages/core/compiler/src/load/pack-files.ts	packVendoredDirectory	function	export		The directory that holds a pack's files wherever the package manager installed it: `.packs/<name>@<version>`.
+sym	packages/core/compiler/src/load/pack-files.ts	packVendoredFile	function	export		A pack file as the bundle vendors it and the side table names it: `.packs/<name>@<version>/<inside>`.
+sym	packages/core/compiler/src/load/pack-files.ts	packageNameOf	function	export	2	The package name of a pack package directory (`../node_modules/@acme/pack-a` gives `@acme/pack-a`).
+file	packages/core/compiler/src/load/paths.ts	
+sym	packages/core/compiler/src/load/paths.ts	CaseCheck	alias	export		
+sym	packages/core/compiler/src/load/paths.ts	PathProblem	alias	export		
+sym	packages/core/compiler/src/load/paths.ts	PathProblemRule	alias	export		The rule id each path problem is reported under, written out so the rule ids can be listed from the sources.
+sym	packages/core/compiler/src/load/paths.ts	ResolvedPath	interface	export		
+sym	packages/core/compiler/src/load/paths.ts	checkCase	function	export		
+sym	packages/core/compiler/src/load/paths.ts	dirnameOf	function	export		
+sym	packages/core/compiler/src/load/paths.ts	isAbsolutePath	function	export		An absolute path in any of its forms: POSIX, UNC (`//host/share`) or a drive (`D:`).
+sym	packages/core/compiler/src/load/paths.ts	isInside	function	export		`boundary` "." is the workspace root.
+sym	packages/core/compiler/src/load/paths.ts	joinPath	function	export		
+sym	packages/core/compiler/src/load/paths.ts	listingIndex	function	private		
+sym	packages/core/compiler/src/load/paths.ts	listingIndexes	constant	private		Checks every segment below `boundary` against the directory listing, so a case-insensitive disk cannot hide a mismatch.
+sym	packages/core/compiler/src/load/paths.ts	loadNormalizePath	function	export		
+sym	packages/core/compiler/src/load/paths.ts	pointerSegments	function	export		
+sym	packages/core/compiler/src/load/paths.ts	resolveAuthoredPath	function	export		Resolves `raw` (`path` or `path#/pointer`) against the file that contains it.
+file	packages/core/compiler/src/load/positions.ts	Where the authoring schemas expect which type (ADR 0002 section 3, P6), and where they expect any value (a data position, marked `DATA` b...
+sym	packages/core/compiler/src/load/positions.ts	Container	alias	private		
+sym	packages/core/compiler/src/load/positions.ts	FILE_OF	constant	private		
+sym	packages/core/compiler/src/load/positions.ts	FREE	constant	private		What a node says about one child: a schema node, no constraint at all, or no child possible.
+sym	packages/core/compiler/src/load/positions.ts	IGNORED_KEYWORDS	constant	export	2	The schema keywords the reading ignores on purpose: annotations, and value constraints that neither lead to another node nor change a sca...
+sym	packages/core/compiler/src/load/positions.ts	KIND_COMBINATORS	constant	private		
+sym	packages/core/compiler/src/load/positions.ts	MapView	interface	export		What a mapping being read says about itself, to choose among conditional branches.
+sym	packages/core/compiler/src/load/positions.ts	MapView.has	method	public	2	
+sym	packages/core/compiler/src/load/positions.ts	MapView.scalar	method	public	4	The resolved value of a scalar key; `NOT_SCALAR` for a mapping or a list.
+sym	packages/core/compiler/src/load/positions.ts	NONE	constant	private		
+sym	packages/core/compiler/src/load/positions.ts	NOT_SCALAR	constant	export	2	
+sym	packages/core/compiler/src/load/positions.ts	POSITION_KEYWORDS	constant	export	2	The schema keywords the reading models.
+sym	packages/core/compiler/src/load/positions.ts	Position	interface	export		
+sym	packages/core/compiler/src/load/positions.ts	PositionKind	alias	export		The file kinds a layer is read as (`schemaKindOf`).
+sym	packages/core/compiler/src/load/positions.ts	Resolved	interface	private		`file` is the schema file the node belongs to: a `$ref` without one stays in it.
+sym	packages/core/compiler/src/load/positions.ts	ScalarType	alias	export		
+sym	packages/core/compiler/src/load/positions.ts	Step	alias	private		
+sym	packages/core/compiler/src/load/positions.ts	TYPE_NAMES	constant	private		
+sym	packages/core/compiler/src/load/positions.ts	TypeName	alias	private		
+sym	packages/core/compiler/src/load/positions.ts	Types	alias	private		The types a node accepts, or `undefined` when it states none.
+sym	packages/core/compiler/src/load/positions.ts	admitsInteger	function	export	2	True when the position's integer form takes `n`: some node of the position that types an integer bounds it with `minimum`, `maximum` or t...
+sym	packages/core/compiler/src/load/positions.ts	allOfSteps	function	private		Constraints that all hold: a child impossible in one is impossible; no constraint adds nothing.
+sym	packages/core/compiler/src/load/positions.ts	and	function	private	10	
+sym	packages/core/compiler/src/load/positions.ts	anyOfSteps	function	private		Alternatives: an impossible one is dropped; one that constrains nothing frees the child.
+sym	packages/core/compiler/src/load/positions.ts	entryRoot	variable	private		
+sym	packages/core/compiler/src/load/positions.ts	entryRootPosition	function	export		The root of an entry file whose kind its own keys do not tell (its `$include` brings them): the workspace and the api root schemas as alt...
+sym	packages/core/compiler/src/load/positions.ts	expectedKeys	function	export		The keys a mapping at this position may hold (its `properties`, `$include` apart), sorted; empty when it names none.
+sym	packages/core/compiler/src/load/positions.ts	expectedTypes	function	export		What the position accepts, written for a message: `a string`, `an integer or a string`.
+sym	packages/core/compiler/src/load/positions.ts	fileOf	function	private		
+sym	packages/core/compiler/src/load/positions.ts	fileOfNode	constant	private		Nodes carry the file they were read from, so a `$ref` resolves where it was written.
+sym	packages/core/compiler/src/load/positions.ts	fileRoots	variable	private		The schema nodes that stand for a whole authoring file: its root, and the definition its root references (`node.schema.json` is the `surf...
+sym	packages/core/compiler/src/load/positions.ts	fileRootsOf	function	private		
+sym	packages/core/compiler/src/load/positions.ts	holds	function	private	2	Whether a condition (an `if`) holds for the value holding the child: true, false, or undefined when it cannot be told.
+sym	packages/core/compiler/src/load/positions.ts	includedNode	variable	private	2	A node fragment whose kind an include brings (`node.schema.json#/$defs/includedNode`) lists the keys of every node kind with no constrain...
+sym	packages/core/compiler/src/load/positions.ts	intersect	function	private		
+sym	packages/core/compiler/src/load/positions.ts	isConflict	function	private		A conflict marker (`not: {}`): the key may not appear in this case, whatever its type.
+sym	packages/core/compiler/src/load/positions.ts	isData	function	private		A data position is one the grammar marks; joined nodes are data when a constraint that holds marks it, or when every alternative does.
+sym	packages/core/compiler/src/load/positions.ts	isIncludedNode	function	private		
+sym	packages/core/compiler/src/load/positions.ts	isSchema	function	private		
+sym	packages/core/compiler/src/load/positions.ts	leafSetOf	function	private		
+sym	packages/core/compiler/src/load/positions.ts	leaves	function	private		Every node a schema node stands for once references and combinators are opened.
+sym	packages/core/compiler/src/load/positions.ts	mentions	function	private		
+sym	packages/core/compiler/src/load/positions.ts	ownStep	function	private		The node's own keywords for the child.
+sym	packages/core/compiler/src/load/positions.ts	patternOf	function	private	2	
+sym	packages/core/compiler/src/load/positions.ts	patterns	constant	private		
+sym	packages/core/compiler/src/load/positions.ts	position	function	private	10	
+sym	packages/core/compiler/src/load/positions.ts	positionAt	function	export		The position of a pointer given as unescaped segments (a list index is a decimal segment).
+sym	packages/core/compiler/src/load/positions.ts	positionFragmentKind	function	export		The authoring file a mapping at `pos` is, read from the schemas: the one file whose root the position reaches through `$ref` and combinat...
+sym	packages/core/compiler/src/load/positions.ts	positionOf	function	export		The position of one schema node, read as the root of a document.
+sym	packages/core/compiler/src/load/positions.ts	referenced	function	private		
+sym	packages/core/compiler/src/load/positions.ts	refinePosition	function	export	2	The position for a mapping whose keys are known: conditional branches its keys decide are chosen (a node with `method` is a route, so the...
+sym	packages/core/compiler/src/load/positions.ts	refusesScalar	function	export		True when a scalar of this type is a type the position does not accept.
+sym	packages/core/compiler/src/load/positions.ts	resolveRef	function	private		
+sym	packages/core/compiler/src/load/positions.ts	resolving	constant	private		
+sym	packages/core/compiler/src/load/positions.ts	rootPosition	function	export		The position of a file's root, one per kind: what is learnt below it is kept.
+sym	packages/core/compiler/src/load/positions.ts	roots	constant	private		
+sym	packages/core/compiler/src/load/positions.ts	scalarType	function	export		YAML type of a resolved scalar, the vocabulary of a position's `types`.
+sym	packages/core/compiler/src/load/positions.ts	schemaFiles	function	private		
+sym	packages/core/compiler/src/load/positions.ts	schemas	variable	private	4	
+sym	packages/core/compiler/src/load/positions.ts	stepNode	function	private		
+sym	packages/core/compiler/src/load/positions.ts	stepPosition	function	export		The position of a key (`isIndex` false) or list index of `from`; undefined when the schemas say nothing about it.
+sym	packages/core/compiler/src/load/positions.ts	stepping	constant	private	2	
+sym	packages/core/compiler/src/load/positions.ts	subschemas	function	private		
+sym	packages/core/compiler/src/load/positions.ts	tagged	function	private		
+sym	packages/core/compiler/src/load/positions.ts	typesOf	function	private		What one node accepts: its own `type`, `enum` and `const`, its `$ref`, every `allOf` member (all must hold), the union of `anyOf`/`oneOf`...
+sym	packages/core/compiler/src/load/positions.ts	union	function	private		
+sym	packages/core/compiler/src/load/positions.ts	valueType	function	private		
+file	packages/core/compiler/src/load/reader.ts	
+sym	packages/core/compiler/src/load/reader.ts	LoadMemoryOptions	interface	export		
+sym	packages/core/compiler/src/load/reader.ts	LoadReader	interface	export		
+sym	packages/core/compiler/src/load/reader.ts	LoadReader.listDir	method	public		The names in a directory, or undefined when it does not exist.
+sym	packages/core/compiler/src/load/reader.ts	LoadReader.readText	method	public		The file's text, or undefined when it does not exist or is not a file.
+sym	packages/core/compiler/src/load/reader.ts	LoadReader.realPath	method	public		The root-relative path after following symlinks, or undefined when it does not exist.
+sym	packages/core/compiler/src/load/reader.ts	LoadText	alias	export		A file's text, or `tooLarge` when it holds more than the bytes asked for (it is not read).
+sym	packages/core/compiler/src/load/reader.ts	PathApi	alias	private		
+sym	packages/core/compiler/src/load/reader.ts	loadAscentOf	function	export		How many directories sit between the file system root (`/`, `C:\`, a UNC share) and `absRoot`.
+sym	packages/core/compiler/src/load/reader.ts	loadFsReader	function	export		Paths resolve against the root's real path, as Node's own module resolution does, so a lexical path, a checked real path and a `node_modu...
+sym	packages/core/compiler/src/load/reader.ts	loadMemoryReader	function	export		A reader over an in-memory map of root-relative path to text, for tests.
+sym	packages/core/compiler/src/load/reader.ts	loadRootRelative	function	export		`real` relative to `realRoot`, with forward slashes.
+sym	packages/core/compiler/src/load/reader.ts	normalizeKey	function	private		
+sym	packages/core/compiler/src/load/reader.ts	toPosix	function	private		
+file	packages/core/compiler/src/load/report.ts	
+sym	packages/core/compiler/src/load/report.ts	PendingDiagnostic	interface	export		
+sym	packages/core/compiler/src/load/report.ts	Reporter	class	export		
+sym	packages/core/compiler/src/load/report.ts	Reporter.originAt	method	public		
+sym	packages/core/compiler/src/load/report.ts	Reporter.relabel	method	public		Gives the diagnostics reported since `since` under layer `from` the layer `to`, their table keys with them: for a file whose layer is kno...
+sym	packages/core/compiler/src/load/report.ts	Reporter.report	method	public		
+sym	packages/core/compiler/src/load/report.ts	SiteLocation	alias	export		
+sym	packages/core/compiler/src/load/report.ts	loadSitePointer	function	export		A diagnostic about a file position that has no node in the merged tree (a file that fails to parse, a second document, a tag, a missing i...
+file	packages/core/compiler/src/load/scalars.ts	ADR 0002 section 3: the loader's expressions for P1 to P4, verbatim, applied to every plain scalar, key or value.
+sym	packages/core/compiler/src/load/scalars.ts	LoadScalarPitfall	alias	export		
+sym	packages/core/compiler/src/load/scalars.ts	P1	constant	private	3	
+sym	packages/core/compiler/src/load/scalars.ts	P2_PLAIN_DECIMAL	constant	private		
+sym	packages/core/compiler/src/load/scalars.ts	P3_NUMBER	constant	private		
+sym	packages/core/compiler/src/load/scalars.ts	P3_TIMESTAMP	constant	private		
+sym	packages/core/compiler/src/load/scalars.ts	P4	constant	private	3	
+sym	packages/core/compiler/src/load/scalars.ts	loadScalarPitfall	function	export		`source` is the scalar as written; `resolved` is what the YAML 1.2 core schema made of it.
+file	packages/core/compiler/src/load/source.ts	
+sym	packages/core/compiler/src/load/source.ts	BOM	constant	export		
+sym	packages/core/compiler/src/load/source.ts	FileKind	alias	export		
+sym	packages/core/compiler/src/load/source.ts	FileStore	class	export		
+sym	packages/core/compiler/src/load/source.ts	FileStore.constructor	method	public		
+sym	packages/core/compiler/src/load/source.ts	FileStore.rawText	method	public		Reads the real path `checkFile` accepted, not the lexical one (narrows a swap in between).
+sym	packages/core/compiler/src/load/source.ts	FileStore.realOf	method	public		The checked real path of a file, its identity for cycle detection.
+sym	packages/core/compiler/src/load/source.ts	FileStore.resolve	method	public	2	Resolves a path written in a contract file and checks every ADR 0002 section 1 rule: no absolute path, no backslash, inside the boundary ...
+sym	packages/core/compiler/src/load/source.ts	ParsedFile	interface	export		
+sym	packages/core/compiler/src/load/source.ts	PathContext	alias	export		Where a path is written from: the containing file and the boundary it must stay inside.
+sym	packages/core/compiler/src/load/source.ts	ResolvedFile	interface	export		
+sym	packages/core/compiler/src/load/source.ts	WHAT	constant	private		
+sym	packages/core/compiler/src/load/source.ts	memoReader	function	private		Listings and real paths are asked once per load: a directory named by many targets is listed once, however many distinct paths resolve th...
+sym	packages/core/compiler/src/load/source.ts	nodeSite	function	export		
+sym	packages/core/compiler/src/load/source.ts	normalizeText	function	export		Determinism (ADR 0002 byte-identity): LF line endings, no byte order mark.
+sym	packages/core/compiler/src/load/source.ts	pairSite	function	export		A pair: from the key's start to the value's end.
+sym	packages/core/compiler/src/load/source.ts	siteOf	function	export		
+file	packages/core/compiler/src/load/watch.ts	
+sym	packages/core/compiler/src/load/watch.ts	LoadWatchOptions	interface	export		
+sym	packages/core/compiler/src/load/watch.ts	LoadWatcher	interface	export		
+sym	packages/core/compiler/src/load/watch.ts	LoadWatcher.close	method	public		
+sym	packages/core/compiler/src/load/watch.ts	LoadWatcher.update	method	public		Replaces the watched set, after a reload read other files.
+sym	packages/core/compiler/src/load/watch.ts	loadWatchFiles	function	export		
+sym	packages/core/compiler/src/load/watch.ts	watchable	function	private		Only what a load may read is watched: a file under the root, or under a `node_modules` above it (packages resolved upward, ADR 0008).

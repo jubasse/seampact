@@ -1,0 +1,100 @@
+dir	crates/cli/src/oracle		
+sub	crates/cli/src/oracle/recorded	
+file	crates/cli/src/oracle/bundle.rs	The bundle cases: the bundle of one workspace.
+sym	crates/cli/src/oracle/bundle.rs	CaseError	enum	private		Why a case gave no answer: the bundle crate failed, or the case could not be set up.
+sym	crates/cli/src/oracle/bundle.rs	CaseError.from	method	public		
+sym	crates/cli/src/oracle/bundle.rs	answer_of	function	private	2	
+sym	crates/cli/src/oracle/bundle.rs	bundle_answer	function	pub(crate)		Builds the bundle of `case` and lists its files, manifest, integrity and archive.
+sym	crates/cli/src/oracle/bundle.rs	failure_json	function	private	2	
+sym	crates/cli/src/oracle/bundle.rs	file_json	function	private	2	
+file	crates/cli/src/oracle/cli_case.rs	The CLI cases: one command line run in a fresh tree, its streams and file changes recorded.
+sym	crates/cli/src/oracle/cli_case.rs	ALLOW_LOCAL_VARIABLE	constant	private		The variable that lets local sources in.
+sym	crates/cli/src/oracle/cli_case.rs	CACHE_DIRECTORY_VARIABLE	constant	private		The variable naming the bundle cache directory.
+sym	crates/cli/src/oracle/cli_case.rs	CaseIo	struct	private		The CLI's view of the process while a case runs: the case's directory, environment and date, the streams kept.
+sym	crates/cli/src/oracle/cli_case.rs	CaseIo.cwd	method	public	2	
+sym	crates/cli/src/oracle/cli_case.rs	CaseIo.environment_variable	method	public		
+sym	crates/cli/src/oracle/cli_case.rs	CaseIo.stderr	method	public	2	
+sym	crates/cli/src/oracle/cli_case.rs	CaseIo.stdout	method	public	2	
+sym	crates/cli/src/oracle/cli_case.rs	CaseIo.today	method	public		
+sym	crates/cli/src/oracle/cli_case.rs	cli_answer	function	pub(crate)		Runs `command` of `case` in `root`, a copy of its tree as the earlier steps left it, and records what it printed, wrote and removed.
+sym	crates/cli/src/oracle/cli_case.rs	files_under	function	pub(super)	3	Every file under `root` by its `/`-separated path relative to `root`, sorted by path; the git source the harness built is not the command's.
+file	crates/cli/src/oracle/diff.rs	The diff cases: the codes and table, and the diff of two compiled fixtures.
+sym	crates/cli/src/oracle/diff.rs	ChangeForm	struct	private	3	
+sym	crates/cli/src/oracle/diff.rs	ChangeForm.serialize	method	public	10	
+sym	crates/cli/src/oracle/diff.rs	ComparedForm	struct	private	2	
+sym	crates/cli/src/oracle/diff.rs	ComparedForm.serialize	method	public	8	
+sym	crates/cli/src/oracle/diff.rs	DeprecationForm	struct	private	3	
+sym	crates/cli/src/oracle/diff.rs	DeprecationForm.serialize	method	public	14	
+sym	crates/cli/src/oracle/diff.rs	DiffCaseError	enum	private	3	
+sym	crates/cli/src/oracle/diff.rs	DiffCaseError.from	method	public		
+sym	crates/cli/src/oracle/diff.rs	FailureForm	struct	private	3	
+sym	crates/cli/src/oracle/diff.rs	FailureForm.serialize	method	public	12	
+sym	crates/cli/src/oracle/diff.rs	GateForm	struct	private	3	
+sym	crates/cli/src/oracle/diff.rs	PolicyForm	struct	private	3	
+sym	crates/cli/src/oracle/diff.rs	RefusalForm	struct	private	3	
+sym	crates/cli/src/oracle/diff.rs	RefusalForm.serialize	method	public	4	
+sym	crates/cli/src/oracle/diff.rs	RefusedForm	struct	private	2	
+sym	crates/cli/src/oracle/diff.rs	ResultForm	struct	private	2	`DiffResult` as `JSON.stringify` writes the TypeScript's.
+sym	crates/cli/src/oracle/diff.rs	ResultForm.serialize	method	public		
+sym	crates/cli/src/oracle/diff.rs	SettingsForm	struct	private	3	
+sym	crates/cli/src/oracle/diff.rs	SideForm	struct	private	5	
+sym	crates/cli/src/oracle/diff.rs	SideForm.of	method	private	8	
+sym	crates/cli/src/oracle/diff.rs	ValueForm	struct	private	5	
+sym	crates/cli/src/oracle/diff.rs	ValueForm.serialize	method	public	6	
+sym	crates/cli/src/oracle/diff.rs	case_options	function	private	2	The options of `diff.options.json`: `today`, and optionally `gate` and `exempt`, read by the reader of the `diff` command.
+sym	crates/cli/src/oracle/diff.rs	diff_answer	function	pub(crate)		Compiles both sides of `case` and diffs them.
+sym	crates/cli/src/oracle/diff.rs	diff_both_sides	function	private	2	`diffContracts` when each side holds one api, else `diffContractSets` with one report per api.
+sym	crates/cli/src/oracle/diff.rs	diff_table_answer	function	pub(crate)		The diff codes and table, `{ "codes", "table" }`.
+sym	crates/cli/src/oracle/diff.rs	fixture_irs	function	private	2	
+sym	crates/cli/src/oracle/diff.rs	result_json	function	private	2	
+sym	crates/cli/src/oracle/diff.rs	result_value	function	private	3	
+sym	crates/cli/src/oracle/diff.rs	side_irs	function	private	2	The IR of each api a side compiles to, by api id.
+file	crates/cli/src/oracle/failed_answer.rs	The answer of an entry function that failed: a bug or the system, never a stub.
+sym	crates/cli/src/oracle/failed_answer.rs	failed_answer	function	pub(crate)		`error` as an internal error answer.
+file	crates/cli/src/oracle/family_use.rs	The `use` rewrite of a family case: its config names the 1.x package the TypeScript CLI links, and the Rust CLI knows a first-party targe...
+sym	crates/cli/src/oracle/family_use.rs	CONFIG_FILE_NAME	constant	private		The name of the config file the rewrite reads, at the root and in each app below it.
+sym	crates/cli/src/oracle/family_use.rs	INSTALLED_PACKAGES_DIRECTORY	constant	private		The directory no config file of the case is read in.
+sym	crates/cli/src/oracle/family_use.rs	ends_scalar	function	private	2	
+sym	crates/cli/src/oracle/family_use.rs	is_config_file	function	private	2	
+sym	crates/cli/src/oracle/family_use.rs	replaced_scalar	function	private	2	
+sym	crates/cli/src/oracle/family_use.rs	rewrite_first_party_uses	function	pub(crate)		Rewrites every exact 1.x first-party string of the config files below `root` to its short id.
+sym	crates/cli/src/oracle/family_use.rs	starts_scalar	function	private	2	
+sym	crates/cli/src/oracle/family_use.rs	with_short_ids	function	private	2	`text` with each 1.x first-party string that stands alone as a YAML scalar written as its short id.
+file	crates/cli/src/oracle/generator_registry.rs	The registry of the oracle's runs: the build's generators and the three probes.
+sym	crates/cli/src/oracle/generator_registry.rs	oracle_registry	function	pub(crate)		The build's registry extended with the probes, so `use: probe-server` resolves.
+sym	crates/cli/src/oracle/generator_registry.rs	short_id_of_package	function	pub(crate)		The short id a 1.x package name stands for, built or not; `None` for any other name, such as a probe's, whose package name is its id.
+file	crates/cli/src/oracle/json.rs	The JSON builders every oracle subject answers with, so no subject writes its own.
+sym	crates/cli/src/oracle/json.rs	array_of	function	pub(crate)		The items as a JSON array, each built by `item_json`.
+sym	crates/cli/src/oracle/json.rs	coded_problem_json	function	pub(crate)		A coded problem (a refusal, a failure, a config problem): `code`, `message` and `fix`, then each optional text member that is present, in...
+sym	crates/cli/src/oracle/json.rs	integer	function	pub(crate)	2	An integer as a JSON number.
+sym	crates/cli/src/oracle/json.rs	push_present_texts	function	pub(crate)		Appends each optional text member that is present, in the order given.
+file	crates/cli/src/oracle/lint.rs	The lint cases: the diagnostics of one compiled api.
+sym	crates/cli/src/oracle/lint.rs	lint_answer	function	pub(crate)		Compiles `fixture` and lints its api `api`.
+sym	crates/cli/src/oracle/lint.rs	lint_diagnostics	function	private	2	
+file	crates/cli/src/oracle/openapi.rs	The OpenAPI cases: the documents of one IR, and the merge of several.
+sym	crates/cli/src/oracle/openapi.rs	DEFAULT_DOCUMENT_NAME	constant	private		The document name of an api that declares none, as `openapi/default.yaml` names it.
+sym	crates/cli/src/oracle/openapi.rs	MERGED_DOCUMENT_NAME	constant	private		The name the merged document answers under; the oracle compares it as `merged.yaml`.
+sym	crates/cli/src/oracle/openapi.rs	openapi_answer	function	pub(crate)		Emits the documents of `ir` under the raw emitter options `options`.
+sym	crates/cli/src/oracle/openapi.rs	openapi_merge_answer	function	pub(crate)		Merges the documents of `case`: each input's IR, the prefixes and the emitter options.
+sym	crates/cli/src/oracle/openapi.rs	read_ir	function	private	3	The IR of an expected `ir/<api>.json`, or the answer that says it does not read back.
+sym	crates/cli/src/oracle/openapi.rs	refusal_json	function	private	2	
+sym	crates/cli/src/oracle/openapi.rs	refusals_json	function	private	5	The refusals as `openapi/refusals.json` holds them, absent members left out.
+file	crates/cli/src/oracle/recorded.rs	The recorded calls of the CLI cases, dispatched to one wiring module per recorded unit.
+sym	crates/cli/src/oracle/recorded.rs	bundle_fetch	module	private		
+sym	crates/cli/src/oracle/recorded.rs	cli_config	module	private		
+sym	crates/cli/src/oracle/recorded.rs	cli_config_planning	module	private		
+sym	crates/cli/src/oracle/recorded.rs	editor_schemas	module	private		
+sym	crates/cli/src/oracle/recorded.rs	recorded_answer	function	pub(crate)		Replays `call` of `unit` on `root`, through the wiring module of `unit`.
+file	crates/cli/src/oracle/tool_subject.rs	The tool subject the oracle runs beside the compiler.
+sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject	struct	pub		The tools of layer 3.2, each case run through the entry functions of the port.
+sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject.bundle	method	public	2	
+sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject.cli	method	public		
+sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject.diff	method	public	3	
+sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject.diff_table	method	public		
+sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject.first_party_packages	method	public		
+sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject.lint	method	public	2	
+sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject.openapi	method	public	2	
+sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject.openapi_merge	method	public		
+sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject.recorded_call	method	public		
+sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject.rule_id_registry	method	public		
+sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject.target_short_id	method	public		

@@ -1,0 +1,110 @@
+dir	crates/gen-msw/src		The `msw` target: a mocks module of Mock Service Worker 2...
+file	crates/gen-msw/src/error_writings.rs	How a declared error is written on the wire: the format's error body filled with the code's own values, and what each operation attaches ...
+sym	crates/gen-msw/src/error_writings.rs	ERROR_CODE_SLOTS	constant	private		The slots of an error body the code itself fills; the others (a trace id, the request's instance) are the server's own and stay absent in...
+sym	crates/gen-msw/src/error_writings.rs	ErrorAttachment	struct	pub		What an operation attaches to one of its error codes.
+sym	crates/gen-msw/src/error_writings.rs	ErrorWriting	struct	pub		How a declared error is written.
+sym	crates/gen-msw/src/error_writings.rs	ErrorWritings	typedef	pub		The error writings of an api, by format id, then by code.
+sym	crates/gen-msw/src/error_writings.rs	PARAMS_MERGE	constant	private		
+sym	crates/gen-msw/src/error_writings.rs	RetryHeaderAttachment	struct	pub		The retry header of an error, as the runtime reads it.
+sym	crates/gen-msw/src/error_writings.rs	error_attachments	function	pub		The attachment of each error `planned` recognises.
+sym	crates/gen-msw/src/error_writings.rs	error_body_of	function	private	2	The error body of `format` with each member's value: the object's own members, a literal as written and a code slot as `code_slots` gives...
+sym	crates/gen-msw/src/error_writings.rs	error_member_value	function	private	2	The value of one error body member: a literal as written, a code slot as `code_slots` gives it, and a refusal for any other template.
+sym	crates/gen-msw/src/error_writings.rs	error_writings_of	function	pub		The writing of each declared error the plans recognise, once per format and code, both sorted.
+sym	crates/gen-msw/src/error_writings.rs	is_params_merge	function	private	2	
+sym	crates/gen-msw/src/error_writings.rs	sorted_by_key	function	private	2	The record with its keys in UTF-16 order and each value sorted by `sort_value`.
+file	crates/gen-msw/src/generate.rs	The msw files: the mocks module, its runtime and the api index, or every refusal at once.
+sym	crates/gen-msw/src/generate.rs	HANDLERS_ARTEFACT	constant	pub		The artefact that switches the handlers on.
+sym	crates/gen-msw/src/generate.rs	MIXED_SEGMENTS	constant	private		The segments a router cannot read as the contract writes them that matter to the mocks: one that mixes a placeholder with literal text.
+sym	crates/gen-msw/src/generate.rs	RUNTIME_TYPE_NAMES	constant	private		The runtime's public names; its writing helpers stay private to the handlers.
+sym	crates/gen-msw/src/generate.rs	RUNTIME_VALUE_NAMES	constant	private		
+sym	crates/gen-msw/src/generate.rs	generate_mocks	function	pub		The mocks module and its runtime, or every refusal at once.
+sym	crates/gen-msw/src/generate.rs	indexed_modules	function	private	2	
+sym	crates/gen-msw/src/generate.rs	mocked_operations	function	private	2	
+sym	crates/gen-msw/src/generate.rs	refuse_api_forms	function	private	2	
+file	crates/gen-msw/src/lib.rs	The `msw` target: a mocks module of Mock Service Worker 2 handlers, one set per operation, its runtime copied beside it and the api index.
+sym	crates/gen-msw/src/lib.rs	error_writings	module	private		
+sym	crates/gen-msw/src/lib.rs	generate	module	private		
+sym	crates/gen-msw/src/lib.rs	mock_path	module	private		
+sym	crates/gen-msw/src/lib.rs	mock_plan	module	private		
+sym	crates/gen-msw/src/lib.rs	mock_plan_json	module	private		
+sym	crates/gen-msw/src/lib.rs	mocks_module	module	private		
+sym	crates/gen-msw/src/lib.rs	options	module	private		
+sym	crates/gen-msw/src/lib.rs	refusal_code	module	pub		
+sym	crates/gen-msw/src/lib.rs	runtime_module	module	private		
+sym	crates/gen-msw/src/lib.rs	success_writing	module	private		
+sym	crates/gen-msw/src/lib.rs	target	module	private	2	
+file	crates/gen-msw/src/mock_path.rs	The MSW path of a contract path, and the routes whose requests a handler lets through to another: MSW reads a handler path with path-to-r...
+sym	crates/gen-msw/src/mock_path.rs	PORT_ESCAPE	constant	private		
+sym	crates/gen-msw/src/mock_path.rs	ROUTE_SYNTAX	constant	private		The characters path-to-regexp reads as syntax, which literal text escapes.
+sym	crates/gen-msw/src/mock_path.rs	UNESCAPABLE_LITERAL_DESCRIPTION	constant	private		
+sym	crates/gen-msw/src/mock_path.rs	URL_BASE	constant	private		
+sym	crates/gen-msw/src/mock_path.rs	WILDCARD	constant	private		MSW turns `*` into a wildcard before path-to-regexp reads the path, and `:` before digits at a segment's end into a port escape, so neith...
+sym	crates/gen-msw/src/mock_path.rs	escaped_literal	function	private	2	
+sym	crates/gen-msw/src/mock_path.rs	is_unescapable_literal	function	private		Whether `segment` holds `*`, or ends in `:` and one digit or more, the pattern `\*|:\d+$`.
+sym	crates/gen-msw/src/mock_path.rs	mock_path_of	function	pub		The MSW path of a contract path: `{channelId}` becomes `:channelId`, and literal text matches only itself.
+sym	crates/gen-msw/src/mock_path.rs	next_param	function	private	2	The text before the first `{name}`, the name and the text after it; a `{` whose braces hold no name does not start a param.
+sym	crates/gen-msw/src/mock_path.rs	routes_overlap	function	private	2	
+sym	crates/gen-msw/src/mock_path.rs	shadowing_sibling_paths	function	pub		The MSW paths of the operations with the same method whose route comes before this one and matches a URL it matches too (`/tasks/search` ...
+sym	crates/gen-msw/src/mock_path.rs	split_keeping_params	function	private	2	`path.split(/\{([^}]+)\}/g)`: the literal texts and the param names, alternating, a literal first and last.
+sym	crates/gen-msw/src/mock_path.rs	unescapable_segment_refusals	function	pub		The refusals of the operations with a static segment MSW cannot read as written, one per operation.
+file	crates/gen-msw/src/mock_plan.rs	What the generated handlers tell the runtime about one operation (the runtime's `MockPlan` type checks the generated value): where it ans...
+sym	crates/gen-msw/src/mock_plan.rs	ITEMS_SLOT	constant	private		
+sym	crates/gen-msw/src/mock_plan.rs	MockExample	struct	pub		The example an operation answers by default.
+sym	crates/gen-msw/src/mock_plan.rs	MockPlan	struct	pub	2	What the generated handlers tell the runtime about one operation.
+sym	crates/gen-msw/src/mock_plan.rs	NOT_MODIFIED	constant	private		
+sym	crates/gen-msw/src/mock_plan.rs	default_example_of	function	pub		The first example of `operation` that answers a success: not a request example, not an error's.
+sym	crates/gen-msw/src/mock_plan.rs	format_of	function	pub		The format of `operation`, `None` when the IR does not declare it.
+sym	crates/gen-msw/src/mock_plan.rs	mock_plan_of	function	pub		The plan of `operation`: its successes written by the contract's wire format, its errors, and its example wrapped as a page when the succ...
+sym	crates/gen-msw/src/mock_plan.rs	page_wrapped_example	function	private	2	A list example answered as a page is the page's items: the example takes the body's `items` member.
+sym	crates/gen-msw/src/mock_plan.rs	refuse_missing_types	function	pub		The refusal of an operation the types link has no types for.
+file	crates/gen-msw/src/mock_plan_json.rs	The plan and the error writings as the JSON the mocks module writes: the members of the runtime's `MockPlan` and `ErrorWritings`, in the ...
+sym	crates/gen-msw/src/mock_plan_json.rs	attachment_json	function	private	2	
+sym	crates/gen-msw/src/mock_plan_json.rs	attachments_json	function	private	2	
+sym	crates/gen-msw/src/mock_plan_json.rs	error_writing_json	function	private	2	
+sym	crates/gen-msw/src/mock_plan_json.rs	error_writings_json	function	pub		The JSON value of `writings`.
+sym	crates/gen-msw/src/mock_plan_json.rs	example_json	function	private	2	
+sym	crates/gen-msw/src/mock_plan_json.rs	fact_json	function	private	2	
+sym	crates/gen-msw/src/mock_plan_json.rs	mock_plan_json	function	pub		The JSON value of `plan`.
+sym	crates/gen-msw/src/mock_plan_json.rs	number	function	private		
+sym	crates/gen-msw/src/mock_plan_json.rs	success_json	function	private	2	
+file	crates/gen-msw/src/mocks_module.rs	The mocks module: a plan per operation, the `Mocks` interface typed from the types link, and `createMocks`.
+sym	crates/gen-msw/src/mocks_module.rs	HANDLERS_MEMBER	constant	pub		The member of `Mocks` that lists every default handler, so no operation may take its name.
+sym	crates/gen-msw/src/mocks_module.rs	MOCKS_MODULE	constant	pub		The module that holds the mocks.
+sym	crates/gen-msw/src/mocks_module.rs	MockedOperation	struct	pub		One operation as the mocks module writes it: its member, its plan and its types.
+sym	crates/gen-msw/src/mocks_module.rs	RUNTIME_MODULE	constant	pub		The module that holds the runtime.
+sym	crates/gen-msw/src/mocks_module.rs	create_mocks_source	function	private	2	
+sym	crates/gen-msw/src/mocks_module.rs	mocks_interface_source	function	private	2	
+sym	crates/gen-msw/src/mocks_module.rs	mocks_module_source	function	pub		The source of the mocks module: a plan per operation, the `Mocks` interface typed from the types link, and `createMocks`.
+sym	crates/gen-msw/src/mocks_module.rs	operation_mocks_type	function	private		
+sym	crates/gen-msw/src/mocks_module.rs	plans_source	function	private	2	
+file	crates/gen-msw/src/options.rs	The msw target takes no option yet.
+sym	crates/gen-msw/src/options.rs	REQUEST_VALIDATION_KEY	constant	private		The option that asks for request checking.
+sym	crates/gen-msw/src/options.rs	parse_msw_mock_options	function	pub		The target's options: none, so any key is refused by name, and `validateRequests` as a form that waits.
+sym	crates/gen-msw/src/options.rs	request_validation_refusal	function	private		The refusal an asked `validateRequests` gets in place of the unknown-option one.
+file	crates/gen-msw/src/refusal_code.rs	The literal refusal codes of the msw target, one `const` each, and their list.
+sym	crates/gen-msw/src/refusal_code.rs	ALL	constant	pub		Every code of this module, in declaration order.
+sym	crates/gen-msw/src/refusal_code.rs	OPTIONS_VALIDATE_REQUESTS_UNSUPPORTED	constant	pub		The `validateRequests` option, a form that waits.
+file	crates/gen-msw/src/runtime_module.rs	The runtime the generated handlers call, written beside them as is.
+sym	crates/gen-msw/src/runtime_module.rs	RUNTIME_SOURCE	constant	private		The runtime source, a checked file of the TypeScript package that the generator copies.
+sym	crates/gen-msw/src/runtime_module.rs	runtime_module_source	function	pub		The text of the `runtime.ts` the mocks module imports.
+file	crates/gen-msw/src/success_writing.rs	How a declared success is written on the wire: a payload in the format's success body, a page in the paging style's, or no body.
+sym	crates/gen-msw/src/success_writing.rs	ITEMS_SLOT	constant	private		
+sym	crates/gen-msw/src/success_writing.rs	PAYLOAD_SLOT	constant	private		
+sym	crates/gen-msw/src/success_writing.rs	PageFactWriting	struct	pub		A page fact the handler result gives, with where the client reads it.
+sym	crates/gen-msw/src/success_writing.rs	SuccessWriting	enum	pub		How one declared success is written.
+sym	crates/gen-msw/src/success_writing.rs	SuccessWriting.status	method	pub	8	The response status.
+sym	crates/gen-msw/src/success_writing.rs	page_writing	function	private	2	The writing of a page: the facts the handler result gives, a refusal for each fact it does not and for each body member the mock does not...
+sym	crates/gen-msw/src/success_writing.rs	payload_writing	function	private	2	The writing of a payload: a refusal for each member of the format's success body the mock does not fill.
+sym	crates/gen-msw/src/success_writing.rs	refuse_unwritten_members	function	private	3	A refusal for each member of a success body the mock does not fill: a slot outside `written_slots`, or any template other than a plain ob...
+sym	crates/gen-msw/src/success_writing.rs	success_writing	function	pub		The writing of `success`; none when the operation's format is not declared (the generator refuses that elsewhere), and a refusal for each...
+file	crates/gen-msw/src/target.rs	The `msw` target as the registry holds it: its metadata, its options and its files.
+sym	crates/gen-msw/src/target.rs	ARTEFACTS	constant	private		The artefacts an app config can switch: the handlers, on by default.
+sym	crates/gen-msw/src/target.rs	CONSUMED	constant	private		What the target reads: the operation types, in the TypeScript style, as the fetch client does.
+sym	crates/gen-msw/src/target.rs	KINDS	constant	private		The declaration kinds the target reads.
+sym	crates/gen-msw/src/target.rs	METADATA	variable	private		
+sym	crates/gen-msw/src/target.rs	MSW	variable	pub	2	The `msw` target, the instance the registry holds.
+sym	crates/gen-msw/src/target.rs	MswTarget	struct	pub		The MSW target.
+sym	crates/gen-msw/src/target.rs	MswTarget.Options	typedef	public		
+sym	crates/gen-msw/src/target.rs	MswTarget.generate	method	public	2	
+sym	crates/gen-msw/src/target.rs	MswTarget.metadata	method	public	2	
+sym	crates/gen-msw/src/target.rs	MswTarget.parse_options	method	public		

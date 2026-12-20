@@ -1,0 +1,7 @@
+dir	examples/nextjs/src/app		
+sub	examples/nextjs/src/app/v1/[[...path]]	
+file	examples/nextjs/src/app/layout.tsx	
+sym	examples/nextjs/src/app/layout.tsx	RootLayout	function	export		
+sym	examples/nextjs/src/app/layout.tsx	metadata	constant	export		
+file	examples/nextjs/src/app/page.tsx	
+sym	examples/nextjs/src/app/page.tsx	Page	function	export		

@@ -1,0 +1,4 @@
+dir	php/hooks/src/ResolveScopeRequest		
+file	php/hooks/src/ResolveScopeRequest/Extensions.php	
+sym	php/hooks/src/ResolveScopeRequest/Extensions.php	Extensions	class	public		The extension values a scope resolver receives: the scope's, and the operation's.
+sym	php/hooks/src/ResolveScopeRequest/Extensions.php	Extensions.__construct	method	public		

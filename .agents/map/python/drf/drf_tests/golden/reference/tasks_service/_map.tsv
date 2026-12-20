@@ -1,0 +1,54 @@
+dir	python/drf/drf_tests/golden/reference/tasks_service		The generated code of api 'tasksService' for the DRF target.
+file	python/drf/drf_tests/golden/reference/tasks_service/__init__.py	The generated code of api 'tasksService' for the DRF target.
+file	python/drf/drf_tests/golden/reference/tasks_service/contract.py	The contract of api 'tasksService' as its boundary reads it.
+sym	python/drf/drf_tests/golden/reference/tasks_service/contract.py	CONTRACT	variable	public		
+file	python/drf/drf_tests/golden/reference/tasks_service/django.py	The Django boundary of api 'tasksService': list TasksServiceBoundary first in MIDDLEWARE.
+sym	python/drf/drf_tests/golden/reference/tasks_service/django.py	TasksServiceBoundary	class	public	2	The boundary middleware of api 'tasksService'.
+file	python/drf/drf_tests/golden/reference/tasks_service/drf.py	The DRF placement of api 'tasksService': its serializers, views and exception handler.
+sym	python/drf/drf_tests/golden/reference/tasks_service/drf.py	GetTaskHeadersSerializer	class	public		The fields of the headers of operation 'getTask', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks_service/drf.py	GetTaskPathSerializer	class	public		The fields of the path of operation 'getTask', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks_service/drf.py	GetTaskRequestSerializer	class	public		The fields of the input of operation 'getTask', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks_service/drf.py	GetTaskView	class	public		The contract path `/internal/v1/channels/{channelId}/tasks/{taskId}`.
+sym	python/drf/drf_tests/golden/reference/tasks_service/drf.py	TasksServiceView	class	public		The base of the contract views of api 'tasksService'.
+sym	python/drf/drf_tests/golden/reference/tasks_service/drf.py	_internal_handlers	function	protected		
+sym	python/drf/drf_tests/golden/reference/tasks_service/drf.py	contract_exception_handler	function	public		
+file	python/drf/drf_tests/golden/reference/tasks_service/operations.py	The operation types, exceptions and handler protocols of api 'tasksService'.
+sym	python/drf/drf_tests/golden/reference/tasks_service/operations.py	ApiDeadlineExceededError	class	public		The error 'api.deadline_exceeded'.
+sym	python/drf/drf_tests/golden/reference/tasks_service/operations.py	ApiForbiddenError	class	public		The error 'api.forbidden'.
+sym	python/drf/drf_tests/golden/reference/tasks_service/operations.py	ApiInternalError	class	public		The error 'api.internal'.
+sym	python/drf/drf_tests/golden/reference/tasks_service/operations.py	ApiNotFoundError	class	public		The error 'api.not_found'.
+sym	python/drf/drf_tests/golden/reference/tasks_service/operations.py	ApiSchemaInvalidError	class	public		The error 'api.schema_invalid'.
+sym	python/drf/drf_tests/golden/reference/tasks_service/operations.py	ApiUnauthenticatedError	class	public		The error 'api.unauthenticated'.
+sym	python/drf/drf_tests/golden/reference/tasks_service/operations.py	GetTaskErrors	class	public		A declared error of operation 'getTask', returned instead of raised.
+sym	python/drf/drf_tests/golden/reference/tasks_service/operations.py	GetTaskHeaders	class	public		The headers parameters of operation 'getTask'.
+sym	python/drf/drf_tests/golden/reference/tasks_service/operations.py	GetTaskInput	class	public		The input of operation 'getTask', as its handler reads it.
+sym	python/drf/drf_tests/golden/reference/tasks_service/operations.py	GetTaskPath	class	public		The path parameters of operation 'getTask'.
+sym	python/drf/drf_tests/golden/reference/tasks_service/operations.py	GetTaskRequest	class	public		What the handler of operation 'getTask' is called with.
+sym	python/drf/drf_tests/golden/reference/tasks_service/operations.py	GetTaskResponse200	class	public		The 200 reply of operation 'getTask'.
+sym	python/drf/drf_tests/golden/reference/tasks_service/operations.py	GetTaskResult	variable	public		
+sym	python/drf/drf_tests/golden/reference/tasks_service/operations.py	InternalEndpoints	class	public		The handlers of 'internal'; a factory builds them per request.
+sym	python/drf/drf_tests/golden/reference/tasks_service/operations.py	ServiceCredentials	class	public		The credentials a request presents for identity 'service', one per scheme, None when absent.
+sym	python/drf/drf_tests/golden/reference/tasks_service/operations.py	TasksServiceContractError	class	public		A declared error of api 'tasksService', raised by a handler or a hook instead of returned.
+sym	python/drf/drf_tests/golden/reference/tasks_service/operations.py	_Redacted	class	protected		Stands for a sensitive value in a `repr`.
+file	python/drf/drf_tests/golden/reference/tasks_service/routes.py	The route names and contract paths of api 'tasksService'.
+sym	python/drf/drf_tests/golden/reference/tasks_service/routes.py	TasksServiceRouteNames	class	public		The route name of each operation, as the target registers it.
+sym	python/drf/drf_tests/golden/reference/tasks_service/routes.py	TasksServiceUrls	class	public		The path of each operation, each value encoded as one segment.
+file	python/drf/drf_tests/golden/reference/tasks_service/schemas.py	The schema types of api 'tasksService'.
+sym	python/drf/drf_tests/golden/reference/tasks_service/schemas.py	ApiForbiddenParams	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks_service/schemas.py	ApiSchemaInvalidParams	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks_service/schemas.py	CallerServiceParams	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks_service/schemas.py	IssuesItem	class	public	2	
+sym	python/drf/drf_tests/golden/reference/tasks_service/schemas.py	Service	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks_service/schemas.py	ServicePrincipal	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks_service/schemas.py	Surface	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks_service/schemas.py	Task	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks_service/schemas.py	TaskState	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks_service/schemas.py	UserPrincipal	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks_service/schemas.py	WebhookCaller	class	public		
+file	python/drf/drf_tests/golden/reference/tasks_service/settings.py	The settings of api 'tasksService', read from settings.SEAMPACT["tasksService"].
+sym	python/drf/drf_tests/golden/reference/tasks_service/settings.py	SETTINGS_KEYS	variable	public		
+sym	python/drf/drf_tests/golden/reference/tasks_service/settings.py	TasksServiceHandlerSettings	class	public		The dotted path of each handler factory, which builds the handlers from the HttpRequest.
+sym	python/drf/drf_tests/golden/reference/tasks_service/settings.py	TasksServiceOperationSettings	class	public		What one operation sets over the api's settings.
+sym	python/drf/drf_tests/golden/reference/tasks_service/settings.py	TasksServiceSettings	class	public		The value of settings.SEAMPACT["tasksService"].
+file	python/drf/drf_tests/golden/reference/tasks_service/urls.py	The URL patterns of api 'tasksService': include them at "" in the root URLconf.
+sym	python/drf/drf_tests/golden/reference/tasks_service/urls.py	urlpatterns	variable	public		

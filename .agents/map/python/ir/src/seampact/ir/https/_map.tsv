@@ -1,0 +1,36 @@
+dir	python/ir/src/seampact/ir/https		The HTTPS download both release channels share (the bundl...
+file	python/ir/src/seampact/ir/https/__init__.py	The HTTPS download both release channels share (the bundle tarball and the compiler binary), with the printable URL
+sym	python/ir/src/seampact/ir/https/__init__.py	__all__	variable	protected		
+file	python/ir/src/seampact/ir/https/download.py	A download over HTTPS, streamed chunk by chunk to a sink.
+sym	python/ir/src/seampact/ir/https/download.py	HttpsDownload	class	public		
+sym	python/ir/src/seampact/ir/https/download.py	HttpsFailure	class	public		Why a download stopped: the URL that failed (after redirects), what happened to it, and, for a body over the
+sym	python/ir/src/seampact/ir/https/download.py	_CHUNK_BYTES	variable	protected		
+sym	python/ir/src/seampact/ir/https/download.py	_CONTROL_OR_SPACE	variable	protected		What `http.client` refuses in a request target; `urlsplit` drops tab and newline silently, so the raw text is checked.
+sym	python/ir/src/seampact/ir/https/download.py	_HOLDS_CONTROL_OR_SPACE	variable	protected		
+sym	python/ir/src/seampact/ir/https/download.py	_HOLDS_USER_INFO	variable	protected		
+sym	python/ir/src/seampact/ir/https/download.py	_HTTP_OK	variable	protected		
+sym	python/ir/src/seampact/ir/https/download.py	_REDIRECTS_MAX	variable	protected		
+sym	python/ir/src/seampact/ir/https/download.py	_REDIRECT_STATUSES	variable	protected		
+sym	python/ir/src/seampact/ir/https/download.py	_SEVERAL_LOCATIONS	variable	protected		
+sym	python/ir/src/seampact/ir/https/download.py	_SinkError	class	protected		What the sink raised, carried past the network `except` so it reaches the caller unchanged.
+sym	python/ir/src/seampact/ir/https/download.py	_WATCHDOG_POLL_SECONDS	variable	protected		
+sym	python/ir/src/seampact/ir/https/download.py	_Watchdog	class	protected		Shuts the connection's socket down once the deadline passes, so a server that sends a byte now and then cannot
+sym	python/ir/src/seampact/ir/https/download.py	_WatchedConnection	class	protected		Keeps the connected socket after the response drops `sock` (a response that closes the connection does it as
+sym	python/ir/src/seampact/ir/https/download.py	_ended_early	function	protected	3	
+sym	python/ir/src/seampact/ir/https/download.py	_without_url	function	protected	2	Error texts may repeat the URL, which may hold a token; the printable form replaces it.
+sym	python/ir/src/seampact/ir/https/download.py	is_https_url	function	public	3	
+sym	python/ir/src/seampact/ir/https/download.py	untried_reason	function	public	2	Why `url` is not requested at all, or `None` when it may be.
+file	python/ir/src/seampact/ir/https/printable_url.py	A source URL as a diagnostic may print it, as `printable-url.ts`: the user name, the password, the query and the
+sym	python/ir/src/seampact/ir/https/printable_url.py	_ABSOLUTE_URL	variable	protected		
+sym	python/ir/src/seampact/ir/https/printable_url.py	_AUTHORITY_SLASHES	variable	protected		
+sym	python/ir/src/seampact/ir/https/printable_url.py	_C0_CONTROL_OR_SPACE	variable	protected		WHATWG strips C0 controls and spaces at both ends, removes tab, CR and LF anywhere, and reads `https:/` or `https:\\` as `https://`, so t...
+sym	python/ir/src/seampact/ir/https/printable_url.py	_DEFAULT_PORTS	variable	protected		The special schemes' default ports, which WHATWG drops from a URL.
+sym	python/ir/src/seampact/ir/https/printable_url.py	_QUERY_OR_FRAGMENT	variable	protected		
+sym	python/ir/src/seampact/ir/https/printable_url.py	_SCHEME_PREFIX	variable	protected		
+sym	python/ir/src/seampact/ir/https/printable_url.py	_TAB_OR_NEWLINE	variable	protected		
+sym	python/ir/src/seampact/ir/https/printable_url.py	_redacted_by_text	function	protected	4	A URL that does not parse (a bad port, a bad bracket, no host) still may hold a token.
+sym	python/ir/src/seampact/ir/https/printable_url.py	printable_url	function	public		
+file	python/ir/src/seampact/ir/https/untrusted_text.py	Untrusted text in a message, as the compiler's `quote` prints it.
+sym	python/ir/src/seampact/ir/https/untrusted_text.py	_QUOTE_LIMIT	variable	protected		
+sym	python/ir/src/seampact/ir/https/untrusted_text.py	_UNSAFE_CODE_POINTS	variable	protected		C0, DEL and C1 controls, the bidi controls, and the line and paragraph separators.
+sym	python/ir/src/seampact/ir/https/untrusted_text.py	quoted	function	public		`value` in single quotes, at most 80 code points, the unsafe code points as `\\uXXXX`.

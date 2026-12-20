@@ -1,0 +1,17 @@
+dir	scripts/consumers/targets/laravel/app/Suite/Rules		
+file	scripts/consumers/targets/laravel/app/Suite/Rules/EndAfterStart.php	
+sym	scripts/consumers/targets/laravel/app/Suite/Rules/EndAfterStart.php	EndAfterStart	class	public		The end of a window comes after its start; the class name gives the wire rule `app.endAfterStart`.
+sym	scripts/consumers/targets/laravel/app/Suite/Rules/EndAfterStart.php	EndAfterStart.setData	method	public		
+sym	scripts/consumers/targets/laravel/app/Suite/Rules/EndAfterStart.php	EndAfterStart.validate	method	public		
+file	scripts/consumers/targets/laravel/app/Suite/Rules/ScheduleTaskBodyRules.php	
+sym	scripts/consumers/targets/laravel/app/Suite/Rules/ScheduleTaskBodyRules.php	AnonymousClass567406db0100.setData	method	public		
+sym	scripts/consumers/targets/laravel/app/Suite/Rules/ScheduleTaskBodyRules.php	AnonymousClass567406db0100.validate	method	public		
+sym	scripts/consumers/targets/laravel/app/Suite/Rules/ScheduleTaskBodyRules.php	ScheduleTaskBodyRules	class	public		The rules of the body of `scheduleTask`.
+sym	scripts/consumers/targets/laravel/app/Suite/Rules/ScheduleTaskBodyRules.php	ScheduleTaskBodyRules.operationId	method	public		
+sym	scripts/consumers/targets/laravel/app/Suite/Rules/ScheduleTaskBodyRules.php	ScheduleTaskBodyRules.part	method	public		
+sym	scripts/consumers/targets/laravel/app/Suite/Rules/ScheduleTaskBodyRules.php	ScheduleTaskBodyRules.rules	method	public	2	
+sym	scripts/consumers/targets/laravel/app/Suite/Rules/ScheduleTaskBodyRules.php	ScheduleTaskBodyRules.unnamedNoteRule	method	private	2	An anonymous class has no name: the suite checks that it answers `app.invalid`.
+file	scripts/consumers/targets/laravel/app/Suite/Rules/WindowTooLong.php	
+sym	scripts/consumers/targets/laravel/app/Suite/Rules/WindowTooLong.php	WindowTooLong	class	public		A window of more than 90 days is refused; it runs on the whole body, so its issue points at `""`.
+sym	scripts/consumers/targets/laravel/app/Suite/Rules/WindowTooLong.php	WindowTooLong.setData	method	public		
+sym	scripts/consumers/targets/laravel/app/Suite/Rules/WindowTooLong.php	WindowTooLong.validate	method	public		

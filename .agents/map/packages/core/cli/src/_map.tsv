@@ -1,0 +1,71 @@
+dir	packages/core/cli/src		The seampact command line: `runCli`, its commands, and th...
+sub	packages/core/cli/src/commands	The commands the CLI runs, `init`, `compile`, `generate`,...
+sub	packages/core/cli/src/config	The app config and the monorepo root config as the CLI re...
+sub	packages/core/cli/src/editor-schemas	The workspace's editor schemas that `compile --editor-sch...
+file	packages/core/cli/src/bin.ts	
+file	packages/core/cli/src/cli-io.ts	
+sym	packages/core/cli/src/cli-io.ts	CliIo	interface	export		What a command reads and writes besides files: the working directory and the two output streams.
+sym	packages/core/cli/src/cli-io.ts	CliIo.diagnosticFileLabel	method	public		The name to print for a file a diagnostic locates, given the path the compiler read it at; the path itself when absent.
+sym	packages/core/cli/src/cli-io.ts	CliIo.sourceReader	method	public		The reader a contract source is loaded through, given the source directory; the file system when absent.
+sym	packages/core/cli/src/cli-io.ts	CliIo.stderr	method	public		
+sym	packages/core/cli/src/cli-io.ts	CliIo.stdout	method	public		
+sym	packages/core/cli/src/cli-io.ts	CliIo.today	method	public		Today as `YYYY-MM-DD`, the diff's only time input; the system date when absent.
+sym	packages/core/cli/src/cli-io.ts	EXIT_REFUSED	constant	export		
+sym	packages/core/cli/src/cli-io.ts	EXIT_SUCCESS	constant	export		
+sym	packages/core/cli/src/cli-io.ts	EXIT_USAGE	constant	export		
+sym	packages/core/cli/src/cli-io.ts	printProblems	function	export		
+sym	packages/core/cli/src/cli-io.ts	printWarnings	function	export		A warning names what the generated files leave to the developer's code; the command goes on.
+file	packages/core/cli/src/cli-problem.ts	
+sym	packages/core/cli/src/cli-problem.ts	CliProblem	interface	export		One refusal or diagnostic the CLI prints on stderr, as `<contract file:line>: <code>: <where>: <message> Fix: <fix> Docs: <url>`.
+sym	packages/core/cli/src/cli-problem.ts	PROBLEM_CUT_MARK	constant	private		
+sym	packages/core/cli/src/cli-problem.ts	PROBLEM_FIELD_LIMIT	constant	export		Past this many characters a field of a printed problem is cut: its text can come from a hostile tree.
+sym	packages/core/cli/src/cli-problem.ts	appEntryWhere	function	export		The entry and api an output belongs to, with its app in a root run.
+sym	packages/core/cli/src/cli-problem.ts	entryWhere	function	export		The entry and api a problem of `generate` belongs to.
+sym	packages/core/cli/src/cli-problem.ts	formatProblem	function	export		
+sym	packages/core/cli/src/cli-problem.ts	inApp	function	export		A problem of one app of a root run names the app before its own place.
+sym	packages/core/cli/src/cli-problem.ts	namesPointer	function	private		A pointer is named when the message holds it whole, not as the start of a longer pointer or number.
+sym	packages/core/cli/src/cli-problem.ts	printableField	function	private		A field cut past the limit, then written inert, so authored text never reaches the terminal as an escape sequence.
+sym	packages/core/cli/src/cli-problem.ts	problemFromRefusal	function	export		A target's refusal or warning as the CLI prints it, naming the operation and IR member once: an operation id the message quotes, or a mem...
+file	packages/core/cli/src/error-code.ts	The `code` Node gives its errors (`ENOENT`, `MODULE_NOT_FOUND`, `ERR_PARSE_ARGS_UNKNOWN_OPTION`), or undefined.
+sym	packages/core/cli/src/error-code.ts	errorCode	function	export		The `code` Node gives its errors (`ENOENT`, `MODULE_NOT_FOUND`, `ERR_PARSE_ARGS_UNKNOWN_OPTION`), or undefined.
+file	packages/core/cli/src/index.ts	The seampact command line: `runCli`, its commands, and the app config reader they share.
+sym	packages/core/cli/src/index.ts	PACKAGE_NAME	constant	export		
+file	packages/core/cli/src/is-record.ts	A JSON object read from an untyped value (YAML, an imported module), before its members are checked.
+sym	packages/core/cli/src/is-record.ts	isRecord	function	export		A JSON object read from an untyped value (YAML, an imported module), before its members are checked.
+file	packages/core/cli/src/run-cli.ts	
+sym	packages/core/cli/src/run-cli.ts	BUNDLE_OUTPUT_FLAGS	constant	private		
+sym	packages/core/cli/src/run-cli.ts	COMMAND_USAGE	constant	private		
+sym	packages/core/cli/src/run-cli.ts	DEFAULT_EDITOR_SCHEMAS_POLICY	constant	private		
+sym	packages/core/cli/src/run-cli.ts	EDITOR_SCHEMAS_FLAG	constant	private		
+sym	packages/core/cli/src/run-cli.ts	HELP_ARGUMENTS	constant	private		
+sym	packages/core/cli/src/run-cli.ts	ONE_POSITIONAL	constant	private	2	
+sym	packages/core/cli/src/run-cli.ts	OptionSpec	alias	private	2	
+sym	packages/core/cli/src/run-cli.ts	PLUGIN_RUN_OPTIONS	constant	private		
+sym	packages/core/cli/src/run-cli.ts	ParsedArgs	alias	private		
+sym	packages/core/cli/src/run-cli.ts	ParsedValues	alias	private	2	
+sym	packages/core/cli/src/run-cli.ts	PluginRun	alias	private		
+sym	packages/core/cli/src/run-cli.ts	Positionals	alias	private		Whether a command takes positional arguments besides its options.
+sym	packages/core/cli/src/run-cli.ts	WAITING_FLAGS	constant	private		The flags of the CLI design that are not available yet; each answers with exit code 2.
+sym	packages/core/cli/src/run-cli.ts	bundleOutput	function	private	2	
+sym	packages/core/cli/src/run-cli.ts	listOption	function	private	2	
+sym	packages/core/cli/src/run-cli.ts	listed	function	private	2	`a`, `b` or `c`
+sym	packages/core/cli/src/run-cli.ts	nativeEntryPolicy	function	private	2	The host's policy for a command it runs on native entries only; the Node CLI's own otherwise.
+sym	packages/core/cli/src/run-cli.ts	notAvailable	function	private	2	
+sym	packages/core/cli/src/run-cli.ts	parseCommandArgs	function	private	9	
+sym	packages/core/cli/src/run-cli.ts	pluginRunOf	function	private	3	The config and inputs of `generate` and `check`: `--app-directory` reads the `--config` text as the app config of that directory, and eac...
+sym	packages/core/cli/src/run-cli.ts	quotedCommands	function	private	2	`seampact compile`, then the other names, each in backticks.
+sym	packages/core/cli/src/run-cli.ts	runBundle	function	private	2	
+sym	packages/core/cli/src/run-cli.ts	runCheck	function	private	2	
+sym	packages/core/cli/src/run-cli.ts	runCli	function	export		Runs one CLI command.
+sym	packages/core/cli/src/run-cli.ts	runCompile	function	private	2	
+sym	packages/core/cli/src/run-cli.ts	runDiff	function	private	2	
+sym	packages/core/cli/src/run-cli.ts	runExplain	function	private	2	
+sym	packages/core/cli/src/run-cli.ts	runGenerate	function	private	2	
+sym	packages/core/cli/src/run-cli.ts	runInit	function	private	2	
+sym	packages/core/cli/src/run-cli.ts	runLint	function	private	2	
+sym	packages/core/cli/src/run-cli.ts	stringOption	function	private	17	
+sym	packages/core/cli/src/run-cli.ts	usageError	function	private	19	
+sym	packages/core/cli/src/run-cli.ts	usageText	function	private	3	
+file	packages/core/cli/src/symbolic-link.ts	
+sym	packages/core/cli/src/symbolic-link.ts	isPathTaken	function	export		Whether anything is at `path`, a dangling symbolic link included.
+sym	packages/core/cli/src/symbolic-link.ts	isSymbolicLink	function	export		Whether `path` is a symbolic link, dangling or not; false when nothing is there.

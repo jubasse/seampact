@@ -1,0 +1,28 @@
+dir	crates/load/src/source		
+file	crates/load/src/source/tests.rs	
+sym	crates/load/src/source/tests.rs	Generated	enum	private		The trees of the TypeScript property test: nested mappings of numbers, texts, booleans and pairs of numbers.
+sym	crates/load/src/source/tests.rs	NAMES	constant	private		
+sym	crates/load/src/source/tests.rs	PITFALL_FIXTURES	constant	private		
+sym	crates/load/src/source/tests.rs	SpyReader	struct	private	4	A reader that records every read and listing, to see what the store asks of the disk.
+sym	crates/load/src/source/tests.rs	SpyReader.ascent	method	public		
+sym	crates/load/src/source/tests.rs	SpyReader.list_dir	method	public		
+sym	crates/load/src/source/tests.rs	SpyReader.new	method	private	15	
+sym	crates/load/src/source/tests.rs	SpyReader.read_text	method	public		
+sym	crates/load/src/source/tests.rs	SpyReader.real_path	method	public		
+sym	crates/load/src/source/tests.rs	assert_same	function	private		
+sym	crates/load/src/source/tests.rs	emit	function	private		Block YAML, leaves as `JSON.stringify` writes them.
+sym	crates/load/src/source/tests.rs	keys_of	function	private		
+sym	crates/load/src/source/tests.rs	layer_of_the_first_diagnostic	function	private		
+sym	crates/load/src/source/tests.rs	leaf	function	private	3	
+sym	crates/load/src/source/tests.rs	mapping	function	private	3	
+sym	crates/load/src/source/tests.rs	memory	function	private		
+sym	crates/load/src/source/tests.rs	nested_blocks	function	private		
+sym	crates/load/src/source/tests.rs	parse_one	function	private		
+sym	crates/load/src/source/tests.rs	parse_text	function	private		
+sym	crates/load/src/source/tests.rs	printed	function	private		The diagnostics as the printer writes them: `file:line:column: error rule: message Fix: fix.`
+sym	crates/load/src/source/tests.rs	resolve_from_api	function	private		
+sym	crates/load/src/source/tests.rs	round_trip	module	private		
+sym	crates/load/src/source/tests.rs	short_rules	function	private		
+sym	crates/load/src/source/tests.rs	span_text	function	private	3	
+sym	crates/load/src/source/tests.rs	store_of	function	private		
+sym	crates/load/src/source/tests.rs	written	function	private	3	

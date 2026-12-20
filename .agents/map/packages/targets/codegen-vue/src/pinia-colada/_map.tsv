@@ -1,0 +1,17 @@
+dir	packages/targets/codegen-vue/src/pinia-colada		The Pinia Colada renderer of the vue target (query: pinia...
+file	packages/targets/codegen-vue/src/pinia-colada/README.md	The Pinia Colada renderer of the vue target (query: pinia-colada): the queries.ts options factories over @pinia/colada defineOptions, and...
+file	packages/targets/codegen-vue/src/pinia-colada/composables-module.ts	
+sym	packages/targets/codegen-vue/src/pinia-colada/composables-module.ts	composableSources	function	private	2	
+sym	packages/targets/codegen-vue/src/pinia-colada/composables-module.ts	composablesModuleSource	function	export		The source of `composables.ts`; `imports` holds the specifiers of the client and the queries module.
+file	packages/targets/codegen-vue/src/pinia-colada/queries-module.ts	
+sym	packages/targets/codegen-vue/src/pinia-colada/queries-module.ts	ABSENT_REQUEST_SEGMENT	constant	private		A key segment for an operation with no request: Pinia Colada keys take no `undefined`.
+sym	packages/targets/codegen-vue/src/pinia-colada/queries-module.ts	PINIA_COLADA_MODULE	constant	export		The module the generated Pinia Colada sources import from.
+sym	packages/targets/codegen-vue/src/pinia-colada/queries-module.ts	PiniaColadaQueriesOptions	interface	export		The options the Pinia Colada queries module reads.
+sym	packages/targets/codegen-vue/src/pinia-colada/queries-module.ts	callerOptionTypesSource	function	private	2	
+sym	packages/targets/codegen-vue/src/pinia-colada/queries-module.ts	factorySource	function	private	2	
+sym	packages/targets/codegen-vue/src/pinia-colada/queries-module.ts	infiniteSource	function	private	2	
+sym	packages/targets/codegen-vue/src/pinia-colada/queries-module.ts	memberSources	function	private	2	
+sym	packages/targets/codegen-vue/src/pinia-colada/queries-module.ts	mutationSource	function	private	2	A mutation that refreshes a resource takes the query cache first; Pinia Colada's mutation context carries none.
+sym	packages/targets/codegen-vue/src/pinia-colada/queries-module.ts	queriesModuleSource	function	export		The source of the Pinia Colada `queries.ts`.
+sym	packages/targets/codegen-vue/src/pinia-colada/queries-module.ts	querySource	function	private	2	
+sym	packages/targets/codegen-vue/src/pinia-colada/queries-module.ts	refreshesResource	function	export	2	Whether the mutation refreshes its resource's queries, so its options factory takes the query cache.

@@ -1,0 +1,161 @@
+dir	scripts/consumers/targets/drf/app		
+file	scripts/consumers/targets/drf/app/asgi.py	The DRF consumer as an ASGI app, as uvicorn serves it; building it runs the boot check.
+sym	scripts/consumers/targets/drf/app/asgi.py	application	variable	public		
+file	scripts/consumers/targets/drf/app/control.py	The suite's control routes (ADR 0015 "Control routes") as Django views, outside the api's base path.
+sym	scripts/consumers/targets/drf/app/control.py	_response	function	protected		
+sym	scripts/consumers/targets/drf/app/control.py	hook_calls	function	public		
+sym	scripts/consumers/targets/drf/app/control.py	load_script	function	public		
+sym	scripts/consumers/targets/drf/app/control.py	log_lines	function	public		
+file	scripts/consumers/targets/drf/app/drf_auth.py	The consumer's own DRF token authentication, which `SEAMPACT["tasks"]["access"]` names for the `identity` access
+sym	scripts/consumers/targets/drf/app/drf_auth.py	SuiteTokenAuthentication	class	public		
+sym	scripts/consumers/targets/drf/app/drf_auth.py	_BEARER_CHALLENGE	variable	protected		
+sym	scripts/consumers/targets/drf/app/drf_auth.py	_BEARER_PREFIX	variable	protected		
+file	scripts/consumers/targets/drf/app/handlers.py	The developer's handlers of every operation of the reference contract's apis, each answering the loaded script
+sym	scripts/consumers/targets/drf/app/handlers.py	ChannelsHandlers	class	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	DevicesHandlers	class	public		The `tasksDevices` api's handlers: the status of the device the boundary authenticated.
+sym	scripts/consumers/targets/drf/app/handlers.py	DraftsHandlers	class	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	HooksHandlers	class	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	InternalHandlers	class	public		The `tasksService` api's handlers; the boundary refuses a request whose deadline has passed.
+sym	scripts/consumers/targets/drf/app/handlers.py	InternalWritesHandlers	class	public		The `tasksServiceWrites` api's handlers: the relayed write creates the task it is given.
+sym	scripts/consumers/targets/drf/app/handlers.py	NotesHandlers	class	public		The `tasksAbsoluteUrls` api's handlers; the boundary writes their page links from the public origin.
+sym	scripts/consumers/targets/drf/app/handlers.py	PreferencesHandlers	class	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	ResponsesHandlers	class	public		The `tasksResponses` api's public digest.
+sym	scripts/consumers/targets/drf/app/handlers.py	ResponsesMemosHandlers	class	public		The `tasksResponses` api's memos: one memo at its first version, which a delete with another expected version
+sym	scripts/consumers/targets/drf/app/handlers.py	ResponsesNotesHandlers	class	public		The `tasksResponses` api's notes: one note at its first revision, saved as 200 when it exists and 201
+sym	scripts/consumers/targets/drf/app/handlers.py	TasksHandlers	class	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	WelcomeHandlers	class	public		The `tasksOptionalAuth` api's handlers: a caller is signed in when the boundary hands it a principal.
+sym	scripts/consumers/targets/drf/app/handlers.py	_CREATED	variable	protected		
+sym	scripts/consumers/targets/drf/app/handlers.py	_DEFAULT_DIGEST	variable	protected		
+sym	scripts/consumers/targets/drf/app/handlers.py	_DEFAULT_LOCALE	variable	protected		
+sym	scripts/consumers/targets/drf/app/handlers.py	_FIRST_MEMO_TEXT	variable	protected		
+sym	scripts/consumers/targets/drf/app/handlers.py	_FIRST_MEMO_VERSION	variable	protected		
+sym	scripts/consumers/targets/drf/app/handlers.py	_FIRST_NOTE_TEXT	variable	protected		
+sym	scripts/consumers/targets/drf/app/handlers.py	_FIRST_REVISION	variable	protected		
+sym	scripts/consumers/targets/drf/app/handlers.py	_NOTE_ID	variable	protected		
+sym	scripts/consumers/targets/drf/app/handlers.py	_NOTE_SECRET	variable	protected		
+sym	scripts/consumers/targets/drf/app/handlers.py	_OK	variable	protected		
+sym	scripts/consumers/targets/drf/app/handlers.py	_RESPONSES_API	variable	protected		
+sym	scripts/consumers/targets/drf/app/handlers.py	_SERVICE_API	variable	protected		
+sym	scripts/consumers/targets/drf/app/handlers.py	_batch_of	function	protected	2	
+sym	scripts/consumers/targets/drf/app/handlers.py	_channel_reply_of	function	protected	2	
+sym	scripts/consumers/targets/drf/app/handlers.py	_created_task_reply_of	function	protected	2	
+sym	scripts/consumers/targets/drf/app/handlers.py	_first_note	function	protected		
+sym	scripts/consumers/targets/drf/app/handlers.py	_note_key_reply_of	function	protected		
+sym	scripts/consumers/targets/drf/app/handlers.py	_retitled	function	protected	2	
+sym	scripts/consumers/targets/drf/app/handlers.py	_search_result_of	function	protected	2	
+sym	scripts/consumers/targets/drf/app/handlers.py	_service_task_reply_of	function	protected	2	
+sym	scripts/consumers/targets/drf/app/handlers.py	_task_page_of	function	protected	2	
+sym	scripts/consumers/targets/drf/app/handlers.py	_task_reply_of	function	protected	2	
+sym	scripts/consumers/targets/drf/app/handlers.py	_updated_preferences	function	protected		
+sym	scripts/consumers/targets/drf/app/handlers.py	channels_handlers	function	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	devices_handlers	function	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	drafts_handlers	function	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	hooks_handlers	function	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	internal_handlers	function	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	internal_writes_handlers	function	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	notes_handlers	function	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	preferences_handlers	function	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	responses_handlers	function	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	responses_memos_handlers	function	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	responses_notes_handlers	function	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	tasks_handlers	function	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	welcome_handlers	function	public		
+file	scripts/consumers/targets/drf/app/health_handlers.py	The developer's handlers of the `tasks` api's `health` operation and their factory, in a module of their own: the app
+sym	scripts/consumers/targets/drf/app/health_handlers.py	AppHandlers	class	public		
+sym	scripts/consumers/targets/drf/app/health_handlers.py	_HEALTHY	variable	protected		
+sym	scripts/consumers/targets/drf/app/health_handlers.py	_OK	variable	protected		
+sym	scripts/consumers/targets/drf/app/health_handlers.py	_health_of	function	protected		
+sym	scripts/consumers/targets/drf/app/health_handlers.py	app_handlers	function	public		
+file	scripts/consumers/targets/drf/app/hooks.py	The factories SEAMPACT names, which build the shared hook doubles per request: the `user` hook from the caller
+sym	scripts/consumers/targets/drf/app/hooks.py	_IDEMPOTENCY_STORE_FILE	variable	protected		
+sym	scripts/consumers/targets/drf/app/hooks.py	channel_resolver	function	public		
+sym	scripts/consumers/targets/drf/app/hooks.py	device_hook	function	public		
+sym	scripts/consumers/targets/drf/app/hooks.py	idempotency_store	function	public		
+sym	scripts/consumers/targets/drf/app/hooks.py	overridden_right_decider	function	public		
+sym	scripts/consumers/targets/drf/app/hooks.py	service_decider	function	public		
+sym	scripts/consumers/targets/drf/app/hooks.py	service_hook	function	public		
+sym	scripts/consumers/targets/drf/app/hooks.py	stripe_hook	function	public		
+sym	scripts/consumers/targets/drf/app/hooks.py	tasks_decider	function	public		
+sym	scripts/consumers/targets/drf/app/hooks.py	unexpected_errors	function	public		
+sym	scripts/consumers/targets/drf/app/hooks.py	user_hook	function	public		
+file	scripts/consumers/targets/drf/app/input_rules_app.py	The `inputRules` api of the http suite's `input-rules` case, for the DRF consumer: the developer's rules on the body
+sym	scripts/consumers/targets/drf/app/input_rules_app.py	InputRulesHandlers	class	public		The `app` group of the `inputRules` api: it schedules the window the app's input rules let through.
+sym	scripts/consumers/targets/drf/app/input_rules_app.py	InputRulesUserHook	class	public		The `user` identity of the `inputRules` api: the bearer token the framework's authentication signed in.
+sym	scripts/consumers/targets/drf/app/input_rules_app.py	MAX_WINDOW_DAYS	variable	public		
+sym	scripts/consumers/targets/drf/app/input_rules_app.py	SCHEDULED_TASK_ID	variable	public		
+sym	scripts/consumers/targets/drf/app/input_rules_app.py	ScheduleTaskBodyRules	class	public		The rules of the body of `scheduleTask`: the end comes after the start (named `app.endAfterStart`, on `/end`),
+sym	scripts/consumers/targets/drf/app/input_rules_app.py	_API	variable	protected		
+sym	scripts/consumers/targets/drf/app/input_rules_app.py	_END_AFTER_START_HOOK	variable	protected		The script gives this hook a failure to prove that a rule that throws answers the api's 500.
+sym	scripts/consumers/targets/drf/app/input_rules_app.py	_OPERATION	variable	protected		
+sym	scripts/consumers/targets/drf/app/input_rules_app.py	_UNNAMED_NOTE	variable	protected		
+sym	scripts/consumers/targets/drf/app/input_rules_app.py	_days_between	function	protected	2	
+sym	scripts/consumers/targets/drf/app/input_rules_app.py	input_rules_handlers	function	public		
+sym	scripts/consumers/targets/drf/app/input_rules_app.py	input_rules_user_hook	function	public		
+file	scripts/consumers/targets/drf/app/paging_factories.py	The request factories of the shared paging handlers and `user` hook double, which the Django consumers (DRF and,
+sym	scripts/consumers/targets/drf/app/paging_factories.py	paging_capped_handlers	function	public		
+sym	scripts/consumers/targets/drf/app/paging_factories.py	paging_notes_handlers	function	public		
+sym	scripts/consumers/targets/drf/app/paging_factories.py	paging_unexpected_errors	function	public		
+sym	scripts/consumers/targets/drf/app/paging_factories.py	paging_user_hook	function	public		
+sym	scripts/consumers/targets/drf/app/paging_factories.py	split_sort_notes_handlers	function	public		
+file	scripts/consumers/targets/drf/app/sample_data.py	The values the handlers answer without a script, and the scripted bodies read into the generated types.
+sym	scripts/consumers/targets/drf/app/sample_data.py	DRAFT_TEXT	variable	public		
+sym	scripts/consumers/targets/drf/app/sample_data.py	FIRST_NOTE_ID	variable	public		
+sym	scripts/consumers/targets/drf/app/sample_data.py	FIRST_VERSION	variable	public		
+sym	scripts/consumers/targets/drf/app/sample_data.py	GENERAL_CHANNEL_ID	variable	public		
+sym	scripts/consumers/targets/drf/app/sample_data.py	GENERAL_CHANNEL_NAME	variable	public		
+sym	scripts/consumers/targets/drf/app/sample_data.py	NEW_TASK_ID	variable	public		
+sym	scripts/consumers/targets/drf/app/sample_data.py	_CREATED_AT	variable	protected		
+sym	scripts/consumers/targets/drf/app/sample_data.py	_DONE_TASK_ID	variable	protected		
+sym	scripts/consumers/targets/drf/app/sample_data.py	_NOTE_TEXT	variable	protected		
+sym	scripts/consumers/targets/drf/app/sample_data.py	_TASK_TITLE	variable	protected		
+sym	scripts/consumers/targets/drf/app/sample_data.py	_service_task_from	function	protected	3	
+sym	scripts/consumers/targets/drf/app/sample_data.py	channel	function	public		
+sym	scripts/consumers/targets/drf/app/sample_data.py	channel_of	function	public		
+sym	scripts/consumers/targets/drf/app/sample_data.py	draft	function	public		
+sym	scripts/consumers/targets/drf/app/sample_data.py	listed_tasks	function	public		The tasks `listTasks` answers: the new open task without a state filter, else the seeded tasks in the states
+sym	scripts/consumers/targets/drf/app/sample_data.py	loaded_channel	function	public		The channel the scope resolver loaded, as the handler reads it with its caller's id: the consumer proves the
+sym	scripts/consumers/targets/drf/app/sample_data.py	note	function	public		
+sym	scripts/consumers/targets/drf/app/sample_data.py	relayed_task	function	public		The task a service's relayed write creates, as the `tasksServiceWrites` api types it.
+sym	scripts/consumers/targets/drf/app/sample_data.py	scripted_search_result	function	public		
+sym	scripts/consumers/targets/drf/app/sample_data.py	service_task	function	public		
+sym	scripts/consumers/targets/drf/app/sample_data.py	service_task_of	function	public		
+sym	scripts/consumers/targets/drf/app/sample_data.py	task	function	public		
+sym	scripts/consumers/targets/drf/app/sample_data.py	task_of	function	public		
+sym	scripts/consumers/targets/drf/app/sample_data.py	with_next_version	function	public		
+file	scripts/consumers/targets/drf/app/settings.py	The Django settings of the DRF consumer: the boundaries of the reference contract's apis first in MIDDLEWARE, their
+sym	scripts/consumers/targets/drf/app/settings.py	ALLOWED_HOSTS	variable	public		
+sym	scripts/consumers/targets/drf/app/settings.py	APP_DIRECTORY	variable	public		
+sym	scripts/consumers/targets/drf/app/settings.py	CHANNEL_SCOPE	variable	public		
+sym	scripts/consumers/targets/drf/app/settings.py	CONTROL_STATE_FILE	variable	public		
+sym	scripts/consumers/targets/drf/app/settings.py	CREDENTIALS_FILE	variable	public		
+sym	scripts/consumers/targets/drf/app/settings.py	DATABASES	variable	public		
+sym	scripts/consumers/targets/drf/app/settings.py	DEBUG	variable	public		
+sym	scripts/consumers/targets/drf/app/settings.py	DEVICE_IDENTITY	variable	public		
+sym	scripts/consumers/targets/drf/app/settings.py	FORGED_HOST	variable	public		The absolute-URLs case's forged Host is accepted, so the case proves the boundary writes its links from the public origin, never from a H...
+sym	scripts/consumers/targets/drf/app/settings.py	INSTALLED_APPS	variable	public		
+sym	scripts/consumers/targets/drf/app/settings.py	MIDDLEWARE	variable	public	2	
+sym	scripts/consumers/targets/drf/app/settings.py	MISSING_DECIDER_RIGHT	variable	public		The right the `missing-decider` boot variant leaves without a decider, as the suite's case names it.
+sym	scripts/consumers/targets/drf/app/settings.py	OVERRIDDEN_RIGHT	variable	public		
+sym	scripts/consumers/targets/drf/app/settings.py	PUBLIC_ORIGIN	variable	public		The origin the tasksAbsoluteUrls api writes its absolute URLs from, never the request's Host.
+sym	scripts/consumers/targets/drf/app/settings.py	REST_FRAMEWORK	variable	public		DRF defaults that would refuse every request: they never apply to a contract route.
+sym	scripts/consumers/targets/drf/app/settings.py	ROOT_URLCONF	variable	public		
+sym	scripts/consumers/targets/drf/app/settings.py	SEAMPACT	variable	public	2	
+sym	scripts/consumers/targets/drf/app/settings.py	SECRET_KEY	variable	public		A throwaway key: the consumer signs nothing and keeps no session.
+sym	scripts/consumers/targets/drf/app/settings.py	SERVICE_DECIDED	variable	public		
+sym	scripts/consumers/targets/drf/app/settings.py	SERVICE_IDENTITY	variable	public		
+sym	scripts/consumers/targets/drf/app/settings.py	STRIPE_IDENTITY	variable	public		
+sym	scripts/consumers/targets/drf/app/settings.py	TASKS_DECIDED	variable	public		Every right and rule of the `tasks` api reaches the generic decider, but the overridden one.
+sym	scripts/consumers/targets/drf/app/settings.py	USER_IDENTITY	variable	public		
+sym	scripts/consumers/targets/drf/app/settings.py	USE_TZ	variable	public		
+sym	scripts/consumers/targets/drf/app/settings.py	_SUITE_TOKEN_AUTHENTICATION	variable	protected		The consumer's DRF token authentication, which signs in the `user` hook's caller.
+sym	scripts/consumers/targets/drf/app/settings.py	_authenticate	variable	protected		
+sym	scripts/consumers/targets/drf/app/settings.py	_deciders	variable	protected		
+sym	scripts/consumers/targets/drf/app/settings.py	_handlers	variable	protected		
+sym	scripts/consumers/targets/drf/app/settings.py	_variant	variable	protected		
+file	scripts/consumers/targets/drf/app/urls.py	The root URLconf of the DRF consumer: the patterns of the reference contract's apis, the suite's control views
+sym	scripts/consumers/targets/drf/app/urls.py	TASKS_PREFIX	variable	public		
+sym	scripts/consumers/targets/drf/app/urls.py	UNLISTED_PATH	variable	public		
+sym	scripts/consumers/targets/drf/app/urls.py	_unlisted	function	protected		
+sym	scripts/consumers/targets/drf/app/urls.py	urlpatterns	variable	public		
+file	scripts/consumers/targets/drf/app/wsgi.py	The DRF consumer as a WSGI app, as gunicorn serves it; building it runs the boot check.
+sym	scripts/consumers/targets/drf/app/wsgi.py	application	variable	public		

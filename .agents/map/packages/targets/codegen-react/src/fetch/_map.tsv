@@ -1,0 +1,12 @@
+dir	packages/targets/codegen-react/src/fetch		The plain fetch renderer of the react target (query: fetc...
+file	packages/targets/codegen-react/src/fetch/README.md	The plain fetch renderer of the react target (query: fetch): the server-safe queries.ts (one fetcher per operation) and the "use client" ...
+file	packages/targets/codegen-react/src/fetch/hooks-module.ts	
+sym	packages/targets/codegen-react/src/fetch/hooks-module.ts	MUTATION_STATE_TYPES	constant	private		
+sym	packages/targets/codegen-react/src/fetch/hooks-module.ts	QUERY_STATE_TYPES	constant	private		
+sym	packages/targets/codegen-react/src/fetch/hooks-module.ts	REACT_IMPORT	constant	private		
+sym	packages/targets/codegen-react/src/fetch/hooks-module.ts	USE_FETCH_MUTATION_SOURCE	constant	private		One fetcher and one attempt object per `mutate`, read once and passed to each retry, so the retries keep one idempotency key even when th...
+sym	packages/targets/codegen-react/src/fetch/hooks-module.ts	USE_FETCH_QUERY_SOURCE	constant	private		The read of one request: started by the effect, its result kept only while that request is still the hook's.
+sym	packages/targets/codegen-react/src/fetch/hooks-module.ts	hookSource	function	private	2	
+sym	packages/targets/codegen-react/src/fetch/hooks-module.ts	hooksModuleSource	function	export		The source of `hooks.ts`; `imports` holds the specifiers of the client, the queries module and the runtime.
+file	packages/targets/codegen-react/src/fetch/queries-module.ts	
+sym	packages/targets/codegen-react/src/fetch/queries-module.ts	queriesModuleSource	function	export		The source of `queries.ts`.

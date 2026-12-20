@@ -1,0 +1,8 @@
+dir	crates/family-node-server/src/server_types		
+file	crates/family-node-server/src/server_types/tests.rs	The handler and hook types of a Node server boundary, on the reference contract.
+sym	crates/family-node-server/src/server_types/tests.rs	FROM_FILE	constant	private		
+sym	crates/family-node-server/src/server_types/tests.rs	ir	function	private		
+sym	crates/family-node-server/src/server_types/tests.rs	link	function	private		
+sym	crates/family-node-server/src/server_types/tests.rs	link_of_module	function	private	2	
+sym	crates/family-node-server/src/server_types/tests.rs	relative_link	function	private		
+sym	crates/family-node-server/src/server_types/tests.rs	types_descriptor	function	private		

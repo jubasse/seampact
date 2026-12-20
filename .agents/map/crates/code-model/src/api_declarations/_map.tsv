@@ -1,0 +1,123 @@
+dir	crates/code-model/src/api_declarations		
+file	crates/code-model/src/api_declarations/declaration_parts.rs	The pieces every declaration of the builder is made of: the final readonly class, the promoted constructor with its `PHPDoc` lines, the a...
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	ARRAY_TYPE	constant	private		
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	CONSTRUCTOR	constant	private		
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	Constructor	struct	pub(crate)		A promoted constructor under construction: its parameters and the `@param` lines the native types leave to the `PHPDoc`.
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	Constructor.into_method	method	pub(crate)		The constructor method, its body `body`.
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	Constructor.promote	method	pub(crate)	2	Promotes `name` with `type_use` as a public member, with its `@param` line when the type says more in the `PHPDoc` than natively.
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	Constructor.promote_with	method	pub(crate)	2	[`Constructor::promote`], the parameter adjusted by `adjust` (a private member, a default, a modifier) before it is added.
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	DEBUG_INFO_DOC	constant	private		
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	DEBUG_INFO_METHOD	constant	private		
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	MIXED_TYPE	constant	private		
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	REDACTED_CONSTANT	constant	private		
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	SELF_CLASS	constant	private		
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	SENSITIVE_PARAMETER	constant	private		
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	accessor_method	function	pub(crate)		The accessor `name()` of the member of that name: `return $this->name;`.
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	bare_declaration	function	pub(crate)		A class with nothing but its name, to build over.
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	class_declaration	function	pub	3	A class with the doc `doc` and no member yet.
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	class_members	function	pub		The members `constants`, then `methods`, in the order Nette prints them.
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	debug_info_method	function	pub(crate)	2	`__debugInfo(): array` returning `entries`, written with the doc line `doc`.
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	doc_lines	function	pub		The lines of a doc comment text.
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	final_readonly_class	function	pub(crate)		A class with the doc `doc` and no member yet, `final` and `readonly` as the value types are.
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	interface_declaration	function	pub		An interface with the doc `doc` and no member yet.
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	may_be_null	function	private	2	
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	method	function	pub	4	A method `name` of `visibility`, with its doc lines, parameters, return type and body.
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	parameter	function	pub	7	A parameter `name` of `type_use`, promoted by nothing and given no default.
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	positional	function	pub	2	A named argument-free call argument list of positional values.
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	public_constant	function	pub		A public constant `name` of `value`, with the doc lines `doc`.
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	public_method	function	pub		A public method with no parameter.
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	redacted_constant	function	pub(crate)		A private constant `REDACTED`, what a dump of a sensitive value shows.
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	redacted_unless_null	function	pub(crate)		`$this->name === null ?
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	redaction	function	pub(crate)	3	The redaction of a class that holds the sensitive members `sensitive` among `parameters`: the constructor parameters marked `#[\Sensitive...
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	self_constant	function	pub		`self::name`.
+sym	crates/code-model/src/api_declarations/declaration_parts.rs	this_member	function	pub	2	`$this->name`.
+file	crates/code-model/src/api_declarations/exception_declarations.rs	The exceptions a handler throws (ADR 0012 "Errors the handler answers"): an abstract base per api, implementing the interfaces the target...
+sym	crates/code-model/src/api_declarations/exception_declarations.rs	Builder.error_declaration	method	private	2	
+sym	crates/code-model/src/api_declarations/exception_declarations.rs	Builder.exception_base_declaration	method	private	2	
+sym	crates/code-model/src/api_declarations/exception_declarations.rs	Builder.exception_declarations	method	pub(crate)		The api's exception base, then one class per kept error the layout names.
+sym	crates/code-model/src/api_declarations/exception_declarations.rs	CODE_CONSTANT	constant	private		
+sym	crates/code-model/src/api_declarations/exception_declarations.rs	CONSTRUCTOR	constant	private		
+sym	crates/code-model/src/api_declarations/exception_declarations.rs	CONTRACT_CODE_METHOD	constant	private		
+sym	crates/code-model/src/api_declarations/exception_declarations.rs	PARAMS_MEMBER	constant	private		
+sym	crates/code-model/src/api_declarations/exception_declarations.rs	PARENT_CLASS	constant	private		
+sym	crates/code-model/src/api_declarations/exception_declarations.rs	STATUS_CONSTANT	constant	private		
+sym	crates/code-model/src/api_declarations/exception_declarations.rs	STATUS_METHOD	constant	private		
+sym	crates/code-model/src/api_declarations/exception_declarations.rs	abstract_method	function	private	3	
+sym	crates/code-model/src/api_declarations/exception_declarations.rs	public_constant	function	private	3	
+sym	crates/code-model/src/api_declarations/exception_declarations.rs	returning_constant	function	private	3	
+file	crates/code-model/src/api_declarations/file_names.rs	The names one generated PHP file writes for the api's classes, claimed in that file.
+sym	crates/code-model/src/api_declarations/file_names.rs	FileNames	struct	pub(crate)		The [`TypeNames`] of one file: the class of each schema and enum from the layout, the name of each class written in the file claimed in it.
+sym	crates/code-model/src/api_declarations/file_names.rs	FileNames.enum_type	method	public		
+sym	crates/code-model/src/api_declarations/file_names.rs	FileNames.mapped_type	method	public		
+sym	crates/code-model/src/api_declarations/file_names.rs	FileNames.new	method	pub(crate)		
+sym	crates/code-model/src/api_declarations/file_names.rs	FileNames.schema_type	method	public		
+sym	crates/code-model/src/api_declarations/file_names.rs	UnimportedNames	struct	pub(crate)		The [`TypeNames`] of a file that imports nothing: each class written fully qualified, as the file's namespace lets Nette print it, so the...
+sym	crates/code-model/src/api_declarations/file_names.rs	UnimportedNames.enum_type	method	public	2	
+sym	crates/code-model/src/api_declarations/file_names.rs	UnimportedNames.mapped_type	method	public	2	
+sym	crates/code-model/src/api_declarations/file_names.rs	UnimportedNames.new	method	pub(crate)	2	
+sym	crates/code-model/src/api_declarations/file_names.rs	UnimportedNames.schema_type	method	public	2	
+sym	crates/code-model/src/api_declarations/file_names.rs	class_type	function	pub(crate)		The type a declaration of the file writes for `class_name`, claimed in the file.
+file	crates/code-model/src/api_declarations/handler_access_declarations.rs	Who is calling, as each operation's handler reads it (ADR 0012 "Open tenancy"): the principal of the operation's identity, in its generat...
+sym	crates/code-model/src/api_declarations/handler_access_declarations.rs	Builder.principal_class	method	pub(crate)	2	The generated principal class of the operation's identity, `None` on a public route.
+sym	crates/code-model/src/api_declarations/handler_access_declarations.rs	Builder.promote_handler_access	method	pub(crate)		Promotes `principal` and `scopes` on the constructor of the input of `operation`, private, so a JSON encoding or a serializer of the inpu...
+sym	crates/code-model/src/api_declarations/handler_access_declarations.rs	Builder.scopes_declaration	method	pub(crate)		The scopes class of an operation that runs in at least one scope, outermost first.
+sym	crates/code-model/src/api_declarations/handler_access_declarations.rs	InputAccess	struct	pub(crate)		What an input of placement `Input` takes beside its wire parts.
+sym	crates/code-model/src/api_declarations/handler_access_declarations.rs	PRINCIPAL_DOC	constant	private		
+sym	crates/code-model/src/api_declarations/handler_access_declarations.rs	PRINCIPAL_DOC_ANONYMOUS	constant	private		
+sym	crates/code-model/src/api_declarations/handler_access_declarations.rs	PRINCIPAL_MEMBER	constant	pub(crate)		The member of an input that holds the caller.
+sym	crates/code-model/src/api_declarations/handler_access_declarations.rs	RESOLVED_SCOPE	constant	private		The resolver's value of one scope.
+sym	crates/code-model/src/api_declarations/handler_access_declarations.rs	SCOPES_DOC	constant	private		
+sym	crates/code-model/src/api_declarations/handler_access_declarations.rs	SCOPES_MEMBER	constant	pub(crate)		The member of an input that holds the scopes.
+sym	crates/code-model/src/api_declarations/handler_access_declarations.rs	promote_private	function	private	4	
+file	crates/code-model/src/api_declarations/identity_declarations.rs	The types of each identity a kept operation reads (ADR 0012 "Hooks"): the authenticate hook interface the app registers as the target say...
+sym	crates/code-model/src/api_declarations/identity_declarations.rs	Builder.credentials_declaration	method	private	2	
+sym	crates/code-model/src/api_declarations/identity_declarations.rs	Builder.hook_declaration	method	private	2	
+sym	crates/code-model/src/api_declarations/identity_declarations.rs	Builder.identity_declarations	method	pub(crate)		The hook, credentials and principal types of each identity the layout claimed.
+sym	crates/code-model/src/api_declarations/identity_declarations.rs	Builder.principal_declarations	method	private	2	The interface with one accessor per principal member, and the generated principal class implementing it.
+sym	crates/code-model/src/api_declarations/identity_declarations.rs	CREDENTIALS_DEBUG_DOC	constant	private		
+sym	crates/code-model/src/api_declarations/identity_declarations.rs	STRING_TYPE	constant	private		
+sym	crates/code-model/src/api_declarations/identity_declarations.rs	identity_role	function	private	5	
+sym	crates/code-model/src/api_declarations/identity_declarations.rs	object_properties	function	private	2	
+sym	crates/code-model/src/api_declarations/identity_declarations.rs	principal_properties	function	pub(crate)	2	The properties of the identity's principal schema, each with its place.
+file	crates/code-model/src/api_declarations/operation_declarations.rs	The types of each operation (ADR 0023 "Placement"): its input, made of the path, query, header and body parts it declares; its result int...
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	BODY_MEMBER	constant	private		
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	Builder.discards_mapped_body	method	private	2	Under the Pint style an unused import is a violation: a page class of the target's own takes the place of the mapped body, which then imp...
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	Builder.error_factory_method	method	private	2	`return new self(<code>, $params);`, or with `null` for a code that declares no params.
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	Builder.errors_declaration	method	private	2	
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	Builder.input_declaration	method	private	2	
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	Builder.native_page_class	method	private	4	
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	Builder.operation_declarations	method	pub(crate)		The declarations of every kept operation the layout names.
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	Builder.operation_part_declarations	method	private	2	
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	Builder.page_declaration	method	private	2	The page a paged list's handler returns: its items and the facts its paging style reads from the handler, each optional, which the bounda...
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	Builder.params_declaration	method	private	2	
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	Builder.response_declaration	method	private	2	
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	CODE_MEMBER	constant	private		
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	INT_TYPE	constant	private		
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	ITEMS_MEMBER	constant	private		
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	MIXED_TYPE	constant	private		
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	OBJECT_TYPE	constant	private		
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	PAGE_FACT_TYPES	constant	private		The PHP type of each page fact a paging style reads from the handler (ADR 0002 section 14).
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	PARAMS_MEMBER	constant	private		
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	ParamsPart	enum	private		The three parameter parts of an input, by the name of the member that holds each.
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	ParamsPart.ALL	constant	private		
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	ParamsPart.class	method	private	3	
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	ParamsPart.ir_member	method	private		The IR's name of the part: `headers` are the `header` params.
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	ParamsPart.member	method	private	2	
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	ParamsPart.operation_part	method	private		
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	ParamsPart.params	method	private	3	
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	SELF_TYPE	constant	private		
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	STRING_TYPE	constant	private		
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	operation_role	function	private	7	
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	page_fact_type	function	private	2	
+sym	crates/code-model/src/api_declarations/operation_declarations.rs	redacted_class_members	function	private	6	The members of a class built around `constructor`: the redaction constant first, then the constructor, `extra_methods` and `__debugInfo`;...
+file	crates/code-model/src/api_declarations/schema_declarations.rs	The value types of the kept schemas: a `final readonly` class per object and a backed enum per enum (`SchemaTypes.php`).
+sym	crates/code-model/src/api_declarations/schema_declarations.rs	Builder.enum_declaration	method	private	2	
+sym	crates/code-model/src/api_declarations/schema_declarations.rs	Builder.object_declaration	method	private	2	
+sym	crates/code-model/src/api_declarations/schema_declarations.rs	Builder.schema_declarations	method	pub(crate)		The enums, then the objects, each with a class the layout names.
+sym	crates/code-model/src/api_declarations/schema_declarations.rs	ENUM_BACKING_TYPE	constant	private		
+sym	crates/code-model/src/api_declarations/schema_declarations.rs	MapAwareNames	struct	private	2	The names of an object's file, which also write a kept map schema as the language's map.
+sym	crates/code-model/src/api_declarations/schema_declarations.rs	MapAwareNames.enum_type	method	public		
+sym	crates/code-model/src/api_declarations/schema_declarations.rs	MapAwareNames.map_values	method	public		
+sym	crates/code-model/src/api_declarations/schema_declarations.rs	MapAwareNames.mapped_type	method	public		
+sym	crates/code-model/src/api_declarations/schema_declarations.rs	MapAwareNames.schema_type	method	public		
+sym	crates/code-model/src/api_declarations/schema_declarations.rs	property_refinements	function	private	2	The refinements the member's own scalar type carries; any other type has none.

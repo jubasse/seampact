@@ -1,0 +1,51 @@
+dir	scripts/bench/project/baselines		
+sub	scripts/bench/project/baselines/adonis	
+sub	scripts/bench/project/baselines/express	
+sub	scripts/bench/project/baselines/fastify	
+sub	scripts/bench/project/baselines/hono	
+sub	scripts/bench/project/baselines/nestjs	
+sub	scripts/bench/project/baselines/validators	
+file	scripts/bench/project/baselines/route-work.mts	The work every hand-written baseline route does once its framework has routed the request and parsed the body: authenticate, validate, re...
+sym	scripts/bench/project/baselines/route-work.mts	API_ID	constant	private		
+sym	scripts/bench/project/baselines/route-work.mts	BASELINE_ROUTES	constant	export		The contract facts of the five measured routes, and the health floor, as the check order reads them.
+sym	scripts/bench/project/baselines/route-work.mts	BEARER_PREFIX	constant	private		
+sym	scripts/bench/project/baselines/route-work.mts	BaselineReply	interface	export		
+sym	scripts/bench/project/baselines/route-work.mts	BaselineRequest	interface	export		What a framework hands over once it has routed the request and parsed the body.
+sym	scripts/bench/project/baselines/route-work.mts	BaselineRoute	interface	export		
+sym	scripts/bench/project/baselines/route-work.mts	CHANNEL_EDITOR	constant	private		
+sym	scripts/bench/project/baselines/route-work.mts	DENIED_STATUS	constant	private		
+sym	scripts/bench/project/baselines/route-work.mts	IDEMPOTENCY_HEADER	constant	private		
+sym	scripts/bench/project/baselines/route-work.mts	IDEMPOTENCY_LIFETIME_MS	constant	private		
+sym	scripts/bench/project/baselines/route-work.mts	JSON_HEADERS	constant	private		
+sym	scripts/bench/project/baselines/route-work.mts	MILLISECONDS_PER_SECOND	constant	private		
+sym	scripts/bench/project/baselines/route-work.mts	Principal	alias	private		
+sym	scripts/bench/project/baselines/route-work.mts	RATE_LIMITED	constant	private		
+sym	scripts/bench/project/baselines/route-work.mts	RATE_LIMITED_STATUS	constant	private		
+sym	scripts/bench/project/baselines/route-work.mts	Requirement	interface	private		
+sym	scripts/bench/project/baselines/route-work.mts	RouteMethod	alias	private		
+sym	scripts/bench/project/baselines/route-work.mts	SIGNATURE_HEADER	constant	private		
+sym	scripts/bench/project/baselines/route-work.mts	SIGNATURE_PAIRS	constant	private		
+sym	scripts/bench/project/baselines/route-work.mts	SIGNATURE_TOLERANCE_MS	constant	private		
+sym	scripts/bench/project/baselines/route-work.mts	THROTTLE	constant	private		
+sym	scripts/bench/project/baselines/route-work.mts	USER_IDS_BY_TOKEN	constant	private		
+sym	scripts/bench/project/baselines/route-work.mts	ValidateRouteInput	alias	private	2	
+sym	scripts/bench/project/baselines/route-work.mts	ValidateRouteOutput	alias	private	2	
+sym	scripts/bench/project/baselines/route-work.mts	answer	function	private	4	
+sym	scripts/bench/project/baselines/route-work.mts	authenticate	function	private	3	
+sym	scripts/bench/project/baselines/route-work.mts	colonPath	function	export		`/v1/channels/{channelId}` as a framework router spells it: `/v1/channels/:channelId`.
+sym	scripts/bench/project/baselines/route-work.mts	decideRequest	function	private	2	The request the generated boundary hands a decider: purpose, operation, request view and extensions included.
+sym	scripts/bench/project/baselines/route-work.mts	decider	constant	private	2	
+sym	scripts/bench/project/baselines/route-work.mts	decoded	function	private	4	The decoded query of the route: a number and a list where the contract declares them, text elsewhere.
+sym	scripts/bench/project/baselines/route-work.mts	denied	function	private	2	A denial of the decider as the generated route answers it: 403, or 429 with the delay in the body and, in whole seconds rounded up, in `r...
+sym	scripts/bench/project/baselines/route-work.mts	digest	function	private	4	
+sym	scripts/bench/project/baselines/route-work.mts	firstDenial	function	private	2	
+sym	scripts/bench/project/baselines/route-work.mts	hooks	constant	private	3	
+sym	scripts/bench/project/baselines/route-work.mts	idempotencyStore	constant	private		
+sym	scripts/bench/project/baselines/route-work.mts	idempotently	function	private	2	
+sym	scripts/bench/project/baselines/route-work.mts	pagedReply	function	private	2	
+sym	scripts/bench/project/baselines/route-work.mts	refusal	function	private	8	
+sym	scripts/bench/project/baselines/route-work.mts	resolveScope	function	private	2	
+sym	scripts/bench/project/baselines/route-work.mts	runBaselineRoute	function	export		Runs one baseline route.
+sym	scripts/bench/project/baselines/route-work.mts	scopeResolver	constant	private		
+sym	scripts/bench/project/baselines/route-work.mts	validatorsId	constant	private		
+sym	scripts/bench/project/baselines/route-work.mts	verifiedSignature	function	private	2	

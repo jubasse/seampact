@@ -1,0 +1,200 @@
+dir	packages/core/compiler/src/passes/access/identity		The access.identity half (ADR 0006): schemes, headers, id...
+file	packages/core/compiler/src/passes/access/identity/access.ts	
+sym	packages/core/compiler/src/passes/access/identity/access.ts	AccessIdentityBuilt	interface	export		The catalogues this half built, for the per-operation members.
+sym	packages/core/compiler/src/passes/access/identity/access.ts	AccessIdentityDirected	alias	export		A resolved access whose direction is known.
+sym	packages/core/compiler/src/passes/access/identity/access.ts	AccessIdentityResolved	interface	export		An operation's access, with the identity it runs under (none on a public route).
+sym	packages/core/compiler/src/passes/access/identity/access.ts	AccessIdentityRoute	interface	export		An operation with the tree node it was written from.
+sym	packages/core/compiler/src/passes/access/identity/access.ts	AccessIdentityScope	interface	export		What the per-operation members read besides the operation.
+sym	packages/core/compiler/src/passes/access/identity/access.ts	Context	alias	private		
+sym	packages/core/compiler/src/passes/access/identity/access.ts	IdentitySource	interface	private		
+sym	packages/core/compiler/src/passes/access/identity/access.ts	OptionalWritten	interface	private		
+sym	packages/core/compiler/src/passes/access/identity/access.ts	PublicWritten	interface	private		
+sym	packages/core/compiler/src/passes/access/identity/access.ts	accessIdentityAccess	function	export		The access of a route; undefined when refused, with the error reported.
+sym	packages/core/compiler/src/passes/access/identity/access.ts	accessIdentityCallerKinds	function	export		The caller kinds an access admits (ADR 0004 section 7), sorted.
+sym	packages/core/compiler/src/passes/access/identity/access.ts	credentialSchemes	function	private	3	ADR 0002 section 9: the schemes of the route's direction, and `optionalRead` on an optional read only, so adding a read scheme never wide...
+sym	packages/core/compiler/src/passes/access/identity/access.ts	identityOf	function	private		The identity a source names; undefined when it is refused (reported here, or with the identity itself).
+sym	packages/core/compiler/src/passes/access/identity/access.ts	identitySource	function	private	2	
+sym	packages/core/compiler/src/passes/access/identity/access.ts	isBelow	function	private	2	Whether `node` sits strictly below `ancestor`: the identity set there makes the identity required again.
+sym	packages/core/compiler/src/passes/access/identity/access.ts	optionalAccess	function	private	2	
+sym	packages/core/compiler/src/passes/access/identity/access.ts	publicAccess	function	private	2	
+sym	packages/core/compiler/src/passes/access/identity/access.ts	refusedCredential	function	private	2	The authoring schema writes `onRefused` as `anonymous` (the default) or `reject`.
+sym	packages/core/compiler/src/passes/access/identity/access.ts	requiredAccess	function	private	2	
+sym	packages/core/compiler/src/passes/access/identity/access.ts	servicePublicRoutesAllowed	function	private		`conventions.service.allowPublic`: a service api that lets a route be public or optional-auth.
+sym	packages/core/compiler/src/passes/access/identity/access.ts	writtenAccess	function	private	2	
+file	packages/core/compiler/src/passes/access/identity/bindings.ts	
+sym	packages/core/compiler/src/passes/access/identity/bindings.ts	Reader	interface	private	3	Who reads a principal field, for the messages: `'principal.requires' names`, `binding '<key>' reads`.
+sym	packages/core/compiler/src/passes/access/identity/bindings.ts	accessIdentityBindings	function	export		The bindings of the route, sorted by source; a binding with an error is reported and left out.
+sym	packages/core/compiler/src/passes/access/identity/bindings.ts	accessIdentityPrincipalRequires	function	export		The fields the principal must hold on the route; a field it does not hold is reported and left out.
+sym	packages/core/compiler/src/passes/access/identity/bindings.ts	bindingSourceFound	function	private	2	A binding's source on the route: a path placeholder, a declared query field, or a field of the body input.
+sym	packages/core/compiler/src/passes/access/identity/bindings.ts	bodyHasField	function	private	2	
+sym	packages/core/compiler/src/passes/access/identity/bindings.ts	bySource	constant	private	2	
+sym	packages/core/compiler/src/passes/access/identity/bindings.ts	principalHolds	function	private	3	The messages name the identity, never the route, so a setting reaching many routes is reported once.
+sym	packages/core/compiler/src/passes/access/identity/bindings.ts	reportConflict	function	private	2	
+sym	packages/core/compiler/src/passes/access/identity/bindings.ts	requirementPointer	function	private	2	The pointer of a written requirement: the first item naming the field on the node that set it.
+sym	packages/core/compiler/src/passes/access/identity/bindings.ts	sourceText	constant	private		
+file	packages/core/compiler/src/passes/access/identity/csrf.ts	
+sym	packages/core/compiler/src/passes/access/identity/csrf.ts	CSRF_DERIVATION	constant	private		
+sym	packages/core/compiler/src/passes/access/identity/csrf.ts	CookieScheme	alias	private		
+sym	packages/core/compiler/src/passes/access/identity/csrf.ts	accessIdentityCsrf	function	export		The `csrf` member of an operation; undefined when it has none, or when refused with the error reported.
+sym	packages/core/compiler/src/passes/access/identity/csrf.ts	derivedCsrf	function	private	2	
+file	packages/core/compiler/src/passes/access/identity/headers.ts	
+sym	packages/core/compiler/src/passes/access/identity/headers.ts	AccessIdentityHeader	interface	export		A header declaration with what its uses need: whether a schema is written and the direction it is read in.
+sym	packages/core/compiler/src/passes/access/identity/headers.ts	Context	alias	private		
+sym	packages/core/compiler/src/passes/access/identity/headers.ts	HEADER_SEMANTICS	constant	private		
+sym	packages/core/compiler/src/passes/access/identity/headers.ts	HeaderSides	interface	private		
+sym	packages/core/compiler/src/passes/access/identity/headers.ts	accessIdentityActorSurfaceRefusal	constant	export	2	The refusal of an actorSurface header schema that is no enum (ADR 0002 section 9: a strict enum).
+sym	packages/core/compiler/src/passes/access/identity/headers.ts	accessIdentityHeaders	function	export		The identity headers of the api, by id, in written order; a declaration with an error is left out.
+sym	packages/core/compiler/src/passes/access/identity/headers.ts	headerOf	function	private	2	
+sym	packages/core/compiler/src/passes/access/identity/headers.ts	isHeaderSemantic	constant	private		
+sym	packages/core/compiler/src/passes/access/identity/headers.ts	namedSides	function	private	2	
+sym	packages/core/compiler/src/passes/access/identity/headers.ts	versionTokenSides	function	private	2	
+file	packages/core/compiler/src/passes/access/identity/identities.ts	
+sym	packages/core/compiler/src/passes/access/identity/identities.ts	AccessIdentityCatalogues	interface	export		What the identities read besides the raw tree: the scheme kinds as written and the built header catalogue.
+sym	packages/core/compiler/src/passes/access/identity/identities.ts	CREDENTIAL_LISTS	constant	private		
+sym	packages/core/compiler/src/passes/access/identity/identities.ts	Context	alias	private		
+sym	packages/core/compiler/src/passes/access/identity/identities.ts	CredentialMembers	alias	private		
+sym	packages/core/compiler/src/passes/access/identity/identities.ts	DEFAULT_HEADER_USE_FOR	constant	private		ADR 0002 section 11: `all` is the default of an identity header's `for`.
+sym	packages/core/compiler/src/passes/access/identity/identities.ts	HEADER_USE_FOR	constant	private		
+sym	packages/core/compiler/src/passes/access/identity/identities.ts	IdentityEntry	interface	private		
+sym	packages/core/compiler/src/passes/access/identity/identities.ts	Schemas	alias	private		
+sym	packages/core/compiler/src/passes/access/identity/identities.ts	SignedMembers	alias	private		
+sym	packages/core/compiler/src/passes/access/identity/identities.ts	VersionTokenMembers	alias	private		
+sym	packages/core/compiler/src/passes/access/identity/identities.ts	accessIdentityIdentities	function	export		The identities of the api, by id, in written order; an identity with an error is left out.
+sym	packages/core/compiler/src/passes/access/identity/identities.ts	checkCredentialScheme	function	private	2	
+sym	packages/core/compiler/src/passes/access/identity/identities.ts	credentialMembers	function	private	2	
+sym	packages/core/compiler/src/passes/access/identity/identities.ts	docsOf	function	private	2	
+sym	packages/core/compiler/src/passes/access/identity/identities.ts	headerUse	function	private	2	
+sym	packages/core/compiler/src/passes/access/identity/identities.ts	headerUses	function	private	2	
+sym	packages/core/compiler/src/passes/access/identity/identities.ts	identityOf	function	private	2	
+sym	packages/core/compiler/src/passes/access/identity/identities.ts	isHeaderUseFor	constant	private		
+sym	packages/core/compiler/src/passes/access/identity/identities.ts	keysPolicy	function	private	2	The authoring schema writes exactly one of `ignore` and `keep`, each with its reason.
+sym	packages/core/compiler/src/passes/access/identity/identities.ts	reportRepeatedScheme	function	private	2	Neither the authoring nor the IR schema sets `uniqueItems` on a scheme list.
+sym	packages/core/compiler/src/passes/access/identity/identities.ts	signedMembers	function	private	2	
+sym	packages/core/compiler/src/passes/access/identity/identities.ts	useSchema	function	private	2	ADR 0002 section 9: a use sets `schema` only when the declaration has none; an actorSurface needs one.
+sym	packages/core/compiler/src/passes/access/identity/identities.ts	versionTokenMembers	function	private	2	ADR 0002 section 9: a versionToken use names the principal field it carries (`from`) and the code answered to a stale request header (`st...
+file	packages/core/compiler/src/passes/access/identity/index.ts	The access.identity half (ADR 0006): schemes, headers, identities, per-operation access, bindings and CSRF.
+file	packages/core/compiler/src/passes/access/identity/operations.ts	
+sym	packages/core/compiler/src/passes/access/identity/operations.ts	ACCESS_IDENTITY_OPERATION_NODE_KINDS	constant	export		The node kinds tree.nodes writes an operation for: a route, a relay route, an `ops` entry.
+sym	packages/core/compiler/src/passes/access/identity/operations.ts	Context	alias	private		
+sym	packages/core/compiler/src/passes/access/identity/operations.ts	accessIdentityOperations	function	export		Writes the per-operation members of every operation of the draft.
+sym	packages/core/compiler/src/passes/access/identity/operations.ts	operationNodes	function	private	2	
+sym	packages/core/compiler/src/passes/access/identity/operations.ts	originKey	constant	private		
+sym	packages/core/compiler/src/passes/access/identity/operations.ts	routeOf	function	private	2	tree.nodes writes each operation with its node's origin, an id, and `safe` beside its method, a relay route's copied from the operation i...
+sym	packages/core/compiler/src/passes/access/identity/operations.ts	writeInputFacts	function	private	2	
+sym	packages/core/compiler/src/passes/access/identity/operations.ts	writeOperation	function	private	2	
+file	packages/core/compiler/src/passes/access/identity/params.ts	
+sym	packages/core/compiler/src/passes/access/identity/params.ts	AccessIdentityParameterLocation	alias	export		
+sym	packages/core/compiler/src/passes/access/identity/params.ts	PARAMETER_LOCATIONS	constant	private		
+sym	packages/core/compiler/src/passes/access/identity/params.ts	accessIdentityCheckQuerySchemes	function	export		Reports a declared query field named as a query scheme's parameter the route accepts.
+sym	packages/core/compiler/src/passes/access/identity/params.ts	accessIdentityIsParameterLocation	constant	export		Whether a value source's location is one a route declares parameters in.
+sym	packages/core/compiler/src/passes/access/identity/params.ts	accessIdentityRouteHasParameter	function	export		Whether the operation declares the parameter; header names compare without case (RFC 9110).
+file	packages/core/compiler/src/passes/access/identity/pass.ts	
+sym	packages/core/compiler/src/passes/access/identity/pass.ts	accessIdentityPass	constant	export		The access.identity half (ADR 0006 sections 2 and 3): the `schemes`, `headers` and `identities` catalogues, who may call each operation a...
+sym	packages/core/compiler/src/passes/access/identity/pass.ts	accessIdentityPassRun	function	private	2	
+file	packages/core/compiler/src/passes/access/identity/principal.ts	
+sym	packages/core/compiler/src/passes/access/identity/principal.ts	AccessIdentityFieldLookup	alias	export		Where a dotted field lookup ends: held, missing, or at a step that is no object schema (a map or a union).
+sym	packages/core/compiler/src/passes/access/identity/principal.ts	AccessIdentityPrincipalResult	alias	export		A principal resolved, or refused with an error reported.
+sym	packages/core/compiler/src/passes/access/identity/principal.ts	Context	alias	private		
+sym	packages/core/compiler/src/passes/access/identity/principal.ts	Schemas	alias	private		
+sym	packages/core/compiler/src/passes/access/identity/principal.ts	accessIdentityPrincipal	function	export		The principal of an identity from its raw `principal`, which the caller has found written.
+sym	packages/core/compiler/src/passes/access/identity/principal.ts	accessIdentityPrincipalField	function	export		Where the lookup of a dotted principal field (`profile.id`) ends, in the first variant that does not hold it.
+sym	packages/core/compiler/src/passes/access/identity/principal.ts	accessIdentityPrincipalFieldRefusal	function	export		What a reader of a principal field is told when the principal does not hold it.
+sym	packages/core/compiler/src/passes/access/identity/principal.ts	accessIdentitySchemaField	function	export		Whether the schema `id` holds the dotted field path, each step but the last a named object schema.
+sym	packages/core/compiler/src/passes/access/identity/principal.ts	principalSchema	function	private		The named schema a principal position names, or a reported refusal.
+sym	packages/core/compiler/src/passes/access/identity/principal.ts	schemaOf	function	private		The schema of a schema id in the draft; tree.schemas wrote every schema a use names.
+sym	packages/core/compiler/src/passes/access/identity/principal.ts	variantsPrincipal	function	private	2	
+file	packages/core/compiler/src/passes/access/identity/read.ts	
+sym	packages/core/compiler/src/passes/access/identity/read.ts	AccessIdentityRawObject	alias	export		
+sym	packages/core/compiler/src/passes/access/identity/read.ts	AccessIdentityRawValue	alias	export		
+sym	packages/core/compiler/src/passes/access/identity/read.ts	accessIdentityBoolean	function	export		A boolean member; undefined when absent or of another type.
+sym	packages/core/compiler/src/passes/access/identity/read.ts	accessIdentityEntries	function	export		The entries of a mapping member whose values are mappings, in written order.
+sym	packages/core/compiler/src/passes/access/identity/read.ts	accessIdentityIsObject	constant	export		
+sym	packages/core/compiler/src/passes/access/identity/read.ts	accessIdentityMember	constant	export		An own member of a raw mapping; undefined when absent.
+sym	packages/core/compiler/src/passes/access/identity/read.ts	accessIdentityObject	function	export		A mapping member; undefined when absent or of another type.
+sym	packages/core/compiler/src/passes/access/identity/read.ts	accessIdentityPointer	constant	export		The JSON Pointer below `base` through `segments` (RFC 6901).
+sym	packages/core/compiler/src/passes/access/identity/read.ts	accessIdentityString	function	export		A string member; undefined when absent or of another type.
+sym	packages/core/compiler/src/passes/access/identity/read.ts	accessIdentityStrings	function	export		A list of strings, copied; undefined when absent.
+file	packages/core/compiler/src/passes/access/identity/report.ts	
+sym	packages/core/compiler/src/passes/access/identity/report.ts	AccessIdentityProblem	interface	export		
+sym	packages/core/compiler/src/passes/access/identity/report.ts	AccessIdentityRelated	interface	export		
+sym	packages/core/compiler/src/passes/access/identity/report.ts	AccessIdentityReporter	interface	export		
+sym	packages/core/compiler/src/passes/access/identity/report.ts	AccessIdentityReporter.error	method	public		
+sym	packages/core/compiler/src/passes/access/identity/report.ts	AccessIdentityRule	alias	export		The rules this half reports, each `seampact/access/<rule>`.
+sym	packages/core/compiler/src/passes/access/identity/report.ts	accessIdentityOnceReporter	function	export		A reporter that reports a problem once: a setting written on a node reaches every route below it, so a problem that does not name the rou...
+sym	packages/core/compiler/src/passes/access/identity/report.ts	accessIdentityReporter	function	export		Reports the half's errors through its context, each located at its pointer.
+sym	packages/core/compiler/src/passes/access/identity/report.ts	isDiagnosticOrigin	constant	private		
+file	packages/core/compiler/src/passes/access/identity/schema-use.ts	
+sym	packages/core/compiler/src/passes/access/identity/schema-use.ts	accessIdentitySchemaUse	function	export		The type use of a schema written at `pointer`.
+file	packages/core/compiler/src/passes/access/identity/schemes.ts	
+sym	packages/core/compiler/src/passes/access/identity/schemes.ts	FORMAT_PAIR	constant	private		ADR 0013: a format is comma-separated `name={placeholder}` pairs, each name a distinct token, or a literal prefix and `{sig}`.
+sym	packages/core/compiler/src/passes/access/identity/schemes.ts	FORMAT_PREFIX	constant	private		
+sym	packages/core/compiler/src/passes/access/identity/schemes.ts	HTTP_TOKEN	constant	private		A cookie or header name is an HTTP token (RFC 9110, RFC 6265), as the authoring `headerName` is; a query name keeps to the unreserved cha...
+sym	packages/core/compiler/src/passes/access/identity/schemes.ts	PLACEHOLDER	constant	private		
+sym	packages/core/compiler/src/passes/access/identity/schemes.ts	QUERY_NAME	constant	private		
+sym	packages/core/compiler/src/passes/access/identity/schemes.ts	SIGNATURE_ALGORITHMS	constant	private		ADR 0013: `hmac-sha256` is the one v1 MAC.
+sym	packages/core/compiler/src/passes/access/identity/schemes.ts	SIGNATURE_ENCODINGS	constant	private		
+sym	packages/core/compiler/src/passes/access/identity/schemes.ts	SchemeEntry	interface	private		
+sym	packages/core/compiler/src/passes/access/identity/schemes.ts	TEMPLATE_MEMBERS	constant	private		
+sym	packages/core/compiler/src/passes/access/identity/schemes.ts	accessIdentitySchemeKinds	constant	export		Each written scheme's `kind`, also for a scheme left out of the catalogue for an error.
+sym	packages/core/compiler/src/passes/access/identity/schemes.ts	accessIdentitySchemes	function	export		The schemes of the api, by id, in written order; a scheme with an error is left out.
+sym	packages/core/compiler/src/passes/access/identity/schemes.ts	applicationSignature	function	private	2	The authoring schema refuses the template members beside `verify: application`.
+sym	packages/core/compiler/src/passes/access/identity/schemes.ts	bearerScheme	function	private	2	
+sym	packages/core/compiler/src/passes/access/identity/schemes.ts	checkAlgorithm	function	private	2	
+sym	packages/core/compiler/src/passes/access/identity/schemes.ts	checkEncoding	function	private	2	
+sym	packages/core/compiler/src/passes/access/identity/schemes.ts	checkFormat	function	private	2	
+sym	packages/core/compiler/src/passes/access/identity/schemes.ts	checkName	function	private	2	The name is quoted as JSON so a control character in it shows instead of breaking the diagnostic's line.
+sym	packages/core/compiler/src/passes/access/identity/schemes.ts	checkPayload	function	private	2	
+sym	packages/core/compiler/src/passes/access/identity/schemes.ts	cookieScheme	function	private	2	
+sym	packages/core/compiler/src/passes/access/identity/schemes.ts	countOf	constant	private		
+sym	packages/core/compiler/src/passes/access/identity/schemes.ts	isPairFormat	function	private		Comma-separated `name={placeholder}` pairs whose names are distinct tokens.
+sym	packages/core/compiler/src/passes/access/identity/schemes.ts	isSignatureEncoding	constant	private		
+sym	packages/core/compiler/src/passes/access/identity/schemes.ts	placeholdersOf	constant	private		
+sym	packages/core/compiler/src/passes/access/identity/schemes.ts	requiredName	function	private	2	The cookie, header, query or signature header name, which the authoring schema leaves optional.
+sym	packages/core/compiler/src/passes/access/identity/schemes.ts	schemeOf	function	private	2	
+sym	packages/core/compiler/src/passes/access/identity/schemes.ts	signatureKey	function	private	3	The scheme's key: absent, refused (an empty mapping), or its tagged form.
+sym	packages/core/compiler/src/passes/access/identity/schemes.ts	signatureScheme	function	private	2	
+sym	packages/core/compiler/src/passes/access/identity/schemes.ts	templateSignature	function	private	2	
+sym	packages/core/compiler/src/passes/access/identity/schemes.ts	tolerance	function	private	5	ADR 0002 section 9: `tolerance` is required when `{ts}` is used and refused otherwise.
+file	packages/core/compiler/src/passes/access/identity/service.ts	
+sym	packages/core/compiler/src/passes/access/identity/service.ts	ACCESS_IDENTITY_SERVICE_CALLER_POINTER	constant	export		Where a service api states its caller identity.
+sym	packages/core/compiler/src/passes/access/identity/service.ts	accessIdentityServiceCaller	function	export		The caller identity of a service api, at `api.caller.identity`; undefined for a product api.
+sym	packages/core/compiler/src/passes/access/identity/service.ts	accessIdentityServiceNodes	function	export		Reports every node of a service api that sets an identity other than the caller's.
+file	packages/core/compiler/src/passes/access/identity/signed.ts	
+sym	packages/core/compiler/src/passes/access/identity/signed.ts	AccessIdentityInputFacts	interface	export		The input facts this half writes on an operation's declared input, read before any is written.
+sym	packages/core/compiler/src/passes/access/identity/signed.ts	UNKNOWN_KEYS_DERIVATION	constant	private		
+sym	packages/core/compiler/src/passes/access/identity/signed.ts	accessIdentityCheckSignatureKey	function	export		Reports a signed route without the parameter its signature scheme reads the key id from (ADR 0013).
+sym	packages/core/compiler/src/passes/access/identity/signed.ts	accessIdentityInputFacts	function	export		The raw body of a declared input, true on a signed identity's route and false elsewhere, and on a signed route the identity's unknown-key...
+file	packages/core/compiler/src/passes/access/identity/source.ts	
+sym	packages/core/compiler/src/passes/access/identity/source.ts	NAMED_SOURCES	constant	private		
+sym	packages/core/compiler/src/passes/access/identity/source.ts	NamedSource	alias	private		
+sym	packages/core/compiler/src/passes/access/identity/source.ts	accessIdentityValueSource	function	export		The IR form of a named value source (`path.workspaceId`, `principal.profile.id`).
+sym	packages/core/compiler/src/passes/access/identity/source.ts	isNamedSource	constant	private		
+file	packages/core/compiler/src/passes/access/identity/test-support.ts	
+sym	packages/core/compiler/src/passes/access/identity/test-support.ts	ACCESS_IDENTITY_CATALOGUES_SCHEMAS	constant	export		The principal schemas of the `catalogues` fixture, as tree.schemas writes them.
+sym	packages/core/compiler/src/passes/access/identity/test-support.ts	ACCESS_IDENTITY_CATALOGUES_USES	constant	export		The schema uses of the `catalogues` fixture: each principal, and the one header use schema.
+sym	packages/core/compiler/src/passes/access/identity/test-support.ts	ACCESS_IDENTITY_FIXTURES	constant	export		
+sym	packages/core/compiler/src/passes/access/identity/test-support.ts	ACCESS_IDENTITY_ROUTES_SCHEMAS	constant	private		The schemas of the `routes` fixture, as tree.schemas writes them.
+sym	packages/core/compiler/src/passes/access/identity/test-support.ts	ACCESS_IDENTITY_ROUTES_USES	constant	private		The schema uses of the `routes` fixture: each principal and each declared input.
+sym	packages/core/compiler/src/passes/access/identity/test-support.ts	AccessIdentityContract	interface	export		
+sym	packages/core/compiler/src/passes/access/identity/test-support.ts	AccessIdentityRun	interface	export		
+sym	packages/core/compiler/src/passes/access/identity/test-support.ts	AccessIdentitySchemaUseRow	interface	export		One row of a schema-use table: the use the service answers at a raw pointer in a direction.
+sym	packages/core/compiler/src/passes/access/identity/test-support.ts	REFERENCE	constant	private		
+sym	packages/core/compiler/src/passes/access/identity/test-support.ts	STRING_USE	constant	private		
+sym	packages/core/compiler/src/passes/access/identity/test-support.ts	TEXT_FIELD_WIRE	constant	private		
+sym	packages/core/compiler/src/passes/access/identity/test-support.ts	TREE_POSITIONS	constant	private		
+sym	packages/core/compiler/src/passes/access/identity/test-support.ts	accessIdentityCataloguesExpected	function	export		The expected catalogues of the `catalogues` fixture (`catalogues.json`), keyed by catalogue.
+sym	packages/core/compiler/src/passes/access/identity/test-support.ts	accessIdentityCataloguesRun	constant	export		The half run on the `catalogues` fixture.
+sym	packages/core/compiler/src/passes/access/identity/test-support.ts	accessIdentityDraft	function	export		A new draft holding these schemas, as tree.schemas leaves it.
+sym	packages/core/compiler/src/passes/access/identity/test-support.ts	accessIdentityFixture	constant	export		The api of a lane fixture directory (`fixtures/passes/access-identity/<name>/api.yaml`).
+sym	packages/core/compiler/src/passes/access/identity/test-support.ts	accessIdentityFixtureJson	function	export		A JSON file of a lane fixture directory.
+sym	packages/core/compiler/src/passes/access/identity/test-support.ts	accessIdentityInline	constant	export		A contract of one api file, written inline in a test.
+sym	packages/core/compiler/src/passes/access/identity/test-support.ts	accessIdentityObjectSchema	function	export		The object schema tree.schemas would write for a principal with these fields (each a string or a ref).
+sym	packages/core/compiler/src/passes/access/identity/test-support.ts	accessIdentityReference	constant	export		An api of the reference contract (`fixtures/reference`).
+sym	packages/core/compiler/src/passes/access/identity/test-support.ts	accessIdentityRoutesFixtureRun	constant	export		tree.nodes, then the half, run on the `routes` fixture.
+sym	packages/core/compiler/src/passes/access/identity/test-support.ts	accessIdentityRoutesRun	function	export		Runs tree.nodes guarded, then `prepare` (which stands in for the members a later lane of tree.nodes writes, such as params), then the hal...
+sym	packages/core/compiler/src/passes/access/identity/test-support.ts	accessIdentityRun	function	export		Runs the half on `draft` with the guard on and read-only views, as a guarded pipeline run does.
+sym	packages/core/compiler/src/passes/access/identity/test-support.ts	accessIdentityTableService	function	export		A schema service answering the rows' positions and the query wires by field pointer (a copy each time).
+sym	packages/core/compiler/src/passes/access/identity/test-support.ts	contractOf	function	private		
+sym	packages/core/compiler/src/passes/access/identity/test-support.ts	inputRow	constant	private		
+sym	packages/core/compiler/src/passes/access/identity/test-support.ts	principalRow	constant	private		
+sym	packages/core/compiler/src/passes/access/identity/test-support.ts	stringFields	constant	private		

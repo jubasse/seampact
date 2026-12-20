@@ -1,0 +1,113 @@
+dir	php/laravel/src		
+file	php/laravel/src/BoundaryClasses.php	
+sym	php/laravel/src/BoundaryClasses.php	BoundaryClasses	class	public		The api's boundary wiring (ADR 0023 "The boundary"): the boundary and access middleware, each naming the contract class, the service prov...
+sym	php/laravel/src/BoundaryClasses.php	BoundaryClasses.__construct	method	public		
+sym	php/laravel/src/BoundaryClasses.php	BoundaryClasses.contractMethod	method	private	5	
+sym	php/laravel/src/BoundaryClasses.php	BoundaryClasses.files	method	public		
+sym	php/laravel/src/BoundaryClasses.php	BoundaryClasses.middlewareFile	method	private	3	
+sym	php/laravel/src/BoundaryClasses.php	BoundaryClasses.providerFile	method	private	2	
+sym	php/laravel/src/BoundaryClasses.php	BoundaryClasses.tagLiteral	method	private	5	The tag as an expression over the runtime's `Hooks` constants, so the strings live in the runtime alone.
+file	php/laravel/src/EndpointsTypes.php	
+sym	php/laravel/src/EndpointsTypes.php	EndpointsTypes	class	public		The controller interface of each resource (ADR 0007 `handlers: perResource`): one method per operation, taking its FormRequest, returning...
+sym	php/laravel/src/EndpointsTypes.php	EndpointsTypes.__construct	method	public		
+sym	php/laravel/src/EndpointsTypes.php	EndpointsTypes.files	method	public		
+file	php/laravel/src/FormRequests.php	
+sym	php/laravel/src/FormRequests.php	FormRequests	class	public		The FormRequest of each operation (ADR 0023 "Types and validation"): `authorize()` fails closed unless the access middleware marked the r...
+sym	php/laravel/src/FormRequests.php	FormRequests.__construct	method	public		
+sym	php/laravel/src/FormRequests.php	FormRequests.contractSteps	method	private	2	Steps 6 to 8: a failed validation is the contract's 400, a passed one runs step 7 and builds the typed input.
+sym	php/laravel/src/FormRequests.php	FormRequests.file	method	public		
+sym	php/laravel/src/FormRequests.php	FormRequests.forTest	method	private	3	A unit test's direct handler call: the request holds an admitted state with the input, caller and scopes given.
+sym	php/laravel/src/FormRequests.php	FormRequests.handlerAccess	method	private	2	Who is calling: read from the boundary state of this api, never from the wire input (ADR 0012 "Open tenancy").
+sym	php/laravel/src/FormRequests.php	FormRequests.rulesArray	method	private	2	
+file	php/laravel/src/GenerateCommand.php	
+sym	php/laravel/src/GenerateCommand.php	GenerateCommand	class	public		`php artisan seampact:generate`: runs `vendor/bin/seampact generate` from the app's base path, with its options, so an app generates its ...
+sym	php/laravel/src/GenerateCommand.php	GenerateCommand.handle	method	public		
+file	php/laravel/src/LaravelGenerator.php	
+sym	php/laravel/src/LaravelGenerator.php	LaravelGenerator	class	public		The laravel target (ADR 0023), which `vendor/bin/seampact` finds through `extra.seampact.generator`: per api, the value types, the contro...
+sym	php/laravel/src/LaravelGenerator.php	LaravelGenerator.generate	method	public		
+sym	php/laravel/src/LaravelGenerator.php	LaravelGenerator.handlerWarnings	method	public		
+sym	php/laravel/src/LaravelGenerator.php	LaravelGenerator.irSupport	method	public		
+sym	php/laravel/src/LaravelGenerator.php	LaravelGenerator.nativePageClasses	method	private	2	The Laravel paginator a handler answers under each paging style of `@seampact/pack-laravel` the IR holds.
+file	php/laravel/src/LaravelOptions.php	
+sym	php/laravel/src/LaravelOptions.php	LaravelOptions	class	public		The validated options of a laravel target entry (ADR 0023 "Options and registration"): the shared options of every PHP target, and `routes`.
+sym	php/laravel/src/LaravelOptions.php	LaravelOptions.__construct	method	public		
+sym	php/laravel/src/LaravelOptions.php	LaravelOptions.parse	method	public		
+file	php/laravel/src/LaravelReleases.php	
+sym	php/laravel/src/LaravelReleases.php	LaravelReleases	class	public		The release of the laravel target that brings each pending form (ADR 0023 "Refused by name or waiting" and "Delivery").
+sym	php/laravel/src/LaravelReleases.php	LaravelReleases.arrivalOf	method	public		
+file	php/laravel/src/LaravelReplies.php	
+sym	php/laravel/src/LaravelReplies.php	LaravelReplies	class	public		Makes the shared result and exception classes reply through the boundary (ADR 0023 section 3, The reply path): each success and errors cl...
+sym	php/laravel/src/LaravelReplies.php	LaravelReplies.__construct	method	public		
+sym	php/laravel/src/LaravelReplies.php	LaravelReplies.classOf	method	public	4	The one class a generated file holds.
+sym	php/laravel/src/LaravelReplies.php	LaravelReplies.exceptions	method	public		The api's exception base, rendering itself, and each error class with params, giving them to it.
+sym	php/laravel/src/LaravelReplies.php	LaravelReplies.renderingBase	method	private	2	
+sym	php/laravel/src/LaravelReplies.php	LaravelReplies.responsable	method	private	2	
+sym	php/laravel/src/LaravelReplies.php	LaravelReplies.results	method	public		The operation's result classes, each made `Responsable`.
+file	php/laravel/src/MemberRules.php	
+sym	php/laravel/src/MemberRules.php	MemberRules	class	public		The validation rules of one operation (ADR 0023 "Types and validation"), as PHP source per rule key: `bail`, then `nullable` on a nullabl...
+sym	php/laravel/src/MemberRules.php	MemberRules.__construct	method	public		
+sym	php/laravel/src/MemberRules.php	MemberRules.addNative	method	private	9	
+sym	php/laravel/src/MemberRules.php	MemberRules.blankStrings	method	private	3	
+sym	php/laravel/src/MemberRules.php	MemberRules.body	method	public	3	
+sym	php/laravel/src/MemberRules.php	MemberRules.construct	method	private	9	
+sym	php/laravel/src/MemberRules.php	MemberRules.enum	method	private	2	
+sym	php/laravel/src/MemberRules.php	MemberRules.jsonTypeOf	method	private	2	
+sym	php/laravel/src/MemberRules.php	MemberRules.list	method	private	7	
+sym	php/laravel/src/MemberRules.php	MemberRules.member	method	private	5	
+sym	php/laravel/src/MemberRules.php	MemberRules.nativeNames	method	public		
+sym	php/laravel/src/MemberRules.php	MemberRules.number	method	private	2	Under seampact-consistent the step is the exact integer step; Laravel's `multiple_of` divides the literal exactly.
+sym	php/laravel/src/MemberRules.php	MemberRules.numberLiteral	method	private	2	
+sym	php/laravel/src/MemberRules.php	MemberRules.object	method	private	3	
+sym	php/laravel/src/MemberRules.php	MemberRules.param	method	public		
+sym	php/laravel/src/MemberRules.php	MemberRules.position	method	private	9	
+sym	php/laravel/src/MemberRules.php	MemberRules.refuseUnknownQuery	method	public		Refuses every query key the operation does not declare (`unknownQuery: refuse`).
+sym	php/laravel/src/MemberRules.php	MemberRules.rules	method	public	7	
+sym	php/laravel/src/MemberRules.php	MemberRules.runtimeName	method	private	8	
+sym	php/laravel/src/MemberRules.php	MemberRules.scalar	method	private	2	
+sym	php/laravel/src/MemberRules.php	MemberRules.string	method	private	17	
+sym	php/laravel/src/MemberRules.php	MemberRules.stringList	method	private	4	
+file	php/laravel/src/PhpLayout.php	
+sym	php/laravel/src/PhpLayout.php	PhpLayout	class	public		Every PHP name the target writes for one api, computed once (ADR 0023 "Placement"): the shared names of `ApiLayout`, the FormRequests bes...
+sym	php/laravel/src/PhpLayout.php	PhpLayout.__construct	method	public		
+sym	php/laravel/src/PhpLayout.php	PhpLayout.contractClass	method	public		
+sym	php/laravel/src/PhpLayout.php	PhpLayout.enumClass	method	public		
+sym	php/laravel/src/PhpLayout.php	PhpLayout.errorClass	method	public		
+sym	php/laravel/src/PhpLayout.php	PhpLayout.identities	method	public	2	
+sym	php/laravel/src/PhpLayout.php	PhpLayout.inputRules	method	public	2	
+sym	php/laravel/src/PhpLayout.php	PhpLayout.layout	method	public		
+sym	php/laravel/src/PhpLayout.php	PhpLayout.operation	method	public	7	
+sym	php/laravel/src/PhpLayout.php	PhpLayout.operationClasses	method	public		
+sym	php/laravel/src/PhpLayout.php	PhpLayout.request	method	public	3	The FormRequest class of a kept operation.
+sym	php/laravel/src/PhpLayout.php	PhpLayout.routesClass	method	public		
+sym	php/laravel/src/PhpLayout.php	PhpLayout.runtime	method	public	3	
+sym	php/laravel/src/PhpLayout.php	PhpLayout.schemaClass	method	public		
+sym	php/laravel/src/PhpLayout.php	PhpLayout.unexpectedErrorListener	method	public	2	
+file	php/laravel/src/PintDocComment.php	
+sym	php/laravel/src/PintDocComment.php	PintDocComment	class	public		A doc comment as Laravel Pint's `phpdoc_align` and `phpdoc_separation` leave it: a blank line between the description and the first tag a...
+sym	php/laravel/src/PintDocComment.php	PintDocComment.__construct	method	private		
+sym	php/laravel/src/PintDocComment.php	PintDocComment.aligned	method	private	2	
+sym	php/laravel/src/PintDocComment.php	PintDocComment.areTogether	method	private	2	
+sym	php/laravel/src/PintDocComment.php	PintDocComment.of	method	public	3	
+sym	php/laravel/src/PintDocComment.php	PintDocComment.splitType	method	private	2	
+sym	php/laravel/src/PintDocComment.php	PintDocComment.tagOf	method	private	2	
+file	php/laravel/src/PintPrinter.php	
+sym	php/laravel/src/PintPrinter.php	PintPrinter	class	public		The `PsrPrinter` with the token rules of Laravel Pint's default preset: imports sorted ignoring case, doc comments aligned.
+sym	php/laravel/src/PintPrinter.php	PintPrinter.printDocComment	method	protected		
+sym	php/laravel/src/PintPrinter.php	PintPrinter.printUses	method	protected		
+file	php/laravel/src/RouteTable.php	
+sym	php/laravel/src/RouteTable.php	RouteTable	class	public		The contract routes of one api (ADR 0023 "Routes"): Laravel patterns with each placeholder named after its input property (`{taskId}`, a ...
+sym	php/laravel/src/RouteTable.php	RouteTable.__construct	method	public		
+sym	php/laravel/src/RouteTable.php	RouteTable.add	method	public		
+sym	php/laravel/src/RouteTable.php	RouteTable.configFile	method	public		The `config/seampact/<api>.php` the provider publishes (`--tag=seampact-config`): each setting read from an `env()` variable, `SEAMPACT_<...
+sym	php/laravel/src/RouteTable.php	RouteTable.defaults	method	private	4	
+sym	php/laravel/src/RouteTable.php	RouteTable.ordered	method	private	3	
+sym	php/laravel/src/RouteTable.php	RouteTable.refusePath	method	private	3	
+sym	php/laravel/src/RouteTable.php	RouteTable.routeName	method	private	3	
+sym	php/laravel/src/RouteTable.php	RouteTable.routesFile	method	public		The `routes.php` the app requires from its own routes file, or null under `routes: macro`.
+sym	php/laravel/src/RouteTable.php	RouteTable.segmentRequirements	method	private	2	
+sym	php/laravel/src/RouteTable.php	RouteTable.skipsForgeryCheck	method	private	6	
+sym	php/laravel/src/RouteTable.php	RouteTable.tableFile	method	public		
+file	php/laravel/src/RoutesForm.php	
+file	php/laravel/src/SeampactCommandsProvider.php	
+sym	php/laravel/src/SeampactCommandsProvider.php	SeampactCommandsProvider	class	public		Registers the seampact artisan commands; Laravel's package discovery lists it from `extra.laravel.providers`.
+sym	php/laravel/src/SeampactCommandsProvider.php	SeampactCommandsProvider.boot	method	public		

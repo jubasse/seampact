@@ -1,0 +1,21 @@
+dir	docs/release-notes		- [1.1.0](1.1.0.md): API Platform and Next.js servers, an...
+file	docs/release-notes/1.0.0.md	seampact 1.0.0 is the first release.
+doc	docs/release-notes/1.0.0.md	#	seampact 1.0.0		bundle
+doc	docs/release-notes/1.0.0.md	##	Where to get it		
+doc	docs/release-notes/1.0.0.md	##	What 1.0 ships		bundle
+doc	docs/release-notes/1.0.0.md	##	Known limits		
+file	docs/release-notes/1.0.1.md	seampact 1.0.1 is a patch release: server fixes, clearer generate errors, better docs and agent skills.
+doc	docs/release-notes/1.0.1.md	#	seampact 1.0.1		generate
+doc	docs/release-notes/1.0.1.md	##	Upgrade note		
+doc	docs/release-notes/1.0.1.md	##	Server fixes		
+doc	docs/release-notes/1.0.1.md	##	Clearer errors		generate
+doc	docs/release-notes/1.0.1.md	##	Docs and agents		
+doc	docs/release-notes/1.0.1.md	##	Registry pages		
+file	docs/release-notes/1.1.0.md	seampact 1.1.0 adds two server targets, API Platform and Next.js, an axios client, and app input rules on the Node and PHP servers.
+doc	docs/release-notes/1.1.0.md	#	seampact 1.1.0		codegen-axios codegen-nextjs example-laravel-vue example-nestjs-react example-nextjs hooks pack-api-platform
+doc	docs/release-notes/1.1.0.md	##	New targets		codegen-axios codegen-nextjs pack-api-platform
+doc	docs/release-notes/1.1.0.md	##	App input rules		hooks
+doc	docs/release-notes/1.1.0.md	##	Examples		example-laravel-vue example-nestjs-react example-nextjs
+doc	docs/release-notes/1.1.0.md	##	Registry pages		
+file	docs/release-notes/README.md	- [1.1.0](1.1.0.md): API Platform and Next.js servers, an axios client, app input rules on the Node and PHP servers, three example apps.
+doc	docs/release-notes/README.md	#	Release notes		

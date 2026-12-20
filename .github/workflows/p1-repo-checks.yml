@@ -1,7 +1,6 @@
 name: Repository checks
 
-# The conformance checklist (ids, proofs, per-target report), the agent cartography
-# (docs/agents/cartography.md) and the workflows themselves (actionlint): GitHub runs no job of an invalid workflow
+# The conformance checklist (ids, proofs, per-target report) and the workflows themselves (actionlint): GitHub runs no job of an invalid workflow
 # and reports it under its file path, so neither its required check nor ci-watch would see it. The package role, dependency rule and namespace checks run in
 # `pnpm gate` (CI).
 
@@ -56,8 +55,6 @@ jobs:
           else
             node scripts/checklist/cli.ts check
           fi
-      - name: Check the agent cartography is current
-        run: node scripts/cartography/cli.ts --check
       - name: Lint the workflows
         env:
           ACTIONLINT_VERSION: "1.7.12"

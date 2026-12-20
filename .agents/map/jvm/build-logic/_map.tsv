@@ -1,0 +1,11 @@
+dir	jvm/build-logic		The Gradle convention plugins every published seampact JV...
+sub	jvm/build-logic/maven-local	
+sub	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions	
+file	jvm/build-logic/README.md	The Gradle convention plugins every published seampact JVM module applies: Java 21 bytecode, the testJdk switch and the Maven publication...
+file	jvm/build-logic/build.gradle.kts	The convention plugins, written in Java so this build needs no Kotlin DSL plugin.
+sym	jvm/build-logic/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/build-logic/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/build-logic/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/build-logic/build.gradle.kts	<lambda>	method	public	-	
+file	jvm/build-logic/settings.gradle.kts	The convention plugins of the seampact JVM modules, an included build of `jvm/` (see README.md).
+sym	jvm/build-logic/settings.gradle.kts	<lambda>	method	public	-	

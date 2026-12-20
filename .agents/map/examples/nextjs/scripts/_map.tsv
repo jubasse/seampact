@@ -1,0 +1,9 @@
+dir	examples/nextjs/scripts		
+file	examples/nextjs/scripts/e2e.ts	Starts `next start` on a free port and calls it with the generated client, as the React page does.
+sym	examples/nextjs/scripts/e2e.ts	POLL_INTERVAL_MS	constant	private		
+sym	examples/nextjs/scripts/e2e.ts	READY_TIMEOUT_MS	constant	private		
+sym	examples/nextjs/scripts/e2e.ts	baseUrl	constant	private	3	
+sym	examples/nextjs/scripts/e2e.ts	freePort	function	private		
+sym	examples/nextjs/scripts/e2e.ts	port	constant	private	4	
+sym	examples/nextjs/scripts/e2e.ts	server	constant	private	3	
+sym	examples/nextjs/scripts/e2e.ts	waitUntilReady	function	private		

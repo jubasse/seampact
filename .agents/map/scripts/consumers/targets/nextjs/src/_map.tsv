@@ -1,0 +1,15 @@
+dir	scripts/consumers/targets/nextjs/src		
+file	scripts/consumers/targets/nextjs/src/control-routes.mts	The http suite's control routes as route handlers (the rewrite in `next.config.mts` maps `/__seampact/...` here), over the template's fra...
+sym	scripts/consumers/targets/nextjs/src/control-routes.mts	controlResponse	function	private		
+sym	scripts/consumers/targets/nextjs/src/control-routes.mts	getHookCalls	function	export		
+sym	scripts/consumers/targets/nextjs/src/control-routes.mts	getLogLines	function	export		
+sym	scripts/consumers/targets/nextjs/src/control-routes.mts	putScript	function	export		
+file	scripts/consumers/targets/nextjs/src/next-routes.mts	The route handler of each api, built once from the sample app's handlers and hooks as the guide shows: each api's catch-all route files r...
+sym	scripts/consumers/targets/nextjs/src/next-routes.mts	clientAddress	function	private		The last entry of X-Forwarded-For, the one the app's own proxy wrote.
+sym	scripts/consumers/targets/nextjs/src/next-routes.mts	inputRulesHandler	constant	export		
+sym	scripts/consumers/targets/nextjs/src/next-routes.mts	tasksDevicesHandler	constant	export		
+sym	scripts/consumers/targets/nextjs/src/next-routes.mts	tasksPagingHandler	constant	export		
+sym	scripts/consumers/targets/nextjs/src/next-routes.mts	tasksResponsesHandler	constant	export		
+sym	scripts/consumers/targets/nextjs/src/next-routes.mts	tasksRouteHandler	constant	export		
+sym	scripts/consumers/targets/nextjs/src/next-routes.mts	tasksServiceHandler	constant	export		
+sym	scripts/consumers/targets/nextjs/src/next-routes.mts	tasksServiceWritesHandler	constant	export		

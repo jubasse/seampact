@@ -1,0 +1,5 @@
+dir	skills/seampact-setup		
+sub	skills/seampact-setup/references	
+file	skills/seampact-setup/SKILL.md	name: seampact-setup
+doc	skills/seampact-setup/SKILL.md	#	Set up seampact		generate
+doc	skills/seampact-setup/SKILL.md	##	Stop and ask the user		

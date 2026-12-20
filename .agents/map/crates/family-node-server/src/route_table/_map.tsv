@@ -1,0 +1,11 @@
+dir	crates/family-node-server/src/route_table		
+file	crates/family-node-server/src/route_table/tests.rs	The route table entries of an operation's access, requirements, errors and forms, and the route table module of the reference contract.
+sym	crates/family-node-server/src/route_table/tests.rs	add_member	function	private		Adds the member `name` to the object at `pointer`.
+sym	crates/family-node-server/src/route_table/tests.rs	codes	function	private		
+sym	crates/family-node-server/src/route_table/tests.rs	edited	function	private		
+sym	crates/family-node-server/src/route_table/tests.rs	location_of	function	private		
+sym	crates/family-node-server/src/route_table/tests.rs	set_at	function	private		
+sym	crates/family-node-server/src/route_table/tests.rs	signed_refusals	function	private		
+sym	crates/family-node-server/src/route_table/tests.rs	table_options	function	private		
+file	crates/family-node-server/src/route_table/values_tests.rs	The params members, template slots, framework-route check and input rules type of a route table.
+sym	crates/family-node-server/src/route_table/values_tests.rs	template	function	private	2	

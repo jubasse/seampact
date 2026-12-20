@@ -1,0 +1,90 @@
+dir	crates/pipeline/src/outputs		The six half outputs and their merge into the draft.
+file	crates/pipeline/src/outputs/access_identity.rs	The output of `access.identity`.
+sym	crates/pipeline/src/outputs/access_identity.rs	AccessIdentityOperation	struct	pub		What `access.identity` writes on one operation.
+sym	crates/pipeline/src/outputs/access_identity.rs	AccessIdentityOutput	struct	pub		What `access.identity` writes: the identity catalogues and, per operation in draft order, the access members.
+sym	crates/pipeline/src/outputs/access_identity.rs	AccessIdentityOutput.WRITES	constant	pub		The draft fields this half writes, as ADR 0006 section 3 names them.
+sym	crates/pipeline/src/outputs/access_identity.rs	AccessIdentityOutput.merge_into	method	pub		Moves the output into the draft.
+file	crates/pipeline/src/outputs/access_rights.rs	The output of `access.rights`.
+sym	crates/pipeline/src/outputs/access_rights.rs	AccessRightsOperation	struct	pub		What `access.rights` writes on one operation.
+sym	crates/pipeline/src/outputs/access_rights.rs	AccessRightsOutput	struct	pub		What `access.rights` writes: the rights catalogues and, per operation in draft order, the requirements and derived rights.
+sym	crates/pipeline/src/outputs/access_rights.rs	AccessRightsOutput.WRITES	constant	pub		The draft fields this half writes, as ADR 0006 section 3 names them.
+sym	crates/pipeline/src/outputs/access_rights.rs	AccessRightsOutput.merge_into	method	pub		Moves the output into the draft.
+sym	crates/pipeline/src/outputs/access_rights.rs	DraftOperationInput.from	method	public	2	
+sym	crates/pipeline/src/outputs/access_rights.rs	ProofOnlyInput	struct	pub		The input `access.rights` writes for a body proof on a route that declares none.
+sym	crates/pipeline/src/outputs/access_rights.rs	SortKeyRights	struct	pub		The rights `access.rights` adds to one sort key `tree.nodes` declared.
+sym	crates/pipeline/src/outputs/access_rights.rs	write_sort_key_rights	function	private	2	
+file	crates/pipeline/src/outputs/derive_errors.rs	The output of `derive.errors`.
+sym	crates/pipeline/src/outputs/derive_errors.rs	DeriveErrorsOutput	struct	pub		What `derive.errors` writes: the error and nature catalogues and every operation's `errors`, a relay route's copied codes included.
+sym	crates/pipeline/src/outputs/derive_errors.rs	DeriveErrorsOutput.WRITES	constant	pub		The draft fields this half writes, as ADR 0006 section 3 names them.
+sym	crates/pipeline/src/outputs/derive_errors.rs	DeriveErrorsOutput.merge_into	method	pub		Moves the output into the draft.
+file	crates/pipeline/src/outputs/derive_wire.rs	The output of `derive.wire`.
+sym	crates/pipeline/src/outputs/derive_wire.rs	DeriveWireOperation	struct	pub		What `derive.wire` writes on one operation.
+sym	crates/pipeline/src/outputs/derive_wire.rs	DeriveWireOutput	struct	pub		What `derive.wire` writes: the api-wide wire conventions and, per operation in draft order, the derived members.
+sym	crates/pipeline/src/outputs/derive_wire.rs	DeriveWireOutput.WRITES	constant	pub		The draft fields this half writes, as ADR 0006 section 3 names them.
+sym	crates/pipeline/src/outputs/derive_wire.rs	DeriveWireOutput.merge_into	method	pub		Moves the output into the draft.
+sym	crates/pipeline/src/outputs/derive_wire.rs	DerivedResponse	struct	pub		A response `derive.wire` derives, and where it goes.
+sym	crates/pipeline/src/outputs/derive_wire.rs	MergedResponse	enum	pub		Where one response of the merged `responses` comes from.
+sym	crates/pipeline/src/outputs/derive_wire.rs	ResponseHeaderAdditions	struct	pub		Headers `derive.wire` adds to one response.
+sym	crates/pipeline/src/outputs/derive_wire.rs	ResponsePosition	enum	pub		Where a response `derive.wire` derives goes in the operation's `responses`.
+sym	crates/pipeline/src/outputs/derive_wire.rs	merge_parameters	function	private	2	
+sym	crates/pipeline/src/outputs/derive_wire.rs	merge_responses	function	private	2	
+sym	crates/pipeline/src/outputs/derive_wire.rs	merged_response_order	function	pub	2	The origin of each response of the merged `responses`, in merged order: the draft's `draft_count` responses with each derived response pl...
+sym	crates/pipeline/src/outputs/derive_wire.rs	place_derived_responses	function	pub		Places each derived response among `responses`, in order, as its position says.
+sym	crates/pipeline/src/outputs/derive_wire.rs	place_of	function	private	3	
+file	crates/pipeline/src/outputs/element_owner.rs	The element-owner rule of the `elements` lists, checked where a half's output merges.
+sym	crates/pipeline/src/outputs/element_owner.rs	DECLARED_OWNER	constant	private		The half that owns the elements declared without `derivedFrom`.
+sym	crates/pipeline/src/outputs/element_owner.rs	ElementList	enum	pub(crate)		A list several halves append to, with the halves whose derivations add elements to it.
+sym	crates/pipeline/src/outputs/element_owner.rs	ElementList.derived_by	method	private		`tree.nodes` copies a relay route's elements; access.rights adds rule proof headers; derive.wire the other derived parameters, responses ...
+sym	crates/pipeline/src/outputs/element_owner.rs	ElementList.field	method	private		
+sym	crates/pipeline/src/outputs/element_owner.rs	ElementOwner	struct	private		The owner of one element, with the derivation that gives it.
+sym	crates/pipeline/src/outputs/element_owner.rs	check_params	function	pub(crate)		Refuses the first parameter of `list` that the half of `site` does not own.
+sym	crates/pipeline/src/outputs/element_owner.rs	check_response_headers	function	pub(crate)		Refuses the first response header that the half of `site` does not own.
+sym	crates/pipeline/src/outputs/element_owner.rs	check_responses	function	pub(crate)		Refuses the first response, or header of a response, that the half of `site` does not own.
+sym	crates/pipeline/src/outputs/element_owner.rs	element_owner	function	private		
+sym	crates/pipeline/src/outputs/element_owner.rs	refuse_element	function	private		
+file	crates/pipeline/src/outputs/merge.rs	The write rules every output's `merge_into` shares.
+sym	crates/pipeline/src/outputs/merge.rs	Site	struct	pub(crate)		Where a merge writes: the half and, for a per-operation member, the operation.
+sym	crates/pipeline/src/outputs/merge.rs	Site.describe	method	pub(crate)		
+sym	crates/pipeline/src/outputs/merge.rs	Site.of_draft	method	pub(crate)		
+sym	crates/pipeline/src/outputs/merge.rs	Site.of_operation	method	pub(crate)		
+sym	crates/pipeline/src/outputs/merge.rs	existing	function	pub(crate)		The member a half appends to or writes into, which an earlier half had to create.
+sym	crates/pipeline/src/outputs/merge.rs	operations_with	function	pub(crate)		Pairs each draft operation with its entry of a per-operation output, in draft order.
+sym	crates/pipeline/src/outputs/merge.rs	write_catalogue	function	pub(crate)		Moves a catalogue into a draft catalogue that is still empty.
+sym	crates/pipeline/src/outputs/merge.rs	write_list	function	pub(crate)		Moves a list into a draft list that is still empty.
+sym	crates/pipeline/src/outputs/merge.rs	write_once	function	pub(crate)		Sets `slot` to `value` where it is absent.
+sym	crates/pipeline/src/outputs/merge.rs	write_once_if_some	function	pub(crate)		Sets `slot` to `value` where it is absent, when the half has a value to write.
+sym	crates/pipeline/src/outputs/merge.rs	write_unknown_keys	function	pub(crate)		Sets the `unknownKeys` of the schema reference of an operation's input, where absent.
+file	crates/pipeline/src/outputs/mod.rs	The six half outputs and their merge into the draft.
+sym	crates/pipeline/src/outputs/mod.rs	access_identity	module	private		
+sym	crates/pipeline/src/outputs/mod.rs	access_rights	module	private		
+sym	crates/pipeline/src/outputs/mod.rs	derive_errors	module	private		
+sym	crates/pipeline/src/outputs/mod.rs	derive_wire	module	private		
+sym	crates/pipeline/src/outputs/mod.rs	element_owner	module	private		
+sym	crates/pipeline/src/outputs/mod.rs	merge	module	private	3	
+sym	crates/pipeline/src/outputs/mod.rs	operation_index	module	private		
+sym	crates/pipeline/src/outputs/mod.rs	tree_nodes	module	private		
+sym	crates/pipeline/src/outputs/mod.rs	tree_schemas	module	private		
+file	crates/pipeline/src/outputs/operation_index.rs	The position of an operation in the draft, the key of a half's per-operation output.
+sym	crates/pipeline/src/outputs/operation_index.rs	OperationIndex	struct	pub		The position of an operation in `draft.operations`.
+sym	crates/pipeline/src/outputs/operation_index.rs	OperationIndex.new	method	pub(crate)		The index at `position`; only the walk over the draft operations calls it.
+sym	crates/pipeline/src/outputs/operation_index.rs	OperationIndex.position	method	pub	7	The position in `draft.operations`, and in a half output's per-operation list.
+file	crates/pipeline/src/outputs/tree_nodes.rs	The output of `tree.nodes`.
+sym	crates/pipeline/src/outputs/tree_nodes.rs	DraftConcurrency.from	method	public	2	
+sym	crates/pipeline/src/outputs/tree_nodes.rs	DraftOperation.from	method	public	4	
+sym	crates/pipeline/src/outputs/tree_nodes.rs	DraftOperationInput.from	method	public		
+sym	crates/pipeline/src/outputs/tree_nodes.rs	Paging.from	method	public	3	
+sym	crates/pipeline/src/outputs/tree_nodes.rs	TreeNodesConcurrency	struct	pub		The concurrency `tree.nodes` declares: `derivedFrom` is `derive.wire`'s.
+sym	crates/pipeline/src/outputs/tree_nodes.rs	TreeNodesInput	struct	pub		The input `tree.nodes` declares: no `rawBody`, `bodyLimitBytes` or `proofs`.
+sym	crates/pipeline/src/outputs/tree_nodes.rs	TreeNodesOperation	struct	pub		An operation as `tree.nodes` creates it: the route and the shape it declares.
+sym	crates/pipeline/src/outputs/tree_nodes.rs	TreeNodesOutput	struct	pub		What `tree.nodes` writes: the declared top-level members, the api without `wire`, and the operations, which only this half creates.
+sym	crates/pipeline/src/outputs/tree_nodes.rs	TreeNodesOutput.WRITES	constant	pub		The draft fields this half writes, as ADR 0006 section 3 names them.
+sym	crates/pipeline/src/outputs/tree_nodes.rs	TreeNodesOutput.merge_into	method	pub		Moves the output into the draft: the catalogues and the packs where still empty, the api and the lint where absent, and the operations, w...
+sym	crates/pipeline/src/outputs/tree_nodes.rs	TreeNodesPaging	struct	pub		The paging `tree.nodes` declares: sort keys without rights.
+sym	crates/pipeline/src/outputs/tree_nodes.rs	TreeNodesSortKey	struct	pub		A sort key without rights.
+sym	crates/pipeline/src/outputs/tree_nodes.rs	check_operation_elements	function	private		
+file	crates/pipeline/src/outputs/tree_schemas.rs	The output of `tree.schemas`.
+sym	crates/pipeline/src/outputs/tree_schemas.rs	TreeSchemasMembers	struct	pub		The draft members `tree.schemas` owns: the schema catalogues and the extension keys.
+sym	crates/pipeline/src/outputs/tree_schemas.rs	TreeSchemasMembers.WRITES	constant	pub		The draft fields this half writes, as ADR 0006 section 3 names them.
+sym	crates/pipeline/src/outputs/tree_schemas.rs	TreeSchemasMembers.merge_into	method	pub		Moves the catalogues into the draft, each still empty there.
+sym	crates/pipeline/src/outputs/tree_schemas.rs	TreeSchemasOutput	struct	pub		What `tree.schemas` returns: its draft members and the schema service of every later half.
+sym	crates/pipeline/src/outputs/tree_schemas.rs	TreeSchemasOutput.into_parts	method	pub		Splits the output so the members can be merged and the service kept for later halves.

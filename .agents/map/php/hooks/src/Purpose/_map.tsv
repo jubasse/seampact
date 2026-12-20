@@ -1,0 +1,9 @@
+dir	php/hooks/src/Purpose		
+file	php/hooks/src/Purpose/Field.php	
+sym	php/hooks/src/Purpose/Field.php	Field	class	public		The requirement guards one field of the request or the response.
+sym	php/hooks/src/Purpose/Field.php	Field.__construct	method	public		
+file	php/hooks/src/Purpose/Route.php	
+sym	php/hooks/src/Purpose/Route.php	Route	class	public		The requirement guards the route.
+file	php/hooks/src/Purpose/SortKey.php	
+sym	php/hooks/src/Purpose/SortKey.php	SortKey	class	public		The requirement guards one sort key.
+sym	php/hooks/src/Purpose/SortKey.php	SortKey.__construct	method	public		

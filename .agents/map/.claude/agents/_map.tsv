@@ -1,0 +1,13 @@
+dir	.claude/agents		
+file	.claude/agents/seampact-implementer.md	name: seampact-implementer
+doc	.claude/agents/seampact-implementer.md	##	Work		@seampact/compiler
+doc	.claude/agents/seampact-implementer.md	##	Limits		
+doc	.claude/agents/seampact-implementer.md	##	Report		
+doc	.claude/agents/seampact-implementer.md	##	Before hand-back		
+file	.claude/agents/seampact-mechanical.md	name: seampact-mechanical
+file	.claude/agents/seampact-refactor.md	name: seampact-refactor
+file	.claude/agents/seampact-reviewer.md	name: seampact-reviewer
+doc	.claude/agents/seampact-reviewer.md	##	How		xtask
+doc	.claude/agents/seampact-reviewer.md	##	Recurring defect families (check each)		
+doc	.claude/agents/seampact-reviewer.md	##	Output		
+file	.claude/agents/seampact-writer.md	name: seampact-writer

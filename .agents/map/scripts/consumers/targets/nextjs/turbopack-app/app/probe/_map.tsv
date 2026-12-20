@@ -1,0 +1,4 @@
+dir	scripts/consumers/targets/nextjs/turbopack-app/app/probe		
+file	scripts/consumers/targets/nextjs/turbopack-app/app/probe/route.tsx	
+sym	scripts/consumers/targets/nextjs/turbopack-app/app/probe/route.tsx	GET	function	export		Reading the module's exports loads the whole generated tree, which Turbopack must resolve to build the route.
+sym	scripts/consumers/targets/nextjs/turbopack-app/app/probe/route.tsx	runtime	constant	export		

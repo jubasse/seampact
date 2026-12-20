@@ -1,0 +1,469 @@
+dir	crates/gen-spring-boot/src		The `spring-boot` target: per api, the records of the sch...
+file	crates/gen-spring-boot/src/access_params.rs	The params schema of each right and rule the kept operations ask (`KeptForms.rightParams` and `ruleParams`): the decide request carries i...
+sym	crates/gen-spring-boot/src/access_params.rs	AccessParams	struct	pub		The params schemas by right and by rule, each name once, in the order the operations first ask for it.
+sym	crates/gen-spring-boot/src/access_params.rs	AccessParams.of	method	pub	5	The params of the rights and rules the operations `kept` asks.
+sym	crates/gen-spring-boot/src/access_params.rs	add_once	function	private	3	A name declared twice keeps its first place; a name with no params schema is not listed.
+file	crates/gen-spring-boot/src/artefact_switches.rs	The artefact switches of the spring-boot target (`SpringBootEntry.kt`, `checkArtefact`): the boot check and the hooks access come with th...
+sym	crates/gen-spring-boot/src/artefact_switches.rs	ARTEFACTS	constant	pub		The artefacts of the target: the boot check and the hooks access, on by default, and the springdoc annotations, off.
+sym	crates/gen-spring-boot/src/artefact_switches.rs	NATIVE_ACCESS_DESCRIPTION	constant	private		
+sym	crates/gen-spring-boot/src/artefact_switches.rs	refuse_waiting_switches	function	pub		Refuses each switch the entry wrote that the target waits to generate: native access (`accessHooks: false`) and `bootCheck.hooks: warn`.
+file	crates/gen-spring-boot/src/authenticate_requests.rs	The authenticate request of each identity the kept operations read, and its credentials record (`AuthenticateRequests.kt`).
+sym	crates/gen-spring-boot/src/authenticate_requests.rs	CREDENTIALS_COMPONENT	constant	private		
+sym	crates/gen-spring-boot/src/authenticate_requests.rs	CSRF_TOKEN_COMPONENT	constant	private		
+sym	crates/gen-spring-boot/src/authenticate_requests.rs	EXTENSIONS_COMPONENT	constant	private		
+sym	crates/gen-spring-boot/src/authenticate_requests.rs	IDENTITY_METHOD	constant	private		
+sym	crates/gen-spring-boot/src/authenticate_requests.rs	MAP	constant	private		
+sym	crates/gen-spring-boot/src/authenticate_requests.rs	OPERATION_COMPONENT	constant	private		
+sym	crates/gen-spring-boot/src/authenticate_requests.rs	REQUEST_COMPONENT	constant	private		
+sym	crates/gen-spring-boot/src/authenticate_requests.rs	SIGNATURE_COMPONENT	constant	private		
+sym	crates/gen-spring-boot/src/authenticate_requests.rs	authenticate_request_types	function	pub		The credentials record and the authenticate request of one identity: the request narrows `seampact-hooks`'s `AuthenticateRequest`, and it...
+sym	crates/gen-spring-boot/src/authenticate_requests.rs	credential_schemes	function	private	2	The schemes whose credentials an identity reads, in declaration order without repeats.
+sym	crates/gen-spring-boot/src/authenticate_requests.rs	request_type	function	private	2	
+file	crates/gen-spring-boot/src/binding_type.rs	What the runtime needs to know of the api's Java types: inputs, annotations, result arms, exceptions, hooks (`SpringRegistration.kt`, `bi...
+sym	crates/gen-spring-boot/src/binding_type.rs	ANNOTATION	constant	private		
+sym	crates/gen-spring-boot/src/binding_type.rs	ANY_TYPE	constant	private		
+sym	crates/gen-spring-boot/src/binding_type.rs	BindingBuilder	struct	private	2	
+sym	crates/gen-spring-boot/src/binding_type.rs	BindingBuilder.any_class	method	private		`Class<?>`.
+sym	crates/gen-spring-boot/src/binding_type.rs	BindingBuilder.authenticate_arm	method	private	2	`case "<id>" -> beans.getBean(<Hook>.class).authenticate(new <Request>(...));`.
+sym	crates/gen-spring-boot/src/binding_type.rs	BindingBuilder.authenticate_hooks	method	private	2	
+sym	crates/gen-spring-boot/src/binding_type.rs	BindingBuilder.authenticate_method	method	private	2	
+sym	crates/gen-spring-boot/src/binding_type.rs	BindingBuilder.class_extending	method	private		`Class<?
+sym	crates/gen-spring-boot/src/binding_type.rs	BindingBuilder.class_literal	method	private		
+sym	crates/gen-spring-boot/src/binding_type.rs	BindingBuilder.contract_code_method	method	private	2	
+sym	crates/gen-spring-boot/src/binding_type.rs	BindingBuilder.entries_expression	method	private		`Map.ofEntries(` with one entry per line, `Map.of()` for none.
+sym	crates/gen-spring-boot/src/binding_type.rs	BindingBuilder.entries_method	method	private		
+sym	crates/gen-spring-boot/src/binding_type.rs	BindingBuilder.entry	method	private		
+sym	crates/gen-spring-boot/src/binding_type.rs	BindingBuilder.error_arms	method	private	2	The error arm of each error code an operation declares, once per operation.
+sym	crates/gen-spring-boot/src/binding_type.rs	BindingBuilder.hook_type_method	method	private	4	`Class<?
+sym	crates/gen-spring-boot/src/binding_type.rs	BindingBuilder.input_rules_types	method	private	2	The input rules interface of each operation that takes input, by operation id.
+sym	crates/gen-spring-boot/src/binding_type.rs	BindingBuilder.map_of	method	private		`Map<key, value>`.
+sym	crates/gen-spring-boot/src/binding_type.rs	BindingBuilder.operation_table	method	private	3	
+sym	crates/gen-spring-boot/src/binding_type.rs	BindingBuilder.override_method	method	private		`@Override public <returns> <name>() { return <body>; }`.
+sym	crates/gen-spring-boot/src/binding_type.rs	BindingBuilder.params_table	method	private	3	A params schema the layout names no record for was refused while the layout was built.
+sym	crates/gen-spring-boot/src/binding_type.rs	BindingBuilder.spring_page_methods	method	private	2	The Spring Data bridge of an api with a `springPage` list: only its binding and `SpringDataPages` name Spring Data types, so an app witho...
+sym	crates/gen-spring-boot/src/binding_type.rs	BindingBuilder.string_type	method	private		
+sym	crates/gen-spring-boot/src/binding_type.rs	BindingBuilder.success_arms	method	private	2	The result arm of each declared success, by its status; the 304 of an ETag is the boundary's.
+sym	crates/gen-spring-boot/src/binding_type.rs	BindingBuilder.text	method	private	2	
+sym	crates/gen-spring-boot/src/binding_type.rs	CLASS	constant	private		
+sym	crates/gen-spring-boot/src/binding_type.rs	CLASS_LITERAL	constant	private		
+sym	crates/gen-spring-boot/src/binding_type.rs	IDENTITY_PARAMETER	constant	private		
+sym	crates/gen-spring-boot/src/binding_type.rs	ILLEGAL_ARGUMENT	constant	private		
+sym	crates/gen-spring-boot/src/binding_type.rs	INTEGER	constant	private		
+sym	crates/gen-spring-boot/src/binding_type.rs	JSON_MAPPER	constant	private		
+sym	crates/gen-spring-boot/src/binding_type.rs	JSON_NODE	constant	private		
+sym	crates/gen-spring-boot/src/binding_type.rs	LISTABLE_BEAN_FACTORY	constant	private		
+sym	crates/gen-spring-boot/src/binding_type.rs	MAP	constant	private		
+sym	crates/gen-spring-boot/src/binding_type.rs	OperationTable	enum	private	3	
+sym	crates/gen-spring-boot/src/binding_type.rs	SORT_PROPERTIES_METHOD	constant	private		
+sym	crates/gen-spring-boot/src/binding_type.rs	SPRING_DATA_PAGES	constant	private		
+sym	crates/gen-spring-boot/src/binding_type.rs	STATUS_ARM_PREFIX	constant	private		
+sym	crates/gen-spring-boot/src/binding_type.rs	THROWABLE	constant	private		
+sym	crates/gen-spring-boot/src/binding_type.rs	binding_type	function	pub		The binding class of the api: its Java types by operation, error and identity, for the runtime.
+sym	crates/gen-spring-boot/src/binding_type.rs	is_etag_response	function	private	2	
+file	crates/gen-spring-boot/src/boundary_bean.rs	The bean name of the api's boundary, and the parameter that takes the boundary by that name.
+sym	crates/gen-spring-boot/src/boundary_bean.rs	BOUNDARY_PARAMETER	constant	private		
+sym	crates/gen-spring-boot/src/boundary_bean.rs	BOUNDARY_SUFFIX	constant	private		
+sym	crates/gen-spring-boot/src/boundary_bean.rs	QUALIFIER	constant	private		
+sym	crates/gen-spring-boot/src/boundary_bean.rs	REGISTRATION_SEGMENT	constant	private		
+sym	crates/gen-spring-boot/src/boundary_bean.rs	boundary_bean_name	function	pub		The name the api's boundary bean is registered by.
+sym	crates/gen-spring-boot/src/boundary_bean.rs	boundary_parameter	function	pub		A bean method's parameter that takes the api's boundary bean by its name: every api's boundary is a `SeampactBoundary` of the shared runt...
+sym	crates/gen-spring-boot/src/boundary_bean.rs	registration_prefix	function	pub		The api's name with the registration segment, as a member name: the prefix of every bean the configuration registers.
+file	crates/gen-spring-boot/src/configuration_type.rs	The api's registration: one `@Configuration` class with the boundary, its filter, its MVC pieces, the reply handler placed first and the ...
+sym	crates/gen-spring-boot/src/configuration_type.rs	BEAN	constant	private		
+sym	crates/gen-spring-boot/src/configuration_type.rs	BEAN_POST_PROCESSOR	constant	private		
+sym	crates/gen-spring-boot/src/configuration_type.rs	BOUNDARY_ARGUMENT	constant	private		
+sym	crates/gen-spring-boot/src/configuration_type.rs	BOUNDARY_CLASS	constant	private		
+sym	crates/gen-spring-boot/src/configuration_type.rs	CONFIGURATION	constant	private		
+sym	crates/gen-spring-boot/src/configuration_type.rs	DISPATCHER_TYPE	constant	private		
+sym	crates/gen-spring-boot/src/configuration_type.rs	ENVIRONMENT	constant	private		
+sym	crates/gen-spring-boot/src/configuration_type.rs	FILTER_CLASS	constant	private		
+sym	crates/gen-spring-boot/src/configuration_type.rs	FILTER_REGISTRATION_BEAN	constant	private		
+sym	crates/gen-spring-boot/src/configuration_type.rs	IMPORT	constant	private		
+sym	crates/gen-spring-boot/src/configuration_type.rs	LISTABLE_BEAN_FACTORY	constant	private		
+sym	crates/gen-spring-boot/src/configuration_type.rs	OBJECT_PROVIDER	constant	private		
+sym	crates/gen-spring-boot/src/configuration_type.rs	REGISTRATION_VARIABLE	constant	private		
+sym	crates/gen-spring-boot/src/configuration_type.rs	WEB_MVC_CONFIGURER	constant	private		
+sym	crates/gen-spring-boot/src/configuration_type.rs	boundary_bean_method	function	private	2	The boundary bean: the contract table, the binding and the app's beans and environment.
+sym	crates/gen-spring-boot/src/configuration_type.rs	configuration_header	function	private	2	The class itself: its doc, `@Configuration`, and the `@Import` of the Spring Security class.
+sym	crates/gen-spring-boot/src/configuration_type.rs	configuration_type	function	pub		The registration class of the api; `mode` decides whether it imports the Spring Security configuration.
+sym	crates/gen-spring-boot/src/configuration_type.rs	registration_statements	function	private	2	`FilterRegistrationBean<BoundaryFilter> registration = new FilterRegistrationBean<>(new BoundaryFilter(boundary));` then its order, dispa...
+file	crates/gen-spring-boot/src/contract_exceptions.rs	The api's checked exception base and one final exception per error code the kept operations list: a handler may throw one instead of retu...
+sym	crates/gen-spring-boot/src/contract_exceptions.rs	CODE_MEMBER	constant	private		
+sym	crates/gen-spring-boot/src/contract_exceptions.rs	EXCEPTION_CLASS	constant	private		
+sym	crates/gen-spring-boot/src/contract_exceptions.rs	INT_TYPE	constant	private		
+sym	crates/gen-spring-boot/src/contract_exceptions.rs	LONG_TYPE	constant	private		
+sym	crates/gen-spring-boot/src/contract_exceptions.rs	PARAMS_MEMBER	constant	private		
+sym	crates/gen-spring-boot/src/contract_exceptions.rs	SERIAL_VERSION	constant	private		
+sym	crates/gen-spring-boot/src/contract_exceptions.rs	SERIAL_VERSION_VALUE	constant	private		
+sym	crates/gen-spring-boot/src/contract_exceptions.rs	STATUS_MEMBER	constant	private		
+sym	crates/gen-spring-boot/src/contract_exceptions.rs	SUPER_CALL	constant	private		
+sym	crates/gen-spring-boot/src/contract_exceptions.rs	abstract_accessor	function	private	3	
+sym	crates/gen-spring-boot/src/contract_exceptions.rs	constant_accessor	function	private	3	An accessor of the exception that answers one fixed value.
+sym	crates/gen-spring-boot/src/contract_exceptions.rs	contract_exception	function	pub	2	The final exception of the error `code`; `None` when the layout named no class for it or the contract does not declare it.
+sym	crates/gen-spring-boot/src/contract_exceptions.rs	contract_exception_base	function	pub		The abstract sealed base every contract exception extends, permitting the exception of each of `codes` that has a class.
+sym	crates/gen-spring-boot/src/contract_exceptions.rs	params_field	function	private	2	
+sym	crates/gen-spring-boot/src/contract_exceptions.rs	serial_version_constant	function	private	3	
+file	crates/gen-spring-boot/src/contract_table.rs	The api's contract table: the IR view of the kept operations, the declarations they read and the entry's settings, as JSON text the runti...
+sym	crates/gen-spring-boot/src/contract_table.rs	CHUNK_CHARACTERS	constant	private		A Java string constant holds at most 65535 UTF-8 bytes: a chunk of 8000 characters always fits.
+sym	crates/gen-spring-boot/src/contract_table.rs	CONTRACT_SCOPE	constant	private		
+sym	crates/gen-spring-boot/src/contract_table.rs	ContractTableSettings	struct	pub		The settings of a spring-boot entry the boundary reads, already validated.
+sym	crates/gen-spring-boot/src/contract_table.rs	DECLARATION_MEMBERS	constant	private		The declarations the boundary reads beside the kept operations and the schemas and enums they reach.
+sym	crates/gen-spring-boot/src/contract_table.rs	EXEMPT_IDEMPOTENCY	constant	private		
+sym	crates/gen-spring-boot/src/contract_table.rs	FRAMEWORK_DOCS_KEEP	constant	private		
+sym	crates/gen-spring-boot/src/contract_table.rs	HOOKS_OFF	constant	private		
+sym	crates/gen-spring-boot/src/contract_table.rs	STRICT_SCOPE	constant	private		Which app routes the framework-route check reads: those under the contract's base paths, or every one.
+sym	crates/gen-spring-boot/src/contract_table.rs	TOOLING_MEMBERS	constant	private		IR members only tooling reads; the boundary never does.
+sym	crates/gen-spring-boot/src/contract_table.rs	UNION_TAG_DERIVATION	constant	private		The one derived header param that is part of the request: it selects the body variant of a header-tagged union.
+sym	crates/gen-spring-boot/src/contract_table.rs	contract_table	function	private	3	
+sym	crates/gen-spring-boot/src/contract_table.rs	contract_table_type	function	pub		The contract table class of the api.
+sym	crates/gen-spring-boot/src/contract_table.rs	fingerprint_headers	function	pub	2	Per idempotent operation, the header params the author declared and a union tag, lower case: the only headers its fingerprint digests.
+sym	crates/gen-spring-boot/src/contract_table.rs	is_fingerprinted	function	private	2	
+sym	crates/gen-spring-boot/src/contract_table.rs	only_keys	function	private	3	The members of the object `key` of `ir` whose name is in `kept`.
+sym	crates/gen-spring-boot/src/contract_table.rs	settings_object	function	private	2	
+sym	crates/gen-spring-boot/src/contract_table.rs	without_tooling_members	function	private	2	
+file	crates/gen-spring-boot/src/framework_docs_file.rs	The properties file that turns springdoc's own document off under `frameworkDocs: off`.
+sym	crates/gen-spring-boot/src/framework_docs_file.rs	SPRINGDOC_API_DOCS_ENABLED	constant	private		
+sym	crates/gen-spring-boot/src/framework_docs_file.rs	framework_docs_file	function	pub(crate)		The properties file the app imports to switch springdoc's document off; none under `keep`.
+file	crates/gen-spring-boot/src/generate.rs	The spring-boot target's files for one api (`SpringBootTarget.generate`): its types, the endpoints interfaces, the composed annotations, ...
+sym	crates/gen-spring-boot/src/generate.rs	FRAMEWORK_ROUTES_KEY	constant	private		
+sym	crates/gen-spring-boot/src/generate.rs	HOOKS_KEY	constant	private		
+sym	crates/gen-spring-boot/src/generate.rs	HOOKS_OFF	constant	private		
+sym	crates/gen-spring-boot/src/generate.rs	JAVA_EXTENSION	constant	private		
+sym	crates/gen-spring-boot/src/generate.rs	PACKAGE_SEPARATOR	constant	private		
+sym	crates/gen-spring-boot/src/generate.rs	PATH_SEPARATOR	constant	private		
+sym	crates/gen-spring-boot/src/generate.rs	STRICT_SCOPE	constant	private		
+sym	crates/gen-spring-boot/src/generate.rs	api_types	function	private	2	The api's types: the redaction constant, the enums, the schema records, the exceptions, the authenticate requests, and each operation's i...
+sym	crates/gen-spring-boot/src/generate.rs	boot_check_json	function	private	2	The `bootCheck` artefact as the entry wrote it: `false`, or the checks it tunes.
+sym	crates/gen-spring-boot/src/generate.rs	boundary_types	function	private	2	The Spring placement of the api's boundary: its hook interfaces, contract table, binding, registration and Spring Security beans.
+sym	crates/gen-spring-boot/src/generate.rs	enum_types	function	private	2	
+sym	crates/gen-spring-boot/src/generate.rs	framework_routes_json	function	private	2	The allowed framework routes, each as the object the boundary reads.
+sym	crates/gen-spring-boot/src/generate.rs	generate_spring_boot	function	pub(crate)		Writes the files of the entry: one file per public type under its package directory, sorted by path.
+sym	crates/gen-spring-boot/src/generate.rs	path_of	function	private	2	`com.acme.Tasks` is `com/acme/Tasks.java`.
+sym	crates/gen-spring-boot/src/generate.rs	route_json	function	private	2	
+sym	crates/gen-spring-boot/src/generate.rs	schema_records	function	private	2	
+sym	crates/gen-spring-boot/src/generate.rs	table_settings	function	private	2	What the entry sets that the boundary reads from the contract table.
+file	crates/gen-spring-boot/src/handler_types.rs	The endpoints interface of each resource, and the composed annotation of each operation.
+sym	crates/gen-spring-boot/src/handler_types.rs	DOCUMENTED	constant	private		
+sym	crates/gen-spring-boot/src/handler_types.rs	ELEMENT_TYPE	constant	private		
+sym	crates/gen-spring-boot/src/handler_types.rs	ENDPOINTS_DOC	constant	private		
+sym	crates/gen-spring-boot/src/handler_types.rs	INPUT_PARAMETER	constant	private		
+sym	crates/gen-spring-boot/src/handler_types.rs	REQUEST_MAPPING	constant	private		
+sym	crates/gen-spring-boot/src/handler_types.rs	REQUEST_METHOD	constant	private		
+sym	crates/gen-spring-boot/src/handler_types.rs	RETENTION	constant	private		
+sym	crates/gen-spring-boot/src/handler_types.rs	RETENTION_POLICY	constant	private		
+sym	crates/gen-spring-boot/src/handler_types.rs	TARGET	constant	private		
+sym	crates/gen-spring-boot/src/handler_types.rs	access_kind	function	private	2	The access kind the boundary reads: a signed route is an identity route.
+sym	crates/gen-spring-boot/src/handler_types.rs	attribute_method	function	private	3	An annotation attribute of type `String` with its default.
+sym	crates/gen-spring-boot/src/handler_types.rs	composed_annotation	function	pub		The composed annotation of an operation: `@RequestMapping` with the method and the full contract path under `mount`, its variables positi...
+sym	crates/gen-spring-boot/src/handler_types.rs	endpoints_types	function	pub		The endpoints interface of each resource: one synchronous method per operation, taking its input record, returning its result and declari...
+sym	crates/gen-spring-boot/src/handler_types.rs	request_method	function	private	2	
+sym	crates/gen-spring-boot/src/handler_types.rs	thrown_errors	function	private	2	The exception class of each distinct error code the operation lists.
+file	crates/gen-spring-boot/src/hook_classes.rs	The classes of `seampact-hooks` the generated code names.
+sym	crates/gen-spring-boot/src/hook_classes.rs	AUTHENTICATE_HOOK	constant	pub		The hook an app implements to authenticate one identity.
+sym	crates/gen-spring-boot/src/hook_classes.rs	AUTHENTICATE_REQUEST	constant	pub		What an authenticate hook receives.
+sym	crates/gen-spring-boot/src/hook_classes.rs	AUTHENTICATE_RESULT	constant	pub		What an authenticate hook answers.
+sym	crates/gen-spring-boot/src/hook_classes.rs	OPERATION_REF	constant	pub		The operation a request runs.
+sym	crates/gen-spring-boot/src/hook_classes.rs	REQUEST_VIEW	constant	pub		The request as a hook sees it.
+sym	crates/gen-spring-boot/src/hook_classes.rs	SIGNED_REQUEST	constant	pub		The signature a signed identity's request carries, as the hook reads it.
+sym	crates/gen-spring-boot/src/hook_classes.rs	SIGNED_TEMPLATE_REQUEST	constant	pub		The signature the boundary parsed from a signed route's header.
+file	crates/gen-spring-boot/src/hook_types.rs	The hook interfaces of one api: the authenticate hook of each identity and the api's own interfaces of the runtime's hook types (`SpringR...
+sym	crates/gen-spring-boot/src/hook_types.rs	api_hook_type	function	private	4	
+sym	crates/gen-spring-boot/src/hook_types.rs	api_hook_types	function	pub		The api's own interfaces of the runtime's hook types: two apis share the runtime, so each boundary calls only the deciders, scope resolve...
+sym	crates/gen-spring-boot/src/hook_types.rs	authenticate_hook_type	function	private	2	
+sym	crates/gen-spring-boot/src/hook_types.rs	authenticate_hook_types	function	pub		The authenticate hook interface of each identity the kept operations read: the app's hook bean implements it, narrowed by the identity's ...
+file	crates/gen-spring-boot/src/input_rules_types.rs	The app input rules of one api (ADR 0028 section 4): one interface per operation with input, typed over the operation's input record, whi...
+sym	crates/gen-spring-boot/src/input_rules_types.rs	InputRulesMode	enum	pub		Whether the target writes the input rule interfaces: the transitional `inputRules` option, off until the TypeScript oracle is retired and...
+sym	crates/gen-spring-boot/src/input_rules_types.rs	RUNTIME_INPUT_RULES	constant	private		
+sym	crates/gen-spring-boot/src/input_rules_types.rs	input_rules_type	function	private	2	
+sym	crates/gen-spring-boot/src/input_rules_types.rs	input_rules_types	function	pub		The input rules interface of each operation with input: the app's bean implements it, and the boundary calls it at step 8b.
+file	crates/gen-spring-boot/src/java_declarations.rs	The small shapes every Spring builder writes: a public type, an annotation, a method.
+sym	crates/gen-spring-boot/src/java_declarations.rs	annotation	function	pub	3	An annotation of the class written `name`, with `arguments`.
+sym	crates/gen-spring-boot/src/java_declarations.rs	java_method	function	pub		A method with a visibility, modifiers, a return type and a body, and nothing else yet.
+sym	crates/gen-spring-boot/src/java_declarations.rs	member_annotation	function	pub		An annotation with a single member `member`, written with its name.
+sym	crates/gen-spring-boot/src/java_declarations.rs	override_annotation	function	pub		`@Override`.
+sym	crates/gen-spring-boot/src/java_declarations.rs	override_text_method	function	pub		`@Override public String <name>() { return "<text>"; }`.
+sym	crates/gen-spring-boot/src/java_declarations.rs	public_declaration	function	pub		A public type of `kind` named `name`, with no member yet.
+sym	crates/gen-spring-boot/src/java_declarations.rs	value_annotation	function	pub		An annotation with one member `value`, written without its name.
+file	crates/gen-spring-boot/src/java_file_names.rs	The names one generated Java file writes, and the file once its type is built.
+sym	crates/gen-spring-boot/src/java_file_names.rs	GeneratedType	struct	pub		One generated Java type: its qualified class name and the file that holds it.
+sym	crates/gen-spring-boot/src/java_file_names.rs	JavaFileNames	struct	pub		The class names of one file under construction: each class it names is written short and imported, as `JavaPoet` writes it, and the schem...
+sym	crates/gen-spring-boot/src/java_file_names.rs	JavaFileNames.enum_type	method	public		
+sym	crates/gen-spring-boot/src/java_file_names.rs	JavaFileNames.finish	method	pub		The file holding `declaration`, the top-level type of this file.
+sym	crates/gen-spring-boot/src/java_file_names.rs	JavaFileNames.layout	method	pub	8	The layout the classes are named by.
+sym	crates/gen-spring-boot/src/java_file_names.rs	JavaFileNames.mapped_type	method	public		A name with no package, such as `String`, is a builtin and is written as it is.
+sym	crates/gen-spring-boot/src/java_file_names.rs	JavaFileNames.name	method	pub	4	The name to write for the class `class_name`, imported when it needs one.
+sym	crates/gen-spring-boot/src/java_file_names.rs	JavaFileNames.new	method	pub		The names of the file of the top-level class `class_name`.
+sym	crates/gen-spring-boot/src/java_file_names.rs	JavaFileNames.qualified_class	method	pub		The fully qualified class `written` stands for in this file.
+sym	crates/gen-spring-boot/src/java_file_names.rs	JavaFileNames.schema_type	method	public		
+sym	crates/gen-spring-boot/src/java_file_names.rs	PACKAGE_SEPARATOR	constant	private		
+file	crates/gen-spring-boot/src/lib.rs	The `spring-boot` target: per api, the records of the schemas and operations, the sealed results, the exceptions, the endpoints interface...
+sym	crates/gen-spring-boot/src/lib.rs	access_params	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	artefact_switches	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	authenticate_requests	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	binding_type	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	boundary_bean	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	configuration_type	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	contract_exceptions	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	contract_table	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	framework_docs_file	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	generate	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	handler_types	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	hook_classes	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	hook_types	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	input_rules_types	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	java_declarations	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	java_file_names	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	member_names	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	operation_types	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	page_forms	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	refusal_code	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	response_headers_json	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	schema_types	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	security_types	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	spring_boot_options	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	spring_kept_forms	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	spring_layout	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	spring_paging	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	spring_pattern	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	springdoc	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	springdoc_forms	module	private		
+sym	crates/gen-spring-boot/src/lib.rs	target	module	private	2	
+file	crates/gen-spring-boot/src/member_names.rs	The member names of one record: each Java name once, a second one refused by name.
+sym	crates/gen-spring-boot/src/member_names.rs	COLLISION_FIX	constant	private		
+sym	crates/gen-spring-boot/src/member_names.rs	MemberNames	struct	pub		The member names a record has taken so far.
+sym	crates/gen-spring-boot/src/member_names.rs	MemberNames.claim	method	pub		The Java name of `wire_name` (or of its `code_name`) for the member found at `at`; `None` when the name yields no word or another member ...
+sym	crates/gen-spring-boot/src/member_names.rs	MemberNames.new	method	pub		An empty set of names for the record found at `owner`.
+file	crates/gen-spring-boot/src/operation_types.rs	The Java types of one operation: its input records, its sealed result and its typed error result.
+sym	crates/gen-spring-boot/src/operation_types.rs	BODY_COMPONENT	constant	private		
+sym	crates/gen-spring-boot/src/operation_types.rs	CREDENTIAL_DERIVATION_PREFIXES	constant	private		Header parameters that carry a credential or its CSRF companion: printed redacted, like the credentials record, as is a parameter of a se...
+sym	crates/gen-spring-boot/src/operation_types.rs	ETAG_DERIVATION	constant	pub		The derivation of the responses an `ETag` adds: no result arm of their own.
+sym	crates/gen-spring-boot/src/operation_types.rs	OperationTypes	struct	pub		The Java types of the operations of one api.
+sym	crates/gen-spring-boot/src/operation_types.rs	OperationTypes.errors_type	method	private	2	
+sym	crates/gen-spring-boot/src/operation_types.rs	OperationTypes.input_types	method	pub		The input record of `operation` found at `at`, and the path, query, headers and scopes records it holds when the operation declares them,...
+sym	crates/gen-spring-boot/src/operation_types.rs	OperationTypes.new	method	pub		The builder of the types of `layout`'s operations, asking `paging` for the paged ones.
+sym	crates/gen-spring-boot/src/operation_types.rs	OperationTypes.params_record	method	private	2	
+sym	crates/gen-spring-boot/src/operation_types.rs	OperationTypes.response_body	method	pub	2	The Java type of the body of `response`, the `body` of its result arm; `None` without a body or for a shape that has none.
+sym	crates/gen-spring-boot/src/operation_types.rs	OperationTypes.result_types	method	pub		The sealed result of `operation`: an arm per declared success status, then the typed error result, and the page record of a paged list, e...
+sym	crates/gen-spring-boot/src/operation_types.rs	OperationTypes.scopes_record	method	private	2	One component per scope the operation runs in, outermost first, each the scope its resolver answered.
+sym	crates/gen-spring-boot/src/operation_types.rs	PARAMS_COMPONENT	constant	private		
+sym	crates/gen-spring-boot/src/operation_types.rs	PRINCIPAL_COMPONENT	constant	private		
+sym	crates/gen-spring-boot/src/operation_types.rs	SCOPES_COMPONENT	constant	private		
+sym	crates/gen-spring-boot/src/operation_types.rs	SCOPE_INJECTION_PREFIX	constant	private		
+sym	crates/gen-spring-boot/src/operation_types.rs	STATUS_ARM_PREFIX	constant	private		
+sym	crates/gen-spring-boot/src/operation_types.rs	WILDCARD	constant	private		
+sym	crates/gen-spring-boot/src/operation_types.rs	generic	function	private	5	
+sym	crates/gen-spring-boot/src/operation_types.rs	is_etag_response	function	private	2	
+sym	crates/gen-spring-boot/src/operation_types.rs	nested_record	function	private	3	A record nested in the sealed interface `outer`, implementing it.
+sym	crates/gen-spring-boot/src/operation_types.rs	nullability_presence	function	private	3	
+sym	crates/gen-spring-boot/src/operation_types.rs	page_item_type	function	pub	4	The type of an item of a list, a table or a page: its member type, a primitive boxed.
+sym	crates/gen-spring-boot/src/operation_types.rs	param_components	function	private	2	
+sym	crates/gen-spring-boot/src/operation_types.rs	validated_reference	function	private	2	A required, validated reference to the record `class`, written through `names`.
+file	crates/gen-spring-boot/src/page_forms.rs	What the operation types ask of the paging styles, which the target's paging module answers.
+sym	crates/gen-spring-boot/src/page_forms.rs	PAGEABLE_COMPONENT	constant	pub		The input component that carries the Spring Data `Pageable`, and its injection id.
+sym	crates/gen-spring-boot/src/page_forms.rs	PageForms	interface	pub		The paging decisions an operation's types depend on: the `springPage` style hands the handler a Spring Data `Pageable` and takes a `Page`...
+sym	crates/gen-spring-boot/src/page_forms.rs	PageForms.is_spring_page_list	method	public		Whether `operation` is a list paged by the `springPage` style.
+sym	crates/gen-spring-boot/src/page_forms.rs	PageForms.page_record	method	public		The page record of the list `operation` whose page response is `response`, `None` for a `springPage` list or an operation with no paging ...
+file	crates/gen-spring-boot/src/refusal_code.rs	The literal refusal codes of the Spring Boot target that no other target answers.
+sym	crates/gen-spring-boot/src/refusal_code.rs	ALL	constant	pub		Every code of this module, in declaration order.
+sym	crates/gen-spring-boot/src/refusal_code.rs	OPTIONS_PACKAGE_INVALID	constant	pub		The `package` option is not a Java package name.
+sym	crates/gen-spring-boot/src/refusal_code.rs	OPTIONS_PACKAGE_MISSING	constant	pub		The `package` option is missing.
+sym	crates/gen-spring-boot/src/refusal_code.rs	OPTIONS_SPRING_SECURITY_INVALID	constant	pub		The `springSecurity` option is neither a flag nor `{ matchers: flag }`.
+file	crates/gen-spring-boot/src/response_headers_json.rs	The response headers the boundary writes, as the JSON object of the contract table (`ResponseHeaderEntries.toJson`).
+sym	crates/gen-spring-boot/src/response_headers_json.rs	response_headers_json	function	pub		The headers of each kept operation's responses: operation id, then status, then the entries.
+sym	crates/gen-spring-boot/src/response_headers_json.rs	statuses_json	function	private	2	
+file	crates/gen-spring-boot/src/schema_types.rs	The records of the object schemas, the enums and the redaction constant of one api.
+sym	crates/gen-spring-boot/src/schema_types.rs	NON_ABSENT	constant	private		
+sym	crates/gen-spring-boot/src/schema_types.rs	REDACTED_CONSTANT	constant	private		
+sym	crates/gen-spring-boot/src/schema_types.rs	REDACTED_TEXT	constant	private		
+sym	crates/gen-spring-boot/src/schema_types.rs	enum_type	function	pub		An enum per enum declaration, each constant carrying its wire value.
+sym	crates/gen-spring-boot/src/schema_types.rs	generated_record	function	pub	2	A public record with the canonical constructor of `components` and its redacted `toString()`.
+sym	crates/gen-spring-boot/src/schema_types.rs	object_record	function	pub		A final record per object schema, its members in declaration order, sensitive ones redacted.
+sym	crates/gen-spring-boot/src/schema_types.rs	redaction_type	function	pub		The api's redaction constant: `seampact-hooks`'s own is package-private.
+file	crates/gen-spring-boot/src/security_types.rs	The api's Spring Security beans, in classes of their own so an app without Spring Security never compiles against them.
+sym	crates/gen-spring-boot/src/security_types.rs	BEAN	constant	private		
+sym	crates/gen-spring-boot/src/security_types.rs	BOUNDARY_CLASS	constant	private		
+sym	crates/gen-spring-boot/src/security_types.rs	BOUNDARY_PARAMETER	constant	private		
+sym	crates/gen-spring-boot/src/security_types.rs	CONFIGURATION	constant	private		
+sym	crates/gen-spring-boot/src/security_types.rs	CUSTOMIZER	constant	private		
+sym	crates/gen-spring-boot/src/security_types.rs	HTTP_SECURITY	constant	private		
+sym	crates/gen-spring-boot/src/security_types.rs	MatcherKind	enum	private		The access kinds a matcher groups, in the order the matchers class declares them.
+sym	crates/gen-spring-boot/src/security_types.rs	MatcherKind.ALL	constant	private		
+sym	crates/gen-spring-boot/src/security_types.rs	MatcherKind.description	method	private		
+sym	crates/gen-spring-boot/src/security_types.rs	MatcherKind.member	method	private		
+sym	crates/gen-spring-boot/src/security_types.rs	OPERATIONS_METHOD	constant	private		
+sym	crates/gen-spring-boot/src/security_types.rs	OPERATION_IDS_PARAMETER	constant	private		
+sym	crates/gen-spring-boot/src/security_types.rs	ORDER	constant	private		
+sym	crates/gen-spring-boot/src/security_types.rs	ORDERED	constant	private		
+sym	crates/gen-spring-boot/src/security_types.rs	QUALIFIER	constant	private		
+sym	crates/gen-spring-boot/src/security_types.rs	REQUEST_MATCHER	constant	private		
+sym	crates/gen-spring-boot/src/security_types.rs	SECURITY_REFUSALS	constant	pub		The runtime class answering Spring Security's refusals, named only by the Spring Security beans.
+sym	crates/gen-spring-boot/src/security_types.rs	SpringSecurityMode	enum	pub		How much of Spring Security the target generates.
+sym	crates/gen-spring-boot/src/security_types.rs	bean_method	function	private	3	A public bean method named `name` that returns `returns`.
+sym	crates/gen-spring-boot/src/security_types.rs	customizer_bean	function	private	2	Permits the public, optional-auth and signed routes in every chain, before the app's own rules.
+sym	crates/gen-spring-boot/src/security_types.rs	matcher_kinds_of	function	private	2	
+sym	crates/gen-spring-boot/src/security_types.rs	matchers_type	function	private	2	Each kind matches by the operation the boundary filter matched, its most specific route, so a template of one kind never covers a literal...
+sym	crates/gen-spring-boot/src/security_types.rs	operation_ids_of	function	private	2	The ids of the kept operations whose access is of `kind`, in operation order.
+sym	crates/gen-spring-boot/src/security_types.rs	operations_method	function	private	2	`request -> boundary.operationIdOf(request).filter(operationIds::contains).isPresent()`.
+sym	crates/gen-spring-boot/src/security_types.rs	security_configuration_class	function	pub		The Spring Security configuration class of the api, imported by its boundary configuration.
+sym	crates/gen-spring-boot/src/security_types.rs	security_configuration_type	function	private	2	
+sym	crates/gen-spring-boot/src/security_types.rs	security_matchers_class	function	pub		The class of the request matchers of the api.
+sym	crates/gen-spring-boot/src/security_types.rs	security_types	function	pub		The api's Spring Security beans: the request matchers per access kind, the refusals in the api's format, and with `OnWithMatchers` the cu...
+file	crates/gen-spring-boot/src/spring_boot_options.rs	The options of a spring-boot target entry (`SpringBootOptions.kt`, ADR 0022 "Options and registration").
+sym	crates/gen-spring-boot/src/spring_boot_options.rs	BODY_VALIDATION_KEY	constant	private		
+sym	crates/gen-spring-boot/src/spring_boot_options.rs	CATCH_ALL_KEY	constant	private		
+sym	crates/gen-spring-boot/src/spring_boot_options.rs	DEFAULT_INDENT_SPACES	constant	pub		The number of spaces of one indentation level when the entry leaves `indent` out.
+sym	crates/gen-spring-boot/src/spring_boot_options.rs	FRAMEWORK_ETAG_KEY	constant	private		
+sym	crates/gen-spring-boot/src/spring_boot_options.rs	FRAMEWORK_ETAG_OPTION	constant	private		
+sym	crates/gen-spring-boot/src/spring_boot_options.rs	HANDLERS_KEY	constant	private		
+sym	crates/gen-spring-boot/src/spring_boot_options.rs	INDENT_INVALID_CODE	constant	private		
+sym	crates/gen-spring-boot/src/spring_boot_options.rs	INDENT_KEY	constant	private		
+sym	crates/gen-spring-boot/src/spring_boot_options.rs	INPUT_RULES_KEY	constant	private		
+sym	crates/gen-spring-boot/src/spring_boot_options.rs	JAVA_RESERVED_WORDS	constant	private		The words `SourceVersion.isName` refuses at release 21: keywords and the three literals.
+sym	crates/gen-spring-boot/src/spring_boot_options.rs	KNOWN_KEYS	constant	private		The keys the target knows, in the order its refusal lists them.
+sym	crates/gen-spring-boot/src/spring_boot_options.rs	LAYOUT_KEY	constant	private		
+sym	crates/gen-spring-boot/src/spring_boot_options.rs	MATCHERS_KEY	constant	private		
+sym	crates/gen-spring-boot/src/spring_boot_options.rs	NAMING_KEYS	constant	private		
+sym	crates/gen-spring-boot/src/spring_boot_options.rs	PACKAGE_KEY	constant	private		
+sym	crates/gen-spring-boot/src/spring_boot_options.rs	PER_RESOURCE	constant	private		
+sym	crates/gen-spring-boot/src/spring_boot_options.rs	RESPONSES_KEY	constant	private		
+sym	crates/gen-spring-boot/src/spring_boot_options.rs	RESPONSES_OPTION	constant	private		
+sym	crates/gen-spring-boot/src/spring_boot_options.rs	SPRING_SECURITY_KEY	constant	private		
+sym	crates/gen-spring-boot/src/spring_boot_options.rs	SpringBootOptions	struct	pub	2	The options of a spring-boot target entry, validated.
+sym	crates/gen-spring-boot/src/spring_boot_options.rs	is_java_package_name	function	private	2	`SourceVersion.isName`: dot-separated identifiers, none a keyword or a literal.
+sym	crates/gen-spring-boot/src/spring_boot_options.rs	parse_spring_boot_options	function	pub(crate)		The options of a spring-boot target entry (`SpringBootOptions.parse`).
+sym	crates/gen-spring-boot/src/spring_boot_options.rs	read_input_rules	function	private	2	
+sym	crates/gen-spring-boot/src/spring_boot_options.rs	read_package	function	private	2	
+sym	crates/gen-spring-boot/src/spring_boot_options.rs	read_spring_security	function	private	2	
+sym	crates/gen-spring-boot/src/spring_boot_options.rs	refuse_unknown_keys	function	private	2	
+sym	crates/gen-spring-boot/src/spring_boot_options.rs	refuse_unsupported	function	private	4	
+sym	crates/gen-spring-boot/src/spring_boot_options.rs	refuse_unsupported_keys	function	private	2	
+file	crates/gen-spring-boot/src/spring_kept_forms.rs	The kept forms of the shared plan, completed as the Spring target reads them (`KeptForms.kt`).
+sym	crates/gen-spring-boot/src/spring_kept_forms.rs	spring_kept_forms	function	pub		`kept` with its errors in declaration order and the principal schemas among its objects.
+file	crates/gen-spring-boot/src/spring_layout.rs	Every Java class name the target writes for one api, each claimed once.
+sym	crates/gen-spring-boot/src/spring_layout.rs	AUTHENTICATE_SEGMENT	constant	private		
+sym	crates/gen-spring-boot/src/spring_layout.rs	ApiClasses	struct	pub		The classes named after the api itself, all fully qualified.
+sym	crates/gen-spring-boot/src/spring_layout.rs	CREDENTIALS_SEGMENT	constant	private		
+sym	crates/gen-spring-boot/src/spring_layout.rs	HOOK_SEGMENT	constant	private		
+sym	crates/gen-spring-boot/src/spring_layout.rs	INPUT_SEGMENT	constant	private		
+sym	crates/gen-spring-boot/src/spring_layout.rs	IdentityRequestClasses	struct	pub		The classes of one identity's authenticate request.
+sym	crates/gen-spring-boot/src/spring_layout.rs	OperationClasses	struct	pub		The classes of one operation, fully qualified; the input parts exist when the operation declares them.
+sym	crates/gen-spring-boot/src/spring_layout.rs	PAGE_SEGMENT	constant	private		
+sym	crates/gen-spring-boot/src/spring_layout.rs	Packages	struct	pub		The three packages of one api's classes.
+sym	crates/gen-spring-boot/src/spring_layout.rs	REQUEST_SEGMENT	constant	private		
+sym	crates/gen-spring-boot/src/spring_layout.rs	RESULT_SEGMENT	constant	private		
+sym	crates/gen-spring-boot/src/spring_layout.rs	RULES_SEGMENT	constant	private		
+sym	crates/gen-spring-boot/src/spring_layout.rs	RUNTIME_PACKAGE	constant	pub		The package of the classes of `seampact-spring-runtime`, which the generated code imports.
+sym	crates/gen-spring-boot/src/spring_layout.rs	SCHEMAS_PACKAGE_SEGMENT	constant	private		
+sym	crates/gen-spring-boot/src/spring_layout.rs	SCOPES_SEGMENT	constant	private		
+sym	crates/gen-spring-boot/src/spring_layout.rs	SPRING_PACKAGE_SEGMENT	constant	private		
+sym	crates/gen-spring-boot/src/spring_layout.rs	SpringLayout	struct	pub		The Java class of each schema, enum, error, operation part and identity of one api, with every class name claimed once (ADR 0022 "Placeme...
+sym	crates/gen-spring-boot/src/spring_layout.rs	SpringLayout.api_classes	method	pub	4	The classes named after the api.
+sym	crates/gen-spring-boot/src/spring_layout.rs	SpringLayout.api_type_name	method	pub	5	The Java identifier of the api's name, the prefix of its own classes.
+sym	crates/gen-spring-boot/src/spring_layout.rs	SpringLayout.claim	method	private	2	
+sym	crates/gen-spring-boot/src/spring_layout.rs	SpringLayout.claim_api_classes	method	private	2	
+sym	crates/gen-spring-boot/src/spring_layout.rs	SpringLayout.claim_enums	method	private	2	
+sym	crates/gen-spring-boot/src/spring_layout.rs	SpringLayout.claim_errors	method	private	2	
+sym	crates/gen-spring-boot/src/spring_layout.rs	SpringLayout.claim_identities	method	private	2	Each identity a kept operation reads, in the order the operations first read it.
+sym	crates/gen-spring-boot/src/spring_layout.rs	SpringLayout.claim_input_rules	method	pub	2	Claims the input rules interface of each kept operation that takes input: written only under the `inputRules` option, so a name it takes ...
+sym	crates/gen-spring-boot/src/spring_layout.rs	SpringLayout.claim_objects	method	private	2	
+sym	crates/gen-spring-boot/src/spring_layout.rs	SpringLayout.claim_operations	method	private	2	
+sym	crates/gen-spring-boot/src/spring_layout.rs	SpringLayout.enum_class	method	pub		The class of the enum `enum_id`.
+sym	crates/gen-spring-boot/src/spring_layout.rs	SpringLayout.error_arm	method	pub		The name of the error `code`'s arm in an operation's typed error result.
+sym	crates/gen-spring-boot/src/spring_layout.rs	SpringLayout.error_class	method	pub		The exception class of the error `code`.
+sym	crates/gen-spring-boot/src/spring_layout.rs	SpringLayout.identities	method	pub	2	The identities the kept operations read with their classes, in the order the operations first read them.
+sym	crates/gen-spring-boot/src/spring_layout.rs	SpringLayout.identity	method	pub	4	The authenticate request classes of the identity `identity_id`.
+sym	crates/gen-spring-boot/src/spring_layout.rs	SpringLayout.input_rules_classes	method	pub	3	The input rules interface of each operation with input, once [`Self::claim_input_rules`] ran, in operation order.
+sym	crates/gen-spring-boot/src/spring_layout.rs	SpringLayout.ir	method	pub	6	The contract the layout names.
+sym	crates/gen-spring-boot/src/spring_layout.rs	SpringLayout.kept	method	pub	6	The forms the generation keeps.
+sym	crates/gen-spring-boot/src/spring_layout.rs	SpringLayout.new	method	pub		The layout of the kept forms of `ir` under the package `package_name`.
+sym	crates/gen-spring-boot/src/spring_layout.rs	SpringLayout.operation	method	pub	7	The classes of the operation `operation_id`, `None` for one whose names were refused.
+sym	crates/gen-spring-boot/src/spring_layout.rs	SpringLayout.operation_classes_of	method	private	2	
+sym	crates/gen-spring-boot/src/spring_layout.rs	SpringLayout.packages	method	pub	7	The packages of the api's classes.
+sym	crates/gen-spring-boot/src/spring_layout.rs	SpringLayout.principal_class	method	pub		The class of an identity's principal schema; `None` for an identity whose principal is not one schema.
+sym	crates/gen-spring-boot/src/spring_layout.rs	SpringLayout.schema_class	method	pub		The class of the object schema `schema_id`.
+sym	crates/gen-spring-boot/src/spring_layout.rs	api_classes_of	function	private	2	
+sym	crates/gen-spring-boot/src/spring_layout.rs	claimed_types_of	function	private	2	The types of an operation whose names must be its own: the optional page and scopes only when it has them.
+sym	crates/gen-spring-boot/src/spring_layout.rs	identity_request_classes	function	private	2	
+sym	crates/gen-spring-boot/src/spring_layout.rs	in_package	function	private	11	
+sym	crates/gen-spring-boot/src/spring_layout.rs	runtime_class	function	pub		A class of `seampact-spring-runtime`, which the generated code imports.
+sym	crates/gen-spring-boot/src/spring_layout.rs	schema_role_class	function	private	4	A schema-role name made of `segments` and more words, in `package`.
+sym	crates/gen-spring-boot/src/spring_layout.rs	takes_input	function	private	2	An operation with a parameter or a body: the rest has nothing for a rule to read.
+file	crates/gen-spring-boot/src/spring_paging.rs	The paging forms of the spring-boot target (`PagingForms.kt`): the `springPage` lists of `@seampact/pack-spring`, which take Spring Data'...
+sym	crates/gen-spring-boot/src/spring_paging.rs	BOOLEAN	constant	private		
+sym	crates/gen-spring-boot/src/spring_paging.rs	ITEMS_MEMBER	constant	private		
+sym	crates/gen-spring-boot/src/spring_paging.rs	LIST	constant	private		
+sym	crates/gen-spring-boot/src/spring_paging.rs	LONG	constant	private		
+sym	crates/gen-spring-boot/src/spring_paging.rs	SPRING_PACK_NAME	constant	private		
+sym	crates/gen-spring-boot/src/spring_paging.rs	SPRING_PAGE_STYLE	constant	private		
+sym	crates/gen-spring-boot/src/spring_paging.rs	SpringPaging	struct	pub		The paging decisions of the spring-boot target over the api's IR.
+sym	crates/gen-spring-boot/src/spring_paging.rs	SpringPaging.check_spring_sort_keys	method	pub		Refuses a sort key of a `springPage` list that yields no Java member name (`checkSpringSortKeys`).
+sym	crates/gen-spring-boot/src/spring_paging.rs	SpringPaging.is_spring_page_list	method	public	3	`isSpringPageList`.
+sym	crates/gen-spring-boot/src/spring_paging.rs	SpringPaging.new	method	pub		The paging decisions over `ir`.
+sym	crates/gen-spring-boot/src/spring_paging.rs	SpringPaging.page_item_schema	method	private	2	The object schema of the item a page response carries.
+sym	crates/gen-spring-boot/src/spring_paging.rs	SpringPaging.page_record	method	public		`pageRecord`: the items, then the members the style asks for beside them.
+sym	crates/gen-spring-boot/src/spring_paging.rs	SpringPaging.spring_page_lists	method	pub	2	The kept operations that are `springPage` lists, in the IR's order.
+sym	crates/gen-spring-boot/src/spring_paging.rs	SpringPaging.spring_sort_properties	method	pub		The Java member each sort key of a `springPage` list names, the property Spring Data sorts the entity by: the item's member of that wire ...
+sym	crates/gen-spring-boot/src/spring_paging.rs	SpringPaging.uses_spring_pages	method	pub		Whether any kept operation of the api is a `springPage` list, so the Spring Data bridge is generated (`usesSpringPages`).
+file	crates/gen-spring-boot/src/spring_pattern.rs	The `PathPatternParser` pattern of a contract path, and the paths it refuses.
+sym	crates/gen-spring-boot/src/spring_pattern.rs	DELETE	constant	private		
+sym	crates/gen-spring-boot/src/spring_pattern.rs	ENCODED_PUNCTUATION	constant	private		Characters a client percent-encodes in a path besides controls, space and every character above ASCII.
+sym	crates/gen-spring-boot/src/spring_pattern.rs	ENCODED_SEGMENT_FIX	constant	private		
+sym	crates/gen-spring-boot/src/spring_pattern.rs	LAST_CONTROL_OR_SPACE	constant	private		
+sym	crates/gen-spring-boot/src/spring_pattern.rs	PATTERN_WILDCARD	constant	private		
+sym	crates/gen-spring-boot/src/spring_pattern.rs	PLACEHOLDER_END	constant	private		
+sym	crates/gen-spring-boot/src/spring_pattern.rs	PLACEHOLDER_START	constant	private		
+sym	crates/gen-spring-boot/src/spring_pattern.rs	PathRefusal	struct	private		
+sym	crates/gen-spring-boot/src/spring_pattern.rs	SEGMENT_SEPARATOR	constant	private		
+sym	crates/gen-spring-boot/src/spring_pattern.rs	SYNTAX_SEGMENT_FIX	constant	private		
+sym	crates/gen-spring-boot/src/spring_pattern.rs	holds_placeholder_text	function	private	2	Whether a `{` is followed by at least one character, none of them a brace, then a `}`.
+sym	crates/gen-spring-boot/src/spring_pattern.rs	is_percent_encoded	function	private	2	
+sym	crates/gen-spring-boot/src/spring_pattern.rs	is_placeholder	function	private	2	A whole segment of one `{name}`.
+sym	crates/gen-spring-boot/src/spring_pattern.rs	refusal_of	function	private	2	
+sym	crates/gen-spring-boot/src/spring_pattern.rs	spring_pattern	function	pub		The pattern of `path`: each `{name}` segment becomes `{p1}`, `{p2}`...
+sym	crates/gen-spring-boot/src/spring_pattern.rs	with_controls_escaped	function	private	2	A control character is printed as `\u0007`, never raw, since the CLI prints the message as is.
+file	crates/gen-spring-boot/src/springdoc.rs	The springdoc annotations of the endpoints interfaces, written when the entry switches the `nativeDocs` artefact on.
+sym	crates/gen-spring-boot/src/springdoc.rs	BodySchema	enum	private		What springdoc's annotations name of a response body, with every class fully qualified.
+sym	crates/gen-spring-boot/src/springdoc.rs	CLASS_LITERAL	constant	private		
+sym	crates/gen-spring-boot/src/springdoc.rs	JAVA_PRIMITIVES	constant	private		
+sym	crates/gen-spring-boot/src/springdoc.rs	NATIVE_DOCS_BODY_FORM	constant	private		
+sym	crates/gen-spring-boot/src/springdoc.rs	OBJECT_SCHEMA_TYPE	constant	private		The OpenAPI type of a table body, whose values the additional properties schema names.
+sym	crates/gen-spring-boot/src/springdoc.rs	SWAGGER_API_RESPONSE	constant	private		
+sym	crates/gen-spring-boot/src/springdoc.rs	SWAGGER_ARRAY_SCHEMA	constant	private		
+sym	crates/gen-spring-boot/src/springdoc.rs	SWAGGER_CONTENT	constant	private		
+sym	crates/gen-spring-boot/src/springdoc.rs	SWAGGER_OPERATION	constant	private		
+sym	crates/gen-spring-boot/src/springdoc.rs	SWAGGER_PARAMETER	constant	private		
+sym	crates/gen-spring-boot/src/springdoc.rs	SWAGGER_SCHEMA	constant	private		
+sym	crates/gen-spring-boot/src/springdoc.rs	Springdoc	struct	pub		The springdoc annotations: `@Operation` with one `@ApiResponse` per declared success, and `@Parameter(hidden = true)` on the handler's in...
+sym	crates/gen-spring-boot/src/springdoc.rs	Springdoc.hidden_input_annotation	method	public		
+sym	crates/gen-spring-boot/src/springdoc.rs	Springdoc.operation_annotation	method	public		
+sym	crates/gen-spring-boot/src/springdoc.rs	api_response	function	private	2	
+sym	crates/gen-spring-boot/src/springdoc.rs	bare_type	function	private	4	The type without its annotations; a nullable Java type is the type itself.
+sym	crates/gen-spring-boot/src/springdoc.rs	body_schema	function	private	2	The schema of `body`, typed through `scratch`, a copy of the file's names.
+sym	crates/gen-spring-boot/src/springdoc.rs	class_literal	function	private	2	`Class.class`, the class written through `names`; a name with no package, `String`, as it is.
+sym	crates/gen-spring-boot/src/springdoc.rs	distinct_status_responses	function	private	2	The first response of each distinct status, with its index in the operation.
+sym	crates/gen-spring-boot/src/springdoc.rs	implementation_schema	function	private	3	
+sym	crates/gen-spring-boot/src/springdoc.rs	is_class	function	private	3	Whether `written` is how this file writes the class `qualified`: its short name when it was imported, else the qualified name.
+sym	crates/gen-spring-boot/src/springdoc.rs	is_primitive	function	private	2	
+sym	crates/gen-spring-boot/src/springdoc.rs	named_class	function	private	3	The qualified class a written name stands for; `None` for a primitive.
+sym	crates/gen-spring-boot/src/springdoc.rs	plain_name	function	private	2	The written name of a type with no type argument.
+sym	crates/gen-spring-boot/src/springdoc.rs	qualified_type_text	function	private	2	The type as 1.x names it in a refusal: every class fully qualified, no annotation.
+sym	crates/gen-spring-boot/src/springdoc.rs	responses_argument	function	private	2	The `responses` member: nothing for none, the annotation alone for one, braces for several.
+sym	crates/gen-spring-boot/src/springdoc.rs	springdoc_content	function	private	2	An empty `@Content` documents a response without a body; `None` when the annotations cannot name the body's type.
+file	crates/gen-spring-boot/src/springdoc_forms.rs	What the endpoints interfaces ask of the native documentation, which the target's springdoc module answers.
+sym	crates/gen-spring-boot/src/springdoc_forms.rs	SpringdocForms	interface	pub		The springdoc annotations of an endpoints method, written when the entry asks for native docs.
+sym	crates/gen-spring-boot/src/springdoc_forms.rs	SpringdocForms.hidden_input_annotation	method	public		The annotation that hides the input parameter from the documentation.
+sym	crates/gen-spring-boot/src/springdoc_forms.rs	SpringdocForms.operation_annotation	method	public		The `@Operation` annotation of the handler method of `operation`, found at `at`; the bodies of its responses are typed through `operation...
+file	crates/gen-spring-boot/src/target.rs	The `spring-boot` target as the registry holds it: the only Java target, so one `static` over the base metadata and no library.
+sym	crates/gen-spring-boot/src/target.rs	BOOT_CHECKS	constant	private		The boot checks the target generates that its app config entry may tune.
+sym	crates/gen-spring-boot/src/target.rs	COMPATIBILITY_PACKAGE	constant	private		The Maven coordinates of the target's record in the compatibility data.
+sym	crates/gen-spring-boot/src/target.rs	KINDS	constant	private		The declaration kinds the target reads.
+sym	crates/gen-spring-boot/src/target.rs	RELEASES	constant	pub		The forms the target does not generate yet, with what they wait for; every other pending form is generated by this release.
+sym	crates/gen-spring-boot/src/target.rs	SPRING_BOOT	variable	pub		The Spring Boot target, the instance the registry holds.
+sym	crates/gen-spring-boot/src/target.rs	SPRING_BOOT_ID	constant	pub		The target's short id.
+sym	crates/gen-spring-boot/src/target.rs	SPRING_BOOT_METADATA	constant	private		
+sym	crates/gen-spring-boot/src/target.rs	SpringBootServer	struct	pub		The Spring Boot server target: it reads the IR alone, writes one class per file under its package directory, and consumes and provides no...
+sym	crates/gen-spring-boot/src/target.rs	SpringBootServer.Options	typedef	public		
+sym	crates/gen-spring-boot/src/target.rs	SpringBootServer.generate	method	public	3	
+sym	crates/gen-spring-boot/src/target.rs	SpringBootServer.metadata	method	public	2	
+sym	crates/gen-spring-boot/src/target.rs	SpringBootServer.parse_options	method	public		
+sym	crates/gen-spring-boot/src/target.rs	later	function	private		

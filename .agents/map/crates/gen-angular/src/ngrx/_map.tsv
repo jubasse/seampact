@@ -1,0 +1,32 @@
+dir	crates/gen-angular/src/ngrx		
+file	crates/gen-angular/src/ngrx/call_flows.rs	The call flows `state: ngrx` and `state: ngrx-signals` share: one call as an observable of its success or failure, the latest read per re...
+sym	crates/gen-angular/src/ngrx/call_flows.rs	ACTION_KEY_HELPER	constant	private		The name the action key helper is declared under; no operation's generated name can take it.
+sym	crates/gen-angular/src/ngrx/call_flows.rs	ACTION_KEY_RUNTIME_IMPORT	constant	pub		The runtime import the action key helper needs, aliased so that no generated `with<Op>` takes its name.
+sym	crates/gen-angular/src/ngrx/call_flows.rs	ACTION_KEY_TYPE	constant	private		
+sym	crates/gen-angular/src/ngrx/call_flows.rs	LATEST_READ_RXJS_NAMES	constant	pub		The rxjs names `LATEST_READ_SOURCE` and `OUTCOME_SOURCE` need.
+sym	crates/gen-angular/src/ngrx/call_flows.rs	LATEST_READ_SOURCE	constant	pub		Per request key, the latest read wins.
+sym	crates/gen-angular/src/ngrx/call_flows.rs	NAME_ROLE	constant	pub		The name role the generated pascal-case names derive under.
+sym	crates/gen-angular/src/ngrx/call_flows.rs	OUTCOME_SOURCE	constant	pub		The success or failure of one call; an error never leaves the stream.
+sym	crates/gen-angular/src/ngrx/call_flows.rs	StateImports	struct	pub		The specifiers the state modules import the service, the queries module and the runtime from.
+sym	crates/gen-angular/src/ngrx/call_flows.rs	WriteSendNames	struct	pub		The parameters of a write's send, and the expressions it reads its request, call options and attempt from.
+sym	crates/gen-angular/src/ngrx/call_flows.rs	action_key_of	function	pub		The header whose key a write action may give, when the operation has an idempotency header.
+sym	crates/gen-angular/src/ngrx/call_flows.rs	action_key_source	function	pub		The request with the idempotency key a write action gives; without one, the service draws a key per action.
+sym	crates/gen-angular/src/ngrx/call_flows.rs	call_options_type	function	pub		The call options type of an operation, with the action key when it has one.
+sym	crates/gen-angular/src/ngrx/call_flows.rs	call_parameter_source	function	pub		The `call` parameter of an action or a method, required when the client requires a timeout.
+sym	crates/gen-angular/src/ngrx/call_flows.rs	pascal_identifier_of	function	pub		The `PascalCase` identifier of `written` under the generated names' role.
+sym	crates/gen-angular/src/ngrx/call_flows.rs	read_key_expression	function	pub		The key a read is grouped by: its request, without the headers the client fills.
+sym	crates/gen-angular/src/ngrx/call_flows.rs	write_send_source	function	pub		A write's send, a function of `names.parameters`, through the service's mutation fetcher with the attempt, so each attempt sends one idem...
+file	crates/gen-angular/src/ngrx/ngrx_module.rs	The `ngrx.ts` of one api for `state: ngrx`: per resource an `NgRx` action group, with per operation the action that asks for the call, it...
+sym	crates/gen-angular/src/ngrx/ngrx_module.rs	ACTIONS_SUFFIX	constant	private		
+sym	crates/gen-angular/src/ngrx/ngrx_module.rs	ActionGroup	struct	private		The action group of one resource, or of the api's operations that have none.
+sym	crates/gen-angular/src/ngrx/ngrx_module.rs	NGRX_MODULE	constant	pub		The module name of the `NgRx` file.
+sym	crates/gen-angular/src/ngrx/ngrx_module.rs	action_group_source	function	private	2	
+sym	crates/gen-angular/src/ngrx/ngrx_module.rs	action_groups_of	function	private	3	
+sym	crates/gen-angular/src/ngrx/ngrx_module.rs	effect_source	function	private	2	
+sym	crates/gen-angular/src/ngrx/ngrx_module.rs	event_names_of	function	private	2	
+sym	crates/gen-angular/src/ngrx/ngrx_module.rs	located_on	function	private	3	
+sym	crates/gen-angular/src/ngrx/ngrx_module.rs	ngrx_module_source	function	pub		The source of `ngrx.ts`.
+sym	crates/gen-angular/src/ngrx/ngrx_module.rs	read_flow_source	function	private	2	
+sym	crates/gen-angular/src/ngrx/ngrx_module.rs	refuse_action_group_collisions	function	pub		A refusal per action group that would take the name of another, as two resources spelt apart can, and per event name taken twice in one g...
+sym	crates/gen-angular/src/ngrx/ngrx_module.rs	refuse_event_collisions	function	private	2	
+sym	crates/gen-angular/src/ngrx/ngrx_module.rs	write_flow_source	function	private	2	

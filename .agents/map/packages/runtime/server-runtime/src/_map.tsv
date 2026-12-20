@@ -1,0 +1,1030 @@
+dir	packages/runtime/server-runtime/src		The shared runtime of the generated Node and Web-standard...
+file	packages/runtime/server-runtime/src/access-checks.ts	Steps 2 to 5 of the check order (ADR 0012): authenticate with the principal validated against its schema, scopes outermost first with eac...
+sym	packages/runtime/server-runtime/src/access-checks.ts	AccessGrant	interface	export		The caller once steps 2 to 5 passed: the principal (null when anonymous), the resolved scopes, and the request validation a scope id, a b...
+sym	packages/runtime/server-runtime/src/access-checks.ts	BEARER_PREFIX	constant	private		
+sym	packages/runtime/server-runtime/src/access-checks.ts	COOKIE_SEPARATOR	constant	private		
+sym	packages/runtime/server-runtime/src/access-checks.ts	CSRF_INVALID_ROLE	constant	private		
+sym	packages/runtime/server-runtime/src/access-checks.ts	CheckState	interface	export		What every check step reads: the api, the matched route, the request and the registered hooks.
+sym	packages/runtime/server-runtime/src/access-checks.ts	DecideQuestion	interface	export		One requirement asked of its decider: undefined when allowed, else the denial to raise.
+sym	packages/runtime/server-runtime/src/access-checks.ts	OnceValidated	interface	private		
+sym	packages/runtime/server-runtime/src/access-checks.ts	UNAUTHENTICATED_ROLE	constant	private		
+sym	packages/runtime/server-runtime/src/access-checks.ts	authenticate	function	private	3	
+sym	packages/runtime/server-runtime/src/access-checks.ts	authenticateRequest	function	private	2	Undefined when the request carries none of the identity's credentials, or a malformed signature header.
+sym	packages/runtime/server-runtime/src/access-checks.ts	authorizeRequest	function	export		Steps 2 to 5; throws a `ContractError` at the first refusal.
+sym	packages/runtime/server-runtime/src/access-checks.ts	cookieValue	function	private	2	
+sym	packages/runtime/server-runtime/src/access-checks.ts	credentialValue	function	private	2	
+sym	packages/runtime/server-runtime/src/access-checks.ts	decide	function	export	2	
+sym	packages/runtime/server-runtime/src/access-checks.ts	declaredCodes	function	private	2	
+sym	packages/runtime/server-runtime/src/access-checks.ts	denialOf	function	private	4	A hook's denial naming a declared code; anything else (an undeclared code, both arms, neither) is a 500.
+sym	packages/runtime/server-runtime/src/access-checks.ts	loadedRecord	function	private	2	The record a loader registered for the resource answers; none registered or none found leaves the id alone.
+sym	packages/runtime/server-runtime/src/access-checks.ts	missingRawBodyMessage	function	private	2	
+sym	packages/runtime/server-runtime/src/access-checks.ts	onceValidated	function	private	2	The request validated at most once, and only when a scope id or a body proof needs it before step 6.
+sym	packages/runtime/server-runtime/src/access-checks.ts	operationRef	function	export		The operation as hooks receive it.
+sym	packages/runtime/server-runtime/src/access-checks.ts	requestView	function	export		The read-only request view every hook receives.
+sym	packages/runtime/server-runtime/src/access-checks.ts	resolveScopes	function	private	2	
+sym	packages/runtime/server-runtime/src/access-checks.ts	sourceValue	function	private	3	
+sym	packages/runtime/server-runtime/src/access-checks.ts	subjectMember	function	private	2	
+sym	packages/runtime/server-runtime/src/access-checks.ts	throttleBucket	function	private	2	
+sym	packages/runtime/server-runtime/src/access-checks.ts	unauthenticatedCode	function	private	2	
+sym	packages/runtime/server-runtime/src/access-checks.ts	validatedMember	function	private	3	A member a hook receives before step 6: its issues answer the `schemaInvalid` 400 now, else its value, the validator's output when the wh...
+sym	packages/runtime/server-runtime/src/access-checks.ts	validatedPathValues	function	private	2	The path params a requirement's subject id or bucket key reads, each validated before its decider sees it.
+sym	packages/runtime/server-runtime/src/access-checks.ts	validatedPrincipal	function	private	2	A principal off its schema is the app's bug: a 500 reported to the hook, never a caller let in.
+file	packages/runtime/server-runtime/src/adonis.ts	The AdonisJS placement of the shared request checks (ADR 0019): the routes of one api, in the route table's order, each with three inline...
+sym	packages/runtime/server-runtime/src/adonis.ts	ADONIS_FIXES	constant	private		
+sym	packages/runtime/server-runtime/src/adonis.ts	AUTHORIZATION_FAILURE	constant	private		
+sym	packages/runtime/server-runtime/src/adonis.ts	AdonisAppService	interface	export	2	The part of the AdonisJS app service the boundary reads.
+sym	packages/runtime/server-runtime/src/adonis.ts	AdonisAppService.ready	method	public	2	
+sym	packages/runtime/server-runtime/src/adonis.ts	AdonisBoundaryOptions	interface	export		
+sym	packages/runtime/server-runtime/src/adonis.ts	AdonisOperationEntry	interface	export		One operation of the api: its contract id, its controller method, and the interface that method belongs to.
+sym	packages/runtime/server-runtime/src/adonis.ts	AdonisServices	interface	export		The services of the app's own `@adonisjs/core` the boundary reads, so one runtime serves AdonisJS 6 and 7: the app service, read when the...
+sym	packages/runtime/server-runtime/src/adonis.ts	AdonisServices.appService	method	public		`@adonisjs/core/services/app`, read through its live binding.
+sym	packages/runtime/server-runtime/src/adonis.ts	BAD_CSRF_TOKEN	constant	private		
+sym	packages/runtime/server-runtime/src/adonis.ts	BAD_REQUEST	constant	private		
+sym	packages/runtime/server-runtime/src/adonis.ts	BODYPARSER_CONFIG_KEY	constant	private		
+sym	packages/runtime/server-runtime/src/adonis.ts	BODYPARSER_FIX	constant	private		
+sym	packages/runtime/server-runtime/src/adonis.ts	CORRUPT_CODING_CODE_PREFIXES	constant	private		The codes of a zlib or brotli stream that cannot inflate the body: corrupt, or cut before its end.
+sym	packages/runtime/server-runtime/src/adonis.ts	CSRF_INVALID_ROLE	constant	private		
+sym	packages/runtime/server-runtime/src/adonis.ts	ControllerClass	alias	private		
+sym	packages/runtime/server-runtime/src/adonis.ts	ControllerLoader	interface	private	2	
+sym	packages/runtime/server-runtime/src/adonis.ts	ControllerLoader.instanceFor	method	public	2	
+sym	packages/runtime/server-runtime/src/adonis.ts	ENTITY_TOO_LARGE_CODE	constant	private		
+sym	packages/runtime/server-runtime/src/adonis.ts	GET_METHOD	constant	private		
+sym	packages/runtime/server-runtime/src/adonis.ts	HEAD_METHOD	constant	private		
+sym	packages/runtime/server-runtime/src/adonis.ts	LazyController	alias	export		A lazy import of a controller module whose default export implements a generated endpoints interface.
+sym	packages/runtime/server-runtime/src/adonis.ts	LoadedController	interface	private	4	
+sym	packages/runtime/server-runtime/src/adonis.ts	NO_RAW_BODY	constant	private		
+sym	packages/runtime/server-runtime/src/adonis.ts	NextFunction	alias	private		
+sym	packages/runtime/server-runtime/src/adonis.ts	OperationAccessor	interface	export		The validated input of one operation, read from the request's context.
+sym	packages/runtime/server-runtime/src/adonis.ts	OperationAccessor.input	method	public	5	
+sym	packages/runtime/server-runtime/src/adonis.ts	OperationReplyOptions	interface	export		The `responses` mode and response body validation of one operation, over the registration's.
+sym	packages/runtime/server-runtime/src/adonis.ts	PATH_PARAM	constant	private		
+sym	packages/runtime/server-runtime/src/adonis.ts	ROUTE_NOT_FOUND_CODE	constant	private		
+sym	packages/runtime/server-runtime/src/adonis.ts	RouteAccessKind	alias	export		The route name kinds of ADR 0019 "Native security layers".
+sym	packages/runtime/server-runtime/src/adonis.ts	RouteRegistration	interface	export		What `registerRoutes` takes (ADR 0019 "Registration").
+sym	packages/runtime/server-runtime/src/adonis.ts	SIZE_MISMATCH_TYPE	constant	private		raw-body's refusal of a body whose byte count differs from the expected length.
+sym	packages/runtime/server-runtime/src/adonis.ts	STRICT_JSON_REFUSAL	constant	private		
+sym	packages/runtime/server-runtime/src/adonis.ts	TOO_MANY_REQUESTS	constant	private		
+sym	packages/runtime/server-runtime/src/adonis.ts	UNAUTHORIZED_ACCESS	constant	private		
+sym	packages/runtime/server-runtime/src/adonis.ts	UNCOMMITTED_ROUTES_PROBLEM	constant	private	2	
+sym	packages/runtime/server-runtime/src/adonis.ts	UNSUPPORTED_MEDIA	constant	private		The bodyparser's refusal of a content coding or a charset it does not know.
+sym	packages/runtime/server-runtime/src/adonis.ts	UNSUPPORTED_MEDIA_ROLE	constant	private		
+sym	packages/runtime/server-runtime/src/adonis.ts	UTF8	constant	private		
+sym	packages/runtime/server-runtime/src/adonis.ts	UTF8_ENCODINGS	constant	private		
+sym	packages/runtime/server-runtime/src/adonis.ts	accessKindOf	function	private		
+sym	packages/runtime/server-runtime/src/adonis.ts	adonis6CompressedBodyError	function	private		Over the route limit once inflated, the body answers 413; under it, AdonisJS 6 cannot hand it on, so it answers 415.
+sym	packages/runtime/server-runtime/src/adonis.ts	adonisListedRoutes	function	private	2	The router's routes: once committed, Adonis 6 and 7 list them by domain with `toJSON()`; before, Adonis 6 keeps them, through their group...
+sym	packages/runtime/server-runtime/src/adonis.ts	adonisMethods	function	private		
+sym	packages/runtime/server-runtime/src/adonis.ts	adonisPath	function	private		
+sym	packages/runtime/server-runtime/src/adonis.ts	appServiceProblems	function	private	2	The app service the registration reads: the bodyparser config of a body route and, once the app is ready, the app's routes outside the co...
+sym	packages/runtime/server-runtime/src/adonis.ts	asContractError	function	private		The claimed refusals carry a 401, 403 or 429 status, which the rule every Node server shares maps; the limiter's exception carries its `R...
+sym	packages/runtime/server-runtime/src/adonis.ts	bodyparserProblems	function	private	2	Every bodyparser setting a contract route needs, read through the app's config (ADR 0019 "The boot check").
+sym	packages/runtime/server-runtime/src/adonis.ts	controllerLoader	function	private	2	Loads each controller once, at its first request, and checks it carries every method of its interface: a missing method answers 500 on ev...
+sym	packages/runtime/server-runtime/src/adonis.ts	createAdonisBoundary	function	export	2	The AdonisJS boundary of one api.
+sym	packages/runtime/server-runtime/src/adonis.ts	decodedBody	function	private		The bodyparser keeps the decoded body only; the boundary decodes the JSON itself, since `request.body()` may have trimmed or nulled its s...
+sym	packages/runtime/server-runtime/src/adonis.ts	errorCode	function	private		
+sym	packages/runtime/server-runtime/src/adonis.ts	errorStatus	function	private		
+sym	packages/runtime/server-runtime/src/adonis.ts	isAdonis6CompressedBodyRefusal	function	private		The bodyparser of AdonisJS 6 expects 0 bytes of any compressed body, so raw-body refuses the inflated body as a size mismatch and drops i...
+sym	packages/runtime/server-runtime/src/adonis.ts	isClaimed	function	private		True for the errors a generated step answers itself; any other error goes on to the app's exception handler.
+sym	packages/runtime/server-runtime/src/adonis.ts	isControllerClass	function	private	2	
+sym	packages/runtime/server-runtime/src/adonis.ts	isCorruptCodingError	function	private		
+sym	packages/runtime/server-runtime/src/adonis.ts	isFrameworkDenial	function	private		
+sym	packages/runtime/server-runtime/src/adonis.ts	isRefusal	function	private		A framework refusal the boundary maps by its `code` and `status`, without importing its package.
+sym	packages/runtime/server-runtime/src/adonis.ts	jsonEncodingProblems	function	private	2	The re-encoded bytes and the 413 count assume the bodyparser decoded the body as UTF-8.
+sym	packages/runtime/server-runtime/src/adonis.ts	jsonLimitProblems	function	private	2	
+sym	packages/runtime/server-runtime/src/adonis.ts	listedProblems	function	private	3	
+sym	packages/runtime/server-runtime/src/adonis.ts	listedRoutesOf	function	private	2	
+sym	packages/runtime/server-runtime/src/adonis.ts	loadController	function	private	2	
+sym	packages/runtime/server-runtime/src/adonis.ts	loadedOrUnexpected	function	private	2	A controller that failed to load answers the route's 500 with `onUnexpectedError`, as a missing method does.
+sym	packages/runtime/server-runtime/src/adonis.ts	preRoutingError	function	private		A refusal raised before the boundary's first middleware, in the route's terms; anything unknown is a 500.
+sym	packages/runtime/server-runtime/src/adonis.ts	registeredApis	constant	private		The apis registered per router, so a second registration of one api in one app stops the boot.
+sym	packages/runtime/server-runtime/src/adonis.ts	requestLine	function	private		
+sym	packages/runtime/server-runtime/src/adonis.ts	routeJsonEntries	function	private	3	One route's JSON, `{ pattern, methods, handler }`, or a list of them; none for a route whose handler a boundary registered, which Adonis ...
+sym	packages/runtime/server-runtime/src/adonis.ts	routeNamesByAccess	function	export		The route names of one api per access kind, for app middleware that skips public or optional routes.
+sym	packages/runtime/server-runtime/src/adonis.ts	undecodedRequestOf	function	private		The request before its body is decoded: the media type and size checks run on the raw bytes first.
+sym	packages/runtime/server-runtime/src/adonis.ts	warnedCompressedBodyRoutes	constant	private		The routes already warned that AdonisJS 6 refuses their compressed bodies: one warning per route, not per request.
+file	packages/runtime/server-runtime/src/base-path-claims.ts	The base paths the apis of one app claim, so a path under a base path that another api of the app also claims is left to the app: no api ...
+sym	packages/runtime/server-runtime/src/base-path-claims.ts	BasePathClaim	interface	export		An api's id and base paths, as the registry keeps them.
+sym	packages/runtime/server-runtime/src/base-path-claims.ts	ClaimRegistry	alias	private		
+sym	packages/runtime/server-runtime/src/base-path-claims.ts	REGISTRY_KEY	constant	private		One key for every copy of this module, so two apis generated apart still see each other.
+sym	packages/runtime/server-runtime/src/base-path-claims.ts	basePathClaimsOf	function	export		The claims recorded under an owner, none when it has none.
+sym	packages/runtime/server-runtime/src/base-path-claims.ts	claimRegistry	function	private		
+sym	packages/runtime/server-runtime/src/base-path-claims.ts	claimsBasePathAlone	function	export		Whether the api alone claims a path among the claims of its app: the path is under one of its base paths and under none of another api's.
+sym	packages/runtime/server-runtime/src/base-path-claims.ts	registerBasePathClaim	function	export		Records that an api is served by an app, keyed by an object the app owns (its server, adapter or router).
+file	packages/runtime/server-runtime/src/boundary-context.ts	The request context of a contract route, opened before any check runs and read by the outgoing check of every server profile.
+sym	packages/runtime/server-runtime/src/boundary-context.ts	BoundaryContext	interface	export		The state of one contract request, opened before any check runs.
+sym	packages/runtime/server-runtime/src/boundary-context.ts	boundaryContext	constant	export		The context of the contract request being served, absent outside one.
+sym	packages/runtime/server-runtime/src/boundary-context.ts	unexpectedContext	function	export		The context hooks receive in `onUnexpectedError`.
+file	packages/runtime/server-runtime/src/boundary-hooks.ts	The hooks an app registers for one api, the wrapper around every hook call (ADR 0012 "Failures inside hooks"), and the hook part of the b...
+sym	packages/runtime/server-runtime/src/boundary-hooks.ts	AnyAuthenticateHook	alias	export		
+sym	packages/runtime/server-runtime/src/boundary-hooks.ts	AnyDecideHook	alias	export		
+sym	packages/runtime/server-runtime/src/boundary-hooks.ts	AnyResolveScopeHook	alias	export		
+sym	packages/runtime/server-runtime/src/boundary-hooks.ts	BootProblem	interface	export		A problem the boot check reports: the operation, what is missing, and the fix.
+sym	packages/runtime/server-runtime/src/boundary-hooks.ts	BoundaryHooks	interface	export		The hooks of one api as the boundary calls them; the generated `SeampactHooks` type narrows each member.
+sym	packages/runtime/server-runtime/src/boundary-hooks.ts	DeciderRegistration	interface	export		A decider and the right and rule names it claims, or every name.
+sym	packages/runtime/server-runtime/src/boundary-hooks.ts	FrameworkDenialTest	alias	export		How the framework placement recognizes its own denial exceptions thrown inside a decide hook.
+sym	packages/runtime/server-runtime/src/boundary-hooks.ts	HOOKS_WARN_HEADING	constant	private	2	
+sym	packages/runtime/server-runtime/src/boundary-hooks.ts	HookCheckedApi	interface	export		The part of an api the hook boot check reads.
+sym	packages/runtime/server-runtime/src/boundary-hooks.ts	HookCheckedRoute	interface	private	2	
+sym	packages/runtime/server-runtime/src/boundary-hooks.ts	HooksArgument	alias	export		The arguments of a call that registers hooks: none when an app can register none.
+sym	packages/runtime/server-runtime/src/boundary-hooks.ts	HooksRequirement	alias	export		The `hooks` option's type: required unless an app can register none (every member of `Hooks` optional).
+sym	packages/runtime/server-runtime/src/boundary-hooks.ts	RegisteredHooks	alias	export		What an app registers: every member optional, as an api with only public operations asks for none.
+sym	packages/runtime/server-runtime/src/boundary-hooks.ts	UnexpectedErrorContext	interface	export		What the app passes to `onUnexpectedError`, besides the exception or the violating reply.
+sym	packages/runtime/server-runtime/src/boundary-hooks.ts	UnexpectedErrorHook	alias	export		
+sym	packages/runtime/server-runtime/src/boundary-hooks.ts	bootProblemsMessage	function	export	2	The boot check's message: every problem with its operation and fix.
+sym	packages/runtime/server-runtime/src/boundary-hooks.ts	callHook	function	export		One hook's answer, or the exception it threw or rejected with.
+sym	packages/runtime/server-runtime/src/boundary-hooks.ts	deciderFor	function	export		The decider registered for a right or rule name: the one claiming it by name, else the one claiming all.
+sym	packages/runtime/server-runtime/src/boundary-hooks.ts	duplicateClaims	function	private	2	
+sym	packages/runtime/server-runtime/src/boundary-hooks.ts	enforcedHookBootProblems	function	export		The problems that stop the boot, by the api's `hookCheck`.
+sym	packages/runtime/server-runtime/src/boundary-hooks.ts	missingHookProblems	function	private	2	
+sym	packages/runtime/server-runtime/src/boundary-hooks.ts	reportUnexpected	function	export		Calls `onUnexpectedError`; a failure inside it is logged, never raised.
+sym	packages/runtime/server-runtime/src/boundary-hooks.ts	requirementNames	function	private	2	
+sym	packages/runtime/server-runtime/src/boundary-hooks.ts	resolvedHooks	function	export		The hooks an app registered, with each missing member empty; the boot check then names what a route lacks.
+sym	packages/runtime/server-runtime/src/boundary-hooks.ts	withoutRepeatedProblems	function	private	3	
+file	packages/runtime/server-runtime/src/class-validator-rules.ts	App input rules in class-validator on NestJS (ADR 0028 section 4): the class the app registers for a part, the class-validator calls the ...
+sym	packages/runtime/server-runtime/src/class-validator-rules.ts	ALL_GROUPS	constant	private		
+sym	packages/runtime/server-runtime/src/class-validator-rules.ts	ClassValidatorCalls	interface	export		The class-validator calls of an api whose validators are class-validator's, imported by the generated route table from the app's own `cla...
+sym	packages/runtime/server-runtime/src/class-validator-rules.ts	ClassValidatorCalls.getMetadataStorage	method	public		
+sym	packages/runtime/server-runtime/src/class-validator-rules.ts	ClassValidatorCalls.plainToInstance	method	public		
+sym	packages/runtime/server-runtime/src/class-validator-rules.ts	ClassValidatorCalls.validate	method	public	2	
+sym	packages/runtime/server-runtime/src/class-validator-rules.ts	ClassValidatorError	interface	export		One error of class-validator's `validate()`, as its `ValidationError` reports it.
+sym	packages/runtime/server-runtime/src/class-validator-rules.ts	InputRuleClass	alias	export		A class whose instances have the part's members: a subclass of the part's generated DTO, or the app's own class.
+sym	packages/runtime/server-runtime/src/class-validator-rules.ts	RULE_WHITELIST_OPTIONS	constant	private		Step 6 already refused every unknown key, and a rule class may be the app's own class that decorates only the members its rules read, so ...
+sym	packages/runtime/server-runtime/src/class-validator-rules.ts	UNNAMED_CONSTRAINT	constant	private		The constraint key class-validator gives a `registerDecorator` validator registered without a name.
+sym	packages/runtime/server-runtime/src/class-validator-rules.ts	classValidatorAdapter	function	export		The class-validator adapter over the calls of one api.
+sym	packages/runtime/server-runtime/src/class-validator-rules.ts	classValidatorRefusals	function	export	2	Every refusal of a class-validator error tree: one per constraint, at its property's wire pointer.
+sym	packages/runtime/server-runtime/src/class-validator-rules.ts	hasConstraints	function	private	2	A class carries class-validator metadata when it, or a class it extends, declares a constraint.
+file	packages/runtime/server-runtime/src/contract-error.ts	The contract's refusals and their rendering in the api's error format: the exception every check step throws, and the reply it becomes.
+sym	packages/runtime/server-runtime/src/contract-error.ts	ContractError	class	export		A declared error code of the operation, raised by a check step and rendered by the filter.
+sym	packages/runtime/server-runtime/src/contract-error.ts	ContractError.constructor	method	public		Plain fields, not parameter properties: a Vite app's `erasableSyntaxOnly` refuses those.
+sym	packages/runtime/server-runtime/src/contract-error.ts	ContractReply	interface	export		A reply the boundary writes itself: status, headers in order, and the body bytes.
+sym	packages/runtime/server-runtime/src/contract-error.ts	FALLBACK_INTERNAL_CODE	constant	private		
+sym	packages/runtime/server-runtime/src/contract-error.ts	INTERNAL_STATUS	constant	private		
+sym	packages/runtime/server-runtime/src/contract-error.ts	MAX_RENDERED_ISSUES	constant	export		The longest issues list rendered into a `schemaInvalid` error's params.
+sym	packages/runtime/server-runtime/src/contract-error.ts	PAYLOAD_TOO_LARGE_ROLE	constant	export		The role of the error a body over its limit raises.
+sym	packages/runtime/server-runtime/src/contract-error.ts	UNDECLARED_STATUS_ROLE	constant	private		
+sym	packages/runtime/server-runtime/src/contract-error.ts	codeOfRole	function	export	2	The first code of the operation that answers a role.
+sym	packages/runtime/server-runtime/src/contract-error.ts	codeOfStatus	function	export		The first code of the operation with a status.
+sym	packages/runtime/server-runtime/src/contract-error.ts	errorEntry	function	private	2	
+sym	packages/runtime/server-runtime/src/contract-error.ts	internalCode	function	export	2	The code of the operation's `undeclaredStatus` role, the api-wide 500.
+sym	packages/runtime/server-runtime/src/contract-error.ts	renderContractReply	function	export		The error rendered in the api's format; a code the operation does not declare renders as its 500.
+sym	packages/runtime/server-runtime/src/contract-error.ts	renderTemplate	function	export	3	A template rendered over its slots.
+sym	packages/runtime/server-runtime/src/contract-error.ts	retryHeaderOf	function	private	2	
+sym	packages/runtime/server-runtime/src/contract-error.ts	roleEntryOf	function	export	3	The first error entry of the operation that answers a role.
+sym	packages/runtime/server-runtime/src/contract-error.ts	roleError	function	export		The operation's code for a role, its params rendered from the role's data by the binding's template (IR section 7); a role the operation ...
+sym	packages/runtime/server-runtime/src/contract-error.ts	roleParams	function	export	2	The params a role's data gives a code: undefined when the code declares none.
+sym	packages/runtime/server-runtime/src/contract-error.ts	unexpectedError	function	export		An unexpected failure: the operation's undeclared-status code, with the cause kept for the hook.
+file	packages/runtime/server-runtime/src/contract-route.ts	The route table a Node server boundary reads: one entry per contract operation, emitted from the IR, and the request view every check ste...
+sym	packages/runtime/server-runtime/src/contract-route.ts	AbsentRendering	alias	export		How a template writes a slot without a value: the member is omitted, or written `null` (IR section 7).
+sym	packages/runtime/server-runtime/src/contract-route.ts	AccessEntry	alias	export		
+sym	packages/runtime/server-runtime/src/contract-route.ts	BucketEntry	interface	export		
+sym	packages/runtime/server-runtime/src/contract-route.ts	CompiledTemplate	interface	private		
+sym	packages/runtime/server-runtime/src/contract-route.ts	ContractApi	interface	export		
+sym	packages/runtime/server-runtime/src/contract-route.ts	ContractRequest	interface	export		The request as every check step sees it, whatever the framework.
+sym	packages/runtime/server-runtime/src/contract-route.ts	ContractRoute	interface	export		
+sym	packages/runtime/server-runtime/src/contract-route.ts	CredentialSource	interface	export		
+sym	packages/runtime/server-runtime/src/contract-route.ts	ErrorEntry	interface	export		
+sym	packages/runtime/server-runtime/src/contract-route.ts	ErrorFormat	interface	export		
+sym	packages/runtime/server-runtime/src/contract-route.ts	FieldRightEntry	interface	export		
+sym	packages/runtime/server-runtime/src/contract-route.ts	FormatTemplate	alias	export		One template node of the api's error format: an object of members, a slot, or literal text.
+sym	packages/runtime/server-runtime/src/contract-route.ts	GET_METHOD	constant	private		
+sym	packages/runtime/server-runtime/src/contract-route.ts	HEAD_METHOD	constant	private		
+sym	packages/runtime/server-runtime/src/contract-route.ts	NO_BODY_LIMIT	constant	private		
+sym	packages/runtime/server-runtime/src/contract-route.ts	NamedPageTemplate	interface	export		A template the page writes under a name: a `meta` member or a response header.
+sym	packages/runtime/server-runtime/src/contract-route.ts	PATH_PARAM	constant	private		
+sym	packages/runtime/server-runtime/src/contract-route.ts	PagingEntry	interface	export		A paging style as the boundary renders it (ADR 0002 section 14).
+sym	packages/runtime/server-runtime/src/contract-route.ts	RequirementEntry	interface	export		
+sym	packages/runtime/server-runtime/src/contract-route.ts	ResponseEntry	interface	export		
+sym	packages/runtime/server-runtime/src/contract-route.ts	ResponseHeaderEntry	alias	export	2	A response header the table derives: a fixed text (a deprecation date), the successor link built from the request's path params, or the s...
+sym	packages/runtime/server-runtime/src/contract-route.ts	ResponsesMode	alias	export		
+sym	packages/runtime/server-runtime/src/contract-route.ts	ScopeEntry	interface	export		
+sym	packages/runtime/server-runtime/src/contract-route.ts	SignedSource	interface	export		
+sym	packages/runtime/server-runtime/src/contract-route.ts	StandardIssue	interface	export	2	
+sym	packages/runtime/server-runtime/src/contract-route.ts	StandardResult	alias	export	2	
+sym	packages/runtime/server-runtime/src/contract-route.ts	StandardValidator	interface	export		A Standard Schema v1 value, as the validators link provides it.
+sym	packages/runtime/server-runtime/src/contract-route.ts	SubjectEntry	interface	export		
+sym	packages/runtime/server-runtime/src/contract-route.ts	ValueShape	alias	export		The output shape of a value, for stripping undeclared members: a leaf, a schema, a list or an object.
+sym	packages/runtime/server-runtime/src/contract-route.ts	ValueSource	interface	export		Where a value comes from: a path param, a resolved scope's id, a principal member or a holder's member.
+sym	packages/runtime/server-runtime/src/contract-route.ts	compiledTemplate	function	private	3	
+sym	packages/runtime/server-runtime/src/contract-route.ts	compiledTemplates	constant	private		Keyed by a route table's path template, never by request input, so it holds one entry per contract route.
+sym	packages/runtime/server-runtime/src/contract-route.ts	decodeRequestParams	function	export		The path, query and header values the validator receives, decoded by their wire forms.
+sym	packages/runtime/server-runtime/src/contract-route.ts	headerValue	function	export		A single header value, or undefined when absent.
+sym	packages/runtime/server-runtime/src/contract-route.ts	headerValues	function	export		A header's values in lower case, each value kept, for a hook's request view.
+sym	packages/runtime/server-runtime/src/contract-route.ts	isUnderBasePath	function	export		Whether a raw path is under one of the api's base paths, case-sensitive and at a segment boundary: such a path that no route serves exact...
+sym	packages/runtime/server-runtime/src/contract-route.ts	isUnderPrefix	function	export		Whether a path is a contract path under a leading prefix, as a framework's global prefix makes it.
+sym	packages/runtime/server-runtime/src/contract-route.ts	largestRouteBodyLimit	function	export		The largest body limit of the routes, 0 when none takes a body.
+sym	packages/runtime/server-runtime/src/contract-route.ts	matchContractPath	function	export		The method's route serving a path, else the first route whose template the path matches, whatever its method.
+sym	packages/runtime/server-runtime/src/contract-route.ts	matchContractRoute	function	export		The route serving a method and a path, with its path params still percent-encoded.
+sym	packages/runtime/server-runtime/src/contract-route.ts	matchPath	function	private	4	
+sym	packages/runtime/server-runtime/src/contract-route.ts	matchesContractPath	function	export		Whether a path matches any route's template, whatever the method.
+sym	packages/runtime/server-runtime/src/contract-route.ts	templatePattern	function	private	2	The template as a regular expression source, each param one path segment; collects the param names.
+file	packages/runtime/server-runtime/src/cursor-exclusion.ts	A request sends at most one of the `after` and `before` cursors; both answer 400 (ADR 0002 section 14).
+sym	packages/runtime/server-runtime/src/cursor-exclusion.ts	CursorPair	interface	private		The two members of the route's paging entry this check reads; `contract-route.ts` is not imported, so the helper's test type-checks insid...
+sym	packages/runtime/server-runtime/src/cursor-exclusion.ts	beforeParamSentWithAfter	function	export		The `before` query member, when the request sends it beside the `after` one; else undefined.
+file	packages/runtime/server-runtime/src/error-reply.ts	The error replies every server placement renders: a contract error reported to the hook or the log, the 404 of a request the api does not...
+sym	packages/runtime/server-runtime/src/error-reply.ts	FORBIDDEN	constant	private		
+sym	packages/runtime/server-runtime/src/error-reply.ts	FRAMEWORK_REFUSAL_FIXES	constant	private		
+sym	packages/runtime/server-runtime/src/error-reply.ts	NOT_FOUND_ROLE	constant	private		
+sym	packages/runtime/server-runtime/src/error-reply.ts	NOT_FOUND_STATUS	constant	export		The status of a request the api does not serve.
+sym	packages/runtime/server-runtime/src/error-reply.ts	ReportedRequest	interface	export		The request as an error report names it.
+sym	packages/runtime/server-runtime/src/error-reply.ts	STATUS_ROLES	constant	private		The roles a status takes before its status alone, as the PHP targets map `abort()`.
+sym	packages/runtime/server-runtime/src/error-reply.ts	StatusErrorFixes	interface	export	2	How the placement tells the app to answer a status the boundary cannot map to one code alone.
+sym	packages/runtime/server-runtime/src/error-reply.ts	TOO_MANY_REQUESTS	constant	private		
+sym	packages/runtime/server-runtime/src/error-reply.ts	UNAUTHORIZED	constant	private		
+sym	packages/runtime/server-runtime/src/error-reply.ts	byNameParams	function	private	2	A code bound by its default role has no template: each param takes the role's datum of the same name (IR section 7).
+sym	packages/runtime/server-runtime/src/error-reply.ts	clientStatusError	function	export		A client error a body read raises, as the operation's code of its status; a 500 when it declares none.
+sym	packages/runtime/server-runtime/src/error-reply.ts	declaresStatus	function	export		Whether the operation answers a status: a code of the status's role, or a code of that status.
+sym	packages/runtime/server-runtime/src/error-reply.ts	errorStatus	function	export		The number in an error's `status` or `statusCode`, as `http-errors` and Fastify set them.
+sym	packages/runtime/server-runtime/src/error-reply.ts	filledRoleParams	function	private	2	The params the status's role binding renders from the data, kept only when they hold every required member.
+sym	packages/runtime/server-runtime/src/error-reply.ts	frameworkRefusal	function	export		A framework refusal (an error carrying a 401, 403 or 429 status) mapped as `statusError` maps it, a 429 with the delay of the `Retry-Afte...
+sym	packages/runtime/server-runtime/src/error-reply.ts	isStatusDenial	function	export		Whether an error is the framework's own 401 or 403, as a decide hook may throw it.
+sym	packages/runtime/server-runtime/src/error-reply.ts	logWriteFailure	function	export		Logs a failure of a reply the boundary writes outside a framework's error path; nothing else can answer it.
+sym	packages/runtime/server-runtime/src/error-reply.ts	notFoundCodeOf	function	private	2	
+sym	packages/runtime/server-runtime/src/error-reply.ts	notFoundError	function	export		The path's 404: the route's `notFound` code, else its code of status 404, else a 500.
+sym	packages/runtime/server-runtime/src/error-reply.ts	notServedRoute	function	export		The route whose 404 answers a request the contract does not serve: a method a contract path does not serve (OPTIONS included) answers the...
+sym	packages/runtime/server-runtime/src/error-reply.ts	refusalFacts	function	export	2	The role data a refusal gives: a 429's `Retry-After` delay; none for another status or without a usable one.
+sym	packages/runtime/server-runtime/src/error-reply.ts	reportContractError	function	export		Reports the unexpected failure behind a contract error to the hook, or the log when none is registered.
+sym	packages/runtime/server-runtime/src/error-reply.ts	statusCodeError	function	private	3	
+sym	packages/runtime/server-runtime/src/error-reply.ts	statusError	function	export	3	An HTTP status thrown on an operation, as its code: the code of the status's role first, else the operation's one code of that status.
+sym	packages/runtime/server-runtime/src/error-reply.ts	statusRoleEntry	function	private	3	
+file	packages/runtime/server-runtime/src/express.ts	The Express placement of the shared request checks (ADR 0018): a router per api with one route per operation, most specific first, whose ...
+sym	packages/runtime/server-runtime/src/express.ts	ContinueOrStop	alias	private		
+sym	packages/runtime/server-runtime/src/express.ts	EXPRESS_FIXES	constant	private		
+sym	packages/runtime/server-runtime/src/express.ts	ExpressBoundary	interface	export		What each api's generated `express` module exports from its boundary.
+sym	packages/runtime/server-runtime/src/express.ts	ExpressBoundary.checkFrameworkRoutes	method	public		
+sym	packages/runtime/server-runtime/src/express.ts	ExpressBoundary.isContractRoute	method	public		
+sym	packages/runtime/server-runtime/src/express.ts	ExpressBoundary.renderContractError	method	public		
+sym	packages/runtime/server-runtime/src/express.ts	ExpressBoundary.renderPreRoutingError	method	public		
+sym	packages/runtime/server-runtime/src/express.ts	ExpressBoundary.router	method	public	7	
+sym	packages/runtime/server-runtime/src/express.ts	ExpressFramework	alias	export		The two functions the boundary takes from the app's own `express`, so one Express serves the app and its routers.
+sym	packages/runtime/server-runtime/src/express.ts	NO_MOUNT	constant	private		
+sym	packages/runtime/server-runtime/src/express.ts	appBasePathClaims	function	private	2	The claims of the contract routers mounted on an app, read from its router's stack, which Express 4 keeps under `_router` and Express 5 u...
+sym	packages/runtime/server-runtime/src/express.ts	bodyMiddleware	function	private	2	The route's own JSON parser, at the route's limit, then the body-limit check on the parsed byte count.
+sym	packages/runtime/server-runtime/src/express.ts	checkFrameworkRoutes	function	private	4	The framework-route boot check: every route of the app outside the apis' routers must be allow-listed in the app config.
+sym	packages/runtime/server-runtime/src/express.ts	checkState	function	private	4	
+sym	packages/runtime/server-runtime/src/express.ts	checkedFrameworkRouteProblems	function	private	3	Runs the check once per app and keeps its problems; an app that is not an object is checked every time.
+sym	packages/runtime/server-runtime/src/express.ts	claimedError	function	private	3	A throttler sets `Retry-After` on the response before it raises its 429.
+sym	packages/runtime/server-runtime/src/express.ts	claimsAlone	function	private	3	
+sym	packages/runtime/server-runtime/src/express.ts	collectStackHandles	function	private	2	
+sym	packages/runtime/server-runtime/src/express.ts	createExpressBoundary	function	export	2	The Express boundary of one api; refuses code generated by a version this runtime does not serve.
+sym	packages/runtime/server-runtime/src/express.ts	enterRoute	function	private	2	Step 1 before the body: the mount, the request context, the outgoing check and the media type.
+sym	packages/runtime/server-runtime/src/express.ts	isContractRoute	function	private	2	True on a request a contract route of the api serves, for app middleware that skips them.
+sym	packages/runtime/server-runtime/src/express.ts	methodOf	function	private	2	
+sym	packages/runtime/server-runtime/src/express.ts	nestedRouterHandles	function	private	2	The handles of an app's router stack and of the routers nested in it, depth first in mount order; a stack that cannot be read yields none...
+sym	packages/runtime/server-runtime/src/express.ts	noOwningRouterMessage	function	private	2	
+sym	packages/runtime/server-runtime/src/express.ts	owningHooks	function	private		The hooks of the router that answers a request outside a request context: the first router of this api in the stack of the request's app,...
+sym	packages/runtime/server-runtime/src/express.ts	parentAppOf	function	private	3	
+sym	packages/runtime/server-runtime/src/express.ts	renderContractError	function	private	3	Writes a contract error, or a framework refusal mapped to its role, in the api's format; never rejects.
+sym	packages/runtime/server-runtime/src/express.ts	renderPreRoutingError	function	private	2	Renders, on a contract path outside the boundary, a body-parser refusal, a 401, 403 or 429, or without an error the path's 404; false whe...
+sym	packages/runtime/server-runtime/src/express.ts	respondDetached	function	private	4	
+sym	packages/runtime/server-runtime/src/express.ts	respondMounted	function	private	4	
+sym	packages/runtime/server-runtime/src/express.ts	respondUnserved	function	private	4	
+sym	packages/runtime/server-runtime/src/express.ts	rootAppOf	function	private	2	The app's stack is read only for a path under the api's base paths, so the app's own paths never depend on it.
+sym	packages/runtime/server-runtime/src/express.ts	routeMiddleware	function	private	2	
+sym	packages/runtime/server-runtime/src/express.ts	routePattern	function	private	3	An anchored pattern both majors read alike: each literal escaped, each param a non-capturing segment, so Express decodes nothing and a ma...
+sym	packages/runtime/server-runtime/src/express.ts	step	function	private	6	Runs a step in the request context; a rejection goes to the router's error middleware, on Express 4 as on 5.
+sym	packages/runtime/server-runtime/src/express.ts	uncheckedFrameworkRoutesGuard	function	private	2	An app that never called `checkFrameworkRoutes` is checked on its first request; with problems, every request the router receives answers...
+sym	packages/runtime/server-runtime/src/express.ts	unreadableRouterStackMessage	function	private	2	
+sym	packages/runtime/server-runtime/src/express.ts	unservedBasePath	function	private	2	A router mounted under a path answers 500 for any request it receives.
+sym	packages/runtime/server-runtime/src/express.ts	unservedMethod	function	private	2	A method the contract path does not serve, OPTIONS included: the path's 404.
+sym	packages/runtime/server-runtime/src/express.ts	writeContractError	function	private	2	
+file	packages/runtime/server-runtime/src/fastify.ts	The Fastify placement of the shared request checks (ADR 0017): an encapsulated plugin per api with one route per operation, most specific...
+sym	packages/runtime/server-runtime/src/fastify.ts	ACCEPT_ENCODING_HEADER	constant	private		
+sym	packages/runtime/server-runtime/src/fastify.ts	ANY_MEDIA	constant	private		
+sym	packages/runtime/server-runtime/src/fastify.ts	BAD_REQUEST	constant	private		
+sym	packages/runtime/server-runtime/src/fastify.ts	BOUNDARY_DECODED_BODY	constant	private		`@fastify/compress` inflates request bodies on every route unless a route opts out: the boundary decodes its own, so a coding it does not...
+sym	packages/runtime/server-runtime/src/fastify.ts	CLIENT_ERROR_FLOOR	constant	private		
+sym	packages/runtime/server-runtime/src/fastify.ts	COLLECTED_ROUTES_KEY	constant	private		Fastify lists no routes; the collector each app installs first keeps every route record by the app's server, in one registry for every ap...
+sym	packages/runtime/server-runtime/src/fastify.ts	COMPRESS_REPLY_DECORATOR	constant	private		The reply decorator `@fastify/compress` adds, registered before the plugin.
+sym	packages/runtime/server-runtime/src/fastify.ts	CONTENT_TYPE_PARSER_ERROR_PREFIX	constant	private		
+sym	packages/runtime/server-runtime/src/fastify.ts	CollectedRoutes	alias	private		
+sym	packages/runtime/server-runtime/src/fastify.ts	DECODERS	constant	private		
+sym	packages/runtime/server-runtime/src/fastify.ts	EMPTY_ROUTE_TREE	constant	private		What `printRoutes()` answers for an app that holds no route yet.
+sym	packages/runtime/server-runtime/src/fastify.ts	FASTIFY_FIXES	constant	private		
+sym	packages/runtime/server-runtime/src/fastify.ts	JSON_MEDIA	constant	private		
+sym	packages/runtime/server-runtime/src/fastify.ts	PREFIX_ONLY	constant	private		
+sym	packages/runtime/server-runtime/src/fastify.ts	ROUTER_ERROR_CODES	constant	private		Fastify's router writes these itself unless the app routes them through `frameworkErrors`.
+sym	packages/runtime/server-runtime/src/fastify.ts	ReadBody	interface	private		The request body the plugin's parser read: its byte count, and its raw bytes on a signed route.
+sym	packages/runtime/server-runtime/src/fastify.ts	SERVER_ERROR_FLOOR	constant	private		
+sym	packages/runtime/server-runtime/src/fastify.ts	SUPPORTED_MAJOR	constant	private		
+sym	packages/runtime/server-runtime/src/fastify.ts	UNSUPPORTED_MEDIA_ROLE	constant	private		
+sym	packages/runtime/server-runtime/src/fastify.ts	belowPrefix	function	private	3	The path to register under the plugin's prefix, which Fastify prepends; the boot check allows only a prefix every contract path starts with.
+sym	packages/runtime/server-runtime/src/fastify.ts	claimedError	function	private	3	`@fastify/rate-limit` sets `Retry-After` on the reply before it raises its 429.
+sym	packages/runtime/server-runtime/src/fastify.ts	collectFrameworkRoutes	function	private	3	Collects every route the app registers, for the framework-route boot check: the app calls it right after `Fastify()`, before any route, s...
+sym	packages/runtime/server-runtime/src/fastify.ts	collectedRoutesOf	function	private	2	
+sym	packages/runtime/server-runtime/src/fastify.ts	collectedRoutesRegistry	function	private		
+sym	packages/runtime/server-runtime/src/fastify.ts	createFastifyBoundary	function	export	2	The Fastify boundary of one api.
+sym	packages/runtime/server-runtime/src/fastify.ts	fastifyPath	function	private	2	Fastify's syntax with positional param names, a literal `:` doubled; the generator refuses a segment that mixes a placeholder with litera...
+sym	packages/runtime/server-runtime/src/fastify.ts	isBodyReadRefusal	function	private	2	Every 4xx `FST_ERR_CTP_*` the route's body read raises: too large, a bad media type or content length.
+sym	packages/runtime/server-runtime/src/fastify.ts	isRouterError	function	private	2	
+sym	packages/runtime/server-runtime/src/fastify.ts	listedRoutes	function	private	2	
+file	packages/runtime/server-runtime/src/framework-route-patterns.ts	The allow-list of the framework-route boot check (ADR 0012 "The boot check", ADR 0011 "The app config"): which routes a framework lists t...
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	ALPHANUMERIC	constant	private		
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	ANY_METHOD	constant	private		
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	ANY_SEGMENTS	constant	private		
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	Brace	interface	private	2	
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	CATCH_ALL	constant	private		
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	CATCH_ALL_SEGMENT	constant	private		No allowance segment can be empty, so this token never equals one.
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	CLASS_CONTENT	constant	private		
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	ESCAPE	constant	private		
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	EXPRESS_5_RESERVED	constant	private		The characters Express 5 (path-to-regexp 8) refuses in a path, so a brace holding one is no Express 5 group.
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	FrameworkRouteAllowance	interface	export		One `frameworkRoutes` entry of the app config: a path or a pattern (`*` one segment, `**` any number, a `*` inside a segment any characte...
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	FrameworkRouteCheck	alias	export		The check as the app config asks it: on with its allow-list, or off (`artefacts.bootCheck.frameworkRoutes`).
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	FrameworkRouteScope	alias	export		Which listed routes the check reads: every one (`strict`), or those that can serve a path at or under one of the api's (mounted) base pat...
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	GET_METHOD	constant	private		
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	GROUP_CLOSINGS	constant	private		
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	GROUP_OPENINGS	constant	private		
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	HEAD_METHOD	constant	private		
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	ListedRoute	interface	export		A route as a framework lists it: its upper-case method, `ALL` for every method, and its path pattern.
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	NEGATED_CLASS	constant	private		
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	NON_CAPTURING_GROUP	constant	private		
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	ONE_SEGMENT	constant	private		
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	ONE_SEGMENT_PATTERN	constant	private		What a param pattern may hold and still keep to one segment once `\d`, `\w` and `(?:` are read: letters, digits, `_`, `-`, alternation, g...
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	OPTIONAL_PARAM_SEPARATOR	constant	private		The `.` Express 4 leaves out with an optional param it precedes (`/file.:ext?` also serves `/file`).
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	OPTIONAL_PART	constant	private		
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	PARAM_NAME_BEFORE	constant	private		A param name right before a `{`, whose braces may hold its pattern (Hono `:id{[0-9]+}`) as well as a group.
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	PARAM_SEGMENT	constant	private		
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	PARAM_START	constant	private		
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	RANGE	constant	private		
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	REGULAR_EXPRESSION_PATH	constant	export		The `pathSyntax` of a route the app wrote as a regular expression, whose `path` is that expression's text.
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	REPEATED_PART	constant	private		
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	ROUTE_SYNTAX	constant	private		Route syntax of the Node frameworks: params, groups and patterns, optional and repeated parts, escapes.
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	STAR	constant	private		
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	ScopeSegment	alias	private		How the scope reads a route segment: a literal (compared without case, as Express and Fastify's `caseSensitive: false` match it), a param...
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	WORD_CLASS_ESCAPE	constant	private		
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	classRangesKeepToAlphanumerics	function	private	2	A `-` inside a class is a range between two letters or digits, which never reaches `/`, or a literal at its edge.
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	closingBraceOf	function	private	2	
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	endsAfterAnySegments	function	private	2	`**` takes any number of segments, catch-all segments included.
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	endsAfterOneSegment	function	private	2	A catch-all segment of a route serves any number of segments, so only `**` matches it, never `*` or a literal.
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	expandedGroup	function	private	3	
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	isAllowListed	function	private	2	Every path the route serves needs an entry: one without its optional parts too (`/c/:id?` also serves `/c`).
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	isAllowedBy	function	private	2	
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	isInScope	function	private	2	The scope fails closed: a route it cannot read (a regular expression) is checked.
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	methodFollows	function	private	2	A listed method follows a named one when it is that method, or `HEAD` beside a `GET`.
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	middlesFollow	function	private	2	The literal parts between stars appear in order; taking each at its first place leaves the most room for the next.
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	nextBrace	function	private	2	The first `{...}` from `searchFrom`, skipping escapes and `(...)` patterns; undefined when there is none or a brace is not closed, which ...
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	overlaps	function	private	2	Whether a route can serve a path at or under the base path: each of its first segments takes the base path's segment (the same literal, a...
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	patternKeepsToOneSegment	function	private	2	Read conservatively: a pattern keeps to one segment only when it holds no `.`, no `/`, no escape but `\d` and `\w`, no negated class and ...
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	routeKey	function	export	4	A route as the boot check names it: `'<METHOD> <path>'`.
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	routeSegmentsOf	function	private	2	Each framework writes a catch-all its own way (`*`, `*rest`, `:path*`, a regular expression): a segment with a star is a catch-all, kept ...
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	scopeSegmentOf	function	private	2	Any route syntax makes a segment a param (`:id`, `:from-:to`, `:id{[0-9]+}`, `:id(\d+)`), and a catch-all when it may take a `/` or canno...
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	segmentMatches	function	private	2	A `*` inside a pattern segment takes any characters, none included; the rest of the segment is literal.
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	segmentParts	function	private	2	The segment's text outside groups, and the content of each outermost `(...)` or `{...}`; undefined when a group is not closed or closes w...
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	segmentWithoutOptionalParam	function	private	2	The text a segment keeps when its optional param is left out (`x-:id?` keeps `x-`, `:id?` nothing); undefined when the segment ends with ...
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	segmentsMatch	function	private	2	One step per pattern segment, as a glob matcher does: `ends[index]` says the pattern so far can end before path segment `index`.
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	segmentsOf	function	private	5	
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	servedPathsOf	function	private	2	The route's path with and without each optional part the Node routers accept: an Express 5 group (`/c{/:id}`) and a param marked `?` (`/c...
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	unlistedFrameworkRoutes	function	export		The listed routes in the check's scope the allow-list does not name, each once; none when the check is off.
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	unlistedFrameworkRoutesProblem	function	export		The boot check's one problem for every unlisted route; none when every listed route is allowed.
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	withAndWithoutOptionalGroups	function	private	2	
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	withAndWithoutOptionalGroupsFrom	function	private	2	A `{` right after a param name is a Hono pattern (`:id{[0-9]+}`) or an Express 5 group (`:id{/:page}`): the route does not say which fram...
+sym	packages/runtime/server-runtime/src/framework-route-patterns.ts	withAndWithoutOptionalParams	function	private	2	
+file	packages/runtime/server-runtime/src/framework-routes.ts	The boot check of the app's routes outside the contract (ADR 0012 "The boot check"): a route the framework lists outside the boundary ref...
+sym	packages/runtime/server-runtime/src/framework-routes.ts	BOUNDARY_ROUTE_KEY	constant	private		One registry for every api's copy of this module, so an api's check skips what another api's boundary added.
+sym	packages/runtime/server-runtime/src/framework-routes.ts	boundaryRouteRegistry	function	private		
+sym	packages/runtime/server-runtime/src/framework-routes.ts	frameworkRouteProblems	function	export		One problem for the listed routes the allow-list does not name, however many; none when the check is off.
+sym	packages/runtime/server-runtime/src/framework-routes.ts	isBoundaryRoute	function	export		
+sym	packages/runtime/server-runtime/src/framework-routes.ts	markBoundaryRoute	function	export		Marks a handler or route record a boundary registers itself (its routes and catch-alls), never a framework route.
+file	packages/runtime/server-runtime/src/generator-version-check.ts	
+sym	packages/runtime/server-runtime/src/generator-version-check.ts	GENERATED_FOR_OTHER_VERSION	constant	export		The rule id of a boot refused for code generated by another version.
+sym	packages/runtime/server-runtime/src/generator-version-check.ts	RELEASE_VERSION	constant	private		
+sym	packages/runtime/server-runtime/src/generator-version-check.ts	VersionedApi	interface	export		The part of an api the version check reads.
+sym	packages/runtime/server-runtime/src/generator-version-check.ts	refuseCodeOfOtherVersion	function	export		Throws before any other check when the api was generated by a version this runtime does not serve.
+sym	packages/runtime/server-runtime/src/generator-version-check.ts	servesGeneratedVersion	function	private	2	The same version passes; otherwise both must be release versions of one `major.minor`, the runtime's patch at or above the generator's.
+file	packages/runtime/server-runtime/src/handler-access.ts	What a handler reads of its caller beside its input (ADR 0012 "Open tenancy"): the principal and the resolved scopes of the request the b...
+sym	packages/runtime/server-runtime/src/handler-access.ts	HandlerAccess	interface	export		The caller of an operation: its principal unless the route is public, and each scope it runs in, by scope name, unless it runs in none.
+sym	packages/runtime/server-runtime/src/handler-access.ts	INSPECT_CUSTOM	constant	private		Node's `util.inspect` reads this symbol; the input answers with its wire members only, so `%o` or `showHidden` never prints the caller.
+sym	packages/runtime/server-runtime/src/handler-access.ts	NodeInspect	alias	private		
+sym	packages/runtime/server-runtime/src/handler-access.ts	accessOf	function	private	2	
+sym	packages/runtime/server-runtime/src/handler-access.ts	accessOfGrant	constant	private		One access per grant, so the input and the NestJS decorators of one request hand over the same objects.
+sym	packages/runtime/server-runtime/src/handler-access.ts	frozenPrincipal	function	private	2	
+sym	packages/runtime/server-runtime/src/handler-access.ts	handlerAccess	function	export		The members a public route, or one in no scope, leaves out, as the generated handler input types do.
+sym	packages/runtime/server-runtime/src/handler-access.ts	inputWithAccess	function	export		The input a handler receives: a copy of the validated input with its caller's `principal` and `scopes` added as read-only, non-enumerable...
+file	packages/runtime/server-runtime/src/handler-map.ts	The handler-map registration the Express and Fastify placements share (ADR 0017 and 0018 "Options and registration"): the registration op...
+sym	packages/runtime/server-runtime/src/handler-map.ts	HandlerBinding	interface	export		Where an operation's handler lives: the object of its interface in `handlers`, and its method.
+sym	packages/runtime/server-runtime/src/handler-map.ts	HandlerBindings	alias	export		The handler binding of every operation, by operation id; `method` is also the key of its override.
+sym	packages/runtime/server-runtime/src/handler-map.ts	OperationSettings	interface	export		One operation's override of the registration's settings.
+sym	packages/runtime/server-runtime/src/handler-map.ts	RESPONSES_MODES	constant	private		
+sym	packages/runtime/server-runtime/src/handler-map.ts	RegistrationOptions	interface	export		The registration options of one api: the generated module narrows each type parameter.
+sym	packages/runtime/server-runtime/src/handler-map.ts	ResponseSettings	interface	export		What a reply outside the contract does, and whether JSON success bodies are validated.
+sym	packages/runtime/server-runtime/src/handler-map.ts	handlerProblems	function	private	2	
+sym	packages/runtime/server-runtime/src/handler-map.ts	handlerResultReply	function	export		Step 9: calls the bound method on its object, so a class instance keeps its `this`; answers the reply to write.
+sym	packages/runtime/server-runtime/src/handler-map.ts	registrationProblems	function	export		Every problem of the registration options, listed with the hook problems at boot.
+sym	packages/runtime/server-runtime/src/handler-map.ts	requireGrant	function	private	3	
+sym	packages/runtime/server-runtime/src/handler-map.ts	runInputSteps	function	export		Steps 6 to 8, the idempotency claim and the app input rules (8b): stores the validated input on the context, and answers the stored reply...
+sym	packages/runtime/server-runtime/src/handler-map.ts	settingsOf	function	export	2	The operation's settings: its override, else the registration's, else the target options'.
+sym	packages/runtime/server-runtime/src/handler-map.ts	settingsProblems	function	private	3	
+file	packages/runtime/server-runtime/src/handler-reply.ts	Step 10 of the check order (ADR 0012) for the handler's result: a declared error becomes a contract error; a declared success is projecte...
+sym	packages/runtime/server-runtime/src/handler-reply.ts	JSON_MEDIA	constant	private		
+sym	packages/runtime/server-runtime/src/handler-reply.ts	NOT_MODIFIED	constant	private		
+sym	packages/runtime/server-runtime/src/handler-reply.ts	appendCacheHeaders	function	private	2	
+sym	packages/runtime/server-runtime/src/handler-reply.ts	declaredHandlerError	function	private	2	
+sym	packages/runtime/server-runtime/src/handler-reply.ts	dropDeniedField	function	private	2	Walks a field pointer (`/items/*/effort`, `*` for each array item) and removes the member from each holder the decider denies.
+sym	packages/runtime/server-runtime/src/handler-reply.ts	handlerReply	function	export		The reply of a handler's result, or the contract error it names; `input` is the validated request it answers.
+sym	packages/runtime/server-runtime/src/handler-reply.ts	ifNoneMatchHolds	function	private	2	
+sym	packages/runtime/server-runtime/src/handler-reply.ts	project	function	private	4	Keeps the declared members of each object, and drops a restricted output field the caller has no right to.
+sym	packages/runtime/server-runtime/src/handler-reply.ts	projectObject	function	private	2	
+sym	packages/runtime/server-runtime/src/handler-reply.ts	projectPayload	function	private	3	The body shape is the item's: a list or page projects each item, a table each value under its id.
+sym	packages/runtime/server-runtime/src/handler-reply.ts	renderedBody	function	private	2	The projected payload in its format's envelope, or a page with the body and headers of its paging style.
+sym	packages/runtime/server-runtime/src/handler-reply.ts	successReply	function	private	2	
+sym	packages/runtime/server-runtime/src/handler-reply.ts	unescapePointer	function	private	2	
+sym	packages/runtime/server-runtime/src/handler-reply.ts	unexpectedPayload	function	private	3	
+file	packages/runtime/server-runtime/src/hono.ts	The Hono placement of the shared request checks (ADR 0020): `registerRoutes` wraps the app's `fetch` once with a request slot and the out...
+sym	packages/runtime/server-runtime/src/hono.ts	CLIENT_ADDRESS_EXAMPLE	constant	private		
+sym	packages/runtime/server-runtime/src/hono.ts	HONO_FIXES	constant	private		
+sym	packages/runtime/server-runtime/src/hono.ts	HonoRegistrationOptions	interface	export		The registration options of one api on a Hono app: the shared ones and the client address of a request.
+sym	packages/runtime/server-runtime/src/hono.ts	HonoRouteEntry	interface	private	2	One entry of `app.routes`, as Hono lists every route and middleware it holds.
+sym	packages/runtime/server-runtime/src/hono.ts	INTERNAL_SERVER_ERROR_STATUS	constant	private		
+sym	packages/runtime/server-runtime/src/hono.ts	MIDDLEWARE_ARITY	constant	private		A middleware takes `next` as well as the context.
+sym	packages/runtime/server-runtime/src/hono.ts	ROOT_BASE_PATH	constant	private		
+sym	packages/runtime/server-runtime/src/hono.ts	SKIP_CONTRACT_ROUTES_FIX	constant	private		
+sym	packages/runtime/server-runtime/src/hono.ts	answer	function	private	2	The boundary's reply becomes `c.res`, which merges the headers middleware set before `next()` and lets them replace the reply's own: its ...
+sym	packages/runtime/server-runtime/src/hono.ts	basePathProblems	function	private	2	`app.basePath()` prefixes every route the registration adds, which differs from the entry's mount.
+sym	packages/runtime/server-runtime/src/hono.ts	checkFrameworkRoutes	function	private	3	The framework-route boot check: every route of the app outside the apis' routes must be allow-listed in the app config.
+sym	packages/runtime/server-runtime/src/hono.ts	createHonoBoundary	function	export	2	The Hono boundary of one api.
+sym	packages/runtime/server-runtime/src/hono.ts	frameworkRoutesReady	function	private	2	
+sym	packages/runtime/server-runtime/src/hono.ts	honoDefaultErrorResponse	function	private		What Hono answers when no `onError` is set; the debug path leaves it to the app's own handler.
+sym	packages/runtime/server-runtime/src/hono.ts	honoPath	function	private	3	Hono's syntax with positional param names; a `:` inside a static segment is literal.
+sym	packages/runtime/server-runtime/src/hono.ts	isContractRoute	function	private	2	True on a request a contract route of the api serves, for app middleware that skips them.
+sym	packages/runtime/server-runtime/src/hono.ts	isMiddlewareEntry	function	private	2	Hono lists middleware among its routes; a handler that takes `next` is middleware, whatever its path or method, the rule `hono/dev`'s `in...
+sym	packages/runtime/server-runtime/src/hono.ts	renderContractError	function	private	2	The reply of a contract error, or a 401, 403 or 429 mapped to its role, in the api's format; for `onError`.
+sym	packages/runtime/server-runtime/src/hono.ts	renderPreRoutingError	function	private		The reply, in the api's format, of an error app middleware raised before the boundary (a 401, 403 or 429) on a request a contract route s...
+sym	packages/runtime/server-runtime/src/hono.ts	retryAfterSet	function	private	5	The `Retry-After` a rate-limit middleware set with `c.header()` before it raised its 429; `Headers.get` joins duplicate values with a com...
+sym	packages/runtime/server-runtime/src/hono.ts	runSteps	function	private	2	Steps 1 to 10 of one contract request; a refusal the api answers is its reply, anything else is kept for `onUnexpectedError` and rethrown...
+sym	packages/runtime/server-runtime/src/hono.ts	serveContractRoute	function	private	2	
+sym	packages/runtime/server-runtime/src/hono.ts	uncheckedFrameworkRoutesResponse	function	private	2	Hono's context has no app to check, so a request before `checkFrameworkRoutes(app)` answers 500 with the fix.
+sym	packages/runtime/server-runtime/src/hono.ts	unservedOrNext	function	private	2	A path under a base path the api alone claims, or a contract path the method misses, answers the api's 404; a base path another api of th...
+file	packages/runtime/server-runtime/src/idempotency-fingerprint.ts	The idempotency digests: the claim's fixed-size key and the request fingerprint a retry must match, the same text on every server target ...
+sym	packages/runtime/server-runtime/src/idempotency-fingerprint.ts	AUTHORIZATION_HEADER	constant	private		
+sym	packages/runtime/server-runtime/src/idempotency-fingerprint.ts	FingerprintAccess	alias	export		What the fingerprint reads of a route's access; a `ContractRoute`'s access entry is one.
+sym	packages/runtime/server-runtime/src/idempotency-fingerprint.ts	FingerprintRoute	interface	export		What the fingerprint reads of a route; a `ContractRoute` is one.
+sym	packages/runtime/server-runtime/src/idempotency-fingerprint.ts	credentialHeaders	function	private	2	The headers carrying a credential, lower case: a retry after a token or session refresh is the same request (ADR 0012 "Target obligations...
+sym	packages/runtime/server-runtime/src/idempotency-fingerprint.ts	idempotencyDigest	function	export		The SHA-256 hex of the parts as JSON, object members sorted by name.
+sym	packages/runtime/server-runtime/src/idempotency-fingerprint.ts	idempotencyFingerprint	function	export		The digest a retry under the same key must match: the method, the contract path and the validated input, its headers cut to `fingerprintH...
+sym	packages/runtime/server-runtime/src/idempotency-fingerprint.ts	sortedMembers	function	private	2	Object members sorted by name, so the same request with its members reordered digests the same.
+sym	packages/runtime/server-runtime/src/idempotency-fingerprint.ts	withOnlyHeaders	function	private	2	
+file	packages/runtime/server-runtime/src/idempotency.ts	Idempotency at the boundary: the claim's fixed-size key and fingerprint, begin with its replay, running and mismatch answers, the record ...
+sym	packages/runtime/server-runtime/src/idempotency.ts	CLIENT_ERROR_FLOOR	constant	private		
+sym	packages/runtime/server-runtime/src/idempotency.ts	IN_PROGRESS_ROLE	constant	private		
+sym	packages/runtime/server-runtime/src/idempotency.ts	IdempotencyStart	alias	export		
+sym	packages/runtime/server-runtime/src/idempotency.ts	KEY_REUSED_ROLE	constant	private		
+sym	packages/runtime/server-runtime/src/idempotency.ts	REPLAYED	constant	private		
+sym	packages/runtime/server-runtime/src/idempotency.ts	abandonIdempotencyClaim	function	export		Releases the request's claim after an app input rule refused it (ADR 0028 step 8b) and clears its key, so the refusal is never stored for...
+sym	packages/runtime/server-runtime/src/idempotency.ts	beginIdempotency	function	export		Claims the request's key; undefined when the operation is not idempotent or the client sent no key.
+sym	packages/runtime/server-runtime/src/idempotency.ts	replayOf	function	private	2	
+sym	packages/runtime/server-runtime/src/idempotency.ts	roleCode	function	private	3	
+sym	packages/runtime/server-runtime/src/idempotency.ts	settleIdempotency	function	export		Completes the record with the reply that went out, or abandons it after a server error or a `no-store` reply.
+file	packages/runtime/server-runtime/src/index.ts	The shared runtime of the generated Node and Web-standard server boundaries (ADR 0025): the 34 framework-neutral modules at this root exp...
+file	packages/runtime/server-runtime/src/input-checks.ts	Steps 6 and 7 of the check order (ADR 0012): the whole request validated in one pass by the validators link, then restricted input fields.
+sym	packages/runtime/server-runtime/src/input-checks.ts	FORBIDDEN_ROLE	constant	private		
+sym	packages/runtime/server-runtime/src/input-checks.ts	checkRestrictedInput	function	export		Step 7: a restricted input field sent without its right is refused with its pointer, or stripped.
+sym	packages/runtime/server-runtime/src/input-checks.ts	forbiddenParams	function	private	2	The decider's params, with the restricted field's pointer when the code binds the `forbidden` role's data.
+sym	packages/runtime/server-runtime/src/input-checks.ts	servedLimitOf	function	private	2	The limit to hand over in place of the sent one, or undefined to keep the sent one.
+sym	packages/runtime/server-runtime/src/input-checks.ts	topLevelMember	function	export	2	The member a top-level pointer such as `/effort` names.
+sym	packages/runtime/server-runtime/src/input-checks.ts	validateRequestInput	function	export		Step 6: the validated input `{ path, query, headers, body }`, or a 400 with every issue.
+sym	packages/runtime/server-runtime/src/input-checks.ts	withSentVersion	function	private	2	The version header as the handler compares it: `"7"` and `W/"7"` both hand over `7`.
+sym	packages/runtime/server-runtime/src/input-checks.ts	withServedLimit	function	private	2	The paging limit the handler receives: the contract's default when the client sent none, and the clamped limit for a larger one under `ov...
+file	packages/runtime/server-runtime/src/input-issues.ts	The request as the validators link receives it, its validation in one pass, and each issue named by the contract's rules (ADR 0006 sectio...
+sym	packages/runtime/server-runtime/src/input-issues.ts	ENUM_RULE	constant	private		
+sym	packages/runtime/server-runtime/src/input-issues.ts	EXCLUSIVE_CURSORS_RULE	constant	private		
+sym	packages/runtime/server-runtime/src/input-issues.ts	FALLBACK_RULE	constant	private		
+sym	packages/runtime/server-runtime/src/input-issues.ts	ISSUE_PARTS	constant	export		The validator input's parts, as an issue's `in` names them (ADR 0006 section 6).
+sym	packages/runtime/server-runtime/src/input-issues.ts	ISSUE_PART_NAMES	constant	private		
+sym	packages/runtime/server-runtime/src/input-issues.ts	InputIssue	interface	export		One `schemaInvalid` issue: the input part, the pointer inside it and the contract's rule name.
+sym	packages/runtime/server-runtime/src/input-issues.ts	RequestCandidate	interface	export		The validator's input, path, query and header strings decoded by their wire forms.
+sym	packages/runtime/server-runtime/src/input-issues.ts	RequestPart	alias	export		
+sym	packages/runtime/server-runtime/src/input-issues.ts	RequestValidation	interface	export		The request validated once: the validated input when there is no issue, else every issue.
+sym	packages/runtime/server-runtime/src/input-issues.ts	SCHEMA_INVALID_ROLE	constant	private		
+sym	packages/runtime/server-runtime/src/input-issues.ts	TYPE_RULE	constant	private		
+sym	packages/runtime/server-runtime/src/input-issues.ts	bothCursorsIssues	function	private	2	
+sym	packages/runtime/server-runtime/src/input-issues.ts	contractRule	function	private	2	
+sym	packages/runtime/server-runtime/src/input-issues.ts	customRule	function	private	2	The validators link names the contract rule of each custom check in its `params`.
+sym	packages/runtime/server-runtime/src/input-issues.ts	inputIssues	function	export	2	The validator's issues named by the contract's rules (`minLength`, `required`, ...), never the validator's codes.
+sym	packages/runtime/server-runtime/src/input-issues.ts	issueKeys	function	private	2	
+sym	packages/runtime/server-runtime/src/input-issues.ts	issueMember	function	private	7	
+sym	packages/runtime/server-runtime/src/input-issues.ts	issuePointer	function	export		An issue's path as a JSON pointer, for a log line.
+sym	packages/runtime/server-runtime/src/input-issues.ts	issuesOnMember	function	export		The issues on one member of a part: at it, below it, or on a value that holds it.
+sym	packages/runtime/server-runtime/src/input-issues.ts	jsonPointer	function	export	4	Keys as a JSON pointer, `~` and `/` escaped.
+sym	packages/runtime/server-runtime/src/input-issues.ts	renderedIssue	function	private	3	
+sym	packages/runtime/server-runtime/src/input-issues.ts	schemaInvalidError	function	export		The operation's `schemaInvalid` refusal with its issues, as many as the format renders.
+sym	packages/runtime/server-runtime/src/input-issues.ts	validateRequest	function	export		Validates the whole request; a sort value off the declared keys fails its pattern like any input.
+sym	packages/runtime/server-runtime/src/input-issues.ts	valueAt	function	private	2	
+file	packages/runtime/server-runtime/src/input-rule-libraries.ts	The validator libraries an app writes its input rules in on the Node servers (ADR 0028 section 4): each library's schema type over a part...
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	AjvInputRule	interface	export		An Ajv validate function compiled for the part, `ajv.compile<Part>(schema)`, sync or `$async`.
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	ApiInputRuleAdapter	alias	export		How an api's input rules run, or why they cannot: the fix a boot problem gives.
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	GENERATED_VENDORS	constant	private		The Standard Schema vendor of the validators each library's generator writes.
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	INPUT_RULE_ADAPTERS	constant	export	2	The adapter of each library whose rules carry their own calls; class-validator's needs the api's calls.
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	INPUT_RULE_LIBRARIES	constant	export		The libraries input rules are written in.
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	InputRuleAdapter	interface	export		How the runtime calls the rules of one library, and what the app passes for it.
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	InputRuleAdapter.accepts	method	public		
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	InputRuleAdapter.refusals	method	public	2	The refusals of a rule on its copy of the part, empty when it passes; a rule that throws rejects.
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	InputRuleLibrary	alias	export		
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	InputRuleRefusal	interface	export		One refusal a rule reported: the pointer inside its part, and the rule's name when the library gave one.
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	InputRuleSchema	alias	export		The schema type of one part's rules in the library of the api's generated validator `Validator`: a misspelt part, a missing member or ano...
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	ROOT_POINTER	constant	private		
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	RequiredKeys	alias	private		Optional members widened to `T | undefined`, nested: yup infers an optional member that way on a required key, and zod adds `undefined` t...
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	VineInputRule	interface	export		A VineJS validator whose output is the part, `vine.create(schema)`, as its Standard Schema types declare it.
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	VineInputRule.validate	method	public		
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	WidenedPart	alias	export		
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	YUP_PATH_SEGMENT	constant	private		A yup path such as `items[0].end` or `["a.b"]` as a JSON pointer; the part root has no path.
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	YupInputRule	interface	export		A yup schema whose output is the part, as `Schema<Part>` declares it.
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	ZodInputRule	interface	export		A zod schema whose input is the part: `ZodType<unknown, Part>`, read without importing zod.
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	ajvErrorRefusals	function	private	3	
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	ajvRefusals	function	private	2	Ajv: the validate function returns a boolean and sets `errors`, or, for a `$async` schema, rejects with a `ValidationError` that carries ...
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	asObject	function	private	4	
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	inputRuleAdapterOf	function	export		The adapter of the api's library, which every route's generated validator shares, so the first one names it.
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	inputRuleLibraryOf	function	export		The library of the api's generated validators, read from their Standard Schema vendor; undefined for another.
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	isObjectWith	function	private	4	
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	isYupValidationError	function	private	2	
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	objectMember	function	private	9	
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	pointerOfKeys	function	private	4	
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	vineFieldPath	function	private	2	
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	vinePathPointer	function	export	2	A VineJS field path such as `items.0.end` as a JSON pointer; the part root has an empty path.
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	vineRefusals	function	private	2	VineJS: `validate` with the runtime's own error reporter, so the app's global reporter never shapes the refusals, and each report keeps i...
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	yupPathPointer	function	export	2	A yup error path as a JSON pointer, keeping array indices.
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	yupRefusals	function	private	2	yup: `validate` with `abortEarly: false`, since its standard interface drops the test's name.
+sym	packages/runtime/server-runtime/src/input-rule-libraries.ts	zodRefusals	function	private	2	zod: `safeParseAsync`, since through `~standard.validate` an async refine runs twice and a rejection escapes.
+file	packages/runtime/server-runtime/src/input-rules.ts	App input rules on the Node servers (ADR 0028): the `inputRules` registration entry, its boot check, and step 8b, which runs the rules of...
+sym	packages/runtime/server-runtime/src/input-rules.ts	APP_RULE_PREFIX	constant	private		
+sym	packages/runtime/server-runtime/src/input-rules.ts	INPUT_RULE_PARTS	constant	export		The parts a rule set names, in the order their rules run.
+sym	packages/runtime/server-runtime/src/input-rules.ts	InputRuleSets	alias	export		The rules of one api, by operation id then part; the generated `InputRules` type narrows it.
+sym	packages/runtime/server-runtime/src/input-rules.ts	LISTED_OPERATION_IDS	constant	private		The operation ids a fix lists for a misspelt one, so a large api keeps the message short.
+sym	packages/runtime/server-runtime/src/input-rules.ts	RULE_NAME	constant	private		
+sym	packages/runtime/server-runtime/src/input-rules.ts	UNNAMED_RULE	constant	private		
+sym	packages/runtime/server-runtime/src/input-rules.ts	UUID_SHAPED	constant	private		
+sym	packages/runtime/server-runtime/src/input-rules.ts	hasInputIn	function	private	2	
+sym	packages/runtime/server-runtime/src/input-rules.ts	inputRulesProblems	function	export		Every problem of the `inputRules` entry, listed with the other registration problems at boot.
+sym	packages/runtime/server-runtime/src/input-rules.ts	isRequestPart	function	private	2	
+sym	packages/runtime/server-runtime/src/input-rules.ts	loggedUnnamedRules	constant	private		The rules already logged for a missing name, so each is logged once.
+sym	packages/runtime/server-runtime/src/input-rules.ts	operationIdList	function	private	2	
+sym	packages/runtime/server-runtime/src/input-rules.ts	partCopy	function	private	2	The copy a rule receives; a part the copy cannot hold is seampact's failure, never blamed on the app's rule.
+sym	packages/runtime/server-runtime/src/input-rules.ts	partIssues	function	private	2	
+sym	packages/runtime/server-runtime/src/input-rules.ts	partProblems	function	private	2	
+sym	packages/runtime/server-runtime/src/input-rules.ts	partValue	function	private	2	The part as the handler receives it, without the body proof fields steps 4 and 5 read.
+sym	packages/runtime/server-runtime/src/input-rules.ts	ruleSetProblems	function	private	2	
+sym	packages/runtime/server-runtime/src/input-rules.ts	runInputRules	function	export		Step 8b: runs the operation's rules, each on a copy of its part as the handler receives it.
+sym	packages/runtime/server-runtime/src/input-rules.ts	usableName	function	private	2	The rule's name, or `invalid` with the fix logged once per rule when the library gave no usable one.
+file	packages/runtime/server-runtime/src/lone-surrogate.ts	Whether a parsed JSON tree holds a lone surrogate, in a string value or a key, which is not Unicode text.
+sym	packages/runtime/server-runtime/src/lone-surrogate.ts	holdsLoneSurrogate	function	export		Whether a string anywhere in a parsed JSON tree, a key included, holds a lone surrogate.
+file	packages/runtime/server-runtime/src/nestjs-logger.ts	The default logger of a NestJS api's boundary: NestJS's own `Logger` under the api's context, so seampact's warnings follow `app.useLogge...
+sym	packages/runtime/server-runtime/src/nestjs-logger.ts	CONTEXT_PREFIX	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs-logger.ts	logText	function	private	4	
+sym	packages/runtime/server-runtime/src/nestjs-logger.ts	nestRuntimeLogger	function	export		The boundary's logger of one api over NestJS's `Logger`, its context `Seampact:<api>`.
+file	packages/runtime/server-runtime/src/nestjs.ts	The NestJS placement of the shared request checks (ADR 0016): the module middleware, the per-operation composite and input decorators, th...
+sym	packages/runtime/server-runtime/src/nestjs.ts	APP_JSON_PARSER_FIX	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	APP_JSON_PARSER_KEYS	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	AppJsonParserOptions	interface	export		The options of the JSON parser `configureApp` installs for the app's own routes, as body-parser reads them.
+sym	packages/runtime/server-runtime/src/nestjs.ts	BODY_VALIDATION_OPTION	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	ConfigurableNestApp	interface	export		What `configureApp` calls on a NestJS Express app, as `NestExpressApplication` declares it.
+sym	packages/runtime/server-runtime/src/nestjs.ts	ConfigurableNestApp.getHttpAdapter	method	public		
+sym	packages/runtime/server-runtime/src/nestjs.ts	ConfigurableNestApp.useBodyParser	method	public		
+sym	packages/runtime/server-runtime/src/nestjs.ts	ConfigurableNestApp.useGlobalFilters	method	public		
+sym	packages/runtime/server-runtime/src/nestjs.ts	ConfigureAppOptions	interface	export		The second argument of `configureApp`.
+sym	packages/runtime/server-runtime/src/nestjs.ts	ConfiguredJsonParsers	interface	private		The JSON parsers `configureApp` installed on one Express app, and a test of each configured api's contract routes.
+sym	packages/runtime/server-runtime/src/nestjs.ts	ContractException	class	export	3	A declared error a handler or a service throws; the operation's filter answers its code in the api's format, and a code the operation doe...
+sym	packages/runtime/server-runtime/src/nestjs.ts	ContractException.constructor	method	public	2	
+sym	packages/runtime/server-runtime/src/nestjs.ts	ContractExceptionArguments	alias	private		One declared error's constructor arguments: its code, then its params when it declares them.
+sym	packages/runtime/server-runtime/src/nestjs.ts	ContractMethod	alias	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	DeclaredContractError	interface	export		A declared error of the api: its code, and its params when the code declares them.
+sym	packages/runtime/server-runtime/src/nestjs.ts	DeclaredStatusException	class	private		An `HttpException` thrown on a contract route whose status the route declares, by role or by status.
+sym	packages/runtime/server-runtime/src/nestjs.ts	DiscoveredContractMethod	interface	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	EXPRESS_PLATFORM	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	ErrorsOf	alias	export		The errors a handler method returns, from its generated signature.
+sym	packages/runtime/server-runtime/src/nestjs.ts	ExcludedRoute	alias	private		A route `setGlobalPrefix`'s `exclude` option keeps unprefixed, as `ApplicationConfig` holds it.
+sym	packages/runtime/server-runtime/src/nestjs.ts	GUARDS_METADATA	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	HEADERS_METADATA	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	HTTP_CODE_METADATA	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	INPUT_RULES_OPTION	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	INTERCEPTORS_METADATA	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	INTERCEPTOR_REPLY	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	INTERNAL_STATUS	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	InputPart	alias	private		The part of an operation's input a part decorator reads, `@createTask.body()`.
+sym	packages/runtime/server-runtime/src/nestjs.ts	JSON_MEDIA	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	JSON_PARSER_NAME	constant	private		The name NestJS gives its default JSON parser, and body-parser every JSON parser it builds.
+sym	packages/runtime/server-runtime/src/nestjs.ts	LOGGER_OPTION	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	MAX_LOGGED_CODE_LENGTH	constant	private		A thrown code goes into a logged message: longer codes are cut, so an app's input never floods the log.
+sym	packages/runtime/server-runtime/src/nestjs.ts	MIDDLEWARE_ROUTES_KEY	constant	private		NestJS binds a middleware applied to a route as an Express route of its own, in a wrapper that keeps no trace of the middleware.
+sym	packages/runtime/server-runtime/src/nestjs.ts	MODULE_OPTION_NAMES	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	MODULE_PATH_METADATA	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	ModuleArguments	alias	private	2	
+sym	packages/runtime/server-runtime/src/nestjs.ts	NEST_FIXES	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	NEST_STATUS_FIXES	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	NEXT_PARAM_TYPE	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	NOT_FOUND	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	NestApiIdentity	interface	export		What tells one api's boundary from another's in an app that serves several (ADR 0025).
+sym	packages/runtime/server-runtime/src/nestjs.ts	NestBoundaryOptions	interface	export		
+sym	packages/runtime/server-runtime/src/nestjs.ts	OPERATION_METADATA	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	OperationMetadata	interface	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	PATH_METADATA	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	REDIRECT_METADATA	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	RENDER_METADATA	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	REPLY_INTERCEPTOR_MARK	constant	private		Marks every api's reply interceptor, so an api's boot check never names another api's as an app interceptor.
+sym	packages/runtime/server-runtime/src/nestjs.ts	REQUEST_METHODS	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	RESPONSES_OPTION	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	RESPONSES_VALUES	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	RESPONSE_INDEX_METADATA	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	RESPONSE_PARAM_TYPE	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	ROOT_PATHS	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	ROUTE_ARGS_METADATA	constant	private		NestJS's own metadata keys and route param types, read through `Reflector` (public decorators write them).
+sym	packages/runtime/server-runtime/src/nestjs.ts	ROUTE_DECORATORS	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	RaisedOutsideContractRoutes	class	private	2	The exceptions the pre-routing filter takes, as a class NestJS's `@Catch` tests with `instanceof`: those raised outside any contract route.
+sym	packages/runtime/server-runtime/src/nestjs.ts	ReplyMode	alias	export		Who writes a contract route's reply after step 10: the handler wrapper, or the seampact reply interceptor.
+sym	packages/runtime/server-runtime/src/nestjs.ts	RequestSettings	interface	private		What the module middleware hands each request context: the module options over the generated settings.
+sym	packages/runtime/server-runtime/src/nestjs.ts	SSE_METADATA	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	SeampactModuleAsyncHooks	interface	export		The arguments of `SeampactModule.forRootAsync`, in the shape of NestJS's `ConfigurableModuleBuilder`.
+sym	packages/runtime/server-runtime/src/nestjs.ts	SeampactModuleClass	interface	export		The api's dynamic module class, as the generated module exports it.
+sym	packages/runtime/server-runtime/src/nestjs.ts	SeampactModuleClass.forRoot	method	public	3	
+sym	packages/runtime/server-runtime/src/nestjs.ts	SeampactModuleClass.forRootAsync	method	public	2	The module with hooks a factory builds from injected providers.
+sym	packages/runtime/server-runtime/src/nestjs.ts	SeampactModuleClass.new	method	public	2	
+sym	packages/runtime/server-runtime/src/nestjs.ts	SeampactModuleOptions	interface	export		The options of `SeampactModule.forRoot(hooks, options)`; the generated module narrows `InputRules`.
+sym	packages/runtime/server-runtime/src/nestjs.ts	TOO_MANY_REQUESTS	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	TooManyRequestsRefusal	class	private		A 429 `HttpException`, such as `@nestjs/throttler`'s, matched without importing the throttler.
+sym	packages/runtime/server-runtime/src/nestjs.ts	UNBOUND_OPERATIONS_OPTION	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	UNBOUND_OPERATIONS_VALUES	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	UnboundOperations	alias	export	2	The value of the `unboundOperations` option of `SeampactModule.forRoot`.
+sym	packages/runtime/server-runtime/src/nestjs.ts	WARN_UNBOUND	constant	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	apiContractErrors	function	private	2	The contract errors one api's filter answers, as a class NestJS's `@Catch` tests with `instanceof`: the runtime's own and the api's `Cont...
+sym	packages/runtime/server-runtime/src/nestjs.ts	appInterceptors	function	private	5	The interceptors of the app, without any api's reply interceptor.
+sym	packages/runtime/server-runtime/src/nestjs.ts	asContractError	function	private	2	
+sym	packages/runtime/server-runtime/src/nestjs.ts	assertAppJsonParserOptions	function	private	2	The app routes' parser is installed once, by the app's first call; its options are checked by name.
+sym	packages/runtime/server-runtime/src/nestjs.ts	assertNoForeignJsonParser	function	private	2	
+sym	packages/runtime/server-runtime/src/nestjs.ts	bodyValidationProblems	function	private	2	
+sym	packages/runtime/server-runtime/src/nestjs.ts	boundaryRouteFilter	function	private		An operation's route, or one route per recorded middleware binding with its method and path; fresh per check.
+sym	packages/runtime/server-runtime/src/nestjs.ts	checkState	function	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	configuredJsonParsers	constant	private	3	
+sym	packages/runtime/server-runtime/src/nestjs.ts	controllerPathProblems	function	private	2	`@Controller('tasks')` or `@Controller({ path })` prefixes every route of the controller.
+sym	packages/runtime/server-runtime/src/nestjs.ts	copyMethodIdentity	function	private	2	The wrapper keeps the method's name and arity (`markResponseHandled` reads `length`) and every metadata a decorator written below the com...
+sym	packages/runtime/server-runtime/src/nestjs.ts	createNestBoundary	function	export	2	The NestJS boundary of one api.
+sym	packages/runtime/server-runtime/src/nestjs.ts	declaresCode	function	private	2	
+sym	packages/runtime/server-runtime/src/nestjs.ts	expressAppKey	function	private	5	The Express app, a function, as a weak map key.
+sym	packages/runtime/server-runtime/src/nestjs.ts	foreignJsonParserCount	function	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	hasInputPart	function	private	2	
+sym	packages/runtime/server-runtime/src/nestjs.ts	interceptorName	function	private	9	An interceptor or a guard is bound as its class or as an instance.
+sym	packages/runtime/server-runtime/src/nestjs.ts	isAppJsonBody	function	private	2	A JSON body on a route of the app's own, no configured api's contract route, as NestJS's default parser reads it.
+sym	packages/runtime/server-runtime/src/nestjs.ts	isConstructor	function	private	2	A class NestJS can name as the controller of an execution context.
+sym	packages/runtime/server-runtime/src/nestjs.ts	isExcludedFromPrefix	function	private	2	NestJS's own exclusion test of `setGlobalPrefix`: a method of the route or every method, and the path's pattern.
+sym	packages/runtime/server-runtime/src/nestjs.ts	isFrameworkDenial	function	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	isOperationHandler	function	private		NestJS copies a controller method's metadata to the handler it registers on Express, so an operation's handler carries the operation's me...
+sym	packages/runtime/server-runtime/src/nestjs.ts	jsonParsersOf	function	private		The JSON parsers on the Express app's router, as NestJS's `isMiddlewareApplied` finds them.
+sym	packages/runtime/server-runtime/src/nestjs.ts	lateJsonParserProblems	function	private	2	A JSON parser installed after `configureApp` never runs on the app's routes: configureApp's parser read them first.
+sym	packages/runtime/server-runtime/src/nestjs.ts	markResponseHandled	function	private	2	Applies `Res()` past both the declared and the decorated parameters, so NestJS leaves the reply to the boundary.
+sym	packages/runtime/server-runtime/src/nestjs.ts	metadataList	function	private	9	The guards or interceptors NestJS's decorators recorded on a method or a class.
+sym	packages/runtime/server-runtime/src/nestjs.ts	methodOf	function	private	9	
+sym	packages/runtime/server-runtime/src/nestjs.ts	middlewareRouteRegistry	function	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	middlewareRoutesOf	function	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	moduleOptionOf	function	private	3	One option of `forRoot`, undefined when the options are no object, which the boot check reports.
+sym	packages/runtime/server-runtime/src/nestjs.ts	moduleOptionsProblems	function	private	2	
+sym	packages/runtime/server-runtime/src/nestjs.ts	nestPath	function	private	5	
+sym	packages/runtime/server-runtime/src/nestjs.ts	preRoutingError	function	private	2	
+sym	packages/runtime/server-runtime/src/nestjs.ts	probeRequest	function	private	2	The request a cache interceptor's `trackBy` reads at boot: the route's method, and its path with each param written as its name.
+sym	packages/runtime/server-runtime/src/nestjs.ts	recordInstalledParser	function	private	3	Records the JSON parsers `install` adds to the router, so a later check tells them from the app's own.
+sym	packages/runtime/server-runtime/src/nestjs.ts	recordMiddlewareRoutes	function	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	requireContext	function	private		
+sym	packages/runtime/server-runtime/src/nestjs.ts	responsesProblems	function	private	2	
+sym	packages/runtime/server-runtime/src/nestjs.ts	statusOf	function	private	3	
+sym	packages/runtime/server-runtime/src/nestjs.ts	throttlerRetryAfterValues	function	private	2	`@nestjs/throttler` sets `Retry-After` on the response before it throws its `ThrottlerException`, a named throttler as `Retry-After-<name>`.
+sym	packages/runtime/server-runtime/src/nestjs.ts	unboundOperationsProblems	function	private	2	
+sym	packages/runtime/server-runtime/src/nestjs.ts	unreadBodyRefusal	function	private	2	A contract body no JSON parser read: its limit and its JSON were never checked, so it never reaches the handler.
+sym	packages/runtime/server-runtime/src/nestjs.ts	writeNestDefaultReply	function	private	2	NestJS's default reply, as its `BaseExceptionFilter` writes it, when the filter has no HTTP adapter to delegate to.
+file	packages/runtime/server-runtime/src/next.ts	The Next.js placement of the shared request checks (ADR 0030), on the Web-standard profile: `routeHandler` runs the boot check when the a...
+sym	packages/runtime/server-runtime/src/next.ts	BODY_READ_FIX	constant	private		
+sym	packages/runtime/server-runtime/src/next.ts	CLIENT_ADDRESS_EXAMPLE	constant	private		
+sym	packages/runtime/server-runtime/src/next.ts	EDGE_RUNTIME_GLOBAL	constant	private		
+sym	packages/runtime/server-runtime/src/next.ts	NEXT_FIXES	constant	private		
+sym	packages/runtime/server-runtime/src/next.ts	NO_RETRY_AFTER	constant	private		A route handler under Next.js receives no `Retry-After` set by a framework middleware before it.
+sym	packages/runtime/server-runtime/src/next.ts	NextRouteHandler	alias	export		A Next.js route handler: the app exports it under every method name from the api's catch-all `route.ts`.
+sym	packages/runtime/server-runtime/src/next.ts	NextRouteOptions	interface	export		The options of one api's route handler on Next.js: the shared ones and the client address of a request.
+sym	packages/runtime/server-runtime/src/next.ts	TRUNCATED_BODY_FIX	constant	private		
+sym	packages/runtime/server-runtime/src/next.ts	createNextBoundary	function	export	2	The Next.js boundary of one api; throws `runtime.edge.unsupported` when the generated module loads on Edge.
+sym	packages/runtime/server-runtime/src/next.ts	refuseEdgeRuntime	function	private	2	Edge is deprecated by Next.js, appends the catch-all params to `request.url` in development and keeps memory stores per isolate; the rout...
+file	packages/runtime/server-runtime/src/node-express-routes.ts	The routes of an Express app, for the framework-route boot check (ADR 0012 "The boot check"): the app's own routes and those of the route...
+sym	packages/runtime/server-runtime/src/node-express-routes.ts	ANY_METHOD	constant	private		
+sym	packages/runtime/server-runtime/src/node-express-routes.ts	EXPRESS_ANY_METHOD	constant	private		
+sym	packages/runtime/server-runtime/src/node-express-routes.ts	ExpressRouteListing	interface	export		
+sym	packages/runtime/server-runtime/src/node-express-routes.ts	Listing	interface	private		
+sym	packages/runtime/server-runtime/src/node-express-routes.ts	MOUNTED_APP_LAYER	constant	private		
+sym	packages/runtime/server-runtime/src/node-express-routes.ts	everyRouteHandler	function	export		Whether every handler of an Express route passes `isOwned`; false for a route without a handler.
+sym	packages/runtime/server-runtime/src/node-express-routes.ts	expressRouteListing	function	export		The routes of an Express app outside the apis it mounts, and a problem per mount the listing cannot read.
+sym	packages/runtime/server-runtime/src/node-express-routes.ts	isEveryHandlerMarked	function	private	2	
+sym	packages/runtime/server-runtime/src/node-express-routes.ts	isObjectLike	function	export	10	Express's apps, routers and layers are functions or objects.
+sym	packages/runtime/server-runtime/src/node-express-routes.ts	isRootMount	function	private	2	Express 4 marks a root mount with `regexp.fast_slash`, Express 5 with `slash`.
+sym	packages/runtime/server-runtime/src/node-express-routes.ts	listLayer	function	private	2	
+sym	packages/runtime/server-runtime/src/node-express-routes.ts	listStack	function	private	2	
+sym	packages/runtime/server-runtime/src/node-express-routes.ts	routeEntries	function	export	2	The methods and path of an Express route, as the listing names them.
+file	packages/runtime/server-runtime/src/node-outgoing-check.ts	The outgoing response check on a Node `ServerResponse` (ADR 0016 "The outgoing response check"): it wraps `writeHead`, `write` and `end` ...
+sym	packages/runtime/server-runtime/src/node-outgoing-check.ts	DECODERS	constant	private		
+sym	packages/runtime/server-runtime/src/node-outgoing-check.ts	NodeFunction	alias	private		
+sym	packages/runtime/server-runtime/src/node-outgoing-check.ts	Phase	alias	private		
+sym	packages/runtime/server-runtime/src/node-outgoing-check.ts	bound	function	private	4	
+sym	packages/runtime/server-runtime/src/node-outgoing-check.ts	cacheControlOf	function	private	3	The reply's `Cache-Control` as one string; a header set several times joins in order.
+sym	packages/runtime/server-runtime/src/node-outgoing-check.ts	decodedBody	function	private	2	The held body as the client decodes it, or the violation: a compressed body (compression middleware) is decoded within the cap, and an en...
+sym	packages/runtime/server-runtime/src/node-outgoing-check.ts	define	function	private	4	
+sym	packages/runtime/server-runtime/src/node-outgoing-check.ts	headerPairs	function	private	2	A `writeHead` headers argument: an object, a flat `[name, value, ...]` list, or a list of pairs.
+sym	packages/runtime/server-runtime/src/node-outgoing-check.ts	installOutgoingCheck	function	export		Installs the check on this request's response object only, around `writeHead`, `write` and `end`.
+sym	packages/runtime/server-runtime/src/node-outgoing-check.ts	recordedReply	function	private	4	
+sym	packages/runtime/server-runtime/src/node-outgoing-check.ts	withHeadersSet	function	private	2	Moves the headers of `writeHead(status, [message,] headers)` onto the response, so the check sees them as it sees `setHeader` (a framewor...
+file	packages/runtime/server-runtime/src/node-reply-compression.ts	The boundary's own compression of its replies, for a framework whose compression plugin never sees them (Fastify's `reply.hijack()` skips...
+sym	packages/runtime/server-runtime/src/node-reply-compression.ts	ACCEPT_ENCODING	constant	private		
+sym	packages/runtime/server-runtime/src/node-reply-compression.ts	ANY_CODING	constant	private		
+sym	packages/runtime/server-runtime/src/node-reply-compression.ts	COMPRESSION_THRESHOLD_BYTES	constant	export		The smallest body the boundary compresses by default, the default threshold of `@fastify/compress`.
+sym	packages/runtime/server-runtime/src/node-reply-compression.ts	ENCODERS	constant	private		In the server's order of preference, which breaks a tie between equal client qualities.
+sym	packages/runtime/server-runtime/src/node-reply-compression.ts	Encoder	alias	private		
+sym	packages/runtime/server-runtime/src/node-reply-compression.ts	FULL_QUALITY	constant	private		
+sym	packages/runtime/server-runtime/src/node-reply-compression.ts	NOT_MODIFIED	constant	private		
+sym	packages/runtime/server-runtime/src/node-reply-compression.ts	QUALITY_PARAMETER	constant	private		
+sym	packages/runtime/server-runtime/src/node-reply-compression.ts	compressedReply	function	export		The reply encoded for a client's `Accept-Encoding`, or as is when it is small, encoded or not accepted.
+sym	packages/runtime/server-runtime/src/node-reply-compression.ts	preferredEncoder	function	private	2	The supported coding with the highest quality above zero; `*` stands for any coding the header does not name.
+sym	packages/runtime/server-runtime/src/node-reply-compression.ts	qualityOf	function	private	2	A coding without a numeric `q` has quality 1 (RFC 9110 section 12.4.2).
+sym	packages/runtime/server-runtime/src/node-reply-compression.ts	representedBytes	function	private	2	A 304 stands for the body of its 200, which decides the coding that body would get.
+sym	packages/runtime/server-runtime/src/node-reply-compression.ts	weakEtag	function	private	3	The encoded body is another representation of the same content, so its validator is weak.
+file	packages/runtime/server-runtime/src/node-reply.ts	The boundary's own replies written on a Node `ServerResponse`: a contract reply after its idempotency record, a contract error reported a...
+sym	packages/runtime/server-runtime/src/node-reply.ts	ReplyEncoder	alias	export		Turns a contract reply into the one written on a response, after its idempotency record keeps it as rendered.
+sym	packages/runtime/server-runtime/src/node-reply.ts	applyReplyHeaders	function	export	2	Replaces the body headers and the reply's own names, merges `Vary`, and keeps what the app's middleware set (CORS, security headers, a th...
+sym	packages/runtime/server-runtime/src/node-reply.ts	encodeBoundaryReplies	function	export		Encodes every reply the boundary writes on this response, a replay and a contract error included.
+sym	packages/runtime/server-runtime/src/node-reply.ts	replyEncoders	constant	private		The encoder of each response whose framework leaves the boundary's replies unencoded.
+sym	packages/runtime/server-runtime/src/node-reply.ts	respondNotServed	function	export		The reply to a request the contract does not serve: the 404 in the api's format of the route `notServedRoute` finds, else a bare 404 with...
+sym	packages/runtime/server-runtime/src/node-reply.ts	respondWithError	function	export		Reports an unexpected failure to the hook (or the log), then writes the error in the api's format.
+sym	packages/runtime/server-runtime/src/node-reply.ts	responseHeaderValues	function	export	2	The values of a response header as text, none when it is not set.
+sym	packages/runtime/server-runtime/src/node-reply.ts	writeContractReply	function	export		Writes a reply of the boundary's own with `res.end`, after completing its idempotency record.
+file	packages/runtime/server-runtime/src/node-request.ts	The Node request glue the Node server targets share: the raw request target, the request as the shared checks read it, the JSON parser's ...
+sym	packages/runtime/server-runtime/src/node-request.ts	BODY_PARSER_REFUSAL_TYPES	constant	private		The refusals of `body-parser` a contract route answers in the api's format, by the error's `type`.
+sym	packages/runtime/server-runtime/src/node-request.ts	DEFAULT_METHOD	constant	export		The method a request without one is reported under.
+sym	packages/runtime/server-runtime/src/node-request.ts	ExpressBodyGlue	interface	export		The body glue of one api: the parser's `verify` function and the byte count it recorded.
+sym	packages/runtime/server-runtime/src/node-request.ts	ExpressBodyGlue.keepRawBody	method	public		The JSON parser's `verify` function, with NestJS `rawBody` off.
+sym	packages/runtime/server-runtime/src/node-request.ts	ExpressBodyGlue.recordedBodyBytes	method	public		The parsed byte count `keepRawBody` recorded, when the parser ran with it.
+sym	packages/runtime/server-runtime/src/node-request.ts	ExpressRequest	interface	export		The request as Express hands it on.
+sym	packages/runtime/server-runtime/src/node-request.ts	FIRST_CLIENT_ERROR_STATUS	constant	private		
+sym	packages/runtime/server-runtime/src/node-request.ts	FIRST_SERVER_ERROR_STATUS	constant	private		
+sym	packages/runtime/server-runtime/src/node-request.ts	PAYLOAD_TOO_LARGE	constant	private		
+sym	packages/runtime/server-runtime/src/node-request.ts	announcesBody	function	export	2	Whether a request announces body bytes: a non-zero Content-Length or a Transfer-Encoding.
+sym	packages/runtime/server-runtime/src/node-request.ts	bodyParserError	function	export	3	A body parser's refusal on a contract route, as its contract role or the code of its status.
+sym	packages/runtime/server-runtime/src/node-request.ts	bodyParserRefusal	function	export		A `body-parser` refusal mapped to its contract role; undefined for any other error.
+sym	packages/runtime/server-runtime/src/node-request.ts	clearEmptyBody	function	export		Zero body bytes is no body, on every Node target: clears the `{}` that `body-parser` sets for an empty or absent body, so a required body...
+sym	packages/runtime/server-runtime/src/node-request.ts	contractRequest	function	export		The request as the shared checks read it.
+sym	packages/runtime/server-runtime/src/node-request.ts	expressBodyGlue	function	export		
+sym	packages/runtime/server-runtime/src/node-request.ts	ownBodyParserRefusal	function	export		Any client error of the route's own body parser (a corrupt compressed body, a length mismatch, an aborted request) mapped by its status; ...
+sym	packages/runtime/server-runtime/src/node-request.ts	parserErrorStatus	function	export		The HTTP status a body parser's error carries, as `body-parser` and `http-errors` set it.
+sym	packages/runtime/server-runtime/src/node-request.ts	pathnameOf	function	export		
+sym	packages/runtime/server-runtime/src/node-request.ts	payloadTooLargeError	function	private	2	A parser limit below the route's would refuse bodies the contract accepts: a setup error, not the client's.
+sym	packages/runtime/server-runtime/src/node-request.ts	reportedRequest	function	export		The method and raw path a reply or a report names.
+sym	packages/runtime/server-runtime/src/node-request.ts	requestTarget	function	export		The request target as Express routes it: raw, never normalized (no dot segment resolved, no `\\` turned into `/`).
+file	packages/runtime/server-runtime/src/node.ts	The `ServerResponse` and `IncomingMessage` side of the runtime, for the Node server placements.
+file	packages/runtime/server-runtime/src/outgoing-verdict.ts	The verdict rules of the outgoing response check (ADR 0016 "The outgoing response check"), shared by every server profile: whoever writes...
+sym	packages/runtime/server-runtime/src/outgoing-verdict.ts	DEBUG_NODE_ENV	constant	private		The `NODE_ENV` under which an exception the boundary does not map is left to the framework's own error handler.
+sym	packages/runtime/server-runtime/src/outgoing-verdict.ts	HoldReason	alias	export	2	Why a body is held: an error body to read its code, a success body to validate it.
+sym	packages/runtime/server-runtime/src/outgoing-verdict.ts	LIST_SHAPES	constant	private		
+sym	packages/runtime/server-runtime/src/outgoing-verdict.ts	MAX_CHECKED_ERROR_BODY_BYTES	constant	export		The longest error body the check holds to read its code; a longer one is a violation.
+sym	packages/runtime/server-runtime/src/outgoing-verdict.ts	NOT_MODIFIED	constant	private		
+sym	packages/runtime/server-runtime/src/outgoing-verdict.ts	STACK_FRAME_LOCATION	constant	private		A stack frame's location: `at name (file:line:column)` or `at file:line:column`.
+sym	packages/runtime/server-runtime/src/outgoing-verdict.ts	StatusVerdict	alias	export		What the check does with a reply the boundary did not write, once its status is known.
+sym	packages/runtime/server-runtime/src/outgoing-verdict.ts	TABLE_SHAPE	constant	private		
+sym	packages/runtime/server-runtime/src/outgoing-verdict.ts	UNKNOWN_LOCATION	constant	private		
+sym	packages/runtime/server-runtime/src/outgoing-verdict.ts	UTF8_KEEPING_BOM	constant	private		
+sym	packages/runtime/server-runtime/src/outgoing-verdict.ts	ViolatingReply	interface	export		What `onUnexpectedError` receives for a reply outside the contract when no exception is known.
+sym	packages/runtime/server-runtime/src/outgoing-verdict.ts	bodyItems	function	private	2	The items a body holds by its shape: a list or page is a JSON array, a table a JSON object keyed by item id (ADR 0002 section 6), any oth...
+sym	packages/runtime/server-runtime/src/outgoing-verdict.ts	debugPassedContexts	constant	private		The requests whose exception the debug line already named, so a reply checked twice logs it once.
+sym	packages/runtime/server-runtime/src/outgoing-verdict.ts	errorBodyViolation	function	export		The violation of a held error body, from its status and media type, or undefined when it is in the contract.
+sym	packages/runtime/server-runtime/src/outgoing-verdict.ts	isDebugMode	function	export		True under `NODE_ENV=development`, read at each request so a test or a process can switch it.
+sym	packages/runtime/server-runtime/src/outgoing-verdict.ts	leftToFrameworkInDebug	function	export		Under debug, a violating reply written for an exception the boundary does not map goes out as the framework's error handler wrote it, wha...
+sym	packages/runtime/server-runtime/src/outgoing-verdict.ts	messageOf	function	private	2	
+sym	packages/runtime/server-runtime/src/outgoing-verdict.ts	oversizedDecodedBodyViolation	function	export		The violation of a held body longer than the check holds once decoded.
+sym	packages/runtime/server-runtime/src/outgoing-verdict.ts	oversizedErrorBodyViolation	function	export		The violation of an error body longer than the check holds.
+sym	packages/runtime/server-runtime/src/outgoing-verdict.ts	parseJson	function	private	3	
+sym	packages/runtime/server-runtime/src/outgoing-verdict.ts	payloadAt	function	private	2	The payload, or a page's items, under the members of the format's envelope or the paging style's body.
+sym	packages/runtime/server-runtime/src/outgoing-verdict.ts	reportViolation	function	export		Reports a violation replaced by a 500 under `responses: strict`: the kept exception, else the violating reply, to `onUnexpectedError`, or...
+sym	packages/runtime/server-runtime/src/outgoing-verdict.ts	statusVerdict	function	export		The verdict on a status the app wrote: declared and checked, declared and passed, or a violation.
+sym	packages/runtime/server-runtime/src/outgoing-verdict.ts	successBodyViolation	function	export		The violation of a held success body against its output schema, or undefined when it validates.
+sym	packages/runtime/server-runtime/src/outgoing-verdict.ts	tableKeyMismatch	function	private	2	A table's keys are its items' ids: the first key that differs from its item's id property, described.
+sym	packages/runtime/server-runtime/src/outgoing-verdict.ts	thrownAt	function	private	2	`file:line` of the first stack frame that names one.
+sym	packages/runtime/server-runtime/src/outgoing-verdict.ts	undecodableBodyViolation	function	export		The violation of a held body its declared content coding does not decode.
+sym	packages/runtime/server-runtime/src/outgoing-verdict.ts	unreadableEncodingViolation	function	export		The violation of a held body in a content coding the check has no decoder for.
+sym	packages/runtime/server-runtime/src/outgoing-verdict.ts	warnViolation	function	export		Logs a violation that goes out as written under `responses: warn`; the check logs it once per reply.
+file	packages/runtime/server-runtime/src/page-reply.ts	The page a paged list answers (ADR 0002 section 14): the facts the handler returns beside the items, the ones the boundary reads from the...
+sym	packages/runtime/server-runtime/src/page-reply.ts	FIRST_OFFSET	constant	private		
+sym	packages/runtime/server-runtime/src/page-reply.ts	HANDLER_FACT_TYPES	constant	private		The type of each member a handler returns beside the items; only the cursors may be absent, at either end.
+sym	packages/runtime/server-runtime/src/page-reply.ts	HandlerPage	interface	export		A handler's page: its items, and the members its paging style asks for beside them.
+sym	packages/runtime/server-runtime/src/page-reply.ts	MORE_FACT	constant	private		
+sym	packages/runtime/server-runtime/src/page-reply.ts	OPTIONAL_HANDLER_FACTS	constant	private		
+sym	packages/runtime/server-runtime/src/page-reply.ts	TOTAL_FACT	constant	private		
+sym	packages/runtime/server-runtime/src/page-reply.ts	handlerPage	function	export		The page the handler returned, checked against its paging style; a missing or mistyped member is a 500.
+sym	packages/runtime/server-runtime/src/page-reply.ts	isRecordCount	function	private	2	
+sym	packages/runtime/server-runtime/src/page-reply.ts	numberOrUndefined	function	private	5	
+sym	packages/runtime/server-runtime/src/page-reply.ts	numberedPageSlots	function	private	2	A page or offset position: the boundary counts the page, its records and the URLs from the request.
+sym	packages/runtime/server-runtime/src/page-reply.ts	pagePreviousUrl	function	private	2	An offset between two page starts goes back one limit, never below the first record.
+sym	packages/runtime/server-runtime/src/page-reply.ts	pageSlots	function	private	2	The response roles but the items: the handler's facts, the request's position and limit, and the page URLs.
+sym	packages/runtime/server-runtime/src/page-reply.ts	pageUrl	function	private	7	A query-only reference (RFC 3986): it resolves against the URL the client called, so it keeps a path prefix a reverse proxy stripped.
+sym	packages/runtime/server-runtime/src/page-reply.ts	renderedMeta	function	private	2	The style's meta members, joined into the format's `$meta`; none leaves `$meta` without a value.
+sym	packages/runtime/server-runtime/src/page-reply.ts	renderedPage	function	export		The page body and the headers its style writes, from the projected items and the request's position.
+sym	packages/runtime/server-runtime/src/page-reply.ts	tokenPageSlots	function	private	2	A cursor or since position: the URLs carry the tokens the handler returned.
+file	packages/runtime/server-runtime/src/plain-object.ts	Whether a value is a JSON object, with no other runtime import, so a module the package's own tests import stays free of the hooks package.
+sym	packages/runtime/server-runtime/src/plain-object.ts	isPlainObject	function	export		Whether a value is a JSON object (not null, not an array).
+file	packages/runtime/server-runtime/src/record-loaders.ts	The record loaders an app registers per resource: the boundary loads the record before a route check and passes it to the decider as `sub...
+sym	packages/runtime/server-runtime/src/record-loaders.ts	LOADERS_OPTION	constant	export		
+sym	packages/runtime/server-runtime/src/record-loaders.ts	RecordLoadContext	interface	export		What a loader sees besides the id: the caller and the request, to scope the lookup.
+sym	packages/runtime/server-runtime/src/record-loaders.ts	RecordLoader	alias	export		Loads the record of one resource by id; undefined when there is none, and the decider then sees the id only.
+sym	packages/runtime/server-runtime/src/record-loaders.ts	RecordLoaders	alias	export		The loaders by resource type, the `type` of a right's subject.
+sym	packages/runtime/server-runtime/src/record-loaders.ts	recordLoadersProblems	function	export		The boot problems of a `loaders` option: not an object, or a resource whose loader is no function.
+file	packages/runtime/server-runtime/src/replay-retention.ts	Which replies an idempotency record keeps for a replay: not a server error, which the client may retry, and not an error reply its sender...
+sym	packages/runtime/server-runtime/src/replay-retention.ts	CLIENT_ERROR_FLOOR	constant	private		
+sym	packages/runtime/server-runtime/src/replay-retention.ts	SERVER_ERROR_FLOOR	constant	private		
+sym	packages/runtime/server-runtime/src/replay-retention.ts	SettledReply	interface	export		The part of a contract reply the rule reads.
+sym	packages/runtime/server-runtime/src/replay-retention.ts	isKeptForReplay	function	export		True when the reply is kept for a replay; false when the record is abandoned, as after a 5xx.
+file	packages/runtime/server-runtime/src/reply-headers.ts	The header names the boundary's replies own, and the rule that sets them on a reply someone else built: the body headers are replaced, th...
+sym	packages/runtime/server-runtime/src/reply-headers.ts	BODY_HEADERS	constant	export		Headers that describe the body: the boundary replaces them, and keeps every other header the app set.
+sym	packages/runtime/server-runtime/src/reply-headers.ts	CACHE_CONTROL_HEADER	constant	export		
+sym	packages/runtime/server-runtime/src/reply-headers.ts	CONTENT_ENCODING_HEADER	constant	export		
+sym	packages/runtime/server-runtime/src/reply-headers.ts	CONTENT_LENGTH_HEADER	constant	export		
+sym	packages/runtime/server-runtime/src/reply-headers.ts	CONTENT_TYPE_HEADER	constant	export		
+sym	packages/runtime/server-runtime/src/reply-headers.ts	ETAG_HEADER	constant	export		
+sym	packages/runtime/server-runtime/src/reply-headers.ts	NO_STORE_DIRECTIVE	constant	export		
+sym	packages/runtime/server-runtime/src/reply-headers.ts	ReplyHeaderPairs	alias	export		A reply's header pairs, in their order and as set.
+sym	packages/runtime/server-runtime/src/reply-headers.ts	VARY_HEADER	constant	export		
+sym	packages/runtime/server-runtime/src/reply-headers.ts	WEAK_ETAG_PREFIX	constant	export		The prefix of a weak entity tag, which a compressing middleware writes for the boundary's strong one.
+sym	packages/runtime/server-runtime/src/reply-headers.ts	groupedHeaders	function	export		The reply's headers grouped by lowercase name, in their order.
+sym	packages/runtime/server-runtime/src/reply-headers.ts	hasNoStoreDirective	function	export		True when a `Cache-Control` value carries `no-store`: `private, no-store` does, a value that lacks it does not.
+sym	packages/runtime/server-runtime/src/reply-headers.ts	mergedVary	function	export		The `Vary` names already set followed by the added ones, each once whatever its case.
+file	packages/runtime/server-runtime/src/response-headers.ts	The response headers the route table derives (ADR 0004 section 7): a deprecated operation's Deprecation and Sunset texts and its successo...
+sym	packages/runtime/server-runtime/src/response-headers.ts	DerivedResponseHeaders	interface	export		A response's derived headers: those of a success, and the entity tag, which a 304 keeps too.
+sym	packages/runtime/server-runtime/src/response-headers.ts	ENCODED_OCTET_DIGITS	constant	private		
+sym	packages/runtime/server-runtime/src/response-headers.ts	ENTITY_TAG_TEXT	constant	private		RFC 9110 section 8.8.3 `etagc`: a version whose text holds another character makes no strong entity tag.
+sym	packages/runtime/server-runtime/src/response-headers.ts	HEX_RADIX	constant	private		
+sym	packages/runtime/server-runtime/src/response-headers.ts	PATH_PARAM	constant	private		
+sym	packages/runtime/server-runtime/src/response-headers.ts	UNRESERVED_CHARACTER	constant	private		RFC 3986 `unreserved`: every other octet of a path param's UTF-8 bytes is percent-encoded, `%` included.
+sym	packages/runtime/server-runtime/src/response-headers.ts	derivedResponseHeaders	function	export		The derived headers of `response` for the handler's body; a body the entity tag cannot be read from is a 500.
+sym	packages/runtime/server-runtime/src/response-headers.ts	encodedPathSegment	function	export	2	Every octet of the value's UTF-8 bytes outside RFC 3986 `unreserved` percent-encoded.
+sym	packages/runtime/server-runtime/src/response-headers.ts	successorLink	function	export	3	RFC 8288: `<target>; rel="<rel>"`, the target the successor's path with each param the request's param of the same name, its decoded valu...
+sym	packages/runtime/server-runtime/src/response-headers.ts	unreadableVersion	function	private	2	
+sym	packages/runtime/server-runtime/src/response-headers.ts	versionEntityTag	function	private	2	The item's version as a strong entity tag, `"7"`: the field's integer or text, as the client sends it back.
+file	packages/runtime/server-runtime/src/retry-after.ts	The delay a throttler's `Retry-After` names, read from the reply headers it set or the headers its exception carries, as the facts of the...
+sym	packages/runtime/server-runtime/src/retry-after.ts	ASCTIME_DATE	constant	private		
+sym	packages/runtime/server-runtime/src/retry-after.ts	CENTURY	constant	private		
+sym	packages/runtime/server-runtime/src/retry-after.ts	CLOCK	constant	private		
+sym	packages/runtime/server-runtime/src/retry-after.ts	DELTA_SECONDS	constant	private		
+sym	packages/runtime/server-runtime/src/retry-after.ts	IMF_FIXDATE	constant	private		The three HTTP-date forms of RFC 9110, each read as UTC; the capture groups are day, month, year, h, m, s.
+sym	packages/runtime/server-runtime/src/retry-after.ts	LONG_DAYS	constant	private		
+sym	packages/runtime/server-runtime/src/retry-after.ts	MAXIMUM_DELAY_MS	constant	private		The schema maximum of `retryAfterMs`: a longer delay is capped, never written as Infinity.
+sym	packages/runtime/server-runtime/src/retry-after.ts	MILLISECONDS_PER_SECOND	constant	private		
+sym	packages/runtime/server-runtime/src/retry-after.ts	MONTHS	constant	private		
+sym	packages/runtime/server-runtime/src/retry-after.ts	MONTH_NAMES	constant	private		
+sym	packages/runtime/server-runtime/src/retry-after.ts	RETRY_AFTER_HEADER	constant	export		
+sym	packages/runtime/server-runtime/src/retry-after.ts	RFC_850_DATE	constant	private		
+sym	packages/runtime/server-runtime/src/retry-after.ts	RFC_850_FUTURE_LIMIT_YEARS	constant	private		
+sym	packages/runtime/server-runtime/src/retry-after.ts	RetryAfterFacts	interface	export		The data of the `rateLimited` role a 429 refusal gives: the delay before a retry, in milliseconds.
+sym	packages/runtime/server-runtime/src/retry-after.ts	SHORT_DAYS	constant	private		
+sym	packages/runtime/server-runtime/src/retry-after.ts	defaultHeaderValues	function	private	2	The headers `getDefaultHeaders()` returns, as `@adonisjs/limiter` writes them; a throwing call is logged, not fatal.
+sym	packages/runtime/server-runtime/src/retry-after.ts	exceptionRetryAfterValues	function	private	2	
+sym	packages/runtime/server-runtime/src/retry-after.ts	headerValueTexts	function	export	2	A header value as a framework returns it (a string, a number or a list of them), as its text values.
+sym	packages/runtime/server-runtime/src/retry-after.ts	headerValues	function	private	4	A header holder as exceptions carry one: Web `Headers`, or an object of names to a string or number.
+sym	packages/runtime/server-runtime/src/retry-after.ts	httpDateMilliseconds	function	private	2	
+sym	packages/runtime/server-runtime/src/retry-after.ts	retryAfterFacts	function	export		The delay of the first usable `Retry-After`: of the reply headers the framework or the throttler already set, else of the exception's own...
+sym	packages/runtime/server-runtime/src/retry-after.ts	retryAfterMilliseconds	function	export	2	A `Retry-After` value in milliseconds from `now`: delta-seconds, or an HTTP-date never before now, capped at the schema maximum.
+sym	packages/runtime/server-runtime/src/retry-after.ts	rfc850Year	function	private	2	RFC 9110: a two-digit year more than 50 years ahead of now means the past century.
+sym	packages/runtime/server-runtime/src/retry-after.ts	utcMilliseconds	function	private	4	The date as UTC milliseconds; undefined when a field overflows (31 Feb, 25:00) so no date is invented.
+file	packages/runtime/server-runtime/src/runtime-logger.ts	Where the generated boundary writes the messages it has for the operator (a warning, an unexpected failure).
+sym	packages/runtime/server-runtime/src/runtime-logger.ts	RuntimeLogger	interface	export		The two levels the boundary writes.
+sym	packages/runtime/server-runtime/src/runtime-logger.ts	RuntimeLogger.error	method	public		
+sym	packages/runtime/server-runtime/src/runtime-logger.ts	RuntimeLogger.warn	method	public		
+sym	packages/runtime/server-runtime/src/runtime-logger.ts	apiLoggers	constant	private		The logger of each api registered with its route table, read inside that api's requests.
+sym	packages/runtime/server-runtime/src/runtime-logger.ts	currentLogger	function	private	3	Inside a contract request, the logger of the request's api; outside one, the last registration's.
+sym	packages/runtime/server-runtime/src/runtime-logger.ts	installedLogger	variable	private		
+sym	packages/runtime/server-runtime/src/runtime-logger.ts	isRuntimeLogger	function	private		
+sym	packages/runtime/server-runtime/src/runtime-logger.ts	loggerOf	function	private	4	
+sym	packages/runtime/server-runtime/src/runtime-logger.ts	loggerProblems	function	export		The boot problems of a `logger` that is not an object with `warn` and `error` functions; none when it is.
+sym	packages/runtime/server-runtime/src/runtime-logger.ts	runtimeLog	constant	export		The boundary's logger: the app's when it registered one, else the console, read at each call.
+sym	packages/runtime/server-runtime/src/runtime-logger.ts	runtimeLogOf	function	export		The logger of one api, for a message written outside its requests (a mount error, a failed write): the api's own when its registration ke...
+sym	packages/runtime/server-runtime/src/runtime-logger.ts	useRuntimeLogger	function	export		Installs the logger of an api's registration, before its boot check so that the check logs through it.
+file	packages/runtime/server-runtime/src/sha256.ts	The SHA-256 digests of the boundary (the strong ETag, the throttle bucket key, the idempotency key) on Web Crypto, so every server target...
+sym	packages/runtime/server-runtime/src/sha256.ts	BASE64_PAD	constant	private		The SHA-256 digests of the boundary (the strong ETag, the throttle bucket key, the idempotency key) on Web Crypto, so every server target...
+sym	packages/runtime/server-runtime/src/sha256.ts	arrayBufferBacked	function	private	2	`digest` takes an `ArrayBuffer`-backed view, which a Node `Buffer` may not be; only such a view is copied.
+sym	packages/runtime/server-runtime/src/sha256.ts	isArrayBufferBacked	function	private	2	
+sym	packages/runtime/server-runtime/src/sha256.ts	sha256	function	private	3	
+sym	packages/runtime/server-runtime/src/sha256.ts	sha256Base64Url	function	export		The SHA-256 of the UTF-8 text or the bytes, as unpadded base64url.
+sym	packages/runtime/server-runtime/src/sha256.ts	sha256Hex	function	export		The SHA-256 of the UTF-8 text or the bytes, as lowercase hex.
+file	packages/runtime/server-runtime/src/signature-header.ts	Parses a template scheme's signature header (ADR 0013 "Test vectors") into the parts the authenticate hook receives.
+sym	packages/runtime/server-runtime/src/signature-header.ts	DIGITS	constant	private		
+sym	packages/runtime/server-runtime/src/signature-header.ts	NAME_SEPARATOR	constant	private		
+sym	packages/runtime/server-runtime/src/signature-header.ts	PAIR_FORMAT	constant	private		
+sym	packages/runtime/server-runtime/src/signature-header.ts	PAIR_SEPARATOR	constant	private		
+sym	packages/runtime/server-runtime/src/signature-header.ts	ParsedSignatureHeader	interface	export		
+sym	packages/runtime/server-runtime/src/signature-header.ts	SIGNATURE_SLOT	constant	private		
+sym	packages/runtime/server-runtime/src/signature-header.ts	TIMESTAMP_SLOT	constant	private		
+sym	packages/runtime/server-runtime/src/signature-header.ts	parsePrefixedHeader	function	private	2	A literal prefix followed by `{sig}`, as `sha256={sig}`: the signature is what follows the prefix.
+sym	packages/runtime/server-runtime/src/signature-header.ts	parseSignatureHeader	function	export		The header parsed by its format (`t={ts},v1={sig}`): comma-separated `name=value` pairs, each named slot read from its pair; a repeated s...
+sym	packages/runtime/server-runtime/src/signature-header.ts	slotNames	function	private	2	The pair names carrying `{ts}` and `{sig}` in a format such as `t={ts},v1={sig}`.
+file	packages/runtime/server-runtime/src/transport-checks.ts	The contract's part of step 1 (ADR 0012): the route's own body limit and its media type, checked once the platform's parser has read the ...
+sym	packages/runtime/server-runtime/src/transport-checks.ts	CHARSET_PARAMETER	constant	private		
+sym	packages/runtime/server-runtime/src/transport-checks.ts	IDENTITY_ENCODING	constant	export		The content coding of a body sent as is.
+sym	packages/runtime/server-runtime/src/transport-checks.ts	PlatformFixes	interface	export		The setup fixes a framework placement names in its logs; the shared checks know no framework.
+sym	packages/runtime/server-runtime/src/transport-checks.ts	ReadBody	interface	export		What the platform reports about the body it read.
+sym	packages/runtime/server-runtime/src/transport-checks.ts	UNSUPPORTED_MEDIA_ROLE	constant	private		
+sym	packages/runtime/server-runtime/src/transport-checks.ts	UTF8_CHARSETS	constant	private		
+sym	packages/runtime/server-runtime/src/transport-checks.ts	bodySize	function	private	4	The parsed bytes first, since the parser inflates a compressed body; Content-Length only for an identity body.
+sym	packages/runtime/server-runtime/src/transport-checks.ts	bodySizeRefusal	function	export	2	Step 1's body-limit check alone, once the platform's parser has read the body.
+sym	packages/runtime/server-runtime/src/transport-checks.ts	charsetOf	function	export	2	The lowercase `charset` parameter of a Content-Type value, without quotes; undefined when it has none.
+sym	packages/runtime/server-runtime/src/transport-checks.ts	charsetRefusal	function	export		The 415 of a JSON body whose Content-Type names a charset other than UTF-8, or undefined.
+sym	packages/runtime/server-runtime/src/transport-checks.ts	hasBody	function	private	3	
+sym	packages/runtime/server-runtime/src/transport-checks.ts	isMediaOf	function	private	2	The declared media type exactly: a `+json` suffix (`application/merge-patch+json`) is another media type.
+sym	packages/runtime/server-runtime/src/transport-checks.ts	mediaTypeRefusal	function	export	2	Step 1's media-type check alone, for a placement that runs it before the body is read.
+sym	packages/runtime/server-runtime/src/transport-checks.ts	transportRefusal	function	export		The refusal of step 1's contract checks, or undefined when the request passes them.
+file	packages/runtime/server-runtime/src/version-header.ts	The version a write sends in a request header (grammar section 6), read before the input is validated: a missing or empty one answers the...
+sym	packages/runtime/server-runtime/src/version-header.ts	ANY_ENTITY_TAG	constant	private		
+sym	packages/runtime/server-runtime/src/version-header.ts	ENTITY_TAG	constant	private		
+sym	packages/runtime/server-runtime/src/version-header.ts	PRECONDITION_FAILED_ROLE	constant	private		
+sym	packages/runtime/server-runtime/src/version-header.ts	PRECONDITION_REQUIRED_ROLE	constant	private		
+sym	packages/runtime/server-runtime/src/version-header.ts	sentVersion	function	export		The version an `If-Match` tag carries, undefined for another header source or none; throws the operation's 428 or 412 code when the versi...
+file	packages/runtime/server-runtime/src/version.ts	The runtime's own version, which the release pipeline stamps at the generators' version (ADR 0025, G1).
+sym	packages/runtime/server-runtime/src/version.ts	SERVER_RUNTIME_VERSION	constant	export		The version of this runtime; unreleased, the development version the generators of the same checkout stamp.
+file	packages/runtime/server-runtime/src/web-body-stream.ts	Body streams of the Web-standard server profile: a gzip, deflate or br body decoded with the runtime's `DecompressionStream`, and a strea...
+sym	packages/runtime/server-runtime/src/web-body-stream.ts	ByteStream	alias	export		A stream of body bytes, as `Request` and `Response` carry it.
+sym	packages/runtime/server-runtime/src/web-body-stream.ts	Bytes	alias	export		Body bytes over an `ArrayBuffer` of their own, as a body stream carries them.
+sym	packages/runtime/server-runtime/src/web-body-stream.ts	CappedRead	alias	export		What a capped read gives: every byte, or the bytes read past the cap and the whole body as a stream again, which the caller sends or canc...
+sym	packages/runtime/server-runtime/src/web-body-stream.ts	DECOMPRESSION_FORMATS	constant	private		The content codings the boundary decodes, by their `DecompressionStream` format.
+sym	packages/runtime/server-runtime/src/web-body-stream.ts	DecoderChunk	alias	private		A chunk the decoder's writable side takes, any `BufferSource`.
+sym	packages/runtime/server-runtime/src/web-body-stream.ts	DecompressionFormat	alias	private		A format the runtime's `DecompressionStream` takes.
+sym	packages/runtime/server-runtime/src/web-body-stream.ts	byteStreamOf	function	export		A stream of the bytes, in one chunk.
+sym	packages/runtime/server-runtime/src/web-body-stream.ts	canDecode	function	export		Whether the boundary decodes a content coding: a known one whose format the runtime's decoder takes.
+sym	packages/runtime/server-runtime/src/web-body-stream.ts	contentCoding	function	export		The normalized content coding of a header value; identity when absent.
+sym	packages/runtime/server-runtime/src/web-body-stream.ts	decodedStream	function	export		The source decoded from a content coding, undefined for a coding `canDecode` refuses.
+sym	packages/runtime/server-runtime/src/web-body-stream.ts	decoderOf	function	private	3	
+sym	packages/runtime/server-runtime/src/web-body-stream.ts	isDecompressionFormat	function	private		The DOM typings omit "brotli", which Node, Bun and Deno take; a runtime without a format throws, caught above.
+sym	packages/runtime/server-runtime/src/web-body-stream.ts	isOverArrayBuffer	function	private	2	
+sym	packages/runtime/server-runtime/src/web-body-stream.ts	joinedBytes	function	export	3	The chunks as one array of bytes.
+sym	packages/runtime/server-runtime/src/web-body-stream.ts	ownBufferBytes	function	private	2	A chunk over a shared buffer is copied: a decoder takes bytes over an `ArrayBuffer` only.
+sym	packages/runtime/server-runtime/src/web-body-stream.ts	readCapped	function	export		Reads a stream up to `maxBytes`; past the cap, the bytes held so far and the whole body as a stream.
+sym	packages/runtime/server-runtime/src/web-body-stream.ts	wholeStream	function	private	2	The held bytes first, then what the reader has not read yet, so a body read in part goes out whole.
+file	packages/runtime/server-runtime/src/web-contract-steps.ts	The steps of one contract request every Web-standard placement runs (ADR 0020, ADR 0030 "Placement"): the media type, the bounded body re...
+sym	packages/runtime/server-runtime/src/web-contract-steps.ts	NO_BODY	constant	private		
+sym	packages/runtime/server-runtime/src/web-contract-steps.ts	WebContractSteps	interface	export		What one Web-standard placement gives the shared steps of a contract request.
+sym	packages/runtime/server-runtime/src/web-contract-steps.ts	WebContractSteps.clientAddress	method	public		The client's address, read after the media type and body checks so a throw is claimed like any step's.
+sym	packages/runtime/server-runtime/src/web-contract-steps.ts	WebContractSteps.respond	method	public		The response the framework sends for a reply of the boundary.
+sym	packages/runtime/server-runtime/src/web-contract-steps.ts	WebContractSteps.retryAfterValues	method	public		The `Retry-After` values a framework middleware set before raising its 429.
+sym	packages/runtime/server-runtime/src/web-contract-steps.ts	WebContractSteps.unclaimed	method	public		What the placement answers for an error no step claims, kept on the context for `onUnexpectedError`.
+sym	packages/runtime/server-runtime/src/web-contract-steps.ts	claimedWebError	function	export	2	A contract error as is, or a 401, 403 or 429 a framework raised mapped to its role; undefined for any other.
+sym	packages/runtime/server-runtime/src/web-contract-steps.ts	clientAddressProblems	function	export		The boot problem of a `clientAddress` option that is not a function; `example` shows one in the fix.
+sym	packages/runtime/server-runtime/src/web-contract-steps.ts	runWebContractSteps	function	export		Runs steps 1 to 10 of one contract request and answers it, or hands an unclaimed error to the placement.
+sym	packages/runtime/server-runtime/src/web-contract-steps.ts	webCheckState	function	private	2	
+file	packages/runtime/server-runtime/src/web-outgoing-check.ts	The outgoing response check on a Web-standard `Response` (ADR 0020 "The outgoing response check"): the boundary's own `Response` passes u...
+sym	packages/runtime/server-runtime/src/web-outgoing-check.ts	BoundaryResponse	interface	private		The `Response` the boundary returned for a request, and the reply it carries.
+sym	packages/runtime/server-runtime/src/web-outgoing-check.ts	EMPTY_BODY	constant	private		
+sym	packages/runtime/server-runtime/src/web-outgoing-check.ts	HEAD_METHOD	constant	private		
+sym	packages/runtime/server-runtime/src/web-outgoing-check.ts	OutgoingReply	interface	private		A reply about to go out: its status line, headers and body.
+sym	packages/runtime/server-runtime/src/web-outgoing-check.ts	UNREADABLE_REPLY_STATUS	constant	private		
+sym	packages/runtime/server-runtime/src/web-outgoing-check.ts	appReplyHeaders	function	private	2	The app's headers with a foreign ETag stripped and the boundary's own names set again, `Vary` merged.
+sym	packages/runtime/server-runtime/src/web-outgoing-check.ts	boundaryResponses	constant	private		
+sym	packages/runtime/server-runtime/src/web-outgoing-check.ts	checkOutgoingResponse	function	export		The `Response` that goes out for a request a contract route's handler served: the boundary's own with its headers set again, any other ch...
+sym	packages/runtime/server-runtime/src/web-outgoing-check.ts	heldResponse	function	private	2	The error body read within the cap, the success body read whole, each decoded, then checked.
+sym	packages/runtime/server-runtime/src/web-outgoing-check.ts	isOwnEtag	function	private	2	
+sym	packages/runtime/server-runtime/src/web-outgoing-check.ts	isRebuiltBoundaryResponse	function	private	2	
+sym	packages/runtime/server-runtime/src/web-outgoing-check.ts	recordBoundaryResponse	function	export		Records the `Response` the boundary returns for this request, which the check then passes untouched.
+file	packages/runtime/server-runtime/src/web-request-slot.ts	The request slot of the Web-standard server targets (ADR 0020 "Placement"): the app's wrapped `fetch` opens an empty slot per request, a ...
+sym	packages/runtime/server-runtime/src/web-request-slot.ts	RequestSlot	interface	export		One request's slot, empty until a contract route's handler enters it.
+sym	packages/runtime/server-runtime/src/web-request-slot.ts	SLOT_STORE_KEY	constant	private		One key for every copy of this module, so two apis generated apart share one slot and one wrap.
+sym	packages/runtime/server-runtime/src/web-request-slot.ts	WRAPPED_APPS_KEY	constant	private		
+sym	packages/runtime/server-runtime/src/web-request-slot.ts	claimFetchWrap	function	export		Records that an app's `fetch` is wrapped; false when an earlier registration on the app already wrapped it.
+sym	packages/runtime/server-runtime/src/web-request-slot.ts	currentRequestSlot	function	export		The slot of the request being served, absent outside the wrapped `fetch`.
+sym	packages/runtime/server-runtime/src/web-request-slot.ts	servedInRequestSlot	function	export		Runs one request's `fetch` in a fresh slot, then the outgoing check a contract route's handler entered, if any, on the `Response` it retu...
+sym	packages/runtime/server-runtime/src/web-request-slot.ts	slotStore	function	private		
+sym	packages/runtime/server-runtime/src/web-request-slot.ts	wrappedApps	function	private		
+file	packages/runtime/server-runtime/src/web-request.ts	The Web-standard request glue: the raw request target of a `Request`, the request as the shared checks read it, and the bounded read of a...
+sym	packages/runtime/server-runtime/src/web-request.ts	BAD_REQUEST	constant	private		
+sym	packages/runtime/server-runtime/src/web-request.ts	EncodedBodyOverLimit	class	private		Raised inside the read when the encoded bytes pass the route's limit.
+sym	packages/runtime/server-runtime/src/web-request.ts	NO_BODY	constant	private		
+sym	packages/runtime/server-runtime/src/web-request.ts	ReadRequestBody	interface	export		A contract route's body as the boundary read it: parsed JSON, and its raw bytes on a signed route.
+sym	packages/runtime/server-runtime/src/web-request.ts	UNSUPPORTED_MEDIA_ROLE	constant	private		
+sym	packages/runtime/server-runtime/src/web-request.ts	UTF8_KEEPING_BOM	constant	private		
+sym	packages/runtime/server-runtime/src/web-request.ts	boundedBytes	function	private	2	The decoded bytes, with the encoded and the decoded counts each bounded by the route's limit; `encoded` receives the encoded count.
+sym	packages/runtime/server-runtime/src/web-request.ts	encodedCount	function	private	2	
+sym	packages/runtime/server-runtime/src/web-request.ts	headerRefusal	function	private	2	The refusals the headers alone decide: a declared length over the limit, a charset or a content coding the boundary does not read.
+sym	packages/runtime/server-runtime/src/web-request.ts	parsedJson	function	private	2	
+sym	packages/runtime/server-runtime/src/web-request.ts	readContractBody	function	export		Reads the body of a contract route within its limit, or throws the refusal: the 413 past the limit, the 415 for a content coding or chars...
+sym	packages/runtime/server-runtime/src/web-request.ts	refuseTruncatedBody	function	private	2	Fail closed: a body cut short before the boundary would read as a schema or signature refusal of the client.
+sym	packages/runtime/server-runtime/src/web-request.ts	tooLargeError	function	private	3	
+sym	packages/runtime/server-runtime/src/web-request.ts	webContractRequest	function	export		The request as the shared checks read it, with the body the boundary read and the client address supplied.
+sym	packages/runtime/server-runtime/src/web-request.ts	webReportedRequest	function	export		The method and raw path a reply or a report names.
+sym	packages/runtime/server-runtime/src/web-request.ts	webRequestTarget	function	export		The request target as sent, read from `request.url`: the URL parser has resolved dot segments and turned `\` into `/`; any other percent-...
+file	packages/runtime/server-runtime/src/web-response.ts	The boundary's own replies as Web-standard `Response`s (ADR 0020 "The reply path"): a contract reply after its idempotency record, a cont...
+sym	packages/runtime/server-runtime/src/web-response.ts	bodyOf	function	export	2	The bytes as a `Response` body, copied into an `ArrayBuffer` of their own.
+sym	packages/runtime/server-runtime/src/web-response.ts	contractResponse	function	export		A `Response` carrying a reply of the boundary's own, as is.
+sym	packages/runtime/server-runtime/src/web-response.ts	errorResponse	function	export		Reports an unexpected failure to the hook (or the log), then renders the error in the api's format.
+sym	packages/runtime/server-runtime/src/web-response.ts	notServedResponse	function	export		The reply to a request the contract does not serve: the 404 in the api's format of the route `notServedRoute` finds, else a bare 404 with...
+sym	packages/runtime/server-runtime/src/web-response.ts	replaceReplyHeaders	function	export	2	Replaces the body headers and the reply's own names, merges `Vary`, and keeps every other header (CORS, security headers, a throttler's `...
+sym	packages/runtime/server-runtime/src/web-response.ts	restoreReplyNames	function	export		Sets the reply's own names again on the headers of a reply middleware rebuilt, `Vary` merged; the body headers stay those of the final re...
+sym	packages/runtime/server-runtime/src/web-response.ts	setHeaderNames	function	private	3	
+sym	packages/runtime/server-runtime/src/web-response.ts	settledContractResponse	function	export		Completes the idempotency record with a reply of the boundary's own, then builds its `Response`.
+file	packages/runtime/server-runtime/src/web.ts	The Web-standard `Request` and `Response` side of the runtime, for the Web-standard server placements.
+file	packages/runtime/server-runtime/src/wire-decoding.ts	The wire decoding of path, query and header strings before the validator (ADR 0002 section 7).
+sym	packages/runtime/server-runtime/src/wire-decoding.ts	ListItemDecoding	alias	export		How each item of a query list is decoded: by the item type, as a single value is.
+sym	packages/runtime/server-runtime/src/wire-decoding.ts	NOT_QUERY_SAFE	constant	private		Bytes outside the RFC 3986 query set (and `%`, `,` kept as sent) are percent-encoded, so a raw `>` or `"` the server accepted cannot brea...
+sym	packages/runtime/server-runtime/src/wire-decoding.ts	NUMBER_TEXT	constant	private		
+sym	packages/runtime/server-runtime/src/wire-decoding.ts	ParamRule	interface	export		
+sym	packages/runtime/server-runtime/src/wire-decoding.ts	WireDecoding	alias	export		How a path, query or header string is decoded by the IR's wire form before the validator (ADR 0002 section 7): `list` is one comma-separa...
+sym	packages/runtime/server-runtime/src/wire-decoding.ts	decodePathParam	function	export		A path param percent-decoded; a malformed escape stays raw, so the validator reports the value (step 6).
+sym	packages/runtime/server-runtime/src/wire-decoding.ts	decodeQueryMembers	function	export		The query members the validator receives, from the raw query string decoded as a form (ADR 0002 section 7).
+sym	packages/runtime/server-runtime/src/wire-decoding.ts	decodeQueryValue	function	private	2	An undeclared member reaches the strict validator raw, so it reports it.
+sym	packages/runtime/server-runtime/src/wire-decoding.ts	decodeWireString	function	export	4	A value that does not decode stays the raw string, so the validator reports it with every other issue.
+sym	packages/runtime/server-runtime/src/wire-decoding.ts	formDecoded	function	private	6	One form-encoded component decoded by the platform's form parser: `+` is a space, a malformed escape stays.
+sym	packages/runtime/server-runtime/src/wire-decoding.ts	keptQueryPairs	function	private	3	
+sym	packages/runtime/server-runtime/src/wire-decoding.ts	queryEncodedPair	function	private		
+sym	packages/runtime/server-runtime/src/wire-decoding.ts	rawPairName	function	private	2	
+sym	packages/runtime/server-runtime/src/wire-decoding.ts	rawQueryPairs	function	private	2	The name and value of each `&`-separated pair, still encoded; an empty pair is skipped, as a form parser does.
+sym	packages/runtime/server-runtime/src/wire-decoding.ts	withQueryMember	function	export		The raw query string with the member `name` set to `value`, every other pair kept as received, made link-safe.
+sym	packages/runtime/server-runtime/src/wire-decoding.ts	withoutQueryMembers	function	export		The raw query string without the members `names`, every other pair kept as received, made link-safe.

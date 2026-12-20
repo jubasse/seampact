@@ -1,0 +1,125 @@
+dir	packages/core/codegen-core/src/front-queries		The framework-neutral query plan the front targets render...
+file	packages/core/codegen-core/src/front-queries/client-error-style.ts	
+sym	packages/core/codegen-core/src/front-queries/client-error-style.ts	OPTIONS_LOCATION	constant	private		
+sym	packages/core/codegen-core/src/front-queries/client-error-style.ts	refuseUnsupportedClientErrorStyle	function	export		The client error styles a front target generates over: `errors: data` needs a client that returns its errors, and a `throw`-style client ...
+file	packages/core/codegen-core/src/front-queries/fetch-mode-sources.ts	
+sym	packages/core/codegen-core/src/front-queries/fetch-mode-sources.ts	ABORT_ERROR_NAME	constant	private		
+sym	packages/core/codegen-core/src/front-queries/fetch-mode-sources.ts	AS_ERROR_SOURCE	constant	export		The helper that turns any rejection into an `Error`.
+sym	packages/core/codegen-core/src/front-queries/fetch-mode-sources.ts	MUTATE_OUTCOME_TYPE	constant	export		The type one `mutate` call resolves to.
+sym	packages/core/codegen-core/src/front-queries/fetch-mode-sources.ts	ReactiveCells	interface	export		How a framework builds and writes the reactive cells a fetch mutation keeps its state in.
+sym	packages/core/codegen-core/src/front-queries/fetch-mode-sources.ts	callerOptionsParameter	function	export		The options parameter of a hook or composable, required when the client method requires a timeout.
+sym	packages/core/codegen-core/src/front-queries/fetch-mode-sources.ts	cellsMutationSource	function	export		The fetch mutation over reactive cells: one attempt object per \`mutate\`, passed to each retry, so the retries keep one idempotency key ...
+sym	packages/core/codegen-core/src/front-queries/fetch-mode-sources.ts	isRetryableSource	function	export		The rule of which failed write is sent again: a declared error is the server's answer and an abort the caller's choice, so only another r...
+sym	packages/core/codegen-core/src/front-queries/fetch-mode-sources.ts	mutationCallerOptionsSource	function	export		The caller options of a mutation hook or composable; `unitName` is what the framework calls it (`hook`, `composable`).
+sym	packages/core/codegen-core/src/front-queries/fetch-mode-sources.ts	retryCheckSource	function	export		The refusal of a `retry` option that is not a whole count; `nameParameter` names the hook or composable.
+file	packages/core/codegen-core/src/front-queries/fetch-queries-module.ts	
+sym	packages/core/codegen-core/src/front-queries/fetch-queries-module.ts	FetchQueriesOptions	interface	export		The options the plain fetch queries module reads.
+sym	packages/core/codegen-core/src/front-queries/fetch-queries-module.ts	callParameter	function	private		The call options parameter: optional, or required when the method requires a timeout.
+sym	packages/core/codegen-core/src/front-queries/fetch-queries-module.ts	factorySource	function	private	2	
+sym	packages/core/codegen-core/src/front-queries/fetch-queries-module.ts	fetchQueriesModuleSource	function	export		The source of the plain fetch `queries.ts`.
+sym	packages/core/codegen-core/src/front-queries/fetch-queries-module.ts	memberSource	function	private	2	
+sym	packages/core/codegen-core/src/front-queries/fetch-queries-module.ts	mutationSource	function	private	2	
+sym	packages/core/codegen-core/src/front-queries/fetch-queries-module.ts	querySource	function	private	2	
+file	packages/core/codegen-core/src/front-queries/front-runtime-file.ts	
+sym	packages/core/codegen-core/src/front-queries/front-runtime-file.ts	FRONT_MODULE_SUFFIX	constant	export		The suffix of a relative import between generated front modules.
+sym	packages/core/codegen-core/src/front-queries/front-runtime-file.ts	FRONT_RUNTIME_MODULE	constant	export		The module name, beside the generated queries, of the copied front runtime.
+sym	packages/core/codegen-core/src/front-queries/front-runtime-file.ts	FRONT_RUNTIME_SPECIFIER	constant	export		How a generated front module imports the copied front runtime.
+sym	packages/core/codegen-core/src/front-queries/front-runtime-file.ts	FRONT_RUNTIME_TYPE_NAMES	constant	export		The front runtime types every generated front module of a framework re-exports.
+sym	packages/core/codegen-core/src/front-queries/front-runtime-file.ts	RUNTIME_SOURCE_URL	constant	private		The runtime lives in this package as a source two directories above both `src/front-queries` and `dist/front-queries`, shipped by `files`...
+sym	packages/core/codegen-core/src/front-queries/front-runtime-file.ts	frontRuntimeFile	function	export		The front runtime, copied as is beside the generated queries.
+file	packages/core/codegen-core/src/front-queries/index.ts	The framework-neutral query plan the front targets render (ADR 0021): per operation its form, export names, key, resource, call options a...
+file	packages/core/codegen-core/src/front-queries/next-page-rule.ts	
+sym	packages/core/codegen-core/src/front-queries/next-page-rule.ts	DEFAULT_PAGE_BASE	constant	private		
+sym	packages/core/codegen-core/src/front-queries/next-page-rule.ts	HEADER_PLACEMENT	constant	private		
+sym	packages/core/codegen-core/src/front-queries/next-page-rule.ts	LIMIT_ROLE	constant	private		
+sym	packages/core/codegen-core/src/front-queries/next-page-rule.ts	NEXT_CURSOR_ROLE	constant	private		
+sym	packages/core/codegen-core/src/front-queries/next-page-rule.ts	NEXT_LINK_ROLE	constant	private		
+sym	packages/core/codegen-core/src/front-queries/next-page-rule.ts	NEXT_PAGE_EVIDENCE	constant	export		The facts that tell a page or an offset list that a page follows, in the order the runtime reads them.
+sym	packages/core/codegen-core/src/front-queries/next-page-rule.ts	NextPageEvidence	alias	export		
+sym	packages/core/codegen-core/src/front-queries/next-page-rule.ts	NextPageOutcome	alias	export		The rule of a paged operation, or why it gets no infinite query.
+sym	packages/core/codegen-core/src/front-queries/next-page-rule.ts	NextPageRule	alias	export		
+sym	packages/core/codegen-core/src/front-queries/next-page-rule.ts	OFFSET_BASE	constant	private		
+sym	packages/core/codegen-core/src/front-queries/next-page-rule.ts	QUERY_PLACEMENT	constant	private		
+sym	packages/core/codegen-core/src/front-queries/next-page-rule.ts	RequestMember	interface	export		Where a request role sits in the client's request: a query parameter, or a header by its lower-case key.
+sym	packages/core/codegen-core/src/front-queries/next-page-rule.ts	nextPageRuleOf	function	export		The next-page rule of a paged operation's style; the caller checks that the operation has a style.
+sym	packages/core/codegen-core/src/front-queries/next-page-rule.ts	pagedPosition	function	private	2	
+sym	packages/core/codegen-core/src/front-queries/next-page-rule.ts	requestMember	function	private	3	
+sym	packages/core/codegen-core/src/front-queries/next-page-rule.ts	responseRoles	function	private	2	The response roles a page carries: the slots of its body, meta and headers, and its link relations' roles.
+sym	packages/core/codegen-core/src/front-queries/next-page-rule.ts	roleSlots	function	private	2	A header written as text around a slot carries that slot too.
+file	packages/core/codegen-core/src/front-queries/operation-sources.ts	
+sym	packages/core/codegen-core/src/front-queries/operation-sources.ts	CONTRACT_ERROR_GUARD	constant	export		`instanceof ContractError` would widen a query error's `Error` member to `ContractError<any, any>`.
+sym	packages/core/codegen-core/src/front-queries/operation-sources.ts	ErrorMember	alias	export		Where a library keeps an operation's error: in each operation's `error` member, or in one store-wide type.
+sym	packages/core/codegen-core/src/front-queries/operation-sources.ts	FrontErrors	alias	export		Declared errors thrown as the client's `ContractError`, or the whole result returned as data.
+sym	packages/core/codegen-core/src/front-queries/operation-sources.ts	METHOD_RESULT_TYPE	constant	export		
+sym	packages/core/codegen-core/src/front-queries/operation-sources.ts	PlanForms	interface	export		Which forms the plan's operations take, so a module imports only what it uses.
+sym	packages/core/codegen-core/src/front-queries/operation-sources.ts	QueriesImports	interface	export		The specifiers a queries module imports the client and the runtime from.
+sym	packages/core/codegen-core/src/front-queries/operation-sources.ts	REQUIRED_CALL_TYPE	constant	export		
+sym	packages/core/codegen-core/src/front-queries/operation-sources.ts	constantCase	function	export	2	A camel or Pascal case name in constant case, as in `TASKS_SERVICE` for `TasksService`.
+sym	packages/core/codegen-core/src/front-queries/operation-sources.ts	constantCaseOf	function	export		The operation's base name in constant case, as in `LIST_TASKS`.
+sym	packages/core/codegen-core/src/front-queries/operation-sources.ts	factoryOptionsParameter	function	export		A factory's caller options parameter: optional with a default, or required when the method requires a timeout.
+sym	packages/core/codegen-core/src/front-queries/operation-sources.ts	keyMemberSources	function	private	2	
+sym	packages/core/codegen-core/src/front-queries/operation-sources.ts	keyPrefix	function	private		
+sym	packages/core/codegen-core/src/front-queries/operation-sources.ts	keysObjectSource	function	export		The `keys` object: `all`, `resource(type)` and a member per query and infinite query.
+sym	packages/core/codegen-core/src/front-queries/operation-sources.ts	nextPageConstantName	function	export		
+sym	packages/core/codegen-core/src/front-queries/operation-sources.ts	nextPageConstants	function	export		The next-page rule of each infinite query, as a module constant.
+sym	packages/core/codegen-core/src/front-queries/operation-sources.ts	operationType	function	export		`<Api>Operations["<op>"]`.
+sym	packages/core/codegen-core/src/front-queries/operation-sources.ts	operationTypesSource	function	export		`OperationTypes`, `AnyOperationTypes` and `<Api>Operations`: per operation its request, call options, data (headers as a plain record) an...
+sym	packages/core/codegen-core/src/front-queries/operation-sources.ts	planForms	function	export		
+sym	packages/core/codegen-core/src/front-queries/operation-sources.ts	resourceTypeSource	function	export		`<Api>Resource`, the resource types the keys of the api sit under.
+sym	packages/core/codegen-core/src/front-queries/operation-sources.ts	resourceUnion	function	export		
+sym	packages/core/codegen-core/src/front-queries/operation-sources.ts	resultExpression	function	export		The client call's result as the query data: the success or a thrown error, or the whole result.
+sym	packages/core/codegen-core/src/front-queries/operation-sources.ts	settingsTypeSource	function	export		`<Api>QueriesSettings`.
+sym	packages/core/codegen-core/src/front-queries/operation-sources.ts	staleTimeMember	function	export		The `staleTime` member of a query's options under `staleTime: contract`: the contract's freshness.
+file	packages/core/codegen-core/src/front-queries/query-options.ts	
+sym	packages/core/codegen-core/src/front-queries/query-options.ts	CACHE_ONLY_SWITCHES	constant	private		The options only a query library's cache gives a meaning to (ADR 0021 "Plain fetch").
+sym	packages/core/codegen-core/src/front-queries/query-options.ts	FrontQueryOptions	interface	export		A front target's parsed common options: the library, every switch, and the first key segment when renamed.
+sym	packages/core/codegen-core/src/front-queries/query-options.ts	FrontQueryOptionsSpec	interface	export		What a front target's options parser is built from.
+sym	packages/core/codegen-core/src/front-queries/query-options.ts	KEYS_KEY	constant	private		
+sym	packages/core/codegen-core/src/front-queries/query-options.ts	OPTIONS_LOCATION	constant	private		
+sym	packages/core/codegen-core/src/front-queries/query-options.ts	QUERY_KEY	constant	private		
+sym	packages/core/codegen-core/src/front-queries/query-options.ts	ROOT_KEY	constant	private		
+sym	packages/core/codegen-core/src/front-queries/query-options.ts	SWITCH_KEYS	constant	private		
+sym	packages/core/codegen-core/src/front-queries/query-options.ts	SwitchSettings	alias	export		The common switches' values.
+sym	packages/core/codegen-core/src/front-queries/query-options.ts	isRecord	function	private	3	
+sym	packages/core/codegen-core/src/front-queries/query-options.ts	keysRootOf	function	private	2	`keys: { root: <string> }`; any other member of `keys` is refused by name.
+sym	packages/core/codegen-core/src/front-queries/query-options.ts	parseFrontQueryOptions	function	export		Parses a front target's options, every unknown key or value, a missing `query` and each unsupported pair refused by name.
+sym	packages/core/codegen-core/src/front-queries/query-options.ts	queryLibraryOf	function	private	2	
+sym	packages/core/codegen-core/src/front-queries/query-options.ts	refuseCacheOptions	function	private	2	Without a query library there is no cache: freshness, invalidation, infinite queries and keys are refused when set.
+sym	packages/core/codegen-core/src/front-queries/query-options.ts	refuseInvalidValue	function	private	3	
+sym	packages/core/codegen-core/src/front-queries/query-options.ts	refuseUnknownOption	function	private	2	
+sym	packages/core/codegen-core/src/front-queries/query-options.ts	refused	function	private	8	
+sym	packages/core/codegen-core/src/front-queries/query-options.ts	switchValue	function	export	6	The value of a switch, its default (the first value) when absent; an invalid value is refused and stands as the default.
+file	packages/core/codegen-core/src/front-queries/query-plan.ts	
+sym	packages/core/codegen-core/src/front-queries/query-plan.ts	API_NAME_ROLE	constant	private		
+sym	packages/core/codegen-core/src/front-queries/query-plan.ts	FACTORY_MEMBER_KEYS	constant	private		
+sym	packages/core/codegen-core/src/front-queries/query-plan.ts	HOOK_PREFIX	constant	private		
+sym	packages/core/codegen-core/src/front-queries/query-plan.ts	INFINITE_SUFFIX	constant	private		
+sym	packages/core/codegen-core/src/front-queries/query-plan.ts	KEY_MEMBERS	constant	private		
+sym	packages/core/codegen-core/src/front-queries/query-plan.ts	MUTATION_OPTIONS_SUFFIX	constant	private		
+sym	packages/core/codegen-core/src/front-queries/query-plan.ts	MemberNames	class	private	5	The members of one generated object; a second member of one name is refused with both operation ids.
+sym	packages/core/codegen-core/src/front-queries/query-plan.ts	MemberNames.claim	method	public	9	`location` is the operation the member is for, absent for a member every factory has.
+sym	packages/core/codegen-core/src/front-queries/query-plan.ts	MemberNames.constructor	method	public		
+sym	packages/core/codegen-core/src/front-queries/query-plan.ts	NOT_STORED_MS	constant	private		
+sym	packages/core/codegen-core/src/front-queries/query-plan.ts	OPTIONS_SUFFIX	constant	private		
+sym	packages/core/codegen-core/src/front-queries/query-plan.ts	QueryForm	alias	export		A `safe` operation is read through a query, any other through a mutation.
+sym	packages/core/codegen-core/src/front-queries/query-plan.ts	QueryNames	interface	export		The names one operation adds to the factory's result and to `keys`.
+sym	packages/core/codegen-core/src/front-queries/query-plan.ts	QueryOperation	interface	export		
+sym	packages/core/codegen-core/src/front-queries/query-plan.ts	QueryPlan	interface	export		
+sym	packages/core/codegen-core/src/front-queries/query-plan.ts	QueryPlanOutcome	alias	export		
+sym	packages/core/codegen-core/src/front-queries/query-plan.ts	QueryPlanSettings	interface	export		
+sym	packages/core/codegen-core/src/front-queries/query-plan.ts	claimNames	function	private	2	
+sym	packages/core/codegen-core/src/front-queries/query-plan.ts	freshnessOf	function	private	2	No directives (a `never` family), `no-store` or `no-cache` make every read go to the server.
+sym	packages/core/codegen-core/src/front-queries/query-plan.ts	nextPageOf	function	private	2	A paged query whose style gives no next position keeps its plain query, with a warning naming why.
+sym	packages/core/codegen-core/src/front-queries/query-plan.ts	planOperation	function	private	2	
+sym	packages/core/codegen-core/src/front-queries/query-plan.ts	planQueries	function	export		The query plan of an api over its linked client, or every refusal at once.
+sym	packages/core/codegen-core/src/front-queries/query-plan.ts	queryNames	function	private	2	
+file	packages/core/codegen-core/src/front-queries/tanstack-queries-module.ts	
+sym	packages/core/codegen-core/src/front-queries/tanstack-queries-module.ts	TanstackAdapter	interface	export		What differs between the framework adapters of TanStack Query: the package, the option types the caller options are built on (each taking...
+sym	packages/core/codegen-core/src/front-queries/tanstack-queries-module.ts	TanstackQueriesOptions	interface	export		The options the TanStack Query queries module reads.
+sym	packages/core/codegen-core/src/front-queries/tanstack-queries-module.ts	callerOptionTypesSource	function	private	2	
+sym	packages/core/codegen-core/src/front-queries/tanstack-queries-module.ts	factorySource	function	private	2	
+sym	packages/core/codegen-core/src/front-queries/tanstack-queries-module.ts	infiniteSource	function	private	2	
+sym	packages/core/codegen-core/src/front-queries/tanstack-queries-module.ts	memberSources	function	private	2	
+sym	packages/core/codegen-core/src/front-queries/tanstack-queries-module.ts	mutationSource	function	private	2	
+sym	packages/core/codegen-core/src/front-queries/tanstack-queries-module.ts	querySource	function	private	2	
+sym	packages/core/codegen-core/src/front-queries/tanstack-queries-module.ts	tanstackQueriesModuleSource	function	export		The source of the TanStack Query `queries.ts`.

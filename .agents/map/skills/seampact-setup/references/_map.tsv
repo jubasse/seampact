@@ -1,0 +1,75 @@
+dir	skills/seampact-setup/references		
+file	skills/seampact-setup/references/adonisjs.md	Page: https://jubasse.github.io/seampact/backend/adonisjs/
+doc	skills/seampact-setup/references/adonisjs.md	#	AdonisJS		@seampact/cli codegen-adonis codegen-ts hooks server-runtime
+doc	skills/seampact-setup/references/adonisjs.md	##	Set up		@seampact/cli codegen-adonis codegen-ts hooks server-runtime
+doc	skills/seampact-setup/references/adonisjs.md	###	What changes for AdonisJS 6		
+doc	skills/seampact-setup/references/adonisjs.md	##	Wire it in		hooks
+file	skills/seampact-setup/references/api-platform.md	Page: https://jubasse.github.io/seampact/backend/api-platform/
+doc	skills/seampact-setup/references/api-platform.md	#	API Platform		
+doc	skills/seampact-setup/references/api-platform.md	##	Set up		
+doc	skills/seampact-setup/references/api-platform.md	##	Wire it in		
+file	skills/seampact-setup/references/commands.md	Page: https://jubasse.github.io/seampact/features/commands-per-stack/
+doc	skills/seampact-setup/references/commands.md	#	Commands per stack		bundle generate
+file	skills/seampact-setup/references/drf.md	Page: https://jubasse.github.io/seampact/backend/drf/
+doc	skills/seampact-setup/references/drf.md	#	Django REST Framework		ir seampact-compiler
+doc	skills/seampact-setup/references/drf.md	##	Set up		ir seampact-compiler
+doc	skills/seampact-setup/references/drf.md	##	Wire it in		
+file	skills/seampact-setup/references/existing-project.md	Page: https://jubasse.github.io/seampact/getting-started/04-existing-project/
+doc	skills/seampact-setup/references/existing-project.md	#	Add seampact to an existing app		@seampact/cli codegen-adonis codegen-class-validator codegen-express codegen-fastify codegen-hono codegen-nestjs codegen-nextjs codegen-ts codegen-yup codegen-zod hooks server-runtime
+doc	skills/seampact-setup/references/existing-project.md	##	Describe the routes you move		
+doc	skills/seampact-setup/references/existing-project.md	##	Add it to your server		@seampact/cli codegen-adonis codegen-class-validator codegen-express codegen-fastify codegen-hono codegen-nestjs codegen-nextjs codegen-ts codegen-yup codegen-zod hooks server-runtime
+doc	skills/seampact-setup/references/existing-project.md	##	Keep your other routes		
+doc	skills/seampact-setup/references/existing-project.md	##	Check it		
+doc	skills/seampact-setup/references/existing-project.md	##	Move the next route		
+doc	skills/seampact-setup/references/existing-project.md	##	What changes for your clients		
+file	skills/seampact-setup/references/express.md	Page: https://jubasse.github.io/seampact/backend/express/
+doc	skills/seampact-setup/references/express.md	#	Express		@seampact/cli codegen-express codegen-ts codegen-zod hooks server-runtime
+doc	skills/seampact-setup/references/express.md	##	Set up		@seampact/cli codegen-express codegen-ts codegen-zod hooks server-runtime
+doc	skills/seampact-setup/references/express.md	##	Wire it in		hooks
+file	skills/seampact-setup/references/fastapi.md	Page: https://jubasse.github.io/seampact/backend/fastapi/
+doc	skills/seampact-setup/references/fastapi.md	#	FastAPI		ir seampact-compiler
+doc	skills/seampact-setup/references/fastapi.md	##	Set up		ir seampact-compiler
+doc	skills/seampact-setup/references/fastapi.md	##	Wire it in		
+file	skills/seampact-setup/references/fastify.md	Page: https://jubasse.github.io/seampact/backend/fastify/
+doc	skills/seampact-setup/references/fastify.md	#	Fastify		@seampact/cli codegen-fastify codegen-ts hooks server-runtime
+doc	skills/seampact-setup/references/fastify.md	##	Set up		@seampact/cli codegen-fastify codegen-ts hooks server-runtime
+doc	skills/seampact-setup/references/fastify.md	##	Wire it in		hooks
+file	skills/seampact-setup/references/hono.md	Page: https://jubasse.github.io/seampact/backend/hono/
+doc	skills/seampact-setup/references/hono.md	#	Hono		@seampact/cli codegen-hono codegen-ts codegen-zod hooks server-runtime
+doc	skills/seampact-setup/references/hono.md	##	Set up		@seampact/cli codegen-hono codegen-ts codegen-zod hooks server-runtime
+doc	skills/seampact-setup/references/hono.md	##	Wire it in		hooks
+file	skills/seampact-setup/references/install.md	Page: https://jubasse.github.io/seampact/getting-started/01-install/
+doc	skills/seampact-setup/references/install.md	#	Install		@seampact/cli
+doc	skills/seampact-setup/references/install.md	##	Create the folder		
+doc	skills/seampact-setup/references/install.md	##	Install seampact		@seampact/cli
+doc	skills/seampact-setup/references/install.md	##	Start the project		
+file	skills/seampact-setup/references/laravel.md	Page: https://jubasse.github.io/seampact/backend/laravel/
+doc	skills/seampact-setup/references/laravel.md	#	Laravel		json
+doc	skills/seampact-setup/references/laravel.md	##	Set up		json
+doc	skills/seampact-setup/references/laravel.md	##	Wire it in		
+doc	skills/seampact-setup/references/laravel.md	###	Route names and URLs		
+file	skills/seampact-setup/references/nestjs.md	Page: https://jubasse.github.io/seampact/backend/nestjs/
+doc	skills/seampact-setup/references/nestjs.md	#	NestJS		@seampact/cli codegen-nestjs codegen-ts codegen-zod hooks server-runtime
+doc	skills/seampact-setup/references/nestjs.md	##	Set up		@seampact/cli codegen-nestjs codegen-ts codegen-zod hooks server-runtime
+doc	skills/seampact-setup/references/nestjs.md	##	Wire it in		
+doc	skills/seampact-setup/references/nestjs.md	###	Hooks that need providers		
+doc	skills/seampact-setup/references/nestjs.md	###	Your own JSON parser and filters		
+file	skills/seampact-setup/references/nextjs.md	Page: https://jubasse.github.io/seampact/backend/nextjs/
+doc	skills/seampact-setup/references/nextjs.md	#	Next.js		@seampact/cli codegen-nextjs codegen-ts codegen-yup codegen-zod hooks server-runtime
+doc	skills/seampact-setup/references/nextjs.md	##	Set up		@seampact/cli codegen-nextjs codegen-ts codegen-yup codegen-zod hooks server-runtime
+doc	skills/seampact-setup/references/nextjs.md	##	Wire it in		hooks
+file	skills/seampact-setup/references/ninja.md	Page: https://jubasse.github.io/seampact/backend/ninja/
+doc	skills/seampact-setup/references/ninja.md	#	Django Ninja		ir seampact-compiler
+doc	skills/seampact-setup/references/ninja.md	##	Set up		ir seampact-compiler
+doc	skills/seampact-setup/references/ninja.md	##	Wire it in		
+file	skills/seampact-setup/references/spring-boot.md	Page: https://jubasse.github.io/seampact/backend/spring-boot/
+doc	skills/seampact-setup/references/spring-boot.md	#	Spring Boot		generate
+doc	skills/seampact-setup/references/spring-boot.md	##	Set up		generate
+doc	skills/seampact-setup/references/spring-boot.md	###	With Maven		generate
+doc	skills/seampact-setup/references/spring-boot.md	###	The runtime must match the plugin		generate
+doc	skills/seampact-setup/references/spring-boot.md	##	Wire it in		
+file	skills/seampact-setup/references/symfony.md	Page: https://jubasse.github.io/seampact/backend/symfony/
+doc	skills/seampact-setup/references/symfony.md	#	Symfony		json
+doc	skills/seampact-setup/references/symfony.md	##	Set up		json
+doc	skills/seampact-setup/references/symfony.md	##	Wire it in		
+doc	skills/seampact-setup/references/symfony.md	###	Route names and URLs		

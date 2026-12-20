@@ -1,0 +1,68 @@
+dir	crates/plan/src/client		
+file	crates/plan/src/client/operation_plan.rs	The plan of one operation: its request and success plan, every form the client cannot send or read refused by name.
+sym	crates/plan/src/client/operation_plan.rs	ParamPlacement	enum	private		Where a param sits on the request, as the refusals name it.
+sym	crates/plan/src/client/operation_plan.rs	ParamPlacement.form	method	private	2	
+sym	crates/plan/src/client/operation_plan.rs	ParamPlacement.name	method	private	3	
+sym	crates/plan/src/client/operation_plan.rs	SIMPLE_TYPE_KINDS	constant	private		
+sym	crates/plan/src/client/operation_plan.rs	error_plans	function	private	2	
+sym	crates/plan/src/client/operation_plan.rs	has_json_body	function	private	3	
+sym	crates/plan/src/client/operation_plan.rs	idempotency_plan	function	private	2	
+sym	crates/plan/src/client/operation_plan.rs	method_of	function	private	2	
+sym	crates/plan/src/client/operation_plan.rs	params_members	function	private	2	
+sym	crates/plan/src/client/operation_plan.rs	plan_operation	function	pub		The plan of `operation`, every form the client cannot send or read refused by name into `refusals`.
+sym	crates/plan/src/client/operation_plan.rs	planned_query_wire_of	function	private	2	The wire form the client plans for `wire`'s kind, `None` for a kind it does not send.
+sym	crates/plan/src/client/operation_plan.rs	query_plan	function	private	2	The query param's plan; empty when the param is refused, so a refused one is left out.
+sym	crates/plan/src/client/operation_plan.rs	refuse_header_tagged_union	function	private	2	
+sym	crates/plan/src/client/operation_plan.rs	refuse_non_simple_type	function	private	3	
+sym	crates/plan/src/client/operation_plan.rs	refuse_operation_forms	function	private	2	
+file	crates/plan/src/client/success_plan.rs	How the client reads each success response of an operation: its payload path, or its page facts.
+sym	crates/plan/src/client/success_plan.rs	ETAG_HEADER	constant	private		
+sym	crates/plan/src/client/success_plan.rs	NOT_MODIFIED	constant	private		
+sym	crates/plan/src/client/success_plan.rs	is_derived_not_modified	function	pub(super)	2	Whether `response` is the `304` that `cache.etag` derives.
+sym	crates/plan/src/client/success_plan.rs	page_plan	function	private	2	
+sym	crates/plan/src/client/success_plan.rs	payload_shape_of	function	private	2	The payload shape `shape` names, `None` for any other shape.
+sym	crates/plan/src/client/success_plan.rs	refuse_non_json_body	function	private	3	
+sym	crates/plan/src/client/success_plan.rs	refuse_response_headers	function	private	2	
+sym	crates/plan/src/client/success_plan.rs	success_plan	function	private	2	
+sym	crates/plan/src/client/success_plan.rs	success_plans	function	pub(super)		The success plans of `operation`, in its responses' order; the derived `304` is left out.
+file	crates/plan/src/client/success_reader.rs	Where the client finds a success payload or a page fact: a member path in the JSON body, a response header, a `Link` relation, or a query...
+sym	crates/plan/src/client/success_reader.rs	CURSOR_LINKS	constant	private		
+sym	crates/plan/src/client/success_reader.rs	CountedSlot	enum	pub(super)		The slot a success body must write exactly once.
+sym	crates/plan/src/client/success_reader.rs	CountedSlot.count_code	method	private		
+sym	crates/plan/src/client/success_reader.rs	CountedSlot.name	method	private		
+sym	crates/plan/src/client/success_reader.rs	CursorLink	struct	private		A cursor link: the relation's role, the cursor fact it gives, and the request roles whose param carries it.
+sym	crates/plan/src/client/success_reader.rs	ITEMS_SLOT	constant	private		
+sym	crates/plan/src/client/success_reader.rs	KNOWN_TO_CALLER_SLOTS	constant	private		Slots the caller already knows (the status, the request path, the resource and collection names): written by the server, never read back.
+sym	crates/plan/src/client/success_reader.rs	META_SLOT	constant	private		
+sym	crates/plan/src/client/success_reader.rs	PAYLOAD_SLOT	constant	private		
+sym	crates/plan/src/client/success_reader.rs	PageFacts	struct	private		The facts a page reads, each role once.
+sym	crates/plan/src/client/success_reader.rs	PageFacts.add	method	private		
+sym	crates/plan/src/client/success_reader.rs	PageReader	struct	pub(super)		A page's item path and the facts the client reads from it.
+sym	crates/plan/src/client/success_reader.rs	PageReading	struct	private		The state of one page walk: the item paths and the facts found so far.
+sym	crates/plan/src/client/success_reader.rs	PageReading.visit_format_page	method	private		In the format's page body, `$meta` is joined by the style's `meta` members.
+sym	crates/plan/src/client/success_reader.rs	PageReading.visit_roles	method	private		
+sym	crates/plan/src/client/success_reader.rs	PageReading.visit_style_body	method	private		In the style's body, `$meta` holds the format's meta fields only, refused with the format.
+sym	crates/plan/src/client/success_reader.rs	RECORD_PART_SLOTS	constant	private		Slots that rebuild a record from its parts; the client reads a payload only as a whole.
+sym	crates/plan/src/client/success_reader.rs	RESPONSE_ROLES	constant	private		
+sym	crates/plan/src/client/success_reader.rs	RoleReading	struct	private		How one response role is read; an optional role is absent or `null` at either end of the list.
+sym	crates/plan/src/client/success_reader.rs	SELF_SLOT	constant	private		
+sym	crates/plan/src/client/success_reader.rs	SlotVisitor	typedef	private		What a walk calls for each slot: the slot, its member path, its location and the refusals.
+sym	crates/plan/src/client/success_reader.rs	add_link_cursors	function	private	2	The cursor facts the `next` and `previous` links give, when the style has no body cursor.
+sym	crates/plan/src/client/success_reader.rs	header_fact	function	private	2	The fact a response header of the style reads, when its value is a page role.
+sym	crates/plan/src/client/success_reader.rs	only_path	function	private	3	
+sym	crates/plan/src/client/success_reader.rs	page_reader_of	function	pub(super)		The item path and the facts a page of `style` reads from its body, headers and links.
+sym	crates/plan/src/client/success_reader.rs	payload_path_of	function	pub(super)		The member path of `$payload` in an item, table or list body (empty for the bare payload).
+sym	crates/plan/src/client/success_reader.rs	reading	function	private	2	
+sym	crates/plan/src/client/success_reader.rs	refuse_read_slot_in_text	function	private	2	
+sym	crates/plan/src/client/success_reader.rs	refuse_slot_member	function	private	5	Refuses a member of a slot the client reads whole; whether it did.
+sym	crates/plan/src/client/success_reader.rs	refuse_unread_slot	function	private	3	
+sym	crates/plan/src/client/success_reader.rs	response_role	function	private		
+sym	crates/plan/src/client/success_reader.rs	walk_template	function	private	5	Visits each slot of `template` with its member path; refuses the forms a success body cannot have.
+file	crates/plan/src/client/wire_format.rs	The wire-format forms a client refuses: a format `$meta`, and an error body the client cannot read back.
+sym	crates/plan/src/client/wire_format.rs	CODE_SLOT	constant	private		
+sym	crates/plan/src/client/wire_format.rs	PARAMS_MERGE	constant	private		
+sym	crates/plan/src/client/wire_format.rs	PROBLEM_MEDIA	constant	private		
+sym	crates/plan/src/client/wire_format.rs	carries_code_with_merged_params	function	private	2	
+sym	crates/plan/src/client/wire_format.rs	is_whole_slot	function	private		
+sym	crates/plan/src/client/wire_format.rs	refuse_error_shape	function	private	2	
+sym	crates/plan/src/client/wire_format.rs	refuse_format_forms	function	pub		The refusals of a wire format the client reads: no `$meta` yet, and errors are a JSON object carrying the code with the code's params mer...

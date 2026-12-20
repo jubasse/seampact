@@ -1,0 +1,46 @@
+dir	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming		
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/Identifier.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/Identifier.kt	ESCAPE	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/Identifier.kt	OperationIdCase	class	public		The case of an operation id, `conventions.operationIds.case` (ADR 0002 section 13).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/Identifier.kt	capitalized	method	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/Identifier.kt	identifier	method	public	2	The identifier of [name] in [language] (ADR 0007 sections 4 and 5): the segments and the suffix words joined in the style of the role, a ...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/Identifier.kt	joined	method	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/Identifier.kt	operationId	method	public		The string of an operation id for [segments]: pure casing, with no reserved-word escape and no digit escape, because the id is the same s...
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/IrName.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/IrName.kt	IrName	class	public		A name as the IR stores it (ADR 0007 section 1): word segments and a role.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/IrName.kt	IrName.role	constant	public	4	A name as the IR stores it (ADR 0007 section 1): word segments and a role.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/IrName.kt	IrName.segments	constant	public	4	A name as the IR stores it (ADR 0007 section 1): word segments and a role.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/IrName.kt	IrName.status	constant	public	3	A name as the IR stores it (ADR 0007 section 1): word segments and a role.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/IrName.kt	IrName.words	method	internal	2	The segments, then the suffix words of the role (the status follows `response`).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/IrName.kt	RESPONSE_STATUSES	constant	private		The statuses of a `responses` entry: success and redirect (ADR 0007 section 1).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/IrName.kt	SEGMENT	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/IrName.kt	requireSegments	method	internal		
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/NamingLanguage.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/NamingLanguage.kt	Companion.ofWire	method	public		The language written [wire] in a vector, or null.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/NamingLanguage.kt	NamingLanguage	class	public		The languages this naming serves: Kotlin, and Java for the Java callers of the same model (the `kotlin` and `java` columns of the shared ...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/NamingLanguage.kt	NamingLanguage.isReserved	method	internal		Whether [identifier], the final identifier of a name with [role], is a keyword or a shadowed name here.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/NamingLanguage.kt	NamingLanguage.reserved	constant	public		The languages this naming serves: Kotlin, and Java for the Java callers of the same model (the `kotlin` and `java` columns of the shared ...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/NamingLanguage.kt	NamingLanguage.styleOf	method	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/NamingLanguage.kt	NamingLanguage.wire	constant	public		The languages this naming serves: Kotlin, and Java for the Java callers of the same model (the `kotlin` and `java` columns of the shared ...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/NamingLanguage.kt	NamingStyle	class	internal		The styles an identifier is written in (ADR 0007 section 4).
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/NamingRole.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/NamingRole.kt	Companion.ofWire	method	public		The role written [wire] in a vector or an IR, or null for a role this version does not know.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/NamingRole.kt	NamingRole	class	public		The roles of a name (ADR 0007 section 1).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/NamingRole.kt	NamingRole.isType	constant	public	2	The roles of a name (ADR 0007 section 1).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/NamingRole.kt	NamingRole.suffixWord	constant	public	2	The roles of a name (ADR 0007 section 1).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/NamingRole.kt	NamingRole.wire	constant	public		The roles of a name (ADR 0007 section 1).
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/ReservedWords.kt	Generated from packages/core/spec/vectors/naming/reserved-words.json by scripts/ir-models.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/ReservedWords.kt	JAVA_RESERVED_WORDS	constant	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/ReservedWords.kt	KOTLIN_RESERVED_WORDS	constant	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/ReservedWords.kt	ReservedList	class	internal		The reserved and shadowed names of one language (ADR 0007 section 5).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/ReservedWords.kt	ReservedList.caseInsensitive	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/ReservedWords.kt	ReservedList.enumMembers	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/ReservedWords.kt	ReservedList.keywords	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/ReservedWords.kt	ReservedList.members	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/ReservedWords.kt	ReservedList.types	constant	public		
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/SplitName.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/SplitName.kt	CharKind	class	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/SplitName.kt	NameSource	class	public		Where a written name comes from; it decides what a name without any segment means.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/SplitName.kt	kindOf	method	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/SplitName.kt	segmentsOf	method	public		The segments of a written name in its context (ADR 0007 section 2, last paragraph), or null when it has none (`no-segment`): a [codeName]...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/SplitName.kt	splitName	method	public		Splits a written name with the four rules of ADR 0007 section 2.

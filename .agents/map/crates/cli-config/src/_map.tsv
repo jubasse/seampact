@@ -1,0 +1,439 @@
+dir	crates/cli-config/src		The CLI's config reading and planning, ported from `packa...
+file	crates/cli-config/src/api_refs.rs	The apis a target entry names: `api` or `apis`, each as `<source>/<api>` or the api alone.
+sym	crates/cli-config/src/api_refs.rs	ApiRef	struct	pub		An entry's `api` or `apis` item split into its source and api.
+sym	crates/cli-config/src/api_refs.rs	SOURCE_SEPARATOR	constant	private		
+sym	crates/cli-config/src/api_refs.rs	TargetEntrySettings.api_refs	method	pub		The entry's `apis`, else its `api` as a one-item list, else none.
+sym	crates/cli-config/src/api_refs.rs	parse_api_ref	function	pub		The api name alone, or `<source>/<api>` split at its first separator.
+file	crates/cli-config/src/app_checks_settings.rs	The `checks` of an app config read into their typed levels.
+sym	crates/cli-config/src/app_checks_settings.rs	AppChecksSettings	struct	pub		The members of `spec/src/config/checks-config.ts#AppChecks`; each absent when not written.
+sym	crates/cli-config/src/app_checks_settings.rs	AppChecksSettings.from_value	method	pub		The settings of a `checks` value the config schema passed; every level absent for none.
+file	crates/cli-config/src/artefact_switch.rs	The `artefacts` an app config entry switches, as the config writes them.
+sym	crates/cli-config/src/artefact_switch.rs	ArtefactSwitch	enum	pub		One artefact switch: on or off, or `bootCheck`'s object form.
+sym	crates/cli-config/src/artefact_switch.rs	ArtefactSwitches	struct	pub		The switches by artefact id, in the order the config writes them.
+sym	crates/cli-config/src/artefact_switch.rs	BootCheckSwitches	struct	pub		The object form of `bootCheck`.
+sym	crates/cli-config/src/artefact_switch.rs	FrameworkRoutesSwitch	enum	pub		The `bootCheck.frameworkRoutes` value: a flag, or `strict`.
+sym	crates/cli-config/src/artefact_switch.rs	HookBootCheckLevel	enum	pub		How the boot check treats a hook the contract needs and the app did not register.
+sym	crates/cli-config/src/artefact_switch.rs	StrictRouteCheck	enum	pub	2	The one word `strict` of [`FrameworkRoutesSwitch`].
+file	crates/cli-config/src/artefact_switches.rs	The boot check switches of a target entry's `artefacts`.
+sym	crates/cli-config/src/artefact_switches.rs	BOOT_CHECK_ARTEFACT	constant	private		
+sym	crates/cli-config/src/artefact_switches.rs	NATIVE_DOCS_ARTEFACT	constant	private		
+sym	crates/cli-config/src/artefact_switches.rs	boolean_switches_of	function	private	2	The switches written as a boolean, in JavaScript key order.
+sym	crates/cli-config/src/artefact_switches.rs	drop_unwritten_without_needs	function	private	2	
+sym	crates/cli-config/src/artefact_switches.rs	framework_routes_switch_in	function	pub		The `bootCheck.frameworkRoutes` switch an entry writes in `bootCheck`'s object form.
+sym	crates/cli-config/src/artefact_switches.rs	hook_check_level_of	function	pub		The hook check level of an entry: `error` unless it writes another.
+sym	crates/cli-config/src/artefact_switches.rs	hook_check_switch_of	function	pub		The `bootCheck.hooks` level an entry writes in `bootCheck`'s object form.
+sym	crates/cli-config/src/artefact_switches.rs	is_framework_route_check_strict	function	pub		Strict when the entry asks every app route checked, not only those under the contract's base paths.
+sym	crates/cli-config/src/artefact_switches.rs	is_framework_route_check_switched_off	function	pub		Whether the entry switches the whole boot check off, or its framework-route check alone.
+sym	crates/cli-config/src/artefact_switches.rs	needed_artefact_problems	function	private	2	
+sym	crates/cli-config/src/artefact_switches.rs	no_artefact_problem	function	private	2	
+sym	crates/cli-config/src/artefact_switches.rs	quoted_list	function	pub(crate)	3	The ids in single quotes, joined by a comma and a space.
+sym	crates/cli-config/src/artefact_switches.rs	select_artefacts	function	pub		The artefacts of `entry` on `target`: each declared artefact at its default unless the entry's `artefacts` switches it.
+sym	crates/cli-config/src/artefact_switches.rs	unknown_switch_fix	function	private	2	
+sym	crates/cli-config/src/artefact_switches.rs	unknown_switch_problems	function	private	2	
+file	crates/cli-config/src/bundle_source.rs	The bundle source a config writes, read into the type the bundle fetch takes.
+sym	crates/cli-config/src/bundle_source.rs	bundle_source_of	function	pub		The bundle source of a config entry that is not a `path` source.
+file	crates/cli-config/src/check_level.rs	The levels of the `checks` keys: how `check` reports a drift and the matrix an untested major.
+sym	crates/cli-config/src/check_level.rs	CheckLevel	enum	pub		`error` fails `check` (the default), `warning` reports and passes, `disabled` skips the check.
+sym	crates/cli-config/src/check_level.rs	CheckLevel.as_str	method	pub		The level as the config writes it.
+sym	crates/cli-config/src/check_level.rs	MatrixCheckLevel	enum	pub		The level of `checks.matrix`: `allowUntested` silences one major, so it has no `disabled`.
+sym	crates/cli-config/src/check_level.rs	MatrixCheckLevel.as_str	method	pub	2	The level as the config writes it.
+file	crates/cli-config/src/cli_io.rs	What a command reads and writes besides files, and the printing of its problems and warnings.
+sym	crates/cli-config/src/cli_io.rs	CliIo	interface	pub		What a command reads and writes besides files; the binary passes the process, the oracle a recording one.
+sym	crates/cli-config/src/cli_io.rs	CliIo.cwd	method	public		The directory relative paths of the command line resolve against.
+sym	crates/cli-config/src/cli_io.rs	CliIo.environment_variable	method	public		The value of the environment variable `name`, when set.
+sym	crates/cli-config/src/cli_io.rs	CliIo.stderr	method	public		Writes `text` to the standard error.
+sym	crates/cli-config/src/cli_io.rs	CliIo.stdout	method	public		Writes `text` to the standard output.
+sym	crates/cli-config/src/cli_io.rs	CliIo.today	method	public		Today as `YYYY-MM-DD`, the diff's only time input.
+sym	crates/cli-config/src/cli_io.rs	print_problems	function	pub		Prints each problem on its own stderr line.
+sym	crates/cli-config/src/cli_io.rs	print_warnings	function	pub		Prints each warning on its own stderr line: what the generated files leave to the developer's code, the command going on.
+file	crates/cli-config/src/cli_problem.rs	One refusal or diagnostic the CLI prints on stderr, and its printed text.
+sym	crates/cli-config/src/cli_problem.rs	CliProblem	struct	pub		One refusal or diagnostic the CLI prints on stderr, as `<contract file:line>: <code>: <where>: <message> Fix: <fix> Docs: <url>`.
+sym	crates/cli-config/src/cli_problem.rs	CliProblem.at	method	pub(crate)	2	A problem of a config file: `location` is the file, position and key path.
+sym	crates/cli-config/src/cli_problem.rs	CliProblem.unlocated	method	pub(crate)		A problem with no location.
+sym	crates/cli-config/src/cli_problem.rs	PROBLEM_CUT_MARK	constant	private		What a cut field ends with, as the quoted values of a message do.
+sym	crates/cli-config/src/cli_problem.rs	PROBLEM_FIELD_LIMIT	constant	pub		Past this many characters a field of a printed problem is cut: the text can come from a hostile tree.
+sym	crates/cli-config/src/cli_problem.rs	entry_where	function	pub		The location of a target entry, and of one of its apis when given.
+sym	crates/cli-config/src/cli_problem.rs	format_problem	function	pub		The problem as one line, `<contract file:line>: <code>: <where>: <message> Fix: <fix> Docs: <url>`, each absent part left out with its se...
+sym	crates/cli-config/src/cli_problem.rs	located_problem	function	pub		A problem that names where it belongs (`location`: a source, an entry, an api).
+sym	crates/cli-config/src/cli_problem.rs	printable_field	function	pub	7	`text` cut past [`PROBLEM_FIELD_LIMIT`] characters, then written inert: what a printed field of authored or on-disk text goes through.
+sym	crates/cli-config/src/cli_problem.rs	unlocated_problem	function	pub		A problem with no position, no docs link and no location.
+file	crates/cli-config/src/compatibility_check.rs	The check of an app's entries against the compatibility matrix: the installed framework and library versions each target was tested on.
+sym	crates/cli-config/src/compatibility_check.rs	CompatibilityEntry	struct	pub		One entry as `check_compatibility` reads it.
+sym	crates/cli-config/src/compatibility_check.rs	CompatibilityInput	struct	pub		What `check_compatibility` reads: the entries with their installed versions.
+sym	crates/cli-config/src/compatibility_check.rs	CompatibilityOutcome	struct	pub		What the check finds: problems at the `error` level of `checks.matrix`, warnings otherwise.
+sym	crates/cli-config/src/compatibility_check.rs	EntryTarget	struct	pub		A target entry with the generator its `use` names.
+sym	crates/cli-config/src/compatibility_check.rs	InstalledVersions	struct	pub		The versions installed for one entry: its framework and each library its artefacts import.
+sym	crates/cli-config/src/compatibility_check.rs	OWN_VALIDATORS_ARTEFACT	constant	private	2	The artefact whose own validators import their library, as `OWN_VALIDATORS_ARTEFACT` of the node-server boundary files.
+sym	crates/cli-config/src/compatibility_check.rs	TestedSubject	struct	private		The majors a framework or a library is tested on.
+sym	crates/cli-config/src/compatibility_check.rs	allow_untested_item_of	function	private		The `allowUntested` item that accepts `installed`: its major, or its minor for a 0.x version.
+sym	crates/cli-config/src/compatibility_check.rs	check_app_compatibility	function	pub		Reads each entry's installed framework version from its output directory, where the generated code resolves its imports, then checks the ...
+sym	crates/cli-config/src/compatibility_check.rs	check_compatibility	function	pub	4	Checks each entry's installed framework and library versions against the matrix.
+sym	crates/cli-config/src/compatibility_check.rs	check_entry	function	private	2	
+sym	crates/cli-config/src/compatibility_check.rs	check_library	function	private	2	
+sym	crates/cli-config/src/compatibility_check.rs	foreign_framework_problems	function	private	2	
+sym	crates/cli-config/src/compatibility_check.rs	framework_id_of	function	private	3	The framework of an `allowUntested` item: the text before its last `@`, all but the last character when it has none, as `slice(0, lastInd...
+sym	crates/cli-config/src/compatibility_check.rs	is_selected	function	private	2	
+sym	crates/cli-config/src/compatibility_check.rs	known_ids	function	private	2	
+sym	crates/cli-config/src/compatibility_check.rs	libraries_in_use	function	private	2	
+sym	crates/cli-config/src/compatibility_check.rs	majors_text	function	private	2	
+sym	crates/cli-config/src/compatibility_check.rs	matrix_record_of	function	private	3	The record the matrix holds for the entry's target; none for a target the matrix does not record.
+sym	crates/cli-config/src/compatibility_check.rs	own_validators_library_problems	function	private	2	
+sym	crates/cli-config/src/compatibility_check.rs	read_installed_versions	function	private	2	The versions installed for `each`, whose target the matrix records as `record`; the problems of what is missing go to `problems`.
+sym	crates/cli-config/src/compatibility_check.rs	report_untested_major	function	private	3	
+sym	crates/cli-config/src/compatibility_check.rs	tested_major_warnings	function	private	2	
+sym	crates/cli-config/src/compatibility_check.rs	tested_majors_text	function	private	2	
+sym	crates/cli-config/src/compatibility_check.rs	tested_on_of	function	private		
+sym	crates/cli-config/src/compatibility_check.rs	unrecorded_target_problems	function	private	2	
+file	crates/cli-config/src/config_file.rs	One `seampact.config.yaml` read with the loader's YAML rules: size, syntax and reserved keys.
+sym	crates/cli-config/src/config_file.rs	ConfigText	enum	private	3	
+sym	crates/cli-config/src/config_file.rs	DUPLICATE_KEY_MESSAGE	constant	private		
+sym	crates/cli-config/src/config_file.rs	MAX_CONFIG_BYTES	constant	private		The config is trusted, but a stray huge file is refused before it is parsed.
+sym	crates/cli-config/src/config_file.rs	ParseConfigOutcome	enum	pub(crate)		A config file parsed with its value, or the problems that stop it.
+sym	crates/cli-config/src/config_file.rs	SECOND_DOCUMENT_MESSAGE	constant	private		
+sym	crates/cli-config/src/config_file.rs	TOO_DEEP_MESSAGE	constant	private		
+sym	crates/cli-config/src/config_file.rs	YAML_SYNTAX_CODE	constant	private		
+sym	crates/cli-config/src/config_file.rs	YAML_SYNTAX_FIX	constant	private		
+sym	crates/cli-config/src/config_file.rs	collect_duplicate_keys	function	private	2	
+sym	crates/cli-config/src/config_file.rs	file_size	function	pub(crate)	2	The size of the regular file `file`; `None` when it is missing or not a file.
+sym	crates/cli-config/src/config_file.rs	io_error	function	pub(crate)	3	
+sym	crates/cli-config/src/config_file.rs	is_ascii_digits	function	private	3	
+sym	crates/cli-config/src/config_file.rs	parse_config_file	function	pub(crate)		Reads and parses `file`, named `display_name` in problems.
+sym	crates/cli-config/src/config_file.rs	parsed_value	function	private	2	
+sym	crates/cli-config/src/config_file.rs	read_config_text	function	private	2	
+sym	crates/cli-config/src/config_file.rs	reserved_key_problems	function	private	2	
+sym	crates/cli-config/src/config_file.rs	visit_reserved_keys	function	private	2	
+sym	crates/cli-config/src/config_file.rs	without_line_column_tail	function	private	2	The regular expression / at line \d+, column \d+:?$/ with `\d` ASCII only.
+sym	crates/cli-config/src/config_file.rs	yaml_error_sentence	function	private	3	The first line of a parser message without its ` at line N, column M` tail, and a period.
+sym	crates/cli-config/src/config_file.rs	yaml_problems	function	private	2	
+file	crates/cli-config/src/config_kind.rs	The two kinds of `seampact.config.yaml`.
+sym	crates/cli-config/src/config_kind.rs	ConfigKind	enum	pub(crate)		Which config a file is read as.
+sym	crates/cli-config/src/config_kind.rs	ConfigKind.articled	method	pub(crate)		The name with its indefinite article.
+sym	crates/cli-config/src/config_kind.rs	ConfigKind.as_str	method	pub(crate)		The name the problems use: `app config` or `root config`.
+file	crates/cli-config/src/config_names.rs	The file and key names the config reading shares.
+sym	crates/cli-config/src/config_names.rs	APP_CONFIG_FILE_NAME	constant	pub(crate)		The file name of an app or a root config.
+sym	crates/cli-config/src/config_names.rs	DEFAULT_OUT_DIR	constant	pub(crate)		The directory, below the app's, generated files go to when `outDir` is not set.
+sym	crates/cli-config/src/config_names.rs	ROOT_CONFIG_MARKER_KEY	constant	pub(crate)		The key only a root config holds: its presence tells a root config from an app's.
+file	crates/cli-config/src/config_position.rs	A parsed config file and where its keys sit: the `file:line:col key.path` of a problem.
+sym	crates/cli-config/src/config_position.rs	ParsedConfig	struct	pub(crate)		One config file, parsed: its YAML tree and the table that turns offsets into lines.
+sym	crates/cli-config/src/config_position.rs	ParsedConfig.key_offset	method	private	2	The offset of the key written at `path`, else of the value there.
+sym	crates/cli-config/src/config_position.rs	ParsedConfig.position_text	method	pub(crate)	2	`:<line>:<col>` of a byte offset, empty without one.
+sym	crates/cli-config/src/config_position.rs	ParsedConfig.where_of	method	pub(crate)		`<file>:<line>:<col> <key path>` of the key at `path`; the file alone for an empty path of an empty file.
+sym	crates/cli-config/src/config_position.rs	child_of	function	private	2	
+sym	crates/cli-config/src/config_position.rs	key_is_number	function	private	2	
+sym	crates/cli-config/src/config_position.rs	key_is_text	function	private	3	A key whose resolved value is this string: a quoted `"200"` is, a plain `200` is not.
+sym	crates/cli-config/src/config_position.rs	list_item	function	private	2	
+sym	crates/cli-config/src/config_position.rs	node_at	function	private	3	`getIn` of the `yaml` package: collections only; an alias ends the walk.
+file	crates/cli-config/src/config_schema.rs	A config value checked against the app or root config schema.
+sym	crates/cli-config/src/config_schema.rs	APP_SCHEMA_TEXT	constant	private		
+sym	crates/cli-config/src/config_schema.rs	APP_VALIDATOR	variable	private		
+sym	crates/cli-config/src/config_schema.rs	ConfigSchema	enum	pub(crate)		The schema a config is checked against.
+sym	crates/cli-config/src/config_schema.rs	ROOT_SCHEMA_TEXT	constant	private		
+sym	crates/cli-config/src/config_schema.rs	ROOT_VALIDATOR	variable	private		
+sym	crates/cli-config/src/config_schema.rs	ValidateConfigOutcome	enum	pub(crate)		A config checked: valid, or the problems that stop it.
+sym	crates/cli-config/src/config_schema.rs	compiled	function	private	2	
+sym	crates/cli-config/src/config_schema.rs	validate_config	function	pub(crate)		Checks `value` against `schema`; `key_problems` come first and hide the schema failures at their paths.
+sym	crates/cli-config/src/config_schema.rs	validator_of	function	private	2	
+file	crates/cli-config/src/config_value.rs	The JavaScript value of a config's YAML tree: `Document.toJS()` of the `yaml` package.
+sym	crates/cli-config/src/config_value.rs	Anchor	struct	private		An anchored node and what the `yaml` package tracks to bound its aliases.
+sym	crates/cli-config/src/config_value.rs	ConfigValueError	enum	pub		Why a tree has no value: what the `yaml` package throws as a `ReferenceError`.
+sym	crates/cli-config/src/config_value.rs	ConfigValueError.message	method	pub	2	The one-line message of the thrown error.
+sym	crates/cli-config/src/config_value.rs	Expansion	struct	private	2	
+sym	crates/cli-config/src/config_value.rs	Expansion.alias_value	method	private	2	`Alias.toJS` of the `yaml` package: the anchor's count times its weight is bounded.
+sym	crates/cli-config/src/config_value.rs	Expansion.key_text	method	private	2	`stringifyKey` of the `yaml` package: a null key is empty, a collection is its JSON text.
+sym	crates/cli-config/src/config_value.rs	Expansion.mapping_value	method	private	2	
+sym	crates/cli-config/src/config_value.rs	Expansion.value_of	method	private	2	
+sym	crates/cli-config/src/config_value.rs	MAX_ALIAS_COUNT	constant	private		The most aliases one document may expand, as the `yaml` package's `maxAliasCount`.
+sym	crates/cli-config/src/config_value.rs	alias_weight	function	private	2	`getAliasCount` of the `yaml` package: the largest weight of an alias below the node, else 1.
+sym	crates/cli-config/src/config_value.rs	config_value	function	pub		The value of the document's root: `null` for an empty document.
+file	crates/cli-config/src/config_waits.rs	The keys and values of an app config that wait for a later feature.
+sym	crates/cli-config/src/config_waits.rs	BOOT_CHECK_ARTEFACT	constant	private		
+sym	crates/cli-config/src/config_waits.rs	BOOT_CHECK_SWITCH_WAITS	constant	private		The handler check of the boot check comes with the access hooks.
+sym	crates/cli-config/src/config_waits.rs	ConfigWait	struct	pub(crate)		A key or value form that waits for a later feature.
+sym	crates/cli-config/src/config_waits.rs	DEFAULT_WAIT_FIX	constant	private		
+sym	crates/cli-config/src/config_waits.rs	ENTRY_KEY_WAITS	constant	private		
+sym	crates/cli-config/src/config_waits.rs	MODULE_LINK_BRINGER	constant	private		
+sym	crates/cli-config/src/config_waits.rs	SERVER_ENTRY_BRINGER	constant	private		
+sym	crates/cli-config/src/config_waits.rs	artefact_switch_waits	function	private	2	
+sym	crates/cli-config/src/config_waits.rs	capitalized	function	private	2	The text with its first UTF-16 unit upper-cased: a character outside the BMP stays as it is.
+sym	crates/cli-config/src/config_waits.rs	extended	function	private	7	
+sym	crates/cli-config/src/config_waits.rs	find_config_waits	function	pub(crate)		Every waiting key or value form of `config`, the parsed YAML not yet checked by the schema.
+sym	crates/cli-config/src/config_waits.rs	module_link_waits	function	private	2	
+sym	crates/cli-config/src/config_waits.rs	target_entry_waits	function	private	2	
+sym	crates/cli-config/src/config_waits.rs	wait_problems	function	pub(crate)		The `config.key.waits` problem of each wait.
+sym	crates/cli-config/src/config_waits.rs	waiting_keys_of	function	private	2	
+file	crates/cli-config/src/diff_settings.rs	The `diff` settings of an app config, read into the types the diff takes.
+sym	crates/cli-config/src/diff_settings.rs	DiffSettings	struct	pub		The `gate` and `exempt` members of an app's `diff` settings; a member the config does not write is `None`.
+sym	crates/cli-config/src/diff_settings.rs	DiffSettings.from_value	method	pub		The settings of a `diff` value the config schema passed.
+sym	crates/cli-config/src/diff_settings.rs	DiffSettings.into_options	method	pub		The options of a diff run on `today`.
+sym	crates/cli-config/src/diff_settings.rs	WrittenDiffSettings	struct	private		The members as the config writes them, before their texts name a scope and an exemption.
+file	crates/cli-config/src/display_path.rs	How a file path is named in a diagnostic: relative to the project root, with `/` separators.
+sym	crates/cli-config/src/display_path.rs	PROJECT_ROOT_NAME	constant	private		The name of the current directory, shown for a directory that is the project root itself.
+sym	crates/cli-config/src/display_path.rs	display_directory	function	pub		[`display_path`] of a directory, `.` when it is `base` itself.
+sym	crates/cli-config/src/display_path.rs	display_file_in	function	pub		`file`, a path inside the directory named `directory_name` by [`display_directory`], named from the project root.
+sym	crates/cli-config/src/display_path.rs	display_path	function	pub		`file` relative to `base` with `/` separators when it lies below `base`, else `file` as given.
+sym	crates/cli-config/src/display_path.rs	project_directory	function	pub		The project root of an app config: the directory holding `config_file`.
+file	crates/cli-config/src/document_plan.rs	The documents an app config plans: those its `openapi` lists, else those of the apis its server entries serve.
+sym	crates/cli-config/src/document_plan.rs	ApiDocuments	struct	pub		A compiled api the app sees, with the ids of the documents it declares.
+sym	crates/cli-config/src/document_plan.rs	DEFAULT_DOCUMENT_DIRECTORY	constant	private		The default directory of an app's documents, beside its config file.
+sym	crates/cli-config/src/document_plan.rs	DOCUMENT_EXTENSION	constant	private		
+sym	crates/cli-config/src/document_plan.rs	NamedFile	struct	pub(crate)	3	A document's file and the name its problems give it.
+sym	crates/cli-config/src/document_plan.rs	PlannedAppDocument	struct	pub		One OpenAPI document an app writes.
+sym	crates/cli-config/src/document_plan.rs	ServedApi	struct	private		An api served by one or more entries, and the operations they restrict it to.
+sym	crates/cli-config/src/document_plan.rs	add_served_api	function	private	2	
+sym	crates/cli-config/src/document_plan.rs	api_placements	function	private	2	
+sym	crates/cli-config/src/document_plan.rs	default_document_directory	function	pub		The default directory of an app's documents, beside its config file.
+sym	crates/cli-config/src/document_plan.rs	default_documents	function	private	2	
+sym	crates/cli-config/src/document_plan.rs	default_documents_of_api	function	private	2	
+sym	crates/cli-config/src/document_plan.rs	document_inside_output_problems	function	private	2	
+sym	crates/cli-config/src/document_plan.rs	find_api	function	private	3	
+sym	crates/cli-config/src/document_plan.rs	listed_documents	function	private	2	
+sym	crates/cli-config/src/document_plan.rs	name_of	function	private	2	
+sym	crates/cli-config/src/document_plan.rs	open_api_api_names	function	pub		The api names the app's `openapi` maps to documents; none when it is absent or `none`.
+sym	crates/cli-config/src/document_plan.rs	path_conflict_problems	function	pub(crate)	2	
+sym	crates/cli-config/src/document_plan.rs	plan_app_documents	function	pub		The documents an app writes: those its `openapi` lists, none for `none`, and without the key every document of every api its `server_entr...
+sym	crates/cli-config/src/document_plan.rs	planned_document	function	private		
+file	crates/cli-config/src/error.rs	The error of the config reading: a bug or the environment.
+sym	crates/cli-config/src/error.rs	CliConfigError	enum	pub		What stops the config reading: a bug or the environment.
+file	crates/cli-config/src/find_root_config.rs	The root config that lists an app: the nearest `seampact.config.yaml` above it that holds `apps`.
+sym	crates/cli-config/src/find_root_config.rs	REPOSITORY_MARKER	constant	private		
+sym	crates/cli-config/src/find_root_config.rs	RootDiscovery	enum	pub		What the search above an app found.
+sym	crates/cli-config/src/find_root_config.rs	find_root_config	function	pub		Looks for the root config of the app whose config is `app_file`, named `app_display_name` in problems.
+sym	crates/cli-config/src/find_root_config.rs	root_config_at	function	private	2	A root config at `file`, or `None` for no file or a file that is not a root config; never `RootDiscovery::None`.
+file	crates/cli-config/src/framework_route_entry.rs	A server route outside the contract that the boot check accepts.
+sym	crates/cli-config/src/framework_route_entry.rs	FrameworkRouteEntry	struct	pub		A path or pattern, for one method or every method, with its reason.
+sym	crates/cli-config/src/framework_route_entry.rs	HttpMethod	enum	pub		The HTTP methods a framework route entry names.
+sym	crates/cli-config/src/framework_route_entry.rs	HttpMethod.as_str	method	pub		The method as the config and the generators write it: upper case.
+file	crates/cli-config/src/installed_version.rs	The installed version of a framework or library package, read from its `package.json` in the `node_modules` directories from a lookup dir...
+sym	crates/cli-config/src/installed_version.rs	DeclaredMajor	enum	private		What the `package.json` declares, or why it cannot be read.
+sym	crates/cli-config/src/installed_version.rs	FRAMEWORK_MISSING_CODE	constant	pub(crate)		The code of the problem for a package that is not installed in the project.
+sym	crates/cli-config/src/installed_version.rs	InstalledPackageRole	enum	pub		What the generated code imports the package as, which the problems name it by.
+sym	crates/cli-config/src/installed_version.rs	InstalledPackageRole.label	method	private		
+sym	crates/cli-config/src/installed_version.rs	InstalledVersion	struct	pub		A package found installed.
+sym	crates/cli-config/src/installed_version.rs	InstalledVersionOutcome	enum	pub		The installed version, or the problem that refuses it.
+sym	crates/cli-config/src/installed_version.rs	LARGEST_EXACT_MAJOR	constant	private		The largest major a JavaScript number holds exactly; a larger one is read as unreadable.
+sym	crates/cli-config/src/installed_version.rs	PACKAGE_MANIFEST	constant	private		
+sym	crates/cli-config/src/installed_version.rs	PNP_FILES	constant	private		
+sym	crates/cli-config/src/installed_version.rs	declared_major	function	private	2	
+sym	crates/cli-config/src/installed_version.rs	major_of	function	private	2	The major of `^v?(0|[1-9][0-9]*)\.`, `None` when the version does not start so.
+sym	crates/cli-config/src/installed_version.rs	missing_package_problem	function	private	2	
+sym	crates/cli-config/src/installed_version.rs	read_installed_version	function	pub		Reads the installed version of `package_name` from `lookup_directory` up; `entry_where` names the entry in a problem.
+sym	crates/cli-config/src/installed_version.rs	read_runtime_version	function	pub		The `version` the `package.json` of `package_name` declares, from `lookup_directory` up, as the file writes it, whatever its JSON type: a...
+file	crates/cli-config/src/key_path.rs	A path of keys and list positions into a config value, and its text.
+sym	crates/cli-config/src/key_path.rs	KeyPath	typedef	pub(crate)		A path from the root of a config to one of its values.
+sym	crates/cli-config/src/key_path.rs	KeyPathSegment	enum	pub(crate)		One step of a key path: a mapping key, or a list position as JavaScript's `Number` reads it.
+sym	crates/cli-config/src/key_path.rs	KeyPathSegment.key	method	pub(crate)	5	The segment of a key written as text.
+sym	crates/cli-config/src/key_path.rs	KeyPathSegment.position	method	pub(crate)	4	The segment of a list position.
+sym	crates/cli-config/src/key_path.rs	format_key_path	function	pub(crate)		`targets[0].artefacts.bootCheck`: list positions in brackets, keys joined by dots.
+file	crates/cli-config/src/key_problem.rs	A problem with the key path it concerns, so a schema failure at that path is not reported twice.
+sym	crates/cli-config/src/key_problem.rs	KeyProblem	struct	pub(crate)		A problem found before the schema check, and the key path it names.
+file	crates/cli-config/src/lib.rs	The CLI's config reading and planning, ported from `packages/core/cli/src/config`: the app, root, workspace and run configs, each read or...
+sym	crates/cli-config/src/lib.rs	RULE_IDS	constant	pub		Every rule id the crate reports, read by the oracle's rule id registry.
+sym	crates/cli-config/src/lib.rs	api_refs	module	private		
+sym	crates/cli-config/src/lib.rs	app_checks_settings	module	private		
+sym	crates/cli-config/src/lib.rs	artefact_switch	module	private		
+sym	crates/cli-config/src/lib.rs	artefact_switches	module	private		
+sym	crates/cli-config/src/lib.rs	bundle_source	module	private		
+sym	crates/cli-config/src/lib.rs	check_level	module	private		
+sym	crates/cli-config/src/lib.rs	cli_io	module	private		
+sym	crates/cli-config/src/lib.rs	cli_problem	module	private		
+sym	crates/cli-config/src/lib.rs	compatibility_check	module	private		
+sym	crates/cli-config/src/lib.rs	config_file	module	private		
+sym	crates/cli-config/src/lib.rs	config_kind	module	private		
+sym	crates/cli-config/src/lib.rs	config_names	module	private		
+sym	crates/cli-config/src/lib.rs	config_position	module	private		
+sym	crates/cli-config/src/lib.rs	config_schema	module	private		
+sym	crates/cli-config/src/lib.rs	config_value	module	private		
+sym	crates/cli-config/src/lib.rs	config_waits	module	private		
+sym	crates/cli-config/src/lib.rs	diff_settings	module	private		
+sym	crates/cli-config/src/lib.rs	display_path	module	private		
+sym	crates/cli-config/src/lib.rs	document_plan	module	private		
+sym	crates/cli-config/src/lib.rs	error	module	private		
+sym	crates/cli-config/src/lib.rs	find_root_config	module	private		
+sym	crates/cli-config/src/lib.rs	framework_route_entry	module	private		
+sym	crates/cli-config/src/lib.rs	installed_version	module	private		
+sym	crates/cli-config/src/lib.rs	key_path	module	private		
+sym	crates/cli-config/src/lib.rs	key_problem	module	private		
+sym	crates/cli-config/src/lib.rs	maven_source	module	private		
+sym	crates/cli-config/src/lib.rs	merged_document_plan	module	private		
+sym	crates/cli-config/src/lib.rs	open_api_settings	module	private		
+sym	crates/cli-config/src/lib.rs	operations_filter	module	private		
+sym	crates/cli-config/src/lib.rs	package_json	module	private		
+sym	crates/cli-config/src/lib.rs	package_manager	module	private		
+sym	crates/cli-config/src/lib.rs	path_containment	module	private		
+sym	crates/cli-config/src/lib.rs	problems	module	private		
+sym	crates/cli-config/src/lib.rs	read_app_config	module	private		
+sym	crates/cli-config/src/lib.rs	read_root_config	module	private		
+sym	crates/cli-config/src/lib.rs	read_run_config	module	private		
+sym	crates/cli-config/src/lib.rs	read_workspace_configs	module	private		
+sym	crates/cli-config/src/lib.rs	resolved_source	module	private		
+sym	crates/cli-config/src/lib.rs	schema_failure	module	private		
+sym	crates/cli-config/src/lib.rs	schema_order	module	private		
+sym	crates/cli-config/src/lib.rs	schema_problems	module	private		
+sym	crates/cli-config/src/lib.rs	symbolic_link	module	private		
+sym	crates/cli-config/src/lib.rs	target_entry_settings	module	private		
+sym	crates/cli-config/src/lib.rs	warnings_settings	module	private		
+file	crates/cli-config/src/maven_source.rs	A `maven` source must name one release: a dynamic or snapshot version cannot be pinned.
+sym	crates/cli-config/src/maven_source.rs	LATEST_PREFIX	constant	private		
+sym	crates/cli-config/src/maven_source.rs	RANGE_CHARACTERS	constant	private		
+sym	crates/cli-config/src/maven_source.rs	SNAPSHOT_SUFFIX	constant	private		
+sym	crates/cli-config/src/maven_source.rs	VERSION_FIELD_INDEX	constant	private		
+sym	crates/cli-config/src/maven_source.rs	is_unpinned_version	function	private	2	
+sym	crates/cli-config/src/maven_source.rs	unpinned_maven_problems	function	pub(crate)		One `config.source.maven-unpinned` problem for each `maven` source naming a dynamic version.
+file	crates/cli-config/src/merged_document_plan.rs	The merged documents of a root: each with what the apps it covers contribute.
+sym	crates/cli-config/src/merged_document_plan.rs	MergedApp	struct	pub		An app of a root with the entries of its server targets.
+sym	crates/cli-config/src/merged_document_plan.rs	MergedContribution	struct	pub		What one app gives a merged document.
+sym	crates/cli-config/src/merged_document_plan.rs	MergedPlanError	enum	pub		Why the merged documents are not planned.
+sym	crates/cli-config/src/merged_document_plan.rs	MergedPlanError.from	method	public	2	
+sym	crates/cli-config/src/merged_document_plan.rs	PlannedMergedDocument	struct	pub		One merged document of a root with what its apps contribute.
+sym	crates/cli-config/src/merged_document_plan.rs	app_contributions	function	private	2	
+sym	crates/cli-config/src/merged_document_plan.rs	plan_merged_documents	function	pub		Each merged document of the root with what each app it covers contributes: a server entry's apis, else an OpenAPI-only app's listed docum...
+file	crates/cli-config/src/open_api_settings.rs	The `openapi` key of an app config: the apis it documents and where each document goes.
+sym	crates/cli-config/src/open_api_settings.rs	ApiPlacements	enum	pub		How the config places the documents of one api.
+sym	crates/cli-config/src/open_api_settings.rs	ApiPlacements.from_value	method	private	3	A placement is one when it is a path or an object with a `path`; else it maps document ids.
+sym	crates/cli-config/src/open_api_settings.rs	DocumentPlacement	struct	pub		Where one document is written and the emitter options the config gives it.
+sym	crates/cli-config/src/open_api_settings.rs	DocumentPlacement.from_value	method	private	6	
+sym	crates/cli-config/src/open_api_settings.rs	NO_OPENAPI_DOCUMENTS	constant	private		The text of `openapi: none`, the app writing no document.
+sym	crates/cli-config/src/open_api_settings.rs	OpenApiSettings	struct	pub		The apis an app's `openapi` documents with their placements, in the order the TypeScript reads object keys; empty for `openapi: none`.
+sym	crates/cli-config/src/open_api_settings.rs	OpenApiSettings.from_value	method	pub		The settings of an `openapi` value the config schema passed, its paths resolved against `directory`.
+sym	crates/cli-config/src/open_api_settings.rs	empty_options	function	pub(crate)	3	The options of a document the config gives none.
+sym	crates/cli-config/src/open_api_settings.rs	is_one_placement	function	private	2	
+file	crates/cli-config/src/operations_filter.rs	The `operations` filter of a target entry: operation ids or tags kept or dropped.
+sym	crates/cli-config/src/operations_filter.rs	OperationsFilter	struct	pub		Operation ids or tags; an empty or absent `include` keeps every operation.
+file	crates/cli-config/src/package_json.rs	A `package.json` read as `JSON.parse(readFileSync(file, "utf8"))` does.
+sym	crates/cli-config/src/package_json.rs	PackageJsonRead	enum	pub(crate)		What reading a `package.json` gives.
+sym	crates/cli-config/src/package_json.rs	read_package_json	function	pub(crate)		Reads and parses `file`; invalid UTF-8 becomes U+FFFD, as Node's `utf8` decoding does.
+file	crates/cli-config/src/package_manager.rs	The package manager of a project, found by its lockfile, and the install command it takes.
+sym	crates/cli-config/src/package_manager.rs	DependencyKind	enum	pub		Where an installed package goes in `package.json`.
+sym	crates/cli-config/src/package_manager.rs	LOCKFILES	constant	private		The lockfile each package manager writes, checked in this order in each directory.
+sym	crates/cli-config/src/package_manager.rs	PackageManager	enum	pub		A package manager a lockfile names.
+sym	crates/cli-config/src/package_manager.rs	PackageManager.install_prefix	method	private		
+sym	crates/cli-config/src/package_manager.rs	PackageManager.name	method	private		
+sym	crates/cli-config/src/package_manager.rs	PackageManagerFailure	enum	private		A `package.json` on the way that is not JSON, or a failure to read one.
+sym	crates/cli-config/src/package_manager.rs	PackageManagerFailure.from	method	public		
+sym	crates/cli-config/src/package_manager.rs	PackageManagerFailure.into_error	method	private		The failure as the TypeScript lets it escape: a `SyntaxError` is a crash there.
+sym	crates/cli-config/src/package_manager.rs	declared_package_manager	function	private	2	
+sym	crates/cli-config/src/package_manager.rs	find_package_manager	function	pub		The package manager of the nearest directory from `directory` up that holds a lockfile or a `packageManager` key; npm when none does.
+sym	crates/cli-config/src/package_manager.rs	install_command	function	pub		The command that installs `package_name` in the project of `directory`.
+sym	crates/cli-config/src/package_manager.rs	install_command_or_failure	function	private	2	
+sym	crates/cli-config/src/package_manager.rs	install_fix	function	pub		The fix of a problem whose package is missing: the install command, or a generic sentence when a `package.json` on the way cannot be parsed.
+sym	crates/cli-config/src/package_manager.rs	package_manager_from	function	private	3	
+sym	crates/cli-config/src/package_manager.rs	package_manager_in	function	private	2	
+file	crates/cli-config/src/path_containment.rs	Whether one resolved path lies under another, by their text: the config's paths are not real paths.
+file	crates/cli-config/src/problems.rs	The problems a pure check refuses with: the error side of a `Result` that carries a value.
+sym	crates/cli-config/src/problems.rs	Problems	struct	pub		The problems that refuse a step; none when the step already printed its diagnostics.
+sym	crates/cli-config/src/problems.rs	Problems.IntoIter	typedef	public		
+sym	crates/cli-config/src/problems.rs	Problems.Item	typedef	public		
+sym	crates/cli-config/src/problems.rs	Problems.as_slice	method	pub		The problems, in the order they were found.
+sym	crates/cli-config/src/problems.rs	Problems.from	method	public		
+sym	crates/cli-config/src/problems.rs	Problems.into_iter	method	public		
+sym	crates/cli-config/src/problems.rs	Problems.into_vec	method	pub		The problems, in the order they were found.
+sym	crates/cli-config/src/problems.rs	Problems.new	method	pub		A refusal that holds `problems`, even none: a source whose diagnostics were printed fails the run without a problem to list.
+sym	crates/cli-config/src/problems.rs	Problems.refuse_any	method	pub		Passes when `problems` is empty, else refuses with all of them.
+file	crates/cli-config/src/read_app_config.rs	The app config of a project.
+sym	crates/cli-config/src/read_app_config.rs	AppConfigAlone	struct	private		The app config as its own file writes it, before its root is folded in.
+sym	crates/cli-config/src/read_app_config.rs	LoadedAppConfig	struct	pub		An app config read and checked, with its file.
+sym	crates/cli-config/src/read_app_config.rs	ReadAloneOutcome	enum	private		
+sym	crates/cli-config/src/read_app_config.rs	ReadAppConfigOutcome	enum	pub		The config read, or the problems that stop it.
+sym	crates/cli-config/src/read_app_config.rs	case_folded_after_nfc	function	private	3	
+sym	crates/cli-config/src/read_app_config.rs	configured_entry	function	private	2	
+sym	crates/cli-config/src/read_app_config.rs	duplicate_id_problems	function	private	2	
+sym	crates/cli-config/src/read_app_config.rs	entry_path	function	private		
+sym	crates/cli-config/src/read_app_config.rs	fold_root_config	function	private	3	
+sym	crates/cli-config/src/read_app_config.rs	framework_docs_conflict_problems	function	private	2	
+sym	crates/cli-config/src/read_app_config.rs	is_nested_or_same	function	private	3	
+sym	crates/cli-config/src/read_app_config.rs	outside_out_dir_problems	function	private	2	
+sym	crates/cli-config/src/read_app_config.rs	overlapping_out_problems	function	private	2	
+sym	crates/cli-config/src/read_app_config.rs	read_app_config	function	pub		Reads the app config `file`, named `display_name` in problems; `text_file` holds its text when it differs.
+sym	crates/cli-config/src/read_app_config.rs	read_app_config_alone	function	private	3	
+sym	crates/cli-config/src/read_app_config.rs	read_listed_app_config	function	pub		Reads the app config `file` that the root config `root` lists, and folds the root in.
+sym	crates/cli-config/src/read_app_config.rs	resolve_app_config	function	private	2	
+sym	crates/cli-config/src/read_app_config.rs	root_config_problem	function	private	2	
+sym	crates/cli-config/src/read_app_config.rs	switch_off_key	function	private	2	
+sym	crates/cli-config/src/read_app_config.rs	switched_off_allow_list_problems	function	private	2	
+sym	crates/cli-config/src/read_app_config.rs	unlisted_app_outcome	function	private	2	
+file	crates/cli-config/src/read_root_config.rs	The root config of a monorepo.
+sym	crates/cli-config/src/read_root_config.rs	APP_ONLY_CHECKS	constant	private		The `checks` an app config takes and a root does not: they concern an app's own targets and framework.
+sym	crates/cli-config/src/read_root_config.rs	APP_ONLY_KEYS	constant	private		The keys of an app config that a root config does not take: they concern one app.
+sym	crates/cli-config/src/read_root_config.rs	DOCUMENT_OPTION_KEYS	constant	private		The members of a merged document that are emitter options.
+sym	crates/cli-config/src/read_root_config.rs	LoadedMergedDocument	struct	pub		A merged document of the root, its path absolute and its apps defaulted to every app of `apps`.
+sym	crates/cli-config/src/read_root_config.rs	LoadedRootConfig	struct	pub		A root config read and checked, with its file.
+sym	crates/cli-config/src/read_root_config.rs	ReadRootConfigOutcome	enum	pub		The config read, or the problems that stop it.
+sym	crates/cli-config/src/read_root_config.rs	WorkspaceApp	struct	pub		One app a root config lists: its name as `apps` writes it, and its absolute directory and config file.
+sym	crates/cli-config/src/read_root_config.rs	app_only_key_problems	function	private	2	
+sym	crates/cli-config/src/read_root_config.rs	app_placement_problems	function	private	2	
+sym	crates/cli-config/src/read_root_config.rs	document_options_of	function	pub(crate)	2	The emitter options of a document entry, copied in the order the emitter reads them.
+sym	crates/cli-config/src/read_root_config.rs	duplicate_app_problems	function	private	2	
+sym	crates/cli-config/src/read_root_config.rs	find_listed_app	function	private	2	
+sym	crates/cli-config/src/read_root_config.rs	listed_app	function	private	2	
+sym	crates/cli-config/src/read_root_config.rs	loaded_merged_document	function	private	2	
+sym	crates/cli-config/src/read_root_config.rs	read_root_config	function	pub		Reads the root config `file`, named `display_name` in problems.
+sym	crates/cli-config/src/read_root_config.rs	resolve_root_config	function	private	2	
+sym	crates/cli-config/src/read_root_config.rs	unknown_merged_app_problems	function	private	2	
+sym	crates/cli-config/src/read_root_config.rs	workspace_apps	function	private	2	
+file	crates/cli-config/src/read_run_config.rs	The config of one run: an app config or a root config.
+sym	crates/cli-config/src/read_run_config.rs	APP_DIRECTORY_ROOT_CODE	constant	private		
+sym	crates/cli-config/src/read_run_config.rs	APP_DIRECTORY_ROOT_FIX	constant	private		
+sym	crates/cli-config/src/read_run_config.rs	ReadRunConfigOutcome	enum	pub		The run read, or the problems that stop it.
+sym	crates/cli-config/src/read_run_config.rs	RunConfig	enum	pub		The config a command runs on: one app, or a root and its apps.
+sym	crates/cli-config/src/read_run_config.rs	read_run_config	function	pub		Reads the config a command runs on from `file`; `text_file` holds its text when it differs.
+file	crates/cli-config/src/read_workspace_configs.rs	The root config of a monorepo and the app configs it names.
+sym	crates/cli-config/src/read_workspace_configs.rs	LoadedWorkspace	struct	pub		A root config and every app config it names, read and checked.
+sym	crates/cli-config/src/read_workspace_configs.rs	LoadedWorkspaceApp	struct	pub		An app a root lists, with its config read and the root folded in.
+sym	crates/cli-config/src/read_workspace_configs.rs	ReadWorkspaceOutcome	enum	pub		The workspace read, or the problems that stop it.
+sym	crates/cli-config/src/read_workspace_configs.rs	read_workspace_configs	function	pub		Reads the root config `root_file` and every app config it names.
+file	crates/cli-config/src/resolved_source.rs	The sources a config names, resolved against the directory of the config file that writes them.
+sym	crates/cli-config/src/resolved_source.rs	ResolvedSource	enum	pub		A `path` source with its absolute workspace directory, or a bundle source read from the config.
+sym	crates/cli-config/src/resolved_source.rs	resolved_source	function	private		A `path` source resolved against `directory`, or the bundle source the entry writes.
+sym	crates/cli-config/src/resolved_source.rs	resolved_sources	function	pub(crate)		Each source of `sources` resolved, in JavaScript key order.
+file	crates/cli-config/src/schema_failure.rs	The failures of a config schema as Ajv reports them: the keyword, the path and the message.
+sym	crates/cli-config/src/schema_failure.rs	SchemaFailure	struct	pub(crate)		One failure, the shape of an Ajv `ErrorObject` as the problems read it.
+sym	crates/cli-config/src/schema_failure.rs	SchemaKeyword	enum	pub(crate)		The keyword of a failure, with the params the problems read.
+sym	crates/cli-config/src/schema_failure.rs	SchemaKeyword.is_one_of	method	pub(crate)		
+sym	crates/cli-config/src/schema_failure.rs	keyword_name	function	private	2	
+sym	crates/cli-config/src/schema_failure.rs	other_message	function	private	2	
+sym	crates/cli-config/src/schema_failure.rs	pattern_message	function	private	3	
+sym	crates/cli-config/src/schema_failure.rs	push_failures	function	private	2	
+sym	crates/cli-config/src/schema_failure.rs	schema_failures	function	pub(crate)		Every failure of `instance` against `validator`, in the order Ajv reports them: a branch's failures, then the `oneOf` that holds them.
+sym	crates/cli-config/src/schema_failure.rs	type_names	function	private	2	
+file	crates/cli-config/src/schema_order.rs	The order Ajv reports the failures of one value in, which the schema's own keyword order does not give.
+sym	crates/cli-config/src/schema_order.rs	AJV_KEYWORD_ORDER	constant	private		Ajv checks the keywords of one schema in this order: the generic ones first, then those of a string, an array and an object; a keyword it...
+sym	crates/cli-config/src/schema_order.rs	AJV_OBJECT_KEYWORD_TAIL	constant	private		The object keywords Ajv checks last, in this order, after [`AJV_KEYWORD_ORDER`].
+sym	crates/cli-config/src/schema_order.rs	NAME_FOLLOWING_KEYWORDS	constant	private		Keywords after which the next segment of a schema path is a name or an index, not a keyword.
+sym	crates/cli-config/src/schema_order.rs	Pending	struct	private		
+sym	crates/cli-config/src/schema_order.rs	arranged	function	private	2	
+sym	crates/cli-config/src/schema_order.rs	in_ajv_order	function	pub(crate)		`failures` in Ajv's order: at each schema, its keywords in Ajv's order, the failures a keyword holds before the keyword's own; failures a...
+sym	crates/cli-config/src/schema_order.rs	keyword_rank	function	private	2	
+file	crates/cli-config/src/schema_problems.rs	The problems a config schema failure becomes: one sentence and one fix per failure.
+sym	crates/cli-config/src/schema_problems.rs	ALLOW_UNTESTED_FIX	constant	private		
+sym	crates/cli-config/src/schema_problems.rs	ALLOW_UNTESTED_RULE	constant	private		
+sym	crates/cli-config/src/schema_problems.rs	BOOT_CHECK_ARTEFACT	constant	private		
+sym	crates/cli-config/src/schema_problems.rs	CONFIG_DOCS_SECTION	constant	private		
+sym	crates/cli-config/src/schema_problems.rs	FRAMEWORK_ROUTE_PATH_RULE	constant	private		
+sym	crates/cli-config/src/schema_problems.rs	FRAMEWORK_ROUTE_SWITCH	constant	private		
+sym	crates/cli-config/src/schema_problems.rs	MOUNT_RULE	constant	private		
+sym	crates/cli-config/src/schema_problems.rs	SCHEMA_CODE	constant	private		
+sym	crates/cli-config/src/schema_problems.rs	SCHEMA_FIX	constant	private		
+sym	crates/cli-config/src/schema_problems.rs	STRICT_FRAMEWORK_ROUTE_CHECK	constant	private		
+sym	crates/cli-config/src/schema_problems.rs	TARGET_USE_FIX	constant	private		
+sym	crates/cli-config/src/schema_problems.rs	TARGET_USE_RULE	constant	private		
+sym	crates/cli-config/src/schema_problems.rs	has_deeper_path	function	private	2	
+sym	crates/cli-config/src/schema_problems.rs	holds_reported_path	function	private	2	
+sym	crates/cli-config/src/schema_problems.rs	instance_path_of	function	private	2	A JSON Pointer as a key path: a digit-only segment is a number, as JavaScript's `Number` reads it.
+sym	crates/cli-config/src/schema_problems.rs	is_at_or_under	function	private	2	
+sym	crates/cli-config/src/schema_problems.rs	is_framework_route_path	function	private	2	
+sym	crates/cli-config/src/schema_problems.rs	one_of_sentences	function	private	2	
+sym	crates/cli-config/src/schema_problems.rs	pattern_sentences	function	private	2	The sentence of a `pattern` failure: the key's own rule, none when the key has no rule of its own.
+sym	crates/cli-config/src/schema_problems.rs	schema_error_problem	function	private	2	
+sym	crates/cli-config/src/schema_problems.rs	schema_error_problems	function	pub(crate)		The problems of the schema failures, without the ones a `oneOf` repeats or a key problem already reported.
+sym	crates/cli-config/src/schema_problems.rs	segment_from_end	function	private	3	`path.at(-n)` as a mapping key; a list position is no key.
+file	crates/cli-config/src/symbolic_link.rs	Whether a path is a symbolic link, the check before a write that would follow it.
+sym	crates/cli-config/src/symbolic_link.rs	is_path_taken	function	pub		Whether anything is at `path`, a dangling symbolic link included.
+sym	crates/cli-config/src/symbolic_link.rs	is_symbolic_link	function	pub	2	Whether `path` is a symbolic link, dangling or not; `false` when nothing is there.
+file	crates/cli-config/src/target_entry_settings.rs	A target entry of an app config read into its typed members.
+sym	crates/cli-config/src/target_entry_settings.rs	ConfiguredTargetEntry	struct	pub		A target entry with its absolute output directory.
+sym	crates/cli-config/src/target_entry_settings.rs	FrameworkDocsSwitch	enum	pub		Whether a server target switches its framework's own OpenAPI document off.
+sym	crates/cli-config/src/target_entry_settings.rs	TargetEntrySettings	struct	pub		The members of a `targets` entry, as `spec/src/config/app-config.ts#TargetEntry`.
+sym	crates/cli-config/src/target_entry_settings.rs	TargetEntrySettings.from_json	method	pub		Reads an entry that passed the config schema.
+file	crates/cli-config/src/warnings_settings.rs	The `warnings` of an app config read into their typed members.
+sym	crates/cli-config/src/warnings_settings.rs	WarningsSettings	struct	pub		The members of the app config's `warnings`.
+sym	crates/cli-config/src/warnings_settings.rs	WarningsSettings.from_value	method	pub		The settings of a `warnings` value the config schema passed; nothing ignored for none.

@@ -1,0 +1,94 @@
+dir	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read		
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrReader.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrReader.kt	IrMalformedException	class	public		The text is not JSON, or its JSON is not an IR of this model's shape.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrReader.kt	IrReader.causeOf	method	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrReader.kt	IrReader.parse	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrReader.kt	IrReader.read	method	public	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrReader.kt	IrReader.read	method	public	5	Reads a tree the caller built; the tree is trusted to hold JSON values only (a literal such as `NaN` is not checked).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrReader.kt	IrReader.readWithinNestingBound	method	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrReader.kt	IrReader.refuseIfPresent	method	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrReader.kt	IrReader.refuseUnlessEmpty	method	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrReader.kt	IrRefusedException	class	public		The IR is one this reader must not act on: every reason, named, up to 100 (ADR 0005 sections 2 and 3).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrReader.kt	IrRefusedException.<lambda>	method	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrReader.kt	IrRefusedException.refusals	constant	public		The IR is one this reader must not act on: every reason, named, up to 100 (ADR 0005 sections 2 and 3).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrReader.kt	MAX_CAUSE_MESSAGE_LENGTH	constant	private		The cause's message can quote untrusted input: the exception's own message keeps this much of it.
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupport.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupport.kt	Companion.ofModel	method	public		The support of this model: its own version and revision, the given kinds and features.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupport.kt	IrRefusal	class	public		One named reason to refuse an IR.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupport.kt	IrRefusal.code	constant	public	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupport.kt	IrRefusal.expected	constant	public	5	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupport.kt	IrRefusal.member	constant	public	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupport.kt	IrRefusal.message	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupport.kt	IrRefusal.operation	constant	public	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupport.kt	IrRefusal.value	constant	public	7	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupport.kt	IrRefusalCode	class	public		The codes of `checkIrSupport`, then two codes local to the native readers: an unknown tag or value of a must-act definition, and a docume...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupport.kt	IrRefusalCode.code	constant	public		The codes of `checkIrSupport`, then two codes local to the native readers: an unknown tag or value of a must-act definition, and a docume...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupport.kt	IrSupport	class	public	2	What a reader declares it reads (ADR 0005 sections 2 and 3), mirroring `IrSupport` of `@seampact/spec/ir`: the `irVersion` values, the ex...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupport.kt	IrSupport.features	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupport.kt	IrSupport.irRevision	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupport.kt	IrSupport.irVersions	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupport.kt	IrSupport.kinds	constant	public	2	
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupportCheck.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupportCheck.kt	IR_PACKAGE	constant	internal		The package a refused version or revision tells the reader to update.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupportCheck.kt	MAX_PLAIN_DIGITS	constant	private		A number is rendered in plain form only when its integer digits and its scale are each at most this many; any other is shown as written.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupportCheck.kt	MISSING	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupportCheck.kt	checkIrSupport	method	internal	2	Returns one named refusal per unsupported `irVersion`, different `irRevision`, unknown kind or unknown feature, top level and per operati...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupportCheck.kt	hasShortPlainForm	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupportCheck.kt	isStringIn	method	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupportCheck.kt	jsonType	method	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupportCheck.kt	numberOf	method	private	3	A JSON number literal read as the correctly rounded double, as JavaScript and PHP read it, so the three readers accept the same versions ...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupportCheck.kt	shown	method	private	11	A string as is, a number without a trailing fraction of zeros (as written when its plain form is long: 1e2147483647 would not fit in memo...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupportCheck.kt	shownNumberOf	method	private		A longer number literal is shown as written, never parsed for display.
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/MustActCheck.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/MustActCheck.kt	MustActWalk	class	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/MustActCheck.kt	MustActWalk.document	constant	private	5	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/MustActCheck.kt	MustActWalk.operationAt	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/MustActCheck.kt	MustActWalk.refusals	constant	private	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/MustActCheck.kt	MustActWalk.refuse	method	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/MustActCheck.kt	MustActWalk.walk	method	public	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/MustActCheck.kt	MustActWalk.walkOpenEnum	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/MustActCheck.kt	MustActWalk.walkStruct	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/MustActCheck.kt	MustActWalk.walkUnion	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/MustActCheck.kt	OPERATION_POINTER	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/MustActCheck.kt	PointerStep	class	private		A pointer as a link to its parent: a step costs one node, and the string is built only for a refusal, so a long key is not copied for eve...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/MustActCheck.kt	PointerStep.parent	constant	private	2	A pointer as a link to its parent: a step costs one node, and the string is built only for a refusal, so a long key is not copied for eve...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/MustActCheck.kt	PointerStep.segment	constant	private		A pointer as a link to its parent: a step costs one node, and the string is built only for a refusal, so a long key is not copied for eve...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/MustActCheck.kt	ROOT_DEFINITION	constant	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/MustActCheck.kt	checkMustActUnknowns	method	internal		Returns one refusal per unknown tag or value of a must-act union or open enum (ADR 0005 section 3), found by walking the raw document wit...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/MustActCheck.kt	pointerOf	method	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/MustActCheck.kt	stringOf	method	private	4	
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	HEX	constant	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	HEX_DIGITS	constant	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	JSON_WORDS	constant	private		The bare words of JSON; any other bare token outside strings is a number or not JSON.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	MAX_NESTING_DEPTH	constant	internal		The deepest JSON nesting a reader reads, counted as PHP's `json_decode` depth counts it: each array or object is one level, the root one ...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	OpenContainer	class	private		An open array or object of the text, with the member or index the scan is in.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	OpenContainer.isObject	constant	private		An open array or object of the text, with the member or index the scan is in.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	OpenContainer.segment	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	OpenElement	class	private		An open array or object of the document, with its children left to visit and the one being visited.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	OpenElement.children	constant	private	2	An open array or object of the document, with its children left to visit and the one being visited.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	SIMPLE_ESCAPES	constant	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	TOKEN_ENDS	constant	private		The characters that end a bare token: JSON whitespace, the structural characters and the string quote.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	TextNestingScan	class	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	TextNestingScan.firstPointerPastBound	method	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	TextNestingScan.nextMember	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	TextNestingScan.open	constant	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	TextNestingScan.readBareToken	method	private	2	A number or a bare word, from the character just read to the next one that ends a token.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	TextNestingScan.readEscape	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	TextNestingScan.readString	method	private	2	Only a key is kept, decoded, for the pointer; any other string is skipped.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	TextNestingScan.text	constant	private	8	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	TextScan	class	internal		What one scan of a JSON text found before it is parsed: the nesting refusal, or the first token that is not JSON.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	TextScan.nestingRefusal	constant	internal		What one scan of a JSON text found before it is parsed: the nesting refusal, or the first token that is not JSON.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	TextScan.nonJsonToken	constant	internal		What one scan of a JSON text found before it is parsed: the nesting refusal, or the first token that is not JSON.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	UNICODE_ESCAPE_DIGITS	constant	private	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	checkElementNesting	method	internal		The same check on a document already parsed, by an explicit stack instead of recursion.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	childrenOf	method	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	firstElementPastBound	method	private	2	Visits the containers depth first in document order, as the text scan meets them.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	nestingRefusal	method	private	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	pointerOf	method	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/NestingCheck.kt	scanText	method	internal		One linear scan of a JSON text, before it is parsed.
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/RefusalText.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/RefusalText.kt	MAX_MESSAGE_VALUE_LENGTH	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/RefusalText.kt	MAX_REFUSALS	constant	internal		Each check stops after this many refusals: a pointer repeats every map key above it, so an unbounded list of refusals under a long key wo...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/RefusalText.kt	escapePointerSegment	method	internal		A member name as one JSON Pointer segment (RFC 6901).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/RefusalText.kt	inMessage	method	internal		An untrusted string cut for a message; the refusal's other members keep it whole.

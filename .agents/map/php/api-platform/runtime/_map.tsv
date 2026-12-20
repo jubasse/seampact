@@ -1,0 +1,24 @@
+dir	php/api-platform/runtime		
+file	php/api-platform/runtime/ApiPlatformBoundarySubscriber.php	
+sym	php/api-platform/runtime/ApiPlatformBoundarySubscriber.php	ApiPlatformBoundarySubscriber	class	public		The boundary of an api served by API Platform (ADR 0029 "The operation marker"): the resolved controller is always API Platform's main co...
+sym	php/api-platform/runtime/ApiPlatformBoundarySubscriber.php	ApiPlatformBoundarySubscriber.markedOperation	method	protected		Only a route API Platform registered is marked by the route; any other route keeps the handler attribute's mark.
+file	php/api-platform/runtime/OperationMetadataCheck.php	
+sym	php/api-platform/runtime/OperationMetadataCheck.php	OperationMetadataCheck	class	public		The metadata part of the api's boot check (ADR 0029 "The boot check"), run by `cache:warmup`: API Platform's final metadata of each gener...
+sym	php/api-platform/runtime/OperationMetadataCheck.php	OperationMetadataCheck.__construct	method	public		
+sym	php/api-platform/runtime/OperationMetadataCheck.php	OperationMetadataCheck.inputRulesProblems	method	private	2	
+sym	php/api-platform/runtime/OperationMetadataCheck.php	OperationMetadataCheck.isOptional	method	public		
+sym	php/api-platform/runtime/OperationMetadataCheck.php	OperationMetadataCheck.problemsOf	method	private	2	
+sym	php/api-platform/runtime/OperationMetadataCheck.php	OperationMetadataCheck.warmUp	method	public		
+file	php/api-platform/runtime/OperationProcessor.php	
+sym	php/api-platform/runtime/OperationProcessor.php	OperationProcessor	class	public		The base of each operation's generated processor (ADR 0029 "Placement"): it runs only for the request the boundary admitted for its own o...
+sym	php/api-platform/runtime/OperationProcessor.php	OperationProcessor.apiId	method	protected		The id of the api the operation belongs to.
+sym	php/api-platform/runtime/OperationProcessor.php	OperationProcessor.handle	method	protected		Calls the developer's handler with the checked input.
+sym	php/api-platform/runtime/OperationProcessor.php	OperationProcessor.inputAttribute	method	protected		The request attribute the boundary stores the typed input under.
+sym	php/api-platform/runtime/OperationProcessor.php	OperationProcessor.operationId	method	protected		The operation id this processor serves.
+sym	php/api-platform/runtime/OperationProcessor.php	OperationProcessor.process	method	public		
+file	php/api-platform/runtime/ReplyDecorator.php	
+sym	php/api-platform/runtime/ReplyDecorator.php	ReplyDecorator	class	public		The base of each api's generated decorator of `api_platform.state_processor.main` (ADR 0029 "The reply path").
+sym	php/api-platform/runtime/ReplyDecorator.php	ReplyDecorator.__construct	method	public		
+sym	php/api-platform/runtime/ReplyDecorator.php	ReplyDecorator.apiId	method	protected		The id of the api this decorator writes replies for.
+sym	php/api-platform/runtime/ReplyDecorator.php	ReplyDecorator.contractClass	method	protected		The generated contract class of the api.
+sym	php/api-platform/runtime/ReplyDecorator.php	ReplyDecorator.process	method	public		

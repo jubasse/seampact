@@ -1,0 +1,7 @@
+dir	scripts/bench/project/baselines/fastify		
+file	scripts/bench/project/baselines/fastify/server.mts	The hand-written Fastify server: the framework's router, a JSON content-type parser that keeps the raw bytes, the contract's routes as pl...
+sym	scripts/bench/project/baselines/fastify/server.mts	BODY_LIMIT_BYTES	constant	private		
+sym	scripts/bench/project/baselines/fastify/server.mts	HOST	constant	private		
+sym	scripts/bench/project/baselines/fastify/server.mts	RunningServer	interface	export		
+sym	scripts/bench/project/baselines/fastify/server.mts	RunningServer.close	method	public		
+sym	scripts/bench/project/baselines/fastify/server.mts	startServer	function	export		

@@ -1,0 +1,358 @@
+dir	packages/core/cli/src/commands		The commands the CLI runs, `init`, `compile`, `generate`,...
+file	packages/core/cli/src/commands/api-refs.ts	
+sym	packages/core/cli/src/commands/api-refs.ts	ApiRef	interface	export		An entry's `api` or `apis` item: the api's name alone, or `<source>/<api>` (ADR 0011).
+sym	packages/core/cli/src/commands/api-refs.ts	EntryApisOutcome	alias	export		
+sym	packages/core/cli/src/commands/api-refs.ts	SOURCE_SEPARATOR	constant	private		
+sym	packages/core/cli/src/commands/api-refs.ts	UsedSourcesOutcome	alias	export		
+sym	packages/core/cli/src/commands/api-refs.ts	addQualifyFix	function	export		A source that fails only because an api is named alone is fetched for it: naming the api `<source>/<api>` leaves the other sources unfetc...
+sym	packages/core/cli/src/commands/api-refs.ts	apiRefsOf	function	export		
+sym	packages/core/cli/src/commands/api-refs.ts	duplicateApiProblem	function	private		ADR 0011 places each api under `<out>/<api>`, so two items of one entry cannot share an api name.
+sym	packages/core/cli/src/commands/api-refs.ts	entryApiRefs	function	export	2	
+sym	packages/core/cli/src/commands/api-refs.ts	mayHoldAny	function	private	2	
+sym	packages/core/cli/src/commands/api-refs.ts	parseApiRef	function	export		
+sym	packages/core/cli/src/commands/api-refs.ts	resolveEntryApis	function	export		The compiled apis an entry names: an api named alone must be the only one of that name among the sources.
+sym	packages/core/cli/src/commands/api-refs.ts	sourcesHoldingRefs	function	export	3	The sources `refs` use (ADR 0011: a source no ref uses is never resolved): the source each `<source>/<api>` names and, for an api named a...
+sym	packages/core/cli/src/commands/api-refs.ts	unknownSourceProblems	function	export	2	Each `<source>/<api>` of a target entry whose source the app config does not define.
+sym	packages/core/cli/src/commands/api-refs.ts	usedSources	function	export		The sources the targets and `extraRefs` (the apis an `openapi` key names) use: each source a `<source>/<api>` names and, for an api named...
+file	packages/core/cli/src/commands/app-plan.ts	
+sym	packages/core/cli/src/commands/app-plan.ts	AppPlan	interface	export		Everything one app's run knows before a target generates: its entries in link order with their apis, the artefacts each entry generates (...
+sym	packages/core/cli/src/commands/app-plan.ts	NODE_CLI_PLAN_INPUTS	constant	export		
+sym	packages/core/cli/src/commands/app-plan.ts	PlanInputs	interface	export		What a run takes besides the config: what becomes of a native entry, and the bundles its host already fetched.
+sym	packages/core/cli/src/commands/app-plan.ts	PlannedDocument	interface	export		One seampact OpenAPI document of the app, with the compiled IR of its api.
+sym	packages/core/cli/src/commands/app-plan.ts	compiledIr	function	private	2	
+sym	packages/core/cli/src/commands/app-plan.ts	documentName	function	export	2	
+sym	packages/core/cli/src/commands/app-plan.ts	planApp	function	export		Plans one app's run: resolves each target from the app's project, checks the artefact switches and the compatibility matrix, compiles the...
+sym	packages/core/cli/src/commands/app-plan.ts	planDocuments	function	private	2	The app's documents (A43), each with the compiled IR of its api.
+sym	packages/core/cli/src/commands/app-plan.ts	planEachEntry	function	private	2	
+sym	packages/core/cli/src/commands/app-plan.ts	planEntryApis	function	private	2	Each api of an entry with its filtered IR; an entry with `apis` writes each under `<out>/<api>`.
+sym	packages/core/cli/src/commands/app-plan.ts	plannedEntry	function	private	2	
+sym	packages/core/cli/src/commands/app-plan.ts	resolveTargets	function	private	2	
+sym	packages/core/cli/src/commands/app-plan.ts	selectEntryArtefacts	function	private	2	The artefacts of each entry, from its target's declarations and its `artefacts` switches.
+sym	packages/core/cli/src/commands/app-plan.ts	servedIr	function	export	2	The api's IR with the operations its server entries keep: the union of each entry's `operations`.
+file	packages/core/cli/src/commands/bundle-command.ts	
+sym	packages/core/cli/src/commands/bundle-command.ts	BundleCommandOptions	interface	export		
+sym	packages/core/cli/src/commands/bundle-command.ts	BundledSource	interface	private		
+sym	packages/core/cli/src/commands/bundle-command.ts	SourceChoice	alias	private		
+sym	packages/core/cli/src/commands/bundle-command.ts	bundleCommand	function	export		`seampact bundle`: compiles a `path` source of the app config and writes its bundle (ADR 0011 "The bundle") as a directory, an npm packag...
+sym	packages/core/cli/src/commands/bundle-command.ts	chosenSource	function	private	2	
+sym	packages/core/cli/src/commands/bundle-command.ts	namedSource	function	private	2	
+sym	packages/core/cli/src/commands/bundle-command.ts	outputPath	function	private	2	
+sym	packages/core/cli/src/commands/bundle-command.ts	refuse	function	private	5	
+sym	packages/core/cli/src/commands/bundle-command.ts	resolvedOutput	function	private	2	
+file	packages/core/cli/src/commands/check-command.ts	
+sym	packages/core/cli/src/commands/check-command.ts	checkCommand	function	export		`seampact check`: plans and generates as `generate` does, in memory (the compatibility matrix at `checks.matrix`, every source compiled, ...
+file	packages/core/cli/src/commands/compile-command.ts	
+sym	packages/core/cli/src/commands/compile-command.ts	CompileOutputs	interface	export		
+sym	packages/core/cli/src/commands/compile-command.ts	EditorSchemasMode	alias	export		Whether `compile` writes the workspace's editor schemas besides compiling (`--editor-schemas`).
+sym	packages/core/cli/src/commands/compile-command.ts	IR_FILE_SUFFIX	constant	private		
+sym	packages/core/cli/src/commands/compile-command.ts	PlannedEditorSchemas	interface	export		
+sym	packages/core/cli/src/commands/compile-command.ts	compileCommand	function	export		`seampact compile`: compiles the sources the app config's targets use and prints the compiler's diagnostics; with `--out <dir>`, writes e...
+sym	packages/core/cli/src/commands/compile-command.ts	planSourcesEditorSchemas	function	export	2	Each `path` source gets the editor schemas of its workspace; a bundle source holds no file anyone edits.
+sym	packages/core/cli/src/commands/compile-command.ts	refuse	function	private	6	
+sym	packages/core/cli/src/commands/compile-command.ts	sameNameProblems	function	private	2	Two sources holding an api of the same name would write the same `<api>.ir.json`.
+sym	packages/core/cli/src/commands/compile-command.ts	writeIrFiles	function	private	2	
+file	packages/core/cli/src/commands/compile-sources.ts	
+sym	packages/core/cli/src/commands/compile-sources.ts	CompiledApi	interface	export		
+sym	packages/core/cli/src/commands/compile-sources.ts	CompiledSources	interface	export		
+sym	packages/core/cli/src/commands/compile-sources.ts	SourceRun	interface	private		
+sym	packages/core/cli/src/commands/compile-sources.ts	bundleProblem	function	export	3	The failure's file is named when its message does not already hold it.
+sym	packages/core/cli/src/commands/compile-sources.ts	compileSource	function	private	2	
+sym	packages/core/cli/src/commands/compile-sources.ts	compileSources	function	export		Each named source, by its kind: a contract workspace directory is compiled (its `workspace.imports` fetched first) and the compiler's dia...
+sym	packages/core/cli/src/commands/compile-sources.ts	fetchOptions	function	private	3	
+sym	packages/core/cli/src/commands/compile-sources.ts	labelledLocations	function	private	4	The locations with each file named by `label`; the same table when there is no label.
+sym	packages/core/cli/src/commands/compile-sources.ts	noWorkspaceProblem	function	export	2	A `path` source whose directory holds no contract entry file.
+sym	packages/core/cli/src/commands/compile-sources.ts	printSourceDiagnostics	function	export	2	Prints a compiled source's diagnostics on stderr under the source's name; true when one is an error.
+sym	packages/core/cli/src/commands/compile-sources.ts	printedDiagnostics	function	private	3	
+sym	packages/core/cli/src/commands/compile-sources.ts	takeBundle	function	private	2	
+file	packages/core/cli/src/commands/config-location.ts	
+sym	packages/core/cli/src/commands/config-location.ts	ConfigLocation	interface	export		The app config file a command reads, and the path its problems print.
+sym	packages/core/cli/src/commands/config-location.ts	configLocation	function	export		`--config` resolved against the working directory, `seampact.config.yaml` there when absent.
+sym	packages/core/cli/src/commands/config-location.ts	displayPath	function	export	2	Relative to the working directory when the file is inside it, absolute otherwise.
+file	packages/core/cli/src/commands/contract-position.ts	
+sym	packages/core/cli/src/commands/contract-position.ts	ContractPositions	interface	export		The IR an api's targets read, with the compiler's side table of where each declaration is written.
+sym	packages/core/cli/src/commands/contract-position.ts	childOf	function	private	2	
+sym	packages/core/cli/src/commands/contract-position.ts	contractPosition	function	export		The contract `file:line` of an IR member: the deepest node on its pointer whose origin the side table locates, else the operation's own d...
+sym	packages/core/cli/src/commands/contract-position.ts	locatedOrigin	function	private	3	
+sym	packages/core/cli/src/commands/contract-position.ts	nodesAlong	function	private	2	Each value the JSON Pointer passes through, from the IR root to the member, as far as the IR holds it.
+sym	packages/core/cli/src/commands/contract-position.ts	originPosition	function	export	2	The `file:line` of an origin through the side table.
+file	packages/core/cli/src/commands/diff-baseline.ts	
+sym	packages/core/cli/src/commands/diff-baseline.ts	AGAINST_FIX	constant	private		
+sym	packages/core/cli/src/commands/diff-baseline.ts	IR_FILE_SUFFIX	constant	private		
+sym	packages/core/cli/src/commands/diff-baseline.ts	LISTED_PROBLEM_LIMIT	constant	private		
+sym	packages/core/cli/src/commands/diff-baseline.ts	baselineFiles	function	private	2	
+sym	packages/core/cli/src/commands/diff-baseline.ts	invalidMessage	function	private	2	
+sym	packages/core/cli/src/commands/diff-baseline.ts	openValidator	variable	private		
+sym	packages/core/cli/src/commands/diff-baseline.ts	readBaseline	function	export		The baseline IRs by api name.
+sym	packages/core/cli/src/commands/diff-baseline.ts	readIrFile	function	private	2	
+sym	packages/core/cli/src/commands/diff-baseline.ts	refused	function	private	8	
+sym	packages/core/cli/src/commands/diff-baseline.ts	statIfPresent	function	private	2	
+sym	packages/core/cli/src/commands/diff-baseline.ts	validator	function	private	2	Compiling the schemas takes a while: one validator serves the process.
+file	packages/core/cli/src/commands/diff-command.ts	
+sym	packages/core/cli/src/commands/diff-command.ts	TODAY_LENGTH	constant	private		
+sym	packages/core/cli/src/commands/diff-command.ts	diffCommand	function	export		`seampact diff --against <path>`: compiles the sources the app config's targets use and classifies each api's changes against the baselin...
+sym	packages/core/cli/src/commands/diff-command.ts	refuse	function	private	6	
+file	packages/core/cli/src/commands/document-emission.ts	
+sym	packages/core/cli/src/commands/document-emission.ts	EmittedDocument	interface	export		One document's text, rendered in memory before anything is written; `level` is the `checks.openapi` that governs its drift.
+sym	packages/core/cli/src/commands/document-emission.ts	emitAppDocuments	function	export		Each planned document rendered by the OpenAPI emitter with its options; an api is emitted once per set of options.
+file	packages/core/cli/src/commands/drift-level.ts	
+sym	packages/core/cli/src/commands/drift-level.ts	DEFAULT_DRIFT_CHECK_LEVEL	constant	export		What `checks.openapi` and `checks.generated` are when the config leaves them out (ADR 0011, ADR 0015).
+sym	packages/core/cli/src/commands/drift-level.ts	LEVEL_STRICTNESS	constant	private		
+sym	packages/core/cli/src/commands/drift-level.ts	strictestLevel	function	export		The strictest of several levels; `disabled` when there is none.
+file	packages/core/cli/src/commands/entry-generation.ts	
+sym	packages/core/cli/src/commands/entry-generation.ts	Describe	alias	private	3	
+sym	packages/core/cli/src/commands/entry-generation.ts	GeneratedApi	alias	private		
+sym	packages/core/cli/src/commands/entry-generation.ts	GeneratedOutput	interface	export		The files of one entry and api, generated in memory before anything is written; `level` is the `checks.generated` that governs their drif...
+sym	packages/core/cli/src/commands/entry-generation.ts	buildLinks	function	private	2	
+sym	packages/core/cli/src/commands/entry-generation.ts	entryArtefacts	function	private	2	
+sym	packages/core/cli/src/commands/entry-generation.ts	generateApi	function	private	2	
+sym	packages/core/cli/src/commands/entry-generation.ts	generateEntries	function	export		Runs every target's `generate` of one app in memory; `app` names the app of a root run.
+sym	packages/core/cli/src/commands/entry-generation.ts	isIgnoredWarning	function	private	2	A warning is silenced by its code or by its form: the code without the `.handler` its writer appends.
+sym	packages/core/cli/src/commands/entry-generation.ts	memoizedDescribe	function	private	2	Each provider describes each api once, on its own filtered IR and options, whatever the number of consumers.
+sym	packages/core/cli/src/commands/entry-generation.ts	refusalWhere	function	private	2	codegen-core's own `link.*` refusals name the kind; the CLI adds both entry ids.
+sym	packages/core/cli/src/commands/entry-generation.ts	withDocs	function	private	2	A refusal with no section of its own points at its troubleshooting page.
+file	packages/core/cli/src/commands/entry-links.ts	
+sym	packages/core/cli/src/commands/entry-links.ts	EntryOrderOutcome	alias	export		
+sym	packages/core/cli/src/commands/entry-links.ts	PlannedApi	interface	export		One api of an entry, as `generate` runs it: the filtered IR and the directory its files go to.
+sym	packages/core/cli/src/commands/entry-links.ts	PlannedEntry	interface	export		
+sym	packages/core/cli/src/commands/entry-links.ts	apiPairProblems	function	private	2	
+sym	packages/core/cli/src/commands/entry-links.ts	linkWhere	function	private		
+sym	packages/core/cli/src/commands/entry-links.ts	linksOf	function	export		
+sym	packages/core/cli/src/commands/entry-links.ts	orderEntries	function	export		The entries with every provider before its consumers, in config order otherwise; a link cycle is refused, naming its entries.
+sym	packages/core/cli/src/commands/entry-links.ts	pairedApi	function	export	2	
+sym	packages/core/cli/src/commands/entry-links.ts	pairingProblems	function	export		Each api of a consumer needs the same api in each provider it links to, and the provider must keep every operation the consumer keeps (a ...
+sym	packages/core/cli/src/commands/entry-links.ts	unconsumedKindProblems	function	export		A link of a kind the consumer's target does not consume: the link would order the entries and then be dropped.
+sym	packages/core/cli/src/commands/entry-links.ts	unknownLinkEntryProblems	function	export		A `link` value that names no entry of the config.
+sym	packages/core/cli/src/commands/entry-links.ts	unprovidedKindProblems	function	export		A link to a provider whose target does not provide the link's kind.
+file	packages/core/cli/src/commands/exclusive-base-paths.ts	
+sym	packages/core/cli/src/commands/exclusive-base-paths.ts	ServedApi	interface	private		
+sym	packages/core/cli/src/commands/exclusive-base-paths.ts	exclusiveBasePathProblems	function	export		Done when no two apis of such targets share or nest a base path; else one problem per pair.
+sym	packages/core/cli/src/commands/exclusive-base-paths.ts	overlaps	function	private	2	An empty base path is the target's own refusal, not a pair's.
+sym	packages/core/cli/src/commands/exclusive-base-paths.ts	sharedBasePathProblem	function	private	2	
+sym	packages/core/cli/src/commands/exclusive-base-paths.ts	sharedBasePathProblems	function	private	2	
+file	packages/core/cli/src/commands/explain-command.ts	
+sym	packages/core/cli/src/commands/explain-command.ts	ApiChoice	alias	private		
+sym	packages/core/cli/src/commands/explain-command.ts	ExplainTarget	interface	private		The operation `explain` names: `<api>.<operationId>`, the api as `<api>` or `<source>/<api>`, or the operation id alone when the sources ...
+sym	packages/core/cli/src/commands/explain-command.ts	OPERATION_SEPARATOR	constant	private		
+sym	packages/core/cli/src/commands/explain-command.ts	chosenApi	function	private	2	
+sym	packages/core/cli/src/commands/explain-command.ts	explainCommand	function	export		`seampact explain <api>.<operationId>`: compiles the sources that may hold the api, then prints the operation as YAML, each line commente...
+sym	packages/core/cli/src/commands/explain-command.ts	explainTarget	function	private	2	
+sym	packages/core/cli/src/commands/explain-command.ts	refuse	function	private	5	
+file	packages/core/cli/src/commands/explain-view.ts	
+sym	packages/core/cli/src/commands/explain-view.ts	COMMENT_COLUMN	constant	private		The comment column of the grammar's example; a longer line takes its comment two spaces after it.
+sym	packages/core/cli/src/commands/explain-view.ts	DEFAULTED_SUBJECT	constant	private	2	
+sym	packages/core/cli/src/commands/explain-view.ts	JSON_MEDIA	constant	private	2	
+sym	packages/core/cli/src/commands/explain-view.ts	Locations	alias	private		
+sym	packages/core/cli/src/commands/explain-view.ts	MIN_COMMENT_GAP	constant	private		
+sym	packages/core/cli/src/commands/explain-view.ts	NESTED_RENDERED	constant	private		Nested members the view leaves out, by the list they sit in; the members it renders or only comments are absent.
+sym	packages/core/cli/src/commands/explain-view.ts	NOT_IN_REGISTRY	constant	private		
+sym	packages/core/cli/src/commands/explain-view.ts	PLAIN_TEXT	constant	private	2	
+sym	packages/core/cli/src/commands/explain-view.ts	RENDERED	constant	private		The members the view writes a line or block for.
+sym	packages/core/cli/src/commands/explain-view.ts	SHOWN_THROUGH_OTHERS	constant	private		Members the view shows through others, or that only name the operation: the kind and name (the operationId line), the op shorthand and re...
+sym	packages/core/cli/src/commands/explain-view.ts	ViewLine	interface	private		
+sym	packages/core/cli/src/commands/explain-view.ts	Where	alias	private		
+sym	packages/core/cli/src/commands/explain-view.ts	YAML_KEYWORD	constant	private	2	Words a YAML reader takes for a boolean or null when written plain.
+sym	packages/core/cli/src/commands/explain-view.ts	accessLines	function	private	2	
+sym	packages/core/cli/src/commands/explain-view.ts	block	function	private	8	
+sym	packages/core/cli/src/commands/explain-view.ts	concurrencyValue	function	private	2	
+sym	packages/core/cli/src/commands/explain-view.ts	csrfValue	function	private	2	
+sym	packages/core/cli/src/commands/explain-view.ts	deprecatedValue	function	private	2	
+sym	packages/core/cli/src/commands/explain-view.ts	errorLines	function	private	2	The operation's codes with the status the registry gives each, by status; equal statuses keep the IR's order.
+sym	packages/core/cli/src/commands/explain-view.ts	explainOperationText	function	export		
+sym	packages/core/cli/src/commands/explain-view.ts	flow	function	private	17	A YAML flow value: plain identifiers and numbers as they are, every other string double-quoted.
+sym	packages/core/cli/src/commands/explain-view.ts	idempotencyValue	function	private	2	
+sym	packages/core/cli/src/commands/explain-view.ts	inputLines	function	private	2	
+sym	packages/core/cli/src/commands/explain-view.ts	isEmptyValue	function	private	3	
+sym	packages/core/cli/src/commands/explain-view.ts	lineText	function	private	2	
+sym	packages/core/cli/src/commands/explain-view.ts	maturityValue	function	private	2	
+sym	packages/core/cli/src/commands/explain-view.ts	memberLine	function	private	14	
+sym	packages/core/cli/src/commands/explain-view.ts	nestedNotShown	function	private		
+sym	packages/core/cli/src/commands/explain-view.ts	notShownLine	function	private	2	
+sym	packages/core/cli/src/commands/explain-view.ts	originText	function	private	3	`file:line` through the side table; `built in` for a core declaration, which has no file; the side-table key when the table has no entry ...
+sym	packages/core/cli/src/commands/explain-view.ts	pagingValue	function	private	2	
+sym	packages/core/cli/src/commands/explain-view.ts	paramLines	function	private	2	
+sym	packages/core/cli/src/commands/explain-view.ts	provenance	function	private	2	Where an element comes from: its derivation and the declarations it was derived from, then the node that set it.
+sym	packages/core/cli/src/commands/explain-view.ts	recordOf	function	private	4	
+sym	packages/core/cli/src/commands/explain-view.ts	requirementValue	function	private	2	
+sym	packages/core/cli/src/commands/explain-view.ts	responseValue	function	private	2	
+sym	packages/core/cli/src/commands/explain-view.ts	sourceText	function	private	4	A value source as the grammar writes it: `path.taskId`, `host`, `address/24`, `resolver`.
+sym	packages/core/cli/src/commands/explain-view.ts	subjectDefaulted	function	private	2	
+sym	packages/core/cli/src/commands/explain-view.ts	typeText	function	private	4	A type use as the grammar writes it: a schema name, a scalar type, `[items]`, or its kind.
+sym	packages/core/cli/src/commands/explain-view.ts	unknownQueryValue	function	private	2	
+sym	packages/core/cli/src/commands/explain-view.ts	withoutProvenance	function	private	10	
+file	packages/core/cli/src/commands/fake-app.test-support.ts	
+sym	packages/core/cli/src/commands/fake-app.test-support.ts	FakeTarget	interface	export		
+sym	packages/core/cli/src/commands/fake-app.test-support.ts	REFERENCE_BUNDLE	constant	export	4	
+sym	packages/core/cli/src/commands/fake-app.test-support.ts	REFERENCE_WORKSPACE	constant	export		
+sym	packages/core/cli/src/commands/fake-app.test-support.ts	changeFakeFiles	function	export		Makes the fake `name` generate `files` from the next run on, which the module cache would hide from a rewrite.
+sym	packages/core/cli/src/commands/fake-app.test-support.ts	generateErrors	function	export		
+sym	packages/core/cli/src/commands/fake-app.test-support.ts	generateOutcomeSource	function	private		The JavaScript expression of the outcome the fake's `generate` returns.
+sym	packages/core/cli/src/commands/fake-app.test-support.ts	generateOutput	function	export		
+sym	packages/core/cli/src/commands/fake-app.test-support.ts	generatedFilesSource	function	private	2	The JavaScript expression of the files the fake's `generate` returns.
+sym	packages/core/cli/src/commands/fake-app.test-support.ts	installReferenceBundle	function	export		The reference contract as an installed bundle package, the way a release pipeline publishes it.
+sym	packages/core/cli/src/commands/fake-app.test-support.ts	makeApp	function	export		
+sym	packages/core/cli/src/commands/fake-app.test-support.ts	removeTemporaryDirectories	function	export	2	
+sym	packages/core/cli/src/commands/fake-app.test-support.ts	temporaryDirectories	constant	private		
+sym	packages/core/cli/src/commands/fake-app.test-support.ts	trackTemporaryDirectory	function	export		
+sym	packages/core/cli/src/commands/fake-app.test-support.ts	writeTargetPackage	function	private		A target package of plain CommonJS: the refusals below happen before `generate` is called.
+file	packages/core/cli/src/commands/filter-operations.ts	
+sym	packages/core/cli/src/commands/filter-operations.ts	FilterOutcome	alias	export		
+sym	packages/core/cli/src/commands/filter-operations.ts	OperationSelection	interface	export		What a target entry keeps of one api: a document of the api, then operation ids or tags.
+sym	packages/core/cli/src/commands/filter-operations.ts	filterOperations	function	export		The api's IR with only the operations a target entry keeps, before the provider's `describe` and the target's `generate` read it: first t...
+sym	packages/core/cli/src/commands/filter-operations.ts	isInDocument	function	export	2	
+sym	packages/core/cli/src/commands/filter-operations.ts	matches	function	private	4	
+sym	packages/core/cli/src/commands/filter-operations.ts	unknownSelectionProblems	function	private	2	
+file	packages/core/cli/src/commands/framework-docs.ts	
+sym	packages/core/cli/src/commands/framework-docs.ts	NO_SWITCH_FIX	constant	private		
+sym	packages/core/cli/src/commands/framework-docs.ts	OFF	constant	private		
+sym	packages/core/cli/src/commands/framework-docs.ts	frameworkDocsProblems	function	export		A refusal for `frameworkDocs` on a target that is no server, or `off` on a target that cannot switch the document off.
+file	packages/core/cli/src/commands/framework-route-check.ts	
+sym	packages/core/cli/src/commands/framework-route-check.ts	FRAMEWORK_ROUTE_CHECK	constant	private		
+sym	packages/core/cli/src/commands/framework-route-check.ts	HOOK_CHECK	constant	private		
+sym	packages/core/cli/src/commands/framework-route-check.ts	frameworkRouteCheckOf	function	export		The check the entry asks: off when switched off, else on with the entry's allow-list, copied, over the app routes that overlap the contra...
+sym	packages/core/cli/src/commands/framework-route-check.ts	unreadFrameworkRouteKeyProblems	function	export		A refusal per boot-check key the entry writes for a target that generates no such check.
+file	packages/core/cli/src/commands/generate-command.ts	
+sym	packages/core/cli/src/commands/generate-command.ts	generateCommand	function	export		`seampact generate`: plans and generates everything in memory (an app's entries and documents, and a root's apps then its merged document...
+file	packages/core/cli/src/commands/git-ignore.ts	
+sym	packages/core/cli/src/commands/git-ignore.ts	GIT_IGNORE_FILE	constant	private		
+sym	packages/core/cli/src/commands/git-ignore.ts	GitIgnoreChange	alias	export		How `.gitignore` changes: created, given the missing entries at its end, or already holding them all.
+sym	packages/core/cli/src/commands/git-ignore.ts	LINE_END	constant	private		
+sym	packages/core/cli/src/commands/git-ignore.ts	gitIgnoreWithEntries	function	export		The `.gitignore` of `directory` holding each entry (such as `.seampact/`) once.
+sym	packages/core/cli/src/commands/git-ignore.ts	withoutTrailingSlash	function	private	3	
+file	packages/core/cli/src/commands/import-specifier-styles.ts	
+sym	packages/core/cli/src/commands/import-specifier-styles.ts	importSpecifierStyles	function	export		The style of each entry, by entry id, or the problem of each provider asked two styles.
+sym	packages/core/cli/src/commands/import-specifier-styles.ts	mixedStylesProblem	function	private	2	
+sym	packages/core/cli/src/commands/import-specifier-styles.ts	recordAsk	function	private	3	
+file	packages/core/cli/src/commands/index.ts	The commands the CLI runs, `init`, `compile`, `generate`, `check`, `lint`, `diff`, `bundle` and `explain`, and the steps between the app ...
+file	packages/core/cli/src/commands/init-command.ts	
+sym	packages/core/cli/src/commands/init-command.ts	DEFAULT_IGNORE_ENTRY	constant	private		The ignore entry of the default editor schemas directory, at any depth below the app root.
+sym	packages/core/cli/src/commands/init-command.ts	EDITOR_SCHEMAS_POLICIES	constant	export		
+sym	packages/core/cli/src/commands/init-command.ts	EditorSchemasPolicy	alias	export		Where the editor schemas go (grammar section 3): written and git-ignored (`ignore`, the default), written and committed (`commit`), or no...
+sym	packages/core/cli/src/commands/init-command.ts	InitOptions	alias	export		
+sym	packages/core/cli/src/commands/init-command.ts	InitWrite	alias	export		Whether `init` touches a file of a given sort (`--no-modelines`, `--no-ignore-files`).
+sym	packages/core/cli/src/commands/init-command.ts	ModelineEdit	interface	private	2	
+sym	packages/core/cli/src/commands/init-command.ts	StarterWrite	interface	private		
+sym	packages/core/cli/src/commands/init-command.ts	fileExistsProblem	function	private	2	
+sym	packages/core/cli/src/commands/init-command.ts	ignoreEntry	function	private	2	`.seampact/` for the default directory, else the directory itself from the app root.
+sym	packages/core/cli/src/commands/init-command.ts	ignoreFileLinkProblem	function	private	3	
+sym	packages/core/cli/src/commands/init-command.ts	initCommand	function	export		`seampact init`: writes a new project, or the modelines of an existing one (grammar section 3).
+sym	packages/core/cli/src/commands/init-command.ts	initModelines	function	private	2	
+sym	packages/core/cli/src/commands/init-command.ts	initNewProject	function	private	2	
+sym	packages/core/cli/src/commands/init-command.ts	localSourcesRefusal	function	private	2	The refusal of local sources that would stop the starter's `path` source: `SEAMPACT_ALLOW_LOCAL=false`, or `allowLocal: false` in a root ...
+sym	packages/core/cli/src/commands/init-command.ts	modelineEdits	function	private	2	The files of one workspace whose modeline is missing or points elsewhere; each file left without one is printed.
+sym	packages/core/cli/src/commands/init-command.ts	noPathSourceProblem	function	private	2	
+sym	packages/core/cli/src/commands/init-command.ts	plannedIgnore	function	private	3	
+sym	packages/core/cli/src/commands/init-command.ts	posixRelative	function	private	3	
+sym	packages/core/cli/src/commands/init-command.ts	refuse	function	private	9	
+sym	packages/core/cli/src/commands/init-command.ts	writeIgnore	function	private	3	
+sym	packages/core/cli/src/commands/init-command.ts	writeStarter	function	private	2	Writes the config, the contract and its editor schemas; when a step fails, removes what it wrote, which did not exist before, so the fold...
+file	packages/core/cli/src/commands/init-starter.ts	What `seampact init` writes in a new project: the app config and a contract that compiles as written.
+sym	packages/core/cli/src/commands/init-starter.ts	BLANK_API	constant	private		
+sym	packages/core/cli/src/commands/init-starter.ts	BLANK_CONTRACT	constant	private	2	
+sym	packages/core/cli/src/commands/init-starter.ts	EXAMPLE_API	constant	private		
+sym	packages/core/cli/src/commands/init-starter.ts	EXAMPLE_CONTRACT	constant	private	2	
+sym	packages/core/cli/src/commands/init-starter.ts	STARTER_CONTRACT_FILE	constant	export		The contract's single api file: the entry of a workspace without `workspace.yaml` (grammar section 1).
+sym	packages/core/cli/src/commands/init-starter.ts	STARTER_SOURCE_DIRECTORY	constant	export		The folder of the starter contract, as the getting-started guide names it.
+sym	packages/core/cli/src/commands/init-starter.ts	StarterContent	alias	export		`--blank`: the api header alone; otherwise a small example to edit.
+sym	packages/core/cli/src/commands/init-starter.ts	starterConfig	function	export		The source is named after its api, as the getting-started guide writes it.
+sym	packages/core/cli/src/commands/init-starter.ts	starterContract	function	export		
+file	packages/core/cli/src/commands/link-set.ts	
+sym	packages/core/cli/src/commands/link-set.ts	AddLink	alias	private		
+sym	packages/core/cli/src/commands/link-set.ts	MutableLinkSet	alias	export		
+sym	packages/core/cli/src/commands/link-set.ts	addLink	function	export		Adds the link of `kind` when the provider's descriptors hold one; false when they do not.
+sym	packages/core/cli/src/commands/link-set.ts	addLinkByKind	constant	private		One adder per link kind, so a kind read from the app config narrows without a cast and a new kind cannot be left out.
+sym	packages/core/cli/src/commands/link-set.ts	isLinkKind	function	export		
+sym	packages/core/cli/src/commands/link-set.ts	relativeLocation	function	export		The provider's output root seen from the consumer's, as a POSIX relative path.
+file	packages/core/cli/src/commands/lint-command.ts	
+sym	packages/core/cli/src/commands/lint-command.ts	isError	function	private	3	
+sym	packages/core/cli/src/commands/lint-command.ts	lintCommand	function	export		`seampact lint`: compiles each `path` source of the app config and runs the core lint rules over each api, with the `lint.rules` and `lin...
+sym	packages/core/cli/src/commands/lint-command.ts	refuse	function	private	4	
+file	packages/core/cli/src/commands/local-bundle.ts	
+sym	packages/core/cli/src/commands/local-bundle.ts	LocalBundleOutcome	alias	export		
+sym	packages/core/cli/src/commands/local-bundle.ts	LocalBundles	alias	export		A bundle its host already fetched and checked, handed over as a local bundle directory by source name (`--bundle-directory <source>=<dir>...
+sym	packages/core/cli/src/commands/local-bundle.ts	NO_LOCAL_BUNDLES	constant	export		
+sym	packages/core/cli/src/commands/local-bundle.ts	verifyLocalBundle	function	export		
+file	packages/core/cli/src/commands/merged-documents.ts	
+sym	packages/core/cli/src/commands/merged-documents.ts	emitMergedDocuments	function	export		The merged documents of a root config (ADR 0011 "Which OpenAPI documents exist"), each written from the apis its apps contribute, in memory.
+sym	packages/core/cli/src/commands/merged-documents.ts	mergeInput	function	private	2	The api of one contribution as its app compiled it, narrowed to the operations the contribution keeps.
+sym	packages/core/cli/src/commands/merged-documents.ts	mergedText	function	private	2	
+file	packages/core/cli/src/commands/modelines.ts	
+sym	packages/core/cli/src/commands/modelines.ts	BYTE_ORDER_MARK	constant	private		
+sym	packages/core/cli/src/commands/modelines.ts	FileLeftOut	interface	export		A file of the workspace that gets no modeline, and why.
+sym	packages/core/cli/src/commands/modelines.ts	INSTALLED_AUTHORING_SCHEMAS	constant	export		Where the installed `@seampact/spec` keeps its authoring schemas, below the app root (`--editor-schemas=none`).
+sym	packages/core/cli/src/commands/modelines.ts	INSTALLED_PACKAGES	constant	private		
+sym	packages/core/cli/src/commands/modelines.ts	LINE_END	constant	private		
+sym	packages/core/cli/src/commands/modelines.ts	MODELINE_PREFIX	constant	private		The comment an editor reads to pick a file's schema (grammar section 3); `compile` never reads it.
+sym	packages/core/cli/src/commands/modelines.ts	PACK_LAYER_PREFIX	constant	private		
+sym	packages/core/cli/src/commands/modelines.ts	WorkspaceFileKinds	interface	export		
+sym	packages/core/cli/src/commands/modelines.ts	YAML_FILE	constant	private		
+sym	packages/core/cli/src/commands/modelines.ts	layerFileKind	function	private	2	
+sym	packages/core/cli/src/commands/modelines.ts	modelineOf	function	export		The modeline of `file` (absolute) pointing at the schema of `kind` in `schemaDirectory`, relative to the file.
+sym	packages/core/cli/src/commands/modelines.ts	singleKind	function	private	2	The one kind a file is checked against, or why it has none.
+sym	packages/core/cli/src/commands/modelines.ts	withModeline	function	export		The text with `modeline` as its first line, after a byte order mark: it replaces a modeline already there, else comes before the text.
+sym	packages/core/cli/src/commands/modelines.ts	workspaceFileKinds	function	export		Each file the load read, with its kind: the entry `workspace.yaml`, an api file, a base (the shared file or an api's base), a pack of the...
+file	packages/core/cli/src/commands/native-docs-document.ts	
+sym	packages/core/cli/src/commands/native-docs-document.ts	ChosenName	alias	private		
+sym	packages/core/cli/src/commands/native-docs-document.ts	EmitterOptionsOutcome	alias	private		
+sym	packages/core/cli/src/commands/native-docs-document.ts	NativeDocsDocumentOutcome	alias	export		
+sym	packages/core/cli/src/commands/native-docs-document.ts	ambiguousDocumentProblem	function	private	2	
+sym	packages/core/cli/src/commands/native-docs-document.ts	chosenDocumentName	function	private	2	
+sym	packages/core/cli/src/commands/native-docs-document.ts	emitterOptionsOf	function	private	2	The options of the app's document for the same api and document name; `servers` stay the framework's own.
+sym	packages/core/cli/src/commands/native-docs-document.ts	nativeDocsDocumentOf	function	export		
+sym	packages/core/cli/src/commands/native-docs-document.ts	quoted	function	private	4	
+file	packages/core/cli/src/commands/native-entries.ts	
+sym	packages/core/cli/src/commands/native-entries.ts	NATIVE_ENTRY_ROLE	constant	export		Every native target is a server target (ADR 0010), so a native entry's apis get the app's default documents.
+sym	packages/core/cli/src/commands/native-entries.ts	NativeEntryPolicy	alias	export		How a run treats the target entries whose `use` is a Maven coordinate, a Composer package or a pip distribution (ADR 0009).
+sym	packages/core/cli/src/commands/native-entries.ts	REFUSE_NATIVE_ENTRIES	constant	export		
+sym	packages/core/cli/src/commands/native-entries.ts	npmEntryProblems	function	export		Under `leave`, the policy's refusal for each npm entry: the host loads no npm target.
+sym	packages/core/cli/src/commands/native-entries.ts	printLeftEntries	function	export		
+sym	packages/core/cli/src/commands/native-entries.ts	splitNativeEntries	function	export		The app's entries split into those the run generates and those it leaves to their build plugin.
+file	packages/core/cli/src/commands/run-preparation.ts	
+sym	packages/core/cli/src/commands/run-preparation.ts	PlannedApp	interface	private		
+sym	packages/core/cli/src/commands/run-preparation.ts	REFUSE_HAND_EDITS	constant	private		
+sym	packages/core/cli/src/commands/run-preparation.ts	RunApp	interface	private		One app of a run: its name in a root's `apps`, absent when the run is on one app's config.
+sym	packages/core/cli/src/commands/run-preparation.ts	RunOptions	interface	private	2	
+sym	packages/core/cli/src/commands/run-preparation.ts	planEachApp	function	private	2	Every app planned, the problems of every app reported together.
+sym	packages/core/cli/src/commands/run-preparation.ts	prepareApps	function	private	3	
+sym	packages/core/cli/src/commands/run-preparation.ts	prepareRun	function	export		Reads the config a command runs on, an app or a monorepo root, then plans and generates everything in memory: each app's entries and docu...
+sym	packages/core/cli/src/commands/run-preparation.ts	scoped	function	private	5	
+sym	packages/core/cli/src/commands/run-preparation.ts	unknownLocalBundleProblems	function	private	2	A local bundle names a bundle source of the config, never another source or none.
+file	packages/core/cli/src/commands/step.ts	
+sym	packages/core/cli/src/commands/step.ts	Step	alias	export		A planning step that is done with a value, or refused with the problems to print.
+file	packages/core/cli/src/commands/workspace-api-names.ts	
+sym	packages/core/cli/src/commands/workspace-api-names.ts	SINGLE_API_ENTRY	constant	export		A workspace with a single api may omit `workspace.yaml` (grammar section 1): its api file is then this one.
+sym	packages/core/cli/src/commands/workspace-api-names.ts	WORKSPACE_ENTRY	constant	export		
+sym	packages/core/cli/src/commands/workspace-api-names.ts	parseOrUndefined	function	private	2	
+sym	packages/core/cli/src/commands/workspace-api-names.ts	singleApiName	function	private	2	
+sym	packages/core/cli/src/commands/workspace-api-names.ts	sourceEntryFile	function	export		The entry file a `path` source compiles from: `workspace.yaml`, else the single api file; undefined when the directory holds neither.
+sym	packages/core/cli/src/commands/workspace-api-names.ts	workspaceApiNames	function	export		The api names a `path` source holds, read without compiling the source: the `workspace.apis` of its `workspace.yaml`, or the `api.name` o...
+file	packages/core/cli/src/commands/write-drift.ts	
+sym	packages/core/cli/src/commands/write-drift.ts	DriftItems	alias	private		
+sym	packages/core/cli/src/commands/write-drift.ts	DriftKind	interface	private		
+sym	packages/core/cli/src/commands/write-drift.ts	HAND_EDIT_CODES	constant	private		
+sym	packages/core/cli/src/commands/write-drift.ts	TRAILING_PERIODS	constant	private		
+sym	packages/core/cli/src/commands/write-drift.ts	WriteDrift	interface	export		What `check` finds when the files a run would write differ from the committed ones (ADR 0015 "Writing files", ADR 0011 `checks`): drift a...
+sym	packages/core/cli/src/commands/write-drift.ts	addDrift	function	private	3	
+sym	packages/core/cli/src/commands/write-drift.ts	driftItems	function	private	2	A hand-edited file is drift, named by the writer's message; any other refusal says the check cannot compare.
+sym	packages/core/cli/src/commands/write-drift.ts	fileDrift	function	private	2	
+sym	packages/core/cli/src/commands/write-drift.ts	findWriteDrift	function	export		
+sym	packages/core/cli/src/commands/write-drift.ts	plannedDrift	function	private	2	
+sym	packages/core/cli/src/commands/write-drift.ts	readCommitted	function	private	2	
+sym	packages/core/cli/src/commands/write-drift.ts	refusalProblem	function	private	2	
+file	packages/core/cli/src/commands/write-plan.ts	
+sym	packages/core/cli/src/commands/write-plan.ts	CommittableWrites	interface	export		The writes as planned writes, or every refusal of the run.
+sym	packages/core/cli/src/commands/write-plan.ts	DOCUMENT_OWNER	constant	export		The writer's owner of a document directory's manifest.
+sym	packages/core/cli/src/commands/write-plan.ts	DocumentDirectoryWrite	interface	export		The documents of one directory, written by one writer call under the `openapi` owner; `level` is the strictest `checks.openapi` of the do...
+sym	packages/core/cli/src/commands/write-plan.ts	DocumentGroup	interface	private		
+sym	packages/core/cli/src/commands/write-plan.ts	EntryWrite	interface	export		
+sym	packages/core/cli/src/commands/write-plan.ts	PlannedWrites	interface	export		Every write of the run, each checked, nothing written yet.
+sym	packages/core/cli/src/commands/write-plan.ts	SweptDirectory	interface	export		A default document directory an app's config plans no document in: documents seampact wrote there are removed.
+sym	packages/core/cli/src/commands/write-plan.ts	WriteCheck	alias	export		A write after the writer's checks: planned, or refused with the writer's refusals.
+sym	packages/core/cli/src/commands/write-plan.ts	checkWrite	function	private	3	
+sym	packages/core/cli/src/commands/write-plan.ts	commitWrites	function	export		Writes entry by entry, then each document directory, every write already checked; prints each entry's warnings.
+sym	packages/core/cli/src/commands/write-plan.ts	committableWrites	function	export		
+sym	packages/core/cli/src/commands/write-plan.ts	documentDirectories	function	private	2	The documents by directory, with a swept directory's previous documents removed when none is planned there.
+sym	packages/core/cli/src/commands/write-plan.ts	documentProblem	function	export		A writer refusal in a document directory, with the fixes an app has for its documents.
+sym	packages/core/cli/src/commands/write-plan.ts	documentWriteProblems	function	export		
+sym	packages/core/cli/src/commands/write-plan.ts	entryWriteProblems	function	export		
+sym	packages/core/cli/src/commands/write-plan.ts	holdsWrittenDocuments	function	private	2	
+sym	packages/core/cli/src/commands/write-plan.ts	planWrites	function	export		Every write checked before the first one: each entry's output directory, then each document directory, and each swept directory that hold...

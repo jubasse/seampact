@@ -1,0 +1,5 @@
+dir	scripts/consumers/targets/front-msw		
+file	scripts/consumers/targets/front-msw/vitest.config.mts	The MSW consumer's Vitest projects, with no server: a node project running the generated fetch client against the generated handlers unde...
+sym	scripts/consumers/targets/front-msw/vitest.config.mts	WORKER_ROUTE	constant	private		
+sym	scripts/consumers/targets/front-msw/vitest.config.mts	serveWorkerScript	function	private	2	The app would copy the script with `msw init`; serving it from the installed package keeps it at the msw version.
+sym	scripts/consumers/targets/front-msw/vitest.config.mts	workerFile	constant	private		

@@ -1,0 +1,27 @@
+dir	packages/targets/codegen-express/test-app		An Express app around the generated reference router, boo...
+file	packages/targets/codegen-express/test-app/README.md	An Express app around the generated reference router, booted on Express 5 and 4 by the live boundary test.
+file	packages/targets/codegen-express/test-app/reference-app.js	An Express app around the generated `tasks` router, for the live boundary test: the shared scenario's handler map and hooks, app middlewa...
+sym	packages/targets/codegen-express/test-app/reference-app.js	APP_PARSER_LIMIT	constant	private		The route's own body limit: a lower app parser limit is a setup error, not the client's 413.
+sym	packages/targets/codegen-express/test-app/reference-app.js	APP_RENDERED_ERROR	constant	export		The message of the error an app route renders with `renderContractError`, outside any request context.
+sym	packages/targets/codegen-express/test-app/reference-app.js	LISTED_OWN_ROUTE	constant	export		The app's own route the framework-route test allow-lists, and one it does not.
+sym	packages/targets/codegen-express/test-app/reference-app.js	UNLISTED_OWN_ROUTE	constant	export		
+sym	packages/targets/codegen-express/test-app/reference-app.js	appReplyMiddleware	function	private		The `writeHead` form passes its headers as an argument, an ETag included, as some frameworks do.
+sym	packages/targets/codegen-express/test-app/reference-app.js	checkAppWithOwnRoute	function	export		Builds an app with a route of its own at `ownPath`, registered before the `tasks` router, and runs the framework-route check over it; thr...
+sym	packages/targets/codegen-express/test-app/reference-app.js	failBeforeOnDemand	function	private	3	
+sym	packages/targets/codegen-express/test-app/reference-app.js	listen	function	private	7	
+sym	packages/targets/codegen-express/test-app/reference-app.js	makeRouterWithDoubleClaim	function	export		Makes the `tasks` router with two deciders claiming one right, to see that no hook level lets it boot.
+sym	packages/targets/codegen-express/test-app/reference-app.js	makeRouterWithoutHooks	function	export		Makes the `tasks` router with no hook registered and the given logger, to see how the boot check answers.
+sym	packages/targets/codegen-express/test-app/reference-app.js	mountedRouterHooks	variable	private		The router mounted under a path is made last, with hooks of its own.
+sym	packages/targets/codegen-express/test-app/reference-app.js	mountedRouterHooks.onUnexpectedError	method	public		
+sym	packages/targets/codegen-express/test-app/reference-app.js	mountedRouterUnexpected	variable	export		What the hooks of the router mounted under a path saw: none of the root router's reports.
+sym	packages/targets/codegen-express/test-app/reference-app.js	nestedRouterHooks	variable	private		
+sym	packages/targets/codegen-express/test-app/reference-app.js	nestedRouterHooks.onUnexpectedError	method	public	2	
+sym	packages/targets/codegen-express/test-app/reference-app.js	nestedRouterUnexpected	variable	export		What the hooks of the router nested in a parent router saw.
+sym	packages/targets/codegen-express/test-app/reference-app.js	renderWithoutAwait	function	private	4	As an app may write it: the promise is dropped, so a rejection would be unhandled.
+sym	packages/targets/codegen-express/test-app/reference-app.js	startAppWithoutHooks	function	export		Builds an app serving the `tasks` router with no hook registered at all; listens on a free port.
+sym	packages/targets/codegen-express/test-app/reference-app.js	startNestedRouterApp	function	export		Builds an app whose `tasks` router sits in a parent router mounted at the root, with hooks of its own, an app middleware that fails befor...
+sym	packages/targets/codegen-express/test-app/reference-app.js	startReferenceApp	function	export		Builds the app and listens on a free port.
+sym	packages/targets/codegen-express/test-app/reference-app.js	startRouterlessApp	function	export		Builds an app that mounts no `tasks` router but renders its errors; listens on a free port.
+sym	packages/targets/codegen-express/test-app/reference-app.js	startTwoApiApp	function	export		Builds an app serving the `tasks` router and, after it, the router of the api the test generated in the `tasksService` slot, on the same ...
+sym	packages/targets/codegen-express/test-app/reference-app.js	startUncheckedApp	function	export		Builds an app serving the `tasks` router and an allow-listed route of its own, plus an unlisted one when asked, that never calls checkFra...
+sym	packages/targets/codegen-express/test-app/reference-app.js	startUncheckedSubApp	function	export		Builds an app that mounts, at its root, a sub-app serving the `tasks` router, beside an unlisted route of its own; never calls checkFrame...

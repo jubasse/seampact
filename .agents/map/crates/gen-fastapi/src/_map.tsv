@@ -1,0 +1,50 @@
+dir	crates/gen-fastapi/src		The `fastapi` target: per api one package holding `schema...
+file	crates/gen-fastapi/src/generate.rs	The fastapi target's files for one api (`generator.py`): the schemas, the operation types, the contract, the route helpers, the placement...
+sym	crates/gen-fastapi/src/generate.rs	FASTAPI_DOCUMENT	constant	private		
+sym	crates/gen-fastapi/src/generate.rs	FRAMEWORKS	constant	private		
+sym	crates/gen-fastapi/src/generate.rs	PACKAGE_TARGET_TITLE	constant	private		
+sym	crates/gen-fastapi/src/generate.rs	generate_fastapi	function	pub(crate)		Writes the files of the entry, sorted by path.
+file	crates/gen-fastapi/src/lib.rs	The `fastapi` target: per api one package holding `schemas.py`, `operations.py`, `contract.py`, `routes.py` (the route names and URL buil...
+sym	crates/gen-fastapi/src/lib.rs	generate	module	private	2	
+sym	crates/gen-fastapi/src/lib.rs	options	module	private	2	
+sym	crates/gen-fastapi/src/lib.rs	placement_module	module	private	2	
+sym	crates/gen-fastapi/src/lib.rs	target	module	private	2	
+file	crates/gen-fastapi/src/options.rs	What a fastapi entry asks: `rules`, the run-time defaults and the artefact switches, each refusal collected and each refused value read a...
+sym	crates/gen-fastapi/src/options.rs	FastApiOptions	struct	pub(crate)		The options and artefact switches of one fastapi entry.
+sym	crates/gen-fastapi/src/options.rs	OWN_OPTION_KEYS	constant	private		
+sym	crates/gen-fastapi/src/options.rs	read_options	function	pub(crate)		The entry's options and artefacts; every refusal goes to `refusals`.
+file	crates/gen-fastapi/src/placement_module.rs	The `fastapi` module of an api's package: `GENERATED_BY`, the api's placement (its contract routes in registration order under the entry'...
+sym	crates/gen-fastapi/src/placement_module.rs	CALL_PREFIX	constant	private		Each operation's coroutine: no module alias starts so, whatever the operation's name.
+sym	crates/gen-fastapi/src/placement_module.rs	CONTRACT_MODULE	constant	private		
+sym	crates/gen-fastapi/src/placement_module.rs	DATACLASSES_ALIAS	constant	private		
+sym	crates/gen-fastapi/src/placement_module.rs	HANDLER_FACTORIES_DOC	constant	private		
+sym	crates/gen-fastapi/src/placement_module.rs	HOOKS_MODULE	constant	private		
+sym	crates/gen-fastapi/src/placement_module.rs	PATHLIB_ALIAS	constant	private		
+sym	crates/gen-fastapi/src/placement_module.rs	PlacementInput	struct	pub(crate)		What the placement module reads.
+sym	crates/gen-fastapi/src/placement_module.rs	RUNTIME_ALIAS	constant	private		
+sym	crates/gen-fastapi/src/placement_module.rs	RUNTIME_MODULE	constant	private		
+sym	crates/gen-fastapi/src/placement_module.rs	SCHEMAS_MODULE	constant	private		
+sym	crates/gen-fastapi/src/placement_module.rs	accepted_framework	function	private	3	
+sym	crates/gen-fastapi/src/placement_module.rs	accepted_frameworks	function	private	2	The matrix row's frameworks (FastAPI by minor, Starlette by major), then Pydantic, which the generated models are written for.
+sym	crates/gen-fastapi/src/placement_module.rs	add_operation	function	private	2	
+sym	crates/gen-fastapi/src/placement_module.rs	bind_function	function	private	2	
+sym	crates/gen-fastapi/src/placement_module.rs	call_function	function	private	2	
+sym	crates/gen-fastapi/src/placement_module.rs	call_of_runtime	function	private		
+sym	crates/gen-fastapi/src/placement_module.rs	framework_docs_argument	function	private	2	Under `frameworkDocs: off`, the switch that turns FastAPI's own document off.
+sym	crates/gen-fastapi/src/placement_module.rs	framework_route_rule	function	private	2	
+sym	crates/gen-fastapi/src/placement_module.rs	framework_routes	function	private	5	
+sym	crates/gen-fastapi/src/placement_module.rs	framework_support	function	private	2	
+sym	crates/gen-fastapi/src/placement_module.rs	input_rules_argument	function	private	2	With `inputRules`, the rules `bind_<api>()` hands to `api_binding`.
+sym	crates/gen-fastapi/src/placement_module.rs	input_rules_parameter	function	private	2	With `inputRules`, the keyword `bind_<api>()` takes the app's input rules through.
+sym	crates/gen-fastapi/src/placement_module.rs	native_docs_argument	function	private	2	With `nativeDocs`, seampact's operation objects for FastAPI's document, read from the generated file.
+sym	crates/gen-fastapi/src/placement_module.rs	operation_names	function	private	2	
+sym	crates/gen-fastapi/src/placement_module.rs	placement	function	private	5	
+sym	crates/gen-fastapi/src/placement_module.rs	placement_module	function	pub(crate)		The `fastapi` module of `input`'s api.
+sym	crates/gen-fastapi/src/placement_module.rs	route_expression	function	private	2	
+sym	crates/gen-fastapi/src/placement_module.rs	runtime	function	private	3	
+file	crates/gen-fastapi/src/target.rs	The `fastapi` target as the registry holds it: its framework row over the Python server adapter.
+sym	crates/gen-fastapi/src/target.rs	COMPATIBILITY_PACKAGE	constant	pub(crate)		
+sym	crates/gen-fastapi/src/target.rs	FASTAPI	variable	pub		The `FastAPI` target, the instance the registry holds.
+sym	crates/gen-fastapi/src/target.rs	FASTAPI_FRAMEWORK	variable	pub		The `FastAPI` framework: its row and the metadata it sets.
+sym	crates/gen-fastapi/src/target.rs	FASTAPI_ID	constant	pub(crate)		The target's id and the distribution of its record in the compatibility data.
+sym	crates/gen-fastapi/src/target.rs	FASTAPI_ROW	constant	private		

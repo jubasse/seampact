@@ -1,0 +1,8 @@
+dir	scripts/bench/project/baselines/express		
+file	scripts/bench/project/baselines/express/server.mts	The hand-written Express server: the framework's router and JSON parser, the contract's routes as plain handlers, Express's ETags off as ...
+sym	scripts/bench/project/baselines/express/server.mts	BODY_LIMIT	constant	private		
+sym	scripts/bench/project/baselines/express/server.mts	HOST	constant	private		
+sym	scripts/bench/project/baselines/express/server.mts	RunningServer	interface	export		
+sym	scripts/bench/project/baselines/express/server.mts	RunningServer.close	method	public		
+sym	scripts/bench/project/baselines/express/server.mts	portOf	function	private	2	
+sym	scripts/bench/project/baselines/express/server.mts	startServer	function	export		

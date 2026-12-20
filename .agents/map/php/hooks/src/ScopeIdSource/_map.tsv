@@ -1,0 +1,7 @@
+dir	php/hooks/src/ScopeIdSource		
+file	php/hooks/src/ScopeIdSource/Custom.php	
+sym	php/hooks/src/ScopeIdSource/Custom.php	Custom	class	public		The application finds the id in the request.
+sym	php/hooks/src/ScopeIdSource/Custom.php	Custom.__construct	method	public		
+file	php/hooks/src/ScopeIdSource/Declared.php	
+sym	php/hooks/src/ScopeIdSource/Declared.php	Declared	class	public		The id the contract declares, read from the request.
+sym	php/hooks/src/ScopeIdSource/Declared.php	Declared.__construct	method	public		

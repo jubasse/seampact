@@ -1,0 +1,24 @@
+dir	php/laravel-spatie/src		
+file	php/laravel-spatie/src/PermissionMapping.php	
+sym	php/laravel-spatie/src/PermissionMapping.php	PermissionMapping	class	public		The spatie permission a right asks, by right name: the right's own name unless the mapping names another.
+sym	php/laravel-spatie/src/PermissionMapping.php	PermissionMapping.__construct	method	public		
+sym	php/laravel-spatie/src/PermissionMapping.php	PermissionMapping.permissionFor	method	public		
+sym	php/laravel-spatie/src/PermissionMapping.php	PermissionMapping.purposeKey	method	private	2	
+sym	php/laravel-spatie/src/PermissionMapping.php	PermissionMapping.validate	method	private	2	
+file	php/laravel-spatie/src/SpatieDecider.php	
+sym	php/laravel-spatie/src/SpatieDecider.php	SpatieDecider	class	public		An opt-in decider that answers rights with spatie/laravel-permission through Laravel's Gate: the ability is the right's permission name, ...
+sym	php/laravel-spatie/src/SpatieDecider.php	SpatieDecider.__construct	method	public		
+sym	php/laravel-spatie/src/SpatieDecider.php	SpatieDecider.decide	method	public		
+sym	php/laravel-spatie/src/SpatieDecider.php	SpatieDecider.names	method	public	2	
+sym	php/laravel-spatie/src/SpatieDecider.php	SpatieDecider.selectTeam	method	private	2	
+sym	php/laravel-spatie/src/SpatieDecider.php	SpatieDecider.teamIdOf	method	private	2	
+file	php/laravel-spatie/src/SpatieDeciderException.php	
+sym	php/laravel-spatie/src/SpatieDeciderException.php	SpatieDeciderException	class	public		A misuse of the spatie decider, named so the app fixes its wiring: the message says what failed and the fix.
+sym	php/laravel-spatie/src/SpatieDeciderException.php	SpatieDeciderException.invalidPermissionMapping	method	public		
+sym	php/laravel-spatie/src/SpatieDeciderException.php	SpatieDeciderException.ruleRefused	method	public		
+sym	php/laravel-spatie/src/SpatieDeciderException.php	SpatieDeciderException.teamIdNotScalar	method	public		
+sym	php/laravel-spatie/src/SpatieDeciderException.php	SpatieDeciderException.teamsDisabled	method	public		
+sym	php/laravel-spatie/src/SpatieDeciderException.php	SpatieDeciderException.userNotAModel	method	public		
+file	php/laravel-spatie/src/SpatieDeciderOptions.php	
+sym	php/laravel-spatie/src/SpatieDeciderOptions.php	SpatieDeciderOptions	class	public		What the app tells the spatie decider: the rights it answers, who asks, and how permissions and teams are read.
+sym	php/laravel-spatie/src/SpatieDeciderOptions.php	SpatieDeciderOptions.__construct	method	public		

@@ -1,0 +1,24 @@
+dir	scripts/consumers/targets/nextjs		The Next.js 16 consumer: one catch-all route file per bas...
+sub	scripts/consumers/targets/nextjs/app/devices/v1/[[...path]]	
+sub	scripts/consumers/targets/nextjs/app/input-rules/v1/[[...path]]	
+sub	scripts/consumers/targets/nextjs/app/internal-writes/v1/[[...path]]	
+sub	scripts/consumers/targets/nextjs/app/internal/v1/[[...path]]	
+sub	scripts/consumers/targets/nextjs/app/paging/v1/[[...path]]	
+sub	scripts/consumers/targets/nextjs/app/responses/v1/[[...path]]	
+sub	scripts/consumers/targets/nextjs/app/seampact-control/hook-calls	
+sub	scripts/consumers/targets/nextjs/app/seampact-control/log-lines	
+sub	scripts/consumers/targets/nextjs/app/seampact-control/script	
+sub	scripts/consumers/targets/nextjs/app/v1/[[...path]]	
+sub	scripts/consumers/targets/nextjs/app/v1/hooks/[[...path]]	
+sub	scripts/consumers/targets/nextjs/src	
+sub	scripts/consumers/targets/nextjs/turbopack-app	
+file	scripts/consumers/targets/nextjs/README.md	The Next.js 16 consumer: one catch-all route file per base path of the reference apis, built with next build --webpack and served by next...
+file	scripts/consumers/targets/nextjs/next.config.mts	
+sym	scripts/consumers/targets/nextjs/next.config.mts	STRIP_TYPES_LOADER	constant	private		The sample app's sources are shared with the other Node consumers: `.mts` files that import each other with `.mjs` specifiers (NodeNext).
+sym	scripts/consumers/targets/nextjs/next.config.mts	nextConfig	constant	private		The contract answers a trailing slash itself, and the http suite's control routes (`/__seampact/...`) reach their route files through a r...
+file	scripts/consumers/targets/nextjs/strip-types-loader.cjs	A webpack loader that turns an `.mts` source into JavaScript by stripping its types with Node's own `stripTypeScriptTypes`: Next.js compi...
+sym	scripts/consumers/targets/nextjs/strip-types-loader.cjs	module.exports	method	public		
+sym	scripts/consumers/targets/nextjs/strip-types-loader.cjs	stripTypeScriptTypes	constant	private	2	A webpack loader that turns an `.mts` source into JavaScript by stripping its types with Node's own `stripTypeScriptTypes`: Next.js compi...
+sym	scripts/consumers/targets/nextjs/strip-types-loader.cjs	stripTypesLoader	function	export		
+file	scripts/consumers/targets/nextjs/vitest.config.mts	The Next.js consumer runs the default and hand-written profiles of the http suite against `next start`, and under `--pack` the pack's pro...
+sym	scripts/consumers/targets/nextjs/vitest.config.mts	BUILD_TIMEOUT_MS	constant	private		

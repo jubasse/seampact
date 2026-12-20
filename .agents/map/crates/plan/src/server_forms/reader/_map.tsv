@@ -1,0 +1,117 @@
+dir	crates/plan/src/server_forms/reader		
+file	crates/plan/src/server_forms/reader/access.rs	The access forms of an operation: its identity and credential schemes, the requirements it asks, the rights, rules and scopes they name, ...
+sym	crates/plan/src/server_forms/reader/access.rs	BUCKET_KEY_SOURCES	constant	private		The sources a throttle bucket's key may read.
+sym	crates/plan/src/server_forms/reader/access.rs	KeptFormsReader.first_read_of	method	private	3	
+sym	crates/plan/src/server_forms/reader/access.rs	KeptFormsReader.read_access	method	pub(super)		
+sym	crates/plan/src/server_forms/reader/access.rs	KeptFormsReader.read_access_declarations	method	pub(super)		The rights, rules and scopes an operation asks: a declared params schema is generated, since the decide request carries it typed, and an ...
+sym	crates/plan/src/server_forms/reader/access.rs	KeptFormsReader.read_bucket	method	private	2	A throttle rule's bucket: its key reads the request's path, a resolved scope or the principal.
+sym	crates/plan/src/server_forms/reader/access.rs	KeptFormsReader.read_credential_schemes	method	private	2	The query and HTTP Basic schemes no PHP boundary reads a credential from, refused as the Node servers do.
+sym	crates/plan/src/server_forms/reader/access.rs	KeptFormsReader.read_declaration_extensions	method	private	3	
+sym	crates/plan/src/server_forms/reader/access.rs	KeptFormsReader.read_identity	method	private	2	
+sym	crates/plan/src/server_forms/reader/access.rs	KeptFormsReader.read_principal_enums	method	private	2	The enums of the principal's members, which its generated principal class types them with.
+sym	crates/plan/src/server_forms/reader/access.rs	KeptFormsReader.read_requirement_declaration	method	private	4	
+sym	crates/plan/src/server_forms/reader/access.rs	KeptFormsReader.read_requirements	method	pub(super)		
+sym	crates/plan/src/server_forms/reader/access.rs	KeptFormsReader.read_rule_requirement	method	private	2	
+sym	crates/plan/src/server_forms/reader/access.rs	KeptFormsReader.read_signature_scheme	method	private	2	A signed identity's scheme: verified by its template, with a key id the contract writes.
+sym	crates/plan/src/server_forms/reader/access.rs	RequirementKind	enum	private		The declaration a requirement names, which holds the params schema and the extensions.
+sym	crates/plan/src/server_forms/reader/access.rs	RequirementKind.member	method	private		
+sym	crates/plan/src/server_forms/reader/access.rs	RequirementKind.singular	method	private		
+sym	crates/plan/src/server_forms/reader/access.rs	SCHEME_UNRESOLVED	constant	private		A signature scheme the IR does not declare; the code `family-node-server` lists too.
+file	crates/plan/src/server_forms/reader/format.rs	The wire format forms of an operation: the success envelope, the page templates and headers a paging style writes, and the member URL slo...
+sym	crates/plan/src/server_forms/reader/format.rs	ENVELOPE_SLOTS	constant	private		The slots an item, table or list envelope may write that the boundary fills.
+sym	crates/plan/src/server_forms/reader/format.rs	ITEM_SELF_SLOT	constant	private		The member URL slot a page's items write.
+sym	crates/plan/src/server_forms/reader/format.rs	KeptFormsReader.has_member_route	method	private	2	
+sym	crates/plan/src/server_forms/reader/format.rs	KeptFormsReader.member_url_slot_written	method	private	2	The member URL slot the operation's page items or item responses write, if any.
+sym	crates/plan/src/server_forms/reader/format.rs	KeptFormsReader.page_body_templates	method	private	2	The templates a page of the operation writes its items with: the style's own, or the format's.
+sym	crates/plan/src/server_forms/reader/format.rs	KeptFormsReader.read_format	method	pub(super)		A success envelope the boundary renders around the payload (`{ data: $payload }`), as the Node targets render it: with no format meta mem...
+sym	crates/plan/src/server_forms/reader/format.rs	KeptFormsReader.read_member_url_slots	method	pub(super)		`$itemSelf`, and `$self` of an item envelope, are the member URL of a resource that has an id property: the boundary builds it from the r...
+sym	crates/plan/src/server_forms/reader/format.rs	KeptFormsReader.read_page_headers	method	pub(super)		A page header is written as text: a template that renders an object or an array has no header value.
+sym	crates/plan/src/server_forms/reader/format.rs	KeptFormsReader.read_page_templates	method	pub(super)		The page body (the style's own, or the format's page), the style's meta and headers, each read once: a slot the page reply does not fill ...
+sym	crates/plan/src/server_forms/reader/format.rs	KeptFormsReader.read_success_envelope	method	private	2	
+sym	crates/plan/src/server_forms/reader/format.rs	KeptFormsReader.read_success_shape	method	pub(super)		The format's shape of a response with a body, read once per format and shape.
+sym	crates/plan/src/server_forms/reader/format.rs	PAGE_SLOT	constant	private		The slot a page template writes for the page number.
+sym	crates/plan/src/server_forms/reader/format.rs	RENDERED_PAGE_SLOTS	constant	private		The slots a page template may write that the page reply fills: the response roles, the request path and status, the format's `$meta` (ADR...
+sym	crates/plan/src/server_forms/reader/format.rs	SELF_SLOT	constant	private		The member URL slot an item response writes.
+file	crates/plan/src/server_forms/reader/issue_members.rs	The issue members `field` and `message`, which only some targets fill: a `schemaInvalid` role binding that reads one by path is refused o...
+sym	crates/plan/src/server_forms/reader/issue_members.rs	ISSUE_MEMBERS	constant	private		The issue members only those targets fill.
+sym	crates/plan/src/server_forms/reader/issue_members.rs	ISSUE_MEMBER_FIX	constant	private		
+sym	crates/plan/src/server_forms/reader/issue_members.rs	ISSUE_MEMBER_TARGETS	constant	private		The targets whose boundary fills `field` and `message` on each schema issue.
+sym	crates/plan/src/server_forms/reader/issue_members.rs	ITEM_SLOT	constant	private		The slot `$each` binds to the element it reads.
+sym	crates/plan/src/server_forms/reader/issue_members.rs	KeptFormsReader.read_issue_member_reads	method	pub(super)		The params of a `schemaInvalid` binding read by path: the other roles' data has no such member.
+sym	crates/plan/src/server_forms/reader/issue_members.rs	WHOLE_PARAMS	constant	private		What a template that is no object of named members is called in a refusal.
+sym	crates/plan/src/server_forms/reader/issue_members.rs	add_reads	function	private	3	
+sym	crates/plan/src/server_forms/reader/issue_members.rs	collect_reads	function	private	2	
+sym	crates/plan/src/server_forms/reader/issue_members.rs	fills_issue_members	function	private	2	
+sym	crates/plan/src/server_forms/reader/issue_members.rs	issue_member_of_slot	function	private	2	The issue member a `$item.<member>` slot reads, if it is one the targets fill selectively.
+sym	crates/plan/src/server_forms/reader/issue_members.rs	issue_member_reads_by_param	function	private	2	Each member of the params object with the issue members its value reads, once each, in the template's order; a template that is no object...
+file	crates/plan/src/server_forms/reader/map_capability.rs	The map schemas, which only some targets write: the others refuse them by name.
+sym	crates/plan/src/server_forms/reader/map_capability.rs	KeptFormsReader.read_map	method	pub(super)		A map schema the target writes, as the type of an object property only: its values are read like any type, its keys are refused (a PHP ar...
+sym	crates/plan/src/server_forms/reader/map_capability.rs	MAP_TARGETS	constant	private		The targets that write a map schema as an inline PHP `array`.
+sym	crates/plan/src/server_forms/reader/map_capability.rs	generates_maps	function	private	2	
+file	crates/plan/src/server_forms/reader/path_segments.rs	The static path segments a client sends percent-encoded, which no native router matches.
+sym	crates/plan/src/server_forms/reader/path_segments.rs	DELETE	constant	private		The delete character: it and every character from it up are in the percent-encode set.
+sym	crates/plan/src/server_forms/reader/path_segments.rs	ENCODED_SEGMENT_FIX	constant	private		
+sym	crates/plan/src/server_forms/reader/path_segments.rs	KeptFormsReader.read_path	method	pub(super)		Laravel's and Symfony's routers match the decoded path, which the boundary refuses for a percent-encoded static segment, so such a route ...
+sym	crates/plan/src/server_forms/reader/path_segments.rs	PERCENT_ENCODED_PATH_SYMBOLS	constant	private		The characters of the WHATWG URL path percent-encode set, byte by byte, `\`, which a URL parser reads as `/`, and `|`, `[` and `]`, which...
+sym	crates/plan/src/server_forms/reader/path_segments.rs	has_contained_placeholder	function	private	2	A placeholder written whole: `{`, one or more characters that are no brace, then `}`.
+sym	crates/plan/src/server_forms/reader/path_segments.rs	has_percent_encoded_byte	function	private	2	
+sym	crates/plan/src/server_forms/reader/path_segments.rs	with_controls_escaped	function	private	2	A control character is printed as `\u0007`, never raw, since the CLI prints the message as is.
+file	crates/plan/src/server_forms/reader/record_wire.rs	The record wire (a JSON:API resource object: its media, `$id`, `$fields` and `$collection`), which only some targets write: the others re...
+sym	crates/plan/src/server_forms/reader/record_wire.rs	COLLECTION_ENVELOPE_SLOTS	constant	private		The slots of a table or list envelope the boundary fills from the operation's collection.
+sym	crates/plan/src/server_forms/reader/record_wire.rs	FIELDS_SLOT	constant	private		The slot that holds the record without its id member.
+sym	crates/plan/src/server_forms/reader/record_wire.rs	ITEM_ENVELOPE_SLOTS	constant	private		The slots of an item envelope the boundary fills from the record.
+sym	crates/plan/src/server_forms/reader/record_wire.rs	KeptFormsReader.envelope_payload_slots	method	pub(super)		The slots whose value is what the handler returns: an envelope writing one of them is rendered.
+sym	crates/plan/src/server_forms/reader/record_wire.rs	KeptFormsReader.record_envelope_slots	method	pub(super)		The record slots an envelope of this shape may write, filled by the boundary from the record.
+sym	crates/plan/src/server_forms/reader/record_wire.rs	KeptFormsReader.record_page_slots	method	pub(super)		The record slots a page template may write, beyond the slots every target fills.
+sym	crates/plan/src/server_forms/reader/record_wire.rs	KeptFormsReader.record_wire_media	method	pub(super)		The response media the target writes beyond JSON and JSON-LD.
+sym	crates/plan/src/server_forms/reader/record_wire.rs	RECORD_PAGE_SLOTS	constant	private		The slots of a page template the boundary fills from the collection and each element.
+sym	crates/plan/src/server_forms/reader/record_wire.rs	RECORD_PAYLOAD_SLOTS	constant	private		The slots that can hold what the handler returns, `$fields` when the envelope writes the record.
+sym	crates/plan/src/server_forms/reader/record_wire.rs	RECORD_WIRE_MEDIA	constant	private		The response media only a record wire target writes, beside JSON and JSON-LD.
+sym	crates/plan/src/server_forms/reader/record_wire.rs	RECORD_WIRE_TARGETS	constant	private		The targets whose boundary fills the record slots and writes the record media.
+sym	crates/plan/src/server_forms/reader/record_wire.rs	writes_record_wire	function	private	5	
+file	crates/plan/src/server_forms/reader/tests.rs	The kept-forms plan on the reference contract and on edits of it: each form a native target generates is collected, each form it does not...
+sym	crates/plan/src/server_forms/reader/tests.rs	ALL_PENDING_FORMS	constant	private		Every form of `PendingForm`: `match` below fails to compile when the enum grows.
+sym	crates/plan/src/server_forms/reader/tests.rs	JSON_API_MEDIA	constant	private		
+sym	crates/plan/src/server_forms/reader/tests.rs	Kept	enum	private		Which operations of the reference contract a plan keeps, in the contract's order.
+sym	crates/plan/src/server_forms/reader/tests.rs	RELEASE	constant	private		
+sym	crates/plan/src/server_forms/reader/tests.rs	Releases	enum	private		How a target answers the pending forms: it generates them all, or brings them in one release.
+sym	crates/plan/src/server_forms/reader/tests.rs	TARGET	constant	private		
+sym	crates/plan/src/server_forms/reader/tests.rs	all_forms_in	function	private		
+sym	crates/plan/src/server_forms/reader/tests.rs	assert_refused_at	function	private		
+sym	crates/plan/src/server_forms/reader/tests.rs	clear_response_headers	function	private	3	
+sym	crates/plan/src/server_forms/reader/tests.rs	codes_of	function	private		
+sym	crates/plan/src/server_forms/reader/tests.rs	first_messages	function	private		The first message of each code, as the 1.x tests read them.
+sym	crates/plan/src/server_forms/reader/tests.rs	integer_items	function	private		
+sym	crates/plan/src/server_forms/reader/tests.rs	keep	function	private		The reference contract with only the operations kept.
+sym	crates/plan/src/server_forms/reader/tests.rs	list_param	function	private		
+sym	crates/plan/src/server_forms/reader/tests.rs	member	function	private	8	
+sym	crates/plan/src/server_forms/reader/tests.rs	member_route_refusals	function	private		
+sym	crates/plan/src/server_forms/reader/tests.rs	page_body_writing	function	private		
+sym	crates/plan/src/server_forms/reader/tests.rs	plan_a_map_for_target	function	private		A `Task` response whose `labels` member (a property) or whole body is the map `CreateTask`.
+sym	crates/plan/src/server_forms/reader/tests.rs	plan_for_target	function	private		
+sym	crates/plan/src/server_forms/reader/tests.rs	plan_only	function	private		
+sym	crates/plan/src/server_forms/reader/tests.rs	plan_resource_objects_for	function	private		
+sym	crates/plan/src/server_forms/reader/tests.rs	plan_with	function	private		
+sym	crates/plan/src/server_forms/reader/tests.rs	put	function	private		
+sym	crates/plan/src/server_forms/reader/tests.rs	read_issue_member_in_schema_invalid_params	function	private		Every `schemaInvalid` binding of the reference contract fills `errors` from the issue member.
+sym	crates/plan/src/server_forms/reader/tests.rs	refusal_of	function	private		
+sym	crates/plan/src/server_forms/reader/tests.rs	schema_of_kind	function	private		A schema the IR declares as another kind, built from an object schema of the contract.
+sym	crates/plan/src/server_forms/reader/tests.rs	slot	function	private		
+sym	crates/plan/src/server_forms/reader/tests.rs	text_of_slot	function	private		
+sym	crates/plan/src/server_forms/reader/tests.rs	unedited	function	private		
+sym	crates/plan/src/server_forms/reader/tests.rs	write_member_urls	function	private		What `a_member_url_slot_needs_a_member_route` edits: the format writes `$self` on an item, and the cursor style writes `$itemSelf` on eac...
+sym	crates/plan/src/server_forms/reader/tests.rs	write_resource_objects	function	private		The JSON:API shapes of `pack-jsonapi`: a resource object for an item and for each element of a page, over the `bare` format and the `curs...
+file	crates/plan/src/server_forms/reader/types.rs	The data forms of an operation: its input, parameters, responses and errors, and the types, enums and schemas they reach.
+sym	crates/plan/src/server_forms/reader/types.rs	KeptFormsReader.read_enum	method	pub(super)	2	
+sym	crates/plan/src/server_forms/reader/types.rs	KeptFormsReader.read_error	method	pub(super)		
+sym	crates/plan/src/server_forms/reader/types.rs	KeptFormsReader.read_input	method	pub(super)		
+sym	crates/plan/src/server_forms/reader/types.rs	KeptFormsReader.read_object	method	private	2	
+sym	crates/plan/src/server_forms/reader/types.rs	KeptFormsReader.read_param	method	pub(super)		
+sym	crates/plan/src/server_forms/reader/types.rs	KeptFormsReader.read_ref	method	pub(super)	3	A reference to a schema, from a type use or from the params of a declaration.
+sym	crates/plan/src/server_forms/reader/types.rs	KeptFormsReader.read_response	method	pub(super)		
+sym	crates/plan/src/server_forms/reader/types.rs	KeptFormsReader.read_scalar	method	private	2	
+sym	crates/plan/src/server_forms/reader/types.rs	KeptFormsReader.read_type	method	pub(super)	6	
+sym	crates/plan/src/server_forms/reader/types.rs	SUPPORTED_FORMATS	constant	private		The formats of a string the native targets generate.
+sym	crates/plan/src/server_forms/reader/types.rs	SUPPORTED_RESPONSE_MEDIA	constant	private		The response media the replies write: JSON, and JSON-LD, which `pack-api-platform` declares for its items and pages.
+sym	crates/plan/src/server_forms/reader/types.rs	WIDE_FORMATS	constant	private		The formats that need more than the language's own number or text.
+sym	crates/plan/src/server_forms/reader/types.rs	is_form_scalar_list	function	private	2	A query list of scalars or enums, in the form style.

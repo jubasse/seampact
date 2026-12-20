@@ -1,0 +1,15 @@
+dir	scripts/consumers/targets/laravel-spatie/app/Spatie		
+file	scripts/consumers/targets/laravel-spatie/app/Spatie/PrincipalUsers.php	
+sym	scripts/consumers/targets/laravel-spatie/app/Spatie/PrincipalUsers.php	PrincipalUsers	class	public		Finds the spatie user of the contract's principal; a caller the app does not know has no permission.
+sym	scripts/consumers/targets/laravel-spatie/app/Spatie/PrincipalUsers.php	PrincipalUsers.userFor	method	public		
+file	scripts/consumers/targets/laravel-spatie/app/Spatie/SpatieAdapterServiceProvider.php	
+sym	scripts/consumers/targets/laravel-spatie/app/Spatie/SpatieAdapterServiceProvider.php	SpatieAdapterServiceProvider	class	public		With `SEAMPACT_SPATIE_ADAPTER=on`, answers the tasks api's rights with the spatie adapter on a sqlite file, the `channel` scope as the pe...
+sym	scripts/consumers/targets/laravel-spatie/app/Spatie/SpatieAdapterServiceProvider.php	SpatieAdapterServiceProvider.boot	method	public		
+sym	scripts/consumers/targets/laravel-spatie/app/Spatie/SpatieAdapterServiceProvider.php	SpatieAdapterServiceProvider.register	method	public		
+file	scripts/consumers/targets/laravel-spatie/app/Spatie/SpatieControlController.php	
+sym	scripts/consumers/targets/laravel-spatie/app/Spatie/SpatieControlController.php	SpatieControlController	class	public		The spatie consumer's control routes: a team-aware seed of the sqlite file, and a probe of one user across teams.
+sym	scripts/consumers/targets/laravel-spatie/app/Spatie/SpatieControlController.php	SpatieControlController.grantsOf	method	private	2	
+sym	scripts/consumers/targets/laravel-spatie/app/Spatie/SpatieControlController.php	SpatieControlController.isAllowed	method	private	2	
+sym	scripts/consumers/targets/laravel-spatie/app/Spatie/SpatieControlController.php	SpatieControlController.seed	method	public	2	Recreates the schema, then gives each `{user, permission, team}` of the body its grant in that team.
+sym	scripts/consumers/targets/laravel-spatie/app/Spatie/SpatieControlController.php	SpatieControlController.staleRelations	method	public		One user object asked `tasks.update` in each team of `teams` in turn, in this one process, as a worker that serves several requests would...
+sym	scripts/consumers/targets/laravel-spatie/app/Spatie/SpatieControlController.php	SpatieControlController.updateIn	method	private	2	

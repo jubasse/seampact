@@ -1,0 +1,35 @@
+dir	packages/targets/codegen-zod/src		The zod validators target: Standard Schema validators per...
+file	packages/targets/codegen-zod/src/generate.ts	
+sym	packages/targets/codegen-zod/src/generate.ts	VALIDATORS_ARTEFACT	constant	export		
+sym	packages/targets/codegen-zod/src/generate.ts	ValidatorsArtefact	alias	export		
+sym	packages/targets/codegen-zod/src/generate.ts	generateValidators	function	export		The schema validators of each direction, the operation input validators and the code point counter they share, or every refusal at once: ...
+file	packages/targets/codegen-zod/src/index.ts	The zod validators target: Standard Schema validators per schema and direction, with object schemas left unrefined so an app can extend t...
+file	packages/targets/codegen-zod/src/layout.ts	
+sym	packages/targets/codegen-zod/src/layout.ts	ZOD_IMPORT	constant	export		
+sym	packages/targets/codegen-zod/src/layout.ts	ZOD_VALIDATOR_STYLE	constant	export		
+file	packages/targets/codegen-zod/src/operation-input.ts	
+sym	packages/targets/codegen-zod/src/operation-input.ts	INPUT_SCHEMAS_NAMESPACE	constant	private		The namespace the module imports the input schema validators under; validator exports end in `Schema`, so none can take it.
+sym	packages/targets/codegen-zod/src/operation-input.ts	bodyValidator	function	private	2	`.extend` keeps the schema's strictness.
+sym	packages/targets/codegen-zod/src/operation-input.ts	operationDeclaration	function	private	2	
+sym	packages/targets/codegen-zod/src/operation-input.ts	operationInputModuleSource	function	export		The zod input validator of each planned operation, a `z.object` of its request members.
+file	packages/targets/codegen-zod/src/schema-module.ts	
+sym	packages/targets/codegen-zod/src/schema-module.ts	schemaModuleSource	function	export		The zod validators of the schemas planned in one direction, in the plan's dependency order.
+file	packages/targets/codegen-zod/src/target.ts	
+sym	packages/targets/codegen-zod/src/target.ts	target	constant	export	2	The zod validators target, as the CLI loads it.
+file	packages/targets/codegen-zod/src/validator-expression.ts	
+sym	packages/targets/codegen-zod/src/validator-expression.ts	BASE_VALIDATORS	constant	private		
+sym	packages/targets/codegen-zod/src/validator-expression.ts	NATIVE_FORMAT_VALIDATORS	constant	private		zod's own string formats, which report `invalid_format`: the boundary reads it as the `format` rule.
+sym	packages/targets/codegen-zod/src/validator-expression.ts	OBJECT_CONSTRUCTORS	constant	private		The object constructor of each unknown keys policy.
+sym	packages/targets/codegen-zod/src/validator-expression.ts	ZodRenderContext	interface	export		How a module refers to a schema validator and to a generated check, so it can import what it uses, and which rules it renders.
+sym	packages/targets/codegen-zod/src/validator-expression.ts	ZodRenderContext.referToSchema	method	public		
+sym	packages/targets/codegen-zod/src/validator-expression.ts	ZodRenderContext.wireCheck	method	public		
+sym	packages/targets/codegen-zod/src/validator-expression.ts	customCheck	function	private	7	A custom zod check always names its contract rule in `params.rule`, which a server boundary renders; every `.refine` of the generated val...
+sym	packages/targets/codegen-zod/src/validator-expression.ts	errorOption	function	private	4	
+sym	packages/targets/codegen-zod/src/validator-expression.ts	fieldMembers	function	export	2	
+sym	packages/targets/codegen-zod/src/validator-expression.ts	nativeScalarCheck	function	private	2	
+sym	packages/targets/codegen-zod/src/validator-expression.ts	nativeScalarValidator	function	private	2	zod's own rules wherever zod has one: a format is the base validator, and every other check but `pattern` is a method whose issue code na...
+sym	packages/targets/codegen-zod/src/validator-expression.ts	nonNullCheck	function	private	2	A non-nullable opaque value takes any JSON value but `null` (ADR 0003 section 2).
+sym	packages/targets/codegen-zod/src/validator-expression.ts	objectExpression	function	export		`{ key: validator, ...
+sym	packages/targets/codegen-zod/src/validator-expression.ts	scalarCheck	function	private	3	String lengths count Unicode code points through the generated counter: zod's own `min` and `max` count UTF-16 units.
+sym	packages/targets/codegen-zod/src/validator-expression.ts	scalarValidator	function	private	2	
+sym	packages/targets/codegen-zod/src/validator-expression.ts	validatorExpression	function	export		The zod validator of a planned type use.

@@ -1,0 +1,47 @@
+dir	crates/gen-probe/src		Three probe generators that answer what their options say...
+file	crates/gen-probe/src/lib.rs	Three probe generators that answer what their options say, the stand-in of every family for the oracle's generate and check cases.
+sym	crates/gen-probe/src/lib.rs	ALL_KINDS	constant	private		Every declaration kind of the IR, the known values of its `DeclarationKind` open enum.
+sym	crates/gen-probe/src/lib.rs	CLIENT_ARTEFACTS	constant	private		
+sym	crates/gen-probe/src/lib.rs	CLIENT_NEEDS	constant	private		
+sym	crates/gen-probe/src/lib.rs	HOOKS	constant	private		
+sym	crates/gen-probe/src/lib.rs	MUTATIONS	constant	private		
+sym	crates/gen-probe/src/lib.rs	NATIVE_DOCS	constant	private		
+sym	crates/gen-probe/src/lib.rs	PROBES	variable	pub		The three probes, as the oracle adds them to the registry.
+sym	crates/gen-probe/src/lib.rs	PROBE_CLIENT	variable	pub		A client consuming a fetch client and optional types; `unsupportedKind: true` makes it support no declaration kind, so the IR support che...
+sym	crates/gen-probe/src/lib.rs	PROBE_CLIENT_REFUSING	variable	private		
+sym	crates/gen-probe/src/lib.rs	PROBE_CLIENT_SUPPORTING	variable	private		
+sym	crates/gen-probe/src/lib.rs	PROBE_PROVIDER	variable	pub		A provider of every kind, whose `describe` answers its options.
+sym	crates/gen-probe/src/lib.rs	PROBE_SERVER	variable	pub		A server: consumes optional validators, writes routes, native docs and hooks.
+sym	crates/gen-probe/src/lib.rs	PROBE_VERSION	constant	private		The package version of every twin.
+sym	crates/gen-probe/src/lib.rs	QUERIES	constant	private		
+sym	crates/gen-probe/src/lib.rs	ROUTES	constant	private		
+sym	crates/gen-probe/src/lib.rs	client_metadata	function	private		
+sym	crates/gen-probe/src/lib.rs	probe	module	private	2	
+sym	crates/gen-probe/src/lib.rs	probe_options	module	private		
+sym	crates/gen-probe/src/lib.rs	request_echo	module	private		
+sym	crates/gen-probe/src/lib.rs	unsupported_kind_switch	module	private		
+file	crates/gen-probe/src/probe.rs	The probe adapter: a generator whose answers are its options.
+sym	crates/gen-probe/src/probe.rs	Probe	struct	pub		A probe generator: its metadata, and the answers its options give.
+sym	crates/gen-probe/src/probe.rs	Probe.Options	typedef	public		
+sym	crates/gen-probe/src/probe.rs	Probe.describe	method	public		
+sym	crates/gen-probe/src/probe.rs	Probe.generate	method	public		
+sym	crates/gen-probe/src/probe.rs	Probe.metadata	method	public	6	
+sym	crates/gen-probe/src/probe.rs	Probe.new	method	pub		The probe of `metadata`.
+sym	crates/gen-probe/src/probe.rs	Probe.parse_options	method	public	2	
+file	crates/gen-probe/src/probe_options.rs	The options every probe reads.
+sym	crates/gen-probe/src/probe_options.rs	ProbeOptions	struct	pub		`{ files?, refusals?, warnings?, echo?, descriptors?, unsupportedKind?
+sym	crates/gen-probe/src/probe_options.rs	ProbeOptions.refused	method	pub		The refusals the options ask for, if any.
+sym	crates/gen-probe/src/probe_options.rs	ProbeRefusal	struct	pub	2	A refusal as the options write it.
+sym	crates/gen-probe/src/probe_options.rs	Refusal.from	method	public	2	
+file	crates/gen-probe/src/request_echo.rs	`request.json`: the request a probe received, as its twin writes it.
+sym	crates/gen-probe/src/request_echo.rs	REQUEST_FILE	constant	pub(crate)		The echoed file's name.
+sym	crates/gen-probe/src/request_echo.rs	RequestEcho	struct	private		
+sym	crates/gen-probe/src/request_echo.rs	not_json	function	private	3	
+sym	crates/gen-probe/src/request_echo.rs	request_text	function	pub(crate)		The text of `request.json` for `input`, in the layout the writer gives every JSON file.
+file	crates/gen-probe/src/unsupported_kind_switch.rs	The client probe: one of two probes, chosen by the `unsupportedKind` option.
+sym	crates/gen-probe/src/unsupported_kind_switch.rs	UnsupportedKindSwitch	struct	pub		Runs the refusing probe when the options hold `unsupportedKind: true`, the supporting one otherwise, as the client twin does.
+sym	crates/gen-probe/src/unsupported_kind_switch.rs	UnsupportedKindSwitch.chosen	method	private	2	
+sym	crates/gen-probe/src/unsupported_kind_switch.rs	UnsupportedKindSwitch.describe	method	public		
+sym	crates/gen-probe/src/unsupported_kind_switch.rs	UnsupportedKindSwitch.generate	method	public		
+sym	crates/gen-probe/src/unsupported_kind_switch.rs	UnsupportedKindSwitch.metadata	method	public		
+sym	crates/gen-probe/src/unsupported_kind_switch.rs	UnsupportedKindSwitch.new	method	pub		The switch between `supporting` and `refusing`.

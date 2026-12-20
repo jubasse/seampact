@@ -1,0 +1,102 @@
+dir	crates/diff-table/src		The contract diff's data, ported from `packages/core/diff...
+file	crates/diff-table/src/diff_break.rs	A side a change breaks.
+sym	crates/diff-table/src/diff_break.rs	DiffBreak	enum	pub		A client generated from `before`, or a handler written for it.
+sym	crates/diff-table/src/diff_break.rs	DiffBreak.as_str	method	pub		The side as the report writes it.
+file	crates/diff-table/src/diff_cell.rs	One cell of the classification table, its conditions and the outcome it resolves to.
+sym	crates/diff-table/src/diff_cell.rs	ADDITIVE	constant	pub(crate)		
+sym	crates/diff-table/src/diff_cell.rs	BOTH	constant	pub(crate)		
+sym	crates/diff-table/src/diff_cell.rs	CLIENTS	constant	pub(crate)		
+sym	crates/diff-table/src/diff_cell.rs	DiffCell	enum	pub		A cell of the table: plain, or one of two cells chosen by a fact.
+sym	crates/diff-table/src/diff_cell.rs	DiffCellOutcome	struct	pub		What a cell says about a change: the sides it breaks and its classification.
+sym	crates/diff-table/src/diff_cell.rs	DiffFact	enum	pub		A fact about the two contracts a conditional cell reads.
+sym	crates/diff-table/src/diff_cell.rs	DiffFact.as_str	method	pub		The fact as the table writes it.
+sym	crates/diff-table/src/diff_cell.rs	FREE_CASE	constant	private		The `any` case a free-text row keeps its cells under.
+sym	crates/diff-table/src/diff_cell.rs	INFORMATIVE	constant	pub(crate)		
+sym	crates/diff-table/src/diff_cell.rs	PlainCell	enum	pub		A cell with no condition.
+sym	crates/diff-table/src/diff_cell.rs	PlainCell.as_str	method	pub	2	The cell as the table writes it.
+sym	crates/diff-table/src/diff_cell.rs	SERVERS	constant	pub(crate)		
+sym	crates/diff-table/src/diff_cell.rs	classify_cell	function	pub		The cell of `kind` and `case_name` at `position`, its conditions read from `facts`; `None` when absent.
+sym	crates/diff-table/src/diff_cell.rs	is_free_case_kind	function	private		The rows whose cases are free text (the member changed): one `any` cell set covers them.
+sym	crates/diff-table/src/diff_cell.rs	outcome_of	function	private	2	
+sym	crates/diff-table/src/diff_cell.rs	resolve_cell	function	private	2	
+file	crates/diff-table/src/diff_classification.rs	How a change is classified.
+sym	crates/diff-table/src/diff_classification.rs	DiffClassification	enum	pub		What a change means for the contract's consumers.
+sym	crates/diff-table/src/diff_classification.rs	DiffClassification.as_str	method	pub		The classification as the report writes it.
+file	crates/diff-table/src/diff_code.rs	The codes of the diff's refusals and gate failures.
+sym	crates/diff-table/src/diff_code.rs	DIFF_CODES	variable	pub(crate)	2	`DIFF_CODES`: each code under its TypeScript member name, in declaration order.
+sym	crates/diff-table/src/diff_code.rs	DiffCode	enum	pub		A code of a refusal or a gate failure.
+sym	crates/diff-table/src/diff_code.rs	DiffCode.as_str	method	pub		The code text.
+file	crates/diff-table/src/diff_kind.rs	The kinds of change the classification table has a row for.
+sym	crates/diff-table/src/diff_kind.rs	DiffKind	enum	pub		A row of the classification table.
+sym	crates/diff-table/src/diff_kind.rs	DiffKind.as_str	method	pub		The kind as the report and the table write it.
+file	crates/diff-table/src/diff_position.rs	Where a change is reached from.
+sym	crates/diff-table/src/diff_position.rs	DiffPosition	enum	pub		The request, a response, or neither (an operation or api member).
+sym	crates/diff-table/src/diff_position.rs	DiffPosition.as_str	method	pub		The position as the report writes it.
+file	crates/diff-table/src/diff_table.rs	The default classification table: each row a change kind, each case a cell per position.
+sym	crates/diff-table/src/diff_table.rs	CaseCells	typedef	pub(crate)		The cells of one case, in position order.
+sym	crates/diff-table/src/diff_table.rs	DIFF_TABLE	variable	pub(crate)	2	`DIFF_TABLE`: every row of the classification table, in table order.
+sym	crates/diff-table/src/diff_table.rs	RowCases	typedef	pub(crate)		The cases of one row, in table order.
+sym	crates/diff-table/src/diff_table.rs	str	variable	pub(crate)		The cases of one row, in table order.
+file	crates/diff-table/src/diff_value.rs	A value a change reports.
+sym	crates/diff-table/src/diff_value.rs	DiffValue	enum	pub		A scalar a change reports, never an IR object.
+file	crates/diff-table/src/error.rs	The error of the diff table: invalid diff options, a bug.
+sym	crates/diff-table/src/error.rs	DiffTableError	enum	pub		What stops the diff table: invalid diff options, a bug.
+file	crates/diff-table/src/ir_definition.rs	The IR definitions whose members the classification table lists.
+sym	crates/diff-table/src/ir_definition.rs	IrDefinition	enum	pub		An IR definition with a row for each of its members.
+sym	crates/diff-table/src/ir_definition.rs	IrDefinition.as_str	method	pub		The definition as the IR schema names it.
+file	crates/diff-table/src/lib.rs	The contract diff's data, ported from `packages/core/diff/src`: the diff codes, the change table, the [`DiffOptions`] and the [`DiffResul...
+sym	crates/diff-table/src/lib.rs	diff_break	module	private		
+sym	crates/diff-table/src/lib.rs	diff_cell	module	private		
+sym	crates/diff-table/src/lib.rs	diff_classification	module	private		
+sym	crates/diff-table/src/lib.rs	diff_code	module	private		
+sym	crates/diff-table/src/lib.rs	diff_kind	module	private		
+sym	crates/diff-table/src/lib.rs	diff_position	module	private		
+sym	crates/diff-table/src/lib.rs	diff_table	module	private		
+sym	crates/diff-table/src/lib.rs	diff_value	module	private		
+sym	crates/diff-table/src/lib.rs	error	module	private		
+sym	crates/diff-table/src/lib.rs	ir_definition	module	private		
+sym	crates/diff-table/src/lib.rs	member_row	module	private		
+sym	crates/diff-table/src/lib.rs	member_rows_data	module	private		
+sym	crates/diff-table/src/lib.rs	options	module	private		
+sym	crates/diff-table/src/lib.rs	result	module	private		
+sym	crates/diff-table/src/lib.rs	table_json	module	private		
+file	crates/diff-table/src/member_row.rs	The row of an IR definition's member in the classification table.
+sym	crates/diff-table/src/member_row.rs	MemberRow	enum	pub		The row a member's changes land on.
+sym	crates/diff-table/src/member_row.rs	fixed	function	pub(crate)		A member whose every change is one case of one row.
+sym	crates/diff-table/src/member_row.rs	member_row	function	pub		The row of `member` of `definition`; `unclassified` for a member the table does not list.
+file	crates/diff-table/src/member_rows_data.rs	The row of every member of every IR definition.
+sym	crates/diff-table/src/member_rows_data.rs	DefinitionRows	typedef	pub(crate)		The members of one definition, in declaration order.
+sym	crates/diff-table/src/member_rows_data.rs	MEMBER_ROWS	variable	pub(crate)	3	`MEMBER_ROWS`: the row of every member of every IR definition.
+sym	crates/diff-table/src/member_rows_data.rs	str	variable	pub(crate)		The members of one definition, in declaration order.
+file	crates/diff-table/src/options.rs	What a diff reads besides the two contracts: today's date and the gate settings.
+sym	crates/diff-table/src/options.rs	DEFAULT_DIFF_EXEMPTIONS	constant	private		The exemptions applied when `exempt` is absent: both.
+sym	crates/diff-table/src/options.rs	DiffExemption	enum	pub		A breaking change reported but not gated.
+sym	crates/diff-table/src/options.rs	DiffExemption.as_str	method	pub	3	The config text of the exemption.
+sym	crates/diff-table/src/options.rs	DiffExemption.from_text	method	pub	2	The exemption a config text names; none for any other text.
+sym	crates/diff-table/src/options.rs	DiffGateScope	enum	pub		Which broken sides fail `additive-only`.
+sym	crates/diff-table/src/options.rs	DiffGateScope.as_str	method	pub		The config text of the scope.
+sym	crates/diff-table/src/options.rs	DiffGateScope.from_text	method	pub		The scope a config text names; none for any other text.
+sym	crates/diff-table/src/options.rs	DiffOptions	struct	pub		The options of a diff.
+sym	crates/diff-table/src/options.rs	ResolvedDiffOptions	struct	pub		The options with their defaults filled in.
+sym	crates/diff-table/src/options.rs	resolve_diff_options	function	pub		The options with their defaults; a date that is not a calendar date is a caller error.
+file	crates/diff-table/src/result.rs	What a diff answers: the refusals that stop it, or the changes, the gate and the deprecations.
+sym	crates/diff-table/src/result.rs	DeprecationEntry	enum	pub		What became of a deprecated operation, schema or property.
+sym	crates/diff-table/src/result.rs	DiffCause	struct	pub		The pack whose upgrade caused a change.
+sym	crates/diff-table/src/result.rs	DiffChange	struct	pub		One change between the two contracts, with its code and level.
+sym	crates/diff-table/src/result.rs	DiffComparison	struct	pub		The comparison of two contracts that could be compared.
+sym	crates/diff-table/src/result.rs	DiffGateOutcome	struct	pub		Whether the gate passed, and the changes that failed it.
+sym	crates/diff-table/src/result.rs	DiffPolicies	struct	pub		The policies of both sides and the one applied.
+sym	crates/diff-table/src/result.rs	DiffRefusal	struct	pub		Why two contracts cannot be compared.
+sym	crates/diff-table/src/result.rs	DiffResult	enum	pub		What a diff answers: `{ ok: false, refusals }` or `{ ok: true, ...
+sym	crates/diff-table/src/result.rs	DiffSettings	struct	pub		The gate settings applied, defaults filled in.
+sym	crates/diff-table/src/result.rs	DiffSide	struct	pub		The version, IR revision and packs of one side.
+sym	crates/diff-table/src/result.rs	GateFailure	struct	pub		A change that fails the gate.
+sym	crates/diff-table/src/result.rs	GateMaturity	struct	pub		The stable operation behind a `diff.maturity.stable` failure.
+sym	crates/diff-table/src/result.rs	OperationDeprecationStatus	enum	pub		What became of an operation deprecated in `after`, or deprecated in `before` and gone from `after`.
+sym	crates/diff-table/src/result.rs	OperationDeprecationStatus.as_str	method	pub		The status as the report writes it.
+sym	crates/diff-table/src/result.rs	SchemaDeprecationStatus	enum	pub		`deprecated` set in `after`, or cleared.
+sym	crates/diff-table/src/result.rs	SchemaDeprecationStatus.as_str	method	pub	2	The status as the report writes it.
+file	crates/diff-table/src/table_json.rs	The diff codes and the change table as one JSON value, for the oracle.
+sym	crates/diff-table/src/table_json.rs	cell_json	function	private	2	
+sym	crates/diff-table/src/table_json.rs	diff_table_json	function	pub		`{ "codes": DIFF_CODES, "table": DIFF_TABLE, "memberRows": MEMBER_ROWS }` as `JSON.stringify` writes them.
+sym	crates/diff-table/src/table_json.rs	member_row_json	function	private	2	

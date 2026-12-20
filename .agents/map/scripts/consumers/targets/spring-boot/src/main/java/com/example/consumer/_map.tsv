@@ -1,0 +1,290 @@
+dir	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer		
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/BootVariant.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/BootVariant.java	BootVariant	class	package		The boot variant this process starts with (ADR 0015 "Boot tests"); unset, the app starts as configured.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/BootVariant.java	BootVariant.BootVariant	method	private	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/BootVariant.java	BootVariant.current	method	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/BootVariant.java	BootVariant.is	method	package		
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/ConsumerApplication.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/ConsumerApplication.java	ConsumerApplication	class	public		The http suite's sample app.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/ConsumerApplication.java	ConsumerApplication.main	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/ConsumerApplication.java	ConsumerApplication.onReady	method	package		
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/Credentials.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/Credentials.java	Credentials	class	package		The credentials the doubles honour, read from the shared `credentials.json` the suite CLI reads too.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/Credentials.java	Credentials.Credentials	method	private	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/Credentials.java	Credentials.load	method	private	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/Credentials.java	Credentials.number	method	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/Credentials.java	Credentials.text	method	package		
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/InputRulesControllers.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/InputRulesControllers.java	InputRulesControllers	class	package		The `inputRules` api's controller: it schedules the window the app's input rules let through.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/InputRulesControllers.java	InputRulesControllers.scheduleTask	method	public		
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/InputRulesHooks.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/InputRulesHooks.java	ChannelResolver.resolveScope	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/InputRulesHooks.java	ChannelResolver.scope	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/InputRulesHooks.java	InputRulesHooks	class	package		The `inputRules` api's hook doubles, which answer as the `tasks` api's do.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/InputRulesHooks.java	InputRulesHooks.ChannelResolver	class	package		Resolves a declared channel id to itself.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/InputRulesHooks.java	InputRulesHooks.InputRulesHooks	method	private	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/InputRulesHooks.java	InputRulesHooks.InputRulesUnexpectedErrors	class	package		Writes each unexpected failure to the log, which the log-lines route captures.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/InputRulesHooks.java	InputRulesHooks.ScriptedDecider	class	package		Denies what the script denies; allows every other right.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/InputRulesHooks.java	InputRulesHooks.UserHook	class	package		The `user` identity: the bearer token of the credentials, as the `tasks` api's double reads it.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/InputRulesHooks.java	InputRulesUnexpectedErrors.onUnexpectedError	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/InputRulesHooks.java	ScriptedDecider.decide	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/InputRulesHooks.java	ScriptedDecider.names	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/InputRulesHooks.java	UserHook.authenticate	method	public		
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/LogLinesAppender.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/LogLinesAppender.java	LogLinesAppender	class	public		The Logback appender that feeds `GET /__seampact/log-lines` with every line the app and the boundary log.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/LogLinesAppender.java	LogLinesAppender.append	method	protected		
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/MemoryIdempotencyStore.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/MemoryIdempotencyStore.java	MemoryIdempotencyStore	class	package		The app's idempotency store for the suite: one process's memory, entries kept for their lifetime.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/MemoryIdempotencyStore.java	MemoryIdempotencyStore.abandon	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/MemoryIdempotencyStore.java	MemoryIdempotencyStore.begin	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/MemoryIdempotencyStore.java	MemoryIdempotencyStore.complete	method	public		
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/MismatchedMountConfiguration.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/MismatchedMountConfiguration.java	MismatchedMountConfiguration	class	package		Under the `mount-mismatch` boot variant, Spring MVC serves the `tasks` api's controllers under the path prefix `/mounted`, which the entr...
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/MismatchedMountConfiguration.java	MismatchedMountConfiguration.configurePathMatch	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/MismatchedMountConfiguration.java	MismatchedMountConfiguration.servesTasksApi	method	private	2	
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/PagedLists.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/PagedLists.java	PagedLists	class	package		The paged lists of the reference contract, paged by cursor; the pack-spring and pack-laravel variants replace this file.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/PagedLists.java	PagedLists.PagedLists	method	private	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/PagedLists.java	PagedLists.listChannels	method	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/PagedLists.java	PagedLists.listNotes	method	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/PagedLists.java	PagedLists.listTasks	method	package		
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/PatternedRouteController.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/PatternedRouteController.java	PatternedRouteController	class	package		The framework route the `pattern-allow-listed-framework-route` boot variant serves, allow-listed by a pattern.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/PatternedRouteController.java	PatternedRouteController.patterned	method	package	2	
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/Purposes.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/Purposes.java	Purposes	class	package		The purpose of a decide call as the suite's script names it: `route`, `field` or `sortKey`.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/Purposes.java	Purposes.Purposes	method	private	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/Purposes.java	Purposes.nameOf	method	package		
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SampleData.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SampleData.java	SampleData	class	package		The values the handlers answer without a script.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SampleData.java	SampleData.SampleData	method	private	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SampleData.java	SampleData.generalChannel	method	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SampleData.java	SampleData.listedTasks	method	package		The tasks listTasks answers: the one new task with no state filter, else one sample task per listed state.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SampleData.java	SampleData.note	method	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SampleData.java	SampleData.serviceTask	method	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SampleData.java	SampleData.task	method	package	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SampleData.java	SampleData.taskInState	method	package	2	
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/ScheduleTaskRules.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/ScheduleTaskRules.java	ScheduleTaskRules	class	package		The app's rules of `scheduleTask`, written as any Spring validator: the end comes after the start (a member rule), the window is at most ...
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/ScheduleTaskRules.java	ScheduleTaskRules.check	method	public		
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/ScriptedAnswers.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/ScriptedAnswers.java	ScriptedAnswers	class	package		What a handler answers in place of its own result when the loaded script says so: its declared success with the script's body bound by th...
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/ScriptedAnswers.java	ScriptedAnswers.ScriptedAnswers	method	package	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/ScriptedAnswers.java	ScriptedAnswers.ScriptedReply	class	package	2	A reply the result type cannot hold, written by the app's own advice.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/ScriptedAnswers.java	ScriptedAnswers.answer	method	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/ScriptedAnswers.java	ScriptedReply.ScriptedReply	method	package	3	
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/ScriptedReplyAdvice.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/ScriptedReplyAdvice.java	ScriptedReplyAdvice	class	package		The app's own advice writing a scripted reply; the boundary checks it like any reply on a contract route.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/ScriptedReplyAdvice.java	ScriptedReplyAdvice.scripted	method	package	2	
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/ServedUnder.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/ServedUnder.java	ServedUnder.When	class	public	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/ServedUnder.java	ServedUnder.value	method	public	2	Registers a bean only when the process runs one of [value]'s boot variants.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/ServedUnder.java	When.matches	method	public		
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SkippedUnder.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SkippedUnder.java	SkippedUnder.Unless	class	public	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SkippedUnder.java	SkippedUnder.value	method	public	2	Leaves a bean out when the process runs one of [value]'s boot variants, so the boot check refuses to start.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SkippedUnder.java	Unless.matches	method	public		
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/StripeHook.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/StripeHook.java	StripeHook	class	package		The `stripe` identity: the signed request verified as `@seampact/signed-webhooks` verifies it on the Node targets, an HMAC-SHA256 over th...
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/StripeHook.java	StripeHook.authenticate	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/StripeHook.java	StripeHook.decoded	method	private	2	A candidate that does not decode in the declared encoding never matches.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/StripeHook.java	StripeHook.hmac	method	private	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/StripeHook.java	StripeHook.payload	method	private	3	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/StripeHook.java	StripeHook.verified	method	private	4	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/StripeHook.java	StripeHook.withinTolerance	method	private	2	
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SuiteControl.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SuiteControl.java	SuiteControl	class	package		The sample app's side of the suite's control routes: the script a case loads, the hook calls the doubles record and the log lines the app...
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SuiteControl.java	SuiteControl.SuiteControl	method	private	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SuiteControl.java	SuiteControl.hookCalls	method	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SuiteControl.java	SuiteControl.isHeld	method	package		Whether the script holds the operation's handler until a script that does not is loaded.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SuiteControl.java	SuiteControl.keyValueNode	method	private	2	A key value is a string, a number, a boolean, an id the generated principal types as a UUID, or null for a source the request does not ca...
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SuiteControl.java	SuiteControl.load	method	package		Loads [body] as the script, or names why it is not one.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SuiteControl.java	SuiteControl.logLines	method	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SuiteControl.java	SuiteControl.recordHookCall	method	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SuiteControl.java	SuiteControl.recordHookCall	method	package	3	Records a hook call, and the bucket a decide call received, its key digest left out.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SuiteControl.java	SuiteControl.recordedBucket	method	private	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SuiteControl.java	SuiteControl.scriptedAnswer	method	package		The answer the script gives an operation's handler in place of its own.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SuiteControl.java	SuiteControl.scriptedDecision	method	package		The denial code the script gives a decide call of [name] for [purpose] (`route`, `field`, `sortKey`).
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SuiteControl.java	SuiteControl.scriptedScopeDenial	method	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SuiteControl.java	SuiteControl.throwScriptedHookFailure	method	package		Throws the exception the script gives the hook double named [hook], if any, in place of its answer.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SuiteControl.java	SuiteControl.waitForRelease	method	package		Records the hold, then waits until the operation is released or the hold limit has passed.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SuiteControl.java	SuiteControl.writeLogLine	method	package		
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SuiteControlController.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SuiteControlController.java	SuiteControlController	class	package		The suite's control routes, framework routes outside the contract that the config allow-lists.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SuiteControlController.java	SuiteControlController.hookCalls	method	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SuiteControlController.java	SuiteControlController.loadScript	method	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SuiteControlController.java	SuiteControlController.logLines	method	package		
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SuiteSecurity.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SuiteSecurity.java	SuiteSecurity	class	package		The app's Spring Security chains (ADR 0022 "Native security layers").
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SuiteSecurity.java	SuiteSecurity.refusingChain	method	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SuiteSecurity.java	SuiteSecurity.suiteChain	method	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SuiteSecurity.java	SuiteSecurity.suiteUsers	method	package		Declared under every profile, so Boot logs no generated password into the suite's log lines.
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksAbsoluteUrlsControllers.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksAbsoluteUrlsControllers.java	TasksAbsoluteUrlsControllers	class	package		The `tasksAbsoluteUrls` api's controller; the boundary writes its page links from the configured public origin.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksAbsoluteUrlsControllers.java	TasksAbsoluteUrlsControllers.getNote	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksAbsoluteUrlsControllers.java	TasksAbsoluteUrlsControllers.listNotes	method	public		
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksAbsoluteUrlsHooks.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksAbsoluteUrlsHooks.java	TasksAbsoluteUrlsHooks	class	package		The `tasksAbsoluteUrls` api's hook doubles.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksAbsoluteUrlsHooks.java	TasksAbsoluteUrlsHooks.TasksAbsoluteUrlsHooks	method	private	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksAbsoluteUrlsHooks.java	TasksAbsoluteUrlsHooks.TasksAbsoluteUrlsUnexpectedErrors	class	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksAbsoluteUrlsHooks.java	TasksAbsoluteUrlsHooks.UserHook	class	package		The `user` identity, as the `tasks` api's double reads it.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksAbsoluteUrlsHooks.java	TasksAbsoluteUrlsUnexpectedErrors.onUnexpectedError	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksAbsoluteUrlsHooks.java	UserHook.authenticate	method	public		
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksAppController.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksAppController.java	TasksAppController	class	package		The `tasks` api's `health` controller, in a file of its own: the app built with `health` filtered out leaves this source out, since its g...
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksAppController.java	TasksAppController.TasksAppController	method	package	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksAppController.java	TasksAppController.health	method	public	2	
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	CallerPreferences.getPreferences	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	CallerPreferences.updatePreferences	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	Channels.Channels	method	package	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	Channels.getChannel	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	Channels.listChannels	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	Drafts.deleteDraft	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	Drafts.getDraft	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	Hooks.payments	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	Tasks.TaskTable	class	package	2	A batch read's id-keyed table, a concrete type the app's mapper binds a scripted body to.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	Tasks.Tasks	method	package	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	Tasks.archiveTask	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	Tasks.assignTask	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	Tasks.createTask	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	Tasks.getTask	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	Tasks.getTasksBatch	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	Tasks.listTasks	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	Tasks.purgeTask	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	Tasks.requireCallerAndChannel	method	private	2	The handler reads who calls and the channel the resolver answered; a wrong value is a 500 the suite sees.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	Tasks.sampleBatch	method	private	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	Tasks.searchTasks	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	Tasks.updateTask	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	Tasks.withNextVersion	method	private	3	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	TasksControllers	class	package		The `tasks` api's controllers: one declared success per operation, unless the loaded script answers.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	TasksControllers.CallerPreferences	class	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	TasksControllers.Channels	class	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	TasksControllers.Drafts	class	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	TasksControllers.Hooks	class	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	TasksControllers.Tasks	class	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksControllers.java	TasksControllers.TasksControllers	method	private	2	
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksDevicesControllers.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksDevicesControllers.java	TasksDevicesControllers	class	package		The `tasksDevices` api's controller: the status of the device the boundary authenticated.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksDevicesControllers.java	TasksDevicesControllers.status	method	public	2	
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksDevicesHooks.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksDevicesHooks.java	DeviceHook.authenticate	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksDevicesHooks.java	TasksDevicesHooks	class	package		The `tasksDevices` api's hook doubles.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksDevicesHooks.java	TasksDevicesHooks.DeviceHook	class	package		The `device` identity: the paired device's token, accepted as is.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksDevicesHooks.java	TasksDevicesHooks.TasksDevicesHooks	method	private	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksDevicesHooks.java	TasksDevicesHooks.TasksDevicesUnexpectedErrors	class	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksDevicesHooks.java	TasksDevicesUnexpectedErrors.onUnexpectedError	method	public		
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksHooks.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksHooks.java	ChannelResolver.resolveScope	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksHooks.java	ChannelResolver.scope	method	public	4	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksHooks.java	OverriddenRightDecider.decide	method	public	6	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksHooks.java	OverriddenRightDecider.names	method	public	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksHooks.java	ScriptedDecider.assertRolesRequestComplete	method	private	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksHooks.java	ScriptedDecider.decide	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksHooks.java	ScriptedDecider.denialOf	method	private	3	A scripted denial is one of the api's decide codes; the rate limit carries its delay.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksHooks.java	ScriptedDecider.names	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksHooks.java	TasksHooks	class	package		The `tasks` api's hook doubles: they record each call and answer what the loaded script says.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksHooks.java	TasksHooks.ChannelResolver	class	package		Resolves a declared channel id to itself, the sample user a member of every channel but one, unless the script denies the scope.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksHooks.java	TasksHooks.OverriddenRightDecider	class	package		The app's own decider for the overridden right (CHK-091): it records under its own hook name and denies what the script denies, while eve...
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksHooks.java	TasksHooks.ScriptedDecider	class	package		Denies what the script denies; allows every other right and rule.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksHooks.java	TasksHooks.TasksHooks	method	private	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksHooks.java	TasksHooks.TasksUnexpectedErrors	class	package		Writes each unexpected failure to the log, which the log-lines route captures.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksHooks.java	TasksHooks.UserHook	class	package		The `user` identity: a bearer token of the credentials, or the same token as the session cookie.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksHooks.java	TasksUnexpectedErrors.onUnexpectedError	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksHooks.java	UserHook.authenticate	method	public	2	
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksOptionalAuthControllers.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksOptionalAuthControllers.java	TasksOptionalAuthControllers	class	package		The `tasksOptionalAuth` api's controller: a caller is signed in when the boundary hands it a principal.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksOptionalAuthControllers.java	TasksOptionalAuthControllers.greeting	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksOptionalAuthControllers.java	TasksOptionalAuthControllers.strictGreeting	method	public		
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksOptionalAuthHooks.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksOptionalAuthHooks.java	TasksOptionalAuthHooks	class	package		The `tasksOptionalAuth` api's hook doubles.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksOptionalAuthHooks.java	TasksOptionalAuthHooks.TasksOptionalAuthHooks	method	private	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksOptionalAuthHooks.java	TasksOptionalAuthHooks.TasksOptionalAuthUnexpectedErrors	class	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksOptionalAuthHooks.java	TasksOptionalAuthHooks.UserHook	class	package		The `user` identity, as the `tasks` api's double reads it.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksOptionalAuthHooks.java	TasksOptionalAuthUnexpectedErrors.onUnexpectedError	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksOptionalAuthHooks.java	UserHook.authenticate	method	public		
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksPagingControllers.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksPagingControllers.java	TasksPagingControllers	class	package		The `tasksPaging` api's controllers: a changes feed with its next token, a stale token and an instant one, and a Stripe-style list with i...
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksPagingControllers.java	TasksPagingControllers.listCapped	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksPagingControllers.java	TasksPagingControllers.listChanges	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksPagingControllers.java	TasksPagingControllers.listEvents	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksPagingControllers.java	TasksPagingControllers.listNotes	method	public		
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksPagingHooks.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksPagingHooks.java	TasksPagingHooks	class	package		The `tasksPaging` api's hook doubles.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksPagingHooks.java	TasksPagingHooks.TasksPagingHooks	method	private	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksPagingHooks.java	TasksPagingHooks.TasksPagingUnexpectedErrors	class	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksPagingHooks.java	TasksPagingHooks.UserHook	class	package		The `user` identity, as the `tasks` api's double reads it.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksPagingHooks.java	TasksPagingUnexpectedErrors.onUnexpectedError	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksPagingHooks.java	UserHook.authenticate	method	public		
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksResponsesControllers.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksResponsesControllers.java	Memos.deleteMemo	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksResponsesControllers.java	Memos.getMemo	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksResponsesControllers.java	Notes.Notes	method	package	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksResponsesControllers.java	Notes.getNote	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksResponsesControllers.java	Notes.keyNote	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksResponsesControllers.java	Notes.legacyNote	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksResponsesControllers.java	Notes.saveNote	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksResponsesControllers.java	Notes.updateNote	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksResponsesControllers.java	Responses.digest	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksResponsesControllers.java	TasksResponsesControllers	class	package		The `tasksResponses` api's controllers: one note at its first revision, saved as 200 when it exists and 201 otherwise, and the If-Match c...
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksResponsesControllers.java	TasksResponsesControllers.Memos	class	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksResponsesControllers.java	TasksResponsesControllers.Notes	class	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksResponsesControllers.java	TasksResponsesControllers.Responses	class	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksResponsesControllers.java	TasksResponsesControllers.TasksResponsesControllers	method	private	2	
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksResponsesHooks.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksResponsesHooks.java	TasksResponsesHooks	class	package		The `tasksResponses` api's hook doubles.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksResponsesHooks.java	TasksResponsesHooks.TasksResponsesHooks	method	private	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksResponsesHooks.java	TasksResponsesHooks.TasksResponsesUnexpectedErrors	class	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksResponsesHooks.java	TasksResponsesHooks.UserHook	class	package		The `user` identity: the credentials' user token as a bearer or the session cookie.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksResponsesHooks.java	TasksResponsesUnexpectedErrors.onUnexpectedError	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksResponsesHooks.java	UserHook.authenticate	method	public		
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksServiceControllers.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksServiceControllers.java	TasksServiceControllers	class	package		The `tasksService` api's controller; stopping the work once the deadline has passed is the handler's part.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksServiceControllers.java	TasksServiceControllers.TasksServiceControllers	method	package	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksServiceControllers.java	TasksServiceControllers.getTask	method	public		
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksServiceHooks.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksServiceHooks.java	ServiceDecider.callerAllowed	method	private	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksServiceHooks.java	ServiceDecider.decide	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksServiceHooks.java	ServiceDecider.names	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksServiceHooks.java	ServiceHook.authenticate	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksServiceHooks.java	TasksServiceHooks	class	package		The `tasksService` api's hook doubles.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksServiceHooks.java	TasksServiceHooks.ServiceDecider	class	package		Denies what the script denies, else `callerService` for a service its params do not list.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksServiceHooks.java	TasksServiceHooks.ServiceHook	class	package		The `service` identity: one of the fixed service JWTs, accepted as is.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksServiceHooks.java	TasksServiceHooks.TasksServiceHooks	method	private	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksServiceHooks.java	TasksServiceHooks.TasksServiceUnexpectedErrors	class	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksServiceHooks.java	TasksServiceUnexpectedErrors.onUnexpectedError	method	public		
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksServiceWritesControllers.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksServiceWritesControllers.java	TasksServiceWritesControllers	class	package		The `tasksServiceWrites` api's controller: the relayed write creates the task it is given.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksServiceWritesControllers.java	TasksServiceWritesControllers.createTask	method	public		
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksServiceWritesHooks.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksServiceWritesHooks.java	ServiceWritesDecider.callerAllowed	method	private	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksServiceWritesHooks.java	ServiceWritesDecider.decide	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksServiceWritesHooks.java	ServiceWritesDecider.names	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksServiceWritesHooks.java	ServiceWritesHook.authenticate	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksServiceWritesHooks.java	TasksServiceWritesHooks	class	package		The `tasksServiceWrites` api's hook doubles, the `tasksService` ones on its own generated types.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksServiceWritesHooks.java	TasksServiceWritesHooks.ServiceWritesDecider	class	package		Denies what the script denies, else `callerService` for a service its params do not list.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksServiceWritesHooks.java	TasksServiceWritesHooks.ServiceWritesHook	class	package		The `service` identity: one of the fixed service JWTs, accepted as is.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksServiceWritesHooks.java	TasksServiceWritesHooks.TasksServiceWritesHooks	method	private	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksServiceWritesHooks.java	TasksServiceWritesHooks.TasksServiceWritesUnexpectedErrors	class	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksServiceWritesHooks.java	TasksServiceWritesUnexpectedErrors.onUnexpectedError	method	public		
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksSplitSortControllers.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksSplitSortControllers.java	TasksSplitSortControllers	class	package		The `tasksSplitSort` api's controller: GitHub-style pages whose note's text tells the sort and the page size received.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksSplitSortControllers.java	TasksSplitSortControllers.listNotes	method	public		
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksSplitSortHooks.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksSplitSortHooks.java	TasksSplitSortHooks	class	package		The `tasksSplitSort` api's hook doubles.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksSplitSortHooks.java	TasksSplitSortHooks.TasksSplitSortHooks	method	private	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksSplitSortHooks.java	TasksSplitSortHooks.TasksSplitSortUnexpectedErrors	class	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksSplitSortHooks.java	TasksSplitSortHooks.UserHook	class	package		The `user` identity, as the `tasks` api's double reads it.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksSplitSortHooks.java	TasksSplitSortUnexpectedErrors.onUnexpectedError	method	public		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/TasksSplitSortHooks.java	UserHook.authenticate	method	public		
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/UnexpectedFailures.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/UnexpectedFailures.java	UnexpectedFailures	class	package		Logs an unexpected failure as an app's error reporter would; the log-lines route captures the line.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/UnexpectedFailures.java	UnexpectedFailures.UnexpectedFailures	method	private	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/UnexpectedFailures.java	UnexpectedFailures.log	method	package	2	
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/UnlistedRouteController.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/UnlistedRouteController.java	UnlistedRouteController	class	package		
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/UnlistedRouteController.java	UnlistedRouteController.unlisted	method	package	4	
+file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/UserTokens.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/UserTokens.java	UserTokens	class	package		The user ids of the credentials' user tokens, which every api's `user` identity double reads.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/UserTokens.java	UserTokens.UserTokens	method	private	2	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/UserTokens.java	UserTokens.userIdOf	method	package		The user a bearer token, or else the same token as the session cookie, stands for.

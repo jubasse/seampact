@@ -1,0 +1,44 @@
+dir	crates/compiler/src/oracle		
+file	crates/compiler/src/oracle/half.rs	One pass half run alone, from the expected deltas before it.
+sym	crates/compiler/src/oracle/half.rs	ContextRun	struct	private		What one run in the context of a half left: the value it answered, the draft it started from and the one it left, and what it reported.
+sym	crates/compiler/src/oracle/half.rs	HALF_COUNT	constant	private		The number of halves an api's expected deltas must hold for another api to be relayed from.
+sym	crates/compiler/src/oracle/half.rs	HalfToRun	struct	private	3	One half of one api, with what it reads.
+sym	crates/compiler/src/oracle/half.rs	HalfToRun.dispatch	method	private	5	Runs the half: `tree.schemas` builds its own service, a later half reads the recorded one.
+sym	crates/compiler/src/oracle/half.rs	HalfToRun.run	method	private	11	
+sym	crates/compiler/src/oracle/half.rs	HalfToRun.run_in_context	method	private	3	Runs `use_context` over the draft the half starts from, in the context the half reads.
+sym	crates/compiler/src/oracle/half.rs	LaterHalfDispatch	typedef	private		How a half after `tree.schemas` is run: [`run_half`], or a fake half in tests.
+sym	crates/compiler/src/oracle/half.rs	LazyRelayedDrafts	struct	private	2	The draft of every other api whose six expected deltas exist, by api name, built the first time a half asks for it: a half asks only for ...
+sym	crates/compiler/src/oracle/half.rs	LazyRelayedDrafts.first_failure	method	private	2	The failure of the first draft a half asked for and that could not be built: the half read it as absent, so its run is a failure.
+sym	crates/compiler/src/oracle/half.rs	LazyRelayedDrafts.new	method	private	14	
+sym	crates/compiler/src/oracle/half.rs	LazyRelayedDrafts.relayed	method	public	5	
+sym	crates/compiler/src/oracle/half.rs	LoadedFixtureCache	struct	pub(super)		The loaded workspace of the one fixture whose halves run now.
+sym	crates/compiler/src/oracle/half.rs	LoadedFixtureCache.with_loaded	method	private		Calls `use_loaded` on the workspace of `fixture`, loading it only when the cache holds another fixture.
+sym	crates/compiler/src/oracle/half.rs	draft_json_after	function	private	2	The draft JSON after the expected deltas, applied in order to a new draft.
+sym	crates/compiler/src/oracle/half.rs	run_fixture_half	function	pub(super)		Runs `half` of `api` from the expected deltas before it and answers the delta it wrote and the diagnostics it reported.
+sym	crates/compiler/src/oracle/half.rs	tree_schemas_service	function	pub(super)		The schema service `tree.schemas` builds for `api` from the expected deltas of its relay targets, or [`SubjectAnswer::NotPorted`] when th...
+file	crates/compiler/src/oracle/recorded_service.rs	The schema service of the TypeScript run, answered from the calls it recorded.
+sym	crates/compiler/src/oracle/recorded_service.rs	CHECK_EXAMPLE	constant	pub(super)		The TypeScript name of [`TreeSchemaService::check_example`].
+sym	crates/compiler/src/oracle/recorded_service.rs	CHECK_TEXT_EXAMPLE	constant	pub(super)		The TypeScript name of [`TreeSchemaService::check_text_example`].
+sym	crates/compiler/src/oracle/recorded_service.rs	QUERY_WIRE	constant	pub(super)		The TypeScript name of [`TreeSchemaService::query_wire`].
+sym	crates/compiler/src/oracle/recorded_service.rs	RecordedSchemaService	struct	pub		A schema service that answers each call as the TypeScript service answered it.
+sym	crates/compiler/src/oracle/recorded_service.rs	RecordedSchemaService.answer	method	private	6	The recorded answer of `method` with `args`, `None` where the TypeScript answered `undefined`.
+sym	crates/compiler/src/oracle/recorded_service.rs	RecordedSchemaService.check_example	method	public	2	
+sym	crates/compiler/src/oracle/recorded_service.rs	RecordedSchemaService.check_text_example	method	public	2	
+sym	crates/compiler/src/oracle/recorded_service.rs	RecordedSchemaService.issues	method	private		The recorded answer of a check, which the TypeScript always answers with a list.
+sym	crates/compiler/src/oracle/recorded_service.rs	RecordedSchemaService.new	method	pub		The service of `calls`, which it copies.
+sym	crates/compiler/src/oracle/recorded_service.rs	RecordedSchemaService.query_wire	method	public	2	
+sym	crates/compiler/src/oracle/recorded_service.rs	RecordedSchemaService.type_use	method	public	2	
+sym	crates/compiler/src/oracle/recorded_service.rs	TYPE_USE	constant	pub(super)		The TypeScript name of [`TreeSchemaService::type_use`].
+sym	crates/compiler/src/oracle/recorded_service.rs	call_key	function	private	4	The lookup key of a call: the canonical JSON of `[method, args]`.
+sym	crates/compiler/src/oracle/recorded_service.rs	decode_json	function	pub(super)	2	A recorded argument or answer read through its serde form.
+sym	crates/compiler/src/oracle/recorded_service.rs	decoded	function	private	3	A recorded answer read through its serde form.
+sym	crates/compiler/src/oracle/recorded_service.rs	issues_of	function	private	2	The issues of a recorded check answer: `[{ "pointer", "message" }]`.
+sym	crates/compiler/src/oracle/recorded_service.rs	json_of	function	pub(super)	4	An argument in its IR serde form.
+sym	crates/compiler/src/oracle/recorded_service.rs	member_of	function	private	2	
+file	crates/compiler/src/oracle/replay.rs	The Rust schema service answering the calls the TypeScript service recorded.
+sym	crates/compiler/src/oracle/replay.rs	answer_call	function	private	2	The answer of `service` to one recorded call, encoded as the recorded answer is.
+sym	crates/compiler/src/oracle/replay.rs	argument	function	private	2	
+sym	crates/compiler/src/oracle/replay.rs	decoded_argument	function	private	4	
+sym	crates/compiler/src/oracle/replay.rs	issues_json	function	private	3	The issues of a check as the TypeScript records them: `[{ "pointer", "message" }]`.
+sym	crates/compiler/src/oracle/replay.rs	replay_fixture_calls	function	pub(super)		Answers every call of `calls` with the service `tree.schemas` builds for `api`, in order.
+sym	crates/compiler/src/oracle/replay.rs	string_argument	function	private	4	

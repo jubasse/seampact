@@ -1,0 +1,4 @@
+dir	packages/tools/docs-site/scripts		
+file	packages/tools/docs-site/scripts/prebuild.ts	Regenerates the site's content folder and sidebar from docs/ before each build.
+sym	packages/tools/docs-site/scripts/prebuild.ts	packageRoot	constant	private		
+sym	packages/tools/docs-site/scripts/prebuild.ts	summary	constant	private		

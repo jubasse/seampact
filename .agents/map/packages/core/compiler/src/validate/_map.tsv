@@ -1,0 +1,58 @@
+dir	packages/core/compiler/src/validate		The validate stage (ADR 0006 section 1): the raw tree che...
+file	packages/core/compiler/src/validate/diagnostics.ts	Ajv errors turned into located diagnostics: one per problem, never one per failed subschema.
+sym	packages/core/compiler/src/validate/diagnostics.ts	ConvertContext	interface	export		
+sym	packages/core/compiler/src/validate/diagnostics.ts	HOLDER_FORMS	constant	private		The reasoned form of such a mapping, for the fix, spelt with the key that holds it (`unknownQuery` or `conventions.query.unknownKeys` for...
+sym	packages/core/compiler/src/validate/diagnostics.ts	HolderMarker	alias	private		The markers of a mapping whose missing key is a missing reason.
+sym	packages/core/compiler/src/validate/diagnostics.ts	MAX_DIAGNOSTICS	constant	export		Converting stops after this many diagnostics: a file far from the grammar gives a bounded report.
+sym	packages/core/compiler/src/validate/diagnostics.ts	POLICY_REASONS	constant	private		
+sym	packages/core/compiler/src/validate/diagnostics.ts	Problem	interface	private		
+sym	packages/core/compiler/src/validate/diagnostics.ts	QUOTE_LIMIT	constant	private		Longer authored values are cut in messages; longer keys get no closest-keyword search.
+sym	packages/core/compiler/src/validate/diagnostics.ts	RESERVED	constant	private		
+sym	packages/core/compiler/src/validate/diagnostics.ts	ROLES	constant	private		
+sym	packages/core/compiler/src/validate/diagnostics.ts	Role	alias	private		How the converter treats a marked definition; a marker without a role is a type error.
+sym	packages/core/compiler/src/validate/diagnostics.ts	SUGGEST_LIMIT	constant	private		
+sym	packages/core/compiler/src/validate/diagnostics.ts	SchemaNode	alias	private		
+sym	packages/core/compiler/src/validate/diagnostics.ts	article	function	private	2	
+sym	packages/core/compiler/src/validate/diagnostics.ts	convertErrors	function	export		Ajv errors of one document, as diagnostics of one layer, at most `MAX_DIAGNOSTICS`.
+sym	packages/core/compiler/src/validate/diagnostics.ts	convertMarked	function	private		A failure under a marked definition, by the marker's role; `undefined` falls back on the keyword.
+sym	packages/core/compiler/src/validate/diagnostics.ts	convertOne	function	private		
+sym	packages/core/compiler/src/validate/diagnostics.ts	description	function	private		
+sym	packages/core/compiler/src/validate/diagnostics.ts	exampleFor	function	private	2	The reasoned spelling of a key; only grammar keys reach it (`public`, `exempt`, `guest`).
+sym	packages/core/compiler/src/validate/diagnostics.ts	holderForm	function	private		
+sym	packages/core/compiler/src/validate/diagnostics.ts	invalidKey	function	private		
+sym	packages/core/compiler/src/validate/diagnostics.ts	invalidValue	function	private	5	
+sym	packages/core/compiler/src/validate/diagnostics.ts	isHolder	function	private		
+sym	packages/core/compiler/src/validate/diagnostics.ts	knownKeywords	function	private		
+sym	packages/core/compiler/src/validate/diagnostics.ts	lastSegment	function	private		
+sym	packages/core/compiler/src/validate/diagnostics.ts	lowerFirst	function	private		
+sym	packages/core/compiler/src/validate/diagnostics.ts	mappingKeysOf	function	private	2	The keys a mapping may hold, named in the fix that asks for a mapping; none when the schema lists none here.
+sym	packages/core/compiler/src/validate/diagnostics.ts	markerOf	function	private		
+sym	packages/core/compiler/src/validate/diagnostics.ts	quote	function	export	3	An authored value, printable: a string quoted, unsafe characters escaped as \uXXXX, at most about 80 characters.
+sym	packages/core/compiler/src/validate/diagnostics.ts	reasonRequired	function	private		
+sym	packages/core/compiler/src/validate/diagnostics.ts	refusedKeyword	function	private		
+sym	packages/core/compiler/src/validate/diagnostics.ts	reservedName	function	private		A reserved name, for a key or a right name.
+sym	packages/core/compiler/src/validate/diagnostics.ts	sentence	function	private	2	
+sym	packages/core/compiler/src/validate/diagnostics.ts	subjectOf	function	private		The subject of a sentence about the value at `pointer`.
+sym	packages/core/compiler/src/validate/diagnostics.ts	under	function	private	4	Whether `pointer` is one of `keys` or lies under one, walking up its parents.
+sym	packages/core/compiler/src/validate/diagnostics.ts	unknownKeyword	function	private		
+sym	packages/core/compiler/src/validate/diagnostics.ts	unsafe	function	private		C0, DEL and C1 controls, the bidi controls (ALM, LRM, RLM, LRE to RLO, LRI to PDI) and the line and paragraph separators.
+sym	packages/core/compiler/src/validate/diagnostics.ts	where	function	private		How a message names the mapping at `pointer`: its key, or its list and index.
+file	packages/core/compiler/src/validate/index.ts	The validate stage (ADR 0006 section 1): the raw tree checked against the authoring JSON Schemas.
+file	packages/core/compiler/src/validate/rules.ts	The rule ids of the validate stage (ADR 0006 section 4): stable, kebab case.
+sym	packages/core/compiler/src/validate/rules.ts	ValidateRule	alias	export		
+sym	packages/core/compiler/src/validate/rules.ts	validateRules	constant	export		The rule ids of the validate stage (ADR 0006 section 4): stable, kebab case.
+file	packages/core/compiler/src/validate/suggest.ts	The known keyword closest to a misspelt one, within a small edit distance.
+sym	packages/core/compiler/src/validate/suggest.ts	closestKeyword	function	export		The known keyword closest to a misspelt one, within a small edit distance.
+sym	packages/core/compiler/src/validate/suggest.ts	distance	function	private	4	Optimal string alignment distance: insertions, deletions, substitutions, adjacent swaps.
+file	packages/core/compiler/src/validate/validate.ts	The validate stage (ADR 0006 section 1): the raw tree checked against the authoring JSON Schemas, refused schema keywords reported with A...
+sym	packages/core/compiler/src/validate/validate.ts	ApiDiagnostics	interface	export		The diagnostics listed under one api: their origins name layers that api reaches, so a consumer locates them through that api's `location...
+sym	packages/core/compiler/src/validate/validate.ts	BASE_URI	constant	private		An absolute base for the relative `$ref`s between the authoring schemas; never fetched.
+sym	packages/core/compiler/src/validate/validate.ts	ValidateDocumentKind	alias	export		The kinds a document may be validated as: the file kinds and the fragment kinds.
+sym	packages/core/compiler/src/validate/validate.ts	WorkspaceDiagnostics	interface	export		The validate stage's output for a workspace.
+sym	packages/core/compiler/src/validate/validate.ts	ajv	variable	private	2	
+sym	packages/core/compiler/src/validate/validate.ts	compiled	constant	private		
+sym	packages/core/compiler/src/validate/validate.ts	sortDiagnostics	function	private		ADR 0006 section 4 sorts by file, line, column, rule; without the side table, the stage sorts by layer, then pointer, then rule, so its o...
+sym	packages/core/compiler/src/validate/validate.ts	validateDocument	function	export		One document (a layer's tree, the workspace file, or a fragment) validated as `kind`.
+sym	packages/core/compiler/src/validate/validate.ts	validateLayer	function	export		
+sym	packages/core/compiler/src/validate/validate.ts	validateWorkspace	function	export		Every layer of every api, each file once: a layer reached by several apis (the shared file, a pack) is validated once and its diagnostics...
+sym	packages/core/compiler/src/validate/validate.ts	validatorFor	function	private		The schemas are added once and each kind compiled on first use.

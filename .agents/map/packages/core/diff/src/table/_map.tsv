@@ -1,0 +1,45 @@
+dir	packages/core/diff/src/table		The classification table: one row per change kind with it...
+file	packages/core/diff/src/table/README.md	The classification table: one row per change kind with its cell per position, and the row of every IR member.
+file	packages/core/diff/src/table/member-rows.ts	
+sym	packages/core/diff/src/table/member-rows.ts	ANNOTATION_ONLY	constant	private		
+sym	packages/core/diff/src/table/member-rows.ts	DECLARATION_ID	constant	private		Entries of the declaration catalogues: the id is the catalogue key.
+sym	packages/core/diff/src/table/member-rows.ts	FIELD_RIGHT_CHANGED	constant	private		
+sym	packages/core/diff/src/table/member-rows.ts	FixedMemberRow	interface	export		A member whose every change is one case of one row.
+sym	packages/core/diff/src/table/member-rows.ts	MEMBER_ROWS	constant	export		
+sym	packages/core/diff/src/table/member-rows.ts	MemberRow	alias	export		
+sym	packages/core/diff/src/table/member-rows.ts	MemberRows	alias	private		
+sym	packages/core/diff/src/table/member-rows.ts	REQUIREMENT_CHANGED	constant	private		
+sym	packages/core/diff/src/table/member-rows.ts	RETRY_HEADER_CHANGED	constant	private		
+sym	packages/core/diff/src/table/member-rows.ts	RIGHT_SUBJECT	constant	private		
+sym	packages/core/diff/src/table/member-rows.ts	RULE_PROOF	constant	private		
+sym	packages/core/diff/src/table/member-rows.ts	SCHEME_SIGNATURE	constant	private		
+sym	packages/core/diff/src/table/member-rows.ts	SORT_KEY_CHANGED	constant	private		
+sym	packages/core/diff/src/table/member-rows.ts	TYPE_USE_ANNOTATIONS	constant	private		
+sym	packages/core/diff/src/table/member-rows.ts	UNCLASSIFIED	constant	private		
+sym	packages/core/diff/src/table/member-rows.ts	WIRE_FORM	constant	private		
+sym	packages/core/diff/src/table/member-rows.ts	fixed	function	private	2	
+sym	packages/core/diff/src/table/member-rows.ts	memberRow	function	export		The row of `member` of `definition`; `unclassified` for a member the table does not list.
+sym	packages/core/diff/src/table/member-rows.ts	wholeMembers	function	private		Every member of a definition held whole by its parent, on one row or one fixed case.
+file	packages/core/diff/src/table/row-case.test-support.ts	
+sym	packages/core/diff/src/table/row-case.test-support.ts	EXPECTED_OUTCOMES	constant	private		
+sym	packages/core/diff/src/table/row-case.test-support.ts	Edit	alias	export		
+sym	packages/core/diff/src/table/row-case.test-support.ts	Expected	alias	private		
+sym	packages/core/diff/src/table/row-case.test-support.ts	RowCase	interface	export		
+sym	packages/core/diff/src/table/row-case.test-support.ts	testRowCases	function	export		Each case as a test named `classifies <kind> <case> at <position><note>`, with no other change unclassified.
+file	packages/core/diff/src/table/rows.ts	
+sym	packages/core/diff/src/table/rows.ts	BOTH_POSITIONS_CS	constant	private		
+sym	packages/core/diff/src/table/rows.ts	ConditionalCell	interface	export		
+sym	packages/core/diff/src/table/rows.ts	DIFF_TABLE	constant	export		
+sym	packages/core/diff/src/table/rows.ts	DiffCaseCells	alias	export		
+sym	packages/core/diff/src/table/rows.ts	DiffCell	alias	export	3	
+sym	packages/core/diff/src/table/rows.ts	DiffCellOutcome	interface	export		
+sym	packages/core/diff/src/table/rows.ts	DiffFact	alias	export		
+sym	packages/core/diff/src/table/rows.ts	DiffKind	alias	export		
+sym	packages/core/diff/src/table/rows.ts	FREE_CASE_KINDS	constant	private		The rows whose cases are free text (the member changed): one `any` cell set covers them.
+sym	packages/core/diff/src/table/rows.ts	INPUT_CS	constant	private		
+sym	packages/core/diff/src/table/rows.ts	OUTPUT_CS	constant	private		
+sym	packages/core/diff/src/table/rows.ts	REQUEST_REQUIREMENT	constant	private		A request requirement: adding one refuses requests `before` clients send, removing one lets handlers receive requests they were written t...
+sym	packages/core/diff/src/table/rows.ts	UNREACHED	constant	private		A schema or declaration reached by no operation in either IR changes no request or response: `info` at `none`.
+sym	packages/core/diff/src/table/rows.ts	classifyCell	function	export		The cell of `kind` and `caseName` at `position`, its conditions read from `facts`; undefined when absent.
+sym	packages/core/diff/src/table/rows.ts	outcomeOf	function	private	2	
+sym	packages/core/diff/src/table/rows.ts	resolveCell	function	private	2	

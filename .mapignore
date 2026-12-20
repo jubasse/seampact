@@ -1,0 +1,5 @@
+# Files the map leaves out, in .gitignore syntax (checked by git; use dir/* then !dir/keep to re-include).
+# Put a comment right above a rule: agents see it as the reason when they edit a file it excludes.
+# Example:
+# Written by scripts/generate-models; edit the schema instead.
+# src/models/generated/

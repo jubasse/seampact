@@ -1,0 +1,12 @@
+dir	docs/agents		
+file	docs/agents/orchestrator.md	For the lead session only: subagents never read this file.
+doc	docs/agents/orchestrator.md	#	Orchestrator		@seampact/compiler oracle writer
+doc	docs/agents/orchestrator.md	##	Agents		writer
+doc	docs/agents/orchestrator.md	##	Rust port		oracle writer
+doc	docs/agents/orchestrator.md	###	Port lessons		oracle writer
+doc	docs/agents/orchestrator.md	##	Economy		
+doc	docs/agents/orchestrator.md	##	Prompt		
+doc	docs/agents/orchestrator.md	##	Reviews		
+doc	docs/agents/orchestrator.md	##	Accepting a hand-back		
+doc	docs/agents/orchestrator.md	##	Merge loop		@seampact/compiler
+doc	docs/agents/orchestrator.md	##	Paths		

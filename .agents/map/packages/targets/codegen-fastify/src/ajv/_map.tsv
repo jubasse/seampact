@@ -1,0 +1,26 @@
+dir	packages/targets/codegen-fastify/src/ajv		The Ajv validators the Fastify target writes itself when ...
+file	packages/targets/codegen-fastify/src/ajv/ajv-support.ts	
+sym	packages/targets/codegen-fastify/src/ajv/ajv-support.ts	AJV_IMPORT	constant	export		
+sym	packages/targets/codegen-fastify/src/ajv/ajv-support.ts	AJV_STANDARD_SCHEMA	constant	export		
+sym	packages/targets/codegen-fastify/src/ajv/ajv-support.ts	AJV_SUPPORT_MODULE	constant	export		The generated module the Ajv validators share: the one boundary-owned Ajv instance, and the Standard Schema that validates without conver...
+sym	packages/targets/codegen-fastify/src/ajv/ajv-support.ts	AJV_SUPPORT_SOURCE	constant	export		The Ajv instance is the boundary's: the app's Fastify options (coercion, removal of extra keys, defaults) never reach it.
+sym	packages/targets/codegen-fastify/src/ajv/ajv-support.ts	INTEGER_MULTIPLE_KEYWORD	constant	export		
+sym	packages/targets/codegen-fastify/src/ajv/ajv-support.ts	MESSAGES_KEYWORD	constant	export		The keywords the module registers beyond Ajv's own: the plan's messages, and the exact multiple of an integer.
+file	packages/targets/codegen-fastify/src/ajv/index.ts	The Ajv validators the Fastify target writes itself when its entry gives no `validators` link: the JSON Schema rendered from the shared v...
+file	packages/targets/codegen-fastify/src/ajv/json-schema.ts	
+sym	packages/targets/codegen-fastify/src/ajv/json-schema.ts	JSON_TYPES	constant	private		
+sym	packages/targets/codegen-fastify/src/ajv/json-schema.ts	JsonObject	alias	export		
+sym	packages/targets/codegen-fastify/src/ajv/json-schema.ts	JsonValue	alias	export		
+sym	packages/targets/codegen-fastify/src/ajv/json-schema.ts	SAFE_INTEGER_LIMIT	constant	private		
+sym	packages/targets/codegen-fastify/src/ajv/json-schema.ts	bodySchema	function	private	2	The proof fields extend the schema's object and keep its strictness.
+sym	packages/targets/codegen-fastify/src/ajv/json-schema.ts	checkMessages	function	private	2	The plan's message of each check that words one, by Ajv keyword, for the adapter to report.
+sym	packages/targets/codegen-fastify/src/ajv/json-schema.ts	objectSchema	function	export	2	A `refuse` object names its unknown keys through `additionalProperties`; a `strip` object leaves it out and the adapter keeps its declare...
+sym	packages/targets/codegen-fastify/src/ajv/json-schema.ts	operationInputSchema	function	export		The request object of one operation: `{ path, query, headers, body }`, each present when the operation declares it.
+sym	packages/targets/codegen-fastify/src/ajv/json-schema.ts	requireSchema	function	private	3	
+sym	packages/targets/codegen-fastify/src/ajv/json-schema.ts	safeIntegerBounds	function	private	2	A plain integer is in the safe range of ADR 0003, reported as `minimum` and `maximum`; a bound of the contract inside that range stands a...
+sym	packages/targets/codegen-fastify/src/ajv/json-schema.ts	scalarRule	function	private	3	
+sym	packages/targets/codegen-fastify/src/ajv/json-schema.ts	scalarSchema	function	private	2	
+sym	packages/targets/codegen-fastify/src/ajv/json-schema.ts	typeSchema	function	export		
+sym	packages/targets/codegen-fastify/src/ajv/json-schema.ts	withoutBounds	function	private	2	
+file	packages/targets/codegen-fastify/src/ajv/own-validators.ts	
+sym	packages/targets/codegen-fastify/src/ajv/own-validators.ts	ajvOwnValidators	function	export		The Ajv validators of one api, written under the boundary's `validators/` directory when the entry gives no `validators` link: the JSON S...

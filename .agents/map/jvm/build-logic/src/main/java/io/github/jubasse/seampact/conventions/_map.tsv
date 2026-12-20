@@ -1,0 +1,36 @@
+dir	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions		
+file	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/CoverageFloors.java	
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/CoverageFloors.java	CoverageFloors	class	package		The coverage of a module's own tests, measured only when the build runs with {@code -PseampactCoverage}: JaCoCo writes the XML and HTML r...
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/CoverageFloors.java	CoverageFloors.CoverageFloors	method	private	2	
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/CoverageFloors.java	CoverageFloors.addLimit	method	private	3	
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/CoverageFloors.java	CoverageFloors.applyJacoco	method	private	2	
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/CoverageFloors.java	CoverageFloors.asMap	method	private	5	
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/CoverageFloors.java	CoverageFloors.configure	method	package		
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/CoverageFloors.java	CoverageFloors.readFloorsFile	method	private	2	
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/CoverageFloors.java	CoverageFloors.verifyFloors	method	private	2	
+file	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/KotlinBytecode.java	
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/KotlinBytecode.java	KotlinBytecode	class	package		The Kotlin side of the bytecode convention, in its own class so a Java-only module never loads Kotlin's types.
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/KotlinBytecode.java	KotlinBytecode.KotlinBytecode	method	private	2	
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/KotlinBytecode.java	KotlinBytecode.configure	method	package		
+file	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/LibraryModulePlugin.java	
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/LibraryModulePlugin.java	LibraryModulePlugin	class	public		A published module whose one publication is its `java` component, `io.github.jubasse:<module>:<version>`.
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/LibraryModulePlugin.java	LibraryModulePlugin.apply	method	public		
+file	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/PublishedModulePlugin.java	
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/PublishedModulePlugin.java	PublishedModulePlugin	class	public		A published seampact JVM module (ADR 0011 "Unpublished installs for test consumers"): the group, the version `version` of `jvm/gradle.pro...
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/PublishedModulePlugin.java	PublishedModulePlugin.apply	method	public		
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/PublishedModulePlugin.java	PublishedModulePlugin.configureDocumentationJars	method	private	2	Maven Central requires both jars beside each jar.
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/PublishedModulePlugin.java	PublishedModulePlugin.configurePublishing	method	private	2	
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/PublishedModulePlugin.java	PublishedModulePlugin.configureReleaseRepository	method	private	2	
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/PublishedModulePlugin.java	PublishedModulePlugin.configureTestJdk	method	private	2	
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/PublishedModulePlugin.java	PublishedModulePlugin.declareTestRepositoryInputs	method	public		Declares as inputs of {@code test} the published files, in the test repository, of each module of {@code modulePaths} its builds resolve,...
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/PublishedModulePlugin.java	PublishedModulePlugin.describe	method	private	2	Name and description are conventions, so a publication that states its own keeps them.
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/PublishedModulePlugin.java	PublishedModulePlugin.descriptionOf	method	private	2	
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/PublishedModulePlugin.java	PublishedModulePlugin.testRepositoryOf	method	private	2	
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/PublishedModulePlugin.java	PublishedModulePlugin.trackTestRuntime	method	private	2	Gradle keys a test result on the launcher's major version only, so a JDK patch or vendor change would reuse the result of the JDK that la...
+file	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/WriteVersionConstant.java	
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/WriteVersionConstant.java	WriteVersionConstant	class	public		Writes a Java class holding the build's version as a constant (ADR 0025, G1): the Spring runtime and the Spring Boot generator of one bui...
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/WriteVersionConstant.java	WriteVersionConstant.getClassName	method	public		The fully qualified name of the class written.
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/WriteVersionConstant.java	WriteVersionConstant.getDocumentation	method	public		The class's one-sentence Javadoc.
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/WriteVersionConstant.java	WriteVersionConstant.getOutputDirectory	method	public		The source root the class is written under.
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/WriteVersionConstant.java	WriteVersionConstant.getVersion	method	public		The version the constant holds: the module's `project.version`.
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/WriteVersionConstant.java	WriteVersionConstant.write	method	public		

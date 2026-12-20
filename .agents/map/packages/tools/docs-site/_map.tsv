@@ -1,0 +1,12 @@
+dir	packages/tools/docs-site	@seampact/docs-site	The documentation website, built with Starlight from the ...
+sub	packages/tools/docs-site/home	The site-only home page of the docs site, copied to the s...
+sub	packages/tools/docs-site/public	
+sub	packages/tools/docs-site/scripts	
+sub	packages/tools/docs-site/site	
+sub	packages/tools/docs-site/src/prebuild	The prebuild of the docs site: copies docs/ into Starligh...
+file	packages/tools/docs-site/README.md	The documentation website, built with Starlight from the repository's docs/ folder, the one source of the docs.
+doc	packages/tools/docs-site/README.md	#	@seampact/docs-site		docs-site
+file	packages/tools/docs-site/astro.config.ts	
+sym	packages/tools/docs-site/astro.config.ts	SHARE_CARD_URL	constant	private		
+sym	packages/tools/docs-site/astro.config.ts	SITE_DESCRIPTION	constant	private		
+sym	packages/tools/docs-site/astro.config.ts	sidebar	constant	private		Written by the prebuild from docs/README.md; `pnpm build` runs the prebuild first.

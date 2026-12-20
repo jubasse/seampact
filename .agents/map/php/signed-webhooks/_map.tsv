@@ -1,0 +1,4 @@
+dir	php/signed-webhooks		Verifies signed webhooks in a seampact authenticate hook ...
+sub	php/signed-webhooks/src	
+file	php/signed-webhooks/README.md	Verifies signed webhooks in a seampact authenticate hook on PHP: HMAC over the raw body, timestamp tolerance and secret rotation.
+doc	php/signed-webhooks/README.md	#	seampact/signed-webhooks		

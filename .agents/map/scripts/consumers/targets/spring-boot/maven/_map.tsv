@@ -1,0 +1,13 @@
+dir	scripts/consumers/targets/spring-boot/maven		
+sub	scripts/consumers/targets/spring-boot/maven/.mvn/wrapper	
+file	scripts/consumers/targets/spring-boot/maven/mvnw	
+sym	scripts/consumers/targets/spring-boot/maven/mvnw	clean	function	-		
+sym	scripts/consumers/targets/spring-boot/maven/mvnw	die	function	-		
+sym	scripts/consumers/targets/spring-boot/maven/mvnw	exec_maven	function	-		
+sym	scripts/consumers/targets/spring-boot/maven/mvnw	hash_string	function	-		hash string like Java String::hashCode
+sym	scripts/consumers/targets/spring-boot/maven/mvnw	native_path	function	-		OS specific support.
+sym	scripts/consumers/targets/spring-boot/maven/mvnw	native_path	function	-	2	
+sym	scripts/consumers/targets/spring-boot/maven/mvnw	set_java_home	function	-		set JAVACMD and JAVACCMD
+sym	scripts/consumers/targets/spring-boot/maven/mvnw	trim	function	-		
+sym	scripts/consumers/targets/spring-boot/maven/mvnw	verbose	function	-	2	
+sym	scripts/consumers/targets/spring-boot/maven/mvnw	verbose	function	-	3	

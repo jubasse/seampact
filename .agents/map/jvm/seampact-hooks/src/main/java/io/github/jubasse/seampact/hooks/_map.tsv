@@ -1,0 +1,135 @@
+dir	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks		The neutral hook interfaces and runtime types every gener...
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/AuthenticateHook.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/AuthenticateHook.java	AuthenticateHook	interface	public		One per identity; called only when a declared credential is present.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/AuthenticateHook.java	AuthenticateHook.authenticate	method	public		
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/AuthenticateRequest.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/AuthenticateRequest.java	AuthenticateRequest	interface	public		What the authenticate hook of one identity receives; the generated request record narrows each member.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/AuthenticateRequest.java	AuthenticateRequest.credentials	method	public	3	The credentials found in the locations the identity's schemes declare for this request.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/AuthenticateRequest.java	AuthenticateRequest.csrfToken	method	public		The CSRF companion value, on a write authenticated by a cookie scheme that declares {@code csrf}.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/AuthenticateRequest.java	AuthenticateRequest.extensions	method	public		The operation's extension values.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/AuthenticateRequest.java	AuthenticateRequest.identity	method	public	4	The identity name.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/AuthenticateRequest.java	AuthenticateRequest.operation	method	public	3	The operation the hook is called for.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/AuthenticateRequest.java	AuthenticateRequest.request	method	public	4	A read-only view of the request.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/AuthenticateRequest.java	AuthenticateRequest.signature	method	public		Present for a signed identity.
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/AuthenticateResult.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/AuthenticateResult.java	AuthenticateResult.Denied	interface	package		
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/AuthenticateResult.java	Authenticated.Authenticated	method	public	3	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/AuthenticateResult.java	Denied.Denied	method	public	3	
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/DecideHook.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/DecideHook.java	DecideHook	interface	public		One for every requirement, right or rule; the boundary loops over several requests.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/DecideHook.java	DecideHook.decide	method	public		
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/Decision.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/Decision.java	Decision.Denied	interface	public		Allow, or a denial naming one of the requirement's declared codes with that code's params: exactly one of the two.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/Decision.java	Denied.Denied	method	public	3	
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/ErrorCodeWithParams.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/ErrorCodeWithParams.java	ErrorCodeWithParams	interface	public		A declared error code and its typed params, the only thing a hook may deny with.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/ErrorCodeWithParams.java	ErrorCodeWithParams.code	method	public	3	The declared code.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/ErrorCodeWithParams.java	ErrorCodeWithParams.params	method	public	3	The code's params, empty for a code that declares none.
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/Field.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/Field.java	Field	class	public		A property that is both optional and nullable (ADR 0003 section 5): absent, null, or a value, three distinct states, so {@code {}} and {@...
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/Field.java	Field.Field	method	private	2	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/Field.java	Field.State	enum	private		
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/Field.java	Field.absent	method	public	2	The property is not in the payload.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/Field.java	Field.equals	method	public		
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/Field.java	Field.hashCode	method	public		
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/Field.java	Field.isAbsent	method	public		
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/Field.java	Field.isNull	method	public		
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/Field.java	Field.isPresent	method	public		
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/Field.java	Field.of	method	public		The property holds a value; a null value is refused, since {@link #ofNull()} says it.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/Field.java	Field.ofNull	method	public		The property is in the payload as {@code null}.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/Field.java	Field.toString	method	public		
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/Field.java	Field.value	method	public	10	The value, when present.
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/FieldDirection.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/FieldDirection.java	FieldDirection	enum	public		Whether a restricted field is read from the request or written to the response.
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/IdempotencyBegin.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/IdempotencyBegin.java	IdempotencyBegin.Replay	interface	package		
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/IdempotencyBegin.java	Replay.Replay	method	public	3	
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/IdempotencyClaim.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/IdempotencyClaim.java	IdempotencyClaim.IdempotencyClaim	method	public	2	
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/IdempotencyStore.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/IdempotencyStore.java	IdempotencyStore	interface	public		The replay store the boundary calls when the contract enforces idempotency at the boundary.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/IdempotencyStore.java	IdempotencyStore.abandon	method	public		Releases the key after a server error or an error reply marked {@code no-store}, so the client may retry.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/IdempotencyStore.java	IdempotencyStore.begin	method	public		Claims the key, or answers why the handler must not run.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/IdempotencyStore.java	IdempotencyStore.complete	method	public		Keeps the final response of a request that reached the handler: a success, {@code no-store} included, or an error the handler answered wi...
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/OperationRef.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/OperationRef.java	OperationRef.OperationRef	method	public	2	
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/Purpose.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/Purpose.java	Field.Field	method	public	3	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/Purpose.java	Purpose.SortKey	interface	public		Why the boundary asks: the route's requirement, a restricted field, or a restricted sort key.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/Purpose.java	SortKey.SortKey	method	public	3	
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/Redaction.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/Redaction.java	Redaction	class	package		What {@code toString()} prints in place of a value that may carry a secret, so a logged object never leaks it.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/Redaction.java	Redaction.Redaction	method	private	2	
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/RequestView.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/RequestView.java	RequestView.RequestView	method	public	2	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/RequestView.java	RequestView.copyHeaders	method	private	2	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/RequestView.java	RequestView.toString	method	public		Header values may carry credentials, so only the method, path and client address are shown.
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/RequirementKind.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/RequirementKind.java	RequirementKind	enum	public		Whether a requirement is a right or a rule.
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/RequirementRequest.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/RequirementRequest.java	Extensions.Extensions	method	public	3	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/RequirementRequest.java	RequirementRequest	interface	public		What the decide hook receives for one right or rule; the generated request record narrows each member.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/RequirementRequest.java	RequirementRequest.bucket	method	public		Present for a throttle rule.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/RequirementRequest.java	RequirementRequest.extensions	method	public		The extension values of the right or rule and of the operation.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/RequirementRequest.java	RequirementRequest.kind	method	public		Whether the requirement is a right or a rule.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/RequirementRequest.java	RequirementRequest.name	method	public	3	The right's or rule's name.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/RequirementRequest.java	RequirementRequest.operation	method	public	3	The operation the hook is called for.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/RequirementRequest.java	RequirementRequest.params	method	public	3	The params declared at the use site, an instance of the right's or rule's generated params class; empty when it declares none.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/RequirementRequest.java	RequirementRequest.principal	method	public	2	Null for an anonymous caller on a public or optional-auth route.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/RequirementRequest.java	RequirementRequest.proof	method	public	2	The rule's proof, when the rule declares one.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/RequirementRequest.java	RequirementRequest.purpose	method	public		Why the boundary asks.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/RequirementRequest.java	RequirementRequest.request	method	public	3	A read-only view of the request.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/RequirementRequest.java	RequirementRequest.scopes	method	public	2	The resolved scopes, outermost first.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/RequirementRequest.java	RequirementRequest.subject	method	public	2	Present when the right has a subject.
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/ResolveScopeHook.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/ResolveScopeHook.java	ResolveScopeHook	interface	public		One per scope kind, called outermost scope first.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/ResolveScopeHook.java	ResolveScopeHook.resolveScope	method	public		
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/ResolveScopeRequest.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/ResolveScopeRequest.java	Extensions.Extensions	method	public	3	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/ResolveScopeRequest.java	ResolveScopeRequest	interface	public		What the resolve-scope hook of one scope kind receives; the generated request record narrows each member.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/ResolveScopeRequest.java	ResolveScopeRequest.extensions	method	public		The extension values of the scope and of the operation.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/ResolveScopeRequest.java	ResolveScopeRequest.outerScopes	method	public		The scopes resolved before this one, outermost first.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/ResolveScopeRequest.java	ResolveScopeRequest.principal	method	public	2	Null for an anonymous caller on a public or optional-auth route.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/ResolveScopeRequest.java	ResolveScopeRequest.scope	method	public	5	The scope name.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/ResolveScopeRequest.java	ResolveScopeRequest.source	method	public		Where the scope id comes from.
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/ResolvedScope.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/ResolvedScope.java	ResolvedScope.ResolvedScope	method	public	2	
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/ScopeIdSource.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/ScopeIdSource.java	Custom.Custom	method	public	3	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/ScopeIdSource.java	Declared.Declared	method	public	3	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/ScopeIdSource.java	ScopeIdSource.Custom	interface	public		Where the scope id comes from: the declared source, decoded and validated, or a custom resolver reading the request.
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/ScopeResolution.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/ScopeResolution.java	Denied.Denied	method	public	3	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/ScopeResolution.java	Resolved.Resolved	method	public	3	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/ScopeResolution.java	ScopeResolution.Denied	interface	package		
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/SignatureEncoding.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/SignatureEncoding.java	SignatureEncoding	enum	public		How a template scheme encodes its signature.
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/SignatureTemplate.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/SignatureTemplate.java	SignatureTemplate.SignatureTemplate	method	public	2	
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/SignedApplicationRequest.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/SignedApplicationRequest.java	SignedApplicationRequest.SignedApplicationRequest	method	public	2	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/SignedApplicationRequest.java	SignedApplicationRequest.equals	method	public		
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/SignedApplicationRequest.java	SignedApplicationRequest.hashCode	method	public		
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/SignedApplicationRequest.java	SignedApplicationRequest.rawBody	method	public	4	A copy, so the request stays unchanged.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/SignedApplicationRequest.java	SignedApplicationRequest.toString	method	public		The body, the signature header and the declared headers are never shown.
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/SignedRequest.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/SignedRequest.java	SignedApplicationRequest	interface	public		The signature fields of a signed identity's request: a template scheme's, or a {@code verify: application} one's.
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/SignedTemplateRequest.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/SignedTemplateRequest.java	SignedTemplateRequest.SignedTemplateRequest	method	public	2	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/SignedTemplateRequest.java	SignedTemplateRequest.equals	method	public		
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/SignedTemplateRequest.java	SignedTemplateRequest.hashCode	method	public		
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/SignedTemplateRequest.java	SignedTemplateRequest.rawBody	method	public	4	A copy, so the request stays unchanged.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/SignedTemplateRequest.java	SignedTemplateRequest.toString	method	public		The body and the signatures are never shown.
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/StoredResponse.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/StoredResponse.java	Header.Header	method	public	3	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/StoredResponse.java	Header.toString	method	public	2	A header such as {@code set-cookie} may carry a secret, so the value is never shown.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/StoredResponse.java	StoredResponse.StoredResponse	method	public	2	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/StoredResponse.java	StoredResponse.body	method	public	4	A copy, so the stored response stays unchanged.
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/StoredResponse.java	StoredResponse.equals	method	public		
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/StoredResponse.java	StoredResponse.hashCode	method	public		
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/StoredResponse.java	StoredResponse.toString	method	public		The body is never shown; each header shows its name only.
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/SubjectRef.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/SubjectRef.java	SubjectRef.SubjectRef	method	public	2	
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/ThrottleBucket.java	
+sym	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/ThrottleBucket.java	ThrottleBucket.ThrottleBucket	method	public	2	
+file	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks/package-info.java	The neutral hook interfaces and runtime types every generated Java server boundary types against, and the three-state {@link io.github.ju...

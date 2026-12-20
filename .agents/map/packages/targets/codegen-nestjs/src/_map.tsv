@@ -1,0 +1,40 @@
+dir	packages/targets/codegen-nestjs/src		The NestJS server target: the boundary around the app's c...
+file	packages/targets/codegen-nestjs/src/index.ts	The NestJS server target: the boundary around the app's controllers for each api, placing the shared Node request checks of codegen-core ...
+file	packages/targets/codegen-nestjs/src/nestjs-docs-module.ts	
+sym	packages/targets/codegen-nestjs/src/nestjs-docs-module.ts	CONTENT_MEMBER	constant	private		
+sym	packages/targets/codegen-nestjs/src/nestjs-docs-module.ts	JsonRecord	interface	private		
+sym	packages/targets/codegen-nestjs/src/nestjs-docs-module.ts	PARAMETERS_MEMBER	constant	private		
+sym	packages/targets/codegen-nestjs/src/nestjs-docs-module.ts	REQUEST_BODY_MEMBER	constant	private		
+sym	packages/targets/codegen-nestjs/src/nestjs-docs-module.ts	RESPONSES_MEMBER	constant	private		
+sym	packages/targets/codegen-nestjs/src/nestjs-docs-module.ts	SCHEMA_MEMBER	constant	private		
+sym	packages/targets/codegen-nestjs/src/nestjs-docs-module.ts	isRecord	function	private	7	
+sym	packages/targets/codegen-nestjs/src/nestjs-docs-module.ts	nestjsDocsModuleSource	function	export		
+sym	packages/targets/codegen-nestjs/src/nestjs-docs-module.ts	requestBodyOf	function	private		`@nestjs/swagger` gives every media type of a request body the one schema its `ApiBody` holds.
+file	packages/targets/codegen-nestjs/src/nestjs-module.ts	
+sym	packages/targets/codegen-nestjs/src/nestjs-module.ts	ContractErrors	alias	private	2	
+sym	packages/targets/codegen-nestjs/src/nestjs-module.ts	DOCS_EXPORTS	constant	private		The exports of the docs module, which the index re-exports beside the operation decorators.
+sym	packages/targets/codegen-nestjs/src/nestjs-module.ts	FIXED_EXPORTS	constant	private		The fixed exports; an operation of the same name takes the reserved-name suffix (ADR 0007 section 5).
+sym	packages/targets/codegen-nestjs/src/nestjs-module.ts	LOCAL_NAMES	constant	private		The module's own local names, which an operation decorator must not shadow either.
+sym	packages/targets/codegen-nestjs/src/nestjs-module.ts	MODULE_CLASS_SUFFIX	constant	private		
+sym	packages/targets/codegen-nestjs/src/nestjs-module.ts	MemberDecorator	interface	private		
+sym	packages/targets/codegen-nestjs/src/nestjs-module.ts	NESTJS_MODULE	constant	private		
+sym	packages/targets/codegen-nestjs/src/nestjs-module.ts	RESERVED_SUFFIX	constant	private		
+sym	packages/targets/codegen-nestjs/src/nestjs-module.ts	decoratorDoc	function	private		The decorator's doc: its input, its parts and its caller.
+sym	packages/targets/codegen-nestjs/src/nestjs-module.ts	memberDecorators	function	private		The param decorators of an operation beside `input()`: one per part of its input it declares, then its caller's, no principal on a public...
+sym	packages/targets/codegen-nestjs/src/nestjs-module.ts	moduleClassName	function	private		The class name of the api's module, its type name first (`TasksSeampactModule`), as NestJS logs it.
+sym	packages/targets/codegen-nestjs/src/nestjs-module.ts	operationSource	function	private		The operation's decorator: the boundary's, wrapped by the docs module when `nativeDocs` is on.
+file	packages/targets/codegen-nestjs/src/nestjs-options.ts	
+sym	packages/targets/codegen-nestjs/src/nestjs-options.ts	DEFAULT_REPLY_MODE	constant	export		
+sym	packages/targets/codegen-nestjs/src/nestjs-options.ts	NestjsOptions	interface	export		
+sym	packages/targets/codegen-nestjs/src/nestjs-options.ts	REPLY_KEY	constant	private		
+sym	packages/targets/codegen-nestjs/src/nestjs-options.ts	REPLY_MODES	constant	private		
+sym	packages/targets/codegen-nestjs/src/nestjs-options.ts	ReplyMode	alias	export		
+sym	packages/targets/codegen-nestjs/src/nestjs-options.ts	invalidReplyRefusal	function	private	2	
+sym	packages/targets/codegen-nestjs/src/nestjs-options.ts	isReplyMode	function	private	3	
+sym	packages/targets/codegen-nestjs/src/nestjs-options.ts	parseNestjsOptions	function	export		Accepts the Node server options and `reply: handler | interceptor`; any other key or value is refused.
+sym	packages/targets/codegen-nestjs/src/nestjs-options.ts	replyOptionOf	function	private	2	
+sym	packages/targets/codegen-nestjs/src/nestjs-options.ts	withoutReplyOption	function	export		The raw options without `reply`, for the Node server target that parses the rest.
+file	packages/targets/codegen-nestjs/src/target.ts	
+sym	packages/targets/codegen-nestjs/src/target.ts	TARGETS_BY_REPLY_MODE	constant	private		
+sym	packages/targets/codegen-nestjs/src/target.ts	nestjsTargetOf	function	private		The NestJS target, as the CLI loads it.
+sym	packages/targets/codegen-nestjs/src/target.ts	target	constant	export	3	

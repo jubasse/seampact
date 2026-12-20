@@ -1,0 +1,214 @@
+dir	python/ir/src/seampact/ir/bundle		The bundle reader and verifier (ADR 0011): reads a tarbal...
+file	python/ir/src/seampact/ir/bundle/__init__.py	The bundle reader and verifier (ADR 0011): reads a tarball or a directory, runs the pinned-bundle check.
+sym	python/ir/src/seampact/ir/bundle/__init__.py	__all__	variable	protected		
+file	python/ir/src/seampact/ir/bundle/archive.py	The bundle tarball reader, with the standard library only.
+sym	python/ir/src/seampact/ir/bundle/archive.py	_GZIP_WINDOW_BITS	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/archive.py	_INFLATE_CHUNK_BYTES	variable	protected		Small input chunks bound the output of one inflate call, so the extracted cap is checked as it grows.
+sym	python/ir/src/seampact/ir/bundle/archive.py	_extracted_too_large	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/archive.py	_uncompressed	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/archive.py	read_bundle_archive	function	public		The files of a bundle tarball in archive order, or the failure that refuses it whole.
+file	python/ir/src/seampact/ir/bundle/cache.py	The bundle cache, by integrity value (ADR 0011 "Channels"), under `<cache root>/bundles/`.
+sym	python/ir/src/seampact/ir/bundle/cache.py	BundleCache	class	public		
+sym	python/ir/src/seampact/ir/bundle/cache.py	_BUNDLES_DIRECTORY	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/cache.py	_INTEGRITY_PREFIX	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/cache.py	_OWNER_ONLY	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/cache.py	_SHA256_INTEGRITY	variable	protected		A SHA-256 digest as `sha256-` and its padded standard base64.
+sym	python/ir/src/seampact/ir/bundle/cache.py	_TEMPORARY_PREFIX	variable	protected		
+file	python/ir/src/seampact/ir/bundle/channel.py	How a bundle was fetched: an npm package root may also hold npm's own files (`package.json`, `README*`...).
+sym	python/ir/src/seampact/ir/bundle/channel.py	BundleChannel	class	public		
+file	python/ir/src/seampact/ir/bundle/directory.py	Every regular file under a bundle directory with its size, by POSIX path, without following links: a link or a
+sym	python/ir/src/seampact/ir/bundle/directory.py	_not_regular	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/directory.py	_over_cap	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/directory.py	read_bundle_directory	function	public		
+file	python/ir/src/seampact/ir/bundle/discriminator_rewrite.py	Every `{discriminator, oneOf}` node of an IR schema file rewritten as `allOf` of one `if`/`then` per variant, so
+sym	python/ir/src/seampact/ir/bundle/discriminator_rewrite.py	JsonObject	variable	public		
+sym	python/ir/src/seampact/ir/bundle/discriminator_rewrite.py	_DEFINITION_PREFIX	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/discriminator_rewrite.py	_as_conditions	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/discriminator_rewrite.py	_node	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/discriminator_rewrite.py	_tag_of	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/discriminator_rewrite.py	rewrite_discriminators	function	public		
+file	python/ir/src/seampact/ir/bundle/failure.py	Why a bundle is refused: the codes of `@seampact/spec/bundle`, so every native verifier reports the same code.
+sym	python/ir/src/seampact/ir/bundle/failure.py	BundleFailure	class	public		`file` is the bundle path, archive entry or manifest the failure is about; `expected` and `actual` are the
+sym	python/ir/src/seampact/ir/bundle/failure.py	BundleFailureCode	class	public		
+file	python/ir/src/seampact/ir/bundle/fetched.py	A bundle that passed the pinned-bundle check: its integrity and each api's IR document, by api name.
+sym	python/ir/src/seampact/ir/bundle/fetched.py	FetchedBundle	class	public		
+file	python/ir/src/seampact/ir/bundle/fetcher.py	A bundle source fetched from its channel and put through the pinned-bundle check, so its IR is read with no
+sym	python/ir/src/seampact/ir/bundle/fetcher.py	BundleFetcher	class	public		
+sym	python/ir/src/seampact/ir/bundle/fetcher.py	_IR_CHECK_CODE_PREFIX	variable	protected		The codes of the pinned-bundle check's step 3 (`bundle.ir-version`, `bundle.ir-revision`...).
+sym	python/ir/src/seampact/ir/bundle/fetcher.py	_OTHER_FORMS	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/fetcher.py	_cache_changed	function	protected	3	
+sym	python/ir/src/seampact/ir/bundle/fetcher.py	_read_cache_entry	function	protected	2	A cache entry is checked again on every read; one whose files fail (steps 1-2) names itself, since only
+sym	python/ir/src/seampact/ir/bundle/fetcher.py	_registry_unsupported	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/fetcher.py	_verified	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/fetcher.py	read_bundle_directory_path	function	public	2	
+file	python/ir/src/seampact/ir/bundle/files.py	The regular files of a bundle, by POSIX path: their sizes up front, their bytes on request.
+sym	python/ir/src/seampact/ir/bundle/files.py	BundleFiles	class	public		`sizes` lists every file in discovery order; `read` returns the bytes of one of them.
+file	python/ir/src/seampact/ir/bundle/git_fetch.py	The git-tag channel, as `fetch-git.ts`: a shallow fetch of the tag with the system `git` into a new bare
+sym	python/ir/src/seampact/ir/bundle/git_fetch.py	GitFetch	class	public		
+sym	python/ir/src/seampact/ir/bundle/git_fetch.py	TIMEOUT_SECONDS	variable	public		
+sym	python/ir/src/seampact/ir/bundle/git_fetch.py	_DRIVE_PATH	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/git_fetch.py	_ERROR_BYTES_MAX	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/git_fetch.py	_FETCHED	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/git_fetch.py	_GitFailedError	class	protected		
+sym	python/ir/src/seampact/ir/bundle/git_fetch.py	_LOCAL_PROTOCOL	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/git_fetch.py	_NON_INTERACTIVE_SSH	variable	protected		ssh would otherwise ask for a host key or a passphrase on the terminal, which `GIT_TERMINAL_PROMPT` does not cover.
+sym	python/ir/src/seampact/ir/bundle/git_fetch.py	_READ_BYTES	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/git_fetch.py	_REGULAR_FILE_MODES	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/git_fetch.py	_REMOTE_PROTOCOLS	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/git_fetch.py	_REPOSITORY_LOCATING_VARIABLES	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/git_fetch.py	_SCP_LIKE	variable	protected		`[user@]host:path`, git's scp-like ssh form: a colon before any slash, after a host longer than a drive letter.
+sym	python/ir/src/seampact/ir/bundle/git_fetch.py	_SIZE_TEXT_BYTES_MAX	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/git_fetch.py	_TEMPORARY_PREFIX	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/git_fetch.py	_URL_SCHEME	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/git_fetch.py	_directory_prefix	function	protected	3	`directory` as a tree path prefix (`''` for the root, else `a/b/`), or None when it is not a plain relative
+sym	python/ir/src/seampact/ir/bundle/git_fetch.py	_entry_failure	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/git_fetch.py	_is_local_repository	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/git_fetch.py	_kill_after_timeout	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/git_fetch.py	_read_capped	function	protected	2	The whole output, or None once it passes `output_bytes_max`.
+sym	python/ir/src/seampact/ir/bundle/git_fetch.py	_repository_url	function	protected	2	A local path as a `file:` URL, relative to the base directory; any other URL as written.
+sym	python/ir/src/seampact/ir/bundle/git_fetch.py	_scheme_of	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/git_fetch.py	_tree_object_ids	function	protected	2	Each file below `prefix` and its object id, each checked.
+sym	python/ir/src/seampact/ir/bundle/git_fetch.py	git_source_problem	function	public		Why the source cannot be fetched before any git command runs: its URL, its tag, its directory.
+file	python/ir/src/seampact/ir/bundle/integrity.py	The bundle integrity: one line per listed file, `<sha256 lowercase hex> <path>\\n`, sorted by path in code-unit
+sym	python/ir/src/seampact/ir/bundle/integrity.py	_PREFIX	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/integrity.py	bundle_integrity	function	public		
+file	python/ir/src/seampact/ir/bundle/ir_check.py	Step 3 of the pinned-bundle check, for one api: the IR file is UTF-8 JSON with no reserved key, declares the
+sym	python/ir/src/seampact/ir/bundle/ir_check.py	_FIX	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/ir_check.py	_LISTED_PROBLEM_LIMIT	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/ir_check.py	_SUPPORT_CODES	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/ir_check.py	_invalid	function	protected	3	
+sym	python/ir/src/seampact/ir/bundle/ir_check.py	_is_number	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/ir_check.py	_must_act_problems	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/ir_check.py	_plain	function	protected	3	A declared value as `String(value)` gives it: a string bare.
+sym	python/ir/src/seampact/ir/bundle/ir_check.py	_shown	function	protected	2	A declared value in a message, as the compiler's `quote` shows it: a string quoted, a missing one `undefined`.
+sym	python/ir/src/seampact/ir/bundle/ir_check.py	_support_failure	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/ir_check.py	check_api_ir	function	public		The api's IR, or the failure naming its file and the values that differ.
+file	python/ir/src/seampact/ir/bundle/layout.py	The bundle layout and the caps every reader applies: a bundle comes from the network, so a bundle one reader
+sym	python/ir/src/seampact/ir/bundle/layout.py	ARCHIVE_BYTES_MAX	variable	public		A tarball's compressed bytes.
+sym	python/ir/src/seampact/ir/bundle/layout.py	ENTRIES_MAX	variable	public		The entries of a tarball, and the files of a bundle directory.
+sym	python/ir/src/seampact/ir/bundle/layout.py	EXTRACTED_BYTES_MAX	variable	public		A tarball's uncompressed bytes, and the sum of a bundle directory's file sizes.
+sym	python/ir/src/seampact/ir/bundle/layout.py	IR_DIRECTORY	variable	public		
+sym	python/ir/src/seampact/ir/bundle/layout.py	MANIFEST_BYTES_MAX	variable	public		
+sym	python/ir/src/seampact/ir/bundle/layout.py	MANIFEST_FILE	variable	public		
+sym	python/ir/src/seampact/ir/bundle/layout.py	NOT_A_BUNDLE_FIX	variable	public		
+sym	python/ir/src/seampact/ir/bundle/layout.py	REBUILD_FIX	variable	public		
+sym	python/ir/src/seampact/ir/bundle/layout.py	REFETCH_FIX	variable	public		
+sym	python/ir/src/seampact/ir/bundle/layout.py	SOURCES_DIRECTORY	variable	public		
+sym	python/ir/src/seampact/ir/bundle/layout.py	_MEBIBYTE	variable	protected		
+file	python/ir/src/seampact/ir/bundle/manifest.py	The manifest `seampact-bundle.json`, read from a document the manifest schema accepted.
+sym	python/ir/src/seampact/ir/bundle/manifest.py	BundleApi	class	public		
+sym	python/ir/src/seampact/ir/bundle/manifest.py	BundleFile	class	public		
+sym	python/ir/src/seampact/ir/bundle/manifest.py	BundleLabel	class	public		
+sym	python/ir/src/seampact/ir/bundle/manifest.py	BundleManifest	class	public		
+sym	python/ir/src/seampact/ir/bundle/manifest.py	_integer	function	protected	4	
+sym	python/ir/src/seampact/ir/bundle/manifest.py	_label	function	protected	4	
+sym	python/ir/src/seampact/ir/bundle/manifest.py	_not_schema_valid	function	protected	6	
+sym	python/ir/src/seampact/ir/bundle/manifest.py	_object	function	protected	4	
+sym	python/ir/src/seampact/ir/bundle/manifest.py	_objects	function	protected	4	
+sym	python/ir/src/seampact/ir/bundle/manifest.py	_text	function	protected	5	
+sym	python/ir/src/seampact/ir/bundle/manifest.py	manifest_of_schema_valid	function	public		The manifest of a document the schema accepted; a size such as `53.0` reads as the integer it is.
+file	python/ir/src/seampact/ir/bundle/manifest_reader.py	The manifest as a verifier reads it: at most `MANIFEST_BYTES_MAX` bytes of UTF-8 JSON with no byte order mark, no
+sym	python/ir/src/seampact/ir/bundle/manifest_reader.py	_LISTED_PROBLEM_LIMIT	variable	protected		A refusal lists at most this many problems, then how many more there are.
+sym	python/ir/src/seampact/ir/bundle/manifest_reader.py	_invalid	function	protected	4	
+sym	python/ir/src/seampact/ir/bundle/manifest_reader.py	manifest_too_large	function	public	2	The failure of a manifest over the cap, refused before it is read.
+sym	python/ir/src/seampact/ir/bundle/manifest_reader.py	read_manifest	function	public		The manifest of `data`, or the failure naming why it is refused.
+file	python/ir/src/seampact/ir/bundle/manifest_rules.py	The manifest rules no JSON Schema states: files strictly sorted by path in code-unit order, so no path is listed
+sym	python/ir/src/seampact/ir/bundle/manifest_rules.py	_api_problems	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/manifest_rules.py	_at	function	protected		
+sym	python/ir/src/seampact/ir/bundle/manifest_rules.py	_file_problems	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/manifest_rules.py	_pack_problems	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/manifest_rules.py	manifest_rule_problems	function	public		Every rule a schema-valid manifest breaks, in manifest order.
+file	python/ir/src/seampact/ir/bundle/path.py	The portable-path rule of a bundle file: relative to the bundle root, under `sources/` or `ir/`, each segment of
+sym	python/ir/src/seampact/ir/bundle/path.py	_ASCII_UPPER	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/path.py	_DEVICE_STEM	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/path.py	_FOLD_TABLE	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/path.py	_TOP_DIRECTORIES	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/path.py	_UNPORTABLE_CHARACTER	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/path.py	_compiled	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/path.py	_path_definition	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/path.py	_segment_problem	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/path.py	fold	function	public		The key two paths share when they differ only in ASCII letter case (a case-insensitive file system).
+sym	python/ir/src/seampact/ir/bundle/path.py	path_problem	function	public		Why `path` is not a portable bundle path, or `None` when it is one.
+file	python/ir/src/seampact/ir/bundle/release_fetch.py	The release-asset channel, as `fetch-release.ts`: the bundle tarball downloaded over HTTPS by `HttpsDownload`, which
+sym	python/ir/src/seampact/ir/bundle/release_fetch.py	DEADLINE_SECONDS	variable	public		
+sym	python/ir/src/seampact/ir/bundle/release_fetch.py	ReleaseFetch	class	public		
+sym	python/ir/src/seampact/ir/bundle/release_fetch.py	_RELEASE_FIX	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/release_fetch.py	release_source_problem	function	public		Why the source's URL cannot be downloaded from, before any request or cache read.
+file	python/ir/src/seampact/ir/bundle/source.py	Where a bundle comes from (ADR 0011 "Channels"), with the `integrity` the config pins; a missing pin fails the
+sym	python/ir/src/seampact/ir/bundle/source.py	BundleSource	variable	public		
+sym	python/ir/src/seampact/ir/bundle/source.py	GitSource	class	public		A git tag: the bundle directory of the tag's tree, fetched with the system `git`.
+sym	python/ir/src/seampact/ir/bundle/source.py	Registry	class	public		
+sym	python/ir/src/seampact/ir/bundle/source.py	RegistrySource	class	public		A bundle another ecosystem's registry serves: an npm `package` with its `version`, or a `maven` artefact.
+sym	python/ir/src/seampact/ir/bundle/source.py	ReleaseSource	class	public		A release asset: the bundle tarball downloaded over HTTPS.
+file	python/ir/src/seampact/ir/bundle/spec_schema.py	A JSON Schema of `@seampact/spec`, copied into `seampact/ir/schemas/` and checked through the pinned `jsonschema`
+sym	python/ir/src/seampact/ir/bundle/spec_schema.py	SpecSchema	class	public		
+sym	python/ir/src/seampact/ir/bundle/spec_schema.py	_IR_SCHEMA_ID	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/spec_schema.py	_MANIFEST_SCHEMA_ID	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/spec_schema.py	_PROBLEMS_MAX	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/spec_schema.py	_SchemaDocument	variable	protected		The document type `jsonschema` declares for its registry; the schemas are plain JSON objects.
+sym	python/ir/src/seampact/ir/bundle/spec_schema.py	_pointer_of	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/spec_schema.py	ir_schema	function	public		The open IR JSON Schema, its `discriminator` unions rewritten (see `rewrite_discriminators`).
+sym	python/ir/src/seampact/ir/bundle/spec_schema.py	manifest_schema	function	public		
+sym	python/ir/src/seampact/ir/bundle/spec_schema.py	manifest_schema_document	function	public	2	The manifest schema itself, the one source of the portable-path rule (`$defs/path`).
+sym	python/ir/src/seampact/ir/bundle/spec_schema.py	schema_document	function	public		A shipped schema copy, by its path below `seampact/ir/schemas/` (`bundle/manifest.schema.json`).
+file	python/ir/src/seampact/ir/bundle/text.py	Pointers and problem lists in a bundle message; untrusted text is quoted by `seampact.ir.https.untrusted_text`.
+sym	python/ir/src/seampact/ir/bundle/text.py	listed_problems	function	public		At most `limit` problems joined, then how many more there are.
+sym	python/ir/src/seampact/ir/bundle/text.py	pointer_below	function	public		
+file	python/ir/src/seampact/ir/bundle/untrusted_json.py	A bundle's JSON comes from the network: refused when it is not UTF-8, starts with a byte order mark, nests past
+sym	python/ir/src/seampact/ir/bundle/untrusted_json.py	ParsedJson	class	public		`problem` is why the text is refused, as the end of a sentence naming the file; `document` is the value
+sym	python/ir/src/seampact/ir/bundle/untrusted_json.py	_BYTE_ORDER_MARK	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/untrusted_json.py	_DuplicateKeyError	class	protected		
+sym	python/ir/src/seampact/ir/bundle/untrusted_json.py	_RESERVED_KEYS	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/untrusted_json.py	_object_of	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/untrusted_json.py	_refused	function	protected	7	
+sym	python/ir/src/seampact/ir/bundle/untrusted_json.py	_reserved_key_pointer	function	protected	2	Iterative: the nesting bound holds, but a wide document is walked without recursion all the same.
+sym	python/ir/src/seampact/ir/bundle/untrusted_json.py	parse_untrusted_json	function	public		
+file	python/ir/src/seampact/ir/bundle/ustar.py	The ustar entries of a bundle tarball (POSIX.1-1988 with pax extended headers), read block by block from the
+sym	python/ir/src/seampact/ir/bundle/ustar.py	ArchiveEntry	class	public		One regular file of a bundle tarball: its path, and the offset and size of its bytes in the archive.
+sym	python/ir/src/seampact/ir/bundle/ustar.py	UstarParser	class	public		
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_BLOCK_BYTES	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_CHECKSUM	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_CHECKSUM_SPACE	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_DRIVE_PREFIX	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_GNU_MAGIC_AND_VERSION	variable	protected		GNU tar's magic and version, one 8-byte field: read like ustar's, since its regular and directory entries agree.
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_GNU_MAGIC_FIELD	variable	protected		The magic and version fields read as one, as GNU writes them.
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_MAGIC	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_NAME	variable	protected		(offset, length) of each header field.
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_OCTAL	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_PAX_LENGTH	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_PAX_SIZE	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_PAX_TYPE_EXTENDED	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_PAX_TYPE_GLOBAL	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_PREFIX	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_SIZE	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_TYPE	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_TYPE_DIRECTORY	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_TYPE_FILE	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_TYPE_FILE_OLD	variable	protected		Pre-POSIX archives mark a regular file with a NUL type.
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_USTAR_MAGIC	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_USTAR_VERSION	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_VERSION	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_checksum	function	protected	2	The byte sum with the checksum field read as eight spaces.
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_directory_path_problem	function	protected	2	`sources`, `ir`, or a directory a portable bundle path may hold.
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_duplicate	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_field	function	protected	7	
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_file_path_problem	function	protected	2	The manifest, or a portable bundle path.
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_header_path	function	protected	2	GNU headers hold times where ustar holds the prefix: their path is the name field only.
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_header_problem	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_octal	function	protected	3	Octal digits, with the leading and trailing spaces and NULs tar writers leave; base-256 sizes are refused.
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_parent_paths	function	protected	3	`a`, `a/b` for `a/b/c`.
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_unsafe_entry_path_problem	function	protected	3	The unsafe paths, named before the portable rule so the refusal says what makes them unsafe.
+sym	python/ir/src/seampact/ir/bundle/ustar.py	_unsafe_path	function	protected	5	
+sym	python/ir/src/seampact/ir/bundle/ustar.py	archive_invalid	function	public		
+file	python/ir/src/seampact/ir/bundle/verification.py	The outcome of the pinned-bundle check.
+sym	python/ir/src/seampact/ir/bundle/verification.py	BundleVerification	class	public		The manifest, the integrity, each api's IR and the IR bytes the check read, by api name, or the failures.
+sym	python/ir/src/seampact/ir/bundle/verification.py	refused	function	public		
+file	python/ir/src/seampact/ir/bundle/verifier.py	The pinned-bundle check (ADR 0011), on the files of a bundle, in order: (0) the manifest; (1) every listed file
+sym	python/ir/src/seampact/ir/bundle/verifier.py	_NPM_ALWAYS_INCLUDED	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/verifier.py	_NPM_PACKAGE_MANIFEST	variable	protected		
+sym	python/ir/src/seampact/ir/bundle/verifier.py	_check_irs	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/verifier.py	_file_failure	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/verifier.py	_file_failures	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/verifier.py	_integrity_failure	function	protected	2	Step 2: the manifest's integrity against the recomputed one, then the pin against both.
+sym	python/ir/src/seampact/ir/bundle/verifier.py	_is_npm_file	function	protected	2	
+sym	python/ir/src/seampact/ir/bundle/verifier.py	verify_bundle	function	public		Runs the checks on `files` against the pinned integrity (`None`: no pin).

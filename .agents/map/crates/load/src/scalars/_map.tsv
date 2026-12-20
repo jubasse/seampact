@@ -1,0 +1,6 @@
+dir	crates/load/src/scalars		
+file	crates/load/src/scalars/tests.rs	
+sym	crates/load/src/scalars/tests.rs	number_value	function	private		
+sym	crates/load/src/scalars/tests.rs	patterns	function	private		
+sym	crates/load/src/scalars/tests.rs	pitfall	function	private	2	
+sym	crates/load/src/scalars/tests.rs	properties	module	private		

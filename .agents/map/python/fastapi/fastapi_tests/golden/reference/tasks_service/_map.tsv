@@ -1,0 +1,45 @@
+dir	python/fastapi/fastapi_tests/golden/reference/tasks_service		The generated code of api 'tasksService' for the FastAPI ...
+file	python/fastapi/fastapi_tests/golden/reference/tasks_service/__init__.py	The generated code of api 'tasksService' for the FastAPI target.
+file	python/fastapi/fastapi_tests/golden/reference/tasks_service/contract.py	The contract of api 'tasksService' as its boundary reads it.
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/contract.py	CONTRACT	variable	public		
+file	python/fastapi/fastapi_tests/golden/reference/tasks_service/fastapi.py	The FastAPI placement of api 'tasksService'.
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/fastapi.py	GENERATED_BY	variable	public		
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/fastapi.py	PLACEMENT	variable	public		
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/fastapi.py	TasksServiceHandlerFactories	class	public		The FastAPI dependency that builds each endpoints protocol's handlers; None fails the boot.
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/fastapi.py	TasksServiceUnexpectedErrorListener	class	public		Hears of each failure api 'tasksService' answers with its 500.
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/fastapi.py	_call_get_task	function	protected		
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/fastapi.py	bind_tasks_service	function	public		
+file	python/fastapi/fastapi_tests/golden/reference/tasks_service/operations.py	The operation types of api 'tasksService'.
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/operations.py	ApiDeadlineExceededError	class	public		The error 'api.deadline_exceeded'.
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/operations.py	ApiForbiddenError	class	public		The error 'api.forbidden'.
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/operations.py	ApiInternalError	class	public		The error 'api.internal'.
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/operations.py	ApiNotFoundError	class	public		The error 'api.not_found'.
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/operations.py	ApiSchemaInvalidError	class	public		The error 'api.schema_invalid'.
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/operations.py	ApiUnauthenticatedError	class	public		The error 'api.unauthenticated'.
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/operations.py	GetTaskErrors	class	public		A declared error of operation 'getTask', returned by its handler instead of raised.
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/operations.py	GetTaskInput	class	public		The input of operation 'getTask', as its handler reads it.
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/operations.py	GetTaskRequest	class	public		What the handler of operation 'getTask' reads: its input and who is calling.
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/operations.py	GetTaskResponse200	class	public		The 200 reply of operation 'getTask'.
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/operations.py	GetTaskResult	variable	public		
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/operations.py	InternalEndpoints	class	public		The handlers of these operations: each returns a declared success or error, or raises one.
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/operations.py	ServiceCredentials	class	public		The credentials a request presents for identity 'service', one per scheme, None when absent.
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/operations.py	TasksServiceContractError	class	public		A declared error of api 'tasksService', raised by a handler.
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/operations.py	_Redacted	class	protected		Stands for a sensitive value in a `repr`.
+file	python/fastapi/fastapi_tests/golden/reference/tasks_service/routes.py	The route names and contract paths of api 'tasksService'.
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/routes.py	TasksServiceRouteNames	class	public		The route name of each operation, as the target registers it.
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/routes.py	TasksServiceUrls	class	public		The path of each operation, each value encoded as one segment.
+file	python/fastapi/fastapi_tests/golden/reference/tasks_service/schemas.py	The schema types of api 'tasksService'.
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/schemas.py	ApiForbiddenParams	class	public		
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/schemas.py	ApiSchemaInvalidParams	class	public		
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/schemas.py	CallerServiceParams	class	public		
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/schemas.py	GetTaskHeaders	class	public		
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/schemas.py	GetTaskPath	class	public		
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/schemas.py	IssuesItem	class	public		
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/schemas.py	Service	class	public		
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/schemas.py	ServicePrincipal	class	public		
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/schemas.py	Surface	class	public		
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/schemas.py	Task	class	public		
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/schemas.py	TaskState	class	public		
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/schemas.py	UserPrincipal	class	public		
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/schemas.py	WebhookCaller	class	public		
+sym	python/fastapi/fastapi_tests/golden/reference/tasks_service/schemas.py	_MODEL_CONFIG	variable	protected		

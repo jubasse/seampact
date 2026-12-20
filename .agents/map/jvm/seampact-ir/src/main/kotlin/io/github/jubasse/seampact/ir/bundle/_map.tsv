@@ -1,0 +1,428 @@
+dir	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle		
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleCache.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleCache.kt	BundleCache	class	internal		The bundle cache, by integrity value (ADR 0011 "Channels"), under the directory the build plugin passes.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleCache.kt	BundleCache.copyTree	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleCache.kt	BundleCache.directory	constant	internal	3	The bundle cache, by integrity value (ADR 0011 "Channels"), under the directory the build plugin passes.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleCache.kt	BundleCache.entryOf	method	public		The entry directory of [integrity], or null when the value is not a SHA-256 one.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleCache.kt	BundleCache.store	method	public		Copies the checked bundle at [bundle] to [entry]; an entry another run wrote first is kept.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleCache.kt	Companion.BUNDLES_DIRECTORY	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleCache.kt	Companion.INTEGRITY_PREFIX	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleCache.kt	Companion.SHA256_INTEGRITY	constant	public	2	A SHA-256 digest as `sha256-` and its padded standard base64.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleCache.kt	Companion.TEMPORARY_PREFIX	constant	public		
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFailure.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFailure.kt	BundleFailure	class	public		Why a bundle is refused.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFailure.kt	BundleFailure.actual	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFailure.kt	BundleFailure.code	constant	public	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFailure.kt	BundleFailure.expected	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFailure.kt	BundleFailure.file	constant	public	8	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFailure.kt	BundleFailure.fix	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFailure.kt	BundleFailure.message	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFailure.kt	BundleFailureCode	class	public		The failure codes of the archive reader and the pinned-bundle check (ADR 0011), the codes of `@seampact/spec/bundle`: a native verifier r...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFailure.kt	BundleFailureCode.code	constant	public	2	The failure codes of the archive reader and the pinned-bundle check (ADR 0011), the codes of `@seampact/spec/bundle`: a native verifier r...
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	ArtefactResolution.Failed	class	public	8	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	ArtefactResolution.Resolved	class	public	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	BundleFetcher	class	public		A bundle source fetched from its channel and put through the pinned-bundle check, so its IR is read with no compiler run (ADR 0011, as th...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	BundleFetcher.ArtefactResolution	interface	private	5	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	BundleFetcher.cache	constant	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	BundleFetcher.cacheDirectory	constant	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	BundleFetcher.cachedBundle	method	public		The cache entry of the bundle pinned by [integrity], once it passes the pinned-bundle check again.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	BundleFetcher.environment	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	BundleFetcher.extractArtefact	method	private	2	The build resolves the artefact through its own repositories; its bytes are checked like a downloaded tarball.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	BundleFetcher.extracted	method	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	BundleFetcher.fetch	method	public	2	Fetches and checks [source]; [baseDirectory] is where a local git path is relative to, and [localSources] whether a local git repository ...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	BundleFetcher.fetchRelease	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	BundleFetcher.httpClient	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	BundleFetcher.mavenArtefacts	constant	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	BundleFetcher.readCacheEntry	method	private	2	A cache entry is checked again on every read; one whose files fail (steps 1-2) names itself, since only removing it heals it.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	BundleFetcher.refused	method	private	9	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	BundleFetcher.releaseDeadline	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	BundleFetcher.resolveArtefact	method	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	CachedBundle	interface	public		A bundle's cache entry: [Verified] when it passed the pinned-bundle check just now, else [Unavailable].
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	CachedBundle.Unavailable	class	public	2	The entry is missing or fails the check; [entry] is null when the integrity is not a SHA-256 one.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	CachedBundle.Verified	class	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	Companion.IR_CHECK_CODE_PREFIX	constant	public	2	The codes of the pinned-bundle check's step 3 (`bundle.ir-version`, `bundle.ir-revision`...).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	Companion.artefactUnreadable	method	public	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	Companion.localArtefact	method	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	Companion.packageUnsupported	method	public	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	Failed.failure	constant	public	5	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	MavenArtefactResolver	interface	public		Resolves a Maven artefact through the build's own repositories to its local file (the plugin's resolver).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	MavenArtefactResolver.resolve	method	public		The file of [coordinates], `groupId:artifactId:version`; an [IOException] when it cannot be resolved.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	Resolved.artefact	constant	public	12	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	ResolvedArtefact	class	public		A Maven artefact the build resolved: its local [file], and whether it came from a local repository (`mavenLocal()`, a `file:` repository)...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	ResolvedArtefact.file	constant	public	5	A Maven artefact the build resolved: its local [file], and whether it came from a local repository (`mavenLocal()`, a `file:` repository)...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	ResolvedArtefact.fromLocalRepository	constant	public		A Maven artefact the build resolved: its local [file], and whether it came from a local repository (`mavenLocal()`, a `file:` repository)...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	Unavailable.entry	constant	public	3	The entry is missing or fails the check; [entry] is null when the integrity is not a SHA-256 one.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	Verified.directory	constant	public		
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleIntegrity.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleIntegrity.kt	INTEGRITY_PREFIX	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleIntegrity.kt	SHA_256	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleIntegrity.kt	bundleIntegrity	method	public		The integrity of [files], in any order.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleIntegrity.kt	sha256Hex	method	internal		The lowercase hexadecimal SHA-256 of [bytes].
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleIrCheck.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleIrCheck.kt	BundleIrCheck	interface	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleIrCheck.kt	BundleIrCheck.Read	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleIrCheck.kt	BundleIrCheck.Refused	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleIrCheck.kt	FIX	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleIrCheck.kt	READER_SUPPORT	constant	private		This reader's version and exact revision; kinds and features are left to the target that reads the IR.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleIrCheck.kt	Read.document	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleIrCheck.kt	Read.ir	constant	public	8	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleIrCheck.kt	Refused.failure	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleIrCheck.kt	SUPPORT_CODES	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleIrCheck.kt	checkBundleIr	method	internal		The api's IR, or the failure naming its file and the values that differ.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleIrCheck.kt	decoded	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleIrCheck.kt	isNumber	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleIrCheck.kt	plain	method	private	2	A declared value as `String(value)` gives it: a string bare.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleIrCheck.kt	refused	method	private	5	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleIrCheck.kt	shown	method	private	3	A declared value in a message, as the compiler's `quote` shows it: a string quoted, a missing one `undefined`.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleIrCheck.kt	supportFailure	method	private	2	
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleLayout.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleLayout.kt	BUNDLE_ARCHIVE_BYTES_MAX	constant	internal		A tarball's compressed bytes.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleLayout.kt	BUNDLE_ENTRIES_MAX	constant	internal		The entries of a tarball, and the files of a bundle directory.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleLayout.kt	BUNDLE_EXTRACTED_BYTES_MAX	constant	internal		A tarball's uncompressed bytes, and the sum of a bundle directory's file sizes.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleLayout.kt	BUNDLE_IR_DIRECTORY	constant	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleLayout.kt	BUNDLE_MANIFEST_BYTES_MAX	constant	internal		The manifest's bytes.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleLayout.kt	BUNDLE_MANIFEST_FILE	constant	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleLayout.kt	BUNDLE_SOURCES_DIRECTORY	constant	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleLayout.kt	MEBIBYTE	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleLayout.kt	NOT_A_BUNDLE_FIX	constant	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleLayout.kt	REBUILD_FIX	constant	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleLayout.kt	REFETCH_FIX	constant	internal		The fixes the reader and the verifier share.
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	BundleApi	class	public		One api of the bundle: its IR file and the IR version and revision it was written in.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	BundleApi.file	constant	public	2	One api of the bundle: its IR file and the IR version and revision it was written in.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	BundleApi.irRevision	constant	public		One api of the bundle: its IR file and the IR version and revision it was written in.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	BundleApi.irVersion	constant	public		One api of the bundle: its IR file and the IR version and revision it was written in.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	BundleApi.name	constant	public	3	One api of the bundle: its IR file and the IR version and revision it was written in.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	BundleFile	class	public		One listed file: its path, size and lowercase hexadecimal SHA-256.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	BundleFile.path	constant	public	2	One listed file: its path, size and lowercase hexadecimal SHA-256.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	BundleFile.sha256	constant	public		One listed file: its path, size and lowercase hexadecimal SHA-256.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	BundleFile.size	constant	public	2	One listed file: its path, size and lowercase hexadecimal SHA-256.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	BundleManifest	class	public		The bundle manifest, `seampact-bundle.json` (ADR 0011).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	BundleManifest.apis	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	BundleManifest.compiler	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	BundleManifest.contract	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	BundleManifest.files	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	BundleManifest.formatVersion	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	BundleManifest.integrity	constant	public	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	BundleManifest.packs	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	BundleNamedVersion	class	public		A manifest name and version: the contract, the compiler or a pack.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	BundleNamedVersion.name	constant	public	2	A manifest name and version: the contract, the compiler or a pack.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	BundleNamedVersion.version	constant	public	2	A manifest name and version: the contract, the compiler or a pack.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	Companion.long	method	private	4	The schema made it an integer-valued number.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	Companion.namedVersion	method	private	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	Companion.ofSchemaValid	method	public		The manifest of a document the schema accepted.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	Companion.string	method	private	5	
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifestReader.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifestReader.kt	LISTED_PROBLEM_LIMIT	constant	private		A refusal lists at most this many problems, then how many more there are.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifestReader.kt	ManifestRead	interface	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifestReader.kt	ManifestRead.Read	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifestReader.kt	ManifestRead.Refused	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifestReader.kt	Read.manifest	constant	public	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifestReader.kt	Refused.failure	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifestReader.kt	invalidManifest	method	private	6	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifestReader.kt	manifestTooLarge	method	internal	2	The failure of a manifest over `BUNDLE_MANIFEST_BYTES_MAX`, refused before it is read.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifestReader.kt	readBundleManifest	method	internal		The manifest of [bytes], or the failure naming why it is refused.
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifestRules.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifestRules.kt	apiProblems	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifestRules.kt	at	method	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifestRules.kt	bundleManifestRuleProblems	method	internal		Every rule a schema-valid manifest breaks, in manifest order.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifestRules.kt	fileProblems	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifestRules.kt	packProblems	method	private	2	
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundlePath.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundlePath.kt	<lambda>	method	private	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundlePath.kt	<lambda>	method	private	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundlePath.kt	<lambda>	method	private	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundlePath.kt	DEVICE_STEM	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundlePath.kt	SEGMENT_CHARACTER	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundlePath.kt	TOP_DIRECTORIES	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundlePath.kt	bundlePathFold	method	internal	2	The key two paths share when they differ only in ASCII letter case (a case-insensitive file system).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundlePath.kt	bundlePathProblem	method	internal		Why [path] is not a portable bundle path, or null when it is one.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundlePath.kt	compareBundlePaths	method	internal		Code-unit order, never locale order: Kotlin's `String.compareTo`.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundlePath.kt	devicePattern	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundlePath.kt	pathMaxLength	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundlePath.kt	pathPattern	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundlePath.kt	segmentProblem	method	private	2	
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleSource.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleSource.kt	BundleSource	interface	public		Where a bundle comes from (ADR 0011 "Channels", ADR 0010 section 8, The JVM channels), with the [integrity] the config or the build file ...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleSource.kt	BundleSource.Git	class	public		A git tag: the bundle directory of the tag's tree, fetched with the system `git`.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleSource.kt	BundleSource.MavenArtefact	class	public		A bundle tarball published as the Maven artefact [coordinates] (`groupId:artifactId:version`), which the build resolves through its own r...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleSource.kt	BundleSource.Package	class	public		An npm package and its version: read from an installed package by the Node runner only.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleSource.kt	BundleSource.Release	class	public		A release asset: the tarball downloaded over HTTPS.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleSource.kt	BundleSource.describe	method	public		The source as the config writes it, for messages.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleSource.kt	BundleSource.integrity	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleSource.kt	Git.describe	method	public	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleSource.kt	Git.directory	constant	public	2	A git tag: the bundle directory of the tag's tree, fetched with the system `git`.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleSource.kt	Git.integrity	constant	public	5	A git tag: the bundle directory of the tag's tree, fetched with the system `git`.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleSource.kt	Git.tag	constant	public	2	A git tag: the bundle directory of the tag's tree, fetched with the system `git`.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleSource.kt	Git.url	constant	public	3	A git tag: the bundle directory of the tag's tree, fetched with the system `git`.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleSource.kt	MavenArtefact.coordinates	constant	public	2	A bundle tarball published as the Maven artefact [coordinates] (`groupId:artifactId:version`), which the build resolves through its own r...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleSource.kt	MavenArtefact.describe	method	public	5	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleSource.kt	MavenArtefact.integrity	constant	public	6	A bundle tarball published as the Maven artefact [coordinates] (`groupId:artifactId:version`), which the build resolves through its own r...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleSource.kt	Package.describe	method	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleSource.kt	Package.integrity	constant	public	3	An npm package and its version: read from an installed package by the Node runner only.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleSource.kt	Package.name	constant	public		An npm package and its version: read from an installed package by the Node runner only.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleSource.kt	Package.version	constant	public	2	An npm package and its version: read from an installed package by the Node runner only.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleSource.kt	Release.describe	method	public	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleSource.kt	Release.integrity	constant	public	4	A release asset: the tarball downloaded over HTTPS.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleSource.kt	Release.url	constant	public		A release asset: the tarball downloaded over HTTPS.
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	Archive.bytes	constant	public	6	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	BundleArchiveExtraction	interface	public		A bundle tarball extracted into a new temporary directory the caller removes, or the failure that refuses it.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	BundleArchiveExtraction.Extracted	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	BundleArchiveExtraction.Refused	class	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	BundleArchiveRead	interface	public		The files of a bundle tarball, or the one failure that refuses it.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	BundleArchiveRead.Read	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	BundleArchiveRead.Refused	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	BundleEntry	class	public		One regular file of a bundle tarball: its path and bytes.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	BundleEntry.bytes	constant	public	2	One regular file of a bundle tarball: its path and bytes.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	BundleEntry.path	constant	public	2	One regular file of a bundle tarball: its path and bytes.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	BundleTarball.TEMPORARY_PREFIX	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	BundleTarball.extract	method	public		Extracts a bundle tarball into a new temporary directory the caller removes, or refuses it whole.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	BundleTarball.read	method	public	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	COPY_BUFFER_BYTES	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	Extracted.directory	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	Gunzipped	interface	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	Gunzipped.Archive	class	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	Gunzipped.Refused	class	public	6	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	Read.entries	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	Refused.failure	constant	public	5	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	Refused.failures	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	Refused.failures	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	archiveInvalid	method	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	archiveRefused	method	internal	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	gunzipped	method	private	2	
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleText.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleText.kt	QUOTE_LIMIT	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleText.kt	isUnsafe	method	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleText.kt	listedProblems	method	internal		At most [limit] problems joined, then how many more there are.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleText.kt	pointerBelow	method	internal		The JSON Pointer of [member] below [pointer].
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleText.kt	quoted	method	internal	2	[value] quoted for a message.
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	BundleChannel	class	public		How the bundle was fetched: an npm package root may also hold npm's own files (`package.json`, `README*`...).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	BundleVerifier.checkIrs	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	BundleVerifier.refused	method	private	5	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	BundleVerifier.verify	method	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	BundleVerifyResult	interface	public		The outcome of the pinned-bundle check.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	BundleVerifyResult.Refused	class	public		The failures of the first step that failed; [integrity] is the recomputed value once step 1 passed.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	BundleVerifyResult.Verified	class	public		Every step passed.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	BundleWalk	interface	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	BundleWalk.Refused	class	public	9	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	BundleWalk.Walked	class	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	FileCheck	interface	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	FileCheck.Read	class	public	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	FileCheck.Refused	class	public	12	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	NPM_ALWAYS_INCLUDED	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	NPM_PACKAGE_MANIFEST	constant	private		Files npm adds to or keeps in every package, at the package root (npm's `files` rules).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	Read.bytesByPath	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	Refused.failure	constant	public	6	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	Refused.failures	constant	public	2	The failures of the first step that failed; [integrity] is the recomputed value once step 1 passed.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	Refused.failures	constant	public	7	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	Refused.integrity	constant	public	3	The failures of the first step that failed; [integrity] is the recomputed value once step 1 passed.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	Verified.integrity	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	Verified.irDocuments	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	Verified.irs	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	Verified.manifest	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	Walked.sizes	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	checkFiles	method	private	2	Step 1: the bytes of every listed file, or every file failure in path order (listed files, then unlisted ones).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	checkIntegrity	method	private	2	Step 2: the manifest's integrity against the recomputed one, then the pin against both.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	isNpmFile	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	listedFileFailure	method	private	2	One listed file: missing, of another size or hash, or read into [bytesByPath].
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	overCap	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	walkBundle	method	private	2	Every regular file under [directory] with its size, by POSIX path; a link or special file, or a bundle over the caps, is the failure.
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	COPY_CHUNK_BYTES	constant	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	CappedOutput	class	private	2	A command's output up to the extracted-bundle cap; the rest is drained, and the overflow refuses the command.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	CappedOutput.bytes	constant	public	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	CappedOutput.copyFrom	method	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	DRIVE_PATH	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	Directory.directory	constant	public	2	The bundle directory, inside [temporary], which the caller removes.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	Directory.temporary	constant	public	3	The bundle directory, inside [temporary], which the caller removes.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	FETCHED	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	FETCH_TIMEOUT_SECONDS	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	FILES	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	Failed.failure	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	Fetched	interface	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	Fetched.Directory	class	public		The bundle directory, inside [temporary], which the caller removes.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	Fetched.Failed	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	Files.files	constant	public	8	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	GIT	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	GitFailedException	class	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	GitFailedException.reason	constant	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	GitRunner	class	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	GitRunner.environment	constant	private	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	GitRunner.nullDevice	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	GitRunner.repository	constant	private	12	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	GitRunner.run	method	public	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	LOCAL_PROTOCOL	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	NON_INTERACTIVE_SSH	constant	private		ssh would otherwise ask for a host key or a passphrase on the terminal, which `GIT_TERMINAL_PROMPT` does not cover.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	REGULAR_FILE_MODES	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	REMOTE_PROTOCOLS	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	REPOSITORY	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	REPOSITORY_LOCATING_VARIABLES	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	Refused.failure	constant	public	7	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	SCP_LIKE	constant	private		`[user@]host:path`, git's scp-like ssh form: a colon before any slash, after a host longer than a drive letter.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	TEMPORARY_PREFIX	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	TreeFile	class	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	TreeFile.objectId	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	TreeFile.path	constant	private	7	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	TreeListing	interface	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	TreeListing.Files	class	public	7	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	TreeListing.Refused	class	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	URL_SCHEME	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	bundleDirectoryPrefix	method	private	3	[directory] as a tree path prefix (`""` for the root, else `a/b/`), or null when it is not a plain relative path.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	fetchGitBundle	method	internal		The bundle directory of the tag's tree, written into a new temporary directory the caller removes.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	gitEnvironment	method	private	2	The user's environment, less every variable that would point git at another repository.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	gitSourceProblem	method	internal		Why the source cannot be fetched before any git command runs: its URL, its tag, its directory.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	isLocalRepository	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	repositoryUrl	method	private	2	A local path as a `file:` URL, relative to the base directory; any other URL as written.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	treeEntryFailure	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	treeFiles	method	private	2	The listing's entries below [prefix], each checked as the archive reader checks a tarball entry.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/GitFetch.kt	writeTree	method	private	2	Reads the tree below [prefix] and writes its files under [target], or the failure refusing it.
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/IrSchemaCheck.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/IrSchemaCheck.kt	<lambda>	method	private	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/IrSchemaCheck.kt	IR_SCHEMA	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/IrSchemaCheck.kt	IR_SCHEMA_FILES	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/IrSchemaCheck.kt	IR_SCHEMA_IDS	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/IrSchemaCheck.kt	IR_SCHEMA_RESOURCES	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/IrSchemaCheck.kt	LISTED_PROBLEM_LIMIT	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/IrSchemaCheck.kt	OPEN_IR_SCHEMAS	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/IrSchemaCheck.kt	asConditions	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/IrSchemaCheck.kt	irSchemaMessage	method	internal		The `bundle.ir-invalid` message of [problems]: the first ones, then how many more.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/IrSchemaCheck.kt	irSchemaProblems	method	internal		The problems of [document] under the open IR JSON Schema, as `ir-check.ts` lists them; empty when it is valid.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/IrSchemaCheck.kt	pointerOf	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/IrSchemaCheck.kt	withDiscriminatorsAsConditions	method	private	2	Every `{ discriminator, oneOf }` node of the file, rewritten as `allOf` of one `if`/`then` per variant.
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ManifestSchema.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ManifestSchema.kt	ANNOTATIONS	constant	private		Keywords that only describe.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ManifestSchema.kt	CHECKED_KEYWORDS	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ManifestSchema.kt	LOCAL_REFERENCE_PREFIX	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ManifestSchema.kt	ManifestSchema.<lambda>	method	private	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ManifestSchema.kt	ManifestSchema.check	method	private	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ManifestSchema.kt	ManifestSchema.checkArray	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ManifestSchema.kt	ManifestSchema.checkObject	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ManifestSchema.kt	ManifestSchema.checkScalar	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ManifestSchema.kt	ManifestSchema.definition	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ManifestSchema.kt	ManifestSchema.hasType	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ManifestSchema.kt	ManifestSchema.loadSchema	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ManifestSchema.kt	ManifestSchema.matches	method	public	2	Whether [value] matches the schema pattern [pattern] as ECMAScript reads it.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ManifestSchema.kt	ManifestSchema.pathDefinition	constant	public		The schema's `$defs/path`, the one source of the portable-path rule.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ManifestSchema.kt	ManifestSchema.patterns	constant	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ManifestSchema.kt	ManifestSchema.problems	method	public		Every problem of [instance] under the schema, as `at '<pointer>' <problem>`.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ManifestSchema.kt	ManifestSchema.problemsUnder	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ManifestSchema.kt	ManifestSchema.refuseUnknownKeywords	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ManifestSchema.kt	ManifestSchema.root	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ManifestSchema.kt	ManifestSchema.sameValue	method	private	2	JSON Schema equality: numbers by value, so `1.0` equals `1`.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ManifestSchema.kt	SCHEMA_RESOURCE	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ManifestSchema.kt	ecmaScriptPattern	method	private	2	An ECMAScript pattern without the `m` flag ends only at the end of the input; Java's `$` also matches before a final line break, so every...
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/PrintableUrl.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/PrintableUrl.kt	printableUrl	method	internal		A source URL as a diagnostic may print it, as `printable-url.ts`: the user name, the password, the query and the fragment are dropped, si...
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	Bytes.bytes	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	CappedBody	interface	private	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	CappedBody.OverCap	class	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	CappedBody.Read	class	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	CappedBodySubscriber	class	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	CappedBodySubscriber.bytes	constant	private	6	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	CappedBodySubscriber.getBody	method	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	CappedBodySubscriber.onComplete	method	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	CappedBodySubscriber.onError	method	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	CappedBodySubscriber.onNext	method	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	CappedBodySubscriber.onSubscribe	method	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	CappedBodySubscriber.result	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	DOWNLOAD_DEADLINE	constant	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	Download	interface	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	Download.Bytes	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	Download.Failed	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	Failed.failure	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	HTTPS_SCHEME	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	HTTP_OK	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	OverCap.received	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	REDIRECTS_MAX	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	REDIRECT_STATUSES	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	RELEASE_FIX	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	Read.bytes	constant	public	5	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	cappedBody	method	private	2	The body of a 200 answer up to the archive cap, the exchange cancelled past it; any other answer's body discarded.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	download	method	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	downloadReleaseTarball	method	internal		The tarball bytes the source's URL serves, or why they could not be fetched.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	httpsUri	method	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	notHttpsUrl	method	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	redirected	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	releaseFailed	method	private	9	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	releaseHttpClient	method	internal		The client of the release channel: redirects are followed by hand, each one checked.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	releaseSourceProblem	method	internal		Why the source's URL cannot be downloaded from, before any request or cache read.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	tooLarge	method	private	2	
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UntrustedJson.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UntrustedJson.kt	BYTE_ORDER_MARK	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UntrustedJson.kt	Parsed.value	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UntrustedJson.kt	RESERVED_KEYS	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UntrustedJson.kt	Refused.problem	constant	public		Why the text is refused, as the end of a sentence naming the file.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UntrustedJson.kt	ScanFrame	class	private		An open array or object of the scan: the keys seen so far (null in an array), the current key and index.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UntrustedJson.kt	ScanFrame.childPointer	method	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UntrustedJson.kt	ScanFrame.keys	constant	private	2	An open array or object of the scan: the keys seen so far (null in an array), the current key and index.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UntrustedJson.kt	ScanFrame.pointer	constant	private	4	An open array or object of the scan: the keys seen so far (null in an array), the current key and index.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UntrustedJson.kt	UntrustedJson	interface	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UntrustedJson.kt	UntrustedJson.Parsed	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UntrustedJson.kt	UntrustedJson.Refused	class	public		Why the text is refused, as the end of a sentence naming the file.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UntrustedJson.kt	duplicateKeyPointer	method	internal		The JSON Pointer of the first key given twice in one object of [text], which the parser already accepted; null when every key is given on...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UntrustedJson.kt	parseUntrustedJson	method	internal		The parsed [text], or why it is refused.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UntrustedJson.kt	reservedKeyPointer	method	private	2	Iterative: the nesting bound holds, but a wide document is walked without recursion all the same.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UntrustedJson.kt	stringEnd	method	private	2	The index of the quote that closes the string opened at [start].
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UntrustedJson.kt	utf8Text	method	internal		The UTF-8 text of [bytes], or null when they are not UTF-8.
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	BLOCK_BYTES	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	CHECKSUM	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	DECIMAL	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	DRIVE_PATH	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	GNU_MAGIC_AND_VERSION	constant	private		GNU tar's magic and version, one 8-byte field: read like ustar's, since its regular and directory entries agree.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	GNU_MAGIC_FIELD	constant	private		The magic and version fields read as one, as GNU writes them.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	Invalid.problem	constant	public	7	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	MAGIC	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	NAME	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	NEWLINE	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	NUL	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	OCTAL	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	OCTAL_RADIX	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	PAX_TYPE_EXTENDED	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	PAX_TYPE_GLOBAL	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	PREFIX	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	PaxOverrides	class	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	PaxRead	interface	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	PaxRead.Invalid	class	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	PaxRead.Read	class	public	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	Read.overrides	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	SIZE	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	SPACE	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	TOP_DIRECTORIES	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	TYPE	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	TYPE_DIRECTORY	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	TYPE_FILE	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	TYPE_FILE_OLD	constant	private		Pre-POSIX archives mark a regular file with a NUL type.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	USTAR_MAGIC	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	USTAR_VERSION	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	UstarField	class	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	UstarField.length	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	UstarField.offset	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	UstarParser	class	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	UstarParser.addParentDirectories	method	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	UstarParser.archive	constant	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	UstarParser.directory	method	private	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	UstarParser.directoryFolds	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	UstarParser.entry	method	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	UstarParser.file	method	private	5	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	UstarParser.fileByFold	constant	private		Paths folded to ASCII lower case: of the files, and of every directory (an entry's or a file's parent).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	UstarParser.files	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	UstarParser.headerProblem	method	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	UstarParser.parse	method	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	UstarParser.typed	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	VERSION	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	checksum	method	private	3	The header checksum: the byte sum with the checksum field read as eight spaces.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	directoryPathProblem	method	private	2	`sources`, `ir`, or a directory a portable bundle path may hold.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	entryPathProblem	method	private	3	The unsafe paths, named before the portable rule so the refusal says what makes them unsafe.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	filePathProblem	method	private	2	The manifest, or a portable bundle path.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	headerPath	method	private	2	GNU headers hold times where ustar holds the prefix: their path is the name field only.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	octal	method	private	3	Octal digits, with the leading and trailing spaces and NULs tar writers leave; base-256 sizes are refused.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	padded	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	parentPaths	method	private	3	`a`, `a/b` for `a/b/c`.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	paxOverrides	method	private	2	A pax extended header's records, `<length> <key>=<value>\n`: `path` and `size` are read, the others ignored.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	text	method	private	7	A field's text up to its first NUL; a byte that is not UTF-8 reads as U+FFFD, which no bundle path holds.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/UstarParser.kt	unsafePath	method	private	5	

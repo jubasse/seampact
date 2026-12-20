@@ -1,0 +1,29 @@
+dir	crates/gen-api-platform/src/convention		
+file	crates/gen-api-platform/src/convention/operation_switches.rs	The switches every contract operation sets on its API Platform operation (`OperationSwitches.php`), which turn off API Platform's own req...
+sym	crates/gen-api-platform/src/convention/operation_switches.rs	EXTRA_PROPERTIES	constant	pub(crate)		Without negotiation the request format is `html`, and API Platform's Swagger UI would replace the operation.
+sym	crates/gen-api-platform/src/convention/operation_switches.rs	OPERATION_CLASSES	constant	private		The API Platform operation class of each contract method.
+sym	crates/gen-api-platform/src/convention/operation_switches.rs	OPERATION_DEFAULT	constant	pub(crate)		The route default that carries the contract operation's id.
+sym	crates/gen-api-platform/src/convention/operation_switches.rs	OperationSwitch	struct	pub(crate)		One named argument of an API Platform operation and its value.
+sym	crates/gen-api-platform/src/convention/operation_switches.rs	SWITCHES	constant	pub(crate)		The switches, in the order the operation writes them.
+sym	crates/gen-api-platform/src/convention/operation_switches.rs	operation_class	function	pub(crate)		The API Platform operation class of the contract method `method`, `None` for a method API Platform has no operation for.
+file	crates/gen-api-platform/src/convention/resource_names.rs	The names of a resource and of a processor (`ApiPlatformPlacement.php`): the resource is named after its endpoints interface, the process...
+sym	crates/gen-api-platform/src/convention/resource_names.rs	ENDPOINTS_SUFFIX	constant	private		
+sym	crates/gen-api-platform/src/convention/resource_names.rs	INPUT_SUFFIX	constant	private		
+sym	crates/gen-api-platform/src/convention/resource_names.rs	SUCCESS_STATUSES	constant	private		
+sym	crates/gen-api-platform/src/convention/resource_names.rs	processor_name	function	pub(crate)		The name of the processor of an operation whose input class is `input_class`: its short name without `Input`.
+sym	crates/gen-api-platform/src/convention/resource_names.rs	resource_group_name	function	pub(crate)		The name of the resource of the endpoints interface `endpoints`: its short name without `Endpoints`.
+sym	crates/gen-api-platform/src/convention/resource_names.rs	resource_short_name	function	pub(crate)		The API Platform short name of the resource of `endpoints` that serves `operations`: the schema the body of the first success response na...
+sym	crates/gen-api-platform/src/convention/resource_names.rs	without_suffix	function	private	3	
+file	crates/gen-api-platform/src/convention/resource_plan.rs	The operations of one resource as the resource writes them (`ResourceFile.php`): each with its API Platform operation class, its route na...
+sym	crates/gen-api-platform/src/convention/resource_plan.rs	PATH_SEPARATOR	constant	private		
+sym	crates/gen-api-platform/src/convention/resource_plan.rs	ResourceOperation	struct	pub(crate)		One operation of a resource.
+sym	crates/gen-api-platform/src/convention/resource_plan.rs	placeholders_of	function	private	2	
+sym	crates/gen-api-platform/src/convention/resource_plan.rs	plan_resource_operations	function	pub(crate)		The operations of one resource, in the order given; an operation with no route in `routes` (its path was refused) is left out.
+file	crates/gen-api-platform/src/convention/services.rs	The services API Platform's bundle registers and the tags it reads (`ApiPlatformFlavour.php`).
+sym	crates/gen-api-platform/src/convention/services.rs	HOOK_TAG_PREFIX	constant	pub(crate)		The start of every hook tag, `TAG_PREFIX` of the Symfony runtime's `Hooks`.
+sym	crates/gen-api-platform/src/convention/services.rs	INPUT_RULES_TAG_SUFFIX	constant	pub(crate)	2	The end of the tag of the app's input rules, `INPUT_RULES_TAG_SUFFIX` of the runtime.
+sym	crates/gen-api-platform/src/convention/services.rs	MAIN_PROCESSOR	constant	pub(crate)		The service id of API Platform's main state processor, which the reply decorator decorates.
+sym	crates/gen-api-platform/src/convention/services.rs	OWN_ROUTE_CONTROLLERS	constant	pub(crate)		The controllers of API Platform's own routes (documentation, entrypoint, errors, context), which are framework routes.
+sym	crates/gen-api-platform/src/convention/services.rs	PLACEMENT_NAMESPACE_SEGMENT	constant	pub(crate)		The namespace segment the API Platform classes sit under, beside the Symfony placement's.
+sym	crates/gen-api-platform/src/convention/services.rs	PROCESSOR_TAG	constant	pub(crate)		The tag API Platform finds a state processor by.
+sym	crates/gen-api-platform/src/convention/services.rs	REPLY_DECORATION_PRIORITY	constant	pub(crate)		Between API Platform's write step (100) and its serialize step (200), where its object-mapper processor sits at 150.

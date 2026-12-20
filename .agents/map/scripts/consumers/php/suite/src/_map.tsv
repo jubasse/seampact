@@ -1,0 +1,96 @@
+dir	scripts/consumers/php/suite/src		
+file	scripts/consumers/php/suite/src/BootVariant.php	
+sym	scripts/consumers/php/suite/src/BootVariant.php	BootVariant	class	public		The boot variant a boot case starts the app with (`SEAMPACT_SUITE_BOOT_VARIANT`, ADR 0015 "Boot tests"); unset, the app boots as configured.
+sym	scripts/consumers/php/suite/src/BootVariant.php	BootVariant.__construct	method	private		
+sym	scripts/consumers/php/suite/src/BootVariant.php	BootVariant.current	method	public	5	
+sym	scripts/consumers/php/suite/src/BootVariant.php	BootVariant.is	method	public		
+sym	scripts/consumers/php/suite/src/BootVariant.php	BootVariant.leavesOutAuthenticateHook	method	public		Whether the app registers no authenticate hook for the identity `user`.
+sym	scripts/consumers/php/suite/src/BootVariant.php	BootVariant.leavesOutHealthHandler	method	public		Whether the app binds no handler for the `health` operation: missing, or filtered out of the generated code.
+sym	scripts/consumers/php/suite/src/BootVariant.php	BootVariant.mountsUnderMismatchedPrefix	method	public		Whether the app serves the `tasks` api under `MISMATCHED_MOUNT`.
+sym	scripts/consumers/php/suite/src/BootVariant.php	BootVariant.servesPatternedRoute	method	public		
+sym	scripts/consumers/php/suite/src/BootVariant.php	BootVariant.servesUnlistedRoute	method	public		Whether the app serves `GET /v1/unlisted`: under each variant that checks that route.
+file	scripts/consumers/php/suite/src/Credentials.php	
+sym	scripts/consumers/php/suite/src/Credentials.php	Credentials	class	public		The suite's shared credentials (`credentials.json`, the file the suite sends them from).
+sym	scripts/consumers/php/suite/src/Credentials.php	Credentials.__construct	method	private		
+sym	scripts/consumers/php/suite/src/Credentials.php	Credentials.all	method	private	3	
+sym	scripts/consumers/php/suite/src/Credentials.php	Credentials.number	method	public		
+sym	scripts/consumers/php/suite/src/Credentials.php	Credentials.text	method	public		
+file	scripts/consumers/php/suite/src/DecisionPurpose.php	
+sym	scripts/consumers/php/suite/src/DecisionPurpose.php	DecisionPurpose	class	public		The purpose of a decide request as the loaded script names it.
+sym	scripts/consumers/php/suite/src/DecisionPurpose.php	DecisionPurpose.__construct	method	private		
+sym	scripts/consumers/php/suite/src/DecisionPurpose.php	DecisionPurpose.name	method	public		
+file	scripts/consumers/php/suite/src/FileIdempotencyStore.php	
+sym	scripts/consumers/php/suite/src/FileIdempotencyStore.php	FileIdempotencyStore	class	public		The app's idempotency store for the suite: one file beside the suite's control state, since each request of PHP's built-in server starts ...
+sym	scripts/consumers/php/suite/src/FileIdempotencyStore.php	FileIdempotencyStore.abandon	method	public		
+sym	scripts/consumers/php/suite/src/FileIdempotencyStore.php	FileIdempotencyStore.begin	method	public		
+sym	scripts/consumers/php/suite/src/FileIdempotencyStore.php	FileIdempotencyStore.changed	method	private	4	Runs `$change` on the entries under an exclusive lock and writes what it returns.
+sym	scripts/consumers/php/suite/src/FileIdempotencyStore.php	FileIdempotencyStore.complete	method	public		
+sym	scripts/consumers/php/suite/src/FileIdempotencyStore.php	FileIdempotencyStore.nowMs	method	private	2	
+sym	scripts/consumers/php/suite/src/FileIdempotencyStore.php	FileIdempotencyStore.storedOf	method	private	2	
+file	scripts/consumers/php/suite/src/SampleData.php	
+sym	scripts/consumers/php/suite/src/SampleData.php	SampleData	class	public		The values the handlers answer without a script, and the scripted bodies read into the generated types.
+sym	scripts/consumers/php/suite/src/SampleData.php	SampleData.__construct	method	private		
+sym	scripts/consumers/php/suite/src/SampleData.php	SampleData.channel	method	public	3	
+sym	scripts/consumers/php/suite/src/SampleData.php	SampleData.channelOf	method	public		
+sym	scripts/consumers/php/suite/src/SampleData.php	SampleData.draft	method	public		
+sym	scripts/consumers/php/suite/src/SampleData.php	SampleData.listedTasks	method	public		The tasks a listTasks call answers: with no state filter the one new task; else the sample tasks whose state is one of `$states`, in seed...
+sym	scripts/consumers/php/suite/src/SampleData.php	SampleData.loadedChannel	method	public		The channel the scope resolver loaded, as the handler of a channel operation reads it with its caller's id: the consumer proves the princ...
+sym	scripts/consumers/php/suite/src/SampleData.php	SampleData.note	method	public		
+sym	scripts/consumers/php/suite/src/SampleData.php	SampleData.relayedTask	method	public		The task a service's relayed write creates, as the `tasksServiceWrites` api types it.
+sym	scripts/consumers/php/suite/src/SampleData.php	SampleData.searchResultOf	method	public		A search's scripted result: its tasks, and its total when the script gives one.
+sym	scripts/consumers/php/suite/src/SampleData.php	SampleData.serviceTask	method	public		
+sym	scripts/consumers/php/suite/src/SampleData.php	SampleData.serviceTaskOf	method	public		
+sym	scripts/consumers/php/suite/src/SampleData.php	SampleData.task	method	public		
+sym	scripts/consumers/php/suite/src/SampleData.php	SampleData.taskOf	method	public	2	
+sym	scripts/consumers/php/suite/src/SampleData.php	SampleData.taskTableOf	method	public		A batch read's id-keyed table of scripted tasks.
+sym	scripts/consumers/php/suite/src/SampleData.php	SampleData.text	method	public	7	
+file	scripts/consumers/php/suite/src/ScriptedAnswers.php	
+sym	scripts/consumers/php/suite/src/ScriptedAnswers.php	ScriptedAnswers	class	public		What a handler answers in place of its own result when the loaded script says so: its declared success built from the script's body, one ...
+sym	scripts/consumers/php/suite/src/ScriptedAnswers.php	ScriptedAnswers.__construct	method	private		
+sym	scripts/consumers/php/suite/src/ScriptedAnswers.php	ScriptedAnswers.answer	method	public	2	
+file	scripts/consumers/php/suite/src/ScriptedReply.php	
+sym	scripts/consumers/php/suite/src/ScriptedReply.php	ScriptedReply	class	public		A scripted reply the result type cannot hold, which each app writes itself through its framework's exception handling, from the status, h...
+sym	scripts/consumers/php/suite/src/ScriptedReply.php	ScriptedReply.__construct	method	public		
+sym	scripts/consumers/php/suite/src/ScriptedReply.php	ScriptedReply.body	method	public	2	
+sym	scripts/consumers/php/suite/src/ScriptedReply.php	ScriptedReply.headers	method	public	2	
+sym	scripts/consumers/php/suite/src/ScriptedReply.php	ScriptedReply.status	method	public	2	
+file	scripts/consumers/php/suite/src/ServiceTokens.php	
+sym	scripts/consumers/php/suite/src/ServiceTokens.php	ServiceTokens	class	public		The `tasksService` api's fixed service JWTs: each names the service it stands for, accepted as is.
+sym	scripts/consumers/php/suite/src/ServiceTokens.php	ServiceTokens.__construct	method	private		
+sym	scripts/consumers/php/suite/src/ServiceTokens.php	ServiceTokens.serviceNameOf	method	public		The service a token names, null for any other token.
+file	scripts/consumers/php/suite/src/StripeSignature.php	
+sym	scripts/consumers/php/suite/src/StripeSignature.php	StripeSignature	class	public		The `stripe` identity's check: `seampact/signed-webhooks` verifies the signature over the raw body with the suite's `stripeSecret`, the o...
+sym	scripts/consumers/php/suite/src/StripeSignature.php	StripeSignature.secretsFor	method	public		
+sym	scripts/consumers/php/suite/src/StripeSignature.php	StripeSignature.verified	method	public	2	
+file	scripts/consumers/php/suite/src/SuiteControl.php	
+sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl	class	public		The sample app's side of the suite's control routes (ADR 0015 "The shared black-box HTTP suite"): the script a case loads, the hook calls...
+sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl.__construct	method	private		
+sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl.decode	method	private	3	
+sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl.denialCode	method	private	3	
+sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl.hookCalls	method	public	2	
+sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl.isHeld	method	public		Whether the script holds the operation's handler until a script that does not is loaded.
+sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl.load	method	public		Loads the JSON `$body` as the script and empties the records, or names why it is not one.
+sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl.locked	method	private	3	
+sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl.logLines	method	public	2	
+sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl.read	method	private	9	
+sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl.recordHookCall	method	public		Records a hook call, and the bucket a decide call received, its key digest left out.
+sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl.recordedBucket	method	private	2	
+sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl.scriptList	method	private	2	
+sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl.scriptedAnswer	method	public		The answer the script gives an operation's handler in place of its own.
+sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl.scriptedDecision	method	public		The denial code the script gives a decide call of `$name` for `$purpose` (`route`, `field`, `sortKey`).
+sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl.scriptedScopeDenial	method	public		
+sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl.throwScriptedHookFailure	method	public		Throws the exception the script gives the hook double named `$hook`, if any, in place of its answer.
+sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl.update	method	private	4	
+sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl.waitForRelease	method	public		Records the hold, then waits until the operation is released or the hold limit has passed.
+sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl.writeLogLine	method	public		
+file	scripts/consumers/php/suite/src/SuiteFiles.php	
+sym	scripts/consumers/php/suite/src/SuiteFiles.php	SuiteFiles	class	public		The files the suite doubles read and write, given by the app at boot since the framework knows where they live; the idempotency store's f...
+sym	scripts/consumers/php/suite/src/SuiteFiles.php	SuiteFiles.__construct	method	private		
+sym	scripts/consumers/php/suite/src/SuiteFiles.php	SuiteFiles.configure	method	public		
+sym	scripts/consumers/php/suite/src/SuiteFiles.php	SuiteFiles.controlStatePath	method	public		
+sym	scripts/consumers/php/suite/src/SuiteFiles.php	SuiteFiles.credentialsPath	method	public		
+sym	scripts/consumers/php/suite/src/SuiteFiles.php	SuiteFiles.idempotencyStorePath	method	public		
+file	scripts/consumers/php/suite/src/UserTokens.php	
+sym	scripts/consumers/php/suite/src/UserTokens.php	UserTokens	class	public		The user ids of the credentials' user tokens, which every api's `user` identity double reads.
+sym	scripts/consumers/php/suite/src/UserTokens.php	UserTokens.__construct	method	private		
+sym	scripts/consumers/php/suite/src/UserTokens.php	UserTokens.userIdOf	method	public		The user a token stands for, null for any other token.

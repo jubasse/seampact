@@ -1,0 +1,55 @@
+dir	crates/family-typescript/src		The TypeScript printing basics two or more generator fami...
+file	crates/family-typescript/src/api_index.rs	The api's `index.ts`: one re-export line per module.
+sym	crates/family-typescript/src/api_index.rs	INDEX_FILE	constant	private		The file the specifiers are relative to.
+sym	crates/family-typescript/src/api_index.rs	IndexedModule	enum	pub		A module the api index re-exports: all of it flat, all of it under a namespace, or a listed set of names.
+sym	crates/family-typescript/src/api_index.rs	api_index_source	function	pub		The source of an api's `index.ts`, its relative imports named in `style`.
+sym	crates/family-typescript/src/api_index.rs	index_line	function	private	2	
+sym	crates/family-typescript/src/api_index.rs	specifier_literal	function	private	3	
+file	crates/family-typescript/src/import_statement.rs	An `import` line whose specifier is written as a string literal.
+sym	crates/family-typescript/src/import_statement.rs	ImportClause	enum	pub		What an `import` line brings in.
+sym	crates/family-typescript/src/import_statement.rs	import_statement	function	pub		The `import` line of `clause` from `specifier`, ended by `;`.
+file	crates/family-typescript/src/jsdoc_text.rs	Free text written inside a `/** ...
+sym	crates/family-typescript/src/jsdoc_text.rs	jsdoc_text	function	pub		`text` safe inside a `JSDoc` comment: `*/` becomes `*\/`, so the text cannot close the comment.
+file	crates/family-typescript/src/json_texts.rs	A JSON array of texts, as a generator writes a list of names into the code it prints.
+sym	crates/family-typescript/src/json_texts.rs	texts	function	pub	3	A JSON array of the texts in `items`.
+file	crates/family-typescript/src/lib.rs	The TypeScript printing basics two or more generator families share.
+sym	crates/family-typescript/src/lib.rs	api_index	module	private		
+sym	crates/family-typescript/src/lib.rs	import_statement	module	private		
+sym	crates/family-typescript/src/lib.rs	jsdoc_text	module	private		
+sym	crates/family-typescript/src/lib.rs	json_texts	module	private		
+sym	crates/family-typescript/src/lib.rs	module_layout	module	private		
+sym	crates/family-typescript/src/lib.rs	module_specifier_literal	module	private		
+sym	crates/family-typescript/src/lib.rs	planned_names	module	private		
+sym	crates/family-typescript/src/lib.rs	property_key	module	private		
+sym	crates/family-typescript/src/lib.rs	refusal_code	module	pub		
+sym	crates/family-typescript/src/lib.rs	string_literal	module	private		
+sym	crates/family-typescript/src/lib.rs	union_type	module	private		
+file	crates/family-typescript/src/module_layout.rs	The file layout every TypeScript generator shares: the extension, the index and a module's file.
+sym	crates/family-typescript/src/module_layout.rs	INDEX_MODULE	constant	pub		The api's index module.
+sym	crates/family-typescript/src/module_layout.rs	MODULE_EXTENSION	constant	pub		The extension of every generated module.
+sym	crates/family-typescript/src/module_layout.rs	module_file	function	pub		The file of `module`, its `source` ended by a newline.
+sym	crates/family-typescript/src/module_layout.rs	module_path	function	pub		The path of the file `module` is written to, relative to the output root.
+sym	crates/family-typescript/src/module_layout.rs	whole_module	function	pub		The index entry that re-exports every export of `module`, flat.
+file	crates/family-typescript/src/module_specifier_literal.rs	A module specifier as a JavaScript string literal.
+sym	crates/family-typescript/src/module_specifier_literal.rs	module_specifier_literal	function	pub		`specifier` as a quoted string literal of an `import` or `export` line: its JSON string text, which is a valid JavaScript string literal ...
+file	crates/family-typescript/src/planned_names.rs	Planned names: a layout's lookups, the TypeScript type name of a declared name, and the export names of one module.
+sym	crates/family-typescript/src/planned_names.rs	ExportNames	struct	pub		The names one module exports; a second export of one name is refused, naming both members.
+sym	crates/family-typescript/src/planned_names.rs	ExportNames.claim	method	pub		Claims `export_name` for the member at `location`, or refuses it when another member has it.
+sym	crates/family-typescript/src/planned_names.rs	ExportNames.new	method	pub	2	No name claimed yet in `module`.
+sym	crates/family-typescript/src/planned_names.rs	declared_type_identifier	function	pub		The TypeScript type name of a declared name (ADR 0007); an unknown role is refused at `location` and gives an empty name.
+sym	crates/family-typescript/src/planned_names.rs	operation_identifier	function	pub		The name of an operation's method, decorator and handler member (ADR 0007 `operation` role).
+file	crates/family-typescript/src/property_key.rs	A wire name as an object key.
+sym	crates/family-typescript/src/property_key.rs	PROTOTYPE_KEY	constant	private		The wire name that, as a plain key, would set the prototype of an object literal.
+sym	crates/family-typescript/src/property_key.rs	is_identifier_name	function	private	2	`^[A-Za-z_$][A-Za-z0-9_$]*$`: ASCII only, as the TypeScript's pattern.
+sym	crates/family-typescript/src/property_key.rs	property_key	function	pub		`wire_name` as an object key: bare when it is an identifier name, quoted otherwise, and computed for `__proto__`.
+sym	crates/family-typescript/src/property_key.rs	quoted	function	private	4	
+file	crates/family-typescript/src/refusal_code.rs	The literal refusal codes of the TypeScript printing basics, one `const` each, and their list.
+sym	crates/family-typescript/src/refusal_code.rs	ALL	constant	pub		Every code of this module, in declaration order.
+sym	crates/family-typescript/src/refusal_code.rs	EXPORT_NAME_DUPLICATE	constant	pub		A second export of one name in one module.
+file	crates/family-typescript/src/string_literal.rs	A text as a TypeScript string literal.
+sym	crates/family-typescript/src/string_literal.rs	string_literal	function	pub		`text` as a quoted TypeScript string literal: its JSON string text, which is a valid JavaScript string literal whatever the text holds.
+file	crates/family-typescript/src/union_type.rs	A TypeScript union type of printed members, `never` when it has none.
+sym	crates/family-typescript/src/union_type.rs	NEVER_TYPE	constant	pub		The type with no value: an empty union.
+sym	crates/family-typescript/src/union_type.rs	UNION_SEPARATOR	constant	private		The separator of a union's members.
+sym	crates/family-typescript/src/union_type.rs	literal_union	function	pub		The union of the string literal types of `values`, or [`NEVER_TYPE`] when there is none.
+sym	crates/family-typescript/src/union_type.rs	union_or_never	function	pub		The union of `members`, each already a printed type, or [`NEVER_TYPE`] when there is none.

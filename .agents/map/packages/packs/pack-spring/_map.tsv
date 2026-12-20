@@ -1,0 +1,3 @@
+dir	packages/packs/pack-spring	@seampact/pack-spring	Seampact convention pack that gives an API Spring Data's ...
+file	packages/packs/pack-spring/README.md	Seampact convention pack that gives an API Spring Data's Page as its paging style.
+doc	packages/packs/pack-spring/README.md	#	@seampact/pack-spring		pack-spring

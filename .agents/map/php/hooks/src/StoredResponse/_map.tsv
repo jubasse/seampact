@@ -1,0 +1,5 @@
+dir	php/hooks/src/StoredResponse		
+file	php/hooks/src/StoredResponse/Header.php	
+sym	php/hooks/src/StoredResponse/Header.php	Header	class	public		One header of a stored response; its value never reaches a debug dump.
+sym	php/hooks/src/StoredResponse/Header.php	Header.__construct	method	public		
+sym	php/hooks/src/StoredResponse/Header.php	Header.__debugInfo	method	public		

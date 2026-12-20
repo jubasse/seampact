@@ -1,0 +1,275 @@
+dir	scripts/rust		The trace check of the Rust port: every function of the T...
+file	scripts/rust/README.md	The trace check of the Rust port: every function of the TypeScript files a crate ports has a line in its trace.tsv.
+file	scripts/rust/family-coverage.ts	The per-function size of the generator families (layer 3.4), cut into port briefs of about `BRIEF_LINES` lines.
+sym	scripts/rust/family-coverage.ts	CORE	constant	private		
+sym	scripts/rust/family-coverage.ts	FAMILY_CRATES	constant	export		The crate split of the design note, section 4, in the family order of section 1.
+sym	scripts/rust/family-coverage.ts	FamilyCrateSpec	interface	export		
+sym	scripts/rust/family-coverage.ts	LITERAL_CODE	constant	private		
+sym	scripts/rust/family-coverage.ts	NATIVE_FAMILIES	constant	export		The code-model phase of the design note, section 1, in its order.
+sym	scripts/rust/family-coverage.ts	NATIVE_TABLE	constant	private		
+sym	scripts/rust/family-coverage.ts	NOT_GENERATOR_PATHS	constant	private		A runtime package the generated code imports stays in its language, and a native CLI entry point is a launcher (layer 3.5); only the gene...
+sym	scripts/rust/family-coverage.ts	NativeCut	alias	export		A file's role and the brief that ports it; `skip` for a planning twin ported once from PHP, `-` for none.
+sym	scripts/rust/family-coverage.ts	NativeFamilySpec	interface	export		A family written in PHP, Python or Kotlin: no TypeScript function ranges, so its table lists files.
+sym	scripts/rust/family-coverage.ts	NativeRole	alias	export		Where a native file's code goes (code-model.md section 5): the shared planning of `seampact-plan`, the api-declarations builder or the la...
+sym	scripts/rust/family-coverage.ts	PACKAGES	constant	private		
+sym	scripts/rust/family-coverage.ts	PYTHON_CODEGEN	constant	private		
+sym	scripts/rust/family-coverage.ts	SPRING	constant	private		
+sym	scripts/rust/family-coverage.ts	THROW_SITE	constant	private		
+sym	scripts/rust/family-coverage.ts	cutOf	function	private		Each name of `names`, prefixed, with one cut.
+sym	scripts/rust/family-coverage.ts	familyFaultsOf	function	export		The `throw new Error` sites and the distinct literal `code:` strings of a crate's files.
+sym	scripts/rust/family-coverage.ts	familyFilesOf	function	export		
+sym	scripts/rust/family-coverage.ts	familyRecords	function	private		What each family case reached, one record per case.
+sym	scripts/rust/family-coverage.ts	familySourceFileOf	function	private		The file a script path counts as, relative to `packages/`; a test file or a path outside it is left out.
+sym	scripts/rust/family-coverage.ts	familyUnitsOf	function	export		
+sym	scripts/rust/family-coverage.ts	filesOf	function	private		
+sym	scripts/rust/family-coverage.ts	isGeneratorFile	function	private		
+sym	scripts/rust/family-coverage.ts	isPortedSource	function	private		
+sym	scripts/rust/family-coverage.ts	main	function	private	2	
+sym	scripts/rust/family-coverage.ts	nativeFilesOf	function	export		The files of a native family, relative to their directory, sorted.
+sym	scripts/rust/family-coverage.ts	nativeTable	function	export		The text of `native.tsv`: each native file, its non-blank lines, its role and its brief.
+file	scripts/rust/generator-coverage.ts	The per-function coverage of the generator layer (writer, target contract, planning, generate and check) over the oracle's CLI cases, cut...
+sym	scripts/rust/generator-coverage.ts	CLI	constant	private	4	
+sym	scripts/rust/generator-coverage.ts	CODEGEN_CORE	constant	private		
+sym	scripts/rust/generator-coverage.ts	COMMANDS	constant	private		
+sym	scripts/rust/generator-coverage.ts	CONFIG	constant	private		
+sym	scripts/rust/generator-coverage.ts	GENERATOR_CRATES	constant	export		The crate split of the design note, section 3; sources in the order a brief takes unreached functions.
+sym	scripts/rust/generator-coverage.ts	OUTPUT_DIRECTORY	constant	private		
+sym	scripts/rust/generator-coverage.ts	main	function	private		
+file	scripts/rust/member-rows-rust.ts	Writes `crates/diff-table/src/ir_definition.rs` and `member_rows_data.rs` from `MEMBER_ROWS` of the diff's table.
+sym	scripts/rust/member-rows-rust.ts	CRATE_SOURCES	constant	private		
+sym	scripts/rust/member-rows-rust.ts	Row	alias	private		
+sym	scripts/rust/member-rows-rust.ts	dataSource	function	private		
+sym	scripts/rust/member-rows-rust.ts	definitionEnumSource	function	private		
+sym	scripts/rust/member-rows-rust.ts	definitionVariant	function	private		`ContractIR` is `ContractIr` in Rust.
+sym	scripts/rust/member-rows-rust.ts	pascalCase	function	private		
+sym	scripts/rust/member-rows-rust.ts	rowSource	function	private		
+file	scripts/rust/native-brace-scan.ts	
+sym	scripts/rust/native-brace-scan.ts	BLOCK_CONTEXT	constant	private		
+sym	scripts/rust/native-brace-scan.ts	BlockDeclaration	alias	private		
+sym	scripts/rust/native-brace-scan.ts	CLOSE_BRACE	constant	private		
+sym	scripts/rust/native-brace-scan.ts	Context	alias	private		
+sym	scripts/rust/native-brace-scan.ts	Declaration	alias	export		What a language's reader finds at a token: a type, a namespace block or a function.
+sym	scripts/rust/native-brace-scan.ts	DeclarationReader	alias	export		Reads the declaration that starts at `tokens[index]`, or nothing when no declaration starts there.
+sym	scripts/rust/native-brace-scan.ts	FunctionBody	alias	export		Where the body of a function is: a block opened by the `{` at `index`, an expression ending at a token, or none.
+sym	scripts/rust/native-brace-scan.ts	FunctionDeclaration	alias	private		
+sym	scripts/rust/native-brace-scan.ts	NAME_SEPARATOR	constant	private		
+sym	scripts/rust/native-brace-scan.ts	OPEN_BRACE	constant	private		
+sym	scripts/rust/native-brace-scan.ts	TOKEN_PATTERN	constant	private		
+sym	scripts/rust/native-brace-scan.ts	Token	interface	export		A word, a number or one punctuation mark of a masked source, with its 1-based line.
+sym	scripts/rust/native-brace-scan.ts	closeContext	function	private	2	
+sym	scripts/rust/native-brace-scan.ts	contextOfBlockDeclaration	function	private	2	
+sym	scripts/rust/native-brace-scan.ts	indexOfClosingParenthesis	function	export		The index of the `)` that closes the `(` at `openIndex`, or the last index when none does.
+sym	scripts/rust/native-brace-scan.ts	isTypeOrNamespace	function	private	2	
+sym	scripts/rust/native-brace-scan.ts	scanBraceFunctions	function	export		Walks the declarations of a masked source and lists the functions that sit at the top level or in a type.
+sym	scripts/rust/native-brace-scan.ts	startFunction	function	private	2	Lists the function when it is not nested in another function or block; returns the index to resume at.
+sym	scripts/rust/native-brace-scan.ts	textAt	function	export		
+sym	scripts/rust/native-brace-scan.ts	tokenize	function	export		
+file	scripts/rust/native-function-ranges.ts	
+sym	scripts/rust/native-function-ranges.ts	mergeSameNames	function	export		Overloads and accessors of one name are one function spanning all of them, as the TypeScript listing has it.
+file	scripts/rust/native-functions.ts	
+sym	scripts/rust/native-functions.ts	LISTERS	constant	private		
+sym	scripts/rust/native-functions.ts	listNativeFunctionRanges	function	export		The functions of a PHP, Python or Kotlin file with the lines of each, named like the TypeScript listing names them (`name`, `Owner.member...
+file	scripts/rust/native-kotlin.ts	
+sym	scripts/rust/native-kotlin.ts	CLOSERS	constant	private		
+sym	scripts/rust/native-kotlin.ts	CONSTRUCTOR_NAME	constant	private		
+sym	scripts/rust/native-kotlin.ts	EXPRESSION_CONTINUES_AFTER	constant	private		An expression body goes on over a line break after one of these, or before one of the others.
+sym	scripts/rust/native-kotlin.ts	EXPRESSION_CONTINUES_BEFORE	constant	private		
+sym	scripts/rust/native-kotlin.ts	HEADER_CONTINUES_AFTER	constant	private		A header goes on over a line break after one of these, or before one of the others.
+sym	scripts/rust/native-kotlin.ts	HEADER_CONTINUES_BEFORE	constant	private		
+sym	scripts/rust/native-kotlin.ts	IDENTIFIER	constant	private		
+sym	scripts/rust/native-kotlin.ts	MODIFIERS	constant	private		
+sym	scripts/rust/native-kotlin.ts	OPENERS	constant	private		
+sym	scripts/rust/native-kotlin.ts	TYPE_KEYWORDS	constant	private		
+sym	scripts/rust/native-kotlin.ts	endsHeader	function	private	2	
+sym	scripts/rust/native-kotlin.ts	expressionContinues	function	private	2	
+sym	scripts/rust/native-kotlin.ts	indexAfterModifiers	function	private	3	
+sym	scripts/rust/native-kotlin.ts	indexAfterTypeParameters	function	private	2	
+sym	scripts/rust/native-kotlin.ts	listKotlinFunctionRanges	function	export		The functions of a Kotlin file, named like the TypeScript listing names them: `name` for a top-level function, `Owner.name` for a member ...
+sym	scripts/rust/native-kotlin.ts	qualifiedNameParts	function	private	2	`List<T>.map` is the parts `List` and `map`: the type arguments of a receiver are dropped.
+sym	scripts/rust/native-kotlin.ts	readBody	function	private	4	The body after the parameters of a function or the name of a type: a block, an `=` expression, or none.
+sym	scripts/rust/native-kotlin.ts	readExpressionBody	function	private	2	
+sym	scripts/rust/native-kotlin.ts	readFunction	function	private	2	
+sym	scripts/rust/native-kotlin.ts	readKotlinDeclaration	constant	private	2	
+sym	scripts/rust/native-kotlin.ts	readSecondaryConstructor	function	private	2	
+sym	scripts/rust/native-kotlin.ts	readType	function	private	2	
+file	scripts/rust/native-php.ts	
+sym	scripts/rust/native-php.ts	IDENTIFIER	constant	private		
+sym	scripts/rust/native-php.ts	MEMBER_ACCESS	constant	private		
+sym	scripts/rust/native-php.ts	MODIFIERS	constant	private		
+sym	scripts/rust/native-php.ts	TYPE_KEYWORDS	constant	private		
+sym	scripts/rust/native-php.ts	indexAfterModifiers	function	private	2	
+sym	scripts/rust/native-php.ts	listPhpFunctionRanges	function	export		The functions of a PHP file, named like the TypeScript listing names them: `name` for a function declared at the top level or in a `names...
+sym	scripts/rust/native-php.ts	readBody	function	private	4	The body is the first `{` before a `;`; a method of an interface or an abstract one has the `;`.
+sym	scripts/rust/native-php.ts	readFunction	function	private	2	
+sym	scripts/rust/native-php.ts	readNamespace	function	private	2	
+sym	scripts/rust/native-php.ts	readPhpDeclaration	constant	private	2	
+sym	scripts/rust/native-php.ts	readType	function	private	2	
+file	scripts/rust/native-python.ts	
+sym	scripts/rust/native-python.ts	CLASS_DEFINITION	constant	private		
+sym	scripts/rust/native-python.ts	DECORATOR	constant	private		
+sym	scripts/rust/native-python.ts	DEFINITION	constant	private		
+sym	scripts/rust/native-python.ts	NAME_SEPARATOR	constant	private		
+sym	scripts/rust/native-python.ts	OpenBlock	interface	private		A `def` or a `class` still open while the scan goes down the file.
+sym	scripts/rust/native-python.ts	closeBlocks	function	private	3	
+sym	scripts/rust/native-python.ts	firstDecoratorLine	function	private	2	
+sym	scripts/rust/native-python.ts	lastContentLineBefore	function	private	3	The last line before `beforeLine` with code or a string, so a trailing comment or blank line is not the end.
+sym	scripts/rust/native-python.ts	listPythonFunctionRanges	function	export		The functions of a Python file, named like the TypeScript listing names them: `name` for a function at module level (also under an `if` o...
+sym	scripts/rust/native-python.ts	logicalLineNumbers	function	private	2	The 1-based numbers of the lines that start a statement: not blank, not inside brackets, not after a `\`.
+sym	scripts/rust/native-python.ts	openBlock	function	private	2	
+file	scripts/rust/native-source-mask.ts	Blanks the comments and the string contents of a PHP, Python or Kotlin source: every character of them becomes a space and every newline ...
+sym	scripts/rust/native-source-mask.ts	KOTLIN_TEMPLATE_OPEN	constant	private		
+sym	scripts/rust/native-source-mask.ts	NEWLINE	constant	private		
+sym	scripts/rust/native-source-mask.ts	PHP_HEREDOC_OPEN	constant	private		
+sym	scripts/rust/native-source-mask.ts	PHP_OPEN_TAG	constant	private		
+sym	scripts/rust/native-source-mask.ts	SPACE	constant	private		
+sym	scripts/rust/native-source-mask.ts	blank	function	private		
+sym	scripts/rust/native-source-mask.ts	endOfBracedExpression	function	private	2	The index after the `}` that closes the `{` at `start`, strings inside it skipped by `endOfString`.
+sym	scripts/rust/native-source-mask.ts	endOfEscapedString	function	private		The index after the closing `quote` of a string opened at `start`, honouring backslash escapes.
+sym	scripts/rust/native-source-mask.ts	endOfKotlinBlockComment	function	private	2	Kotlin block comments nest.
+sym	scripts/rust/native-source-mask.ts	endOfKotlinCharacter	function	private	2	
+sym	scripts/rust/native-source-mask.ts	endOfKotlinQuoted	function	private	2	
+sym	scripts/rust/native-source-mask.ts	endOfKotlinSkippedText	function	private	2	
+sym	scripts/rust/native-source-mask.ts	endOfKotlinString	function	private	2	
+sym	scripts/rust/native-source-mask.ts	endOfLine	function	private		
+sym	scripts/rust/native-source-mask.ts	endOfPhpHeredoc	function	private	2	
+sym	scripts/rust/native-source-mask.ts	endOfPhpInterpolatedString	function	private	2	`{$name["key"]}` inside a double-quoted string may hold quotes of its own.
+sym	scripts/rust/native-source-mask.ts	endOfPhpLineComment	function	private	2	A line comment ends at the line end or at a closing tag, whichever comes first.
+sym	scripts/rust/native-source-mask.ts	endOfPhpSkippedText	function	private	2	The index after the comment, string or heredoc starting at `index`, or `index` when it starts none.
+sym	scripts/rust/native-source-mask.ts	endOfPhpString	function	private	2	
+sym	scripts/rust/native-source-mask.ts	endOfPythonString	function	private	2	A triple-quoted string (a docstring too) runs over lines; a single-quoted one stops at its line end.
+sym	scripts/rust/native-source-mask.ts	maskKotlin	function	export		
+sym	scripts/rust/native-source-mask.ts	maskPhp	function	export		
+sym	scripts/rust/native-source-mask.ts	maskPython	function	export		
+file	scripts/rust/pass-coverage.ts	The per-function coverage of the pass halves and the stages before them over the fixtures, cut into port briefs.
+sym	scripts/rust/pass-coverage.ts	BRIEF_LINES	constant	export		About the TypeScript lines one brief ports, the lane size of PORTING.md.
+sym	scripts/rust/pass-coverage.ts	COMPILE	constant	private		
+sym	scripts/rust/pass-coverage.ts	COMPILER_SOURCES	constant	private		
+sym	scripts/rust/pass-coverage.ts	CRATES	constant	export		The crate split of the design note, section 1.
+sym	scripts/rust/pass-coverage.ts	Collected	interface	private		
+sym	scripts/rust/pass-coverage.ts	CoverageProbe	class	export		V8 precise coverage in this thread: an in-thread inspector session answers synchronously.
+sym	scripts/rust/pass-coverage.ts	CoverageProbe.#lineMapper	method	public	2	
+sym	scripts/rust/pass-coverage.ts	CoverageProbe.#post	method	public	6	
+sym	scripts/rust/pass-coverage.ts	CoverageProbe.#reachedIn	method	public	2	
+sym	scripts/rust/pass-coverage.ts	CoverageProbe.number	method	public	27	
+sym	scripts/rust/pass-coverage.ts	CoverageProbe.take	method	public	5	The functions of the sources reached since the last take; taking resets the counts.
+sym	scripts/rust/pass-coverage.ts	CoverageRow	interface	export		One row of a crate table.
+sym	scripts/rust/pass-coverage.ts	CrateCoverage	interface	export		A crate's table and the share of its pairs comparable after each brief.
+sym	scripts/rust/pass-coverage.ts	CrateSpec	interface	export		One table: a crate and the TypeScript functions it ports, with what its pairs are.
+sym	scripts/rust/pass-coverage.ts	FunctionUnit	interface	export		A TypeScript function as the trace names it, with the file it is in (relative to the sources root).
+sym	scripts/rust/pass-coverage.ts	HalfRecord	interface	private		One half run; a tree.schemas record also holds what the api's later halves reached through its service.
+sym	scripts/rust/pass-coverage.ts	INLINE_MAP_PREFIX	constant	private		
+sym	scripts/rust/pass-coverage.ts	OUTPUT_DIRECTORY	constant	private		
+sym	scripts/rust/pass-coverage.ts	PORTED_DIRECTORIES	constant	private		Directories of the compiler sources already ported in layer 1: their reach is no foreign helper.
+sym	scripts/rust/pass-coverage.ts	PR_RUST_LINES	constant	export		The top of the PR size rule (A47), in Rust lines: brief 1 holds the skeleton and as much as fits under it.
+sym	scripts/rust/pass-coverage.ts	Part	interface	private		
+sym	scripts/rust/pass-coverage.ts	Part.run	method	public	3	
+sym	scripts/rust/pass-coverage.ts	PipelineModule	interface	private		
+sym	scripts/rust/pass-coverage.ts	PipelineModule.compileWorkspace	method	public		
+sym	scripts/rust/pass-coverage.ts	PipelineModule.loadFsReader	method	public		
+sym	scripts/rust/pass-coverage.ts	PipelineModule.pipelineDefaultParts	method	public		
+sym	scripts/rust/pass-coverage.ts	RUST_LINES_PER_SIGNATURE	constant	export		Rust lines of one stubbed signature with its types, measured by the derive.wire skeleton spike (1,558 for 101).
+sym	scripts/rust/pass-coverage.ts	RUST_LINES_PER_TYPESCRIPT_LINE	constant	export		Rust code lines per TypeScript line, measured on the first port layer (17,093 for about 8,600).
+sym	scripts/rust/pass-coverage.ts	ReachedFunction	interface	export		
+sym	scripts/rust/pass-coverage.ts	SERVICE_DIRECTORY	constant	private		The directory the schema service runs in: its reach inside a later half is reach of the api's tree.schemas pair, which the service replay...
+sym	scripts/rust/pass-coverage.ts	SPEC_SOURCES	constant	private		
+sym	scripts/rust/pass-coverage.ts	SPINE_SHARE	constant	export		A function reached by at least this share of a crate's pairs is in its spine.
+sym	scripts/rust/pass-coverage.ts	ScriptInfo	interface	private		
+sym	scripts/rust/pass-coverage.ts	TREE_SCHEMAS	constant	private		
+sym	scripts/rust/pass-coverage.ts	V8Function	interface	private		
+sym	scripts/rust/pass-coverage.ts	V8Script	interface	private		
+sym	scripts/rust/pass-coverage.ts	bestNext	function	private	2	
+sym	scripts/rust/pass-coverage.ts	calledElsewhere	function	private		The crate's functions reached while another half runs.
+sym	scripts/rust/pass-coverage.ts	collect	function	private		
+sym	scripts/rust/pass-coverage.ts	comparableCurve	function	private	2	
+sym	scripts/rust/pass-coverage.ts	coverageTable	function	export		The table text: a header line, then one row per function in brief order.
+sym	scripts/rust/pass-coverage.ts	cutBriefs	function	export		Orders a crate's functions into briefs: brief 1 writes every signature as a stub, then the spine (reached by `SPINE_SHARE` of the pairs),...
+sym	scripts/rust/pass-coverage.ts	filesUnder	function	private	2	
+sym	scripts/rust/pass-coverage.ts	foreignTable	function	private		The files a half reaches outside its own directory, with the pairs of each half reaching them: the cross-crate helpers of section 3 of th...
+sym	scripts/rust/pass-coverage.ts	functionsOf	function	private	3	
+sym	scripts/rust/pass-coverage.ts	gainOrder	function	private	2	Greedy: the reached function whose port completes the most pairs per line, a pair weighing more the fewer functions it still misses; the ...
+sym	scripts/rust/pass-coverage.ts	generatedLineOf	function	private	2	
+sym	scripts/rust/pass-coverage.ts	isPipelineModule	function	private		
+sym	scripts/rust/pass-coverage.ts	isPortedFile	function	private	2	
+sym	scripts/rust/pass-coverage.ts	isServiceReach	function	private	2	Every function of the crate's sources, moved functions applied.
+sym	scripts/rust/pass-coverage.ts	isSpine	function	private	2	
+sym	scripts/rust/pass-coverage.ts	lineMapperOf	function	private	2	The 1-based TypeScript line of an offset of the executed JavaScript, through the inline source map when the type transform wrote one.
+sym	scripts/rust/pass-coverage.ts	main	function	private		
+sym	scripts/rust/pass-coverage.ts	ownHalfFile	function	private	2	
+sym	scripts/rust/pass-coverage.ts	pairsOf	function	export	8	The units of one crate reached by each pair: a reached V8 function counts for the innermost unit holding it.
+sym	scripts/rust/pass-coverage.ts	pulledOf	function	private		Rule 2: the functions other halves' crates call, by run window or by name.
+sym	scripts/rust/pass-coverage.ts	recordsOf	function	private		
+sym	scripts/rust/pass-coverage.ts	sourceFileOf	function	private	6	`compiler:<path under compiler/src>` or `spec:<path under spec/src>`, tests and test support left out.
+sym	scripts/rust/pass-coverage.ts	unitsOf	function	private		
+file	scripts/rust/tools-coverage.ts	The per-function coverage of OpenAPI, diff, lint, bundles and the CLI over the oracle cases, cut into port briefs.
+sym	scripts/rust/tools-coverage.ts	BUNDLE	constant	private		
+sym	scripts/rust/tools-coverage.ts	CLI	constant	private	2	
+sym	scripts/rust/tools-coverage.ts	CODEGEN_CORE	constant	private		
+sym	scripts/rust/tools-coverage.ts	COMMANDS	constant	private		
+sym	scripts/rust/tools-coverage.ts	CONFIG	constant	private		
+sym	scripts/rust/tools-coverage.ts	EXPECTED_DIRECTORY	constant	private		
+sym	scripts/rust/tools-coverage.ts	LATER_LAYER_SOURCES	constant	export		The files of `generate` and `check`, ported with the generator layer (two config files but the functions `cli-config` moves in).
+sym	scripts/rust/tools-coverage.ts	OUTPUT_DIRECTORY	constant	private		
+sym	scripts/rust/tools-coverage.ts	PACKAGES	constant	private		
+sym	scripts/rust/tools-coverage.ts	PairSource	alias	private		Where a crate's pairs come from: the records the oracle cases of one tool give (`tools-pairs.ts`).
+sym	scripts/rust/tools-coverage.ts	TOOL_CRATES	constant	export		The crate split of the design note, section 2.
+sym	scripts/rust/tools-coverage.ts	ToolCrateSpec	interface	export		One table: a crate and the TypeScript functions it ports.
+sym	scripts/rust/tools-coverage.ts	ToolRecords	alias	private	2	Where a crate's pairs come from: the records the oracle cases of one tool give (`tools-pairs.ts`).
+sym	scripts/rust/tools-coverage.ts	filesUnder	function	private		
+sym	scripts/rust/tools-coverage.ts	isSkipped	function	private		
+sym	scripts/rust/tools-coverage.ts	main	function	private		
+sym	scripts/rust/tools-coverage.ts	toolSourceFileOf	function	export		A path under `packages/core/` with tests and test support left out.
+sym	scripts/rust/tools-coverage.ts	toolUnitsOf	function	export		
+file	scripts/rust/tools-pairs.ts	
+sym	scripts/rust/tools-pairs.ts	ToolRecords	interface	export		
+sym	scripts/rust/tools-pairs.ts	collectToolRecords	function	export		
+file	scripts/rust/trace-check.ts	
+sym	scripts/rust/trace-check.ts	EXIT_FAILED	constant	private		
+sym	scripts/rust/trace-check.ts	EXIT_OK	constant	private		
+sym	scripts/rust/trace-check.ts	REPO_ROOT	constant	private		
+sym	scripts/rust/trace-check.ts	main	function	private		
+file	scripts/rust/trace.ts	
+sym	scripts/rust/trace.ts	COLUMN_SEPARATOR	constant	private		
+sym	scripts/rust/trace.ts	CRATES_DIR	constant	export		
+sym	scripts/rust/trace.ts	DISPOSITION_COLUMNS	constant	private		
+sym	scripts/rust/trace.ts	FAMILY_SOURCES_ROOT	constant	export	2	The root the file column of a family table is relative to.
+sym	scripts/rust/trace.ts	FAMILY_TABLES_DIR	constant	export		The per-crate tables of the generator families (layer 3.4); their file column is relative to `FAMILY_SOURCES_ROOT`.
+sym	scripts/rust/trace.ts	FUNCTION_SEPARATOR	constant	private		
+sym	scripts/rust/trace.ts	GENERATOR_TABLES_DIR	constant	export		The per-crate tables of the generator layer; a crate may have a table here and in `TOOL_TABLES_DIR`.
+sym	scripts/rust/trace.ts	MALFORMED_DISPOSITION	constant	private		
+sym	scripts/rust/trace.ts	MALFORMED_PORTED_DISPOSITION	constant	private		
+sym	scripts/rust/trace.ts	MERGED_PREFIX	constant	private		
+sym	scripts/rust/trace.ts	NOT_PORTED	constant	private		
+sym	scripts/rust/trace.ts	NOT_PORTED_MODULE	constant	export		The module a crate keeps while some of its functions wait for a later brief.
+sym	scripts/rust/trace.ts	NamedNode	interface	private	2	
+sym	scripts/rust/trace.ts	PENDING_PATTERN	constant	private		
+sym	scripts/rust/trace.ts	PORTED_COLUMNS	constant	private		
+sym	scripts/rust/trace.ts	SKIP_PREFIX	constant	private		
+sym	scripts/rust/trace.ts	TABLE_DIRECTORIES	constant	private		
+sym	scripts/rust/trace.ts	TOOL_SOURCES_ROOT	constant	export		The root the file column of a tool table is relative to.
+sym	scripts/rust/trace.ts	TOOL_TABLES_DIR	constant	export		The per-crate tables of the tools layer: the TypeScript functions each crate ports, by brief.
+sym	scripts/rust/trace.ts	TOOL_TABLE_FILE_COLUMN	constant	private		
+sym	scripts/rust/trace.ts	TOOL_TABLE_HEADER	constant	private		
+sym	scripts/rust/trace.ts	TRACE_FILE	constant	export		
+sym	scripts/rust/trace.ts	TraceLine	interface	private		One line of a `trace.tsv`: where a TypeScript function went in the crate.
+sym	scripts/rust/trace.ts	TypeScriptFunction	interface	export		A function of a TypeScript file as the trace names it, with its 1-based line range.
+sym	scripts/rust/trace.ts	XTASK_DIR	constant	export		
+sym	scripts/rust/trace.ts	checkPendingLines	function	private	2	A `pending:` line is allowed only while the crate keeps its not-ported module.
+sym	scripts/rust/trace.ts	checkRustTarget	function	private	2	The Rust paths a line names: its first column, or the target of a `merged:` line.
+sym	scripts/rust/trace.ts	checkToolTableFiles	function	private	2	Once a crate's trace has a line, every TypeScript file of its tables (the tools layer's, the generator layer's and the families') has one...
+sym	scripts/rust/trace.ts	checkTraceFile	function	export	2	The problems of one crate's `trace.tsv`, its text given.
+sym	scripts/rust/trace.ts	checkTraces	function	export		The problems of every `crates/<crate>/trace.tsv` and of `xtask/trace.tsv` under `root`.
+sym	scripts/rust/trace.ts	checkTypeScriptCoverage	function	private	2	Every function of each named TypeScript file has exactly one line, and every line names one.
+sym	scripts/rust/trace.ts	escapeRegExp	function	private	2	
+sym	scripts/rust/trace.ts	functionConstNames	function	private	2	
+sym	scripts/rust/trace.ts	isFunctionValue	function	private	2	
+sym	scripts/rust/trace.ts	isValidDisposition	function	private	2	
+sym	scripts/rust/trace.ts	lineOf	function	private	3	
+sym	scripts/rust/trace.ts	listSourceFunctions	function	export		The functions of a PHP (`.php`), Python (`.py`) or Kotlin (`.kt`) file, otherwise of a TypeScript one.
+sym	scripts/rust/trace.ts	listTypeScriptFunctionRanges	function	export	2	The functions `listTypeScriptFunctions` names, each with the lines of its declaration.
+sym	scripts/rust/trace.ts	listTypeScriptFunctions	function	export		The functions of a TypeScript file, as the trace names them: top-level function declarations, top-level consts bound to an arrow or a fun...
+sym	scripts/rust/trace.ts	memberNames	function	private	3	`Owner.member` for each member with a body or a function value.
+sym	scripts/rust/trace.ts	mergeSameNames	function	private	2	A get and a set accessor of one name are one function spanning both.
+sym	scripts/rust/trace.ts	missingRustItem	function	private	2	A Rust path is `<file relative to the crate>#<function>`, such as `src/load/reader.rs#read_file`; the function is found by its `fn <name>...
+sym	scripts/rust/trace.ts	parseTraceLine	function	private	2	
+sym	scripts/rust/trace.ts	toolTableFiles	function	private	2	The distinct TypeScript files of a table whose file column is relative to `sourcesRoot`, relative to the repository root.
+sym	scripts/rust/trace.ts	unwrapExpression	function	private	2	

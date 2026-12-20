@@ -1,0 +1,66 @@
+dir	scripts/validator-agreement		The validator agreement runner: generates the validators ...
+file	scripts/validator-agreement/README.md	The validator agreement runner: generates the validators of each first-party provider from the agreement contract and checks that they gi...
+file	scripts/validator-agreement/generated-subset.ts	
+sym	scripts/validator-agreement/generated-subset.ts	GeneratedSubset	interface	export		
+sym	scripts/validator-agreement/generated-subset.ts	IrWithSchemas	interface	private		
+sym	scripts/validator-agreement/generated-subset.ts	OPERATIONS_POINTER	constant	private		
+sym	scripts/validator-agreement/generated-subset.ts	SCHEMAS_POINTER	constant	private		
+sym	scripts/validator-agreement/generated-subset.ts	generatedSubset	function	export		The IR every validators provider generates, and the schema ids that had to go to get there.
+sym	scripts/validator-agreement/generated-subset.ts	isIrWithSchemas	function	private		
+sym	scripts/validator-agreement/generated-subset.ts	refusedSchemaIds	function	private		
+sym	scripts/validator-agreement/generated-subset.ts	withReferrers	function	private		A schema that names a removed one goes too, to a fixed point.
+sym	scripts/validator-agreement/generated-subset.ts	without	function	private		
+file	scripts/validator-agreement/providers.ts	
+sym	scripts/validator-agreement/providers.ts	BODY_PART	constant	private		
+sym	scripts/validator-agreement/providers.ts	CODEGEN_CORE_ENTRY	constant	private		
+sym	scripts/validator-agreement/providers.ts	CodegenCore	interface	private		
+sym	scripts/validator-agreement/providers.ts	CodegenCore.writeGeneratedFiles	method	public		
+sym	scripts/validator-agreement/providers.ts	GENERATED_ROOT	constant	private		
+sym	scripts/validator-agreement/providers.ts	GeneratedFile	interface	private		
+sym	scripts/validator-agreement/providers.ts	INPUT_ISSUES_ENTRY	constant	private		
+sym	scripts/validator-agreement/providers.ts	InputIssue	interface	private		
+sym	scripts/validator-agreement/providers.ts	IssueNamer	alias	private		The server boundary's own naming of the issues, so the runner compares the rules a boundary would render.
+sym	scripts/validator-agreement/providers.ts	OWN_VALIDATORS_DIRECTORY	constant	private		
+sym	scripts/validator-agreement/providers.ts	Outcome	interface	private		
+sym	scripts/validator-agreement/providers.ts	PACKAGE_SCOPE	constant	private		
+sym	scripts/validator-agreement/providers.ts	PROVIDERS_WITHOUT_RULES	constant	private		Ajv validates the JSON Schema itself and has no native mode, so its target takes no `rules` option.
+sym	scripts/validator-agreement/providers.ts	PROVIDER_LIBRARIES	constant	private		The libraries each validators provider's generated code imports, resolved from the provider package's copy.
+sym	scripts/validator-agreement/providers.ts	ProviderTarget	interface	private		
+sym	scripts/validator-agreement/providers.ts	ProviderTarget.linksFor	method	public		
+sym	scripts/validator-agreement/providers.ts	ProviderValidators	interface	export		
+sym	scripts/validator-agreement/providers.ts	ProviderValidators.removeProject	method	public		Removes the temporary project the validators were generated into.
+sym	scripts/validator-agreement/providers.ts	ProviderValidators.verdictOf	method	public		
+sym	scripts/validator-agreement/providers.ts	REPO_ROOT	constant	private		Like the golden scripts, the runner imports the target packages by path: the root TypeScript project forbids the parameter properties the...
+sym	scripts/validator-agreement/providers.ts	StandardResult	interface	export		
+sym	scripts/validator-agreement/providers.ts	StandardSchema	interface	private		
+sym	scripts/validator-agreement/providers.ts	TARGETS_DIRECTORY	constant	private		
+sym	scripts/validator-agreement/providers.ts	TYPES_LOCATION	constant	private		
+sym	scripts/validator-agreement/providers.ts	TYPES_PROVIDER_ID	constant	private		
+sym	scripts/validator-agreement/providers.ts	Target	interface	private		
+sym	scripts/validator-agreement/providers.ts	Target.describe	method	public		
+sym	scripts/validator-agreement/providers.ts	Target.generate	method	public		
+sym	scripts/validator-agreement/providers.ts	Verdict	interface	export		
+sym	scripts/validator-agreement/providers.ts	WRAPS_STANDARD_SCHEMA	constant	private		The providers whose schema modules export plain library schemas that a support module wraps into a Standard Schema.
+sym	scripts/validator-agreement/providers.ts	boundaryIssueNamer	function	private		
+sym	scripts/validator-agreement/providers.ts	codegenCoreOf	function	private		
+sym	scripts/validator-agreement/providers.ts	generateValidators	function	private		
+sym	scripts/validator-agreement/providers.ts	importModule	function	private		
+sym	scripts/validator-agreement/providers.ts	isCodegenCore	function	private		
+sym	scripts/validator-agreement/providers.ts	isOwnValidators	function	private		
+sym	scripts/validator-agreement/providers.ts	isRecord	function	private		
+sym	scripts/validator-agreement/providers.ts	isStandardSchema	function	private	2	
+sym	scripts/validator-agreement/providers.ts	isTarget	function	private		
+sym	scripts/validator-agreement/providers.ts	linkLibraries	function	private		
+sym	scripts/validator-agreement/providers.ts	loadIntoProject	function	private	2	
+sym	scripts/validator-agreement/providers.ts	loadProviderValidators	function	export		Generates one provider's validators from the IR into a temporary project and imports its schema modules.
+sym	scripts/validator-agreement/providers.ts	offeringPackage	function	private		The target package that offers a validators id: the provider's own package, or the target that generates it.
+sym	scripts/validator-agreement/providers.ts	packageTarget	function	private	2	
+sym	scripts/validator-agreement/providers.ts	providerTarget	function	private		
+sym	scripts/validator-agreement/providers.ts	refusedMembers	function	export		The IR locations a provider refuses to generate, such as `/schemas/Counts`; empty when it generates all.
+sym	scripts/validator-agreement/providers.ts	schemaOf	function	private		
+sym	scripts/validator-agreement/providers.ts	targetOf	function	private		
+sym	scripts/validator-agreement/providers.ts	typesLinkOf	function	private	2	A server target needs a `types` link even when only its validators are generated; the types are not written.
+sym	scripts/validator-agreement/providers.ts	typesProviderTarget	function	private	2	
+sym	scripts/validator-agreement/providers.ts	validatorProviderIds	function	export		The ids of the validators of the compatibility matrix, the first-party providers then the validators a target generates itself; the runne...
+sym	scripts/validator-agreement/providers.ts	verdictFrom	function	private		
+sym	scripts/validator-agreement/providers.ts	yupStandardSchemaOf	function	private		

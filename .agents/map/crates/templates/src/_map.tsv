@@ -1,0 +1,66 @@
+dir	crates/templates/src		The template language of ADR 0002 section 13: a raw templ...
+file	crates/templates/src/checks.rs	The checks a reading makes while it reads: a slot the place fills, and a slot of the kind its stand needs; each fault is reported to the ...
+sym	crates/templates/src/checks.rs	KeyedEach	enum	pub(crate)		Whether a place takes the keyed `$each`, which only an error role's params need yet.
+sym	crates/templates/src/checks.rs	Reading	struct	pub(crate)		One reading of a template: its site, whether it is inside `$as`, and the faults so far.
+sym	crates/templates/src/checks.rs	SlotStand	enum	pub(crate)		Where a slot stands in a template: spread by `$merge`, mapped by `$each`, or naming a member.
+sym	crates/templates/src/checks.rs	StandRule	struct	private		
+sym	crates/templates/src/checks.rs	check_slot	function	pub(crate)		
+sym	crates/templates/src/checks.rs	check_stand	function	pub(crate)		ADR 0002 section 13: a slot stands where its kind fits; a `payload` slot is checked per operation by the caller.
+sym	crates/templates/src/checks.rs	readable_slots	function	private		The slots a reading may write: its place's, and inside `$as` the element's too.
+sym	crates/templates/src/checks.rs	refuse_keyed	function	pub(crate)		Reports a fault of the keyed `$each` and answers `None`, the template that is refused.
+sym	crates/templates/src/checks.rs	refuse_syntax	function	pub(crate)		Reports a syntax fault and answers `None`, the template that is refused.
+sym	crates/templates/src/checks.rs	slot_of	function	private		
+sym	crates/templates/src/checks.rs	stand_rule	function	private		
+file	crates/templates/src/lib.rs	The template language of ADR 0002 section 13: a raw template read into the IR's `Template`.
+sym	crates/templates/src/lib.rs	checks	module	private		
+sym	crates/templates/src/lib.rs	reader	module	private		
+sym	crates/templates/src/lib.rs	site	module	private		
+sym	crates/templates/src/lib.rs	slot_syntax	module	private		
+sym	crates/templates/src/lib.rs	slots	module	private	3	
+file	crates/templates/src/reader.rs	Reading a raw template into the IR's template (ADR 0002 section 13).
+sym	crates/templates/src/reader.rs	AS_KEY	constant	private		
+sym	crates/templates/src/reader.rs	BY_KEY	constant	private		
+sym	crates/templates/src/reader.rs	EACH_KEY	constant	private		
+sym	crates/templates/src/reader.rs	KEYED_EACH_FIX	constant	private		
+sym	crates/templates/src/reader.rs	MERGE_KEY	constant	private		
+sym	crates/templates/src/reader.rs	SlotKey	enum	private		The two keys that take a whole slot without a member path.
+sym	crates/templates/src/reader.rs	SlotKey.key	method	private		
+sym	crates/templates/src/reader.rs	SlotKey.stand	method	private		
+sym	crates/templates/src/reader.rs	each_template	function	private	2	
+sym	crates/templates/src/reader.rs	group_key	function	private	2	The key is a slot read under `$item` or a text over such slots; any other value names no member.
+sym	crates/templates/src/reader.rs	group_template	function	private	2	`{ $each, $by, $as }`: an object grouping the elements of an array slot, only in an error role's params for now.
+sym	crates/templates/src/reader.rs	member_name	function	private	2	
+sym	crates/templates/src/reader.rs	object_template	function	private	2	
+sym	crates/templates/src/reader.rs	read_keyed	function	private	3	
+sym	crates/templates/src/reader.rs	role_params_template_read	function	pub		As [`template_read`], for the params of an error role, where the keyed `$each` (`{ $each, $by, $as }`, an object of arrays) is also written.
+sym	crates/templates/src/reader.rs	slot_name	function	private	4	`$merge` and `$each` take a whole slot without a member path.
+sym	crates/templates/src/reader.rs	string_template	function	private	2	
+sym	crates/templates/src/reader.rs	template_of	function	private	2	
+sym	crates/templates/src/reader.rs	template_read	function	pub		The template written at `pointer`, `None` when it is refused (each fault reported where it is written).
+sym	crates/templates/src/reader.rs	text_parts	function	private	2	`$$` writes a literal `$`, `${name}` a slot's text; any other `$` is refused, since it reads like a slot.
+file	crates/templates/src/site.rs	The place a template is read in: its slots, its names in messages and its reporter.
+sym	crates/templates/src/site.rs	TemplateFault	struct	pub		One fault, at the raw pointer it is written at.
+sym	crates/templates/src/site.rs	TemplateRule	enum	pub		The faults of a template, one rule each; the caller maps them to its own rule ids.
+sym	crates/templates/src/site.rs	TemplateRule.as_str	method	pub		The rule as the fault names it.
+sym	crates/templates/src/site.rs	TemplateSite	struct	pub		Where a template is read: the slots of its place, its owner and placement as messages name them, and its reporter.
+sym	crates/templates/src/site.rs	TemplateSlot	struct	pub		A slot a place fills.
+sym	crates/templates/src/site.rs	TemplateSlotKind	enum	pub		What a slot holds, which sets where it may stand.
+sym	crates/templates/src/site.rs	TemplateSlotUse	struct	pub		A slot a template writes, with the member path read from it.
+file	crates/templates/src/slot_syntax.rs	The slot spellings of a template: `$name`, `$name.path`, `${name.path}` inside a text.
+sym	crates/templates/src/slot_syntax.rs	SlotSpelling	struct	pub(crate)		A slot name and its member path as written.
+sym	crates/templates/src/slot_syntax.rs	is_member_name_character	function	private		
+sym	crates/templates/src/slot_syntax.rs	is_slot_name_character	function	private		
+sym	crates/templates/src/slot_syntax.rs	name_slot	function	pub(crate)		`$name` with no member path and nothing else: the slot name.
+sym	crates/templates/src/slot_syntax.rs	path_of	function	pub(crate)		The member path of a slot as written: `""` is none, `.a.b` is `a`, `b`.
+sym	crates/templates/src/slot_syntax.rs	spelling_of	function	private		
+sym	crates/templates/src/slot_syntax.rs	split_path	function	private		The longest run of `.member` groups; a `.` followed by no member ends it.
+sym	crates/templates/src/slot_syntax.rs	split_prefix	function	private		
+sym	crates/templates/src/slot_syntax.rs	text_slot	function	pub(crate)		`{name.path}` after the `$` of a text slot; `remaining` follows the closing brace.
+sym	crates/templates/src/slot_syntax.rs	whole_slot	function	pub(crate)		`$name` followed by a member path and nothing else.
+file	crates/templates/src/slots.rs	The slots a read template writes.
+sym	crates/templates/src/slots.rs	group_key_slots	function	private		
+sym	crates/templates/src/slots.rs	template_slots	function	pub		Every slot a template writes: whole slots, text parts, member names, the merged slot and each array slot.
+sym	crates/templates/src/slots.rs	template_uses	function	pub		Whether a template writes `slot` anywhere.
+sym	crates/templates/src/slots.rs	text_part_slots	function	private		
+sym	crates/templates/src/slots.rs	unknown_kind	function	private		
+sym	crates/templates/src/slots.rs	whole_slot	function	private		

@@ -1,0 +1,6 @@
+dir	examples/laravel-vue/src		
+file	examples/laravel-vue/src/env.d.ts	
+file	examples/laravel-vue/src/main.ts	
+file	examples/laravel-vue/src/notes.ts	
+sym	examples/laravel-vue/src/notes.ts	Notes	constant	export		
+sym	examples/laravel-vue/src/notes.ts	client	constant	export	2	The backend URL is an argument, never generated: Vite reads it from VITE_API_URL (see `.env.example`).

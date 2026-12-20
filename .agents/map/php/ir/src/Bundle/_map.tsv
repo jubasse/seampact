@@ -1,0 +1,223 @@
+dir	php/ir/src/Bundle		
+file	php/ir/src/Bundle/BundleApi.php	
+sym	php/ir/src/Bundle/BundleApi.php	BundleApi	class	public		One api of the manifest: its IR file and the IR version and revision it was written in.
+sym	php/ir/src/Bundle/BundleApi.php	BundleApi.__construct	method	public		
+file	php/ir/src/Bundle/BundleArchiveRead.php	
+sym	php/ir/src/Bundle/BundleArchiveRead.php	BundleArchiveRead	class	public		The files of a bundle tarball in archive order, or the one failure that refuses it.
+sym	php/ir/src/Bundle/BundleArchiveRead.php	BundleArchiveRead.__construct	method	private		
+sym	php/ir/src/Bundle/BundleArchiveRead.php	BundleArchiveRead.archiveInvalid	method	public		
+sym	php/ir/src/Bundle/BundleArchiveRead.php	BundleArchiveRead.read	method	public		
+sym	php/ir/src/Bundle/BundleArchiveRead.php	BundleArchiveRead.refused	method	public		
+file	php/ir/src/Bundle/BundleCache.php	
+sym	php/ir/src/Bundle/BundleCache.php	BundleCache	class	public		The bundle cache, by integrity value (ADR 0011 "Channels"), under `<cache root>/bundles/`.
+sym	php/ir/src/Bundle/BundleCache.php	BundleCache.__construct	method	public		
+sym	php/ir/src/Bundle/BundleCache.php	BundleCache.bundlesDirectory	method	private	3	
+sym	php/ir/src/Bundle/BundleCache.php	BundleCache.copyTree	method	private	2	
+sym	php/ir/src/Bundle/BundleCache.php	BundleCache.entryOf	method	public		The entry directory of `$integrity`, or null when the value is not a SHA-256 one.
+sym	php/ir/src/Bundle/BundleCache.php	BundleCache.store	method	public		Copies the checked bundle at `$bundle` to `$entry`; an entry another run wrote first is kept.
+file	php/ir/src/Bundle/BundleChannel.php	
+file	php/ir/src/Bundle/BundleDirectoryWalk.php	
+sym	php/ir/src/Bundle/BundleDirectoryWalk.php	BundleDirectoryWalk	class	public		Every regular file under a bundle directory with its size, by POSIX path, without following links: a link or a special file, or a bundle ...
+sym	php/ir/src/Bundle/BundleDirectoryWalk.php	BundleDirectoryWalk.__construct	method	private		
+sym	php/ir/src/Bundle/BundleDirectoryWalk.php	BundleDirectoryWalk.overCap	method	private	2	
+sym	php/ir/src/Bundle/BundleDirectoryWalk.php	BundleDirectoryWalk.sizes	method	public		
+file	php/ir/src/Bundle/BundleEntry.php	
+sym	php/ir/src/Bundle/BundleEntry.php	BundleEntry	class	public		One regular file of a bundle tarball: its path, and the offset and size of its bytes in the uncompressed archive.
+sym	php/ir/src/Bundle/BundleEntry.php	BundleEntry.__construct	method	public		
+file	php/ir/src/Bundle/BundleFailure.php	
+sym	php/ir/src/Bundle/BundleFailure.php	BundleFailure	class	public		Why a bundle is refused.
+sym	php/ir/src/Bundle/BundleFailure.php	BundleFailure.__construct	method	public		
+file	php/ir/src/Bundle/BundleFailureCode.php	
+file	php/ir/src/Bundle/BundleFetcher.php	
+sym	php/ir/src/Bundle/BundleFetcher.php	BundleFetcher	class	public		A bundle source fetched from its channel and put through the pinned-bundle check, so its IR is read with no compiler run (ADR 0011, as th...
+sym	php/ir/src/Bundle/BundleFetcher.php	BundleFetcher.__construct	method	public		
+sym	php/ir/src/Bundle/BundleFetcher.php	BundleFetcher.fetch	method	public	2	Fetches and checks `$source`; `$baseDirectory` is where a local git path is relative to, and `$localSources` whether a local git reposito...
+sym	php/ir/src/Bundle/BundleFetcher.php	BundleFetcher.fetchedDirectory	method	private	2	
+sym	php/ir/src/Bundle/BundleFetcher.php	BundleFetcher.readCacheEntry	method	private	2	
+sym	php/ir/src/Bundle/BundleFetcher.php	BundleFetcher.registryUnsupported	method	private	2	
+sym	php/ir/src/Bundle/BundleFetcher.php	BundleFetcher.verified	method	private	2	
+sym	php/ir/src/Bundle/BundleFetcher.php	BundleFetcher.verifiedCacheEntry	method	public		The cache entry of the bundle pinned by `$integrity`, once it passes the pinned-bundle check again, so a host that hands the bundle over ...
+file	php/ir/src/Bundle/BundleFile.php	
+sym	php/ir/src/Bundle/BundleFile.php	BundleFile	class	public		One listed file of the manifest: its path, size and lowercase hexadecimal SHA-256.
+sym	php/ir/src/Bundle/BundleFile.php	BundleFile.__construct	method	public		
+file	php/ir/src/Bundle/BundleIntegrity.php	
+sym	php/ir/src/Bundle/BundleIntegrity.php	BundleIntegrity	class	public		The bundle integrity (`schemas/bundle/README.md`, "Integrity"): one line per listed file, `<sha256 lowercase hex> <path>\n`, sorted by pa...
+sym	php/ir/src/Bundle/BundleIntegrity.php	BundleIntegrity.__construct	method	private		
+sym	php/ir/src/Bundle/BundleIntegrity.php	BundleIntegrity.of	method	public	2	
+file	php/ir/src/Bundle/BundleIrCheck.php	
+sym	php/ir/src/Bundle/BundleIrCheck.php	BundleIrCheck	class	public		Step 3 of the pinned-bundle check, for one api: the IR file is UTF-8 JSON with no reserved key, declares the irVersion and irRevision the...
+sym	php/ir/src/Bundle/BundleIrCheck.php	BundleIrCheck.__construct	method	private		
+sym	php/ir/src/Bundle/BundleIrCheck.php	BundleIrCheck.check	method	public	2	The api's IR, or the failure naming its file and the values that differ.
+sym	php/ir/src/Bundle/BundleIrCheck.php	BundleIrCheck.invalid	method	private	3	
+sym	php/ir/src/Bundle/BundleIrCheck.php	BundleIrCheck.isNumber	method	private	2	
+sym	php/ir/src/Bundle/BundleIrCheck.php	BundleIrCheck.mustActProblems	method	private	2	
+sym	php/ir/src/Bundle/BundleIrCheck.php	BundleIrCheck.plain	method	private	3	A declared value as `String(value)` gives it: a string bare.
+sym	php/ir/src/Bundle/BundleIrCheck.php	BundleIrCheck.shown	method	private	3	A declared value in a message, as the compiler's `quote` shows it: a string quoted, a missing one `undefined`.
+sym	php/ir/src/Bundle/BundleIrCheck.php	BundleIrCheck.supportFailure	method	private	2	
+file	php/ir/src/Bundle/BundleLabel.php	
+sym	php/ir/src/Bundle/BundleLabel.php	BundleLabel	class	public		A name and a version of the manifest: the contract, the compiler or a pack.
+sym	php/ir/src/Bundle/BundleLabel.php	BundleLabel.__construct	method	public		
+file	php/ir/src/Bundle/BundleLayout.php	
+sym	php/ir/src/Bundle/BundleLayout.php	BundleLayout	class	public		The bundle layout and the caps every reader applies (`@seampact/spec/bundle`): a bundle comes from the network, so a bundle one reader re...
+sym	php/ir/src/Bundle/BundleLayout.php	BundleLayout.__construct	method	private		
+file	php/ir/src/Bundle/BundleManifest.php	
+sym	php/ir/src/Bundle/BundleManifest.php	BundleManifest	class	public		The manifest `seampact-bundle.json`, read from a document the manifest schema accepted.
+sym	php/ir/src/Bundle/BundleManifest.php	BundleManifest.__construct	method	public		
+sym	php/ir/src/Bundle/BundleManifest.php	BundleManifest.integer	method	private	6	
+sym	php/ir/src/Bundle/BundleManifest.php	BundleManifest.label	method	private	4	
+sym	php/ir/src/Bundle/BundleManifest.php	BundleManifest.notSchemaValid	method	private	5	
+sym	php/ir/src/Bundle/BundleManifest.php	BundleManifest.object	method	private	3	
+sym	php/ir/src/Bundle/BundleManifest.php	BundleManifest.objects	method	private	4	
+sym	php/ir/src/Bundle/BundleManifest.php	BundleManifest.ofSchemaValid	method	public		The manifest of a document the schema accepted; a size such as `53.0` reads as the integer it is.
+sym	php/ir/src/Bundle/BundleManifest.php	BundleManifest.text	method	private	7	
+file	php/ir/src/Bundle/BundleManifestReader.php	
+sym	php/ir/src/Bundle/BundleManifestReader.php	BundleManifestReader	class	public		The manifest as a verifier reads it: at most `BundleLayout::MANIFEST_BYTES_MAX` bytes of UTF-8 JSON with no byte order mark, no reserved ...
+sym	php/ir/src/Bundle/BundleManifestReader.php	BundleManifestReader.__construct	method	private		
+sym	php/ir/src/Bundle/BundleManifestReader.php	BundleManifestReader.invalid	method	private	5	
+sym	php/ir/src/Bundle/BundleManifestReader.php	BundleManifestReader.read	method	public		The manifest of `$bytes`, or the failure naming why it is refused.
+sym	php/ir/src/Bundle/BundleManifestReader.php	BundleManifestReader.tooLarge	method	public	2	The failure of a manifest over the cap, refused before it is read.
+file	php/ir/src/Bundle/BundleManifestRules.php	
+sym	php/ir/src/Bundle/BundleManifestRules.php	BundleManifestRules	class	public		The manifest rules no JSON Schema states (`schemas/bundle/README.md`, "Manifest rules"), checked after the schema: files strictly sorted ...
+sym	php/ir/src/Bundle/BundleManifestRules.php	BundleManifestRules.__construct	method	private		
+sym	php/ir/src/Bundle/BundleManifestRules.php	BundleManifestRules.apiProblems	method	private	2	
+sym	php/ir/src/Bundle/BundleManifestRules.php	BundleManifestRules.at	method	private	2	
+sym	php/ir/src/Bundle/BundleManifestRules.php	BundleManifestRules.fileProblems	method	private	2	
+sym	php/ir/src/Bundle/BundleManifestRules.php	BundleManifestRules.packProblems	method	private	2	
+sym	php/ir/src/Bundle/BundleManifestRules.php	BundleManifestRules.problems	method	public		
+file	php/ir/src/Bundle/BundlePath.php	
+sym	php/ir/src/Bundle/BundlePath.php	BundlePath	class	public		The portable-path rule of a bundle file (`schemas/bundle/README.md`, "Paths"): relative to the bundle root, under `sources/` or `ir/`, ea...
+sym	php/ir/src/Bundle/BundlePath.php	BundlePath.__construct	method	private		
+sym	php/ir/src/Bundle/BundlePath.php	BundlePath.fold	method	public		The key two paths share when they differ only in ASCII letter case (a case-insensitive file system).
+sym	php/ir/src/Bundle/BundlePath.php	BundlePath.matches	method	private	2	
+sym	php/ir/src/Bundle/BundlePath.php	BundlePath.pathDefinition	method	private	2	
+sym	php/ir/src/Bundle/BundlePath.php	BundlePath.problem	method	public		Why `$path` is not a portable bundle path, or null when it is one.
+sym	php/ir/src/Bundle/BundlePath.php	BundlePath.segmentProblem	method	private	2	
+sym	php/ir/src/Bundle/BundlePath.php	BundlePath.shownCharacter	method	private	2	The first unportable character as U+XXXX; a byte that is not UTF-8 as itself.
+file	php/ir/src/Bundle/BundleSource.php	
+sym	php/ir/src/Bundle/BundleSource.php	BundleSource	interface	public		Where a bundle comes from (ADR 0011 "Channels"), with the `integrity` the config pins; a missing pin fails the check and prints the value...
+sym	php/ir/src/Bundle/BundleSource.php	BundleSource.describe	method	public		The source as the config writes it, for messages, with no credential of its URL.
+sym	php/ir/src/Bundle/BundleSource.php	BundleSource.integrity	method	public	2	
+file	php/ir/src/Bundle/BundleTarball.php	
+sym	php/ir/src/Bundle/BundleTarball.php	BundleTarball	class	public		The bundle tarball reader (`schemas/bundle/README.md`, "Tarball"), with `ext-zlib` only.
+sym	php/ir/src/Bundle/BundleTarball.php	BundleTarball.__construct	method	private		
+sym	php/ir/src/Bundle/BundleTarball.php	BundleTarball.extract	method	public		Extracts a bundle tarball into a new owner-only directory under `$parentDirectory` (the system temporary directory by default), which the...
+sym	php/ir/src/Bundle/BundleTarball.php	BundleTarball.inflateInto	method	private	2	
+sym	php/ir/src/Bundle/BundleTarball.php	BundleTarball.notGzip	method	private	2	
+sym	php/ir/src/Bundle/BundleTarball.php	BundleTarball.read	method	public	2	
+sym	php/ir/src/Bundle/BundleTarball.php	BundleTarball.trailingBytes	method	private	2	
+sym	php/ir/src/Bundle/BundleTarball.php	BundleTarball.uncompressed	method	private	4	
+sym	php/ir/src/Bundle/BundleTarball.php	BundleTarball.writeEntries	method	private	2	
+file	php/ir/src/Bundle/BundleText.php	
+sym	php/ir/src/Bundle/BundleText.php	BundleText	class	public		Pointers and problem lists in a bundle message; untrusted text is quoted by `Https\UntrustedText`.
+sym	php/ir/src/Bundle/BundleText.php	BundleText.__construct	method	private		
+sym	php/ir/src/Bundle/BundleText.php	BundleText.listedProblems	method	public		At most `$limit` problems joined, then how many more there are.
+sym	php/ir/src/Bundle/BundleText.php	BundleText.pointerBelow	method	public		The JSON Pointer of `$member` below `$pointer`.
+file	php/ir/src/Bundle/BundleVerification.php	
+sym	php/ir/src/Bundle/BundleVerification.php	BundleVerification	class	public		The outcome of the pinned-bundle check: the manifest, the integrity, each api's IR and the IR bytes the check read, by api name, or the f...
+sym	php/ir/src/Bundle/BundleVerification.php	BundleVerification.__construct	method	private		
+sym	php/ir/src/Bundle/BundleVerification.php	BundleVerification.refused	method	public		
+sym	php/ir/src/Bundle/BundleVerification.php	BundleVerification.verified	method	public		
+file	php/ir/src/Bundle/BundleVerifier.php	
+sym	php/ir/src/Bundle/BundleVerifier.php	BundleVerifier	class	public		The pinned-bundle check (ADR 0011), on a bundle directory, in order: (0) the manifest; (1) every listed file exists with its size and SHA...
+sym	php/ir/src/Bundle/BundleVerifier.php	BundleVerifier.__construct	method	private		
+sym	php/ir/src/Bundle/BundleVerifier.php	BundleVerifier.checkFiles	method	private	2	Step 1: every file failure in path order (listed files, then unlisted ones); `$bytesByPath` gets the bytes of every listed file that passed.
+sym	php/ir/src/Bundle/BundleVerifier.php	BundleVerifier.checkIntegrity	method	private	2	Step 2: the manifest's integrity against the recomputed one, then the pin against both.
+sym	php/ir/src/Bundle/BundleVerifier.php	BundleVerifier.checkIrs	method	private	2	
+sym	php/ir/src/Bundle/BundleVerifier.php	BundleVerifier.fileFailure	method	private	2	
+sym	php/ir/src/Bundle/BundleVerifier.php	BundleVerifier.isNpmFile	method	private	2	
+sym	php/ir/src/Bundle/BundleVerifier.php	BundleVerifier.readFile	method	private	3	
+sym	php/ir/src/Bundle/BundleVerifier.php	BundleVerifier.verify	method	public	2	Runs the checks on the bundle at `$directory` against the pinned integrity (null: no pin).
+file	php/ir/src/Bundle/DiscriminatorRewrite.php	
+sym	php/ir/src/Bundle/DiscriminatorRewrite.php	DiscriminatorRewrite	class	public		Every `{ discriminator, oneOf }` node of an IR schema file rewritten as `allOf` of one `if`/`then` per variant, the rewrite the Kotlin re...
+sym	php/ir/src/Bundle/DiscriminatorRewrite.php	DiscriminatorRewrite.__construct	method	private		
+sym	php/ir/src/Bundle/DiscriminatorRewrite.php	DiscriminatorRewrite.asConditions	method	private	2	
+sym	php/ir/src/Bundle/DiscriminatorRewrite.php	DiscriminatorRewrite.node	method	private	3	
+sym	php/ir/src/Bundle/DiscriminatorRewrite.php	DiscriminatorRewrite.rewrite	method	public	2	
+sym	php/ir/src/Bundle/DiscriminatorRewrite.php	DiscriminatorRewrite.tagOf	method	private	2	
+file	php/ir/src/Bundle/FetchedBundle.php	
+sym	php/ir/src/Bundle/FetchedBundle.php	FetchedBundle	class	public		A bundle that passed the pinned-bundle check: its integrity and each api's IR document, by api name.
+sym	php/ir/src/Bundle/FetchedBundle.php	FetchedBundle.__construct	method	public		
+file	php/ir/src/Bundle/GitFailedException.php	
+sym	php/ir/src/Bundle/GitFailedException.php	GitFailedException	class	public		A git command of the git-tag channel failed; the message is git's own reason, or the bound it crossed.
+file	php/ir/src/Bundle/GitFetch.php	
+sym	php/ir/src/Bundle/GitFetch.php	GitFetch	class	public		The git-tag channel, as `fetch-git.ts`: a shallow fetch of the tag with the system `git` into a new bare repository, then the files of th...
+sym	php/ir/src/Bundle/GitFetch.php	GitFetch.__construct	method	public		
+sym	php/ir/src/Bundle/GitFetch.php	GitFetch.collected	method	private	2	
+sym	php/ir/src/Bundle/GitFetch.php	GitFetch.directoryPrefix	method	private	3	`$directory` as a tree path prefix (`''` for the root, else `a/b/`), or null when it is not a plain relative path.
+sym	php/ir/src/Bundle/GitFetch.php	GitFetch.entryFailure	method	private	2	
+sym	php/ir/src/Bundle/GitFetch.php	GitFetch.fetch	method	public	2	The bundle directory of the tag's tree, written into a new private temporary directory the caller removes with `PrivateDirectory::remove`...
+sym	php/ir/src/Bundle/GitFetch.php	GitFetch.git	method	private	21	Runs `git` on the temporary repository, with an argument list (no shell), and returns its output.
+sym	php/ir/src/Bundle/GitFetch.php	GitFetch.gitEnvironment	method	private	2	
+sym	php/ir/src/Bundle/GitFetch.php	GitFetch.isLocalRepository	method	private	2	
+sym	php/ir/src/Bundle/GitFetch.php	GitFetch.nullDevice	method	private	2	
+sym	php/ir/src/Bundle/GitFetch.php	GitFetch.repositoryUrl	method	private	2	A local path as a `file:` URL, relative to the base directory; any other URL as written.
+sym	php/ir/src/Bundle/GitFetch.php	GitFetch.schemeOf	method	private	2	
+sym	php/ir/src/Bundle/GitFetch.php	GitFetch.sourceProblem	method	public		Why the source cannot be fetched before any git command runs: its URL, its tag, its directory.
+sym	php/ir/src/Bundle/GitFetch.php	GitFetch.treeFiles	method	private	2	
+sym	php/ir/src/Bundle/GitFetch.php	GitFetch.writeTree	method	private	2	
+file	php/ir/src/Bundle/GitSource.php	
+sym	php/ir/src/Bundle/GitSource.php	GitSource	class	public		A git tag: the bundle directory of the tag's tree, fetched with the system `git`.
+sym	php/ir/src/Bundle/GitSource.php	GitSource.__construct	method	public		
+sym	php/ir/src/Bundle/GitSource.php	GitSource.describe	method	public		
+sym	php/ir/src/Bundle/GitSource.php	GitSource.integrity	method	public		
+file	php/ir/src/Bundle/PrivateDirectory.php	
+sym	php/ir/src/Bundle/PrivateDirectory.php	PrivateDirectory	class	public		A directory seampact creates owner-only for one run (an extracted bundle, a fetched tag), and removes whole.
+sym	php/ir/src/Bundle/PrivateDirectory.php	PrivateDirectory.__construct	method	private		
+sym	php/ir/src/Bundle/PrivateDirectory.php	PrivateDirectory.create	method	public		
+sym	php/ir/src/Bundle/PrivateDirectory.php	PrivateDirectory.remove	method	public		Only a directory seampact created; links inside it are removed, never followed.
+file	php/ir/src/Bundle/RegistrySource.php	
+sym	php/ir/src/Bundle/RegistrySource.php	RegistrySource	class	public		A bundle another ecosystem's registry serves: an npm `package` with its `version`, or a `maven` artefact.
+sym	php/ir/src/Bundle/RegistrySource.php	RegistrySource.__construct	method	public		
+sym	php/ir/src/Bundle/RegistrySource.php	RegistrySource.describe	method	public		
+sym	php/ir/src/Bundle/RegistrySource.php	RegistrySource.integrity	method	public		
+file	php/ir/src/Bundle/ReleaseFetch.php	
+sym	php/ir/src/Bundle/ReleaseFetch.php	ReleaseFetch	class	public		The release-asset channel, as `fetch-release.ts`: the bundle tarball downloaded over HTTPS by `HttpsDownload`, which stops at the archive...
+sym	php/ir/src/Bundle/ReleaseFetch.php	ReleaseFetch.__construct	method	public		
+sym	php/ir/src/Bundle/ReleaseFetch.php	ReleaseFetch.download	method	public		The tarball bytes the source's URL serves, or why they could not be fetched.
+sym	php/ir/src/Bundle/ReleaseFetch.php	ReleaseFetch.failed	method	private	2	
+sym	php/ir/src/Bundle/ReleaseFetch.php	ReleaseFetch.sourceProblem	method	public		Why the source's URL cannot be downloaded from, before any request or cache read.
+file	php/ir/src/Bundle/ReleaseSource.php	
+sym	php/ir/src/Bundle/ReleaseSource.php	ReleaseSource	class	public		A release asset: the bundle tarball downloaded over HTTPS.
+sym	php/ir/src/Bundle/ReleaseSource.php	ReleaseSource.__construct	method	public		
+sym	php/ir/src/Bundle/ReleaseSource.php	ReleaseSource.describe	method	public		
+sym	php/ir/src/Bundle/ReleaseSource.php	ReleaseSource.integrity	method	public		
+file	php/ir/src/Bundle/SpecSchema.php	
+sym	php/ir/src/Bundle/SpecSchema.php	SpecSchema	class	public		A JSON Schema of `@seampact/spec`, copied into `resources/schemas/` and checked through the pinned JSON Schema 2020-12 validator, so no s...
+sym	php/ir/src/Bundle/SpecSchema.php	SpecSchema.__construct	method	private		
+sym	php/ir/src/Bundle/SpecSchema.php	SpecSchema.document	method	public	2	A shipped schema copy, by its path below `resources/schemas/` (`config/app.schema.json`).
+sym	php/ir/src/Bundle/SpecSchema.php	SpecSchema.ir	method	public	2	The open IR JSON Schema.
+sym	php/ir/src/Bundle/SpecSchema.php	SpecSchema.load	method	private	3	
+sym	php/ir/src/Bundle/SpecSchema.php	SpecSchema.manifest	method	public	2	
+sym	php/ir/src/Bundle/SpecSchema.php	SpecSchema.manifestDocument	method	public	2	The manifest schema itself, the one source of the portable-path rule (`$defs/path`).
+sym	php/ir/src/Bundle/SpecSchema.php	SpecSchema.problems	method	public	2	The problems of `$document` (decoded with objects as `stdClass`), each `at '<pointer>' <problem>`; empty when it is valid.
+file	php/ir/src/Bundle/UntrustedJson.php	
+sym	php/ir/src/Bundle/UntrustedJson.php	UntrustedJson	class	public		A bundle's JSON comes from the network: refused when it is not UTF-8, starts with a byte order mark, nests past the reader's bound or is ...
+sym	php/ir/src/Bundle/UntrustedJson.php	UntrustedJson.__construct	method	private		
+sym	php/ir/src/Bundle/UntrustedJson.php	UntrustedJson.childPointer	method	private	2	
+sym	php/ir/src/Bundle/UntrustedJson.php	UntrustedJson.duplicateKeyPointer	method	public		The JSON Pointer of the first key given twice in one object of `$text`, which the parser already accepted; null when every key is given o...
+sym	php/ir/src/Bundle/UntrustedJson.php	UntrustedJson.parse	method	public		
+sym	php/ir/src/Bundle/UntrustedJson.php	UntrustedJson.refused	method	private	8	
+sym	php/ir/src/Bundle/UntrustedJson.php	UntrustedJson.reservedKeyPointer	method	private	2	Iterative: the nesting bound holds, but a wide document is walked without recursion all the same.
+sym	php/ir/src/Bundle/UntrustedJson.php	UntrustedJson.stringEnd	method	private	2	The index of the quote that closes the string opened at `$start`.
+file	php/ir/src/Bundle/UstarParser.php	
+sym	php/ir/src/Bundle/UstarParser.php	UstarParser	class	public		The ustar entries of a bundle tarball (POSIX.1-1988 with pax extended headers), read block by block from the uncompressed archive in a pr...
+sym	php/ir/src/Bundle/UstarParser.php	UstarParser.__construct	method	public		
+sym	php/ir/src/Bundle/UstarParser.php	UstarParser.addParentDirectories	method	private	3	
+sym	php/ir/src/Bundle/UstarParser.php	UstarParser.bytesAt	method	private	3	
+sym	php/ir/src/Bundle/UstarParser.php	UstarParser.checksum	method	private	4	The header checksum: the byte sum with the checksum field read as eight spaces.
+sym	php/ir/src/Bundle/UstarParser.php	UstarParser.directory	method	private	6	
+sym	php/ir/src/Bundle/UstarParser.php	UstarParser.directoryPathProblem	method	private	2	`sources`, `ir`, or a directory a portable bundle path may hold.
+sym	php/ir/src/Bundle/UstarParser.php	UstarParser.entry	method	private	3	
+sym	php/ir/src/Bundle/UstarParser.php	UstarParser.entryPathProblem	method	private	3	The unsafe paths, named before the portable rule so the refusal says what makes them unsafe.
+sym	php/ir/src/Bundle/UstarParser.php	UstarParser.field	method	private	10	
+sym	php/ir/src/Bundle/UstarParser.php	UstarParser.file	method	private	8	
+sym	php/ir/src/Bundle/UstarParser.php	UstarParser.filePathProblem	method	private	2	The manifest, or a portable bundle path.
+sym	php/ir/src/Bundle/UstarParser.php	UstarParser.hasFileParent	method	private	2	
+sym	php/ir/src/Bundle/UstarParser.php	UstarParser.headerPath	method	private	2	GNU headers hold times where ustar holds the prefix: their path is the name field only.
+sym	php/ir/src/Bundle/UstarParser.php	UstarParser.headerProblem	method	private	2	
+sym	php/ir/src/Bundle/UstarParser.php	UstarParser.octal	method	private	4	Octal digits, with the leading and trailing spaces and NULs tar writers leave; base-256 sizes are refused.
+sym	php/ir/src/Bundle/UstarParser.php	UstarParser.parentPaths	method	private	3	
+sym	php/ir/src/Bundle/UstarParser.php	UstarParser.parse	method	public		
+sym	php/ir/src/Bundle/UstarParser.php	UstarParser.readPax	method	private	2	A pax extended header's records, `<length> <key>=<value>\n`: `path` and `size` are read, the others ignored.
+sym	php/ir/src/Bundle/UstarParser.php	UstarParser.typed	method	private	2	
+sym	php/ir/src/Bundle/UstarParser.php	UstarParser.unsafePath	method	private	5	

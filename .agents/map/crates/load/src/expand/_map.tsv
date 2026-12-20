@@ -1,0 +1,83 @@
+dir	crates/load/src/expand		
+file	crates/load/src/expand/file_directive.rs	`$file`: the text, the JSON or the YAML of another file, in place of the mapping that names it.
+sym	crates/load/src/expand/file_directive.rs	Expander.file_directive	method	pub(super)		
+sym	crates/load/src/expand/file_directive.rs	Expander.file_json	method	private	2	
+sym	crates/load/src/expand/file_directive.rs	Expander.file_text	method	private	2	
+sym	crates/load/src/expand/file_directive.rs	Expander.file_yaml	method	private	2	
+file	crates/load/src/expand/file_reference.rs	The file form of `$ref`: a path to a schema file names one element of it.
+sym	crates/load/src/expand/file_reference.rs	Expander.element_name	method	private	2	The name a file `$ref` points at: the one its pointer holds, or the only element of the file.
+sym	crates/load/src/expand/file_reference.rs	Expander.file_reference	method	pub(super)		Reads the value of a `$ref` key: a name is a use, a path to a schema file names an element of it.
+sym	crates/load/src/expand/file_reference.rs	Expander.push_schema_fragment	method	private	2	
+sym	crates/load/src/expand/file_reference.rs	NamedElement	enum	private	7	What the file `$ref` says it points at.
+sym	crates/load/src/expand/file_reference.rs	SCHEMA_FILE_KIND	constant	private		The kind of every file a file `$ref` names: schema files are name-keyed (ADR 0002 section 2), whatever the `$ref` sits in.
+sym	crates/load/src/expand/file_reference.rs	is_path	function	private	2	A `$ref` value is a path when it holds a separator or starts with a drive letter.
+file	crates/load/src/expand/finish_refs.rs	The schema files reached only through `$ref`, expanded once the layer's names are known.
+sym	crates/load/src/expand/finish_refs.rs	ELEMENT_DEPTH	constant	private		How far into the nesting a schema element of a file is expanded: the layer's root and the `schemas` catalogue sit above it.
+sym	crates/load/src/expand/finish_refs.rs	Expander.finish_refs	method	pub		Expands the schema files reached only through `$ref`, once the layer's names are known.
+sym	crates/load/src/expand/finish_refs.rs	Expander.queue_sibling_elements	method	private	2	
+sym	crates/load/src/expand/finish_refs.rs	Expander.report_declared_twice	method	private	2	
+sym	crates/load/src/expand/finish_refs.rs	SCHEMAS_KEY	constant	private		
+sym	crates/load/src/expand/finish_refs.rs	VisibleDeclaration	struct	pub		A declaration of a name, in this layer or in one it builds on.
+sym	crates/load/src/expand/finish_refs.rs	declared_schemas	function	private	2	The layer's `schemas` object, made when it is missing or holds something else.
+sym	crates/load/src/expand/finish_refs.rs	declares_own	function	private	2	`Object.hasOwn(tree.schemas, name)`: whether the layer's own `schemas` declares the name.
+sym	crates/load/src/expand/finish_refs.rs	enqueue_all	function	private	3	Moves the refs added since the last look into the queue, each element once.
+file	crates/load/src/expand/include.rs	`$include`: the mappings of other files, merged into the mapping that names them.
+sym	crates/load/src/expand/include.rs	Expander.include	method	pub(super)		
+sym	crates/load/src/expand/include.rs	Expander.include_step	method	private	2	Everything one `$include` item needs before its mapping is merged: charged, resolved, parsed, found, checked for a cycle and recorded as ...
+sym	crates/load/src/expand/include.rs	Expander.include_target	method	private	2	The file an `$include` path names, resolved and parsed; `None` when it was refused (the reason is reported) or holds no node.
+sym	crates/load/src/expand/include.rs	Expander.merge_include	method	private	2	
+sym	crates/load/src/expand/include.rs	Expander.report_include_cycle	method	private	2	
+sym	crates/load/src/expand/include.rs	Expander.report_include_fragment	method	private	2	
+sym	crates/load/src/expand/include.rs	Expander.shape	method	pub(super)	2	
+sym	crates/load/src/expand/include.rs	IncludeMerge	struct	private	2	A mapping found for an `$include`, and how it was reached.
+sym	crates/load/src/expand/include.rs	IncludeStep	enum	private		What one `$include` item leads to.
+sym	crates/load/src/expand/include.rs	SCHEMAS_POINTER	constant	private		
+sym	crates/load/src/expand/include.rs	record_schema_sources	function	private	2	The schemas an include brought, each to the file element it came from.
+sym	crates/load/src/expand/include.rs	string_of	function	pub(super)		The text of a scalar the core schema reads as a string.
+file	crates/load/src/expand/items.rs	The keys of one mapping, written in a file or brought by an `$include`.
+sym	crates/load/src/expand/items.rs	Expander.items	method	pub(super)		
+sym	crates/load/src/expand/items.rs	Expander.report_duplicate_include	method	private	2	
+sym	crates/load/src/expand/items.rs	Expander.report_duplicate_key	method	private	2	
+sym	crates/load/src/expand/items.rs	Expander.report_key_not_scalar	method	private	2	
+sym	crates/load/src/expand/items.rs	Expander.reserved	method	pub(super)	2	
+sym	crates/load/src/expand/items.rs	KeysView	struct	private		What the keys of a mapping say about it, to choose among the conditional branches of a schema.
+sym	crates/load/src/expand/items.rs	KeysView.has	method	public		
+sym	crates/load/src/expand/items.rs	KeysView.open	method	public	2	
+sym	crates/load/src/expand/items.rs	KeysView.scalar	method	public		
+sym	crates/load/src/expand/items.rs	first_defined_here	function	private	3	
+file	crates/load/src/expand/json_file.rs	A `$file` JSON file, read once per real path and made safe for the loader's tree.
+sym	crates/load/src/expand/json_file.rs	Expander.json_file	method	pub(super)		A JSON file parsed once per real path and turned into the loader's own tree (no reserved key, reported at the first site that reads it), ...
+sym	crates/load/src/expand/json_file.rs	Expander.json_safe	method	private	2	
+sym	crates/load/src/expand/json_file.rs	JsonCost	struct	private		What one use of a JSON file costs, counted as the file is made safe.
+sym	crates/load/src/expand/json_file.rs	MAX_PARSED_NESTING	constant	private		The nesting past which no use of a file could pass: the walk counts one level more than the limit, and a use adds its own depth to it.
+sym	crates/load/src/expand/json_file.rs	bracket_depth_of	function	private	2	The deepest nesting of `[` and `{` outside strings.
+sym	crates/load/src/expand/json_file.rs	parse_json_document	function	pub(crate)	2	The value of a JSON text as the parser reads it (a number beyond `f64` stays a token), `Ok(None)` when it nests deeper than `max_nesting`...
+sym	crates/load/src/expand/json_file.rs	parse_json_text	function	private	2	The value of a JSON text for a `$file` use, `Ok(None)` when it nests deeper than any use could admit (it is not parsed), or the parser's ...
+sym	crates/load/src/expand/json_file.rs	parser_message	function	private	5	V8's message for a refused `text`; `own_text` words a text V8 parses and the parser here refuses (a lone surrogate escape).
+file	crates/load/src/expand/mapping_index.rs	A mapping's pairs by key, and the readings built on them: `keyString`, `mapIndex`, `navigate`.
+sym	crates/load/src/expand/mapping_index.rs	Expander.mapping_index	method	pub(crate)		A mapping's pairs by key (the first of a duplicated key, as a scan finds it), built once per mapping: a lookup by name never rescans a la...
+sym	crates/load/src/expand/mapping_index.rs	Expander.navigate	method	pub(crate)	2	The node `fragment` (a JSON Pointer) points at in `file`: its root when there is no fragment.
+sym	crates/load/src/expand/mapping_index.rs	IndexedPair	struct	private	2	
+sym	crates/load/src/expand/mapping_index.rs	MappingIndex	struct	pub		The first pair of each key of one mapping, and what a scalar value of it resolves to.
+sym	crates/load/src/expand/mapping_index.rs	MappingIndex.has	method	pub		Whether some pair is written with `key`.
+sym	crates/load/src/expand/mapping_index.rs	MappingIndex.of	method	private	3	
+sym	crates/load/src/expand/mapping_index.rs	MappingIndex.pair_index	method	pub		The position among the mapping's pairs of the first pair written with `key`.
+sym	crates/load/src/expand/mapping_index.rs	MappingIndex.scalar_of	method	pub(super)		The resolved value of the first pair of `key`, when it is a scalar.
+sym	crates/load/src/expand/mapping_index.rs	key_string	function	pub	2	The text a scalar key is written as: the source for a plain scalar, else the value's JavaScript text.
+sym	crates/load/src/expand/mapping_index.rs	shown_target	function	pub(super)		`path` or `path#fragment`, as a message names a target.
+file	crates/load/src/expand/scalar.rs	A scalar of the tree, and the P6 check of its type against the authoring schema.
+sym	crates/load/src/expand/scalar.rs	Expander.check_quoted_integer	method	private	2	P6, the ADR's own `version: '1'`: where a string or an integer goes, a quoted whole number in plain decimal that the integer form takes i...
+sym	crates/load/src/expand/scalar.rs	Expander.check_type	method	private	2	P6 (ADR 0002 section 3): a scalar whose YAML type is not one the authoring schema accepts at this position, null included.
+sym	crates/load/src/expand/scalar.rs	Expander.scalar	method	pub(super)	2	
+sym	crates/load/src/expand/scalar.rs	MAX_SAFE_INTEGER	constant	private		2^53 - 1: the largest whole number a JavaScript number holds exactly.
+sym	crates/load/src/expand/scalar.rs	NULL_SPELLINGS	constant	private		The plain spellings of null that a data position refuses: it must be written `null`.
+sym	crates/load/src/expand/scalar.rs	json_text_of	function	private	3	`JSON.stringify` of a string.
+sym	crates/load/src/expand/scalar.rs	safe_whole_number	function	private	2	The value of text that is a whole number in plain decimal (`-?(0|[1-9][0-9]*)`) within the safe integer range, else `None`.
+sym	crates/load/src/expand/scalar.rs	scalar_type_name	function	private	2	
+sym	crates/load/src/expand/scalar.rs	scalar_type_of	function	private	2	The type of a resolved scalar; a number with no finite value is a number, as in JavaScript.
+file	crates/load/src/expand/scope.rs	What the expansion carries down the tree: where it is, what the schema says of it, and the chain of files it came through.
+sym	crates/load/src/expand/scope.rs	JsonFile	enum	pub(super)		A `$file` JSON file, parsed and made safe once per real path, then charged per use.
+sym	crates/load/src/expand/scope.rs	MapKeys	struct	pub(super)		The keys one mapping received, its own and those its `$include`s merged, in order, each with where it was first written.
+sym	crates/load/src/expand/scope.rs	Scope	struct	pub(super)		Where the expansion is in one tree.
+sym	crates/load/src/expand/scope.rs	Scope.stack_with	method	pub(super)		The chain extended by one file.
+sym	crates/load/src/expand/scope.rs	StackEntry	struct	pub(super)		One file of the `$include`/`$file` chain: `key` is the real path, `shown` the written one.

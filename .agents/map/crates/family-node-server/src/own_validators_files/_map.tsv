@@ -1,0 +1,8 @@
+dir	crates/family-node-server/src/own_validators_files		
+file	crates/family-node-server/src/own_validators_files/tests.rs	The files of a server target's own validator library, over a library that renders a marker.
+sym	crates/family-node-server/src/own_validators_files/tests.rs	MarkerLibrary	struct	private		
+sym	crates/family-node-server/src/own_validators_files/tests.rs	MarkerLibrary.adapter_export	method	public		
+sym	crates/family-node-server/src/own_validators_files/tests.rs	MarkerLibrary.object_validator	method	public		
+sym	crates/family-node-server/src/own_validators_files/tests.rs	MarkerLibrary.operation_input_validator	method	public		
+sym	crates/family-node-server/src/own_validators_files/tests.rs	MarkerLibrary.support_module	method	public		
+sym	crates/family-node-server/src/own_validators_files/tests.rs	MarkerLibrary.support_source	method	public		

@@ -1,0 +1,3 @@
+dir	scripts/consumers/targets/nextjs/app/seampact-control/script		
+file	scripts/consumers/targets/nextjs/app/seampact-control/script/route.tsx	
+sym	scripts/consumers/targets/nextjs/app/seampact-control/script/route.tsx	runtime	constant	export		

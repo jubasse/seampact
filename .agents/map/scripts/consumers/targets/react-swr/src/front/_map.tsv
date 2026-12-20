@@ -1,0 +1,10 @@
+dir	scripts/consumers/targets/react-swr/src/front		
+file	scripts/consumers/targets/react-swr/src/front/app.tsx	The react-swr consumer's app: the channel's tasks through the generated SWR hooks over the generated fetch client, an infinite list with ...
+sym	scripts/consumers/targets/react-swr/src/front/app.tsx	CreateTask	function	export		
+sym	scripts/consumers/targets/react-swr/src/front/app.tsx	GENERAL_CHANNEL_ID	constant	export		
+sym	scripts/consumers/targets/react-swr/src/front/app.tsx	InfiniteTaskList	function	export		
+sym	scripts/consumers/targets/react-swr/src/front/app.tsx	TaskList	function	export		
+sym	scripts/consumers/targets/react-swr/src/front/app.tsx	tasksHooksFor	function	export		The hooks over a client calling the page's own origin with the user's token.
+file	scripts/consumers/targets/react-swr/src/front/main.tsx	The app's entry, which `vite build` bundles: the SWR configuration and the channel's tasks.
+sym	scripts/consumers/targets/react-swr/src/front/main.tsx	Tasks	constant	private		
+sym	scripts/consumers/targets/react-swr/src/front/main.tsx	root	constant	private		

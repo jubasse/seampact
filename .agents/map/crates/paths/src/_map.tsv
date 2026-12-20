@@ -1,0 +1,61 @@
+dir	crates/paths/src		Validated relative output paths, their case-insensitive c...
+file	crates/paths/src/case_folded.rs	The case-folded form of a path, for comparisons that must ignore case.
+sym	crates/paths/src/case_folded.rs	case_folded	function	pub		The path lower-cased, upper-cased, then lower-cased again, so two spellings a case-insensitive file system treats as one name fold to the...
+sym	crates/paths/src/case_folded.rs	nfc_case_folded	function	pub		The path NFC-normalised, then [`case_folded`]: the key two paths share on a file system that ignores case and normalises Unicode.
+file	crates/paths/src/file_entry.rs	What the file system holds at a path, read without following a link, and where one path lies against another by its text.
+sym	crates/paths/src/file_entry.rs	is_inside_or_equal	function	pub		Whether `child` is `parent` or lies below it, by the text of the two paths: neither is resolved against the file system.
+sym	crates/paths/src/file_entry.rs	is_strictly_inside	function	pub		Whether `child` lies below `parent` and is not `parent` itself, by the text of the two paths.
+sym	crates/paths/src/file_entry.rs	is_symbolic_link	function	pub		Whether `path` is a symbolic link, dangling or not; `false` when nothing is there.
+sym	crates/paths/src/file_entry.rs	lstat_if_present	function	pub		The metadata of `path` without following a symbolic link, `None` when there is nothing there.
+file	crates/paths/src/lib.rs	Validated relative output paths, their case-insensitive clashes and the untrusted entry rules.
+sym	crates/paths/src/lib.rs	case_folded	module	private		
+sym	crates/paths/src/lib.rs	file_entry	module	private		
+sym	crates/paths/src/lib.rs	node_path	module	pub	2	
+sym	crates/paths/src/lib.rs	output_path_set	module	private		
+sym	crates/paths/src/lib.rs	relative_output_path	module	private		
+sym	crates/paths/src/lib.rs	unsafe_path_reason	module	private		
+file	crates/paths/src/node_path.rs	Node's `path` arithmetic and package lookup, lexical: no file system, no symbolic links.
+sym	crates/paths/src/node_path.rs	CURRENT_DIRECTORY	constant	private		
+sym	crates/paths/src/node_path.rs	NODE_MODULES	constant	private		
+sym	crates/paths/src/node_path.rs	PACKAGE_MANIFEST	constant	private		
+sym	crates/paths/src/node_path.rs	dirname	function	pub	2	`path.dirname(path)`: the parent, the root for the root, `.` for a bare name.
+sym	crates/paths/src/node_path.rs	join	function	pub	3	`path.join(base, segment)`: joined and normalised; a relative result keeps its leading `..`.
+sym	crates/paths/src/node_path.rs	node_modules_lookup	function	pub		The directory of the package `package_name` as Node's `node_modules` lookup finds it from `start`: the first `<ancestor>/node_modules/<pa...
+sym	crates/paths/src/node_path.rs	normalised	function	private	9	
+sym	crates/paths/src/node_path.rs	relative	function	pub	4	`path.relative(from, to)` for two normalised paths of one kind.
+sym	crates/paths/src/node_path.rs	resolve	function	pub	2	`path.resolve(base, segment)` for an absolute `base`: `segment` joined and normalised; an absolute `segment` replaces `base`.
+sym	crates/paths/src/node_path.rs	resolve_from_working_directory	function	pub		`path.resolve(path)`: joined to the working directory when relative, then normalised.
+file	crates/paths/src/output_path_set.rs	The output paths of one root, checked for names a file system would read as one.
+sym	crates/paths/src/output_path_set.rs	OutputPathClash	enum	pub		Why a path clashes with an earlier path of the same [`OutputPathSet`].
+sym	crates/paths/src/output_path_set.rs	OutputPathClash.fmt	method	public	4	
+sym	crates/paths/src/output_path_set.rs	OutputPathSet	struct	pub	2	The paths written below one root so far, by exact spelling and by [`case_folded`] key.
+sym	crates/paths/src/output_path_set.rs	OutputPathSet.directory_clash	method	private	2	
+sym	crates/paths/src/output_path_set.rs	OutputPathSet.file_clash	method	private	2	
+sym	crates/paths/src/output_path_set.rs	OutputPathSet.insert	method	pub		Adds the path and answers how it clashes with an earlier one, if it does.
+sym	crates/paths/src/output_path_set.rs	OutputPathSet.new	method	pub		An empty set.
+sym	crates/paths/src/output_path_set.rs	OutputPathSet.remember	method	private	2	
+file	crates/paths/src/relative_output_path.rs	A relative POSIX path that stays inside its output root.
+sym	crates/paths/src/relative_output_path.rs	ParseOutputPathError	struct	pub	4	A path [`RelativeOutputPath::try_new`] refuses, with the reason it gives.
+sym	crates/paths/src/relative_output_path.rs	ParseOutputPathError.path	method	pub	17	The refused path, as given.
+sym	crates/paths/src/relative_output_path.rs	ParseOutputPathError.reason	method	pub	7	The first reason that holds.
+sym	crates/paths/src/relative_output_path.rs	RelativeOutputPath	struct	pub		A relative POSIX path that stays inside the root it is joined to: not empty, no `\`, no absolute or drive prefix, no NUL, no empty, `.` o...
+sym	crates/paths/src/relative_output_path.rs	RelativeOutputPath.as_path	method	pub		The path, to join to an output root.
+sym	crates/paths/src/relative_output_path.rs	RelativeOutputPath.as_ref	method	public		
+sym	crates/paths/src/relative_output_path.rs	RelativeOutputPath.as_str	method	pub		The path text, segments joined by `/`.
+sym	crates/paths/src/relative_output_path.rs	RelativeOutputPath.cmp	method	public	3	
+sym	crates/paths/src/relative_output_path.rs	RelativeOutputPath.directories	method	pub		Each directory of the path, from the outermost: `a/b/c.ts` has `a` and `a/b`.
+sym	crates/paths/src/relative_output_path.rs	RelativeOutputPath.file_name	method	pub		The last segment: `c.ts` for `a/b/c.ts`.
+sym	crates/paths/src/relative_output_path.rs	RelativeOutputPath.fmt	method	public	3	
+sym	crates/paths/src/relative_output_path.rs	RelativeOutputPath.partial_cmp	method	public		
+sym	crates/paths/src/relative_output_path.rs	RelativeOutputPath.try_new	method	pub		The path, once checked against every [`UnsafePathReason`].
+file	crates/paths/src/unsafe_path_reason.rs	Why a path is not a relative POSIX path that stays inside its root.
+sym	crates/paths/src/unsafe_path_reason.rs	OUTPUT_PATH_ORDER	constant	private		The order of `generated-paths.ts#unsafePathReason`, which names the first reason that holds.
+sym	crates/paths/src/unsafe_path_reason.rs	UNTRUSTED_ENTRY_ORDER	constant	private		The order of the bundle tarball reader, which names a NUL before a backslash.
+sym	crates/paths/src/unsafe_path_reason.rs	UnsafePathReason	enum	pub		Why a path could leave its root or is no portable relative path.
+sym	crates/paths/src/unsafe_path_reason.rs	UnsafePathReason.as_str	method	pub		The reason as the generated-file writer words it, after "and": `it is empty`.
+sym	crates/paths/src/unsafe_path_reason.rs	UnsafePathReason.fmt	method	public	3	
+sym	crates/paths/src/unsafe_path_reason.rs	UnsafePathReason.holds_for	method	private		
+sym	crates/paths/src/unsafe_path_reason.rs	first_reason	function	private		
+sym	crates/paths/src/unsafe_path_reason.rs	has_drive_prefix	function	private	2	`/^[A-Za-z]:/`: an ASCII letter, then a colon.
+sym	crates/paths/src/unsafe_path_reason.rs	output_path_problem	function	pub(crate)		The first reason the output path is unsafe, in the order of the generated-file writer.
+sym	crates/paths/src/unsafe_path_reason.rs	untrusted_entry_problem	function	pub		The first reason a tarball or git tree entry path is unsafe, in the bundle readers' order: empty, NUL, backslash, absolute, then an empty...

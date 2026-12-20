@@ -1,0 +1,15 @@
+dir	scripts/consumers/targets/laravel		The Laravel consumer (ADR 0023 "The consumer and the proo...
+sub	scripts/consumers/targets/laravel/app/Http/Controllers	
+sub	scripts/consumers/targets/laravel/app/Http/Middleware	
+sub	scripts/consumers/targets/laravel/app/Providers	
+sub	scripts/consumers/targets/laravel/app/Suite	
+sub	scripts/consumers/targets/laravel/bootstrap	
+sub	scripts/consumers/targets/laravel/config	
+sub	scripts/consumers/targets/laravel/pack-laravel	The pack-laravel variant of the Laravel consumer: the fil...
+sub	scripts/consumers/targets/laravel/public	
+sub	scripts/consumers/targets/laravel/routes	
+sub	scripts/consumers/targets/laravel/suite	
+file	scripts/consumers/targets/laravel/README.md	The Laravel consumer (ADR 0023 "The consumer and the proof"): a Laravel 13 app that seampact/laravel generates every operation of the ref...
+file	scripts/consumers/targets/laravel/artisan	
+sym	scripts/consumers/targets/laravel/artisan	app	variable	public		
+file	scripts/consumers/targets/laravel/assemble.sh	Assembles the Laravel consumer in <work>: `assemble.sh <work> <bundled> [allow-listed|route-check-off|hook-check-off|pack-laravel|laravel...

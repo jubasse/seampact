@@ -1,0 +1,8 @@
+dir	examples/nestjs-react/src/web		
+file	examples/nestjs-react/src/web/app.tsx	
+sym	examples/nestjs-react/src/web/app.tsx	App	function	export		
+file	examples/nestjs-react/src/web/main.tsx	
+sym	examples/nestjs-react/src/web/main.tsx	root	constant	private		
+file	examples/nestjs-react/src/web/notes.ts	
+sym	examples/nestjs-react/src/web/notes.ts	Notes	constant	export		
+sym	examples/nestjs-react/src/web/notes.ts	client	constant	private	2	The backend URL is an argument, never generated: Vite reads it from VITE_API_URL (see `.env.example`).

@@ -1,0 +1,139 @@
+dir	crates/gen-symfony/src/php		
+file	crates/gen-symfony/src/php/access_table.rs	The api's access table, keyed by route name, for the app's `access_control` rules and voters (`AccessTableFile.php`): each operation's ac...
+sym	crates/gen-symfony/src/php/access_table.rs	KINDS_DOC	constant	private		
+sym	crates/gen-symfony/src/php/access_table.rs	ROUTES_DOC	constant	private		
+sym	crates/gen-symfony/src/php/access_table.rs	access_table_declaration	function	pub(crate)		The access table class and the file that claimed its names.
+sym	crates/gen-symfony/src/php/access_table.rs	row	function	private	2	
+sym	crates/gen-symfony/src/php/access_table.rs	strings	function	private	4	
+sym	crates/gen-symfony/src/php/access_table.rs	wrapped	function	private	5	
+file	crates/gen-symfony/src/php/boundary_subscriber.rs	The boundary of the api, which the bundle registers as an event subscriber (`BundleFiles.php`, `boundary`): it names the contract class, ...
+sym	crates/gen-symfony/src/php/boundary_subscriber.rs	CONSTRAINT_CLASS	constant	private		
+sym	crates/gen-symfony/src/php/boundary_subscriber.rs	LOGIC_EXCEPTION	constant	private		
+sym	crates/gen-symfony/src/php/boundary_subscriber.rs	boundary_subscriber_declaration	function	pub(crate)		The boundary subscriber class and the file that claimed its names.
+file	crates/gen-symfony/src/php/bundle.rs	The api's bundle, which the app lists in `config/bundles.php` (`BundleFiles.php`, `bundle`): its configuration under `seampact_<api>` (`r...
+sym	crates/gen-symfony/src/php/bundle.rs	ABSTRACT_BUNDLE	constant	private		
+sym	crates/gen-symfony/src/php/bundle.rs	BundleInput	struct	pub(crate)		What the bundle is built from.
+sym	crates/gen-symfony/src/php/bundle.rs	CONFIGURATOR_FUNCTIONS	constant	private		
+sym	crates/gen-symfony/src/php/bundle.rs	CONTAINER_BUILDER	constant	private		
+sym	crates/gen-symfony/src/php/bundle.rs	CONTAINER_CONFIGURATOR	constant	private		
+sym	crates/gen-symfony/src/php/bundle.rs	DEFINITION_CONFIGURATOR	constant	private		
+sym	crates/gen-symfony/src/php/bundle.rs	INVALID_CONFIGURATION	constant	private		
+sym	crates/gen-symfony/src/php/bundle.rs	PACKAGE_NAMESPACE	constant	private		
+sym	crates/gen-symfony/src/php/bundle.rs	PASS_CONFIG	constant	private		
+sym	crates/gen-symfony/src/php/bundle.rs	SERVICE_ROLES	constant	private		The bundle's constants naming the id of each service it registers, and the role ending the id.
+sym	crates/gen-symfony/src/php/bundle.rs	boot_method	function	private	2	
+sym	crates/gen-symfony/src/php/bundle.rs	build_method	function	private	2	
+sym	crates/gen-symfony/src/php/bundle.rs	bundle_declaration	function	pub(crate)		The bundle class and the file that claimed its names.
+sym	crates/gen-symfony/src/php/bundle.rs	configure_method	function	private	2	
+sym	crates/gen-symfony/src/php/bundle.rs	framework_controllers	function	private		The controllers as `var_export` writes the list.
+sym	crates/gen-symfony/src/php/bundle.rs	load_extension_method	function	private	2	
+sym	crates/gen-symfony/src/php/bundle.rs	scalar_node	function	private		
+file	crates/gen-symfony/src/php/controller_pass.rs	The compiler pass that points each endpoints interface at the one service implementing it, a controller the routes name by the interface ...
+sym	crates/gen-symfony/src/php/controller_pass.rs	CONTAINER_BUILDER	constant	private		
+sym	crates/gen-symfony/src/php/controller_pass.rs	CONTROLLER_TAG	constant	private		
+sym	crates/gen-symfony/src/php/controller_pass.rs	PASS_DOC	constant	private		
+sym	crates/gen-symfony/src/php/controller_pass.rs	PASS_INTERFACE	constant	private		
+sym	crates/gen-symfony/src/php/controller_pass.rs	PRIORITY	constant	private		
+sym	crates/gen-symfony/src/php/controller_pass.rs	controller_pass_declaration	function	pub(crate)		The controller pass class and the file that claimed its names.
+sym	crates/gen-symfony/src/php/controller_pass.rs	process_body	function	private	2	
+file	crates/gen-symfony/src/php/endpoints.rs	The controller interfaces in their Symfony form (`EndpointsInterfaces.php`): one per resource, each method taking the operation's input, ...
+sym	crates/gen-symfony/src/php/endpoints.rs	INPUT_PARAMETER	constant	private		
+sym	crates/gen-symfony/src/php/endpoints.rs	INTERFACE_DOC	constant	private		
+sym	crates/gen-symfony/src/php/endpoints.rs	endpoints_declarations	function	pub(crate)		The endpoints interface of each resource the kept operations belong to, in the order the resources first appear, each with the file that ...
+file	crates/gen-symfony/src/php/identity_files.rs	The classes Symfony matches by type, generated per api over the shared runtime (`ApiIdentityFiles.php`): the `SeampactOperation` attribut...
+sym	crates/gen-symfony/src/php/identity_files.rs	ATTRIBUTE_CLASS	constant	private		
+sym	crates/gen-symfony/src/php/identity_files.rs	ATTRIBUTE_TARGET	constant	private		
+sym	crates/gen-symfony/src/php/identity_files.rs	api_identity_declarations	function	pub(crate)		The operation attribute and the four interfaces, each with the file that claimed its names.
+sym	crates/gen-symfony/src/php/identity_files.rs	operation_attribute	function	private	2	
+file	crates/gen-symfony/src/php/input_constraint.rs	Each operation's generated input constraint and its validator (`InputConstraintFiles.php`): the validator declares the operation's input ...
+sym	crates/gen-symfony/src/php/input_constraint.rs	CONSTRAINTS_NAMESPACE	constant	private		
+sym	crates/gen-symfony/src/php/input_constraint.rs	InputConstraintInput	struct	pub(crate)		What the input constraint of one operation is built from.
+sym	crates/gen-symfony/src/php/input_constraint.rs	SHAPE_METHOD	constant	private		
+sym	crates/gen-symfony/src/php/input_constraint.rs	ShapeWriter	struct	private	2	Writes the plan as `new InputShape(...)`, naming each class through the validator's file.
+sym	crates/gen-symfony/src/php/input_constraint.rs	ShapeWriter.check	method	private	4	
+sym	crates/gen-symfony/src/php/input_constraint.rs	ShapeWriter.checks	method	private	5	
+sym	crates/gen-symfony/src/php/input_constraint.rs	ShapeWriter.construct	method	private	3	A creation on one line, or one argument per line with a trailing comma when it has two or more or its one argument spans lines.
+sym	crates/gen-symfony/src/php/input_constraint.rs	ShapeWriter.input_shape	method	private	2	
+sym	crates/gen-symfony/src/php/input_constraint.rs	ShapeWriter.member	method	private	4	The arguments in the constructor's order: the JSON type, presence, nullability, checks, native constraints, properties, unknown keys, items.
+sym	crates/gen-symfony/src/php/input_constraint.rs	ShapeWriter.members	method	private	6	
+sym	crates/gen-symfony/src/php/input_constraint.rs	ShapeWriter.native_constraint	method	private	2	
+sym	crates/gen-symfony/src/php/input_constraint.rs	ShapeWriter.runtime_case	method	private	8	
+sym	crates/gen-symfony/src/php/input_constraint.rs	ShapeWriter.runtime_name	method	private	4	
+sym	crates/gen-symfony/src/php/input_constraint.rs	input_constraint_declarations	function	pub(crate)		The constraint and its validator, each with the file that claimed its names.
+sym	crates/gen-symfony/src/php/input_constraint.rs	spans_lines	function	private	2	
+file	crates/gen-symfony/src/php/input_resolver.rs	The api's input value resolver, tagged `controller.argument_value_resolver` at priority 150 (`InputResolverFile.php`): for a parameter ty...
+sym	crates/gen-symfony/src/php/input_resolver.rs	ARGUMENT_CLASS	constant	private		
+sym	crates/gen-symfony/src/php/input_resolver.rs	BYPASSED_EXCEPTION	constant	private		
+sym	crates/gen-symfony/src/php/input_resolver.rs	BYPASSED_TAIL	constant	private		
+sym	crates/gen-symfony/src/php/input_resolver.rs	PRIORITY	constant	private		
+sym	crates/gen-symfony/src/php/input_resolver.rs	REQUEST_CLASS	constant	private		
+sym	crates/gen-symfony/src/php/input_resolver.rs	RESOLVER_INTERFACE	constant	private		
+sym	crates/gen-symfony/src/php/input_resolver.rs	input_resolver_declaration	function	pub(crate)		The input resolver class and the file that claimed its names.
+sym	crates/gen-symfony/src/php/input_resolver.rs	resolve_body	function	private	2	
+file	crates/gen-symfony/src/php/names.rs	Every PHP name the target writes for one api, computed once (`SymfonyPlacement.php`): the shared names of the api layout, then the Symfon...
+sym	crates/gen-symfony/src/php/names.rs	API_KEY_SEPARATOR	constant	private		
+sym	crates/gen-symfony/src/php/names.rs	CONFIGURATION_ALIAS_PREFIX	constant	private		
+sym	crates/gen-symfony/src/php/names.rs	CONSTRAINT_SUFFIX	constant	private		
+sym	crates/gen-symfony/src/php/names.rs	InputRulesSupport	enum	pub		Whether the target generates the interface the app implements to add input rules.
+sym	crates/gen-symfony/src/php/names.rs	PlacedOperation	struct	pub		A kept operation with the names the layout gives it.
+sym	crates/gen-symfony/src/php/names.rs	SymfonyNames	struct	pub		The names of one api's classes.
+sym	crates/gen-symfony/src/php/names.rs	SymfonyNames.api_key	method	pub	4	The api key: the lower-case words of the api's name joined by `_`.
+sym	crates/gen-symfony/src/php/names.rs	SymfonyNames.claim	method	pub(crate)		Claims the placement classes, the constraint and validator of each kept operation that has names, and the identities under `<namespace>\S...
+sym	crates/gen-symfony/src/php/names.rs	SymfonyNames.class_of	method	pub		The class of `role`.
+sym	crates/gen-symfony/src/php/names.rs	SymfonyNames.configuration_alias	method	pub(crate)		The name of the api's bundle configuration, `seampact_<api key>`.
+sym	crates/gen-symfony/src/php/names.rs	SymfonyNames.input_constraint	method	pub(crate)		The input constraint and its validator of a kept operation.
+sym	crates/gen-symfony/src/php/names.rs	SymfonyNames.input_rules	method	pub	3	The input rules interface, `None` for a target that refuses app input rules.
+sym	crates/gen-symfony/src/php/names.rs	SymfonyNames.runtime	method	pub	5	The full name of the runtime class `simple_name`.
+sym	crates/gen-symfony/src/php/names.rs	VALIDATOR_SUFFIX	constant	private		
+sym	crates/gen-symfony/src/php/names.rs	placed_operations	function	pub(crate)		The kept operations that have names, each with its position in the IR.
+file	crates/gen-symfony/src/php/route_loader.rs	The api's route loader, tagged `routing.loader` (`RouteLoaderFile.php`): it serves the `seampact` type for its own api key only and regis...
+sym	crates/gen-symfony/src/php/route_loader.rs	DEFAULTS_DOC	constant	private		
+sym	crates/gen-symfony/src/php/route_loader.rs	LOADER_CLASS	constant	private		
+sym	crates/gen-symfony/src/php/route_loader.rs	LoaderDefaults	struct	pub(crate)		The run-time defaults the entry's options set, which the loader's `DEFAULTS` holds.
+sym	crates/gen-symfony/src/php/route_loader.rs	ROUTES_DOC	constant	private		
+sym	crates/gen-symfony/src/php/route_loader.rs	ROUTE_CLASS	constant	private		
+sym	crates/gen-symfony/src/php/route_loader.rs	ROUTE_COLLECTION_CLASS	constant	private		
+sym	crates/gen-symfony/src/php/route_loader.rs	keyed	function	private	12	
+sym	crates/gen-symfony/src/php/route_loader.rs	load_method	function	private	2	
+sym	crates/gen-symfony/src/php/route_loader.rs	loader_parameters	function	private	3	`mixed $resource, ?string $type = null`.
+sym	crates/gen-symfony/src/php/route_loader.rs	route_loader_declaration	function	pub(crate)		The route loader class and the file that claimed its names.
+sym	crates/gen-symfony/src/php/route_loader.rs	supports_method	function	private	2	
+sym	crates/gen-symfony/src/php/route_loader.rs	wrapped	function	private	5	
+file	crates/gen-symfony/src/php/schema_constraints.rs	Symfony Validator attributes on the members of the generated schema classes, for the app's own `validate()` calls (`SchemaConstraints.php`).
+sym	crates/gen-symfony/src/php/schema_constraints.rs	CONSTRAINTS_ALIAS	constant	private		
+sym	crates/gen-symfony/src/php/schema_constraints.rs	CONSTRAINTS_NAMESPACE	constant	private		
+sym	crates/gen-symfony/src/php/schema_constraints.rs	CONSTRUCTOR	constant	private		
+sym	crates/gen-symfony/src/php/schema_constraints.rs	add_schema_constraints	function	pub(crate)		Adds the constraints of each member to the promoted parameter that holds it, and the rules left out to the class's comment.
+sym	crates/gen-symfony/src/php/schema_constraints.rs	arguments_of	function	private	2	
+sym	crates/gen-symfony/src/php/schema_constraints.rs	attach	function	private	2	
+sym	crates/gen-symfony/src/php/schema_constraints.rs	attribute_of	function	private	2	
+sym	crates/gen-symfony/src/php/schema_constraints.rs	constructor_parameter	function	private	2	
+sym	crates/gen-symfony/src/php/schema_constraints.rs	value_of	function	private	2	
+file	crates/gen-symfony/src/php/settings.rs	The `seampact_<api>` bundle configuration as the boundary reads it (`BundleFiles.php`, `settings`): a literal value checked at the contai...
+sym	crates/gen-symfony/src/php/settings.rs	CONTAINER_BUILDER	constant	private		
+sym	crates/gen-symfony/src/php/settings.rs	SETTINGS_DOC	constant	private		
+sym	crates/gen-symfony/src/php/settings.rs	UNEXPECTED_VALUE	constant	private		
+sym	crates/gen-symfony/src/php/settings.rs	body_validation	function	private	4	
+sym	crates/gen-symfony/src/php/settings.rs	body_validation_of	function	private	2	
+sym	crates/gen-symfony/src/php/settings.rs	config_entry	function	private		
+sym	crates/gen-symfony/src/php/settings.rs	constructor	function	private	2	
+sym	crates/gen-symfony/src/php/settings.rs	literal_refusals	function	private	2	
+sym	crates/gen-symfony/src/php/settings.rs	public_origin_method	function	private	2	
+sym	crates/gen-symfony/src/php/settings.rs	responses_of	function	private	2	
+sym	crates/gen-symfony/src/php/settings.rs	responses_refusal	function	private	2	
+sym	crates/gen-symfony/src/php/settings.rs	responses_value	function	private	2	
+sym	crates/gen-symfony/src/php/settings.rs	settings_declaration	function	pub(crate)		The settings class and the file that claimed its names.
+sym	crates/gen-symfony/src/php/settings.rs	texts	function	private	4	
+sym	crates/gen-symfony/src/php/settings.rs	throw_unless	function	private	2	
+file	crates/gen-symfony/src/php/syntax.rs	The small pieces the symfony classes are written from: the `#[Exclude]` mark of a class the bundle registers itself, private constants an...
+sym	crates/gen-symfony/src/php/syntax.rs	EXCLUDE_ATTRIBUTE	constant	private		
+sym	crates/gen-symfony/src/php/syntax.rs	STRING_TYPE	constant	private		
+sym	crates/gen-symfony/src/php/syntax.rs	chained	function	pub	2	`target` with each of `calls` chained after it, in order.
+sym	crates/gen-symfony/src/php/syntax.rs	class_name_of	function	pub		`Name::class`, the name as `file` writes it.
+sym	crates/gen-symfony/src/php/syntax.rs	exclude_attribute	function	pub		`#[Exclude]`: an app's resource import, such as the skeleton's `App\: resource: '../src/'`, then skips the class, so its autowired defini...
+sym	crates/gen-symfony/src/php/syntax.rs	inline	function	pub		An array written on one line, as code writes it.
+sym	crates/gen-symfony/src/php/syntax.rs	made_static	function	pub(super)		A static method, as its other modifiers say.
+sym	crates/gen-symfony/src/php/syntax.rs	private_constant	function	pub(super)		A private constant `name` of `value`, with the doc lines of `doc` (none for an empty text).
+sym	crates/gen-symfony/src/php/syntax.rs	protected_returning	function	pub		A protected method of no parameter that returns `value`.
+sym	crates/gen-symfony/src/php/syntax.rs	service_set	function	pub		`$services->set(<id>, <class>::class)`, the calls of a bundle's `loadExtension` chain after it.
+sym	crates/gen-symfony/src/php/syntax.rs	string_type	function	pub		The `string` type.

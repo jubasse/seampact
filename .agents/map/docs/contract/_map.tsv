@@ -1,0 +1,59 @@
+dir	docs/contract		Use these pages to write the contract.
+file	docs/contract/01-basics.md	Read this first.
+doc	docs/contract/01-basics.md	#	The shape of a contract		
+doc	docs/contract/01-basics.md	##	The main blocks		
+doc	docs/contract/01-basics.md	##	Settings flow down the tree		
+doc	docs/contract/01-basics.md	##	Where a snippet goes		
+doc	docs/contract/01-basics.md	##	A collection		
+doc	docs/contract/01-basics.md	##	A route of your own		
+doc	docs/contract/01-basics.md	##	Query parameters		
+doc	docs/contract/01-basics.md	##	Next		
+file	docs/contract/02-types-and-refs.md	Use this page to describe your data.
+doc	docs/contract/02-types-and-refs.md	#	Types and references		generate
+doc	docs/contract/02-types-and-refs.md	##	Write a schema		generate
+doc	docs/contract/02-types-and-refs.md	##	Unsupported schema forms		
+doc	docs/contract/02-types-and-refs.md	##	Split a contract into files		
+doc	docs/contract/02-types-and-refs.md	##	Next		
+file	docs/contract/03-errors.md	Use this page to say what a route can answer when it fails.
+doc	docs/contract/03-errors.md	#	Errors		
+doc	docs/contract/03-errors.md	##	Declare a code		
+doc	docs/contract/03-errors.md	##	Attach it to routes		
+doc	docs/contract/03-errors.md	##	The codes you get for free		
+doc	docs/contract/03-errors.md	##	Use your own code for a built-in case		
+doc	docs/contract/03-errors.md	##	Return an error from a handler		
+doc	docs/contract/03-errors.md	##	Next		
+file	docs/contract/04-access.md	Use this page to say who may call each route.
+doc	docs/contract/04-access.md	#	Access		
+doc	docs/contract/04-access.md	##	Open a route to everyone		
+doc	docs/contract/04-access.md	##	Require a signed-in caller		
+doc	docs/contract/04-access.md	##	Require a right		
+doc	docs/contract/04-access.md	##	Next		
+file	docs/contract/05-lists.md	A list is a route that returns many records.
+doc	docs/contract/05-lists.md	#	Lists		generate
+doc	docs/contract/05-lists.md	##	Declare a paging style		
+doc	docs/contract/05-lists.md	##	More styles		
+doc	docs/contract/05-lists.md	##	Use it on a list		
+doc	docs/contract/05-lists.md	##	Serve the whole list		
+doc	docs/contract/05-lists.md	##	Use `item`, not `output`		
+doc	docs/contract/05-lists.md	##	A list in a query parameter		generate
+doc	docs/contract/05-lists.md	##	Read the page in a handler		
+doc	docs/contract/05-lists.md	##	Ready-made styles		
+doc	docs/contract/05-lists.md	##	Next		
+file	docs/contract/06-versioning.md	Use this page to version an api, say how stable a route is, and retire a route.
+doc	docs/contract/06-versioning.md	#	Versioning and change		generate
+doc	docs/contract/06-versioning.md	##	The path version		
+doc	docs/contract/06-versioning.md	##	How stable is it		
+doc	docs/contract/06-versioning.md	##	Refuse breaking changes		
+doc	docs/contract/06-versioning.md	##	Retire a route		generate
+doc	docs/contract/06-versioning.md	##	Next		
+file	docs/contract/07-advanced.md	Use this page for uploads, downloads, lost updates, cache and shared bases.
+doc	docs/contract/07-advanced.md	#	Advanced		
+doc	docs/contract/07-advanced.md	##	Upload a file		
+doc	docs/contract/07-advanced.md	##	Download a file		
+doc	docs/contract/07-advanced.md	##	Catch lost updates		
+doc	docs/contract/07-advanced.md	##	Cache a read		
+doc	docs/contract/07-advanced.md	##	Several success statuses		
+doc	docs/contract/07-advanced.md	##	Share a base between apis		
+doc	docs/contract/07-advanced.md	##	Next		
+file	docs/contract/README.md	Use these pages to write the contract.
+doc	docs/contract/README.md	#	Contract		

@@ -1,0 +1,171 @@
+dir	php/ir/src/Config		
+file	php/ir/src/Config/AppConfig.php	
+sym	php/ir/src/Config/AppConfig.php	AppConfig	class	public		An app config as the PHP runner reads it.
+sym	php/ir/src/Config/AppConfig.php	AppConfig.__construct	method	public		
+file	php/ir/src/Config/AppConfigEntry.php	
+sym	php/ir/src/Config/AppConfigEntry.php	AppConfigEntry	class	public		One target entry with its absolute output root, `<outDir>/<out>`.
+sym	php/ir/src/Config/AppConfigEntry.php	AppConfigEntry.__construct	method	public		
+sym	php/ir/src/Config/AppConfigEntry.php	AppConfigEntry.apiRefs	method	public		The entry's `api`, or each of its `apis`: an api name alone, or `<source>/<api>`.
+sym	php/ir/src/Config/AppConfigEntry.php	AppConfigEntry.artefacts	method	public	2	The entry's `artefacts`, a copy, empty when absent.
+sym	php/ir/src/Config/AppConfigEntry.php	AppConfigEntry.document	method	public		
+sym	php/ir/src/Config/AppConfigEntry.php	AppConfigEntry.ecosystem	method	public		
+sym	php/ir/src/Config/AppConfigEntry.php	AppConfigEntry.exclude	method	public		
+sym	php/ir/src/Config/AppConfigEntry.php	AppConfigEntry.id	method	public		
+sym	php/ir/src/Config/AppConfigEntry.php	AppConfigEntry.include	method	public		
+sym	php/ir/src/Config/AppConfigEntry.php	AppConfigEntry.namesSeveralApis	method	public		Whether the entry names several apis with `apis`, each generated under `<out>/<api>`.
+sym	php/ir/src/Config/AppConfigEntry.php	AppConfigEntry.options	method	public	2	The entry's `options`, a copy, empty when absent.
+sym	php/ir/src/Config/AppConfigEntry.php	AppConfigEntry.use	method	public		
+file	php/ir/src/Config/AppConfigReader.php	
+sym	php/ir/src/Config/AppConfigReader.php	AppConfigReader	class	public		Reads an app config (ADR 0011 "The app config") as the Node CLI's `read-app-config.ts` does, with the same problem codes: YAML, then the ...
+sym	php/ir/src/Config/AppConfigReader.php	AppConfigReader.__construct	method	private		
+sym	php/ir/src/Config/AppConfigReader.php	AppConfigReader.caseFoldedAfterNfc	method	private	2	A name written composed or decomposed is one directory on a disk that ignores the difference (macOS).
+sym	php/ir/src/Config/AppConfigReader.php	AppConfigReader.duplicateIdProblems	method	private	2	
+sym	php/ir/src/Config/AppConfigReader.php	AppConfigReader.frameworkDocsConflictProblems	method	private	2	
+sym	php/ir/src/Config/AppConfigReader.php	AppConfigReader.frameworkRouteSwitchOff	method	private	2	
+sym	php/ir/src/Config/AppConfigReader.php	AppConfigReader.isNestedOrSame	method	private	3	
+sym	php/ir/src/Config/AppConfigReader.php	AppConfigReader.listingRootProblems	method	private	2	A monorepo root config that lists this app is refused by name: folding a root's sources into an app waits for a PHP app that needs it.
+sym	php/ir/src/Config/AppConfigReader.php	AppConfigReader.outsideOutDirProblems	method	private	2	
+sym	php/ir/src/Config/AppConfigReader.php	AppConfigReader.overlappingOutProblem	method	private	2	
+sym	php/ir/src/Config/AppConfigReader.php	AppConfigReader.overlappingOutProblems	method	private	2	
+sym	php/ir/src/Config/AppConfigReader.php	AppConfigReader.readFile	method	public		
+sym	php/ir/src/Config/AppConfigReader.php	AppConfigReader.resolved	method	private	3	
+sym	php/ir/src/Config/AppConfigReader.php	AppConfigReader.rootListingProblems	method	private	2	
+sym	php/ir/src/Config/AppConfigReader.php	AppConfigReader.sourceOf	method	private	2	
+sym	php/ir/src/Config/AppConfigReader.php	AppConfigReader.switchedOffAllowListProblems	method	private	2	
+file	php/ir/src/Config/ConfigKind.php	
+sym	php/ir/src/Config/ConfigKind.php	articled	function	public		
+sym	php/ir/src/Config/ConfigKind.php	schemaFile	function	public		The schema of this kind, in `resources/schemas/config/`.
+file	php/ir/src/Config/ConfigPath.php	
+sym	php/ir/src/Config/ConfigPath.php	ConfigPath	class	public		A config path (a `path` source, `outDir`, `out`), relative to the directory of the config that writes it, made absolute and normalised by...
+sym	php/ir/src/Config/ConfigPath.php	ConfigPath.__construct	method	private		
+sym	php/ir/src/Config/ConfigPath.php	ConfigPath.isAtOrBelow	method	public		Whether `$path` is `$directory` itself or a path below it.
+sym	php/ir/src/Config/ConfigPath.php	ConfigPath.normalize	method	public	2	
+sym	php/ir/src/Config/ConfigPath.php	ConfigPath.resolve	method	public		
+file	php/ir/src/Config/ConfigProblem.php	
+sym	php/ir/src/Config/ConfigProblem.php	ConfigProblem	class	public		Why an app config, or a run built on it, is refused: the same `code` as the Node CLI gives for the same case, a `message`, its `fix`, and...
+sym	php/ir/src/Config/ConfigProblem.php	ConfigProblem.__construct	method	public		
+sym	php/ir/src/Config/ConfigProblem.php	ConfigProblem.text	method	public	2	The text a run prints for `$problems`: one block per problem, its code and place, its message and fix.
+sym	php/ir/src/Config/ConfigProblem.php	ConfigProblem.withWhere	method	public		
+file	php/ir/src/Config/ConfigSchemaCheck.php	
+sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck	class	public		A config value checked against `app.schema.json` or `root.schema.json` of `@seampact/spec` (shipped copies), through the pinned JSON Sche...
+sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.__construct	method	private		
+sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.args	method	private	3	
+sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.deeperOneOfs	method	private	2	
+sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.instancePath	method	private	3	
+sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.interpolated	method	private	2	
+sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.isCovered	method	private	2	
+sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.leafProblems	method	private	2	
+sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.located	method	private	2	
+sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.matchesAny	method	private	2	
+sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.oneOfProblem	method	private	2	
+sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.oneOfSentences	method	private	2	
+sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.problems	method	public	3	The key problems first, then the schema problems they do not cover; empty when the value is valid.
+sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.subErrors	method	private	4	
+sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.unknownKeys	method	private	2	
+sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.validator	method	private	3	
+file	php/ir/src/Config/ConfigTree.php	
+sym	php/ir/src/Config/ConfigTree.php	ConfigTree	class	public		A config value as JSON (objects as `stdClass`), read from a YAML file, and the name of that file in problems.
+sym	php/ir/src/Config/ConfigTree.php	ConfigTree.__construct	method	public		
+sym	php/ir/src/Config/ConfigTree.php	ConfigTree.whereOf	method	public		`<file> <key path>`.
+file	php/ir/src/Config/ConfigWaits.php	
+sym	php/ir/src/Config/ConfigWaits.php	ConfigWaits	class	public		The keys and value forms of ADR 0011 the PHP runner does not read yet, each with the work that brings it, as the Node CLI's `config-waits...
+sym	php/ir/src/Config/ConfigWaits.php	ConfigWaits.__construct	method	private		
+sym	php/ir/src/Config/ConfigWaits.php	ConfigWaits.entryWaits	method	private	2	
+sym	php/ir/src/Config/ConfigWaits.php	ConfigWaits.problems	method	public		Every waiting key of `$config`, the parsed value not yet schema-checked, as `config.key.waits`.
+file	php/ir/src/Config/ConfigYaml.php	
+sym	php/ir/src/Config/ConfigYaml.php	ConfigYaml	class	public		One `seampact.config.yaml` read through the pinned YAML parser (`symfony/yaml`), with the Node CLI's rules where they differ from it (ADR...
+sym	php/ir/src/Config/ConfigYaml.php	ConfigYaml.__construct	method	private		
+sym	php/ir/src/Config/ConfigYaml.php	ConfigYaml.converted	method	private	2	A fresh copy of the parsed value, so no two keys share one object through an alias.
+sym	php/ir/src/Config/ConfigYaml.php	ConfigYaml.formProblems	method	private	2	
+sym	php/ir/src/Config/ConfigYaml.php	ConfigYaml.mapping	method	private	2	
+sym	php/ir/src/Config/ConfigYaml.php	ConfigYaml.parseText	method	public	2	
+sym	php/ir/src/Config/ConfigYaml.php	ConfigYaml.readFile	method	public		
+sym	php/ir/src/Config/ConfigYaml.php	ConfigYaml.sentence	method	private	2	
+sym	php/ir/src/Config/ConfigYaml.php	ConfigYaml.syntaxProblem	method	private	2	
+sym	php/ir/src/Config/ConfigYaml.php	ConfigYaml.whereOf	method	private	4	
+file	php/ir/src/Config/EntryView.php	
+sym	php/ir/src/Config/EntryView.php	EntryView	class	public		Each target entry's view of the IR (ADR 0011 "The app config"), as the Node CLI builds it before a target's generate reads it (`api-refs....
+sym	php/ir/src/Config/EntryView.php	EntryView.__construct	method	private		
+sym	php/ir/src/Config/EntryView.php	EntryView.anyMatches	method	private	2	
+sym	php/ir/src/Config/EntryView.php	EntryView.duplicateApiProblem	method	private	2	ADR 0011 places each api under `<out>/<api>`, so two items of one entry cannot share an api name.
+sym	php/ir/src/Config/EntryView.php	EntryView.filtered	method	private	2	
+sym	php/ir/src/Config/EntryView.php	EntryView.isInDocument	method	private	2	
+sym	php/ir/src/Config/EntryView.php	EntryView.isKept	method	private	2	
+sym	php/ir/src/Config/EntryView.php	EntryView.matches	method	private	3	
+sym	php/ir/src/Config/EntryView.php	EntryView.mayHoldAny	method	private	2	
+sym	php/ir/src/Config/EntryView.php	EntryView.of	method	public	11	
+sym	php/ir/src/Config/EntryView.php	EntryView.parsed	method	private	4	
+sym	php/ir/src/Config/EntryView.php	EntryView.sourcesHoldingRefs	method	public	3	The sources that may hold one of `$refs` (each an api name alone or `<source>/<api>`), in the order the app config defines them, by the r...
+sym	php/ir/src/Config/EntryView.php	EntryView.unknownSelectionProblems	method	private	2	
+sym	php/ir/src/Config/EntryView.php	EntryView.unknownSourceProblems	method	public		Each `<source>/<api>` of the PHP entries whose source the app config does not define.
+sym	php/ir/src/Config/EntryView.php	EntryView.usedSources	method	public		The sources the PHP entries use (ADR 0011: a source no entry uses is never resolved), as the Node CLI's `sourcesHoldingRefs`: each source...
+sym	php/ir/src/Config/EntryView.php	EntryView.where	method	private	6	
+file	php/ir/src/Config/EntryViewResult.php	
+sym	php/ir/src/Config/EntryViewResult.php	EntryViewResult	class	public		An entry's view: each api it names with only the operations it keeps, or the problems refusing it.
+sym	php/ir/src/Config/EntryViewResult.php	EntryViewResult.__construct	method	public		
+file	php/ir/src/Config/JsonValue.php	
+sym	php/ir/src/Config/JsonValue.php	JsonValue	class	public		Reads and copies of a JSON value decoded with objects as `stdClass`, once a schema fixed each member's type.
+sym	php/ir/src/Config/JsonValue.php	JsonValue.__construct	method	private		
+sym	php/ir/src/Config/JsonValue.php	JsonValue.bool	method	public		
+sym	php/ir/src/Config/JsonValue.php	JsonValue.copy	method	public	2	A deep copy: a stored value never shares an object with the value it came from.
+sym	php/ir/src/Config/JsonValue.php	JsonValue.has	method	public		
+sym	php/ir/src/Config/JsonValue.php	JsonValue.list	method	public	2	
+sym	php/ir/src/Config/JsonValue.php	JsonValue.member	method	public	6	
+sym	php/ir/src/Config/JsonValue.php	JsonValue.object	method	public	2	
+sym	php/ir/src/Config/JsonValue.php	JsonValue.string	method	public		
+sym	php/ir/src/Config/JsonValue.php	JsonValue.strings	method	public		
+file	php/ir/src/Config/KeyPath.php	
+sym	php/ir/src/Config/KeyPath.php	KeyPath	class	public		A key path into a config value, member names and array indexes, printed as the Node CLI prints it.
+sym	php/ir/src/Config/KeyPath.php	KeyPath.__construct	method	private		
+sym	php/ir/src/Config/KeyPath.php	KeyPath.format	method	public		`targets[1].link.validators`.
+sym	php/ir/src/Config/KeyPath.php	KeyPath.isAtOrBelow	method	public		Whether the formatted `$path` is `$ancestor` or below it.
+sym	php/ir/src/Config/KeyPath.php	KeyPath.isBelow	method	public	2	Whether the formatted `$path` is strictly below `$ancestor`.
+file	php/ir/src/Config/KeyProblem.php	
+sym	php/ir/src/Config/KeyProblem.php	KeyProblem	class	public		A problem the reader reports at a key before the schema check; the schema errors at or under it would repeat it.
+sym	php/ir/src/Config/KeyProblem.php	KeyProblem.__construct	method	public		
+file	php/ir/src/Config/LocalSource.php	
+sym	php/ir/src/Config/LocalSource.php	LocalSource	class	public		A `path` source: a contract workspace on disk, its absolute directory, compiled by the pinned binary.
+sym	php/ir/src/Config/LocalSource.php	LocalSource.__construct	method	public		
+file	php/ir/src/Config/LocalSourcePolicy.php	
+sym	php/ir/src/Config/LocalSourcePolicy.php	isForced	function	private	3	
+sym	php/ir/src/Config/LocalSourcePolicy.php	of	function	public		
+sym	php/ir/src/Config/LocalSourcePolicy.php	refusalReason	function	public		Which setting refuses local sources, for a message: the environment variable wins.
+file	php/ir/src/Config/SourceApi.php	
+sym	php/ir/src/Config/SourceApi.php	SourceApi	class	public		One api a source holds, as its IR JSON document decoded with objects as `stdClass`: what a bundle check or the binary's compile gives.
+sym	php/ir/src/Config/SourceApi.php	SourceApi.__construct	method	public		
+file	php/ir/src/Config/TargetEcosystem.php	
+sym	php/ir/src/Config/TargetEcosystem.php	of	function	public		npm names never hold a colon, and an unscoped npm name never holds a slash.
+file	php/ir/src/Config/WorkspaceApiNames.php	
+sym	php/ir/src/Config/WorkspaceApiNames.php	WorkspaceApiNames	class	public		The api names a `path` source holds, read without compiling it, as the Node CLI's `workspace-api-names.ts`: the `workspace.apis` of its `...
+sym	php/ir/src/Config/WorkspaceApiNames.php	WorkspaceApiNames.__construct	method	private		
+sym	php/ir/src/Config/WorkspaceApiNames.php	WorkspaceApiNames.of	method	public	2	
+sym	php/ir/src/Config/WorkspaceApiNames.php	WorkspaceApiNames.singleApiName	method	private	2	
+sym	php/ir/src/Config/WorkspaceApiNames.php	WorkspaceApiNames.workspaceApis	method	private	2	
+file	php/ir/src/Config/YamlScalarForm.php	
+sym	php/ir/src/Config/YamlScalarForm.php	code	function	public		
+sym	php/ir/src/Config/YamlScalarForm.php	fix	function	public		
+sym	php/ir/src/Config/YamlScalarForm.php	isOtherKeywordCase	function	private	2	
+sym	php/ir/src/Config/YamlScalarForm.php	isPastSafeInteger	function	private	2	
+sym	php/ir/src/Config/YamlScalarForm.php	message	function	public		
+sym	php/ir/src/Config/YamlScalarForm.php	of	function	public	2	
+file	php/ir/src/Config/YamlToken.php	
+sym	php/ir/src/Config/YamlToken.php	YamlToken	class	public		One plain scalar or tag of a YAML text, as written, with its 1-based line.
+sym	php/ir/src/Config/YamlToken.php	YamlToken.__construct	method	public		
+file	php/ir/src/Config/YamlTokenKind.php	
+file	php/ir/src/Config/YamlTokens.php	
+sym	php/ir/src/Config/YamlTokens.php	YamlTokens	class	public		The plain scalars and tags of a YAML text, in block and flow context, for the forms two YAML readers read differently: comments, quoted s...
+sym	php/ir/src/Config/YamlTokens.php	YamlTokens.__construct	method	private		
+sym	php/ir/src/Config/YamlTokens.php	YamlTokens.atLineStart	method	private	3	
+sym	php/ir/src/Config/YamlTokens.php	YamlTokens.endsWord	method	private	3	
+sym	php/ir/src/Config/YamlTokens.php	YamlTokens.flowIndicator	method	private	2	
+sym	php/ir/src/Config/YamlTokens.php	YamlTokens.indentOf	method	private	3	
+sym	php/ir/src/Config/YamlTokens.php	YamlTokens.isIndicator	method	private	2	`-`, `?` and `:` are indicators when a space, the line end or (in flow) a flow indicator follows.
+sym	php/ir/src/Config/YamlTokens.php	YamlTokens.lineStart	method	private	2	
+sym	php/ir/src/Config/YamlTokens.php	YamlTokens.of	method	public	3	
+sym	php/ir/src/Config/YamlTokens.php	YamlTokens.plainScalar	method	private	2	A plain scalar ends at the line end, at ` #`, at `: ` (a key) and, in flow, at a flow indicator.
+sym	php/ir/src/Config/YamlTokens.php	YamlTokens.skipBlockScalar	method	private	2	A block scalar's lines are those indented more than the line holding its `|` or `>`, and the blank lines.
+sym	php/ir/src/Config/YamlTokens.php	YamlTokens.skipDoubleQuoted	method	private	2	
+sym	php/ir/src/Config/YamlTokens.php	YamlTokens.skipSingleQuoted	method	private	2	
+sym	php/ir/src/Config/YamlTokens.php	YamlTokens.skipToLineEnd	method	private	2	
+sym	php/ir/src/Config/YamlTokens.php	YamlTokens.skipWord	method	private	3	An anchor, an alias or a tag: up to a space, the line end or (in flow) a flow indicator.
+sym	php/ir/src/Config/YamlTokens.php	YamlTokens.step	method	private	2	

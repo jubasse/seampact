@@ -1,0 +1,64 @@
+dir	python/ir/src/seampact/ir/read		The IR reader: the nesting, support and must-act checks o...
+file	python/ir/src/seampact/ir/read/__init__.py	The IR reader: the nesting, support and must-act checks of ADR 0005, then the generated model's hydrator.
+sym	python/ir/src/seampact/ir/read/__init__.py	__all__	variable	protected		
+file	python/ir/src/seampact/ir/read/must_act.py	The walk of the raw document for an unknown tag or value of a must-act union or open enum (ADR 0005 section 3).
+sym	python/ir/src/seampact/ir/read/must_act.py	_MustActWalk	class	protected	2	
+sym	python/ir/src/seampact/ir/read/must_act.py	_OPERATION_POINTER	variable	protected		
+sym	python/ir/src/seampact/ir/read/must_act.py	_ROOT	variable	protected		
+sym	python/ir/src/seampact/ir/read/must_act.py	check_must_act	function	public		One refusal per unknown tag or value of a must-act union or open enum, found by walking the raw document with
+file	python/ir/src/seampact/ir/read/nesting.py	The deepest JSON nesting a reader reads, measured before any recursion.
+sym	python/ir/src/seampact/ir/read/nesting.py	MAX_NESTING_DEPTH	variable	public		
+sym	python/ir/src/seampact/ir/read/nesting.py	_HEX_UNIT	variable	protected		
+sym	python/ir/src/seampact/ir/read/nesting.py	_OpenContainer	class	protected		An open array or object of a JSON text, with the member or index the scan is in.
+sym	python/ir/src/seampact/ir/read/nesting.py	_OpenElement	class	protected	3	An open array or object of a parsed document: its children left to visit and the segment being visited.
+sym	python/ir/src/seampact/ir/read/nesting.py	_REPLACEMENT_CHARACTER	variable	protected		
+sym	python/ir/src/seampact/ir/read/nesting.py	_SIMPLE_ESCAPES	variable	protected		
+sym	python/ir/src/seampact/ir/read/nesting.py	_STRING_END_OR_ESCAPE	variable	protected		
+sym	python/ir/src/seampact/ir/read/nesting.py	_STRUCTURAL	variable	protected		The characters that change the scan outside a string, and inside one; runs of any other are skipped whole.
+sym	python/ir/src/seampact/ir/read/nesting.py	_TextNestingScan	class	protected	2	
+sym	python/ir/src/seampact/ir/read/nesting.py	_children_of	function	protected	3	
+sym	python/ir/src/seampact/ir/read/nesting.py	_refusal	function	protected	3	
+sym	python/ir/src/seampact/ir/read/nesting.py	check_document_nesting	function	public		The same check on a document already parsed, by an explicit stack instead of recursion.
+sym	python/ir/src/seampact/ir/read/nesting.py	check_text_nesting	function	public		The refusal of a JSON text nested past the bound, or `None`.
+file	python/ir/src/seampact/ir/read/parse.py	The one JSON parse of the readers: the numbers and constants an IR may hold, nothing JavaScript would not read.
+sym	python/ir/src/seampact/ir/read/parse.py	_MAX_INTEGER_DIGITS	variable	protected		An integer literal longer than this reads as a float, as other JSON parsers read one past 64 bits; it also keeps `int()` off a literal of...
+sym	python/ir/src/seampact/ir/read/parse.py	_parse_integer	function	protected	2	
+sym	python/ir/src/seampact/ir/read/parse.py	_refuse_constant	function	protected	2	
+sym	python/ir/src/seampact/ir/read/parse.py	parse_json_value	function	public		
+file	python/ir/src/seampact/ir/read/reader.py	Reads an IR document into the generated model, after the checks that make it safe to act on.
+sym	python/ir/src/seampact/ir/read/reader.py	_MAX_CAUSE_MESSAGE_LENGTH	variable	protected		The error's own message keeps this much of a cause that can quote untrusted input.
+sym	python/ir/src/seampact/ir/read/reader.py	_cause_of	function	protected	3	
+sym	python/ir/src/seampact/ir/read/reader.py	_parse	function	protected	2	
+sym	python/ir/src/seampact/ir/read/reader.py	_read_within_nesting_bound	function	protected	3	
+sym	python/ir/src/seampact/ir/read/reader.py	_refuse_if_present	function	protected	3	
+sym	python/ir/src/seampact/ir/read/reader.py	_refuse_unless_empty	function	protected	3	
+sym	python/ir/src/seampact/ir/read/reader.py	read_document	function	public		Reads the output of `json.loads(text)`; see `read_ir`.
+sym	python/ir/src/seampact/ir/read/reader.py	read_ir	function	public		Reads an IR text.
+file	python/ir/src/seampact/ir/read/refusal.py	A named reason to refuse an IR, the bounded list a check gathers, and the errors a read raises.
+sym	python/ir/src/seampact/ir/read/refusal.py	IrMalformedError	class	public		The text is not JSON, or its JSON is not an IR of this model's shape.
+sym	python/ir/src/seampact/ir/read/refusal.py	IrRefusal	class	public		One named reason to refuse an IR.
+sym	python/ir/src/seampact/ir/read/refusal.py	IrRefusalCode	class	public		The codes of `checkIrSupport`, then two codes local to the native readers: an unknown tag or value of a
+sym	python/ir/src/seampact/ir/read/refusal.py	IrRefusedError	class	public		The IR is one this reader must not act on: every reason, named, up to 100 (ADR 0005 sections 2 and 3).
+sym	python/ir/src/seampact/ir/read/refusal.py	MAX_REFUSALS	variable	public		A refusal list stops here: a pointer repeats every map key above it, so an unbounded list of refusals under a long key would copy that ke...
+sym	python/ir/src/seampact/ir/read/refusal.py	Missing	class	public		The value of a member the document does not have, apart from a member that is JSON null.
+sym	python/ir/src/seampact/ir/read/refusal.py	PointerStep	class	public		A JSON Pointer as a link to its parent: a step costs one node, and the string is built only for a refusal,
+sym	python/ir/src/seampact/ir/read/refusal.py	RefusalList	class	public		The refusals of one check, stopping after `MAX_REFUSALS`.
+sym	python/ir/src/seampact/ir/read/refusal.py	_MAX_MESSAGE_VALUE_LENGTH	variable	protected		
+sym	python/ir/src/seampact/ir/read/refusal.py	_MAX_PLAIN_FLOAT	variable	protected		A float is shown in plain form only when it is integral and has at most this many digits.
+sym	python/ir/src/seampact/ir/read/refusal.py	_shown_float	function	protected	2	
+sym	python/ir/src/seampact/ir/read/refusal.py	escape_pointer_segment	function	public		A member name as one JSON Pointer segment (RFC 6901).
+sym	python/ir/src/seampact/ir/read/refusal.py	in_message	function	public		An untrusted string cut for a message; the refusal's other fields keep it whole.
+sym	python/ir/src/seampact/ir/read/refusal.py	pointer_of	function	public		
+sym	python/ir/src/seampact/ir/read/refusal.py	refused_json_type	function	public		
+sym	python/ir/src/seampact/ir/read/refusal.py	shown	function	public	2	A string as is, a number in plain form, `true`, `false` or `null`, and an array or object by its JSON type:
+file	python/ir/src/seampact/ir/read/support.py	What a reader declares it reads, and the check of `irVersion`, `irRevision`, kinds and features.
+sym	python/ir/src/seampact/ir/read/support.py	IrSupport	class	public		The `irVersion` values, the exact `irRevision`, and the declaration kinds and must-understand features.
+sym	python/ir/src/seampact/ir/read/support.py	PACKAGE	variable	public		The package a refused version or revision tells the reader to update.
+sym	python/ir/src/seampact/ir/read/support.py	_check_operation	function	protected	2	
+sym	python/ir/src/seampact/ir/read/support.py	_is_number_equal	function	protected	3	
+sym	python/ir/src/seampact/ir/read/support.py	_is_string_in	function	protected	3	
+sym	python/ir/src/seampact/ir/read/support.py	_list_of	function	protected	5	The items of a list, or none and a refusal naming what was found instead.
+sym	python/ir/src/seampact/ir/read/support.py	_revision_refusal	function	protected	2	
+sym	python/ir/src/seampact/ir/read/support.py	_unknown_in	function	protected	4	
+sym	python/ir/src/seampact/ir/read/support.py	_version_refusal	function	protected	2	
+sym	python/ir/src/seampact/ir/read/support.py	check_support	function	public		One named refusal per unsupported `irVersion`, different `irRevision`, unknown kind or unknown feature, top

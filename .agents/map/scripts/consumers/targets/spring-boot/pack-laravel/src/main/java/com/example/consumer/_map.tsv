@@ -1,0 +1,9 @@
+dir	scripts/consumers/targets/spring-boot/pack-laravel/src/main/java/com/example/consumer		
+file	scripts/consumers/targets/spring-boot/pack-laravel/src/main/java/com/example/consumer/PagedLists.java	
+sym	scripts/consumers/targets/spring-boot/pack-laravel/src/main/java/com/example/consumer/PagedLists.java	PagedLists	class	package		The paged lists of the pack-laravel contract, paged by page number: the handler answers its items and their total, and the boundary write...
+sym	scripts/consumers/targets/spring-boot/pack-laravel/src/main/java/com/example/consumer/PagedLists.java	PagedLists.PagedLists	method	private	2	
+sym	scripts/consumers/targets/spring-boot/pack-laravel/src/main/java/com/example/consumer/PagedLists.java	PagedLists.listChannels	method	package		
+sym	scripts/consumers/targets/spring-boot/pack-laravel/src/main/java/com/example/consumer/PagedLists.java	PagedLists.listNotes	method	package		
+sym	scripts/consumers/targets/spring-boot/pack-laravel/src/main/java/com/example/consumer/PagedLists.java	PagedLists.listTasks	method	package		
+sym	scripts/consumers/targets/spring-boot/pack-laravel/src/main/java/com/example/consumer/PagedLists.java	PagedLists.pageOf	method	private	2	
+sym	scripts/consumers/targets/spring-boot/pack-laravel/src/main/java/com/example/consumer/PagedLists.java	PagedLists.samplePage	method	private	2	The sample total holds at least the tasks the page lists.

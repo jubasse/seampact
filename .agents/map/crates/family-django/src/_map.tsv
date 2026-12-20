@@ -1,0 +1,97 @@
+dir	crates/family-django/src		The Django emitters every Django target shares: the bound...
+file	crates/family-django/src/boundary_module.rs	The `django` module of one api: the declaration of its boundary middleware, which the app lists first in `MIDDLEWARE` as `<package>.djang...
+sym	crates/family-django/src/boundary_module.rs	ACCEPTED_FRAMEWORK	constant	private		
+sym	crates/family-django/src/boundary_module.rs	BoundaryBase	struct	pub		The runtime class a generated boundary extends, and the alias of its module.
+sym	crates/family-django/src/boundary_module.rs	BoundaryInput	struct	pub		What the boundary declaration records.
+sym	crates/family-django/src/boundary_module.rs	CONTRACT_ALIAS	constant	private		
+sym	crates/family-django/src/boundary_module.rs	CONTRACT_MODULE	constant	private		
+sym	crates/family-django/src/boundary_module.rs	DJANGO_BOUNDARY_BASE	constant	pub		The boundary every Django target extends, unless it adds settings keys the boot check reads.
+sym	crates/family-django/src/boundary_module.rs	DJANGO_RUNTIME_ALIAS	constant	private		
+sym	crates/family-django/src/boundary_module.rs	FRAMEWORK_ROUTE_RULE	constant	private		
+sym	crates/family-django/src/boundary_module.rs	HANDLER_RESOURCES	constant	private		
+sym	crates/family-django/src/boundary_module.rs	ModelFramework	struct	pub		The package and major the generated models are written for (Pydantic 2 on Ninja), accepted by that major alone.
+sym	crates/family-django/src/boundary_module.rs	SETTINGS_ALIAS	constant	private		
+sym	crates/family-django/src/boundary_module.rs	SETTINGS_MODULE	constant	pub		The module of the settings an api's boundary reads its keys from.
+sym	crates/family-django/src/boundary_module.rs	VERSION_UNIT	constant	private		
+sym	crates/family-django/src/boundary_module.rs	accepted_framework	function	private	2	
+sym	crates/family-django/src/boundary_module.rs	accepted_frameworks	function	private	2	The matrix row's frameworks, each by its unit, with the entry's `allowUntested` units and the tested minors.
+sym	crates/family-django/src/boundary_module.rs	boundary_class	function	private	2	
+sym	crates/family-django/src/boundary_module.rs	boundary_module	function	pub		The `django` module of `input`'s api.
+sym	crates/family-django/src/boundary_module.rs	framework_route	function	private	2	
+sym	crates/family-django/src/boundary_module.rs	handler_resources	function	private	5	Each handler resource's settings key and the operations it serves, so a missing factory names them.
+sym	crates/family-django/src/boundary_module.rs	model_framework	function	private	3	
+sym	crates/family-django/src/boundary_module.rs	named	function	private	14	
+sym	crates/family-django/src/boundary_module.rs	operation_tuple	function	private	2	One operation is the tuple `("a",)`; several split as a call with no callee, hugged or one per line.
+sym	crates/family-django/src/boundary_module.rs	runtime_call	function	private	4	
+sym	crates/family-django/src/boundary_module.rs	string_tuple	function	private	4	
+sym	crates/family-django/src/boundary_module.rs	text_attribute	function	private	3	
+sym	crates/family-django/src/boundary_module.rs	version_unit	function	private	3	
+file	crates/family-django/src/lib.rs	The Django emitters every Django target shares: the boundary, settings and URL modules of an api and the options its targets read.
+sym	crates/family-django/src/lib.rs	boundary_module	module	private		
+sym	crates/family-django/src/lib.rs	settings_module	module	private		
+sym	crates/family-django/src/lib.rs	target_options	module	private		
+sym	crates/family-django/src/lib.rs	urls_module	module	private		
+file	crates/family-django/src/settings_module.rs	The `settings` module of one api: the typed shape of `settings.SEAMPACT["<api>"]`, whose keys mirror `bind_<api>()`'s arguments, hooks an...
+sym	crates/family-django/src/settings_module.rs	DOTTED_PATHS_BY_NAME	constant	private		
+sym	crates/family-django/src/settings_module.rs	FINAL	constant	private		
+sym	crates/family-django/src/settings_module.rs	NOT_TOTAL	constant	private		A class keyword rides as a base: `class A(_typing.TypedDict, total=False)`.
+sym	crates/family-django/src/settings_module.rs	REQUIRED	constant	private		
+sym	crates/family-django/src/settings_module.rs	RESPONSES_MODES	constant	private		
+sym	crates/family-django/src/settings_module.rs	SETTINGS_KEYS	constant	private	2	
+sym	crates/family-django/src/settings_module.rs	STRING_ANNOTATION	constant	private		
+sym	crates/family-django/src/settings_module.rs	SettingsKey	struct	pub		One key of `settings.SEAMPACT["<api>"]` and its annotation, as Python writes it.
+sym	crates/family-django/src/settings_module.rs	SettingsKey.new	method	pub		The key `name` annotated `annotation`.
+sym	crates/family-django/src/settings_module.rs	TYPED_DICT	constant	private		
+sym	crates/family-django/src/settings_module.rs	api_settings	function	private	2	
+sym	crates/family-django/src/settings_module.rs	handler_settings	function	private	2	
+sym	crates/family-django/src/settings_module.rs	operation_settings	function	private	2	
+sym	crates/family-django/src/settings_module.rs	settings_module	function	pub		The settings module of `api`; `handler_owners` are the attribute names of the api's handler groups, one factory each.
+sym	crates/family-django/src/settings_module.rs	shared_keys	function	private		The keys every Django target reads, after `handlers` and before `operations`.
+sym	crates/family-django/src/settings_module.rs	string_field	function	private	4	A class attribute whose annotation is written as text.
+file	crates/family-django/src/target_options.rs	The options and artefact switches every Django target reads, each unknown key and each value the target does not take refused by name.
+sym	crates/family-django/src/target_options.rs	BODY_VALIDATION_KEY	constant	private		
+sym	crates/family-django/src/target_options.rs	BootCheck	struct	pub		The boot check, on unless `bootCheck: false`; its framework-route and hook parts each turned off alone.
+sym	crates/family-django/src/target_options.rs	BootCheck.default	method	public	4	
+sym	crates/family-django/src/target_options.rs	CATCH_ALL_KEY	constant	private		
+sym	crates/family-django/src/target_options.rs	DjangoOptionsInput	struct	pub		What a Django target's options are read from.
+sym	crates/family-django/src/target_options.rs	DjangoTargetOptions	struct	pub		The shared options and artefact switches of a Django target.
+sym	crates/family-django/src/target_options.rs	DjangoTargetOptions.default	method	public	6	
+sym	crates/family-django/src/target_options.rs	DjangoTargetOptions.run_time_options	method	pub		Each run-time default as the boundary declaration's attribute and its Python literal.
+sym	crates/family-django/src/target_options.rs	FRAMEWORK_ETAG_KEY	constant	private		
+sym	crates/family-django/src/target_options.rs	FRAMEWORK_ETAG_OPTION	constant	private		
+sym	crates/family-django/src/target_options.rs	HANDLERS_KEY	constant	private		
+sym	crates/family-django/src/target_options.rs	INDENT_KEY	constant	private		
+sym	crates/family-django/src/target_options.rs	INDENT_SPACES	constant	private		
+sym	crates/family-django/src/target_options.rs	LAYOUT_KEY	constant	private		
+sym	crates/family-django/src/target_options.rs	NAMING_KEYS	constant	private		
+sym	crates/family-django/src/target_options.rs	NATIVE_ACCESS_DESCRIPTION	constant	private		
+sym	crates/family-django/src/target_options.rs	OPTIONS_LAYOUT_UNSUPPORTED	constant	pub		The refusal code of the `layout` option, which a Django target does not take.
+sym	crates/family-django/src/target_options.rs	OPTIONS_NAMING_UNSUPPORTED	constant	pub		The refusal code of a naming option, which a Django target does not take.
+sym	crates/family-django/src/target_options.rs	PER_RESOURCE	constant	private		
+sym	crates/family-django/src/target_options.rs	RESPONSES_KEY	constant	private		
+sym	crates/family-django/src/target_options.rs	RESPONSES_OPTION	constant	private		
+sym	crates/family-django/src/target_options.rs	RunTimeOption	struct	pub		One run-time default as the boundary declaration's attribute and its value.
+sym	crates/family-django/src/target_options.rs	SHARED_OPTIONS	constant	private		
+sym	crates/family-django/src/target_options.rs	django_target_options	function	pub		The shared options and artefacts of `input`'s target; a value it does not take is refused and reads as the default.
+sym	crates/family-django/src/target_options.rs	is_four	function	private	2	
+sym	crates/family-django/src/target_options.rs	is_known_key	function	private	2	
+sym	crates/family-django/src/target_options.rs	known_keys	function	private	2	
+sym	crates/family-django/src/target_options.rs	refuse_key	function	private	2	
+sym	crates/family-django/src/target_options.rs	refuse_unsupported_values	function	private	2	`handlers` other than `perResource` and `indent` other than 4 wait for a consumer.
+sym	crates/family-django/src/target_options.rs	remove_key_fix	function	private	4	
+sym	crates/family-django/src/target_options.rs	run_time_option	function	private	8	
+file	crates/family-django/src/urls_module.rs	The `URLconf` of one api: one `path()` entry per contract path, which the app includes at `""` in its root `URLconf`.
+sym	crates/family-django/src/urls_module.rs	ContractPath	struct	pub		A contract path and the route entries of the operations it serves, in the api's operation order.
+sym	crates/family-django/src/urls_module.rs	ContractPath.django_route	method	pub		The `path()` route: no leading slash, `<str:path_attribute>` for each placeholder.
+sym	crates/family-django/src/urls_module.rs	ContractPath.entries	method	pub	3	The entries of the path's operations, the first one included.
+sym	crates/family-django/src/urls_module.rs	ContractPath.first	method	pub	4	The path's first operation, which names the path and gives its segments.
+sym	crates/family-django/src/urls_module.rs	NAME_ARGUMENT	constant	private		
+sym	crates/family-django/src/urls_module.rs	PATH_ARGUMENT_PREFIX	constant	pub		The prefix of each converter name: the view receives the value of parameter attribute `a` as `path_a`.
+sym	crates/family-django/src/urls_module.rs	PATH_FUNCTION	constant	private		
+sym	crates/family-django/src/urls_module.rs	URLPATTERNS	constant	private		
+sym	crates/family-django/src/urls_module.rs	URLS_ALIAS	constant	private		
+sym	crates/family-django/src/urls_module.rs	URLS_MODULE	constant	private		
+sym	crates/family-django/src/urls_module.rs	contract_paths	function	pub		The api's paths in route order, each with its operations in `operation_order`.
+sym	crates/family-django/src/urls_module.rs	path_call	function	private	2	
+sym	crates/family-django/src/urls_module.rs	routes_named_by_path	function	pub		Each operation's route under the name the `URLconf` registers for its path, for `<Api>RouteNames`.
+sym	crates/family-django/src/urls_module.rs	urls_module	function	pub		The `URLconf` of `api`; `view_of` imports the target's views module into the `URLconf`, by pushing its import, and returns the view expre...

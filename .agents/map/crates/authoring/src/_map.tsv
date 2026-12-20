@@ -1,0 +1,64 @@
+dir	crates/authoring/src		The authoring side of the Rust port: the grammar data and...
+file	crates/authoring/src/keywords.rs	ADR 0003 section 1: every keyword of the JSON Schema 2020-12 vocabularies, kept or refused.
+sym	crates/authoring/src/keywords.rs	RefusedForm	struct	pub		A refused value form of a kept keyword (`additionalProperties: false`, `type: [string, 'null']`).
+sym	crates/authoring/src/keywords.rs	SCHEMA_KEYWORDS	constant	pub		Every keyword of the JSON Schema 2020-12 vocabularies, in the order of ADR 0003 section 1.
+sym	crates/authoring/src/keywords.rs	SECTION_1	constant	private		The section most keywords are decided in.
+sym	crates/authoring/src/keywords.rs	SchemaKeyword	struct	pub		The decision on one JSON Schema keyword.
+sym	crates/authoring/src/keywords.rs	SchemaKeywordDecision	enum	pub		Whether a JSON Schema keyword is part of the schema language.
+sym	crates/authoring/src/keywords.rs	refused_schema_keywords	function	pub		The refused keywords, in table order.
+sym	crates/authoring/src/keywords.rs	schema_keyword	function	pub		The decision on `keyword`, or `None` for a word outside the 2020-12 vocabularies.
+file	crates/authoring/src/layer.rs	The layers a loaded file belongs to, their kinds and the authoring schema each is read as.
+sym	crates/authoring/src/layer.rs	ApiLayer	enum	pub		A layer of an api (ADR 0002 section 2): every origin layer but `workspace`, which only names the entry file, and `core`, a declaration th...
+sym	crates/authoring/src/layer.rs	ApiLayer.fmt	method	public	3	The layer id as an origin writes it: `api`, `shared`, `base` or `pack:<name>`.
+sym	crates/authoring/src/layer.rs	ApiLayer.kind	method	pub	3	The kind of the layer.
+sym	crates/authoring/src/layer.rs	FileLayer	enum	pub		A layer read from a file: a layer of an api, or the workspace entry file.
+sym	crates/authoring/src/layer.rs	FileLayer.fmt	method	public	6	The layer id as an origin writes it, `workspace` for the entry file.
+sym	crates/authoring/src/layer.rs	FileLayer.from	method	public	4	
+sym	crates/authoring/src/layer.rs	FileLayer.schema_kind	method	pub	2	The authoring schema the layer's document is read and validated as.
+sym	crates/authoring/src/layer.rs	Layer.from	method	public	2	
+sym	crates/authoring/src/layer.rs	Layer.from	method	public	3	
+sym	crates/authoring/src/layer.rs	LayerKind	enum	pub		The kind of an api layer: a pack layer without its name.
+sym	crates/authoring/src/layer.rs	LayerKind.schema_kind	method	pub		The authoring schema a layer of this kind is read as.
+sym	crates/authoring/src/layer.rs	LayerSchemaKind	enum	pub		The authoring schema a layer's document is read as by the load stage and validated as by the validate stage: one mapping for both.
+file	crates/authoring/src/lib.rs	The authoring side of the Rust port: the grammar data and the tree the loader hands over.
+sym	crates/authoring/src/lib.rs	keywords	module	private		
+sym	crates/authoring/src/lib.rs	layer	module	private		
+sym	crates/authoring/src/lib.rs	markers	module	private		
+sym	crates/authoring/src/lib.rs	raw_tree	module	private		
+sym	crates/authoring/src/lib.rs	readers	module	private		
+sym	crates/authoring/src/lib.rs	schema_files	module	private		
+file	crates/authoring/src/markers.rs	The titles the authoring schemas write: markers the validate stage reports by, editor-only titles and the data mark, with the names no ma...
+sym	crates/authoring/src/markers.rs	DATA	constant	pub		The title of a data position (ADR 0002 section 2): a payload, an example or a default, where the grammar expects any value.
+sym	crates/authoring/src/markers.rs	EDITOR_TITLES	constant	pub		Titles shown by editors (hover, completion) that no rule of the validate stage reads; a file's root title (`seampact api file`) is not li...
+sym	crates/authoring/src/markers.rs	EXTENSION_KEY	constant	pub		The pattern of a consumer extension key, `x-<prefix>-<key>` (ADR 0002 section 12), as the authoring schemas write it under `patternProper...
+sym	crates/authoring/src/markers.rs	MARKERS	constant	pub	3	Every marker, in the order of the TypeScript `MARKERS` table.
+sym	crates/authoring/src/markers.rs	Marker	enum	pub		A title that marks a definition whose failures the validate stage reports by their own rule.
+sym	crates/authoring/src/markers.rs	Marker.from_title	method	pub		The marker a schema `title` names, or `None` for any other title.
+sym	crates/authoring/src/markers.rs	Marker.title	method	pub	3	The `title` the authoring schemas write for the marker.
+sym	crates/authoring/src/markers.rs	RESERVED_NAMES	constant	pub		Names no map of the grammar admits as a key and no right name takes: a key that reaches the prototype chain of a JavaScript reader.
+file	crates/authoring/src/raw_tree.rs	The loaded tree: what the load stage hands to the passes.
+sym	crates/authoring/src/raw_tree.rs	Locations	typedef	pub		A side table of positions (ADR 0004 section 11), keyed exactly `"<layer>#<pointer>"`.
+sym	crates/authoring/src/raw_tree.rs	RawApi	struct	pub		One api as loaded: its layers in application order (ADR 0002 section 2) and their merge.
+sym	crates/authoring/src/raw_tree.rs	RawEntryLayer	struct	pub		The workspace entry document (ADR 0002 section 1), validated as kind `workspace`.
+sym	crates/authoring/src/raw_tree.rs	RawLayer	struct	pub		A layer of an api read from a file.
+sym	crates/authoring/src/raw_tree.rs	RawWorkspace	struct	pub		The loaded workspace: every api, the load stage's side table, and the entry document.
+sym	crates/authoring/src/raw_tree.rs	RawWorkspaceConfig	struct	pub		What `workspace.yaml` says besides the apis, passed through unread.
+sym	crates/authoring/src/raw_tree.rs	entry_location_key	function	pub	2	The key that locates `pointer` of the workspace entry document in [`RawWorkspace::locations`], `workspace#<pointer>` (ADR 0006 section 4).
+file	crates/authoring/src/readers.rs	Typed reads of a member of a loaded mapping, as the passes' `typeof` checks read it.
+sym	crates/authoring/src/readers.rs	JsonObject.array	method	public	4	
+sym	crates/authoring/src/readers.rs	JsonObject.boolean	method	public	2	
+sym	crates/authoring/src/readers.rs	JsonObject.member	method	public	12	
+sym	crates/authoring/src/readers.rs	JsonObject.number	method	public	3	
+sym	crates/authoring/src/readers.rs	JsonObject.object	method	public	3	
+sym	crates/authoring/src/readers.rs	JsonObject.string	method	public	3	
+sym	crates/authoring/src/readers.rs	JsonObjectExt	interface	pub		Reads a member of a [`JsonObject`] by the type a pass expects.
+sym	crates/authoring/src/readers.rs	JsonObjectExt.array	method	public	3	The member `key` when it is an array.
+sym	crates/authoring/src/readers.rs	JsonObjectExt.boolean	method	public		The member `key` when it is `true` or `false`.
+sym	crates/authoring/src/readers.rs	JsonObjectExt.member	method	public	6	The member `key`, of any type.
+sym	crates/authoring/src/readers.rs	JsonObjectExt.number	method	public	2	The member `key` when it is a number (`typeof === "number"`); compare it through [`JsonNumber::to_f64`], as JavaScript does.
+sym	crates/authoring/src/readers.rs	JsonObjectExt.object	method	public	2	The member `key` when it is a mapping: never `null`, never an array.
+sym	crates/authoring/src/readers.rs	JsonObjectExt.string	method	public	2	The member `key` when it is a string (`typeof === "string"`).
+file	crates/authoring/src/schema_files.rs	The authoring JSON Schema files, embedded from `packages/core/spec/schemas/authoring`.
+sym	crates/authoring/src/schema_files.rs	AUTHORING_SCHEMA_FILES	constant	pub		Every authoring schema file (ADR 0002 section 3), in the order of the TypeScript `AUTHORING_FILES`: the file kinds, the fragment kinds, t...
+sym	crates/authoring/src/schema_files.rs	AuthoringSchemaFile	struct	pub		One authoring JSON Schema file: its kind, its file name and its text.
+sym	crates/authoring/src/schema_files.rs	authoring_schema_file	macro	private		Embeds the authoring schema file of kind `kind`.

@@ -1,0 +1,71 @@
+dir	skills/seampact-fix-error/references		
+file	skills/seampact-fix-error/references/access-and-errors.md	Page: https://jubasse.github.io/seampact/troubleshooting/access-and-errors/
+doc	skills/seampact-fix-error/references/access-and-errors.md	#	Access, error code and throttle errors		
+file	skills/seampact-fix-error/references/boot.md	Page: https://jubasse.github.io/seampact/troubleshooting/boot/
+doc	skills/seampact-fix-error/references/boot.md	#	Boot errors		generate idempotency-memory
+doc	skills/seampact-fix-error/references/boot.md	##	Every server		generate
+doc	skills/seampact-fix-error/references/boot.md	###	Allow-listing framework routes		
+doc	skills/seampact-fix-error/references/boot.md	##	Node servers		generate idempotency-memory
+doc	skills/seampact-fix-error/references/boot.md	###	NestJS		generate
+doc	skills/seampact-fix-error/references/boot.md	##	Symfony		
+doc	skills/seampact-fix-error/references/boot.md	##	API Platform		
+doc	skills/seampact-fix-error/references/boot.md	##	Laravel		
+doc	skills/seampact-fix-error/references/boot.md	##	Django (DRF)		
+doc	skills/seampact-fix-error/references/boot.md	##	Django Ninja		
+doc	skills/seampact-fix-error/references/boot.md	##	Spring Boot		
+doc	skills/seampact-fix-error/references/boot.md	##	FastAPI		
+file	skills/seampact-fix-error/references/bundle.md	Page: https://jubasse.github.io/seampact/troubleshooting/bundle/
+doc	skills/seampact-fix-error/references/bundle.md	#	Bundle errors		generate
+doc	skills/seampact-fix-error/references/bundle.md	##	Reading a pinned bundle (`generate`, `check`)		generate
+doc	skills/seampact-fix-error/references/bundle.md	##	Downloading it		
+doc	skills/seampact-fix-error/references/bundle.md	##	Publishing it (`seampact bundle`)		
+file	skills/seampact-fix-error/references/check.md	Page: https://jubasse.github.io/seampact/troubleshooting/check/
+doc	skills/seampact-fix-error/references/check.md	#	Check errors		generate
+file	skills/seampact-fix-error/references/cli.md	Page: https://jubasse.github.io/seampact/troubleshooting/cli/
+doc	skills/seampact-fix-error/references/cli.md	#	CLI errors		bundle generate ir seampact-compiler
+doc	skills/seampact-fix-error/references/cli.md	##	Commands		
+doc	skills/seampact-fix-error/references/cli.md	##	Compiler binary		generate ir seampact-compiler
+doc	skills/seampact-fix-error/references/cli.md	##	IR		
+doc	skills/seampact-fix-error/references/cli.md	##	Bundle command		bundle
+doc	skills/seampact-fix-error/references/cli.md	##	Next		generate
+file	skills/seampact-fix-error/references/config-root.md	Page: https://jubasse.github.io/seampact/troubleshooting/config-root/
+doc	skills/seampact-fix-error/references/config-root.md	#	Monorepo and OpenAPI errors		
+doc	skills/seampact-fix-error/references/config-root.md	##	Monorepo		
+doc	skills/seampact-fix-error/references/config-root.md	##	OpenAPI documents		
+file	skills/seampact-fix-error/references/config.md	Page: https://jubasse.github.io/seampact/troubleshooting/config/
+doc	skills/seampact-fix-error/references/config.md	#	Config errors		ir
+doc	skills/seampact-fix-error/references/config.md	##	The file		
+doc	skills/seampact-fix-error/references/config.md	##	Sources		
+doc	skills/seampact-fix-error/references/config.md	##	Targets and apis		
+doc	skills/seampact-fix-error/references/config.md	##	Output and artefacts		
+doc	skills/seampact-fix-error/references/config.md	##	Framework versions		ir
+file	skills/seampact-fix-error/references/generate.md	Page: https://jubasse.github.io/seampact/troubleshooting/generate/
+doc	skills/seampact-fix-error/references/generate.md	#	Generate errors		generate hooks ir server-runtime
+doc	skills/seampact-fix-error/references/generate.md	##	Clients		
+doc	skills/seampact-fix-error/references/generate.md	##	Node servers		
+doc	skills/seampact-fix-error/references/generate.md	##	Every Node target		
+doc	skills/seampact-fix-error/references/generate.md	##	Spring Boot		
+doc	skills/seampact-fix-error/references/generate.md	##	PHP		
+doc	skills/seampact-fix-error/references/generate.md	##	Python		hooks ir
+doc	skills/seampact-fix-error/references/generate.md	##	Spring Boot, PHP and Python		
+doc	skills/seampact-fix-error/references/generate.md	##	Every server		server-runtime
+doc	skills/seampact-fix-error/references/generate.md	##	OpenAPI documents		generate
+doc	skills/seampact-fix-error/references/generate.md	##	Warnings		
+doc	skills/seampact-fix-error/references/generate.md	##	Next		
+file	skills/seampact-fix-error/references/index.md	Page: https://jubasse.github.io/seampact/troubleshooting/
+doc	skills/seampact-fix-error/references/index.md	#	Troubleshooting		generate
+doc	skills/seampact-fix-error/references/index.md	##	Read an error		generate
+doc	skills/seampact-fix-error/references/index.md	##	Find the page		generate
+doc	skills/seampact-fix-error/references/index.md	##	Generate errors by family		
+doc	skills/seampact-fix-error/references/index.md	##	Errors with no code		
+file	skills/seampact-fix-error/references/link.md	Page: https://jubasse.github.io/seampact/troubleshooting/link/
+doc	skills/seampact-fix-error/references/link.md	#	Link errors		
+doc	skills/seampact-fix-error/references/link.md	##	Next		
+file	skills/seampact-fix-error/references/load.md	Page: https://jubasse.github.io/seampact/troubleshooting/load/
+doc	skills/seampact-fix-error/references/load.md	#	Contract file errors: load		
+file	skills/seampact-fix-error/references/signed-webhooks.md	Page: https://jubasse.github.io/seampact/troubleshooting/signed-webhooks/
+doc	skills/seampact-fix-error/references/signed-webhooks.md	#	Signed webhook errors		
+file	skills/seampact-fix-error/references/tree.md	Page: https://jubasse.github.io/seampact/troubleshooting/tree/
+doc	skills/seampact-fix-error/references/tree.md	#	Contract content errors: tree		format
+file	skills/seampact-fix-error/references/validate.md	Page: https://jubasse.github.io/seampact/troubleshooting/validate/
+doc	skills/seampact-fix-error/references/validate.md	#	Contract key errors: validate		

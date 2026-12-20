@@ -1,0 +1,29 @@
+dir	packages/targets/codegen-angular/src		The angular target: an injectable api service per api who...
+sub	packages/targets/codegen-angular/src/fetch	The plain fetch renderer of the angular target (query: fe...
+sub	packages/targets/codegen-angular/src/ngrx	NgRx action groups and effects over the generated api ser...
+sub	packages/targets/codegen-angular/src/ngrx-signals	Signal Store features over the generated api service, one...
+file	packages/targets/codegen-angular/src/generate.ts	
+sym	packages/targets/codegen-angular/src/generate.ts	AngularArtefact	alias	export		
+sym	packages/targets/codegen-angular/src/generate.ts	INDEX_MODULE	constant	private		
+sym	packages/targets/codegen-angular/src/generate.ts	MODULE_EXTENSION	constant	private		
+sym	packages/targets/codegen-angular/src/generate.ts	QUERIES_ARTEFACT	constant	export		
+sym	packages/targets/codegen-angular/src/generate.ts	QUERIES_MODULE	constant	private		
+sym	packages/targets/codegen-angular/src/generate.ts	SERVICE_ARTEFACT	constant	export		
+sym	packages/targets/codegen-angular/src/generate.ts	SERVICE_MODULE	constant	private		
+sym	packages/targets/codegen-angular/src/generate.ts	generateAngularQueries	function	export		Per api: the front runtime, `queries.ts`, unless the artefact is off `service.ts` with the HttpClient fetch it sends through, with `state...
+sym	packages/targets/codegen-angular/src/generate.ts	queriesAndServiceFiles	function	private	2	
+sym	packages/targets/codegen-angular/src/generate.ts	refuseServiceMemberCollisions	function	private	2	An operation member named as one of the service's own members would replace it.
+sym	packages/targets/codegen-angular/src/generate.ts	refuseStateWithout	function	private	2	The NgRx effects and the Signal Store features call the service, so `state` without it would shape nothing.
+file	packages/targets/codegen-angular/src/index.ts	The angular target: an injectable api service per api whose fetch client sends through the app's `HttpClient`, with signal readers built ...
+file	packages/targets/codegen-angular/src/options.ts	
+sym	packages/targets/codegen-angular/src/options.ts	AngularOwnOptions	interface	export		
+sym	packages/targets/codegen-angular/src/options.ts	AngularQueryOptions	alias	export		
+sym	packages/targets/codegen-angular/src/options.ts	QUERY_LIBRARIES	constant	export		
+sym	packages/targets/codegen-angular/src/options.ts	QueryLibrary	alias	export		
+sym	packages/targets/codegen-angular/src/options.ts	STATE_KEY	constant	private		
+sym	packages/targets/codegen-angular/src/options.ts	STATE_VALUES	constant	private		
+sym	packages/targets/codegen-angular/src/options.ts	StateLibrary	alias	export		The state library the generated code feeds, when the app opts in.
+sym	packages/targets/codegen-angular/src/options.ts	parseAngularQueryOptions	function	export		Parses the options, every unknown key or value and a missing `query` refused by name.
+sym	packages/targets/codegen-angular/src/options.ts	readStateOption	function	private	2	
+file	packages/targets/codegen-angular/src/target.ts	
+sym	packages/targets/codegen-angular/src/target.ts	target	constant	export	2	The angular target, as the CLI loads it.

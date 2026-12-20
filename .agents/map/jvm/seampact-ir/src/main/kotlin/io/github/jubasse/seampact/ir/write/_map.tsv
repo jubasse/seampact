@@ -1,0 +1,89 @@
+dir	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write		
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	Finished.files	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	GeneratedFile	class	public		One file a target generated: a relative POSIX [path] inside its output root and its text.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	GeneratedFile.contents	constant	public		One file a target generated: a relative POSIX [path] inside its output root and its text.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	GeneratedFile.path	constant	public	2	One file a target generated: a relative POSIX [path] inside its output root and its text.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	HeaderOutcome	interface	public		The outcome of adding the header: the files, or one refusal per file of an extension the writer does not know.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	HeaderOutcome.Finished	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	HeaderOutcome.Refused	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	HeaderSource	class	public		What the generated header names: the target's artefact, its version and the api (ADR 0015).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	HeaderSource.api	constant	public	2	What the generated header names: the target's artefact, its version and the api (ADR 0015).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	HeaderSource.generator	constant	public		What the generated header names: the target's artefact, its version and the api (ADR 0015).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	HeaderSource.version	constant	public	2	What the generated header names: the target's artefact, its version and the api (ADR 0015).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	LINE_COMMENT_BY_EXTENSION	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	MANIFEST_FILE_NAME	constant	public		The writer's own file in each target's output directory; no target may generate it.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	NO_LINE_COMMENT	constant	private		The extensions the JVM targets emit, each with the line comment that carries the header; JSON has no comment syntax, the manifest covers it.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	Refused.refusals	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	SeenPaths	class	private		The paths seen so far, by exact spelling and by case-folded key.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	SeenPaths.directoryByFoldedPath	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	SeenPaths.exactPaths	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	SeenPaths.fileByFoldedPath	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	SeenPaths.remember	method	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	WriterRefusal	class	public		Why the writer refuses a write: the codes of the Node writer (`codegen-core`), a [message] and its [fix].
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	WriterRefusal.code	constant	public		Why the writer refuses a write: the codes of the Node writer (`codegen-core`), a [message] and its [fix].
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	WriterRefusal.fix	constant	public	2	Why the writer refuses a write: the codes of the Node writer (`codegen-core`), a [message] and its [fix].
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	WriterRefusal.message	constant	public	2	Why the writer refuses a write: the codes of the Node writer (`codegen-core`), a [message] and its [fix].
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	caseFolded	method	internal	5	The key two paths share on a case-insensitive file system.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	checkGeneratedPaths	method	internal		Each unsafe, duplicate or reserved path refused, else the files in code-unit order of path.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	directoryPrefixes	method	private	3	Each directory of the path, from the outermost: `a/b/c.java` has `a` and `a/b`.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	directoryRefusalReason	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	extensionOf	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	generatedHeader	method	public		The one line every generated file with comment syntax starts with (ADR 0015 "The generated header").
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	manifestRefusalReason	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	pathRefusalReason	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	unsafePathReason	method	internal		Why a path is not a relative POSIX path that stays inside the output directory, or null when it is.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedFiles.kt	withGeneratedHeader	method	public		Adds the generated header to each file whose extension has line comments, as `finish-files.ts` does.
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	BYTE_ORDER_MARK	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	FileState	interface	private	7	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	FileState.Generated	class	public	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	FileState.Refused	class	public	7	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	Generated.sha256	constant	public	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	GeneratedWriter.commit	method	public	4	Writes a planned write: the changed files, the removal of the stale ones, then the manifest.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	GeneratedWriter.plan	method	public	2	Every check of [write], with nothing written, so a caller writing several directories checks them all first.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	GeneratedWriter.planFiles	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	GeneratedWriter.refused	method	private	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	GeneratedWriter.write	method	public	10	Plans then commits the write of [files] into [outDir] for the target entry [owner].
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	HAND_EDIT_FIX	constant	private		Each runner names its own way to generate again; no JVM runner overwrites a hand edit.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	HandEditPolicy	class	public		What the writer does with a generated file edited by hand since it was written: refuse the write, or write over it.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	PlanOutcome	interface	public		The outcome of planning a write.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	PlanOutcome.Planned	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	PlanOutcome.Refused	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	Planned.write	constant	public	5	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	PlannedFile	class	internal	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	PlannedFile.bytes	constant	internal	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	PlannedFile.path	constant	internal	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	PlannedFile.sha256	constant	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	PlannedWrite	class	public		A write whose checks all passed, not yet done: what [GeneratedWriter.commit] writes, keeps and removes.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	PlannedWrite.<lambda>	method	public	-	The paths a commit writes: each planned file whose bytes differ from the file on disk, or that is missing.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	PlannedWrite.changed	constant	public		The paths a commit writes: each planned file whose bytes differ from the file on disk, or that is missing.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	PlannedWrite.files	constant	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	PlannedWrite.owner	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	PlannedWrite.removable	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	PlannedWrite.rootDir	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	PlannedWrite.unchanged	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	Refused.refusal	constant	public	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	Refused.refusals	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	WrittenFiles	class	public		The paths a committed write wrote, left unchanged and removed.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	WrittenFiles.removed	constant	public	2	The paths a committed write wrote, left unchanged and removed.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	WrittenFiles.unchanged	constant	public	4	The paths a committed write wrote, left unchanged and removed.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	WrittenFiles.written	constant	public	2	The paths a committed write wrote, left unchanged and removed.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	existingFileState	method	private	3	What is at [path] now: nothing, the file the manifest recorded, or something the writer must not touch.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	leavesRoot	method	private	2	True when the deepest existing directory above [file] is, once symbolic links resolve, outside [rootDir].
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	plannedFile	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	realPathOfMissing	method	private	2	The real path [directory] has or will have once created: its deepest existing ancestor's real path, then the rest.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	refusedState	method	private	6	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	removeEmptyDirectories	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriter.kt	sha256Of	method	private	3	
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/WriterManifest.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/WriterManifest.kt	Invalid.reason	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/WriterManifest.kt	ManifestRead	interface	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/WriterManifest.kt	ManifestRead.Invalid	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/WriterManifest.kt	ManifestRead.Read	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/WriterManifest.kt	Read.hashByPath	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/WriterManifest.kt	Read.owner	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/WriterManifest.kt	SHA256_HEX	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/WriterManifest.kt	jsonString	method	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/WriterManifest.kt	readManifest	method	internal		The manifest of [rootDir]; a missing one is an empty manifest without an owner (a first run).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write/WriterManifest.kt	serializeManifest	method	internal		The manifest's text, byte for byte the Node writer's `JSON.stringify(..., null, 2)` and a final newline.

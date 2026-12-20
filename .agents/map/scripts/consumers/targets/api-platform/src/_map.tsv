@@ -1,0 +1,5 @@
+dir	scripts/consumers/targets/api-platform/src		
+file	scripts/consumers/targets/api-platform/src/SecurityProbeMetadata.php	
+sym	scripts/consumers/targets/api-platform/src/SecurityProbeMetadata.php	SecurityProbeMetadata	class	public		The documented way an app adds API Platform's `security` to a contract operation (ADR 0029 "Native security"): a decorator of the resourc...
+sym	scripts/consumers/targets/api-platform/src/SecurityProbeMetadata.php	SecurityProbeMetadata.__construct	method	public		
+sym	scripts/consumers/targets/api-platform/src/SecurityProbeMetadata.php	SecurityProbeMetadata.create	method	public		

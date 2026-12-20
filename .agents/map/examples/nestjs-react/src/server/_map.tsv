@@ -1,0 +1,13 @@
+dir	examples/nestjs-react/src/server		
+file	examples/nestjs-react/src/server/app-module.ts	
+sym	examples/nestjs-react/src/server/app-module.ts	AppModule	class	export		
+file	examples/nestjs-react/src/server/input-rules.ts	
+sym	examples/nestjs-react/src/server/input-rules.ts	createNoteBody	constant	private		The one rule the contract cannot say: a title of only spaces passes `minLength: 1`, so the app refuses it.
+sym	examples/nestjs-react/src/server/input-rules.ts	inputRules	constant	export		The app's rules, by operation and part.
+file	examples/nestjs-react/src/server/main.ts	
+sym	examples/nestjs-react/src/server/main.ts	port	constant	private		
+file	examples/nestjs-react/src/server/notes-controller.ts	
+sym	examples/nestjs-react/src/server/notes-controller.ts	NotesController	class	export		
+sym	examples/nestjs-react/src/server/notes-controller.ts	notes	constant	private	3	
+file	examples/nestjs-react/src/server/start-server.ts	
+sym	examples/nestjs-react/src/server/start-server.ts	startServer	function	export		Starts the app on the port (0 picks a free one) and returns it.

@@ -1,0 +1,91 @@
+dir	crates/plan/src/validators		
+file	crates/plan/src/validators/integer_step.rs	The exact integer step of a decimal `multipleOf`.
+sym	crates/plan/src/validators/integer_step.rs	DecimalParts	struct	pub(crate)		The pieces of a decimal literal: the digits before and after the point, and the exponent.
+sym	crates/plan/src/validators/integer_step.rs	MAX_STEP_SCALE	constant	private		The largest power of ten, as a digit count, the step is scaled by: past it the TypeScript's `BigInt` throws too, long before the power fi...
+sym	crates/plan/src/validators/integer_step.rs	decimal_parts	function	pub(crate)	2	`/^(\d*)\.?(\d*)(?:[eE]([+-]?\d+))?$/`: ASCII digits only, no sign on the mantissa.
+sym	crates/plan/src/validators/integer_step.rs	fraction_scale	function	private	2	The number of fraction digits less the exponent: the power of ten the digits are divided by.
+sym	crates/plan/src/validators/integer_step.rs	greatest_common_divisor	function	private	2	
+sym	crates/plan/src/validators/integer_step.rs	reduced_integer_step	function	pub(super)		An integer is a multiple of `p / 10^d` exactly when it is a multiple of `p / gcd(p, 10^d)`: the exact integer step of a decimal `multiple...
+sym	crates/plan/src/validators/integer_step.rs	split_digits	function	private	3	
+sym	crates/plan/src/validators/integer_step.rs	ten_to_the	function	private	3	
+sym	crates/plan/src/validators/integer_step.rs	too_large	function	private	4	
+file	crates/plan/src/validators/layout.rs	The planned names a validators plan reads: every validator export, named by the family.
+sym	crates/plan/src/validators/layout.rs	ValidatorsLayout	struct	pub		Every export name a validators target writes, the same in every style, planned once by the family so that `describe` and `generate` canno...
+file	crates/plan/src/validators/operation_input_plan.rs	The input validator of each operation.
+sym	crates/plan/src/validators/operation_input_plan.rs	BodyPlan	struct	pub	2	The JSON body: the input schema's validator, extended with the body fields of rule proofs (ADR 0004 section 7), which keep the schema's s...
+sym	crates/plan/src/validators/operation_input_plan.rs	OperationInputPlan	struct	pub		One validator per operation for the whole request, `{ path, query, headers, body }` after query decoding, each member present when the op...
+sym	crates/plan/src/validators/operation_input_plan.rs	ParamKey	enum	private		How a parameter's key is written in the validator.
+sym	crates/plan/src/validators/operation_input_plan.rs	ParamKey.of	method	private	4	
+sym	crates/plan/src/validators/operation_input_plan.rs	body_plan	function	private	2	
+sym	crates/plan/src/validators/operation_input_plan.rs	operation_input_plan	function	private	2	
+sym	crates/plan/src/validators/operation_input_plan.rs	params_object	function	private	4	
+sym	crates/plan/src/validators/operation_input_plan.rs	plan_operation_inputs	function	pub(super)		The input validator of each operation, in IR order.
+sym	crates/plan/src/validators/operation_input_plan.rs	refuse_query_forms	function	private	2	
+sym	crates/plan/src/validators/operation_input_plan.rs	refused_body	function	private	4	
+file	crates/plan/src/validators/prototype_wire_name.rs	The wire name `__proto__`, refused where a generated object literal would write it as a key.
+sym	crates/plan/src/validators/prototype_wire_name.rs	PROTOTYPE_WIRE_NAME	constant	private		The wire name that, as a plain key of an object literal, sets the prototype instead of a property, so the generated checks of that proper...
+sym	crates/plan/src/validators/prototype_wire_name.rs	prototype_wire_name_refusal	function	private	2	
+sym	crates/plan/src/validators/prototype_wire_name.rs	refuse_prototype_wire_name	function	pub		Pushes the refusal of `wire_name` at `location` when it is `__proto__`, for a target that writes the name as a key of an object literal.
+file	crates/plan/src/validators/scalar_plan.rs	The plan of a scalar: its base type and the checks its refinements ask for.
+sym	crates/plan/src/validators/scalar_plan.rs	BOUND_RULES	constant	private		
+sym	crates/plan/src/validators/scalar_plan.rs	BoundRule	enum	private		The numeric bounds of an integer or a number, in the order their checks are written.
+sym	crates/plan/src/validators/scalar_plan.rs	BoundRule.check	method	private		
+sym	crates/plan/src/validators/scalar_plan.rs	BoundRule.literal_of	method	private		
+sym	crates/plan/src/validators/scalar_plan.rs	BoundRule.name	method	private		
+sym	crates/plan/src/validators/scalar_plan.rs	ScalarStart	struct	private		The base type of a scalar and the checks its format gives.
+sym	crates/plan/src/validators/scalar_plan.rs	bound_checks	function	private	2	
+sym	crates/plan/src/validators/scalar_plan.rs	characters	function	private	3	
+sym	crates/plan/src/validators/scalar_plan.rs	format_message	function	private	2	
+sym	crates/plan/src/validators/scalar_plan.rs	is_exact_literal	function	private	2	
+sym	crates/plan/src/validators/scalar_plan.rs	is_exact_number_literal	function	private	2	Whether `Number(literal)` is finite and `String(Number(literal))` writes `literal` back.
+sym	crates/plan/src/validators/scalar_plan.rs	length_checks	function	private	2	
+sym	crates/plan/src/validators/scalar_plan.rs	multiple_of_checks	function	private	2	
+sym	crates/plan/src/validators/scalar_plan.rs	pattern_checks	function	private	2	
+sym	crates/plan/src/validators/scalar_plan.rs	refuse_scalar_forms	function	private	2	
+sym	crates/plan/src/validators/scalar_plan.rs	scalar_base	function	private	2	
+sym	crates/plan/src/validators/scalar_plan.rs	scalar_plan	function	pub(super)		
+sym	crates/plan/src/validators/scalar_plan.rs	string_format	function	private	2	
+file	crates/plan/src/validators/schema_plan.rs	The validator of one object schema in one direction.
+sym	crates/plan/src/validators/schema_plan.rs	DependencyWalk	struct	private		The depth-first walk of `dependency_order`: what is placed, and what is being visited.
+sym	crates/plan/src/validators/schema_plan.rs	DependencyWalk.visit	method	private		
+sym	crates/plan/src/validators/schema_plan.rs	PlannedSchema	struct	private		A schema plan and the schemas its properties refer to.
+sym	crates/plan/src/validators/schema_plan.rs	SchemaPlan	struct	pub		The validator of one object schema in one direction.
+sym	crates/plan/src/validators/schema_plan.rs	SchemasById	typedef	pub		The schemas of one direction by id, for a renderer that writes a reference inline.
+sym	crates/plan/src/validators/schema_plan.rs	dependency_order	function	private	3	
+sym	crates/plan/src/validators/schema_plan.rs	object_schema_plan	function	private	2	
+sym	crates/plan/src/validators/schema_plan.rs	plan_schema_module	function	pub(super)		The validators of the schemas used in one direction, each after the schemas it references.
+sym	crates/plan/src/validators/schema_plan.rs	property_field	function	private	2	
+sym	crates/plan/src/validators/schema_plan.rs	refuse_property_forms	function	private	2	
+sym	crates/plan/src/validators/schema_plan.rs	unknown_keys_of	function	private	2	An input refuses unknown keys and reports every issue (ADR 0003 section 4), an output strips them.
+file	crates/plan/src/validators/type_plan.rs	What every validator library checks for one type use, whatever its syntax.
+sym	crates/plan/src/validators/type_plan.rs	FieldPlan	struct	pub		One member of an object, parameter set or proof list.
+sym	crates/plan/src/validators/type_plan.rs	ObjectPlan	struct	pub		The validator of an object: its unknown-key policy and its members in declaration order.
+sym	crates/plan/src/validators/type_plan.rs	PlanContext	struct	pub(super)		What a plan walk needs: the IR, the planned names, where refusals go, and the direction its schema references resolve in.
+sym	crates/plan/src/validators/type_plan.rs	ScalarBase	enum	pub		The JSON type a scalar validator starts from.
+sym	crates/plan/src/validators/type_plan.rs	ScalarBase.as_str	method	pub		The JSON type name the base is written as.
+sym	crates/plan/src/validators/type_plan.rs	ScalarCheck	enum	pub	2	One check of a scalar, one variant per contract rule.
+sym	crates/plan/src/validators/type_plan.rs	ScalarCheck.rule	method	pub	4	The contract rule name of the check, as a validator's issue names it.
+sym	crates/plan/src/validators/type_plan.rs	ScalarPlan	struct	pub	2	A scalar's base type and its checks, format checks first.
+sym	crates/plan/src/validators/type_plan.rs	StringFormat	enum	pub		A string format every validator checks itself.
+sym	crates/plan/src/validators/type_plan.rs	StringFormat.as_str	method	pub	2	The format name as a JSON Schema `format` keyword writes it.
+sym	crates/plan/src/validators/type_plan.rs	TypePlan	enum	pub	2	The plan of a property, item, body or parameter: the kind, each check under its contract rule name with the message it reports, and a ref...
+sym	crates/plan/src/validators/type_plan.rs	UnknownKeys	enum	pub		What an object validator does with a key it does not declare.
+sym	crates/plan/src/validators/type_plan.rs	UnknownKeys.as_str	method	pub	3	The policy as the plan names it in a message: `refuse` or `strip`.
+sym	crates/plan/src/validators/type_plan.rs	enum_plan	function	private	2	
+sym	crates/plan/src/validators/type_plan.rs	plan_type_use	function	pub(super)		The plan of a property, item, body or parameter.
+sym	crates/plan/src/validators/type_plan.rs	ref_plan	function	private	2	
+sym	crates/plan/src/validators/type_plan.rs	referenced_schemas	function	pub(super)		The schemas a plan refers to, in the order it meets them.
+sym	crates/plan/src/validators/type_plan.rs	refuse_nullable_type	function	private	6	An opaque value holds `null` already, so only the other kinds refuse `nullable: true`.
+sym	crates/plan/src/validators/type_plan.rs	schema_reference_plan	function	private		
+file	crates/plan/src/validators/validators_plan.rs	What every validators target writes for one api, and the entry points that plan it.
+sym	crates/plan/src/validators/validators_plan.rs	SchemaModules	struct	pub	2	The schema validators of each direction module, each after the schemas it references.
+sym	crates/plan/src/validators/validators_plan.rs	SchemaModules.in_direction	method	pub		The validators of the `direction` module.
+sym	crates/plan/src/validators/validators_plan.rs	ValidatorsPlan	struct	pub		What every validators target writes for one api, whatever its library: the planned names, the schema validators of each direction and one...
+sym	crates/plan/src/validators/validators_plan.rs	plan_validators	function	pub		The plan of `ir` under `layout`, or every refusal at once: a form the slice does not use is refused by name, never approximated, so every...
+sym	crates/plan/src/validators/validators_plan.rs	plan_validators_collecting_refusals	function	pub		The plan of `ir` under `layout`, with the refusals found while building it, for a target that adds refusals of its own to the shared ones.
+sym	crates/plan/src/validators/validators_plan.rs	refuse_api_forms	function	private	2	
+file	crates/plan/src/validators/wire_name_check.rs	The wire names a validator library cannot hold exactly, refused beside the shared plan.
+sym	crates/plan/src/validators/wire_name_check.rs	WireNameLimit	struct	pub		The wire names a validator library cannot hold exactly, such as one its issue paths cannot tell from a nested path.
+sym	crates/plan/src/validators/wire_name_check.rs	plan_validators_within_wire_names	function	pub		The shared plan of `ir` under `layout`, or the shared refusals together with those of the wire names `limit` refuses, without repeats, so...
+sym	crates/plan/src/validators/wire_name_check.rs	refuse_fields	function	private	4	
+sym	crates/plan/src/validators/wire_name_check.rs	refuse_unsafe_wire_names	function	private	2	

@@ -1,0 +1,9 @@
+dir	packages/targets/codegen-vue/src/tanstack		The TanStack Query renderer of the vue target (query: tan...
+file	packages/targets/codegen-vue/src/tanstack/README.md	The TanStack Query renderer of the vue target (query: tanstack): the queries.ts options factories shared with codegen-core over @tanstack...
+file	packages/targets/codegen-vue/src/tanstack/composables-module.ts	
+sym	packages/targets/codegen-vue/src/tanstack/composables-module.ts	TANSTACK_MODULE	constant	private		
+sym	packages/targets/codegen-vue/src/tanstack/composables-module.ts	composableSources	function	private	2	
+sym	packages/targets/codegen-vue/src/tanstack/composables-module.ts	composablesModuleSource	function	export		The source of `composables.ts`; `imports` holds the specifiers of the client and the queries module.
+file	packages/targets/codegen-vue/src/tanstack/queries-module.ts	
+sym	packages/targets/codegen-vue/src/tanstack/queries-module.ts	VUE_QUERY	constant	private		
+sym	packages/targets/codegen-vue/src/tanstack/queries-module.ts	queriesModuleSource	function	export		The source of `queries.ts`.

@@ -1,0 +1,25 @@
+dir	examples/laravel-vue/scripts		
+file	examples/laravel-vue/scripts/e2e.ts	Starts the Laravel app on a free port and calls it with the generated client, as the Vue app does.
+sym	examples/laravel-vue/scripts/e2e.ts	notesFile	constant	private		
+sym	examples/laravel-vue/scripts/e2e.ts	server	constant	private	2	
+file	examples/laravel-vue/scripts/generate-api.ts	Generates the Laravel app's code from the contract.
+sym	examples/laravel-vue/scripts/generate-api.ts	apiDirectory	constant	private		
+sym	examples/laravel-vue/scripts/generate-api.ts	bundleContract	function	private		
+sym	examples/laravel-vue/scripts/generate-api.ts	contractRepository	constant	private		
+sym	examples/laravel-vue/scripts/generate-api.ts	contractTag	constant	private		
+sym	examples/laravel-vue/scripts/generate-api.ts	exampleDirectory	constant	private		
+sym	examples/laravel-vue/scripts/generate-api.ts	run	function	private		
+sym	examples/laravel-vue/scripts/generate-api.ts	seampactCli	constant	private		
+sym	examples/laravel-vue/scripts/generate-api.ts	writeApiConfig	function	private		
+file	examples/laravel-vue/scripts/php-server.ts	Starts PHP's built-in server on the Laravel app in api/, on a free port when none is given.
+sym	examples/laravel-vue/scripts/php-server.ts	HOST	constant	private		
+sym	examples/laravel-vue/scripts/php-server.ts	PhpServer	interface	export		
+sym	examples/laravel-vue/scripts/php-server.ts	READY_POLL_MS	constant	private		
+sym	examples/laravel-vue/scripts/php-server.ts	READY_TIMEOUT_MS	constant	private		
+sym	examples/laravel-vue/scripts/php-server.ts	apiDirectory	constant	private		
+sym	examples/laravel-vue/scripts/php-server.ts	freePort	function	export		
+sym	examples/laravel-vue/scripts/php-server.ts	startPhpServer	function	export		
+sym	examples/laravel-vue/scripts/php-server.ts	waitUntilListening	function	private		
+file	examples/laravel-vue/scripts/serve-api.ts	Serves the Laravel app for `pnpm dev:web`: PORT sets the port, 8000 by default (the one of .env.example).
+sym	examples/laravel-vue/scripts/serve-api.ts	DEFAULT_PORT	constant	private		
+sym	examples/laravel-vue/scripts/serve-api.ts	server	constant	private	2	

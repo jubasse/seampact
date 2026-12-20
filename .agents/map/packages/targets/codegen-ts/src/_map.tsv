@@ -1,0 +1,99 @@
+dir	packages/targets/codegen-ts/src		The TypeScript types target: one named type per schema an...
+file	packages/targets/codegen-ts/src/api-constants.ts	
+sym	packages/targets/codegen-ts/src/api-constants.ts	ConstantEntry	interface	private		
+sym	packages/targets/codegen-ts/src/api-constants.ts	ERROR_CODE_CONSTANT	constant	export		
+sym	packages/targets/codegen-ts/src/api-constants.ts	STATUS_CONSTANT	constant	export		
+sym	packages/targets/codegen-ts/src/api-constants.ts	apiConstantsSource	function	export		The api's `Status` and `ErrorCode` const objects, so a handler writes `Status.NotFound` and `ErrorCode.ApiNotFound` as literal types with...
+sym	packages/targets/codegen-ts/src/api-constants.ts	constantDeclaration	function	private	3	
+sym	packages/targets/codegen-ts/src/api-constants.ts	errorCodeConstantEntries	function	private	2	
+sym	packages/targets/codegen-ts/src/api-constants.ts	errorCodeKeyClash	function	private	2	
+sym	packages/targets/codegen-ts/src/api-constants.ts	statusConstantEntries	function	private	2	Each status a handler returns, a success response or an error code's status, with the first place that uses it.
+sym	packages/targets/codegen-ts/src/api-constants.ts	statusWithoutReasonPhrase	function	private	2	
+sym	packages/targets/codegen-ts/src/api-constants.ts	wordsIdentifier	function	private		
+file	packages/targets/codegen-ts/src/generate.ts	
+sym	packages/targets/codegen-ts/src/generate.ts	OPERATION_MODULES	constant	private		
+sym	packages/targets/codegen-ts/src/generate.ts	OperationDeclaration	alias	private		
+sym	packages/targets/codegen-ts/src/generate.ts	TYPES_ARTEFACT	constant	export		
+sym	packages/targets/codegen-ts/src/generate.ts	TypesArtefact	alias	export		
+sym	packages/targets/codegen-ts/src/generate.ts	apiConstantsFile	function	private	2	The `Status` and `ErrorCode` constants, once the api has an operation or an error code to name.
+sym	packages/targets/codegen-ts/src/generate.ts	generateTypes	function	export		The schemas module, the three operation modules and the api constants, or every refusal at once: a form the slice does not use is refused...
+sym	packages/targets/codegen-ts/src/generate.ts	indexFile	function	private	2	The api index: the schemas under `schemas`, the operation modules and the constants flat, so `import * as Tasks from "<out>/index.js"` re...
+sym	packages/targets/codegen-ts/src/generate.ts	operationFiles	function	private	2	
+sym	packages/targets/codegen-ts/src/generate.ts	refuseApiForms	function	private	2	
+sym	packages/targets/codegen-ts/src/generate.ts	schemasFile	function	private	2	
+file	packages/targets/codegen-ts/src/generated-project.test-support.ts	
+sym	packages/targets/codegen-ts/src/generated-project.test-support.ts	OUTPUT_DIRECTORY	constant	export		
+sym	packages/targets/codegen-ts/src/generated-project.test-support.ts	PROBE_FILE	constant	export		
+sym	packages/targets/codegen-ts/src/generated-project.test-support.ts	REPOSITORY_ROOT	constant	private		
+sym	packages/targets/codegen-ts/src/generated-project.test-support.ts	compilerOptions	function	private	2	
+sym	packages/targets/codegen-ts/src/generated-project.test-support.ts	readGoldenIr	function	export		
+sym	packages/targets/codegen-ts/src/generated-project.test-support.ts	typeErrorsOf	function	export		Writes the files under `generated/` of the project directory, and the probe beside them; returns the type errors of the whole project.
+file	packages/targets/codegen-ts/src/http-reason-phrases.ts	The reason phrase of each status of the IANA HTTP status code registry (RFC 9110 and its extensions), the words the `Status` constant nam...
+sym	packages/targets/codegen-ts/src/http-reason-phrases.ts	HTTP_REASON_PHRASES	constant	export		The reason phrase of each status of the IANA HTTP status code registry (RFC 9110 and its extensions), the words the `Status` constant nam...
+file	packages/targets/codegen-ts/src/index.ts	The TypeScript types target: one named type per schema and enum, and each operation's input, output and error union, provided to the othe...
+file	packages/targets/codegen-ts/src/layout.ts	
+sym	packages/targets/codegen-ts/src/layout.ts	API_CONSTANTS_MODULE	constant	export		
+sym	packages/targets/codegen-ts/src/layout.ts	INDEX_MODULE	constant	export		
+sym	packages/targets/codegen-ts/src/layout.ts	KNOWN_DIRECTIONS	constant	private		
+sym	packages/targets/codegen-ts/src/layout.ts	MODULE_EXTENSION	constant	export		
+sym	packages/targets/codegen-ts/src/layout.ts	OPERATION_ERRORS_MODULE	constant	export		
+sym	packages/targets/codegen-ts/src/layout.ts	OPERATION_INPUT_MODULE	constant	export		
+sym	packages/targets/codegen-ts/src/layout.ts	OPERATION_OUTPUT_MODULE	constant	export		
+sym	packages/targets/codegen-ts/src/layout.ts	OperationTypeNames	interface	export		
+sym	packages/targets/codegen-ts/src/layout.ts	SCHEMAS_MODULE	constant	export		The module paths of the generated files, without extension, relative to the output root.
+sym	packages/targets/codegen-ts/src/layout.ts	SCHEMAS_NAMESPACE	constant	export		The namespace of the schemas module in the index: a schema can share a name with an operation type (a named inline input such as `AssignT...
+sym	packages/targets/codegen-ts/src/layout.ts	TypesLayout	interface	export		Every export name the target writes, computed once so that `describe` and `generate` cannot disagree.
+sym	packages/targets/codegen-ts/src/layout.ts	operationTypeIdentifier	function	private	4	
+sym	packages/targets/codegen-ts/src/layout.ts	planTypesLayout	function	export		Names each schema, enum and operation type through ADR 0007, and refuses two exports of one module, or of the flat operation modules, tha...
+sym	packages/targets/codegen-ts/src/layout.ts	typesDescriptor	function	export		The `types` descriptor: each schema's one type for every direction it has, and each operation's three types.
+file	packages/targets/codegen-ts/src/module-context.ts	
+sym	packages/targets/codegen-ts/src/module-context.ts	SCHEMAS_NAMESPACE	constant	private		The namespace an operation module imports the schemas module under; generated type names are PascalCase, so none can take it.
+sym	packages/targets/codegen-ts/src/module-context.ts	importLines	function	private	2	
+sym	packages/targets/codegen-ts/src/module-context.ts	operationModuleContext	function	export		The context of an operation module: named types are read through the schemas namespace, imported only when the module uses one.
+file	packages/targets/codegen-ts/src/operation-errors.ts	
+sym	packages/targets/codegen-ts/src/operation-errors.ts	operationErrorsDeclaration	function	export		The union of the error codes the operation answers: the status from the `errors` registry, and `params` when the registry entry names a p...
+file	packages/targets/codegen-ts/src/operation-input.ts	
+sym	packages/targets/codegen-ts/src/operation-input.ts	JSON_MEDIA	constant	private		
+sym	packages/targets/codegen-ts/src/operation-input.ts	NOT_GENERATED_MEDIA	constant	private		
+sym	packages/targets/codegen-ts/src/operation-input.ts	bodyType	function	private	2	The JSON body: the input schema's type, followed by the body fields of rule proofs (ADR 0004 section 7).
+sym	packages/targets/codegen-ts/src/operation-input.ts	operationInputDeclaration	function	export		The whole request of an operation, `{ path, query, headers, body }`, each member present when the operation declares it: path and query k...
+sym	packages/targets/codegen-ts/src/operation-input.ts	paramsType	function	private	4	
+sym	packages/targets/codegen-ts/src/operation-input.ts	refuseDuplicateHeaders	function	private	2	
+file	packages/targets/codegen-ts/src/operation-output.ts	
+sym	packages/targets/codegen-ts/src/operation-output.ts	ETAG_DERIVATION	constant	export		The 304 that `cache.etag` derives is answered by the boundary, never by the handler.
+sym	packages/targets/codegen-ts/src/operation-output.ts	HANDLER_RESULT_MEMBERS	constant	private		The members a handler returns beside a page's items, by paging style `handlerResult` value (ADR 0002 section 14): a cursor is absent at i...
+sym	packages/targets/codegen-ts/src/operation-output.ts	JSON_MEDIA	constant	private		
+sym	packages/targets/codegen-ts/src/operation-output.ts	NOT_GENERATED_SHAPES	constant	private		
+sym	packages/targets/codegen-ts/src/operation-output.ts	operationOutputDeclaration	function	export		The handler-side union of the operation's responses, `{ status, body }` with the unwrapped payload; the boundary adds the envelope and th...
+sym	packages/targets/codegen-ts/src/operation-output.ts	pageResult	function	private	2	The page a handler returns: its items, and the members its paging style's `handlerResult` lists.
+sym	packages/targets/codegen-ts/src/operation-output.ts	pagingStyleOf	function	export	2	
+sym	packages/targets/codegen-ts/src/operation-output.ts	payloadVariant	function	private	5	
+sym	packages/targets/codegen-ts/src/operation-output.ts	refuseHandlerHeaders	function	private	2	A header the route writes itself has no `derivedFrom`; the handler result has no member for it yet.
+sym	packages/targets/codegen-ts/src/operation-output.ts	responseVariant	function	private	2	
+file	packages/targets/codegen-ts/src/schemas-module.ts	
+sym	packages/targets/codegen-ts/src/schemas-module.ts	enumDeclaration	function	private	2	
+sym	packages/targets/codegen-ts/src/schemas-module.ts	objectDeclaration	function	private	2	
+sym	packages/targets/codegen-ts/src/schemas-module.ts	propertyMember	function	private	2	
+sym	packages/targets/codegen-ts/src/schemas-module.ts	refusePropertyForms	function	private	2	The property members that change the type and that the slice does not use.
+sym	packages/targets/codegen-ts/src/schemas-module.ts	schemasModuleSource	function	export		The source of the schemas module: one type per enum and one per schema, used for every direction the schema has (no slice form depends on...
+file	packages/targets/codegen-ts/src/sort-param.ts	
+sym	packages/targets/codegen-ts/src/sort-param.ts	DESCENDING_PREFIX	constant	private		
+sym	packages/targets/codegen-ts/src/sort-param.ts	KEY_PLACEHOLDER	constant	private		
+sym	packages/targets/codegen-ts/src/sort-param.ts	PAIR_SEPARATOR	constant	private		
+sym	packages/targets/codegen-ts/src/sort-param.ts	SORT_DIRECTIONS	constant	private		
+sym	packages/targets/codegen-ts/src/sort-param.ts	listOf	constant	private	3	
+sym	packages/targets/codegen-ts/src/sort-param.ts	sortParamTypes	function	export		The parameters of the operation's sort role sent in `place`, by wire name, with their literal type.
+sym	packages/targets/codegen-ts/src/sort-param.ts	union	constant	private	4	
+file	packages/targets/codegen-ts/src/target.ts	
+sym	packages/targets/codegen-ts/src/target.ts	target	constant	export	2	The TypeScript types target, as the CLI loads it.
+file	packages/targets/codegen-ts/src/type-expression.ts	
+sym	packages/targets/codegen-ts/src/type-expression.ts	REFUSED_TYPE	constant	export		Stands in for a refused form; the target writes no file once any form is refused.
+sym	packages/targets/codegen-ts/src/type-expression.ts	STRING_FORMATS	constant	private		The string formats the TypeScript type is a plain `string` for (ADR 0003 section 8: a JavaScript `Date` keeps milliseconds only, so `date...
+sym	packages/targets/codegen-ts/src/type-expression.ts	TYPE_OF_SCALAR	constant	private		
+sym	packages/targets/codegen-ts/src/type-expression.ts	TypeContext	interface	export		What a module needs to write a type use: the IR, the planned names, where refusals go, and how it refers to a schema or enum type (by its...
+sym	packages/targets/codegen-ts/src/type-expression.ts	TypeContext.referToNamedType	method	public		
+sym	packages/targets/codegen-ts/src/type-expression.ts	enumExpression	function	private	2	
+sym	packages/targets/codegen-ts/src/type-expression.ts	refExpression	function	private	2	
+sym	packages/targets/codegen-ts/src/type-expression.ts	scalarExpression	function	private	2	
+sym	packages/targets/codegen-ts/src/type-expression.ts	schemaTypeReference	function	export		The named type of a schema reference, after the checks every reference to a schema takes.
+sym	packages/targets/codegen-ts/src/type-expression.ts	typeExpression	function	export		The TypeScript type of a property, item, body or parameter.

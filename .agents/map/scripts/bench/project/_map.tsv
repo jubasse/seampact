@@ -1,0 +1,74 @@
+dir	scripts/bench/project		
+sub	scripts/bench/project/baselines	
+file	scripts/bench/project/load-driver.mts	The load side of a run, in the bench project where autocannon is installed; prints one JSON document.
+sym	scripts/bench/project/load-driver.mts	LoadArguments	interface	private		
+sym	scripts/bench/project/load-driver.mts	PIPELINING	constant	private		
+sym	scripts/bench/project/load-driver.mts	command	constant	private		
+sym	scripts/bench/project/load-driver.mts	load	function	private	8	
+sym	scripts/bench/project/load-driver.mts	parsedArguments	constant	private		
+sym	scripts/bench/project/load-driver.mts	rawArguments	constant	private		
+file	scripts/bench/project/probe.mts	The parity probe: every route answers alike on both servers of a pair, and every boundary step the baseline must do shows in an answer, s...
+sym	scripts/bench/project/probe.mts	AUTHENTICATION_HEADERS	constant	private		
+sym	scripts/bench/project/probe.mts	Answer	interface	private		
+sym	scripts/bench/project/probe.mts	CLIENT_ERROR_FIRST	constant	private		
+sym	scripts/bench/project/probe.mts	CLIENT_ERROR_LAST	constant	private		
+sym	scripts/bench/project/probe.mts	COMPARED_HEADERS	constant	private		The response headers the contract declares and both servers must send alike; the media type of the content-type stands for the whole header.
+sym	scripts/bench/project/probe.mts	ProbeArguments	interface	export		
+sym	scripts/bench/project/probe.mts	ask	function	private		
+sym	scripts/bench/project/probe.mts	bothAnswers	function	private		
+sym	scripts/bench/project/probe.mts	comparedHeader	function	private		
+sym	scripts/bench/project/probe.mts	isClientError	function	private		
+sym	scripts/bench/project/probe.mts	probe	function	export	2	Every route answers alike on both servers: the success (status, body, declared headers), the unknown-key refusal and the missing-credenti...
+sym	scripts/bench/project/probe.mts	refusalDifferences	function	private	4	
+sym	scripts/bench/project/probe.mts	sendInOrder	function	private	3	
+sym	scripts/bench/project/probe.mts	sequenceDifferences	function	private	2	
+sym	scripts/bench/project/probe.mts	sequenceProblem	function	private	2	
+sym	scripts/bench/project/probe.mts	stableBody	function	private		
+sym	scripts/bench/project/probe.mts	successDifferences	function	private	2	
+sym	scripts/bench/project/probe.mts	withoutAuthentication	function	private		
+sym	scripts/bench/project/probe.mts	withoutVolatileMembers	function	private		
+file	scripts/bench/project/route-types.mts	The shapes of a measured route and the requests the parity probe and the load driver send to it.
+sym	scripts/bench/project/route-types.mts	BenchRequest	interface	export		The shapes of a measured route and the requests the parity probe and the load driver send to it.
+sym	scripts/bench/project/route-types.mts	BenchRoute	interface	export		
+sym	scripts/bench/project/route-types.mts	BenchRoute.refusedRequest	method	public		A request the contract refuses with a 400 on both servers: an unknown key.
+sym	scripts/bench/project/route-types.mts	BenchRoute.request	method	public	5	The request number `serial`; a route that needs a fresh key per request reads it.
+sym	scripts/bench/project/route-types.mts	ProbeRefusal	interface	export		A request both servers refuse with the same status: exactly `status` when given, else any 4xx.
+sym	scripts/bench/project/route-types.mts	ProbeSequence	interface	export		Requests sent in order to each server.
+file	scripts/bench/project/routes.mts	The measured routes of the reference contract and the request each one sends, shared by the parity probe and the load driver so both serv...
+sym	scripts/bench/project/routes.mts	ALL_ROUTES	constant	export		
+sym	scripts/bench/project/routes.mts	BAD_SIGNATURE	constant	private		
+sym	scripts/bench/project/routes.mts	CHANNEL_ID	constant	private		
+sym	scripts/bench/project/routes.mts	CHANNEL_PATH	constant	private		
+sym	scripts/bench/project/routes.mts	COMPARED_ROUTES	constant	export		
+sym	scripts/bench/project/routes.mts	HEALTH_ROUTE	constant	export		
+sym	scripts/bench/project/routes.mts	JSON_HEADERS	constant	private		
+sym	scripts/bench/project/routes.mts	KEY_REUSED_STATUS	constant	private		
+sym	scripts/bench/project/routes.mts	PAYMENT_EVENT	constant	private		
+sym	scripts/bench/project/routes.mts	TASKS_PATH	constant	private		
+sym	scripts/bench/project/routes.mts	TASK_ID	constant	private		
+sym	scripts/bench/project/routes.mts	THROTTLED_STATUS	constant	private		
+sym	scripts/bench/project/routes.mts	UNKNOWN_QUERY	constant	private		
+sym	scripts/bench/project/routes.mts	USER_HEADERS	constant	private		
+sym	scripts/bench/project/routes.mts	idempotencySequences	function	private		The same key twice with the same body must replay the first answer; with another body it must be refused as a reused key.
+sym	scripts/bench/project/routes.mts	routeById	function	export		
+sym	scripts/bench/project/routes.mts	signedPayment	constant	private		The scheme checks a timestamp tolerance and never refuses a replay, so one signature serves a whole run.
+sym	scripts/bench/project/routes.mts	userWrite	function	private		
+file	scripts/bench/project/server-entry.mts	Starts one server of a pair in this process and answers the parent over IPC: `ready` with its base URL, then the process memory on reques...
+sym	scripts/bench/project/server-entry.mts	ANONYMOUS_RSS_LINE	constant	private		The resident anonymous memory of this process, in kB, as Linux reports it.
+sym	scripts/bench/project/server-entry.mts	KIB	constant	private		
+sym	scripts/bench/project/server-entry.mts	PROFILE_INTERVAL_MICROSECONDS	constant	private		
+sym	scripts/bench/project/server-entry.mts	RunningServer	interface	private		
+sym	scripts/bench/project/server-entry.mts	RunningServer.close	method	public		
+sym	scripts/bench/project/server-entry.mts	SAMPLE_INTERVAL_MS	constant	private		
+sym	scripts/bench/project/server-entry.mts	anonymousRss	function	private	2	
+sym	scripts/bench/project/server-entry.mts	framework	constant	private	2	
+sym	scripts/bench/project/server-entry.mts	kind	constant	private		
+sym	scripts/bench/project/server-entry.mts	peak	variable	private	2	
+sym	scripts/bench/project/server-entry.mts	profiler	constant	private		
+sym	scripts/bench/project/server-entry.mts	sample	function	private		
+sym	scripts/bench/project/server-entry.mts	send	constant	private	2	
+sym	scripts/bench/project/server-entry.mts	server	constant	private	7	
+sym	scripts/bench/project/server-entry.mts	settledMemory	function	private		The memory left once a full GC ran: what the server keeps, apart from what it has not yet collected.
+sym	scripts/bench/project/server-entry.mts	startChosenServer	function	private		
+sym	scripts/bench/project/server-entry.mts	startProfile	function	private		
+sym	scripts/bench/project/server-entry.mts	stopProfile	function	private		

@@ -1,0 +1,419 @@
+dir	crates/family-node-server/src		The Node server library every server target shares: its o...
+sub	crates/family-node-server/src/boundary_files	
+sub	crates/family-node-server/src/frameworks	
+sub	crates/family-node-server/src/handler_map_module	
+sub	crates/family-node-server/src/native_docs_reader	
+sub	crates/family-node-server/src/options	
+sub	crates/family-node-server/src/own_validators_files	
+sub	crates/family-node-server/src/param_rules	
+sub	crates/family-node-server/src/plan_entry_values	
+sub	crates/family-node-server/src/route_entry	
+sub	crates/family-node-server/src/route_table	
+sub	crates/family-node-server/src/route_table_source	
+sub	crates/family-node-server/src/server_runtime_check	
+sub	crates/family-node-server/src/server_types	
+file	crates/family-node-server/src/access_entries.rs	The route table entries of an operation's scopes and identities: where each scope id is read, how a credential is read, and which princip...
+sym	crates/family-node-server/src/access_entries.rs	PrincipalEntry	struct	pub		The principal an identity authenticates, as the route table holds it: its schema and the expression of its output validator, both absent ...
+sym	crates/family-node-server/src/access_entries.rs	VALUE_SOURCES	constant	private		
+sym	crates/family-node-server/src/access_entries.rs	ValidatorLink	struct	pub		The validators link's descriptor and the module's imports of its validators.
+sym	crates/family-node-server/src/access_entries.rs	access_entry	function	pub		The entry of who may call `operation` and how the caller is read; an access the runtime cannot serve is pushed on `refusals`, and the ent...
+sym	crates/family-node-server/src/access_entries.rs	credential_entry	function	private	4	
+sym	crates/family-node-server/src/access_entries.rs	credential_source	function	pub		How the credential of scheme `scheme_id` is read; a scheme that is not declared, not known or not read by the runtime is pushed on `refus...
+sym	crates/family-node-server/src/access_entries.rs	principal_entry	function	pub		The principal entry of an identity; a principal the runtime cannot check is pushed on `refusals`, and the entry is empty.
+sym	crates/family-node-server/src/access_entries.rs	scope_source	function	pub		Where a scope id is read from; any source but the path is pushed on `refusals`.
+sym	crates/family-node-server/src/access_entries.rs	signed_source	function	pub		The entry of how a signed identity's request is verified; a scheme the runtime cannot verify is pushed on `refusals`, and the entry is `n...
+sym	crates/family-node-server/src/access_entries.rs	source_entry	function	private	2	
+sym	crates/family-node-server/src/access_entries.rs	subject_type	function	pub		The subject a right's check reads: the resource type, the scope, or the right's own id.
+sym	crates/family-node-server/src/access_entries.rs	value_source	function	pub		Where a value is read from; a source the runtime does not read is pushed on `refusals`.
+file	crates/family-node-server/src/asked_requirements.rs	The rights and rules an operation asks, through its requires and its field rights; one walk for every reader.
+sym	crates/family-node-server/src/asked_requirements.rs	AskedRequirement	struct	pub		A right or rule an operation asks.
+sym	crates/family-node-server/src/asked_requirements.rs	RequirementMember	enum	pub		Which declaration table an asked requirement is in.
+sym	crates/family-node-server/src/asked_requirements.rs	RequirementMember.as_str	method	pub		The member as the IR writes it.
+sym	crates/family-node-server/src/asked_requirements.rs	asked_requirements	function	pub		The requirements `operation` asks, those of its `requires` first, then its field rights'.
+file	crates/family-node-server/src/boundary_files.rs	The files of one api's Node server boundary: the route table, handler interfaces and hook types, the target's framework module and the ap...
+sym	crates/family-node-server/src/boundary_files.rs	BOUNDARY_ARTEFACT	constant	pub		The artefact of the boundary: the route table, handler interfaces, hook types and the framework module.
+sym	crates/family-node-server/src/boundary_files.rs	HOOKS_MODULE	constant	private		
+sym	crates/family-node-server/src/boundary_files.rs	INDEX_ARTEFACT	constant	pub		The artefact of the api `index` module, which re-exports the framework module, the handlers and the hooks.
+sym	crates/family-node-server/src/boundary_files.rs	OWN_VALIDATORS_ARTEFACT	constant	pub		The artefact of a target that generates its own validators when its entry gives no `validators` link.
+sym	crates/family-node-server/src/boundary_files.rs	OWN_VALIDATORS_DIRECTORY	constant	private		
+sym	crates/family-node-server/src/boundary_files.rs	OwnValidators	struct	pub		The validators a target writes itself: files relative to the validators directory, and what they provide.
+sym	crates/family-node-server/src/boundary_files.rs	OwnValidatorsOutcome	enum	pub		What writing the target's own validators comes to.
+sym	crates/family-node-server/src/boundary_files.rs	ROUTES_MODULE	constant	private		
+sym	crates/family-node-server/src/boundary_files.rs	WrittenOwnValidators	struct	pub		The validators a target wrote itself, under the validators directory, and the link to them.
+sym	crates/family-node-server/src/boundary_files.rs	boundary_files	function	private	2	
+sym	crates/family-node-server/src/boundary_files.rs	ignored_rules_option	function	private		
+sym	crates/family-node-server/src/boundary_files.rs	ignored_validators_artefact	function	pub		The warning for a target whose own validators are listed while a validators link is given.
+sym	crates/family-node-server/src/boundary_files.rs	index_file	function	private	2	
+sym	crates/family-node-server/src/boundary_files.rs	native_docs_files	function	pub	2	The docs module of the framework and the guards it imports, or nothing with the refusals pushed when the document cannot be followed.
+sym	crates/family-node-server/src/boundary_files.rs	node_server_boundary_files	function	pub		The files of the boundary of `input`, over the target's own validators when it gives no link.
+sym	crates/family-node-server/src/boundary_files.rs	validators_artefact_needed	function	private		
+sym	crates/family-node-server/src/boundary_files.rs	write_own_validators	function	pub	2	The validators `framework` writes in its own library, under the validators directory, with the link the boundary reads them through.
+file	crates/family-node-server/src/error_entries.rs	The route table entries of the errors an operation declares, and of the api's error format.
+sym	crates/family-node-server/src/error_entries.rs	CODE_MEMBER	constant	private		
+sym	crates/family-node-server/src/error_entries.rs	CODE_SLOT	constant	private		
+sym	crates/family-node-server/src/error_entries.rs	PARAMS_SLOT	constant	private		
+sym	crates/family-node-server/src/error_entries.rs	code_member_names	function	private	2	The names of the object members of `body` whose value is the `code` slot.
+sym	crates/family-node-server/src/error_entries.rs	default_error_format	function	private	2	
+sym	crates/family-node-server/src/error_entries.rs	error_entry	function	pub		The entry of an error an operation declares; a code the IR does not declare is pushed on `refusals`, and the entry is `null`.
+sym	crates/family-node-server/src/error_entries.rs	error_format	function	pub		The error format of the api: the media, the body template, the member that carries the code and whether the params are merged into the body.
+sym	crates/family-node-server/src/error_entries.rs	error_format_of	function	private	2	
+sym	crates/family-node-server/src/error_entries.rs	names_value	function	private	3	
+sym	crates/family-node-server/src/error_entries.rs	retry_header_value	function	private	2	
+sym	crates/family-node-server/src/error_entries.rs	role_params_value	function	private	2	The params template of each role binding that has one, by role; absent when none has.
+file	crates/family-node-server/src/framework_routes_value.rs	The framework-route check as the route table writes it.
+sym	crates/family-node-server/src/framework_routes_value.rs	framework_routes_value	function	pub		The check's `allowed` list and scope, with the (mounted) base paths the overlapping app routes are read against unless the scope is strict.
+file	crates/family-node-server/src/frameworks.rs	The thin Node server frameworks: each is a row of data and the source of its module.
+sym	crates/family-node-server/src/frameworks.rs	express	module	private		
+sym	crates/family-node-server/src/frameworks.rs	hono	module	private		
+file	crates/family-node-server/src/handler_forms.rs	The forms of an operation the boundary leaves to the handler, as warnings.
+sym	crates/family-node-server/src/handler_forms.rs	DEADLINE_FIX	constant	private		
+sym	crates/family-node-server/src/handler_forms.rs	HandlerForm	struct	private		One form of an operation the handler enforces, and where in the operation it is written.
+sym	crates/family-node-server/src/handler_forms.rs	IDENTITY_HEADERS_FIX	constant	private		
+sym	crates/family-node-server/src/handler_forms.rs	OWNER_FIX	constant	private		
+sym	crates/family-node-server/src/handler_forms.rs	SORT_KEYS_FIX	constant	private		
+sym	crates/family-node-server/src/handler_forms.rs	handler_forms	function	pub		The warning of each form `operation` carries that the generated boundary does not enforce: the version check, the caller ownership, the d...
+file	crates/family-node-server/src/handler_map_module.rs	The handler map module of an api.
+sym	crates/family-node-server/src/handler_map_module.rs	NO_BODY_LIMIT	constant	private		
+sym	crates/family-node-server/src/handler_map_module.rs	handler_map_declarations	function	pub		The declarations the handler map module of a framework writes: the handler objects' interfaces, the operation names an override may name,...
+sym	crates/family-node-server/src/handler_map_module.rs	largest_body_limit	function	pub		The largest request body limit of an operation of `ir`, in bytes; 0 when none takes a body.
+sym	crates/family-node-server/src/handler_map_module.rs	response_settings_json	function	pub	2	The `ResponseSettings` literal of the options, as the generated modules write it.
+file	crates/family-node-server/src/handlers_source.rs	The handlers module: one interface per resource, each method taking the operation's input with the caller's read-only `principal` and `sc...
+sym	crates/family-node-server/src/handlers_source.rs	DECORATED_PARAMETERS	constant	private		
+sym	crates/family-node-server/src/handlers_source.rs	HANDLER_INTERFACE_DOC	constant	private		
+sym	crates/family-node-server/src/handlers_source.rs	HandlerParameters	enum	pub		What a handler method takes: its input alone, or its input then the arguments the app's param decorators give (`NestJS`), which a method ...
+sym	crates/family-node-server/src/handlers_source.rs	handlers_source	function	pub		The handlers module of the api at `from_file`, typed from the types link `types`.
+sym	crates/family-node-server/src/handlers_source.rs	member_only	function	private	3	A location that names a generated member rather than an IR member.
+file	crates/family-node-server/src/hook_types_source.rs	The hook types module: every hook the api's boundary calls, as the app registers them.
+sym	crates/family-node-server/src/hook_types_source.rs	HOOKS_IMPORTS	constant	private		
+sym	crates/family-node-server/src/hook_types_source.rs	HookTypes	struct	private		The types of a hook module being written: the types link's descriptor, the module's imports of it and the refusals the types push.
+sym	crates/family-node-server/src/hook_types_source.rs	HookTypes.authenticate_member	method	private		
+sym	crates/family-node-server/src/hook_types_source.rs	HookTypes.decider_member	method	private		
+sym	crates/family-node-server/src/hook_types_source.rs	HookTypes.denial_of	method	private		
+sym	crates/family-node-server/src/hook_types_source.rs	HookTypes.identities_of	method	private		The distinct principals of the operations, `null` for a public one, in the order met.
+sym	crates/family-node-server/src/hook_types_source.rs	HookTypes.principal_of	method	private		
+sym	crates/family-node-server/src/hook_types_source.rs	HookTypes.requirement_params_type	method	private	2	
+sym	crates/family-node-server/src/hook_types_source.rs	HookTypes.scope_member	method	private		
+sym	crates/family-node-server/src/hook_types_source.rs	NO_PARAMS_TYPE	constant	private		
+sym	crates/family-node-server/src/hook_types_source.rs	NO_PRINCIPAL_TYPE	constant	private		
+sym	crates/family-node-server/src/hook_types_source.rs	RUNTIME_IMPORTS	constant	private		
+sym	crates/family-node-server/src/hook_types_source.rs	UNKNOWN_TYPE	constant	private		
+sym	crates/family-node-server/src/hook_types_source.rs	error_codes	function	private	3	
+sym	crates/family-node-server/src/hook_types_source.rs	hook_types_body	function	private	2	
+sym	crates/family-node-server/src/hook_types_source.rs	hook_types_source	function	pub		The hook types module of the api at `from_file`, typed from the types link `types`.
+sym	crates/family-node-server/src/hook_types_source.rs	optional_when_empty	function	private		A member no operation needs is optional, so an api with none asks the app for no hooks at all.
+file	crates/family-node-server/src/input_rules_type.rs	The `InputRules` type of the routes module (ADR 0028 section 4, Per family): for each operation and part with input, the library schema t...
+sym	crates/family-node-server/src/input_rules_type.rs	CLASS_RULE_EXPORT	constant	private		
+sym	crates/family-node-server/src/input_rules_type.rs	INPUT_RULES_EXPORT	constant	private		
+sym	crates/family-node-server/src/input_rules_type.rs	InputPart	enum	private		A part of an operation's input.
+sym	crates/family-node-server/src/input_rules_type.rs	InputPart.as_str	method	private		
+sym	crates/family-node-server/src/input_rules_type.rs	InputRulesTypeSource	struct	pub		The type's imports and declaration in the routes module.
+sym	crates/family-node-server/src/input_rules_type.rs	SCHEMA_RULE_EXPORT	constant	private		
+sym	crates/family-node-server/src/input_rules_type.rs	input_rules_type_source	function	pub		The type in the routes module; `validator_of` gives the expression of an operation's input validator.
+sym	crates/family-node-server/src/input_rules_type.rs	part_type	function	private	2	
+sym	crates/family-node-server/src/input_rules_type.rs	parts_with_input	function	private	2	
+file	crates/family-node-server/src/lib.rs	The Node server library every server target shares: its options, the route table source and its values, the handler and hook types, the r...
+sym	crates/family-node-server/src/lib.rs	access_entries	module	private		
+sym	crates/family-node-server/src/lib.rs	asked_requirements	module	private		
+sym	crates/family-node-server/src/lib.rs	boundary_files	module	private		
+sym	crates/family-node-server/src/lib.rs	error_entries	module	private		
+sym	crates/family-node-server/src/lib.rs	framework_routes_value	module	private		
+sym	crates/family-node-server/src/lib.rs	frameworks	module	private	2	
+sym	crates/family-node-server/src/lib.rs	handler_forms	module	private		
+sym	crates/family-node-server/src/lib.rs	handler_map_module	module	private		
+sym	crates/family-node-server/src/lib.rs	handlers_source	module	private		
+sym	crates/family-node-server/src/lib.rs	hook_types_source	module	private		
+sym	crates/family-node-server/src/lib.rs	input_rules_type	module	private		
+sym	crates/family-node-server/src/lib.rs	module_imports	module	private		
+sym	crates/family-node-server/src/lib.rs	namespace_aliases	module	private		
+sym	crates/family-node-server/src/lib.rs	native_docs_reader	module	private		
+sym	crates/family-node-server/src/lib.rs	native_docs_runtime_file	module	private		
+sym	crates/family-node-server/src/lib.rs	node_framework	module	private		
+sym	crates/family-node-server/src/lib.rs	node_server	module	private		
+sym	crates/family-node-server/src/lib.rs	operation_entries	module	private		
+sym	crates/family-node-server/src/lib.rs	operation_forms	module	private		
+sym	crates/family-node-server/src/lib.rs	options	module	private	2	
+sym	crates/family-node-server/src/lib.rs	output_shapes	module	private		
+sym	crates/family-node-server/src/lib.rs	own_validators_files	module	private		
+sym	crates/family-node-server/src/lib.rs	param_members	module	private		
+sym	crates/family-node-server/src/lib.rs	param_rules	module	private		
+sym	crates/family-node-server/src/lib.rs	plan_entry_values	module	private		
+sym	crates/family-node-server/src/lib.rs	refusal_code	module	pub		
+sym	crates/family-node-server/src/lib.rs	requirement_entries	module	private		
+sym	crates/family-node-server/src/lib.rs	response_shape	module	private		
+sym	crates/family-node-server/src/lib.rs	route_entry	module	private		
+sym	crates/family-node-server/src/lib.rs	route_table	module	private		
+sym	crates/family-node-server/src/lib.rs	route_table_source	module	private		
+sym	crates/family-node-server/src/lib.rs	server_runtime_check	module	private		
+sym	crates/family-node-server/src/lib.rs	server_types	module	private		
+sym	crates/family-node-server/src/lib.rs	template_writes_slot	module	private		
+sym	crates/family-node-server/src/lib.rs	test_support	module	private		
+sym	crates/family-node-server/src/lib.rs	type_imports	module	private		
+file	crates/family-node-server/src/module_imports.rs	The validators a route table module imports, by namespace alias.
+sym	crates/family-node-server/src/module_imports.rs	ALIAS_PREFIX	constant	private		
+sym	crates/family-node-server/src/module_imports.rs	ModuleImports	struct	pub		The validators modules of a module's imports, each under the alias it is first used with.
+sym	crates/family-node-server/src/module_imports.rs	ModuleImports.expression	method	pub		The export `export_name` of `module` through its alias.
+sym	crates/family-node-server/src/module_imports.rs	ModuleImports.lines	method	pub		One import line per module used, in the order of first use.
+sym	crates/family-node-server/src/module_imports.rs	ModuleImports.new	method	pub		The imports of the file `from_file` of the validators `link`, in `style`.
+file	crates/family-node-server/src/namespace_aliases.rs	The namespace aliases a generated module imports another module by, numbered in the order of first use.
+sym	crates/family-node-server/src/namespace_aliases.rs	ImportKind	enum	pub(crate)		What an import line imports its namespace as.
+sym	crates/family-node-server/src/namespace_aliases.rs	ImportKind.keyword	method	private		
+sym	crates/family-node-server/src/namespace_aliases.rs	NamespaceAliases	struct	pub(crate)		The alias of each module a file imports, in the order of first use.
+sym	crates/family-node-server/src/namespace_aliases.rs	NamespaceAliases.alias_of	method	pub(crate)		The alias of `module`, given the next number on first use.
+sym	crates/family-node-server/src/namespace_aliases.rs	NamespaceAliases.lines	method	pub(crate)		One import line per alias, naming the module through `link` from `from_file`.
+sym	crates/family-node-server/src/namespace_aliases.rs	NamespaceAliases.new	method	pub(crate)		No alias yet; the aliases are `<prefix>0`, `<prefix>1`, ...
+file	crates/family-node-server/src/native_docs_reader.rs	The one reader of the seampact document a framework's docs follow: per operation id its method, path and operation object, and the compon...
+sym	crates/family-node-server/src/native_docs_reader.rs	DocumentedOperation	struct	pub		One operation the document describes.
+sym	crates/family-node-server/src/native_docs_reader.rs	NativeDocsContract	struct	pub		What a docs placement reads of the document: its operations by id and its components.
+sym	crates/family-node-server/src/native_docs_reader.rs	PATH_ITEM_METHODS	constant	private		
+sym	crates/family-node-server/src/native_docs_reader.rs	document_label	function	private	2	
+sym	crates/family-node-server/src/native_docs_reader.rs	documented_operations	function	private	2	
+sym	crates/family-node-server/src/native_docs_reader.rs	read_native_docs_document	function	pub		The contract of the passed document, or nothing with the refusals pushed: no document, a document without `paths`, or an operation of the...
+file	crates/family-node-server/src/native_docs_runtime_file.rs	The guards of the framework's own document, copied into an api's output when `nativeDocs` is on.
+sym	crates/family-node-server/src/native_docs_runtime_file.rs	NATIVE_DOCS_RUNTIME_DIRECTORY	constant	pub		The directory, under an api's output, that holds the copied guards.
+sym	crates/family-node-server/src/native_docs_runtime_file.rs	RUNTIME_SOURCE	constant	private		The checked source of the guards, read at build time so the generator does no file I/O.
+sym	crates/family-node-server/src/native_docs_runtime_file.rs	native_docs_runtime_file	function	pub		The file that holds the guards.
+file	crates/family-node-server/src/node_framework.rs	A Node server framework as its family library holds it: the row of data that sets its metadata, and the placement that adds its files to ...
+sym	crates/family-node-server/src/node_framework.rs	BOUNDARY	constant	private		
+sym	crates/family-node-server/src/node_framework.rs	BOUNDARY_ARTEFACTS	constant	private		
+sym	crates/family-node-server/src/node_framework.rs	BOUNDARY_WITH_BOTH	constant	private		
+sym	crates/family-node-server/src/node_framework.rs	BOUNDARY_WITH_NATIVE_DOCS	constant	private		
+sym	crates/family-node-server/src/node_framework.rs	BOUNDARY_WITH_OWN_VALIDATORS	constant	private		
+sym	crates/family-node-server/src/node_framework.rs	EntryRefusals	typedef	pub		The refusals of what the entry asks and the placement cannot serve, such as a boot check its framework gives no hook for; read before any...
+sym	crates/family-node-server/src/node_framework.rs	FrameworkArtefacts	enum	pub		The artefacts a framework declares beyond the boundary and its index.
+sym	crates/family-node-server/src/node_framework.rs	FrameworkModuleInput	struct	pub		What a framework module's source reads of the entry.
+sym	crates/family-node-server/src/node_framework.rs	FrameworkRow	struct	pub		What sets a framework's metadata.
+sym	crates/family-node-server/src/node_framework.rs	FrameworkSource	typedef	pub		The source of a framework's module; pushes its refusals.
+sym	crates/family-node-server/src/node_framework.rs	INDEX	constant	private		
+sym	crates/family-node-server/src/node_framework.rs	KINDS	constant	private		The declaration kinds a Node server target reads.
+sym	crates/family-node-server/src/node_framework.rs	NATIVE_DOCS	constant	private		
+sym	crates/family-node-server/src/node_framework.rs	NEEDS_BOUNDARY	constant	private		
+sym	crates/family-node-server/src/node_framework.rs	NODE_SERVER_BOOT_CHECKS	constant	private		The boot checks a Node server target generates that its app config entry may tune.
+sym	crates/family-node-server/src/node_framework.rs	NODE_SERVER_CONSUMES	constant	pub		What a framework that reads a `validators` link consumes: TypeScript types, and the validator styles the compatibility data records for it.
+sym	crates/family-node-server/src/node_framework.rs	NativeDocsPlacement	struct	pub		The docs a framework writes for its own OpenAPI generator, from seampact's document of the api.
+sym	crates/family-node-server/src/node_framework.rs	NativeDocsSource	typedef	pub		The source of a framework's docs module, from the document of the api; pushes its refusals.
+sym	crates/family-node-server/src/node_framework.rs	NodeFramework	struct	pub		A Node server framework: its metadata and what it adds to the shared boundary files, over the runtime its generated code imports.
+sym	crates/family-node-server/src/node_framework.rs	NodeFramework.thin	method	pub		A framework that is its module alone: no docs, no validators of its own, no refusal of the entry, handlers that take their input only.
+sym	crates/family-node-server/src/node_framework.rs	OWN_VALIDATORS	constant	private		
+sym	crates/family-node-server/src/node_framework.rs	OwnOptionsCheck	typedef	pub		Reads the keys `accepted_options` lets the framework own from the entry's options and pushes the refusal of each value it does not take.
+sym	crates/family-node-server/src/node_framework.rs	OwnValidatorsSource	typedef	pub		The validators in the target's own library, written under `validators/` when the entry gives no `validators` link; pushes its refusals an...
+sym	crates/family-node-server/src/node_framework.rs	PlacementEntry	struct	pub		What a placement's entry refusals read of the entry and its api.
+sym	crates/family-node-server/src/node_framework.rs	node_server_consumes_with_own_validators	macro	private		What a framework consumes when its `validators` link may be left out: as [`NODE_SERVER_CONSUMES`], but without a link the target writes i...
+sym	crates/family-node-server/src/node_framework.rs	node_server_metadata	function	pub		The metadata of a Node server target: it reads the operation types through the `types` link and the input validators through the `validat...
+file	crates/family-node-server/src/node_server.rs	The Node server adapter: a registry entry is a `static` instance of it over a framework's row.
+sym	crates/family-node-server/src/node_server.rs	NodeServer	struct	pub		A Node server target: it reads the operation types through the `types` link and the input validators through the `validators` link, which...
+sym	crates/family-node-server/src/node_server.rs	NodeServer.Options	typedef	public		
+sym	crates/family-node-server/src/node_server.rs	NodeServer.generate	method	public		
+sym	crates/family-node-server/src/node_server.rs	NodeServer.metadata	method	public		
+sym	crates/family-node-server/src/node_server.rs	NodeServer.parse_options	method	public		
+sym	crates/family-node-server/src/node_server.rs	refuse_own_options	function	private	2	`parsed` with the refusals of the framework's own keys after those of the shared options; the own keys are read only from options that ar...
+file	crates/family-node-server/src/operation_entries.rs	The route table entries of an operation's input, version header and idempotency.
+sym	crates/family-node-server/src/operation_entries.rs	IF_MATCH_HEADER	constant	private		
+sym	crates/family-node-server/src/operation_entries.rs	VersionHeader	enum	private		Where the operation's version is read from.
+sym	crates/family-node-server/src/operation_entries.rs	concurrency_fix	function	pub		What the generated handler does to compare the version, for the warning of a form the boundary leaves to the handler.
+sym	crates/family-node-server/src/operation_entries.rs	idempotency_entry	function	pub		The entry of the idempotency key of `operation`; a form the boundary does not enforce is pushed on `refusals`.
+sym	crates/family-node-server/src/operation_entries.rs	input_entry	function	pub		The entry of the request body of `operation`; a body that is not JSON is pushed on `refusals`.
+sym	crates/family-node-server/src/operation_entries.rs	version_header_entry	function	pub		The entry of the version header of `operation`; a header version without its name is pushed on `refusals`.
+sym	crates/family-node-server/src/operation_entries.rs	version_header_of	function	private		
+file	crates/family-node-server/src/operation_forms.rs	The forms of an operation and of the access declarations it asks that the route table refuses by name.
+sym	crates/family-node-server/src/operation_forms.rs	SCOPES_MEMBER	constant	private		
+sym	crates/family-node-server/src/operation_forms.rs	access_extension_refusals	function	pub		The extension values of the rights, rules and scopes some operation asks, each refused by name.
+sym	crates/family-node-server/src/operation_forms.rs	refuse_operation_forms	function	pub		What an operation can carry that the runtime does not serve yet; each one present is pushed on `refusals` at its member of the operation ...
+file	crates/family-node-server/src/options.rs	The options every Node server target takes (ADR 0016 "Target options"): what a reply outside the contract does, whether JSON success repl...
+sym	crates/family-node-server/src/options.rs	AcceptedNodeServerOptions	struct	pub		What a target's placement lets its entry's `options` name beyond the options every Node server target takes.
+sym	crates/family-node-server/src/options.rs	BODY_VALIDATION_KEY	constant	private		
+sym	crates/family-node-server/src/options.rs	CATCH_ALL_KEY	constant	private		
+sym	crates/family-node-server/src/options.rs	COMPRESSION_KEY	constant	private		
+sym	crates/family-node-server/src/options.rs	COMPRESSION_OFF	constant	private		
+sym	crates/family-node-server/src/options.rs	DefaultOptionValues	struct	private		The values each option reads as when the entry leaves it out.
+sym	crates/family-node-server/src/options.rs	FRAMEWORK_ETAG_KEY	constant	private		
+sym	crates/family-node-server/src/options.rs	InvalidOption	struct	private	6	An option whose value is not one it takes.
+sym	crates/family-node-server/src/options.rs	NodeServerOptions	struct	pub		The options every Node server target takes, parsed.
+sym	crates/family-node-server/src/options.rs	NodeServerOptions.default	method	public	2	
+sym	crates/family-node-server/src/options.rs	RESPONSES_KEY	constant	private		
+sym	crates/family-node-server/src/options.rs	RULES_KEY	constant	private		
+sym	crates/family-node-server/src/options.rs	ReadOptions	struct	private		The options every Node server target takes, each read from its written value.
+sym	crates/family-node-server/src/options.rs	ResponseSettingsOptions	struct	pub		The settings the registration may override; the rest of the options are fixed at generation.
+sym	crates/family-node-server/src/options.rs	THRESHOLD_BYTES_KEY	constant	private		
+sym	crates/family-node-server/src/options.rs	WrittenOptions	struct	private	2	The values the entry writes for the options every Node server target takes, or their defaults.
+sym	crates/family-node-server/src/options.rs	bool_of	function	private	3	
+sym	crates/family-node-server/src/options.rs	compression_option_of	function	pub		The compression option `value` writes, if it is `off` or `{ thresholdBytes: <whole number> }`.
+sym	crates/family-node-server/src/options.rs	default_option_values	function	private		
+sym	crates/family-node-server/src/options.rs	framework_etag_mode_of	function	pub		The framework `ETag` mode `value` writes, if it is one.
+sym	crates/family-node-server/src/options.rs	option_value	function	pub		The member `key` of the raw options when it has one, else `fallback`.
+sym	crates/family-node-server/src/options.rs	parse_node_server_options	function	pub	2	Accepts `{}`, `responses: strict | warn`, `bodyValidation: true | false`, `frameworkEtag: strip | keep`, `catchAll: true | false` and, wh...
+sym	crates/family-node-server/src/options.rs	read_written_options	function	private	2	The options when every written value is one the option takes; each other value is refused on `refusals`, in the order the options are read.
+sym	crates/family-node-server/src/options.rs	refuse_invalid_option	function	private	6	
+sym	crates/family-node-server/src/options.rs	refuse_unknown_option	function	private	2	
+sym	crates/family-node-server/src/options.rs	response_settings_of	function	pub		The options the generated settings object carries; the registration may override them.
+sym	crates/family-node-server/src/options.rs	responses_mode_of	function	pub		The responses mode `value` writes, if it is one.
+sym	crates/family-node-server/src/options.rs	value_readers_tests	module	private		
+file	crates/family-node-server/src/output_shapes.rs	The shape of each output schema's values, which the runtime reads to find a value to validate or to render.
+sym	crates/family-node-server/src/output_shapes.rs	OUTPUT_DIRECTION	constant	private		
+sym	crates/family-node-server/src/output_shapes.rs	leaf_shape	function	private		
+sym	crates/family-node-server/src/output_shapes.rs	output_shapes	function	pub		The shapes of the output object schemas of `ir`, by schema id; a schema the runtime cannot read is pushed on `refusals`.
+sym	crates/family-node-server/src/output_shapes.rs	value_shape	function	pub		The shape of a value of `type_use`; a value the runtime does not read is pushed on `refusals` and shaped as a leaf.
+file	crates/family-node-server/src/own_validators_files.rs	A server target's own validator library: its support module, which exports the adapter that wraps each rendered validator into a Standard...
+sym	crates/family-node-server/src/own_validators_files.rs	ModuleDeclarations	struct	private		A module and the declarations it holds.
+sym	crates/family-node-server/src/own_validators_files.rs	OwnValidatorsLibrary	interface	pub		A server target's own validator library.
+sym	crates/family-node-server/src/own_validators_files.rs	OwnValidatorsLibrary.adapter_export	method	public		The support module's export that wraps a rendered validator.
+sym	crates/family-node-server/src/own_validators_files.rs	OwnValidatorsLibrary.object_validator	method	public		The data of one object validator.
+sym	crates/family-node-server/src/own_validators_files.rs	OwnValidatorsLibrary.operation_input_validator	method	public		The data of one operation input validator.
+sym	crates/family-node-server/src/own_validators_files.rs	OwnValidatorsLibrary.support_module	method	public		The module, relative to the validators directory, that holds the support source.
+sym	crates/family-node-server/src/own_validators_files.rs	OwnValidatorsLibrary.support_source	method	public		The source of the support module.
+sym	crates/family-node-server/src/own_validators_files.rs	declaration	function	private		
+sym	crates/family-node-server/src/own_validators_files.rs	operation_declarations	function	private	2	
+sym	crates/family-node-server/src/own_validators_files.rs	own_validators_files	function	pub		The validators a server target writes in its own library, under the boundary's `validators/` directory when the entry gives no `validator...
+sym	crates/family-node-server/src/own_validators_files.rs	planned_or_refused	function	pub		A planning result with its refusals apart: a refusal becomes the `Err` of the inner result, every other failure goes up.
+sym	crates/family-node-server/src/own_validators_files.rs	schema_declarations	function	private	3	
+sym	crates/family-node-server/src/own_validators_files.rs	schemas_by_id	function	private	3	
+file	crates/family-node-server/src/param_members.rs	The members of an object params schema, which tell whether a params argument is required.
+sym	crates/family-node-server/src/param_members.rs	ParamMember	struct	pub		A member of a params object.
+sym	crates/family-node-server/src/param_members.rs	names_of	function	pub		The names of `members`; `None` when there is none to name.
+sym	crates/family-node-server/src/param_members.rs	object_param_members	function	pub		The members of the params schema `params_schema` when it is a declared object schema.
+sym	crates/family-node-server/src/param_members.rs	params_require_a_member	function	pub		Whether the params schema `params_schema` needs a value for the call: it has a required member, or its members are not known.
+file	crates/family-node-server/src/param_rules.rs	The rule the runtime reads each path, query and header param by: its name, how its text decodes and, for a path param, the longest encode...
+sym	crates/family-node-server/src/param_rules.rs	DECODING_BOOLEAN	constant	private		
+sym	crates/family-node-server/src/param_rules.rs	DECODING_NUMBER	constant	private		
+sym	crates/family-node-server/src/param_rules.rs	DECODING_TEXT	constant	private		
+sym	crates/family-node-server/src/param_rules.rs	ENCODED_ASCII_LENGTH	constant	private		
+sym	crates/family-node-server/src/param_rules.rs	ENCODED_CODE_POINT_LENGTH	constant	private		The longest encoded text of a code point, of a UUID, and of a character a pattern bounds to ASCII.
+sym	crates/family-node-server/src/param_rules.rs	NON_ASCII_ESCAPES	constant	private		A backslash followed by one of these can match a non-ASCII character.
+sym	crates/family-node-server/src/param_rules.rs	UUID_ENCODED_LENGTH	constant	private		
+sym	crates/family-node-server/src/param_rules.rs	UUID_FORMAT	constant	private		
+sym	crates/family-node-server/src/param_rules.rs	encoded_character_length	function	private		A JSON Schema pattern matches anywhere in the value (ADR 0003 section 9), so only a pattern anchored at both ends, without a top-level al...
+sym	crates/family-node-server/src/param_rules.rs	has_non_ascii_part	function	private	2	`/[^\x20-\x7e]|\.|\[\^|\\[DWSpPux]/` tested on the pattern.
+sym	crates/family-node-server/src/param_rules.rs	has_top_level_alternation	function	private	2	
+sym	crates/family-node-server/src/param_rules.rs	list_rule	function	pub		The rule of a query param written as a list.
+sym	crates/family-node-server/src/param_rules.rs	param_rule	function	pub		The rule of `param` read as `name`.
+sym	crates/family-node-server/src/param_rules.rs	path_param_rule	function	pub		The rule of a path param: its name and decoding, and the longest encoded text its type allows.
+sym	crates/family-node-server/src/param_rules.rs	query_rule	function	pub		The rule of a query param; a wire form the runtime does not read is pushed on `refusals`.
+sym	crates/family-node-server/src/param_rules.rs	scalar_decoding	function	pub		How the text of a param of `type_use` decodes: `number`, `boolean` or `text`.
+file	crates/family-node-server/src/plan_entry_values.rs	The route table values of what the plan holds typed: a template as the runtime renders it, a paging entry, a success envelope and a respo...
+sym	crates/family-node-server/src/plan_entry_values.rs	absent_value	function	private		
+sym	crates/family-node-server/src/plan_entry_values.rs	envelope_value	function	private	2	
+sym	crates/family-node-server/src/plan_entry_values.rs	literal_value	function	private	2	A literal is JSON written as is, `null` included.
+sym	crates/family-node-server/src/plan_entry_values.rs	named_templates_value	function	private	2	
+sym	crates/family-node-server/src/plan_entry_values.rs	optional_integer	function	private		
+sym	crates/family-node-server/src/plan_entry_values.rs	paging_entry_value	function	pub		The paging entry as the route table holds it.
+sym	crates/family-node-server/src/plan_entry_values.rs	response_header_value	function	pub		A response header as the route table holds it.
+sym	crates/family-node-server/src/plan_entry_values.rs	runtime_template_value	function	private	2	
+sym	crates/family-node-server/src/plan_entry_values.rs	success_envelope_members	function	pub		The `envelope` and `payloadPath` members of a response entry, in that order.
+sym	crates/family-node-server/src/plan_entry_values.rs	template_value	function	pub		The IR template `node` as the route table holds it; a template the runtime cannot render is pushed on `refusals` at `location` and held a...
+sym	crates/family-node-server/src/plan_entry_values.rs	text_list	function	private	2	
+file	crates/family-node-server/src/refusal_code.rs	The literal refusal codes of the Node server library, one `const` each, and their list.
+sym	crates/family-node-server/src/refusal_code.rs	ALL	constant	pub		Every code of this module, in declaration order.
+sym	crates/family-node-server/src/refusal_code.rs	ARTEFACT_VALIDATORS_NEEDED	constant	pub		The boundary needs validators and the entry gives no link and turns the artefact off.
+sym	crates/family-node-server/src/refusal_code.rs	ERROR_UNRESOLVED	constant	pub		An operation declares an error code the IR does not declare.
+sym	crates/family-node-server/src/refusal_code.rs	IDENTITY_UNRESOLVED	constant	pub		An operation's access names an identity the IR does not declare.
+sym	crates/family-node-server/src/refusal_code.rs	IR_CONCURRENCY_VERSION_NAME	constant	pub		A header version without its header name.
+sym	crates/family-node-server/src/refusal_code.rs	LINK_TYPES_SCHEMA_MISSING	constant	pub		The types link has no output type for an identity's principal schema.
+sym	crates/family-node-server/src/refusal_code.rs	LINK_VALIDATORS_OPERATION_MISSING	constant	pub		The validators link has no input validator for an operation.
+sym	crates/family-node-server/src/refusal_code.rs	LINK_VALIDATORS_PRINCIPAL_MISSING	constant	pub		The validators link has no output validator for an identity's principal schema.
+sym	crates/family-node-server/src/refusal_code.rs	NATIVE_DOCS_DOCUMENT_MALFORMED	constant	pub		The document passed to `nativeDocs` has no `paths` object.
+sym	crates/family-node-server/src/refusal_code.rs	NATIVE_DOCS_DOCUMENT_MISSING	constant	pub		The `nativeDocs` artefact is on and the request carries no document.
+sym	crates/family-node-server/src/refusal_code.rs	NATIVE_DOCS_OPERATION_MISSING	constant	pub		The document does not describe an operation the entry generates.
+sym	crates/family-node-server/src/refusal_code.rs	OPERATION_TABLE_ID_PROPERTY_MISSING	constant	pub		A table response whose operation's resource has no item id property.
+sym	crates/family-node-server/src/refusal_code.rs	OPTIONS_COMPRESSION_INVALID	constant	pub		The `compression` option is neither `off` nor a whole threshold.
+sym	crates/family-node-server/src/refusal_code.rs	RUNTIME_MISSING	constant	pub		The runtime package is not installed for the entry.
+sym	crates/family-node-server/src/refusal_code.rs	RUNTIME_VERSION_MISMATCH	constant	pub		The installed runtime is not one the generator writes for.
+sym	crates/family-node-server/src/refusal_code.rs	SCHEME_SIGNATURE_HEADER	constant	pub		A signature scheme names no header.
+sym	crates/family-node-server/src/refusal_code.rs	SCHEME_UNRESOLVED	constant	pub		An operation's scheme is not declared or not known.
+file	crates/family-node-server/src/requirement_entries.rs	The route table entry of a right or rule an operation asks.
+sym	crates/family-node-server/src/requirement_entries.rs	bucket_value	function	private	2	
+sym	crates/family-node-server/src/requirement_entries.rs	error_codes_value	function	private	3	
+sym	crates/family-node-server/src/requirement_entries.rs	requirement_entry	function	pub		The entry of a right or rule `requirement` asks; a form the runtime does not read is pushed on `refusals`, and an unknown requirement's e...
+sym	crates/family-node-server/src/requirement_entries.rs	right_entry	function	private	2	
+sym	crates/family-node-server/src/requirement_entries.rs	rule_entry	function	private	2	
+file	crates/family-node-server/src/response_shape.rs	The response shapes the node-server runtime answers through the api's format.
+sym	crates/family-node-server/src/response_shape.rs	SERVED_SHAPES	constant	private		
+sym	crates/family-node-server/src/response_shape.rs	served_response_shape	function	pub		The shape of the response at `location` as the route table holds it, or `None` with its refusal pushed.
+file	crates/family-node-server/src/route_entry.rs	The route table entry of one operation, as the node-server runtime reads it (`ContractApi`).
+sym	crates/family-node-server/src/route_entry.rs	TABLE_SHAPE	constant	private		
+sym	crates/family-node-server/src/route_entry.rs	cache_entry	function	private	2	
+sym	crates/family-node-server/src/route_entry.rs	error_entries	function	private	3	
+sym	crates/family-node-server/src/route_entry.rs	field_right_entries	function	private	2	
+sym	crates/family-node-server/src/route_entry.rs	field_right_entry	function	private	2	
+sym	crates/family-node-server/src/route_entry.rs	is_top_level_pointer	function	private		`/^\/[^/]+$/`: one member below the root.
+sym	crates/family-node-server/src/route_entry.rs	item_validator	function	private	4	The expression of the validator of a response's item, from the validators link: the body's schema, or its items' when it is a list; absen...
+sym	crates/family-node-server/src/route_entry.rs	params_entry	function	private	2	
+sym	crates/family-node-server/src/route_entry.rs	requirement_entries	function	private	3	
+sym	crates/family-node-server/src/route_entry.rs	response_entries	function	private	2	
+sym	crates/family-node-server/src/route_entry.rs	response_entry	function	private	2	`location` is the operation's; `indexed_response` is the response and its place in the list.
+sym	crates/family-node-server/src/route_entry.rs	route_entry	function	pub		The entry of `operation`: its route, access, params, input, validator, responses, errors, paging and cache.
+sym	crates/family-node-server/src/route_entry.rs	scope_entries	function	private	2	
+sym	crates/family-node-server/src/route_entry.rs	scope_entry	function	private	2	
+sym	crates/family-node-server/src/route_entry.rs	table_key_property	function	private	2	The id property of the item of a table response; a resource without one is pushed on `refusals`, and the property is absent.
+file	crates/family-node-server/src/route_table.rs	The route table module of one api: every operation as the node-server runtime reads it (`ContractApi`), with the validators link's input ...
+sym	crates/family-node-server/src/route_table.rs	CLASS_VALIDATOR_CALLS	constant	private		
+sym	crates/family-node-server/src/route_table.rs	CLASS_VALIDATOR_OPTIONS_MODULE	constant	private		
+sym	crates/family-node-server/src/route_table.rs	COMPRESSION_OFF	constant	private		
+sym	crates/family-node-server/src/route_table.rs	RouteTableOptions	struct	pub		What the route table module takes beyond the api and its validators link.
+sym	crates/family-node-server/src/route_table.rs	class_validator_imports	function	private	2	The imports the class-validator calls of the table need: the app's own `class-transformer` and `class-validator` (ADR 0028), and the stri...
+sym	crates/family-node-server/src/route_table.rs	compression_value	function	private	2	
+sym	crates/family-node-server/src/route_table.rs	input_validator_texts	function	private	2	The expression of each operation's input validator, by operation id; the routes already gave each its alias, so no import is added.
+sym	crates/family-node-server/src/route_table.rs	refuse_urls_not_relative	function	private	2	
+sym	crates/family-node-server/src/route_table.rs	route_table_source	function	pub	2	The route table module source, or the refusals of every form it cannot serve; `warnings` gets each form the boundary leaves to the handler.
+sym	crates/family-node-server/src/route_table.rs	values_tests	module	private		
+file	crates/family-node-server/src/route_table_source.rs	The source values the route table module writes: plain data, source expressions such as an imported validator, and their printing.
+sym	crates/family-node-server/src/route_table_source.rs	SourceExpression	struct	pub		A piece of TypeScript written as is, such as an imported validator.
+sym	crates/family-node-server/src/route_table_source.rs	SourceExpression.new	method	pub		The expression written `text`.
+sym	crates/family-node-server/src/route_table_source.rs	SourceValue	enum	pub		A value of the route table module: what [`source_of`] prints.
+sym	crates/family-node-server/src/route_table_source.rs	SourceValue.integer	method	pub		A whole number value.
+sym	crates/family-node-server/src/route_table_source.rs	SourceValue.object	method	pub	5	An object of `members`, in the order given; a name given twice keeps its first place and its last value, as an object literal does.
+sym	crates/family-node-server/src/route_table_source.rs	SourceValue.optional_text	method	pub		The value of an optional text: absent when `None`.
+sym	crates/family-node-server/src/route_table_source.rs	SourceValue.text	method	pub	6	A string value.
+sym	crates/family-node-server/src/route_table_source.rs	is_slot	function	pub		Whether the template `value` is the slot `slot`.
+sym	crates/family-node-server/src/route_table_source.rs	json_value	function	pub		An IR value such as a requirement's params, which is JSON, written as is; absent stays absent.
+sym	crates/family-node-server/src/route_table_source.rs	source_of	function	pub	2	The TypeScript text of `value`.
+file	crates/family-node-server/src/server_runtime_check.rs	The generate-time check of the runtime package: the runtime installed for the entry's output directory compared with the generator's full...
+sym	crates/family-node-server/src/server_runtime_check.rs	ReleaseVersion	struct	private		A release version's three numbers, as written.
+sym	crates/family-node-server/src/server_runtime_check.rs	RuntimeGenerator	struct	pub		The target package that generates, as its refusals name it.
+sym	crates/family-node-server/src/server_runtime_check.rs	RuntimeVerdict	enum	pub		What an installed runtime version means for a generator's version.
+sym	crates/family-node-server/src/server_runtime_check.rs	SERVER_RUNTIME_PACKAGE	constant	pub		The package the generated code of every Node server target imports its runtime from.
+sym	crates/family-node-server/src/server_runtime_check.rs	install_line	function	private		
+sym	crates/family-node-server/src/server_runtime_check.rs	older_runtime_patch	function	private	2	
+sym	crates/family-node-server/src/server_runtime_check.rs	other_runtime_minor	function	private	2	
+sym	crates/family-node-server/src/server_runtime_check.rs	release_version	function	private		`^(\d+)\.(\d+)\.(\d+)$`
+sym	crates/family-node-server/src/server_runtime_check.rs	runtime_missing	function	private	2	
+sym	crates/family-node-server/src/server_runtime_check.rs	runtime_verdict	function	pub	2	Whether the runtime of `installed_version` serves the code of `generator_version`.
+sym	crates/family-node-server/src/server_runtime_check.rs	server_runtime_refusals	function	pub		The refusals of the runtime installed for the entry; none when it serves the generator's code.
+file	crates/family-node-server/src/server_types.rs	The framework-neutral types of a Node server boundary, typed from the types link: the handler interface of each resource (ADR 0007 `handl...
+sym	crates/family-node-server/src/server_types.rs	EMPTY_ACCESS_TYPE	constant	private		
+sym	crates/family-node-server/src/server_types.rs	HANDLERS_MODULE	constant	pub		The module name of an api's handler interfaces.
+sym	crates/family-node-server/src/server_types.rs	HANDLER_INPUTS_EXPORT	constant	pub(crate)		The export of the type of what each handler receives.
+sym	crates/family-node-server/src/server_types.rs	HOOKS_PACKAGE	constant	pub(crate)		The package that exports the hook types of a boundary.
+sym	crates/family-node-server/src/server_types.rs	OPERATION_ACCESS_EXPORT	constant	pub(crate)		The export of the type of what each handler reads of its caller.
+sym	crates/family-node-server/src/server_types.rs	RESOLVED_SCOPE_TYPE	constant	private		
+sym	crates/family-node-server/src/server_types.rs	RequirementName	struct	pub		A right or rule some operation asks, with its denial codes, the operations that ask it and its params schema.
+sym	crates/family-node-server/src/server_types.rs	RequirementParams	struct	pub		The params schema of a right or rule, and where it is declared.
+sym	crates/family-node-server/src/server_types.rs	UNAUTHENTICATED_ROLE	constant	private		
+sym	crates/family-node-server/src/server_types.rs	UNKNOWN_TYPE	constant	private		
+sym	crates/family-node-server/src/server_types.rs	access_identity	function	pub(crate)	2	The identity an access reads, when it has one.
+sym	crates/family-node-server/src/server_types.rs	ascii_words	function	private	2	`text.match(/[a-z0-9]+/g)`: the runs of lower case ASCII letters and digits.
+sym	crates/family-node-server/src/server_types.rs	denial_type	function	pub		The denial type of a list of codes: each code with its params as an operation's errors type declares them, or the union of what the code ...
+sym	crates/family-node-server/src/server_types.rs	handler_access_type	function	pub		The type of what the handler of `operation` receives of its access: the principal and the scopes.
+sym	crates/family-node-server/src/server_types.rs	handler_interface_name	function	pub		The name of the handler interface of the resource `operation` belongs to, else of its surface.
+sym	crates/family-node-server/src/server_types.rs	import_line	function	pub		An import of the names the body uses, so a strict consumer's `noUnusedLocals` finds none unused.
+sym	crates/family-node-server/src/server_types.rs	principal_type	function	pub		The type of the principal `identity_id` authenticates, or `unknown` when the identity names none.
+sym	crates/family-node-server/src/server_types.rs	requirement_names	function	pub		Each right and rule an operation of `ir` asks, in the order first asked.
+sym	crates/family-node-server/src/server_types.rs	unauthenticated_codes	function	pub		The denial codes the operations of `identity_id` declare for a missing or refused credential.
+sym	crates/family-node-server/src/server_types.rs	uses_word	function	private	2	`new RegExp("\\b" + name + "\\b").test(body)` for a name of word characters.
+file	crates/family-node-server/src/template_writes_slot.rs	Whether a template writes a slot.
+sym	crates/family-node-server/src/template_writes_slot.rs	template_writes_slot	function	pub		Whether `node` writes the slot `slot`, as a slot, in a text, in an item, in an `each` or in an object member's name or value.
+file	crates/family-node-server/src/test_support.rs	The links and lookups the route table and server module tests share.
+sym	crates/family-node-server/src/test_support.rs	FROM_FILE	constant	pub(crate)		
+sym	crates/family-node-server/src/test_support.rs	operation	function	pub(crate)		
+sym	crates/family-node-server/src/test_support.rs	reference	function	private		
+sym	crates/family-node-server/src/test_support.rs	schema_exports	function	private		
+sym	crates/family-node-server/src/test_support.rs	tasks_ir	function	pub(crate)		
+sym	crates/family-node-server/src/test_support.rs	types_descriptor_json	function	pub(crate)		
+sym	crates/family-node-server/src/test_support.rs	types_link	function	pub(crate)		
+sym	crates/family-node-server/src/test_support.rs	validators_descriptor	function	pub(crate)		
+sym	crates/family-node-server/src/test_support.rs	validators_descriptor_json	function	pub(crate)		
+sym	crates/family-node-server/src/test_support.rs	validators_link	function	pub(crate)		
+file	crates/family-node-server/src/type_imports.rs	The types a handler module imports, by namespace alias.
+sym	crates/family-node-server/src/type_imports.rs	ALIAS_PREFIX	constant	private		
+sym	crates/family-node-server/src/type_imports.rs	TypeImports	struct	pub		The types modules of a module's imports, each under the alias it is first used with.
+sym	crates/family-node-server/src/type_imports.rs	TypeImports.lines	method	pub		One import line per module used, in the order of first use.
+sym	crates/family-node-server/src/type_imports.rs	TypeImports.new	method	pub		The imports of the file `from_file` of the types `link`, in `style`.
+sym	crates/family-node-server/src/type_imports.rs	TypeImports.reference	method	pub	2	The type `reference` names, through its module's alias.

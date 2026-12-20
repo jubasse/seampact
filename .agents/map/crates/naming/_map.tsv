@@ -1,0 +1,3 @@
+dir	crates/naming	seampact-naming	The cross-language naming of ADR 0007: splitting a writte...
+sub	crates/naming/src	The cross-language naming of ADR 0007.
+file	crates/naming/README.md	The cross-language naming of ADR 0007: splitting a written name, name roles, reserved words and identifiers per language.

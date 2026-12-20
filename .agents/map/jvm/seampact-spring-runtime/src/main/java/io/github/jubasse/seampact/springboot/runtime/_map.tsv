@@ -1,0 +1,589 @@
+dir	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime		
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps	class	package		Steps 2 to 5 of the check order (ADR 0012 "The check order"): authenticate with the identity's hook bean (and the CSRF header a cookie cr...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.AccessSteps	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.answeredFor	method	private	2	A resolver answers the scope it was asked for; another scope's name would fill that scope's member of the input.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.authenticate	method	private	3	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.authenticateSigned	method	private	2	A signed route: the signature parsed from its header over the held raw body; a missing or malformed header is the unauthenticated refusal...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.bearerToken	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.bucketKeyValue	method	private	2	A key value as JSON: a path param decoded and checked by its type, a resolved scope's id, a principal member.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.cookie	method	private	5	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.decide	method	package	2	Asks the decider of [name]; Spring Security's `AccessDeniedException` is the right's first declared code.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.decideRequirements	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.deciderFor	method	package	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.declaredNode	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.declaredValue	method	private	2	A value a scope or a subject reads from the request: a path parameter, decoded and checked by its type.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.isAccessDenied	method	package	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.longOf	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.pathParamType	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.proofField	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.proofOf	method	private	2	The body field a rule reads its proof from, checked first: an issue there is the `schemaInvalid` refusal before the decider runs.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.readCredentials	method	private	2	Each scheme the operation reads, by its id; true when every credential found is a cookie.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.refusalOf	method	package	5	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.resolveScopes	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.run	method	package		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.scopeResolverFor	method	package	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.subjectOf	method	package	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.subjectType	method	package	2	The subject type a right names: its scope, or its resource type's name.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.throttleBucket	method	private	2	The bucket a throttle rule counts in: its key is the SHA-256 hex of `[api, bucket, values]` as the Node targets write it, so a counter sh...
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ApiBinding.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ApiBinding.java	ApiBinding	interface	public		What the generated code of one api tells the runtime about its own Java types: the input record and composed annotation of each operation...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ApiBinding.java	ApiBinding.annotations	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ApiBinding.java	ApiBinding.apiId	method	public		The api's id, which the version check names before the contract table is read.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ApiBinding.java	ApiBinding.authenticate	method	public	3	Calls [identity]'s hook bean with its typed request, built from the credentials the boundary read.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ApiBinding.java	ApiBinding.authenticateHooks	method	public		The authenticate hook interface of each identity the kept operations authenticate with.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ApiBinding.java	ApiBinding.contractCode	method	public		The code of a generated contract exception, empty for any other exception.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ApiBinding.java	ApiBinding.deciderType	method	public		The api's decider interface: the boundary calls the decider beans implementing it, never another api's.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ApiBinding.java	ApiBinding.errorArms	method	public		The code of each error arm of every result.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ApiBinding.java	ApiBinding.generatorVersion	method	public		The full version of the generator that wrote this api's code, which the boot check compares first (ADR 0025, G3).
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ApiBinding.java	ApiBinding.inputRulesTypes	method	public		The input rules interface of each operation that takes input, by operation id: the boundary calls the bean implementing it at step 8b.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ApiBinding.java	ApiBinding.inputTypes	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ApiBinding.java	ApiBinding.pageFacts	method	public		The page facts (`items`, `total`) of the Spring Data `Page` a `springPage` list returned; any other body as is.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ApiBinding.java	ApiBinding.pageable	method	public		The Spring Data `Pageable` of the `springPage` list [operationId], built from its validated [query], its sort keys named by the item's Ja...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ApiBinding.java	ApiBinding.rightParamsTypes	method	public		The generated params record of each right the kept operations ask that declares params.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ApiBinding.java	ApiBinding.ruleParamsTypes	method	public		The generated params record of each rule the kept operations ask that declares params.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ApiBinding.java	ApiBinding.scopeResolverType	method	public		The api's scope resolver interface: the boundary calls the resolver beans implementing it.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ApiBinding.java	ApiBinding.successArms	method	public		The status of each success arm of every result.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ApiBinding.java	ApiBinding.unexpectedErrorListenerType	method	public		The api's unexpected-error listener interface: the boundary reports to the listener beans implementing it.
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ApiHookBeans.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ApiHookBeans.java	ApiHookBeans	class	package		The hook beans of one api (ADR 0025 "The runtime packages"): two apis share the runtime, so each looks its deciders, scope resolvers and ...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ApiHookBeans.java	ApiHookBeans.ApiHookBeans	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ApiHookBeans.java	ApiHookBeans.generatedType	method	package		The interface [binding]'s api generates from the runtime hook type [runtimeType].
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ApiHookBeans.java	ApiHookBeans.of	method	package	3	The beans implementing [apiType], the api's generated interface of a runtime hook type, by bean name.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ApiHookBeans.java	ApiHookBeans.unkeyed	method	package		The names of the beans implementing [runtimeType] but none of [generatedTypes], the interfaces the apis generate.
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BodyReader.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BodyReader.java	BodyReader	class	package		The bounded body read of step 1 (ADR 0022 "Query and bounded values"): a declared `Content-Length` above the route's limit is refused bef...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BodyReader.java	BodyReader.BodyReader	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BodyReader.java	BodyReader.BodyRefusedException	class	package		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BodyReader.java	BodyReader.Refused	enum	package		Why a body was refused: too large, a content coding the JDK does not decode, or a corrupt compressed body.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BodyReader.java	BodyReader.read	method	package	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BodyReader.java	BodyReader.readBounded	method	private	3	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BodyReader.java	BodyReader.singleCoding	method	private	2	Several `Content-Encoding` lines are stacked codings, which the boundary refuses as the Node targets do; a stacked list on one line falls...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BodyReader.java	BodyRefusedException.BodyRefusedException	method	package	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BodyReader.java	BodyRefusedException.reason	method	package	5	
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck	class	public		The boot check (ADR 0022 "The boot check"), once every bean is built and before the server starts: it lists every problem at once (a miss...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.BootCheck	method	public	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.acceptedFrameworkPaths	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.afterSingletonsInstantiated	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.answerUnboundWithNotFound	method	private	2	Under `unbound-operations=warn`, whatever the handler check's switch: a test slice's operations without a controller are logged once and ...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.appBindings	method	private	3	The bindings of every api the app serves: this one and those of the other boundary beans.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.boundHandlers	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.cannotStart	method	package	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.earlierMappingProblems	method	private	2	A mapping ordered before Spring MVC's that serves a contract method and path takes the route from the contract handler.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.filterOrderedBefore	method	private	3	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.filterProblem	method	private	3	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.filterProblems	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.frameworkDocsOff	method	private	2	`frameworkDocs: off` (ADR 0022): springdoc's own document is turned off by the generated properties file.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.frameworkRouteFix	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.frameworkRouteProblems	method	private	2	A mapping no composed annotation of any api registered, outside the allow-list and springdoc's and Boot's paths.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.handlerMethods	method	private	4	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.handlerProblems	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.hookProblems	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.inputRulesProblems	method	private	2	Input rules are optional, so a missing bean is no problem (ADR 0028 "The boot check"); a bean no operation calls, and two beans for one o...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.isAllowListed	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.isContractMethod	method	private	2	A composed annotation of any api: meta-annotated with @RequestMapping and carrying an operation id.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.isInScope	method	private	2	The default scope reads only a mapping that can serve a path under one of the api's (mounted) base paths; `frameworkRoutes: strict` reads...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.listedRoutes	method	private	2	The patterns a mapping lists, each with its methods (none for every method).
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.mountProblems	method	private	2	A contract handler Spring MVC maps at another path than the entry's mount followed by the contract path, as under a framework path prefix...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.platformProblems	method	private	2	The boundary is a servlet filter, tested on Tomcat (ADR 0022 "Refused by name or waiting").
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.requirementNames	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.springdocPaths	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.takenOperation	method	private	4	The contract operation a pattern serves, its variables read as any segment; null when it serves none.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.unboundProblems	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.unboundRoutes	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BootCheck.java	BootCheck.unkeyedHookProblems	method	private	2	A hook bean implementing none of the interfaces the app's apis generate from its runtime type, which no api calls.
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryExchange.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryExchange.java	BoundaryExchange	class	package		One contract request as the boundary's pieces share it through a request attribute: the matched route, the held body and response, what t...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryExchange.java	BoundaryExchange.BoundaryExchange	method	package	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryExchange.java	BoundaryExchange.markBoundaryWrote	method	package		Marks the reply as the boundary's own and keeps what it wrote, so a later change is a violation.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryExchange.java	BoundaryExchange.pathParams	method	package		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryExchange.java	BoundaryExchange.route	method	package	2	
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryFilter.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryFilter.java	BoundaryFilter	class	public		Step 1 of the check order (ADR 0022 "Placement"), ordered before Spring Security and Boot's request-wrapper filters: the raw-path match, ...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryFilter.java	BoundaryFilter.BoundaryFilter	method	public	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryFilter.java	BoundaryFilter.answerNotFound	method	private	3	The api's 404, else a bare 404 with no body when no route has the `notFound` role, as no operation fails there: for a path no route serve...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryFilter.java	BoundaryFilter.answerUnserved	method	private	2	A path under a base path that no route serves with this method: the api's 404 under `catchAll`, else the app's.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryFilter.java	BoundaryFilter.continueAsync	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryFilter.java	BoundaryFilter.doFilter	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryFilter.java	BoundaryFilter.mediaMatches	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryFilter.java	BoundaryFilter.readInput	method	private	2	The media type and the bounded body read, for an operation with an input body.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryFilter.java	BoundaryFilter.refusalOf	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryFilter.java	BoundaryFilter.roleCode	method	package	4	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryFilter.java	BoundaryFilter.runChain	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryFilter.java	BoundaryFilter.writeNotFound	method	private	2	
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryInterceptor.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryInterceptor.java	BoundaryInterceptor	class	public		Steps 2 to 8 (ADR 0022 "Placement"), after Spring Security and before Spring binds any argument: it first checks that the handler Spring ...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryInterceptor.java	BoundaryInterceptor.BoundaryInterceptor	method	public	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryInterceptor.java	BoundaryInterceptor.preHandle	method	public		
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryMapper.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryMapper.java	BoundaryMapper	class	package		The boundary's own Jackson 3 mapper, never the app's bean (ADR 0012 section 5, The check order): a date-time keeps the offset it was sent...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryMapper.java	BoundaryMapper.BoundaryMapper	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryMapper.java	BoundaryMapper.OffsetDateTimeWriter	class	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryMapper.java	BoundaryMapper.create	method	package		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryMapper.java	OffsetDateTimeWriter.serialize	method	public		
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryMvcConfigurer.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryMvcConfigurer.java	BoundaryMvcConfigurer	class	public		Registers the interceptor, the argument resolver and the first exception resolver of one api.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryMvcConfigurer.java	BoundaryMvcConfigurer.BoundaryMvcConfigurer	method	public	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryMvcConfigurer.java	BoundaryMvcConfigurer.addArgumentResolvers	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryMvcConfigurer.java	BoundaryMvcConfigurer.addInterceptors	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryMvcConfigurer.java	BoundaryMvcConfigurer.extendHandlerExceptionResolvers	method	public		
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CacheHeaders.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CacheHeaders.java	CacheHeaders	class	package		The cache headers of a success the boundary writes (ADR 0012 step 10): `Cache-Control` by caller kind, `Vary`, and the strong ETag over t...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CacheHeaders.java	CacheHeaders.CacheHeaders	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CacheHeaders.java	CacheHeaders.cacheControlOf	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CacheHeaders.java	CacheHeaders.ifNoneMatchHolds	method	private	3	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CacheHeaders.java	CacheHeaders.write	method	package		Writes the cache headers of [body]; true when the reply is the ETag's 304, which has no body.
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse	class	package		The checking wrapper of a contract route's response (ADR 0022 "The outgoing response check"): every writer's status and bytes are held un...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.CheckingResponse	method	package	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.HeldStream	class	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.abandon	method	package		Ends a reply committed past the wrapper: nothing more is written and the container's stream is closed.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.addHeader	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.changedSinceBoundaryReply	method	package		Whether a writer after the boundary changed its status or bytes.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.clearKeepingHeaders	method	package		Clears the held bytes and the `sendError` mark, keeping the headers set (`WWW-Authenticate`).
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.discard	method	package		Clears what the writers wrote, before the boundary writes its own reply in place of it.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.errorSent	method	package	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.flushBuffer	method	public	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.getOutputStream	method	public	3	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.getStatus	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.getWriter	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.heldBody	method	package		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.heldStatus	method	package		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.isCommitted	method	public	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.isCommittedUnderneath	method	package		Whether the container's response was committed past this wrapper, so the held reply can no longer replace it.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.isHeldHeader	method	private	3	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.keepBoundaryReply	method	package		Keeps the status and bytes the boundary wrote, to compare with the held reply at the verdict.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.redirect	method	private	5	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.release	method	package		Writes the held reply to the client; a `sendError` let through goes to the container's error page.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.reset	method	public	5	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.resetBuffer	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.sendError	method	public	5	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.sendError	method	public	6	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.sendRedirect	method	public	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.sendRedirect	method	public	3	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.sendRedirect	method	public	4	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.sendRedirect	method	public	5	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.setBoundaryHeader	method	package		Sets a header the boundary itself writes, such as its own ETag.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.setContentLength	method	public	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.setContentLengthLong	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.setHeader	method	public	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	CheckingResponse.setStatus	method	public	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	HeldStream.isReady	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	HeldStream.setWriteListener	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	HeldStream.write	method	public	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/CheckingResponse.java	HeldStream.write	method	public	4	
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractExceptionResolver.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractExceptionResolver.java	ContractExceptionResolver	class	public		The first exception resolver (ADR 0022 "Exceptions on contract routes"): on a contract route it answers the generated contract exceptions...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractExceptionResolver.java	ContractExceptionResolver.ContractExceptionResolver	method	public	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractExceptionResolver.java	ContractExceptionResolver.resolveException	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractExceptionResolver.java	ContractExceptionResolver.securityRole	method	private	2	The most specific class first: Spring Security's CsrfException is an AccessDeniedException.
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractInputResolver.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractInputResolver.java	ContractInputResolver	class	public		Hands the input record the interceptor validated to the contract method; it claims the api's input types only.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractInputResolver.java	ContractInputResolver.ContractInputResolver	method	public	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractInputResolver.java	ContractInputResolver.resolveArgument	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractInputResolver.java	ContractInputResolver.supportsParameter	method	public		
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractRefusal.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractRefusal.java	ContractRefusal	class	package		A refusal a boundary step answers with: one of the operation's codes and its params, written in the api's format.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractRefusal.java	ContractRefusal.ContractRefusal	method	package	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractRefusal.java	ContractRefusal.code	method	package	5	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractRefusal.java	ContractRefusal.params	method	package	5	
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractReplyHandler.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractReplyHandler.java	ContractReplyHandler	class	public		Step 10's writer (ADR 0022 "The reply path"), first in Spring's list: it writes the value a contract method returns with the boundary's o...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractReplyHandler.java	ContractReplyHandler.ContractReplyHandler	method	public	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractReplyHandler.java	ContractReplyHandler.brokenSchema	method	private	2	The success body against its schema when the api checks bodies; a list's, a table's and a page's every item.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractReplyHandler.java	ContractReplyHandler.component	method	private	4	A result arm's record component, null when the arm has none (a 204, a code without params).
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractReplyHandler.java	ContractReplyHandler.derivedHeaders	method	private	3	The headers the contract table derives for this reply; empty once a header it cannot write answered the 500.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractReplyHandler.java	ContractReplyHandler.handleReturnValue	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractReplyHandler.java	ContractReplyHandler.handlerFailed	method	private	7	A result that breaks its own type is the handler's failure, the api's 500 under `responses: warn` too, as on Node; only a reply the bound...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractReplyHandler.java	ContractReplyHandler.hasBody	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractReplyHandler.java	ContractReplyHandler.pointerLabel	method	private		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractReplyHandler.java	ContractReplyHandler.supportsReturnType	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractReplyHandler.java	ContractReplyHandler.writeHeaders	method	private	3	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractReplyHandler.java	ContractReplyHandler.writeSuccess	method	private	2	
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractRoute.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractRoute.java	ContractRoute	class	public		One contract operation as the boundary serves it: its method, its path template and its declared replies.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractRoute.java	ContractRoute.ContractRoute	method	package	3	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractRoute.java	ContractRoute.basePath	method	package	4	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractRoute.java	ContractRoute.catalogEntry	method	package		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractRoute.java	ContractRoute.codeOfRole	method	public		The code the operation answers for [role]: one listing the role, or one whose catalog default it is.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractRoute.java	ContractRoute.codeOfStatus	method	public		The first code the operation lists with [status].
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractRoute.java	ContractRoute.compareSpecificity	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractRoute.java	ContractRoute.declaresStatus	method	package		Whether [status] is a declared success or the status of a listed code.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractRoute.java	ContractRoute.decodedSegment	method	package	2	A path segment is percent-decoded as UTF-8; '+' stays a plus, unlike in a query.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractRoute.java	ContractRoute.id	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractRoute.java	ContractRoute.isMappedAt	method	package		Whether a Spring MVC mapping [pattern] serves exactly the mounted contract path: the same literal segments and a variable wherever the te...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractRoute.java	ContractRoute.isNoStore	method	package		True when [code]'s params carry a sensitive value, so its reply is never stored.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractRoute.java	ContractRoute.isPlaceholder	method	private	3	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractRoute.java	ContractRoute.match	method	package		The decoded path parameters when [rawPath] matches the template exactly, segment by segment.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractRoute.java	ContractRoute.method	method	public	3	The HTTP method in upper case.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractRoute.java	ContractRoute.mountedPath	method	package		The entry's mount followed by the contract path, as `/api/v1/tasks/{id}`.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractRoute.java	ContractRoute.operation	method	public	8	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractRoute.java	ContractRoute.response	method	public		The declared success reply of [status], a missing node when the operation declares none.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractRoute.java	ContractRoute.retryHeader	method	package		The retry header the operation gives [code], a missing node when it gives none.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractRoute.java	ContractRoute.roleParams	method	package		The params template the operation gives [code] under [role], a missing node when it gives none.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractRoute.java	ContractRoute.statusOf	method	public		The status of [code] when the operation lists it.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractRoute.java	ContractRoute.statusOfCatalog	method	private	3	
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractTable.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractTable.java	ContractTable	class	public		The api's contract as the boundary reads it: the IR view the generator wrote (the kept operations and the declarations they read) and the...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractTable.java	ContractTable.ContractTable	method	package	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractTable.java	ContractTable.apiId	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractTable.java	ContractTable.basePaths	method	package	3	The api's base paths under the entry's mount, as `/api/v1`; an empty one for a surface without a prefix.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractTable.java	ContractTable.enumeration	method	package		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractTable.java	ContractTable.format	method	package		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractTable.java	ContractTable.ir	method	package	9	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractTable.java	ContractTable.isUnderBasePath	method	package		Whether the raw [rawPath] is one of the api's base paths or below one, read as Spring routes it: each segment without its `;` parameters ...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractTable.java	ContractTable.match	method	package	2	The most specific route [method] and [path] reach; `HEAD` reaches the path's `GET` operation.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractTable.java	ContractTable.notFoundRoute	method	package		The route whose `notFound` reply answers a request to [path] that no route serves with its method.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractTable.java	ContractTable.pagingStyle	method	package		The paging style of [route]'s list, a missing node for an unpaged route.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractTable.java	ContractTable.routedPath	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractTable.java	ContractTable.routes	method	public	4	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractTable.java	ContractTable.schema	method	package		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ContractTable.java	ContractTable.settings	method	package	4	The entry's settings the generator wrote beside the IR view: `responses`, `catchAll`, the boot check.
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Decider.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Decider.java	Decider	interface	public	2	A decide hook: the app's bean implements the {@code <Api>Decider} its api generates and answers the rights and rules [names] lists, or ev...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Decider.java	Decider.names	method	public	2	
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Denial.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Denial.java	Denial.Denial	method	public	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Denial.java	Denial.of	method	public	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Denial.java	Denial.of	method	public	3	
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Digests.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Digests.java	Digests	class	package		The SHA-256 digests of the boundary (the idempotency key, the throttle bucket key, the strong ETag), over the text `JSON.stringify` write...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Digests.java	Digests.Digests	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Digests.java	Digests.appendCharacter	method	private	2	A control character and a lone surrogate are written as a lowercase `\\u` escape, as `JSON.stringify` does.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Digests.java	Digests.arrayIndexOf	method	private	2	A canonical integer below 2^32 - 1 is an array index; any other name sorts after every index, in its given order.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Digests.java	Digests.base64UrlOf	method	package		The SHA-256 of the canonical JSON of [parts], as unpadded base64url.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Digests.java	Digests.base64UrlOf	method	package	2	The SHA-256 of [bytes], as unpadded base64url.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Digests.java	Digests.canonical	method	package	3	[value] as `JSON.stringify` writes it, object members sorted by name.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Digests.java	Digests.canonicalArray	method	private	3	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Digests.java	Digests.hexOf	method	package		The SHA-256 of the canonical JSON of [parts], as lowercase hex.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Digests.java	Digests.hexOf	method	package	2	The SHA-256 of [bytes], as lowercase hex.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Digests.java	Digests.jsNumber	method	package	2	A number as JavaScript prints its double: integral values without a fraction, an exponent outside 1e-6..1e21.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Digests.java	Digests.sha256	method	private	5	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Digests.java	Digests.utf8	method	private	3	`TextEncoder` writes a lone surrogate as U+FFFD; the JDK's default writes `?`.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Digests.java	Digests.writeObject	method	private	2	Members sorted by UTF-16 code units, as JavaScript's default sort compares them; `JSON.stringify` then writes the array-index names first...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Digests.java	Digests.writeString	method	private	3	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Digests.java	Digests.writeValue	method	private	3	
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ErrorReplies.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ErrorReplies.java	ErrorReplies	class	package		Renders a contract error in the api's format: the format's body template with the code's slots (`code`, `status`, `title`, `nature`), and...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ErrorReplies.java	ErrorReplies.ErrorReplies	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ErrorReplies.java	ErrorReplies.body	method	package	3	The error body of [code] on [route]'s format, with [params] (a missing node when the code has none).
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ErrorReplies.java	ErrorReplies.media	method	package	2	The media type of the api's errors on [route].
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ErrorReplies.java	ErrorReplies.roleParams	method	package		The params of a role's template, filled from [slots] (`issues`, `limitBytes`).
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FieldMembers.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FieldMembers.java	FieldMembers	class	package		How the boundary mapper reads and writes an optional nullable member, a {@link Field}: a missing member is {@link Field#absent()}, an exp...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FieldMembers.java	FieldMembers.FieldMembers	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FieldMembers.java	FieldMembers.FieldReader	class	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FieldMembers.java	FieldMembers.FieldWriter	class	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FieldMembers.java	FieldMembers.register	method	package		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FieldMembers.java	FieldReader.FieldReader	method	package	3	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FieldMembers.java	FieldReader.createContextual	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FieldMembers.java	FieldReader.deserialize	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FieldMembers.java	FieldReader.getAbsentValue	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FieldMembers.java	FieldReader.getNullValue	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FieldMembers.java	FieldWriter.handledType	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FieldMembers.java	FieldWriter.isEmpty	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FieldMembers.java	FieldWriter.serialize	method	public		
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FrameworkRoutePattern.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FrameworkRoutePattern.java	FrameworkRoutePattern	class	package		A `frameworkRoutes` path pattern against a route pattern Spring lists, the rule every server target shares (ADR 0011 "The app config"): `...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FrameworkRoutePattern.java	FrameworkRoutePattern.FrameworkRoutePattern	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FrameworkRoutePattern.java	FrameworkRoutePattern.allows	method	package		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FrameworkRoutePattern.java	FrameworkRoutePattern.endsAfterAnySegments	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FrameworkRoutePattern.java	FrameworkRoutePattern.endsAfterOneSegment	method	private	2	A catch-all segment of a route serves any number of segments, so only `**` matches it, never `*` or a literal.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FrameworkRoutePattern.java	FrameworkRoutePattern.hasUnclosedBrace	method	private	2	A variable pattern split at a `/` it holds cannot be read, so the scope takes it as a catch-all.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FrameworkRoutePattern.java	FrameworkRoutePattern.isCatchAll	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FrameworkRoutePattern.java	FrameworkRoutePattern.isVariable	method	private	2	`*`, `ap*`, `v?` and `{id}`, `v{version}` or `{id:[0-9]+}` each take one segment.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FrameworkRoutePattern.java	FrameworkRoutePattern.middlesFollow	method	private	2	The literal parts between stars appear in order; taking each at its first place leaves the most room for the next.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FrameworkRoutePattern.java	FrameworkRoutePattern.overlaps	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FrameworkRoutePattern.java	FrameworkRoutePattern.overlapsAny	method	package		Whether a route pattern can serve a path at or under one of [basePaths]: each of its first segments takes the base path's (the same text ...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FrameworkRoutePattern.java	FrameworkRoutePattern.routeSegmentsOf	method	private	3	Spring writes a catch-all as `**` or `{*name}`; a one-segment variable (`{id}`) or wildcard (`*`) stays one segment.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FrameworkRoutePattern.java	FrameworkRoutePattern.segmentMatches	method	private	2	A `*` inside a pattern segment takes any characters, none included; the rest of the segment is literal.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FrameworkRoutePattern.java	FrameworkRoutePattern.segmentsMatch	method	private	2	One step per pattern segment: `ends[index]` says the pattern so far can end before route segment `index`, so pattern times route steps, n...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/FrameworkRoutePattern.java	FrameworkRoutePattern.segmentsOf	method	private	2	
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/GeneratorVersionCheck.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/GeneratorVersionCheck.java	GeneratorVersionCheck	class	public		The boundary's first step, before its table is read (ADR 0025, G3): the version the api's generated code carries against this runtime's.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/GeneratorVersionCheck.java	GeneratorVersionCheck.GeneratorVersionCheck	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/GeneratorVersionCheck.java	GeneratorVersionCheck.problem	method	public	2	The problem of an api generated by a version [installedVersion] does not serve; empty when it serves it.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/GeneratorVersionCheck.java	GeneratorVersionCheck.serves	method	private	6	The same version serves; otherwise both are release versions of one `major.minor` and the runtime's patch is at or above the generator's.
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/GzipMembersInputStream.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/GzipMembersInputStream.java	GzipMembersInputStream	class	package		A `gzip` body read member after member, as the Node targets read it: every member is decoded and checked against its trailer, and bytes a...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/GzipMembersInputStream.java	GzipMembersInputStream.GzipMembersInputStream	method	package	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/GzipMembersInputStream.java	GzipMembersInputStream.afterHeader	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/GzipMembersInputStream.java	GzipMembersInputStream.afterZeroTerminated	method	private	3	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/GzipMembersInputStream.java	GzipMembersInputStream.close	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/GzipMembersInputStream.java	GzipMembersInputStream.endMember	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/GzipMembersInputStream.java	GzipMembersInputStream.inflate	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/GzipMembersInputStream.java	GzipMembersInputStream.littleEndianInt	method	private	3	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/GzipMembersInputStream.java	GzipMembersInputStream.littleEndianShort	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/GzipMembersInputStream.java	GzipMembersInputStream.read	method	public	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/GzipMembersInputStream.java	GzipMembersInputStream.read	method	public	5	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/GzipMembersInputStream.java	GzipMembersInputStream.startMember	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/GzipMembersInputStream.java	GzipMembersInputStream.unsigned	method	private	7	
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/HeldBodyRequest.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/HeldBodyRequest.java	HeldBodyRequest	class	package		Replays the body the filter read, decoded and unchanged, to Spring and the app (ADR 0022 "Query and bounded values"); the content coding ...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/HeldBodyRequest.java	HeldBodyRequest.HeldBodyRequest	method	package	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/HeldBodyRequest.java	HeldBodyRequest.getContentLength	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/HeldBodyRequest.java	HeldBodyRequest.getContentLengthLong	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/HeldBodyRequest.java	HeldBodyRequest.getHeader	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/HeldBodyRequest.java	HeldBodyRequest.getHeaders	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/HeldBodyRequest.java	HeldBodyRequest.getInputStream	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/HeldBodyRequest.java	HeldBodyRequest.getReader	method	public		
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/IdempotencyStep.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/IdempotencyStep.java	IdempotencyStep	class	package		Idempotency at the boundary (ADR 0012 obligations): the claim's fixed-size key and fingerprint after step 6, the replay, running and mism...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/IdempotencyStep.java	IdempotencyStep.IdempotencyStep	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/IdempotencyStep.java	IdempotencyStep.abandon	method	package		Releases the claim of a request whose reply the boundary leaves to Spring, so a retry runs again.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/IdempotencyStep.java	IdempotencyStep.begin	method	package		Claims the request's key; true when the stored reply was replayed and the handler must not run.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/IdempotencyStep.java	IdempotencyStep.credentialHeaders	method	private	2	The headers carrying a credential, lower case: a retry after a token or session refresh is the same request (ADR 0012 "Target obligations...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/IdempotencyStep.java	IdempotencyStep.declaredHeaders	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/IdempotencyStep.java	IdempotencyStep.fingerprint	method	package	4	The digest a retry under the same key must match: the method, the contract path and the decoded input, its headers cut to the author-decl...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/IdempotencyStep.java	IdempotencyStep.fingerprintHeaders	method	private	3	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/IdempotencyStep.java	IdempotencyStep.isKeptForReplay	method	private	2	An error reply its sender marked no-store is dropped for a replay as a server error is; a no-store success is kept, so a retry never runs...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/IdempotencyStep.java	IdempotencyStep.principalDigest	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/IdempotencyStep.java	IdempotencyStep.refusal	method	private	3	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/IdempotencyStep.java	IdempotencyStep.replay	method	private	6	The stored reply as it went out; a stored success carries the replay header.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/IdempotencyStep.java	IdempotencyStep.settle	method	package		Completes the claimed record with the reply that went out, or abandons it after a server error or a no-store error reply.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/IdempotencyStep.java	IdempotencyStep.storedHeaders	method	private	2	The contract reply only, as the Node targets store it: its content headers and the headers the operation declares for its status.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/IdempotencyStep.java	IdempotencyStep.withOnlyHeaders	method	private	2	Header names are digested in lower case, as the Node targets key them.
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputFieldRights.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputFieldRights.java	InputFieldRights	class	package		Step 7 of the check order (ADR 0012 section 6, Restricted fields): a restricted input field sent without its right is refused with its po...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputFieldRights.java	InputFieldRights.InputFieldRights	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputFieldRights.java	InputFieldRights.apply	method	package		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputFieldRights.java	InputFieldRights.decide	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputFieldRights.java	InputFieldRights.forbiddenRefusal	method	private	2	The decider's params, with the field's pointer when the code binds the `forbidden` role's data.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputFieldRights.java	InputFieldRights.topLevelMember	method	private	2	
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputIssue.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputIssue.java	InputIssue.below	method	package	2	The pointer of [name] below [parent], escaped as RFC 6901 says.
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRulePointers.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRulePointers.java	InputRulePointers	class	package		Where an input rule's field path points (ADR 0028 "Pointers"): the first segment names the input part, the rest walks the generated recor...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRulePointers.java	InputRulePointers.InputRulePointers	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRulePointers.java	InputRulePointers.component	method	private	6	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRulePointers.java	InputRulePointers.elementOf	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRulePointers.java	InputRulePointers.firstSeparator	method	private	3	The next `.` or `[` of [text] from [from], or its end.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRulePointers.java	InputRulePointers.locate	method	package		The location of [fieldPath], such as `body.tags[2].name`; empty when its first segment is none of the parts [inputType] holds as a compon...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRulePointers.java	InputRulePointers.memberOf	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRulePointers.java	InputRulePointers.pointerBelow	method	private	2	The pointer of the rest of a path (`.name`, `[2].name`, `.tags[2]`) below a member of type [type].
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRulePointers.java	InputRulePointers.unwrapped	method	private	3	An `Optional` or a `Field` holds the member's value: the path walks through it.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRulePointers.java	InputRulePointers.wireName	method	private	2	The member's name on the wire: the `@JsonProperty` Java copies onto its accessor, else its own name; a header is matched in lower case.
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRules.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRules.java	InputRules	interface	public		The app's input rules of one operation (ADR 0028 "Per family"), typed over the operation's input record: a bean implementing the interfac...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRules.java	InputRules.check	method	public		Refuses [input] through [errors], or leaves them empty.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRules.java	InputRules.supports	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRules.java	InputRules.validate	method	public		
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRulesStep.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRulesStep.java	InputRulesStep	class	package		Step 8b (ADR 0028): the app's input rules of the operation, run on the immutable input record after the idempotency claim.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRulesStep.java	InputRulesStep.InputRulesStep	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRulesStep.java	InputRulesStep.issuesOf	method	private	2	The issues in the order of the parts (path, query, headers, body), each part in the order its rules reported.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRulesStep.java	InputRulesStep.noBodyForGlobalError	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRulesStep.java	InputRulesStep.ruleOf	method	private	3	`app.<code>`, or `app.invalid` for a code that is no usable name, reported once per rule.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRulesStep.java	InputRulesStep.run	method	package	2	Runs the operation's rule bean, if the api generated one and the app registered it; throws the refusal of its errors.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRulesStep.java	InputRulesStep.unknownPart	method	private	2	
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputStep.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputStep.java	InputStep	class	package		Step 6 (ADR 0022 "Types and validation"): path, query, headers and the held body decoded to a tree by the boundary's own mapper, the stru...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputStep.java	InputStep.InputStep	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputStep.java	InputStep.bind	method	private	2	The tree holds every part; the record takes the parts the operation declares, by its component names, and the values the boundary injects...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputStep.java	InputStep.bindScopes	method	private	2	The scopes record holds only injected components, so it binds from an empty object.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputStep.java	InputStep.body	method	private	4	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputStep.java	InputStep.headerParams	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputStep.java	InputStep.pathParams	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputStep.java	InputStep.proofIssues	method	package	2	The issues of one rule proof field of [body]: required, and checked by its own schema.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputStep.java	InputStep.queryParams	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputStep.java	InputStep.queryValue	method	private	2	An array parameter takes every value of its name; any other parameter sent twice is a `type` issue.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputStep.java	InputStep.run	method	package		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputStep.java	InputStep.schemaInvalid	method	package	4	The `schemaInvalid` refusal of [issues], at most `MAX_RENDERED_ISSUES` of them.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputStep.java	InputStep.takesPageable	method	private	2	A `springPage` list's input record holds the `Pageable` the boundary injects (ADR 0022 "Paging").
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/OutgoingCheck.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/OutgoingCheck.java	OutgoingCheck	class	package		The verdict on a contract route's held reply (ADR 0022 "The outgoing response check"): a declared status, a success the reply handler wro...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/OutgoingCheck.java	OutgoingCheck.OutgoingCheck	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/OutgoingCheck.java	OutgoingCheck.check	method	private	5	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/OutgoingCheck.java	OutgoingCheck.errorBodyViolation	method	private	2	A declared error: in the api's error media, with a code the operation lists for this status.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/OutgoingCheck.java	OutgoingCheck.finish	method	package		Gives the verdict; a failure of the check itself is the api's 500, never the container's.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/OutgoingCheck.java	OutgoingCheck.refusalCode	method	private	2	Only 401, 403 and 429 answer their role's code; any other status by sendError is a violation.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/OutgoingCheck.java	OutgoingCheck.release	method	private	6	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/OutgoingCheck.java	OutgoingCheck.violationOf	method	private	2	
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/OutputFieldRights.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/OutputFieldRights.java	OutputFieldRights	class	package		Restricted output fields (ADR 0012 section 6, Restricted fields): before the reply is written, each restricted member whose right the dec...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/OutputFieldRights.java	OutputFieldRights.OutputFieldRights	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/OutputFieldRights.java	OutputFieldRights.allowed	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/OutputFieldRights.java	OutputFieldRights.apply	method	package		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/OutputFieldRights.java	OutputFieldRights.holders	method	private	2	The objects holding the pointer's last member; `*` walks every item of an array.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/OutputFieldRights.java	OutputFieldRights.schemaInstances	method	package	2	A table's values and a list's items are each an instance of the body's schema.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/OutputFieldRights.java	OutputFieldRights.subjectOf	method	private	2	
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PageReply.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PageReply.java	PageReply	class	package		The page a paged list answers (ADR 0002 section 14): the limit the handler receives, then the body, headers and `Link` relations the pagi...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PageReply.java	PageReply.PageReply	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PageReply.java	PageReply.ceilDivision	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PageReply.java	PageReply.checkOnePosition	method	package		A cursor style that carries `after` and `before` takes one of them: both sent is one `exclusiveCursors` issue at the `before` parameter.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PageReply.java	PageReply.checkPageableRange	method	package		The page a Spring Data `Pageable` holds is an `int` counted from 0: a page number past it is one `maximum` issue at the page parameter (A...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PageReply.java	PageReply.fillLimit	method	package		The limit the handler receives: the route's default when the client sent none, and the route's `maxLimit` for a larger one under `overLim...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PageReply.java	PageReply.hasMember	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PageReply.java	PageReply.headers	method	private	5	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PageReply.java	PageReply.limitOf	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PageReply.java	PageReply.numberedSlots	method	private	2	A page or offset position: the boundary counts the page, its records and the URLs from the request.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PageReply.java	PageReply.pageBody	method	private	2	The style's own body, or the format's page body, whose `$meta` the style's meta joins.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PageReply.java	PageReply.pageUrl	method	private	8	Under relative URLs a query-only reference (RFC 3986): it resolves against the URL the client called, so it keeps a path prefix a reverse...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PageReply.java	PageReply.positionAt	method	private	4	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PageReply.java	PageReply.positionRole	method	private	5	A cursor kind may carry its position in `after` and `before` instead of `cursor`.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PageReply.java	PageReply.putTokenUrl	method	private	4	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PageReply.java	PageReply.render	method	package		The page of [handlerPage] (its facts; [items] already projected), rendered for [status].
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PageReply.java	PageReply.renderedMeta	method	private	2	The style's meta members, joined into the format's `$meta`; none leaves `$meta` without a value.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PageReply.java	PageReply.roleName	method	private	5	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PageReply.java	PageReply.roleOf	method	private	3	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PageReply.java	PageReply.saturatedProduct	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PageReply.java	PageReply.tokenSlots	method	private	2	A cursor or since position: the URLs carry the tokens the handler returned.
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PublicOrigin.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PublicOrigin.java	PublicOrigin	class	package		The origin absolute URLs start with (`api.wire.urls: absolute`, ADR 0022 "Absolute URLs"): the property `seampact.<api>.public-origin`, a...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PublicOrigin.java	PublicOrigin.PublicOrigin	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PublicOrigin.java	PublicOrigin.bootProblem	method	package		The boot check's problem with the origin, when the api writes absolute URLs.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PublicOrigin.java	PublicOrigin.of	method	package	2	The configured origin under absolute URLs; empty under relative ones, or when the boot check refuses it.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PublicOrigin.java	PublicOrigin.problemOf	method	private	3	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PublicOrigin.java	PublicOrigin.propertyOf	method	package		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PublicOrigin.java	PublicOrigin.writesAbsoluteUrls	method	package		
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ReplyHandlerFirst.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ReplyHandlerFirst.java	ReplyHandlerFirst	class	public		Places the api's reply handler first in `RequestMappingHandlerAdapter`'s list, before content negotiation.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ReplyHandlerFirst.java	ReplyHandlerFirst.ReplyHandlerFirst	method	public	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ReplyHandlerFirst.java	ReplyHandlerFirst.postProcessAfterInitialization	method	public		
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/RequirementCall.java	
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/RequirementParams.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/RequirementParams.java	RequirementParams	class	package		The params a decide request carries: the use site's values as the right's or rule's generated params record.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/RequirementParams.java	RequirementParams.RequirementParams	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/RequirementParams.java	RequirementParams.of	method	package	2	Empty for a right or rule that declares no params; `useSite` is the requirement or field right of the IR.
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ResponseHeaders.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ResponseHeaders.java	ResponseHeaders	class	package		The response headers the contract table derives (ADR 0004 section 7), which the generator lists per operation and status in the settings'...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ResponseHeaders.java	ResponseHeaders.ResponseHeaders	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ResponseHeaders.java	ResponseHeaders.UnwritableHeader	class	package		A derived header the reply cannot write, answered with the api's 500: the handler returned an item whose version field no strong entity t...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ResponseHeaders.java	ResponseHeaders.of	method	package	4	The derived headers of [exchange]'s [status] for the handler's body, before any field right removes a member.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ResponseHeaders.java	ResponseHeaders.successorLink	method	private	3	RFC 8288: `<target>; rel="<rel>"`, the target the successor's path under the entry's mount with each param the request's param of the sam...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ResponseHeaders.java	ResponseHeaders.versionEntityTag	method	private	2	The item's version as a strong entity tag, `"7"`: the field's integer or text, as the client sends it back.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ResponseHeaders.java	ResponseHeaders.versionText	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ResponseHeaders.java	UnwritableHeader.UnwritableHeader	method	package	2	
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ScalarValues.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ScalarValues.java	ScalarValues	class	package		The Java value of a validated scalar, as the generated types hold it: a scope id or a subject id for a hook.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ScalarValues.java	ScalarValues.ScalarValues	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ScalarValues.java	ScalarValues.of	method	package	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ScalarValues.java	ScalarValues.stringValue	method	private	2	
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ScopeCall.java	
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ScopeResolver.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ScopeResolver.java	ScopeResolver	interface	public	2	A scope resolver for the scope [scope] names: the app's bean implements the {@code <Api>ScopeResolver} its api generates, one bean per sc...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/ScopeResolver.java	ScopeResolver.scope	method	public	3	
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary	class	public		One api's boundary: its contract table, the generated binding, the boundary's own mapper and the app's beans, and the replies every piece...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.SeampactBoundary	method	public	3	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.answerNotFoundFor	method	package		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.answersNotFound	method	package		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.apiId	method	public	4	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.attach	method	package		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.beans	method	package	7	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.binding	method	package	8	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.claimsBasePathAlone	method	package		Whether this api alone claims the raw [path] among the apis of the app: it is under one of its base paths and under none of another api's.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.contractPathOf	method	package	2	The contract path of a request: the raw request target without the request's own context path, read on each request so `X-Forwarded-Prefi...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.environment	method	package	6	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.exchangeOf	method	package	3	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.idempotencyStore	method	package		The app's idempotency store; the boot check made sure exactly one exists when an operation is idempotent.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.isContractRoute	method	public	2	Whether the boundary of this api serves the request: an app filter ordered before it can skip these.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.isStrict	method	package		`responses` of an operation: its property, then the api's property, then the target option.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.leaveToFramework	method	package		Under Spring Boot devtools, an exception that escaped the handler chain before the commit goes to Spring's own error handling (Boot's `/e...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.mapper	method	package	4	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.notifyListeners	method	private	3	False when the app registers no `onUnexpectedError` bean for this api.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.operationIdOf	method	public		The id of the operation the boundary filter matched for the request, its most specific route; empty outside the api's routes.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.operationOf	method	package		The operation id of the composed annotation [method] carries, among this api's.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.operationRef	method	package		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.otherBoundaries	method	private	3	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.paramsOf	method	package	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.publicOrigin	method	package	3	The origin absolute URLs start with; empty under relative URLs.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.renderContractError	method	public	2	Writes [exception], a generated contract exception, as the api's reply on a contract route: for an app's own `@ExceptionHandler` or advic...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.report	method	package	3	Calls every `onUnexpectedError` bean of this api, or logs the failure when the app registers none.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.requestView	method	package		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.servletPath	method	package	4	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.table	method	package	10	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.thrownAt	method	private	2	`File.java:line` of the frame that threw, or the class when the frame has no source line.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.unwrapped	method	private	4	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.validatesBodies	method	package		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.validator	method	package	3	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.warnViolation	method	package		Replaces whatever was written with the api's 500 and calls `onUnexpectedError`.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.writeError	method	package	3	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.writeRefusal	method	package	2	Writes a refusal of the operation's codes; a code it does not list is the api's 500.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.writeRetryHeader	method	private	2	The delay param of a 429 from a bucket rule, in integer milliseconds, written in the header's unit.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.writeRoleRefusal	method	package		Writes the operation's code for a Spring Security refusal's [role]; a role the operation does not declare is the api's 500, since the ref...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SeampactBoundary.java	SeampactBoundary.writeUnexpected	method	package	3	
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SecurityRefusals.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SecurityRefusals.java	SecurityRefusals	class	public		Spring Security's refusals in the api's format (ADR 0022 "Native security layers"): the entry point answers the `unauthenticated` role, t...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SecurityRefusals.java	SecurityRefusals.SecurityRefusals	method	public	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SecurityRefusals.java	SecurityRefusals.answer	method	private	4	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SecurityRefusals.java	SecurityRefusals.commence	method	public		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SecurityRefusals.java	SecurityRefusals.handle	method	public		
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SignatureHeader.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SignatureHeader.java	SignatureHeader.parse	method	package	2	Empty for a missing or malformed header: no signature, a timestamp that is not digits, a repeated timestamp, or a pair that is not `name=...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SignatureHeader.java	SignatureHeader.prefixed	method	private	2	
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SpringDataPages.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SpringDataPages.java	SpringDataPages	class	public		The Spring Data bridge of a `springPage` list (ADR 0022 "Paging"), loaded only by an api that has one: the `Pageable` built from the quer...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SpringDataPages.java	SpringDataPages.SpringDataPages	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SpringDataPages.java	SpringDataPages.facts	method	public	3	The facts the boundary renders a page from (`items`, `total`) when [body] is a `Page`; any other body as is.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SpringDataPages.java	SpringDataPages.pageable	method	public		The `Pageable` of the validated [query]: the zero-based page, the size and the sort pairs of [style], each key replaced by the item's Jav...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SpringDataPages.java	SpringDataPages.roleOf	method	private	4	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SpringDataPages.java	SpringDataPages.sortOf	method	private	2	Each validated pair is `key,asc` or `key,desc` (ADR 0002 section 14).
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/StructuralValidator.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/StructuralValidator.java	StructuralValidator	class	package		Step 6's structural pass (ADR 0022 "Types and validation"): it walks a decoded value against the contract's type with no coercion and rep...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/StructuralValidator.java	StructuralValidator.StructuralValidator	method	package	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/StructuralValidator.java	StructuralValidator.appendEscape	method	private	2	Appends the escape starting at [start] and returns the index after it.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/StructuralValidator.java	StructuralValidator.check	method	package	3	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/StructuralValidator.java	StructuralValidator.checkArray	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/StructuralValidator.java	StructuralValidator.checkBounds	method	private	4	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/StructuralValidator.java	StructuralValidator.checkEnum	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/StructuralValidator.java	StructuralValidator.checkScalar	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/StructuralValidator.java	StructuralValidator.checkSchema	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/StructuralValidator.java	StructuralValidator.checkString	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/StructuralValidator.java	StructuralValidator.checkUnknownKeys	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/StructuralValidator.java	StructuralValidator.isBeyondSafeInteger	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/StructuralValidator.java	StructuralValidator.isFiniteThroughout	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/StructuralValidator.java	StructuralValidator.issuesOf	method	package		The issues of [value] (a missing node when absent) against [typeUse], below [pointer] of the input part [in].
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/StructuralValidator.java	StructuralValidator.javaSyntaxOf	method	package	2	The normalised pattern (ADR 0003 section 9, ECMAScript `u` syntax) in java.util.regex syntax, run with `find()`: `^` and `$` outside a cl...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/StructuralValidator.java	StructuralValidator.matchesFormat	method	private	2	
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SuccessEnvelope.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SuccessEnvelope.java	SuccessEnvelope	class	package		The success body of an item, table or list in its format's envelope (ADR 0002 section 13): `{ data: $payload }` under `pack:laravel`, the...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SuccessEnvelope.java	SuccessEnvelope.SuccessEnvelope	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SuccessEnvelope.java	SuccessEnvelope.body	method	package	3	The body of [payload] in [format]'s [shape] envelope, with the reply's [status] and the request [path].
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/SuccessEnvelope.java	SuccessEnvelope.isBarePayload	method	private	2	
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Templates.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Templates.java	Templates	class	package		Renders an IR template (ADR 0004 section 8) over its slots: the format's error and page bodies, a paging style's meta members and headers.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Templates.java	Templates.Templates	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Templates.java	Templates.memberName	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Templates.java	Templates.render	method	package		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Templates.java	Templates.renderArray	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Templates.java	Templates.renderEach	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Templates.java	Templates.renderObject	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Templates.java	Templates.renderText	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Templates.java	Templates.slotValue	method	private	3	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/Templates.java	Templates.text	method	package	3	A rendered value as header or link text, null when it is missing or `null`.
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/UnboundOperations.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/UnboundOperations.java	UnboundOperations	class	package		The property `seampact.<api>.unbound-operations` (ADR 0022 "The boot check"): `error`, the default, refuses to start when an operation ha...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/UnboundOperations.java	UnboundOperations.UnboundOperations	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/UnboundOperations.java	UnboundOperations.bootProblem	method	package		The boot check's problem with a value other than `error` or `warn`.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/UnboundOperations.java	UnboundOperations.propertyOf	method	package		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/UnboundOperations.java	UnboundOperations.warns	method	package		True only under `warn`; a value the boot check refuses reads as the default.
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/UnexpectedErrorListener.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/UnexpectedErrorListener.java	UnexpectedErrorListener	interface	public	2	The optional `onUnexpectedError` hook: the app's bean implements the {@code <Api>UnexpectedErrorListener} its api generates and is called...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/UnexpectedErrorListener.java	UnexpectedErrorListener.onUnexpectedError	method	public	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/UnexpectedErrorListener.java	UnexpectedFailure.UnexpectedFailure	method	public	3	
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/VersionHeader.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/VersionHeader.java	VersionHeader	class	package		The version a write sends in a request header (grammar section 6), read before the input is validated: a missing or empty one answers the...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/VersionHeader.java	VersionHeader.VersionHeader	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/VersionHeader.java	VersionHeader.handOver	method	package		Replaces the tag in the validated [headers] with the unquoted [version], so `"7"` and `W/"7"` both hand over `7`.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/VersionHeader.java	VersionHeader.refusal	method	private	5	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/VersionHeader.java	VersionHeader.sentVersion	method	package		The version an `If-Match` tag carries, empty for another header source or none; throws the operation's 428 or 412 refusal when the versio...
+file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/WireDecoding.java	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/WireDecoding.java	WireDecoding	class	package		Reads a path, query or header string as the contract's wire form says (ADR 0016 "Query and bounded values"): a number or a boolean when t...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/WireDecoding.java	WireDecoding.WireDecoding	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/WireDecoding.java	WireDecoding.componentEncoded	method	package	2	`encodeURIComponent`: every byte outside the unreserved set and `!*'()` is percent-encoded.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/WireDecoding.java	WireDecoding.decode	method	package		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/WireDecoding.java	WireDecoding.formDecoded	method	private	4	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/WireDecoding.java	WireDecoding.integerOrText	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/WireDecoding.java	WireDecoding.isHex	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/WireDecoding.java	WireDecoding.keptQueryPairs	method	private	3	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/WireDecoding.java	WireDecoding.linkSafe	method	private	2	Characters outside the RFC 3986 query set, and a `%` that starts no escape, are percent-encoded, so a raw `>` or `"` the server accepted ...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/WireDecoding.java	WireDecoding.numberOrText	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/WireDecoding.java	WireDecoding.percentEncoded	method	private	3	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/WireDecoding.java	WireDecoding.queryItems	method	package	2	A parameter's raw values, form-decoded: a list written with `explode: false` is one comma-separated value (`sort=a,-b`), split on its raw...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/WireDecoding.java	WireDecoding.rawQueryMembers	method	package		The members of a raw query string, each form-decoded name (`+` is a space) with its values in order, kept as sent: {@link #queryItems} de...
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/WireDecoding.java	WireDecoding.segmentEncoded	method	package		One path segment: every byte outside RFC 3986 `unreserved` percent-encoded, as the Node servers encode it.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/WireDecoding.java	WireDecoding.withQueryMember	method	package		The raw query with the member [name] set to [value], every other pair kept as received, made link-safe.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/WireDecoding.java	WireDecoding.withoutQueryMembers	method	package		The raw query without the members [names], every other pair kept as received, made link-safe.

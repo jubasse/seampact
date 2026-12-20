@@ -1,0 +1,354 @@
+dir	crates/load/src		The load stage of the Rust port: the workspace readers, t...
+sub	crates/load/src/compose	
+sub	crates/load/src/expand	
+sub	crates/load/src/loader	
+sub	crates/load/src/positions	
+sub	crates/load/src/scalars	
+sub	crates/load/src/source	
+sub	crates/load/src/yaml	
+file	crates/load/src/budget.rs	The one budget of a load.
+sym	crates/load/src/budget.rs	LoadBudget	struct	pub		The units of work and the characters of text one load has spent.
+sym	crates/load/src/budget.rs	LoadBudget.charge	method	pub	5	Charges `units` of work; `false` once the budget is spent.
+sym	crates/load/src/budget.rs	LoadBudget.charge_text	method	pub		Charges the characters (UTF-16 units) of an admitted string; `false` once the budget is spent.
+sym	crates/load/src/budget.rs	LoadBudget.exhaust	method	private	3	
+sym	crates/load/src/budget.rs	LoadBudget.exhausted	method	pub		Whether a limit was passed.
+sym	crates/load/src/budget.rs	LoadBudget.new	method	pub		A budget with nothing spent.
+sym	crates/load/src/budget.rs	load_work_of	function	pub		The work of writing a pointer (or any key built from authored text): one unit, plus one per 256 characters, so a node under a very long k...
+sym	crates/load/src/budget.rs	utf16_length	function	pub		The length of `text` in UTF-16 code units, as `String.prototype.length` counts it.
+file	crates/load/src/compose.rs	Composing the layer builds of one api into its raw tree (ADR 0002 section 2, Layers and overrides).
+sym	crates/load/src/compose.rs	Advance	enum	private		What one step of a copy did.
+sym	crates/load/src/compose.rs	Composer	struct	private	2	The state of merging one api's layers; the merged tree itself is passed around, never held.
+sym	crates/load/src/compose.rs	Composer.advance_copy	method	private	2	Enters `node` when there is one, else moves the innermost frame to its next member.
+sym	crates/load/src/compose.rs	Composer.charge	method	private		
+sym	crates/load/src/compose.rs	Composer.charge_text	method	private		
+sym	crates/load/src/compose.rs	Composer.clear	method	private		The origins under a replaced value are those of its own nodes: walking the value it replaces costs what writing that value cost, never a ...
+sym	crates/load/src/compose.rs	Composer.copy	method	private	3	Copies `value`, charging each node and each string and key.
+sym	crates/load/src/compose.rs	Composer.declare	method	private	2	Declares `name` in `section`: a second declaration of the same pointer is an error, unless it is one file element reached twice.
+sym	crates/load/src/compose.rs	Composer.ensure	method	private		The object under `key` of `parent`; a setting written where a later layer declares is replaced by one, its origins cleared.
+sym	crates/load/src/compose.rs	Composer.enter_copy	method	private	2	
+sym	crates/load/src/compose.rs	Composer.extend_union	method	private	2	Extends the merged list at `key` with the members of `value_items` it does not hold yet.
+sym	crates/load/src/compose.rs	Composer.leaf_origins_of	method	private	2	The origin of each leaf of the merged tree, in the tree's own order.
+sym	crates/load/src/compose.rs	Composer.members_seen	method	private	2	
+sym	crates/load/src/compose.rs	Composer.merge_declarations	method	private	2	
+sym	crates/load/src/compose.rs	Composer.merge_derive_entries	method	private	2	The `derive` entries are declarations by their `entry` name, and merge in layer order.
+sym	crates/load/src/compose.rs	Composer.merge_extensions	method	private	2	
+sym	crates/load/src/compose.rs	Composer.merge_layer	method	private	2	Merges one layer's tree into `merged`, key by key.
+sym	crates/load/src/compose.rs	Composer.next_copy_child	method	private	2	
+sym	crates/load/src/compose.rs	Composer.record	method	private	2	Writes the origin of every leaf of `value`, which sits at `merged_pointer` in the merged tree and at `layer_pointer` in `layer`.
+sym	crates/load/src/compose.rs	Composer.report_declaration_twice	method	private		
+sym	crates/load/src/compose.rs	Composer.setting	method	private	3	Merges the layer's value at `key` into `parent` as a setting: leaves override, mappings merge, the union lists extend.
+sym	crates/load/src/compose.rs	Composer.setting_step	method	private	3	One step of [`Self::setting`]: settles the value at `key` of `parent`, or takes the merged object out of `parent` and returns it as a fra...
+sym	crates/load/src/compose.rs	Composer.walk_pointers	method	private		Visits `pending` and everything under it in order, charging the work of each pointer; a node the budget refuses is not visited and its ch...
+sym	crates/load/src/compose.rs	CopyFrame	enum	private		A value being copied: the source members left to copy and the copy so far.
+sym	crates/load/src/compose.rs	CopyFrame.accept	method	private		
+sym	crates/load/src/compose.rs	CopyFrame.into_value	method	private		
+sym	crates/load/src/compose.rs	DECLARATION_SECTIONS	constant	private		Declarations are never overridden: one name declared by two layers is an error.
+sym	crates/load/src/compose.rs	DIRECTIVE_KEYS	constant	private		Keys that direct the loader and are not part of what the layers declare.
+sym	crates/load/src/compose.rs	DeclarationOwner	struct	private		Who declared a name first: a declaration is reported against it.
+sym	crates/load/src/compose.rs	Entered	enum	private		
+sym	crates/load/src/compose.rs	FIRST_DECLARED_HERE	constant	private		
+sym	crates/load/src/compose.rs	LEAF_MAPS	constant	private		Maps of named entries merge per entry, each entry being a leaf.
+sym	crates/load/src/compose.rs	MergeFrame	struct	private		A merged object being merged into, taken out of its parent until its entries are done.
+sym	crates/load/src/compose.rs	Merged	struct	pub		What merging the layers of an api gives.
+sym	crates/load/src/compose.rs	UNION_LISTS	constant	private		`errors.every` is a union of every layer's list.
+sym	crates/load/src/compose.rs	check_in	function	private		Puts a finished frame's object back where it was taken from: the frame below it, else the tree the merge started in.
+sym	crates/load/src/compose.rs	child_pointer	function	private		
+sym	crates/load/src/compose.rs	derive_twice_message	function	private	2	ADR 0002 section 2, clarified: an entry name is unique across every layer.
+sym	crates/load/src/compose.rs	merge_layers	function	pub		Merges an api's layers, in order.
+sym	crates/load/src/compose.rs	object_member_mut	function	private		The object under `key`, which the caller has just made sure is one.
+sym	crates/load/src/compose.rs	origin_of	function	private		
+sym	crates/load/src/compose.rs	push_children	function	private		Pushes the children of `value` so that popping gives them in the value's own order.
+sym	crates/load/src/compose.rs	push_members	function	private	2	
+sym	crates/load/src/compose.rs	site_at	function	private	3	A declaration is always reported: without its own position, at its layer file's top.
+file	crates/load/src/expand.rs	`$include`, `$file` and the file form of `$ref` (ADR 0002 section 2), expanded over the YAML tree so that every merged node keeps the pos...
+sym	crates/load/src/expand.rs	Expander	struct	pub	3	Expands the layer files of one load.
+sym	crates/load/src/expand.rs	Expander.admit	method	private		Charges a node (or a pair) written at `pointer` to the load's budget, and its depth against the limit; false stops it.
+sym	crates/load/src/expand.rs	Expander.charge	method	private		
+sym	crates/load/src/expand.rs	Expander.charge_text	method	private		
+sym	crates/load/src/expand.rs	Expander.expand_layer	method	pub		Expands a whole file as one layer, its scalars typed from `root` (by default, the root schema of the layer's kind).
+sym	crates/load/src/expand.rs	Expander.fragments	method	pub	4	Every file an `$include` or a file `$ref` brought, in reading order.
+sym	crates/load/src/expand.rs	Expander.location_of	method	private		
+sym	crates/load/src/expand.rs	Expander.map	method	private	2	
+sym	crates/load/src/expand.rs	Expander.new	method	pub		An expander over the parts of one load.
+sym	crates/load/src/expand.rs	Expander.node	method	private	7	
+sym	crates/load/src/expand.rs	Expander.parts	method	pub	4	The parts of the load the expander borrows, each usable until the borrow of the expander ends.
+sym	crates/load/src/expand.rs	Expander.report	method	private	3	
+sym	crates/load/src/expand.rs	Expander.report_too_deep	method	private		
+sym	crates/load/src/expand.rs	Expander.report_with_related	method	private		
+sym	crates/load/src/expand.rs	Expander.sequence	method	private	2	
+sym	crates/load/src/expand.rs	LoadParts	struct	pub		The parts of one load an [`Expander`] borrows, for the loader that works between two expansions.
+sym	crates/load/src/expand.rs	file_directive	module	private		
+sym	crates/load/src/expand.rs	file_reference	module	private		
+sym	crates/load/src/expand.rs	finish_refs	module	private		
+sym	crates/load/src/expand.rs	include	module	private	2	
+sym	crates/load/src/expand.rs	items	module	private		
+sym	crates/load/src/expand.rs	json_file	module	private		
+sym	crates/load/src/expand.rs	mapping_index	module	private		
+sym	crates/load/src/expand.rs	scalar	module	private		
+sym	crates/load/src/expand.rs	scope	module	private		
+file	crates/load/src/fragments.rs	The files an include site brings into the workspace, with the kind the site expects.
+sym	crates/load/src/fragments.rs	KEY_SEPARATOR	constant	private		Separates the parts of a sort key: no path holds it.
+sym	crates/load/src/fragments.rs	LoadFragment	struct	pub		One file an include site or a file `$ref` brings into the workspace, with the kind of mapping that site expects (ADR 0002 section 3): the...
+sym	crates/load/src/fragments.rs	SITE_DIGITS	constant	private		Wide enough for any line or column a load budget admits.
+sym	crates/load/src/fragments.rs	fragment_key	function	private	2	Sortable as text: each part is fixed-width or separated by a character no path holds.
+sym	crates/load/src/fragments.rs	load_sort_fragments	function	pub		The fragments by file, pointer, then site; one entry per distinct site and kind.
+file	crates/load/src/json.rs	The authored-key defences of the trees the loader builds.
+sym	crates/load/src/json.rs	RESERVED_KEYS	constant	pub		Keys refused wherever an author writes one (`seampact/load/reserved-key`).
+sym	crates/load/src/json.rs	is_reserved_key	function	pub		Whether `key` is one of the [`RESERVED_KEYS`].
+sym	crates/load/src/json.rs	json_stringify	function	pub(crate)	2	`JSON.stringify(value)`: compact, members in the object's own order, numbers as JavaScript writes them.
+sym	crates/load/src/json.rs	number_text	function	private	2	A number as the `f64` JavaScript holds, so an integer above 2^53 is rounded; `JSON.stringify` writes a non-finite number as `null`.
+sym	crates/load/src/json.rs	show_value	function	pub		For messages: a value as its author would recognise it, whatever its type; a string as it is, any other value as `JSON.stringify` writes ...
+sym	crates/load/src/json.rs	write_compact	function	private	2	
+sym	crates/load/src/json.rs	write_compact_array	function	private	2	
+sym	crates/load/src/json.rs	write_compact_object	function	private	2	
+file	crates/load/src/layer_build.rs	What expanding one layer file builds: the type `expand`, `compose` and the loader share.
+sym	crates/load/src/layer_build.rs	FileRef	struct	pub		A named element of a file, reached by the file form of `$ref` or by an `$include` under `schemas`.
+sym	crates/load/src/layer_build.rs	FileRef.pair	method	pub	4	The pair the element is declared by: `None` when the file has no root mapping or no such pair.
+sym	crates/load/src/layer_build.rs	LayerBuild	struct	pub		One layer file, expanded.
+sym	crates/load/src/layer_build.rs	RefUse	struct	pub		A use of a file element: the name it is declared as, where it is used and the pointer of the use in the layer.
+file	crates/load/src/lib.rs	The load stage of the Rust port: the workspace readers, the load limits and their budget, the load diagnostics, the include fragments, th...
+sym	crates/load/src/lib.rs	budget	module	private	2	
+sym	crates/load/src/lib.rs	compose	module	private		
+sym	crates/load/src/lib.rs	expand	module	private		
+sym	crates/load/src/lib.rs	fragments	module	private	3	
+sym	crates/load/src/lib.rs	json	module	private		
+sym	crates/load/src/lib.rs	layer_build	module	private		
+sym	crates/load/src/lib.rs	limits	module	private	3	
+sym	crates/load/src/lib.rs	loader	module	private	2	
+sym	crates/load/src/lib.rs	pack_files	module	private		
+sym	crates/load/src/lib.rs	paths	module	private		
+sym	crates/load/src/lib.rs	positions	module	pub		
+sym	crates/load/src/lib.rs	reader	module	private		
+sym	crates/load/src/lib.rs	report	module	private		
+sym	crates/load/src/lib.rs	scalars	module	private		
+sym	crates/load/src/lib.rs	source	module	private		
+sym	crates/load/src/lib.rs	yaml	module	pub	2	
+file	crates/load/src/limits.rs	Bounds on what one load reads and builds, so a hostile or broken contract fails with a located diagnostic instead of exhausting time, mem...
+sym	crates/load/src/limits.rs	LOAD_MAX_DEPTH	constant	pub		Levels of nesting, counted through `$include` and `$file`, and files in one chain of `$include`, `$file` or pack `extends` (`seampact/loa...
+sym	crates/load/src/limits.rs	LOAD_MAX_FILE_BYTES	constant	pub		Bytes in one file; a larger file is refused unread (`seampact/load/file-too-large`).
+sym	crates/load/src/limits.rs	LOAD_MAX_TEXT	constant	pub		Characters (UTF-16 code units) of the strings one load admits, keys included, counted for each use of a file and each api a string reache...
+sym	crates/load/src/limits.rs	LOAD_MAX_WORK	constant	pub		Units of work one load may do, every api together (`seampact/load/expansion-limit`): a node built, an `$include` target or `$file` site, ...
+file	crates/load/src/loader.rs	The loader entry (ADR 0006 section 1): a workspace read through a [`LoadReader`] into located raw trees, its files, its sorted diagnostic...
+sym	crates/load/src/loader.rs	API_LAYER	constant	private		The layer the loader reports under until it knows the entry's kind.
+sym	crates/load/src/loader.rs	ApiShape	enum	private	4	What the entry's `api` member is.
+sym	crates/load/src/loader.rs	ApiState	struct	private		The names the packs of an api are found under, and the packs found.
+sym	crates/load/src/loader.rs	EntryDocument	struct	private	2	The whole entry document when it is a workspace file, and where each pointer of it is written.
+sym	crates/load/src/loader.rs	EntryShape	struct	private		What the entry's tree says about its kind.
+sym	crates/load/src/loader.rs	LoadOptions	struct	pub		What a load reads and where it starts.
+sym	crates/load/src/loader.rs	LoadOutput	struct	pub		What a load gave.
+sym	crates/load/src/loader.rs	LoadedParts	struct	private		What the loader built before the diagnostics are sorted and the tables assembled.
+sym	crates/load/src/loader.rs	Loader	struct	private	2	One load: its expander, the layer builds and the packs found so far.
+sym	crates/load/src/loader.rs	Loader.bad_shape	method	private	4	
+sym	crates/load/src/loader.rs	Loader.entry_document	method	private	4	The whole entry document of a workspace file, located by `workspace#<pointer>`: the `workspace` layer id is never an api layer's, and the...
+sym	crates/load/src/loader.rs	Loader.entry_shape	method	private	2	
+sym	crates/load/src/loader.rs	Loader.load_entry_kind	method	private	2	Reads the entry as a workspace or as one api, whichever its keys say.
+sym	crates/load/src/loader.rs	Loader.new	method	private	7	
+sym	crates/load/src/loader.rs	Loader.read_entry	method	private	2	Checks and parses the entry file, and gives its layer build.
+sym	crates/load/src/loader.rs	Loader.run	method	private	10	
+sym	crates/load/src/loader.rs	api	module	private	3	
+sym	crates/load/src/loader.rs	assemble_workspace	function	private	2	
+sym	crates/load/src/loader.rs	builds	module	private		
+sym	crates/load/src/loader.rs	entry	module	private	3	
+sym	crates/load/src/loader.rs	load_workspace	function	pub		Loads the workspace `options.entry` starts.
+sym	crates/load/src/loader.rs	package	module	private		
+sym	crates/load/src/loader.rs	packs	module	private	2	
+sym	crates/load/src/loader.rs	parts	module	private		
+sym	crates/load/src/loader.rs	workspace_mode	module	private		
+file	crates/load/src/pack_files.rs	A file of a package resolved from a `node_modules` at or above the workspace root (the loader's pack walk): the package directory, then t...
+sym	crates/load/src/pack_files.rs	NODE_MODULES_DIRECTORY	constant	private		The directory every package sits in.
+sym	crates/load/src/pack_files.rs	PACKS_DIRECTORY_IN_SOURCES	constant	private		The bundle's packs directory below its sources directory (`sources/.packs`): `.packs`.
+sym	crates/load/src/pack_files.rs	PackFileParts	struct	pub		The package name and the path inside the package of a pack file.
+sym	crates/load/src/pack_files.rs	is_line_terminator	function	private	2	
+sym	crates/load/src/pack_files.rs	pack_file_parts	function	pub		The package name and the path inside the package of a pack file, or `None` for a file in no pack package.
+sym	crates/load/src/pack_files.rs	pack_layer_id_of	function	pub		A pack's layer, `pack:<name>`.
+sym	crates/load/src/pack_files.rs	pack_vendored_directory	function	pub		The directory that holds a pack's files wherever the package manager installed it: `.packs/<name>@<version>`.
+sym	crates/load/src/pack_files.rs	pack_vendored_file	function	pub		A pack file as the bundle vendors it and the side table names it: `.packs/<name>@<version>/<inside>`.
+sym	crates/load/src/pack_files.rs	package_name_of	function	pub	2	The package name of a pack package directory (`../node_modules/@acme/pack-a` gives `@acme/pack-a`); `None` for a directory with no `node_...
+sym	crates/load/src/pack_files.rs	plain_package_split	function	private	2	
+sym	crates/load/src/pack_files.rs	scoped_package_split	function	private	2	
+sym	crates/load/src/pack_files.rs	split_inside	function	private	3	`file` cut at the `/` at `directory_end`, when what follows is not empty and holds no line terminator (`.` matches none).
+sym	crates/load/src/pack_files.rs	split_pack_file	function	pub		The package directory and the path inside it of `file`, or `None` for a file in no pack package.
+file	crates/load/src/paths.rs	Authored paths: relative to the containing file, forward slashes, inside the boundary and matching the case of the file on disk (ADR 0002...
+sym	crates/load/src/paths.rs	CaseCheck	enum	pub		How a path compares with the directory listings below its boundary.
+sym	crates/load/src/paths.rs	ListingIndex	struct	private		The names of one directory listing, and per lowercase name the first in sorted order.
+sym	crates/load/src/paths.rs	ListingIndex.new	method	private	2	
+sym	crates/load/src/paths.rs	ListingIndexes	struct	pub		The index of each directory, built once from the reader's listing: a directory named by many paths is listed and searched once.
+sym	crates/load/src/paths.rs	ListingIndexes.new	method	pub	4	No directory listed yet.
+sym	crates/load/src/paths.rs	ListingIndexes.of	method	private	8	
+sym	crates/load/src/paths.rs	PathProblem	enum	pub		Why an authored path is refused before it is resolved against the disk.
+sym	crates/load/src/paths.rs	ROOT_BOUNDARY	constant	pub		The workspace root as a boundary.
+sym	crates/load/src/paths.rs	ResolvedPath	struct	pub		An authored path resolved against the file that holds it.
+sym	crates/load/src/paths.rs	check_case	function	pub		Checks every segment of `file` below `boundary` against the directory listing, so a case-insensitive disk cannot hide a mismatch.
+sym	crates/load/src/paths.rs	dirname_of	function	pub		The directory of `file`, `.` for a file at the root.
+sym	crates/load/src/paths.rs	has_drive_prefix	function	private	2	
+sym	crates/load/src/paths.rs	is_absolute_path	function	pub		An absolute path in any of its forms: POSIX, UNC (`//host/share`) or a drive (`D:`).
+sym	crates/load/src/paths.rs	is_inside	function	pub		Whether `file` is inside `boundary`; `.` is the workspace root.
+sym	crates/load/src/paths.rs	join_path	function	pub		`rel` below `dir`, normalised.
+sym	crates/load/src/paths.rs	load_normalize_path	function	pub		`path` without `.` and empty segments and with `..` resolved where it can be; `.` when nothing is left.
+sym	crates/load/src/paths.rs	normalized_segments	function	pub(crate)		Splits `path` on `/` and resolves `.` and `..` lexically; a `..` with nothing to pop stays.
+sym	crates/load/src/paths.rs	pointer_segments	function	pub		The segments of a JSON Pointer, unescaped; `None` for text that is not a pointer.
+sym	crates/load/src/paths.rs	resolve_authored_path	function	pub		Resolves `raw` (`path` or `path#/pointer`) against the file that contains it.
+file	crates/load/src/positions.rs	Where the authoring schemas expect which type (ADR 0002 section 3, P6), and where they expect any value (a data position, marked `DATA` b...
+sym	crates/load/src/positions.rs	condition	module	private	2	
+sym	crates/load/src/positions.rs	keywords	module	private	2	
+sym	crates/load/src/positions.rs	leaves	module	private		
+sym	crates/load/src/positions.rs	position	module	private	4	
+sym	crates/load/src/positions.rs	scalar_type	module	private		
+sym	crates/load/src/positions.rs	schema_files	module	private		
+sym	crates/load/src/positions.rs	schema_node	module	private		
+sym	crates/load/src/positions.rs	step	module	private	2	
+sym	crates/load/src/positions.rs	types	module	private		
+file	crates/load/src/reader.rs	The loader reads files only through [`LoadReader`] (ADR 0010, the standalone binary), so a runtime without a file system swaps one implem...
+sym	crates/load/src/reader.rs	DEFAULT_MEMORY_ASCENT	constant	private		The ascent a [`MemoryReader`] reports unless told another.
+sym	crates/load/src/reader.rs	FsReader	struct	pub	2	A reader over the disk below a workspace root.
+sym	crates/load/src/reader.rs	FsReader.absolute	method	private	3	
+sym	crates/load/src/reader.rs	FsReader.ascent	method	public	4	
+sym	crates/load/src/reader.rs	FsReader.list_dir	method	public	2	Sorted, so the order does not depend on the platform's directory order.
+sym	crates/load/src/reader.rs	FsReader.new	method	pub		A reader rooted at `root`, resolved to its real path.
+sym	crates/load/src/reader.rs	FsReader.read_text	method	public	2	Every failure of the file system reads as a missing file, as the TypeScript `catch` did.
+sym	crates/load/src/reader.rs	FsReader.real_path	method	public	2	A real path that is not UTF-8 reads as missing: the loader's paths are UTF-8.
+sym	crates/load/src/reader.rs	FsReaderError	enum	pub		Why a workspace root cannot back an [`FsReader`].
+sym	crates/load/src/reader.rs	LoadReader	interface	pub	2	What the loader needs of a file system.
+sym	crates/load/src/reader.rs	LoadReader.ascent	method	public		How many `..` steps above the root the reader can address (bounds the `node_modules` walk).
+sym	crates/load/src/reader.rs	LoadReader.list_dir	method	public		The names in a directory, or `None` when it does not exist.
+sym	crates/load/src/reader.rs	LoadReader.read_text	method	public		The file's text, or `None` when it does not exist or is not a file.
+sym	crates/load/src/reader.rs	LoadReader.real_path	method	public		The root-relative path after following symlinks, or `None` when it does not exist.
+sym	crates/load/src/reader.rs	LoadText	enum	pub	2	A file's text, or [`LoadText::TooLarge`] when it holds more than the bytes asked for (it is not read).
+sym	crates/load/src/reader.rs	MAX_LINK_HOPS	constant	private		Symlink hops followed before a path is taken as it stands.
+sym	crates/load/src/reader.rs	MemoryReader	struct	pub	2	A reader over an in-memory map of root-relative path to text, for tests.
+sym	crates/load/src/reader.rs	MemoryReader.ascent	method	public	11	
+sym	crates/load/src/reader.rs	MemoryReader.list_dir	method	public	3	
+sym	crates/load/src/reader.rs	MemoryReader.new	method	pub	5	A reader over `files`, root-relative path and text.
+sym	crates/load/src/reader.rs	MemoryReader.read_text	method	public	3	
+sym	crates/load/src/reader.rs	MemoryReader.real_path	method	public	3	
+sym	crates/load/src/reader.rs	MemoryReader.resolve	method	private	5	
+sym	crates/load/src/reader.rs	MemoryReader.with_ascent	method	pub		Sets how many `..` steps above the root the reader reports.
+sym	crates/load/src/reader.rs	MemoryReader.with_links	method	pub		Adds symlinks, link path to target path, both root-relative.
+sym	crates/load/src/reader.rs	UTF8_BOM	constant	private		The three bytes of a UTF-8 byte order mark.
+sym	crates/load/src/reader.rs	anchor_length	function	private		The number of leading components that anchor a path: a Windows prefix, a root directory.
+sym	crates/load/src/reader.rs	first_segment_below	function	private	3	The first segment of `key` below `prefix`, when `key` starts with it.
+sym	crates/load/src/reader.rs	load_ascent_of	function	pub		How many directories sit between the file system root (`/`, `C:\`, a UNC share) and `abs_root`.
+sym	crates/load/src/reader.rs	load_root_relative	function	pub		`real` relative to `real_root`, with forward slashes.
+sym	crates/load/src/reader.rs	normalize_key	function	private		
+sym	crates/load/src/reader.rs	to_posix	function	private		A path with `/` as its separator, whatever the platform's own is.
+file	crates/load/src/report.rs	The loader's reporter: what a load diagnostic is made of, how it is located and deduplicated, and the text each load message writes.
+sym	crates/load/src/report.rs	LoadMessage	struct	pub		A message and the fix that goes with it.
+sym	crates/load/src/report.rs	PendingDiagnostic	struct	pub		A load diagnostic before it is located: the reporter turns each span into an origin.
+sym	crates/load/src/report.rs	PendingDiagnostic.new	method	pub		An error with no related position.
+sym	crates/load/src/report.rs	PendingDiagnostic.with_related	method	pub		The same diagnostic with its related positions.
+sym	crates/load/src/report.rs	PendingDiagnostic.with_severity	method	pub		The same diagnostic at another severity.
+sym	crates/load/src/report.rs	RelatedSite	struct	pub		A second position a pending diagnostic points to.
+sym	crates/load/src/report.rs	Reporter	struct	pub		The diagnostics of one load, their side table and the set that keeps one report per site.
+sym	crates/load/src/report.rs	Reporter.default	method	public		
+sym	crates/load/src/report.rs	Reporter.diagnostics	method	pub	5	The diagnostics in emit order.
+sym	crates/load/src/report.rs	Reporter.into_parts	method	pub		The diagnostics in emit order and the side table.
+sym	crates/load/src/report.rs	Reporter.is_empty	method	pub		Whether nothing is reported.
+sym	crates/load/src/report.rs	Reporter.len	method	pub		How many diagnostics are reported: the `since` of a later [`relabel`](Self::relabel).
+sym	crates/load/src/report.rs	Reporter.locations	method	pub	3	The side table: the span of each origin reported, by its location key.
+sym	crates/load/src/report.rs	Reporter.new	method	pub	4	A reporter with nothing reported, working on the `api` layer.
+sym	crates/load/src/report.rs	Reporter.origin_at	method	pub		The origin of a diagnostic at `site`, recorded in the side table.
+sym	crates/load/src/report.rs	Reporter.relabel	method	pub	2	Gives the diagnostics reported since `since` under layer `from` the layer `to`, their table keys with them: for a file whose layer is kno...
+sym	crates/load/src/report.rs	Reporter.report	method	pub	2	Reports `pending` unless the same rule already reported the same message at the same position.
+sym	crates/load/src/report.rs	diagnostic_layer_of	function	pub		The diagnostic layer of a layer read from a file.
+sym	crates/load/src/report.rs	load_rules	macro	private		
+sym	crates/load/src/report.rs	load_site_pointer	function	pub		The pointer that locates a diagnostic at a file position: `/~load/<file>/<line>/<column>`.
+sym	crates/load/src/report.rs	moved_origin	function	private	3	Moves `origin` from layer `from` to `to` and its table entry with it; another layer is kept.
+sym	crates/load/src/report.rs	text_limit_message	function	pub		The text limit is spent (`seampact/load/expansion-limit`).
+sym	crates/load/src/report.rs	work_limit_message	function	pub		The work limit is spent (`seampact/load/expansion-limit`).
+file	crates/load/src/scalars.rs	Plain scalars: how the YAML 1.2 core schema reads them, and the pitfalls P1 to P4 of ADR 0002 section 3.
+sym	crates/load/src/scalars.rs	FractionDigits	enum	private	3	
+sym	crates/load/src/scalars.rs	HEXADECIMAL_BITS_PER_DIGIT	constant	private		
+sym	crates/load/src/scalars.rs	KEPT_MANTISSA_BITS	constant	private		Mantissa bits kept while a base 8 or 16 token is read: more than the 53 an `f64` holds plus the two bits that decide rounding, with the l...
+sym	crates/load/src/scalars.rs	MAX_USEFUL_SHIFT	constant	private		A shift past which a base 8 or 16 token is infinite whatever its mantissa.
+sym	crates/load/src/scalars.rs	OCTAL_BITS_PER_DIGIT	constant	private		
+sym	crates/load/src/scalars.rs	P1	constant	private	2	
+sym	crates/load/src/scalars.rs	P2_PLAIN_DECIMAL	constant	private		
+sym	crates/load/src/scalars.rs	P3_NUMBER	constant	private		
+sym	crates/load/src/scalars.rs	P3_TIMESTAMP	constant	private		
+sym	crates/load/src/scalars.rs	P4	constant	private	2	
+sym	crates/load/src/scalars.rs	PitfallPatterns	struct	pub	2	The expressions of P1 to P4, built once per load.
+sym	crates/load/src/scalars.rs	PitfallPatterns.load_scalar_pitfall	method	pub		The pitfall of a plain scalar.
+sym	crates/load/src/scalars.rs	PitfallPatterns.new	method	pub	2	Builds the five expressions.
+sym	crates/load/src/scalars.rs	ResolvedScalar	enum	pub		What the core schema made of a plain scalar: the JavaScript value of the `yaml` package.
+sym	crates/load/src/scalars.rs	ResolvedScalar.into_json_value	method	pub		The value placed in a built tree.
+sym	crates/load/src/scalars.rs	ResolvedScalar.is_number	method	pub		Whether JavaScript's `typeof` is `number`.
+sym	crates/load/src/scalars.rs	ResolvedScalar.to_js_string	method	pub		`String(value)`: the text JavaScript makes of the value.
+sym	crates/load/src/scalars.rs	ScalarPitfall	enum	pub		The pitfall a plain scalar falls into.
+sym	crates/load/src/scalars.rs	bool_spelling	function	private	2	`^(?:[Tt]rue|TRUE|[Ff]alse|FALSE)$`.
+sym	crates/load/src/scalars.rs	compiled	function	private	6	
+sym	crates/load/src/scalars.rs	decimal_integer_value	function	private	2	`parseInt(source, 10)` of a decimal integer: the digits above 2^53 stay exact in the [`JsonNumber`], a sign and leading zeros are not par...
+sym	crates/load/src/scalars.rs	finite_or_not	function	private	4	
+sym	crates/load/src/scalars.rs	is_decimal_integer	function	private	2	
+sym	crates/load/src/scalars.rs	is_digits_of	function	private	3	At least one byte, and every byte accepted.
+sym	crates/load/src/scalars.rs	is_exponent_float	function	private	2	`^[-+]?(?:\.[0-9]+|[0-9]+(?:\.[0-9]*)?)[eE][-+]?[0-9]+$`.
+sym	crates/load/src/scalars.rs	is_float_mantissa	function	private	3	
+sym	crates/load/src/scalars.rs	is_infinity_or_nan	function	private	2	`^(?:[-+]?\.(?:inf|Inf|INF)|\.nan|\.NaN|\.NAN)$`.
+sym	crates/load/src/scalars.rs	is_null_spelling	function	private	2	`^(?:~|[Nn]ull|NULL)?$`.
+sym	crates/load/src/scalars.rs	is_plain_float	function	private	2	
+sym	crates/load/src/scalars.rs	matches	function	private	11	
+sym	crates/load/src/scalars.rs	number_spelling	function	private	2	The number a plain scalar spells, tried in the core schema's order: octal, decimal integer, hexadecimal, `.inf` and `.nan`, exponent floa...
+sym	crates/load/src/scalars.rs	power_of_two_radix_value	function	private	3	The digits of a number written in base 2^`bits_per_digit`, as the `f64` `parseInt` gives: the exact value rounded to nearest, ties to eve...
+sym	crates/load/src/scalars.rs	resolve_plain_scalar	function	pub	2	Reads a plain scalar as the core schema does.
+sym	crates/load/src/scalars.rs	without_sign	function	private		
+file	crates/load/src/source.rs	The file store of one load: reads each file once, checks every authored path against the rules of ADR 0002 section 1, parses each file on...
+sym	crates/load/src/source.rs	ANCHOR_FIX	constant	private		
+sym	crates/load/src/source.rs	CheckedFile	enum	pub		What [`FileStore::check_file`] found.
+sym	crates/load/src/source.rs	ELLIPSIS	constant	private		
+sym	crates/load/src/source.rs	FileKind	enum	pub		What a path is written in: how it reads in a message.
+sym	crates/load/src/source.rs	FileKind.what	method	pub		The word a message uses for the place the path is written.
+sym	crates/load/src/source.rs	FileStore	struct	pub	3	The files of one load.
+sym	crates/load/src/source.rs	FileStore.check_file	method	pub	6	
+sym	crates/load/src/source.rs	FileStore.check_plain	method	private	2	
+sym	crates/load/src/source.rs	FileStore.escaped	method	private	3	
+sym	crates/load/src/source.rs	FileStore.files	method	pub	5	The files read so far, the table every span points into.
+sym	crates/load/src/source.rs	FileStore.into_files	method	pub		The table, when the load is over.
+sym	crates/load/src/source.rs	FileStore.missing	method	private	8	
+sym	crates/load/src/source.rs	FileStore.new	method	pub	3	A store over `reader`.
+sym	crates/load/src/source.rs	FileStore.parse	method	pub	4	Parses a file once; pitfalls P1 to P5 and P9 and syntax errors are reported on first parse.
+sym	crates/load/src/source.rs	FileStore.patterns	method	pub	3	The expressions of P1 to P4, built when the store was.
+sym	crates/load/src/source.rs	FileStore.raw_text	method	pub		The text of a file, read once from its real path, not the lexical one (narrows a swap in between), and added to the table.
+sym	crates/load/src/source.rs	FileStore.real_of	method	pub		The checked real path of a file, its identity for cycle detection; the path itself when [`check_file`](Self::check_file) accepted none.
+sym	crates/load/src/source.rs	FileStore.report	method	private	2	
+sym	crates/load/src/source.rs	FileStore.report_file_too_large	method	private	2	
+sym	crates/load/src/source.rs	FileStore.report_path_problem	method	private	2	
+sym	crates/load/src/source.rs	FileStore.report_problem	method	private	2	
+sym	crates/load/src/source.rs	FileStore.report_too_deep	method	pub	3	One report per file: every node below the limit would otherwise repeat it.
+sym	crates/load/src/source.rs	FileStore.resolve	method	pub		Resolves a path written in a contract file and checks every ADR 0002 section 1 rule: no absolute path, no backslash, inside the boundary ...
+sym	crates/load/src/source.rs	FileStore.text_of	method	pub		The normalised text of a file of the table.
+sym	crates/load/src/source.rs	FileStore.touch	method	pub		Records a file the load tried to read.
+sym	crates/load/src/source.rs	FileStore.touched	method	pub	3	Every file the load read or tried to read, in the order it asked.
+sym	crates/load/src/source.rs	FileStore.unread_file_span	method	pub		An empty span at the start of `path`, for a diagnostic about a file that is not read (too large, or the entry outside the root): it print...
+sym	crates/load/src/source.rs	FileStore.walk	method	private	3	
+sym	crates/load/src/source.rs	LONE_SURROGATE_AS_WRITTEN	constant	private		
+sym	crates/load/src/source.rs	MERGE_KEY	constant	private		
+sym	crates/load/src/source.rs	OnMissing	enum	pub	2	What [`FileStore::check_file`] does when the file does not exist.
+sym	crates/load/src/source.rs	ParsedFile	struct	pub		A parsed file: its path, the boundary it must stay inside and its tree.
+sym	crates/load/src/source.rs	ParsedFile.path_context	method	pub		Where a path written in this file is resolved from.
+sym	crates/load/src/source.rs	PathContext	struct	pub	3	Where a path is written from: the containing file and the boundary it must stay inside.
+sym	crates/load/src/source.rs	ResolvedFile	struct	pub		An authored path that passed every check.
+sym	crates/load/src/source.rs	SHOWN_SOURCE_KEPT	constant	private		
+sym	crates/load/src/source.rs	SHOWN_SOURCE_LIMIT	constant	private		
+sym	crates/load/src/source.rs	memo_real_path	function	private		The real path of `file`, asked of the reader once per load: a path named by many targets resolves through one answer.
+sym	crates/load/src/source.rs	node_span	function	pub		The span of a node, or the start of the file when there is none.
+sym	crates/load/src/source.rs	pair_span	function	pub		A pair: from the key's start to the value's end.
+sym	crates/load/src/source.rs	shown_source	function	pub(crate)	2	A scalar as a message shows it: the first 37 UTF-16 units and `...` past 40.
+file	crates/load/src/yaml.rs	The YAML tree of one file, built from the events of `saphyr-parser`.
+sym	crates/load/src/yaml.rs	ScalarStyle	enum	pub		How a scalar was written.
+sym	crates/load/src/yaml.rs	YAML_CORE_TAG_PREFIX	constant	private		
+sym	crates/load/src/yaml.rs	YamlDocument	struct	pub		The tree of a file and what stopped it.
+sym	crates/load/src/yaml.rs	YamlKind	enum	pub	2	What a node is.
+sym	crates/load/src/yaml.rs	YamlName	struct	pub		An anchor or alias name, as written after the `&` or `*`.
+sym	crates/load/src/yaml.rs	YamlName.as_str	method	pub		The name without its indicator.
+sym	crates/load/src/yaml.rs	YamlName.new	method	pub(crate)		
+sym	crates/load/src/yaml.rs	YamlNode	struct	pub	2	A node of the tree.
+sym	crates/load/src/yaml.rs	YamlNode.is_plain_scalar	method	pub		Whether the node is a scalar written without quotes or block markers.
+sym	crates/load/src/yaml.rs	YamlNode.resolved_scalar	method	pub		What the core schema reads the scalar as (the `value` of the `yaml` package), `None` for another kind of node.
+sym	crates/load/src/yaml.rs	YamlNode.scalar_text	method	pub		The scalar's text (the `source` of the `yaml` package), `None` for another kind of node.
+sym	crates/load/src/yaml.rs	YamlNode.shown_tag	method	pub		The tag as the diagnostics show it: `!!str` for the core schema's `str`.
+sym	crates/load/src/yaml.rs	YamlPair	struct	pub	2	One key of a mapping and its value; `None` when no value is written (`{a, b}`).
+sym	crates/load/src/yaml.rs	YamlProblem	enum	pub		The first thing that stopped the parse of a file.
+sym	crates/load/src/yaml.rs	builder	module	private		
+sym	crates/load/src/yaml.rs	char_offsets	module	private		
+sym	crates/load/src/yaml.rs	parse_yaml	function	pub		Parses `text`, the normalised text of `file`, into a tree.
+sym	crates/load/src/yaml.rs	ranges	module	private		
+sym	crates/load/src/yaml.rs	resolve_tagged	function	private	2	

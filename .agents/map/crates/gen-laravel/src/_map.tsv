@@ -1,0 +1,43 @@
+dir	crates/gen-laravel/src		The `laravel` target: per api, the value types, the contr...
+sub	crates/gen-laravel/src/convention	
+sub	crates/gen-laravel/src/php	
+file	crates/gen-laravel/src/convention.rs	What Laravel decides, as plain data: the route plan, the rule plan, the class roles and the options.
+sym	crates/gen-laravel/src/convention.rs	class_roles	module	private		
+sym	crates/gen-laravel/src/convention.rs	options	module	private	2	
+sym	crates/gen-laravel/src/convention.rs	route_plan	module	private		
+sym	crates/gen-laravel/src/convention.rs	rule_plan	module	private		
+file	crates/gen-laravel/src/generate.rs	The laravel target's files for one api (`LaravelGenerator.php`): the declarations of the shared builder made to reply through the boundar...
+sym	crates/gen-laravel/src/generate.rs	REQUEST_ROLE	constant	private		
+sym	crates/gen-laravel/src/generate.rs	boundary_names_of	function	private	2	The names the boundary runtime reads of the target: the contract and route table classes, the listener and rules interfaces, and the `For...
+sym	crates/gen-laravel/src/generate.rs	class_file	function	private	2	
+sym	crates/gen-laravel/src/generate.rs	generate_laravel	function	pub(crate)		Writes the files of the entry: every class one file under its PSR-4 directory, and the two scripts at its root, sorted by path.
+sym	crates/gen-laravel/src/generate.rs	operation_classes	function	private	4	The `FormRequest` of each kept operation, and its route.
+sym	crates/gen-laravel/src/generate.rs	operation_named	function	private	2	
+sym	crates/gen-laravel/src/generate.rs	printed_files	function	private	2	Every class as a file under its PSR-4 directory, the two scripts at the root, sorted by path.
+file	crates/gen-laravel/src/lib.rs	The `laravel` target: per api, the value types, the controller interfaces, the results and exceptions replying through the boundary, the ...
+sym	crates/gen-laravel/src/lib.rs	convention	module	private	2	
+sym	crates/gen-laravel/src/lib.rs	generate	module	private		
+sym	crates/gen-laravel/src/lib.rs	php	module	private	3	
+sym	crates/gen-laravel/src/lib.rs	target	module	private	2	
+file	crates/gen-laravel/src/php.rs	Everything the laravel target prints, through the code model and the PHP family library: the `FormRequest`s, the route table, the boundar...
+sym	crates/gen-laravel/src/php.rs	boundary	module	private	2	
+sym	crates/gen-laravel/src/php.rs	endpoints	module	private	2	
+sym	crates/gen-laravel/src/php.rs	form_request	module	private		
+sym	crates/gen-laravel/src/php.rs	json_api_resource	module	private		
+sym	crates/gen-laravel/src/php.rs	names	module	private		
+sym	crates/gen-laravel/src/php.rs	replies	module	private		
+sym	crates/gen-laravel/src/php.rs	route_files	module	private		
+sym	crates/gen-laravel/src/php.rs	route_table	module	private		
+sym	crates/gen-laravel/src/php.rs	rule_expressions	module	private		
+file	crates/gen-laravel/src/target.rs	The `laravel` target as the registry holds it: its framework row over the PHP server adapter.
+sym	crates/gen-laravel/src/target.rs	CURSOR_PAGINATOR	constant	private		
+sym	crates/gen-laravel/src/target.rs	JSONAPI_PACK_NAME	constant	pub(crate)		The pack whose records the boundary writes as JSON:API resource objects.
+sym	crates/gen-laravel/src/target.rs	LARAVEL	variable	pub		The Laravel target, the instance the registry holds.
+sym	crates/gen-laravel/src/target.rs	LARAVEL_FRAMEWORK	variable	pub		The Laravel framework: its row and the metadata it sets, its files laid out as Laravel Pint leaves them.
+sym	crates/gen-laravel/src/target.rs	LARAVEL_PACK_NAME	constant	private		The pack whose layer holds the paging styles Laravel answers with its paginators.
+sym	crates/gen-laravel/src/target.rs	LARAVEL_ROW	constant	private		
+sym	crates/gen-laravel/src/target.rs	PACK_PAGINATORS	constant	private		The paging styles of `@seampact/pack-laravel` whose handler answers Laravel's paginator.
+sym	crates/gen-laravel/src/target.rs	PAGES_PAGINATOR	constant	private		
+sym	crates/gen-laravel/src/target.rs	SHOULDNT_REPORT	constant	private		The interface Laravel's exception handler reads to leave a declared error unreported.
+sym	crates/gen-laravel/src/target.rs	is_from_pack	function	pub(crate)		Whether `origin` is the layer of the pack named `pack_name`.
+sym	crates/gen-laravel/src/target.rs	pack_paginators_of	function	pub(crate)		The paginators of the pack's styles that `ir` holds from the pack's own layer: a style of the same id an api declares itself keeps its ge...

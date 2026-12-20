@@ -1,0 +1,52 @@
+dir	scripts/release/python		Release scripts of the PyPI publish: the manifest of the ...
+file	scripts/release/python/README.md	Release scripts of the PyPI publish: the manifest of the Python distributions with the check of the compiler wheels against SHA256SUMS, t...
+file	scripts/release/python/dist-manifest.ts	
+sym	scripts/release/python/dist-manifest.ts	COMPILER_BINARY_DIRECTORY	constant	private		
+sym	scripts/release/python/dist-manifest.ts	COMPILER_DISTRIBUTION	constant	export		
+sym	scripts/release/python/dist-manifest.ts	COMPILER_WHEEL_COUNT	constant	export		One wheel per release binary: linux x64 and arm64, macOS x64 and arm64, Windows x64.
+sym	scripts/release/python/dist-manifest.ts	DistributionKind	alias	export		
+sym	scripts/release/python/dist-manifest.ts	DistributionManifestEntry	interface	export		
+sym	scripts/release/python/dist-manifest.ts	ExpectedDistributions	interface	export		What a release publishes: its distributions, each at the version.
+sym	scripts/release/python/dist-manifest.ts	SDIST_FILE	constant	private		
+sym	scripts/release/python/dist-manifest.ts	SDIST_LICENSE_MEMBER	constant	private		
+sym	scripts/release/python/dist-manifest.ts	SHA256_HEX	constant	private		
+sym	scripts/release/python/dist-manifest.ts	USAGE	constant	private		
+sym	scripts/release/python/dist-manifest.ts	WHEEL_FILE	constant	private		
+sym	scripts/release/python/dist-manifest.ts	WHEEL_LICENSE_MEMBER	constant	private		Where hatchling puts a `license-files` entry (PEP 639): the wheel's metadata, the sdist's project root.
+sym	scripts/release/python/dist-manifest.ts	WHEEL_MEMBER_MAX_BYTES	constant	private		A binary is read whole to hash it; the five are well under this size.
+sym	scripts/release/python/dist-manifest.ts	compilerWheelProblems	function	export		Each seampact-compiler wheel holds one binary, hashed as SHA256SUMS lists it, and each binary is in one wheel.
+sym	scripts/release/python/dist-manifest.ts	compilerWheelsListProblems	function	export		The seampact-compiler wheels are the bytes the binary call built: their `<sha256> <file>` lines, sorted by file as `sha256sum *.whl` prin...
+sym	scripts/release/python/dist-manifest.ts	directoryProblems	function	private	2	
+sym	scripts/release/python/dist-manifest.ts	distributionIdentity	function	export		The name, version and kind a distribution file name carries; any other file is refused by name.
+sym	scripts/release/python/dist-manifest.ts	distributionManifest	function	export		
+sym	scripts/release/python/dist-manifest.ts	failOnProblems	function	export	2	
+sym	scripts/release/python/dist-manifest.ts	fileSha256	function	export	2	
+sym	scripts/release/python/dist-manifest.ts	licenseProblems	function	export		Every wheel and sdist carries the LICENSE its pyproject's `license-files` lists.
+sym	scripts/release/python/dist-manifest.ts	manifestDistributions	function	export		The manifest's entries, once the directory holds exactly its files with their hashes and the manifest is exactly the expected release.
+sym	scripts/release/python/dist-manifest.ts	parsedDistributionManifest	function	export		
+sym	scripts/release/python/dist-manifest.ts	releaseDistributionNames	function	export		The distributions of the release: every `python/*` project.
+sym	scripts/release/python/dist-manifest.ts	releaseProblems	function	private	2	
+sym	scripts/release/python/dist-manifest.ts	sdistMembers	function	private	2	
+sym	scripts/release/python/dist-manifest.ts	sha256SumsEntries	function	private	2	`<sha256> <asset>` lines, as the binary call writes them.
+sym	scripts/release/python/dist-manifest.ts	wheelMember	function	private	2	
+sym	scripts/release/python/dist-manifest.ts	wheelMembers	function	private	3	
+file	scripts/release/python/local-index.ts	The rehearsal's local Python index, a static tree any HTTP server serves: the uploaded files under `files/`, a PEP 503 simple index under...
+sym	scripts/release/python/local-index.ts	FILES_DIRECTORY	constant	private		
+sym	scripts/release/python/local-index.ts	JSON_API_DIRECTORY	constant	private		
+sym	scripts/release/python/local-index.ts	SIMPLE_DIRECTORY	constant	private		
+sym	scripts/release/python/local-index.ts	USAGE	constant	private		
+sym	scripts/release/python/local-index.ts	htmlPage	function	private	3	
+sym	scripts/release/python/local-index.ts	uploadToLocalIndex	function	export		Adds the upload directory's files to the index; returns how many it added.
+sym	scripts/release/python/local-index.ts	writeIndexPages	function	private	2	
+file	scripts/release/python/pypi-plan.ts	The idempotent side of the PyPI publish: exactly the distributions of build-python's manifest, checked against it, then each file the ind...
+sym	scripts/release/python/pypi-plan.ts	CONFLICTS_MAX_LENGTH	constant	private		
+sym	scripts/release/python/pypi-plan.ts	HTTP_NOT_FOUND	constant	private		
+sym	scripts/release/python/pypi-plan.ts	INDEX_FILE_NAME_MAX_LENGTH	constant	private		The index's file names reach the error; a real distribution file name is well under this.
+sym	scripts/release/python/pypi-plan.ts	INDEX_TIMEOUT_MILLISECONDS	constant	private		An index that does not answer within this time fails the job instead of holding it to its timeout.
+sym	scripts/release/python/pypi-plan.ts	USAGE	constant	private		
+sym	scripts/release/python/pypi-plan.ts	UploadPlan	interface	export		
+sym	scripts/release/python/pypi-plan.ts	distributionsToPlan	function	export		The entries of one release distribution, or all of them without a name; an unknown name is refused.
+sym	scripts/release/python/pypi-plan.ts	fetchRelease	function	private	2	
+sym	scripts/release/python/pypi-plan.ts	publishedFiles	function	private	2	The file names and SHA-256 of the release on the index; empty when the index has no such release.
+sym	scripts/release/python/pypi-plan.ts	releaseFile	function	private	2	
+sym	scripts/release/python/pypi-plan.ts	uploadPlan	function	export		Asks the index for each release; throws a `ReleaseError` naming every file held with other bytes.

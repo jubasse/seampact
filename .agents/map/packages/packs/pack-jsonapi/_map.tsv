@@ -1,0 +1,3 @@
+dir	packages/packs/pack-jsonapi	@seampact/pack-jsonapi	Seampact convention pack for JSON:API: resource objects, ...
+file	packages/packs/pack-jsonapi/README.md	Seampact convention pack for JSON:API: resource objects, page[number] paging and the errors array.
+doc	packages/packs/pack-jsonapi/README.md	#	@seampact/pack-jsonapi		pack-jsonapi

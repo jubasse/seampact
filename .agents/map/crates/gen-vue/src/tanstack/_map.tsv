@@ -1,0 +1,10 @@
+dir	crates/gen-vue/src/tanstack		
+file	crates/gen-vue/src/tanstack/composables_module.rs	The `composables.ts` of one api for `TanStack Query`: `create<Api>Composables` returns the members of `create<Api>Queries` plus a `use*` ...
+sym	crates/gen-vue/src/tanstack/composables_module.rs	TANSTACK_MODULE	constant	private		
+sym	crates/gen-vue/src/tanstack/composables_module.rs	VUE_HOOKS	constant	private		
+sym	crates/gen-vue/src/tanstack/composables_module.rs	composable_sources	function	private	2	
+sym	crates/gen-vue/src/tanstack/composables_module.rs	composables_module_source	function	pub		The source of `composables.ts`; `imports` holds the specifiers of the client and the queries module.
+sym	crates/gen-vue/src/tanstack/composables_module.rs	vue_imports	function	private	2	
+file	crates/gen-vue/src/tanstack/queries_module.rs	The `queries.ts` of one api for `TanStack Query`, shared with the other front targets.
+sym	crates/gen-vue/src/tanstack/queries_module.rs	VUE_QUERY	constant	private		
+sym	crates/gen-vue/src/tanstack/queries_module.rs	queries_module_source	function	pub		The source of `queries.ts`.

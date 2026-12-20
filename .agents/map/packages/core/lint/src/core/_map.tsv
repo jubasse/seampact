@@ -1,0 +1,44 @@
+dir	packages/core/lint/src/core		The core lint rules of the plugin seampact, one file per ...
+file	packages/core/lint/src/core/README.md	The core lint rules of the plugin seampact, one file per rule, and the plugin that lists them.
+file	packages/core/lint/src/core/cookie-without-csrf.ts	
+sym	packages/core/lint/src/core/cookie-without-csrf.ts	cookieWithoutCsrf	constant	export		
+file	packages/core/lint/src/core/credential-name.ts	
+sym	packages/core/lint/src/core/credential-name.ts	CREDENTIAL_PAIRS	constant	private		The last two words (`apiKey`, `private_key`).
+sym	packages/core/lint/src/core/credential-name.ts	CREDENTIAL_WORDS	constant	private		The last word of a credential name (`accessToken`, `clientSecret`); `tokenType` ends in `type` and is not one.
+sym	packages/core/lint/src/core/credential-name.ts	credentialName	constant	export		
+sym	packages/core/lint/src/core/credential-name.ts	looksLikeCredential	function	export		Whether a property name ends in a credential word or pair, in any case style.
+file	packages/core/lint/src/core/not-found-role.ts	
+sym	packages/core/lint/src/core/not-found-role.ts	CompetingRoutes	interface	private		
+sym	packages/core/lint/src/core/not-found-role.ts	EVERY_DERIVATION	constant	private		
+sym	packages/core/lint/src/core/not-found-role.ts	NOT_FOUND_ROLE	constant	private		
+sym	packages/core/lint/src/core/not-found-role.ts	NOT_FOUND_STATUS	constant	private		
+sym	packages/core/lint/src/core/not-found-role.ts	SUBJECT_DERIVATIONS	constant	private		A scope, right or rule answers a parent or a subject: its 404 sits beside the member 404 on purpose.
+sym	packages/core/lint/src/core/not-found-role.ts	answersNotFoundRole	function	private		
+sym	packages/core/lint/src/core/not-found-role.ts	attachedByEveryOnly	function	private	2	
+sym	packages/core/lint/src/core/not-found-role.ts	attachedForTheMember	function	private		
+sym	packages/core/lint/src/core/not-found-role.ts	competingCodes	function	private		The 404 codes the contract wrote and that this operation lists beside the code of its notFound role.
+sym	packages/core/lint/src/core/not-found-role.ts	fixOf	function	private		
+sym	packages/core/lint/src/core/not-found-role.ts	notFoundRole	constant	export		
+sym	packages/core/lint/src/core/not-found-role.ts	takesNotFoundRole	function	private		
+file	packages/core/lint/src/core/origins.ts	
+sym	packages/core/lint/src/core/origins.ts	LintOriginGroup	interface	export		
+sym	packages/core/lint/src/core/origins.ts	lintGroupByOrigin	function	export		The entries that share each origin, in first-seen order.
+sym	packages/core/lint/src/core/origins.ts	lintNodeOf	function	export		The origin of the node that holds the key `origin` names (`/surfaces/app/routes/tasks/access` -> the route).
+sym	packages/core/lint/src/core/origins.ts	lintOriginKey	function	export		
+sym	packages/core/lint/src/core/origins.ts	lintOwnsOrigin	function	export		Whether the contract wrote the element: a core declaration has no file, a relay copy is linted by its own api.
+sym	packages/core/lint/src/core/origins.ts	lintRoutesNamed	function	export		`route 'a'` or `routes 'a', 'b'`, for a message.
+file	packages/core/lint/src/core/plugin.ts	
+sym	packages/core/lint/src/core/plugin.ts	LINT_RESERVED_RULE_IDS	constant	export		Ids the grammar table lists that no rule implements yet: the compiler refuses an unresolved output subject instead of writing `always: ab...
+sym	packages/core/lint/src/core/plugin.ts	seampactCorePlugin	constant	export		The core rules, in the order of the grammar table.
+file	packages/core/lint/src/core/redundant-maturity.ts	
+sym	packages/core/lint/src/core/redundant-maturity.ts	derivedLevel	function	private		The maturity an operation derives when it states none (grammar 10): its owning service's, else the api's.
+sym	packages/core/lint/src/core/redundant-maturity.ts	redundantMaturity	constant	export		
+file	packages/core/lint/src/core/subtree-exception.ts	
+sym	packages/core/lint/src/core/subtree-exception.ts	Exception	interface	private		
+sym	packages/core/lint/src/core/subtree-exception.ts	SURFACE_ROOT	constant	private		A surface root is `/surfaces/<name>`; the one place above a route an exception is meant for.
+sym	packages/core/lint/src/core/subtree-exception.ts	TREE_PREFIX	constant	private		The tree of grammar 08: an exception written elsewhere, as the api-wide `conventions.query.unknownKeys`, is a convention, not a node, so ...
+sym	packages/core/lint/src/core/subtree-exception.ts	exceptionsOf	function	private		
+sym	packages/core/lint/src/core/subtree-exception.ts	subtreeException	constant	export		
+file	packages/core/lint/src/core/unused-declaration.ts	
+sym	packages/core/lint/src/core/unused-declaration.ts	AUTHORED_LAYERS	constant	private		The layers the contract's authors own, less `shared`: the runner sees one api, and a shared file, like a pack, offers entries to every ap...
+sym	packages/core/lint/src/core/unused-declaration.ts	unusedDeclaration	constant	export		

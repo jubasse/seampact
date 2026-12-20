@@ -1,0 +1,40 @@
+dir	python/ninja/src/seampact/ninja		The Django Ninja target of seampact: the `seampact-ninja`...
+sub	python/ninja/src/seampact/ninja/runtime	The Ninja placement runtime the generated code imports (A...
+file	python/ninja/src/seampact/ninja/__init__.py	The Django Ninja target of seampact: the `seampact-ninja` generator and the runtime of the code it generates.
+file	python/ninja/src/seampact/ninja/generator.py	The `seampact-ninja` generator (ADR 0027 "Ninja"), the class the `seampact.generators` entry point names.
+sym	python/ninja/src/seampact/ninja/generator.py	DISTRIBUTION	variable	public		
+sym	python/ninja/src/seampact/ninja/generator.py	NinjaGenerator	class	public		
+sym	python/ninja/src/seampact/ninja/generator.py	TARGET	variable	public		
+sym	python/ninja/src/seampact/ninja/generator.py	_BOUNDARY_BASE	variable	protected		
+sym	python/ninja/src/seampact/ninja/generator.py	_HTTP_OPERATION	variable	protected		
+sym	python/ninja/src/seampact/ninja/generator.py	_NAMES_REGISTERED	variable	protected		
+sym	python/ninja/src/seampact/ninja/generator.py	_NINJA_DOCUMENT	variable	protected		
+file	python/ninja/src/seampact/ninja/options.py	The options and artefact switches of a ninja entry (ADR 0027 "Options and registration"): the Django targets'
+sym	python/ninja/src/seampact/ninja/options.py	NinjaOptions	class	public		
+sym	python/ninja/src/seampact/ninja/options.py	_INPUT_RULES	variable	protected		
+sym	python/ninja/src/seampact/ninja/options.py	_NATIVE_DOCS	variable	protected		
+sym	python/ninja/src/seampact/ninja/options.py	_RULES	variable	protected		
+sym	python/ninja/src/seampact/ninja/options.py	_VIEWS	variable	protected		
+sym	python/ninja/src/seampact/ninja/options.py	ninja_options	function	public		
+file	python/ninja/src/seampact/ninja/placement_module.py	The `ninja` module of an api's package (ADR 0027 "Ninja"): `GENERATED_BY`, the api's placement (each contract
+sym	python/ninja/src/seampact/ninja/placement_module.py	_ABC	variable	protected		
+sym	python/ninja/src/seampact/ninja/placement_module.py	_BIND_DOC	variable	protected		
+sym	python/ninja/src/seampact/ninja/placement_module.py	_CALL_PREFIX	variable	protected		Each operation's handler call and view: no module alias starts so, whatever the operation's name.
+sym	python/ninja/src/seampact/ninja/placement_module.py	_CONTRACT_MODULE	variable	protected		
+sym	python/ninja/src/seampact/ninja/placement_module.py	_HOOKS	variable	protected		
+sym	python/ninja/src/seampact/ninja/placement_module.py	_HTTP	variable	protected		
+sym	python/ninja/src/seampact/ninja/placement_module.py	_NINJA	variable	protected		
+sym	python/ninja/src/seampact/ninja/placement_module.py	_RUNTIME	variable	protected		
+sym	python/ninja/src/seampact/ninja/placement_module.py	_SCHEMAS_MODULE	variable	protected		
+sym	python/ninja/src/seampact/ninja/placement_module.py	_VIEW_PREFIX	variable	protected		
+sym	python/ninja/src/seampact/ninja/placement_module.py	_add_operation	function	protected	2	One `add_operation` call, split as ruff splits it.
+sym	python/ninja/src/seampact/ninja/placement_module.py	_bind	function	protected	2	
+sym	python/ninja/src/seampact/ninja/placement_module.py	_handler_call	function	protected	2	A sync call narrows the method's result itself: the checkers cannot infer the result union through a generic
+sym	python/ninja/src/seampact/ninja/placement_module.py	_handler_factories	function	protected	2	
+sym	python/ninja/src/seampact/ninja/placement_module.py	_native_docs	function	protected	2	With `nativeDocs`, seampact's operation objects for Ninja's document, read from the generated file.
+sym	python/ninja/src/seampact/ninja/placement_module.py	_placement	function	protected	2	
+sym	python/ninja/src/seampact/ninja/placement_module.py	_view	function	protected	2	Ninja reads one `str` parameter per placeholder, which it cannot refuse; the view leaves them to the boundary's
+sym	python/ninja/src/seampact/ninja/placement_module.py	placement_module	function	public		
+sym	python/ninja/src/seampact/ninja/placement_module.py	router_path	function	public		The route's path below the router's prefix, which with the URLconf's prefix makes `mount`.
+file	python/ninja/src/seampact/ninja/views_mode.py	The target option `views`, which the generator reads and the runtime runs; kept apart from the runtime so the
+sym	python/ninja/src/seampact/ninja/views_mode.py	ViewsMode	class	public		The target option `views`: plain views, or `async def` views Django runs natively under ASGI.

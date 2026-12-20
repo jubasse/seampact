@@ -1,0 +1,8 @@
+dir	crates/family-node-server/src/route_entry		
+file	crates/family-node-server/src/route_entry/tests.rs	The route table entries of an operation on the reference contract with one edit each.
+sym	crates/family-node-server/src/route_entry/tests.rs	cookie_name	function	private	2	
+sym	crates/family-node-server/src/route_entry/tests.rs	edit_operation	function	private		
+sym	crates/family-node-server/src/route_entry/tests.rs	edited	function	private		
+sym	crates/family-node-server/src/route_entry/tests.rs	location_of	function	private		
+sym	crates/family-node-server/src/route_entry/tests.rs	operation	function	private	2	
+sym	crates/family-node-server/src/route_entry/tests.rs	with_version	function	private		

@@ -1,0 +1,20 @@
+dir	scripts/consumers/targets/laravel-spatie/suite		
+file	scripts/consumers/targets/laravel-spatie/suite/spatie-adapter.suite.ts	The conformance of `seampact/laravel-spatie` on a generated Laravel server (CHK-097): the permission team is the channel of the route, so...
+sym	scripts/consumers/targets/laravel-spatie/suite/spatie-adapter.suite.ts	CHANNEL_WITHOUT_GRANTS	constant	private		
+sym	scripts/consumers/targets/laravel-spatie/suite/spatie-adapter.suite.ts	CHANNEL_WITH_GRANTS	constant	private		
+sym	scripts/consumers/targets/laravel-spatie/suite/spatie-adapter.suite.ts	FORBIDDEN_CODE	constant	private		
+sym	scripts/consumers/targets/laravel-spatie/suite/spatie-adapter.suite.ts	Grant	interface	private		
+sym	scripts/consumers/targets/laravel-spatie/suite/spatie-adapter.suite.ts	OTHER_CHANNEL_WITH_UPDATE	constant	private		
+sym	scripts/consumers/targets/laravel-spatie/suite/spatie-adapter.suite.ts	SEED_PATH	constant	private		
+sym	scripts/consumers/targets/laravel-spatie/suite/spatie-adapter.suite.ts	SUITE_TIMEOUT_MS	constant	private		
+sym	scripts/consumers/targets/laravel-spatie/suite/spatie-adapter.suite.ts	TASK_ID	constant	private		
+sym	scripts/consumers/targets/laravel-spatie/suite/spatie-adapter.suite.ts	appDirectory	constant	private		
+sym	scripts/consumers/targets/laravel-spatie/suite/spatie-adapter.suite.ts	credentials	constant	private		
+sym	scripts/consumers/targets/laravel-spatie/suite/spatie-adapter.suite.ts	grantOf	function	private		
+sym	scripts/consumers/targets/laravel-spatie/suite/spatie-adapter.suite.ts	running	variable	private		
+sym	scripts/consumers/targets/laravel-spatie/suite/spatie-adapter.suite.ts	search	function	private		
+sym	scripts/consumers/targets/laravel-spatie/suite/spatie-adapter.suite.ts	seed	function	private	2	
+sym	scripts/consumers/targets/laravel-spatie/suite/spatie-adapter.suite.ts	signedIn	function	private		
+sym	scripts/consumers/targets/laravel-spatie/suite/spatie-adapter.suite.ts	update	function	private		
+sym	scripts/consumers/targets/laravel-spatie/suite/spatie-adapter.suite.ts	url	function	private		
+file	scripts/consumers/targets/laravel-spatie/suite/vitest.config.ts	Runs the spatie adapter's conformance against the assembled Laravel spatie consumer; never part of the repository's own test run.

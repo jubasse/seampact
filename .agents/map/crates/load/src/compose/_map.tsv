@@ -1,0 +1,27 @@
+dir	crates/load/src/compose		
+file	crates/load/src/compose/tests.rs	
+sym	crates/load/src/compose/tests.rs	LONG_CHAIN	constant	private		
+sym	crates/load/src/compose/tests.rs	Load	struct	private		One load: the file table, the reporter and the budget every merge shares.
+sym	crates/load/src/compose/tests.rs	Load.bare_layer	method	private		A layer that has no positions: only its file.
+sym	crates/load/src/compose/tests.rs	Load.layer	method	private	2	A layer build whose tree is `tree_json` and whose pointers are written where the needles of `text` are.
+sym	crates/load/src/compose/tests.rs	Load.merge	method	private	2	
+sym	crates/load/src/compose/tests.rs	Load.new	method	private	3	
+sym	crates/load/src/compose/tests.rs	Load.nowhere	method	private	3	
+sym	crates/load/src/compose/tests.rs	Load.only_diagnostic	method	private		
+sym	crates/load/src/compose/tests.rs	Load.place	method	private		`file:line:column` of an origin.
+sym	crates/load/src/compose/tests.rs	Load.rules	method	private		
+sym	crates/load/src/compose/tests.rs	Load.spend_text	method	private		Leaves `left` characters of text in the budget.
+sym	crates/load/src/compose/tests.rs	Load.spend_work	method	private		Leaves `left` units of work in the budget.
+sym	crates/load/src/compose/tests.rs	api	function	private		
+sym	crates/load/src/compose/tests.rs	at	function	private		The span of the first `needle` in `text`.
+sym	crates/load/src/compose/tests.rs	base	function	private		
+sym	crates/load/src/compose/tests.rs	json	function	private		
+sym	crates/load/src/compose/tests.rs	layer_of	function	private		
+sym	crates/load/src/compose/tests.rs	nested_arrays	function	private		
+sym	crates/load/src/compose/tests.rs	nested_objects	function	private		
+sym	crates/load/src/compose/tests.rs	number	function	private		
+sym	crates/load/src/compose/tests.rs	pack	function	private		
+sym	crates/load/src/compose/tests.rs	shared	function	private		
+sym	crates/load/src/compose/tests.rs	tree	function	private		
+sym	crates/load/src/compose/tests.rs	work_of_merging	function	private		The units of work merging one layer with `tree_json` costs: the least a budget must have left.
+sym	crates/load/src/compose/tests.rs	written	function	private		A tree as `JSON.stringify` writes it, members in their own order.

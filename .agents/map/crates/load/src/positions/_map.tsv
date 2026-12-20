@@ -1,0 +1,160 @@
+dir	crates/load/src/positions		
+file	crates/load/src/positions/condition.rs	Whether the `if` of a schema holds for the mapping or the list being read.
+sym	crates/load/src/positions/condition.rs	Container	enum	pub(super)		The value holding the child a condition is asked about.
+sym	crates/load/src/positions/condition.rs	Container.type_name	method	private		
+sym	crates/load/src/positions/condition.rs	MapView	interface	pub		What a mapping being read says about itself, to choose among conditional branches.
+sym	crates/load/src/positions/condition.rs	MapView.has	method	public	2	Whether the mapping has the key.
+sym	crates/load/src/positions/condition.rs	MapView.open	method	public		True when the mapping may hold more keys than it shows (`$include`, or it is itself an included file's part): a key not seen is then not ...
+sym	crates/load/src/positions/condition.rs	MapView.scalar	method	public	3	The resolved value of a key the mapping has.
+sym	crates/load/src/positions/condition.rs	ScalarRead	enum	pub		What a scalar key of a mapping being read holds.
+sym	crates/load/src/positions/condition.rs	and	function	private		Conditions that all hold: false when one is false, true when all are, else unknown.
+sym	crates/load/src/positions/condition.rs	combination_holds	function	private	2	`anyOf` is true when a member is, false when all are false; `allOf` is the conjunction.
+sym	crates/load/src/positions/condition.rs	holds	function	pub(super)	5	Whether a condition (an `if`) holds for the value holding the child: `Some` when it can be told, `None` when it cannot.
+sym	crates/load/src/positions/condition.rs	names_include	function	private	2	Whether `container` is among the type names a `type` keyword gives, as a name or a list.
+sym	crates/load/src/positions/condition.rs	only_const	function	private	2	The `const` of a node that holds nothing else.
+sym	crates/load/src/positions/condition.rs	properties_hold	function	private	2	`properties` of a condition: each key the view has must hold the `const` the condition gives.
+sym	crates/load/src/positions/condition.rs	property_holds	function	private	2	A key the view has against a `{ const: ...
+sym	crates/load/src/positions/condition.rs	required_hold	function	private	2	`required`: true when the view has every key, false when it lacks one it cannot get later.
+sym	crates/load/src/positions/condition.rs	strictly_equals	function	private	2	
+file	crates/load/src/positions/keywords.rs	The schema keywords the position reading models, and those it ignores on purpose.
+sym	crates/load/src/positions/keywords.rs	IGNORED_KEYWORDS	constant	pub		The schema keywords the reading ignores on purpose: annotations, and value constraints that neither lead to another node nor change a sca...
+sym	crates/load/src/positions/keywords.rs	POSITION_KEYWORDS	constant	pub		The schema keywords the reading models.
+file	crates/load/src/positions/leaves.rs	Every schema node a node stands for once references and combinators are opened.
+sym	crates/load/src/positions/leaves.rs	Refinement	struct	pub(super)		The branches a mapping's keys decide while its leaves are collected.
+sym	crates/load/src/positions/leaves.rs	Refinement.new	method	pub(super)		A refinement by `view`, with nothing decided yet.
+sym	crates/load/src/positions/leaves.rs	choice_of	function	private	2	The branch the mapping's keys choose at the `if` of `node`, recorded in the refinement.
+sym	crates/load/src/positions/leaves.rs	leaves	function	pub(super)	2	Every node `node` stands for once references and combinators are opened, in the order met.
+file	crates/load/src/positions/position.rs	Where the authoring schemas expect which type, and where they expect any value.
+sym	crates/load/src/positions/position.rs	ITEM_SLOT	constant	private		The slot of the position of every list index.
+sym	crates/load/src/positions/position.rs	KIND_COMBINATORS	constant	private		The keywords a position is searched through for the file it stands for.
+sym	crates/load/src/positions/position.rs	OTHER_SLOT	constant	private		The slot shared by every key no schema mentions: a catalogue of many names costs one lookup.
+sym	crates/load/src/positions/position.rs	Position	struct	pub		One position of the schemas: a schema node reached from a file's root, one key or index at a time.
+sym	crates/load/src/positions/position.rs	Position.eq	method	public		
+sym	crates/load/src/positions/position.rs	Position.is_data	method	pub		Whether the position is a data position, where anything below is data.
+sym	crates/load/src/positions/position.rs	Position.types	method	pub	3	What the position accepts, `None` when it cannot say.
+sym	crates/load/src/positions/position.rs	PositionNode	struct	private	2	
+sym	crates/load/src/positions/position.rs	Positions	struct	pub		The interpreter of the authoring schemas: the schema files, and every position learnt so far.
+sym	crates/load/src/positions/position.rs	Positions.admits_integer	method	pub		Whether the position's integer form takes `n`: some node of the position that types an integer bounds it with `minimum`, `maximum` or the...
+sym	crates/load/src/positions/position.rs	Positions.build_position	method	private	2	
+sym	crates/load/src/positions/position.rs	Positions.entry_root_position	method	pub		The root of an entry file whose kind its own keys do not tell (its `$include` brings them): the workspace and the api root schemas as alt...
+sym	crates/load/src/positions/position.rs	Positions.expected_keys	method	pub		The keys a mapping at this position may hold (its `properties`, `$include` apart), sorted; empty when it names none (`expectedKeys`).
+sym	crates/load/src/positions/position.rs	Positions.leaf_set_of	method	private		The nodes a position stands for once references and combinators are opened (`leafSetOf`).
+sym	crates/load/src/positions/position.rs	Positions.mentions	method	private	3	Whether some node of `from` names `segment` as a property, or holds patterns (`mentions`).
+sym	crates/load/src/positions/position.rs	Positions.new	method	pub		Reads the embedded authoring schemas.
+sym	crates/load/src/positions/position.rs	Positions.new_position	method	private		
+sym	crates/load/src/positions/position.rs	Positions.position	method	private	18	The position a step leads to: `None` when it constrains nothing or allows no child (`position`).
+sym	crates/load/src/positions/position.rs	Positions.position_at	method	pub		The position of a pointer given as unescaped segments (a list index is a decimal segment), read from the root of a file kind (`positionAt`).
+sym	crates/load/src/positions/position.rs	Positions.position_fragment_kind	method	pub		The authoring file a mapping at `position` is, read from the schemas: the one file whose root the position reaches through `$ref` and com...
+sym	crates/load/src/positions/position.rs	Positions.position_of	method	pub		The position of one schema, read as the root of a document; `None` when `schema` is no object (`positionOf`).
+sym	crates/load/src/positions/position.rs	Positions.refine_position	method	pub		The position for a mapping whose keys are known: conditional branches its keys decide are chosen (a node with `method` is a route, so the...
+sym	crates/load/src/positions/position.rs	Positions.root_position	method	pub		The position of a file's root, one per kind: what is learnt below it is kept (`rootPosition`).
+sym	crates/load/src/positions/position.rs	Positions.step_position	method	pub		The position of a key or a list index of `from`; `None` when the schemas say nothing about it (`stepPosition`).
+sym	crates/load/src/positions/position.rs	expected_types	function	pub		What the position accepts, written for a message: `a string`, `an integer`; sorted by type name.
+sym	crates/load/src/positions/position.rs	is_data	function	private	5	A data position is one the grammar marks; joined nodes are data when a constraint that holds marks it, or when every alternative does (`i...
+sym	crates/load/src/positions/position.rs	refuses_scalar	function	pub		True when a scalar of this type is a type the position does not accept (`refusesScalar`).
+sym	crates/load/src/positions/position.rs	schema_file_kind	function	private	2	The file kind a layer kind is read as: the name of its authoring schema file.
+sym	crates/load/src/positions/position.rs	types_integer	function	private	2	Whether the node's `type` is `integer`, or a list that holds it.
+sym	crates/load/src/positions/position.rs	within_bounds	function	private	2	Whether `n` is within every bound the node states.
+file	crates/load/src/positions/scalar_type.rs	The YAML type of a resolved scalar, the vocabulary of a position's types.
+sym	crates/load/src/positions/scalar_type.rs	ScalarType	enum	pub		The type of a scalar a mapping holds.
+sym	crates/load/src/positions/scalar_type.rs	ScalarType.type_name	method	pub(super)		The schema type the scalar type stands for.
+sym	crates/load/src/positions/scalar_type.rs	scalar_type	function	pub		The type of a resolved scalar, `None` for a mapping or a list (`scalarType`).
+file	crates/load/src/positions/schema_files.rs	The embedded authoring schema files as nodes: references, file roots and compiled patterns.
+sym	crates/load/src/positions/schema_files.rs	INCLUDED_NODE_FILE	constant	private		The file kind `INCLUDED_NODE_REFERENCE` is written in, and the kind it stands for.
+sym	crates/load/src/positions/schema_files.rs	INCLUDED_NODE_REFERENCE	constant	private		The reference to the node an include brings: it lists the keys of every node kind with no constraint, for an editor, and is read through ...
+sym	crates/load/src/positions/schema_files.rs	PATTERN_FLAGS	constant	private		The flags every pattern of a schema is compiled with: JSON Schema patterns are ECMAScript regular expressions read in Unicode mode, as `n...
+sym	crates/load/src/positions/schema_files.rs	SchemaFiles	struct	pub(super)		The authoring schema files, parsed once, with what the reading needs from them.
+sym	crates/load/src/positions/schema_files.rs	SchemaFiles.compile_pattern	method	private	2	
+sym	crates/load/src/positions/schema_files.rs	SchemaFiles.compile_patterns	method	pub(super)	2	Compiles the `patternProperties` patterns of `root` and of every schema below it.
+sym	crates/load/src/positions/schema_files.rs	SchemaFiles.document	method	pub(super)		The root node of the file of kind `kind` (`schemaFiles()[kind]`).
+sym	crates/load/src/positions/schema_files.rs	SchemaFiles.file_root_kind	method	pub(super)		The file kind `node` stands for the whole of, when it is the root of a file.
+sym	crates/load/src/positions/schema_files.rs	SchemaFiles.file_roots_of	method	private	2	The nodes that stand for a whole authoring file: its root, and the definition its root references (`node.schema.json` is the `surfaceChil...
+sym	crates/load/src/positions/schema_files.rs	SchemaFiles.is_included_node	method	pub(super)		Whether `node` is the node an include brings (`isIncludedNode`).
+sym	crates/load/src/positions/schema_files.rs	SchemaFiles.load	method	pub(super)		Parses the embedded schema files and compiles their patterns.
+sym	crates/load/src/positions/schema_files.rs	SchemaFiles.matches_pattern	method	pub(super)		Whether `pattern`, a `patternProperties` key, matches somewhere in `text` (`patternOf(pattern).test(text)`).
+sym	crates/load/src/positions/schema_files.rs	SchemaFiles.referenced	method	pub(super)	2	The node the `$ref` of `node` names (`referenced`).
+sym	crates/load/src/positions/schema_files.rs	SchemaFiles.resolve_reference	method	pub(super)	2	The node a `$ref` written in file `from` names, `None` when it names no node (`resolveRef`): an unknown file, a missing member, or a targ...
+file	crates/load/src/positions/schema_node.rs	A JSON Schema document as nodes with an identity: the shape the position reading walks.
+sym	crates/load/src/positions/schema_node.rs	COMMON_FILE	constant	pub(super)		The file a node belongs to when it was not read from an authoring schema file: a schema given to the reading directly, or a node the read...
+sym	crates/load/src/positions/schema_node.rs	NodeData	struct	private	2	
+sym	crates/load/src/positions/schema_node.rs	SCHEMA_KEYWORDS	constant	private		The keywords whose value is one schema.
+sym	crates/load/src/positions/schema_node.rs	SCHEMA_LIST_KEYWORDS	constant	private		The keywords whose value lists schemas.
+sym	crates/load/src/positions/schema_node.rs	SCHEMA_MAP_KEYWORDS	constant	private		The keywords whose value maps names to schemas.
+sym	crates/load/src/positions/schema_node.rs	SchemaNode	struct	pub(super)	3	One object of a schema document, compared and hashed by identity as a JavaScript object is.
+sym	crates/load/src/positions/schema_node.rs	SchemaNode.eq	method	public		
+sym	crates/load/src/positions/schema_node.rs	SchemaNode.file	method	pub(super)	14	The file the node was read from (`fileOf`).
+sym	crates/load/src/positions/schema_node.rs	SchemaNode.fmt	method	public	3	Names the members only: a node of the authoring schemas holds a whole document.
+sym	crates/load/src/positions/schema_node.rs	SchemaNode.from_object	method	pub(super)		The node a JSON object is, with every object below it a node of `file`.
+sym	crates/load/src/positions/schema_node.rs	SchemaNode.hash	method	public	2	
+sym	crates/load/src/positions/schema_node.rs	SchemaNode.is_conflict	method	pub(super)		Whether the node is a conflict marker (`not: {}`): the key may not appear in this case, whatever its type (`isConflict`).
+sym	crates/load/src/positions/schema_node.rs	SchemaNode.list_member	method	pub(super)		The member `key` when it is a list.
+sym	crates/load/src/positions/schema_node.rs	SchemaNode.member	method	pub(super)	3	The member `key`, when the node has it as its own.
+sym	crates/load/src/positions/schema_node.rs	SchemaNode.members	method	pub(super)	9	The members in the order of the document.
+sym	crates/load/src/positions/schema_node.rs	SchemaNode.new	method	pub(super)		A node of `file` holding `members`.
+sym	crates/load/src/positions/schema_node.rs	SchemaNode.node_member	method	pub(super)		The member `key` when it is a schema node (`isSchema(node[key])`).
+sym	crates/load/src/positions/schema_node.rs	SchemaNode.number_member	method	pub(super)		The member `key` when it is a number, as the `f64` JavaScript holds.
+sym	crates/load/src/positions/schema_node.rs	SchemaNode.schema_children	method	private	2	
+sym	crates/load/src/positions/schema_node.rs	SchemaNode.string_member	method	pub(super)		The member `key` when it is a string.
+sym	crates/load/src/positions/schema_node.rs	SchemaNode.subschemas	method	pub(super)	2	The schema nodes the member `key` holds: its list members, or the node itself (`subschemas`).
+sym	crates/load/src/positions/schema_node.rs	SchemaNode.visit_schemas	method	pub(super)		Calls `visit` on this node and on every schema below it, at the places a schema stands.
+sym	crates/load/src/positions/schema_node.rs	SchemaNode.with_member	method	pub(super)		A node of the common file holding one member: how the reading joins nodes it combined.
+sym	crates/load/src/positions/schema_node.rs	SchemaValue	enum	pub(super)		A JSON value inside a schema document; an object is a [`SchemaNode`], which has an identity.
+sym	crates/load/src/positions/schema_node.rs	SchemaValue.as_node	method	pub(super)	5	The node when the value is an object: a schema is no list and no scalar (`isSchema`).
+sym	crates/load/src/positions/schema_node.rs	SchemaValue.from_json	method	pub(super)	2	The value of a parsed JSON document, every object below it a node of `file`.
+file	crates/load/src/positions/step.rs	What a schema node says about one child: a key of a mapping or an index of a list.
+sym	crates/load/src/positions/step.rs	Step	enum	pub(super)		What a node says about one child: a schema node, no constraint at all, or no child possible.
+sym	crates/load/src/positions/step.rs	StepKind	enum	pub		How a child is reached from a position.
+sym	crates/load/src/positions/step.rs	StepKind.container	method	private		
+sym	crates/load/src/positions/step.rs	StepKind.type_name	method	private		
+sym	crates/load/src/positions/step.rs	StepRequest	struct	private	2	The child being looked for, and the branches already chosen.
+sym	crates/load/src/positions/step.rs	all_of_steps	function	private		Constraints that all hold: a child impossible in one is impossible; no constraint adds nothing.
+sym	crates/load/src/positions/step.rs	any_of_steps	function	private		Alternatives: an impossible one is dropped; one that constrains nothing frees the child.
+sym	crates/load/src/positions/step.rs	branch_step	function	private	3	The step of a `then` or `else` branch; a missing branch constrains nothing.
+sym	crates/load/src/positions/step.rs	join_nodes	function	private	3	One node as it is, several as a node combining them under `keyword`.
+sym	crates/load/src/positions/step.rs	own_step	function	private		The node's own keywords for the child (`ownStep`).
+sym	crates/load/src/positions/step.rs	step_node	function	pub(super)		What `node` says about the child `segment`, by the branches `choices` took.
+sym	crates/load/src/positions/step.rs	step_of	function	private	5	What a schema value says about the child it holds: `false` and a conflict marker (`not: {}`, the key may not appear in this case) forbid ...
+sym	crates/load/src/positions/step.rs	step_through_combinators	function	private	2	The node's own step joined with those of its `$ref`, `allOf`, `anyOf`, `oneOf` and `if`.
+sym	crates/load/src/positions/step.rs	step_unless_stepping	function	private	2	[`step_node`] that answers `Free` for a node it is already stepping through: a reference cycle constrains nothing more on its second visit.
+sym	crates/load/src/positions/step.rs	steps_of_members	function	private	2	
+file	crates/load/src/positions/tests.rs	
+sym	crates/load/src/positions/tests.rs	GET	variable	private		
+sym	crates/load/src/positions/tests.rs	Keys	struct	private		
+sym	crates/load/src/positions/tests.rs	Keys.has	method	public	2	
+sym	crates/load/src/positions/tests.rs	Keys.open	method	public	4	
+sym	crates/load/src/positions/tests.rs	Keys.scalar	method	public	2	
+sym	crates/load/src/positions/tests.rs	alternatives	module	private		
+sym	crates/load/src/positions/tests.rs	at	function	private		
+sym	crates/load/src/positions/tests.rs	closed	function	private		
+sym	crates/load/src/positions/tests.rs	condition	function	private	4	
+sym	crates/load/src/positions/tests.rs	constraints_that_hold_together	module	private		
+sym	crates/load/src/positions/tests.rs	data_positions	module	private		
+sym	crates/load/src/positions/tests.rs	javascript_semantics	module	private		
+sym	crates/load/src/positions/tests.rs	key_of	function	private		The position of `key` below the root of `schema`, read as the document root.
+sym	crates/load/src/positions/tests.rs	keyword_accounting	module	private		
+sym	crates/load/src/positions/tests.rs	keywords_used_by_the_authoring_schemas	function	private		
+sym	crates/load/src/positions/tests.rs	node_of	function	private	2	
+sym	crates/load/src/positions/tests.rs	real_schemas	module	private		
+sym	crates/load/src/positions/tests.rs	refined_x	function	private		
+sym	crates/load/src/positions/tests.rs	refinement	module	private		
+sym	crates/load/src/positions/tests.rs	route_or_collection	function	private		
+sym	crates/load/src/positions/tests.rs	schema	function	private		
+sym	crates/load/src/positions/tests.rs	set	function	private		
+sym	crates/load/src/positions/tests.rs	type_names	function	private		
+sym	crates/load/src/positions/tests.rs	types	module	private	4	
+sym	crates/load/src/positions/tests.rs	when	function	private		`if`, `then` and `else` with only the branches given.
+file	crates/load/src/positions/types.rs	The types a schema node accepts, and how nodes combine them.
+sym	crates/load/src/positions/types.rs	TypeName	enum	pub		A JSON Schema type name.
+sym	crates/load/src/positions/types.rs	TypeName.from_keyword	method	pub(super)		The type a schema `type` keyword names, when it is one of the seven (`TYPE_NAMES`).
+sym	crates/load/src/positions/types.rs	TypeName.words	method	pub(super)		The type as a message says it: `a string`, `an integer`, `a mapping`.
+sym	crates/load/src/positions/types.rs	TypeSet	typedef	pub		The types a node accepts, sorted by name.
+sym	crates/load/src/positions/types.rs	branch_types	function	private	2	The types of a `then` or `else` branch; `None` for a missing branch, which accepts anything.
+sym	crates/load/src/positions/types.rs	intersect	function	pub(super)	2	The types two constraints that both hold leave (`intersect`).
+sym	crates/load/src/positions/types.rs	is_integer_with_number	function	private	2	
+sym	crates/load/src/positions/types.rs	keyword_types	function	private	2	The types the `type` keyword states: one name, or the names of a list that are known.
+sym	crates/load/src/positions/types.rs	number_type	function	pub(super)		The type of a JSON number: an integer when `Number.isInteger` holds, else a number.
+sym	crates/load/src/positions/types.rs	stated_types	function	private	2	
+sym	crates/load/src/positions/types.rs	types_of	function	pub(super)		What one node accepts: its own `type`, `enum` and `const`, its `$ref`, every `allOf` member (all must hold), the union of `anyOf` and `on...
+sym	crates/load/src/positions/types.rs	types_of_unless_visiting	function	private	2	[`types_of`] that answers `None` for a node it is already reading: a reference cycle.
+sym	crates/load/src/positions/types.rs	union	function	private		The types of several alternatives together: none as soon as one states no type.
+sym	crates/load/src/positions/types.rs	value_type	function	private		The type of a value written in a schema, for `enum` and `const` (`valueType`).

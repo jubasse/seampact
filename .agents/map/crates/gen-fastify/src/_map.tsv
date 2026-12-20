@@ -1,0 +1,27 @@
+dir	crates/gen-fastify/src		The `fastify` target: the `fastify` module of each api, t...
+sub	crates/gen-fastify/src/ajv	
+file	crates/gen-fastify/src/ajv.rs	The Ajv validators the Fastify target writes itself when its entry gives no `validators` link: the JSON Schema rendered from the shared v...
+sym	crates/gen-fastify/src/ajv.rs	json_schema	module	private		
+sym	crates/gen-fastify/src/ajv.rs	own_validators	module	private		
+sym	crates/gen-fastify/src/ajv.rs	support	module	private		
+file	crates/gen-fastify/src/fastify_docs_module.rs	The `fastify-docs` module of one api: the operations and components of seampact's document, and the `transformObject` for `@fastify/swagg...
+sym	crates/gen-fastify/src/fastify_docs_module.rs	FASTIFY_DOCS_MODULE	constant	pub		The module name of the api's docs module, re-exported by the index.
+sym	crates/gen-fastify/src/fastify_docs_module.rs	base_path_wildcards	function	private		The wildcard routes of the base paths, which the boundary registers to answer any method below a base path.
+sym	crates/gen-fastify/src/fastify_docs_module.rs	fastify_docs_module_source	function	pub		The source of the `fastify-docs` module.
+sym	crates/gen-fastify/src/fastify_docs_module.rs	generated_route_path	function	private		The path as the Fastify route registers it: each `{name}` placeholder becomes `{p<position>}`, counted from 1.
+sym	crates/gen-fastify/src/fastify_docs_module.rs	placeholder_name	function	private	2	The generated name of the placeholder at `position`.
+file	crates/gen-fastify/src/fastify_module.rs	The `fastify` module of one api: the plugin built from its route table and handler bindings, and the fixed exports of the Fastify placeme...
+sym	crates/gen-fastify/src/fastify_module.rs	FASTIFY_MODULE	constant	pub		The module name of the api's framework module.
+sym	crates/gen-fastify/src/fastify_module.rs	FASTIFY_ROUTER_SYNTAX	variable	private		find-my-way reads a param up to the next `/`, so a segment that mixes a placeholder with literal text is read as one param.
+sym	crates/gen-fastify/src/fastify_module.rs	fastify_module_source	function	pub		The source of the `fastify` module; pushes the refusals of the paths and handler names.
+file	crates/gen-fastify/src/lib.rs	The `fastify` target: the `fastify` module of each api, the plugin built from its route table over the Fastify placement of the Node serv...
+sym	crates/gen-fastify/src/lib.rs	ajv	module	private		
+sym	crates/gen-fastify/src/lib.rs	fastify_docs_module	module	private		
+sym	crates/gen-fastify/src/lib.rs	fastify_module	module	private		
+sym	crates/gen-fastify/src/lib.rs	target	module	private	2	
+file	crates/gen-fastify/src/target.rs	The `fastify` target as the registry holds it: its framework row over the Node server adapter.
+sym	crates/gen-fastify/src/target.rs	AJV_LIBRARY	constant	private		The library of the validators the target writes itself, as the compatibility data records it.
+sym	crates/gen-fastify/src/target.rs	FASTIFY	variable	pub		The Fastify target, the instance the registry holds.
+sym	crates/gen-fastify/src/target.rs	FASTIFY_CONSUMES	constant	private		The operation types are read from a `types` link; the `validators` link may be left out, and the target then writes Ajv validators itself.
+sym	crates/gen-fastify/src/target.rs	FASTIFY_FRAMEWORK	variable	pub		The Fastify framework: it compresses its own replies, writes Ajv validators when the entry gives no `validators` link, and writes the doc...
+sym	crates/gen-fastify/src/target.rs	FASTIFY_ROW	constant	private		

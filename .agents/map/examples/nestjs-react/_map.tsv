@@ -1,0 +1,8 @@
+dir	examples/nestjs-react	seampact-example-nestjs-react	contract/api.yaml describes a small notes api.
+sub	examples/nestjs-react/scripts	
+sub	examples/nestjs-react/src/server	
+sub	examples/nestjs-react/src/web	
+file	examples/nestjs-react/README.md	contract/api.yaml describes a small notes api.
+doc	examples/nestjs-react/README.md	#	NestJS and React from one contract		
+file	examples/nestjs-react/vite.config.ts	
+sym	examples/nestjs-react/vite.config.ts	API_URL_VARIABLE	constant	private		

@@ -1,0 +1,159 @@
+dir	scripts/release/jvm		The JVM side of release.yml: staging the Maven Central an...
+file	scripts/release/jvm/README.md	The JVM side of release.yml: staging the Maven Central and Gradle Plugin Portal bundles, their local check and manifest, the Central bund...
+file	scripts/release/jvm/build-plugin.sh	Builds the files of the Gradle plugin's publications, with the pin of <assets-dir>/SHA256SUMS and the flags stage.sh builds them with, so...
+file	scripts/release/jvm/bundle-layout.ts	The local check of a JVM staging bundle against what Maven Central validates, run before the manifest is written: exactly the expected co...
+sym	scripts/release/jvm/bundle-layout.ts	BundleSignatures	alias	export		Whether each file of the bundle has its signature beside it, or none has one yet.
+sym	scripts/release/jvm/bundle-layout.ts	CHECKSUMS	constant	private		
+sym	scripts/release/jvm/bundle-layout.ts	COMPILER_EXTENSION	constant	private		
+sym	scripts/release/jvm/bundle-layout.ts	DERIVED_SUFFIXES	constant	private		
+sym	scripts/release/jvm/bundle-layout.ts	REQUIRED_CHECKSUMS	constant	private		The digests Central requires beside each file, and the ones it accepts besides.
+sym	scripts/release/jvm/bundle-layout.ts	SIGNATURE_SUFFIX	constant	export		
+sym	scripts/release/jvm/bundle-layout.ts	SUMS_LINE	constant	private		
+sym	scripts/release/jvm/bundle-layout.ts	StagedArtefact	interface	private		
+sym	scripts/release/jvm/bundle-layout.ts	artefactProblems	function	private	2	
+sym	scripts/release/jvm/bundle-layout.ts	block	function	export	14	The trimmed text inside the first `<tag>` of the text, empty when it has none.
+sym	scripts/release/jvm/bundle-layout.ts	bundleLayoutProblems	function	export		Every way the bundle differs from what Central accepts for the expected release; empty when it matches.
+sym	scripts/release/jvm/bundle-layout.ts	compilerProblems	function	private	2	
+sym	scripts/release/jvm/bundle-layout.ts	derivedFileProblems	function	private	2	
+sym	scripts/release/jvm/bundle-layout.ts	isDerivedFile	function	export		A signature or a digest of the file beside it, which is not signed itself.
+sym	scripts/release/jvm/bundle-layout.ts	parsedReleaseSums	function	export		The SHA-256 per release asset of a `SHA256SUMS` text.
+sym	scripts/release/jvm/bundle-layout.ts	pomProblems	function	private	2	The POM fields Central requires.
+sym	scripts/release/jvm/bundle-layout.ts	withoutBlocks	function	private	2	
+file	scripts/release/jvm/bundle-manifest.ts	The manifest of a JVM staging bundle: the path and SHA-256 of every file of a Maven repository directory, written by build-jvm once the b...
+sym	scripts/release/jvm/bundle-manifest.ts	BundleManifestEntry	interface	export		
+sym	scripts/release/jvm/bundle-manifest.ts	bundleManifest	function	export		
+sym	scripts/release/jvm/bundle-manifest.ts	checkBundleAgainstManifest	function	export		Checks that the directory holds exactly the files of the manifest, each with its hash; throws a `ReleaseError` naming every problem.
+sym	scripts/release/jvm/bundle-manifest.ts	parsedBundleManifest	function	export		
+sym	scripts/release/jvm/bundle-manifest.ts	repositoryFiles	function	export		Every file under the directory, as `/`-separated paths relative to it, sorted.
+sym	scripts/release/jvm/bundle-manifest.ts	sha256Of	function	export		
+file	scripts/release/jvm/bundle-signatures.ts	The signatures of a JVM staging bundle: publish-maven-central signs the unsigned bundle build-jvm checked, once the release is approved, ...
+sym	scripts/release/jvm/bundle-signatures.ts	FINGERPRINT_FIELD	constant	private		
+sym	scripts/release/jvm/bundle-signatures.ts	FINGERPRINT_RECORD	constant	private		
+sym	scripts/release/jvm/bundle-signatures.ts	KEYSERVER_TIMEOUT_MILLISECONDS	constant	private		
+sym	scripts/release/jvm/bundle-signatures.ts	PUBLIC_KEY_BLOCK	constant	private		
+sym	scripts/release/jvm/bundle-signatures.ts	SigningKey	interface	export		The release key: its ASCII-armoured secret key and its passphrase, empty for a key without one.
+sym	scripts/release/jvm/bundle-signatures.ts	bundleSignatureProblems	function	export		The signatures of the files that fail to verify with the key; `keyFile` holds the armoured public or secret key.
+sym	scripts/release/jvm/bundle-signatures.ts	checkReleaseKeyOnKeyserver	function	export		Throws by name unless the keyserver serves the public key of the release key, which Central verifies against.
+sym	scripts/release/jvm/bundle-signatures.ts	gpg	function	private	11	
+sym	scripts/release/jvm/bundle-signatures.ts	importSecretKey	function	private	3	
+sym	scripts/release/jvm/bundle-signatures.ts	releaseKeyFingerprint	function	private	2	
+sym	scripts/release/jvm/bundle-signatures.ts	runGpg	function	private	5	
+sym	scripts/release/jvm/bundle-signatures.ts	signBundle	function	export		Signs every file of the unsigned bundle that is no digest, after checking the bundle is exactly the manifest's, then verifies each new si...
+sym	scripts/release/jvm/bundle-signatures.ts	signatureProblems	function	private	3	
+sym	scripts/release/jvm/bundle-signatures.ts	stopGpgAgent	function	private	2	Reported, not thrown: it runs in a finally, where a throw would hide the error that got there.
+sym	scripts/release/jvm/bundle-signatures.ts	verifies	function	private	6	
+sym	scripts/release/jvm/bundle-signatures.ts	withGpgHome	function	private	4	Created owner-only, which gpg requires of its home.
+file	scripts/release/jvm/bundle.ts	The command line of the JVM staging bundles.
+sym	scripts/release/jvm/bundle.ts	BundleCheck	interface	export		
+sym	scripts/release/jvm/bundle.ts	OPTIONS	constant	private		
+sym	scripts/release/jvm/bundle.ts	USAGE	constant	private		
+sym	scripts/release/jvm/bundle.ts	bundleProblems	function	export		Every way the bundle is not what the channel publishes at the version; empty when it is.
+sym	scripts/release/jvm/bundle.ts	existingDirectory	function	private		
+sym	scripts/release/jvm/bundle.ts	required	function	private		
+sym	scripts/release/jvm/bundle.ts	runCheck	function	private		
+sym	scripts/release/jvm/bundle.ts	runVerify	function	private		
+file	scripts/release/jvm/central-portal.ts	The idempotent Maven Central publish of a checked staging bundle through the Central Portal publisher API: exactly the files of build-jvm...
+sym	scripts/release/jvm/central-portal.ts	CENTRAL_PORTAL_URL	constant	export		
+sym	scripts/release/jvm/central-portal.ts	CENTRAL_REPOSITORY_URL	constant	export		
+sym	scripts/release/jvm/central-portal.ts	CentralPortal	interface	export		
+sym	scripts/release/jvm/central-portal.ts	CentralPublication	interface	export		
+sym	scripts/release/jvm/central-portal.ts	DEPLOYMENT_FAILED	constant	private		
+sym	scripts/release/jvm/central-portal.ts	HTTP_NOT_FOUND	constant	private		
+sym	scripts/release/jvm/central-portal.ts	PORTAL_TEXT_LIMIT	constant	export		The portal's text in an error is cut to this length, so a large answer cannot flood the log.
+sym	scripts/release/jvm/central-portal.ts	PUBLISHER_PATHS	constant	export		The publisher API paths publish-central calls, which the local portal of the rehearsal serves.
+sym	scripts/release/jvm/central-portal.ts	REQUEST_TIMEOUT_MILLISECONDS	constant	private		A portal or repository that does not answer within this time fails the job instead of holding it to its timeout.
+sym	scripts/release/jvm/central-portal.ts	boundedPortalText	function	export	3	The portal's text, cut to `PORTAL_TEXT_LIMIT` characters with the count of those left out.
+sym	scripts/release/jvm/central-portal.ts	differingFiles	function	private	2	Signatures and digests are left out: a rerun signs again, so its signatures differ while the files are the same.
+sym	scripts/release/jvm/central-portal.ts	failureText	function	private	2	fetch fails with only "fetch failed": the network error that explains it is its cause.
+sym	scripts/release/jvm/central-portal.ts	isPublished	function	private	2	
+sym	scripts/release/jvm/central-portal.ts	manifestPathsByCoordinate	function	private	2	
+sym	scripts/release/jvm/central-portal.ts	portalAuthorization	function	export		
+sym	scripts/release/jvm/central-portal.ts	portalRequest	function	private	5	
+sym	scripts/release/jvm/central-portal.ts	publishToCentral	function	export		Publishes the artefact versions Central lacks; throws a `ReleaseError` naming each problem.
+sym	scripts/release/jvm/central-portal.ts	timedFetch	function	private	3	
+sym	scripts/release/jvm/central-portal.ts	upload	function	private	3	
+sym	scripts/release/jvm/central-portal.ts	waitForState	function	private	3	
+file	scripts/release/jvm/central-wait.ts	The wait of publish-plugin-portal before `publishPlugins`: the job starts beside publish-maven-central, under the same approval, so the s...
+sym	scripts/release/jvm/central-wait.ts	CentralWait	interface	export		
+sym	scripts/release/jvm/central-wait.ts	DEFAULT_TIMEOUT_MINUTES	constant	private		
+sym	scripts/release/jvm/central-wait.ts	HTTP_NOT_FOUND	constant	private		
+sym	scripts/release/jvm/central-wait.ts	MILLISECONDS_PER_MINUTE	constant	private		
+sym	scripts/release/jvm/central-wait.ts	POLL_INTERVAL_MILLISECONDS	constant	private		
+sym	scripts/release/jvm/central-wait.ts	REQUEST_TIMEOUT_MILLISECONDS	constant	private		
+sym	scripts/release/jvm/central-wait.ts	filePath	function	private	3	
+sym	scripts/release/jvm/central-wait.ts	seampactDependencies	function	export		The seampact modules a POM depends on, read from its `<dependencies>` (not its `<dependencyManagement>`); throws on one at another versio...
+sym	scripts/release/jvm/central-wait.ts	timedGet	function	private	2	
+sym	scripts/release/jvm/central-wait.ts	waitForCentralModules	function	export		Waits until the repository serves the POM and jar of each module and of its seampact dependencies.
+sym	scripts/release/jvm/central-wait.ts	waitForFile	function	private	3	
+file	scripts/release/jvm/jvm-release.ts	What the JVM side of a release publishes, read from the JVM build so it has one source: the modules of `jvm/settings.gradle.kts`, the Gra...
+sym	scripts/release/jvm/jvm-release.ts	CHANNELS	constant	export		
+sym	scripts/release/jvm/jvm-release.ts	CLASSIFIER_ENTRY	constant	private		
+sym	scripts/release/jvm/jvm-release.ts	COMPILER_MODULE	constant	export		
+sym	scripts/release/jvm/jvm-release.ts	COMPILER_PUBLICATION_FILE	constant	private		
+sym	scripts/release/jvm/jvm-release.ts	Channel	alias	export		
+sym	scripts/release/jvm/jvm-release.ts	Coordinate	interface	export		A Maven coordinate without its version.
+sym	scripts/release/jvm/jvm-release.ts	DOCS_URL	constant	export		
+sym	scripts/release/jvm/jvm-release.ts	ExpectedBundle	interface	export		What one channel's bundle holds at one version.
+sym	scripts/release/jvm/jvm-release.ts	GRADLE_PLUGIN_ID	constant	export		
+sym	scripts/release/jvm/jvm-release.ts	GRADLE_PLUGIN_MODULE	constant	export		
+sym	scripts/release/jvm/jvm-release.ts	INCLUDED_MODULE	constant	private		
+sym	scripts/release/jvm/jvm-release.ts	JVM_GROUP	constant	export		
+sym	scripts/release/jvm/jvm-release.ts	SETTINGS_FILE	constant	private		
+sym	scripts/release/jvm/jvm-release.ts	compilerClassifiers	function	export	2	Release asset to Maven classifier, as the compiler publication stages them.
+sym	scripts/release/jvm/jvm-release.ts	expectedBundle	function	export		
+sym	scripts/release/jvm/jvm-release.ts	isChannel	function	export		
+sym	scripts/release/jvm/jvm-release.ts	jvmModules	function	export		
+sym	scripts/release/jvm/jvm-release.ts	versionDirectory	function	export		The directory of a coordinate's version in a Maven repository layout.
+file	scripts/release/jvm/local-portal.ts	The local stand-in for the Central Portal of the rehearsal, which needs no account: it serves the publisher API calls publish-central mak...
+sym	scripts/release/jvm/local-portal.ts	AUTHORIZATION	constant	private		
+sym	scripts/release/jvm/local-portal.ts	Deployment	interface	private		
+sym	scripts/release/jvm/local-portal.ts	EXIT_STOPPED	constant	private		
+sym	scripts/release/jvm/local-portal.ts	HTTP_BAD_REQUEST	constant	private		
+sym	scripts/release/jvm/local-portal.ts	HTTP_CREATED	constant	private		
+sym	scripts/release/jvm/local-portal.ts	HTTP_NOT_FOUND	constant	private		
+sym	scripts/release/jvm/local-portal.ts	HTTP_NO_CONTENT	constant	private		
+sym	scripts/release/jvm/local-portal.ts	HTTP_OK	constant	private		
+sym	scripts/release/jvm/local-portal.ts	HTTP_UNAUTHORIZED	constant	private		
+sym	scripts/release/jvm/local-portal.ts	LOOPBACK	constant	private		
+sym	scripts/release/jvm/local-portal.ts	LocalPortal	interface	export		
+sym	scripts/release/jvm/local-portal.ts	MULTIPART_BOUNDARY	constant	private		
+sym	scripts/release/jvm/local-portal.ts	REPOSITORY_PREFIX	constant	private		
+sym	scripts/release/jvm/local-portal.ts	STOP_SIGNALS	constant	private		
+sym	scripts/release/jvm/local-portal.ts	answer	function	private	2	
+sym	scripts/release/jvm/local-portal.ts	closed	function	private	3	
+sym	scripts/release/jvm/local-portal.ts	multipartFile	function	private	2	The one file part of a multipart body.
+sym	scripts/release/jvm/local-portal.ts	reply	function	private	12	
+sym	scripts/release/jvm/local-portal.ts	startLocalPortal	function	export		Starts the portal on the loopback; its working folder is made under `workParent`, else `RUNNER_TEMP`, and removed by `close`.
+sym	scripts/release/jvm/local-portal.ts	unzippedBundle	function	private	2	A deployment that fails to unzip leaves no folder behind.
+file	scripts/release/jvm/plugin-portal-plan.ts	The check publish-plugin-portal runs before `publishPlugins`, which builds and uploads the Gradle plugin itself: the files the job just b...
+sym	scripts/release/jvm/plugin-portal-plan.ts	HTTP_NOT_FOUND	constant	private		
+sym	scripts/release/jvm/plugin-portal-plan.ts	MARKER_PUBLICATION	constant	private		
+sym	scripts/release/jvm/plugin-portal-plan.ts	PLUGIN_BUILD_DIRECTORY	constant	private		
+sym	scripts/release/jvm/plugin-portal-plan.ts	PLUGIN_PORTAL_REPOSITORY_URL	constant	export		
+sym	scripts/release/jvm/plugin-portal-plan.ts	PLUGIN_PUBLICATION	constant	private		
+sym	scripts/release/jvm/plugin-portal-plan.ts	REQUEST_TIMEOUT_MILLISECONDS	constant	private		
+sym	scripts/release/jvm/plugin-portal-plan.ts	pluginBuildOutputs	function	export		The build output of the plugin module each published file comes from, by its path in the repository.
+sym	scripts/release/jvm/plugin-portal-plan.ts	portalHoldsPlugin	function	private		
+sym	scripts/release/jvm/plugin-portal-plan.ts	rebuiltPluginProblems	function	export		Every file of the manifest the build did not reproduce byte for byte; empty when it reproduced them all.
+file	scripts/release/jvm/publish-central.ts	The command line of the Maven Central publish (`central-portal.ts`).
+sym	scripts/release/jvm/publish-central.ts	POLL_INTERVAL_MILLISECONDS	constant	private		
+sym	scripts/release/jvm/publish-central.ts	PUBLICATION_TIMEOUT_MILLISECONDS	constant	private		Central syncs a published deployment to repo1 within about 30 minutes.
+sym	scripts/release/jvm/publish-central.ts	USAGE	constant	private		
+sym	scripts/release/jvm/publish-central.ts	VALIDATION_TIMEOUT_MILLISECONDS	constant	private		
+sym	scripts/release/jvm/publish-central.ts	environmentValue	function	private		
+file	scripts/release/jvm/publish-plugin.ts	The Gradle Plugin Portal publish of publish-plugin-portal, after plugin-portal-plan.ts found the portal's repository without the version:...
+sym	scripts/release/jvm/publish-plugin.ts	ALREADY_EXISTS	constant	private		
+sym	scripts/release/jvm/publish-plugin.ts	BUILD_PLUGIN_SCRIPT	constant	private		
+sym	scripts/release/jvm/publish-plugin.ts	PluginPublishOutcome	alias	export		
+sym	scripts/release/jvm/publish-plugin.ts	SERVER_ANSWER_PREFIX	constant	private		
+sym	scripts/release/jvm/publish-plugin.ts	TOKEN_CHARACTER	constant	private		
+sym	scripts/release/jvm/publish-plugin.ts	USAGE	constant	private		
+sym	scripts/release/jvm/publish-plugin.ts	answersVersionAlreadyExists	function	private	2	A taken plugin id names the version after "already exists", so the version must come before it.
+sym	scripts/release/jvm/publish-plugin.ts	holdsWholeToken	function	private	3	No letter, digit, dot or dash on either side: 1.0.0 is no token of 11.0.0, nor the id of a longer id.
+sym	scripts/release/jvm/publish-plugin.ts	pluginPublishMessage	function	export		The log line of the outcome; a warning annotation when the portal's answer is counted as published.
+sym	scripts/release/jvm/publish-plugin.ts	pluginPublishOutcome	function	export		What the run of `publishPlugins` means for the version: published, or held by the portal already (its answer then names the plugin and, b...
+sym	scripts/release/jvm/publish-plugin.ts	portalAnswers	function	private	2	The text after each "Server responded with:" of Gradle's output: the portal's answer, not Gradle's own messages.
+sym	scripts/release/jvm/publish-plugin.ts	runPublishPlugins	function	private		The output goes to the log as it comes and is kept for the outcome.
+file	scripts/release/jvm/sign-bundle.ts	The command line of the bundle signing (`bundle-signatures.ts`) publish-maven-central runs after the approval, and the rehearsal with a t...
+sym	scripts/release/jvm/sign-bundle.ts	USAGE	constant	private		
+file	scripts/release/jvm/stage.sh	The JVM staging bundles of a release, unsigned (publish-maven-central signs them with sign-bundle.ts once the release is approved, so thi...

@@ -1,0 +1,44 @@
+dir	packages/core/diff/src		The compatibility diff of two contract IRs: the classific...
+sub	packages/core/diff/src/deprecation	The deprecation report of the operations, schemas and pro...
+sub	packages/core/diff/src/gate	The release gate: the applied compat policy, the exemptio...
+sub	packages/core/diff/src/report	The text form of a diff report.
+sub	packages/core/diff/src/table	The classification table: one row per change kind with it...
+sub	packages/core/diff/src/walk	The structural walk of two IRs: reaches, the catalogue, d...
+file	packages/core/diff/src/diff-codes.ts	The codes of the diff's refusals and gate failures.
+sym	packages/core/diff/src/diff-codes.ts	DIFF_CODES	constant	export		
+sym	packages/core/diff/src/diff-codes.ts	DiffCode	alias	export		
+file	packages/core/diff/src/diff-contracts.ts	
+sym	packages/core/diff/src/diff-contracts.ts	diffContractSets	function	export		Diffs each api of two sets keyed by api name (the shape `fetchBundle` returns), sorted by name.
+sym	packages/core/diff/src/diff-contracts.ts	diffContracts	function	export		Lists, classifies and gates the changes from `before` to `after`, and reports the deprecations.
+sym	packages/core/diff/src/diff-contracts.ts	sideOf	function	private	3	
+sym	packages/core/diff/src/diff-contracts.ts	withoutOperations	function	private	3	
+file	packages/core/diff/src/index.ts	The compatibility diff of two contract IRs: the classification table, the release gate and the deprecation report.
+sym	packages/core/diff/src/index.ts	PACKAGE_NAME	constant	export		
+file	packages/core/diff/src/options.ts	
+sym	packages/core/diff/src/options.ts	DiffOptions	interface	export		
+sym	packages/core/diff/src/options.ts	ResolvedDiffOptions	interface	export		
+sym	packages/core/diff/src/options.ts	resolveDiffOptions	function	export		The options with their defaults; a value outside its known set is a caller error, thrown with its fix.
+file	packages/core/diff/src/result.ts	
+sym	packages/core/diff/src/result.ts	DeprecationEntry	alias	export		
+sym	packages/core/diff/src/result.ts	DiffBreak	alias	export		A side a change breaks (FR-13): a client generated from `before`, or a handler written for it.
+sym	packages/core/diff/src/result.ts	DiffChange	interface	export		
+sym	packages/core/diff/src/result.ts	DiffClassification	alias	export		
+sym	packages/core/diff/src/result.ts	DiffPosition	alias	export		Where a change is reached from: the request, a response, or neither (an operation or api member).
+sym	packages/core/diff/src/result.ts	DiffRefusal	interface	export		
+sym	packages/core/diff/src/result.ts	DiffResult	alias	export		
+sym	packages/core/diff/src/result.ts	DiffSide	interface	export		
+sym	packages/core/diff/src/result.ts	DiffValue	alias	export		A value a change reports: scalars only, never an IR object.
+sym	packages/core/diff/src/result.ts	GateFailure	interface	export		
+sym	packages/core/diff/src/result.ts	OperationDeprecationStatus	alias	export		What became of an operation deprecated in `after`, or deprecated in `before` and gone from `after`.
+file	packages/core/diff/src/test-support.ts	Shared by the diff tests only: golden IRs, and pairs built by cloning one and editing a member.
+sym	packages/core/diff/src/test-support.ts	GOLDEN_ROOT	constant	private		
+sym	packages/core/diff/src/test-support.ts	REFERENCE_IR	constant	private		
+sym	packages/core/diff/src/test-support.ts	TODAY	constant	export		
+sym	packages/core/diff/src/test-support.ts	changesOf	function	export		The changes of the pair, informative ones left out unless asked for.
+sym	packages/core/diff/src/test-support.ts	diffOk	function	export		
+sym	packages/core/diff/src/test-support.ts	editedIr	function	export		A copy of `base` (the reference IR by default) with `edit` applied.
+sym	packages/core/diff/src/test-support.ts	goldenIr	function	export		
+sym	packages/core/diff/src/test-support.ts	goldenIrFiles	function	export		Every golden IR file, relative to `fixtures/golden`.
+sym	packages/core/diff/src/test-support.ts	knownSchemaOf	function	export	2	
+sym	packages/core/diff/src/test-support.ts	objectSchemaOf	function	export		
+sym	packages/core/diff/src/test-support.ts	operationOf	function	export		

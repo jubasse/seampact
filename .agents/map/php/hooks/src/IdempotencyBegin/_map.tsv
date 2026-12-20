@@ -1,0 +1,10 @@
+dir	php/hooks/src/IdempotencyBegin		
+file	php/hooks/src/IdempotencyBegin/Mismatch.php	
+sym	php/hooks/src/IdempotencyBegin/Mismatch.php	Mismatch	class	public		The key was used with another request fingerprint.
+file	php/hooks/src/IdempotencyBegin/Replay.php	
+sym	php/hooks/src/IdempotencyBegin/Replay.php	Replay	class	public		The write already completed: its stored response is replayed.
+sym	php/hooks/src/IdempotencyBegin/Replay.php	Replay.__construct	method	public		
+file	php/hooks/src/IdempotencyBegin/Running.php	
+sym	php/hooks/src/IdempotencyBegin/Running.php	Running	class	public		A write with this key is still running.
+file	php/hooks/src/IdempotencyBegin/Started.php	
+sym	php/hooks/src/IdempotencyBegin/Started.php	Started	class	public		The key is new: the write runs.

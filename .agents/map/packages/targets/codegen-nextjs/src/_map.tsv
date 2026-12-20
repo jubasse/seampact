@@ -1,0 +1,21 @@
+dir	packages/targets/codegen-nextjs/src		The Next.js server target: a `routeHandler` function per ...
+file	packages/targets/codegen-nextjs/src/generate-request.test-support.ts	
+sym	packages/targets/codegen-nextjs/src/generate-request.test-support.ts	BOUNDARY	constant	private		
+sym	packages/targets/codegen-nextjs/src/generate-request.test-support.ts	REFERENCE_API	constant	export		
+sym	packages/targets/codegen-nextjs/src/generate-request.test-support.ts	linksOfReferenceProject	function	private	2	
+sym	packages/targets/codegen-nextjs/src/generate-request.test-support.ts	nextGenerateRequest	function	export		The reference request generated in `project`, with `overrides` laid over it.
+sym	packages/targets/codegen-nextjs/src/generate-request.test-support.ts	referenceLinksByProject	constant	private		
+file	packages/targets/codegen-nextjs/src/index.ts	The Next.js server target: a `routeHandler` function per api that places the shared request checks of `@seampact/server-runtime`, in thei...
+file	packages/targets/codegen-nextjs/src/next-module.ts	
+sym	packages/targets/codegen-nextjs/src/next-module.ts	HOOKS_MODULE	constant	private		
+sym	packages/targets/codegen-nextjs/src/next-module.ts	NEXT_IMPORT_SPECIFIERS	constant	export		
+sym	packages/targets/codegen-nextjs/src/next-module.ts	NEXT_MODULE	constant	export		
+sym	packages/targets/codegen-nextjs/src/next-module.ts	ROUTES_MODULE	constant	private		
+sym	packages/targets/codegen-nextjs/src/next-module.ts	nextModuleSource	function	export		
+file	packages/targets/codegen-nextjs/src/target.ts	
+sym	packages/targets/codegen-nextjs/src/target.ts	NO_BASE_PATH	constant	private		
+sym	packages/targets/codegen-nextjs/src/target.ts	catchAllRefusals	function	private	2	
+sym	packages/targets/codegen-nextjs/src/target.ts	emptyBasePathRefusals	function	private	2	
+sym	packages/targets/codegen-nextjs/src/target.ts	frameworkRouteRefusals	function	private	2	
+sym	packages/targets/codegen-nextjs/src/target.ts	nextEntryRefusals	function	private	2	What a Next.js entry asks and the placement cannot serve: no framework-route boot check reads the app's routes on Next.js (ADR 0030 "The ...
+sym	packages/targets/codegen-nextjs/src/target.ts	target	constant	export	2	The Next.js target, as the CLI loads it.

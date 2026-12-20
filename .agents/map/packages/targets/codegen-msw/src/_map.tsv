@@ -1,0 +1,70 @@
+dir	packages/targets/codegen-msw/src		The MSW target: Mock Service Worker 2 handlers per operat...
+file	packages/targets/codegen-msw/src/generate.ts	
+sym	packages/targets/codegen-msw/src/generate.ts	HANDLERS_ARTEFACT	constant	export		
+sym	packages/targets/codegen-msw/src/generate.ts	INDEXED_MODULES	constant	private		The runtime's public names; its writing helpers stay private to the handlers.
+sym	packages/targets/codegen-msw/src/generate.ts	MswArtefact	alias	export		
+sym	packages/targets/codegen-msw/src/generate.ts	RELATIVE_URLS	constant	private		
+sym	packages/targets/codegen-msw/src/generate.ts	generateMocks	function	export		The mocks module and its runtime, or every refusal at once.
+sym	packages/targets/codegen-msw/src/generate.ts	mockedOperations	function	private	2	
+sym	packages/targets/codegen-msw/src/generate.ts	refuseApiForms	function	private	2	
+file	packages/targets/codegen-msw/src/index.ts	The MSW target: Mock Service Worker 2 handlers per operation, answering the contract's example or the typed success or error a test gives...
+file	packages/targets/codegen-msw/src/mock-path.ts	
+sym	packages/targets/codegen-msw/src/mock-path.ts	PATH_PARAM	constant	private		
+sym	packages/targets/codegen-msw/src/mock-path.ts	ROUTE_SYNTAX	constant	private		
+sym	packages/targets/codegen-msw/src/mock-path.ts	UNESCAPABLE_LITERAL	constant	private		MSW turns `*` into a wildcard before path-to-regexp reads the path, and `:` before digits at a segment's end into a port escape, so neith...
+sym	packages/targets/codegen-msw/src/mock-path.ts	URL_BASE	constant	private		
+sym	packages/targets/codegen-msw/src/mock-path.ts	WHOLE_PATH_PARAM	constant	private		
+sym	packages/targets/codegen-msw/src/mock-path.ts	escapedLiteral	function	private	2	The text as the client's URL carries it (`é` as `%C3%A9`), with the route syntax escaped.
+sym	packages/targets/codegen-msw/src/mock-path.ts	mockPathOf	function	export		The MSW path of a contract path: `{channelId}` becomes `:channelId`, and literal text matches only itself.
+sym	packages/targets/codegen-msw/src/mock-path.ts	routesOverlap	function	private	2	
+sym	packages/targets/codegen-msw/src/mock-path.ts	shadowingSiblingPaths	function	export		The MSW paths of the operations with the same method whose route comes before this one and matches a URL it matches too (`/tasks/search` ...
+sym	packages/targets/codegen-msw/src/mock-path.ts	unescapableSegmentRefusals	function	export		A static segment MSW cannot match as written, such as `tasks:2024` or `all*`, refused by name.
+file	packages/targets/codegen-msw/src/mock-plan.ts	
+sym	packages/targets/codegen-msw/src/mock-plan.ts	ERROR_CODE_SLOTS	constant	private		The slots of an error body the code itself fills; the others (a trace id, the request's instance) are the server's own and stay absent in...
+sym	packages/targets/codegen-msw/src/mock-plan.ts	ErrorAttachment	interface	export	2	
+sym	packages/targets/codegen-msw/src/mock-plan.ts	ErrorWriting	interface	export		
+sym	packages/targets/codegen-msw/src/mock-plan.ts	ErrorWritings	alias	export		The error writings of an api, by format id, then by code.
+sym	packages/targets/codegen-msw/src/mock-plan.ts	ITEMS_SLOT	constant	private		
+sym	packages/targets/codegen-msw/src/mock-plan.ts	JSON_MEDIA	constant	private		
+sym	packages/targets/codegen-msw/src/mock-plan.ts	MockPlan	interface	export	2	What the generated handlers tell the runtime about one operation (the runtime's `MockPlan` type checks the generated value): where it ans...
+sym	packages/targets/codegen-msw/src/mock-plan.ts	NOT_MODIFIED	constant	private		
+sym	packages/targets/codegen-msw/src/mock-plan.ts	NULL_ABSENT	constant	private		
+sym	packages/targets/codegen-msw/src/mock-plan.ts	PARAMS_MERGE	constant	private		
+sym	packages/targets/codegen-msw/src/mock-plan.ts	PAYLOAD_SLOT	constant	private		
+sym	packages/targets/codegen-msw/src/mock-plan.ts	SuccessWriting	alias	export	2	
+sym	packages/targets/codegen-msw/src/mock-plan.ts	defaultExampleOf	function	export		The success example the default handler answers: the first the operation declares for a success status.
+sym	packages/targets/codegen-msw/src/mock-plan.ts	errorAttachments	function	private	2	
+sym	packages/targets/codegen-msw/src/mock-plan.ts	errorBodyOf	function	private	2	The format's error body with the code's own slots filled at generation; the params merge at answer time.
+sym	packages/targets/codegen-msw/src/mock-plan.ts	errorMemberValue	function	private	2	
+sym	packages/targets/codegen-msw/src/mock-plan.ts	errorWritingsOf	function	export		How each code the operations answer is written, per format: one body per code, whatever operation answers it.
+sym	packages/targets/codegen-msw/src/mock-plan.ts	formatOf	function	private	2	
+sym	packages/targets/codegen-msw/src/mock-plan.ts	isParamsMerge	function	private	2	
+sym	packages/targets/codegen-msw/src/mock-plan.ts	mockPlanOf	function	export		
+sym	packages/targets/codegen-msw/src/mock-plan.ts	pageWrappedExample	function	private	2	A page example is the item array (grammar section 12); the runtime writes a page from its handler result, where the items are the `items`...
+sym	packages/targets/codegen-msw/src/mock-plan.ts	pageWriting	function	private	2	A page fact the handler result gives is written to where the client reads it; a link the server derives from a written cursor (the `next`...
+sym	packages/targets/codegen-msw/src/mock-plan.ts	refuseMissingTypes	function	export		An operation the types link leaves out is an IR the compiler would not write.
+sym	packages/targets/codegen-msw/src/mock-plan.ts	refuseUnwrittenMembers	function	private	3	A success body the mock writes holds only objects around the slots it fills; a literal member, a record part or a slot only the server kn...
+sym	packages/targets/codegen-msw/src/mock-plan.ts	sortedByKey	function	private	2	
+sym	packages/targets/codegen-msw/src/mock-plan.ts	successWriting	function	private	2	
+file	packages/targets/codegen-msw/src/mocks-module.ts	
+sym	packages/targets/codegen-msw/src/mocks-module.ts	HANDLERS_MEMBER	constant	export		The member of `Mocks` that lists every default handler, so no operation may take its name.
+sym	packages/targets/codegen-msw/src/mocks-module.ts	INDEX_MODULE	constant	export		
+sym	packages/targets/codegen-msw/src/mocks-module.ts	MOCKS_MODULE	constant	export		
+sym	packages/targets/codegen-msw/src/mocks-module.ts	MODULE_EXTENSION	constant	export		
+sym	packages/targets/codegen-msw/src/mocks-module.ts	MockedOperation	interface	export		One operation as the mocks module writes it: its member, its plan and its types.
+sym	packages/targets/codegen-msw/src/mocks-module.ts	RUNTIME_MODULE	constant	export		
+sym	packages/targets/codegen-msw/src/mocks-module.ts	createMocksSource	function	private	2	
+sym	packages/targets/codegen-msw/src/mocks-module.ts	mocksInterfaceSource	function	private	2	
+sym	packages/targets/codegen-msw/src/mocks-module.ts	mocksModuleSource	function	export		The mocks module: a plan per operation, the `Mocks` interface typed from the types link, and `createMocks`.
+sym	packages/targets/codegen-msw/src/mocks-module.ts	operationMocksType	function	private		
+sym	packages/targets/codegen-msw/src/mocks-module.ts	plansSource	function	private	2	
+file	packages/targets/codegen-msw/src/options.ts	
+sym	packages/targets/codegen-msw/src/options.ts	MswMockOptions	alias	export		The MSW target takes no option yet.
+sym	packages/targets/codegen-msw/src/options.ts	REQUEST_VALIDATION_KEY	constant	private		
+sym	packages/targets/codegen-msw/src/options.ts	REQUEST_VALIDATION_REFUSAL	constant	private		
+sym	packages/targets/codegen-msw/src/options.ts	parseMswMockOptions	function	export		
+file	packages/targets/codegen-msw/src/runtime-module.ts	
+sym	packages/targets/codegen-msw/src/runtime-module.ts	RUNTIME_SOURCE_URL	constant	private		The runtime the generated handlers call, written beside them as is: it lives in this package as a checked source file, one directory abov...
+sym	packages/targets/codegen-msw/src/runtime-module.ts	runtimeModuleSource	function	export		
+file	packages/targets/codegen-msw/src/target.ts	
+sym	packages/targets/codegen-msw/src/target.ts	target	constant	export	2	The MSW target, as the CLI loads it.

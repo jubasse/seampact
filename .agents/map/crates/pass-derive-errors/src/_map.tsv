@@ -1,0 +1,298 @@
+dir	crates/pass-derive-errors/src		The `derive.errors` half (ADR 0006 section 2), ported fro...
+file	crates/pass-derive-errors/src/attached.rs	Attached codes (ADR 0002 section 11, ADR 0006 section 6 "Error declarations on the tree", A35): the codes of `conventions.errors.every`, ...
+sym	crates/pass-derive-errors/src/attached.rs	DeriveErrorsAttachedCode	struct	pub(crate)		A code attached to an operation, with the derivation that attached it.
+sym	crates/pass-derive-errors/src/attached.rs	DeriveErrorsAttachedDerivation	enum	pub(crate)		The derivation that attached a code to an operation.
+sym	crates/pass-derive-errors/src/attached.rs	DeriveErrorsAttachedDerivation.id	method	pub(crate)		The derivation as the table writes it.
+sym	crates/pass-derive-errors/src/attached.rs	EVERY_POINTER	constant	private		
+sym	crates/pass-derive-errors/src/attached.rs	READS	constant	private		
+sym	crates/pass-derive-errors/src/attached.rs	RESOURCE_REACH	constant	private		
+sym	crates/pass-derive-errors/src/attached.rs	WRITES	constant	private		
+sym	crates/pass-derive-errors/src/attached.rs	derive_errors_attached	function	pub(crate)		The attached codes of one operation, nearest attachment first, each code once.
+sym	crates/pass-derive-errors/src/attached.rs	derive_errors_identity_attached	function	pub(crate)		The codes the identity of an operation's access lists in `errors`: attached to every route it guards, derived from `identity.authenticate...
+sym	crates/pass-derive-errors/src/attached.rs	for_reaches	function	private		
+sym	crates/pass-derive-errors/src/attached.rs	lineage	function	private		The ancestors of a node, nearest first, the node itself included.
+file	crates/pass-derive-errors/src/bindings.rs	Role bindings (ADR 0002 section 11, Errors and natures, ADR 0006 section 6, A35): per operation, the nearest `errorRoles` binding wins, t...
+sym	crates/pass-derive-errors/src/bindings.rs	DERIVED_POINTER	constant	private		
+sym	crates/pass-derive-errors/src/bindings.rs	DeriveErrorsBinding	struct	pub(crate)		The code a role answers with where a binding applies.
+sym	crates/pass-derive-errors/src/bindings.rs	DeriveErrorsBindingCheck	struct	pub(crate)		What the binding checks read; the reporter is passed beside it.
+sym	crates/pass-derive-errors/src/bindings.rs	DeriveErrorsBoundParams	typedef	pub(crate)		The params each checked binding gives, by `derive_errors_binding_key`; a binding refused or unregistered is absent.
+sym	crates/pass-derive-errors/src/bindings.rs	DeriveErrorsOperationSite	struct	pub(crate)	2	The operation a conditional datum is reported against: its id and its tree node's pointer.
+sym	crates/pass-derive-errors/src/bindings.rs	check_binding	function	private		A checked binding's params: the template the operations write, or refused (each fault reported); `None` when the bound code is unregister...
+sym	crates/pass-derive-errors/src/bindings.rs	check_required_data	function	private		Whether every datum a binding must carry reaches a param; each missing datum reported.
+sym	crates/pass-derive-errors/src/bindings.rs	datum_reached	function	private		A required datum reaches the param it fills when a member of the params template reads it: the member of its param, or, for a datum filli...
+sym	crates/pass-derive-errors/src/bindings.rs	derive_errors_api_binding	function	pub(crate)		The api-wide binding of a role: `conventions.errors.derived`, else the role's default code.
+sym	crates/pass-derive-errors/src/bindings.rs	derive_errors_binding_at	function	pub(crate)		The binding of a role at a tree node: the nearest `errorRoles` entry, else the api-wide binding.
+sym	crates/pass-derive-errors/src/bindings.rs	derive_errors_binding_key	function	pub(crate)	2	The key of a binding in `DeriveErrorsBoundParams`: its pointer, or its role for a default binding.
+sym	crates/pass-derive-errors/src/bindings.rs	derive_errors_check_bindings	function	pub(crate)		Checks every written binding (`conventions.errors.derived` and each node's `errorRoles`), and each default binding whose default code a l...
+sym	crates/pass-derive-errors/src/bindings.rs	derive_errors_check_conditional_datum	function	pub(crate)		Whether a datum the role supplies only on some operations reaches a param of the bound code where it is required (`forbidden`'s pointer o...
+sym	crates/pass-derive-errors/src/bindings.rs	derive_errors_params_site	function	pub(crate)		The params site of a binding to a registered code, its problems located at `pointer`.
+sym	crates/pass-derive-errors/src/bindings.rs	node_bindings	function	private	2	
+sym	crates/pass-derive-errors/src/bindings.rs	plain_binding_key	function	private		A binding the check reads, keyed so a default binding whose check a written binding repeats is checked once.
+sym	crates/pass-derive-errors/src/bindings.rs	record_binding	function	private		
+sym	crates/pass-derive-errors/src/bindings.rs	role_of	function	private		A role named in the raw tree: the authoring schema admits role names only, and the validate stage runs first.
+sym	crates/pass-derive-errors/src/bindings.rs	written_binding	function	private		
+file	crates/pass-derive-errors/src/examples.rs	Route error examples (ADR 0002 section 12, ADR 0006 section 3): an example naming `error` holds the code's params in `value`.
+sym	crates/pass-derive-errors/src/examples.rs	DeriveErrorsExampleCheck	struct	pub(crate)		What the example check reads.
+sym	crates/pass-derive-errors/src/examples.rs	check_example	function	private	2	
+sym	crates/pass-derive-errors/src/examples.rs	derive_errors_check_route_examples	function	pub(crate)		Checks the `error` examples of every route.
+file	crates/pass-derive-errors/src/lib.rs	The `derive.errors` half (ADR 0006 section 2), ported from `packages/core/compiler/src/passes/derive/errors`.
+sym	crates/pass-derive-errors/src/lib.rs	RULE_IDS	constant	pub		Every rule id the half reports, read by the oracle's rule id registry.
+sym	crates/pass-derive-errors/src/lib.rs	attached	module	private		
+sym	crates/pass-derive-errors/src/lib.rs	bindings	module	private		
+sym	crates/pass-derive-errors/src/lib.rs	examples	module	private		
+sym	crates/pass-derive-errors/src/lib.rs	natures	module	private		
+sym	crates/pass-derive-errors/src/lib.rs	operations	module	private		
+sym	crates/pass-derive-errors/src/lib.rs	pass	module	private		
+sym	crates/pass-derive-errors/src/lib.rs	read	module	private		
+sym	crates/pass-derive-errors/src/lib.rs	registry	module	private		
+sym	crates/pass-derive-errors/src/lib.rs	relays	module	private		
+sym	crates/pass-derive-errors/src/lib.rs	report	module	private		
+sym	crates/pass-derive-errors/src/lib.rs	retry_param	module	private		
+sym	crates/pass-derive-errors/src/lib.rs	role_param_fit	module	private		
+sym	crates/pass-derive-errors/src/lib.rs	role_param_types	module	private		
+sym	crates/pass-derive-errors/src/lib.rs	role_params	module	private		
+sym	crates/pass-derive-errors/src/lib.rs	run	function	pub		Runs `derive.errors` over the draft, reading schemas through the service `tree.schemas` built.
+sym	crates/pass-derive-errors/src/lib.rs	sensitive_params	module	private		
+sym	crates/pass-derive-errors/src/lib.rs	triggers	module	private		
+file	crates/pass-derive-errors/src/natures.rs	The `natures` catalogue (ADR 0002 section 11, A40): each contract or pack nature mapped onto one of the three base natures every client's...
+sym	crates/pass-derive-errors/src/natures.rs	ALLOWED_BASES	constant	private		The base natures written as messages list them, in the order of ADR 0002 section 11.
+sym	crates/pass-derive-errors/src/natures.rs	derive_errors_is_base_nature	function	pub(crate)		The base nature a text names, `None` for any other text.
+sym	crates/pass-derive-errors/src/natures.rs	derive_errors_natures	function	pub(crate)		The declared natures, each mapped onto its base; a refused one is reported and left out.
+file	crates/pass-derive-errors/src/operations.rs	Per operation `errors` (ADR 0006 sections 5 and 6, IR section 7): the attached codes and the derived ones, each code once (one element pe...
+sym	crates/pass-derive-errors/src/operations.rs	DeriveErrorsOperationsSources	struct	pub(crate)		What the per-operation writer reads.
+sym	crates/pass-derive-errors/src/operations.rs	PendingError	struct	private		A code collected for one operation, before it is written as an element.
+sym	crates/pass-derive-errors/src/operations.rs	RATE_LIMITED_STATUS	constant	private		The status whose response carries the retry header of a bucket rule.
+sym	crates/pass-derive-errors/src/operations.rs	add_from	function	private		
+sym	crates/pass-derive-errors/src/operations.rs	binding_origin	function	private		
+sym	crates/pass-derive-errors/src/operations.rs	binding_params	function	private		The params a binding writes: its checked outcome, else (a default binding nobody redeclares) the by-name template, which reports nothing.
+sym	crates/pass-derive-errors/src/operations.rs	check_forbidden_pointer	function	private		`forbidden`'s pointer is required where a restricted input field is rejected: checked once per binding.
+sym	crates/pass-derive-errors/src/operations.rs	collect	function	private	9	
+sym	crates/pass-derive-errors/src/operations.rs	compare_origins	function	private	2	`docs/ir/09`: trigger origins by api (absent first), layer in the workspace's layer order, then pointer.
+sym	crates/pass-derive-errors/src/operations.rs	dedupe	function	pub(crate)	4	
+sym	crates/pass-derive-errors/src/operations.rs	derive_errors_operations	function	pub(crate)		The `errors` of every operation of the draft, in draft order.
+sym	crates/pass-derive-errors/src/operations.rs	derive_errors_routes	function	pub(crate)		Every operation of the draft with its tree node, matched by the origin pointer tree.nodes sets.
+sym	crates/pass-derive-errors/src/operations.rs	element_of	function	private		
+sym	crates/pass-derive-errors/src/operations.rs	origin_key	function	private		
+sym	crates/pass-derive-errors/src/operations.rs	origin_order	function	private	2	
+sym	crates/pass-derive-errors/src/operations.rs	pending_of	function	private		
+sym	crates/pass-derive-errors/src/operations.rs	registered_status	function	private		
+sym	crates/pass-derive-errors/src/operations.rs	retry_header_of	function	private		
+sym	crates/pass-derive-errors/src/operations.rs	table_index_of	function	private		
+sym	crates/pass-derive-errors/src/operations.rs	unread_member_ids	function	private		The member ids of the path of a route below one or more `member` scopes that no scope of the operation reads.
+file	crates/pass-derive-errors/src/pass.rs	The run of the half (ADR 0006 sections 2 and 3): the `natures` catalogue, the error registry (`errors`: the catalogue, the declarations o...
+sym	crates/pass-derive-errors/src/pass.rs	derive_errors_pass_run	function	pub(crate)		Runs the half over the draft.
+file	crates/pass-derive-errors/src/read.rs	Readers of the merged raw tree: the authoring schema has already checked every shape (the validate stage stops the pipeline otherwise), s...
+sym	crates/pass-derive-errors/src/read.rs	derive_errors_docs	function	pub(crate)		The `docs` of a declaration: its written `summary` and `description`.
+sym	crates/pass-derive-errors/src/read.rs	derive_errors_entries	function	pub(crate)		The entries of a mapping whose values are mappings, in written order.
+sym	crates/pass-derive-errors/src/read.rs	derive_errors_member	function	pub(crate)		An own member of a raw mapping; `None` when absent.
+sym	crates/pass-derive-errors/src/read.rs	derive_errors_origin_of	function	pub(crate)		The origin of a node of the merged raw tree the half read, copied for the draft.
+sym	crates/pass-derive-errors/src/read.rs	derive_errors_string	function	pub(crate)		A string member; `None` when absent or of another type.
+file	crates/pass-derive-errors/src/registry.rs	The error registry of ADR 0006 section 6 ("Error declarations on the tree", A35): the declarations of the `errors` catalogue (api, base, ...
+sym	crates/pass-derive-errors/src/registry.rs	ATTACHMENT_ONLY_MEMBERS	constant	private		The members of an attachment that are no part of a declaration's definition.
+sym	crates/pass-derive-errors/src/registry.rs	DeriveErrorsRegistered	struct	pub(crate)		A code of the registry with the merged raw tree pointer of its declaration (absent for a core default).
+sym	crates/pass-derive-errors/src/registry.rs	DeriveErrorsRegistry	typedef	pub(crate)		The api's error registry, in the order the codes were registered.
+sym	crates/pass-derive-errors/src/registry.rs	DeriveErrorsRegistrySources	struct	pub(crate)		What the registry is built from besides the raw tree.
+sym	crates/pass-derive-errors/src/registry.rs	ERROR_EVERY_POINTER	constant	private		
+sym	crates/pass-derive-errors/src/registry.rs	ERROR_PATTERN_POINTER	constant	private		
+sym	crates/pass-derive-errors/src/registry.rs	ErrorPattern	struct	private		`conventions.errors.pattern`, compiled, with the text it was written as.
+sym	crates/pass-derive-errors/src/registry.rs	ErrorSite	struct	pub(crate)		One `errors` entry of the catalogue or of a tree node, at its pointer.
+sym	crates/pass-derive-errors/src/registry.rs	ErrorSites	struct	private		The declarations and the attachments of codes the raw tree writes.
+sym	crates/pass-derive-errors/src/registry.rs	FIRST_SERVER_STATUS	constant	private		
+sym	crates/pass-derive-errors/src/registry.rs	LISTING_CATALOGUES	constant	private		The catalogues whose entries list the codes they answer (ADR 0002 section 9).
+sym	crates/pass-derive-errors/src/registry.rs	ListedCode	struct	private		An error code a layer or an identity lists, with its pointer.
+sym	crates/pass-derive-errors/src/registry.rs	Nature	struct	pub(crate)		The nature of a declaration: its base, and the declared nature that maps onto it, if any.
+sym	crates/pass-derive-errors/src/registry.rs	UNAVAILABLE_STATUSES	constant	private		ADR 0002 section 11: an error without `nature` is `unavailable` for these statuses.
+sym	crates/pass-derive-errors/src/registry.rs	check_attachments	function	private		An attached code nobody declares: the node attachments and `conventions.errors.every`.
+sym	crates/pass-derive-errors/src/registry.rs	check_example	function	private		
+sym	crates/pass-derive-errors/src/registry.rs	check_pattern	function	private		
+sym	crates/pass-derive-errors/src/registry.rs	core_declaration_of	function	private		
+sym	crates/pass-derive-errors/src/registry.rs	declaration_of	function	private		
+sym	crates/pass-derive-errors/src/registry.rs	declared_status	function	private	2	
+sym	crates/pass-derive-errors/src/registry.rs	default_code_nature	function	private		ADR 0006 section 6: a layer that redeclares a default code may add or change its params and docs, never its status or nature; without `na...
+sym	crates/pass-derive-errors/src/registry.rs	definition_of	function	private		What a declaration defines: every member but the attachment's `reach` and `for`, key order aside.
+sym	crates/pass-derive-errors/src/registry.rs	derive_errors_default_family	function	pub(crate)		The family of a code without `family`: the code up to its first dot, none without a dot (ADR 0002 section 4).
+sym	crates/pass-derive-errors/src/registry.rs	derive_errors_default_nature	function	pub(crate)		The base nature of a status, for a declaration that writes no `nature` (ADR 0002 section 11).
+sym	crates/pass-derive-errors/src/registry.rs	derive_errors_registry	function	pub(crate)		The api's error registry, every default code included; each problem reported.
+sym	crates/pass-derive-errors/src/registry.rs	error_pattern	function	private		
+sym	crates/pass-derive-errors/src/registry.rs	error_sites	function	private		
+sym	crates/pass-derive-errors/src/registry.rs	listed_codes	function	private		Every code an identity, right, rule or scope lists in its `errors`, and each identity header use's `stale` code, with its pointer.
+sym	crates/pass-derive-errors/src/registry.rs	nature_of	function	private		
+sym	crates/pass-derive-errors/src/registry.rs	params_of	function	private		The params schema of a declaration: the schema its written params compile to, or the core params schema of a default code that writes none.
+sym	crates/pass-derive-errors/src/registry.rs	report_unattached_code	function	private		
+sym	crates/pass-derive-errors/src/registry.rs	role_of_default_code	function	private		
+file	crates/pass-derive-errors/src/relays.rs	Relay codes (ADR 0002 section 7, ADR 0006 sections 3 and 5, row `relay.route`): a relay route copies the domain codes of the public opera...
+sym	crates/pass-derive-errors/src/relays.rs	Declaration	enum	pub(crate)		A declaration as compared: an error or a nature.
+sym	crates/pass-derive-errors/src/relays.rs	DeriveErrorsRelayCode	struct	pub(crate)		A domain code a relay route copies from the public operation.
+sym	crates/pass-derive-errors/src/relays.rs	DeriveErrorsRelayCopies	struct	pub(crate)		What the relay routes copy: the declarations and natures this api lacks, and each route's codes by its id.
+sym	crates/pass-derive-errors/src/relays.rs	DeriveErrorsRelaySources	struct	pub(crate)		What the relay copy reads.
+sym	crates/pass-derive-errors/src/relays.rs	FirstCopy	struct	private		
+sym	crates/pass-derive-errors/src/relays.rs	OTHER_DOMAIN_DERIVATIONS	constant	private		The derivations of a domain code besides the relay's own.
+sym	crates/pass-derive-errors/src/relays.rs	PACK_DERIVATION_PREFIX	constant	private		
+sym	crates/pass-derive-errors/src/relays.rs	PublicSide	enum	pub(crate)		The public operation and the catalogues its codes are declared in: a workspace api's derived draft, or an import.
+sym	crates/pass-derive-errors/src/relays.rs	PublicSide.api	method	private	11	
+sym	crates/pass-derive-errors/src/relays.rs	PublicSide.errors	method	private	5	
+sym	crates/pass-derive-errors/src/relays.rs	PublicSide.operation_errors	method	private		
+sym	crates/pass-derive-errors/src/relays.rs	PublicSide.operation_origin	method	private		
+sym	crates/pass-derive-errors/src/relays.rs	RelayCopier	struct	private		
+sym	crates/pass-derive-errors/src/relays.rs	RelayCopier.copy_route	method	private		
+sym	crates/pass-derive-errors/src/relays.rs	RelayCopier.join_declaration	method	private	2	Whether the code's declaration is this api's, the same as one already copied, or copied now.
+sym	crates/pass-derive-errors/src/relays.rs	RelayCopier.nature_joins	method	private	2	
+sym	crates/pass-derive-errors/src/relays.rs	RelayCopier.new	method	private	6	
+sym	crates/pass-derive-errors/src/relays.rs	RelayCopier.params_join	method	private	2	
+sym	crates/pass-derive-errors/src/relays.rs	RelayCopier.same_as_first	method	private	3	
+sym	crates/pass-derive-errors/src/relays.rs	RelayCopier.same_as_local	method	private	3	A local declaration without a pointer is a core one, located at the relay route alone.
+sym	crates/pass-derive-errors/src/relays.rs	RelaySite	struct	private		One relay route's copy: where it is reported and what it relays.
+sym	crates/pass-derive-errors/src/relays.rs	content_of	function	private		What two declarations of one name must agree on: everything but the origin, which names each api's file.
+sym	crates/pass-derive-errors/src/relays.rs	derive_errors_relay_copies	function	pub(crate)		The domain codes every relay route copies, with the declarations and natures this api lacks.
+sym	crates/pass-derive-errors/src/relays.rs	entry_of	function	private		
+sym	crates/pass-derive-errors/src/relays.rs	is_domain_code	function	private		
+sym	crates/pass-derive-errors/src/relays.rs	public_side	function	private		
+file	crates/pass-derive-errors/src/report.rs	The diagnostics of the half (ADR 0006 section 4): rule `seampact/derive/<rule>`, located at a pointer of the merged raw tree through the ...
+sym	crates/pass-derive-errors/src/report.rs	DeriveErrorsContext	struct	pub(crate)		What the half reads of its context, copied out so a read does not hold the reporter.
+sym	crates/pass-derive-errors/src/report.rs	DeriveErrorsContext.origin	method	pub(crate)	2	The origin of a node of the merged raw tree.
+sym	crates/pass-derive-errors/src/report.rs	DeriveErrorsProblem	struct	pub(crate)		What a check found, before it is located and reported.
+sym	crates/pass-derive-errors/src/report.rs	DeriveErrorsRelated	struct	pub(crate)		A second location of a problem.
+sym	crates/pass-derive-errors/src/report.rs	DeriveErrorsReporter	struct	pub(crate)		Reports the half's errors through its context, each located at its pointer.
+sym	crates/pass-derive-errors/src/report.rs	DeriveErrorsReporter.context	method	pub(crate)	5	The readers of the context.
+sym	crates/pass-derive-errors/src/report.rs	DeriveErrorsReporter.error	method	pub(crate)	10	Reports one error.
+sym	crates/pass-derive-errors/src/report.rs	DeriveErrorsReporter.imported	method	pub(crate)	2	The IR of an imported api, in the open reader types, with the document it was read from.
+sym	crates/pass-derive-errors/src/report.rs	DeriveErrorsReporter.locate	method	private		Every pointer reported is one the half read from an authored layer, so it has an authored origin.
+sym	crates/pass-derive-errors/src/report.rs	DeriveErrorsReporter.relayed	method	pub(crate)		The derived draft of a workspace api that already ran.
+sym	crates/pass-derive-errors/src/report.rs	DeriveErrorsRule	enum	pub(crate)		The rules this half reports, each `seampact/derive/<rule>`.
+sym	crates/pass-derive-errors/src/report.rs	DeriveErrorsRule.rule_id	method	pub(crate)		The rule id as `diagnostics.json` writes it.
+sym	crates/pass-derive-errors/src/report.rs	derive_errors_reporter	function	pub(crate)		The reporter of one run.
+file	crates/pass-derive-errors/src/retry_param.rs	The retry header writes the `conventions.rateLimit.param` value as a non-negative safe integer (IR invariant `ir.error.retry-header`), so...
+sym	crates/pass-derive-errors/src/retry_param.rs	RATE_LIMIT_PARAM_POINTER	constant	private		
+sym	crates/pass-derive-errors/src/retry_param.rs	SAFE_MAXIMUM_NUMBER	constant	private		`MAX_SAFE_INTEGER` as the `f64` a JavaScript `Number` comparison reads.
+sym	crates/pass-derive-errors/src/retry_param.rs	bound_holds	function	private	3	A bound is the JavaScript `Number` of its decimal literal, NaN when it does not read as one, which no comparison holds.
+sym	crates/pass-derive-errors/src/retry_param.rs	derive_errors_check_retry_param	function	pub(crate)		Whether the code's param can carry the retry header; reports a refusal once per code.
+sym	crates/pass-derive-errors/src/retry_param.rs	inline_param_written	function	private	2	Whether the merged declaration of the code writes its params inline, with this one among them.
+sym	crates/pass-derive-errors/src/retry_param.rs	retry_param_pointer	function	private		The param's own pointer when the declaration writes its params inline, else the declaration, else the convention.
+sym	crates/pass-derive-errors/src/retry_param.rs	retry_param_problem	function	private		Why the param cannot render as a non-negative safe integer, or `None` when it can.
+file	crates/pass-derive-errors/src/role_param_fit.rs	Whether every value a role datum may hold fits a param's type use (docs/ir/07: the rendered params validate against the code's params sch...
+sym	crates/pass-derive-errors/src/role_param_fit.rs	BOUND_KEEPERS	constant	private		For each bound of the param, the datum bounds that keep within it, each checked as `{ <key>: <param bound> }`.
+sym	crates/pass-derive-errors/src/role_param_fit.rs	Bound	enum	private		A bound of the refinements, the four a decimal literal holds.
+sym	crates/pass-derive-errors/src/role_param_fit.rs	Bound.name	method	private		
+sym	crates/pass-derive-errors/src/role_param_fit.rs	Bound.of	method	private	12	
+sym	crates/pass-derive-errors/src/role_param_fit.rs	Bound.only	method	private		Refinements holding this bound alone.
+sym	crates/pass-derive-errors/src/role_param_fit.rs	DeriveErrorsFit	struct	pub(crate)		What the fit reads: the draft's schemas and the example validator of tree.schemas.
+sym	crates/pass-derive-errors/src/role_param_fit.rs	DeriveErrorsJsonKind	enum	pub(crate)		A JSON type a rendered value may have.
+sym	crates/pass-derive-errors/src/role_param_fit.rs	DeriveErrorsJsonKind.as_str	method	private		The kind as a message and the TypeScript union write it.
+sym	crates/pass-derive-errors/src/role_param_fit.rs	DeriveErrorsKinds	enum	pub(crate)		The JSON types a use takes: any value, or the listed types.
+sym	crates/pass-derive-errors/src/role_param_fit.rs	DeriveErrorsMemberMisfit	struct	pub(crate)		A member of a rendered object that may not validate against the param's object schema.
+sym	crates/pass-derive-errors/src/role_param_fit.rs	DeriveErrorsMisfitKind	enum	pub(crate)	2	The two kinds of misfit.
+sym	crates/pass-derive-errors/src/role_param_fit.rs	DeriveErrorsMisfitReason	struct	pub(crate)		Why a rendered value may not fit a param: `omittable` when the value may be left out where the param requires it (the reporter files it a...
+sym	crates/pass-derive-errors/src/role_param_fit.rs	DeriveErrorsTyped	struct	pub(crate)		A use with whether JSON null is a value of it (a property holds its nullability beside its use).
+sym	crates/pass-derive-errors/src/role_param_fit.rs	OMITTABLE_TEXT	constant	private		The `omittable` reason: the value may be left out, but the param requires it.
+sym	crates/pass-derive-errors/src/role_param_fit.rs	array_misfit	function	private	2	
+sym	crates/pass-derive-errors/src/role_param_fit.rs	bound_kept	function	private		
+sym	crates/pass-derive-errors/src/role_param_fit.rs	constraint_misfit	function	private	2	The kinds fit; what the accepted use narrows beyond them.
+sym	crates/pass-derive-errors/src/role_param_fit.rs	decimal_keeps	function	private		A decimal text checked by the example validator against one refinement: exact, whatever the bound's size.
+sym	crates/pass-derive-errors/src/role_param_fit.rs	derive_errors_describe_kinds	function	pub(crate)		The JSON types as a message lists them.
+sym	crates/pass-derive-errors/src/role_param_fit.rs	derive_errors_kinds_fit	function	pub(crate)		Whether every rendered JSON type is accepted.
+sym	crates/pass-derive-errors/src/role_param_fit.rs	derive_errors_kinds_of	function	pub(crate)		The JSON types a typed use takes.
+sym	crates/pass-derive-errors/src/role_param_fit.rs	derive_errors_map_of_use	function	pub(crate)		The map schema a use names, if it names one.
+sym	crates/pass-derive-errors/src/role_param_fit.rs	derive_errors_member_misfits	function	pub(crate)	2	The members of `source`, but `skipped` (written beside a merge), that may not validate against `target`: one the target lacks, or one who...
+sym	crates/pass-derive-errors/src/role_param_fit.rs	derive_errors_misfit	function	pub(crate)		Why a value of `rendered` may not validate against `accepted`, or `None` when every such value does.
+sym	crates/pass-derive-errors/src/role_param_fit.rs	derive_errors_misfit_reason	function	pub(crate)		A reason of kind `misfit`.
+sym	crates/pass-derive-errors/src/role_param_fit.rs	derive_errors_no_refinements	function	pub(crate)		Refinements that bound nothing.
+sym	crates/pass-derive-errors/src/role_param_fit.rs	derive_errors_object_of_use	function	pub(crate)		The object schema a use names, if it names one.
+sym	crates/pass-derive-errors/src/role_param_fit.rs	derive_errors_ref_use	function	pub(crate)		The use that names the schema `id`, as a param's type.
+sym	crates/pass-derive-errors/src/role_param_fit.rs	derive_errors_scalar_use	function	pub(crate)		A scalar use of one type, an optional format and the given refinements, nothing else set.
+sym	crates/pass-derive-errors/src/role_param_fit.rs	derive_errors_schema_of	function	pub(crate)		The schema a ref names; tree.schemas writes every schema a use names, so a missing one is an internal error.
+sym	crates/pass-derive-errors/src/role_param_fit.rs	describe_scalar	function	private	2	
+sym	crates/pass-derive-errors/src/role_param_fit.rs	enum_misfit	function	private	2	
+sym	crates/pass-derive-errors/src/role_param_fit.rs	member_misfit	function	private	2	
+sym	crates/pass-derive-errors/src/role_param_fit.rs	misfit_or_none	function	private		
+sym	crates/pass-derive-errors/src/role_param_fit.rs	narrower	function	private		
+sym	crates/pass-derive-errors/src/role_param_fit.rs	nested_reason	function	private		A reason about a part of the value (a member, an item) keeps that part's kind.
+sym	crates/pass-derive-errors/src/role_param_fit.rs	omittable_reason	function	private		
+sym	crates/pass-derive-errors/src/role_param_fit.rs	ref_misfit	function	private	2	
+sym	crates/pass-derive-errors/src/role_param_fit.rs	refinements_misfit	function	private	2	
+sym	crates/pass-derive-errors/src/role_param_fit.rs	scalar_misfit	function	private	2	
+sym	crates/pass-derive-errors/src/role_param_fit.rs	typed_misfit	function	private	2	`seen` holds the pairs of object schemas under comparison, so a recursive schema ends.
+file	crates/pass-derive-errors/src/role_param_types.rs	The typed check of a role binding's params: every param the template fills gets a value its type use takes, whatever the role's data hold...
+sym	crates/pass-derive-errors/src/role_param_types.rs	FRAMEWORK_ISSUE_MEMBERS	constant	private		The members of an issue a target may fill beyond the schema every contract shares: the input's name as its framework writes it, and the f...
+sym	crates/pass-derive-errors/src/role_param_types.rs	ItemCounts	struct	pub(crate)		The number of items a list template writes: the bounds it provably stays within.
+sym	crates/pass-derive-errors/src/role_param_types.rs	ListTemplate	enum	pub(crate)		A template that writes a list: written items or an `each`.
+sym	crates/pass-derive-errors/src/role_param_types.rs	MissingSlotMember	struct	pub(crate)		The member a slot's path names that does not exist.
+sym	crates/pass-derive-errors/src/role_param_types.rs	Position	struct	pub(crate)		Where a template stands: the top-level param it fills and its raw pointer.
+sym	crates/pass-derive-errors/src/role_param_types.rs	SlotValue	enum	pub(crate)		The value a slot renders and whether it always has one; or the member its path names that does not exist.
+sym	crates/pass-derive-errors/src/role_param_types.rs	TypedCheck	struct	pub(crate)		The checks of one binding: its site, the fit and the number of faults found so far.
+sym	crates/pass-derive-errors/src/role_param_types.rs	always_valued	function	private		Whether a template always renders a value (docs/ir/07: a slot without a value has none, and so on up).
+sym	crates/pass-derive-errors/src/role_param_types.rs	check_array_value	function	private	3	
+sym	crates/pass-derive-errors/src/role_param_types.rs	check_group_key	function	private	2	The key is a text or a number: any other value has no text form to name a member with.
+sym	crates/pass-derive-errors/src/role_param_types.rs	check_group_value	function	private	2	A keyed `$each` fills a map of arrays: the key reads a text or a number, and `$as` fits the arrays' items.
+sym	crates/pass-derive-errors/src/role_param_types.rs	check_items	function	private	2	
+sym	crates/pass-derive-errors/src/role_param_types.rs	check_literal	function	private	2	A literal goes through the example validator of tree.schemas, each issue located inside the literal.
+sym	crates/pass-derive-errors/src/role_param_types.rs	check_merged	function	private	2	`$merge` of an object slot writes each member of its schema beside the written ones: each is checked as if written (located at the merge)...
+sym	crates/pass-derive-errors/src/role_param_types.rs	check_object	function	private	3	
+sym	crates/pass-derive-errors/src/role_param_types.rs	check_object_value	function	private	2	
+sym	crates/pass-derive-errors/src/role_param_types.rs	check_slot	function	private	2	
+sym	crates/pass-derive-errors/src/role_param_types.rs	check_text	function	private	2	A text renders a string; a number or boolean part is its JSON text, an object or array part has no text form.
+sym	crates/pass-derive-errors/src/role_param_types.rs	check_value	function	private		
+sym	crates/pass-derive-errors/src/role_param_types.rs	derive_errors_check_role_param_types	function	pub(crate)		Checks that the params a template renders validate against the code's params schema; `false` when refused.
+sym	crates/pass-derive-errors/src/role_param_types.rs	element_use	function	private	2	The type use of the element `$item` reads inside the `$as` of an `$each` over `of`.
+sym	crates/pass-derive-errors/src/role_param_types.rs	framework_issue_member	function	private		A read of `$item.field` or `$item.message` types as an optional text, while the issue schema keeps its three members.
+sym	crates/pass-derive-errors/src/role_param_types.rs	framework_text_use	function	private		
+sym	crates/pass-derive-errors/src/role_param_types.rs	has_no_text_form	function	private	2	
+sym	crates/pass-derive-errors/src/role_param_types.rs	item_counts	function	private		The number of items an array template writes, or an `each` maps from its array datum.
+sym	crates/pass-derive-errors/src/role_param_types.rs	refuse	function	private		
+sym	crates/pass-derive-errors/src/role_param_types.rs	refuse_member	function	private		
+sym	crates/pass-derive-errors/src/role_param_types.rs	refuse_missing	function	private		
+sym	crates/pass-derive-errors/src/role_param_types.rs	refuse_type	function	private		
+sym	crates/pass-derive-errors/src/role_param_types.rs	refuse_unknown_path	function	private		
+sym	crates/pass-derive-errors/src/role_param_types.rs	slot_always	function	private	5	
+sym	crates/pass-derive-errors/src/role_param_types.rs	slot_value	function	private		
+sym	crates/pass-derive-errors/src/role_param_types.rs	string_use	function	private		The use a text template renders.
+file	crates/pass-derive-errors/src/role_params.rs	The params of a role binding (ADR 0002 section 11, Errors and natures, docs/ir/07): an authored `params` template read by the shared temp...
+sym	crates/pass-derive-errors/src/role_params.rs	DERIVE_ERRORS_ITEM_SLOT	constant	pub(crate)		The slot an `each`'s `as` reads its item from.
+sym	crates/pass-derive-errors/src/role_params.rs	DeriveErrorsRoleParams	enum	pub(crate)		What reading a binding's params gives: refused (each fault reported), or the params template, absent without params.
+sym	crates/pass-derive-errors/src/role_params.rs	DeriveErrorsRoleParamsSite	struct	pub(crate)		A role binding's params as one reading needs them.
+sym	crates/pass-derive-errors/src/role_params.rs	RoleTemplateSite	struct	private		What a template of a role binding is read with: the role's data as slots and the names its messages use; [`TemplateSite`] borrows it.
+sym	crates/pass-derive-errors/src/role_params.rs	by_name_template	function	private		The by-name template: one member per param that has a datum of its name, in the params schema's order.
+sym	crates/pass-derive-errors/src/role_params.rs	check_top_level_keys	function	private		The top-level keys of a written template must be params of the code: a `$` key (a merge, a map, a slot name or a literal dollar) names no...
+sym	crates/pass-derive-errors/src/role_params.rs	derive_errors_datum_always	function	pub(crate)		Whether a datum has a value wherever its role answers (see `derivation_datum_always`).
+sym	crates/pass-derive-errors/src/role_params.rs	derive_errors_param_of_datum	function	pub(crate)		The param a datum fills by name (see `derivation_param_of_datum`).
+sym	crates/pass-derive-errors/src/role_params.rs	derive_errors_param_properties	function	pub(crate)		The properties of a code's params schema, in its order; empty without params.
+sym	crates/pass-derive-errors/src/role_params.rs	derive_errors_raw_key_of	function	pub(crate)		The raw key of a member: a member name starting with `$` is written `$$`.
+sym	crates/pass-derive-errors/src/role_params.rs	derive_errors_read_role_params	function	pub(crate)		Reads the params of a binding: the written template or the by-name one; each fault is reported at its pointer.
+sym	crates/pass-derive-errors/src/role_params.rs	nested_each_pointer	function	private		The raw pointer of an `each` written inside another `each`'s `as`, if any.
+sym	crates/pass-derive-errors/src/role_params.rs	raw_key_of_member	function	private		
+sym	crates/pass-derive-errors/src/role_params.rs	read_written	function	private	2	
+sym	crates/pass-derive-errors/src/role_params.rs	site_of	function	private		
+sym	crates/pass-derive-errors/src/role_params.rs	slot_kind_of	function	private		A datum's slot kind sets where the reader lets it stand: `$each` takes an array, `$merge` an object.
+file	crates/pass-derive-errors/src/sensitive_params.rs	An error code whose params carry a sensitive value (ADR 0003 section 6): a property marked sensitive, or a scalar use marked sensitive, a...
+sym	crates/pass-derive-errors/src/sensitive_params.rs	DeriveErrorsSensitiveSite	struct	pub(crate)		An error code's params, and the pointer a refusal is located at.
+sym	crates/pass-derive-errors/src/sensitive_params.rs	DeriveErrorsSensitiveSources	struct	pub(crate)		What the check reads: the conventions and the schemas tree.schemas wrote.
+sym	crates/pass-derive-errors/src/sensitive_params.rs	derive_errors_params_no_store	function	pub(crate)		Whether the params of the code make it no-store; under `refuse`, a sensitive value is reported and it is not.
+sym	crates/pass-derive-errors/src/sensitive_params.rs	report_refused	function	private	2	
+file	crates/pass-derive-errors/src/tests.rs	Unit tests of the ported functions that read a context the fixtures never fake, and of the JavaScript behaviours they depend on (`RegExp....
+sym	crates/pass-derive-errors/src/tests.rs	NATURES	constant	private		
+sym	crates/pass-derive-errors/src/tests.rs	origin	function	private	5	
+sym	crates/pass-derive-errors/src/tests.rs	problem	function	private		
+sym	crates/pass-derive-errors/src/tests.rs	with_reporter	function	pub(crate)		
+file	crates/pass-derive-errors/src/triggers.rs	The derived error triggers of one operation (ADR 0006 section 5): each row of the derivation table whose trigger the operation meets, rea...
+sym	crates/pass-derive-errors/src/triggers.rs	DeriveErrorsCodeTrigger	struct	pub(crate)		A row that answers declared codes on the operation.
+sym	crates/pass-derive-errors/src/triggers.rs	DeriveErrorsRoleTrigger	struct	pub(crate)		A row that answers a role on the operation.
+sym	crates/pass-derive-errors/src/triggers.rs	DeriveErrorsRoute	struct	pub(crate)		An operation of the draft with the tree node tree.nodes wrote it from.
+sym	crates/pass-derive-errors/src/triggers.rs	DeriveErrorsTriggerSources	struct	pub(crate)		The parts of the draft the triggers read besides the operation.
+sym	crates/pass-derive-errors/src/triggers.rs	DeriveErrorsTriggers	struct	pub(crate)		The triggers of one operation.
+sym	crates/pass-derive-errors/src/triggers.rs	GATEWAY_ROLES	constant	private		
+sym	crates/pass-derive-errors/src/triggers.rs	access_roles	function	private		
+sym	crates/pass-derive-errors/src/triggers.rs	api_roles	function	private		
+sym	crates/pass-derive-errors/src/triggers.rs	deadline_origins	function	private		The trigger is the `deadline` identity header: the origins derive.wire wrote it from, else the operation's.
+sym	crates/pass-derive-errors/src/triggers.rs	derive_errors_rejects_input_field	function	pub(crate)		Whether an operation has a restricted input field whose rejection answers `forbidden`.
+sym	crates/pass-derive-errors/src/triggers.rs	derive_errors_triggers	function	pub(crate)		The derived triggers of one operation, in no particular order (the writer orders by the derivation table).
+sym	crates/pass-derive-errors/src/triggers.rs	has_input	function	private		A refused undeclared query key is an invalid input, so such an operation answers schemaInvalid even when it declares no input.
+sym	crates/pass-derive-errors/src/triggers.rs	member_roles	function	private		
+sym	crates/pass-derive-errors/src/triggers.rs	operation_origin	function	private		
+sym	crates/pass-derive-errors/src/triggers.rs	push_declared_codes	function	private	5	
+sym	crates/pass-derive-errors/src/triggers.rs	rejected_input_fields	function	private		
+sym	crates/pass-derive-errors/src/triggers.rs	requirement_origins	function	private		
+sym	crates/pass-derive-errors/src/triggers.rs	requirement_triggers	function	private		A requirement's codes (`requirement.errors`), and a bucket rule's own `rule.bucket` row: its codes, or the `rateLimited` role when the ru...
+sym	crates/pass-derive-errors/src/triggers.rs	right_roles	function	private		
+sym	crates/pass-derive-errors/src/triggers.rs	role_trigger	function	private		
+sym	crates/pass-derive-errors/src/triggers.rs	version_token_codes	function	private		A versionToken use's `stale` code, where derive.wire wrote its request header: on the writes of the identity.
+sym	crates/pass-derive-errors/src/triggers.rs	wire_roles	function	private		
+sym	crates/pass-derive-errors/src/triggers.rs	write_roles	function	private		

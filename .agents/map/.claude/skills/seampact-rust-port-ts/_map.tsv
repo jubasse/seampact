@@ -1,0 +1,3 @@
+dir	.claude/skills/seampact-rust-port-ts		
+file	.claude/skills/seampact-rust-port-ts/SKILL.md	name: seampact-rust-port-ts
+doc	.claude/skills/seampact-rust-port-ts/SKILL.md	#	Porting a TypeScript module to Rust		oracle xtask

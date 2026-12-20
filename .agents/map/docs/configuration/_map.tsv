@@ -1,0 +1,73 @@
+dir	docs/configuration		
+file	docs/configuration/checks.md	The checks and their levels moved to [Check in CI](../features/check-in-ci.md#set-the-levels).
+doc	docs/configuration/checks.md	#	Checks		
+file	docs/configuration/config-file.md	Use seampact.config.yaml (an [app](../concepts/glossary.md)'s config) to tell seampact where your contracts are, what to generate and wha...
+doc	docs/configuration/config-file.md	#	The config file		codegen-nestjs generate
+doc	docs/configuration/config-file.md	##	Where the config lives		
+doc	docs/configuration/config-file.md	##	Choose the generated folder		
+doc	docs/configuration/config-file.md	##	Point to a contract		
+doc	docs/configuration/config-file.md	##	Generated files		generate
+doc	docs/configuration/config-file.md	##	The entry of your stack		codegen-nestjs
+doc	docs/configuration/config-file.md	##	A full example		codegen-nestjs
+doc	docs/configuration/config-file.md	##	Next		
+file	docs/configuration/monorepo.md	Use a root config to run every app of a monorepo with one command and to write merged OpenAPI documents.
+doc	docs/configuration/monorepo.md	#	Monorepo		codegen-fetch codegen-react codegen-ts
+doc	docs/configuration/monorepo.md	##	Next		
+file	docs/configuration/openapi-and-docs.md	Use this page to write OpenAPI documents and to add the contract to the one your framework serves.
+doc	docs/configuration/openapi-and-docs.md	#	OpenAPI and docs		ir
+doc	docs/configuration/openapi-and-docs.md	##	Write OpenAPI documents		
+doc	docs/configuration/openapi-and-docs.md	##	Which server serves docs		
+doc	docs/configuration/openapi-and-docs.md	##	Serve Swagger on Fastify		
+doc	docs/configuration/openapi-and-docs.md	##	Serve Swagger on NestJS		
+doc	docs/configuration/openapi-and-docs.md	##	Serve the contract in FastAPI's docs		ir
+doc	docs/configuration/openapi-and-docs.md	##	Next		
+file	docs/configuration/reference.md	Use this page to look up a key of seampact.config.yaml, with its default.
+doc	docs/configuration/reference.md	#	Config reference		codegen-fetch codegen-ts
+doc	docs/configuration/reference.md	##	App config		
+doc	docs/configuration/reference.md	##	Sources		
+doc	docs/configuration/reference.md	##	Target entries		codegen-ts
+doc	docs/configuration/reference.md	##	Boot check		
+doc	docs/configuration/reference.md	##	Framework routes		
+doc	docs/configuration/reference.md	##	Mount		
+doc	docs/configuration/reference.md	##	OpenAPI		
+doc	docs/configuration/reference.md	##	Checks		
+doc	docs/configuration/reference.md	##	Warnings		
+doc	docs/configuration/reference.md	##	Diff		
+doc	docs/configuration/reference.md	##	Root config		
+doc	docs/configuration/reference.md	##	Per-target options		codegen-fetch
+doc	docs/configuration/reference.md	###	Node servers		
+doc	docs/configuration/reference.md	###	codegen-nestjs		
+doc	docs/configuration/reference.md	###	codegen-fastify		
+doc	docs/configuration/reference.md	###	codegen-express		
+doc	docs/configuration/reference.md	###	codegen-hono		
+doc	docs/configuration/reference.md	###	codegen-nextjs		
+doc	docs/configuration/reference.md	###	codegen-adonis		
+doc	docs/configuration/reference.md	###	codegen-ts		
+doc	docs/configuration/reference.md	###	codegen-zod		
+doc	docs/configuration/reference.md	###	codegen-yup		
+doc	docs/configuration/reference.md	###	codegen-class-validator		
+doc	docs/configuration/reference.md	###	codegen-fetch		
+doc	docs/configuration/reference.md	###	codegen-axios		codegen-fetch
+doc	docs/configuration/reference.md	###	codegen-react		
+doc	docs/configuration/reference.md	###	codegen-vue		
+doc	docs/configuration/reference.md	###	codegen-angular		
+doc	docs/configuration/reference.md	###	codegen-msw		
+doc	docs/configuration/reference.md	###	spring-boot		
+doc	docs/configuration/reference.md	###	laravel		
+doc	docs/configuration/reference.md	###	symfony		
+doc	docs/configuration/reference.md	###	api-platform		
+doc	docs/configuration/reference.md	###	seampact-fastapi		
+doc	docs/configuration/reference.md	###	seampact-drf		
+doc	docs/configuration/reference.md	###	seampact-ninja		
+file	docs/configuration/targets-and-links.md	Use this page to add targets and to link them (see the [glossary](../concepts/glossary.md)).
+doc	docs/configuration/targets-and-links.md	#	Targets and links		codegen-adonis codegen-angular codegen-axios codegen-class-validator codegen-express codegen-fastify codegen-fetch codegen-hono codegen-msw codegen-nestjs codegen-nextjs codegen-react codegen-ts codegen-vue codegen-yup codegen-zod generate ir
+doc	docs/configuration/targets-and-links.md	##	Add a target		codegen-ts
+doc	docs/configuration/targets-and-links.md	##	Which generators combine		codegen-adonis codegen-angular codegen-axios codegen-class-validator codegen-express codegen-fastify codegen-fetch codegen-hono codegen-msw codegen-nestjs codegen-nextjs codegen-react codegen-ts codegen-vue codegen-yup codegen-zod
+doc	docs/configuration/targets-and-links.md	##	The entry of each stack		codegen-nestjs
+doc	docs/configuration/targets-and-links.md	##	Python targets		generate ir
+doc	docs/configuration/targets-and-links.md	##	Next		
+file	docs/configuration/validators.md	A validator checks the data a request carries against the contract.
+doc	docs/configuration/validators.md	#	Switch the validator		codegen-class-validator codegen-yup codegen-zod format generate
+doc	docs/configuration/validators.md	##	Native or consistent rules		codegen-yup format
+doc	docs/configuration/validators.md	##	Other servers		
+doc	docs/configuration/validators.md	##	Next		

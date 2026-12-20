@@ -1,0 +1,54 @@
+dir	crates/gen-vue/src		The `vue` target: composables over `TanStack Query`, Pini...
+sub	crates/gen-vue/src/fetch	
+sub	crates/gen-vue/src/pinia_colada	
+sub	crates/gen-vue/src/tanstack	
+file	crates/gen-vue/src/composable_options_parameters.rs	The options parameters of the generated Vue composables, shared by the query library modules.
+sym	crates/gen-vue/src/composable_options_parameters.rs	mutation_options_parameter	function	pub		A mutation composable's options, required when the client method requires a timeout.
+sym	crates/gen-vue/src/composable_options_parameters.rs	reactive_options_parameter	function	pub		A query composable's options: a value, a `ref` or a getter, required when the client method requires a timeout.
+file	crates/gen-vue/src/fetch.rs	The plain fetch module of the vue target: its `composables.ts`.
+sym	crates/gen-vue/src/fetch.rs	composables_module	module	pub		
+file	crates/gen-vue/src/generate.rs	The vue files: the front runtime, the queries module, the composables module unless its artefact is off, and an index re-exporting them; ...
+sym	crates/gen-vue/src/generate.rs	ArtefactChoices	struct	private	2	What the artefacts and the import style ask of the files.
+sym	crates/gen-vue/src/generate.rs	COMPOSABLES_ARTEFACT	constant	pub		The artefact that switches the composables module on.
+sym	crates/gen-vue/src/generate.rs	ITEMS_OF_ARTEFACT	constant	pub		The artefact that exports `itemsOf`, which flattens the pages of an infinite query.
+sym	crates/gen-vue/src/generate.rs	ITEMS_OF_FIX	constant	private		
+sym	crates/gen-vue/src/generate.rs	generate_vue_queries	function	pub		Per api: the front runtime, `queries.ts`, `composables.ts` unless the artefact is off, and an index re-exporting them; or every refusal a...
+sym	crates/gen-vue/src/generate.rs	library_sources	function	private	2	
+sym	crates/gen-vue/src/generate.rs	queries_and_composables_files	function	private	2	
+sym	crates/gen-vue/src/generate.rs	refuse_unsupported_artefacts	function	private	2	
+file	crates/gen-vue/src/lib.rs	The `vue` target: composables over `TanStack Query`, Pinia Colada or plain fetch, built on the query plan and the fetch client the front ...
+sym	crates/gen-vue/src/lib.rs	composable_options_parameters	module	private		
+sym	crates/gen-vue/src/lib.rs	fetch	module	private	5	
+sym	crates/gen-vue/src/lib.rs	generate	module	private		
+sym	crates/gen-vue/src/lib.rs	options	module	private	2	
+sym	crates/gen-vue/src/lib.rs	pinia_colada	module	private		
+sym	crates/gen-vue/src/lib.rs	tanstack	module	private		
+sym	crates/gen-vue/src/lib.rs	target	module	private	2	
+sym	crates/gen-vue/src/lib.rs	vue_framework	module	private		
+file	crates/gen-vue/src/options.rs	The vue target's options: the query library, which is required, and the switches every front target shares.
+sym	crates/gen-vue/src/options.rs	QueryLibrary	enum	pub		The query libraries the vue target offers.
+sym	crates/gen-vue/src/options.rs	QueryLibrary.VALUES	constant	pub		The words of the `query` option with their libraries, in the order the options list them.
+sym	crates/gen-vue/src/options.rs	QueryLibrary.name	method	pub		The library as the options write it.
+sym	crates/gen-vue/src/options.rs	VUE_OPTIONS_SPEC	constant	private		
+sym	crates/gen-vue/src/options.rs	VueQueryOptions	struct	pub		The vue target's options, parsed by [`parse_vue_query_options`], which words each refusal.
+sym	crates/gen-vue/src/options.rs	parse_vue_query_options	function	pub	2	Parses the options, every unknown key or value and a missing `query` refused by name.
+sym	crates/gen-vue/src/options.rs	read_no_own_options	function	private	2	
+file	crates/gen-vue/src/pinia_colada.rs	The Pinia Colada modules of the vue target: its `queries.ts` and its `composables.ts`.
+sym	crates/gen-vue/src/pinia_colada.rs	composables_module	module	pub		
+sym	crates/gen-vue/src/pinia_colada.rs	queries_module	module	pub		
+file	crates/gen-vue/src/query_state_types.ts.in	What a query composable returns: the last data and error of its request as refs, and `refetch` to read it again.
+sym	crates/gen-vue/src/query_state_types.ts.in	QueryCallerOptions	interface	export		The caller's query composable options; `call` passes the client's call options, its `signal` aborting the read too.
+sym	crates/gen-vue/src/query_state_types.ts.in	QueryState	interface	export		What a query composable returns: the last data and error of its request as refs, and `refetch` to read it again.
+file	crates/gen-vue/src/tanstack.rs	The `TanStack Query` modules of the vue target: its `queries.ts` and its `composables.ts`.
+sym	crates/gen-vue/src/tanstack.rs	composables_module	module	pub		
+sym	crates/gen-vue/src/tanstack.rs	queries_module	module	pub		
+file	crates/gen-vue/src/target.rs	The `vue` target as the registry holds it: its row, which sets its metadata, its options and its files.
+sym	crates/gen-vue/src/target.rs	ARTEFACTS	constant	private		The artefacts an app config can switch: the queries and composables are on by default, `itemsOf` is opt-in.
+sym	crates/gen-vue/src/target.rs	NEEDS_QUERIES	constant	private		The artefacts `composables` and `itemsOf` need.
+sym	crates/gen-vue/src/target.rs	VUE	variable	pub		The `vue` target, the instance the registry holds.
+sym	crates/gen-vue/src/target.rs	VUE_ROW	constant	private		
+file	crates/gen-vue/src/use_fetch_query.ts.in	Reads on mount (at once outside a component), on a request change and on `refetch`; the read is aborted when the scope is disposed and on...
+sym	crates/gen-vue/src/use_fetch_query.ts.in	useFetchQuery	function	private		Reads on mount (at once outside a component), on a request change and on `refetch`; the read is aborted when the scope is disposed and on...
+file	crates/gen-vue/src/vue_framework.rs	The vue row of the front frameworks' table: the modules it writes, and its libraries with the plain fetch that has no cache.
+sym	crates/gen-vue/src/vue_framework.rs	VUE_FRAMEWORK	constant	pub		What vue sets as data: `queries.ts`, `composables.ts`, no client directive.
+sym	crates/gen-vue/src/vue_framework.rs	VUE_LIBRARIES	constant	pub		The libraries of vue; `fetch` has no cache: its composables are plain `ref` and `watch`.

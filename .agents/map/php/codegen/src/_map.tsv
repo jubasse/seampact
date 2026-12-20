@@ -1,0 +1,303 @@
+dir	php/codegen/src		
+file	php/codegen/src/AccessKind.php	
+sym	php/codegen/src/AccessKind.php	AccessKind	class	public		The access kind of an operation's route, which the PHP targets' native security layers key on (ADR 0023 and 0024 "Native security layers"...
+sym	php/codegen/src/AccessKind.php	AccessKind.__construct	method	private		
+sym	php/codegen/src/AccessKind.php	AccessKind.isSigned	method	public	2	
+sym	php/codegen/src/AccessKind.php	AccessKind.of	method	public	3	
+sym	php/codegen/src/AccessKind.php	AccessKind.readsCookie	method	public		Whether one of the operation's credential schemes is a cookie, the only credential a cross-site form can forge.
+file	php/codegen/src/ApiInterfaceFile.php	
+sym	php/codegen/src/ApiInterfaceFile.php	ApiInterfaceFile	class	public		An interface generated per api over a runtime one (ADR 0025 "The runtime packages"): the class the container, a listener or the autoconfi...
+sym	php/codegen/src/ApiInterfaceFile.php	ApiInterfaceFile.__construct	method	private		
+sym	php/codegen/src/ApiInterfaceFile.php	ApiInterfaceFile.extending	method	public		
+file	php/codegen/src/ApiLayout.php	
+sym	php/codegen/src/ApiLayout.php	ApiLayout	class	public		The framework-neutral PHP names of one api, computed once (ADR 0023 and 0024 "Placement"): the schema types under `<namespace>\Schemas`, ...
+sym	php/codegen/src/ApiLayout.php	ApiLayout.__construct	method	public		
+sym	php/codegen/src/ApiLayout.php	ApiLayout.claim	method	public	6	Claims `$className` for `$owner`, such as "the FormRequest of operation 'getTask'"; a class already claimed is refused as `name.collision...
+sym	php/codegen/src/ApiLayout.php	ApiLayout.endpointsOwner	method	private	2	
+sym	php/codegen/src/ApiLayout.php	ApiLayout.enumClass	method	public		
+sym	php/codegen/src/ApiLayout.php	ApiLayout.errorClass	method	public		
+sym	php/codegen/src/ApiLayout.php	ApiLayout.errorFactory	method	public		
+sym	php/codegen/src/ApiLayout.php	ApiLayout.operation	method	public	3	
+sym	php/codegen/src/ApiLayout.php	ApiLayout.operationNamesOf	method	private	2	
+sym	php/codegen/src/ApiLayout.php	ApiLayout.schemaClass	method	public		
+sym	php/codegen/src/ApiLayout.php	ApiLayout.typeIdentifier	method	private	3	
+file	php/codegen/src/ArtefactSwitches.php	
+sym	php/codegen/src/ArtefactSwitches.php	ArtefactSwitches	class	public		The artefact switches a PHP framework target reads (ADR 0023 and 0024 "Refused by name or waiting"): `bootCheck` and `accessHooks: true` ...
+sym	php/codegen/src/ArtefactSwitches.php	ArtefactSwitches.__construct	method	public		
+sym	php/codegen/src/ArtefactSwitches.php	ArtefactSwitches.read	method	public		
+sym	php/codegen/src/ArtefactSwitches.php	ArtefactSwitches.readKnown	method	private	2	
+sym	php/codegen/src/ArtefactSwitches.php	ArtefactSwitches.routeHelpersOn	method	public		Whether the entry keeps the route helpers (`RouteHelpers`), on unless `routeHelpers: false`.
+file	php/codegen/src/BootCheckSwitches.php	
+sym	php/codegen/src/BootCheckSwitches.php	BootCheckSwitches	class	public		Which checks the boot check runs (ADR 0012 and the entry's `artefacts.bootCheck`): `true` or absent runs them all, `false` none (`of` giv...
+sym	php/codegen/src/BootCheckSwitches.php	BootCheckSwitches.__construct	method	public		
+sym	php/codegen/src/BootCheckSwitches.php	BootCheckSwitches.of	method	public	3	The switches of an entry's `artefacts`, already checked against the app config schema; null when the check is off.
+sym	php/codegen/src/BootCheckSwitches.php	BootCheckSwitches.toArray	method	public		
+file	php/codegen/src/BoundaryNames.php	
+sym	php/codegen/src/BoundaryNames.php	BoundaryNames	interface	public		The names a target gives the classes the boundary runtime reads (`ContractClass`, `IdentityTypes`): the contract class, the class holding...
+sym	php/codegen/src/BoundaryNames.php	BoundaryNames.contractClass	method	public		
+sym	php/codegen/src/BoundaryNames.php	BoundaryNames.identities	method	public		
+sym	php/codegen/src/BoundaryNames.php	BoundaryNames.inputRules	method	public		The api's own input rules interface, the contract types entry the runtime checks rule sets against; null for a target that runs no input ...
+sym	php/codegen/src/BoundaryNames.php	BoundaryNames.layout	method	public		
+sym	php/codegen/src/BoundaryNames.php	BoundaryNames.operationClasses	method	public		
+sym	php/codegen/src/BoundaryNames.php	BoundaryNames.routesClass	method	public		The class whose `DEFAULTS` and `ROUTES` constants the runtime's `ApiContract` reads.
+sym	php/codegen/src/BoundaryNames.php	BoundaryNames.runtime	method	public	7	The full name of the runtime class `$simpleName`, in the target's runtime namespace or the shared one.
+sym	php/codegen/src/BoundaryNames.php	BoundaryNames.unexpectedErrorListener	method	public		The api's own `UnexpectedErrorListener` interface, the container key the runtime looks the app's listener up by.
+file	php/codegen/src/ContractClass.php	
+sym	php/codegen/src/ContractClass.php	ContractClass	class	public		The api's contract class the runtime reads (ADR 0023 "The boundary", ADR 0024 "Placement"): the IR view of the kept operations and the de...
+sym	php/codegen/src/ContractClass.php	ContractClass.__construct	method	public		
+sym	php/codegen/src/ContractClass.php	ContractClass.file	method	public		
+sym	php/codegen/src/ContractClass.php	ContractClass.identityTypes	method	private	2	
+sym	php/codegen/src/ContractClass.php	ContractClass.irView	method	private	2	
+sym	php/codegen/src/ContractClass.php	ContractClass.operationTypes	method	private	2	
+sym	php/codegen/src/ContractClass.php	ContractClass.paramMembers	method	private	2	
+sym	php/codegen/src/ContractClass.php	ContractClass.schemesOf	method	public	2	
+sym	php/codegen/src/ContractClass.php	ContractClass.types	method	private	2	
+file	php/codegen/src/ContractExceptions.php	
+sym	php/codegen/src/ContractExceptions.php	ContractExceptions	class	public		The exceptions a handler throws (ADR 0012 "Errors the handler answers"): an abstract base per api, implementing the interfaces the target...
+sym	php/codegen/src/ContractExceptions.php	ContractExceptions.__construct	method	public		
+sym	php/codegen/src/ContractExceptions.php	ContractExceptions.errorFile	method	private	2	
+sym	php/codegen/src/ContractExceptions.php	ContractExceptions.files	method	public		
+file	php/codegen/src/Delivery.php	
+sym	php/codegen/src/Delivery.php	description	function	public		
+file	php/codegen/src/DocComments.php	
+sym	php/codegen/src/DocComments.php	DocComments	class	public		The PHPDoc text of the contract's docs: the summary, then the description after a blank line.
+sym	php/codegen/src/DocComments.php	DocComments.__construct	method	private		
+sym	php/codegen/src/DocComments.php	DocComments.of	method	public	2	
+file	php/codegen/src/FormArrival.php	
+sym	php/codegen/src/FormArrival.php	FormArrival	class	public		When a target brings a form it does not generate yet: a named release of the target, or a `Delivery`.
+sym	php/codegen/src/FormArrival.php	FormArrival.__construct	method	private		
+sym	php/codegen/src/FormArrival.php	FormArrival.inRelease	method	public		A named release of the target, such as 'laravel-3'.
+sym	php/codegen/src/FormArrival.php	FormArrival.later	method	public		
+file	php/codegen/src/FormReleases.php	
+sym	php/codegen/src/FormReleases.php	FormReleases	interface	public		What a target says of each pending form: when it arrives, or null when this release generates it.
+sym	php/codegen/src/FormReleases.php	FormReleases.arrivalOf	method	public		
+file	php/codegen/src/FrameworkEtagMode.php	
+file	php/codegen/src/FrameworkRouteScope.php	
+sym	php/codegen/src/FrameworkRouteScope.php	of	function	public	3	The scope of an entry's `artefacts`, already checked against the app config schema.
+file	php/codegen/src/GoldenTree.php	
+sym	php/codegen/src/GoldenTree.php	GoldenTree	class	public		A committed golden tree of generated files, as a target's golden test compares it: every file by its POSIX path relative to the tree's di...
+sym	php/codegen/src/GoldenTree.php	GoldenTree.__construct	method	public		
+sym	php/codegen/src/GoldenTree.php	GoldenTree.committed	method	public	3	
+sym	php/codegen/src/GoldenTree.php	GoldenTree.flattened	method	public		The generated files of several runs, each run under its own subdirectory, sorted by path.
+sym	php/codegen/src/GoldenTree.php	GoldenTree.rewrite	method	public	2	
+file	php/codegen/src/HandlerAccessPlacement.php	
+file	php/codegen/src/HandlerAccessTypes.php	
+sym	php/codegen/src/HandlerAccessTypes.php	HandlerAccessTypes	class	public		Who is calling, as each operation's handler reads it (ADR 0012 "Open tenancy"): the principal of the operation's identity, in its generat...
+sym	php/codegen/src/HandlerAccessTypes.php	HandlerAccessTypes.__construct	method	public		
+sym	php/codegen/src/HandlerAccessTypes.php	HandlerAccessTypes.addInputAccessors	method	public		The accessor of each member `promoteOnInput` promoted, typed as its constructor parameter.
+sym	php/codegen/src/HandlerAccessTypes.php	HandlerAccessTypes.anonymousAllowed	method	public		Whether the principal is null for an anonymous caller: on an optional-auth route only.
+sym	php/codegen/src/HandlerAccessTypes.php	HandlerAccessTypes.inputTypes	method	public		The members an input of placement `Input` takes beside its wire parts, as the contract class lists them for the runtime, by role.
+sym	php/codegen/src/HandlerAccessTypes.php	HandlerAccessTypes.principalClass	method	public		The generated principal class of the operation's identity, null on a public route.
+sym	php/codegen/src/HandlerAccessTypes.php	HandlerAccessTypes.promoteOnInput	method	public		Promotes `principal` and `scopes` on the constructor of an input of placement `Input`, private, so a JSON encoding or a serializer of the...
+sym	php/codegen/src/HandlerAccessTypes.php	HandlerAccessTypes.scopesFile	method	public		The scopes class of an operation that runs in at least one scope, outermost first.
+file	php/codegen/src/HandlerForms.php	
+sym	php/codegen/src/HandlerForms.php	HandlerForms	class	public		The forms the generated boundary validates but does not enforce, which the handler owes: each is named with a warning at generation, as o...
+sym	php/codegen/src/HandlerForms.php	HandlerForms.identityHeaders	method	private	3	
+sym	php/codegen/src/HandlerForms.php	HandlerForms.isResponseSide	method	private	2	
+sym	php/codegen/src/HandlerForms.php	HandlerForms.refuseResponseHeaders	method	public		Refuses by name each identity header an operation would write on its responses, at the header's declaration.
+sym	php/codegen/src/HandlerForms.php	HandlerForms.responseHeaderName	method	private	2	A versionToken answers on every success of the identity; another semantic only where its `for` applies.
+sym	php/codegen/src/HandlerForms.php	HandlerForms.warnings	method	public		One warning per operation whose identity declares request headers.
+file	php/codegen/src/IdentityTypes.php	
+sym	php/codegen/src/IdentityTypes.php	IdentityTypes	class	public		The types of each identity a kept operation reads (ADR 0012 "Hooks"): the authenticate hook interface the app registers as the target say...
+sym	php/codegen/src/IdentityTypes.php	IdentityTypes.__construct	method	public		
+sym	php/codegen/src/IdentityTypes.php	IdentityTypes.claimed	method	public		Claims the hook interface, credentials class, principal class and principal members interface of each identity a kept operation reads, un...
+sym	php/codegen/src/IdentityTypes.php	IdentityTypes.credentialsFile	method	private	2	
+sym	php/codegen/src/IdentityTypes.php	IdentityTypes.files	method	public		
+sym	php/codegen/src/IdentityTypes.php	IdentityTypes.hookFile	method	private	2	
+sym	php/codegen/src/IdentityTypes.php	IdentityTypes.principalAccessors	method	public		The principal's members, by wire name, each with its accessor: the only part of a principal the boundary reads (the idempotency partition...
+sym	php/codegen/src/IdentityTypes.php	IdentityTypes.principalFiles	method	private	2	The interface with one accessor per principal member, and the generated principal class implementing it.
+sym	php/codegen/src/IdentityTypes.php	IdentityTypes.principalProperties	method	private	3	
+sym	php/codegen/src/IdentityTypes.php	IdentityTypes.schemeMembers	method	public		The credentials property of each scheme, by scheme id.
+file	php/codegen/src/IntegerStep.php	
+sym	php/codegen/src/IntegerStep.php	IntegerStep	class	public		The exact integer step of a `multipleOf` on an integer (ADR 0003 keeps it on `integer` and decimal): an integer is a multiple of `p / 10^...
+sym	php/codegen/src/IntegerStep.php	IntegerStep.__construct	method	private		
+sym	php/codegen/src/IntegerStep.php	IntegerStep.isNonzeroDecimal	method	public	2	
+sym	php/codegen/src/IntegerStep.php	IntegerStep.of	method	public	6	The reduced step, or null when it is beyond the PHP `int` range; the literal is a nonzero decimal.
+sym	php/codegen/src/IntegerStep.php	IntegerStep.ofMember	method	public		The exact integer step of a member's `multipleOf`, null when it has none or it is refused at `$at`: ADR 0003 keeps `multipleOf` on `integ...
+sym	php/codegen/src/IntegerStep.php	IntegerStep.withoutFactor	method	private	2	Divides out `$factor` at most `$times` times, the share of 10^scale the numerator holds.
+file	php/codegen/src/IrPlace.php	
+sym	php/codegen/src/IrPlace.php	IrPlace	class	public		A place in the IR, or in the target entry for an option: its JSON Pointer and the operation it is in.
+sym	php/codegen/src/IrPlace.php	IrPlace.__construct	method	public		
+sym	php/codegen/src/IrPlace.php	IrPlace.below	method	public		
+sym	php/codegen/src/IrPlace.php	IrPlace.inEntry	method	public		Where a refusal or a warning is, as `vendor/bin/seampact` prints it.
+sym	php/codegen/src/IrPlace.php	IrPlace.ofOperation	method	public		
+sym	php/codegen/src/IrPlace.php	IrPlace.root	method	public		
+file	php/codegen/src/KeptForms.php	
+sym	php/codegen/src/KeptForms.php	KeptForms	class	public		The forms a PHP target generates, read from the operations the entry keeps (ADR 0022 and 0023 "Refused by name or waiting"): a form the t...
+sym	php/codegen/src/KeptForms.php	KeptForms.__construct	method	public		
+sym	php/codegen/src/KeptForms.php	KeptForms.enums	method	public	3	
+sym	php/codegen/src/KeptForms.php	KeptForms.errors	method	public	3	
+sym	php/codegen/src/KeptForms.php	KeptForms.firstReadOf	method	private	3	
+sym	php/codegen/src/KeptForms.php	KeptForms.handlerHeaders	method	public		The header params that reach the handler.
+sym	php/codegen/src/KeptForms.php	KeptForms.isFormScalarList	method	private	2	
+sym	php/codegen/src/KeptForms.php	KeptForms.isScalarTemplate	method	private	2	
+sym	php/codegen/src/KeptForms.php	KeptForms.maps	method	public	2	
+sym	php/codegen/src/KeptForms.php	KeptForms.memberRouteOf	method	private	2	
+sym	php/codegen/src/KeptForms.php	KeptForms.memberUrlSlotWritten	method	private	2	The member URL slot the operation's page items or item responses write, or null.
+sym	php/codegen/src/KeptForms.php	KeptForms.objects	method	public	2	
+sym	php/codegen/src/KeptForms.php	KeptForms.operations	method	public	5	
+sym	php/codegen/src/KeptForms.php	KeptForms.pageBodyTemplates	method	private	2	
+sym	php/codegen/src/KeptForms.php	KeptForms.pending	method	private	2	
+sym	php/codegen/src/KeptForms.php	KeptForms.readAccess	method	private	2	
+sym	php/codegen/src/KeptForms.php	KeptForms.readAccessDeclarations	method	private	2	The rights, rules and scopes an operation asks: a declared params schema is generated, since the decide request carries it typed, and an ...
+sym	php/codegen/src/KeptForms.php	KeptForms.readAfterOneZeroMembers	method	private	2	Forms no boundary runtime of the reference contract runs, refused by name as on the Node and Spring targets.
+sym	php/codegen/src/KeptForms.php	KeptForms.readBucket	method	private	2	A throttle rule's bucket: its key reads the request's path, a resolved scope or the principal.
+sym	php/codegen/src/KeptForms.php	KeptForms.readCredentialSchemes	method	private	2	The query and HTTP Basic schemes no PHP boundary reads a credential from, refused as the Node servers do.
+sym	php/codegen/src/KeptForms.php	KeptForms.readDeclarationExtensions	method	private	3	
+sym	php/codegen/src/KeptForms.php	KeptForms.readEnum	method	private	3	
+sym	php/codegen/src/KeptForms.php	KeptForms.readError	method	private	2	
+sym	php/codegen/src/KeptForms.php	KeptForms.readFormat	method	private	2	A success envelope the boundary renders around the payload (`{ data: $payload }`), as the Node targets render it: with no format meta mem...
+sym	php/codegen/src/KeptForms.php	KeptForms.readIdentity	method	private	2	
+sym	php/codegen/src/KeptForms.php	KeptForms.readInput	method	private	2	
+sym	php/codegen/src/KeptForms.php	KeptForms.readMap	method	private	2	A map schema the target writes: its values are read like any type, its keys are refused (a PHP array keys by string).
+sym	php/codegen/src/KeptForms.php	KeptForms.readMemberUrlSlots	method	private	2	`$itemSelf`, and `$self` of an item envelope, are the member URL of a resource that has an id property: the boundary builds it from the r...
+sym	php/codegen/src/KeptForms.php	KeptForms.readObject	method	private	2	
+sym	php/codegen/src/KeptForms.php	KeptForms.readOperation	method	private	2	
+sym	php/codegen/src/KeptForms.php	KeptForms.readPageHeaders	method	private	2	A page header is written as text: a template that renders an object or an array has no header value.
+sym	php/codegen/src/KeptForms.php	KeptForms.readPageTemplates	method	private	2	The page body (the style's own, or the format's page), the style's meta and headers, each read once: a slot the page reply does not fill ...
+sym	php/codegen/src/KeptForms.php	KeptForms.readParam	method	private	2	
+sym	php/codegen/src/KeptForms.php	KeptForms.readPath	method	private	2	Laravel's and Symfony's routers match the decoded path, which the boundary refuses for a percent-encoded static segment (ADR 0023 and 002...
+sym	php/codegen/src/KeptForms.php	KeptForms.readPrincipalEnums	method	private	2	The enums of the principal's members, which its generated principal class types them with.
+sym	php/codegen/src/KeptForms.php	KeptForms.readRef	method	private	2	
+sym	php/codegen/src/KeptForms.php	KeptForms.readRequirementDeclaration	method	private	4	
+sym	php/codegen/src/KeptForms.php	KeptForms.readRequirements	method	private	2	
+sym	php/codegen/src/KeptForms.php	KeptForms.readResponse	method	private	2	
+sym	php/codegen/src/KeptForms.php	KeptForms.readScalar	method	private	2	
+sym	php/codegen/src/KeptForms.php	KeptForms.readSignatureScheme	method	private	2	A signed identity's scheme: verified by its template, with a key id the contract writes.
+sym	php/codegen/src/KeptForms.php	KeptForms.readSuccessShape	method	private	2	The format's shape of a response with a body, read once per format and shape.
+sym	php/codegen/src/KeptForms.php	KeptForms.readType	method	private	8	
+sym	php/codegen/src/KeptForms.php	KeptForms.readWaitingMembers	method	private	2	
+sym	php/codegen/src/KeptForms.php	KeptForms.responseHeaders	method	public		The headers each response of the operation writes from its own IR headers, by status (`ResponseHeaderEntries`).
+sym	php/codegen/src/KeptForms.php	KeptForms.slotPath	method	private	2	
+sym	php/codegen/src/KeptForms.php	KeptForms.templateSlots	method	private	5	
+sym	php/codegen/src/KeptForms.php	KeptForms.withControlsEscaped	method	private	2	A control character is printed as `\u0007`, never raw, since the CLI prints the message as is.
+sym	php/codegen/src/KeptForms.php	KeptForms.writesRecordWire	method	private		Whether the target fills the record slots (`$id`, `$fields`, `$collection`) and writes the record media.
+file	php/codegen/src/OperationNames.php	
+sym	php/codegen/src/OperationNames.php	OperationNames	class	public		The framework-neutral PHP names of one operation: its handler method and the classes every PHP target writes for it.
+sym	php/codegen/src/OperationNames.php	OperationNames.__construct	method	public		
+file	php/codegen/src/OperationTypes.php	
+sym	php/codegen/src/OperationTypes.php	OperationTypes	class	public		The types of each operation (ADR 0023 "Placement"): its input, made of the path, query, header and body parts it declares; its result int...
+sym	php/codegen/src/OperationTypes.php	OperationTypes.__construct	method	public		
+sym	php/codegen/src/OperationTypes.php	OperationTypes.errorsFile	method	private	2	
+sym	php/codegen/src/OperationTypes.php	OperationTypes.files	method	public		
+sym	php/codegen/src/OperationTypes.php	OperationTypes.nativePageClass	method	private	4	
+sym	php/codegen/src/OperationTypes.php	OperationTypes.pageFile	method	private	2	The page a paged list's handler returns: its items and the facts its paging style reads from the handler (`handlerResult`), each optional...
+sym	php/codegen/src/OperationTypes.php	OperationTypes.paramsClassOf	method	public	2	
+sym	php/codegen/src/OperationTypes.php	OperationTypes.paramsFile	method	private	2	
+sym	php/codegen/src/OperationTypes.php	OperationTypes.responseFile	method	private	2	
+file	php/codegen/src/OptionValues.php	
+sym	php/codegen/src/OptionValues.php	OptionValues	class	public		The raw options of one target entry, read key by key: an unknown key, or a value outside its set, is refused by name at `/options/<key>`,...
+sym	php/codegen/src/OptionValues.php	OptionValues.__construct	method	public		
+sym	php/codegen/src/OptionValues.php	OptionValues.choice	method	public		The case named by the option, `$default` when it is left out, or null once refused.
+sym	php/codegen/src/OptionValues.php	OptionValues.flag	method	public		The option's boolean, `$default` when it is left out, or null once refused.
+sym	php/codegen/src/OptionValues.php	OptionValues.has	method	public		
+sym	php/codegen/src/OptionValues.php	OptionValues.refuse	method	public	4	
+sym	php/codegen/src/OptionValues.php	OptionValues.shown	method	public	3	
+sym	php/codegen/src/OptionValues.php	OptionValues.target	method	public	4	
+sym	php/codegen/src/OptionValues.php	OptionValues.value	method	public	2	
+file	php/codegen/src/PcrePattern.php	
+sym	php/codegen/src/PcrePattern.php	PcrePattern	class	public		The PCRE form of a contract pattern (ADR 0003 `pattern`), as the generated PHP code writes it.
+sym	php/codegen/src/PcrePattern.php	PcrePattern.__construct	method	private		
+sym	php/codegen/src/PcrePattern.php	PcrePattern.of	method	public	3	The normalised pattern between the first delimiter it does not hold, then `$modifiers`; null when it holds all.
+sym	php/codegen/src/PcrePattern.php	PcrePattern.refuse	method	public		Refuses a pattern that holds every delimiter, as `pattern.delimiter.unsupported` at `$at`.
+file	php/codegen/src/PendingForm.php	
+file	php/codegen/src/PhpClassFile.php	
+sym	php/codegen/src/PhpClassFile.php	PhpClassFile	class	public		One generated PHP file holding one class-like type: its namespace and the `use` lines its names need.
+sym	php/codegen/src/PhpClassFile.php	PhpClassFile.__construct	method	public		
+sym	php/codegen/src/PhpClassFile.php	PhpClassFile.alias	method	public	2	The prefix to write before the names of `$namespace` in this file's code: `$alias`, imported with `use <namespace> as <alias>` and claime...
+sym	php/codegen/src/PhpClassFile.php	PhpClassFile.name	method	public	7	The name to write for `$className` in this file's code and docs: its short name when free, claimed for the rest of the file (imported fro...
+sym	php/codegen/src/PhpClassFile.php	PhpClassFile.namespaceOf	method	public	2	
+sym	php/codegen/src/PhpClassFile.php	PhpClassFile.path	method	public	2	The relative path of the file under the output directory, from the namespace below `$rootNamespace`.
+sym	php/codegen/src/PhpClassFile.php	PhpClassFile.shortNameOf	method	public	2	
+sym	php/codegen/src/PhpClassFile.php	PhpClassFile.type	method	public	4	`$className` for a type declaration (`setType`, `setExtends`, `addImplement`), which Nette takes fully qualified and the printer shortens...
+file	php/codegen/src/PhpNames.php	
+sym	php/codegen/src/PhpNames.php	PhpNames	class	public		The PHP identifiers of IR names and wire names (ADR 0007 sections 4 and 5, PHP column).
+sym	php/codegen/src/PhpNames.php	PhpNames.__construct	method	private		
+sym	php/codegen/src/PhpNames.php	PhpNames.identifier	method	public		
+sym	php/codegen/src/PhpNames.php	PhpNames.memberIdentifier	method	public		The member identifier of a wire name, or of its `codeName` when it has one; null when it yields no segment.
+file	php/codegen/src/PhpStyle.php	
+file	php/codegen/src/PhpType.php	
+sym	php/codegen/src/PhpType.php	PhpType	class	public		A PHP type as the generated code declares it: the native type (classes fully qualified) and its PHPDoc form.
+sym	php/codegen/src/PhpType.php	PhpType.__construct	method	public		
+sym	php/codegen/src/PhpType.php	PhpType.needsDoc	method	public		Whether the PHPDoc says more than the native type (a generic), so a `@param` line is written for it.
+file	php/codegen/src/PhpTypes.php	
+sym	php/codegen/src/PhpTypes.php	PhpTypes	class	public		The PHP types of the IR's type uses (ADR 0023 "Types and validation"): `DateTimeImmutable` for a `date-time`, `int` for an integer, a bac...
+sym	php/codegen/src/PhpTypes.php	PhpTypes.__construct	method	public		
+sym	php/codegen/src/PhpTypes.php	PhpTypes.isNullable	method	public	2	Whether the type use itself admits null; an opaque value is `mixed`, which admits it without being nullable.
+sym	php/codegen/src/PhpTypes.php	PhpTypes.of	method	public	2	
+sym	php/codegen/src/PhpTypes.php	PhpTypes.ofParam	method	public		The type of a parameter: `?T` when it is optional.
+sym	php/codegen/src/PhpTypes.php	PhpTypes.ofProperty	method	public		The type of an object property: `?T` when optional or nullable, `Field<T>` when both.
+sym	php/codegen/src/PhpTypes.php	PhpTypes.orNull	method	private	4	
+sym	php/codegen/src/PhpTypes.php	PhpTypes.plain	method	private	2	
+sym	php/codegen/src/PhpTypes.php	PhpTypes.promote	method	public		Adds `$type` as a promoted constructor parameter, with its PHPDoc line when the native type says less.
+sym	php/codegen/src/PhpTypes.php	PhpTypes.withoutNull	method	private	2	
+file	php/codegen/src/RedactedMembers.php	
+sym	php/codegen/src/RedactedMembers.php	RedactedMembers	class	public		The redaction of a generated class that holds a sensitive value (ADR 0023 "Redaction"): its constructor marks the parameter `#[\Sensitive...
+sym	php/codegen/src/RedactedMembers.php	RedactedMembers.__construct	method	private		
+sym	php/codegen/src/RedactedMembers.php	RedactedMembers.isSensitive	method	public		Whether a value of `$type` is sensitive: a sensitive scalar, or a list of them.
+sym	php/codegen/src/RedactedMembers.php	RedactedMembers.redact	method	public		Redacts the promoted parameters `$sensitive` of `$constructor`; does nothing when the list is empty.
+file	php/codegen/src/Refusals.php	
+sym	php/codegen/src/Refusals.php	Refusals	class	public		Collects why the generator writes no file, each reason with its code and fix; one form is refused once per place.
+sym	php/codegen/src/Refusals.php	Refusals.__construct	method	public		
+sym	php/codegen/src/Refusals.php	Refusals.add	method	public		
+sym	php/codegen/src/Refusals.php	Refusals.inconsistent	method	public		An IR that breaks a rule the compiler guarantees, such as a reference to a missing schema.
+sym	php/codegen/src/Refusals.php	Refusals.isEmpty	method	public		
+sym	php/codegen/src/Refusals.php	Refusals.pending	method	public		A form this release of the target does not generate, with its arrival: `<form>.unsupported`.
+sym	php/codegen/src/Refusals.php	Refusals.throwIfAny	method	public		
+sym	php/codegen/src/Refusals.php	Refusals.unknownValue	method	public		A value this IR revision allows but this generator does not know (ADR 0005 section 3).
+sym	php/codegen/src/Refusals.php	Refusals.waiting	method	public		A form a later release, or a consumer, brings: `<form>.unsupported`.
+sym	php/codegen/src/Refusals.php	Refusals.waitingForRelease	method	public		A form a named later release of the target brings, such as 'laravel-3': `<form>.unsupported`.
+sym	php/codegen/src/Refusals.php	Refusals.waitingWithFix	method	public	2	A form a later release, or a consumer, brings, with the fix that suits it: `<form>.unsupported`.
+file	php/codegen/src/ResponseHeaderEntries.php	
+sym	php/codegen/src/ResponseHeaderEntries.php	ResponseHeaderEntries	class	public		The response headers the boundary writes from a response's own IR headers (ADR 0004 section 7): the deprecation, sunset and successor lin...
+sym	php/codegen/src/ResponseHeaderEntries.php	ResponseHeaderEntries.__construct	method	public		
+sym	php/codegen/src/ResponseHeaderEntries.php	ResponseHeaderEntries.deprecationEntry	method	private	2	
+sym	php/codegen/src/ResponseHeaderEntries.php	ResponseHeaderEntries.deprecationValue	method	public		RFC 9745: `@` and the unix seconds of the day at 00:00:00 UTC; null for a text that is no calendar date.
+sym	php/codegen/src/ResponseHeaderEntries.php	ResponseHeaderEntries.entityTagEntry	method	private	2	The `ETag` of an item versioned by `If-Match`, from the item property the version is compared with.
+sym	php/codegen/src/ResponseHeaderEntries.php	ResponseHeaderEntries.entry	method	private	3	
+sym	php/codegen/src/ResponseHeaderEntries.php	ResponseHeaderEntries.isSameOrigin	method	private	2	
+sym	php/codegen/src/ResponseHeaderEntries.php	ResponseHeaderEntries.of	method	public	3	The entries of one response, each a header the boundary writes; a header it cannot write is refused by name.
+sym	php/codegen/src/ResponseHeaderEntries.php	ResponseHeaderEntries.successorLinkEntry	method	private	2	
+sym	php/codegen/src/ResponseHeaderEntries.php	ResponseHeaderEntries.sunsetValue	method	public		RFC 8594 and RFC 9110 section 5.6.7: the IMF-fixdate of the day at 00:00:00 GMT; null for no calendar date.
+sym	php/codegen/src/ResponseHeaderEntries.php	ResponseHeaderEntries.utcMidnight	method	private	3	The calendar day at 00:00:00 UTC, from its fields alone, never the machine's zone.
+file	php/codegen/src/ResponsesMode.php	
+file	php/codegen/src/RestrictedSortKeys.php	
+sym	php/codegen/src/RestrictedSortKeys.php	RestrictedSortKeys	class	public		Sort keys restricted by a right, which the boundary does not ask yet (ADR 0012 step 7), as on the Spring target.
+sym	php/codegen/src/RestrictedSortKeys.php	RestrictedSortKeys.__construct	method	private		
+sym	php/codegen/src/RestrictedSortKeys.php	RestrictedSortKeys.refuse	method	public		Refuses by name each sort key of the operation that a right restricts.
+file	php/codegen/src/RouteHelpers.php	
+sym	php/codegen/src/RouteHelpers.php	RouteHelpers	class	public		The route helpers of one api on the PHP targets (ADR 0023 and 0024 "Routes"), beside the contract class: `<Api>RouteNames`, one constant ...
+sym	php/codegen/src/RouteHelpers.php	RouteHelpers.__construct	method	public		
+sym	php/codegen/src/RouteHelpers.php	RouteHelpers.addParameter	method	private	2	The parameter's variable name, or null when its wire name yields no identifier.
+sym	php/codegen/src/RouteHelpers.php	RouteHelpers.addUrlMethod	method	private	2	
+sym	php/codegen/src/RouteHelpers.php	RouteHelpers.constantName	method	private	2	`GET_TASK` for operation `getTask`: its name's segments, upper-cased and joined by `_`, with the trailing `_` an enum member gets when th...
+sym	php/codegen/src/RouteHelpers.php	RouteHelpers.files	method	public		
+sym	php/codegen/src/RouteHelpers.php	RouteHelpers.routeName	method	public	2	The route name a PHP target registers for an operation, as the runtime's `ApiContract::routeName` reads it.
+file	php/codegen/src/RoutePlaceholder.php	
+sym	php/codegen/src/RoutePlaceholder.php	RoutePlaceholder	class	public		The names of a route's placeholders on the PHP targets: each input property's name (`{taskId}`), so `route()`, a route's parameters and m...
+sym	php/codegen/src/RoutePlaceholder.php	RoutePlaceholder.__construct	method	private		
+sym	php/codegen/src/RoutePlaceholder.php	RoutePlaceholder.namesOf	method	public		The placeholders of the path segments `$segments`, in path order, or null when a parameter yields no name segment (refused with its input...
+sym	php/codegen/src/RoutePlaceholder.php	RoutePlaceholder.positionalName	method	private	2	
+file	php/codegen/src/RulesMode.php	
+file	php/codegen/src/RuntimeClasses.php	
+sym	php/codegen/src/RuntimeClasses.php	RuntimeClasses	class	public		The full names of the runtime classes generated code imports from the installed packages (ADR 0025 "The runtime packages"): a target's ow...
+sym	php/codegen/src/RuntimeClasses.php	RuntimeClasses.__construct	method	public		
+sym	php/codegen/src/RuntimeClasses.php	RuntimeClasses.name	method	public	3	
+file	php/codegen/src/SchemaMemberAttributes.php	
+sym	php/codegen/src/SchemaMemberAttributes.php	SchemaMemberAttributes	interface	public		A target's own attributes on the promoted members of the generated schema classes, such as validation constraints.
+sym	php/codegen/src/SchemaMemberAttributes.php	SchemaMemberAttributes.addTo	method	public		Adds the attributes of `$property`, found at `$at` in the IR, to its promoted parameter in `$file`.
+file	php/codegen/src/SchemaTypes.php	
+sym	php/codegen/src/SchemaTypes.php	SchemaTypes	class	public		The value types of the kept schemas: a `final readonly` class per object and a backed enum per enum.
+sym	php/codegen/src/SchemaTypes.php	SchemaTypes.__construct	method	public		
+sym	php/codegen/src/SchemaTypes.php	SchemaTypes.enumFile	method	private	2	
+sym	php/codegen/src/SchemaTypes.php	SchemaTypes.files	method	public		
+sym	php/codegen/src/SchemaTypes.php	SchemaTypes.objectFile	method	private	2	
+file	php/codegen/src/TargetOptions.php	
+sym	php/codegen/src/TargetOptions.php	TargetOptions	class	public		The options every PHP framework target takes (ADR 0023 and 0024 "Options and registration").
+sym	php/codegen/src/TargetOptions.php	TargetOptions.__construct	method	public		
+sym	php/codegen/src/TargetOptions.php	TargetOptions.indentOf	method	private	2	
+sym	php/codegen/src/TargetOptions.php	TargetOptions.read	method	public	3	The shared options, or null when one of them was refused into the values' refusals.
+file	php/codegen/src/TypeNames.php	
+sym	php/codegen/src/TypeNames.php	TypeNames	interface	public		The PHP class a target writes for each kept schema and enum, null for one it does not write.
+sym	php/codegen/src/TypeNames.php	TypeNames.enumClass	method	public		
+sym	php/codegen/src/TypeNames.php	TypeNames.schemaClass	method	public		

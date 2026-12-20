@@ -1,0 +1,23 @@
+dir	crates/plan/src/routes		
+file	crates/plan/src/routes/path_placeholder.rs	The `{name}` placeholders of a contract path segment.
+sym	crates/plan/src/routes/path_placeholder.rs	contains_placeholder	function	pub		Whether `segment` holds a placeholder, the pattern `\{[^}]+\}`.
+sym	crates/plan/src/routes/path_placeholder.rs	is_whole_placeholder	function	pub		Whether `segment` is one placeholder and nothing else, the pattern `^\{[^}]+\}$`.
+file	crates/plan/src/routes/path_segment_refusals.rs	The path segments a router cannot read as the contract writes them, refused by name until a form is proven.
+sym	crates/plan/src/routes/path_segment_refusals.rs	CONTROL_ESCAPE_WIDTH	constant	private		
+sym	crates/plan/src/routes/path_segment_refusals.rs	ENCODED_SEGMENT_FIX	constant	private		
+sym	crates/plan/src/routes/path_segment_refusals.rs	FIRST_ENCODED_HIGH_CODE_POINT	constant	private		
+sym	crates/plan/src/routes/path_segment_refusals.rs	LAST_ENCODED_LOW_CODE_POINT	constant	private		
+sym	crates/plan/src/routes/path_segment_refusals.rs	LITERAL_DESCRIPTION	constant	private		
+sym	crates/plan/src/routes/path_segment_refusals.rs	MIXED_DESCRIPTION	constant	private		
+sym	crates/plan/src/routes/path_segment_refusals.rs	PARAMETER_PREFIX	constant	private		
+sym	crates/plan/src/routes/path_segment_refusals.rs	UNREACHABLE_PRINTABLE_CHARACTERS	constant	private		A client percent-encodes in a path the controls, the space, DEL and every non-ASCII character, and a server refuses or rewrites these (`\...
+sym	crates/plan/src/routes/path_segment_refusals.rs	WILDCARD	constant	private		
+sym	crates/plan/src/routes/path_segment_refusals.rs	encoded_segment_refusals	function	pub		The refusals of the static segments a client sends percent-encoded or a server cannot read raw, such as `my tasks`: the boundary matches ...
+sym	crates/plan/src/routes/path_segment_refusals.rs	is_literal_segment	function	private	2	
+sym	crates/plan/src/routes/path_segment_refusals.rs	is_mixed_segment	function	private	2	
+sym	crates/plan/src/routes/path_segment_refusals.rs	is_sent_percent_encoded	function	private	2	
+sym	crates/plan/src/routes/path_segment_refusals.rs	refuse_router_segments	function	pub		The refusals of the segments the router reads as syntax, one refusal per operation and kind: all operations of a kind before the next kin...
+sym	crates/plan/src/routes/path_segment_refusals.rs	segment_refusals	function	private	3	
+sym	crates/plan/src/routes/path_segment_refusals.rs	with_controls_escaped	function	private	2	
+file	crates/plan/src/routes/route_order.rs	The order the Node server targets register their contract routes in: most specific first.
+sym	crates/plan/src/routes/route_order.rs	compare_route_specificity	function	pub		Compares two path templates segment by segment, a static segment before a param, so `/tasks/search` comes before `/tasks/{id}`; when the ...

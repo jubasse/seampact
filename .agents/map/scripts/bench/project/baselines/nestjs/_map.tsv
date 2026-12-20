@@ -1,0 +1,23 @@
+dir	scripts/bench/project/baselines/nestjs		
+file	scripts/bench/project/baselines/nestjs/server.mts	The hand-written NestJS server on Express: one controller with a method per contract route, the framework's decorators for the params, qu...
+sym	scripts/bench/project/baselines/nestjs/server.mts	BODY_LIMIT_BYTES	constant	private		
+sym	scripts/bench/project/baselines/nestjs/server.mts	BaselineController	class	private		
+sym	scripts/bench/project/baselines/nestjs/server.mts	BaselineController.createTask	method	public		
+sym	scripts/bench/project/baselines/nestjs/server.mts	BaselineController.getChannel	method	public		
+sym	scripts/bench/project/baselines/nestjs/server.mts	BaselineController.health	method	public	2	
+sym	scripts/bench/project/baselines/nestjs/server.mts	BaselineController.listTasks	method	public		
+sym	scripts/bench/project/baselines/nestjs/server.mts	BaselineController.payments	method	public	2	
+sym	scripts/bench/project/baselines/nestjs/server.mts	BaselineController.updateTask	method	public		
+sym	scripts/bench/project/baselines/nestjs/server.mts	BaselineModule	class	private		
+sym	scripts/bench/project/baselines/nestjs/server.mts	HOST	constant	private		
+sym	scripts/bench/project/baselines/nestjs/server.mts	IncomingRequest	interface	private		
+sym	scripts/bench/project/baselines/nestjs/server.mts	OutgoingResponse	interface	private		
+sym	scripts/bench/project/baselines/nestjs/server.mts	OutgoingResponse.setHeader	method	public		
+sym	scripts/bench/project/baselines/nestjs/server.mts	OutgoingResponse.status	method	public		
+sym	scripts/bench/project/baselines/nestjs/server.mts	PathFields	alias	private		
+sym	scripts/bench/project/baselines/nestjs/server.mts	RunningServer	interface	export		
+sym	scripts/bench/project/baselines/nestjs/server.mts	RunningServer.close	method	public		
+sym	scripts/bench/project/baselines/nestjs/server.mts	TextFields	alias	private		
+sym	scripts/bench/project/baselines/nestjs/server.mts	portOf	function	private	2	
+sym	scripts/bench/project/baselines/nestjs/server.mts	reply	function	private		Runs the baseline route, sets the status on the passthrough response and returns the body for Nest to send.
+sym	scripts/bench/project/baselines/nestjs/server.mts	startServer	function	export		

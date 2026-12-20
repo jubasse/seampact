@@ -1,0 +1,21 @@
+dir	python/fastapi/fastapi_tests		The tests of `seampact-fastapi`: a package, so pytest nev...
+sub	python/fastapi/fastapi_tests/golden/reference/tasks	The generated code of api 'tasks' for the FastAPI target.
+sub	python/fastapi/fastapi_tests/golden/reference/tasks_service	The generated code of api 'tasksService' for the FastAPI ...
+file	python/fastapi/fastapi_tests/__init__.py	The tests of `seampact-fastapi`: a package, so pytest never imports them under a `fastapi` parent module, which
+file	python/fastapi/fastapi_tests/conftest.py	Fixtures shared by the tests of `seampact-fastapi`: the repository the golden IRs live in.
+sym	python/fastapi/fastapi_tests/conftest.py	_REPOSITORY_ROOT	variable	protected		python/fastapi/fastapi_tests/conftest.py: the repository root is three directories up from this one.
+sym	python/fastapi/fastapi_tests/conftest.py	repository_root	function	public		
+file	python/fastapi/fastapi_tests/golden_app.py	A live app of the golden `tasks` api for the tests that call it through `TestClient`: every handler factory, the
+sym	python/fastapi/fastapi_tests/golden_app.py	AdmittedUser	class	public		Admits every caller as the same user.
+sym	python/fastapi/fastapi_tests/golden_app.py	AllowingHooks	class	public		Admits every caller, resolves every scope and allows every right; the hook named in `throwing` raises instead.
+sym	python/fastapi/fastapi_tests/golden_app.py	CALLER_ID	variable	public		
+sym	python/fastapi/fastapi_tests/golden_app.py	ChannelsEndpoints	class	public		`listChannels` answers one empty page with a next cursor, so its links are written.
+sym	python/fastapi/fastapi_tests/golden_app.py	ForgetfulIdempotencyStore	class	public		Starts every request and keeps nothing.
+sym	python/fastapi/fastapi_tests/golden_app.py	GOLDEN_API	variable	public		
+sym	python/fastapi/fastapi_tests/golden_app.py	HOOK_FAILURE	variable	public		
+sym	python/fastapi/fastapi_tests/golden_app.py	NEXT_CURSOR	variable	public		
+sym	python/fastapi/fastapi_tests/golden_app.py	USER_IDENTITY	variable	public		
+sym	python/fastapi/fastapi_tests/golden_app.py	bound_app	function	public		
+sym	python/fastapi/fastapi_tests/golden_app.py	golden_module	function	public		
+sym	python/fastapi/fastapi_tests/golden_app.py	served	function	public	2	
+sym	python/fastapi/fastapi_tests/golden_app.py	served_with_every_hook	function	public		

@@ -1,0 +1,3 @@
+dir	packages/packs/pack-hal	@seampact/pack-hal	Seampact convention pack for HAL: items and pages with li...
+file	packages/packs/pack-hal/README.md	Seampact convention pack for HAL: items and pages with links and embedded, and Spring HATEOAS's page object.
+doc	packages/packs/pack-hal/README.md	#	@seampact/pack-hal		pack-hal

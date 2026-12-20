@@ -1,0 +1,4 @@
+dir	php/hooks		The hook interfaces, decision and subject types that seam...
+sub	php/hooks/src	
+file	php/hooks/README.md	The hook interfaces, decision and subject types that seampact-generated PHP boundaries call and your application implements.
+doc	php/hooks/README.md	#	seampact/hooks		

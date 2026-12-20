@@ -1,0 +1,16 @@
+dir	packages/core/compiler/src/passes/link		The link pass (ADR 0006): workspace checks across the api...
+file	packages/core/compiler/src/passes/link/index.ts	The link pass (ADR 0006): workspace checks across the apis' IRs, such as the relays superset check.
+file	packages/core/compiler/src/passes/link/pass.ts	
+sym	packages/core/compiler/src/passes/link/pass.ts	linkPass	constant	export		The link pass (ADR 0006 section 3): diagnostics only, over the derived draft of every api, the `relays` superset.
+file	packages/core/compiler/src/passes/link/relays.ts	
+sym	packages/core/compiler/src/passes/link/relays.ts	Apis	alias	private		
+sym	packages/core/compiler/src/passes/link/relays.ts	LINK_GATEWAY_DERIVATIONS	constant	export		The gateway's own derivations (`docs/grammar/07-routes.md` "Relays"): the access and api-wide codes the gateway answers itself, which a r...
+sym	packages/core/compiler/src/passes/link/relays.ts	LINK_RELAY_SUPERSET_RULE	constant	export		
+sym	packages/core/compiler/src/passes/link/relays.ts	PublicError	alias	private		
+sym	packages/core/compiler/src/passes/link/relays.ts	SUPERSET_FIX	constant	private		
+sym	packages/core/compiler/src/passes/link/relays.ts	isGatewayOwn	constant	private		
+sym	packages/core/compiler/src/passes/link/relays.ts	isOperation	constant	private		
+sym	packages/core/compiler/src/passes/link/relays.ts	linkRelaySuperset	function	export		Reports, under the relay route's api, each code of a public operation its relay route does not answer.
+sym	packages/core/compiler/src/passes/link/relays.ts	publicErrorsOf	function	private		The errors of the public operation a relay route names, from a workspace draft or, else, a closed import.
+sym	packages/core/compiler/src/passes/link/relays.ts	rolesText	function	private		
+sym	packages/core/compiler/src/passes/link/relays.ts	supersetDiagnostic	function	private		

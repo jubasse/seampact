@@ -1,0 +1,33 @@
+dir	scripts/consumers/targets/api-platform/suite		
+file	scripts/consumers/targets/api-platform/suite/api-platform-app.ts	Serves the assembled API Platform consumer for the http suite.
+sym	scripts/consumers/targets/api-platform/suite/api-platform-app.ts	requiredEnvironment	function	export		
+sym	scripts/consumers/targets/api-platform/suite/api-platform-app.ts	startApiPlatformApp	function	export		
+file	scripts/consumers/targets/api-platform/suite/http-suite.suite.ts	Runs the shared http suite's `default`, `hand-written` and `boot` profiles against the assembled API Platform consumer (ADR 0015 "Suite p...
+sym	scripts/consumers/targets/api-platform/suite/http-suite.suite.ts	BOOT_TIMEOUT_MS	constant	private		
+sym	scripts/consumers/targets/api-platform/suite/http-suite.suite.ts	SUITE_TIMEOUT_MS	constant	private		
+sym	scripts/consumers/targets/api-platform/suite/http-suite.suite.ts	TARGET	constant	private		
+sym	scripts/consumers/targets/api-platform/suite/http-suite.suite.ts	TARGET_PROFILES	constant	private		
+sym	scripts/consumers/targets/api-platform/suite/http-suite.suite.ts	app	constant	private	3	
+sym	scripts/consumers/targets/api-platform/suite/http-suite.suite.ts	bootAppDirectoryOf	constant	private		
+sym	scripts/consumers/targets/api-platform/suite/http-suite.suite.ts	bootCacheRoot	constant	private		A boot is `cache:warmup` into a cache directory of its own, which builds the container (the boot check's compiler pass) and loads the rou...
+sym	scripts/consumers/targets/api-platform/suite/http-suite.suite.ts	bootRun	function	private		
+sym	scripts/consumers/targets/api-platform/suite/http-suite.suite.ts	bootRuns	variable	private		
+sym	scripts/consumers/targets/api-platform/suite/http-suite.suite.ts	describeHttpProfile	function	private		
+sym	scripts/consumers/targets/api-platform/suite/http-suite.suite.ts	readCredentials	function	private		
+sym	scripts/consumers/targets/api-platform/suite/http-suite.suite.ts	reportDirectory	constant	private		
+file	scripts/consumers/targets/api-platform/suite/native-security.suite.ts	API Platform's `security` on a contract operation (ADR 0029 "Native security"): the consumer's metadata decorator secures `createTask` wi...
+sym	scripts/consumers/targets/api-platform/suite/native-security.suite.ts	CREATE_TASK_PATH	constant	private		
+sym	scripts/consumers/targets/api-platform/suite/native-security.suite.ts	FORBIDDEN_CODE	constant	private		
+sym	scripts/consumers/targets/api-platform/suite/native-security.suite.ts	PROBE_HEADER	constant	private		
+sym	scripts/consumers/targets/api-platform/suite/native-security.suite.ts	createTask	function	private	2	
+sym	scripts/consumers/targets/api-platform/suite/native-security.suite.ts	credentials	constant	private		
+file	scripts/consumers/targets/api-platform/suite/pack.suite.ts	Runs the shared http suite's `pack:api-platform` profile against the API Platform consumer built over the reference contract with `@seamp...
+sym	scripts/consumers/targets/api-platform/suite/pack.suite.ts	PACK	constant	private		
+sym	scripts/consumers/targets/api-platform/suite/pack.suite.ts	SUITE_TIMEOUT_MS	constant	private		
+sym	scripts/consumers/targets/api-platform/suite/pack.suite.ts	TARGET	constant	private		
+sym	scripts/consumers/targets/api-platform/suite/pack.suite.ts	app	constant	private	3	
+sym	scripts/consumers/targets/api-platform/suite/pack.suite.ts	readCredentials	function	private		
+sym	scripts/consumers/targets/api-platform/suite/pack.suite.ts	reportDirectory	constant	private		
+file	scripts/consumers/targets/api-platform/suite/suite-refusals.ts	The cases the API Platform consumer does not run, by case id, with the reason: the changes feed that no PHP target serves yet.
+sym	scripts/consumers/targets/api-platform/suite/suite-refusals.ts	API_PLATFORM_SUITE_REFUSALS	constant	export		
+file	scripts/consumers/targets/api-platform/suite/vitest.config.ts	Runs the http suite against the assembled API Platform consumer; never part of the repository's own test run.

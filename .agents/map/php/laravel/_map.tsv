@@ -1,0 +1,5 @@
+dir	php/laravel		Seampact target for Laravel 13: generates the FormRequest...
+sub	php/laravel/runtime	
+sub	php/laravel/src	
+file	php/laravel/README.md	Seampact target for Laravel 13: generates the FormRequests, types, controller interfaces, routes and boundary of an API contract.
+doc	php/laravel/README.md	#	seampact/laravel		

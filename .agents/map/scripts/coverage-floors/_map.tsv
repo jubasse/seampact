@@ -1,0 +1,56 @@
+dir	scripts/coverage-floors		A summary that counts no line for a floored package fails...
+file	scripts/coverage-floors/README.md	A summary that counts no line for a floored package fails by name (it would read as fully covered).
+doc	scripts/coverage-floors/README.md	#	Coverage floors: `floors.json`, the lowest line and branch coverage each package may fall to, and `check.ts`, which checks a vitest, cove...		
+file	scripts/coverage-floors/check.ts	Checks a coverage summary against the per-package floors of `scripts/coverage-floors/floors.json`: each CI job that runs a language's tes...
+sym	scripts/coverage-floors/check.ts	EXIT_FAILED	constant	private		
+sym	scripts/coverage-floors/check.ts	EXIT_PASSED	constant	private		
+sym	scripts/coverage-floors/check.ts	FLOORS_PATH	constant	private		
+sym	scripts/coverage-floors/check.ts	MeasuredSummary	interface	private		
+sym	scripts/coverage-floors/check.ts	main	function	private		
+sym	scripts/coverage-floors/check.ts	readSummary	function	private	2	
+sym	scripts/coverage-floors/check.ts	summaryFormatOf	function	private	2	
+file	scripts/coverage-floors/floors.ts	
+sym	scripts/coverage-floors/floors.ts	FLOOR_METRICS	constant	export		
+sym	scripts/coverage-floors/floors.ts	FloorCheck	interface	export		What the check found: every compared metric, and each problem as a sentence that names the fix.
+sym	scripts/coverage-floors/floors.ts	FloorMetric	alias	export	2	
+sym	scripts/coverage-floors/floors.ts	FloorsFile	interface	export		`scripts/coverage-floors/floors.json`: the floors of each package, keyed by its repository-relative directory, and the packages no CI job...
+sym	scripts/coverage-floors/floors.ts	MetricResult	interface	export		One line of the check: a package's metric, its measured percentage and its floor.
+sym	scripts/coverage-floors/floors.ts	PackageFloors	interface	export		The lowest percentages a package's tests may cover; `branches` only where the tool counts branches.
+sym	scripts/coverage-floors/floors.ts	SHOWN_DECIMALS	constant	private		
+sym	scripts/coverage-floors/floors.ts	belowFloorProblem	function	private	2	
+sym	scripts/coverage-floors/floors.ts	checkFloors	function	export		Compares measured coverage with the floors.
+sym	scripts/coverage-floors/floors.ts	floorPercent	function	private	3	
+sym	scripts/coverage-floors/floors.ts	formatPercent	function	private	3	
+sym	scripts/coverage-floors/floors.ts	formatResult	function	export		
+sym	scripts/coverage-floors/floors.ts	measuredNothingProblem	function	private	2	A run that counted no line proves nothing: it would read as fully covered, so a floored package must not pass on it.
+sym	scripts/coverage-floors/floors.ts	missingFloorProblem	function	private	2	
+sym	scripts/coverage-floors/floors.ts	packageFloors	function	private	2	
+sym	scripts/coverage-floors/floors.ts	parseFloorsFile	function	export		
+sym	scripts/coverage-floors/floors.ts	unmeasuredFloorProblems	function	private	2	
+file	scripts/coverage-floors/summaries.ts	
+sym	scripts/coverage-floors/summaries.ts	Counts	interface	export		Covered and total counts of one metric: lines (statements for coverage.py) or branches.
+sym	scripts/coverage-floors/summaries.ts	CoverageByPackage	alias	export		The coverage of each package, keyed by its repository-relative directory, as the floors file keys it.
+sym	scripts/coverage-floors/summaries.ts	CoverageInputError	class	export		Thrown when a summary or the floors file does not have its stated shape; the message names the file and the field.
+sym	scripts/coverage-floors/summaries.ts	PERCENT	constant	export		A whole coverage, and the top of a floor.
+sym	scripts/coverage-floors/summaries.ts	PYTHON_PACKAGE_DEPTH	constant	private		
+sym	scripts/coverage-floors/summaries.ts	PYTHON_WORKSPACE_DIRECTORY	constant	export		The uv workspace whose members, `python/<member>`, the coverage.py report's paths start from.
+sym	scripts/coverage-floors/summaries.ts	PackageCoverage	interface	export		What a coverage tool measured in one package; `branches` is absent when the tool counts no branches (pcov).
+sym	scripts/coverage-floors/summaries.ts	SUMMARY_FORMATS	constant	export		The summary formats the checker reads: vitest's `json-summary`, coverage.py's `json` report, and the Cobertura XML that PHPUnit writes fo...
+sym	scripts/coverage-floors/summaries.ts	SummaryFormat	alias	export		
+sym	scripts/coverage-floors/summaries.ts	TYPESCRIPT_PACKAGES_DIRECTORY	constant	export		The TypeScript packages, `packages/<group>/<name>`, that the vitest summary's files belong to.
+sym	scripts/coverage-floors/summaries.ts	TYPESCRIPT_PACKAGE_DEPTH	constant	private		
+sym	scripts/coverage-floors/summaries.ts	VITEST_TOTAL_KEY	constant	private		
+sym	scripts/coverage-floors/summaries.ts	addCounts	function	private	3	
+sym	scripts/coverage-floors/summaries.ts	addCoverage	function	private	3	
+sym	scripts/coverage-floors/summaries.ts	asCount	function	private	7	
+sym	scripts/coverage-floors/summaries.ts	asJsonObject	function	export	7	
+sym	scripts/coverage-floors/summaries.ts	coberturaCount	function	private	5	
+sym	scripts/coverage-floors/summaries.ts	coveragePyFileCoverage	function	private	2	A run without `--cov-branch` (or `branch = true`) has no branch counts.
+sym	scripts/coverage-floors/summaries.ts	packageDirectoryOf	function	private	3	
+sym	scripts/coverage-floors/summaries.ts	parseJsonObject	function	export	3	
+sym	scripts/coverage-floors/summaries.ts	percentOf	function	export		The percentage of `counts`; nothing to cover is fully covered.
+sym	scripts/coverage-floors/summaries.ts	readCoberturaReport	function	export		Reads the totals of a Cobertura report, all of whose files are one package's (`--coverage-cobertura` of PHPUnit).
+sym	scripts/coverage-floors/summaries.ts	readCoveragePyReport	function	export		Reads coverage.py's JSON report of a run from the uv workspace: each file's statements and branches, summed into its member.
+sym	scripts/coverage-floors/summaries.ts	readVitestSummary	function	export		Reads vitest's `coverage-summary.json`: one entry per file, keyed by absolute path, summed into its package.
+sym	scripts/coverage-floors/summaries.ts	repositoryRelativePath	function	private	2	
+sym	scripts/coverage-floors/summaries.ts	vitestCounts	function	private	3	

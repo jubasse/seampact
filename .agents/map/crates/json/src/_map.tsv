@@ -1,0 +1,149 @@
+dir	crates/json/src		JSON values as JavaScript holds them, and their canonical...
+file	crates/json/src/access.rs	Reading a JSON value by its kind.
+sym	crates/json/src/access.rs	JsonValue.as_items	method	pub		The items of this value when it is an array.
+sym	crates/json/src/access.rs	JsonValue.as_object	method	pub		The members of this value when it is an object, as `isRecord`: not a list and not `null`.
+sym	crates/json/src/access.rs	JsonValue.as_text	method	pub		The text of this value when it is a string.
+sym	crates/json/src/access.rs	is_text	function	pub		Whether `value` is the string `expected`.
+sym	crates/json/src/access.rs	items_of	function	pub		The items of `value` when it is an array, empty for any other value.
+sym	crates/json/src/access.rs	object_of	function	pub		The members of `value` when it is an object.
+sym	crates/json/src/access.rs	text_of	function	pub		The text of `value` when it is a string.
+file	crates/json/src/canonical.rs	The text of a JSON value: the IR and source-map bytes, the compact key of a value, and the indented text of a value in its own member order.
+sym	crates/json/src/canonical.rs	Format	struct	private		Everything that distinguishes one canonical writer from the other.
+sym	crates/json/src/canonical.rs	INDENT	constant	private		The indentation of one nesting level in a canonical document.
+sym	crates/json/src/canonical.rs	Layout	enum	private		How members and items are laid out.
+sym	crates/json/src/canonical.rs	MemberOrder	enum	private		The order members are written in.
+sym	crates/json/src/canonical.rs	NumberText	enum	private		Which text a number is written as.
+sym	crates/json/src/canonical.rs	canonical_document	function	pub		The IR file text of a value: every object's members sorted by the UTF-16 code units of their names, two-space indentation, LF line ending...
+sym	crates/json/src/canonical.rs	canonical_json	function	pub		The compact canonical text of a value, so two equal values written in another key order are one: `JSON.stringify` of the value with every...
+sym	crates/json/src/canonical.rs	indented_json	function	pub		The text `JSON.stringify(value, null, 2)` writes, then a final newline: members in the object's own order, two-space indentation, LF line...
+sym	crates/json/src/canonical.rs	stringify_json	function	pub		The text `JSON.stringify(value)` writes: no white space, members in the object's own order (array-index keys first, then insertion order)...
+sym	crates/json/src/canonical.rs	write_json_string	function	pub		Appends `text` as `JSON.stringify` writes a string: quoted, with `"`, `\` and the control characters escaped, every other character as it...
+file	crates/json/src/error.rs	The errors of reading JSON into the crate's types.
+sym	crates/json/src/error.rs	JsonError	enum	pub		A JSON value the crate's types cannot hold.
+sym	crates/json/src/error.rs	QUOTED_TEXT_LIMIT	constant	private		The most characters of untrusted text an error message quotes.
+sym	crates/json/src/error.rs	quoted_in_error	function	pub(crate)		`text` cut to [`QUOTED_TEXT_LIMIT`] characters, with an ellipsis when it was cut.
+file	crates/json/src/from_json_value.rs	Reads a [`JsonValue`] into any serde type, with the pointer of what failed.
+sym	crates/json/src/from_json_value.rs	JsonItems	struct	private	2	
+sym	crates/json/src/from_json_value.rs	JsonItems.Error	typedef	public	3	
+sym	crates/json/src/from_json_value.rs	JsonItems.next_element_seed	method	public		
+sym	crates/json/src/from_json_value.rs	JsonItems.size_hint	method	public		
+sym	crates/json/src/from_json_value.rs	JsonMembers	struct	private	2	
+sym	crates/json/src/from_json_value.rs	JsonMembers.Error	typedef	public	4	
+sym	crates/json/src/from_json_value.rs	JsonMembers.next_key_seed	method	public		
+sym	crates/json/src/from_json_value.rs	JsonMembers.next_value_seed	method	public		
+sym	crates/json/src/from_json_value.rs	JsonMembers.size_hint	method	public	2	
+sym	crates/json/src/from_json_value.rs	JsonValue.Error	typedef	public	2	
+sym	crates/json/src/from_json_value.rs	JsonValue.deserialize_any	method	public		
+sym	crates/json/src/from_json_value.rs	JsonValue.deserialize_enum	method	public		
+sym	crates/json/src/from_json_value.rs	JsonValue.deserialize_map	method	public	2	
+sym	crates/json/src/from_json_value.rs	JsonValue.deserialize_newtype_struct	method	public		
+sym	crates/json/src/from_json_value.rs	JsonValue.deserialize_option	method	public		
+sym	crates/json/src/from_json_value.rs	JsonValue.deserialize_struct	method	public		A struct reads from an object only, as JavaScript options do: serde's own derive would also accept an array.
+sym	crates/json/src/from_json_value.rs	JsonVariant	struct	private	2	An enum written as `{ "<variant>": <value> }`.
+sym	crates/json/src/from_json_value.rs	JsonVariant.Error	typedef	public	5	
+sym	crates/json/src/from_json_value.rs	JsonVariant.Error	typedef	public	6	
+sym	crates/json/src/from_json_value.rs	JsonVariant.Variant	typedef	public		
+sym	crates/json/src/from_json_value.rs	JsonVariant.newtype_variant_seed	method	public		
+sym	crates/json/src/from_json_value.rs	JsonVariant.struct_variant	method	public		
+sym	crates/json/src/from_json_value.rs	JsonVariant.tuple_variant	method	public		
+sym	crates/json/src/from_json_value.rs	JsonVariant.unit_variant	method	public		
+sym	crates/json/src/from_json_value.rs	JsonVariant.variant_seed	method	public		
+sym	crates/json/src/from_json_value.rs	from_json_value	function	pub		Reads `value` as a `T`, the way `serde_json::from_value` reads a `serde_json::Value`, with no copy of the value.
+sym	crates/json/src/from_json_value.rs	unexpected	function	private	3	
+sym	crates/json/src/from_json_value.rs	visit_number	function	private	2	
+file	crates/json/src/js_integer.rs	IR integer members read with JavaScript semantics: `404`, `404.0` and `4.04e2` are one integer.
+sym	crates/json/src/js_integer.rs	MAX_SAFE_INTEGER	constant	pub	2	The largest integer JavaScript holds exactly, `Number.MAX_SAFE_INTEGER` (2^53 - 1).
+sym	crates/json/src/js_integer.rs	MIN_SAFE_INTEGER	constant	pub	2	The smallest integer JavaScript holds exactly, `Number.MIN_SAFE_INTEGER`.
+sym	crates/json/src/js_integer.rs	js_integer	function	pub	3	Reads an IR integer member: any JSON number that is an integer in the safe range and within `MIN..=MAX`, the definition's bounds.
+sym	crates/json/src/js_integer.rs	js_integer_in_range	function	pub		The `i64` of `number` when `Number.isInteger` holds and it is within `allowed`.
+sym	crates/json/src/js_integer.rs	js_integer_of_value	function	private	2	
+sym	crates/json/src/js_integer.rs	optional_js_integer	function	pub		Reads an optional IR integer member, as [`js_integer`] does; pair it with `#[serde(default)]`.
+sym	crates/json/src/js_integer.rs	safe_part_of	function	private	3	
+file	crates/json/src/js_text.rs	`String(value)` of a JSON value, as a message writes it.
+sym	crates/json/src/js_text.rs	js_text_of	function	pub		`String(value)` of a value read from JSON, or of an absent one (`undefined`).
+file	crates/json/src/json_read_error.rs	The error of reading a [`JsonValue`](crate::JsonValue) into a type.
+sym	crates/json/src/json_read_error.rs	JsonReadError	struct	pub		Why a value did not read into its type: what failed, and where.
+sym	crates/json/src/json_read_error.rs	JsonReadError.below	method	pub(crate)		The error seen from the parent: the pointer starts with the parent's member `segment`.
+sym	crates/json/src/json_read_error.rs	JsonReadError.custom	method	public		
+sym	crates/json/src/json_read_error.rs	JsonReadError.fmt	method	public	3	
+sym	crates/json/src/json_read_error.rs	JsonReadError.unknown_field	method	public		
+sym	crates/json/src/json_read_error.rs	JsonReadKind	enum	pub	2	The two ways a value fails to read.
+file	crates/json/src/lib.rs	JSON values as JavaScript holds them, and their canonical text.
+sym	crates/json/src/lib.rs	access	module	private		
+sym	crates/json/src/lib.rs	canonical	module	private	2	
+sym	crates/json/src/lib.rs	error	module	private		
+sym	crates/json/src/lib.rs	from_json_value	module	private	2	
+sym	crates/json/src/lib.rs	js_integer	module	private	2	
+sym	crates/json/src/lib.rs	js_text	module	private		
+sym	crates/json/src/lib.rs	json_read_error	module	private		
+sym	crates/json/src/lib.rs	number	module	private		
+sym	crates/json/src/lib.rs	object	module	private		
+sym	crates/json/src/lib.rs	pointer	module	private	4	
+sym	crates/json/src/lib.rs	value	module	private	7	
+file	crates/json/src/number.rs	A JSON number as JavaScript holds it, with the exact digits of an integer above 2^53.
+sym	crates/json/src/number.rs	JsonNumber	struct	pub	2	A finite JSON number.
+sym	crates/json/src/number.rs	JsonNumber.eq	method	public		
+sym	crates/json/src/number.rs	JsonNumber.exact_digits	method	pub		The digits of an integer kept exact above 2^53, else `None`.
+sym	crates/json/src/number.rs	JsonNumber.finite_value	method	pub(crate)	3	
+sym	crates/json/src/number.rs	JsonNumber.fmt	method	public	3	
+sym	crates/json/src/number.rs	JsonNumber.from_f64	method	pub		The number, or `None` when it is NaN or infinite.
+sym	crates/json/src/number.rs	JsonNumber.from_i64	method	pub		The number of an integer, as [`JsonNumber::from_json_text`] reads its decimal text: past 2^53 in magnitude it keeps its digits.
+sym	crates/json/src/number.rs	JsonNumber.from_json_text	method	pub	2	The number a JSON number text denotes, or `None` when the text is no JSON number or denotes no finite `f64` (`1e400`).
+sym	crates/json/src/number.rs	JsonNumber.hash	method	public	2	
+sym	crates/json/src/number.rs	JsonNumber.integer_within	method	pub(crate)		The `i64` of the number when it is an integer whose `f64` lies in `allowed`, else `None`.
+sym	crates/json/src/number.rs	JsonNumber.is_integer	method	pub		Whether `Number.isInteger` holds: `404.0` and `4.04e2` are integers, `1e-17` is not.
+sym	crates/json/src/number.rs	JsonNumber.to_f64	method	pub	2	The `f64` JavaScript holds: the rounded value of an exact integer.
+sym	crates/json/src/number.rs	NumberForm	enum	private	2	Whether a JSON number text is an integer, or has a fraction or an exponent.
+sym	crates/json/src/number.rs	Repr	enum	private	2	
+sym	crates/json/src/number.rs	TWO_POW_53_DIGITS	constant	private		2^53: every integer up to it is exact in an `f64`, and the text of each is the same.
+sym	crates/json/src/number.rs	digits_then_rest	function	private	3	The text after one or more leading ASCII digits, or `None` when `text` starts with none.
+sym	crates/json/src/number.rs	is_above_two_pow_53	function	private	3	Whether canonical integer text (an optional `-`, no leading zero) is above 2^53 in magnitude.
+sym	crates/json/src/number.rs	json_number_form	function	private	2	The form of `text` when it matches the JSON number grammar of RFC 8259, else `None`.
+sym	crates/json/src/number.rs	leading_digit_count	function	private	3	
+file	crates/json/src/object.rs	A JSON object whose members iterate in JavaScript's own-key order.
+sym	crates/json/src/object.rs	JsonObject	struct	pub		A JSON object that keeps JavaScript's own-key order on every insert.
+sym	crates/json/src/object.rs	JsonObject.IntoIter	typedef	public		
+sym	crates/json/src/object.rs	JsonObject.IntoIter	typedef	public	3	
+sym	crates/json/src/object.rs	JsonObject.Item	typedef	public	4	
+sym	crates/json/src/object.rs	JsonObject.Item	typedef	public	5	
+sym	crates/json/src/object.rs	JsonObject.array_member	method	pub		The items of the array member `key`, empty when it is absent or not an array.
+sym	crates/json/src/object.rs	JsonObject.contains_key	method	pub		Whether the object has a member named `key`.
+sym	crates/json/src/object.rs	JsonObject.extend	method	public	2	
+sym	crates/json/src/object.rs	JsonObject.from_iter	method	public		Inserts each member in turn, so the result has JavaScript's own-key order.
+sym	crates/json/src/object.rs	JsonObject.from_members	method	pub		An object of the listed members, in JavaScript's own-key order.
+sym	crates/json/src/object.rs	JsonObject.get	method	pub		The value of `key`, if present.
+sym	crates/json/src/object.rs	JsonObject.get_mut	method	pub	2	The value of `key` to change in place, if present.
+sym	crates/json/src/object.rs	JsonObject.insert	method	pub	2	Sets `key` to `value` and returns the value it replaces.
+sym	crates/json/src/object.rs	JsonObject.into_iter	method	public	2	
+sym	crates/json/src/object.rs	JsonObject.into_iter	method	public	4	
+sym	crates/json/src/object.rs	JsonObject.is_empty	method	pub		Whether the object has no member.
+sym	crates/json/src/object.rs	JsonObject.iter	method	pub		The members in JavaScript's own-key order.
+sym	crates/json/src/object.rs	JsonObject.keys	method	pub	4	The member names in JavaScript's own-key order.
+sym	crates/json/src/object.rs	JsonObject.len	method	pub	2	The number of members.
+sym	crates/json/src/object.rs	JsonObject.new	method	pub		An empty object.
+sym	crates/json/src/object.rs	JsonObject.object_member	method	pub		The object member `key`, `None` when it is absent or not an object.
+sym	crates/json/src/object.rs	JsonObject.remove	method	pub		Removes `key` and returns its value; the other members keep their order, as `delete` does.
+sym	crates/json/src/object.rs	JsonObject.text_member	method	pub		The text of the string member `key`, `None` when it is absent or not a string.
+sym	crates/json/src/object.rs	JsonObject.values	method	pub	2	The member values in JavaScript's own-key order.
+file	crates/json/src/pointer.rs	JSON Pointers (RFC 6901): segment escapes and the value a pointer names.
+sym	crates/json/src/pointer.rs	array_index_of	function	private		A canonical array index: `0`, or digits with no leading zero.
+sym	crates/json/src/pointer.rs	escape_pointer	function	pub		A key or an index as a pointer segment: `~` as `~0`, `/` as `~1`.
+sym	crates/json/src/pointer.rs	json_at	function	pub		The value at `segments` below `value`, own members only; `None` when absent.
+sym	crates/json/src/pointer.rs	json_at_object	function	pub		The value at `segments` below `object`; `None` when absent or when `segments` is empty (an object is not a [`JsonValue`]).
+sym	crates/json/src/pointer.rs	json_at_pointer	function	pub		The value a pointer names in a tree, borrowed; `None` when it names nothing.
+sym	crates/json/src/pointer.rs	pointer_below	function	pub		The pointer below `base` through `segments`, each escaped; an index is passed as its decimal text.
+sym	crates/json/src/pointer.rs	pointer_segments	function	pub		The segments of a pointer, unescaped; `None` for a pointer that is neither empty nor starts with `/`.
+file	crates/json/src/value.rs	A JSON value as JavaScript holds it.
+sym	crates/json/src/value.rs	JsonValue	enum	pub	2	A JSON value: the opaque values of the IR (examples, defaults, extension values) and of the authoring tree.
+sym	crates/json/src/value.rs	JsonValue.Error	typedef	public	2	
+sym	crates/json/src/value.rs	JsonValue.deserialize	method	public		
+sym	crates/json/src/value.rs	JsonValue.object	method	pub	3	The object of the listed members, as [`JsonObject::from_members`].
+sym	crates/json/src/value.rs	JsonValue.serialize	method	public		Writes the value for `serde_json`: an exact integer through `serde_json::Number`, an integral `f64` within 2^53 as an integer, any other ...
+sym	crates/json/src/value.rs	JsonValue.text	method	pub	2	The string value of `text`.
+sym	crates/json/src/value.rs	JsonValue.try_from	method	public		Converts a parsed value, reading each number from its text.
+sym	crates/json/src/value.rs	TWO_POW_53	constant	private	2	2^53, the largest integer below which an `f64` holds every integer.
+sym	crates/json/src/value.rs	WHOLE_INTEGER_RANGE	constant	pub(crate)		The integers [`JsonValue`]'s `Serialize` writes as JSON integers: up to 2^53 in magnitude.
+sym	crates/json/src/value.rs	json_number_at	function	private	2	
+sym	crates/json/src/value.rs	json_value_at	function	private	2	
+sym	crates/json/src/value.rs	present	function	pub	4	Reads an optional opaque member so that a present `null` stays a value.
+sym	crates/json/src/value.rs	serialize_number	function	private	2	

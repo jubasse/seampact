@@ -1,0 +1,227 @@
+dir	python/ninja/ninja_tests/golden/reference/tasks		The generated code of api 'tasks' for the Ninja target.
+file	python/ninja/ninja_tests/golden/reference/tasks/__init__.py	The generated code of api 'tasks' for the Ninja target.
+file	python/ninja/ninja_tests/golden/reference/tasks/contract.py	The contract of api 'tasks' as its boundary reads it.
+sym	python/ninja/ninja_tests/golden/reference/tasks/contract.py	CONTRACT	variable	public		
+file	python/ninja/ninja_tests/golden/reference/tasks/django.py	The Django boundary of api 'tasks': list TasksBoundary first in MIDDLEWARE.
+sym	python/ninja/ninja_tests/golden/reference/tasks/django.py	TasksBoundary	class	public	2	The boundary middleware of api 'tasks'.
+file	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	The Django Ninja placement of api 'tasks'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	GENERATED_BY	variable	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	PLACEMENT	variable	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	TasksHandlerFactories	class	public		Builds each endpoints protocol's handlers from the HttpRequest; None fails the boot.
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	TasksUnexpectedErrorListener	class	public		Hears of each failure api 'tasks' answers with its 500.
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_call_archive_task	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_call_assign_task	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_call_create_task	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_call_delete_draft	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_call_get_channel	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_call_get_draft	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_call_get_preferences	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_call_get_task	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_call_get_tasks_batch	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_call_health	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_call_list_channels	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_call_list_tasks	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_call_payments	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_call_purge_task	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_call_search_tasks	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_call_update_preferences	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_call_update_task	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_view_archive_task	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_view_assign_task	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_view_create_task	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_view_delete_draft	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_view_get_channel	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_view_get_draft	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_view_get_preferences	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_view_get_task	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_view_get_tasks_batch	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_view_health	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_view_list_channels	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_view_list_tasks	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_view_payments	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_view_purge_task	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_view_search_tasks	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_view_update_preferences	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	_view_update_task	function	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/ninja.py	bind_tasks	function	public		
+file	python/ninja/ninja_tests/golden/reference/tasks/operations.py	The operation types of api 'tasks'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ApiCsrfInvalidError	class	public		The error 'api.csrf_invalid'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ApiForbiddenError	class	public		The error 'api.forbidden'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ApiIdempotencyInProgressError	class	public		The error 'api.idempotency_in_progress'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ApiIdempotencyKeyReusedError	class	public		The error 'api.idempotency_key_reused'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ApiInternalError	class	public		The error 'api.internal'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ApiNotFoundError	class	public		The error 'api.not_found'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ApiPayloadTooLargeError	class	public		The error 'api.payload_too_large'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ApiRateLimitedError	class	public		The error 'api.rate_limited'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ApiReauthenticationRequiredError	class	public		The error 'api.reauthentication_required'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ApiSchemaInvalidError	class	public		The error 'api.schema_invalid'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ApiUnauthenticatedError	class	public		The error 'api.unauthenticated'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ApiUnsupportedMediaTypeError	class	public		The error 'api.unsupported_media_type'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	AppEndpoints	class	public		The handlers of these operations: each returns a declared success or error, or raises one.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ArchiveTaskErrors	class	public		A declared error of operation 'archiveTask', returned by its handler instead of raised.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ArchiveTaskInput	class	public		The input of operation 'archiveTask', as its handler reads it.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ArchiveTaskRequest	class	public		What the handler of operation 'archiveTask' reads: its input and who is calling.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ArchiveTaskResponse200	class	public		The 200 reply of operation 'archiveTask'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ArchiveTaskResult	variable	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ArchiveTaskScopes	class	public		The scopes operation 'archiveTask' resolved, one per scope.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	AssignTaskErrors	class	public		A declared error of operation 'assignTask', returned by its handler instead of raised.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	AssignTaskInput	class	public		The input of operation 'assignTask', as its handler reads it.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	AssignTaskRequest	class	public		What the handler of operation 'assignTask' reads: its input and who is calling.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	AssignTaskResponse200	class	public		The 200 reply of operation 'assignTask'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	AssignTaskResult	variable	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	AssignTaskScopes	class	public		The scopes operation 'assignTask' resolved, one per scope.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ChannelsEndpoints	class	public		The handlers of these operations: each returns a declared success or error, or raises one.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	CreateTaskErrors	class	public		A declared error of operation 'createTask', returned by its handler instead of raised.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	CreateTaskInput	class	public		The input of operation 'createTask', as its handler reads it.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	CreateTaskRequest	class	public		What the handler of operation 'createTask' reads: its input and who is calling.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	CreateTaskResponse201	class	public		The 201 reply of operation 'createTask'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	CreateTaskResult	variable	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	CreateTaskScopes	class	public		The scopes operation 'createTask' resolved, one per scope.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	DeleteDraftErrors	class	public		A declared error of operation 'deleteDraft', returned by its handler instead of raised.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	DeleteDraftInput	class	public		The input of operation 'deleteDraft', as its handler reads it.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	DeleteDraftRequest	class	public		What the handler of operation 'deleteDraft' reads: its input and who is calling.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	DeleteDraftResponse200	class	public		The 200 reply of operation 'deleteDraft'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	DeleteDraftResult	variable	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	DraftsEndpoints	class	public		The handlers of these operations: each returns a declared success or error, or raises one.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	GetChannelErrors	class	public		A declared error of operation 'getChannel', returned by its handler instead of raised.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	GetChannelInput	class	public		The input of operation 'getChannel', as its handler reads it.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	GetChannelRequest	class	public		What the handler of operation 'getChannel' reads: its input and who is calling.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	GetChannelResponse200	class	public		The 200 reply of operation 'getChannel'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	GetChannelResult	variable	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	GetChannelScopes	class	public		The scopes operation 'getChannel' resolved, one per scope.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	GetDraftErrors	class	public		A declared error of operation 'getDraft', returned by its handler instead of raised.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	GetDraftInput	class	public		The input of operation 'getDraft', as its handler reads it.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	GetDraftRequest	class	public		What the handler of operation 'getDraft' reads: its input and who is calling.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	GetDraftResponse200	class	public		The 200 reply of operation 'getDraft'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	GetDraftResult	variable	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	GetPreferencesErrors	class	public		A declared error of operation 'getPreferences', returned by its handler instead of raised.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	GetPreferencesInput	class	public		The input of operation 'getPreferences', as its handler reads it.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	GetPreferencesRequest	class	public		What the handler of operation 'getPreferences' reads: its input and who is calling.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	GetPreferencesResponse200	class	public		The 200 reply of operation 'getPreferences'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	GetPreferencesResponse304	class	public		The 304 reply of operation 'getPreferences'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	GetPreferencesResult	variable	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	GetTaskErrors	class	public		A declared error of operation 'getTask', returned by its handler instead of raised.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	GetTaskInput	class	public		The input of operation 'getTask', as its handler reads it.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	GetTaskRequest	class	public		What the handler of operation 'getTask' reads: its input and who is calling.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	GetTaskResponse200	class	public		The 200 reply of operation 'getTask'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	GetTaskResult	variable	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	GetTaskScopes	class	public		The scopes operation 'getTask' resolved, one per scope.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	GetTasksBatchErrors	class	public		A declared error of operation 'getTasksBatch', returned by its handler instead of raised.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	GetTasksBatchInput	class	public		The input of operation 'getTasksBatch', as its handler reads it.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	GetTasksBatchRequest	class	public		What the handler of operation 'getTasksBatch' reads: its input and who is calling.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	GetTasksBatchResponse200	class	public		The 200 reply of operation 'getTasksBatch'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	GetTasksBatchResult	variable	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	GetTasksBatchScopes	class	public		The scopes operation 'getTasksBatch' resolved, one per scope.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	HealthErrors	class	public		A declared error of operation 'health', returned by its handler instead of raised.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	HealthInput	class	public		The input of operation 'health', as its handler reads it.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	HealthRequest	class	public		What the handler of operation 'health' reads: its input and who is calling.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	HealthResponse200	class	public		The 200 reply of operation 'health'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	HealthResult	variable	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	HooksEndpoints	class	public		The handlers of these operations: each returns a declared success or error, or raises one.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ListChannelsErrors	class	public		A declared error of operation 'listChannels', returned by its handler instead of raised.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ListChannelsInput	class	public		The input of operation 'listChannels', as its handler reads it.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ListChannelsPage	class	public		The page of operation 'listChannels': its items and the facts its paging style reads.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ListChannelsRequest	class	public		What the handler of operation 'listChannels' reads: its input and who is calling.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ListChannelsResponse200	class	public		The 200 reply of operation 'listChannels'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ListChannelsResult	variable	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ListTasksErrors	class	public		A declared error of operation 'listTasks', returned by its handler instead of raised.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ListTasksInput	class	public		The input of operation 'listTasks', as its handler reads it.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ListTasksPage	class	public		The page of operation 'listTasks': its items and the facts its paging style reads.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ListTasksRequest	class	public		What the handler of operation 'listTasks' reads: its input and who is calling.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ListTasksResponse200	class	public		The 200 reply of operation 'listTasks'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ListTasksResult	variable	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	ListTasksScopes	class	public		The scopes operation 'listTasks' resolved, one per scope.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	PaymentsErrors	class	public		A declared error of operation 'payments', returned by its handler instead of raised.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	PaymentsInput	class	public		The input of operation 'payments', as its handler reads it.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	PaymentsRequest	class	public		What the handler of operation 'payments' reads: its input and who is calling.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	PaymentsResponse204	class	public		The 204 reply of operation 'payments'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	PaymentsResult	variable	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	PreferencesEndpoints	class	public		The handlers of these operations: each returns a declared success or error, or raises one.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	PurgeTaskErrors	class	public		A declared error of operation 'purgeTask', returned by its handler instead of raised.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	PurgeTaskInput	class	public		The input of operation 'purgeTask', as its handler reads it.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	PurgeTaskRequest	class	public		What the handler of operation 'purgeTask' reads: its input and who is calling.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	PurgeTaskResponse204	class	public		The 204 reply of operation 'purgeTask'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	PurgeTaskResult	variable	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	PurgeTaskScopes	class	public		The scopes operation 'purgeTask' resolved, one per scope.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	SearchTasksErrors	class	public		A declared error of operation 'searchTasks', returned by its handler instead of raised.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	SearchTasksInput	class	public		The input of operation 'searchTasks', as its handler reads it.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	SearchTasksRequest	class	public		What the handler of operation 'searchTasks' reads: its input and who is calling.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	SearchTasksResponse200	class	public		The 200 reply of operation 'searchTasks'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	SearchTasksResult	variable	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	SearchTasksScopes	class	public		The scopes operation 'searchTasks' resolved, one per scope.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	StateConflictError	class	public		The error 'state.conflict'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	StripeCredentials	class	public		The credentials a request presents for identity 'stripe', one per scheme, None when absent.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	TasksContractError	class	public		A declared error of api 'tasks', raised by a handler.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	TasksEndpoints	class	public		The handlers of these operations: each returns a declared success or error, or raises one.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	UpdatePreferencesErrors	class	public		A declared error of operation 'updatePreferences', returned by its handler instead of raised.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	UpdatePreferencesInput	class	public		The input of operation 'updatePreferences', as its handler reads it.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	UpdatePreferencesRequest	class	public		What the handler of operation 'updatePreferences' reads: its input and who is calling.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	UpdatePreferencesResponse200	class	public		The 200 reply of operation 'updatePreferences'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	UpdatePreferencesResult	variable	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	UpdateTaskErrors	class	public		A declared error of operation 'updateTask', returned by its handler instead of raised.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	UpdateTaskInput	class	public		The input of operation 'updateTask', as its handler reads it.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	UpdateTaskRequest	class	public		What the handler of operation 'updateTask' reads: its input and who is calling.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	UpdateTaskResponse200	class	public		The 200 reply of operation 'updateTask'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	UpdateTaskResult	variable	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	UpdateTaskScopes	class	public		The scopes operation 'updateTask' resolved, one per scope.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	UserCredentials	class	public		The credentials a request presents for identity 'user', one per scheme, None when absent.
+sym	python/ninja/ninja_tests/golden/reference/tasks/operations.py	_Redacted	class	protected		Stands for a sensitive value in a `repr`.
+file	python/ninja/ninja_tests/golden/reference/tasks/routes.py	The route names and contract paths of api 'tasks'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/routes.py	TasksRouteNames	class	public		The route name of each operation, under the NinjaAPI's urls_namespace: reverse "<namespace>:<name>".
+sym	python/ninja/ninja_tests/golden/reference/tasks/routes.py	TasksUrls	class	public		The path of each operation, each value encoded as one segment.
+file	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	The schema types of api 'tasks'.
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	ApiEmptyBody	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	ApiForbiddenParams	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	ApiPayloadTooLargeParams	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	ApiRateLimitedParams	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	ApiSchemaInvalidParams	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	ArchiveTask	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	ArchiveTaskHeaders	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	ArchiveTaskPath	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	AssignTaskHeaders	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	AssignTaskInput	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	AssignTaskPath	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	Channel	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	CreateTask	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	CreateTaskHeaders	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	CreateTaskPath	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	DeleteDraftHeaders	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	DeleteDraftPath	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	Draft	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	GetChannelPath	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	GetDraftPath	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	GetPreferencesHeaders	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	GetTaskPath	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	GetTasksBatchInput	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	GetTasksBatchPath	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	Health	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	IssuesItem	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	ListChannelsQuery	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	ListTasksPath	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	ListTasksQuery	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	PaymentEvent	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	Preferences	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	PurgeTaskHeaders	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	PurgeTaskPath	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	PurgeTaskProofs	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	ReauthIntent	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	RecentAuthParams	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	Role	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	RolesParams	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	SearchTasksPath	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	Service	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	ServicePrincipal	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	Surface	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	Task	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	TaskQuery	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	TaskSearchResult	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	TaskState	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	UpdatePreferences	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	UpdatePreferencesHeaders	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	UpdateTask	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	UpdateTaskHeaders	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	UpdateTaskPath	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	UserPrincipal	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	WebhookCaller	class	public		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	_MODEL_CONFIG	variable	protected		
+sym	python/ninja/ninja_tests/golden/reference/tasks/schemas.py	_Redacted	class	protected		Stands for a sensitive value in a `repr`.

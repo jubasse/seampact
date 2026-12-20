@@ -1,0 +1,116 @@
+dir	crates/js/src		JavaScript semantics shared by every crate of the Rust port.
+file	crates/js/src/json_parse_message.rs	The message V8 gives when `JSON.parse` refuses a text.
+sym	crates/js/src/json_parse_message.rs	BAD_CONTROL_CHARACTER	constant	private		
+sym	crates/js/src/json_parse_message.rs	BAD_ESCAPED_CHARACTER	constant	private		
+sym	crates/js/src/json_parse_message.rs	BAD_UNICODE_ESCAPE	constant	private		
+sym	crates/js/src/json_parse_message.rs	CONTEXT_UNITS	constant	private		The longest run of characters V8 shows on each side of an unexpected token.
+sym	crates/js/src/json_parse_message.rs	END_OF_INPUT	constant	private		
+sym	crates/js/src/json_parse_message.rs	EXPECTED_COLON	constant	private		
+sym	crates/js/src/json_parse_message.rs	EXPECTED_COMMA_OR_BRACE	constant	private		
+sym	crates/js/src/json_parse_message.rs	EXPECTED_COMMA_OR_BRACKET	constant	private		
+sym	crates/js/src/json_parse_message.rs	EXPECTED_PROPERTY_NAME_OR_BRACE	constant	private		
+sym	crates/js/src/json_parse_message.rs	EXPECTED_QUOTED_PROPERTY_NAME	constant	private		
+sym	crates/js/src/json_parse_message.rs	Failure	enum	private		Where and why the scan stopped.
+sym	crates/js/src/json_parse_message.rs	Failure.message	method	private	6	
+sym	crates/js/src/json_parse_message.rs	MIN_SOURCE_UNITS_FOR_CONTEXT	constant	private		A source this long or longer is shown as a window around the unexpected token.
+sym	crates/js/src/json_parse_message.rs	MISSING_EXPONENT	constant	private		
+sym	crates/js/src/json_parse_message.rs	NO_NUMBER_AFTER_MINUS	constant	private		
+sym	crates/js/src/json_parse_message.rs	Open	enum	private		What an open bracket waits for.
+sym	crates/js/src/json_parse_message.rs	SPECIAL_SOURCES	constant	private		The texts V8 quotes whole instead of naming a token.
+sym	crates/js/src/json_parse_message.rs	Scanner	struct	private	2	
+sym	crates/js/src/json_parse_message.rs	Scanner.at	method	private	3	
+sym	crates/js/src/json_parse_message.rs	Scanner.digits	method	private		
+sym	crates/js/src/json_parse_message.rs	Scanner.document	method	private	2	One JSON text: a value and nothing after it but white space.
+sym	crates/js/src/json_parse_message.rs	Scanner.escape	method	private	3	The character after a backslash.
+sym	crates/js/src/json_parse_message.rs	Scanner.literal	method	private	5	
+sym	crates/js/src/json_parse_message.rs	Scanner.new	method	private	2	
+sym	crates/js/src/json_parse_message.rs	Scanner.number	method	private	6	
+sym	crates/js/src/json_parse_message.rs	Scanner.peek	method	private		
+sym	crates/js/src/json_parse_message.rs	Scanner.peek_is	method	private		
+sym	crates/js/src/json_parse_message.rs	Scanner.property_name_and_colon	method	private	3	
+sym	crates/js/src/json_parse_message.rs	Scanner.skip_white_space	method	private		
+sym	crates/js/src/json_parse_message.rs	Scanner.string	method	private	5	
+sym	crates/js/src/json_parse_message.rs	Scanner.token	method	private	8	
+sym	crates/js/src/json_parse_message.rs	Scanner.value_end	method	private	2	Reads what follows a finished value.
+sym	crates/js/src/json_parse_message.rs	Scanner.value_start	method	private	2	Reads the start of a value.
+sym	crates/js/src/json_parse_message.rs	TRAILING_CHARACTER	constant	private		
+sym	crates/js/src/json_parse_message.rs	UNEXPECTED_NUMBER	constant	private		
+sym	crates/js/src/json_parse_message.rs	UNTERMINATED_FRACTION	constant	private		
+sym	crates/js/src/json_parse_message.rs	UNTERMINATED_STRING	constant	private		
+sym	crates/js/src/json_parse_message.rs	is_digit	function	private	4	
+sym	crates/js/src/json_parse_message.rs	json_parse_error_message	function	pub		What V8's `JSON.parse(text)` throws as `error.message`, or `None` when it parses the text.
+sym	crates/js/src/json_parse_message.rs	line_and_column	function	private	2	The 1-based line and column of `position`; `\r\n` is one line break.
+sym	crates/js/src/json_parse_message.rs	quoted_source	function	private	2	The whole text, or a window of it around `position`, in quotes with an ellipsis for each cut.
+sym	crates/js/src/json_parse_message.rs	token_message	function	private	2	
+file	crates/js/src/key_order.rs	The key order JavaScript gives `Object.keys`, `for...in`, `Object.entries` and `JSON.stringify`.
+sym	crates/js/src/key_order.rs	IndexMap.reorder_entries_in_js_key_order	method	public	3	
+sym	crates/js/src/key_order.rs	InsertionOrderedMap	interface	pub	2	A map that iterates in insertion order, so that reordering it is visible.
+sym	crates/js/src/key_order.rs	InsertionOrderedMap.reorder_entries_in_js_key_order	method	public	2	
+sym	crates/js/src/key_order.rs	KeyRank	enum	private		Where a key goes in JavaScript key order: array indices first by value, then the others.
+sym	crates/js/src/key_order.rs	KeyRank.of	method	private	2	
+sym	crates/js/src/key_order.rs	MAX_ARRAY_INDEX	constant	pub		The largest array index, 2^32 - 2: ECMAScript caps an array length at 2^32 - 1.
+sym	crates/js/src/key_order.rs	MAX_ARRAY_INDEX_DIGITS	constant	private		The longest canonical decimal of a `u32`.
+sym	crates/js/src/key_order.rs	Map.reorder_entries_in_js_key_order	method	public	4	
+sym	crates/js/src/key_order.rs	Sealed	interface	pub	3	
+sym	crates/js/src/key_order.rs	array_index_value	function	pub	2	The value of `key` when JavaScript treats it as an array index, else `None`.
+sym	crates/js/src/key_order.rs	js_key_order	function	pub		The entries of an insertion-ordered map in JavaScript key order.
+sym	crates/js/src/key_order.rs	private	module	private	2	
+sym	crates/js/src/key_order.rs	reorder_in_js_key_order	function	pub		Reorders an insertion-ordered map in place into JavaScript key order.
+file	crates/js/src/lib.rs	JavaScript semantics shared by every crate of the Rust port.
+sym	crates/js/src/lib.rs	json_parse_message	module	private		
+sym	crates/js/src/lib.rs	key_order	module	private		
+sym	crates/js/src/lib.rs	list_index	module	private		
+sym	crates/js/src/lib.rs	number_text	module	private		
+sym	crates/js/src/lib.rs	object_prototype	module	private		
+sym	crates/js/src/lib.rs	regexp_source	module	private	2	
+sym	crates/js/src/lib.rs	replace_first	module	private	2	
+sym	crates/js/src/lib.rs	string_to_number	module	private		
+sym	crates/js/src/lib.rs	utf16_order	module	private		
+sym	crates/js/src/lib.rs	utf16_prefix	module	private	2	
+sym	crates/js/src/lib.rs	white_space	module	private		
+file	crates/js/src/list_index.rs	`Number(text)` read as a list index, as `list[Number(text)]` does.
+sym	crates/js/src/list_index.rs	MAX_SAFE_INTEGER	constant	private		The largest integer an `f64` holds exactly, 2^53 - 1.
+sym	crates/js/src/list_index.rs	list_index_of_number_text	function	pub		The index `list[Number(text)]` reads in a list of `length` elements, if `Number(text)` is one.
+file	crates/js/src/number_text.rs	The text JavaScript gives a number: `Number.prototype.toString`, `String(n)` and `JSON.stringify(n)`.
+sym	crates/js/src/number_text.rs	FiniteNumber	struct	pub	2	A finite `f64`, the only kind of number JSON can hold.
+sym	crates/js/src/number_text.rs	FiniteNumber.fmt	method	public	3	
+sym	crates/js/src/number_text.rs	FiniteNumber.from_i64	method	pub		The number JavaScript's `Number` gives an integer: always finite, and past 2^53 in magnitude rounded to the nearest `f64`, as `Number(900...
+sym	crates/js/src/number_text.rs	FiniteNumber.get	method	pub		The `f64` JavaScript holds.
+sym	crates/js/src/number_text.rs	FiniteNumber.hash	method	public	2	
+sym	crates/js/src/number_text.rs	FiniteNumber.is_integer	method	pub		Whether `Number.isInteger` holds: the number has no fractional part.
+sym	crates/js/src/number_text.rs	FiniteNumber.new	method	pub	2	The number, or `None` when it is NaN or infinite.
+file	crates/js/src/object_prototype.rs	The names `Object.prototype` carries, which the `in` operator finds on any plain object.
+sym	crates/js/src/object_prototype.rs	OBJECT_PROTOTYPE_NAMES	constant	pub		The names `Object.prototype` carries as own properties, which a key lookup on a plain object finds when the object has no member of that ...
+file	crates/js/src/regexp_source.rs	`RegExp.prototype.source`: the text a pattern reads back as.
+sym	crates/js/src/regexp_source.rs	line_terminator_escape	function	private	3	
+sym	crates/js/src/regexp_source.rs	regexp_source	function	pub		What `RegExp.prototype.source` answers for a pattern written as `written`: `(?:)` for the empty pattern, a `/` outside a class written `\...
+file	crates/js/src/replace_first.rs	`String.prototype.replace` with a string pattern: the first match only, with the replacement's `$` patterns substituted.
+sym	crates/js/src/replace_first.rs	PATTERN_MARKER	constant	private		The marker that starts a substitution pattern in a replacement text.
+sym	crates/js/src/replace_first.rs	push_substituted	function	private	2	
+sym	crates/js/src/replace_first.rs	replace_first	function	pub		Replaces the first `pattern` in `text` as JavaScript's `text.replace(pattern, replacement)` does with a string pattern.
+file	crates/js/src/string_to_number.rs	`Number(text)` for a string: ECMAScript StringToNumber.
+sym	crates/js/src/string_to_number.rs	INFINITY_TEXT	constant	private		The `Infinity` spelling of a decimal text, the only one `Number` reads.
+sym	crates/js/src/string_to_number.rs	NON_DECIMAL_PREFIXES	constant	private		The prefixes of a non-decimal integer text and the bits each of its digits carries.
+sym	crates/js/src/string_to_number.rs	SIGNIFICAND_BITS	constant	private		The bits of a significand an `f64` holds, the implicit one included.
+sym	crates/js/src/string_to_number.rs	ascii_digit_count	function	private	4	The ASCII digits from `start` on.
+sym	crates/js/src/string_to_number.rs	decimal_number_of	function	private	2	A signed decimal literal or `Infinity`.
+sym	crates/js/src/string_to_number.rs	is_unsigned_decimal_literal	function	private	2	`digits [.
+sym	crates/js/src/string_to_number.rs	js_number_of_text	function	pub		`Number(text)`: the number JavaScript reads from a string, `NaN` when it reads none.
+sym	crates/js/src/string_to_number.rs	non_decimal_integer_of	function	private	2	The unsigned integer `digits` in a power-of-two radix, rounded to the nearest `f64`, ties to even; `NaN` when a digit is missing or outsi...
+sym	crates/js/src/string_to_number.rs	rounded_binary_integer	function	private	2	The integer whose binary digits are `bits`, most significant first and starting with a one, rounded to the nearest `f64`, ties to even.
+file	crates/js/src/utf16_order.rs	String order by UTF-16 code units, the order of JavaScript `<` and `.sort()`.
+sym	crates/js/src/utf16_order.rs	Utf16Key	struct	pub	2	A string ordered by UTF-16 code units, for `BTreeMap`, `BTreeSet` and `sort_by_key`.
+sym	crates/js/src/utf16_order.rs	Utf16Key.as_str	method	pub		The wrapped text.
+sym	crates/js/src/utf16_order.rs	Utf16Key.cmp	method	public	4	
+sym	crates/js/src/utf16_order.rs	Utf16Key.eq	method	public		
+sym	crates/js/src/utf16_order.rs	Utf16Key.fmt	method	public	3	
+sym	crates/js/src/utf16_order.rs	Utf16Key.hash	method	public	2	
+sym	crates/js/src/utf16_order.rs	Utf16Key.into_inner	method	pub		Unwraps the string.
+sym	crates/js/src/utf16_order.rs	Utf16Key.new	method	pub		Wraps a string.
+sym	crates/js/src/utf16_order.rs	Utf16Key.partial_cmp	method	public		
+sym	crates/js/src/utf16_order.rs	cmp_utf16	function	pub		Compares two strings by UTF-16 code units, as JavaScript `<` does, without allocating.
+file	crates/js/src/utf16_prefix.rs	`text.slice(0, units)`: the first UTF-16 code units of a string.
+sym	crates/js/src/utf16_prefix.rs	utf16_prefix	function	pub		The first `units` UTF-16 code units of `text`, as `text.slice(0, units)` gives them.
+file	crates/js/src/white_space.rs	ECMAScript white space, checked over every code point against `regress`, the ECMAScript engine, in the tests below.
+sym	crates/js/src/white_space.rs	WHITE_SPACE_RANGES	constant	private		ECMAScript `WhiteSpace` and `LineTerminator`: what `\s` matches and `trim` removes.
+sym	crates/js/src/white_space.rs	is_ecmascript_white_space	function	pub		Whether `character` matches the ECMAScript `\s`.

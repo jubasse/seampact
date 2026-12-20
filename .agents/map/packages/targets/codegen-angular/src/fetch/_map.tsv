@@ -1,0 +1,14 @@
+dir	packages/targets/codegen-angular/src/fetch		The plain fetch renderer of the angular target (query: fe...
+file	packages/targets/codegen-angular/src/fetch/README.md	The plain fetch renderer of the angular target (query: fetch): service.ts, the <Api>Api service with signal readers on Angular's resource...
+file	packages/targets/codegen-angular/src/fetch/http-client-fetch-module.ts	The `http-client-fetch.ts` every api of the angular target gets: a `fetch` that sends through Angular's `HttpClient`, so the app's interc...
+sym	packages/targets/codegen-angular/src/fetch/http-client-fetch-module.ts	HTTP_CLIENT_FETCH_MODULE	constant	export		The module name of the HttpClient fetch, beside the service.
+sym	packages/targets/codegen-angular/src/fetch/http-client-fetch-module.ts	HTTP_CLIENT_FETCH_SOURCE	constant	export		The source of `http-client-fetch.ts`.
+file	packages/targets/codegen-angular/src/fetch/service-module.ts	
+sym	packages/targets/codegen-angular/src/fetch/service-module.ts	FETCH_MUTATION_SOURCE	constant	private		
+sym	packages/targets/codegen-angular/src/fetch/service-module.ts	FETCH_READER_SOURCE	constant	private		The request is compared by its key, so a new object with the same members reads nothing.
+sym	packages/targets/codegen-angular/src/fetch/service-module.ts	MUTATION_STATE_TYPES	constant	private		
+sym	packages/targets/codegen-angular/src/fetch/service-module.ts	QUERY_STATE_TYPES	constant	private		
+sym	packages/targets/codegen-angular/src/fetch/service-module.ts	SERVICE_OWN_MEMBERS	constant	export		The members of the service the operations' members sit beside, so no operation takes one of their names.
+sym	packages/targets/codegen-angular/src/fetch/service-module.ts	ServiceImports	interface	export		The specifiers `service.ts` imports the client, the queries module, the runtime and the HttpClient fetch from.
+sym	packages/targets/codegen-angular/src/fetch/service-module.ts	memberSource	function	private	2	
+sym	packages/targets/codegen-angular/src/fetch/service-module.ts	serviceModuleSource	function	export		The source of `service.ts`.

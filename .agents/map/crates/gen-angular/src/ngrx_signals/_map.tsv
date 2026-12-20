@@ -1,0 +1,19 @@
+dir	crates/gen-angular/src/ngrx_signals		
+file	crates/gen-angular/src/ngrx_signals/signal_store_module.rs	The `ngrx-signals.ts` of one api for `state: ngrx-signals`: per operation a Signal Store feature `with<Op>()` that the app composes into ...
+sym	crates/gen-angular/src/ngrx_signals/signal_store_module.rs	FEATURE_PREFIX	constant	private		
+sym	crates/gen-angular/src/ngrx_signals/signal_store_module.rs	METHOD_PREFIX	constant	private		
+sym	crates/gen-angular/src/ngrx_signals/signal_store_module.rs	NGRX_SIGNALS_IMPORT	constant	private		The NgRx Signals names the module imports, aliased so that no feature takes their name.
+sym	crates/gen-angular/src/ngrx_signals/signal_store_module.rs	NGRX_SIGNALS_MODULE	constant	pub		The module name of the Signal Store file.
+sym	crates/gen-angular/src/ngrx_signals/signal_store_module.rs	READ_SENDER_SOURCE	constant	private		
+sym	crates/gen-angular/src/ngrx_signals/signal_store_module.rs	SLICE_TYPES	constant	private		
+sym	crates/gen-angular/src/ngrx_signals/signal_store_module.rs	WRITE_SENDER_SOURCE	constant	private		
+sym	crates/gen-angular/src/ngrx_signals/signal_store_module.rs	call_argument_type	function	private		
+sym	crates/gen-angular/src/ngrx_signals/signal_store_module.rs	feature_source	function	private	2	
+sym	crates/gen-angular/src/ngrx_signals/signal_store_module.rs	method_name	function	private	2	
+sym	crates/gen-angular/src/ngrx_signals/signal_store_module.rs	pascal_name	function	private		
+sym	crates/gen-angular/src/ngrx_signals/signal_store_module.rs	read_sender_call	function	private	2	
+sym	crates/gen-angular/src/ngrx_signals/signal_store_module.rs	refuse_store_member_collisions	function	pub		A refusal per operation whose feature would add a store member another operation's feature already adds.
+sym	crates/gen-angular/src/ngrx_signals/signal_store_module.rs	signal_store_module_source	function	pub		The source of `ngrx-signals.ts`.
+sym	crates/gen-angular/src/ngrx_signals/signal_store_module.rs	slice_writer	function	private		
+sym	crates/gen-angular/src/ngrx_signals/signal_store_module.rs	store_members_of	function	private		The state member and the method one operation's feature adds to the app's store.
+sym	crates/gen-angular/src/ngrx_signals/signal_store_module.rs	write_sender_call	function	private	2	

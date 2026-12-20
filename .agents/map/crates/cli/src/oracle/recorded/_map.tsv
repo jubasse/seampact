@@ -1,0 +1,89 @@
+dir	crates/cli/src/oracle/recorded		
+file	crates/cli/src/oracle/recorded/bundle_fetch.rs	The recorded calls of the bundle fetch: `fetchBundle` and `compileWorkspaceWithImports` replayed on the case root, their results written ...
+sym	crates/cli/src/oracle/recorded/bundle_fetch.rs	CASE_CACHE_DIRECTORY	constant	private		Where both harnesses point `SEAMPACT_CACHE_DIR` when a case does not.
+sym	crates/cli/src/oracle/recorded/bundle_fetch.rs	COMPILE_WORKSPACE_WITH_IMPORTS	constant	private		
+sym	crates/cli/src/oracle/recorded/bundle_fetch.rs	FETCH_BUNDLE	constant	private		
+sym	crates/cli/src/oracle/recorded/bundle_fetch.rs	NoNetwork	struct	private		The release channel of a replayed call: no case reaches the network.
+sym	crates/cli/src/oracle/recorded/bundle_fetch.rs	NoNetwork.get	method	public		
+sym	crates/cli/src/oracle/recorded/bundle_fetch.rs	api_json	function	private	2	
+sym	crates/cli/src/oracle/recorded/bundle_fetch.rs	bundle_fetch_answer	function	pub(super)		Replays a recorded call of the bundle fetch on the case root.
+sym	crates/cli/src/oracle/recorded/bundle_fetch.rs	collect_files	function	private	2	
+sym	crates/cli/src/oracle/recorded/bundle_fetch.rs	compile_result	function	private	2	
+sym	crates/cli/src/oracle/recorded/bundle_fetch.rs	compiled_json	function	private	2	
+sym	crates/cli/src/oracle/recorded/bundle_fetch.rs	declared_json	function	private	2	
+sym	crates/cli/src/oracle/recorded/bundle_fetch.rs	failure_json	function	private	2	
+sym	crates/cli/src/oracle/recorded/bundle_fetch.rs	failures_json	function	private	2	
+sym	crates/cli/src/oracle/recorded/bundle_fetch.rs	fetch_options_of	function	private	3	
+sym	crates/cli/src/oracle/recorded/bundle_fetch.rs	fetch_result	function	private	2	
+sym	crates/cli/src/oracle/recorded/bundle_fetch.rs	fetch_result_json	function	private	2	
+sym	crates/cli/src/oracle/recorded/bundle_fetch.rs	import_failure_json	function	private	2	
+sym	crates/cli/src/oracle/recorded/bundle_fetch.rs	location_json	function	private	2	
+sym	crates/cli/src/oracle/recorded/bundle_fetch.rs	locations_json	function	private	3	
+sym	crates/cli/src/oracle/recorded/bundle_fetch.rs	member_text	function	private	3	
+sym	crates/cli/src/oracle/recorded/bundle_fetch.rs	replay	function	private	2	
+sym	crates/cli/src/oracle/recorded/bundle_fetch.rs	required_object	function	private	3	
+sym	crates/cli/src/oracle/recorded/bundle_fetch.rs	source_map_json	function	private	2	
+sym	crates/cli/src/oracle/recorded/bundle_fetch.rs	source_of	function	private	2	
+sym	crates/cli/src/oracle/recorded/bundle_fetch.rs	under_root	function	private	2	
+sym	crates/cli/src/oracle/recorded/bundle_fetch.rs	written_files	function	private	2	Every file below the cache directory, by path relative to the run root: the call's writes.
+file	crates/cli/src/oracle/recorded/cli_config.rs	The recorded calls of the CLI config readers: the brief that ports each recorded function reads its arguments and converts its result here.
+sym	crates/cli/src/oracle/recorded/cli_config.rs	answer	function	pub(super)	7	
+sym	crates/cli/src/oracle/recorded/cli_config.rs	app_outcome_json	function	private	2	
+sym	crates/cli/src/oracle/recorded/cli_config.rs	bundle_json	function	private	2	The bundle source as the config writes it.
+sym	crates/cli/src/oracle/recorded/cli_config.rs	cli_config_answer	function	pub(super)		Replays a recorded call of the CLI config readers on the case root.
+sym	crates/cli/src/oracle/recorded/cli_config.rs	entries_as_written	function	private	2	Each target entry as the config wrote it, with its output root; the answer repeats the TypeScript's raw `entries`, which no planning reads.
+sym	crates/cli/src/oracle/recorded/cli_config.rs	file_and_display_name	function	private	4	
+sym	crates/cli/src/oracle/recorded/cli_config.rs	loaded_app_config_json	function	private	4	
+sym	crates/cli/src/oracle/recorded/cli_config.rs	loaded_root_config_json	function	private	3	
+sym	crates/cli/src/oracle/recorded/cli_config.rs	loaded_workspace_json	function	private	3	
+sym	crates/cli/src/oracle/recorded/cli_config.rs	malformed_call	function	pub(super)	6	
+sym	crates/cli/src/oracle/recorded/cli_config.rs	merged_document_json	function	private	2	
+sym	crates/cli/src/oracle/recorded/cli_config.rs	path_argument	function	private	5	
+sym	crates/cli/src/oracle/recorded/cli_config.rs	problem_json	function	private	2	
+sym	crates/cli/src/oracle/recorded/cli_config.rs	read_app_config_answer	function	private	2	
+sym	crates/cli/src/oracle/recorded/cli_config.rs	read_json	function	private	4	
+sym	crates/cli/src/oracle/recorded/cli_config.rs	read_root_config_answer	function	private	2	
+sym	crates/cli/src/oracle/recorded/cli_config.rs	read_run_config_answer	function	private	2	
+sym	crates/cli/src/oracle/recorded/cli_config.rs	read_workspace_configs_answer	function	private	2	
+sym	crates/cli/src/oracle/recorded/cli_config.rs	refused_json	function	pub(super)	4	
+sym	crates/cli/src/oracle/recorded/cli_config.rs	run_config_json	function	private	2	
+sym	crates/cli/src/oracle/recorded/cli_config.rs	sources_json	function	private	3	
+sym	crates/cli/src/oracle/recorded/cli_config.rs	text_argument	function	private	3	
+sym	crates/cli/src/oracle/recorded/cli_config.rs	workspace_app_json	function	private	2	
+file	crates/cli/src/oracle/recorded/cli_config_planning.rs	The recorded planning calls of the CLI config: `selectArtefacts`, `planAppDocuments` and `planMergedDocuments`, their arguments read back...
+sym	crates/cli/src/oracle/recorded/cli_config_planning.rs	NO_ROLES	variable	private	2	The recorded roles of an app that has no entry.
+sym	crates/cli/src/oracle/recorded/cli_config_planning.rs	api_documents_of	function	private	2	
+sym	crates/cli/src/oracle/recorded/cli_config_planning.rs	app_config_of	function	private	2	
+sym	crates/cli/src/oracle/recorded/cli_config_planning.rs	app_document_json	function	private		
+sym	crates/cli/src/oracle/recorded/cli_config_planning.rs	app_plan_json	function	private	2	
+sym	crates/cli/src/oracle/recorded/cli_config_planning.rs	contribution_json	function	private		
+sym	crates/cli/src/oracle/recorded/cli_config_planning.rs	internal	function	private	8	
+sym	crates/cli/src/oracle/recorded/cli_config_planning.rs	member_value	function	private		
+sym	crates/cli/src/oracle/recorded/cli_config_planning.rs	members_of	function	private	2	
+sym	crates/cli/src/oracle/recorded/cli_config_planning.rs	merged_document_json	function	private		
+sym	crates/cli/src/oracle/recorded/cli_config_planning.rs	merged_plan_json	function	private	2	
+sym	crates/cli/src/oracle/recorded/cli_config_planning.rs	operations_json	function	private		
+sym	crates/cli/src/oracle/recorded/cli_config_planning.rs	path_member	function	private		
+sym	crates/cli/src/oracle/recorded/cli_config_planning.rs	plan_app_documents_answer	function	pub(super)		The recorded `planAppDocuments(config, entryRoles, apiDocuments)`.
+sym	crates/cli/src/oracle/recorded/cli_config_planning.rs	plan_merged_documents_answer	function	pub(super)		The recorded `planMergedDocuments(workspace, rolesByApp)`.
+sym	crates/cli/src/oracle/recorded/cli_config_planning.rs	roles_of	function	private	3	
+sym	crates/cli/src/oracle/recorded/cli_config_planning.rs	rooted	function	private	3	The value with the root token replaced by the run root in every string.
+sym	crates/cli/src/oracle/recorded/cli_config_planning.rs	select_artefacts_answer	function	pub(super)		The recorded `selectArtefacts(entry, target)`: the target is found by the package name its recorded metadata carries.
+sym	crates/cli/src/oracle/recorded/cli_config_planning.rs	server_entries_of	function	private	3	The entries of `config` whose recorded role is `server`; none when an entry has no role.
+sym	crates/cli/src/oracle/recorded/cli_config_planning.rs	sources_of	function	private		
+sym	crates/cli/src/oracle/recorded/cli_config_planning.rs	text_member	function	private		
+sym	crates/cli/src/oracle/recorded/cli_config_planning.rs	workspace_app_of	function	private		
+sym	crates/cli/src/oracle/recorded/cli_config_planning.rs	workspace_of	function	private	2	
+file	crates/cli/src/oracle/recorded/editor_schemas.rs	The recorded calls of the editor schemas: each call's arguments are read from the recording and its result converted back to the JSON the...
+sym	crates/cli/src/oracle/recorded/editor_schemas.rs	count_member	function	private	5	
+sym	crates/cli/src/oracle/recorded/editor_schemas.rs	declaration_json	function	private	2	
+sym	crates/cli/src/oracle/recorded/editor_schemas.rs	declared_entries	function	private	2	The recorded catalogues are the editor ones: another name has no consumer yet, so it is refused.
+sym	crates/cli/src/oracle/recorded/editor_schemas.rs	declared_entry	function	private	2	
+sym	crates/cli/src/oracle/recorded/editor_schemas.rs	editor_declarations_answer	function	private	2	
+sym	crates/cli/src/oracle/recorded/editor_schemas.rs	editor_schemas_answer	function	pub(super)		Replays a recorded call of the editor schemas on the case root.
+sym	crates/cli/src/oracle/recorded/editor_schemas.rs	location_of	function	private	2	
+sym	crates/cli/src/oracle/recorded/editor_schemas.rs	location_table	function	private	2	
+sym	crates/cli/src/oracle/recorded/editor_schemas.rs	malformed	function	private	5	
+sym	crates/cli/src/oracle/recorded/editor_schemas.rs	plan_of	function	private	2	
+sym	crates/cli/src/oracle/recorded/editor_schemas.rs	schema_file_of	function	private	2	
+sym	crates/cli/src/oracle/recorded/editor_schemas.rs	write_editor_schemas_answer	function	private	2	

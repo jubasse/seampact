@@ -1,0 +1,26 @@
+dir	crates/code-model/src/languages/python		
+file	crates/code-model/src/languages/python/python_data.rs	A JSON value as the Python literal the 1.x `printer.py` writes for ruff.
+sym	crates/code-model/src/languages/python/python_data.rs	FIXED_EXPONENT_RANGE	constant	private		Python's `repr` writes a float without an exponent from `1e-4` up to below `1e16`.
+sym	crates/code-model/src/languages/python/python_data.rs	HEAD_FILLER	constant	private		Placeholder for the text a caller writes before the literal, so its width counts.
+sym	crates/code-model/src/languages/python/python_data.rs	SAFE_INTEGER_LIMIT	constant	private		Integers whose magnitude stays below this are written as integers, as `int` reads them.
+sym	crates/code-model/src/languages/python/python_data.rs	bracketed_items	function	private	3	Items already carry the indentation of the line they sit on.
+sym	crates/code-model/src/languages/python/python_data.rs	data_lines	function	private	2	
+sym	crates/code-model/src/languages/python/python_data.rs	python_data_text	function	pub(crate)		The literal of `value` for a line that starts `line_indent` columns in and holds `head_width` characters of the caller's text before it a...
+sym	crates/code-model/src/languages/python/python_data.rs	python_float_text	function	pub	2	The text Python's `repr` writes for `value`.
+sym	crates/code-model/src/languages/python/python_data.rs	python_number_text	function	private	2	The text Python's `repr` writes for the number, an integer without a point.
+sym	crates/code-model/src/languages/python/python_data.rs	string_lines	function	private	2	
+sym	crates/code-model/src/languages/python/python_data.rs	string_parts	function	private	2	Each part ends after a space or a slash, where a part may end, and fits a line at `indent`.
+file	crates/code-model/src/languages/python/python_imports.rs	The imports of a Python module, sorted and grouped in ruff's sections.
+sym	crates/code-model/src/languages/python/python_imports.rs	FIRST_PARTY_PACKAGE	constant	private		The first-party package of the generated code.
+sym	crates/code-model/src/languages/python/python_imports.rs	ImportSection	enum	private		The section of a module: the standard library, third party, `seampact`, then the api's own.
+sym	crates/code-model/src/languages/python/python_imports.rs	OPERATIONS_MODULE	constant	private		The module of an api's package that holds its operation types.
+sym	crates/code-model/src/languages/python/python_imports.rs	SIBLING_PREFIX	constant	private		A module written `.name` is a sibling module of the api's package.
+sym	crates/code-model/src/languages/python/python_imports.rs	member_rank	function	private	2	ruff's `order-by-type`: constants, then classes, then the rest.
+sym	crates/code-model/src/languages/python/python_imports.rs	python_import_groups	function	pub		`imports` sorted by module and split into ruff's sections, an empty section left out.
+sym	crates/code-model/src/languages/python/python_imports.rs	python_local_imports	function	pub		The package-relative imports of a module, which ruff sorts after the others: one `from .
+sym	crates/code-model/src/languages/python/python_imports.rs	section_of	function	private	2	
+file	crates/code-model/src/languages/python/rules.rs	Python as the 1.x `printer.py` writes it for ruff: 4 spaces within 120 columns.
+sym	crates/code-model/src/languages/python/rules.rs	PYTHON	constant	pub		Python: 4 spaces, 120 columns (`LINE_LENGTH` of `printer.py`), two blank lines between top-level blocks.
+file	crates/code-model/src/languages/python/stdlib_modules.rs	The top-level modules of the Python standard library, which ruff sorts before third party code.
+sym	crates/code-model/src/languages/python/stdlib_modules.rs	STANDARD_LIBRARY_MODULES	constant	private		`sys.stdlib_module_names` of the Python the 1.x generators run on, sorted for a binary search.
+sym	crates/code-model/src/languages/python/stdlib_modules.rs	is_standard_library_module	function	pub(super)		Whether `module` is a top-level module of the standard library.

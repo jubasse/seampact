@@ -1,0 +1,215 @@
+dir	scripts/bench		Local benchmark harness: each seampact server of the comp...
+sub	scripts/bench/project	
+file	scripts/bench/README.md	Local benchmark harness: each seampact server of the compatibility matrix against the same routes hand-written on the bare framework, and...
+file	scripts/bench/bench-project.ts	
+sym	scripts/bench/bench-project.ts	BENCH_DEPENDENCIES	constant	private		The load tool and the TypeScript loader the bench servers run on, installed in each assembled project so the repository's own dependencie...
+sym	scripts/bench/bench-project.ts	BENCH_DIRECTORY	constant	private		
+sym	scripts/bench/bench-project.ts	BENCH_SOURCES	constant	private		
+sym	scripts/bench/bench-project.ts	BODY_VALIDATION_OFF	constant	private		
+sym	scripts/bench/bench-project.ts	BODY_VALIDATION_ON	constant	private		
+sym	scripts/bench/bench-project.ts	CONFIG_FILE	constant	private		
+sym	scripts/bench/bench-project.ts	CONSUMERS_ROOT	constant	private		
+sym	scripts/bench/bench-project.ts	INSTALL_WITHOUT_BUILD_SCRIPT_CHECK	constant	private		tsx depends on esbuild, whose install script pnpm refuses unless it is approved; esbuild runs without it.
+sym	scripts/bench/bench-project.ts	KEYED_PATHS	constant	private		
+sym	scripts/bench/bench-project.ts	PackedTarballs	interface	export		
+sym	scripts/bench/bench-project.ts	READY_FILE	constant	private		Written last, once install and generate succeeded: a project without it is stale.
+sym	scripts/bench/bench-project.ts	TARBALLS_DIRECTORY	constant	private		
+sym	scripts/bench/bench-project.ts	cacheKey	function	private	2	What a project is built from: the commit plus every uncommitted change (tracked diff and untracked file contents) under the packages, the...
+sym	scripts/bench/bench-project.ts	currentCommit	function	export		
+sym	scripts/bench/bench-project.ts	isProjectOfKey	function	private	2	
+sym	scripts/bench/bench-project.ts	packOnce	function	export		Builds the seampact packages and packs them once for every project of the run.
+sym	scripts/bench/bench-project.ts	prepareProject	function	export		The assembled project of a pair, installed and generated.
+sym	scripts/bench/bench-project.ts	switchBodyValidationOff	function	private	2	The consumer config of every target turns the outgoing body check on; the second row of a pair turns it off.
+file	scripts/bench/boundary-steps.ts	The map from the generated boundary's function names to the steps of ADR 0012 "The check order", the one place the profile reads.
+sym	scripts/bench/boundary-steps.ts	BOUNDARY_STEPS	constant	export		
+sym	scripts/bench/boundary-steps.ts	BoundaryStep	interface	export		
+sym	scripts/bench/boundary-steps.ts	GLUE_ROW	constant	export		
+sym	scripts/bench/boundary-steps.ts	IDEMPOTENCY_ROW	constant	export		Rows the check order does not number: the idempotency claim between steps 5 and 9, and the glue that runs the steps in order.
+sym	scripts/bench/boundary-steps.ts	NEUTRAL_FUNCTIONS	constant	export		Helpers several steps call: their time goes to the caller's step.
+sym	scripts/bench/boundary-steps.ts	NO_RUNTIME_CODE	constant	export		Reported when no generated function runs the step for the profiled route.
+sym	scripts/bench/boundary-steps.ts	OTHER_ROWS	constant	export		
+file	scripts/bench/cli.ts	
+sym	scripts/bench/cli.ts	CONSUMERS_ROOT	constant	private		
+sym	scripts/bench/cli.ts	DEFAULT_CONNECTIONS	constant	private		
+sym	scripts/bench/cli.ts	DEFAULT_MEMORY_BATCHES	constant	private		
+sym	scripts/bench/cli.ts	DEFAULT_MEMORY_REQUESTS	constant	private		
+sym	scripts/bench/cli.ts	DEFAULT_OUT	constant	private		
+sym	scripts/bench/cli.ts	DEFAULT_REPEATS	constant	private		
+sym	scripts/bench/cli.ts	DEFAULT_ROUTES	constant	private		
+sym	scripts/bench/cli.ts	DEFAULT_WORK	constant	private		Outside /tmp: a full run fills the inodes of a tmpfs.
+sym	scripts/bench/cli.ts	EXIT_FAILED	constant	private		
+sym	scripts/bench/cli.ts	EXIT_OK	constant	private		
+sym	scripts/bench/cli.ts	EXIT_USAGE	constant	private		
+sym	scripts/bench/cli.ts	Invocation	interface	private		
+sym	scripts/bench/cli.ts	QUICK_DURATION_SECONDS	constant	private		The quick run measures saturation only, with a short warm-up; `--thorough` restores the long settings, the fixed-rate latency runs and th...
+sym	scripts/bench/cli.ts	QUICK_WARMUP_SECONDS	constant	private		
+sym	scripts/bench/cli.ts	THOROUGH_DURATION_SECONDS	constant	private		
+sym	scripts/bench/cli.ts	THOROUGH_WARMUP_SECONDS	constant	private		
+sym	scripts/bench/cli.ts	USAGE	constant	private		
+sym	scripts/bench/cli.ts	checkPairs	function	private		
+sym	scripts/bench/cli.ts	main	function	private		
+sym	scripts/bench/cli.ts	measuredInParallel	function	private		Runs up to `parallel` pairs at once, each worker on its own cores; the results keep the order of `pairs`.
+sym	scripts/bench/cli.ts	measuredPairs	function	private		A measuring run reports each pair with the generated server's outgoing body check on, and with `--body-off` also off.
+sym	scripts/bench/cli.ts	packedOnDemand	function	private	2	The packages build and pack once, when the first project to assemble asks for them.
+sym	scripts/bench/cli.ts	parseInvocation	function	private		
+sym	scripts/bench/cli.ts	positiveNumber	function	private	8	
+sym	scripts/bench/cli.ts	runEachPairAlone	function	private		`--ratio` and `--memory` run each selected pair alone, one after the other.
+sym	scripts/bench/cli.ts	runMeasurements	function	private		
+sym	scripts/bench/cli.ts	selectedPairs	function	private	2	
+file	scripts/bench/memory.ts	
+sym	scripts/bench/memory.ts	MEGABYTE	constant	private		
+sym	scripts/bench/memory.ts	MEMORY_SERVERS	constant	export		
+sym	scripts/bench/memory.ts	MemoryOptions	interface	export		
+sym	scripts/bench/memory.ts	MemoryServers	alias	export		
+sym	scripts/bench/memory.ts	NO_DURATION	constant	private		
+sym	scripts/bench/memory.ts	isMemoryServers	function	export		
+sym	scripts/bench/memory.ts	memoryPair	function	export		
+sym	scripts/bench/memory.ts	printBatches	function	private	2	
+sym	scripts/bench/memory.ts	printReading	function	private	3	
+sym	scripts/bench/memory.ts	runBatch	function	private	2	
+file	scripts/bench/pairs.ts	
+sym	scripts/bench/pairs.ts	APP_INTERCEPTOR_FRAMEWORK	constant	private		
+sym	scripts/bench/pairs.ts	APP_INTERCEPTOR_SUFFIX	constant	private		
+sym	scripts/bench/pairs.ts	BODY_VALIDATION_OFF_SUFFIX	constant	private		
+sym	scripts/bench/pairs.ts	BenchPair	interface	export		One measured pair: the consumer overlay that runs a target on one framework major, with one validator library.
+sym	scripts/bench/pairs.ts	TARGET_PACKAGE_PREFIX	constant	private		
+sym	scripts/bench/pairs.ts	benchPairs	function	export		The pairs of the compatibility matrix, in matrix order, each on the consumer overlay the matrix records for its framework major (`express...
+sym	scripts/bench/pairs.ts	selectPairs	function	export		The pairs a run measures: all of them, or the one `--target` and `--validators` name.
+sym	scripts/bench/pairs.ts	withRunSettings	function	export		The pair with the run's target options and app interceptor, each named in its id, so its project and its rows are its own.
+sym	scripts/bench/pairs.ts	withoutBodyValidation	function	export		The same pair with the generated server's outgoing body check switched off, measured as a second row.
+file	scripts/bench/pinning.ts	
+sym	scripts/bench/pinning.ts	CORES_PER_PAIR	constant	private		
+sym	scripts/bench/pinning.ts	CORES_PER_PARALLEL_PAIR	constant	private		Pairs per core group of three: two cores each, one left for the orchestrating process and the system.
+sym	scripts/bench/pinning.ts	Placement	interface	export		The cores one pair runs on: its servers on one, its load driver on another, so pairs measured side by side never share a core and a pair'...
+sym	scripts/bench/pinning.ts	defaultParallelism	function	export		
+sym	scripts/bench/pinning.ts	pinProcess	function	export		Pins every thread of a process (and so the threads it starts later) to one core.
+sym	scripts/bench/pinning.ts	placementForSlot	function	export		Core 0 stays free for the orchestrating process when the machine has a core to spare for it.
+sym	scripts/bench/pinning.ts	refuseUnpinnedParallelism	function	export		Refuses a parallel run that cannot pin its pairs, naming the fix.
+sym	scripts/bench/pinning.ts	tasksetAvailable	function	export		
+file	scripts/bench/profile-steps.ts	
+sym	scripts/bench/profile-steps.ts	Claim	alias	private		
+sym	scripts/bench/profile-steps.ts	CpuProfile	interface	export		The part of a V8 `.cpuprofile` the folding reads.
+sym	scripts/bench/profile-steps.ts	CpuProfileNode	interface	export	2	
+sym	scripts/bench/profile-steps.ts	FoldedRow	interface	export		
+sym	scripts/bench/profile-steps.ts	GENERATED_RUNTIME	constant	private		
+sym	scripts/bench/profile-steps.ts	GENERATED_VALIDATORS	constant	private		
+sym	scripts/bench/profile-steps.ts	IDLE	constant	private		
+sym	scripts/bench/profile-steps.ts	NEUTRAL_PACKAGES	constant	private		The seampact runtime libraries the boundary calls (signature check, idempotency store): their caller's step takes the time.
+sym	scripts/bench/profile-steps.ts	NODE_MODULES	constant	private		
+sym	scripts/bench/profile-steps.ts	OWN_VALIDATORS	constant	private		The validators a server target writes itself, below the api's directory of the generated server.
+sym	scripts/bench/profile-steps.ts	ROOT	constant	private		
+sym	scripts/bench/profile-steps.ts	RUNTIME_DIRECTORY	constant	private		
+sym	scripts/bench/profile-steps.ts	STEP_ROWS	constant	private		
+sym	scripts/bench/profile-steps.ts	TEMPLATE_HANDLERS	constant	private		
+sym	scripts/bench/profile-steps.ts	TEMPLATE_HOOKS	constant	private		
+sym	scripts/bench/profile-steps.ts	VALIDATOR_PACKAGES	constant	private		
+sym	scripts/bench/profile-steps.ts	claimOf	function	private		Which row claims one frame: a named step, an other row, or neutral when its caller should take the time.
+sym	scripts/bench/profile-steps.ts	claimOfGenerated	function	private	2	
+sym	scripts/bench/profile-steps.ts	claimOfPackage	function	private	2	
+sym	scripts/bench/profile-steps.ts	foldProfile	function	export		Folds a profile into the rows of the check order: microseconds and share of the busy time per row, and per request served.
+sym	scripts/bench/profile-steps.ts	rowOfStack	function	private		Walks one sample's stack from the leaf up and answers the first row that claims a frame; a stack of neutral frames only is Node internals.
+sym	scripts/bench/profile-steps.ts	topRows	function	export		The rows with time, largest first: the top of a profile.
+file	scripts/bench/profile.ts	
+sym	scripts/bench/profile.ts	EXIT_OK	constant	private		
+sym	scripts/bench/profile.ts	MICROSECONDS_DIGITS	constant	private		
+sym	scripts/bench/profile.ts	PERCENT	constant	private		
+sym	scripts/bench/profile.ts	PROFILE_CONNECTIONS	constant	private		
+sym	scripts/bench/profile.ts	PROFILE_REQUESTS_FLOOR	constant	private		
+sym	scripts/bench/profile.ts	ProfileInvocation	interface	private		
+sym	scripts/bench/profile.ts	TOP_ROWS	constant	private		
+sym	scripts/bench/profile.ts	profilePair	function	export		Runs each pair's seampact server under load with its CPU profiled, folds the samples into the rows of the check order and prints them wit...
+sym	scripts/bench/profile.ts	profileRoute	function	private	2	
+file	scripts/bench/ratio.ts	
+sym	scripts/bench/ratio.ts	RATIO_DIGITS	constant	private		
+sym	scripts/bench/ratio.ts	RatioOptions	interface	export		
+sym	scripts/bench/ratio.ts	RatioSample	interface	export		One repeat of one route: each server's requests and the CPU time it spent on them.
+sym	scripts/bench/ratio.ts	RouteRatio	interface	export		
+sym	scripts/bench/ratio.ts	cpuOfBoth	function	private	3	
+sym	scripts/bench/ratio.ts	loadBoth	function	private	3	Loads both servers at the same time and answers the requests each completed; any failed request stops the run.
+sym	scripts/bench/ratio.ts	ratioPair	function	export		Probes the pair first and stops at any difference, then prints one line per route.
+sym	scripts/bench/ratio.ts	ratioSamples	function	private	2	
+sym	scripts/bench/ratio.ts	requestsOf	function	private	2	
+sym	scripts/bench/ratio.ts	routeRatio	function	export		
+file	scripts/bench/results.ts	
+sym	scripts/bench/results.ts	BenchResults	interface	export		
+sym	scripts/bench/results.ts	PairMeasurement	interface	export		
+sym	scripts/bench/results.ts	RouteMeasurement	interface	export		
+sym	scripts/bench/results.ts	RunSample	interface	export		One load run against one server.
+sym	scripts/bench/results.ts	SamplesByServer	alias	export		
+file	scripts/bench/run-driver.ts	
+sym	scripts/bench/run-driver.ts	MAX_OUTPUT_BYTES	constant	private		
+sym	scripts/bench/run-driver.ts	execFileAsync	constant	private		
+sym	scripts/bench/run-driver.ts	execOptions	function	private		
+sym	scripts/bench/run-driver.ts	runDriver	function	export		Runs one command of the project's load driver, pinned to `cpu` when given, and answers its JSON document.
+file	scripts/bench/run-pair.ts	
+sym	scripts/bench/run-pair.ts	FIXED_RATE_SHARE	constant	private		The share of the lower of the two servers' saturation rates the fixed-rate runs send, so neither server queues.
+sym	scripts/bench/run-pair.ts	KINDS	constant	export		
+sym	scripts/bench/run-pair.ts	LoadResult	interface	private		
+sym	scripts/bench/run-pair.ts	MeasureOptions	interface	export		
+sym	scripts/bench/run-pair.ts	ParityFailure	class	export		
+sym	scripts/bench/run-pair.ts	ParityFailure.constructor	method	public		
+sym	scripts/bench/run-pair.ts	RATE_SHORTFALL_TOLERANCE	constant	private		A fixed-rate run whose achieved rate falls short of the rate sent by more than this share is not at equal load.
+sym	scripts/bench/run-pair.ts	SETTLE_MS	constant	private		
+sym	scripts/bench/run-pair.ts	alternatingRuns	function	private	3	
+sym	scripts/bench/run-pair.ts	loadResultOf	function	private	2	
+sym	scripts/bench/run-pair.ts	measurePair	function	export		Measures every route of a pair, the two servers alternating run by run; refuses the pair at once when the probe finds a difference.
+sym	scripts/bench/run-pair.ts	measureRoute	function	private	2	
+sym	scripts/bench/run-pair.ts	probePair	function	export		Starts both servers of a pair and answers the parity differences; none means the pair agrees.
+sym	scripts/bench/run-pair.ts	probeServers	function	export	2	
+sym	scripts/bench/run-pair.ts	reachedRate	function	private	2	
+sym	scripts/bench/run-pair.ts	runOnce	function	private	2	
+sym	scripts/bench/run-pair.ts	settle	function	private	2	
+sym	scripts/bench/run-pair.ts	startServers	function	export	3	
+sym	scripts/bench/run-pair.ts	stopServers	function	export	3	
+file	scripts/bench/server-process.ts	
+sym	scripts/bench/server-process.ts	APP_INTERCEPTOR_ON	constant	private		The value of `BENCH_APP_INTERCEPTOR` the NestJS servers read to register their no-op app interceptor.
+sym	scripts/bench/server-process.ts	BOOT_TIMEOUT_MS	constant	private		
+sym	scripts/bench/server-process.ts	CpuMessage	interface	private		
+sym	scripts/bench/server-process.ts	MEMORY_TIMEOUT_MS	constant	private		
+sym	scripts/bench/server-process.ts	MemoryMessage	interface	private		
+sym	scripts/bench/server-process.ts	MemoryReading	interface	export		
+sym	scripts/bench/server-process.ts	ReadyMessage	interface	private		
+sym	scripts/bench/server-process.ts	SHUTDOWN_TIMEOUT_MS	constant	private		
+sym	scripts/bench/server-process.ts	ServerKind	alias	export		
+sym	scripts/bench/server-process.ts	ServerProcess	class	export		One server of a pair, running in a forked child of the bench project so its memory and CPU are its own.
+sym	scripts/bench/server-process.ts	ServerProcess.constructor	method	private		
+sym	scripts/bench/server-process.ts	ServerProcess.readCpuMicroseconds	method	public		The CPU time the server process used so far, user and system, in microseconds.
+sym	scripts/bench/server-process.ts	ServerProcess.readMemory	method	public		
+sym	scripts/bench/server-process.ts	ServerProcess.readSettledMemory	method	public		Forces a full GC in the server, which must run with `--expose-gc`, then reads its memory.
+sym	scripts/bench/server-process.ts	ServerProcess.resetMemory	method	public		
+sym	scripts/bench/server-process.ts	ServerProcess.start	method	public		
+sym	scripts/bench/server-process.ts	ServerProcess.startProfile	method	public		Profiles the CPU of the server between the two calls, writing the `.cpuprofile` to `file`.
+sym	scripts/bench/server-process.ts	ServerProcess.stop	method	public	2	
+sym	scripts/bench/server-process.ts	ServerProcess.stopProfile	method	public		
+sym	scripts/bench/server-process.ts	SettledMemoryMessage	interface	private		
+sym	scripts/bench/server-process.ts	SettledMemoryReading	interface	export		The server's memory after a forced GC: `anonymousRss` minus `heapTotal` is its off-heap memory.
+sym	scripts/bench/server-process.ts	isMessageOfType	function	private	2	
+sym	scripts/bench/server-process.ts	nextMessage	function	private	7	
+sym	scripts/bench/server-process.ts	pinOrKill	function	private		A server that cannot be pinned must not keep running unpinned, nor stay behind when the run stops.
+sym	scripts/bench/server-process.ts	withTimeout	function	private	3	
+file	scripts/bench/statistics.ts	
+sym	scripts/bench/statistics.ts	median	function	export		
+sym	scripts/bench/statistics.ts	spreadShare	function	export		The spread of repeated runs as a share of their median: (highest - lowest) / median.
+file	scripts/bench/summary.ts	
+sym	scripts/bench/summary.ts	BYTES_PER_MEGABYTE	constant	private		
+sym	scripts/bench/summary.ts	HEADER	constant	private		
+sym	scripts/bench/summary.ts	INVALID_MARK	constant	private		
+sym	scripts/bench/summary.ts	NOT_MEASURED	constant	private		
+sym	scripts/bench/summary.ts	PERCENT	constant	private		
+sym	scripts/bench/summary.ts	compareTable	function	export		The change of the seampact server between two runs, per pair and route: requests per second and fixed-rate p99.
+sym	scripts/bench/summary.ts	keyedRates	function	private		
+sym	scripts/bench/summary.ts	latencyCell	function	private		The fixed-rate latencies, or a mark when a server did not hold the rate: those latencies are not at equal load.
+sym	scripts/bench/summary.ts	medianOf	function	private		
+sym	scripts/bench/summary.ts	p99Cell	function	private	3	
+sym	scripts/bench/summary.ts	p99Change	function	private	2	No ratio when either side's latencies are marked invalid or not measured.
+sym	scripts/bench/summary.ts	pair2	function	private		
+sym	scripts/bench/summary.ts	percentChange	function	private	2	
+sym	scripts/bench/summary.ts	row	function	private		
+sym	scripts/bench/summary.ts	summaryTable	function	export		The Markdown table of a run: one row per pair and route, medians over the repeats.
+file	scripts/bench/tarball-check.ts	
+sym	scripts/bench/tarball-check.ts	DIST_DIRECTORY	constant	private		
+sym	scripts/bench/tarball-check.ts	DIST_PREFIX	constant	private		
+sym	scripts/bench/tarball-check.ts	PACKAGE_PREFIX	constant	private		
+sym	scripts/bench/tarball-check.ts	checkTarballContents	function	export		Refuses a packed tarball without `dist` or without a declared entry file, naming the package.
+sym	scripts/bench/tarball-check.ts	entryOf	function	private		
+sym	scripts/bench/tarball-check.ts	shipsDist	function	private		A package that ships built code lists `dist` in its `files`; a data package (a convention pack) lists only its data files and has no `dis...

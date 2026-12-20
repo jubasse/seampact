@@ -1,0 +1,3 @@
+dir	scripts/consumers/targets/angular/src/front		
+file	scripts/consumers/targets/angular/src/front/jit-component.mts	The angular consumers' components are compiled in the page by Angular's JIT compiler, with no decorator syntax and no Angular build step:...
+sym	scripts/consumers/targets/angular/src/front/jit-component.mts	jitComponent	function	export	2	Compiles `component` with `metadata`, its `signalInputs` fields read as signal inputs under their own names.

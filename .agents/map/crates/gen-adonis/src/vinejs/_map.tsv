@@ -1,0 +1,31 @@
+dir	crates/gen-adonis/src/vinejs		
+file	crates/gen-adonis/src/vinejs/own_validators.rs	The `VineJS` validators of one api, written under the boundary's `validators/` directory when the entry gives no `validators` link: the s...
+sym	crates/gen-adonis/src/vinejs/own_validators.rs	VineLibrary	struct	private		The `VineJS` library: its support module and the shapes it renders under one `rules` mode.
+sym	crates/gen-adonis/src/vinejs/own_validators.rs	VineLibrary.adapter_export	method	public		
+sym	crates/gen-adonis/src/vinejs/own_validators.rs	VineLibrary.object_validator	method	public		
+sym	crates/gen-adonis/src/vinejs/own_validators.rs	VineLibrary.operation_input_validator	method	public		
+sym	crates/gen-adonis/src/vinejs/own_validators.rs	VineLibrary.support_module	method	public		
+sym	crates/gen-adonis/src/vinejs/own_validators.rs	VineLibrary.support_source	method	public		
+sym	crates/gen-adonis/src/vinejs/own_validators.rs	planned_validators	function	private	2	The plan within the wire names `VineJS` holds, or its refusals; a failure that is no refusal goes up.
+sym	crates/gen-adonis/src/vinejs/own_validators.rs	vine_own_validators	function	pub		The own validators of `ir`, or nothing with the refusals pushed.
+file	crates/gen-adonis/src/vinejs/path_keys.rs	The wire names `VineJS`'s field paths and compiled validators cannot hold exactly.
+sym	crates/gen-adonis/src/vinejs/path_keys.rs	LINE_SEPARATOR	constant	private		
+sym	crates/gen-adonis/src/vinejs/path_keys.rs	PARAGRAPH_SEPARATOR	constant	private		
+sym	crates/gen-adonis/src/vinejs/path_keys.rs	UNSAFE_CHARACTERS	constant	private		The characters that break a path or a compiled validator, beside the control characters.
+sym	crates/gen-adonis/src/vinejs/path_keys.rs	VINE_WIRE_NAME_LIMIT	variable	pub		`VineJS` writes the path of an issue as one dotted string, `a.0.c`: a name with a dot or a bracket, or an empty one, cannot be told from ...
+sym	crates/gen-adonis/src/vinejs/path_keys.rs	is_unsafe_wire_name	function	private	2	
+sym	crates/gen-adonis/src/vinejs/path_keys.rs	wire_name_description	function	private	2	
+file	crates/gen-adonis/src/vinejs/shape.rs	The shape of each planned validator as plain data, which the generated `vine-support` module turns into a `VineJS` schema.
+sym	crates/gen-adonis/src/vinejs/shape.rs	VINE_NATIVE_RULES	constant	private		The contract rules `VineJS` has a rule of its own for: `minLength`, `maxLength`, `pattern`, `minimum`, `maximum`, and the `uuid` format.
+sym	crates/gen-adonis/src/vinejs/shape.rs	body_shape	function	private	2	
+sym	crates/gen-adonis/src/vinejs/shape.rs	check_data	function	private		A check as the plan's own data, members in the plan's order.
+sym	crates/gen-adonis/src/vinejs/shape.rs	has_vine_rule	function	private	2	
+sym	crates/gen-adonis/src/vinejs/shape.rs	object_shape	function	pub	2	The shape of one object plan.
+sym	crates/gen-adonis/src/vinejs/shape.rs	operation_input_shape	function	pub		The shape of one operation input: its path, query, headers and body, each present as the operation declares it.
+sym	crates/gen-adonis/src/vinejs/shape.rs	require_schema	function	private	3	
+sym	crates/gen-adonis/src/vinejs/shape.rs	shape_check	function	private	2	
+sym	crates/gen-adonis/src/vinejs/shape.rs	type_shape	function	pub		The shape of one type plan.
+file	crates/gen-adonis/src/vinejs/support.rs	The generated module the `VineJS` validators share: a checked source of the package, copied as it is.
+sym	crates/gen-adonis/src/vinejs/support.rs	VINE_STANDARD_SCHEMA	constant	pub		The support module's export that wraps a rendered shape.
+sym	crates/gen-adonis/src/vinejs/support.rs	VINE_SUPPORT_MODULE	constant	pub		The module name of the support source, under the validators directory.
+sym	crates/gen-adonis/src/vinejs/support.rs	VINE_SUPPORT_SOURCE	constant	pub		The support source.

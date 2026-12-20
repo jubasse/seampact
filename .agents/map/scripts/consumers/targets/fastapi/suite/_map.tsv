@@ -1,0 +1,10 @@
+dir	scripts/consumers/targets/fastapi/suite		
+file	scripts/consumers/targets/fastapi/suite/fastapi-app.ts	Serves the assembled FastAPI consumer for the http suite under uvicorn, from the virtual environment it was installed in.
+sym	scripts/consumers/targets/fastapi/suite/fastapi-app.ts	FASTAPI_APPLICATION	constant	export		
+sym	scripts/consumers/targets/fastapi/suite/fastapi-app.ts	fastApiApp	function	export		
+sym	scripts/consumers/targets/fastapi/suite/fastapi-app.ts	startFastApiApp	function	export		
+file	scripts/consumers/targets/fastapi/suite/http-suite.suite.ts	Runs the shared http suite's `default`, `hand-written` and `boot` profiles against the assembled FastAPI consumer served by uvicorn; a bo...
+file	scripts/consumers/targets/fastapi/suite/native-docs.suite.ts	The tasks entry's `nativeDocs` on the assembled FastAPI consumer: FastAPI's `/openapi.json` holds each tasks operation with the operation...
+file	scripts/consumers/targets/fastapi/suite/suite-refusals.ts	The cases the FastAPI consumer does not run, by case id, with the reason: the paging cases its target refuses or fails by a known bug; it...
+sym	scripts/consumers/targets/fastapi/suite/suite-refusals.ts	FASTAPI_SUITE_REFUSALS	constant	export		
+file	scripts/consumers/targets/fastapi/suite/vitest.config.ts	Runs the http suite against the assembled FastAPI consumer; never part of the repository's own test run.

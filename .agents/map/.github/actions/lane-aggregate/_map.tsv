@@ -1,0 +1,5 @@
+dir	.github/actions/lane-aggregate		Fails a lane's required check when a job it needs failed,...
+file	.github/actions/lane-aggregate/README.md	Fails a lane's required check when a job it needs failed, was cancelled or was skipped without cause.
+file	.github/actions/lane-aggregate/aggregate.sh	The verdict of a lane's required check.
+sym	.github/actions/lane-aggregate/aggregate.sh	class_rows	function	-		The changes job's verdict for a row class: true, false, or `absent` when the job gives no such output.
+sym	.github/actions/lane-aggregate/aggregate.sh	is_skip_expected	function	-		

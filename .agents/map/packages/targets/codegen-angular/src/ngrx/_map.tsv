@@ -1,0 +1,32 @@
+dir	packages/targets/codegen-angular/src/ngrx		NgRx action groups and effects over the generated api ser...
+file	packages/targets/codegen-angular/src/ngrx/README.md	NgRx action groups and effects over the generated api service, for the option state: ngrx, and the call flows they share with state: ngrx...
+file	packages/targets/codegen-angular/src/ngrx/call-flows.ts	
+sym	packages/targets/codegen-angular/src/ngrx/call-flows.ts	ACTION_KEY_HELPER	constant	private		The name the action key helper is declared under; no operation's generated name can take it.
+sym	packages/targets/codegen-angular/src/ngrx/call-flows.ts	ACTION_KEY_RUNTIME_IMPORT	constant	export		The runtime import the action key helper needs, aliased so that no generated `with<Op>` takes its name.
+sym	packages/targets/codegen-angular/src/ngrx/call-flows.ts	ACTION_KEY_SOURCE	constant	export		
+sym	packages/targets/codegen-angular/src/ngrx/call-flows.ts	ACTION_KEY_TYPE	constant	export		
+sym	packages/targets/codegen-angular/src/ngrx/call-flows.ts	LATEST_READ_RXJS_NAMES	constant	export		The rxjs names `LATEST_READ_SOURCE` and `OUTCOME_SOURCE` need.
+sym	packages/targets/codegen-angular/src/ngrx/call-flows.ts	LATEST_READ_SOURCE	constant	export		
+sym	packages/targets/codegen-angular/src/ngrx/call-flows.ts	NAME_ROLE	constant	export		The name role the generated pascal-case names derive under.
+sym	packages/targets/codegen-angular/src/ngrx/call-flows.ts	OUTCOME_SOURCE	constant	export		
+sym	packages/targets/codegen-angular/src/ngrx/call-flows.ts	WriteSendNames	interface	export		The parameters of a write's send, and the expressions it reads its request, call options and attempt from.
+sym	packages/targets/codegen-angular/src/ngrx/call-flows.ts	actionKeyOf	function	export		The idempotency header of a write whose caller may give its own key.
+sym	packages/targets/codegen-angular/src/ngrx/call-flows.ts	callOptionsType	function	export		The type of a call's `call` member: the client's call options, with the idempotency key a keyed write takes.
+sym	packages/targets/codegen-angular/src/ngrx/call-flows.ts	callParameterSource	function	export		The `call` parameter of a generated function: required when the client method requires a timeout.
+sym	packages/targets/codegen-angular/src/ngrx/call-flows.ts	readKeyExpression	function	export		The request key a read is grouped by, as an expression over `request`.
+sym	packages/targets/codegen-angular/src/ngrx/call-flows.ts	writeSendSource	function	export		A write's send, a function of `names.parameters`, through the service's mutation fetcher with the attempt, so each attempt sends one idem...
+file	packages/targets/codegen-angular/src/ngrx/ngrx-module.ts	
+sym	packages/targets/codegen-angular/src/ngrx/ngrx-module.ts	ACTIONS_SUFFIX	constant	private		
+sym	packages/targets/codegen-angular/src/ngrx/ngrx-module.ts	ActionGroup	interface	private		The action group of one resource, or of the api's operations that have none.
+sym	packages/targets/codegen-angular/src/ngrx/ngrx-module.ts	NGRX_MODULE	constant	export		
+sym	packages/targets/codegen-angular/src/ngrx/ngrx-module.ts	NgrxImports	interface	export		The specifiers `ngrx.ts` imports the service, the queries module and the runtime from.
+sym	packages/targets/codegen-angular/src/ngrx/ngrx-module.ts	actionGroupSource	function	private	2	
+sym	packages/targets/codegen-angular/src/ngrx/ngrx-module.ts	actionGroupsOf	function	private	3	One group per resource, sorted, then one for the operations with no resource, named by the api.
+sym	packages/targets/codegen-angular/src/ngrx/ngrx-module.ts	effectSource	function	private	2	
+sym	packages/targets/codegen-angular/src/ngrx/ngrx-module.ts	eventNamesOf	function	private	3	The call, its success and its failure, in that order.
+sym	packages/targets/codegen-angular/src/ngrx/ngrx-module.ts	locatedOn	function	private	3	
+sym	packages/targets/codegen-angular/src/ngrx/ngrx-module.ts	ngrxModuleSource	function	export		The source of `ngrx.ts`.
+sym	packages/targets/codegen-angular/src/ngrx/ngrx-module.ts	readFlowSource	function	private	2	A read sends through the service's query fetcher, aborted by the next read of the same request.
+sym	packages/targets/codegen-angular/src/ngrx/ngrx-module.ts	refuseActionGroupCollisions	function	export		A refusal per action group that would take the name of another, as two resources spelt apart can, and per event name taken twice in one g...
+sym	packages/targets/codegen-angular/src/ngrx/ngrx-module.ts	refuseEventCollisions	function	private	2	
+sym	packages/targets/codegen-angular/src/ngrx/ngrx-module.ts	writeFlowSource	function	private	2	A write sends with the action as the attempt, so each action sends one idempotency key, or the key the action gives.

@@ -1,0 +1,8 @@
+dir	scripts/consumers/targets/laravel/app/Providers		
+file	scripts/consumers/targets/laravel/app/Providers/PagingServiceProvider.php	
+sym	scripts/consumers/targets/laravel/app/Providers/PagingServiceProvider.php	PagingServiceProvider	class	public		Binds the handlers and the hook doubles of the `tasksPaging` and `tasksSplitSort` apis.
+sym	scripts/consumers/targets/laravel/app/Providers/PagingServiceProvider.php	PagingServiceProvider.register	method	public		
+file	scripts/consumers/targets/laravel/app/Providers/SuiteServiceProvider.php	
+sym	scripts/consumers/targets/laravel/app/Providers/SuiteServiceProvider.php	SuiteServiceProvider	class	public		Binds the handlers and the hook doubles of every api, less what the boot variant leaves out, and takes the api's `responses` mode from `S...
+sym	scripts/consumers/targets/laravel/app/Providers/SuiteServiceProvider.php	SuiteServiceProvider.boot	method	public	2	
+sym	scripts/consumers/targets/laravel/app/Providers/SuiteServiceProvider.php	SuiteServiceProvider.register	method	public		

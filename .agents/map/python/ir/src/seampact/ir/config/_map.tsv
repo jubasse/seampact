@@ -1,0 +1,157 @@
+dir	python/ir/src/seampact/ir/config		The app config of a Python build (ADR 0011 "The app confi...
+file	python/ir/src/seampact/ir/config/__init__.py	The app config of a Python build (ADR 0011 "The app config"): the YAML read, the schema check, the entry view.
+sym	python/ir/src/seampact/ir/config/__init__.py	__all__	variable	protected		
+file	python/ir/src/seampact/ir/config/app_config.py	An app config as the Python runner reads it.
+sym	python/ir/src/seampact/ir/config/app_config.py	AppConfig	class	public		
+sym	python/ir/src/seampact/ir/config/app_config.py	AppConfigEntry	class	public		One target entry with its absolute output root, `<outDir>/<out>`.
+sym	python/ir/src/seampact/ir/config/app_config.py	LocalSource	class	public		A `path` source: a contract workspace on disk, its absolute directory, compiled by the pinned binary.
+file	python/ir/src/seampact/ir/config/config_kind.py	The two kinds of `seampact.config.yaml` (ADR 0011 "The app config"): an app's, or a monorepo root's.
+sym	python/ir/src/seampact/ir/config/config_kind.py	ConfigKind	class	public		
+file	python/ir/src/seampact/ir/config/config_path.py	A config path (a `path` source, `outDir`, `out`), relative to the directory of the config that writes it, made
+sym	python/ir/src/seampact/ir/config/config_path.py	_ROOT_PREFIX	variable	protected		
+sym	python/ir/src/seampact/ir/config/config_path.py	is_at_or_below_directory	function	public		Whether `path` is `directory` itself or a path below it.
+sym	python/ir/src/seampact/ir/config/config_path.py	normalize_config_path	function	public	2	
+sym	python/ir/src/seampact/ir/config/config_path.py	resolve_config_path	function	public		
+file	python/ir/src/seampact/ir/config/config_tree.py	A config value as JSON read from a YAML file, and the name of that file in problems.
+sym	python/ir/src/seampact/ir/config/config_tree.py	ConfigTree	class	public		
+file	python/ir/src/seampact/ir/config/entry_view.py	Each target entry's view of the IR (ADR 0011 "The app config"), as the Node CLI builds it before a target's
+sym	python/ir/src/seampact/ir/config/entry_view.py	EntryViewResult	class	public		An entry's view: each api it names with only the operations it keeps, or the problems refusing it.
+sym	python/ir/src/seampact/ir/config/entry_view.py	SourceApi	class	public		One api a source holds, as its IR JSON document: what a bundle check or the binary's compile gives.
+sym	python/ir/src/seampact/ir/config/entry_view.py	_SOURCE_SEPARATOR	variable	protected		
+sym	python/ir/src/seampact/ir/config/entry_view.py	_duplicate_api_problem	function	protected	2	ADR 0011 places each api under `<out>/<api>`, so two items of one entry cannot share an api name.
+sym	python/ir/src/seampact/ir/config/entry_view.py	_filtered	function	protected	2	A copy of `ir` with the kept operations, or the problems.
+sym	python/ir/src/seampact/ir/config/entry_view.py	_is_kept	function	protected	2	
+sym	python/ir/src/seampact/ir/config/entry_view.py	_matches	function	protected	4	
+sym	python/ir/src/seampact/ir/config/entry_view.py	_may_hold_any	function	protected	2	
+sym	python/ir/src/seampact/ir/config/entry_view.py	_parsed	function	protected	4	The source (None for an api named alone) and the api.
+sym	python/ir/src/seampact/ir/config/entry_view.py	_unknown_selection_problems	function	protected	2	
+sym	python/ir/src/seampact/ir/config/entry_view.py	_where	function	protected	6	
+sym	python/ir/src/seampact/ir/config/entry_view.py	entry_view	function	public		`apis` are the apis of every used source.
+sym	python/ir/src/seampact/ir/config/entry_view.py	is_in_document	function	public	2	Whether the api's document `document_id` (None: the api's one document) holds `operation`.
+sym	python/ir/src/seampact/ir/config/entry_view.py	sources_holding_refs	function	public	2	The sources that may hold one of `refs` (each an api name alone or `<source>/<api>`), in the order the app
+sym	python/ir/src/seampact/ir/config/entry_view.py	unknown_source_problems	function	public		Each `<source>/<api>` of the Python entries whose source the app config does not define.
+sym	python/ir/src/seampact/ir/config/entry_view.py	used_sources	function	public		The sources the Python entries use (ADR 0011: a source no entry uses is never resolved).
+file	python/ir/src/seampact/ir/config/javascript_number.py	A number as JavaScript prints it (`String(value)`), which is how the Node CLI turns a number key of a YAML map into
+sym	python/ir/src/seampact/ir/config/javascript_number.py	SAFE_INTEGER_MAX	variable	public		
+sym	python/ir/src/seampact/ir/config/javascript_number.py	_EXPONENT_FORM_ABOVE	variable	protected		
+sym	python/ir/src/seampact/ir/config/javascript_number.py	_EXPONENT_FORM_BELOW	variable	protected		
+sym	python/ir/src/seampact/ir/config/javascript_number.py	_positive_text	function	protected	2	
+sym	python/ir/src/seampact/ir/config/javascript_number.py	integral_float_as_integer	function	public		`value` as an integer when it is a finite whole number JavaScript holds exactly; else unchanged.
+sym	python/ir/src/seampact/ir/config/javascript_number.py	javascript_number_text	function	public		
+file	python/ir/src/seampact/ir/config/json_value.py	A config value as JSON: what `json.loads` gives, and typed reads of its members that never guess.
+sym	python/ir/src/seampact/ir/config/json_value.py	JsonObject	variable	public		
+sym	python/ir/src/seampact/ir/config/json_value.py	JsonValue	variable	public		
+sym	python/ir/src/seampact/ir/config/json_value.py	as_mapping	function	public		
+sym	python/ir/src/seampact/ir/config/json_value.py	as_sequence	function	public		
+sym	python/ir/src/seampact/ir/config/json_value.py	bool_of	function	public		
+sym	python/ir/src/seampact/ir/config/json_value.py	copy_of	function	public		
+sym	python/ir/src/seampact/ir/config/json_value.py	has	function	public		
+sym	python/ir/src/seampact/ir/config/json_value.py	list_of	function	public		
+sym	python/ir/src/seampact/ir/config/json_value.py	member	function	public	3	
+sym	python/ir/src/seampact/ir/config/json_value.py	object_copy_of	function	public		A copy of an object member; an empty object when it is absent or not an object.
+sym	python/ir/src/seampact/ir/config/json_value.py	object_of	function	public		
+sym	python/ir/src/seampact/ir/config/json_value.py	string_of	function	public		
+sym	python/ir/src/seampact/ir/config/json_value.py	strings_of	function	public		The member as a list of strings; None when it is absent or holds anything else.
+file	python/ir/src/seampact/ir/config/key_path.py	A key path into a config value, member names and array indexes, printed as the Node CLI prints it.
+sym	python/ir/src/seampact/ir/config/key_path.py	KeyPath	variable	public		
+sym	python/ir/src/seampact/ir/config/key_path.py	format_key_path	function	public		`targets[1].link.validators`.
+sym	python/ir/src/seampact/ir/config/key_path.py	is_at_or_below	function	public		Whether the formatted `path` is `ancestor` or below it.
+sym	python/ir/src/seampact/ir/config/key_path.py	is_below	function	public	2	Whether the formatted `path` is strictly below `ancestor`.
+file	python/ir/src/seampact/ir/config/local_source_policy.py	Refusing local sources on shared branches (ADR 0011): `allowLocal` in the config, true when absent, and the
+sym	python/ir/src/seampact/ir/config/local_source_policy.py	ALLOW_LOCAL_VARIABLE	variable	public		
+sym	python/ir/src/seampact/ir/config/local_source_policy.py	LocalSourcePolicy	class	public		
+sym	python/ir/src/seampact/ir/config/local_source_policy.py	_FORCED_REFUSAL	variable	protected		
+sym	python/ir/src/seampact/ir/config/local_source_policy.py	_is_forced	function	protected	3	
+sym	python/ir/src/seampact/ir/config/local_source_policy.py	refusal_reason	function	public		Which setting refuses local sources, for a message: the environment variable wins.
+file	python/ir/src/seampact/ir/config/problem.py	Why an app config, or a run built on it, is refused: the same `code` as the Node CLI gives for the same case, a
+sym	python/ir/src/seampact/ir/config/problem.py	ConfigProblem	class	public		
+sym	python/ir/src/seampact/ir/config/problem.py	problems_text	function	public		One block per problem: its code and place, its message and fix.
+file	python/ir/src/seampact/ir/config/reader.py	Reads an app config (ADR 0011 "The app config") as the Node CLI's `read-app-config.ts` does, with the same
+sym	python/ir/src/seampact/ir/config/reader.py	CONFIG_FILE_NAME	variable	public		
+sym	python/ir/src/seampact/ir/config/reader.py	_DEFAULT_OUT_DIR	variable	protected		
+sym	python/ir/src/seampact/ir/config/reader.py	_REPOSITORY_MARKER	variable	protected		The directory that ends the search for a root config: a repository's top, the first one holding `.git`.
+sym	python/ir/src/seampact/ir/config/reader.py	_ROOT_CONFIG_MARKER_KEY	variable	protected		
+sym	python/ir/src/seampact/ir/config/reader.py	_case_folded_after_nfc	function	protected	2	A name written composed or decomposed is one directory on a disk that ignores the difference (macOS).
+sym	python/ir/src/seampact/ir/config/reader.py	_duplicate_id_problems	function	protected	2	
+sym	python/ir/src/seampact/ir/config/reader.py	_framework_docs_conflict_problems	function	protected	2	`frameworkDocs: off` asks for no framework document while `nativeDocs` completes one.
+sym	python/ir/src/seampact/ir/config/reader.py	_framework_route_switch_off	function	protected	2	
+sym	python/ir/src/seampact/ir/config/reader.py	_is_nested_or_same	function	protected	3	
+sym	python/ir/src/seampact/ir/config/reader.py	_listing_root_problems	function	protected	2	A monorepo root config that lists this app is refused by name: folding a root's sources into an app waits for
+sym	python/ir/src/seampact/ir/config/reader.py	_outside_out_dir_problems	function	protected	2	
+sym	python/ir/src/seampact/ir/config/reader.py	_overlapping_out_problem	function	protected	2	
+sym	python/ir/src/seampact/ir/config/reader.py	_overlapping_out_problems	function	protected	2	Two entries writing to the same directory, or one inside the other, would remove each other's files; so would
+sym	python/ir/src/seampact/ir/config/reader.py	_resolved	function	protected	2	
+sym	python/ir/src/seampact/ir/config/reader.py	_root_listing_problems	function	protected	2	
+sym	python/ir/src/seampact/ir/config/reader.py	_source_of	function	protected	2	
+sym	python/ir/src/seampact/ir/config/reader.py	_switched_off_allow_list_problems	function	protected	2	An allow-list of a check switched off would be dropped without a word.
+sym	python/ir/src/seampact/ir/config/reader.py	read_app_config	function	public		Reads the app config at `file`; `display_name` names it in problems (`file` itself by default).
+file	python/ir/src/seampact/ir/config/schema_check.py	A config value checked against `app.schema.json` or `root.schema.json` of `@seampact/spec` (shipped copies),
+sym	python/ir/src/seampact/ir/config/schema_check.py	KeyProblem	class	public		A problem the reader reports at a key before the schema check; the schema errors at or under it would repeat
+sym	python/ir/src/seampact/ir/config/schema_check.py	_ALLOW_UNTESTED_FIX	variable	protected		
+sym	python/ir/src/seampact/ir/config/schema_check.py	_ALLOW_UNTESTED_KEY	variable	protected		
+sym	python/ir/src/seampact/ir/config/schema_check.py	_ALLOW_UNTESTED_RULE	variable	protected		
+sym	python/ir/src/seampact/ir/config/schema_check.py	_ERRORS_MAX	variable	protected		
+sym	python/ir/src/seampact/ir/config/schema_check.py	_Located	class	protected		
+sym	python/ir/src/seampact/ir/config/schema_check.py	_MESSAGE_CHARACTERS_MAX	variable	protected		
+sym	python/ir/src/seampact/ir/config/schema_check.py	_MOUNT_FIX	variable	protected		
+sym	python/ir/src/seampact/ir/config/schema_check.py	_MOUNT_KEY	variable	protected		
+sym	python/ir/src/seampact/ir/config/schema_check.py	_MOUNT_RULE	variable	protected		
+sym	python/ir/src/seampact/ir/config/schema_check.py	_ONE_OF	variable	protected		
+sym	python/ir/src/seampact/ir/config/schema_check.py	_SCHEMA_FIX	variable	protected		
+sym	python/ir/src/seampact/ir/config/schema_check.py	_TARGET_USE_FIX	variable	protected		
+sym	python/ir/src/seampact/ir/config/schema_check.py	_TARGET_USE_RULE	variable	protected		
+sym	python/ir/src/seampact/ir/config/schema_check.py	_USE_KEY	variable	protected		
+sym	python/ir/src/seampact/ir/config/schema_check.py	_deeper_one_ofs	function	protected	2	An outer `oneOf` fails because an inner one did; the inner one names the value to correct.
+sym	python/ir/src/seampact/ir/config/schema_check.py	_is_covered	function	protected	2	A problem at or under a reported key repeats it; a `oneOf` that fails because of a reported key names it too.
+sym	python/ir/src/seampact/ir/config/schema_check.py	_json	function	protected	2	
+sym	python/ir/src/seampact/ir/config/schema_check.py	_leaf_problems	function	protected	2	
+sym	python/ir/src/seampact/ir/config/schema_check.py	_located	function	protected	2	
+sym	python/ir/src/seampact/ir/config/schema_check.py	_one_of_problem	function	protected	2	
+sym	python/ir/src/seampact/ir/config/schema_check.py	_one_of_sentences	function	protected	2	The forms a `oneOf` of the config schemas lets a value take, by where it sits.
+sym	python/ir/src/seampact/ir/config/schema_check.py	_unknown_keys	function	protected	2	The members no `properties` or `patternProperties` entry of the schema names.
+sym	python/ir/src/seampact/ir/config/schema_check.py	_validator	function	protected		
+sym	python/ir/src/seampact/ir/config/schema_check.py	schema_problems	function	public		The key problems first, then the schema problems they do not cover; empty when the value is valid.
+file	python/ir/src/seampact/ir/config/target_ecosystem.py	The runner a target entry's `use` belongs to: the forms cannot be confused (ADR 0011).
+sym	python/ir/src/seampact/ir/config/target_ecosystem.py	TargetEcosystem	class	public		
+sym	python/ir/src/seampact/ir/config/target_ecosystem.py	_PYPI_PREFIX	variable	protected		
+file	python/ir/src/seampact/ir/config/waits.py	The keys and value forms of ADR 0011 the Python runner does not read yet, each with the work that brings it, as
+sym	python/ir/src/seampact/ir/config/waits.py	_BOOT_CHECK_HANDLERS	variable	protected		The handler check of the boot check comes with the access hooks (ADR 0012).
+sym	python/ir/src/seampact/ir/config/waits.py	_ENTRY_KEY_WAITS	variable	protected		
+sym	python/ir/src/seampact/ir/config/waits.py	_MODULE_LINK_BRINGER	variable	protected		A module link only arises across the apps of a monorepo, and no app links across apps yet.
+sym	python/ir/src/seampact/ir/config/waits.py	_SERVER_ENTRY_BRINGER	variable	protected		
+sym	python/ir/src/seampact/ir/config/waits.py	_entry_waits	function	protected	2	
+sym	python/ir/src/seampact/ir/config/waits.py	waiting_key_problems	function	public		Every waiting key of `tree`, the parsed value not yet schema-checked, as `config.key.waits`.
+file	python/ir/src/seampact/ir/config/workspace_api_names.py	The api names a `path` source holds, read without compiling it, as the Node CLI's `workspace-api-names.ts`: the
+sym	python/ir/src/seampact/ir/config/workspace_api_names.py	_SINGLE_API_ENTRY	variable	protected		A workspace with a single api may omit `workspace.yaml` (grammar section 1): its api file is then this one.
+sym	python/ir/src/seampact/ir/config/workspace_api_names.py	_WORKSPACE_ENTRY	variable	protected		
+sym	python/ir/src/seampact/ir/config/workspace_api_names.py	_single_api_name	function	protected	2	
+sym	python/ir/src/seampact/ir/config/workspace_api_names.py	_workspace_apis	function	protected	2	
+sym	python/ir/src/seampact/ir/config/workspace_api_names.py	workspace_api_names	function	public		
+file	python/ir/src/seampact/ir/config/yaml_reader.py	One `seampact.config.yaml` read under YAML 1.2 (the core schema the Node CLI and the JVM plugins read) through
+sym	python/ir/src/seampact/ir/config/yaml_reader.py	MAX_CONFIG_BYTES	variable	public		The config is trusted (A46), but a stray huge file is refused before it is parsed.
+sym	python/ir/src/seampact/ir/config/yaml_reader.py	_ALIAS_EXPANDED_VALUES_MAX	variable	protected		Aliases share their anchored value; past this many values read again through an alias the file is an alias bomb.
+sym	python/ir/src/seampact/ir/config/yaml_reader.py	_AliasBudgetExceededError	class	protected		
+sym	python/ir/src/seampact/ir/config/yaml_reader.py	_BYTE_ORDER_MARK	variable	protected		
+sym	python/ir/src/seampact/ir/config/yaml_reader.py	_Converter	class	protected	2	
+sym	python/ir/src/seampact/ir/config/yaml_reader.py	_DECIMAL_INTEGER	variable	protected		
+sym	python/ir/src/seampact/ir/config/yaml_reader.py	_FALSES	variable	protected		
+sym	python/ir/src/seampact/ir/config/yaml_reader.py	_FLOAT	variable	protected		
+sym	python/ir/src/seampact/ir/config/yaml_reader.py	_HEX_INTEGER	variable	protected		
+sym	python/ir/src/seampact/ir/config/yaml_reader.py	_INFINITY	variable	protected		
+sym	python/ir/src/seampact/ir/config/yaml_reader.py	_KEY_BOOLEAN	variable	protected		
+sym	python/ir/src/seampact/ir/config/yaml_reader.py	_KEY_NULL	variable	protected		
+sym	python/ir/src/seampact/ir/config/yaml_reader.py	_KEY_NUMBER	variable	protected		
+sym	python/ir/src/seampact/ir/config/yaml_reader.py	_KEY_TEXT	variable	protected		
+sym	python/ir/src/seampact/ir/config/yaml_reader.py	_KeyIdentity	variable	protected		A map key as YAML compares it (its kind and the text of the object member it names).
+sym	python/ir/src/seampact/ir/config/yaml_reader.py	_NOT_A_NUMBER	variable	protected		
+sym	python/ir/src/seampact/ir/config/yaml_reader.py	_NULLS	variable	protected		
+sym	python/ir/src/seampact/ir/config/yaml_reader.py	_OCTAL_INTEGER	variable	protected		
+sym	python/ir/src/seampact/ir/config/yaml_reader.py	_RESERVED_KEYS	variable	protected		
+sym	python/ir/src/seampact/ir/config/yaml_reader.py	_SYNTAX_FIX	variable	protected		
+sym	python/ir/src/seampact/ir/config/yaml_reader.py	_TAG_PREFIX	variable	protected		
+sym	python/ir/src/seampact/ir/config/yaml_reader.py	_TRUES	variable	protected		
+sym	python/ir/src/seampact/ir/config/yaml_reader.py	_float_of	function	protected	2	
+sym	python/ir/src/seampact/ir/config/yaml_reader.py	_integer_of	function	protected	2	
+sym	python/ir/src/seampact/ir/config/yaml_reader.py	_sentence	function	protected	2	
+sym	python/ir/src/seampact/ir/config/yaml_reader.py	parse_config_text	function	public	2	`text` as a config tree, or the problems refusing it.
+sym	python/ir/src/seampact/ir/config/yaml_reader.py	read_config_file	function	public		The file's tree, or the problems refusing it.

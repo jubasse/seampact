@@ -1,0 +1,3 @@
+dir	jvm/seampact-runner/src/pins/kotlin/io/github/jubasse/seampact/runner/pins		
+file	jvm/seampact-runner/src/pins/kotlin/io/github/jubasse/seampact/runner/pins/WriteBinaryPins.kt	The build-time writer of the binary pins a plugin jar embeds (ADR 0010 "Pin").
+sym	jvm/seampact-runner/src/pins/kotlin/io/github/jubasse/seampact/runner/pins/WriteBinaryPins.kt	main	method	public		Writes `seampact-binaries.properties` from `<version> <SHA256SUMS> <output>`, refusing a manifest that does not pin every platform.

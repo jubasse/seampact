@@ -1,0 +1,67 @@
+dir	python/codegen/src/seampact/codegen/runtime/pydantic		The type layer of the generated Pydantic models FastAPI a...
+file	python/codegen/src/seampact/codegen/runtime/pydantic/__init__.py	The type layer of the generated Pydantic models FastAPI and Ninja share: annotated types whose `BeforeValidator`
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/__init__.py	Omittable	variable	public		An optional member that is not nullable: absent, it takes the default None, which Pydantic does not validate; a wire `null` meets `refuse...
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/__init__.py	Opaque	variable	public		An opaque value, any JSON but a wire `null`, which only a nullable use takes (ADR 0003 section 5).
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/__init__.py	WholeNumber	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/__init__.py	WireDate	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/__init__.py	WireDateTime	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/__init__.py	WireDecimal	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/__init__.py	WireUuid	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/__init__.py	_ENUM_RULE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/__init__.py	_FORMAT_RULE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/__init__.py	_T	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/__init__.py	_TYPE_RULE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/__init__.py	_checked	function	protected	4	
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/__init__.py	_format_error	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/__init__.py	_from_text	function	protected	5	
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/__init__.py	_rule_error	function	protected	4	
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/__init__.py	bounds	function	public		
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/__init__.py	date_from_wire	function	public		
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/__init__.py	date_time_from_wire	function	public		An RFC 3339 date-time string as an aware `datetime`, kept with the offset it was sent with.
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/__init__.py	decimal_from_wire	function	public		
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/__init__.py	enum_from_wire	function	public		A string that is one of the enum's values as its member, another string refused by the `enum` rule; a value
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/__init__.py	length	function	public		`minLength` and `maxLength` of a string or a list, counted in code points for a string.
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/__init__.py	multiple_of	function	public		
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/__init__.py	pattern	function	public	2	The contract pattern, checked by the framework-free pattern check on Python's `re`.
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/__init__.py	refuse_null	function	public		A wire `null` on an optional member that is not nullable (ADR 0003 section 5: absent and null differ).
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/__init__.py	uuid_from_wire	function	public		
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/__init__.py	whole_number	function	public		A whole-number float in the safe range as an `int` (ADR 0003: `1.0` is an integer); `1.5`, `true` and `"1"`
+file	python/codegen/src/seampact/codegen/runtime/pydantic/checked_input.py	The operation features around steps 6 to 8 of one contract request, in the order every target runs them: the sent
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/checked_input.py	CheckedInput	class	public		The typed request the handler receives, and the decoded input it was built from: the filled page limit and
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/checked_input.py	checked_input	function	public		
+file	python/codegen/src/seampact/codegen/runtime/pydantic/contract_input.py	Steps 6 to 8 of one operation (ADR 0026 "Types and validation"): its path, query and header parts and its body,
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/contract_input.py	InputBuilder	class	public		Built once per operation, when its route is added; reads the generated types' annotations.
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/contract_input.py	_BODY_FIELD	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/contract_input.py	_IGNORE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/contract_input.py	_INPUT_FIELD	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/contract_input.py	_PARTS	variable	protected		The input attribute of each part and where its issues are reported.
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/contract_input.py	_PRINCIPAL_FIELD	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/contract_input.py	_REFUSE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/contract_input.py	_SCOPES_FIELD	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/contract_input.py	_UNKNOWN_KEYS_RULE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/contract_input.py	_is_model	function	protected	3	
+file	python/codegen/src/seampact/codegen/runtime/pydantic/input_rules.py	The app's input rules in Pydantic (ADR 0028 section 4), for FastAPI and Ninja: a subclass of a part's generated model
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/input_rules.py	InputRules	variable	public		What `bind_<api>(input_rules=...)` takes: `{"<operationId>": {"<part>": Model}}`, each model a subclass of the part's
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/input_rules.py	PydanticOperationRules	class	public		The app's rules of one operation, built once when its route is added.
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/input_rules.py	PydanticPartCheck	class	public		The rules of one part: the app's model, and how a location of its errors reads back to a wire pointer.
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/input_rules.py	_INPUT_FIELD	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/input_rules.py	_UNNAMED	variable	protected		Pydantic's own errors for a bare `ValueError` or `assert`, which name no rule.
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/input_rules.py	_async_validator_problem	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/input_rules.py	_pointer_of	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/input_rules.py	_request_parts	function	protected	2	The parts of the typed request's input the handler receives, by registration name.
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/input_rules.py	operation_rules	function	public		
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/input_rules.py	pydantic_rule_problems	function	public		
+file	python/codegen/src/seampact/codegen/runtime/pydantic/issues.py	Step 6's issues from a Pydantic `ValidationError`: each error's location read back to the wire's JSON pointer through
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/issues.py	_CONTRACT_RULES	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/issues.py	_PYDANTIC_RULES	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/issues.py	_TYPE_RULE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/issues.py	_escaped	function	protected	8	
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/issues.py	_member_type	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/issues.py	_walked_body	function	protected	3	The whole pointer of a location and the part of it before the first member that has no wire name.
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/issues.py	body_issues	function	public		The issues of a body validated as `type_use`, their pointers in wire names.
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/issues.py	body_pointer	function	public	3	The JSON pointer of a Pydantic location in a body of `type_use`, attributes read back to wire names.
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/issues.py	contract_rule	function	public	4	The contract rule a Pydantic error type stands for; the type layer's own errors are named after their rule.
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/issues.py	mapped_body_pointer	function	public		`body_pointer` cut before the first member the contract does not name, so an app's own member points at its
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/issues.py	part_issues	function	public		The issues of a path, query or header model, whose members `members` maps from wire name to attribute.
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/issues.py	part_pointer	function	public	2	The JSON pointer of a Pydantic location in a path, query or header model, `members` mapping wire names to
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/issues.py	proof_issues	function	public		

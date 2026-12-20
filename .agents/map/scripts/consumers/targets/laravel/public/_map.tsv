@@ -1,0 +1,3 @@
+dir	scripts/consumers/targets/laravel/public		
+file	scripts/consumers/targets/laravel/public/index.php	
+sym	scripts/consumers/targets/laravel/public/index.php	app	variable	public		

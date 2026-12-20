@@ -1,0 +1,58 @@
+dir	packages/targets/codegen-adonis/runtime		
+file	packages/targets/codegen-adonis/runtime/vine-support.ts	The VineJS support of the validators the AdonisJS target writes itself: one boundary-owned `Vine` instance, and the Standard Schema that ...
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	BoundRule	alias	private		
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	CONTRACT_RULE_PREFIX	constant	private		A rule this module reports carries the contract rule's name under this prefix, so VineJS's own message for a rule of the same name (`maxL...
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	CanBeOptional	interface	private		
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	CanBeOptional.optional	method	public	3	
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	IS_PRESENT	constant	private		A required member of an opaque type may hold any value, `null` included: it must only be present.
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	InputIssue	interface	export		
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	InputResult	alias	export		
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	InputStandardSchema	interface	export		
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	LITERAL_CHARACTERS	constant	private		VineJS fills every `{{ name }}` of a message, and drops a backslash before one: a plan message carries its backslashes and opening braces...
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	Position	alias	private		Where a schema stands: a member that must be present, a member that may be absent, or an array item.
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	REFUSES_NULL	constant	private		
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	RULE_OF_VINE_RULE	constant	private		VineJS's own rules to the contract rule; a missing value is told from a null one by the candidate.
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	Rule	alias	private		
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	SAFE_INTEGER_LIMIT	constant	private		
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	Shape	alias	export	2	
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	ShapeCheck	alias	private		
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	ShapeField	interface	private		
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	UNKNOWN_KEYS_CODE	constant	private		
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	UNKNOWN_KEYS_RULE	constant	private		
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	VineMessage	interface	private		
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	VineNumber	alias	private		
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	VineString	alias	private		
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	accepted	function	private		
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	arraySchema	function	private	2	
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	atPosition	function	private		VineJS reads `null` as missing: an optional member must refuse it itself.
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	build	function	private		
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	checkRule	function	private		A rule over one value: `holds` is false for a value the rule refuses.
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	declaredValue	function	private		The value a handler receives: a copy holding the declared keys only, with VineJS's conversions never applied.
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	formatTest	function	private	2	
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	isBound	function	private	2	
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	isNative	function	private		A check the generator marked for VineJS's own rule; `multipleOf` never is, VineJS having no rule for it.
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	isNativeBound	function	private	2	
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	isRecord	function	private		
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	isSafeBound	function	private	2	
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	isSchema	function	private		VineJS's own types do not accept an optional schema where a schema is expected once `exactOptionalPropertyTypes` is on, although it is on...
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	issueOf	function	private		
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	issuesOf	function	private		A value of the wrong type reports its type alone.
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	literalMessage	function	private		A plan message as VineJS reports it unchanged.
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	nativeBounds	function	private	2	The bounds VineJS's own `min` and `max` check: on an integer, only a bound inside the safe range, since the safe range check stands for a...
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	nativeMessage	function	private		The plan's message of a check VineJS's own rule made, so a rule reads the same in both modes; a bound has none.
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	numericRule	function	private	3	A step is the plan's: an integer's step reduced to an exact integer, which the shared check tests with an exact remainder; the plan refus...
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	numericSchema	function	private	2	
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	objectSchema	function	private	2	
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	opaqueSchema	function	private	2	An opaque value is any JSON value, `null` included, which VineJS reads as missing: it is optional to VineJS, and the rules tell a missing...
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	refusesUnknownKeys	function	private		VineJS drops the keys a schema does not declare; a `refuse` object reports each one instead.
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	ruleOfMissing	function	private		VineJS reports a null value as missing; the contract calls it a wrong type, or a value outside the enum.
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	safeIntegerRules	function	private	2	A plain integer is in the safe range of ADR 0003, reported as `minimum` and `maximum`; a bound of the contract inside that range stands a...
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	scalarSchema	function	private	2	
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	shapeAt	function	private		
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	stringRule	function	private	2	
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	valueAt	function	private		
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	vine	constant	private	3	
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	vineStandardSchema	function	export		Compiled once, when the module loads.
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	withNativeBound	function	private	2	
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	withStringCheck	function	private	2	
+sym	packages/targets/codegen-adonis/runtime/vine-support.ts	withoutPrototypes	function	private		VineJS reads `value[key]`, so a member named `toString` would be read from `Object.prototype` when absent: the candidate is validated as ...

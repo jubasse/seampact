@@ -1,0 +1,153 @@
+dir	crates/family-front-queries/src		The front queries library every front target shares: the ...
+file	crates/family-front-queries/src/client_error_style.rs	The refusal of a client the front queries are not generated over yet.
+sym	crates/family-front-queries/src/client_error_style.rs	refuse_unsupported_client_error_style	function	pub		The refusals of `errors` over a client whose declared errors come back as `error_style`: none for a client that returns them; for one tha...
+file	crates/family-front-queries/src/fetch_mode_sources.rs	The source parts of a plain fetch hooks or composables module every TypeScript front target shares (ADR 0021 "Plain fetch"): the mutation...
+sym	crates/family-front-queries/src/fetch_mode_sources.rs	ABORT_ERROR_NAME	constant	private		
+sym	crates/family-front-queries/src/fetch_mode_sources.rs	AS_ERROR_SOURCE	constant	pub		The helper that turns any rejection into an `Error`.
+sym	crates/family-front-queries/src/fetch_mode_sources.rs	MUTATE_OUTCOME_TYPE	constant	pub		The type one `mutate` call resolves to.
+sym	crates/family-front-queries/src/fetch_mode_sources.rs	ReactiveCells	struct	pub		How a framework builds and writes the reactive cells a fetch mutation keeps its state in.
+sym	crates/family-front-queries/src/fetch_mode_sources.rs	caller_options_parameter	function	pub		The options parameter of a hook or composable, required when the client method requires a timeout.
+sym	crates/family-front-queries/src/fetch_mode_sources.rs	cells_mutation_source	function	pub		The fetch mutation over reactive cells: one attempt object per `mutate`, passed to each retry, so the retries keep one idempotency key ev...
+sym	crates/family-front-queries/src/fetch_mode_sources.rs	is_retryable_source	function	pub		The rule of which failed write is sent again: a declared error is the server's answer and an abort the caller's choice, so only another r...
+sym	crates/family-front-queries/src/fetch_mode_sources.rs	mutation_caller_options_source	function	pub		The caller options of a mutation hook or composable; `unit_name` is what the framework calls it (`hook`, `composable`).
+sym	crates/family-front-queries/src/fetch_mode_sources.rs	retry_check_source	function	pub		The refusal of a `retry` option that is not a whole count; `name_parameter` names the hook or composable.
+file	crates/family-front-queries/src/fetch_queries_module.rs	The `queries.ts` of one api for plain fetch, shared by the front targets (ADR 0021 "Plain fetch"): the types each operation reads from th...
+sym	crates/family-front-queries/src/fetch_queries_module.rs	FetchQueriesOptions	struct	pub		The options the plain fetch queries module reads.
+sym	crates/family-front-queries/src/fetch_queries_module.rs	call_parameter	function	private		The parameter that carries the call options: required when the client method requires a timeout.
+sym	crates/family-front-queries/src/fetch_queries_module.rs	factory_source	function	private	2	
+sym	crates/family-front-queries/src/fetch_queries_module.rs	fetch_queries_module_source	function	pub		The source of the plain fetch `queries.ts`.
+sym	crates/family-front-queries/src/fetch_queries_module.rs	member_source	function	private	2	
+sym	crates/family-front-queries/src/fetch_queries_module.rs	mutation_source	function	private	2	
+sym	crates/family-front-queries/src/fetch_queries_module.rs	query_source	function	private	2	
+file	crates/family-front-queries/src/front_framework.rs	The table row of a front framework: the modules it writes and what it calls a hook (ADR 0021).
+sym	crates/family-front-queries/src/front_framework.rs	FrontFramework	struct	pub		What a front framework sets, as data.
+sym	crates/family-front-queries/src/front_framework.rs	ITEMS_OF	constant	pub		The front runtime value that flattens an infinite query's pages.
+sym	crates/family-front-queries/src/front_framework.rs	QUERIES_ARTEFACT	constant	pub		The artefact that switches the queries module on.
+file	crates/family-front-queries/src/front_modules.rs	What every front framework's `generate` does the same way: the refusal gate and the plan, the import specifiers of its modules, and its q...
+sym	crates/family-front-queries/src/front_modules.rs	FrontImports	struct	pub		The specifiers of the queries module and of the units module.
+sym	crates/family-front-queries/src/front_modules.rs	FrontModuleSources	struct	pub		The source of each module a framework writes beside the runtime.
+sym	crates/family-front-queries/src/front_modules.rs	UnitsImports	struct	pub		The specifiers the units module (hooks, composables) imports the client, the queries and the runtime from.
+sym	crates/family-front-queries/src/front_modules.rs	front_module_files	function	pub		The queries module, the units module when it has a source, and the api index re-exporting them and the runtime.
+sym	crates/family-front-queries/src/front_modules.rs	front_module_imports	function	pub		The specifiers of the queries module and of the units module of `framework`, the client's from where `client_link` puts it.
+sym	crates/family-front-queries/src/front_modules.rs	plan_front_queries	function	pub		The refusals of the front targets' shared gate, then the plan of `ir` over `client`: the refusals of `errors` over the client's error sty...
+sym	crates/family-front-queries/src/front_modules.rs	refuse_items_of_without_infinite	function	pub		The refusal of the `itemsOf` artefact with a library that has no infinite query; `fix` names the libraries to choose.
+sym	crates/family-front-queries/src/front_modules.rs	runtime_indexed_module	function	pub		The index entry of the front runtime: its types, and the values `value_names` re-export.
+file	crates/family-front-queries/src/front_runtime_file.rs	The front runtime every generated front module of a framework imports, copied beside the queries as is.
+sym	crates/family-front-queries/src/front_runtime_file.rs	FRONT_MODULE_SUFFIX	constant	pub		The suffix of a relative import between generated front modules.
+sym	crates/family-front-queries/src/front_runtime_file.rs	FRONT_RUNTIME_MODULE	constant	pub		The module name, beside the generated queries, of the copied front runtime.
+sym	crates/family-front-queries/src/front_runtime_file.rs	FRONT_RUNTIME_SPECIFIER	constant	pub		How a generated front module imports the copied front runtime: `./<module><suffix>`.
+sym	crates/family-front-queries/src/front_runtime_file.rs	FRONT_RUNTIME_TYPE_NAMES	constant	pub		The front runtime types every generated front module of a framework re-exports.
+sym	crates/family-front-queries/src/front_runtime_file.rs	RUNTIME_SOURCE	constant	private		The runtime, a checked file of the TypeScript package that the generator copies.
+sym	crates/family-front-queries/src/front_runtime_file.rs	front_runtime_file	function	pub		The front runtime, copied as is beside the generated queries.
+file	crates/family-front-queries/src/front_target.rs	The front target adapter: a registry entry is a `static` `FrontTarget` over a row of data, which sets the metadata every front target sha...
+sym	crates/family-front-queries/src/front_target.rs	CLIENT_CONSUMED	constant	private		What a front target reads: the client link, in the styles the compatibility data records.
+sym	crates/family-front-queries/src/front_target.rs	FrontInput	struct	pub		What the `generate` of a front target reads, after the prelude: the client link and its descriptor, with the entry's parsed options and t...
+sym	crates/family-front-queries/src/front_target.rs	FrontRow	struct	pub		What sets a front target: its metadata, its option parser and its files.
+sym	crates/family-front-queries/src/front_target.rs	FrontTarget	struct	pub	2	A front target: it reads every type through the `client` link and writes nothing when its queries artefact is off.
+sym	crates/family-front-queries/src/front_target.rs	FrontTarget.Options	typedef	public	12	
+sym	crates/family-front-queries/src/front_target.rs	FrontTarget.generate	method	public	4	
+sym	crates/family-front-queries/src/front_target.rs	FrontTarget.metadata	method	public	6	
+sym	crates/family-front-queries/src/front_target.rs	FrontTarget.new	method	pub	2	The target `row` sets.
+sym	crates/family-front-queries/src/front_target.rs	FrontTarget.parse_options	method	public	2	
+sym	crates/family-front-queries/src/front_target.rs	KINDS	constant	private		The declaration kinds a front target reads.
+sym	crates/family-front-queries/src/front_target.rs	front_target_metadata	function	pub		The metadata of a front target: it reads every type through the `client` link, which a fetch client provides, and provides nothing.
+file	crates/family-front-queries/src/lib.rs	The front queries library every front target shares: the options parser, the refusal of a client the queries are not generated over yet, ...
+sym	crates/family-front-queries/src/lib.rs	client_error_style	module	private		
+sym	crates/family-front-queries/src/lib.rs	fetch_mode_sources	module	private		
+sym	crates/family-front-queries/src/lib.rs	fetch_queries_module	module	private		
+sym	crates/family-front-queries/src/lib.rs	front_framework	module	private		
+sym	crates/family-front-queries/src/lib.rs	front_modules	module	private		
+sym	crates/family-front-queries/src/lib.rs	front_runtime_file	module	private		
+sym	crates/family-front-queries/src/lib.rs	front_target	module	private		
+sym	crates/family-front-queries/src/lib.rs	operation_sources	module	private		
+sym	crates/family-front-queries/src/lib.rs	query_libraries	module	private		
+sym	crates/family-front-queries/src/lib.rs	query_options	module	private		
+sym	crates/family-front-queries/src/lib.rs	refusal_code	module	pub		
+sym	crates/family-front-queries/src/lib.rs	tanstack_hooks_module	module	private		
+sym	crates/family-front-queries/src/lib.rs	tanstack_queries_module	module	private		
+file	crates/family-front-queries/src/operation_sources.rs	The TypeScript source parts every front target's query modules share (ADR 0021 "The generated API", "Keys"): the types each operation rea...
+sym	crates/family-front-queries/src/operation_sources.rs	CONTRACT_ERROR_GUARD	constant	pub		How a queries module narrows an error to the client's `ContractError`.
+sym	crates/family-front-queries/src/operation_sources.rs	ErrorMember	enum	pub		Where a library keeps an operation's error: in each operation's `error` member, or in one store-wide type.
+sym	crates/family-front-queries/src/operation_sources.rs	KEY_ROOT_NAME	constant	private		
+sym	crates/family-front-queries/src/operation_sources.rs	METHOD_RESULT_TYPE	constant	pub		The client call's result as the query data: the success or a thrown error, or the whole result.
+sym	crates/family-front-queries/src/operation_sources.rs	PlanForms	struct	pub	2	
+sym	crates/family-front-queries/src/operation_sources.rs	QueriesImports	struct	pub		The specifiers a queries module imports the client and the runtime from.
+sym	crates/family-front-queries/src/operation_sources.rs	REQUIRED_CALL_TYPE	constant	pub		The type of options whose `call` is required, for a client method that requires a timeout.
+sym	crates/family-front-queries/src/operation_sources.rs	constant_case	function	pub		The name as an upper-case constant: a word break before each capital that follows a lower-case letter or a digit.
+sym	crates/family-front-queries/src/operation_sources.rs	constant_case_of	function	pub		The operation's base name as an upper-case constant.
+sym	crates/family-front-queries/src/operation_sources.rs	factory_options_parameter	function	pub		The `options` parameter of a factory member: required when the client method requires a timeout, else defaulted to `{}`.
+sym	crates/family-front-queries/src/operation_sources.rs	key_member_sources	function	private	2	
+sym	crates/family-front-queries/src/operation_sources.rs	key_prefix	function	private		
+sym	crates/family-front-queries/src/operation_sources.rs	keys_object_source	function	pub		The `keys` object: `all`, `resource` and, per query, its key (and its infinite key).
+sym	crates/family-front-queries/src/operation_sources.rs	next_page_constant_name	function	pub		The constant that holds an operation's next-page rule.
+sym	crates/family-front-queries/src/operation_sources.rs	next_page_constants	function	pub		One constant per infinite query: its next-page rule.
+sym	crates/family-front-queries/src/operation_sources.rs	next_page_rule_json	function	private	2	The rule as the front runtime's `NextPageRule` object, its members in the order the plan writes them.
+sym	crates/family-front-queries/src/operation_sources.rs	operation_type	function	pub		`<Api>Operations["<op>"]`.
+sym	crates/family-front-queries/src/operation_sources.rs	operation_types_source	function	pub		`OperationTypes`, `AnyOperationTypes` and `<Api>Operations`: per operation its request, call options, data (headers as a plain record) an...
+sym	crates/family-front-queries/src/operation_sources.rs	plan_forms	function	pub		The forms the operations of `plan` take.
+sym	crates/family-front-queries/src/operation_sources.rs	request_member_json	function	private	4	
+sym	crates/family-front-queries/src/operation_sources.rs	resource_type_source	function	pub		`<Api>Resource`: the resource types the keys of the api sit under.
+sym	crates/family-front-queries/src/operation_sources.rs	resource_union	function	pub		The union of the resource types, `never` when the api has none.
+sym	crates/family-front-queries/src/operation_sources.rs	result_expression	function	pub		The expression that turns the client call `call` into the query data: the plain result under `errors: data`, else the success or a thrown...
+sym	crates/family-front-queries/src/operation_sources.rs	settings_type_source	function	pub		`<Api>QueriesSettings`: the factory's settings.
+sym	crates/family-front-queries/src/operation_sources.rs	stale_time_member	function	pub		The `staleTime` member of a query's options under `staleTime: contract`: the contract's freshness.
+file	crates/family-front-queries/src/query_libraries.rs	The query libraries a front framework offers, each word with the value that stands for it.
+sym	crates/family-front-queries/src/query_libraries.rs	QUERY_KEY	constant	private		
+sym	crates/family-front-queries/src/query_libraries.rs	QueryLibraries	struct	pub		The query libraries of a framework: the words of the `query` option with their values, and the word with no cache.
+sym	crates/family-front-queries/src/query_libraries.rs	QueryLibraries.is_uncached	method	pub		Whether the `query` option of `raw` names the library with no cache.
+sym	crates/family-front-queries/src/query_libraries.rs	QueryLibraries.words	method	pub	4	The words of the `query` option, in the order the options list them.
+file	crates/family-front-queries/src/query_options.rs	The options every front query target reads (ADR 0021 "Options, artefacts and their defaults"): the query library, which is required, the ...
+sym	crates/family-front-queries/src/query_options.rs	CACHE_ONLY_SWITCHES	constant	private		The options only a query library's cache gives a meaning to (ADR 0021 "Plain fetch"), each with the code of its refusal.
+sym	crates/family-front-queries/src/query_options.rs	ERRORS_KEY	constant	private		
+sym	crates/family-front-queries/src/query_options.rs	ERRORS_OPTION	constant	private		
+sym	crates/family-front-queries/src/query_options.rs	FrontQueryOptions	struct	pub		A front target's parsed options: the library, every switch, the target's own options and the first key segment when renamed.
+sym	crates/family-front-queries/src/query_options.rs	FrontQueryOptionsSpec	struct	pub		What a front target's options parser is built from.
+sym	crates/family-front-queries/src/query_options.rs	INFINITE_KEY	constant	private		
+sym	crates/family-front-queries/src/query_options.rs	INFINITE_OPTION	constant	private		
+sym	crates/family-front-queries/src/query_options.rs	INVALIDATE_KEY	constant	private		
+sym	crates/family-front-queries/src/query_options.rs	INVALIDATE_OPTION	constant	private		
+sym	crates/family-front-queries/src/query_options.rs	KEYS_KEY	constant	private		
+sym	crates/family-front-queries/src/query_options.rs	QUERY_KEY	constant	private		
+sym	crates/family-front-queries/src/query_options.rs	ROOT_KEY	constant	private		
+sym	crates/family-front-queries/src/query_options.rs	STALE_TIME_KEY	constant	private		
+sym	crates/family-front-queries/src/query_options.rs	STALE_TIME_OPTION	constant	private		
+sym	crates/family-front-queries/src/query_options.rs	SWITCH_KEYS	constant	private		
+sym	crates/family-front-queries/src/query_options.rs	SwitchSettings	struct	pub		The common switches' values.
+sym	crates/family-front-queries/src/query_options.rs	keys_root_of	function	private	2	
+sym	crates/family-front-queries/src/query_options.rs	parse_front_query_options	function	pub		Parses a front target's options, every unknown key or value, a missing `query` and each unsupported pair refused by name.
+sym	crates/family-front-queries/src/query_options.rs	query_library_of	function	private	2	
+sym	crates/family-front-queries/src/query_options.rs	refuse_cache_options	function	private	2	
+sym	crates/family-front-queries/src/query_options.rs	refuse_no_pairs	function	pub		The pairs of a target that refuses none.
+sym	crates/family-front-queries/src/query_options.rs	refuse_unknown_option	function	private	2	
+sym	crates/family-front-queries/src/query_options.rs	refused	function	private	5	
+file	crates/family-front-queries/src/refusal_code.rs	The literal refusal codes of the front queries library, one `const` each, and their list.
+sym	crates/family-front-queries/src/refusal_code.rs	ALL	constant	pub		Every code of this module, in declaration order.
+sym	crates/family-front-queries/src/refusal_code.rs	ARTEFACTS_ITEMS_OF_UNSUPPORTED	constant	pub		The `itemsOf` artefact, with a library that has no infinite query.
+sym	crates/family-front-queries/src/refusal_code.rs	LINK_CLIENT_ERROR_STYLE_UNSUPPORTED	constant	pub		A client linked with `errorStyle: throw`, whose per-operation error types are not in its link.
+sym	crates/family-front-queries/src/refusal_code.rs	OPTIONS_ERRORS_INVALID	constant	pub		The `errors` option is not `throw` or `data`.
+sym	crates/family-front-queries/src/refusal_code.rs	OPTIONS_ERRORS_UNSUPPORTED	constant	pub		The `errors: data` option, over a client that throws its declared errors.
+sym	crates/family-front-queries/src/refusal_code.rs	OPTIONS_INFINITE_INVALID	constant	pub		The `infinite` option is not `on` or `off`.
+sym	crates/family-front-queries/src/refusal_code.rs	OPTIONS_INFINITE_UNSUPPORTED	constant	pub		The `infinite` option, with a library that has no cache.
+sym	crates/family-front-queries/src/refusal_code.rs	OPTIONS_INVALIDATE_INVALID	constant	pub		The `invalidate` option is not `resource` or `off`.
+sym	crates/family-front-queries/src/refusal_code.rs	OPTIONS_INVALIDATE_UNSUPPORTED	constant	pub		The `invalidate` option, with a library that has no cache.
+sym	crates/family-front-queries/src/refusal_code.rs	OPTIONS_KEYS_INVALID	constant	pub		The `keys` option is not an object.
+sym	crates/family-front-queries/src/refusal_code.rs	OPTIONS_KEYS_ROOT_INVALID	constant	pub		The `keys.root` option is not a non-empty string.
+sym	crates/family-front-queries/src/refusal_code.rs	OPTIONS_KEYS_ROOT_UNSUPPORTED	constant	pub		The `keys.root` option, with a library that has no keys.
+sym	crates/family-front-queries/src/refusal_code.rs	OPTIONS_QUERY_INVALID	constant	pub		The `query` option is not one of the target's libraries.
+sym	crates/family-front-queries/src/refusal_code.rs	OPTIONS_QUERY_MISSING	constant	pub		The `query` option is missing.
+sym	crates/family-front-queries/src/refusal_code.rs	OPTIONS_STALE_TIME_INVALID	constant	pub		The `staleTime` option is not `off` or `contract`.
+sym	crates/family-front-queries/src/refusal_code.rs	OPTIONS_STALE_TIME_UNSUPPORTED	constant	pub		The `staleTime` option, with a library that has no cache.
+file	crates/family-front-queries/src/tanstack_hooks_module.rs	The hooks or composables module of one api for `TanStack Query` (ADR 0021 "The generated API"): `create<Api>Hooks` returns the members of...
+sym	crates/family-front-queries/src/tanstack_hooks_module.rs	TanstackHooks	struct	pub		What differs between the frameworks' `TanStack Query` hooks modules.
+sym	crates/family-front-queries/src/tanstack_hooks_module.rs	tanstack_hooks_module_source	function	pub		The source of the units module; `client_directive` is the line the module starts with, when the framework and its options ask for one.
+file	crates/family-front-queries/src/tanstack_queries_module.rs	The `queries.ts` of one api for `TanStack Query`, shared by the front targets (ADR 0021 "The generated API"): the types each operation re...
+sym	crates/family-front-queries/src/tanstack_queries_module.rs	CALL_OPTION	constant	private		
+sym	crates/family-front-queries/src/tanstack_queries_module.rs	TanstackAdapter	struct	pub		What differs between the framework adapters of `TanStack Query`: the package, the option types the caller options are built on (each taki...
+sym	crates/family-front-queries/src/tanstack_queries_module.rs	TanstackQueriesOptions	struct	pub		The options the `TanStack Query` queries module reads.
+sym	crates/family-front-queries/src/tanstack_queries_module.rs	caller_option_types_source	function	private	2	
+sym	crates/family-front-queries/src/tanstack_queries_module.rs	factory_source	function	private	2	
+sym	crates/family-front-queries/src/tanstack_queries_module.rs	infinite_source	function	private	2	
+sym	crates/family-front-queries/src/tanstack_queries_module.rs	member_sources	function	private	2	
+sym	crates/family-front-queries/src/tanstack_queries_module.rs	mutation_source	function	private	2	
+sym	crates/family-front-queries/src/tanstack_queries_module.rs	query_source	function	private	2	
+sym	crates/family-front-queries/src/tanstack_queries_module.rs	tanstack_queries_module_source	function	pub		The source of the `TanStack Query` `queries.ts`.

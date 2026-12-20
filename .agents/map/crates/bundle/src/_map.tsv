@@ -1,0 +1,327 @@
+dir	crates/bundle/src		Contract bundles, ported from `packages/core/spec/src/bun...
+file	crates/bundle/src/build.rs	A bundle built from a workspace.
+sym	crates/bundle/src/build.rs	BundleBuildOptions	struct	pub		What a bundle is built from.
+sym	crates/bundle/src/build.rs	BundleBuildOptions.fmt	method	public	2	
+sym	crates/bundle/src/build.rs	BundleBuildResult	enum	pub		The built bundle, or the failures that stop it.
+sym	crates/bundle/src/build.rs	BundleNamedVersionOverride	struct	pub		The contract's name and version, each over the workspace root `package.json`'s.
+sym	crates/bundle/src/build.rs	COMPILER_NAME	constant	private		The compiler named in the manifest: this crate's workspace version.
+sym	crates/bundle/src/build.rs	Gathered	struct	private		
+sym	crates/bundle/src/build.rs	GatheredFiles	struct	private		
+sym	crates/bundle/src/build.rs	GatheredIrs	struct	private		
+sym	crates/bundle/src/build.rs	PACKAGE_MANIFEST	constant	private		
+sym	crates/bundle/src/build.rs	PackageManifest	enum	private		What `package.json` gave: nothing, the reason it is unreadable, or its members.
+sym	crates/bundle/src/build.rs	Placement	enum	private		Where a loaded file lands in the bundle: its path, or why it cannot.
+sym	crates/bundle/src/build.rs	build_bundle	function	pub		Builds the bundle of a workspace.
+sym	crates/bundle/src/build.rs	bundle_path_of	function	private	2	
+sym	crates/bundle/src/build.rs	case_problem	function	private	2	
+sym	crates/bundle/src/build.rs	compile_failure	function	private	2	
+sym	crates/bundle/src/build.rs	contract_of	function	private	2	
+sym	crates/bundle/src/build.rs	dedupe_failures	function	private	2	One failure per code and file: the last of a kind, in the place of the first.
+sym	crates/bundle/src/build.rs	failed	function	private	2	
+sym	crates/bundle/src/build.rs	has_drive_prefix	function	private		
+sym	crates/bundle/src/build.rs	ir_files	function	private	2	
+sym	crates/bundle/src/build.rs	label_failures	function	private	2	
+sym	crates/bundle/src/build.rs	non_empty_string	function	private		
+sym	crates/bundle/src/build.rs	read_package_manifest	function	private		
+sym	crates/bundle/src/build.rs	source_files	function	private	2	
+sym	crates/bundle/src/build.rs	unportable_failure	function	private	2	
+sym	crates/bundle/src/build.rs	vendored_directory	function	private	2	
+sym	crates/bundle/src/build.rs	with_lf_line_ends	function	private	2	
+sym	crates/bundle/src/build.rs	workspace_imports_failure	function	private	2	
+sym	crates/bundle/src/build.rs	writable_path_problem	function	private	2	
+file	crates/bundle/src/bundle_file_check.rs	The first step of the bundle check: every listed file exists with its size and SHA-256, and no file is unlisted.
+sym	crates/bundle/src/bundle_file_check.rs	FilesCheck	enum	pub(crate)		The bytes of every listed file by path, or every failure found.
+sym	crates/bundle/src/bundle_file_check.rs	NPM_ALWAYS_INCLUDED	constant	private		
+sym	crates/bundle/src/bundle_file_check.rs	NPM_PACKAGE_MANIFEST	constant	private		Files npm adds to or keeps in every package, at the package root (npm's `files` rules).
+sym	crates/bundle/src/bundle_file_check.rs	check_files	function	pub(crate)		Checks the files of `manifest` against the sizes `walked` and the bytes in `directory`.
+sym	crates/bundle/src/bundle_file_check.rs	folds_to	function	private	2	Simple case folding of the `iu` flags: the long s (U+017F) folds to `s`.
+sym	crates/bundle/src/bundle_file_check.rs	is_npm_file	function	private	2	Whether `path` is a file npm keeps at the root of a package: `package.json`, or `README`, `LICENSE`, `LICENCE` or `CHANGELOG` alone or fo...
+sym	crates/bundle/src/bundle_file_check.rs	names_file	function	private	2	The pattern `^name(?:[.-].*)?$` with the `i` and `u` flags: `.` stops at a line terminator.
+file	crates/bundle/src/bundle_ir_check.rs	The third step of the bundle check, for one api: its IR file is readable JSON, declares the version the manifest lists, is of a version t...
+sym	crates/bundle/src/bundle_ir_check.rs	BundleIrRead	enum	pub(crate)		The IR of one api, or the failure naming its file.
+sym	crates/bundle/src/bundle_ir_check.rs	FIX	constant	private		
+sym	crates/bundle/src/bundle_ir_check.rs	LISTED_PROBLEM_LIMIT	constant	private		A refusal lists at most this many problems, then how many more there are.
+sym	crates/bundle/src/bundle_ir_check.rs	READER_SUPPORT	constant	private		This reader's version and exact revision; kinds and features are left to the target that reads the IR.
+sym	crates/bundle/src/bundle_ir_check.rs	check_bundle_ir	function	pub(crate)		Checks the IR file `bytes` of `api`.
+sym	crates/bundle/src/bundle_ir_check.rs	declaration_failure	function	private	2	
+sym	crates/bundle/src/bundle_ir_check.rs	declared_text	function	private	3	`quote`'s text of a value: a string as it is, any other value as `JSON.stringify` writes it.
+sym	crates/bundle/src/bundle_ir_check.rs	is_integer	function	private	2	
+sym	crates/bundle/src/bundle_ir_check.rs	reported_problems	function	private	2	The schema problems; then, for an invalid document, its unknown tags and unknown values.
+sym	crates/bundle/src/bundle_ir_check.rs	support_failure	function	private	2	
+sym	crates/bundle/src/bundle_ir_check.rs	support_text	function	private	4	
+sym	crates/bundle/src/bundle_ir_check.rs	valid_ir	function	private	2	The document under the open IR JSON Schema, then as a typed IR.
+file	crates/bundle/src/bundle_walk.rs	The walk of a bundle directory: every regular file with its size, under the caps.
+sym	crates/bundle/src/bundle_walk.rs	BundleWalk	enum	pub(crate)		The sizes of a bundle's files by path, or the failure that stops the walk.
+sym	crates/bundle/src/bundle_walk.rs	FIX_TOO_LARGE	constant	private		
+sym	crates/bundle/src/bundle_walk.rs	io_error	function	private		
+sym	crates/bundle/src/bundle_walk.rs	over_cap	function	private	2	
+sym	crates/bundle/src/bundle_walk.rs	walk_bundle	function	pub(crate)		Lists every file below `directory`; a directory is walked, a link or special file refused.
+file	crates/bundle/src/contents.rs	The files of a bundle, before they are written.
+sym	crates/bundle/src/contents.rs	BundleContents	struct	pub		The files of a bundle and its manifest, before they are written.
+sym	crates/bundle/src/contents.rs	BundleEntry	struct	pub		One file of a bundle as the writers write it.
+sym	crates/bundle/src/contents.rs	bundle_entries	function	pub		The manifest and every file, sorted by path: what the directory and tarball writers write.
+sym	crates/bundle/src/contents.rs	bundle_manifest_bytes	function	pub		The manifest's bytes: byte-stable JSON as UTF-8.
+file	crates/bundle/src/error.rs	The error of a bundle: a bug, or the environment.
+sym	crates/bundle/src/error.rs	BundleError	enum	pub		What stops a bundle: a bug, or the environment.
+file	crates/bundle/src/failure.rs	Why a bundle is refused, with the fix.
+sym	crates/bundle/src/failure.rs	BundleFailure	struct	pub		Why a bundle is refused, with the fix.
+sym	crates/bundle/src/failure.rs	BundleFailure.about	method	pub	3	The same failure, about `file`.
+sym	crates/bundle/src/failure.rs	BundleFailure.expecting	method	pub		The same failure, with the value expected.
+sym	crates/bundle/src/failure.rs	BundleFailure.finding	method	pub		The same failure, with the value found.
+sym	crates/bundle/src/failure.rs	BundleFailure.new	method	pub		A failure with no file and no pair of values.
+sym	crates/bundle/src/failure.rs	BundleFailureCode	enum	pub		The code of a bundle failure: the verifier's, the archive reader's and the writer's.
+sym	crates/bundle/src/failure.rs	BundleFailureCode.ALL	constant	pub		Every code, in the order the TypeScript lists them.
+sym	crates/bundle/src/failure.rs	BundleFailureCode.as_str	method	pub		The code as the manifest vectors and the failure files write it.
+file	crates/bundle/src/file_list.rs	The canonical file list the bundle integrity hashes.
+sym	crates/bundle/src/file_list.rs	canonical_bundle_file_list	function	pub		One line per file, `<sha256> <path>\n`, sorted by path; the files may come in any order.
+sym	crates/bundle/src/file_list.rs	compare_bundle_paths	function	pub		Compares two bundle paths by UTF-16 code units, as the TypeScript's `<` does.
+file	crates/bundle/src/installed_package.rs	Where Node finds an installed package: `node_modules` of a directory or of one above it.
+sym	crates/bundle/src/installed_package.rs	installed_package_directory	function	pub		The real directory of the package `name` as Node finds it from `base_directory`, or `None` (also when `name` is no npm package name).
+sym	crates/bundle/src/installed_package.rs	io_error	function	private		
+sym	crates/bundle/src/installed_package.rs	is_name_segment	function	private	3	One segment: lower case letters, digits, `~`, `-`, and `.` or `_` after the first character.
+sym	crates/bundle/src/installed_package.rs	is_npm_package_name	function	private		Whether `name` is a plain or scoped npm package name; one with `..` or a root would climb out of `node_modules`.
+sym	crates/bundle/src/installed_package.rs	resolve_directory	function	pub		`path.resolve`: absolute against the working directory, `.` and `..` collapsed in the text.
+file	crates/bundle/src/integrity.rs	The SHA-256 of a file and the integrity of a bundle.
+sym	crates/bundle/src/integrity.rs	BASE64_ALPHABET	constant	private		
+sym	crates/bundle/src/integrity.rs	BITS_PER_BASE64_CHARACTER	constant	private		
+sym	crates/bundle/src/integrity.rs	BITS_PER_BYTE	constant	private		
+sym	crates/bundle/src/integrity.rs	BUNDLE_INTEGRITY_PREFIX	constant	pub		The integrity's prefix, the form npm's SRI uses.
+sym	crates/bundle/src/integrity.rs	bundle_base64_decoded	function	pub		The bytes of base64 characters, leftover bits dropped, as `Buffer.from(text, "base64")`; `None` for a character outside the alphabet.
+sym	crates/bundle/src/integrity.rs	bundle_hex	function	pub	2	The lowercase hexadecimal text of `bytes`.
+sym	crates/bundle/src/integrity.rs	bundle_integrity	function	pub		`sha256-` and the base64 of the SHA-256 of the canonical file list of `files`.
+sym	crates/bundle/src/integrity.rs	bundle_sha256_hex	function	pub		The lowercase hexadecimal SHA-256 of a file's bytes.
+sym	crates/bundle/src/integrity.rs	standard_base64	function	private		The padded standard base64 of `bytes`.
+file	crates/bundle/src/label.rs	The rule of a manifest name or version.
+sym	crates/bundle/src/label.rs	LABEL_MAX_LENGTH	constant	private		The longest label, in UTF-16 code units (the schema's `$defs/label` `maxLength`).
+sym	crates/bundle/src/label.rs	bundle_label_problem	function	pub		Why `label` is not a manifest name or version, or `None` when it is one.
+file	crates/bundle/src/lib.rs	Contract bundles, ported from `packages/core/spec/src/bundle` and `packages/core/compiler/src/bundle`: [`build_bundle`] builds a bundle f...
+sym	crates/bundle/src/lib.rs	RULE_IDS	constant	pub		Every rule id the crate reports, read by the oracle's rule id registry.
+sym	crates/bundle/src/lib.rs	build	module	private		
+sym	crates/bundle/src/lib.rs	bundle_file_check	module	private		
+sym	crates/bundle/src/lib.rs	bundle_ir_check	module	private		
+sym	crates/bundle/src/lib.rs	bundle_walk	module	private		
+sym	crates/bundle/src/lib.rs	contents	module	private		
+sym	crates/bundle/src/lib.rs	error	module	private		
+sym	crates/bundle/src/lib.rs	failure	module	private		
+sym	crates/bundle/src/lib.rs	file_list	module	private		
+sym	crates/bundle/src/lib.rs	installed_package	module	private		
+sym	crates/bundle/src/lib.rs	integrity	module	private		
+sym	crates/bundle/src/lib.rs	label	module	private		
+sym	crates/bundle/src/lib.rs	limits	module	private		
+sym	crates/bundle/src/lib.rs	local_packages	module	private		
+sym	crates/bundle/src/lib.rs	manifest	module	private		
+sym	crates/bundle/src/lib.rs	manifest_read	module	private		
+sym	crates/bundle/src/lib.rs	manifest_rules	module	private		
+sym	crates/bundle/src/lib.rs	path	module	private		
+sym	crates/bundle/src/lib.rs	pin_check	module	private		
+sym	crates/bundle/src/lib.rs	recording_reader	module	private		
+sym	crates/bundle/src/lib.rs	refetch	module	private		
+sym	crates/bundle/src/lib.rs	tarball_read	module	private		
+sym	crates/bundle/src/lib.rs	tarball_write	module	private		
+sym	crates/bundle/src/lib.rs	untrusted_json	module	private		
+sym	crates/bundle/src/lib.rs	ustar	module	private		
+sym	crates/bundle/src/lib.rs	verify	module	private		
+sym	crates/bundle/src/lib.rs	write	module	private		
+file	crates/bundle/src/limits.rs	The caps of a bundle reader: a bundle comes from the network, so every verifier applies them.
+sym	crates/bundle/src/limits.rs	BUNDLE_ARCHIVE_BYTES_MAX	constant	pub		A tarball's compressed bytes.
+sym	crates/bundle/src/limits.rs	BUNDLE_ENTRIES_MAX	constant	pub		The entries of a tarball, and the files of a bundle directory.
+sym	crates/bundle/src/limits.rs	BUNDLE_EXTRACTED_BYTES_MAX	constant	pub		A tarball's uncompressed bytes, and the sum of a bundle directory's file sizes.
+sym	crates/bundle/src/limits.rs	BUNDLE_MANIFEST_BYTES_MAX	constant	pub		The manifest's bytes.
+sym	crates/bundle/src/limits.rs	MEBIBYTE	constant	private		
+file	crates/bundle/src/local_packages.rs	The `package` sources the package manager resolved from a local path, which `check` refuses on shared branches: a `file:`, `link:`, `work...
+sym	crates/bundle/src/local_packages.rs	DEPENDENCY_FIELDS	constant	private		
+sym	crates/bundle/src/local_packages.rs	LOCAL_PROTOCOLS	constant	private		
+sym	crates/bundle/src/local_packages.rs	LocalPackageReason	enum	pub		Why a package is local: the spec the app's `package.json` gives, or the real path it is installed at.
+sym	crates/bundle/src/local_packages.rs	LocalPackageSource	struct	pub		A package the app installs from a local path.
+sym	crates/bundle/src/local_packages.rs	NODE_MODULES	constant	private		
+sym	crates/bundle/src/local_packages.rs	PACKAGE_MANIFEST	constant	private		
+sym	crates/bundle/src/local_packages.rs	dependency_specs	function	private	2	The first spec of each dependency name, in the order of the dependency fields.
+sym	crates/bundle/src/local_packages.rs	find_local_package_sources	function	pub		Each of `packages` that the app at `app_directory` installs from a local path, in the order given.
+sym	crates/bundle/src/local_packages.rs	has_local_protocol	function	private	2	
+sym	crates/bundle/src/local_packages.rs	is_path_spec	function	private	2	The pattern `^(?:\.{1,2}(?:[\\/]|$)|[\\/]|~[\\/]|[A-Za-z]:[\\/])`.
+sym	crates/bundle/src/local_packages.rs	is_separator	function	private		
+file	crates/bundle/src/manifest.rs	The manifest of a bundle, `seampact-bundle.json`.
+sym	crates/bundle/src/manifest.rs	BUNDLE_FORMAT_VERSION	constant	pub		The format version this crate writes and reads; a reader refuses another.
+sym	crates/bundle/src/manifest.rs	BUNDLE_IR_DIRECTORY	constant	pub		The directory of the canonical IR of each api, `ir/<api>.json`.
+sym	crates/bundle/src/manifest.rs	BUNDLE_MANIFEST_FILE	constant	pub		The manifest's file name, at the bundle root.
+sym	crates/bundle/src/manifest.rs	BUNDLE_SOURCES_DIRECTORY	constant	pub		The directory of the sources as authored, and of the vendored packs below it.
+sym	crates/bundle/src/manifest.rs	BundleApi	struct	pub		An api of the bundle and the IR file that holds it.
+sym	crates/bundle/src/manifest.rs	BundleFile	struct	pub		A file the manifest lists.
+sym	crates/bundle/src/manifest.rs	BundleManifest	struct	pub		The manifest of a bundle, `seampact-bundle.json`; its format version is always [`BUNDLE_FORMAT_VERSION`].
+sym	crates/bundle/src/manifest.rs	BundleManifest.from_json_value	method	pub		The manifest a document that passed the manifest schema holds.
+sym	crates/bundle/src/manifest.rs	BundleManifest.to_json_value	method	pub	2	The manifest as the JSON document it is written as, members in the TypeScript's order.
+sym	crates/bundle/src/manifest.rs	BundleNamedVersion	struct	pub		A name and a version: the contract, the compiler or a pack.
+sym	crates/bundle/src/manifest.rs	BundleNamedVersion.to_json_value	method	private		
+sym	crates/bundle/src/manifest.rs	api_of	function	private	2	
+sym	crates/bundle/src/manifest.rs	expected_object	function	private	2	
+sym	crates/bundle/src/manifest.rs	file_of	function	private	2	
+sym	crates/bundle/src/manifest.rs	integer	function	private		
+sym	crates/bundle/src/manifest.rs	integer_member	function	private		
+sym	crates/bundle/src/manifest.rs	list	function	private	5	
+sym	crates/bundle/src/manifest.rs	member	function	private	9	
+sym	crates/bundle/src/manifest.rs	named_version	function	private	4	
+sym	crates/bundle/src/manifest.rs	shape_error	function	private		
+sym	crates/bundle/src/manifest.rs	string	function	private	2	
+file	crates/bundle/src/manifest_read.rs	The manifest as a verifier reads it: size, UTF-8, JSON, schema, then the rules no schema states.
+sym	crates/bundle/src/manifest_read.rs	BundleManifestRead	enum	pub		The manifest a bundle holds, or why it is refused.
+sym	crates/bundle/src/manifest_read.rs	LISTED_PROBLEM_LIMIT	constant	private		A refusal lists at most this many problems, then how many more there are.
+sym	crates/bundle/src/manifest_read.rs	MANIFEST_SCHEMA	constant	private		
+sym	crates/bundle/src/manifest_read.rs	MANIFEST_VALIDATOR	variable	private		
+sym	crates/bundle/src/manifest_read.rs	build_validator	function	private		
+sym	crates/bundle/src/manifest_read.rs	invalid_manifest	function	private	2	
+sym	crates/bundle/src/manifest_read.rs	manifest_too_large	function	pub	2	The failure of a manifest over the byte cap.
+sym	crates/bundle/src/manifest_read.rs	read_bundle_manifest	function	pub		The manifest of `bytes`, or why it is refused.
+sym	crates/bundle/src/manifest_read.rs	refused	function	private	9	
+sym	crates/bundle/src/manifest_read.rs	validator	function	private		
+file	crates/bundle/src/manifest_rules.rs	The manifest rules no JSON Schema states, checked after the schema.
+sym	crates/bundle/src/manifest_rules.rs	BundleManifestProblem	struct	pub		A rule a schema-valid manifest breaks.
+sym	crates/bundle/src/manifest_rules.rs	api_problems	function	private	2	
+sym	crates/bundle/src/manifest_rules.rs	bundle_manifest_rule_problems	function	pub		Every rule a schema-valid manifest breaks, in manifest order.
+sym	crates/bundle/src/manifest_rules.rs	file_problems	function	private	2	
+sym	crates/bundle/src/manifest_rules.rs	pack_problems	function	private	2	
+sym	crates/bundle/src/manifest_rules.rs	problem	function	private		
+file	crates/bundle/src/path.rs	The portable-path rule of a bundle file.
+sym	crates/bundle/src/path.rs	BUNDLE_PATH_MAX_LENGTH	constant	pub		The longest bundle path, in UTF-16 code units (the schema's `$defs/path` `maxLength`).
+sym	crates/bundle/src/path.rs	DEVICE_NAMES	constant	private		The Windows device names a segment may not start with, before its first `.`.
+sym	crates/bundle/src/path.rs	NUMBERED_DEVICES	constant	private		The Windows devices named with one digit after three letters.
+sym	crates/bundle/src/path.rs	TOP_DIRECTORIES	constant	private		
+sym	crates/bundle/src/path.rs	bundle_path_fold	function	pub		`path` with `A-Z` folded to `a-z` and every other character kept.
+sym	crates/bundle/src/path.rs	bundle_path_problem	function	pub		Why `path` is not a portable bundle path, or `None` when it is one.
+sym	crates/bundle/src/path.rs	code_point_hex	function	private	2	
+sym	crates/bundle/src/path.rs	is_device_stem	function	private		
+sym	crates/bundle/src/path.rs	is_portable_character	function	private		
+sym	crates/bundle/src/path.rs	matches_path_pattern	function	private		The schema's `$defs/path` pattern: `sources` or `ir`, then one or more segments of portable characters that do not end in `.`.
+sym	crates/bundle/src/path.rs	names_device	function	private		The schema's `$defs/path` `not` pattern: a segment below the top directory naming a device.
+sym	crates/bundle/src/path.rs	segment_problem	function	private		
+sym	crates/bundle/src/path.rs	stem_of	function	private		
+file	crates/bundle/src/pin_check.rs	The second step of the bundle check: the manifest's integrity, then the pin.
+sym	crates/bundle/src/pin_check.rs	check_integrity	function	pub(crate)		The failure of the manifest's integrity or of the pin against `integrity`, the one recomputed from the file list; `None` when both agree.
+file	crates/bundle/src/recording_reader.rs	A reader that remembers the text of every file the load stage read.
+sym	crates/bundle/src/recording_reader.rs	RecordingReader	struct	pub(crate)		Wraps a reader and keeps each text it returns, so the bundle holds the bytes the compiler saw.
+sym	crates/bundle/src/recording_reader.rs	RecordingReader.ascent	method	public		
+sym	crates/bundle/src/recording_reader.rs	RecordingReader.list_dir	method	public		
+sym	crates/bundle/src/recording_reader.rs	RecordingReader.new	method	pub(crate)		
+sym	crates/bundle/src/recording_reader.rs	RecordingReader.read_text	method	public		
+sym	crates/bundle/src/recording_reader.rs	RecordingReader.real_path	method	public	2	
+sym	crates/bundle/src/recording_reader.rs	RecordingReader.text_of	method	pub(crate)		The text read for `file`, or for the real path it resolves to.
+file	crates/bundle/src/refetch.rs	The fix every failure of a tampered or damaged bundle directory gives.
+sym	crates/bundle/src/refetch.rs	REFETCH_FIX	constant	pub(crate)		What to do when a file of a fetched bundle differs from its manifest.
+file	crates/bundle/src/tarball_read.rs	The bundle tarball reader: a tarball comes from the network, so it is read whole in memory and every entry checked before any byte is wri...
+sym	crates/bundle/src/tarball_read.rs	ArchiveFile	struct	private	3	A checked file of an inflated archive, its bytes borrowed from it.
+sym	crates/bundle/src/tarball_read.rs	BUNDLE_TOP_DIRECTORIES	constant	private		
+sym	crates/bundle/src/tarball_read.rs	BundleArchiveExtraction	enum	pub		A tarball extracted into a new directory, or the failures that refuse it whole.
+sym	crates/bundle/src/tarball_read.rs	BundleArchiveRead	enum	pub		The files of a tarball, or the failures that refuse it whole.
+sym	crates/bundle/src/tarball_read.rs	DIRECTORY_MODE	constant	private		The extraction directory is the user's alone: tempfile's default follows the umask.
+sym	crates/bundle/src/tarball_read.rs	ExtractedBundle	struct	pub		A private temporary directory holding an extracted bundle, removed when the value drops.
+sym	crates/bundle/src/tarball_read.rs	ExtractedBundle.path	method	pub	3	The directory the entries were written into.
+sym	crates/bundle/src/tarball_read.rs	FILE_MODE	constant	private		
+sym	crates/bundle/src/tarball_read.rs	FIX_DOWNLOAD	constant	private		
+sym	crates/bundle/src/tarball_read.rs	FIX_TOO_LARGE	constant	private		
+sym	crates/bundle/src/tarball_read.rs	GNU_MAGIC_FIELD	constant	private		The magic and version fields read as one, as GNU writes them.
+sym	crates/bundle/src/tarball_read.rs	PAX_LENGTH_PROBLEM	constant	private	3	
+sym	crates/bundle/src/tarball_read.rs	PaxOverrides	struct	private		
+sym	crates/bundle/src/tarball_read.rs	TEMPORARY_PREFIX	constant	private		
+sym	crates/bundle/src/tarball_read.rs	UstarParser	struct	private	2	
+sym	crates/bundle/src/tarball_read.rs	UstarParser.add_parent_directories	method	private	3	
+sym	crates/bundle/src/tarball_read.rs	UstarParser.directory	method	private	17	
+sym	crates/bundle/src/tarball_read.rs	UstarParser.entry	method	private	7	
+sym	crates/bundle/src/tarball_read.rs	UstarParser.file	method	private	10	
+sym	crates/bundle/src/tarball_read.rs	UstarParser.new	method	private	12	
+sym	crates/bundle/src/tarball_read.rs	UstarParser.parse	method	private	2	
+sym	crates/bundle/src/tarball_read.rs	UstarParser.typed	method	private	2	
+sym	crates/bundle/src/tarball_read.rs	directory_path_problem	function	private	2	`sources`, `ir`, or a directory a portable bundle path may hold.
+sym	crates/bundle/src/tarball_read.rs	duplicate_entry	function	private	2	
+sym	crates/bundle/src/tarball_read.rs	entry_path_problem	function	private	3	The unsafe paths, named before the portable rule so the refusal says what makes them unsafe.
+sym	crates/bundle/src/tarball_read.rs	extract_bundle_tarball	function	pub		Extracts a bundle tarball into a new private temporary directory, or refuses it whole.
+sym	crates/bundle/src/tarball_read.rs	file_path_problem	function	private	2	The manifest, or a portable bundle path.
+sym	crates/bundle/src/tarball_read.rs	gunzipped	function	private	2	
+sym	crates/bundle/src/tarball_read.rs	header_path	function	private	2	GNU headers hold times where ustar holds the prefix: their path is the name field only.
+sym	crates/bundle/src/tarball_read.rs	header_problem	function	private	2	
+sym	crates/bundle/src/tarball_read.rs	invalid	function	private		
+sym	crates/bundle/src/tarball_read.rs	octal	function	private	4	Octal digits, with the leading and trailing spaces and NULs tar writers leave; base-256 sizes are refused.
+sym	crates/bundle/src/tarball_read.rs	parent_paths	function	private	3	`a`, `a/b` for `a/b/c`.
+sym	crates/bundle/src/tarball_read.rs	pax_overrides	function	private	2	A pax extended header's records, `<length> <key>=<value>\n`: `path` and `size` are read, the others ignored.
+sym	crates/bundle/src/tarball_read.rs	read_bundle_tarball	function	pub		The entries of a bundle tarball, or why it is refused.
+sym	crates/bundle/src/tarball_read.rs	saturating_number	function	private		The digits as a number, saturating where JavaScript would hold a larger one.
+sym	crates/bundle/src/tarball_read.rs	set_directory_mode	function	private	2	
+sym	crates/bundle/src/tarball_read.rs	set_directory_mode	function	private	3	
+sym	crates/bundle/src/tarball_read.rs	set_file_mode	function	private	2	
+sym	crates/bundle/src/tarball_read.rs	set_file_mode	function	private	3	
+sym	crates/bundle/src/tarball_read.rs	text	function	private	8	A field's text up to its first NUL, unless `keep_nul`; a non-UTF-8 byte reads as U+FFFD.
+sym	crates/bundle/src/tarball_read.rs	unsafe_path	function	private	5	
+sym	crates/bundle/src/tarball_read.rs	with_archive_files	function	private	3	Inflates and checks `tarball`, then hands the borrowed files to `use_files`: the bytes are never copied out of the inflated archive.
+sym	crates/bundle/src/tarball_read.rs	write_entries	function	private	2	
+sym	crates/bundle/src/tarball_read.rs	write_to_temporary_directory	function	private	2	
+file	crates/bundle/src/tarball_write.rs	The bundle tarball: ustar, regular files only, gzip with no timestamp.
+sym	crates/bundle/src/tarball_write.rs	END_OF_ARCHIVE_BLOCKS	constant	private		
+sym	crates/bundle/src/tarball_write.rs	FILE_MODE	constant	private		
+sym	crates/bundle/src/tarball_write.rs	GZIP_OS_BYTE_OFFSET	constant	private		
+sym	crates/bundle/src/tarball_write.rs	GZIP_OS_UNKNOWN	constant	private		
+sym	crates/bundle/src/tarball_write.rs	bundle_tarball	function	pub		The gzipped ustar bytes of a bundle: the same contents give the same bytes on every machine.
+sym	crates/bundle/src/tarball_write.rs	ustar_archive	function	private	2	
+sym	crates/bundle/src/tarball_write.rs	ustar_header	function	private	2	
+sym	crates/bundle/src/tarball_write.rs	write_checksum	function	private	2	
+sym	crates/bundle/src/tarball_write.rs	write_octal	function	private	8	
+sym	crates/bundle/src/tarball_write.rs	write_text	function	private	6	Writes each UTF-16 code unit of `text`, cut to the field, as its low byte.
+file	crates/bundle/src/untrusted_json.rs	JSON from the network: refused for a byte order mark, a parse error or a reserved key.
+sym	crates/bundle/src/untrusted_json.rs	BYTE_ORDER_MARK	constant	private		
+sym	crates/bundle/src/untrusted_json.rs	ScanFrame	struct	private		An open object or array of the scan.
+sym	crates/bundle/src/untrusted_json.rs	ScanFrame.child_pointer	method	private		
+sym	crates/bundle/src/untrusted_json.rs	UntrustedJson	enum	pub		The parse of an untrusted JSON text, or why it is refused.
+sym	crates/bundle/src/untrusted_json.rs	decoded_string	function	private	2	
+sym	crates/bundle/src/untrusted_json.rs	duplicate_key_pointer	function	pub		The JSON Pointer of the first key given twice in one object of `text`, which a parser already accepted; `None` when every key is given once.
+sym	crates/bundle/src/untrusted_json.rs	parse_untrusted_json	function	pub		The parsed text, or why it is refused: a byte order mark, not JSON, or a reserved key with its JSON Pointer.
+sym	crates/bundle/src/untrusted_json.rs	refused	function	private	4	
+sym	crates/bundle/src/untrusted_json.rs	register_key	function	private	2	Records `decoded` as the key just read when one is expected; the pointer of a repeated key.
+sym	crates/bundle/src/untrusted_json.rs	reserved_key_pointer	function	private	2	The pointer of the first reserved key, walking the document with a stack so that a deep one does not exhaust the call stack.
+sym	crates/bundle/src/untrusted_json.rs	string_end	function	private	2	The index of the closing quote of the string that opens at `start`.
+sym	crates/bundle/src/untrusted_json.rs	utf8_text	function	pub		The text of `bytes` when they are UTF-8; a byte order mark is kept, so the caller refuses it.
+file	crates/bundle/src/ustar.rs	The ustar header layout the tarball writer and reader share.
+sym	crates/bundle/src/ustar.rs	CHECKSUM_FIELD	constant	pub(crate)		
+sym	crates/bundle/src/ustar.rs	DEVICE_MAJOR_FIELD	constant	pub(crate)		
+sym	crates/bundle/src/ustar.rs	DEVICE_MINOR_FIELD	constant	pub(crate)		
+sym	crates/bundle/src/ustar.rs	GID_FIELD	constant	pub(crate)		
+sym	crates/bundle/src/ustar.rs	GNU_MAGIC_AND_VERSION	constant	pub(crate)		GNU tar's magic and version, one 8-byte field.
+sym	crates/bundle/src/ustar.rs	MAGIC_FIELD	constant	pub(crate)		
+sym	crates/bundle/src/ustar.rs	MODE_FIELD	constant	pub(crate)		
+sym	crates/bundle/src/ustar.rs	MTIME_FIELD	constant	pub(crate)		
+sym	crates/bundle/src/ustar.rs	NAME_FIELD	constant	pub(crate)		
+sym	crates/bundle/src/ustar.rs	PAX_TYPE_EXTENDED	constant	pub(crate)		
+sym	crates/bundle/src/ustar.rs	PAX_TYPE_GLOBAL	constant	pub(crate)		
+sym	crates/bundle/src/ustar.rs	PREFIX_FIELD	constant	pub(crate)		
+sym	crates/bundle/src/ustar.rs	SIZE_FIELD	constant	pub(crate)		
+sym	crates/bundle/src/ustar.rs	SPACE	constant	private		A byte of a header's checksum field counts as a space.
+sym	crates/bundle/src/ustar.rs	TYPE_FIELD	constant	pub(crate)		
+sym	crates/bundle/src/ustar.rs	UID_FIELD	constant	pub(crate)		
+sym	crates/bundle/src/ustar.rs	USTAR_BLOCK_BYTES	constant	pub(crate)		The size of a header and of the blocks the content is padded to.
+sym	crates/bundle/src/ustar.rs	USTAR_MAGIC	constant	pub(crate)		
+sym	crates/bundle/src/ustar.rs	USTAR_TYPE_DIRECTORY	constant	pub(crate)		
+sym	crates/bundle/src/ustar.rs	USTAR_TYPE_FILE	constant	pub(crate)		
+sym	crates/bundle/src/ustar.rs	USTAR_TYPE_FILE_OLD	constant	pub(crate)		Pre-POSIX archives mark a regular file with a NUL type.
+sym	crates/bundle/src/ustar.rs	USTAR_VERSION	constant	pub(crate)		
+sym	crates/bundle/src/ustar.rs	UstarField	struct	pub(crate)		A header field: where it starts and how long it is.
+sym	crates/bundle/src/ustar.rs	UstarPathSplit	struct	pub(crate)		A path split into the header's prefix and name fields.
+sym	crates/bundle/src/ustar.rs	VERSION_FIELD	constant	pub(crate)		
+sym	crates/bundle/src/ustar.rs	field	function	private	2	
+sym	crates/bundle/src/ustar.rs	ustar_checksum	function	pub(crate)		The sum of the header's bytes with the checksum field read as spaces.
+sym	crates/bundle/src/ustar.rs	ustar_padded	function	pub(crate)		`size` rounded up to whole blocks.
+sym	crates/bundle/src/ustar.rs	ustar_path_split	function	pub(crate)		How `path` fits a header: whole in the name field, else split at a slash, or `None`.
+sym	crates/bundle/src/ustar.rs	utf16_length	function	private		
+file	crates/bundle/src/verify.rs	The check of a bundle on disk against its manifest and a pinned integrity.
+sym	crates/bundle/src/verify.rs	BundleChannel	enum	pub		The channel a bundle was fetched through.
+sym	crates/bundle/src/verify.rs	BundleVerifyResult	enum	pub		A verified bundle, or the failures that stop it.
+sym	crates/bundle/src/verify.rs	failed	function	private	8	
+sym	crates/bundle/src/verify.rs	verify_bundle	function	pub		Verifies the bundle in `directory` in order: every listed file, the integrity and the pin, then each api's IR.
+file	crates/bundle/src/write.rs	`seampact bundle`'s library half: a bundle written as a directory, an npm package or a tarball.
+sym	crates/bundle/src/write.rs	BUNDLE_PACKAGE_ROLE	constant	private		
+sym	crates/bundle/src/write.rs	BundleOutput	enum	pub		Where a bundle is written.
+sym	crates/bundle/src/write.rs	BundleWriteOptions	struct	pub		What to bundle and where to write it.
+sym	crates/bundle/src/write.rs	BundleWriteResult	enum	pub		The manifest written, or the failures that wrote nothing.
+sym	crates/bundle/src/write.rs	NPM_PACKAGE_MANIFEST	constant	private		
+sym	crates/bundle/src/write.rs	io_error	function	private		
+sym	crates/bundle/src/write.rs	is_new_or_empty	function	private	2	Whether `directory` does not exist or lists nothing.
+sym	crates/bundle/src/write.rs	npm_package_manifest	function	private	2	
+sym	crates/bundle/src/write.rs	output_not_empty	function	private	2	
+sym	crates/bundle/src/write.rs	unsafe_entry_error	function	private		
+sym	crates/bundle/src/write.rs	write_bundle	function	pub		Bundles the workspace and writes it; nothing is written when the bundle cannot be made.
+sym	crates/bundle/src/write.rs	write_new_file	function	private	3	Writes a file that must not exist yet, creating its directory.

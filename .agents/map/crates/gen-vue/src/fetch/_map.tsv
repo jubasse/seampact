@@ -1,0 +1,9 @@
+dir	crates/gen-vue/src/fetch		
+file	crates/gen-vue/src/fetch/composables_module.rs	The `composables.ts` of one api for plain fetch: `create<Api>Composables` returns the members of `create<Api>Queries` plus, per operation...
+sym	crates/gen-vue/src/fetch/composables_module.rs	MUTATION_STATE_TYPES_BODY	constant	private		
+sym	crates/gen-vue/src/fetch/composables_module.rs	QUERY_STATE_TYPES	constant	private		
+sym	crates/gen-vue/src/fetch/composables_module.rs	USE_FETCH_QUERY_SOURCE	constant	private		One read at a time: a new read aborts the previous one, whose answer is then dropped.
+sym	crates/gen-vue/src/fetch/composables_module.rs	composable_source	function	private		
+sym	crates/gen-vue/src/fetch/composables_module.rs	composables_module_source	function	pub		The source of `composables.ts`; `imports` holds the specifiers of the client, the queries module and the runtime.
+sym	crates/gen-vue/src/fetch/composables_module.rs	mutation_state_types	function	private		
+sym	crates/gen-vue/src/fetch/composables_module.rs	use_fetch_mutation_source	function	private		

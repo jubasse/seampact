@@ -1,0 +1,125 @@
+dir	python/fastapi/src/seampact/fastapi/runtime		The FastAPI placement runtime the generated code imports ...
+file	python/fastapi/src/seampact/fastapi/runtime/__init__.py	The FastAPI placement runtime the generated code imports (ADR 0026 "What the generated code depends on"): the
+sym	python/fastapi/src/seampact/fastapi/runtime/__init__.py	__all__	variable	protected		
+file	python/fastapi/src/seampact/fastapi/runtime/api_binding.py	One api's binding to an app, which `bind_<api>()` builds first: the placement and the contract the generated code
+sym	python/fastapi/src/seampact/fastapi/runtime/api_binding.py	ApiBinding	class	public		`input_rules` are the app's rules by operation and part, and `input_builders` the typed input of each operation
+sym	python/fastapi/src/seampact/fastapi/runtime/api_binding.py	BindingError	class	public		`bind_<api>()` called in a way that cannot place the api; the message names the fix.
+sym	python/fastapi/src/seampact/fastapi/runtime/api_binding.py	_app_of	function	protected	2	The app the boundary and the exception handlers belong to.
+sym	python/fastapi/src/seampact/fastapi/runtime/api_binding.py	api_binding	function	public		
+sym	python/fastapi/src/seampact/fastapi/runtime/api_binding.py	is_unexpected_error_listener	function	public	2	
+file	python/fastapi/src/seampact/fastapi/runtime/binding.py	`bind_api`, which each generated `bind_<api>()` calls last (ADR 0026 "Placement"): it includes the api's router
+sym	python/fastapi/src/seampact/fastapi/runtime/binding.py	bind_api	function	public	2	
+file	python/fastapi/src/seampact/fastapi/runtime/boot_check.py	The boot check of one api (ADR 0026 "The boot check"), run by the boundary on `lifespan.startup`, else once on the
+sym	python/fastapi/src/seampact/fastapi/runtime/boot_check.py	BootCheckError	class	public		
+sym	python/fastapi/src/seampact/fastapi/runtime/boot_check.py	_CONTRACT_ROUTE_PREFIX	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/runtime/boot_check.py	_ContractRequest	class	protected	2	
+sym	python/fastapi/src/seampact/fastapi/runtime/boot_check.py	_EFFECTIVE_ROUTES	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/runtime/boot_check.py	_FRONTEND_METHOD	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/runtime/boot_check.py	_FRONTEND_ROUTES	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/runtime/boot_check.py	_PLACEHOLDER	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/runtime/boot_check.py	_SAMPLE_SEGMENT	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/runtime/boot_check.py	_allow_listed	function	protected	4	
+sym	python/fastapi/src/seampact/fastapi/runtime/boot_check.py	_app_routes	function	protected	3	The app's routes, an included router's entry read through to its own routes.
+sym	python/fastapi/src/seampact/fastapi/runtime/boot_check.py	_describe	function	protected	2	
+sym	python/fastapi/src/seampact/fastapi/runtime/boot_check.py	_exception_handler_problems	function	protected	2	
+sym	python/fastapi/src/seampact/fastapi/runtime/boot_check.py	_first_full_match	function	protected	3	
+sym	python/fastapi/src/seampact/fastapi/runtime/boot_check.py	_framework_route_problems	function	protected	2	An app route at or under one of the api's base paths that no bind made and `frameworkRoutes` does not list.
+sym	python/fastapi/src/seampact/fastapi/runtime/boot_check.py	_frontend_route_problems	function	protected	2	A `frontend()` route at or under a base path.
+sym	python/fastapi/src/seampact/fastapi/runtime/boot_check.py	_handler_problems	function	protected	2	
+sym	python/fastapi/src/seampact/fastapi/runtime/boot_check.py	_hook_problems	function	protected	2	
+sym	python/fastapi/src/seampact/fastapi/runtime/boot_check.py	_iterated	function	protected	3	
+sym	python/fastapi/src/seampact/fastapi/runtime/boot_check.py	_middleware_problems	function	protected	2	
+sym	python/fastapi/src/seampact/fastapi/runtime/boot_check.py	_public_origin_problems	function	protected	2	
+sym	python/fastapi/src/seampact/fastapi/runtime/boot_check.py	_route_problems	function	protected	2	The first full match of each contract request over `app.routes` must be the entry the api's router became.
+sym	python/fastapi/src/seampact/fastapi/runtime/boot_check.py	_router_target_problems	function	protected	2	
+sym	python/fastapi/src/seampact/fastapi/runtime/boot_check.py	_served_path	function	protected	2	The full path the app serves the operation's contract route at, a prefix it gained included: the mismatch the
+sym	python/fastapi/src/seampact/fastapi/runtime/boot_check.py	boot_problems	function	public		
+sym	python/fastapi/src/seampact/fastapi/runtime/boot_check.py	override_problems	function	public	2	A dependency override keyed by a generated dependency reaches the handler without steps 2 to 8.
+file	python/fastapi/src/seampact/fastapi/runtime/boundary.py	The boundary of one api (ADR 0026 "Placement", "Routes" and "The outgoing response check"): a pure ASGI middleware,
+sym	python/fastapi/src/seampact/fastapi/runtime/boundary.py	ContractBoundary	class	public		
+sym	python/fastapi/src/seampact/fastapi/runtime/boundary.py	_BYTES_AS_TEXT	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/runtime/boundary.py	_CONTENT_LENGTH	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/runtime/boundary.py	_CheckedReply	class	protected	3	The wrapped `send` of one contract request: the start is held until the verdict, then the messages pass on;
+sym	python/fastapi/src/seampact/fastapi/runtime/boundary.py	_HEAD	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/runtime/boundary.py	_HTTP	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/runtime/boundary.py	_LIFESPAN	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/runtime/boundary.py	_NOT_FOUND_STATUS	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/runtime/boundary.py	_RAW_PATH_RULES	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/runtime/boundary.py	_ReceivedBody	class	protected	2	The request body as received, read once by step 1 and replayed to the app as the same bytes.
+sym	python/fastapi/src/seampact/fastapi/runtime/boundary.py	_STARTUP_COMPLETE	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/runtime/boundary.py	_Settle	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/runtime/boundary.py	_drop_absolute_form_origin	function	protected	2	uvicorn keeps an absolute-form target's `scheme://authority` in both `path` and `raw_path`, and Starlette routes
+sym	python/fastapi/src/seampact/fastapi/runtime/boundary.py	_is_preflight	function	protected	2	A CORS preflight is left to the app's `CORSMiddleware`, which the app adds before `bind_<api>()`.
+sym	python/fastapi/src/seampact/fastapi/runtime/boundary.py	_lifespan_send.lifespan_send	method	private		
+sym	python/fastapi/src/seampact/fastapi/runtime/boundary.py	_send_reply	function	protected	7	
+sym	python/fastapi/src/seampact/fastapi/runtime/boundary.py	_status	function	protected	5	
+sym	python/fastapi/src/seampact/fastapi/runtime/boundary.py	replay.receive	method	private	13	
+file	python/fastapi/src/seampact/fastapi/runtime/exception_map.py	The exception map `bind_<api>()` registers (ADR 0026 "Exceptions on contract routes"): a handler for the api's
+sym	python/fastapi/src/seampact/fastapi/runtime/exception_map.py	ExceptionHandler	variable	public		
+sym	python/fastapi/src/seampact/fastapi/runtime/exception_map.py	_WRAPPED	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/runtime/exception_map.py	_contract_error_handler	function	protected	2	
+sym	python/fastapi/src/seampact/fastapi/runtime/exception_map.py	_recording	function	protected	2	
+sym	python/fastapi/src/seampact/fastapi/runtime/exception_map.py	_render_refusal	function	protected	2	
+sym	python/fastapi/src/seampact/fastapi/runtime/exception_map.py	_render_replay	function	protected	2	The stored reply of an idempotent request, written as stored, so the handler never runs again.
+sym	python/fastapi/src/seampact/fastapi/runtime/exception_map.py	_response	function	protected	4	
+sym	python/fastapi/src/seampact/fastapi/runtime/exception_map.py	is_wrapped	function	public	2	
+sym	python/fastapi/src/seampact/fastapi/runtime/exception_map.py	register_exception_map	function	public		
+sym	python/fastapi/src/seampact/fastapi/runtime/exception_map.py	takes_http_exception	function	public	2	A status code, or Starlette's `HTTPException` class or a subclass (FastAPI's derives from it).
+file	python/fastapi/src/seampact/fastapi/runtime/exception_roles.py	The role of an `HTTPException` the app's handlers rendered on a contract route (ADR 0026 "Exceptions on contract
+sym	python/fastapi/src/seampact/fastapi/runtime/exception_roles.py	_MILLISECONDS_PER_SECOND	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/runtime/exception_roles.py	_RETRY_AFTER	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/runtime/exception_roles.py	_internal	function	protected	3	
+sym	python/fastapi/src/seampact/fastapi/runtime/exception_roles.py	_retry_after_ms	function	protected	2	
+sym	python/fastapi/src/seampact/fastapi/runtime/exception_roles.py	exception_reply	function	public		The reply of the exception's role, None for a status that has no role.
+file	python/fastapi/src/seampact/fastapi/runtime/framework_document.py	FastAPI's own OpenAPI document beside the contract (ADR 0026 "Native docs").
+sym	python/fastapi/src/seampact/fastapi/runtime/framework_document.py	_FRAMEWORK	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/runtime/framework_document.py	complete_framework_document	function	public		Wraps `app.openapi()` so the document it builds, then caches, holds the api's contract routes.
+sym	python/fastapi/src/seampact/fastapi/runtime/framework_document.py	switch_framework_docs_off	function	public		Removes FastAPI's document and documentation pages from the app, as `FastAPI(openapi_url=None)` does.
+file	python/fastapi/src/seampact/fastapi/runtime/handler_call.py	How the FastAPI runtime calls a handler or hook method (ADR 0026 "Sync and async"): the shared call, with a plain
+sym	python/fastapi/src/seampact/fastapi/runtime/handler_call.py	_in_threadpool	function	protected		
+sym	python/fastapi/src/seampact/fastapi/runtime/handler_call.py	call_handler	function	public		
+file	python/fastapi/src/seampact/fastapi/runtime/input_features.py	The idempotency claim after the shared input features of one contract request (the sent version, the typed input,
+sym	python/fastapi/src/seampact/fastapi/runtime/input_features.py	ReplayedReply	class	public	2	The stored reply of an earlier request with the same idempotency key; its repr hides the reply.
+sym	python/fastapi/src/seampact/fastapi/runtime/input_features.py	RulesStep	variable	public		Step 8b for one operation: refuses the typed request the app's rules refuse, after releasing the claim.
+sym	python/fastapi/src/seampact/fastapi/runtime/input_features.py	abandon_claim	function	public		A claimed key whose reply was never settled (a failure, a refusal by the app's rules, a reply streamed past the
+sym	python/fastapi/src/seampact/fastapi/runtime/input_features.py	featured_input	function	public		
+file	python/fastapi/src/seampact/fastapi/runtime/native_docs.py	The entry's `frameworkDocs`, which FastAPI's placement carries beside seampact's `nativeDocs` (ADR 0026 "Native
+sym	python/fastapi/src/seampact/fastapi/runtime/native_docs.py	FrameworkDocs	class	public		The entry's `frameworkDocs`: `keep` leaves FastAPI's documentation routes as the app has them, `off` removes
+file	python/fastapi/src/seampact/fastapi/runtime/placement.py	What the generated placement of one api declares for the runtime (ADR 0026 "Placement" and "Options and
+sym	python/fastapi/src/seampact/fastapi/runtime/placement.py	ApiPlacement	class	public		
+sym	python/fastapi/src/seampact/fastapi/runtime/placement.py	App	variable	public		The app the boundary and the exception handlers belong to.
+sym	python/fastapi/src/seampact/fastapi/runtime/placement.py	BindTarget	variable	public		Where `bind_<api>()` includes the api's router: the app, or an `APIRouter` of the app's choosing.
+sym	python/fastapi/src/seampact/fastapi/runtime/placement.py	BootCheckSwitches	class	public		
+sym	python/fastapi/src/seampact/fastapi/runtime/placement.py	Factory	variable	public		A FastAPI dependency that gives a `T`: a plain or `async` function, or a generator of one, taking the app's own
+sym	python/fastapi/src/seampact/fastapi/runtime/placement.py	FrameworkRoutesCheck	class	public		`artefacts.bootCheck.frameworkRoutes`: checked, off, or strict.
+sym	python/fastapi/src/seampact/fastapi/runtime/placement.py	HookFactories	class	public		The hook factories `bind_<api>()` takes, keyed by the contract's names: `authenticate` per identity,
+sym	python/fastapi/src/seampact/fastapi/runtime/placement.py	HooksCheck	class	public		`artefacts.bootCheck.hooks`: a missing hook fails the boot, or is not checked.
+sym	python/fastapi/src/seampact/fastapi/runtime/placement.py	OperationRoute	class	public		One contract route: the operation, the route name, the path in Starlette's syntax under the entry's `mount`,
+sym	python/fastapi/src/seampact/fastapi/runtime/placement.py	TargetDefaults	class	public		The run-time defaults the target options set; `bind_<api>()`'s keyword arguments override them.
+file	python/fastapi/src/seampact/fastapi/runtime/request_state.py	The per-request state of one api's boundary, kept in the ASGI scope under one seampact key, never in module
+sym	python/fastapi/src/seampact/fastapi/runtime/request_state.py	RequestState	class	public		`operation_id` the operation the raw path matched; `admitted` once steps 2 to 5 passed; `hooks` and
+sym	python/fastapi/src/seampact/fastapi/runtime/request_state.py	SCOPE_KEY	variable	public		
+sym	python/fastapi/src/seampact/fastapi/runtime/request_state.py	scope_states	function	public		The states of every api's boundary in this request, created empty on first use.
+sym	python/fastapi/src/seampact/fastapi/runtime/request_state.py	state_of	function	public		The state of `api`'s boundary, None when the request is not one of its contract requests.
+file	python/fastapi/src/seampact/fastapi/runtime/routes.py	The contract routes of one api (ADR 0026 "Placement" and "Routes"): one `add_api_route` per operation on the api's
+sym	python/fastapi/src/seampact/fastapi/runtime/routes.py	_AUTHENTICATE	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/runtime/routes.py	_DECIDER	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/runtime/routes.py	_IDEMPOTENCY_STORE	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/runtime/routes.py	_IF_NONE_MATCH	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/runtime/routes.py	_LISTENER	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/runtime/routes.py	_ROOT_PATH_SAFE	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/runtime/routes.py	_SCOPE_RESOLVER	variable	protected		
+sym	python/fastapi/src/seampact/fastapi/runtime/routes.py	_access_dependency	function	protected	2	Steps 2 to 5.
+sym	python/fastapi/src/seampact/fastapi/runtime/routes.py	_contract_state	function	protected	2	The boundary's state of this request: without it the boundary did not run, so the route fails closed; a raw
+sym	python/fastapi/src/seampact/fastapi/runtime/routes.py	_endpoint	function	protected	2	
+sym	python/fastapi/src/seampact/fastapi/runtime/routes.py	_input_dependency	function	protected	2	
+sym	python/fastapi/src/seampact/fastapi/runtime/routes.py	_is_authenticate_hook	function	protected	2	
+sym	python/fastapi/src/seampact/fastapi/runtime/routes.py	_is_decide_hook	function	protected	2	
+sym	python/fastapi/src/seampact/fastapi/runtime/routes.py	_is_idempotency_store	function	protected	2	
+sym	python/fastapi/src/seampact/fastapi/runtime/routes.py	_is_scope_resolver	function	protected	2	
+sym	python/fastapi/src/seampact/fastapi/runtime/routes.py	_link_path	function	protected		The path a page link names: the mount prefix the boundary removed, then the contract path.
+sym	python/fastapi/src/seampact/fastapi/runtime/routes.py	_missing_handler	function	protected	2	
+sym	python/fastapi/src/seampact/fastapi/runtime/routes.py	_request_view	function	protected	2	
+sym	python/fastapi/src/seampact/fastapi/runtime/routes.py	_resolved_hooks	function	protected	2	
+sym	python/fastapi/src/seampact/fastapi/runtime/routes.py	_rules_step	function	protected	2	
+sym	python/fastapi/src/seampact/fastapi/runtime/routes.py	add_operation	function	public		

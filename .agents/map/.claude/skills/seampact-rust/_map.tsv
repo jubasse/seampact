@@ -1,0 +1,12 @@
+dir	.claude/skills/seampact-rust		
+file	.claude/skills/seampact-rust/SKILL.md	name: seampact-rust
+doc	.claude/skills/seampact-rust/SKILL.md	#	Rust in seampact		xtask
+doc	.claude/skills/seampact-rust/SKILL.md	##	Lints		
+doc	.claude/skills/seampact-rust/SKILL.md	##	Ownership		
+doc	.claude/skills/seampact-rust/SKILL.md	##	Types		
+doc	.claude/skills/seampact-rust/SKILL.md	##	Numbers		
+doc	.claude/skills/seampact-rust/SKILL.md	##	Errors		xtask
+doc	.claude/skills/seampact-rust/SKILL.md	##	Idioms		
+doc	.claude/skills/seampact-rust/SKILL.md	##	Modules and docs		
+doc	.claude/skills/seampact-rust/SKILL.md	##	Crates		
+doc	.claude/skills/seampact-rust/SKILL.md	##	Tests		

@@ -1,0 +1,61 @@
+dir	scripts/consumers/python		Shared by the Python consumer apps (FastAPI, then DRF): r...
+sub	scripts/consumers/python/paged-lists	The pages of the paged lists a Python consumer app answer...
+sub	scripts/consumers/python/reference_doubles	Framework-free hook doubles of every api of the reference...
+sub	scripts/consumers/python/suite/seampact_consumer_suite	The suite doubles every Python sample app shares, whateve...
+file	scripts/consumers/python/README.md	Shared by the Python consumer apps (FastAPI, then DRF): requirements.sh writes the hash-pinned third-party requirements from python/uv.lo...
+file	scripts/consumers/python/absolute-path.sh	Sourced by the scripts of this directory: `absolute_path <path>` prints <path> made absolute from the current directory, so that a later ...
+sym	scripts/consumers/python/absolute-path.sh	absolute_path	function	-	2	Sourced by the scripts of this directory: `absolute_path <path>` prints <path> made absolute from the current directory, so that a later ...
+file	scripts/consumers/python/assemble.sh	Assembles a Python consumer in <work>: `assemble.sh <target> <work> <bundled> [allow-listed|route-check-off|hook-check-off|pack-laravel]`...
+file	scripts/consumers/python/boot.py	Boots a Python consumer under uvicorn for one boot case (ADR 0015 "Boot tests"): `python boot.py <module:app>`, run
+sym	scripts/consumers/python/boot.py	STARTED_LINE	variable	public		
+sym	scripts/consumers/python/boot.py	STARTUP_FAILURE	variable	public		
+sym	scripts/consumers/python/boot.py	_POLL_SECONDS	variable	protected		
+sym	scripts/consumers/python/boot.py	_USAGE	variable	protected		
+sym	scripts/consumers/python/boot.py	boot	function	public	3	
+file	scripts/consumers/python/build-wheels.sh	Builds a wheel of every uv workspace member of `python/` except `seampact-compiler` into <out-dir> (ADR 0011 "Unpublished installs for te...
+file	scripts/consumers/python/channel-smoke.sh	The Python leg of the channel smoke tests (ADR 0011 "Channel smoke tests"): `channel-smoke.sh <work> <venv> <served> <distribution>` make...
+sym	scripts/consumers/python/channel-smoke.sh	git_source	function	-		
+sym	scripts/consumers/python/channel-smoke.sh	release_source	function	-		
+sym	scripts/consumers/python/channel-smoke.sh	run_case	function	-		`pass` expects a generated and checked app, `tampered` the refusal naming the tampered file.
+file	scripts/consumers/python/django-app.ts	Serves an assembled Django consumer for the http suite from the virtual environment it was installed in: under gunicorn as a WSGI app (th...
+sym	scripts/consumers/python/django-app.ts	APPLICATION_ATTRIBUTE	constant	private		
+sym	scripts/consumers/python/django-app.ts	DJANGO_ASGI_MODULE	constant	export		
+sym	scripts/consumers/python/django-app.ts	DJANGO_WSGI_MODULE	constant	export		
+sym	scripts/consumers/python/django-app.ts	DjangoServer	alias	export		
+sym	scripts/consumers/python/django-app.ts	GUNICORN_WORKERS	constant	private		
+sym	scripts/consumers/python/django-app.ts	djangoApp	function	export		The app of [appDirectory] as [server] serves it; [consumer] names it in errors, such as "the DRF consumer".
+sym	scripts/consumers/python/django-app.ts	djangoServerOf	function	export		The server [variable] names, `gunicorn` or `uvicorn`; throws naming the variable otherwise.
+sym	scripts/consumers/python/django-app.ts	moduleServedBy	function	export		
+sym	scripts/consumers/python/django-app.ts	startDjangoApp	function	export		
+file	scripts/consumers/python/django_boot.py	Boots a Django consumer for one boot case (ADR 0015 "Boot tests"): `python django_boot.py <module>`, run in the app's
+sym	scripts/consumers/python/django_boot.py	STARTED_LINE	variable	public		
+sym	scripts/consumers/python/django_boot.py	STARTUP_FAILURE	variable	public		
+sym	scripts/consumers/python/django_boot.py	_USAGE	variable	protected		
+sym	scripts/consumers/python/django_boot.py	boot	function	public	4	
+file	scripts/consumers/python/install.sh	Installs a Python consumer as a user would (ADR 0011 "Unpublished installs for test consumers"): `install.sh <venv> <requirements> <wheel...
+sym	scripts/consumers/python/install.sh	third_party	function	-		
+file	scripts/consumers/python/local-yaml.sh	Generates and checks a Python target from the local YAML of the reference contract through the pinned compiler binary, with no bundle: `l...
+file	scripts/consumers/python/native-docs-check.ts	The `nativeDocs` check of a Python consumer: the app's own OpenAPI document holds each operation of the tasks entry with the operation ob...
+sym	scripts/consumers/python/native-docs-check.ts	NativeDocsTarget	interface	export		The consumer whose document the check reads, and the path the framework serves its document at.
+sym	scripts/consumers/python/native-docs-check.ts	Paths	alias	private		
+sym	scripts/consumers/python/native-docs-check.ts	SEAMPACT_DOCUMENT	constant	private		
+sym	scripts/consumers/python/native-docs-check.ts	describeNativeDocsCheck	function	export		
+sym	scripts/consumers/python/native-docs-check.ts	operationsById	function	private		
+sym	scripts/consumers/python/native-docs-check.ts	requiredEnvironment	function	private		
+file	scripts/consumers/python/python-app.ts	Serves an assembled Python consumer for the http suite from its virtual environment: an ASGI app under uvicorn, or a WSGI or ASGI app und...
+sym	scripts/consumers/python/python-app.ts	GUNICORN_UVICORN_WORKER	constant	export		A uvicorn worker under gunicorn, for an ASGI app.
+sym	scripts/consumers/python/python-app.ts	LOOPBACK	constant	private		
+sym	scripts/consumers/python/python-app.ts	PythonApp	interface	export		Where the app lives and what serves it: [appDirectory] holds the app module, [venv] the installed consumer.
+sym	scripts/consumers/python/python-app.ts	pythonOf	function	export		
+sym	scripts/consumers/python/python-app.ts	startGunicornApp	function	export		Serves the app with gunicorn and [workers] processes, of [workerClass] when given (an ASGI app's worker).
+sym	scripts/consumers/python/python-app.ts	startUvicornApp	function	export		Serves the app with uvicorn, with [env] added to its environment.
+file	scripts/consumers/python/python-http-suite.ts	Runs the shared http suite's `default`, `hand-written`, `boot` and `pack:laravel` profiles against an assembled Python consumer (ADR 0015...
+sym	scripts/consumers/python/python-http-suite.ts	BOOT_TIMEOUT_MS	constant	private		
+sym	scripts/consumers/python/python-http-suite.ts	PythonSuiteTarget	interface	export		What a Python target's suite run needs: its app, how it is served, and how one boot case starts it.
+sym	scripts/consumers/python/python-http-suite.ts	SUITE_TIMEOUT_MS	constant	private		
+sym	scripts/consumers/python/python-http-suite.ts	TARGET_PROFILES	constant	private		
+sym	scripts/consumers/python/python-http-suite.ts	describePythonHttpSuite	function	export		
+sym	scripts/consumers/python/python-http-suite.ts	rawStatusLine	function	private		Sends [requestHead] as written on a raw socket and gives the status line of the reply.
+sym	scripts/consumers/python/python-http-suite.ts	readCredentials	function	private		
+sym	scripts/consumers/python/python-http-suite.ts	requiredEnvironment	function	private		
+file	scripts/consumers/python/requirements.sh	Writes a Python consumer's third-party requirements, every file pinned by hash, from the workspace lock `python/uv.lock` (ADR 0011 "Unpub...

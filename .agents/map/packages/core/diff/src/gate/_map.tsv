@@ -1,0 +1,19 @@
+dir	packages/core/diff/src/gate		The release gate: the applied compat policy, the exemptio...
+file	packages/core/diff/src/gate/README.md	The release gate: the applied compat policy, the exemptions and the stable maturity refusal.
+file	packages/core/diff/src/gate/gate.ts	
+sym	packages/core/diff/src/gate/gate.ts	ADDITIVE_ONLY	constant	private		
+sym	packages/core/diff/src/gate/gate.ts	EXPERIMENTAL	constant	private		
+sym	packages/core/diff/src/gate/gate.ts	NO_POLICY	constant	private		
+sym	packages/core/diff/src/gate/gate.ts	STABLE	constant	private		
+sym	packages/core/diff/src/gate/gate.ts	appliedPolicy	function	export		The stricter of the two policies: relaxing and breaking in one release would escape the gate.
+sym	packages/core/diff/src/gate/gate.ts	applyGate	function	export		The gate failures; each exempted change gets its exemption named.
+sym	packages/core/diff/src/gate/gate.ts	beforeOperation	function	private	3	
+sym	packages/core/diff/src/gate/gate.ts	breaksText	function	export	3	
+sym	packages/core/diff/src/gate/gate.ts	changeText	function	private	3	
+sym	packages/core/diff/src/gate/gate.ts	exemptionOf	function	private	2	
+sym	packages/core/diff/src/gate/gate.ts	failureBase	function	private	3	
+sym	packages/core/diff/src/gate/gate.ts	isOnExperimental	function	private	2	Every operation of the change is experimental in the baseline; an api-wide change reads the api's level.
+sym	packages/core/diff/src/gate/gate.ts	isRemovalPastSunset	function	private	2	
+sym	packages/core/diff/src/gate/gate.ts	policyFailure	function	private	2	
+sym	packages/core/diff/src/gate/gate.ts	stableFailure	function	private	3	
+sym	packages/core/diff/src/gate/gate.ts	stableFailures	function	private	2	

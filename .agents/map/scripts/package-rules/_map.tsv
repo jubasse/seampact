@@ -1,0 +1,72 @@
+dir	scripts/package-rules		Checks the package roles, dependency rules and namespaces...
+file	scripts/package-rules/README.md	Checks the package roles, dependency rules and namespaces of the npm, Gradle and Composer manifests.
+file	scripts/package-rules/cli.ts	
+sym	scripts/package-rules/cli.ts	root	constant	private		
+sym	scripts/package-rules/cli.ts	violations	constant	private		
+file	scripts/package-rules/rules.ts	Package roles, the dependency rules of ADR 0009 and the namespaces of A27, checked over the manifests of a repository: npm (packages/*), ...
+sym	scripts/package-rules/rules.ts	ACCEPTED_RELEASE_PUBLISHERS	constant	private		
+sym	scripts/package-rules/rules.ts	ACCEPTED_RELEASE_PUBLISHES	constant	private		The release modules that publish, and what each may run: the idempotent publishes of release.yml, one per registry.
+sym	scripts/package-rules/rules.ts	ACCEPTED_WORKFLOW_PUBLISHES	constant	private		The workflow that publishes through an action rather than a release script: PyPI's trusted publishing.
+sym	scripts/package-rules/rules.ts	BLOCK_RUN	constant	private		
+sym	scripts/package-rules/rules.ts	CENTRAL_PUBLISH	constant	private		
+sym	scripts/package-rules/rules.ts	CHANGESETS_ACTION_PUBLISH	constant	private		
+sym	scripts/package-rules/rules.ts	COMPOSER_VENDOR	constant	private		
+sym	scripts/package-rules/rules.ts	DOCS_SITE_URL	constant	private		
+sym	scripts/package-rules/rules.ts	GRADLE_GROUP	constant	private		
+sym	scripts/package-rules/rules.ts	GRADLE_INTERNAL_BUILD_PREFIX	constant	private		An included build of precompiled convention plugins: its plugin ids are never published.
+sym	scripts/package-rules/rules.ts	GRADLE_PLUGIN_ID	constant	private		
+sym	scripts/package-rules/rules.ts	ISSUES_URL	constant	private		
+sym	scripts/package-rules/rules.ts	MIRROR_PUSH	constant	private		
+sym	scripts/package-rules/rules.ts	NPM_PUBLISH	constant	private		
+sym	scripts/package-rules/rules.ts	Npm	interface	private		
+sym	scripts/package-rules/rules.ts	PACKAGE_LICENSE	constant	private		
+sym	scripts/package-rules/rules.ts	PLUGIN_PORTAL_PUBLISH	constant	private		
+sym	scripts/package-rules/rules.ts	PUBLISH	constant	private		A lint over text, not a shell parser: a tool counts at a command position (not after `-`, as in a job id like `publish-npm`), and its sub...
+sym	scripts/package-rules/rules.ts	PYPI_PUBLISH	constant	private		
+sym	scripts/package-rules/rules.ts	PackageRulesMode	alias	private		The development form (A3), or the stamped form of a release, with the directories of the published packages.
+sym	scripts/package-rules/rules.ts	RELEASE_SCRIPTS_DIR	constant	private		
+sym	scripts/package-rules/rules.ts	RELEASE_SCRIPT_PUBLISH	constant	private		A script spawns a publish as an argument list (`spawnSync(npm, ["publish", ...])`); a `publish:` key there is configuration (the registry...
+sym	scripts/package-rules/rules.ts	REPOSITORY_URL	constant	private		
+sym	scripts/package-rules/rules.ts	ROLES	constant	export		
+sym	scripts/package-rules/rules.ts	RUNTIME_SETS	constant	private		
+sym	scripts/package-rules/rules.ts	Rec	alias	private		
+sym	scripts/package-rules/rules.ts	Role	alias	private		
+sym	scripts/package-rules/rules.ts	SCOPE	constant	private		
+sym	scripts/package-rules/rules.ts	SPAWNED_PUBLISH	constant	private		
+sym	scripts/package-rules/rules.ts	TARGET_PEER_EXCEPTIONS	constant	private		A target may not depend on another target, except these named peers: the axios client is the fetch client over the app's axios instance, ...
+sym	scripts/package-rules/rules.ts	UNPUBLISHED_PACKAGES	constant	private		The two packages that are never published; every other npm package is public.
+sym	scripts/package-rules/rules.ts	VersionFileEdits	alias	export		The version fields of a stamped tree outside the npm manifests and the changesets config.
+sym	scripts/package-rules/rules.ts	Violation	interface	export		
+sym	scripts/package-rules/rules.ts	WHOLE_LINE_COMMENT	constant	private		A comment names a publish without running it: `//`, `#` and the lines of a `/** */` block.
+sym	scripts/package-rules/rules.ts	checkChangesets	function	private		
+sym	scripts/package-rules/rules.ts	checkComposer	function	private		
+sym	scripts/package-rules/rules.ts	checkComposerMetadata	function	private	2	Packagist shows `homepage` and `support.docs`: both point to the docs site.
+sym	scripts/package-rules/rules.ts	checkDependencies	function	private		
+sym	scripts/package-rules/rules.ts	checkGradle	function	private		
+sym	scripts/package-rules/rules.ts	checkNpmNames	function	private	2	
+sym	scripts/package-rules/rules.ts	checkNpmNamespace	function	private		
+sym	scripts/package-rules/rules.ts	checkPackageRules	function	export		`publishedPackages`: the directories of the npm packages a release publishes; `stampedFileEdits`: the version fields a stamped tree carri...
+sym	scripts/package-rules/rules.ts	checkPacks	function	private		
+sym	scripts/package-rules/rules.ts	checkPublicMetadata	function	private		
+sym	scripts/package-rules/rules.ts	checkPythonMetadata	function	private		PyPI shows the `[project.urls]` table: `Homepage` is on the docs site, `Documentation` is the docs site.
+sym	scripts/package-rules/rules.ts	checkReleaseScripts	function	private		Every file of `scripts/release`: only the publish each accepted module makes for release.yml passes.
+sym	scripts/package-rules/rules.ts	checkRole	function	private	2	
+sym	scripts/package-rules/rules.ts	checkScripts	function	private		`scripts` of the root and every npm manifest: a publish command there is as bad as in CI.
+sym	scripts/package-rules/rules.ts	checkStampedVersions	function	private		A stamped tree is stamped whole: every npm package, published or not, and every other version field the stamp writes are at the release v...
+sym	scripts/package-rules/rules.ts	checkWorkflows	function	private		
+sym	scripts/package-rules/rules.ts	depNames	function	private		
+sym	scripts/package-rules/rules.ts	formatViolation	function	export		
+sym	scripts/package-rules/rules.ts	hasReadme	function	private	2	
+sym	scripts/package-rules/rules.ts	indentOf	constant	private		
+sym	scripts/package-rules/rules.ts	isAcceptedReleasePublish	function	private	2	
+sym	scripts/package-rules/rules.ts	isRec	constant	private		
+sym	scripts/package-rules/rules.ts	listDirs	function	private		
+sym	scripts/package-rules/rules.ts	loadNpm	function	private		
+sym	scripts/package-rules/rules.ts	privateFieldProblem	function	private	2	
+sym	scripts/package-rules/rules.ts	projectUrls	function	private	2	The `Key = "value"` lines of the `[project.urls]` table of a pyproject.toml.
+sym	scripts/package-rules/rules.ts	publishes	function	private	4	
+sym	scripts/package-rules/rules.ts	readJson	function	private		
+sym	scripts/package-rules/rules.ts	readdirSyncSafe	function	private	2	
+sym	scripts/package-rules/rules.ts	treeMode	function	private		The form the published packages' versions give: all at 0.0.0, development; all at one release version, release.
+sym	scripts/package-rules/rules.ts	walk	function	private		
+sym	scripts/package-rules/rules.ts	workflowCommands	function	private	2	The workflow's commands with the line each starts on.

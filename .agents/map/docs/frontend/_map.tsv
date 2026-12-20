@@ -1,0 +1,75 @@
+dir	docs/frontend		
+file	docs/frontend/angular.md	seampact writes an Angular service per api over the [fetch client](fetch-client.md) (or the [axios client](axios-client.md)).
+doc	docs/frontend/angular.md	#	Angular		codegen-angular codegen-fetch codegen-ts generate
+doc	docs/frontend/angular.md	##	Add the targets		codegen-angular codegen-fetch codegen-ts
+doc	docs/frontend/angular.md	##	Provide the service		
+doc	docs/frontend/angular.md	##	Use it in a component		
+doc	docs/frontend/angular.md	##	NgRx		
+doc	docs/frontend/angular.md	##	NgRx Signals		
+doc	docs/frontend/angular.md	##	Options		
+doc	docs/frontend/angular.md	##	Limits		generate
+doc	docs/frontend/angular.md	##	Next		
+file	docs/frontend/axios-client.md	The axios client is the [fetch client](fetch-client.md) sent through your own axios instance.
+doc	docs/frontend/axios-client.md	#	Axios client		codegen-axios codegen-fetch codegen-ts
+doc	docs/frontend/axios-client.md	##	Add the target		codegen-axios codegen-fetch codegen-ts
+doc	docs/frontend/axios-client.md	##	Create and call it		
+doc	docs/frontend/axios-client.md	##	What axios does here		
+file	docs/frontend/backend-url.md	The backend URL is the baseUrl you pass to createClient (see the [fetch client](fetch-client.md)).
+doc	docs/frontend/backend-url.md	#	Point the client at your backend		
+doc	docs/frontend/backend-url.md	##	Where the URL comes from		
+doc	docs/frontend/backend-url.md	##	Vite		
+doc	docs/frontend/backend-url.md	##	Next.js		
+doc	docs/frontend/backend-url.md	##	Server-side rendering		
+doc	docs/frontend/backend-url.md	##	Expo		
+doc	docs/frontend/backend-url.md	##	Docker: one image for every environment		
+doc	docs/frontend/backend-url.md	###	Same origin behind a proxy (simplest)		
+doc	docs/frontend/backend-url.md	###	A config file written at start		
+doc	docs/frontend/backend-url.md	##	Another origin and CORS		
+doc	docs/frontend/backend-url.md	##	Next		
+file	docs/frontend/fetch-client.md	The fetch client is a typed function per operation of your contract, sent with the platform fetch.
+doc	docs/frontend/fetch-client.md	#	Fetch client		codegen-fetch codegen-ts generate
+doc	docs/frontend/fetch-client.md	##	Add the target		codegen-fetch codegen-ts
+doc	docs/frontend/fetch-client.md	##	Create and call it		
+doc	docs/frontend/fetch-client.md	##	Client settings		
+doc	docs/frontend/fetch-client.md	##	What a call returns		
+doc	docs/frontend/fetch-client.md	##	ContractError		codegen-fetch
+doc	docs/frontend/fetch-client.md	##	Idempotency keys		
+doc	docs/frontend/fetch-client.md	##	Shared behaviours with `query: fetch`		generate
+doc	docs/frontend/fetch-client.md	##	Limits		
+doc	docs/frontend/fetch-client.md	##	Next		
+file	docs/frontend/mobile.md	An Expo or React Native app calls your API with the generated [fetch client](fetch-client.md), and with the [React hooks](react.md) over ...
+doc	docs/frontend/mobile.md	#	Expo and React Native		codegen-fetch codegen-react codegen-ts
+doc	docs/frontend/mobile.md	##	Generate		codegen-fetch codegen-react codegen-ts
+doc	docs/frontend/mobile.md	##	Create the client		
+doc	docs/frontend/mobile.md	##	Idempotency keys		
+doc	docs/frontend/mobile.md	##	Hooks		
+doc	docs/frontend/mobile.md	##	What to know about Hermes		
+doc	docs/frontend/mobile.md	##	Limits		
+doc	docs/frontend/mobile.md	##	Next		
+file	docs/frontend/msw.md	seampact writes [Mock Service Worker](https://mswjs.io) 2 handlers for each operation of your contract.
+doc	docs/frontend/msw.md	#	MSW mocks		codegen-fetch codegen-msw codegen-ts
+doc	docs/frontend/msw.md	##	Add the target		codegen-fetch codegen-msw codegen-ts
+doc	docs/frontend/msw.md	##	Start the handlers		
+doc	docs/frontend/msw.md	##	Answer in a test		
+doc	docs/frontend/msw.md	##	Limits		
+doc	docs/frontend/msw.md	##	Next		
+file	docs/frontend/react.md	seampact writes React hooks over the [fetch client](fetch-client.md) (or the [axios client](axios-client.md)), for TanStack Query 5, SWR ...
+doc	docs/frontend/react.md	#	React		codegen-fetch codegen-react codegen-ts generate
+doc	docs/frontend/react.md	##	Add the targets		codegen-fetch codegen-react codegen-ts
+doc	docs/frontend/react.md	##	Use the hooks		
+doc	docs/frontend/react.md	##	Errors		
+doc	docs/frontend/react.md	##	Options		
+doc	docs/frontend/react.md	##	SWR and RTK Query		
+doc	docs/frontend/react.md	##	Without a query library		
+doc	docs/frontend/react.md	##	Limits		generate
+doc	docs/frontend/react.md	##	Next		
+file	docs/frontend/vue.md	seampact writes Vue composables over the [fetch client](fetch-client.md) (or the [axios client](axios-client.md)), for TanStack Query 5 (...
+doc	docs/frontend/vue.md	#	Vue		codegen-fetch codegen-ts codegen-vue generate
+doc	docs/frontend/vue.md	##	Add the targets		codegen-fetch codegen-ts codegen-vue
+doc	docs/frontend/vue.md	##	Use the composables		
+doc	docs/frontend/vue.md	##	Errors		
+doc	docs/frontend/vue.md	##	Options		
+doc	docs/frontend/vue.md	##	With Pinia Colada		
+doc	docs/frontend/vue.md	##	Without a query library		
+doc	docs/frontend/vue.md	##	Limits		generate
+doc	docs/frontend/vue.md	##	Next		

@@ -1,0 +1,151 @@
+dir	python/django/src/seampact/django/runtime		The Django runtime of generated code: the boundary middle...
+file	python/django/src/seampact/django/runtime/__init__.py	The Django runtime of generated code: the boundary middleware every api's generated boundary derives from, its
+sym	python/django/src/seampact/django/runtime/__init__.py	__all__	variable	protected		
+file	python/django/src/seampact/django/runtime/api_configuration.py	Where an api's run-time values come from (ADR 0027 "Settings"): `settings.SEAMPACT["<api>"]` by default, or the
+sym	python/django/src/seampact/django/runtime/api_configuration.py	ApiConfiguration	class	public		The run-time values of one api; each per-request value is built by its factory for that request.
+sym	python/django/src/seampact/django/runtime/api_configuration.py	_bound	variable	protected		
+sym	python/django/src/seampact/django/runtime/api_configuration.py	configuration_of	function	public		The registered values of the api, else its `settings.SEAMPACT` entry.
+sym	python/django/src/seampact/django/runtime/api_configuration.py	register_configuration	function	public		The api's values come from `configuration` from now on; a second registration replaces the first, as
+sym	python/django/src/seampact/django/runtime/api_configuration.py	registered_configuration	function	public		
+file	python/django/src/seampact/django/runtime/api_settings.py	The settings of an api (ADR 0027 "Settings"): `settings.SEAMPACT["<api>"]` names the handler factories, the hook
+sym	python/django/src/seampact/django/runtime/api_settings.py	AUTHENTICATE_KEY	variable	public		
+sym	python/django/src/seampact/django/runtime/api_settings.py	DECIDERS_KEY	variable	public		
+sym	python/django/src/seampact/django/runtime/api_settings.py	Factory	variable	public		
+sym	python/django/src/seampact/django/runtime/api_settings.py	HANDLERS_KEY	variable	public		
+sym	python/django/src/seampact/django/runtime/api_settings.py	HOOK_KEYS	variable	public		
+sym	python/django/src/seampact/django/runtime/api_settings.py	IDEMPOTENCY_STORE_KEY	variable	public		
+sym	python/django/src/seampact/django/runtime/api_settings.py	ON_UNEXPECTED_ERROR_KEY	variable	public		
+sym	python/django/src/seampact/django/runtime/api_settings.py	OPERATIONS_KEY	variable	public		
+sym	python/django/src/seampact/django/runtime/api_settings.py	PUBLIC_ORIGIN_KEY	variable	public		
+sym	python/django/src/seampact/django/runtime/api_settings.py	RESPONSES_KEY	variable	public		
+sym	python/django/src/seampact/django/runtime/api_settings.py	SCOPE_RESOLVERS_KEY	variable	public		
+sym	python/django/src/seampact/django/runtime/api_settings.py	SETTINGS_NAME	variable	public		
+sym	python/django/src/seampact/django/runtime/api_settings.py	SettingsConfiguration	class	public		An api's run-time values read from `settings.SEAMPACT["<api>"]`.
+sym	python/django/src/seampact/django/runtime/api_settings.py	SettingsError	class	public		A value of `settings.SEAMPACT` the layer cannot use; the message names the key and the fix.
+sym	python/django/src/seampact/django/runtime/api_settings.py	_STORE_METHODS	variable	protected		
+sym	python/django/src/seampact/django/runtime/api_settings.py	_hooks	function	protected	4	
+sym	python/django/src/seampact/django/runtime/api_settings.py	_is_authenticate_hook	function	protected	2	
+sym	python/django/src/seampact/django/runtime/api_settings.py	_is_decide_hook	function	protected	2	
+sym	python/django/src/seampact/django/runtime/api_settings.py	_is_resolve_scope_hook	function	protected	2	
+sym	python/django/src/seampact/django/runtime/api_settings.py	_method	function	protected	2	
+sym	python/django/src/seampact/django/runtime/api_settings.py	access_hooks	function	public		The hooks the app set for this request, each built by its factory; a hook the contract does not need is
+sym	python/django/src/seampact/django/runtime/api_settings.py	api_settings	function	public		`settings.SEAMPACT["<api>"]`, empty when the app set none.
+sym	python/django/src/seampact/django/runtime/api_settings.py	built	function	public		What the factory of `name` under `key` builds for this request.
+sym	python/django/src/seampact/django/runtime/api_settings.py	dotted_paths	function	public		The dotted paths of one keyed setting (`handlers`, `authenticate`, ...), empty when it is not set.
+sym	python/django/src/seampact/django/runtime/api_settings.py	factory	function	public	3	The callable a dotted path names; raises `SettingsError` naming the setting when it does not import.
+sym	python/django/src/seampact/django/runtime/api_settings.py	idempotency_store	function	public	2	The store the api's factory builds for this request, None when the app named none.
+sym	python/django/src/seampact/django/runtime/api_settings.py	is_idempotency_store	function	public	2	
+sym	python/django/src/seampact/django/runtime/api_settings.py	store_setting	function	public		The dotted path of the api's store factory, None when the app set none.
+sym	python/django/src/seampact/django/runtime/api_settings.py	unexpected_error_listener	function	public		The `on_unexpected_error` method of the listener the app's factory builds, None when the app set none.
+file	python/django/src/seampact/django/runtime/boot_check.py	The boot check of an api (ADR 0027 "The system check and the boot check"): every problem at once, each naming the
+sym	python/django/src/seampact/django/runtime/boot_check.py	BoundaryDeclaration	class	public		What the check reads of a generated boundary class.
+sym	python/django/src/seampact/django/runtime/boot_check.py	CONTRACT_MARK	variable	public		
+sym	python/django/src/seampact/django/runtime/boot_check.py	_ANY_METHOD	variable	protected		A Django pattern answers every method; an allow-list item names it with no method.
+sym	python/django/src/seampact/django/runtime/boot_check.py	_BARE_WILDCARD	variable	protected		
+sym	python/django/src/seampact/django/runtime/boot_check.py	_CATCH_ALL_SEGMENT	variable	protected		The text a catch-all route segment takes, which the allow-list admits only under `**`.
+sym	python/django/src/seampact/django/runtime/boot_check.py	_HOOK_METHODS	variable	protected		
+sym	python/django/src/seampact/django/runtime/boot_check.py	_PATH_CONVERTER	variable	protected		
+sym	python/django/src/seampact/django/runtime/boot_check.py	_PLACEHOLDER_START	variable	protected		
+sym	python/django/src/seampact/django/runtime/boot_check.py	_REGEX_ANCHOR	variable	protected		A `^` or `$` anchor, not a class negation (`[^/]`) or an escaped character.
+sym	python/django/src/seampact/django/runtime/boot_check.py	_REGEX_GROUP	variable	protected		A `re_path` group, named or not, with no group nested in it; and a bare `.*` or `.+` outside any group.
+sym	python/django/src/seampact/django/runtime/boot_check.py	_ROUTE_CONVERTER	variable	protected		
+sym	python/django/src/seampact/django/runtime/boot_check.py	_SAMPLE_SEGMENT	variable	protected		
+sym	python/django/src/seampact/django/runtime/boot_check.py	_SEGMENT_PLACEHOLDER	variable	protected		
+sym	python/django/src/seampact/django/runtime/boot_check.py	_SLASHED_SAMPLES	variable	protected		
+sym	python/django/src/seampact/django/runtime/boot_check.py	_UNSERVED_SETTINGS	variable	protected		Settings keys the generated code accepts that no release serves yet: refused by name, never ignored.
+sym	python/django/src/seampact/django/runtime/boot_check.py	_add_path	function	protected	4	
+sym	python/django/src/seampact/django/runtime/boot_check.py	_contract_of	function	protected	3	
+sym	python/django/src/seampact/django/runtime/boot_check.py	_contracts_in_urlconf	function	protected	2	
+sym	python/django/src/seampact/django/runtime/boot_check.py	_deployment_problems	function	protected	2	
+sym	python/django/src/seampact/django/runtime/boot_check.py	_framework_route_problems	function	protected	2	An app pattern at or under one of the api's base paths that `frameworkRoutes` does not allow-list (FR-25),
+sym	python/django/src/seampact/django/runtime/boot_check.py	_handler_problems	function	protected	2	
+sym	python/django/src/seampact/django/runtime/boot_check.py	_imported_problems	function	protected	4	A factory that does not import, an `async def` factory, or a built class with an `async def` method the sync
+sym	python/django/src/seampact/django/runtime/boot_check.py	_include_problems	function	protected	2	The api's generated patterns under `i18n_patterns()`, or under an `include()` with a prefix: both route
+sym	python/django/src/seampact/django/runtime/boot_check.py	_middleware_classes	function	protected	3	
+sym	python/django/src/seampact/django/runtime/boot_check.py	_operation_problems	function	protected	2	
+sym	python/django/src/seampact/django/runtime/boot_check.py	_patterns	function	protected	2	
+sym	python/django/src/seampact/django/runtime/boot_check.py	_placeholder_of	function	protected	2	
+sym	python/django/src/seampact/django/runtime/boot_check.py	_prefixed_patterns	function	protected	4	
+sym	python/django/src/seampact/django/runtime/boot_check.py	_public_origin_problems	function	protected	2	
+sym	python/django/src/seampact/django/runtime/boot_check.py	_registered_problems	function	protected	3	The named factories the contract does not use, and those that do not import or build an `async def`.
+sym	python/django/src/seampact/django/runtime/boot_check.py	_resolved_problems	function	protected	2	
+sym	python/django/src/seampact/django/runtime/boot_check.py	_resolvers	function	protected	2	
+sym	python/django/src/seampact/django/runtime/boot_check.py	_route_problems	function	protected	2	Each operation's sample request must resolve to its own generated view, served by one pattern only.
+sym	python/django/src/seampact/django/runtime/boot_check.py	_route_text	function	protected	4	A Django route as a contract path reads: a leading `/`, regex anchors dropped, each converter or regex group as
+sym	python/django/src/seampact/django/runtime/boot_check.py	_run_time_problems	function	protected	2	The `responses` mode of the api and the per-operation settings, each by name with what it accepts.
+sym	python/django/src/seampact/django/runtime/boot_check.py	_sample_path	function	protected	2	
+sym	python/django/src/seampact/django/runtime/boot_check.py	_served_route	function	protected	2	The full route the URLconf serves the operation's generated pattern at, the prefixes it sits under included: a
+sym	python/django/src/seampact/django/runtime/boot_check.py	_store_problems	function	protected	2	An api whose operations the boundary keeps idempotent needs a store; a store no operation uses is refused.
+sym	python/django/src/seampact/django/runtime/boot_check.py	async_methods	function	public	2	
+sym	python/django/src/seampact/django/runtime/boot_check.py	boot_problems	function	public		Every problem of the api; the version guard (G3) comes first and alone, since nothing else can be trusted.
+sym	python/django/src/seampact/django/runtime/boot_check.py	built_classes	function	public	2	The class a factory builds: the factory itself when it is a class, else its declared return type.
+sym	python/django/src/seampact/django/runtime/boot_check.py	contract_of_view	function	public		The contract whose generated view `view` is: a DRF view class's `contract`, or the mark a target set on a
+sym	python/django/src/seampact/django/runtime/boot_check.py	every_problem	function	public		The problems of every api the app serves, by api: those of each boundary in `MIDDLEWARE`, and the apis whose
+sym	python/django/src/seampact/django/runtime/boot_check.py	middleware_boundaries	function	public		The seampact boundaries listed in `MIDDLEWARE`, in order.
+sym	python/django/src/seampact/django/runtime/boot_check.py	operation_route_name	function	public		The name of the URL pattern serving an operation: the name of its path's first operation.
+sym	python/django/src/seampact/django/runtime/boot_check.py	responses_problems	function	public	3	A `responses` mode other than strict, warn or None, named by `setting`.
+sym	python/django/src/seampact/django/runtime/boot_check.py	settings_hook_problems	function	public		The hooks the contract needs and the settings do not name, worded as every Python target words them, then
+sym	python/django/src/seampact/django/runtime/boot_check.py	settings_problems	function	public		
+file	python/django/src/seampact/django/runtime/boundary.py	The base of each api's generated boundary middleware (ADR 0027 "The boundary middleware"): the app lists the
+sym	python/django/src/seampact/django/runtime/boundary.py	ContractBoundary	class	public		Runs sync or async, as the middleware inside it lets Django choose (ADR 0027 "Sync and async").
+sym	python/django/src/seampact/django/runtime/boundary.py	GetResponse	variable	public		
+sym	python/django/src/seampact/django/runtime/boundary.py	RecordedRole	class	public		The role an exception takes on a contract route, its status, and the slots its role binding renders.
+sym	python/django/src/seampact/django/runtime/boundary.py	_CROSSED	variable	protected		
+sym	python/django/src/seampact/django/runtime/boundary.py	_HEAD	variable	protected		
+sym	python/django/src/seampact/django/runtime/boundary.py	_HTML	variable	protected		
+sym	python/django/src/seampact/django/runtime/boundary.py	_NOT_FOUND_STATUS	variable	protected		
+sym	python/django/src/seampact/django/runtime/boundary.py	_ROLE_OF_EXCEPTION	variable	protected		
+sym	python/django/src/seampact/django/runtime/boundary.py	_SCRIPT_PREFIX_SAFE	variable	protected		
+sym	python/django/src/seampact/django/runtime/boundary.py	_STREAM_FAILED	variable	protected		
+sym	python/django/src/seampact/django/runtime/boundary.py	_TECHNICAL_PAGE_STATUSES	variable	protected		
+sym	python/django/src/seampact/django/runtime/boundary.py	_WSGI_CHUNK_BYTES	variable	protected		
+sym	python/django/src/seampact/django/runtime/boundary.py	_is_technical_page	function	protected	2	Django's technical 404 page, or its technical page of a `BadRequest` or `SuspiciousOperation`: the pages it
+sym	python/django/src/seampact/django/runtime/boundary.py	_log_untested_minors	function	protected	2	One warning for the installed minors outside the tested ones: the api serves, with a notice.
+sym	python/django/src/seampact/django/runtime/boundary.py	_outgoing	function	protected	4	
+sym	python/django/src/seampact/django/runtime/boundary.py	_raw_target	function	protected	2	
+sym	python/django/src/seampact/django/runtime/boundary.py	_route_without_origin	function	protected	2	uvicorn passes the origin of an absolute-form target in the ASGI `path`, and Django routes `path_info`: the
+sym	python/django/src/seampact/django/runtime/boundary.py	_script_prefix	function	protected	2	The prefix the raw target lost before the match, as page links name it: the ASGI `root_path` or the WSGI
+sym	python/django/src/seampact/django/runtime/boundary.py	_without_head_body	function	protected	7	`HEAD` runs the path's `GET` operation; the boundary drops the body.
+file	python/django/src/seampact/django/runtime/contract_replies.py	The replies the Django layer writes on a contract request: a runtime `Reply` as a Django `HttpResponse`, recorded
+sym	python/django/src/seampact/django/runtime/contract_replies.py	_LOGGER_PREFIX	variable	protected		
+sym	python/django/src/seampact/django/runtime/contract_replies.py	_cause_text	function	protected	2	
+sym	python/django/src/seampact/django/runtime/contract_replies.py	django_response	function	public		The reply as an `HttpResponse`, recorded in the request's holder so the outgoing check knows it.
+sym	python/django/src/seampact/django/runtime/contract_replies.py	logger	function	public	2	
+sym	python/django/src/seampact/django/runtime/contract_replies.py	refusal_response	function	public		
+sym	python/django/src/seampact/django/runtime/contract_replies.py	report_unexpected	function	public	2	
+sym	python/django/src/seampact/django/runtime/contract_replies.py	role_answer	function	public		
+sym	python/django/src/seampact/django/runtime/contract_replies.py	role_or_status_code	function	public		The code the operation declares for the role, else its single code of that status; None when it has neither.
+sym	python/django/src/seampact/django/runtime/contract_replies.py	unexpected_response	function	public		
+file	python/django/src/seampact/django/runtime/error_handlers.py	The exceptions behind replies the boundary does not see raised (ADR 0027 "Exceptions on contract routes"): at boot
+sym	python/django/src/seampact/django/runtime/error_handlers.py	_DEFAULTS	variable	protected		
+sym	python/django/src/seampact/django/runtime/error_handlers.py	_RECEIVER_UID	variable	protected		
+sym	python/django/src/seampact/django/runtime/error_handlers.py	_SERVER_ERROR_HANDLER	variable	protected		
+sym	python/django/src/seampact/django/runtime/error_handlers.py	_WRAPPED_MARK	variable	protected		
+sym	python/django/src/seampact/django/runtime/error_handlers.py	_is_wrapped	function	protected	4	
+sym	python/django/src/seampact/django/runtime/error_handlers.py	_record_signalled_exception	function	protected	2	
+sym	python/django/src/seampact/django/runtime/error_handlers.py	_recording	function	protected	2	
+sym	python/django/src/seampact/django/runtime/error_handlers.py	_recording_server_error	function	protected	2	
+sym	python/django/src/seampact/django/runtime/error_handlers.py	_root_urlconf	function	protected	3	
+sym	python/django/src/seampact/django/runtime/error_handlers.py	unwrapped_error_handlers	function	public		The root URLconf's handlers that carry no wrapper.
+sym	python/django/src/seampact/django/runtime/error_handlers.py	wrap_error_handlers	function	public		Wraps the root URLconf's handlers once per process and connects the receiver; idempotent.
+file	python/django/src/seampact/django/runtime/handler_factories.py	The handler factories of an api (ADR 0027 "Settings"): `settings.SEAMPACT["<api>"]["handlers"]` names, per
+sym	python/django/src/seampact/django/runtime/handler_factories.py	HandlersMismatchError	class	public		A handler factory built an object without the methods of the resource's protocol.
+sym	python/django/src/seampact/django/runtime/handler_factories.py	built_handlers	function	public		What the factory of `resource` builds for this request.
+file	python/django/src/seampact/django/runtime/idempotency_records.py	Idempotency on Django (ADR 0012 "Target obligations"): the store the api's configuration builds, the claim a
+sym	python/django/src/seampact/django/runtime/idempotency_records.py	ReplayedReplyError	class	public		The stored reply of an earlier request with the same key: the view raises it so its handler never runs, and
+sym	python/django/src/seampact/django/runtime/idempotency_records.py	_abandoned	function	protected	3	
+sym	python/django/src/seampact/django/runtime/idempotency_records.py	_report	function	protected	4	
+sym	python/django/src/seampact/django/runtime/idempotency_records.py	_taken_claim	function	protected	3	
+sym	python/django/src/seampact/django/runtime/idempotency_records.py	abandon_claim	function	public		Releases the held record of a request that failed before its reply.
+sym	python/django/src/seampact/django/runtime/idempotency_records.py	claim_idempotency	function	public		Claims the request's key before the handler runs; the boundary settles the claim with the reply.
+sym	python/django/src/seampact/django/runtime/idempotency_records.py	settle_claim	function	public		Completes the held record with the reply that goes out, or abandons it when the reply is a stream, whose body
+file	python/django/src/seampact/django/runtime/request_state.py	The per-request state of a boundary (ADR 0027 "Sync and async"): one mutable holder per api that step 1 sets on
+sym	python/django/src/seampact/django/runtime/request_state.py	BoundaryState	class	public		
+sym	python/django/src/seampact/django/runtime/request_state.py	HeldClaim	class	public		The idempotency record a request holds, and the store that settles it once the reply is known.
+sym	python/django/src/seampact/django/runtime/request_state.py	_HOLDERS_ATTRIBUTE	variable	protected		
+sym	python/django/src/seampact/django/runtime/request_state.py	_holders	function	protected	5	
+sym	python/django/src/seampact/django/runtime/request_state.py	attach	function	public		
+sym	python/django/src/seampact/django/runtime/request_state.py	matched_by_a_boundary	function	public		Whether step 1 of some api's boundary matched the request, so that boundary checks its reply.
+sym	python/django/src/seampact/django/runtime/request_state.py	raw_headers	function	public		The request's headers in the server's latin-1 text, as the access steps read them.
+sym	python/django/src/seampact/django/runtime/request_state.py	record_exception	function	public		Keeps the first exception behind a reply, for every api whose boundary admitted the request.
+sym	python/django/src/seampact/django/runtime/request_state.py	state_of	function	public		

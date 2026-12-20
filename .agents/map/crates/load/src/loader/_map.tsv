@@ -1,0 +1,90 @@
+dir	crates/load/src/loader		
+file	crates/load/src/loader/api.rs	One api: its base, its layers in apply order, what each layer sees, and the merge.
+sym	crates/load/src/loader/api.rs	ApiLayers	struct	private		The layers of one api and the packs each list reached.
+sym	crates/load/src/loader/api.rs	Loader.base_of	method	private	2	The base an api extends, read as a `base` layer.
+sym	crates/load/src/loader/api.rs	Loader.closure_names	method	private	3	
+sym	crates/load/src/loader/api.rs	Loader.declares_visibly	method	private	2	Whether one of the declaring layers is the layer itself or one it sees.
+sym	crates/load/src/loader/api.rs	Loader.declaring_layers	method	private	2	
+sym	crates/load/src/loader/api.rs	Loader.finish_layers	method	private	2	Finishes each layer once its visible layers are finished: schema files reached by `$ref`.
+sym	crates/load/src/loader/api.rs	Loader.load_api	method	pub(super)		
+sym	crates/load/src/loader/api.rs	Loader.merge_api	method	private	2	Merges the layers, and gives the api's own table (ADR 0004 section 11), keyed exactly as its origins serialise.
+sym	crates/load/src/loader/api.rs	Loader.pack_closure	method	private	2	The packs a pack builds on, itself first, charged one unit each.
+sym	crates/load/src/loader/api.rs	Loader.pack_layer_of_key	method	private	2	
+sym	crates/load/src/loader/api.rs	Loader.report_base_extends	method	private	2	
+sym	crates/load/src/loader/api.rs	Loader.report_invisible_names	method	private	2	Names a layer uses but only a layer it does not build on declares.
+sym	crates/load/src/loader/api.rs	Loader.report_not_visible	method	private	2	
+sym	crates/load/src/loader/api.rs	Loader.visibility_of	method	private	2	Layer names clash: the layer id is the pack name, so two packs of one name are one layer.
+sym	crates/load/src/loader/api.rs	Loader.with_closure	method	private	3	`[layer, ...the layers of the packs' closure]`.
+sym	crates/load/src/loader/api.rs	Visibility	typedef	private		Per layer, the layers whose names it may resolve, itself included, sorted.
+sym	crates/load/src/loader/api.rs	sort_layers	function	private	5	`Array.prototype.sort` on layer ids: by UTF-16 code units, stable.
+file	crates/load/src/loader/builds.rs	The layer builds of one load, held once and named by handle.
+sym	crates/load/src/loader/builds.rs	BuildId	struct	pub(super)		A layer build of the load.
+sym	crates/load/src/loader/builds.rs	Builds	struct	pub(super)		Every layer build of a load.
+sym	crates/load/src/loader/builds.rs	Builds.get	method	pub(super)		
+sym	crates/load/src/loader/builds.rs	Builds.push	method	pub(super)		
+sym	crates/load/src/loader/builds.rs	Builds.restore	method	pub(super)		
+sym	crates/load/src/loader/builds.rs	Builds.take	method	pub(super)		
+sym	crates/load/src/loader/builds.rs	api_layer_of	function	pub(super)		The layer of a build that belongs to an api; the workspace entry belongs to none.
+sym	crates/load/src/loader/builds.rs	root_site_of	function	pub(super)	2	The root node of the layer's file, or its start.
+sym	crates/load/src/loader/builds.rs	site_in	function	pub(super)		Where `pointer` of the layer is written, or the start of its file when it is not located: the TypeScript `build.locs.get(pointer) ??
+file	crates/load/src/loader/entry.rs	The entry file's layer and the layer builds every file is read into once.
+sym	crates/load/src/loader/entry.rs	Loader.entry_layer	method	pub(super)		The entry file, read as a workspace file when it holds `workspace:` and as an api file otherwise.
+sym	crates/load/src/loader/entry.rs	Loader.layer	method	pub(super)	10	The build of a file as one layer, expanded on first use.
+sym	crates/load/src/loader/entry.rs	Loader.parse_as	method	pub(super)		Parses a file as part of `layer`: what parsing finds (P1 to P5, P9, syntax) is that layer's.
+file	crates/load/src/loader/package.rs	Finding a pack in an installed package: the `node_modules` walk from the workspace root upward (ADR 0008).
+sym	crates/load/src/loader/package.rs	Loader.package_text	method	private	2	The normalised text of a file the store read, `None` when it has none.
+sym	crates/load/src/loader/package.rs	Loader.read_package	method	private	2	One candidate directory of the walk.
+sym	crates/load/src/loader/package.rs	Loader.refuse_package_name	method	private	3	
+sym	crates/load/src/loader/package.rs	Loader.resolve_package	method	pub(super)		Walks `node_modules` from the workspace root upward with the reader.
+sym	crates/load/src/loader/package.rs	NODE_MODULES	constant	private		
+sym	crates/load/src/loader/package.rs	PACKAGE_MANIFEST	constant	private		
+sym	crates/load/src/loader/package.rs	PACKAGE_MAX_NESTING	constant	private		The nesting of a `package.json` past which it is refused instead of parsed: `JSON.parse` has no limit short of the stack, and the recursi...
+sym	crates/load/src/loader/package.rs	PACKAGE_NAME_MAX	constant	private		
+sym	crates/load/src/loader/package.rs	PACK_ROLE	constant	private		
+sym	crates/load/src/loader/package.rs	PackageFound	struct	pub(super)		A pack package the walk found.
+sym	crates/load/src/loader/package.rs	PackageStep	enum	private	14	What one candidate directory of the walk gave.
+sym	crates/load/src/loader/package.rs	is_name_segment	function	private	3	`[a-z0-9-][a-z0-9-._]*`.
+sym	crates/load/src/loader/package.rs	is_package_name	function	pub(super)		Whether `name` is a package name npm's grammar accepts for a new package.
+sym	crates/load/src/loader/package.rs	is_package_start	function	private	3	
+file	crates/load/src/loader/packs.rs	The packs of a layer: the `packs` list, the packs each one extends, and one pack file read as a layer named by its manifest.
+sym	crates/load/src/loader/packs.rs	ExtendsRef	struct	pub(super)		A pack another pack, or a layer, names in `extends` or `packs`.
+sym	crates/load/src/loader/packs.rs	Loader.apply_list	method	pub(super)		The packs a layer's `packs` list names, each visited with the packs it extends.
+sym	crates/load/src/loader/packs.rs	Loader.check_against_package	method	private	2	
+sym	crates/load/src/loader/packs.rs	Loader.check_manifest	method	private	2	Reports what the manifest lacks or contradicts, and gives the packs it extends.
+sym	crates/load/src/loader/packs.rs	Loader.find_pack	method	pub(super)		Keyed by the file that wrote the reference: the same text resolves against that file.
+sym	crates/load/src/loader/packs.rs	Loader.load_pack	method	pub(super)	3	Loads the pack `reference` names from `from`: a path, or a package name found in `node_modules`.
+sym	crates/load/src/loader/packs.rs	Loader.manifest_extends	method	private	2	
+sym	crates/load/src/loader/packs.rs	Loader.pack_layer_id	method	private	3	A pack's layer id, `pack:<name>`, built here only.
+sym	crates/load/src/loader/packs.rs	Loader.pack_source	method	private	2	
+sym	crates/load/src/loader/packs.rs	Loader.read_pack	method	private	2	A pack is named by its manifest once its includes are resolved, as the entry file is read: it is parsed and expanded under a provisional ...
+sym	crates/load/src/loader/packs.rs	Loader.refuse_pack	method	private	4	
+sym	crates/load/src/loader/packs.rs	Loader.register_pack_name	method	private	2	Two packs of one name are one layer: the second is refused.
+sym	crates/load/src/loader/packs.rs	Loader.report_foreign_keys	method	private	2	A pack is data only: every key but the pack's own is refused.
+sym	crates/load/src/loader/packs.rs	Loader.report_pack_cycle	method	private	2	`cycle` is the packs of the stack from the first visit of `pack`.
+sym	crates/load/src/loader/packs.rs	Loader.visit	method	private	2	Visits a pack after the packs it extends, so `state.order` is the apply order.
+sym	crates/load/src/loader/packs.rs	Loader.written_pack_name	method	private	2	The text of `pack.name` when the file writes it as a string, and where.
+sym	crates/load/src/loader/packs.rs	PACK_KEYS	constant	private		The keys a pack may hold (ADR 0002 section 1, table of file kinds).
+sym	crates/load/src/loader/packs.rs	PROVISIONAL_PACK_NAME	constant	private		The name a pack file is read under until its manifest names it; never a layer of a raw tree.
+sym	crates/load/src/loader/packs.rs	PackAttempt	struct	private		What a pack attempt must undo when the pack is refused.
+sym	crates/load/src/loader/packs.rs	PackBuild	struct	pub(super)		A pack loaded as a layer.
+sym	crates/load/src/loader/packs.rs	PackSource	struct	private		Where a pack file is, and the package it came from when it came from one.
+sym	crates/load/src/loader/packs.rs	PackageClaim	struct	private	2	What the package says about its pack: the manifest must agree.
+sym	crates/load/src/loader/packs.rs	provisional_pack	function	private		
+file	crates/load/src/loader/parts.rs	What the loader does with the parts of the load its expander borrows: report, charge, switch the layer, name a file.
+sym	crates/load/src/loader/parts.rs	Loader.budget_exhausted	method	pub(super)		
+sym	crates/load/src/loader/parts.rs	Loader.charge	method	pub(super)	2	Charges `units` to the load's budget; `false` once it is spent.
+sym	crates/load/src/loader/parts.rs	Loader.current_layer	method	pub(super)		
+sym	crates/load/src/loader/parts.rs	Loader.file_path_of	method	pub(super)		The path of the file a span is in: `at.file` of the TypeScript site.
+sym	crates/load/src/loader/parts.rs	Loader.relabel	method	pub(super)	2	
+sym	crates/load/src/loader/parts.rs	Loader.report	method	pub(super)	3	
+sym	crates/load/src/loader/parts.rs	Loader.report_related	method	pub(super)	2	
+sym	crates/load/src/loader/parts.rs	Loader.reported_count	method	pub(super)		How many diagnostics are reported: the `since` of a later relabel.
+sym	crates/load/src/loader/parts.rs	Loader.set_layer	method	pub(super)		
+file	crates/load/src/loader/workspace_mode.rs	A workspace file: the shared file, then each api it names.
+sym	crates/load/src/loader/workspace_mode.rs	Loader.load_listed_api	method	private	2	
+sym	crates/load/src/loader/workspace_mode.rs	Loader.resolve_written	method	pub(super)		
+sym	crates/load/src/loader/workspace_mode.rs	Loader.shared_file	method	private	2	`workspace.shared`: the base every api of the workspace builds on.
+sym	crates/load/src/loader/workspace_mode.rs	Loader.workspace_mode	method	pub(super)		
+sym	crates/load/src/loader/workspace_mode.rs	Loader.written_in	method	pub(super)		ADR 0002 section 2, rule 3: a relative path resolves against the file that wrote it, which is an included file when an `$include` brought...
+sym	crates/load/src/loader/workspace_mode.rs	WrittenIn	struct	pub(super)		Where a path is written: the file that wrote it (an included file when an `$include` brought the key) and the boundary of the layer.
+sym	crates/load/src/loader/workspace_mode.rs	WrittenIn.context	method	pub(super)		

@@ -1,0 +1,41 @@
+dir	docs/adr/0021-front-query-targets		
+file	docs/adr/0021-front-query-targets/01-the-client-link.md	codegen-react needs a client link of style fetch, which codegen-fetch provides (ADR 0009 "The provider seam").
+doc	docs/adr/0021-front-query-targets/01-the-client-link.md	###	The client link		codegen-fetch codegen-react generate
+file	docs/adr/0021-front-query-targets/02-the-shared-query-plan-and.md	
+doc	docs/adr/0021-front-query-targets/02-the-shared-query-plan-and.md	###	The shared query plan and front runtime		codegen-core
+file	docs/adr/0021-front-query-targets/03-the-generated-api.md	Per api, two modules, re-exported by the api's index.ts (ADR 0007 section 7):
+doc	docs/adr/0021-front-query-targets/03-the-generated-api.md	###	The generated API		
+file	docs/adr/0021-front-query-targets/04-keys.md	A query's key is [<api>, { resource: <type> }, "<op>", request], or [<api>, "<op>", request] for an operation without a resource; the req...
+doc	docs/adr/0021-front-query-targets/04-keys.md	###	Keys		
+file	docs/adr/0021-front-query-targets/05-data-and-errors.md	The data of a query is the client's success result with its headers turned from a Headers object into a plain record of lowercase names.
+doc	docs/adr/0021-front-query-targets/05-data-and-errors.md	###	Data and errors		
+file	docs/adr/0021-front-query-targets/06-invalidation-and-freshness.md	A mutation's success invalidates keys.resource(<its resource type>) before it runs the caller's onSuccess; an operation without a resourc...
+doc	docs/adr/0021-front-query-targets/06-invalidation-and-freshness.md	###	Invalidation and freshness		
+file	docs/adr/0021-front-query-targets/07-paged-lists.md	The infinite query starts from the request's own position, and its next page's request sets the paging style's position role (cursor, aft...
+doc	docs/adr/0021-front-query-targets/07-paged-lists.md	###	Paged lists		generate
+file	docs/adr/0021-front-query-targets/08-abort-timeouts-and-idempotency.md	The library's abort signal reaches the client's CallOptions.signal, so with TanStack Query an unmounted query cancels its request.
+doc	docs/adr/0021-front-query-targets/08-abort-timeouts-and-idempotency.md	###	Abort, timeouts and idempotency		
+file	docs/adr/0021-front-query-targets/09-swr.md	query: swr renders the same plan in SWR's idiom: use<Op>(request | null, config?) over useSWR, with null for a conditional fetch; use<Op>...
+doc	docs/adr/0021-front-query-targets/09-swr.md	###	SWR		
+file	docs/adr/0021-front-query-targets/10-rtk-query.md	query: rtk generates create<Api>Api(client, { reducerPath?
+doc	docs/adr/0021-front-query-targets/10-rtk-query.md	###	RTK Query		hooks
+file	docs/adr/0021-front-query-targets/11-plain-fetch.md	query: fetch uses no query library: the hooks are built on React's useState and useEffect alone.
+doc	docs/adr/0021-front-query-targets/11-plain-fetch.md	###	Plain fetch		
+file	docs/adr/0021-front-query-targets/12-server-components.md	hooks.ts, and the RTK module when it has hooks, start with "use client", so a Next.js App Router app imports them from client components;...
+doc	docs/adr/0021-front-query-targets/12-server-components.md	###	Server components		
+file	docs/adr/0021-front-query-targets/13-vue.md	
+doc	docs/adr/0021-front-query-targets/13-vue.md	###	Vue		codegen-vue
+file	docs/adr/0021-front-query-targets/14-angular.md	
+doc	docs/adr/0021-front-query-targets/14-angular.md	###	Angular		codegen-angular
+file	docs/adr/0021-front-query-targets/15-msw.md	
+doc	docs/adr/0021-front-query-targets/15-msw.md	###	MSW		codegen-msw
+file	docs/adr/0021-front-query-targets/16-options-artefacts-and-their-defaults.md	An unknown option key or value is refused by name (options.unknown, options.<key>.invalid), as codegen-fetch does; a missing query is opt...
+doc	docs/adr/0021-front-query-targets/16-options-artefacts-and-their-defaults.md	###	Options, artefacts and their defaults		codegen-fetch
+file	docs/adr/0021-front-query-targets/17-matrix-and-dependencies.md	The compatibility matrix gains the client link with its style fetch, provided by codegen-fetch, and for codegen-react React 19, @tanstack...
+doc	docs/adr/0021-front-query-targets/17-matrix-and-dependencies.md	###	Matrix and dependencies		codegen-fetch codegen-react
+file	docs/adr/0021-front-query-targets/18-refused-by-name-or-waiting.md	Refused by name: a missing or mismatched client link; an operation the client leaves out; errors: data with a throw-style client; a throw...
+doc	docs/adr/0021-front-query-targets/18-refused-by-name-or-waiting.md	###	Refused by name or waiting		
+file	docs/adr/0021-front-query-targets/19-the-end-to-end-proof.md	
+doc	docs/adr/0021-front-query-targets/19-the-end-to-end-proof.md	###	The end-to-end proof and the consumer harness		
+file	docs/adr/0021-front-query-targets/20-delivery.md	- PR 1, the seam the other front lanes wait on: the client link kind and descriptor, codegen-fetch providing it, the overlay chain of any...
+doc	docs/adr/0021-front-query-targets/20-delivery.md	###	Delivery		codegen-fetch codegen-react

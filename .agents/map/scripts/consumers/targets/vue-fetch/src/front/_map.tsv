@@ -1,0 +1,8 @@
+dir	scripts/consumers/targets/vue-fetch/src/front		
+file	scripts/consumers/targets/vue-fetch/src/front/app.mts	The vue-fetch consumer's app: the channel's tasks through the generated plain fetch composables over the generated fetch client, with a "...
+sym	scripts/consumers/targets/vue-fetch/src/front/app.mts	CreateTask	constant	export		
+sym	scripts/consumers/targets/vue-fetch/src/front/app.mts	GENERAL_CHANNEL_ID	constant	export		
+sym	scripts/consumers/targets/vue-fetch/src/front/app.mts	TaskList	constant	export		
+sym	scripts/consumers/targets/vue-fetch/src/front/app.mts	tasksComposablesFor	function	export		The composables over a client calling the page's own origin with the user's token.
+file	scripts/consumers/targets/vue-fetch/src/front/main.mts	The app's entry, which `vite build` bundles: the channel's tasks and the form that creates one, with no plugin.
+sym	scripts/consumers/targets/vue-fetch/src/front/main.mts	Tasks	constant	private		

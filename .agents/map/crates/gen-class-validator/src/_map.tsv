@@ -1,0 +1,101 @@
+dir	crates/gen-class-validator/src		The `class-validator` target: decorated DTO classes per s...
+file	crates/gen-class-validator/src/dto_field.rs	The decorated field of a DTO class, and the context a module renders it in.
+sym	crates/gen-class-validator/src/dto_field.rs	CONTRACT	constant	private		The namespace of the copied constraints in the generated code.
+sym	crates/gen-class-validator/src/dto_field.rs	DtoReference	enum	pub		How a module refers to a DTO class.
+sym	crates/gen-class-validator/src/dto_field.rs	DtoRenderContext	struct	pub		How a module refers to a DTO class and records the library names its decorators use, so it imports them, and which rules it renders.
+sym	crates/gen-class-validator/src/dto_field.rs	DtoRenderContext.import_lines	method	pub		The import lines of the library names the module used.
+sym	crates/gen-class-validator/src/dto_field.rs	DtoRenderContext.new	method	pub		A context for a module that refers to DTO classes as `reference` says.
+sym	crates/gen-class-validator/src/dto_field.rs	DtoRenderContext.refer_to_dto	method	pub		The text that names the DTO class of the validator `validator_export_name`.
+sym	crates/gen-class-validator/src/dto_field.rs	DtoRenderContext.transformer	method	pub	2	Records that the module uses `name` of class-transformer and names it.
+sym	crates/gen-class-validator/src/dto_field.rs	DtoRenderContext.uses_input_dtos	method	pub	4	Whether the module referred to a DTO class through the input namespace.
+sym	crates/gen-class-validator/src/dto_field.rs	DtoRenderContext.validator	method	pub	3	Records that the module uses `name` of class-validator and names it.
+sym	crates/gen-class-validator/src/dto_field.rs	base_decorator	function	private		The class-validator decorator that checks a scalar's base type, and its options.
+sym	crates/gen-class-validator/src/dto_field.rs	base_name	function	private	2	The base as the plan names it in a check.
+sym	crates/gen-class-validator/src/dto_field.rs	base_type	function	private		
+sym	crates/gen-class-validator/src/dto_field.rs	field_declaration	function	pub		A decorated class field.
+sym	crates/gen-class-validator/src/dto_field.rs	format_name	function	private	2	The format as the plan names it in a check.
+sym	crates/gen-class-validator/src/dto_field.rs	item_check	function	private	2	
+sym	crates/gen-class-validator/src/dto_field.rs	item_decorators	function	private	2	
+sym	crates/gen-class-validator/src/dto_field.rs	json_text_list	function	pub	3	The JSON text of a list of strings, as `JSON.stringify` writes it.
+sym	crates/gen-class-validator/src/dto_field.rs	message_option	function	private	6	
+sym	crates/gen-class-validator/src/dto_field.rs	native_check_decorator	function	private	2	
+sym	crates/gen-class-validator/src/dto_field.rs	nested_dto_declaration	function	pub		A member that holds a nested DTO class.
+sym	crates/gen-class-validator/src/dto_field.rs	nested_dto_decorators	function	private	3	
+sym	crates/gen-class-validator/src/dto_field.rs	open_type_presence	function	private	2	
+sym	crates/gen-class-validator/src/dto_field.rs	refused_plan_reached	function	private	4	
+sym	crates/gen-class-validator/src/dto_field.rs	scalar_check_decorator	function	private	2	
+sym	crates/gen-class-validator/src/dto_field.rs	scalar_decorators	function	private	2	
+sym	crates/gen-class-validator/src/dto_field.rs	type_decorators	function	private	2	
+sym	crates/gen-class-validator/src/dto_field.rs	type_text	function	private	2	
+file	crates/gen-class-validator/src/dto_module.rs	The DTO classes of the schemas planned in one direction, in the plan's dependency order.
+sym	crates/gen-class-validator/src/dto_module.rs	DtoModuleSource	struct	pub		A module's declarations, what it imports beside the libraries, and the library import lines.
+sym	crates/gen-class-validator/src/dto_module.rs	class_declaration	function	pub	2	A class with `members`, one blank line apart.
+sym	crates/gen-class-validator/src/dto_module.rs	direction_policy	function	private		The adapter of each direction refuses or strips unknown keys through its validation options, for every DTO.
+sym	crates/gen-class-validator/src/dto_module.rs	dto_module_source	function	pub		The module source of the DTO classes of one direction.
+file	crates/gen-class-validator/src/dto_refusals.rs	The forms a DTO class cannot hold, beyond those every validators target refuses: a member named after a member of `Object.prototype` (cla...
+sym	crates/gen-class-validator/src/dto_refusals.rs	refuse_dto_forms	function	pub		The refusals of every member name and list of lists the DTO classes of `ir` would write.
+sym	crates/gen-class-validator/src/dto_refusals.rs	refuse_lists_of_lists	function	private	5	
+sym	crates/gen-class-validator/src/dto_refusals.rs	refuse_member_name	function	private	4	
+sym	crates/gen-class-validator/src/dto_refusals.rs	refuse_params	function	private	4	
+file	crates/gen-class-validator/src/generate.rs	The files of the `class-validator` target: the DTO classes and schema adapters of each direction, the request DTO and adapter of each ope...
+sym	crates/gen-class-validator/src/generate.rs	DIRECTIONS	constant	private		The directions the target writes, in the order it writes them.
+sym	crates/gen-class-validator/src/generate.rs	PlannedModule	struct	private		A module with what it declares and the library imports it starts with.
+sym	crates/gen-class-validator/src/generate.rs	generate_validators	function	pub		Writes the DTOs, adapters and runtime of the api, or nothing when the artefact is off.
+sym	crates/gen-class-validator/src/generate.rs	index_file	function	private	2	The api index: each DTO and schema module under its direction's namespace, the operation input flat.
+sym	crates/gen-class-validator/src/generate.rs	refused_without_repeats	function	private	3	
+file	crates/gen-class-validator/src/layout.rs	The names the class-validator target writes beside the shared validators layout: the DTO modules, the copied runtime modules and the clas...
+sym	crates/gen-class-validator/src/layout.rs	ADAPTER_IMPORT	constant	pub		The Standard Schema adapter module of the copied runtime.
+sym	crates/gen-class-validator/src/layout.rs	CLASS_VALIDATOR_STYLE	constant	pub		The style of the `validators` link: every export is a Standard Schema adapter over a DTO class, beside the DTO modules and the copied run...
+sym	crates/gen-class-validator/src/layout.rs	CONSTRAINTS_IMPORT	constant	pub		The copied runtime modules a generated module imports, each under a namespace no generated name can take: generated exports end in `Dto` ...
+sym	crates/gen-class-validator/src/layout.rs	DTO_SUFFIX	constant	private		
+sym	crates/gen-class-validator/src/layout.rs	NamedImport	struct	pub		A module the generated code imports whole, under a namespace.
+sym	crates/gen-class-validator/src/layout.rs	NamedImport.namespace	method	pub	3	The import as a module source lists it.
+sym	crates/gen-class-validator/src/layout.rs	OPERATION_VALIDATOR_SUFFIX	constant	private		
+sym	crates/gen-class-validator/src/layout.rs	VALIDATOR_SUFFIX	constant	private		
+sym	crates/gen-class-validator/src/layout.rs	dto_class_name	function	pub		`TaskSchema` validates through `TaskDto`.
+sym	crates/gen-class-validator/src/layout.rs	dto_module	function	pub		The module of the DTO classes of `direction`.
+sym	crates/gen-class-validator/src/layout.rs	dto_namespace	function	pub		The index namespace of the DTO module of `direction`: the two modules export the same `<TypeName>Dto` names, so the index groups each und...
+sym	crates/gen-class-validator/src/layout.rs	input_dtos_import	function	pub		The input DTO module, imported by the operation input module.
+sym	crates/gen-class-validator/src/layout.rs	request_class_name	function	pub		`GetTaskInputSchema` validates through `GetTaskRequestDto`, its parts through `GetTaskRequest<Part>Dto`; `part` is empty for the whole re...
+sym	crates/gen-class-validator/src/layout.rs	without_suffix	function	private	3	
+file	crates/gen-class-validator/src/lib.rs	The `class-validator` target: decorated DTO classes per schema and direction, a Standard Schema adapter over each, one request DTO and ad...
+sym	crates/gen-class-validator/src/lib.rs	CLASS_VALIDATOR	variable	pub		The `class-validator` target, the instance the registry holds.
+sym	crates/gen-class-validator/src/lib.rs	dto_field	module	private		
+sym	crates/gen-class-validator/src/lib.rs	dto_module	module	private		
+sym	crates/gen-class-validator/src/lib.rs	dto_refusals	module	private		
+sym	crates/gen-class-validator/src/lib.rs	generate	module	private		
+sym	crates/gen-class-validator/src/lib.rs	layout	module	private		
+sym	crates/gen-class-validator/src/lib.rs	library_imports	module	private		
+sym	crates/gen-class-validator/src/lib.rs	operation_input	module	private		
+sym	crates/gen-class-validator/src/lib.rs	runtime_files	module	private		
+sym	crates/gen-class-validator/src/lib.rs	schema_module	module	private		
+sym	crates/gen-class-validator/src/lib.rs	target	module	private	2	
+file	crates/gen-class-validator/src/library_imports.rs	The names a generated module takes from class-validator and class-transformer, recorded as its decorators are rendered, and the import li...
+sym	crates/gen-class-validator/src/library_imports.rs	LibraryImports	struct	pub		The library names one module uses.
+sym	crates/gen-class-validator/src/library_imports.rs	LibraryImports.import_lines	method	pub		The import lines of the names the module used, class-transformer first.
+sym	crates/gen-class-validator/src/library_imports.rs	LibraryImports.transformer	method	pub	4	Records that the module uses `name` of class-transformer and names it.
+sym	crates/gen-class-validator/src/library_imports.rs	LibraryImports.validator	method	pub	4	Records that the module uses `name` of class-validator and names it.
+sym	crates/gen-class-validator/src/library_imports.rs	TRANSFORMER_PACKAGE	constant	private		
+sym	crates/gen-class-validator/src/library_imports.rs	VALIDATOR_PACKAGE	constant	private		
+sym	crates/gen-class-validator/src/library_imports.rs	import_line	function	private	3	
+file	crates/gen-class-validator/src/operation_input.rs	The request DTO of each planned operation, `{ path, query, headers, body }` as the operation declares them, and its input adapter.
+sym	crates/gen-class-validator/src/operation_input.rs	OperationDeclarations	struct	private		The request classes and adapter of one operation.
+sym	crates/gen-class-validator/src/operation_input.rs	RequestPart	enum	private		A part of the request that has its own DTO class.
+sym	crates/gen-class-validator/src/operation_input.rs	RequestPart.class_part	method	private		The part's word in the class name.
+sym	crates/gen-class-validator/src/operation_input.rs	RequestPart.key	method	private		The member of the request class and of the adapter options.
+sym	crates/gen-class-validator/src/operation_input.rs	RequestPart.policy	method	private		The adapter drops undeclared path and header members before validating, and the query refuses them, as the plan's policies say.
+sym	crates/gen-class-validator/src/operation_input.rs	add_part	function	private	4	
+sym	crates/gen-class-validator/src/operation_input.rs	body_member	function	private	2	
+sym	crates/gen-class-validator/src/operation_input.rs	declared_names	function	private	3	
+sym	crates/gen-class-validator/src/operation_input.rs	object_members	function	private	3	
+sym	crates/gen-class-validator/src/operation_input.rs	operation_declarations	function	private	2	
+sym	crates/gen-class-validator/src/operation_input.rs	operation_input_module_source	function	pub		The module source of the request DTOs and input adapters.
+sym	crates/gen-class-validator/src/operation_input.rs	require_unknown_keys	function	private	2	
+file	crates/gen-class-validator/src/runtime_files.rs	The class-validator runtime, copied as is at the root of the generated tree: the contract constraints the decorators lack, the strict val...
+sym	crates/gen-class-validator/src/runtime_files.rs	RUNTIME_SOURCES	constant	private		The runtime modules, by file name in name order, as the package keeps them.
+sym	crates/gen-class-validator/src/runtime_files.rs	validator_runtime_files	function	pub		The files of the copied runtime.
+file	crates/gen-class-validator/src/schema_module.rs	The Standard Schema adapter of each schema planned in one direction, built once at module load over its DTO.
+sym	crates/gen-class-validator/src/schema_module.rs	schema_module_source	function	pub		The module source of the schema adapters of one direction.
+file	crates/gen-class-validator/src/target.rs	The `class-validator` target as the registry holds it: its row of the validators library.
+sym	crates/gen-class-validator/src/target.rs	CLASS_VALIDATOR_LIBRARY	constant	pub(crate)		The `class-validator` row of the validators library.
+sym	crates/gen-class-validator/src/target.rs	PROVIDED	constant	private		The kinds the target provides: the `validators` link, in the `class-validator` style.

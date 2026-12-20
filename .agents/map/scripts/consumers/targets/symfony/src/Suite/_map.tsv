@@ -1,0 +1,77 @@
+dir	scripts/consumers/targets/symfony/src/Suite		
+sub	scripts/consumers/targets/symfony/src/Suite/Rules	
+file	scripts/consumers/targets/symfony/src/Suite/ChannelResolver.php	
+sym	scripts/consumers/targets/symfony/src/Suite/ChannelResolver.php	ChannelResolver	class	public		Resolves a declared channel id to itself and loads its sample channel, the sample user a member of every channel but one, unless the scri...
+sym	scripts/consumers/targets/symfony/src/Suite/ChannelResolver.php	ChannelResolver.resolveScope	method	public		
+sym	scripts/consumers/targets/symfony/src/Suite/ChannelResolver.php	ChannelResolver.scope	method	public	2	
+file	scripts/consumers/targets/symfony/src/Suite/DecisionSubject.php	
+sym	scripts/consumers/targets/symfony/src/Suite/DecisionSubject.php	DecisionSubject	class	public		The subject a decider passes to `isGranted`: the requirement's params and the resolved scopes, which voters read.
+sym	scripts/consumers/targets/symfony/src/Suite/DecisionSubject.php	DecisionSubject.__construct	method	public		
+file	scripts/consumers/targets/symfony/src/Suite/DeviceHook.php	
+sym	scripts/consumers/targets/symfony/src/Suite/DeviceHook.php	DeviceHook	class	public		The `tasksDevices` api's `device` identity double: the paired device's token, accepted as is.
+sym	scripts/consumers/targets/symfony/src/Suite/DeviceHook.php	DeviceHook.authenticate	method	public		
+file	scripts/consumers/targets/symfony/src/Suite/ForbiddenProbeMatcher.php	
+sym	scripts/consumers/targets/symfony/src/Suite/ForbiddenProbeMatcher.php	ForbiddenProbeMatcher	class	public		Matches a request carrying the suite's probe header, so its `access_control` rule denies it a role.
+sym	scripts/consumers/targets/symfony/src/Suite/ForbiddenProbeMatcher.php	ForbiddenProbeMatcher.matches	method	public		
+file	scripts/consumers/targets/symfony/src/Suite/MutatingResponseListener.php	
+sym	scripts/consumers/targets/symfony/src/Suite/MutatingResponseListener.php	MutatingResponseListener	class	public		An app's `kernel.response` listener that rewrites the reply when the suite's header asks it to: in place, or with a new Response object w...
+sym	scripts/consumers/targets/symfony/src/Suite/MutatingResponseListener.php	MutatingResponseListener.__invoke	method	public		
+file	scripts/consumers/targets/symfony/src/Suite/NativeLayersListener.php	
+sym	scripts/consumers/targets/symfony/src/Suite/NativeLayersListener.php	NativeLayersListener	class	public		An app listener after the firewall on the tasks api's identity routes only, found through the generated `seampact.tasks.matcher.identity`...
+sym	scripts/consumers/targets/symfony/src/Suite/NativeLayersListener.php	NativeLayersListener.__construct	method	public		
+sym	scripts/consumers/targets/symfony/src/Suite/NativeLayersListener.php	NativeLayersListener.__invoke	method	public		
+sym	scripts/consumers/targets/symfony/src/Suite/NativeLayersListener.php	NativeLayersListener.retryAfterOf	method	private	2	
+file	scripts/consumers/targets/symfony/src/Suite/OverriddenRightDecider.php	
+sym	scripts/consumers/targets/symfony/src/Suite/OverriddenRightDecider.php	OverriddenRightDecider	class	public		The app's own decider for the overridden right (CHK-091): it records under its own hook name and denies what the script denies, while eve...
+sym	scripts/consumers/targets/symfony/src/Suite/OverriddenRightDecider.php	OverriddenRightDecider.decide	method	public		
+sym	scripts/consumers/targets/symfony/src/Suite/OverriddenRightDecider.php	OverriddenRightDecider.names	method	public		
+file	scripts/consumers/targets/symfony/src/Suite/PagingUnexpectedErrors.php	
+sym	scripts/consumers/targets/symfony/src/Suite/PagingUnexpectedErrors.php	PagingUnexpectedErrors	class	public		Logs each unexpected failure of the paging apis as an app's error reporter would; the log-lines route captures the line.
+sym	scripts/consumers/targets/symfony/src/Suite/PagingUnexpectedErrors.php	PagingUnexpectedErrors.__construct	method	public		
+sym	scripts/consumers/targets/symfony/src/Suite/PagingUnexpectedErrors.php	PagingUnexpectedErrors.onUnexpectedError	method	public		
+file	scripts/consumers/targets/symfony/src/Suite/PagingUserHook.php	
+sym	scripts/consumers/targets/symfony/src/Suite/PagingUserHook.php	PagingUserHook	class	public		The `user` identity's hook double of the `tasksPaging` and `tasksSplitSort` apis: a bearer token of the credentials.
+sym	scripts/consumers/targets/symfony/src/Suite/PagingUserHook.php	PagingUserHook.authenticate	method	public		
+file	scripts/consumers/targets/symfony/src/Suite/PreflightListener.php	
+sym	scripts/consumers/targets/symfony/src/Suite/PreflightListener.php	PreflightListener	class	public		The app's CORS layer, as a CORS bundle would answer a preflight: any origin, before routing.
+sym	scripts/consumers/targets/symfony/src/Suite/PreflightListener.php	PreflightListener.__invoke	method	public		
+file	scripts/consumers/targets/symfony/src/Suite/ScriptedReplyListener.php	
+sym	scripts/consumers/targets/symfony/src/Suite/ScriptedReplyListener.php	ScriptedReplyListener	class	public		The app's own exception listener, at the default priority: it writes the reply a `ScriptedReply` carries.
+sym	scripts/consumers/targets/symfony/src/Suite/ScriptedReplyListener.php	ScriptedReplyListener.__invoke	method	public		
+file	scripts/consumers/targets/symfony/src/Suite/ServiceDecider.php	
+sym	scripts/consumers/targets/symfony/src/Suite/ServiceDecider.php	ServiceDecider	class	public		The decide double of the `tasksService` and `tasksServiceWrites` apis: denies what the script denies, else `callerService` for a service ...
+sym	scripts/consumers/targets/symfony/src/Suite/ServiceDecider.php	ServiceDecider.callerAllowed	method	private	2	
+sym	scripts/consumers/targets/symfony/src/Suite/ServiceDecider.php	ServiceDecider.decide	method	public	2	
+sym	scripts/consumers/targets/symfony/src/Suite/ServiceDecider.php	ServiceDecider.names	method	public		
+file	scripts/consumers/targets/symfony/src/Suite/ServiceHook.php	
+sym	scripts/consumers/targets/symfony/src/Suite/ServiceHook.php	ServiceHook	class	public		The `service` identity double of the `tasksService` and `tasksServiceWrites` apis: one of the fixed service JWTs, accepted as is.
+sym	scripts/consumers/targets/symfony/src/Suite/ServiceHook.php	ServiceHook.authenticate	method	public		
+file	scripts/consumers/targets/symfony/src/Suite/StripeHook.php	
+sym	scripts/consumers/targets/symfony/src/Suite/StripeHook.php	StripeHook	class	public		The `stripe` identity's hook: the shared suite check verifies the signature over the raw body.
+sym	scripts/consumers/targets/symfony/src/Suite/StripeHook.php	StripeHook.authenticate	method	public		
+file	scripts/consumers/targets/symfony/src/Suite/SuiteLogger.php	
+sym	scripts/consumers/targets/symfony/src/Suite/SuiteLogger.php	SuiteLogger	class	public		The app's logger: each line goes to the suite's log-lines route, as an app's log handler would write it.
+sym	scripts/consumers/targets/symfony/src/Suite/SuiteLogger.php	SuiteLogger.log	method	public	2	
+file	scripts/consumers/targets/symfony/src/Suite/SuiteVoter.php	
+sym	scripts/consumers/targets/symfony/src/Suite/SuiteVoter.php	SuiteVoter	class	public		The app's voter of the rights the tasks decider asks through `isGranted`: it grants every right, except the one the `X-Suite-Voter-Deny` ...
+sym	scripts/consumers/targets/symfony/src/Suite/SuiteVoter.php	SuiteVoter.__construct	method	public		
+sym	scripts/consumers/targets/symfony/src/Suite/SuiteVoter.php	SuiteVoter.supports	method	protected		
+sym	scripts/consumers/targets/symfony/src/Suite/SuiteVoter.php	SuiteVoter.voteOnAttribute	method	protected		
+file	scripts/consumers/targets/symfony/src/Suite/TasksDecider.php	
+sym	scripts/consumers/targets/symfony/src/Suite/TasksDecider.php	TasksDecider	class	public		The `tasks` and `inputRules` apis' decide double for every right and rule: a right is first asked of the app's voters through `isGranted`...
+sym	scripts/consumers/targets/symfony/src/Suite/TasksDecider.php	TasksDecider.__construct	method	public		
+sym	scripts/consumers/targets/symfony/src/Suite/TasksDecider.php	TasksDecider.decide	method	public	2	
+sym	scripts/consumers/targets/symfony/src/Suite/TasksDecider.php	TasksDecider.isThrottledUser	method	private	2	Only the throttled user's requests are counted; every other caller's bucket is never spent.
+sym	scripts/consumers/targets/symfony/src/Suite/TasksDecider.php	TasksDecider.names	method	public		
+sym	scripts/consumers/targets/symfony/src/Suite/TasksDecider.php	TasksDecider.spent	method	private	3	The limiter allows one request a window, so the throttled user's bucket is spent by its first request at the latest.
+file	scripts/consumers/targets/symfony/src/Suite/TasksUnexpectedErrors.php	
+sym	scripts/consumers/targets/symfony/src/Suite/TasksUnexpectedErrors.php	TasksUnexpectedErrors	class	public		Logs each unexpected failure of every api as an app's error reporter would; the log-lines route captures the line.
+sym	scripts/consumers/targets/symfony/src/Suite/TasksUnexpectedErrors.php	TasksUnexpectedErrors.__construct	method	public		
+sym	scripts/consumers/targets/symfony/src/Suite/TasksUnexpectedErrors.php	TasksUnexpectedErrors.onUnexpectedError	method	public		
+file	scripts/consumers/targets/symfony/src/Suite/UserHook.php	
+sym	scripts/consumers/targets/symfony/src/Suite/UserHook.php	UserHook	class	public		The `user` identity's hook double of the `tasks`, `tasksOptionalAuth`, `tasksAbsoluteUrls`, `tasksResponses` and `inputRules` apis: a bea...
+sym	scripts/consumers/targets/symfony/src/Suite/UserHook.php	UserHook.__construct	method	public		
+sym	scripts/consumers/targets/symfony/src/Suite/UserHook.php	UserHook.authenticate	method	public		
+sym	scripts/consumers/targets/symfony/src/Suite/UserHook.php	UserHook.firewallUserId	method	private	2	The firewall's in-memory suite user is the credentials' user; anyone else, or no one, is unauthenticated.
+sym	scripts/consumers/targets/symfony/src/Suite/UserHook.php	UserHook.principalOf	method	private	2	The principal of the api whose credentials the request presents.
+sym	scripts/consumers/targets/symfony/src/Suite/UserHook.php	UserHook.tokenOf	method	private	2	

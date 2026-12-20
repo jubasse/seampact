@@ -1,0 +1,53 @@
+dir	packages/core/openapi/src/merge		The merged document of a monorepo root: several apis' doc...
+file	packages/core/openapi/src/merge/index.ts	The merged document of a monorepo root: several apis' documents written as one, with each api's `prefix`, the identical elements kept onc...
+file	packages/core/openapi/src/merge/merge-documents.ts	
+sym	packages/core/openapi/src/merge/merge-documents.ts	MergeInput	interface	export		One api a merged document holds, as an app serves or documents it.
+sym	packages/core/openapi/src/merge/merge-documents.ts	MergeOptions	interface	export		
+sym	packages/core/openapi/src/merge/merge-documents.ts	MergeOutcome	alias	export		
+sym	packages/core/openapi/src/merge/merge-documents.ts	buildInputDocument	function	private	2	
+sym	packages/core/openapi/src/merge/merge-documents.ts	inputSelection	function	private	2	
+sym	packages/core/openapi/src/merge/merge-documents.ts	mergeDocuments	function	export		The merged document of several apis, or the refusals that stop it, each naming the apis and the fix.
+sym	packages/core/openapi/src/merge/merge-documents.ts	prefixRefusals	function	private	2	Each prefix names an api of the document and is a component key segment.
+sym	packages/core/openapi/src/merge/merge-documents.ts	refused	function	private	6	
+file	packages/core/openapi/src/merge/merged-document.ts	
+sym	packages/core/openapi/src/merge/merged-document.ts	API_EXTENSION	constant	private		
+sym	packages/core/openapi/src/merge/merged-document.ts	ApiSource	interface	export		One api's document, mapped and prefixed, with what `x-seampact-api` says of the api.
+sym	packages/core/openapi/src/merge/merged-document.ts	Assembly	interface	private		
+sym	packages/core/openapi/src/merge/merged-document.ts	COMPONENT_SECTIONS	constant	private		
+sym	packages/core/openapi/src/merge/merged-document.ts	ClashKind	alias	private		
+sym	packages/core/openapi/src/merge/merged-document.ts	FORMAT_EXTENSION	constant	private		
+sym	packages/core/openapi/src/merge/merged-document.ts	MERGED_ROOT_MEMBERS	constant	private		The root members an api document holds besides its consumer extensions, each merged below.
+sym	packages/core/openapi/src/merge/merged-document.ts	PATH_PARAMETER	constant	private		A path template with its parameter names blanked: two paths of one shape are one path (OAS 3.1).
+sym	packages/core/openapi/src/merge/merged-document.ts	Placed	interface	private		An element placed in the merged document, with the api it came from and how a refusal names it.
+sym	packages/core/openapi/src/merge/merged-document.ts	PlacedOperation	interface	private		A placed operation, with where it answers.
+sym	packages/core/openapi/src/merge/merged-document.ts	apiHeader	function	private	2	An `x-seampact-apis` item: what `x-seampact-api` says of the api, with its version, docs and root consumer extensions, which the merged d...
+sym	packages/core/openapi/src/merge/merged-document.ts	arrayMember	function	private	2	
+sym	packages/core/openapi/src/merge/merged-document.ts	assembleMergedDocument	function	export		
+sym	packages/core/openapi/src/merge/merged-document.ts	clashRefusal	function	private	2	
+sym	packages/core/openapi/src/merge/merged-document.ts	isConsumerExtension	function	private	3	
+sym	packages/core/openapi/src/merge/merged-document.ts	mergedDocument	function	private	2	
+sym	packages/core/openapi/src/merge/merged-document.ts	mergedOperation	function	private	2	
+sym	packages/core/openapi/src/merge/merged-document.ts	mergedPaths	function	private	2	
+sym	packages/core/openapi/src/merge/merged-document.ts	mergedVersion	function	private	2	`info.version` is required: each api's version, by api name.
+sym	packages/core/openapi/src/merge/merged-document.ts	place	function	private	7	The first element under a key stays; an equal one is the same element, except one route of two apis.
+sym	packages/core/openapi/src/merge/merged-document.ts	placeComponents	function	private	2	
+sym	packages/core/openapi/src/merge/merged-document.ts	placeOperations	function	private	2	Each operation carries its format explicitly while placed, so two operations compare by what they say, whichever format their api's docum...
+sym	packages/core/openapi/src/merge/merged-document.ts	placeSource	function	private	2	
+sym	packages/core/openapi/src/merge/merged-document.ts	sortedEntries	function	private	3	
+sym	packages/core/openapi/src/merge/merged-document.ts	sortedValues	function	private	3	
+sym	packages/core/openapi/src/merge/merged-document.ts	stringMember	function	private	5	A string member the api's document always holds; a missing one is a mapping defect, never a key.
+file	packages/core/openapi/src/merge/prefix-document.ts	
+sym	packages/core/openapi/src/merge/prefix-document.ts	COMPONENT_KEY_PATTERN	constant	private		The characters of an OpenAPI component key, which a prefixed key must keep.
+sym	packages/core/openapi/src/merge/prefix-document.ts	SCHEMA_KEY_EXTENSION_MEMBERS	constant	private		The extension members that name a schema component key, with the item member holding the key.
+sym	packages/core/openapi/src/merge/prefix-document.ts	SchemaRenaming	interface	private	2	
+sym	packages/core/openapi/src/merge/prefix-document.ts	isValidPrefix	function	export		
+sym	packages/core/openapi/src/merge/prefix-document.ts	prefixDocument	function	export		A copy of the document with `prefix` applied; the document itself is left as it is.
+sym	packages/core/openapi/src/merge/prefix-document.ts	prefixOperation	function	private	2	
+sym	packages/core/openapi/src/merge/prefix-document.ts	prefixedComponents	function	private	2	
+sym	packages/core/openapi/src/merge/prefix-document.ts	prefixedDiscriminator	function	private	2	Without a `mapping`, a discriminator value names a component key (OAS implicit mapping), which the prefix changes: the prefixed discrimin...
+sym	packages/core/openapi/src/merge/prefix-document.ts	prefixedKeys	function	private	2	
+sym	packages/core/openapi/src/merge/prefix-document.ts	prefixedReference	function	private	2	
+sym	packages/core/openapi/src/merge/prefix-document.ts	prefixedSchemaKey	function	private	2	
+sym	packages/core/openapi/src/merge/prefix-document.ts	renamedMember	function	private	2	
+sym	packages/core/openapi/src/merge/prefix-document.ts	withPrefixedKeyMember	function	private	2	
+sym	packages/core/openapi/src/merge/prefix-document.ts	withSchemaReferences	function	private	2	A copy where each `$ref`, discriminator mapping and extension member naming a schema of the document names the prefixed key; any other st...

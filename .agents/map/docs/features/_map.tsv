@@ -1,0 +1,35 @@
+dir	docs/features		
+file	docs/features/check-in-ci.md	Use seampact check in CI to fail the build when the generated code or an OpenAPI document no longer matches the contract.
+doc	docs/features/check-in-ci.md	#	Check in CI		
+doc	docs/features/check-in-ci.md	##	Try it locally		
+doc	docs/features/check-in-ci.md	##	Run it in GitHub Actions		
+doc	docs/features/check-in-ci.md	##	Set the levels		
+doc	docs/features/check-in-ci.md	##	Next		
+file	docs/features/commands-per-stack.md	Every page of this guide writes seampact <command>.
+doc	docs/features/commands-per-stack.md	#	Commands per stack		bundle generate
+file	docs/features/convention-packs.md	Use a pack to reuse conventions: a response format, a paging style, or rules for rights.
+doc	docs/features/convention-packs.md	#	Convention packs		pack-api-platform pack-crud-rights pack-hal pack-jsonapi pack-laravel pack-spring
+doc	docs/features/convention-packs.md	##	What each pack brings		pack-api-platform pack-crud-rights pack-hal pack-jsonapi pack-laravel pack-spring
+doc	docs/features/convention-packs.md	##	Your own pack		
+doc	docs/features/convention-packs.md	##	The packs in full		
+doc	docs/features/convention-packs.md	##	Next		
+file	docs/features/diff.md	Use seampact diff to see what a contract edit breaks before you ship it.
+doc	docs/features/diff.md	#	Diff a contract change		
+doc	docs/features/diff.md	##	Next		
+file	docs/features/editor-support.md	Use editor schemas to get completion and checks on contract keys and on the names you declare, as you type in VS Code, or any editor with...
+doc	docs/features/editor-support.md	#	Editor support		
+doc	docs/features/editor-support.md	##	Next		
+file	docs/features/lint.md	Lint reads your contract and warns about things that compile but look wrong.
+doc	docs/features/lint.md	#	Lint		
+doc	docs/features/lint.md	##	The rules		
+doc	docs/features/lint.md	##	Change a rule level		
+doc	docs/features/lint.md	##	Allow one case		
+doc	docs/features/lint.md	##	Your own rules		
+doc	docs/features/lint.md	##	Next		
+file	docs/features/sharing-contracts.md	Use this page to share one contract with several repositories.
+doc	docs/features/sharing-contracts.md	#	Sharing a contract between repositories		bundle codegen-fetch codegen-ts generate
+doc	docs/features/sharing-contracts.md	##	Repository layouts		
+doc	docs/features/sharing-contracts.md	##	One repository per app		codegen-ts generate
+doc	docs/features/sharing-contracts.md	##	A contract of your own, and one from another repository		codegen-fetch codegen-ts
+doc	docs/features/sharing-contracts.md	##	Good to know		
+doc	docs/features/sharing-contracts.md	##	Next		

@@ -1,0 +1,48 @@
+dir	scripts/release/php		Release scripts of the PHP mirrors: the mirror commits of...
+file	scripts/release/php/README.md	Release scripts of the PHP mirrors: the mirror commits of the splits, their idempotent push, and the load check of a package installed al...
+file	scripts/release/php/installed-types-load.php	The proof that a Composer package installed alone works: every class, interface and enum under its psr-4 autoload loads from the installe...
+sym	scripts/release/php/installed-types-load.php	installed	variable	public	-	
+sym	scripts/release/php/installed-types-load.php	loaded	variable	public	-	
+file	scripts/release/php/mirror-commits.ts	
+sym	scripts/release/php/mirror-commits.ts	GIT_OBJECT_ID	constant	private		
+sym	scripts/release/php/mirror-commits.ts	LICENSE_PATH	constant	export		
+sym	scripts/release/php/mirror-commits.ts	MIRROR_REF_NAMESPACE	constant	private		
+sym	scripts/release/php/mirror-commits.ts	MirrorCommitsInput	interface	export		
+sym	scripts/release/php/mirror-commits.ts	MirrorManifestEntry	interface	export		
+sym	scripts/release/php/mirror-commits.ts	PACKAGE_NAME	constant	private		
+sym	scripts/release/php/mirror-commits.ts	PINNED_PACKAGE	constant	private		
+sym	scripts/release/php/mirror-commits.ts	PINS_PATH	constant	private		
+sym	scripts/release/php/mirror-commits.ts	RELEASE_AUTHOR_EMAIL	constant	private		
+sym	scripts/release/php/mirror-commits.ts	RELEASE_AUTHOR_NAME	constant	private		
+sym	scripts/release/php/mirror-commits.ts	USAGE	constant	private		
+sym	scripts/release/php/mirror-commits.ts	VENDOR	constant	private		
+sym	scripts/release/php/mirror-commits.ts	bundleProblems	function	export		The bundle directory holds exactly one bundle per mirror of the manifest.
+sym	scripts/release/php/mirror-commits.ts	git	function	export		
+sym	scripts/release/php/mirror-commits.ts	mirrorBundle	constant	export		
+sym	scripts/release/php/mirror-commits.ts	mirrorCommits	function	export		Writes each mirror's bundle into `out` and returns the manifest; refuses a split list it cannot read by name.
+sym	scripts/release/php/mirror-commits.ts	mirrorManifestProblems	function	export		The manifest lists each package of the repository once, as `seampact/<name>` on the mirror `seampact-<name>`, with 40-hex commits and tre...
+sym	scripts/release/php/mirror-commits.ts	mirrorRef	constant	export		
+sym	scripts/release/php/mirror-commits.ts	parsedMirrorManifest	function	export		
+sym	scripts/release/php/mirror-commits.ts	parsedSplits	function	private	2	
+sym	scripts/release/php/mirror-commits.ts	phpPackageNames	function	export		The PHP packages of the repository, as scripts/php-split.sh splits them: every `php/<name>` with a composer.json.
+sym	scripts/release/php/mirror-commits.ts	pinsInSplit	function	private	2	
+sym	scripts/release/php/mirror-commits.ts	releaseCommit	function	private	2	The split's tree with the repository's LICENSE added, and for seampact/ir the release pins in place of the empty ones, committed on the s...
+sym	scripts/release/php/mirror-commits.ts	sourceLicenseBlob	function	private	2	The repository's LICENSE at the source commit: every mirror ships it, though no php/<name> holds a copy.
+sym	scripts/release/php/mirror-commits.ts	splitPackageName	function	private	2	
+file	scripts/release/php/push-mirrors.ts	The idempotent push of the PHP mirrors: exactly the commits of split-php's manifest, read from their bundles and checked against it, then...
+sym	scripts/release/php/push-mirrors.ts	MirrorPushInput	interface	export		
+sym	scripts/release/php/push-mirrors.ts	MirrorPushPlan	interface	export		
+sym	scripts/release/php/push-mirrors.ts	REMOTE_STDERR_MAX_LENGTH	constant	private		A remote's stderr reaches the error; git's own refusals are well under this.
+sym	scripts/release/php/push-mirrors.ts	TOKEN_CREDENTIAL_HELPER	constant	private		Reads the token from the environment when git asks; the empty helper first drops any helper of the machine.
+sym	scripts/release/php/push-mirrors.ts	TOKEN_VARIABLE	constant	private		
+sym	scripts/release/php/push-mirrors.ts	USAGE	constant	private		
+sym	scripts/release/php/push-mirrors.ts	WORK_REMOVAL_RETRIES	constant	private		
+sym	scripts/release/php/push-mirrors.ts	fetchBundles	function	private	2	The bundles hold exactly the listed commits: git checks every object it fetches, so a commit id pins its history.
+sym	scripts/release/php/push-mirrors.ts	holdsLicense	function	private	2	
+sym	scripts/release/php/push-mirrors.ts	keepGitInTheForeground	function	private	2	A fetch may start a detached auto gc that still writes into the work repository while it is removed.
+sym	scripts/release/php/push-mirrors.ts	mirrorPushPlan	function	private	2	
+sym	scripts/release/php/push-mirrors.ts	mirrorRemote	constant	export		
+sym	scripts/release/php/push-mirrors.ts	notTheManifestCommits	constant	private	3	
+sym	scripts/release/php/push-mirrors.ts	pushMirror	function	private	2	
+sym	scripts/release/php/push-mirrors.ts	pushMirrors	function	export		Pushes what the mirrors lack; returns the plan it followed.
+sym	scripts/release/php/push-mirrors.ts	remoteGit	function	private	4	A git command that reaches a mirror, with the token's credential helper when the token is set.

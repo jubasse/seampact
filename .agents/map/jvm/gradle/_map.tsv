@@ -1,0 +1,3 @@
+dir	jvm/gradle		The Gradle wrapper, the version catalog and the dependenc...
+sub	jvm/gradle/wrapper	
+file	jvm/gradle/README.md	The Gradle wrapper, the version catalog and the dependency verification metadata shared by the JVM modules.

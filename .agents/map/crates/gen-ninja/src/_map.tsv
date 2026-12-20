@@ -1,0 +1,60 @@
+dir	crates/gen-ninja/src		The `ninja` target: per api one package holding `schemas....
+file	crates/gen-ninja/src/generate.rs	The ninja target's files for one api (`generator.py`): the schemas, the operation types, the contract, the route helpers, the Django boun...
+sym	crates/gen-ninja/src/generate.rs	BOUNDARY_BASE	constant	private		
+sym	crates/gen-ninja/src/generate.rs	FRAMEWORKS	constant	private		
+sym	crates/gen-ninja/src/generate.rs	NINJA_DOCUMENT	constant	private		
+sym	crates/gen-ninja/src/generate.rs	PACKAGE_TARGET_TITLE	constant	private		
+sym	crates/gen-ninja/src/generate.rs	boundary_file	function	private	2	
+sym	crates/gen-ninja/src/generate.rs	generate_ninja	function	pub(crate)		Writes the files of the entry, sorted by path.
+file	crates/gen-ninja/src/lib.rs	The `ninja` target: per api one package holding `schemas.py`, `operations.py`, `contract.py`, `routes.py` (unless `routeHelpers` is off),...
+sym	crates/gen-ninja/src/lib.rs	generate	module	private	2	
+sym	crates/gen-ninja/src/lib.rs	options	module	private	2	
+sym	crates/gen-ninja/src/lib.rs	placement_module	module	private	2	
+sym	crates/gen-ninja/src/lib.rs	target	module	private	2	
+sym	crates/gen-ninja/src/lib.rs	views_mode	module	private		
+file	crates/gen-ninja/src/options.rs	What a ninja entry asks: the Django targets' shared options, `rules`, `views` and the `nativeDocs` switch, each refusal collected and eac...
+sym	crates/gen-ninja/src/options.rs	NinjaOptions	struct	pub(crate)		The options and artefact switches of one ninja entry.
+sym	crates/gen-ninja/src/options.rs	OWN_OPTION_KEYS	constant	private		
+sym	crates/gen-ninja/src/options.rs	read_options	function	pub(crate)		The entry's options and artefacts; every refusal goes to `refusals`.
+file	crates/gen-ninja/src/placement_module.rs	The `ninja` module of an api's package: `GENERATED_BY`, the api's placement (each contract operation's route below the router's prefix, u...
+sym	crates/gen-ninja/src/placement_module.rs	BIND_DOC	constant	private		
+sym	crates/gen-ninja/src/placement_module.rs	CALL_PREFIX	constant	private		Each operation's handler call and view: no module alias starts so, whatever the operation's name.
+sym	crates/gen-ninja/src/placement_module.rs	CONTRACT_MODULE	constant	private		
+sym	crates/gen-ninja/src/placement_module.rs	DATACLASSES_ALIAS	constant	private		
+sym	crates/gen-ninja/src/placement_module.rs	HANDLER_FACTORIES_DOC	constant	private		
+sym	crates/gen-ninja/src/placement_module.rs	HOOKS_MODULE	constant	private		
+sym	crates/gen-ninja/src/placement_module.rs	HTTP_ALIAS	constant	private		
+sym	crates/gen-ninja/src/placement_module.rs	NINJA_ALIAS	constant	private		
+sym	crates/gen-ninja/src/placement_module.rs	PATHLIB_ALIAS	constant	private		
+sym	crates/gen-ninja/src/placement_module.rs	PlacementInput	struct	pub(crate)		What the placement module reads.
+sym	crates/gen-ninja/src/placement_module.rs	RUNTIME_ALIAS	constant	private		
+sym	crates/gen-ninja/src/placement_module.rs	RUNTIME_MODULE	constant	private		
+sym	crates/gen-ninja/src/placement_module.rs	SCHEMAS_MODULE	constant	private		
+sym	crates/gen-ninja/src/placement_module.rs	VIEW_PREFIX	constant	private		
+sym	crates/gen-ninja/src/placement_module.rs	add_operation	function	private	2	
+sym	crates/gen-ninja/src/placement_module.rs	bind_function	function	private	2	
+sym	crates/gen-ninja/src/placement_module.rs	call_of_runtime	function	private		
+sym	crates/gen-ninja/src/placement_module.rs	handler_call	function	private	2	A sync call narrows the method's result itself: the checkers cannot infer the result union through a generic helper.
+sym	crates/gen-ninja/src/placement_module.rs	input_rules_argument	function	private	2	With `inputRules`, the rules `bind_<api>()` hands to `api_binding`.
+sym	crates/gen-ninja/src/placement_module.rs	input_rules_parameter	function	private	2	With `inputRules`, the keyword `bind_<api>()` takes the app's input rules through.
+sym	crates/gen-ninja/src/placement_module.rs	native_docs_argument	function	private	2	With `nativeDocs`, seampact's operation objects for Ninja's document, read from the generated file.
+sym	crates/gen-ninja/src/placement_module.rs	operation_names	function	private	2	
+sym	crates/gen-ninja/src/placement_module.rs	placement	function	private	5	
+sym	crates/gen-ninja/src/placement_module.rs	placement_module	function	pub(crate)		The `ninja` module of `input`'s api.
+sym	crates/gen-ninja/src/placement_module.rs	route_expression	function	private	2	
+sym	crates/gen-ninja/src/placement_module.rs	router_path	function	private		The route's path below the router's prefix, which with the `URLconf`'s prefix makes `mount`.
+sym	crates/gen-ninja/src/placement_module.rs	runtime	function	private	3	
+sym	crates/gen-ninja/src/placement_module.rs	view	function	private	6	Ninja reads one `str` parameter per placeholder, which it cannot refuse; the view leaves them to the boundary's raw decoding.
+file	crates/gen-ninja/src/target.rs	The `ninja` target as the registry holds it: its framework row over the Python server adapter.
+sym	crates/gen-ninja/src/target.rs	COMPATIBILITY_PACKAGE	constant	pub(crate)		
+sym	crates/gen-ninja/src/target.rs	FRAMEWORK_DOCS_OFF_FIX	constant	private		
+sym	crates/gen-ninja/src/target.rs	NINJA	variable	pub		The `Ninja` target, the instance the registry holds.
+sym	crates/gen-ninja/src/target.rs	NINJA_FRAMEWORK	variable	pub		The `Ninja` framework: its row and the metadata it sets.
+sym	crates/gen-ninja/src/target.rs	NINJA_ID	constant	pub(crate)		The target's id and the distribution of its record in the compatibility data.
+sym	crates/gen-ninja/src/target.rs	NINJA_ROW	constant	private		
+file	crates/gen-ninja/src/views_mode.rs	The target option `views`: plain views, or `async def` views Django runs natively under ASGI.
+sym	crates/gen-ninja/src/views_mode.rs	OPTIONS_VIEWS_INVALID	constant	pub(crate)		The `views` option is not one of the modes.
+sym	crates/gen-ninja/src/views_mode.rs	VIEWS_KEY	constant	pub(crate)		The key of the option.
+sym	crates/gen-ninja/src/views_mode.rs	VIEWS_OPTION	constant	pub(crate)		The `views` option and its words.
+sym	crates/gen-ninja/src/views_mode.rs	ViewsMode	enum	pub(crate)		How the views of the placement run.
+sym	crates/gen-ninja/src/views_mode.rs	ViewsMode.runtime_member	method	pub(crate)		The member of the runtime enum the placement names.

@@ -1,0 +1,218 @@
+dir	packages/core/compiler/src/passes/derive/wire		The derive.wire half (ADR 0006): the derived wire members.
+file	packages/core/compiler/src/passes/derive/wire/api-wire.ts	
+sym	packages/core/compiler/src/passes/derive/wire/api-wire.ts	INT64_WIRES	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/api-wire.ts	OUTPUT_ENUM_FORMS	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/api-wire.ts	URL_FORMS	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/api-wire.ts	deriveWireApiWire	function	export		Writes `api.wire` from the effective conventions.
+sym	packages/core/compiler/src/passes/derive/wire/api-wire.ts	effectiveValue	function	private	4	
+file	packages/core/compiler/src/passes/derive/wire/bodies.ts	
+sym	packages/core/compiler/src/passes/derive/wire/bodies.ts	BodyHeader	interface	private		
+sym	packages/core/compiler/src/passes/derive/wire/bodies.ts	DOWNLOAD	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/bodies.ts	REDIRECT	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/bodies.ts	REDIRECT_STATUSES	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/bodies.ts	URI_REFERENCE_USE	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/bodies.ts	add	function	private	4	
+sym	packages/core/compiler/src/passes/derive/wire/bodies.ts	deriveWireBodyHeaders	function	export		Writes the download and redirect headers of the operation's responses.
+sym	packages/core/compiler/src/passes/derive/wire/bodies.ts	originOf	function	private	3	The response as written, else the route that declares it as its output.
+file	packages/core/compiler/src/passes/derive/wire/body-limit.ts	
+sym	packages/core/compiler/src/passes/derive/wire/body-limit.ts	deriveWireBodyLimit	function	export		Writes the body limit of the route's input.
+file	packages/core/compiler/src/passes/derive/wire/buckets.ts	
+sym	packages/core/compiler/src/passes/derive/wire/buckets.ts	deriveWireBucketLimits	function	export		Warns about each bucket that leaves its limit or its window unset.
+file	packages/core/compiler/src/passes/derive/wire/cache.ts	
+sym	packages/core/compiler/src/passes/derive/wire/cache.ts	CACHE_ETAG	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/cache.ts	CACHE_HEADERS	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/cache.ts	CACHE_SENSITIVE	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/cache.ts	COOKIE_HEADER	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/cache.ts	CallerKind	alias	private		
+sym	packages/core/compiler/src/passes/derive/wire/cache.ts	Directives	alias	private		
+sym	packages/core/compiler/src/passes/derive/wire/cache.ts	GET	constant	private	2	
+sym	packages/core/compiler/src/passes/derive/wire/cache.ts	NEVER	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/cache.ts	NOT_MODIFIED	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/cache.ts	NO_STORE	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/cache.ts	SECOND_MS	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/cache.ts	addSettingFault	function	private	5	An inherited cache reaches every GET route below it: its fault is reported once, naming each route it reaches.
+sym	packages/core/compiler/src/passes/derive/wire/cache.ts	cacheControlOf	function	private	2	The `Cache-Control` value; `shared` adds the shared-cache directives of a public value.
+sym	packages/core/compiler/src/passes/derive/wire/cache.ts	cacheOf	function	private	2	
+sym	packages/core/compiler/src/passes/derive/wire/cache.ts	callerKindsOf	function	private	3	
+sym	packages/core/compiler/src/passes/derive/wire/cache.ts	deriveWireCache	function	export		Writes the operation's `cache`, its ETag headers and 304 response, or the no-store a sensitive field needs.
+sym	packages/core/compiler/src/passes/derive/wire/cache.ts	deriveWireReportSettingFaults	function	export		Reports each fault of an inherited setting once, the routes it reaches first in `related`.
+sym	packages/core/compiler/src/passes/derive/wire/cache.ts	directivesOf	function	private	2	A family is a max-age (`60s`) or a mapping of directives in camel case; durations become milliseconds.
+sym	packages/core/compiler/src/passes/derive/wire/cache.ts	isVersionTag	constant	private		A response of an item versioned by `If-Match` already carries the tag `cache.etag` uses.
+sym	packages/core/compiler/src/passes/derive/wire/cache.ts	noStoreValue	function	private	2	The sensitive value that makes the operation no-store: its first field, else its first value elsewhere unless the convention refuses that...
+sym	packages/core/compiler/src/passes/derive/wire/cache.ts	reportElsewhere	function	private	2	
+sym	packages/core/compiler/src/passes/derive/wire/cache.ts	reportFamily	function	private	3	
+sym	packages/core/compiler/src/passes/derive/wire/cache.ts	reportFreshness	function	private	2	
+sym	packages/core/compiler/src/passes/derive/wire/cache.ts	reportMethod	function	private	2	
+sym	packages/core/compiler/src/passes/derive/wire/cache.ts	reportSensitive	function	private	2	
+sym	packages/core/compiler/src/passes/derive/wire/cache.ts	sensitiveNoStore	function	private	2	
+sym	packages/core/compiler/src/passes/derive/wire/cache.ts	varyOf	function	private	2	The credential headers of the accepted schemes (a query credential varies the URL itself), then `cache.vary`, each name once, compared ca...
+sym	packages/core/compiler/src/passes/derive/wire/cache.ts	writeEntityTag	function	private	2	
+file	packages/core/compiler/src/passes/derive/wire/concurrency.ts	
+sym	packages/core/compiler/src/passes/derive/wire/concurrency.ts	CONCURRENCY	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/concurrency.ts	DERIVE_WIRE_ETAG	constant	export		The entity tag response header of a versioned item and of `cache.etag`.
+sym	packages/core/compiler/src/passes/derive/wire/concurrency.ts	IF_MATCH	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/concurrency.ts	deriveRelayedConcurrency	function	private	2	
+sym	packages/core/compiler/src/passes/derive/wire/concurrency.ts	deriveWireConcurrency	function	export		Writes the version parameter, the `ETag` header of an `If-Match` version, and `concurrency.derivedFrom`.
+sym	packages/core/compiler/src/passes/derive/wire/concurrency.ts	itemSchemaOf	function	private	2	
+sym	packages/core/compiler/src/passes/derive/wire/concurrency.ts	resourceOf	function	private	3	The collection or single declaring the version: the owner of an op, else the route's nearest one.
+sym	packages/core/compiler/src/passes/derive/wire/concurrency.ts	versionParam	function	private	2	The version parameter: typed like `field`, a query one with the wire tree.schemas gives that property.
+sym	packages/core/compiler/src/passes/derive/wire/concurrency.ts	writeItemEntityTag	function	private	2	Under a resource versioned by `If-Match`, every success response carrying its item writes the `ETag`, on the write and on every read of t...
+sym	packages/core/compiler/src/passes/derive/wire/concurrency.ts	writeRelayedEntityTags	function	private	2	Each success response of the relay route carries the `ETag` the same response of the public operation carries.
+file	packages/core/compiler/src/passes/derive/wire/credentials.ts	
+sym	packages/core/compiler/src/passes/derive/wire/credentials.ts	AUTHENTICATE	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/credentials.ts	AUTHORIZATION	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/credentials.ts	deriveWireCredentialPlace	function	export	2	Where a scheme's credential travels as a parameter: a header or a query value; a cookie is none.
+sym	packages/core/compiler/src/passes/derive/wire/credentials.ts	deriveWireCredentials	function	export		Writes the credential and CSRF parameters of the route's access.
+sym	packages/core/compiler/src/passes/derive/wire/credentials.ts	deriveWireSchemeOf	function	export	2	A scheme of the draft by id; access.identity wrote every scheme an access names.
+sym	packages/core/compiler/src/passes/derive/wire/credentials.ts	writeCsrfParam	function	private	2	
+file	packages/core/compiler/src/passes/derive/wire/header-tag.ts	
+sym	packages/core/compiler/src/passes/derive/wire/header-tag.ts	HEADER_TAG	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/header-tag.ts	deriveWireHeaderTag	function	export		Writes the tag header parameter of a route whose whole input is a header-tagged union.
+file	packages/core/compiler/src/passes/derive/wire/idempotency.ts	
+sym	packages/core/compiler/src/passes/derive/wire/idempotency.ts	BOOLEAN_USE	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/idempotency.ts	DeriveWireExemptions	interface	export		Tracks which written exemptions an operation the key reaches inherits.
+sym	packages/core/compiler/src/passes/derive/wire/idempotency.ts	DeriveWireIdempotencyConvention	interface	export		The idempotency convention, read once per api.
+sym	packages/core/compiler/src/passes/derive/wire/idempotency.ts	DeriveWireIdempotencyReading	alias	export		The convention as read: unset, refused (and reported), or its settings.
+sym	packages/core/compiler/src/passes/derive/wire/idempotency.ts	ENFORCEMENTS	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/idempotency.ts	IDEMPOTENCY	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/idempotency.ts	REFUSED	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/idempotency.ts	UNSET	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/idempotency.ts	WrittenExemption	interface	private		
+sym	packages/core/compiler/src/passes/derive/wire/idempotency.ts	conventionOrigin	function	private	2	The pointer of `conventions.idempotency` as written: every member is written in one layer's mapping or another, and the methods default c...
+sym	packages/core/compiler/src/passes/derive/wire/idempotency.ts	deriveWireCheckExemptions	function	export		Reports each written exemption no operation the key reaches inherits.
+sym	packages/core/compiler/src/passes/derive/wire/idempotency.ts	deriveWireIdempotency	function	export		Writes the route's idempotency member, key parameter and replay header.
+sym	packages/core/compiler/src/passes/derive/wire/idempotency.ts	deriveWireIdempotencyConvention	function	export		Reads `conventions.idempotency`, reporting one that misses a member without a default.
+sym	packages/core/compiler/src/passes/derive/wire/idempotency.ts	enforcementOf	function	private	2	`enforce` defaults to `boundary` (ADR 0002 section 13); the authoring schema refuses any other value.
+sym	packages/core/compiler/src/passes/derive/wire/idempotency.ts	keyReaches	function	private	2	
+sym	packages/core/compiler/src/passes/derive/wire/idempotency.ts	reportIncomplete	function	private	2	
+sym	packages/core/compiler/src/passes/derive/wire/idempotency.ts	stringList	function	private	2	
+sym	packages/core/compiler/src/passes/derive/wire/idempotency.ts	textOf	function	private	4	A member left unset reads undefined; one that is no string the authoring schema refuses.
+sym	packages/core/compiler/src/passes/derive/wire/idempotency.ts	writeKey	function	private	2	
+sym	packages/core/compiler/src/passes/derive/wire/idempotency.ts	writtenExemptions	function	private	2	The validate stage admits only `{ exempt: <reason> }` as a node's `idempotency`.
+file	packages/core/compiler/src/passes/derive/wire/identity-headers.ts	
+sym	packages/core/compiler/src/passes/derive/wire/identity-headers.ts	HEADER	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/identity-headers.ts	Use	interface	private		
+sym	packages/core/compiler/src/passes/derive/wire/identity-headers.ts	VERSION_TOKEN	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/identity-headers.ts	applies	constant	private	4	
+sym	packages/core/compiler/src/passes/derive/wire/identity-headers.ts	deriveWireIdentityHeaders	function	export		Writes the identity header parameters, response headers and `deadlineHeader` of the route.
+sym	packages/core/compiler/src/passes/derive/wire/identity-headers.ts	derivedOf	function	private	5	
+sym	packages/core/compiler/src/passes/derive/wire/identity-headers.ts	usesOf	function	private	2	
+sym	packages/core/compiler/src/passes/derive/wire/identity-headers.ts	writeHeader	function	private	2	`authenticated` is false on optional access, where a request may come without a principal.
+sym	packages/core/compiler/src/passes/derive/wire/identity-headers.ts	writeVersionToken	function	private	2	
+file	packages/core/compiler/src/passes/derive/wire/index.ts	The derive.wire half (ADR 0006): the derived wire members.
+file	packages/core/compiler/src/passes/derive/wire/lifecycle.ts	
+sym	packages/core/compiler/src/passes/derive/wire/lifecycle.ts	DEPRECATION	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/lifecycle.ts	DeprecationHeader	interface	private		
+sym	packages/core/compiler/src/passes/derive/wire/lifecycle.ts	deriveWireDeprecation	function	export		Writes the deprecation, sunset and successor `Link` response headers of a deprecated operation.
+sym	packages/core/compiler/src/passes/derive/wire/lifecycle.ts	deriveWireMaturity	function	export		Writes the derived `maturity` of an operation that states none.
+sym	packages/core/compiler/src/passes/derive/wire/lifecycle.ts	textOf	function	private	3	
+file	packages/core/compiler/src/passes/derive/wire/paging.ts	
+sym	packages/core/compiler/src/passes/derive/wire/paging.ts	DEFAULT_PAGE_BASE	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/paging.ts	DESCENDING_PREFIX	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/paging.ts	KEY_PLACEHOLDER	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/paging.ts	NUMBER_QUERY_WIRE	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/paging.ts	PAGING	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/paging.ts	PAIR_SEPARATOR	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/paging.ts	Paged	interface	private		
+sym	packages/core/compiler/src/passes/derive/wire/paging.ts	Role	alias	private		
+sym	packages/core/compiler/src/passes/derive/wire/paging.ts	SORT_DIRECTIONS	constant	private		A sort direction: `asc` or `desc` (grammar section 14); a signed key is descending with its `-` prefix.
+sym	packages/core/compiler/src/passes/derive/wire/paging.ts	alternation	constant	private	3	
+sym	packages/core/compiler/src/passes/derive/wire/paging.ts	deriveWirePaging	function	export		Writes the request parameters of the route's paging style and the headers of its page response.
+sym	packages/core/compiler/src/passes/derive/wire/paging.ts	integerUse	function	private	4	
+sym	packages/core/compiler/src/passes/derive/wire/paging.ts	limitUse	function	private	2	
+sym	packages/core/compiler/src/passes/derive/wire/paging.ts	numberUse	function	private	2	The integer roles with their bounds; undefined for a text role.
+sym	packages/core/compiler/src/passes/derive/wire/paging.ts	oneOfUse	constant	private	4	
+sym	packages/core/compiler/src/passes/derive/wire/paging.ts	optional	function	private	9	
+sym	packages/core/compiler/src/passes/derive/wire/paging.ts	pairSortUse	constant	private	2	
+sym	packages/core/compiler/src/passes/derive/wire/paging.ts	patternUse	function	private	3	
+sym	packages/core/compiler/src/passes/derive/wire/paging.ts	positionUse	function	private	2	
+sym	packages/core/compiler/src/passes/derive/wire/paging.ts	signedSortUse	constant	private	2	The sort values a style accepts, each a string of exactly the declared keys (ADR 0003 section 9 pattern): a signed item is a key or its d...
+sym	packages/core/compiler/src/passes/derive/wire/paging.ts	sortDirectionUse	constant	private	3	
+sym	packages/core/compiler/src/passes/derive/wire/paging.ts	writePageHeaders	function	private	2	
+sym	packages/core/compiler/src/passes/derive/wire/paging.ts	writeRole	function	private	2	
+sym	packages/core/compiler/src/passes/derive/wire/paging.ts	writeSort	function	private	2	No sort parameter on a list that sorts by nothing.
+file	packages/core/compiler/src/passes/derive/wire/params.ts	
+sym	packages/core/compiler/src/passes/derive/wire/params.ts	COLLISION_RULE	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/params.ts	Collision	interface	private		
+sym	packages/core/compiler/src/passes/derive/wire/params.ts	DERIVE_WIRE_LINK	constant	export		The response header of web links (RFC 8288): the paging links and the deprecation successor share it.
+sym	packages/core/compiler/src/passes/derive/wire/params.ts	DERIVE_WIRE_STRING_USE	constant	export		The string type use of a header or query value that declares no schema.
+sym	packages/core/compiler/src/passes/derive/wire/params.ts	DERIVE_WIRE_TEXT_QUERY_WIRE	constant	export		The query wire of a single text value: `name=value`, as a query credential travels.
+sym	packages/core/compiler/src/passes/derive/wire/params.ts	DeriveWireDerived	interface	export		A derived element to write: its name, type, whether it is required, and its derivation record.
+sym	packages/core/compiler/src/passes/derive/wire/params.ts	DeriveWireParamPlace	alias	export		
+sym	packages/core/compiler/src/passes/derive/wire/params.ts	Named	interface	private		
+sym	packages/core/compiler/src/passes/derive/wire/params.ts	SUCCESS_FIRST	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/params.ts	SUCCESS_LAST	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/params.ts	deriveWireAddParam	function	export		Appends a derived request parameter to the operation's `place` list.
+sym	packages/core/compiler/src/passes/derive/wire/params.ts	deriveWireAddResponseHeader	function	export	2	Appends a derived header to one response of the operation.
+sym	packages/core/compiler/src/passes/derive/wire/params.ts	deriveWireAddSuccessHeader	function	export		Appends a derived response header to every success response (2xx) of the operation.
+sym	packages/core/compiler/src/passes/derive/wire/params.ts	deriveWireSuccessResponses	function	export	2	The success responses of the operation tree.nodes wrote, 2xx only: a redirect or a 304 is no success.
+sym	packages/core/compiler/src/passes/derive/wire/params.ts	describe	constant	private	2	
+sym	packages/core/compiler/src/passes/derive/wire/params.ts	lastAuthored	function	private	2	
+sym	packages/core/compiler/src/passes/derive/wire/params.ts	mergedInto	function	private	3	True when the name is already in the list: merged when the same derivation wrote it with the same semantic, type and requirement, else re...
+sym	packages/core/compiler/src/passes/derive/wire/params.ts	relatedOf	function	private	3	The authored origins of both sides but the location, a core default having none.
+sym	packages/core/compiler/src/passes/derive/wire/params.ts	reportCollision	function	private	4	A route that declared the name taken wrote the fault, so it is located there.
+sym	packages/core/compiler/src/passes/derive/wire/params.ts	sameName	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/params.ts	sameOrigin	constant	private	2	
+sym	packages/core/compiler/src/passes/derive/wire/params.ts	sameShape	constant	private	2	Type uses are plain data written by the IR writers, so their JSON text compares them.
+file	packages/core/compiler/src/passes/derive/wire/pass.ts	
+sym	packages/core/compiler/src/passes/derive/wire/pass.ts	deriveWirePass	constant	export		The derive.wire half (ADR 0006 sections 2 and 3): the api's wire conventions (`api.wire`) and the wire members the derivation table gives...
+sym	packages/core/compiler/src/passes/derive/wire/pass.ts	deriveWirePassRun	function	private	2	
+file	packages/core/compiler/src/passes/derive/wire/relayed.ts	
+sym	packages/core/compiler/src/passes/derive/wire/relayed.ts	DeriveWireRelayed	interface	export		The public operation of a relay route, with the api that declares it.
+sym	packages/core/compiler/src/passes/derive/wire/relayed.ts	deriveWireRelayedDerivedFrom	function	export		A copy of a derivation of the public operation, its origins in that api named by `api`.
+sym	packages/core/compiler/src/passes/derive/wire/relayed.ts	deriveWireRelayedOf	function	export		The public operation the route relays, or undefined on a route that relays nothing.
+file	packages/core/compiler/src/passes/derive/wire/report.ts	
+sym	packages/core/compiler/src/passes/derive/wire/report.ts	DeriveWireProblem	interface	export		
+sym	packages/core/compiler/src/passes/derive/wire/report.ts	DeriveWireRelated	interface	export		
+sym	packages/core/compiler/src/passes/derive/wire/report.ts	DeriveWireReporter	interface	export		
+sym	packages/core/compiler/src/passes/derive/wire/report.ts	DeriveWireReporter.error	method	public		
+sym	packages/core/compiler/src/passes/derive/wire/report.ts	DeriveWireReporter.warning	method	public		
+sym	packages/core/compiler/src/passes/derive/wire/report.ts	DeriveWireRule	alias	export		The rules this half reports, each `seampact/derive/<rule>`.
+sym	packages/core/compiler/src/passes/derive/wire/report.ts	deriveWireReporter	function	export		Reports the half's errors and warnings through its context, each located at its pointer.
+sym	packages/core/compiler/src/passes/derive/wire/report.ts	isDiagnosticOrigin	constant	private		
+file	packages/core/compiler/src/passes/derive/wire/routes.ts	
+sym	packages/core/compiler/src/passes/derive/wire/routes.ts	DeriveWireContext	alias	private		
+sym	packages/core/compiler/src/passes/derive/wire/routes.ts	DeriveWireRoute	interface	export		An operation with its node and what every writer of the half reads.
+sym	packages/core/compiler/src/passes/derive/wire/routes.ts	DeriveWireScope	interface	export		What the writers of the half share.
+sym	packages/core/compiler/src/passes/derive/wire/routes.ts	DeriveWireSettingFault	interface	export	2	A fault of an inherited setting, with every route it reaches.
+sym	packages/core/compiler/src/passes/derive/wire/routes.ts	deriveWireAccessOf	function	export		The access access.identity wrote on the operation, a relay route's included; none is an internal error.
+sym	packages/core/compiler/src/passes/derive/wire/routes.ts	deriveWireOriginAt	function	export		The origin of a pointer of the merged raw tree the half read; one without an origin is an internal error.
+sym	packages/core/compiler/src/passes/derive/wire/routes.ts	deriveWireRoutes	function	export		Every operation of the draft with its tree node, in draft order.
+file	packages/core/compiler/src/passes/derive/wire/sensitive.ts	
+sym	packages/core/compiler/src/passes/derive/wire/sensitive.ts	DeriveWireSensitive	interface	export		The first sensitive field of a body, and the first sensitive value elsewhere, in response order.
+sym	packages/core/compiler/src/passes/derive/wire/sensitive.ts	DeriveWireSensitiveValue	interface	export		A sensitive value a response carries, where it is written and how a message names it.
+sym	packages/core/compiler/src/passes/derive/wire/sensitive.ts	Schemas	alias	private		
+sym	packages/core/compiler/src/passes/derive/wire/sensitive.ts	deriveWireSensitive	function	export		The sensitive values the responses of the operation carry.
+sym	packages/core/compiler/src/passes/derive/wire/sensitive.ts	propertyOrigin	function	private	2	
+sym	packages/core/compiler/src/passes/derive/wire/sensitive.ts	schemaOrigin	function	private	2	
+sym	packages/core/compiler/src/passes/derive/wire/sensitive.ts	sensitiveValueOf	function	private	3	
+file	packages/core/compiler/src/passes/derive/wire/test-support.ts	
+sym	packages/core/compiler/src/passes/derive/wire/test-support.ts	DERIVE_WIRE_FIXTURES	constant	export		The directory of this lane's fixtures.
+sym	packages/core/compiler/src/passes/derive/wire/test-support.ts	DeriveWireRelaySources	interface	export		What a relay route copies from: the derived drafts of workspace apis and the IRs of imports, by api name.
+sym	packages/core/compiler/src/passes/derive/wire/test-support.ts	DeriveWireRun	interface	export		
+sym	packages/core/compiler/src/passes/derive/wire/test-support.ts	FIXTURES	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/test-support.ts	REFERENCE_CONTRACT	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/test-support.ts	apiOf	function	private		
+sym	packages/core/compiler/src/passes/derive/wire/test-support.ts	deriveWireDerivedHeaders	function	export		The derived header parameters of an operation as `[name, required, derivation]`.
+sym	packages/core/compiler/src/passes/derive/wire/test-support.ts	deriveWireFixtureJson	function	export		A JSON file of a lane fixture directory.
+sym	packages/core/compiler/src/passes/derive/wire/test-support.ts	deriveWireFixtureVariant	function	export		A lane fixture's `api.yaml` with each `[from, to]` text replaced once, loaded as an inline contract: a variant of a fixture for one test.
+sym	packages/core/compiler/src/passes/derive/wire/test-support.ts	deriveWireLoadFiles	function	export		A workspace from in-memory files, its entry `api.yaml`; load or validate diagnostics throw.
+sym	packages/core/compiler/src/passes/derive/wire/test-support.ts	deriveWireLoadFixture	function	export		A workspace from a directory of this lane's fixtures, its entry `api.yaml`.
+sym	packages/core/compiler/src/passes/derive/wire/test-support.ts	deriveWireLocated	constant	export		A diagnostic as the tests compare it: its rule and where it is located.
+sym	packages/core/compiler/src/passes/derive/wire/test-support.ts	deriveWireMembers	function	export		The members derive.wire wrote, by operation id: its derived parameters, responses and response headers (by status), the input's body limi...
+sym	packages/core/compiler/src/passes/derive/wire/test-support.ts	deriveWireOperation	function	export		The operation of a run by id; a missing one throws.
+sym	packages/core/compiler/src/passes/derive/wire/test-support.ts	deriveWireReferenceVariant	function	export		The reference workspace with each `[from, to]` text of one of its files replaced once, loaded from memory: a variant of the reference for...
+sym	packages/core/compiler/src/passes/derive/wire/test-support.ts	deriveWireReferenceVariants	function	export	2	The reference workspace with the `[from, to]` texts of each named file replaced once, as `deriveWireReferenceVariant`.
+sym	packages/core/compiler/src/passes/derive/wire/test-support.ts	deriveWireReferenceWorkspace	function	export		The reference workspace.
+sym	packages/core/compiler/src/passes/derive/wire/test-support.ts	deriveWireResponseHeaders	function	export		The response header names of an operation, by status.
+sym	packages/core/compiler/src/passes/derive/wire/test-support.ts	deriveWireRunContract	function	export		Runs the tree and access halves, then derive.wire (guarded), on the named or first api of `workspace`; `sources` holds what its relay rou...
+sym	packages/core/compiler/src/passes/derive/wire/test-support.ts	deriveWireRunOn	function	export		Runs derive.wire, or `part` standing for it, on `draft` with the guard on, as the orchestrator does.
+sym	packages/core/compiler/src/passes/derive/wire/test-support.ts	deriveWireRunReference	function	export		Runs derive.wire, or `part` standing for it, (guarded) on the after-access fixture draft of a reference api; a relay route of tasksServic...
+sym	packages/core/compiler/src/passes/derive/wire/test-support.ts	isDeriveWireElement	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/test-support.ts	loaded	function	private	2	A loaded workspace that also passes the validate stage, as every contract a half receives does.
+sym	packages/core/compiler/src/passes/derive/wire/test-support.ts	relaySourcesOf	constant	private	3	
+file	packages/core/compiler/src/passes/derive/wire/unknown-keys.ts	
+sym	packages/core/compiler/src/passes/derive/wire/unknown-keys.ts	INPUT_UNKNOWN_KEYS	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/unknown-keys.ts	POLICIES	constant	private		
+sym	packages/core/compiler/src/passes/derive/wire/unknown-keys.ts	deriveWireUnknownKeys	function	export		Writes the api's policy on the route's body input when its use sets none.
+sym	packages/core/compiler/src/passes/derive/wire/unknown-keys.ts	deriveWireUnknownKeysPolicy	function	export		The policy the conventions set, or undefined for `refuse`.

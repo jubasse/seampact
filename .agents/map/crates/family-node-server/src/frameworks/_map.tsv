@@ -1,0 +1,14 @@
+dir	crates/family-node-server/src/frameworks		
+file	crates/family-node-server/src/frameworks/express.rs	The Express target: the `express` module of each api, over the Express placement of `@seampact/server-runtime`.
+sym	crates/family-node-server/src/frameworks/express.rs	EXPRESS	variable	pub		The Express target, the instance the registry holds.
+sym	crates/family-node-server/src/frameworks/express.rs	EXPRESS_FRAMEWORK	variable	pub		The Express framework.
+sym	crates/family-node-server/src/frameworks/express.rs	EXPRESS_MODULE	constant	private		
+sym	crates/family-node-server/src/frameworks/express.rs	EXPRESS_ROW	constant	private		
+sym	crates/family-node-server/src/frameworks/express.rs	express_module_source	function	private	2	
+file	crates/family-node-server/src/frameworks/hono.rs	The Hono target: the `hono` module of each api, over the Hono placement and the Web-standard modules of `@seampact/server-runtime`.
+sym	crates/family-node-server/src/frameworks/hono.rs	HONO	variable	pub		The Hono target, the instance the registry holds.
+sym	crates/family-node-server/src/frameworks/hono.rs	HONO_FRAMEWORK	variable	pub		The Hono framework.
+sym	crates/family-node-server/src/frameworks/hono.rs	HONO_MODULE	constant	private		
+sym	crates/family-node-server/src/frameworks/hono.rs	HONO_ROUTER_SYNTAX	variable	private		Hono reads a segment such as `:batch` as a param or a wildcard, and one that mixes a placeholder with literal text as one param.
+sym	crates/family-node-server/src/frameworks/hono.rs	HONO_ROW	constant	private		
+sym	crates/family-node-server/src/frameworks/hono.rs	hono_module_source	function	private	2	

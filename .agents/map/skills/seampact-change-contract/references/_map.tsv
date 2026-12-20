@@ -1,0 +1,55 @@
+dir	skills/seampact-change-contract/references		
+file	skills/seampact-change-contract/references/access.md	Page: https://jubasse.github.io/seampact/contract/04-access/
+doc	skills/seampact-change-contract/references/access.md	#	Access		
+doc	skills/seampact-change-contract/references/access.md	##	Open a route to everyone		
+doc	skills/seampact-change-contract/references/access.md	##	Require a signed-in caller		
+doc	skills/seampact-change-contract/references/access.md	##	Require a right		
+doc	skills/seampact-change-contract/references/access.md	##	Next		
+file	skills/seampact-change-contract/references/errors.md	Page: https://jubasse.github.io/seampact/contract/03-errors/
+doc	skills/seampact-change-contract/references/errors.md	#	Errors		
+doc	skills/seampact-change-contract/references/errors.md	##	Declare a code		
+doc	skills/seampact-change-contract/references/errors.md	##	Attach it to routes		
+doc	skills/seampact-change-contract/references/errors.md	##	The codes you get for free		
+doc	skills/seampact-change-contract/references/errors.md	##	Use your own code for a built-in case		
+doc	skills/seampact-change-contract/references/errors.md	##	Return an error from a handler		
+doc	skills/seampact-change-contract/references/errors.md	##	Next		
+file	skills/seampact-change-contract/references/paging-styles.md	Page: https://jubasse.github.io/seampact/contract/05-lists/
+doc	skills/seampact-change-contract/references/paging-styles.md	#	Lists		generate
+doc	skills/seampact-change-contract/references/paging-styles.md	##	Declare a paging style		
+doc	skills/seampact-change-contract/references/paging-styles.md	##	More styles		
+doc	skills/seampact-change-contract/references/paging-styles.md	##	Use it on a list		
+doc	skills/seampact-change-contract/references/paging-styles.md	##	Serve the whole list		
+doc	skills/seampact-change-contract/references/paging-styles.md	##	Use `item`, not `output`		
+doc	skills/seampact-change-contract/references/paging-styles.md	##	A list in a query parameter		generate
+doc	skills/seampact-change-contract/references/paging-styles.md	##	Read the page in a handler		
+doc	skills/seampact-change-contract/references/paging-styles.md	##	Ready-made styles		
+doc	skills/seampact-change-contract/references/paging-styles.md	##	Next		
+file	skills/seampact-change-contract/references/routes.md	Page: https://jubasse.github.io/seampact/contract/01-basics/
+doc	skills/seampact-change-contract/references/routes.md	#	The shape of a contract		
+doc	skills/seampact-change-contract/references/routes.md	##	The main blocks		
+doc	skills/seampact-change-contract/references/routes.md	##	Settings flow down the tree		
+doc	skills/seampact-change-contract/references/routes.md	##	Where a snippet goes		
+doc	skills/seampact-change-contract/references/routes.md	##	A collection		
+doc	skills/seampact-change-contract/references/routes.md	##	A route of your own		
+doc	skills/seampact-change-contract/references/routes.md	##	Query parameters		
+doc	skills/seampact-change-contract/references/routes.md	##	Next		
+doc	skills/seampact-change-contract/references/routes.md	#	Types and references		generate
+doc	skills/seampact-change-contract/references/routes.md	##	Write a schema		generate
+doc	skills/seampact-change-contract/references/routes.md	##	Unsupported schema forms		
+doc	skills/seampact-change-contract/references/routes.md	##	Split a contract into files		
+doc	skills/seampact-change-contract/references/routes.md	##	Next	2	
+file	skills/seampact-change-contract/references/versioning.md	Page: https://jubasse.github.io/seampact/contract/06-versioning/
+doc	skills/seampact-change-contract/references/versioning.md	#	Versioning and change		generate
+doc	skills/seampact-change-contract/references/versioning.md	##	The path version		
+doc	skills/seampact-change-contract/references/versioning.md	##	How stable is it		
+doc	skills/seampact-change-contract/references/versioning.md	##	Refuse breaking changes		
+doc	skills/seampact-change-contract/references/versioning.md	##	Retire a route		generate
+doc	skills/seampact-change-contract/references/versioning.md	##	Next		
+doc	skills/seampact-change-contract/references/versioning.md	#	Advanced		
+doc	skills/seampact-change-contract/references/versioning.md	##	Upload a file		
+doc	skills/seampact-change-contract/references/versioning.md	##	Download a file		
+doc	skills/seampact-change-contract/references/versioning.md	##	Catch lost updates		
+doc	skills/seampact-change-contract/references/versioning.md	##	Cache a read		
+doc	skills/seampact-change-contract/references/versioning.md	##	Several success statuses		
+doc	skills/seampact-change-contract/references/versioning.md	##	Share a base between apis		
+doc	skills/seampact-change-contract/references/versioning.md	##	Next	2	

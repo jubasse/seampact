@@ -1,0 +1,45 @@
+dir	scripts/skills		Writes or checks the skills folder, whose references are ...
+file	scripts/skills/README.md	Writes or checks the skills folder, whose references are generated from docs/.
+file	scripts/skills/cli.ts	Writes or checks the skills folder: the references generated from docs/ node scripts/skills/cli.ts (--write | --check)
+sym	scripts/skills/cli.ts	REPO_ROOT	constant	private		
+sym	scripts/skills/cli.ts	USAGE	constant	private		
+sym	scripts/skills/cli.ts	problems	constant	private		
+sym	scripts/skills/cli.ts	tree	constant	private	2	
+sym	scripts/skills/cli.ts	values	constant	private		
+file	scripts/skills/docs-links.ts	Rewrites the relative links of a docs/ page to the absolute site URLs, so a copied section still links to the page it names.
+sym	scripts/skills/docs-links.ts	DocsLinkRewriter	interface	export		
+sym	scripts/skills/docs-links.ts	DocsLinkRewriter.pageUrl	method	public		The site URL of a docs page: `https://jubasse.github.io/seampact/backend/hono/`.
+sym	scripts/skills/docs-links.ts	DocsLinkRewriter.rewrite	method	public		
+sym	scripts/skills/docs-links.ts	MARKDOWN_LINK	constant	private		
+sym	scripts/skills/docs-links.ts	absoluteUrl	function	private	3	
+sym	scripts/skills/docs-links.ts	docsLinkRewriter	function	export		
+file	scripts/skills/markdown-sections.ts	Cuts the sections of a Markdown page by heading, for the references the skills copy from docs/.
+sym	scripts/skills/markdown-sections.ts	FENCE_LINE	constant	private		
+sym	scripts/skills/markdown-sections.ts	HEADING_LINE	constant	private		
+sym	scripts/skills/markdown-sections.ts	HeadingLine	interface	private		
+sym	scripts/skills/markdown-sections.ts	hasSection	function	export		
+sym	scripts/skills/markdown-sections.ts	headingLines	function	private		
+sym	scripts/skills/markdown-sections.ts	pageBody	function	export		The text of the page without its first heading line: the page body.
+sym	scripts/skills/markdown-sections.ts	pageTitle	function	export		The first heading of the page, without its `#`.
+sym	scripts/skills/markdown-sections.ts	sectionOf	function	export		The section under the heading `title` (heading line included) up to the next heading of the same or a higher level.
+file	scripts/skills/references.ts	The references of the skills: which sections of docs/ each reference file copies.
+sym	scripts/skills/references.ts	BACKEND_STACKS	constant	private		
+sym	scripts/skills/references.ts	ReferenceFile	interface	export		
+sym	scripts/skills/references.ts	ReferenceSource	interface	export		
+sym	scripts/skills/references.ts	SKILL_REFERENCES	constant	export		
+sym	scripts/skills/references.ts	STACKS_WITHOUT_PAGING_SECTION	constant	private		The backend pages with no `Paging` section.
+sym	scripts/skills/references.ts	SkillReferences	interface	export		
+sym	scripts/skills/references.ts	TROUBLESHOOTING_PAGES	constant	private		
+sym	scripts/skills/references.ts	handlerSections	function	private		
+sym	scripts/skills/references.ts	whole	function	private	2	
+file	scripts/skills/skill-tree.ts	The skills folder as it must be: the hand-written SKILL.md files, plus the references generated from docs/, written at the repository roo...
+sym	scripts/skills/skill-tree.ts	GENERATE_COMMAND	constant	export		
+sym	scripts/skills/skill-tree.ts	SKILLS_DIRECTORY	constant	export		
+sym	scripts/skills/skill-tree.ts	SKILL_FILE	constant	export		
+sym	scripts/skills/skill-tree.ts	SkillTree	alias	export		File text by path from the skills folder, `seampact-setup/references/install.md`.
+sym	scripts/skills/skill-tree.ts	expectedSkillTree	function	export		
+sym	scripts/skills/skill-tree.ts	filesUnder	function	export		Every file under `directory`, as paths from it with forward slashes.
+sym	scripts/skills/skill-tree.ts	referenceText	function	private	2	
+sym	scripts/skills/skill-tree.ts	sourceText	function	private	2	
+sym	scripts/skills/skill-tree.ts	treeProblems	function	export		One line per difference between a skills folder on disk and the tree it must hold.
+sym	scripts/skills/skill-tree.ts	writeSkillTree	function	export		Writes the tree at the repository root, removing the files it no longer holds.

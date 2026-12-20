@@ -1,0 +1,15 @@
+dir	scripts/consumers/targets/api-platform		The API Platform consumer (ADR 0029 "The consumer and the...
+sub	scripts/consumers/targets/api-platform/src	
+sub	scripts/consumers/targets/api-platform/suite	
+file	scripts/consumers/targets/api-platform/README.md	The API Platform consumer (ADR 0029 "The consumer and the proof"): the Symfony consumer's app, served through API Platform 5's routes ins...
+file	scripts/consumers/targets/api-platform/assemble.sh	Assembles the API Platform consumer in <work>: `assemble.sh <work> <bundled> <7.4|8>` assembles the Symfony consumer there (`../symfony/a...
+file	scripts/consumers/targets/api-platform/derive.php	Turns an assembled Symfony consumer into the API Platform consumer (ADR 0029 "The consumer and the proof"): the same controllers, hook do...
+sym	scripts/consumers/targets/api-platform/derive.php	applied	function	public		
+sym	scripts/consumers/targets/api-platform/derive.php	composer	variable	public	-	
+sym	scripts/consumers/targets/api-platform/derive.php	composerFile	variable	public	-	
+sym	scripts/consumers/targets/api-platform/derive.php	config	variable	public	-	
+sym	scripts/consumers/targets/api-platform/derive.php	configFile	variable	public	-	
+sym	scripts/consumers/targets/api-platform/derive.php	kernel	variable	public	-	
+sym	scripts/consumers/targets/api-platform/derive.php	kernelFile	variable	public	-	
+sym	scripts/consumers/targets/api-platform/derive.php	symfonyConstraint	variable	public	-	
+sym	scripts/consumers/targets/api-platform/derive.php	withoutRouteImports	function	public		

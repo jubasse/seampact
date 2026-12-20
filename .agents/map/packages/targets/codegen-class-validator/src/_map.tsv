@@ -1,0 +1,75 @@
+dir	packages/targets/codegen-class-validator/src		The class-validator validators target: decorated DTO clas...
+file	packages/targets/codegen-class-validator/src/dto-field.ts	
+sym	packages/targets/codegen-class-validator/src/dto-field.ts	BASE_DECORATORS	constant	private		
+sym	packages/targets/codegen-class-validator/src/dto-field.ts	BASE_TYPES	constant	private		
+sym	packages/targets/codegen-class-validator/src/dto-field.ts	CONTRACT	constant	private		
+sym	packages/targets/codegen-class-validator/src/dto-field.ts	DtoRenderContext	interface	export		How a module refers to a DTO class and records the library names its decorators use, so it imports them, and which rules it renders.
+sym	packages/targets/codegen-class-validator/src/dto-field.ts	DtoRenderContext.referToDto	method	public		
+sym	packages/targets/codegen-class-validator/src/dto-field.ts	DtoRenderContext.transformer	method	public		
+sym	packages/targets/codegen-class-validator/src/dto-field.ts	DtoRenderContext.validator	method	public		
+sym	packages/targets/codegen-class-validator/src/dto-field.ts	fieldDeclaration	function	export		A decorated class field.
+sym	packages/targets/codegen-class-validator/src/dto-field.ts	itemCheck	function	private	2	
+sym	packages/targets/codegen-class-validator/src/dto-field.ts	itemDecorators	function	private	2	The items of a list: an object item through its DTO class, a scalar or enum item through the item checks, which report each failing item ...
+sym	packages/targets/codegen-class-validator/src/dto-field.ts	messageOption	function	private	6	
+sym	packages/targets/codegen-class-validator/src/dto-field.ts	nativeCheckDecorator	function	private	2	class-validator's own decorators wherever it has one; the adapter names each by its contract rule.
+sym	packages/targets/codegen-class-validator/src/dto-field.ts	nestedDtoDeclaration	function	export		A field holding a nested DTO class: an object, validated through the class `@Type` names.
+sym	packages/targets/codegen-class-validator/src/dto-field.ts	nestedDtoDecorators	function	private	3	
+sym	packages/targets/codegen-class-validator/src/dto-field.ts	openTypePresence	function	private	2	An opaque required field has no type check to refuse its absence.
+sym	packages/targets/codegen-class-validator/src/dto-field.ts	refusedPlanReached	function	private	4	
+sym	packages/targets/codegen-class-validator/src/dto-field.ts	scalarCheckDecorator	function	private	2	`Matches` is exact for a pattern in `u` mode; the other rules are the contract constraints.
+sym	packages/targets/codegen-class-validator/src/dto-field.ts	scalarDecorators	function	private	2	
+sym	packages/targets/codegen-class-validator/src/dto-field.ts	typeDecorators	function	private	2	
+sym	packages/targets/codegen-class-validator/src/dto-field.ts	typeText	function	private	2	
+file	packages/targets/codegen-class-validator/src/dto-module.ts	
+sym	packages/targets/codegen-class-validator/src/dto-module.ts	DIRECTION_POLICIES	constant	private		The adapter of each direction refuses or strips unknown keys through its validation options, for every DTO.
+sym	packages/targets/codegen-class-validator/src/dto-module.ts	DtoModuleSource	interface	export		A module's declarations, what it imports beside the libraries, and the library import lines.
+sym	packages/targets/codegen-class-validator/src/dto-module.ts	classDeclaration	function	export	2	
+sym	packages/targets/codegen-class-validator/src/dto-module.ts	dtoModuleSource	function	export		The DTO classes of the schemas planned in one direction, in the plan's dependency order.
+file	packages/targets/codegen-class-validator/src/dto-refusals.ts	
+sym	packages/targets/codegen-class-validator/src/dto-refusals.ts	refuseDtoForms	function	export		The forms a DTO class cannot hold, beyond those every validators target refuses: a member named after a member of `Object.prototype` (cla...
+sym	packages/targets/codegen-class-validator/src/dto-refusals.ts	refuseListsOfLists	function	private	5	
+sym	packages/targets/codegen-class-validator/src/dto-refusals.ts	refuseMemberName	function	private	4	
+sym	packages/targets/codegen-class-validator/src/dto-refusals.ts	refuseParams	function	private	4	
+file	packages/targets/codegen-class-validator/src/generate.ts	
+sym	packages/targets/codegen-class-validator/src/generate.ts	DIRECTIONS	constant	private		
+sym	packages/targets/codegen-class-validator/src/generate.ts	PlannedModule	interface	private		
+sym	packages/targets/codegen-class-validator/src/generate.ts	VALIDATORS_ARTEFACT	constant	export		
+sym	packages/targets/codegen-class-validator/src/generate.ts	ValidatorsArtefact	alias	export		
+sym	packages/targets/codegen-class-validator/src/generate.ts	generateValidators	function	export		The DTO classes and schema adapters of each direction, the request DTO and adapter of each operation, and the copied runtime they share, ...
+sym	packages/targets/codegen-class-validator/src/generate.ts	indexFile	function	private	2	The api index: each DTO and schema module under its direction's namespace, the operation input adapters and request DTOs flat; the copied...
+file	packages/targets/codegen-class-validator/src/index.ts	The class-validator validators target: decorated DTO classes per schema and direction, custom constraints for the contract rules class-va...
+file	packages/targets/codegen-class-validator/src/layout.ts	
+sym	packages/targets/codegen-class-validator/src/layout.ts	ADAPTER_IMPORT	constant	export		
+sym	packages/targets/codegen-class-validator/src/layout.ts	CLASS_VALIDATOR_STYLE	constant	export		
+sym	packages/targets/codegen-class-validator/src/layout.ts	CONSTRAINTS_IMPORT	constant	export		The copied runtime modules a generated module imports, each under a namespace no generated name can take: generated exports end in `Dto` ...
+sym	packages/targets/codegen-class-validator/src/layout.ts	DTO_MODULES	constant	export		
+sym	packages/targets/codegen-class-validator/src/layout.ts	DTO_NAMESPACES	constant	export		The two DTO modules export the same `<TypeName>Dto` names, so the index groups each under its direction.
+sym	packages/targets/codegen-class-validator/src/layout.ts	DTO_SUFFIX	constant	private		
+sym	packages/targets/codegen-class-validator/src/layout.ts	OPERATION_VALIDATOR_SUFFIX	constant	private		
+sym	packages/targets/codegen-class-validator/src/layout.ts	VALIDATOR_SUFFIX	constant	private		
+sym	packages/targets/codegen-class-validator/src/layout.ts	dtoClassName	function	export		`TaskSchema` validates through `TaskDto`.
+sym	packages/targets/codegen-class-validator/src/layout.ts	requestClassName	function	export		`GetTaskInputSchema` validates through `GetTaskRequestDto`, its parts through `GetTaskRequest<Part>Dto`.
+sym	packages/targets/codegen-class-validator/src/layout.ts	withoutSuffix	function	private	3	
+file	packages/targets/codegen-class-validator/src/library-imports.ts	The names a generated module takes from class-validator and class-transformer, recorded as its decorators are rendered, and the import li...
+sym	packages/targets/codegen-class-validator/src/library-imports.ts	LibraryImports	class	export		The names a generated module takes from class-validator and class-transformer, recorded as its decorators are rendered, and the import li...
+sym	packages/targets/codegen-class-validator/src/library-imports.ts	LibraryImports.importLines	method	public		An empty string when the module uses neither library.
+sym	packages/targets/codegen-class-validator/src/library-imports.ts	LibraryImports.transformer	method	public	2	
+sym	packages/targets/codegen-class-validator/src/library-imports.ts	LibraryImports.validator	method	public	2	
+sym	packages/targets/codegen-class-validator/src/library-imports.ts	importLine	function	private	3	
+file	packages/targets/codegen-class-validator/src/operation-input.ts	
+sym	packages/targets/codegen-class-validator/src/operation-input.ts	INPUT_DTOS	constant	private		
+sym	packages/targets/codegen-class-validator/src/operation-input.ts	PART_POLICIES	constant	private		The adapter drops undeclared path and header members before validating, and the query refuses them, as the plan's policies say.
+sym	packages/targets/codegen-class-validator/src/operation-input.ts	bodyMember	function	private	2	The body: the input schema's DTO, or a subclass of it adding the rule proofs' body fields, which keeps every check of the schema.
+sym	packages/targets/codegen-class-validator/src/operation-input.ts	declaredNames	function	private	3	
+sym	packages/targets/codegen-class-validator/src/operation-input.ts	objectMembers	function	private	3	
+sym	packages/targets/codegen-class-validator/src/operation-input.ts	operationDeclarations	function	private	2	
+sym	packages/targets/codegen-class-validator/src/operation-input.ts	operationInputModuleSource	function	export		The request DTO of each planned operation, `{ path, query, headers, body }` as the operation declares them, and its input adapter.
+sym	packages/targets/codegen-class-validator/src/operation-input.ts	requireUnknownKeys	function	private	2	
+file	packages/targets/codegen-class-validator/src/runtime-files.ts	
+sym	packages/targets/codegen-class-validator/src/runtime-files.ts	RUNTIME_SOURCE_URL	constant	private		The runtime lives in this package as sources one directory above both `src` and `dist`, shipped by `files`.
+sym	packages/targets/codegen-class-validator/src/runtime-files.ts	SOURCE_SUFFIX	constant	private		
+sym	packages/targets/codegen-class-validator/src/runtime-files.ts	validatorRuntimeFiles	function	export		The constraints, strict options and adapter modules, copied as is at the root of the generated tree.
+file	packages/targets/codegen-class-validator/src/schema-module.ts	
+sym	packages/targets/codegen-class-validator/src/schema-module.ts	schemaModuleSource	function	export		The Standard Schema adapter of each schema planned in one direction, built once at module load over its DTO.
+file	packages/targets/codegen-class-validator/src/target.ts	
+sym	packages/targets/codegen-class-validator/src/target.ts	target	constant	export	2	The class-validator validators target, as the CLI loads it.

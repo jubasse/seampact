@@ -1,0 +1,91 @@
+dir	scripts/consumers/python/suite/seampact_consumer_suite		The suite doubles every Python sample app shares, whateve...
+file	scripts/consumers/python/suite/seampact_consumer_suite/__init__.py	The suite doubles every Python sample app shares, whatever its framework (ADR 0015 "The shared black-box HTTP
+file	scripts/consumers/python/suite/seampact_consumer_suite/boot_variant.py	The boot variant a boot case starts the app with (`SEAMPACT_SUITE_BOOT_VARIANT`, ADR 0015 "Boot tests"); unset, the
+sym	scripts/consumers/python/suite/seampact_consumer_suite/boot_variant.py	BootVariant	class	public		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/boot_variant.py	MISMATCHED_MOUNT	variable	public		The framework prefix the `mount-mismatch` variant serves the `tasks` api under; its entry states no mount.
+sym	scripts/consumers/python/suite/seampact_consumer_suite/boot_variant.py	PATTERNED_ROUTE	variable	public		The framework route the `pattern-allow-listed-framework-route` variant serves, allow-listed by `/v1/patterned/**`.
+sym	scripts/consumers/python/suite/seampact_consumer_suite/boot_variant.py	_HOOK_CHECK_OFF_APP_VARIANTS	variable	protected	2	
+sym	scripts/consumers/python/suite/seampact_consumer_suite/boot_variant.py	_VARIABLE	variable	protected		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/boot_variant.py	current_boot_variant	function	public		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/boot_variant.py	leaves_out_authenticate_hook	function	public		Whether the app registers no authenticate hook for the identity `user`.
+sym	scripts/consumers/python/suite/seampact_consumer_suite/boot_variant.py	leaves_out_health_handler	function	public		Whether the app binds no handler for the `health` operation: missing, or filtered out of the generated code.
+sym	scripts/consumers/python/suite/seampact_consumer_suite/boot_variant.py	mounts_under_mismatched_prefix	function	public		Whether the app serves the `tasks` api under `MISMATCHED_MOUNT`.
+sym	scripts/consumers/python/suite/seampact_consumer_suite/boot_variant.py	serves_patterned_route	function	public		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/boot_variant.py	serves_unlisted_route	function	public		Whether the app serves `GET /v1/unlisted`: under each variant that checks that route.
+file	scripts/consumers/python/suite/seampact_consumer_suite/control_routes.py	The suite's control routes (ADR 0015 "Control routes") as framework-neutral replies; each app serves them at these
+sym	scripts/consumers/python/suite/seampact_consumer_suite/control_routes.py	ControlReply	class	public		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/control_routes.py	HOOK_CALLS_PATH	variable	public		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/control_routes.py	LOG_LINES_PATH	variable	public		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/control_routes.py	SCRIPT_PATH	variable	public		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/control_routes.py	_JSON	variable	protected		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/control_routes.py	_TEXT	variable	protected		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/control_routes.py	hook_calls_reply	function	public		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/control_routes.py	log_lines_reply	function	public		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/control_routes.py	script_reply	function	public		
+file	scripts/consumers/python/suite/seampact_consumer_suite/control_state.py	The script a case loads, the hook calls the doubles record and the log lines the app writes.
+sym	scripts/consumers/python/suite/seampact_consumer_suite/control_state.py	ControlState	class	public		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/control_state.py	HookCall	class	public		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/control_state.py	RecordedBucket	class	public		A throttle bucket as the hook-calls route answers it: the key digest is left out.
+sym	scripts/consumers/python/suite/seampact_consumer_suite/control_state.py	SCRIPT_MEMBERS	variable	public		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/control_state.py	ScriptError	class	public		The body a case loaded is not a script.
+sym	scripts/consumers/python/suite/seampact_consumer_suite/control_state.py	_decoded	function	protected	3	
+sym	scripts/consumers/python/suite/seampact_consumer_suite/control_state.py	_json_value	function	protected	2	A key value is a string, a number or an id the generated principal types as a UUID.
+sym	scripts/consumers/python/suite/seampact_consumer_suite/control_state.py	_path	function	protected	3	
+sym	scripts/consumers/python/suite/seampact_consumer_suite/control_state.py	_read	function	protected	4	
+sym	scripts/consumers/python/suite/seampact_consumer_suite/control_state.py	_recorded_bucket	function	protected	2	
+sym	scripts/consumers/python/suite/seampact_consumer_suite/control_state.py	_update	function	protected	4	
+sym	scripts/consumers/python/suite/seampact_consumer_suite/control_state.py	hook_calls	function	public		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/control_state.py	load_script	function	public		Loads the JSON `body` as the script and empties the records; raises ScriptError naming why it is not one.
+sym	scripts/consumers/python/suite/seampact_consumer_suite/control_state.py	loaded_script	function	public		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/control_state.py	log_lines	function	public		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/control_state.py	record_hook_call	function	public		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/control_state.py	write_log_line	function	public		
+file	scripts/consumers/python/suite/seampact_consumer_suite/credentials.py	The suite's shared credentials (`credentials.json`, the file the suite sends them from).
+sym	scripts/consumers/python/suite/seampact_consumer_suite/credentials.py	_all	function	protected	3	
+sym	scripts/consumers/python/suite/seampact_consumer_suite/credentials.py	credential_number	function	public		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/credentials.py	credential_text	function	public		
+file	scripts/consumers/python/suite/seampact_consumer_suite/file_idempotency_store.py	The idempotency store of a suite app: one JSON file beside the suite's control state, read and written under a
+sym	scripts/consumers/python/suite/seampact_consumer_suite/file_idempotency_store.py	FileIdempotencyStore	class	public		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/file_idempotency_store.py	_Entries	variable	protected		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/file_idempotency_store.py	_Entry	class	protected		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/file_idempotency_store.py	_MILLISECONDS_PER_SECOND	variable	protected		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/file_idempotency_store.py	_Stored	class	protected		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/file_idempotency_store.py	_now_ms	function	protected	2	
+sym	scripts/consumers/python/suite/seampact_consumer_suite/file_idempotency_store.py	_response_of	function	protected	2	
+sym	scripts/consumers/python/suite/seampact_consumer_suite/file_idempotency_store.py	abandon.abandoned	method	private		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/file_idempotency_store.py	begin.claimed	method	private		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/file_idempotency_store.py	complete.completed	method	private		
+file	scripts/consumers/python/suite/seampact_consumer_suite/log_lines.py	Feeds every record the app logs to the control state, where `/__seampact/log-lines` reads it.
+sym	scripts/consumers/python/suite/seampact_consumer_suite/log_lines.py	SuiteLogHandler	class	public		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/log_lines.py	_TRACE_LOGGER	variable	protected		Its own level, so the line is logged whatever level the app gives the root logger.
+sym	scripts/consumers/python/suite/seampact_consumer_suite/log_lines.py	log_trace_context	function	public		The trace context reaches the handler as sent, never refused, so the handler can relay it on its own calls.
+file	scripts/consumers/python/suite/seampact_consumer_suite/scripted_answers.py	What the loaded script tells the doubles: the failure a hook double raises, the denial a scope gets, and the answer a handler gives
+sym	scripts/consumers/python/suite/seampact_consumer_suite/scripted_answers.py	DEFAULT_API	variable	public		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/scripted_answers.py	ScriptedHookFailure	class	public		The exception a hook double raises in place of its answer when the script names it in `hookFailures`.
+sym	scripts/consumers/python/suite/seampact_consumer_suite/scripted_answers.py	ScriptedReply	class	public	2	A scripted reply the result type cannot hold, from the status, headers and body this carries.
+sym	scripts/consumers/python/suite/seampact_consumer_suite/scripted_answers.py	_HOLD_HOOK	variable	protected		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/scripted_answers.py	_HOLD_LIMIT_SECONDS	variable	protected		Below the suite's request timeout, so a hold the suite never releases still answers.
+sym	scripts/consumers/python/suite/seampact_consumer_suite/scripted_answers.py	_HOLD_POLL_SECONDS	variable	protected		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/scripted_answers.py	_SCRIPTED_FAILURE	variable	protected		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/scripted_answers.py	_denial_code	function	protected	2	
+sym	scripts/consumers/python/suite/seampact_consumer_suite/scripted_answers.py	is_held	function	public	2	Whether the script holds the operation's handler until a script that does not is loaded.
+sym	scripts/consumers/python/suite/seampact_consumer_suite/scripted_answers.py	raise_scripted_hook_failure	function	public		Raises the failure the script gives the hook double named `hook`, if any.
+sym	scripts/consumers/python/suite/seampact_consumer_suite/scripted_answers.py	scripted_answer	function	public		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/scripted_answers.py	scripted_scope_denial	function	public		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/scripted_answers.py	text_member	function	public		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/scripted_answers.py	wait_for_release	function	public	2	Records the hold, then waits until the operation is released or the hold limit has passed.
+file	scripts/consumers/python/suite/seampact_consumer_suite/scripted_decisions.py	What the loaded script tells the decide doubles, framework-free: the denial code of a right or rule, by name and,
+sym	scripts/consumers/python/suite/seampact_consumer_suite/scripted_decisions.py	_PURPOSE_NAMES	variable	protected		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/scripted_decisions.py	purpose_name	function	public		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/scripted_decisions.py	scripted_decision	function	public		The code the script denies `name` with for this purpose, None when it allows it.
+file	scripts/consumers/python/suite/seampact_consumer_suite/stripe_signature.py	The `stripe` identity's check: `seampact-signed-webhooks` verifies the signature over the raw body with the suite's
+sym	scripts/consumers/python/suite/seampact_consumer_suite/stripe_signature.py	STRIPE_ACCOUNT	variable	public		The account the verified sender is.
+sym	scripts/consumers/python/suite/seampact_consumer_suite/stripe_signature.py	_STRIPE_KEY_ID	variable	protected		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/stripe_signature.py	_StripeSecrets	class	protected		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/stripe_signature.py	stripe_signature_verified	function	public		False for a request that carries no signed template request.
+file	scripts/consumers/python/suite/seampact_consumer_suite/suite_files.py	The files the suite doubles read and write, given by the app at startup since it knows where they live.
+sym	scripts/consumers/python/suite/seampact_consumer_suite/suite_files.py	SuiteFiles	class	public		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/suite_files.py	_UNCONFIGURED	variable	protected		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/suite_files.py	_configured	variable	protected		
+sym	scripts/consumers/python/suite/seampact_consumer_suite/suite_files.py	configure_suite_files	function	public	2	
+sym	scripts/consumers/python/suite/seampact_consumer_suite/suite_files.py	suite_files	function	public		

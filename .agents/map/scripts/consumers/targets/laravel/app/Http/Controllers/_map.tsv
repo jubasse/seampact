@@ -1,0 +1,92 @@
+dir	scripts/consumers/targets/laravel/app/Http/Controllers		
+file	scripts/consumers/targets/laravel/app/Http/Controllers/AppController.php	
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/AppController.php	AppController	class	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/AppController.php	AppController.health	method	public		
+file	scripts/consumers/targets/laravel/app/Http/Controllers/ChannelsController.php	
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/ChannelsController.php	ChannelsController	class	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/ChannelsController.php	ChannelsController.getChannel	method	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/ChannelsController.php	ChannelsController.listChannels	method	public		
+file	scripts/consumers/targets/laravel/app/Http/Controllers/DevicesController.php	
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/DevicesController.php	DevicesController	class	public		The `tasksDevices` api's controller: the status of the device the boundary authenticated.
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/DevicesController.php	DevicesController.status	method	public	2	
+file	scripts/consumers/targets/laravel/app/Http/Controllers/DraftsController.php	
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/DraftsController.php	DraftsController	class	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/DraftsController.php	DraftsController.deleteDraft	method	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/DraftsController.php	DraftsController.getDraft	method	public		
+file	scripts/consumers/targets/laravel/app/Http/Controllers/HooksController.php	
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/HooksController.php	HooksController	class	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/HooksController.php	HooksController.payments	method	public		
+file	scripts/consumers/targets/laravel/app/Http/Controllers/InputRulesController.php	
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/InputRulesController.php	InputRulesController	class	public		The `inputRules` api's controller: it schedules the window the app's input rules let through.
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/InputRulesController.php	InputRulesController.scheduleTask	method	public		
+file	scripts/consumers/targets/laravel/app/Http/Controllers/InternalController.php	
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/InternalController.php	InternalController	class	public		The `tasksService` api's controller; stopping the work once the deadline has passed is the handler's part.
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/InternalController.php	InternalController.__construct	method	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/InternalController.php	InternalController.getTask	method	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/InternalController.php	InternalController.logTraceContext	method	private	2	The trace context reaches the handler as sent, never refused, so the handler can relay it on its own calls.
+file	scripts/consumers/targets/laravel/app/Http/Controllers/InternalWritesController.php	
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/InternalWritesController.php	InternalWritesController	class	public		The `tasksServiceWrites` api's controller: the relayed write creates the task it is given.
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/InternalWritesController.php	InternalWritesController.createTask	method	public		
+file	scripts/consumers/targets/laravel/app/Http/Controllers/NotesController.php	
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/NotesController.php	NotesController	class	public		The `tasksAbsoluteUrls` api's controller; the boundary writes its page links from the configured public origin.
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/NotesController.php	NotesController.getNote	method	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/NotesController.php	NotesController.listNotes	method	public		
+file	scripts/consumers/targets/laravel/app/Http/Controllers/PagedLists.php	
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/PagedLists.php	PagedLists	class	public		The paged lists of the reference contract, answered with the generated page classes; the pack-laravel variant replaces this file.
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/PagedLists.php	PagedLists.__construct	method	private		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/PagedLists.php	PagedLists.listChannels	method	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/PagedLists.php	PagedLists.listNotes	method	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/PagedLists.php	PagedLists.listTasks	method	public		
+file	scripts/consumers/targets/laravel/app/Http/Controllers/PagingCappedController.php	
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/PagingCappedController.php	PagingCappedController	class	public		The `tasksPaging` api's clamped list: one note whose text tells the limit the handler received.
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/PagingCappedController.php	PagingCappedController.listCapped	method	public		
+file	scripts/consumers/targets/laravel/app/Http/Controllers/PagingNotesController.php	
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/PagingNotesController.php	PagingNotesController	class	public		The `tasksPaging` api's Stripe-style list: the first note with more to come, then the second one, the last, and the first one again befor...
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/PagingNotesController.php	PagingNotesController.listNotes	method	public		
+file	scripts/consumers/targets/laravel/app/Http/Controllers/PreferencesController.php	
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/PreferencesController.php	PreferencesController	class	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/PreferencesController.php	PreferencesController.getPreferences	method	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/PreferencesController.php	PreferencesController.updatePreferences	method	public		
+file	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesController.php	
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesController.php	ResponsesController	class	public		The `tasksResponses` api's public digest.
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesController.php	ResponsesController.digest	method	public	2	
+file	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesMemosController.php	
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesMemosController.php	ResponsesMemosController	class	public		The `tasksResponses` api's memos: one memo at its first version, which a delete with another expected version leaves.
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesMemosController.php	ResponsesMemosController.deleteMemo	method	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesMemosController.php	ResponsesMemosController.getMemo	method	public		
+file	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesNotesController.php	
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesNotesController.php	ResponsesNotesController	class	public		The `tasksResponses` api's notes: one note at its first revision, saved as 200 when it exists and 201 otherwise, and the If-Match compari...
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesNotesController.php	ResponsesNotesController.getNote	method	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesNotesController.php	ResponsesNotesController.keyNote	method	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesNotesController.php	ResponsesNotesController.legacyNote	method	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesNotesController.php	ResponsesNotesController.saveNote	method	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesNotesController.php	ResponsesNotesController.updateNote	method	public		
+file	scripts/consumers/targets/laravel/app/Http/Controllers/SplitSortNotesController.php	
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/SplitSortNotesController.php	SplitSortNotesController	class	public		The `tasksSplitSort` api's GitHub-style pages, whose note's text tells the sort and the page size received.
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/SplitSortNotesController.php	SplitSortNotesController.listNotes	method	public		
+file	scripts/consumers/targets/laravel/app/Http/Controllers/SuiteControlController.php	
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/SuiteControlController.php	SuiteControlController	class	public		The suite's control routes (ADR 0015 "Control routes").
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/SuiteControlController.php	SuiteControlController.dumpedCredential	method	public		Laravel's own `dump()` of a credential, as a developer debugging a hook would write it, captured as text.
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/SuiteControlController.php	SuiteControlController.hookCalls	method	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/SuiteControlController.php	SuiteControlController.loadScript	method	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/SuiteControlController.php	SuiteControlController.logLines	method	public		
+file	scripts/consumers/targets/laravel/app/Http/Controllers/TasksController.php	
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/TasksController.php	TasksController	class	public		The tasks endpoints; `getTask` also checks the route helpers against the router.
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/TasksController.php	TasksController.archiveTask	method	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/TasksController.php	TasksController.assignTask	method	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/TasksController.php	TasksController.checkedTaskPath	method	private	2	The route helpers build the path this request came on, as `route()` builds it from the route name.
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/TasksController.php	TasksController.createTask	method	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/TasksController.php	TasksController.getTask	method	public	2	
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/TasksController.php	TasksController.getTasksBatch	method	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/TasksController.php	TasksController.listTasks	method	public		The first page links a second one; the second is the last.
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/TasksController.php	TasksController.purgeTask	method	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/TasksController.php	TasksController.searchTasks	method	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/TasksController.php	TasksController.updateTask	method	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/TasksController.php	TasksController.withNextVersion	method	private	3	
+file	scripts/consumers/targets/laravel/app/Http/Controllers/UnlistedRouteController.php	
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/UnlistedRouteController.php	UnlistedRouteController	class	public		The framework route outside the contract that the framework-route boot variants serve.
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/UnlistedRouteController.php	UnlistedRouteController.__invoke	method	public		
+file	scripts/consumers/targets/laravel/app/Http/Controllers/WelcomeController.php	
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/WelcomeController.php	WelcomeController	class	public		The `tasksOptionalAuth` api's controller: a caller is signed in when the boundary hands it a principal.
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/WelcomeController.php	WelcomeController.greeting	method	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/WelcomeController.php	WelcomeController.strictGreeting	method	public		

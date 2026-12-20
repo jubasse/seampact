@@ -1,0 +1,81 @@
+dir	crates/gen-symfony/src/convention		
+file	crates/gen-symfony/src/convention/class_roles.rs	The classes the symfony target writes beside the api's value types, and where they sit (`SymfonyPlacement.php`): under `<namespace>\Symfo...
+sym	crates/gen-symfony/src/convention/class_roles.rs	ClassRole	enum	pub		A class the symfony target names once per api.
+sym	crates/gen-symfony/src/convention/class_roles.rs	ClassRole.ALL	constant	pub(crate)		Every role, in the order the target claims their names.
+sym	crates/gen-symfony/src/convention/class_roles.rs	ClassRole.class_name	method	pub(crate)		The class name of the role for the api named `api_type_name`: the app implements the operation attribute, decider, scope resolver and lis...
+sym	crates/gen-symfony/src/convention/class_roles.rs	ClassRole.owner	method	pub(crate)		What a name collision calls the class.
+sym	crates/gen-symfony/src/convention/class_roles.rs	PLACEMENT_NAMESPACE_SEGMENT	constant	pub(crate)		The namespace segment the placement classes sit under.
+file	crates/gen-symfony/src/convention/constraint_plan.rs	The Symfony Validator constraints of one schema member, for the app's own `validate()` calls (`SchemaConstraints.php`).
+sym	crates/gen-symfony/src/convention/constraint_plan.rs	ConstraintArgument	enum	pub(crate)		The value of one named argument of a constraint.
+sym	crates/gen-symfony/src/convention/constraint_plan.rs	ConstraintPlan	struct	pub(crate)	2	One constraint with its named arguments.
+sym	crates/gen-symfony/src/convention/constraint_plan.rs	ConstraintPlan.bare	method	private		
+sym	crates/gen-symfony/src/convention/constraint_plan.rs	ConstraintPlan.with	method	private	3	
+sym	crates/gen-symfony/src/convention/constraint_plan.rs	MemberConstraints	struct	pub(crate)		The constraints of a member and the rules no constraint can write.
+sym	crates/gen-symfony/src/convention/constraint_plan.rs	VALID	constant	private		The constraint that holds the objects of a member, which cannot sit inside `All`.
+sym	crates/gen-symfony/src/convention/constraint_plan.rs	constraints	function	private	8	
+sym	crates/gen-symfony/src/convention/constraint_plan.rs	holds_objects	function	private	2	`Valid` cannot sit inside `All`; on the member, it walks nested lists to every object they hold.
+sym	crates/gen-symfony/src/convention/constraint_plan.rs	is_nullable	function	private	2	
+sym	crates/gen-symfony/src/convention/constraint_plan.rs	is_number	function	private	2	
+sym	crates/gen-symfony/src/convention/constraint_plan.rs	known_use	function	private	2	
+sym	crates/gen-symfony/src/convention/constraint_plan.rs	leave_out_date_time_string_rules	function	private	2	`Length` and `Regex` raise a type violation on the `DateTimeImmutable` of a `date-time` member.
+sym	crates/gen-symfony/src/convention/constraint_plan.rs	list_rules	function	private	2	
+sym	crates/gen-symfony/src/convention/constraint_plan.rs	member_constraints	function	pub(crate)		The constraints of `property` under `rules`.
+sym	crates/gen-symfony/src/convention/constraint_plan.rs	number_rules	function	private	2	
+sym	crates/gen-symfony/src/convention/constraint_plan.rs	pattern_refuses_empty_string	function	private	2	Whether the pattern, read as the boundary reads it, does not match the empty string; a pattern that does not compile is not read as refus...
+sym	crates/gen-symfony/src/convention/constraint_plan.rs	string_rules	function	private	2	
+file	crates/gen-symfony/src/convention/input_plan.rs	The shape of one operation's input as values (`InputConstraintFiles.php`): the path, query and header members, the unknown-query policy a...
+sym	crates/gen-symfony/src/convention/input_plan.rs	CONSISTENT_PATTERN_MODIFIERS	constant	pub(crate)		The modifiers of a pattern under `seampact-consistent`, which also forbids a trailing newline.
+sym	crates/gen-symfony/src/convention/input_plan.rs	Check	enum	pub(crate)		A rule the runtime checks from the member's `Checks`.
+sym	crates/gen-symfony/src/convention/input_plan.rs	ConstraintValue	enum	pub(crate)		What a Symfony constraint takes as its one argument.
+sym	crates/gen-symfony/src/convention/input_plan.rs	FormatCheck	enum	pub(crate)		A string format the runtime checks.
+sym	crates/gen-symfony/src/convention/input_plan.rs	FormatCheck.case	method	pub(crate)	5	The case of the runtime's `Format` enum.
+sym	crates/gen-symfony/src/convention/input_plan.rs	InputPlan	struct	pub(crate)		The input of one operation.
+sym	crates/gen-symfony/src/convention/input_plan.rs	InputPlanner	struct	pub(crate)		Plans the input of `operation`, one member at a time.
+sym	crates/gen-symfony/src/convention/input_plan.rs	InputPlanner.enumeration	method	private	2	
+sym	crates/gen-symfony/src/convention/input_plan.rs	InputPlanner.list	method	private	3	
+sym	crates/gen-symfony/src/convention/input_plan.rs	InputPlanner.member	method	private	15	
+sym	crates/gen-symfony/src/convention/input_plan.rs	InputPlanner.new	method	pub(crate)		A planner under `rules`.
+sym	crates/gen-symfony/src/convention/input_plan.rs	InputPlanner.number_rules	method	private	2	
+sym	crates/gen-symfony/src/convention/input_plan.rs	InputPlanner.object	method	private	5	
+sym	crates/gen-symfony/src/convention/input_plan.rs	InputPlanner.params	method	private	5	
+sym	crates/gen-symfony/src/convention/input_plan.rs	InputPlanner.plan	method	pub(crate)		The input of `operation`, located at `at`.
+sym	crates/gen-symfony/src/convention/input_plan.rs	InputPlanner.scalar	method	private	2	
+sym	crates/gen-symfony/src/convention/input_plan.rs	InputPlanner.string_rules	method	private	2	
+sym	crates/gen-symfony/src/convention/input_plan.rs	ItemBound	enum	private	3	The bound of a list's item count.
+sym	crates/gen-symfony/src/convention/input_plan.rs	ItemBound.check	method	private	9	
+sym	crates/gen-symfony/src/convention/input_plan.rs	ItemBound.rule_constant	method	private	8	
+sym	crates/gen-symfony/src/convention/input_plan.rs	JsonType	enum	pub(crate)		The JSON type a member checks, the runtime enum's case.
+sym	crates/gen-symfony/src/convention/input_plan.rs	JsonType.case	method	pub(crate)	3	The case of the runtime's `JsonType` enum.
+sym	crates/gen-symfony/src/convention/input_plan.rs	MemberPlan	struct	pub(crate)		One checked member of the input.
+sym	crates/gen-symfony/src/convention/input_plan.rs	NATIVE_PATTERN_MODIFIERS	constant	pub(crate)		The modifiers of a pattern the generated check and `Regex` read under `rules: native`.
+sym	crates/gen-symfony/src/convention/input_plan.rs	NativeConstraint	struct	pub(crate)		A Symfony constraint that checks a rule, with the rule in its payload.
+sym	crates/gen-symfony/src/convention/input_plan.rs	Nullability	enum	pub(crate)		Whether the member admits null.
+sym	crates/gen-symfony/src/convention/input_plan.rs	Presence	enum	pub(crate)		Whether the member may be left out.
+sym	crates/gen-symfony/src/convention/input_plan.rs	RECURSIVE_SCHEMA_FORM	constant	private		
+sym	crates/gen-symfony/src/convention/input_plan.rs	Requirement	struct	private	6	How a member is required and what nullability its declaration gives it.
+sym	crates/gen-symfony/src/convention/input_plan.rs	Requirement.of	method	private	23	
+sym	crates/gen-symfony/src/convention/input_plan.rs	UnknownKeys	enum	pub(crate)		What an object member does with a key it does not declare.
+sym	crates/gen-symfony/src/convention/input_plan.rs	format_check_of	function	private	2	
+sym	crates/gen-symfony/src/convention/input_plan.rs	is_nullable_use	function	private	2	
+file	crates/gen-symfony/src/convention/number_bounds.rs	The number bounds of a member and the Symfony comparison constraint that checks each (`NumberBounds.php`): one constraint per bound and n...
+sym	crates/gen-symfony/src/convention/number_bounds.rs	INVALID_VALUE_CODE	constant	private		
+sym	crates/gen-symfony/src/convention/number_bounds.rs	NumberBound	enum	pub(crate)		A bound of a number: its contract rule and the constraint that checks it.
+sym	crates/gen-symfony/src/convention/number_bounds.rs	NumberBound.constraint	method	pub(crate)	5	The Symfony constraint that checks the bound.
+sym	crates/gen-symfony/src/convention/number_bounds.rs	NumberBound.contract_rule	method	pub(crate)		The contract rule's name.
+sym	crates/gen-symfony/src/convention/number_bounds.rs	NumberBound.rule_constant	method	pub(crate)		The runtime's rule constant of the bound (`EXCLUSIVE_MINIMUM`).
+sym	crates/gen-symfony/src/convention/number_bounds.rs	declared_bounds	function	pub(crate)		The bounds `refinements` declares, each with its decimal as written in the IR.
+sym	crates/gen-symfony/src/convention/number_bounds.rs	is_decimal	function	pub(crate)	2	Whether `literal` is `-?(0|[1-9][0-9]*)(\.[0-9]+)?([eE][+-]?[0-9]+)?`, a decimal literal PHP reads as a number.
+sym	crates/gen-symfony/src/convention/number_bounds.rs	is_digits	function	private	4	
+sym	crates/gen-symfony/src/convention/number_bounds.rs	is_whole_part	function	private	2	
+sym	crates/gen-symfony/src/convention/number_bounds.rs	valid_bounds	function	pub(crate)		The bounds of `refinements`, each a decimal literal PHP reads as a number; one that is not is refused at `at` and left out.
+file	crates/gen-symfony/src/convention/route_loader_plan.rs	The routes of one api as the loader registers them (`RouteLoaderFile.php`): each placeholder named after its input property (`{taskId}`, ...
+sym	crates/gen-symfony/src/convention/route_loader_plan.rs	LITERAL_CODE	constant	private		
+sym	crates/gen-symfony/src/convention/route_loader_plan.rs	LITERAL_FIX	constant	private		
+sym	crates/gen-symfony/src/convention/route_loader_plan.rs	LoaderRoute	struct	pub		One route of the loader.
+sym	crates/gen-symfony/src/convention/route_loader_plan.rs	MIXED_CODE	constant	private		
+sym	crates/gen-symfony/src/convention/route_loader_plan.rs	MIXED_FIX	constant	private		
+sym	crates/gen-symfony/src/convention/route_loader_plan.rs	PATH_SEPARATOR	constant	private		
+sym	crates/gen-symfony/src/convention/route_loader_plan.rs	SYNTAX_CHARACTERS	constant	private		
+sym	crates/gen-symfony/src/convention/route_loader_plan.rs	SegmentKind	enum	private		What a path segment is, in registration order: a literal sorts before a placeholder.
+sym	crates/gen-symfony/src/convention/route_loader_plan.rs	plan_loader_routes	function	pub(crate)		The routes of the operations `placed` (each with its index in the IR), in the order the loader registers them.
+sym	crates/gen-symfony/src/convention/route_loader_plan.rs	symfony_path	function	private	2	

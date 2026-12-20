@@ -1,0 +1,3 @@
+dir	scripts/consumers/targets/nextjs/app/v1/hooks/[[...path]]		
+file	scripts/consumers/targets/nextjs/app/v1/hooks/[[...path]]/route.tsx	
+sym	scripts/consumers/targets/nextjs/app/v1/hooks/[[...path]]/route.tsx	runtime	constant	export		

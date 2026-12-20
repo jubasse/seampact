@@ -1,0 +1,280 @@
+dir	packages/core/compiler/src/passes/access/rights		The access.rights half (ADR 0006): rights, rules, scopes,...
+file	packages/core/compiler/src/passes/access/rights/bucket-keys.ts	
+sym	packages/core/compiler/src/passes/access/rights/bucket-keys.ts	AccessRightsBucketKeysInput	interface	export		What one route's bucket uses need besides the catalogues.
+sym	packages/core/compiler/src/passes/access/rights/bucket-keys.ts	COUNTABLE_TYPES	constant	private		
+sym	packages/core/compiler/src/passes/access/rights/bucket-keys.ts	KeyProblem	interface	private		
+sym	packages/core/compiler/src/passes/access/rights/bucket-keys.ts	accessRightsCheckBucketKeys	function	export		Reports each key of a bucket the route counts in that the route cannot fill.
+sym	packages/core/compiler/src/passes/access/rights/bucket-keys.ts	bodyKeyProblem	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/bucket-keys.ts	inputProperty	function	private	2	A property of the route's object input schema.
+sym	packages/core/compiler/src/passes/access/rights/bucket-keys.ts	keyProblem	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/bucket-keys.ts	proofKeyProblem	function	private	2	A body key that is no input field: a body proof, sensitive by definition, or nothing the body carries.
+file	packages/core/compiler/src/passes/access/rights/catalogues.ts	
+sym	packages/core/compiler/src/passes/access/rights/catalogues.ts	ADDRESS_BITS	constant	private		The largest prefix an address bucket key may count (an IPv6 address).
+sym	packages/core/compiler/src/passes/access/rights/catalogues.ts	AccessRightsCatalogues	interface	export		The catalogues this half builds, by id, before it writes them.
+sym	packages/core/compiler/src/passes/access/rights/catalogues.ts	PROOF_PLACEMENTS	constant	private		
+sym	packages/core/compiler/src/passes/access/rights/catalogues.ts	RIGHT_PATTERN_POINTER	constant	private		
+sym	packages/core/compiler/src/passes/access/rights/catalogues.ts	RightDeclaration	interface	private		
+sym	packages/core/compiler/src/passes/access/rights/catalogues.ts	UNREADABLE_PROOF_KINDS	constant	private	2	
+sym	packages/core/compiler/src/passes/access/rights/catalogues.ts	WithinOutcome	alias	private	3	What one walk of a `within` chain found, kept for every scope on it: the chain ends at a root scope, or it is refused and `report` says why.
+sym	packages/core/compiler/src/passes/access/rights/catalogues.ts	accessRightsCatalogues	function	export		Builds the four catalogues, reporting each declaration's errors.
+sym	packages/core/compiler/src/passes/access/rights/catalogues.ts	accessRightsCheckName	function	export		Checks a right name, declared or derived, against the naming rules (ADR 0002 section 4, ADR 0007 section 2): `conventions.rights.pattern`...
+sym	packages/core/compiler/src/passes/access/rights/catalogues.ts	accessRightsRightErrors	function	export		A right's `errors` as written, else the code of the `forbidden` role.
+sym	packages/core/compiler/src/passes/access/rights/catalogues.ts	bucketOf	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/catalogues.ts	forbiddenCodeOf	function	private	2	The role binding is a code, or `{ code, params }` (ADR 0002 section 11); the core binds every role by default.
+sym	packages/core/compiler/src/passes/access/rights/catalogues.ts	proofPlacement	function	private	2	The authoring schema allows a proof in a header or the body only.
+sym	packages/core/compiler/src/passes/access/rights/catalogues.ts	reportUndeclaredWithin	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/catalogues.ts	reportWithinCycle	function	private	2	A cycle is reported once, at its first scope by name, whatever scope's chain reached it.
+sym	packages/core/compiler/src/passes/access/rights/catalogues.ts	rightOf	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/catalogues.ts	rightPatternOf	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/catalogues.ts	rightSubjectOf	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/catalogues.ts	ruleOf	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/catalogues.ts	scopeOf	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/catalogues.ts	withinChainTerminates	function	private	2	Follows `within` from a scope up to a root scope: each parent must be declared, and the chain never cycles.
+sym	packages/core/compiler/src/passes/access/rights/catalogues.ts	withinOf	constant	private	2	
+file	packages/core/compiler/src/passes/access/rights/field-rights.ts	
+sym	packages/core/compiler/src/passes/access/rights/field-rights.ts	AccessRightsFieldRightsInput	interface	export		
+sym	packages/core/compiler/src/passes/access/rights/field-rights.ts	Direction	alias	private		
+sym	packages/core/compiler/src/passes/access/rights/field-rights.ts	Reached	interface	private		
+sym	packages/core/compiler/src/passes/access/rights/field-rights.ts	accessRightsFieldRights	function	export		
+sym	packages/core/compiler/src/passes/access/rights/field-rights.ts	byLocation	constant	private	2	Every use of one key shares its schema, pointer and direction, so the first one sorts the key.
+sym	packages/core/compiler/src/passes/access/rights/field-rights.ts	compared	constant	private		
+sym	packages/core/compiler/src/passes/access/rights/field-rights.ts	entryOf	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/field-rights.ts	fieldRightOf	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/field-rights.ts	inputPolicyOf	function	private	2	The field's own `input`, else `conventions.restrictedInput` (reject by default, A21).
+sym	packages/core/compiler/src/passes/access/rights/field-rights.ts	reportConflict	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/field-rights.ts	sameEntry	constant	private	2	Two entries at one pointer agree when they differ by their derivation only.
+file	packages/core/compiler/src/passes/access/rights/field-subjects.ts	
+sym	packages/core/compiler/src/passes/access/rights/field-subjects.ts	AccessRightsFieldRoute	interface	export		The route a field right is listed on, with its resolved scopes.
+sym	packages/core/compiler/src/passes/access/rights/field-subjects.ts	AccessRightsSubjectResult	alias	export		A found subject (absent for a right without one), or undefined after an error.
+sym	packages/core/compiler/src/passes/access/rights/field-subjects.ts	ScopeUse	interface	private		
+sym	packages/core/compiler/src/passes/access/rights/field-subjects.ts	accessRightsFieldText	constant	export		The field as a message names it: the body's schema and the pointer.
+sym	packages/core/compiler/src/passes/access/rights/field-subjects.ts	accessRightsIdSchemaOf	function	export		The schema a resource right's subject must have: its id schema, with the schema it names.
+sym	packages/core/compiler/src/passes/access/rights/field-subjects.ts	accessRightsInputSubject	function	export		On input the subject must be found (ADR 0003 section 6).
+sym	packages/core/compiler/src/passes/access/rights/field-subjects.ts	accessRightsOutputSubject	function	export		On output a resource right reads the holder's property whose schema is the right's id schema.
+sym	packages/core/compiler/src/passes/access/rights/field-subjects.ts	restrictedHere	constant	private		
+sym	packages/core/compiler/src/passes/access/rights/field-subjects.ts	scopeSubject	function	private	2	
+file	packages/core/compiler/src/passes/access/rights/filtered-by.ts	
+sym	packages/core/compiler/src/passes/access/rights/filtered-by.ts	accessRightsFilteredBy	function	export		The route's `filteredBy` right, undefined when not written or refused.
+file	packages/core/compiler/src/passes/access/rights/index.ts	The access.rights half (ADR 0006): rights, rules, scopes, buckets, per-operation requirements, rule proofs and bucket key checks.
+file	packages/core/compiler/src/passes/access/rights/packs.ts	
+sym	packages/core/compiler/src/passes/access/rights/packs.ts	AccessRightsDeriveEntry	interface	export		
+sym	packages/core/compiler/src/passes/access/rights/packs.ts	DerivedRightInput	interface	private		
+sym	packages/core/compiler/src/passes/access/rights/packs.ts	OP_SLOT	constant	private		
+sym	packages/core/compiler/src/passes/access/rights/packs.ts	PACK_LAYER	constant	private		
+sym	packages/core/compiler/src/passes/access/rights/packs.ts	RESOURCE_SLOT	constant	private		
+sym	packages/core/compiler/src/passes/access/rights/packs.ts	accessRightsDeclareRight	function	export		Applies an entry's `declareRight` to a route: the right its name template gives, added to the catalogue with `derivedFrom`, or, when the ...
+sym	packages/core/compiler/src/passes/access/rights/packs.ts	accessRightsDeriveEntries	function	export		The derive entries of the api, in application order: the packs in order, each pack's entries in written order.
+sym	packages/core/compiler/src/passes/access/rights/packs.ts	accessRightsExpand	function	export		A template over `{resource}` (the collection or single the route belongs to) and `{op}` (the `ops` name, else the route's name), expanded...
+sym	packages/core/compiler/src/passes/access/rights/packs.ts	accessRightsSelects	function	export		True when the route matches every criterion of the entry's selector (ADR 0002 section 2).
+sym	packages/core/compiler/src/passes/access/rights/packs.ts	checkSameSubject	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/packs.ts	derivedSubject	function	private	2	`subject.member` on a route of a collection's member scope, `subject.collection` elsewhere; absent is `none`.
+sym	packages/core/compiler/src/passes/access/rights/packs.ts	itemName	function	private	2	A named item is its schema name; an inline one takes the name tree.schemas gave its hoisted schema.
+sym	packages/core/compiler/src/passes/access/rights/packs.ts	resourceSubject	function	private	2	The item schema of the collection with its member id (ADR 0002 section 2, `subject.member: resource`).
+file	packages/core/compiler/src/passes/access/rights/params.ts	
+sym	packages/core/compiler/src/passes/access/rights/params.ts	AccessRightsParamsUse	interface	export		
+sym	packages/core/compiler/src/passes/access/rights/params.ts	LISTED_ISSUES	constant	private		A message lists the first issues, each quoted, and counts the rest.
+sym	packages/core/compiler/src/passes/access/rights/params.ts	accessRightsCheckParams	function	export		The params of a use, copied, when they fit; undefined after an error.
+sym	packages/core/compiler/src/passes/access/rights/params.ts	listedIssues	function	private	2	
+file	packages/core/compiler/src/passes/access/rights/pass.ts	
+sym	packages/core/compiler/src/passes/access/rights/pass.ts	accessRightsPass	constant	export		The access.rights half (ADR 0006 sections 2 and 3): the `rights`, `rules`, `scopes` and `buckets` catalogues and, per operation, the reso...
+sym	packages/core/compiler/src/passes/access/rights/pass.ts	accessRightsRun	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/pass.ts	entriesWith	constant	private	2	
+sym	packages/core/compiler/src/passes/access/rights/pass.ts	inputAfterProofs	constant	private	2	The input a route ends with and its body proofs, for the bucket keys that read the body.
+sym	packages/core/compiler/src/passes/access/rights/pass.ts	writeCatalogues	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/pass.ts	writeProofs	function	private	2	A created input is written in one assignment; a declared one gains its proofs only.
+sym	packages/core/compiler/src/passes/access/rights/pass.ts	writeSortKeyRights	function	private	2	
+file	packages/core/compiler/src/passes/access/rights/proofs.ts	
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	AUTHORIZATION_HEADER	constant	private		
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	AccessRightsProofs	interface	export		
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	AccessRightsProofsInput	interface	export		What one route's proofs need besides the catalogues.
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	EMPTY_BODY_SCHEMA	constant	private		
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	FIELD_MEDIA	constant	private		
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	PROOF_DERIVATION	constant	private		
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	PROOF_ONLY_MEDIA	constant	private		
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	ProofUse	interface	private		One requirement reading a proof, with the origins its element lists.
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	RouteHeader	interface	private		A request header the route already reads, which no header proof may name.
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	SIGNED_GET_FIX	constant	private		
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	SIGNED_INPUT_FIX	constant	private		
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	UNKNOWN_KEYS_DERIVATION	constant	private		
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	accessRightsProofs	function	export		The proofs of a route's requirements; each proof error of the route is reported.
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	createdInput	function	private	4	A body proof needs a body: a `get` has none, nor a `delete` that declares no input (ADR 0002 section 9).
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	csrfHeaders	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	derivedFromOf	constant	private		
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	fitsDeclaredInput	function	private	2	Whether body proofs fit a declared input: a `ref` use of an object schema whose properties and form fields bear none of the proofs' names.
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	headerParamOf	constant	private	2	
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	identitySchemeIds	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	identityUnknownKeys	function	private	2	The identity's policy, copied with its derivation as access.identity writes it on a declared input (ADR 0004 section 13), so every `ref` ...
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	inputProofOf	constant	private	2	
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	nameKey	constant	private		Header names are case-insensitive (RFC 9110 section 5.1); a body name is a JSON member name.
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	proofUses	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	proofWire	constant	private	2	A form or multipart proof is sent as a field of its type use is; tree.schemas answers the proof's schema position, as it does a form fiel...
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	reportSchemaClash	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	reportSignedWithoutInput	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	requirementOrigins	constant	private	2	A written requirement has its origin; a pack-derived one the origins of its derivation, the pack entry first.
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	routeHeaders	function	private	2	The declared request headers, then the credential and CSRF headers of the route identity's schemes.
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	schemeHeaders	function	private	2	access.identity resolves every scheme an identity names, so an unknown id is already its error.
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	sharedByName	function	private	3	The uses of one placement merged by name, in requirement order: a later use with the first one's schema adds its origins to it; one with ...
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	signedIdentityOf	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/proofs.ts	takesRouteHeader	function	private	2	Whether a header proof takes a header the route already reads; that clash is reported and the proof dropped.
+file	packages/core/compiler/src/passes/access/rights/read.ts	
+sym	packages/core/compiler/src/passes/access/rights/read.ts	AccessRightsRawObject	alias	export		
+sym	packages/core/compiler/src/passes/access/rights/read.ts	AccessRightsRawValue	alias	export		
+sym	packages/core/compiler/src/passes/access/rights/read.ts	EXTENSION_KEY	constant	private		`x-<prefix>-<key>` (ADR 0002 section 12): the prefix holds no dash, so the key is everything after it.
+sym	packages/core/compiler/src/passes/access/rights/read.ts	accessRightsDocs	function	export		The `docs` of a declaration: its written `summary` and `description`.
+sym	packages/core/compiler/src/passes/access/rights/read.ts	accessRightsEntries	function	export		The entries of a mapping member whose values are mappings, in written order.
+sym	packages/core/compiler/src/passes/access/rights/read.ts	accessRightsExtensions	function	export		The extension values written on a declaration (`x-<prefix>-<key>`), copied into the IR slot `{ <prefix>: { <key>: value } }`.
+sym	packages/core/compiler/src/passes/access/rights/read.ts	accessRightsMember	constant	export		An own member of a raw mapping; undefined when absent or when `object` is no mapping.
+sym	packages/core/compiler/src/passes/access/rights/read.ts	accessRightsOriginOf	function	export		The origin of a node of the merged raw tree the half read, copied for the draft.
+sym	packages/core/compiler/src/passes/access/rights/read.ts	accessRightsSchemaName	function	export		The schema name a written schema position holds (`TaskId`, or `{ $ref: TaskId }`), undefined for an inline schema.
+sym	packages/core/compiler/src/passes/access/rights/read.ts	accessRightsString	function	export		A string member; undefined when absent or of another type.
+sym	packages/core/compiler/src/passes/access/rights/read.ts	accessRightsStrings	function	export		The strings of a list member, in written order; an empty list when absent.
+file	packages/core/compiler/src/passes/access/rights/report.ts	
+sym	packages/core/compiler/src/passes/access/rights/report.ts	AccessRightsProblem	interface	export		
+sym	packages/core/compiler/src/passes/access/rights/report.ts	AccessRightsRelated	interface	export		
+sym	packages/core/compiler/src/passes/access/rights/report.ts	AccessRightsReporter	interface	export		
+sym	packages/core/compiler/src/passes/access/rights/report.ts	AccessRightsReporter.error	method	public		
+sym	packages/core/compiler/src/passes/access/rights/report.ts	AccessRightsRule	alias	export		The rules this half reports, each `seampact/access/<rule>`.
+sym	packages/core/compiler/src/passes/access/rights/report.ts	CUT_MARK	constant	private		
+sym	packages/core/compiler/src/passes/access/rights/report.ts	QUOTED_TEXT_LIMIT	constant	private		An author's text quoted in a message is cut to this many characters, so a message stays readable.
+sym	packages/core/compiler/src/passes/access/rights/report.ts	accessRightsQuoted	constant	export		An author's text as a message quotes it, cut past `QUOTED_TEXT_LIMIT` characters.
+sym	packages/core/compiler/src/passes/access/rights/report.ts	accessRightsReporter	function	export		Reports the half's errors through its context, each located at its pointer.
+sym	packages/core/compiler/src/passes/access/rights/report.ts	isDiagnosticOrigin	constant	private		
+file	packages/core/compiler/src/passes/access/rights/requires.ts	
+sym	packages/core/compiler/src/passes/access/rights/requires.ts	AccessRightsItemChecks	interface	export		Checks requirement items once each, whatever the number of routes they apply to: the target, its params and its bucket.
+sym	packages/core/compiler/src/passes/access/rights/requires.ts	AccessRightsRequiresInput	interface	export		What one route's requirements need besides the catalogues.
+sym	packages/core/compiler/src/passes/access/rights/requires.ts	BuiltRequirement	interface	private	2	
+sym	packages/core/compiler/src/passes/access/rights/requires.ts	RequirementUse	interface	private		One use of a requirement item on a route, before it is checked.
+sym	packages/core/compiler/src/passes/access/rights/requires.ts	accessRightsCheckRequirementEntries	function	export		Checks every entry of the `requirements` catalogue once, used or not: its target, params and bucket.
+sym	packages/core/compiler/src/passes/access/rights/requires.ts	accessRightsItemChecks	constant	export		
+sym	packages/core/compiler/src/passes/access/rights/requires.ts	accessRightsRequirements	function	export		The ordered requirements of a route, each checked; the route's other requirement errors are reported.
+sym	packages/core/compiler/src/passes/access/rights/requires.ts	checkBucket	function	private	2	A rule declared with `bucket: true` takes a declared bucket at each use; any other rule takes none.
+sym	packages/core/compiler/src/passes/access/rights/requires.ts	checkCallerRight	function	private	2	Every route of a service api requires the api's caller right (ADR 0002 section 5, FR-8).
+sym	packages/core/compiler/src/passes/access/rights/requires.ts	checkGuest	function	private	2	A right reaches an anonymous caller on a public or optional-auth route only when it is guest-enabled (SCN-063), unless `conventions.acces...
+sym	packages/core/compiler/src/passes/access/rights/requires.ts	checkItem	function	private	3	The route-independent checks of an item: its target exists, its params fit, its bucket is allowed and declared.
+sym	packages/core/compiler/src/passes/access/rights/requires.ts	checkTargetAndParams	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/requires.ts	derivedTarget	function	private	2	A pack's `require` names a rule, or a right template expanded for the route; undefined after an error.
+sym	packages/core/compiler/src/passes/access/rights/requires.ts	derivedUses	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/requires.ts	equalityKey	function	private	2	Two requirements are the same when they name the same right or rule with equal params, bucket and subject; no params and empty params are...
+sym	packages/core/compiler/src/passes/access/rights/requires.ts	requirementOf	function	private	2	The route-dependent part: a right's subject and the guest rule (CHK-087).
+sym	packages/core/compiler/src/passes/access/rights/requires.ts	targetOf	function	private	4	The authoring schema requires an item to name a right or a rule.
+sym	packages/core/compiler/src/passes/access/rights/requires.ts	withoutRepeats	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/requires.ts	writtenUses	function	private	2	
+file	packages/core/compiler/src/passes/access/rights/restricted-fields.ts	
+sym	packages/core/compiler/src/passes/access/rights/restricted-fields.ts	AccessRightsDraftSchemas	alias	export		
+sym	packages/core/compiler/src/passes/access/rights/restricted-fields.ts	AccessRightsFieldWalk	interface	export		The walk of one operation: `reached` counts its restricted fields and recursive hits so far.
+sym	packages/core/compiler/src/passes/access/rights/restricted-fields.ts	AccessRightsObjectSchema	alias	export		
+sym	packages/core/compiler/src/passes/access/rights/restricted-fields.ts	AccessRightsRefusedPosition	interface	export		A position whose type use cannot hold a restricted field, as a message names it, and where it is written.
+sym	packages/core/compiler/src/passes/access/rights/restricted-fields.ts	AccessRightsRestrictedField	interface	export		A restricted property reached from a body: the body's schema, the pointer, and the object holding it.
+sym	packages/core/compiler/src/passes/access/rights/restricted-fields.ts	DraftProperty	alias	private		
+sym	packages/core/compiler/src/passes/access/rights/restricted-fields.ts	DraftTypeUse	alias	private		
+sym	packages/core/compiler/src/passes/access/rights/restricted-fields.ts	FIELD_RIGHTS_PER_OPERATION_LIMIT	constant	export		The most restricted fields one operation may reach, each one entry of its field rights.
+sym	packages/core/compiler/src/passes/access/rights/restricted-fields.ts	WalkAt	interface	private		
+sym	packages/core/compiler/src/passes/access/rights/restricted-fields.ts	accessRightsFieldWalkExceeded	constant	export		
+sym	packages/core/compiler/src/passes/access/rights/restricted-fields.ts	accessRightsRefuseRestrictionsBelow	function	export	2	Refuses every restricted field the use reaches, each at its written restriction, once per schema.
+sym	packages/core/compiler/src/passes/access/rights/restricted-fields.ts	accessRightsRestrictedFields	function	export		A body that is not a reference (an array of them) is walked from each schema it reaches, its pointers relative to that schema, since an e...
+sym	packages/core/compiler/src/passes/access/rights/restricted-fields.ts	accessRightsRestrictionReaching	function	export		The schemas from which a restricted field can be reached, through any reference or JSON content.
+sym	packages/core/compiler/src/passes/access/rights/restricted-fields.ts	refusePosition	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/restricted-fields.ts	schemaOf	function	export		The schema of an id; tree.schemas wrote every schema a use names.
+sym	packages/core/compiler/src/passes/access/rights/restricted-fields.ts	schemaReferences	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/restricted-fields.ts	useReferences	function	private	3	
+sym	packages/core/compiler/src/passes/access/rights/restricted-fields.ts	walkReference	function	private	3	
+sym	packages/core/compiler/src/passes/access/rights/restricted-fields.ts	walkSchema	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/restricted-fields.ts	walkUse	function	private	3	
+file	packages/core/compiler/src/passes/access/rights/restricted-positions.ts	
+sym	packages/core/compiler/src/passes/access/rights/restricted-positions.ts	PositionWalk	interface	private		
+sym	packages/core/compiler/src/passes/access/rights/restricted-positions.ts	Positioned	alias	private		
+sym	packages/core/compiler/src/passes/access/rights/restricted-positions.ts	accessRightsRefuseErrorParams	function	export		Refuses a restricted field reached from the params of an error the contract declares, whatever route answers it.
+sym	packages/core/compiler/src/passes/access/rights/restricted-positions.ts	accessRightsRefuseRoutePositions	function	export		Refuses a restricted field reached from the route's query parameters, request headers or response headers.
+sym	packages/core/compiler/src/passes/access/rights/restricted-positions.ts	authoredPointer	constant	private		A derived position has a core origin, which a diagnostic cannot point at.
+sym	packages/core/compiler/src/passes/access/rights/restricted-positions.ts	errorParamsUse	function	private	2	The params of a default code the layer redeclares take the code's reserved schema id, which the schema service does not answer for that p...
+sym	packages/core/compiler/src/passes/access/rights/restricted-positions.ts	optionalPointer	constant	private	2	
+file	packages/core/compiler/src/passes/access/rights/restrictions.ts	
+sym	packages/core/compiler/src/passes/access/rights/restrictions.ts	AccessRightsCheckedRestriction	interface	export		A checked restriction: its declared right and its params, copied.
+sym	packages/core/compiler/src/passes/access/rights/restrictions.ts	AccessRightsRestrictionChecks	interface	export		The pass-wide state of the restriction checks: each checked restriction by origin pointer (a failed one is remembered as undefined, so it...
+sym	packages/core/compiler/src/passes/access/rights/restrictions.ts	accessRightsCheckRestriction	function	export		A restriction's right is declared and its params fit, checked once per restriction.
+sym	packages/core/compiler/src/passes/access/rights/restrictions.ts	accessRightsRestrictionChecks	constant	export		Fresh checks, given the schemas from which a restricted field can be reached.
+sym	packages/core/compiler/src/passes/access/rights/restrictions.ts	accessRightsRestrictionOrigin	function	export		The origin tree.schemas gave a `restrictedTo`, where its errors are located.
+sym	packages/core/compiler/src/passes/access/rights/restrictions.ts	checkedRestriction	function	private	2	
+file	packages/core/compiler/src/passes/access/rights/routes.ts	
+sym	packages/core/compiler/src/passes/access/rights/routes.ts	API_KIND_DEFAULT	constant	private		
+sym	packages/core/compiler/src/passes/access/rights/routes.ts	AccessRightsAccessKind	alias	export		How a route is reached (ADR 0002 section 9): an identity is required, optional, or none (public).
+sym	packages/core/compiler/src/passes/access/rights/routes.ts	AccessRightsApi	interface	export		The api facts the access checks read: its kind and, on a service api, its caller (ADR 0002 section 5).
+sym	packages/core/compiler/src/passes/access/rights/routes.ts	AccessRightsRoute	interface	export		
+sym	packages/core/compiler/src/passes/access/rights/routes.ts	accessOf	function	private	2	access.identity writes each operation's `access` (ADR 0006 section 3), except on a relay route, whose access is direction-dependent: it r...
+sym	packages/core/compiler/src/passes/access/rights/routes.ts	accessRightsApi	function	export		The api's kind and caller, from the merged raw tree.
+sym	packages/core/compiler/src/passes/access/rights/routes.ts	accessRightsResourceOf	function	export		The collection or single a route belongs to: its nearest such ancestor (ADR 0002 section 2, `{resource}`).
+sym	packages/core/compiler/src/passes/access/rights/routes.ts	accessRightsRoutes	function	export		Every operation of the draft with its tree node, in draft order.
+sym	packages/core/compiler/src/passes/access/rights/routes.ts	accessRightsScopeOf	function	export		The nearest `scope` node at or above `node`, and the collection it belongs to.
+file	packages/core/compiler/src/passes/access/rights/schema-use.ts	
+sym	packages/core/compiler/src/passes/access/rights/schema-use.ts	AccessRightsContext	alias	export		
+sym	packages/core/compiler/src/passes/access/rights/schema-use.ts	accessRightsParamsRef	function	export		The params schema of a right or rule: tree.schemas names it (a fields map is hoisted as `<Owner>Params`).
+sym	packages/core/compiler/src/passes/access/rights/schema-use.ts	accessRightsTypeUse	function	export		The type use of the schema written at `pointer`.
+file	packages/core/compiler/src/passes/access/rights/scopes.ts	
+sym	packages/core/compiler/src/passes/access/rights/scopes.ts	ScopeUse	interface	private		
+sym	packages/core/compiler/src/passes/access/rights/scopes.ts	accessRightsOperationScopes	function	export		The resolved scopes of the route at `node`, each with its source and the origin of the node that entered it.
+sym	packages/core/compiler/src/passes/access/rights/scopes.ts	accessRightsScopeAncestors	function	export		The scopes `scope` is within, nearest first.
+sym	packages/core/compiler/src/passes/access/rights/scopes.ts	checkEnteredOnce	function	private	2	A scope entered twice, below one of its own child scopes, or without its parent entered is an error; true when `use` may be resolved.
+sym	packages/core/compiler/src/passes/access/rights/scopes.ts	resolutionOrder	function	private	2	One node's scopes: each after the ones it is within, then by name.
+sym	packages/core/compiler/src/passes/access/rights/scopes.ts	usesByNode	function	private	2	The scope entries from the root down, grouped by the node that wrote them; an undeclared scope is reported, a declared one that was refus...
+file	packages/core/compiler/src/passes/access/rights/sort-keys.ts	
+sym	packages/core/compiler/src/passes/access/rights/sort-keys.ts	AccessRightsSortKeyRights	alias	export		The right, its subject and its derivation for each sort key of the route, by index; empty for a route without keys.
+sym	packages/core/compiler/src/passes/access/rights/sort-keys.ts	AccessRightsSortKeysInput	interface	export		
+sym	packages/core/compiler/src/passes/access/rights/sort-keys.ts	KeyUse	interface	private	2	
+sym	packages/core/compiler/src/passes/access/rights/sort-keys.ts	LIST_SHAPES	constant	private		
+sym	packages/core/compiler/src/passes/access/rights/sort-keys.ts	Rights	alias	private		
+sym	packages/core/compiler/src/passes/access/rights/sort-keys.ts	accessRightsSortKeyRights	function	export		
+sym	packages/core/compiler/src/passes/access/rights/sort-keys.ts	inheritedRight	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/sort-keys.ts	itemObjectsOf	function	private	2	The item objects of a list: the body of its page or list response, a reference to an object or to a union whose variants are all objects;...
+sym	packages/core/compiler/src/passes/access/rights/sort-keys.ts	keyRestriction	function	private	2	The restriction of the key's field on every item object: none, the one they share, or "refused" when they differ.
+sym	packages/core/compiler/src/passes/access/rights/sort-keys.ts	keyRight	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/sort-keys.ts	keySubject	function	private	2	The key's subject (absent for a right without one), or undefined after an error.
+sym	packages/core/compiler/src/passes/access/rights/sort-keys.ts	writtenRight	function	private	2	The right a sortable entry writes (`{ key, right }`), checked against the rights catalogue; a right with params is refused, since a sort ...
+file	packages/core/compiler/src/passes/access/rights/source.ts	
+sym	packages/core/compiler/src/passes/access/rights/source.ts	ADDRESS_PREFIX	constant	private		
+sym	packages/core/compiler/src/passes/access/rights/source.ts	BARE_SOURCES	constant	private		
+sym	packages/core/compiler/src/passes/access/rights/source.ts	BareSource	alias	private		
+sym	packages/core/compiler/src/passes/access/rights/source.ts	NAMED_SOURCES	constant	private		
+sym	packages/core/compiler/src/passes/access/rights/source.ts	NamedSource	alias	private		
+sym	packages/core/compiler/src/passes/access/rights/source.ts	accessRightsSourceText	function	export		The text of an IR value source, as a contract writes it.
+sym	packages/core/compiler/src/passes/access/rights/source.ts	accessRightsValueSource	function	export		The IR form of a value source text, undefined for a text outside the grammar's forms.
+sym	packages/core/compiler/src/passes/access/rights/source.ts	isBareSource	constant	private		
+sym	packages/core/compiler/src/passes/access/rights/source.ts	isNamedSource	constant	private		
+file	packages/core/compiler/src/passes/access/rights/subjects.ts	
+sym	packages/core/compiler/src/passes/access/rights/subjects.ts	AccessRightsSourceSchema	interface	export		The schema a value source reads: its type use, and the schema it names when the position names one.
+sym	packages/core/compiler/src/passes/access/rights/subjects.ts	AccessRightsSubjectInput	interface	export		
+sym	packages/core/compiler/src/passes/access/rights/subjects.ts	AccessRightsSubjectResult	alias	export		The subject of a requirement: absent for a right without subject, undefined after an error.
+sym	packages/core/compiler/src/passes/access/rights/subjects.ts	DefaultSubject	alias	private		
+sym	packages/core/compiler/src/passes/access/rights/subjects.ts	MemberId	interface	private		A member id of a collection whose member scope holds the route.
+sym	packages/core/compiler/src/passes/access/rights/subjects.ts	OPTIONAL_FIELD	constant	private		
+sym	packages/core/compiler/src/passes/access/rights/subjects.ts	accessRightsDefaultMemberId	function	export	2	The nearest collection with a member id of the expected schema decides: one such id is the default, two or more are ambiguous.
+sym	packages/core/compiler/src/passes/access/rights/subjects.ts	accessRightsPropertySchema	function	export	2	The schema of an object property: its type use, and the schema its written position names, if any.
+sym	packages/core/compiler/src/passes/access/rights/subjects.ts	accessRightsSameSchema	function	export	2	
+sym	packages/core/compiler/src/passes/access/rights/subjects.ts	accessRightsSubject	function	export		
+sym	packages/core/compiler/src/passes/access/rights/subjects.ts	defaultedSubject	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/subjects.ts	describe	constant	private	2	
+sym	packages/core/compiler/src/passes/access/rights/subjects.ts	fieldsSchema	function	private	3	A query field or request header the route declares, in a fields map of the route or an ancestor.
+sym	packages/core/compiler/src/passes/access/rights/subjects.ts	memberIds	function	private		The member ids of the collections whose member scope holds `node`, nearest first, each in written order.
+sym	packages/core/compiler/src/passes/access/rights/subjects.ts	pathSchema	function	private	2	A path parameter: a member id, or a `pathParams` entry of the route or an ancestor, the nearest first.
+sym	packages/core/compiler/src/passes/access/rights/subjects.ts	positionSchema	function	private	2	The schema written at a raw position, compiled by the schema service.
+sym	packages/core/compiler/src/passes/access/rights/subjects.ts	principalSchema	function	private	2	A principal field (`principal.userId`, `principal.profile.id`), through the object schemas of the principal.
+sym	packages/core/compiler/src/passes/access/rights/subjects.ts	resourceSubject	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/subjects.ts	scopeSubject	function	private	2	
+sym	packages/core/compiler/src/passes/access/rights/subjects.ts	sourceSchema	function	private	2	
+file	packages/core/compiler/src/passes/access/rights/test-support.ts	
+sym	packages/core/compiler/src/passes/access/rights/test-support.ts	ACCESS_RIGHTS_FIXTURES	constant	export		The directory of this lane's fixtures.
+sym	packages/core/compiler/src/passes/access/rights/test-support.ts	AccessRightsRun	interface	export		
+sym	packages/core/compiler/src/passes/access/rights/test-support.ts	FIXTURES	constant	private		
+sym	packages/core/compiler/src/passes/access/rights/test-support.ts	PACK_LAYER	constant	private	3	
+sym	packages/core/compiler/src/passes/access/rights/test-support.ts	PACK_VERSION	constant	private	2	
+sym	packages/core/compiler/src/passes/access/rights/test-support.ts	REFERENCE_CONTRACT	constant	private		
+sym	packages/core/compiler/src/passes/access/rights/test-support.ts	accessRightsApiOf	function	export		
+sym	packages/core/compiler/src/passes/access/rights/test-support.ts	accessRightsLoadFiles	function	export		A workspace from in-memory files, its entry `api.yaml`; load diagnostics throw.
+sym	packages/core/compiler/src/passes/access/rights/test-support.ts	accessRightsLoadFixture	function	export		A workspace from a directory of this lane's fixtures, its entry `api.yaml`; load diagnostics throw.
+sym	packages/core/compiler/src/passes/access/rights/test-support.ts	accessRightsMarkerService	function	export		tree.schemas' service with the fixture's example check: params holding `DRAFT_FIXTURE_INVALID_EXAMPLE` do not fit, until tree.schemas che...
+sym	packages/core/compiler/src/passes/access/rights/test-support.ts	accessRightsReferenceDraft	function	export		The after-tree draft of a reference api plus the access.identity members of its access delta.
+sym	packages/core/compiler/src/passes/access/rights/test-support.ts	accessRightsReferenceWorkspace	function	export		The reference workspace, loaded once per test file.
+sym	packages/core/compiler/src/passes/access/rights/test-support.ts	accessRightsRunContract	function	export		Runs tree.schemas, tree.nodes, access.identity, then access.rights (guarded) on the first api of `workspace`.
+sym	packages/core/compiler/src/passes/access/rights/test-support.ts	accessRightsRunOn	function	export		Runs access.rights on `draft` with the guard on, as the orchestrator does.
+sym	packages/core/compiler/src/passes/access/rights/test-support.ts	accessRightsRunReference	function	export		Runs access.rights on a reference api, from its fixture draft, with the fixture schema service.
+sym	packages/core/compiler/src/passes/access/rights/test-support.ts	accessRightsRunReferenceHalves	function	export		Runs the real access.identity, then access.rights, each guarded, on the after-tree draft of a reference api, with the fixture schema serv...
+sym	packages/core/compiler/src/passes/access/rights/test-support.ts	loaded	function	private	2	A loaded workspace that also passes the validate stage, as every contract a half receives does.

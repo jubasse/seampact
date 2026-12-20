@@ -1,0 +1,225 @@
+dir	packages/core/cli/src/config		The app config and the monorepo root config as the CLI re...
+file	packages/core/cli/src/config/artefact-switches.ts	
+sym	packages/core/cli/src/config/artefact-switches.ts	ArtefactSelection	alias	export		
+sym	packages/core/cli/src/config/artefact-switches.ts	NATIVE_DOCS_ARTEFACT	constant	export		
+sym	packages/core/cli/src/config/artefact-switches.ts	booleanSwitchesOf	function	private	2	The on and off switches by artefact id; `bootCheck`'s object form tunes its checks and leaves it at its default.
+sym	packages/core/cli/src/config/artefact-switches.ts	dropUnwrittenWithoutNeeds	function	private	2	An artefact that only follows its needs (`leftOffWithoutNeeds`) and that the entry does not write is left off when a need is off; one the...
+sym	packages/core/cli/src/config/artefact-switches.ts	frameworkRoutesSwitchOf	function	export		The `bootCheck.frameworkRoutes` switch an entry writes in `bootCheck`'s object form.
+sym	packages/core/cli/src/config/artefact-switches.ts	hookCheckLevelOf	function	export		`error` unless the entry writes a level.
+sym	packages/core/cli/src/config/artefact-switches.ts	hookCheckSwitchOf	function	export		The `bootCheck.hooks` level an entry writes in `bootCheck`'s object form.
+sym	packages/core/cli/src/config/artefact-switches.ts	isFrameworkRouteCheckOff	function	export		Off when the entry switches the whole boot check off, or its framework-route check alone.
+sym	packages/core/cli/src/config/artefact-switches.ts	isFrameworkRouteCheckStrict	function	export		Strict when the entry asks every app route checked, not only those under the contract's base paths.
+sym	packages/core/cli/src/config/artefact-switches.ts	neededArtefactProblems	function	private	3	Each generated artefact needing one that stays off, named with it.
+sym	packages/core/cli/src/config/artefact-switches.ts	noArtefactProblem	function	private	2	An entry generating nothing would only empty its output directory.
+sym	packages/core/cli/src/config/artefact-switches.ts	quotedList	function	private	3	
+sym	packages/core/cli/src/config/artefact-switches.ts	selectArtefacts	function	export		
+sym	packages/core/cli/src/config/artefact-switches.ts	unknownSwitchFix	function	private	2	
+sym	packages/core/cli/src/config/artefact-switches.ts	unknownSwitchProblems	function	private	2	
+file	packages/core/cli/src/config/compatibility-check.ts	
+sym	packages/core/cli/src/config/compatibility-check.ts	CompatibilityInput	interface	export		
+sym	packages/core/cli/src/config/compatibility-check.ts	CompatibilityOutcome	interface	export		
+sym	packages/core/cli/src/config/compatibility-check.ts	allowUntestedItemOf	function	private		A 0.x framework breaks in its minors, so its item names the minor: `fastapi@0.162`; any other names the major.
+sym	packages/core/cli/src/config/compatibility-check.ts	checkAppCompatibility	function	export		Reads each entry's installed framework version from its output directory, where the generated code resolves its imports, then checks the ...
+sym	packages/core/cli/src/config/compatibility-check.ts	checkCompatibility	function	export	2	Pure: the matrix is a parameter, so a test passes one with an incompatible major.
+sym	packages/core/cli/src/config/compatibility-check.ts	checkEntry	function	private	2	
+sym	packages/core/cli/src/config/compatibility-check.ts	checkLibrary	function	private	2	A library the entry's artefact imports: tested majors only, no incompatible record.
+sym	packages/core/cli/src/config/compatibility-check.ts	foreignFrameworkProblems	function	private	2	Each `allowUntested` item naming another framework than the one the target serves.
+sym	packages/core/cli/src/config/compatibility-check.ts	frameworkIdOf	function	private	3	`<framework>@<major>`, as the schema checked it.
+sym	packages/core/cli/src/config/compatibility-check.ts	isSelected	function	private	2	A library with a selector is imported only when the entry's option has that value.
+sym	packages/core/cli/src/config/compatibility-check.ts	knownIds	function	private	2	The ids `allowUntested` may name: the framework and each library of the target.
+sym	packages/core/cli/src/config/compatibility-check.ts	librariesInUse	function	private	2	The libraries of the record whose artefact the entry generates; an entry whose artefacts are refused is reported by the artefact selectio...
+sym	packages/core/cli/src/config/compatibility-check.ts	matrixRecordOf	function	private	3	
+sym	packages/core/cli/src/config/compatibility-check.ts	ownValidatorsLibraryProblems	function	private	2	The library the target's own validators import, when the entry writes them: no linked validators provider, and the `validators` artefact on.
+sym	packages/core/cli/src/config/compatibility-check.ts	recordedEntries	function	private	2	
+sym	packages/core/cli/src/config/compatibility-check.ts	reportUntestedMajor	function	private	3	An installed major the matrix does not test is a warning, an error under `checks.matrix: error`, and nothing when the entry accepts it in...
+sym	packages/core/cli/src/config/compatibility-check.ts	testedMajorWarnings	function	private	2	An item naming a tested major accepts nothing: a warning, so that a seampact upgrade testing it breaks no build.
+sym	packages/core/cli/src/config/compatibility-check.ts	testedMajorsText	function	private	2	
+sym	packages/core/cli/src/config/compatibility-check.ts	testedOnOf	function	private		
+sym	packages/core/cli/src/config/compatibility-check.ts	unrecordedTargetProblems	function	private	2	A target the matrix does not record gets no framework check, so `allowUntested` would silence nothing.
+file	packages/core/cli/src/config/config-file.ts	
+sym	packages/core/cli/src/config/config-file.ts	AJV_OPTIONS	constant	private		`strictRequired` is off: the schemas list required keys in `oneOf` branches.
+sym	packages/core/cli/src/config/config-file.ts	ConfigKind	alias	export		
+sym	packages/core/cli/src/config/config-file.ts	FRAMEWORK_ROUTE_PATH_RULE	constant	private		
+sym	packages/core/cli/src/config/config-file.ts	FRAMEWORK_ROUTE_SWITCH	constant	private		
+sym	packages/core/cli/src/config/config-file.ts	KeyProblem	interface	export		A problem the reader reports at a key before the schema check (a waiting or misplaced key); the schema errors at or under that key would ...
+sym	packages/core/cli/src/config/config-file.ts	MAX_CONFIG_BYTES	constant	private		The config is trusted (A46), but a stray huge file is refused before it is parsed.
+sym	packages/core/cli/src/config/config-file.ts	MOUNT_RULE	constant	private		
+sym	packages/core/cli/src/config/config-file.ts	ParseConfigOutcome	alias	export		
+sym	packages/core/cli/src/config/config-file.ts	ParsedConfig	interface	export		
+sym	packages/core/cli/src/config/config-file.ts	RESERVED_KEYS	constant	private		The names that reach a JavaScript object's prototype, refused wherever the config writes them (A46).
+sym	packages/core/cli/src/config/config-file.ts	SCHEMA_FIX	constant	private		
+sym	packages/core/cli/src/config/config-file.ts	TARGET_USE_FIX	constant	private		
+sym	packages/core/cli/src/config/config-file.ts	TARGET_USE_RULE	constant	private		
+sym	packages/core/cli/src/config/config-file.ts	ValidateConfigOutcome	alias	export		
+sym	packages/core/cli/src/config/config-file.ts	articled	function	private	2	
+sym	packages/core/cli/src/config/config-file.ts	capitalized	function	private	2	
+sym	packages/core/cli/src/config/config-file.ts	fileSize	function	export	2	
+sym	packages/core/cli/src/config/config-file.ts	hasDeeperPath	function	private	2	An outer `oneOf` fails because an inner one did; the inner one names the value to correct.
+sym	packages/core/cli/src/config/config-file.ts	holdsReportedPath	function	private	2	A value fails its `oneOf` because of a key reported already, such as a waiting key: that report names it.
+sym	packages/core/cli/src/config/config-file.ts	instancePathOf	function	private	2	
+sym	packages/core/cli/src/config/config-file.ts	isAtOrUnder	function	private	2	
+sym	packages/core/cli/src/config/config-file.ts	isFrameworkRoutePath	function	private	2	`<entry>.frameworkRoutes[<n>].path`, the one string pattern whose rule the schema's regular expression hides.
+sym	packages/core/cli/src/config/config-file.ts	keyOffset	function	private	2	
+sym	packages/core/cli/src/config/config-file.ts	oneOfSentences	function	private	2	The forms a `oneOf` of the config schemas lets a value take, by where it sits.
+sym	packages/core/cli/src/config/config-file.ts	parseConfigFile	function	export		The file's YAML as a plain value: its size, YAML syntax and prototype keys checked.
+sym	packages/core/cli/src/config/config-file.ts	parsedValue	function	private	2	`toJS` refuses an alias expansion past `yaml`'s budget with a `ReferenceError`; it is a YAML problem of the file.
+sym	packages/core/cli/src/config/config-file.ts	positionText	function	private	3	
+sym	packages/core/cli/src/config/config-file.ts	readConfigText	function	private	2	
+sym	packages/core/cli/src/config/config-file.ts	refusedWith	function	private	4	
+sym	packages/core/cli/src/config/config-file.ts	reservedKeyProblems	function	private	2	
+sym	packages/core/cli/src/config/config-file.ts	schemaErrorProblem	function	private	2	
+sym	packages/core/cli/src/config/config-file.ts	schemaErrorProblems	function	private	2	
+sym	packages/core/cli/src/config/config-file.ts	validateConfig	function	export		The value checked against `schema`; the key problems come first, and the schema errors they cover are dropped.
+sym	packages/core/cli/src/config/config-file.ts	waitProblems	function	export		Each waiting key as the problem `config.key.waits`.
+sym	packages/core/cli/src/config/config-file.ts	whereOf	function	export	10	`<file>:<line>:<column> <key path>`, the position of the key when the path ends at one.
+sym	packages/core/cli/src/config/config-file.ts	yamlErrorSentence	function	private	3	The first line of a `yaml` error, without the position the problem already prints.
+sym	packages/core/cli/src/config/config-file.ts	yamlProblems	function	private	2	
+file	packages/core/cli/src/config/config-test-tree.test-support.ts	
+sym	packages/core/cli/src/config/config-test-tree.test-support.ts	removeConfigTrees	function	export	2	
+sym	packages/core/cli/src/config/config-test-tree.test-support.ts	temporaryDirectories	constant	private		
+sym	packages/core/cli/src/config/config-test-tree.test-support.ts	writeConfigTree	function	export		Writes each file of `files` (relative path to text) under a new temporary directory and returns that directory.
+file	packages/core/cli/src/config/config-waits.ts	
+sym	packages/core/cli/src/config/config-waits.ts	BOOT_CHECK_SWITCH_WAITS	constant	private		The handler check of the boot check comes with the access hooks (ADR 0012).
+sym	packages/core/cli/src/config/config-waits.ts	ConfigWait	interface	export		
+sym	packages/core/cli/src/config/config-waits.ts	ENTRY_KEY_WAITS	constant	private		
+sym	packages/core/cli/src/config/config-waits.ts	MODULE_LINK_BRINGER	constant	private		A module link only arises across the apps of a monorepo, and no app links across apps yet.
+sym	packages/core/cli/src/config/config-waits.ts	SERVER_ENTRY_BRINGER	constant	private		
+sym	packages/core/cli/src/config/config-waits.ts	artefactSwitchWaits	function	private	2	Every artefact switch is read but the boot check's `handlers`.
+sym	packages/core/cli/src/config/config-waits.ts	findConfigWaits	function	export		Every key or value form of an app config that waits; `config` is the parsed YAML, not yet schema-checked.
+sym	packages/core/cli/src/config/config-waits.ts	moduleLinkWaits	function	private	2	
+sym	packages/core/cli/src/config/config-waits.ts	targetEntryWaits	function	private	2	
+sym	packages/core/cli/src/config/config-waits.ts	waitingKeysOf	function	private	2	
+file	packages/core/cli/src/config/document-plan.ts	
+sym	packages/core/cli/src/config/document-plan.ts	ApiDocuments	interface	export		A compiled api the app sees, with the ids of the documents it declares (none for an api without `documents`).
+sym	packages/core/cli/src/config/document-plan.ts	AppDocumentPlan	alias	export		
+sym	packages/core/cli/src/config/document-plan.ts	DEFAULT_DOCUMENT_DIRECTORY	constant	private		The default directory of an app's documents, beside its config file.
+sym	packages/core/cli/src/config/document-plan.ts	DOCUMENT_EXTENSION	constant	private		
+sym	packages/core/cli/src/config/document-plan.ts	FoundApi	alias	private		
+sym	packages/core/cli/src/config/document-plan.ts	MergedContribution	interface	export		What one app gives a merged document: the operations of a server entry's api (its `document` and `operations` as the entry writes them), ...
+sym	packages/core/cli/src/config/document-plan.ts	MergedDocumentPlan	alias	export		
+sym	packages/core/cli/src/config/document-plan.ts	PlannedAppDocument	interface	export		
+sym	packages/core/cli/src/config/document-plan.ts	PlannedMergedDocument	interface	export		
+sym	packages/core/cli/src/config/document-plan.ts	ServedApi	interface	private		An api a server entry serves, with the `operations` of each entry serving it (undefined once one serves it all).
+sym	packages/core/cli/src/config/document-plan.ts	addServedApi	function	private	2	
+sym	packages/core/cli/src/config/document-plan.ts	apiPlacements	function	private	2	
+sym	packages/core/cli/src/config/document-plan.ts	appContributions	function	private	2	
+sym	packages/core/cli/src/config/document-plan.ts	defaultDocumentDirectory	function	export		The directory of an app's default documents, beside its config file.
+sym	packages/core/cli/src/config/document-plan.ts	defaultDocuments	function	private	2	
+sym	packages/core/cli/src/config/document-plan.ts	documentInsideOutputProblems	function	private	2	A document inside an entry's output directory would be removed or replaced by that entry's writer.
+sym	packages/core/cli/src/config/document-plan.ts	findApi	function	private	3	An api named `<api>` or `<source>/<api>`; an api named alone must be the only one of that name.
+sym	packages/core/cli/src/config/document-plan.ts	isOnePlacement	function	private	2	A path or a placed document, told from a mapping of document ids by its required `path`.
+sym	packages/core/cli/src/config/document-plan.ts	listedDocuments	function	private	2	
+sym	packages/core/cli/src/config/document-plan.ts	nameOf	function	private	3	
+sym	packages/core/cli/src/config/document-plan.ts	openApiApiNames	function	export		The apis the `openapi` key names, each alone: `<source>/<api>` is not a key the config takes.
+sym	packages/core/cli/src/config/document-plan.ts	pathConflictProblems	function	private	2	
+sym	packages/core/cli/src/config/document-plan.ts	placed	function	private	4	
+sym	packages/core/cli/src/config/document-plan.ts	planAppDocuments	function	export		The app's documents: those its `openapi` lists, none for `none`, and without the key every document of every api its server targets gener...
+sym	packages/core/cli/src/config/document-plan.ts	planMergedDocuments	function	export		Each merged document of the root with what each app it covers contributes (ADR 0011 "Which OpenAPI documents exist"): a server entry's ap...
+sym	packages/core/cli/src/config/document-plan.ts	refused	function	private	17	
+sym	packages/core/cli/src/config/document-plan.ts	roleOf	function	private	2	
+file	packages/core/cli/src/config/find-root-config.ts	
+sym	packages/core/cli/src/config/find-root-config.ts	REPOSITORY_MARKER	constant	private		The directory that ends the search for a root config: a repository's top, the first one holding `.git`.
+sym	packages/core/cli/src/config/find-root-config.ts	RootDiscovery	alias	export		
+sym	packages/core/cli/src/config/find-root-config.ts	findRootConfig	function	export		The app's root config: the nearest `seampact.config.yaml` holding `apps` that lists the app, above the app's directory, searched up to th...
+sym	packages/core/cli/src/config/find-root-config.ts	rootConfigAt	function	private	2	The root config at `file` when the file holds `apps`; undefined when there is no file or it is an app config.
+file	packages/core/cli/src/config/index.ts	The app config and the monorepo root config as the CLI reads them: the YAML readers and their refusals, the root an app belongs to, the O...
+file	packages/core/cli/src/config/installed-version.ts	
+sym	packages/core/cli/src/config/installed-version.ts	DeclaredMajor	alias	private		
+sym	packages/core/cli/src/config/installed-version.ts	FRAMEWORK_MISSING_CODE	constant	export		The code of the problem for a package that is not installed in the project.
+sym	packages/core/cli/src/config/installed-version.ts	InstalledPackageRole	alias	export		What the generated code imports the package as, which the problems name it by.
+sym	packages/core/cli/src/config/installed-version.ts	InstalledVersion	interface	export		
+sym	packages/core/cli/src/config/installed-version.ts	InstalledVersionOutcome	alias	export		
+sym	packages/core/cli/src/config/installed-version.ts	MAJOR_PATTERN	constant	private		
+sym	packages/core/cli/src/config/installed-version.ts	NODE_MODULES	constant	private		
+sym	packages/core/cli/src/config/installed-version.ts	PNP_FILES	constant	private		
+sym	packages/core/cli/src/config/installed-version.ts	ROLE_LABELS	constant	private		
+sym	packages/core/cli/src/config/installed-version.ts	ancestorsOf	function	private	3	
+sym	packages/core/cli/src/config/installed-version.ts	declaredMajor	function	private	2	
+sym	packages/core/cli/src/config/installed-version.ts	findPackageJson	function	private	2	
+sym	packages/core/cli/src/config/installed-version.ts	missingPackageProblem	function	private	2	A Plug'n'Play install has no `node_modules`, so a missing package there is the install mode, not the package.
+sym	packages/core/cli/src/config/installed-version.ts	parsedPackageJson	function	private	2	
+sym	packages/core/cli/src/config/installed-version.ts	readInstalledVersion	function	export		
+file	packages/core/cli/src/config/key-path.ts	
+sym	packages/core/cli/src/config/key-path.ts	KeyPath	alias	export		
+sym	packages/core/cli/src/config/key-path.ts	formatKeyPath	function	export		A key path as the config problems print it: `targets[1].link.validators`.
+file	packages/core/cli/src/config/maven-source.ts	
+sym	packages/core/cli/src/config/maven-source.ts	LATEST_PREFIX	constant	private		
+sym	packages/core/cli/src/config/maven-source.ts	RANGE_CHARACTERS	constant	private		
+sym	packages/core/cli/src/config/maven-source.ts	SNAPSHOT_SUFFIX	constant	private		
+sym	packages/core/cli/src/config/maven-source.ts	isUnpinnedVersion	function	private	2	
+sym	packages/core/cli/src/config/maven-source.ts	unpinnedMavenProblems	function	export		
+file	packages/core/cli/src/config/package-manager.ts	
+sym	packages/core/cli/src/config/package-manager.ts	DependencyKind	alias	export		A target package is a dev dependency (it runs at generate time); a framework the generated code imports is a runtime one.
+sym	packages/core/cli/src/config/package-manager.ts	INSTALL_COMMANDS	constant	private		
+sym	packages/core/cli/src/config/package-manager.ts	LOCKFILES	constant	private		The lockfile each package manager writes, checked in this order in each directory.
+sym	packages/core/cli/src/config/package-manager.ts	PackageManager	alias	export		
+sym	packages/core/cli/src/config/package-manager.ts	declaredPackageManager	function	private	2	
+sym	packages/core/cli/src/config/package-manager.ts	findPackageManager	function	export	2	The package manager of the nearest directory, from `directory` up, with a lockfile or a `packageManager` field in its `package.json`; npm...
+sym	packages/core/cli/src/config/package-manager.ts	installCommand	function	export		The command that adds `packageName` as a dependency of that kind to the project around `directory`.
+sym	packages/core/cli/src/config/package-manager.ts	installFix	function	export		The fix of a package missing from the project around `directory`: its install command, or why none could be told.
+sym	packages/core/cli/src/config/package-manager.ts	packageManagerIn	function	private	2	
+file	packages/core/cli/src/config/path-containment.ts	
+sym	packages/core/cli/src/config/path-containment.ts	isInsideOrEqual	function	export	2	
+sym	packages/core/cli/src/config/path-containment.ts	isStrictlyInside	function	export		
+file	packages/core/cli/src/config/read-app-config.ts	
+sym	packages/core/cli/src/config/read-app-config.ts	AppConfigAlone	interface	private		The app config as its own file writes it, before its root is folded in.
+sym	packages/core/cli/src/config/read-app-config.ts	AppConfigEntry	interface	export		One target entry with its output root: `<outDir>/<out>`, absolute.
+sym	packages/core/cli/src/config/read-app-config.ts	LoadedAppConfig	interface	export		
+sym	packages/core/cli/src/config/read-app-config.ts	ReadAloneOutcome	alias	private		
+sym	packages/core/cli/src/config/read-app-config.ts	ReadAppConfigOutcome	alias	export		
+sym	packages/core/cli/src/config/read-app-config.ts	caseFoldedAfterNfc	function	private		A name written composed or decomposed is one directory on a disk that ignores the difference (macOS).
+sym	packages/core/cli/src/config/read-app-config.ts	duplicateIdProblems	function	private	2	
+sym	packages/core/cli/src/config/read-app-config.ts	foldRootConfig	function	private	3	The root's sources beside the app's, a name in both refused; `allowLocal` as the app writes it, else the root's (ADR 0011 "Refusing local...
+sym	packages/core/cli/src/config/read-app-config.ts	frameworkDocsConflictProblems	function	private	2	`frameworkDocs: off` asks for no framework document while `nativeDocs` completes one.
+sym	packages/core/cli/src/config/read-app-config.ts	isNestedOrSame	function	private	3	
+sym	packages/core/cli/src/config/read-app-config.ts	outsideOutDirProblems	function	private	2	
+sym	packages/core/cli/src/config/read-app-config.ts	overlappingOutProblems	function	private	2	Two entries writing to the same directory, or one inside the other, would remove each other's files; so would two whose directories match...
+sym	packages/core/cli/src/config/read-app-config.ts	readAppConfig	function	export		Reads `seampact.config.yaml` (ADR 0011 "The app config"): YAML, prototype keys and waiting keys refused, the value checked against the ap...
+sym	packages/core/cli/src/config/read-app-config.ts	readAppConfigAlone	function	private	3	`textFile`, when given, is read as `file`'s text; paths still resolve against `file`.
+sym	packages/core/cli/src/config/read-app-config.ts	readListedAppConfig	function	export		Reads the app config of an app the root config lists, with that root folded in, whatever root lies nearer.
+sym	packages/core/cli/src/config/read-app-config.ts	resolveAppConfig	function	private	2	
+sym	packages/core/cli/src/config/read-app-config.ts	rootConfigProblem	function	private	2	
+sym	packages/core/cli/src/config/read-app-config.ts	switchOffKey	function	private	2	
+sym	packages/core/cli/src/config/read-app-config.ts	switchedOffAllowListProblems	function	private	2	An allow-list of a check switched off would be dropped without a word.
+sym	packages/core/cli/src/config/read-app-config.ts	unlistedAppOutcome	function	private	2	An app the nearest root does not list stands alone; a source name it takes from that root names the fix.
+file	packages/core/cli/src/config/read-root-config.ts	
+sym	packages/core/cli/src/config/read-root-config.ts	APP_ONLY_CHECKS	constant	private		The `checks` an app config takes and a root does not: they concern an app's own targets and framework.
+sym	packages/core/cli/src/config/read-root-config.ts	LoadedMergedDocument	interface	export		A merged document of the root, its path absolute and its apps defaulted to every app of `apps`.
+sym	packages/core/cli/src/config/read-root-config.ts	LoadedRootConfig	interface	export		
+sym	packages/core/cli/src/config/read-root-config.ts	ReadRootConfigOutcome	alias	export		
+sym	packages/core/cli/src/config/read-root-config.ts	WorkspaceApp	interface	export		One app a root config lists: its directory as `apps` writes it, and its absolute directory and config file.
+sym	packages/core/cli/src/config/read-root-config.ts	appOnlyKeyProblems	function	private	2	
+sym	packages/core/cli/src/config/read-root-config.ts	appPlacementProblems	function	private	2	An app lies strictly below the root and holds its own app config (A46: the config is trusted, but an app outside the root would make the ...
+sym	packages/core/cli/src/config/read-root-config.ts	documentOptionsOf	function	export	2	The emitter options a placed document or a merged document writes beside its own keys.
+sym	packages/core/cli/src/config/read-root-config.ts	duplicateAppProblems	function	private	2	Two spellings of one directory (`apps/api`, `apps/api/`) would run one app twice.
+sym	packages/core/cli/src/config/read-root-config.ts	findListedApp	function	private		The app of `apps` a merged document's item names, compared as resolved directories (`apps/api/` is `apps/api`).
+sym	packages/core/cli/src/config/read-root-config.ts	listedApp	function	private	2	
+sym	packages/core/cli/src/config/read-root-config.ts	loadedMergedDocument	function	private	2	
+sym	packages/core/cli/src/config/read-root-config.ts	readRootConfig	function	export		Reads a monorepo root config (ADR 0011 "The app config"): YAML and prototype keys as an app config, the keys of one app refused naming th...
+sym	packages/core/cli/src/config/read-root-config.ts	resolveRootConfig	function	private	2	
+sym	packages/core/cli/src/config/read-root-config.ts	unknownMergedAppProblems	function	private	2	
+file	packages/core/cli/src/config/read-run-config.ts	
+sym	packages/core/cli/src/config/read-run-config.ts	ReadRunConfigOutcome	alias	export		
+sym	packages/core/cli/src/config/read-run-config.ts	RunConfig	alias	export		What a command that runs on a config reads: one app, or a monorepo root with each app it lists.
+sym	packages/core/cli/src/config/read-run-config.ts	readRunConfig	function	export		Reads the config file a command runs on: a file holding `apps` is a root config (ADR 0011 "The app config"), any other an app config.
+file	packages/core/cli/src/config/read-workspace-configs.ts	
+sym	packages/core/cli/src/config/read-workspace-configs.ts	LoadedWorkspace	interface	export		A monorepo as its root config describes it: the root, then each app it lists with the root folded in.
+sym	packages/core/cli/src/config/read-workspace-configs.ts	LoadedWorkspaceApp	interface	export	2	
+sym	packages/core/cli/src/config/read-workspace-configs.ts	ReadWorkspaceOutcome	alias	export		
+sym	packages/core/cli/src/config/read-workspace-configs.ts	readWorkspaceConfigs	function	export		Reads the root config and every app it lists; the problems of every app are reported together.
+file	packages/core/cli/src/config/resolve-target.ts	
+sym	packages/core/cli/src/config/resolve-target.ts	ResolveTargetOutcome	alias	export		
+sym	packages/core/cli/src/config/resolve-target.ts	errorMessage	function	private	4	
+sym	packages/core/cli/src/config/resolve-target.ts	importTargetModule	function	private	2	
+sym	packages/core/cli/src/config/resolve-target.ts	isArtefactDeclaration	function	private	2	
+sym	packages/core/cli/src/config/resolve-target.ts	isNativeTargetUse	function	export		A Maven `group:artifact` coordinate, a `pypi:<distribution>` or a Composer `vendor/name`; npm names never hold a colon, and an unscoped n...
+sym	packages/core/cli/src/config/resolve-target.ts	isTarget	function	private	2	The members the CLI calls, checked at run time since the module comes from the app's project.
+sym	packages/core/cli/src/config/resolve-target.ts	nativeTargetProblem	function	private		A native target belongs to its build plugin (ADR 0009); `compile` still reads the entry's api for it.
+sym	packages/core/cli/src/config/resolve-target.ts	resolveFromConfig	function	private	2	
+sym	packages/core/cli/src/config/resolve-target.ts	resolveTarget	function	export		Loads the target package `use` names from the app's own project, starting at the config file's directory and never at the CLI's install (...
+file	packages/core/cli/src/config/resolved-source.ts	
+sym	packages/core/cli/src/config/resolved-source.ts	ResolvedSource	alias	export		A `path` source with its absolute workspace directory, or a bundle source as the config writes it.
+sym	packages/core/cli/src/config/resolved-source.ts	resolvedSource	function	export		A `path` source resolved against the directory of the config file that writes it.
+sym	packages/core/cli/src/config/resolved-source.ts	resolvedSources	function	export		
+file	packages/core/cli/src/config/target-stub.test-support.ts	
+sym	packages/core/cli/src/config/target-stub.test-support.ts	stubTarget	function	export		A resolved target for the config checks' tests: its package and artefacts only; it generates nothing.

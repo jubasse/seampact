@@ -1,0 +1,11 @@
+dir	packages/runtime/idempotency-memory/src		An in-memory idempotency store for one process, lost on r...
+file	packages/runtime/idempotency-memory/src/index.ts	An in-memory idempotency store for one process, lost on restart: for development and tests.
+file	packages/runtime/idempotency-memory/src/memory-idempotency-store.ts	
+sym	packages/runtime/idempotency-memory/src/memory-idempotency-store.ts	DEFAULT_MAX_ENTRIES	constant	export		
+sym	packages/runtime/idempotency-memory/src/memory-idempotency-store.ts	Entry	interface	private		
+sym	packages/runtime/idempotency-memory/src/memory-idempotency-store.ts	IdempotencyStoreFullError	class	export		Thrown when every kept key belongs to a request still running, so no completed key can make room.
+sym	packages/runtime/idempotency-memory/src/memory-idempotency-store.ts	IdempotencyStoreFullError.constructor	method	public		
+sym	packages/runtime/idempotency-memory/src/memory-idempotency-store.ts	MemoryIdempotencyStoreOptions	interface	export		
+sym	packages/runtime/idempotency-memory/src/memory-idempotency-store.ts	answerExisting	function	private	2	
+sym	packages/runtime/idempotency-memory/src/memory-idempotency-store.ts	copyResponse	function	private	3	The store neither keeps nor hands out the caller's arrays, so neither side can change a kept response.
+sym	packages/runtime/idempotency-memory/src/memory-idempotency-store.ts	createMemoryIdempotencyStore	function	export		An idempotency store kept in this process's memory: one process only, and every key is lost on restart, so it suits development and tests.

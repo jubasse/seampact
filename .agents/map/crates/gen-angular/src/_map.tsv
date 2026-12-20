@@ -1,0 +1,88 @@
+dir	crates/gen-angular/src		The `angular` target: an `HttpClient` service over the fe...
+sub	crates/gen-angular/src/fetch	
+sub	crates/gen-angular/src/ngrx	
+sub	crates/gen-angular/src/ngrx_signals	
+file	crates/gen-angular/src/angular_framework.rs	The angular row of the front frameworks' table: the modules it writes, and its one library, plain fetch, which has no cache.
+sym	crates/gen-angular/src/angular_framework.rs	ANGULAR_FRAMEWORK	constant	pub		What angular sets as data: `queries.ts` and the `service.ts` in the units' place, no client directive.
+sym	crates/gen-angular/src/angular_framework.rs	ANGULAR_LIBRARIES	constant	pub		The only query library: signal readers built on Angular's `resource()`, with no cache.
+sym	crates/gen-angular/src/angular_framework.rs	FETCH_WORD	constant	private		
+file	crates/gen-angular/src/fetch.rs	The plain fetch modules of the angular target: the service and the `HttpClient` fetch it sends through.
+sym	crates/gen-angular/src/fetch.rs	http_client_fetch_module	module	pub		
+sym	crates/gen-angular/src/fetch.rs	service_module	module	pub		
+file	crates/gen-angular/src/fetch_reader.ts.in	Reads when its request is set or changes and on `refetch`; the read is aborted when the injector is destroyed and on a request change, an...
+sym	crates/gen-angular/src/fetch_reader.ts.in	data	constant	private		
+sym	crates/gen-angular/src/fetch_reader.ts.in	fetchReader	function	private		Reads when its request is set or changes and on `refetch`; the read is aborted when the injector is destroyed and on a request change, an...
+sym	crates/gen-angular/src/fetch_reader.ts.in	injector	constant	private	3	
+sym	crates/gen-angular/src/fetch_reader.ts.in	params	constant	private		
+sym	crates/gen-angular/src/fetch_reader.ts.in	reading	constant	private		
+sym	crates/gen-angular/src/fetch_reader.ts.in	readsHere	constant	private		
+file	crates/gen-angular/src/generate.rs	The angular files: the front runtime, the queries module, the service with the `HttpClient` fetch it sends through unless its artefact is...
+sym	crates/gen-angular/src/generate.rs	QUERIES_MODULE	constant	private		
+sym	crates/gen-angular/src/generate.rs	SERVICE_ARTEFACT	constant	pub		The artefact that switches the service on.
+sym	crates/gen-angular/src/generate.rs	SERVICE_MODULE	constant	private		
+sym	crates/gen-angular/src/generate.rs	generate_angular_queries	function	pub		Per api: the front runtime, `queries.ts`, unless the artefact is off `service.ts` with the `HttpClient` fetch it sends through, with `sta...
+sym	crates/gen-angular/src/generate.rs	queries_and_service_files	function	private	2	
+sym	crates/gen-angular/src/generate.rs	refuse_service_member_collisions	function	private	2	
+sym	crates/gen-angular/src/generate.rs	refuse_state_without	function	private	2	
+sym	crates/gen-angular/src/generate.rs	service_files	function	private	2	
+sym	crates/gen-angular/src/generate.rs	service_member_collision	function	private	2	
+file	crates/gen-angular/src/http_client_fetch.ts.in	
+sym	crates/gen-angular/src/http_client_fetch.ts.in	NULL_BODY_STATUSES	constant	private		Statuses whose answer has no body: a `Response` refuses one.
+sym	crates/gen-angular/src/http_client_fetch.ts.in	bodyTextOf	function	private	2	
+sym	crates/gen-angular/src/http_client_fetch.ts.in	httpClientFetch	function	export		A `fetch` that sends through Angular's `HttpClient`, so the app's interceptors, XSRF settings and `withFetch()` apply, and answers with a...
+sym	crates/gen-angular/src/http_client_fetch.ts.in	httpHeadersOf	function	private	2	
+sym	crates/gen-angular/src/http_client_fetch.ts.in	responseOf	function	private	2	
+file	crates/gen-angular/src/latest_read.ts.in	Per request key, the latest read wins: a read of the same request aborts the one still waiting, which ends in its failure; reads of other...
+sym	crates/gen-angular/src/latest_read.ts.in	latestReadPerRequest	function	private		Per request key, the latest read wins: a read of the same request aborts the one still waiting, which ends in its failure; reads of other...
+file	crates/gen-angular/src/lib.rs	The `angular` target: an `HttpClient` service over the fetch client with plain fetch readers built on Angular's `resource()`, and `NgRx` ...
+sym	crates/gen-angular/src/lib.rs	angular_framework	module	private		
+sym	crates/gen-angular/src/lib.rs	fetch	module	private	4	
+sym	crates/gen-angular/src/lib.rs	generate	module	private		
+sym	crates/gen-angular/src/lib.rs	ngrx	module	private		
+sym	crates/gen-angular/src/lib.rs	ngrx_signals	module	private		
+sym	crates/gen-angular/src/lib.rs	options	module	private	2	
+sym	crates/gen-angular/src/lib.rs	refusal_code	module	pub		
+sym	crates/gen-angular/src/lib.rs	target	module	private	2	
+file	crates/gen-angular/src/ngrx.rs	The `state: ngrx` modules of the angular target: the call flows both state libraries share and the `NgRx` actions and effects.
+sym	crates/gen-angular/src/ngrx.rs	call_flows	module	pub		
+sym	crates/gen-angular/src/ngrx.rs	ngrx_module	module	pub		
+file	crates/gen-angular/src/ngrx_signals.rs	The `state: ngrx-signals` module of the angular target: its Signal Store features.
+sym	crates/gen-angular/src/ngrx_signals.rs	signal_store_module	module	pub		
+file	crates/gen-angular/src/options.rs	The angular target's options: the query library, which is required, the switches every front target shares, and the opt-in `state`.
+sym	crates/gen-angular/src/options.rs	ANGULAR_OPTIONS_SPEC	constant	private		
+sym	crates/gen-angular/src/options.rs	AngularQueryOptions	struct	pub		The angular target's options, parsed by [`parse_angular_query_options`], which words each refusal.
+sym	crates/gen-angular/src/options.rs	STATE_KEY	constant	private		
+sym	crates/gen-angular/src/options.rs	STATE_OPTION	constant	private		
+sym	crates/gen-angular/src/options.rs	StateLibrary	enum	pub		The state library the generated code feeds, when the app opts in.
+sym	crates/gen-angular/src/options.rs	StateLibrary.VALUES	constant	pub		The words of the `state` option with their libraries, in the order the options list them.
+sym	crates/gen-angular/src/options.rs	StateLibrary.name	method	pub		The library as the options write it.
+sym	crates/gen-angular/src/options.rs	parse_angular_query_options	function	pub	2	Parses the options, every unknown key or value and a missing `query` refused by name.
+sym	crates/gen-angular/src/options.rs	read_state_option	function	private	2	
+file	crates/gen-angular/src/outcome.ts.in	The success or failure of one call; an error never leaves the stream.
+sym	crates/gen-angular/src/outcome.ts.in	outcomeOf	function	private		The success or failure of one call; an error never leaves the stream.
+file	crates/gen-angular/src/query_state_types.ts.in	What a query member returns: the last data and error of its request as signals, and `refetch` to read it again.
+sym	crates/gen-angular/src/query_state_types.ts.in	QueryCallerOptions	interface	export		The caller's query options: `call` passes the client's call options, its `signal` aborting the read too; `injector` places a reader creat...
+sym	crates/gen-angular/src/query_state_types.ts.in	QueryReader	interface	export		What a query member returns: the last data and error of its request as signals, and `refetch` to read it again.
+file	crates/gen-angular/src/read_sender.ts.in	The options of a read feature: `transferId` reads during server rendering, which the feature skips by default, and hands each request's d...
+sym	crates/gen-angular/src/read_sender.ts.in	ReadFeatureOptions	interface	export		The options of a read feature: `transferId` reads during server rendering, which the feature skips by default, and hands each request's d...
+sym	crates/gen-angular/src/read_sender.ts.in	WaitingRead	interface	private		
+sym	crates/gen-angular/src/read_sender.ts.in	abortError	function	private	3	
+sym	crates/gen-angular/src/read_sender.ts.in	readSender	function	private		The send of a read feature: the latest read of a request aborts the one still waiting, which resolves to its failure; reads of other requ...
+file	crates/gen-angular/src/refusal_code.rs	The literal refusal codes of the angular target, one `const` each, and their list.
+sym	crates/gen-angular/src/refusal_code.rs	ALL	constant	pub		Every code of this module, in declaration order.
+sym	crates/gen-angular/src/refusal_code.rs	ARTEFACT_SERVICE_NEEDED	constant	pub		The `state` option, with the `service` artefact off: the state code calls the service.
+sym	crates/gen-angular/src/refusal_code.rs	OPTIONS_STATE_INVALID	constant	pub		The `state` option is not one of the state libraries.
+file	crates/gen-angular/src/slice_types.ts.in	The state slice of one operation: its latest call's request and status, with the data once it succeeded or the error once it failed.
+sym	crates/gen-angular/src/slice_types.ts.in	IDLE_SLICE	constant	private		
+sym	crates/gen-angular/src/slice_types.ts.in	OperationSlice	alias	export		The state slice of one operation: its latest call's request and status, with the data once it succeeded or the error once it failed.
+sym	crates/gen-angular/src/slice_types.ts.in	SliceOf	alias	export		The state slice of one operation, from its types.
+sym	crates/gen-angular/src/slice_types.ts.in	failedSlice	function	private		
+sym	crates/gen-angular/src/slice_types.ts.in	pendingSlice	function	private		
+sym	crates/gen-angular/src/slice_types.ts.in	succeededSlice	function	private		
+file	crates/gen-angular/src/target.rs	The `angular` target as the registry holds it: its row, which sets its metadata, its options and its files.
+sym	crates/gen-angular/src/target.rs	ANGULAR	variable	pub		The `angular` target, the instance the registry holds.
+sym	crates/gen-angular/src/target.rs	ANGULAR_ROW	constant	private		
+sym	crates/gen-angular/src/target.rs	ARTEFACTS	constant	private		The artefacts an app config can switch: the queries and the service, both on by default.
+sym	crates/gen-angular/src/target.rs	NEEDS_QUERIES	constant	private		The artefact `service` needs.
+file	crates/gen-angular/src/write_sender.ts.in	The send of a write feature: writes run side by side and each resolves to the slice it settled; only the latest writes the slice.
+sym	crates/gen-angular/src/write_sender.ts.in	writeSender	function	private		The send of a write feature: writes run side by side and each resolves to the slice it settled; only the latest writes the slice.

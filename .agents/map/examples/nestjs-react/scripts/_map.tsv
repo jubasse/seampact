@@ -1,0 +1,3 @@
+dir	examples/nestjs-react/scripts		
+file	examples/nestjs-react/scripts/e2e.ts	Starts the server on a free port and calls it with the generated client, as the React app does.
+sym	examples/nestjs-react/scripts/e2e.ts	app	constant	private	2	

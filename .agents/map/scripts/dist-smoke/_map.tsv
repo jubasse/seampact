@@ -1,0 +1,88 @@
+dir	scripts/dist-smoke		Channel smoke harness (ADR 0011 "Channel smoke tests"): a...
+file	scripts/dist-smoke/README.md	Channel smoke harness (ADR 0011 "Channel smoke tests"): a loopback npm registry, a loopback HTTPS server and a local bare git repository ...
+file	scripts/dist-smoke/bundles.ts	
+sym	scripts/dist-smoke/bundles.ts	MANIFEST_FILE	constant	private		
+sym	scripts/dist-smoke/bundles.ts	NPM_PACKAGE_MANIFEST	constant	private		
+sym	scripts/dist-smoke/bundles.ts	REFERENCE_WORKSPACE	constant	export		
+sym	scripts/dist-smoke/bundles.ts	SMOKE_PACKAGE	constant	export		
+sym	scripts/dist-smoke/bundles.ts	SMOKE_TAMPERED_FILE	constant	export		The bundle file the tampered copies change.
+sym	scripts/dist-smoke/bundles.ts	SMOKE_TAMPERED_PACKAGE	constant	export		
+sym	scripts/dist-smoke/bundles.ts	SMOKE_VERSION	constant	export		
+sym	scripts/dist-smoke/bundles.ts	SmokeBundles	interface	export		
+sym	scripts/dist-smoke/bundles.ts	bundleContents	function	private	2	The directory's manifest and listed files, as the tarball writer takes them.
+sym	scripts/dist-smoke/bundles.ts	renameNpmPackage	function	private	2	
+sym	scripts/dist-smoke/bundles.ts	tamperFile	function	export	3	Flips the low bit of the file's first byte: same size, another SHA-256.
+sym	scripts/dist-smoke/bundles.ts	writeSmokeBundles	function	export		Writes every bundle form under `work`.
+file	scripts/dist-smoke/channels.ts	
+sym	scripts/dist-smoke/channels.ts	RELEASE_PATH	constant	export		
+sym	scripts/dist-smoke/channels.ts	RELEASE_TAMPERED_PATH	constant	export		
+sym	scripts/dist-smoke/channels.ts	SmokeChannels	interface	export		
+sym	scripts/dist-smoke/channels.ts	SmokeChannels.close	method	public		
+sym	scripts/dist-smoke/channels.ts	serveSmokeChannels	function	export		Writes the bundles under `work` and starts every channel.
+file	scripts/dist-smoke/cli-process.ts	
+sym	scripts/dist-smoke/cli-process.ts	CLI_BIN	constant	private		
+sym	scripts/dist-smoke/cli-process.ts	CliRun	interface	export		
+sym	scripts/dist-smoke/cli-process.ts	NODE_ARGUMENTS	constant	private		
+sym	scripts/dist-smoke/cli-process.ts	SOURCE_IMPORTS_HOOK	constant	private		Maps the sources' `.js` imports to their `.ts` files (`scripts/ir-models/register.ts`).
+sym	scripts/dist-smoke/cli-process.ts	runSeampact	function	export		
+file	scripts/dist-smoke/cli.ts	
+sym	scripts/dist-smoke/cli.ts	USAGE	constant	private		
+sym	scripts/dist-smoke/cli.ts	channels	constant	private	3	
+sym	scripts/dist-smoke/cli.ts	positionals	constant	private		
+sym	scripts/dist-smoke/cli.ts	values	constant	private		
+sym	scripts/dist-smoke/cli.ts	work	constant	private	4	
+file	scripts/dist-smoke/compiler.ts	
+sym	scripts/dist-smoke/compiler.ts	BundleContents	interface	export		
+sym	scripts/dist-smoke/compiler.ts	BundleOutput	alias	export		
+sym	scripts/dist-smoke/compiler.ts	BundleWriter	interface	export		
+sym	scripts/dist-smoke/compiler.ts	BundleWriter.tarball	method	public	2	
+sym	scripts/dist-smoke/compiler.ts	BundleWriter.write	method	public		Bundles the workspace at `root` and returns the bundle's integrity; throws naming every failure.
+sym	scripts/dist-smoke/compiler.ts	COMPILER_ENTRY	constant	private		
+sym	scripts/dist-smoke/compiler.ts	COMPILER_FUNCTIONS	constant	private		
+sym	scripts/dist-smoke/compiler.ts	CompilerModule	interface	private		
+sym	scripts/dist-smoke/compiler.ts	CompilerModule.bundleTarball	method	public		
+sym	scripts/dist-smoke/compiler.ts	CompilerModule.loadFsReader	method	public		
+sym	scripts/dist-smoke/compiler.ts	CompilerModule.writeBundle	method	public		
+sym	scripts/dist-smoke/compiler.ts	WORKSPACE_ENTRY	constant	private		
+sym	scripts/dist-smoke/compiler.ts	isCompilerModule	function	private		
+sym	scripts/dist-smoke/compiler.ts	loadBundleWriter	function	export		The compiler's bundle writer, loaded once.
+sym	scripts/dist-smoke/compiler.ts	writtenIntegrity	function	private		
+file	scripts/dist-smoke/git-repository.ts	
+sym	scripts/dist-smoke/git-repository.ts	BundleRepository	interface	export		
+sym	scripts/dist-smoke/git-repository.ts	GIT_IDENTITY	constant	private		
+sym	scripts/dist-smoke/git-repository.ts	GIT_SETTINGS	constant	private		
+sym	scripts/dist-smoke/git-repository.ts	SMOKE_GIT_DIRECTORY	constant	export		
+sym	scripts/dist-smoke/git-repository.ts	SMOKE_GIT_TAG	constant	export		
+sym	scripts/dist-smoke/git-repository.ts	SMOKE_GIT_TAMPERED_TAG	constant	export		
+sym	scripts/dist-smoke/git-repository.ts	commitTagged	function	private	3	
+sym	scripts/dist-smoke/git-repository.ts	createBundleRepository	function	export		The bare repository under `work` holding both tags.
+file	scripts/dist-smoke/https-server.ts	
+sym	scripts/dist-smoke/https-server.ts	CERTIFICATE_DAYS	constant	private		
+sym	scripts/dist-smoke/https-server.ts	ReleaseServer	interface	export		
+sym	scripts/dist-smoke/https-server.ts	ReleaseServer.requestCount	method	public		
+sym	scripts/dist-smoke/https-server.ts	run	constant	private		
+sym	scripts/dist-smoke/https-server.ts	startReleaseServer	function	export		Serves each file at its path (`/name.tgz`).
+file	scripts/dist-smoke/loopback.ts	A server of the smoke harness on the loopback interface, at a port the system picks.
+sym	scripts/dist-smoke/loopback.ts	LOOPBACK	constant	export		
+sym	scripts/dist-smoke/loopback.ts	ListeningServer	interface	private		
+sym	scripts/dist-smoke/loopback.ts	ListeningServer.address	method	public		
+sym	scripts/dist-smoke/loopback.ts	ListeningServer.close	method	public	2	
+sym	scripts/dist-smoke/loopback.ts	ListeningServer.listen	method	public		
+sym	scripts/dist-smoke/loopback.ts	LoopbackServer	interface	export		
+sym	scripts/dist-smoke/loopback.ts	LoopbackServer.close	method	public		
+sym	scripts/dist-smoke/loopback.ts	closeServer	function	export		
+sym	scripts/dist-smoke/loopback.ts	listenOnLoopback	function	export		Starts `server` on the loopback interface and returns its port.
+file	scripts/dist-smoke/registry.ts	
+sym	scripts/dist-smoke/registry.ts	NPM	constant	private		
+sym	scripts/dist-smoke/registry.ts	RegistryPackage	interface	export		
+sym	scripts/dist-smoke/registry.ts	isolatedNpmEnvironment	function	export		The environment npm runs under in the smoke tests: no user config, no `npm_config_*` inherited from pnpm.
+sym	scripts/dist-smoke/registry.ts	packNpmPackage	function	export		`npm pack` of the package directory, read back as bytes.
+sym	scripts/dist-smoke/registry.ts	run	constant	private		
+sym	scripts/dist-smoke/registry.ts	startRegistry	function	export		Serves each package's packument at `/<name>` and its tarball at `/<name>/-/<name>-<version>.tgz`.
+file	scripts/dist-smoke/smoke-app.ts	
+sym	scripts/dist-smoke/smoke-app.ts	CODEGEN_TS	constant	private		
+sym	scripts/dist-smoke/smoke-app.ts	CONFIG_FILE	constant	private		
+sym	scripts/dist-smoke/smoke-app.ts	GENERATED_DIRECTORY	constant	export		
+sym	scripts/dist-smoke/smoke-app.ts	generatedFiles	function	export		Every generated file's text by its path under the output directory.
+sym	scripts/dist-smoke/smoke-app.ts	smokeConfig	function	export		The config of an app whose one source `contract` is `source`, a YAML flow mapping.
+sym	scripts/dist-smoke/smoke-app.ts	writeSmokeApp	function	export		Creates the app directory (when new), links the target and writes the config.

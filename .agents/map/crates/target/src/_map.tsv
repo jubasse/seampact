@@ -1,0 +1,440 @@
+dir	crates/target/src		The generator contract shared by the families, the run pl...
+file	crates/target/src/artefacts.rs	The artefacts a target declares and the set an entry switches on.
+sym	crates/target/src/artefacts.rs	ACCESS_HOOKS_ARTEFACT	constant	pub		The access hooks a server target's boundary calls, `accessHooks`.
+sym	crates/target/src/artefacts.rs	ARTEFACT_ID_PATTERN	constant	private	3	The pattern of an artefact id, `spec/src/config/app-config.ts#ARTEFACT_ID_PATTERN`.
+sym	crates/target/src/artefacts.rs	ArtefactDeclaration	struct	pub		One artefact a target can write, switched by the app config's `artefacts` entry.
+sym	crates/target/src/artefacts.rs	ArtefactDeclaration.needing	method	pub	4	The artefact needing `needs` on, with what happens when one is off.
+sym	crates/target/src/artefacts.rs	ArtefactDeclaration.off	method	pub	7	The artefact `id`, off unless switched on, needing no other.
+sym	crates/target/src/artefacts.rs	ArtefactDeclaration.on	method	pub	7	The artefact `id`, on unless switched off, needing no other.
+sym	crates/target/src/artefacts.rs	ArtefactDefault	enum	pub		Whether an artefact is on when the app config leaves it alone.
+sym	crates/target/src/artefacts.rs	ArtefactId	struct	pub		The id of an artefact a target declares, a constant of the family's table that both its declaration and its `generate` use, so a typo doe...
+sym	crates/target/src/artefacts.rs	ArtefactId.as_str	method	pub		The id as an app config writes it.
+sym	crates/target/src/artefacts.rs	ArtefactId.fmt	method	public	3	
+sym	crates/target/src/artefacts.rs	ArtefactId.new	method	pub		The id `id`, `^[a-z][A-Za-z0-9]*$`; the registry test checks every declared id.
+sym	crates/target/src/artefacts.rs	ArtefactSet	struct	pub		The artefact ids an entry switches on, in the order the run planning selected them.
+sym	crates/target/src/artefacts.rs	ArtefactSet.NONE	constant	pub		No artefact.
+sym	crates/target/src/artefacts.rs	ArtefactSet.contains	method	pub	2	True when the artefact named `name` is on; for a name read from data, such as the support matrix.
+sym	crates/target/src/artefacts.rs	ArtefactSet.is_on	method	pub		True when the declared artefact `id` is on.
+sym	crates/target/src/artefacts.rs	ArtefactSet.iter	method	pub	2	The ids, in selection order.
+sym	crates/target/src/artefacts.rs	ArtefactSet.new	method	pub	7	The set of `ids`, each kept once, in first-seen order.
+sym	crates/target/src/artefacts.rs	ArtefactSet.serialize	method	public		
+sym	crates/target/src/artefacts.rs	ArtefactSet.sorted	method	pub		The ids in UTF-16 order, as the TypeScript's `[...set].sort()`.
+sym	crates/target/src/artefacts.rs	BOOT_CHECK_ARTEFACT	constant	pub		The server boot check, `bootCheck`.
+sym	crates/target/src/artefacts.rs	MissingNeed	enum	pub		What happens to an artefact switched on whose needed artefact is off.
+sym	crates/target/src/artefacts.rs	NATIVE_DOCS_ARTEFACT	constant	pub		The artefact whose document the target follows, `nativeDocs`.
+sym	crates/target/src/artefacts.rs	ROUTE_HELPERS_ARTEFACT	constant	pub		The route helpers module of a server target, `routeHelpers`.
+sym	crates/target/src/artefacts.rs	artefact_declaration_problems	function	pub		The problems of a target's artefact declarations: ids an app config cannot switch, repeats, needs of itself or of an undeclared id, and a...
+sym	crates/target/src/artefacts.rs	is_switchable_id	function	private	2	
+sym	crates/target/src/artefacts.rs	problems_of	function	private	2	
+sym	crates/target/src/artefacts.rs	refuse_undeclared_artefacts	function	pub		One `artefact.unknown` refusal per requested id the target does not declare.
+file	crates/target/src/code_language.rs	The languages the native families generate.
+sym	crates/target/src/code_language.rs	CodeLanguage	enum	pub		A language a native family generates and the code model prints.
+sym	crates/target/src/code_language.rs	CodeLanguage.display_name	method	pub		The language as a message writes it.
+file	crates/target/src/compatibility.rs	The per-target capability data of `spec/compatibility`: tested framework majors, libraries, validator and client styles, the first-party ...
+sym	crates/target/src/compatibility.rs	CompatibilityError	enum	pub		Why the compatibility data cannot be read, or holds no record a caller asked for.
+sym	crates/target/src/compatibility.rs	CompatibilityKey	enum	pub		A target's record in the compatibility data.
+sym	crates/target/src/compatibility.rs	CompatibilityMatrix	struct	pub		The capability data, parsed once per run and passed by reference.
+sym	crates/target/src/compatibility.rs	CompatibilityMatrix.all_targets	method	pub		The server and client targets, servers first.
+sym	crates/target/src/compatibility.rs	CompatibilityMatrix.client_target	method	pub		The client target recorded for `package`.
+sym	crates/target/src/compatibility.rs	CompatibilityMatrix.first_party_packages_of_style	method	pub		The first-party packages writing `style`, in provider order.
+sym	crates/target/src/compatibility.rs	CompatibilityMatrix.offered_validator_pairs	method	pub		Every framework major, consumer and validator the server targets offer together.
+sym	crates/target/src/compatibility.rs	CompatibilityMatrix.parse	method	pub	3	Parses the compiled-in data and checks what the TypeScript checks at load: validator and client styles of their kind, PHP floors of a tes...
+sym	crates/target/src/compatibility.rs	CompatibilityMatrix.server_target	method	pub		The server target recorded for `package`.
+sym	crates/target/src/compatibility.rs	CompatibilityMatrix.validator_packages_of	method	private	2	The validator ids and packages a server target is offered with: the providers, then its own validators under its own package.
+sym	crates/target/src/compatibility.rs	CompatibilityMatrix.validator_providers_of	method	pub		The first-party validator providers whose style `target` reads.
+sym	crates/target/src/compatibility.rs	FirstPartyProvider	struct	pub		A first-party provider of a link kind.
+sym	crates/target/src/compatibility.rs	FrameworkSupport	struct	pub		The framework a target generates for, and its tested majors.
+sym	crates/target/src/compatibility.rs	IncompatibleMajor	struct	pub		A framework major the target cannot serve.
+sym	crates/target/src/compatibility.rs	LibrarySelector	struct	pub	2	The option and value that select a library.
+sym	crates/target/src/compatibility.rs	LibrarySupport	struct	pub		A library one of a target's artefacts imports.
+sym	crates/target/src/compatibility.rs	MATRIX_JSON	constant	private		The JSON of `spec/compatibility/matrix.json`, compiled in.
+sym	crates/target/src/compatibility.rs	NativeTargetCompatibility	struct	pub		A JVM or PHP target's record.
+sym	crates/target/src/compatibility.rs	OwnValidator	struct	pub		A validator a server target writes with its own library.
+sym	crates/target/src/compatibility.rs	PYTHON_TARGETS_JSON	constant	private		The JSON of `spec/compatibility/python-targets.json`, compiled in.
+sym	crates/target/src/compatibility.rs	PythonFrameworkSupport	struct	pub		A Python framework or companion and its tested versions.
+sym	crates/target/src/compatibility.rs	PythonFrameworkSupport.accepted_units	method	pub		The units `generate` accepts: the tested ones, then those the entry's `allowUntested` items (`<id>@<unit>`) name.
+sym	crates/target/src/compatibility.rs	PythonIncompatible	struct	pub	2	A Python version the target cannot serve.
+sym	crates/target/src/compatibility.rs	PythonTargetCompatibility	struct	pub		A Python target's record.
+sym	crates/target/src/compatibility.rs	PythonTargetsFile	struct	private		
+sym	crates/target/src/compatibility.rs	PythonVersionUnit	enum	pub	2	The unit a Python framework's versions are tested by.
+sym	crates/target/src/compatibility.rs	TargetCompatibility	struct	pub		A Node server or client target's record.
+sym	crates/target/src/compatibility.rs	TestedMajor	struct	pub		A framework major a consumer tests.
+sym	crates/target/src/compatibility.rs	ValidatorPair	struct	pub		A framework, validator and consumer the matrix offers together.
+sym	crates/target/src/compatibility.rs	check_php_floor	function	private	2	A PHP floor is `<major>.<minor>` of a tested major.
+sym	crates/target/src/compatibility.rs	check_styles	function	private	2	
+sym	crates/target/src/compatibility.rs	is_digits	function	private	2	
+sym	crates/target/src/compatibility.rs	supported_majors_of	function	pub		The tested majors of a target's framework.
+sym	crates/target/src/compatibility.rs	target_in	function	private	3	
+file	crates/target/src/descriptors.rs	What a provider's `describe` tells its consumers: the exports of each kind it writes.
+sym	crates/target/src/descriptors.rs	ClientDescriptor	struct	pub		What a client provider writes: its public exports, its error style and each operation's method.
+sym	crates/target/src/descriptors.rs	ClientErrorStyle	enum	pub		How a client hands back a declared error or an unexpected answer.
+sym	crates/target/src/descriptors.rs	ClientErrorStyle.ALL	constant	pub		Every style, in the order a refusal lists them.
+sym	crates/target/src/descriptors.rs	ClientErrorStyle.as_str	method	pub		The name the `errorStyle` option writes.
+sym	crates/target/src/descriptors.rs	ClientExports	struct	pub	2	
+sym	crates/target/src/descriptors.rs	ClientOperationExports	struct	pub	2	The member of `Client` that calls an operation.
+sym	crates/target/src/descriptors.rs	Descriptor	enum	pub		One descriptor, tagged by its kind as the TypeScript's `kind` member.
+sym	crates/target/src/descriptors.rs	Descriptor.kind	method	pub	5	The kind the descriptor says it is.
+sym	crates/target/src/descriptors.rs	Descriptor.style	method	pub	7	The style the descriptor says it writes.
+sym	crates/target/src/descriptors.rs	DescriptorSet	struct	pub		What a provider's `describe` returns, one optional descriptor per kind, keyed as the app config's `link` is.
+sym	crates/target/src/descriptors.rs	DescriptorSet.of	method	pub	12	The descriptor of `kind`, if the provider gave one.
+sym	crates/target/src/descriptors.rs	ExportRef	struct	pub		A generated export a descriptor points at; `module` is a POSIX path relative to the provider's output root, without extension.
+sym	crates/target/src/descriptors.rs	OperationTypeExports	struct	pub	2	The request, answer and error types of an operation.
+sym	crates/target/src/descriptors.rs	OperationValidatorExports	struct	pub	2	The validator of a whole request, `{ path, query, headers, body }` after query decoding.
+sym	crates/target/src/descriptors.rs	SchemaExports	struct	pub		One export per direction a schema is used in (its `directions` in the IR).
+sym	crates/target/src/descriptors.rs	TypesDescriptor	struct	pub		What the types provider writes: each export is a TypeScript type.
+sym	crates/target/src/descriptors.rs	ValidatorsDescriptor	struct	pub		What a validators provider writes (ADR 0009 "The provider seam").
+file	crates/target/src/framework_docs.rs	What an entry asks of its framework's own OpenAPI document.
+sym	crates/target/src/framework_docs.rs	FrameworkDocs	enum	pub		The entry's `frameworkDocs`: keep the framework's own document, or switch it off.
+sym	crates/target/src/framework_docs.rs	FrameworkDocs.as_str	method	pub		The switch as the app config writes it.
+file	crates/target/src/framework_route_check.rs	The boot checks a server target generates and an app config entry tunes (ADR 0012).
+sym	crates/target/src/framework_route_check.rs	FrameworkRouteAllowance	struct	pub		One `frameworkRoutes` entry: a path or a pattern, an optional method, and why it is allowed.
+sym	crates/target/src/framework_route_check.rs	FrameworkRouteCheck	enum	pub		The framework-route check as the entry asks it.
+sym	crates/target/src/framework_route_check.rs	FrameworkRouteCheck.DEFAULT	constant	pub		The check of an entry that writes neither key: on, nothing allowed, over the contract.
+sym	crates/target/src/framework_route_check.rs	FrameworkRouteCheck.allowed_routes	method	pub		The routes the check lets through outside the contract; none when the check is off.
+sym	crates/target/src/framework_route_check.rs	FrameworkRouteCheck.serialize	method	public		
+sym	crates/target/src/framework_route_check.rs	FrameworkRouteCheckJson	enum	private		The TypeScript's shape: `{ "status": "on", "allowed", "scope", "written"?: true }` or `{ "status": "off" }`.
+sym	crates/target/src/framework_route_check.rs	FrameworkRouteScope	enum	pub		Which app routes the check reads.
+sym	crates/target/src/framework_route_check.rs	HookBootCheck	enum	pub		How the boot check treats a hook the contract needs and the app did not register.
+sym	crates/target/src/framework_route_check.rs	HookBootCheck.as_str	method	pub	2	The level as the app config writes it.
+sym	crates/target/src/framework_route_check.rs	NO_MOUNT	constant	pub		The mount of an entry that writes none: every contract route at its contract path.
+sym	crates/target/src/framework_route_check.rs	RouteCheckOrigin	enum	pub		Whether the entry wrote `artefacts.bootCheck.frameworkRoutes` or left the default.
+sym	crates/target/src/framework_route_check.rs	TunableBootCheck	enum	pub		The boot checks a target generates that an app config entry may tune.
+sym	crates/target/src/framework_route_check.rs	TunableBootCheck.as_str	method	pub		The key as the app config writes it.
+file	crates/target/src/generate_warning.rs	A form a target generates around but leaves to the developer's code.
+sym	crates/target/src/generate_warning.rs	GenerateWarning	struct	pub		Generation goes on; the warning names the form, where it is and what the developer's code does instead (nothing is dropped silently).
+sym	crates/target/src/generate_warning.rs	warn_left_to_handler	function	pub		A form the boundary leaves to the handler, or validates without enforcing.
+file	crates/target/src/generated_json.rs	A generated JSON file: a value serialized as compact JSON, laid out by the writer.
+sym	crates/target/src/generated_json.rs	Checked	typedef	private		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck	struct	private	2	A serializer that writes nothing and fails on a non-finite number, which `serde_json` would write as `null`.
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.Error	typedef	public	3	
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.Error	typedef	public	4	
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.Error	typedef	public	5	
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.Error	typedef	public	6	
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.Error	typedef	public	7	
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.Error	typedef	public	8	
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.Error	typedef	public	9	
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.Error	typedef	public	10	
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.Ok	typedef	public	3	
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.Ok	typedef	public	29	
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.Ok	typedef	public	31	
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.Ok	typedef	public	33	
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.Ok	typedef	public	35	
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.Ok	typedef	public	37	
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.Ok	typedef	public	39	
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.Ok	typedef	public	41	
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.SerializeMap	typedef	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.SerializeSeq	typedef	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.SerializeStruct	typedef	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.SerializeStructVariant	typedef	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.SerializeTuple	typedef	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.SerializeTupleStruct	typedef	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.SerializeTupleVariant	typedef	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.end	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.end	method	public	2	
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.end	method	public	3	
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.end	method	public	4	
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.end	method	public	5	
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.end	method	public	6	
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.end	method	public	7	
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_bool	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_bytes	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_char	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_element	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_element	method	public	2	
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_f32	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_f64	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_field	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_field	method	public	2	
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_field	method	public	3	
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_field	method	public	4	
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_i128	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_i16	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_i32	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_i64	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_i8	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_key	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_map	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_newtype_struct	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_newtype_variant	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_none	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_seq	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_some	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_str	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_struct	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_struct_variant	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_tuple	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_tuple_struct	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_tuple_variant	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_u128	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_u16	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_u32	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_u64	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_u8	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_unit	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_unit_struct	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_unit_variant	method	public		
+sym	crates/target/src/generated_json.rs	FiniteNumberCheck.serialize_value	method	public		
+sym	crates/target/src/generated_json.rs	GeneratedFile.json	method	pub		The file at `path` holding `value` as compact JSON in its own member order, as `JSON.stringify(value)` writes it; the writer lays it out ...
+sym	crates/target/src/generated_json.rs	NotSerializable	struct	private		Why a value has no JSON text.
+sym	crates/target/src/generated_json.rs	NotSerializable.custom	method	public		
+sym	crates/target/src/generated_json.rs	NotSerializable.fmt	method	public	3	
+sym	crates/target/src/generated_json.rs	finite	function	private	3	
+file	crates/target/src/generator.rs	The generator contract: IR and options in, files, warnings or refusals out.
+sym	crates/target/src/generator.rs	DEFAULT_FRAMEWORK_ROUTES	variable	private		
+sym	crates/target/src/generator.rs	Definition.describe	method	public	4	
+sym	crates/target/src/generator.rs	Definition.generate	method	public	4	
+sym	crates/target/src/generator.rs	Definition.metadata	method	public	6	
+sym	crates/target/src/generator.rs	GenerateInput	struct	pub	2	What a family's typed `generate` receives: the request with its defaults applied and its options parsed.
+sym	crates/target/src/generator.rs	GenerateRequest	struct	pub		What the run planning hands a generator for one entry and api, borrowed for the run.
+sym	crates/target/src/generator.rs	GenerateRequest.new	method	pub	2	A request for `ir`, the api's IR filtered to the entry's operations, with no options, needs, links, artefacts or runtimes.
+sym	crates/target/src/generator.rs	GenerateRequest.options	method	pub	9	The entry's raw options, for a generator that picks its definition by them before the checks run.
+sym	crates/target/src/generator.rs	GenerateRequest.with_allow_untested	method	pub		With the entry's `allowUntested` items; none when absent.
+sym	crates/target/src/generator.rs	GenerateRequest.with_artefacts	method	pub		With the switched-on artefacts.
+sym	crates/target/src/generator.rs	GenerateRequest.with_framework_docs	method	pub		With the entry's `frameworkDocs`; `keep` when absent.
+sym	crates/target/src/generator.rs	GenerateRequest.with_framework_routes	method	pub		With the entry's framework-route check; the default check when absent.
+sym	crates/target/src/generator.rs	GenerateRequest.with_hook_check	method	pub		With the entry's hook boot check level; `error` when absent.
+sym	crates/target/src/generator.rs	GenerateRequest.with_import_specifiers	method	pub		With the import style of the consumers a provider is linked to; the target's own when absent.
+sym	crates/target/src/generator.rs	GenerateRequest.with_installed_runtimes	method	pub		With the installed versions of the target's runtime packages.
+sym	crates/target/src/generator.rs	GenerateRequest.with_links	method	pub		With the entry's links.
+sym	crates/target/src/generator.rs	GenerateRequest.with_mount	method	pub		With the entry's `mount`; no prefix when absent.
+sym	crates/target/src/generator.rs	GenerateRequest.with_native_docs_document	method	pub		With the parsed document the `nativeDocs` artefact follows.
+sym	crates/target/src/generator.rs	GenerateRequest.with_needs	method	pub		With the target's needs, styles read.
+sym	crates/target/src/generator.rs	GenerateRequest.with_options	method	pub		With the entry's raw options; absent options read as `{}`.
+sym	crates/target/src/generator.rs	GenerateRequest.with_output_namespace	method	pub		With the namespace the language's project file gives the entry's output directory (the PSR-4 entries of `composer.json` for PHP); set for...
+sym	crates/target/src/generator.rs	Generated	struct	pub		What a generator answers when it writes.
+sym	crates/target/src/generator.rs	GeneratedFile	struct	pub		One file a generator writes; the writer checks the path.
+sym	crates/target/src/generator.rs	Generator	interface	pub		What the registry holds and the run planning calls: the erased `Target` of `define-target.ts`.
+sym	crates/target/src/generator.rs	Generator.describe	method	public	3	Checks the IR support and describes what a provider writes for `ir` under `options` (`{}` when the entry has none); empty for a target th...
+sym	crates/target/src/generator.rs	Generator.generate	method	public	3	Checks the IR support, parses the options, checks the links and artefacts, then writes.
+sym	crates/target/src/generator.rs	Generator.metadata	method	public	4	The static metadata.
+sym	crates/target/src/generator.rs	InstalledRuntimes	struct	pub		The `version` of each runtime package of a target installed for the entry, by package name, as its `package.json` writes it; `null` when ...
+sym	crates/target/src/generator.rs	InstalledRuntimes.NONE	constant	pub		No runtime package.
+sym	crates/target/src/generator.rs	InstalledRuntimes.insert	method	pub		Records the `version` `package` writes, `null` for none.
+sym	crates/target/src/generator.rs	InstalledRuntimes.version	method	pub	8	The installed version of `package` as text: `None` when the package was not read, not installed, or writes a version that is not text (se...
+sym	crates/target/src/generator.rs	InstalledRuntimes.written	method	pub	2	The version of `package` as written: `None` when the package was not read, `null` when it is not installed.
+sym	crates/target/src/generator.rs	NO_ARTEFACTS	variable	private		
+sym	crates/target/src/generator.rs	NO_LINKS	variable	private		
+sym	crates/target/src/generator.rs	NO_NEEDS	variable	private		
+sym	crates/target/src/generator.rs	NO_RUNTIMES	variable	private		
+sym	crates/target/src/generator.rs	Refused	struct	pub		The refusals of a generator that writes no file.
+sym	crates/target/src/generator.rs	Refused.fmt	method	public	3	
+sym	crates/target/src/generator.rs	TargetDefinition	interface	pub		What a family implements: the typed half of `defineTarget`.
+sym	crates/target/src/generator.rs	TargetDefinition.Options	typedef	public	3	The parsed options.
+sym	crates/target/src/generator.rs	TargetDefinition.describe	method	public	2	The descriptors of the kinds the target provides; only a provider overrides it, and the registry test catches one that forgets.
+sym	crates/target/src/generator.rs	TargetDefinition.generate	method	public	2	Writes the files of one api.
+sym	crates/target/src/generator.rs	TargetDefinition.metadata	method	public	2	The static metadata.
+sym	crates/target/src/generator.rs	TargetDefinition.parse_options	method	public	2	Parses the entry's raw options; options that derive `Deserialize` call [`parse_options`](crate::parse_options).
+sym	crates/target/src/generator.rs	_.fmt	method	public	5	
+file	crates/target/src/import_specifier.rs	How a generated relative import names its module.
+sym	crates/target/src/import_specifier.rs	ImportSpecifierStyle	enum	pub		`js` with the suffix every resolution reads, or `extensionless` for a bundler that does not map a `.js` specifier to its `.ts` source.
+sym	crates/target/src/import_specifier.rs	ImportSpecifierStyle.as_str	method	pub		The style as the metadata and the app config write it.
+sym	crates/target/src/import_specifier.rs	ImportSpecifierStyle.module_suffix	method	private		
+sym	crates/target/src/import_specifier.rs	import_specifier	function	pub		The specifier a file at `from_file` (relative to the consumer's output root) imports `export_ref` with: a relative path in `style`, or th...
+sym	crates/target/src/import_specifier.rs	normalized_segments	function	private		The segments of a relative POSIX path with `.` dropped and `..` applied, as `path.posix.normalize`; a leading `..` stays.
+sym	crates/target/src/import_specifier.rs	posix_dirname	function	private	2	
+sym	crates/target/src/import_specifier.rs	posix_join	function	private	2	
+sym	crates/target/src/import_specifier.rs	posix_relative	function	private	2	`path.posix.relative` of two paths relative to one root.
+sym	crates/target/src/import_specifier.rs	relative_module_specifier	function	pub	2	The POSIX relative specifier a file at `from_file` imports the module `to_module` with, both relative to one root.
+file	crates/target/src/ir_location.rs	Where a generated form comes from in the IR.
+sym	crates/target/src/ir_location.rs	IrLocation	struct	pub		Where a generated form comes from in the IR: a JSON Pointer, and the operation it belongs to.
+sym	crates/target/src/ir_location.rs	IrLocation.at_index	method	pub		The location of the item at `index` when this location is a list: `<this>/<index>`.
+sym	crates/target/src/ir_location.rs	IrLocation.below	method	pub	7	The location of a member below this one, each segment escaped as a JSON Pointer token (RFC 6901); an index segment is its decimal text.
+sym	crates/target/src/ir_location.rs	IrLocation.below_index	method	pub		The location of the item at `index` of the list `key` below this one: `<this>/<key>/<index>`.
+sym	crates/target/src/ir_location.rs	IrLocation.enum_location	method	pub		The location of the enum `enum_id`: `/enums/<enum id>`.
+sym	crates/target/src/ir_location.rs	IrLocation.error_location	method	pub		The location of the error code `code` in the errors registry: `/errors/<code>`.
+sym	crates/target/src/ir_location.rs	IrLocation.operation_location	method	pub		The location of the operation at `operation_index` of the IR's `operations`.
+sym	crates/target/src/ir_location.rs	IrLocation.paging_location	method	pub		The location of the paging style `style_id`: `/pagings/<style id>`.
+sym	crates/target/src/ir_location.rs	IrLocation.root	method	pub	2	The location of the document root, below which a format or a scheme is addressed.
+sym	crates/target/src/ir_location.rs	IrLocation.schema_location	method	pub		The location of the schema `schema_id`: `/schemas/<schema id>`.
+file	crates/target/src/ir_support_refusal.rs	The IR support check of a target, worded with the target to update.
+sym	crates/target/src/ir_support_refusal.rs	fix_of	function	private	2	
+sym	crates/target/src/ir_support_refusal.rs	refusal_of	function	private	2	
+sym	crates/target/src/ir_support_refusal.rs	refuse_unsupported_ir	function	pub		One refusal per mismatch of the IR support check, naming beyond it the target and version to update with the IR's value and the expected ...
+sym	crates/target/src/ir_support_refusal.rs	support_text	function	private	4	
+file	crates/target/src/lib.rs	The generator contract shared by the families, the run planning, OpenAPI and the CLI.
+sym	crates/target/src/lib.rs	artefacts	module	private		
+sym	crates/target/src/lib.rs	code_language	module	private		
+sym	crates/target/src/lib.rs	compatibility	module	private		
+sym	crates/target/src/lib.rs	descriptors	module	private		
+sym	crates/target/src/lib.rs	framework_docs	module	private		
+sym	crates/target/src/lib.rs	framework_route_check	module	private		
+sym	crates/target/src/lib.rs	generate_warning	module	private		
+sym	crates/target/src/lib.rs	generated_json	module	private		
+sym	crates/target/src/lib.rs	generator	module	private	3	
+sym	crates/target/src/lib.rs	import_specifier	module	private		
+sym	crates/target/src/lib.rs	ir_location	module	private		
+sym	crates/target/src/lib.rs	ir_support_refusal	module	private		
+sym	crates/target/src/lib.rs	link_check	module	private		
+sym	crates/target/src/lib.rs	link_descriptors	module	private		
+sym	crates/target/src/lib.rs	link_kind	module	private		
+sym	crates/target/src/lib.rs	links	module	private		
+sym	crates/target/src/lib.rs	located_refusals	module	private		
+sym	crates/target/src/lib.rs	metadata	module	private		
+sym	crates/target/src/lib.rs	native_docs_document	module	private		
+sym	crates/target/src/lib.rs	need_resolution	module	private		
+sym	crates/target/src/lib.rs	no_options	module	private		
+sym	crates/target/src/lib.rs	not_generated_fixes	module	private		
+sym	crates/target/src/lib.rs	parse_options	module	private		
+sym	crates/target/src/lib.rs	refusal	module	private		
+sym	crates/target/src/lib.rs	refusal_code	module	pub		
+sym	crates/target/src/lib.rs	registry	module	private		
+sym	crates/target/src/lib.rs	required_name	module	private		
+sym	crates/target/src/lib.rs	target_failure	module	private		
+sym	crates/target/src/lib.rs	unknown_value	module	private		
+file	crates/target/src/link_check.rs	The link check: every consumed kind has a link of an accepted style.
+sym	crates/target/src/link_check.rs	meets_every_need	function	pub		True when every consumed kind has a link the link check accepts.
+sym	crates/target/src/link_check.rs	provider_list	function	private	2	The packages quoted and listed as "`a`, `b` or `c`".
+sym	crates/target/src/link_check.rs	refuse_unmet_link	function	private	2	
+sym	crates/target/src/link_check.rs	refuse_unmet_links	function	pub		One refusal per consumed kind whose link is missing (unless optional), of another kind, or of a style the target does not read, naming th...
+file	crates/target/src/link_descriptors.rs	The descriptors of the links a generated module reads.
+sym	crates/target/src/link_descriptors.rs	client_descriptor_of	function	pub		The client descriptor of a client link.
+sym	crates/target/src/link_descriptors.rs	types_descriptor_of	function	pub		The types descriptor of a types link.
+sym	crates/target/src/link_descriptors.rs	validators_descriptor_of	function	pub		The validators descriptor of a validators link.
+sym	crates/target/src/link_descriptors.rs	wrong_descriptor	function	private	4	
+file	crates/target/src/link_kind.rs	The kinds of link a provider offers and a consumer reads, and their styles.
+sym	crates/target/src/link_kind.rs	LinkKind	enum	pub		What a link carries: one descriptor per kind (`descriptors.ts#DescriptorByKind`).
+sym	crates/target/src/link_kind.rs	LinkKind.ALL	constant	pub		Every kind, in the order the TypeScript declares them.
+sym	crates/target/src/link_kind.rs	LinkKind.as_str	method	pub		The kind as the app config's `link` keys and the descriptors write it.
+sym	crates/target/src/link_kind.rs	LinkStyle	enum	pub	2	The form a provider writes for its kind (`LinkStyle`, `ProviderStyle` of the compatibility data).
+sym	crates/target/src/link_kind.rs	LinkStyle.as_str	method	pub	2	The style as the descriptors and the compatibility data write it.
+sym	crates/target/src/link_kind.rs	LinkStyle.kind	method	pub	6	The kind whose descriptor carries the style.
+file	crates/target/src/links.rs	What a consumer needs and a provider offers, and the links the run planning passes.
+sym	crates/target/src/links.rs	Link	struct	pub		A provider's descriptor and where its output is.
+sym	crates/target/src/links.rs	LinkLocation	enum	pub		Where the provider's output root is, seen from the consumer (ADR 0009, ADR 0011).
+sym	crates/target/src/links.rs	LinkNeed	struct	pub		One consumed kind: its accepted styles, and whether the link may be absent.
+sym	crates/target/src/links.rs	LinkNeed.from_compatibility	method	pub		A required need accepting the styles the compatibility data records for the target.
+sym	crates/target/src/links.rs	LinkNeed.listed	method	pub	2	A required need accepting the listed `styles`, in preference order.
+sym	crates/target/src/links.rs	LinkNeed.optional	method	pub	6	The need made optional: without a link, the target's output uses `own_library`.
+sym	crates/target/src/links.rs	LinkNeeds	struct	pub		A consumer's needs, one per consumed kind, in the order the target declares them: the order the refusals list the kinds in.
+sym	crates/target/src/links.rs	LinkNeeds.NONE	constant	pub		No consumed kind.
+sym	crates/target/src/links.rs	LinkNeeds.kinds	method	pub	3	The consumed kinds, in declaration order.
+sym	crates/target/src/links.rs	LinkNeeds.new	method	pub		The needs `declared`, each kind at most once.
+sym	crates/target/src/links.rs	LinkNeeds.of	method	pub	4	The need of `kind`, if the target consumes it.
+sym	crates/target/src/links.rs	LinkOffers	struct	pub		What a provider offers, one style per provided kind, in the order the target declares them: the order the refusals list the kinds in.
+sym	crates/target/src/links.rs	LinkOffers.NONE	constant	pub	2	No provided kind.
+sym	crates/target/src/links.rs	LinkOffers.kinds	method	pub	6	The provided kinds, in declaration order.
+sym	crates/target/src/links.rs	LinkOffers.new	method	pub	2	The offers `declared`, each kind at most once.
+sym	crates/target/src/links.rs	LinkOffers.of	method	pub	5	The style offered for `kind`, if the target provides it.
+sym	crates/target/src/links.rs	LinkSet	struct	pub		The links the run planning passes, one optional field per kind, as the app config's `link`.
+sym	crates/target/src/links.rs	LinkSet.NONE	constant	pub	4	No link.
+sym	crates/target/src/links.rs	LinkSet.insert	method	pub		Sets the link of `kind`.
+sym	crates/target/src/links.rs	LinkSet.of	method	pub	9	The link of `kind`, if given.
+sym	crates/target/src/links.rs	NeedStyles	enum	pub		Where the accepted styles of a need come from.
+sym	crates/target/src/links.rs	OptionalNeed	struct	pub		What a target generates itself when an optional link is not given, such as `ajv`, named in the refusal of a link of a style the target do...
+sym	crates/target/src/links.rs	ResolvedLinkNeed	struct	pub		One need with its styles read: what the link check and a generator compare links with.
+sym	crates/target/src/links.rs	ResolvedLinkNeeds	struct	pub		A target's needs with every style read, built by the run planning once per entry.
+sym	crates/target/src/links.rs	ResolvedLinkNeeds.NONE	constant	pub	3	No consumed kind.
+sym	crates/target/src/links.rs	ResolvedLinkNeeds.of	method	pub	7	The need of `kind`, if the target consumes it.
+file	crates/target/src/located_refusals.rs	Refusals located at an IR member: a form not generated yet, an unknown value, an inconsistent IR.
+sym	crates/target/src/located_refusals.rs	INCONSISTENT_IR_FIX	constant	private		
+sym	crates/target/src/located_refusals.rs	location_text	function	private	2	
+sym	crates/target/src/located_refusals.rs	refuse_inconsistent_ir	function	pub		An IR that breaks a rule the compiler guarantees, such as a reference to a missing schema.
+sym	crates/target/src/located_refusals.rs	refuse_not_generated_yet	function	pub		A form of the IR this target knows but does not generate yet (A47): the code names the form, the message the operation, `member` the IR m...
+sym	crates/target/src/located_refusals.rs	refuse_unknown_value_at	function	pub		An IR member this target must act on, holding an open-enum value it does not know (ADR 0005 section 3).
+file	crates/target/src/metadata.rs	What a generator declares about itself: id, role, IR support, artefacts, links, checks.
+sym	crates/target/src/metadata.rs	BasePathRouting	enum	pub		How a server routes the apis of one app.
+sym	crates/target/src/metadata.rs	CodeStyle	enum	pub		The layout of the source a target writes, where a language has a house formatter the output must pass untouched.
+sym	crates/target/src/metadata.rs	GENERATOR_VERSION	constant	pub		The version every generator of this binary reports, the package version of the TypeScript.
+sym	crates/target/src/metadata.rs	RefusalCodeLists	struct	pub	2	The literal refusal codes a target can answer, each list a crate's or a module's `refusal_code::ALL`; the unified refusal list is built f...
+sym	crates/target/src/metadata.rs	TargetId	struct	pub		A target's short id, the same in every ecosystem (ADR 0031 "Target ids").
+sym	crates/target/src/metadata.rs	TargetId.as_str	method	pub		The id as `use:` writes it.
+sym	crates/target/src/metadata.rs	TargetId.fmt	method	public	3	
+sym	crates/target/src/metadata.rs	TargetId.new	method	pub		The id `id`; a registry test checks every id is lowercase kebab-case.
+sym	crates/target/src/metadata.rs	TargetMetadata	struct	pub		What a generator declares about itself; static, so the registry reads it without running anything.
+sym	crates/target/src/metadata.rs	TargetMetadata.BASE	constant	pub	2	The metadata every instance extends (`..TargetMetadata::BASE`): [`GENERATOR_VERSION`], empty lists, no link, no boot check, shared base p...
+sym	crates/target/src/metadata.rs	TargetRole	enum	pub		What a target is to the app.
+sym	crates/target/src/metadata.rs	TargetRole.ALL	constant	pub		Every role, in the TypeScript's `TARGET_ROLES` order.
+sym	crates/target/src/metadata.rs	TargetRole.as_str	method	pub	2	The role as the TypeScript writes it.
+sym	crates/target/src/metadata.rs	current_ir_support	function	pub		The support of the IR version and revision this build reads, for a target that handles `kinds` and no feature.
+file	crates/target/src/native_docs_document.rs	The parsed seampact OpenAPI document a target turns into its framework's own docs.
+sym	crates/target/src/native_docs_document.rs	DocumentMembers	struct	private		The document as a JSON object; `serde_json` only, as [`seampact_json::JsonValue`].
+sym	crates/target/src/native_docs_document.rs	DocumentMembers.serialize	method	public		
+sym	crates/target/src/native_docs_document.rs	NativeDocsDocument	struct	pub		The api's document the `nativeDocs` artefact follows; `name` is the `api.documents` key it was emitted for, absent for an api that declar...
+sym	crates/target/src/native_docs_document.rs	NativeDocsDocument.serialize	method	public	2	
+file	crates/target/src/need_resolution.rs	A target's needs with their styles read from the metadata or the compatibility data.
+sym	crates/target/src/need_resolution.rs	recorded_styles	function	private	2	
+sym	crates/target/src/need_resolution.rs	resolve_link_needs	function	pub		Reads every need's styles, and the first-party providers of each style the refusals name; done once per entry by the run planning with th...
+sym	crates/target/src/need_resolution.rs	resolve_need	function	private	2	
+file	crates/target/src/no_options.rs	The options of a target that takes none yet.
+sym	crates/target/src/no_options.rs	NoOptions	struct	pub	2	The options of a target that takes none: naming and style options wait.
+sym	crates/target/src/no_options.rs	not_an_object_refusal	function	private	2	
+sym	crates/target/src/no_options.rs	parse_no_options	function	pub	2	Reads the raw `options` of a target that takes none; absent options read as `{}`.
+sym	crates/target/src/no_options.rs	unknown_option_refusal	function	pub(crate)	2	The refusal of one key of a target that takes no option.
+sym	crates/target/src/no_options.rs	value_kind	function	private	2	The words of JavaScript's `typeof`, with `null` and arrays named as the TypeScript names them.
+file	crates/target/src/not_generated_fixes.rs	The fix and the troubleshooting section of each form a target refuses as not generated yet, so that every refusal says what to change on ...
+sym	crates/target/src/not_generated_fixes.rs	GENERATE_TROUBLESHOOTING_URL	constant	pub		The troubleshooting page of the refusals `generate` prints.
+sym	crates/target/src/not_generated_fixes.rs	GenerateTroubleshootingSection	enum	pub		A section of the generate troubleshooting page that holds the refusals of a family of targets.
+sym	crates/target/src/not_generated_fixes.rs	GenerateTroubleshootingSection.as_str	method	pub		The heading anchor of the section.
+sym	crates/target/src/not_generated_fixes.rs	LINK_TROUBLESHOOTING_URL	constant	pub		The troubleshooting page of the refusals a link target prints.
+sym	crates/target/src/not_generated_fixes.rs	NotGeneratedFix	struct	private		The row of a form in the TypeScript table.
+sym	crates/target/src/not_generated_fixes.rs	NotGeneratedForm	enum	pub		A form of the IR a target knows but does not generate yet: its refusal code is `<form>.unsupported`.
+sym	crates/target/src/not_generated_fixes.rs	NotGeneratedForm.ALL	constant	pub		Every form, in the order of the TypeScript table, then the forms only the native server targets refuse.
+sym	crates/target/src/not_generated_fixes.rs	NotGeneratedForm.as_str	method	pub	2	The key of the form in the TypeScript table, the prefix of its refusal code.
+sym	crates/target/src/not_generated_fixes.rs	NotGeneratedForm.fix	method	pub	4	The fix the refusal of the form gives.
+sym	crates/target/src/not_generated_fixes.rs	NotGeneratedForm.row	method	private	6	
+sym	crates/target/src/not_generated_fixes.rs	NotGeneratedForm.section	method	pub	6	The troubleshooting section that holds the form's row.
+sym	crates/target/src/not_generated_fixes.rs	troubleshooting_url	function	pub		The URL of the troubleshooting section that holds a form's row.
+file	crates/target/src/parse_options.rs	The one reader of a target's raw `options` into its typed options.
+sym	crates/target/src/parse_options.rs	parse_options	function	pub		Reads the entry's raw `options` as `T`; absent options read as `{}`.
+sym	crates/target/src/parse_options.rs	refusal_of	function	private	2	
+file	crates/target/src/refusal.rs	Why a target produces no file, with the fix.
+sym	crates/target/src/refusal.rs	Refusal	struct	pub		Why a target produces no file, with the fix.
+sym	crates/target/src/refusal.rs	Refusal.new	method	pub		A refusal of `code` with no operation, member or docs link.
+sym	crates/target/src/refusal.rs	Refusal.with_docs	method	pub		The refusal pointing at the troubleshooting section `docs`.
+sym	crates/target/src/refusal.rs	Refusal.with_member	method	pub		The refusal located at the JSON Pointer `member`.
+sym	crates/target/src/refusal.rs	Refusal.with_operation	method	pub		The refusal of the form of `operation`; `None` leaves it unset.
+sym	crates/target/src/refusal.rs	without_repeats	function	pub		The refusals with each repeat of a code, member and operation left out, the first kept: a form shared by several operations, such as an e...
+file	crates/target/src/refusal_code.rs	The codes of the unified refusal list that Rust code builds, one `const` each.
+sym	crates/target/src/refusal_code.rs	ALL	constant	pub		Every code of this module, in declaration order.
+sym	crates/target/src/refusal_code.rs	ARTEFACT_UNKNOWN	constant	pub		An artefact the app switches that the target does not declare.
+sym	crates/target/src/refusal_code.rs	FILE_EXTENSION_UNSUPPORTED	constant	pub		A generated file whose extension the writer does not know.
+sym	crates/target/src/refusal_code.rs	FILE_FORMAT_FAILED	constant	pub		A generated file the writer's formatter rejects.
+sym	crates/target/src/refusal_code.rs	FILE_HEADER_UNSAFE	constant	pub		A header field that would break the generated header line.
+sym	crates/target/src/refusal_code.rs	FILE_PATH_INVALID	constant	pub		A generated path the writer refuses.
+sym	crates/target/src/refusal_code.rs	FILE_PHP_OPEN_TAG	constant	pub		A generated PHP file that does not start with its open tag line.
+sym	crates/target/src/refusal_code.rs	IR_VALUE_UNKNOWN	constant	pub		An open-enum value of the IR that a target does not know.
+sym	crates/target/src/refusal_code.rs	LINK_KIND_MISMATCH	constant	pub		A link that points at a descriptor of another kind.
+sym	crates/target/src/refusal_code.rs	LINK_MISSING	constant	pub		A link a target consumes and the entry does not give.
+sym	crates/target/src/refusal_code.rs	LINK_STYLE_UNSUPPORTED	constant	pub		A link whose descriptor style the target does not read.
+sym	crates/target/src/refusal_code.rs	OPENAPI_MERGE_API_VERSIONS	constant	pub		A merged document whose apps give different versions of one api.
+sym	crates/target/src/refusal_code.rs	OPENAPI_MERGE_EMPTY	constant	pub		A merged document that holds no api.
+sym	crates/target/src/refusal_code.rs	OPENAPI_MERGE_NAME_CLASH	constant	pub		A merged document whose apis define different elements under one name.
+sym	crates/target/src/refusal_code.rs	OPENAPI_MERGE_PREFIX_API	constant	pub		A merged document whose prefix names an api none of its apps gives.
+sym	crates/target/src/refusal_code.rs	OPENAPI_MERGE_PREFIX_INVALID	constant	pub		A merged document prefix that is no component key segment.
+sym	crates/target/src/refusal_code.rs	OPENAPI_MERGE_ROUTE_CLASH	constant	pub		A merged document whose apis answer one method and path, or one path under different parameter names.
+sym	crates/target/src/refusal_code.rs	OPENAPI_MERGE_UNKNOWN_DOCUMENT	constant	pub		A merged document that names a document its api does not declare.
+sym	crates/target/src/refusal_code.rs	OPENAPI_OPTIONS_INVALID	constant	pub		OpenAPI emitter options that do not have the emitter's shape.
+sym	crates/target/src/refusal_code.rs	OPTIONS_INVALID	constant	pub		Target options that do not have the target's shape.
+sym	crates/target/src/refusal_code.rs	OPTIONS_UNKNOWN	constant	pub		A target option the target does not know.
+sym	crates/target/src/refusal_code.rs	WRITER_FILE_EDITED	constant	pub		A generated file edited by hand since the writer wrote it.
+sym	crates/target/src/refusal_code.rs	WRITER_FILE_NOT_GENERATED	constant	pub		A file in the output directory that the writer did not generate.
+sym	crates/target/src/refusal_code.rs	WRITER_MANIFEST_INVALID	constant	pub		A manifest the writer cannot read.
+sym	crates/target/src/refusal_code.rs	WRITER_MANIFEST_NOT_REGULAR	constant	pub		A manifest path that is not a regular file.
+sym	crates/target/src/refusal_code.rs	WRITER_MANIFEST_OTHER_OWNER	constant	pub		A manifest another entry owns.
+sym	crates/target/src/refusal_code.rs	WRITER_PATH_OUTSIDE	constant	pub		A generated path that leaves the output directory.
+file	crates/target/src/registry.rs	The generators of a build and the lookup of a `use` string.
+sym	crates/target/src/registry.rs	EXEC_USE	constant	pub		The `use` string of an entry run by the external generator protocol.
+sym	crates/target/src/registry.rs	FIRST_PARTY_TARGETS	constant	pub		Every first-party target of ADR 0031 "Target ids": the 16 TypeScript targets, then the PHP, JVM and Python generators; a short id with no...
+sym	crates/target/src/registry.rs	FirstPartyTarget	struct	pub		A first-party short id and its 1.x `use` strings, whether or not this build has its generator.
+sym	crates/target/src/registry.rs	Registry	struct	pub		The generators of a build, scanned by short id; nothing runs before a lookup.
+sym	crates/target/src/registry.rs	Registry.fmt	method	public	2	
+sym	crates/target/src/registry.rs	Registry.generators	method	pub	13	The generators, in registration order.
+sym	crates/target/src/registry.rs	Registry.lookup	method	pub	3	The generator `use_name` names.
+sym	crates/target/src/registry.rs	Registry.new	method	pub	2	The registry of `generators`.
+sym	crates/target/src/registry.rs	Registry.with	method	pub	4	This registry extended with `generators`, as the oracle adds the probes.
+sym	crates/target/src/registry.rs	TargetLookupCode	enum	pub		Why a `use` string names no generator of this build.
+sym	crates/target/src/registry.rs	TargetLookupCode.ALL	constant	pub		Every code, as the unified refusal list names them.
+sym	crates/target/src/registry.rs	TargetLookupCode.as_str	method	pub		The code.
+sym	crates/target/src/registry.rs	TargetLookupProblem	struct	pub		A `use` string the registry refuses, with its code, message and fix; the caller adds where.
+sym	crates/target/src/registry.rs	first_party	function	private		
+sym	crates/target/src/registry.rs	lookup_problem	function	private	2	
+file	crates/target/src/required_name.rs	The lookup of a planned name that the layout must hold.
+sym	crates/target/src/required_name.rs	require_name	function	pub		The planned name of `key`; the layout holds every id of the IR it was planned from.
+file	crates/target/src/target_failure.rs	What a generator answers when it cannot write: a refusal or a bug.
+sym	crates/target/src/target_failure.rs	TargetFailure	enum	pub		Why a generator wrote nothing: a form it cannot write, or a state its own plan made impossible.
+sym	crates/target/src/target_failure.rs	TargetFailure.fmt	method	public	3	
+sym	crates/target/src/target_failure.rs	TargetFailure.from	method	public		
+sym	crates/target/src/target_failure.rs	TargetFailure.from	method	public	2	
+file	crates/target/src/unknown_value.rs	The refusal of an open-enum value a target does not know (ADR 0005 section 3 item 2).
+sym	crates/target/src/unknown_value.rs	UNKNOWN_VALUE_FIX	constant	private		
+sym	crates/target/src/unknown_value.rs	refuse_unknown_value	function	pub		The refusal a target returns when it must act on an open-enum value it does not know: it names the value, the member and the operation, a...

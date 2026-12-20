@@ -1,0 +1,14 @@
+dir	packages/adapters/nestjs-casl/src		The optional CASL adapter of the hooks: a decide hook tha...
+file	packages/adapters/nestjs-casl/src/casl-decider.ts	The decide hook that answers a seampact right with a CASL ability.
+sym	packages/adapters/nestjs-casl/src/casl-decider.ts	CaslDeciderOptions	interface	export		
+sym	packages/adapters/nestjs-casl/src/casl-decider.ts	POINTER_PREFIX	constant	private		
+sym	packages/adapters/nestjs-casl/src/casl-decider.ts	canOnField	function	private	3	A rule without a field list covers every field, so it lists the asked one.
+sym	packages/adapters/nestjs-casl/src/casl-decider.ts	caslSubject	function	private	2	The loaded record as a copy typed for CASL, so its conditions are checked; else the subject type alone.
+sym	packages/adapters/nestjs-casl/src/casl-decider.ts	createCaslDecider	function	export		A decider for the rights of an api: allows when the ability can do the right's action on its subject.
+sym	packages/adapters/nestjs-casl/src/casl-decider.ts	isAllowed	function	private	2	
+file	packages/adapters/nestjs-casl/src/index.ts	The optional CASL adapter of the hooks: a decide hook that answers the rights and field rights of a seampact api with CASL abilities, for...
+file	packages/adapters/nestjs-casl/src/right-mapping.ts	How a right of the contract maps to a CASL action and subject type.
+sym	packages/adapters/nestjs-casl/src/right-mapping.ts	CaslRight	interface	export		What CASL is asked: an action on a subject type.
+sym	packages/adapters/nestjs-casl/src/right-mapping.ts	RIGHT_NAME_SEPARATOR	constant	private		
+sym	packages/adapters/nestjs-casl/src/right-mapping.ts	RightTable	alias	export		Overrides of the default mapping, by right name; a missing member keeps the default.
+sym	packages/adapters/nestjs-casl/src/right-mapping.ts	caslRightOf	function	export		The CASL right of a request.

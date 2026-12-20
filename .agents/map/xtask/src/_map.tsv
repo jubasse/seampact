@@ -1,0 +1,111 @@
+dir	xtask/src		Workspace tasks of the Rust port, run as `cargo xtask <ta...
+file	xtask/src/deps.rs	The gate step `deps`: the dependency direction of the generator crates, as allow lists over `cargo tree -e normal` (generators.md section...
+sym	xtask/src/deps.rs	DEPS_STEP	constant	pub		The name of the step in the gate report.
+sym	xtask/src/deps.rs	FAMILY_PREFIX	constant	private		The directory prefix of a family library crate.
+sym	xtask/src/deps.rs	FORBIDDEN_EDGES	constant	private		
+sym	xtask/src/deps.rs	ForbiddenEdge	struct	private		A crate that must not reach another with its default features, as the release binary builds it, whatever the allow lists say.
+sym	xtask/src/deps.rs	GENERATOR_BASE_CRATES	constant	private		What a family library or a target crate may reach, with everything those reach.
+sym	xtask/src/deps.rs	LIBRARY_EDGES	constant	private		The fixed library-to-library edges (families.md section 4, code-model.md section 2); a library absent from it, such as `family-php` or `f...
+sym	xtask/src/deps.rs	LibraryEdges	struct	private		A family library and the libraries it may reach beyond the base crates.
+sym	xtask/src/deps.rs	TARGET_EDGES	constant	private		The targets that build on another target's crate: `api-platform` runs on the Symfony placement.
+sym	xtask/src/deps.rs	TARGET_PREFIX	constant	private		The directory prefix of a target crate.
+sym	xtask/src/deps.rs	TargetEdge	struct	private		A target that runs on another target's placement, and so reaches its crate.
+sym	xtask/src/deps.rs	WORKSPACE_PREFIX	constant	private		The prefix of every workspace crate.
+sym	xtask/src/deps.rs	builds_on	function	private	3	Whether `target` may reach the target crate `dependency`.
+sym	xtask/src/deps.rs	dependency_problems	function	private	2	
+sym	xtask/src/deps.rs	deps_gate_step	function	pub		Runs the step: every problem on its own line, the step failed when there is one.
+sym	xtask/src/deps.rs	generator_crates	function	private	3	The packages of the `family-*` and `gen-*` directories of `crates/`.
+sym	xtask/src/deps.rs	libraries_reachable_from	function	private		The libraries `library` may reach: its row of [`LIBRARY_EDGES`], with the rows of those.
+sym	xtask/src/deps.rs	reached_crates	function	private	4	The workspace crates `packages` reach through normal dependencies, the packages included.
+sym	xtask/src/deps.rs	workspace_crates	function	private	3	The workspace crates, so a base crate not built yet (`seampact-plan`) is left out.
+file	xtask/src/gate.rs	The local gate of the Rust port (PORTING.md section 8), step by step.
+sym	xtask/src/gate.rs	COMMAND_STEPS	constant	private		The commands of PORTING.md section 8, then the trace check, in report order.
+sym	xtask/src/gate.rs	CommandStep	struct	private		One gate step that runs a command from the workspace root.
+sym	xtask/src/gate.rs	GateMode	enum	pub		How much of the gate a run does.
+sym	xtask/src/gate.rs	ORACLE_STEP	constant	private		The name of the oracle step, run after the command steps in the report.
+sym	xtask/src/gate.rs	STEP_STACK_BYTES	constant	private		The stack of a step thread: the oracle recurses deeper in a debug build than the default 2 MiB of a spawned thread allows (the main threa...
+sym	xtask/src/gate.rs	Step	enum	private		One step of the gate.
+sym	xtask/src/gate.rs	Step.name	method	private	9	
+sym	xtask/src/gate.rs	Step.phase	method	private	8	
+sym	xtask/src/gate.rs	Step.run	method	private	6	
+sym	xtask/src/gate.rs	StepPhase	enum	private		Whether a step only reads the workspace or builds and runs it: fail-fast runs the first kind before starting the second.
+sym	xtask/src/gate.rs	run_batch	function	private	4	Runs `steps` at the same time and gives their reports in the order of `steps`.
+sym	xtask/src/gate.rs	run_command_step	function	private	2	
+sym	xtask/src/gate.rs	run_fail_fast	function	private	2	
+sym	xtask/src/gate.rs	run_gate	function	pub		Runs the gate steps and returns their reports in step order, the deps step, the oracle, then the release step last.
+file	xtask/src/gate_stamp.rs	The record of a gate that passed on a clean tree: `wave.sh land` skips its own gate when the stamp names the commit it is about to push.
+sym	xtask/src/gate_stamp.rs	GATE_STAMP_FILE	constant	private		The stamp file, relative to the workspace root.
+sym	xtask/src/gate_stamp.rs	clear_gate_stamp	function	pub		Removes the stamp before a gate runs, so a failed run never leaves an earlier pass behind.
+sym	xtask/src/gate_stamp.rs	git_output	function	private	3	
+sym	xtask/src/gate_stamp.rs	stamp_text	function	private	2	The stamp for a clean tree (an empty `git status --porcelain`), `None` for a tree with changes.
+sym	xtask/src/gate_stamp.rs	write_gate_stamp	function	pub		Writes the HEAD commit into the stamp after a passing gate, when the tree has no change.
+file	xtask/src/main.rs	Workspace tasks of the Rust port, run as `cargo xtask <task>` from anywhere in the workspace.
+sym	xtask/src/main.rs	ALL_MISMATCHES_FLAG	constant	private		The flag that lists every failing file of a failing fixture, not the first mismatch only.
+sym	xtask/src/main.rs	EXIT_USAGE	constant	private		The exit code of a command line that names no known task or selects nothing.
+sym	xtask/src/main.rs	FAIL_FAST_FLAG	constant	private		The flag that leaves out the build and test steps once a read-only step fails.
+sym	xtask/src/main.rs	HALF_FLAG	constant	private		The flag that compares one pass half alone.
+sym	xtask/src/main.rs	TIME_LIMIT_FLAG	constant	private		The flag that sets the seconds one fixture may take.
+sym	xtask/src/main.rs	TOOL_FLAG	constant	private		The flag that runs one tool alone.
+sym	xtask/src/main.rs	USAGE	constant	private		
+sym	xtask/src/main.rs	deps	module	private		
+sym	xtask/src/main.rs	gate	module	private	2	
+sym	xtask/src/main.rs	gate_mode	function	private	2	The mode of `gate [--fail-fast]`, or `None` when the arguments are not that.
+sym	xtask/src/main.rs	gate_stamp	module	private		
+sym	xtask/src/main.rs	gate_task	function	private	2	
+sym	xtask/src/main.rs	main	function	private		
+sym	xtask/src/main.rs	oracle	module	private		
+sym	xtask/src/main.rs	oracle_request	function	private	2	The request of `oracle [<glob>] [--half <name> | --tool <name>] [--time-limit <seconds>] [--all-mismatches]`, or `None` when the argument...
+sym	xtask/src/main.rs	oracle_task	function	private	2	
+sym	xtask/src/main.rs	outcome	module	private		
+sym	xtask/src/main.rs	prerequisite	module	private		
+sym	xtask/src/main.rs	release_gate	module	private		
+sym	xtask/src/main.rs	run	function	private	3	
+sym	xtask/src/main.rs	usage_error	function	private	5	
+sym	xtask/src/main.rs	workspace_root	function	private	10	The workspace root: the parent of this crate's directory.
+file	xtask/src/oracle.rs	The oracle task: the harness of `seampact-oracle` run with the compiler subject, and beside it the tool runs with the CLI's tool subject.
+sym	xtask/src/oracle.rs	COMPILER_MANIFEST	constant	private		The manifest whose presence means a compiler crate exists and its subject must be plugged in.
+sym	xtask/src/oracle.rs	CompilerRun	typedef	private		What the compiler run gave.
+sym	xtask/src/oracle.rs	DEFAULT_FIXTURE_TIME_LIMIT	constant	private		The seconds one fixture may take unless `--time-limit` says otherwise.
+sym	xtask/src/oracle.rs	MismatchListing	enum	pub		How much of the failing files a run lists.
+sym	xtask/src/oracle.rs	NothingPortedSubject	struct	private		The subject while no compiler crate is plugged in: every answer is not ported.
+sym	xtask/src/oracle.rs	NothingPortedSubject.compile	method	public		
+sym	xtask/src/oracle.rs	NothingPortedSubject.replay_schema_calls	method	public		
+sym	xtask/src/oracle.rs	NothingPortedSubject.rule_id_registry	method	public		
+sym	xtask/src/oracle.rs	NothingPortedSubject.run_half	method	public		
+sym	xtask/src/oracle.rs	ORACLE_STEP	constant	private		
+sym	xtask/src/oracle.rs	OracleOutcome	struct	pub		The verdicts of one oracle task: the compiler's when it ran, the tools' when they ran.
+sym	xtask/src/oracle.rs	OracleOutcome.failing_files_listing	method	pub		Every failing file of every failing fixture, the compiler's then the tools', capped per fixture and per file; empty when nothing fails.
+sym	xtask/src/oracle.rs	OracleOutcome.fmt	method	public	3	
+sym	xtask/src/oracle.rs	OracleOutcome.passed	method	pub	2	Whether every verdict passes.
+sym	xtask/src/oracle.rs	OracleRequest	struct	pub		What one oracle task compares: the compiler's selection, and the one tool when `--tool` names it (the compiler is then left out).
+sym	xtask/src/oracle.rs	ToolsRun	typedef	private		What the tool runs gave.
+sym	xtask/src/oracle.rs	compiler_subject	function	private		
+sym	xtask/src/oracle.rs	default_selection	function	pub		Every fixture, every output, the default time limit.
+sym	xtask/src/oracle.rs	oracle_gate_step	function	pub		The oracle step of the gate: every fixture, the verdict kept in the report, then the outcome.
+sym	xtask/src/oracle.rs	refuse_empty_tool_run	function	private	2	
+sym	xtask/src/oracle.rs	run_compiler	function	private	2	
+sym	xtask/src/oracle.rs	run_compiler_beside_tools	function	private	2	The compiler run and the tool runs at the same time, within `thread_cap` threads: the compiler runs on the caller's thread and counts as ...
+sym	xtask/src/oracle.rs	run_oracle_task	function	pub		Runs the oracle on `request` and gives its verdicts: the compiler, then every tool; one tool alone with `--tool`; the compiler alone with...
+sym	xtask/src/oracle.rs	stop_on_time_limit	function	private		
+sym	xtask/src/oracle.rs	unplugged_compiler_problem	function	private		Why the oracle cannot vouch for the workspace: a compiler crate exists and no subject is plugged into [`compiler_subject`], so every fixt...
+file	xtask/src/outcome.rs	The result of one gate step and its one-line report.
+sym	xtask/src/outcome.rs	StepOutcome	enum	pub		How one gate step ended.
+sym	xtask/src/outcome.rs	StepOutcome.fmt	method	public	3	
+sym	xtask/src/outcome.rs	StepOutcome.is_failure	method	pub		Whether the step makes the gate fail.
+sym	xtask/src/outcome.rs	StepOutcome.step	method	pub	11	The name of the step.
+sym	xtask/src/outcome.rs	StepReport	struct	pub		A step's outcome with the output it produced, kept so concurrent steps print in step order.
+sym	xtask/src/outcome.rs	StepReport.failed_with	method	pub		A step that failed with `message` as its only output.
+sym	xtask/src/outcome.rs	StepReport.not_run	method	pub		A step left out because an earlier one failed.
+file	xtask/src/prerequisite.rs	What the TypeScript side of the gate needs installed before its steps can mean anything.
+sym	xtask/src/prerequisite.rs	NODE_MODULES	constant	private		The directory `pnpm install` fills; the trace check and the oracle run TypeScript from it.
+sym	xtask/src/prerequisite.rs	missing_node_modules_problem	function	pub		What to tell the user when `pnpm install` has not run, `None` when it has.
+file	xtask/src/release_gate.rs	The gate step `release`: the release binary, built without the oracle feature, refuses a config that uses a probe generator with `config....
+sym	xtask/src/release_gate.rs	API	constant	private		
+sym	xtask/src/release_gate.rs	CONFIG	constant	private		
+sym	xtask/src/release_gate.rs	EXPECTED_RULE	constant	private		The rule the release binary answers for a target it does not link.
+sym	xtask/src/release_gate.rs	REFUSED_EXIT_CODE	constant	private		The exit code of a refusal.
+sym	xtask/src/release_gate.rs	RELEASE_STEP	constant	pub		The name of the step in the gate report.
+sym	xtask/src/release_gate.rs	build_release_binary	function	private	2	Builds `seampact` in release mode with the default features and answers its path.
+sym	xtask/src/release_gate.rs	refusal_problem	function	private	2	What is wrong with the release binary's answer, `None` when it refuses as expected.
+sym	xtask/src/release_gate.rs	release_gate_step	function	pub		Builds the release binary and runs `generate` on a config that uses `probe-server`.
+sym	xtask/src/release_gate.rs	scratch_project	function	private	2	A fresh, unpredictable directory holding a config with a probe target and one api; it is removed when dropped, so a failed step leaves no...

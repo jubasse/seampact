@@ -1,0 +1,5 @@
+dir	crates/family-node-server/src/param_rules		
+file	crates/family-node-server/src/param_rules/tests.rs	The rule the runtime reads each path and query param by.
+sym	crates/family-node-server/src/param_rules/tests.rs	param	function	private	2	
+sym	crates/family-node-server/src/param_rules/tests.rs	path_rule_text	function	private		
+sym	crates/family-node-server/src/param_rules/tests.rs	string_type	function	private		

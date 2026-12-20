@@ -1,0 +1,11 @@
+dir	packages/core/diff/src/deprecation		The deprecation report of the operations, schemas and pro...
+file	packages/core/diff/src/deprecation/README.md	The deprecation report of the operations, schemas and properties.
+file	packages/core/diff/src/deprecation/deprecation.ts	
+sym	packages/core/diff/src/deprecation/deprecation.ts	DAY_MILLISECONDS	constant	private		
+sym	packages/core/diff/src/deprecation/deprecation.ts	afterStatus	function	private	2	
+sym	packages/core/diff/src/deprecation/deprecation.ts	deprecationReport	function	export		
+sym	packages/core/diff/src/deprecation/deprecation.ts	flagOf	function	private	3	
+sym	packages/core/diff/src/deprecation/deprecation.ts	operationEntries	function	private	2	
+sym	packages/core/diff/src/deprecation/deprecation.ts	operationEntry	function	private	3	
+sym	packages/core/diff/src/deprecation/deprecation.ts	propertyEntries	function	private	2	
+sym	packages/core/diff/src/deprecation/deprecation.ts	schemaEntries	function	private	2	

@@ -1,0 +1,5 @@
+dir	php/symfony		Seampact target for Symfony 7.4 and 8: generates the type...
+sub	php/symfony/runtime	
+sub	php/symfony/src	
+file	php/symfony/README.md	Seampact target for Symfony 7.4 and 8: generates the types, controller interfaces, routes, constraints and bundle of an API contract.
+doc	php/symfony/README.md	#	seampact/symfony		

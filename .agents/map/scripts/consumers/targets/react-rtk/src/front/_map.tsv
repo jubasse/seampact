@@ -1,0 +1,13 @@
+dir	scripts/consumers/targets/react-rtk/src/front		
+file	scripts/consumers/targets/react-rtk/src/front/app.tsx	The react-rtk consumer's app: the channel's tasks through the generated RTK Query api over the generated fetch client, an infinite list w...
+sym	scripts/consumers/targets/react-rtk/src/front/app.tsx	CreateTask	function	export		
+sym	scripts/consumers/targets/react-rtk/src/front/app.tsx	GENERAL_CHANNEL_ID	constant	export		
+sym	scripts/consumers/targets/react-rtk/src/front/app.tsx	InfiniteTaskList	function	export		
+sym	scripts/consumers/targets/react-rtk/src/front/app.tsx	StoredApi	interface	export		The parts of a generated api a store holds.
+sym	scripts/consumers/targets/react-rtk/src/front/app.tsx	TaskList	function	export		
+sym	scripts/consumers/targets/react-rtk/src/front/app.tsx	messageOf	function	private		A failure the `queryFn` returned is plain and has a `kind`; an RTK `SerializedError` comes from RTK itself.
+sym	scripts/consumers/targets/react-rtk/src/front/app.tsx	storeFor	function	export		A store holding the api's slice and middleware.
+sym	scripts/consumers/targets/react-rtk/src/front/app.tsx	tasksApiFor	function	export		The api over a client calling the page's own origin with the user's token.
+file	scripts/consumers/targets/react-rtk/src/front/main.tsx	The app's entry, which `vite build` bundles: one store with the api and the channel's tasks.
+sym	scripts/consumers/targets/react-rtk/src/front/main.tsx	Tasks	constant	private		
+sym	scripts/consumers/targets/react-rtk/src/front/main.tsx	root	constant	private		

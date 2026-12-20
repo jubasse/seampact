@@ -1,0 +1,7 @@
+dir	scripts/bench/project/baselines/hono		
+file	scripts/bench/project/baselines/hono/server.mts	The hand-written Hono server on `@hono/node-server`: the framework's router, `cors` and `compress` as in the generated app's consumer, th...
+sym	scripts/bench/project/baselines/hono/server.mts	BODY_METHODS	constant	private		
+sym	scripts/bench/project/baselines/hono/server.mts	HOST	constant	private		
+sym	scripts/bench/project/baselines/hono/server.mts	RunningServer	interface	export		
+sym	scripts/bench/project/baselines/hono/server.mts	RunningServer.close	method	public		
+sym	scripts/bench/project/baselines/hono/server.mts	startServer	function	export		

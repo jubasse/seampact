@@ -1,0 +1,4 @@
+dir	packages/tools/docs-site/public		
+file	packages/tools/docs-site/public/focusable-tables.js	A table wider than its column scrolls on its own: wrap it in a labelled region with a tab stop so a keyboard reaches it.
+sym	packages/tools/docs-site/public/focusable-tables.js	nearestHeadingText	function	private		A table wider than its column scrolls on its own: wrap it in a labelled region with a tab stop so a keyboard reaches it.
+sym	packages/tools/docs-site/public/focusable-tables.js	wrapInScrollRegion	function	private		
