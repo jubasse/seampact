@@ -6,13 +6,21 @@ declare(strict_types=1);
 
 namespace App\Generated\Notes\Schemas;
 
+use Seampact\Hooks\Field;
+
 /**
  * The schema 'Note'.
  */
 final readonly class Note
 {
+    /**
+     * @param  list<Tag>|null  $tags
+     * @param  Field<Tag>  $mainTag
+     */
     public function __construct(
         public string $noteId,
         public string $title,
+        public ?array $tags,
+        public Field $mainTag,
     ) {}
 }

@@ -19,6 +19,7 @@ use Seampact\Laravel\Runtime\FormSteps;
 use Seampact\Laravel\Runtime\HandlerTestRequest;
 use Seampact\Laravel\Runtime\InputTree;
 use Seampact\Laravel\Runtime\Position;
+use Seampact\Laravel\Runtime\StringRule;
 use Seampact\Laravel\Runtime\TypeRule;
 use Seampact\Laravel\Runtime\UnknownKeysRule;
 
@@ -32,7 +33,7 @@ final class GetNoteRequest extends FormRequest
     public const OPERATION_ID = 'getNote';
 
     /** Laravel's own rules on each attribute, by the name `failed()` gives, and the contract rule each one checks. */
-    public const NATIVE_RULE_NAMES = ['path.noteId' => ['Uuid' => 'format']];
+    public const NATIVE_RULE_NAMES = ['path.noteId' => ['Uuid' => 'format'], 'query.include.*' => ['Regex' => 'pattern']];
 
     public function authorize(): bool
     {
@@ -98,8 +99,18 @@ final class GetNoteRequest extends FormRequest
                 'uuid',
                 new FormatRule($input, Position::Member, FormatRule::UUID, BlankStrings::BlankOnly),
             ],
+            'query.include' => [
+                'bail',
+                new TypeRule($input, Position::Member, TypeRule::ARRAY, Presence::Optional, Nullability::NotNull),
+            ],
+            'query.include.*' => [
+                'bail',
+                new TypeRule($input, Position::Item, TypeRule::STRING, Presence::Required, Nullability::NotNull),
+                'regex:/^(?:mainTag|tags)$/u',
+                new StringRule($input, Position::Item, BlankStrings::BlankOnly, pattern: '/^(?:mainTag|tags)$/u'),
+            ],
             'query' => [
-                new UnknownKeysRule($input, Position::Member, []),
+                new UnknownKeysRule($input, Position::Member, ['include']),
             ],
         ];
     }

@@ -11,8 +11,12 @@ namespace App\Generated\Notes;
  */
 final readonly class ListNotesQuery
 {
+    /**
+     * @param  list<string>|null  $include
+     */
     public function __construct(
         public ?int $pageNumber,
         public ?int $pageSize,
+        public ?array $include,
     ) {}
 }

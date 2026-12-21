@@ -33,6 +33,14 @@ final class NotesUrls
     }
 
     /**
+     * The path of operation 'getTag', `/v1/tags/{tagId}`.
+     */
+    public static function getTag(string $tagId): string
+    {
+        return '/v1/tags/'.WireValues::pathSegment('tagId', $tagId);
+    }
+
+    /**
      * The path of operation 'health', `/v1/health`.
      */
     public static function health(): string

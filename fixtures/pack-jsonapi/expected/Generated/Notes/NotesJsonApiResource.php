@@ -17,7 +17,7 @@ use Illuminate\Http\Resources\JsonApi\JsonApiResource;
  */
 abstract class NotesJsonApiResource extends JsonApiResource
 {
-    public $attributes = ['title'];
+    public $attributes = ['title', 'tags', 'mainTag'];
 
     public $relationships = [];
 

@@ -15,7 +15,8 @@ use indexmap::{IndexMap, IndexSet};
 use seampact_diagnostics::InternalError;
 use seampact_ir::{
     ContractIr, Direction, EnumId, ErrorCode, FormatId, HttpMethod, IdentityId, Operation,
-    OperationId, Param, ResponseShape, SchemaId, UnknownQuery, UrlForm, ValueSourceIn,
+    OperationId, Param, RELATIONSHIPS_FEATURE, ResponseShape, SchemaId, UnknownQuery, UrlForm,
+    ValueSourceIn,
 };
 use seampact_target::{IrLocation, TargetFailure, TargetId};
 
@@ -379,7 +380,10 @@ impl<'run> KeptFormsReader<'run> {
             ),
             (
                 "features",
-                !operation.features.is_empty(),
+                operation
+                    .features
+                    .iter()
+                    .any(|feature| feature.as_str() != RELATIONSHIPS_FEATURE),
                 "An operation feature",
             ),
             (

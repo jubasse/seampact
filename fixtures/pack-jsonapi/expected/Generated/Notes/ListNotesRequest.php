@@ -12,11 +12,13 @@ use Illuminate\Foundation\Http\FormRequest;
 use Seampact\Codegen\Runtime\BoundaryState;
 use Seampact\Codegen\Runtime\Nullability;
 use Seampact\Codegen\Runtime\Presence;
+use Seampact\Laravel\Runtime\BlankStrings;
 use Seampact\Laravel\Runtime\BoundaryMark;
 use Seampact\Laravel\Runtime\FormSteps;
 use Seampact\Laravel\Runtime\HandlerTestRequest;
 use Seampact\Laravel\Runtime\InputTree;
 use Seampact\Laravel\Runtime\Position;
+use Seampact\Laravel\Runtime\StringRule;
 use Seampact\Laravel\Runtime\TypeRule;
 use Seampact\Laravel\Runtime\UnknownKeysRule;
 
@@ -33,6 +35,7 @@ final class ListNotesRequest extends FormRequest
     public const NATIVE_RULE_NAMES = [
         'query.page[number]' => ['Numeric' => 'type', 'Gte' => 'minimum'],
         'query.page[size]' => ['Numeric' => 'type', 'Gte' => 'minimum', 'Lte' => 'maximum'],
+        'query.include.*' => ['Regex' => 'pattern'],
     ];
 
     public function authorize(): bool
@@ -106,8 +109,18 @@ final class ListNotesRequest extends FormRequest
                 'gte:1',
                 'lte:50',
             ],
+            'query.include' => [
+                'bail',
+                new TypeRule($input, Position::Member, TypeRule::ARRAY, Presence::Optional, Nullability::NotNull),
+            ],
+            'query.include.*' => [
+                'bail',
+                new TypeRule($input, Position::Item, TypeRule::STRING, Presence::Required, Nullability::NotNull),
+                'regex:/^(?:mainTag|tags)$/u',
+                new StringRule($input, Position::Item, BlankStrings::BlankOnly, pattern: '/^(?:mainTag|tags)$/u'),
+            ],
             'query' => [
-                new UnknownKeysRule($input, Position::Member, ['page[number]', 'page[size]']),
+                new UnknownKeysRule($input, Position::Member, ['page[number]', 'page[size]', 'include']),
             ],
         ];
     }

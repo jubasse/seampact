@@ -12,6 +12,7 @@ use camino::{Utf8Path, Utf8PathBuf};
 use crate::common::{TestResult, empty_directory, run};
 
 const PACKS_DIRECTORY: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../packages/packs");
+const OWN_PACK_DIRECTORY: &str = "pack";
 const INPUT_FILES: [&str; 2] = ["seampact.config.yaml", "composer.json"];
 const COMPILED_DIRECTORIES: [&str; 2] = ["ir", "openapi"];
 const GENERATED_DIRECTORY: &str = "Generated";
@@ -22,7 +23,8 @@ type FileTexts = BTreeMap<String, String>;
 pub struct PackGolden {
     /// The fixture directory: the contract, the inputs and `expected`.
     pub fixture: &'static str,
-    /// The pack's directory name under `packages/packs`, installed as `@seampact/<pack>`.
+    /// The pack's directory name under `packages/packs`, installed as `@seampact/<pack>`; a `pack` directory of the
+    /// fixture replaces it.
     pub pack: &'static str,
     /// The api name: the fixture holds `<api>.api.yaml`, compiled as `<api>/api.yaml`.
     pub api: &'static str,
@@ -41,7 +43,7 @@ impl PackGolden {
             root.join(self.api).join("api.yaml"),
         )?;
         copy_directory(
-            &Utf8PathBuf::from(PACKS_DIRECTORY).join(self.pack),
+            &self.pack_source(&fixture),
             &root.join("node_modules/@seampact").join(self.pack),
         )?;
 
@@ -63,6 +65,18 @@ impl PackGolden {
         }
 
         self.assert_matches(&expected_directory, &produced)
+    }
+
+    // The pack of the fixture's own `pack` directory when it has one (a pack version ahead of the published
+    // one), else the published pack.
+    fn pack_source(&self, fixture: &Utf8Path) -> Utf8PathBuf {
+        let own = fixture.join(OWN_PACK_DIRECTORY);
+
+        if own.exists() {
+            return own;
+        }
+
+        Utf8PathBuf::from(PACKS_DIRECTORY).join(self.pack)
     }
 
     fn assert_matches(&self, expected_directory: &Utf8Path, produced: &FileTexts) -> TestResult {

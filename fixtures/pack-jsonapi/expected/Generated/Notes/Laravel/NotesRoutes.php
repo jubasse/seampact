@@ -8,6 +8,7 @@ namespace App\Generated\Notes\Laravel;
 
 use App\Generated\Notes\AppEndpoints;
 use App\Generated\Notes\NotesEndpoints;
+use App\Generated\Notes\TagsEndpoints;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Support\Facades\Route;
 use Seampact\Laravel\Runtime\KindMiddleware;
@@ -69,6 +70,16 @@ final class NotesRoutes
             'access' => 'public',
             'cookieless' => true,
             'action' => [NotesEndpoints::class, 'getNote'],
+        ],
+        [
+            'operation' => 'getTag',
+            'method' => 'GET',
+            'uri' => '/v1/tags/{tagId}',
+            'placeholders' => ['tagId'],
+            'name' => 'seampact.notes.getTag',
+            'access' => 'public',
+            'cookieless' => true,
+            'action' => [TagsEndpoints::class, 'getTag'],
         ],
     ];
 

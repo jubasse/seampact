@@ -17,13 +17,30 @@ const RECORD_WIRE_MEDIA: [&str; 1] = ["application/vnd.api+json"];
 const FIELDS_SLOT: &str = "fields";
 
 /// The slots of an item envelope the boundary fills from the record.
-const ITEM_ENVELOPE_SLOTS: [&str; 3] = ["collection", "id", FIELDS_SLOT];
+const ITEM_ENVELOPE_SLOTS: [&str; 9] = [
+    "collection",
+    "id",
+    FIELDS_SLOT,
+    "relationships",
+    "included",
+    "itemCollection",
+    "itemId",
+    "itemFields",
+    "itemSelf",
+];
 
 /// The slots of a table or list envelope the boundary fills from the operation's collection.
 const COLLECTION_ENVELOPE_SLOTS: [&str; 1] = ["collection"];
 
 /// The slots of a page template the boundary fills from the collection and each element.
-const RECORD_PAGE_SLOTS: [&str; 3] = ["collection", "itemId", "itemFields"];
+const RECORD_PAGE_SLOTS: [&str; 6] = [
+    "collection",
+    "itemId",
+    "itemFields",
+    "itemCollection",
+    "itemRelationships",
+    "included",
+];
 
 /// The slots that can hold what the handler returns, `$fields` when the envelope writes the record.
 const RECORD_PAYLOAD_SLOTS: [&str; 2] = [PAYLOAD_SLOT, FIELDS_SLOT];

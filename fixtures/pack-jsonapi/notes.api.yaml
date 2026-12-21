@@ -1,4 +1,4 @@
-# A notes api under pack-jsonapi: a JSON:API record, a page[number] list and one route kept bare.
+# A notes api under pack-jsonapi: a JSON:API record with tags, a page[number] list and one route kept bare.
 api:
   name: notes
   version: 1
@@ -10,12 +10,21 @@ packs: ['@seampact/pack-jsonapi']
 
 schemas:
   NoteId: { type: string, format: uuid }
+  TagId: { type: string, format: uuid }
+  Tag:
+    type: object
+    required: [tagId, label]
+    properties:
+      tagId: TagId
+      label: { type: string, minLength: 1, maxLength: 40 }
   Note:
     type: object
     required: [noteId, title]
     properties:
       noteId: NoteId
       title: { type: string, minLength: 1, maxLength: 100 }
+      tags: { type: array, items: Tag }
+      mainTag: { $ref: Tag, nullable: true }
   CreateNote:
     type: object
     required: [title]
@@ -44,3 +53,11 @@ surfaces:
           list: { paging: { jsonapiPages: { maxLimit: 50 } } }
           get: {}
           create: { input: CreateNote }
+        relationships:
+          tags: { collection: tags, many: true }
+          mainTag: { collection: tags }
+      tags:
+        kind: collection
+        id: { tagId: TagId }
+        item: Tag
+        ops: [get]
