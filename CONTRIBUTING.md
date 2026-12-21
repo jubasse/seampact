@@ -52,7 +52,7 @@ The `checklist` job runs `node scripts/checklist/cli.ts check` (the conformance 
 
 ### Agent map
 
-`.agents/` holds a generated map of the code that coding agents query (`.agents/query-map`); it is committed. Install `agent-map` once per machine so commits keep it current: `MISE_GITHUB_TOKEN=$(gh auth token) mise use -g github:jubasse/agent-tools@0.3.2` (the release is private). Without it commits still work, the map just goes stale: `agent-map refresh --all` rewrites it, and `agent-map refresh --check` says whether it is current.
+`.agents/` holds a generated map of the code that coding agents query (`.agents/query-map`); it is committed. Install `agent-map` once per machine so commits keep it current: `MISE_GITHUB_TOKEN=$(gh auth token) mise use -g github:jubasse/agent-tools@0.3.3` (the release is private). Without it commits still work, the map just goes stale: `agent-map refresh --all` rewrites it, and `agent-map refresh --check` says whether it is current.
 
 ## Conventions
 
