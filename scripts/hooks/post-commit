@@ -1,0 +1,3 @@
+#!/bin/sh
+# Post-commit: keeps the index clean of codebase maps after `git commit <path>` staged them for the commit.
+git reset -q HEAD -- .codebase-map/map >/dev/null 2>&1 || true

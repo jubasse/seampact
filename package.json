@@ -15,7 +15,7 @@
     "test": "vitest run",
     "gate": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test",
     "changeset": "changeset",
-    "prepare": "simple-git-hooks"
+    "prepare": "sh scripts/hooks/install.sh"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.4",
@@ -32,14 +32,9 @@
     "@vitest/coverage-v8": "5.1.0",
     "ajv": "8.20.0",
     "eslint": "10.14.0",
-    "simple-git-hooks": "2.14.0",
     "typescript": "6.0.3",
     "typescript-eslint": "8.72.1",
     "vitest": "5.1.0",
     "yaml": "2.9.1"
-  },
-  "simple-git-hooks": {
-    "pre-commit": "if [ -f scripts/hooks/pre-commit.sh ]; then sh scripts/hooks/pre-commit.sh; else echo 'pre-commit: this branch has no scripts/hooks/pre-commit.sh, files not formatted'; fi",
-    "post-commit": "git reset -q HEAD -- .codebase-map/map >/dev/null 2>&1 || true"
   }
 }

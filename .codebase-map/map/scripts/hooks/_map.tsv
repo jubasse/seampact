@@ -1,4 +1,6 @@
 dir	scripts/hooks		The git pre-commit and post-commit hooks installed by pnp...
 file	scripts/hooks/README.md	The git pre-commit and post-commit hooks installed by pnpm install.
-file	scripts/hooks/pre-commit.sh	Pre-commit, four fast checks on the staged files so a slip never costs a CI round trip: 1.
-sym	scripts/hooks/pre-commit.sh	refresh_codebase_map	function	-		The map must see the formatted files, so this runs after the format step and before every clean exit.
+file	scripts/hooks/install.sh	Points git at the versioned hooks in scripts/hooks, for this clone and its worktrees.
+file	scripts/hooks/post-commit	
+file	scripts/hooks/pre-commit	
+sym	scripts/hooks/pre-commit	refresh_codebase_map	function	-		The map must see the formatted files, so this runs after the format step and before every clean exit.
