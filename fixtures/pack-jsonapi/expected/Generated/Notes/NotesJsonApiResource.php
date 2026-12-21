@@ -6,11 +6,12 @@ declare(strict_types=1);
 
 namespace App\Generated\Notes;
 
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\JsonApi\JsonApiResource;
 
 /**
- * The JSON:API resource of the 'notes' collection: its attributes, type and id, and no relationship.
+ * The JSON:API resource of the 'notes' collection: its attributes, type and id, and its relationships.
  * An app resource extends it with its own model and may override any method.
  *
  * @template TResource
@@ -19,7 +20,7 @@ abstract class NotesJsonApiResource extends JsonApiResource
 {
     public $attributes = ['title'];
 
-    public $relationships = [];
+    public $relationships = ['mainTag' => TagsJsonApiResource::class, 'tags' => TagsJsonApiResource::class];
 
     protected bool $usesRequestQueryString = false;
 
@@ -34,12 +35,35 @@ abstract class NotesJsonApiResource extends JsonApiResource
     }
 
     /**
-     * The record the boundary writes: the resolved attributes and the id, by wire name.
+     * The record the boundary writes: the resolved attributes, the id and the related records the resource holds, by wire name.
      */
     public function seampactRecord(): array
     {
         $resolved = $this->ignoreFieldsAndIncludesInQueryString()->resolve()['data'];
 
-        return [...get_object_vars($resolved['attributes'] ?? new \stdClass), 'noteId' => $resolved['id']];
+        return [
+            ...get_object_vars($resolved['attributes'] ?? new \stdClass),
+            'noteId' => $resolved['id'],
+            ...$this->seampactRelated('mainTag', 'mainTag', false),
+            ...$this->seampactRelated('tags', 'tags', true),
+        ];
+    }
+
+    /**
+     * The related record(s) the resource holds for a relationship, under its field, as given: a list for a to-many; nothing when it holds none.
+     *
+     * @return array<string, mixed>
+     */
+    protected function seampactRelated(string $name, string $field, bool $many): array
+    {
+        $held = $this->resource instanceof Model ? $this->resource->getRelations() : get_object_vars($this->resource);
+
+        if (!array_key_exists($name, $held)) {
+            return [];
+        }
+
+        $related = $held[$name];
+
+        return [$field => $many && $related !== null ? iterator_to_array($related, false) : $related];
     }
 }

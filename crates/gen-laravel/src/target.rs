@@ -6,7 +6,7 @@ use seampact_family_php::{
     PhpFramework, PhpFrameworkRow, PhpServer, PhpTargetIdioms, no_validation_attributes,
     php_server_metadata,
 };
-use seampact_ir::{ContractIr, Layer, Origin};
+use seampact_ir::{ContractIr, IrSupport, Layer, Origin, RELATIONSHIPS_FEATURE};
 use seampact_plan::server_forms::Delivery;
 use seampact_target::{BasePathRouting, TargetId, TargetMetadata};
 
@@ -83,6 +83,10 @@ const LARAVEL_ROW: PhpFrameworkRow = PhpFrameworkRow {
 pub static LARAVEL_FRAMEWORK: PhpFramework = PhpFramework {
     metadata: TargetMetadata {
         code_style: PHP_LARAVEL.style,
+        ir_support: IrSupport {
+            features: &[RELATIONSHIPS_FEATURE],
+            ..php_server_metadata(&LARAVEL_ROW).ir_support
+        },
         ..php_server_metadata(&LARAVEL_ROW)
     },
     row: LARAVEL_ROW,

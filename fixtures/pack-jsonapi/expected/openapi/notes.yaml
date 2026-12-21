@@ -116,6 +116,16 @@ paths:
             minimum: 1
             maximum: 50
             default: 50
+        - name: include
+          in: query
+          required: false
+          style: form
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+              pattern: "^(?:mainTag|tags)$"
       responses:
         "200":
           description: Success.
@@ -142,6 +152,74 @@ paths:
                               maxLength: 100
                           required:
                             - title
+                        relationships:
+                          type: object
+                          properties:
+                            mainTag:
+                              type: object
+                              properties:
+                                data:
+                                  type:
+                                    - object
+                                    - "null"
+                                  properties:
+                                    type:
+                                      const: tags
+                                    id:
+                                      type: string
+                                  required:
+                                    - type
+                                    - id
+                              required:
+                                - data
+                            tags:
+                              type: object
+                              properties:
+                                data:
+                                  type: array
+                                  items:
+                                    type: object
+                                    properties:
+                                      type:
+                                        const: tags
+                                      id:
+                                        type: string
+                                    required:
+                                      - type
+                                      - id
+                              required:
+                                - data
+                        links:
+                          type: object
+                          properties:
+                            self:
+                              type: string
+                              format: uri-reference
+                          required:
+                            - self
+                      required:
+                        - type
+                        - id
+                        - attributes
+                        - links
+                  included:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        type:
+                          const: tags
+                        id:
+                          type: string
+                        attributes:
+                          type: object
+                          properties:
+                            label:
+                              type: string
+                              minLength: 1
+                              maxLength: 40
+                          required:
+                            - label
                         links:
                           type: object
                           properties:
@@ -253,6 +331,14 @@ paths:
                             type: string
                             minLength: 1
                             maxLength: 100
+                          tags:
+                            type: array
+                            items:
+                              $ref: "#/components/schemas/Tag"
+                          mainTag:
+                            oneOf:
+                              - $ref: "#/components/schemas/Tag"
+                              - type: "null"
                         required:
                           - title
                       links:
@@ -322,6 +408,16 @@ paths:
           schema:
             type: string
             format: uuid
+        - name: include
+          in: query
+          required: false
+          style: form
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+              pattern: "^(?:mainTag|tags)$"
       responses:
         "200":
           description: Success.
@@ -346,6 +442,156 @@ paths:
                             maxLength: 100
                         required:
                           - title
+                      relationships:
+                        type: object
+                        properties:
+                          mainTag:
+                            type: object
+                            properties:
+                              data:
+                                type:
+                                  - object
+                                  - "null"
+                                properties:
+                                  type:
+                                    const: tags
+                                  id:
+                                    type: string
+                                required:
+                                  - type
+                                  - id
+                            required:
+                              - data
+                          tags:
+                            type: object
+                            properties:
+                              data:
+                                type: array
+                                items:
+                                  type: object
+                                  properties:
+                                    type:
+                                      const: tags
+                                    id:
+                                      type: string
+                                  required:
+                                    - type
+                                    - id
+                            required:
+                              - data
+                      links:
+                        type: object
+                        properties:
+                          self:
+                            type: string
+                            format: uri-reference
+                        required:
+                          - self
+                    required:
+                      - type
+                      - id
+                      - attributes
+                      - links
+                  included:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        type:
+                          const: tags
+                        id:
+                          type: string
+                        attributes:
+                          type: object
+                          properties:
+                            label:
+                              type: string
+                              minLength: 1
+                              maxLength: 40
+                          required:
+                            - label
+                        links:
+                          type: object
+                          properties:
+                            self:
+                              type: string
+                              format: uri-reference
+                          required:
+                            - self
+                      required:
+                        - type
+                        - id
+                        - attributes
+                        - links
+                required:
+                  - data
+        "400":
+          description: api.schema_invalid
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/api.schema_invalid"
+          x-seampact-errors:
+            - code: api.schema_invalid
+              derivedFrom: input.invalid
+        "404":
+          description: api.not_found
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/api.not_found"
+          x-seampact-errors:
+            - code: api.not_found
+              derivedFrom: member.notFound
+        "500":
+          description: api.internal
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: "#/components/schemas/api.internal"
+          x-seampact-errors:
+            - code: api.internal
+              derivedFrom: response.undeclared
+      security: []
+      x-seampact-access:
+        public: "Anyone may call this api: it has no accounts."
+      x-seampact-maturity:
+        level: provisional
+        source: api
+  "/v1/tags/{tagId}":
+    get:
+      operationId: getTag
+      parameters:
+        - name: tagId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Success.
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      type:
+                        const: tags
+                      id:
+                        type: string
+                      attributes:
+                        type: object
+                        properties:
+                          label:
+                            type: string
+                            minLength: 1
+                            maxLength: 40
+                        required:
+                          - label
                       links:
                         type: object
                         properties:
@@ -451,9 +697,30 @@ components:
           type: string
           minLength: 1
           maxLength: 100
+        tags:
+          type: array
+          items:
+            $ref: "#/components/schemas/Tag"
+        mainTag:
+          oneOf:
+            - $ref: "#/components/schemas/Tag"
+            - type: "null"
       required:
         - noteId
         - title
+    Tag:
+      type: object
+      properties:
+        tagId:
+          type: string
+          format: uuid
+        label:
+          type: string
+          minLength: 1
+          maxLength: 40
+      required:
+        - tagId
+        - label
     api.internal:
       type: object
       properties:

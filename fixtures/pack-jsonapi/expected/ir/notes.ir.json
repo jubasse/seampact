@@ -143,7 +143,7 @@
     }
   },
   "extensionKeys": {},
-  "features": [],
+  "features": ["relationships"],
   "formats": {
     "bare": {
       "absent": "omit",
@@ -375,11 +375,66 @@
         "media": "application/vnd.api+json"
       },
       "id": "jsonapi",
+      "identifier": {
+        "kind": "object",
+        "members": [
+          {
+            "name": {
+              "kind": "text",
+              "text": "type"
+            },
+            "value": {
+              "kind": "slot",
+              "path": [],
+              "slot": "collection"
+            }
+          },
+          {
+            "name": {
+              "kind": "text",
+              "text": "id"
+            },
+            "value": {
+              "kind": "text",
+              "parts": [
+                {
+                  "kind": "slot",
+                  "path": [],
+                  "slot": "id"
+                }
+              ]
+            }
+          }
+        ]
+      },
       "media": "application/vnd.api+json",
       "meta": {},
       "origin": {
         "layer": "pack:@seampact/pack-jsonapi",
         "pointer": "/formats/jsonapi"
+      },
+      "relationship": {
+        "kind": "object",
+        "members": [
+          {
+            "name": {
+              "kind": "text",
+              "text": "data"
+            },
+            "value": {
+              "kind": "slot",
+              "path": [],
+              "slot": "linkage"
+            }
+          }
+        ]
+      },
+      "request": {
+        "include": {
+          "in": "query",
+          "name": "include",
+          "style": "comma"
+        }
       },
       "success": {
         "item": {
@@ -435,6 +490,17 @@
                     {
                       "name": {
                         "kind": "text",
+                        "text": "relationships"
+                      },
+                      "value": {
+                        "kind": "slot",
+                        "path": [],
+                        "slot": "relationships"
+                      }
+                    },
+                    {
+                      "name": {
+                        "kind": "text",
                         "text": "links"
                       },
                       "value": {
@@ -455,6 +521,81 @@
                       }
                     }
                   ]
+                }
+              },
+              {
+                "name": {
+                  "kind": "text",
+                  "text": "included"
+                },
+                "value": {
+                  "as": {
+                    "kind": "object",
+                    "members": [
+                      {
+                        "name": {
+                          "kind": "text",
+                          "text": "type"
+                        },
+                        "value": {
+                          "kind": "slot",
+                          "path": [],
+                          "slot": "itemCollection"
+                        }
+                      },
+                      {
+                        "name": {
+                          "kind": "text",
+                          "text": "id"
+                        },
+                        "value": {
+                          "kind": "text",
+                          "parts": [
+                            {
+                              "kind": "slot",
+                              "path": [],
+                              "slot": "itemId"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "name": {
+                          "kind": "text",
+                          "text": "attributes"
+                        },
+                        "value": {
+                          "kind": "slot",
+                          "path": [],
+                          "slot": "itemFields"
+                        }
+                      },
+                      {
+                        "name": {
+                          "kind": "text",
+                          "text": "links"
+                        },
+                        "value": {
+                          "kind": "object",
+                          "members": [
+                            {
+                              "name": {
+                                "kind": "text",
+                                "text": "self"
+                              },
+                              "value": {
+                                "kind": "slot",
+                                "path": [],
+                                "slot": "itemSelf"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "kind": "each",
+                  "of": "included"
                 }
               }
             ]
@@ -615,7 +756,7 @@
       ],
       "examples": {},
       "extensions": {},
-      "features": [],
+      "features": ["relationships"],
       "fieldRights": [],
       "format": "jsonapi",
       "id": "createNote",
@@ -662,6 +803,46 @@
       "requires": [],
       "resource": {
         "idProperty": "noteId",
+        "relationships": [
+          {
+            "field": "mainTag",
+            "many": false,
+            "name": "mainTag",
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/notes/relationships/mainTag"
+            },
+            "target": {
+              "idParam": "tagId",
+              "idProperty": "tagId",
+              "item": {
+                "kind": "ref",
+                "schema": "Tag"
+              },
+              "memberPath": "/v1/tags/{tagId}",
+              "type": "tags"
+            }
+          },
+          {
+            "field": "tags",
+            "many": true,
+            "name": "tags",
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/notes/relationships/tags"
+            },
+            "target": {
+              "idParam": "tagId",
+              "idProperty": "tagId",
+              "item": {
+                "kind": "ref",
+                "schema": "Tag"
+              },
+              "memberPath": "/v1/tags/{tagId}",
+              "type": "tags"
+            }
+          }
+        ],
         "type": "notes"
       },
       "responses": [
@@ -717,8 +898,20 @@
             "derivation": "input.invalid",
             "from": [
               {
+                "layer": "pack:@seampact/pack-jsonapi",
+                "pointer": "/formats/jsonapi"
+              },
+              {
                 "layer": "api",
                 "pointer": "/surfaces/app/routes/notes/ops/get"
+              },
+              {
+                "layer": "api",
+                "pointer": "/surfaces/app/routes/notes/relationships/mainTag"
+              },
+              {
+                "layer": "api",
+                "pointer": "/surfaces/app/routes/notes/relationships/tags"
               }
             ]
           },
@@ -781,10 +974,30 @@
       ],
       "examples": {},
       "extensions": {},
-      "features": [],
+      "features": ["relationships"],
       "fieldRights": [],
       "format": "jsonapi",
       "id": "getNote",
+      "include": {
+        "derivedFrom": {
+          "derivation": "format.include",
+          "from": [
+            {
+              "layer": "pack:@seampact/pack-jsonapi",
+              "pointer": "/formats/jsonapi"
+            },
+            {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/notes/relationships/mainTag"
+            },
+            {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/notes/relationships/tags"
+            }
+          ]
+        },
+        "param": "include"
+      },
       "internal": false,
       "kind": "httpOperation",
       "maturity": {
@@ -823,7 +1036,48 @@
             }
           }
         ],
-        "query": []
+        "query": [
+          {
+            "derivedFrom": {
+              "derivation": "format.include",
+              "from": [
+                {
+                  "layer": "pack:@seampact/pack-jsonapi",
+                  "pointer": "/formats/jsonapi"
+                },
+                {
+                  "layer": "api",
+                  "pointer": "/surfaces/app/routes/notes/relationships/mainTag"
+                },
+                {
+                  "layer": "api",
+                  "pointer": "/surfaces/app/routes/notes/relationships/tags"
+                }
+              ]
+            },
+            "name": "include",
+            "required": false,
+            "type": {
+              "items": {
+                "kind": "scalar",
+                "refinements": {
+                  "pattern": {
+                    "normalized": "^(?:mainTag|tags)$",
+                    "source": "^(?:mainTag|tags)$"
+                  }
+                },
+                "type": "string"
+              },
+              "kind": "array"
+            },
+            "wire": {
+              "brackets": false,
+              "explode": false,
+              "kind": "list",
+              "style": "form"
+            }
+          }
+        ]
       },
       "path": "/v1/notes/{noteId}",
       "principalRequires": [],
@@ -831,6 +1085,46 @@
       "resource": {
         "idParam": "noteId",
         "idProperty": "noteId",
+        "relationships": [
+          {
+            "field": "mainTag",
+            "many": false,
+            "name": "mainTag",
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/notes/relationships/mainTag"
+            },
+            "target": {
+              "idParam": "tagId",
+              "idProperty": "tagId",
+              "item": {
+                "kind": "ref",
+                "schema": "Tag"
+              },
+              "memberPath": "/v1/tags/{tagId}",
+              "type": "tags"
+            }
+          },
+          {
+            "field": "tags",
+            "many": true,
+            "name": "tags",
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/notes/relationships/tags"
+            },
+            "target": {
+              "idParam": "tagId",
+              "idProperty": "tagId",
+              "item": {
+                "kind": "ref",
+                "schema": "Tag"
+              },
+              "memberPath": "/v1/tags/{tagId}",
+              "type": "tags"
+            }
+          }
+        ],
         "type": "notes"
       },
       "responses": [
@@ -853,6 +1147,175 @@
           "origin": {
             "layer": "api",
             "pointer": "/surfaces/app/routes/notes/item"
+          },
+          "shape": "item",
+          "status": 200
+        }
+      ],
+      "safe": true,
+      "scopes": [],
+      "surface": "app",
+      "tags": [],
+      "unknownQuery": {
+        "policy": "refuse"
+      },
+      "upstream": []
+    },
+    {
+      "access": {
+        "kind": "public",
+        "origin": {
+          "layer": "api",
+          "pointer": "/surfaces/app/access"
+        },
+        "reason": "Anyone may call this api: it has no accounts."
+      },
+      "bindings": [],
+      "callerKinds": ["anonymous"],
+      "docs": {},
+      "errors": [
+        {
+          "code": "api.schema_invalid",
+          "derivedFrom": {
+            "derivation": "input.invalid",
+            "from": [
+              {
+                "layer": "api",
+                "pointer": "/surfaces/app/routes/tags/ops/0"
+              }
+            ]
+          },
+          "roles": [
+            {
+              "params": {
+                "kind": "object",
+                "members": [
+                  {
+                    "name": {
+                      "kind": "text",
+                      "text": "issues"
+                    },
+                    "value": {
+                      "kind": "slot",
+                      "path": [],
+                      "slot": "issues"
+                    }
+                  }
+                ]
+              },
+              "role": "schemaInvalid"
+            }
+          ]
+        },
+        {
+          "code": "api.not_found",
+          "derivedFrom": {
+            "derivation": "member.notFound",
+            "from": [
+              {
+                "layer": "api",
+                "pointer": "/surfaces/app/routes/tags/ops/0"
+              }
+            ]
+          },
+          "roles": [
+            {
+              "role": "notFound"
+            }
+          ]
+        },
+        {
+          "code": "api.internal",
+          "derivedFrom": {
+            "derivation": "response.undeclared",
+            "from": [
+              {
+                "layer": "api",
+                "pointer": "/surfaces/app/routes/tags/ops/0"
+              }
+            ]
+          },
+          "roles": [
+            {
+              "role": "undeclaredStatus"
+            }
+          ]
+        }
+      ],
+      "examples": {},
+      "extensions": {},
+      "features": ["relationships"],
+      "fieldRights": [],
+      "format": "jsonapi",
+      "id": "getTag",
+      "internal": false,
+      "kind": "httpOperation",
+      "maturity": {
+        "level": "provisional",
+        "origin": {
+          "layer": "api",
+          "pointer": "/api/maturity"
+        },
+        "source": "api"
+      },
+      "method": "get",
+      "name": {
+        "role": "operation",
+        "segments": ["get", "tag"]
+      },
+      "op": "get",
+      "origin": {
+        "layer": "api",
+        "pointer": "/surfaces/app/routes/tags/ops/0"
+      },
+      "params": {
+        "header": [],
+        "path": [
+          {
+            "name": "tagId",
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/tags/id/tagId"
+            },
+            "required": true,
+            "type": {
+              "format": "uuid",
+              "kind": "scalar",
+              "refinements": {},
+              "type": "string"
+            }
+          }
+        ],
+        "query": []
+      },
+      "path": "/v1/tags/{tagId}",
+      "principalRequires": [],
+      "requires": [],
+      "resource": {
+        "idParam": "tagId",
+        "idProperty": "tagId",
+        "type": "tags"
+      },
+      "responses": [
+        {
+          "body": {
+            "kind": "ref",
+            "schema": "Tag"
+          },
+          "derivedFrom": {
+            "derivation": "response.format",
+            "from": [
+              {
+                "layer": "pack:@seampact/pack-jsonapi",
+                "pointer": "/formats/jsonapi"
+              }
+            ]
+          },
+          "headers": [],
+          "media": "application/vnd.api+json",
+          "origin": {
+            "layer": "api",
+            "pointer": "/surfaces/app/routes/tags/item"
           },
           "shape": "item",
           "status": 200
@@ -1017,12 +1480,24 @@
             "derivation": "input.invalid",
             "from": [
               {
+                "layer": "pack:@seampact/pack-jsonapi",
+                "pointer": "/formats/jsonapi"
+              },
+              {
                 "layer": "api",
                 "pointer": "/surfaces/app/routes/notes/ops/list"
               },
               {
                 "layer": "api",
                 "pointer": "/surfaces/app/routes/notes/ops/list/paging"
+              },
+              {
+                "layer": "api",
+                "pointer": "/surfaces/app/routes/notes/relationships/mainTag"
+              },
+              {
+                "layer": "api",
+                "pointer": "/surfaces/app/routes/notes/relationships/tags"
               }
             ]
           },
@@ -1068,10 +1543,30 @@
       ],
       "examples": {},
       "extensions": {},
-      "features": [],
+      "features": ["relationships"],
       "fieldRights": [],
       "format": "jsonapi",
       "id": "listNotes",
+      "include": {
+        "derivedFrom": {
+          "derivation": "format.include",
+          "from": [
+            {
+              "layer": "pack:@seampact/pack-jsonapi",
+              "pointer": "/formats/jsonapi"
+            },
+            {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/notes/relationships/mainTag"
+            },
+            {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/notes/relationships/tags"
+            }
+          ]
+        },
+        "param": "include"
+      },
       "internal": false,
       "kind": "httpOperation",
       "maturity": {
@@ -1167,6 +1662,46 @@
               "kind": "number",
               "style": "form"
             }
+          },
+          {
+            "derivedFrom": {
+              "derivation": "format.include",
+              "from": [
+                {
+                  "layer": "pack:@seampact/pack-jsonapi",
+                  "pointer": "/formats/jsonapi"
+                },
+                {
+                  "layer": "api",
+                  "pointer": "/surfaces/app/routes/notes/relationships/mainTag"
+                },
+                {
+                  "layer": "api",
+                  "pointer": "/surfaces/app/routes/notes/relationships/tags"
+                }
+              ]
+            },
+            "name": "include",
+            "required": false,
+            "type": {
+              "items": {
+                "kind": "scalar",
+                "refinements": {
+                  "pattern": {
+                    "normalized": "^(?:mainTag|tags)$",
+                    "source": "^(?:mainTag|tags)$"
+                  }
+                },
+                "type": "string"
+              },
+              "kind": "array"
+            },
+            "wire": {
+              "brackets": false,
+              "explode": false,
+              "kind": "list",
+              "style": "form"
+            }
           }
         ]
       },
@@ -1175,6 +1710,46 @@
       "requires": [],
       "resource": {
         "idProperty": "noteId",
+        "relationships": [
+          {
+            "field": "mainTag",
+            "many": false,
+            "name": "mainTag",
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/notes/relationships/mainTag"
+            },
+            "target": {
+              "idParam": "tagId",
+              "idProperty": "tagId",
+              "item": {
+                "kind": "ref",
+                "schema": "Tag"
+              },
+              "memberPath": "/v1/tags/{tagId}",
+              "type": "tags"
+            }
+          },
+          {
+            "field": "tags",
+            "many": true,
+            "name": "tags",
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/notes/relationships/tags"
+            },
+            "target": {
+              "idParam": "tagId",
+              "idProperty": "tagId",
+              "item": {
+                "kind": "ref",
+                "schema": "Tag"
+              },
+              "memberPath": "/v1/tags/{tagId}",
+              "type": "tags"
+            }
+          }
+        ],
         "type": "notes"
       },
       "responses": [
@@ -1215,7 +1790,7 @@
   "packs": [
     {
       "name": "@seampact/pack-jsonapi",
-      "version": "1.1.0"
+      "version": "1.2.0"
     }
   ],
   "pagings": {
@@ -1301,6 +1876,17 @@
                     {
                       "name": {
                         "kind": "text",
+                        "text": "relationships"
+                      },
+                      "value": {
+                        "kind": "slot",
+                        "path": [],
+                        "slot": "itemRelationships"
+                      }
+                    },
+                    {
+                      "name": {
+                        "kind": "text",
                         "text": "links"
                       },
                       "value": {
@@ -1324,6 +1910,81 @@
                 },
                 "kind": "each",
                 "of": "items"
+              }
+            },
+            {
+              "name": {
+                "kind": "text",
+                "text": "included"
+              },
+              "value": {
+                "as": {
+                  "kind": "object",
+                  "members": [
+                    {
+                      "name": {
+                        "kind": "text",
+                        "text": "type"
+                      },
+                      "value": {
+                        "kind": "slot",
+                        "path": [],
+                        "slot": "itemCollection"
+                      }
+                    },
+                    {
+                      "name": {
+                        "kind": "text",
+                        "text": "id"
+                      },
+                      "value": {
+                        "kind": "text",
+                        "parts": [
+                          {
+                            "kind": "slot",
+                            "path": [],
+                            "slot": "itemId"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": {
+                        "kind": "text",
+                        "text": "attributes"
+                      },
+                      "value": {
+                        "kind": "slot",
+                        "path": [],
+                        "slot": "itemFields"
+                      }
+                    },
+                    {
+                      "name": {
+                        "kind": "text",
+                        "text": "links"
+                      },
+                      "value": {
+                        "kind": "object",
+                        "members": [
+                          {
+                            "name": {
+                              "kind": "text",
+                              "text": "self"
+                            },
+                            "value": {
+                              "kind": "slot",
+                              "path": [],
+                              "slot": "itemSelf"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "kind": "each",
+                "of": "included"
               }
             },
             {
@@ -1705,6 +2366,101 @@
             "kind": "scalar",
             "refinements": {
               "maxLength": 100,
+              "minLength": 1
+            },
+            "type": "string"
+          }
+        },
+        {
+          "deprecated": false,
+          "docs": {},
+          "extensions": {},
+          "name": "tags",
+          "nullable": false,
+          "optional": true,
+          "origin": {
+            "layer": "api",
+            "pointer": "/schemas/Note/properties/tags"
+          },
+          "sensitive": false,
+          "type": {
+            "items": {
+              "kind": "ref",
+              "schema": "Tag"
+            },
+            "kind": "array"
+          }
+        },
+        {
+          "deprecated": false,
+          "docs": {},
+          "extensions": {},
+          "name": "mainTag",
+          "nullable": true,
+          "optional": true,
+          "origin": {
+            "layer": "api",
+            "pointer": "/schemas/Note/properties/mainTag"
+          },
+          "sensitive": false,
+          "type": {
+            "kind": "ref",
+            "schema": "Tag"
+          }
+        }
+      ]
+    },
+    "Tag": {
+      "directions": ["output"],
+      "docs": {},
+      "examples": [],
+      "extensions": {},
+      "id": "Tag",
+      "kind": "object",
+      "name": {
+        "role": "schema",
+        "segments": ["tag"]
+      },
+      "origin": {
+        "layer": "api",
+        "pointer": "/schemas/Tag"
+      },
+      "properties": [
+        {
+          "deprecated": false,
+          "docs": {},
+          "extensions": {},
+          "name": "tagId",
+          "nullable": false,
+          "optional": false,
+          "origin": {
+            "layer": "api",
+            "pointer": "/schemas/Tag/properties/tagId"
+          },
+          "sensitive": false,
+          "type": {
+            "format": "uuid",
+            "kind": "scalar",
+            "refinements": {},
+            "type": "string"
+          }
+        },
+        {
+          "deprecated": false,
+          "docs": {},
+          "extensions": {},
+          "name": "label",
+          "nullable": false,
+          "optional": false,
+          "origin": {
+            "layer": "api",
+            "pointer": "/schemas/Tag/properties/label"
+          },
+          "sensitive": false,
+          "type": {
+            "kind": "scalar",
+            "refinements": {
+              "maxLength": 40,
               "minLength": 1
             },
             "type": "string"

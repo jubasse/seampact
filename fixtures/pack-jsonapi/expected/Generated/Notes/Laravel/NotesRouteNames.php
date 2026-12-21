@@ -17,6 +17,9 @@ final class NotesRouteNames
     /** The route of operation 'getNote', `GET /v1/notes/{noteId}`. */
     public const GET_NOTE = 'seampact.notes.getNote';
 
+    /** The route of operation 'getTag', `GET /v1/tags/{tagId}`. */
+    public const GET_TAG = 'seampact.notes.getTag';
+
     /** The route of operation 'health', `GET /v1/health`. */
     public const HEALTH = 'seampact.notes.health';
 

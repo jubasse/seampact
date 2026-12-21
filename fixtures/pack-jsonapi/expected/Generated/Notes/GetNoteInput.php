@@ -13,5 +13,6 @@ final readonly class GetNoteInput
 {
     public function __construct(
         public GetNotePath $path,
+        public GetNoteQuery $query,
     ) {}
 }

@@ -8,6 +8,9 @@ use seampact_target::{
     FIRST_PARTY_TARGETS, GenerateRequest, Registry, TargetFailure, artefact_declaration_problems,
 };
 
+/// The generator that serves the relationships feature; every other one refuses it.
+const LARAVEL_TARGET_ID: &str = "laravel";
+
 /// The first-party generators and the probes, so the checks run before the first family lands.
 fn every_generator() -> Registry {
     registry().with(&PROBES)
@@ -78,7 +81,7 @@ fn the_build_registry_resolves_no_probe() {
 }
 
 #[test]
-fn every_generator_refuses_the_relationships_feature_by_name() {
+fn every_generator_but_laravel_refuses_the_relationships_feature_by_name() {
     let text = std::fs::read_to_string(concat!(
         env!("CARGO_MANIFEST_DIR"),
         "/../../fixtures/expected/reference/ir/tasks.json"
@@ -95,6 +98,11 @@ fn every_generator_refuses_the_relationships_feature_by_name() {
 
     for generator in registry().generators() {
         let id = generator.metadata().id;
+
+        if id.as_str() == LARAVEL_TARGET_ID {
+            continue;
+        }
+
         let refusals = match generator.generate(&GenerateRequest::new(&ir)) {
             Err(TargetFailure::Refused(refused)) => refused.0,
             Err(TargetFailure::Internal(error)) => panic!("generator {id}: {error}"),

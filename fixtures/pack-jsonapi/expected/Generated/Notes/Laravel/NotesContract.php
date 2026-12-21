@@ -178,6 +178,10 @@ final class NotesContract
                                                 'value' => ['kind' => 'slot', 'slot' => 'fields', 'path' => []],
                                             ],
                                             [
+                                                'name' => ['kind' => 'text', 'text' => 'relationships'],
+                                                'value' => ['kind' => 'slot', 'slot' => 'relationships', 'path' => []],
+                                            ],
+                                            [
                                                 'name' => ['kind' => 'text', 'text' => 'links'],
                                                 'value' => [
                                                     'kind' => 'object',
@@ -185,6 +189,49 @@ final class NotesContract
                                                         [
                                                             'name' => ['kind' => 'text', 'text' => 'self'],
                                                             'value' => ['kind' => 'slot', 'slot' => 'self', 'path' => []],
+                                                        ],
+                                                    ],
+                                                ],
+                                            ],
+                                        ],
+                                    ],
+                                ],
+                                [
+                                    'name' => ['kind' => 'text', 'text' => 'included'],
+                                    'value' => [
+                                        'kind' => 'each',
+                                        'of' => 'included',
+                                        'as' => [
+                                            'kind' => 'object',
+                                            'members' => [
+                                                [
+                                                    'name' => ['kind' => 'text', 'text' => 'type'],
+                                                    'value' => ['kind' => 'slot', 'slot' => 'itemCollection', 'path' => []],
+                                                ],
+                                                [
+                                                    'name' => ['kind' => 'text', 'text' => 'id'],
+                                                    'value' => [
+                                                        'kind' => 'text',
+                                                        'parts' => [['kind' => 'slot', 'slot' => 'itemId', 'path' => []]],
+                                                    ],
+                                                ],
+                                                [
+                                                    'name' => ['kind' => 'text', 'text' => 'attributes'],
+                                                    'value' => ['kind' => 'slot', 'slot' => 'itemFields', 'path' => []],
+                                                ],
+                                                [
+                                                    'name' => ['kind' => 'text', 'text' => 'links'],
+                                                    'value' => [
+                                                        'kind' => 'object',
+                                                        'members' => [
+                                                            [
+                                                                'name' => ['kind' => 'text', 'text' => 'self'],
+                                                                'value' => [
+                                                                    'kind' => 'slot',
+                                                                    'slot' => 'itemSelf',
+                                                                    'path' => [],
+                                                                ],
+                                                            ],
                                                         ],
                                                     ],
                                                 ],
@@ -246,6 +293,29 @@ final class NotesContract
                     ],
                     'headers' => [],
                 ],
+                'request' => ['include' => ['in' => 'query', 'name' => 'include', 'style' => 'comma']],
+                'identifier' => [
+                    'kind' => 'object',
+                    'members' => [
+                        [
+                            'name' => ['kind' => 'text', 'text' => 'type'],
+                            'value' => ['kind' => 'slot', 'slot' => 'collection', 'path' => []],
+                        ],
+                        [
+                            'name' => ['kind' => 'text', 'text' => 'id'],
+                            'value' => ['kind' => 'text', 'parts' => [['kind' => 'slot', 'slot' => 'id', 'path' => []]]],
+                        ],
+                    ],
+                ],
+                'relationship' => [
+                    'kind' => 'object',
+                    'members' => [
+                        [
+                            'name' => ['kind' => 'text', 'text' => 'data'],
+                            'value' => ['kind' => 'slot', 'slot' => 'linkage', 'path' => []],
+                        ],
+                    ],
+                ],
             ],
         ],
         'identities' => [],
@@ -280,6 +350,53 @@ final class NotesContract
                                             [
                                                 'name' => ['kind' => 'text', 'text' => 'type'],
                                                 'value' => ['kind' => 'slot', 'slot' => 'collection', 'path' => []],
+                                            ],
+                                            [
+                                                'name' => ['kind' => 'text', 'text' => 'id'],
+                                                'value' => [
+                                                    'kind' => 'text',
+                                                    'parts' => [['kind' => 'slot', 'slot' => 'itemId', 'path' => []]],
+                                                ],
+                                            ],
+                                            [
+                                                'name' => ['kind' => 'text', 'text' => 'attributes'],
+                                                'value' => ['kind' => 'slot', 'slot' => 'itemFields', 'path' => []],
+                                            ],
+                                            [
+                                                'name' => ['kind' => 'text', 'text' => 'relationships'],
+                                                'value' => ['kind' => 'slot', 'slot' => 'itemRelationships', 'path' => []],
+                                            ],
+                                            [
+                                                'name' => ['kind' => 'text', 'text' => 'links'],
+                                                'value' => [
+                                                    'kind' => 'object',
+                                                    'members' => [
+                                                        [
+                                                            'name' => ['kind' => 'text', 'text' => 'self'],
+                                                            'value' => [
+                                                                'kind' => 'slot',
+                                                                'slot' => 'itemSelf',
+                                                                'path' => [],
+                                                            ],
+                                                        ],
+                                                    ],
+                                                ],
+                                            ],
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'name' => ['kind' => 'text', 'text' => 'included'],
+                                'value' => [
+                                    'kind' => 'each',
+                                    'of' => 'included',
+                                    'as' => [
+                                        'kind' => 'object',
+                                        'members' => [
+                                            [
+                                                'name' => ['kind' => 'text', 'text' => 'type'],
+                                                'value' => ['kind' => 'slot', 'slot' => 'itemCollection', 'path' => []],
                                             ],
                                             [
                                                 'name' => ['kind' => 'text', 'text' => 'id'],
@@ -550,6 +667,28 @@ final class NotesContract
                         'extensions' => [],
                         'origin' => ['layer' => 'api', 'pointer' => '/schemas/Note/properties/title'],
                     ],
+                    [
+                        'name' => 'tags',
+                        'type' => ['kind' => 'array', 'items' => ['kind' => 'ref', 'schema' => 'Tag']],
+                        'optional' => true,
+                        'nullable' => false,
+                        'sensitive' => false,
+                        'deprecated' => false,
+                        'docs' => [],
+                        'extensions' => [],
+                        'origin' => ['layer' => 'api', 'pointer' => '/schemas/Note/properties/tags'],
+                    ],
+                    [
+                        'name' => 'mainTag',
+                        'type' => ['kind' => 'ref', 'schema' => 'Tag'],
+                        'optional' => true,
+                        'nullable' => true,
+                        'sensitive' => false,
+                        'deprecated' => false,
+                        'docs' => [],
+                        'extensions' => [],
+                        'origin' => ['layer' => 'api', 'pointer' => '/schemas/Note/properties/mainTag'],
+                    ],
                 ],
                 'id' => 'Note',
                 'name' => ['segments' => ['note'], 'role' => 'schema'],
@@ -558,6 +697,44 @@ final class NotesContract
                 'docs' => [],
                 'extensions' => [],
                 'origin' => ['layer' => 'api', 'pointer' => '/schemas/Note'],
+            ],
+            'Tag' => [
+                'kind' => 'object',
+                'properties' => [
+                    [
+                        'name' => 'tagId',
+                        'type' => ['kind' => 'scalar', 'type' => 'string', 'format' => 'uuid', 'refinements' => []],
+                        'optional' => false,
+                        'nullable' => false,
+                        'sensitive' => false,
+                        'deprecated' => false,
+                        'docs' => [],
+                        'extensions' => [],
+                        'origin' => ['layer' => 'api', 'pointer' => '/schemas/Tag/properties/tagId'],
+                    ],
+                    [
+                        'name' => 'label',
+                        'type' => [
+                            'kind' => 'scalar',
+                            'type' => 'string',
+                            'refinements' => ['minLength' => 1, 'maxLength' => 40],
+                        ],
+                        'optional' => false,
+                        'nullable' => false,
+                        'sensitive' => false,
+                        'deprecated' => false,
+                        'docs' => [],
+                        'extensions' => [],
+                        'origin' => ['layer' => 'api', 'pointer' => '/schemas/Tag/properties/label'],
+                    ],
+                ],
+                'id' => 'Tag',
+                'name' => ['segments' => ['tag'], 'role' => 'schema'],
+                'directions' => ['output'],
+                'examples' => [],
+                'docs' => [],
+                'extensions' => [],
+                'origin' => ['layer' => 'api', 'pointer' => '/schemas/Tag'],
             ],
         ],
         'enums' => [],
@@ -568,8 +745,39 @@ final class NotesContract
                 'name' => ['segments' => ['create', 'note'], 'role' => 'operation'],
                 'surface' => 'app',
                 'op' => 'create',
-                'resource' => ['type' => 'notes', 'idProperty' => 'noteId'],
-                'features' => [],
+                'resource' => [
+                    'type' => 'notes',
+                    'idProperty' => 'noteId',
+                    'relationships' => [
+                        [
+                            'name' => 'mainTag',
+                            'field' => 'mainTag',
+                            'many' => false,
+                            'target' => [
+                                'type' => 'tags',
+                                'idParam' => 'tagId',
+                                'idProperty' => 'tagId',
+                                'item' => ['kind' => 'ref', 'schema' => 'Tag'],
+                                'memberPath' => '/v1/tags/{tagId}',
+                            ],
+                            'origin' => ['layer' => 'api', 'pointer' => '/surfaces/app/routes/notes/relationships/mainTag'],
+                        ],
+                        [
+                            'name' => 'tags',
+                            'field' => 'tags',
+                            'many' => true,
+                            'target' => [
+                                'type' => 'tags',
+                                'idParam' => 'tagId',
+                                'idProperty' => 'tagId',
+                                'item' => ['kind' => 'ref', 'schema' => 'Tag'],
+                                'memberPath' => '/v1/tags/{tagId}',
+                            ],
+                            'origin' => ['layer' => 'api', 'pointer' => '/surfaces/app/routes/notes/relationships/tags'],
+                        ],
+                    ],
+                ],
+                'features' => ['relationships'],
                 'method' => 'post',
                 'path' => '/v1/notes',
                 'safe' => false,
@@ -687,8 +895,40 @@ final class NotesContract
                 'name' => ['segments' => ['get', 'note'], 'role' => 'operation'],
                 'surface' => 'app',
                 'op' => 'get',
-                'resource' => ['type' => 'notes', 'idParam' => 'noteId', 'idProperty' => 'noteId'],
-                'features' => [],
+                'resource' => [
+                    'type' => 'notes',
+                    'idParam' => 'noteId',
+                    'idProperty' => 'noteId',
+                    'relationships' => [
+                        [
+                            'name' => 'mainTag',
+                            'field' => 'mainTag',
+                            'many' => false,
+                            'target' => [
+                                'type' => 'tags',
+                                'idParam' => 'tagId',
+                                'idProperty' => 'tagId',
+                                'item' => ['kind' => 'ref', 'schema' => 'Tag'],
+                                'memberPath' => '/v1/tags/{tagId}',
+                            ],
+                            'origin' => ['layer' => 'api', 'pointer' => '/surfaces/app/routes/notes/relationships/mainTag'],
+                        ],
+                        [
+                            'name' => 'tags',
+                            'field' => 'tags',
+                            'many' => true,
+                            'target' => [
+                                'type' => 'tags',
+                                'idParam' => 'tagId',
+                                'idProperty' => 'tagId',
+                                'item' => ['kind' => 'ref', 'schema' => 'Tag'],
+                                'memberPath' => '/v1/tags/{tagId}',
+                            ],
+                            'origin' => ['layer' => 'api', 'pointer' => '/surfaces/app/routes/notes/relationships/tags'],
+                        ],
+                    ],
+                ],
+                'features' => ['relationships'],
                 'method' => 'get',
                 'path' => '/v1/notes/{noteId}',
                 'safe' => true,
@@ -701,7 +941,34 @@ final class NotesContract
                             'origin' => ['layer' => 'api', 'pointer' => '/surfaces/app/routes/notes/id/noteId'],
                         ],
                     ],
-                    'query' => [],
+                    'query' => [
+                        [
+                            'name' => 'include',
+                            'type' => [
+                                'kind' => 'array',
+                                'items' => [
+                                    'kind' => 'scalar',
+                                    'type' => 'string',
+                                    'refinements' => [
+                                        'pattern' => [
+                                            'source' => '^(?:mainTag|tags)$',
+                                            'normalized' => '^(?:mainTag|tags)$',
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            'required' => false,
+                            'wire' => ['kind' => 'list', 'style' => 'form', 'explode' => false, 'brackets' => false],
+                            'derivedFrom' => [
+                                'derivation' => 'format.include',
+                                'from' => [
+                                    ['layer' => 'pack:@seampact/pack-jsonapi', 'pointer' => '/formats/jsonapi'],
+                                    ['layer' => 'api', 'pointer' => '/surfaces/app/routes/notes/relationships/mainTag'],
+                                    ['layer' => 'api', 'pointer' => '/surfaces/app/routes/notes/relationships/tags'],
+                                ],
+                            ],
+                        ],
+                    ],
                     'header' => [],
                 ],
                 'unknownQuery' => ['policy' => 'refuse'],
@@ -748,7 +1015,12 @@ final class NotesContract
                         ],
                         'derivedFrom' => [
                             'derivation' => 'input.invalid',
-                            'from' => [['layer' => 'api', 'pointer' => '/surfaces/app/routes/notes/ops/get']],
+                            'from' => [
+                                ['layer' => 'pack:@seampact/pack-jsonapi', 'pointer' => '/formats/jsonapi'],
+                                ['layer' => 'api', 'pointer' => '/surfaces/app/routes/notes/ops/get'],
+                                ['layer' => 'api', 'pointer' => '/surfaces/app/routes/notes/relationships/mainTag'],
+                                ['layer' => 'api', 'pointer' => '/surfaces/app/routes/notes/relationships/tags'],
+                            ],
                         ],
                     ],
                     [
@@ -769,6 +1041,17 @@ final class NotesContract
                     ],
                 ],
                 'fieldRights' => [],
+                'include' => [
+                    'param' => 'include',
+                    'derivedFrom' => [
+                        'derivation' => 'format.include',
+                        'from' => [
+                            ['layer' => 'pack:@seampact/pack-jsonapi', 'pointer' => '/formats/jsonapi'],
+                            ['layer' => 'api', 'pointer' => '/surfaces/app/routes/notes/relationships/mainTag'],
+                            ['layer' => 'api', 'pointer' => '/surfaces/app/routes/notes/relationships/tags'],
+                        ],
+                    ],
+                ],
                 'upstream' => [],
                 'maturity' => [
                     'level' => 'provisional',
@@ -782,6 +1065,108 @@ final class NotesContract
                 'docs' => [],
                 'extensions' => [],
                 'origin' => ['layer' => 'api', 'pointer' => '/surfaces/app/routes/notes/ops/get'],
+            ],
+            [
+                'kind' => 'httpOperation',
+                'id' => 'getTag',
+                'name' => ['segments' => ['get', 'tag'], 'role' => 'operation'],
+                'surface' => 'app',
+                'op' => 'get',
+                'resource' => ['type' => 'tags', 'idParam' => 'tagId', 'idProperty' => 'tagId'],
+                'features' => ['relationships'],
+                'method' => 'get',
+                'path' => '/v1/tags/{tagId}',
+                'safe' => true,
+                'params' => [
+                    'path' => [
+                        [
+                            'name' => 'tagId',
+                            'type' => ['kind' => 'scalar', 'type' => 'string', 'format' => 'uuid', 'refinements' => []],
+                            'required' => true,
+                            'origin' => ['layer' => 'api', 'pointer' => '/surfaces/app/routes/tags/id/tagId'],
+                        ],
+                    ],
+                    'query' => [],
+                    'header' => [],
+                ],
+                'unknownQuery' => ['policy' => 'refuse'],
+                'access' => [
+                    'kind' => 'public',
+                    'reason' => 'Anyone may call this api: it has no accounts.',
+                    'origin' => ['layer' => 'api', 'pointer' => '/surfaces/app/access'],
+                ],
+                'callerKinds' => ['anonymous'],
+                'principalRequires' => [],
+                'scopes' => [],
+                'requires' => [],
+                'bindings' => [],
+                'responses' => [
+                    [
+                        'status' => 200,
+                        'media' => 'application/vnd.api+json',
+                        'body' => ['kind' => 'ref', 'schema' => 'Tag'],
+                        'shape' => 'item',
+                        'headers' => [],
+                        'origin' => ['layer' => 'api', 'pointer' => '/surfaces/app/routes/tags/item'],
+                        'derivedFrom' => [
+                            'derivation' => 'response.format',
+                            'from' => [['layer' => 'pack:@seampact/pack-jsonapi', 'pointer' => '/formats/jsonapi']],
+                        ],
+                    ],
+                ],
+                'errors' => [
+                    [
+                        'code' => 'api.schema_invalid',
+                        'roles' => [
+                            [
+                                'role' => 'schemaInvalid',
+                                'params' => [
+                                    'kind' => 'object',
+                                    'members' => [
+                                        [
+                                            'name' => ['kind' => 'text', 'text' => 'issues'],
+                                            'value' => ['kind' => 'slot', 'slot' => 'issues', 'path' => []],
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                        'derivedFrom' => [
+                            'derivation' => 'input.invalid',
+                            'from' => [['layer' => 'api', 'pointer' => '/surfaces/app/routes/tags/ops/0']],
+                        ],
+                    ],
+                    [
+                        'code' => 'api.not_found',
+                        'roles' => [['role' => 'notFound']],
+                        'derivedFrom' => [
+                            'derivation' => 'member.notFound',
+                            'from' => [['layer' => 'api', 'pointer' => '/surfaces/app/routes/tags/ops/0']],
+                        ],
+                    ],
+                    [
+                        'code' => 'api.internal',
+                        'roles' => [['role' => 'undeclaredStatus']],
+                        'derivedFrom' => [
+                            'derivation' => 'response.undeclared',
+                            'from' => [['layer' => 'api', 'pointer' => '/surfaces/app/routes/tags/ops/0']],
+                        ],
+                    ],
+                ],
+                'fieldRights' => [],
+                'upstream' => [],
+                'maturity' => [
+                    'level' => 'provisional',
+                    'source' => 'api',
+                    'origin' => ['layer' => 'api', 'pointer' => '/api/maturity'],
+                ],
+                'internal' => false,
+                'format' => 'jsonapi',
+                'tags' => [],
+                'examples' => [],
+                'docs' => [],
+                'extensions' => [],
+                'origin' => ['layer' => 'api', 'pointer' => '/surfaces/app/routes/tags/ops/0'],
             ],
             [
                 'kind' => 'httpOperation',
@@ -870,8 +1255,39 @@ final class NotesContract
                 'name' => ['segments' => ['list', 'notes'], 'role' => 'operation'],
                 'surface' => 'app',
                 'op' => 'list',
-                'resource' => ['type' => 'notes', 'idProperty' => 'noteId'],
-                'features' => [],
+                'resource' => [
+                    'type' => 'notes',
+                    'idProperty' => 'noteId',
+                    'relationships' => [
+                        [
+                            'name' => 'mainTag',
+                            'field' => 'mainTag',
+                            'many' => false,
+                            'target' => [
+                                'type' => 'tags',
+                                'idParam' => 'tagId',
+                                'idProperty' => 'tagId',
+                                'item' => ['kind' => 'ref', 'schema' => 'Tag'],
+                                'memberPath' => '/v1/tags/{tagId}',
+                            ],
+                            'origin' => ['layer' => 'api', 'pointer' => '/surfaces/app/routes/notes/relationships/mainTag'],
+                        ],
+                        [
+                            'name' => 'tags',
+                            'field' => 'tags',
+                            'many' => true,
+                            'target' => [
+                                'type' => 'tags',
+                                'idParam' => 'tagId',
+                                'idProperty' => 'tagId',
+                                'item' => ['kind' => 'ref', 'schema' => 'Tag'],
+                                'memberPath' => '/v1/tags/{tagId}',
+                            ],
+                            'origin' => ['layer' => 'api', 'pointer' => '/surfaces/app/routes/notes/relationships/tags'],
+                        ],
+                    ],
+                ],
+                'features' => ['relationships'],
                 'method' => 'get',
                 'path' => '/v1/notes',
                 'safe' => true,
@@ -905,6 +1321,32 @@ final class NotesContract
                                 'from' => [
                                     ['layer' => 'api', 'pointer' => '/surfaces/app/routes/notes/ops/list/paging'],
                                     ['layer' => 'pack:@seampact/pack-jsonapi', 'pointer' => '/pagings/jsonapiPages'],
+                                ],
+                            ],
+                        ],
+                        [
+                            'name' => 'include',
+                            'type' => [
+                                'kind' => 'array',
+                                'items' => [
+                                    'kind' => 'scalar',
+                                    'type' => 'string',
+                                    'refinements' => [
+                                        'pattern' => [
+                                            'source' => '^(?:mainTag|tags)$',
+                                            'normalized' => '^(?:mainTag|tags)$',
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            'required' => false,
+                            'wire' => ['kind' => 'list', 'style' => 'form', 'explode' => false, 'brackets' => false],
+                            'derivedFrom' => [
+                                'derivation' => 'format.include',
+                                'from' => [
+                                    ['layer' => 'pack:@seampact/pack-jsonapi', 'pointer' => '/formats/jsonapi'],
+                                    ['layer' => 'api', 'pointer' => '/surfaces/app/routes/notes/relationships/mainTag'],
+                                    ['layer' => 'api', 'pointer' => '/surfaces/app/routes/notes/relationships/tags'],
                                 ],
                             ],
                         ],
@@ -956,8 +1398,11 @@ final class NotesContract
                         'derivedFrom' => [
                             'derivation' => 'input.invalid',
                             'from' => [
+                                ['layer' => 'pack:@seampact/pack-jsonapi', 'pointer' => '/formats/jsonapi'],
                                 ['layer' => 'api', 'pointer' => '/surfaces/app/routes/notes/ops/list'],
                                 ['layer' => 'api', 'pointer' => '/surfaces/app/routes/notes/ops/list/paging'],
+                                ['layer' => 'api', 'pointer' => '/surfaces/app/routes/notes/relationships/mainTag'],
+                                ['layer' => 'api', 'pointer' => '/surfaces/app/routes/notes/relationships/tags'],
                             ],
                         ],
                     ],
@@ -978,6 +1423,17 @@ final class NotesContract
                     'overLimit' => 'reject',
                     'sortKeys' => [],
                     'origin' => ['layer' => 'api', 'pointer' => '/surfaces/app/routes/notes/ops/list/paging'],
+                ],
+                'include' => [
+                    'param' => 'include',
+                    'derivedFrom' => [
+                        'derivation' => 'format.include',
+                        'from' => [
+                            ['layer' => 'pack:@seampact/pack-jsonapi', 'pointer' => '/formats/jsonapi'],
+                            ['layer' => 'api', 'pointer' => '/surfaces/app/routes/notes/relationships/mainTag'],
+                            ['layer' => 'api', 'pointer' => '/surfaces/app/routes/notes/relationships/tags'],
+                        ],
+                    ],
                 ],
                 'upstream' => [],
                 'maturity' => [
@@ -1015,8 +1471,9 @@ final class NotesContract
             'Health' => ['class' => 'App\Generated\Notes\Schemas\Health', 'members' => ['status' => 'status']],
             'Note' => [
                 'class' => 'App\Generated\Notes\Schemas\Note',
-                'members' => ['noteId' => 'noteId', 'title' => 'title'],
+                'members' => ['noteId' => 'noteId', 'title' => 'title', 'tags' => 'tags', 'mainTag' => 'mainTag'],
             ],
+            'Tag' => ['class' => 'App\Generated\Notes\Schemas\Tag', 'members' => ['tagId' => 'tagId', 'label' => 'label']],
         ],
         'enums' => [],
         'operations' => [
@@ -1029,10 +1486,20 @@ final class NotesContract
             ],
             'getNote' => [
                 'input' => 'App\Generated\Notes\GetNoteInput',
-                'parts' => ['path' => ['class' => 'App\Generated\Notes\GetNotePath', 'members' => ['noteId' => 'noteId']]],
+                'parts' => [
+                    'path' => ['class' => 'App\Generated\Notes\GetNotePath', 'members' => ['noteId' => 'noteId']],
+                    'query' => ['class' => 'App\Generated\Notes\GetNoteQuery', 'members' => ['include' => 'include']],
+                ],
                 'responses' => [200 => 'App\Generated\Notes\GetNoteResponse200'],
                 'errors' => 'App\Generated\Notes\GetNoteErrors',
                 'request' => 'App\Generated\Notes\GetNoteRequest',
+            ],
+            'getTag' => [
+                'input' => 'App\Generated\Notes\GetTagInput',
+                'parts' => ['path' => ['class' => 'App\Generated\Notes\GetTagPath', 'members' => ['tagId' => 'tagId']]],
+                'responses' => [200 => 'App\Generated\Notes\GetTagResponse200'],
+                'errors' => 'App\Generated\Notes\GetTagErrors',
+                'request' => 'App\Generated\Notes\GetTagRequest',
             ],
             'health' => [
                 'input' => 'App\Generated\Notes\HealthInput',
@@ -1046,7 +1513,7 @@ final class NotesContract
                 'parts' => [
                     'query' => [
                         'class' => 'App\Generated\Notes\ListNotesQuery',
-                        'members' => ['page[number]' => 'pageNumber', 'page[size]' => 'pageSize'],
+                        'members' => ['page[number]' => 'pageNumber', 'page[size]' => 'pageSize', 'include' => 'include'],
                     ],
                 ],
                 'responses' => [200 => 'App\Generated\Notes\ListNotesResponse200'],
