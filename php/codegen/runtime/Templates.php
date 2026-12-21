@@ -13,7 +13,7 @@ final class Templates
 {
     /** The slot `$each` binds to each element, and the slots of the page reply derived from each (`$itemSelf`). */
     private const ITEM_SLOT = 'item';
-    /** The per-element slots of the `of` list, by index: not a template slot, read only by `$each`. */
+    /** The per-element slots of each `of` list, by list slot then index: not a template slot, read only by `$each`. */
     public const ITEM_SLOTS = 'itemSlots';
 
     private function __construct()
@@ -100,7 +100,7 @@ final class Templates
         }
 
         $items = [];
-        $perItem = Ir::map($slots, self::ITEM_SLOTS);
+        $perItem = Ir::map(Ir::map($slots, self::ITEM_SLOTS), Ir::string($template, 'of') ?? '');
         foreach (array_values($source) as $index => $item) {
             /** @var array<string, mixed> $bound */
             $bound = [...$slots, self::ITEM_SLOT => $item, ...Ir::map($perItem, $index)];
@@ -129,7 +129,7 @@ final class Templates
 
         /** @var array<string, list<mixed>> $groups */
         $groups = [];
-        $perItem = Ir::map($slots, self::ITEM_SLOTS);
+        $perItem = Ir::map(Ir::map($slots, self::ITEM_SLOTS), Ir::string($template, 'of') ?? '');
         foreach (array_values($source) as $index => $item) {
             /** @var array<string, mixed> $bound */
             $bound = [...$slots, self::ITEM_SLOT => $item, ...Ir::map($perItem, $index)];
@@ -201,6 +201,11 @@ final class Templates
             }
         }
 
-        return $value === null ? Rendered::missing() : Rendered::of($value);
+        // `$linkage` of an empty to-one is JSON null, written whatever the format's `absent` says.
+        if ($value === null) {
+            return $name === RelationshipSlots::LINKAGE_SLOT && Ir::strings($template, 'path') === [] ? Rendered::of(null) : Rendered::missing();
+        }
+
+        return Rendered::of($value);
     }
 }

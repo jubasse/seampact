@@ -74,7 +74,8 @@ final class PageReply
 
     /**
      * The page body and the headers its style writes, from the handler's page facts (`$items` already encoded and
-     * projected), for `$status`.
+     * projected), for `$status`. On an operation with the include parameter the items' relationship fields leave
+     * `$items` and reach the body through `$itemRelationships` and `$included`.
      *
      * @param list<mixed> $items
      * @param array<string, mixed> $facts the handler's page facts by name, null when not given
@@ -84,6 +85,9 @@ final class PageReply
     {
         $style = self::style($state);
         $writeNulls = Ir::string($style, 'absent') === self::NULL_ABSENT;
+        $relatedItems = $items;
+        $relationshipFields = RelationshipSlots::fields($state);
+        $items = array_map(static fn (mixed $item): mixed => RelationshipSlots::without($item, $relationshipFields), $items);
         $slots = [];
         foreach (Ir::strings($style, 'handlerResult') as $name) {
             if (($facts[$name] ?? null) !== null) {
@@ -116,7 +120,13 @@ final class PageReply
             $slots[ResourceIris::COLLECTION_SLOT] = $collection;
         }
         $memberRoute = ResourceIris::memberRoute($state);
-        $slots[Templates::ITEM_SLOTS] = array_map(static fn (mixed $item): array => self::itemSlots($state, $memberRoute, $item), $items);
+        $itemSlots = array_map(static fn (mixed $item, mixed $related): array => self::itemSlots($state, $memberRoute, $item, $related), $items, $relatedItems);
+        $slots[Templates::ITEM_SLOTS] = ['items' => $itemSlots];
+        $included = RelationshipSlots::included($state, $relatedItems);
+        if ($included !== null) {
+            $slots[RelationshipSlots::INCLUDED_SLOT] = $included[0];
+            $slots[Templates::ITEM_SLOTS][RelationshipSlots::INCLUDED_SLOT] = $included[1];
+        }
         $slots['status'] = $status;
         $slots['path'] = $requestPath;
         $meta = self::renderedMeta($style, $slots, $writeNulls);
@@ -130,17 +140,28 @@ final class PageReply
     }
 
     /**
-     * The slots one item of `$items` binds inside `$each`.
+     * The slots one item of `$items` binds inside `$each`; `$related` is the item with its relationship fields.
      *
      * @param ?array{path: string, idParam: string} $memberRoute
      * @return array<string, mixed>
      */
-    private static function itemSlots(BoundaryState $state, ?array $memberRoute, mixed $item): array
+    private static function itemSlots(BoundaryState $state, ?array $memberRoute, mixed $item, mixed $related): array
     {
         $memberUrl = ResourceIris::memberUrl($state, $memberRoute, $item);
-        $record = ResourceIris::recordSlots($state, $item, ResourceIris::ITEM_ID_SLOT, ResourceIris::ITEM_FIELDS_SLOT);
+        $slots = ResourceIris::recordSlots($state, $item, ResourceIris::ITEM_ID_SLOT, ResourceIris::ITEM_FIELDS_SLOT);
+        if ($memberUrl !== null) {
+            $slots[ResourceIris::ITEM_SELF_SLOT] = $memberUrl;
+        }
+        $collection = ResourceIris::collectionName($state);
+        if ($collection !== null) {
+            $slots[RelationshipSlots::ITEM_COLLECTION_SLOT] = $collection;
+        }
+        $relationships = RelationshipSlots::relationshipsOf($state, $related);
+        if ($relationships !== null) {
+            $slots[RelationshipSlots::ITEM_RELATIONSHIPS_SLOT] = $relationships;
+        }
 
-        return $memberUrl === null ? $record : [ResourceIris::ITEM_SELF_SLOT => $memberUrl, ...$record];
+        return $slots;
     }
 
     /** @return array<array-key, mixed> the paging style of the operation */

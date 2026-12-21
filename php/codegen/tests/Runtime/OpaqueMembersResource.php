@@ -8,7 +8,7 @@ namespace Seampact\Codegen\Tests\Runtime;
 final class OpaqueMembersResource
 {
     public function __construct(
-        public readonly object $resource,
+        public readonly \stdClass $resource,
     ) {
     }
 

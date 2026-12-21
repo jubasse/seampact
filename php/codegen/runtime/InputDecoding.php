@@ -42,7 +42,13 @@ final class InputDecoding
         foreach (Ir::maps($params, 'query') as $param) {
             $declaredQuery[Ir::string($param, 'name') ?? ''] = $param;
         }
+        $includeName = IncludeParam::queryName($state);
         foreach (WireValues::rawQuery(RawTarget::query($request)) as $name => $rawValues) {
+            if ($name === $includeName) {
+                $query[$name] = IncludeParam::requested($state, $name, $rawValues);
+                continue;
+            }
+
             $declared = $declaredQuery[$name] ?? null;
             $values = WireValues::listItems($rawValues, $declared['wire'] ?? null);
             $query[$name] = $declared === null
