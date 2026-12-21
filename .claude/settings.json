@@ -4,7 +4,7 @@
       {
         "hooks": [
           {
-            "command": ".agents/gen-hook",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.agents/gen-hook",
             "type": "command"
           }
         ],
