@@ -100,23 +100,26 @@ sym	crates/pass-tree-nodes/src/formats.rs	BARE_ERROR_MEMBERS	constant	private		T
 sym	crates/pass-tree-nodes/src/formats.rs	COLLECTION_SLOT	constant	private		
 sym	crates/pass-tree-nodes/src/formats.rs	DEFAULT_ABSENT	constant	private		
 sym	crates/pass-tree-nodes/src/formats.rs	DEFAULT_BODY_SLOT	constant	private		A shape left out writes the payload (the page's records for `page`) and no header.
+sym	crates/pass-tree-nodes/src/formats.rs	DEFAULT_INCLUDE_STYLE	constant	private	2	The default of the include role's `style`.
 sym	crates/pass-tree-nodes/src/formats.rs	FormatReader	struct	pub(crate)		Reads one wire format from the merged raw tree and reports what it refuses.
 sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.code_required	method	private	2	`conventions.errors.requireCode: false` lifts the refusal of an error body that writes no `$code`.
-sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.error	method	private	12	A format without `error` takes the bare one; its `media` defaults to the format's, and it must write `$code`.
+sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.error	method	private	15	A format without `error` takes the bare one; its `media` defaults to the format's, and it must write `$code`.
 sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.meta	method	private	6	
 sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.meta_member	method	private	2	`now`, `traceId` and `degraded` have a core type; `handler` and a principal field take the written `schema`.
-sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.new	method	private	14	
+sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.new	method	private	15	
 sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.refuse_codeless	method	private	3	
 sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.refuse_untyped_meta	method	private	2	
+sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.relationship_template	method	private	3	`identifier` and `relationship`: absent is fine, a refused template is reported.
 sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.schema_type	method	private	2	
-sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.shape	method	private	15	
-sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.site	method	private	5	
-sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.success	method	private	7	
+sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.shape	method	private	16	
+sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.site	method	private	6	
+sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.success	method	private	10	
 sym	crates/pass-tree-nodes/src/formats.rs	HANDLER_FILL	constant	private		
 sym	crates/pass-tree-nodes/src/formats.rs	IDLESS_SLOTS	constant	private		The slots that hold the record without its id member.
 sym	crates/pass-tree-nodes/src/formats.rs	ID_SLOTS	constant	private		The slots that read the item's id property.
 sym	crates/pass-tree-nodes/src/formats.rs	METAFILLS	constant	private		
 sym	crates/pass-tree-nodes/src/formats.rs	NULL_ABSENT	constant	private		
+sym	crates/pass-tree-nodes/src/formats.rs	OwnerKind	enum	private	2	Whether a template is written by a format or by a paging style.
 sym	crates/pass-tree-nodes/src/formats.rs	PARAMS_SLOT	constant	private		The slot the bare error spreads the error's params into.
 sym	crates/pass-tree-nodes/src/formats.rs	PRINCIPAL_PREFIX	constant	private		
 sym	crates/pass-tree-nodes/src/formats.rs	PayloadCheck	struct	private		One payload under check: the operation, its shape and what the payload slot holds.
@@ -124,6 +127,10 @@ sym	crates/pass-tree-nodes/src/formats.rs	PayloadFault	struct	private		A payload
 sym	crates/pass-tree-nodes/src/formats.rs	PayloadRule	enum	private		The rules a payload check reports.
 sym	crates/pass-tree-nodes/src/formats.rs	PayloadRule.as_str	method	private	3	
 sym	crates/pass-tree-nodes/src/formats.rs	PayloadRule.rule	method	private		
+sym	crates/pass-tree-nodes/src/formats.rs	RELATIONSHIP_SLOTS	constant	private		The relationship slots a template writes.
+sym	crates/pass-tree-nodes/src/formats.rs	RelationshipTemplate	enum	private		A `identifier` or `relationship` template as the authoring wrote it.
+sym	crates/pass-tree-nodes/src/formats.rs	RelationshipTemplate.into_template	method	private	3	
+sym	crates/pass-tree-nodes/src/formats.rs	RelationshipTemplate.is_refused	method	private	2	
 sym	crates/pass-tree-nodes/src/formats.rs	SHAPES	constant	private		
 sym	crates/pass-tree-nodes/src/formats.rs	ShapeName	enum	private	6	The success shapes of a format, by name.
 sym	crates/pass-tree-nodes/src/formats.rs	ShapeName.as_str	method	private		
@@ -136,11 +143,13 @@ sym	crates/pass-tree-nodes/src/formats.rs	TemplateOwner	struct	private		The form
 sym	crates/pass-tree-nodes/src/formats.rs	WrittenTemplate	struct	private		A template an operation's response really writes, with its owner.
 sym	crates/pass-tree-nodes/src/formats.rs	bare_error	function	private		The RFC 9457 members of the bare error, its params spread beside them.
 sym	crates/pass-tree-nodes/src/formats.rs	bare_error_member	function	private		
+sym	crates/pass-tree-nodes/src/formats.rs	check_format_relationship_keys	function	private	2	A format whose own templates write a relationship slot declares the keys that render it.
 sym	crates/pass-tree-nodes/src/formats.rs	check_id_slots	function	private	2	
 sym	crates/pass-tree-nodes/src/formats.rs	check_item_collection_slot	function	private	2	`$collection` in an item names the collection or single the operation belongs to; outside one it has no value.
 sym	crates/pass-tree-nodes/src/formats.rs	check_member_names	function	private	2	A member name written twice in one object would be one member in the document: `$collection` names a member by the resource type the oper...
 sym	crates/pass-tree-nodes/src/formats.rs	check_merge	function	private	2	A table's id-keyed payload is an object whose members are ids, so no member clash is checked.
 sym	crates/pass-tree-nodes/src/formats.rs	check_slot_values	function	private	2	Walks a template with the element `$item` holds inside `$as`.
+sym	crates/pass-tree-nodes/src/formats.rs	check_style_relationship_keys	function	private	2	A paging style body that writes a relationship slot needs the keys of the operation's format: the format's own templates are checked with...
 sym	crates/pass-tree-nodes/src/formats.rs	core_bare	function	private		
 sym	crates/pass-tree-nodes/src/formats.rs	core_meta_type	function	private	2	The type a core meta fill gives its field.
 sym	crates/pass-tree-nodes/src/formats.rs	declared_format	function	private		
@@ -148,16 +157,19 @@ sym	crates/pass-tree-nodes/src/formats.rs	default_body_slot	function	private		Th
 sym	crates/pass-tree-nodes/src/formats.rs	duplicate_member_name	function	private	2	
 sym	crates/pass-tree-nodes/src/formats.rs	each_element	function	private	2	
 sym	crates/pass-tree-nodes/src/formats.rs	format_of	function	private	3	Reads a declared format; absent when it is refused (reported) or declared nowhere (`format-unknown`).
+sym	crates/pass-tree-nodes/src/formats.rs	format_templates	function	private		The templates a format writes itself: its success shapes and its error.
 sym	crates/pass-tree-nodes/src/formats.rs	group_in_format_template	function	private		The reader refuses a keyed `$each` outside an error role's params, so a format never holds one.
 sym	crates/pass-tree-nodes/src/formats.rs	has_property	function	private	2	
+sym	crates/pass-tree-nodes/src/formats.rs	include_request	function	private	2	`request.include`: the query parameter that names the relationships to include, and how it is written.
 sym	crates/pass-tree-nodes/src/formats.rs	member_name_text	function	private	2	
 sym	crates/pass-tree-nodes/src/formats.rs	meta_fill	function	private	2	
+sym	crates/pass-tree-nodes/src/formats.rs	missing_relationship_keys	function	private		The relationship keys a format lacks, each as the grammar names it.
 sym	crates/pass-tree-nodes/src/formats.rs	operation_id_of	function	pub(crate)		
 sym	crates/pass-tree-nodes/src/formats.rs	origin_of_operation	function	private	2	
 sym	crates/pass-tree-nodes/src/formats.rs	own_of	function	private	2	
 sym	crates/pass-tree-nodes/src/formats.rs	payload_of	function	private	2	`$payload` is the item, the id-keyed table, or the records of a list or page.
 sym	crates/pass-tree-nodes/src/formats.rs	record_of	function	private	3	
-sym	crates/pass-tree-nodes/src/formats.rs	report_payload	function	private	7	Two success responses of one operation may share a fault: it is reported once.
+sym	crates/pass-tree-nodes/src/formats.rs	report_payload	function	private	8	Two success responses of one operation may share a fault: it is reported once.
 sym	crates/pass-tree-nodes/src/formats.rs	shape_in	function	private		
 sym	crates/pass-tree-nodes/src/formats.rs	slot	function	private	7	
 sym	crates/pass-tree-nodes/src/formats.rs	slot_value	function	private		The value a slot holds for this response; `None` for an object slot the payload does not set (`$meta`).
@@ -168,6 +180,7 @@ sym	crates/pass-tree-nodes/src/formats.rs	tree_nodes_bare_origin	function	pub(cr
 sym	crates/pass-tree-nodes/src/formats.rs	tree_nodes_check_payloads	function	pub(crate)		Checks each success response of each operation against the templates its format and paging style write.
 sym	crates/pass-tree-nodes/src/formats.rs	tree_nodes_formats	function	pub(crate)		Writes `formats`: every declared format, used or not, and `bare`, from the core where no layer declares it.
 sym	crates/pass-tree-nodes/src/formats.rs	tree_nodes_named_templates	function	pub(crate)		The templates of a mapping (`headers`, a style's `meta`), each named as written; `None` when one is refused.
+sym	crates/pass-tree-nodes/src/formats.rs	tree_nodes_writes_relationship_slot	function	pub(crate)		Whether a template writes a relationship slot.
 sym	crates/pass-tree-nodes/src/formats.rs	written_templates	function	private	2	
 file	crates/pass-tree-nodes/src/input.rs	The `input` member of an operation: its media type and schema, the fields of a form, and the files below the top level.
 sym	crates/pass-tree-nodes/src/input.rs	FORM_MEDIA	constant	private		
@@ -214,6 +227,7 @@ sym	crates/pass-tree-nodes/src/lib.rs	pagings	module	private
 sym	crates/pass-tree-nodes/src/lib.rs	params	module	private		
 sym	crates/pass-tree-nodes/src/lib.rs	pass	module	private		
 sym	crates/pass-tree-nodes/src/lib.rs	paths	module	private		
+sym	crates/pass-tree-nodes/src/lib.rs	relationships	module	private		
 sym	crates/pass-tree-nodes/src/lib.rs	relays	module	private		
 sym	crates/pass-tree-nodes/src/lib.rs	responses	module	private		
 sym	crates/pass-tree-nodes/src/lib.rs	settings	module	private		
@@ -429,6 +443,22 @@ sym	crates/pass-tree-nodes/src/paths.rs	segment_of_name	function	private
 sym	crates/pass-tree-nodes/src/paths.rs	tree_nodes_check_path_parts	function	pub(crate)		Reports, once where it is written, each written path part a router would not read as relative segments.
 sym	crates/pass-tree-nodes/src/paths.rs	tree_nodes_path	function	pub(crate)		The path of a route or an `ops` entry; a relay route's path is copied from the operation it relays.
 sym	crates/pass-tree-nodes/src/paths.rs	written_part	function	private	2	
+file	crates/pass-tree-nodes/src/relationships.rs	The relationships of collections and singles (grammar section 6): each target resolved to one collection and each field checked against t...
+sym	crates/pass-tree-nodes/src/relationships.rs	TreeNodesRelationships	typedef	pub(crate)		The relationships of each collection or single node, sorted by name.
+sym	crates/pass-tree-nodes/src/relationships.rs	Written	struct	private		What a relationship says where it is written.
+sym	crates/pass-tree-nodes/src/relationships.rs	candidate_list	function	private		
+sym	crates/pass-tree-nodes/src/relationships.rs	check_field	function	private		The field of one relationship against the owner's item: present, optional, typed, and no other property named like the relationship.
+sym	crates/pass-tree-nodes/src/relationships.rs	collection_value	function	private		The `$collection` value of a collection or single: `resourceType`, else the node name.
+sym	crates/pass-tree-nodes/src/relationships.rs	field_problem	function	private		What is wrong with the item property that carries the related records, `None` when it is right.
+sym	crates/pass-tree-nodes/src/relationships.rs	member_get	function	private		The member `get` of the collection with `value`, among the operations written so far.
+sym	crates/pass-tree-nodes/src/relationships.rs	nested_under_parent	function	private		A member `get` whose path holds a parameter besides the id: the target is nested under a parent.
+sym	crates/pass-tree-nodes/src/relationships.rs	origin_at	function	private		The origin of what is written at `pointer`, else the node's.
+sym	crates/pass-tree-nodes/src/relationships.rs	relationship_of	function	private		
+sym	crates/pass-tree-nodes/src/relationships.rs	report	function	private		
+sym	crates/pass-tree-nodes/src/relationships.rs	resolve_target	function	private		The one collection `written.collection` names, reported when it is none, several or a single.
+sym	crates/pass-tree-nodes/src/relationships.rs	target_of	function	private		The target as the IR holds it: its id, its item and, when the api has its member get, its member path.
+sym	crates/pass-tree-nodes/src/relationships.rs	tree_nodes_relationships	function	pub(crate)		Resolves the relationships of every collection and single, reports the refused ones, and writes the rest on the resource of each operatio...
+sym	crates/pass-tree-nodes/src/relationships.rs	written_relationships	function	private		
 file	crates/pass-tree-nodes/src/relays.rs	Relay routes: an operation that copies another api's operation, with the formats and paging styles it needs.
 sym	crates/pass-tree-nodes/src/relays.rs	COPIED_ELEMENT_DERIVATIONS	constant	private		The derivations whose elements a relay route copies.
 sym	crates/pass-tree-nodes/src/relays.rs	COPIED_RESPONSE_DERIVATIONS	constant	private		The derivations whose responses a relay route copies.
@@ -551,11 +581,13 @@ sym	crates/pass-tree-nodes/src/templates.rs	EACH_SLOTS	constant	private		The slo
 sym	crates/pass-tree-nodes/src/templates.rs	PAGING	constant	private		
 sym	crates/pass-tree-nodes/src/templates.rs	PAGING_BODY_SLOTS	constant	private	2	A style's whole page body may write `$meta`, the format's meta fields; its meta members may not.
 sym	crates/pass-tree-nodes/src/templates.rs	PLACE_NAMES	constant	private		How a message names the place.
+sym	crates/pass-tree-nodes/src/templates.rs	REFUSED_IN_EACH	constant	private		The slots no `each` template may write: `$included` is the body's own, never an element's.
 sym	crates/pass-tree-nodes/src/templates.rs	SLOTS_BY_PLACE	constant	private		The slots each place allows.
 sym	crates/pass-tree-nodes/src/templates.rs	SLOT_KINDS	constant	private		The kind of each slot that is not a plain value.
 sym	crates/pass-tree-nodes/src/templates.rs	TREE_NODES_RESPONSE_ROLES	constant	pub(crate)		The response roles of a paging style, each a slot of its templates.
 sym	crates/pass-tree-nodes/src/templates.rs	TreeNodesTemplatePlace	enum	pub(crate)		Where a template is written, which sets the slots it may use.
 sym	crates/pass-tree-nodes/src/templates.rs	TreeNodesTemplateSite	struct	pub(crate)		Where a template is read and who it belongs to, for its diagnostics.
+sym	crates/pass-tree-nodes/src/templates.rs	UNSUGGESTED	constant	private		The slots a fix message leaves out: they fit only a format that renders relationships.
 sym	crates/pass-tree-nodes/src/templates.rs	place_entry	function	private		
 sym	crates/pass-tree-nodes/src/templates.rs	slots_of	function	private		
 sym	crates/pass-tree-nodes/src/templates.rs	template_rule_of	function	private		The rule a template fault is reported under.

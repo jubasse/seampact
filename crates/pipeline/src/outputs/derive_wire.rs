@@ -2,8 +2,8 @@
 
 use seampact_diagnostics::InternalError;
 use seampact_ir::{
-    ApiWire, Cache, DerivedFrom, Idempotency, OperationMaturity, Param, Response, ResponseHeader,
-    UnknownKeys,
+    ApiWire, Cache, DerivedFrom, Idempotency, OperationInclude, OperationMaturity, Param, Response,
+    ResponseHeader, UnknownKeys,
 };
 
 use super::element_owner::{ElementList, check_params, check_response_headers, check_responses};
@@ -129,6 +129,8 @@ pub struct DeriveWireOperation {
     pub maturity: Option<OperationMaturity>,
     /// The `unknownKeys` of a body input that sets none, a default field.
     pub unknown_keys: Option<UnknownKeys>,
+    /// The `include` member.
+    pub include: Option<OperationInclude>,
 }
 
 /// What `derive.wire` writes: the api-wide wire conventions and, per operation in draft order, the
@@ -157,6 +159,7 @@ impl DeriveWireOutput {
         "operations[].cache",
         "operations[].maturity",
         "operations[].deadlineHeader",
+        "operations[].include",
     ];
 
     /// Moves the output into the draft.
@@ -222,6 +225,7 @@ impl DeriveWireOutput {
                 &site,
             )?;
             write_once_if_some(&mut operation.maturity, entry.maturity, "maturity", &site)?;
+            write_once_if_some(&mut operation.include, entry.include, "include", &site)?;
             write_unknown_keys(&mut operation.input, entry.unknown_keys, &site)?;
         }
 

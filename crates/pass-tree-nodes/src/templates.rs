@@ -24,6 +24,8 @@ pub(crate) enum TreeNodesTemplatePlace {
     Error,
     PagingBody,
     PagingMember,
+    Identifier,
+    Relationship,
 }
 
 /// The response roles of a paging style, each a slot of its templates.
@@ -88,6 +90,8 @@ const SLOTS_BY_PLACE: &[(TreeNodesTemplatePlace, &[&str])] = &[
             "id",
             "fields",
             "collection",
+            "relationships",
+            "included",
         ],
     ),
     (
@@ -117,7 +121,7 @@ const SLOTS_BY_PLACE: &[(TreeNodesTemplatePlace, &[&str])] = &[
     (
         TreeNodesTemplatePlace::Page,
         &[
-            "status", "self", "path", "payload", "meta", "resource", "items",
+            "status", "self", "path", "payload", "meta", "resource", "items", "included",
         ],
     ),
     (
@@ -129,6 +133,11 @@ const SLOTS_BY_PLACE: &[(TreeNodesTemplatePlace, &[&str])] = &[
     ),
     (TreeNodesTemplatePlace::PagingBody, PAGING_BODY_SLOTS),
     (TreeNodesTemplatePlace::PagingMember, PAGING),
+    (
+        TreeNodesTemplatePlace::Identifier,
+        &["collection", "id", "fields", "self"],
+    ),
+    (TreeNodesTemplatePlace::Relationship, &["linkage"]),
 ];
 
 /// A style's whole page body may write `$meta`, the format's meta fields; its meta members may not.
@@ -157,10 +166,24 @@ const PAGING_BODY_SLOTS: &[&str] = &[
     "nextSince",
     "complete",
     "meta",
+    "included",
 ];
 
 /// The slots an `each` template adds for its element.
-const EACH_SLOTS: &[&str] = &["item", "itemId", "itemFields", "itemSelf"];
+const EACH_SLOTS: &[&str] = &[
+    "item",
+    "itemId",
+    "itemFields",
+    "itemSelf",
+    "itemRelationships",
+    "itemCollection",
+];
+
+/// The slots no `each` template may write: `$included` is the body's own, never an element's.
+const REFUSED_IN_EACH: &[&str] = &["included"];
+
+/// The slots a fix message leaves out: they fit only a format that renders relationships.
+const UNSUGGESTED: &[&str] = &["included"];
 
 /// The kind of each slot that is not a plain value.
 const SLOT_KINDS: &[(&str, TemplateSlotKind)] = &[
@@ -171,6 +194,7 @@ const SLOT_KINDS: &[(&str, TemplateSlotKind)] = &[
     ("params", TemplateSlotKind::Object),
     ("fields", TemplateSlotKind::Object),
     ("itemFields", TemplateSlotKind::Object),
+    ("included", TemplateSlotKind::Array),
     ("items", TemplateSlotKind::Array),
     ("more", TemplateSlotKind::Flag),
     ("complete", TemplateSlotKind::Flag),
@@ -188,6 +212,8 @@ const PLACE_NAMES: &[(TreeNodesTemplatePlace, &str)] = &[
         TreeNodesTemplatePlace::PagingMember,
         "a paging style's meta, headers and links",
     ),
+    (TreeNodesTemplatePlace::Identifier, "identifier"),
+    (TreeNodesTemplatePlace::Relationship, "relationship"),
 ];
 
 /// Where a template is read and who it belongs to, for its diagnostics.
@@ -247,6 +273,8 @@ pub(crate) fn tree_nodes_template(
     let mut reading = TemplateSite {
         slots: &slots,
         each_slots: &each_slots,
+        refused_in_each: REFUSED_IN_EACH,
+        unsuggested: UNSUGGESTED,
         owner: &site.owner,
         place_name: place_entry(PLACE_NAMES, site.place)?,
         example_slot: "$payload",

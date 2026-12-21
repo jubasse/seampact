@@ -12,8 +12,8 @@ use seampact_json::JsonValue;
 use seampact_pass_tree_shared::{
     TREE_NODES_BATCH_OP, TREE_NODES_OPERATION_KIND, TreeNodesOperationName, tree_nodes_id_param,
     tree_nodes_idless_collection, tree_nodes_is_operation, tree_nodes_op_shorthand,
-    tree_nodes_operation_name, tree_nodes_singular_is_bare_id, tree_nodes_singular_owner,
-    tree_nodes_text,
+    tree_nodes_operation_name, tree_nodes_resource_node, tree_nodes_singular_is_bare_id,
+    tree_nodes_singular_owner, tree_nodes_text,
 };
 use seampact_pipeline::{DraftOperation, PassError, TreeNode, TreeNodeId, TreeNodeKind, TreeNodes};
 
@@ -36,6 +36,7 @@ use crate::paging::tree_nodes_paging;
 use crate::params::{blank_placeholders, tree_nodes_params, tree_nodes_unknown_query};
 use crate::pass::TreeNodesScope;
 use crate::paths::{tree_nodes_check_path_parts, tree_nodes_path};
+use crate::relationships::tree_nodes_relationships;
 use crate::relays::{TreeNodesRelayDeclaration, tree_nodes_relay_shape};
 use crate::responses::{tree_nodes_format, tree_nodes_responses};
 use crate::writes::{tree_nodes_concurrency, tree_nodes_owner};
@@ -94,6 +95,7 @@ pub(crate) fn tree_nodes_operations<'node, 'raw>(
     let raw = scope.context.raw;
     let conventions = *scope.context.conventions;
     let mut written: Vec<Written<'node, 'raw>> = Vec::new();
+    let mut resource_nodes: Vec<Option<TreeNodeId>> = Vec::new();
     let mut relay_declarations = Vec::new();
 
     for (node_id, node) in nodes.iter() {
@@ -121,8 +123,11 @@ pub(crate) fn tree_nodes_operations<'node, 'raw>(
             nodes,
             operation_id: name.id.clone(),
         };
-        let operation = if node.kind == TreeNodeKind::Relay {
-            relay_operation_of(&site, &name, prefixes, &mut relay_declarations, scope)?
+        let (operation, resource_node) = if node.kind == TreeNodeKind::Relay {
+            let operation =
+                relay_operation_of(&site, &name, prefixes, &mut relay_declarations, scope)?;
+
+            (operation, None)
         } else {
             operation_of(&site, &name, prefixes, scope)?
         };
@@ -133,9 +138,11 @@ pub(crate) fn tree_nodes_operations<'node, 'raw>(
         };
 
         scope.output.operations.push(operation);
+        resource_nodes.push(resource_node);
         written.push(Written { node, name, route });
     }
 
+    tree_nodes_relationships(nodes, &resource_nodes, scope)?;
     report_clashes(&written, scope)?;
     report_route_clashes(&written, scope)?;
     check_successors(scope)?;
@@ -238,10 +245,14 @@ fn operation_of(
     name: &TreeNodesOperationName,
     prefixes: &TreeNodesSurfacePrefixes,
     scope: &mut TreeNodesScope<'_, '_, '_>,
-) -> Result<DraftOperation, PassError> {
+) -> Result<(DraftOperation, Option<TreeNodeId>), PassError> {
     let node = site.node;
     let op = tree_nodes_op_shorthand(node);
-    let resource = resource_of(node, site.nodes, scope.context.raw.merged.get("schemas"))?;
+    let (resource_node, resource) =
+        match resource_of(node, site.nodes, scope.context.raw.merged.get("schemas"))? {
+            Some((resource_node, resource)) => (Some(resource_node), Some(resource)),
+            None => (None, None),
+        };
     let method = method_of(node, op.as_ref(), scope)?;
     let safe = method == SAFE_METHOD || op == Some(TREE_NODES_BATCH_OP);
     let writes_input = node.settings.contains_key("input");
@@ -272,7 +283,7 @@ fn operation_of(
     let shape = shape_of(site, input_schema, &params, scope)?;
     let lifecycle = lifecycle_of(site, scope)?;
 
-    Ok(with_lifecycle(
+    let operation = with_lifecycle(
         DraftOperation {
             kind: Some(TREE_NODES_OPERATION_KIND),
             id: Some(OperationId::new(name.id.clone())),
@@ -290,7 +301,9 @@ fn operation_of(
             ..with_shape(DraftOperation::default(), shape)
         },
         lifecycle,
-    ))
+    );
+
+    Ok((operation, resource_node))
 }
 
 // A relay route's method, path, params, input and shape are copied from the operation it relays; a refused target
@@ -518,54 +531,44 @@ fn is_method_text(method: &HttpMethod, written: &JsonValue) -> bool {
 
 // The collection or single an operation belongs to (its nearest one), with the member id parameter when the
 // operation sits on the member scope, and the item property holding the id: `idProperty`, else the id parameter.
+// The node of the resource comes with it, for the relationships written on it afterwards.
 fn resource_of(
     node: &TreeNode<'_>,
     nodes: &TreeNodes<'_>,
     schemas: Option<&JsonValue>,
-) -> Result<Option<OperationResource>, PassError> {
-    let mut on_member = false;
-    let mut at = node.parent;
+) -> Result<Option<(TreeNodeId, OperationResource)>, PassError> {
+    let Some(found) = tree_nodes_resource_node(nodes, node)? else {
+        return Ok(None);
+    };
+    let current = found.node;
+    let resource_type = tree_nodes_text(current, "resourceType").unwrap_or(&current.name);
 
-    while let Some(at_id) = at {
-        let current = nodes.get(at_id)?;
-
-        if current.kind == TreeNodeKind::Scope {
-            on_member = current.name == "member";
-        }
-
-        if !matches!(
-            current.kind,
-            TreeNodeKind::Collection | TreeNodeKind::Single
-        ) {
-            at = current.parent;
-            continue;
-        }
-
-        let resource_type = tree_nodes_text(current, "resourceType").unwrap_or(&current.name);
-
-        if current.kind == TreeNodeKind::Single {
-            return Ok(Some(OperationResource {
+    if current.kind == TreeNodeKind::Single {
+        return Ok(Some((
+            found.id,
+            OperationResource {
                 r#type: resource_type.to_owned(),
                 id_param: None,
                 id_property: None,
                 relationships: None,
-            }));
-        }
-
-        let id_param = tree_nodes_id_param(current, schemas);
-        let id_property = tree_nodes_text(current, "idProperty")
-            .map(str::to_owned)
-            .or_else(|| id_param.clone());
-
-        return Ok(Some(OperationResource {
-            r#type: resource_type.to_owned(),
-            id_param: if on_member { id_param } else { None },
-            id_property,
-            relationships: None,
-        }));
+            },
+        )));
     }
 
-    Ok(None)
+    let id_param = tree_nodes_id_param(current, schemas);
+    let id_property = tree_nodes_text(current, "idProperty")
+        .map(str::to_owned)
+        .or_else(|| id_param.clone());
+
+    Ok(Some((
+        found.id,
+        OperationResource {
+            r#type: resource_type.to_owned(),
+            id_param: if found.on_member { id_param } else { None },
+            id_property,
+            relationships: None,
+        },
+    )))
 }
 
 // A collection whose id parameter is `id` and sets no `singular` names its member operations `getId`, `createId`.

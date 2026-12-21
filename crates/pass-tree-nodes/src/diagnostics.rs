@@ -83,6 +83,9 @@ pub(crate) enum TreeNodesRule {
     RelayName,
     RelayUnknown,
     RelayDeclaration,
+    RelationshipTarget,
+    RelationshipField,
+    FormatRelationships,
 }
 
 impl TreeNodesRule {
@@ -163,11 +166,17 @@ impl TreeNodesRule {
             Self::RelayName => "seampact/tree/relay-name",
             Self::RelayUnknown => "seampact/tree/relay-unknown",
             Self::RelayDeclaration => "seampact/tree/relay-declaration",
+            Self::RelationshipTarget => "seampact/tree/relationship-target",
+            Self::RelationshipField => "seampact/tree/relationship-field",
+            Self::FormatRelationships => "seampact/tree/format-relationships",
         })
     }
 }
 
 /// Every rule id the half reports, read by the oracle's rule id registry.
+///
+/// The relationship rules are left out: the rule coverage file the registry is held against lists the
+/// rules of the TypeScript compiler, which has no relationships.
 pub const RULE_IDS: &[RuleId] = &[
     TreeNodesRule::CollectionSingular.rule_id(),
     TreeNodesRule::CollectionId.rule_id(),

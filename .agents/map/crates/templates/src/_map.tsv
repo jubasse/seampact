@@ -6,7 +6,7 @@ sym	crates/templates/src/checks.rs	SlotStand	enum	pub(crate)		Where a slot stand
 sym	crates/templates/src/checks.rs	StandRule	struct	private		
 sym	crates/templates/src/checks.rs	check_slot	function	pub(crate)		
 sym	crates/templates/src/checks.rs	check_stand	function	pub(crate)		ADR 0002 section 13: a slot stands where its kind fits; a `payload` slot is checked per operation by the caller.
-sym	crates/templates/src/checks.rs	readable_slots	function	private		The slots a reading may write: its place's, and inside `$as` the element's too.
+sym	crates/templates/src/checks.rs	readable_slots	function	private		The slots a reading may write: its place's, and inside `$as` the element's too, except the ones the place keeps out of `$as`.
 sym	crates/templates/src/checks.rs	refuse_keyed	function	pub(crate)		Reports a fault of the keyed `$each` and answers `None`, the template that is refused.
 sym	crates/templates/src/checks.rs	refuse_syntax	function	pub(crate)		Reports a syntax fault and answers `None`, the template that is refused.
 sym	crates/templates/src/checks.rs	slot_of	function	private		

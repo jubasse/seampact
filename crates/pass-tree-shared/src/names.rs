@@ -13,7 +13,7 @@ use seampact_js::{FiniteNumber, js_key_order};
 use seampact_json::JsonValue;
 use seampact_naming::{NamingError, OperationIdCase, operation_id, split_name};
 use seampact_pipeline::{
-    ResolvedConventions, TreeNode, TreeNodeKind, TreeNodes, pipeline_tree_nodes,
+    ResolvedConventions, TreeNode, TreeNodeId, TreeNodeKind, TreeNodes, pipeline_tree_nodes,
 };
 
 use crate::raw::{tree_nodes_member, tree_nodes_setting, tree_nodes_text};
@@ -162,6 +162,54 @@ pub fn tree_nodes_op_owner<'nodes, 'raw>(
         .parent
         .map(|owner_id| nodes.get(owner_id))
         .transpose()
+}
+
+/// The collection or single an operation belongs to (its nearest one), and whether the operation sits on its
+/// member scope.
+#[derive(Debug, Clone, Copy)]
+pub struct TreeNodesResourceNode<'nodes, 'raw> {
+    /// The id of the collection or single node.
+    pub id: TreeNodeId,
+    /// The collection or single node.
+    pub node: &'nodes TreeNode<'raw>,
+    /// Whether the operation is below the member scope of the collection.
+    pub on_member: bool,
+}
+
+/// The nearest collection or single above `node`, with whether `node` sits on its member scope.
+///
+/// # Errors
+///
+/// An [`InternalError`] for a node of another list.
+pub fn tree_nodes_resource_node<'nodes, 'raw>(
+    nodes: &'nodes TreeNodes<'raw>,
+    node: &TreeNode<'raw>,
+) -> Result<Option<TreeNodesResourceNode<'nodes, 'raw>>, InternalError> {
+    let mut on_member = false;
+    let mut at = node.parent;
+
+    while let Some(at_id) = at {
+        let current = nodes.get(at_id)?;
+
+        if current.kind == TreeNodeKind::Scope {
+            on_member = current.name == MEMBER_SCOPE;
+        }
+
+        if matches!(
+            current.kind,
+            TreeNodeKind::Collection | TreeNodeKind::Single
+        ) {
+            return Ok(Some(TreeNodesResourceNode {
+                id: at_id,
+                node: current,
+                on_member,
+            }));
+        }
+
+        at = current.parent;
+    }
+
+    Ok(None)
 }
 
 /// The nearest collection without `id` whose member scope holds the operation node.

@@ -18,6 +18,7 @@ mod pagings;
 mod params;
 mod pass;
 mod paths;
+mod relationships;
 mod relays;
 mod responses;
 mod settings;

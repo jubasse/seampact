@@ -20,6 +20,7 @@ sym	crates/pass-tree-shared/src/names.rs	TREE_NODES_DELETE_OP	constant	pub		The 
 sym	crates/pass-tree-shared/src/names.rs	TREE_NODES_LIST_OP	constant	pub		The `list` op shorthand.
 sym	crates/pass-tree-shared/src/names.rs	TreeNodesOperationName	struct	pub		The id and the name of one operation.
 sym	crates/pass-tree-shared/src/names.rs	TreeNodesRawSchemas	typedef	pub		The declared schemas of the merged raw tree (`raw.merged.schemas`), which a fields map may name.
+sym	crates/pass-tree-shared/src/names.rs	TreeNodesResourceNode	struct	pub		The collection or single an operation belongs to (its nearest one), and whether the operation sits on its member scope.
 sym	crates/pass-tree-shared/src/names.rs	Words	struct	private		
 sym	crates/pass-tree-shared/src/names.rs	convention_text	function	private		
 sym	crates/pass-tree-shared/src/names.rs	declares_id	function	private		Whether a collection writes `id`, as a fields map or a schema name.
@@ -37,6 +38,7 @@ sym	crates/pass-tree-shared/src/names.rs	tree_nodes_op_owner	function	pub		The c
 sym	crates/pass-tree-shared/src/names.rs	tree_nodes_op_shorthand	function	pub		The shorthand of an `ops` entry; `None` for any other node.
 sym	crates/pass-tree-shared/src/names.rs	tree_nodes_operation_name	function	pub		The id and name of one operation node.
 sym	crates/pass-tree-shared/src/names.rs	tree_nodes_operation_names	function	pub		The id and the name of every operation of the api, keyed by the JSON Pointer of its node in the merged raw tree: the route, the relay rou...
+sym	crates/pass-tree-shared/src/names.rs	tree_nodes_resource_node	function	pub		The nearest collection or single above `node`, with whether `node` sits on its member scope.
 sym	crates/pass-tree-shared/src/names.rs	tree_nodes_singular_is_bare_id	function	pub		Whether the singular of a collection is the bare id parameter `id`, which reads `getId` in an operation id.
 sym	crates/pass-tree-shared/src/names.rs	tree_nodes_singular_owner	function	pub		The collection whose singular names an operation node: the collection of a member-scope route or of an op that reads one record.
 sym	crates/pass-tree-shared/src/names.rs	words_of	function	private		The verb and noun words of an operation node, before the order is applied; `None` when the noun is the singular of a collection that give...
