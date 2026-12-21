@@ -195,7 +195,7 @@ class CreateTaskErrors:
 type CreateTaskResult = CreateTaskResponse201 | CreateTaskErrors
 
 
-class InternalWritesEndpoints(_typing.Protocol):
+class TasksEndpoints(_typing.Protocol):
     """The handlers of these operations: each returns a declared success or error, or raises one."""
 
     def create_task(self, request: CreateTaskRequest, /) -> CreateTaskResult | _abc.Awaitable[CreateTaskResult]: ...

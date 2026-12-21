@@ -79,18 +79,13 @@ class TasksServiceWritesView(_drf_runtime.ContractView):
         return contract_exception_handler
 
 
-def _internal_writes_handlers(request: _http.HttpRequest) -> _operations.InternalWritesEndpoints:
-    built = _django_runtime.built_handlers("tasksServiceWrites", "internal_writes", request)
+def _tasks_handlers(request: _http.HttpRequest) -> _operations.TasksEndpoints:
+    built = _django_runtime.built_handlers("tasksServiceWrites", "tasks", request)
 
-    if isinstance(built, _operations.InternalWritesEndpoints):
+    if isinstance(built, _operations.TasksEndpoints):
         return built
 
-    raise _django_runtime.HandlersMismatchError(
-        "tasksServiceWrites",
-        "internal_writes",
-        "InternalWritesEndpoints",
-        built,
-    )
+    raise _django_runtime.HandlersMismatchError("tasksServiceWrites", "tasks", "TasksEndpoints", built)
 
 
 class CreateTaskView(TasksServiceWritesView):
@@ -103,4 +98,4 @@ class CreateTaskView(TasksServiceWritesView):
             principal=admission.principal(_schemas.ServicePrincipal),
         )
 
-        return admission.reply(_internal_writes_handlers(request).create_task(contract_request))
+        return admission.reply(_tasks_handlers(request).create_task(contract_request))

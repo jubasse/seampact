@@ -7,7 +7,7 @@
     },
     {
       "path": "contract.py",
-      "sha256": "c71ec8bb8125f3e6179a43c63276bb581a5dde3ff3476d20ed6ef1819b108f20"
+      "sha256": "5cb1db2b4b9eb6339ae093e6928482a7c807dd0c96dd6f922a9479fb271f7750"
     },
     {
       "path": "django.py",
@@ -15,11 +15,11 @@
     },
     {
       "path": "ninja.py",
-      "sha256": "caad55621b612eb64c75c04888f741469fd2c1b8af2f428e0c6848498e5d9864"
+      "sha256": "e621957e6beb287e265ed390e7010dbda6652c0884e0760655abf5cd03958ad5"
     },
     {
       "path": "operations.py",
-      "sha256": "8f666724120eccaa915ccd895fb319743154f57ac15211cc9684cfe5bc67ff71"
+      "sha256": "40addd53cf8e1c6a26a3f09ea3d7ab3a98ca6b54e695113afc73c6ea15e2d5bb"
     },
     {
       "path": "routes.py",

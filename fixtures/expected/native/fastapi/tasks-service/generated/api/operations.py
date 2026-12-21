@@ -158,7 +158,7 @@ class GetTaskErrors:
 type GetTaskResult = GetTaskResponse200 | GetTaskErrors
 
 
-class InternalEndpoints(_typing.Protocol):
+class TasksEndpoints(_typing.Protocol):
     """The handlers of these operations: each returns a declared success or error, or raises one."""
 
     def get_task(self, request: GetTaskRequest, /) -> GetTaskResult | _abc.Awaitable[GetTaskResult]: ...

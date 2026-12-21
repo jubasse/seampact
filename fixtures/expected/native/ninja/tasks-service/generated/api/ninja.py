@@ -17,8 +17,8 @@ from .operations import (
     GetTaskRequest,
     GetTaskResponse200,
     GetTaskResult,
-    InternalEndpoints,
     ServiceCredentials,
+    TasksEndpoints,
     TasksServiceContractError,
 )
 
@@ -49,14 +49,14 @@ PLACEMENT: _typing.Final = _runtime.ApiPlacement(
 class TasksServiceHandlerFactories:
     """Builds each endpoints protocol's handlers from the HttpRequest; None fails the boot."""
 
-    internal: _runtime.Factory[InternalEndpoints] | None
+    tasks: _runtime.Factory[TasksEndpoints] | None
 
 
 class TasksServiceUnexpectedErrorListener(_hooks.UnexpectedErrorListener, _typing.Protocol):
     """Hears of each failure api 'tasksService' answers with its 500."""
 
 
-def _call_get_task(endpoints: InternalEndpoints, request: GetTaskRequest) -> GetTaskResult:
+def _call_get_task(endpoints: TasksEndpoints, request: GetTaskRequest) -> GetTaskResult:
     result = endpoints.get_task(request)
 
     if isinstance(result, _abc.Awaitable):
@@ -109,7 +109,7 @@ def bind_tasks_service(
         binding,
         "getTask",
         _view_get_task,
-        handlers.internal,
+        handlers.tasks,
         _call_get_task,
         _runtime.OperationTypes(request=GetTaskRequest, responses=((200, GetTaskResponse200),), errors=GetTaskErrors),
     )

@@ -7,15 +7,15 @@
     },
     {
       "path": "contract.py",
-      "sha256": "2f553e6e954363acfbe3e7b906c05cc04b50afd7426f9d0c15f1261dcf7a74a2"
+      "sha256": "db4c3eb8193ce1d7e0482ed689806cdf03ef3cdd6fa4293d0448bd83884ba9c9"
     },
     {
       "path": "fastapi.py",
-      "sha256": "8d7ab0ca74bb41a891d6b32897ca25d459e0418d1154676d00be1ffb5b1a1bac"
+      "sha256": "cac498a900983e257c8efacad185bd0c91fd928133b75c9cf790ea5120dcd89c"
     },
     {
       "path": "operations.py",
-      "sha256": "e802e978fcd355b7fe9f46a1ee0460f13f081c49cedb14cd4c602157bb8c63c1"
+      "sha256": "8b342e0fea2ab0499959da982b8b58c175c030933a694c33b0c17d5149228bc0"
     },
     {
       "path": "routes.py",

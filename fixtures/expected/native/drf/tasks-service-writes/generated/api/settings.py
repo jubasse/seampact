@@ -8,7 +8,7 @@ import typing as _typing
 class TasksServiceWritesHandlerSettings(_typing.TypedDict):
     """The dotted path of each handler factory, which builds the handlers from the HttpRequest."""
 
-    internal_writes: str
+    tasks: str
 
 
 class TasksServiceWritesOperationSettings(_typing.TypedDict, total=False):

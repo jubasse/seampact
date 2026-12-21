@@ -1368,6 +1368,10 @@ CONTRACT: _typing.Final = _contract.ApiContract(
                     "role": "operation",
                 },
                 "surface": "internalWrites",
+                "resource": {
+                    "type": "tasks",
+                    "idProperty": "taskId",
+                },
                 "features": [],
                 "method": "post",
                 "path": "/internal-writes/v1/channels/{channelId}/tasks",

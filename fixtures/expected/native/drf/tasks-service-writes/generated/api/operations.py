@@ -209,7 +209,7 @@ class ServiceCredentials:
 
 
 @_typing.runtime_checkable
-class InternalWritesEndpoints(_typing.Protocol):
-    """The handlers of 'internal_writes'; a factory builds them per request."""
+class TasksEndpoints(_typing.Protocol):
+    """The handlers of 'tasks'; a factory builds them per request."""
 
     def create_task(self, request: CreateTaskRequest) -> CreateTaskResult: ...
