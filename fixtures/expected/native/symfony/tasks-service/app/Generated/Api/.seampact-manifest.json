@@ -50,10 +50,6 @@
       "sha256": "d2151703624a5fcba22ff0e429c72bffb697d0edaa84e2fb95dc370d8c4e8af6"
     },
     {
-      "path": "InternalEndpoints.php",
-      "sha256": "267e5257488740cf223b8740b712934707e0ea9a842a072f9d05dc3db3a10eb9"
-    },
-    {
       "path": "Schemas/ApiForbiddenParams.php",
       "sha256": "55fc63450335d978c170ed8b83cbb6759b7f9d89779cc240a1736a54d25017b5"
     },
@@ -127,11 +123,11 @@
     },
     {
       "path": "Symfony/TasksServiceContract.php",
-      "sha256": "8ae942154b1fd7acc3cafbddc996ce6c2de0c0e022fc0ff389974c58a836f656"
+      "sha256": "0deb29b36c7bfe5fae5f2ddb25d9a2d293d348daa7fd7a26b74735076309b110"
     },
     {
       "path": "Symfony/TasksServiceControllerPass.php",
-      "sha256": "63f7e983b2c0fd28cc4bdf9659e4095c25cfa7ac7fa917205813962ac25f7d1b"
+      "sha256": "1dc6c2736e7fdff1af786c3dbfbf72a4aafe9eb44273a0125c66a66d2acfd04b"
     },
     {
       "path": "Symfony/TasksServiceInputResolver.php",
@@ -143,7 +139,7 @@
     },
     {
       "path": "Symfony/TasksServiceRouteLoader.php",
-      "sha256": "aa03dc729a62bacecb9b6cfd38d47c46e4dd756c84ed8191f5a02edcf958644b"
+      "sha256": "53625f0edb22c17428cbca2dccb00f43a370971e6a313e47469a4e44d03ced69"
     },
     {
       "path": "Symfony/TasksServiceRouteNames.php",
@@ -164,6 +160,10 @@
     {
       "path": "Symfony/UnexpectedErrorListener.php",
       "sha256": "b5b5389682eded95d17c654866f4620ea2b99da2c7de42e75eed7c0aecc1efa4"
+    },
+    {
+      "path": "TasksEndpoints.php",
+      "sha256": "b2b6f64d7d596d0154705eaf6d79b922afc616f52f353b5d4260e2c29862985f"
     },
     {
       "path": "TasksServiceContractException.php",

@@ -5,7 +5,7 @@ declare(strict_types=1);
 
 namespace App\Generated\Api\Symfony;
 
-use App\Generated\Api\InternalWritesEndpoints;
+use App\Generated\Api\TasksEndpoints;
 use Symfony\Component\Config\Loader\Loader;
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
 use Symfony\Component\Routing\Route;
@@ -42,7 +42,7 @@ final class TasksServiceWritesRouteLoader extends Loader
             'method' => 'POST',
             'path' => '/internal-writes/v1/channels/{channelId}/tasks',
             'name' => 'seampact.tasksServiceWrites.createTask',
-            'controller' => [InternalWritesEndpoints::class, 'createTask'],
+            'controller' => [TasksEndpoints::class, 'createTask'],
         ],
     ];
 

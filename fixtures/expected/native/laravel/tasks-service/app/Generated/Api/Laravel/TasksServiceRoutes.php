@@ -5,7 +5,7 @@ declare(strict_types=1);
 
 namespace App\Generated\Api\Laravel;
 
-use App\Generated\Api\InternalEndpoints;
+use App\Generated\Api\TasksEndpoints;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Support\Facades\Route;
 use Seampact\Laravel\Runtime\KindMiddleware;
@@ -36,7 +36,7 @@ final class TasksServiceRoutes
             'name' => 'seampact.tasksService.getTask',
             'access' => 'identity',
             'cookieless' => true,
-            'action' => [InternalEndpoints::class, 'getTask'],
+            'action' => [TasksEndpoints::class, 'getTask'],
         ],
     ];
 

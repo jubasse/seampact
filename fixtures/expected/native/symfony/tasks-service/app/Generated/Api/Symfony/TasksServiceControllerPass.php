@@ -5,7 +5,7 @@ declare(strict_types=1);
 
 namespace App\Generated\Api\Symfony;
 
-use App\Generated\Api\InternalEndpoints;
+use App\Generated\Api\TasksEndpoints;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 
@@ -16,7 +16,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 final class TasksServiceControllerPass implements CompilerPassInterface
 {
     public const PRIORITY = 1;
-    private const ENDPOINTS = [InternalEndpoints::class];
+    private const ENDPOINTS = [TasksEndpoints::class];
 
     public function process(ContainerBuilder $container): void
     {

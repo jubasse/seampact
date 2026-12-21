@@ -19,7 +19,7 @@ use ApiPlatform\Metadata\Post;
             uriTemplate: '/internal-writes/v1/channels/{channelId}/tasks',
             name: 'seampact.tasksServiceWrites.createTask',
             defaults: ['_seampact_operation' => 'createTask'],
-            uriVariables: ['channelId' => new Link(parameterName: 'channelId', fromClass: InternalWritesResource::class, identifiers: [])],
+            uriVariables: ['channelId' => new Link(parameterName: 'channelId', fromClass: TasksResource::class, identifiers: [])],
             read: false,
             write: true,
             contentNegotiation: false,
@@ -30,6 +30,6 @@ use ApiPlatform\Metadata\Post;
         ),
     ],
 )]
-final class InternalWritesResource
+final class TasksResource
 {
 }

@@ -747,6 +747,7 @@ final class TasksServiceWritesContract
                 'id' => 'createTask',
                 'name' => ['segments' => ['create', 'task'], 'role' => 'operation'],
                 'surface' => 'internalWrites',
+                'resource' => ['type' => 'tasks', 'idProperty' => 'taskId'],
                 'features' => [],
                 'method' => 'post',
                 'path' => '/internal-writes/v1/channels/{channelId}/tasks',

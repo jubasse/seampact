@@ -9,7 +9,7 @@ namespace App\Generated\Api;
  * The handlers a controller service implements, each method marked with the SeampactOperation
  * attribute of its operation; each returns a declared success or error, or throws a declared error.
  */
-interface InternalWritesEndpoints
+interface TasksEndpoints
 {
     /**
      * Operation 'createTask'.

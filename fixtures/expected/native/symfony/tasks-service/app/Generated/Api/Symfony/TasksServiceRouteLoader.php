@@ -5,7 +5,7 @@ declare(strict_types=1);
 
 namespace App\Generated\Api\Symfony;
 
-use App\Generated\Api\InternalEndpoints;
+use App\Generated\Api\TasksEndpoints;
 use Symfony\Component\Config\Loader\Loader;
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
 use Symfony\Component\Routing\Route;
@@ -42,7 +42,7 @@ final class TasksServiceRouteLoader extends Loader
             'method' => 'GET',
             'path' => '/internal/v1/channels/{channelId}/tasks/{taskId}',
             'name' => 'seampact.tasksService.getTask',
-            'controller' => [InternalEndpoints::class, 'getTask'],
+            'controller' => [TasksEndpoints::class, 'getTask'],
         ],
     ];
 

@@ -5,7 +5,7 @@ declare(strict_types=1);
 
 namespace App\Generated\Api\Laravel;
 
-use App\Generated\Api\InternalWritesEndpoints;
+use App\Generated\Api\TasksEndpoints;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Support\Facades\Route;
 use Seampact\Laravel\Runtime\KindMiddleware;
@@ -36,7 +36,7 @@ final class TasksServiceWritesRoutes
             'name' => 'seampact.tasksServiceWrites.createTask',
             'access' => 'identity',
             'cookieless' => true,
-            'action' => [InternalWritesEndpoints::class, 'createTask'],
+            'action' => [TasksEndpoints::class, 'createTask'],
         ],
     ];
 
