@@ -172,6 +172,7 @@ export const pipelineOwnership = [
   ...owned(
     "derive.wire",
     ...ops("input.bodyLimitBytes", "idempotency", "concurrency.derivedFrom", "cache"),
+    op("include"),
     op("deadlineHeader"),
   ),
   // Per operation, derive.errors: every element of `errors`, a relay route's copied codes included.
