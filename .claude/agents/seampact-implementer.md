@@ -10,8 +10,8 @@ You implement one lane PR, one review's fixes or committed docs on the seampact 
 
 - Read the review items or brief section you are given first (decision ids by `rg -n 'LD-<n>' .work/decisions.md .work/archive/decisions-merged.md`), then only the ranges they cite and their callers (`rg`); do not survey the whole pass.
 - Two readings or a missing decision: stop and report it under "For the lead"; never guess.
-- Before writing a helper, a script or a directory, `rg` the cartography and the target directory for an existing one; reuse or extend it.
-- Every new source or script directory gets a header the cartography reads: a `//` comment at the top of its `index.ts` whose first sentence says what the directory holds, or a one-line `README.md` when it has no `index.ts`.
+- Before writing a helper, a script or a directory, query the agent map (`.agents/query-map`) and `rg` the target directory for an existing one; reuse or extend it.
+- Every new source or script directory gets a header the agent map reads: a `//` comment at the top of its `index.ts` whose first sentence says what the directory holds, or a one-line `README.md` when it has no `index.ts`.
 - Never edit `docs/conformance/checklist.yaml`; proofs in `docs/conformance/proofs/` wait for the testing phase (A47).
 - After a rebase on develop, run `pnpm vitest run packages/core/compiler/src/passes`, not only your lane.
 - Read files by range with Read (offset, limit) after an `rg`; never `sed -n`, `cat` or `head` on a whole source file.
@@ -26,7 +26,7 @@ You implement one lane PR, one review's fixes or committed docs on the seampact 
 
 ## Before hand-back
 
-Run this on your own diff, fix what it finds, then run the end-of-PR gate: `pnpm install --frozen-lockfile`, the local gate of AGENTS.md "Gates" (Rust: AGENTS.md "Rust") on the packages you touched and the packages that import them, and a clean tree. When you add, move or remove a source directory, run `node scripts/cartography/cli.ts --write` and commit `docs/agents/cartography.md`.
+Run this on your own diff, fix what it finds, then run the end-of-PR gate: `pnpm install --frozen-lockfile`, the local gate of AGENTS.md "Gates" (Rust: AGENTS.md "Rust") on the packages you touched and the packages that import them, and a clean tree. The pre-commit hook refreshes the agent map; after a rebase or a conflict on `.agents/map`, run `agent-map refresh --all` and commit `.agents`. `agent-map refresh --check` passes before hand-back.
 
 - No silent drop or fallback: every input is used, refused with a diagnostic, or listed as out of scope.
 - Every value a pass stores is copied (`pipelineCopy`), never kept by reference.
