@@ -3,8 +3,8 @@
 //! an id collision and checked against the strict IR schema, and its side table.
 
 use seampact_diagnostics::InternalError;
-use seampact_ir::{ContractIr, SourceMap};
-use seampact_json::JsonValue;
+use seampact_ir::{ContractIr, Feature, SourceMap};
+use seampact_json::{JsonObject, JsonValue};
 use seampact_pipeline::DraftIr;
 
 use crate::canonical_order::finalize_canonical_order;
@@ -35,27 +35,41 @@ fn number(value: i64) -> Result<JsonValue, InternalError> {
         .ok_or_else(|| InternalError::new("an IR version is no JSON number"))
 }
 
-// The operations with their `features`, and the top-level members finalize writes.
-fn write_members(ir: &mut JsonValue) -> Result<(), InternalError> {
-    let JsonValue::Object(root) = ir else {
-        return Err(InternalError::new("the draft is no JSON object"));
+// The features each operation of the draft uses, in operation order.
+fn operation_features_of(root: &JsonObject) -> Result<Vec<Vec<Feature>>, InternalError> {
+    let Some(JsonValue::Array(operations)) = root.get("operations") else {
+        return Ok(Vec::new());
     };
-    let mut operation_features = Vec::new();
 
-    if let Some(JsonValue::Array(operations)) = root.get_mut("operations") {
-        for operation in operations {
+    operations
+        .iter()
+        .map(|operation| {
             let JsonValue::Object(members) = operation else {
                 return Err(InternalError::new(
                     "an operation of the draft is no JSON object",
                 ));
             };
-            let features = finalize_operation_features(members, FEATURE_TABLE);
 
-            members.insert(
-                "features".to_owned(),
-                strings(features.iter().map(|feature| feature.as_str().to_owned())),
-            );
-            operation_features.push(features);
+            Ok(finalize_operation_features(members, root, FEATURE_TABLE))
+        })
+        .collect()
+}
+
+// The operations with their `features`, and the top-level members finalize writes.
+fn write_members(ir: &mut JsonValue) -> Result<(), InternalError> {
+    let JsonValue::Object(root) = ir else {
+        return Err(InternalError::new("the draft is no JSON object"));
+    };
+    let operation_features = operation_features_of(root)?;
+
+    if let Some(JsonValue::Array(operations)) = root.get_mut("operations") {
+        for (operation, features) in operations.iter_mut().zip(&operation_features) {
+            if let JsonValue::Object(members) = operation {
+                members.insert(
+                    "features".to_owned(),
+                    strings(features.iter().map(|feature| feature.as_str().to_owned())),
+                );
+            }
         }
     }
 

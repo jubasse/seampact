@@ -5,7 +5,9 @@
 use std::collections::HashMap;
 
 use seampact_diagnostics::RelatedLocation;
-use seampact_ir::{Direction, OpShorthand, Origin, Relationship, RelationshipTarget, TypeUse};
+use seampact_ir::{
+    Direction, HttpMethod, OpShorthand, Origin, Relationship, RelationshipTarget, TypeUse,
+};
 use seampact_js::cmp_utf16;
 use seampact_json::JsonValue;
 use seampact_pass_tree_shared::{
@@ -19,6 +21,7 @@ use crate::diagnostics::{
     TreeNodesDiagnosticOptions, TreeNodesRule, tree_nodes_error, tree_nodes_node_origin,
 };
 use crate::pass::TreeNodesScope;
+use crate::relays::tree_nodes_relayed_route;
 
 /// What a relationship says where it is written.
 struct Written<'raw> {
@@ -438,6 +441,44 @@ fn relationship_of(
     }))
 }
 
+// A relay route's relationships still hold the member paths of the api they come from. A path stays only when this
+// api relays that member get, and becomes the path of the relay route.
+fn rewrite_relayed_member_paths(scope: &mut TreeNodesScope<'_, '_, '_>) {
+    let relayed_gets: Vec<(String, String, String)> = scope
+        .output
+        .operations
+        .iter()
+        .filter_map(|operation| {
+            let relays = operation.relays.as_ref()?;
+            let (method, relayed_path) = tree_nodes_relayed_route(relays, scope)?;
+
+            (method == HttpMethod::Get)
+                .then(|| Some((relays.api.clone(), relayed_path, operation.path.clone()?)))
+                .flatten()
+        })
+        .collect();
+
+    for operation in &mut scope.output.operations {
+        let Some(api) = operation.relays.as_ref().map(|relays| relays.api.clone()) else {
+            continue;
+        };
+        let relationships = operation
+            .resource
+            .as_mut()
+            .and_then(|resource| resource.relationships.as_mut());
+
+        for relationship in relationships.into_iter().flatten() {
+            relationship.target.member_path =
+                relationship.target.member_path.take().and_then(|relayed| {
+                    relayed_gets
+                        .iter()
+                        .find(|(gets_api, path, _)| *gets_api == api && *path == relayed)
+                        .map(|(_, _, own_path)| own_path.clone())
+                });
+        }
+    }
+}
+
 /// Resolves the relationships of every collection and single, reports the refused ones, and writes the rest on the
 /// resource of each operation, whose node is `resource_nodes[index]`.
 ///
@@ -475,6 +516,8 @@ pub(crate) fn tree_nodes_relationships(
             resource.relationships = Some(relationships.clone());
         }
     }
+
+    rewrite_relayed_member_paths(scope);
 
     Ok(())
 }

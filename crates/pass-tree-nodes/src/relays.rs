@@ -10,8 +10,8 @@ use seampact_diagnostics::{
 use seampact_ir::{
     ContractIr, DerivationId, DerivedFrom, FormatId, HttpMethod, ImportedIr, IrClosedCheck,
     IrClosedDeclaration, IrMap, Operation, OperationId, OperationRef, OperationResource, Origin,
-    Paging, PagingId, PagingStyle, Param, Params, Response, ResponseHeader, SortKey, SurfaceId,
-    ValueSource, WireFormat, check_ir_closed_declaration, derivation_ids,
+    Paging, PagingId, PagingStyle, Param, Params, Relationship, Response, ResponseHeader, SortKey,
+    SurfaceId, ValueSource, WireFormat, check_ir_closed_declaration, derivation_ids,
 };
 use seampact_json::JsonValue;
 use seampact_pass_tree_shared::{
@@ -273,7 +273,7 @@ pub(crate) fn tree_nodes_relay_shape<'node, 'raw>(
         paging,
         concurrency,
         format: operation.format().cloned(),
-        resource: operation.resource().cloned(),
+        resource: copied_resource(operation.resource(), &source.api),
         relays: Some(OperationRef {
             kind: TREE_NODES_OPERATION_KIND,
             api: source.api.clone(),
@@ -520,6 +520,49 @@ fn stamped<Element: RelayCopied>(element: &Element, stamp: &RelayStamp) -> Eleme
     );
 
     copied
+}
+
+// The resource the relayed operation renders, with its relationships stamped as copied. A target's member path is
+// still the other api's: the relationships step rewrites it once every route of this api is written.
+fn copied_resource(resource: Option<&OperationResource>, api: &str) -> Option<OperationResource> {
+    let resource = resource?;
+    let relationships = resource.relationships.as_ref().map(|relationships| {
+        relationships
+            .iter()
+            .map(|relationship| Relationship {
+                origin: tree_nodes_relay_origin(&relationship.origin, api),
+                ..relationship.clone()
+            })
+            .collect()
+    });
+
+    Some(OperationResource {
+        relationships,
+        ..resource.clone()
+    })
+}
+
+/// The method and path of the operation `relays` names, in the api that declares it.
+pub(crate) fn tree_nodes_relayed_route(
+    relays: &OperationRef,
+    scope: &TreeNodesScope<'_, '_, '_>,
+) -> Option<(HttpMethod, String)> {
+    let api = relays.api.as_str();
+
+    if let Some(relayed) = scope.context.relayed(api) {
+        let found = relayed.operations.iter().find(|candidate| {
+            candidate.kind.as_ref() == Some(&TREE_NODES_OPERATION_KIND)
+                && candidate.id.as_ref() == Some(&relays.id)
+        })?;
+
+        return found.method.clone().zip(found.path.clone());
+    }
+
+    let imported = scope.context.imported_ir(api)?.contract();
+    let index = imported_operation_index(imported, relays.id.as_str())?;
+    let found = imported.operations.get(index)?;
+
+    Some((found.method.clone(), found.path.clone()))
 }
 
 fn is_copied(derived_from: Option<&DerivedFrom>, derivations: &[DerivationId]) -> bool {
@@ -1047,6 +1090,7 @@ mod tests {
             r#type: "tasks".to_owned(),
             id_param: Some("taskId".to_owned()),
             id_property: None,
+            relationships: None,
         };
         let mut public = DraftIr::new();
 

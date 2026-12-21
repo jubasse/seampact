@@ -457,6 +457,7 @@ sym	crates/pass-tree-nodes/src/relationships.rs	origin_at	function	private		The 
 sym	crates/pass-tree-nodes/src/relationships.rs	relationship_of	function	private		
 sym	crates/pass-tree-nodes/src/relationships.rs	report	function	private		
 sym	crates/pass-tree-nodes/src/relationships.rs	resolve_target	function	private		The one collection `written.collection` names, reported when it is none, several or a single.
+sym	crates/pass-tree-nodes/src/relationships.rs	rewrite_relayed_member_paths	function	private		A relay route's relationships still hold the member paths of the api they come from.
 sym	crates/pass-tree-nodes/src/relationships.rs	target_of	function	private		The target as the IR holds it: its id, its item and, when the api has its member get, its member path.
 sym	crates/pass-tree-nodes/src/relationships.rs	tree_nodes_relationships	function	pub(crate)		Resolves the relationships of every collection and single, reports the refused ones, and writes the rest on the resource of each operatio...
 sym	crates/pass-tree-nodes/src/relationships.rs	written_relationships	function	private		
@@ -476,7 +477,7 @@ sym	crates/pass-tree-nodes/src/relays.rs	RelaySource	struct	private		What a rela
 sym	crates/pass-tree-nodes/src/relays.rs	RelayStamp	struct	private		Where an element was copied from.
 sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation	enum	private		An operation of a draft another api produced, or of an imported IR, borrowed from the run.
 sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.concurrency	method	private	2	The version source and field of the operation's concurrency.
-sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.format	method	private	3	The id of the format the operation writes.
+sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.format	method	private	2	The id of the format the operation writes.
 sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.id_text	method	private		The operation id as messages name it.
 sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.input	method	private		The request body, in the draft shape.
 sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.method	method	private	2	The operation's method, as the draft or the IR writes it.
@@ -484,7 +485,7 @@ sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.origin	method	private
 sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.paging	method	private	2	
 sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.params	method	private		
 sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.path	method	private	2	The operation's full path, as the draft or the IR writes it.
-sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.resource	method	private	2	The resource the operation's format renders.
+sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.resource	method	private		
 sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.responses	method	private	2	
 sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.safe	method	private		
 sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.surface_text	method	private		The surface id as messages name it.
@@ -500,11 +501,12 @@ sym	crates/pass-tree-nodes/src/relays.rs	closed_declaration	function	private	3
 sym	crates/pass-tree-nodes/src/relays.rs	copied_input	function	private	2	The body input with its media, schema and fields; never `proofs`, `rawBody` or `bodyLimitBytes`, which the relay route derives under its ...
 sym	crates/pass-tree-nodes/src/relays.rs	copied_paging	function	private	2	Sort keys carry their key and origin only: their rights are the gateway's, and the paging's relay provenance is the operation's `relays`.
 sym	crates/pass-tree-nodes/src/relays.rs	copied_params	function	private	2	
+sym	crates/pass-tree-nodes/src/relays.rs	copied_resource	function	private	2	The resource of the relayed operation when it has relationships, which a relay route renders; none otherwise, as a relay route has no res...
 sym	crates/pass-tree-nodes/src/relays.rs	copied_responses	function	private	2	
 sym	crates/pass-tree-nodes/src/relays.rs	held_declaration	function	private	2	
 sym	crates/pass-tree-nodes/src/relays.rs	import_inconsistency	function	private	2	What an imported operation holds that contradicts its own IR, else `None`: a path outside its surface's prefix, a format or a paging styl...
 sym	crates/pass-tree-nodes/src/relays.rs	imported_declaration	function	private	3	An imported catalogue entry the operation names, checked by the closed-IR guard; `None` when it names none or the catalogue lacks it.
-sym	crates/pass-tree-nodes/src/relays.rs	imported_operation_index	function	private	2	The operation of an id, an `httpOperation` first: one of another kind is refused by the closed-IR guard.
+sym	crates/pass-tree-nodes/src/relays.rs	imported_operation_index	function	private	3	The operation of an id, an `httpOperation` first: one of another kind is refused by the closed-IR guard.
 sym	crates/pass-tree-nodes/src/relays.rs	imported_source	function	private	2	An imported IR may hold a union arm, an open-enum value or a member this compiler does not know: the operation is copied only when none s...
 sym	crates/pass-tree-nodes/src/relays.rs	is_copied	function	private		
 sym	crates/pass-tree-nodes/src/relays.rs	named_unknowns	function	private	4	
@@ -524,6 +526,7 @@ sym	crates/pass-tree-nodes/src/relays.rs	same_declaration	function	private	2	Two
 sym	crates/pass-tree-nodes/src/relays.rs	stamped	function	private		A copied element: its origin in the other api, and `derivedFrom: relay.route` from the public operation.
 sym	crates/pass-tree-nodes/src/relays.rs	tree_nodes_join_relay_declarations	function	pub(crate)		Joins each copied format and paging style to this api's catalogue: absent, it is added; present, it is the same.
 sym	crates/pass-tree-nodes/src/relays.rs	tree_nodes_relay_shape	function	pub(crate)		The members of a relay route copied from the public operation: method, safety, path, params, input, success responses, paging, concurrenc...
+sym	crates/pass-tree-nodes/src/relays.rs	tree_nodes_relayed_route	function	pub(crate)		The method and path of the operation `relays` names, in the api that declares it.
 file	crates/pass-tree-nodes/src/responses.rs	The `responses` of an operation: the format and media it answers in, the declared or derived responses and their headers.
 sym	crates/pass-tree-nodes/src/responses.rs	BYPASSING_SHAPES	constant	private		The shapes that bypass the format: a download and a redirect.
 sym	crates/pass-tree-nodes/src/responses.rs	BodyMember	enum	private		The two members that name a response body schema.

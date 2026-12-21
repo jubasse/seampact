@@ -3,20 +3,43 @@
 
 use seampact_ir::{DeclarationKind, Feature, IR_REVISION, IR_VERSION};
 use seampact_js::cmp_utf16;
-use seampact_json::JsonObject;
+use seampact_json::{JsonObject, JsonValue};
 
 /// One must-understand feature: its name and whether an operation of the complete draft uses it.
 #[derive(Debug, Clone)]
 pub struct FeatureRow {
     /// The feature.
     pub feature: Feature,
-    /// Whether the operation uses it.
-    pub used_by: fn(&JsonObject) -> bool,
+    /// Whether the operation, read with the whole draft it belongs to, uses it.
+    pub used_by: fn(&JsonObject, &JsonObject) -> bool,
 }
 
-/// The member-to-feature table: empty at this irRevision, since every member is understood by
-/// every target.
-pub const FEATURE_TABLE: &[FeatureRow] = &[];
+const RELATIONSHIPS_FEATURE: Feature = Feature::from_static("relationships");
+
+// An operation uses `relationships` when its format declares the include request role: it renders the
+// relationships it is asked for, or refuses the key.
+fn uses_relationships(operation: &JsonObject, document: &JsonObject) -> bool {
+    let Some(JsonValue::String(format)) = operation.get("format") else {
+        return false;
+    };
+    let Some(JsonValue::Object(formats)) = document.get("formats") else {
+        return false;
+    };
+    let Some(JsonValue::Object(format)) = formats.get(format.as_str()) else {
+        return false;
+    };
+    let Some(JsonValue::Object(request)) = format.get("request") else {
+        return false;
+    };
+
+    request.contains_key("include")
+}
+
+/// The member-to-feature table: the features whose members only some targets understand.
+pub const FEATURE_TABLE: &[FeatureRow] = &[FeatureRow {
+    feature: RELATIONSHIPS_FEATURE,
+    used_by: uses_relationships,
+}];
 
 /// The top-level members finalize writes.
 #[derive(Debug, Clone, PartialEq)]
@@ -49,11 +72,12 @@ fn sorted_once(mut features: Vec<Feature>) -> Vec<Feature> {
 #[must_use]
 pub fn finalize_operation_features(
     operation: &JsonObject,
+    document: &JsonObject,
     feature_table: &[FeatureRow],
 ) -> Vec<Feature> {
     let used: Vec<Feature> = feature_table
         .iter()
-        .filter(|row| (row.used_by)(operation))
+        .filter(|row| (row.used_by)(operation, document))
         .map(|row| row.feature.clone())
         .collect();
 
