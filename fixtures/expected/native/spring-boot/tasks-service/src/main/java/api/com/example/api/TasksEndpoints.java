@@ -4,7 +4,7 @@ package com.example.api;
 /**
  * The handlers a controller implements; each returns a declared success or error, or throws a declared error.
  */
-public interface InternalEndpoints {
+public interface TasksEndpoints {
     GetTaskResult getTask(GetTaskInput input) throws ApiSchemaInvalidError, ApiUnauthenticatedError,
             ApiForbiddenError, ApiNotFoundError, ApiInternalError, ApiDeadlineExceededError;
 }

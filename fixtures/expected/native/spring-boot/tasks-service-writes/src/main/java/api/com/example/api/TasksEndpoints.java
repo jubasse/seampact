@@ -4,7 +4,7 @@ package com.example.api;
 /**
  * The handlers a controller implements; each returns a declared success or error, or throws a declared error.
  */
-public interface InternalWritesEndpoints {
+public interface TasksEndpoints {
     CreateTaskResult createTask(CreateTaskInput input) throws ApiSchemaInvalidError,
             ApiUnauthenticatedError, ApiForbiddenError, ApiIdempotencyInProgressError,
             ApiPayloadTooLargeError, ApiUnsupportedMediaTypeError, ApiIdempotencyKeyReusedError,
