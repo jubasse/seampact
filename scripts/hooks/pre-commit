@@ -23,7 +23,7 @@ refresh_codebase_map() {
 # Files that name the lead's working files on purpose (AGENTS.md "Files").
 leaked_reference_check=$(git -c core.quotepath=false diff --cached -U0 --diff-filter=ACMR -- . \
   ':(exclude).claude/agents' ':(exclude)AGENTS.md' ':(exclude)docs/agents/orchestrator.md' \
-  ':(exclude).gitignore' ':(exclude)eslint.config.js' ':(exclude)scripts/hooks/pre-commit.sh' |
+  ':(exclude).gitignore' ':(exclude)eslint.config.js' ':(exclude)scripts/hooks/pre-commit' |
   awk '/^\+\+\+ / { path = substr($0, 7); next }
        /^\+/ && /LD-[0-9]+|\.work\// { print path ": " substr($0, 2) }')
 
