@@ -7,7 +7,7 @@ declare(strict_types=1);
 
 namespace Seampact\Ir\Model;
 
-/** A wire format (A30, ADR 0008). */
+/** A wire format (A30, ADR 0008). 'identifier' and 'relationship' hold the templates of a related record and of one relationship's value; a format whose own templates write a relationship slot has both and 'request.include' (invariant ir.format.relationship-templates). */
 final readonly class WireFormat
 {
     /**
@@ -18,6 +18,9 @@ final readonly class WireFormat
      * @param SuccessShapes $success
      * @param array<int|string, MetaMember> $meta
      * @param ErrorShape $error
+     * @param FormatRequest|null $request
+     * @param Template|null $identifier
+     * @param Template|null $relationship
      */
     public function __construct(
         public string $id,
@@ -27,6 +30,9 @@ final readonly class WireFormat
         public SuccessShapes $success,
         public array $meta,
         public ErrorShape $error,
+        public ?FormatRequest $request = null,
+        public ?Template $identifier = null,
+        public ?Template $relationship = null,
     ) {
     }
 
@@ -42,6 +48,9 @@ final readonly class WireFormat
             success: SuccessShapes::fromJson(IrHydration::required($members, 'success', 'WireFormat')),
             meta: IrHydration::mapOf(IrHydration::required($members, 'meta', 'WireFormat'), 'WireFormat.meta', static fn (mixed $item): MetaMember => MetaMember::fromJson($item)),
             error: ErrorShape::fromJson(IrHydration::required($members, 'error', 'WireFormat')),
+            request: IrHydration::optional($members, 'request', static fn (mixed $item): FormatRequest => FormatRequest::fromJson($item)),
+            identifier: IrHydration::optional($members, 'identifier', static fn (mixed $item): Template => Template::fromJson($item)),
+            relationship: IrHydration::optional($members, 'relationship', static fn (mixed $item): Template => Template::fromJson($item)),
         );
     }
 
@@ -55,6 +64,15 @@ final readonly class WireFormat
         $json->{'success'} = $this->success->toJson();
         $json->{'meta'} = IrHydration::encodeMap($this->meta, static fn (MetaMember $item): mixed => $item->toJson());
         $json->{'error'} = $this->error->toJson();
+        if ($this->request !== null) {
+            $json->{'request'} = $this->request->toJson();
+        }
+        if ($this->identifier !== null) {
+            $json->{'identifier'} = $this->identifier->toJson();
+        }
+        if ($this->relationship !== null) {
+            $json->{'relationship'} = $this->relationship->toJson();
+        }
         return $json;
     }
 }

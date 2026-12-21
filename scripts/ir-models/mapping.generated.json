@@ -452,6 +452,12 @@
       "php": "FormatId",
       "python": "FormatId"
     },
+    "FormatRequest": {
+      "construct": "struct",
+      "kotlin": "FormatRequest",
+      "php": "FormatRequest",
+      "python": "FormatRequest"
+    },
     "GroupKey": {
       "construct": "union",
       "kotlin": "GroupKey",
@@ -571,6 +577,24 @@
       "kotlin": "IgnoreUnknownQuery",
       "php": "IgnoreUnknownQuery",
       "python": "IgnoreUnknownQuery"
+    },
+    "IncludePlacement": {
+      "construct": "openEnum",
+      "kotlin": "IncludePlacement",
+      "php": "IncludePlacement",
+      "python": "IncludePlacement"
+    },
+    "IncludeRole": {
+      "construct": "struct",
+      "kotlin": "IncludeRole",
+      "php": "IncludeRole",
+      "python": "IncludeRole"
+    },
+    "IncludeStyle": {
+      "construct": "openEnum",
+      "kotlin": "IncludeStyle",
+      "php": "IncludeStyle",
+      "python": "IncludeStyle"
     },
     "InputField": {
       "construct": "struct",
@@ -805,6 +829,12 @@
       "kotlin": "OperationId",
       "php": "OperationId",
       "python": "OperationId"
+    },
+    "OperationInclude": {
+      "construct": "struct",
+      "kotlin": "OperationInclude",
+      "php": "OperationInclude",
+      "python": "OperationInclude"
     },
     "OperationInput": {
       "construct": "struct",
@@ -1075,6 +1105,18 @@
       "kotlin": "RefusedCredential",
       "php": "RefusedCredential",
       "python": "RefusedCredential"
+    },
+    "Relationship": {
+      "construct": "struct",
+      "kotlin": "Relationship",
+      "php": "Relationship",
+      "python": "Relationship"
+    },
+    "RelationshipTarget": {
+      "construct": "struct",
+      "kotlin": "RelationshipTarget",
+      "php": "RelationshipTarget",
+      "python": "RelationshipTarget"
     },
     "Requirement": {
       "construct": "union",

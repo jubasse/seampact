@@ -49,6 +49,7 @@ final readonly class Operation
      * @param Owner|null $owner
      * @param Cache|null $cache
      * @param Paging|null $paging
+     * @param OperationInclude|null $include
      * @param string|null $filteredBy
      * @param Degradable|null $degradable
      * @param int|null $budgetMs
@@ -94,6 +95,7 @@ final readonly class Operation
         public ?Owner $owner = null,
         public ?Cache $cache = null,
         public ?Paging $paging = null,
+        public ?OperationInclude $include = null,
         public ?string $filteredBy = null,
         public ?Degradable $degradable = null,
         public ?int $budgetMs = null,
@@ -151,6 +153,7 @@ final readonly class Operation
             owner: IrHydration::optional($members, 'owner', static fn (mixed $item): Owner => Owner::fromJson($item)),
             cache: IrHydration::optional($members, 'cache', static fn (mixed $item): Cache => Cache::fromJson($item)),
             paging: IrHydration::optional($members, 'paging', static fn (mixed $item): Paging => Paging::fromJson($item)),
+            include: IrHydration::optional($members, 'include', static fn (mixed $item): OperationInclude => OperationInclude::fromJson($item)),
             filteredBy: IrHydration::optional($members, 'filteredBy', static fn (mixed $item): string => IrHydration::string($item, 'Operation.filteredBy')),
             degradable: IrHydration::optional($members, 'degradable', static fn (mixed $item): Degradable => Degradable::fromJson($item)),
             budgetMs: IrHydration::optional($members, 'budgetMs', static fn (mixed $item): int => IrHydration::integer($item, 'Operation.budgetMs')),
@@ -206,6 +209,9 @@ final readonly class Operation
         }
         if ($this->paging !== null) {
             $json->{'paging'} = $this->paging->toJson();
+        }
+        if ($this->include !== null) {
+            $json->{'include'} = $this->include->toJson();
         }
         if ($this->filteredBy !== null) {
             $json->{'filteredBy'} = $this->filteredBy;

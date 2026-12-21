@@ -286,6 +286,7 @@ _SHAPES: Final[dict[str, Shape]] = {
     ),
     "FieldWireKind": OpenEnumShape(("number", "boolean", "list", "text", "object", "file", "json"), False),
     "FileTypeUse": StructShape(MappingProxyType({"docs": NamedShape("Docs")})),
+    "FormatRequest": StructShape(MappingProxyType({"include": NamedShape("IncludeRole")})),
     "GroupKey": UnionShape("kind", False, MappingProxyType({"slot": "SlotGroupKey", "text": "TextGroupKey"})),
     "GroupTemplate": StructShape(
         MappingProxyType({"of": NamedShape("Slot"), "by": NamedShape("GroupKey"), "as": NamedShape("Template")}),
@@ -348,6 +349,11 @@ _SHAPES: Final[dict[str, Shape]] = {
     "IgnoreUnknownQuery": StructShape(
         MappingProxyType({"reason": NamedShape("Reason"), "origin": NamedShape("Origin")}),
     ),
+    "IncludePlacement": OpenEnumShape(("query",), False),
+    "IncludeRole": StructShape(
+        MappingProxyType({"in": NamedShape("IncludePlacement"), "style": NamedShape("IncludeStyle")}),
+    ),
+    "IncludeStyle": OpenEnumShape(("comma", "repeat"), False),
     "InputField": StructShape(MappingProxyType({"wire": NamedShape("FieldWire")})),
     "InputMediaType": OpenEnumShape(
         ("application/json", "application/x-www-form-urlencoded", "multipart/form-data"),
@@ -495,6 +501,7 @@ _SHAPES: Final[dict[str, Shape]] = {
                 "owner": NamedShape("Owner"),
                 "cache": NamedShape("Cache"),
                 "paging": NamedShape("Paging"),
+                "include": NamedShape("OperationInclude"),
                 "filteredBy": NamedShape("RightId"),
                 "degradable": NamedShape("Degradable"),
                 "deprecated": NamedShape("Deprecation"),
@@ -522,6 +529,7 @@ _SHAPES: Final[dict[str, Shape]] = {
         ),
     ),
     "OperationExample": StructShape(MappingProxyType({"error": NamedShape("ErrorCode")})),
+    "OperationInclude": StructShape(MappingProxyType({"derivedFrom": NamedShape("DerivedFrom")})),
     "OperationInput": StructShape(
         MappingProxyType(
             {
@@ -546,7 +554,7 @@ _SHAPES: Final[dict[str, Shape]] = {
     "OperationRef": StructShape(
         MappingProxyType({"kind": NamedShape("DeclarationKind"), "id": NamedShape("OperationId")}),
     ),
-    "OperationResource": StructShape(MappingProxyType({})),
+    "OperationResource": StructShape(MappingProxyType({"relationships": ItemsShape(NamedShape("Relationship"))})),
     "OperationScope": StructShape(
         MappingProxyType(
             {"scope": NamedShape("ScopeId"), "source": NamedShape("ValueSource"), "origin": NamedShape("Origin")},
@@ -691,6 +699,10 @@ _SHAPES: Final[dict[str, Shape]] = {
     ),
     "RefuseUnknownQuery": StructShape(MappingProxyType({})),
     "RefusedCredential": OpenEnumShape(("anonymous", "reject"), True),
+    "Relationship": StructShape(
+        MappingProxyType({"target": NamedShape("RelationshipTarget"), "origin": NamedShape("Origin")}),
+    ),
+    "RelationshipTarget": StructShape(MappingProxyType({"item": NamedShape("TypeUse")})),
     "Requirement": UnionShape("kind", True, MappingProxyType({"right": "RightRequirement", "rule": "RuleRequirement"})),
     "RequirementSubject": StructShape(MappingProxyType({"source": NamedShape("ValueSource")})),
     "ResourceSubject": StructShape(MappingProxyType({"type": NamedShape("Name"), "idSchema": NamedShape("TypeUse")})),
@@ -1004,6 +1016,9 @@ _SHAPES: Final[dict[str, Shape]] = {
                 "success": NamedShape("SuccessShapes"),
                 "meta": ValuesShape(NamedShape("MetaMember")),
                 "error": NamedShape("ErrorShape"),
+                "request": NamedShape("FormatRequest"),
+                "identifier": NamedShape("Template"),
+                "relationship": NamedShape("Template"),
             },
         ),
     ),

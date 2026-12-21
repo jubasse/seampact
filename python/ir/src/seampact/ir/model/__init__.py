@@ -3094,6 +3094,25 @@ type FormatId = str
 
 @final
 @dataclass(frozen=True, slots=True, kw_only=True)
+class FormatRequest:
+    """The request roles of a format."""
+
+    include: IncludeRole | None = None
+
+    @staticmethod
+    def from_json(value: object) -> FormatRequest:
+        members = read_object(value, "FormatRequest")
+        return FormatRequest(include=optional(members, "include", IncludeRole.from_json))
+
+    def to_json(self) -> dict[str, JsonValue]:
+        json: dict[str, JsonValue] = {}
+        if self.include is not None:
+            json["include"] = self.include.to_json()
+        return json
+
+
+@final
+@dataclass(frozen=True, slots=True, kw_only=True)
 class GroupTemplate(Template):
     """An object grouping the elements of an array slot by a text key, each member an array of `as` (ADR 0002 section
     13).
@@ -3488,6 +3507,73 @@ class IgnoreUnknownQuery(UnknownQuery):
         json["reason"] = self.reason
         json["origin"] = self.origin.to_json()
         return json
+
+
+class IncludePlacement(StrEnum):
+    """Where the include request role is read."""
+
+    QUERY = "query"
+
+
+@final
+@dataclass(frozen=True, slots=True)
+class IncludePlacementUnknown(UnknownEnumValue):
+    """A value of IncludePlacement this IR revision does not know, kept raw."""
+
+    def __post_init__(self) -> None:
+        if self.raw in IncludePlacement:
+            raise IrModelError("IncludePlacementUnknown: the value is a known one")
+
+
+@final
+@dataclass(frozen=True, slots=True, kw_only=True)
+class IncludeRole:
+    in_: IncludePlacement | IncludePlacementUnknown
+    name: str
+    style: IncludeStyle | IncludeStyleUnknown
+
+    @staticmethod
+    def from_json(value: object) -> IncludeRole:
+        members = read_object(value, "IncludeRole")
+        return IncludeRole(
+            in_=required(
+                members,
+                "in",
+                "IncludeRole",
+                open_enum_reader("IncludeRole.in", IncludePlacement, IncludePlacementUnknown),
+            ),
+            name=required(members, "name", "IncludeRole", string_reader("IncludeRole.name")),
+            style=required(
+                members,
+                "style",
+                "IncludeRole",
+                open_enum_reader("IncludeRole.style", IncludeStyle, IncludeStyleUnknown),
+            ),
+        )
+
+    def to_json(self) -> dict[str, JsonValue]:
+        json: dict[str, JsonValue] = {}
+        json["in"] = encode_open_enum(self.in_)
+        json["name"] = self.name
+        json["style"] = encode_open_enum(self.style)
+        return json
+
+
+class IncludeStyle(StrEnum):
+    """How the include list is written: 'comma' (include=a,b) or 'repeat' (include=a&include=b)."""
+
+    COMMA = "comma"
+    REPEAT = "repeat"
+
+
+@final
+@dataclass(frozen=True, slots=True)
+class IncludeStyleUnknown(UnknownEnumValue):
+    """A value of IncludeStyle this IR revision does not know, kept raw."""
+
+    def __post_init__(self) -> None:
+        if self.raw in IncludeStyle:
+            raise IrModelError("IncludeStyleUnknown: the value is a known one")
 
 
 @final
@@ -4409,6 +4495,7 @@ class Operation:
     owner: Owner | None = None
     cache: Cache | None = None
     paging: Paging | None = None
+    include: OperationInclude | None = None
     filtered_by: RightId | None = None
     degradable: Degradable | None = None
     budget_ms: int | None = None
@@ -4515,6 +4602,7 @@ class Operation:
             owner=optional(members, "owner", Owner.from_json),
             cache=optional(members, "cache", Cache.from_json),
             paging=optional(members, "paging", Paging.from_json),
+            include=optional(members, "include", OperationInclude.from_json),
             filtered_by=optional(members, "filteredBy", string_reader("Operation.filteredBy")),
             degradable=optional(members, "degradable", Degradable.from_json),
             budget_ms=optional(members, "budgetMs", integer_reader("Operation.budgetMs")),
@@ -4585,6 +4673,8 @@ class Operation:
             json["cache"] = self.cache.to_json()
         if self.paging is not None:
             json["paging"] = self.paging.to_json()
+        if self.include is not None:
+            json["include"] = self.include.to_json()
         if self.filtered_by is not None:
             json["filteredBy"] = self.filtered_by
         if self.degradable is not None:
@@ -4695,6 +4785,31 @@ class OperationExample:
 
 type OperationId = str
 """An operation id (ADR 0004 section 7)."""
+
+
+@final
+@dataclass(frozen=True, slots=True, kw_only=True)
+class OperationInclude:
+    """The derived include query parameter, also listed in params.query with derivedFrom 'format.include' (invariant
+    ir.operation.include).
+    """
+
+    param: str
+    derived_from: DerivedFrom
+
+    @staticmethod
+    def from_json(value: object) -> OperationInclude:
+        members = read_object(value, "OperationInclude")
+        return OperationInclude(
+            param=required(members, "param", "OperationInclude", string_reader("OperationInclude.param")),
+            derived_from=required(members, "derivedFrom", "OperationInclude", DerivedFrom.from_json),
+        )
+
+    def to_json(self) -> dict[str, JsonValue]:
+        json: dict[str, JsonValue] = {}
+        json["param"] = self.param
+        json["derivedFrom"] = self.derived_from.to_json()
+        return json
 
 
 @final
@@ -4833,6 +4948,12 @@ class OperationResource:
     type: str
     id_param: str | None = None
     id_property: str | None = None
+    relationships: tuple[Relationship, ...] | None = None
+    """The records the resource refers to, sorted by name; absent when there is none (ADR 0004 section 7)."""
+
+    def __post_init__(self) -> None:
+        if self.relationships is not None:
+            object.__setattr__(self, "relationships", copy_list(self.relationships))
 
     @staticmethod
     def from_json(value: object) -> OperationResource:
@@ -4841,6 +4962,11 @@ class OperationResource:
             type=required(members, "type", "OperationResource", string_reader("OperationResource.type")),
             id_param=optional(members, "idParam", string_reader("OperationResource.idParam")),
             id_property=optional(members, "idProperty", string_reader("OperationResource.idProperty")),
+            relationships=optional(
+                members,
+                "relationships",
+                list_reader("OperationResource.relationships", Relationship.from_json),
+            ),
         )
 
     def to_json(self) -> dict[str, JsonValue]:
@@ -4850,6 +4976,8 @@ class OperationResource:
             json["idParam"] = self.id_param
         if self.id_property is not None:
             json["idProperty"] = self.id_property
+        if self.relationships is not None:
+            json["relationships"] = encode_list(self.relationships, encode_model)
         return json
 
 
@@ -5975,6 +6103,81 @@ class RefusedCredentialUnknown(UnknownEnumValue):
     def __post_init__(self) -> None:
         if self.raw in RefusedCredential:
             raise IrModelError("RefusedCredentialUnknown: the value is a known one")
+
+
+@final
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Relationship:
+    """A relationship of a resource (invariants ir.relationship.field and ir.relationship.target): 'field' is the
+    optional item property that carries the related records, a list for 'many', nullable otherwise.
+    """
+
+    name: str
+    field: str
+    many: bool
+    target: RelationshipTarget
+    origin: Origin
+
+    @staticmethod
+    def from_json(value: object) -> Relationship:
+        members = read_object(value, "Relationship")
+        return Relationship(
+            name=required(members, "name", "Relationship", string_reader("Relationship.name")),
+            field=required(members, "field", "Relationship", string_reader("Relationship.field")),
+            many=required(members, "many", "Relationship", boolean_reader("Relationship.many")),
+            target=required(members, "target", "Relationship", RelationshipTarget.from_json),
+            origin=required(members, "origin", "Relationship", Origin.from_json),
+        )
+
+    def to_json(self) -> dict[str, JsonValue]:
+        json: dict[str, JsonValue] = {}
+        json["name"] = self.name
+        json["field"] = self.field
+        json["many"] = self.many
+        json["target"] = self.target.to_json()
+        json["origin"] = self.origin.to_json()
+        return json
+
+
+@final
+@dataclass(frozen=True, slots=True, kw_only=True)
+class RelationshipTarget:
+    """The collection a relationship points to, self-contained so a target reads no other operation; 'memberPath' is the
+    member url path, absent when the api has no member 'get' of the target.
+    """
+
+    type: str
+    """The '$collection' value of the target."""
+    id_param: str
+    id_property: str
+    item: TypeUse
+    member_path: str | None = None
+
+    @staticmethod
+    def from_json(value: object) -> RelationshipTarget:
+        members = read_object(value, "RelationshipTarget")
+        return RelationshipTarget(
+            type=required(members, "type", "RelationshipTarget", string_reader("RelationshipTarget.type")),
+            id_param=required(members, "idParam", "RelationshipTarget", string_reader("RelationshipTarget.idParam")),
+            id_property=required(
+                members,
+                "idProperty",
+                "RelationshipTarget",
+                string_reader("RelationshipTarget.idProperty"),
+            ),
+            item=required(members, "item", "RelationshipTarget", TypeUse.from_json),
+            member_path=optional(members, "memberPath", string_reader("RelationshipTarget.memberPath")),
+        )
+
+    def to_json(self) -> dict[str, JsonValue]:
+        json: dict[str, JsonValue] = {}
+        json["type"] = self.type
+        json["idParam"] = self.id_param
+        json["idProperty"] = self.id_property
+        json["item"] = self.item.to_json()
+        if self.member_path is not None:
+            json["memberPath"] = self.member_path
+        return json
 
 
 @final
@@ -7633,7 +7836,10 @@ class VocabularyEnumSource(EnumSource):
 @final
 @dataclass(frozen=True, slots=True, kw_only=True)
 class WireFormat:
-    """A wire format (A30, ADR 0008)."""
+    """A wire format (A30, ADR 0008). 'identifier' and 'relationship' hold the templates of a related record and of one
+    relationship's value; a format whose own templates write a relationship slot has both and 'request.include'
+    (invariant ir.format.relationship-templates).
+    """
 
     id: FormatId
     origin: Origin
@@ -7642,6 +7848,9 @@ class WireFormat:
     success: SuccessShapes
     meta: Mapping[str, MetaMember]
     error: ErrorShape
+    request: FormatRequest | None = None
+    identifier: Template | None = None
+    relationship: Template | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "meta", copy_map(self.meta))
@@ -7662,6 +7871,9 @@ class WireFormat:
             success=required(members, "success", "WireFormat", SuccessShapes.from_json),
             meta=required(members, "meta", "WireFormat", map_reader("WireFormat.meta", MetaMember.from_json)),
             error=required(members, "error", "WireFormat", ErrorShape.from_json),
+            request=optional(members, "request", FormatRequest.from_json),
+            identifier=optional(members, "identifier", Template.from_json),
+            relationship=optional(members, "relationship", Template.from_json),
         )
 
     def to_json(self) -> dict[str, JsonValue]:
@@ -7673,4 +7885,10 @@ class WireFormat:
         json["success"] = self.success.to_json()
         json["meta"] = encode_map(self.meta, encode_model)
         json["error"] = self.error.to_json()
+        if self.request is not None:
+            json["request"] = self.request.to_json()
+        if self.identifier is not None:
+            json["identifier"] = self.identifier.to_json()
+        if self.relationship is not None:
+            json["relationship"] = self.relationship.to_json()
         return json

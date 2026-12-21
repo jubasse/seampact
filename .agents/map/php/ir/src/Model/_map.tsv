@@ -387,6 +387,11 @@ sym	php/ir/src/Model/FileTypeUse.php	FileTypeUse.__construct	method	public
 sym	php/ir/src/Model/FileTypeUse.php	FileTypeUse.fromJson	method	public		
 sym	php/ir/src/Model/FileTypeUse.php	FileTypeUse.tag	method	public	3	
 sym	php/ir/src/Model/FileTypeUse.php	FileTypeUse.toJson	method	public		
+file	php/ir/src/Model/FormatRequest.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/FormatRequest.php	FormatRequest	class	public		The request roles of a format.
+sym	php/ir/src/Model/FormatRequest.php	FormatRequest.__construct	method	public		
+sym	php/ir/src/Model/FormatRequest.php	FormatRequest.fromJson	method	public		
+sym	php/ir/src/Model/FormatRequest.php	FormatRequest.toJson	method	public		
 file	php/ir/src/Model/GroupKey.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/GroupKey.php	GroupKey	class	public		The member name of a group template: a slot or a text template over slots.
 sym	php/ir/src/Model/GroupKey.php	GroupKey.fromJson	method	public		
@@ -519,6 +524,27 @@ sym	php/ir/src/Model/IgnoreUnknownQuery.php	IgnoreUnknownQuery.__construct	metho
 sym	php/ir/src/Model/IgnoreUnknownQuery.php	IgnoreUnknownQuery.fromJson	method	public		
 sym	php/ir/src/Model/IgnoreUnknownQuery.php	IgnoreUnknownQuery.tag	method	public	3	
 sym	php/ir/src/Model/IgnoreUnknownQuery.php	IgnoreUnknownQuery.toJson	method	public		
+file	php/ir/src/Model/IncludePlacement.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/IncludePlacement.php	IncludePlacement	class	public		Where the include request role is read.
+sym	php/ir/src/Model/IncludePlacement.php	IncludePlacement.__construct	method	private		
+sym	php/ir/src/Model/IncludePlacement.php	IncludePlacement.fromJson	method	public		
+sym	php/ir/src/Model/IncludePlacement.php	IncludePlacement.isKnown	method	public	2	
+sym	php/ir/src/Model/IncludePlacement.php	IncludePlacement.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/IncludePlacement.php	IncludePlacement.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/IncludePlacement.php	IncludePlacement.toJson	method	public		
+file	php/ir/src/Model/IncludeRole.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/IncludeRole.php	IncludeRole	class	public		
+sym	php/ir/src/Model/IncludeRole.php	IncludeRole.__construct	method	public		
+sym	php/ir/src/Model/IncludeRole.php	IncludeRole.fromJson	method	public		
+sym	php/ir/src/Model/IncludeRole.php	IncludeRole.toJson	method	public		
+file	php/ir/src/Model/IncludeStyle.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/IncludeStyle.php	IncludeStyle	class	public		How the include list is written: 'comma' (include=a,b) or 'repeat' (include=a&include=b).
+sym	php/ir/src/Model/IncludeStyle.php	IncludeStyle.__construct	method	private		
+sym	php/ir/src/Model/IncludeStyle.php	IncludeStyle.fromJson	method	public		
+sym	php/ir/src/Model/IncludeStyle.php	IncludeStyle.isKnown	method	public	2	
+sym	php/ir/src/Model/IncludeStyle.php	IncludeStyle.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/IncludeStyle.php	IncludeStyle.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/IncludeStyle.php	IncludeStyle.toJson	method	public		
 file	php/ir/src/Model/InputField.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/InputField.php	InputField	class	public		
 sym	php/ir/src/Model/InputField.php	InputField.__construct	method	public		
@@ -803,6 +829,11 @@ sym	php/ir/src/Model/OperationExample.php	OperationExample	class	public		A route
 sym	php/ir/src/Model/OperationExample.php	OperationExample.__construct	method	public		
 sym	php/ir/src/Model/OperationExample.php	OperationExample.fromJson	method	public		
 sym	php/ir/src/Model/OperationExample.php	OperationExample.toJson	method	public		
+file	php/ir/src/Model/OperationInclude.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/OperationInclude.php	OperationInclude	class	public		The derived include query parameter, also listed in params.query with derivedFrom 'format.include' (invariant ir.operation.include).
+sym	php/ir/src/Model/OperationInclude.php	OperationInclude.__construct	method	public		
+sym	php/ir/src/Model/OperationInclude.php	OperationInclude.fromJson	method	public		
+sym	php/ir/src/Model/OperationInclude.php	OperationInclude.toJson	method	public		
 file	php/ir/src/Model/OperationInput.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/OperationInput.php	OperationInput	class	public		The request body.
 sym	php/ir/src/Model/OperationInput.php	OperationInput.__construct	method	public		
@@ -1072,6 +1103,16 @@ sym	php/ir/src/Model/RefusedCredential.php	RefusedCredential.isKnown	method	publ
 sym	php/ir/src/Model/RefusedCredential.php	RefusedCredential.known	method	public		The values this IR revision knows, in the schema's order.
 sym	php/ir/src/Model/RefusedCredential.php	RefusedCredential.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
 sym	php/ir/src/Model/RefusedCredential.php	RefusedCredential.toJson	method	public		
+file	php/ir/src/Model/Relationship.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Relationship.php	Relationship	class	public		A relationship of a resource (invariants ir.relationship.field and ir.relationship.target): 'field' is the optional item property that ca...
+sym	php/ir/src/Model/Relationship.php	Relationship.__construct	method	public		
+sym	php/ir/src/Model/Relationship.php	Relationship.fromJson	method	public		
+sym	php/ir/src/Model/Relationship.php	Relationship.toJson	method	public		
+file	php/ir/src/Model/RelationshipTarget.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/RelationshipTarget.php	RelationshipTarget	class	public		The collection a relationship points to, self-contained so a target reads no other operation; 'memberPath' is the member url path, absent...
+sym	php/ir/src/Model/RelationshipTarget.php	RelationshipTarget.__construct	method	public		
+sym	php/ir/src/Model/RelationshipTarget.php	RelationshipTarget.fromJson	method	public		
+sym	php/ir/src/Model/RelationshipTarget.php	RelationshipTarget.toJson	method	public		
 file	php/ir/src/Model/Requirement.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/Requirement.php	Requirement	class	public		A requirement, in declared order (FR-5).
 sym	php/ir/src/Model/Requirement.php	Requirement.fromJson	method	public		

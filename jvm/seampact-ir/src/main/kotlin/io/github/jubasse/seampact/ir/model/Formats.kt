@@ -72,6 +72,12 @@ public data class ErrorShape(
     public val headers: List<HeaderTemplate>,
 )
 
+/** The request roles of a format. */
+@Serializable
+public data class FormatRequest(
+    public val include: IncludeRole? = null,
+)
+
 /** The member name of a group template: a slot or a text template over slots. */
 @Serializable(with = GroupKeySerializer::class)
 public sealed interface GroupKey {
@@ -158,6 +164,69 @@ public data class HeaderTemplate(
     public val name: String,
     public val value: Template,
 )
+
+/** Where the include request role is read. */
+@Serializable(with = IncludePlacementSerializer::class)
+public sealed interface IncludePlacement {
+    public val value: String
+
+    public data object QUERY : IncludePlacement { override val value: String = "query" }
+
+    /** A value this IR revision does not know; a known value is always its constant. */
+    public data class Unknown(override val value: String) : IncludePlacement {
+        init {
+            require(IncludePlacement.known.none { it.value == value }) { "IncludePlacement.Unknown: \"" + value + "\" is a known value" }
+        }
+    }
+
+    public companion object {
+        /** The values this IR revision knows, in the schema's order. */
+        public val known: List<IncludePlacement> by lazy { listOf(QUERY) }
+
+        public fun of(value: String): IncludePlacement = when (value) {
+            "query" -> QUERY
+            else -> Unknown(value)
+        }
+    }
+}
+
+internal object IncludePlacementSerializer : IrOpenEnumSerializer<IncludePlacement>("IncludePlacement", IncludePlacement::of, IncludePlacement::value)
+
+@Serializable
+public data class IncludeRole(
+    @SerialName("in") public val in_: IncludePlacement,
+    public val name: String,
+    public val style: IncludeStyle,
+)
+
+/** How the include list is written: 'comma' (include=a,b) or 'repeat' (include=a&include=b). */
+@Serializable(with = IncludeStyleSerializer::class)
+public sealed interface IncludeStyle {
+    public val value: String
+
+    public data object COMMA : IncludeStyle { override val value: String = "comma" }
+    public data object REPEAT : IncludeStyle { override val value: String = "repeat" }
+
+    /** A value this IR revision does not know; a known value is always its constant. */
+    public data class Unknown(override val value: String) : IncludeStyle {
+        init {
+            require(IncludeStyle.known.none { it.value == value }) { "IncludeStyle.Unknown: \"" + value + "\" is a known value" }
+        }
+    }
+
+    public companion object {
+        /** The values this IR revision knows, in the schema's order. */
+        public val known: List<IncludeStyle> by lazy { listOf(COMMA, REPEAT) }
+
+        public fun of(value: String): IncludeStyle = when (value) {
+            "comma" -> COMMA
+            "repeat" -> REPEAT
+            else -> Unknown(value)
+        }
+    }
+}
+
+internal object IncludeStyleSerializer : IrOpenEnumSerializer<IncludeStyle>("IncludeStyle", IncludeStyle::of, IncludeStyle::value)
 
 @Serializable
 public data class LiteralTemplate(
@@ -646,7 +715,7 @@ public sealed interface UrlRole {
 
 internal object UrlRoleSerializer : IrOpenEnumSerializer<UrlRole>("UrlRole", UrlRole::of, UrlRole::value)
 
-/** A wire format (A30, ADR 0008). */
+/** A wire format (A30, ADR 0008). 'identifier' and 'relationship' hold the templates of a related record and of one relationship's value; a format whose own templates write a relationship slot has both and 'request.include' (invariant ir.format.relationship-templates). */
 @Serializable
 public data class WireFormat(
     public val id: FormatId,
@@ -656,4 +725,7 @@ public data class WireFormat(
     public val success: SuccessShapes,
     public val meta: Map<String, MetaMember>,
     public val error: ErrorShape,
+    public val request: FormatRequest? = null,
+    public val identifier: Template? = null,
+    public val relationship: Template? = null,
 )
