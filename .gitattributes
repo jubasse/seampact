@@ -17,5 +17,5 @@ fixtures/scale/** text eol=lf
 # Written by scripts/oracle and compared byte for byte by its check; LF on every platform.
 fixtures/expected/** text eol=lf
 
-# The agent map, written by `agent-map`; review the sources instead.
+# The code map, written by `codebase-map`; review the sources instead.
 .codebase-map/map/** linguist-generated -diff
