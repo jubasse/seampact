@@ -18,6 +18,7 @@ mod pagings;
 mod params;
 mod pass;
 mod paths;
+mod relationships;
 mod relays;
 mod responses;
 mod settings;
@@ -29,5 +30,6 @@ mod tests;
 
 pub use diagnostics::RULE_IDS;
 pub use field_wire::tree_nodes_field_wire;
+pub use formats::tree_nodes_renders_relationships;
 pub use limits::{TreeNodesBodyLimit, TreeNodesBodyLimitContext, tree_nodes_body_limit};
 pub use pass::run;

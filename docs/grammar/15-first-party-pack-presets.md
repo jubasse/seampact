@@ -42,8 +42,15 @@ pagings:
 formats:
   jsonapi:
     media: application/vnd.api+json
+    request:
+      include: { query: include }
+    identifier: { type: $collection, id: '${id}' }
+    relationship: { data: $linkage }
     success:
-      item: { body: { data: { type: $collection, id: '${id}', attributes: $fields, links: { self: $self } } } }
+      item:
+        body:
+          data: { type: $collection, id: '${id}', attributes: $fields, relationships: $relationships, links: { self: $self } }
+          included: { $each: $included, $as: { type: $itemCollection, id: '${itemId}', attributes: $itemFields, links: { self: $itemSelf } } }
     error:
       body:
         errors:
@@ -56,7 +63,8 @@ pagings:
       sort: { query: sort, style: signed }
     response:
       body:
-        data: { $each: $items, $as: { type: $collection, id: '${itemId}', attributes: $itemFields, links: { self: $itemSelf } } }
+        data: { $each: $items, $as: { type: $collection, id: '${itemId}', attributes: $itemFields, relationships: $itemRelationships, links: { self: $itemSelf } } }
+        included: { $each: $included, $as: { type: $itemCollection, id: '${itemId}', attributes: $itemFields, links: { self: $itemSelf } } }
         links: { self: $self, first: $first, prev: $previous, next: $next, last: $last }
         meta: { total: $total }
 ```

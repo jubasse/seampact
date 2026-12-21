@@ -6,11 +6,12 @@ use std::{iter, mem};
 use indexmap::IndexMap;
 use seampact_diagnostics::{InternalError, RelatedLocation, quote_text};
 use seampact_ir::{
-    Absent, Direction, EachTemplate, ErrorShape, FormatId, HeaderTemplate, IrMap,
-    KnownMemberNameRef, KnownSchemaRef, KnownTemplateRef, Layer, MemberName, MetaFill, MetaMember,
-    ObjectSchema, ObjectTemplate, ObjectTemplateMember, OperationId, Origin, PlainMemberName,
-    Refinements, ResponseShape, ScalarType, ScalarTypeUse, Shape, Slot, SlotTemplate,
-    SuccessShapes, Template, TypeUse, ValueSource, ValueSourceIn, WireFormat,
+    Absent, Direction, EachTemplate, ErrorShape, FormatId, FormatRequest, HeaderTemplate,
+    IncludePlacement, IncludeRole, IncludeStyle, IrMap, KnownMemberNameRef, KnownSchemaRef,
+    KnownTemplateRef, Layer, MemberName, MetaFill, MetaMember, ObjectSchema, ObjectTemplate,
+    ObjectTemplateMember, OperationId, Origin, PagingStyle, PlainMemberName, Refinements,
+    ResponseShape, ScalarType, ScalarTypeUse, Shape, Slot, SlotTemplate, SuccessShapes, Template,
+    TypeUse, ValueSource, ValueSourceIn, WireFormat,
 };
 use seampact_js::js_key_order;
 use seampact_json::{JsonValue, stringify_json, text_of};
@@ -130,6 +131,14 @@ const SHAPES: &[ShapeName] = &[
 struct TemplateOwner {
     name: String,
     origin: Origin,
+    kind: OwnerKind,
+}
+
+/// Whether a template is written by a format or by a paging style.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum OwnerKind {
+    Format,
+    PagingStyle,
 }
 
 /// A template an operation's response really writes, with its owner.
@@ -165,6 +174,7 @@ enum PayloadRule {
     FormatMerge,
     FormatEach,
     FormatMember,
+    FormatRelationships,
     TemplateSlot,
 }
 
@@ -175,6 +185,7 @@ impl PayloadRule {
             Self::FormatMerge => "format-merge",
             Self::FormatEach => "format-each",
             Self::FormatMember => "format-member",
+            Self::FormatRelationships => "format-relationships",
             Self::TemplateSlot => "template-slot",
         }
     }
@@ -185,6 +196,7 @@ impl PayloadRule {
             Self::FormatMerge => TreeNodesRule::FormatMerge,
             Self::FormatEach => TreeNodesRule::FormatEach,
             Self::FormatMember => TreeNodesRule::FormatMember,
+            Self::FormatRelationships => TreeNodesRule::FormatRelationships,
             Self::TemplateSlot => TreeNodesRule::TemplateSlot,
         }
     }
@@ -292,6 +304,9 @@ fn core_bare() -> WireFormat {
         },
         meta: IrMap::new(),
         error: bare_error(),
+        request: None,
+        identifier: None,
+        relationship: None,
     }
 }
 /// Reads a declared format; absent when it is refused (reported) or declared nowhere (`format-unknown`).
@@ -319,11 +334,27 @@ fn format_of(
         bare_error,
     )?;
 
+    let request = include_request(tree_nodes_member(Some(declared), "request"));
+    let identifier = reader.relationship_template(
+        TreeNodesTemplatePlace::Identifier,
+        "identifier",
+        tree_nodes_member(Some(declared), "identifier"),
+    )?;
+    let relationship = reader.relationship_template(
+        TreeNodesTemplatePlace::Relationship,
+        "relationship",
+        tree_nodes_member(Some(declared), "relationship"),
+    )?;
+
     let (Some(success), Some(meta), Some(error)) = (success, meta, error) else {
         return Ok(None);
     };
 
-    Ok(Some(WireFormat {
+    if identifier.is_refused() || relationship.is_refused() {
+        return Ok(None);
+    }
+
+    let format = WireFormat {
         id: FormatId::new(id.to_owned()),
         origin,
         media: media.to_owned(),
@@ -331,7 +362,157 @@ fn format_of(
         success,
         meta: meta.into_iter().collect(),
         error,
-    }))
+        request,
+        identifier: identifier.into_template(),
+        relationship: relationship.into_template(),
+    };
+
+    check_format_relationship_keys(&format, scope)?;
+
+    Ok(Some(format))
+}
+
+// `request.include`: the query parameter that names the relationships to include, and how it is written.
+fn include_request(written: Option<&JsonValue>) -> Option<FormatRequest> {
+    let include = tree_nodes_member(written, "include")?;
+    let name = text_of(tree_nodes_member(Some(include), "query"))?;
+    let style = match text_of(tree_nodes_member(Some(include), "style")) {
+        Some("repeat") => IncludeStyle::Repeat,
+        _ => DEFAULT_INCLUDE_STYLE,
+    };
+
+    Some(FormatRequest {
+        include: Some(IncludeRole {
+            r#in: IncludePlacement::Query,
+            name: name.to_owned(),
+            style,
+        }),
+    })
+}
+
+/// A `identifier` or `relationship` template as the authoring wrote it.
+enum RelationshipTemplate {
+    Absent,
+    Refused,
+    Read(Template),
+}
+
+impl RelationshipTemplate {
+    fn is_refused(&self) -> bool {
+        matches!(self, Self::Refused)
+    }
+
+    fn into_template(self) -> Option<Template> {
+        match self {
+            Self::Absent | Self::Refused => None,
+            Self::Read(template) => Some(template),
+        }
+    }
+}
+
+/// The relationship slots a template writes.
+const RELATIONSHIP_SLOTS: &[&str] = &["relationships", "itemRelationships", "included"];
+
+/// The default of the include role's `style`.
+const DEFAULT_INCLUDE_STYLE: IncludeStyle = IncludeStyle::Comma;
+
+/// The relationship keys a format lacks, each as the grammar names it.
+fn missing_relationship_keys(format: &WireFormat) -> Vec<&'static str> {
+    let has_include = format
+        .request
+        .as_ref()
+        .is_some_and(|request| request.include.is_some());
+
+    [
+        ("identifier", format.identifier.is_some()),
+        ("relationship", format.relationship.is_some()),
+        ("request.include", has_include),
+    ]
+    .into_iter()
+    .filter(|(_, present)| !present)
+    .map(|(key, _)| key)
+    .collect()
+}
+
+/// Whether a template writes a relationship slot.
+pub(crate) fn tree_nodes_writes_relationship_slot(
+    template: &Template,
+) -> Result<bool, InternalError> {
+    Ok(template_slots(template)?
+        .iter()
+        .any(|used| RELATIONSHIP_SLOTS.contains(&used.slot.as_str())))
+}
+
+/// Whether the body an operation renders writes a relationship slot: the format's `item` body for an item, and for a
+/// page the paging style's whole body, else the format's `page` body.
+///
+/// # Errors
+///
+/// An [`InternalError`] for a template the slot reader refuses.
+pub fn tree_nodes_renders_relationships(
+    format: &WireFormat,
+    shape: &ResponseShape,
+    style: Option<&PagingStyle>,
+) -> Result<bool, InternalError> {
+    let body = match shape {
+        ResponseShape::Item => &format.success.item.body,
+        ResponseShape::Page => style
+            .and_then(|style| style.response.body.as_ref())
+            .unwrap_or(&format.success.page.body),
+        _ => return Ok(false),
+    };
+
+    tree_nodes_writes_relationship_slot(body)
+}
+
+// The templates a format writes itself: its success shapes and its error.
+fn format_templates(format: &WireFormat) -> Vec<&Template> {
+    let success = &format.success;
+    let shapes = [&success.item, &success.table, &success.list, &success.page];
+    let mut templates: Vec<&Template> = shapes
+        .iter()
+        .flat_map(|shape| iter::once(&shape.body).chain(shape.headers.iter().map(|h| &h.value)))
+        .collect();
+
+    templates.push(&format.error.body);
+    templates.extend(format.error.headers.iter().map(|header| &header.value));
+
+    templates
+}
+
+// A format whose own templates write a relationship slot declares the keys that render it.
+fn check_format_relationship_keys(
+    format: &WireFormat,
+    scope: &mut TreeNodesScope<'_, '_, '_>,
+) -> Result<(), PassError> {
+    let mut writes = false;
+
+    for template in format_templates(format) {
+        writes = writes || tree_nodes_writes_relationship_slot(template)?;
+    }
+
+    if !writes {
+        return Ok(());
+    }
+
+    for key in missing_relationship_keys(format) {
+        scope
+            .context
+            .report(tree_nodes_error(TreeNodesDiagnosticOptions {
+                rule: TreeNodesRule::FormatRelationships,
+                origin: tree_nodes_node_origin(&format.origin)?,
+                message: format!(
+                    "The format {} writes a relationship slot, but declares no {key}.",
+                    format.id
+                ),
+                fix: format!(
+                    "Declare {key} on the format: a format that renders relationships needs identifier, relationship and request.include."
+                ),
+                related: Vec::new(),
+            }));
+    }
+
+    Ok(())
 }
 /// What a slot with no value writes: `null` when `absent` is written null, else omitted.
 pub(crate) fn tree_nodes_absent(written: Option<&JsonValue>) -> Absent {
@@ -407,6 +588,22 @@ impl<'scope, 'draft, 'half, 'run> FormatReader<'scope, 'draft, 'half, 'run> {
             list,
             page,
         }))
+    }
+
+    // `identifier` and `relationship`: absent is fine, a refused template is reported.
+    fn relationship_template(
+        &mut self,
+        place: TreeNodesTemplatePlace,
+        key: &str,
+        written: Option<&JsonValue>,
+    ) -> Result<RelationshipTemplate, PassError> {
+        let Some(written) = written else {
+            return Ok(RelationshipTemplate::Absent);
+        };
+        let pointer = pointer_below(&self.pointer, &[key]);
+        let template = tree_nodes_template(&self.site(place), written, &pointer, self.scope)?;
+
+        Ok(template.map_or(RelationshipTemplate::Refused, RelationshipTemplate::Read))
     }
 
     fn shape(
@@ -704,6 +901,7 @@ pub(crate) fn tree_nodes_check_payloads(
                 check_item_collection_slot(&check, &written, scope)?;
                 check_member_names(&check, &written, scope)?;
                 check_slot_values(&check, &written, &written.template, None, scope)?;
+                check_style_relationship_keys(&check, &written, format, scope)?;
             }
         }
     }
@@ -796,6 +994,7 @@ fn written_templates(
     let format_owner = TemplateOwner {
         name: format!("the format {}", format.id.as_str()),
         origin: format.origin.clone(),
+        kind: OwnerKind::Format,
     };
     let success = shape_in(&format.success, shape);
     let format_headers = success.headers.iter().map(|header| WrittenTemplate {
@@ -820,6 +1019,7 @@ fn written_templates(
     let style_owner = TemplateOwner {
         name: format!("the paging style {}", style.id.as_str()),
         origin: style.origin.clone(),
+        kind: OwnerKind::PagingStyle,
     };
     let response = &style.response;
     let first = match &response.body {
@@ -1228,6 +1428,43 @@ fn check_merge(
         },
         scope,
     )
+}
+
+// A paging style body that writes a relationship slot needs the keys of the operation's format: the format's own
+// templates are checked with the format.
+fn check_style_relationship_keys(
+    check: &PayloadCheck<'_>,
+    written: &WrittenTemplate,
+    format: &WireFormat,
+    scope: &mut TreeNodesScope<'_, '_, '_>,
+) -> Result<(), PassError> {
+    if written.owner.kind != OwnerKind::PagingStyle
+        || !tree_nodes_writes_relationship_slot(&written.template)?
+    {
+        return Ok(());
+    }
+
+    for key in missing_relationship_keys(format) {
+        report_payload(
+            check,
+            &written.owner,
+            &PayloadFault {
+                rule: PayloadRule::FormatRelationships,
+                message: format!(
+                    "The operation {} renders a relationship slot through {}, but its format {} declares no {key}.",
+                    operation_id_of(check.operation)?,
+                    written.owner.name,
+                    format.id
+                ),
+                fix: format!(
+                    "Declare {key} on the format, or use a paging style that renders no relationships."
+                ),
+            },
+            scope,
+        )?;
+    }
+
+    Ok(())
 }
 
 // Two success responses of one operation may share a fault: it is reported once.

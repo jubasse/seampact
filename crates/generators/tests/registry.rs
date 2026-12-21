@@ -2,9 +2,11 @@
 
 use seampact_gen_probe::PROBES;
 use seampact_generators::registry;
-use seampact_ir::ContractIr;
+use seampact_ir::{ContractIr, Feature, RELATIONSHIPS_FEATURE};
 use seampact_json::JsonValue;
-use seampact_target::{FIRST_PARTY_TARGETS, Registry, artefact_declaration_problems};
+use seampact_target::{
+    FIRST_PARTY_TARGETS, GenerateRequest, Registry, TargetFailure, artefact_declaration_problems,
+};
 
 /// The first-party generators and the probes, so the checks run before the first family lands.
 fn every_generator() -> Registry {
@@ -71,6 +73,40 @@ fn the_build_registry_resolves_no_probe() {
         assert!(
             registry().lookup(probe_id).is_err(),
             "the build registry resolves the probe {probe_id}"
+        );
+    }
+}
+
+#[test]
+fn every_generator_refuses_the_relationships_feature_by_name() {
+    let text = std::fs::read_to_string(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../fixtures/expected/reference/ir/tasks.json"
+    ))
+    .unwrap();
+    let mut ir = ContractIr::from_json_text(&text).unwrap();
+    let feature = Feature::from_static(RELATIONSHIPS_FEATURE);
+
+    ir.features.push(feature.clone());
+
+    for operation in &mut ir.operations {
+        operation.features.push(feature.clone());
+    }
+
+    for generator in registry().generators() {
+        let id = generator.metadata().id;
+        let refusals = match generator.generate(&GenerateRequest::new(&ir)) {
+            Err(TargetFailure::Refused(refused)) => refused.0,
+            Err(TargetFailure::Internal(error)) => panic!("generator {id}: {error}"),
+            Ok(_) => panic!("generator {id} generated an IR with the relationships feature"),
+        };
+
+        assert!(
+            refusals
+                .iter()
+                .any(|refusal| refusal.code == "ir.feature.unsupported"
+                    && refusal.message.contains("'relationships'")),
+            "generator {id}: {refusals:?}"
         );
     }
 }

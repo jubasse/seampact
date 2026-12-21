@@ -204,6 +204,13 @@ export const derivationTable: readonly DerivationRow[] = derivationFreeze([
     ["schemaInvalid"],
     "derive.wire",
   ),
+  row(
+    "format.include",
+    "a safe operation answering its resource's item or a page of it, under a format with the include role whose rendered shape writes relationship slots",
+    "the include query parameter, the operation's include member, 400 for an unknown, dotted or empty name and for the key sent twice",
+    ["schemaInvalid"],
+    "derive.wire",
+  ),
   row("paging.gone", "a paging style with a since role", "410", ["gone"], null),
   row(
     "batch.read",

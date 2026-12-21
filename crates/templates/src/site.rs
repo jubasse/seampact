@@ -78,6 +78,10 @@ pub struct TemplateSite<'caller> {
     pub slots: &'caller [TemplateSlot],
     /// The slots `$as` adds: the element of the array slot and what is read from it.
     pub each_slots: &'caller [TemplateSlot],
+    /// The names of `slots` that no `$as` template may write: they have a value only outside it.
+    pub refused_in_each: &'caller [&'caller str],
+    /// The names of `slots` that a fix message never suggests: they only fit formats that render relationships.
+    pub unsuggested: &'caller [&'caller str],
     /// The owner, as messages name it: `the format acmeEnvelope`, `the paging style cursor`.
     pub owner: &'caller str,
     /// The place, as messages name it: `success.item`, `an error body`.

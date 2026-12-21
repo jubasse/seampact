@@ -18,6 +18,10 @@ use super::partitions::{
     BARE_SOURCES, ID_TYPE_KINDS, KNOWN_TYPE_USE_KINDS, NAMED_SOURCES, PLAIN_WIRE_KINDS,
     PROOF_REFUSED_KINDS, QUERY_WIRE_KINDS, QUERY_WIRE_MEMBERS,
 };
+use super::relationships::{
+    check_operation_include, check_relationship_fields, check_relationship_targets,
+    check_relationship_templates,
+};
 use super::right_subjects::{check_field_right, check_sort_key};
 use super::violation::{IrInvariantId, Violations};
 use crate::IrError;
@@ -62,7 +66,11 @@ pub(super) fn check_object(
         Some("Operation") => {
             check_operation_members(value, pointer, &view.operation, out)?;
             check_cookie_csrf(value, pointer, view.operation.schemes, out);
+            check_relationship_fields(value, pointer, view.schema_entries, out);
+            check_relationship_targets(value, pointer, &view.operation, view.schema_entries, out);
+            check_operation_include(value, pointer, &view.operation, out);
         }
+        Some("WireFormat") => check_relationship_templates(value, pointer, out),
         Some("FieldWire") => check_field_wire(value, pointer, out)?,
         Some("FieldRight") => check_field_right(value, pointer, view.rights, out)?,
         Some("SortKey") => check_sort_key(value, pointer, view.rights, out)?,

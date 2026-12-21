@@ -1243,6 +1243,33 @@ export interface OperationResource {
   type: string;
   idParam?: string;
   idProperty?: string;
+  /** The records the resource refers to, sorted by name; absent when there is none (ADR 0004 section 7). */
+  relationships?: Relationship[];
+}
+
+/** The collection a relationship points to, self-contained so a target reads no other operation; 'memberPath' is the member url path, absent when the api has no member 'get' of the target. */
+export interface RelationshipTarget {
+  /** The '$collection' value of the target. */
+  type: string;
+  idParam: string;
+  idProperty: string;
+  item: TypeUse;
+  memberPath?: string;
+}
+
+/** A relationship of a resource (invariants ir.relationship.field and ir.relationship.target): 'field' is the optional item property that carries the related records, a list for 'many', nullable otherwise. */
+export interface Relationship {
+  name: string;
+  field: string;
+  many: boolean;
+  target: RelationshipTarget;
+  origin: Origin;
+}
+
+/** The derived include query parameter, also listed in params.query with derivedFrom 'format.include' (invariant ir.operation.include). */
+export interface OperationInclude {
+  param: string;
+  derivedFrom: DerivedFrom;
 }
 
 /** A route example; with 'error', 'value' holds the code's params. */
@@ -1285,6 +1312,7 @@ export interface Operation {
   owner?: Owner;
   cache?: Cache;
   paging?: Paging;
+  include?: OperationInclude;
   filteredBy?: RightId;
   degradable?: Degradable;
   budgetMs?: number;
@@ -1343,7 +1371,24 @@ export interface ErrorShape {
   headers: HeaderTemplate[];
 }
 
-/** A wire format (A30, ADR 0008). */
+/** Where the include request role is read. */
+export type IncludePlacement = "query";
+
+/** How the include list is written: 'comma' (include=a,b) or 'repeat' (include=a&include=b). */
+export type IncludeStyle = "comma" | "repeat";
+
+export interface IncludeRole {
+  in: IncludePlacement;
+  name: string;
+  style: IncludeStyle;
+}
+
+/** The request roles of a format. */
+export interface FormatRequest {
+  include?: IncludeRole;
+}
+
+/** A wire format (A30, ADR 0008). 'identifier' and 'relationship' hold the templates of a related record and of one relationship's value; a format whose own templates write a relationship slot has both and 'request.include' (invariant ir.format.relationship-templates). */
 export interface WireFormat {
   id: FormatId;
   origin: Origin;
@@ -1352,6 +1397,9 @@ export interface WireFormat {
   success: SuccessShapes;
   meta: Record<string, MetaMember>;
   error: ErrorShape;
+  request?: FormatRequest;
+  identifier?: Template;
+  relationship?: Template;
 }
 
 /** The role of a paging request parameter. */

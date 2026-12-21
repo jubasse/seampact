@@ -110,6 +110,7 @@ sym	crates/ir/src/derivation_ids.rs	CONVENTIONS_EVERY	constant	pub		The `convent
 sym	crates/ir/src/derivation_ids.rs	CSRF_COOKIE_WRITE	constant	pub		The `csrf.cookieWrite` row of the derivation table.
 sym	crates/ir/src/derivation_ids.rs	DEPRECATION_HEADERS	constant	pub		The `deprecation.headers` row of the derivation table.
 sym	crates/ir/src/derivation_ids.rs	FIELD_RIGHT_RESTRICTED	constant	pub		The `fieldRight.restricted` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	FORMAT_INCLUDE	constant	pub		The `format.include` row of the derivation table.
 sym	crates/ir/src/derivation_ids.rs	IDEMPOTENCY_WRITE	constant	pub		The `idempotency.write` row of the derivation table.
 sym	crates/ir/src/derivation_ids.rs	IDENTITY_AUTHENTICATE	constant	pub		The `identity.authenticate` row of the derivation table.
 sym	crates/ir/src/derivation_ids.rs	IDENTITY_DEADLINE	constant	pub		The `identity.deadline` row of the derivation table.
@@ -152,8 +153,10 @@ file	crates/ir/src/formats.rs	Wire formats, paging styles and the templates they
 sym	crates/ir/src/formats.rs	ArrayTemplate	struct	pub	2	The `ArrayTemplate` definition.
 sym	crates/ir/src/formats.rs	EachTemplate	struct	pub	2	The `EachTemplate` definition.
 sym	crates/ir/src/formats.rs	ErrorShape	struct	pub	2	The `ErrorShape` definition.
+sym	crates/ir/src/formats.rs	FormatRequest	struct	pub		The request roles of a format.
 sym	crates/ir/src/formats.rs	GroupTemplate	struct	pub	2	The `GroupTemplate` definition.
 sym	crates/ir/src/formats.rs	HeaderTemplate	struct	pub	2	The `HeaderTemplate` definition.
+sym	crates/ir/src/formats.rs	IncludeRole	struct	pub	2	The `IncludeRole` definition.
 sym	crates/ir/src/formats.rs	LiteralTemplate	struct	pub	2	The `LiteralTemplate` definition.
 sym	crates/ir/src/formats.rs	MetaMember	struct	pub		A member of the format's $meta: 'source' set if and only if 'fill' is 'source' (invariant ir.meta.source).
 sym	crates/ir/src/formats.rs	NamedTemplate	struct	pub	2	The `NamedTemplate` definition.
@@ -317,6 +320,7 @@ sym	crates/ir/src/operation.rs	InputProof	struct	pub	2	A body field the compiler
 sym	crates/ir/src/operation.rs	Operation	struct	pub		An HTTP operation (ADR 0004 section 7).
 sym	crates/ir/src/operation.rs	OperationError	struct	pub		A code the operation can answer, declared or derived.
 sym	crates/ir/src/operation.rs	OperationExample	struct	pub		A route example; with 'error', 'value' holds the code's params.
+sym	crates/ir/src/operation.rs	OperationInclude	struct	pub		The derived include query parameter, also listed in params.query with derivedFrom 'format.include' (invariant ir.operation.include).
 sym	crates/ir/src/operation.rs	OperationInput	struct	pub		The request body.
 sym	crates/ir/src/operation.rs	OperationMaturity	struct	pub	2	The `OperationMaturity` definition.
 sym	crates/ir/src/operation.rs	OperationRef	struct	pub		A kind-tagged operation reference (ADR 0014).
@@ -331,6 +335,8 @@ sym	crates/ir/src/operation.rs	PrincipalRequirement	struct	pub	2	The `PrincipalR
 sym	crates/ir/src/operation.rs	PublicAccess	struct	pub	2	The `PublicAccess` definition.
 sym	crates/ir/src/operation.rs	QueryWire	struct	pub		The wire form of a query parameter (FR-30).
 sym	crates/ir/src/operation.rs	RefuseUnknownQuery	struct	pub	2	The `RefuseUnknownQuery` definition.
+sym	crates/ir/src/operation.rs	Relationship	struct	pub	2	A relationship of a resource (invariants ir.relationship.field and ir.relationship.target): 'field' is the optional item property that ca...
+sym	crates/ir/src/operation.rs	RelationshipTarget	struct	pub		The collection a relationship points to, self-contained so a target reads no other operation; 'memberPath' is the member url path, absent...
 sym	crates/ir/src/operation.rs	RequirementSubject	struct	pub	2	The `RequirementSubject` definition.
 sym	crates/ir/src/operation.rs	Response	struct	pub		A success or derived non-error response.
 sym	crates/ir/src/operation.rs	ResponseHeader	struct	pub	2	The `ResponseHeader` definition.
@@ -404,6 +410,7 @@ sym	crates/ir/src/support.rs	IrSupportCode	enum	pub		Why a document is not one a
 sym	crates/ir/src/support.rs	IrSupportCode.as_str	method	pub		The code as the TypeScript writes it.
 sym	crates/ir/src/support.rs	IrSupportMismatch	struct	pub		One unsupported member of a document.
 sym	crates/ir/src/support.rs	IrSupportValue	enum	pub		A value a mismatch shows: a string or a number.
+sym	crates/ir/src/support.rs	RELATIONSHIPS_FEATURE	constant	pub		The must-understand feature of an operation under a format that declares the include request role.
 sym	crates/ir/src/support.rs	UnknownKind	enum	private	6	
 sym	crates/ir/src/support.rs	UnknownKind.code	method	private	4	
 sym	crates/ir/src/support.rs	UnknownKind.known	method	private		

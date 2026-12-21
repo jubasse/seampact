@@ -91,6 +91,10 @@ const SORTED_ARRAYS: &[(&str, &[KeyPart])] = &[
     ("Operation.responses", &[KeyPart::Number(&["status"])]),
     ("Operation.tags", VALUE),
     ("OperationError.roles", &[KeyPart::Text(&["role"])]),
+    (
+        "OperationResource.relationships",
+        &[KeyPart::Text(&["name"])],
+    ),
     ("OptionalAccess.schemes", VALUE),
     ("Paging.sortKeys", &[KeyPart::Text(&["key"])]),
     ("PagingStyle.handlerResult", VALUE),

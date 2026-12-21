@@ -5,6 +5,9 @@ use seampact_json::{JsonNumber, JsonObject, JsonValue, stringify_json};
 
 use crate::{ContractIr, DeclarationKind, Feature, OperationId};
 
+/// The must-understand feature of an operation under a format that declares the include request role.
+pub const RELATIONSHIPS_FEATURE: &str = "relationships";
+
 /// What a reader declares it reads: the `irVersion` values, the exact `irRevision`, and the
 /// declaration kinds and must-understand features it supports.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

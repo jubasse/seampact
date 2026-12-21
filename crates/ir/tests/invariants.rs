@@ -1485,3 +1485,166 @@ fn a_retry_header_derived_from_another_derivation_breaks_retry_header() {
         at(IrInvariantId::ErrorRetryHeader, &header)
     );
 }
+
+const INCLUDE_OPERATION: &str = "/operations/0";
+const INCLUDE_RELATIONSHIP: &str = "/operations/0/resource/relationships/0";
+
+// The include operation renders a `Task` item, the shape its relationship fields are read from.
+fn render_the_task_item(ir: &mut Value) {
+    set(
+        ir,
+        INCLUDE_OPERATION,
+        "responses",
+        json!([{
+            "status": 200,
+            "shape": "item",
+            "body": { "kind": "ref", "schema": "Task" },
+            "headers": [],
+        }]),
+    );
+}
+
+fn subtasks_property() -> Value {
+    json!({
+        "name": "subtasks",
+        "type": { "kind": "array", "items": { "kind": "ref", "schema": "Task" } },
+        "optional": true,
+        "nullable": false,
+        "sensitive": false,
+        "deprecated": false,
+        "docs": {},
+        "extensions": {},
+        "origin": { "layer": "api", "pointer": "/schemas/Task/properties/subtasks" },
+    })
+}
+
+#[test]
+fn a_format_that_writes_a_relationship_slot_needs_its_templates_and_the_include_role() {
+    let relationships_body = json!({ "kind": "slot", "slot": "relationships", "path": [] });
+    let complete = after(|ir| {
+        set(
+            ir,
+            "/formats/bare/success/item",
+            "body",
+            relationships_body.clone(),
+        );
+    });
+    let without_templates = after(|ir| {
+        set(
+            ir,
+            "/formats/bare/success/item",
+            "body",
+            relationships_body.clone(),
+        );
+        remove(ir, "/formats/bare", "identifier");
+        remove(ir, "/formats/bare", "relationship");
+        remove(ir, "/formats/bare", "request");
+    });
+
+    assert_eq!(complete, Found::new());
+    assert_eq!(
+        of(
+            without_templates,
+            IrInvariantId::FormatRelationshipTemplates
+        ),
+        vec![
+            (
+                IrInvariantId::FormatRelationshipTemplates,
+                "/formats/bare".to_owned()
+            );
+            3
+        ]
+    );
+}
+
+#[test]
+fn an_include_the_format_or_the_parameter_does_not_back_breaks_operation_include() {
+    let without_parameter = after(|ir| {
+        set(
+            ir,
+            &format!("{INCLUDE_OPERATION}/params"),
+            "query",
+            json!([]),
+        );
+    });
+    let without_role = after(|ir| remove(ir, "/formats/bare", "request"));
+    let without_include = after(|ir| remove(ir, INCLUDE_OPERATION, "include"));
+
+    assert_eq!(
+        without_parameter,
+        at(
+            IrInvariantId::OperationInclude,
+            &format!("{INCLUDE_OPERATION}/include")
+        )
+    );
+    assert_eq!(
+        of(without_role, IrInvariantId::OperationInclude),
+        at(
+            IrInvariantId::OperationInclude,
+            &format!("{INCLUDE_OPERATION}/include")
+        )
+    );
+    assert_eq!(
+        without_include,
+        at(IrInvariantId::OperationInclude, INCLUDE_OPERATION)
+    );
+}
+
+#[test]
+fn a_relationship_target_that_differs_from_the_apis_resource_breaks_relationship_target() {
+    let found = after(|ir| {
+        set(
+            ir,
+            &format!("{INCLUDE_RELATIONSHIP}/target"),
+            "idParam",
+            json!("id"),
+        );
+    });
+
+    assert_eq!(
+        found,
+        at(
+            IrInvariantId::RelationshipTarget,
+            &format!("{INCLUDE_RELATIONSHIP}/target")
+        )
+    );
+}
+
+#[test]
+fn a_relationship_field_the_rendered_item_lacks_or_mistypes_breaks_relationship_field() {
+    let missing = after(render_the_task_item);
+    let right = after(|ir| {
+        render_the_task_item(ir);
+        list(ir, "/schemas/Task/properties").push(subtasks_property());
+    });
+    let required = after(|ir| {
+        render_the_task_item(ir);
+
+        let mut property = subtasks_property();
+
+        property["optional"] = json!(false);
+        list(ir, "/schemas/Task/properties").push(property);
+    });
+    let not_a_list = after(|ir| {
+        render_the_task_item(ir);
+
+        let mut property = subtasks_property();
+
+        property["type"] = json!({ "kind": "ref", "schema": "Task" });
+        list(ir, "/schemas/Task/properties").push(property);
+    });
+
+    assert_eq!(
+        missing,
+        at(IrInvariantId::RelationshipField, INCLUDE_RELATIONSHIP)
+    );
+    assert_eq!(right, Found::new());
+    assert_eq!(
+        required,
+        at(IrInvariantId::RelationshipField, INCLUDE_RELATIONSHIP)
+    );
+    assert_eq!(
+        not_a_list,
+        at(IrInvariantId::RelationshipField, INCLUDE_RELATIONSHIP)
+    );
+}

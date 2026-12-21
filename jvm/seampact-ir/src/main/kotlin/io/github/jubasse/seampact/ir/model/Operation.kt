@@ -616,6 +616,7 @@ public data class Operation(
     public val owner: Owner? = null,
     public val cache: Cache? = null,
     public val paging: Paging? = null,
+    public val include: OperationInclude? = null,
     public val filteredBy: RightId? = null,
     public val degradable: Degradable? = null,
     public val budgetMs: Long? = null,
@@ -655,6 +656,13 @@ public data class OperationExample(
     public val value: JsonElement,
 )
 
+/** The derived include query parameter, also listed in params.query with derivedFrom 'format.include' (invariant ir.operation.include). */
+@Serializable
+public data class OperationInclude(
+    public val param: String,
+    public val derivedFrom: DerivedFrom,
+)
+
 /** The request body. */
 @Serializable
 public data class OperationInput(
@@ -690,6 +698,8 @@ public data class OperationResource(
     public val type: String,
     public val idParam: String? = null,
     public val idProperty: String? = null,
+    /** The records the resource refers to, sorted by name; absent when there is none (ADR 0004 section 7). */
+    public val relationships: List<Relationship>? = null,
 )
 
 @Serializable
@@ -964,6 +974,27 @@ public sealed interface RefusedCredential {
 }
 
 internal object RefusedCredentialSerializer : IrOpenEnumSerializer<RefusedCredential>("RefusedCredential", RefusedCredential::of, RefusedCredential::value)
+
+/** A relationship of a resource (invariants ir.relationship.field and ir.relationship.target): 'field' is the optional item property that carries the related records, a list for 'many', nullable otherwise. */
+@Serializable
+public data class Relationship(
+    public val name: String,
+    public val field: String,
+    public val many: Boolean,
+    public val target: RelationshipTarget,
+    public val origin: Origin,
+)
+
+/** The collection a relationship points to, self-contained so a target reads no other operation; 'memberPath' is the member url path, absent when the api has no member 'get' of the target. */
+@Serializable
+public data class RelationshipTarget(
+    /** The '$collection' value of the target. */
+    public val type: String,
+    public val idParam: String,
+    public val idProperty: String,
+    public val item: TypeUse,
+    public val memberPath: String? = null,
+)
 
 /** A requirement, in declared order (FR-5). Must act: an unknown tag makes the IR invalid for every reader. */
 @Serializable(with = RequirementSerializer::class)

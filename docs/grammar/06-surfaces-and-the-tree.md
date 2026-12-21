@@ -69,6 +69,7 @@ tasks:
 | `singular` | collection | the noun of member operation ids, instead of the one derived from `id` (below) |
 | `resourceType` | collection, single | the value of the `$collection` slot (a JSON:API `type`, a HAL `_embedded` key), when it differs from the node name: `blog-posts` |
 | `item` | collection, single | the schema of one record; a collection without `ops` that need it may omit it, and a single with neither `item` nor `ops` only groups its `routes` (`me` in the worked example) |
+| `relationships` | collection, single | the records this resource refers to, by name: `{ <name>: { collection, many, field } }` (below) |
 | `owner` | collection, single | `caller`: see write semantics |
 | `concurrency` | collection, single | `{ version: <body or query source>, field: <item field> }`; on a member route, `concurrency: inherit` |
 | `ops` | collection, single | the shorthand routes; see below |
@@ -94,6 +95,32 @@ projectTasks:
 ```
 
 A group's path parameters are not member ids, so they derive no `notFound` (ADR 0006 section 5): a scope that reads them answers a missing one, as here, or a code attached on the group does. A route written directly in the group's `routes` takes the group's name in its operation id, while a collection below it names its own (`listTasks`). The two-collection form stays the one to use when the parents have operations of their own.
+
+#### Relationships
+
+```yaml
+# notes/api.yaml (excerpt: a node under routes)
+notes:
+  kind: collection
+  id: { noteId: NoteId }
+  item: Note                       # Note has `tags?: Tag[]` and `author?: User | null`
+  ops: [list, get]
+  relationships:
+    tags: { collection: tags, many: true }
+    author: { collection: users }
+tags:
+  kind: collection
+  id: { tagId: TagId }
+  item: Tag
+  ops: [get]
+```
+
+- `collection` names the target by its `$collection` value (`resourceType`, else the node name). It must resolve to exactly one collection whose member `get` has no path parameter but its id parameter; no candidate, several candidates (even with the same item) or a nested target is one compile error listing the candidates and the fix (`resourceType`). A target without a member `get` is accepted; only `$itemSelf` and `$self` over it are refused (`format.self.member-route`, naming the relationship).
+- `many` is `false` by default.
+- `field` is the item property that carries the related records, the relationship's name by default. It is optional and typed as a list of the target's item for `many`, optional and nullable and typed as the target's item for a to-one; otherwise a compile error names the relationship, the property and the expected type. The property holds records, not ids.
+- Names follow the field name rules and are unique per node; a name equal to an item property other than its `field` is a compile error. A format's own reserved member names (JSON:API's `type` and `id`) are checked by the pack.
+- `create` and `update` derive no input (section 7), so nothing derives nested records; an authored input that reuses the item keeps the field as an ordinary field, since a body is never rendered through a template.
+- Refused by name where a contract could ask for them: nested include paths (`author.company`), relationship links and routes, linkage without `include`, sparse fieldsets, polymorphic relationships, relationships to a single and targets nested under parent path parameters.
 
 #### The `ops` shorthand
 

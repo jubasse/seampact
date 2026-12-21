@@ -237,6 +237,15 @@ open_enums! {
         Handler = "handler",
         Source = "source",
     }
+    /// Where the include request role is read.
+    IncludePlacement, must_act: false {
+        Query = "query",
+    }
+    /// How the include list is written: 'comma' (include=a,b) or 'repeat' (include=a&include=b).
+    IncludeStyle, must_act: false {
+        Comma = "comma",
+        Repeat = "repeat",
+    }
     /// The role of a paging request parameter.
     PagingRole, must_act: false {
         Cursor = "cursor",

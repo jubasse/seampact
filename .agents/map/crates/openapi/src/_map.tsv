@@ -165,6 +165,7 @@ sym	crates/openapi/src/lib.rs	paging	module	private
 sym	crates/openapi/src/lib.rs	parameters	module	private		
 sym	crates/openapi/src/lib.rs	prefix_document	module	private		
 sym	crates/openapi/src/lib.rs	record_slots	module	private		
+sym	crates/openapi/src/lib.rs	relationship_slots	module	private		
 sym	crates/openapi/src/lib.rs	responses	module	private		
 sym	crates/openapi/src/lib.rs	rights	module	private		
 sym	crates/openapi/src/lib.rs	schemas	module	private		
@@ -222,6 +223,7 @@ file	crates/openapi/src/paging.rs	The paging of an operation: the default limit 
 sym	crates/openapi/src/paging.rs	ITEMS_SLOT	constant	private		The slot of the records of a page.
 sym	crates/openapi/src/paging.rs	ITEM_SELF_SLOT	constant	private		The slot of the member URL of one record, inside `$each`.
 sym	crates/openapi/src/paging.rs	ITEM_SLOT	constant	private		The slot of one record, inside `$each` over the records.
+sym	crates/openapi/src/paging.rs	add_relationship_slots	function	private		The relationship slots of a page: `$included` of the body, and `$itemCollection` and `$itemRelationships` of each element.
 sym	crates/openapi/src/paging.rs	page_body_schema	function	pub(crate)		The schema of a page body: the style's own body, or the format's page shape, over the item schema.
 sym	crates/openapi/src/paging.rs	paging_limit_default	function	pub(crate)		The default limit of the operation when the parameter `name` in `place` is its limit role.
 sym	crates/openapi/src/paging.rs	paging_role_slots	function	private		The slots a paging style's response body reads, by role.
@@ -257,11 +259,33 @@ sym	crates/openapi/src/prefix_document.rs	with_prefixed_key_member	function	priv
 sym	crates/openapi/src/prefix_document.rs	with_schema_references	function	private		A copy where each `$ref`, discriminator mapping and extension member naming a schema of the document names the prefixed key; any other st...
 sym	crates/openapi/src/prefix_document.rs	with_schema_references_in_object	function	private	3	
 file	crates/openapi/src/record_slots.rs	The record slots of a body template: `$id` and `$fields` of an item, `$itemId` and `$itemFields` of a page element.
+sym	crates/openapi/src/record_slots.rs	RecordSchemas	struct	pub(crate)		The id slot and the fields of a record.
 sym	crates/openapi/src/record_slots.rs	RecordSlotNames	enum	pub(crate)		Which slot names a record's id and fields take.
 sym	crates/openapi/src/record_slots.rs	RecordSlotNames.fields	method	private	2	The slot that holds the record without its id member.
 sym	crates/openapi/src/record_slots.rs	RecordSlotNames.id	method	private	4	The slot that holds the record's id.
 sym	crates/openapi/src/record_slots.rs	add_record_slots	function	pub(crate)		Adds the id and fields slots of `record` to `slots`.
-sym	crates/openapi/src/record_slots.rs	fields_schema	function	private	2	The record without its id member: the object schema with that property and its `required` entry left out.
+sym	crates/openapi/src/record_slots.rs	record_schemas	function	pub(crate)	2	The id slot and the fields of `record`, a reference to an object schema that has `id_property`, with the `hidden` properties left out of ...
+sym	crates/openapi/src/record_slots.rs	visible_record_schema	function	pub(crate)		The schema of `record` as an operation that derives the include parameter writes it: inline, without its relationship fields.
+sym	crates/openapi/src/record_slots.rs	without_properties	function	private	3	The object schema with the named properties and their `required` entries left out.
+file	crates/openapi/src/relationship_slots.rs	The relationship slots of a body template: `$relationships` and `$included` of an item or a page, `$itemRelationships` of a page element,...
+sym	crates/openapi/src/relationship_slots.rs	INCLUDED_SLOT	constant	pub(crate)		The slot that holds the related records of the body.
+sym	crates/openapi/src/relationship_slots.rs	ITEM_COLLECTION_SLOT	constant	pub(crate)		The slot that holds the collection value of an element.
+sym	crates/openapi/src/relationship_slots.rs	ITEM_FIELDS_SLOT	constant	private		
+sym	crates/openapi/src/relationship_slots.rs	ITEM_ID_SLOT	constant	private		
+sym	crates/openapi/src/relationship_slots.rs	ITEM_RELATIONSHIPS_SLOT	constant	pub(crate)		The same slot over an element of a page.
+sym	crates/openapi/src/relationship_slots.rs	ITEM_SELF_SLOT	constant	private		
+sym	crates/openapi/src/relationship_slots.rs	LINKAGE_SLOT	constant	private		
+sym	crates/openapi/src/relationship_slots.rs	RELATIONSHIPS_SLOT	constant	pub(crate)		The slot of an item body that holds the requested relationships.
+sym	crates/openapi/src/relationship_slots.rs	RelationshipSlots	struct	pub(crate)		The slots an operation under a format with the include role adds to its body.
+sym	crates/openapi/src/relationship_slots.rs	RelationshipSlots.never_sent	method	private		
+sym	crates/openapi/src/relationship_slots.rs	TargetRecord	struct	private		What a relationship's target contributes to the slots.
+sym	crates/openapi/src/relationship_slots.rs	hidden_relationship_fields	function	pub(crate)		The relationship fields of the operation's resource when the operation derives the include parameter: they reach the wire only through th...
+sym	crates/openapi/src/relationship_slots.rs	included_slot	function	private	2	`$included`: the related records of every target, each `$as` element reading its own target's slots.
+sym	crates/openapi/src/relationship_slots.rs	linkage_schema	function	private		The schema of the linkage of one relationship: the identifier of the related record, an array of them for `many`, or `null` for an empty ...
+sym	crates/openapi/src/relationship_slots.rs	one_of_distinct	function	private	4	The one schema, or `anyOf` the distinct ones.
+sym	crates/openapi/src/relationship_slots.rs	relationship_fields_of	function	private		The relationship fields the resources of `collection` declare, whichever operation lists them.
+sym	crates/openapi/src/relationship_slots.rs	relationship_slots	function	pub(crate)		The slots of the relationships of `operation` under `format`, or `None` when the format has no include role.
+sym	crates/openapi/src/relationship_slots.rs	target_record	function	private		
 file	crates/openapi/src/responses.rs	The responses of an operation.
 sym	crates/openapi/src/responses.rs	CACHE_CONTROL_HEADER	constant	private		The `Cache-Control` header.
 sym	crates/openapi/src/responses.rs	NOT_MODIFIED_STATUS	constant	private		The status of a response that reuses the cached body.
@@ -357,7 +381,7 @@ sym	crates/openapi/src/templates.rs	SlotValue.never_sent	method	pub(crate)		A sl
 sym	crates/openapi/src/templates.rs	SlotValue.with_presence	method	private	4	
 sym	crates/openapi/src/templates.rs	array_template_schema	function	private	2	The schema of an array template: its items in order, each always written, since an item with no value would shift the others.
 sym	crates/openapi/src/templates.rs	constant_text	function	private	2	The text a template always writes, or `None` when a part is not a known constant.
-sym	crates/openapi/src/templates.rs	each_schema	function	private	2	The array schema of `$each`: the schema of `$as` over the elements of the array slot.
+sym	crates/openapi/src/templates.rs	each_schema	function	private	2	The array schema of `$each`: the schema of `$as` over the elements of the array slot, which has a value when the slot does.
 sym	crates/openapi/src/templates.rs	is_in_plain_object	function	private		Whether `name` is a key of a fresh JavaScript object holding `properties`: its own members and the names `Object.prototype` carries.
 sym	crates/openapi/src/templates.rs	member_name_of	function	private	2	The text a member name writes: its own, or the constant of the slot that names it.
 sym	crates/openapi/src/templates.rs	members_writing_slot	function	pub(crate)		The names of the members of an object template that write `slot` whole.

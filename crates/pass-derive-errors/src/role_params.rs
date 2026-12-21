@@ -349,6 +349,8 @@ fn read_written(
         let mut template_site = TemplateSite {
             slots: &slots.slots,
             each_slots: &slots.each_slots,
+            refused_in_each: &[],
+            unsuggested: &[],
             owner: &slots.owner,
             place_name: &slots.place_name,
             example_slot: &slots.example_slot,

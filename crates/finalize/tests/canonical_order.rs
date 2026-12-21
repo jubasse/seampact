@@ -65,6 +65,38 @@ fn errors_sort_by_status_then_code_and_an_undeclared_code_last() -> TestResult {
 }
 
 #[test]
+fn the_relationships_of_a_resource_sort_by_name() -> TestResult {
+    let mut ir = json(&json!({
+        "operations": [{
+            "id": "op",
+            "resource": { "type": "notes", "relationships": [
+                { "name": "tags" },
+                { "name": "author" },
+                { "name": "comments" }
+            ] }
+        }]
+    }))?;
+
+    finalize_canonical_order(&mut ir).map_err(|error| error.to_string())?;
+
+    let first_operation = match &ir {
+        seampact_json::JsonValue::Object(root) => match root.get("operations") {
+            Some(seampact_json::JsonValue::Array(operations)) => operations.first(),
+            _ => None,
+        },
+        _ => None,
+    };
+    let names = match first_operation {
+        Some(operation) => texts_at(operation, &["resource", "relationships"], "name"),
+        None => Vec::new(),
+    };
+
+    assert_eq!(names, ["author", "comments", "tags"]);
+
+    Ok(())
+}
+
+#[test]
 fn integers_above_2_pow_53_tie_as_numbers_and_order_by_their_bytes() -> TestResult {
     let mut ir = json(&json!({
         "lint": { "allows": [

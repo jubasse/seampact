@@ -54,11 +54,11 @@ pub use declarations::{
 pub use document::to_json_value;
 pub use error::IrError;
 pub use formats::{
-    ArrayTemplate, EachTemplate, ErrorShape, GroupTemplate, HeaderTemplate, LiteralTemplate,
-    MetaMember, NamedTemplate, ObjectTemplate, ObjectTemplateMember, PagingLink, PagingRequestRole,
-    PagingResponse, PagingStyle, PlainMemberName, PlainTextPart, Shape, SlotGroupKey,
-    SlotMemberName, SlotTemplate, SlotTextPart, SuccessShapes, TextGroupKey, TextTemplate,
-    WireFormat,
+    ArrayTemplate, EachTemplate, ErrorShape, FormatRequest, GroupTemplate, HeaderTemplate,
+    IncludeRole, LiteralTemplate, MetaMember, NamedTemplate, ObjectTemplate, ObjectTemplateMember,
+    PagingLink, PagingRequestRole, PagingResponse, PagingStyle, PlainMemberName, PlainTextPart,
+    Shape, SlotGroupKey, SlotMemberName, SlotTemplate, SlotTextPart, SuccessShapes, TextGroupKey,
+    TextTemplate, WireFormat,
 };
 pub use ids::{
     BucketId, DecimalLiteral, DerivationId, DocumentId, EnumId, ErrorCode, ExtensionKey,
@@ -78,22 +78,24 @@ pub use layer::Layer;
 pub use open_enums::{
     Absent, ApiKind, ApiRole, CacheVisibility, CallerKind, CompatPolicy, DeclarationKind,
     Direction, ErrorRole, ExtensionPlace, FieldRightAlways, FieldWireKind, HandlerResultMember,
-    HeaderSemantic, HeaderSide, HeaderUseFor, HttpMethod, IdempotencyEnforcement, InputMediaType,
-    InputPolicy, Int64Wire, InternalPolicy, JsonMediaType, LintSeverity, Maturity, MaturitySource,
-    MetaFill, NameRole, NatureBase, OPEN_ENUMS, OpShorthand, OpenEnumEntry, OutputEnumForm,
-    OverLimitPolicy, OwnerKind, PagingParamPlacement, PagingParamStyle, PagingPosition, PagingRole,
-    PagingToken, PathVersionMode, ProofPlacement, QueryStyle, QueryWireKind, RefusedCredential,
-    ResponseHeaderSemantic, ResponseShape, RetryUnit, ScalarType, SignatureEncoding,
-    UnknownKeysPolicy, UnknownValue, UrlForm, UrlRole, ValueSourceIn,
+    HeaderSemantic, HeaderSide, HeaderUseFor, HttpMethod, IdempotencyEnforcement, IncludePlacement,
+    IncludeStyle, InputMediaType, InputPolicy, Int64Wire, InternalPolicy, JsonMediaType,
+    LintSeverity, Maturity, MaturitySource, MetaFill, NameRole, NatureBase, OPEN_ENUMS,
+    OpShorthand, OpenEnumEntry, OutputEnumForm, OverLimitPolicy, OwnerKind, PagingParamPlacement,
+    PagingParamStyle, PagingPosition, PagingRole, PagingToken, PathVersionMode, ProofPlacement,
+    QueryStyle, QueryWireKind, RefusedCredential, ResponseHeaderSemantic, ResponseShape, RetryUnit,
+    ScalarType, SignatureEncoding, UnknownKeysPolicy, UnknownValue, UrlForm, UrlRole,
+    ValueSourceIn,
 };
 pub use operation::{
     Binding, Cache, CacheDirectives, CallerCacheControl, Concurrency, Degradable, Deprecation,
     DerivedCsrf, DerivedIdempotency, ErrorRoleBinding, ExemptCsrf, ExemptIdempotency, FieldRight,
     FieldRightSubject, FieldWire, IdentityAccess, IgnoreUnknownQuery, InputField, InputProof,
-    Operation, OperationError, OperationExample, OperationInput, OperationMaturity, OperationRef,
-    OperationResource, OperationScope, OptionalAccess, Owner, Paging, Param, Params,
-    PrincipalRequirement, PublicAccess, QueryWire, RefuseUnknownQuery, RequirementSubject,
-    Response, ResponseHeader, RetryHeader, RightRequirement, RuleRequirement, SortKey,
+    Operation, OperationError, OperationExample, OperationInclude, OperationInput,
+    OperationMaturity, OperationRef, OperationResource, OperationScope, OptionalAccess, Owner,
+    Paging, Param, Params, PrincipalRequirement, PublicAccess, QueryWire, RefuseUnknownQuery,
+    Relationship, RelationshipTarget, RequirementSubject, Response, ResponseHeader, RetryHeader,
+    RightRequirement, RuleRequirement, SortKey,
 };
 pub use same_type_use::is_ir_same_type_use;
 pub use schema_files::{IR_SCHEMA_FILES, IrSchemaFile};
@@ -109,8 +111,8 @@ pub use sensitive_field::{
 };
 pub use source_map::{SourceLocation, SourceMap};
 pub use support::{
-    IrSupport, IrSupportCode, IrSupportMismatch, IrSupportValue, check_contract_ir_support,
-    check_ir_support,
+    IrSupport, IrSupportCode, IrSupportMismatch, IrSupportValue, RELATIONSHIPS_FEATURE,
+    check_contract_ir_support, check_ir_support,
 };
 pub use unions::{
     Access, ApiVersion, Csrf, EnumSource, GroupKey, Idempotency, Identity, KeysPolicy, KnownAccess,

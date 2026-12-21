@@ -60,9 +60,33 @@
         "headers": { "type": "array", "items": { "$ref": "#/$defs/HeaderTemplate" } }
       }
     },
+    "IncludePlacement": {
+      "type": "string",
+      "description": "Where the include request role is read.",
+      "x-seampact-known": ["query"]
+    },
+    "IncludeStyle": {
+      "type": "string",
+      "description": "How the include list is written: 'comma' (include=a,b) or 'repeat' (include=a&include=b).",
+      "x-seampact-known": ["comma", "repeat"]
+    },
+    "IncludeRole": {
+      "type": "object",
+      "required": ["in", "name", "style"],
+      "properties": {
+        "in": { "$ref": "#/$defs/IncludePlacement" },
+        "name": { "type": "string" },
+        "style": { "$ref": "#/$defs/IncludeStyle" }
+      }
+    },
+    "FormatRequest": {
+      "type": "object",
+      "description": "The request roles of a format.",
+      "properties": { "include": { "$ref": "#/$defs/IncludeRole" } }
+    },
     "WireFormat": {
       "type": "object",
-      "description": "A wire format (A30, ADR 0008).",
+      "description": "A wire format (A30, ADR 0008). 'identifier' and 'relationship' hold the templates of a related record and of one relationship's value; a format whose own templates write a relationship slot has both and 'request.include' (invariant ir.format.relationship-templates).",
       "required": ["id", "origin", "media", "absent", "success", "meta", "error"],
       "properties": {
         "id": { "$ref": "common.schema.json#/$defs/FormatId" },
@@ -71,7 +95,10 @@
         "absent": { "$ref": "#/$defs/Absent" },
         "success": { "$ref": "#/$defs/SuccessShapes" },
         "meta": { "type": "object", "additionalProperties": { "$ref": "#/$defs/MetaMember" } },
-        "error": { "$ref": "#/$defs/ErrorShape" }
+        "error": { "$ref": "#/$defs/ErrorShape" },
+        "request": { "$ref": "#/$defs/FormatRequest" },
+        "identifier": { "$ref": "#/$defs/Template" },
+        "relationship": { "$ref": "#/$defs/Template" }
       }
     },
     "PagingRole": {

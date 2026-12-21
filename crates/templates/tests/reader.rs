@@ -78,6 +78,8 @@ fn read_in(
         let mut site = TemplateSite {
             slots,
             each_slots,
+            refused_in_each: &[],
+            unsuggested: &[],
             owner: "the role notFound",
             place_name: "a role binding",
             example_slot: "$params",
@@ -285,6 +287,8 @@ fn lists_the_element_slots_as_fitting_only_inside_as() {
         let mut site = TemplateSite {
             slots: &place,
             each_slots: &element,
+            refused_in_each: &[],
+            unsuggested: &[],
             owner: "the role notFound",
             place_name: "a role binding",
             example_slot: "$params",

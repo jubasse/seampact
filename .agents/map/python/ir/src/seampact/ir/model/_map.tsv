@@ -91,6 +91,7 @@ sym	python/ir/src/seampact/ir/model/__init__.py	FieldWireKind	class	public	3	How
 sym	python/ir/src/seampact/ir/model/__init__.py	FieldWireKindUnknown	class	public	3	A value of FieldWireKind this IR revision does not know, kept raw.
 sym	python/ir/src/seampact/ir/model/__init__.py	FileTypeUse	class	public	2	A multipart field or a download (A39).
 sym	python/ir/src/seampact/ir/model/__init__.py	FormatId	variable	public		The id of a wire format: its catalogue key (ADR 0004 section 9, ADR 0002 section 4).
+sym	python/ir/src/seampact/ir/model/__init__.py	FormatRequest	class	public		The request roles of a format.
 sym	python/ir/src/seampact/ir/model/__init__.py	GroupKey	class	public		The member name of a group template: a slot or a text template over slots.
 sym	python/ir/src/seampact/ir/model/__init__.py	GroupKeyUnknown	class	public	2	A variant of GroupKey this IR revision does not know, kept raw; its tag is the raw object's.
 sym	python/ir/src/seampact/ir/model/__init__.py	GroupTemplate	class	public	2	An object grouping the elements of an array slot by a text key, each member an array of `as` (ADR 0002 section
@@ -120,6 +121,11 @@ sym	python/ir/src/seampact/ir/model/__init__.py	IdentityId	variable	public	4	The
 sym	python/ir/src/seampact/ir/model/__init__.py	IdentityUnknown	class	public	2	A variant of Identity this IR revision does not know, kept raw; its tag is the raw object's.
 sym	python/ir/src/seampact/ir/model/__init__.py	IgnoreKeysPolicy	class	public	2	
 sym	python/ir/src/seampact/ir/model/__init__.py	IgnoreUnknownQuery	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	IncludePlacement	class	public		Where the include request role is read.
+sym	python/ir/src/seampact/ir/model/__init__.py	IncludePlacementUnknown	class	public		A value of IncludePlacement this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	IncludeRole	class	public	3	
+sym	python/ir/src/seampact/ir/model/__init__.py	IncludeStyle	class	public	3	How the include list is written: 'comma' (include=a,b) or 'repeat' (include=a&include=b).
+sym	python/ir/src/seampact/ir/model/__init__.py	IncludeStyleUnknown	class	public	3	A value of IncludeStyle this IR revision does not know, kept raw.
 sym	python/ir/src/seampact/ir/model/__init__.py	InputField	class	public		
 sym	python/ir/src/seampact/ir/model/__init__.py	InputMediaType	class	public		The media type of a request body.
 sym	python/ir/src/seampact/ir/model/__init__.py	InputMediaTypeUnknown	class	public		A value of InputMediaType this IR revision does not know, kept raw.
@@ -173,6 +179,7 @@ sym	python/ir/src/seampact/ir/model/__init__.py	Operation	class	public	3	An HTTP
 sym	python/ir/src/seampact/ir/model/__init__.py	OperationError	class	public	3	A code the operation can answer, declared or derived.
 sym	python/ir/src/seampact/ir/model/__init__.py	OperationExample	class	public	3	A route example; with 'error', 'value' holds the code's params.
 sym	python/ir/src/seampact/ir/model/__init__.py	OperationId	variable	public	2	An operation id (ADR 0004 section 7).
+sym	python/ir/src/seampact/ir/model/__init__.py	OperationInclude	class	public	3	The derived include query parameter, also listed in params.query with derivedFrom 'format.include' (invariant
 sym	python/ir/src/seampact/ir/model/__init__.py	OperationInput	class	public	3	The request body.
 sym	python/ir/src/seampact/ir/model/__init__.py	OperationMaturity	class	public	3	
 sym	python/ir/src/seampact/ir/model/__init__.py	OperationRef	class	public	5	A kind-tagged operation reference (ADR 0014).
@@ -232,6 +239,8 @@ sym	python/ir/src/seampact/ir/model/__init__.py	Refinements	class	public		The re
 sym	python/ir/src/seampact/ir/model/__init__.py	RefuseUnknownQuery	class	public	2	
 sym	python/ir/src/seampact/ir/model/__init__.py	RefusedCredential	class	public	3	What an optional-auth operation does with a refused credential: serve it as anonymous, or answer 401.
 sym	python/ir/src/seampact/ir/model/__init__.py	RefusedCredentialUnknown	class	public	3	A value of RefusedCredential this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	Relationship	class	public	3	A relationship of a resource (invariants ir.relationship.field and ir.relationship.target): 'field' is the
+sym	python/ir/src/seampact/ir/model/__init__.py	RelationshipTarget	class	public	3	The collection a relationship points to, self-contained so a target reads no other operation; 'memberPath' is the
 sym	python/ir/src/seampact/ir/model/__init__.py	Requirement	class	public		A requirement, in declared order (FR-5).
 sym	python/ir/src/seampact/ir/model/__init__.py	RequirementSubject	class	public		
 sym	python/ir/src/seampact/ir/model/__init__.py	RequirementUnknown	class	public	2	A variant of Requirement this IR revision does not know, kept raw; its tag is the raw object's.

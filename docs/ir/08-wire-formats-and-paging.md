@@ -10,6 +10,8 @@ interface WireFormat {
   success: { item: Shape; table: Shape; list: Shape; page: Shape };   // defaults filled: body '$payload' ('$items' for page), no headers
   meta: Record<string, { type: TypeUse; fill: 'now' | 'traceId' | 'degraded' | 'handler' | ValueSource }>;
   error: { media: string; body: Template; headers: HeaderTemplate[] };   // 'application/problem+json' for 'bare'
+  request?: { include?: { in: 'query'; name: string; style: 'comma' | 'repeat' } };   // the include request role
+  identifier?: Template; relationship?: Template;   // one related record in '$linkage'; one included relationship's value
 }
 interface Shape { body: Template; headers: HeaderTemplate[] }
 interface HeaderTemplate { name: string; value: Template }
@@ -37,6 +39,8 @@ type Template =
   | { kind: 'each'; of: Slot; as: Template }
   | { kind: 'group'; of: Slot; by: GroupKey; as: Template };   // '{ $each, $by, $as }': an object of arrays
 ```
+
+The slots `relationships`, `itemRelationships`, `linkage`, `included` and `itemCollection` (grammar 13) are known values of `Slot`. `identifier` and `relationship` have no default; a format's own templates that write a relationship slot need `identifier`, `relationship` and `request.include` (invariant `ir.format.relationship-templates`), and `identifier` holds only the slots `collection`, `id`, `fields` and `self`, `relationship` only `linkage`.
 
 A `group` template groups the elements of an array slot by the text `by` gives (the `slot` or `text` arm above), each member an array of `as`; it appears only in error-role params. `GroupKey` is `{ kind: 'slot'; slot: Slot; path: string[] }` or `{ kind: 'text'; parts: TextPart[] }`, the `slot` and `text` forms of a template. A new arm of a closed union is additive (ADR 0005): older readers refuse it by name.
 

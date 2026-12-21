@@ -306,7 +306,7 @@ fn sort_direction_use() -> Result<ScalarTypeUse, PassError> {
     one_of_use(&SORT_DIRECTIONS)
 }
 
-fn one_of_use<Value: AsRef<str>>(values: &[Value]) -> Result<ScalarTypeUse, PassError> {
+pub(crate) fn one_of_use<Value: AsRef<str>>(values: &[Value]) -> Result<ScalarTypeUse, PassError> {
     pattern_use(&format!("^{}$", alternation(values)))
 }
 

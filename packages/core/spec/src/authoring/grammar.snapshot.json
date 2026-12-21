@@ -156,6 +156,11 @@
     "params": "ADR 0002 section 2",
     "bucket": "ADR 0002 section 2"
   },
+  "node.schema.json#/$defs/relationship": {
+    "collection": "ADR 0002 section 6",
+    "many": "ADR 0002 section 6",
+    "field": "ADR 0002 section 6"
+  },
   "node.schema.json#/$defs/route": {
     "method": "ADR 0002 section 7",
     "path": "ADR 0002 section 6",
@@ -225,6 +230,7 @@
     "owner": "ADR 0002 section 6",
     "concurrency": "ADR 0002 section 6",
     "resourceType": "ADR 0002 section 6",
+    "relationships": "ADR 0002 section 6",
     "ops": "ADR 0002 section 6",
     "collection": "ADR 0002 section 6",
     "member": "ADR 0002 section 6",
@@ -271,6 +277,7 @@
     "owner": "ADR 0002 section 6",
     "concurrency": "ADR 0002 section 6",
     "resourceType": "ADR 0002 section 6",
+    "relationships": "ADR 0002 section 6",
     "ops": "ADR 0002 section 6",
     "routes": "ADR 0002 section 6",
     "path": "ADR 0002 section 6",
@@ -354,6 +361,7 @@
     "singular": "ADR 0002 section 6",
     "owner": "ADR 0002 section 6",
     "resourceType": "ADR 0002 section 6",
+    "relationships": "ADR 0002 section 6",
     "ops": "ADR 0002 section 6",
     "collection": "ADR 0002 section 6",
     "member": "ADR 0002 section 6",
@@ -1055,9 +1063,19 @@
   "formats.schema.json#/$defs/entry": {
     "media": "ADR 0002 section 13",
     "absent": "ADR 0002 section 13",
+    "request": "ADR 0002 section 13",
+    "identifier": "ADR 0002 section 13",
+    "relationship": "ADR 0002 section 13",
     "success": "ADR 0002 section 13",
     "meta": "ADR 0002 section 13",
     "error": "ADR 0002 section 13"
+  },
+  "formats.schema.json#/$defs/entry/properties/request": {
+    "include": "ADR 0002 section 13"
+  },
+  "formats.schema.json#/$defs/entry/properties/request/properties/include": {
+    "query": "ADR 0002 section 13",
+    "style": "ADR 0002 section 13"
   },
   "formats.schema.json#/$defs/entry/properties/success": {
     "item": "ADR 0002 section 13",

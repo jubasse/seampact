@@ -71,15 +71,23 @@ const fn stand_rule(stand: SlotStand) -> StandRule {
     }
 }
 
-// The slots a reading may write: its place's, and inside `$as` the element's too.
+// The slots a reading may write: its place's, and inside `$as` the element's too, except the ones
+// the place keeps out of `$as`.
 fn readable_slots<'a>(reading: &'a Reading<'_, '_>) -> impl Iterator<Item = &'a TemplateSlot> {
-    let element_slots: &[TemplateSlot] = if reading.in_each {
+    let in_each = reading.in_each;
+    let element_slots: &[TemplateSlot] = if in_each {
         reading.site.each_slots
     } else {
         &[]
     };
+    let refused = reading.site.refused_in_each;
 
-    reading.site.slots.iter().chain(element_slots)
+    reading
+        .site
+        .slots
+        .iter()
+        .filter(move |slot| !(in_each && refused.contains(&slot.name.as_str())))
+        .chain(element_slots)
 }
 
 fn slot_of<'a>(reading: &'a Reading<'_, '_>, name: &str) -> Option<&'a TemplateSlot> {
@@ -101,8 +109,10 @@ pub(crate) fn check_stand(
         return true;
     }
 
+    let unsuggested = reading.site.unsuggested;
     let fitting: Vec<String> = readable_slots(reading)
         .filter(|candidate| rule.kinds.contains(&candidate.kind))
+        .filter(|candidate| !unsuggested.contains(&candidate.name.as_str()))
         .map(|candidate| format!("${}", candidate.name))
         .collect();
     let written = quote_text(&format!("${slot}"));

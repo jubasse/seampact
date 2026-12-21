@@ -5,7 +5,7 @@ use std::collections::BTreeSet;
 use indexmap::{IndexMap, IndexSet};
 use seampact_ir::{
     ApiDocument, ContractIr, DocumentId, IR_REVISION, IR_VERSION, InternalPolicy, IrSupport,
-    KnownApiVersionRef, Operation, check_contract_ir_support,
+    KnownApiVersionRef, Operation, RELATIONSHIPS_FEATURE, check_contract_ir_support,
 };
 use seampact_js::cmp_utf16;
 use seampact_json::{JsonObject, JsonValue};
@@ -150,7 +150,7 @@ pub(crate) fn unsupported_ir_refusals(ir: &ContractIr) -> Vec<Refusal> {
         ir_versions: &[IR_VERSION],
         ir_revision: IR_REVISION,
         kinds: &[HTTP_OPERATION_KIND],
-        features: &[],
+        features: &[RELATIONSHIPS_FEATURE],
     };
 
     check_contract_ir_support(ir, &support)

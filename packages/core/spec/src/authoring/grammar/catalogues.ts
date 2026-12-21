@@ -637,6 +637,33 @@ export function catalogues(): Catalogue[] {
           props: {
             media: kw(A2(13), str({ minLength: 1 })),
             absent: kw(A2(13), oneOfValues("omit", null)),
+            request: kw(
+              A2(13),
+              object({
+                props: {
+                  include: kw(
+                    A2(13),
+                    object({
+                      props: {
+                        query: kw(A2(13), str({ minLength: 1 }), "The include query parameter."),
+                        style: kw(A2(13), oneOfValues("comma", "repeat")),
+                      },
+                      required: ["query"],
+                    }),
+                  ),
+                },
+              }),
+            ),
+            identifier: kw(
+              A2(13),
+              ref("common", "template"),
+              "One related record, as it appears in $linkage.",
+            ),
+            relationship: kw(
+              A2(13),
+              ref("common", "template"),
+              "One included relationship's value.",
+            ),
             success: kw(
               A2(13),
               object({

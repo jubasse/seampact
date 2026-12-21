@@ -7,12 +7,15 @@ use seampact_ir::{
 use seampact_json::{JsonObject, JsonValue};
 use seampact_target::{IrLocation, NotGeneratedForm};
 
-use crate::body_slots::{add_meta_slot, success_slots, url_schema};
+use crate::body_slots::{add_meta_slot, constant_slot, success_slots, url_schema};
 use crate::emit_context::{EmitContext, refuse_inconsistent, refuse_not_emitted, write_extension};
 use crate::ir_text::value_source_text;
 use crate::json_value::{copy_optional, optional_integer, optional_text, set_defined};
 use crate::parameters::ParameterPlace;
 use crate::record_slots::{RecordSlotNames, add_record_slots};
+use crate::relationship_slots::{
+    INCLUDED_SLOT, ITEM_COLLECTION_SLOT, ITEM_RELATIONSHIPS_SLOT, relationship_slots,
+};
 use crate::templates::{SlotSchemas, SlotValue, template_schema};
 use crate::{ExtensionName, OpenApiError};
 
@@ -216,6 +219,33 @@ fn paging_role_slots(context: &EmitContext<'_>, token: Option<&PagingToken>) -> 
     ])
 }
 
+/// The relationship slots of a page: `$included` of the body, and `$itemCollection` and `$itemRelationships` of
+/// each element.
+fn add_relationship_slots(
+    context: &mut EmitContext<'_>,
+    operation: &Operation,
+    format: &WireFormat,
+    slots: &mut SlotSchemas,
+    element: &mut SlotSchemas,
+) -> Result<(), OpenApiError> {
+    if let Some(resource) = &operation.resource {
+        element.insert(
+            ITEM_COLLECTION_SLOT.to_owned(),
+            constant_slot(&resource.r#type),
+        );
+    }
+
+    if let Some(relationships) = relationship_slots(context, operation, format, slots)? {
+        element.insert(
+            ITEM_RELATIONSHIPS_SLOT.to_owned(),
+            relationships.relationships,
+        );
+        slots.insert(INCLUDED_SLOT.to_owned(), relationships.included);
+    }
+
+    Ok(())
+}
+
 /// The schema of a page body: the style's own body, or the format's page shape, over the item schema.
 ///
 /// # Errors
@@ -286,6 +316,8 @@ pub(crate) fn page_body_schema(
         ITEM_SELF_SLOT.to_owned(),
         SlotValue::always(url_schema(context)),
     );
+
+    add_relationship_slots(context, operation, format, &mut slots, &mut element)?;
 
     let items_schema = JsonObject::from_members([
         ("type", JsonValue::text("array")),

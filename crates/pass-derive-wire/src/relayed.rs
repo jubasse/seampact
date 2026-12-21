@@ -137,6 +137,14 @@ impl<'run> DeriveWireRelayedOperation<'run> {
         list.iter().find(|candidate| candidate.name == name)
     }
 
+    /// Whether the operation derives the include parameter.
+    pub(crate) fn has_include(self) -> bool {
+        match self {
+            Self::Draft(operation) => operation.include.is_some(),
+            Self::Imported(operation) => operation.include.is_some(),
+        }
+    }
+
     /// The operation's responses.
     pub(crate) fn responses(self) -> &'run [Response] {
         match self {

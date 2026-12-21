@@ -15,6 +15,7 @@ mod object_rules;
 mod open_values;
 mod operation;
 mod partitions;
+mod relationships;
 mod right_subjects;
 mod violation;
 

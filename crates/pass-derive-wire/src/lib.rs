@@ -11,6 +11,7 @@ mod credentials;
 mod header_tag;
 mod idempotency;
 mod identity_headers;
+mod include;
 mod lifecycle;
 mod paging;
 mod params;

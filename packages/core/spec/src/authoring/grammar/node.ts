@@ -154,6 +154,16 @@ const collectionScopeKeys = (): Record<string, JsonSchema> => ({
   owner: kw(A2(6), oneOfValues("caller"), "caller: the caller owns the records."),
   concurrency: kw(A2(6), ref("node", "concurrency")),
   resourceType: kw(A2(6), str({ minLength: 1 }), "The value of the $collection slot."),
+  relationships: kw(
+    A2(6),
+    map({
+      keys: KEYS.name,
+      keyDescription: "a relationship name",
+      values: ref("node", "relationship"),
+      include: false,
+    }),
+    "The records this resource refers to, by name: { collection, many, field }.",
+  ),
 });
 
 const routeProps = (): Record<string, JsonSchema> => ({
@@ -238,6 +248,19 @@ export function nodeDefs(): Record<string, JsonSchema> {
         ...when(req("kind"), undefined, { ...req("method"), title: MARKERS.nodeMarker }),
       }),
     },
+    relationship: object({
+      description: "One relationship: the target collection, its cardinality and the item field.",
+      props: {
+        collection: kw(A2(6), str({ minLength: 1 }), "The target's $collection value."),
+        many: kw(A2(6), { type: "boolean" }, "true: a to-many relationship; false by default."),
+        field: kw(
+          A2(6),
+          ref("common", "name"),
+          "The item property carrying the related records; the relationship's name by default.",
+        ),
+      },
+      required: ["collection"],
+    }),
     route: object({
       extensions: true,
       description: `A route: ${NODE_SETTINGS_DOC}.`,

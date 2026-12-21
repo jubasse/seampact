@@ -4,9 +4,9 @@ use seampact_json::JsonValue;
 use serde::{Deserialize, Serialize};
 
 use crate::{
-    Absent, FormatId, GroupKey, HandlerResultMember, IrMap, MemberName, MetaFill, Origin, PagingId,
-    PagingParamPlacement, PagingParamStyle, PagingPosition, PagingRole, Slot, Template, TextPart,
-    TypeUse, UrlRole, ValueSource, integers,
+    Absent, FormatId, GroupKey, HandlerResultMember, IncludePlacement, IncludeStyle, IrMap,
+    MemberName, MetaFill, Origin, PagingId, PagingParamPlacement, PagingParamStyle, PagingPosition,
+    PagingRole, Slot, Template, TextPart, TypeUse, UrlRole, ValueSource, integers,
 };
 
 /// The `HeaderTemplate` definition.
@@ -77,7 +77,30 @@ pub struct ErrorShape {
     pub headers: Vec<HeaderTemplate>,
 }
 
-/// A wire format (A30, ADR 0008).
+/// The `IncludeRole` definition.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct IncludeRole {
+    /// The `in` member.
+    pub r#in: IncludePlacement,
+
+    /// The `name` member.
+    pub name: String,
+
+    /// The `style` member.
+    pub style: IncludeStyle,
+}
+
+/// The request roles of a format.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FormatRequest {
+    /// The `include` member.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub include: Option<IncludeRole>,
+}
+
+/// A wire format (A30, ADR 0008). 'identifier' and 'relationship' hold the templates of a related record and of one relationship's value; a format whose own templates write a relationship slot has both and 'request.include' (invariant ir.format.relationship-templates).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct WireFormat {
@@ -101,6 +124,18 @@ pub struct WireFormat {
 
     /// The `error` member.
     pub error: ErrorShape,
+
+    /// The `request` member.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub request: Option<FormatRequest>,
+
+    /// The `identifier` member.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub identifier: Option<Template>,
+
+    /// The `relationship` member.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub relationship: Option<Template>,
 }
 
 /// The `PagingRequestRole` definition.

@@ -92,6 +92,9 @@ pub const PAGING_PARAMS: DerivationId = DerivationId::from_static("paging.params
 /// The `paging.gone` row of the derivation table.
 pub const PAGING_GONE: DerivationId = DerivationId::from_static("paging.gone");
 
+/// The `format.include` row of the derivation table.
+pub const FORMAT_INCLUDE: DerivationId = DerivationId::from_static("format.include");
+
 /// The `batch.read` row of the derivation table.
 pub const BATCH_READ: DerivationId = DerivationId::from_static("batch.read");
 

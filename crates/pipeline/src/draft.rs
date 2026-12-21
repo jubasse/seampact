@@ -13,11 +13,11 @@ use seampact_ir::{
     ExtensionKeyDecl, ExtensionKeyId, Extensions, FieldRight, FormatId, HeaderDecl, HeaderId,
     HttpMethod, Idempotency, Identity, IdentityId, InputField, InputMediaType, InputProof, IrMap,
     Lint, Maturity, Name, NatureDecl, NatureId, OpShorthand, OperationError, OperationExample,
-    OperationId, OperationInput, OperationMaturity, OperationRef, OperationResource,
-    OperationScope, Origin, Owner, PackRef, Paging, PagingId, PagingStyle, Params, PathVersion,
-    PrincipalRequirement, Requirement, Response, Right, RightId, Rule, RuleId, Scalar, ScalarId,
-    Schema, SchemaId, Scheme, SchemeId, Scope, ScopeId, Service, ServiceId, Surface, SurfaceId,
-    TypeUse, UnknownQuery, ValueSource, WireFormat, optional_count,
+    OperationId, OperationInclude, OperationInput, OperationMaturity, OperationRef,
+    OperationResource, OperationScope, Origin, Owner, PackRef, Paging, PagingId, PagingStyle,
+    Params, PathVersion, PrincipalRequirement, Requirement, Response, Right, RightId, Rule, RuleId,
+    Scalar, ScalarId, Schema, SchemaId, Scheme, SchemeId, Scope, ScopeId, Service, ServiceId,
+    Surface, SurfaceId, TypeUse, UnknownQuery, ValueSource, WireFormat, optional_count,
 };
 use seampact_json::{JsonValue, escape_pointer};
 use serde::{Deserialize, Serialize};
@@ -215,6 +215,9 @@ pub struct DraftOperation {
     /// The `paging` member.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub paging: Option<Paging>,
+    /// The `include` member.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub include: Option<OperationInclude>,
     /// The `filteredBy` member.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub filtered_by: Option<RightId>,
