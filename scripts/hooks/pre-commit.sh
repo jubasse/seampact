@@ -3,20 +3,20 @@
 # 1. refuses added lines citing a lead decision id or a git-ignored working path;
 # 2. formats the staged files with biome and stages the result;
 # 3. lints them with biome (ESLint stays in CI);
-# 4. refreshes the agent map for the staged files when agent-map is installed (a failure only warns).
+# 4. refreshes the codebase map for the staged files when codebase-map is installed (a failure only warns).
 # A file that also has unstaged changes is not formatted or linted: formatting and staging it
 # would commit those changes too. CI's format and lint checks stay the guarantee.
 
 set -u
 
 # The map must see the formatted files, so this runs after the format step and before every clean exit.
-refresh_agent_map() {
+refresh_codebase_map() {
   # A GUI git client or an IDE has a minimal PATH: fall back to the mise shim of the global install.
-  agent_map=$(command -v agent-map 2>/dev/null || true)
-  [ -x "$agent_map" ] || agent_map="${MISE_DATA_DIR:-$HOME/.local/share/mise}/shims/agent-map"
-  if [ -x "$agent_map" ]; then
-    "$agent_map" refresh --index --out-dir .agents ||
-      echo "agent-map: the maps were not refreshed (see above); run agent-map refresh --all before pushing" >&2
+  codebase_map=$(command -v codebase-map 2>/dev/null || true)
+  [ -x "$codebase_map" ] || codebase_map="${MISE_DATA_DIR:-$HOME/.local/share/mise}/shims/codebase-map"
+  if [ -x "$codebase_map" ]; then
+    "$codebase_map" refresh --index --out-dir .codebase-map ||
+      echo "codebase-map: the maps were not refreshed (see above); run codebase-map refresh --all before pushing" >&2
   fi
 }
 
@@ -45,13 +45,13 @@ fully_staged_files=$(git -c core.quotepath=false diff --cached --name-only --dif
 done)
 
 if [ -z "$fully_staged_files" ]; then
-  refresh_agent_map
+  refresh_codebase_map
   exit 0
 fi
 
 if ! pnpm exec biome --version >/dev/null 2>&1; then
   echo "pre-commit: biome is not installed in this checkout, files not formatted; run pnpm install --frozen-lockfile" >&2
-  refresh_agent_map
+  refresh_codebase_map
   exit 0
 fi
 
@@ -70,4 +70,4 @@ if ! printf '%s\n' "$fully_staged_files" | tr '\n' '\0' |
   exit 1
 fi
 
-refresh_agent_map
+refresh_codebase_map
