@@ -149,6 +149,27 @@ impl LaravelNames {
         &self.json_api_resources
     }
 
+    /// The JSON:API resource class of the collection of `resource_type`.
+    ///
+    /// # Errors
+    ///
+    /// [`TargetFailure::Internal`] when no resource class was claimed for the collection.
+    pub(crate) fn json_api_resource_class(
+        &self,
+        resource_type: &str,
+    ) -> Result<&str, TargetFailure> {
+        self.json_api_resources
+            .iter()
+            .find(|(collection, _)| collection.resource_type == resource_type)
+            .map(|(_, class_name)| class_name.as_str())
+            .ok_or_else(|| {
+                InternalError::new(format!(
+                    "The collection '{resource_type}' has no JSON:API resource class."
+                ))
+                .into()
+            })
+    }
+
     /// The full name of the runtime class `simple_name`.
     ///
     /// # Errors

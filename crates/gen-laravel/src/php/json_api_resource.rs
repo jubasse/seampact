@@ -1,17 +1,18 @@
 //! The optional `abstract class <Collection>JsonApiResource` of each collection whose records
 //! `@seampact/pack-jsonapi` renders: a Laravel `JsonApiResource` with the record's attributes,
-//! the collection's type and id, and no relationship, so an app resource extends it and the
-//! boundary reads its attributes and id like a plain record's.
+//! the collection's type and id and its relationships, so an app resource extends it and the
+//! boundary reads its attributes, id and related records like a plain record's.
 
 use indexmap::IndexMap;
 use seampact_code_model::{
     ApiDeclaration, ArrayEntry, ArrayLayout, Declaration, DeclarationRole, Expression, Field,
-    Member, Modifier, OperationPart, PHP, PHP_LARAVEL, PhpClassFile, Statement, TypeUse,
-    Visibility, class_declaration, doc_lines, dumped, function_call, identifier_of, member_of,
-    method, parameter, short_name_of, split_wire_name, this_member, variable,
+    LogicalOperator, Member, Modifier, OperationPart, PHP, PHP_LARAVEL, PhpClassFile, Statement,
+    TypeUse, Visibility, call_on, class_constant, class_declaration, doc_lines, dumped,
+    function_call, identifier_of, member_of, method, parameter, short_name_of, split_wire_name,
+    this_member, variable,
 };
 use seampact_diagnostics::InternalError;
-use seampact_ir::{ContractIr, Operation, Schema, TypeUse as IrTypeUse};
+use seampact_ir::{ContractIr, Operation, RelationshipTarget, Schema, TypeUse as IrTypeUse};
 use seampact_naming::Role;
 use seampact_plan::server_forms::KeptForms;
 use seampact_target::TargetFailure;
@@ -22,7 +23,9 @@ use crate::target::{JSONAPI_PACK_NAME, is_from_pack};
 const JSON_API_RESOURCE: &str = "Illuminate\\Http\\Resources\\JsonApi\\JsonApiResource";
 const REQUEST: &str = "Illuminate\\Http\\Request";
 const CLASS_SUFFIX: &str = "JsonApiResource";
+const MODEL: &str = "Illuminate\\Database\\Eloquent\\Model";
 const RECORD_METHOD: &str = "seampactRecord";
+const RELATED_METHOD: &str = "seampactRelated";
 const REQUEST_PARAMETER: &str = "request";
 const STD_CLASS: &str = "\\stdClass";
 
@@ -35,12 +38,28 @@ pub(crate) struct JsonApiCollection {
     pub schema_id: String,
     /// The record's id property, a wire name.
     pub id_property: String,
-    /// The wire names of the record's other properties.
+    /// The wire names of the record's other properties, the relationship fields left out.
     pub attributes: Vec<String>,
-    /// The operations whose record or page the resource may stand for.
+    /// The relationships of the collection, in name order.
+    pub relationships: Vec<JsonApiRelationship>,
+    /// The operations whose record or page the resource may stand for; none for a collection
+    /// that only a relationship points to.
     pub operations: Vec<String>,
     /// The identifier the resource class is named by, before its suffix.
     pub identifier: String,
+}
+
+/// One relationship of a collection, as its resource class lists it.
+#[derive(Debug, Clone)]
+pub(crate) struct JsonApiRelationship {
+    /// The relationship's name, the member of `$relationships` and of the include parameter.
+    pub name: String,
+    /// The item property that carries the related records, a wire name.
+    pub field: String,
+    /// Whether the relationship is to-many.
+    pub many: bool,
+    /// The collection it points to.
+    pub target: RelationshipTarget,
 }
 
 impl JsonApiCollection {
@@ -85,29 +104,129 @@ pub(crate) fn json_api_collections(
             continue;
         }
 
-        let Some(attributes) = attributes_of(ir, schema_id, id_property) else {
+        let Some(collection) = collection_of(
+            ir,
+            &resource.r#type,
+            (schema_id, id_property),
+            vec![operation.id.to_string()],
+        )?
+        else {
             continue;
         };
 
-        collections.insert(
-            resource.r#type.clone(),
-            JsonApiCollection {
-                resource_type: resource.r#type.clone(),
-                schema_id: schema_id.to_owned(),
-                id_property: id_property.clone(),
-                attributes,
-                operations: vec![operation.id.to_string()],
-                identifier: identifier_of(
-                    &PHP,
-                    &split_wire_name(&resource.r#type)?,
-                    Role::Schema,
-                    None,
-                )?,
-            },
-        );
+        collections.insert(resource.r#type.clone(), collection);
     }
 
+    add_relationship_targets(ir, &mut collections)?;
+
     Ok(collections.into_values().collect())
+}
+
+// A collection no kept operation of the pack names still gets its class, for the `$relationships`
+// of the collections that point to it, and so on down the relationships it has itself.
+fn add_relationship_targets(
+    ir: &ContractIr,
+    collections: &mut IndexMap<String, JsonApiCollection>,
+) -> Result<(), TargetFailure> {
+    let mut next = 0;
+
+    while let Some((_, collection)) = collections.get_index(next) {
+        let targets: Vec<RelationshipTarget> = collection
+            .relationships
+            .iter()
+            .map(|relationship| relationship.target.clone())
+            .collect();
+
+        for target in targets {
+            if collections.contains_key(&target.r#type) {
+                continue;
+            }
+
+            let collection = target_collection(ir, &target)?;
+
+            collections.insert(target.r#type.clone(), collection);
+        }
+
+        next += 1;
+    }
+
+    Ok(())
+}
+
+fn target_collection(
+    ir: &ContractIr,
+    target: &RelationshipTarget,
+) -> Result<JsonApiCollection, TargetFailure> {
+    let IrTypeUse::Ref(reference) = &target.item else {
+        return Err(InternalError::new(format!(
+            "The item of the relationship target '{}' is no schema reference.",
+            target.r#type
+        ))
+        .into());
+    };
+
+    collection_of(
+        ir,
+        &target.r#type,
+        (reference.schema.as_str(), &target.id_property),
+        Vec::new(),
+    )?
+    .ok_or_else(|| {
+        InternalError::new(format!(
+            "The item of the relationship target '{}' is no object schema.",
+            target.r#type
+        ))
+        .into()
+    })
+}
+
+// `record` is the schema of the collection's records and the id property of the resource.
+fn collection_of(
+    ir: &ContractIr,
+    resource_type: &str,
+    record: (&str, &str),
+    operations: Vec<String>,
+) -> Result<Option<JsonApiCollection>, TargetFailure> {
+    let (schema_id, id_property) = record;
+    let relationships = relationships_of(ir, resource_type);
+    let relationship_fields: Vec<&str> = relationships
+        .iter()
+        .map(|relationship| relationship.field.as_str())
+        .collect();
+    let Some(attributes) = attributes_of(ir, schema_id, id_property, &relationship_fields) else {
+        return Ok(None);
+    };
+
+    Ok(Some(JsonApiCollection {
+        resource_type: resource_type.to_owned(),
+        schema_id: schema_id.to_owned(),
+        id_property: id_property.to_owned(),
+        attributes,
+        relationships,
+        operations,
+        identifier: identifier_of(&PHP, &split_wire_name(resource_type)?, Role::Schema, None)?,
+    }))
+}
+
+// The relationships every operation of the collection carries, read from the first that has any.
+fn relationships_of(ir: &ContractIr, resource_type: &str) -> Vec<JsonApiRelationship> {
+    ir.operations
+        .iter()
+        .filter_map(|operation| operation.resource.as_ref())
+        .filter(|resource| resource.r#type == resource_type)
+        .find_map(|resource| resource.relationships.as_ref())
+        .map(|relationships| {
+            relationships
+                .iter()
+                .map(|relationship| JsonApiRelationship {
+                    name: relationship.name.clone(),
+                    field: relationship.field.clone(),
+                    many: relationship.many,
+                    target: relationship.target.clone(),
+                })
+                .collect()
+        })
+        .unwrap_or_default()
 }
 
 fn rendered_by_pack(ir: &ContractIr, operation: &Operation) -> bool {
@@ -127,7 +246,12 @@ fn record_schema_of(operation: &Operation) -> Option<&str> {
         })
 }
 
-fn attributes_of(ir: &ContractIr, schema_id: &str, id_property: &str) -> Option<Vec<String>> {
+fn attributes_of(
+    ir: &ContractIr,
+    schema_id: &str,
+    id_property: &str,
+    relationship_fields: &[&str],
+) -> Option<Vec<String>> {
     let Some(Schema::Object(object)) = ir.schemas.get(schema_id) else {
         return None;
     };
@@ -137,35 +261,50 @@ fn attributes_of(ir: &ContractIr, schema_id: &str, id_property: &str) -> Option<
             .properties
             .iter()
             .filter(|property| property.name != id_property)
+            .filter(|property| !relationship_fields.contains(&property.name.as_str()))
             .map(|property| property.name.clone())
             .collect(),
     )
 }
 
 /// The resource class of a collection.
+///
+/// # Errors
+///
+/// [`TargetFailure::Internal`] for a relationship target whose resource class was not claimed.
 pub(crate) fn json_api_resource_declaration(
     collection: &JsonApiCollection,
     class_name: &str,
-) -> (PhpClassFile, Declaration) {
+    names: &LaravelNames,
+) -> Result<(PhpClassFile, Declaration), TargetFailure> {
     let mut file = PhpClassFile::new(&PHP_LARAVEL, class_name);
     let base = TypeUse::named(&file.type_name(JSON_API_RESOURCE));
     let request = TypeUse::named(&file.type_name(REQUEST));
     let id_property = this_resource_member(&collection.id_property);
+    let relationships_doc = if collection.relationships.is_empty() {
+        "and no relationship"
+    } else {
+        "and its relationships"
+    };
     let doc = format!(
-        "The JSON:API resource of the '{}' collection: its attributes, type and id, and no relationship.\nAn app resource extends it with its own model and may override any method.\n\n@template TResource",
+        "The JSON:API resource of the '{}' collection: its attributes, type and id, {relationships_doc}.\nAn app resource extends it with its own model and may override any method.\n\n@template TResource",
         collection.resource_type
     );
     let mut declaration =
         class_declaration(file.short_name(), doc_lines(&doc), vec![Modifier::Abstract]);
 
     declaration.extends.push(base);
-    declaration.members.push(Member::Field(public_list(
+    declaration.members.push(Member::Field(public_array(
         "attributes",
-        collection.attributes.iter().map(String::as_str),
+        collection
+            .attributes
+            .iter()
+            .map(|attribute| ArrayEntry::listed(dumped(attribute)))
+            .collect(),
     )));
-    declaration.members.push(Member::Field(public_list(
+    declaration.members.push(Member::Field(public_array(
         "relationships",
-        std::iter::empty(),
+        relationship_classes(collection, names, &mut file)?,
     )));
     declaration.members.push(Member::Field(Field {
         name: "usesRequestQueryString".to_owned(),
@@ -198,7 +337,35 @@ pub(crate) fn json_api_resource_declaration(
         .members
         .push(Member::Method(record_method(collection)));
 
-    (file, declaration)
+    if !collection.relationships.is_empty() {
+        declaration
+            .members
+            .push(Member::Method(related_method(&mut file)));
+    }
+
+    Ok((file, declaration))
+}
+
+// `'tags' => TagsJsonApiResource::class`: each relationship name with the resource class of its
+// target.
+fn relationship_classes(
+    collection: &JsonApiCollection,
+    names: &LaravelNames,
+    file: &mut PhpClassFile,
+) -> Result<Vec<ArrayEntry>, TargetFailure> {
+    collection
+        .relationships
+        .iter()
+        .map(|relationship| {
+            let target_class = names.json_api_resource_class(&relationship.target.r#type)?;
+            let written = file.name(target_class);
+
+            Ok(ArrayEntry::keyed(
+                dumped(&relationship.name),
+                class_constant(&written),
+            ))
+        })
+        .collect()
 }
 
 // `$this->resource->name`.
@@ -206,11 +373,7 @@ fn this_resource_member(name: &str) -> Expression {
     member_of(this_member("resource"), name)
 }
 
-fn public_list<'name>(name: &str, values: impl Iterator<Item = &'name str>) -> Field {
-    let entries = values
-        .map(|value| ArrayEntry::listed(dumped(value)))
-        .collect();
-
+fn public_array(name: &str, entries: Vec<ArrayEntry>) -> Field {
     Field {
         name: name.to_owned(),
         doc: Vec::new(),
@@ -225,12 +388,13 @@ fn public_list<'name>(name: &str, values: impl Iterator<Item = &'name str>) -> F
     }
 }
 
-// The record as the boundary reads it: the resolved attributes and the id, by wire name.
+// The record as the boundary reads it: the resolved attributes, the id and the related records
+// the resource holds, by wire name.
 fn record_method(collection: &JsonApiCollection) -> seampact_code_model::Method {
     let resolved = variable("resolved");
     let data = Expression::Index {
-        target: Box::new(seampact_code_model::call_on(
-            seampact_code_model::call_on(
+        target: Box::new(call_on(
+            call_on(
                 Expression::This,
                 "ignoreFieldsAndIncludesInQueryString",
                 Vec::new(),
@@ -250,29 +414,48 @@ fn record_method(collection: &JsonApiCollection) -> seampact_code_model::Method 
             arguments: Vec::new(),
         }),
     };
-    let record = Expression::Array {
-        layout: ArrayLayout::Inline,
-        entries: vec![
-            ArrayEntry::listed(Expression::Spread(Box::new(function_call(
-                "get_object_vars",
-                vec![attributes],
-            )))),
-            ArrayEntry::keyed(
-                dumped(&collection.id_property),
-                Expression::Index {
-                    target: Box::new(resolved),
-                    index: Box::new(dumped("id")),
-                },
-            ),
-        ],
+    let mut entries = vec![
+        ArrayEntry::listed(Expression::Spread(Box::new(function_call(
+            "get_object_vars",
+            vec![attributes],
+        )))),
+        ArrayEntry::keyed(
+            dumped(&collection.id_property),
+            Expression::Index {
+                target: Box::new(resolved),
+                index: Box::new(dumped("id")),
+            },
+        ),
+    ];
+
+    entries.extend(collection.relationships.iter().map(|relationship| {
+        ArrayEntry::listed(Expression::Spread(Box::new(call_on(
+            Expression::This,
+            RELATED_METHOD,
+            vec![
+                dumped(&relationship.name),
+                dumped(&relationship.field),
+                Expression::Boolean(relationship.many),
+            ],
+        ))))
+    }));
+
+    let (layout, record_doc) = if collection.relationships.is_empty() {
+        (
+            ArrayLayout::Inline,
+            "The record the boundary writes: the resolved attributes and the id, by wire name.",
+        )
+    } else {
+        (
+            ArrayLayout::OnePerLine,
+            "The record the boundary writes: the resolved attributes, the id and the related records the resource holds, by wire name.",
+        )
     };
 
     method(
         RECORD_METHOD,
         Visibility::Public,
-        doc_lines(
-            "The record the boundary writes: the resolved attributes and the id, by wire name.",
-        ),
+        doc_lines(record_doc),
         Vec::new(),
         Some(TypeUse::named("array")),
         Some(vec![
@@ -281,7 +464,85 @@ fn record_method(collection: &JsonApiCollection) -> seampact_code_model::Method 
                 value: data,
             },
             Statement::BlankLine,
-            Statement::Return(Some(record)),
+            Statement::Return(Some(Expression::Array { layout, entries })),
+        ]),
+    )
+}
+
+// The related records of one relationship, as the handler gave them: a to-many as a list, a to-one
+// as a record or null, and nothing when the resource does not hold the relationship (an Eloquent
+// relation not loaded is not held, so no query runs for a relationship nobody asked for).
+fn related_method(file: &mut PhpClassFile) -> seampact_code_model::Method {
+    let model = file.name(MODEL);
+    let name = variable("name");
+    let held = variable("held");
+    let related = variable("related");
+    let resource = this_member("resource");
+    let held_values = Expression::Conditional {
+        condition: Box::new(Expression::InstanceOf {
+            value: Box::new(resource.clone()),
+            class: model,
+        }),
+        then: Box::new(call_on(resource.clone(), "getRelations", Vec::new())),
+        otherwise: Box::new(function_call("get_object_vars", vec![resource])),
+    };
+    let listed = Expression::Conditional {
+        condition: Box::new(Expression::Logical {
+            operator: LogicalOperator::And,
+            operands: vec![
+                variable("many"),
+                Expression::IsNotNull(Box::new(related.clone())),
+            ],
+        }),
+        then: Box::new(function_call(
+            "iterator_to_array",
+            vec![related.clone(), Expression::Boolean(false)],
+        )),
+        otherwise: Box::new(related.clone()),
+    };
+
+    method(
+        RELATED_METHOD,
+        Visibility::Protected,
+        doc_lines(
+            "The related record(s) the resource holds for a relationship, under its field, as given: a list for a to-many; nothing when it holds none.\n\n@return array<string, mixed>",
+        ),
+        vec![
+            parameter("name", Some(TypeUse::named("string"))),
+            parameter("field", Some(TypeUse::named("string"))),
+            parameter("many", Some(TypeUse::named("bool"))),
+        ],
+        Some(TypeUse::named("array")),
+        Some(vec![
+            Statement::Assign {
+                target: held.clone(),
+                value: held_values,
+            },
+            Statement::BlankLine,
+            Statement::If {
+                condition: Expression::Not(Box::new(function_call(
+                    "array_key_exists",
+                    vec![name.clone(), held.clone()],
+                ))),
+                then: vec![Statement::Return(Some(Expression::Array {
+                    layout: ArrayLayout::Inline,
+                    entries: Vec::new(),
+                }))],
+                otherwise: Vec::new(),
+            },
+            Statement::BlankLine,
+            Statement::Assign {
+                target: related,
+                value: Expression::Index {
+                    target: Box::new(held),
+                    index: Box::new(name),
+                },
+            },
+            Statement::BlankLine,
+            Statement::Return(Some(Expression::Array {
+                layout: ArrayLayout::Inline,
+                entries: vec![ArrayEntry::keyed(variable("field"), listed)],
+            })),
         ]),
     )
 }

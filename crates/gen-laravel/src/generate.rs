@@ -89,7 +89,9 @@ pub(crate) fn generate_laravel(input: &PhpGenerateInput<'_>) -> Result<Generated
     classes.extend(endpoints_declarations(ir, &input.plan.kept, &names)?);
 
     for (collection, class_name) in names.json_api_resources() {
-        classes.push(json_api_resource_declaration(collection, class_name));
+        classes.push(json_api_resource_declaration(
+            collection, class_name, &names,
+        )?);
     }
 
     let framework_routes = generate.framework_routes.allowed_routes();

@@ -1,7 +1,7 @@
 //! The wire format forms of an operation: the success envelope, the page templates and headers
 //! a paging style writes, and the member URL slots that need a member route.
 
-use seampact_ir::{FormatId, Operation, PagingPosition, ResponseShape, Template};
+use seampact_ir::{FormatId, IncludeStyle, Operation, PagingPosition, ResponseShape, Template};
 use seampact_json::JsonValue;
 use seampact_target::{IrLocation, TargetFailure};
 
@@ -81,6 +81,21 @@ impl KeptFormsReader<'_> {
                 &format!("The meta members of the format '{format_id}'"),
                 &format_at.below(&["meta"]),
                 Delivery::AfterOneZero,
+            );
+        }
+
+        let include_style = format
+            .request
+            .as_ref()
+            .and_then(|request| request.include.as_ref())
+            .map(|include| &include.style);
+
+        if let Some(style) = include_style.filter(|style| **style != IncludeStyle::Comma) {
+            self.refusals.waiting(
+                "format.request.include.style",
+                &format!("The include style '{style}' of the format '{format_id}'"),
+                &format_at.below(&["request", "include", "style"]),
+                Delivery::ContractNeed,
             );
         }
     }
