@@ -477,7 +477,7 @@ sym	crates/pass-tree-nodes/src/relays.rs	RelaySource	struct	private		What a rela
 sym	crates/pass-tree-nodes/src/relays.rs	RelayStamp	struct	private		Where an element was copied from.
 sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation	enum	private		An operation of a draft another api produced, or of an imported IR, borrowed from the run.
 sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.concurrency	method	private	2	The version source and field of the operation's concurrency.
-sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.format	method	private	2	The id of the format the operation writes.
+sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.format	method	private	3	The id of the format the operation writes.
 sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.id_text	method	private		The operation id as messages name it.
 sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.input	method	private		The request body, in the draft shape.
 sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.method	method	private	2	The operation's method, as the draft or the IR writes it.
@@ -485,7 +485,7 @@ sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.origin	method	private
 sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.paging	method	private	2	
 sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.params	method	private		
 sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.path	method	private	2	The operation's full path, as the draft or the IR writes it.
-sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.resource	method	private		
+sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.resource	method	private	2	The resource the operation's format renders.
 sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.responses	method	private	2	
 sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.safe	method	private		
 sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.surface_text	method	private		The surface id as messages name it.
@@ -501,7 +501,7 @@ sym	crates/pass-tree-nodes/src/relays.rs	closed_declaration	function	private	3
 sym	crates/pass-tree-nodes/src/relays.rs	copied_input	function	private	2	The body input with its media, schema and fields; never `proofs`, `rawBody` or `bodyLimitBytes`, which the relay route derives under its ...
 sym	crates/pass-tree-nodes/src/relays.rs	copied_paging	function	private	2	Sort keys carry their key and origin only: their rights are the gateway's, and the paging's relay provenance is the operation's `relays`.
 sym	crates/pass-tree-nodes/src/relays.rs	copied_params	function	private	2	
-sym	crates/pass-tree-nodes/src/relays.rs	copied_resource	function	private	2	The resource of the relayed operation when it has relationships, which a relay route renders; none otherwise, as a relay route has no res...
+sym	crates/pass-tree-nodes/src/relays.rs	copied_resource	function	private	2	The resource the relayed operation renders, with its relationships stamped as copied.
 sym	crates/pass-tree-nodes/src/relays.rs	copied_responses	function	private	2	
 sym	crates/pass-tree-nodes/src/relays.rs	held_declaration	function	private	2	
 sym	crates/pass-tree-nodes/src/relays.rs	import_inconsistency	function	private	2	What an imported operation holds that contradicts its own IR, else `None`: a path outside its surface's prefix, a format or a paging styl...
