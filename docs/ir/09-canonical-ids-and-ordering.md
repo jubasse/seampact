@@ -52,6 +52,7 @@
 | `OperationError.roles` | Sorted by `role` |
 | `OperationInput.fields` | Kept: the input schema's property order |
 | `OperationInput.proofs` | Kept: requirement order |
+| `OperationResource.relationships` | Sorted by `name` |
 | `OptionalAccess.schemes` | Sorted by id: a subset of the identity's sorted schemes, with no try order |
 | `Paging.sortKeys` | Sorted by `key` |
 | `PagingResponse.headers` | Kept: written order (A33) |

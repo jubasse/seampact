@@ -3,9 +3,10 @@
 
 use std::error::Error;
 
+use camino::Utf8PathBuf;
 use indexmap::IndexMap;
 use seampact_compiler::{PipelineOptions, PipelineResult, compile_workspace};
-use seampact_ir::Operation;
+use seampact_ir::{Operation, QueryStyle};
 use seampact_load::{LoadOptions, MemoryReader};
 
 const WORKSPACE: &str = "workspace:\n  apis:\n    notes: ./notes.api.yaml\n";
@@ -103,10 +104,14 @@ surfaces:
 }
 
 fn compile(source: String) -> Result<PipelineResult, Box<dyn Error>> {
-    let reader = MemoryReader::new([
+    compile_files(vec![
         ("workspace.yaml".to_owned(), WORKSPACE.to_owned()),
         ("notes.api.yaml".to_owned(), source),
-    ]);
+    ])
+}
+
+fn compile_files(files: Vec<(String, String)>) -> Result<PipelineResult, Box<dyn Error>> {
+    let reader = MemoryReader::new(files);
     let options = PipelineOptions {
         load: LoadOptions {
             reader: &reader,
@@ -264,6 +269,167 @@ fn a_format_that_writes_relationship_slots_without_the_keys_that_render_them_is_
                 && message.contains("identifier")
         ),
         "{found:?}"
+    );
+
+    Ok(())
+}
+
+#[test]
+fn a_paging_style_that_writes_relationship_slots_needs_the_keys_of_the_operation_format()
+-> Result<(), Box<dyn Error>> {
+    let formats = FORMATS
+        .replace("    identifier: { type: $collection, id: '${id}' }\n", "")
+        .replace(", relationships: $relationships", "")
+        .replace(
+            "          included: { $each: $included, $as: { type: $itemCollection, id: '${itemId}', attributes: $itemFields } }\n",
+            "",
+        );
+    let result = compile(api(RELATIONSHIPS, &formats))?;
+    let found = reported(&result);
+
+    assert_eq!(found.len(), 1, "{found:?}");
+    assert_eq!(found[0].0, "seampact/tree/format-relationships");
+    assert!(
+        found[0].1.contains("listNotes")
+            && found[0].1.contains("jsonapiPages")
+            && found[0].1.contains("identifier"),
+        "the message names the operation, the style and the missing key: {found:?}"
+    );
+
+    Ok(())
+}
+
+#[test]
+fn the_repeat_style_of_the_include_role_derives_an_exploded_list() -> Result<(), Box<dyn Error>> {
+    let formats = FORMATS.replace(
+        "include: { query: include }",
+        "include: { query: include, style: repeat }",
+    );
+    let result = compile(api(RELATIONSHIPS, &formats))?;
+
+    assert_eq!(reported(&result), []);
+
+    let operations = operations(&result)?;
+    let note = operation(operations, "getNote")?;
+    let wire = note
+        .params
+        .query
+        .iter()
+        .find(|param| param.name == "include")
+        .and_then(|param| param.wire.as_ref())
+        .ok_or("no wire on the include parameter")?;
+
+    assert!(wire.explode, "repeat sends the key once per name");
+    assert_eq!(wire.style, QueryStyle::Form);
+
+    Ok(())
+}
+
+fn reference_file(path: &str) -> Result<String, Box<dyn Error>> {
+    let file = Utf8PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../../fixtures/reference")
+        .join(path);
+
+    Ok(std::fs::read_to_string(file)?)
+}
+
+fn service_api(routes: &str) -> String {
+    format!(
+        "api:\n  name: notesService\n  version: 1\n  kind: service\n  caller: {{ identity: service, right: callerService }}\n  maturity: provisional\n\
+         surfaces:\n  internal:\n    prefix: /internal/v{{version}}\n    requires: [{{ right: callerService, params: {{ allowed: [catalog] }} }}]\n    routes:\n{routes}"
+    )
+}
+
+// The notes api and a service api relaying `routes`; the shared files of the reference workspace give the service
+// identity, so the notes api names its user id differently.
+fn compile_with_service(routes: &str) -> Result<PipelineResult, Box<dyn Error>> {
+    let notes = api(RELATIONSHIPS, FORMATS).replace("UserId", "AuthorId");
+    let workspace = "workspace:\n  apis:\n    notes: ./notes.api.yaml\n    notesService: ./service.api.yaml\n  shared: ./shared/base.yaml\n";
+
+    compile_files(vec![
+        ("workspace.yaml".to_owned(), workspace.to_owned()),
+        (
+            "shared/base.yaml".to_owned(),
+            reference_file("shared/base.yaml")?,
+        ),
+        (
+            "shared/schemas.yaml".to_owned(),
+            reference_file("shared/schemas.yaml")?,
+        ),
+        ("notes.api.yaml".to_owned(), notes),
+        ("service.api.yaml".to_owned(), service_api(routes)),
+    ])
+}
+
+fn service_operations(result: &PipelineResult) -> Result<&[Operation], Box<dyn Error>> {
+    let ir = result
+        .apis
+        .iter()
+        .find(|api| api.api == "notesService")
+        .and_then(|api| api.ir.as_ref())
+        .ok_or("the service api compiled to no IR")?;
+
+    Ok(&ir.operations)
+}
+
+fn member_paths(operation: &Operation) -> Vec<(String, Option<String>)> {
+    operation
+        .resource
+        .iter()
+        .flat_map(|resource| resource.relationships.iter().flatten())
+        .map(|relationship| {
+            (
+                relationship.name.clone(),
+                relationship.target.member_path.clone(),
+            )
+        })
+        .collect()
+}
+
+#[test]
+fn a_relay_route_copies_the_relationships_and_rewrites_the_member_paths_of_the_relayed_targets()
+-> Result<(), Box<dyn Error>> {
+    let result = compile_with_service(
+        "      getNote: { relays: notes.getNote }\n      getTag: { relays: notes.getTag }\n",
+    )?;
+    let found: Vec<_> = reported(&result);
+
+    assert_eq!(found, [], "the relay workspace compiles clean");
+
+    let note = operation(service_operations(&result)?, "getNote")?;
+    let tag_path = operation(service_operations(&result)?, "getTag")?
+        .path
+        .clone();
+
+    assert_eq!(
+        member_paths(note),
+        [
+            ("author".to_owned(), None),
+            ("tags".to_owned(), Some(tag_path)),
+        ],
+        "the relayed tags member get is rewritten to the relay path, the not relayed author one is dropped"
+    );
+    assert!(
+        note.include.is_some(),
+        "the relay route carries the include parameter"
+    );
+
+    Ok(())
+}
+
+#[test]
+fn a_relay_route_drops_the_member_path_of_a_target_it_does_not_relay() -> Result<(), Box<dyn Error>>
+{
+    let result = compile_with_service("      getNote: { relays: notes.getNote }\n")?;
+
+    assert_eq!(reported(&result), []);
+
+    let note = operation(service_operations(&result)?, "getNote")?;
+
+    assert_eq!(
+        member_paths(note),
+        [("author".to_owned(), None), ("tags".to_owned(), None)],
+        "no relayed member get: no member path"
     );
 
     Ok(())
