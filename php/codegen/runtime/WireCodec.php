@@ -182,11 +182,19 @@ final class WireCodec
      * The record an app resource holds, by wire name, when the handler answers one in place of the generated class: a
      * generated resource base class gives it through `seampactRecord()`, so the wire is the one a plain record writes.
      *
-     * @return ?array<string, mixed>
+     * @return ?array<array-key, mixed>
      */
     private static function resourceRecord(object $value): ?array
     {
-        return method_exists($value, self::RESOURCE_RECORD_METHOD) ? $value->{self::RESOURCE_RECORD_METHOD}() : null;
+        if (!method_exists($value, self::RESOURCE_RECORD_METHOD)) {
+            return null;
+        }
+
+        $record = $value->{self::RESOURCE_RECORD_METHOD}();
+
+        return is_array($record)
+            ? $record
+            : throw new BoundaryFailure(new \LogicException('seampact: ' . $value::class . '::' . self::RESOURCE_RECORD_METHOD . '() returned ' . get_debug_type($record) . ', not the record by wire name; regenerate the resource class.'));
     }
 
     /** @return array{class-string, array<array-key, mixed>} */
