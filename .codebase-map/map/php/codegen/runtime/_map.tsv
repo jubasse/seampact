@@ -295,7 +295,7 @@ sym	php/codegen/runtime/PageReply.php	PageReply.__construct	method	private
 sym	php/codegen/runtime/PageReply.php	PageReply.cursorIssues	method	public		A style whose cursors travel in an `after` and a `before` parameter takes one of them: both sent is one `exclusiveCursors` issue at the `...
 sym	php/codegen/runtime/PageReply.php	PageReply.effectiveLimit	method	private	3	The limit the handler works with: the default for none sent, `maxLimit` for a larger one under `clamp`.
 sym	php/codegen/runtime/PageReply.php	PageReply.headers	method	private	6	The style's headers, each a rendered scalar as text; one that renders an object or a list is a 500, as generation refuses such a template...
-sym	php/codegen/runtime/PageReply.php	PageReply.itemSlots	method	private	2	The slots one item of `$items` binds inside `$each`.
+sym	php/codegen/runtime/PageReply.php	PageReply.itemSlots	method	private	2	The slots one item of `$items` binds inside `$each`; `$related` is the item with its relationship fields.
 sym	php/codegen/runtime/PageReply.php	PageReply.limitOf	method	private	2	
 sym	php/codegen/runtime/PageReply.php	PageReply.numberedSlots	method	private	2	A page or offset position: the boundary counts the page, its records and the URLs from the request.
 sym	php/codegen/runtime/PageReply.php	PageReply.pageBody	method	private	2	The style's own body, or the format's page body, whose `$meta` the style's meta joins.
@@ -334,6 +334,25 @@ sym	php/codegen/runtime/RawTarget.php	RawTarget.path	method	public	2
 sym	php/codegen/runtime/RawTarget.php	RawTarget.query	method	public	2	
 sym	php/codegen/runtime/RawTarget.php	RawTarget.rooted	method	private	3	
 sym	php/codegen/runtime/RawTarget.php	RawTarget.view	method	public		What the hooks see of the request: its method, raw path, headers and client address.
+file	php/codegen/runtime/RelationshipSlots.php	
+sym	php/codegen/runtime/RelationshipSlots.php	RelationshipSlots	class	public		The relationship slots of a success body (grammar 13) on an operation with the include parameter: the relationship fields leave the prima...
+sym	php/codegen/runtime/RelationshipSlots.php	RelationshipSlots.__construct	method	private		
+sym	php/codegen/runtime/RelationshipSlots.php	RelationshipSlots.fields	method	public	4	The relationship fields of the operation's resource, which leave its records; none on an operation without the include parameter, where t...
+sym	php/codegen/runtime/RelationshipSlots.php	RelationshipSlots.fieldsOf	method	private	3	
+sym	php/codegen/runtime/RelationshipSlots.php	RelationshipSlots.holds	method	private	3	
+sym	php/codegen/runtime/RelationshipSlots.php	RelationshipSlots.identifier	method	private	4	
+sym	php/codegen/runtime/RelationshipSlots.php	RelationshipSlots.included	method	public	2	The value of `$included` and the slots each of its elements binds inside `$each`, from the primary records in body order, projected: the ...
+sym	php/codegen/runtime/RelationshipSlots.php	RelationshipSlots.includedElement	method	private	2	An included record without its own relationship fields, and the slots it binds inside `$each`.
+sym	php/codegen/runtime/RelationshipSlots.php	RelationshipSlots.linkage	method	private	4	The identifier of each related record, `[]` for an empty to-many, `null` for an empty to-one.
+sym	php/codegen/runtime/RelationshipSlots.php	RelationshipSlots.member	method	private	7	
+sym	php/codegen/runtime/RelationshipSlots.php	RelationshipSlots.recordKey	method	private	3	The dedup key of a record: its collection value and its id as text; null for a record without an id.
+sym	php/codegen/runtime/RelationshipSlots.php	RelationshipSlots.related	method	private	7	The related records a relationship field holds, in linkage order.
+sym	php/codegen/runtime/RelationshipSlots.php	RelationshipSlots.relationshipsOf	method	public		The value of `$relationships` (`$itemRelationships` for a page element) of one primary record, projected: one member per requested relati...
+sym	php/codegen/runtime/RelationshipSlots.php	RelationshipSlots.requestedRelationships	method	private	4	The requested relationships of the operation in name order: an empty list for an empty include parameter, null when the request carries n...
+sym	php/codegen/runtime/RelationshipSlots.php	RelationshipSlots.requireRequestedFields	method	public		Refuses a primary record, encoded and not yet projected, that leaves out the field of a requested relationship: the handler gives `[]` fo...
+sym	php/codegen/runtime/RelationshipSlots.php	RelationshipSlots.targetFields	method	private	3	The relationship fields of a target's own resource, the api's resource of that type, which leave the target's records in `identifier` and...
+sym	php/codegen/runtime/RelationshipSlots.php	RelationshipSlots.targetMemberUrl	method	private	3	The member URL of a related record, from its target's member path; null when the target has none.
+sym	php/codegen/runtime/RelationshipSlots.php	RelationshipSlots.without	method	public	3	`$record` without the members `$names`; a record of another kind as it is.
 file	php/codegen/runtime/Rendered.php	
 sym	php/codegen/runtime/Rendered.php	Rendered	class	public		A rendered template value, or missing: a slot with no value renders as missing, never as `null`.
 sym	php/codegen/runtime/Rendered.php	Rendered.__construct	method	private		
@@ -352,7 +371,7 @@ sym	php/codegen/runtime/Replies.php	Replies.member	method	private	5
 sym	php/codegen/runtime/Replies.php	Replies.page	method	private	4	A paged list's reply: the page's items encoded and projected, then the body, headers and links of its style.
 sym	php/codegen/runtime/Replies.php	Replies.result	method	public	3	The reply of a generated result: a declared success, or one of the operation's declared errors.
 sym	php/codegen/runtime/Replies.php	Replies.roleParams	method	public		The params a role's template renders from `$slots` (`issues`, `limitBytes`), null when the code binds none.
-sym	php/codegen/runtime/Replies.php	Replies.successBody	method	public	2	The success body in its format's envelope (ADR 0002 section 13): `{ data: $payload }` under `pack:laravel`, the payload itself under a ba...
+sym	php/codegen/runtime/Replies.php	Replies.successBody	method	public	3	The success body in its format's envelope (ADR 0002 section 13): `{ data: $payload }` under `pack:laravel`, the payload itself under a ba...
 sym	php/codegen/runtime/Replies.php	Replies.successHeadersWritten	method	private	3	A 304 is no success: it carries no deprecation header (ADR 0004 section 7).
 sym	php/codegen/runtime/Replies.php	Replies.thrown	method	public		The reply of a generated exception a handler threw: one of the operation's codes, written by the boundary.
 sym	php/codegen/runtime/Replies.php	Replies.writeRetryHeader	method	private	2	The delay param of a refusal, in integer milliseconds, written in its retry header's unit (`Retry-After`).
@@ -389,8 +408,10 @@ sym	php/codegen/runtime/ResourceIris.php	ResourceIris.__construct	method	private
 sym	php/codegen/runtime/ResourceIris.php	ResourceIris.collectionName	method	public	2	The resource type of the operation's collection or single (`$collection`); null for a route of no resource.
 sym	php/codegen/runtime/ResourceIris.php	ResourceIris.memberRoute	method	public	3	The member route of the operation's resource, read once per reply.
 sym	php/codegen/runtime/ResourceIris.php	ResourceIris.memberUrl	method	public	2	The member URL of a record of the operation's resource: the path of the resource's member route, its id placeholder written with the reco...
-sym	php/codegen/runtime/ResourceIris.php	ResourceIris.property	method	private	6	
+sym	php/codegen/runtime/ResourceIris.php	ResourceIris.memberUrlAt	method	public	2	The member URL at `$route` of the record whose id is `$id`: a related record's, on its target's member path.
+sym	php/codegen/runtime/ResourceIris.php	ResourceIris.property	method	private	7	
 sym	php/codegen/runtime/ResourceIris.php	ResourceIris.recordSlots	method	public	2	A record's id and the record without its id member, under the slot names given (`$id` and `$fields`, or `$itemId` and `$itemFields`).
+sym	php/codegen/runtime/ResourceIris.php	ResourceIris.recordSlotsOf	method	public	2	The same split for a record whose id property is `$idProperty`, a related record's own.
 sym	php/codegen/runtime/ResourceIris.php	ResourceIris.requestUrl	method	public	2	The URL the client called: its path, then its query when it sent one.
 sym	php/codegen/runtime/ResourceIris.php	ResourceIris.resourceName	method	public	2	The item schema's `typeName`, else its name; null for a body that is no named schema.
 sym	php/codegen/runtime/ResourceIris.php	ResourceIris.successSlots	method	public		`$self`, `$resource`, `$collection`, and for an item `$id` and `$fields`, of a success body.
@@ -433,7 +454,7 @@ file	php/codegen/runtime/Templates.php
 sym	php/codegen/runtime/Templates.php	Templates	class	public		Renders an IR template (ADR 0004 section 8) over its slots: the format's error body and a role's params.
 sym	php/codegen/runtime/Templates.php	Templates.__construct	method	private		
 sym	php/codegen/runtime/Templates.php	Templates.array	method	private	10	
-sym	php/codegen/runtime/Templates.php	Templates.each	method	private	3	
+sym	php/codegen/runtime/Templates.php	Templates.each	method	private	4	
 sym	php/codegen/runtime/Templates.php	Templates.group	method	private	2	A keyed `$each`: an object whose members, named by the key of each element, hold the arrays of what `as` renders.
 sym	php/codegen/runtime/Templates.php	Templates.groupKey	method	private	2	
 sym	php/codegen/runtime/Templates.php	Templates.memberName	method	private	2	

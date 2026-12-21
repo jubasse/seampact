@@ -21,8 +21,8 @@ final class ResourceIris
     public const COLLECTION_SLOT = 'collection';
     public const ITEM_ID_SLOT = 'itemId';
     public const ITEM_FIELDS_SLOT = 'itemFields';
-    private const ID_SLOT = 'id';
-    private const FIELDS_SLOT = 'fields';
+    public const ID_SLOT = 'id';
+    public const FIELDS_SLOT = 'fields';
     private const ITEM_SHAPE = 'item';
 
     private function __construct()
@@ -68,7 +68,17 @@ final class ResourceIris
     public static function recordSlots(BoundaryState $state, mixed $record, string $idSlot, string $fieldsSlot): array
     {
         $resource = Ir::map($state->contract->operation($state->operationId), 'resource');
-        $idProperty = Ir::string($resource, 'idProperty') ?? Ir::string($resource, 'idParam');
+
+        return self::recordSlotsOf($record, Ir::string($resource, 'idProperty') ?? Ir::string($resource, 'idParam'), $idSlot, $fieldsSlot);
+    }
+
+    /**
+     * The same split for a record whose id property is `$idProperty`, a related record's own.
+     *
+     * @return array<string, mixed>
+     */
+    public static function recordSlotsOf(mixed $record, ?string $idProperty, string $idSlot, string $fieldsSlot): array
+    {
         if ($idProperty === null) {
             return [];
         }
@@ -122,8 +132,22 @@ final class ResourceIris
     {
         $operation = $state->contract->operation($state->operationId);
         $idProperty = Ir::string(Ir::map($operation, 'resource'), 'idProperty');
-        $id = $idProperty === null ? null : self::property($record, $idProperty);
-        if (!(is_string($id) || is_int($id)) || $route === null) {
+        if ($idProperty === null || $route === null) {
+            return null;
+        }
+
+        return self::memberUrlAt($state, $route, self::property($record, $idProperty));
+    }
+
+    /**
+     * The member URL at `$route` of the record whose id is `$id`: a related record's, on its target's member path.
+     * Null when the id cannot be one path segment.
+     *
+     * @param array{path: string, idParam: string} $route
+     */
+    public static function memberUrlAt(BoundaryState $state, array $route, mixed $id): ?string
+    {
+        if (!(is_string($id) || is_int($id))) {
             return null;
         }
 

@@ -23,6 +23,7 @@ final class Replies
     private const PAYLOAD_SLOT = 'payload';
     private const NO_CONTENT = 204;
     private const PAGE_SHAPE = 'page';
+    private const ITEM_SHAPE = 'item';
 
     private function __construct()
     {
@@ -124,6 +125,9 @@ final class Replies
         }
 
         $encoded = WireCodec::encodeBody($contract, $declared, self::member($result, 'body'));
+        if (Ir::string($declared, 'shape') === self::ITEM_SHAPE) {
+            RelationshipSlots::requireRequestedFields($state, [$encoded]);
+        }
         $entityTag = ResponseHeaders::entityTag($state, $status, $encoded);
         $body = self::enveloped($request, $state, $declared, FieldRights::output($state, $declared, $encoded), $status);
 
@@ -145,8 +149,23 @@ final class Replies
     private static function enveloped(Request $request, BoundaryState $state, array $declared, mixed $payload, int $status): mixed
     {
         $shape = Ir::string($declared, 'shape') ?? '';
+        if ($shape !== self::ITEM_SHAPE) {
+            return self::successBody($state->contract->format($state->operationId), $shape, $payload, $status, RawTarget::path($request), ResourceIris::successSlots($request, $state, $declared, $shape, $payload));
+        }
 
-        return self::successBody($state->contract->format($state->operationId), $shape, $payload, $status, RawTarget::path($request), ResourceIris::successSlots($request, $state, $declared, $shape, $payload));
+        $record = RelationshipSlots::without($payload, RelationshipSlots::fields($state));
+        $slots = ResourceIris::successSlots($request, $state, $declared, $shape, $record);
+        $relationships = RelationshipSlots::relationshipsOf($state, $payload);
+        if ($relationships !== null) {
+            $slots[RelationshipSlots::RELATIONSHIPS_SLOT] = $relationships;
+        }
+        $included = RelationshipSlots::included($state, [$payload]);
+        if ($included !== null) {
+            $slots[RelationshipSlots::INCLUDED_SLOT] = $included[0];
+            $slots[Templates::ITEM_SLOTS] = [RelationshipSlots::INCLUDED_SLOT => $included[1]];
+        }
+
+        return self::successBody($state->contract->format($state->operationId), $shape, $record, $status, RawTarget::path($request), $slots);
     }
 
     /**
@@ -196,7 +215,9 @@ final class Replies
                 $facts[(string) $name] = $value;
             }
         }
-        $items = FieldRights::output($state, $declared, WireCodec::encodeBody($state->contract, $declared, $facts['items'] ?? []));
+        $encoded = WireCodec::encodeBody($state->contract, $declared, $facts['items'] ?? []);
+        RelationshipSlots::requireRequestedFields($state, is_array($encoded) ? array_values($encoded) : []);
+        $items = FieldRights::output($state, $declared, $encoded);
         [$body, $headers] = PageReply::render($state, RawTarget::query($request), RawTarget::path($request), is_array($items) ? array_values($items) : [], $facts, $status, ResourceIris::resourceName($state->contract, $declared));
 
         return new Response(json_encode($body, self::JSON_FLAGS), $status, ['Content-Type' => $media, ...$headers]);

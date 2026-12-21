@@ -8,7 +8,8 @@ use Seampact\Codegen\Runtime\RuntimeVersion;
 
 /**
  * A generated contract class of the JSON:API pack with relationships, trimmed from the notes fixture: a note has a
- * to-one `mainTag` and a to-many `tags`, both to the `tags` collection, and a tag has a to-many `notes` back. The note
+ * to-one `mainTag` and a to-many `tags` to the `tags` collection and a to-one `parent` note, and a tag has a to-many
+ * `notes` back. The note
  * item and page derive the `include` parameter; `createNote`, of the same format, derives none; `health` is bare.
  */
 final class NotesRelationshipsContract
@@ -19,11 +20,11 @@ final class NotesRelationshipsContract
     private const TAG_TARGET = ['type' => 'tags', 'idParam' => 'tagId', 'idProperty' => 'tagId', 'item' => ['kind' => 'ref', 'schema' => 'Tag'], 'memberPath' => '/v1/tags/{tagId}'];
     private const NOTE_RELATIONSHIPS = [
         ['name' => 'mainTag', 'field' => 'mainTag', 'many' => false, 'target' => self::TAG_TARGET],
+        ['name' => 'parent', 'field' => 'parent', 'many' => false, 'target' => self::NOTE_TARGET],
         ['name' => 'tags', 'field' => 'tags', 'many' => true, 'target' => self::TAG_TARGET],
     ];
-    private const TAG_RELATIONSHIPS = [
-        ['name' => 'notes', 'field' => 'notes', 'many' => true, 'target' => ['type' => 'notes', 'idParam' => 'noteId', 'idProperty' => 'noteId', 'item' => ['kind' => 'ref', 'schema' => 'Note'], 'memberPath' => '/v1/notes/{noteId}']],
-    ];
+    private const NOTE_TARGET = ['type' => 'notes', 'idParam' => 'noteId', 'idProperty' => 'noteId', 'item' => ['kind' => 'ref', 'schema' => 'Note'], 'memberPath' => '/v1/notes/{noteId}'];
+    private const TAG_RELATIONSHIPS = [['name' => 'notes', 'field' => 'notes', 'many' => true, 'target' => self::NOTE_TARGET]];
     private const INCLUDE_PARAM = ['name' => 'include', 'type' => ['kind' => 'array', 'items' => self::STRING], 'wire' => ['kind' => 'list', 'style' => 'form', 'explode' => false]];
     private const INVALID = [['code' => 'api.schema_invalid', 'roles' => [['role' => 'schemaInvalid', 'params' => ['kind' => 'object', 'members' => [['name' => ['kind' => 'text', 'text' => 'issues'], 'value' => ['kind' => 'slot', 'slot' => 'issues', 'path' => []]]]]]]]];
     private const NOTE_BODY = ['kind' => 'ref', 'schema' => 'Note'];
@@ -97,6 +98,7 @@ final class NotesRelationshipsContract
                 ['name' => 'title', 'type' => self::STRING],
                 ['name' => 'tags', 'optional' => true, 'type' => ['kind' => 'array', 'items' => ['kind' => 'ref', 'schema' => 'Tag']]],
                 ['name' => 'mainTag', 'optional' => true, 'nullable' => true, 'type' => ['kind' => 'ref', 'schema' => 'Tag']],
+                ['name' => 'parent', 'optional' => true, 'nullable' => true, 'type' => ['kind' => 'ref', 'schema' => 'Note']],
             ]],
             'Tag' => ['properties' => [
                 ['name' => 'tagId', 'type' => self::STRING],
@@ -146,7 +148,7 @@ final class NotesRelationshipsContract
     ];
     public const TYPES = [
         'schemas' => [
-            'Note' => ['class' => RelationshipsNote::class, 'members' => ['noteId' => 'noteId', 'title' => 'title', 'tags' => 'tags', 'mainTag' => 'mainTag']],
+            'Note' => ['class' => RelationshipsNote::class, 'members' => ['noteId' => 'noteId', 'title' => 'title', 'tags' => 'tags', 'mainTag' => 'mainTag', 'parent' => 'parent']],
             'Tag' => ['class' => RelationshipsTag::class, 'members' => ['tagId' => 'tagId', 'label' => 'label', 'notes' => 'notes']],
         ],
         'operations' => [
