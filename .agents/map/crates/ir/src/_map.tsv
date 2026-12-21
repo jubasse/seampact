@@ -410,6 +410,7 @@ sym	crates/ir/src/support.rs	IrSupportCode	enum	pub		Why a document is not one a
 sym	crates/ir/src/support.rs	IrSupportCode.as_str	method	pub		The code as the TypeScript writes it.
 sym	crates/ir/src/support.rs	IrSupportMismatch	struct	pub		One unsupported member of a document.
 sym	crates/ir/src/support.rs	IrSupportValue	enum	pub		A value a mismatch shows: a string or a number.
+sym	crates/ir/src/support.rs	RELATIONSHIPS_FEATURE	constant	pub		The must-understand feature of an operation under a format that declares the include request role.
 sym	crates/ir/src/support.rs	UnknownKind	enum	private	6	
 sym	crates/ir/src/support.rs	UnknownKind.code	method	private	4	
 sym	crates/ir/src/support.rs	UnknownKind.known	method	private		

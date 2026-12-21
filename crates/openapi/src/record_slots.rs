@@ -7,6 +7,7 @@ use seampact_target::IrLocation;
 
 use crate::OpenApiError;
 use crate::emit_context::{EmitContext, SchemaVariant};
+use crate::relationship_slots::hidden_relationship_fields;
 use crate::schemas::{object_schema, property_schema};
 use crate::templates::{SlotSchemas, SlotValue};
 
@@ -37,9 +38,19 @@ impl RecordSlotNames {
     }
 }
 
+/// The id slot and the fields of a record.
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) struct RecordSchemas {
+    /// The record's id, as the slot that reads it.
+    pub(crate) id: SlotValue,
+    /// The record without its id property and the properties that are hidden.
+    pub(crate) fields: JsonObject,
+}
+
 /// Adds the id and fields slots of `record` to `slots`.
 ///
-/// A record without the id property writes none: a template reading one is refused where it reads it.
+/// A record without the id property writes none: a template reading one is refused where it reads it. The
+/// relationship fields of an operation that derives the include parameter are left out of the fields.
 ///
 /// # Errors
 ///
@@ -51,31 +62,54 @@ pub(crate) fn add_record_slots(
     operation: &Operation,
     record: &TypeUse,
 ) -> Result<(), OpenApiError> {
-    let ir = context.ir;
     let Some(resource) = &operation.resource else {
         return Ok(());
     };
     let Some(id_property) = resource.id_property.as_ref().or(resource.id_param.as_ref()) else {
         return Ok(());
     };
-    let TypeUse::Ref(reference) = record else {
+    let hidden = hidden_relationship_fields(operation);
+    let Some(schemas) = record_schemas(context, id_property, record, &hidden)? else {
         return Ok(());
+    };
+
+    slots.insert(names.id().to_owned(), schemas.id);
+    slots.insert(names.fields().to_owned(), SlotValue::always(schemas.fields));
+
+    Ok(())
+}
+
+/// The id slot and the fields of `record`, a reference to an object schema that has `id_property`, with the
+/// `hidden` properties left out of the fields; `None` for any other record.
+///
+/// # Errors
+///
+/// As the writers of a property schema and of an object schema.
+pub(crate) fn record_schemas(
+    context: &mut EmitContext<'_>,
+    id_property: &str,
+    record: &TypeUse,
+    hidden: &[&str],
+) -> Result<Option<RecordSchemas>, OpenApiError> {
+    let ir = context.ir;
+    let TypeUse::Ref(reference) = record else {
+        return Ok(None);
     };
     let Some(declared) = ir.schemas.get(reference.schema.as_str()) else {
-        return Ok(());
+        return Ok(None);
     };
     let Ok(KnownSchemaRef::Object(object)) = KnownSchemaRef::try_from(declared) else {
-        return Ok(());
+        return Ok(None);
     };
     let Some(index) = object
         .properties
         .iter()
-        .position(|property| &property.name == id_property)
+        .position(|property| property.name == id_property)
     else {
-        return Ok(());
+        return Ok(None);
     };
     let Some(property) = object.properties.get(index) else {
-        return Ok(());
+        return Ok(None);
     };
     let location = IrLocation::schema_location(reference.schema.as_str());
     let id_schema = property_schema(
@@ -84,33 +118,70 @@ pub(crate) fn add_record_slots(
         SchemaVariant::Shared,
         &location.below(&["properties", &index.to_string()]),
     )?;
-    let id_slot = if property.optional {
+    let id = if property.optional {
         SlotValue::maybe(id_schema)
     } else {
         SlotValue::always(id_schema)
     };
-    let fields = fields_schema(
-        object_schema(context, object, SchemaVariant::Shared, &location)?,
-        id_property,
-    );
+    let record_schema = object_schema(context, object, SchemaVariant::Shared, &location)?;
+    let left_out: Vec<&str> = hidden
+        .iter()
+        .copied()
+        .chain(std::iter::once(id_property))
+        .collect();
 
-    slots.insert(names.id().to_owned(), id_slot);
-    slots.insert(names.fields().to_owned(), SlotValue::always(fields));
-
-    Ok(())
+    Ok(Some(RecordSchemas {
+        id,
+        fields: without_properties(record_schema, &left_out),
+    }))
 }
 
-/// The record without its id member: the object schema with that property and its `required` entry
-/// left out.
-fn fields_schema(mut record: JsonObject, id_property: &str) -> JsonObject {
+/// The schema of `record` as an operation that derives the include parameter writes it: inline, without its
+/// relationship fields. Any other operation, or a record that is no object reference, keeps `schema`.
+///
+/// # Errors
+///
+/// As the writer of an object schema.
+pub(crate) fn visible_record_schema(
+    context: &mut EmitContext<'_>,
+    operation: &Operation,
+    record: &TypeUse,
+    schema: JsonObject,
+) -> Result<JsonObject, OpenApiError> {
+    let hidden = hidden_relationship_fields(operation);
+
+    if hidden.is_empty() {
+        return Ok(schema);
+    }
+
+    let ir = context.ir;
+    let TypeUse::Ref(reference) = record else {
+        return Ok(schema);
+    };
+    let Some(declared) = ir.schemas.get(reference.schema.as_str()) else {
+        return Ok(schema);
+    };
+    let Ok(KnownSchemaRef::Object(object)) = KnownSchemaRef::try_from(declared) else {
+        return Ok(schema);
+    };
+    let location = IrLocation::schema_location(reference.schema.as_str());
+    let inline = object_schema(context, object, SchemaVariant::Shared, &location)?;
+
+    Ok(without_properties(inline, &hidden))
+}
+
+/// The object schema with the named properties and their `required` entries left out.
+fn without_properties(mut record: JsonObject, names: &[&str]) -> JsonObject {
     if let Some(JsonValue::Object(properties)) = record.get_mut("properties") {
-        properties.remove(id_property);
+        for name in names {
+            properties.remove(name);
+        }
     }
 
     let required: Vec<JsonValue> = record
         .array_member("required")
         .iter()
-        .filter(|name| !matches!(name, JsonValue::String(text) if text == id_property))
+        .filter(|name| !matches!(name, JsonValue::String(text) if names.contains(&text.as_str())))
         .cloned()
         .collect();
 
@@ -223,7 +294,7 @@ mod tests {
 
     #[test]
     fn the_fields_of_a_record_leave_out_its_id_property_and_its_required_entry() {
-        let fields = fields_schema(record_with_required(&["taskId", "title"]), "taskId");
+        let fields = without_properties(record_with_required(&["taskId", "title"]), &["taskId"]);
 
         assert_eq!(
             fields
@@ -236,7 +307,7 @@ mod tests {
 
     #[test]
     fn a_record_whose_only_required_member_is_its_id_has_no_required_list() {
-        let fields = fields_schema(record_with_required(&["taskId"]), "taskId");
+        let fields = without_properties(record_with_required(&["taskId"]), &["taskId"]);
 
         assert!(!fields.contains_key("required"));
     }

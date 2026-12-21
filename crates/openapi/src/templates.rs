@@ -483,7 +483,8 @@ fn merge_object_schema(
     }
 }
 
-/// The array schema of `$each`: the schema of `$as` over the elements of the array slot.
+/// The array schema of `$each`: the schema of `$as` over the elements of the array slot, which has a value
+/// when the slot does.
 fn each_schema(
     context: &mut EmitContext<'_>,
     template: &EachTemplate,
@@ -495,6 +496,10 @@ fn each_schema(
     let Some(array) = slot_schema(context, template.of.as_str(), &[], slots, &of_location) else {
         return Ok(None);
     };
+    if array.presence == SlotPresence::Never {
+        return Ok(Some(SlotValue::never_sent()));
+    }
+
     let Some(element) = &array.element else {
         refuse_not_emitted(
             context,
@@ -530,7 +535,16 @@ fn each_schema(
         ("items", JsonValue::Object(item.schema)),
     ]);
 
-    Ok(Some(SlotValue::always(array_schema)))
+    let presence = if array.presence == SlotPresence::Maybe {
+        SlotPresence::Maybe
+    } else {
+        SlotPresence::Always
+    };
+
+    Ok(Some(SlotValue {
+        presence,
+        ..SlotValue::always(array_schema)
+    }))
 }
 
 /// The names of the members of an object template that write `slot` whole.

@@ -1,7 +1,10 @@
 //! The members finalize writes: `irVersion`, `irRevision`, the declaration `kinds` present, and the
 //! must-understand `features` each operation uses, with their union on top.
 
-use seampact_ir::{DeclarationKind, Feature, IR_REVISION, IR_VERSION};
+use seampact_ir::{
+    DeclarationKind, Feature, IR_REVISION, IR_VERSION,
+    RELATIONSHIPS_FEATURE as RELATIONSHIPS_FEATURE_NAME,
+};
 use seampact_js::cmp_utf16;
 use seampact_json::{JsonObject, JsonValue};
 
@@ -14,7 +17,7 @@ pub struct FeatureRow {
     pub used_by: fn(&JsonObject, &JsonObject) -> bool,
 }
 
-const RELATIONSHIPS_FEATURE: Feature = Feature::from_static("relationships");
+const RELATIONSHIPS_FEATURE: Feature = Feature::from_static(RELATIONSHIPS_FEATURE_NAME);
 
 // An operation uses `relationships` when its format declares the include request role: it renders the
 // relationships it is asked for, or refuses the key.

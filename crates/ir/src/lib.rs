@@ -111,8 +111,8 @@ pub use sensitive_field::{
 };
 pub use source_map::{SourceLocation, SourceMap};
 pub use support::{
-    IrSupport, IrSupportCode, IrSupportMismatch, IrSupportValue, check_contract_ir_support,
-    check_ir_support,
+    IrSupport, IrSupportCode, IrSupportMismatch, IrSupportValue, RELATIONSHIPS_FEATURE,
+    check_contract_ir_support, check_ir_support,
 };
 pub use unions::{
     Access, ApiVersion, Csrf, EnumSource, GroupKey, Idempotency, Identity, KeysPolicy, KnownAccess,

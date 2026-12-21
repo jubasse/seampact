@@ -14,7 +14,8 @@ use crate::emit_context::{
 };
 use crate::examples::{ExampleSet, response_examples};
 use crate::paging::page_body_schema;
-use crate::record_slots::{RecordSlotNames, add_record_slots};
+use crate::record_slots::{RecordSlotNames, add_record_slots, visible_record_schema};
+use crate::relationship_slots::{INCLUDED_SLOT, RELATIONSHIPS_SLOT, relationship_slots};
 use crate::schemas::type_use_schema;
 use crate::templates::{SlotSchemas, SlotValue, template_schema};
 use crate::{ExtensionName, OpenApiError};
@@ -177,6 +178,7 @@ fn response_body_schema(
         SchemaVariant::Shared,
         &location.below(&["body"]),
     )?;
+    let payload = visible_record_schema(context, operation, body, payload)?;
     let Some(payload_shape) = shape.payload_shape() else {
         return page_body_schema(
             context,
@@ -191,7 +193,14 @@ fn response_body_schema(
     let mut slots = success_slots(context, operation, response.status, body);
 
     if shape == EmittedShape::Item {
+        let relationships = relationship_slots(context, operation, format, &slots)?;
+
         add_record_slots(context, &mut slots, RecordSlotNames::Item, operation, body)?;
+
+        if let Some(relationships) = relationships {
+            slots.insert(RELATIONSHIPS_SLOT.to_owned(), relationships.relationships);
+            slots.insert(INCLUDED_SLOT.to_owned(), relationships.included);
+        }
     }
 
     slots.insert(
