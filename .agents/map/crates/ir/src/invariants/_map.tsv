@@ -63,6 +63,7 @@ sym	crates/ir/src/invariants/mod.rs	object_rules	module	private
 sym	crates/ir/src/invariants/mod.rs	open_values	module	private		
 sym	crates/ir/src/invariants/mod.rs	operation	module	private		
 sym	crates/ir/src/invariants/mod.rs	partitions	module	private		
+sym	crates/ir/src/invariants/mod.rs	relationships	module	private		
 sym	crates/ir/src/invariants/mod.rs	right_subjects	module	private		
 sym	crates/ir/src/invariants/mod.rs	violation	module	private		
 file	crates/ir/src/invariants/object_rules.rs	The rules of one object of the IR, chosen by the definition the schema reads it as.
@@ -113,6 +114,25 @@ sym	crates/ir/src/invariants/partitions.rs	PLAIN_WIRE_KINDS	constant	pub(super)	
 sym	crates/ir/src/invariants/partitions.rs	PROOF_REFUSED_KINDS	constant	pub(super)		A proof is any use but these.
 sym	crates/ir/src/invariants/partitions.rs	QUERY_WIRE_KINDS	constant	pub(super)		Field wire kinds that carry style, explode and brackets.
 sym	crates/ir/src/invariants/partitions.rs	QUERY_WIRE_MEMBERS	constant	pub(super)		The members only a query wire kind has.
+file	crates/ir/src/invariants/relationships.rs	The rules of relationships and the include parameter: the relationship's field and target, the templates a format needs to render them, a...
+sym	crates/ir/src/invariants/relationships.rs	INCLUDE_DERIVATION	constant	private		The derivation id of the include parameter.
+sym	crates/ir/src/invariants/relationships.rs	RELATIONSHIP_SLOTS	constant	private		The slots that render relationships: a template writing one needs the relationship templates.
+sym	crates/ir/src/invariants/relationships.rs	SUCCESS_SHAPES	constant	private		The success shapes of a format, each read as a template.
+sym	crates/ir/src/invariants/relationships.rs	check_operation_include	function	pub(super)		An operation with `include` has a format that declares the role and the relationship templates, a resource with relationships and the der...
+sym	crates/ir/src/invariants/relationships.rs	check_relationship_fields	function	pub(super)		Each relationship's field is an optional property of the item an operation renders, typed as the relationship says.
+sym	crates/ir/src/invariants/relationships.rs	check_relationship_targets	function	pub(super)		A relationship's target is self-consistent and matches the api's resource of that type.
+sym	crates/ir/src/invariants/relationships.rs	check_relationship_templates	function	pub(super)		A format whose own templates write a relationship slot has `identifier`, `relationship` and `request.include`.
+sym	crates/ir/src/invariants/relationships.rs	derived_include_parameters	function	private		The query parameters of an operation that are derived from the include role.
+sym	crates/ir/src/invariants/relationships.rs	field_problem	function	private		What a relationship's field must be: optional, a list of the target's item for `many`, nullable and the target's item otherwise.
+sym	crates/ir/src/invariants/relationships.rs	format_writes_relationship_slot	function	private		Whether a format's own templates write a relationship slot.
+sym	crates/ir/src/invariants/relationships.rs	item_reference	function	private		The schema id a type use refers to, `None` for any other type use.
+sym	crates/ir/src/invariants/relationships.rs	names_slot	function	private		
+sym	crates/ir/src/invariants/relationships.rs	relationships_of	function	private		The relationships of an operation's resource, with their position.
+sym	crates/ir/src/invariants/relationships.rs	rendered_item_schemas	function	private		The item schemas of the success responses that render the item or a page of it.
+sym	crates/ir/src/invariants/relationships.rs	resource_of_type	function	private		The resource of the first operation of the document that belongs to a collection value.
+sym	crates/ir/src/invariants/relationships.rs	shape_writes_slot	function	private		Whether any template a shape holds, its body and its headers, writes a relationship slot.
+sym	crates/ir/src/invariants/relationships.rs	target_item_has_id	function	private		Whether the item schema of a relationship target has a property named like its id property; `None` when the item is no reference to a sch...
+sym	crates/ir/src/invariants/relationships.rs	template_writes_slot	function	private		Whether a template, or any template inside it, writes a relationship slot.
 file	crates/ir/src/invariants/right_subjects.rs	The rules of the subject of a field right and of a sort key.
 sym	crates/ir/src/invariants/right_subjects.rs	ALWAYS_EXCLUDED	constant	private		The members a field right with `always` cannot have.
 sym	crates/ir/src/invariants/right_subjects.rs	NO_SUBJECT_KIND	constant	private		The subject kind that reads nothing on the request.
