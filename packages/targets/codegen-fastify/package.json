@@ -50,16 +50,16 @@
     "@seampact/spec": "workspace:*"
   },
   "dependencies": {
-    "prettier": "3.9.10"
+    "prettier": "3.10.3"
   },
   "devDependencies": {
-    "@fastify/compress": "9.3.0",
-    "@fastify/swagger": "9.9.3",
+    "@fastify/compress": "9.4.2",
+    "@fastify/swagger": "9.10.0",
     "@seampact/codegen-core": "workspace:*",
     "@seampact/spec": "workspace:*",
-    "@types/node": "24.19.2",
+    "@types/node": "24.19.5",
     "ajv": "8.20.0",
-    "fastify": "5.12.8",
+    "fastify": "5.12.9",
     "typescript": "6.0.3",
     "zod": "4.6.7"
   }
