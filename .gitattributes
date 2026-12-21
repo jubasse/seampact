@@ -18,4 +18,4 @@ fixtures/scale/** text eol=lf
 fixtures/expected/** text eol=lf
 
 # The agent map, written by `agent-map`; review the sources instead.
-.agents/map/** linguist-generated -diff
+.codebase-map/map/** linguist-generated -diff

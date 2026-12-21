@@ -4,11 +4,11 @@ Repository conventions every agent follows. Your task prompt adds the task, the 
 
 ## Before you start
 
-<!-- agent-map -->
-- Code map: `.agents/query-map invoice total,taxRate crates/,crates/ir/src -e ts`, run alone before any rg, every item in one call (max 8) -> per item `## item (shown/total)`, then rows `score  file  header  symbol:line` (a dir item: `dir|file  path  header`), then `# path:start-end  title` = a doc section to read alone:
+<!-- codebase-map -->
+- Code map: `codebase-map query invoice total,taxRate crates/,crates/ir/src -e ts`, run alone before any rg, every item in one call (max 8) -> per item `## item (shown/total)`, then rows `score  file  header  symbol:line` (a dir item: `dir|file  path  header`), then `# path:start-end  title` = a doc section to read alone:
   `## invoice total (3/3)` `42 src/billing/invoice.ts  Invoice totals.  computeTotal:40` `# docs/billing.md:120-180  Invoices` `## taxRate crates (5/14)` ...
   In an item a space ANDs words and a word with `/` narrows that item to a path (`taxRate crates/`, not `taxRate,crates`); a path alone as an item lists the dir; `-e` applies to all items. Declarations and headers only: follow `#` lines; never read the .tsv files. Every site: full `rg -l`/`rg -c`, never head.
-<!-- /agent-map -->
+<!-- /codebase-map -->
 - Product decisions are in `docs/decisions.md` (cited as `A<n>`), design in `docs/adr/`.
 - Read a decision by grepping its anchor (`rg -n 'id="a44"' docs/decisions.md`), then the lines after it; never read `docs/decisions.md` whole.
 - Read the grammar and the IR by section file: `docs/grammar/` (ADR 0002, one `<NN>-<slug>.md` per section NN, plus `example.md`) and `docs/ir/` (ADR 0004, same naming). The ADR keeps the summary and a section-to-file table.

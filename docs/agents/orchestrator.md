@@ -55,7 +55,7 @@ Levels: N1 Haiku, N2 Sonnet medium, N3 Sonnet high, N4 Opus medium, N5 Opus high
 - A dependent lane starts only once its dependency's land has exited 0 (`wave.sh land ... && wave.sh start ...`). Never judge a land from filtered output.
 - Worktrees live in a durable directory (`WAVE_ROOT` outside `/tmp`). Agents commit each green step and keep the report's resume state current, so one cut by the usage limit or a crash resumes from its transcript by a message to it, losing nothing.
 - Reading an oracle run and adding a `differences.yaml` entry: `crates/oracle/README.md`.
-- Two lane PRs that change one directory conflict on its map file `.agents/map/<dir>/_map.tsv`: resolve the sources, then `agent-map refresh --all` and `git add .agents`; never merge map text by hand.
+- Two lane PRs that change one directory conflict on its map file `.codebase-map/map/<dir>/_map.tsv`: resolve the sources, then `codebase-map refresh --all` and `git add .codebase-map`; never merge map text by hand.
 - Layer end: three handoff lines on what each level cost or saved (defects in the review file a higher level would have caught); the user decides any change.
 - A paused lane with one command left is finished by the lead, not by a fresh agent.
 - Lane reports give Rust code lines, Rust test lines and TypeScript lines apart. Layer 1 came out at 4.4 times the TypeScript against 2.4 budgeted, layer 3.3 at 3.3 times its note: budget from the measured code-line ratio (about 2x).
@@ -85,7 +85,7 @@ A docs prompt also states the audience (AI agents and mid-to-advanced developers
 
 ## Accepting a hand-back
 
-- Complete lane PR: end-of-PR gate green, tests as A47 states, one changeset sentence, maps current (`agent-map refresh --check`), diff limited to owned files.
+- Complete lane PR: end-of-PR gate green, tests as A47 states, one changeset sentence, maps current (`codebase-map refresh --check`), diff limited to owned files.
 - Author check keywords: no silent drop, `pipelineCopy`, stable bricks tested (A47), no copied helper, consistent rule ids, no `LD-<n>` or `.work/` in committed text.
 - End-of-PR gate: as `seampact-implementer.md` "Before hand-back" states it.
 - Review: accepted only once its review file exists at the path the prompt gave.

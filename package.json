@@ -40,6 +40,6 @@
   },
   "simple-git-hooks": {
     "pre-commit": "if [ -f scripts/hooks/pre-commit.sh ]; then sh scripts/hooks/pre-commit.sh; else echo 'pre-commit: this branch has no scripts/hooks/pre-commit.sh, files not formatted'; fi",
-    "post-commit": "git reset -q HEAD -- .agents/map >/dev/null 2>&1 || true"
+    "post-commit": "git reset -q HEAD -- .codebase-map/map >/dev/null 2>&1 || true"
   }
 }
