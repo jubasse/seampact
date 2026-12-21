@@ -37,26 +37,30 @@ sym	packages/tools/http-suite/src/format-reader.ts	BARE_ERROR_SLOTS	constant	pri
 sym	packages/tools/http-suite/src/format-reader.ts	BYPASSED_SHAPES	constant	private		Shapes the format does not write: their body is checked as the server sent it.
 sym	packages/tools/http-suite/src/format-reader.ts	Bindings	interface	private		What the slots read so far hold: a value written alone, or the text a text template gave it.
 sym	packages/tools/http-suite/src/format-reader.ts	CODE_SLOT	constant	private		
+sym	packages/tools/http-suite/src/format-reader.ts	ELEMENT_RECORD_SLOTS	constant	private		
 sym	packages/tools/http-suite/src/format-reader.ts	ERROR_STATUS_FLOOR	constant	private		
 sym	packages/tools/http-suite/src/format-reader.ts	FormatReader	interface	export		
 sym	packages/tools/http-suite/src/format-reader.ts	FormatReader.read	method	public	2	Reads `body` with the shape the operation answering `request` declares for `status`.
 sym	packages/tools/http-suite/src/format-reader.ts	FormatReaderError	class	export		A template the suite cannot invert, named by its format and member.
 sym	packages/tools/http-suite/src/format-reader.ts	FormatReaderError.constructor	method	public		
 sym	packages/tools/http-suite/src/format-reader.ts	ITEMS_SLOT	constant	private		
+sym	packages/tools/http-suite/src/format-reader.ts	ITEM_RECORD_SLOTS	constant	private		
 sym	packages/tools/http-suite/src/format-reader.ts	ITEM_SLOT	constant	private		
 sym	packages/tools/http-suite/src/format-reader.ts	PARAMS_SLOT	constant	private		
 sym	packages/tools/http-suite/src/format-reader.ts	PAYLOAD_SLOT	constant	private		
 sym	packages/tools/http-suite/src/format-reader.ts	ReadBody	interface	export		A body in bare terms, and the ways it did not match the format's template.
+sym	packages/tools/http-suite/src/format-reader.ts	RecordSlots	interface	private	3	The slots a record is written as when its id stands apart from its other members.
 sym	packages/tools/http-suite/src/format-reader.ts	SuccessShape	interface	private		
 sym	packages/tools/http-suite/src/format-reader.ts	at	function	private	15	
 sym	packages/tools/http-suite/src/format-reader.ts	bindText	function	private	2	
 sym	packages/tools/http-suite/src/format-reader.ts	copyOf	function	private		
 sym	packages/tools/http-suite/src/format-reader.ts	emptyBindings	function	private	3	
 sym	packages/tools/http-suite/src/format-reader.ts	escapeForPattern	function	private	2	
-sym	packages/tools/http-suite/src/format-reader.ts	expectedShapeOf	function	private	2	The shape the operation answering the request declares for the status, or why there is none.
+sym	packages/tools/http-suite/src/format-reader.ts	expectedShapeOf	function	private	2	The operation answering the request and the shape it declares for the status, or why there is none.
+sym	packages/tools/http-suite/src/format-reader.ts	formatOf	function	private	2	The format the operation answers in, when the reader knows it; else the profile's, which then fails the read.
 sym	packages/tools/http-suite/src/format-reader.ts	formatReaderOf	function	export		The reader of `format` and, when the api pages, of the page body of `paging`, for the operations of the target; refuses a template it can...
 sym	packages/tools/http-suite/src/format-reader.ts	holdsEach	function	private	2	
-sym	packages/tools/http-suite/src/format-reader.ts	invert	function	private	5	Returns what does not match; a slot reads whatever stands where it is written, and must read the same value wherever it is written.
+sym	packages/tools/http-suite/src/format-reader.ts	invert	function	private	6	Returns what does not match; a slot reads whatever stands where it is written, and must read the same value wherever it is written.
 sym	packages/tools/http-suite/src/format-reader.ts	invertArray	function	private	2	
 sym	packages/tools/http-suite/src/format-reader.ts	invertEach	function	private	2	Each element reads its own `$item` slots, and checks the slots it shares with the page against the page's.
 sym	packages/tools/http-suite/src/format-reader.ts	invertObject	function	private	2	
@@ -66,9 +70,11 @@ sym	packages/tools/http-suite/src/format-reader.ts	isRequiredMember	function	pri
 sym	packages/tools/http-suite/src/format-reader.ts	literalNameOf	function	private	3	
 sym	packages/tools/http-suite/src/format-reader.ts	readError	function	private	2	
 sym	packages/tools/http-suite/src/format-reader.ts	readSuccess	function	private	2	
+sym	packages/tools/http-suite/src/format-reader.ts	recordOf	function	private	2	A record written as its id and its other members: the members with the id put back first.
 sym	packages/tools/http-suite/src/format-reader.ts	refuseCodeOnlyInText	function	private	2	A code only inside a text template (`'https://errors.acme.com/${code}'`) cannot be read back.
 sym	packages/tools/http-suite/src/format-reader.ts	refuseUninvertible	function	private	3	A slot written with a member path, a member named by a slot beside `$merge`, or a kind the suite does not know.
 sym	packages/tools/http-suite/src/format-reader.ts	refuseUninvertibleObject	function	private	2	
+sym	packages/tools/http-suite/src/format-reader.ts	shapesOf	function	private	3	The shapes of a format: its own, a page through the paging style when there is one; refuses what it cannot invert.
 sym	packages/tools/http-suite/src/format-reader.ts	slotConflict	function	private	5	
 sym	packages/tools/http-suite/src/format-reader.ts	slotNamedMember	function	private	2	A member named by a slot (`$collection`) is the one unclaimed member, or the one the slot already names.
 sym	packages/tools/http-suite/src/format-reader.ts	textAgrees	function	private	3	
@@ -142,6 +148,7 @@ sym	packages/tools/http-suite/src/pack-profile.ts	renameLimit	function	private	2
 sym	packages/tools/http-suite/src/pack-profile.ts	renameLimitPointer	function	private	2	An issue the case expects on the reference's limit parameter sits on the pack's name for it.
 sym	packages/tools/http-suite/src/pack-profile.ts	replaceMedia	function	private	3	The default cases expect the bare format's media types; a pack's format writes its own.
 sym	packages/tools/http-suite/src/pack-profile.ts	roleOf	function	private		
+sym	packages/tools/http-suite/src/pack-profile.ts	routeFormatsOf	function	private	2	The formats the routes of the contracts answer in: a route may keep `bare` (or another format) under the pack's.
 sym	packages/tools/http-suite/src/pack-profile.ts	withPageTotal	function	private	2	
 sym	packages/tools/http-suite/src/pack-profile.ts	withPageTotals	function	private	3	A default case scripts a page in the reference's handler shape, its items without a total; under a style that asks the handler for the to...
 file	packages/tools/http-suite/src/pack-schema-invalid.ts	How a pack that rebinds the `schemaInvalid` role changes what the default cases expect: the bound code and its status, and the issues wri...

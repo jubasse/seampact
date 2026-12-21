@@ -1119,6 +1119,11 @@
           "right": "callerService"
         }
       ],
+      "resource": {
+        "idParam": "taskId",
+        "idProperty": "taskId",
+        "type": "tasks"
+      },
       "responses": [
         {
           "body": {
@@ -1508,6 +1513,11 @@
           "right": "callerService"
         }
       ],
+      "resource": {
+        "idParam": "taskId",
+        "idProperty": "taskId",
+        "type": "tasks"
+      },
       "responses": [
         {
           "body": {

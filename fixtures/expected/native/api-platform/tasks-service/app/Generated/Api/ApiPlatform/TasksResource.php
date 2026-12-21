@@ -19,7 +19,7 @@ use ApiPlatform\Metadata\Link;
             uriTemplate: '/internal/v1/channels/{channelId}/tasks/{taskId}',
             name: 'seampact.tasksService.getTask',
             defaults: ['_seampact_operation' => 'getTask'],
-            uriVariables: ['channelId' => new Link(parameterName: 'channelId', fromClass: InternalResource::class, identifiers: []), 'taskId' => new Link(parameterName: 'taskId', fromClass: InternalResource::class, identifiers: [])],
+            uriVariables: ['channelId' => new Link(parameterName: 'channelId', fromClass: TasksResource::class, identifiers: []), 'taskId' => new Link(parameterName: 'taskId', fromClass: TasksResource::class, identifiers: [])],
             read: false,
             write: true,
             contentNegotiation: false,
@@ -30,6 +30,6 @@ use ApiPlatform\Metadata\Link;
         ),
     ],
 )]
-final class InternalResource
+final class TasksResource
 {
 }

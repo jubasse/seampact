@@ -5,6 +5,7 @@ sub	scripts/consumers/targets/laravel/app/Providers
 sub	scripts/consumers/targets/laravel/app/Suite	
 sub	scripts/consumers/targets/laravel/bootstrap	
 sub	scripts/consumers/targets/laravel/config	
+sub	scripts/consumers/targets/laravel/pack-jsonapi	The reference contract under @seampact/pack-jsonapi for t...
 sub	scripts/consumers/targets/laravel/pack-laravel	The pack-laravel variant of the Laravel consumer: the fil...
 sub	scripts/consumers/targets/laravel/public	
 sub	scripts/consumers/targets/laravel/routes	

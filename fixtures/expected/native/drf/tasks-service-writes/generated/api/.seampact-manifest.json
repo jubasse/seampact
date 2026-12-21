@@ -7,19 +7,19 @@
     },
     {
       "path": "contract.py",
-      "sha256": "b9a7e5fe9129483c81afcf66a8fc843cbae2a2aa963cf0e54a5c9f9bfd75c497"
+      "sha256": "c05ba3e1cd602b550eeaf33e1df5003ac9aa1a085eb90d006136c4dfcec2b2bc"
     },
     {
       "path": "django.py",
-      "sha256": "3bf20b0420860e297db57b17d371fe7bfe51d4ba043403f7d2c3485bc8f2ed6f"
+      "sha256": "bf61da13cad51d4dd1d3f3eab4d24d7d007ab1dd326aa089961fd31448c182eb"
     },
     {
       "path": "drf.py",
-      "sha256": "6768d42d3582858c4ac848a71f6bf51c758856afb8a31f41dccd0151cf0e0f08"
+      "sha256": "8f3c799c2e4bc211f0f0852810046908962e656c98cf7fb0274f0d800c44de82"
     },
     {
       "path": "operations.py",
-      "sha256": "1e4dc9ae3a2f6bc02101339bfe4be2afc2ff70299520d3777cbaac95a6535bb2"
+      "sha256": "2456f50cb21411134100b37ba10039e6b04df4a8da957dee46ef2e8078f19700"
     },
     {
       "path": "routes.py",
@@ -31,7 +31,7 @@
     },
     {
       "path": "settings.py",
-      "sha256": "77257ed2685d3385397cdf98f300e306b5545dfc247e9f2153adb24231ee9188"
+      "sha256": "142d1e96d25a87bd53a3f23406ff992c93f114deeaecb936e16cd7ce0330fffb"
     },
     {
       "path": "urls.py",

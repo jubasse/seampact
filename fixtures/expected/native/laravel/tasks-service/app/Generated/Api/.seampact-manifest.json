@@ -54,10 +54,6 @@
       "sha256": "7fe8c120ce8fa90867b68bd93d4c74f41453e7e5cbed75f3e797d3469cad70e7"
     },
     {
-      "path": "InternalEndpoints.php",
-      "sha256": "38d18a9762b609205a34c2f86c98c8894d56cb742728e0846591708fa787a41e"
-    },
-    {
       "path": "Laravel/ServiceAuthenticateHook.php",
       "sha256": "8882013d85bb480d40ebcdd7ad253865fab7ed15a2585e874c01f886275c45ef"
     },
@@ -83,7 +79,7 @@
     },
     {
       "path": "Laravel/TasksServiceContract.php",
-      "sha256": "49311da5b5037a5611ba34ade8c95f747aee05d1e12414c5d09acfa73ad09924"
+      "sha256": "246a437ee4f12d1ab3bc6a0c31ecd42516949b5688a5dbdbb9605e1beabcc0fa"
     },
     {
       "path": "Laravel/TasksServiceInputRules.php",
@@ -95,7 +91,7 @@
     },
     {
       "path": "Laravel/TasksServiceRoutes.php",
-      "sha256": "2a32b1211e99f5864e61979e4b248b623ccb762cade3787cad35cafe9909fa68"
+      "sha256": "0c9542c46b35a63740c6fac7df2519f5550f403b48641382de36c31783ed9db2"
     },
     {
       "path": "Laravel/TasksServiceSeampactServiceProvider.php",
@@ -136,6 +132,10 @@
     {
       "path": "Schemas/TaskState.php",
       "sha256": "baee0a45ef18617bf13b3e30a5188e87262757b63db7d66b678f1f52b0238881"
+    },
+    {
+      "path": "TasksEndpoints.php",
+      "sha256": "e837d930bf2f2354ad55bb1b8a4f924f8dce7fae4b7d3ca6b4a7bac947fc7de4"
     },
     {
       "path": "TasksServiceContractException.php",

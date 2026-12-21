@@ -242,6 +242,20 @@ test("relay routes copy the public shape", () => {
   });
 });
 
+test("a relay route keeps the resource its format renders, as a copy", () => {
+  const relayed = publicDraft();
+  const publicResource = operationOf(relayed, "getTask").resource;
+  const { draft, diagnostics } = runService(ACCEPTED_ROUTES, {
+    relayed: new Map([[PUBLIC_API, relayed]]),
+  });
+  const relayResource = operationOf(draft, "getTask").resource;
+
+  expect(diagnostics).toEqual([]);
+  expect(publicResource).toMatchObject({ type: "tasks", idParam: "taskId" });
+  expect(relayResource).toEqual(publicResource);
+  expect(relayResource).not.toBe(publicResource);
+});
+
 test("relay routes copy from an imported IR the same shape, and name what it holds unknown", () => {
   const relayed = runService(ACCEPTED_ROUTES, { relayed: new Map([[PUBLIC_API, publicDraft()]]) });
   const imported = runService(ACCEPTED_ROUTES, {

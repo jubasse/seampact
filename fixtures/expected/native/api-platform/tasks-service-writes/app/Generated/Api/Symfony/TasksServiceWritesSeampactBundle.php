@@ -6,7 +6,7 @@ declare(strict_types=1);
 namespace App\Generated\Api\Symfony;
 
 use App\Generated\Api\ApiPlatform\CreateTaskProcessor;
-use App\Generated\Api\ApiPlatform\InternalWritesResource;
+use App\Generated\Api\ApiPlatform\TasksResource;
 use App\Generated\Api\ApiPlatform\TasksServiceWritesReplyDecorator;
 use Seampact\ApiPlatform\Runtime\OperationMetadataCheck;
 use Seampact\Codegen\Runtime\DumpRedaction;
@@ -116,7 +116,7 @@ final class TasksServiceWritesSeampactBundle extends AbstractBundle
         )]);
         $services->set('seampact.tasksServiceWrites.reply_decorator', TasksServiceWritesReplyDecorator::class)->decorate('api_platform.state_processor.main', null, 150)->args([service('seampact.tasksServiceWrites.reply_decorator.inner')]);
         $services->set('seampact.tasksServiceWrites.processor.createTask', CreateTaskProcessor::class)->autowire()->tag('api_platform.state_processor', ['key' => CreateTaskProcessor::class]);
-        $services->set('seampact.tasksServiceWrites.metadata_check', OperationMetadataCheck::class)->autowire()->args(['$api' => 'tasksServiceWrites', '$resourceClasses' => [InternalWritesResource::class], '$processors' => ['createTask' => CreateTaskProcessor::class], '$inputRules' => new TaggedIteratorArgument('seampact.tasksServiceWrites.input_rules')])->tag('kernel.cache_warmer');
+        $services->set('seampact.tasksServiceWrites.metadata_check', OperationMetadataCheck::class)->autowire()->args(['$api' => 'tasksServiceWrites', '$resourceClasses' => [TasksResource::class], '$processors' => ['createTask' => CreateTaskProcessor::class], '$inputRules' => new TaggedIteratorArgument('seampact.tasksServiceWrites.input_rules')])->tag('kernel.cache_warmer');
     }
 
     public function build(ContainerBuilder $container): void

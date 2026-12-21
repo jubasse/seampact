@@ -967,6 +967,11 @@
       "safe": true,
       "path": "/internal/v1/channels/{channelId}/tasks/{taskId}",
       "format": "laravel",
+      "resource": {
+        "type": "tasks",
+        "idParam": "taskId",
+        "idProperty": "taskId"
+      },
       "relays": {
         "kind": "httpOperation",
         "api": "tasks",

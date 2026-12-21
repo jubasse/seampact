@@ -6,8 +6,8 @@ declare(strict_types=1);
 namespace App\Generated\Api\ApiPlatform;
 
 use App\Generated\Api\CreateTaskInput;
-use App\Generated\Api\InternalWritesEndpoints;
 use App\Generated\Api\Symfony\TasksServiceWritesInputResolver;
+use App\Generated\Api\TasksEndpoints;
 use Seampact\ApiPlatform\Runtime\OperationProcessor;
 use Seampact\Codegen\Runtime\ContractBypassedException;
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
@@ -19,7 +19,7 @@ use Symfony\Component\DependencyInjection\Attribute\Exclude;
 final class CreateTaskProcessor extends OperationProcessor
 {
     public function __construct(
-        private readonly InternalWritesEndpoints $handler,
+        private readonly TasksEndpoints $handler,
     ) {
     }
 

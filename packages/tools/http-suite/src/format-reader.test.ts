@@ -22,7 +22,13 @@ import { runSuite, type SuiteCredentials } from "./suite-runner.js";
 // A round trip per first-party pack: the golden IR's template applied to a payload, then read back.
 
 const GOLDEN_DIRECTORY = new URL("../../../../fixtures/golden/", import.meta.url);
-const PACKS = ["hal", "api-platform", "laravel", "spring"];
+// The jsonapi variant has no golden (the TypeScript emitter writes no JSON:API document): its IRs are the compiler's
+// output for the Laravel consumer's contract.
+const JSONAPI_IR_DIRECTORY = new URL(
+  "../../../../scripts/consumers/targets/laravel/pack-jsonapi/ir/",
+  import.meta.url,
+);
+const PACKS = ["hal", "api-platform", "laravel", "spring", "jsonapi"];
 const TASKS = [
   { taskId: "t1", title: "first" },
   { taskId: "t2", title: "second" },
@@ -36,6 +42,7 @@ const ITEM_REQUEST = { method: "GET", path: TASK_PATH };
 const PAGE_REQUEST = { method: "GET", path: `${TASKS_PATH}?page=1` };
 const HAL = "@seampact/pack-hal";
 const API_PLATFORM = "@seampact/pack-api-platform";
+const JSONAPI = "@seampact/pack-jsonapi";
 
 const CREDENTIALS: SuiteCredentials = {
   userToken: "u",
@@ -54,10 +61,10 @@ function required<T>(value: T | undefined): T {
 }
 
 function goldenIr(packName: string, contract = "tasks"): ContractIR {
-  const text = readFileSync(
-    new URL(`pack-${packName}/${contract}.ir.json`, GOLDEN_DIRECTORY),
-    "utf8",
-  );
+  const directory = packName === "jsonapi" ? JSONAPI_IR_DIRECTORY : GOLDEN_DIRECTORY;
+  const file =
+    packName === "jsonapi" ? `${contract}.ir.json` : `pack-${packName}/${contract}.ir.json`;
+  const text = readFileSync(new URL(file, directory), "utf8");
 
   return JSON.parse(text);
 }
@@ -91,7 +98,11 @@ function render(template: Template, slots: ReadonlyMap<string, JsonValue>): Json
         (element) =>
           render(
             template.as,
-            new Map([...slots, ["item", element], ["itemSelf", `/v1/tasks/${taskIdOf(element)}`]]),
+            new Map([
+              ...slots,
+              ...recordSlots(element, "item"),
+              ["itemSelf", `/v1/tasks/${taskIdOf(element)}`],
+            ]),
           ) ?? null,
       );
     case "object":
@@ -107,6 +118,21 @@ function memberNameOf(name: MemberName, slots: ReadonlyMap<string, JsonValue>): 
   if (!isKnownVariant("MemberName", name)) throw new Error(`unknown member name ${name.kind}`);
 
   return name.kind === "text" ? name.text : String(slots.get(name.slot));
+}
+
+// The record slots: the record itself, its id and the record without its id member (`$id`, `$fields`).
+function recordSlots(record: JsonValue, slot: "item" | "payload"): [string, JsonValue][] {
+  if (!isJsonObject(record)) return [[slot, record]];
+
+  const { taskId, ...fields } = record;
+  const prefixed = (name: string) =>
+    slot === "item" ? `item${name[0]?.toUpperCase()}${name.slice(1)}` : name;
+
+  return [
+    [slot, record],
+    [prefixed("id"), taskId ?? null],
+    [prefixed("fields"), fields],
+  ];
 }
 
 function taskIdOf(element: JsonValue): JsonValue {
@@ -167,7 +193,10 @@ describe.each(PACKS)("pack %s", (packName) => {
   const paging: PagingStyle | undefined = Object.values(ir.pagings)[0];
 
   test("reads an item back to its payload", () => {
-    const body = render(format.success.item.body, slotsOf({ payload: ITEM }));
+    const body = render(
+      format.success.item.body,
+      new Map([...slotsOf({}), ...recordSlots(ITEM, "payload")]),
+    );
 
     expect(profile.reader.read(200, body ?? null, ITEM_REQUEST).json).toEqual(ITEM);
   });
@@ -196,13 +225,34 @@ function readerOf(packName: string) {
   return packProfileOf(contractsOf(packName), `@seampact/pack-${packName}`).reader;
 }
 
-describe.each(["hal", "api-platform"])("a bare body under pack %s", (packName) => {
+describe.each(["hal", "api-platform", "jsonapi"])("a bare body under pack %s", (packName) => {
   test("an item without the format's envelope fails", () => {
     expect(readerOf(packName).read(200, ITEM, ITEM_REQUEST).failures).not.toEqual([]);
   });
 
   test("a page without the format's envelope fails", () => {
     expect(readerOf(packName).read(200, TASKS, PAGE_REQUEST).failures).not.toEqual([]);
+  });
+});
+
+describe("a route that keeps the bare format under pack jsonapi", () => {
+  const health = { status: "ok" };
+  const healthRequest = { method: "GET", path: "/v1/health" };
+
+  test("reads its success in the bare format", () => {
+    expect(readerOf("jsonapi").read(200, health, healthRequest)).toEqual({
+      json: health,
+      failures: [],
+    });
+  });
+
+  test("reads its error in the bare format", () => {
+    const problem = { type: "api.internal", title: "Internal", status: 500, code: "api.internal" };
+
+    expect(readerOf("jsonapi").read(500, problem, healthRequest)).toMatchObject({
+      json: { code: "api.internal", status: 500 },
+      failures: [],
+    });
   });
 });
 
@@ -250,7 +300,7 @@ describe("a body that breaks a literal, a text or a slot written twice", () => {
   });
 });
 
-describe.each([HAL, API_PLATFORM])("the default cases under %s", (packageName) => {
+describe.each([HAL, API_PLATFORM, JSONAPI])("the default cases under %s", (packageName) => {
   test("expect the format's media on a success", () => {
     const [ir, service] = contractsOf(packageName.replace("@seampact/pack-", ""));
     const profile = packProfileOf([ir, service], packageName);

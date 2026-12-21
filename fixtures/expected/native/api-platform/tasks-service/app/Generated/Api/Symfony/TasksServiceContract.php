@@ -590,6 +590,7 @@ final class TasksServiceContract
                 'id' => 'getTask',
                 'name' => ['segments' => ['get', 'task'], 'role' => 'operation'],
                 'surface' => 'internal',
+                'resource' => ['type' => 'tasks', 'idParam' => 'taskId', 'idProperty' => 'taskId'],
                 'features' => [],
                 'method' => 'get',
                 'path' => '/internal/v1/channels/{channelId}/tasks/{taskId}',

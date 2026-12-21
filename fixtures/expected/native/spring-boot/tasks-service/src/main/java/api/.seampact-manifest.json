@@ -46,10 +46,6 @@
       "sha256": "964eb16ed664a1b9e3c2562d05eb6551ea7e85634450e47952367770766ccb24"
     },
     {
-      "path": "com/example/api/InternalEndpoints.java",
-      "sha256": "7063276e1050cb151b59dbf017ab9f87a18963d4c177f0cd4c026d9f5763296b"
-    },
-    {
       "path": "com/example/api/ServiceAuthenticateHook.java",
       "sha256": "b8a664cd3fe7a85b4759e31dba619995ac7ed5e7cf38549fc5225f27a719a44a"
     },
@@ -60,6 +56,10 @@
     {
       "path": "com/example/api/ServiceCredentials.java",
       "sha256": "66b496c12f893c749e1f17ab57d2b0f79b4b1c1b6ad95c6e0c4294f01948c08d"
+    },
+    {
+      "path": "com/example/api/TasksEndpoints.java",
+      "sha256": "f9bd792d2cc0b1970267ea46525a89dae45760e56c03a1a03b6aff9d4ebd8bb4"
     },
     {
       "path": "com/example/api/TasksServiceContractException.java",
@@ -119,7 +119,7 @@
     },
     {
       "path": "com/example/api/spring/TasksServiceContractTable.java",
-      "sha256": "62097d97710ede7c7cf6481ec1e640cfce8d0e611c6f2d4147ebaa31c59e19c6"
+      "sha256": "7d4e9f1cf998a90552393fd5172a166c9af559e9dbae0142649075db1a04e120"
     },
     {
       "path": "com/example/api/spring/TasksServiceSeampactBinding.java",

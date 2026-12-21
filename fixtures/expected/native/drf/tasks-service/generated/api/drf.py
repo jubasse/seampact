@@ -66,13 +66,13 @@ class TasksServiceView(_drf_runtime.ContractView):
         return contract_exception_handler
 
 
-def _internal_handlers(request: _http.HttpRequest) -> _operations.InternalEndpoints:
-    built = _django_runtime.built_handlers("tasksService", "internal", request)
+def _tasks_handlers(request: _http.HttpRequest) -> _operations.TasksEndpoints:
+    built = _django_runtime.built_handlers("tasksService", "tasks", request)
 
-    if isinstance(built, _operations.InternalEndpoints):
+    if isinstance(built, _operations.TasksEndpoints):
         return built
 
-    raise _django_runtime.HandlersMismatchError("tasksService", "internal", "InternalEndpoints", built)
+    raise _django_runtime.HandlersMismatchError("tasksService", "tasks", "TasksEndpoints", built)
 
 
 class GetTaskView(TasksServiceView):
@@ -85,4 +85,4 @@ class GetTaskView(TasksServiceView):
             principal=admission.principal(_schemas.ServicePrincipal),
         )
 
-        return admission.reply(_internal_handlers(request).get_task(contract_request))
+        return admission.reply(_tasks_handlers(request).get_task(contract_request))

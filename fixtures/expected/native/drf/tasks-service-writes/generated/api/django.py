@@ -19,7 +19,7 @@ class TasksServiceWritesBoundary(_drf_runtime.DrfContractBoundary):
     contract = _contract.CONTRACT
     settings_keys = _settings.SETTINGS_KEYS
     handler_resources: _typing.ClassVar[_abc.Mapping[str, _abc.Sequence[str]]] = {
-        "internal_writes": ("createTask",),
+        "tasks": ("createTask",),
     }
     responses = "strict"
     body_validation = False
