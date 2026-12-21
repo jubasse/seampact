@@ -144,6 +144,9 @@
     "php/laravel": {
       "lines": 87
     },
+    "php/laravel-spatie": {
+      "lines": 96
+    },
     "php/signed-webhooks": {
       "lines": 96
     },
