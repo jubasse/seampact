@@ -131,6 +131,7 @@ function sortedArrayKeys(
     ["Operation.responses", byNumber("status")],
     ["Operation.tags", byValue],
     ["OperationError.roles", byText("role")],
+    ["OperationResource.relationships", byText("name")],
     ["OptionalAccess.schemes", byValue],
     ["Paging.sortKeys", byText("key")],
     ["PagingStyle.handlerResult", byValue],
