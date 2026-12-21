@@ -168,6 +168,7 @@ Every derived element carries `derivedFrom: { derivation, from }` with a derivat
 | `cache.etag` | `cache.etag` | `ETag` response header, `If-None-Match` parameter, a 304 response | none |
 | `cache.sensitive` | a response whose payload holds a sensitive field, on a route with no `cache` or `freshness: never` (a cache family there is a compile error, ADR 0002 section 10) | `cache.noStore` | none |
 | `paging.params` | a list with a paging style | the style's request parameters (with `maxLimit` bounds and, for `since`, the token type), the sort parameter when `sortable`, the `page` response shape with the style's headers and `Link` relations, 400 above `maxLimit` unless `overLimit: clamp`, and when both `after` and `before` are sent | `schemaInvalid` |
+| `format.include` | a safe operation answering its resource's item or a page of it, under a format with the `request.include` role whose rendered shape writes relationship slots (ADR 0002 section 7) | the include query parameter and the operation's `include` member; 400 for an unknown or dotted name, an empty item inside a non-empty value, and the key sent twice | `schemaInvalid` |
 | `paging.gone` | a paging style with a `since` role | 410 | `gone` |
 | `batch.read` | the `batch` op | `safe`, the ids input with `maxIds`, the table shape, batch defaults | none |
 | `budget.timeout` | `budget` | `budgetMs` | none |

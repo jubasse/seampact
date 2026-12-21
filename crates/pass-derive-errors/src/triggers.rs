@@ -348,6 +348,14 @@ fn wire_roles(
         }
     }
 
+    if let Some(include) = &operation.include {
+        triggers.push(role_trigger(
+            derivation_ids::FORMAT_INCLUDE,
+            ErrorRole::SchemaInvalid,
+            include.derived_from.from.clone(),
+        ));
+    }
+
     let Some(paging) = &operation.paging else {
         return Ok(triggers);
     };

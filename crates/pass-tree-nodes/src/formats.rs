@@ -9,9 +9,9 @@ use seampact_ir::{
     Absent, Direction, EachTemplate, ErrorShape, FormatId, FormatRequest, HeaderTemplate,
     IncludePlacement, IncludeRole, IncludeStyle, IrMap, KnownMemberNameRef, KnownSchemaRef,
     KnownTemplateRef, Layer, MemberName, MetaFill, MetaMember, ObjectSchema, ObjectTemplate,
-    ObjectTemplateMember, OperationId, Origin, PlainMemberName, Refinements, ResponseShape,
-    ScalarType, ScalarTypeUse, Shape, Slot, SlotTemplate, SuccessShapes, Template, TypeUse,
-    ValueSource, ValueSourceIn, WireFormat,
+    ObjectTemplateMember, OperationId, Origin, PagingStyle, PlainMemberName, Refinements,
+    ResponseShape, ScalarType, ScalarTypeUse, Shape, Slot, SlotTemplate, SuccessShapes, Template,
+    TypeUse, ValueSource, ValueSourceIn, WireFormat,
 };
 use seampact_js::js_key_order;
 use seampact_json::{JsonValue, stringify_json, text_of};
@@ -441,6 +441,28 @@ pub(crate) fn tree_nodes_writes_relationship_slot(
     Ok(template_slots(template)?
         .iter()
         .any(|used| RELATIONSHIP_SLOTS.contains(&used.slot.as_str())))
+}
+
+/// Whether the body an operation renders writes a relationship slot: the format's `item` body for an item, and for a
+/// page the paging style's whole body, else the format's `page` body.
+///
+/// # Errors
+///
+/// An [`InternalError`] for a template the slot reader refuses.
+pub fn tree_nodes_renders_relationships(
+    format: &WireFormat,
+    shape: &ResponseShape,
+    style: Option<&PagingStyle>,
+) -> Result<bool, InternalError> {
+    let body = match shape {
+        ResponseShape::Item => &format.success.item.body,
+        ResponseShape::Page => style
+            .and_then(|style| style.response.body.as_ref())
+            .unwrap_or(&format.success.page.body),
+        _ => return Ok(false),
+    };
+
+    tree_nodes_writes_relationship_slot(body)
 }
 
 // The templates a format writes itself: its success shapes and its error.

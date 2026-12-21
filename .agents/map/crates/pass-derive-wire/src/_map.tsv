@@ -95,6 +95,11 @@ sym	crates/pass-derive-wire/src/identity_headers.rs	response_semantic_of	functio
 sym	crates/pass-derive-wire/src/identity_headers.rs	uses_of	function	private	2	
 sym	crates/pass-derive-wire/src/identity_headers.rs	write_header	function	private	2	`authenticated` is false on optional access, where a request may come without a principal.
 sym	crates/pass-derive-wire/src/identity_headers.rs	write_version_token	function	private	2	
+file	crates/pass-derive-wire/src/include.rs	The include request parameter (`format.include`, ADR 0002 section 7): an optional list of the relationship names of the operation's resou...
+sym	crates/pass-derive-wire/src/include.rs	derive_wire_include	function	pub(crate)		Writes the include parameter and the operation's `include` member when the operation renders relationships.
+sym	crates/pass-derive-wire/src/include.rs	include_wire	function	private	2	
+sym	crates/pass-derive-wire/src/include.rs	relationships_of	function	private	2	
+sym	crates/pass-derive-wire/src/include.rs	renders_relationships	function	private	2	A relay route renders what the route it relays renders; any other operation must be safe and answer its resource's item, alone or paged, ...
 file	crates/pass-derive-wire/src/lib.rs	The `derive.wire` half (ADR 0006 section 2), ported from `packages/core/compiler/src/passes/derive/wire`.
 sym	crates/pass-derive-wire/src/lib.rs	RULE_IDS	constant	pub		Every rule id the half reports, read by the oracle's rule id registry.
 sym	crates/pass-derive-wire/src/lib.rs	api_wire	module	private		
@@ -107,6 +112,7 @@ sym	crates/pass-derive-wire/src/lib.rs	credentials	module	private
 sym	crates/pass-derive-wire/src/lib.rs	header_tag	module	private		
 sym	crates/pass-derive-wire/src/lib.rs	idempotency	module	private		
 sym	crates/pass-derive-wire/src/lib.rs	identity_headers	module	private		
+sym	crates/pass-derive-wire/src/lib.rs	include	module	private		
 sym	crates/pass-derive-wire/src/lib.rs	lifecycle	module	private		
 sym	crates/pass-derive-wire/src/lib.rs	paging	module	private		
 sym	crates/pass-derive-wire/src/lib.rs	params	module	private		
@@ -136,7 +142,7 @@ sym	crates/pass-derive-wire/src/paging.rs	keyed_name	function	private	2	A name t
 sym	crates/pass-derive-wire/src/paging.rs	limit_use	function	private	2	
 sym	crates/pass-derive-wire/src/paging.rs	number_query_wire	function	private		
 sym	crates/pass-derive-wire/src/paging.rs	number_use	function	private	2	The integer roles with their bounds; `None` for a text role.
-sym	crates/pass-derive-wire/src/paging.rs	one_of_use	function	private	4	
+sym	crates/pass-derive-wire/src/paging.rs	one_of_use	function	pub(crate)	4	
 sym	crates/pass-derive-wire/src/paging.rs	optional	function	private	8	
 sym	crates/pass-derive-wire/src/paging.rs	pair_sort_use	function	private	2	
 sym	crates/pass-derive-wire/src/paging.rs	pattern_use	function	private	3	
@@ -187,6 +193,7 @@ file	crates/pass-derive-wire/src/relayed.rs	The public operation a relay route r
 sym	crates/pass-derive-wire/src/relayed.rs	DeriveWireRelayed	struct	pub(crate)		The public operation of a relay route, with the api that declares it.
 sym	crates/pass-derive-wire/src/relayed.rs	DeriveWireRelayedOperation	enum	pub(crate)		The public operation of a relay route: from a workspace api's draft, or an import's closed IR.
 sym	crates/pass-derive-wire/src/relayed.rs	DeriveWireRelayedOperation.concurrency_derived_from	method	pub(crate)		The derivation of the operation's `concurrency`, when it has one.
+sym	crates/pass-derive-wire/src/relayed.rs	DeriveWireRelayedOperation.has_include	method	pub(crate)		Whether the operation derives the include parameter.
 sym	crates/pass-derive-wire/src/relayed.rs	DeriveWireRelayedOperation.param_named	method	pub(crate)		The parameter of the `place` list named `name`.
 sym	crates/pass-derive-wire/src/relayed.rs	DeriveWireRelayedOperation.responses	method	pub(crate)	2	The operation's responses.
 sym	crates/pass-derive-wire/src/relayed.rs	derive_wire_relayed_derived_from	function	pub(crate)		A copy of a derivation of the public operation, its origins in that api named by `api`.

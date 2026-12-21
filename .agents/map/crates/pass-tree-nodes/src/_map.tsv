@@ -111,9 +111,9 @@ sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.refuse_codeless	method	pr
 sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.refuse_untyped_meta	method	private	2	
 sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.relationship_template	method	private	3	`identifier` and `relationship`: absent is fine, a refused template is reported.
 sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.schema_type	method	private	2	
-sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.shape	method	private	16	
+sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.shape	method	private	18	
 sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.site	method	private	6	
-sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.success	method	private	10	
+sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.success	method	private	12	
 sym	crates/pass-tree-nodes/src/formats.rs	HANDLER_FILL	constant	private		
 sym	crates/pass-tree-nodes/src/formats.rs	IDLESS_SLOTS	constant	private		The slots that hold the record without its id member.
 sym	crates/pass-tree-nodes/src/formats.rs	ID_SLOTS	constant	private		The slots that read the item's id property.
@@ -180,6 +180,7 @@ sym	crates/pass-tree-nodes/src/formats.rs	tree_nodes_bare_origin	function	pub(cr
 sym	crates/pass-tree-nodes/src/formats.rs	tree_nodes_check_payloads	function	pub(crate)		Checks each success response of each operation against the templates its format and paging style write.
 sym	crates/pass-tree-nodes/src/formats.rs	tree_nodes_formats	function	pub(crate)		Writes `formats`: every declared format, used or not, and `bare`, from the core where no layer declares it.
 sym	crates/pass-tree-nodes/src/formats.rs	tree_nodes_named_templates	function	pub(crate)		The templates of a mapping (`headers`, a style's `meta`), each named as written; `None` when one is refused.
+sym	crates/pass-tree-nodes/src/formats.rs	tree_nodes_renders_relationships	function	pub		Whether the body an operation renders writes a relationship slot: the format's `item` body for an item, and for a page the paging style's...
 sym	crates/pass-tree-nodes/src/formats.rs	tree_nodes_writes_relationship_slot	function	pub(crate)		Whether a template writes a relationship slot.
 sym	crates/pass-tree-nodes/src/formats.rs	written_templates	function	private	2	
 file	crates/pass-tree-nodes/src/input.rs	The `input` member of an operation: its media type and schema, the fields of a form, and the files below the top level.

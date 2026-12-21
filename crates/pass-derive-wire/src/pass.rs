@@ -19,6 +19,7 @@ use crate::idempotency::{
     derive_wire_idempotency_convention,
 };
 use crate::identity_headers::derive_wire_identity_headers;
+use crate::include::derive_wire_include;
 use crate::lifecycle::{derive_wire_deprecation, derive_wire_maturity};
 use crate::paging::derive_wire_paging;
 use crate::routes::{DeriveWireScope, derive_wire_routes};
@@ -49,6 +50,7 @@ pub(crate) fn derive_wire_pass_run(
         derive_wire_header_tag(route, &mut scope)?;
         derive_wire_cache(route, &mut scope)?;
         derive_wire_paging(route, &mut scope)?;
+        derive_wire_include(route, &mut scope)?;
         derive_wire_deprecation(route, &mut scope)?;
         derive_wire_maturity(route, &mut scope)?;
         derive_wire_body_headers(route, &mut scope)?;
