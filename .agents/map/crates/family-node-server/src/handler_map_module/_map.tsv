@@ -1,0 +1,7 @@
+dir	crates/family-node-server/src/handler_map_module		
+file	crates/family-node-server/src/handler_map_module/tests.rs	The handler map declarations, the handlers module and the hook types module, on the reference contract.
+sym	crates/family-node-server/src/handler_map_module/tests.rs	HANDLERS_FILE	constant	private		
+sym	crates/family-node-server/src/handler_map_module/tests.rs	HOOKS_FILE	constant	private		
+sym	crates/family-node-server/src/handler_map_module/tests.rs	codes	function	private		
+sym	crates/family-node-server/src/handler_map_module/tests.rs	node_options	function	private		
+sym	crates/family-node-server/src/handler_map_module/tests.rs	types_link_without	function	private		

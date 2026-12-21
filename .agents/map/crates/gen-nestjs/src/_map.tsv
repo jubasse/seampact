@@ -1,0 +1,61 @@
+dir	crates/gen-nestjs/src		The `nestjs` target: the `nestjs` module of each api, the...
+file	crates/gen-nestjs/src/lib.rs	The `nestjs` target: the `nestjs` module of each api, the boundary built from its route table over the `NestJS` placement of the Node ser...
+sym	crates/gen-nestjs/src/lib.rs	nestjs_docs_module	module	private		
+sym	crates/gen-nestjs/src/lib.rs	nestjs_module	module	private		
+sym	crates/gen-nestjs/src/lib.rs	nestjs_options	module	private		
+sym	crates/gen-nestjs/src/lib.rs	refusal_code	module	pub		
+sym	crates/gen-nestjs/src/lib.rs	target	module	private	2	
+file	crates/gen-nestjs/src/nestjs_docs_module.rs	The `nestjs-docs` module of one api: per operation the decorators that give `@nestjs/swagger` seampact's operation object, and the compon...
+sym	crates/gen-nestjs/src/nestjs_docs_module.rs	CONTENT_MEMBER	constant	private		
+sym	crates/gen-nestjs/src/nestjs_docs_module.rs	DOCS_MODULE_TAIL	constant	private		The module after its components: the functions that give `@nestjs/swagger` the operation objects and check the components.
+sym	crates/gen-nestjs/src/nestjs_docs_module.rs	NESTJS_DOCS_MODULE	constant	pub		The module name of the api's docs module, re-exported by the index.
+sym	crates/gen-nestjs/src/nestjs_docs_module.rs	PARAMETERS_MEMBER	constant	private		
+sym	crates/gen-nestjs/src/nestjs_docs_module.rs	REQUEST_BODY_MEMBER	constant	private		
+sym	crates/gen-nestjs/src/nestjs_docs_module.rs	RESPONSES_MEMBER	constant	private		
+sym	crates/gen-nestjs/src/nestjs_docs_module.rs	RequestBodyDocs	struct	private		What `ApiBody` and `ApiConsumes` are given for a request body.
+sym	crates/gen-nestjs/src/nestjs_docs_module.rs	SCHEMA_MEMBER	constant	private		
+sym	crates/gen-nestjs/src/nestjs_docs_module.rs	nestjs_docs_module_source	function	pub		The source of the `nestjs-docs` module; pushes the refusals of the request bodies.
+sym	crates/gen-nestjs/src/nestjs_docs_module.rs	record_of	function	private		
+sym	crates/gen-nestjs/src/nestjs_docs_module.rs	request_body_of	function	private		`@nestjs/swagger` gives every media type of a request body the one schema its `ApiBody` holds.
+file	crates/gen-nestjs/src/nestjs_module.rs	The `nestjs` module of one api: the boundary built from its route table, its reply mode and its identity (its own `ContractException` sub...
+sym	crates/gen-nestjs/src/nestjs_module.rs	DOCS_EXPORTS	constant	private		The exports of the docs module, which the index re-exports beside the operation decorators.
+sym	crates/gen-nestjs/src/nestjs_module.rs	FIXED_EXPORTS	constant	private		The fixed exports; an operation of the same name takes the reserved-name suffix.
+sym	crates/gen-nestjs/src/nestjs_module.rs	LOCAL_NAMES	constant	private		The module's own local names, which an operation decorator must not shadow either.
+sym	crates/gen-nestjs/src/nestjs_module.rs	MODULE_CLASS_SUFFIX	constant	private		
+sym	crates/gen-nestjs/src/nestjs_module.rs	MemberDecorator	struct	private		One member the composite decorator of an operation carries.
+sym	crates/gen-nestjs/src/nestjs_module.rs	NESTJS_MODULE	constant	pub		The module name of the api's framework module.
+sym	crates/gen-nestjs/src/nestjs_module.rs	RESERVED_SUFFIX	constant	private		
+sym	crates/gen-nestjs/src/nestjs_module.rs	boundary_settings_json	function	private	2	
+sym	crates/gen-nestjs/src/nestjs_module.rs	decorator_doc	function	private		
+sym	crates/gen-nestjs/src/nestjs_module.rs	member_decorators	function	private		The param decorators of an operation beside `input()`: one per part of its input it declares, then its caller's, no principal on a public...
+sym	crates/gen-nestjs/src/nestjs_module.rs	module_class_name	function	private		The class name of the api's module, its type name first (`TasksSeampactModule`), as `NestJS` logs it.
+sym	crates/gen-nestjs/src/nestjs_module.rs	nestjs_module_source	function	pub		The source of the `nestjs` module under `reply`; pushes the refusals of the names.
+sym	crates/gen-nestjs/src/nestjs_module.rs	operation_decorators	function	private		The composite decorator of each operation, named by the operation.
+sym	crates/gen-nestjs/src/nestjs_module.rs	operation_source	function	private		
+file	crates/gen-nestjs/src/nestjs_options.rs	The `NestJS` target's own option `reply`, who writes a contract route's reply after step 10: the handler wrapper (`handler`, the default)...
+sym	crates/gen-nestjs/src/nestjs_options.rs	REPLY_KEY	constant	pub		The key of the option.
+sym	crates/gen-nestjs/src/nestjs_options.rs	REPLY_OPTION	constant	private		
+sym	crates/gen-nestjs/src/nestjs_options.rs	ReplyMode	enum	pub		Who writes a contract route's reply.
+sym	crates/gen-nestjs/src/nestjs_options.rs	ReplyMode.VALUES	constant	pub		The words of the `reply` option with their modes, in the order the refusal lists them.
+sym	crates/gen-nestjs/src/nestjs_options.rs	ReplyMode.as_str	method	pub	3	The mode as the option writes it.
+sym	crates/gen-nestjs/src/nestjs_options.rs	check_reply_option	function	pub	2	Refuses a `reply` that is no mode, `options.reply.invalid` at the member; the Node server library calls it after the options every Node s...
+sym	crates/gen-nestjs/src/nestjs_options.rs	selected_reply_mode	function	pub		The mode `raw` selects: the handler wrapper for options that are no object, leave out `reply` or write a word that is no mode, which [`ch...
+file	crates/gen-nestjs/src/refusal_code.rs	The literal refusal codes of the `nestjs` target, one `const` each, and their list.
+sym	crates/gen-nestjs/src/refusal_code.rs	ALL	constant	pub		Every code of this module, in declaration order.
+sym	crates/gen-nestjs/src/refusal_code.rs	NATIVE_DOCS_REQUEST_BODY_MEDIA_UNSUPPORTED	constant	pub		A request body has media types with different schemas, which `@nestjs/swagger` cannot hold.
+sym	crates/gen-nestjs/src/refusal_code.rs	OPTIONS_REPLY_INVALID	constant	pub		The `reply` option is not one of the reply modes.
+file	crates/gen-nestjs/src/target.rs	The `nestjs` target as the registry holds it: two Node server targets, one per reply mode, and the wrapper that reads the `reply` option ...
+sym	crates/gen-nestjs/src/target.rs	NESTJS	variable	pub		The `NestJS` target, the instance the registry holds.
+sym	crates/gen-nestjs/src/target.rs	NESTJS_HANDLER	variable	private		
+sym	crates/gen-nestjs/src/target.rs	NESTJS_HANDLER_FRAMEWORK	variable	pub		The `NestJS` framework whose handler wrapper writes the reply.
+sym	crates/gen-nestjs/src/target.rs	NESTJS_INTERCEPTOR	variable	private		
+sym	crates/gen-nestjs/src/target.rs	NESTJS_INTERCEPTOR_FRAMEWORK	variable	pub		The `NestJS` framework whose reply interceptor writes the reply.
+sym	crates/gen-nestjs/src/target.rs	NESTJS_ROW	constant	private		The `NestJS` target reads the validator styles the compatibility data records for it, Standard Schema and class-validator.
+sym	crates/gen-nestjs/src/target.rs	NestjsTarget	struct	pub		The `NestJS` target: its own option `reply` picks the Node server target whose `nestjs` module passes that reply mode to the boundary.
+sym	crates/gen-nestjs/src/target.rs	NestjsTarget.describe	method	public	2	The generic describe reads no options of a target that provides nothing; this one refuses them, as `generate` does.
+sym	crates/gen-nestjs/src/target.rs	NestjsTarget.generate	method	public		
+sym	crates/gen-nestjs/src/target.rs	NestjsTarget.metadata	method	public		
+sym	crates/gen-nestjs/src/target.rs	NestjsTarget.served_by	method	private		
+sym	crates/gen-nestjs/src/target.rs	handler_module_source	function	private		
+sym	crates/gen-nestjs/src/target.rs	interceptor_module_source	function	private		
+sym	crates/gen-nestjs/src/target.rs	nestjs_framework	function	private	3	

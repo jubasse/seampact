@@ -1,0 +1,42 @@
+dir	crates/plan/src/headers		
+file	crates/plan/src/headers/deprecation_semantic.rs	The response header semantics that carry the deprecation of an operation.
+sym	crates/plan/src/headers/deprecation_semantic.rs	DeprecationSemantic	enum	pub(crate)		The headers that carry the deprecation of an operation.
+sym	crates/plan/src/headers/deprecation_semantic.rs	DeprecationSemantic.as_str	method	pub(crate)		
+sym	crates/plan/src/headers/deprecation_semantic.rs	DeprecationSemantic.of	method	pub(crate)	3	
+file	crates/plan/src/headers/fingerprint_headers.rs	The header params an idempotency fingerprint digests.
+sym	crates/plan/src/headers/fingerprint_headers.rs	fingerprint_header_names	function	pub		The header params an idempotency fingerprint digests, lower case: the ones the author declared and a union tag.
+file	crates/plan/src/headers/header_dates.rs	The dates of the `Deprecation` (RFC 9745) and `Sunset` (RFC 8594) response headers, computed from the date's fields under any server zone.
+sym	crates/plan/src/headers/header_dates.rs	DAYS_FROM_MARCH_ERA_TO_EPOCH	constant	private		
+sym	crates/plan/src/headers/header_dates.rs	DAYS_PER_ERA	constant	private		
+sym	crates/plan/src/headers/header_dates.rs	DAYS_PER_WEEK	constant	private		
+sym	crates/plan/src/headers/header_dates.rs	DAY_DIGITS	constant	private		
+sym	crates/plan/src/headers/header_dates.rs	EPOCH_WEEKDAY_INDEX	constant	private		1970-01-01 is a Thursday, the fifth entry of `WEEKDAYS`.
+sym	crates/plan/src/headers/header_dates.rs	MONTHS	constant	private		
+sym	crates/plan/src/headers/header_dates.rs	MONTHS_PER_YEAR	constant	private		
+sym	crates/plan/src/headers/header_dates.rs	SECONDS_PER_DAY	constant	private		
+sym	crates/plan/src/headers/header_dates.rs	UtcMidnight	struct	private		The midnight UTC that starts a calendar day.
+sym	crates/plan/src/headers/header_dates.rs	WEEKDAYS	constant	private		
+sym	crates/plan/src/headers/header_dates.rs	YEARS_PER_ERA	constant	private		
+sym	crates/plan/src/headers/header_dates.rs	YEAR_DIGITS	constant	private		
+sym	crates/plan/src/headers/header_dates.rs	calendar_midnight	function	private	2	
+sym	crates/plan/src/headers/header_dates.rs	days_from_civil	function	private	2	The days from 1970-01-01 to a day of the proleptic Gregorian calendar, years counted from March so the leap day ends its year.
+sym	crates/plan/src/headers/header_dates.rs	deprecation_value	function	pub(crate)		The `Deprecation` header value of the calendar date `date`: its midnight UTC in seconds since the epoch, written `@<seconds>`.
+sym	crates/plan/src/headers/header_dates.rs	sunset_value	function	pub(crate)		The `Sunset` header value of the calendar date `date`: its midnight UTC as an HTTP date.
+sym	crates/plan/src/headers/header_dates.rs	utc_midnight	function	private	3	
+file	crates/plan/src/headers/identity_headers.rs	The identity headers of an operation (grammar section 9), split by side.
+sym	crates/plan/src/headers/identity_headers.rs	OperationIdentityHeaders	struct	pub		The identity headers of an operation whose access names an identity with headers.
+sym	crates/plan/src/headers/identity_headers.rs	ResponseSideHeader	struct	pub	2	An identity header the server would write on a response.
+sym	crates/plan/src/headers/identity_headers.rs	identity_response_header_refusals	function	pub		The refusals of the identity headers the server would write on a response of the operation, each at its declaration.
+sym	crates/plan/src/headers/identity_headers.rs	is_response_side	function	private	2	
+sym	crates/plan/src/headers/identity_headers.rs	operation_identity_headers	function	pub		The identity headers of the operation, or `None` when its access names no identity with headers.
+sym	crates/plan/src/headers/identity_headers.rs	response_header_name	function	private	2	
+file	crates/plan/src/headers/response_headers.rs	The response headers a server writes from a response's own IR headers (ADR 0004 section 7).
+sym	crates/plan/src/headers/response_headers.rs	HeaderOutcome	enum	private	3	What a response header becomes: an entry of the route table, or the refusal of a header the server cannot write.
+sym	crates/plan/src/headers/response_headers.rs	ResponseHeaderEntry	enum	pub		One response header the boundary writes from the route table.
+sym	crates/plan/src/headers/response_headers.rs	deprecation_entry	function	private	2	The IR types `since` and `sunset` as required, so the TypeScript's check of a missing date has no Rust form: a document without one does ...
+sym	crates/plan/src/headers/response_headers.rs	entity_tag_entry	function	private	2	
+sym	crates/plan/src/headers/response_headers.rs	header_entry	function	private	2	
+sym	crates/plan/src/headers/response_headers.rs	response_header_entries	function	pub		The headers of `response` the boundary writes from the route table, in the response's order; a header another member of the table writes ...
+sym	crates/plan/src/headers/response_headers.rs	successor_link_entry	function	private	2	
+file	crates/plan/src/headers/same_origin.rs	The comparison of two IR origins, shared by the response header readers.
+sym	crates/plan/src/headers/same_origin.rs	is_same_origin	function	pub(crate)		Whether both origins exist and name the same layer and pointer.

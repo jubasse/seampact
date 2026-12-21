@@ -1,0 +1,102 @@
+dir	docs/types-and-validation		These pages show what each stack gets from your contract:...
+file	docs/types-and-validation/README.md	These pages show what each stack gets from your contract: the types you code against and the validators that refuse a bad request before ...
+doc	docs/types-and-validation/README.md	#	Types and validation		codegen-yup format
+doc	docs/types-and-validation/README.md	##	What your stack gets		
+doc	docs/types-and-validation/README.md	##	Native or consistent rules		codegen-yup
+doc	docs/types-and-validation/README.md	##	When a check fails		format
+doc	docs/types-and-validation/README.md	##	Add your own rules		
+doc	docs/types-and-validation/README.md	##	Next		
+file	docs/types-and-validation/ajv.md	The Fastify target writes its own Ajv validators from your contract when you link none.
+doc	docs/types-and-validation/ajv.md	#	Ajv		codegen-fastify hooks server-runtime
+doc	docs/types-and-validation/ajv.md	##	Set up		hooks server-runtime
+doc	docs/types-and-validation/ajv.md	##	What you get		codegen-fastify
+doc	docs/types-and-validation/ajv.md	##	When a check fails		
+doc	docs/types-and-validation/ajv.md	##	Native or consistent rules		
+doc	docs/types-and-validation/ajv.md	##	Limits		
+doc	docs/types-and-validation/ajv.md	##	Next		
+file	docs/types-and-validation/class-validator.md	
+doc	docs/types-and-validation/class-validator.md	#	class-validator		codegen-class-validator
+doc	docs/types-and-validation/class-validator.md	##	Set up		codegen-class-validator
+doc	docs/types-and-validation/class-validator.md	##	What you get		codegen-class-validator
+doc	docs/types-and-validation/class-validator.md	##	When a check fails		
+doc	docs/types-and-validation/class-validator.md	##	Native or consistent rules		
+doc	docs/types-and-validation/class-validator.md	##	Limits		
+doc	docs/types-and-validation/class-validator.md	##	Next		
+file	docs/types-and-validation/drf-serializers.md	The Django REST Framework target writes a frozen dataclass for each schema of your contract, and a serializer for each input.
+doc	docs/types-and-validation/drf-serializers.md	#	DRF serializers		generate
+doc	docs/types-and-validation/drf-serializers.md	##	Set up		
+doc	docs/types-and-validation/drf-serializers.md	##	What you get		
+doc	docs/types-and-validation/drf-serializers.md	##	When a check fails		
+doc	docs/types-and-validation/drf-serializers.md	##	Native or consistent rules		generate
+doc	docs/types-and-validation/drf-serializers.md	##	Limits		
+doc	docs/types-and-validation/drf-serializers.md	##	Next		
+file	docs/types-and-validation/java-records.md	The Spring Boot plugin writes a Java record for each schema of your contract, with the Bean Validation annotations whose meaning matches ...
+doc	docs/types-and-validation/java-records.md	#	Java records		format
+doc	docs/types-and-validation/java-records.md	##	Set up		
+doc	docs/types-and-validation/java-records.md	##	What you get		
+doc	docs/types-and-validation/java-records.md	##	Where the request is checked		format
+doc	docs/types-and-validation/java-records.md	##	When a check fails		
+doc	docs/types-and-validation/java-records.md	##	Native or consistent rules		
+doc	docs/types-and-validation/java-records.md	##	Limits		
+doc	docs/types-and-validation/java-records.md	##	Next		
+file	docs/types-and-validation/laravel-rules.md	seampact/laravel writes a FormRequest for each operation, with Laravel validation rules built from your contract, and a readonly class fo...
+doc	docs/types-and-validation/laravel-rules.md	#	Laravel rules		format
+doc	docs/types-and-validation/laravel-rules.md	##	Set up		
+doc	docs/types-and-validation/laravel-rules.md	##	What you get		
+doc	docs/types-and-validation/laravel-rules.md	##	When a check fails		format
+doc	docs/types-and-validation/laravel-rules.md	##	Native or consistent rules		
+doc	docs/types-and-validation/laravel-rules.md	##	Add your own rules		
+doc	docs/types-and-validation/laravel-rules.md	##	Limits		
+doc	docs/types-and-validation/laravel-rules.md	##	Next		
+file	docs/types-and-validation/pydantic.md	The FastAPI and Django Ninja targets write a Pydantic 2 model for each schema of your contract.
+doc	docs/types-and-validation/pydantic.md	#	Pydantic		
+doc	docs/types-and-validation/pydantic.md	##	Set up		
+doc	docs/types-and-validation/pydantic.md	##	What you get		
+doc	docs/types-and-validation/pydantic.md	##	Use them in your code		
+doc	docs/types-and-validation/pydantic.md	##	When a check fails		
+doc	docs/types-and-validation/pydantic.md	##	Native or consistent rules		
+doc	docs/types-and-validation/pydantic.md	##	Limits		
+doc	docs/types-and-validation/pydantic.md	##	Next		
+file	docs/types-and-validation/symfony-constraints.md	seampact/symfony writes a readonly class for each schema, with Symfony Validator attributes, and a generated constraint for each operatio...
+doc	docs/types-and-validation/symfony-constraints.md	#	Symfony constraints		
+doc	docs/types-and-validation/symfony-constraints.md	##	Set up		
+doc	docs/types-and-validation/symfony-constraints.md	##	What you get		
+doc	docs/types-and-validation/symfony-constraints.md	##	Which checks run on a request		
+doc	docs/types-and-validation/symfony-constraints.md	##	When a check fails		
+doc	docs/types-and-validation/symfony-constraints.md	##	Native or consistent rules		
+doc	docs/types-and-validation/symfony-constraints.md	##	Add your own rules		
+doc	docs/types-and-validation/symfony-constraints.md	##	Limits		
+doc	docs/types-and-validation/symfony-constraints.md	##	Next		
+file	docs/types-and-validation/typescript-types.md	
+doc	docs/types-and-validation/typescript-types.md	#	TypeScript types		codegen-ts
+doc	docs/types-and-validation/typescript-types.md	##	Set up		codegen-ts
+doc	docs/types-and-validation/typescript-types.md	##	What you get		codegen-ts
+doc	docs/types-and-validation/typescript-types.md	##	Use them in your code		
+doc	docs/types-and-validation/typescript-types.md	##	Limits		
+doc	docs/types-and-validation/typescript-types.md	##	Next		
+file	docs/types-and-validation/vinejs.md	The AdonisJS target writes its own VineJS validators from your contract when you link none.
+doc	docs/types-and-validation/vinejs.md	#	VineJS		codegen-adonis
+doc	docs/types-and-validation/vinejs.md	##	Set up		codegen-adonis
+doc	docs/types-and-validation/vinejs.md	##	What you get		
+doc	docs/types-and-validation/vinejs.md	##	When a check fails		
+doc	docs/types-and-validation/vinejs.md	##	Native or consistent rules		codegen-adonis
+doc	docs/types-and-validation/vinejs.md	##	Limits		
+doc	docs/types-and-validation/vinejs.md	##	Next		
+file	docs/types-and-validation/yup.md	
+doc	docs/types-and-validation/yup.md	#	yup		codegen-yup
+doc	docs/types-and-validation/yup.md	##	Set up		codegen-yup
+doc	docs/types-and-validation/yup.md	##	What you get		codegen-yup
+doc	docs/types-and-validation/yup.md	##	Use them in your code		
+doc	docs/types-and-validation/yup.md	##	When a check fails		
+doc	docs/types-and-validation/yup.md	##	Native or consistent rules		
+doc	docs/types-and-validation/yup.md	##	Limits		
+doc	docs/types-and-validation/yup.md	##	Next		
+file	docs/types-and-validation/zod.md	
+doc	docs/types-and-validation/zod.md	#	zod		codegen-zod format
+doc	docs/types-and-validation/zod.md	##	Set up		codegen-zod
+doc	docs/types-and-validation/zod.md	##	What you get		codegen-zod
+doc	docs/types-and-validation/zod.md	##	Use them in your code		
+doc	docs/types-and-validation/zod.md	##	When a check fails		format
+doc	docs/types-and-validation/zod.md	##	Native or consistent rules		codegen-zod
+doc	docs/types-and-validation/zod.md	##	Limits		
+doc	docs/types-and-validation/zod.md	##	Next		

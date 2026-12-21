@@ -1,0 +1,23 @@
+dir	crates/plan/src/paging		
+file	crates/plan/src/paging/page_body.rs	The page body, meta members and headers of a paging style, as the boundary runtime renders them from the response roles.
+sym	crates/plan/src/paging/page_body.rs	ITEMS_SLOT	constant	pub(crate)		
+sym	crates/plan/src/paging/page_body.rs	PAGE_SLOT	constant	private		
+sym	crates/plan/src/paging/page_body.rs	RENDERED_PAGE_SLOTS	constant	private		The slots a page template may write that the boundary fills: the response roles, the request path and status, and the format's `$meta`.
+sym	crates/plan/src/paging/page_body.rs	STRUCTURED_PAGE_SLOTS	constant	private		The page slots whose value is an array or an object, never a header value.
+sym	crates/plan/src/paging/page_body.rs	declared_style	function	private	3	
+sym	crates/plan/src/paging/page_body.rs	is_scalar_template	function	private	2	
+sym	crates/plan/src/paging/page_body.rs	page_body	function	pub(super)		The page body the style renders, pushing the refusals of what it cannot render.
+sym	crates/plan/src/paging/page_body.rs	page_body_location	function	pub		Where [`page_body_template`] reads the page body from.
+sym	crates/plan/src/paging/page_body.rs	page_body_template	function	pub		The page body of the operation's paging style, else its format's page body; `None` when the operation's format is not declared.
+sym	crates/plan/src/paging/page_body.rs	page_header_template	function	pub(super)		A page header, refused when its value is an object or an array.
+sym	crates/plan/src/paging/page_body.rs	page_template	function	pub(super)		A named page template, its value at `<location>/value`.
+sym	crates/plan/src/paging/page_body.rs	page_template_value	function	private	3	
+file	crates/plan/src/paging/paging_entry.rs	The paging entry of a list: where the request carries the position and the limit, and what the handler returns beside the items.
+sym	crates/plan/src/paging/paging_entry.rs	DEFAULT_PAGE_BASE	constant	private		
+sym	crates/plan/src/paging/paging_entry.rs	page_links	function	private	2	
+sym	crates/plan/src/paging/paging_entry.rs	paging_entry	function	pub		The paging entry of a paged list, `None` for an unpaged one or a style the boundary cannot render; what the boundary cannot render is pus...
+sym	crates/plan/src/paging/paging_entry.rs	position_role_of	function	pub	2	The request role that carries the position of `style`: the role of its kind, and for a cursor kind the `after` role when there is no `cur...
+sym	crates/plan/src/paging/paging_entry.rs	refuse_request_roles	function	private	2	
+file	crates/plan/src/paging/template_slots.rs	The slots a template writes, and where one sits in the object a template renders.
+sym	crates/plan/src/paging/template_slots.rs	slot_path	function	pub		The member names, outermost first, that lead from the object `node` renders to the bare slot `slot`; empty when `node` is that slot itsel...
+sym	crates/plan/src/paging/template_slots.rs	template_slots	function	pub		The slots `node` writes, in its order, one entry per use; a `text` template and a member's computed name write none.

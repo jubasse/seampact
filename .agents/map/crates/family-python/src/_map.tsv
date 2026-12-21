@@ -1,0 +1,381 @@
+dir	crates/family-python/src		The Python server library every Python target shares: the...
+file	crates/family-python/src/boot_check_hooks.rs	The `artefacts.bootCheck.hooks` level, read the same on every Python target: `error` (the default) or `off`; `warn` is refused by name un...
+sym	crates/family-python/src/boot_check_hooks.rs	hooks_fail_the_boot	function	pub		Whether a missing hook fails the boot; `warn` is refused and reads as the default, `error`.
+file	crates/family-python/src/class_parts.rs	The small pieces of a Python class the operation types are built from.
+sym	crates/family-python/src/class_parts.rs	call	function	pub	2	A call of the function `callee` with positional `arguments`.
+sym	crates/family-python/src/class_parts.rs	call_with	function	pub(crate)		A call of the function `callee` with `arguments`, named or not.
+sym	crates/family-python/src/class_parts.rs	class_declaration	function	pub		A class named `name` with its docstring line, decorators, bases and members.
+sym	crates/family-python/src/class_parts.rs	class_method	function	pub		A `@classmethod`: no receiver, the class passed as the first parameter `cls`.
+sym	crates/family-python/src/class_parts.rs	constant	function	pub		A class attribute assigned once, `name = value`, or `name: type_use = value`.
+sym	crates/family-python/src/class_parts.rs	field	function	pub		An annotated class attribute, `name: type_use`.
+sym	crates/family-python/src/class_parts.rs	generic	function	pub		The type `name` applied to `arguments`, such as `list[str]`.
+sym	crates/family-python/src/class_parts.rs	method	function	pub	2	A method; a `None` body is an abstract one, written `: ...`.
+sym	crates/family-python/src/class_parts.rs	parameter	function	pub	2	A parameter with an optional annotation and no default.
+sym	crates/family-python/src/class_parts.rs	python_repr	function	pub		`value` as Python's `repr` writes a string, for the text of a message.
+sym	crates/family-python/src/class_parts.rs	super_call	function	pub		`super().method(arguments)`.
+sym	crates/family-python/src/class_parts.rs	undocumented_class	function	pub		A class named `name` with no docstring, its bases and members.
+file	crates/family-python/src/contract_module.rs	The `contract` module of an api's package, the same on every Python target: the `ApiContract` the runtime reads per operation.
+sym	crates/family-python/src/contract_module.rs	CONTRACT_ALIAS	constant	private		
+sym	crates/family-python/src/contract_module.rs	CONTRACT_NAME	constant	private		The name the module binds the contract to.
+sym	crates/family-python/src/contract_module.rs	ContractModuleInput	struct	pub		What the contract module reads.
+sym	crates/family-python/src/contract_module.rs	HEADER_PART	constant	private		
+sym	crates/family-python/src/contract_module.rs	IR_VIEW_MEMBERS	constant	private		The IR members the runtime reads beside the operations; the others stay out of the module.
+sym	crates/family-python/src/contract_module.rs	PATH_PART	constant	private		
+sym	crates/family-python/src/contract_module.rs	QUERY_PART	constant	private		
+sym	crates/family-python/src/contract_module.rs	RUNTIME_VERSION	constant	pub		The version of the Python runtime the generated code is stamped with, the one of `python/codegen/src/seampact/codegen/runtime/version.py`.
+sym	crates/family-python/src/contract_module.rs	SCHEMAS_ALIAS	constant	private		
+sym	crates/family-python/src/contract_module.rs	SCHEMAS_MODULE	constant	private		The module of the api's generated schemas, imported when a right or rule declares params.
+sym	crates/family-python/src/contract_module.rs	TYPING_ALIAS	constant	private		
+sym	crates/family-python/src/contract_module.rs	attributes_value	function	private		
+sym	crates/family-python/src/contract_module.rs	contract_module	function	pub		The `contract` module of `input`'s api.
+sym	crates/family-python/src/contract_module.rs	data_argument	function	private	7	
+sym	crates/family-python/src/contract_module.rs	ir_view	function	private	2	The IR members the runtime reads, as the IR's JSON writes them.
+sym	crates/family-python/src/contract_module.rs	module_import	function	private	4	
+sym	crates/family-python/src/contract_module.rs	operation_members	function	private	2	
+sym	crates/family-python/src/contract_module.rs	params_classes	function	private	4	The generated class of each params schema a right or rule declares, by schema id.
+sym	crates/family-python/src/contract_module.rs	part	function	private	4	
+sym	crates/family-python/src/contract_module.rs	proofs	function	private	3	
+sym	crates/family-python/src/contract_module.rs	schema_members	function	private	2	Only the IR's schemas are written, in the IR's order.
+file	crates/family-python/src/credentials_classes.rs	The credentials class of each security identity, shared by the Python targets: its name, its attribute per scheme the kept operations rea...
+sym	crates/family-python/src/credentials_classes.rs	COLLISION_CODE	constant	private		
+sym	crates/family-python/src/credentials_classes.rs	CREDENTIALS_SEGMENT	constant	private		
+sym	crates/family-python/src/credentials_classes.rs	CredentialsNames	struct	pub		The credentials class of one identity and its attribute per scheme, in scheme order.
+sym	crates/family-python/src/credentials_classes.rs	REDACTED	constant	private		
+sym	crates/family-python/src/credentials_classes.rs	credentials_class	function	pub		The frozen class of `identity`'s credentials, under `decorator`; the class holds nothing when no scheme reads the identity.
+sym	crates/family-python/src/credentials_classes.rs	first_reading_places	function	private	2	Each identity a kept operation reads, with where the first such operation reads its schemes.
+sym	crates/family-python/src/credentials_classes.rs	identity_credentials	function	pub		Per identity the kept operations read, its credentials class and the schemes those operations read it through; the class names are claime...
+sym	crates/family-python/src/credentials_classes.rs	scheme_attributes	function	private	2	
+file	crates/family-python/src/declaration_idioms.rs	How Python declares what the operation types hold: frozen dataclasses under the `dataclasses` module imported as `_dataclasses`.
+sym	crates/family-python/src/declaration_idioms.rs	DATACLASS_DECORATOR	constant	private		The decorator of a generated dataclass, as it is written once `dataclasses` is imported under its private alias.
+sym	crates/family-python/src/declaration_idioms.rs	dataclass_with	function	private	4	
+sym	crates/family-python/src/declaration_idioms.rs	frozen_dataclass	function	pub		A frozen dataclass with slots.
+sym	crates/family-python/src/declaration_idioms.rs	frozen_keyword_dataclass	function	pub		A frozen dataclass with slots whose fields are keyword-only.
+sym	crates/family-python/src/declaration_idioms.rs	frozen_keyword_dataclass_with_own_repr	function	pub		A frozen, keyword-only dataclass with slots whose `__repr__` the class writes itself.
+file	crates/family-python/src/input_schemas.rs	The parameter parts of each operation's input, as object schemas the Pydantic emitter writes beside the api's own: `<Op>Path`, `<Op>Query...
+sym	crates/family-python/src/input_schemas.rs	INPUT_PARTS	constant	pub		The parameter parts of an input, by the name of the member that holds each and the role of the class that carries it.
+sym	crates/family-python/src/input_schemas.rs	PROOFS_PART	constant	pub		The part of the rule proofs of a body.
+sym	crates/family-python/src/input_schemas.rs	input_schema_id	function	pub		The id of the schema holding `part` of operation `operation_id`; it cannot be the id of a declared schema.
+sym	crates/family-python/src/input_schemas.rs	member	function	private	6	A required, non-null member.
+sym	crates/family-python/src/input_schemas.rs	object	function	private	4	
+sym	crates/family-python/src/input_schemas.rs	param_member	function	private	2	A parameter's default goes to the emitter, which refuses a member default by name.
+sym	crates/family-python/src/input_schemas.rs	part_params	function	private	2	
+sym	crates/family-python/src/input_schemas.rs	proof_models	function	pub		The `<Op>Proofs` class of each kept operation whose body carries rule proofs.
+sym	crates/family-python/src/input_schemas.rs	proofs_object	function	private	2	`<Op>Proofs`: every proof is required and sensitive; the handler never reads them.
+sym	crates/family-python/src/input_schemas.rs	with_input_schemas	function	pub		A copy of `ir` whose schemas also hold each kept operation's parameter parts and rule proofs.
+file	crates/family-python/src/lib.rs	The Python server library every Python target shares: the names of an api's package and the declarations it builds over the code model.
+sym	crates/family-python/src/lib.rs	boot_check_hooks	module	private		
+sym	crates/family-python/src/lib.rs	class_parts	module	private		
+sym	crates/family-python/src/lib.rs	contract_module	module	private		
+sym	crates/family-python/src/lib.rs	credentials_classes	module	private		
+sym	crates/family-python/src/lib.rs	declaration_idioms	module	private		
+sym	crates/family-python/src/lib.rs	input_schemas	module	private		
+sym	crates/family-python/src/lib.rs	matrix_row	module	private		
+sym	crates/family-python/src/lib.rs	module_imports	module	private		
+sym	crates/family-python/src/lib.rs	native_docs_file	module	private		
+sym	crates/family-python/src/lib.rs	number_literal	module	private		
+sym	crates/family-python/src/lib.rs	operation_layout	module	private		
+sym	crates/family-python/src/lib.rs	operation_types	module	private		
+sym	crates/family-python/src/lib.rs	placement_lines	module	private		
+sym	crates/family-python/src/lib.rs	placement_parts	module	private		
+sym	crates/family-python/src/lib.rs	pydantic_forms	module	private		
+sym	crates/family-python/src/lib.rs	pydantic_layout	module	private		
+sym	crates/family-python/src/lib.rs	pydantic_models	module	private		
+sym	crates/family-python/src/lib.rs	python_artefacts	module	private		
+sym	crates/family-python/src/lib.rs	python_files	module	private		
+sym	crates/family-python/src/lib.rs	python_framework	module	private		
+sym	crates/family-python/src/lib.rs	python_names	module	private		
+sym	crates/family-python/src/lib.rs	python_options	module	private		
+sym	crates/family-python/src/lib.rs	python_server	module	private		
+sym	crates/family-python/src/lib.rs	redacted_reprs	module	private		
+sym	crates/family-python/src/lib.rs	refusal_code	module	pub		
+sym	crates/family-python/src/lib.rs	request_deadline	module	private		
+sym	crates/family-python/src/lib.rs	route_helpers_module	module	private		
+sym	crates/family-python/src/lib.rs	routes	module	private		
+file	crates/family-python/src/matrix_row.rs	The refusal of an entry whose target has no row in the compatibility matrix: without it the boot check would not know the framework versi...
+sym	crates/family-python/src/matrix_row.rs	MATRIX_ROW_MISSING	constant	pub		The refusal code of a target with no matrix row.
+sym	crates/family-python/src/matrix_row.rs	refuse_missing_matrix_row	function	pub		Refuses the entry of `package` when `matrix` has no Python row for it; `frameworks` names what the row pins, as messages read it (`FastAP...
+file	crates/family-python/src/module_imports.rs	The import of a module under the private alias every generated Python module uses.
+sym	crates/family-python/src/module_imports.rs	ABC_ALIAS	constant	pub		The alias of the `collections.abc` module.
+sym	crates/family-python/src/module_imports.rs	HOOKS_ALIAS	constant	pub		The alias of the `seampact.hooks` module.
+sym	crates/family-python/src/module_imports.rs	PYDANTIC_ALIAS	constant	pub(crate)		The alias of the `pydantic` module.
+sym	crates/family-python/src/module_imports.rs	TYPING_ALIAS	constant	pub		The alias of the `typing` module.
+sym	crates/family-python/src/module_imports.rs	module_import	function	pub		`import path as alias`, so no framework name sits bare beside the contract's names.
+file	crates/family-python/src/native_docs_file.rs	`native_docs.json`, which `nativeDocs` adds beside the placement: the operation object of each kept operation, taken by its `operationId`...
+sym	crates/family-python/src/native_docs_file.rs	COMPONENTS	constant	private		
+sym	crates/family-python/src/native_docs_file.rs	COMPONENT_REF_PREFIX	constant	private		
+sym	crates/family-python/src/native_docs_file.rs	FrameworkDocument	struct	pub		The target whose framework document the operations join, its framework's name, and the schema names that document always holds, which a c...
+sym	crates/family-python/src/native_docs_file.rs	HTTP_METHODS	constant	private		
+sym	crates/family-python/src/native_docs_file.rs	NATIVE_DOCS_FILE	constant	pub		The path of the file, beside the placement.
+sym	crates/family-python/src/native_docs_file.rs	NO_DOCUMENT_NAME	constant	private		
+sym	crates/family-python/src/native_docs_file.rs	REF	constant	private		
+sym	crates/family-python/src/native_docs_file.rs	SECURITY	constant	private		
+sym	crates/family-python/src/native_docs_file.rs	SECURITY_SCHEMES	constant	private		
+sym	crates/family-python/src/native_docs_file.rs	native_docs_file	function	pub		The `native_docs.json` of the kept operations `kept_operations`; `None`, with a refusal, when the runner handed no document or the docume...
+sym	crates/family-python/src/native_docs_file.rs	operations_by_id	function	private	2	Each operation object of the document's `paths`, by its `operationId`, with its path and method.
+sym	crates/family-python/src/native_docs_file.rs	reach	function	private	5	
+sym	crates/family-python/src/native_docs_file.rs	reached_components	function	pub	2	The components the operations reach: each `$ref` into `#/components/`, followed through the components it names, and each security scheme...
+sym	crates/family-python/src/native_docs_file.rs	refuse_framework_clashes	function	private	2	The framework's document owns these schemas, so a contract schema of the same name could never join it.
+sym	crates/family-python/src/native_docs_file.rs	security_scheme_names	function	private	2	The security schemes named by the `security` requirements of a native operation.
+file	crates/family-python/src/number_literal.rs	A decimal literal of the IR as the Python number a Pydantic constraint is written with.
+sym	crates/family-python/src/number_literal.rs	number_literal	function	pub		The Python text of the decimal `literal` bounding a value of type `scalar`: an integer scalar's whole number as an integer of any size, a...
+sym	crates/family-python/src/number_literal.rs	whole_number_text	function	private	2	A literal `-?digits(.digits)?` whose fraction is all zeros, as Python's `str(int(Decimal))`.
+file	crates/family-python/src/operation_layout.rs	The names of the operation types of an api's package on the Pydantic targets.
+sym	crates/family-python/src/operation_layout.rs	OperationTypeNames	struct	pub		The names of one operation's types and handler method.
+sym	crates/family-python/src/operation_layout.rs	OperationTypesLayout	struct	pub		The names of an api's operation types, built by the target's layout step.
+sym	crates/family-python/src/operation_layout.rs	OperationTypesLayout.endpoints_owners	method	pub		Each endpoints protocol and the attribute of the handler factories that builds it, in operation order.
+sym	crates/family-python/src/operation_layout.rs	RequestAddition	struct	pub		What a target adds to an operation's request class, such as the deadline property.
+file	crates/family-python/src/operation_types.rs	The `operations` module of an api's package: the api's contract exception base and one exception per error code; the credentials class of...
+sym	crates/family-python/src/operation_types.rs	BODY_MEMBER	constant	private		
+sym	crates/family-python/src/operation_types.rs	DATACLASSES_ALIAS	constant	private		
+sym	crates/family-python/src/operation_types.rs	ENDPOINTS_DOC	constant	private		
+sym	crates/family-python/src/operation_types.rs	ERRORS_CODE_FIELD	constant	private		The fields of an `<Op>Errors` class: an error factory's name never starts with `_` and a letter.
+sym	crates/family-python/src/operation_types.rs	ERRORS_PARAMS_FIELD	constant	private		
+sym	crates/family-python/src/operation_types.rs	Emission	struct	private	2	
+sym	crates/family-python/src/operation_types.rs	Emission.credentials	method	private	3	
+sym	crates/family-python/src/operation_types.rs	Emission.declare	method	private		
+sym	crates/family-python/src/operation_types.rs	Emission.endpoints	method	private	3	
+sym	crates/family-python/src/operation_types.rs	Emission.errors	method	private	3	
+sym	crates/family-python/src/operation_types.rs	Emission.import	method	private		
+sym	crates/family-python/src/operation_types.rs	Emission.input_class	method	private	2	
+sym	crates/family-python/src/operation_types.rs	Emission.operation	method	private	9	
+sym	crates/family-python/src/operation_types.rs	Emission.page	method	private	8	
+sym	crates/family-python/src/operation_types.rs	Emission.page_fact	method	private	2	The attribute of one page fact, entered in the page's fact table; a fact without an attribute name of its own is refused by name.
+sym	crates/family-python/src/operation_types.rs	Emission.params_class	method	private	2	
+sym	crates/family-python/src/operation_types.rs	Emission.principal	method	private	5	
+sym	crates/family-python/src/operation_types.rs	Emission.reads_signed_identity	method	private	2	
+sym	crates/family-python/src/operation_types.rs	Emission.redacted	method	private	4	Who is calling and a signed body are printed `[redacted]`.
+sym	crates/family-python/src/operation_types.rs	Emission.request	method	private	5	
+sym	crates/family-python/src/operation_types.rs	Emission.response	method	private	3	
+sym	crates/family-python/src/operation_types.rs	Emission.scopes	method	private	5	
+sym	crates/family-python/src/operation_types.rs	Emission.type_of	method	private	3	The class of an object schema body; anything else is refused and written `object`.
+sym	crates/family-python/src/operation_types.rs	Emission.typed_errors	method	private	2	
+sym	crates/family-python/src/operation_types.rs	INPUT_MEMBER	constant	private		The members of an `<Op>Request` and the body member of an `<Op>Input`.
+sym	crates/family-python/src/operation_types.rs	NOT_AN_OBJECT_BODY	constant	private		
+sym	crates/family-python/src/operation_types.rs	NOT_AN_OBJECT_REQUEST_BODY	constant	private		
+sym	crates/family-python/src/operation_types.rs	OBJECT_TYPE	constant	private		
+sym	crates/family-python/src/operation_types.rs	OperationTypesInput	struct	pub		What the operations module reads.
+sym	crates/family-python/src/operation_types.rs	PAGE_FACTS_ATTRIBUTE	constant	private		The attribute of a page class that lists its facts, read by the runtime.
+sym	crates/family-python/src/operation_types.rs	PAGE_FACT_TYPES	constant	private		The Python type of each page fact a paging style reads from the handler.
+sym	crates/family-python/src/operation_types.rs	PAGE_ITEMS_MEMBER	constant	private		
+sym	crates/family-python/src/operation_types.rs	PRINCIPAL_MEMBER	constant	private		
+sym	crates/family-python/src/operation_types.rs	SCHEMAS_ALIAS	constant	private		
+sym	crates/family-python/src/operation_types.rs	SCOPES_MEMBER	constant	private		
+sym	crates/family-python/src/operation_types.rs	handler_method	function	private	2	`def method(self, request: Request, /) -> Awaitable: ...`
+sym	crates/family-python/src/operation_types.rs	operation_types_module	function	pub		The `operations` module of the api `input` describes.
+sym	crates/family-python/src/operation_types.rs	super_init	function	private	3	`super().__init__(arguments)`
+file	crates/family-python/src/placement_lines.rs	The parts every Pydantic target's placement module writes alike: the credentials types of its placement, the api's unexpected-error liste...
+sym	crates/family-python/src/placement_lines.rs	ADD_OPERATION	constant	private		
+sym	crates/family-python/src/placement_lines.rs	CREDENTIALS_ARGUMENT	constant	private		
+sym	crates/family-python/src/placement_lines.rs	CREDENTIALS_TYPE	constant	private		
+sym	crates/family-python/src/placement_lines.rs	LISTENER_BASE	constant	private		
+sym	crates/family-python/src/placement_lines.rs	OPERATION_TYPES	constant	private		
+sym	crates/family-python/src/placement_lines.rs	PROTOCOL_BASE	constant	private		
+sym	crates/family-python/src/placement_lines.rs	add_operation_call	function	pub		One `add_operation` call in `bind_<api>()`, split as ruff splits it: on one line when it fits, else one argument per line, the operation'...
+sym	crates/family-python/src/placement_lines.rs	credentials_dictionary	function	pub	2	The dictionary of each identity's `CredentialsType`, one identity per line; `class_prefix` is written before each credentials class (the ...
+sym	crates/family-python/src/placement_lines.rs	credentials_types	function	pub		The placement's `credentials=` argument: each identity's credentials class and its attribute per scheme, one identity per line.
+sym	crates/family-python/src/placement_lines.rs	named_argument	function	private	5	
+sym	crates/family-python/src/placement_lines.rs	operation_types_arguments	function	pub		The arguments of one operation's `OperationTypes`; `proofs_model` is the qualified `<Op>Proofs` class.
+sym	crates/family-python/src/placement_lines.rs	tuple_literal	function	pub		A tuple of string literals, `("a", "b")`, `("a",)` for one.
+sym	crates/family-python/src/placement_lines.rs	unexpected_error_listener	function	pub		The api's unexpected-error listener protocol, a subclass of the hooks' own.
+file	crates/family-python/src/placement_parts.rs	The parts the placement module of every Python target writes alike: the version stamp, the handler factories class, the hook factory para...
+sym	crates/family-python/src/placement_parts.rs	GENERATED_BY_NAME	constant	pub		The name the placement module binds the version stamp to.
+sym	crates/family-python/src/placement_parts.rs	KEYWORD_ONLY_MARKER	constant	private		The bare `*` parameter that makes the parameters after it keyword-only.
+sym	crates/family-python/src/placement_parts.rs	PLACEMENT_NAME	constant	pub		The name the placement module binds the api's placement to.
+sym	crates/family-python/src/placement_parts.rs	factory_of	function	pub		The type `<runtime>.Factory[produced]`.
+sym	crates/family-python/src/placement_parts.rs	generated_by_statement	function	pub		`GENERATED_BY: _typing.Final = "<version>"`.
+sym	crates/family-python/src/placement_parts.rs	handler_factories_declaration	function	pub		The dataclass of the handler factories: one optional factory per endpoints protocol.
+sym	crates/family-python/src/placement_parts.rs	hook_factories_parameter	function	pub		An optional parameter holding a mapping from id to the factory of the hook `hook`.
+sym	crates/family-python/src/placement_parts.rs	keyword_only_marker	function	pub		The `*` that makes the parameters after it keyword-only.
+sym	crates/family-python/src/placement_parts.rs	name_expression	function	pub		A name.
+sym	crates/family-python/src/placement_parts.rs	named_argument	function	pub		A named argument.
+sym	crates/family-python/src/placement_parts.rs	operation_registration	function	pub		One `add_operation` call of `bind_<api>()`: `binding`, the operation's id, `middle_arguments` (the target's own), `handlers.<owner>` and ...
+sym	crates/family-python/src/placement_parts.rs	optional_parameter	function	pub		A parameter annotated `type_use | None`, defaulting to `None`.
+sym	crates/family-python/src/placement_parts.rs	or_empty_mapping	function	pub		`name or {}`.
+sym	crates/family-python/src/placement_parts.rs	runtime_call	function	pub		A call of the runtime's `callee` that hugs its arguments on one line when they fit, else puts one per line.
+sym	crates/family-python/src/placement_parts.rs	runtime_name	function	pub		The member `member` of the runtime module imported as `runtime`.
+sym	crates/family-python/src/placement_parts.rs	text_expression	function	pub	2	A string literal.
+sym	crates/family-python/src/placement_parts.rs	typed_parameter	function	pub		A parameter annotated `type_use`, with no default.
+sym	crates/family-python/src/placement_parts.rs	typing_final_declaration	function	pub	2	`<name>: _typing.Final = <value>`.
+file	crates/family-python/src/pydantic_forms.rs	The contract forms the Pydantic targets, `FastAPI` and Ninja, do not generate yet, each refused by name: a body other than JSON, a binary...
+sym	crates/family-python/src/pydantic_forms.rs	refuse_unserved_forms	function	pub		Refuses each form of the operations that the Pydantic targets do not serve.
+file	crates/family-python/src/pydantic_layout.rs	The Python names of one api's package on the Pydantic targets, `FastAPI` and Ninja: per operation its request, input parts, results, type...
+sym	crates/family-python/src/pydantic_layout.rs	BIND_SEGMENT	constant	private		
+sym	crates/family-python/src/pydantic_layout.rs	CONTRACT_SEGMENT	constant	private		
+sym	crates/family-python/src/pydantic_layout.rs	HANDLER_FACTORIES_SEGMENTS	constant	private		
+sym	crates/family-python/src/pydantic_layout.rs	PAGE_SEGMENT	constant	private		
+sym	crates/family-python/src/pydantic_layout.rs	REQUEST_SEGMENT	constant	private		
+sym	crates/family-python/src/pydantic_layout.rs	RESULT_SEGMENT	constant	private		
+sym	crates/family-python/src/pydantic_layout.rs	SCOPES_SEGMENT	constant	private		
+sym	crates/family-python/src/pydantic_layout.rs	UNEXPECTED_ERROR_LISTENER_SEGMENTS	constant	private		
+sym	crates/family-python/src/pydantic_layout.rs	api_layout	function	pub		The names of the operation types of `ir`, the names of its kept errors and operations claimed in one set so two classes of one module nev...
+sym	crates/family-python/src/pydantic_layout.rs	claimed_identifier	function	pub	6	The Python identifier of `segments` in `role`, claimed in `claims` for `claimant`.
+sym	crates/family-python/src/pydantic_layout.rs	operation_names	function	private	2	
+sym	crates/family-python/src/pydantic_layout.rs	with_segments	function	private	5	
+sym	crates/family-python/src/pydantic_layout.rs	with_segments_before	function	private	2	
+file	crates/family-python/src/pydantic_models.rs	The `schemas` module `FastAPI` and Ninja share: a `StrEnum` per enum and a strict, frozen Pydantic model per object schema, each member t...
+sym	crates/family-python/src/pydantic_models.rs	Bound	struct	private		A numeric bound of a scalar: the `Field` argument that native rules write and the argument of the runtime's `bounds` validator.
+sym	crates/family-python/src/pydantic_models.rs	ENUM_ALIAS	constant	private		
+sym	crates/family-python/src/pydantic_models.rs	Emission	struct	private	2	
+sym	crates/family-python/src/pydantic_models.rs	Emission.annotation	method	private	6	
+sym	crates/family-python/src/pydantic_models.rs	Emission.array	method	private	2	
+sym	crates/family-python/src/pydantic_models.rs	Emission.declare_redacted	method	private	2	
+sym	crates/family-python/src/pydantic_models.rs	Emission.dependency_order	method	private	2	Each object schema after the schemas its members name; a cycle names the later class as a string.
+sym	crates/family-python/src/pydantic_models.rs	Emission.enum_use	method	private	2	
+sym	crates/family-python/src/pydantic_models.rs	Emission.enums	method	private	3	
+sym	crates/family-python/src/pydantic_models.rs	Emission.import	method	private		
+sym	crates/family-python/src/pydantic_models.rs	Emission.length_rules	method	private	3	
+sym	crates/family-python/src/pydantic_models.rs	Emission.member	method	private	8	
+sym	crates/family-python/src/pydantic_models.rs	Emission.model	method	private	4	
+sym	crates/family-python/src/pydantic_models.rs	Emission.new	method	private	4	
+sym	crates/family-python/src/pydantic_models.rs	Emission.redacted_repr_args	method	private	2	The `__repr_args__` that prints each sensitive attribute `[redacted]`; `model_dump` still shows it.
+sym	crates/family-python/src/pydantic_models.rs	Emission.reference	method	private	2	
+sym	crates/family-python/src/pydantic_models.rs	Emission.refuse_other_schemas	method	private	2	
+sym	crates/family-python/src/pydantic_models.rs	Emission.scalar	method	private	2	
+sym	crates/family-python/src/pydantic_models.rs	Emission.scalar_base	method	private	2	
+sym	crates/family-python/src/pydantic_models.rs	Emission.unwritten_kind	method	private	3	
+sym	crates/family-python/src/pydantic_models.rs	Emission.value_rules	method	private	2	
+sym	crates/family-python/src/pydantic_models.rs	Emission.visit	method	private	2	
+sym	crates/family-python/src/pydantic_models.rs	FORMAT_TYPES	constant	private		The runtime type each string `format` is read as.
+sym	crates/family-python/src/pydantic_models.rs	MODEL_CONFIG	constant	private		
+sym	crates/family-python/src/pydantic_models.rs	OBJECT_TYPE	constant	private		
+sym	crates/family-python/src/pydantic_models.rs	PYDANTIC_MAJOR	constant	pub		The major of that library the generated models are written for.
+sym	crates/family-python/src/pydantic_models.rs	PYDANTIC_PACKAGE	constant	pub		The distribution of the models' validation library.
+sym	crates/family-python/src/pydantic_models.rs	RUNTIME_MODULE	constant	private		The module of the runtime's type layer.
+sym	crates/family-python/src/pydantic_models.rs	RulesMode	enum	pub		Where the value rules of a model member are written.
+sym	crates/family-python/src/pydantic_models.rs	SEAMPACT_ALIAS	constant	private		
+sym	crates/family-python/src/pydantic_models.rs	annotated	function	private	4	`base` as `Annotated[base, metadata...]`, `base` alone without metadata.
+sym	crates/family-python/src/pydantic_models.rs	bounds_of	function	private	2	
+sym	crates/family-python/src/pydantic_models.rs	is_sensitive	function	private	2	A sensitive property, or one whose scalar use is sensitive (docs/ir section 5).
+sym	crates/family-python/src/pydantic_models.rs	length_arguments	function	private	3	
+sym	crates/family-python/src/pydantic_models.rs	model_config	function	private	2	`_MODEL_CONFIG = _pydantic.ConfigDict(...)`, one argument per line.
+sym	crates/family-python/src/pydantic_models.rs	number	function	private	4	A numeric bound as the Python number of its scalar.
+sym	crates/family-python/src/pydantic_models.rs	pydantic_schemas_module	function	pub		The `schemas` module of the api `ir` describes: its enums, then its object models, each after the models its members name.
+sym	crates/family-python/src/pydantic_models.rs	referenced_schema	function	private	2	The schema a type use names, through its array items.
+file	crates/family-python/src/python_artefacts.rs	The artefacts a Python server target declares and what its entry's switches ask: the boot check with its parts, the hooks access, the rou...
+sym	crates/family-python/src/python_artefacts.rs	BootCheckSwitches	struct	pub		The boot check of an entry.
+sym	crates/family-python/src/python_artefacts.rs	FrameworkRoutesCheck	enum	pub		What the boot check does about the app's routes outside the contract.
+sym	crates/family-python/src/python_artefacts.rs	FrameworkRoutesCheck.runtime_member	method	pub		The member of the runtime enum the placement names.
+sym	crates/family-python/src/python_artefacts.rs	HooksCheck	enum	pub		What the boot check does about a missing hook.
+sym	crates/family-python/src/python_artefacts.rs	HooksCheck.runtime_member	method	pub	2	The member of the runtime enum the placement names.
+sym	crates/family-python/src/python_artefacts.rs	NATIVE_ACCESS_DESCRIPTION	constant	private		
+sym	crates/family-python/src/python_artefacts.rs	PYTHON_SERVER_ARTEFACTS	constant	pub		The artefacts a Python server target declares: the boot check, the hooks access and the route helpers on by default, the native docs off.
+sym	crates/family-python/src/python_artefacts.rs	PythonArtefactSwitches	struct	pub		The artefact switches of an entry, read once.
+sym	crates/family-python/src/python_artefacts.rs	PythonArtefactSwitches.read	method	pub	3	The switches of an entry; `accessHooks: false` and `bootCheck.hooks: warn` are refused by name, the first read as on and the second as `e...
+sym	crates/family-python/src/python_artefacts.rs	boot_check_of	function	private	2	A boot check switched off keeps the parts at their defaults, as `bootCheck: false` reads.
+sym	crates/family-python/src/python_artefacts.rs	framework_routes_check_of	function	private	2	
+file	crates/family-python/src/python_files.rs	The files a Python target writes: a printed module and a package's own module.
+sym	crates/family-python/src/python_files.rs	package_module	function	pub		The package's `__init__.py`: its docstring alone, naming the api and the target.
+sym	crates/family-python/src/python_files.rs	printed_module	function	pub		The module `file` printed under the Python rules, written at `path`.
+file	crates/family-python/src/python_framework.rs	A Python framework as its family library holds it: the row of data that sets its metadata, and the function that writes its files.
+sym	crates/family-python/src/python_framework.rs	KINDS	constant	private		The declaration kinds a Python server target reads.
+sym	crates/family-python/src/python_framework.rs	PYTHON_SERVER_BOOT_CHECKS	constant	private		The boot checks a Python server target generates that its app config entry may tune.
+sym	crates/family-python/src/python_framework.rs	PythonFramework	struct	pub		A Python framework: its metadata and its row.
+sym	crates/family-python/src/python_framework.rs	PythonFramework.new	method	pub		The framework of `row`.
+sym	crates/family-python/src/python_framework.rs	PythonFrameworkRow	struct	pub		What sets a Python framework target's metadata and what differs between the targets.
+sym	crates/family-python/src/python_framework.rs	PythonGenerate	typedef	pub		The function that writes a Python target's files.
+sym	crates/family-python/src/python_framework.rs	PythonGenerateInput	struct	pub		What a Python target's generate function reads of the entry.
+sym	crates/family-python/src/python_framework.rs	python_server_metadata	function	pub		The metadata of a Python server target: it reads the IR alone, consumes and provides no link.
+file	crates/family-python/src/python_names.rs	The Python names of one api (ADR 0007 sections 4 and 5): a class per object schema and per enum, an attribute per object member and an up...
+sym	crates/family-python/src/python_names.rs	ApiNames	struct	pub		The Python names of an api: its classes and the attributes and members they hold.
+sym	crates/family-python/src/python_names.rs	COLLISION_CODE	constant	private		The refusal code of two names of one kind giving one Python name.
+sym	crates/family-python/src/python_names.rs	NO_SEGMENT_CODE	constant	private		The refusal code of a name with no segment to write an identifier from.
+sym	crates/family-python/src/python_names.rs	PLACEHOLDER_CLASS	constant	private		The name an unreadable role leaves behind, after its refusal.
+sym	crates/family-python/src/python_names.rs	api_names	function	pub		The names of `ir`'s schemas and enums; two classes, two members of one object or two members of one enum that give one name are refused a...
+sym	crates/family-python/src/python_names.rs	enum_member	function	private	2	
+sym	crates/family-python/src/python_names.rs	enum_members	function	private	4	
+sym	crates/family-python/src/python_names.rs	member_identifier	function	pub		The attribute of a member or parameter written `written`, `None` when the name has no segment.
+sym	crates/family-python/src/python_names.rs	object_members	function	private	2	
+sym	crates/family-python/src/python_names.rs	part_attributes	function	pub		The position, parameter and attribute of each parameter of one part (path, query or headers) placed at `at`; a parameter with no name seg...
+sym	crates/family-python/src/python_names.rs	refuse_collisions	function	private	5	Two identifiers of one kind that are equal, the first place named by every later one.
+sym	crates/family-python/src/python_names.rs	split_name	function	pub(crate)		The name segments of `written`; none when it has no word.
+file	crates/family-python/src/python_options.rs	The options of a Python server target entry and the readers of the keys every Python target shares: `handlers`, `indent`, `responses`, `b...
+sym	crates/family-python/src/python_options.rs	BODY_VALIDATION_KEY	constant	private		
+sym	crates/family-python/src/python_options.rs	CATCH_ALL_KEY	constant	private		
+sym	crates/family-python/src/python_options.rs	FRAMEWORK_ETAG_KEY	constant	private		
+sym	crates/family-python/src/python_options.rs	FRAMEWORK_ETAG_OPTION	constant	private		
+sym	crates/family-python/src/python_options.rs	HANDLERS_KEY	constant	private		
+sym	crates/family-python/src/python_options.rs	INDENT_KEY	constant	private		
+sym	crates/family-python/src/python_options.rs	INDENT_SPACES	constant	pub		The spaces of an indent, as ruff formats Python.
+sym	crates/family-python/src/python_options.rs	INPUT_RULES_KEY	constant	pub		The key of the transitional option that makes a placement take the app's input rules.
+sym	crates/family-python/src/python_options.rs	LAYOUT_KEY	constant	private		
+sym	crates/family-python/src/python_options.rs	NAMING_KEYS	constant	private		
+sym	crates/family-python/src/python_options.rs	OPTIONS_HANDLERS_UNSUPPORTED	constant	pub		The refusal code of a `handlers` option other than `perResource`.
+sym	crates/family-python/src/python_options.rs	OPTIONS_INDENT_UNSUPPORTED	constant	pub		The refusal code of an `indent` option other than four spaces.
+sym	crates/family-python/src/python_options.rs	OPTIONS_KEY	constant	private		
+sym	crates/family-python/src/python_options.rs	OPTIONS_LAYOUT_UNSUPPORTED	constant	pub		The refusal code of the `layout` option, which a Python target does not take.
+sym	crates/family-python/src/python_options.rs	OPTIONS_NAMING_UNSUPPORTED	constant	pub		The refusal code of a naming option, which a Python target does not take.
+sym	crates/family-python/src/python_options.rs	PER_RESOURCE	constant	private		
+sym	crates/family-python/src/python_options.rs	PythonOptions	struct	pub		The options of a Python target entry: the object the config wrote, read by the target.
+sym	crates/family-python/src/python_options.rs	RESPONSES_KEY	constant	private		
+sym	crates/family-python/src/python_options.rs	RESPONSES_OPTION	constant	private		
+sym	crates/family-python/src/python_options.rs	RULES_KEY	constant	private		
+sym	crates/family-python/src/python_options.rs	RULES_OPTION	constant	private		
+sym	crates/family-python/src/python_options.rs	RunTimeDefaults	struct	pub		The run-time defaults every Python target reads from the options.
+sym	crates/family-python/src/python_options.rs	SHARED_KEYS	constant	private		The keys every Python target lists as known, in the order its refusal names them; the target's own keys follow `handlers` and `indent`.
+sym	crates/family-python/src/python_options.rs	is_indent_spaces	function	private	2	
+sym	crates/family-python/src/python_options.rs	option_location	function	pub		The location of the option `key`.
+sym	crates/family-python/src/python_options.rs	parse_python_options	function	pub		The options of an entry when its `options` is an object, or absent.
+sym	crates/family-python/src/python_options.rs	python_value_repr	function	private	6	`value` as Python's `repr` writes it, for the text of a message.
+sym	crates/family-python/src/python_options.rs	read_choice	function	pub	4	The word `options` writes for `option`, its default when it writes none; a word outside the set is refused at `/options/<key>` and reads ...
+sym	crates/family-python/src/python_options.rs	read_flag	function	pub	4	The flag `options` writes for `key`, `default` when it writes none; a value that is not a boolean is refused at `/options/<key>` and read...
+sym	crates/family-python/src/python_options.rs	read_input_rules_option	function	pub		The transitional `inputRules` option: whether the placement takes the app's own input rules.
+sym	crates/family-python/src/python_options.rs	read_rules_option	function	pub		The `rules` option; a word outside the set is refused and reads as the default.
+sym	crates/family-python/src/python_options.rs	read_run_time_defaults	function	pub		The run-time defaults of `options`; a value outside its set is refused and reads as its default.
+sym	crates/family-python/src/python_options.rs	refuse_at_option	function	private	3	What a shared reader found for the option `key`, placed at `/options/<key>`.
+sym	crates/family-python/src/python_options.rs	refuse_unknown_options	function	pub		Refuses each key of `options` the target does not know: a naming option, `layout`, or a key outside `handlers`, `indent`, `own_keys` and ...
+sym	crates/family-python/src/python_options.rs	refuse_unsupported_option_values	function	pub		Refuses a `handlers` other than `perResource` and an `indent` other than four spaces.
+sym	crates/family-python/src/python_options.rs	remove_key_fix	function	private	4	
+file	crates/family-python/src/python_server.rs	The Python server adapter: a registry entry is a `static` instance of it over a framework's row.
+sym	crates/family-python/src/python_server.rs	PythonServer	struct	pub		A Python server target: it reads the IR alone, writes one package per api, and consumes and provides no link.
+sym	crates/family-python/src/python_server.rs	PythonServer.Options	typedef	public		
+sym	crates/family-python/src/python_server.rs	PythonServer.generate	method	public		
+sym	crates/family-python/src/python_server.rs	PythonServer.metadata	method	public		
+sym	crates/family-python/src/python_server.rs	PythonServer.parse_options	method	public		
+file	crates/family-python/src/redacted_reprs.rs	The marker that prints `[redacted]` in place of a sensitive value, and the `__repr__` and `__rich_repr__` of a generated dataclass that p...
+sym	crates/family-python/src/redacted_reprs.rs	REDACTED	constant	private		
+sym	crates/family-python/src/redacted_reprs.rs	REDACTED_CLASS	constant	pub		The marker class of a module.
+sym	crates/family-python/src/redacted_reprs.rs	redacted_marker_class	function	pub		The module-level marker class; a module declares it once, before its first use.
+sym	crates/family-python/src/redacted_reprs.rs	redacted_reprs	function	pub		The `__repr__` and `__rich_repr__` of the dataclass `class_name`: its `members` in order, each one in `redacted` printed `[redacted]`, th...
+sym	crates/family-python/src/redacted_reprs.rs	rich_repr	function	private	2	
+file	crates/family-python/src/refusal_code.rs	The literal refusal codes of the Python library, one `const` each, and their list.
+sym	crates/family-python/src/refusal_code.rs	ALL	constant	pub		Every literal code of the Python library, in declaration order: the list each Python target's metadata names among its `shared` lists.
+file	crates/family-python/src/request_deadline.rs	The `deadline` property of a generated `<Op>Request` on an operation that reads a deadline header: the instant the caller stops waiting, ...
+sym	crates/family-python/src/request_deadline.rs	DATE_TIME_FORMAT	constant	private		
+sym	crates/family-python/src/request_deadline.rs	DEADLINE_ALIAS	constant	private		
+sym	crates/family-python/src/request_deadline.rs	DEADLINE_HEADER_MEMBER	constant	private		
+sym	crates/family-python/src/request_deadline.rs	DEADLINE_MODULE	constant	private		
+sym	crates/family-python/src/request_deadline.rs	deadline_addition	function	pub	2	What the request class of `operation` gains: its `deadline` property, or `None` when the operation reads no deadline header or the header...
+sym	crates/family-python/src/request_deadline.rs	deadline_additions	function	pub		The addition of each operation of `layout` that reads a deadline header, by operation id.
+sym	crates/family-python/src/request_deadline.rs	deadline_property	function	private	2	
+sym	crates/family-python/src/request_deadline.rs	deadline_read	function	private	2	The expression reading the deadline from the header's value: its text parsed, or its date-time wrapped as the input already decoded it; `...
+file	crates/family-python/src/route_helpers_module.rs	The route helpers of one api, the same on every Python target: `<Api>RouteNames`, one constant per operation holding the route name the p...
+sym	crates/family-python/src/route_helpers_module.rs	CONTRACT_PATH_FUNCTION	constant	private		
+sym	crates/family-python/src/route_helpers_module.rs	FINAL_TYPE	constant	private		
+sym	crates/family-python/src/route_helpers_module.rs	FORMAT_ANNOTATIONS	constant	private		The module, alias and annotation of a format a path parameter takes beside its scalar type.
+sym	crates/family-python/src/route_helpers_module.rs	NAMES_REGISTERED	constant	pub		The docstring of the route names class on a target that registers the names as they are.
+sym	crates/family-python/src/route_helpers_module.rs	NAMES_REGISTERED_UNDER_NAMESPACE	constant	pub		The docstring of the route names class on a target that registers the names under a namespace, as Ninja's `urls_namespace`.
+sym	crates/family-python/src/route_helpers_module.rs	PATH_PARAM_FORM	constant	private		
+sym	crates/family-python/src/route_helpers_module.rs	STATIC_DECORATOR	constant	private		
+sym	crates/family-python/src/route_helpers_module.rs	WIRE_VALUES_ALIAS	constant	private		
+sym	crates/family-python/src/route_helpers_module.rs	WIRE_VALUES_MODULE	constant	private		
+sym	crates/family-python/src/route_helpers_module.rs	annotation_of	function	private	2	The annotation of a path parameter; a kind the helpers do not write is refused and read `str`.
+sym	crates/family-python/src/route_helpers_module.rs	operation_at	function	private	2	
+sym	crates/family-python/src/route_helpers_module.rs	operation_index	function	private	2	
+sym	crates/family-python/src/route_helpers_module.rs	route_helpers_module	function	pub		The route helpers module of `ir`; `names_registered` is the docstring of the route names class, so a target that registers the names unde...
+sym	crates/family-python/src/route_helpers_module.rs	scalar_annotation	function	private	2	
+sym	crates/family-python/src/route_helpers_module.rs	url_method	function	private	2	One static method: the contract path of `operation` from one typed argument per placeholder.
+file	crates/family-python/src/routes.rs	The route table of one api, as every Python placement declares it: one route per operation, named `seampact.<api>.<operationId>`, its pat...
+sym	crates/family-python/src/routes.rs	GET_METHOD	constant	private		
+sym	crates/family-python/src/routes.rs	HEAD_METHOD	constant	private		
+sym	crates/family-python/src/routes.rs	LITERAL_SYNTAX	constant	private		The characters a static segment cannot hold: they mean something in a route.
+sym	crates/family-python/src/routes.rs	RouteEntry	struct	pub		One operation's route.
+sym	crates/family-python/src/routes.rs	RouteEntry.path	method	pub	6	The path with `{attribute}` placeholders, as Starlette, Django and Ninja name them.
+sym	crates/family-python/src/routes.rs	RouteEntry.placeholders	method	pub	3	The placeholder segments, in path order.
+sym	crates/family-python/src/routes.rs	RouteSegment	struct	pub		A literal segment's text, or a placeholder's wire name and attribute.
+sym	crates/family-python/src/routes.rs	SENT_AS_IS	constant	private		What a client sends unencoded in a path segment besides letters and digits (RFC 3986 `pchar` without `%`).
+sym	crates/family-python/src/routes.rs	entry	function	private	3	
+sym	crates/family-python/src/routes.rs	is_sent_as_is	function	private	2	
+sym	crates/family-python/src/routes.rs	literals_first	function	private	2	Literal segments sort before placeholders at the first depth where two paths differ in kind, else the shorter path first; a total order, ...
+sym	crates/family-python/src/routes.rs	placeholder	function	private	10	
+sym	crates/family-python/src/routes.rs	route_table	function	pub		The routes of `ir` under `mount`, literal segments first at each depth; a path the targets cannot place is refused and left out.
+sym	crates/family-python/src/routes.rs	segment	function	private	9	

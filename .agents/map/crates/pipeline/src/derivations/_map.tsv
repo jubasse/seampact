@@ -1,0 +1,44 @@
+dir	crates/pipeline/src/derivations		The derivation table and the derivation roles of ADR 0006...
+file	crates/pipeline/src/derivations/mod.rs	The derivation table and the derivation roles of ADR 0006 sections 5 and 6, held as immutable data.
+sym	crates/pipeline/src/derivations/mod.rs	roles	module	private	2	
+sym	crates/pipeline/src/derivations/mod.rs	table	module	private	2	
+file	crates/pipeline/src/derivations/roles.rs	The derivation roles of ADR 0006 section 6: every role, its default code with status and nature, and the data the boundary produces for it.
+sym	crates/pipeline/src/derivations/roles.rs	DERIVATION_ROLES	variable	private		
+sym	crates/pipeline/src/derivations/roles.rs	DatumRequired	enum	pub		Whether a datum must reach a param of the bound code (ADR 0006 section 6, the Data column).
+sym	crates/pipeline/src/derivations/roles.rs	DerivationRole	struct	pub		One role of ADR 0006 section 6.
+sym	crates/pipeline/src/derivations/roles.rs	EMPTY_BODY_SCHEMA_ID	constant	pub		The schema id of a proof-only input's body: an object schema with no property (ADR 0004 section 13).
+sym	crates/pipeline/src/derivations/roles.rs	ISSUE_SCHEMA_ID	constant	pub		The schema id of one item of the `schemaInvalid` role's `issues`: `{ in, pointer, rule }`.
+sym	crates/pipeline/src/derivations/roles.rs	IssueLocation	enum	pub		Where an issue of the `schemaInvalid` role sits in the request (ADR 0006 section 6).
+sym	crates/pipeline/src/derivations/roles.rs	IssueLocation.ALL	constant	pub		The values of an issue's `in`, in the order of ADR 0006 section 6.
+sym	crates/pipeline/src/derivations/roles.rs	IssueLocation.as_str	method	pub		The value as the IR writes it.
+sym	crates/pipeline/src/derivations/roles.rs	IssueMember	struct	pub		One member of an issue of the `schemaInvalid` role.
+sym	crates/pipeline/src/derivations/roles.rs	MAX_SAFE_INTEGER	constant	private		The largest integer a JSON number holds exactly: the bound a Retry-After header value must fit (ir.error.retry-header).
+sym	crates/pipeline/src/derivations/roles.rs	RoleDatum	struct	pub		One datum the boundary produces for a role.
+sym	crates/pipeline/src/derivations/roles.rs	build_roles	function	private		
+sym	crates/pipeline/src/derivations/roles.rs	count	function	private		
+sym	crates/pipeline/src/derivations/roles.rs	datum	function	private	11	
+sym	crates/pipeline/src/derivations/roles.rs	derivation_datum_always	function	pub		Whether a datum has a value wherever its role answers (ADR 0006 section 6, the Data column).
+sym	crates/pipeline/src/derivations/roles.rs	derivation_issue_members	function	pub		The members of one issue, in the order of ADR 0006 section 6.
+sym	crates/pipeline/src/derivations/roles.rs	derivation_param_of_datum	function	pub		The param a datum fills by name: `rateLimited`'s delay fills the param `conventions.rateLimit` names.
+sym	crates/pipeline/src/derivations/roles.rs	derivation_params_schema_id	function	pub		The ADR 0007 params schema id of an error code: `api.rate_limited` gives `ApiRateLimitedParams`.
+sym	crates/pipeline/src/derivations/roles.rs	derivation_role_of	function	pub		The role of a name, with its default code.
+sym	crates/pipeline/src/derivations/roles.rs	derivation_roles	function	pub		Every role of ADR 0006 section 6, in the ADR's order.
+sym	crates/pipeline/src/derivations/roles.rs	fills_rate_limit_param	function	private		`rateLimited`'s conditional datum, the delay, fills the param `conventions.rateLimit` names wherever it names one.
+sym	crates/pipeline/src/derivations/roles.rs	issues_array	function	private		
+sym	crates/pipeline/src/derivations/roles.rs	leading_roles	function	private		
+sym	crates/pipeline/src/derivations/roles.rs	location	function	private	2	`in` as a closed set: a string matching one location.
+sym	crates/pipeline/src/derivations/roles.rs	retry_after_count	function	private		
+sym	crates/pipeline/src/derivations/roles.rs	role	function	private	13	
+sym	crates/pipeline/src/derivations/roles.rs	scalar	function	private		
+sym	crates/pipeline/src/derivations/roles.rs	text	function	private		
+sym	crates/pipeline/src/derivations/roles.rs	trailing_roles	function	private		
+file	crates/pipeline/src/derivations/table.rs	The derivation table of ADR 0006 section 5: every derivation id, what triggers it, what it derives, the roles its codes answer and the ha...
+sym	crates/pipeline/src/derivations/table.rs	DERIVATION_TABLE	variable	pub		Every row of ADR 0006 section 5, in the ADR's order.
+sym	crates/pipeline/src/derivations/table.rs	DerivationRoles	enum	pub		The roles a derivation answers: role names, the codes the declaration itself names, or none.
+sym	crates/pipeline/src/derivations/table.rs	DerivationRow	struct	pub		One row of ADR 0006 section 5.
+sym	crates/pipeline/src/derivations/table.rs	PACK_DERIVATION_ROW	constant	pub		The id pattern of a pack derivation entry (ADR 0008): `pack.<pack>.<entry>`.
+sym	crates/pipeline/src/derivations/table.rs	PACK_ENTRY_PREFIX	constant	private		
+sym	crates/pipeline/src/derivations/table.rs	derivation_row_of	function	pub		The row of a derivation id; a pack entry id resolves to the `pack.<pack>.<entry>` row.
+sym	crates/pipeline/src/derivations/table.rs	is_derivation_id	function	pub		True for a derivation id of the table, or a pack entry id `pack.<pack>.<entry>`.
+sym	crates/pipeline/src/derivations/table.rs	is_pack_entry	function	private	3	A pack entry id: `pack.` then a pack name and an entry name, neither empty.
+sym	crates/pipeline/src/derivations/table.rs	row	function	private	3	

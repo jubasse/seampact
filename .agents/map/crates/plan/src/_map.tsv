@@ -1,0 +1,218 @@
+dir	crates/plan/src		The language-neutral half of every generator family.
+sub	crates/plan/src/bodies	
+sub	crates/plan/src/client	
+sub	crates/plan/src/headers	
+sub	crates/plan/src/paging	
+sub	crates/plan/src/queries	
+sub	crates/plan/src/routes	
+sub	crates/plan/src/server_forms	
+sub	crates/plan/src/target_options	
+sub	crates/plan/src/validators	
+file	crates/plan/src/bodies.rs	The success bodies a server writes around a handler's payload: the IR templates as the boundary runtime renders them, and the format enve...
+sym	crates/plan/src/bodies.rs	runtime_template	module	private		
+sym	crates/plan/src/bodies.rs	success_envelope	module	private		
+file	crates/plan/src/boundary_answers.rs	The responses a generated boundary answers itself, and the media type of a JSON body.
+sym	crates/plan/src/boundary_answers.rs	JSON_MEDIA_TYPE	constant	pub		The media type of a JSON request or response body.
+sym	crates/plan/src/boundary_answers.rs	is_answered_by_boundary	function	pub		Whether the boundary answers `response` itself rather than the handler: the 304 that `cache.etag` derives.
+file	crates/plan/src/client.rs	The fetch client's reading of the contract (ADR 0021): what the generated client tells its runtime about each operation, and where it fin...
+sym	crates/plan/src/client.rs	ErrorPlan	struct	pub	2	A declared error the client recognises by its code.
+sym	crates/plan/src/client.rs	FactSource	enum	pub	2	Where the client finds a page fact.
+sym	crates/plan/src/client.rs	FactValue	enum	pub	2	The kind of value a page fact holds.
+sym	crates/plan/src/client.rs	FactValue.as_str	method	pub	4	The kind as the client runtime names it.
+sym	crates/plan/src/client.rs	OperationPlan	struct	pub	4	What the generated client tells its runtime about one operation; the runtime's `OperationPlan` type checks the generated value.
+sym	crates/plan/src/client.rs	PageFact	struct	pub	2	One fact of a page, named after its response role (ADR 0002 section 14).
+sym	crates/plan/src/client.rs	PayloadShape	enum	pub	2	The response shapes whose body carries a payload.
+sym	crates/plan/src/client.rs	PayloadShape.as_str	method	pub	3	The shape as the IR and the client runtime write it.
+sym	crates/plan/src/client.rs	PlannedOperation	struct	pub		One operation's plan, with what the client's method type needs beside it.
+sym	crates/plan/src/client.rs	QueryParamPlan	struct	pub	2	A query param the client sends.
+sym	crates/plan/src/client.rs	QueryParamWire	enum	pub	2	How a query value goes on the wire, in `style: form`.
+sym	crates/plan/src/client.rs	QueryParamWire.as_str	method	pub		The form as the client runtime names it: `text`, `number`, `list` or `repeatedList`.
+sym	crates/plan/src/client.rs	RequestHeaderPlan	struct	pub	2	A header param of the request.
+sym	crates/plan/src/client.rs	SuccessPlan	enum	pub	2	How the client reads one success response.
+sym	crates/plan/src/client.rs	operation_plan	module	private		
+sym	crates/plan/src/client.rs	success_plan	module	private		
+sym	crates/plan/src/client.rs	success_reader	module	private		
+sym	crates/plan/src/client.rs	wire_format	module	private		
+file	crates/plan/src/client_filled_headers.rs	The request headers a generated client fills on its own.
+sym	crates/plan/src/client_filled_headers.rs	ClientFilledHeaders	struct	pub		The headers the client fills for one operation, and whether its method needs a timeout from the caller.
+sym	crates/plan/src/client_filled_headers.rs	FilledIdempotency	struct	pub		The idempotency header pair of a derived policy.
+sym	crates/plan/src/client_filled_headers.rs	client_filled_headers_of	function	pub		The headers the client fills for `operation`.
+file	crates/plan/src/collected.rs	A plan returned with the refusals found while building it.
+sym	crates/plan/src/collected.rs	Collected	struct	pub		A plan and the refusals found while building it, for a target that adds refusals of its own before it decides; a plan with a refusal is n...
+sym	crates/plan/src/collected.rs	refusal_gate	function	pub		The plan when nothing is refused, else every refusal.
+file	crates/plan/src/headers.rs	The headers a server plans from the IR: an operation's identity headers, the header params an idempotency fingerprint digests and the res...
+sym	crates/plan/src/headers.rs	deprecation_semantic	module	pub(crate)		
+sym	crates/plan/src/headers.rs	fingerprint_headers	module	private		
+sym	crates/plan/src/headers.rs	header_dates	module	pub(crate)		
+sym	crates/plan/src/headers.rs	identity_headers	module	private		
+sym	crates/plan/src/headers.rs	response_headers	module	private		
+sym	crates/plan/src/headers.rs	same_origin	module	pub(crate)		
+file	crates/plan/src/inconsistent_ir.rs	The IR-consistency faults several families refuse, each with one code and one message.
+sym	crates/plan/src/inconsistent_ir.rs	refuse_duplicate_headers	function	pub		The refusals of the headers whose names repeat an earlier one without regard to case, each at its `name` below `location`, the headers list.
+sym	crates/plan/src/inconsistent_ir.rs	refuse_page_without_paging_style	function	pub		The refusal of a page response whose operation names no paging style the IR declares, at the response.
+sym	crates/plan/src/inconsistent_ir.rs	refuse_response_without_body	function	pub		The refusal of a response whose `shape` needs a body and has none, at the response.
+sym	crates/plan/src/inconsistent_ir.rs	refuse_undeclared_enum	function	pub		The refusal of a reference to an enum the IR does not declare, at the reference.
+sym	crates/plan/src/inconsistent_ir.rs	refuse_undeclared_error_code	function	pub		The refusal of an operation error whose code is not in the errors registry, at the code.
+sym	crates/plan/src/inconsistent_ir.rs	refuse_undeclared_schema	function	pub		The refusal of a reference to a schema the IR does not declare, at the reference.
+file	crates/plan/src/lib.rs	The language-neutral half of every generator family.
+sym	crates/plan/src/lib.rs	bodies	module	pub		
+sym	crates/plan/src/lib.rs	boundary_answers	module	private		
+sym	crates/plan/src/lib.rs	client	module	pub		
+sym	crates/plan/src/lib.rs	client_filled_headers	module	private		
+sym	crates/plan/src/lib.rs	collected	module	private		
+sym	crates/plan/src/lib.rs	headers	module	pub		
+sym	crates/plan/src/lib.rs	inconsistent_ir	module	private		
+sym	crates/plan/src/lib.rs	mounted_base_paths	module	private		
+sym	crates/plan/src/lib.rs	not_generated_forms	module	private		
+sym	crates/plan/src/lib.rs	paging	module	pub		
+sym	crates/plan/src/lib.rs	queries	module	pub		
+sym	crates/plan/src/lib.rs	query_list_wire	module	private		
+sym	crates/plan/src/lib.rs	refusal_code	module	pub		
+sym	crates/plan/src/lib.rs	routes	module	pub		
+sym	crates/plan/src/lib.rs	schema_direction	module	private		
+sym	crates/plan/src/lib.rs	server_forms	module	pub		
+sym	crates/plan/src/lib.rs	target_options	module	pub		
+sym	crates/plan/src/lib.rs	type_script_identifier	module	private		
+sym	crates/plan/src/lib.rs	validators	module	pub		
+file	crates/plan/src/mounted_base_paths.rs	The base paths a server serves an api under.
+sym	crates/plan/src/mounted_base_paths.rs	mounted_base_paths	function	pub		The api's mounted base paths, in surface order, each once; an api without a prefix or mount gives `""`.
+file	crates/plan/src/not_generated_forms.rs	The wire forms the fetch client and the Node servers both refuse by name, so one form gets one code and message.
+sym	crates/plan/src/not_generated_forms.rs	NOT_GENERATED_SHAPES	constant	private		A file download and a redirect bypass the format (ADR 0004 section 8); no generated code answers either yet.
+sym	crates/plan/src/not_generated_forms.rs	refuse_brackets_query_list	function	pub		The refusal of a query list sent as `name[]`, at the query param's wire.
+sym	crates/plan/src/not_generated_forms.rs	refuse_response_shape	function	pub		The refusal of a response shape the target does not serve: by name when known, else as an unknown value.
+file	crates/plan/src/paging.rs	A list's paging style as the boundary runtime renders it (its `PagingEntry`, ADR 0002 section 14).
+sym	crates/plan/src/paging.rs	PageLink	struct	pub	2	A `Link` relation a paging style writes, from a URL role.
+sym	crates/plan/src/paging.rs	PagingEntry	struct	pub	2	The paging entry of a paged list whose style the boundary renders.
+sym	crates/plan/src/paging.rs	page_body	module	private		
+sym	crates/plan/src/paging.rs	paging_entry	module	private		
+sym	crates/plan/src/paging.rs	template_slots	module	private		
+file	crates/plan/src/queries.rs	The framework-neutral query plan of one api (ADR 0021 "The shared query plan and front runtime"): per operation its form, the names of it...
+sym	crates/plan/src/queries.rs	InfiniteQueryNames	struct	pub	2	The names of an operation's infinite query.
+sym	crates/plan/src/queries.rs	PlannedQueries	struct	pub		A query plan with the warnings found while building it: each paged query that keeps only its plain query (`paging.infinite.skipped`), in ...
+sym	crates/plan/src/queries.rs	QueryForm	enum	pub		How an operation is read: a `safe` operation through a query, any other through a mutation.
+sym	crates/plan/src/queries.rs	QueryNames	struct	pub		The names one operation adds to the factory's result and to `keys`.
+sym	crates/plan/src/queries.rs	QueryOperation	struct	pub		One operation of the query plan.
+sym	crates/plan/src/queries.rs	QueryPlan	struct	pub		The query plan of one api.
+sym	crates/plan/src/queries.rs	next_page_rule	module	private		
+sym	crates/plan/src/queries.rs	query_plan	module	private		
+file	crates/plan/src/query_list_wire.rs	How a query list goes on the wire.
+sym	crates/plan/src/query_list_wire.rs	QueryListWire	enum	pub		The wire form of a query list.
+sym	crates/plan/src/query_list_wire.rs	QueryListWire.as_str	method	pub		The form as the TypeScript names it.
+sym	crates/plan/src/query_list_wire.rs	query_list_wire_of	function	pub		The wire form of a query list sent as `wire` says.
+file	crates/plan/src/refusal_code.rs	The literal refusal codes the plan functions answer, one `const` each, and their list.
+sym	crates/plan/src/refusal_code.rs	ALL	constant	pub		Every literal code of the plan, in declaration order: the list each family's metadata names among its `shared` lists.
+sym	crates/plan/src/refusal_code.rs	BUCKET_UNDECLARED	constant	pub		A throttle bucket a rule requirement names that the IR does not declare.
+sym	crates/plan/src/refusal_code.rs	CONCURRENCY_ETAG_FIELD	constant	pub		An `ETag` derived from a resource whose `If-Match` writes compare different fields.
+sym	crates/plan/src/refusal_code.rs	ENUM_REF_UNRESOLVED	constant	pub		A reference to an enum the IR does not declare.
+sym	crates/plan/src/refusal_code.rs	ENUM_UNDECLARED	constant	pub		An enum a native server target meets in the IR but the IR does not declare.
+sym	crates/plan/src/refusal_code.rs	ERROR_CODE_UNDECLARED	constant	pub		An operation error whose code is not in the errors registry.
+sym	crates/plan/src/refusal_code.rs	ERROR_ISSUE_MEMBER_UNFILLED	constant	pub		A `schemaInvalid` role binding that reads an issue member (`field`, `message`) the target does not fill.
+sym	crates/plan/src/refusal_code.rs	FORMAT_SELF_MEMBER_ROUTE	constant	pub		A format that writes a member URL (`$itemSelf`, or `$self` on an item) for an operation whose resource has no member route to build it from.
+sym	crates/plan/src/refusal_code.rs	FORMAT_SUCCESS_SHAPE	constant	pub		A response whose shape has no success shape in its format.
+sym	crates/plan/src/refusal_code.rs	FORMAT_UNDECLARED	constant	pub		A format a native server target meets in the IR but the IR does not declare.
+sym	crates/plan/src/refusal_code.rs	FORMAT_UNRESOLVED	constant	pub		An operation whose format is not declared.
+sym	crates/plan/src/refusal_code.rs	HEADER_NAME_DUPLICATE	constant	pub		Two headers of one operation whose names differ only by case.
+sym	crates/plan/src/refusal_code.rs	IDENTITY_UNDECLARED	constant	pub		An identity the access of an operation names that the IR does not declare.
+sym	crates/plan/src/refusal_code.rs	IR_DEPRECATION_HEADERS	constant	pub		A deprecation, sunset or successor link header whose operation lacks the deprecation member it is written from.
+sym	crates/plan/src/refusal_code.rs	IR_DEPRECATION_SINCE	constant	pub		A deprecation or sunset header whose date is not a calendar date.
+sym	crates/plan/src/refusal_code.rs	IR_DEPRECATION_SUCCESSOR	constant	pub		A successor link header to an operation the api does not declare.
+sym	crates/plan/src/refusal_code.rs	LINK_CLIENT_OPERATION_MISSING	constant	pub		The client link has no method for an operation the query plan reads.
+sym	crates/plan/src/refusal_code.rs	LINK_TYPES_OPERATION_MISSING	constant	pub		The types link has no types for an operation; the node server and fetch client libraries both read it.
+sym	crates/plan/src/refusal_code.rs	MULTIPLE_OF_INVALID	constant	pub		A `multipleOf` step on a native server target's member that is not a nonzero step on an integer.
+sym	crates/plan/src/refusal_code.rs	NAMES_COLLISION	constant	pub		A generated name that another member of the same scope already has.
+sym	crates/plan/src/refusal_code.rs	OPTIONS_BODY_VALIDATION_INVALID	constant	pub		The `bodyValidation` option is not a boolean.
+sym	crates/plan/src/refusal_code.rs	OPTIONS_CATCH_ALL_INVALID	constant	pub		The `catchAll` option is not a boolean.
+sym	crates/plan/src/refusal_code.rs	OPTIONS_FRAMEWORK_ETAG_INVALID	constant	pub		The `frameworkEtag` option is not one of the modes.
+sym	crates/plan/src/refusal_code.rs	OPTIONS_RESPONSES_INVALID	constant	pub		The `responses` option is not one of the modes.
+sym	crates/plan/src/refusal_code.rs	OPTIONS_RULES_INVALID	constant	pub		The `rules` option is not one of the rule modes.
+sym	crates/plan/src/refusal_code.rs	PAGING_DEFAULT_LIMIT_MISSING	constant	pub		A page or offset list without a default limit.
+sym	crates/plan/src/refusal_code.rs	PAGING_INFINITE_SKIPPED	constant	pub		A paged query whose style gives no next page keeps its plain query: a warning, not a refusal.
+sym	crates/plan/src/refusal_code.rs	PAGING_RESPONSE_META_UNPLACED	constant	pub		A paging style's `meta` members with no `$meta` slot in the page body to join.
+sym	crates/plan/src/refusal_code.rs	PAGING_STYLE_UNRESOLVED	constant	pub		A paged list whose paging style is not declared.
+sym	crates/plan/src/refusal_code.rs	PATH_PARAM_MISSING	constant	pub		A path placeholder that names no path parameter of its operation.
+sym	crates/plan/src/refusal_code.rs	QUERY_WIRE_MISSING	constant	pub		A query param with no wire form.
+sym	crates/plan/src/refusal_code.rs	RESPONSE_BODY_MISSING	constant	pub		A response with a shape that needs a body and has none.
+sym	crates/plan/src/refusal_code.rs	RESPONSE_PAGE_STYLE_MISSING	constant	pub		A page response whose operation has no paging style.
+sym	crates/plan/src/refusal_code.rs	SCALAR_BOUND_MISPLACED	constant	pub		A numeric bound on a scalar that is neither an integer nor a number.
+sym	crates/plan/src/refusal_code.rs	SCALAR_LENGTH_MISPLACED	constant	pub		A `minLength` or `maxLength` on a scalar that is not a string.
+sym	crates/plan/src/refusal_code.rs	SCALAR_MULTIPLE_OF_MISPLACED	constant	pub		A `multipleOf` step on a scalar that is not an integer.
+sym	crates/plan/src/refusal_code.rs	SCALAR_MULTIPLE_OF_NOT_POSITIVE	constant	pub		A `multipleOf` step that is not a decimal above zero.
+sym	crates/plan/src/refusal_code.rs	SCALAR_PATTERN_MISPLACED	constant	pub		A `pattern` on a scalar that is not a string.
+sym	crates/plan/src/refusal_code.rs	SCHEMA_DIRECTION_MISSING	constant	pub		A schema reference in a direction the schema's `directions` do not list.
+sym	crates/plan/src/refusal_code.rs	SCHEMA_REF_UNRESOLVED	constant	pub		A reference to a schema the IR does not declare.
+sym	crates/plan/src/refusal_code.rs	SCHEMA_UNDECLARED	constant	pub		A schema a native server target meets in the IR but the IR does not declare.
+sym	crates/plan/src/refusal_code.rs	SUCCESS_ITEMS_COUNT	constant	pub		A page body that writes `$items` other than once.
+sym	crates/plan/src/refusal_code.rs	SUCCESS_PAYLOAD_COUNT	constant	pub		A success body that writes `$payload` other than once.
+sym	crates/plan/src/refusal_code.rs	WIRE_NAME_PROTO_UNSUPPORTED	constant	pub		A wire name `__proto__`, which a generated object literal cannot hold as a plain key.
+file	crates/plan/src/routes.rs	The routes: their order, and the path segments a router cannot read as the contract writes them.
+sym	crates/plan/src/routes.rs	RefusedSegment	enum	pub	2	A kind of path segment a router reads as syntax, refused by name until a form is proven.
+sym	crates/plan/src/routes.rs	RouterSyntax	struct	pub	2	What a framework's router cannot read in a contract path, as its framework row writes it.
+sym	crates/plan/src/routes.rs	path_placeholder	module	private		
+sym	crates/plan/src/routes.rs	path_segment_refusals	module	private		
+sym	crates/plan/src/routes.rs	route_order	module	private		
+file	crates/plan/src/schema_direction.rs	The two directions a schema is read in.
+sym	crates/plan/src/schema_direction.rs	SchemaDirection	enum	pub		A direction of a schema a target knows: `input` for what a server reads, `output` for what it writes.
+sym	crates/plan/src/schema_direction.rs	SchemaDirection.as_str	method	pub		The direction as the IR writes it in a schema's `directions`.
+file	crates/plan/src/server_forms.rs	The planning every PHP, Python and Java server target shares, ported once from the PHP family: the forms an entry keeps, the forms a targ...
+sym	crates/plan/src/server_forms.rs	access_kind	module	private		
+sym	crates/plan/src/server_forms.rs	handler_forms	module	private		
+sym	crates/plan/src/server_forms.rs	hook_artefact_refusals	module	private		
+sym	crates/plan/src/server_forms.rs	integer_step	module	private		
+sym	crates/plan/src/server_forms.rs	kept_forms	module	private		
+sym	crates/plan/src/server_forms.rs	member_route	module	private		
+sym	crates/plan/src/server_forms.rs	pending_form	module	private		
+sym	crates/plan/src/server_forms.rs	reader	module	private		
+sym	crates/plan/src/server_forms.rs	redacted_members	module	private		
+sym	crates/plan/src/server_forms.rs	refusals	module	private		
+sym	crates/plan/src/server_forms.rs	response_header_entries	module	private		
+sym	crates/plan/src/server_forms.rs	restricted_sort_keys	module	private		
+sym	crates/plan/src/server_forms.rs	route_helpers	module	private		
+sym	crates/plan/src/server_forms.rs	route_placeholder	module	private		
+sym	crates/plan/src/server_forms.rs	template_slots	module	private		
+file	crates/plan/src/target_options.rs	The target options several targets take (ADR 0016 "Target options"), as typed values.
+sym	crates/plan/src/target_options.rs	COMPRESSION_OFF	constant	private		
+sym	crates/plan/src/target_options.rs	CompressionOption	enum	pub		Whether a target whose placement compresses its own replies compresses a body, written `off` or `{ thresholdBytes: <whole number> }`; the...
+sym	crates/plan/src/target_options.rs	CompressionOption.default	method	public	7	
+sym	crates/plan/src/target_options.rs	CompressionOption.deserialize	method	public		
+sym	crates/plan/src/target_options.rs	CompressionOptionVisitor	struct	private	2	
+sym	crates/plan/src/target_options.rs	CompressionOptionVisitor.Value	typedef	public		
+sym	crates/plan/src/target_options.rs	CompressionOptionVisitor.expecting	method	public		
+sym	crates/plan/src/target_options.rs	CompressionOptionVisitor.visit_map	method	public		
+sym	crates/plan/src/target_options.rs	CompressionOptionVisitor.visit_str	method	public		
+sym	crates/plan/src/target_options.rs	CompressionThreshold	struct	private	2	The object form of `compression`: its one member.
+sym	crates/plan/src/target_options.rs	DEFAULT_COMPRESSION_THRESHOLD_BYTES	constant	pub		The threshold a body is compressed from when the entry leaves `compression` out.
+sym	crates/plan/src/target_options.rs	FrameworkEtagMode	enum	pub		What happens to an `ETag` the framework adds to a reply.
+sym	crates/plan/src/target_options.rs	FrameworkEtagMode.as_str	method	pub	2	The mode as the options and the generated settings write it.
+sym	crates/plan/src/target_options.rs	FrontErrors	enum	pub		How a front target's queries answer a declared error (`errors`): thrown into the query library's error state, or the whole result returne...
+sym	crates/plan/src/target_options.rs	FrontErrors.VALUES	constant	pub		The words of the option with their values, the default first.
+sym	crates/plan/src/target_options.rs	FrontErrors.as_str	method	pub	4	The value as the options write it.
+sym	crates/plan/src/target_options.rs	InfiniteMode	enum	pub		Whether a front target plans an infinite query for each paged query whose style allows one (`infinite`).
+sym	crates/plan/src/target_options.rs	InfiniteMode.VALUES	constant	pub	4	The words of the option with their values, the default first.
+sym	crates/plan/src/target_options.rs	InfiniteMode.as_str	method	pub	7	The value as the options write it.
+sym	crates/plan/src/target_options.rs	InvalidateMode	enum	pub		What a front target's mutation invalidates (`invalidate`).
+sym	crates/plan/src/target_options.rs	InvalidateMode.VALUES	constant	pub	2	The words of the option with their values, the default first.
+sym	crates/plan/src/target_options.rs	InvalidateMode.as_str	method	pub	5	The value as the options write it.
+sym	crates/plan/src/target_options.rs	ResponsesMode	enum	pub		What a reply outside the contract does: `strict` refuses it, `warn` sends it and warns.
+sym	crates/plan/src/target_options.rs	ResponsesMode.as_str	method	pub		The mode as the options and the generated settings write it.
+sym	crates/plan/src/target_options.rs	RulesMode	enum	pub		Whose value rules the generated validation uses: `native` renders the framework's or the validator library's own rule wherever it has one...
+sym	crates/plan/src/target_options.rs	RulesMode.as_str	method	pub	3	The mode as the option writes it.
+sym	crates/plan/src/target_options.rs	StaleTimeMode	enum	pub		How long a front target's query stays fresh (`staleTime`).
+sym	crates/plan/src/target_options.rs	StaleTimeMode.VALUES	constant	pub	3	The words of the option with their values, the default first.
+sym	crates/plan/src/target_options.rs	StaleTimeMode.as_str	method	pub	6	The value as the options write it.
+sym	crates/plan/src/target_options.rs	enumerated_option	module	private		
+sym	crates/plan/src/target_options.rs	flag_option	module	private		
+sym	crates/plan/src/target_options.rs	indent_option	module	private		
+sym	crates/plan/src/target_options.rs	whole_threshold	function	private	2	
+file	crates/plan/src/type_script_identifier.rs	The TypeScript identifier of a derived type name, and the internal failure of a naming error.
+sym	crates/plan/src/type_script_identifier.rs	internal_naming_error	function	pub	2	The internal failure of a naming error.
+sym	crates/plan/src/type_script_identifier.rs	type_script_identifier	function	pub		The TypeScript identifier of a derived type name.
+file	crates/plan/src/validators.rs	The validation rules: what every validator library checks, whatever its syntax.
+sym	crates/plan/src/validators.rs	integer_step	module	pub(crate)		
+sym	crates/plan/src/validators.rs	layout	module	private		
+sym	crates/plan/src/validators.rs	operation_input_plan	module	private		
+sym	crates/plan/src/validators.rs	prototype_wire_name	module	private		
+sym	crates/plan/src/validators.rs	scalar_plan	module	private		
+sym	crates/plan/src/validators.rs	schema_plan	module	private		
+sym	crates/plan/src/validators.rs	type_plan	module	private		
+sym	crates/plan/src/validators.rs	validators_plan	module	private		
+sym	crates/plan/src/validators.rs	wire_name_check	module	private		

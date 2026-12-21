@@ -1,0 +1,5 @@
+dir	scripts/consumers/targets/symfony/public		
+file	scripts/consumers/targets/symfony/public/index.php	
+sym	scripts/consumers/targets/symfony/public/index.php	kernel	variable	public	-	
+sym	scripts/consumers/targets/symfony/public/index.php	request	variable	public	-	
+sym	scripts/consumers/targets/symfony/public/index.php	response	variable	public	-	

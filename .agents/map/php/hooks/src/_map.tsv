@@ -1,0 +1,122 @@
+dir	php/hooks/src		
+sub	php/hooks/src/AuthenticateResult	
+sub	php/hooks/src/Decision	
+sub	php/hooks/src/IdempotencyBegin	
+sub	php/hooks/src/Purpose	
+sub	php/hooks/src/RequirementRequest	
+sub	php/hooks/src/ResolveScopeRequest	
+sub	php/hooks/src/ScopeIdSource	
+sub	php/hooks/src/ScopeResolution	
+sub	php/hooks/src/StoredResponse	
+file	php/hooks/src/AuthenticateHook.php	
+sym	php/hooks/src/AuthenticateHook.php	AuthenticateHook	interface	public		Authenticates the requests of one identity.
+sym	php/hooks/src/AuthenticateHook.php	AuthenticateHook.authenticate	method	public		
+file	php/hooks/src/AuthenticateRequest.php	
+sym	php/hooks/src/AuthenticateRequest.php	AuthenticateRequest	interface	public		What the authenticate hook of one identity receives; the generated request class narrows each member.
+sym	php/hooks/src/AuthenticateRequest.php	AuthenticateRequest.credentials	method	public	2	The credentials found in the locations the identity's schemes declare for this request.
+sym	php/hooks/src/AuthenticateRequest.php	AuthenticateRequest.csrfToken	method	public		The CSRF companion value, on a write authenticated by a cookie scheme that declares `csrf`.
+sym	php/hooks/src/AuthenticateRequest.php	AuthenticateRequest.extensions	method	public		The operation's extension values.
+sym	php/hooks/src/AuthenticateRequest.php	AuthenticateRequest.identity	method	public	3	The identity name.
+sym	php/hooks/src/AuthenticateRequest.php	AuthenticateRequest.operation	method	public	2	The operation the hook is called for.
+sym	php/hooks/src/AuthenticateRequest.php	AuthenticateRequest.request	method	public	4	A read-only view of the request.
+sym	php/hooks/src/AuthenticateRequest.php	AuthenticateRequest.signature	method	public		Present for a signed identity.
+file	php/hooks/src/AuthenticateResult.php	
+sym	php/hooks/src/AuthenticateResult.php	AuthenticateResult	interface	public	2	The principal, or a denial naming one of the identity's declared codes; only the classes under AuthenticateResult implement it.
+file	php/hooks/src/DecideHook.php	
+sym	php/hooks/src/DecideHook.php	DecideHook	interface	public		Decides one right or rule.
+sym	php/hooks/src/DecideHook.php	DecideHook.decide	method	public		
+file	php/hooks/src/Decision.php	
+sym	php/hooks/src/Decision.php	Decision	interface	public	2	Allow, or a denial naming one of the requirement's declared codes; only the classes under Decision implement it.
+file	php/hooks/src/ErrorCodeWithParams.php	
+sym	php/hooks/src/ErrorCodeWithParams.php	ErrorCodeWithParams	interface	public		A declared error code and its typed params, the only thing a hook may deny with.
+sym	php/hooks/src/ErrorCodeWithParams.php	ErrorCodeWithParams.code	method	public	3	The declared code.
+sym	php/hooks/src/ErrorCodeWithParams.php	ErrorCodeWithParams.params	method	public	3	The code's params, null for a code that declares none.
+file	php/hooks/src/Field.php	
+sym	php/hooks/src/Field.php	Field	class	public		A property that is both optional and nullable (ADR 0003 section 5): absent, null, or a value, three distinct states, so `{}` and `{"publi...
+sym	php/hooks/src/Field.php	Field.__construct	method	private		
+sym	php/hooks/src/Field.php	Field.absent	method	public	3	The property is not in the payload.
+sym	php/hooks/src/Field.php	Field.isAbsent	method	public		
+sym	php/hooks/src/Field.php	Field.isNull	method	public		
+sym	php/hooks/src/Field.php	Field.isPresent	method	public		
+sym	php/hooks/src/Field.php	Field.of	method	public		The property holds a value; a null value is refused, since ofNull() says it.
+sym	php/hooks/src/Field.php	Field.ofNull	method	public		The property is in the payload as null.
+sym	php/hooks/src/Field.php	Field.value	method	public	5	The value, when present.
+file	php/hooks/src/FieldDirection.php	
+file	php/hooks/src/IdempotencyBegin.php	
+sym	php/hooks/src/IdempotencyBegin.php	IdempotencyBegin	interface	public	2	What the store answers when an idempotent write begins; only the classes under IdempotencyBegin implement it.
+file	php/hooks/src/IdempotencyClaim.php	
+sym	php/hooks/src/IdempotencyClaim.php	IdempotencyClaim	class	public		What the boundary claims before an idempotent write runs: the key, the request fingerprint and the key's lifetime.
+sym	php/hooks/src/IdempotencyClaim.php	IdempotencyClaim.__construct	method	public		
+file	php/hooks/src/IdempotencyStore.php	
+sym	php/hooks/src/IdempotencyStore.php	IdempotencyStore	interface	public		Where the boundary keeps idempotency keys and the responses to replay; the application provides it.
+sym	php/hooks/src/IdempotencyStore.php	IdempotencyStore.abandon	method	public		Releases the key of a write that failed, so a retry runs again.
+sym	php/hooks/src/IdempotencyStore.php	IdempotencyStore.begin	method	public		Claims the key, or says why the write does not run.
+sym	php/hooks/src/IdempotencyStore.php	IdempotencyStore.complete	method	public		Stores the response of the write that claimed the key.
+file	php/hooks/src/OperationRef.php	
+sym	php/hooks/src/OperationRef.php	OperationRef	class	public		The operation a hook is called for: its api and its operation id.
+sym	php/hooks/src/OperationRef.php	OperationRef.__construct	method	public		
+file	php/hooks/src/Purpose.php	
+sym	php/hooks/src/Purpose.php	Purpose	interface	public	2	Why the boundary asks: the route, a field, or a sort key; only the classes under Purpose implement it.
+file	php/hooks/src/Redaction.php	
+sym	php/hooks/src/Redaction.php	Redaction	class	public		What a debug dump prints in place of a value that may carry a secret, so a logged object never leaks it.
+sym	php/hooks/src/Redaction.php	Redaction.__construct	method	private		
+file	php/hooks/src/RequestView.php	
+sym	php/hooks/src/RequestView.php	RequestView	class	public		A read-only view of the request a hook is called for; its headers never reach a debug dump.
+sym	php/hooks/src/RequestView.php	RequestView.__construct	method	public		
+sym	php/hooks/src/RequestView.php	RequestView.__debugInfo	method	public		
+file	php/hooks/src/RequirementKind.php	
+file	php/hooks/src/RequirementRequest.php	
+sym	php/hooks/src/RequirementRequest.php	RequirementRequest	interface	public	2	What the decide hook receives for one right or rule; the generated request class narrows each member.
+sym	php/hooks/src/RequirementRequest.php	RequirementRequest.bucket	method	public		Present for a throttle rule.
+sym	php/hooks/src/RequirementRequest.php	RequirementRequest.extensions	method	public		The extension values of the right or rule and of the operation.
+sym	php/hooks/src/RequirementRequest.php	RequirementRequest.kind	method	public		Whether the requirement is a right or a rule.
+sym	php/hooks/src/RequirementRequest.php	RequirementRequest.name	method	public	2	The right's or rule's name.
+sym	php/hooks/src/RequirementRequest.php	RequirementRequest.operation	method	public	2	The operation the hook is called for.
+sym	php/hooks/src/RequirementRequest.php	RequirementRequest.params	method	public	2	The params declared at the use site, an instance of the right's or rule's generated params class; null when it declares none.
+sym	php/hooks/src/RequirementRequest.php	RequirementRequest.principal	method	public		Null for an anonymous caller on a public or optional-auth route.
+sym	php/hooks/src/RequirementRequest.php	RequirementRequest.proof	method	public	2	The rule's proof, when the rule declares one.
+sym	php/hooks/src/RequirementRequest.php	RequirementRequest.purpose	method	public		Why the boundary asks.
+sym	php/hooks/src/RequirementRequest.php	RequirementRequest.request	method	public	3	A read-only view of the request.
+sym	php/hooks/src/RequirementRequest.php	RequirementRequest.scopes	method	public	2	
+sym	php/hooks/src/RequirementRequest.php	RequirementRequest.subject	method	public	2	Present when the right has a subject.
+file	php/hooks/src/ResolveScopeHook.php	
+sym	php/hooks/src/ResolveScopeHook.php	ResolveScopeHook	interface	public		Resolves one scope.
+sym	php/hooks/src/ResolveScopeHook.php	ResolveScopeHook.resolveScope	method	public		
+file	php/hooks/src/ResolveScopeRequest.php	
+sym	php/hooks/src/ResolveScopeRequest.php	ResolveScopeRequest	interface	public	2	What the resolve-scope hook receives for one scope; the generated request class narrows each member.
+sym	php/hooks/src/ResolveScopeRequest.php	ResolveScopeRequest.extensions	method	public		The extension values of the scope and of the operation.
+sym	php/hooks/src/ResolveScopeRequest.php	ResolveScopeRequest.outerScopes	method	public		
+sym	php/hooks/src/ResolveScopeRequest.php	ResolveScopeRequest.principal	method	public		Null for an anonymous caller on a public or optional-auth route.
+sym	php/hooks/src/ResolveScopeRequest.php	ResolveScopeRequest.scope	method	public	3	The scope's name.
+sym	php/hooks/src/ResolveScopeRequest.php	ResolveScopeRequest.source	method	public		Where the scope's id comes from.
+file	php/hooks/src/ResolvedScope.php	
+sym	php/hooks/src/ResolvedScope.php	ResolvedScope	class	public		A resolved scope: its name, its id, and the value the resolver loaded, when it loaded one.
+sym	php/hooks/src/ResolvedScope.php	ResolvedScope.__construct	method	public		
+file	php/hooks/src/ScopeIdSource.php	
+sym	php/hooks/src/ScopeIdSource.php	ScopeIdSource	interface	public	2	Where a scope's id comes from: declared in the contract, or found by the application; only the classes under ScopeIdSource implement it.
+file	php/hooks/src/ScopeResolution.php	
+sym	php/hooks/src/ScopeResolution.php	ScopeResolution	interface	public	2	The resolved scope, or a denial naming one of the scope's declared codes; only the classes under ScopeResolution implement it.
+file	php/hooks/src/SignatureEncoding.php	
+file	php/hooks/src/SignatureTemplate.php	
+sym	php/hooks/src/SignatureTemplate.php	SignatureTemplate	class	public		A template signature scheme (ADR 0013): the MAC algorithm, the signed payload template and the encoding.
+sym	php/hooks/src/SignatureTemplate.php	SignatureTemplate.__construct	method	public		
+file	php/hooks/src/SignedApplicationRequest.php	
+sym	php/hooks/src/SignedApplicationRequest.php	SignedApplicationRequest	class	public		A request signed by an application scheme (`verify: application`): the hook verifies the header itself.
+sym	php/hooks/src/SignedApplicationRequest.php	SignedApplicationRequest.__construct	method	public		
+sym	php/hooks/src/SignedApplicationRequest.php	SignedApplicationRequest.__debugInfo	method	public		
+file	php/hooks/src/SignedRequest.php	
+sym	php/hooks/src/SignedRequest.php	SignedRequest	interface	public		What a signed identity's authenticate hook receives about the signature: a template scheme or an application one.
+file	php/hooks/src/SignedTemplateRequest.php	
+sym	php/hooks/src/SignedTemplateRequest.php	SignedTemplateRequest	class	public		A request signed by a template scheme: the raw body and the fields the boundary parsed from the header.
+sym	php/hooks/src/SignedTemplateRequest.php	SignedTemplateRequest.__construct	method	public		
+sym	php/hooks/src/SignedTemplateRequest.php	SignedTemplateRequest.__debugInfo	method	public		
+file	php/hooks/src/StoredResponse.php	
+sym	php/hooks/src/StoredResponse.php	StoredResponse	class	public	2	The response an idempotent write answered, kept to be replayed; its body never reaches a debug dump.
+sym	php/hooks/src/StoredResponse.php	StoredResponse.__construct	method	public		
+sym	php/hooks/src/StoredResponse.php	StoredResponse.__debugInfo	method	public		
+file	php/hooks/src/SubjectRef.php	
+sym	php/hooks/src/SubjectRef.php	SubjectRef	class	public		The subject a right is checked against: its type, its id, and the record when the boundary loaded it.
+sym	php/hooks/src/SubjectRef.php	SubjectRef.__construct	method	public		
+file	php/hooks/src/ThrottleBucket.php	
+sym	php/hooks/src/ThrottleBucket.php	ThrottleBucket	class	public		The bucket a throttle rule counts in: its id, its key, the key values, and the declared limit and window.
+sym	php/hooks/src/ThrottleBucket.php	ThrottleBucket.__construct	method	public		

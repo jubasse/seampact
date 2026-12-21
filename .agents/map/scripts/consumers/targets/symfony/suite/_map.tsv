@@ -1,0 +1,49 @@
+dir	scripts/consumers/targets/symfony/suite		
+file	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	Runs the shared http suite's `default`, `hand-written`, `boot` and `pack:laravel` profiles against the assembled Symfony consumer (ADR 00...
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	ABOVE_BATCH_LIMIT_BYTES	constant	private		
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	ACCESS_DENIED_CHANNEL	constant	private	2	The channel whose scope resolver throws AccessDeniedException (ChannelResolver::ACCESS_DENIED_CHANNEL).
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	BOOT_TIMEOUT_MS	constant	private		
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	FIREWALL_USER_COOKIE	constant	private		The session token the user hook answers with the firewall's user from the token storage (UserHook::FIREWALL_USER_TOKEN).
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	FORBIDDEN_PROBE_HEADER	constant	private		The header the app's `access_control` rule matches (ForbiddenProbeMatcher::HEADER).
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	GATE_DENIED_TOKEN	constant	private	2	The token the user hook double answers with Symfony's AccessDeniedException (UserHook::GATE_DENIED_TOKEN).
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	GENERAL_CHANNEL	constant	private		
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	GUARD_DENIED_TOKEN	constant	private	2	The token it answers with Symfony's AuthenticationException (UserHook::GUARD_DENIED_TOKEN).
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	IDENTITY_PROBE_HEADER	constant	private	2	The header of the access_control rule on the generated identity matcher (Kernel::IDENTITY_PROBE_HEADER).
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	LOGIN_ATTEMPTS	constant	private	2	
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	MUTATE_HEADER	constant	private		The header on which the app's response listener rewrites the reply (MutatingResponseListener::HEADER).
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	NATIVE_LAYER_HEADER	constant	private		The header on which the app's listener throws an HttpException on identity routes (NativeLayersListener::HEADER).
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	PROBLEM_JSON	constant	private		
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	SUITE_TIMEOUT_MS	constant	private		
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	SUITE_USER_BASIC	constant	private		The in-memory user of the app's `http_basic` firewall (Kernel::SUITE_USER and SUITE_PASSWORD).
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	TARGET	constant	private		
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	TARGET_PROFILES	constant	private		
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	TASK_PATH	constant	private		
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	THROTTLED_LOGIN_BASIC	constant	private		A user name of its own per run, so only this row spends its `login_throttling` attempts (Kernel::LOGIN_ATTEMPTS).
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	UNDECLARED_STATUS	constant	private		
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	VOTER_DENY_HEADER	constant	private		The header naming the right the app's voter denies (SuiteVoter::DENY_HEADER).
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	WRONG_PASSWORD_BASIC	constant	private		
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	app	constant	private	3	
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	bootAppDirectoryOf	constant	private		
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	bootCacheRoot	constant	private		A boot is `cache:warmup` into a cache directory of its own, which builds the container (the boot check's compiler pass), loads the routes...
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	bootRun	function	private		
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	bootRuns	variable	private		
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	createTaskThrough	function	private		
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	credentials	constant	private		
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	describeHttpProfile	function	private		
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	describeServed	function	private		Serves the app with [env] for the tests [define] registers, stopped after them.
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	loadScript	function	private		
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	logLines	function	private		
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	loggedRole	function	private		
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	packApp	constant	private		
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	problemCode	function	private		
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	readCredentials	function	private	2	
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	reportDirectory	constant	private		
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	requiredEnvironment	function	private	7	
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	runBootProfile	function	private		A variant built from another app config boots that config's app (`boot-apps.ts`); the other cases boot the first.
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	signedIn	function	private		
+sym	scripts/consumers/targets/symfony/suite/http-suite.suite.ts	withBearer	function	private		
+file	scripts/consumers/targets/symfony/suite/suite-refusals.ts	The cases the Symfony consumer does not run, by case id, with the reason: the paging cases its target refuses or fails by a known bug; it...
+sym	scripts/consumers/targets/symfony/suite/suite-refusals.ts	SYMFONY_SUITE_REFUSALS	constant	export		
+file	scripts/consumers/targets/symfony/suite/symfony-app.ts	Serves the assembled Symfony consumer for the http suite.
+sym	scripts/consumers/targets/symfony/suite/symfony-app.ts	startSymfonyApp	function	export		
+file	scripts/consumers/targets/symfony/suite/vitest.config.ts	Runs the http suite against the assembled Symfony consumer; never part of the repository's own test run.

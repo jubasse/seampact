@@ -1,0 +1,19 @@
+dir	crates/plan/src/bodies		
+file	crates/plan/src/bodies/runtime_template.rs	An IR template as the boundary runtime renders it (its `FormatTemplate`), and how a missing member is rendered.
+sym	crates/plan/src/bodies/runtime_template.rs	AbsentRendering	enum	pub	2	How the runtime renders a member whose value is absent, from a format's or a paging style's `absent`; an unknown value is refused and pla...
+sym	crates/plan/src/bodies/runtime_template.rs	AbsentRendering.as_str	method	pub		The rendering as the runtime reads it.
+sym	crates/plan/src/bodies/runtime_template.rs	NamedRuntimeTemplate	struct	pub	2	A named template: an object member, or a paging style's meta member or header.
+sym	crates/plan/src/bodies/runtime_template.rs	RuntimeTemplate	enum	pub		An IR template as the boundary runtime renders it; a template the runtime cannot render is refused by name while it is planned.
+sym	crates/plan/src/bodies/runtime_template.rs	absent_rendering	function	pub		The rendering of a format's or a paging style's `absent`, which an unknown value is pushed on `refusals` for, at `location`, and planned ...
+sym	crates/plan/src/bodies/runtime_template.rs	runtime_template_of	function	pub		The IR template `node` as the boundary runtime renders it.
+file	crates/plan/src/bodies/success_envelope.rs	The success body around a handler's payload: an item, list or table response written in its format's envelope (`{ data: $payload }` for L...
+sym	crates/plan/src/bodies/success_envelope.rs	EMPTY_SHAPE	constant	private		
+sym	crates/plan/src/bodies/success_envelope.rs	EnvelopeTemplate	struct	pub	2	The format's envelope of an item, list or table body, as the runtime renders it.
+sym	crates/plan/src/bodies/success_envelope.rs	PAGE_SHAPE	constant	private		
+sym	crates/plan/src/bodies/success_envelope.rs	PAYLOAD_SLOT	constant	private		
+sym	crates/plan/src/bodies/success_envelope.rs	RENDERED_ENVELOPE_SLOTS	constant	private		The slots an item, list or table envelope may write that the boundary fills; `$meta` is the format's, empty while format meta members are...
+sym	crates/plan/src/bodies/success_envelope.rs	SuccessEnvelope	struct	pub		The response entry members of a success body: its envelope, and where the payload sits.
+sym	crates/plan/src/bodies/success_envelope.rs	envelope_of	function	private	2	
+sym	crates/plan/src/bodies/success_envelope.rs	page_items_path	function	private	2	
+sym	crates/plan/src/bodies/success_envelope.rs	shape_of	function	private	2	
+sym	crates/plan/src/bodies/success_envelope.rs	success_envelope	function	pub		The success body of `response`: the format's envelope and where the payload sits, or where a page's items sit in `page_body`; what the fo...

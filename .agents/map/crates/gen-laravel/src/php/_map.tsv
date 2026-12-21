@@ -1,0 +1,122 @@
+dir	crates/gen-laravel/src/php		
+file	crates/gen-laravel/src/php/boundary.rs	The api's boundary wiring (`BoundaryClasses.php`): the boundary and access middleware, each naming the contract class, the service provid...
+sym	crates/gen-laravel/src/php/boundary.rs	BoundaryInput	struct	pub(crate)		What the boundary classes are built from.
+sym	crates/gen-laravel/src/php/boundary.rs	STRING_TYPE	constant	private		
+sym	crates/gen-laravel/src/php/boundary.rs	boot_check_method	function	private	2	
+sym	crates/gen-laravel/src/php/boundary.rs	boundary_declarations	function	pub(crate)		The two middleware, the service provider and the two interfaces, each with the file that claimed its names.
+sym	crates/gen-laravel/src/php/boundary.rs	class_name_method	function	private	5	`protected function <name>(): string { return <Class>::class; }`.
+sym	crates/gen-laravel/src/php/boundary.rs	middleware_declaration	function	private	3	
+sym	crates/gen-laravel/src/php/boundary.rs	provider_declaration	function	private	2	
+sym	crates/gen-laravel/src/php/boundary.rs	published_config_method	function	private	2	
+sym	crates/gen-laravel/src/php/boundary.rs	tag_value	function	private	5	The tag as an expression over the runtime's `Hooks` constants, so the strings live in the runtime alone.
+file	crates/gen-laravel/src/php/endpoints.rs	The controller interface of each resource (`EndpointsTypes.php`, `handlers: perResource`): one method per operation, taking its `FormRequ...
+sym	crates/gen-laravel/src/php/endpoints.rs	INTERFACE_DOC	constant	private		
+sym	crates/gen-laravel/src/php/endpoints.rs	REQUEST_PARAMETER	constant	private		
+sym	crates/gen-laravel/src/php/endpoints.rs	endpoints_declarations	function	pub(crate)		The endpoints interface of each resource the kept operations belong to, in the order the resources first appear, each with the file that ...
+file	crates/gen-laravel/src/php/form_request.rs	The `FormRequest` of each operation (`FormRequests.php`): `authorize()` fails closed unless the access middleware marked the request for ...
+sym	crates/gen-laravel/src/php/form_request.rs	API_CONSTANT	constant	private		
+sym	crates/gen-laravel/src/php/form_request.rs	ARRAY_TYPE	constant	private		
+sym	crates/gen-laravel/src/php/form_request.rs	FORM_REQUEST	constant	private		
+sym	crates/gen-laravel/src/php/form_request.rs	FormRequestInput	struct	pub(crate)		What the request of one operation is built from.
+sym	crates/gen-laravel/src/php/form_request.rs	LOGIC_EXCEPTION	constant	private		
+sym	crates/gen-laravel/src/php/form_request.rs	NATIVE_NAMES_CONSTANT	constant	private		
+sym	crates/gen-laravel/src/php/form_request.rs	OPERATION_ID_CONSTANT	constant	private		
+sym	crates/gen-laravel/src/php/form_request.rs	RequestWriter	struct	private	2	
+sym	crates/gen-laravel/src/php/form_request.rs	RequestWriter.boundary_state	method	private		`BoundaryState::required($this, self::API)`: who is calling, read from the boundary state of this api, never from the wire input.
+sym	crates/gen-laravel/src/php/form_request.rs	RequestWriter.contract_rules	method	private	2	
+sym	crates/gen-laravel/src/php/form_request.rs	RequestWriter.contract_steps	method	private	2	Steps 6 to 8: a failed validation is the contract's 400, a passed one runs step 7 and builds the typed input.
+sym	crates/gen-laravel/src/php/form_request.rs	RequestWriter.core_methods	method	private	2	
+sym	crates/gen-laravel/src/php/form_request.rs	RequestWriter.for_test_method	method	private	2	A unit test's direct handler call: the request holds an admitted state with the input, caller and scopes given.
+sym	crates/gen-laravel/src/php/form_request.rs	RequestWriter.handler_access	method	private	2	Who is calling: the principal, the scopes, and the request a unit test builds.
+sym	crates/gen-laravel/src/php/form_request.rs	RequestWriter.principal_class	method	private	5	
+sym	crates/gen-laravel/src/php/form_request.rs	RequestWriter.principal_method	method	private	2	
+sym	crates/gen-laravel/src/php/form_request.rs	RequestWriter.runtime_class	method	private		
+sym	crates/gen-laravel/src/php/form_request.rs	SELF_TYPE	constant	private		
+sym	crates/gen-laravel/src/php/form_request.rs	VALIDATOR	constant	private		
+sym	crates/gen-laravel/src/php/form_request.rs	anonymous_allowed	function	private	3	The principal is null for an anonymous caller on an optional-auth route only.
+sym	crates/gen-laravel/src/php/form_request.rs	form_request_declaration	function	pub(crate)		The `FormRequest` of the operation, and the file that claimed its names.
+file	crates/gen-laravel/src/php/json_api_resource.rs	The optional `abstract class <Collection>JsonApiResource` of each collection whose records `@seampact/pack-jsonapi` renders: a Laravel `J...
+sym	crates/gen-laravel/src/php/json_api_resource.rs	CLASS_SUFFIX	constant	private		
+sym	crates/gen-laravel/src/php/json_api_resource.rs	JSON_API_RESOURCE	constant	private		
+sym	crates/gen-laravel/src/php/json_api_resource.rs	JsonApiCollection	struct	pub(crate)		A collection whose records the pack renders, with what its resource class is written from.
+sym	crates/gen-laravel/src/php/json_api_resource.rs	JsonApiCollection.class_name	method	pub(crate)		The short class name of the collection's resource.
+sym	crates/gen-laravel/src/php/json_api_resource.rs	RECORD_METHOD	constant	private		
+sym	crates/gen-laravel/src/php/json_api_resource.rs	REQUEST	constant	private		
+sym	crates/gen-laravel/src/php/json_api_resource.rs	REQUEST_PARAMETER	constant	private		
+sym	crates/gen-laravel/src/php/json_api_resource.rs	STD_CLASS	constant	private		
+sym	crates/gen-laravel/src/php/json_api_resource.rs	accept_resources	function	pub(crate)		Makes the record types the collection's operations answer take the collection's resource too: a response's `body`, and the `items` of a p...
+sym	crates/gen-laravel/src/php/json_api_resource.rs	attributes_of	function	private	2	
+sym	crates/gen-laravel/src/php/json_api_resource.rs	json_api_collections	function	pub(crate)		The collections of the kept operations whose format comes from the JSON:API pack.
+sym	crates/gen-laravel/src/php/json_api_resource.rs	json_api_resource_declaration	function	pub(crate)		The resource class of a collection.
+sym	crates/gen-laravel/src/php/json_api_resource.rs	public_list	function	private	3	
+sym	crates/gen-laravel/src/php/json_api_resource.rs	record_method	function	private	2	The record as the boundary reads it: the resolved attributes and the id, by wire name.
+sym	crates/gen-laravel/src/php/json_api_resource.rs	record_schema_of	function	private	2	The schema of the record an operation answers, the first reference its responses hold.
+sym	crates/gen-laravel/src/php/json_api_resource.rs	rendered_by_pack	function	private	2	
+sym	crates/gen-laravel/src/php/json_api_resource.rs	this_resource_member	function	private	2	`$this->resource->name`.
+sym	crates/gen-laravel/src/php/json_api_resource.rs	widen_members	function	private	2	`Note` becomes `Note|NotesJsonApiResource` in the constructor's parameter types and `list<Note>` in its doc.
+file	crates/gen-laravel/src/php/names.rs	Every PHP name the target writes for one api, computed once (`PhpLayout.php`): the shared names of the api layout, the `FormRequest`s bes...
+sym	crates/gen-laravel/src/php/names.rs	LaravelNames	struct	pub(crate)		The names of one api's classes.
+sym	crates/gen-laravel/src/php/names.rs	LaravelNames.claim	method	pub(crate)		Claims the placement classes, the request of each kept operation that has names, and the identities under `<namespace>\Laravel` in `layout`.
+sym	crates/gen-laravel/src/php/names.rs	LaravelNames.class_of	method	pub(crate)		The class of `role`.
+sym	crates/gen-laravel/src/php/names.rs	LaravelNames.json_api_resources	method	pub(crate)	5	The JSON:API resource class of each collection the pack renders.
+sym	crates/gen-laravel/src/php/names.rs	LaravelNames.request	method	pub(crate)	3	The `FormRequest` of a kept operation.
+sym	crates/gen-laravel/src/php/names.rs	LaravelNames.requests	method	pub(crate)	7	Every `FormRequest` by operation id.
+sym	crates/gen-laravel/src/php/names.rs	LaravelNames.runtime	method	pub(crate)	5	The full name of the runtime class `simple_name`.
+sym	crates/gen-laravel/src/php/names.rs	REQUEST_SEGMENT	constant	private		
+sym	crates/gen-laravel/src/php/names.rs	request_identifier	function	private	2	
+file	crates/gen-laravel/src/php/replies.rs	Makes the shared result and exception classes reply through the boundary (`LaravelReplies.php`): each success and errors class is `Respon...
+sym	crates/gen-laravel/src/php/replies.rs	CONTRACT_PARAMS_METHOD	constant	private		
+sym	crates/gen-laravel/src/php/replies.rs	REQUEST	constant	private		
+sym	crates/gen-laravel/src/php/replies.rs	REQUEST_PARAMETER	constant	private		
+sym	crates/gen-laravel/src/php/replies.rs	RESPONSABLE	constant	private		
+sym	crates/gen-laravel/src/php/replies.rs	RESPONSE	constant	private		
+sym	crates/gen-laravel/src/php/replies.rs	contract_params_method	function	private	2	
+sym	crates/gen-laravel/src/php/replies.rs	decorate_replies	function	pub(crate)		Makes each success and errors class of an operation `Responsable`, the api's exception base render itself, and each error class with para...
+sym	crates/gen-laravel/src/php/replies.rs	params_class_of	function	private	2	The class of the params schema an error code declares.
+sym	crates/gen-laravel/src/php/replies.rs	rendering_base	function	private	2	
+sym	crates/gen-laravel/src/php/replies.rs	responsable	function	private	2	
+file	crates/gen-laravel/src/php/route_files.rs	The two PHP scripts the target writes beside its classes (`RouteTable.php` `routesFile` and `configFile`, `RoutesForm.php`): the `routes....
+sym	crates/gen-laravel/src/php/route_files.rs	CONFIG_FILE	constant	pub(crate)		The path of the config script under the output directory.
+sym	crates/gen-laravel/src/php/route_files.rs	ROUTES_FILE	constant	pub(crate)		The path of the routes script under the output directory.
+sym	crates/gen-laravel/src/php/route_files.rs	ROUTE_FACADE_SHORT_NAME	constant	private		
+sym	crates/gen-laravel/src/php/route_files.rs	config_script	function	pub(crate)		The `config.php` the provider publishes: each setting read from an `env()` variable, `SEAMPACT_<API>_<SETTING>`, falling back to the rout...
+sym	crates/gen-laravel/src/php/route_files.rs	route_statement	function	private	2	
+sym	crates/gen-laravel/src/php/route_files.rs	routes_script	function	pub(crate)		The `routes.php` the app requires from its own routes file: one `Route::` line per operation.
+file	crates/gen-laravel/src/php/route_table.rs	The route table class (`RouteTable.php` `tableFile`): the contract routes in registration order and the option defaults the `Route::seamp...
+sym	crates/gen-laravel/src/php/route_table.rs	API_CONSTANT	constant	private		
+sym	crates/gen-laravel/src/php/route_table.rs	FORGERY_MIDDLEWARE	constant	pub(crate)		The CSRF middleware of the `web` group, which only a cookie credential needs.
+sym	crates/gen-laravel/src/php/route_table.rs	MIDDLEWARE_SETTING	constant	private		
+sym	crates/gen-laravel/src/php/route_table.rs	REGISTERED_VARIABLE	constant	private		
+sym	crates/gen-laravel/src/php/route_table.rs	ROUTES_CONSTANT	constant	private		
+sym	crates/gen-laravel/src/php/route_table.rs	ROUTES_TYPE_DOC	constant	private		
+sym	crates/gen-laravel/src/php/route_table.rs	ROUTES_VARIABLE	constant	private		
+sym	crates/gen-laravel/src/php/route_table.rs	ROUTE_FACADE	constant	pub(crate)		The Laravel facade the routes are registered on.
+sym	crates/gen-laravel/src/php/route_table.rs	default_entry	function	private	2	
+sym	crates/gen-laravel/src/php/route_table.rs	defaults_array	function	private	2	The option defaults, then the empty middleware list of each access kind.
+sym	crates/gen-laravel/src/php/route_table.rs	empty_list	function	private	2	
+sym	crates/gen-laravel/src/php/route_table.rs	register_method	function	private	2	
+sym	crates/gen-laravel/src/php/route_table.rs	route_array	function	private	2	
+sym	crates/gen-laravel/src/php/route_table.rs	route_table_declaration	function	pub(crate)		The route table class of the api and the file that claimed its names.
+sym	crates/gen-laravel/src/php/route_table.rs	routes_array	function	private	2	
+file	crates/gen-laravel/src/php/rule_expressions.rs	The rule plan as PHP: `new TypeRule(...)` with its runtime constants, Laravel's own rules as `var_export` strings, and the arrays that ho...
+sym	crates/gen-laravel/src/php/rule_expressions.rs	INPUT_PARAMETER	constant	private		
+sym	crates/gen-laravel/src/php/rule_expressions.rs	MAX_SMALL_INTEGER_DIGITS	constant	private		
+sym	crates/gen-laravel/src/php/rule_expressions.rs	RuleWriter	struct	private	2	What claims the runtime class names in the file while a rule is written.
+sym	crates/gen-laravel/src/php/rule_expressions.rs	RuleWriter.blank_strings	method	private	5	
+sym	crates/gen-laravel/src/php/rule_expressions.rs	RuleWriter.class_name	method	private		
+sym	crates/gen-laravel/src/php/rule_expressions.rs	RuleWriter.constant	method	private	5	
+sym	crates/gen-laravel/src/php/rule_expressions.rs	RuleWriter.construct	method	private	8	The input comes first, then the arguments the rule takes.
+sym	crates/gen-laravel/src/php/rule_expressions.rs	RuleWriter.position	method	private	15	
+sym	crates/gen-laravel/src/php/rule_expressions.rs	bound_argument	function	private	2	
+sym	crates/gen-laravel/src/php/rule_expressions.rs	format_constant	function	private	2	
+sym	crates/gen-laravel/src/php/rule_expressions.rs	generated_expression	function	private	2	
+sym	crates/gen-laravel/src/php/rule_expressions.rs	is_small_integer	function	private	2	
+sym	crates/gen-laravel/src/php/rule_expressions.rs	json_type_constant	function	private	2	
+sym	crates/gen-laravel/src/php/rule_expressions.rs	named	function	private	10	
+sym	crates/gen-laravel/src/php/rule_expressions.rs	native_names_array	function	pub(super)		The `NATIVE_RULE_NAMES` array, as the dumper writes it.
+sym	crates/gen-laravel/src/php/rule_expressions.rs	nullability_case	function	private	2	
+sym	crates/gen-laravel/src/php/rule_expressions.rs	number_literal	function	private	2	A decimal written as an integer literal stays one up to 18 digits; a longer one is a float.
+sym	crates/gen-laravel/src/php/rule_expressions.rs	presence_case	function	private	2	
+sym	crates/gen-laravel/src/php/rule_expressions.rs	rule_expression	function	private	2	
+sym	crates/gen-laravel/src/php/rule_expressions.rs	rules_array	function	pub(super)		The `contractRules()` array: each rule key and its rules, one per line.
+sym	crates/gen-laravel/src/php/rule_expressions.rs	string_list	function	private	3	

@@ -1,0 +1,85 @@
+dir	python/drf/src/seampact/drf		The Django REST Framework target: the `seampact-drf` gene...
+sub	python/drf/src/seampact/drf/runtime	The DRF runtime of generated code: the base of the contra...
+file	python/drf/src/seampact/drf/__init__.py	The Django REST Framework target: the `seampact-drf` generator, found through the `seampact.generators` entry
+file	python/drf/src/seampact/drf/api_layout.py	The Python names of one api's operation types on the DRF target: per operation its request, input and input
+sym	python/drf/src/seampact/drf/api_layout.py	ApiLayout	class	public		
+sym	python/drf/src/seampact/drf/api_layout.py	HandlerOwner	class	public	2	A handler protocol (`TasksEndpoints`) and the settings key of its factory (`tasks`).
+sym	python/drf/src/seampact/drf/api_layout.py	NameClaims	class	public	3	The class names of one generated module; a name claimed twice is refused, naming both places.
+sym	python/drf/src/seampact/drf/api_layout.py	OperationNames	class	public		
+sym	python/drf/src/seampact/drf/api_layout.py	_BOUNDARY_HEADER_DERIVATIONS	variable	protected		
+sym	python/drf/src/seampact/drf/api_layout.py	_BOUNDARY_HEADER_DERIVATION_PREFIXES	variable	protected		
+sym	python/drf/src/seampact/drf/api_layout.py	_boundary_header	function	protected	2	
+sym	python/drf/src/seampact/drf/api_layout.py	_operation_names	function	protected	2	
+sym	python/drf/src/seampact/drf/api_layout.py	_owner	function	protected	2	A resource's operations share one protocol; one without a resource joins its surface's.
+sym	python/drf/src/seampact/drf/api_layout.py	api_layout	function	public		
+sym	python/drf/src/seampact/drf/api_layout.py	handler_headers	function	public	2	The header parameters the handler reads: the credential and CSRF headers stay the boundary's.
+sym	python/drf/src/seampact/drf/api_layout.py	principal_schema	function	public		The object schema of an identity's principal; None for a principal of several variants.
+file	python/drf/src/seampact/drf/dataclass_schemas.py	The `schemas` module of an api on the DRF target (ADR 0027 "Types and validation"): a `StrEnum` per enum and a
+sym	python/drf/src/seampact/drf/dataclass_schemas.py	DATACLASS_DECORATOR	variable	public		
+sym	python/drf/src/seampact/drf/dataclass_schemas.py	FrozenDataclasses	class	public		The frozen dataclasses of one generated module.
+sym	python/drf/src/seampact/drf/dataclass_schemas.py	_REDACTED_DATACLASS_DECORATOR	variable	protected		
+sym	python/drf/src/seampact/drf/dataclass_schemas.py	_dataclass	function	protected	2	
+sym	python/drf/src/seampact/drf/dataclass_schemas.py	_member	function	protected	2	
+sym	python/drf/src/seampact/drf/dataclass_schemas.py	dataclass_schemas_module	function	public		
+sym	python/drf/src/seampact/drf/dataclass_schemas.py	is_sensitive_use	function	public		A use of a declared scalar marked sensitive (ADR 0003 section 6).
+file	python/drf/src/seampact/drf/drf_module.py	The `drf` module of an api (ADR 0027 "DRF"): one serializer per operation input and per object schema it reads,
+sym	python/drf/src/seampact/drf/drf_module.py	_Emission	class	protected		
+sym	python/drf/src/seampact/drf/drf_module.py	_OPERATIONS	variable	protected		
+sym	python/drf/src/seampact/drf/drf_module.py	_SCHEMAS	variable	protected		
+sym	python/drf/src/seampact/drf/drf_module.py	_SERIALIZER_SUFFIX	variable	protected		
+sym	python/drf/src/seampact/drf/drf_module.py	_read_schemas	function	protected	2	The object schemas an operation input reads, directly or through members.
+sym	python/drf/src/seampact/drf/drf_module.py	drf_module	function	public		
+sym	python/drf/src/seampact/drf/drf_module.py	view_class	function	public	2	
+file	python/drf/src/seampact/drf/expressions.py	Python expressions the DRF emitters print: calls, keyword arguments, lists and dicts, each written on one line
+sym	python/drf/src/seampact/drf/expressions.py	Call	class	public		
+sym	python/drf/src/seampact/drf/expressions.py	DictOf	class	public		Its keys are written as given (string literals).
+sym	python/drf/src/seampact/drf/expressions.py	Expression	variable	public	5	
+sym	python/drf/src/seampact/drf/expressions.py	Keyword	class	public		
+sym	python/drf/src/seampact/drf/expressions.py	ListOf	class	public		
+sym	python/drf/src/seampact/drf/expressions.py	call	function	public		
+sym	python/drf/src/seampact/drf/expressions.py	flat	function	public		
+sym	python/drf/src/seampact/drf/expressions.py	lines	function	public		`indent` + `prefix` + the expression + `suffix`, exploded when it does not fit.
+file	python/drf/src/seampact/drf/generator.py	The `seampact-drf` generator (ADR 0027 "DRF"), the class the `seampact.generators` entry point names: per api a
+sym	python/drf/src/seampact/drf/generator.py	DISTRIBUTION	variable	public		
+sym	python/drf/src/seampact/drf/generator.py	DrfGenerator	class	public		
+sym	python/drf/src/seampact/drf/generator.py	TARGET	variable	public		
+sym	python/drf/src/seampact/drf/generator.py	_ACCESS_KEY	variable	protected		DRF's own names for the classes an app sets per access kind (ADR 0027 "DRF").
+sym	python/drf/src/seampact/drf/generator.py	_BOUNDARY_BASE	variable	protected		The boundary base whose boot check also reads the `access` and `input_rules` settings.
+sym	python/drf/src/seampact/drf/generator.py	_INPUT_RULES	variable	protected		
+sym	python/drf/src/seampact/drf/generator.py	_INPUT_RULES_KEY	variable	protected		The app's input rules (ADR 0028), as dotted paths to serializer classes, off unless the entry asks for them.
+sym	python/drf/src/seampact/drf/generator.py	_RULES	variable	protected		
+sym	python/drf/src/seampact/drf/generator.py	_operations_by_resource	function	protected	2	Each handler resource's settings key and the operations its handlers serve, in operation order.
+sym	python/drf/src/seampact/drf/generator.py	_refuse_input_media	function	protected	2	
+sym	python/drf/src/seampact/drf/generator.py	_refuse_restricted_sort_keys	function	protected	2	
+sym	python/drf/src/seampact/drf/generator.py	_view_of	function	protected	2	
+file	python/drf/src/seampact/drf/operation_types.py	The `operations` module of an api on the DRF target (ADR 0026 "Placement", ADR 0027 "Types and validation"): per
+sym	python/drf/src/seampact/drf/operation_types.py	SCHEMAS_ALIAS	variable	public		
+sym	python/drf/src/seampact/drf/operation_types.py	SCHEMAS_MODULE	variable	public		
+sym	python/drf/src/seampact/drf/operation_types.py	_BODY	variable	protected		
+sym	python/drf/src/seampact/drf/operation_types.py	_Emission	class	protected		
+sym	python/drf/src/seampact/drf/operation_types.py	_HiddenMembers	class	protected		Every attribute of a dataclass in order, and those its repr hides.
+sym	python/drf/src/seampact/drf/operation_types.py	_INPUT	variable	protected		
+sym	python/drf/src/seampact/drf/operation_types.py	_PAGE_FACT_TYPES	variable	protected		
+sym	python/drf/src/seampact/drf/operation_types.py	_PRINCIPAL	variable	protected		
+sym	python/drf/src/seampact/drf/operation_types.py	_SCOPES	variable	protected		
+sym	python/drf/src/seampact/drf/operation_types.py	operations_module	function	public		
+file	python/drf/src/seampact/drf/python_types.py	The Python annotation of a contract type use in the dataclass types of the DRF target: `str`, `int`, `float` and
+sym	python/drf/src/seampact/drf/python_types.py	FORMAT_TYPES	variable	public		
+sym	python/drf/src/seampact/drf/python_types.py	PythonTypes	class	public		`schemas` is the prefix of a generated schema type (`_schemas.` outside the schemas module); `defined`, when
+sym	python/drf/src/seampact/drf/python_types.py	_NULLABLE	variable	protected		
+sym	python/drf/src/seampact/drf/python_types.py	_SCALAR_TYPES	variable	protected		
+sym	python/drf/src/seampact/drf/python_types.py	use_nullable	function	public	2	
+file	python/drf/src/seampact/drf/serializer_fields.py	The DRF field a serializer builds for a contract type use (ADR 0027 "Types and validation").
+sym	python/drf/src/seampact/drf/serializer_fields.py	RulesMode	class	public		
+sym	python/drf/src/seampact/drf/serializer_fields.py	SerializerFields	class	public		`serializer_of` names the generated serializer of an object schema, by schema id.
+sym	python/drf/src/seampact/drf/serializer_fields.py	_NUMBER_FIELDS	variable	protected		
+sym	python/drf/src/seampact/drf/serializer_fields.py	_NUMBER_RULES_DRF_LEAVES	variable	protected		The rules of a number that DRF's own arguments (`min_value`, `max_value`) do not cover.
+sym	python/drf/src/seampact/drf/serializer_fields.py	_RULE_KEYS	variable	protected		
+sym	python/drf/src/seampact/drf/serializer_fields.py	_RUNTIME	variable	protected		
+sym	python/drf/src/seampact/drf/serializer_fields.py	_SERIALIZERS	variable	protected		
+sym	python/drf/src/seampact/drf/serializer_fields.py	_bound_literal	function	protected	2	An integer use's fractional bound is the nearest whole number inside it: `minimum: 1.5` admits 2 and above.
+sym	python/drf/src/seampact/drf/serializer_fields.py	_length_validator	function	protected	3	
+sym	python/drf/src/seampact/drf/serializer_fields.py	_native_bounds	function	protected	2	
+sym	python/drf/src/seampact/drf/serializer_fields.py	_number_validators	function	protected	3	The bounds DRF does not check itself (all of them under `seampact-consistent`), and `multipleOf`.
+sym	python/drf/src/seampact/drf/serializer_fields.py	_rule_values	function	protected	2	The value rules by their contract key, None when absent.
+sym	python/drf/src/seampact/drf/serializer_fields.py	_validators	function	protected	4	

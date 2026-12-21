@@ -1,0 +1,37 @@
+dir	docs/grammar		
+file	docs/grammar/01-files-and-the-workspace.md	A contract workspace is a directory of YAML files with one entry file, workspace.yaml; the workspace root is that file's directory.
+doc	docs/grammar/01-files-and-the-workspace.md	###	1. Files and the workspace		
+file	docs/grammar/02-composition-extends-packs-include.md	- extends: ./base.yaml.
+doc	docs/grammar/02-composition-extends-packs-include.md	###	2. Composition: `extends`, `packs`, `$include`, `$ref`, `$file`		pack-crud-rights
+file	docs/grammar/03-yaml-subset-and-refused.md	Files are parsed as YAML 1.2 with the core schema, then checked against the authoring JSON Schema (FR-9).
+doc	docs/grammar/03-yaml-subset-and-refused.md	###	3. YAML subset and refused pitfalls		spec
+file	docs/grammar/04-scalars-names-and-value.md	- Durations: an integer followed by ms, s, m, h or d (300ms, 15m, 24h).
+doc	docs/grammar/04-scalars-names-and-value.md	###	4. Scalars, names and value sources		
+file	docs/grammar/05-the-api-file.md	A service api (FR-8) states caller: { identity: service, right: callerService }.
+doc	docs/grammar/05-the-api-file.md	###	5. The api file		
+file	docs/grammar/06-surfaces-and-the-tree.md	surfaces maps a surface name to the root node of a tree.
+doc	docs/grammar/06-surfaces-and-the-tree.md	###	6. Surfaces and the tree		
+file	docs/grammar/07-routes.md	Query wire kinds (number, boolean, list, text, object) derive from each field's schema type and need no keyword (FR-30, SCN-081).
+doc	docs/grammar/07-routes.md	###	7. Routes		json
+file	docs/grammar/08-inherited-settings.md	Every node may set the settings below; its descendants inherit them, and the IR records the node each one came from (FR-2, SCN-003, SCN-0...
+doc	docs/grammar/08-inherited-settings.md	###	8. Inherited settings		format
+file	docs/grammar/09-access-identities-rights-rules.md	- identity: <name>: the route requires that identity.
+doc	docs/grammar/09-access-identities-rights-rules.md	###	9. Access, identities, rights, rules, scopes		format
+file	docs/grammar/10-lists-cache-and-lifecycle.md	- A route is a list when it comes from the list op, or when it sets item instead of output.
+doc	docs/grammar/10-lists-cache-and-lifecycle.md	###	10. Lists, cache and lifecycle settings		
+file	docs/grammar/11-errors-and-natures.md	A declaration defines a code once: status (400 to 599), nature, family, params (a fields map or a schema name), example (the params), tit...
+doc	docs/grammar/11-errors-and-natures.md	###	11. Errors and natures		
+file	docs/grammar/12-enums-examples-docs-extensions.md	An enum declares values (strings, unique), and optionally source and reason (FR-29): an enum without source is local to the contract, and...
+doc	docs/grammar/12-enums-examples-docs-extensions.md	###	12. Enums, examples, docs, extensions, lint		
+file	docs/grammar/13-conventions-and-wire-formats.md	conventions holds the api-wide settings.
+doc	docs/grammar/13-conventions-and-wire-formats.md	###	13. Conventions and wire formats		format
+file	docs/grammar/14-paging-styles.md	Paging imposes no convention (A31).
+doc	docs/grammar/14-paging-styles.md	###	14. Paging styles		pack-laravel
+file	docs/grammar/15-first-party-pack-presets.md	The template language must express every format [A28](../decisions.md#a28) and [A32](../decisions.md#a32) name.
+doc	docs/grammar/15-first-party-pack-presets.md	###	15. The presets of the first-party packs		pack-api-platform pack-hal pack-jsonapi pack-laravel pack-spring
+file	docs/grammar/16-seampact-explain.md	One fact, one place, has a price: what a route requires and answers is spread over the tree on purpose.
+doc	docs/grammar/16-seampact-explain.md	###	16. Seeing an operation whole: `seampact explain`		
+file	docs/grammar/example.md	A workspace of nine apis: a product api with a tenant-scoped collection under rights, a single owned by the caller, a signed webhook surf...
+doc	docs/grammar/example.md	#	Worked example and scenario self-check		format pack-spring
+doc	docs/grammar/example.md	##	Worked example: the reference tasks api		pack-spring
+doc	docs/grammar/example.md	##	Self-check: scenarios and keywords		format

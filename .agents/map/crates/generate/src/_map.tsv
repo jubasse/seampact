@@ -1,0 +1,283 @@
+dir	crates/generate/src		The run planning of `generate` and `check`: run preparati...
+file	crates/generate/src/api_refs.rs	The apis a config names and the sources that may hold them.
+sym	crates/generate/src/api_refs.rs	add_qualify_fix	function	pub		Tells each problem of a source read for a bare api name how to name the api and read only that source.
+sym	crates/generate/src/api_refs.rs	duplicate_api_problem	function	private		The problem of an api an entry names twice: `text` is the reference that repeats `found`.
+sym	crates/generate/src/api_refs.rs	entry_api_refs	function	pub		Every api reference of every target entry, in config order.
+sym	crates/generate/src/api_refs.rs	may_hold_any	function	private	2	A bundle may hold any api; a workspace holds those it declares, any when it declares none we can read.
+sym	crates/generate/src/api_refs.rs	resolve_entry_apis	function	pub		Each api of `entry` found among the `compiled` ones.
+sym	crates/generate/src/api_refs.rs	source_named_by	function	private	2	The source of a location that starts `source '<name>'`.
+sym	crates/generate/src/api_refs.rs	sources_holding_refs	function	pub	2	The sources a reference names, and those that may hold an api named alone, in config order.
+sym	crates/generate/src/api_refs.rs	unknown_source_problems	function	pub		One problem for each reference whose source the config does not have.
+sym	crates/generate/src/api_refs.rs	used_sources	function	pub		The sources the entries and `extra_refs` need, in config order.
+file	crates/generate/src/app_entry_where.rs	The location of a target entry in a run that reads one app or several.
+sym	crates/generate/src/app_entry_where.rs	app_entry_where	function	pub		The location of a target entry under `app` when the run reads several apps.
+file	crates/generate/src/app_plan.rs	The plan of one app: its entries resolved, ordered and checked against each other, its apis compiled and filtered, its documents planned;...
+sym	crates/generate/src/app_plan.rs	AppPlan	struct	pub		What one app generates, planned and checked in memory.
+sym	crates/generate/src/app_plan.rs	installed_runtimes_of	function	private	2	The version of each runtime package of the target installed from the entry's output directory upward, as its `package.json` writes it; `N...
+sym	crates/generate/src/app_plan.rs	plan_app	function	pub		Plans one app: its targets, links, artefacts, compatibility, apis, operations and documents, in this order, stopping at the first group o...
+sym	crates/generate/src/app_plan.rs	plan_each_entry	function	private	2	
+sym	crates/generate/src/app_plan.rs	plan_entry_apis	function	private	2	
+sym	crates/generate/src/app_plan.rs	planned_api_of	function	private	2	The api of `entry` that `resolved` names, writing `ir`; its namespace is read from `namespaces` for a native entry.
+sym	crates/generate/src/app_plan.rs	resolve_targets	function	private	2	
+sym	crates/generate/src/app_plan.rs	select_entry_artefacts	function	private	2	Each entry with the artefacts its switches select, its needs read and its runtime packages looked up, in config order, and the problems o...
+file	crates/generate/src/compile_sources.rs	Compiling or fetching the sources a command reads, printing their diagnostics on stderr.
+sym	crates/generate/src/compile_sources.rs	CompiledApi	struct	pub		One api of a source, compiled or read from a bundle.
+sym	crates/generate/src/compile_sources.rs	CompiledSources	struct	pub		Every api of the sources a command read, and why it may not go on.
+sym	crates/generate/src/compile_sources.rs	LintInput	struct	pub		What `lint` reads of an api besides its IR; absent for an api taken from a bundle, which no compiler ran on.
+sym	crates/generate/src/compile_sources.rs	LintInput.project_located	method	pub		The spans with each file named from the project root, which diagnostics print.
+sym	crates/generate/src/compile_sources.rs	RELEASE_GET	variable	private		The release channel's GET, shared by every fetch of a run.
+sym	crates/generate/src/compile_sources.rs	SourceRun	struct	private		What every source of one run shares.
+sym	crates/generate/src/compile_sources.rs	bundle_problem	function	pub	3	The problem of a bundle failure at `location`; the failing file is named from the project root through `files`: a quoted mention in the m...
+sym	crates/generate/src/compile_sources.rs	compile_source	function	private	2	
+sym	crates/generate/src/compile_sources.rs	compile_sources	function	pub		Compiles the `path` sources and fetches the bundle sources `names` lists, in that order.
+sym	crates/generate/src/compile_sources.rs	fetch_options	function	private		
+sym	crates/generate/src/compile_sources.rs	no_workspace_problem	function	pub		A `path` source whose directory holds no contract entry file.
+sym	crates/generate/src/compile_sources.rs	print_source_diagnostics	function	pub	2	Prints a compiled source's diagnostics on stderr under the source's name, their files named from the project root under `directory_name`;...
+sym	crates/generate/src/compile_sources.rs	printed_diagnostics	function	private	3	
+sym	crates/generate/src/compile_sources.rs	renamed_quoted_file	function	private	3	`text` with the quoted form of `file` replaced by the quoted form of `named`.
+sym	crates/generate/src/compile_sources.rs	run_environment	function	pub	2	The variable the fetch reads from the process, as the command's streams see it.
+sym	crates/generate/src/compile_sources.rs	take_bundle	function	private	2	
+file	crates/generate/src/contract_position.rs	The contract `file:line` of an IR member or an origin, read through the compiler's side table.
+sym	crates/generate/src/contract_position.rs	CORE_LAYER	constant	private		The `layer` value of an origin that no contract file declares.
+sym	crates/generate/src/contract_position.rs	ContractPositions	struct	pub		The IR an api's targets read, with the file and line of each declaration; a bundle source has no table, so its refusals keep the IR point...
+sym	crates/generate/src/contract_position.rs	child_of	function	private	2	The member `token` of an object, or the item `Number(token)` of an array.
+sym	crates/generate/src/contract_position.rs	contract_position	function	pub		The contract `file:line` of an IR member: the deepest node on its pointer whose origin the side table locates, else the operation's own d...
+sym	crates/generate/src/contract_position.rs	located_origin	function	private	3	The `file:line` of the origin of `node`, when it is a mapping with a located one.
+sym	crates/generate/src/contract_position.rs	nodes_along	function	private	2	The nodes of `ir` along a JSON pointer, the root first, stopping at the first missing one.
+sym	crates/generate/src/contract_position.rs	origin_position	function	pub	2	The `file:line` of `origin` through the side table; a core declaration has no file, and an element of another api is located in that api'...
+file	crates/generate/src/document_emission.rs	The OpenAPI documents of an app, rendered from the IR each serves.
+sym	crates/generate/src/document_emission.rs	EmissionKey	struct	private		What decides that two documents render alike: the api, the operations served and the options.
+sym	crates/generate/src/document_emission.rs	emit_app_documents	function	pub		Renders each planned document at `level`, or reports every document the emitter refuses; an api rendered twice for the same operations an...
+file	crates/generate/src/drift_level.rs	The strictest of several `checks` levels, which governs a directory several plans write.
+sym	crates/generate/src/drift_level.rs	DEFAULT_DRIFT_CHECK_LEVEL	constant	pub		The level of a drift when the config sets none.
+sym	crates/generate/src/drift_level.rs	strictest_level	function	pub		The strictest of `levels`; `disabled` when there is none.
+file	crates/generate/src/emitted_app_document.rs	One OpenAPI document of an app, rendered and placed, before it is written.
+sym	crates/generate/src/emitted_app_document.rs	EmittedAppDocument	struct	pub		A rendered document: its name, its file, its text and the `checks.openapi` of its drift.
+file	crates/generate/src/entry_generation.rs	The files of every entry of an app, generated in memory in link order.
+sym	crates/generate/src/entry_generation.rs	Describe	struct	pub(crate)	2	Each provider's `describe` answer, kept by entry, source and api so it runs once.
+sym	crates/generate/src/entry_generation.rs	Describe.of	method	pub(crate)	5	What `provider` describes for `provider_api`, run the first time it is asked.
+sym	crates/generate/src/entry_generation.rs	DescribeOutcome	typedef	private		What describing a provider's api answers.
+sym	crates/generate/src/entry_generation.rs	EntryGeneration	struct	pub(crate)		What a run keeps while it generates the entries of an app.
+sym	crates/generate/src/entry_generation.rs	HANDLER_WARNING_SUFFIX	constant	private		The suffix of the code of a warning a form's own code stands for.
+sym	crates/generate/src/entry_generation.rs	LINK_CODE_PREFIX	constant	private		
+sym	crates/generate/src/entry_generation.rs	build_links	function	private	2	The links `consumer_api` receives from the providers its entry names.
+sym	crates/generate/src/entry_generation.rs	framework_docs_of	function	private	2	
+sym	crates/generate/src/entry_generation.rs	generate_api	function	private	2	
+sym	crates/generate/src/entry_generation.rs	generate_entries	function	pub		Generates the files of every entry and api of `plan`, in link order; `app` names the app of a root run.
+sym	crates/generate/src/entry_generation.rs	hook_boot_check_of	function	private	2	
+sym	crates/generate/src/entry_generation.rs	is_ignored_warning	function	private	2	Whether the config ignores `warning`: its code is a form it names, or that form's handler code.
+sym	crates/generate/src/entry_generation.rs	memoized_describe	function	pub(crate)		An empty cache of `describe` answers.
+sym	crates/generate/src/entry_generation.rs	refusal_stop	function	private	3	The refusal of a run whose target or writer refused `refusals` for `planned_api`.
+sym	crates/generate/src/entry_generation.rs	refusal_where	function	private	2	Where a refusal of `code` is: the providers a link refusal names, else the entry and api.
+sym	crates/generate/src/entry_generation.rs	with_docs	function	private	2	`refusal` with the troubleshooting section of its code when it names none.
+file	crates/generate/src/entry_links.rs	The links between target entries: their order, and the checks that each link names an entry whose target provides it, whose consumer take...
+sym	crates/generate/src/entry_links.rs	OrderWalk	struct	private	2	
+sym	crates/generate/src/entry_links.rs	OrderWalk.visit	method	private	2	
+sym	crates/generate/src/entry_links.rs	api_pair_problems	function	private	2	
+sym	crates/generate/src/entry_links.rs	cycle_problem	function	private	2	
+sym	crates/generate/src/entry_links.rs	kinds_text	function	private		
+sym	crates/generate/src/entry_links.rs	link_where	function	pub		Where a link problem is: the consumer, its provider and, for an api, the api.
+sym	crates/generate/src/entry_links.rs	links_of	function	pub		The links of `entry` as kind and provider id, in the order JavaScript lists object keys.
+sym	crates/generate/src/entry_links.rs	order_entries	function	pub		Lists `entries` so each comes after the providers it links.
+sym	crates/generate/src/entry_links.rs	paired_api	function	pub		The api of `provider` that pairs `consumer_api`: the same api of the same source.
+sym	crates/generate/src/entry_links.rs	pairing_problems	function	pub		One problem for each api a consumer generates that its provider does not pair or keeps fewer operations of.
+sym	crates/generate/src/entry_links.rs	provider_among	function	private	3	
+sym	crates/generate/src/entry_links.rs	unconsumed_kind_problems	function	pub		One problem for each link of a kind the consumer's target does not consume.
+sym	crates/generate/src/entry_links.rs	unknown_link_entry_problems	function	pub		One problem for each link that names an id no entry has.
+sym	crates/generate/src/entry_links.rs	unprovided_kind_problems	function	pub		One problem for each link whose provider's target does not provide its kind.
+file	crates/generate/src/error.rs	The error of a run of generate or check: a bug, or the system refusing a file.
+sym	crates/generate/src/error.rs	GenerateError	enum	pub		What stops a run before it answers: a bug, or a file the system refused.
+sym	crates/generate/src/error.rs	GenerateError.from	method	public	7	
+file	crates/generate/src/exclusive_base_paths.rs	The base paths two entries of an exclusive-routing target must not both serve.
+sym	crates/generate/src/exclusive_base_paths.rs	ServedApi	struct	pub(crate)		One api an exclusive-routing entry serves, with the base paths it mounts.
+sym	crates/generate/src/exclusive_base_paths.rs	exclusive_base_path_problems	function	pub		One problem for each pair of served apis, of exclusive-routing targets, whose base paths overlap.
+sym	crates/generate/src/exclusive_base_paths.rs	overlaps	function	private	4	Whether two base paths are equal or one contains the other; an empty path overlaps nothing.
+sym	crates/generate/src/exclusive_base_paths.rs	shared_base_path_problem	function	private	2	
+sym	crates/generate/src/exclusive_base_paths.rs	shared_base_path_problems	function	private	2	
+file	crates/generate/src/failure_files.rs	How the file of a bundle or source failure is named from the project root.
+sym	crates/generate/src/failure_files.rs	FailureFiles	struct	pub		Where the relative files of a group of failures live, for naming them from the project root.
+sym	crates/generate/src/failure_files.rs	FailureFiles.in_bundle	method	pub		Files inside a fetched bundle: a relative file shows as `<bundle_name>/<file>`.
+sym	crates/generate/src/failure_files.rs	FailureFiles.in_source	method	pub		Files inside a source directory, shown by `directory_name` from the project root.
+sym	crates/generate/src/failure_files.rs	FailureFiles.name_of	method	pub		`file` named from the project root: a relative file from its group's directory, an absolute one from the project directory when it lies b...
+file	crates/generate/src/filter_operations.rs	The operations an entry keeps of an api: its `document`, then `operations.include` and `operations.exclude`.
+sym	crates/generate/src/filter_operations.rs	NO_DOCUMENT_DECLARED	constant	private		
+sym	crates/generate/src/filter_operations.rs	NO_DOCUMENT_SELECTED	constant	private		
+sym	crates/generate/src/filter_operations.rs	OperationSelection	struct	pub		The document and operations an entry or a served api keeps.
+sym	crates/generate/src/filter_operations.rs	filter_operations	function	pub		The IR with only the operations `selection` keeps.
+sym	crates/generate/src/filter_operations.rs	is_in_document	function	pub		Whether `operation` is in the document `document_id`; every operation is when there is none.
+sym	crates/generate/src/filter_operations.rs	matches	function	private		
+sym	crates/generate/src/filter_operations.rs	unknown_selection_problems	function	private		
+sym	crates/generate/src/filter_operations.rs	with_operations	function	pub(crate)	2	A copy of `ir` that holds `operations` instead of its own, so the dropped ones are never cloned.
+file	crates/generate/src/framework_docs.rs	The `frameworkDocs` switch of an entry: only a server target reads it, and only some can switch their framework's own document off.
+sym	crates/generate/src/framework_docs.rs	NO_SWITCH_FIX	constant	private		
+sym	crates/generate/src/framework_docs.rs	framework_docs_problems	function	pub		The problems of `frameworkDocs` on `entry`: a target that is no server, or `off` on a target that cannot switch the document off.
+file	crates/generate/src/framework_route_check.rs	The boot check switches of an entry: the keys its target does not read, and the framework-route check its `artefacts` and `frameworkRoute...
+sym	crates/generate/src/framework_route_check.rs	FRAMEWORK_ROUTES_KEY	constant	private		
+sym	crates/generate/src/framework_route_check.rs	FRAMEWORK_ROUTES_SWITCH_KEY	constant	private		
+sym	crates/generate/src/framework_route_check.rs	HOOKS_SWITCH_KEY	constant	private		
+sym	crates/generate/src/framework_route_check.rs	MOUNT_KEY	constant	private		
+sym	crates/generate/src/framework_route_check.rs	allowance_of	function	private		
+sym	crates/generate/src/framework_route_check.rs	framework_route_check_of	function	pub(crate)		The framework-route check `entry` asks for: off, or on with its allowances and scope.
+sym	crates/generate/src/framework_route_check.rs	unread_framework_route_key_problems	function	pub		One problem for each key of `entry` that tunes a boot check its target does not generate.
+file	crates/generate/src/generated_output.rs	The files of one entry and api, generated in memory before anything is written.
+sym	crates/generate/src/generated_output.rs	GeneratedOutput	struct	pub		The files and warnings of one entry and api; `level` is the `checks.generated` that governs their drift, `app` the app of a root run.
+file	crates/generate/src/import_specifier_styles.rs	The import specifier style each provider entry is asked for by itself and by its consumers.
+sym	crates/generate/src/import_specifier_styles.rs	AskedBy	typedef	pub(crate)		The entries that asked each provider for a style, in the order they asked.
+sym	crates/generate/src/import_specifier_styles.rs	import_specifier_styles	function	pub		The style each linked entry generates in: the one its own target and its consumers agree on, or one problem for each entry they disagree on.
+sym	crates/generate/src/import_specifier_styles.rs	mixed_styles_problem	function	private	2	
+sym	crates/generate/src/import_specifier_styles.rs	record_ask	function	private	3	
+file	crates/generate/src/in_app.rs	A problem of one app of a root run, located in front of its own location.
+sym	crates/generate/src/in_app.rs	in_app	function	pub		`problem` located inside `app`, in front of its own location.
+file	crates/generate/src/lib.rs	The run planning of `generate` and `check`: run preparation, the app plan, entry links and generation, documents, writes and drift.
+sym	crates/generate/src/lib.rs	api_refs	module	private		
+sym	crates/generate/src/lib.rs	app_entry_where	module	private		
+sym	crates/generate/src/lib.rs	app_plan	module	private		
+sym	crates/generate/src/lib.rs	compile_sources	module	private		
+sym	crates/generate/src/lib.rs	contract_position	module	private		
+sym	crates/generate/src/lib.rs	document_emission	module	private		
+sym	crates/generate/src/lib.rs	drift_level	module	private		
+sym	crates/generate/src/lib.rs	emitted_app_document	module	private		
+sym	crates/generate/src/lib.rs	entry_generation	module	private		
+sym	crates/generate/src/lib.rs	entry_links	module	private		
+sym	crates/generate/src/lib.rs	error	module	private		
+sym	crates/generate/src/lib.rs	exclusive_base_paths	module	private		
+sym	crates/generate/src/lib.rs	failure_files	module	private		
+sym	crates/generate/src/lib.rs	filter_operations	module	private		
+sym	crates/generate/src/lib.rs	framework_docs	module	private		
+sym	crates/generate/src/lib.rs	framework_route_check	module	private		
+sym	crates/generate/src/lib.rs	generated_output	module	private		
+sym	crates/generate/src/lib.rs	import_specifier_styles	module	private		
+sym	crates/generate/src/lib.rs	in_app	module	private		
+sym	crates/generate/src/lib.rs	link_set	module	private		
+sym	crates/generate/src/lib.rs	local_bundle	module	private		
+sym	crates/generate/src/lib.rs	merged_documents	module	private		
+sym	crates/generate/src/lib.rs	native_docs_document	module	private		
+sym	crates/generate/src/lib.rs	output_namespaces	module	private		
+sym	crates/generate/src/lib.rs	planned_document	module	private		
+sym	crates/generate/src/lib.rs	planned_entry	module	private		
+sym	crates/generate/src/lib.rs	project_locations	module	private		
+sym	crates/generate/src/lib.rs	psr4_namespaces	module	private		
+sym	crates/generate/src/lib.rs	refusal_problem	module	private		
+sym	crates/generate/src/lib.rs	run_preparation	module	private		
+sym	crates/generate/src/lib.rs	source_reader	module	private		
+sym	crates/generate/src/lib.rs	stop	module	private		
+sym	crates/generate/src/lib.rs	workspace_api_names	module	private		
+sym	crates/generate/src/lib.rs	write_drift	module	private		
+sym	crates/generate/src/lib.rs	write_plan	module	private		
+file	crates/generate/src/link_set.rs	The links a consumer receives from the providers it names.
+sym	crates/generate/src/link_set.rs	add_link	function	pub(crate)		Adds the link of `kind` to `links`; false when the descriptors hold none of that kind.
+sym	crates/generate/src/link_set.rs	is_link_kind	function	pub(crate)		The link kind written `kind`, when it is one.
+sym	crates/generate/src/link_set.rs	relative_location	function	pub(crate)		Where a consumer in `consumer_root` finds the provider in `provider_root`.
+file	crates/generate/src/local_bundle.rs	A bundle a build plugin already fetched, checked against the source's integrity.
+sym	crates/generate/src/local_bundle.rs	LocalBundleOutcome	enum	pub		What checking a local bundle answers.
+sym	crates/generate/src/local_bundle.rs	LocalBundles	typedef	pub		The directory of each bundle a plugin fetched, by source name.
+sym	crates/generate/src/local_bundle.rs	verify_local_bundle	function	pub		Checks the bundle `directory` holds against the source's pinned `integrity`; a source without one is refused, as nothing could be checked...
+file	crates/generate/src/merged_documents.rs	The merged documents of a root, each holding what its apps contribute.
+sym	crates/generate/src/merged_documents.rs	emit_merged_documents	function	pub		Renders the merged documents of `workspace` from the plan of each app, by the app's name in the root's `apps`.
+sym	crates/generate/src/merged_documents.rs	merge_input	function	private	2	
+sym	crates/generate/src/merged_documents.rs	merged_text	function	private	2	
+sym	crates/generate/src/merged_documents.rs	prefix_of	function	private	2	The prefix of each api as the root writes it: an object of texts.
+file	crates/generate/src/native_docs_document.rs	The OpenAPI document the `nativeDocs` artefact of an entry follows, emitted for its api.
+sym	crates/generate/src/native_docs_document.rs	ambiguous_document_problem	function	private	2	
+sym	crates/generate/src/native_docs_document.rs	chosen_document_name	function	private	2	The document name the entry names, or the one document of the api that holds every route.
+sym	crates/generate/src/native_docs_document.rs	emitter_options_of	function	private	2	The options of the placement of the document `name` of the api, without its servers; the defaults when the app places no such document.
+sym	crates/generate/src/native_docs_document.rs	native_docs_document_of	function	pub(crate)		The document of `planned_api` that `entry` follows, emitted under the options its placement writes.
+sym	crates/generate/src/native_docs_document.rs	parse_emitted_document	function	private	2	The emitted YAML read back as the object the target receives.
+sym	crates/generate/src/native_docs_document.rs	quoted	function	private	4	
+file	crates/generate/src/output_namespaces.rs	The namespace of each native entry's output directory, read from its language's project file.
+sym	crates/generate/src/output_namespaces.rs	NO_RESOLVER_CODE	constant	private		
+sym	crates/generate/src/output_namespaces.rs	OutputNamespaces	struct	pub(crate)		What decides the namespace of an output directory, per native language.
+sym	crates/generate/src/output_namespaces.rs	OutputNamespaces.namespace_of	method	pub(crate)		The namespace of `directory` for `entry`; `None` for an entry that is not native.
+sym	crates/generate/src/output_namespaces.rs	OutputNamespaces.read	method	pub(crate)	3	The resolvers the planned entries need, with the problems of the entries and the `outDir` they cannot resolve added to `problems`; none w...
+sym	crates/generate/src/output_namespaces.rs	native_language_of	function	private	3	The language `entry`'s target generates, when it is a native one.
+sym	crates/generate/src/output_namespaces.rs	no_resolver_problem	function	private	2	
+file	crates/generate/src/planned_document.rs	The OpenAPI documents an app plans, each with the IR it serves.
+sym	crates/generate/src/planned_document.rs	PlannedDocument	struct	pub		A planned document with the IR it serves: the api's, or the operations its servers keep.
+sym	crates/generate/src/planned_document.rs	compiled_ir	function	private		
+sym	crates/generate/src/planned_document.rs	document_name	function	pub		The name of a planned document: `<api>`, or `<api>.<document>`.
+sym	crates/generate/src/planned_document.rs	plan_documents	function	pub		The documents of `config` with the IR each serves, planned from the entries whose target is a server.
+sym	crates/generate/src/planned_document.rs	served_ir	function	pub		The IR with only the operations some server entry keeps; all of it when none restricts.
+file	crates/generate/src/planned_entry.rs	A target entry planned for generation: everything the run knows about it.
+sym	crates/generate/src/planned_entry.rs	PlannedApi	struct	pub		One api an entry generates: its IR filtered to the entry's operations, and where it writes.
+sym	crates/generate/src/planned_entry.rs	PlannedEntry	struct	pub		A target entry with its resolved target, role and artefacts, and its apis.
+sym	crates/generate/src/planned_entry.rs	PlannedEntry.resolved	method	pub	3	An entry whose target is resolved, whose artefacts are selected and whose needs and runtimes are read, before its apis are planned.
+file	crates/generate/src/project_locations.rs	The locations of a source named from the project root instead of from the source directory.
+sym	crates/generate/src/project_locations.rs	project_locations	function	pub		`locations` with each file shown under `directory_name`, the source directory as `display_directory` names it.
+file	crates/generate/src/psr4_namespaces.rs	The PSR-4 entries of the app's root `composer.json`: the generated PHP is autoloaded like the app's own, so `outDir` must sit at or below...
+sym	crates/generate/src/psr4_namespaces.rs	AUTOLOAD_MISSING_CODE	constant	private		
+sym	crates/generate/src/psr4_namespaces.rs	COMPOSER_VARIABLE	constant	private		The environment variable Composer reads the name of its `composer.json` from.
+sym	crates/generate/src/psr4_namespaces.rs	DEFAULT_COMPOSER_FILE	constant	private		
+sym	crates/generate/src/psr4_namespaces.rs	NAMESPACE_AMBIGUOUS_CODE	constant	private		
+sym	crates/generate/src/psr4_namespaces.rs	NAMESPACE_INVALID_CODE	constant	private		
+sym	crates/generate/src/psr4_namespaces.rs	NAMESPACE_SEPARATOR	constant	private		
+sym	crates/generate/src/psr4_namespaces.rs	Psr4Namespaces	struct	pub(crate)		Each absolute directory a PSR-4 entry maps, with the namespace prefixes it maps it to.
+sym	crates/generate/src/psr4_namespaces.rs	Psr4Namespaces.from_document	method	private	2	
+sym	crates/generate/src/psr4_namespaces.rs	Psr4Namespaces.namespace_of	method	pub(crate)		The namespace of `directory`, or the refusal of a directory no PSR-4 entry holds, of one that two namespaces map, and of a segment that i...
+sym	crates/generate/src/psr4_namespaces.rs	Psr4Namespaces.out_dir_problem	method	pub(crate)		The refusal of an `outDir` no PSR-4 directory holds, or `None`.
+sym	crates/generate/src/psr4_namespaces.rs	Psr4Namespaces.read	method	pub(crate)	3	The entries of the app's `composer.json`: the file `COMPOSER` names, else `composer.json`, in the working directory.
+file	crates/generate/src/refusal_problem.rs	The problem a target's refusal prints, with the operation, IR member and contract position it names.
+sym	crates/generate/src/refusal_problem.rs	names_pointer	function	private		Whether `message` writes `pointer` as a whole: not followed by `/` or a word character.
+sym	crates/generate/src/refusal_problem.rs	problem_from_refusal	function	pub		The problem a target's refusal prints: its message followed by the operation and IR member it names when the message does not, and the co...
+sym	crates/generate/src/refusal_problem.rs	problems_at_api	function	pub(crate)		The problems of `refusals` of the contract of `api`, each at the location `location_of` gives and at the position in the contract it names.
+file	crates/generate/src/run_preparation.rs	The preparation of a run of generate or check: the config read, each app planned and generated in memory, and every write checked before ...
+sym	crates/generate/src/run_preparation.rs	PlanInputs	struct	pub		What a run takes besides the config: the bundles its host already fetched.
+sym	crates/generate/src/run_preparation.rs	PlannedApp	struct	private		An app with its plan.
+sym	crates/generate/src/run_preparation.rs	RunApp	struct	private		An app of the run: its name in a root's `apps`, absent for a run of one app.
+sym	crates/generate/src/run_preparation.rs	RunConfigLocation	struct	pub		The app or root config a run reads: its file, the name problems give it, and the file its text is read from when a host hands it over.
+sym	crates/generate/src/run_preparation.rs	RunOptions	struct	private		What every app of the run shares.
+sym	crates/generate/src/run_preparation.rs	gather_scoped	function	private	4	As [`gather`], with the refusals of an app of a root named after the app.
+sym	crates/generate/src/run_preparation.rs	plan_each_app	function	private	2	
+sym	crates/generate/src/run_preparation.rs	prepare_apps	function	private	3	
+sym	crates/generate/src/run_preparation.rs	prepare_run	function	pub		Reads the config, plans and generates every app with the generators of `registry`, and checks every write under `policy`; nothing is writ...
+sym	crates/generate/src/run_preparation.rs	scoped	function	private	2	
+sym	crates/generate/src/run_preparation.rs	unknown_local_bundle_problems	function	private	2	
+file	crates/generate/src/source_reader.rs	The reader a command compiles a contract directory through.
+sym	crates/generate/src/source_reader.rs	source_reader	function	pub		A reader over the disk below `directory`, the contract workspace root.
+file	crates/generate/src/stop.rs	What stops a step of the run planning: a refusal the user fixes, or a failure of the run.
+sym	crates/generate/src/stop.rs	Stop	enum	pub		What stops a step that reads files or plans from a config.
+sym	crates/generate/src/stop.rs	Stop.from	method	public	2	
+sym	crates/generate/src/stop.rs	Stop.from	method	public	3	
+sym	crates/generate/src/stop.rs	gather	function	pub(crate)		The value of `step`, or `None` after adding its refusals to `refused`, so a run reports the problems of every step it can still take; a f...
+file	crates/generate/src/workspace_api_names.rs	The entry file of a contract directory and the api names its workspace file declares.
+sym	crates/generate/src/workspace_api_names.rs	KeyIdentity	enum	private		A resolved plain key, comparable and hashable: two keys are one when the `yaml` package's values are equal.
+sym	crates/generate/src/workspace_api_names.rs	KeyIdentity.of	method	private	5	
+sym	crates/generate/src/workspace_api_names.rs	SINGLE_API_ENTRY	constant	pub		The api file a workspace with a single api may use instead of [`WORKSPACE_ENTRY`].
+sym	crates/generate/src/workspace_api_names.rs	WORKSPACE_ENTRY	constant	pub		The workspace file of a contract directory.
+sym	crates/generate/src/workspace_api_names.rs	has_repeated_key	function	private	2	
+sym	crates/generate/src/workspace_api_names.rs	member	function	private	3	The value of the key `name` when `node` is a mapping that has it.
+sym	crates/generate/src/workspace_api_names.rs	parsed_root	function	private	2	The root of the first document, `None` when the text does not parse as the `yaml` package's `parse` reads it: a syntax error, a second do...
+sym	crates/generate/src/workspace_api_names.rs	single_api_name	function	private	2	
+sym	crates/generate/src/workspace_api_names.rs	source_entry_file	function	pub		The entry file a `path` source compiles from: the workspace file, else the single api file; `None` when the directory holds neither.
+sym	crates/generate/src/workspace_api_names.rs	workspace_api_names	function	pub		The api names the directory's entry file declares; `None` when it holds no entry file, the file cannot be read or parsed, or it names its...
+file	crates/generate/src/write_drift.rs	What `check` finds when the files a run would write differ from the committed ones.
+sym	crates/generate/src/write_drift.rs	DriftItems	enum	private		What a write drifted in, or the refusals that are not a drift.
+sym	crates/generate/src/write_drift.rs	DriftKind	struct	private		What one kind of write reports when it drifts.
+sym	crates/generate/src/write_drift.rs	HAND_EDIT_CODES	constant	private		The refusals that mean the committed files were edited by hand, which is a drift.
+sym	crates/generate/src/write_drift.rs	WriteDrift	struct	pub		A drift at `error` fails, at `warning` is reported, `disabled` is not looked for.
+sym	crates/generate/src/write_drift.rs	add_drift	function	private	3	
+sym	crates/generate/src/write_drift.rs	drift_items	function	private	2	
+sym	crates/generate/src/write_drift.rs	file_drift	function	private	2	
+sym	crates/generate/src/write_drift.rs	find_write_drift	function	pub		Compares every planned write with the files on disk.
+sym	crates/generate/src/write_drift.rs	planned_drift	function	private	2	The files a planned write would change, each with how it differs, then the stale ones.
+sym	crates/generate/src/write_drift.rs	refusal_problem	function	private	2	
+file	crates/generate/src/write_plan.rs	Every write of a run, each checked by the writer before the first one is committed.
+sym	crates/generate/src/write_plan.rs	CommittableDocumentWrite	struct	pub		A document directory's write the writer planned.
+sym	crates/generate/src/write_plan.rs	CommittableEntryWrite	struct	pub		An entry's write the writer planned.
+sym	crates/generate/src/write_plan.rs	CommittableWrites	struct	pub		The writes of a run once every check passed.
+sym	crates/generate/src/write_plan.rs	DOCUMENT_OWNER	constant	pub		The writer's owner of a document directory's manifest.
+sym	crates/generate/src/write_plan.rs	DocumentDirectoryWrite	struct	pub		The documents of one directory, written by one writer call under [`DOCUMENT_OWNER`]; `level` is the strictest `checks.openapi` of the doc...
+sym	crates/generate/src/write_plan.rs	DocumentGroup	struct	private		The documents written to one directory, and the level of a drift there.
+sym	crates/generate/src/write_plan.rs	EntryWrite	struct	pub		The write of one entry and api, checked.
+sym	crates/generate/src/write_plan.rs	PlannedWrites	struct	pub		Every write of the run, each checked, nothing written yet.
+sym	crates/generate/src/write_plan.rs	SweptDirectory	struct	pub		A default document directory an app's config plans no document in: documents seampact wrote there are removed.
+sym	crates/generate/src/write_plan.rs	commit_writes	function	pub		Commits every write: each entry's files, then each document directory, printing what each wrote and its warnings.
+sym	crates/generate/src/write_plan.rs	committable_writes	function	pub		The writes as planned writes, or every refusal of the run.
+sym	crates/generate/src/write_plan.rs	document_directories	function	private	2	The documents grouped by directory in first-seen order, then each swept directory that holds documents seampact wrote and no planned docu...
+sym	crates/generate/src/write_plan.rs	document_problem	function	private	2	
+sym	crates/generate/src/write_plan.rs	document_write_problems	function	private	2	The problems of a document directory's write the writer refused.
+sym	crates/generate/src/write_plan.rs	entry_write_problems	function	private	2	The problems of an entry's write the writer refused.
+sym	crates/generate/src/write_plan.rs	holds_written_documents	function	private	2	Whether `directory` holds a manifest of documents seampact wrote.
+sym	crates/generate/src/write_plan.rs	plan_writes	function	pub		Checks every write before the first one: each entry's output directory, then each document directory, and each swept directory that holds...
+sym	crates/generate/src/write_plan.rs	print_line	function	private		One summary line, its text cut and written inert as a problem's fields are: it carries paths and names read from the config and from mani...
+sym	crates/generate/src/write_plan.rs	refused_of	function	private	3	The refusals the run reports with the others.
+sym	crates/generate/src/write_plan.rs	warning_problem	function	private		A warning printed as a refusal is: its code, message, fix, operation and IR member.

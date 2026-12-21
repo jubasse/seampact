@@ -1,0 +1,10 @@
+dir	packages/core/diff/src/report		The text form of a diff report.
+file	packages/core/diff/src/report/README.md	The text form of a diff report.
+file	packages/core/diff/src/report/format.ts	
+sym	packages/core/diff/src/report/format.ts	NO_OPERATION	constant	private		
+sym	packages/core/diff/src/report/format.ts	changeLine	function	private	2	
+sym	packages/core/diff/src/report/format.ts	deprecationLine	function	private	2	
+sym	packages/core/diff/src/report/format.ts	diagnosticLine	function	private	3	
+sym	packages/core/diff/src/report/format.ts	formatDiffReport	function	export		
+sym	packages/core/diff/src/report/format.ts	lines	function	private	3	
+sym	packages/core/diff/src/report/format.ts	valuesText	function	private	2	

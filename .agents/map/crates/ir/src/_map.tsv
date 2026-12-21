@@ -1,0 +1,451 @@
+dir	crates/ir/src		The seampact IR and source-map types, held to the IR JSON...
+sub	crates/ir/src/invariants	The cross-member rules of the IR that the schema subset c...
+file	crates/ir/src/calendar_date.rs	IR calendar dates (grammar 04, ADR 0002 section 4): `YYYY-MM-DD` naming a day of the proleptic Gregorian calendar, years 0001 to 9999.
+sym	crates/ir/src/calendar_date.rs	CALENDAR_DATE_LENGTH	constant	private		The length of `YYYY-MM-DD`.
+sym	crates/ir/src/calendar_date.rs	DAYS_IN_MONTH	constant	private		The days of each month in a common year, January first.
+sym	crates/ir/src/calendar_date.rs	FEBRUARY	constant	private		
+sym	crates/ir/src/calendar_date.rs	FIRST_IR_YEAR	constant	private		The first year of an IR calendar date.
+sym	crates/ir/src/calendar_date.rs	FIRST_YEAR_ZERO_YEAR	constant	private		The first year of a date as `Date.setUTCFullYear` reads it: year 0000 is a leap year.
+sym	crates/ir/src/calendar_date.rs	MONTHS_IN_YEAR	constant	private		
+sym	crates/ir/src/calendar_date.rs	SEPARATOR_POSITIONS	constant	private		The byte positions of the two `-` separators.
+sym	crates/ir/src/calendar_date.rs	calendar_date_fields	function	private	2	The year, month and day of a text shaped `YYYY-MM-DD`, read as numbers.
+sym	crates/ir/src/calendar_date.rs	days_in_month	function	private	2	
+sym	crates/ir/src/calendar_date.rs	is_calendar_date_from_year_zero	function	pub		Whether `text` is `YYYY-MM-DD` in ASCII digits and names a day that exists, year 0000 included as a leap year: the `date` format check of...
+sym	crates/ir/src/calendar_date.rs	is_ir_calendar_date	function	pub		Whether `text` is `YYYY-MM-DD` in ASCII digits and names a day that exists, in years 0001 to 9999: `isIrCalendarDate`.
+sym	crates/ir/src/calendar_date.rs	is_leap_year	function	private	2	
+sym	crates/ir/src/calendar_date.rs	names_existing_day	function	private	3	
+file	crates/ir/src/closed_declaration.rs	The closed-declaration check: an IR declaration read in the open form holds only what this IR revision knows, so a pass may copy it into ...
+sym	crates/ir/src/closed_declaration.rs	ELLIPSIS	constant	private		The mark of a cut unknown string.
+sym	crates/ir/src/closed_declaration.rs	IrClosedCheck	enum	pub		The answer of [`check_ir_closed_declaration`].
+sym	crates/ir/src/closed_declaration.rs	IrClosedDeclaration	interface	pub	2	A declaration a compiler pass may copy from an IR it read into the IR it writes.
+sym	crates/ir/src/closed_declaration.rs	IrClosedDeclaration.DEFINITION	constant	public		The definition name of the IR schema files.
+sym	crates/ir/src/closed_declaration.rs	IrClosedUnknown	struct	pub		A union tag, an open-enum value or a member name outside what this IR revision knows.
+sym	crates/ir/src/closed_declaration.rs	MAX_UNKNOWN_VALUE_LENGTH	constant	private		The length an echoed unknown string is cut to, in UTF-16 code units.
+sym	crates/ir/src/closed_declaration.rs	Sealed	interface	pub		Keeps [`super::IrClosedDeclaration`] to the definitions this crate lists.
+sym	crates/ir/src/closed_declaration.rs	bounded_unknown_text	function	pub		A string cut to the bound of an echoed unknown.
+sym	crates/ir/src/closed_declaration.rs	bounded_unknown_value	function	pub		A string cut to the bound; any other value replaced by its kind, `undefined` when absent.
+sym	crates/ir/src/closed_declaration.rs	check_ir_closed_declaration	function	pub	2	Checks that a declaration read in the open form (an imported api's IR) holds only what this IR revision knows: every union tag a known va...
+sym	crates/ir/src/closed_declaration.rs	closed_declarations	macro	private		
+sym	crates/ir/src/closed_declaration.rs	closed_unknowns	function	private		Every unknown of `declaration`, read as the definition `definition`, below `pointer`.
+sym	crates/ir/src/closed_declaration.rs	push_node_unknowns	function	private		
+sym	crates/ir/src/closed_declaration.rs	push_unknown	function	private		
+sym	crates/ir/src/closed_declaration.rs	push_unknown_members	function	private		
+sym	crates/ir/src/closed_declaration.rs	sealed	module	private		
+file	crates/ir/src/common.rs	The shared IR definitions: names, docs, origins and value sources.
+sym	crates/ir/src/common.rs	DerivedFrom	struct	pub		Present on, and only on, an element the compiler derived (ADR 0004 section 6).
+sym	crates/ir/src/common.rs	Docs	struct	pub		Resolved documentation text.
+sym	crates/ir/src/common.rs	Extensions	typedef	pub		The extension slot: `{ '<prefix>': { '<key>': value } }` (ADR 0004 section 3).
+sym	crates/ir/src/common.rs	Name	struct	pub		A canonical name: word segments plus a role, never a final identifier (ADR 0007 section 1 and its amendment).
+sym	crates/ir/src/common.rs	Origin	struct	pub		Where an element was declared: a JSON Pointer into the merged authoring tree of its layer (ADR 0004 section 6).
+sym	crates/ir/src/common.rs	SchemaRef	typedef	pub		A reference by id to a named object, map or union schema of the schemas catalogue (ADR 0004 section 4).
+sym	crates/ir/src/common.rs	ValueSource	struct	pub		Where a value is read (ADR 0004 section 7).
+file	crates/ir/src/contract.rs	The IR document root and its api-level definitions.
+sym	crates/ir/src/contract.rs	Api	struct	pub	2	The api (ADR 0004 section 2).
+sym	crates/ir/src/contract.rs	ApiCaller	struct	pub	2	The `ApiCaller` definition.
+sym	crates/ir/src/contract.rs	ApiDocument	struct	pub	2	The `ApiDocument` definition.
+sym	crates/ir/src/contract.rs	ApiWire	struct	pub	2	The api-wide conventions a target acts on (ADR 0004 section 13).
+sym	crates/ir/src/contract.rs	Compat	struct	pub	2	The `Compat` definition.
+sym	crates/ir/src/contract.rs	ContractIr	struct	pub		One IR document per api (ADR 0004 sections 1 and 2).
+sym	crates/ir/src/contract.rs	ConventionValue	struct	pub		A resolved convention value with the origin of the node that set it.
+sym	crates/ir/src/contract.rs	Conventions	typedef	pub	2	Resolved conventions, keyed by the dotted path of the convention under 'conventions' (for example 'pathVersion', 'idempotency.header').
+sym	crates/ir/src/contract.rs	ExtensionKeyDecl	struct	pub	2	A declared extension key (ADR 0002 section 12).
+sym	crates/ir/src/contract.rs	LabelApiVersion	struct	pub	2	The `LabelApiVersion` definition.
+sym	crates/ir/src/contract.rs	Lint	struct	pub	3	The `Lint` definition.
+sym	crates/ir/src/contract.rs	LintAllow	struct	pub		An allow of ADR 0002 section 12.
+sym	crates/ir/src/contract.rs	LintRule	struct	pub		A resolved lint severity.
+sym	crates/ir/src/contract.rs	PackRef	struct	pub	2	A pack applied, in application order.
+sym	crates/ir/src/contract.rs	PathApiVersion	struct	pub	2	The `PathApiVersion` definition.
+sym	crates/ir/src/contract.rs	PathVersion	struct	pub	2	The `PathVersion` definition.
+sym	crates/ir/src/contract.rs	Surface	struct	pub	2	The `Surface` definition.
+file	crates/ir/src/declarations.rs	The declarations of the IR catalogues: errors, natures, headers, schemes, identities, rights, rules, scopes, buckets, services and enums.
+sym	crates/ir/src/declarations.rs	ApplicationSignature	struct	pub	2	The `ApplicationSignature` definition.
+sym	crates/ir/src/declarations.rs	BasicScheme	struct	pub		HTTP basic credentials in the Authorization header.
+sym	crates/ir/src/declarations.rs	BearerFacts	struct	pub		Document-only facts of a bearer scheme.
+sym	crates/ir/src/declarations.rs	BearerScheme	struct	pub		A bearer token in the Authorization header.
+sym	crates/ir/src/declarations.rs	Bucket	struct	pub		A rate-limit bucket (ADR 0004 section 4).
+sym	crates/ir/src/declarations.rs	CatalogueEnumSource	struct	pub	2	The `CatalogueEnumSource` definition.
+sym	crates/ir/src/declarations.rs	CookieScheme	struct	pub		A credential in a cookie; 'csrf' names the scheme that carries the CSRF token.
+sym	crates/ir/src/declarations.rs	CredentialIdentity	struct	pub		An identity reached through credential schemes.
+sym	crates/ir/src/declarations.rs	CredentialSchemes	struct	pub		The schemes of a credential identity.
+sym	crates/ir/src/declarations.rs	Enum	struct	pub		An enum; values keep the written order (ADR 0004 section 4).
+sym	crates/ir/src/declarations.rs	ErrorDecl	struct	pub		An error code of the registry (ADR 0004 section 4).
+sym	crates/ir/src/declarations.rs	ErrorHttp	struct	pub		The HTTP attributes of an error code (ADR 0014).
+sym	crates/ir/src/declarations.rs	HeaderDecl	struct	pub		An identity header (ADR 0002 section 9).
+sym	crates/ir/src/declarations.rs	HeaderScheme	struct	pub		A credential in a request header.
+sym	crates/ir/src/declarations.rs	IdentityHeaderUse	struct	pub		A use of the headers catalogue by an identity.
+sym	crates/ir/src/declarations.rs	IgnoreKeysPolicy	struct	pub	2	The `IgnoreKeysPolicy` definition.
+sym	crates/ir/src/declarations.rs	KeepKeysPolicy	struct	pub	2	The `KeepKeysPolicy` definition.
+sym	crates/ir/src/declarations.rs	NatureDecl	struct	pub		A nature of the contract (ADR 0002 section 11).
+sym	crates/ir/src/declarations.rs	NoSubject	struct	pub	2	The `NoSubject` definition.
+sym	crates/ir/src/declarations.rs	OAuth2	struct	pub		The OAuth 2 facts of a bearer scheme, for documents only.
+sym	crates/ir/src/declarations.rs	QueryScheme	struct	pub		A credential in a query parameter.
+sym	crates/ir/src/declarations.rs	ResourceSubject	struct	pub	2	The `ResourceSubject` definition.
+sym	crates/ir/src/declarations.rs	Right	struct	pub		A right (ADR 0004 section 4).
+sym	crates/ir/src/declarations.rs	Rule	struct	pub		A rule (ADR 0004 section 4).
+sym	crates/ir/src/declarations.rs	RuleProof	struct	pub	2	The `RuleProof` definition.
+sym	crates/ir/src/declarations.rs	SchemaPrincipal	struct	pub	2	The `SchemaPrincipal` definition.
+sym	crates/ir/src/declarations.rs	Scope	struct	pub		A scope (ADR 0004 section 4).
+sym	crates/ir/src/declarations.rs	ScopeSubject	struct	pub	2	The `ScopeSubject` definition.
+sym	crates/ir/src/declarations.rs	Service	struct	pub		An upstream service (ADR 0004 section 4).
+sym	crates/ir/src/declarations.rs	SignatureScheme	struct	pub		A signed request, verified as 'signature' says.
+sym	crates/ir/src/declarations.rs	SignedIdentity	struct	pub		An identity reached through one signature scheme (ADR 0013).
+sym	crates/ir/src/declarations.rs	SourceSchemeKey	struct	pub	2	The `SourceSchemeKey` definition.
+sym	crates/ir/src/declarations.rs	TemplateSignature	struct	pub	2	The `TemplateSignature` definition.
+sym	crates/ir/src/declarations.rs	ValueSchemeKey	struct	pub	2	The `ValueSchemeKey` definition.
+sym	crates/ir/src/declarations.rs	VariantsPrincipal	struct	pub	2	The `VariantsPrincipal` definition.
+sym	crates/ir/src/declarations.rs	VocabularyEnumSource	struct	pub	2	The `VocabularyEnumSource` definition.
+file	crates/ir/src/derivation_ids.rs	The derivation ids of the derivation table (ADR 0006 section 5), one constant per row.
+sym	crates/ir/src/derivation_ids.rs	API_GATEWAY	constant	pub		The `api.gateway` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	API_SERVICE	constant	pub		The `api.service` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	BATCH_READ	constant	pub		The `batch.read` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	BINDING_MISMATCH	constant	pub		The `binding.mismatch` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	BODY_LIMIT	constant	pub		The `body.limit` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	BODY_MEDIA	constant	pub		The `body.media` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	BUDGET_TIMEOUT	constant	pub		The `budget.timeout` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	CACHE_ETAG	constant	pub		The `cache.etag` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	CACHE_HEADERS	constant	pub		The `cache.headers` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	CACHE_SENSITIVE	constant	pub		The `cache.sensitive` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	CONCURRENCY_VERSION	constant	pub		The `concurrency.version` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	CONVENTIONS_EVERY	constant	pub		The `conventions.every` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	CSRF_COOKIE_WRITE	constant	pub		The `csrf.cookieWrite` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	DEPRECATION_HEADERS	constant	pub		The `deprecation.headers` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	FIELD_RIGHT_RESTRICTED	constant	pub		The `fieldRight.restricted` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	IDEMPOTENCY_WRITE	constant	pub		The `idempotency.write` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	IDENTITY_AUTHENTICATE	constant	pub		The `identity.authenticate` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	IDENTITY_DEADLINE	constant	pub		The `identity.deadline` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	IDENTITY_HEADER	constant	pub		The `identity.header` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	IDENTITY_UNKNOWN_KEYS	constant	pub		The `identity.unknownKeys` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	IDENTITY_VERSION_TOKEN	constant	pub		The `identity.versionToken` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	INPUT_INVALID	constant	pub		The `input.invalid` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	INPUT_UNKNOWN_KEYS	constant	pub		The `input.unknownKeys` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	MEMBER_NOT_FOUND	constant	pub		The `member.notFound` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	NODE_ERRORS	constant	pub		The `node.errors` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	OWNER_CALLER	constant	pub		The `owner.caller` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	PAGING_GONE	constant	pub		The `paging.gone` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	PAGING_PARAMS	constant	pub		The `paging.params` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	PRINCIPAL_REQUIRES	constant	pub		The `principal.requires` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	REDIRECT_LOCATION	constant	pub		The `redirect.location` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	RELAY_ROUTE	constant	pub		The `relay.route` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	REQUIREMENT_ERRORS	constant	pub		The `requirement.errors` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	RESPONSE_DOWNLOAD	constant	pub		The `response.download` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	RESPONSE_FORMAT	constant	pub		The `response.format` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	RESPONSE_UNDECLARED	constant	pub		The `response.undeclared` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	RULE_BUCKET	constant	pub		The `rule.bucket` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	RULE_PROOF	constant	pub		The `rule.proof` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	SCOPE_ERRORS	constant	pub		The `scope.errors` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	SIGNED_IDENTITY	constant	pub		The `signed.identity` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	SORT_KEY_RESTRICTED	constant	pub		The `sortKey.restricted` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	UNION_HEADER_TAG	constant	pub		The `union.headerTag` row of the derivation table.
+sym	crates/ir/src/derivation_ids.rs	UPSTREAM_MATURITY	constant	pub		The `upstream.maturity` row of the derivation table.
+file	crates/ir/src/document.rs	The two document roots, the IR and the source map, read from and written to JSON.
+sym	crates/ir/src/document.rs	ContractIr.canonical_text	method	pub		The IR bytes: the canonical text of the document.
+sym	crates/ir/src/document.rs	ContractIr.from_json_text	method	pub		Reads an IR document from its JSON text; unknown members are dropped.
+sym	crates/ir/src/document.rs	ContractIr.to_json_value	method	pub		The document as a JSON value, for the canonical writer.
+sym	crates/ir/src/document.rs	SourceMap.canonical_text	method	pub	2	The source-map bytes: the canonical text of the document.
+sym	crates/ir/src/document.rs	SourceMap.from_json_text	method	pub	3	Reads a source map from its JSON text; unknown members are dropped.
+sym	crates/ir/src/document.rs	SourceMap.to_json_value	method	pub	5	The source map as a JSON value, for the canonical writer.
+sym	crates/ir/src/document.rs	from_json_text	function	private	5	
+sym	crates/ir/src/document.rs	to_json_value	function	pub	9	The JSON value of any IR value, as the TypeScript walk reads it.
+file	crates/ir/src/error.rs	The errors of reading and writing IR documents.
+sym	crates/ir/src/error.rs	IrError	enum	pub		An IR document or value that cannot be read or written.
+file	crates/ir/src/formats.rs	Wire formats, paging styles and the templates they write.
+sym	crates/ir/src/formats.rs	ArrayTemplate	struct	pub	2	The `ArrayTemplate` definition.
+sym	crates/ir/src/formats.rs	EachTemplate	struct	pub	2	The `EachTemplate` definition.
+sym	crates/ir/src/formats.rs	ErrorShape	struct	pub	2	The `ErrorShape` definition.
+sym	crates/ir/src/formats.rs	GroupTemplate	struct	pub	2	The `GroupTemplate` definition.
+sym	crates/ir/src/formats.rs	HeaderTemplate	struct	pub	2	The `HeaderTemplate` definition.
+sym	crates/ir/src/formats.rs	LiteralTemplate	struct	pub	2	The `LiteralTemplate` definition.
+sym	crates/ir/src/formats.rs	MetaMember	struct	pub		A member of the format's $meta: 'source' set if and only if 'fill' is 'source' (invariant ir.meta.source).
+sym	crates/ir/src/formats.rs	NamedTemplate	struct	pub	2	The `NamedTemplate` definition.
+sym	crates/ir/src/formats.rs	ObjectTemplate	struct	pub	2	The `ObjectTemplate` definition.
+sym	crates/ir/src/formats.rs	ObjectTemplateMember	struct	pub	2	The `ObjectTemplateMember` definition.
+sym	crates/ir/src/formats.rs	PagingLink	struct	pub	2	The `PagingLink` definition.
+sym	crates/ir/src/formats.rs	PagingRequestRole	struct	pub	2	The `PagingRequestRole` definition.
+sym	crates/ir/src/formats.rs	PagingResponse	struct	pub	2	The `PagingResponse` definition.
+sym	crates/ir/src/formats.rs	PagingStyle	struct	pub		A paging style (A31).
+sym	crates/ir/src/formats.rs	PlainMemberName	struct	pub	2	The `PlainMemberName` definition.
+sym	crates/ir/src/formats.rs	PlainTextPart	struct	pub	2	The `PlainTextPart` definition.
+sym	crates/ir/src/formats.rs	Shape	struct	pub	2	The `Shape` definition.
+sym	crates/ir/src/formats.rs	SlotGroupKey	struct	pub	2	The `SlotGroupKey` definition.
+sym	crates/ir/src/formats.rs	SlotMemberName	struct	pub	2	The `SlotMemberName` definition.
+sym	crates/ir/src/formats.rs	SlotTemplate	struct	pub	2	The `SlotTemplate` definition.
+sym	crates/ir/src/formats.rs	SlotTextPart	struct	pub	2	The `SlotTextPart` definition.
+sym	crates/ir/src/formats.rs	SuccessShapes	struct	pub	2	The `SuccessShapes` definition.
+sym	crates/ir/src/formats.rs	TextGroupKey	struct	pub	2	The `TextGroupKey` definition.
+sym	crates/ir/src/formats.rs	TextTemplate	struct	pub	2	The `TextTemplate` definition.
+sym	crates/ir/src/formats.rs	WireFormat	struct	pub		A wire format (A30, ADR 0008).
+file	crates/ir/src/ids.rs	Id and name newtypes: they tell kinds apart and check nothing.
+sym	crates/ir/src/ids.rs	ir_ids	macro	private		Writes each newtype over its text with `new`, `from_static`, `as_str`, `Display`, `AsRef<str>` and `Borrow<str>`, so an IR map keyed by i...
+file	crates/ir/src/imported.rs	An imported api's IR as read: the open typed form beside the document it decodes from, so the closed check sees the members the typed for...
+sym	crates/ir/src/imported.rs	ImportedIr	struct	pub		An imported api's IR: the typed open form and the JSON document it was read from.
+sym	crates/ir/src/imported.rs	ImportedIr.contract	method	pub	4	The typed open form: an IR from another compiler version may hold a variant or a value this one does not know.
+sym	crates/ir/src/imported.rs	ImportedIr.document	method	pub	10	The document as read, unknown members included.
+sym	crates/ir/src/imported.rs	ImportedIr.from_json_text	method	pub		Reads an imported api's IR from its JSON text, keeping the document as read.
+file	crates/ir/src/instance_walk.rs	The IR schema definitions by name, and the walk of an IR instance as the schema reads it.
+sym	crates/ir/src/instance_walk.rs	DEFINITIONS	variable	private		Every definition of the IR schema files by name (names are unique across the files).
+sym	crates/ir/src/instance_walk.rs	IrInstanceNode	enum	pub		One node of an IR instance, as the schema reads it: an object of a definition, a tagged union object, the value of an open enum, a value ...
+sym	crates/ir/src/instance_walk.rs	IrUnknown	enum	pub		A tag outside a union's known variants, or a value outside an open enum's known values (ADR 0005 section 3).
+sym	crates/ir/src/instance_walk.rs	KNOWN_VALUES_KEYWORD	constant	pub		The known-values annotation of an open enum (`packages/core/spec/schemas/ir/README.md`).
+sym	crates/ir/src/instance_walk.rs	MUST_ACT_KEYWORD	constant	private		The must-act annotation of a union or an open enum: an unknown value makes the IR invalid for every reader.
+sym	crates/ir/src/instance_walk.rs	Resolved	struct	private		A schema node with its `$ref` chain followed, and the last definition the chain named.
+sym	crates/ir/src/instance_walk.rs	VariantTag	struct	private		The tag value of one union variant, and the variant's schema.
+sym	crates/ir/src/instance_walk.rs	broken_schemas	function	private		
+sym	crates/ir/src/instance_walk.rs	ir_definition	function	pub		The IR schema definition named `name`, or `None` for a name no schema file defines.
+sym	crates/ir/src/instance_walk.rs	is_must_act	function	private	3	
+sym	crates/ir/src/instance_walk.rs	read_definitions	function	private	2	
+sym	crates/ir/src/instance_walk.rs	resolve	function	private		
+sym	crates/ir/src/instance_walk.rs	variant_tags	function	private		The tag values of a union's variants, in schema order.
+sym	crates/ir/src/instance_walk.rs	visit_ir_unknown	function	pub		The node's unknown union tag or unknown open-enum value, if it is one: the one reading of "unknown" the closed-declaration check shares w...
+sym	crates/ir/src/instance_walk.rs	visit_named_string	function	private	2	A string of a definition whose schema is `type: string`: an id, a code, a reason.
+sym	crates/ir/src/instance_walk.rs	walk_ir_instance	function	pub		Visits every IR object, tagged union and open-enum value of `value`, read as `schema`.
+file	crates/ir/src/integers.rs	The integer members of the IR, each read through the shared JS-integer reader with the bounds its schema gives.
+sym	crates/ir/src/integers.rs	HTTP_STATUS_MAX	constant	private		The highest HTTP status an error, a response or an example carries.
+sym	crates/ir/src/integers.rs	HTTP_STATUS_MIN	constant	private		The lowest HTTP status an error, a response or an example carries.
+sym	crates/ir/src/integers.rs	HTTP_STATUS_RANGE	constant	pub		The HTTP statuses an error, a response or an example of the IR carries.
+sym	crates/ir/src/integers.rs	NAME_STATUS_MAX	constant	private		The highest status a name carries (`Name.status`).
+sym	crates/ir/src/integers.rs	NAME_STATUS_MIN	constant	private		The lowest status a name carries (`Name.status`).
+sym	crates/ir/src/integers.rs	PAGING_BASE_MAX	constant	private		The highest first page or offset number (`PagingRequestRole.base`).
+sym	crates/ir/src/integers.rs	PREFIX_BITS_MAX	constant	private		The longest address prefix, an IPv6 one (`ValueSource.prefixBits`).
+sym	crates/ir/src/integers.rs	count	function	pub(crate)		An integer from 0 to 2^53 - 1: a size, a limit or a duration.
+sym	crates/ir/src/integers.rs	http_status	function	pub(crate)		An HTTP status.
+sym	crates/ir/src/integers.rs	optional_count	function	pub		An optional [`count`].
+sym	crates/ir/src/integers.rs	optional_http_status	function	pub(crate)		An optional HTTP status.
+sym	crates/ir/src/integers.rs	optional_name_status	function	pub(crate)		The optional status of a name.
+sym	crates/ir/src/integers.rs	optional_paging_base	function	pub(crate)		The optional first page or offset number.
+sym	crates/ir/src/integers.rs	optional_prefix_bits	function	pub(crate)		The optional prefix length of an address.
+sym	crates/ir/src/integers.rs	positive	function	pub(crate)		An integer from 1 to 2^53 - 1: a version, a revision, a line or a column.
+file	crates/ir/src/ir_map.rs	The IR map: a catalogue or plain map whose keys iterate in JavaScript's own-key order.
+sym	crates/ir/src/ir_map.rs	IrMap	struct	pub	2	An IR catalogue (keyed by an id newtype) or plain map (keyed by `String`).
+sym	crates/ir/src/ir_map.rs	IrMap.IntoIter	typedef	public		
+sym	crates/ir/src/ir_map.rs	IrMap.IntoIter	typedef	public	3	
+sym	crates/ir/src/ir_map.rs	IrMap.IntoIter	typedef	public	5	
+sym	crates/ir/src/ir_map.rs	IrMap.Item	typedef	public	2	
+sym	crates/ir/src/ir_map.rs	IrMap.Item	typedef	public	3	
+sym	crates/ir/src/ir_map.rs	IrMap.Item	typedef	public	4	
+sym	crates/ir/src/ir_map.rs	IrMap.contains_key	method	pub		Whether `key` is present.
+sym	crates/ir/src/ir_map.rs	IrMap.default	method	public		
+sym	crates/ir/src/ir_map.rs	IrMap.eq	method	public		
+sym	crates/ir/src/ir_map.rs	IrMap.fmt	method	public	3	
+sym	crates/ir/src/ir_map.rs	IrMap.from_iter	method	public		Inserts each entry in turn, so the result has JavaScript's own-key order.
+sym	crates/ir/src/ir_map.rs	IrMap.get	method	pub		The value of `key`, if present.
+sym	crates/ir/src/ir_map.rs	IrMap.get_mut	method	pub	2	The value of `key`, mutable, if present; its place does not change.
+sym	crates/ir/src/ir_map.rs	IrMap.insert	method	pub	2	Sets `key` to `value` and returns the value it replaces.
+sym	crates/ir/src/ir_map.rs	IrMap.into_iter	method	public		
+sym	crates/ir/src/ir_map.rs	IrMap.into_iter	method	public	3	
+sym	crates/ir/src/ir_map.rs	IrMap.into_iter	method	public	4	
+sym	crates/ir/src/ir_map.rs	IrMap.is_empty	method	pub		Whether the map has no entry.
+sym	crates/ir/src/ir_map.rs	IrMap.iter	method	pub		The entries in iteration order.
+sym	crates/ir/src/ir_map.rs	IrMap.iter_mut	method	pub		The entries in iteration order, values mutable; no key can move.
+sym	crates/ir/src/ir_map.rs	IrMap.keys	method	pub	5	The keys in iteration order.
+sym	crates/ir/src/ir_map.rs	IrMap.len	method	pub		The number of entries.
+sym	crates/ir/src/ir_map.rs	IrMap.new	method	pub		An empty map.
+sym	crates/ir/src/ir_map.rs	IrMap.remove	method	pub		Removes `key` and returns its value; the other entries keep their order.
+sym	crates/ir/src/ir_map.rs	IrMap.serialize	method	public		
+sym	crates/ir/src/ir_map.rs	IrMap.sort_in_ir_order	method	pub	2	Sorts the entries in IR order: array-index keys first in ascending value, then the other keys by UTF-16 code units, the order of the map ...
+sym	crates/ir/src/ir_map.rs	IrMap.values	method	pub	3	The values in iteration order.
+sym	crates/ir/src/ir_map.rs	IrMap.values_mut	method	pub		The values in iteration order, mutable.
+sym	crates/ir/src/ir_map.rs	IrMapVisitor	struct	private	2	
+sym	crates/ir/src/ir_map.rs	Value	typedef	private		
+sym	crates/ir/src/ir_map.rs	deserialize	function	private		
+sym	crates/ir/src/ir_map.rs	expecting	function	private		
+sym	crates/ir/src/ir_map.rs	ir_key_order	function	private	2	
+sym	crates/ir/src/ir_map.rs	visit_map	function	private		
+file	crates/ir/src/layer.rs	The layer of an origin: a closed set, with any other text refused at decode.
+sym	crates/ir/src/layer.rs	LOCATION_SEPARATOR	constant	private		The character a pack name cannot hold: it separates a layer from a pointer in a location key.
+sym	crates/ir/src/layer.rs	Layer	enum	pub		The layer an origin was written in (`Origin.layer`, the pattern `^(api|shared|base|core|workspace|pack:[^#]+)$`).
+sym	crates/ir/src/layer.rs	Layer.Err	typedef	public		
+sym	crates/ir/src/layer.rs	Layer.deserialize	method	public		
+sym	crates/ir/src/layer.rs	Layer.fmt	method	public	3	
+sym	crates/ir/src/layer.rs	Layer.from_str	method	public		
+sym	crates/ir/src/layer.rs	Layer.serialize	method	public		
+sym	crates/ir/src/layer.rs	PACK_PREFIX	constant	private		The prefix of a pack layer, `pack:<name>`.
+sym	crates/ir/src/layer.rs	pack_layer	function	private	2	
+file	crates/ir/src/lib.rs	The seampact IR and source-map types, held to the IR JSON Schemas.
+sym	crates/ir/src/lib.rs	calendar_date	module	private		
+sym	crates/ir/src/lib.rs	closed_declaration	module	private		
+sym	crates/ir/src/lib.rs	common	module	private		
+sym	crates/ir/src/lib.rs	contract	module	private		
+sym	crates/ir/src/lib.rs	declarations	module	private		
+sym	crates/ir/src/lib.rs	derivation_ids	module	pub		
+sym	crates/ir/src/lib.rs	document	module	private	2	
+sym	crates/ir/src/lib.rs	error	module	private		
+sym	crates/ir/src/lib.rs	formats	module	private		
+sym	crates/ir/src/lib.rs	ids	module	private		
+sym	crates/ir/src/lib.rs	imported	module	private		
+sym	crates/ir/src/lib.rs	instance_walk	module	private		
+sym	crates/ir/src/lib.rs	integers	module	private		
+sym	crates/ir/src/lib.rs	invariants	module	private		
+sym	crates/ir/src/lib.rs	ir_map	module	private		
+sym	crates/ir/src/lib.rs	layer	module	private		
+sym	crates/ir/src/lib.rs	open_enums	module	private		
+sym	crates/ir/src/lib.rs	operation	module	private		
+sym	crates/ir/src/lib.rs	same_type_use	module	private		
+sym	crates/ir/src/lib.rs	schema_files	module	private		
+sym	crates/ir/src/lib.rs	schemas	module	private		
+sym	crates/ir/src/lib.rs	sensitive_field	module	private		
+sym	crates/ir/src/lib.rs	source_map	module	private		
+sym	crates/ir/src/lib.rs	support	module	private		
+sym	crates/ir/src/lib.rs	unions	module	private	2	
+sym	crates/ir/src/lib.rs	version	module	private		
+file	crates/ir/src/open_enums.rs	Open enums: the string definitions with `x-seampact-known` values, and their registry.
+sym	crates/ir/src/open_enums.rs	OpenEnumEntry	struct	pub		One open enum of the IR schemas, as its registry entry lists it.
+sym	crates/ir/src/open_enums.rs	ResponseHeaderSemantic.from	method	public	5	
+sym	crates/ir/src/open_enums.rs	UnknownValue	struct	pub		A value of an open enum that this IR revision does not know, kept as read.
+sym	crates/ir/src/open_enums.rs	UnknownValue.as_str	method	pub		The value as read.
+sym	crates/ir/src/open_enums.rs	UnknownValue.fmt	method	public	3	
+sym	crates/ir/src/open_enums.rs	open_enums	macro	private		Writes each open enum, its `as_str`, `known`, `Display` and serde, and the [`OPEN_ENUMS`] registry; one invocation lists every definition...
+file	crates/ir/src/operation.rs	Operations and every definition they hold.
+sym	crates/ir/src/operation.rs	Binding	struct	pub	2	The `Binding` definition.
+sym	crates/ir/src/operation.rs	Cache	struct	pub	2	Cache settings (ADR 0004 section 7).
+sym	crates/ir/src/operation.rs	CacheDirectives	struct	pub	2	The `CacheDirectives` definition.
+sym	crates/ir/src/operation.rs	CallerCacheControl	struct	pub	2	The `CallerCacheControl` definition.
+sym	crates/ir/src/operation.rs	Concurrency	struct	pub	2	The `Concurrency` definition.
+sym	crates/ir/src/operation.rs	Degradable	struct	pub	2	The `Degradable` definition.
+sym	crates/ir/src/operation.rs	Deprecation	struct	pub	2	The `Deprecation` definition.
+sym	crates/ir/src/operation.rs	DerivedCsrf	struct	pub	2	The `DerivedCsrf` definition.
+sym	crates/ir/src/operation.rs	DerivedIdempotency	struct	pub	2	The `DerivedIdempotency` definition.
+sym	crates/ir/src/operation.rs	ErrorRoleBinding	struct	pub	2	A role this code answers on the operation and the template filling its params from the role's data (ADR 0006 section 6).
+sym	crates/ir/src/operation.rs	ExemptCsrf	struct	pub	2	The `ExemptCsrf` definition.
+sym	crates/ir/src/operation.rs	ExemptIdempotency	struct	pub	2	The `ExemptIdempotency` definition.
+sym	crates/ir/src/operation.rs	FieldRight	struct	pub		A field right, materialised so targets never walk schemas (FR-23).
+sym	crates/ir/src/operation.rs	FieldRightSubject	struct	pub	2	The `FieldRightSubject` definition.
+sym	crates/ir/src/operation.rs	FieldWire	struct	pub		The wire form of a form or multipart field: a query wire kind with style, explode and brackets, or kind 'file' or 'json' alone (invariant...
+sym	crates/ir/src/operation.rs	IdentityAccess	struct	pub	2	The `IdentityAccess` definition.
+sym	crates/ir/src/operation.rs	IgnoreUnknownQuery	struct	pub	2	The `IgnoreUnknownQuery` definition.
+sym	crates/ir/src/operation.rs	InputField	struct	pub	2	The `InputField` definition.
+sym	crates/ir/src/operation.rs	InputProof	struct	pub	2	A body field the compiler adds to the input for a rule proof read in the body (derivation 'rule.proof'): required and sensitive (ADR 0002...
+sym	crates/ir/src/operation.rs	Operation	struct	pub		An HTTP operation (ADR 0004 section 7).
+sym	crates/ir/src/operation.rs	OperationError	struct	pub		A code the operation can answer, declared or derived.
+sym	crates/ir/src/operation.rs	OperationExample	struct	pub		A route example; with 'error', 'value' holds the code's params.
+sym	crates/ir/src/operation.rs	OperationInput	struct	pub		The request body.
+sym	crates/ir/src/operation.rs	OperationMaturity	struct	pub	2	The `OperationMaturity` definition.
+sym	crates/ir/src/operation.rs	OperationRef	struct	pub		A kind-tagged operation reference (ADR 0014).
+sym	crates/ir/src/operation.rs	OperationResource	struct	pub		The collection or single it belongs to.
+sym	crates/ir/src/operation.rs	OperationScope	struct	pub	2	The `OperationScope` definition.
+sym	crates/ir/src/operation.rs	OptionalAccess	struct	pub	2	The `OptionalAccess` definition.
+sym	crates/ir/src/operation.rs	Owner	struct	pub	2	The `Owner` definition.
+sym	crates/ir/src/operation.rs	Paging	struct	pub		The paging of a list; 'style' is absent for an unpaged list.
+sym	crates/ir/src/operation.rs	Param	struct	pub		A path, query or header parameter, declared (origin) or derived (derivedFrom).
+sym	crates/ir/src/operation.rs	Params	struct	pub	2	The `Params` definition.
+sym	crates/ir/src/operation.rs	PrincipalRequirement	struct	pub	2	The `PrincipalRequirement` definition.
+sym	crates/ir/src/operation.rs	PublicAccess	struct	pub	2	The `PublicAccess` definition.
+sym	crates/ir/src/operation.rs	QueryWire	struct	pub		The wire form of a query parameter (FR-30).
+sym	crates/ir/src/operation.rs	RefuseUnknownQuery	struct	pub	2	The `RefuseUnknownQuery` definition.
+sym	crates/ir/src/operation.rs	RequirementSubject	struct	pub	2	The `RequirementSubject` definition.
+sym	crates/ir/src/operation.rs	Response	struct	pub		A success or derived non-error response.
+sym	crates/ir/src/operation.rs	ResponseHeader	struct	pub	2	The `ResponseHeader` definition.
+sym	crates/ir/src/operation.rs	RetryHeader	struct	pub	2	The retry header of a 429 from a bucket rule (grammar 13, rateLimit).
+sym	crates/ir/src/operation.rs	RightRequirement	struct	pub	2	The `RightRequirement` definition.
+sym	crates/ir/src/operation.rs	RuleRequirement	struct	pub	2	The `RuleRequirement` definition.
+sym	crates/ir/src/operation.rs	SortKey	struct	pub	2	The `SortKey` definition.
+file	crates/ir/src/same_type_use.rs	Whether two type uses accept the same values (ADR 0004 section 5).
+sym	crates/ir/src/same_type_use.rs	ANNOTATION_MEMBERS	constant	private		The members that say where and how a use is written, not what it accepts.
+sym	crates/ir/src/same_type_use.rs	canonical_without_annotations	function	private	2	The canonical JSON text of a type use, the annotation members left out.
+sym	crates/ir/src/same_type_use.rs	is_ir_same_type_use	function	pub		True when the two type uses differ in annotations only: `docs`, `examples`, `origin` and a narrowing's `reason` are left out at every dep...
+sym	crates/ir/src/same_type_use.rs	without_annotations	function	private	2	
+file	crates/ir/src/schema_files.rs	The IR JSON Schema files, embedded from `packages/core/spec/schemas/ir`.
+sym	crates/ir/src/schema_files.rs	IR_SCHEMA_FILES	constant	pub		Every IR JSON Schema file; `ir.schema.json` is the root of the IR document, `source-map.schema.json` the root of the source map.
+sym	crates/ir/src/schema_files.rs	IrSchemaFile	struct	pub		One IR JSON Schema file: its file name and text.
+sym	crates/ir/src/schema_files.rs	ir_schema_file	macro	private		Embeds the IR schema file `name`.
+file	crates/ir/src/schemas.rs	Named schemas, scalars and type uses.
+sym	crates/ir/src/schemas.rs	ArrayTypeUse	struct	pub	2	The `ArrayTypeUse` definition.
+sym	crates/ir/src/schemas.rs	BodyUnionTag	struct	pub	2	The `BodyUnionTag` definition.
+sym	crates/ir/src/schemas.rs	EnumNarrowing	struct	pub	2	The `EnumNarrowing` definition.
+sym	crates/ir/src/schemas.rs	EnumTypeUse	struct	pub	2	The `EnumTypeUse` definition.
+sym	crates/ir/src/schemas.rs	FieldRestriction	struct	pub	2	A restrictedTo mark (ADR 0003 section 6).
+sym	crates/ir/src/schemas.rs	FileTypeUse	struct	pub		A multipart field or a download (A39).
+sym	crates/ir/src/schemas.rs	HeaderUnionTag	struct	pub	2	The `HeaderUnionTag` definition.
+sym	crates/ir/src/schemas.rs	JsonContent	struct	pub		A form or multipart text field holding JSON.
+sym	crates/ir/src/schemas.rs	MapSchema	struct	pub	2	The `MapSchema` definition.
+sym	crates/ir/src/schemas.rs	ObjectSchema	struct	pub	2	The `ObjectSchema` definition.
+sym	crates/ir/src/schemas.rs	OpaqueTypeUse	struct	pub		Any JSON value, unchecked (ADR 0003 section 2).
+sym	crates/ir/src/schemas.rs	Pattern	struct	pub		A pattern refinement: the written text and its normalised form (ADR 0003 section 9).
+sym	crates/ir/src/schemas.rs	Property	struct	pub	2	
+sym	crates/ir/src/schemas.rs	RefTypeUse	struct	pub	2	The `RefTypeUse` definition.
+sym	crates/ir/src/schemas.rs	Refinements	struct	pub	2	The refinements of a scalar (ADR 0003 sections 1 and 8); numeric ones are decimal literal strings, compared numerically.
+sym	crates/ir/src/schemas.rs	Scalar	struct	pub		A named format of the scalars catalogue: a base type plus refinements (ADR 0003 section 8).
+sym	crates/ir/src/schemas.rs	ScalarTypeUse	struct	pub		A scalar use.
+sym	crates/ir/src/schemas.rs	Schema.origin	method	pub	17	Where the schema was declared, whatever its kind.
+sym	crates/ir/src/schemas.rs	UnionSchema	struct	pub	2	The `UnionSchema` definition.
+sym	crates/ir/src/schemas.rs	UnionVariant	struct	pub	3	The `UnionVariant` definition.
+sym	crates/ir/src/schemas.rs	UnknownKeys	struct	pub		Unknown keys of an input use (ADR 0003 section 4).
+file	crates/ir/src/sensitive_field.rs	Where the responses of an operation carry a sensitive value (ADR 0003 section 6).
+sym	crates/ir/src/sensitive_field.rs	Holder	enum	private		What holds the value being walked, which is also where a sensitive value below it is reported.
+sym	crates/ir/src/sensitive_field.rs	Holder.place	method	private	2	
+sym	crates/ir/src/sensitive_field.rs	Holder.response	method	private	16	
+sym	crates/ir/src/sensitive_field.rs	Holder.to_reach	method	private		
+sym	crates/ir/src/sensitive_field.rs	HolderPlace	enum	private		The kind of a holder, which keys the visited set.
+sym	crates/ir/src/sensitive_field.rs	IrSensitiveReach	enum	pub		A sensitive value a response carries.
+sym	crates/ir/src/sensitive_field.rs	IrSensitiveReach.fmt	method	public	3	
+sym	crates/ir/src/sensitive_field.rs	MissingSchemaError	struct	pub		A referenced schema that the schema map lacks.
+sym	crates/ir/src/sensitive_field.rs	MissingSchemas	enum	private		What a walk does at a referenced schema the map lacks.
+sym	crates/ir/src/sensitive_field.rs	Step	enum	private		One thing still to do, in the order the walk meets it: report a reach, or walk a use or a schema.
+sym	crates/ir/src/sensitive_field.rs	Walk	struct	private		
+sym	crates/ir/src/sensitive_field.rs	find_ir_sensitive_param_reaches	function	pub		Every sensitive value the params schema of an error code carries, walked as the body of one response: each reach has `response` 0, and is...
+sym	crates/ir/src/sensitive_field.rs	find_ir_sensitive_param_reaches_skipping_missing	function	pub		Like [`find_ir_sensitive_param_reaches`], but a referenced schema the map lacks is skipped.
+sym	crates/ir/src/sensitive_field.rs	find_ir_sensitive_reaches	function	pub		Every sensitive value the responses carry, in response order, each body before its headers.
+sym	crates/ir/src/sensitive_field.rs	find_ir_sensitive_reaches_skipping_missing	function	pub		Like [`find_ir_sensitive_reaches`], but a referenced schema the map lacks is skipped.
+sym	crates/ir/src/sensitive_field.rs	sensitive_reach_text	function	pub	2	The reach as a phrase for a message: what is sensitive and where.
+sym	crates/ir/src/sensitive_field.rs	steps_of	function	private	2	
+sym	crates/ir/src/sensitive_field.rs	steps_of_properties	function	private	2	
+sym	crates/ir/src/sensitive_field.rs	steps_of_schema	function	private	2	
+sym	crates/ir/src/sensitive_field.rs	steps_of_use	function	private	2	
+sym	crates/ir/src/sensitive_field.rs	walk_params	function	private	3	
+sym	crates/ir/src/sensitive_field.rs	walk_responses	function	private	3	
+sym	crates/ir/src/sensitive_field.rs	walk_schema	function	private	2	
+sym	crates/ir/src/sensitive_field.rs	walk_steps	function	private	3	
+sym	crates/ir/src/sensitive_field.rs	walk_use	function	private	3	Walks with an explicit stack, so a long chain of schemas cannot overflow the call stack.
+file	crates/ir/src/source_map.rs	The source map: where each IR location was written.
+sym	crates/ir/src/source_map.rs	SourceLocation	struct	pub	2	A location in a source file.
+sym	crates/ir/src/source_map.rs	SourceMap	struct	pub	2	The `SourceMap` definition.
+file	crates/ir/src/support.rs	What a reader declares it reads, checked against an IR document read as untrusted data or against a typed IR (ADR 0005 sections 2 and 3).
+sym	crates/ir/src/support.rs	IrSupport	struct	pub		What a reader declares it reads: the `irVersion` values, the exact `irRevision`, and the declaration kinds and must-understand features i...
+sym	crates/ir/src/support.rs	IrSupportCode	enum	pub		Why a document is not one a reader reads.
+sym	crates/ir/src/support.rs	IrSupportCode.as_str	method	pub		The code as the TypeScript writes it.
+sym	crates/ir/src/support.rs	IrSupportMismatch	struct	pub		One unsupported member of a document.
+sym	crates/ir/src/support.rs	IrSupportValue	enum	pub		A value a mismatch shows: a string or a number.
+sym	crates/ir/src/support.rs	UnknownKind	enum	private	6	
+sym	crates/ir/src/support.rs	UnknownKind.code	method	private	4	
+sym	crates/ir/src/support.rs	UnknownKind.known	method	private		
+sym	crates/ir/src/support.rs	UnknownKind.noun	method	private		
+sym	crates/ir/src/support.rs	check_contract_ir_support	function	pub		The mismatches [`check_ir_support`] finds in the encoding of `ir`, read from its typed members so a reader holding a [`ContractIr`] does ...
+sym	crates/ir/src/support.rs	check_ir_support	function	pub		One named mismatch per unsupported `irVersion`, different `irRevision`, unknown kind or unknown feature, top level and per operation.
+sym	crates/ir/src/support.rs	check_operation	function	private	2	
+sym	crates/ir/src/support.rs	integer_shown	function	private	3	
+sym	crates/ir/src/support.rs	is_integer	function	private	3	
+sym	crates/ir/src/support.rs	json_type	function	private		
+sym	crates/ir/src/support.rs	list_of	function	private	4	The items of a list; a value that is no array is named and read as empty, as the TypeScript does after naming it.
+sym	crates/ir/src/support.rs	operation_kind_mismatch	function	private	2	
+sym	crates/ir/src/support.rs	revision_mismatch	function	private	3	
+sym	crates/ir/src/support.rs	shown	function	private	3	
+sym	crates/ir/src/support.rs	shown_text	function	private		
+sym	crates/ir/src/support.rs	texts	function	private		
+sym	crates/ir/src/support.rs	unknown_in	function	private	3	
+sym	crates/ir/src/support.rs	unknown_mismatch	function	private	3	
+sym	crates/ir/src/support.rs	unknown_names_in	function	private	4	
+sym	crates/ir/src/support.rs	version_mismatch	function	private	3	
+file	crates/ir/src/unions.rs	Tagged unions: the `discriminator` and `oneOf` definitions, their tag dispatch and registry.
+sym	crates/ir/src/unions.rs	NarrowUnionError	struct	pub		A union value narrowed to its closed form holds a variant this IR revision does not know.
+sym	crates/ir/src/unions.rs	NarrowUnionError.of	method	private	5	
+sym	crates/ir/src/unions.rs	NarrowUnionError.tag	method	pub	13	The tag of the unknown variant.
+sym	crates/ir/src/unions.rs	NarrowUnionError.union	method	pub	6	The union's definition name.
+sym	crates/ir/src/unions.rs	SCALAR_TAG	constant	private		The tag of a scalar type use.
+sym	crates/ir/src/unions.rs	TAG_AFTER_ID_UNIONS	constant	private		The unions TypeScript writes with `id` before the tag: the `schemes` and `identities` declarations.
+sym	crates/ir/src/unions.rs	TAG_MEMBER	constant	private		The tag member of a type use.
+sym	crates/ir/src/unions.rs	TagPlace	enum	private		Where a union writes its tag member among the variant's members.
+sym	crates/ir/src/unions.rs	UnionEntry	struct	pub		One union of the IR schemas, as its registry entry lists it.
+sym	crates/ir/src/unions.rs	UnknownVariant	struct	pub		A variant of a union that this IR revision does not know, kept as read.
+sym	crates/ir/src/unions.rs	UnknownVariant.raw	method	pub	2	The whole object as read, its tag included.
+sym	crates/ir/src/unions.rs	UnknownVariant.read	method	private	5	
+sym	crates/ir/src/unions.rs	UnknownVariant.tag	method	pub	5	The tag as read.
+sym	crates/ir/src/unions.rs	deserialize	function	pub(crate)		
+sym	crates/ir/src/unions.rs	ir_unions	macro	private		Writes each union, its `tag`, serde by tag dispatch and the [`UNIONS`] registry; one invocation lists every definition, so the registry c...
+sym	crates/ir/src/unions.rs	scalar_type_use_member	module	pub(crate)		Reads and writes `Scalar.type`, the one member that holds a variant struct, not its union: with its tag, as the schema's `ScalarTypeUse` ...
+sym	crates/ir/src/unions.rs	serialize	function	pub(crate)	3	
+sym	crates/ir/src/unions.rs	serialize_tagged	function	private		Writes a known variant: the tag member, then the variant's members, or the tag right after `id` for the unions [`TAG_AFTER_ID_UNIONS`] na...
+sym	crates/ir/src/unions.rs	tag_of	function	private		The tag of a union value: a missing or non-string tag is a decode error, as in the schema.
+sym	crates/ir/src/unions.rs	tag_place	function	private		
+sym	crates/ir/src/unions.rs	union_tags	function	pub		The tag member and known tags of the union named `definition`, or `None` for a name that is no IR union.
+file	crates/ir/src/version.rs	The IR version and revision this crate reads and writes (ADR 0005 section 2).
+sym	crates/ir/src/version.rs	IR_REVISION	constant	pub		`irRevision`: rises by one with every IR change PR (`schemas/ir/CHANGE-TEMPLATE.md`).
+sym	crates/ir/src/version.rs	IR_VERSION	constant	pub		`irVersion`: 1 until 1.0 and through 1.x.

@@ -1,0 +1,41 @@
+dir	crates/gen-api-platform/src/php		
+file	crates/gen-api-platform/src/php/bundle_services.rs	The services the api's bundle registers for the API Platform classes (`ApiPlatformFlavour.php`, `bundleStatements`): the reply decorator,...
+sym	crates/gen-api-platform/src/php/bundle_services.rs	CACHE_WARMER_TAG	constant	private		
+sym	crates/gen-api-platform/src/php/bundle_services.rs	TAGGED_ITERATOR_ARGUMENT	constant	private		
+sym	crates/gen-api-platform/src/php/bundle_services.rs	bundle_services	function	pub(crate)		The statements that register the reply decorator and the processors, then the metadata check when the boot check is on.
+sym	crates/gen-api-platform/src/php/bundle_services.rs	metadata_check	function	private	2	
+sym	crates/gen-api-platform/src/php/bundle_services.rs	reply_decorator	function	private	2	
+sym	crates/gen-api-platform/src/php/bundle_services.rs	tagged_input_rules_argument	function	private	2	
+file	crates/gen-api-platform/src/php/placement.rs	The names of one api's API Platform classes (`ApiPlatformPlacement.php`), claimed beside the Symfony placement's under `<namespace>\ApiPl...
+sym	crates/gen-api-platform/src/php/placement.rs	ApiPlatformPlacement	struct	pub(crate)	2	The classes the api-platform target claimed.
+sym	crates/gen-api-platform/src/php/placement.rs	ApiPlatformPlacement.groups	method	pub(crate)	2	Each endpoints interface with its resource, in the order of their first operation.
+sym	crates/gen-api-platform/src/php/placement.rs	ApiPlatformPlacement.processor_class	method	pub(crate)		The processor class of the operation `operation_id`.
+sym	crates/gen-api-platform/src/php/placement.rs	ApiPlatformPlacement.reply_decorator_class	method	pub(crate)	2	The api's reply decorator class.
+sym	crates/gen-api-platform/src/php/placement.rs	PROCESSOR_SUFFIX	constant	private		
+sym	crates/gen-api-platform/src/php/placement.rs	REPLY_DECORATOR_SUFFIX	constant	private		
+sym	crates/gen-api-platform/src/php/placement.rs	RESOURCE_SUFFIX	constant	private		
+sym	crates/gen-api-platform/src/php/placement.rs	ResourceGroup	struct	pub(crate)		One endpoints interface and what API Platform writes for it.
+sym	crates/gen-api-platform/src/php/placement.rs	claim_placement	function	pub(crate)		Claims the reply decorator, the resource of each endpoints interface and the processor of each operation of `claim` in `layout`.
+file	crates/gen-api-platform/src/php/processor.rs	The processor of one operation (`ProcessorFile.php`): API Platform runs it after the boundary admitted the request, and it hands the type...
+sym	crates/gen-api-platform/src/php/processor.rs	BYPASSED_EXCEPTION	constant	private		
+sym	crates/gen-api-platform/src/php/processor.rs	HANDLER_PARAMETER	constant	private		
+sym	crates/gen-api-platform/src/php/processor.rs	INPUT_ATTRIBUTE	constant	private		
+sym	crates/gen-api-platform/src/php/processor.rs	INPUT_PARAMETER	constant	private		
+sym	crates/gen-api-platform/src/php/processor.rs	OBJECT_TYPE	constant	private		
+sym	crates/gen-api-platform/src/php/processor.rs	constructor	function	private	2	
+sym	crates/gen-api-platform/src/php/processor.rs	handle_method	function	private	2	
+sym	crates/gen-api-platform/src/php/processor.rs	processor_declaration	function	private	2	
+sym	crates/gen-api-platform/src/php/processor.rs	processor_declarations	function	pub(crate)		The processor class of each kept operation and the file that claimed its names.
+file	crates/gen-api-platform/src/php/reply_decorator.rs	The api's decorator of API Platform's main state processor (`ReplyDecoratorFile.php`): it names the api's contract class and id, and the ...
+sym	crates/gen-api-platform/src/php/reply_decorator.rs	reply_decorator_declaration	function	pub(crate)		The reply decorator class and the file that claimed its names.
+file	crates/gen-api-platform/src/php/resource.rs	One `#[ApiResource]` class of an api (`ResourceFile.php`): the operations of one endpoints interface, each an API Platform operation whos...
+sym	crates/gen-api-platform/src/php/resource.rs	LINK	constant	private		
+sym	crates/gen-api-platform/src/php/resource.rs	RESOURCE_ATTRIBUTE	constant	private		
+sym	crates/gen-api-platform/src/php/resource.rs	operation_expression	function	private	2	
+sym	crates/gen-api-platform/src/php/resource.rs	resource_declaration	function	private	2	
+sym	crates/gen-api-platform/src/php/resource.rs	resource_declarations	function	pub(crate)		The resource class of each endpoints interface and the file that claimed its names.
+sym	crates/gen-api-platform/src/php/resource.rs	switch_entry	function	private	2	
+sym	crates/gen-api-platform/src/php/resource.rs	uri_variables	function	private	2	A link per placeholder; the Link class is imported even for an operation without one.
+file	crates/gen-api-platform/src/php/runtime.rs	The classes of the `seampact/api-platform` runtime the generated code names.
+sym	crates/gen-api-platform/src/php/runtime.rs	RUNTIME	constant	private		
+sym	crates/gen-api-platform/src/php/runtime.rs	runtime_class	function	pub(crate)		The full name of the API Platform runtime class `simple_name`.

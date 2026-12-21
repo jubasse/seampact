@@ -1,0 +1,24 @@
+dir	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/schema		
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/schema/SpecSchemas.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/schema/SpecSchemas.kt	<lambda>	method	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/schema/SpecSchemas.kt	NODES	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/schema/SpecSchemas.kt	SEAMPACT_ANNOTATION_KEYWORDS	constant	private		The spec schemas' own annotations: known to the validator, so it logs no unknown-keyword warning for them.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/schema/SpecSchemas.kt	SchemaViolation	class	internal		One failure of a JSON Schema 2020-12 validation: where in the instance ([instancePath], each segment a member name or an array index), th...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/schema/SpecSchemas.kt	SchemaViolation.evaluationPath	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/schema/SpecSchemas.kt	SchemaViolation.instancePath	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/schema/SpecSchemas.kt	SchemaViolation.keyword	constant	public	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/schema/SpecSchemas.kt	SchemaViolation.message	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/schema/SpecSchemas.kt	SchemaViolation.property	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/schema/SpecSchemas.kt	SpecSchemas	class	internal		A set of `@seampact/spec` JSON Schemas copied into the jar, validated with a pinned JSON Schema 2020-12 validator, so no schema is ported...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/schema/SpecSchemas.kt	SpecSchemas.idDirectory	constant	internal		A set of `@seampact/spec` JSON Schemas copied into the jar, validated with a pinned JSON Schema 2020-12 validator, so no schema is ported...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/schema/SpecSchemas.kt	compiled	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/schema/SpecSchemas.kt	jacksonNodeOf	method	internal	2	The validator reads Jackson trees; each value is copied, numbers keeping their written digits.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/schema/SpecSchemas.kt	pointerOf	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/schema/SpecSchemas.kt	primitiveNodeOf	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/schema/SpecSchemas.kt	registry	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/schema/SpecSchemas.kt	resourceText	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/schema/SpecSchemas.kt	schemaResources	method	internal		The text of each of [fileNames] under [resourceDirectory] of the jar.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/schema/SpecSchemas.kt	seampactDialect	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/schema/SpecSchemas.kt	validate	method	public		Every violation of [instance] against the schema of [fileName].
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/schema/SpecSchemas.kt	violationOf	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/schema/SpecSchemas.kt	withoutLocationPrefix	method	private	2	The validator starts each message with the instance location (`$.targets[0]: ...`); a problem names it its way.

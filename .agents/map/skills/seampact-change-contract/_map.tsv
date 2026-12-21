@@ -1,0 +1,7 @@
+dir	skills/seampact-change-contract		Add or change an API route, schema, error, access rule or...
+sub	skills/seampact-change-contract/references	
+file	skills/seampact-change-contract/SKILL.md	Add or change an API route, schema, error, access rule or paging style in a seampact contract (contract/.yaml, seampact.config.yaml).
+doc	skills/seampact-change-contract/SKILL.md	#	Change the contract		generate
+doc	skills/seampact-change-contract/SKILL.md	##	A list with paging		
+doc	skills/seampact-change-contract/SKILL.md	##	References, open only the one you need		
+doc	skills/seampact-change-contract/SKILL.md	##	Stop and ask the user		

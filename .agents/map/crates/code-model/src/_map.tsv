@@ -1,0 +1,303 @@
+dir	crates/code-model/src		The code model of the PHP, Python and Java generators.
+sub	crates/code-model/src/api_declarations	
+sub	crates/code-model/src/languages	
+sub	crates/code-model/src/printer	
+sub	crates/code-model/src/tree	
+file	crates/code-model/src/api_declarations.rs	The api-declarations builder: which records, interfaces, enums and exceptions an api has in a language, with their members, nullability a...
+sym	crates/code-model/src/api_declarations.rs	ApiDeclaration	struct	pub	2	One declaration of the api, with the file it is written in.
+sym	crates/code-model/src/api_declarations.rs	ApiDeclarations	struct	pub		The declarations of one api, in the order the family prints them.
+sym	crates/code-model/src/api_declarations.rs	ApiDeclarationsInput	struct	pub		What the builder reads.
+sym	crates/code-model/src/api_declarations.rs	Builder	struct	private	2	What the builder walks with: its input, the refusals found and the declarations built.
+sym	crates/code-model/src/api_declarations.rs	Builder.push	method	private		Adds `declaration` of `role`, written in `file`, with the namespace and imports `file` claimed.
+sym	crates/code-model/src/api_declarations.rs	DeclarationIdioms	struct	pub	2	How a family's language declares what the builder decides.
+sym	crates/code-model/src/api_declarations.rs	DeclarationIdioms.handler_access_on_input	method	pub		Whether the handler's input holds the principal and the scopes.
+sym	crates/code-model/src/api_declarations.rs	DeclarationRole	enum	pub	2	What an api declaration declares.
+sym	crates/code-model/src/api_declarations.rs	HandlerAccessForm	enum	pub	3	Where a target hands its handler the principal and the scopes.
+sym	crates/code-model/src/api_declarations.rs	IdentityPart	enum	pub	2	A type of an identity the builder declares.
+sym	crates/code-model/src/api_declarations.rs	OperationPart	enum	pub	3	A part of an operation the builder declares a type for.
+sym	crates/code-model/src/api_declarations.rs	build_api_declarations	function	pub		The declarations of the api `input` describes, with the refusals found while building them.
+sym	crates/code-model/src/api_declarations.rs	declaration_parts	module	pub(crate)		
+sym	crates/code-model/src/api_declarations.rs	exception_declarations	module	private		
+sym	crates/code-model/src/api_declarations.rs	file_names	module	pub(crate)		
+sym	crates/code-model/src/api_declarations.rs	handler_access_declarations	module	pub(crate)		
+sym	crates/code-model/src/api_declarations.rs	identity_declarations	module	pub(crate)		
+sym	crates/code-model/src/api_declarations.rs	operation_declarations	module	private		
+sym	crates/code-model/src/api_declarations.rs	schema_declarations	module	private		
+file	crates/code-model/src/api_interface.rs	An interface generated per api over a runtime one (ADR 0025 "The runtime packages"): the class the container, a listener or the autoconfi...
+sym	crates/code-model/src/api_interface.rs	api_interface_declaration	function	pub		The interface `class_name` extending the runtime interface `runtime_interface`, with the doc `comment`, and the file that claimed its nam...
+file	crates/code-model/src/api_layout.rs	The framework-neutral PHP names of one api, computed once (ADR 0023 and 0024 "Placement"): the schema types under `<namespace>\Schemas`, ...
+sym	crates/code-model/src/api_layout.rs	ApiLayout	struct	pub		The PHP class of each schema, enum, error and operation part of one api, with every class name claimed once.
+sym	crates/code-model/src/api_layout.rs	ApiLayout.api_type_name	method	pub	4	The api's name as a type identifier, the stem of its contract exception.
+sym	crates/code-model/src/api_layout.rs	ApiLayout.claim	method	pub		Claims `class_name` for `owner`, such as "the `FormRequest` of operation 'getTask'"; a class already claimed is refused as `name.collisio...
+sym	crates/code-model/src/api_layout.rs	ApiLayout.claim_api_forms	method	private	2	
+sym	crates/code-model/src/api_layout.rs	ApiLayout.claim_enums	method	private	2	
+sym	crates/code-model/src/api_layout.rs	ApiLayout.claim_errors	method	private	2	
+sym	crates/code-model/src/api_layout.rs	ApiLayout.claim_identities	method	pub	2	Claims the hook interface, credentials class, principal class and principal members interface of each identity a kept operation reads, un...
+sym	crates/code-model/src/api_layout.rs	ApiLayout.claim_identity	method	private	2	
+sym	crates/code-model/src/api_layout.rs	ApiLayout.claim_in_root	method	private	6	
+sym	crates/code-model/src/api_layout.rs	ApiLayout.claim_objects	method	private	2	
+sym	crates/code-model/src/api_layout.rs	ApiLayout.claim_operations	method	private	2	
+sym	crates/code-model/src/api_layout.rs	ApiLayout.claim_suffixed	method	private	4	A schema-role name made of the operation's segments and one more word.
+sym	crates/code-model/src/api_layout.rs	ApiLayout.contract_exception	method	pub	3	The abstract exception every declared error of the api extends.
+sym	crates/code-model/src/api_layout.rs	ApiLayout.enum_class	method	pub		The class written for the kept enum `enum_id`, `None` for one not written.
+sym	crates/code-model/src/api_layout.rs	ApiLayout.error_class	method	pub		The exception class of the error `code`, `None` for one that yields no name.
+sym	crates/code-model/src/api_layout.rs	ApiLayout.error_factory	method	pub		The factory method `code` has on an operation's errors class.
+sym	crates/code-model/src/api_layout.rs	ApiLayout.identities	method	pub	4	Every claimed identity with its classes, sorted by identity id.
+sym	crates/code-model/src/api_layout.rs	ApiLayout.identity	method	pub	3	The classes of the identity `identity_id`, once [`ApiLayout::claim_identities`] has claimed them.
+sym	crates/code-model/src/api_layout.rs	ApiLayout.in_root	method	private	6	
+sym	crates/code-model/src/api_layout.rs	ApiLayout.in_schemas	method	private	3	
+sym	crates/code-model/src/api_layout.rs	ApiLayout.namespace	method	pub	9	The root namespace the api's classes are written under.
+sym	crates/code-model/src/api_layout.rs	ApiLayout.new	method	pub		The layout of the kept forms of `ir` under `namespace`; a name two forms take is a refusal in `refusals`, and the form that took it secon...
+sym	crates/code-model/src/api_layout.rs	ApiLayout.operation	method	pub	10	The names of the kept operation `operation_id`, `None` for one that has no names.
+sym	crates/code-model/src/api_layout.rs	ApiLayout.operation_names_of	method	private	2	
+sym	crates/code-model/src/api_layout.rs	ApiLayout.rules	method	pub	10	The language's rules the names follow.
+sym	crates/code-model/src/api_layout.rs	ApiLayout.schema_class	method	pub		The class written for the kept object schema `schema_id`, `None` for one not written.
+sym	crates/code-model/src/api_layout.rs	ApiLayout.schemas_namespace	method	pub	4	The namespace of the schema and enum classes.
+sym	crates/code-model/src/api_layout.rs	ApiLayout.with_style	method	pub		This layout with its rules laid out as `style`: the files built from it follow that style.
+sym	crates/code-model/src/api_layout.rs	CONTRACT_EXCEPTION_SUFFIX	constant	private		
+sym	crates/code-model/src/api_layout.rs	CREDENTIALS_SEGMENT	constant	private		
+sym	crates/code-model/src/api_layout.rs	HOOK_SEGMENTS	constant	private		
+sym	crates/code-model/src/api_layout.rs	IdentityClasses	struct	pub		The classes of one identity a kept operation reads.
+sym	crates/code-model/src/api_layout.rs	MEMBERS_SEGMENT	constant	private		
+sym	crates/code-model/src/api_layout.rs	OperationNames	struct	pub		The framework-neutral PHP names of one operation: its handler method and the classes every PHP target writes for it.
+sym	crates/code-model/src/api_layout.rs	PAGE_SEGMENT	constant	private		
+sym	crates/code-model/src/api_layout.rs	PRINCIPAL_SEGMENT	constant	private		
+sym	crates/code-model/src/api_layout.rs	RESULT_SEGMENT	constant	private		
+sym	crates/code-model/src/api_layout.rs	SCHEMAS_NAMESPACE_SEGMENT	constant	private		
+sym	crates/code-model/src/api_layout.rs	SCOPES_SEGMENT	constant	private		
+file	crates/code-model/src/class_file.rs	The class names one generated file writes, and the import lines they need.
+sym	crates/code-model/src/class_file.rs	PhpClassFile	struct	pub		One generated file holding one class-like type: its namespace and the import lines its names need.
+sym	crates/code-model/src/class_file.rs	PhpClassFile.add_use	method	private	3	
+sym	crates/code-model/src/class_file.rs	PhpClassFile.alias	method	pub	4	The prefix to write before the names of `namespace` in this file's code: `alias`, imported with `use <namespace> as <alias>` and claimed ...
+sym	crates/code-model/src/class_file.rs	PhpClassFile.class_name	method	pub	8	The fully qualified name of the file's class.
+sym	crates/code-model/src/class_file.rs	PhpClassFile.function_imports	method	pub		The `use function` lines of the file, sorted by imported name (ignoring case under the Pint style).
+sym	crates/code-model/src/class_file.rs	PhpClassFile.function_order_key	method	private	2	
+sym	crates/code-model/src/class_file.rs	PhpClassFile.import_groups	method	private	2	The class imports, then the function imports when there are any, one blank line apart.
+sym	crates/code-model/src/class_file.rs	PhpClassFile.import_order_key	method	private	2	
+sym	crates/code-model/src/class_file.rs	PhpClassFile.imports	method	pub	3	The `use` lines of the file, sorted as the 1.x printer writes them: by imported name with each backslash read as a space (ignoring case u...
+sym	crates/code-model/src/class_file.rs	PhpClassFile.is_in_own_namespace	method	private	2	An import that resolves to the class of its own namespace is redundant.
+sym	crates/code-model/src/class_file.rs	PhpClassFile.name	method	pub	9	The name to write for `class_name` in this file's code and docs: its short name when free, claimed for the rest of the file (imported fro...
+sym	crates/code-model/src/class_file.rs	PhpClassFile.namespace	method	pub	6	The namespace of the file's class; empty for the global namespace.
+sym	crates/code-model/src/class_file.rs	PhpClassFile.new	method	pub		The file of the class `class_name` in `rules`' language, fully qualified without a leading separator.
+sym	crates/code-model/src/class_file.rs	PhpClassFile.path	method	pub	5	The relative path of the file under the output directory, from the namespace below `root_namespace`; `None` when the class is not below t...
+sym	crates/code-model/src/class_file.rs	PhpClassFile.qualified	method	private	12	The name written from the root, with the separator before it.
+sym	crates/code-model/src/class_file.rs	PhpClassFile.relative_type	method	private	3	
+sym	crates/code-model/src/class_file.rs	PhpClassFile.short_name	method	pub	5	The short name of the file's class.
+sym	crates/code-model/src/class_file.rs	PhpClassFile.short_name_of	method	private	6	
+sym	crates/code-model/src/class_file.rs	PhpClassFile.source_file	method	pub		The source file holding `declaration`: this file's namespace and the `use` lines its names need.
+sym	crates/code-model/src/class_file.rs	PhpClassFile.type_name	method	pub		`class_name` as a type declaration writes it (a parameter, return, extended or implemented type): [`PhpClassFile::name`], and a class bel...
+sym	crates/code-model/src/class_file.rs	PhpClassFile.unimported_type_name	method	pub		`class_name` as a type declaration writes it in a file that imports nothing for it: fully qualified, and relative to the file's own names...
+sym	crates/code-model/src/class_file.rs	PhpClassFile.use_function	method	pub		Imports the function `function`, as `use function`, once.
+sym	crates/code-model/src/class_file.rs	namespace_after	function	private	4	
+sym	crates/code-model/src/class_file.rs	namespace_of	function	pub(crate)		The namespace of `class_name` in `rules`' language: what precedes its last separator, empty when it has none.
+sym	crates/code-model/src/class_file.rs	short_name_after	function	private	4	
+sym	crates/code-model/src/class_file.rs	short_name_of	function	pub	7	The short name of `class_name` in `rules`' language: what follows its last separator, the whole name when it has none.
+sym	crates/code-model/src/class_file.rs	strip_prefix_ignore_case	function	private	2	
+file	crates/code-model/src/contract_class.rs	The api's contract class the runtime reads (`ContractClass.php`): the IR view of the kept operations and the declarations they read, the ...
+sym	crates/code-model/src/contract_class.rs	BoundaryNames	struct	pub	2	The names a target gives the classes the boundary runtime reads (`BoundaryNames.php`): the contract class, the class holding the route ta...
+sym	crates/code-model/src/contract_class.rs	ContractClassInput	struct	pub		What the contract class is built from.
+sym	crates/code-model/src/contract_class.rs	INTEGER_LIMIT	constant	private	2	2^63, as an `f64`: an integer valued number below it in magnitude is an `i64`.
+sym	crates/code-model/src/contract_class.rs	IR_MEMBERS	constant	private		The IR members the runtime reads; the others stay out of the constant.
+sym	crates/code-model/src/contract_class.rs	OPERATIONS_MEMBER	constant	private		
+sym	crates/code-model/src/contract_class.rs	array	function	private	17	
+sym	crates/code-model/src/contract_class.rs	constant	function	private	11	
+sym	crates/code-model/src/contract_class.rs	contract_class_declaration	function	pub		The contract class declaration and the file that claimed its names.
+sym	crates/code-model/src/contract_class.rs	empty_array	function	private	2	
+sym	crates/code-model/src/contract_class.rs	enum_types	function	private	2	
+sym	crates/code-model/src/contract_class.rs	framework_routes	function	private	3	
+sym	crates/code-model/src/contract_class.rs	identity_types	function	private	2	
+sym	crates/code-model/src/contract_class.rs	ir_view	function	private	2	The IR members the runtime reads, and the kept operations that have names.
+sym	crates/code-model/src/contract_class.rs	json_expression	function	private	3	A JSON value as PHP's `json_decode` into arrays reads it: an object and a list are arrays, and a key that is a canonical decimal integer ...
+sym	crates/code-model/src/contract_class.rs	list	function	private	6	
+sym	crates/code-model/src/contract_class.rs	map	function	private	18	
+sym	crates/code-model/src/contract_class.rs	number_expression	function	private	2	An integer PHP reads as an `int`, any other number as a `float`.
+sym	crates/code-model/src/contract_class.rs	operation_id_text	function	private	2	
+sym	crates/code-model/src/contract_class.rs	operation_types	function	private	2	
+sym	crates/code-model/src/contract_class.rs	optional_text	function	private	6	
+sym	crates/code-model/src/contract_class.rs	param_members	function	private	2	
+sym	crates/code-model/src/contract_class.rs	php_array_key	function	pub(crate)	10	The key PHP gives `key` in an array: an integer when it is a canonical decimal integer.
+sym	crates/code-model/src/contract_class.rs	principal_accessors	function	private	2	The accessor of each member of the identity's principal, by the member's wire name.
+sym	crates/code-model/src/contract_class.rs	response_header_types	function	private	2	
+sym	crates/code-model/src/contract_class.rs	schema_types	function	private	2	
+sym	crates/code-model/src/contract_class.rs	scope_text	function	private	2	
+sym	crates/code-model/src/contract_class.rs	text	function	private	40	
+sym	crates/code-model/src/contract_class.rs	types	function	private	5	
+file	crates/code-model/src/contract_facts.rs	The facts of a contract IR that are not a declaration shape, read once for every family.
+sym	crates/code-model/src/contract_facts.rs	AccessIdentity	struct	pub		The identity an operation's access reads and whether the access is optional.
+sym	crates/code-model/src/contract_facts.rs	NameCase	enum	pub		How a language compares the names it claims.
+sym	crates/code-model/src/contract_facts.rs	NameClaims	struct	pub		The names one api claims, each with what claimed it, so a name taken twice is refused.
+sym	crates/code-model/src/contract_facts.rs	NameClaims.claim	method	pub	2	Claims `class_name` for `owner`, such as "the `FormRequest` of operation 'getTask'"; a name already claimed is refused as `name.collision...
+sym	crates/code-model/src/contract_facts.rs	NameClaims.new	method	pub		An empty set of claims for `language`, comparing names by `case`.
+sym	crates/code-model/src/contract_facts.rs	access_identity	function	pub		The identity an operation's access reads, `None` for a public route.
+sym	crates/code-model/src/contract_facts.rs	endpoints_owner	function	pub		The name segments of the interface an operation's endpoints belong to.
+sym	crates/code-model/src/contract_facts.rs	enum_case_segments	function	pub		The name segments of the enum value at `position`: its declared code name, else the value split into words; empty for a value with no word.
+sym	crates/code-model/src/contract_facts.rs	identity_of	function	pub		The identity an operation's access reads, `None` for a public route.
+sym	crates/code-model/src/contract_facts.rs	is_signed	function	pub		Whether the identity is a signed one, read from a signed payload rather than credentials.
+sym	crates/code-model/src/contract_facts.rs	principal_schema	function	pub		The schema of the identity's principal, `None` for an unknown identity or one with a principal per variant.
+sym	crates/code-model/src/contract_facts.rs	schemes_of	function	pub		The schemes the kept operations read the identity through, sorted.
+sym	crates/code-model/src/contract_facts.rs	type_identifier	function	pub		The identifier of a type's name, or a refusal when the name is not one ADR 0007 builds an identifier from; the placeholder for the refuse...
+file	crates/code-model/src/doc_comments.rs	The `PHPDoc` text of the contract's docs.
+sym	crates/code-model/src/doc_comments.rs	COMMENT_CLOSE	constant	private		
+sym	crates/code-model/src/doc_comments.rs	COMMENT_CLOSE_DEFANGED	constant	private		
+sym	crates/code-model/src/doc_comments.rs	PARAGRAPH_BREAK	constant	private		
+sym	crates/code-model/src/doc_comments.rs	doc_comment_of	function	pub		The summary of `docs`, then its description after a blank line; `fallback` when it has neither.
+file	crates/code-model/src/expression_builders.rs	The small expressions every language's builders are written from: member reads, calls, instance creations and named arguments.
+sym	crates/code-model/src/expression_builders.rs	call_on	function	pub		`target.method(arguments)`.
+sym	crates/code-model/src/expression_builders.rs	function_call	function	pub		`function(arguments)`.
+sym	crates/code-model/src/expression_builders.rs	instance	function	pub	2	`new class(arguments)`.
+sym	crates/code-model/src/expression_builders.rs	member_of	function	pub		`target.member`.
+sym	crates/code-model/src/expression_builders.rs	named_argument	function	pub		The named argument `name: value`.
+sym	crates/code-model/src/expression_builders.rs	static_call	function	pub		`Class::method(arguments)`.
+sym	crates/code-model/src/expression_builders.rs	static_member	function	pub		`Class::name`.
+file	crates/code-model/src/identifier_names.rs	The identifiers of IR names and wire names in a language (ADR 0007 sections 4 and 5).
+sym	crates/code-model/src/identifier_names.rs	checked_identifier_of	function	pub(crate)	2	The identifier of a name, or the naming rule it breaks; `None` for a role the language writes no identifier for.
+sym	crates/code-model/src/identifier_names.rs	identifier_of	function	pub		The identifier in `rules`' language of the name made of `segments`, its `role` and, for a response, its `status`.
+sym	crates/code-model/src/identifier_names.rs	member_identifier_of	function	pub		The member identifier of a wire name, or of its `code_name` when it has one; `None` when it yields no segment.
+sym	crates/code-model/src/identifier_names.rs	naming_language	function	private	2	
+sym	crates/code-model/src/identifier_names.rs	split_wire_name	function	pub	2	The segments of a written name; none when it yields no segment.
+file	crates/code-model/src/language_rules.rs	What the printer needs to know of a language: its layout, block, comment, string, keyword, operator, type and import syntax.
+sym	crates/code-model/src/language_rules.rs	AttributeSyntax	struct	pub	2	How an attribute is written: `open`, the name, the arguments in parentheses, `close`.
+sym	crates/code-model/src/language_rules.rs	BlockSyntax	enum	pub	3	How a body opens and closes.
+sym	crates/code-model/src/language_rules.rs	DeclarationSyntax	struct	pub	2	How a declaration's header names its kind and its parents.
+sym	crates/code-model/src/language_rules.rs	DocCommentSyntax	enum	pub	2	How a doc comment is written.
+sym	crates/code-model/src/language_rules.rs	EnumCaseSyntax	enum	pub	2	How an enum case is written.
+sym	crates/code-model/src/language_rules.rs	FileSyntax	struct	pub	2	What a file writes before its imports.
+sym	crates/code-model/src/language_rules.rs	GenericSyntax	struct	pub	2	The brackets of type arguments.
+sym	crates/code-model/src/language_rules.rs	ImportSyntax	enum	pub	2	How an import line is written.
+sym	crates/code-model/src/language_rules.rs	Keywords	struct	pub	2	The keywords and literal words of a language.
+sym	crates/code-model/src/language_rules.rs	LanguageRules	struct	pub		The syntax rules of one language.
+sym	crates/code-model/src/language_rules.rs	LanguageRules.follows_pint	method	pub		Whether the source is laid out as Laravel Pint's `laravel` preset leaves it.
+sym	crates/code-model/src/language_rules.rs	LanguageRules.with_indent_width	method	pub		These rules with `indent_width` spaces per level, for the entry's `indent` option.
+sym	crates/code-model/src/language_rules.rs	LanguageRules.with_style	method	pub		These rules laid out as `style` lays the source out.
+sym	crates/code-model/src/language_rules.rs	ListSyntax	enum	pub	2	What a list literal is written with.
+sym	crates/code-model/src/language_rules.rs	MethodSyntax	struct	pub	2	How a method's header is written.
+sym	crates/code-model/src/language_rules.rs	ModifierSyntax	enum	pub	2	Whether a language writes visibility and modifier keywords.
+sym	crates/code-model/src/language_rules.rs	NullableSyntax	enum	pub	2	How a nullable type is written.
+sym	crates/code-model/src/language_rules.rs	Operators	struct	pub	2	The operators of a language.
+sym	crates/code-model/src/language_rules.rs	ParentSyntax	enum	pub	2	How a declaration's parents are written.
+sym	crates/code-model/src/language_rules.rs	ReturnPosition	enum	pub	2	Where a method's return type sits.
+sym	crates/code-model/src/language_rules.rs	ShortDocs	enum	pub	2	How a one-line member doc is written.
+sym	crates/code-model/src/language_rules.rs	StringEscapes	enum	pub	2	The string-literal escapes of a language (`string_literal`).
+sym	crates/code-model/src/language_rules.rs	TypePosition	enum	pub	2	Where a parameter's or a field's type sits.
+sym	crates/code-model/src/language_rules.rs	TypeSyntax	struct	pub	2	How a type is written.
+sym	crates/code-model/src/language_rules.rs	fits	function	pub	2	Whether `line` stays within the language's line width, counted in characters, as the 1.x printers count it.
+file	crates/code-model/src/languages.rs	The rules of each language the code model prints.
+sym	crates/code-model/src/languages.rs	java	module	private		
+sym	crates/code-model/src/languages.rs	php	module	private		
+sym	crates/code-model/src/languages.rs	python	module	private		
+file	crates/code-model/src/lib.rs	The code model of the PHP, Python and Java generators.
+sym	crates/code-model/src/lib.rs	api_declarations	module	private		
+sym	crates/code-model/src/lib.rs	api_interface	module	private		
+sym	crates/code-model/src/lib.rs	api_layout	module	private		
+sym	crates/code-model/src/lib.rs	class_file	module	private		
+sym	crates/code-model/src/lib.rs	contract_class	module	private		
+sym	crates/code-model/src/lib.rs	contract_facts	module	private		
+sym	crates/code-model/src/lib.rs	doc_comments	module	private		
+sym	crates/code-model/src/lib.rs	expression_builders	module	private		
+sym	crates/code-model/src/lib.rs	identifier_names	module	private		
+sym	crates/code-model/src/lib.rs	language_rules	module	private		
+sym	crates/code-model/src/lib.rs	languages	module	private		
+sym	crates/code-model/src/lib.rs	printer	module	private		
+sym	crates/code-model/src/lib.rs	route_helpers	module	private		
+sym	crates/code-model/src/lib.rs	string_literal	module	private		
+sym	crates/code-model/src/lib.rs	tree	module	private	2	
+sym	crates/code-model/src/lib.rs	type_mapping	module	private		
+file	crates/code-model/src/printer.rs	The one printer of the code model: a source file under a language's rules, in the 1.x layout (no blank-line or width rule of its own).
+sym	crates/code-model/src/printer.rs	PYTHON_SIBLING_PREFIX	constant	private		
+sym	crates/code-model/src/printer.rs	attribute_body	function	private	3	The name and the arguments, without the brackets.
+sym	crates/code-model/src/printer.rs	attribute_text	function	pub(crate)	3	
+sym	crates/code-model/src/printer.rs	close_block	function	private	2	Closes a body; an empty Python body gets the language's empty-body statement.
+sym	crates/code-model/src/printer.rs	code	module	private	2	
+sym	crates/code-model/src/printer.rs	colon_header	function	private	2	A Python signature as ruff splits it: on one line when it fits with its ending, else the parameters hugged on one line between the bracke...
+sym	crates/code-model/src/printer.rs	declaration_attribute_text	function	private	2	A PHP attribute of a declaration wraps as Nette's dumper wraps arguments: two or more arguments go one per line, with a trailing comma, w...
+sym	crates/code-model/src/printer.rs	declaration_header	function	private	2	
+sym	crates/code-model/src/printer.rs	from_import_lines	function	private	2	One line when it fits, else the names in parentheses, one per line with a trailing comma.
+sym	crates/code-model/src/printer.rs	import_line	function	private	2	
+sym	crates/code-model/src/printer.rs	import_lines	function	private	2	The lines of one import group: consecutive names of one module share a `from` statement.
+sym	crates/code-model/src/printer.rs	is_one_line_property_after_one_line_property	function	private	2	Whether Nette leaves the two constants or properties just printed together: the line before the member and its first line both start with...
+sym	crates/code-model/src/printer.rs	is_stub_after_stub	function	private	2	Whether ruff keeps two `: ...` methods of a Python protocol (an interface declaration) together; a class lists them with a blank line bet...
+sym	crates/code-model/src/printer.rs	java_forms	module	private		
+sym	crates/code-model/src/printer.rs	lines	module	private		
+sym	crates/code-model/src/printer.rs	member_import	function	private	3	The module and the name of a `from <module> import <name>` import.
+sym	crates/code-model/src/printer.rs	method_header	function	private	2	
+sym	crates/code-model/src/printer.rs	modifier_words	function	private	6	
+sym	crates/code-model/src/printer.rs	open_block	function	private	2	
+sym	crates/code-model/src/printer.rs	parameter_attributes	function	private	2	
+sym	crates/code-model/src/printer.rs	parameter_declaration	function	private	2	The parameter without its attributes: modifiers, typed name and default.
+sym	crates/code-model/src/printer.rs	parents	function	private	2	
+sym	crates/code-model/src/printer.rs	php_forms	module	private		
+sym	crates/code-model/src/printer.rs	pint_doc	module	private		
+sym	crates/code-model/src/printer.rs	print_parameter	function	pub(crate)	2	
+sym	crates/code-model/src/printer.rs	print_source_file	function	pub		The text of `file` under `rules`: LF line endings and one final newline.
+sym	crates/code-model/src/printer.rs	push_attributes	function	private	5	
+sym	crates/code-model/src/printer.rs	push_block_doc	function	private	4	A block doc before the documented item; a docstring language writes it in the body instead.
+sym	crates/code-model/src/printer.rs	push_constant	function	private	2	
+sym	crates/code-model/src/printer.rs	push_declaration	function	private	2	
+sym	crates/code-model/src/printer.rs	push_docstring	function	private	4	A docstring: the lines joined inside triple double quotes, continuation lines at `depth`.
+sym	crates/code-model/src/printer.rs	push_enum_case	function	private	2	
+sym	crates/code-model/src/printer.rs	push_field	function	private	2	
+sym	crates/code-model/src/printer.rs	push_member_doc	function	private	4	The doc of a constant, a field or an enum case.
+sym	crates/code-model/src/printer.rs	push_members	function	private	2	The members, those of one kind together and a blank line before a method or a new kind, as the 1.x printers group them.
+sym	crates/code-model/src/printer.rs	push_method	function	private	3	A method of the declaration named `owner`, or a free function when `owner` is `None`.
+sym	crates/code-model/src/printer.rs	push_section_gap	function	private	6	
+sym	crates/code-model/src/printer.rs	python_import_line	function	private	2	
+sym	crates/code-model/src/printer.rs	split_lines	module	private		
+sym	crates/code-model/src/printer.rs	typed_name	function	private	3	`name` with its type where the language writes it, and the variable sigil.
+sym	crates/code-model/src/printer.rs	typed_name_without_sigil	function	private	3	
+sym	crates/code-model/src/printer.rs	wrapped_parameters	function	private	2	
+sym	crates/code-model/src/printer.rs	wraps_parameters	function	private	2	A PHP parameter list wraps, one parameter per line, when a parameter is promoted or carries an attribute, and when the header does not fi...
+file	crates/code-model/src/route_helpers.rs	The route helpers of one api on the PHP targets (`RouteHelpers.php`), beside the contract class: `<Api>RouteNames`, one constant per oper...
+sym	crates/code-model/src/route_helpers.rs	PATH_SEGMENT_METHOD	constant	private		
+sym	crates/code-model/src/route_helpers.rs	RESERVED_ESCAPE	constant	private		
+sym	crates/code-model/src/route_helpers.rs	ROUTE_NAMES_SUFFIX	constant	private		
+sym	crates/code-model/src/route_helpers.rs	RouteHelperClasses	struct	pub		The classes the route helpers write, claimed in the layout.
+sym	crates/code-model/src/route_helpers.rs	RouteHelpersInput	struct	pub		What the route helpers are built from.
+sym	crates/code-model/src/route_helpers.rs	STRING_TYPE	constant	private		
+sym	crates/code-model/src/route_helpers.rs	URLS_SUFFIX	constant	private		
+sym	crates/code-model/src/route_helpers.rs	claim_route_helper_classes	function	pub		Claims the two classes of the route helpers in the namespace of `contract_class`.
+sym	crates/code-model/src/route_helpers.rs	constant_name	function	private	2	`GET_TASK` for operation `getTask`: its name's segments, upper-cased and joined by `_`, with the trailing `_` an enum member gets when th...
+sym	crates/code-model/src/route_helpers.rs	path_parameter	function	private	2	
+sym	crates/code-model/src/route_helpers.rs	path_segment_call	function	private	2	
+sym	crates/code-model/src/route_helpers.rs	path_variables	function	private	2	Each path parameter's wire name with its argument name, `None` when the name yields none.
+sym	crates/code-model/src/route_helpers.rs	route_constant	function	private	2	
+sym	crates/code-model/src/route_helpers.rs	route_helper_declarations	function	pub		The route names class and the URL builders class, each with the file that claimed its names; a path no URL can be built for is refused in...
+sym	crates/code-model/src/route_helpers.rs	url_method	function	private	3	The static method building the operation's path, or `None` when the path is refused.
+sym	crates/code-model/src/route_helpers.rs	urls_doc	function	private	2	
+file	crates/code-model/src/string_literal.rs	A string literal in a language's own quoting and escapes, as its 1.x printer writes it.
+sym	crates/code-model/src/string_literal.rs	BACKSLASH	constant	private		
+sym	crates/code-model/src/string_literal.rs	DOUBLE_QUOTE	constant	private		
+sym	crates/code-model/src/string_literal.rs	ESCAPE_CHARACTER	constant	private		
+sym	crates/code-model/src/string_literal.rs	FIRST_PRINTABLE_ASCII	constant	private		
+sym	crates/code-model/src/string_literal.rs	LAST_BASIC_MULTILINGUAL_PLANE	constant	private		
+sym	crates/code-model/src/string_literal.rs	LAST_PRINTABLE_ASCII	constant	private		
+sym	crates/code-model/src/string_literal.rs	SINGLE_QUOTE	constant	private		
+sym	crates/code-model/src/string_literal.rs	is_php_special	function	private	3	A character of Unicode's "other" category that Nette escapes: a control, a format character or a private-use one.
+sym	crates/code-model/src/string_literal.rs	php_single_quoted	function	private	2	
+sym	crates/code-model/src/string_literal.rs	php_string_literal	function	private	2	
+sym	crates/code-model/src/string_literal.rs	push_php_special	function	private	2	A one-byte character is `\xXX`, a longer one `\u{X}`, as Nette's dumper writes them.
+sym	crates/code-model/src/string_literal.rs	push_python_escaped	function	private	2	
+sym	crates/code-model/src/string_literal.rs	python_string_literal	function	private	2	
+sym	crates/code-model/src/string_literal.rs	string_literal	function	pub		The literal of `text` under `escapes`.
+file	crates/code-model/src/tree.rs	The tree a native family builds and the printer writes: files, declarations, statements, expressions and type uses, plain public data sha...
+sym	crates/code-model/src/tree.rs	Import	struct	pub	2	One import line: a PHP `use`, a Python `import` or a Java `import`.
+sym	crates/code-model/src/tree.rs	ImportKind	enum	pub	2	What an import names.
+sym	crates/code-model/src/tree.rs	Item	enum	pub	2	A top-level item of a file: a type declaration or a free function.
+sym	crates/code-model/src/tree.rs	SourceFile	struct	pub		One generated source file: its namespace or package, its imports and its declarations.
+sym	crates/code-model/src/tree.rs	declaration	module	private		
+sym	crates/code-model/src/tree.rs	expression	module	private		
+sym	crates/code-model/src/tree.rs	statement	module	private		
+sym	crates/code-model/src/tree.rs	type_use	module	private		
+file	crates/code-model/src/type_mapping.rs	A language's mapping of the IR's type uses to written types.
+sym	crates/code-model/src/type_mapping.rs	TypeMapping	struct	pub		The written type of each IR type a language maps; its rows come with the language's brief (`PhpTypes.php`, `python_types.py`, `JavaTypes....
+sym	crates/code-model/src/type_mapping.rs	TypeNames	interface	pub		The names a file writes for the types a mapping cannot name alone: the classes of the api's schemas and enums, and a class the mapping it...
+sym	crates/code-model/src/type_mapping.rs	TypeNames.enum_type	method	public		The class written for the enum `enumeration`, `None` for one the target does not write.
+sym	crates/code-model/src/type_mapping.rs	TypeNames.map_values	method	public		The value type of the map schema `schema`, `None` for a schema that is no map the target writes inline as the language's map type.
+sym	crates/code-model/src/type_mapping.rs	TypeNames.mapped_type	method	public		The name to write for `mapped`, a type a mapping names that may need an import, such as the type of a format; a builtin type is answered ...
+sym	crates/code-model/src/type_mapping.rs	TypeNames.schema_type	method	public		The class written for the object schema `schema`, `None` for one the target does not write.
+sym	crates/code-model/src/type_mapping.rs	is_nullable	function	pub	2	Whether the use itself admits null; an opaque value admits it without being nullable.
+sym	crates/code-model/src/type_mapping.rs	map_plain_type_use	function	private	2	
+sym	crates/code-model/src/type_mapping.rs	map_scalar	function	private	2	
+sym	crates/code-model/src/type_mapping.rs	map_type_use	function	pub		The written type of `type_use` under `types`: the scalar of its JSON type or its format, an array of its items, a class of `names`, an op...
+sym	crates/code-model/src/type_mapping.rs	no_written_type	function	private	5	
+sym	crates/code-model/src/type_mapping.rs	or_null	function	pub(crate)	2	`type_use` admitting null, unchanged when it already does.
+sym	crates/code-model/src/type_mapping.rs	without_null	function	pub(crate)		`type_use` without its null alternative.

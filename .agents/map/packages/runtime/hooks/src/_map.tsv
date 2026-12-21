@@ -1,0 +1,64 @@
+dir	packages/runtime/hooks/src		The neutral hook interfaces and the idempotency store int...
+file	packages/runtime/hooks/src/authenticate.ts	
+sym	packages/runtime/hooks/src/authenticate.ts	AuthenticateHook	interface	export		One per identity; called only when a declared credential is present.
+sym	packages/runtime/hooks/src/authenticate.ts	AuthenticateHook.authenticate	method	public	2	
+sym	packages/runtime/hooks/src/authenticate.ts	AuthenticateRequest	interface	export		What the authenticate hook of one identity receives; the generated request type narrows each member.
+sym	packages/runtime/hooks/src/authenticate.ts	AuthenticateResult	alias	export		A principal, or a denial naming one of the identity's declared codes.
+sym	packages/runtime/hooks/src/authenticate.ts	SignatureTemplate	interface	export		How a template scheme signs, copied from the scheme's `signature` so a helper needs only a secret lookup.
+sym	packages/runtime/hooks/src/authenticate.ts	SignedApplicationRequest	interface	export		A request to a `verify: application` scheme: the hook verifies with its own library.
+sym	packages/runtime/hooks/src/authenticate.ts	SignedTemplateRequest	interface	export		A request to a template scheme: the boundary has parsed the signature header but verified nothing.
+file	packages/runtime/hooks/src/decide.ts	
+sym	packages/runtime/hooks/src/decide.ts	DecideHook	interface	export		One for every requirement, right or rule; the boundary loops over several requests.
+sym	packages/runtime/hooks/src/decide.ts	DecideHook.decide	method	public	2	
+sym	packages/runtime/hooks/src/decide.ts	Decision	alias	export		Allow, or a denial naming one of the requirement's declared codes with that code's params.
+sym	packages/runtime/hooks/src/decide.ts	DeniableCodes	alias	export		The codes a decider for this request may deny with.
+sym	packages/runtime/hooks/src/decide.ts	Purpose	alias	export		Why the boundary asks: the route's requirement, a restricted field, or a restricted sort key.
+sym	packages/runtime/hooks/src/decide.ts	RequirementRequest	interface	export		What the decide hook receives for one right or rule; the generated request type narrows each member.
+sym	packages/runtime/hooks/src/decide.ts	SubjectRef	interface	export		What a right is about: a resource type or a scope name, the id from its declared source, and the loaded record when a loader is registered.
+sym	packages/runtime/hooks/src/decide.ts	ThrottleBucket	interface	export		The bucket a throttle rule counts in; the decider keeps the counter.
+file	packages/runtime/hooks/src/decision-codes.type-check.ts	Type-level assertions, checked by `tsc`: a denial names only the codes its request declares, with their params.
+sym	packages/runtime/hooks/src/decision-codes.type-check.ts	Accepted	alias	private		
+sym	packages/runtime/hooks/src/decision-codes.type-check.ts	AcceptedDecision	alias	private		
+sym	packages/runtime/hooks/src/decision-codes.type-check.ts	Account	alias	private		
+sym	packages/runtime/hooks/src/decision-codes.type-check.ts	AccountResult	alias	private		
+sym	packages/runtime/hooks/src/decision-codes.type-check.ts	AllowCompiles	alias	export		
+sym	packages/runtime/hooks/src/decision-codes.type-check.ts	BothAuthenticateArmsFail	alias	export		
+sym	packages/runtime/hooks/src/decision-codes.type-check.ts	BothDecisionArmsFail	alias	export		
+sym	packages/runtime/hooks/src/decision-codes.type-check.ts	BothResolutionArmsFail	alias	export		
+sym	packages/runtime/hooks/src/decision-codes.type-check.ts	DeclaredCodeCompiles	alias	export		
+sym	packages/runtime/hooks/src/decision-codes.type-check.ts	EditTaskDecider	alias	export		
+sym	packages/runtime/hooks/src/decision-codes.type-check.ts	EditTaskRequest	alias	private		
+sym	packages/runtime/hooks/src/decision-codes.type-check.ts	MemberDenial	alias	private		
+sym	packages/runtime/hooks/src/decision-codes.type-check.ts	NoDecisionArmFails	alias	export		
+sym	packages/runtime/hooks/src/decision-codes.type-check.ts	NotProjectMember	alias	private		
+sym	packages/runtime/hooks/src/decision-codes.type-check.ts	PrincipalAlone	alias	export		
+sym	packages/runtime/hooks/src/decision-codes.type-check.ts	ProjectResolution	alias	private		
+sym	packages/runtime/hooks/src/decision-codes.type-check.ts	ProjectScope	alias	private		
+sym	packages/runtime/hooks/src/decision-codes.type-check.ts	RateLimited	alias	private		
+sym	packages/runtime/hooks/src/decision-codes.type-check.ts	RateLimitedWithMemberParams	alias	private		
+sym	packages/runtime/hooks/src/decision-codes.type-check.ts	ResolvedAlone	alias	export		
+sym	packages/runtime/hooks/src/decision-codes.type-check.ts	TaskArchivedDenial	alias	private		
+sym	packages/runtime/hooks/src/decision-codes.type-check.ts	UndeclaredCodeFails	alias	export		
+sym	packages/runtime/hooks/src/decision-codes.type-check.ts	WrongParamsFail	alias	export		
+file	packages/runtime/hooks/src/hook-vocabulary.ts	A value, or a promise of it: a hook or a store may answer either way.
+sym	packages/runtime/hooks/src/hook-vocabulary.ts	Awaitable	alias	export		A value, or a promise of it: a hook or a store may answer either way.
+sym	packages/runtime/hooks/src/hook-vocabulary.ts	ErrorCodeWithParams	interface	export		A declared error code and its typed params, the only thing a hook may deny with.
+sym	packages/runtime/hooks/src/hook-vocabulary.ts	ExtensionMetadata	alias	export		Extension values declared on a right, rule, scope or operation, typed by the generated code from their JSON Schemas.
+sym	packages/runtime/hooks/src/hook-vocabulary.ts	OperationRef	interface	export		The operation a hook is called for, as the IR names it.
+sym	packages/runtime/hooks/src/hook-vocabulary.ts	RequestView	interface	export		A read-only view of the HTTP request, the same for every hook.
+file	packages/runtime/hooks/src/idempotency-store.ts	
+sym	packages/runtime/hooks/src/idempotency-store.ts	IdempotencyBegin	alias	export		The store's answer to a claim: run the handler, refuse a request still running (409), refuse a key reused with another request (422), or ...
+sym	packages/runtime/hooks/src/idempotency-store.ts	IdempotencyClaim	interface	export		What the boundary claims before it calls the handler of an idempotent operation.
+sym	packages/runtime/hooks/src/idempotency-store.ts	IdempotencyStore	interface	export		The replay store the boundary calls when the contract enforces idempotency at the boundary.
+sym	packages/runtime/hooks/src/idempotency-store.ts	IdempotencyStore.abandon	method	public		Releases the key after a server error, an error reply marked `no-store` or a refusal of the app's input rules, so the client may retry, a...
+sym	packages/runtime/hooks/src/idempotency-store.ts	IdempotencyStore.begin	method	public		
+sym	packages/runtime/hooks/src/idempotency-store.ts	IdempotencyStore.complete	method	public		Keeps the final response of a request that reached the handler: a success, `no-store` included, or an error the handler answered without ...
+sym	packages/runtime/hooks/src/idempotency-store.ts	StoredResponse	interface	export		A response kept for replay, already redacted by the generated serializer.
+file	packages/runtime/hooks/src/index.ts	The neutral hook interfaces and the idempotency store interface every generated server boundary types against, types only.
+file	packages/runtime/hooks/src/resolve-scope.ts	
+sym	packages/runtime/hooks/src/resolve-scope.ts	ResolveScopeHook	interface	export		One per scope kind, called outermost scope first.
+sym	packages/runtime/hooks/src/resolve-scope.ts	ResolveScopeHook.resolveScope	method	public		
+sym	packages/runtime/hooks/src/resolve-scope.ts	ResolveScopeRequest	interface	export		What the resolve-scope hook of one scope kind receives; the generated request type narrows each member.
+sym	packages/runtime/hooks/src/resolve-scope.ts	ResolvedScope	interface	export		A resolved scope: its id and an optional application value, carried untouched to later hooks and the handler.
+sym	packages/runtime/hooks/src/resolve-scope.ts	ScopeIdSource	alias	export		Where the scope id comes from: the declared source, decoded and validated, or a custom resolver reading the request.
+sym	packages/runtime/hooks/src/resolve-scope.ts	ScopeResolution	alias	export		The resolved scope, or one of the scope's declared membership denials.

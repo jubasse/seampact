@@ -1,0 +1,92 @@
+dir	crates/pipeline/src		The pass pipeline: half names, the draft IR, half outputs...
+sub	crates/pipeline/src/derivations	The derivation table and the derivation roles of ADR 0006...
+sub	crates/pipeline/src/outputs	The six half outputs and their merge into the draft.
+sub	crates/pipeline/src/readers	The readers every half uses over the loaded tree: JSON po...
+sub	crates/pipeline/src/testing	What hand-ported half tests share, behind the `test-suppo...
+file	crates/pipeline/src/context.rs	What every half receives besides the draft (ADR 0006 section 2).
+sym	crates/pipeline/src/context.rs	HalfContext	struct	pub		What every half receives besides the draft.
+sym	crates/pipeline/src/context.rs	HalfContext.imported	method	pub	3	The IR of an imported api, when the `imports` option supplies one, in the open reader types: an IR from another compiler version may hold...
+sym	crates/pipeline/src/context.rs	HalfContext.imported_ir	method	pub	2	The imported api's IR with the document it was read from, for the closed check of a declaration copied from it.
+sym	crates/pipeline/src/context.rs	HalfContext.new	method	pub		The context of one api's run.
+sym	crates/pipeline/src/context.rs	HalfContext.origin	method	pub	2	The origin of a node of the merged raw tree, from `RawApi::leaf_origins` and the layers.
+sym	crates/pipeline/src/context.rs	HalfContext.relayed	method	pub	7	The derived draft of a workspace api that already ran, `None` for an api of no workspace or one that has not run.
+sym	crates/pipeline/src/context.rs	HalfContext.report	method	pub	3	Reports a diagnostic.
+sym	crates/pipeline/src/context.rs	IndexMap.relayed	method	public	2	
+sym	crates/pipeline/src/context.rs	RelayedDrafts	interface	pub		The drafts of the workspace apis that already ran, by api name.
+sym	crates/pipeline/src/context.rs	RelayedDrafts.relayed	method	public		The derived draft of a workspace api that already ran (relay order); `None` for an api of no workspace or one that has not run.
+file	crates/pipeline/src/delta.rs	The draft delta convention: how a half's members are written and read back.
+sym	crates/pipeline/src/delta.rs	OPERATIONS	constant	private		The list whose elements a delta keys by operation id; every other list's are keyed by index.
+sym	crates/pipeline/src/delta.rs	draft_apply	function	pub	2	Adds a half's members to a draft: an absent member is set, an object is merged member by member, a list is appended to, and an object ove...
+sym	crates/pipeline/src/delta.rs	draft_delta	function	pub	2	The members a half wrote, in the convention [`draft_apply`] reads (its inverse): `before` is the draft before the half, `after` the draft...
+sym	crates/pipeline/src/delta.rs	element_delta	function	private	2	A list that lost an element reports it here: the missing `after` element reads as a replaced one.
+sym	crates/pipeline/src/delta.rs	element_key	function	private	3	The key of a list element in an edits object: its id under `operations`, its index elsewhere.
+sym	crates/pipeline/src/delta.rs	is_next_element	function	private	2	A key naming no element yet: the next index of a list, or under `operations` the id the new element carries.
+sym	crates/pipeline/src/delta.rs	join	function	private		
+sym	crates/pipeline/src/delta.rs	list_delta	function	private	2	
+sym	crates/pipeline/src/delta.rs	member_delta	function	private	2	
+sym	crates/pipeline/src/delta.rs	merge_list	function	private	2	
+sym	crates/pipeline/src/delta.rs	merge_object	function	private	2	
+sym	crates/pipeline/src/delta.rs	names_no_element	function	private	3	
+sym	crates/pipeline/src/delta.rs	no_operation_id	function	private	3	
+sym	crates/pipeline/src/delta.rs	object_delta	function	private	2	
+sym	crates/pipeline/src/delta.rs	operation_id_of	function	private	2	
+sym	crates/pipeline/src/delta.rs	operation_position	function	private	2	
+file	crates/pipeline/src/draft.rs	The draft IR the passes read and write (ADR 0006 section 2).
+sym	crates/pipeline/src/draft.rs	ApiDeclaration	struct	pub		The members of the api `tree.nodes` writes: every one but `wire`.
+sym	crates/pipeline/src/draft.rs	DraftApi	struct	pub		The api in the draft: `wire` is written by `derive.wire`, after `tree.nodes` writes the rest.
+sym	crates/pipeline/src/draft.rs	DraftApi.from	method	public	6	
+sym	crates/pipeline/src/draft.rs	DraftApi.from	method	public	7	
+sym	crates/pipeline/src/draft.rs	DraftConcurrency	struct	pub		The concurrency of an operation in the draft: `derivedFrom` is written by `derive.wire`.
+sym	crates/pipeline/src/draft.rs	DraftConcurrency.from	method	public	5	
+sym	crates/pipeline/src/draft.rs	DraftIr	struct	pub		The draft IR of one api (ADR 0006 section 2).
+sym	crates/pipeline/src/draft.rs	DraftIr.default	method	public	56	
+sym	crates/pipeline/src/draft.rs	DraftIr.from_json_value	method	pub		Reads a draft from its JSON value.
+sym	crates/pipeline/src/draft.rs	DraftIr.new	method	pub	2	A new draft: every catalogue empty, `packs` and `operations` empty, nothing else.
+sym	crates/pipeline/src/draft.rs	DraftIr.operation_indices	method	pub		The index of every operation, in `operations` order.
+sym	crates/pipeline/src/draft.rs	DraftIr.to_json_value	method	pub		The draft as the JSON value the draft fixtures and the expected deltas are written in.
+sym	crates/pipeline/src/draft.rs	DraftOperation	struct	pub		An operation in the draft: every member optional until its owner writes it, `features` absent.
+sym	crates/pipeline/src/draft.rs	DraftOperation.label	method	pub		The id of the operation as text, or its position when `tree.nodes` wrote none.
+sym	crates/pipeline/src/draft.rs	DraftOperationInput	struct	pub		The request body of an operation in the draft: the members of later halves are optional.
+sym	crates/pipeline/src/draft.rs	DraftOperationInputRef	struct	pub		A request body in the draft shape, borrowed from a draft operation or from an IR operation.
+sym	crates/pipeline/src/draft.rs	DraftOperationInputRef.from	method	public	3	
+sym	crates/pipeline/src/draft.rs	DraftOperationInputRef.from	method	public	4	
+sym	crates/pipeline/src/draft.rs	first_difference	function	private	2	The pointer of the first member where `left` and `right` differ, `None` when they are equal.
+file	crates/pipeline/src/error.rs	How a half fails: a bug of the compiler.
+sym	crates/pipeline/src/error.rs	InternalError.from	method	public	2	
+sym	crates/pipeline/src/error.rs	PassError	enum	pub		Why a half or a schema service call gave no answer.
+sym	crates/pipeline/src/error.rs	PassError.from	method	public	3	
+sym	crates/pipeline/src/error.rs	PassError.from	method	public	5	
+file	crates/pipeline/src/halves.rs	The six halves of the three passes of ADR 0006, in run order.
+sym	crates/pipeline/src/halves.rs	Half	enum	pub		One half of a pass.
+sym	crates/pipeline/src/halves.rs	Half.RUN_ORDER	constant	pub		The halves in run order: each runs after every half it reads.
+sym	crates/pipeline/src/halves.rs	Half.as_str	method	pub	3	The dotted name of the half, as the expected delta files and the ADR write it.
+sym	crates/pipeline/src/halves.rs	Half.fmt	method	public	7	
+sym	crates/pipeline/src/halves.rs	Half.from	method	public		
+sym	crates/pipeline/src/halves.rs	Half.from_name	method	pub		The half with this dotted name, if there is one.
+sym	crates/pipeline/src/halves.rs	Half.pass	method	pub	8	The pass this half belongs to.
+sym	crates/pipeline/src/halves.rs	Half.run_position	method	pub		The position of the half in [`Half::RUN_ORDER`].
+sym	crates/pipeline/src/halves.rs	LaterHalf	enum	pub		A half that runs after `tree.schemas` and reads the schema service it built.
+sym	crates/pipeline/src/halves.rs	LaterHalf.RUN_ORDER	constant	pub	5	The later halves in [`Half::RUN_ORDER`] order.
+sym	crates/pipeline/src/halves.rs	LaterHalf.fmt	method	public	5	
+sym	crates/pipeline/src/halves.rs	LaterHalf.of	method	pub	6	The later half `half` is, or `None` for `tree.schemas`.
+sym	crates/pipeline/src/halves.rs	PassName	enum	pub		The pass a half belongs to (ADR 0006 section 2).
+sym	crates/pipeline/src/halves.rs	PassName.as_str	method	pub		The pass name as ADR 0006 writes it.
+sym	crates/pipeline/src/halves.rs	PassName.fmt	method	public	3	
+file	crates/pipeline/src/lib.rs	The pass pipeline: half names, the draft IR, half outputs and their merge, the derivation table, the schema service, the draft delta conv...
+sym	crates/pipeline/src/lib.rs	context	module	private	2	
+sym	crates/pipeline/src/lib.rs	delta	module	private	2	
+sym	crates/pipeline/src/lib.rs	derivations	module	private		
+sym	crates/pipeline/src/lib.rs	draft	module	private	4	
+sym	crates/pipeline/src/lib.rs	error	module	private		
+sym	crates/pipeline/src/lib.rs	halves	module	private		
+sym	crates/pipeline/src/lib.rs	outputs	module	private	2	
+sym	crates/pipeline/src/lib.rs	readers	module	private	2	
+sym	crates/pipeline/src/lib.rs	service	module	private	2	
+sym	crates/pipeline/src/lib.rs	testing	module	pub		
+file	crates/pipeline/src/service.rs	What `tree.schemas` exposes to every later half.
+sym	crates/pipeline/src/service.rs	TreeSchemaExampleIssue	struct	pub		A problem an example has against a type use, located inside the example value.
+sym	crates/pipeline/src/service.rs	TreeSchemaService	interface	pub		The schema service `tree.schemas` hands to every later half (ADR 0006 section 2).
+sym	crates/pipeline/src/service.rs	TreeSchemaService.check_example	method	public		Checks an example value against a use; an empty list means the example fits.
+sym	crates/pipeline/src/service.rs	TreeSchemaService.check_text_example	method	public		Checks an example written as text against a use, the text read by the use's wire form; a use that is neither a scalar nor an enum has no ...
+sym	crates/pipeline/src/service.rs	TreeSchemaService.query_wire	method	public		The query wire form of the query or form field at `pointer` (ADR 0002 section 7), keyed by its position in the input schema, or of a rule...
+sym	crates/pipeline/src/service.rs	TreeSchemaService.type_use	method	public		The type use the schema written at `pointer` compiles to, used in `direction`.

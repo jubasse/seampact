@@ -1,0 +1,331 @@
+dir	python/ir/src/seampact/ir/model		Generated from packages/core/spec/schemas/ir by scripts/i...
+file	python/ir/src/seampact/ir/model/__init__.py	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	python/ir/src/seampact/ir/model/__init__.py	Absent	class	public		
+sym	python/ir/src/seampact/ir/model/__init__.py	AbsentUnknown	class	public		A value of Absent this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	Access	class	public		Who may call the operation.
+sym	python/ir/src/seampact/ir/model/__init__.py	AccessUnknown	class	public	2	A variant of Access this IR revision does not know, kept raw; its tag is the raw object's.
+sym	python/ir/src/seampact/ir/model/__init__.py	Api	class	public		The api (ADR 0004 section 2).
+sym	python/ir/src/seampact/ir/model/__init__.py	ApiCaller	class	public	3	
+sym	python/ir/src/seampact/ir/model/__init__.py	ApiDocument	class	public	3	
+sym	python/ir/src/seampact/ir/model/__init__.py	ApiKind	class	public	3	A product api or a service api.
+sym	python/ir/src/seampact/ir/model/__init__.py	ApiKindUnknown	class	public	3	A value of ApiKind this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	ApiRole	class	public	3	The role of an api.
+sym	python/ir/src/seampact/ir/model/__init__.py	ApiRoleUnknown	class	public	3	A value of ApiRole this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	ApiVersion	class	public		The api version: the path version number, or a label when every surface's pathVersion is 'none'.
+sym	python/ir/src/seampact/ir/model/__init__.py	ApiVersionUnknown	class	public	2	A variant of ApiVersion this IR revision does not know, kept raw; its tag is the raw object's.
+sym	python/ir/src/seampact/ir/model/__init__.py	ApiWire	class	public	3	The api-wide conventions a target acts on (ADR 0004 section 13).
+sym	python/ir/src/seampact/ir/model/__init__.py	ApplicationSignature	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	ArrayTemplate	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	ArrayTypeUse	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	BasicScheme	class	public	2	HTTP basic credentials in the Authorization header.
+sym	python/ir/src/seampact/ir/model/__init__.py	BearerFacts	class	public		Document-only facts of a bearer scheme.
+sym	python/ir/src/seampact/ir/model/__init__.py	BearerScheme	class	public	2	A bearer token in the Authorization header.
+sym	python/ir/src/seampact/ir/model/__init__.py	Binding	class	public		
+sym	python/ir/src/seampact/ir/model/__init__.py	BodyUnionTag	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	Bucket	class	public		A rate-limit bucket (ADR 0004 section 4).
+sym	python/ir/src/seampact/ir/model/__init__.py	BucketId	variable	public	2	The id of a rate-limit bucket: its catalogue key (ADR 0004 section 9, ADR 0002 section 4).
+sym	python/ir/src/seampact/ir/model/__init__.py	Cache	class	public		Cache settings (ADR 0004 section 7).
+sym	python/ir/src/seampact/ir/model/__init__.py	CacheDirectives	class	public	3	
+sym	python/ir/src/seampact/ir/model/__init__.py	CacheVisibility	class	public	3	Whether a shared cache may store an anonymous response.
+sym	python/ir/src/seampact/ir/model/__init__.py	CacheVisibilityUnknown	class	public	3	A value of CacheVisibility this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	CallerCacheControl	class	public	3	
+sym	python/ir/src/seampact/ir/model/__init__.py	CallerKind	class	public	3	
+sym	python/ir/src/seampact/ir/model/__init__.py	CallerKindUnknown	class	public	3	A value of CallerKind this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	CatalogueEnumSource	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	Compat	class	public	3	
+sym	python/ir/src/seampact/ir/model/__init__.py	CompatPolicy	class	public	3	The compatibility policy the diff checks.
+sym	python/ir/src/seampact/ir/model/__init__.py	CompatPolicyUnknown	class	public	3	A value of CompatPolicy this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	Concurrency	class	public		
+sym	python/ir/src/seampact/ir/model/__init__.py	ContractIR	class	public		One IR document per api (ADR 0004 sections 1 and 2).
+sym	python/ir/src/seampact/ir/model/__init__.py	ConventionValue	class	public	2	A resolved convention value with the origin of the node that set it.
+sym	python/ir/src/seampact/ir/model/__init__.py	Conventions	variable	public	2	Resolved conventions, keyed by the dotted path of the convention under 'conventions' (for example 'pathVersion',
+sym	python/ir/src/seampact/ir/model/__init__.py	CookieScheme	class	public	2	A credential in a cookie; 'csrf' names the scheme that carries the CSRF token.
+sym	python/ir/src/seampact/ir/model/__init__.py	CredentialIdentity	class	public	2	An identity reached through credential schemes.
+sym	python/ir/src/seampact/ir/model/__init__.py	CredentialSchemes	class	public	3	The schemes of a credential identity.
+sym	python/ir/src/seampact/ir/model/__init__.py	Csrf	class	public		The CSRF check of an unsafe operation reached through a cookie scheme: the derived header, or an exemption with
+sym	python/ir/src/seampact/ir/model/__init__.py	CsrfUnknown	class	public	2	A variant of Csrf this IR revision does not know, kept raw; its tag is the raw object's.
+sym	python/ir/src/seampact/ir/model/__init__.py	DecimalLiteral	variable	public		A number written as a decimal literal string, so an int64 or decimal bound and a long multipleOf keep every digit in
+sym	python/ir/src/seampact/ir/model/__init__.py	DeclarationKind	class	public	3	A declaration kind (ADR 0004 section 2, ADR 0014).
+sym	python/ir/src/seampact/ir/model/__init__.py	DeclarationKindUnknown	class	public	3	A value of DeclarationKind this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	Degradable	class	public		
+sym	python/ir/src/seampact/ir/model/__init__.py	Deprecation	class	public		
+sym	python/ir/src/seampact/ir/model/__init__.py	DerivationId	variable	public		A derivation id of the derivation table (ADR 0006 section 5), 'pack.<pack>.<entry>' for a pack entry.
+sym	python/ir/src/seampact/ir/model/__init__.py	DerivedCsrf	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	DerivedFrom	class	public	7	Present on, and only on, an element the compiler derived (ADR 0004 section 6).
+sym	python/ir/src/seampact/ir/model/__init__.py	DerivedIdempotency	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	Direction	class	public		
+sym	python/ir/src/seampact/ir/model/__init__.py	DirectionUnknown	class	public		A value of Direction this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	Docs	class	public	7	Resolved documentation text.
+sym	python/ir/src/seampact/ir/model/__init__.py	DocumentId	variable	public		The id of an api document: its catalogue key (ADR 0004 section 9, ADR 0002 section 4).
+sym	python/ir/src/seampact/ir/model/__init__.py	EachTemplate	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	Enum	class	public	3	An enum; values keep the written order (ADR 0004 section 4).
+sym	python/ir/src/seampact/ir/model/__init__.py	EnumId	variable	public	3	The id of an enum: its catalogue key, the name as written or the canonical identifier of a derived name (ADR 0004
+sym	python/ir/src/seampact/ir/model/__init__.py	EnumNarrowing	class	public		
+sym	python/ir/src/seampact/ir/model/__init__.py	EnumSource	class	public		Where an enum's values come from: a shared vocabulary or another enum.
+sym	python/ir/src/seampact/ir/model/__init__.py	EnumSourceUnknown	class	public	2	A variant of EnumSource this IR revision does not know, kept raw; its tag is the raw object's.
+sym	python/ir/src/seampact/ir/model/__init__.py	EnumTypeUse	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	ErrorCode	variable	public	2	An error code, the key of the errors catalogue (ADR 0004 section 4, ADR 0002 section 4).
+sym	python/ir/src/seampact/ir/model/__init__.py	ErrorDecl	class	public	3	An error code of the registry (ADR 0004 section 4).
+sym	python/ir/src/seampact/ir/model/__init__.py	ErrorHttp	class	public	3	The HTTP attributes of an error code (ADR 0014).
+sym	python/ir/src/seampact/ir/model/__init__.py	ErrorRole	class	public	3	A role of ADR 0006 section 6.
+sym	python/ir/src/seampact/ir/model/__init__.py	ErrorRoleBinding	class	public		A role this code answers on the operation and the template filling its params from the role's data (ADR 0006
+sym	python/ir/src/seampact/ir/model/__init__.py	ErrorRoleUnknown	class	public	3	A value of ErrorRole this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	ErrorShape	class	public		
+sym	python/ir/src/seampact/ir/model/__init__.py	ExemptCsrf	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	ExemptIdempotency	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	ExtensionKey	variable	public		An extension key under its prefix (ADR 0002 section 4).
+sym	python/ir/src/seampact/ir/model/__init__.py	ExtensionKeyDecl	class	public	3	A declared extension key (ADR 0002 section 12).
+sym	python/ir/src/seampact/ir/model/__init__.py	ExtensionKeyId	variable	public	2	A declared extension key, written '<prefix>-<key>' (ADR 0002 sections 4 and 12).
+sym	python/ir/src/seampact/ir/model/__init__.py	ExtensionPlace	class	public	3	Where an extension key may appear (ADR 0002 section 12).
+sym	python/ir/src/seampact/ir/model/__init__.py	ExtensionPlaceUnknown	class	public	3	A value of ExtensionPlace this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	ExtensionPrefix	variable	public	2	An extension prefix (ADR 0002 section 4); the compiler refuses 'seampact', which is reserved.
+sym	python/ir/src/seampact/ir/model/__init__.py	Extensions	variable	public	3	The extension slot: { '<prefix>': { '<key>': value } } (ADR 0004 section 3).
+sym	python/ir/src/seampact/ir/model/__init__.py	Feature	variable	public	2	A must-understand feature name (ADR 0005 section 3); none is defined at irRevision 2.
+sym	python/ir/src/seampact/ir/model/__init__.py	FieldRestriction	class	public		A restrictedTo mark (ADR 0003 section 6).
+sym	python/ir/src/seampact/ir/model/__init__.py	FieldRight	class	public		A field right, materialised so targets never walk schemas (FR-23).
+sym	python/ir/src/seampact/ir/model/__init__.py	FieldRightAlways	class	public	3	An outcome that needs no decide call: 'absent', the field is never sent on this operation (ADR 0003 section 6).
+sym	python/ir/src/seampact/ir/model/__init__.py	FieldRightAlwaysUnknown	class	public	3	A value of FieldRightAlways this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	FieldRightSubject	class	public	3	
+sym	python/ir/src/seampact/ir/model/__init__.py	FieldWire	class	public		The wire form of a form or multipart field: a query wire kind with style, explode and brackets, or kind 'file' or
+sym	python/ir/src/seampact/ir/model/__init__.py	FieldWireKind	class	public	3	How a form or multipart field is written: a query wire kind, 'file' or 'json'.
+sym	python/ir/src/seampact/ir/model/__init__.py	FieldWireKindUnknown	class	public	3	A value of FieldWireKind this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	FileTypeUse	class	public	2	A multipart field or a download (A39).
+sym	python/ir/src/seampact/ir/model/__init__.py	FormatId	variable	public		The id of a wire format: its catalogue key (ADR 0004 section 9, ADR 0002 section 4).
+sym	python/ir/src/seampact/ir/model/__init__.py	GroupKey	class	public		The member name of a group template: a slot or a text template over slots.
+sym	python/ir/src/seampact/ir/model/__init__.py	GroupKeyUnknown	class	public	2	A variant of GroupKey this IR revision does not know, kept raw; its tag is the raw object's.
+sym	python/ir/src/seampact/ir/model/__init__.py	GroupTemplate	class	public	2	An object grouping the elements of an array slot by a text key, each member an array of `as` (ADR 0002 section
+sym	python/ir/src/seampact/ir/model/__init__.py	HandlerResultMember	class	public		What a handler returns beside a page's items.
+sym	python/ir/src/seampact/ir/model/__init__.py	HandlerResultMemberUnknown	class	public		A value of HandlerResultMember this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	HeaderDecl	class	public	3	An identity header (ADR 0002 section 9).
+sym	python/ir/src/seampact/ir/model/__init__.py	HeaderId	variable	public	2	The id of an identity header: its catalogue key (ADR 0004 section 9, ADR 0002 section 4).
+sym	python/ir/src/seampact/ir/model/__init__.py	HeaderScheme	class	public	2	A credential in a request header.
+sym	python/ir/src/seampact/ir/model/__init__.py	HeaderSemantic	class	public	3	What an identity header carries (ADR 0002 section 9).
+sym	python/ir/src/seampact/ir/model/__init__.py	HeaderSemanticUnknown	class	public	3	A value of HeaderSemantic this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	HeaderSide	class	public	3	The message a header travels in.
+sym	python/ir/src/seampact/ir/model/__init__.py	HeaderSideUnknown	class	public	3	A value of HeaderSide this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	HeaderTemplate	class	public	3	
+sym	python/ir/src/seampact/ir/model/__init__.py	HeaderUnionTag	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	HeaderUseFor	class	public		The operations an identity header applies to.
+sym	python/ir/src/seampact/ir/model/__init__.py	HeaderUseForUnknown	class	public		A value of HeaderUseFor this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	HttpMethod	class	public		
+sym	python/ir/src/seampact/ir/model/__init__.py	HttpMethodUnknown	class	public		A value of HttpMethod this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	Idempotency	class	public		The idempotency key of an unsafe operation: derived settings, or an exemption with its reason.
+sym	python/ir/src/seampact/ir/model/__init__.py	IdempotencyEnforcement	class	public	3	Where the idempotency key is enforced.
+sym	python/ir/src/seampact/ir/model/__init__.py	IdempotencyEnforcementUnknown	class	public	3	A value of IdempotencyEnforcement this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	IdempotencyUnknown	class	public	2	A variant of Idempotency this IR revision does not know, kept raw; its tag is the raw object's.
+sym	python/ir/src/seampact/ir/model/__init__.py	Identity	class	public		An identity (ADR 0004 section 4), tagged on its kind.
+sym	python/ir/src/seampact/ir/model/__init__.py	IdentityAccess	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	IdentityHeaderUse	class	public	3	A use of the headers catalogue by an identity.
+sym	python/ir/src/seampact/ir/model/__init__.py	IdentityId	variable	public	4	The id of an identity: its catalogue key (ADR 0004 section 9, ADR 0002 section 4).
+sym	python/ir/src/seampact/ir/model/__init__.py	IdentityUnknown	class	public	2	A variant of Identity this IR revision does not know, kept raw; its tag is the raw object's.
+sym	python/ir/src/seampact/ir/model/__init__.py	IgnoreKeysPolicy	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	IgnoreUnknownQuery	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	InputField	class	public		
+sym	python/ir/src/seampact/ir/model/__init__.py	InputMediaType	class	public		The media type of a request body.
+sym	python/ir/src/seampact/ir/model/__init__.py	InputMediaTypeUnknown	class	public		A value of InputMediaType this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	InputPolicy	class	public	5	What the boundary does with a restricted input field sent without the right (A21).
+sym	python/ir/src/seampact/ir/model/__init__.py	InputPolicyUnknown	class	public	5	A value of InputPolicy this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	InputProof	class	public		A body field the compiler adds to the input for a rule proof read in the body (derivation 'rule.proof'): required
+sym	python/ir/src/seampact/ir/model/__init__.py	Int64Wire	class	public	3	How an int64 value is sent: its string form, or a JSON number.
+sym	python/ir/src/seampact/ir/model/__init__.py	Int64WireUnknown	class	public	3	A value of Int64Wire this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	InternalPolicy	class	public	3	Whether a document lists internal operations.
+sym	python/ir/src/seampact/ir/model/__init__.py	InternalPolicyUnknown	class	public	3	A value of InternalPolicy this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	JsonContent	class	public		A form or multipart text field holding JSON.
+sym	python/ir/src/seampact/ir/model/__init__.py	JsonMediaType	class	public	3	The media type of a JSON text field.
+sym	python/ir/src/seampact/ir/model/__init__.py	JsonMediaTypeUnknown	class	public	3	A value of JsonMediaType this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	KeepKeysPolicy	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	KeysPolicy	class	public		Unknown keys of a signed identity's payload: ignored or kept, with the reason.
+sym	python/ir/src/seampact/ir/model/__init__.py	KeysPolicyUnknown	class	public	2	A variant of KeysPolicy this IR revision does not know, kept raw; its tag is the raw object's.
+sym	python/ir/src/seampact/ir/model/__init__.py	LabelApiVersion	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	Lint	class	public	3	
+sym	python/ir/src/seampact/ir/model/__init__.py	LintAllow	class	public	3	An allow of ADR 0002 section 12.
+sym	python/ir/src/seampact/ir/model/__init__.py	LintRule	class	public	3	A resolved lint severity.
+sym	python/ir/src/seampact/ir/model/__init__.py	LintSeverity	class	public	3	A lint severity.
+sym	python/ir/src/seampact/ir/model/__init__.py	LintSeverityUnknown	class	public	3	A value of LintSeverity this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	LiteralTemplate	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	MapSchema	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	Maturity	class	public	3	
+sym	python/ir/src/seampact/ir/model/__init__.py	MaturitySource	class	public		Where an operation's maturity comes from.
+sym	python/ir/src/seampact/ir/model/__init__.py	MaturitySourceUnknown	class	public		A value of MaturitySource this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	MaturityUnknown	class	public	3	A value of Maturity this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	MemberName	class	public		The name of an object template member: literal text, or a slot.
+sym	python/ir/src/seampact/ir/model/__init__.py	MemberNameUnknown	class	public	2	A variant of MemberName this IR revision does not know, kept raw; its tag is the raw object's.
+sym	python/ir/src/seampact/ir/model/__init__.py	MetaFill	class	public		Who fills a $meta member; 'source' reads the member 'source'.
+sym	python/ir/src/seampact/ir/model/__init__.py	MetaFillUnknown	class	public		A value of MetaFill this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	MetaMember	class	public		A member of the format's $meta: 'source' set if and only if 'fill' is 'source' (invariant ir.meta.source).
+sym	python/ir/src/seampact/ir/model/__init__.py	Name	class	public	9	A canonical name: word segments plus a role, never a final identifier (ADR 0007 section 1 and its amendment).
+sym	python/ir/src/seampact/ir/model/__init__.py	NameRole	class	public	3	The role of a name (ADR 0007 section 1).
+sym	python/ir/src/seampact/ir/model/__init__.py	NameRoleUnknown	class	public	3	A value of NameRole this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	NamedTemplate	class	public		
+sym	python/ir/src/seampact/ir/model/__init__.py	NatureBase	class	public	3	A base nature: every client's retry rule reads it.
+sym	python/ir/src/seampact/ir/model/__init__.py	NatureBaseUnknown	class	public	3	A value of NatureBase this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	NatureDecl	class	public	3	A nature of the contract (ADR 0002 section 11).
+sym	python/ir/src/seampact/ir/model/__init__.py	NatureId	variable	public	3	The id of a contract nature: its catalogue key (ADR 0004 section 9, ADR 0002 section 4).
+sym	python/ir/src/seampact/ir/model/__init__.py	NoSubject	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	OAuth2	class	public	3	The OAuth 2 facts of a bearer scheme, for documents only.
+sym	python/ir/src/seampact/ir/model/__init__.py	ObjectSchema	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	ObjectTemplate	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	ObjectTemplateMember	class	public	3	
+sym	python/ir/src/seampact/ir/model/__init__.py	OpShorthand	class	public		The ops shorthand an operation came from.
+sym	python/ir/src/seampact/ir/model/__init__.py	OpShorthandUnknown	class	public		A value of OpShorthand this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	OpaqueTypeUse	class	public	2	Any JSON value, unchecked (ADR 0003 section 2).
+sym	python/ir/src/seampact/ir/model/__init__.py	Operation	class	public	3	An HTTP operation (ADR 0004 section 7).
+sym	python/ir/src/seampact/ir/model/__init__.py	OperationError	class	public	3	A code the operation can answer, declared or derived.
+sym	python/ir/src/seampact/ir/model/__init__.py	OperationExample	class	public	3	A route example; with 'error', 'value' holds the code's params.
+sym	python/ir/src/seampact/ir/model/__init__.py	OperationId	variable	public	2	An operation id (ADR 0004 section 7).
+sym	python/ir/src/seampact/ir/model/__init__.py	OperationInput	class	public	3	The request body.
+sym	python/ir/src/seampact/ir/model/__init__.py	OperationMaturity	class	public	3	
+sym	python/ir/src/seampact/ir/model/__init__.py	OperationRef	class	public	5	A kind-tagged operation reference (ADR 0014).
+sym	python/ir/src/seampact/ir/model/__init__.py	OperationResource	class	public	3	The collection or single it belongs to.
+sym	python/ir/src/seampact/ir/model/__init__.py	OperationScope	class	public	3	
+sym	python/ir/src/seampact/ir/model/__init__.py	OptionalAccess	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	Origin	class	public	71	Where an element was declared: a JSON Pointer into the merged authoring tree of its layer (ADR 0004 section
+sym	python/ir/src/seampact/ir/model/__init__.py	OutputEnumForm	class	public	3	Whether an output enum is closed, or open with a fallback a client keeps.
+sym	python/ir/src/seampact/ir/model/__init__.py	OutputEnumFormUnknown	class	public	3	A value of OutputEnumForm this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	OverLimitPolicy	class	public		What a limit above maxLimit does.
+sym	python/ir/src/seampact/ir/model/__init__.py	OverLimitPolicyUnknown	class	public		A value of OverLimitPolicy this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	Owner	class	public	3	
+sym	python/ir/src/seampact/ir/model/__init__.py	OwnerKind	class	public	3	Who owns the resource an operation writes.
+sym	python/ir/src/seampact/ir/model/__init__.py	OwnerKindUnknown	class	public	3	A value of OwnerKind this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	PackRef	class	public	3	A pack applied, in application order.
+sym	python/ir/src/seampact/ir/model/__init__.py	Paging	class	public	3	The paging of a list; 'style' is absent for an unpaged list.
+sym	python/ir/src/seampact/ir/model/__init__.py	PagingId	variable	public	2	The id of a paging style: its catalogue key (ADR 0004 section 9, ADR 0002 section 4).
+sym	python/ir/src/seampact/ir/model/__init__.py	PagingLink	class	public		
+sym	python/ir/src/seampact/ir/model/__init__.py	PagingParamPlacement	class	public		Where a paging request parameter is read.
+sym	python/ir/src/seampact/ir/model/__init__.py	PagingParamPlacementUnknown	class	public		A value of PagingParamPlacement this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	PagingParamStyle	class	public		How a sort parameter is written.
+sym	python/ir/src/seampact/ir/model/__init__.py	PagingParamStyleUnknown	class	public		A value of PagingParamStyle this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	PagingPosition	class	public		How a paging style positions a page.
+sym	python/ir/src/seampact/ir/model/__init__.py	PagingPositionUnknown	class	public		A value of PagingPosition this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	PagingRequestRole	class	public		
+sym	python/ir/src/seampact/ir/model/__init__.py	PagingResponse	class	public		
+sym	python/ir/src/seampact/ir/model/__init__.py	PagingRole	class	public	3	The role of a paging request parameter.
+sym	python/ir/src/seampact/ir/model/__init__.py	PagingRoleUnknown	class	public	3	A value of PagingRole this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	PagingStyle	class	public	3	A paging style (A31).
+sym	python/ir/src/seampact/ir/model/__init__.py	PagingToken	class	public	3	What a paging token holds.
+sym	python/ir/src/seampact/ir/model/__init__.py	PagingTokenUnknown	class	public	3	A value of PagingToken this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	Param	class	public		A path, query or header parameter, declared (origin) or derived (derivedFrom).
+sym	python/ir/src/seampact/ir/model/__init__.py	Params	class	public	3	
+sym	python/ir/src/seampact/ir/model/__init__.py	PathApiVersion	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	PathVersion	class	public	3	
+sym	python/ir/src/seampact/ir/model/__init__.py	PathVersionMode	class	public	3	Whether paths carry the version prefix.
+sym	python/ir/src/seampact/ir/model/__init__.py	PathVersionModeUnknown	class	public	3	A value of PathVersionMode this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	Pattern	class	public		A pattern refinement: the written text and its normalised form (ADR 0003 section 9).
+sym	python/ir/src/seampact/ir/model/__init__.py	PlainMemberName	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	PlainTextPart	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	Principal	class	public		The principal schema: one schema, or one per credential variant.
+sym	python/ir/src/seampact/ir/model/__init__.py	PrincipalRequirement	class	public	3	
+sym	python/ir/src/seampact/ir/model/__init__.py	PrincipalUnknown	class	public	2	A variant of Principal this IR revision does not know, kept raw; its tag is the raw object's.
+sym	python/ir/src/seampact/ir/model/__init__.py	ProofPlacement	class	public		Where a rule proof is read.
+sym	python/ir/src/seampact/ir/model/__init__.py	ProofPlacementUnknown	class	public		A value of ProofPlacement this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	Property	class	public	7	An object property; the wire name stays 'name' (ADR 0004 section 5).
+sym	python/ir/src/seampact/ir/model/__init__.py	PublicAccess	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	QueryScheme	class	public	2	A credential in a query parameter.
+sym	python/ir/src/seampact/ir/model/__init__.py	QueryStyle	class	public	3	The OpenAPI style of a query value.
+sym	python/ir/src/seampact/ir/model/__init__.py	QueryStyleUnknown	class	public	3	A value of QueryStyle this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	QueryWire	class	public	3	The wire form of a query parameter (FR-30).
+sym	python/ir/src/seampact/ir/model/__init__.py	QueryWireKind	class	public	3	How a query value is written (FR-30).
+sym	python/ir/src/seampact/ir/model/__init__.py	QueryWireKindUnknown	class	public	3	A value of QueryWireKind this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	Reason	variable	public	13	The written reason of an exception: non-empty, without leading or trailing white space (A36, ADR 0002 section 4).
+sym	python/ir/src/seampact/ir/model/__init__.py	RefTypeUse	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	Refinements	class	public		The refinements of a scalar (ADR 0003 sections 1 and 8); numeric ones are decimal literal strings, compared
+sym	python/ir/src/seampact/ir/model/__init__.py	RefuseUnknownQuery	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	RefusedCredential	class	public	3	What an optional-auth operation does with a refused credential: serve it as anonymous, or answer 401.
+sym	python/ir/src/seampact/ir/model/__init__.py	RefusedCredentialUnknown	class	public	3	A value of RefusedCredential this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	Requirement	class	public		A requirement, in declared order (FR-5).
+sym	python/ir/src/seampact/ir/model/__init__.py	RequirementSubject	class	public		
+sym	python/ir/src/seampact/ir/model/__init__.py	RequirementUnknown	class	public	2	A variant of Requirement this IR revision does not know, kept raw; its tag is the raw object's.
+sym	python/ir/src/seampact/ir/model/__init__.py	ResourceSubject	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	Response	class	public	3	A success or derived non-error response.
+sym	python/ir/src/seampact/ir/model/__init__.py	ResponseHeader	class	public	3	
+sym	python/ir/src/seampact/ir/model/__init__.py	ResponseHeaderSemantic	class	public	3	What a response header carries: an identity header's semantic (declarations HeaderSemantic) or a deprecation
+sym	python/ir/src/seampact/ir/model/__init__.py	ResponseHeaderSemanticUnknown	class	public	3	A value of ResponseHeaderSemantic this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	ResponseShape	class	public	3	The format shape of a response; 'binary' and 'redirect' bypass the format (ADR 0004 section 8).
+sym	python/ir/src/seampact/ir/model/__init__.py	ResponseShapeUnknown	class	public	3	A value of ResponseShape this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	RetryHeader	class	public	3	The retry header of a 429 from a bucket rule (grammar 13, rateLimit).
+sym	python/ir/src/seampact/ir/model/__init__.py	RetryUnit	class	public	3	The unit of a retry header; 's' rounds the millisecond delay up.
+sym	python/ir/src/seampact/ir/model/__init__.py	RetryUnitUnknown	class	public	3	A value of RetryUnit this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	Right	class	public	3	A right (ADR 0004 section 4).
+sym	python/ir/src/seampact/ir/model/__init__.py	RightId	variable	public	6	The id of a right: its catalogue key, the name its library uses, without line breaks or leading or trailing space
+sym	python/ir/src/seampact/ir/model/__init__.py	RightRequirement	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	RightSubject	class	public		The subject a right is checked against.
+sym	python/ir/src/seampact/ir/model/__init__.py	RightSubjectUnknown	class	public	2	A variant of RightSubject this IR revision does not know, kept raw; its tag is the raw object's.
+sym	python/ir/src/seampact/ir/model/__init__.py	Rule	class	public	3	A rule (ADR 0004 section 4).
+sym	python/ir/src/seampact/ir/model/__init__.py	RuleId	variable	public	2	The id of a rule: its catalogue key (ADR 0004 section 9, ADR 0002 section 4).
+sym	python/ir/src/seampact/ir/model/__init__.py	RuleProof	class	public	3	
+sym	python/ir/src/seampact/ir/model/__init__.py	RuleRequirement	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	Scalar	class	public	3	A named format of the scalars catalogue: a base type plus refinements (ADR 0003 section 8).
+sym	python/ir/src/seampact/ir/model/__init__.py	ScalarId	variable	public	2	The id of a named format: its catalogue key (ADR 0003 section 8, ADR 0002 section 4).
+sym	python/ir/src/seampact/ir/model/__init__.py	ScalarType	class	public		The JSON type of a scalar.
+sym	python/ir/src/seampact/ir/model/__init__.py	ScalarTypeUnknown	class	public		A value of ScalarType this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	ScalarTypeUse	class	public	4	A scalar use.
+sym	python/ir/src/seampact/ir/model/__init__.py	Schema	class	public		A named schema: objects, maps and unions are always named (ADR 0004 section 5).
+sym	python/ir/src/seampact/ir/model/__init__.py	SchemaId	variable	public	5	The id of a named schema: its catalogue key, the name as written or the canonical identifier of a derived name (ADR
+sym	python/ir/src/seampact/ir/model/__init__.py	SchemaPrincipal	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	SchemaRef	variable	public	5	A reference by id to a named object, map or union schema of the schemas catalogue (ADR 0004 section 4).
+sym	python/ir/src/seampact/ir/model/__init__.py	SchemaUnknown	class	public	2	A variant of Schema this IR revision does not know, kept raw; its tag is the raw object's.
+sym	python/ir/src/seampact/ir/model/__init__.py	Scheme	class	public		A security scheme (ADR 0004 section 4), tagged on its kind.
+sym	python/ir/src/seampact/ir/model/__init__.py	SchemeId	variable	public	12	The id of a security scheme: its catalogue key (ADR 0004 section 9, ADR 0002 section 4).
+sym	python/ir/src/seampact/ir/model/__init__.py	SchemeKey	class	public		The key a signature is verified with: an id the application resolves to its secret, never the secret itself,
+sym	python/ir/src/seampact/ir/model/__init__.py	SchemeKeyUnknown	class	public	2	A variant of SchemeKey this IR revision does not know, kept raw; its tag is the raw object's.
+sym	python/ir/src/seampact/ir/model/__init__.py	SchemeUnknown	class	public	2	A variant of Scheme this IR revision does not know, kept raw; its tag is the raw object's.
+sym	python/ir/src/seampact/ir/model/__init__.py	Scope	class	public	3	A scope (ADR 0004 section 4).
+sym	python/ir/src/seampact/ir/model/__init__.py	ScopeId	variable	public	4	The id of a scope: its catalogue key (ADR 0004 section 9, ADR 0002 section 4).
+sym	python/ir/src/seampact/ir/model/__init__.py	ScopeSubject	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	Service	class	public	3	An upstream service (ADR 0004 section 4).
+sym	python/ir/src/seampact/ir/model/__init__.py	ServiceId	variable	public	3	The id of a service: its catalogue key (ADR 0004 section 9, ADR 0002 section 4).
+sym	python/ir/src/seampact/ir/model/__init__.py	Shape	class	public		
+sym	python/ir/src/seampact/ir/model/__init__.py	SignatureEncoding	class	public		How a signature is encoded.
+sym	python/ir/src/seampact/ir/model/__init__.py	SignatureEncodingUnknown	class	public		A value of SignatureEncoding this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	SignatureScheme	class	public	2	A signed request, verified as 'signature' says.
+sym	python/ir/src/seampact/ir/model/__init__.py	SignatureVerify	class	public		How a signature is verified (ADR 0004 section 4).
+sym	python/ir/src/seampact/ir/model/__init__.py	SignatureVerifyUnknown	class	public	2	A variant of SignatureVerify this IR revision does not know, kept raw; its tag is the raw object's.
+sym	python/ir/src/seampact/ir/model/__init__.py	SignedIdentity	class	public	2	An identity reached through one signature scheme (ADR 0013).
+sym	python/ir/src/seampact/ir/model/__init__.py	Slot	variable	public	4	A slot of the template language (ADR 0002 sections 13 and 14), without its '$'.
+sym	python/ir/src/seampact/ir/model/__init__.py	SlotGroupKey	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	SlotMemberName	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	SlotTemplate	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	SlotTextPart	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	SortKey	class	public	3	
+sym	python/ir/src/seampact/ir/model/__init__.py	SourceLocation	class	public		A location in a source file.
+sym	python/ir/src/seampact/ir/model/__init__.py	SourceMap	class	public		
+sym	python/ir/src/seampact/ir/model/__init__.py	SourceSchemeKey	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	SuccessShapes	class	public		
+sym	python/ir/src/seampact/ir/model/__init__.py	Surface	class	public	3	
+sym	python/ir/src/seampact/ir/model/__init__.py	SurfaceId	variable	public	3	The id of an api surface: its catalogue key (ADR 0004 section 9, ADR 0002 section 4).
+sym	python/ir/src/seampact/ir/model/__init__.py	Template	class	public		A template of the template language (ADR 0002 sections 13 and 14).
+sym	python/ir/src/seampact/ir/model/__init__.py	TemplateSignature	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	TemplateUnknown	class	public	2	A variant of Template this IR revision does not know, kept raw; its tag is the raw object's.
+sym	python/ir/src/seampact/ir/model/__init__.py	TextGroupKey	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	TextPart	class	public		A part of a text template: literal text, or a slot with its path.
+sym	python/ir/src/seampact/ir/model/__init__.py	TextPartUnknown	class	public	2	A variant of TextPart this IR revision does not know, kept raw; its tag is the raw object's.
+sym	python/ir/src/seampact/ir/model/__init__.py	TextTemplate	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	TypeUse	class	public		What a property, item, body or parameter is (ADR 0004 section 5).
+sym	python/ir/src/seampact/ir/model/__init__.py	TypeUseUnknown	class	public	2	A variant of TypeUse this IR revision does not know, kept raw; its tag is the raw object's.
+sym	python/ir/src/seampact/ir/model/__init__.py	UnionSchema	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	UnionTag	class	public		Where a union's tag is read; 'header' only for a route's whole input.
+sym	python/ir/src/seampact/ir/model/__init__.py	UnionTagUnknown	class	public	2	A variant of UnionTag this IR revision does not know, kept raw; its tag is the raw object's.
+sym	python/ir/src/seampact/ir/model/__init__.py	UnionVariant	class	public	3	
+sym	python/ir/src/seampact/ir/model/__init__.py	UnknownKeys	class	public	3	Unknown keys of an input use (ADR 0003 section 4).
+sym	python/ir/src/seampact/ir/model/__init__.py	UnknownKeysPolicy	class	public	3	What an input use does with unknown keys (ADR 0003 section 4).
+sym	python/ir/src/seampact/ir/model/__init__.py	UnknownKeysPolicyUnknown	class	public	3	A value of UnknownKeysPolicy this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	UnknownQuery	class	public		Undeclared query keys.
+sym	python/ir/src/seampact/ir/model/__init__.py	UnknownQueryUnknown	class	public	2	A variant of UnknownQuery this IR revision does not know, kept raw; its tag is the raw object's.
+sym	python/ir/src/seampact/ir/model/__init__.py	UrlForm	class	public	3	Whether a URL a target writes is a relative reference, or absolute from one configured public origin.
+sym	python/ir/src/seampact/ir/model/__init__.py	UrlFormUnknown	class	public	3	A value of UrlForm this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	UrlRole	class	public	3	
+sym	python/ir/src/seampact/ir/model/__init__.py	UrlRoleUnknown	class	public	3	A value of UrlRole this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	ValueSchemeKey	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	ValueSource	class	public	21	Where a value is read (ADR 0004 section 7).
+sym	python/ir/src/seampact/ir/model/__init__.py	ValueSourceIn	class	public	3	Where a value is read (ADR 0002 section 4); 'resolver' only as a scope source, 'holderField' only as a field
+sym	python/ir/src/seampact/ir/model/__init__.py	ValueSourceInUnknown	class	public	3	A value of ValueSourceIn this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/model/__init__.py	VariantId	variable	public		The id of a principal variant: its catalogue key (ADR 0004 section 9).
+sym	python/ir/src/seampact/ir/model/__init__.py	VariantsPrincipal	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	VocabularyEnumSource	class	public	2	
+sym	python/ir/src/seampact/ir/model/__init__.py	WireFormat	class	public	3	A wire format (A30, ADR 0008).
+file	python/ir/src/seampact/ir/model/shapes.py	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	python/ir/src/seampact/ir/model/shapes.py	SHAPES	variable	public		
+sym	python/ir/src/seampact/ir/model/shapes.py	_SHAPES	variable	protected		
+file	python/ir/src/seampact/ir/model/version.py	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	python/ir/src/seampact/ir/model/version.py	IR_REVISION	variable	public		
+sym	python/ir/src/seampact/ir/model/version.py	IR_VERSION	variable	public		

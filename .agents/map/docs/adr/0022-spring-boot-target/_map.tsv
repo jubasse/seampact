@@ -1,0 +1,39 @@
+dir	docs/adr/0022-spring-boot-target		
+file	docs/adr/0022-spring-boot-target/01-placement.md	The developer writes @RestController classes implementing the api's generated interfaces (ADR 0007 handlers, TasksEndpoints).
+doc	docs/adr/0022-spring-boot-target/01-placement.md	###	Placement		
+file	docs/adr/0022-spring-boot-target/02-routes.md	Patterns use PathPatternParser syntax with positional variable names (/v1/tasks/{p1}), which the boundary never reads.
+doc	docs/adr/0022-spring-boot-target/02-routes.md	###	Routes		generate
+file	docs/adr/0022-spring-boot-target/03-the-reply-path.md	The reply handler writes every contract reply:
+doc	docs/adr/0022-spring-boot-target/03-the-reply-path.md	###	The reply path		
+file	docs/adr/0022-spring-boot-target/04-exceptions-on-contract-routes.md	The exception resolver answers, in the api's format:
+doc	docs/adr/0022-spring-boot-target/04-exceptions-on-contract-routes.md	###	Exceptions on contract routes		
+file	docs/adr/0022-spring-boot-target/05-the-outgoing-response-check.md	The filter wraps the response of each contract route in a checking wrapper.
+doc	docs/adr/0022-spring-boot-target/05-the-outgoing-response-check.md	###	The outgoing response check		
+file	docs/adr/0022-spring-boot-target/06-errors-raised-before-the-boundary.md	Before the boundary filter, only the container and filters ordered before it run:
+doc	docs/adr/0022-spring-boot-target/06-errors-raised-before-the-boundary.md	###	Errors raised before the boundary		
+file	docs/adr/0022-spring-boot-target/07-types-and-validation.md	Generated value types:
+doc	docs/adr/0022-spring-boot-target/07-types-and-validation.md	###	Types and validation		format
+file	docs/adr/0022-spring-boot-target/08-query-and-bounded-values.md	- Query.
+doc	docs/adr/0022-spring-boot-target/08-query-and-bounded-values.md	###	Query and bounded values		
+file	docs/adr/0022-spring-boot-target/09-redaction.md	toString() of every generated record and exception is generated, since a record's default toString() prints every component (spike).
+doc	docs/adr/0022-spring-boot-target/09-redaction.md	###	Redaction		
+file	docs/adr/0022-spring-boot-target/10-options-and-registration.md	The target options, validated against the schema the target publishes, with unknown keys refused by name:
+doc	docs/adr/0022-spring-boot-target/10-options-and-registration.md	###	Options and registration		
+file	docs/adr/0022-spring-boot-target/11-the-boot-check.md	The boot check runs in a SmartInitializingSingleton, before the server starts (spike).
+doc	docs/adr/0022-spring-boot-target/11-the-boot-check.md	###	The boot check		generate
+file	docs/adr/0022-spring-boot-target/12-native-security-layers.md	With springSecurity on, the target generates Spring Security 7 beans in their own class, so an app without Spring Security never compiles...
+doc	docs/adr/0022-spring-boot-target/12-native-security-layers.md	###	Native security layers		
+file	docs/adr/0022-spring-boot-target/13-native-access-instead-of-hooks.md	With artefacts: { accessHooks: false } and access: { native } (ADR 0012 "Native access instead of hooks"):
+doc	docs/adr/0022-spring-boot-target/13-native-access-instead-of-hooks.md	###	Native access instead of hooks		generate
+file	docs/adr/0022-spring-boot-target/14-what-the-shape-imposing-features.md	The target imposes no wire shape (A36).
+doc	docs/adr/0022-spring-boot-target/14-what-the-shape-imposing-features.md	###	What the shape-imposing features turn off with		
+file	docs/adr/0022-spring-boot-target/15-links-and-the-client.md	The target consumes no link (ADR 0009 "The provider seam"): it generates its own types and validators in Java, since no JVM provider exis...
+doc	docs/adr/0022-spring-boot-target/15-links-and-the-client.md	###	Links and the client		generate
+file	docs/adr/0022-spring-boot-target/16-what-the-generated-code-depends.md	At compile and run time:
+doc	docs/adr/0022-spring-boot-target/16-what-the-generated-code-depends.md	###	What the generated code depends on		generate
+file	docs/adr/0022-spring-boot-target/17-refused-by-name-or-waiting.md	generate refuses by name, with its code and fix, every input the delivered PRs do not serve ([A47](../../decisions.md#a47)), each with th...
+doc	docs/adr/0022-spring-boot-target/17-refused-by-name-or-waiting.md	###	Refused by name or waiting		generate
+file	docs/adr/0022-spring-boot-target/18-the-consumer-and-the-proof.md	The sample app lives in scripts/consumers/targets/spring-boot/.
+doc	docs/adr/0022-spring-boot-target/18-the-consumer-and-the-proof.md	###	The consumer and the proof		http-suite pack-spring
+file	docs/adr/0022-spring-boot-target/19-delivery.md	
+doc	docs/adr/0022-spring-boot-target/19-delivery.md	###	Delivery		

@@ -1,0 +1,8 @@
+dir	examples/laravel-vue	seampact-example-laravel-vue	contract/api.yaml describes a small notes api.
+sub	examples/laravel-vue/api	
+sub	examples/laravel-vue/scripts	
+sub	examples/laravel-vue/src	
+file	examples/laravel-vue/README.md	contract/api.yaml describes a small notes api.
+doc	examples/laravel-vue/README.md	#	Laravel and Vue from one contract		
+file	examples/laravel-vue/vite.config.ts	
+sym	examples/laravel-vue/vite.config.ts	API_URL_VARIABLE	constant	private		

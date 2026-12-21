@@ -1,0 +1,124 @@
+dir	crates/gen-ts/src		The `ts` target: the TypeScript types of an api, one sche...
+file	crates/gen-ts/src/api_constants.rs	The api's `Status` and `ErrorCode` const objects, so a handler writes `Status.NotFound` and `ErrorCode.ApiNotFound` as literal types with...
+sym	crates/gen-ts/src/api_constants.rs	ConstantEntry	struct	private		
+sym	crates/gen-ts/src/api_constants.rs	ConstantValue	enum	private		The value of a constant: a status or an error code.
+sym	crates/gen-ts/src/api_constants.rs	ERROR_CODE_CONSTANT	constant	private		
+sym	crates/gen-ts/src/api_constants.rs	STATUS_CONSTANT	constant	private		
+sym	crates/gen-ts/src/api_constants.rs	api_constants_source	function	pub		The source of the constants module.
+sym	crates/gen-ts/src/api_constants.rs	constant_declaration	function	private	3	
+sym	crates/gen-ts/src/api_constants.rs	error_code_constant_entries	function	private	2	
+sym	crates/gen-ts/src/api_constants.rs	error_code_key_clash	function	private	2	
+sym	crates/gen-ts/src/api_constants.rs	status_constant_entries	function	private	2	
+sym	crates/gen-ts/src/api_constants.rs	status_without_reason_phrase	function	private	2	
+sym	crates/gen-ts/src/api_constants.rs	words_identifier	function	private		
+file	crates/gen-ts/src/generate.rs	The files of the `ts` target: the schemas module, the three operation modules, the api constants and the index, or every refusal at once:...
+sym	crates/gen-ts/src/generate.rs	OPERATION_MODULES	constant	private		
+sym	crates/gen-ts/src/generate.rs	OperationDeclaration	typedef	private		
+sym	crates/gen-ts/src/generate.rs	OperationModule	struct	private		
+sym	crates/gen-ts/src/generate.rs	WrittenModule	struct	private		A written module and its file, so the index names the module without reading its path back.
+sym	crates/gen-ts/src/generate.rs	api_constants_file	function	private	2	
+sym	crates/gen-ts/src/generate.rs	generate_types	function	pub		Writes the types of the api: the schemas module, the three operation modules, the api constants and the index.
+sym	crates/gen-ts/src/generate.rs	index_file	function	private	2	
+sym	crates/gen-ts/src/generate.rs	operation_files	function	private	2	
+sym	crates/gen-ts/src/generate.rs	refuse_api_forms	function	private	2	
+sym	crates/gen-ts/src/generate.rs	schemas_file	function	private	2	
+sym	crates/gen-ts/src/generate.rs	written_module	function	private		
+file	crates/gen-ts/src/http_reason_phrases.rs	The reason phrase of each status of the IANA HTTP status code registry (RFC 9110 and its extensions), the words the `Status` constant nam...
+sym	crates/gen-ts/src/http_reason_phrases.rs	HTTP_REASON_PHRASES	constant	private		Each registered status with its reason phrase, in registry order.
+sym	crates/gen-ts/src/http_reason_phrases.rs	reason_phrase	function	pub		The reason phrase of `status`, `None` for a status the registry does not list.
+file	crates/gen-ts/src/layout.rs	The layout of the generated types: every export name, planned once so that `describe` and `generate` cannot disagree.
+sym	crates/gen-ts/src/layout.rs	API_CONSTANTS_MODULE	constant	pub		The module path of the `Status` and `ErrorCode` constants.
+sym	crates/gen-ts/src/layout.rs	KNOWN_DIRECTIONS	constant	private		The directions of a schema this target knows.
+sym	crates/gen-ts/src/layout.rs	OPERATION_ERRORS_MODULE	constant	pub		The module path of the operation errors.
+sym	crates/gen-ts/src/layout.rs	OPERATION_INPUT_MODULE	constant	pub		The module path of the operation requests.
+sym	crates/gen-ts/src/layout.rs	OPERATION_MODULES_SCOPE	constant	private		The export scope of the operation modules: their declarations share one namespace, since the index re-exports every module flat.
+sym	crates/gen-ts/src/layout.rs	OPERATION_OUTPUT_MODULE	constant	pub		The module path of the operation answers.
+sym	crates/gen-ts/src/layout.rs	OperationTypeNames	struct	pub		The type names of one operation.
+sym	crates/gen-ts/src/layout.rs	SCHEMAS_MODULE	constant	pub		The module path of the schemas, without extension, relative to the output root.
+sym	crates/gen-ts/src/layout.rs	SCHEMAS_NAMESPACE	constant	pub		The namespace of the schemas module in the index and in the operation modules: a schema can share a name with an operation type (a named ...
+sym	crates/gen-ts/src/layout.rs	TypesLayout	struct	pub		
+sym	crates/gen-ts/src/layout.rs	name_and_directions	function	private	3	
+sym	crates/gen-ts/src/layout.rs	operation_type_identifier	function	private	4	
+sym	crates/gen-ts/src/layout.rs	plan_types_layout	function	pub		Names each schema, enum and operation type through ADR 0007, and refuses two exports of one module, or of the flat operation modules, tha...
+sym	crates/gen-ts/src/layout.rs	types_descriptor	function	pub		What a provider tells its consumers about the layout: the export of each schema direction and each operation type.
+file	crates/gen-ts/src/lib.rs	The `ts` target: the TypeScript types of an api, one schemas module, three operation modules (requests, answers, errors), the `Status` an...
+sym	crates/gen-ts/src/lib.rs	TS	variable	pub		The `ts` target, the instance the registry holds.
+sym	crates/gen-ts/src/lib.rs	api_constants	module	private		
+sym	crates/gen-ts/src/lib.rs	generate	module	private		
+sym	crates/gen-ts/src/lib.rs	http_reason_phrases	module	private		
+sym	crates/gen-ts/src/lib.rs	layout	module	private		
+sym	crates/gen-ts/src/lib.rs	module_context	module	private		
+sym	crates/gen-ts/src/lib.rs	operation_errors	module	private		
+sym	crates/gen-ts/src/lib.rs	operation_input	module	private		
+sym	crates/gen-ts/src/lib.rs	operation_output	module	private		
+sym	crates/gen-ts/src/lib.rs	refusal_code	module	pub		
+sym	crates/gen-ts/src/lib.rs	schemas_module	module	private		
+sym	crates/gen-ts/src/lib.rs	sort_param	module	private		
+sym	crates/gen-ts/src/lib.rs	target	module	private	2	
+sym	crates/gen-ts/src/lib.rs	type_expression	module	private		
+file	crates/gen-ts/src/module_context.rs	The context of an operation module: named types are read through the schemas namespace.
+sym	crates/gen-ts/src/module_context.rs	OperationModuleContext	struct	pub		The type context of an operation module and the import lines it needs once written.
+sym	crates/gen-ts/src/module_context.rs	OperationModuleContext.import_lines	method	pub		The import lines of the module at `from_module`: the schemas namespace, only when a declaration used it.
+sym	crates/gen-ts/src/module_context.rs	operation_module_context	function	pub		The context of an operation module: named types are read through the schemas namespace, imported only when the module uses one.
+file	crates/gen-ts/src/operation_errors.rs	The errors type of an operation: one object per declared error, or `never`.
+sym	crates/gen-ts/src/operation_errors.rs	operation_errors_declaration	function	pub		The declaration of the errors type of `operation`.
+file	crates/gen-ts/src/operation_input.rs	The request type of an operation: `{ path, query, headers, body }`, each member present when the operation declares it.
+sym	crates/gen-ts/src/operation_input.rs	NOT_GENERATED_MEDIA	constant	private		The media types of a body the target knows and does not generate yet.
+sym	crates/gen-ts/src/operation_input.rs	body_type	function	private	2	
+sym	crates/gen-ts/src/operation_input.rs	operation_input_declaration	function	pub		The declaration of the request type of `operation`; path and query keys are wire names, header keys the lowercased wire names Node delivers.
+sym	crates/gen-ts/src/operation_input.rs	params_type	function	private	4	
+file	crates/gen-ts/src/operation_output.rs	The answer type of an operation: the handler-side union of its responses, `{ status, body }` with the unwrapped payload; the boundary add...
+sym	crates/gen-ts/src/operation_output.rs	PayloadShape	enum	private		The payload shapes of a response that has a body.
+sym	crates/gen-ts/src/operation_output.rs	PayloadShape.as_str	method	private		
+sym	crates/gen-ts/src/operation_output.rs	handler_result_member	function	private	2	The member a handler returns beside a page's items, by paging style `handlerResult` value (ADR 0002 section 14): a cursor is absent at it...
+sym	crates/gen-ts/src/operation_output.rs	operation_output_declaration	function	pub		The declaration of the answer type of `operation`; the 304 that `cache.etag` derives is answered by the boundary, never by the handler.
+sym	crates/gen-ts/src/operation_output.rs	page_result	function	private	2	
+sym	crates/gen-ts/src/operation_output.rs	paging_style_of	function	pub		The paging style of `operation`, when it names one the IR declares.
+sym	crates/gen-ts/src/operation_output.rs	payload_variant	function	private	5	
+sym	crates/gen-ts/src/operation_output.rs	refuse_handler_headers	function	private	2	
+sym	crates/gen-ts/src/operation_output.rs	response_variant	function	private	2	
+file	crates/gen-ts/src/refusal_code.rs	The literal refusal codes of the `ts` target, one `const` each, and their list.
+sym	crates/gen-ts/src/refusal_code.rs	ALL	constant	pub		Every code of this module, in declaration order.
+sym	crates/gen-ts/src/refusal_code.rs	ERROR_CODE_KEY_DUPLICATE	constant	pub		Two error codes whose words give one key of the `ErrorCode` constant.
+sym	crates/gen-ts/src/refusal_code.rs	ERROR_CODE_WORDS	constant	pub		An error code without a word, so the `ErrorCode` constant cannot name it.
+sym	crates/gen-ts/src/refusal_code.rs	STATUS_REASON_PHRASE_UNKNOWN	constant	pub		A status the IANA registry has no reason phrase for, so the `Status` constant cannot name it.
+file	crates/gen-ts/src/schemas_module.rs	The schemas module: one type per enum and one per schema, used for every direction the schema has (no slice form depends on the direction).
+sym	crates/gen-ts/src/schemas_module.rs	enum_declaration	function	private	2	
+sym	crates/gen-ts/src/schemas_module.rs	object_declaration	function	private	2	
+sym	crates/gen-ts/src/schemas_module.rs	property_member	function	private	2	
+sym	crates/gen-ts/src/schemas_module.rs	refuse_property_forms	function	private	2	
+sym	crates/gen-ts/src/schemas_module.rs	schemas_module_source	function	pub		The source of the schemas module, empty when the IR declares no enum and no schema.
+file	crates/gen-ts/src/sort_param.rs	The literal types of a list's sort parameters, read from its `paging.sortKeys` and its sort style (grammar section 14), so a request name...
+sym	crates/gen-ts/src/sort_param.rs	DESCENDING_PREFIX	constant	private		
+sym	crates/gen-ts/src/sort_param.rs	KEY_PLACEHOLDER	constant	private		
+sym	crates/gen-ts/src/sort_param.rs	PAIR_SEPARATOR	constant	private		
+sym	crates/gen-ts/src/sort_param.rs	SORT_DIRECTIONS	constant	private		
+sym	crates/gen-ts/src/sort_param.rs	list_of	function	private	3	
+sym	crates/gen-ts/src/sort_param.rs	sort_param_types	function	pub		The parameters of the operation's sort role sent in `place`, by wire name, with their literal type.
+sym	crates/gen-ts/src/sort_param.rs	union	function	private	4	
+file	crates/gen-ts/src/target.rs	The `ts` target as the registry holds it: its metadata, its types descriptor and its files.
+sym	crates/gen-ts/src/target.rs	ARTEFACTS	constant	private		The artefacts an app config can switch: the types, on by default.
+sym	crates/gen-ts/src/target.rs	KINDS	constant	private		The declaration kinds the target reads.
+sym	crates/gen-ts/src/target.rs	METADATA	variable	private		
+sym	crates/gen-ts/src/target.rs	PROVIDED	constant	private		The kinds the target provides: the `types` link, in the `typescript` style.
+sym	crates/gen-ts/src/target.rs	TYPES_ARTEFACT	constant	pub		The artefact that switches the types on.
+sym	crates/gen-ts/src/target.rs	TypesTarget	struct	pub		The TypeScript types target.
+sym	crates/gen-ts/src/target.rs	TypesTarget.Options	typedef	public		
+sym	crates/gen-ts/src/target.rs	TypesTarget.describe	method	public		
+sym	crates/gen-ts/src/target.rs	TypesTarget.generate	method	public	2	
+sym	crates/gen-ts/src/target.rs	TypesTarget.metadata	method	public	2	
+sym	crates/gen-ts/src/target.rs	TypesTarget.parse_options	method	public		
+file	crates/gen-ts/src/type_expression.rs	A type use as a TypeScript type, and the context every module writes it in.
+sym	crates/gen-ts/src/type_expression.rs	NamedTypeStyle	enum	pub		How a module refers to a schema or enum type.
+sym	crates/gen-ts/src/type_expression.rs	REFUSED_TYPE	constant	pub		Stands in for a refused form; the target writes no file once any form is refused.
+sym	crates/gen-ts/src/type_expression.rs	STRING_FORMATS	constant	private		The string formats the TypeScript type is a plain `string` for (ADR 0003 section 8: a JavaScript `Date` keeps milliseconds only, so `date...
+sym	crates/gen-ts/src/type_expression.rs	TypeContext	struct	pub		What a module needs to write a type use: the IR, the planned names, where refusals go, and how it refers to a schema or enum type.
+sym	crates/gen-ts/src/type_expression.rs	TypeContext.is_namespace_used	method	pub	4	Whether a type was referred to through the namespace.
+sym	crates/gen-ts/src/type_expression.rs	TypeContext.new	method	pub		A context that refers to named types in `named_type_style`.
+sym	crates/gen-ts/src/type_expression.rs	TypeContext.refer_to_named_type	method	pub		The text that names the type `type_name` in this module; through the namespace it marks the namespace import as needed.
+sym	crates/gen-ts/src/type_expression.rs	enum_expression	function	private	2	
+sym	crates/gen-ts/src/type_expression.rs	is_nullable_type	function	private	2	Whether the type use carries `nullable: true`; an opaque value is typed `unknown`, which holds null already.
+sym	crates/gen-ts/src/type_expression.rs	ref_expression	function	private	2	
+sym	crates/gen-ts/src/type_expression.rs	scalar_expression	function	private	2	
+sym	crates/gen-ts/src/type_expression.rs	schema_type_reference	function	pub		The type of the schema `schema_id`, as this module refers to it.
+sym	crates/gen-ts/src/type_expression.rs	type_expression	function	pub		The TypeScript type of a property, item, body or parameter.

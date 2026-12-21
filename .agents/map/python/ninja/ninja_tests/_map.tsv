@@ -1,0 +1,7 @@
+dir	python/ninja/ninja_tests		
+sub	python/ninja/ninja_tests/golden/reference/tasks	The generated code of api 'tasks' for the Ninja target.
+sub	python/ninja/ninja_tests/golden/reference/tasks_service	The generated code of api 'tasksService' for the Ninja ta...
+file	python/ninja/ninja_tests/__init__.py	
+file	python/ninja/ninja_tests/conftest.py	Fixtures shared by the tests of `seampact-ninja`: the repository the golden IRs live in, and Django settings for
+sym	python/ninja/ninja_tests/conftest.py	_REPOSITORY_ROOT	variable	protected		python/ninja/ninja_tests/conftest.py: the repository root is three directories up from this one.
+sym	python/ninja/ninja_tests/conftest.py	repository_root	function	public		

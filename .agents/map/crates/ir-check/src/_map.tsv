@@ -1,0 +1,47 @@
+dir	crates/ir-check/src		The IR JSON Schema validator and the shared conversion of...
+file	crates/ir-check/src/check.rs	A document held to the strict form of the IR schemas.
+sym	crates/ir-check/src/check.rs	CONTRACT_IR_REFERENCE	constant	private		The reference the walk of an IR document starts from.
+sym	crates/ir-check/src/check.rs	FoundUnknown	struct	private		An unknown union tag or open-enum value, with whether it makes the IR invalid for every reader.
+sym	crates/ir-check/src/check.rs	IrCheckFailure	enum	pub		One finding of the strict check.
+sym	crates/ir-check/src/check.rs	IrOpenReport	struct	pub		What the open form finds in an IR document.
+sym	crates/ir-check/src/check.rs	check_open_ir	function	pub		Holds an IR document to the schemas as published: an unknown union tag or open-enum value is listed and refuses the document only when it...
+sym	crates/ir-check/src/check.rs	check_source_map	function	pub		Holds a source map to its schema.
+sym	crates/ir-check/src/check.rs	check_strict_ir	function	pub		Holds an IR document to the strict schema: its problems and unknown members, then its unknown union tags and open-enum values.
+sym	crates/ir-check/src/check.rs	keyword_of	function	private	2	The keyword is the last segment of the schema path.
+sym	crates/ir-check/src/check.rs	must_act_of	function	private		Whether the walk's node is one whose unknown tag or value is must-act.
+sym	crates/ir-check/src/check.rs	schema_failures	function	private	4	
+sym	crates/ir-check/src/check.rs	unknown_failures	function	private	2	
+sym	crates/ir-check/src/check.rs	unknowns	function	private	3	The unknown union tags, then the unknown open-enum values, in walk order.
+file	crates/ir-check/src/error.rs	The errors of building the validators and converting a value.
+sym	crates/ir-check/src/error.rs	IrCheckError	enum	pub		A failure of the check itself, never a finding about the document checked.
+sym	crates/ir-check/src/error.rs	IrCheckError.from	method	public		
+file	crates/ir-check/src/lib.rs	The IR JSON Schema validator and the shared conversion of a [`seampact_json::JsonValue`] for validation.
+sym	crates/ir-check/src/lib.rs	check	module	private		
+sym	crates/ir-check/src/lib.rs	error	module	private		
+sym	crates/ir-check/src/lib.rs	serde_value	module	private		
+sym	crates/ir-check/src/lib.rs	strict_validators	module	private		
+file	crates/ir-check/src/serde_value.rs	The `serde_json` value `jsonschema` reads, with every number written from its `f64`.
+sym	crates/ir-check/src/serde_value.rs	convert	function	private	2	
+sym	crates/ir-check/src/serde_value.rs	number_through_f64	function	private	2	
+sym	crates/ir-check/src/serde_value.rs	serde_value_through_f64	function	pub		`value` as a `serde_json` value, each number written from its `f64`.
+file	crates/ir-check/src/strict_validators.rs	The IR schemas in their strict and open forms, each compiled once; the strict one is `shared`.
+sym	crates/ir-check/src/strict_validators.rs	ID_KEYWORD	constant	private		
+sym	crates/ir-check/src/strict_validators.rs	IR_SCHEMA_FILE	constant	private		
+sym	crates/ir-check/src/strict_validators.rs	OPEN_VALIDATORS	variable	private		
+sym	crates/ir-check/src/strict_validators.rs	SCHEMA_LISTS	constant	private		The keywords whose value is a list of subschemas.
+sym	crates/ir-check/src/strict_validators.rs	SCHEMA_MAPS	constant	private		The keywords whose value is a map of subschemas.
+sym	crates/ir-check/src/strict_validators.rs	SCHEMA_VALUES	constant	private		The keywords whose value is one subschema.
+sym	crates/ir-check/src/strict_validators.rs	SOURCE_MAP_SCHEMA_FILE	constant	private		
+sym	crates/ir-check/src/strict_validators.rs	STRICT_VALIDATORS	variable	private		
+sym	crates/ir-check/src/strict_validators.rs	SchemaForm	enum	private		How the schema documents are read: as published, or with every object shape closed.
+sym	crates/ir-check/src/strict_validators.rs	SchemaValidators	struct	pub(crate)		The validators of the IR document and of the source map, in one form.
+sym	crates/ir-check/src/strict_validators.rs	SchemaValidators.build	method	private	2	
+sym	crates/ir-check/src/strict_validators.rs	SchemaValidators.ir	method	pub(crate)	4	
+sym	crates/ir-check/src/strict_validators.rs	SchemaValidators.open	method	pub(crate)	3	The compiled schemas as published, built on first use.
+sym	crates/ir-check/src/strict_validators.rs	SchemaValidators.shared	method	pub(crate)	2	The compiled strict schemas, built on first use.
+sym	crates/ir-check/src/strict_validators.rs	SchemaValidators.source_map	method	pub(crate)	3	
+sym	crates/ir-check/src/strict_validators.rs	broken	function	private		
+sym	crates/ir-check/src/strict_validators.rs	close_objects	function	private		Closes every object shape (`additionalProperties: false` beside its `properties`), as the strict form of the IR schemas is: maps keep the...
+sym	crates/ir-check/src/strict_validators.rs	compile	function	private		
+sym	crates/ir-check/src/strict_validators.rs	document_id	function	private		
+sym	crates/ir-check/src/strict_validators.rs	schema_document	function	private		

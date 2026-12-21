@@ -1,0 +1,21 @@
+dir	docs/adr/0010-native-generators		
+file	docs/adr/0010-native-generators/01-native-generators-read-generated-ir.md	Options: hand-written Kotlin and PHP models, a general JSON Schema code generator (quicktype, jsonschema2pojo), an in-repo generator.
+doc	docs/adr/0010-native-generators/01-native-generators-read-generated-ir.md	###	Native generators read generated IR models		spec
+file	docs/adr/0010-native-generators/02-native-artifacts.md	JVM, groupId io.github.jubasse:
+doc	docs/adr/0010-native-generators/02-native-artifacts.md	###	Native artifacts		generate ir
+file	docs/adr/0010-native-generators/03-namespaces.md	As A27: Maven groupId io.github.jubasse, Gradle plugin id io.github.jubasse.seampact, Composer vendor seampact, npm scope @seampact.
+doc	docs/adr/0010-native-generators/03-namespaces.md	###	Namespaces		
+file	docs/adr/0010-native-generators/04-how-a-native-plugin-gets.md	- Bundle source, the documented default.
+doc	docs/adr/0010-native-generators/04-how-a-native-plugin-gets.md	###	How a native plugin gets the IR		
+file	docs/adr/0010-native-generators/05-the-standalone-compiler-binary.md	Content: the compiler and every CLI command that needs no target or plugin, init, compile (with --editor-schemas), lint with the core rul...
+doc	docs/adr/0010-native-generators/05-the-standalone-compiler-binary.md	###	The standalone compiler binary		bundle generate
+file	docs/adr/0010-native-generators/06-php-mirror-repositories.md	PHP packages are developed under php/<name> in the monorepo (ADR 0009).
+doc	docs/adr/0010-native-generators/06-php-mirror-repositories.md	###	PHP mirror repositories		
+file	docs/adr/0010-native-generators/07-api-platform-spike.md	Before work on the PHP targets starts, a spike builds one API Platform operation that serves the default format (bare payload, problem+js...
+doc	docs/adr/0010-native-generators/07-api-platform-spike.md	###	API Platform spike		
+file	docs/adr/0010-native-generators/08-the-jvm-channels.md	The binary and the contract bundle reach a JVM build through its own Maven repositories, so Nexus, proxies, mirrors and offline mode work...
+doc	docs/adr/0010-native-generators/08-the-jvm-channels.md	###	The JVM channels		generate ir seampact-compiler
+file	docs/adr/0010-native-generators/09-the-php-channels.md	Composer has no classifier and no OS or arch filter, so the binary does not travel as a Composer package: seampact/ir gets it itself, and...
+doc	docs/adr/0010-native-generators/09-the-php-channels.md	###	The PHP channels		binary generate
+file	docs/adr/0010-native-generators/10-the-python-channels.md	pip installs platform wheels and picks the one that matches the machine, so the binary travels as a wheel.
+doc	docs/adr/0010-native-generators/10-the-python-channels.md	###	The Python channels		generate ir seampact-compiler

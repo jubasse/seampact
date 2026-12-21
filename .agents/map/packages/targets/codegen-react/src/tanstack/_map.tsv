@@ -1,0 +1,10 @@
+dir	packages/targets/codegen-react/src/tanstack		The TanStack Query renderer of the react target: the serv...
+file	packages/targets/codegen-react/src/tanstack/README.md	The TanStack Query renderer of the react target: the server-safe queries.ts and the "use client" hooks.ts of each api, from the shared qu...
+file	packages/targets/codegen-react/src/tanstack/hooks-module.ts	
+sym	packages/targets/codegen-react/src/tanstack/hooks-module.ts	TANSTACK_MODULE	constant	private		
+sym	packages/targets/codegen-react/src/tanstack/hooks-module.ts	hookSources	function	private	2	
+sym	packages/targets/codegen-react/src/tanstack/hooks-module.ts	hooksModuleSource	function	export		The source of `hooks.ts`; `imports` holds the specifiers of the client and the queries module.
+sym	packages/targets/codegen-react/src/tanstack/hooks-module.ts	optionsParameter	function	private		
+file	packages/targets/codegen-react/src/tanstack/queries-module.ts	
+sym	packages/targets/codegen-react/src/tanstack/queries-module.ts	REACT_QUERY	constant	private		
+sym	packages/targets/codegen-react/src/tanstack/queries-module.ts	queriesModuleSource	function	export		The source of `queries.ts`.

@@ -1,0 +1,128 @@
+dir	scripts/consumers/template/src		
+file	scripts/consumers/template/src/boot-variant.mts	The boot variant this process of the sample app starts with, read from its environment (ADR 0015 "Boot tests"): the hooks and each overla...
+sym	scripts/consumers/template/src/boot-variant.mts	BOOT_VARIANT	constant	export		
+sym	scripts/consumers/template/src/boot-variant.mts	GENERATED_SERVER_DIRECTORY	constant	private		
+sym	scripts/consumers/template/src/boot-variant.mts	LEAVES_OUT_AS	constant	private		The variants that leave out the member another variant names, on the server their own entry generates.
+sym	scripts/consumers/template/src/boot-variant.mts	MISMATCHED_MOUNT	constant	export		The framework prefix the `mount-mismatch` variant serves the `tasks` api under; its entry states no mount.
+sym	scripts/consumers/template/src/boot-variant.mts	MISSING_HANDLER_INTERFACE	constant	export		The handler interface the `missing-handler` variant leaves out: `AppEndpoints`, the `health` operation's.
+sym	scripts/consumers/template/src/boot-variant.mts	PATTERNED_ROUTE	constant	export		The framework route the `pattern-allow-listed-framework-route` variant serves, allow-listed by `/v1/patterned/**`.
+sym	scripts/consumers/template/src/boot-variant.mts	SERVER_REDIRECT_OF_APP	constant	private		The generated server of each app built from another entry of the overlay's config: `server-allow-listed`, whose config allow-lists `UNLIS...
+sym	scripts/consumers/template/src/boot-variant.mts	ServerRedirect	interface	export		Where a boot variant loads generated server modules from in place of `from`: directories under the consumer.
+sym	scripts/consumers/template/src/boot-variant.mts	UNLISTED_ROUTE	constant	export		The framework route outside the contract the framework-route variants serve.
+sym	scripts/consumers/template/src/boot-variant.mts	bootVariantIs	function	export		
+sym	scripts/consumers/template/src/boot-variant.mts	leavesOut	function	private	2	
+sym	scripts/consumers/template/src/boot-variant.mts	leavesOutHealthHandler	function	export		Whether the app binds no handler for the `health` operation: missing, or filtered out of the generated server.
+sym	scripts/consumers/template/src/boot-variant.mts	mountsUnderMismatchedPrefix	function	export		Whether the app serves the `tasks` api under `MISMATCHED_MOUNT`.
+sym	scripts/consumers/template/src/boot-variant.mts	servesPatternedRoute	function	export		Whether the app serves `PATTERNED_ROUTE`.
+sym	scripts/consumers/template/src/boot-variant.mts	servesUnlistedRoute	function	export		Whether the app serves `UNLISTED_ROUTE`: under each variant that checks that route.
+sym	scripts/consumers/template/src/boot-variant.mts	variantServerRedirect	function	export		Where this process loads generated server modules from in place of `generated/server`, if its variant says.
+sym	scripts/consumers/template/src/boot-variant.mts	withoutMemberUnder	function	export		A copy of `object`, without `member` when this process runs `variant` or a variant that leaves out the same.
+sym	scripts/consumers/template/src/boot-variant.mts	withoutMissingHandler	function	export		The handlers or controllers by interface, without `AppEndpoints` when `leavesOutHealthHandler()`.
+file	scripts/consumers/template/src/handlers.mts	The handlers every Node server consumer's controllers delegate to, framework-neutral and typed by the generated operation types: one decl...
+sym	scripts/consumers/template/src/handlers.mts	CREATED_AT	constant	private		
+sym	scripts/consumers/template/src/handlers.mts	ChannelCaller	interface	private		The caller a Node server hands the getChannel handler beside its input; written here, not imported from a server tree, since the stub con...
+sym	scripts/consumers/template/src/handlers.mts	DEADLINE_EXCEEDED	constant	private		The boundary validates the deadline header; stopping the work once it has passed is the handler's part.
+sym	scripts/consumers/template/src/handlers.mts	FIRST_VERSION	constant	private		
+sym	scripts/consumers/template/src/handlers.mts	GENERAL_CHANNEL_ID	constant	private		
+sym	scripts/consumers/template/src/handlers.mts	NEW_TASK_ID	constant	private		
+sym	scripts/consumers/template/src/handlers.mts	SAMPLE_TASK_ID_BY_STATE	constant	private		The sample task a `state` filter on listTasks answers for each state it lists, in the order it lists them.
+sym	scripts/consumers/template/src/handlers.mts	STALE_VERSION	constant	private		Every task is at its first version, so another expected version is stale.
+sym	scripts/consumers/template/src/handlers.mts	logTraceContext	function	private		The trace context reaches the handler as sent, never refused, so the handler can relay it on its own calls.
+sym	scripts/consumers/template/src/handlers.mts	scripted	function	export		The handlers of one api, each answering what the loaded script gives its operation, as is, in place of its own result: the script tests t...
+sym	scripts/consumers/template/src/handlers.mts	task	function	private	2	
+sym	scripts/consumers/template/src/handlers.mts	tasksDevicesHandlers	constant	export		The `tasksDevices` api's handlers, by operation.
+sym	scripts/consumers/template/src/handlers.mts	tasksHandlers	constant	export		The `tasks` api's handlers, by operation.
+sym	scripts/consumers/template/src/handlers.mts	tasksServiceHandlers	constant	export		The `tasksService` api's handlers, by operation.
+sym	scripts/consumers/template/src/handlers.mts	tasksServiceWritesHandlers	constant	export		The `tasksServiceWrites` api's handlers, by operation.
+sym	scripts/consumers/template/src/handlers.mts	updated	function	private		
+file	scripts/consumers/template/src/hooks.mts	The hooks every Node server consumer registers, framework-neutral: each overlay passes them to its target's registration, which checks th...
+sym	scripts/consumers/template/src/hooks.mts	CALLER_SERVICE_RIGHT	constant	private		
+sym	scripts/consumers/template/src/hooks.mts	FORBIDDEN	constant	private		
+sym	scripts/consumers/template/src/hooks.mts	Forbidden	alias	private	2	
+sym	scripts/consumers/template/src/hooks.mts	NON_MEMBER_CHANNEL_ID	constant	private		The sample channel the sample user is not a member of: the resolver denies it, so no handler runs for it.
+sym	scripts/consumers/template/src/hooks.mts	NotFound	alias	private		
+sym	scripts/consumers/template/src/hooks.mts	ROLES_RIGHT	constant	private		
+sym	scripts/consumers/template/src/hooks.mts	RateLimited	alias	private		
+sym	scripts/consumers/template/src/hooks.mts	ReauthenticationRequired	alias	private		
+sym	scripts/consumers/template/src/hooks.mts	SERVICES_BY_TOKEN	constant	private		
+sym	scripts/consumers/template/src/hooks.mts	STRIPE_ACCOUNT	constant	private		
+sym	scripts/consumers/template/src/hooks.mts	ServiceName	alias	private		
+sym	scripts/consumers/template/src/hooks.mts	THROTTLE_RULE	constant	private		
+sym	scripts/consumers/template/src/hooks.mts	TasksDenial	alias	private		Every code a decide hook of the `tasks` api may deny with.
+sym	scripts/consumers/template/src/hooks.mts	UNAUTHENTICATED	constant	private		
+sym	scripts/consumers/template/src/hooks.mts	USER_IDS_BY_TOKEN	constant	private		
+sym	scripts/consumers/template/src/hooks.mts	Unauthenticated	alias	private		
+sym	scripts/consumers/template/src/hooks.mts	assertRolesRequestComplete	function	private	3	The boundary must hand a `roles` decide request its `allowed` param and its scope subject; a double that answered without them would let ...
+sym	scripts/consumers/template/src/hooks.mts	callerServiceAllowed	function	private	2	
+sym	scripts/consumers/template/src/hooks.mts	createIdempotencyStore	function	export		
+sym	scripts/consumers/template/src/hooks.mts	deviceAuthenticateHook	constant	export		The `device` identity: the paired device's token, accepted as is.
+sym	scripts/consumers/template/src/hooks.mts	forbiddenDenial	function	private	3	
+sym	scripts/consumers/template/src/hooks.mts	inputRulesDeciderHook	constant	export		The `inputRules` api's decider: denies what the script denies, else allows.
+sym	scripts/consumers/template/src/hooks.mts	logUnexpectedError	function	export		Writes each unexpected failure to the captured log lines, as an app's error reporter would.
+sym	scripts/consumers/template/src/hooks.mts	notFoundDenial	function	private	2	
+sym	scripts/consumers/template/src/hooks.mts	overriddenRightDeciderHook	constant	export		The app's own decider for the overridden right (CHK-091): it records under its own hook name and denies what the script denies, while eve...
+sym	scripts/consumers/template/src/hooks.mts	scopeResolverHook	constant	export		Resolves a declared scope id to itself, the sample user a member of every channel but one, unless the script denies the scope.
+sym	scripts/consumers/template/src/hooks.mts	serviceAuthenticateHook	constant	export		The `service` identity: one of the fixed service JWTs, accepted as is.
+sym	scripts/consumers/template/src/hooks.mts	serviceDeciderHook	constant	export		The `tasksService` api's decider: denies what the script denies, else `callerService` for an unlisted service.
+sym	scripts/consumers/template/src/hooks.mts	stripeAuthenticateHook	constant	export		The `stripe` identity: the signed request verified with `@seampact/signed-webhooks`.
+sym	scripts/consumers/template/src/hooks.mts	tasksDeciderHook	constant	export		The `tasks` api's decider: throws or denies what the script says, else the throttle rule for the throttled user.
+sym	scripts/consumers/template/src/hooks.mts	tasksDenial	function	private	3	A scripted denial is one of the api's decide codes; another code is a fault of the case.
+sym	scripts/consumers/template/src/hooks.mts	tasksHooks	function	export		The `tasks` api's hooks, as every overlay registers them; the registration checks them against its hook types.
+sym	scripts/consumers/template/src/hooks.mts	userAuthenticateHook	constant	export		The `user` identity: a bearer token of the credentials table, or the same token as the session cookie.
+sym	scripts/consumers/template/src/hooks.mts	userIdOf	function	private	2	
+file	scripts/consumers/template/src/input-rules-handlers.mts	The `inputRules` api's handler, which the servers that enable the `input-rules` case register with the app input rules of `input-rules.mt...
+sym	scripts/consumers/template/src/input-rules-handlers.mts	DAY_MS	constant	private		
+sym	scripts/consumers/template/src/input-rules-handlers.mts	LONGEST_WINDOW_DAYS	constant	private		
+sym	scripts/consumers/template/src/input-rules-handlers.mts	SCHEDULED_TASK_ID	constant	private		
+sym	scripts/consumers/template/src/input-rules-handlers.mts	ScheduleWindow	interface	export		A body the rules read: the dates and the note, as each library hands them.
+sym	scripts/consumers/template/src/input-rules-handlers.mts	UNNAMED_RULE_NOTE	constant	export		The note that makes the unnamed rule refuse, so the case reaches a rule without a usable name.
+sym	scripts/consumers/template/src/input-rules-handlers.mts	endsAfterStart	function	export		`endAfterStart`: the end comes after the start.
+sym	scripts/consumers/template/src/input-rules-handlers.mts	inputRulesHandlers	constant	export		The `inputRules` api's handlers, by operation.
+sym	scripts/consumers/template/src/input-rules-handlers.mts	noteIsNamed	function	export		The rule without a usable name: it refuses the note {@link UNNAMED_RULE_NOTE} only.
+sym	scripts/consumers/template/src/input-rules-handlers.mts	windowWithinLimit	function	export		`windowTooLong`: the window spans at most 90 days; a cross-member rule with no path.
+file	scripts/consumers/template/src/paged-lists.mts	The page bodies of the reference contract's paged lists, whose cursor style asks the handler for its items and the next cursor.
+sym	scripts/consumers/template/src/paged-lists.mts	NEXT_CURSOR	constant	private		
+sym	scripts/consumers/template/src/paged-lists.mts	SuccessBody	alias	private		
+sym	scripts/consumers/template/src/paged-lists.mts	listChannelsPage	function	export		
+sym	scripts/consumers/template/src/paged-lists.mts	listTasksPage	function	export		
+file	scripts/consumers/template/src/paging-handlers.mts	The `tasksPaging` api's handlers and hooks, which every Node server consumer registers beside the main apis: a changes feed with its next...
+sym	scripts/consumers/template/src/paging-handlers.mts	FIRST_NOTE_ID	constant	private		
+sym	scripts/consumers/template/src/paging-handlers.mts	NEXT_CHANGES_TOKEN	constant	private		
+sym	scripts/consumers/template/src/paging-handlers.mts	NEXT_EVENTS_INSTANT	constant	private		
+sym	scripts/consumers/template/src/paging-handlers.mts	SECOND_NOTE_ID	constant	private		
+sym	scripts/consumers/template/src/paging-handlers.mts	STALE_TOKEN	constant	private		A token the feed no longer serves answers the `gone` role's code.
+sym	scripts/consumers/template/src/paging-handlers.mts	tasksPagingHandlers	constant	export		The `tasksPaging` api's handlers, by operation.
+sym	scripts/consumers/template/src/paging-handlers.mts	tasksPagingHooks	function	export		The `tasksPaging` api's hooks: the user identity alone.
+file	scripts/consumers/template/src/responses-handlers.mts	The `tasksResponses` api's handlers and hooks, which every Node server consumer registers beside the other apis: one note at its first re...
+sym	scripts/consumers/template/src/responses-handlers.mts	FIRST_MEMO_VERSION	constant	private		
+sym	scripts/consumers/template/src/responses-handlers.mts	FIRST_REVISION	constant	private		
+sym	scripts/consumers/template/src/responses-handlers.mts	NOTE_ID	constant	private		
+sym	scripts/consumers/template/src/responses-handlers.mts	NOTE_SECRET	constant	private		
+sym	scripts/consumers/template/src/responses-handlers.mts	STALE_MEMO_VERSION	constant	private		
+sym	scripts/consumers/template/src/responses-handlers.mts	STALE_TAG	constant	private		
+sym	scripts/consumers/template/src/responses-handlers.mts	note	function	private	3	
+sym	scripts/consumers/template/src/responses-handlers.mts	tasksResponsesHandlers	constant	export		The `tasksResponses` api's handlers, by operation.
+sym	scripts/consumers/template/src/responses-handlers.mts	tasksResponsesHooks	function	export		The `tasksResponses` api's hooks: the user identity, and an idempotency store for its writes.
+file	scripts/consumers/template/src/suite-control.mts	The sample app's side of the http suite's control routes, framework-neutral: the script a case loads, the hook calls the doubles record a...
+sym	scripts/consumers/template/src/suite-control.mts	BAD_REQUEST	constant	private		
+sym	scripts/consumers/template/src/suite-control.mts	ControlReply	interface	export		What a control route answers: its status and, unless it is 204, a JSON body.
+sym	scripts/consumers/template/src/suite-control.mts	HOLD_POLL_MS	constant	private		
+sym	scripts/consumers/template/src/suite-control.mts	HookCallRecord	interface	private		A recorded hook call as the hook-calls route answers it: the bucket's key digest is left out.
+sym	scripts/consumers/template/src/suite-control.mts	NO_CONTENT	constant	private		
+sym	scripts/consumers/template/src/suite-control.mts	OK	constant	private		
+sym	scripts/consumers/template/src/suite-control.mts	hookCalls	constant	private		
+sym	scripts/consumers/template/src/suite-control.mts	hookCallsReply	function	export		`GET /__seampact/hook-calls`.
+sym	scripts/consumers/template/src/suite-control.mts	isHeld	function	export		Whether the script holds the operation's handler until a script that does not is loaded.
+sym	scripts/consumers/template/src/suite-control.mts	loadScriptReply	function	export		`PUT /__seampact/script`: loads the script, empties the recorded calls and log lines, and records hook calls from then on.
+sym	scripts/consumers/template/src/suite-control.mts	loadedScript	variable	private		
+sym	scripts/consumers/template/src/suite-control.mts	logLines	constant	private		
+sym	scripts/consumers/template/src/suite-control.mts	logLinesReply	function	export		`GET /__seampact/log-lines`.
+sym	scripts/consumers/template/src/suite-control.mts	recordHookCall	function	export		
+sym	scripts/consumers/template/src/suite-control.mts	recordedBucket	function	private	2	
+sym	scripts/consumers/template/src/suite-control.mts	recordingHookCalls	variable	private		Off until the suite loads a script, so a run without the suite (the bench) keeps no growing call log.
+sym	scripts/consumers/template/src/suite-control.mts	scriptedAnswer	function	export		The answer the script gives an operation's handler in place of its own, if any.
+sym	scripts/consumers/template/src/suite-control.mts	scriptedDecision	function	export		The denial the script gives a decide call for `name` and `purpose`, if any.
+sym	scripts/consumers/template/src/suite-control.mts	scriptedScopeDenial	function	export		The denial the script gives every resolve-scope call of `scope`, if any.
+sym	scripts/consumers/template/src/suite-control.mts	throwScriptedHookFailure	function	export		Throws the exception the script gives the hook double named `hook`, if any, in place of its answer.
+sym	scripts/consumers/template/src/suite-control.mts	waitForRelease	function	export		Records the hold, then waits until the operation is released or the hold limit has passed.
+sym	scripts/consumers/template/src/suite-control.mts	writeLogLine	function	export		

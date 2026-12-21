@@ -1,0 +1,588 @@
+dir	crates/pass-tree-nodes/src		The `tree.nodes` half (ADR 0006 section 2), ported from `...
+file	crates/pass-tree-nodes/src/api.rs	The `api` member: the api file's settings, its surfaces with their resolved prefixes and the path version.
+sym	crates/pass-tree-nodes/src/api.rs	API_KINDS	constant	private		
+sym	crates/pass-tree-nodes/src/api.rs	API_ROLES	constant	private		
+sym	crates/pass-tree-nodes/src/api.rs	COMPAT_POLICIES	constant	private		
+sym	crates/pass-tree-nodes/src/api.rs	DEFAULT_API_KIND	constant	private		
+sym	crates/pass-tree-nodes/src/api.rs	DEFAULT_COMPAT	constant	private		
+sym	crates/pass-tree-nodes/src/api.rs	DEFAULT_INTERNAL	constant	private		
+sym	crates/pass-tree-nodes/src/api.rs	DEFAULT_MATURITY	constant	private		The grammar gives `api.maturity` no default and the IR needs one: an api that states none promises the least.
+sym	crates/pass-tree-nodes/src/api.rs	DEFAULT_VERSIONED_PREFIX	constant	private		The prefix a surface gets when its path version is `prefix` and it writes none.
+sym	crates/pass-tree-nodes/src/api.rs	INTERNAL_POLICIES	constant	private		
+sym	crates/pass-tree-nodes/src/api.rs	PATH_VERSION_MODES	constant	private		
+sym	crates/pass-tree-nodes/src/api.rs	PrefixSite	struct	private		Where a surface prefix is written and what it must hold.
+sym	crates/pass-tree-nodes/src/api.rs	SurfaceEntry	struct	private		A surface of the api with the id it is declared under.
+sym	crates/pass-tree-nodes/src/api.rs	TreeNodesSurfacePrefixes	typedef	pub(crate)		The resolved prefix of each surface, by surface name.
+sym	crates/pass-tree-nodes/src/api.rs	VERSION_PLACEHOLDER	constant	private		The placeholder a surface prefix holds for the api version.
+sym	crates/pass-tree-nodes/src/api.rs	caller_of	function	private	2	
+sym	crates/pass-tree-nodes/src/api.rs	check_prefix	function	private	2	`{version}` under `pathVersion: none`, and a literal version segment under `prefix`, are refused (FR-2, SCN-032).
+sym	crates/pass-tree-nodes/src/api.rs	check_prefix_placeholders	function	private	2	A prefix's only placeholder is `{version}`: no parameter fills any other, so it would reach the client as written.
+sym	crates/pass-tree-nodes/src/api.rs	documents_of	function	private	2	
+sym	crates/pass-tree-nodes/src/api.rs	integer_of	function	private	2	The grammar admits an integer version only.
+sym	crates/pass-tree-nodes/src/api.rs	is_literal_version_segment	function	pub(crate)	2	A segment that is `v` and digits: the TypeScript's `/^v[0-9]+$/`.
+sym	crates/pass-tree-nodes/src/api.rs	leading_slash	function	pub(crate)	4	
+sym	crates/pass-tree-nodes/src/api.rs	literal_number	function	pub(crate)	2	`Number(literal.slice(1))` as text: leading zeros drop, and a digit run past the exact integers rounds.
+sym	crates/pass-tree-nodes/src/api.rs	one_of	function	pub(crate)		The first of `allowed` that `value` writes, `None` for anything but one of their texts.
+sym	crates/pass-tree-nodes/src/api.rs	path_version_of	function	private	2	
+sym	crates/pass-tree-nodes/src/api.rs	required_origin	function	private	2	
+sym	crates/pass-tree-nodes/src/api.rs	resolve_prefix	function	pub(crate)	2	
+sym	crates/pass-tree-nodes/src/api.rs	schema_name	function	private		The name the api and its surfaces take: the role the after-tree fixture writes.
+sym	crates/pass-tree-nodes/src/api.rs	surfaces_of	function	private	2	
+sym	crates/pass-tree-nodes/src/api.rs	tree_nodes_api	function	pub(crate)		
+sym	crates/pass-tree-nodes/src/api.rs	tree_nodes_docs	function	pub(crate)	2	The `summary` and `description` written on a mapping.
+sym	crates/pass-tree-nodes/src/api.rs	tree_nodes_docs_of_object	function	pub(crate)	2	The `summary` and `description` written on a mapping already read as one.
+sym	crates/pass-tree-nodes/src/api.rs	trim_trailing_slash	function	pub(crate)	3	
+sym	crates/pass-tree-nodes/src/api.rs	version_of	function	private	2	An integer version is the path version; a string one a label, allowed only with every surface unversioned.
+file	crates/pass-tree-nodes/src/collections.rs	The collection id checks: an id property each collection with an `id` names, and the idless collections.
+sym	crates/pass-tree-nodes/src/collections.rs	id_property_pointer	function	private	2	`idProperty` when written, else the id parameter: its `id` entry, or the schema name `id` writes.
+sym	crates/pass-tree-nodes/src/collections.rs	tree_nodes_check_id_properties	function	pub(crate)		Reports each collection whose item schema has no property named by its `idProperty` (or id parameter).
+sym	crates/pass-tree-nodes/src/collections.rs	tree_nodes_report_idless_collection	function	pub(crate)		Reports, once per collection, an operation in the member scope of a collection without `id`.
+file	crates/pass-tree-nodes/src/degradable.rs	The `degradable` member: the body paths an operation may leave out, checked against its success data.
+sym	crates/pass-tree-nodes/src/degradable.rs	DEGRADED_FILL	constant	private		The meta fill that names the degraded paths.
+sym	crates/pass-tree-nodes/src/degradable.rs	NO_PROPERTY	constant	private		
+sym	crates/pass-tree-nodes/src/degradable.rs	SUCCESS_BELOW	constant	private		The statuses below this one are successes.
+sym	crates/pass-tree-nodes/src/degradable.rs	check_path	function	private	2	The success data a path reaches into; a route with no success body has none to leave out.
+sym	crates/pass-tree-nodes/src/degradable.rs	format_fills_degraded	function	private	2	
+sym	crates/pass-tree-nodes/src/degradable.rs	name_unfit_for_header	function	private	2	A degraded header name may not hold a character outside printable ASCII, a comma, or a space at either end.
+sym	crates/pass-tree-nodes/src/degradable.rs	path_fault	function	private	2	Each segment names a property of the object reached so far, in every variant of a union; the last one must be optional.
+sym	crates/pass-tree-nodes/src/degradable.rs	report_path	function	private	3	
+sym	crates/pass-tree-nodes/src/degradable.rs	schema_fault	function	private	2	
+sym	crates/pass-tree-nodes/src/degradable.rs	tree_nodes_degradable	function	pub(crate)		The degradable paths of an operation, checked against its success body.
+sym	crates/pass-tree-nodes/src/degradable.rs	variants_fault	function	private	2	
+file	crates/pass-tree-nodes/src/diagnostics.rs	The diagnostics of the half: its rules, their ids and the helpers that build and locate them.
+sym	crates/pass-tree-nodes/src/diagnostics.rs	RULE_IDS	constant	pub		Every rule id the half reports, read by the oracle's rule id registry.
+sym	crates/pass-tree-nodes/src/diagnostics.rs	TreeNodesDiagnosticOptions	struct	pub(crate)		What `treeNodesError` and `treeNodesWarning` build a diagnostic from.
+sym	crates/pass-tree-nodes/src/diagnostics.rs	TreeNodesRule	enum	pub(crate)		A rule of the half, reported as `seampact/tree/<rule>`.
+sym	crates/pass-tree-nodes/src/diagnostics.rs	TreeNodesRule.rule_id	method	pub(crate)		The rule as a diagnostic's rule id.
+sym	crates/pass-tree-nodes/src/diagnostics.rs	tree_nodes_error	function	pub(crate)		An error diagnostic of the half.
+sym	crates/pass-tree-nodes/src/diagnostics.rs	tree_nodes_locate	function	pub(crate)		The origin a diagnostic is located at: `origin`, or `fallback` for a core declaration.
+sym	crates/pass-tree-nodes/src/diagnostics.rs	tree_nodes_node_origin	function	pub(crate)		An origin of the merged raw tree as a diagnostic origin; a tree node's origin is never core.
+sym	crates/pass-tree-nodes/src/diagnostics.rs	tree_nodes_report_once	function	pub(crate)		Reports `diagnostic` the first time `key` is seen in a run of the half, and drops it after that.
+sym	crates/pass-tree-nodes/src/diagnostics.rs	tree_nodes_warning	function	pub(crate)		A warning diagnostic of the half.
+file	crates/pass-tree-nodes/src/examples.rs	The `examples` of an operation: each one read, and its value checked against the input or response it targets.
+sym	crates/pass-tree-nodes/src/examples.rs	ARRAY_SHAPES	constant	private		The shapes whose handler result is an array of the body's item.
+sym	crates/pass-tree-nodes/src/examples.rs	ExampleIssue	struct	private		What the schema service found wrong in an example value.
+sym	crates/pass-tree-nodes/src/examples.rs	ExampleTargets	struct	private		What an example may target: the input and the responses of its operation.
+sym	crates/pass-tree-nodes/src/examples.rs	TABLE_SHAPE	constant	private		
+sym	crates/pass-tree-nodes/src/examples.rs	TableKey	struct	private		A key of a table example.
+sym	crates/pass-tree-nodes/src/examples.rs	WrittenExample	struct	private		An example as written, with where it is written.
+sym	crates/pass-tree-nodes/src/examples.rs	check_example	function	private	3	
+sym	crates/pass-tree-nodes/src/examples.rs	check_success	function	private	2	
+sym	crates/pass-tree-nodes/src/examples.rs	check_value	function	private		
+sym	crates/pass-tree-nodes/src/examples.rs	example_of	function	private	2	
+sym	crates/pass-tree-nodes/src/examples.rs	report_issue	function	private	3	
+sym	crates/pass-tree-nodes/src/examples.rs	report_key_issue	function	private	2	
+sym	crates/pass-tree-nodes/src/examples.rs	report_target	function	private	5	
+sym	crates/pass-tree-nodes/src/examples.rs	table_id_use	function	private	2	A table is keyed by the id of the batch op's collection, read in its text form: the entry of an `id` fields map, or the one property of t...
+sym	crates/pass-tree-nodes/src/examples.rs	tree_nodes_examples	function	pub(crate)		The examples a route writes, each checked where it targets the request or a success status.
+sym	crates/pass-tree-nodes/src/examples.rs	written_value	function	private		
+file	crates/pass-tree-nodes/src/field_wire.rs	The wire of a field: how a form, multipart or query field is written, read from the schema service.
+sym	crates/pass-tree-nodes/src/field_wire.rs	plain_wire	function	private		The wire of a field without asking the schema service: a file or a JSON text field; absent otherwise.
+sym	crates/pass-tree-nodes/src/field_wire.rs	tree_nodes_field_wire	function	pub		The wire of the field at `schema_pointer`, from the schema service or the plain wire of its type.
+sym	crates/pass-tree-nodes/src/field_wire.rs	tree_nodes_field_wire_of	function	pub(crate)		The wire of a field, or absent when the schema service has no query wire for it (an opaque value, a union): the pass reports that field i...
+sym	crates/pass-tree-nodes/src/field_wire.rs	tree_nodes_is_file_field	function	pub(crate)		Whether a use is a file, or a list of files (a multipart field with several files).
+file	crates/pass-tree-nodes/src/fields.rs	The fields of a form, multipart or fields map, and the site every check of an operation reports at.
+sym	crates/pass-tree-nodes/src/fields.rs	DEFAULT_KEY	constant	private		The member a field's default is written under.
+sym	crates/pass-tree-nodes/src/fields.rs	FILE_PHRASE	constant	private		How a message names a file, which never sits in a query, a path parameter or a header, nor does a list of them.
+sym	crates/pass-tree-nodes/src/fields.rs	OPAQUE_PHRASE	constant	private		How a message names an opaque value, which never sits in a query, a path parameter or a header, nor does a list of them.
+sym	crates/pass-tree-nodes/src/fields.rs	OPTIONAL_SUFFIX	constant	private		The suffix of a field name that makes the field optional.
+sym	crates/pass-tree-nodes/src/fields.rs	TreeNodesField	struct	pub(crate)		A field of an input, a path, a query or a headers map.
+sym	crates/pass-tree-nodes/src/fields.rs	TreeNodesFields	struct	pub(crate)		The fields read, and whether the read reached all of them.
+sym	crates/pass-tree-nodes/src/fields.rs	TreeNodesSite	struct	pub(crate)		The operation a check reports for: its tree node, the tree it sits in and its id.
+sym	crates/pass-tree-nodes/src/fields.rs	named_schema_fields	function	private	2	`query: TaskQuery`: the properties of the named object schema, each asked for its wire at its position there.
+sym	crates/pass-tree-nodes/src/fields.rs	textless_phrase	function	private	2	How a message names a kind of type that has no text form.
+sym	crates/pass-tree-nodes/src/fields.rs	tree_nodes_field_travels	function	pub(crate)		Whether a field may travel in a parameter or a header: an opaque value or a file, or a list of them, has no text form.
+sym	crates/pass-tree-nodes/src/fields.rs	tree_nodes_fields	function	pub(crate)		The fields of the map written at `pointer`, each schema compiled in `direction`.
+sym	crates/pass-tree-nodes/src/fields.rs	tree_nodes_innermost	function	pub(crate)	2	The innermost item of a list use: a list of files is still a file in an item position.
+file	crates/pass-tree-nodes/src/formats.rs	The `formats` catalogue: every declared wire format and the core `bare`, and the check of each payload against its templates.
+sym	crates/pass-tree-nodes/src/formats.rs	BARE_ERROR_MEDIA	constant	private		
+sym	crates/pass-tree-nodes/src/formats.rs	BARE_ERROR_MEMBERS	constant	private		The slots of the bare error, each the member of the same name but `type`, which holds the code.
+sym	crates/pass-tree-nodes/src/formats.rs	COLLECTION_SLOT	constant	private		
+sym	crates/pass-tree-nodes/src/formats.rs	DEFAULT_ABSENT	constant	private		
+sym	crates/pass-tree-nodes/src/formats.rs	DEFAULT_BODY_SLOT	constant	private		A shape left out writes the payload (the page's records for `page`) and no header.
+sym	crates/pass-tree-nodes/src/formats.rs	FormatReader	struct	pub(crate)		Reads one wire format from the merged raw tree and reports what it refuses.
+sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.code_required	method	private	2	`conventions.errors.requireCode: false` lifts the refusal of an error body that writes no `$code`.
+sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.error	method	private	12	A format without `error` takes the bare one; its `media` defaults to the format's, and it must write `$code`.
+sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.meta	method	private	6	
+sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.meta_member	method	private	2	`now`, `traceId` and `degraded` have a core type; `handler` and a principal field take the written `schema`.
+sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.new	method	private	14	
+sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.refuse_codeless	method	private	3	
+sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.refuse_untyped_meta	method	private	2	
+sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.schema_type	method	private	2	
+sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.shape	method	private	15	
+sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.site	method	private	5	
+sym	crates/pass-tree-nodes/src/formats.rs	FormatReader.success	method	private	7	
+sym	crates/pass-tree-nodes/src/formats.rs	HANDLER_FILL	constant	private		
+sym	crates/pass-tree-nodes/src/formats.rs	IDLESS_SLOTS	constant	private		The slots that hold the record without its id member.
+sym	crates/pass-tree-nodes/src/formats.rs	ID_SLOTS	constant	private		The slots that read the item's id property.
+sym	crates/pass-tree-nodes/src/formats.rs	METAFILLS	constant	private		
+sym	crates/pass-tree-nodes/src/formats.rs	NULL_ABSENT	constant	private		
+sym	crates/pass-tree-nodes/src/formats.rs	PARAMS_SLOT	constant	private		The slot the bare error spreads the error's params into.
+sym	crates/pass-tree-nodes/src/formats.rs	PRINCIPAL_PREFIX	constant	private		
+sym	crates/pass-tree-nodes/src/formats.rs	PayloadCheck	struct	private		One payload under check: the operation, its shape and what the payload slot holds.
+sym	crates/pass-tree-nodes/src/formats.rs	PayloadFault	struct	private		A payload fault with how to fix it.
+sym	crates/pass-tree-nodes/src/formats.rs	PayloadRule	enum	private		The rules a payload check reports.
+sym	crates/pass-tree-nodes/src/formats.rs	PayloadRule.as_str	method	private	3	
+sym	crates/pass-tree-nodes/src/formats.rs	PayloadRule.rule	method	private		
+sym	crates/pass-tree-nodes/src/formats.rs	SHAPES	constant	private		
+sym	crates/pass-tree-nodes/src/formats.rs	ShapeName	enum	private	6	The success shapes of a format, by name.
+sym	crates/pass-tree-nodes/src/formats.rs	ShapeName.as_str	method	private		
+sym	crates/pass-tree-nodes/src/formats.rs	ShapeName.place	method	private		
+sym	crates/pass-tree-nodes/src/formats.rs	SlotValue	enum	private		What a slot holds for a payload check.
+sym	crates/pass-tree-nodes/src/formats.rs	TREE_NODES_BARE_FORMAT	constant	pub(crate)		The id of the core `bare` format.
+sym	crates/pass-tree-nodes/src/formats.rs	TREE_NODES_BARE_POINTER	constant	pub(crate)		The pointer of the core `bare` format (ADR 0004 section 6), the origin of which is a core declaration.
+sym	crates/pass-tree-nodes/src/formats.rs	TREE_NODES_DEFAULT_MEDIA	constant	pub(crate)		The success media of a format that writes none, and of the core `bare`.
+sym	crates/pass-tree-nodes/src/formats.rs	TemplateOwner	struct	private		The format or paging style a template belongs to, as messages name it.
+sym	crates/pass-tree-nodes/src/formats.rs	WrittenTemplate	struct	private		A template an operation's response really writes, with its owner.
+sym	crates/pass-tree-nodes/src/formats.rs	bare_error	function	private		The RFC 9457 members of the bare error, its params spread beside them.
+sym	crates/pass-tree-nodes/src/formats.rs	bare_error_member	function	private		
+sym	crates/pass-tree-nodes/src/formats.rs	check_id_slots	function	private	2	
+sym	crates/pass-tree-nodes/src/formats.rs	check_item_collection_slot	function	private	2	`$collection` in an item names the collection or single the operation belongs to; outside one it has no value.
+sym	crates/pass-tree-nodes/src/formats.rs	check_member_names	function	private	2	A member name written twice in one object would be one member in the document: `$collection` names a member by the resource type the oper...
+sym	crates/pass-tree-nodes/src/formats.rs	check_merge	function	private	2	A table's id-keyed payload is an object whose members are ids, so no member clash is checked.
+sym	crates/pass-tree-nodes/src/formats.rs	check_slot_values	function	private	2	Walks a template with the element `$item` holds inside `$as`.
+sym	crates/pass-tree-nodes/src/formats.rs	core_bare	function	private		
+sym	crates/pass-tree-nodes/src/formats.rs	core_meta_type	function	private	2	The type a core meta fill gives its field.
+sym	crates/pass-tree-nodes/src/formats.rs	declared_format	function	private		
+sym	crates/pass-tree-nodes/src/formats.rs	default_body_slot	function	private		The slot a shape's body writes when the format writes none.
+sym	crates/pass-tree-nodes/src/formats.rs	duplicate_member_name	function	private	2	
+sym	crates/pass-tree-nodes/src/formats.rs	each_element	function	private	2	
+sym	crates/pass-tree-nodes/src/formats.rs	format_of	function	private	3	Reads a declared format; absent when it is refused (reported) or declared nowhere (`format-unknown`).
+sym	crates/pass-tree-nodes/src/formats.rs	group_in_format_template	function	private		The reader refuses a keyed `$each` outside an error role's params, so a format never holds one.
+sym	crates/pass-tree-nodes/src/formats.rs	has_property	function	private	2	
+sym	crates/pass-tree-nodes/src/formats.rs	member_name_text	function	private	2	
+sym	crates/pass-tree-nodes/src/formats.rs	meta_fill	function	private	2	
+sym	crates/pass-tree-nodes/src/formats.rs	operation_id_of	function	pub(crate)		
+sym	crates/pass-tree-nodes/src/formats.rs	origin_of_operation	function	private	2	
+sym	crates/pass-tree-nodes/src/formats.rs	own_of	function	private	2	
+sym	crates/pass-tree-nodes/src/formats.rs	payload_of	function	private	2	`$payload` is the item, the id-keyed table, or the records of a list or page.
+sym	crates/pass-tree-nodes/src/formats.rs	record_of	function	private	3	
+sym	crates/pass-tree-nodes/src/formats.rs	report_payload	function	private	7	Two success responses of one operation may share a fault: it is reported once.
+sym	crates/pass-tree-nodes/src/formats.rs	shape_in	function	private		
+sym	crates/pass-tree-nodes/src/formats.rs	slot	function	private	7	
+sym	crates/pass-tree-nodes/src/formats.rs	slot_value	function	private		The value a slot holds for this response; `None` for an object slot the payload does not set (`$meta`).
+sym	crates/pass-tree-nodes/src/formats.rs	slot_value_of_use	function	private		
+sym	crates/pass-tree-nodes/src/formats.rs	success_shape_of	function	private	2	
+sym	crates/pass-tree-nodes/src/formats.rs	tree_nodes_absent	function	pub(crate)	2	What a slot with no value writes: `null` when `absent` is written null, else omitted.
+sym	crates/pass-tree-nodes/src/formats.rs	tree_nodes_bare_origin	function	pub(crate)		The origin of the core `bare` format.
+sym	crates/pass-tree-nodes/src/formats.rs	tree_nodes_check_payloads	function	pub(crate)		Checks each success response of each operation against the templates its format and paging style write.
+sym	crates/pass-tree-nodes/src/formats.rs	tree_nodes_formats	function	pub(crate)		Writes `formats`: every declared format, used or not, and `bare`, from the core where no layer declares it.
+sym	crates/pass-tree-nodes/src/formats.rs	tree_nodes_named_templates	function	pub(crate)		The templates of a mapping (`headers`, a style's `meta`), each named as written; `None` when one is refused.
+sym	crates/pass-tree-nodes/src/formats.rs	written_templates	function	private	2	
+file	crates/pass-tree-nodes/src/input.rs	The `input` member of an operation: its media type and schema, the fields of a form, and the files below the top level.
+sym	crates/pass-tree-nodes/src/input.rs	FORM_MEDIA	constant	private		
+sym	crates/pass-tree-nodes/src/input.rs	FileStep	enum	private		One thing still to do: walk a use, or enter a schema, each at its path in `FileWalk::segments`.
+sym	crates/pass-tree-nodes/src/input.rs	FileWalk	struct	private	2	The files one walk of `files_below` has found and the schemas it has entered.
+sym	crates/pass-tree-nodes/src/input.rs	FileWalk.extend	method	private	4	The index of a new segment below `parent`.
+sym	crates/pass-tree-nodes/src/input.rs	FileWalk.render	method	private	2	The dot-joined members of a path; a member after an empty path is not preceded by a dot.
+sym	crates/pass-tree-nodes/src/input.rs	FileWalk.schema_steps	method	private	2	
+sym	crates/pass-tree-nodes/src/input.rs	FileWalk.use_steps	method	private	2	
+sym	crates/pass-tree-nodes/src/input.rs	FileWalk.walk	method	private	4	Walks with an explicit stack, so a long chain of schemas cannot overflow the call stack; children are pushed in reverse to come off in th...
+sym	crates/pass-tree-nodes/src/input.rs	InputSite	struct	private		Where an input is checked: the operation and the media its schema is written for.
+sym	crates/pass-tree-nodes/src/input.rs	JSON_MEDIA	constant	private		
+sym	crates/pass-tree-nodes/src/input.rs	MEDIA_OF_INPUT_MEDIA	constant	private		The media each `input` setting value stands for.
+sym	crates/pass-tree-nodes/src/input.rs	MEDIA_WORD	constant	private		How a message names each media.
+sym	crates/pass-tree-nodes/src/input.rs	MULTIPART_MEDIA	constant	private		
+sym	crates/pass-tree-nodes/src/input.rs	NestedFile	struct	private		A file reached below the top level of an input.
+sym	crates/pass-tree-nodes/src/input.rs	PathSegment	struct	private		The members from the top level down to a use below it, kept as a chain so a path is written only where a file is found.
+sym	crates/pass-tree-nodes/src/input.rs	REF_KEY	constant	private		
+sym	crates/pass-tree-nodes/src/input.rs	check_file_field	function	private	2	A file field: only in multipart, each file within the route's body limit.
+sym	crates/pass-tree-nodes/src/input.rs	field_wire	function	private	3	
+sym	crates/pass-tree-nodes/src/input.rs	files_below	function	private	3	Every file reached from `type_use` (a file itself included), through schemas, items, map values, union variants and the schema of a JSON ...
+sym	crates/pass-tree-nodes/src/input.rs	form_fields	function	private	2	The fields of a form or multipart input: each property of its object schema, with its wire.
+sym	crates/pass-tree-nodes/src/input.rs	input_schema_pointer	function	private		Where the input schema sits, which keys the wire of each of its fields: the declared schema it names (a string or `{ $ref: X }`), or the ...
+sym	crates/pass-tree-nodes/src/input.rs	media_of	function	private	2	
+sym	crates/pass-tree-nodes/src/input.rs	media_word	function	private	2	
+sym	crates/pass-tree-nodes/src/input.rs	report_nested_files	function	private	2	A file reached below the top level of an input: a JSON body carries none, a form or multipart field neither.
+sym	crates/pass-tree-nodes/src/input.rs	tree_nodes_batch_input	function	pub(crate)		The ids input of a batch op that writes no input: the schema `tree.schemas` hoists for it, asked at the op entry, located there.
+sym	crates/pass-tree-nodes/src/input.rs	tree_nodes_input	function	pub(crate)		The input a route or an op entry declares (`input`), or `None` when it declares none.
+file	crates/pass-tree-nodes/src/lib.rs	The `tree.nodes` half (ADR 0006 section 2), ported from `packages/core/compiler/src/passes/tree/nodes`.
+sym	crates/pass-tree-nodes/src/lib.rs	api	module	private		
+sym	crates/pass-tree-nodes/src/lib.rs	collections	module	private		
+sym	crates/pass-tree-nodes/src/lib.rs	degradable	module	private		
+sym	crates/pass-tree-nodes/src/lib.rs	diagnostics	module	private		
+sym	crates/pass-tree-nodes/src/lib.rs	examples	module	private		
+sym	crates/pass-tree-nodes/src/lib.rs	field_wire	module	private		
+sym	crates/pass-tree-nodes/src/lib.rs	fields	module	private		
+sym	crates/pass-tree-nodes/src/lib.rs	formats	module	private		
+sym	crates/pass-tree-nodes/src/lib.rs	input	module	private		
+sym	crates/pass-tree-nodes/src/lib.rs	lifecycle	module	private		
+sym	crates/pass-tree-nodes/src/lib.rs	limits	module	private		
+sym	crates/pass-tree-nodes/src/lib.rs	operations	module	private		
+sym	crates/pass-tree-nodes/src/lib.rs	paging	module	private		
+sym	crates/pass-tree-nodes/src/lib.rs	pagings	module	private		
+sym	crates/pass-tree-nodes/src/lib.rs	params	module	private		
+sym	crates/pass-tree-nodes/src/lib.rs	pass	module	private		
+sym	crates/pass-tree-nodes/src/lib.rs	paths	module	private		
+sym	crates/pass-tree-nodes/src/lib.rs	relays	module	private		
+sym	crates/pass-tree-nodes/src/lib.rs	responses	module	private		
+sym	crates/pass-tree-nodes/src/lib.rs	settings	module	private		
+sym	crates/pass-tree-nodes/src/lib.rs	templates	module	private		
+sym	crates/pass-tree-nodes/src/lib.rs	writes	module	private		
+file	crates/pass-tree-nodes/src/lifecycle.rs	The lifecycle members of an operation: budget, deprecation, upstream services, maturity, internal, tags and extensions.
+sym	crates/pass-tree-nodes/src/lifecycle.rs	BATCH_BUDGET	constant	private		The convention a batch's budget falls back to.
+sym	crates/pass-tree-nodes/src/lifecycle.rs	DEPRECATION_FIX	constant	private		
+sym	crates/pass-tree-nodes/src/lifecycle.rs	DeprecationMember	enum	private		Which member of `deprecated` a refusal points at.
+sym	crates/pass-tree-nodes/src/lifecycle.rs	DeprecationMember.as_str	method	private		
+sym	crates/pass-tree-nodes/src/lifecycle.rs	DeprecationMember.example_date	method	private		
+sym	crates/pass-tree-nodes/src/lifecycle.rs	DeprecationMember.rule	method	private		
+sym	crates/pass-tree-nodes/src/lifecycle.rs	DeprecationRefusal	struct	private		A refused deprecation.
+sym	crates/pass-tree-nodes/src/lifecycle.rs	DeprecationRule	enum	private	4	The rule a deprecation refusal reports.
+sym	crates/pass-tree-nodes/src/lifecycle.rs	DeprecationRule.as_str	method	private	2	
+sym	crates/pass-tree-nodes/src/lifecycle.rs	DeprecationRule.rule	method	private	3	
+sym	crates/pass-tree-nodes/src/lifecycle.rs	ExtensionValues	typedef	private		The extensions of a node by prefix and then key.
+sym	crates/pass-tree-nodes/src/lifecycle.rs	SERVICE_API	constant	private		
+sym	crates/pass-tree-nodes/src/lifecycle.rs	STATED	constant	private		
+sym	crates/pass-tree-nodes/src/lifecycle.rs	add_extensions	function	private	2	tree.schemas has checked each value against its declaration.
+sym	crates/pass-tree-nodes/src/lifecycle.rs	add_object_extensions	function	private	2	
+sym	crates/pass-tree-nodes/src/lifecycle.rs	deprecation_date_holds	function	private	3	The member is a text naming a day that exists; a refusal is reported once per written `deprecated`.
+sym	crates/pass-tree-nodes/src/lifecycle.rs	deprecation_dates_hold	function	private	2	Each refusal is reported once per written `deprecated`, however many operations inherit it.
+sym	crates/pass-tree-nodes/src/lifecycle.rs	extensions_of	function	private	2	
+sym	crates/pass-tree-nodes/src/lifecycle.rs	report_deprecation	function	private	4	
+sym	crates/pass-tree-nodes/src/lifecycle.rs	report_successor_params	function	private	2	
+sym	crates/pass-tree-nodes/src/lifecycle.rs	report_unknown_service	function	private	2	
+sym	crates/pass-tree-nodes/src/lifecycle.rs	since_is_date	function	private	2	
+sym	crates/pass-tree-nodes/src/lifecycle.rs	successor_rel_of	function	private	2	The successor `Link` relation, `successor-version` unless `conventions.deprecation.successorRel` renames it.
+sym	crates/pass-tree-nodes/src/lifecycle.rs	sunset_is_date	function	private	2	
+sym	crates/pass-tree-nodes/src/lifecycle.rs	tree_nodes_budget_ms	function	pub(crate)		`budget` in milliseconds: the nearest, else `conventions.batch.budget` for a batch.
+sym	crates/pass-tree-nodes/src/lifecycle.rs	tree_nodes_check_successor	function	pub(crate)		A deprecated operation whose successor names no operation of the api, or one its path params cannot fill.
+sym	crates/pass-tree-nodes/src/lifecycle.rs	tree_nodes_deprecated	function	pub(crate)		The nearest `deprecated` whose dates hold; its successor is checked once every operation is written.
+sym	crates/pass-tree-nodes/src/lifecycle.rs	tree_nodes_extensions	function	pub(crate)		The extension values that reach a tree node, `{ <prefix>: { <key>: value } }`, the nearest of each key.
+sym	crates/pass-tree-nodes/src/lifecycle.rs	tree_nodes_internal	function	pub(crate)		The nearest `internal`, false when unset; a service api has no documents to keep a route out of.
+sym	crates/pass-tree-nodes/src/lifecycle.rs	tree_nodes_own_extensions	function	pub(crate)		The extension values written on one mapping (the `api` block).
+sym	crates/pass-tree-nodes/src/lifecycle.rs	tree_nodes_stated_maturity	function	pub(crate)		A stated `maturity`, the nearest; derive.wire derives the others.
+sym	crates/pass-tree-nodes/src/lifecycle.rs	tree_nodes_tags	function	pub(crate)		The union of the `tags` from the root down, each once.
+sym	crates/pass-tree-nodes/src/lifecycle.rs	tree_nodes_upstream	function	pub(crate)		The nearest `upstream`, each service declared in `services`.
+file	crates/pass-tree-nodes/src/limits.rs	Body limits: a route's limit in bytes, and the limits the size grammar admits but no safe integer holds.
+sym	crates/pass-tree-nodes/src/limits.rs	BYTES_PER_MIB	constant	private		
+sym	crates/pass-tree-nodes/src/limits.rs	LARGEST_CHECKED_MIB	constant	private		The largest limit, in MiB, whose byte count is a safe integer.
+sym	crates/pass-tree-nodes/src/limits.rs	LIMIT_CONVENTIONS	constant	private		The conventions that hold a body limit.
+sym	crates/pass-tree-nodes/src/limits.rs	TreeNodesBodyLimit	struct	pub		A route's body limit in bytes, and where it is written.
+sym	crates/pass-tree-nodes/src/limits.rs	TreeNodesBodyLimitContext	struct	pub		What `treeNodesBodyLimit` reads besides the node: the inherited settings and the conventions.
+sym	crates/pass-tree-nodes/src/limits.rs	check_limit	function	private	3	
+sym	crates/pass-tree-nodes/src/limits.rs	parsed_body_limit	function	private	3	
+sym	crates/pass-tree-nodes/src/limits.rs	tree_nodes_body_limit	function	pub		The body limit of a route in bytes and where it is written, absent when none applies or the written limit does not parse (`tree_nodes_che...
+sym	crates/pass-tree-nodes/src/limits.rs	tree_nodes_check_body_limits	function	pub(crate)	2	Reports every written body limit that does not parse as a size.
+file	crates/pass-tree-nodes/src/operations.rs	The operations of the api tree: one per operation node, with its name, route, shape and lifecycle, and the clash checks.
+sym	crates/pass-tree-nodes/src/operations.rs	ClashRule	enum	private		The rules a clash of two operations reports.
+sym	crates/pass-tree-nodes/src/operations.rs	ClashRule.rule	method	private		
+sym	crates/pass-tree-nodes/src/operations.rs	HTTP_METHODS	constant	private		
+sym	crates/pass-tree-nodes/src/operations.rs	OPS_NEEDING_INPUT	constant	private		The ops that need an input.
+sym	crates/pass-tree-nodes/src/operations.rs	Route	struct	private	2	The method and path of an operation.
+sym	crates/pass-tree-nodes/src/operations.rs	SAFE_METHOD	constant	private		The method an operation is safe with.
+sym	crates/pass-tree-nodes/src/operations.rs	Written	struct	private		An operation node with its name and route, as written.
+sym	crates/pass-tree-nodes/src/operations.rs	check_successors	function	private	2	A successor names an operation of this api whose path params it can fill, known once every operation is written.
+sym	crates/pass-tree-nodes/src/operations.rs	empty_params	function	private	2	
+sym	crates/pass-tree-nodes/src/operations.rs	is_method_text	function	private	2	
+sym	crates/pass-tree-nodes/src/operations.rs	lifecycle_of	function	private	3	The lifecycle members (ADR 0002 section 10), docs and extensions, on every operation, a relay route's too.
+sym	crates/pass-tree-nodes/src/operations.rs	member_id_failed	function	private	2	A member route under a collection whose `id` gives no parameter has no placeholder in its path; the `id` is already refused, so comparing...
+sym	crates/pass-tree-nodes/src/operations.rs	method_of	function	private	2	The method a route writes, an op's own or `conventions.ops.<op>.method`.
+sym	crates/pass-tree-nodes/src/operations.rs	operation_of	function	private	2	
+sym	crates/pass-tree-nodes/src/operations.rs	relay_operation_of	function	private	2	A relay route's method, path, params, input and shape are copied from the operation it relays; a refused target leaves it with empty para...
+sym	crates/pass-tree-nodes/src/operations.rs	report_clash	function	private	3	
+sym	crates/pass-tree-nodes/src/operations.rs	report_clashes	function	private	2	Ids are unique across the api, and two operations whose names give equal segments would collide in every language.
+sym	crates/pass-tree-nodes/src/operations.rs	report_get_input	function	private	2	A get carries no body: a get is a route without a body.
+sym	crates/pass-tree-nodes/src/operations.rs	report_no_input	function	private	2	
+sym	crates/pass-tree-nodes/src/operations.rs	report_no_singular	function	private	2	ADR 0002 section 6: the singular comes from `singular` or `id` only.
+sym	crates/pass-tree-nodes/src/operations.rs	report_route_clashes	function	private	2	Two operations of one api never share a method and a path, whatever their origin.
+sym	crates/pass-tree-nodes/src/operations.rs	resource_of	function	private	2	The collection or single an operation belongs to (its nearest one), with the member id parameter when the operation sits on the member sc...
+sym	crates/pass-tree-nodes/src/operations.rs	route_of	function	private	2	The method and the path, each placeholder compared by position only: `/tasks/{id}` and `/tasks/{taskId}` are one route to a router, `/tas...
+sym	crates/pass-tree-nodes/src/operations.rs	shape_of	function	private	2	The members a route's own shape gives: format, responses, write semantics, paging, degradable and examples.
+sym	crates/pass-tree-nodes/src/operations.rs	surface_of	function	private	3	
+sym	crates/pass-tree-nodes/src/operations.rs	tree_nodes_operations	function	pub(crate)		Writes every operation of the api to the output, in tree order, and reports the id and name clashes.
+sym	crates/pass-tree-nodes/src/operations.rs	warn_bare_id_singular	function	private	2	A collection whose id parameter is `id` and sets no `singular` names its member operations `getId`, `createId`.
+sym	crates/pass-tree-nodes/src/operations.rs	with_lifecycle	function	private	3	The base with the members `lifecycle_of` wrote.
+sym	crates/pass-tree-nodes/src/operations.rs	with_shape	function	private	2	The base with the members `shape_of` wrote.
+file	crates/pass-tree-nodes/src/paging.rs	The `paging` member of an operation: the style it uses, its limits and token, and the sort keys of its item.
+sym	crates/pass-tree-nodes/src/paging.rs	ConventionLimit	struct	private		A limit a convention writes, with where it is written.
+sym	crates/pass-tree-nodes/src/paging.rs	ConventionLimits	struct	private		The limits the conventions write.
+sym	crates/pass-tree-nodes/src/paging.rs	DEFAULT_OVER_LIMIT	constant	private		
+sym	crates/pass-tree-nodes/src/paging.rs	DEFAULT_TOKEN	constant	private		The token a cursor style gets when it writes none.
+sym	crates/pass-tree-nodes/src/paging.rs	LIMIT_ROLE	constant	private		
+sym	crates/pass-tree-nodes/src/paging.rs	LimitPair	struct	private		A default limit above the maximum.
+sym	crates/pass-tree-nodes/src/paging.rs	Limits	struct	private		The limits and token a paging reads.
+sym	crates/pass-tree-nodes/src/paging.rs	NamedStyle	struct	private		The paging style a list uses, as written: its id, its route settings and where it is named.
+sym	crates/pass-tree-nodes/src/paging.rs	OVER_LIMITS	constant	private		
+sym	crates/pass-tree-nodes/src/paging.rs	PAGING_STYLE_FIX	constant	private		The fix a list with no paging style names.
+sym	crates/pass-tree-nodes/src/paging.rs	RouteLimits	struct	private		The limits a route writes.
+sym	crates/pass-tree-nodes/src/paging.rs	SIGNED_DESCENDING_PREFIX	constant	private		
+sym	crates/pass-tree-nodes/src/paging.rs	SIGNED_LIST_SEPARATOR	constant	private		
+sym	crates/pass-tree-nodes/src/paging.rs	SIGNED_SORT_STYLE	constant	private		
+sym	crates/pass-tree-nodes/src/paging.rs	SINCE_ROLE	constant	private		
+sym	crates/pass-tree-nodes/src/paging.rs	SORT_ROLE	constant	private		
+sym	crates/pass-tree-nodes/src/paging.rs	TOKENS	constant	private		
+sym	crates/pass-tree-nodes/src/paging.rs	above_max_limit	function	private		
+sym	crates/pass-tree-nodes/src/paging.rs	convention_limit	function	private		
+sym	crates/pass-tree-nodes/src/paging.rs	convention_limits	function	private		`conventions.paging.defaultLimit` reads `maxLimit` when unwritten, so only a written one counts as a default.
+sym	crates/pass-tree-nodes/src/paging.rs	declared_style	function	private	2	
+sym	crates/pass-tree-nodes/src/paging.rs	limits_of	function	private	2	ADR 0002 sections 13 and 14: `maxLimit` is required for a style with a `limit` role, `defaultLimit` is the limit of a request that sends ...
+sym	crates/pass-tree-nodes/src/paging.rs	named_style	function	private	2	The style the route names (`cursor`, `{ cursor: { maxLimit } }`, `none`), else the convention's.
+sym	crates/pass-tree-nodes/src/paging.rs	number_of	function	pub(crate)		
+sym	crates/pass-tree-nodes/src/paging.rs	over_limit_of	function	private	2	
+sym	crates/pass-tree-nodes/src/paging.rs	refuse_outside_list	function	private		
+sym	crates/pass-tree-nodes/src/paging.rs	refuse_sort_without_role	function	private	3	
+sym	crates/pass-tree-nodes/src/paging.rs	refuse_taken_names	function	private	2	ADR 0002 section 14: a request name already used by the route's `query` is a compile error naming the style.
+sym	crates/pass-tree-nodes/src/paging.rs	refuse_unsignable_keys	function	private	2	A key holding the separator or starting with the descending sign could not be read back from a signed list.
+sym	crates/pass-tree-nodes/src/paging.rs	report_convention_contradiction	function	private	2	
+sym	crates/pass-tree-nodes/src/paging.rs	report_missing_limit	function	private	3	A limit missing from a style the conventions name is one fault, reported once at `conventions.paging.default`.
+sym	crates/pass-tree-nodes/src/paging.rs	report_route_contradiction	function	private	2	
+sym	crates/pass-tree-nodes/src/paging.rs	report_unknown_key	function	private	2	
+sym	crates/pass-tree-nodes/src/paging.rs	request_related	function	private	2	
+sym	crates/pass-tree-nodes/src/paging.rs	request_roles	function	private	2	
+sym	crates/pass-tree-nodes/src/paging.rs	sort_keys_of	function	private	2	
+sym	crates/pass-tree-nodes/src/paging.rs	sort_style_of	function	private	2	
+sym	crates/pass-tree-nodes/src/paging.rs	style_id_of	function	private		The id of a named style that sits in a message; only a style with an id reaches the checks that name it.
+sym	crates/pass-tree-nodes/src/paging.rs	token_of	function	private		`token` belongs to a style with a `since` role only.
+sym	crates/pass-tree-nodes/src/paging.rs	tree_nodes_paging	function	pub(crate)		The paging of a list operation, `None` when the list has no style (reported).
+sym	crates/pass-tree-nodes/src/paging.rs	written_limits	function	private		
+file	crates/pass-tree-nodes/src/pagings.rs	The `pagings` catalogue: every declared paging style, read and checked against its wire format.
+sym	crates/pass-tree-nodes/src/pagings.rs	DEFAULT_PAGE_BASE	constant	private		`page` counts from 1 unless `base` says 0.
+sym	crates/pass-tree-nodes/src/pagings.rs	HANDLER_RESULT	constant	private		
+sym	crates/pass-tree-nodes/src/pagings.rs	ITEMS_SLOT	constant	private		The slot that holds a page's records.
+sym	crates/pass-tree-nodes/src/pagings.rs	KEYED_STYLE	constant	private		
+sym	crates/pass-tree-nodes/src/pagings.rs	KEY_PLACEHOLDER	constant	private		
+sym	crates/pass-tree-nodes/src/pagings.rs	PLACEMENTS	constant	private		
+sym	crates/pass-tree-nodes/src/pagings.rs	POSITION_ROLES	constant	private		
+sym	crates/pass-tree-nodes/src/pagings.rs	REQUEST_ROLES	constant	private		
+sym	crates/pass-tree-nodes/src/pagings.rs	ROLE_KINDS	constant	private		The kinds each response role belongs to; a role left out belongs to every kind.
+sym	crates/pass-tree-nodes/src/pagings.rs	SORT_STYLES	constant	private		
+sym	crates/pass-tree-nodes/src/pagings.rs	SPLIT_STYLE	constant	private		
+sym	crates/pass-tree-nodes/src/pagings.rs	SortFault	struct	private		A sort role the style refuses, with how to fix it.
+sym	crates/pass-tree-nodes/src/pagings.rs	StyleReader	struct	pub(crate)		Reads one paging style from the merged raw tree and reports what it refuses.
+sym	crates/pass-tree-nodes/src/pagings.rs	StyleReader.check_items_once	method	private	2	
+sym	crates/pass-tree-nodes/src/pagings.rs	StyleReader.check_kinds	method	private	2	A role used outside its kinds is a compile error naming the style.
+sym	crates/pass-tree-nodes/src/pagings.rs	StyleReader.check_sent_once	method	private	2	Two request roles naming one parameter or header could not be told apart.
+sym	crates/pass-tree-nodes/src/pagings.rs	StyleReader.check_sort	method	private	2	`split` names its direction parameter, and only it does; `keyed` holds `{key}` in its name.
+sym	crates/pass-tree-nodes/src/pagings.rs	StyleReader.links	method	private	8	Each link is one URL role, written as its slot (`next: $next`).
+sym	crates/pass-tree-nodes/src/pagings.rs	StyleReader.meta	method	private	7	
+sym	crates/pass-tree-nodes/src/pagings.rs	StyleReader.new	method	private	7	
+sym	crates/pass-tree-nodes/src/pagings.rs	StyleReader.position	method	private	13	Exactly one position role, or the pair `after` and `before`, which is a cursor kind.
+sym	crates/pass-tree-nodes/src/pagings.rs	StyleReader.refuse_request	method	private	4	
+sym	crates/pass-tree-nodes/src/pagings.rs	StyleReader.report	method	private	7	
+sym	crates/pass-tree-nodes/src/pagings.rs	StyleReader.request	method	private	6	
+sym	crates/pass-tree-nodes/src/pagings.rs	StyleReader.request_role	method	private	2	
+sym	crates/pass-tree-nodes/src/pagings.rs	StyleReader.response	method	private	12	
+sym	crates/pass-tree-nodes/src/pagings.rs	StyleReader.site	method	private	3	
+sym	crates/pass-tree-nodes/src/pagings.rs	StyleRule	enum	private		The rules a style reader reports.
+sym	crates/pass-tree-nodes/src/pagings.rs	StyleRule.rule	method	private		
+sym	crates/pass-tree-nodes/src/pagings.rs	TOTAL_ROLES	constant	private		The roles that make the handler return the total.
+sym	crates/pass-tree-nodes/src/pagings.rs	TREE_NODES_DEFAULT_SORT_STYLE	constant	pub(crate)		A sort role without `style` sends `sort=-createdAt,title`.
+sym	crates/pass-tree-nodes/src/pagings.rs	URL_ROLES	constant	private		
+sym	crates/pass-tree-nodes/src/pagings.rs	URL_ROLE_RESULTS	constant	private		The URL roles a cursor or since kind builds from a value the handler returns.
+sym	crates/pass-tree-nodes/src/pagings.rs	check_formats	function	private	2	A style adding `meta` needs a format page that writes `$meta`, and the style and the format name no meta member twice.
+sym	crates/pass-tree-nodes/src/pagings.rs	check_meta	function	private		
+sym	crates/pass-tree-nodes/src/pagings.rs	format_related	function	private	3	
+sym	crates/pass-tree-nodes/src/pagings.rs	handler_result_of	function	private	2	The members the roles use, `total` for a role computed from it, `more` for a page or offset style that needs no total, and the value a cu...
+sym	crates/pass-tree-nodes/src/pagings.rs	refuse_reserved_style	function	private	2	`none` names an unpaged list, never a style.
+sym	crates/pass-tree-nodes/src/pagings.rs	sent_key	function	pub(crate)	3	Header names are case-insensitive (RFC 9110 section 5.1); query parameter names are not.
+sym	crates/pass-tree-nodes/src/pagings.rs	sort_fault	function	private	2	
+sym	crates/pass-tree-nodes/src/pagings.rs	style_of	function	private	2	Reads a declared style; `None` when it is refused (reported) or declared nowhere.
+sym	crates/pass-tree-nodes/src/pagings.rs	tree_nodes_pagings	function	pub(crate)		Writes `pagings`: every declared style, used or not, but the reserved `none`.
+sym	crates/pass-tree-nodes/src/pagings.rs	used_roles	function	private	2	The response roles a style's templates and links write.
+file	crates/pass-tree-nodes/src/params.rs	The `params` of an operation: path, query and header parameters, read from fields and checked against the path.
+sym	crates/pass-tree-nodes/src/params.rs	FieldsSetting	enum	private		The inherited fields maps a route reads.
+sym	crates/pass-tree-nodes/src/params.rs	FieldsSetting.as_str	method	private		
+sym	crates/pass-tree-nodes/src/params.rs	FieldsSetting.ordered	method	private		
+sym	crates/pass-tree-nodes/src/params.rs	ParamList	enum	private		The three parameter lists of an operation.
+sym	crates/pass-tree-nodes/src/params.rs	REFUSE	constant	private		The `unknownQuery` policy value that refuses.
+sym	crates/pass-tree-nodes/src/params.rs	blank_placeholders	function	pub(crate)		The text with each `{name}` placeholder written `{}`: a path compared by position only.
+sym	crates/pass-tree-nodes/src/params.rs	check_placeholders	function	private	2	Every placeholder of the path names a path parameter, once, and every path parameter has its placeholder.
+sym	crates/pass-tree-nodes/src/params.rs	check_query_not_named_like_path	function	private	2	Merged-bag frameworks read a path parameter and a query key of one name as one value, so a query field takes no path parameter's name (a ...
+sym	crates/pass-tree-nodes/src/params.rs	check_tag_header_not_declared	function	private		A header-tagged input adds its tag header itself (ADR 0003 section 4), so the route declares it no second time.
+sym	crates/pass-tree-nodes/src/params.rs	inherited_fields	function	private		An inherited fields map (`query`, `headers`): each node that writes one, from the root down, kept by `reaches`.
+sym	crates/pass-tree-nodes/src/params.rs	param_of	function	private	2	A query field carries its query wire and its default; one the service answers no wire for has no query encoding.
+sym	crates/pass-tree-nodes/src/params.rs	params_of	function	private		Each field once per list (a header name in any case), with a type the service answers, and that may travel there.
+sym	crates/pass-tree-nodes/src/params.rs	path_param_fields	function	private	2	The member id of each collection whose member scope the route sits in, and each node's `pathParams`, from the surface down: the order the...
+sym	crates/pass-tree-nodes/src/params.rs	place_of	function	private	2	How a message names each list.
+sym	crates/pass-tree-nodes/src/params.rs	placeholders_of	function	pub(crate)		The names of the `{name}` placeholders of a text, in order, repeats included.
+sym	crates/pass-tree-nodes/src/params.rs	policy_of	function	private	3	
+sym	crates/pass-tree-nodes/src/params.rs	report_repeated_placeholder	function	private	2	
+sym	crates/pass-tree-nodes/src/params.rs	report_twice	function	private	2	
+sym	crates/pass-tree-nodes/src/params.rs	report_undeclared_placeholder	function	private	2	
+sym	crates/pass-tree-nodes/src/params.rs	required	function	private	3	
+sym	crates/pass-tree-nodes/src/params.rs	tree_nodes_params	function	pub(crate)		One route's declared parameters.
+sym	crates/pass-tree-nodes/src/params.rs	tree_nodes_report_declared_twice	function	pub(crate)	2	Reports a field named twice in one list, once per place of the second declaration.
+sym	crates/pass-tree-nodes/src/params.rs	tree_nodes_unknown_query	function	pub(crate)		The policy for undeclared query keys: the nearest `unknownQuery`, else `conventions.query.unknownKeys`.
+file	crates/pass-tree-nodes/src/pass.rs	The run of the half: its scope, which reads the draft and owns the output, and its entry.
+sym	crates/pass-tree-nodes/src/pass.rs	TreeNodesAccumulator	struct	pub(crate)		What the half writes, built up member by member: `api` is written first, so the output only exists once it is.
+sym	crates/pass-tree-nodes/src/pass.rs	TreeNodesAccumulator.into_output	method	private		The output, once the api and the lint are written.
+sym	crates/pass-tree-nodes/src/pass.rs	TreeNodesScope	struct	pub(crate)		What every function of the half reads and writes during one run.
+sym	crates/pass-tree-nodes/src/pass.rs	TreeNodesScope.new	method	private	3	
+sym	crates/pass-tree-nodes/src/pass.rs	declared_operation	function	private		The operation as the output declares it, from the draft `operationOf` builds.
+sym	crates/pass-tree-nodes/src/pass.rs	run	function	pub	7	Runs `tree.nodes` over the draft, reading schemas through the service `tree.schemas` built.
+sym	crates/pass-tree-nodes/src/pass.rs	written	function	private		A member every operation the half creates carries, or the internal error naming it.
+file	crates/pass-tree-nodes/src/paths.rs	The path of an operation: each part of it, written or derived, and the checks of the parts a router reads.
+sym	crates/pass-tree-nodes/src/paths.rs	MEMBER_SCOPE	constant	private		The member of a scope node that holds one operation's collection members.
+sym	crates/pass-tree-nodes/src/paths.rs	PATH_CASES	constant	private		
+sym	crates/pass-tree-nodes/src/paths.rs	PATH_SEGMENT_CHECKS	constant	private		A written path is relative segments the router reads as written: no leading `/`, no empty, `.` or `..` segment, and no `?`, `#` or `%`, w...
+sym	crates/pass-tree-nodes/src/paths.rs	PathCase	enum	private		The case path segments are written in (`conventions.pathCase`).
+sym	crates/pass-tree-nodes/src/paths.rs	PathCase.as_str	method	private		
+sym	crates/pass-tree-nodes/src/paths.rs	PathSegmentCheck	struct	private		One check of a written path part: what it refuses and how a message says it.
+sym	crates/pass-tree-nodes/src/paths.rs	PathSite	struct	private		What the part functions need besides the node: the case segments are derived in.
+sym	crates/pass-tree-nodes/src/paths.rs	TreeNodesPath	struct	pub(crate)		An operation's full path with its surface prefix and its parts.
+sym	crates/pass-tree-nodes/src/paths.rs	TreeNodesPathPart	struct	pub(crate)		One part of an operation's path.
+sym	crates/pass-tree-nodes/src/paths.rs	op_part	function	private	2	
+sym	crates/pass-tree-nodes/src/paths.rs	part_of	function	private		
+sym	crates/pass-tree-nodes/src/paths.rs	path_case_of	function	private		
+sym	crates/pass-tree-nodes/src/paths.rs	scope_part	function	private	2	
+sym	crates/pass-tree-nodes/src/paths.rs	segment_of_name	function	private		
+sym	crates/pass-tree-nodes/src/paths.rs	tree_nodes_check_path_parts	function	pub(crate)		Reports, once where it is written, each written path part a router would not read as relative segments.
+sym	crates/pass-tree-nodes/src/paths.rs	tree_nodes_path	function	pub(crate)		The path of a route or an `ops` entry; a relay route's path is copied from the operation it relays.
+sym	crates/pass-tree-nodes/src/paths.rs	written_part	function	private	2	
+file	crates/pass-tree-nodes/src/relays.rs	Relay routes: an operation that copies another api's operation, with the formats and paging styles it needs.
+sym	crates/pass-tree-nodes/src/relays.rs	COPIED_ELEMENT_DERIVATIONS	constant	private		The derivations whose elements a relay route copies.
+sym	crates/pass-tree-nodes/src/relays.rs	COPIED_RESPONSE_DERIVATIONS	constant	private		The derivations whose responses a relay route copies.
+sym	crates/pass-tree-nodes/src/relays.rs	ImportedMissing	struct	private		What an imported operation lacks in its own catalogues.
+sym	crates/pass-tree-nodes/src/relays.rs	Param.origin	method	public	23	
+sym	crates/pass-tree-nodes/src/relays.rs	Param.stamp	method	public	5	
+sym	crates/pass-tree-nodes/src/relays.rs	RelayCopied	interface	private		An element a relay route copies, which carries the origin it is copied from and the derivation that stamps it.
+sym	crates/pass-tree-nodes/src/relays.rs	RelayCopied.origin	method	public	21	
+sym	crates/pass-tree-nodes/src/relays.rs	RelayCopied.stamp	method	public	4	
+sym	crates/pass-tree-nodes/src/relays.rs	RelayDeclarationValue	enum	private		The catalogue a relayed declaration joins, with its value.
+sym	crates/pass-tree-nodes/src/relays.rs	RelayDeclarationValue.catalogue	method	private	3	The catalogue of the draft the declaration joins.
+sym	crates/pass-tree-nodes/src/relays.rs	RelayDeclarationValue.origin	method	private	4	
+sym	crates/pass-tree-nodes/src/relays.rs	RelaySource	struct	private		What a relay route copies: the operation, its surface prefix and the format and style it names.
+sym	crates/pass-tree-nodes/src/relays.rs	RelayStamp	struct	private		Where an element was copied from.
+sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation	enum	private		An operation of a draft another api produced, or of an imported IR, borrowed from the run.
+sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.concurrency	method	private	2	The version source and field of the operation's concurrency.
+sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.format	method	private	2	The id of the format the operation writes.
+sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.id_text	method	private		The operation id as messages name it.
+sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.input	method	private		The request body, in the draft shape.
+sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.method	method	private	2	The operation's method, as the draft or the IR writes it.
+sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.origin	method	private		
+sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.paging	method	private	2	
+sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.params	method	private		
+sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.path	method	private	2	The operation's full path, as the draft or the IR writes it.
+sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.responses	method	private	2	
+sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.safe	method	private		
+sym	crates/pass-tree-nodes/src/relays.rs	RelayedOperation.surface_text	method	private		The surface id as messages name it.
+sym	crates/pass-tree-nodes/src/relays.rs	Response.origin	method	public	31	
+sym	crates/pass-tree-nodes/src/relays.rs	Response.stamp	method	public	7	
+sym	crates/pass-tree-nodes/src/relays.rs	ResponseHeader.origin	method	public	27	
+sym	crates/pass-tree-nodes/src/relays.rs	ResponseHeader.stamp	method	public	6	
+sym	crates/pass-tree-nodes/src/relays.rs	TreeNodesRelayDeclaration	struct	pub(crate)		A wire format or a paging style a relay route copies, joined to this api's catalogue once both are written.
+sym	crates/pass-tree-nodes/src/relays.rs	add_declaration	function	private	2	
+sym	crates/pass-tree-nodes/src/relays.rs	check_closed	function	private	2	
+sym	crates/pass-tree-nodes/src/relays.rs	check_route_name	function	private	2	The route name is the public operation id unless the route sets `operationId` (grammar section 7).
+sym	crates/pass-tree-nodes/src/relays.rs	closed_declaration	function	private	3	
+sym	crates/pass-tree-nodes/src/relays.rs	copied_input	function	private	2	The body input with its media, schema and fields; never `proofs`, `rawBody` or `bodyLimitBytes`, which the relay route derives under its ...
+sym	crates/pass-tree-nodes/src/relays.rs	copied_paging	function	private	2	Sort keys carry their key and origin only: their rights are the gateway's, and the paging's relay provenance is the operation's `relays`.
+sym	crates/pass-tree-nodes/src/relays.rs	copied_params	function	private	2	
+sym	crates/pass-tree-nodes/src/relays.rs	copied_responses	function	private	2	
+sym	crates/pass-tree-nodes/src/relays.rs	held_declaration	function	private	2	
+sym	crates/pass-tree-nodes/src/relays.rs	import_inconsistency	function	private	2	What an imported operation holds that contradicts its own IR, else `None`: a path outside its surface's prefix, a format or a paging styl...
+sym	crates/pass-tree-nodes/src/relays.rs	imported_declaration	function	private	3	An imported catalogue entry the operation names, checked by the closed-IR guard; `None` when it names none or the catalogue lacks it.
+sym	crates/pass-tree-nodes/src/relays.rs	imported_operation_index	function	private	2	The operation of an id, an `httpOperation` first: one of another kind is refused by the closed-IR guard.
+sym	crates/pass-tree-nodes/src/relays.rs	imported_source	function	private	2	An imported IR may hold a union arm, an open-enum value or a member this compiler does not know: the operation is copied only when none s...
+sym	crates/pass-tree-nodes/src/relays.rs	is_copied	function	private		
+sym	crates/pass-tree-nodes/src/relays.rs	named_unknowns	function	private	4	
+sym	crates/pass-tree-nodes/src/relays.rs	own_entry	function	private	4	
+sym	crates/pass-tree-nodes/src/relays.rs	path_under_prefix	function	private		A path is under a prefix at a segment boundary: `/v10/x` is not under `/v1`.
+sym	crates/pass-tree-nodes/src/relays.rs	push_declarations	function	private	2	
+sym	crates/pass-tree-nodes/src/relays.rs	relay_path	function	private	2	The public path after its surface's prefix, appended to this surface's prefix.
+sym	crates/pass-tree-nodes/src/relays.rs	relay_route_target	function	private	2	The authoring schema admits `relays` as `<api>.<operationId>` only.
+sym	crates/pass-tree-nodes/src/relays.rs	relay_source	function	private	2	
+sym	crates/pass-tree-nodes/src/relays.rs	relayed_source	function	private	2	
+sym	crates/pass-tree-nodes/src/relays.rs	relays_origin	function	private	4	
+sym	crates/pass-tree-nodes/src/relays.rs	report_different_declaration	function	private	2	
+sym	crates/pass-tree-nodes/src/relays.rs	report_no_operation	function	private	3	
+sym	crates/pass-tree-nodes/src/relays.rs	report_target	function	private	5	
+sym	crates/pass-tree-nodes/src/relays.rs	report_unknown	function	private	3	
+sym	crates/pass-tree-nodes/src/relays.rs	same_declaration	function	private	2	Two declarations are one when they differ by their origin only: a shared file read by both apis.
+sym	crates/pass-tree-nodes/src/relays.rs	stamped	function	private		A copied element: its origin in the other api, and `derivedFrom: relay.route` from the public operation.
+sym	crates/pass-tree-nodes/src/relays.rs	tree_nodes_join_relay_declarations	function	pub(crate)		Joins each copied format and paging style to this api's catalogue: absent, it is added; present, it is the same.
+sym	crates/pass-tree-nodes/src/relays.rs	tree_nodes_relay_shape	function	pub(crate)		The members of a relay route copied from the public operation: method, safety, path, params, input, success responses, paging, concurrenc...
+file	crates/pass-tree-nodes/src/responses.rs	The `responses` of an operation: the format and media it answers in, the declared or derived responses and their headers.
+sym	crates/pass-tree-nodes/src/responses.rs	BYPASSING_SHAPES	constant	private		The shapes that bypass the format: a download and a redirect.
+sym	crates/pass-tree-nodes/src/responses.rs	BodyMember	enum	private		The two members that name a response body schema.
+sym	crates/pass-tree-nodes/src/responses.rs	BodyMember.as_str	method	private		
+sym	crates/pass-tree-nodes/src/responses.rs	DEFAULT_STATUS	constant	private		The status of a success that writes none.
+sym	crates/pass-tree-nodes/src/responses.rs	ITEM_OPS	constant	private		The ops whose response is one item.
+sym	crates/pass-tree-nodes/src/responses.rs	NO_CONTENT	constant	private		
+sym	crates/pass-tree-nodes/src/responses.rs	REDIRECT_STATUSES	constant	private		
+sym	crates/pass-tree-nodes/src/responses.rs	RESPONSES_INSTEAD_OF	constant	private		The members a route writes `responses` instead of.
+sym	crates/pass-tree-nodes/src/responses.rs	TREE_NODES_PAGING_NONE	constant	pub(crate)		The paging value that names no style.
+sym	crates/pass-tree-nodes/src/responses.rs	batch_table	function	private	2	The id-keyed table of the owner's items (`batch.read`).
+sym	crates/pass-tree-nodes/src/responses.rs	body_response	function	private	3	A response whose body is written at `<owner>/<member>` (`output` or `item`).
+sym	crates/pass-tree-nodes/src/responses.rs	check_no_content_body	function	private		204 No Content carries no body (RFC 9110 section 15.3.5).
+sym	crates/pass-tree-nodes/src/responses.rs	check_responses_alone	function	private	2	`responses` is written instead of `output` (and of a list's `item`), never beside them.
+sym	crates/pass-tree-nodes/src/responses.rs	declared_responses	function	private	2	
+sym	crates/pass-tree-nodes/src/responses.rs	docs_of	function	private		The docs written on a response entry, absent when it writes none.
+sym	crates/pass-tree-nodes/src/responses.rs	empty_response	function	private		
+sym	crates/pass-tree-nodes/src/responses.rs	format_origin_of	function	private	2	A declared format's origin, else the core `bare`'s; a format declared nowhere is refused where it is named.
+sym	crates/pass-tree-nodes/src/responses.rs	list_shape	function	private	2	
+sym	crates/pass-tree-nodes/src/responses.rs	media_of	function	private		A format's success media: as its declaration writes it, else JSON, which the core `bare` format uses.
+sym	crates/pass-tree-nodes/src/responses.rs	op_responses	function	private	2	The `ops` table's default response: the op's own `item`, else the owner's, for list, get, create and update; no body for delete.
+sym	crates/pass-tree-nodes/src/responses.rs	op_status	function	private	2	
+sym	crates/pass-tree-nodes/src/responses.rs	output_status	function	private	2	`output` takes the op's status, or 200; a delete with a body answers 200.
+sym	crates/pass-tree-nodes/src/responses.rs	report_header_twice	function	private	2	
+sym	crates/pass-tree-nodes/src/responses.rs	report_no_item	function	private	2	
+sym	crates/pass-tree-nodes/src/responses.rs	report_redirect_body	function	private	2	
+sym	crates/pass-tree-nodes/src/responses.rs	response_headers	function	private		Each header name once, in any case (RFC 9110 section 5.1).
+sym	crates/pass-tree-nodes/src/responses.rs	tree_nodes_format	function	pub(crate)		The wire format of an operation: the nearest `format`, else `conventions.format`.
+sym	crates/pass-tree-nodes/src/responses.rs	tree_nodes_is_list	function	pub(crate)		Whether a route is a list: the list op, or a route that sets `item` instead of `output`.
+sym	crates/pass-tree-nodes/src/responses.rs	tree_nodes_responses	function	pub(crate)		The responses a route declares, sorted by status; each but a download or a redirect records that its shape travels in the operation's for...
+sym	crates/pass-tree-nodes/src/responses.rs	written_response	function	private	2	One entry of `responses`: its body, headers and docs; a redirect status with no body.
+file	crates/pass-tree-nodes/src/settings.rs	The api settings: conventions, lint rules and allows, packs and services, written to the output.
+sym	crates/pass-tree-nodes/src/settings.rs	ALLOWING_CATALOGUES	constant	private		The catalogues whose entries take `lint.allow`; an allow there holds for the entry only.
+sym	crates/pass-tree-nodes/src/settings.rs	AddAllows	typedef	private		Adds the allows an owner writes at a pointer.
+sym	crates/pass-tree-nodes/src/settings.rs	AllowOwner	enum	private		Whether an allow is written on a tree node, which makes it hold for the subtree, or on a catalogue entry.
+sym	crates/pass-tree-nodes/src/settings.rs	LINT_SEVERITIES	constant	private		
+sym	crates/pass-tree-nodes/src/settings.rs	NESTED_SCHEMAS	constant	private		
+sym	crates/pass-tree-nodes/src/settings.rs	NESTED_SCHEMA_LISTS	constant	private		
+sym	crates/pass-tree-nodes/src/settings.rs	NESTED_SCHEMA_MAPS	constant	private		
+sym	crates/pass-tree-nodes/src/settings.rs	NODE_ONLY_RULE	constant	private		The one rule an allow holds for its node only.
+sym	crates/pass-tree-nodes/src/settings.rs	PACK_LAYER_PREFIX	constant	private		The layer prefix of a pack.
+sym	crates/pass-tree-nodes/src/settings.rs	ROUTE_FIELDS_MAPS	constant	private		
+sym	crates/pass-tree-nodes/src/settings.rs	ROUTE_SCHEMA_POSITIONS	constant	private		The schema positions of a node: an inline schema there holds its own allows.
+sym	crates/pass-tree-nodes/src/settings.rs	add_fields_map_allows	function	private	3	
+sym	crates/pass-tree-nodes/src/settings.rs	add_inline_schema_allows	function	private	3	A schema name holds no allow of its own; its declaration does.
+sym	crates/pass-tree-nodes/src/settings.rs	add_nested_allows	function	private	3	The allows below a schema: on each property, list item, variant and member, at any depth (ADR 0003).
+sym	crates/pass-tree-nodes/src/settings.rs	add_route_position_allows	function	private	2	
+sym	crates/pass-tree-nodes/src/settings.rs	lint_allows	function	private	2	Every `lint.allow`: on a tree node (reaching the nodes below it, except the subtree-exception rule), then on a catalogue entry, on a prop...
+sym	crates/pass-tree-nodes/src/settings.rs	lint_rules	function	private	2	
+sym	crates/pass-tree-nodes/src/settings.rs	packs_of	function	private	2	The pack layers in application order (the loader's layer order), each with its manifest's name and version.
+sym	crates/pass-tree-nodes/src/settings.rs	tree_nodes_api_settings	function	pub(crate)		Writes `conventions`, `lint`, `packs` and `services` to the output.
+sym	crates/pass-tree-nodes/src/settings.rs	write_conventions	function	private	2	Written conventions only, keyed by leaf: a core default, or a default read from another key (`batch.bodyLimit` from `bodyLimit`), is no w...
+sym	crates/pass-tree-nodes/src/settings.rs	write_services	function	private	2	
+file	crates/pass-tree-nodes/src/templates.rs	The templates of formats and paging styles: the slots each place allows, read by the shared template reader.
+sym	crates/pass-tree-nodes/src/templates.rs	EACH_SLOTS	constant	private		The slots an `each` template adds for its element.
+sym	crates/pass-tree-nodes/src/templates.rs	PAGING	constant	private		
+sym	crates/pass-tree-nodes/src/templates.rs	PAGING_BODY_SLOTS	constant	private	2	A style's whole page body may write `$meta`, the format's meta fields; its meta members may not.
+sym	crates/pass-tree-nodes/src/templates.rs	PLACE_NAMES	constant	private		How a message names the place.
+sym	crates/pass-tree-nodes/src/templates.rs	SLOTS_BY_PLACE	constant	private		The slots each place allows.
+sym	crates/pass-tree-nodes/src/templates.rs	SLOT_KINDS	constant	private		The kind of each slot that is not a plain value.
+sym	crates/pass-tree-nodes/src/templates.rs	TREE_NODES_RESPONSE_ROLES	constant	pub(crate)		The response roles of a paging style, each a slot of its templates.
+sym	crates/pass-tree-nodes/src/templates.rs	TreeNodesTemplatePlace	enum	pub(crate)		Where a template is written, which sets the slots it may use.
+sym	crates/pass-tree-nodes/src/templates.rs	TreeNodesTemplateSite	struct	pub(crate)		Where a template is read and who it belongs to, for its diagnostics.
+sym	crates/pass-tree-nodes/src/templates.rs	place_entry	function	private		
+sym	crates/pass-tree-nodes/src/templates.rs	slots_of	function	private		
+sym	crates/pass-tree-nodes/src/templates.rs	template_rule_of	function	private		The rule a template fault is reported under.
+sym	crates/pass-tree-nodes/src/templates.rs	tree_nodes_template	function	pub(crate)		The template written at `pointer`, `None` when it is refused (each fault reported where it is written).
+file	crates/pass-tree-nodes/src/tests.rs	Unit tests of the ported functions the converted fixtures never reach, and of the JavaScript behaviours they depend on (regex edges, key ...
+sym	crates/pass-tree-nodes/src/tests.rs	FILE	constant	private		
+sym	crates/pass-tree-nodes/src/tests.rs	OPAQUE_LIST	constant	private		
+sym	crates/pass-tree-nodes/src/tests.rs	OUTPUT_TYPE_USE	constant	private		
+sym	crates/pass-tree-nodes/src/tests.rs	internal_fault_message	function	private		
+sym	crates/pass-tree-nodes/src/tests.rs	type_use	function	private		
+file	crates/pass-tree-nodes/src/writes.rs	Who owns an operation and the concurrency token it carries, inherited from its resource.
+sym	crates/pass-tree-nodes/src/writes.rs	INHERIT	constant	private		The value of `concurrency` that inherits the resource's.
+sym	crates/pass-tree-nodes/src/writes.rs	LINE_TERMINATORS	constant	private		The characters a regular expression `.` does not match.
+sym	crates/pass-tree-nodes/src/writes.rs	MEMBER_SCOPE	constant	private		The ops that inherit the resource's concurrency.
+sym	crates/pass-tree-nodes/src/writes.rs	OWNER_CALLER	constant	private		
+sym	crates/pass-tree-nodes/src/writes.rs	VERSIONED_OPS	constant	private		
+sym	crates/pass-tree-nodes/src/writes.rs	VersionPlace	enum	private		Where the concurrency version is carried.
+sym	crates/pass-tree-nodes/src/writes.rs	VersionPlace.as_str	method	private		
+sym	crates/pass-tree-nodes/src/writes.rs	VersionPlace.value_source_in	method	private		
+sym	crates/pass-tree-nodes/src/writes.rs	VersionSource	struct	private		The place and name a concurrency version is read from.
+sym	crates/pass-tree-nodes/src/writes.rs	check_declaration	function	private		A caller-owned record has no version.
+sym	crates/pass-tree-nodes/src/writes.rs	check_not_restated	function	private	2	The compiler adds the version parameter, so an input or a parameter declaring it is an error, located at the field that declares it.
+sym	crates/pass-tree-nodes/src/writes.rs	check_owner_alone	function	private	2	
+sym	crates/pass-tree-nodes/src/writes.rs	on_member_scope	function	private	2	A collection's member routes take its version; a single's routes are its own members.
+sym	crates/pass-tree-nodes/src/writes.rs	origin_of	function	private		
+sym	crates/pass-tree-nodes/src/writes.rs	parse_source	function	private	2	A concurrency source is `body.<name>`, `query.<name>` or `header.<name>`.
+sym	crates/pass-tree-nodes/src/writes.rs	report_nothing_to_inherit	function	private	3	
+sym	crates/pass-tree-nodes/src/writes.rs	resource_node_of	function	private		The collection or single an operation writes: the owner of its op, else its nearest one.
+sym	crates/pass-tree-nodes/src/writes.rs	restating_origin	function	private	2	
+sym	crates/pass-tree-nodes/src/writes.rs	tree_nodes_concurrency	function	pub(crate)		The version an operation compares: its resource's `concurrency`, for an `update` or `delete` op, and for a member route with `concurrency...
+sym	crates/pass-tree-nodes/src/writes.rs	tree_nodes_owner	function	pub(crate)		`owner: caller`, written on the collection or single the operation belongs to.

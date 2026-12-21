@@ -1,0 +1,115 @@
+dir	scripts/bench/project/baselines/validators		
+file	scripts/bench/project/baselines/validators/ajv.mts	The baseline's request schemas written once with Ajv, with the contract's rules: unknown query and body keys refused, no coercion, the sa...
+sym	scripts/bench/project/baselines/validators/ajv.mts	LIST_LIMIT_MAX	constant	private		
+sym	scripts/bench/project/baselines/validators/ajv.mts	PARTS	constant	private		
+sym	scripts/bench/project/baselines/validators/ajv.mts	Part	alias	private		
+sym	scripts/bench/project/baselines/validators/ajv.mts	TITLE_MAX	constant	private		
+sym	scripts/bench/project/baselines/validators/ajv.mts	UUID	constant	private		
+sym	scripts/bench/project/baselines/validators/ajv.mts	channelPath	constant	private		
+sym	scripts/bench/project/baselines/validators/ajv.mts	messagesOf	function	private		
+sym	scripts/bench/project/baselines/validators/ajv.mts	noQuery	constant	private		
+sym	scripts/bench/project/baselines/validators/ajv.mts	requestAjv	constant	private		
+sym	scripts/bench/project/baselines/validators/ajv.mts	requestSchemas	constant	private		
+sym	scripts/bench/project/baselines/validators/ajv.mts	responseAjv	constant	private		A response is checked on a copy, from which Ajv removes every undeclared key: the declared shape the generated runtime's projection keeps.
+sym	scripts/bench/project/baselines/validators/ajv.mts	responseSchemas	constant	private		The success body of each route that answers one.
+sym	scripts/bench/project/baselines/validators/ajv.mts	responseValidators	constant	private		
+sym	scripts/bench/project/baselines/validators/ajv.mts	strictObject	function	private		
+sym	scripts/bench/project/baselines/validators/ajv.mts	task	constant	private		
+sym	scripts/bench/project/baselines/validators/ajv.mts	taskPath	constant	private		
+sym	scripts/bench/project/baselines/validators/ajv.mts	title	constant	private		
+sym	scripts/bench/project/baselines/validators/ajv.mts	uuid	constant	private		
+sym	scripts/bench/project/baselines/validators/ajv.mts	validateRouteInput	function	export		The issues of a request's path, query and body against the route's schemas; none when it is valid.
+sym	scripts/bench/project/baselines/validators/ajv.mts	validateRouteOutput	function	export		The success body of a route checked against its response schema and cut to the declared shape.
+sym	scripts/bench/project/baselines/validators/ajv.mts	validators	constant	private		
+file	scripts/bench/project/baselines/validators/class-validator.mts	The baseline's request schemas written once as class-validator classes, run through NestJS's `ValidationPipe` set strict (unknown propert...
+sym	scripts/bench/project/baselines/validators/class-validator.mts	ChannelPath	class	private		
+sym	scripts/bench/project/baselines/validators/class-validator.mts	ChannelResponse	class	private		
+sym	scripts/bench/project/baselines/validators/class-validator.mts	CreateTaskBody	class	private		
+sym	scripts/bench/project/baselines/validators/class-validator.mts	HealthResponse	class	private		
+sym	scripts/bench/project/baselines/validators/class-validator.mts	LIST_LIMIT_MAX	constant	private		
+sym	scripts/bench/project/baselines/validators/class-validator.mts	ListTasksQuery	class	private		
+sym	scripts/bench/project/baselines/validators/class-validator.mts	Metatype	alias	private		
+sym	scripts/bench/project/baselines/validators/class-validator.mts	NoQuery	class	private		
+sym	scripts/bench/project/baselines/validators/class-validator.mts	PARTS	constant	private		
+sym	scripts/bench/project/baselines/validators/class-validator.mts	PIPE_TYPES	constant	private		
+sym	scripts/bench/project/baselines/validators/class-validator.mts	Part	alias	private		
+sym	scripts/bench/project/baselines/validators/class-validator.mts	PaymentEventBody	class	private		
+sym	scripts/bench/project/baselines/validators/class-validator.mts	PipeType	alias	private		
+sym	scripts/bench/project/baselines/validators/class-validator.mts	ResponseShape	alias	private		
+sym	scripts/bench/project/baselines/validators/class-validator.mts	SORT_KEYS	constant	private		
+sym	scripts/bench/project/baselines/validators/class-validator.mts	STATES	constant	private		
+sym	scripts/bench/project/baselines/validators/class-validator.mts	TITLE_MAX	constant	private		
+sym	scripts/bench/project/baselines/validators/class-validator.mts	TaskPath	class	private		
+sym	scripts/bench/project/baselines/validators/class-validator.mts	TaskResponse	class	private		
+sym	scripts/bench/project/baselines/validators/class-validator.mts	UUID	constant	private		
+sym	scripts/bench/project/baselines/validators/class-validator.mts	UpdateTaskBody	class	private		
+sym	scripts/bench/project/baselines/validators/class-validator.mts	classes	constant	private	2	
+sym	scripts/bench/project/baselines/validators/class-validator.mts	partIssues	function	private	2	
+sym	scripts/bench/project/baselines/validators/class-validator.mts	pipe	constant	private		
+sym	scripts/bench/project/baselines/validators/class-validator.mts	responsePipe	constant	private		Transforms to class instances so that `whitelist` drops the members the contract does not declare, as the generated runtime's projection ...
+sym	scripts/bench/project/baselines/validators/class-validator.mts	responseShapes	constant	private		
+sym	scripts/bench/project/baselines/validators/class-validator.mts	validateRouteInput	function	export		The issues of a request's path, query and body against the route's classes; none when it is valid.
+sym	scripts/bench/project/baselines/validators/class-validator.mts	validateRouteOutput	function	export		The success body of a route checked against its response classes and cut to the declared shape.
+file	scripts/bench/project/baselines/validators/response-facts.mts	What the three validator files share about the responses: the answer of a response check and the contract's date-time and name bounds.
+sym	scripts/bench/project/baselines/validators/response-facts.mts	DATE_TIME	constant	export		
+sym	scripts/bench/project/baselines/validators/response-facts.mts	NAME_MAX	constant	export		
+sym	scripts/bench/project/baselines/validators/response-facts.mts	RouteOutput	interface	export		What the three validator files share about the responses: the answer of a response check and the contract's date-time and name bounds.
+file	scripts/bench/project/baselines/validators/vinejs.mts	The baseline's request schemas written once with VineJS, with the contract's rules: unknown query and body keys refused (VineJS drops the...
+sym	scripts/bench/project/baselines/validators/vinejs.mts	LIST_LIMIT_MAX	constant	private		
+sym	scripts/bench/project/baselines/validators/vinejs.mts	PARTS	constant	private		
+sym	scripts/bench/project/baselines/validators/vinejs.mts	Part	alias	private		
+sym	scripts/bench/project/baselines/validators/vinejs.mts	STATES	constant	private		
+sym	scripts/bench/project/baselines/validators/vinejs.mts	TITLE_MAX	constant	private		
+sym	scripts/bench/project/baselines/validators/vinejs.mts	UUID	constant	private		
+sym	scripts/bench/project/baselines/validators/vinejs.mts	channelPath	constant	private		
+sym	scripts/bench/project/baselines/validators/vinejs.mts	effort	constant	private		
+sym	scripts/bench/project/baselines/validators/vinejs.mts	isSchema	function	private		VineJS's own types do not take an optional schema where a schema is expected once `exactOptionalPropertyTypes` is on, although it is one:...
+sym	scripts/bench/project/baselines/validators/vinejs.mts	messagesOf	function	private		
+sym	scripts/bench/project/baselines/validators/vinejs.mts	noQuery	constant	private		
+sym	scripts/bench/project/baselines/validators/vinejs.mts	optional	constant	private	2	
+sym	scripts/bench/project/baselines/validators/vinejs.mts	requestSchemas	constant	private		
+sym	scripts/bench/project/baselines/validators/vinejs.mts	responseSchemas	constant	private		The success body of each route that answers one; VineJS drops the keys the contract does not declare, as the generated runtime's projecti...
+sym	scripts/bench/project/baselines/validators/vinejs.mts	responseValidators	constant	private		
+sym	scripts/bench/project/baselines/validators/vinejs.mts	schemaOf	function	private		
+sym	scripts/bench/project/baselines/validators/vinejs.mts	strictObject	function	private		An object that reports every key it does not declare, which VineJS otherwise drops silently, and every opaque member listed as required t...
+sym	scripts/bench/project/baselines/validators/vinejs.mts	task	constant	private		
+sym	scripts/bench/project/baselines/validators/vinejs.mts	taskPath	constant	private		
+sym	scripts/bench/project/baselines/validators/vinejs.mts	title	constant	private		
+sym	scripts/bench/project/baselines/validators/vinejs.mts	uuid	constant	private		
+sym	scripts/bench/project/baselines/validators/vinejs.mts	validateRouteInput	function	export		The issues of a request's path, query and body against the route's schemas; none when it is valid.
+sym	scripts/bench/project/baselines/validators/vinejs.mts	validateRouteOutput	function	export		The success body of a route checked against its response schema and cut to the declared shape.
+sym	scripts/bench/project/baselines/validators/vinejs.mts	validators	constant	private		
+sym	scripts/bench/project/baselines/validators/vinejs.mts	vine	constant	private	3	
+file	scripts/bench/project/baselines/validators/yup.mts	The baseline's request schemas written once with yup, with the contract's rules: unknown query and body keys refused, no coercion (strict...
+sym	scripts/bench/project/baselines/validators/yup.mts	LIST_LIMIT_MAX	constant	private		
+sym	scripts/bench/project/baselines/validators/yup.mts	PARTS	constant	private		
+sym	scripts/bench/project/baselines/validators/yup.mts	Part	alias	private		
+sym	scripts/bench/project/baselines/validators/yup.mts	TITLE_MAX	constant	private		
+sym	scripts/bench/project/baselines/validators/yup.mts	UUID	constant	private		
+sym	scripts/bench/project/baselines/validators/yup.mts	channelPath	constant	private		
+sym	scripts/bench/project/baselines/validators/yup.mts	noQuery	constant	private		
+sym	scripts/bench/project/baselines/validators/yup.mts	partIssues	function	private	2	
+sym	scripts/bench/project/baselines/validators/yup.mts	responseSchemas	constant	private		The success body of each route that answers one; `stripUnknown` drops the keys the contract does not declare, as the generated runtime's ...
+sym	scripts/bench/project/baselines/validators/yup.mts	schemas	constant	private	2	
+sym	scripts/bench/project/baselines/validators/yup.mts	task	constant	private		
+sym	scripts/bench/project/baselines/validators/yup.mts	taskPath	constant	private		
+sym	scripts/bench/project/baselines/validators/yup.mts	title	constant	private		
+sym	scripts/bench/project/baselines/validators/yup.mts	uuid	constant	private		
+sym	scripts/bench/project/baselines/validators/yup.mts	validateRouteInput	function	export		The issues of a request's path, query and body against the route's schemas; none when it is valid.
+sym	scripts/bench/project/baselines/validators/yup.mts	validateRouteOutput	function	export		The success body of a route checked against its response schema and cut to the declared shape.
+file	scripts/bench/project/baselines/validators/zod.mts	The baseline's request schemas written once with zod, with the contract's rules: unknown query and body keys refused, no coercion, the sa...
+sym	scripts/bench/project/baselines/validators/zod.mts	LIST_LIMIT_MAX	constant	private		
+sym	scripts/bench/project/baselines/validators/zod.mts	PARTS	constant	private		
+sym	scripts/bench/project/baselines/validators/zod.mts	Part	alias	private		
+sym	scripts/bench/project/baselines/validators/zod.mts	TITLE_MAX	constant	private		
+sym	scripts/bench/project/baselines/validators/zod.mts	UUID	constant	private		
+sym	scripts/bench/project/baselines/validators/zod.mts	channelPath	constant	private		
+sym	scripts/bench/project/baselines/validators/zod.mts	noQuery	constant	private		
+sym	scripts/bench/project/baselines/validators/zod.mts	responseSchemas	constant	private		The success body of each route that answers one; a plain `z.object` drops the keys the contract does not declare, as the generated runtim...
+sym	scripts/bench/project/baselines/validators/zod.mts	schemas	constant	private	2	
+sym	scripts/bench/project/baselines/validators/zod.mts	task	constant	private		
+sym	scripts/bench/project/baselines/validators/zod.mts	taskPath	constant	private		
+sym	scripts/bench/project/baselines/validators/zod.mts	title	constant	private		
+sym	scripts/bench/project/baselines/validators/zod.mts	uuid	constant	private		
+sym	scripts/bench/project/baselines/validators/zod.mts	validateRouteInput	function	export		The issues of a request's path, query and body against the route's schemas; none when it is valid.
+sym	scripts/bench/project/baselines/validators/zod.mts	validateRouteOutput	function	export		The success body of a route checked against its response schema and cut to the declared shape.

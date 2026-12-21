@@ -1,0 +1,198 @@
+dir	crates/pass-access-identity/src		The `access.identity` half (ADR 0006 section 2), ported f...
+file	crates/pass-access-identity/src/access.rs	Who may call each operation (ADR 0002 sections 5 and 9, ADR 0004 section 7): `identity` and `access` are inherited separately, the neares...
+sym	crates/pass-access-identity/src/access.rs	AccessIdentityBuilt	struct	pub(crate)		The catalogues this half built, for the per-operation members.
+sym	crates/pass-access-identity/src/access.rs	AccessIdentityResolved	struct	pub(crate)		An operation's access, with the identity it runs under (none on a public route).
+sym	crates/pass-access-identity/src/access.rs	AccessIdentityRoute	struct	pub(crate)		An operation with the tree node it was written from.
+sym	crates/pass-access-identity/src/access.rs	AccessIdentityScope	struct	pub(crate)		What the per-operation members read besides the operation.
+sym	crates/pass-access-identity/src/access.rs	CredentialAccess	enum	pub(crate)		Which extra scheme list a credential access reads.
+sym	crates/pass-access-identity/src/access.rs	IdentitySource	struct	private		
+sym	crates/pass-access-identity/src/access.rs	OptionalWritten	struct	private		
+sym	crates/pass-access-identity/src/access.rs	PublicWritten	struct	private		
+sym	crates/pass-access-identity/src/access.rs	access_identity_access	function	pub(crate)		The access of a route; `None` when refused, with the error reported.
+sym	crates/pass-access-identity/src/access.rs	access_identity_access_schemes	function	pub(crate)		The access an access reads schemes from; `None` on a public access.
+sym	crates/pass-access-identity/src/access.rs	access_identity_caller_kinds	function	pub(crate)		The caller kinds an access admits (ADR 0004 section 7), sorted.
+sym	crates/pass-access-identity/src/access.rs	access_identity_id	function	pub(crate)		The id of an identity of the catalogue.
+sym	crates/pass-access-identity/src/access.rs	access_identity_origin_of	function	pub(crate)		Where an identity of the catalogue is declared.
+sym	crates/pass-access-identity/src/access.rs	access_identity_principal_of	function	pub(crate)		The principal of an identity of the catalogue.
+sym	crates/pass-access-identity/src/access.rs	credential_schemes	function	private	3	ADR 0002 section 9: the schemes of the route's direction, and `optionalRead` on an optional read only, so adding a read scheme never wide...
+sym	crates/pass-access-identity/src/access.rs	identity_of	function	private		The identity a source names; `None` when it is refused (reported here, or with the identity itself).
+sym	crates/pass-access-identity/src/access.rs	identity_source	function	private	2	
+sym	crates/pass-access-identity/src/access.rs	is_below	function	private	2	Whether `node` sits strictly below `ancestor`: the identity set there makes the identity required again.
+sym	crates/pass-access-identity/src/access.rs	optional_access	function	private	2	
+sym	crates/pass-access-identity/src/access.rs	public_access	function	private	2	
+sym	crates/pass-access-identity/src/access.rs	refused_credential	function	private	2	The authoring schema writes `onRefused` as `anonymous` (the default) or `reject`.
+sym	crates/pass-access-identity/src/access.rs	required_access	function	private	2	
+sym	crates/pass-access-identity/src/access.rs	service_public_routes_allowed	function	private		`conventions.service.allowPublic`: a service api that lets a route be public or optional-auth.
+sym	crates/pass-access-identity/src/access.rs	written_access	function	private	2	
+file	crates/pass-access-identity/src/bindings.rs	Principal requirements and bindings of an operation (ADR 0002 section 9): the union of `principal.requires`, each field held by the princ...
+sym	crates/pass-access-identity/src/bindings.rs	Reader	struct	pub(crate)		Who reads a principal field, for the messages: `'principal.requires' names`, `binding '<key>' reads`.
+sym	crates/pass-access-identity/src/bindings.rs	ReaderVerb	enum	pub(crate)	2	The verb of a [`Reader`].
+sym	crates/pass-access-identity/src/bindings.rs	ReaderVerb.as_str	method	pub(crate)		
+sym	crates/pass-access-identity/src/bindings.rs	access_identity_bindings	function	pub(crate)		The bindings of the route, sorted by source; a binding with an error is reported and left out.
+sym	crates/pass-access-identity/src/bindings.rs	access_identity_principal_requires	function	pub(crate)		The fields the principal must hold on the route; a field it does not hold is reported and left out.
+sym	crates/pass-access-identity/src/bindings.rs	binding_source_found	function	private	2	A binding's source on the route: a path placeholder, a declared query field, or a field of the body input.
+sym	crates/pass-access-identity/src/bindings.rs	body_has_field	function	private	2	
+sym	crates/pass-access-identity/src/bindings.rs	by_source	function	private	2	Strings compare by UTF-16 code unit, as `<` does.
+sym	crates/pass-access-identity/src/bindings.rs	principal_holds	function	private	3	The messages name the identity, never the route, so a setting reaching many routes is reported once.
+sym	crates/pass-access-identity/src/bindings.rs	report_conflict	function	private	2	
+sym	crates/pass-access-identity/src/bindings.rs	requirement_pointer	function	private	2	The pointer of a written requirement: the first item naming the field on the node that set it.
+sym	crates/pass-access-identity/src/bindings.rs	source_text	function	private		A source as text: `path.workspaceId`, or the location alone when it has no name.
+file	crates/pass-access-identity/src/csrf.rs	The CSRF decision of an operation (ADR 0002 section 9, ADR 0006 section 5 `csrf.cookieWrite`): derived on a non-safe operation whose writ...
+sym	crates/pass-access-identity/src/csrf.rs	access_identity_csrf	function	pub(crate)		The `csrf` member of an operation; `None` when it has none, or when refused with the error reported.
+sym	crates/pass-access-identity/src/csrf.rs	derived_csrf	function	private	2	
+file	crates/pass-access-identity/src/headers.rs	The `headers` catalogue (FR-28, ADR 0002 section 9): identity header declarations by semantic, `name` and `in` for every semantic but `ve...
+sym	crates/pass-access-identity/src/headers.rs	AccessIdentityHeader	struct	pub(crate)		A header declaration with what its uses need: whether a schema is written and the direction it is read in.
+sym	crates/pass-access-identity/src/headers.rs	HeaderSideMembers	struct	pub(crate)		The members a header declaration takes from its written sides.
+sym	crates/pass-access-identity/src/headers.rs	HeaderSides	struct	pub(crate)		The sides of a header declaration as written, and the members it lacks.
+sym	crates/pass-access-identity/src/headers.rs	access_identity_actor_surface_refusal	function	pub(crate)	2	The refusal of an actorSurface header schema that is no enum (ADR 0002 section 9: a strict enum).
+sym	crates/pass-access-identity/src/headers.rs	access_identity_headers	function	pub(crate)		The identity headers of the api, by id, in written order; a declaration with an error is left out.
+sym	crates/pass-access-identity/src/headers.rs	header_of	function	private	2	
+sym	crates/pass-access-identity/src/headers.rs	named_sides	function	private	2	
+sym	crates/pass-access-identity/src/headers.rs	version_token_sides	function	private	2	
+file	crates/pass-access-identity/src/identities.rs	The `identities` catalogue (ADR 0002 section 9, ADR 0013): credential identities with their read, write and optional-read schemes, signed...
+sym	crates/pass-access-identity/src/identities.rs	AccessIdentityCatalogues	struct	pub(crate)		What the identities read besides the raw tree: the scheme kinds as written and the built header catalogue.
+sym	crates/pass-access-identity/src/identities.rs	CREDENTIAL_LISTS	constant	pub(crate)		The scheme lists of a credential identity, in the order they are read.
+sym	crates/pass-access-identity/src/identities.rs	DEFAULT_HEADER_USE_FOR	constant	pub(crate)		ADR 0002 section 11: `all` is the default of an identity header's `for`.
+sym	crates/pass-access-identity/src/identities.rs	IdentityEntry	struct	pub(crate)		One written identity and what its checks read.
+sym	crates/pass-access-identity/src/identities.rs	KindMembers	enum	private		What the kind of an identity adds to the members every identity has.
+sym	crates/pass-access-identity/src/identities.rs	SignedMembers	struct	pub(crate)		The members a signed identity takes from its raw form.
+sym	crates/pass-access-identity/src/identities.rs	VersionTokenMembers	struct	pub(crate)		The members a header use takes from a `versionToken` declaration.
+sym	crates/pass-access-identity/src/identities.rs	access_identity_identities	function	pub(crate)		The identities of the api, by id, in written order; an identity with an error is left out.
+sym	crates/pass-access-identity/src/identities.rs	check_credential_scheme	function	private	2	
+sym	crates/pass-access-identity/src/identities.rs	credential_members	function	pub(crate)	2	
+sym	crates/pass-access-identity/src/identities.rs	docs_of	function	private	2	
+sym	crates/pass-access-identity/src/identities.rs	header_use	function	private	2	
+sym	crates/pass-access-identity/src/identities.rs	header_uses	function	private	2	
+sym	crates/pass-access-identity/src/identities.rs	identity_of	function	private	2	
+sym	crates/pass-access-identity/src/identities.rs	keys_policy	function	private	2	The authoring schema writes exactly one of `ignore` and `keep`, each with its reason.
+sym	crates/pass-access-identity/src/identities.rs	report_repeated_scheme	function	private	2	Neither the authoring nor the IR schema sets `uniqueItems` on a scheme list.
+sym	crates/pass-access-identity/src/identities.rs	signed_members	function	private	2	
+sym	crates/pass-access-identity/src/identities.rs	use_schema	function	private	2	ADR 0002 section 9: a use sets `schema` only when the declaration has none; an actorSurface needs one.
+sym	crates/pass-access-identity/src/identities.rs	version_token_members	function	private	2	ADR 0002 section 9: a versionToken use names the principal field it carries (`from`) and the code answered to a stale request header (`st...
+file	crates/pass-access-identity/src/lib.rs	The `access.identity` half (ADR 0006 section 2), ported from `packages/core/compiler/src/passes/access/identity`.
+sym	crates/pass-access-identity/src/lib.rs	RULE_IDS	constant	pub		Every rule id the half reports, read by the oracle's rule id registry.
+sym	crates/pass-access-identity/src/lib.rs	access	module	private	3	
+sym	crates/pass-access-identity/src/lib.rs	bindings	module	private		
+sym	crates/pass-access-identity/src/lib.rs	csrf	module	private		
+sym	crates/pass-access-identity/src/lib.rs	headers	module	private		
+sym	crates/pass-access-identity/src/lib.rs	identities	module	private		
+sym	crates/pass-access-identity/src/lib.rs	operations	module	private		
+sym	crates/pass-access-identity/src/lib.rs	params	module	private		
+sym	crates/pass-access-identity/src/lib.rs	pass	module	private		
+sym	crates/pass-access-identity/src/lib.rs	principal	module	private		
+sym	crates/pass-access-identity/src/lib.rs	read	module	private		
+sym	crates/pass-access-identity/src/lib.rs	report	module	private		
+sym	crates/pass-access-identity/src/lib.rs	run	function	pub		Runs `access.identity` over the draft, reading schemas through the service `tree.schemas` built.
+sym	crates/pass-access-identity/src/lib.rs	schema_use	module	private		
+sym	crates/pass-access-identity/src/lib.rs	schemes	module	private		
+sym	crates/pass-access-identity/src/lib.rs	service	module	private		
+sym	crates/pass-access-identity/src/lib.rs	signed	module	private		
+sym	crates/pass-access-identity/src/lib.rs	source	module	private		
+file	crates/pass-access-identity/src/operations.rs	The per-operation members of the half (ADR 0004 section 7): each operation tree.nodes wrote, matched back to the tree node it was written...
+sym	crates/pass-access-identity/src/operations.rs	ACCESS_IDENTITY_OPERATION_NODE_KINDS	constant	pub(crate)		The node kinds tree.nodes writes an operation for: a route, a relay route, an `ops` entry.
+sym	crates/pass-access-identity/src/operations.rs	AccessIdentityWrittenOperations	typedef	pub(crate)		What the per-operation members of every operation of the draft are: one entry each, in draft order, or `None` for a route whose access wa...
+sym	crates/pass-access-identity/src/operations.rs	access_identity_operations	function	pub(crate)		Writes the per-operation members of every operation of the draft.
+sym	crates/pass-access-identity/src/operations.rs	operation_nodes	function	private	2	
+sym	crates/pass-access-identity/src/operations.rs	origin_key	function	private		
+sym	crates/pass-access-identity/src/operations.rs	route_of	function	private	2	tree.nodes writes each operation with its node's origin, an id, and `safe` beside its method, a relay route's copied from the operation i...
+sym	crates/pass-access-identity/src/operations.rs	write_input_facts	function	private	2	The facts the input receives: `unknownKeys` only on a `ref` input, the one use carrying it.
+sym	crates/pass-access-identity/src/operations.rs	write_operation	function	private	2	
+file	crates/pass-access-identity/src/params.rs	The parameters a route declares, as access reads them: a binding's or a signature key's source among them, and a query scheme's parameter...
+sym	crates/pass-access-identity/src/params.rs	AccessIdentityParameterLocation	enum	pub(crate)		Where a route declares parameters.
+sym	crates/pass-access-identity/src/params.rs	access_identity_check_query_schemes	function	pub(crate)		Reports a declared query field named as a query scheme's parameter the route accepts.
+sym	crates/pass-access-identity/src/params.rs	access_identity_is_parameter_location	function	pub(crate)		The location a value source's location names, when a route declares parameters there.
+sym	crates/pass-access-identity/src/params.rs	access_identity_route_has_parameter	function	pub(crate)		Whether the operation declares the parameter; header names compare without case (RFC 9110).
+file	crates/pass-access-identity/src/pass.rs	The run of the half (ADR 0006 sections 2 and 3): the `schemes`, `headers` and `identities` catalogues, who may call each operation and th...
+sym	crates/pass-access-identity/src/pass.rs	access_identity_pass_run	function	pub(crate)		Runs the half over the draft.
+file	crates/pass-access-identity/src/principal.rs	The principal of an identity (ADR 0002 section 9): one schema, or one per credential variant, each a named schema (ADR 0004: a `SchemaRef...
+sym	crates/pass-access-identity/src/principal.rs	AccessIdentityFieldFault	enum	pub(crate)		Where a dotted field lookup that does not find the field ends: the field is missing, or a step is no object schema (a map or a union).
+sym	crates/pass-access-identity/src/principal.rs	AccessIdentityPrincipalResult	enum	pub(crate)		A principal resolved, or refused with an error reported.
+sym	crates/pass-access-identity/src/principal.rs	access_identity_principal	function	pub(crate)		The principal of an identity from its raw `principal`, which the caller has found written.
+sym	crates/pass-access-identity/src/principal.rs	access_identity_principal_field	function	pub(crate)		Where the lookup of a dotted principal field (`profile.id`) fails, in the first variant that does not hold it; `None` when every variant ...
+sym	crates/pass-access-identity/src/principal.rs	access_identity_principal_field_refusal	function	pub(crate)		What a reader of a principal field is told when the principal does not hold it.
+sym	crates/pass-access-identity/src/principal.rs	access_identity_schema_field	function	pub(crate)		Where the lookup of the dotted field path in the schema `id` fails, `None` when it holds it, each step but the last a named object schema.
+sym	crates/pass-access-identity/src/principal.rs	principal_schema	function	private		The named schema a principal position names, or a reported refusal (`None`).
+sym	crates/pass-access-identity/src/principal.rs	schema_of	function	private		The schema of a schema id in the draft; tree.schemas wrote every schema a use names.
+sym	crates/pass-access-identity/src/principal.rs	variants_principal	function	private	2	
+file	crates/pass-access-identity/src/read.rs	Readers of the merged raw tree: they only narrow the JSON types, and a member the grammar leaves optional reads as `None` when absent.
+sym	crates/pass-access-identity/src/read.rs	access_identity_boolean	function	pub(crate)		A boolean member; `None` when absent or of another type.
+sym	crates/pass-access-identity/src/read.rs	access_identity_entries	function	pub(crate)		The entries of a mapping member whose values are mappings, in written order.
+sym	crates/pass-access-identity/src/read.rs	access_identity_is_object	function	pub(crate)		The value as an object; `None` for another type or an absent value.
+sym	crates/pass-access-identity/src/read.rs	access_identity_member	function	pub(crate)		An own member of a raw mapping; `None` when absent.
+sym	crates/pass-access-identity/src/read.rs	access_identity_object	function	pub(crate)		A mapping member; `None` when absent or of another type.
+sym	crates/pass-access-identity/src/read.rs	access_identity_string	function	pub(crate)		A string member; `None` when absent or of another type.
+sym	crates/pass-access-identity/src/read.rs	access_identity_strings	function	pub(crate)		A list of strings, copied; `None` when absent or not a list.
+file	crates/pass-access-identity/src/report.rs	The diagnostics of the half: rule `seampact/access/<rule>`, located at a pointer of the merged raw tree through the api's side table.
+sym	crates/pass-access-identity/src/report.rs	AccessIdentityOnceReporter	struct	pub(crate)		A reporter that reports a problem once: a setting written on a node reaches every route below it, so a problem that does not name the rou...
+sym	crates/pass-access-identity/src/report.rs	AccessIdentityOnceReporter.conventions	method	pub(crate)	3	
+sym	crates/pass-access-identity/src/report.rs	AccessIdentityOnceReporter.error	method	pub(crate)	6	Reports one error unless the same problem was reported before.
+sym	crates/pass-access-identity/src/report.rs	AccessIdentityOnceReporter.inherited	method	pub(crate)	3	
+sym	crates/pass-access-identity/src/report.rs	AccessIdentityOnceReporter.origin	method	pub(crate)	11	
+sym	crates/pass-access-identity/src/report.rs	AccessIdentityOnceReporter.raw	method	pub(crate)	7	
+sym	crates/pass-access-identity/src/report.rs	AccessIdentityProblem	struct	pub(crate)		What a check found, before it is located and reported.
+sym	crates/pass-access-identity/src/report.rs	AccessIdentityRefusal	struct	pub(crate)		The message and fix a refusal adds to a problem it is reported with.
+sym	crates/pass-access-identity/src/report.rs	AccessIdentityRelated	struct	pub(crate)		A second location of a problem.
+sym	crates/pass-access-identity/src/report.rs	AccessIdentityReporter	struct	pub(crate)		Reports the half's errors through its context, each located at its pointer, and carries the context's readers: the half reads nothing els...
+sym	crates/pass-access-identity/src/report.rs	AccessIdentityReporter.conventions	method	pub(crate)		
+sym	crates/pass-access-identity/src/report.rs	AccessIdentityReporter.error	method	pub(crate)	3	Reports one error.
+sym	crates/pass-access-identity/src/report.rs	AccessIdentityReporter.errors	method	pub(crate)	4	The number of errors reported so far.
+sym	crates/pass-access-identity/src/report.rs	AccessIdentityReporter.inherited	method	pub(crate)		
+sym	crates/pass-access-identity/src/report.rs	AccessIdentityReporter.locate	method	private		Every pointer reported is one the half read from the raw tree, so it always has an origin.
+sym	crates/pass-access-identity/src/report.rs	AccessIdentityReporter.origin	method	pub(crate)		
+sym	crates/pass-access-identity/src/report.rs	AccessIdentityReporter.raw	method	pub(crate)	4	
+sym	crates/pass-access-identity/src/report.rs	AccessIdentityRule	enum	pub(crate)		The rules this half reports, each `seampact/access/<rule>`.
+sym	crates/pass-access-identity/src/report.rs	AccessIdentityRule.as_str	method	pub(crate)		The rule as the diagnostic ids write it, after `seampact/access/`.
+sym	crates/pass-access-identity/src/report.rs	access_identity_once_reporter	function	pub(crate)		The once reporter over a reporter, counting from zero.
+sym	crates/pass-access-identity/src/report.rs	access_identity_reporter	function	pub(crate)		The reporter of one run, counting from zero.
+file	crates/pass-access-identity/src/schema_use.rs	The type use of a schema written in the raw tree, as the schema service answers it.
+sym	crates/pass-access-identity/src/schema_use.rs	access_identity_schema_use	function	pub(crate)		The type use of the schema written at `pointer`.
+file	crates/pass-access-identity/src/schemes.rs	The `schemes` catalogue (FR-27, ADR 0002 section 9, ADR 0013) in the tagged forms of ADR 0004 section 13, with the checks the authoring s...
+sym	crates/pass-access-identity/src/schemes.rs	MAX_SAFE_INTEGER	constant	private	2	`Number.MAX_SAFE_INTEGER`, the largest duration in milliseconds the IR holds exactly.
+sym	crates/pass-access-identity/src/schemes.rs	SIGNATURE_ALGORITHMS	constant	pub(crate)		ADR 0013: `hmac-sha256` is the one v1 MAC.
+sym	crates/pass-access-identity/src/schemes.rs	SchemeEntry	struct	pub(crate)		One written scheme and what its checks read.
+sym	crates/pass-access-identity/src/schemes.rs	SignatureKeyReading	enum	pub(crate)		What a signature scheme's `key` reads as: absent, refused (an empty mapping), or its tagged form.
+sym	crates/pass-access-identity/src/schemes.rs	TEMPLATE_MEMBERS	constant	pub(crate)		The members of a template signature.
+sym	crates/pass-access-identity/src/schemes.rs	access_identity_scheme_kinds	function	pub(crate)		Each written scheme's `kind`, also for a scheme left out of the catalogue for an error.
+sym	crates/pass-access-identity/src/schemes.rs	access_identity_schemes	function	pub(crate)		The schemes of the api, by id, in written order; a scheme with an error is left out.
+sym	crates/pass-access-identity/src/schemes.rs	application_signature	function	private	2	The authoring schema refuses the template members beside `verify: application`.
+sym	crates/pass-access-identity/src/schemes.rs	bearer_scheme	function	private	2	
+sym	crates/pass-access-identity/src/schemes.rs	check_algorithm	function	private	2	
+sym	crates/pass-access-identity/src/schemes.rs	check_encoding	function	private	2	
+sym	crates/pass-access-identity/src/schemes.rs	check_format	function	private	2	
+sym	crates/pass-access-identity/src/schemes.rs	check_name	function	private	2	The name is quoted as JSON so a control character in it shows instead of breaking the diagnostic's line.
+sym	crates/pass-access-identity/src/schemes.rs	check_payload	function	private	2	
+sym	crates/pass-access-identity/src/schemes.rs	cookie_scheme	function	private	2	
+sym	crates/pass-access-identity/src/schemes.rs	count_of	function	pub(crate)		
+sym	crates/pass-access-identity/src/schemes.rs	is_http_token	function	private		
+sym	crates/pass-access-identity/src/schemes.rs	is_http_token_character	function	private		An HTTP token (RFC 9110, RFC 6265), as the authoring `headerName` is: ASCII letters, digits and
+sym	crates/pass-access-identity/src/schemes.rs	is_pair_format	function	private		Comma-separated `name={placeholder}` pairs whose names are distinct tokens.
+sym	crates/pass-access-identity/src/schemes.rs	is_prefix_format	function	private		A literal prefix without braces, then `{sig}`.
+sym	crates/pass-access-identity/src/schemes.rs	is_query_name	function	private		A query name keeps to the unreserved characters (RFC 3986), so no name needs escaping or can split its line.
+sym	crates/pass-access-identity/src/schemes.rs	pair_name	function	private	2	The token of one `name={sig}` or `name={ts}` pair.
+sym	crates/pass-access-identity/src/schemes.rs	placeholders_of	function	pub(crate)		The names of the `{name}` placeholders of a template, in order (ECMAScript `\{([A-Za-z]+)\}` read left to right, matches not overlapping).
+sym	crates/pass-access-identity/src/schemes.rs	quoted_members	function	private		
+sym	crates/pass-access-identity/src/schemes.rs	required_name	function	private	2	The cookie, header, query or signature header name, which the authoring schema leaves optional.
+sym	crates/pass-access-identity/src/schemes.rs	scheme_kind_text	function	pub(crate)	2	The kind a scheme was written with, as the TypeScript prints it: `undefined` when it has none.
+sym	crates/pass-access-identity/src/schemes.rs	scheme_of	function	private	2	
+sym	crates/pass-access-identity/src/schemes.rs	signature_encoding	function	pub(crate)		The encoding a signature is written in, `hex` or `base64`.
+sym	crates/pass-access-identity/src/schemes.rs	signature_key	function	private	3	The scheme's key: absent, refused (an empty mapping), or its tagged form.
+sym	crates/pass-access-identity/src/schemes.rs	signature_scheme	function	private	2	
+sym	crates/pass-access-identity/src/schemes.rs	template_signature	function	private	2	
+sym	crates/pass-access-identity/src/schemes.rs	tolerance	function	private	5	ADR 0002 section 9: `tolerance` is required when `{ts}` is used and refused otherwise.
+file	crates/pass-access-identity/src/service.rs	A service api: its caller identity, which every route of it runs under, and the nodes that name another identity.
+sym	crates/pass-access-identity/src/service.rs	ACCESS_IDENTITY_SERVICE_CALLER_POINTER	constant	pub(crate)		Where a service api states its caller identity.
+sym	crates/pass-access-identity/src/service.rs	access_identity_service_caller	function	pub(crate)		The caller identity of a service api, at `api.caller.identity`; `None` for a product api.
+sym	crates/pass-access-identity/src/service.rs	access_identity_service_nodes	function	pub(crate)		Reports every node of a service api that sets an identity other than the caller's.
+file	crates/pass-access-identity/src/signed.rs	The facts of a signed route that its identity decides (ADR 0013, ADR 0006 sections 3 and 5): the raw body and the identity's unknown-key ...
+sym	crates/pass-access-identity/src/signed.rs	AccessIdentityInputFacts	struct	pub(crate)		The input facts this half writes on an operation's declared input, read before any is written.
+sym	crates/pass-access-identity/src/signed.rs	access_identity_check_signature_key	function	pub(crate)		Reports a signed route without the parameter its signature scheme reads the key id from (ADR
+sym	crates/pass-access-identity/src/signed.rs	access_identity_input_facts	function	pub(crate)		The raw body of a declared input, true on a signed identity's route and false elsewhere, and on a signed route the identity's unknown-key...
+file	crates/pass-access-identity/src/source.rs	Value sources in their IR form: this half reads the named forms only (a signature key, a header use's `from`, a binding).
+sym	crates/pass-access-identity/src/source.rs	NAMED_SOURCES	constant	pub(crate)		The named value sources this half reads.
+sym	crates/pass-access-identity/src/source.rs	access_identity_value_source	function	pub(crate)		The IR form of a named value source (`path.workspaceId`, `principal.profile.id`).
+sym	crates/pass-access-identity/src/source.rs	is_named_source	function	private		
+file	crates/pass-access-identity/src/tests.rs	Unit tests of the ported functions that read a context or a service the fixtures never fake, and of the JavaScript behaviours they depend...
+sym	crates/pass-access-identity/src/tests.rs	ACTOR_SURFACE_HEADER	constant	private		
+sym	crates/pass-access-identity/src/tests.rs	TWO_POINTERS	constant	private		
+sym	crates/pass-access-identity/src/tests.rs	problem	function	private		
+sym	crates/pass-access-identity/src/tests.rs	with_reporter	function	private		Runs `body` over a reporter of an api written as `text`, and answers what it reported.

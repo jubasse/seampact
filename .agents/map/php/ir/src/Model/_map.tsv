@@ -1,0 +1,1492 @@
+dir	php/ir/src/Model		
+file	php/ir/src/Model/Absent.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Absent.php	Absent	class	public		
+sym	php/ir/src/Model/Absent.php	Absent.__construct	method	private		
+sym	php/ir/src/Model/Absent.php	Absent.fromJson	method	public		
+sym	php/ir/src/Model/Absent.php	Absent.isKnown	method	public	2	
+sym	php/ir/src/Model/Absent.php	Absent.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/Absent.php	Absent.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/Absent.php	Absent.toJson	method	public		
+file	php/ir/src/Model/Access.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Access.php	Access	class	public		Who may call the operation.
+sym	php/ir/src/Model/Access.php	Access.fromJson	method	public		
+sym	php/ir/src/Model/Access.php	Access.tag	method	public	3	The tag member 'kind': it picks the variant.
+sym	php/ir/src/Model/Access.php	Access.toJson	method	public		
+file	php/ir/src/Model/AccessUnknown.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/AccessUnknown.php	AccessUnknown	class	public		A variant this IR revision does not know, kept raw; its tag is the raw object's.
+sym	php/ir/src/Model/AccessUnknown.php	AccessUnknown.__construct	method	public		
+sym	php/ir/src/Model/AccessUnknown.php	AccessUnknown.raw	method	public	5	A copy: the kept raw object cannot be changed through it.
+sym	php/ir/src/Model/AccessUnknown.php	AccessUnknown.tag	method	public	2	
+sym	php/ir/src/Model/AccessUnknown.php	AccessUnknown.toJson	method	public		
+file	php/ir/src/Model/Api.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Api.php	Api	class	public		The api (ADR 0004 section 2).
+sym	php/ir/src/Model/Api.php	Api.__construct	method	public		
+sym	php/ir/src/Model/Api.php	Api.extensions	method	public	2	
+sym	php/ir/src/Model/Api.php	Api.fromJson	method	public		
+sym	php/ir/src/Model/Api.php	Api.toJson	method	public		
+file	php/ir/src/Model/ApiCaller.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ApiCaller.php	ApiCaller	class	public		
+sym	php/ir/src/Model/ApiCaller.php	ApiCaller.__construct	method	public		
+sym	php/ir/src/Model/ApiCaller.php	ApiCaller.fromJson	method	public		
+sym	php/ir/src/Model/ApiCaller.php	ApiCaller.toJson	method	public		
+file	php/ir/src/Model/ApiDocument.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ApiDocument.php	ApiDocument	class	public		
+sym	php/ir/src/Model/ApiDocument.php	ApiDocument.__construct	method	public		
+sym	php/ir/src/Model/ApiDocument.php	ApiDocument.fromJson	method	public		
+sym	php/ir/src/Model/ApiDocument.php	ApiDocument.toJson	method	public		
+file	php/ir/src/Model/ApiKind.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ApiKind.php	ApiKind	class	public		A product api or a service api.
+sym	php/ir/src/Model/ApiKind.php	ApiKind.__construct	method	private		
+sym	php/ir/src/Model/ApiKind.php	ApiKind.fromJson	method	public		
+sym	php/ir/src/Model/ApiKind.php	ApiKind.isKnown	method	public	2	
+sym	php/ir/src/Model/ApiKind.php	ApiKind.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/ApiKind.php	ApiKind.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/ApiKind.php	ApiKind.toJson	method	public		
+file	php/ir/src/Model/ApiRole.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ApiRole.php	ApiRole	class	public		The role of an api.
+sym	php/ir/src/Model/ApiRole.php	ApiRole.__construct	method	private		
+sym	php/ir/src/Model/ApiRole.php	ApiRole.fromJson	method	public		
+sym	php/ir/src/Model/ApiRole.php	ApiRole.isKnown	method	public	2	
+sym	php/ir/src/Model/ApiRole.php	ApiRole.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/ApiRole.php	ApiRole.of	method	public	2	A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/ApiRole.php	ApiRole.toJson	method	public		
+file	php/ir/src/Model/ApiVersion.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ApiVersion.php	ApiVersion	class	public		The api version: the path version number, or a label when every surface's pathVersion is 'none'.
+sym	php/ir/src/Model/ApiVersion.php	ApiVersion.fromJson	method	public		
+sym	php/ir/src/Model/ApiVersion.php	ApiVersion.tag	method	public	2	The tag member 'kind': it picks the variant.
+sym	php/ir/src/Model/ApiVersion.php	ApiVersion.toJson	method	public		
+file	php/ir/src/Model/ApiVersionUnknown.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ApiVersionUnknown.php	ApiVersionUnknown	class	public		A variant this IR revision does not know, kept raw; its tag is the raw object's.
+sym	php/ir/src/Model/ApiVersionUnknown.php	ApiVersionUnknown.__construct	method	public		
+sym	php/ir/src/Model/ApiVersionUnknown.php	ApiVersionUnknown.raw	method	public	5	A copy: the kept raw object cannot be changed through it.
+sym	php/ir/src/Model/ApiVersionUnknown.php	ApiVersionUnknown.tag	method	public	2	
+sym	php/ir/src/Model/ApiVersionUnknown.php	ApiVersionUnknown.toJson	method	public		
+file	php/ir/src/Model/ApiWire.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ApiWire.php	ApiWire	class	public		The api-wide conventions a target acts on (ADR 0004 section 13).
+sym	php/ir/src/Model/ApiWire.php	ApiWire.__construct	method	public		
+sym	php/ir/src/Model/ApiWire.php	ApiWire.fromJson	method	public		
+sym	php/ir/src/Model/ApiWire.php	ApiWire.toJson	method	public		
+file	php/ir/src/Model/ApplicationSignature.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ApplicationSignature.php	ApplicationSignature	class	public		
+sym	php/ir/src/Model/ApplicationSignature.php	ApplicationSignature.__construct	method	public		
+sym	php/ir/src/Model/ApplicationSignature.php	ApplicationSignature.fromJson	method	public		
+sym	php/ir/src/Model/ApplicationSignature.php	ApplicationSignature.tag	method	public	3	
+sym	php/ir/src/Model/ApplicationSignature.php	ApplicationSignature.toJson	method	public		
+file	php/ir/src/Model/ArrayTemplate.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ArrayTemplate.php	ArrayTemplate	class	public		
+sym	php/ir/src/Model/ArrayTemplate.php	ArrayTemplate.__construct	method	public		
+sym	php/ir/src/Model/ArrayTemplate.php	ArrayTemplate.fromJson	method	public		
+sym	php/ir/src/Model/ArrayTemplate.php	ArrayTemplate.tag	method	public	3	
+sym	php/ir/src/Model/ArrayTemplate.php	ArrayTemplate.toJson	method	public		
+file	php/ir/src/Model/ArrayTypeUse.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ArrayTypeUse.php	ArrayTypeUse	class	public		
+sym	php/ir/src/Model/ArrayTypeUse.php	ArrayTypeUse.__construct	method	public		
+sym	php/ir/src/Model/ArrayTypeUse.php	ArrayTypeUse.fromJson	method	public		
+sym	php/ir/src/Model/ArrayTypeUse.php	ArrayTypeUse.tag	method	public	3	
+sym	php/ir/src/Model/ArrayTypeUse.php	ArrayTypeUse.toJson	method	public		
+file	php/ir/src/Model/BasicScheme.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/BasicScheme.php	BasicScheme	class	public		HTTP basic credentials in the Authorization header.
+sym	php/ir/src/Model/BasicScheme.php	BasicScheme.__construct	method	public		
+sym	php/ir/src/Model/BasicScheme.php	BasicScheme.fromJson	method	public		
+sym	php/ir/src/Model/BasicScheme.php	BasicScheme.tag	method	public	3	
+sym	php/ir/src/Model/BasicScheme.php	BasicScheme.toJson	method	public		
+file	php/ir/src/Model/BearerFacts.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/BearerFacts.php	BearerFacts	class	public		Document-only facts of a bearer scheme.
+sym	php/ir/src/Model/BearerFacts.php	BearerFacts.__construct	method	public		
+sym	php/ir/src/Model/BearerFacts.php	BearerFacts.fromJson	method	public		
+sym	php/ir/src/Model/BearerFacts.php	BearerFacts.toJson	method	public		
+file	php/ir/src/Model/BearerScheme.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/BearerScheme.php	BearerScheme	class	public		A bearer token in the Authorization header.
+sym	php/ir/src/Model/BearerScheme.php	BearerScheme.__construct	method	public		
+sym	php/ir/src/Model/BearerScheme.php	BearerScheme.fromJson	method	public		
+sym	php/ir/src/Model/BearerScheme.php	BearerScheme.tag	method	public	3	
+sym	php/ir/src/Model/BearerScheme.php	BearerScheme.toJson	method	public		
+file	php/ir/src/Model/Binding.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Binding.php	Binding	class	public		
+sym	php/ir/src/Model/Binding.php	Binding.__construct	method	public		
+sym	php/ir/src/Model/Binding.php	Binding.fromJson	method	public		
+sym	php/ir/src/Model/Binding.php	Binding.toJson	method	public		
+file	php/ir/src/Model/BodyUnionTag.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/BodyUnionTag.php	BodyUnionTag	class	public		
+sym	php/ir/src/Model/BodyUnionTag.php	BodyUnionTag.__construct	method	public		
+sym	php/ir/src/Model/BodyUnionTag.php	BodyUnionTag.fromJson	method	public		
+sym	php/ir/src/Model/BodyUnionTag.php	BodyUnionTag.tag	method	public	3	
+sym	php/ir/src/Model/BodyUnionTag.php	BodyUnionTag.toJson	method	public		
+file	php/ir/src/Model/Bucket.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Bucket.php	Bucket	class	public		A rate-limit bucket (ADR 0004 section 4).
+sym	php/ir/src/Model/Bucket.php	Bucket.__construct	method	public		
+sym	php/ir/src/Model/Bucket.php	Bucket.fromJson	method	public		
+sym	php/ir/src/Model/Bucket.php	Bucket.toJson	method	public		
+file	php/ir/src/Model/Cache.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Cache.php	Cache	class	public	2	Cache settings (ADR 0004 section 7).
+sym	php/ir/src/Model/Cache.php	Cache.__construct	method	public		
+sym	php/ir/src/Model/Cache.php	Cache.fromJson	method	public		
+sym	php/ir/src/Model/Cache.php	Cache.toJson	method	public		
+file	php/ir/src/Model/CacheDirectives.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/CacheDirectives.php	CacheDirectives	class	public		
+sym	php/ir/src/Model/CacheDirectives.php	CacheDirectives.__construct	method	public		
+sym	php/ir/src/Model/CacheDirectives.php	CacheDirectives.fromJson	method	public		
+sym	php/ir/src/Model/CacheDirectives.php	CacheDirectives.toJson	method	public		
+file	php/ir/src/Model/CacheVisibility.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/CacheVisibility.php	CacheVisibility	class	public		Whether a shared cache may store an anonymous response.
+sym	php/ir/src/Model/CacheVisibility.php	CacheVisibility.__construct	method	private		
+sym	php/ir/src/Model/CacheVisibility.php	CacheVisibility.fromJson	method	public		
+sym	php/ir/src/Model/CacheVisibility.php	CacheVisibility.isKnown	method	public	2	
+sym	php/ir/src/Model/CacheVisibility.php	CacheVisibility.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/CacheVisibility.php	CacheVisibility.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/CacheVisibility.php	CacheVisibility.toJson	method	public		
+file	php/ir/src/Model/CallerCacheControl.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/CallerCacheControl.php	CallerCacheControl	class	public		
+sym	php/ir/src/Model/CallerCacheControl.php	CallerCacheControl.__construct	method	public		
+sym	php/ir/src/Model/CallerCacheControl.php	CallerCacheControl.fromJson	method	public		
+sym	php/ir/src/Model/CallerCacheControl.php	CallerCacheControl.toJson	method	public		
+file	php/ir/src/Model/CallerKind.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/CallerKind.php	CallerKind	class	public		
+sym	php/ir/src/Model/CallerKind.php	CallerKind.__construct	method	private		
+sym	php/ir/src/Model/CallerKind.php	CallerKind.fromJson	method	public		
+sym	php/ir/src/Model/CallerKind.php	CallerKind.isKnown	method	public	2	
+sym	php/ir/src/Model/CallerKind.php	CallerKind.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/CallerKind.php	CallerKind.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/CallerKind.php	CallerKind.toJson	method	public		
+file	php/ir/src/Model/CatalogueEnumSource.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/CatalogueEnumSource.php	CatalogueEnumSource	class	public		
+sym	php/ir/src/Model/CatalogueEnumSource.php	CatalogueEnumSource.__construct	method	public		
+sym	php/ir/src/Model/CatalogueEnumSource.php	CatalogueEnumSource.fromJson	method	public		
+sym	php/ir/src/Model/CatalogueEnumSource.php	CatalogueEnumSource.tag	method	public	3	
+sym	php/ir/src/Model/CatalogueEnumSource.php	CatalogueEnumSource.toJson	method	public		
+file	php/ir/src/Model/Compat.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Compat.php	Compat	class	public		
+sym	php/ir/src/Model/Compat.php	Compat.__construct	method	public		
+sym	php/ir/src/Model/Compat.php	Compat.fromJson	method	public		
+sym	php/ir/src/Model/Compat.php	Compat.toJson	method	public		
+file	php/ir/src/Model/CompatPolicy.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/CompatPolicy.php	CompatPolicy	class	public		The compatibility policy the diff checks.
+sym	php/ir/src/Model/CompatPolicy.php	CompatPolicy.__construct	method	private		
+sym	php/ir/src/Model/CompatPolicy.php	CompatPolicy.fromJson	method	public		
+sym	php/ir/src/Model/CompatPolicy.php	CompatPolicy.isKnown	method	public	2	
+sym	php/ir/src/Model/CompatPolicy.php	CompatPolicy.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/CompatPolicy.php	CompatPolicy.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/CompatPolicy.php	CompatPolicy.toJson	method	public		
+file	php/ir/src/Model/Concurrency.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Concurrency.php	Concurrency	class	public		
+sym	php/ir/src/Model/Concurrency.php	Concurrency.__construct	method	public		
+sym	php/ir/src/Model/Concurrency.php	Concurrency.fromJson	method	public		
+sym	php/ir/src/Model/Concurrency.php	Concurrency.toJson	method	public		
+file	php/ir/src/Model/ContractIR.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ContractIR.php	ContractIR	class	public		One IR document per api (ADR 0004 sections 1 and 2).
+sym	php/ir/src/Model/ContractIR.php	ContractIR.__construct	method	public		
+sym	php/ir/src/Model/ContractIR.php	ContractIR.fromJson	method	public		
+sym	php/ir/src/Model/ContractIR.php	ContractIR.toJson	method	public		
+file	php/ir/src/Model/ConventionValue.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ConventionValue.php	ConventionValue	class	public		A resolved convention value with the origin of the node that set it.
+sym	php/ir/src/Model/ConventionValue.php	ConventionValue.__construct	method	public		
+sym	php/ir/src/Model/ConventionValue.php	ConventionValue.fromJson	method	public		
+sym	php/ir/src/Model/ConventionValue.php	ConventionValue.toJson	method	public		
+file	php/ir/src/Model/CookieScheme.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/CookieScheme.php	CookieScheme	class	public		A credential in a cookie; 'csrf' names the scheme that carries the CSRF token.
+sym	php/ir/src/Model/CookieScheme.php	CookieScheme.__construct	method	public		
+sym	php/ir/src/Model/CookieScheme.php	CookieScheme.fromJson	method	public		
+sym	php/ir/src/Model/CookieScheme.php	CookieScheme.tag	method	public	3	
+sym	php/ir/src/Model/CookieScheme.php	CookieScheme.toJson	method	public		
+file	php/ir/src/Model/CredentialIdentity.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/CredentialIdentity.php	CredentialIdentity	class	public		An identity reached through credential schemes.
+sym	php/ir/src/Model/CredentialIdentity.php	CredentialIdentity.__construct	method	public		
+sym	php/ir/src/Model/CredentialIdentity.php	CredentialIdentity.extensions	method	public	2	
+sym	php/ir/src/Model/CredentialIdentity.php	CredentialIdentity.fromJson	method	public		
+sym	php/ir/src/Model/CredentialIdentity.php	CredentialIdentity.tag	method	public	3	
+sym	php/ir/src/Model/CredentialIdentity.php	CredentialIdentity.toJson	method	public		
+file	php/ir/src/Model/CredentialSchemes.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/CredentialSchemes.php	CredentialSchemes	class	public		The schemes of a credential identity.
+sym	php/ir/src/Model/CredentialSchemes.php	CredentialSchemes.__construct	method	public		
+sym	php/ir/src/Model/CredentialSchemes.php	CredentialSchemes.fromJson	method	public		
+sym	php/ir/src/Model/CredentialSchemes.php	CredentialSchemes.toJson	method	public		
+file	php/ir/src/Model/Csrf.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Csrf.php	Csrf	class	public		The CSRF check of an unsafe operation reached through a cookie scheme: the derived header, or an exemption with its reason (invariant ir....
+sym	php/ir/src/Model/Csrf.php	Csrf.fromJson	method	public		
+sym	php/ir/src/Model/Csrf.php	Csrf.tag	method	public	3	The tag member 'kind': it picks the variant.
+sym	php/ir/src/Model/Csrf.php	Csrf.toJson	method	public		
+file	php/ir/src/Model/CsrfUnknown.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/CsrfUnknown.php	CsrfUnknown	class	public		A variant this IR revision does not know, kept raw; its tag is the raw object's.
+sym	php/ir/src/Model/CsrfUnknown.php	CsrfUnknown.__construct	method	public		
+sym	php/ir/src/Model/CsrfUnknown.php	CsrfUnknown.raw	method	public	5	A copy: the kept raw object cannot be changed through it.
+sym	php/ir/src/Model/CsrfUnknown.php	CsrfUnknown.tag	method	public	2	
+sym	php/ir/src/Model/CsrfUnknown.php	CsrfUnknown.toJson	method	public		
+file	php/ir/src/Model/DeclarationKind.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/DeclarationKind.php	DeclarationKind	class	public		A declaration kind (ADR 0004 section 2, ADR 0014).
+sym	php/ir/src/Model/DeclarationKind.php	DeclarationKind.__construct	method	private		
+sym	php/ir/src/Model/DeclarationKind.php	DeclarationKind.fromJson	method	public		
+sym	php/ir/src/Model/DeclarationKind.php	DeclarationKind.isKnown	method	public	2	
+sym	php/ir/src/Model/DeclarationKind.php	DeclarationKind.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/DeclarationKind.php	DeclarationKind.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/DeclarationKind.php	DeclarationKind.toJson	method	public		
+file	php/ir/src/Model/Degradable.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Degradable.php	Degradable	class	public		
+sym	php/ir/src/Model/Degradable.php	Degradable.__construct	method	public		
+sym	php/ir/src/Model/Degradable.php	Degradable.fromJson	method	public		
+sym	php/ir/src/Model/Degradable.php	Degradable.toJson	method	public		
+file	php/ir/src/Model/Deprecation.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Deprecation.php	Deprecation	class	public		
+sym	php/ir/src/Model/Deprecation.php	Deprecation.__construct	method	public		
+sym	php/ir/src/Model/Deprecation.php	Deprecation.fromJson	method	public		
+sym	php/ir/src/Model/Deprecation.php	Deprecation.toJson	method	public		
+file	php/ir/src/Model/DerivedCsrf.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/DerivedCsrf.php	DerivedCsrf	class	public		
+sym	php/ir/src/Model/DerivedCsrf.php	DerivedCsrf.__construct	method	public		
+sym	php/ir/src/Model/DerivedCsrf.php	DerivedCsrf.fromJson	method	public		
+sym	php/ir/src/Model/DerivedCsrf.php	DerivedCsrf.tag	method	public	3	
+sym	php/ir/src/Model/DerivedCsrf.php	DerivedCsrf.toJson	method	public		
+file	php/ir/src/Model/DerivedFrom.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/DerivedFrom.php	DerivedFrom	class	public		Present on, and only on, an element the compiler derived (ADR 0004 section 6).
+sym	php/ir/src/Model/DerivedFrom.php	DerivedFrom.__construct	method	public		
+sym	php/ir/src/Model/DerivedFrom.php	DerivedFrom.fromJson	method	public		
+sym	php/ir/src/Model/DerivedFrom.php	DerivedFrom.toJson	method	public		
+file	php/ir/src/Model/DerivedIdempotency.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/DerivedIdempotency.php	DerivedIdempotency	class	public		
+sym	php/ir/src/Model/DerivedIdempotency.php	DerivedIdempotency.__construct	method	public		
+sym	php/ir/src/Model/DerivedIdempotency.php	DerivedIdempotency.fromJson	method	public		
+sym	php/ir/src/Model/DerivedIdempotency.php	DerivedIdempotency.tag	method	public	3	
+sym	php/ir/src/Model/DerivedIdempotency.php	DerivedIdempotency.toJson	method	public		
+file	php/ir/src/Model/Direction.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Direction.php	Direction	class	public		
+sym	php/ir/src/Model/Direction.php	Direction.__construct	method	private		
+sym	php/ir/src/Model/Direction.php	Direction.fromJson	method	public		
+sym	php/ir/src/Model/Direction.php	Direction.isKnown	method	public	2	
+sym	php/ir/src/Model/Direction.php	Direction.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/Direction.php	Direction.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/Direction.php	Direction.toJson	method	public		
+file	php/ir/src/Model/Docs.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Docs.php	Docs	class	public		Resolved documentation text.
+sym	php/ir/src/Model/Docs.php	Docs.__construct	method	public		
+sym	php/ir/src/Model/Docs.php	Docs.fromJson	method	public		
+sym	php/ir/src/Model/Docs.php	Docs.toJson	method	public		
+file	php/ir/src/Model/EachTemplate.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/EachTemplate.php	EachTemplate	class	public		
+sym	php/ir/src/Model/EachTemplate.php	EachTemplate.__construct	method	public		
+sym	php/ir/src/Model/EachTemplate.php	EachTemplate.fromJson	method	public		
+sym	php/ir/src/Model/EachTemplate.php	EachTemplate.tag	method	public	3	
+sym	php/ir/src/Model/EachTemplate.php	EachTemplate.toJson	method	public		
+file	php/ir/src/Model/EnumNarrowing.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/EnumNarrowing.php	EnumNarrowing	class	public		
+sym	php/ir/src/Model/EnumNarrowing.php	EnumNarrowing.__construct	method	public		
+sym	php/ir/src/Model/EnumNarrowing.php	EnumNarrowing.fromJson	method	public		
+sym	php/ir/src/Model/EnumNarrowing.php	EnumNarrowing.toJson	method	public		
+file	php/ir/src/Model/EnumSource.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/EnumSource.php	EnumSource	class	public		Where an enum's values come from: a shared vocabulary or another enum.
+sym	php/ir/src/Model/EnumSource.php	EnumSource.fromJson	method	public		
+sym	php/ir/src/Model/EnumSource.php	EnumSource.tag	method	public	2	The tag member 'kind': it picks the variant.
+sym	php/ir/src/Model/EnumSource.php	EnumSource.toJson	method	public		
+file	php/ir/src/Model/EnumSourceUnknown.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/EnumSourceUnknown.php	EnumSourceUnknown	class	public		A variant this IR revision does not know, kept raw; its tag is the raw object's.
+sym	php/ir/src/Model/EnumSourceUnknown.php	EnumSourceUnknown.__construct	method	public		
+sym	php/ir/src/Model/EnumSourceUnknown.php	EnumSourceUnknown.raw	method	public	5	A copy: the kept raw object cannot be changed through it.
+sym	php/ir/src/Model/EnumSourceUnknown.php	EnumSourceUnknown.tag	method	public	2	
+sym	php/ir/src/Model/EnumSourceUnknown.php	EnumSourceUnknown.toJson	method	public		
+file	php/ir/src/Model/EnumTypeUse.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/EnumTypeUse.php	EnumTypeUse	class	public		
+sym	php/ir/src/Model/EnumTypeUse.php	EnumTypeUse.__construct	method	public		
+sym	php/ir/src/Model/EnumTypeUse.php	EnumTypeUse.fromJson	method	public		
+sym	php/ir/src/Model/EnumTypeUse.php	EnumTypeUse.tag	method	public	3	
+sym	php/ir/src/Model/EnumTypeUse.php	EnumTypeUse.toJson	method	public		
+file	php/ir/src/Model/Enum_.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Enum_.php	Enum_	class	public		An enum; values keep the written order (ADR 0004 section 4).
+sym	php/ir/src/Model/Enum_.php	Enum_.__construct	method	public		
+sym	php/ir/src/Model/Enum_.php	Enum_.fromJson	method	public		
+sym	php/ir/src/Model/Enum_.php	Enum_.toJson	method	public		
+file	php/ir/src/Model/ErrorDecl.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ErrorDecl.php	ErrorDecl	class	public		An error code of the registry (ADR 0004 section 4).
+sym	php/ir/src/Model/ErrorDecl.php	ErrorDecl.__construct	method	public		
+sym	php/ir/src/Model/ErrorDecl.php	ErrorDecl.fromJson	method	public		
+sym	php/ir/src/Model/ErrorDecl.php	ErrorDecl.toJson	method	public		
+file	php/ir/src/Model/ErrorHttp.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ErrorHttp.php	ErrorHttp	class	public		The HTTP attributes of an error code (ADR 0014).
+sym	php/ir/src/Model/ErrorHttp.php	ErrorHttp.__construct	method	public		
+sym	php/ir/src/Model/ErrorHttp.php	ErrorHttp.fromJson	method	public		
+sym	php/ir/src/Model/ErrorHttp.php	ErrorHttp.toJson	method	public		
+file	php/ir/src/Model/ErrorRole.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ErrorRole.php	ErrorRole	class	public		A role of ADR 0006 section 6.
+sym	php/ir/src/Model/ErrorRole.php	ErrorRole.__construct	method	private		
+sym	php/ir/src/Model/ErrorRole.php	ErrorRole.fromJson	method	public		
+sym	php/ir/src/Model/ErrorRole.php	ErrorRole.isKnown	method	public	2	
+sym	php/ir/src/Model/ErrorRole.php	ErrorRole.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/ErrorRole.php	ErrorRole.of	method	public	2	A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/ErrorRole.php	ErrorRole.toJson	method	public		
+file	php/ir/src/Model/ErrorRoleBinding.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ErrorRoleBinding.php	ErrorRoleBinding	class	public		A role this code answers on the operation and the template filling its params from the role's data (ADR 0006 section 6).
+sym	php/ir/src/Model/ErrorRoleBinding.php	ErrorRoleBinding.__construct	method	public		
+sym	php/ir/src/Model/ErrorRoleBinding.php	ErrorRoleBinding.fromJson	method	public		
+sym	php/ir/src/Model/ErrorRoleBinding.php	ErrorRoleBinding.toJson	method	public		
+file	php/ir/src/Model/ErrorShape.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ErrorShape.php	ErrorShape	class	public		
+sym	php/ir/src/Model/ErrorShape.php	ErrorShape.__construct	method	public		
+sym	php/ir/src/Model/ErrorShape.php	ErrorShape.fromJson	method	public		
+sym	php/ir/src/Model/ErrorShape.php	ErrorShape.toJson	method	public		
+file	php/ir/src/Model/ExemptCsrf.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ExemptCsrf.php	ExemptCsrf	class	public		
+sym	php/ir/src/Model/ExemptCsrf.php	ExemptCsrf.__construct	method	public		
+sym	php/ir/src/Model/ExemptCsrf.php	ExemptCsrf.fromJson	method	public		
+sym	php/ir/src/Model/ExemptCsrf.php	ExemptCsrf.tag	method	public	3	
+sym	php/ir/src/Model/ExemptCsrf.php	ExemptCsrf.toJson	method	public		
+file	php/ir/src/Model/ExemptIdempotency.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ExemptIdempotency.php	ExemptIdempotency	class	public		
+sym	php/ir/src/Model/ExemptIdempotency.php	ExemptIdempotency.__construct	method	public		
+sym	php/ir/src/Model/ExemptIdempotency.php	ExemptIdempotency.fromJson	method	public		
+sym	php/ir/src/Model/ExemptIdempotency.php	ExemptIdempotency.tag	method	public	3	
+sym	php/ir/src/Model/ExemptIdempotency.php	ExemptIdempotency.toJson	method	public		
+file	php/ir/src/Model/ExtensionKeyDecl.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ExtensionKeyDecl.php	ExtensionKeyDecl	class	public		A declared extension key (ADR 0002 section 12).
+sym	php/ir/src/Model/ExtensionKeyDecl.php	ExtensionKeyDecl.__construct	method	public		
+sym	php/ir/src/Model/ExtensionKeyDecl.php	ExtensionKeyDecl.fromJson	method	public		
+sym	php/ir/src/Model/ExtensionKeyDecl.php	ExtensionKeyDecl.toJson	method	public		
+file	php/ir/src/Model/ExtensionPlace.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ExtensionPlace.php	ExtensionPlace	class	public		Where an extension key may appear (ADR 0002 section 12).
+sym	php/ir/src/Model/ExtensionPlace.php	ExtensionPlace.__construct	method	private		
+sym	php/ir/src/Model/ExtensionPlace.php	ExtensionPlace.fromJson	method	public		
+sym	php/ir/src/Model/ExtensionPlace.php	ExtensionPlace.isKnown	method	public	2	
+sym	php/ir/src/Model/ExtensionPlace.php	ExtensionPlace.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/ExtensionPlace.php	ExtensionPlace.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/ExtensionPlace.php	ExtensionPlace.toJson	method	public		
+file	php/ir/src/Model/FieldRestriction.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/FieldRestriction.php	FieldRestriction	class	public		A restrictedTo mark (ADR 0003 section 6).
+sym	php/ir/src/Model/FieldRestriction.php	FieldRestriction.__construct	method	public		
+sym	php/ir/src/Model/FieldRestriction.php	FieldRestriction.fromJson	method	public		
+sym	php/ir/src/Model/FieldRestriction.php	FieldRestriction.toJson	method	public		
+file	php/ir/src/Model/FieldRight.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/FieldRight.php	FieldRight	class	public		A field right, materialised so targets never walk schemas (FR-23).
+sym	php/ir/src/Model/FieldRight.php	FieldRight.__construct	method	public		
+sym	php/ir/src/Model/FieldRight.php	FieldRight.fromJson	method	public		
+sym	php/ir/src/Model/FieldRight.php	FieldRight.toJson	method	public		
+file	php/ir/src/Model/FieldRightAlways.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/FieldRightAlways.php	FieldRightAlways	class	public		An outcome that needs no decide call: 'absent', the field is never sent on this operation (ADR 0003 section 6).
+sym	php/ir/src/Model/FieldRightAlways.php	FieldRightAlways.__construct	method	private		
+sym	php/ir/src/Model/FieldRightAlways.php	FieldRightAlways.fromJson	method	public		
+sym	php/ir/src/Model/FieldRightAlways.php	FieldRightAlways.isKnown	method	public	2	
+sym	php/ir/src/Model/FieldRightAlways.php	FieldRightAlways.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/FieldRightAlways.php	FieldRightAlways.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/FieldRightAlways.php	FieldRightAlways.toJson	method	public		
+file	php/ir/src/Model/FieldRightSubject.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/FieldRightSubject.php	FieldRightSubject	class	public		
+sym	php/ir/src/Model/FieldRightSubject.php	FieldRightSubject.__construct	method	public		
+sym	php/ir/src/Model/FieldRightSubject.php	FieldRightSubject.fromJson	method	public		
+sym	php/ir/src/Model/FieldRightSubject.php	FieldRightSubject.toJson	method	public		
+file	php/ir/src/Model/FieldWire.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/FieldWire.php	FieldWire	class	public		The wire form of a form or multipart field: a query wire kind with style, explode and brackets, or kind 'file' or 'json' alone (invariant...
+sym	php/ir/src/Model/FieldWire.php	FieldWire.__construct	method	public		
+sym	php/ir/src/Model/FieldWire.php	FieldWire.fromJson	method	public		
+sym	php/ir/src/Model/FieldWire.php	FieldWire.toJson	method	public		
+file	php/ir/src/Model/FieldWireKind.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/FieldWireKind.php	FieldWireKind	class	public		How a form or multipart field is written: a query wire kind, 'file' or 'json'.
+sym	php/ir/src/Model/FieldWireKind.php	FieldWireKind.__construct	method	private		
+sym	php/ir/src/Model/FieldWireKind.php	FieldWireKind.fromJson	method	public		
+sym	php/ir/src/Model/FieldWireKind.php	FieldWireKind.isKnown	method	public	2	
+sym	php/ir/src/Model/FieldWireKind.php	FieldWireKind.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/FieldWireKind.php	FieldWireKind.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/FieldWireKind.php	FieldWireKind.toJson	method	public		
+file	php/ir/src/Model/FileTypeUse.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/FileTypeUse.php	FileTypeUse	class	public		A multipart field or a download (A39).
+sym	php/ir/src/Model/FileTypeUse.php	FileTypeUse.__construct	method	public		
+sym	php/ir/src/Model/FileTypeUse.php	FileTypeUse.fromJson	method	public		
+sym	php/ir/src/Model/FileTypeUse.php	FileTypeUse.tag	method	public	3	
+sym	php/ir/src/Model/FileTypeUse.php	FileTypeUse.toJson	method	public		
+file	php/ir/src/Model/GroupKey.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/GroupKey.php	GroupKey	class	public		The member name of a group template: a slot or a text template over slots.
+sym	php/ir/src/Model/GroupKey.php	GroupKey.fromJson	method	public		
+sym	php/ir/src/Model/GroupKey.php	GroupKey.tag	method	public	2	The tag member 'kind': it picks the variant.
+sym	php/ir/src/Model/GroupKey.php	GroupKey.toJson	method	public		
+file	php/ir/src/Model/GroupKeyUnknown.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/GroupKeyUnknown.php	GroupKeyUnknown	class	public		A variant this IR revision does not know, kept raw; its tag is the raw object's.
+sym	php/ir/src/Model/GroupKeyUnknown.php	GroupKeyUnknown.__construct	method	public		
+sym	php/ir/src/Model/GroupKeyUnknown.php	GroupKeyUnknown.raw	method	public	5	A copy: the kept raw object cannot be changed through it.
+sym	php/ir/src/Model/GroupKeyUnknown.php	GroupKeyUnknown.tag	method	public	2	
+sym	php/ir/src/Model/GroupKeyUnknown.php	GroupKeyUnknown.toJson	method	public		
+file	php/ir/src/Model/GroupTemplate.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/GroupTemplate.php	GroupTemplate	class	public		An object grouping the elements of an array slot by a text key, each member an array of `as` (ADR 0002 section 13).
+sym	php/ir/src/Model/GroupTemplate.php	GroupTemplate.__construct	method	public		
+sym	php/ir/src/Model/GroupTemplate.php	GroupTemplate.fromJson	method	public		
+sym	php/ir/src/Model/GroupTemplate.php	GroupTemplate.tag	method	public	3	
+sym	php/ir/src/Model/GroupTemplate.php	GroupTemplate.toJson	method	public		
+file	php/ir/src/Model/HandlerResultMember.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/HandlerResultMember.php	HandlerResultMember	class	public		What a handler returns beside a page's items.
+sym	php/ir/src/Model/HandlerResultMember.php	HandlerResultMember.__construct	method	private		
+sym	php/ir/src/Model/HandlerResultMember.php	HandlerResultMember.fromJson	method	public		
+sym	php/ir/src/Model/HandlerResultMember.php	HandlerResultMember.isKnown	method	public	2	
+sym	php/ir/src/Model/HandlerResultMember.php	HandlerResultMember.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/HandlerResultMember.php	HandlerResultMember.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/HandlerResultMember.php	HandlerResultMember.toJson	method	public		
+file	php/ir/src/Model/HeaderDecl.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/HeaderDecl.php	HeaderDecl	class	public		An identity header (ADR 0002 section 9).
+sym	php/ir/src/Model/HeaderDecl.php	HeaderDecl.__construct	method	public		
+sym	php/ir/src/Model/HeaderDecl.php	HeaderDecl.fromJson	method	public		
+sym	php/ir/src/Model/HeaderDecl.php	HeaderDecl.toJson	method	public		
+file	php/ir/src/Model/HeaderScheme.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/HeaderScheme.php	HeaderScheme	class	public		A credential in a request header.
+sym	php/ir/src/Model/HeaderScheme.php	HeaderScheme.__construct	method	public		
+sym	php/ir/src/Model/HeaderScheme.php	HeaderScheme.fromJson	method	public		
+sym	php/ir/src/Model/HeaderScheme.php	HeaderScheme.tag	method	public	3	
+sym	php/ir/src/Model/HeaderScheme.php	HeaderScheme.toJson	method	public		
+file	php/ir/src/Model/HeaderSemantic.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/HeaderSemantic.php	HeaderSemantic	class	public		What an identity header carries (ADR 0002 section 9).
+sym	php/ir/src/Model/HeaderSemantic.php	HeaderSemantic.__construct	method	private		
+sym	php/ir/src/Model/HeaderSemantic.php	HeaderSemantic.fromJson	method	public		
+sym	php/ir/src/Model/HeaderSemantic.php	HeaderSemantic.isKnown	method	public	2	
+sym	php/ir/src/Model/HeaderSemantic.php	HeaderSemantic.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/HeaderSemantic.php	HeaderSemantic.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/HeaderSemantic.php	HeaderSemantic.toJson	method	public		
+file	php/ir/src/Model/HeaderSide.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/HeaderSide.php	HeaderSide	class	public		The message a header travels in.
+sym	php/ir/src/Model/HeaderSide.php	HeaderSide.__construct	method	private		
+sym	php/ir/src/Model/HeaderSide.php	HeaderSide.fromJson	method	public		
+sym	php/ir/src/Model/HeaderSide.php	HeaderSide.isKnown	method	public	2	
+sym	php/ir/src/Model/HeaderSide.php	HeaderSide.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/HeaderSide.php	HeaderSide.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/HeaderSide.php	HeaderSide.toJson	method	public		
+file	php/ir/src/Model/HeaderTemplate.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/HeaderTemplate.php	HeaderTemplate	class	public		
+sym	php/ir/src/Model/HeaderTemplate.php	HeaderTemplate.__construct	method	public		
+sym	php/ir/src/Model/HeaderTemplate.php	HeaderTemplate.fromJson	method	public		
+sym	php/ir/src/Model/HeaderTemplate.php	HeaderTemplate.toJson	method	public		
+file	php/ir/src/Model/HeaderUnionTag.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/HeaderUnionTag.php	HeaderUnionTag	class	public		
+sym	php/ir/src/Model/HeaderUnionTag.php	HeaderUnionTag.__construct	method	public		
+sym	php/ir/src/Model/HeaderUnionTag.php	HeaderUnionTag.fromJson	method	public		
+sym	php/ir/src/Model/HeaderUnionTag.php	HeaderUnionTag.tag	method	public	3	
+sym	php/ir/src/Model/HeaderUnionTag.php	HeaderUnionTag.toJson	method	public		
+file	php/ir/src/Model/HeaderUseFor.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/HeaderUseFor.php	HeaderUseFor	class	public		The operations an identity header applies to.
+sym	php/ir/src/Model/HeaderUseFor.php	HeaderUseFor.__construct	method	private		
+sym	php/ir/src/Model/HeaderUseFor.php	HeaderUseFor.fromJson	method	public		
+sym	php/ir/src/Model/HeaderUseFor.php	HeaderUseFor.isKnown	method	public	2	
+sym	php/ir/src/Model/HeaderUseFor.php	HeaderUseFor.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/HeaderUseFor.php	HeaderUseFor.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/HeaderUseFor.php	HeaderUseFor.toJson	method	public		
+file	php/ir/src/Model/HttpMethod.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/HttpMethod.php	HttpMethod	class	public		
+sym	php/ir/src/Model/HttpMethod.php	HttpMethod.__construct	method	private		
+sym	php/ir/src/Model/HttpMethod.php	HttpMethod.fromJson	method	public		
+sym	php/ir/src/Model/HttpMethod.php	HttpMethod.isKnown	method	public	2	
+sym	php/ir/src/Model/HttpMethod.php	HttpMethod.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/HttpMethod.php	HttpMethod.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/HttpMethod.php	HttpMethod.toJson	method	public		
+file	php/ir/src/Model/Idempotency.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Idempotency.php	Idempotency	class	public		The idempotency key of an unsafe operation: derived settings, or an exemption with its reason.
+sym	php/ir/src/Model/Idempotency.php	Idempotency.fromJson	method	public		
+sym	php/ir/src/Model/Idempotency.php	Idempotency.tag	method	public	3	The tag member 'kind': it picks the variant.
+sym	php/ir/src/Model/Idempotency.php	Idempotency.toJson	method	public		
+file	php/ir/src/Model/IdempotencyEnforcement.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/IdempotencyEnforcement.php	IdempotencyEnforcement	class	public		Where the idempotency key is enforced.
+sym	php/ir/src/Model/IdempotencyEnforcement.php	IdempotencyEnforcement.__construct	method	private		
+sym	php/ir/src/Model/IdempotencyEnforcement.php	IdempotencyEnforcement.fromJson	method	public		
+sym	php/ir/src/Model/IdempotencyEnforcement.php	IdempotencyEnforcement.isKnown	method	public	2	
+sym	php/ir/src/Model/IdempotencyEnforcement.php	IdempotencyEnforcement.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/IdempotencyEnforcement.php	IdempotencyEnforcement.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/IdempotencyEnforcement.php	IdempotencyEnforcement.toJson	method	public		
+file	php/ir/src/Model/IdempotencyUnknown.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/IdempotencyUnknown.php	IdempotencyUnknown	class	public		A variant this IR revision does not know, kept raw; its tag is the raw object's.
+sym	php/ir/src/Model/IdempotencyUnknown.php	IdempotencyUnknown.__construct	method	public		
+sym	php/ir/src/Model/IdempotencyUnknown.php	IdempotencyUnknown.raw	method	public	5	A copy: the kept raw object cannot be changed through it.
+sym	php/ir/src/Model/IdempotencyUnknown.php	IdempotencyUnknown.tag	method	public	2	
+sym	php/ir/src/Model/IdempotencyUnknown.php	IdempotencyUnknown.toJson	method	public		
+file	php/ir/src/Model/Identity.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Identity.php	Identity	class	public		An identity (ADR 0004 section 4), tagged on its kind.
+sym	php/ir/src/Model/Identity.php	Identity.fromJson	method	public		
+sym	php/ir/src/Model/Identity.php	Identity.tag	method	public	3	The tag member 'kind': it picks the variant.
+sym	php/ir/src/Model/Identity.php	Identity.toJson	method	public		
+file	php/ir/src/Model/IdentityAccess.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/IdentityAccess.php	IdentityAccess	class	public		
+sym	php/ir/src/Model/IdentityAccess.php	IdentityAccess.__construct	method	public		
+sym	php/ir/src/Model/IdentityAccess.php	IdentityAccess.fromJson	method	public		
+sym	php/ir/src/Model/IdentityAccess.php	IdentityAccess.tag	method	public	3	
+sym	php/ir/src/Model/IdentityAccess.php	IdentityAccess.toJson	method	public		
+file	php/ir/src/Model/IdentityHeaderUse.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/IdentityHeaderUse.php	IdentityHeaderUse	class	public		A use of the headers catalogue by an identity.
+sym	php/ir/src/Model/IdentityHeaderUse.php	IdentityHeaderUse.__construct	method	public		
+sym	php/ir/src/Model/IdentityHeaderUse.php	IdentityHeaderUse.fromJson	method	public		
+sym	php/ir/src/Model/IdentityHeaderUse.php	IdentityHeaderUse.toJson	method	public		
+file	php/ir/src/Model/IdentityUnknown.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/IdentityUnknown.php	IdentityUnknown	class	public		A variant this IR revision does not know, kept raw; its tag is the raw object's.
+sym	php/ir/src/Model/IdentityUnknown.php	IdentityUnknown.__construct	method	public		
+sym	php/ir/src/Model/IdentityUnknown.php	IdentityUnknown.raw	method	public	5	A copy: the kept raw object cannot be changed through it.
+sym	php/ir/src/Model/IdentityUnknown.php	IdentityUnknown.tag	method	public	2	
+sym	php/ir/src/Model/IdentityUnknown.php	IdentityUnknown.toJson	method	public		
+file	php/ir/src/Model/IgnoreKeysPolicy.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/IgnoreKeysPolicy.php	IgnoreKeysPolicy	class	public		
+sym	php/ir/src/Model/IgnoreKeysPolicy.php	IgnoreKeysPolicy.__construct	method	public		
+sym	php/ir/src/Model/IgnoreKeysPolicy.php	IgnoreKeysPolicy.fromJson	method	public		
+sym	php/ir/src/Model/IgnoreKeysPolicy.php	IgnoreKeysPolicy.tag	method	public	3	
+sym	php/ir/src/Model/IgnoreKeysPolicy.php	IgnoreKeysPolicy.toJson	method	public		
+file	php/ir/src/Model/IgnoreUnknownQuery.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/IgnoreUnknownQuery.php	IgnoreUnknownQuery	class	public		
+sym	php/ir/src/Model/IgnoreUnknownQuery.php	IgnoreUnknownQuery.__construct	method	public		
+sym	php/ir/src/Model/IgnoreUnknownQuery.php	IgnoreUnknownQuery.fromJson	method	public		
+sym	php/ir/src/Model/IgnoreUnknownQuery.php	IgnoreUnknownQuery.tag	method	public	3	
+sym	php/ir/src/Model/IgnoreUnknownQuery.php	IgnoreUnknownQuery.toJson	method	public		
+file	php/ir/src/Model/InputField.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/InputField.php	InputField	class	public		
+sym	php/ir/src/Model/InputField.php	InputField.__construct	method	public		
+sym	php/ir/src/Model/InputField.php	InputField.fromJson	method	public		
+sym	php/ir/src/Model/InputField.php	InputField.toJson	method	public		
+file	php/ir/src/Model/InputMediaType.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/InputMediaType.php	InputMediaType	class	public		The media type of a request body.
+sym	php/ir/src/Model/InputMediaType.php	InputMediaType.__construct	method	private		
+sym	php/ir/src/Model/InputMediaType.php	InputMediaType.fromJson	method	public		
+sym	php/ir/src/Model/InputMediaType.php	InputMediaType.isKnown	method	public	2	
+sym	php/ir/src/Model/InputMediaType.php	InputMediaType.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/InputMediaType.php	InputMediaType.of	method	public	2	A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/InputMediaType.php	InputMediaType.toJson	method	public		
+file	php/ir/src/Model/InputPolicy.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/InputPolicy.php	InputPolicy	class	public		What the boundary does with a restricted input field sent without the right (A21).
+sym	php/ir/src/Model/InputPolicy.php	InputPolicy.__construct	method	private		
+sym	php/ir/src/Model/InputPolicy.php	InputPolicy.fromJson	method	public		
+sym	php/ir/src/Model/InputPolicy.php	InputPolicy.isKnown	method	public	2	
+sym	php/ir/src/Model/InputPolicy.php	InputPolicy.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/InputPolicy.php	InputPolicy.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/InputPolicy.php	InputPolicy.toJson	method	public		
+file	php/ir/src/Model/InputProof.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/InputProof.php	InputProof	class	public		A body field the compiler adds to the input for a rule proof read in the body (derivation 'rule.proof'): required and sensitive (ADR 0002...
+sym	php/ir/src/Model/InputProof.php	InputProof.__construct	method	public		
+sym	php/ir/src/Model/InputProof.php	InputProof.fromJson	method	public		
+sym	php/ir/src/Model/InputProof.php	InputProof.toJson	method	public		
+file	php/ir/src/Model/Int64Wire.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Int64Wire.php	Int64Wire	class	public		How an int64 value is sent: its string form, or a JSON number.
+sym	php/ir/src/Model/Int64Wire.php	Int64Wire.__construct	method	private		
+sym	php/ir/src/Model/Int64Wire.php	Int64Wire.fromJson	method	public		
+sym	php/ir/src/Model/Int64Wire.php	Int64Wire.isKnown	method	public	2	
+sym	php/ir/src/Model/Int64Wire.php	Int64Wire.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/Int64Wire.php	Int64Wire.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/Int64Wire.php	Int64Wire.toJson	method	public		
+file	php/ir/src/Model/InternalPolicy.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/InternalPolicy.php	InternalPolicy	class	public		Whether a document lists internal operations.
+sym	php/ir/src/Model/InternalPolicy.php	InternalPolicy.__construct	method	private		
+sym	php/ir/src/Model/InternalPolicy.php	InternalPolicy.fromJson	method	public		
+sym	php/ir/src/Model/InternalPolicy.php	InternalPolicy.isKnown	method	public	2	
+sym	php/ir/src/Model/InternalPolicy.php	InternalPolicy.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/InternalPolicy.php	InternalPolicy.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/InternalPolicy.php	InternalPolicy.toJson	method	public		
+file	php/ir/src/Model/IrHydration.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/IrHydration.php	IrHydration	class	public		Reads the output of json_decode($text) (objects as stdClass, no associative mode) into the model and writes the model back as data json_e...
+sym	php/ir/src/Model/IrHydration.php	IrHydration.boolean	method	public	2	
+sym	php/ir/src/Model/IrHydration.php	IrHydration.copy	method	public	2	A deep copy of decoded JSON, so that the model never shares a value with its caller.
+sym	php/ir/src/Model/IrHydration.php	IrHydration.copyObject	method	public	2	
+sym	php/ir/src/Model/IrHydration.php	IrHydration.encodeList	method	public		
+sym	php/ir/src/Model/IrHydration.php	IrHydration.encodeMap	method	public		A map as an object, so that an empty map is {} and a key like 1042 stays a string.
+sym	php/ir/src/Model/IrHydration.php	IrHydration.integer	method	public	3	An IR integer from -(2^53 - 1) to 2^53 - 1: a JSON integer, or a number written with a fraction of zero ('2.0').
+sym	php/ir/src/Model/IrHydration.php	IrHydration.jsonType	method	public		
+sym	php/ir/src/Model/IrHydration.php	IrHydration.listOf	method	public		
+sym	php/ir/src/Model/IrHydration.php	IrHydration.mapOf	method	public		
+sym	php/ir/src/Model/IrHydration.php	IrHydration.object	method	public	2	
+sym	php/ir/src/Model/IrHydration.php	IrHydration.optional	method	public	2	An optional member: absent and a JSON null are both null.
+sym	php/ir/src/Model/IrHydration.php	IrHydration.optionalOpaque	method	public		An optional opaque member: absent is 'null', a JSON 'null' is 'IrOpaque(null)'.
+sym	php/ir/src/Model/IrHydration.php	IrHydration.required	method	public		
+sym	php/ir/src/Model/IrHydration.php	IrHydration.string	method	public	7	
+sym	php/ir/src/Model/IrHydration.php	IrHydration.tag	method	public	4	A variant read on its own must carry its own tag.
+sym	php/ir/src/Model/IrHydration.php	IrHydration.unionTag	method	public		The tag of a union object: a string member, or an error naming the union.
+file	php/ir/src/Model/IrModelException.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/IrModelException.php	IrModelException	class	public		The JSON does not have the shape of the IR model: the message names the definition and member, never a value.
+file	php/ir/src/Model/IrModelVersion.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/IrModelVersion.php	IrModelVersion	class	public		The IR versions this model was generated for (ADR 0005 section 2).
+file	php/ir/src/Model/IrOpaque.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/IrOpaque.php	IrOpaque	class	public	2	An optional opaque member that is present.
+sym	php/ir/src/Model/IrOpaque.php	IrOpaque.__construct	method	public		
+sym	php/ir/src/Model/IrOpaque.php	IrOpaque.value	method	public	4	A copy: the kept value cannot be changed through it.
+file	php/ir/src/Model/IrShape.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/IrShape.php	IrShape	class	public		The shape of the IR the reader walks on the raw JSON to find an unknown tag or value of a must-act definition (ADR 0005 section 3): a def...
+sym	php/ir/src/Model/IrShape.php	IrShape.__construct	method	private		
+sym	php/ir/src/Model/IrShape.php	IrShape.items	method	public	2	
+sym	php/ir/src/Model/IrShape.php	IrShape.named	method	public	2	
+sym	php/ir/src/Model/IrShape.php	IrShape.openEnum	method	public	2	
+sym	php/ir/src/Model/IrShape.php	IrShape.struct	method	public	4	
+sym	php/ir/src/Model/IrShape.php	IrShape.union	method	public	4	
+sym	php/ir/src/Model/IrShape.php	IrShape.values	method	public	3	
+file	php/ir/src/Model/IrShapes.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/IrShapes.php	IrShapes	class	public		The shape of every IR definition that the must-act walk enters, by schema name.
+sym	php/ir/src/Model/IrShapes.php	IrShapes.table	method	public		
+file	php/ir/src/Model/IrTypes.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/IrTypes.php	IrTypes	class	public		The IR's alias definitions, as type aliases for static analysis.
+file	php/ir/src/Model/JsonContent.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/JsonContent.php	JsonContent	class	public		A form or multipart text field holding JSON.
+sym	php/ir/src/Model/JsonContent.php	JsonContent.__construct	method	public		
+sym	php/ir/src/Model/JsonContent.php	JsonContent.fromJson	method	public		
+sym	php/ir/src/Model/JsonContent.php	JsonContent.toJson	method	public		
+file	php/ir/src/Model/JsonMediaType.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/JsonMediaType.php	JsonMediaType	class	public		The media type of a JSON text field.
+sym	php/ir/src/Model/JsonMediaType.php	JsonMediaType.__construct	method	private		
+sym	php/ir/src/Model/JsonMediaType.php	JsonMediaType.fromJson	method	public		
+sym	php/ir/src/Model/JsonMediaType.php	JsonMediaType.isKnown	method	public	2	
+sym	php/ir/src/Model/JsonMediaType.php	JsonMediaType.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/JsonMediaType.php	JsonMediaType.of	method	public	2	A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/JsonMediaType.php	JsonMediaType.toJson	method	public		
+file	php/ir/src/Model/KeepKeysPolicy.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/KeepKeysPolicy.php	KeepKeysPolicy	class	public		
+sym	php/ir/src/Model/KeepKeysPolicy.php	KeepKeysPolicy.__construct	method	public		
+sym	php/ir/src/Model/KeepKeysPolicy.php	KeepKeysPolicy.fromJson	method	public		
+sym	php/ir/src/Model/KeepKeysPolicy.php	KeepKeysPolicy.tag	method	public	3	
+sym	php/ir/src/Model/KeepKeysPolicy.php	KeepKeysPolicy.toJson	method	public		
+file	php/ir/src/Model/KeysPolicy.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/KeysPolicy.php	KeysPolicy	class	public		Unknown keys of a signed identity's payload: ignored or kept, with the reason.
+sym	php/ir/src/Model/KeysPolicy.php	KeysPolicy.fromJson	method	public		
+sym	php/ir/src/Model/KeysPolicy.php	KeysPolicy.tag	method	public	3	The tag member 'policy': it picks the variant.
+sym	php/ir/src/Model/KeysPolicy.php	KeysPolicy.toJson	method	public		
+file	php/ir/src/Model/KeysPolicyUnknown.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/KeysPolicyUnknown.php	KeysPolicyUnknown	class	public		A variant this IR revision does not know, kept raw; its tag is the raw object's.
+sym	php/ir/src/Model/KeysPolicyUnknown.php	KeysPolicyUnknown.__construct	method	public		
+sym	php/ir/src/Model/KeysPolicyUnknown.php	KeysPolicyUnknown.raw	method	public	5	A copy: the kept raw object cannot be changed through it.
+sym	php/ir/src/Model/KeysPolicyUnknown.php	KeysPolicyUnknown.tag	method	public	2	
+sym	php/ir/src/Model/KeysPolicyUnknown.php	KeysPolicyUnknown.toJson	method	public		
+file	php/ir/src/Model/LabelApiVersion.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/LabelApiVersion.php	LabelApiVersion	class	public		
+sym	php/ir/src/Model/LabelApiVersion.php	LabelApiVersion.__construct	method	public		
+sym	php/ir/src/Model/LabelApiVersion.php	LabelApiVersion.fromJson	method	public		
+sym	php/ir/src/Model/LabelApiVersion.php	LabelApiVersion.tag	method	public	3	
+sym	php/ir/src/Model/LabelApiVersion.php	LabelApiVersion.toJson	method	public		
+file	php/ir/src/Model/Lint.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Lint.php	Lint	class	public		
+sym	php/ir/src/Model/Lint.php	Lint.__construct	method	public		
+sym	php/ir/src/Model/Lint.php	Lint.fromJson	method	public		
+sym	php/ir/src/Model/Lint.php	Lint.toJson	method	public		
+file	php/ir/src/Model/LintAllow.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/LintAllow.php	LintAllow	class	public		An allow of ADR 0002 section 12.
+sym	php/ir/src/Model/LintAllow.php	LintAllow.__construct	method	public		
+sym	php/ir/src/Model/LintAllow.php	LintAllow.fromJson	method	public		
+sym	php/ir/src/Model/LintAllow.php	LintAllow.toJson	method	public		
+file	php/ir/src/Model/LintRule.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/LintRule.php	LintRule	class	public		A resolved lint severity.
+sym	php/ir/src/Model/LintRule.php	LintRule.__construct	method	public		
+sym	php/ir/src/Model/LintRule.php	LintRule.fromJson	method	public		
+sym	php/ir/src/Model/LintRule.php	LintRule.toJson	method	public		
+file	php/ir/src/Model/LintSeverity.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/LintSeverity.php	LintSeverity	class	public		A lint severity.
+sym	php/ir/src/Model/LintSeverity.php	LintSeverity.__construct	method	private		
+sym	php/ir/src/Model/LintSeverity.php	LintSeverity.fromJson	method	public		
+sym	php/ir/src/Model/LintSeverity.php	LintSeverity.isKnown	method	public	2	
+sym	php/ir/src/Model/LintSeverity.php	LintSeverity.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/LintSeverity.php	LintSeverity.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/LintSeverity.php	LintSeverity.toJson	method	public		
+file	php/ir/src/Model/LiteralTemplate.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/LiteralTemplate.php	LiteralTemplate	class	public		
+sym	php/ir/src/Model/LiteralTemplate.php	LiteralTemplate.__construct	method	public		
+sym	php/ir/src/Model/LiteralTemplate.php	LiteralTemplate.fromJson	method	public		
+sym	php/ir/src/Model/LiteralTemplate.php	LiteralTemplate.tag	method	public	3	
+sym	php/ir/src/Model/LiteralTemplate.php	LiteralTemplate.toJson	method	public		
+file	php/ir/src/Model/MapSchema.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/MapSchema.php	MapSchema	class	public		
+sym	php/ir/src/Model/MapSchema.php	MapSchema.__construct	method	public		
+sym	php/ir/src/Model/MapSchema.php	MapSchema.extensions	method	public	2	
+sym	php/ir/src/Model/MapSchema.php	MapSchema.fromJson	method	public		
+sym	php/ir/src/Model/MapSchema.php	MapSchema.tag	method	public	3	
+sym	php/ir/src/Model/MapSchema.php	MapSchema.toJson	method	public		
+file	php/ir/src/Model/Maturity.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Maturity.php	Maturity	class	public		
+sym	php/ir/src/Model/Maturity.php	Maturity.__construct	method	private		
+sym	php/ir/src/Model/Maturity.php	Maturity.fromJson	method	public		
+sym	php/ir/src/Model/Maturity.php	Maturity.isKnown	method	public	2	
+sym	php/ir/src/Model/Maturity.php	Maturity.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/Maturity.php	Maturity.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/Maturity.php	Maturity.toJson	method	public		
+file	php/ir/src/Model/MaturitySource.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/MaturitySource.php	MaturitySource	class	public		Where an operation's maturity comes from.
+sym	php/ir/src/Model/MaturitySource.php	MaturitySource.__construct	method	private		
+sym	php/ir/src/Model/MaturitySource.php	MaturitySource.fromJson	method	public		
+sym	php/ir/src/Model/MaturitySource.php	MaturitySource.isKnown	method	public	2	
+sym	php/ir/src/Model/MaturitySource.php	MaturitySource.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/MaturitySource.php	MaturitySource.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/MaturitySource.php	MaturitySource.toJson	method	public		
+file	php/ir/src/Model/MemberName.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/MemberName.php	MemberName	class	public		The name of an object template member: literal text, or a slot.
+sym	php/ir/src/Model/MemberName.php	MemberName.fromJson	method	public		
+sym	php/ir/src/Model/MemberName.php	MemberName.tag	method	public	2	The tag member 'kind': it picks the variant.
+sym	php/ir/src/Model/MemberName.php	MemberName.toJson	method	public		
+file	php/ir/src/Model/MemberNameUnknown.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/MemberNameUnknown.php	MemberNameUnknown	class	public		A variant this IR revision does not know, kept raw; its tag is the raw object's.
+sym	php/ir/src/Model/MemberNameUnknown.php	MemberNameUnknown.__construct	method	public		
+sym	php/ir/src/Model/MemberNameUnknown.php	MemberNameUnknown.raw	method	public	5	A copy: the kept raw object cannot be changed through it.
+sym	php/ir/src/Model/MemberNameUnknown.php	MemberNameUnknown.tag	method	public	2	
+sym	php/ir/src/Model/MemberNameUnknown.php	MemberNameUnknown.toJson	method	public		
+file	php/ir/src/Model/MetaFill.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/MetaFill.php	MetaFill	class	public		Who fills a $meta member; 'source' reads the member 'source'.
+sym	php/ir/src/Model/MetaFill.php	MetaFill.__construct	method	private		
+sym	php/ir/src/Model/MetaFill.php	MetaFill.fromJson	method	public		
+sym	php/ir/src/Model/MetaFill.php	MetaFill.isKnown	method	public	2	
+sym	php/ir/src/Model/MetaFill.php	MetaFill.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/MetaFill.php	MetaFill.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/MetaFill.php	MetaFill.toJson	method	public		
+file	php/ir/src/Model/MetaMember.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/MetaMember.php	MetaMember	class	public		A member of the format's $meta: 'source' set if and only if 'fill' is 'source' (invariant ir.meta.source).
+sym	php/ir/src/Model/MetaMember.php	MetaMember.__construct	method	public		
+sym	php/ir/src/Model/MetaMember.php	MetaMember.fromJson	method	public		
+sym	php/ir/src/Model/MetaMember.php	MetaMember.toJson	method	public		
+file	php/ir/src/Model/Name.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Name.php	Name	class	public		A canonical name: word segments plus a role, never a final identifier (ADR 0007 section 1 and its amendment).
+sym	php/ir/src/Model/Name.php	Name.__construct	method	public		
+sym	php/ir/src/Model/Name.php	Name.fromJson	method	public		
+sym	php/ir/src/Model/Name.php	Name.toJson	method	public		
+file	php/ir/src/Model/NameRole.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/NameRole.php	NameRole	class	public		The role of a name (ADR 0007 section 1).
+sym	php/ir/src/Model/NameRole.php	NameRole.__construct	method	private		
+sym	php/ir/src/Model/NameRole.php	NameRole.fromJson	method	public		
+sym	php/ir/src/Model/NameRole.php	NameRole.isKnown	method	public	2	
+sym	php/ir/src/Model/NameRole.php	NameRole.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/NameRole.php	NameRole.of	method	public	2	A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/NameRole.php	NameRole.toJson	method	public		
+file	php/ir/src/Model/NamedTemplate.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/NamedTemplate.php	NamedTemplate	class	public		
+sym	php/ir/src/Model/NamedTemplate.php	NamedTemplate.__construct	method	public		
+sym	php/ir/src/Model/NamedTemplate.php	NamedTemplate.fromJson	method	public		
+sym	php/ir/src/Model/NamedTemplate.php	NamedTemplate.toJson	method	public		
+file	php/ir/src/Model/NatureBase.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/NatureBase.php	NatureBase	class	public		A base nature: every client's retry rule reads it.
+sym	php/ir/src/Model/NatureBase.php	NatureBase.__construct	method	private		
+sym	php/ir/src/Model/NatureBase.php	NatureBase.fromJson	method	public		
+sym	php/ir/src/Model/NatureBase.php	NatureBase.isKnown	method	public	2	
+sym	php/ir/src/Model/NatureBase.php	NatureBase.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/NatureBase.php	NatureBase.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/NatureBase.php	NatureBase.toJson	method	public		
+file	php/ir/src/Model/NatureDecl.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/NatureDecl.php	NatureDecl	class	public		A nature of the contract (ADR 0002 section 11).
+sym	php/ir/src/Model/NatureDecl.php	NatureDecl.__construct	method	public		
+sym	php/ir/src/Model/NatureDecl.php	NatureDecl.fromJson	method	public		
+sym	php/ir/src/Model/NatureDecl.php	NatureDecl.toJson	method	public		
+file	php/ir/src/Model/NoSubject.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/NoSubject.php	NoSubject	class	public		
+sym	php/ir/src/Model/NoSubject.php	NoSubject.__construct	method	public		
+sym	php/ir/src/Model/NoSubject.php	NoSubject.fromJson	method	public		
+sym	php/ir/src/Model/NoSubject.php	NoSubject.tag	method	public	3	
+sym	php/ir/src/Model/NoSubject.php	NoSubject.toJson	method	public		
+file	php/ir/src/Model/OAuth2.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/OAuth2.php	OAuth2	class	public		The OAuth 2 facts of a bearer scheme, for documents only.
+sym	php/ir/src/Model/OAuth2.php	OAuth2.__construct	method	public		
+sym	php/ir/src/Model/OAuth2.php	OAuth2.fromJson	method	public		
+sym	php/ir/src/Model/OAuth2.php	OAuth2.toJson	method	public		
+file	php/ir/src/Model/ObjectSchema.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ObjectSchema.php	ObjectSchema	class	public		
+sym	php/ir/src/Model/ObjectSchema.php	ObjectSchema.__construct	method	public		
+sym	php/ir/src/Model/ObjectSchema.php	ObjectSchema.extensions	method	public	2	
+sym	php/ir/src/Model/ObjectSchema.php	ObjectSchema.fromJson	method	public		
+sym	php/ir/src/Model/ObjectSchema.php	ObjectSchema.tag	method	public	3	
+sym	php/ir/src/Model/ObjectSchema.php	ObjectSchema.toJson	method	public		
+file	php/ir/src/Model/ObjectTemplate.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ObjectTemplate.php	ObjectTemplate	class	public		
+sym	php/ir/src/Model/ObjectTemplate.php	ObjectTemplate.__construct	method	public		
+sym	php/ir/src/Model/ObjectTemplate.php	ObjectTemplate.fromJson	method	public		
+sym	php/ir/src/Model/ObjectTemplate.php	ObjectTemplate.tag	method	public	3	
+sym	php/ir/src/Model/ObjectTemplate.php	ObjectTemplate.toJson	method	public		
+file	php/ir/src/Model/ObjectTemplateMember.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ObjectTemplateMember.php	ObjectTemplateMember	class	public		
+sym	php/ir/src/Model/ObjectTemplateMember.php	ObjectTemplateMember.__construct	method	public		
+sym	php/ir/src/Model/ObjectTemplateMember.php	ObjectTemplateMember.fromJson	method	public		
+sym	php/ir/src/Model/ObjectTemplateMember.php	ObjectTemplateMember.toJson	method	public		
+file	php/ir/src/Model/OpShorthand.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/OpShorthand.php	OpShorthand	class	public		The ops shorthand an operation came from.
+sym	php/ir/src/Model/OpShorthand.php	OpShorthand.__construct	method	private		
+sym	php/ir/src/Model/OpShorthand.php	OpShorthand.fromJson	method	public		
+sym	php/ir/src/Model/OpShorthand.php	OpShorthand.isKnown	method	public	2	
+sym	php/ir/src/Model/OpShorthand.php	OpShorthand.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/OpShorthand.php	OpShorthand.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/OpShorthand.php	OpShorthand.toJson	method	public		
+file	php/ir/src/Model/OpaqueTypeUse.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/OpaqueTypeUse.php	OpaqueTypeUse	class	public		Any JSON value, unchecked (ADR 0003 section 2).
+sym	php/ir/src/Model/OpaqueTypeUse.php	OpaqueTypeUse.__construct	method	public		
+sym	php/ir/src/Model/OpaqueTypeUse.php	OpaqueTypeUse.fromJson	method	public		
+sym	php/ir/src/Model/OpaqueTypeUse.php	OpaqueTypeUse.tag	method	public	3	
+sym	php/ir/src/Model/OpaqueTypeUse.php	OpaqueTypeUse.toJson	method	public		
+file	php/ir/src/Model/Operation.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Operation.php	Operation	class	public		An HTTP operation (ADR 0004 section 7).
+sym	php/ir/src/Model/Operation.php	Operation.__construct	method	public		
+sym	php/ir/src/Model/Operation.php	Operation.extensions	method	public	2	
+sym	php/ir/src/Model/Operation.php	Operation.fromJson	method	public		
+sym	php/ir/src/Model/Operation.php	Operation.toJson	method	public		
+file	php/ir/src/Model/OperationError.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/OperationError.php	OperationError	class	public		A code the operation can answer, declared or derived.
+sym	php/ir/src/Model/OperationError.php	OperationError.__construct	method	public		
+sym	php/ir/src/Model/OperationError.php	OperationError.fromJson	method	public		
+sym	php/ir/src/Model/OperationError.php	OperationError.toJson	method	public		
+file	php/ir/src/Model/OperationExample.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/OperationExample.php	OperationExample	class	public		A route example; with 'error', 'value' holds the code's params.
+sym	php/ir/src/Model/OperationExample.php	OperationExample.__construct	method	public		
+sym	php/ir/src/Model/OperationExample.php	OperationExample.fromJson	method	public		
+sym	php/ir/src/Model/OperationExample.php	OperationExample.toJson	method	public		
+file	php/ir/src/Model/OperationInput.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/OperationInput.php	OperationInput	class	public		The request body.
+sym	php/ir/src/Model/OperationInput.php	OperationInput.__construct	method	public		
+sym	php/ir/src/Model/OperationInput.php	OperationInput.fromJson	method	public		
+sym	php/ir/src/Model/OperationInput.php	OperationInput.toJson	method	public		
+file	php/ir/src/Model/OperationMaturity.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/OperationMaturity.php	OperationMaturity	class	public		
+sym	php/ir/src/Model/OperationMaturity.php	OperationMaturity.__construct	method	public		
+sym	php/ir/src/Model/OperationMaturity.php	OperationMaturity.fromJson	method	public		
+sym	php/ir/src/Model/OperationMaturity.php	OperationMaturity.toJson	method	public		
+file	php/ir/src/Model/OperationRef.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/OperationRef.php	OperationRef	class	public		A kind-tagged operation reference (ADR 0014).
+sym	php/ir/src/Model/OperationRef.php	OperationRef.__construct	method	public		
+sym	php/ir/src/Model/OperationRef.php	OperationRef.fromJson	method	public		
+sym	php/ir/src/Model/OperationRef.php	OperationRef.toJson	method	public		
+file	php/ir/src/Model/OperationResource.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/OperationResource.php	OperationResource	class	public		The collection or single it belongs to.
+sym	php/ir/src/Model/OperationResource.php	OperationResource.__construct	method	public		
+sym	php/ir/src/Model/OperationResource.php	OperationResource.fromJson	method	public		
+sym	php/ir/src/Model/OperationResource.php	OperationResource.toJson	method	public		
+file	php/ir/src/Model/OperationScope.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/OperationScope.php	OperationScope	class	public		
+sym	php/ir/src/Model/OperationScope.php	OperationScope.__construct	method	public		
+sym	php/ir/src/Model/OperationScope.php	OperationScope.fromJson	method	public		
+sym	php/ir/src/Model/OperationScope.php	OperationScope.toJson	method	public		
+file	php/ir/src/Model/OptionalAccess.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/OptionalAccess.php	OptionalAccess	class	public		
+sym	php/ir/src/Model/OptionalAccess.php	OptionalAccess.__construct	method	public		
+sym	php/ir/src/Model/OptionalAccess.php	OptionalAccess.fromJson	method	public		
+sym	php/ir/src/Model/OptionalAccess.php	OptionalAccess.tag	method	public	3	
+sym	php/ir/src/Model/OptionalAccess.php	OptionalAccess.toJson	method	public		
+file	php/ir/src/Model/Origin.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Origin.php	Origin	class	public		Where an element was declared: a JSON Pointer into the merged authoring tree of its layer (ADR 0004 section 6).
+sym	php/ir/src/Model/Origin.php	Origin.__construct	method	public		
+sym	php/ir/src/Model/Origin.php	Origin.fromJson	method	public		
+sym	php/ir/src/Model/Origin.php	Origin.toJson	method	public		
+file	php/ir/src/Model/OutputEnumForm.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/OutputEnumForm.php	OutputEnumForm	class	public		Whether an output enum is closed, or open with a fallback a client keeps.
+sym	php/ir/src/Model/OutputEnumForm.php	OutputEnumForm.__construct	method	private		
+sym	php/ir/src/Model/OutputEnumForm.php	OutputEnumForm.fromJson	method	public		
+sym	php/ir/src/Model/OutputEnumForm.php	OutputEnumForm.isKnown	method	public	2	
+sym	php/ir/src/Model/OutputEnumForm.php	OutputEnumForm.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/OutputEnumForm.php	OutputEnumForm.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/OutputEnumForm.php	OutputEnumForm.toJson	method	public		
+file	php/ir/src/Model/OverLimitPolicy.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/OverLimitPolicy.php	OverLimitPolicy	class	public		What a limit above maxLimit does.
+sym	php/ir/src/Model/OverLimitPolicy.php	OverLimitPolicy.__construct	method	private		
+sym	php/ir/src/Model/OverLimitPolicy.php	OverLimitPolicy.fromJson	method	public		
+sym	php/ir/src/Model/OverLimitPolicy.php	OverLimitPolicy.isKnown	method	public	2	
+sym	php/ir/src/Model/OverLimitPolicy.php	OverLimitPolicy.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/OverLimitPolicy.php	OverLimitPolicy.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/OverLimitPolicy.php	OverLimitPolicy.toJson	method	public		
+file	php/ir/src/Model/Owner.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Owner.php	Owner	class	public		
+sym	php/ir/src/Model/Owner.php	Owner.__construct	method	public		
+sym	php/ir/src/Model/Owner.php	Owner.fromJson	method	public		
+sym	php/ir/src/Model/Owner.php	Owner.toJson	method	public		
+file	php/ir/src/Model/OwnerKind.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/OwnerKind.php	OwnerKind	class	public		Who owns the resource an operation writes.
+sym	php/ir/src/Model/OwnerKind.php	OwnerKind.__construct	method	private		
+sym	php/ir/src/Model/OwnerKind.php	OwnerKind.fromJson	method	public		
+sym	php/ir/src/Model/OwnerKind.php	OwnerKind.isKnown	method	public	2	
+sym	php/ir/src/Model/OwnerKind.php	OwnerKind.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/OwnerKind.php	OwnerKind.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/OwnerKind.php	OwnerKind.toJson	method	public		
+file	php/ir/src/Model/PackRef.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/PackRef.php	PackRef	class	public		A pack applied, in application order.
+sym	php/ir/src/Model/PackRef.php	PackRef.__construct	method	public		
+sym	php/ir/src/Model/PackRef.php	PackRef.fromJson	method	public		
+sym	php/ir/src/Model/PackRef.php	PackRef.toJson	method	public		
+file	php/ir/src/Model/Paging.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Paging.php	Paging	class	public		The paging of a list; 'style' is absent for an unpaged list.
+sym	php/ir/src/Model/Paging.php	Paging.__construct	method	public		
+sym	php/ir/src/Model/Paging.php	Paging.fromJson	method	public		
+sym	php/ir/src/Model/Paging.php	Paging.toJson	method	public		
+file	php/ir/src/Model/PagingLink.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/PagingLink.php	PagingLink	class	public		
+sym	php/ir/src/Model/PagingLink.php	PagingLink.__construct	method	public		
+sym	php/ir/src/Model/PagingLink.php	PagingLink.fromJson	method	public		
+sym	php/ir/src/Model/PagingLink.php	PagingLink.toJson	method	public		
+file	php/ir/src/Model/PagingParamPlacement.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/PagingParamPlacement.php	PagingParamPlacement	class	public		Where a paging request parameter is read.
+sym	php/ir/src/Model/PagingParamPlacement.php	PagingParamPlacement.__construct	method	private		
+sym	php/ir/src/Model/PagingParamPlacement.php	PagingParamPlacement.fromJson	method	public		
+sym	php/ir/src/Model/PagingParamPlacement.php	PagingParamPlacement.isKnown	method	public	2	
+sym	php/ir/src/Model/PagingParamPlacement.php	PagingParamPlacement.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/PagingParamPlacement.php	PagingParamPlacement.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/PagingParamPlacement.php	PagingParamPlacement.toJson	method	public		
+file	php/ir/src/Model/PagingParamStyle.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/PagingParamStyle.php	PagingParamStyle	class	public		How a sort parameter is written.
+sym	php/ir/src/Model/PagingParamStyle.php	PagingParamStyle.__construct	method	private		
+sym	php/ir/src/Model/PagingParamStyle.php	PagingParamStyle.fromJson	method	public		
+sym	php/ir/src/Model/PagingParamStyle.php	PagingParamStyle.isKnown	method	public	2	
+sym	php/ir/src/Model/PagingParamStyle.php	PagingParamStyle.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/PagingParamStyle.php	PagingParamStyle.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/PagingParamStyle.php	PagingParamStyle.toJson	method	public		
+file	php/ir/src/Model/PagingPosition.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/PagingPosition.php	PagingPosition	class	public		How a paging style positions a page.
+sym	php/ir/src/Model/PagingPosition.php	PagingPosition.__construct	method	private		
+sym	php/ir/src/Model/PagingPosition.php	PagingPosition.fromJson	method	public		
+sym	php/ir/src/Model/PagingPosition.php	PagingPosition.isKnown	method	public	2	
+sym	php/ir/src/Model/PagingPosition.php	PagingPosition.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/PagingPosition.php	PagingPosition.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/PagingPosition.php	PagingPosition.toJson	method	public		
+file	php/ir/src/Model/PagingRequestRole.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/PagingRequestRole.php	PagingRequestRole	class	public		
+sym	php/ir/src/Model/PagingRequestRole.php	PagingRequestRole.__construct	method	public		
+sym	php/ir/src/Model/PagingRequestRole.php	PagingRequestRole.fromJson	method	public		
+sym	php/ir/src/Model/PagingRequestRole.php	PagingRequestRole.toJson	method	public		
+file	php/ir/src/Model/PagingResponse.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/PagingResponse.php	PagingResponse	class	public		
+sym	php/ir/src/Model/PagingResponse.php	PagingResponse.__construct	method	public		
+sym	php/ir/src/Model/PagingResponse.php	PagingResponse.fromJson	method	public		
+sym	php/ir/src/Model/PagingResponse.php	PagingResponse.toJson	method	public		
+file	php/ir/src/Model/PagingRole.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/PagingRole.php	PagingRole	class	public		The role of a paging request parameter.
+sym	php/ir/src/Model/PagingRole.php	PagingRole.__construct	method	private		
+sym	php/ir/src/Model/PagingRole.php	PagingRole.fromJson	method	public		
+sym	php/ir/src/Model/PagingRole.php	PagingRole.isKnown	method	public	2	
+sym	php/ir/src/Model/PagingRole.php	PagingRole.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/PagingRole.php	PagingRole.of	method	public	2	A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/PagingRole.php	PagingRole.toJson	method	public		
+file	php/ir/src/Model/PagingStyle.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/PagingStyle.php	PagingStyle	class	public		A paging style (A31).
+sym	php/ir/src/Model/PagingStyle.php	PagingStyle.__construct	method	public		
+sym	php/ir/src/Model/PagingStyle.php	PagingStyle.fromJson	method	public		
+sym	php/ir/src/Model/PagingStyle.php	PagingStyle.toJson	method	public		
+file	php/ir/src/Model/PagingToken.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/PagingToken.php	PagingToken	class	public		What a paging token holds.
+sym	php/ir/src/Model/PagingToken.php	PagingToken.__construct	method	private		
+sym	php/ir/src/Model/PagingToken.php	PagingToken.fromJson	method	public		
+sym	php/ir/src/Model/PagingToken.php	PagingToken.isKnown	method	public	2	
+sym	php/ir/src/Model/PagingToken.php	PagingToken.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/PagingToken.php	PagingToken.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/PagingToken.php	PagingToken.toJson	method	public		
+file	php/ir/src/Model/Param.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Param.php	Param	class	public		A path, query or header parameter, declared (origin) or derived (derivedFrom).
+sym	php/ir/src/Model/Param.php	Param.__construct	method	public		
+sym	php/ir/src/Model/Param.php	Param.fromJson	method	public		
+sym	php/ir/src/Model/Param.php	Param.toJson	method	public		
+file	php/ir/src/Model/Params.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Params.php	Params	class	public		
+sym	php/ir/src/Model/Params.php	Params.__construct	method	public		
+sym	php/ir/src/Model/Params.php	Params.fromJson	method	public		
+sym	php/ir/src/Model/Params.php	Params.toJson	method	public		
+file	php/ir/src/Model/PathApiVersion.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/PathApiVersion.php	PathApiVersion	class	public		
+sym	php/ir/src/Model/PathApiVersion.php	PathApiVersion.__construct	method	public		
+sym	php/ir/src/Model/PathApiVersion.php	PathApiVersion.fromJson	method	public		
+sym	php/ir/src/Model/PathApiVersion.php	PathApiVersion.tag	method	public	3	
+sym	php/ir/src/Model/PathApiVersion.php	PathApiVersion.toJson	method	public		
+file	php/ir/src/Model/PathVersion.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/PathVersion.php	PathVersion	class	public		
+sym	php/ir/src/Model/PathVersion.php	PathVersion.__construct	method	public		
+sym	php/ir/src/Model/PathVersion.php	PathVersion.fromJson	method	public		
+sym	php/ir/src/Model/PathVersion.php	PathVersion.toJson	method	public		
+file	php/ir/src/Model/PathVersionMode.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/PathVersionMode.php	PathVersionMode	class	public		Whether paths carry the version prefix.
+sym	php/ir/src/Model/PathVersionMode.php	PathVersionMode.__construct	method	private		
+sym	php/ir/src/Model/PathVersionMode.php	PathVersionMode.fromJson	method	public		
+sym	php/ir/src/Model/PathVersionMode.php	PathVersionMode.isKnown	method	public	2	
+sym	php/ir/src/Model/PathVersionMode.php	PathVersionMode.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/PathVersionMode.php	PathVersionMode.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/PathVersionMode.php	PathVersionMode.toJson	method	public		
+file	php/ir/src/Model/Pattern.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Pattern.php	Pattern	class	public		A pattern refinement: the written text and its normalised form (ADR 0003 section 9).
+sym	php/ir/src/Model/Pattern.php	Pattern.__construct	method	public		
+sym	php/ir/src/Model/Pattern.php	Pattern.fromJson	method	public		
+sym	php/ir/src/Model/Pattern.php	Pattern.toJson	method	public		
+file	php/ir/src/Model/PlainMemberName.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/PlainMemberName.php	PlainMemberName	class	public		
+sym	php/ir/src/Model/PlainMemberName.php	PlainMemberName.__construct	method	public		
+sym	php/ir/src/Model/PlainMemberName.php	PlainMemberName.fromJson	method	public		
+sym	php/ir/src/Model/PlainMemberName.php	PlainMemberName.tag	method	public	3	
+sym	php/ir/src/Model/PlainMemberName.php	PlainMemberName.toJson	method	public		
+file	php/ir/src/Model/PlainTextPart.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/PlainTextPart.php	PlainTextPart	class	public		
+sym	php/ir/src/Model/PlainTextPart.php	PlainTextPart.__construct	method	public		
+sym	php/ir/src/Model/PlainTextPart.php	PlainTextPart.fromJson	method	public		
+sym	php/ir/src/Model/PlainTextPart.php	PlainTextPart.tag	method	public	3	
+sym	php/ir/src/Model/PlainTextPart.php	PlainTextPart.toJson	method	public		
+file	php/ir/src/Model/Principal.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Principal.php	Principal	class	public		The principal schema: one schema, or one per credential variant.
+sym	php/ir/src/Model/Principal.php	Principal.fromJson	method	public		
+sym	php/ir/src/Model/Principal.php	Principal.tag	method	public	2	The tag member 'kind': it picks the variant.
+sym	php/ir/src/Model/Principal.php	Principal.toJson	method	public		
+file	php/ir/src/Model/PrincipalRequirement.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/PrincipalRequirement.php	PrincipalRequirement	class	public		
+sym	php/ir/src/Model/PrincipalRequirement.php	PrincipalRequirement.__construct	method	public		
+sym	php/ir/src/Model/PrincipalRequirement.php	PrincipalRequirement.fromJson	method	public		
+sym	php/ir/src/Model/PrincipalRequirement.php	PrincipalRequirement.toJson	method	public		
+file	php/ir/src/Model/PrincipalUnknown.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/PrincipalUnknown.php	PrincipalUnknown	class	public		A variant this IR revision does not know, kept raw; its tag is the raw object's.
+sym	php/ir/src/Model/PrincipalUnknown.php	PrincipalUnknown.__construct	method	public		
+sym	php/ir/src/Model/PrincipalUnknown.php	PrincipalUnknown.raw	method	public	5	A copy: the kept raw object cannot be changed through it.
+sym	php/ir/src/Model/PrincipalUnknown.php	PrincipalUnknown.tag	method	public	2	
+sym	php/ir/src/Model/PrincipalUnknown.php	PrincipalUnknown.toJson	method	public		
+file	php/ir/src/Model/ProofPlacement.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ProofPlacement.php	ProofPlacement	class	public		Where a rule proof is read.
+sym	php/ir/src/Model/ProofPlacement.php	ProofPlacement.__construct	method	private		
+sym	php/ir/src/Model/ProofPlacement.php	ProofPlacement.fromJson	method	public		
+sym	php/ir/src/Model/ProofPlacement.php	ProofPlacement.isKnown	method	public	2	
+sym	php/ir/src/Model/ProofPlacement.php	ProofPlacement.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/ProofPlacement.php	ProofPlacement.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/ProofPlacement.php	ProofPlacement.toJson	method	public		
+file	php/ir/src/Model/Property.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Property.php	Property	class	public		An object property; the wire name stays 'name' (ADR 0004 section 5).
+sym	php/ir/src/Model/Property.php	Property.__construct	method	public		
+sym	php/ir/src/Model/Property.php	Property.extensions	method	public	2	
+sym	php/ir/src/Model/Property.php	Property.fromJson	method	public		
+sym	php/ir/src/Model/Property.php	Property.toJson	method	public		
+file	php/ir/src/Model/PublicAccess.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/PublicAccess.php	PublicAccess	class	public		
+sym	php/ir/src/Model/PublicAccess.php	PublicAccess.__construct	method	public		
+sym	php/ir/src/Model/PublicAccess.php	PublicAccess.fromJson	method	public		
+sym	php/ir/src/Model/PublicAccess.php	PublicAccess.tag	method	public	3	
+sym	php/ir/src/Model/PublicAccess.php	PublicAccess.toJson	method	public		
+file	php/ir/src/Model/QueryScheme.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/QueryScheme.php	QueryScheme	class	public		A credential in a query parameter.
+sym	php/ir/src/Model/QueryScheme.php	QueryScheme.__construct	method	public		
+sym	php/ir/src/Model/QueryScheme.php	QueryScheme.fromJson	method	public		
+sym	php/ir/src/Model/QueryScheme.php	QueryScheme.tag	method	public	3	
+sym	php/ir/src/Model/QueryScheme.php	QueryScheme.toJson	method	public		
+file	php/ir/src/Model/QueryStyle.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/QueryStyle.php	QueryStyle	class	public		The OpenAPI style of a query value.
+sym	php/ir/src/Model/QueryStyle.php	QueryStyle.__construct	method	private		
+sym	php/ir/src/Model/QueryStyle.php	QueryStyle.fromJson	method	public		
+sym	php/ir/src/Model/QueryStyle.php	QueryStyle.isKnown	method	public	2	
+sym	php/ir/src/Model/QueryStyle.php	QueryStyle.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/QueryStyle.php	QueryStyle.of	method	public	2	A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/QueryStyle.php	QueryStyle.toJson	method	public		
+file	php/ir/src/Model/QueryWire.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/QueryWire.php	QueryWire	class	public		The wire form of a query parameter (FR-30).
+sym	php/ir/src/Model/QueryWire.php	QueryWire.__construct	method	public		
+sym	php/ir/src/Model/QueryWire.php	QueryWire.fromJson	method	public		
+sym	php/ir/src/Model/QueryWire.php	QueryWire.toJson	method	public		
+file	php/ir/src/Model/QueryWireKind.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/QueryWireKind.php	QueryWireKind	class	public		How a query value is written (FR-30).
+sym	php/ir/src/Model/QueryWireKind.php	QueryWireKind.__construct	method	private		
+sym	php/ir/src/Model/QueryWireKind.php	QueryWireKind.fromJson	method	public		
+sym	php/ir/src/Model/QueryWireKind.php	QueryWireKind.isKnown	method	public	2	
+sym	php/ir/src/Model/QueryWireKind.php	QueryWireKind.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/QueryWireKind.php	QueryWireKind.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/QueryWireKind.php	QueryWireKind.toJson	method	public		
+file	php/ir/src/Model/RefTypeUse.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/RefTypeUse.php	RefTypeUse	class	public		
+sym	php/ir/src/Model/RefTypeUse.php	RefTypeUse.__construct	method	public		
+sym	php/ir/src/Model/RefTypeUse.php	RefTypeUse.fromJson	method	public		
+sym	php/ir/src/Model/RefTypeUse.php	RefTypeUse.tag	method	public	3	
+sym	php/ir/src/Model/RefTypeUse.php	RefTypeUse.toJson	method	public		
+file	php/ir/src/Model/Refinements.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Refinements.php	Refinements	class	public		The refinements of a scalar (ADR 0003 sections 1 and 8); numeric ones are decimal literal strings, compared numerically.
+sym	php/ir/src/Model/Refinements.php	Refinements.__construct	method	public		
+sym	php/ir/src/Model/Refinements.php	Refinements.fromJson	method	public		
+sym	php/ir/src/Model/Refinements.php	Refinements.toJson	method	public		
+file	php/ir/src/Model/RefuseUnknownQuery.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/RefuseUnknownQuery.php	RefuseUnknownQuery	class	public		
+sym	php/ir/src/Model/RefuseUnknownQuery.php	RefuseUnknownQuery.__construct	method	public		
+sym	php/ir/src/Model/RefuseUnknownQuery.php	RefuseUnknownQuery.fromJson	method	public		
+sym	php/ir/src/Model/RefuseUnknownQuery.php	RefuseUnknownQuery.tag	method	public	3	
+sym	php/ir/src/Model/RefuseUnknownQuery.php	RefuseUnknownQuery.toJson	method	public		
+file	php/ir/src/Model/RefusedCredential.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/RefusedCredential.php	RefusedCredential	class	public		What an optional-auth operation does with a refused credential: serve it as anonymous, or answer 401.
+sym	php/ir/src/Model/RefusedCredential.php	RefusedCredential.__construct	method	private		
+sym	php/ir/src/Model/RefusedCredential.php	RefusedCredential.fromJson	method	public		
+sym	php/ir/src/Model/RefusedCredential.php	RefusedCredential.isKnown	method	public	2	
+sym	php/ir/src/Model/RefusedCredential.php	RefusedCredential.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/RefusedCredential.php	RefusedCredential.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/RefusedCredential.php	RefusedCredential.toJson	method	public		
+file	php/ir/src/Model/Requirement.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Requirement.php	Requirement	class	public		A requirement, in declared order (FR-5).
+sym	php/ir/src/Model/Requirement.php	Requirement.fromJson	method	public		
+sym	php/ir/src/Model/Requirement.php	Requirement.tag	method	public	3	The tag member 'kind': it picks the variant.
+sym	php/ir/src/Model/Requirement.php	Requirement.toJson	method	public		
+file	php/ir/src/Model/RequirementSubject.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/RequirementSubject.php	RequirementSubject	class	public		
+sym	php/ir/src/Model/RequirementSubject.php	RequirementSubject.__construct	method	public		
+sym	php/ir/src/Model/RequirementSubject.php	RequirementSubject.fromJson	method	public		
+sym	php/ir/src/Model/RequirementSubject.php	RequirementSubject.toJson	method	public		
+file	php/ir/src/Model/RequirementUnknown.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/RequirementUnknown.php	RequirementUnknown	class	public		A variant this IR revision does not know, kept raw; its tag is the raw object's.
+sym	php/ir/src/Model/RequirementUnknown.php	RequirementUnknown.__construct	method	public		
+sym	php/ir/src/Model/RequirementUnknown.php	RequirementUnknown.raw	method	public	5	A copy: the kept raw object cannot be changed through it.
+sym	php/ir/src/Model/RequirementUnknown.php	RequirementUnknown.tag	method	public	2	
+sym	php/ir/src/Model/RequirementUnknown.php	RequirementUnknown.toJson	method	public		
+file	php/ir/src/Model/ResourceSubject.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ResourceSubject.php	ResourceSubject	class	public		
+sym	php/ir/src/Model/ResourceSubject.php	ResourceSubject.__construct	method	public		
+sym	php/ir/src/Model/ResourceSubject.php	ResourceSubject.fromJson	method	public		
+sym	php/ir/src/Model/ResourceSubject.php	ResourceSubject.tag	method	public	3	
+sym	php/ir/src/Model/ResourceSubject.php	ResourceSubject.toJson	method	public		
+file	php/ir/src/Model/Response.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Response.php	Response	class	public		A success or derived non-error response.
+sym	php/ir/src/Model/Response.php	Response.__construct	method	public		
+sym	php/ir/src/Model/Response.php	Response.fromJson	method	public		
+sym	php/ir/src/Model/Response.php	Response.toJson	method	public		
+file	php/ir/src/Model/ResponseHeader.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ResponseHeader.php	ResponseHeader	class	public		
+sym	php/ir/src/Model/ResponseHeader.php	ResponseHeader.__construct	method	public		
+sym	php/ir/src/Model/ResponseHeader.php	ResponseHeader.fromJson	method	public		
+sym	php/ir/src/Model/ResponseHeader.php	ResponseHeader.toJson	method	public		
+file	php/ir/src/Model/ResponseHeaderSemantic.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ResponseHeaderSemantic.php	ResponseHeaderSemantic	class	public		What a response header carries: an identity header's semantic (declarations HeaderSemantic) or a deprecation header (ADR 0004 section 7).
+sym	php/ir/src/Model/ResponseHeaderSemantic.php	ResponseHeaderSemantic.__construct	method	private		
+sym	php/ir/src/Model/ResponseHeaderSemantic.php	ResponseHeaderSemantic.fromJson	method	public		
+sym	php/ir/src/Model/ResponseHeaderSemantic.php	ResponseHeaderSemantic.isKnown	method	public	2	
+sym	php/ir/src/Model/ResponseHeaderSemantic.php	ResponseHeaderSemantic.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/ResponseHeaderSemantic.php	ResponseHeaderSemantic.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/ResponseHeaderSemantic.php	ResponseHeaderSemantic.toJson	method	public		
+file	php/ir/src/Model/ResponseShape.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ResponseShape.php	ResponseShape	class	public		The format shape of a response; 'binary' and 'redirect' bypass the format (ADR 0004 section 8).
+sym	php/ir/src/Model/ResponseShape.php	ResponseShape.__construct	method	private		
+sym	php/ir/src/Model/ResponseShape.php	ResponseShape.fromJson	method	public		
+sym	php/ir/src/Model/ResponseShape.php	ResponseShape.isKnown	method	public	2	
+sym	php/ir/src/Model/ResponseShape.php	ResponseShape.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/ResponseShape.php	ResponseShape.of	method	public	2	A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/ResponseShape.php	ResponseShape.toJson	method	public		
+file	php/ir/src/Model/RetryHeader.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/RetryHeader.php	RetryHeader	class	public		The retry header of a 429 from a bucket rule (grammar 13, rateLimit).
+sym	php/ir/src/Model/RetryHeader.php	RetryHeader.__construct	method	public		
+sym	php/ir/src/Model/RetryHeader.php	RetryHeader.fromJson	method	public		
+sym	php/ir/src/Model/RetryHeader.php	RetryHeader.toJson	method	public		
+file	php/ir/src/Model/RetryUnit.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/RetryUnit.php	RetryUnit	class	public		The unit of a retry header; 's' rounds the millisecond delay up.
+sym	php/ir/src/Model/RetryUnit.php	RetryUnit.__construct	method	private		
+sym	php/ir/src/Model/RetryUnit.php	RetryUnit.fromJson	method	public		
+sym	php/ir/src/Model/RetryUnit.php	RetryUnit.isKnown	method	public	2	
+sym	php/ir/src/Model/RetryUnit.php	RetryUnit.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/RetryUnit.php	RetryUnit.of	method	public	2	A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/RetryUnit.php	RetryUnit.toJson	method	public		
+file	php/ir/src/Model/Right.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Right.php	Right	class	public		A right (ADR 0004 section 4).
+sym	php/ir/src/Model/Right.php	Right.__construct	method	public		
+sym	php/ir/src/Model/Right.php	Right.extensions	method	public	2	
+sym	php/ir/src/Model/Right.php	Right.fromJson	method	public		
+sym	php/ir/src/Model/Right.php	Right.toJson	method	public		
+file	php/ir/src/Model/RightRequirement.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/RightRequirement.php	RightRequirement	class	public		
+sym	php/ir/src/Model/RightRequirement.php	RightRequirement.__construct	method	public		
+sym	php/ir/src/Model/RightRequirement.php	RightRequirement.fromJson	method	public		
+sym	php/ir/src/Model/RightRequirement.php	RightRequirement.tag	method	public	3	
+sym	php/ir/src/Model/RightRequirement.php	RightRequirement.toJson	method	public		
+file	php/ir/src/Model/RightSubject.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/RightSubject.php	RightSubject	class	public		The subject a right is checked against.
+sym	php/ir/src/Model/RightSubject.php	RightSubject.fromJson	method	public		
+sym	php/ir/src/Model/RightSubject.php	RightSubject.tag	method	public	3	The tag member 'kind': it picks the variant.
+sym	php/ir/src/Model/RightSubject.php	RightSubject.toJson	method	public		
+file	php/ir/src/Model/RightSubjectUnknown.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/RightSubjectUnknown.php	RightSubjectUnknown	class	public		A variant this IR revision does not know, kept raw; its tag is the raw object's.
+sym	php/ir/src/Model/RightSubjectUnknown.php	RightSubjectUnknown.__construct	method	public		
+sym	php/ir/src/Model/RightSubjectUnknown.php	RightSubjectUnknown.raw	method	public	5	A copy: the kept raw object cannot be changed through it.
+sym	php/ir/src/Model/RightSubjectUnknown.php	RightSubjectUnknown.tag	method	public	2	
+sym	php/ir/src/Model/RightSubjectUnknown.php	RightSubjectUnknown.toJson	method	public		
+file	php/ir/src/Model/Rule.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Rule.php	Rule	class	public		A rule (ADR 0004 section 4).
+sym	php/ir/src/Model/Rule.php	Rule.__construct	method	public		
+sym	php/ir/src/Model/Rule.php	Rule.extensions	method	public	2	
+sym	php/ir/src/Model/Rule.php	Rule.fromJson	method	public		
+sym	php/ir/src/Model/Rule.php	Rule.toJson	method	public		
+file	php/ir/src/Model/RuleProof.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/RuleProof.php	RuleProof	class	public		
+sym	php/ir/src/Model/RuleProof.php	RuleProof.__construct	method	public		
+sym	php/ir/src/Model/RuleProof.php	RuleProof.fromJson	method	public		
+sym	php/ir/src/Model/RuleProof.php	RuleProof.toJson	method	public		
+file	php/ir/src/Model/RuleRequirement.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/RuleRequirement.php	RuleRequirement	class	public		
+sym	php/ir/src/Model/RuleRequirement.php	RuleRequirement.__construct	method	public		
+sym	php/ir/src/Model/RuleRequirement.php	RuleRequirement.fromJson	method	public		
+sym	php/ir/src/Model/RuleRequirement.php	RuleRequirement.tag	method	public	3	
+sym	php/ir/src/Model/RuleRequirement.php	RuleRequirement.toJson	method	public		
+file	php/ir/src/Model/Scalar.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Scalar.php	Scalar	class	public		A named format of the scalars catalogue: a base type plus refinements (ADR 0003 section 8).
+sym	php/ir/src/Model/Scalar.php	Scalar.__construct	method	public		
+sym	php/ir/src/Model/Scalar.php	Scalar.fromJson	method	public		
+sym	php/ir/src/Model/Scalar.php	Scalar.toJson	method	public		
+file	php/ir/src/Model/ScalarType.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ScalarType.php	ScalarType	class	public		The JSON type of a scalar.
+sym	php/ir/src/Model/ScalarType.php	ScalarType.__construct	method	private		
+sym	php/ir/src/Model/ScalarType.php	ScalarType.fromJson	method	public		
+sym	php/ir/src/Model/ScalarType.php	ScalarType.isKnown	method	public	2	
+sym	php/ir/src/Model/ScalarType.php	ScalarType.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/ScalarType.php	ScalarType.of	method	public	2	A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/ScalarType.php	ScalarType.toJson	method	public		
+file	php/ir/src/Model/ScalarTypeUse.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ScalarTypeUse.php	ScalarTypeUse	class	public		A scalar use.
+sym	php/ir/src/Model/ScalarTypeUse.php	ScalarTypeUse.__construct	method	public		
+sym	php/ir/src/Model/ScalarTypeUse.php	ScalarTypeUse.fromJson	method	public		
+sym	php/ir/src/Model/ScalarTypeUse.php	ScalarTypeUse.tag	method	public	3	
+sym	php/ir/src/Model/ScalarTypeUse.php	ScalarTypeUse.toJson	method	public		
+file	php/ir/src/Model/Schema.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Schema.php	Schema	class	public		A named schema: objects, maps and unions are always named (ADR 0004 section 5).
+sym	php/ir/src/Model/Schema.php	Schema.fromJson	method	public		
+sym	php/ir/src/Model/Schema.php	Schema.tag	method	public	2	The tag member 'kind': it picks the variant.
+sym	php/ir/src/Model/Schema.php	Schema.toJson	method	public		
+file	php/ir/src/Model/SchemaPrincipal.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/SchemaPrincipal.php	SchemaPrincipal	class	public		
+sym	php/ir/src/Model/SchemaPrincipal.php	SchemaPrincipal.__construct	method	public		
+sym	php/ir/src/Model/SchemaPrincipal.php	SchemaPrincipal.fromJson	method	public		
+sym	php/ir/src/Model/SchemaPrincipal.php	SchemaPrincipal.tag	method	public	3	
+sym	php/ir/src/Model/SchemaPrincipal.php	SchemaPrincipal.toJson	method	public		
+file	php/ir/src/Model/SchemaUnknown.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/SchemaUnknown.php	SchemaUnknown	class	public		A variant this IR revision does not know, kept raw; its tag is the raw object's.
+sym	php/ir/src/Model/SchemaUnknown.php	SchemaUnknown.__construct	method	public		
+sym	php/ir/src/Model/SchemaUnknown.php	SchemaUnknown.raw	method	public	5	A copy: the kept raw object cannot be changed through it.
+sym	php/ir/src/Model/SchemaUnknown.php	SchemaUnknown.tag	method	public	2	
+sym	php/ir/src/Model/SchemaUnknown.php	SchemaUnknown.toJson	method	public		
+file	php/ir/src/Model/Scheme.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Scheme.php	Scheme	class	public		A security scheme (ADR 0004 section 4), tagged on its kind.
+sym	php/ir/src/Model/Scheme.php	Scheme.fromJson	method	public		
+sym	php/ir/src/Model/Scheme.php	Scheme.tag	method	public	3	The tag member 'kind': it picks the variant.
+sym	php/ir/src/Model/Scheme.php	Scheme.toJson	method	public		
+file	php/ir/src/Model/SchemeKey.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/SchemeKey.php	SchemeKey	class	public		The key a signature is verified with: an id the application resolves to its secret, never the secret itself, written as a value or read f...
+sym	php/ir/src/Model/SchemeKey.php	SchemeKey.fromJson	method	public		
+sym	php/ir/src/Model/SchemeKey.php	SchemeKey.tag	method	public	3	The tag member 'kind': it picks the variant.
+sym	php/ir/src/Model/SchemeKey.php	SchemeKey.toJson	method	public		
+file	php/ir/src/Model/SchemeKeyUnknown.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/SchemeKeyUnknown.php	SchemeKeyUnknown	class	public		A variant this IR revision does not know, kept raw; its tag is the raw object's.
+sym	php/ir/src/Model/SchemeKeyUnknown.php	SchemeKeyUnknown.__construct	method	public		
+sym	php/ir/src/Model/SchemeKeyUnknown.php	SchemeKeyUnknown.raw	method	public	5	A copy: the kept raw object cannot be changed through it.
+sym	php/ir/src/Model/SchemeKeyUnknown.php	SchemeKeyUnknown.tag	method	public	2	
+sym	php/ir/src/Model/SchemeKeyUnknown.php	SchemeKeyUnknown.toJson	method	public		
+file	php/ir/src/Model/SchemeUnknown.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/SchemeUnknown.php	SchemeUnknown	class	public		A variant this IR revision does not know, kept raw; its tag is the raw object's.
+sym	php/ir/src/Model/SchemeUnknown.php	SchemeUnknown.__construct	method	public		
+sym	php/ir/src/Model/SchemeUnknown.php	SchemeUnknown.raw	method	public	5	A copy: the kept raw object cannot be changed through it.
+sym	php/ir/src/Model/SchemeUnknown.php	SchemeUnknown.tag	method	public	2	
+sym	php/ir/src/Model/SchemeUnknown.php	SchemeUnknown.toJson	method	public		
+file	php/ir/src/Model/Scope.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Scope.php	Scope	class	public		A scope (ADR 0004 section 4).
+sym	php/ir/src/Model/Scope.php	Scope.__construct	method	public		
+sym	php/ir/src/Model/Scope.php	Scope.extensions	method	public	2	
+sym	php/ir/src/Model/Scope.php	Scope.fromJson	method	public		
+sym	php/ir/src/Model/Scope.php	Scope.toJson	method	public		
+file	php/ir/src/Model/ScopeSubject.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ScopeSubject.php	ScopeSubject	class	public		
+sym	php/ir/src/Model/ScopeSubject.php	ScopeSubject.__construct	method	public		
+sym	php/ir/src/Model/ScopeSubject.php	ScopeSubject.fromJson	method	public		
+sym	php/ir/src/Model/ScopeSubject.php	ScopeSubject.tag	method	public	3	
+sym	php/ir/src/Model/ScopeSubject.php	ScopeSubject.toJson	method	public		
+file	php/ir/src/Model/Service.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Service.php	Service	class	public		An upstream service (ADR 0004 section 4).
+sym	php/ir/src/Model/Service.php	Service.__construct	method	public		
+sym	php/ir/src/Model/Service.php	Service.fromJson	method	public		
+sym	php/ir/src/Model/Service.php	Service.toJson	method	public		
+file	php/ir/src/Model/Shape.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Shape.php	Shape	class	public		
+sym	php/ir/src/Model/Shape.php	Shape.__construct	method	public		
+sym	php/ir/src/Model/Shape.php	Shape.fromJson	method	public		
+sym	php/ir/src/Model/Shape.php	Shape.toJson	method	public		
+file	php/ir/src/Model/SignatureEncoding.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/SignatureEncoding.php	SignatureEncoding	class	public		How a signature is encoded.
+sym	php/ir/src/Model/SignatureEncoding.php	SignatureEncoding.__construct	method	private		
+sym	php/ir/src/Model/SignatureEncoding.php	SignatureEncoding.fromJson	method	public		
+sym	php/ir/src/Model/SignatureEncoding.php	SignatureEncoding.isKnown	method	public	2	
+sym	php/ir/src/Model/SignatureEncoding.php	SignatureEncoding.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/SignatureEncoding.php	SignatureEncoding.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/SignatureEncoding.php	SignatureEncoding.toJson	method	public		
+file	php/ir/src/Model/SignatureScheme.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/SignatureScheme.php	SignatureScheme	class	public		A signed request, verified as 'signature' says.
+sym	php/ir/src/Model/SignatureScheme.php	SignatureScheme.__construct	method	public		
+sym	php/ir/src/Model/SignatureScheme.php	SignatureScheme.fromJson	method	public		
+sym	php/ir/src/Model/SignatureScheme.php	SignatureScheme.tag	method	public	3	
+sym	php/ir/src/Model/SignatureScheme.php	SignatureScheme.toJson	method	public		
+file	php/ir/src/Model/SignatureVerify.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/SignatureVerify.php	SignatureVerify	class	public		How a signature is verified (ADR 0004 section 4).
+sym	php/ir/src/Model/SignatureVerify.php	SignatureVerify.fromJson	method	public		
+sym	php/ir/src/Model/SignatureVerify.php	SignatureVerify.tag	method	public	3	The tag member 'verify': it picks the variant.
+sym	php/ir/src/Model/SignatureVerify.php	SignatureVerify.toJson	method	public		
+file	php/ir/src/Model/SignatureVerifyUnknown.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/SignatureVerifyUnknown.php	SignatureVerifyUnknown	class	public		A variant this IR revision does not know, kept raw; its tag is the raw object's.
+sym	php/ir/src/Model/SignatureVerifyUnknown.php	SignatureVerifyUnknown.__construct	method	public		
+sym	php/ir/src/Model/SignatureVerifyUnknown.php	SignatureVerifyUnknown.raw	method	public	5	A copy: the kept raw object cannot be changed through it.
+sym	php/ir/src/Model/SignatureVerifyUnknown.php	SignatureVerifyUnknown.tag	method	public	2	
+sym	php/ir/src/Model/SignatureVerifyUnknown.php	SignatureVerifyUnknown.toJson	method	public		
+file	php/ir/src/Model/SignedIdentity.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/SignedIdentity.php	SignedIdentity	class	public		An identity reached through one signature scheme (ADR 0013).
+sym	php/ir/src/Model/SignedIdentity.php	SignedIdentity.__construct	method	public		
+sym	php/ir/src/Model/SignedIdentity.php	SignedIdentity.extensions	method	public	2	
+sym	php/ir/src/Model/SignedIdentity.php	SignedIdentity.fromJson	method	public		
+sym	php/ir/src/Model/SignedIdentity.php	SignedIdentity.tag	method	public	3	
+sym	php/ir/src/Model/SignedIdentity.php	SignedIdentity.toJson	method	public		
+file	php/ir/src/Model/SlotGroupKey.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/SlotGroupKey.php	SlotGroupKey	class	public		
+sym	php/ir/src/Model/SlotGroupKey.php	SlotGroupKey.__construct	method	public		
+sym	php/ir/src/Model/SlotGroupKey.php	SlotGroupKey.fromJson	method	public		
+sym	php/ir/src/Model/SlotGroupKey.php	SlotGroupKey.tag	method	public	3	
+sym	php/ir/src/Model/SlotGroupKey.php	SlotGroupKey.toJson	method	public		
+file	php/ir/src/Model/SlotMemberName.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/SlotMemberName.php	SlotMemberName	class	public		
+sym	php/ir/src/Model/SlotMemberName.php	SlotMemberName.__construct	method	public		
+sym	php/ir/src/Model/SlotMemberName.php	SlotMemberName.fromJson	method	public		
+sym	php/ir/src/Model/SlotMemberName.php	SlotMemberName.tag	method	public	3	
+sym	php/ir/src/Model/SlotMemberName.php	SlotMemberName.toJson	method	public		
+file	php/ir/src/Model/SlotTemplate.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/SlotTemplate.php	SlotTemplate	class	public		
+sym	php/ir/src/Model/SlotTemplate.php	SlotTemplate.__construct	method	public		
+sym	php/ir/src/Model/SlotTemplate.php	SlotTemplate.fromJson	method	public		
+sym	php/ir/src/Model/SlotTemplate.php	SlotTemplate.tag	method	public	3	
+sym	php/ir/src/Model/SlotTemplate.php	SlotTemplate.toJson	method	public		
+file	php/ir/src/Model/SlotTextPart.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/SlotTextPart.php	SlotTextPart	class	public		
+sym	php/ir/src/Model/SlotTextPart.php	SlotTextPart.__construct	method	public		
+sym	php/ir/src/Model/SlotTextPart.php	SlotTextPart.fromJson	method	public		
+sym	php/ir/src/Model/SlotTextPart.php	SlotTextPart.tag	method	public	3	
+sym	php/ir/src/Model/SlotTextPart.php	SlotTextPart.toJson	method	public		
+file	php/ir/src/Model/SortKey.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/SortKey.php	SortKey	class	public		
+sym	php/ir/src/Model/SortKey.php	SortKey.__construct	method	public		
+sym	php/ir/src/Model/SortKey.php	SortKey.fromJson	method	public		
+sym	php/ir/src/Model/SortKey.php	SortKey.toJson	method	public		
+file	php/ir/src/Model/SourceLocation.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/SourceLocation.php	SourceLocation	class	public		A location in a source file.
+sym	php/ir/src/Model/SourceLocation.php	SourceLocation.__construct	method	public		
+sym	php/ir/src/Model/SourceLocation.php	SourceLocation.fromJson	method	public		
+sym	php/ir/src/Model/SourceLocation.php	SourceLocation.toJson	method	public		
+file	php/ir/src/Model/SourceMap.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/SourceMap.php	SourceMap	class	public		
+sym	php/ir/src/Model/SourceMap.php	SourceMap.__construct	method	public		
+sym	php/ir/src/Model/SourceMap.php	SourceMap.fromJson	method	public		
+sym	php/ir/src/Model/SourceMap.php	SourceMap.toJson	method	public		
+file	php/ir/src/Model/SourceSchemeKey.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/SourceSchemeKey.php	SourceSchemeKey	class	public		
+sym	php/ir/src/Model/SourceSchemeKey.php	SourceSchemeKey.__construct	method	public		
+sym	php/ir/src/Model/SourceSchemeKey.php	SourceSchemeKey.fromJson	method	public		
+sym	php/ir/src/Model/SourceSchemeKey.php	SourceSchemeKey.tag	method	public	3	
+sym	php/ir/src/Model/SourceSchemeKey.php	SourceSchemeKey.toJson	method	public		
+file	php/ir/src/Model/SuccessShapes.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/SuccessShapes.php	SuccessShapes	class	public		
+sym	php/ir/src/Model/SuccessShapes.php	SuccessShapes.__construct	method	public		
+sym	php/ir/src/Model/SuccessShapes.php	SuccessShapes.fromJson	method	public		
+sym	php/ir/src/Model/SuccessShapes.php	SuccessShapes.toJson	method	public		
+file	php/ir/src/Model/Surface.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Surface.php	Surface	class	public		
+sym	php/ir/src/Model/Surface.php	Surface.__construct	method	public		
+sym	php/ir/src/Model/Surface.php	Surface.fromJson	method	public		
+sym	php/ir/src/Model/Surface.php	Surface.toJson	method	public		
+file	php/ir/src/Model/Template.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/Template.php	Template	class	public		A template of the template language (ADR 0002 sections 13 and 14).
+sym	php/ir/src/Model/Template.php	Template.fromJson	method	public		
+sym	php/ir/src/Model/Template.php	Template.tag	method	public	2	The tag member 'kind': it picks the variant.
+sym	php/ir/src/Model/Template.php	Template.toJson	method	public		
+file	php/ir/src/Model/TemplateSignature.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/TemplateSignature.php	TemplateSignature	class	public		
+sym	php/ir/src/Model/TemplateSignature.php	TemplateSignature.__construct	method	public		
+sym	php/ir/src/Model/TemplateSignature.php	TemplateSignature.fromJson	method	public		
+sym	php/ir/src/Model/TemplateSignature.php	TemplateSignature.tag	method	public	3	
+sym	php/ir/src/Model/TemplateSignature.php	TemplateSignature.toJson	method	public		
+file	php/ir/src/Model/TemplateUnknown.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/TemplateUnknown.php	TemplateUnknown	class	public		A variant this IR revision does not know, kept raw; its tag is the raw object's.
+sym	php/ir/src/Model/TemplateUnknown.php	TemplateUnknown.__construct	method	public		
+sym	php/ir/src/Model/TemplateUnknown.php	TemplateUnknown.raw	method	public	5	A copy: the kept raw object cannot be changed through it.
+sym	php/ir/src/Model/TemplateUnknown.php	TemplateUnknown.tag	method	public	2	
+sym	php/ir/src/Model/TemplateUnknown.php	TemplateUnknown.toJson	method	public		
+file	php/ir/src/Model/TextGroupKey.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/TextGroupKey.php	TextGroupKey	class	public		
+sym	php/ir/src/Model/TextGroupKey.php	TextGroupKey.__construct	method	public		
+sym	php/ir/src/Model/TextGroupKey.php	TextGroupKey.fromJson	method	public		
+sym	php/ir/src/Model/TextGroupKey.php	TextGroupKey.tag	method	public	3	
+sym	php/ir/src/Model/TextGroupKey.php	TextGroupKey.toJson	method	public		
+file	php/ir/src/Model/TextPart.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/TextPart.php	TextPart	class	public		A part of a text template: literal text, or a slot with its path.
+sym	php/ir/src/Model/TextPart.php	TextPart.fromJson	method	public		
+sym	php/ir/src/Model/TextPart.php	TextPart.tag	method	public	2	The tag member 'kind': it picks the variant.
+sym	php/ir/src/Model/TextPart.php	TextPart.toJson	method	public		
+file	php/ir/src/Model/TextPartUnknown.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/TextPartUnknown.php	TextPartUnknown	class	public		A variant this IR revision does not know, kept raw; its tag is the raw object's.
+sym	php/ir/src/Model/TextPartUnknown.php	TextPartUnknown.__construct	method	public		
+sym	php/ir/src/Model/TextPartUnknown.php	TextPartUnknown.raw	method	public	5	A copy: the kept raw object cannot be changed through it.
+sym	php/ir/src/Model/TextPartUnknown.php	TextPartUnknown.tag	method	public	2	
+sym	php/ir/src/Model/TextPartUnknown.php	TextPartUnknown.toJson	method	public		
+file	php/ir/src/Model/TextTemplate.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/TextTemplate.php	TextTemplate	class	public		
+sym	php/ir/src/Model/TextTemplate.php	TextTemplate.__construct	method	public		
+sym	php/ir/src/Model/TextTemplate.php	TextTemplate.fromJson	method	public		
+sym	php/ir/src/Model/TextTemplate.php	TextTemplate.tag	method	public	3	
+sym	php/ir/src/Model/TextTemplate.php	TextTemplate.toJson	method	public		
+file	php/ir/src/Model/TypeUse.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/TypeUse.php	TypeUse	class	public		What a property, item, body or parameter is (ADR 0004 section 5).
+sym	php/ir/src/Model/TypeUse.php	TypeUse.fromJson	method	public		
+sym	php/ir/src/Model/TypeUse.php	TypeUse.tag	method	public	2	The tag member 'kind': it picks the variant.
+sym	php/ir/src/Model/TypeUse.php	TypeUse.toJson	method	public		
+file	php/ir/src/Model/TypeUseUnknown.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/TypeUseUnknown.php	TypeUseUnknown	class	public		A variant this IR revision does not know, kept raw; its tag is the raw object's.
+sym	php/ir/src/Model/TypeUseUnknown.php	TypeUseUnknown.__construct	method	public		
+sym	php/ir/src/Model/TypeUseUnknown.php	TypeUseUnknown.raw	method	public	5	A copy: the kept raw object cannot be changed through it.
+sym	php/ir/src/Model/TypeUseUnknown.php	TypeUseUnknown.tag	method	public	2	
+sym	php/ir/src/Model/TypeUseUnknown.php	TypeUseUnknown.toJson	method	public		
+file	php/ir/src/Model/UnionSchema.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/UnionSchema.php	UnionSchema	class	public		
+sym	php/ir/src/Model/UnionSchema.php	UnionSchema.__construct	method	public		
+sym	php/ir/src/Model/UnionSchema.php	UnionSchema.extensions	method	public	2	
+sym	php/ir/src/Model/UnionSchema.php	UnionSchema.fromJson	method	public		
+sym	php/ir/src/Model/UnionSchema.php	UnionSchema.tag	method	public	5	
+sym	php/ir/src/Model/UnionSchema.php	UnionSchema.toJson	method	public		
+file	php/ir/src/Model/UnionTag.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/UnionTag.php	UnionTag	class	public		Where a union's tag is read; 'header' only for a route's whole input.
+sym	php/ir/src/Model/UnionTag.php	UnionTag.fromJson	method	public		
+sym	php/ir/src/Model/UnionTag.php	UnionTag.tag	method	public	3	The tag member 'in': it picks the variant.
+sym	php/ir/src/Model/UnionTag.php	UnionTag.toJson	method	public		
+file	php/ir/src/Model/UnionTagUnknown.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/UnionTagUnknown.php	UnionTagUnknown	class	public		A variant this IR revision does not know, kept raw; its tag is the raw object's.
+sym	php/ir/src/Model/UnionTagUnknown.php	UnionTagUnknown.__construct	method	public		
+sym	php/ir/src/Model/UnionTagUnknown.php	UnionTagUnknown.raw	method	public	5	A copy: the kept raw object cannot be changed through it.
+sym	php/ir/src/Model/UnionTagUnknown.php	UnionTagUnknown.tag	method	public	2	
+sym	php/ir/src/Model/UnionTagUnknown.php	UnionTagUnknown.toJson	method	public		
+file	php/ir/src/Model/UnionVariant.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/UnionVariant.php	UnionVariant	class	public		
+sym	php/ir/src/Model/UnionVariant.php	UnionVariant.__construct	method	public		
+sym	php/ir/src/Model/UnionVariant.php	UnionVariant.fromJson	method	public		
+sym	php/ir/src/Model/UnionVariant.php	UnionVariant.toJson	method	public		
+file	php/ir/src/Model/UnknownKeys.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/UnknownKeys.php	UnknownKeys	class	public		Unknown keys of an input use (ADR 0003 section 4).
+sym	php/ir/src/Model/UnknownKeys.php	UnknownKeys.__construct	method	public		
+sym	php/ir/src/Model/UnknownKeys.php	UnknownKeys.fromJson	method	public		
+sym	php/ir/src/Model/UnknownKeys.php	UnknownKeys.toJson	method	public		
+file	php/ir/src/Model/UnknownKeysPolicy.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/UnknownKeysPolicy.php	UnknownKeysPolicy	class	public		What an input use does with unknown keys (ADR 0003 section 4).
+sym	php/ir/src/Model/UnknownKeysPolicy.php	UnknownKeysPolicy.__construct	method	private		
+sym	php/ir/src/Model/UnknownKeysPolicy.php	UnknownKeysPolicy.fromJson	method	public		
+sym	php/ir/src/Model/UnknownKeysPolicy.php	UnknownKeysPolicy.isKnown	method	public	2	
+sym	php/ir/src/Model/UnknownKeysPolicy.php	UnknownKeysPolicy.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/UnknownKeysPolicy.php	UnknownKeysPolicy.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/UnknownKeysPolicy.php	UnknownKeysPolicy.toJson	method	public		
+file	php/ir/src/Model/UnknownQuery.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/UnknownQuery.php	UnknownQuery	class	public		Undeclared query keys.
+sym	php/ir/src/Model/UnknownQuery.php	UnknownQuery.fromJson	method	public		
+sym	php/ir/src/Model/UnknownQuery.php	UnknownQuery.tag	method	public	3	The tag member 'policy': it picks the variant.
+sym	php/ir/src/Model/UnknownQuery.php	UnknownQuery.toJson	method	public		
+file	php/ir/src/Model/UnknownQueryUnknown.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/UnknownQueryUnknown.php	UnknownQueryUnknown	class	public		A variant this IR revision does not know, kept raw; its tag is the raw object's.
+sym	php/ir/src/Model/UnknownQueryUnknown.php	UnknownQueryUnknown.__construct	method	public		
+sym	php/ir/src/Model/UnknownQueryUnknown.php	UnknownQueryUnknown.raw	method	public	5	A copy: the kept raw object cannot be changed through it.
+sym	php/ir/src/Model/UnknownQueryUnknown.php	UnknownQueryUnknown.tag	method	public	2	
+sym	php/ir/src/Model/UnknownQueryUnknown.php	UnknownQueryUnknown.toJson	method	public		
+file	php/ir/src/Model/UrlForm.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/UrlForm.php	UrlForm	class	public		Whether a URL a target writes is a relative reference, or absolute from one configured public origin.
+sym	php/ir/src/Model/UrlForm.php	UrlForm.__construct	method	private		
+sym	php/ir/src/Model/UrlForm.php	UrlForm.fromJson	method	public		
+sym	php/ir/src/Model/UrlForm.php	UrlForm.isKnown	method	public	2	
+sym	php/ir/src/Model/UrlForm.php	UrlForm.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/UrlForm.php	UrlForm.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/UrlForm.php	UrlForm.toJson	method	public		
+file	php/ir/src/Model/UrlRole.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/UrlRole.php	UrlRole	class	public		
+sym	php/ir/src/Model/UrlRole.php	UrlRole.__construct	method	private		
+sym	php/ir/src/Model/UrlRole.php	UrlRole.fromJson	method	public		
+sym	php/ir/src/Model/UrlRole.php	UrlRole.isKnown	method	public	2	
+sym	php/ir/src/Model/UrlRole.php	UrlRole.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/UrlRole.php	UrlRole.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/UrlRole.php	UrlRole.toJson	method	public		
+file	php/ir/src/Model/ValueSchemeKey.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ValueSchemeKey.php	ValueSchemeKey	class	public		
+sym	php/ir/src/Model/ValueSchemeKey.php	ValueSchemeKey.__construct	method	public		
+sym	php/ir/src/Model/ValueSchemeKey.php	ValueSchemeKey.fromJson	method	public		
+sym	php/ir/src/Model/ValueSchemeKey.php	ValueSchemeKey.tag	method	public	3	
+sym	php/ir/src/Model/ValueSchemeKey.php	ValueSchemeKey.toJson	method	public		
+file	php/ir/src/Model/ValueSource.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ValueSource.php	ValueSource	class	public		Where a value is read (ADR 0004 section 7).
+sym	php/ir/src/Model/ValueSource.php	ValueSource.__construct	method	public		
+sym	php/ir/src/Model/ValueSource.php	ValueSource.fromJson	method	public		
+sym	php/ir/src/Model/ValueSource.php	ValueSource.toJson	method	public		
+file	php/ir/src/Model/ValueSourceIn.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/ValueSourceIn.php	ValueSourceIn	class	public		Where a value is read (ADR 0002 section 4); 'resolver' only as a scope source, 'holderField' only as a field right's subject source.
+sym	php/ir/src/Model/ValueSourceIn.php	ValueSourceIn.__construct	method	private		
+sym	php/ir/src/Model/ValueSourceIn.php	ValueSourceIn.fromJson	method	public		
+sym	php/ir/src/Model/ValueSourceIn.php	ValueSourceIn.isKnown	method	public	2	
+sym	php/ir/src/Model/ValueSourceIn.php	ValueSourceIn.known	method	public		The values this IR revision knows, in the schema's order.
+sym	php/ir/src/Model/ValueSourceIn.php	ValueSourceIn.of	method	public		A value this IR revision does not know is kept; `isKnown()` tells it apart.
+sym	php/ir/src/Model/ValueSourceIn.php	ValueSourceIn.toJson	method	public		
+file	php/ir/src/Model/VariantsPrincipal.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/VariantsPrincipal.php	VariantsPrincipal	class	public		
+sym	php/ir/src/Model/VariantsPrincipal.php	VariantsPrincipal.__construct	method	public		
+sym	php/ir/src/Model/VariantsPrincipal.php	VariantsPrincipal.fromJson	method	public		
+sym	php/ir/src/Model/VariantsPrincipal.php	VariantsPrincipal.tag	method	public	3	
+sym	php/ir/src/Model/VariantsPrincipal.php	VariantsPrincipal.toJson	method	public		
+file	php/ir/src/Model/VocabularyEnumSource.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/VocabularyEnumSource.php	VocabularyEnumSource	class	public		
+sym	php/ir/src/Model/VocabularyEnumSource.php	VocabularyEnumSource.__construct	method	public		
+sym	php/ir/src/Model/VocabularyEnumSource.php	VocabularyEnumSource.fromJson	method	public		
+sym	php/ir/src/Model/VocabularyEnumSource.php	VocabularyEnumSource.tag	method	public	3	
+sym	php/ir/src/Model/VocabularyEnumSource.php	VocabularyEnumSource.toJson	method	public		
+file	php/ir/src/Model/WireFormat.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
+sym	php/ir/src/Model/WireFormat.php	WireFormat	class	public		A wire format (A30, ADR 0008).
+sym	php/ir/src/Model/WireFormat.php	WireFormat.__construct	method	public		
+sym	php/ir/src/Model/WireFormat.php	WireFormat.fromJson	method	public		
+sym	php/ir/src/Model/WireFormat.php	WireFormat.toJson	method	public		

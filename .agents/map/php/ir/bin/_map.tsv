@@ -1,0 +1,6 @@
+dir	php/ir/bin		
+file	php/ir/bin/seampact	vendor/bin/seampact: generates and checks the app's PHP targets from its seampact.config.yaml.
+sym	php/ir/bin/seampact	arguments	variable	public	-	
+sym	php/ir/bin/seampact	autoload	variable	public		
+sym	php/ir/bin/seampact	environment	variable	public	-	
+sym	php/ir/bin/seampact	projectDirectory	variable	public	-	

@@ -1,0 +1,5 @@
+dir	.github/actions/composer-cache		Caches Composer's downloaded archives per workflow and jo...
+file	.github/actions/composer-cache/README.md	Caches Composer's downloaded archives per workflow and job, and retries Composer on network failure.
+file	.github/actions/composer-cache/composer-with-retry.sh	Runs `composer <install|update|audit> <arguments>`; reruns it once, after a pause, when the first run failed on a network error.
+sym	.github/actions/composer-cache/composer-with-retry.sh	composer_output_is_network_error	function	-		
+sym	.github/actions/composer-cache/composer-with-retry.sh	composer_with_retry	function	-		

@@ -1,0 +1,59 @@
+dir	python/ir/src/seampact/ir/write		The generated-file writer (ADR 0015 "Writing files" and "...
+file	python/ir/src/seampact/ir/write/__init__.py	The generated-file writer (ADR 0015 "Writing files" and "The generated header"): plans and commits the files of
+sym	python/ir/src/seampact/ir/write/__init__.py	__all__	variable	protected		
+file	python/ir/src/seampact/ir/write/code_unit_order.py	Code-unit order of two strings, as JavaScript compares strings (ADR 0015 "Generate is pure"), never a locale's:
+sym	python/ir/src/seampact/ir/write/code_unit_order.py	code_unit_key	function	public		The UTF-16 code units of `text`, to sort by.
+sym	python/ir/src/seampact/ir/write/code_unit_order.py	code_unit_sort_key	variable	public		
+sym	python/ir/src/seampact/ir/write/code_unit_order.py	compare_code_units	function	public		
+file	python/ir/src/seampact/ir/write/generated_file.py	One file a target generated: a relative POSIX `path` inside its output root and its text.
+sym	python/ir/src/seampact/ir/write/generated_file.py	GeneratedFile	class	public		
+file	python/ir/src/seampact/ir/write/header.py	The one line every generated file with comment syntax starts with (ADR 0015 "The generated header"): the target
+sym	python/ir/src/seampact/ir/write/header.py	_LINE_COMMENT_BY_EXTENSION	variable	protected		The extensions the Python targets emit, each with the line comment that carries the header.
+sym	python/ir/src/seampact/ir/write/header.py	_NO_COMMENT	variable	protected		
+sym	python/ir/src/seampact/ir/write/header.py	_REPORT_FIX	variable	protected		
+sym	python/ir/src/seampact/ir/write/header.py	_UNSAFE_HEADER_VALUE	variable	protected		A control character ends the comment line.
+sym	python/ir/src/seampact/ir/write/header.py	_extension_of	function	protected	2	
+sym	python/ir/src/seampact/ir/write/header.py	_headed	function	protected	2	
+sym	python/ir/src/seampact/ir/write/header.py	add_header	function	public		
+sym	python/ir/src/seampact/ir/write/header.py	header_line	function	public		
+file	python/ir/src/seampact/ir/write/manifest.py	What the writer keeps in a target's output directory (ADR 0015 "Writing files"), as `manifest.ts`: the target that
+sym	python/ir/src/seampact/ir/write/manifest.py	MANIFEST_FILE_NAME	variable	public		
+sym	python/ir/src/seampact/ir/write/manifest.py	WriterManifest	class	public		
+sym	python/ir/src/seampact/ir/write/manifest.py	_SHA256_HEX	variable	protected		
+sym	python/ir/src/seampact/ir/write/manifest.py	_entries	function	protected	2	
+sym	python/ir/src/seampact/ir/write/manifest.py	_json_string	function	protected	3	
+sym	python/ir/src/seampact/ir/write/manifest.py	read_manifest	function	public		The manifest of `root_dir`, or why it cannot be read; a missing one is empty, with no owner (a first run).
+sym	python/ir/src/seampact/ir/write/manifest.py	serialized_manifest	function	public		The manifest's text, byte for byte the Node writer's `JSON.stringify(..., null, 2)` and a final newline.
+file	python/ir/src/seampact/ir/write/paths.py	The paths a target may generate: relative POSIX paths that stay inside its output root, each once.
+sym	python/ir/src/seampact/ir/write/paths.py	_REPORT_FIX	variable	protected		
+sym	python/ir/src/seampact/ir/write/paths.py	_SeenPaths	class	protected		The paths seen so far, by exact spelling and by case-folded key.
+sym	python/ir/src/seampact/ir/write/paths.py	_directory_prefixes	function	protected		Each directory of the path, from the outermost: `a/b/c.py` has `a` and `a/b`.
+sym	python/ir/src/seampact/ir/write/paths.py	_directory_reason	function	protected	2	
+sym	python/ir/src/seampact/ir/write/paths.py	_is_checkable	function	protected	2	
+sym	python/ir/src/seampact/ir/write/paths.py	_is_utf8	function	protected		
+sym	python/ir/src/seampact/ir/write/paths.py	_manifest_reason	function	protected	2	
+sym	python/ir/src/seampact/ir/write/paths.py	_other_reason	function	protected	2	
+sym	python/ir/src/seampact/ir/write/paths.py	_remember	function	protected	2	
+sym	python/ir/src/seampact/ir/write/paths.py	case_folded	function	public		The key two paths share on a case-insensitive file system.
+sym	python/ir/src/seampact/ir/write/paths.py	checked_files	function	public		Each unsafe, duplicate or reserved path refused, else the files in code-unit order of path.
+file	python/ir/src/seampact/ir/write/policy.py	What the writer does with a generated file edited by hand since it was written: refuse, or write over it
+sym	python/ir/src/seampact/ir/write/policy.py	HandEditPolicy	class	public		
+file	python/ir/src/seampact/ir/write/refusal.py	Why the writer refuses a write: the codes of the Node writer (`codegen-core`), a message and its fix.
+sym	python/ir/src/seampact/ir/write/refusal.py	WriterRefusal	class	public		
+file	python/ir/src/seampact/ir/write/safe_path.py	Whether a path is one a target may generate: relative, POSIX and inside the output directory.
+sym	python/ir/src/seampact/ir/write/safe_path.py	_DRIVE_PREFIX	variable	protected		
+sym	python/ir/src/seampact/ir/write/safe_path.py	unsafe_path_reason	function	public		Why `path` is not a relative POSIX path that stays inside the output directory, or None when it is.
+file	python/ir/src/seampact/ir/write/writer.py	Writes a target's files into its output directory (ADR 0015 "Writing files"), as the Node writer
+sym	python/ir/src/seampact/ir/write/writer.py	PlannedWrite	class	public		A write whose checks all passed, not yet done.
+sym	python/ir/src/seampact/ir/write/writer.py	WrittenFiles	class	public		
+sym	python/ir/src/seampact/ir/write/writer.py	_BYTE_ORDER_MARK	variable	protected		
+sym	python/ir/src/seampact/ir/write/writer.py	_HAND_EDIT_FIX	variable	protected		
+sym	python/ir/src/seampact/ir/write/writer.py	_existing_file_state	function	protected	3	
+sym	python/ir/src/seampact/ir/write/writer.py	_leaves_root	function	protected	2	True when the deepest existing directory above `file` is, once links resolve, outside `root_dir`.
+sym	python/ir/src/seampact/ir/write/writer.py	_normalized_bytes	function	protected	2	
+sym	python/ir/src/seampact/ir/write/writer.py	_plan_files	function	protected	2	
+sym	python/ir/src/seampact/ir/write/writer.py	_real_path_of_missing	function	protected	2	The real path `directory` has or will have once created: its deepest existing ancestor's real path, then the
+sym	python/ir/src/seampact/ir/write/writer.py	_remove_empty_directories	function	protected	2	
+sym	python/ir/src/seampact/ir/write/writer.py	_write_file	function	protected	3	
+sym	python/ir/src/seampact/ir/write/writer.py	commit_write	function	public		Writes a planned write: the changed files, the removal of the stale ones, then the manifest.
+sym	python/ir/src/seampact/ir/write/writer.py	plan_write	function	public		

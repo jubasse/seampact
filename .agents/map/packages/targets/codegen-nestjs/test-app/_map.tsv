@@ -1,0 +1,132 @@
+dir	packages/targets/codegen-nestjs/test-app		A NestJS app around the generated reference boundary, boo...
+file	packages/targets/codegen-nestjs/test-app/README.md	A NestJS app around the generated reference boundary, booted by the live boundary test.
+file	packages/targets/codegen-nestjs/test-app/native-docs-app.js	A NestJS app around the generated boundaries of the apis it is given, for the native docs test: one controller per api binds every operat...
+sym	packages/targets/codegen-nestjs/test-app/native-docs-app.js	ApiOkResponse	class	private	2	
+sym	packages/targets/codegen-nestjs/test-app/native-docs-app.js	ApiProperty	class	private	2	
+sym	packages/targets/codegen-nestjs/test-app/native-docs-app.js	Get	class	private	2	
+sym	packages/targets/codegen-nestjs/test-app/native-docs-app.js	NO_HOOKS	constant	private		
+sym	packages/targets/codegen-nestjs/test-app/native-docs-app.js	ShadowController.shadowed	method	public		
+sym	packages/targets/codegen-nestjs/test-app/native-docs-app.js	baseConfig	function	private		
+sym	packages/targets/codegen-nestjs/test-app/native-docs-app.js	bootProblemsWithSwaggerUi	function	export		Starts an app that serves one api and Swagger UI at `docsPath`, as the guide sets it up, and closes it; resolves with the boot check's me...
+sym	packages/targets/codegen-nestjs/test-app/native-docs-app.js	builderConfig	function	private		The config `DocumentBuilder` builds, with its own `openapi` default.
+sym	packages/targets/codegen-nestjs/test-app/native-docs-app.js	contractDocument	function	export		The framework's document of an app that serves one api, written by that api's `createContractDocument` from the builder's config; `openap...
+sym	packages/targets/codegen-nestjs/test-app/native-docs-app.js	controllerOf	function	private		
+sym	packages/targets/codegen-nestjs/test-app/native-docs-app.js	nativeDocument	function	export		The framework's document of an app that serves the given apis: each api's `withContractComponents` adds its components to the config, and...
+sym	packages/targets/codegen-nestjs/test-app/native-docs-app.js	operationDecorators	function	private		The operation decorators an api's `nestjs` module exports: functions that carry an `input` param decorator.
+sym	packages/targets/codegen-nestjs/test-app/native-docs-app.js	shadowingController	function	private		A class of the app named like a contract schema, which a scanned response type makes `createDocument` write.
+sym	packages/targets/codegen-nestjs/test-app/native-docs-app.js	withDocsApp	function	private		An app that serves the given apis, each `{ nest, docs }`: its `nestjs` module and its `nestjs-docs` module; `shadowSchemaName` adds a cla...
+file	packages/targets/codegen-nestjs/test-app/reference-app.js	A NestJS app around the generated `tasks` boundary, for the live boundary test: every operation bound on one controller, hooks and handle...
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	ALLOWED_ORIGIN	constant	export		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	APP_MARKER	constant	export		A metadata key the app sets on `health` below its composite, as an app's `@Public()` does.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	APP_PARSER_ORDERS	variable	private		Where an app installs its own JSON parser relative to `configureApp`.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	APP_PARSER_ORDERS.afterConfigureApp	method	public		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	APP_PARSER_ORDERS.beforeConfigureApp	method	public		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	APP_ROUTES_JSON_LIMIT	constant	private		The JSON limit the two-api app gives its own routes through `configureApp`, over body-parser's 100 KB default.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	AnsweringInterceptor	class	private		An app interceptor that answers by itself, never calling the handler.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	AnsweringInterceptor.intercept	method	public	4	
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	AppCacheInterceptor.intercept	method	public	2	
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	AppCacheInterceptor.trackBy	method	public		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	AppModuleInterceptor	class	private		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	AppReply	class	export		Thrown by a handler to make the app's own filter write a reply, with Express's `send`, Node's `writeHead`, or a body in a content encodin...
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	AppReply.constructor	method	public		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	AppReplyFilter	class	private		The `writeHead` form passes its headers as an argument, an ETag included, as some frameworks do.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	BODY_SETUPS	constant	private		How `startInputPartsApp` reads the request bodies: through `configureApp`, or with no JSON parser at all.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	Body	class	private	2	
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	CALLER_OPERATION	constant	private		The operation whose method also takes its caller through the principal and scopes param decorators.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	CONSOLE_LOGGING	variable	private		The api's warnings go to the console, which the tests read; one test boots without it, for NestJS's Logger.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	ClearGuardsModule.configure	method	public	2	
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	ContractException	constant	export		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	ControllerWideInterceptor	class	private		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	DEFAULT_ANSWERS	constant	private		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	Get	class	private	2	
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	HealthController.health	method	public	25	
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	LateGlobalInterceptor	class	private		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	LateGuard	class	private		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	LateGuard.canActivate	method	public	2	
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	LateGuardModule.configure	method	public	4	
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	LateInterceptorModule.configure	method	public	6	
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	LateInterceptorModule.constructor	method	public	3	
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	MisplacedController.assignTask	method	public	10	
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	OtherApiContractException	constant	export		The typed exception of the app's other api, which no filter of `tasks` answers.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	OwnController	class	private		Routes of the app's own, which the boundary never touches.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	OwnController.boom	method	public		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	OwnController.echo	method	public		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	OwnController.hello	method	public		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	PartsController.assignTask	method	public	3	
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	PartsController.createTask	method	public	4	
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	PartsController.listTasks	method	public	3	
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	PassThroughInterceptor	class	private		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	PassThroughInterceptor.intercept	method	public	3	
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	Post	class	private	2	
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	RecordingGuard	class	private		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	RecordingGuard.canActivate	method	public		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	RecordingInterceptor	class	private		What the app's global interceptor does, set by the test in `scenario.interceptor`: record its phases, map a result, replace an error, fai...
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	RecordingInterceptor.intercept	method	public		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	ReferenceModule	class	private		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	Req	class	private	2	
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	TASK_OPERATIONS	variable	private		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	THROTTLE_RETRY_AFTER_HEADER	constant	export		A request carrying this header gets its value as the reply's `Retry-After-short`, as a named throttler sets it.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	TamperingPipe	class	private		A global app pipe that returns another value for every custom param, the contract input included.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	TamperingPipe.transform	method	public		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	TasksController	constant	export	4	
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	USERS_SERVICE	constant	private		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	USER_TOKEN_PREFIX	constant	private		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	UsersService	class	private		A provider of the app, which the hooks reach through NestJS's injection.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	UsersService.authenticate	method	public	5	
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	answer	function	private	2	
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	apiController	function	private	2	Every operation of the api whose generated module `api` is, bound on one controller class.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	authenticateByBearer	function	private	2	
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	bootOnce	function	private		Initialises and closes an app of the given module; resolves once initialised, rejects with its boot problems.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	bootTwice	function	export		Boots an app that imports the api's module twice, with two hook objects.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	bootWithAppInterceptors	function	export		Boots an app whose controller carries a controller interceptor, a route interceptor on `health`, and whose app module provides a global i...
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	bootWithAppJsonParser	function	export		Boots the health-only app with a JSON parser of its own, installed at the `APP_PARSER_ORDERS` entry `order`.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	bootWithAppLogger	function	export		Boots an app whose module takes no `logger`, holding `health` only, after `app.useLogger(appLogger)`: the boundary's boot warning goes to...
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	bootWithCacheInterceptor	function	export		Boots an app with a cache interceptor on `health`, one that skips contract routes or not.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	bootWithControllerPrefix	function	export		Boots an app whose controller is mounted under a path: `@Controller('tasks')`.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	bootWithGlobalPrefix	function	export		Boots an app with `setGlobalPrefix(prefix, { exclude })`.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	bootWithLateGlobalInterceptor	function	export		Boots an app with a module whose `configure`, after seampact's, puts a global interceptor in front of the list.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	bootWithLateGuard	function	export		Boots an app with a module whose `configure`, after seampact's, appends a guard to `health`.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	bootWithMisplacedInputPart	function	export		Boots an app whose `assignTask` method takes `createTask`'s body decorator.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	bootWithModuleOptions	function	export		Boots an app with the given `forRoot` options.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	bootWithReplyDecorators	function	export		Boots an app whose `health` method carries `@HttpCode(204)` and `@Header(...)`.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	bootWithRequestScopedInterceptor	function	export		Boots an app whose `health` route carries a request-scoped interceptor.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	bootWithRouterModulePrefix	function	export		Boots an app whose controller's module RouterModule mounts under `tasks`.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	bootWithoutGuard	function	export		Boots an app with a module whose `configure`, after seampact's, empties the guards of `health`.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	bootWithoutInputParam	function	export		Boots an app whose `health` method declares no input param.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	cacheInterceptor	function	private		A cache interceptor as `@nestjs/cache-manager`'s: it keys GET requests by URL, unless told to skip contract routes.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	calls	variable	export		What the hooks and handlers saw, read by the test.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	channel.resolveScope	method	public		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	controllerOf	function	private		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	createTask.body	class	public	27	
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	decorateMethod	function	private		Applies method decorators as TypeScript does: the last written first, then the descriptor they edited defined.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	handle	function	private	6	
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	health.input	class	public	16	
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	healthController	function	private	2	A controller binding `health` alone, with the `responses()` decorator of the given mode when there is one.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	hooks	variable	private	5	
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	hooks.onUnexpectedError	method	public		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	inputPartsController	function	private	2	
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	memoryIdempotencyStore	function	private		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	moduleClassNames	variable	export		The class names of both apis' modules, as NestJS logs them.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	moduleOf	function	private		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	recordingLogger	variable	private		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	recordingLogger.debug	method	public		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	recordingLogger.error	method	public	5	
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	recordingLogger.fatal	method	public		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	recordingLogger.log	method	public		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	recordingLogger.verbose	method	public		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	recordingLogger.warn	method	public	2	
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	resetScenario	function	export	2	
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	rewrapMethod	function	private		Replaces the method with a function of its own and copies the method's metadata onto it, as a tracing decorator such as nestjs-otel's `@S...
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	sampleTask	function	export		A task the contract's `Task` schema accepts.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	scenario	constant	export	3	How the hooks and handlers answer; the test replaces members and calls `resetScenario` between tests.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	scenario.decide	method	public		
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	serveApp	function	private		Listens on a free port.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	startAnsweringInterceptorApp	function	export		Serves an app with no global interceptor whose `health` method or controller carries an answering interceptor.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	startAsyncHooksApp	function	export		Serves an app whose hooks a factory builds from an injected provider, `forRootAsync`.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	startHealthOnlyTestingApp	function	export		Serves a testing module holding one controller, `health` only, set up with `configureApp` as an e2e test does, with the given `forRoot` o...
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	startInputPartsApp	function	export	2	Serves an app binding `assignTask` with its path, body and whole input as three params, `createTask` with its body and headers, and `list...
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	startOverriddenHooksApp	function	export		Serves a testing module whose hooks `overrideProvider(SEAMPACT_HOOKS)` replaces.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	startReferenceApp	function	export		Boots the app on a free port, set up with `configureApp` and NestJS's default `rawBody: false`.
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	startTwoApiApp	function	export		Serves `tasks` and the api the `tasksService` slot holds, each through its own `SeampactModule.forRoot` and its own `configureApp`, with ...
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	tasksController	function	private		Every operation of `tasks` bound on one controller class; `aboveComposite` lists the app decorators written above an operation's composit...
+sym	packages/targets/codegen-nestjs/test-app/reference-app.js	user.authenticate	method	public	11	

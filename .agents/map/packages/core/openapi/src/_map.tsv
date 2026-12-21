@@ -1,0 +1,263 @@
+dir	packages/core/openapi/src		The OpenAPI 3.1 emitter: an api's documents written from ...
+sub	packages/core/openapi/src/merge	The merged document of a monorepo root: several apis' doc...
+file	packages/core/openapi/src/bodies.ts	
+sym	packages/core/openapi/src/bodies.ts	EMPTY_BODY_SCHEMA_ID	constant	private		
+sym	packages/core/openapi/src/bodies.ts	ENCODED_FIELD_KINDS	constant	private		
+sym	packages/core/openapi/src/bodies.ts	FORM_MEDIA	constant	private		
+sym	packages/core/openapi/src/bodies.ts	InputTopLevel	alias	private		How a proof body writes its input: through the input's own schema, or in place under the strict wrapper.
+sym	packages/core/openapi/src/bodies.ts	JSON_MEDIA	constant	private		
+sym	packages/core/openapi/src/bodies.ts	KNOWN_KEY_POLICIES	constant	private		
+sym	packages/core/openapi/src/bodies.ts	MULTIPART_MEDIA	constant	private		
+sym	packages/core/openapi/src/bodies.ts	SHARED_TOP_LEVEL	constant	private		
+sym	packages/core/openapi/src/bodies.ts	STRICT_TOP_LEVEL	constant	private		
+sym	packages/core/openapi/src/bodies.ts	bodyEncoding	function	private	2	A form body encodes each list or object field with its style; a multipart body states each file part's media.
+sym	packages/core/openapi/src/bodies.ts	bodyMedia	function	private	2	A JSON body takes the operation format's media type; a form or multipart body keeps its own.
+sym	packages/core/openapi/src/bodies.ts	bodySchema	function	private	2	
+sym	packages/core/openapi/src/bodies.ts	fileFieldMedia	function	private	2	
+sym	packages/core/openapi/src/bodies.ts	formFieldEncoding	function	private	2	A form list or object field states its style; a bracketed name has no place in the body schema's property names.
+sym	packages/core/openapi/src/bodies.ts	inputTopLevel	function	private	2	Under strict input the body wrapper refuses unknown keys through `unevaluatedProperties`, so the input object is written in place without...
+sym	packages/core/openapi/src/bodies.ts	proofField	function	private	2	
+sym	packages/core/openapi/src/bodies.ts	proofsSchema	function	private	2	
+sym	packages/core/openapi/src/bodies.ts	requestBody	function	export		
+sym	packages/core/openapi/src/bodies.ts	writeUnknownKeys	function	private	2	An ignoring or keeping input states it with its reason; refusing unknown keys is what every reader assumes.
+file	packages/core/openapi/src/body-slots.ts	
+sym	packages/core/openapi/src/body-slots.ts	ALWAYS_FILLED_META	constant	private		
+sym	packages/core/openapi/src/body-slots.ts	COLLECTION_SLOT	constant	private		
+sym	packages/core/openapi/src/body-slots.ts	EmittedShape	alias	export		The response shapes the emitter writes through the format.
+sym	packages/core/openapi/src/body-slots.ts	META_SLOT	constant	private		
+sym	packages/core/openapi/src/body-slots.ts	RESOURCE_SLOT	constant	private		
+sym	packages/core/openapi/src/body-slots.ts	SuccessShapes	alias	export	2	The response shapes the emitter writes through the format.
+sym	packages/core/openapi/src/body-slots.ts	emittedShapeOf	function	export		
+sym	packages/core/openapi/src/body-slots.ts	successSlots	function	export		
+sym	packages/core/openapi/src/body-slots.ts	urlSchema	function	export		A URL a target writes: a relative reference, or absolute under `api.wire.urls: absolute`.
+file	packages/core/openapi/src/documents.ts	
+sym	packages/core/openapi/src/documents.ts	DocumentPlan	interface	private		
+sym	packages/core/openapi/src/documents.ts	EmitOutcome	alias	export		
+sym	packages/core/openapi/src/documents.ts	EmittedDocument	interface	export		
+sym	packages/core/openapi/src/documents.ts	HTTP_OPERATION_KIND	constant	private		
+sym	packages/core/openapi/src/documents.ts	METHOD_ORDER	constant	private		
+sym	packages/core/openapi/src/documents.ts	OPENAPI_VERSION	constant	export		
+sym	packages/core/openapi/src/documents.ts	apiExtensionValue	function	export	2	What `x-seampact-api` says of an api: its kind, role and caller.
+sym	packages/core/openapi/src/documents.ts	apiVersionText	function	private	2	
+sym	packages/core/openapi/src/documents.ts	buildDocument	function	private	2	
+sym	packages/core/openapi/src/documents.ts	buildPlannedDocument	function	export	2	One document of an api as a JSON object, with the refusals its mapping raised.
+sym	packages/core/openapi/src/documents.ts	documentPlans	function	private	2	One plan per `api.documents` entry, or one holding every surface with internal routes kept.
+sym	packages/core/openapi/src/documents.ts	drainSchemaComponents	function	private	2	Writing a component can reference others, so the queue runs until no component is pending.
+sym	packages/core/openapi/src/documents.ts	emitDocuments	function	export		The OpenAPI documents of an api, or the refusals that stop them, each naming the IR member and the fix.
+sym	packages/core/openapi/src/documents.ts	everySurfaceSelection	function	export	2	The selection of an api's one document when it declares none: every surface, internal routes kept.
+sym	packages/core/openapi/src/documents.ts	infoObject	function	private	2	
+sym	packages/core/openapi/src/documents.ts	methodRank	function	private	2	
+sym	packages/core/openapi/src/documents.ts	mostUsedFormat	function	export	2	The format most operations use is the document's; ties go to the first id in code-unit order.
+sym	packages/core/openapi/src/documents.ts	operationObject	function	private	2	
+sym	packages/core/openapi/src/documents.ts	pathsByRoute	function	export	2	The `paths` object: a path item per path in code-unit order, each with its operations in method order.
+sym	packages/core/openapi/src/documents.ts	pathsObject	function	private	2	
+sym	packages/core/openapi/src/documents.ts	responsesObject	function	private	2	
+sym	packages/core/openapi/src/documents.ts	selectedOperations	function	private		
+sym	packages/core/openapi/src/documents.ts	serversArray	function	export	2	The `servers` array of the `servers` option.
+sym	packages/core/openapi/src/documents.ts	unsupportedIrRefusals	function	export	2	The refusals of an IR this emitter cannot read: another IR version or revision, or an unknown kind.
+file	packages/core/openapi/src/drift.ts	Compares a committed document with a freshly emitted one byte for byte (FR-11), naming the first line that differs.
+sym	packages/core/openapi/src/drift.ts	DocumentDrift	interface	export		
+sym	packages/core/openapi/src/drift.ts	findDocumentDrift	function	export		
+file	packages/core/openapi/src/emit-context.ts	
+sym	packages/core/openapi/src/emit-context.ts	COMPONENT_SCHEMA_PREFIX	constant	export		
+sym	packages/core/openapi/src/emit-context.ts	ComponentRequest	interface	export		
+sym	packages/core/openapi/src/emit-context.ts	EmitContext	interface	export	2	
+sym	packages/core/openapi/src/emit-context.ts	OpenApiForm	alias	private		A form the OpenAPI emitter refuses, without the `openapi.` its code starts with.
+sym	packages/core/openapi/src/emit-context.ts	SchemaVariant	alias	export		A named schema as a document writes it: the shared component, or its strict `<name>.input` twin.
+sym	packages/core/openapi/src/emit-context.ts	createEmitContext	function	export		
+sym	packages/core/openapi/src/emit-context.ts	isExtensionSelected	function	export	2	Whether the `extensions` option keeps `x-seampact-<name>`.
+sym	packages/core/openapi/src/emit-context.ts	optionalReason	function	export		A reason member that is not the whole meaning of its object, left out under `reasons: omit`.
+sym	packages/core/openapi/src/emit-context.ts	reasonValue	function	export		A reason as an extension writes it: the text, or `true` under `reasons: omit`, so the member keeps its meaning.
+sym	packages/core/openapi/src/emit-context.ts	referenceComponent	function	export		A `$ref` to a component schema, which the document then writes.
+sym	packages/core/openapi/src/emit-context.ts	refuseInconsistent	function	export		
+sym	packages/core/openapi/src/emit-context.ts	refuseNotEmitted	function	export		
+sym	packages/core/openapi/src/emit-context.ts	refuseUnknown	function	export		
+sym	packages/core/openapi/src/emit-context.ts	writeConsumerExtensions	function	export		Writes the consumer extension keys of an element as `x-<prefix>-<key>` (ADR 0002 section 12).
+sym	packages/core/openapi/src/emit-context.ts	writeExtension	function	export		Writes `x-seampact-<name>` when the `extensions` option keeps it.
+file	packages/core/openapi/src/emitter-options.ts	
+sym	packages/core/openapi/src/emitter-options.ts	ALL_EXTENSIONS	constant	export		
+sym	packages/core/openapi/src/emitter-options.ts	DEFAULT_EMITTER_OPTIONS	constant	export		
+sym	packages/core/openapi/src/emitter-options.ts	EmitterOptions	interface	export		
+sym	packages/core/openapi/src/emitter-options.ts	ExtensionSelection	alias	export		
+sym	packages/core/openapi/src/emitter-options.ts	INPUT_SCHEMAS_VALUES	constant	private		
+sym	packages/core/openapi/src/emitter-options.ts	InputSchemasOption	alias	export		
+sym	packages/core/openapi/src/emitter-options.ts	NO_EXTENSIONS	constant	export		
+sym	packages/core/openapi/src/emitter-options.ts	OPTION_KEYS	constant	private		
+sym	packages/core/openapi/src/emitter-options.ts	ParsedEmitterOptions	alias	export		
+sym	packages/core/openapi/src/emitter-options.ts	REASONS_VALUES	constant	private		
+sym	packages/core/openapi/src/emitter-options.ts	ReasonsOption	alias	export		
+sym	packages/core/openapi/src/emitter-options.ts	ServerOption	interface	export		
+sym	packages/core/openapi/src/emitter-options.ts	isRecord	function	private	3	
+sym	packages/core/openapi/src/emitter-options.ts	optionRefusal	function	private	8	
+sym	packages/core/openapi/src/emitter-options.ts	optionValueText	function	private	4	A config value as a message starts with it: a string quoted and cut to the bound, any other value by its kind.
+sym	packages/core/openapi/src/emitter-options.ts	parseChoice	function	private	3	
+sym	packages/core/openapi/src/emitter-options.ts	parseEmitterOptions	function	export		Reads the options as the app config writes them; a missing option takes its default.
+sym	packages/core/openapi/src/emitter-options.ts	parseExtensions	function	private	2	
+sym	packages/core/openapi/src/emitter-options.ts	parseServer	function	private	2	
+sym	packages/core/openapi/src/emitter-options.ts	parseServers	function	private	2	
+sym	packages/core/openapi/src/emitter-options.ts	refusedWith	function	private	3	
+file	packages/core/openapi/src/errors.ts	
+sym	packages/core/openapi/src/errors.ts	CODE_SLOT	constant	private		
+sym	packages/core/openapi/src/errors.ts	NEVER_SENT	constant	private		
+sym	packages/core/openapi/src/errors.ts	PARAMS_SLOT	constant	private		
+sym	packages/core/openapi/src/errors.ts	RATE_LIMITED_STATUS	constant	private		
+sym	packages/core/openapi/src/errors.ts	StatusCodes	interface	private		
+sym	packages/core/openapi/src/errors.ts	codesByStatus	function	private	2	
+sym	packages/core/openapi/src/errors.ts	errorCodeComponent	function	private	2	The format's error body for one code: its code and status as constants, its params schema merged or nested.
+sym	packages/core/openapi/src/errors.ts	errorCodeReference	function	private	2	
+sym	packages/core/openapi/src/errors.ts	errorItem	function	private	2	
+sym	packages/core/openapi/src/errors.ts	errorResponse	function	private	2	
+sym	packages/core/openapi/src/errors.ts	errorResponses	function	export		
+sym	packages/core/openapi/src/errors.ts	retryHeaders	function	private	2	A 429 of a bucket rule names its retry header: a whole number of seconds or milliseconds.
+file	packages/core/openapi/src/examples.ts	
+sym	packages/core/openapi/src/examples.ts	ExampleSet	interface	export		
+sym	packages/core/openapi/src/examples.ts	PAYLOAD_SLOT	constant	private		
+sym	packages/core/openapi/src/examples.ts	collectExamples	function	export		
+sym	packages/core/openapi/src/examples.ts	responseExamples	function	export		The examples of one success response, rendered through the format's shape.
+file	packages/core/openapi/src/extension-names.ts	The `x-seampact-*` extensions the emitter writes, each with the JSON Schema the package publishes under `schemas/extensions/<name>.schema...
+sym	packages/core/openapi/src/extension-names.ts	EXTENSION_NAMES	constant	export		
+sym	packages/core/openapi/src/extension-names.ts	EXTENSION_PREFIX	constant	export		
+sym	packages/core/openapi/src/extension-names.ts	ExtensionName	alias	export		
+sym	packages/core/openapi/src/extension-names.ts	extensionSchemaPath	function	export		The path of an extension's JSON Schema, relative to the package root.
+sym	packages/core/openapi/src/extension-names.ts	isExtensionName	function	export		
+file	packages/core/openapi/src/golden-documents.test-support.ts	
+sym	packages/core/openapi/src/golden-documents.test-support.ts	DIALECT_ID	constant	private		
+sym	packages/core/openapi/src/golden-documents.test-support.ts	EXTENSIONS_DIRECTORY	constant	private		
+sym	packages/core/openapi/src/golden-documents.test-support.ts	GOLDEN_DIRECTORY	constant	private		
+sym	packages/core/openapi/src/golden-documents.test-support.ts	GoldenDocument	interface	export		
+sym	packages/core/openapi/src/golden-documents.test-support.ts	OPENAPI_DIRECTORY	constant	private		
+sym	packages/core/openapi/src/golden-documents.test-support.ts	REPOSITORY_ROOT	constant	private		
+sym	packages/core/openapi/src/golden-documents.test-support.ts	VENDOR_DIRECTORY	constant	private		
+sym	packages/core/openapi/src/golden-documents.test-support.ts	at	function	export	4	The value at a path of members and indexes, or undefined when a step is missing.
+sym	packages/core/openapi/src/golden-documents.test-support.ts	createExtensionValidators	function	export		One validator per extension, from the schemas the package publishes.
+sym	packages/core/openapi/src/golden-documents.test-support.ts	createOasValidator	function	export		Validates a document against the vendored OAS 3.1 `schema-base` (2022-10-07).
+sym	packages/core/openapi/src/golden-documents.test-support.ts	extensionMembers	function	export		Every `x-<key>` member of a document, with its JSON Pointer.
+sym	packages/core/openapi/src/golden-documents.test-support.ts	extensionSchemaFiles	function	export		The schema files the package publishes under `schemas/extensions`.
+sym	packages/core/openapi/src/golden-documents.test-support.ts	goldenDocument	function	export		
+sym	packages/core/openapi/src/golden-documents.test-support.ts	goldenDocuments	function	export		
+sym	packages/core/openapi/src/golden-documents.test-support.ts	goldenIrNames	function	export		The golden IR files, as `<case>/<api>`.
+sym	packages/core/openapi/src/golden-documents.test-support.ts	pointerToken	function	export		A member name as a JSON Pointer token (RFC 6901).
+sym	packages/core/openapi/src/golden-documents.test-support.ts	readGoldenIr	function	export		
+sym	packages/core/openapi/src/golden-documents.test-support.ts	readJson	function	private		
+sym	packages/core/openapi/src/golden-documents.test-support.ts	withDialectReferences	function	private		Ajv resolves `$dynamicAnchor` only at a schema root, while the OAS schema declares it in `$defs/schema`.
+file	packages/core/openapi/src/index.ts	The OpenAPI 3.1 emitter: an api's documents written from the IR through the table of ADR 0004 section 12, the merged document of several ...
+file	packages/core/openapi/src/ir-text.ts	
+sym	packages/core/openapi/src/ir-text.ts	ADDRESS_PLACE	constant	private		
+sym	packages/core/openapi/src/ir-text.ts	PLACES_WITHOUT_NAME	constant	private		
+sym	packages/core/openapi/src/ir-text.ts	derivedFromValue	function	export		`{ derivation, from }`, the value of `x-seampact-derived-from`.
+sym	packages/core/openapi/src/ir-text.ts	originKey	function	export		`api#/surfaces/app/routes/...`, `core#/errors/api.internal`; an origin copied from another api leads with it and `#` (`billing#api#/route...
+sym	packages/core/openapi/src/ir-text.ts	valueSourceText	function	export		`path.taskId`, `scope.channel`, `host`, `address/64`.
+file	packages/core/openapi/src/json-value.ts	The JSON values a document holds, and the copy that turns an IR value into one.
+sym	packages/core/openapi/src/json-value.ts	JsonObject	interface	export	2	
+sym	packages/core/openapi/src/json-value.ts	JsonValue	alias	export		
+sym	packages/core/openapi/src/json-value.ts	copyJsonValue	function	export		A deep copy of a value read from the IR, so a document never shares an object with it.
+sym	packages/core/openapi/src/json-value.ts	copyOptional	function	export		A copy of an optional IR value.
+sym	packages/core/openapi/src/json-value.ts	isJsonObject	function	export		
+sym	packages/core/openapi/src/json-value.ts	objectMember	function	export		The object a member holds, or an empty object when the member is absent or not an object.
+sym	packages/core/openapi/src/json-value.ts	setDefined	function	export		Sets `member` only when `value` is defined, so an absent IR member writes no key.
+file	packages/core/openapi/src/operation-marks.ts	
+sym	packages/core/openapi/src/operation-marks.ts	writeDeprecation	function	private	2	
+sym	packages/core/openapi/src/operation-marks.ts	writeIdempotency	function	private	2	
+sym	packages/core/openapi/src/operation-marks.ts	writeOperationMarks	function	export		
+sym	packages/core/openapi/src/operation-marks.ts	writeUnknownQuery	function	private	2	
+file	packages/core/openapi/src/paging.ts	
+sym	packages/core/openapi/src/paging.ts	INSTANT_TOKEN	constant	private		
+sym	packages/core/openapi/src/paging.ts	ITEMS_SLOT	constant	private		
+sym	packages/core/openapi/src/paging.ts	ITEM_SELF_SLOT	constant	private		
+sym	packages/core/openapi/src/paging.ts	ITEM_SLOT	constant	private		
+sym	packages/core/openapi/src/paging.ts	LIMIT_ROLE	constant	private		
+sym	packages/core/openapi/src/paging.ts	pageBodySchema	function	export		The body of a page: the style's own body, or the format's page shape with the style's `meta` members.
+sym	packages/core/openapi/src/paging.ts	pagingLimitDefault	function	export		The `default` of the style's limit parameter: the route's `defaultLimit`.
+sym	packages/core/openapi/src/paging.ts	pagingRoleSlots	function	private	2	The response roles of section 14, each the slot of its name.
+sym	packages/core/openapi/src/paging.ts	writePaging	function	export		
+file	packages/core/openapi/src/parameters.ts	
+sym	packages/core/openapi/src/parameters.ts	BRACKETS_SUFFIX	constant	private		
+sym	packages/core/openapi/src/parameters.ts	SCHEME_DERIVATIONS	constant	private		
+sym	packages/core/openapi/src/parameters.ts	identityHeaderSemantic	function	private	2	The semantic of the identity header a request header carries, matched by name without regard to case.
+sym	packages/core/openapi/src/parameters.ts	operationParameters	function	export		
+sym	packages/core/openapi/src/parameters.ts	parameterObject	function	private	2	
+sym	packages/core/openapi/src/parameters.ts	writtenBySecurity	function	private	2	
+file	packages/core/openapi/src/record-slots.ts	
+sym	packages/core/openapi/src/record-slots.ts	ELEMENT_RECORD_SLOTS	constant	export		
+sym	packages/core/openapi/src/record-slots.ts	ITEM_RECORD_SLOTS	constant	export		
+sym	packages/core/openapi/src/record-slots.ts	RecordSlotNames	alias	export		Which slot names a record's id and fields take: the item's, or an element's inside `$each`.
+sym	packages/core/openapi/src/record-slots.ts	addRecordSlots	function	export		Adds the id and fields slots of one record; a record without the id property gets none.
+sym	packages/core/openapi/src/record-slots.ts	fieldsSchema	function	private	2	The record without its id member: the object schema with that property and its `required` entry left out.
+sym	packages/core/openapi/src/record-slots.ts	namedObjectOf	function	private	2	
+file	packages/core/openapi/src/responses.ts	
+sym	packages/core/openapi/src/responses.ts	CACHE_CONTROL_HEADER	constant	private		
+sym	packages/core/openapi/src/responses.ts	KNOWN_UNEMITTED_SHAPES	constant	private		Shapes the IR knows that the emitter does not write yet (A47); any other shape is an unknown value.
+sym	packages/core/openapi/src/responses.ts	NOT_MODIFIED_STATUS	constant	private		
+sym	packages/core/openapi/src/responses.ts	PAYLOAD_SLOT	constant	private		
+sym	packages/core/openapi/src/responses.ts	REDIRECT_STATUS_LIMIT	constant	private		
+sym	packages/core/openapi/src/responses.ts	SUCCESSOR_LINK_SEMANTIC	constant	private		
+sym	packages/core/openapi/src/responses.ts	SUCCESS_STATUS_LIMIT	constant	private		
+sym	packages/core/openapi/src/responses.ts	headerObject	function	private	2	
+sym	packages/core/openapi/src/responses.ts	payloadSchemaOf	function	private	2	A table is an object keyed by item id, a list a bare array of items.
+sym	packages/core/openapi/src/responses.ts	responseBodySchema	function	private	2	
+sym	packages/core/openapi/src/responses.ts	responseDescription	function	private	2	
+sym	packages/core/openapi/src/responses.ts	responseHeaders	function	private	2	
+sym	packages/core/openapi/src/responses.ts	successResponse	function	private	2	
+sym	packages/core/openapi/src/responses.ts	successResponses	function	export		
+file	packages/core/openapi/src/rights.ts	
+sym	packages/core/openapi/src/rights.ts	requirementItem	function	private	2	
+sym	packages/core/openapi/src/rights.ts	scopeItem	function	private	2	
+sym	packages/core/openapi/src/rights.ts	writeOperationRights	function	export		
+file	packages/core/openapi/src/schemas.ts	
+sym	packages/core/openapi/src/schemas.ts	ANNOTATION_KEYWORDS	constant	private		
+sym	packages/core/openapi/src/schemas.ts	DECIMAL_FORMAT	constant	private		
+sym	packages/core/openapi/src/schemas.ts	DECIMAL_PATTERN	constant	private		
+sym	packages/core/openapi/src/schemas.ts	INPUT_COMPONENT_SUFFIX	constant	private		
+sym	packages/core/openapi/src/schemas.ts	INPUT_DIRECTION	constant	private		
+sym	packages/core/openapi/src/schemas.ts	INT64_FORMAT	constant	private		
+sym	packages/core/openapi/src/schemas.ts	INT64_PATTERN	constant	private		
+sym	packages/core/openapi/src/schemas.ts	INTEGER_LITERAL	constant	private		
+sym	packages/core/openapi/src/schemas.ts	NULL_TYPE	constant	private		
+sym	packages/core/openapi/src/schemas.ts	OUTPUT_DIRECTION	constant	private		
+sym	packages/core/openapi/src/schemas.ts	PASSWORD_FORMAT	constant	export		
+sym	packages/core/openapi/src/schemas.ts	acceptsAnyValue	function	private	2	A schema with annotations and extensions only asserts nothing, so it already accepts `null`.
+sym	packages/core/openapi/src/schemas.ts	arraySchema	function	private	2	
+sym	packages/core/openapi/src/schemas.ts	bodyTaggedBranch	function	private	2	A branch of a body-tagged union: the variant and its tag.
+sym	packages/core/openapi/src/schemas.ts	enumComponent	function	private	2	An enum component: closed, or open with its fallback under `api.wire.outputEnums: open`.
+sym	packages/core/openapi/src/schemas.ts	enumUseSchema	function	private	2	
+sym	packages/core/openapi/src/schemas.ts	fileSchema	function	export	2	A multipart file field or a download: a string of the media type, its size bound as an extension.
+sym	packages/core/openapi/src/schemas.ts	isOpenEnum	function	private	2	
+sym	packages/core/openapi/src/schemas.ts	knownSchemaComponent	function	private	2	
+sym	packages/core/openapi/src/schemas.ts	knownUseSchema	function	private	2	
+sym	packages/core/openapi/src/schemas.ts	mapSchema	function	private	2	
+sym	packages/core/openapi/src/schemas.ts	markSensitive	function	export	2	Marks a sensitive scalar `format: password`; a sensitive value of another shape is refused by name.
+sym	packages/core/openapi/src/schemas.ts	namedSchemaComponent	function	export	3	The component of a named schema, or its strict twin with `additionalProperties: false` on its objects.
+sym	packages/core/openapi/src/schemas.ts	nullableSchema	function	export	2	A schema that also accepts `null`, spelled as ADR 0003 states: OpenAPI 3.1's type array, `oneOf` with `null` around a reference or anothe...
+sym	packages/core/openapi/src/schemas.ts	numberLiteral	function	export	6	A decimal literal as a JSON number; an integer outside the double's exact range stays exact as a bigint.
+sym	packages/core/openapi/src/schemas.ts	objectSchema	function	export	2	An object schema; its strict twin refuses unknown keys.
+sym	packages/core/openapi/src/schemas.ts	propertySchema	function	export	2	A property: its type, then its marks, docs, default, examples and consumer extensions.
+sym	packages/core/openapi/src/schemas.ts	refSchema	function	private	2	
+sym	packages/core/openapi/src/schemas.ts	refusesUnknownKeys	function	export	2	Whether a type use refuses unknown keys: any use but a reference that ignores or keeps them.
+sym	packages/core/openapi/src/schemas.ts	scalarSchema	function	private	2	
+sym	packages/core/openapi/src/schemas.ts	schemaReference	function	export	2	A `$ref` to a named schema, the strict twin when the schema is an input.
+sym	packages/core/openapi/src/schemas.ts	stringNumberSchema	function	private	3	`int64` and `decimal` travel as strings, so their numeric refinements become extensions (ADR 0003 section 8).
+sym	packages/core/openapi/src/schemas.ts	typeUseSchema	function	export		The schema of a type use; `variant: input` points nested objects at their strict twins.
+sym	packages/core/openapi/src/schemas.ts	unionSchema	function	private	2	A body-tagged variant holds no tag property (ADR 0004 section 5): each branch adds it as a required constant inside the union only, and t...
+sym	packages/core/openapi/src/schemas.ts	wireValue	function	export	2	A value of a use as the wire carries it: an `int64` string is a JSON number under `api.wire.int64: number`.
+sym	packages/core/openapi/src/schemas.ts	writeDocs	function	export	3	A schema's or a use's docs: `title` from the summary, `description` from the description.
+sym	packages/core/openapi/src/schemas.ts	writeLengthRefinements	function	private	2	
+sym	packages/core/openapi/src/schemas.ts	writeNumericRefinements	function	private	2	
+file	packages/core/openapi/src/security.ts	
+sym	packages/core/openapi/src/security.ts	bearerScheme	function	private	2	
+sym	packages/core/openapi/src/security.ts	optionalReadSchemes	function	private	2	
+sym	packages/core/openapi/src/security.ts	requirementsOf	function	private	3	One requirement object per scheme; a cookie scheme on a CSRF-checked write holds its CSRF header scheme too, since every scheme of one ob...
+sym	packages/core/openapi/src/security.ts	schemeKeyValue	function	private	3	
+sym	packages/core/openapi/src/security.ts	securityScheme	function	private	2	
+sym	packages/core/openapi/src/security.ts	securitySchemesComponent	function	export		`components.securitySchemes`: the schemes the document's operations name, sorted by id.
+sym	packages/core/openapi/src/security.ts	signatureScheme	function	private	2	
+sym	packages/core/openapi/src/security.ts	useScheme	function	private	3	
+sym	packages/core/openapi/src/security.ts	writeCsrf	function	private	2	
+sym	packages/core/openapi/src/security.ts	writeOperationSecurity	function	export		Writes `security`, `x-seampact-access` and `x-seampact-csrf` on an operation object.
+file	packages/core/openapi/src/serialize.ts	
+sym	packages/core/openapi/src/serialize.ts	serializeDocument	function	export		
+file	packages/core/openapi/src/templates.ts	
+sym	packages/core/openapi/src/templates.ts	SlotPresence	alias	export		Whether a slot always has a value, may have none, or never has one here (omitted, or `null` under `absent: null`).
+sym	packages/core/openapi/src/templates.ts	SlotSchemas	alias	export	2	
+sym	packages/core/openapi/src/templates.ts	SlotValue	interface	export		
+sym	packages/core/openapi/src/templates.ts	templateSchema	function	export		The body schema a template renders, or none when every slot it reads has no value.
+sym	packages/core/openapi/src/templates.ts	textTemplateSchema	function	private	2	A text whose slots are all constants (`/contexts/${resource}`) is that one constant; any other text is a string.

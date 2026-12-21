@@ -1,0 +1,260 @@
+dir	python/drf/drf_tests/golden/reference/tasks		The generated code of api 'tasks' for the DRF target.
+file	python/drf/drf_tests/golden/reference/tasks/__init__.py	The generated code of api 'tasks' for the DRF target.
+file	python/drf/drf_tests/golden/reference/tasks/contract.py	The contract of api 'tasks' as its boundary reads it.
+sym	python/drf/drf_tests/golden/reference/tasks/contract.py	CONTRACT	variable	public		
+file	python/drf/drf_tests/golden/reference/tasks/django.py	The Django boundary of api 'tasks': list TasksBoundary first in MIDDLEWARE.
+sym	python/drf/drf_tests/golden/reference/tasks/django.py	TasksBoundary	class	public	2	The boundary middleware of api 'tasks'.
+file	python/drf/drf_tests/golden/reference/tasks/drf.py	The DRF placement of api 'tasks': its serializers, views and exception handler.
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	ApiEmptyBodySerializer	class	public		The fields of schema 'ApiEmptyBody', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	ArchiveTaskHeadersSerializer	class	public		The fields of the headers of operation 'archiveTask', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	ArchiveTaskPathSerializer	class	public		The fields of the path of operation 'archiveTask', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	ArchiveTaskRequestSerializer	class	public		The fields of the input of operation 'archiveTask', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	ArchiveTaskSerializer	class	public		The fields of schema 'ArchiveTask', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	ArchiveTaskView	class	public		The contract path `/v1/channels/{channelId}/tasks/{taskId}/archive`.
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	AssignTaskHeadersSerializer	class	public		The fields of the headers of operation 'assignTask', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	AssignTaskInputSerializer	class	public		The fields of schema 'AssignTaskInput', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	AssignTaskPathSerializer	class	public		The fields of the path of operation 'assignTask', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	AssignTaskRequestSerializer	class	public		The fields of the input of operation 'assignTask', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	AssignTaskView	class	public		The contract path `/v1/channels/{channelId}/tasks/{taskId}/assign`.
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	CreateTaskHeadersSerializer	class	public		The fields of the headers of operation 'createTask', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	CreateTaskPathSerializer	class	public		The fields of the path of operation 'createTask', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	CreateTaskRequestSerializer	class	public		The fields of the input of operation 'createTask', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	CreateTaskSerializer	class	public		The fields of schema 'CreateTask', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	CreateTaskView	class	public		The contract path `/v1/channels/{channelId}/tasks`.
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	DeleteDraftHeadersSerializer	class	public		The fields of the headers of operation 'deleteDraft', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	DeleteDraftPathSerializer	class	public		The fields of the path of operation 'deleteDraft', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	DeleteDraftRequestSerializer	class	public		The fields of the input of operation 'deleteDraft', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	DeleteDraftView	class	public		The contract path `/v1/me/drafts/{draftId}`.
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	GetChannelPathSerializer	class	public		The fields of the path of operation 'getChannel', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	GetChannelRequestSerializer	class	public		The fields of the input of operation 'getChannel', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	GetChannelView	class	public		The contract path `/v1/channels/{channelId}`.
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	GetDraftPathSerializer	class	public		The fields of the path of operation 'getDraft', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	GetDraftRequestSerializer	class	public		The fields of the input of operation 'getDraft', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	GetPreferencesHeadersSerializer	class	public		The fields of the headers of operation 'getPreferences', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	GetPreferencesRequestSerializer	class	public		The fields of the input of operation 'getPreferences', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	GetPreferencesView	class	public		The contract path `/v1/me/preferences`.
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	GetTaskPathSerializer	class	public		The fields of the path of operation 'getTask', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	GetTaskRequestSerializer	class	public		The fields of the input of operation 'getTask', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	GetTaskView	class	public		The contract path `/v1/channels/{channelId}/tasks/{taskId}`.
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	GetTasksBatchInputSerializer	class	public		The fields of schema 'GetTasksBatchInput', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	GetTasksBatchPathSerializer	class	public		The fields of the path of operation 'getTasksBatch', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	GetTasksBatchRequestSerializer	class	public		The fields of the input of operation 'getTasksBatch', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	GetTasksBatchView	class	public		The contract path `/v1/channels/{channelId}/tasks/batch`.
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	HealthView	class	public		The contract path `/v1/health`.
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	ListChannelsQuerySerializer	class	public		The fields of the query of operation 'listChannels', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	ListChannelsRequestSerializer	class	public		The fields of the input of operation 'listChannels', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	ListChannelsView	class	public		The contract path `/v1/channels`.
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	ListTasksPathSerializer	class	public		The fields of the path of operation 'listTasks', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	ListTasksQuerySerializer	class	public		The fields of the query of operation 'listTasks', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	ListTasksRequestSerializer	class	public		The fields of the input of operation 'listTasks', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	PaymentEventSerializer	class	public		The fields of schema 'PaymentEvent', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	PaymentsRequestSerializer	class	public		The fields of the input of operation 'payments', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	PaymentsView	class	public		The contract path `/v1/hooks/payments`.
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	PurgeTaskHeadersSerializer	class	public		The fields of the headers of operation 'purgeTask', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	PurgeTaskPathSerializer	class	public		The fields of the path of operation 'purgeTask', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	PurgeTaskRequestSerializer	class	public		The fields of the input of operation 'purgeTask', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	PurgeTaskView	class	public		The contract path `/v1/channels/{channelId}/tasks/{taskId}/purge`.
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	SearchTasksPathSerializer	class	public		The fields of the path of operation 'searchTasks', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	SearchTasksRequestSerializer	class	public		The fields of the input of operation 'searchTasks', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	SearchTasksView	class	public		The contract path `/v1/channels/{channelId}/tasks/search`.
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	TaskQuerySerializer	class	public		The fields of schema 'TaskQuery', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	TasksView	class	public		The base of the contract views of api 'tasks'.
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	UpdatePreferencesHeadersSerializer	class	public		The fields of the headers of operation 'updatePreferences', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	UpdatePreferencesRequestSerializer	class	public		The fields of the input of operation 'updatePreferences', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	UpdatePreferencesSerializer	class	public		The fields of schema 'UpdatePreferences', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	UpdateTaskHeadersSerializer	class	public		The fields of the headers of operation 'updateTask', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	UpdateTaskPathSerializer	class	public		The fields of the path of operation 'updateTask', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	UpdateTaskRequestSerializer	class	public		The fields of the input of operation 'updateTask', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	UpdateTaskSerializer	class	public		The fields of schema 'UpdateTask', built in get_fields().
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	_app_handlers	function	protected		
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	_channels_handlers	function	protected		
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	_drafts_handlers	function	protected		
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	_hooks_handlers	function	protected		
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	_preferences_handlers	function	protected		
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	_tasks_handlers	function	protected		
+sym	python/drf/drf_tests/golden/reference/tasks/drf.py	contract_exception_handler	function	public		
+file	python/drf/drf_tests/golden/reference/tasks/operations.py	The operation types, exceptions and handler protocols of api 'tasks'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ApiCsrfInvalidError	class	public		The error 'api.csrf_invalid'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ApiForbiddenError	class	public		The error 'api.forbidden'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ApiIdempotencyInProgressError	class	public		The error 'api.idempotency_in_progress'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ApiIdempotencyKeyReusedError	class	public		The error 'api.idempotency_key_reused'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ApiInternalError	class	public		The error 'api.internal'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ApiNotFoundError	class	public		The error 'api.not_found'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ApiPayloadTooLargeError	class	public		The error 'api.payload_too_large'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ApiRateLimitedError	class	public		The error 'api.rate_limited'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ApiReauthenticationRequiredError	class	public		The error 'api.reauthentication_required'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ApiSchemaInvalidError	class	public		The error 'api.schema_invalid'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ApiUnauthenticatedError	class	public		The error 'api.unauthenticated'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ApiUnsupportedMediaTypeError	class	public		The error 'api.unsupported_media_type'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	AppEndpoints	class	public		The handlers of 'app'; a factory builds them per request.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ArchiveTaskErrors	class	public		A declared error of operation 'archiveTask', returned instead of raised.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ArchiveTaskHeaders	class	public		The headers parameters of operation 'archiveTask'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ArchiveTaskInput	class	public		The input of operation 'archiveTask', as its handler reads it.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ArchiveTaskPath	class	public		The path parameters of operation 'archiveTask'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ArchiveTaskRequest	class	public		What the handler of operation 'archiveTask' is called with.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ArchiveTaskResponse200	class	public		The 200 reply of operation 'archiveTask'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ArchiveTaskResult	variable	public		
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ArchiveTaskScopes	class	public		The scopes operation 'archiveTask' runs in, outermost first.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	AssignTaskErrors	class	public		A declared error of operation 'assignTask', returned instead of raised.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	AssignTaskHeaders	class	public		The headers parameters of operation 'assignTask'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	AssignTaskInput	class	public		The input of operation 'assignTask', as its handler reads it.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	AssignTaskPath	class	public		The path parameters of operation 'assignTask'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	AssignTaskRequest	class	public		What the handler of operation 'assignTask' is called with.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	AssignTaskResponse200	class	public		The 200 reply of operation 'assignTask'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	AssignTaskResult	variable	public		
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	AssignTaskScopes	class	public		The scopes operation 'assignTask' runs in, outermost first.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ChannelsEndpoints	class	public		The handlers of 'channels'; a factory builds them per request.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	CreateTaskErrors	class	public		A declared error of operation 'createTask', returned instead of raised.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	CreateTaskHeaders	class	public		The headers parameters of operation 'createTask'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	CreateTaskInput	class	public		The input of operation 'createTask', as its handler reads it.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	CreateTaskPath	class	public		The path parameters of operation 'createTask'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	CreateTaskRequest	class	public		What the handler of operation 'createTask' is called with.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	CreateTaskResponse201	class	public		The 201 reply of operation 'createTask'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	CreateTaskResult	variable	public		
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	CreateTaskScopes	class	public		The scopes operation 'createTask' runs in, outermost first.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	DeleteDraftErrors	class	public		A declared error of operation 'deleteDraft', returned instead of raised.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	DeleteDraftHeaders	class	public		The headers parameters of operation 'deleteDraft'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	DeleteDraftInput	class	public		The input of operation 'deleteDraft', as its handler reads it.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	DeleteDraftPath	class	public		The path parameters of operation 'deleteDraft'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	DeleteDraftRequest	class	public		What the handler of operation 'deleteDraft' is called with.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	DeleteDraftResponse200	class	public		The 200 reply of operation 'deleteDraft'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	DeleteDraftResult	variable	public		
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	DraftsEndpoints	class	public		The handlers of 'drafts'; a factory builds them per request.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetChannelErrors	class	public		A declared error of operation 'getChannel', returned instead of raised.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetChannelInput	class	public		The input of operation 'getChannel', as its handler reads it.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetChannelPath	class	public		The path parameters of operation 'getChannel'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetChannelRequest	class	public		What the handler of operation 'getChannel' is called with.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetChannelResponse200	class	public		The 200 reply of operation 'getChannel'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetChannelResult	variable	public		
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetChannelScopes	class	public		The scopes operation 'getChannel' runs in, outermost first.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetDraftErrors	class	public		A declared error of operation 'getDraft', returned instead of raised.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetDraftInput	class	public		The input of operation 'getDraft', as its handler reads it.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetDraftPath	class	public		The path parameters of operation 'getDraft'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetDraftRequest	class	public		What the handler of operation 'getDraft' is called with.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetDraftResponse200	class	public		The 200 reply of operation 'getDraft'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetDraftResult	variable	public		
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetPreferencesErrors	class	public		A declared error of operation 'getPreferences', returned instead of raised.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetPreferencesHeaders	class	public		The headers parameters of operation 'getPreferences'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetPreferencesInput	class	public		The input of operation 'getPreferences', as its handler reads it.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetPreferencesRequest	class	public		What the handler of operation 'getPreferences' is called with.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetPreferencesResponse200	class	public		The 200 reply of operation 'getPreferences'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetPreferencesResponse304	class	public		The 304 reply of operation 'getPreferences'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetPreferencesResult	variable	public		
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetTaskErrors	class	public		A declared error of operation 'getTask', returned instead of raised.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetTaskInput	class	public		The input of operation 'getTask', as its handler reads it.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetTaskPath	class	public		The path parameters of operation 'getTask'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetTaskRequest	class	public		What the handler of operation 'getTask' is called with.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetTaskResponse200	class	public		The 200 reply of operation 'getTask'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetTaskResult	variable	public		
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetTaskScopes	class	public		The scopes operation 'getTask' runs in, outermost first.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetTasksBatchErrors	class	public		A declared error of operation 'getTasksBatch', returned instead of raised.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetTasksBatchInput	class	public		The input of operation 'getTasksBatch', as its handler reads it.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetTasksBatchPath	class	public		The path parameters of operation 'getTasksBatch'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetTasksBatchRequest	class	public		What the handler of operation 'getTasksBatch' is called with.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetTasksBatchResponse200	class	public		The 200 reply of operation 'getTasksBatch'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetTasksBatchResult	variable	public		
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	GetTasksBatchScopes	class	public		The scopes operation 'getTasksBatch' runs in, outermost first.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	HealthErrors	class	public		A declared error of operation 'health', returned instead of raised.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	HealthInput	class	public		The input of operation 'health', as its handler reads it.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	HealthRequest	class	public		What the handler of operation 'health' is called with.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	HealthResponse200	class	public		The 200 reply of operation 'health'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	HealthResult	variable	public		
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	HooksEndpoints	class	public		The handlers of 'hooks'; a factory builds them per request.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ListChannelsErrors	class	public		A declared error of operation 'listChannels', returned instead of raised.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ListChannelsInput	class	public		The input of operation 'listChannels', as its handler reads it.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ListChannelsPage	class	public		The page operation 'listChannels' answers: its items and its paging facts.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ListChannelsQuery	class	public		The query parameters of operation 'listChannels'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ListChannelsRequest	class	public		What the handler of operation 'listChannels' is called with.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ListChannelsResponse200	class	public		The 200 reply of operation 'listChannels'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ListChannelsResult	variable	public		
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ListTasksErrors	class	public		A declared error of operation 'listTasks', returned instead of raised.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ListTasksInput	class	public		The input of operation 'listTasks', as its handler reads it.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ListTasksPage	class	public		The page operation 'listTasks' answers: its items and its paging facts.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ListTasksPath	class	public		The path parameters of operation 'listTasks'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ListTasksQuery	class	public		The query parameters of operation 'listTasks'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ListTasksRequest	class	public		What the handler of operation 'listTasks' is called with.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ListTasksResponse200	class	public		The 200 reply of operation 'listTasks'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ListTasksResult	variable	public		
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	ListTasksScopes	class	public		The scopes operation 'listTasks' runs in, outermost first.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	PaymentsErrors	class	public		A declared error of operation 'payments', returned instead of raised.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	PaymentsInput	class	public		The input of operation 'payments', as its handler reads it.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	PaymentsRequest	class	public		What the handler of operation 'payments' is called with.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	PaymentsResponse204	class	public		The 204 reply of operation 'payments'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	PaymentsResult	variable	public		
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	PreferencesEndpoints	class	public		The handlers of 'preferences'; a factory builds them per request.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	PurgeTaskErrors	class	public		A declared error of operation 'purgeTask', returned instead of raised.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	PurgeTaskHeaders	class	public		The headers parameters of operation 'purgeTask'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	PurgeTaskInput	class	public		The input of operation 'purgeTask', as its handler reads it.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	PurgeTaskPath	class	public		The path parameters of operation 'purgeTask'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	PurgeTaskRequest	class	public		What the handler of operation 'purgeTask' is called with.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	PurgeTaskResponse204	class	public		The 204 reply of operation 'purgeTask'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	PurgeTaskResult	variable	public		
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	PurgeTaskScopes	class	public		The scopes operation 'purgeTask' runs in, outermost first.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	SearchTasksErrors	class	public		A declared error of operation 'searchTasks', returned instead of raised.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	SearchTasksInput	class	public		The input of operation 'searchTasks', as its handler reads it.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	SearchTasksPath	class	public		The path parameters of operation 'searchTasks'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	SearchTasksRequest	class	public		What the handler of operation 'searchTasks' is called with.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	SearchTasksResponse200	class	public		The 200 reply of operation 'searchTasks'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	SearchTasksResult	variable	public		
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	SearchTasksScopes	class	public		The scopes operation 'searchTasks' runs in, outermost first.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	StateConflictError	class	public		The error 'state.conflict'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	StripeCredentials	class	public		The credentials a request presents for identity 'stripe', one per scheme, None when absent.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	TasksContractError	class	public		A declared error of api 'tasks', raised by a handler or a hook instead of returned.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	TasksEndpoints	class	public		The handlers of 'tasks'; a factory builds them per request.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	UpdatePreferencesErrors	class	public		A declared error of operation 'updatePreferences', returned instead of raised.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	UpdatePreferencesHeaders	class	public		The headers parameters of operation 'updatePreferences'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	UpdatePreferencesInput	class	public		The input of operation 'updatePreferences', as its handler reads it.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	UpdatePreferencesRequest	class	public		What the handler of operation 'updatePreferences' is called with.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	UpdatePreferencesResponse200	class	public		The 200 reply of operation 'updatePreferences'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	UpdatePreferencesResult	variable	public		
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	UpdateTaskErrors	class	public		A declared error of operation 'updateTask', returned instead of raised.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	UpdateTaskHeaders	class	public		The headers parameters of operation 'updateTask'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	UpdateTaskInput	class	public		The input of operation 'updateTask', as its handler reads it.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	UpdateTaskPath	class	public		The path parameters of operation 'updateTask'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	UpdateTaskRequest	class	public		What the handler of operation 'updateTask' is called with.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	UpdateTaskResponse200	class	public		The 200 reply of operation 'updateTask'.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	UpdateTaskResult	variable	public		
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	UpdateTaskScopes	class	public		The scopes operation 'updateTask' runs in, outermost first.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	UserCredentials	class	public		The credentials a request presents for identity 'user', one per scheme, None when absent.
+sym	python/drf/drf_tests/golden/reference/tasks/operations.py	_Redacted	class	protected		Stands for a sensitive value in a `repr`.
+file	python/drf/drf_tests/golden/reference/tasks/routes.py	The route names and contract paths of api 'tasks'.
+sym	python/drf/drf_tests/golden/reference/tasks/routes.py	TasksRouteNames	class	public		The route name of each operation, as the target registers it.
+sym	python/drf/drf_tests/golden/reference/tasks/routes.py	TasksUrls	class	public		The path of each operation, each value encoded as one segment.
+file	python/drf/drf_tests/golden/reference/tasks/schemas.py	The schema types of api 'tasks'.
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	ApiEmptyBody	class	public		The schema 'ApiEmptyBody', which has no member.
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	ApiForbiddenParams	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	ApiPayloadTooLargeParams	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	ApiRateLimitedParams	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	ApiSchemaInvalidParams	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	ArchiveTask	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	AssignTaskInput	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	Channel	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	CreateTask	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	Draft	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	GetTasksBatchInput	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	Health	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	IssuesItem	class	public	2	
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	PaymentEvent	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	Preferences	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	ReauthIntent	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	RecentAuthParams	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	Role	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	RolesParams	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	Service	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	ServicePrincipal	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	Surface	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	Task	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	TaskQuery	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	TaskSearchResult	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	TaskState	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	UpdatePreferences	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	UpdateTask	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	UserPrincipal	class	public		
+sym	python/drf/drf_tests/golden/reference/tasks/schemas.py	WebhookCaller	class	public		
+file	python/drf/drf_tests/golden/reference/tasks/settings.py	The settings of api 'tasks', read from settings.SEAMPACT["tasks"].
+sym	python/drf/drf_tests/golden/reference/tasks/settings.py	SETTINGS_KEYS	variable	public		
+sym	python/drf/drf_tests/golden/reference/tasks/settings.py	TasksHandlerSettings	class	public		The dotted path of each handler factory, which builds the handlers from the HttpRequest.
+sym	python/drf/drf_tests/golden/reference/tasks/settings.py	TasksOperationSettings	class	public		What one operation sets over the api's settings.
+sym	python/drf/drf_tests/golden/reference/tasks/settings.py	TasksSettings	class	public		The value of settings.SEAMPACT["tasks"].
+file	python/drf/drf_tests/golden/reference/tasks/urls.py	The URL patterns of api 'tasks': include them at "" in the root URLconf.
+sym	python/drf/drf_tests/golden/reference/tasks/urls.py	urlpatterns	variable	public		

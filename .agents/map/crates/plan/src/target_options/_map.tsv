@@ -1,0 +1,18 @@
+dir	crates/plan/src/target_options		
+file	crates/plan/src/target_options/enumerated_option.rs	The one reader of an option that takes one of a fixed set of words, straight into its enum.
+sym	crates/plan/src/target_options/enumerated_option.rs	EnumeratedOption	struct	pub		One option that takes one of a fixed set of words: its key, the words with their values, and the code of the refusal of a word outside th...
+sym	crates/plan/src/target_options/enumerated_option.rs	EnumeratedOption.new	method	pub		An option read from `key`, whose words are `values` in the order the option lists them, and whose refusal of any other word has the code ...
+sym	crates/plan/src/target_options/enumerated_option.rs	EnumeratedOption.with_fix	method	pub		The same option whose refusal gives `fix` instead of the generic fix.
+sym	crates/plan/src/target_options/enumerated_option.rs	EnumeratedOption.with_quoted_words	method	pub		The same option whose refusal message quotes each listed word, `not one of 'plain', 'loud'`.
+sym	crates/plan/src/target_options/enumerated_option.rs	EnumeratedOption.words	method	pub	6	The words of the option, in the order it lists them.
+sym	crates/plan/src/target_options/enumerated_option.rs	WordListing	enum	private		How the message of a refused word lists the words of the option.
+sym	crates/plan/src/target_options/enumerated_option.rs	read_enumerated_option	function	pub		The value the option writes in `raw`, its default when it writes none; a word outside the set is refused by the option's code and reads a...
+sym	crates/plan/src/target_options/enumerated_option.rs	read_optional_enumerated_option	function	pub		The value the option writes in `raw`, `None` when it writes none or a word outside the set, which is refused by the option's code.
+sym	crates/plan/src/target_options/enumerated_option.rs	refuse_invalid_word	function	private	2	
+file	crates/plan/src/target_options/flag_option.rs	The one reader of an option that takes `true` or `false`.
+sym	crates/plan/src/target_options/flag_option.rs	read_flag_option	function	pub		The flag the option `key` writes in `options`, `default` when it writes none; a value that is not a boolean is refused as `options.<key>....
+file	crates/plan/src/target_options/indent_option.rs	The one reader of the `indent` option of a target that prints with spaces.
+sym	crates/plan/src/target_options/indent_option.rs	INDENT_KEY	constant	private		
+sym	crates/plan/src/target_options/indent_option.rs	MAX_INDENT_SPACES	constant	private		
+sym	crates/plan/src/target_options/indent_option.rs	indent_spaces_of	function	private	2	
+sym	crates/plan/src/target_options/indent_option.rs	read_indent_option	function	pub		The number of spaces the `indent` option writes in `options`, `default_spaces` when it writes none; a value that is not a whole number fr...

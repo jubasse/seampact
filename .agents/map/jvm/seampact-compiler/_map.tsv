@@ -1,0 +1,19 @@
+dir	jvm/seampact-compiler		The pinned compiler publication the JVM build plugins run...
+file	jvm/seampact-compiler/README.md	The pinned compiler publication the JVM build plugins run to generate Spring Boot code.
+file	jvm/seampact-compiler/build.gradle.kts	seampact-compiler (ADR 0010): the standalone compiler binaries published as Maven artefacts, one per platform classifier (`compiler-publi...
+sym	jvm/seampact-compiler/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-compiler/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-compiler/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-compiler/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-compiler/build.gradle.kts	publicationScript	constant	public		
+file	jvm/seampact-compiler/compiler-publication.gradle.kts	The standalone compiler binaries as Maven artefacts (ADR 0010 section 5, The standalone compiler binary): one publication, `io.github.jub...
+sym	jvm/seampact-compiler/compiler-publication.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-compiler/compiler-publication.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-compiler/compiler-publication.gradle.kts	binariesDirectory	constant	public		
+sym	jvm/seampact-compiler/compiler-publication.gradle.kts	binariesDirectoryProperty	constant	public		
+sym	jvm/seampact-compiler/compiler-publication.gradle.kts	classifierByAssetName	constant	public		Release asset to Maven classifier (ADR 0010): seampact-ir's `BinaryPlatform` holds the same table, and the publication test checks that b...
+sym	jvm/seampact-compiler/compiler-publication.gradle.kts	compilerVersion	constant	public		
+sym	jvm/seampact-compiler/compiler-publication.gradle.kts	manifestFileName	constant	public		
+sym	jvm/seampact-compiler/compiler-publication.gradle.kts	stageCompilerBinaries	constant	public		
+sym	jvm/seampact-compiler/compiler-publication.gradle.kts	stagedDirectory	constant	public		
+sym	jvm/seampact-compiler/compiler-publication.gradle.kts	unsetVersion	constant	public		

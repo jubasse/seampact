@@ -1,0 +1,14 @@
+dir	scripts/consumers/python/paged-lists		The pages of the paged lists a Python consumer app answer...
+file	scripts/consumers/python/paged-lists/README.md	The pages of the paged lists a Python consumer app answers, one module per contract variant: assemble.sh copies referencepagedlists.py, o...
+file	scripts/consumers/python/paged-lists/pack_laravel_paged_lists.py	The pages of the pack-laravel contract's paged lists: the handler answers the items and the total its paging style
+sym	scripts/consumers/python/paged-lists/pack_laravel_paged_lists.py	_SAMPLE_TOTAL	variable	protected		
+sym	scripts/consumers/python/paged-lists/pack_laravel_paged_lists.py	channel_page	function	public		
+sym	scripts/consumers/python/paged-lists/pack_laravel_paged_lists.py	note_page	function	public		
+sym	scripts/consumers/python/paged-lists/pack_laravel_paged_lists.py	sample_task_page	function	public		
+sym	scripts/consumers/python/paged-lists/pack_laravel_paged_lists.py	scripted_task_page	function	public		
+file	scripts/consumers/python/paged-lists/reference_paged_lists.py	The pages of the reference contract's paged lists: the first task page links a second one, the second is the last.
+sym	scripts/consumers/python/paged-lists/reference_paged_lists.py	_NEXT_CURSOR	variable	protected		
+sym	scripts/consumers/python/paged-lists/reference_paged_lists.py	channel_page	function	public		
+sym	scripts/consumers/python/paged-lists/reference_paged_lists.py	note_page	function	public		
+sym	scripts/consumers/python/paged-lists/reference_paged_lists.py	sample_task_page	function	public		
+sym	scripts/consumers/python/paged-lists/reference_paged_lists.py	scripted_task_page	function	public		

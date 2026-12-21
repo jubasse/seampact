@@ -1,0 +1,83 @@
+dir	crates/gen-laravel/src/convention		
+file	crates/gen-laravel/src/convention/class_roles.rs	The classes the target writes beside the api's value types, and where they sit (`PhpLayout.php`): under `<namespace>\Laravel`, so a decla...
+sym	crates/gen-laravel/src/convention/class_roles.rs	ClassRole	enum	pub(crate)		A class the laravel target names once per api.
+sym	crates/gen-laravel/src/convention/class_roles.rs	ClassRole.ALL	constant	pub(crate)		Every role, in the order the target claims their names.
+sym	crates/gen-laravel/src/convention/class_roles.rs	ClassRole.class_name	method	pub(crate)		The class name of the role for the api named `api_type_name`.
+sym	crates/gen-laravel/src/convention/class_roles.rs	ClassRole.owner	method	pub(crate)		What a name collision calls the class.
+sym	crates/gen-laravel/src/convention/class_roles.rs	PLACEMENT_NAMESPACE_SEGMENT	constant	pub(crate)		The namespace segment the placement classes sit under.
+file	crates/gen-laravel/src/convention/options.rs	The validated options of a laravel entry: the shared options of every PHP target, and `routes` (`LaravelOptions.php`, `RoutesForm.php`).
+sym	crates/gen-laravel/src/convention/options.rs	LaravelOptions	struct	pub(crate)	2	The options the generated files depend on.
+sym	crates/gen-laravel/src/convention/options.rs	LaravelOptions.read	method	pub(crate)	2	The options of `shared`, with the target's own `routes` read from its raw members.
+sym	crates/gen-laravel/src/convention/options.rs	OPTIONS_ROUTES_INVALID	constant	pub(crate)		The refusal code of a `routes` value outside its set.
+sym	crates/gen-laravel/src/convention/options.rs	ROUTES_KEY	constant	pub(crate)		The option key the target reads itself.
+sym	crates/gen-laravel/src/convention/options.rs	ROUTES_OPTION	constant	private		
+sym	crates/gen-laravel/src/convention/options.rs	RoutesForm	enum	pub(crate)	2	How the app registers the contract routes.
+file	crates/gen-laravel/src/convention/route_plan.rs	The routes of one api as Laravel registers them (`RouteTable.php`): each placeholder named after its input property and pinned to one who...
+sym	crates/gen-laravel/src/convention/route_plan.rs	ENV_PREFIX	constant	private		
+sym	crates/gen-laravel/src/convention/route_plan.rs	ENV_SEPARATOR	constant	private		
+sym	crates/gen-laravel/src/convention/route_plan.rs	PATH_FIX	constant	private		
+sym	crates/gen-laravel/src/convention/route_plan.rs	PATH_LITERAL_FORM	constant	private		
+sym	crates/gen-laravel/src/convention/route_plan.rs	PATH_MIXED_FORM	constant	private		
+sym	crates/gen-laravel/src/convention/route_plan.rs	PATH_SEPARATOR	constant	private		
+sym	crates/gen-laravel/src/convention/route_plan.rs	PUBLIC_ORIGIN_SETTING	constant	pub(crate)		The setting the app's own config adds, which the route table has no default for.
+sym	crates/gen-laravel/src/convention/route_plan.rs	RouteAction	struct	pub(crate)		The handler a route calls.
+sym	crates/gen-laravel/src/convention/route_plan.rs	RouteDefault	struct	pub(crate)		One run-time default of the route table.
+sym	crates/gen-laravel/src/convention/route_plan.rs	RouteEntry	struct	pub(crate)		One registered route.
+sym	crates/gen-laravel/src/convention/route_plan.rs	RoutePlan	struct	pub(crate)		The routes of an api, in the order the operations were added.
+sym	crates/gen-laravel/src/convention/route_plan.rs	RoutePlan.all_cookieless	method	pub(crate)		Whether the plan has routes and every one of them skips the CSRF middleware.
+sym	crates/gen-laravel/src/convention/route_plan.rs	RoutePlan.any_cookieless	method	pub(crate)		Whether a route skips the CSRF middleware.
+sym	crates/gen-laravel/src/convention/route_plan.rs	RoutePlan.any_signed	method	pub(crate)		Whether a route is a signed request.
+sym	crates/gen-laravel/src/convention/route_plan.rs	RoutePlan.ordered	method	pub(crate)		The routes in registration order: fewer segments first, then literal before placeholder at the first segment that differs; routes of one ...
+sym	crates/gen-laravel/src/convention/route_plan.rs	RoutePlan.push	method	pub(crate)		Adds `entry`.
+sym	crates/gen-laravel/src/convention/route_plan.rs	SYNTAX_CHARACTERS	constant	private		
+sym	crates/gen-laravel/src/convention/route_plan.rs	SegmentKind	enum	pub(crate)		What a path segment is, in registration order: a literal sorts before a placeholder.
+sym	crates/gen-laravel/src/convention/route_plan.rs	SettingValue	enum	pub(crate)	2	The value of a run-time default.
+sym	crates/gen-laravel/src/convention/route_plan.rs	config_env_prefix	function	pub(crate)		The prefix of the `env()` variables of the api's settings: `SEAMPACT_<API>_`, the api's id split between a lowercase letter or digit and ...
+sym	crates/gen-laravel/src/convention/route_plan.rs	depth_order	function	private	2	PHP compares arrays by their count first, then element by element.
+sym	crates/gen-laravel/src/convention/route_plan.rs	holds_placeholder	function	private	2	`\{[^{}/]+\}` found anywhere in the segment.
+sym	crates/gen-laravel/src/convention/route_plan.rs	placeholder_identifiers	function	private	2	
+sym	crates/gen-laravel/src/convention/route_plan.rs	plan_route	function	pub(crate)		The route of `operation`, or `None` when a parameter yields no name (refused with its input type) or a segment is refused here.
+sym	crates/gen-laravel/src/convention/route_plan.rs	refuse_segment	function	private	3	
+sym	crates/gen-laravel/src/convention/route_plan.rs	route_defaults	function	pub(crate)		The defaults the entry's options set, in the order the route table and the config write them.
+sym	crates/gen-laravel/src/convention/route_plan.rs	uri_of	function	private	2	
+file	crates/gen-laravel/src/convention/rule_plan.rs	The validation rules of one operation as values (`MemberRules.php`): per rule key (`path.x`, `query.x`, `body.a.*`), `bail`, `nullable` o...
+sym	crates/gen-laravel/src/convention/rule_plan.rs	BODY_PART	constant	private		
+sym	crates/gen-laravel/src/convention/rule_plan.rs	BlankStrings	enum	pub(crate)		Which strings a rule of Laravel's skips and the generated one checks.
+sym	crates/gen-laravel/src/convention/rule_plan.rs	CONSISTENT_PATTERN_MODIFIERS	constant	private		
+sym	crates/gen-laravel/src/convention/rule_plan.rs	FormatKind	enum	pub(crate)		The formats a generated rule checks.
+sym	crates/gen-laravel/src/convention/rule_plan.rs	GeneratedRule	enum	pub(crate)		A rule the generated runtime checks, with the values it is built from.
+sym	crates/gen-laravel/src/convention/rule_plan.rs	ITEM_KEY	constant	private		
+sym	crates/gen-laravel/src/convention/rule_plan.rs	JsonType	enum	pub(crate)		The JSON type a member is.
+sym	crates/gen-laravel/src/convention/rule_plan.rs	KEY_SEPARATOR	constant	private		
+sym	crates/gen-laravel/src/convention/rule_plan.rs	Member	struct	private	11	What a member is declared as, beside its type use.
+sym	crates/gen-laravel/src/convention/rule_plan.rs	NATIVE_PATTERN_MODIFIERS	constant	private		
+sym	crates/gen-laravel/src/convention/rule_plan.rs	Nullability	enum	pub(crate)		Whether the member admits null.
+sym	crates/gen-laravel/src/convention/rule_plan.rs	NumberBound	enum	pub(crate)		A bound of a number the generated number rule takes.
+sym	crates/gen-laravel/src/convention/rule_plan.rs	NumberBound.contract_rule	method	pub(crate)		The contract rule's name, which is also the generated rule's argument.
+sym	crates/gen-laravel/src/convention/rule_plan.rs	Position	enum	pub(crate)		Where in the input a rule reads its value.
+sym	crates/gen-laravel/src/convention/rule_plan.rs	Presence	enum	pub(crate)		Whether the generated type rule requires the member.
+sym	crates/gen-laravel/src/convention/rule_plan.rs	QUERY_PART	constant	private		
+sym	crates/gen-laravel/src/convention/rule_plan.rs	RECURSIVE_SCHEMA_FORM	constant	private		
+sym	crates/gen-laravel/src/convention/rule_plan.rs	RulePlan	struct	pub(crate)		The rules of one operation.
+sym	crates/gen-laravel/src/convention/rule_plan.rs	RulePlanner	struct	pub(crate)		Plans the rules of one operation, member by member.
+sym	crates/gen-laravel/src/convention/rule_plan.rs	RulePlanner.add_native	method	private	10	
+sym	crates/gen-laravel/src/convention/rule_plan.rs	RulePlanner.body	method	pub(crate)	5	Plans the body; `proof_names` are the body fields of the operation's rule proofs, which the body also takes.
+sym	crates/gen-laravel/src/convention/rule_plan.rs	RulePlanner.enumeration	method	private	2	
+sym	crates/gen-laravel/src/convention/rule_plan.rs	RulePlanner.finish	method	pub(crate)		The plan so far.
+sym	crates/gen-laravel/src/convention/rule_plan.rs	RulePlanner.list	method	private	5	
+sym	crates/gen-laravel/src/convention/rule_plan.rs	RulePlanner.member	method	private	16	
+sym	crates/gen-laravel/src/convention/rule_plan.rs	RulePlanner.new	method	pub(crate)		A planner under `mode`.
+sym	crates/gen-laravel/src/convention/rule_plan.rs	RulePlanner.number	method	private	5	Under seampact-consistent the step is the exact integer step; Laravel's `multiple_of` divides the literal exactly.
+sym	crates/gen-laravel/src/convention/rule_plan.rs	RulePlanner.object	method	private	4	
+sym	crates/gen-laravel/src/convention/rule_plan.rs	RulePlanner.param	method	pub(crate)		Plans a path, query or header parameter under `part`.
+sym	crates/gen-laravel/src/convention/rule_plan.rs	RulePlanner.properties	method	private	3	
+sym	crates/gen-laravel/src/convention/rule_plan.rs	RulePlanner.push_generated	method	private	7	
+sym	crates/gen-laravel/src/convention/rule_plan.rs	RulePlanner.refuse_unknown_keys	method	private	2	
+sym	crates/gen-laravel/src/convention/rule_plan.rs	RulePlanner.refuse_unknown_query	method	pub(crate)		Refuses every query key the operation does not declare (`unknownQuery: refuse`).
+sym	crates/gen-laravel/src/convention/rule_plan.rs	RulePlanner.scalar	method	private	2	
+sym	crates/gen-laravel/src/convention/rule_plan.rs	RulePlanner.string	method	private	6	
+sym	crates/gen-laravel/src/convention/rule_plan.rs	RuleSpec	enum	pub(crate)		One rule of a key.
+sym	crates/gen-laravel/src/convention/rule_plan.rs	escape_wire_name	function	pub(crate)	3	The wire name as a rule key segment: `~`, `.` and `*` escaped, so a name never reads as a path (`InputTree::escape`).
+sym	crates/gen-laravel/src/convention/rule_plan.rs	is_nullable_use	function	private	2	
+sym	crates/gen-laravel/src/convention/rule_plan.rs	json_type_of	function	private	2	
+sym	crates/gen-laravel/src/convention/rule_plan.rs	plan_operation_rules	function	pub(crate)		The rules of `operation`: its path, query and handler header parameters, the refusal of an undeclared query key under `unknownQuery: refu...

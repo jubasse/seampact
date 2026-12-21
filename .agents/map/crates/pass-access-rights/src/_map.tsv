@@ -1,0 +1,333 @@
+dir	crates/pass-access-rights/src		The `access.rights` half (ADR 0006 section 2), ported fro...
+file	crates/pass-access-rights/src/bucket_keys.rs	The key sources of each bucket a route counts in, checked at that use (ADR 0002 section 9, "Buckets").
+sym	crates/pass-access-rights/src/bucket_keys.rs	AccessRightsBucketKeysInput	struct	pub(crate)		What one route's bucket uses need besides the catalogues.
+sym	crates/pass-access-rights/src/bucket_keys.rs	COUNTABLE_TYPES	constant	private		
+sym	crates/pass-access-rights/src/bucket_keys.rs	KeyProblem	struct	pub(crate)		Why a key cannot be filled, and what to do about it.
+sym	crates/pass-access-rights/src/bucket_keys.rs	access_rights_check_bucket_keys	function	pub(crate)		Reports each key of a bucket the route counts in that the route cannot fill.
+sym	crates/pass-access-rights/src/bucket_keys.rs	body_key_problem	function	pub(crate)	2	
+sym	crates/pass-access-rights/src/bucket_keys.rs	input_property	function	pub(crate)	2	A property of the route's object input schema.
+sym	crates/pass-access-rights/src/bucket_keys.rs	key_problem	function	pub(crate)	2	
+sym	crates/pass-access-rights/src/bucket_keys.rs	proof_key_problem	function	pub(crate)	2	A body key that is no input field: a body proof, sensitive by definition, or nothing the body carries.
+file	crates/pass-access-rights/src/catalogues.rs	The `rights`, `rules`, `scopes` and `buckets` catalogues (ADR 0002 section 9, ADR 0004 section 4).
+sym	crates/pass-access-rights/src/catalogues.rs	ADDRESS_BITS	constant	private		The largest prefix an address bucket key may count (an IPv6 address).
+sym	crates/pass-access-rights/src/catalogues.rs	AccessRightsCatalogues	struct	pub(crate)		The catalogues the half builds, by id, before it writes them.
+sym	crates/pass-access-rights/src/catalogues.rs	AccessRightsDeclared	struct	pub(crate)		The names declared in each catalogue, refused ones included, so a use of a refused one adds no error.
+sym	crates/pass-access-rights/src/catalogues.rs	AccessRightsNameCheck	struct	pub(crate)		What `accessRightsCheckName` reads of one right id.
+sym	crates/pass-access-rights/src/catalogues.rs	AccessRightsRightPattern	struct	pub(crate)		`conventions.rights.pattern`, compiled, with its pointer.
+sym	crates/pass-access-rights/src/catalogues.rs	DeclarationWithScopes	struct	pub(crate)		One scope or right declaration read with the scope names the api declares.
+sym	crates/pass-access-rights/src/catalogues.rs	PROOF_PLACEMENTS	constant	private		
+sym	crates/pass-access-rights/src/catalogues.rs	RIGHT_PATTERN_POINTER	constant	private		
+sym	crates/pass-access-rights/src/catalogues.rs	RightDeclaration	struct	pub(crate)		One right declaration with what its builder needs besides the context.
+sym	crates/pass-access-rights/src/catalogues.rs	UnreadableProofKind	enum	private	3	The kinds of type use a proof cannot have: it is read and compared, never a file or opaque.
+sym	crates/pass-access-rights/src/catalogues.rs	WithinOutcome	enum	private		What one walk of a `within` chain found, kept for every scope on it: the chain ends at a root scope, closes a cycle, or reaches a parent ...
+sym	crates/pass-access-rights/src/catalogues.rs	WithinWalks	struct	pub(crate)		The outcome of each scope whose `within` chain was walked, so a long chain is walked once.
+sym	crates/pass-access-rights/src/catalogues.rs	access_rights_catalogues	function	pub(crate)		Builds the four catalogues, reporting each declaration's errors.
+sym	crates/pass-access-rights/src/catalogues.rs	access_rights_check_name	function	pub(crate)	2	Checks a right name, declared or derived, against the naming rules (ADR 0002 section 4, ADR 0007 section 2): `conventions.rights.pattern`...
+sym	crates/pass-access-rights/src/catalogues.rs	access_rights_right_errors	function	pub(crate)		A right's `errors` as written, else the code of the `forbidden` role.
+sym	crates/pass-access-rights/src/catalogues.rs	bucket_limit_of	function	private	2	
+sym	crates/pass-access-rights/src/catalogues.rs	bucket_of	function	pub(crate)	2	
+sym	crates/pass-access-rights/src/catalogues.rs	error_codes_of	function	private		
+sym	crates/pass-access-rights/src/catalogues.rs	forbidden_code_of	function	pub(crate)	2	The role binding is a code, or `{ code, params }` (ADR 0002 section 11); the core binds every role by default.
+sym	crates/pass-access-rights/src/catalogues.rs	names_of	function	private	5	The keys of a catalogue member, refused entries included.
+sym	crates/pass-access-rights/src/catalogues.rs	proof_placement	function	pub(crate)		The authoring schema allows a proof in a header or the body only.
+sym	crates/pass-access-rights/src/catalogues.rs	report_undeclared_within	function	private	2	
+sym	crates/pass-access-rights/src/catalogues.rs	report_within_cycle	function	pub(crate)	2	A cycle is reported once, at its first scope by name, whatever scope's chain reached it.
+sym	crates/pass-access-rights/src/catalogues.rs	right_of	function	pub(crate)	2	
+sym	crates/pass-access-rights/src/catalogues.rs	right_pattern_of	function	pub(crate)	2	
+sym	crates/pass-access-rights/src/catalogues.rs	right_subject_of	function	pub(crate)		
+sym	crates/pass-access-rights/src/catalogues.rs	rule_of	function	pub(crate)	2	
+sym	crates/pass-access-rights/src/catalogues.rs	schema_name_of	function	pub(crate)		
+sym	crates/pass-access-rights/src/catalogues.rs	scope_of	function	pub(crate)	2	
+sym	crates/pass-access-rights/src/catalogues.rs	unreadable_proof_kind	function	private	2	
+sym	crates/pass-access-rights/src/catalogues.rs	within_chain_terminates	function	pub(crate)	2	Follows `within` from a scope up to a root scope: each parent must be declared, and the chain never cycles.
+sym	crates/pass-access-rights/src/catalogues.rs	within_of	function	pub(crate)		The scope a scope is within, as the merged raw tree writes it.
+file	crates/pass-access-rights/src/field_rights.rs	The `fieldRights` of a route: one entry per restricted field its input and output reach.
+sym	crates/pass-access-rights/src/field_rights.rs	AccessRightsFieldRightsInput	struct	pub(crate)		A route with the scopes it enters and the schemas its fields are read from.
+sym	crates/pass-access-rights/src/field_rights.rs	Reached	struct	pub(crate)		One restricted field reached in one direction.
+sym	crates/pass-access-rights/src/field_rights.rs	access_rights_field_rights	function	pub(crate)		The `fieldRights` of a route: one entry per restricted field its input and responses reach.
+sym	crates/pass-access-rights/src/field_rights.rs	adding_to	function	private	3	One key per schema, pointer and direction, as the TypeScript's `add` builds it.
+sym	crates/pass-access-rights/src/field_rights.rs	by_location	function	pub(crate)	2	Every use of one key shares its schema, pointer and direction, so the first one sorts the key.
+sym	crates/pass-access-rights/src/field_rights.rs	compared	function	pub(crate)		UTF-16 code unit order, as the TypeScript's `<` on strings.
+sym	crates/pass-access-rights/src/field_rights.rs	entry_of	function	pub(crate)	2	
+sym	crates/pass-access-rights/src/field_rights.rs	field_right_of	function	pub(crate)	2	
+sym	crates/pass-access-rights/src/field_rights.rs	input_policy_of	function	pub(crate)	2	The field's own `input`, else `conventions.restrictedInput` (reject by default, A21).
+sym	crates/pass-access-rights/src/field_rights.rs	report_conflict	function	pub(crate)	2	
+sym	crates/pass-access-rights/src/field_rights.rs	same_entry	function	pub(crate)	2	Two entries at one pointer agree when they differ by their derivation only.
+file	crates/pass-access-rights/src/field_subjects.rs	The subject of a field right: the id of the resource it checks, or its scope.
+sym	crates/pass-access-rights/src/field_subjects.rs	AccessRightsFieldRoute	struct	pub(crate)		A route with the scopes it enters.
+sym	crates/pass-access-rights/src/field_subjects.rs	FieldScopeUse	struct	pub(crate)		One restricted field's scope use, with the pointer it is written at.
+sym	crates/pass-access-rights/src/field_subjects.rs	access_rights_field_text	function	pub(crate)		The field as a message names it: the body's schema and the pointer.
+sym	crates/pass-access-rights/src/field_subjects.rs	access_rights_id_schema_of	function	pub(crate)		The schema a resource right's subject must have: its id schema, with the schema it names.
+sym	crates/pass-access-rights/src/field_subjects.rs	access_rights_input_subject	function	pub(crate)		On input the subject must be found (ADR 0003 section 6).
+sym	crates/pass-access-rights/src/field_subjects.rs	access_rights_output_subject	function	pub(crate)		On output a resource right reads the holder's property whose schema is the right's id schema.
+sym	crates/pass-access-rights/src/field_subjects.rs	restricted_here	function	pub(crate)		
+sym	crates/pass-access-rights/src/field_subjects.rs	scope_subject	function	pub(crate)	2	
+file	crates/pass-access-rights/src/filtered_by.rs	The route's `filteredBy` right.
+sym	crates/pass-access-rights/src/filtered_by.rs	FILTERED_BY_FIX	constant	private		
+sym	crates/pass-access-rights/src/filtered_by.rs	access_rights_filtered_by	function	pub(crate)		The route's `filteredBy` right, `None` when not written or refused.
+file	crates/pass-access-rights/src/lib.rs	The `access.rights` half (ADR 0006 section 2), ported from `packages/core/compiler/src/passes/access/rights`.
+sym	crates/pass-access-rights/src/lib.rs	RULE_IDS	constant	pub		Every rule id the half reports, read by the oracle's rule id registry.
+sym	crates/pass-access-rights/src/lib.rs	bucket_keys	module	private		
+sym	crates/pass-access-rights/src/lib.rs	catalogues	module	private		
+sym	crates/pass-access-rights/src/lib.rs	field_rights	module	private		
+sym	crates/pass-access-rights/src/lib.rs	field_subjects	module	private		
+sym	crates/pass-access-rights/src/lib.rs	filtered_by	module	private		
+sym	crates/pass-access-rights/src/lib.rs	packs	module	private		
+sym	crates/pass-access-rights/src/lib.rs	params	module	private		
+sym	crates/pass-access-rights/src/lib.rs	pass	module	private		
+sym	crates/pass-access-rights/src/lib.rs	proofs	module	private		
+sym	crates/pass-access-rights/src/lib.rs	read	module	private		
+sym	crates/pass-access-rights/src/lib.rs	report	module	private		
+sym	crates/pass-access-rights/src/lib.rs	requires	module	private		
+sym	crates/pass-access-rights/src/lib.rs	restricted_fields	module	private		
+sym	crates/pass-access-rights/src/lib.rs	restricted_positions	module	private		
+sym	crates/pass-access-rights/src/lib.rs	restrictions	module	private		
+sym	crates/pass-access-rights/src/lib.rs	routes	module	private		
+sym	crates/pass-access-rights/src/lib.rs	run	function	pub		Runs `access.rights` over the draft, reading schemas through the service `tree.schemas` built.
+sym	crates/pass-access-rights/src/lib.rs	schema_use	module	private		
+sym	crates/pass-access-rights/src/lib.rs	scopes	module	private		
+sym	crates/pass-access-rights/src/lib.rs	sort_keys	module	private		
+sym	crates/pass-access-rights/src/lib.rs	source	module	private		
+sym	crates/pass-access-rights/src/lib.rs	subjects	module	private		
+file	crates/pass-access-rights/src/packs.rs	The rights a pack derives per route, and the entries that select them (ADR 0002 section 12).
+sym	crates/pass-access-rights/src/packs.rs	AccessRightsDeriveEntry	struct	pub(crate)		One `derive` entry of a pack, with the pointer it is written at.
+sym	crates/pass-access-rights/src/packs.rs	AccessRightsDerivedSubject	struct	pub(crate)		A derived right's subject with the schema name of its id, when it names one.
+sym	crates/pass-access-rights/src/packs.rs	AccessRightsTemplate	struct	pub(crate)		A template text with the pointer it is written at.
+sym	crates/pass-access-rights/src/packs.rs	DerivedRightInput	struct	pub(crate)		What one derived right is built from.
+sym	crates/pass-access-rights/src/packs.rs	DerivedSubjectInput	struct	pub(crate)		What `derivedSubject` reads besides a [`DerivedRightInput`].
+sym	crates/pass-access-rights/src/packs.rs	OP_SLOT	constant	private		
+sym	crates/pass-access-rights/src/packs.rs	PACK_LAYER	constant	private		The layer prefix of a pack's origin.
+sym	crates/pass-access-rights/src/packs.rs	PackResourceInput	struct	pub(crate)		What `resourceSubject` reads of the node a pack right is derived at.
+sym	crates/pass-access-rights/src/packs.rs	RESOURCE_SLOT	constant	private		
+sym	crates/pass-access-rights/src/packs.rs	SameSubjectCheck	struct	pub(crate)		What `checkSameSubject` compares: the derived subject with the right already declared.
+sym	crates/pass-access-rights/src/packs.rs	access_rights_declare_right	function	pub(crate)		Applies an entry's `declareRight` to a route: the right its name template gives, added to the catalogue with `derivedFrom`, or, when the ...
+sym	crates/pass-access-rights/src/packs.rs	access_rights_derive_entries	function	pub(crate)		The derive entries of the api, in application order: the packs in order, each pack's entries in written order.
+sym	crates/pass-access-rights/src/packs.rs	access_rights_expand	function	pub(crate)		A template over `{resource}` (the collection or single the route belongs to) and `{op}` (the `ops` name, else the route's name), expanded...
+sym	crates/pass-access-rights/src/packs.rs	access_rights_selects	function	pub(crate)		True when the route matches every criterion of the entry's selector (ADR 0002 section 2).
+sym	crates/pass-access-rights/src/packs.rs	check_same_subject	function	pub(crate)	2	
+sym	crates/pass-access-rights/src/packs.rs	derived_right_of	function	private	2	The right an entry derives for a route: declared at the entry, derived from it and the route.
+sym	crates/pass-access-rights/src/packs.rs	derived_subject	function	pub(crate)	2	`subject.member` on a route of a collection's member scope, `subject.collection` elsewhere; absent is `none`.
+sym	crates/pass-access-rights/src/packs.rs	item_name	function	pub(crate)	2	A named item is its schema name; an inline one takes the name tree.schemas gave its hoisted schema.
+sym	crates/pass-access-rights/src/packs.rs	resource_subject	function	pub(crate)	2	The item schema of the collection with its member id (ADR 0002 section 2, `subject.member: resource`).
+file	crates/pass-access-rights/src/params.rs	The params a right or rule use gives, checked against the params schema the target declares.
+sym	crates/pass-access-rights/src/params.rs	AccessRightsCheckedParams	struct	pub(crate)		The params of a use that fit, `None` inside when none were written.
+sym	crates/pass-access-rights/src/params.rs	AccessRightsParamsKind	enum	pub(crate)		What declares the params.
+sym	crates/pass-access-rights/src/params.rs	AccessRightsParamsUse	struct	pub(crate)		One use of params; `rule` is `RequirementParams` or `FieldRightParams`.
+sym	crates/pass-access-rights/src/params.rs	LISTED_ISSUES	constant	private		
+sym	crates/pass-access-rights/src/params.rs	access_rights_check_params	function	pub(crate)		The params of a use, when they fit; `None` after an error.
+sym	crates/pass-access-rights/src/params.rs	listed_issues	function	pub(crate)	2	A message lists the first issues, each quoted, and counts the rest.
+file	crates/pass-access-rights/src/pass.rs	The run of the half: catalogues, then each route's scopes, proofs, requirements, field rights, sort key rights and `filteredBy`, and thei...
+sym	crates/pass-access-rights/src/pass.rs	BuiltRoute	struct	private		What one route's builders produced, written to its operation at the end of the run.
+sym	crates/pass-access-rights/src/pass.rs	InputAfterProofs	struct	pub(crate)		The input of a route after its proofs: the input it ends with, its proofs and the body proofs refused while building them.
+sym	crates/pass-access-rights/src/pass.rs	RunInputs	struct	private	2	What every route of the run reads.
+sym	crates/pass-access-rights/src/pass.rs	RunState	struct	private	2	What the builders of a route write to as the run goes on.
+sym	crates/pass-access-rights/src/pass.rs	access_rights_run	function	pub(crate)		Runs the half: builds the catalogues and each route's members into the context's output.
+sym	crates/pass-access-rights/src/pass.rs	build_route	function	private	2	
+sym	crates/pass-access-rights/src/pass.rs	entries_with	function	pub(crate)	2	The entries that write `effect`.
+sym	crates/pass-access-rights/src/pass.rs	input_after_proofs	function	pub(crate)	2	The input a route ends with and its body proofs, for the bucket keys that read the body.
+sym	crates/pass-access-rights/src/pass.rs	proof_only_input_of	function	private	2	The created input is the proof-only input the output carries: it always has a raw body flag and its proofs.
+sym	crates/pass-access-rights/src/pass.rs	write_catalogues	function	pub(crate)	2	Moves the built catalogues into the output.
+sym	crates/pass-access-rights/src/pass.rs	write_proofs	function	pub(crate)	2	Writes a route's proofs: a created input in one assignment, a declared one gaining its proofs only.
+sym	crates/pass-access-rights/src/pass.rs	write_sort_key_rights	function	pub(crate)	2	Writes the rights of the sort keys that have one; every sort key of the paging gets an entry, as the output holds one per sort key.
+file	crates/pass-access-rights/src/proofs.rs	The rule proofs of a route: the header params and body fields its rules read, and the input a proof-only route gets (ADR 0002 section 9, ...
+sym	crates/pass-access-rights/src/proofs.rs	AUTHORIZATION_HEADER	constant	private		
+sym	crates/pass-access-rights/src/proofs.rs	AccessRightsProofs	struct	pub(crate)		The proofs of one route.
+sym	crates/pass-access-rights/src/proofs.rs	AccessRightsProofsInput	struct	pub(crate)		What one route's proofs need besides the catalogues.
+sym	crates/pass-access-rights/src/proofs.rs	EMPTY_BODY_SCHEMA	constant	private		
+sym	crates/pass-access-rights/src/proofs.rs	FIELD_MEDIA	constant	private		The media types of a body with fields (form and multipart), which carry no body proof.
+sym	crates/pass-access-rights/src/proofs.rs	PROOF_ONLY_MEDIA	constant	private		
+sym	crates/pass-access-rights/src/proofs.rs	ProofUse	struct	pub(crate)		One use of a rule's proof by a requirement.
+sym	crates/pass-access-rights/src/proofs.rs	RouteHeader	struct	pub(crate)		A header the route already takes: its name, the role that takes it and where it is written.
+sym	crates/pass-access-rights/src/proofs.rs	SIGNED_GET_FIX	constant	private		
+sym	crates/pass-access-rights/src/proofs.rs	SIGNED_INPUT_FIX	constant	private		
+sym	crates/pass-access-rights/src/proofs.rs	access_rights_proofs	function	pub(crate)		The proofs of one route: header params, body proofs and the input a proof-only route gets.
+sym	crates/pass-access-rights/src/proofs.rs	created_input	function	pub(crate)	6	The input a route with no `input` gets for its body proofs; a body proof needs a body: a `get` has none, nor a `delete` that declares no ...
+sym	crates/pass-access-rights/src/proofs.rs	csrf_headers	function	pub(crate)	2	The CSRF header of a cookie scheme, when its `csrf` names a header scheme.
+sym	crates/pass-access-rights/src/proofs.rs	derived_from_of	function	pub(crate)		
+sym	crates/pass-access-rights/src/proofs.rs	fits_declared_input	function	pub(crate)	2	Whether body proofs fit a declared input: a `ref` use of an object schema whose properties and form fields bear none of the proofs' names.
+sym	crates/pass-access-rights/src/proofs.rs	header_name_key	function	private		Header names are case-insensitive (RFC 9110 section 5.1).
+sym	crates/pass-access-rights/src/proofs.rs	header_param_of	function	pub(crate)	2	
+sym	crates/pass-access-rights/src/proofs.rs	identity_scheme_ids	function	pub(crate)	2	
+sym	crates/pass-access-rights/src/proofs.rs	identity_unknown_keys	function	pub(crate)	2	The identity's policy, copied with its derivation as `access.identity` writes it on a declared input, so every `ref` input of a signed ro...
+sym	crates/pass-access-rights/src/proofs.rs	input_proof_of	function	pub(crate)	2	
+sym	crates/pass-access-rights/src/proofs.rs	name_key	function	pub(crate)		The key a proof name is merged under: a header name folded, a body name as written (a JSON member name).
+sym	crates/pass-access-rights/src/proofs.rs	name_tests	module	private		
+sym	crates/pass-access-rights/src/proofs.rs	proof_uses	function	pub(crate)	2	The proof of each rule the requirements use, with the origins of its use and its declaration.
+sym	crates/pass-access-rights/src/proofs.rs	proof_wire	function	pub(crate)	2	A form or multipart proof is sent as a field of its type use is; `tree.schemas` answers the proof's schema position, as it does a form fi...
+sym	crates/pass-access-rights/src/proofs.rs	report_schema_clash	function	pub(crate)	2	
+sym	crates/pass-access-rights/src/proofs.rs	report_signed_without_input	function	pub(crate)	2	
+sym	crates/pass-access-rights/src/proofs.rs	report_unfit_input	function	private		A declared input that is no named object schema: `unbuilt` is the reference whose schema is not among the compiled ones.
+sym	crates/pass-access-rights/src/proofs.rs	requirement_origins	function	pub(crate)	2	The origins of a requirement: a written one has its origin, a pack-derived one the origins of its derivation, the pack entry first.
+sym	crates/pass-access-rights/src/proofs.rs	route_headers	function	pub(crate)	2	The declared request headers, then the credential and CSRF headers of the route identity's schemes.
+sym	crates/pass-access-rights/src/proofs.rs	scheme_headers	function	pub(crate)	2	The headers a scheme makes a route read.
+sym	crates/pass-access-rights/src/proofs.rs	shared_by_name	function	pub(crate)	3	The uses of one placement merged by name, in requirement order: a later use with the first one's schema adds its origins to it; one with ...
+sym	crates/pass-access-rights/src/proofs.rs	signed_identity_of	function	pub(crate)	2	
+sym	crates/pass-access-rights/src/proofs.rs	takes_route_header	function	pub(crate)	2	Whether a header proof takes a header the route already reads; that clash is reported and the proof dropped.
+file	crates/pass-access-rights/src/read.rs	Readers of the merged raw tree for the half.
+sym	crates/pass-access-rights/src/read.rs	AccessRightsDocs	struct	pub(crate)		The written `summary` and `description` of a declaration.
+sym	crates/pass-access-rights/src/read.rs	Docs.from	method	public		
+sym	crates/pass-access-rights/src/read.rs	access_rights_docs	function	pub(crate)		The written `summary` and `description` of a declaration.
+sym	crates/pass-access-rights/src/read.rs	access_rights_entries	function	pub(crate)		The entries of a mapping member whose values are mappings, in written order.
+sym	crates/pass-access-rights/src/read.rs	access_rights_extensions	function	pub(crate)		The extension values written on a declaration (`x-<prefix>-<key>`), copied into the IR slot `{ <prefix>: { <key>: value } }`; the keys of...
+sym	crates/pass-access-rights/src/read.rs	access_rights_member	function	pub(crate)		An own member of a raw mapping; `None` when absent or when `object` is no mapping.
+sym	crates/pass-access-rights/src/read.rs	access_rights_merged_at	function	pub(crate)		The value the merged raw tree holds at `pointer`, copied; `None` when it names nothing.
+sym	crates/pass-access-rights/src/read.rs	access_rights_origin_of	function	pub(crate)		The origin of a node of the merged raw tree the half read.
+sym	crates/pass-access-rights/src/read.rs	access_rights_schema_name	function	pub(crate)		The schema name a written schema position holds (`TaskId`, or `{ $ref: TaskId }`), `None` for an inline schema.
+sym	crates/pass-access-rights/src/read.rs	access_rights_string	function	pub(crate)		A string member; `None` when absent or of another type.
+sym	crates/pass-access-rights/src/read.rs	access_rights_strings	function	pub(crate)		The strings of a list member, in written order; an empty list when absent.
+file	crates/pass-access-rights/src/report.rs	The diagnostics of the half (ADR 0006 section 4): rule `seampact/access/<rule>`, located at a pointer of the merged raw tree.
+sym	crates/pass-access-rights/src/report.rs	AccessRightsProblem	struct	pub(crate)		
+sym	crates/pass-access-rights/src/report.rs	AccessRightsRelated	struct	pub(crate)		The other side of a conflict a problem names.
+sym	crates/pass-access-rights/src/report.rs	AccessRightsReporter	struct	pub(crate)		Counts the errors and queues each problem once per rule, pointer and `distinct_by`; the run writes the queue to the sink with [`report_qu...
+sym	crates/pass-access-rights/src/report.rs	AccessRightsReporter.error	method	pub(crate)		
+sym	crates/pass-access-rights/src/report.rs	AccessRightsReporter.errors	method	pub(crate)	4	The number of errors reported so far, so a builder knows whether its element had one.
+sym	crates/pass-access-rights/src/report.rs	AccessRightsRule	enum	pub(crate)		The rules the half reports, each `seampact/access/<rule>`.
+sym	crates/pass-access-rights/src/report.rs	AccessRightsRule.rule_id	method	pub(crate)		The rule id as `diagnostics.json` writes it.
+sym	crates/pass-access-rights/src/report.rs	access_rights_reporter	function	pub(crate)		
+sym	crates/pass-access-rights/src/report.rs	locate	function	private	3	Every pointer reported is one the half read from an authored layer, so it has an authored origin.
+sym	crates/pass-access-rights/src/report.rs	report_queued	function	pub(crate)	2	Locates each queued problem at its pointer through the context and reports it.
+file	crates/pass-access-rights/src/requires.rs	The requirements of a route: written and pack-derived, each target, params, subject and bucket checked (ADR 0002 section 9).
+sym	crates/pass-access-rights/src/requires.rs	AccessRightsItemChecks	struct	pub(crate)		Requirement items checked once each, whatever the number of routes they apply to: the target, its params and its bucket.
+sym	crates/pass-access-rights/src/requires.rs	AccessRightsRequiresInput	struct	pub(crate)		What one route's requirements need besides the catalogues.
+sym	crates/pass-access-rights/src/requires.rs	BuiltRequirement	struct	pub(crate)		A requirement built from a use, with the key that finds its repeats.
+sym	crates/pass-access-rights/src/requires.rs	RequirementKind	enum	pub(crate)		What a requirement item names: a right or a rule.
+sym	crates/pass-access-rights/src/requires.rs	RequirementKind.as_str	method	pub(crate)		The word a message and a key use for the kind.
+sym	crates/pass-access-rights/src/requires.rs	RequirementTarget	struct	pub(crate)		The kind and name a requirement item targets.
+sym	crates/pass-access-rights/src/requires.rs	RequirementUse	struct	pub(crate)		One requirement item, written or derived, before its checks.
+sym	crates/pass-access-rights/src/requires.rs	access_rights_check_requirement_entries	function	pub(crate)		Checks every entry of the `requirements` catalogue once, used or not: its target, params and bucket.
+sym	crates/pass-access-rights/src/requires.rs	access_rights_item_checks	function	pub(crate)		Fresh item checks.
+sym	crates/pass-access-rights/src/requires.rs	access_rights_requirements	function	pub(crate)		The ordered requirements of a route, each checked; the route's other requirement errors are reported.
+sym	crates/pass-access-rights/src/requires.rs	check_bucket	function	pub(crate)	2	A rule declared with `bucket: true` takes a declared bucket at each use; any other rule takes none.
+sym	crates/pass-access-rights/src/requires.rs	check_caller_right	function	pub(crate)	2	Every route of a service api requires the api's caller right (ADR 0002 section 5).
+sym	crates/pass-access-rights/src/requires.rs	check_guest	function	pub(crate)	2	A right reaches an anonymous caller on a public or optional-auth route only when it is guest-enabled, unless `conventions.access.guestRul...
+sym	crates/pass-access-rights/src/requires.rs	check_item	function	pub(crate)	3	The route-independent checks of an item: its target exists, its params fit, its bucket is allowed and declared.
+sym	crates/pass-access-rights/src/requires.rs	check_target_and_params	function	pub(crate)	2	
+sym	crates/pass-access-rights/src/requires.rs	derived_target	function	private	2	A pack's `require` names a rule, or a right template expanded for the route; `None` after an error.
+sym	crates/pass-access-rights/src/requires.rs	derived_uses	function	pub(crate)	2	
+sym	crates/pass-access-rights/src/requires.rs	equality_key	function	pub(crate)	2	Two requirements are the same when they name the same right or rule with equal params, bucket and subject; no params and empty params are...
+sym	crates/pass-access-rights/src/requires.rs	requirement_of	function	pub(crate)	2	The route-dependent part: a right's subject and the guest rule.
+sym	crates/pass-access-rights/src/requires.rs	source_json_of	function	private	2	
+sym	crates/pass-access-rights/src/requires.rs	target_of	function	pub(crate)	4	The authoring schema requires an item to name a right or a rule.
+sym	crates/pass-access-rights/src/requires.rs	without_repeats	function	pub(crate)	2	
+sym	crates/pass-access-rights/src/requires.rs	written_uses	function	pub(crate)	2	
+file	crates/pass-access-rights/src/restricted_fields.rs	The fields of a schema graph a restriction reaches, and the positions that refuse them.
+sym	crates/pass-access-rights/src/restricted_fields.rs	AccessRightsDraftSchemas	typedef	pub(crate)		
+sym	crates/pass-access-rights/src/restricted_fields.rs	AccessRightsFieldWalk	struct	pub(crate)		One walk over the schemas an operation reaches; `reached` counts the fields found.
+sym	crates/pass-access-rights/src/restricted_fields.rs	AccessRightsPositionWalk	struct	pub(crate)		What a refusal of restrictions below a position needs of a walk: the reporter, the schemas and the checks.
+sym	crates/pass-access-rights/src/restricted_fields.rs	AccessRightsRefusedPosition	struct	pub(crate)		A position that refuses a restriction: its text and, when authored, its pointer.
+sym	crates/pass-access-rights/src/restricted_fields.rs	AccessRightsRestrictedField	struct	pub(crate)		A restricted field found by a walk.
+sym	crates/pass-access-rights/src/restricted_fields.rs	FIELD_RIGHTS_PER_OPERATION_LIMIT	constant	pub(crate)		The most restricted fields one operation reaches before its walk stops.
+sym	crates/pass-access-rights/src/restricted_fields.rs	WalkAt	struct	pub(crate)		Where a walk is: the root schema, the pointer prefix, the schemas on the path.
+sym	crates/pass-access-rights/src/restricted_fields.rs	access_rights_field_walk_exceeded	function	pub(crate)		
+sym	crates/pass-access-rights/src/restricted_fields.rs	access_rights_refuse_restrictions_below	function	pub(crate)	2	Refuses every restricted field the use reaches, each at its written restriction, once per schema.
+sym	crates/pass-access-rights/src/restricted_fields.rs	access_rights_restricted_fields	function	pub(crate)		Calls `found` for each restricted field the use reaches.
+sym	crates/pass-access-rights/src/restricted_fields.rs	access_rights_restriction_reaching	function	pub(crate)		The schemas from which a restricted field can be reached, through any reference or JSON content.
+sym	crates/pass-access-rights/src/restricted_fields.rs	refuse_position	function	pub(crate)	2	
+sym	crates/pass-access-rights/src/restricted_fields.rs	schema_of	function	pub(crate)		The schema of an id; `tree.schemas` wrote every schema a use names.
+sym	crates/pass-access-rights/src/restricted_fields.rs	schema_references	function	pub(crate)	2	
+sym	crates/pass-access-rights/src/restricted_fields.rs	use_references	function	pub(crate)	3	
+sym	crates/pass-access-rights/src/restricted_fields.rs	walk_reference	function	pub(crate)	3	
+sym	crates/pass-access-rights/src/restricted_fields.rs	walk_schema	function	pub(crate)	2	
+sym	crates/pass-access-rights/src/restricted_fields.rs	walk_use	function	pub(crate)	3	
+file	crates/pass-access-rights/src/restricted_positions.rs	The positions a field restriction is refused at: route params, headers and error params.
+sym	crates/pass-access-rights/src/restricted_positions.rs	access_rights_refuse_error_params	function	pub(crate)		Refuses a restricted field reached from the params of an error the contract declares, whatever route answers it.
+sym	crates/pass-access-rights/src/restricted_positions.rs	access_rights_refuse_route_positions	function	pub(crate)		Refuses a restricted field reached from the route's query parameters, request headers or response headers.
+sym	crates/pass-access-rights/src/restricted_positions.rs	authored_pointer	function	pub(crate)		The pointer of an origin a diagnostic can point at; a derived position has a core origin, which it cannot.
+sym	crates/pass-access-rights/src/restricted_positions.rs	error_params_use	function	pub(crate)	2	The params of a default code the layer redeclares take the code's reserved schema id, which the schema service does not answer for that p...
+sym	crates/pass-access-rights/src/restricted_positions.rs	optional_pointer	function	pub(crate)		
+file	crates/pass-access-rights/src/restrictions.rs	A field restriction's right, checked once per right and params.
+sym	crates/pass-access-rights/src/restrictions.rs	AccessRightsCheckedRestriction	struct	pub(crate)		A restriction whose right exists and whose params fit.
+sym	crates/pass-access-rights/src/restrictions.rs	AccessRightsRestrictionChecks	struct	pub(crate)		The restrictions checked so far, by key; `None` is a restriction refused with its error.
+sym	crates/pass-access-rights/src/restrictions.rs	access_rights_check_restriction	function	pub(crate)		A restriction's right is declared and its params fit, checked once per restriction.
+sym	crates/pass-access-rights/src/restrictions.rs	access_rights_restriction_checks	function	pub(crate)		Fresh checks, given the schemas from which a restricted field can be reached.
+sym	crates/pass-access-rights/src/restrictions.rs	access_rights_restriction_origin	function	pub(crate)		The origin `tree.schemas` gave a `restrictedTo`, where its errors are located.
+sym	crates/pass-access-rights/src/restrictions.rs	checked_restriction	function	pub(crate)	2	
+file	crates/pass-access-rights/src/routes.rs	The routes of the draft with their tree nodes, and the api facts the access checks read.
+sym	crates/pass-access-rights/src/routes.rs	API_KIND_DEFAULT	constant	private		
+sym	crates/pass-access-rights/src/routes.rs	AccessRightsAccess	struct	pub(crate)		The access fields of a route, as `accessOf` answers them.
+sym	crates/pass-access-rights/src/routes.rs	AccessRightsAccessKind	enum	pub(crate)		How a route is reached (ADR 0002 section 9): an identity is required, optional, or none.
+sym	crates/pass-access-rights/src/routes.rs	AccessRightsApi	struct	pub(crate)		The api's kind and, on a service api, its caller (ADR 0002 section 5).
+sym	crates/pass-access-rights/src/routes.rs	AccessRightsCaller	struct	pub(crate)		The caller of a service api.
+sym	crates/pass-access-rights/src/routes.rs	AccessRightsRoute	struct	pub(crate)		One operation of the draft with its tree node.
+sym	crates/pass-access-rights/src/routes.rs	AccessRightsScopeNodes	struct	pub(crate)		The nearest `scope` node at or above a node, and the collection it belongs to.
+sym	crates/pass-access-rights/src/routes.rs	access_of	function	pub(crate)	2	access.identity writes each operation's `access` (ADR 0006 section 3), except on a relay route, whose access is direction-dependent: it r...
+sym	crates/pass-access-rights/src/routes.rs	access_rights_api	function	pub(crate)		The api's kind and caller, from the merged raw tree.
+sym	crates/pass-access-rights/src/routes.rs	access_rights_operation_of	function	pub(crate)		The draft operation a route stands for.
+sym	crates/pass-access-rights/src/routes.rs	access_rights_resource_of	function	pub(crate)		The collection or single a route belongs to: its nearest such ancestor (ADR 0002 section 2, `{resource}`).
+sym	crates/pass-access-rights/src/routes.rs	access_rights_routes	function	pub(crate)		Every operation of the draft with its tree node, in draft order.
+sym	crates/pass-access-rights/src/routes.rs	access_rights_scope_of	function	pub(crate)		The nearest `scope` node at or above `node`, and the collection it belongs to.
+file	crates/pass-access-rights/src/schema_use.rs	The context every function of the half reads, and the schema service's type uses.
+sym	crates/pass-access-rights/src/schema_use.rs	AccessRightsContext	struct	pub(crate)		What one run of the half reads and writes: the draft, the half context, the schema service, the tree nodes of the raw tree and the owned ...
+sym	crates/pass-access-rights/src/schema_use.rs	access_rights_params_ref	function	pub(crate)		The params schema of a right or rule: `tree.schemas` names it (a fields map is hoisted as `<Owner>Params`).
+sym	crates/pass-access-rights/src/schema_use.rs	access_rights_type_use	function	pub(crate)		The type use of the schema written at `pointer`.
+file	crates/pass-access-rights/src/scopes.rs	The scopes a route enters, in resolution order (ADR 0002 section 9).
+sym	crates/pass-access-rights/src/scopes.rs	ScopeUse	struct	pub(crate)		One `scopes` entry written on a node, with the scope it names and its pointer.
+sym	crates/pass-access-rights/src/scopes.rs	access_rights_operation_scopes	function	pub(crate)		The resolved scopes of the route at `node`, each with its source and the origin of the node that entered it.
+sym	crates/pass-access-rights/src/scopes.rs	access_rights_scope_ancestors	function	pub(crate)		The scopes `scope` is within, nearest first.
+sym	crates/pass-access-rights/src/scopes.rs	check_entered_once	function	pub(crate)	2	A scope entered twice, below one of its own child scopes, or without its parent entered is an error; true when `use` may be resolved.
+sym	crates/pass-access-rights/src/scopes.rs	resolution_order	function	pub(crate)	2	One node's scopes: each after the ones it is within, then by name.
+sym	crates/pass-access-rights/src/scopes.rs	uses_by_node	function	pub(crate)	2	The scope entries from the root down, grouped by the node that wrote them; an undeclared scope is reported, a declared one that was refus...
+file	crates/pass-access-rights/src/sort_keys.rs	The rights of each sort key of a route's paging (ADR 0002 section 9).
+sym	crates/pass-access-rights/src/sort_keys.rs	AccessRightsSortKeyRight	struct	pub(crate)		The right of one sort key, with its subject and what it derives from.
+sym	crates/pass-access-rights/src/sort_keys.rs	AccessRightsSortKeyRights	typedef	pub(crate)		The rights of the sort keys that have one, by the key's position in the paging.
+sym	crates/pass-access-rights/src/sort_keys.rs	AccessRightsSortKeysInput	struct	pub(crate)		
+sym	crates/pass-access-rights/src/sort_keys.rs	InheritedRight	struct	pub(crate)		A right inherited from the field restriction a key names.
+sym	crates/pass-access-rights/src/sort_keys.rs	KeyRestriction	enum	pub(crate)		What `keyRestriction` finds: a restriction, an error already reported, or none.
+sym	crates/pass-access-rights/src/sort_keys.rs	KeyRight	struct	pub(crate)		The right a sort key derives, with what it derives from.
+sym	crates/pass-access-rights/src/sort_keys.rs	KeyUse	struct	pub(crate)		One sort key use: the item schemas it reads, its key text and the pointer it is written at.
+sym	crates/pass-access-rights/src/sort_keys.rs	LIST_SHAPES	constant	private		
+sym	crates/pass-access-rights/src/sort_keys.rs	WrittenRight	enum	pub(crate)		What `writtenRight` finds: the right the author wrote, an error already reported, or none.
+sym	crates/pass-access-rights/src/sort_keys.rs	access_rights_sort_key_rights	function	pub(crate)		The right and subject of each sort key that names a restricted field, by the key's position.
+sym	crates/pass-access-rights/src/sort_keys.rs	inherited_right	function	pub(crate)	2	
+sym	crates/pass-access-rights/src/sort_keys.rs	item_objects_of	function	pub(crate)	2	The item objects of a list: the body of its page or list response, a reference to an object or to a union whose variants are all objects;...
+sym	crates/pass-access-rights/src/sort_keys.rs	key_restriction	function	pub(crate)	2	The restriction of the key's field on every item object: none, the one they share, or refused when they differ.
+sym	crates/pass-access-rights/src/sort_keys.rs	key_right	function	pub(crate)	2	The right a sort key derives: the one its entry writes, or the one its field is restricted to.
+sym	crates/pass-access-rights/src/sort_keys.rs	key_subject	function	pub(crate)	2	The key's subject (absent for a right without one), or refused after an error.
+sym	crates/pass-access-rights/src/sort_keys.rs	params_key_of	function	private		The canonical text of a restriction's params, `None` for absent ones, so equal params compare whatever their key order.
+sym	crates/pass-access-rights/src/sort_keys.rs	written_right	function	pub(crate)	2	The right a sortable entry writes (`{ key, right }`), checked against the rights catalogue; a right with params is refused, since a sort ...
+file	crates/pass-access-rights/src/source.rs	Value sources in their IR form (ADR 0002 section 4, ADR 0004 section 13).
+sym	crates/pass-access-rights/src/source.rs	BARE_SOURCES	constant	pub(crate)		
+sym	crates/pass-access-rights/src/source.rs	NAMED_SOURCES	constant	pub(crate)		
+sym	crates/pass-access-rights/src/source.rs	access_rights_source_text	function	pub(crate)		The text of an IR value source, as a contract writes it.
+sym	crates/pass-access-rights/src/source.rs	access_rights_value_source	function	pub(crate)		The IR form of a value source text, `None` for a text outside the grammar's forms.
+sym	crates/pass-access-rights/src/source.rs	address_prefix_bits_of	function	private	2	The digits of `address/<digits>`, the key source of an address prefix.
+sym	crates/pass-access-rights/src/source.rs	is_bare_source	function	pub(crate)		
+sym	crates/pass-access-rights/src/source.rs	is_named_source	function	pub(crate)		
+sym	crates/pass-access-rights/src/source.rs	known_source	function	private	3	
+file	crates/pass-access-rights/src/subjects.rs	The subject of a requirement: the value its right or rule is checked on (ADR 0002 section 9).
+sym	crates/pass-access-rights/src/subjects.rs	AccessRightsFieldsSetting	enum	pub(crate)		Which setting of a node `fieldsSchema` reads.
+sym	crates/pass-access-rights/src/subjects.rs	AccessRightsSourceSchema	struct	pub(crate)		The schema of a value source, with the name it is declared under and whether it is optional.
+sym	crates/pass-access-rights/src/subjects.rs	AccessRightsSubjectInput	struct	pub(crate)		
+sym	crates/pass-access-rights/src/subjects.rs	AccessRightsSubjectResult	enum	pub(crate)		What a subject builder answers: `Refused` after an error, else the subject, absent when the right has none.
+sym	crates/pass-access-rights/src/subjects.rs	AccessRightsWrittenSubject	struct	pub(crate)		The subject text the author wrote, with its pointer.
+sym	crates/pass-access-rights/src/subjects.rs	DefaultSubject	enum	pub(crate)		What the default subject of a route is: found, ambiguous or none.
+sym	crates/pass-access-rights/src/subjects.rs	MemberId	struct	pub(crate)		One id member of a collection a subject may default to.
+sym	crates/pass-access-rights/src/subjects.rs	OPTIONAL_FIELD	constant	private		
+sym	crates/pass-access-rights/src/subjects.rs	access_rights_default_member_id	function	pub(crate)	2	The nearest collection with a member id of the expected schema decides: one such id is the default, two or more are ambiguous.
+sym	crates/pass-access-rights/src/subjects.rs	access_rights_property_schema	function	pub(crate)	2	The schema of an object property: its type use, and the schema its written position names, if any.
+sym	crates/pass-access-rights/src/subjects.rs	access_rights_same_schema	function	pub(crate)	2	Two schemas are equal when both name the same schema, or both are inline with the same shape; a named schema never equals an inline one.
+sym	crates/pass-access-rights/src/subjects.rs	access_rights_subject	function	pub(crate)		
+sym	crates/pass-access-rights/src/subjects.rs	defaulted_subject	function	pub(crate)	2	
+sym	crates/pass-access-rights/src/subjects.rs	describe	function	pub(crate)	3	
+sym	crates/pass-access-rights/src/subjects.rs	fields_schema	function	pub(crate)	3	A query field or request header the route declares, in a fields map of the route or an ancestor.
+sym	crates/pass-access-rights/src/subjects.rs	member_ids	function	pub(crate)		The member ids of the collections whose member scope holds `node`, nearest first, each in written order.
+sym	crates/pass-access-rights/src/subjects.rs	path_schema	function	pub(crate)	2	A path parameter: a member id, or a `pathParams` entry of the route or an ancestor, the nearest first.
+sym	crates/pass-access-rights/src/subjects.rs	position_schema	function	pub(crate)	2	The schema written at a raw position, compiled by the schema service.
+sym	crates/pass-access-rights/src/subjects.rs	principal_schema	function	pub(crate)	2	A principal field (`principal.userId`, `principal.profile.id`), through the object schemas of the principal.
+sym	crates/pass-access-rights/src/subjects.rs	resource_subject	function	pub(crate)	2	
+sym	crates/pass-access-rights/src/subjects.rs	scope_subject	function	pub(crate)	2	
+sym	crates/pass-access-rights/src/subjects.rs	source_schema	function	pub(crate)	2	
+sym	crates/pass-access-rights/src/subjects.rs	subject_error	function	private		
+file	crates/pass-access-rights/src/tests.rs	Tests of the functions that read the context: the member ids, the scope order and the input policy, on a fake half context.
+sym	crates/pass-access-rights/src/tests.rs	TASKS	constant	private		
+sym	crates/pass-access-rights/src/tests.rs	WITHIN_BUDGET	constant	private		
+sym	crates/pass-access-rights/src/tests.rs	WITHIN_CHAIN_SCOPES	constant	private		
+sym	crates/pass-access-rights/src/tests.rs	catalogues_of	function	private		
+sym	crates/pass-access-rights/src/tests.rs	field_right	function	private		
+sym	crates/pass-access-rights/src/tests.rs	first_node_of	function	private		
+sym	crates/pass-access-rights/src/tests.rs	restriction	function	private		
+sym	crates/pass-access-rights/src/tests.rs	right_pattern_messages	function	private		The diagnostics of reading the rights pattern of `pattern_json` and checking the right `Anything` against it, and whether the pattern was...
+sym	crates/pass-access-rights/src/tests.rs	scope_declaration	function	private		
+sym	crates/pass-access-rights/src/tests.rs	with_context	function	private		
+sym	crates/pass-access-rights/src/tests.rs	with_context_reported	function	private	2	Like [`with_context`], and the diagnostics the body reported through the context.
+sym	crates/pass-access-rights/src/tests.rs	within_walk	function	private		For each scope of `scopes_json`, in written order, whether its `within` chain terminates, and the messages reported while walking them wi...

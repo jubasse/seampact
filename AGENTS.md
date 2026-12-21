@@ -4,7 +4,11 @@ Repository conventions every agent follows. Your task prompt adds the task, the 
 
 ## Before you start
 
-- `docs/agents/cartography.md` maps packages, roles, compiler stages and one line per directory, so work is not duplicated: an implementer or refactor agent reads it whole before writing; other roles `rg` it for the directory or topic they need.
+<!-- agent-map -->
+- Code map: `.agents/query-map invoice total,taxRate crates/,crates/ir/src -e ts`, run alone before any rg, every item in one call (max 8) -> per item `## item (shown/total)`, then rows `score  file  header  symbol:line` (a dir item: `dir|file  path  header`), then `# path:start-end  title` = a doc section to read alone:
+  `## invoice total (3/3)` `42 src/billing/invoice.ts  Invoice totals.  computeTotal:40` `# docs/billing.md:120-180  Invoices` `## taxRate crates (5/14)` ...
+  In an item a space ANDs words and a word with `/` narrows that item to a path (`taxRate crates/`, not `taxRate,crates`); a path alone as an item lists the dir; `-e` applies to all items. Declarations and headers only: follow `#` lines; never read the .tsv files. Every site: full `rg -l`/`rg -c`, never head.
+<!-- /agent-map -->
 - Product decisions are in `docs/decisions.md` (cited as `A<n>`), design in `docs/adr/`.
 - Read a decision by grepping its anchor (`rg -n 'id="a44"' docs/decisions.md`), then the lines after it; never read `docs/decisions.md` whole.
 - Read the grammar and the IR by section file: `docs/grammar/` (ADR 0002, one `<NN>-<slug>.md` per section NN, plus `example.md`) and `docs/ir/` (ADR 0004, same naming). The ADR keeps the summary and a section-to-file table.
@@ -19,7 +23,7 @@ Repository conventions every agent follows. Your task prompt adds the task, the 
 ## Gates
 
 - Local gate: the affected tests (`pnpm vitest run <paths>`) and `pnpm typecheck`; for `jvm/`, `./gradlew :<module>:test` there; for `python/`, from `python/` with `UV_PYTHON_INSTALL_BIN=0`: `uv run --locked mypy` and `uv run --locked pytest <paths>`. Before hand-back, also `pnpm exec eslint` on the `.ts` files you touched: the pre-commit hook runs biome only, and eslint rules (blank lines between statements) fail CI.
-- CI is the full gate: lint, format, checklist, cartography and the target matrix run there, not locally. A CI failure on your branch comes back to you as a follow-up.
+- CI is the full gate: lint, format, checklist and the target matrix run there, not locally. A CI failure on your branch comes back to you as a follow-up.
 - The pre-commit hook (installed by `pnpm install`) refuses added lines citing `LD-<n>` or `.work/`, then formats and lints with biome the staged files it handles; a file that also has unstaged changes is skipped, so stage whole files.
 - A test failure is a flake only once that test passes alone (name it in the hand-back); otherwise it is a failure.
 - Stop on a classifier refusal and report it; never work around it.

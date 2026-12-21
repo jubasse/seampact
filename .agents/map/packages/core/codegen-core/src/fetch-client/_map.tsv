@@ -1,0 +1,78 @@
+dir	packages/core/codegen-core/src/fetch-client		The fetch client's reading of the contract (ADR 0021): th...
+file	packages/core/codegen-core/src/fetch-client/index.ts	The fetch client's reading of the contract (ADR 0021): the per-operation request and success plan, the page and payload readers, the wire...
+file	packages/core/codegen-core/src/fetch-client/operation-plan.ts	
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	ETAG_DERIVATION	constant	private		
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	ETAG_HEADER	constant	private		
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	FORM_STYLE	constant	private		
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	JSON_MEDIA	constant	private		
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	KNOWN_METHODS	constant	private		
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	KNOWN_POSITIONS	constant	private		
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	KNOWN_QUERY_STYLES	constant	private		
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	NOT_GENERATED_MEDIA	constant	private		
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	NOT_GENERATED_QUERY_WIRES	constant	private		
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	NOT_MODIFIED	constant	private		
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	OperationPlan	interface	export	2	What the generated client tells the runtime about one operation; the runtime's `OperationPlan` type checks the generated value.
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	PAGING_DERIVATION	constant	private		
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	PAYLOAD_SHAPES	constant	private		
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	PLANNED_QUERY_WIRES	constant	private		
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	PayloadShape	alias	private		
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	PlannedOperation	interface	export		The headers the client fills itself, by request key, so the method type makes them optional.
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	QueryParamPlan	interface	private	2	`list` is one comma-separated value (`tag=a,b`), `repeatedList` a list sent as repeated keys (`tag=a&tag=b`), as the server runtime names...
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	QueryWireKind	alias	private		
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	SIMPLE_TYPE_KINDS	constant	private		
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	SuccessPlan	alias	export	2	
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	errorPlans	function	private	2	
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	hasJsonBody	function	private	3	
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	idempotencyPlan	function	private	2	The client fills a derived key; an unknown kind is refused, an exemption fills nothing.
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	isDerivedNotModified	function	private	2	
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	isPayloadShape	function	private	2	
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	isPlannedQueryWire	function	private	2	
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	methodOf	function	private	2	
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	pagePlan	function	private	2	
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	paramsMembers	function	private	2	The property names of an error's params schema, picked from the problem body; an object schema only.
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	planOperation	function	export		The plan of one operation, every form the client cannot send or read refused by name into `refusals`.
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	queryPlan	function	private	2	`text` and `number` in `style: form`; a `list` in `style: form` without brackets, as repeated keys when it explodes, else comma-separated.
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	refuseHeaderTaggedUnion	function	private	2	
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	refuseNonJsonBody	function	private	3	
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	refuseNonSimpleType	function	private	3	
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	refuseOperationForms	function	private	2	
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	refuseResponseHeaders	function	private	2	The client reads the headers of a page's paging style (`Link` included) through the page plan, and leaves `ETag` and the replay header to...
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	successPlan	function	private	2	The format's success headers carry no paging role (ADR 0002 section 13): they reach the caller through `headers`.
+sym	packages/core/codegen-core/src/fetch-client/operation-plan.ts	successPlans	function	private	2	
+file	packages/core/codegen-core/src/fetch-client/success-reader.ts	
+sym	packages/core/codegen-core/src/fetch-client/success-reader.ts	CURSOR_LINKS	constant	private		Cursor links: the relation's role, the cursor fact it gives, and the request roles whose parameter carries it.
+sym	packages/core/codegen-core/src/fetch-client/success-reader.ts	FactSource	alias	export		Where the client finds a success payload or a page fact: a member path in the JSON body, a response header, a `Link` relation, or a query...
+sym	packages/core/codegen-core/src/fetch-client/success-reader.ts	FactValue	alias	export		
+sym	packages/core/codegen-core/src/fetch-client/success-reader.ts	ITEMS_SLOT	constant	private		
+sym	packages/core/codegen-core/src/fetch-client/success-reader.ts	KNOWN_TO_CALLER_SLOTS	constant	private		Slots the caller already knows (the status, the request path, the resource and collection names): written by the server, never read back.
+sym	packages/core/codegen-core/src/fetch-client/success-reader.ts	LINK_SOURCE	constant	private		
+sym	packages/core/codegen-core/src/fetch-client/success-reader.ts	META_SLOT	constant	private		
+sym	packages/core/codegen-core/src/fetch-client/success-reader.ts	PAYLOAD_SLOT	constant	private		
+sym	packages/core/codegen-core/src/fetch-client/success-reader.ts	PageFact	interface	export		One page fact, named after its response role (ADR 0002 section 14).
+sym	packages/core/codegen-core/src/fetch-client/success-reader.ts	PageReader	interface	export		
+sym	packages/core/codegen-core/src/fetch-client/success-reader.ts	QUERY_PLACEMENT	constant	private		
+sym	packages/core/codegen-core/src/fetch-client/success-reader.ts	RECORD_PART_SLOTS	constant	private		Slots that rebuild a record from its parts; the client reads a payload only as a whole.
+sym	packages/core/codegen-core/src/fetch-client/success-reader.ts	RESPONSE_ROLES	constant	private		The response roles and how each one is read; an optional role is absent or `null` at either end of the list.
+sym	packages/core/codegen-core/src/fetch-client/success-reader.ts	RoleReading	interface	private		
+sym	packages/core/codegen-core/src/fetch-client/success-reader.ts	SELF_SLOT	constant	private		
+sym	packages/core/codegen-core/src/fetch-client/success-reader.ts	SlotVisitor	alias	private		
+sym	packages/core/codegen-core/src/fetch-client/success-reader.ts	addLinkCursors	function	private	2	A cursor style's `next` and `previous` links carry the cursors in their query, unless a template writes them.
+sym	packages/core/codegen-core/src/fetch-client/success-reader.ts	headerFact	function	private	2	A header whose value is one role slot is read as that fact; a header holding no role is left to the caller through `headers`.
+sym	packages/core/codegen-core/src/fetch-client/success-reader.ts	onlyPath	function	private	3	
+sym	packages/core/codegen-core/src/fetch-client/success-reader.ts	pageReaderOf	function	export		The items path and the facts of a page: the style's body, or the format's page body with the style's `meta` members in its `$meta`, then ...
+sym	packages/core/codegen-core/src/fetch-client/success-reader.ts	payloadPathOf	function	export		The member path of `$payload` in an item, table or list body (`[]` for the bare payload).
+sym	packages/core/codegen-core/src/fetch-client/success-reader.ts	refuseReadSlotInText	function	private	2	A text template is a constant or request-derived string; one that holds a value the client reads is refused.
+sym	packages/core/codegen-core/src/fetch-client/success-reader.ts	refuseSlotMember	function	private	5	
+sym	packages/core/codegen-core/src/fetch-client/success-reader.ts	refuseUnreadSlot	function	private	3	
+sym	packages/core/codegen-core/src/fetch-client/success-reader.ts	walkTemplate	function	private	5	
+file	packages/core/codegen-core/src/fetch-client/type-namespace.ts	
+sym	packages/core/codegen-core/src/fetch-client/type-namespace.ts	NAMESPACE_SUFFIX	constant	private		
+sym	packages/core/codegen-core/src/fetch-client/type-namespace.ts	typeNamespaceName	function	export		`operations/input` is imported as `operationsInputTypes`; a module path is letters, digits, `-`, `_` and `/`.
+file	packages/core/codegen-core/src/fetch-client/wire-format.ts	
+sym	packages/core/codegen-core/src/fetch-client/wire-format.ts	CODE_SLOT	constant	private		
+sym	packages/core/codegen-core/src/fetch-client/wire-format.ts	PARAMS_MERGE	constant	private		
+sym	packages/core/codegen-core/src/fetch-client/wire-format.ts	PROBLEM_MEDIA	constant	private		
+sym	packages/core/codegen-core/src/fetch-client/wire-format.ts	carriesCodeWithMergedParams	function	private	2	
+sym	packages/core/codegen-core/src/fetch-client/wire-format.ts	isWholeSlot	function	private		
+sym	packages/core/codegen-core/src/fetch-client/wire-format.ts	refuseErrorShape	function	private	2	
+sym	packages/core/codegen-core/src/fetch-client/wire-format.ts	refuseFormatForms	function	export		A wire format the client reads: no `$meta` yet, and errors are a JSON object carrying the code with the code's params merged in.

@@ -1,0 +1,3 @@
+dir	examples/laravel-vue/api/bootstrap		
+file	examples/laravel-vue/api/bootstrap/app.php	
+file	examples/laravel-vue/api/bootstrap/providers.php	

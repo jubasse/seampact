@@ -1,0 +1,3 @@
+dir	packages/packs/pack-laravel	@seampact/pack-laravel	Seampact convention pack for Laravel API Resources and pa...
+file	packages/packs/pack-laravel/README.md	Seampact convention pack for Laravel API Resources and paginators: data wrapping, length-aware and cursor pages.
+doc	packages/packs/pack-laravel/README.md	#	@seampact/pack-laravel		pack-laravel

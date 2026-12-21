@@ -1,0 +1,54 @@
+dir	packages/core/cli/src/editor-schemas		The workspace's editor schemas that `compile --editor-sch...
+file	packages/core/cli/src/editor-schemas/editor-names.ts	
+sym	packages/core/cli/src/editor-schemas/editor-names.ts	EDITOR_CATALOGUES	constant	private		
+sym	packages/core/cli/src/editor-schemas/editor-names.ts	EditorDeclaration	interface	export		One catalogue entry an api declares, with the file and line its winning layer writes it at.
+sym	packages/core/cli/src/editor-schemas/editor-names.ts	EditorNames	alias	export		The names a position may take: each name with the sentence an editor shows beside it.
+sym	packages/core/cli/src/editor-schemas/editor-names.ts	PACK_FILE	constant	private		
+sym	packages/core/cli/src/editor-schemas/editor-names.ts	addCoreErrorCodes	function	private	2	
+sym	packages/core/cli/src/editor-schemas/editor-names.ts	compareText	function	private	2	Code-unit order, the same on every OS and locale.
+sym	packages/core/cli/src/editor-schemas/editor-names.ts	declaredSentence	function	private	2	One api's layers win per name, but two apis may each declare it: every distinct site is named, in file then line order.
+sym	packages/core/cli/src/editor-schemas/editor-names.ts	editorDeclarations	function	export		Every entry the api's layers declare, located in the api's side table.
+sym	packages/core/cli/src/editor-schemas/editor-names.ts	editorNames	function	export		The names of each catalogue, sorted by code unit, from the declarations of every api of a workspace; the error codes the compiler supplie...
+sym	packages/core/cli/src/editor-schemas/editor-names.ts	isEditorCatalogue	function	private	2	
+sym	packages/core/cli/src/editor-schemas/editor-names.ts	siteDescription	function	private	2	A pack's file path depends on where node_modules is installed: name the pack instead.
+sym	packages/core/cli/src/editor-schemas/editor-names.ts	sortedByName	function	private	2	
+file	packages/core/cli/src/editor-schemas/index.ts	The workspace's editor schemas that `compile --editor-schemas` writes: the authoring schemas with each name position listing the declared...
+file	packages/core/cli/src/editor-schemas/name-positions.ts	
+sym	packages/core/cli/src/editor-schemas/name-positions.ts	COMMON	constant	private		
+sym	packages/core/cli/src/editor-schemas/name-positions.ts	ERROR_CODE	constant	private		
+sym	packages/core/cli/src/editor-schemas/name-positions.ts	ERROR_CODES	constant	private		
+sym	packages/core/cli/src/editor-schemas/name-positions.ts	EditorCatalogue	alias	export		The catalogues whose names the editor schemas list.
+sym	packages/core/cli/src/editor-schemas/name-positions.ts	FILTERED_ROUTES	constant	private		
+sym	packages/core/cli/src/editor-schemas/name-positions.ts	LISTING_CATALOGUES	constant	private		
+sym	packages/core/cli/src/editor-schemas/name-positions.ts	NAME	constant	private		
+sym	packages/core/cli/src/editor-schemas/name-positions.ts	NAME_POSITIONS	constant	export		
+sym	packages/core/cli/src/editor-schemas/name-positions.ts	NODE_IDENTITIES	constant	private		
+sym	packages/core/cli/src/editor-schemas/name-positions.ts	NO_PAGING	constant	private		
+sym	packages/core/cli/src/editor-schemas/name-positions.ts	NamePosition	interface	export		
+sym	packages/core/cli/src/editor-schemas/name-positions.ts	NamePositionForm	alias	export		How the position holds the name: `name`, a string next to a `$ref` to a common name definition; `list`, a `$ref` to a common list of name...
+sym	packages/core/cli/src/editor-schemas/name-positions.ts	RIGHT_NAME	constant	private		
+sym	packages/core/cli/src/editor-schemas/name-positions.ts	SCHEMA_NAME	constant	private		
+sym	packages/core/cli/src/editor-schemas/name-positions.ts	enumName	constant	private		
+sym	packages/core/cli/src/editor-schemas/name-positions.ts	errorCode	constant	private	2	
+sym	packages/core/cli/src/editor-schemas/name-positions.ts	errorCodes	constant	private	2	
+sym	packages/core/cli/src/editor-schemas/name-positions.ts	identity	constant	private		
+sym	packages/core/cli/src/editor-schemas/name-positions.ts	right	constant	private		
+file	packages/core/cli/src/editor-schemas/specialise.ts	
+sym	packages/core/cli/src/editor-schemas/specialise.ts	EditorSchemaFile	interface	export		
+sym	packages/core/cli/src/editor-schemas/specialise.ts	FILE_REFERENCE	constant	private		A schema reference also takes a file (`./schemas/task.yaml#/Task`), which the published pattern still checks.
+sym	packages/core/cli/src/editor-schemas/specialise.ts	editorSchemaFiles	function	export		The published authoring schemas, each name position listing the names `names` holds, one file per authoring file in published order; the ...
+sym	packages/core/cli/src/editor-schemas/specialise.ts	holdsName	function	private	2	
+sym	packages/core/cli/src/editor-schemas/specialise.ts	isSchemaObject	function	private	3	
+sym	packages/core/cli/src/editor-schemas/specialise.ts	namePositionNode	function	export	2	The schema node a name position points at, checked to still hold the name it was written for.
+sym	packages/core/cli/src/editor-schemas/specialise.ts	specialise	function	private	2	
+file	packages/core/cli/src/editor-schemas/write-editor-schemas.ts	
+sym	packages/core/cli/src/editor-schemas/write-editor-schemas.ts	DEFAULT_EDITOR_SCHEMAS_DIRECTORY	constant	export		Where `compile --editor-schemas` writes when `workspace.editorSchemas` names nothing (grammar section 1).
+sym	packages/core/cli/src/editor-schemas/write-editor-schemas.ts	EditorSchemasPlan	interface	export		A checked write: the directory is inside the workspace root by real path, and no target or temporary file is a symlink.
+sym	packages/core/cli/src/editor-schemas/write-editor-schemas.ts	EditorSchemasPlanOutcome	alias	export		
+sym	packages/core/cli/src/editor-schemas/write-editor-schemas.ts	EditorSchemasSource	interface	export		
+sym	packages/core/cli/src/editor-schemas/write-editor-schemas.ts	TEMPORARY_SUFFIX	constant	private		
+sym	packages/core/cli/src/editor-schemas/write-editor-schemas.ts	isNotFound	function	private	2	
+sym	packages/core/cli/src/editor-schemas/write-editor-schemas.ts	planEditorSchemas	function	export		Checks where the workspace's editor schemas go (`workspace.editorSchemas`, under its root) and writes nothing.
+sym	packages/core/cli/src/editor-schemas/write-editor-schemas.ts	realTargetDirectory	function	private	2	The real path the directory would have once created: the real path of its nearest existing ancestor, then the segments that do not exist ...
+sym	packages/core/cli/src/editor-schemas/write-editor-schemas.ts	refused	function	private	5	
+sym	packages/core/cli/src/editor-schemas/write-editor-schemas.ts	writeEditorSchemas	function	export		Writes a checked plan: each file goes to a temporary file, then replaces its target by a rename.

@@ -1,0 +1,74 @@
+dir	crates/code-model/src/languages/java		
+file	crates/code-model/src/languages/java/java_classes.rs	The classes the generated Java names, fully qualified; `java.lang` ones are written bare.
+sym	crates/code-model/src/languages/java/java_classes.rs	DECIMAL_MAX	constant	pub		Bean Validation's `@DecimalMax`.
+sym	crates/code-model/src/languages/java/java_classes.rs	DECIMAL_MIN	constant	pub		Bean Validation's `@DecimalMin`.
+sym	crates/code-model/src/languages/java/java_classes.rs	FIELD	constant	pub		The api-neutral `Field`, a value that is absent, null or set.
+sym	crates/code-model/src/languages/java/java_classes.rs	JACKSON_INJECT	constant	pub		Jackson's `@JacksonInject`.
+sym	crates/code-model/src/languages/java/java_classes.rs	JSON_FORMAT	constant	pub		Jackson's `@JsonFormat`.
+sym	crates/code-model/src/languages/java/java_classes.rs	JSON_IGNORE	constant	pub		Jackson's `@JsonIgnore`.
+sym	crates/code-model/src/languages/java/java_classes.rs	JSON_INCLUDE	constant	pub		Jackson's `@JsonInclude`.
+sym	crates/code-model/src/languages/java/java_classes.rs	JSON_PROPERTY	constant	pub		Jackson's `@JsonProperty`.
+sym	crates/code-model/src/languages/java/java_classes.rs	MAX	constant	pub		Bean Validation's `@Max`.
+sym	crates/code-model/src/languages/java/java_classes.rs	MIN	constant	pub		Bean Validation's `@Min`.
+sym	crates/code-model/src/languages/java/java_classes.rs	NOT_NULL	constant	pub		Bean Validation's `@NotNull`.
+sym	crates/code-model/src/languages/java/java_classes.rs	OBJECT	constant	pub		`java.lang.Object`.
+sym	crates/code-model/src/languages/java/java_classes.rs	OBJECTS	constant	pub		`java.util.Objects`.
+sym	crates/code-model/src/languages/java/java_classes.rs	OPTIONAL	constant	pub		`java.util.Optional`.
+sym	crates/code-model/src/languages/java/java_classes.rs	OPT_BOOLEAN	constant	pub		Jackson's `OptBoolean`.
+sym	crates/code-model/src/languages/java/java_classes.rs	OVERRIDE	constant	pub		`java.lang.Override`.
+sym	crates/code-model/src/languages/java/java_classes.rs	PAGE	constant	pub		Spring Data's `Page`.
+sym	crates/code-model/src/languages/java/java_classes.rs	PAGEABLE	constant	pub		Spring Data's `Pageable`.
+sym	crates/code-model/src/languages/java/java_classes.rs	RESOLVED_SCOPE	constant	pub		The scope a resolver answered.
+sym	crates/code-model/src/languages/java/java_classes.rs	SET	constant	pub		`java.util.Set`.
+sym	crates/code-model/src/languages/java/java_classes.rs	SIZE	constant	pub		Bean Validation's `@Size`.
+sym	crates/code-model/src/languages/java/java_classes.rs	STRING	constant	pub		`java.lang.String`.
+sym	crates/code-model/src/languages/java/java_classes.rs	VALID	constant	pub		Bean Validation's `@Valid`.
+file	crates/code-model/src/languages/java/java_file.rs	The class names one generated Java file writes, and the imports they need.
+sym	crates/code-model/src/languages/java/java_file.rs	IMPLICIT_PACKAGE	constant	private		
+sym	crates/code-model/src/languages/java/java_file.rs	JavaFile	struct	pub		One Java file holding one top-level type: its package, and the imports its names need.
+sym	crates/code-model/src/languages/java/java_file.rs	JavaFile.imports	method	pub	6	The import lines of the file, in the order `JavaPoet` writes them.
+sym	crates/code-model/src/languages/java/java_file.rs	JavaFile.name	method	pub	5	The name to write for `class_name`, a class or a class nested in one (`a.b.Outer.Inner`): the short name when free, imported when it is o...
+sym	crates/code-model/src/languages/java/java_file.rs	JavaFile.new	method	pub		The file of the top-level class `class_name`, fully qualified.
+sym	crates/code-model/src/languages/java/java_file.rs	JavaFile.package	method	pub	7	The package of the file.
+sym	crates/code-model/src/languages/java/java_file.rs	JavaFile.qualified_class	method	pub		The fully qualified class `written` stands for in this file: a short name this file claimed (with its nested classes), else `written` its...
+sym	crates/code-model/src/languages/java/java_file.rs	JavaFile.source_file	method	pub		The source file holding `declaration`.
+sym	crates/code-model/src/languages/java/java_file.rs	SEPARATOR	constant	private		
+sym	crates/code-model/src/languages/java/java_file.rs	split_top_level	function	private	3	The package and the top-level class of a qualified name: a segment starting with an upper-case letter ends the package, and what follows ...
+file	crates/code-model/src/languages/java/java_types.rs	The Java types of the IR's type uses, with the Bean Validation constraints whose Jakarta meaning is the contract's: `@Min`, `@Max`, `@Dec...
+sym	crates/code-model/src/languages/java/java_types.rs	Boxing	enum	private		Whether a primitive or its box is written.
+sym	crates/code-model/src/languages/java/java_types.rs	DECIMAL_FORMAT	constant	private		
+sym	crates/code-model/src/languages/java/java_types.rs	Inclusion	enum	private	8	
+sym	crates/code-model/src/languages/java/java_types.rs	JAVA_TYPES	constant	pub		Java's type rows: portable string formats with a `java.time`, `java.util` or `java.math` type; any other format stays a `String`.
+sym	crates/code-model/src/languages/java/java_types.rs	JavaTypeMapper	struct	pub		The Java types of IR type uses; the classes it names are written through `names`.
+sym	crates/code-model/src/languages/java/java_types.rs	JavaTypeMapper.annotation	method	pub	4	The annotation of `class` with `arguments`, its class written through `names`.
+sym	crates/code-model/src/languages/java/java_types.rs	JavaTypeMapper.array_type	method	private	2	
+sym	crates/code-model/src/languages/java/java_types.rs	JavaTypeMapper.bound	method	private	4	`@Min` and `@Max` take a long, so an inclusive whole bound of an integer uses them; any other bound is a `@DecimalMin` or `@DecimalMax` w...
+sym	crates/code-model/src/languages/java/java_types.rs	JavaTypeMapper.bound_annotations	method	private	2	
+sym	crates/code-model/src/languages/java/java_types.rs	JavaTypeMapper.generic	method	private	3	
+sym	crates/code-model/src/languages/java/java_types.rs	JavaTypeMapper.member_type	method	pub		The type of a member with `presence`; a class `names` does not write is `Object`, and the class that is missing is reported where the lay...
+sym	crates/code-model/src/languages/java/java_types.rs	JavaTypeMapper.new	method	pub		A mapper writing class names through `names`.
+sym	crates/code-model/src/languages/java/java_types.rs	JavaTypeMapper.required	method	private	3	
+sym	crates/code-model/src/languages/java/java_types.rs	JavaTypeMapper.scalar_type	method	private	2	
+sym	crates/code-model/src/languages/java/java_types.rs	JavaTypeMapper.schema_reference	method	pub		A required, validated reference to the generated record `class_name`.
+sym	crates/code-model/src/languages/java/java_types.rs	JavaTypeMapper.value_type	method	private	4	
+sym	crates/code-model/src/languages/java/java_types.rs	PRIMITIVES	constant	private		
+sym	crates/code-model/src/languages/java/java_types.rs	Presence	enum	pub		How a member holds its value.
+sym	crates/code-model/src/languages/java/java_types.rs	Presence.of	method	pub	3	The presence of a member that is `optional` (may be absent) and `nullable`.
+sym	crates/code-model/src/languages/java/java_types.rs	Side	enum	private	8	
+sym	crates/code-model/src/languages/java/java_types.rs	boxed	function	pub	4	`type_use` as a type argument: a primitive boxed, keeping its annotations.
+sym	crates/code-model/src/languages/java/java_types.rs	format_class	function	private	2	
+sym	crates/code-model/src/languages/java/java_types.rs	is_decimal	function	pub		Whether a type use, or the items of an array of it, is a decimal: a `BigDecimal` written as a JSON string.
+sym	crates/code-model/src/languages/java/java_types.rs	is_primitive	function	private	2	
+sym	crates/code-model/src/languages/java/java_types.rs	named	function	private	17	
+sym	crates/code-model/src/languages/java/java_types.rs	whole_literal	function	private	2	A literal that fits an `int` is written as one, any other whole bound as a `long`.
+file	crates/code-model/src/languages/java/record_components.rs	The components of a generated Java record, and the `toString()` that redacts them.
+sym	crates/code-model/src/languages/java/record_components.rs	REDACTED_CONSTANT	constant	private		
+sym	crates/code-model/src/languages/java/record_components.rs	RecordComponent	struct	pub		One component of a generated record.
+sym	crates/code-model/src/languages/java/record_components.rs	RecordComponent.new	method	pub		A plain component `name` of `type_use`.
+sym	crates/code-model/src/languages/java/record_components.rs	accessor_call	function	private	2	
+sym	crates/code-model/src/languages/java/record_components.rs	component_annotations	function	private	2	
+sym	crates/code-model/src/languages/java/record_components.rs	named	function	private	4	
+sym	crates/code-model/src/languages/java/record_components.rs	record_members	function	pub		The record's header components: each with `@JsonProperty` when its wire name differs from the Java name, `@JacksonInject` when the bounda...
+sym	crates/code-model/src/languages/java/record_components.rs	redacted_to_string	function	pub		The generated `toString()` of a record or exception: the record's own form, `Name[a=1, b=2]`, read through the accessors (qualified by `t...
+file	crates/code-model/src/languages/java/rules.rs	Java as the 1.x Spring Boot generator prints it through `JavaPoet`.
+sym	crates/code-model/src/languages/java/rules.rs	JAVA	constant	pub		Java: 4 spaces (the 1.x `indent` default), `JavaPoet`'s 100-column limit, braces on the header's line.

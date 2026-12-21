@@ -1,0 +1,204 @@
+dir	crates/gen-drf/src		The `drf` target: per api one package holding `schemas.py...
+file	crates/gen-drf/src/api_layout.rs	The Python names of one api's operation types on the DRF target: per operation its request, input and input parts, scopes, responses, pag...
+sym	crates/gen-drf/src/api_layout.rs	CONTRACT_ERROR_SUFFIX	constant	private		
+sym	crates/gen-drf/src/api_layout.rs	DrfLayout	struct	pub(crate)		The names of an api's operation types.
+sym	crates/gen-drf/src/api_layout.rs	HandlerOwner	struct	pub(crate)		A handler protocol (`TasksEndpoints`) and the settings key of its factory (`tasks`).
+sym	crates/gen-drf/src/api_layout.rs	OperationNames	struct	pub(crate)		The names of one operation's types and handler method.
+sym	crates/gen-drf/src/api_layout.rs	PAGE_SEGMENT	constant	private		
+sym	crates/gen-drf/src/api_layout.rs	REQUEST_SEGMENT	constant	private		
+sym	crates/gen-drf/src/api_layout.rs	RESULT_SEGMENT	constant	private		
+sym	crates/gen-drf/src/api_layout.rs	SCOPES_SEGMENT	constant	private		
+sym	crates/gen-drf/src/api_layout.rs	api_layout	function	pub(crate)		The names of the operation types of `ir`, each claimed once.
+sym	crates/gen-drf/src/api_layout.rs	name_errors	function	private	2	One exception and one factory name per error code, in code order.
+sym	crates/gen-drf/src/api_layout.rs	operation_names	function	private	2	
+file	crates/gen-drf/src/dataclass_schemas.rs	The `schemas` module of an api on the DRF target: a `StrEnum` per enum and a frozen, slotted, keyword-only dataclass per object schema, w...
+sym	crates/gen-drf/src/dataclass_schemas.rs	DATACLASSES_ALIAS	constant	private		
+sym	crates/gen-drf/src/dataclass_schemas.rs	DATACLASSES_MODULE	constant	private		
+sym	crates/gen-drf/src/dataclass_schemas.rs	DataclassBlock	struct	pub(crate)		A dataclass the module declares: its docstring (none for a class of members alone), members, and which attributes its `repr` prints `[red...
+sym	crates/gen-drf/src/dataclass_schemas.rs	ENUM_ALIAS	constant	private		
+sym	crates/gen-drf/src/dataclass_schemas.rs	FrozenDataclasses	struct	pub(crate)		The frozen dataclasses of one generated module.
+sym	crates/gen-drf/src/dataclass_schemas.rs	FrozenDataclasses.declare	method	pub(crate)		Declares the class `class_name` in `parts`.
+sym	crates/gen-drf/src/dataclass_schemas.rs	class_name	function	private	7	
+sym	crates/gen-drf/src/dataclass_schemas.rs	dataclass_block	function	private	2	
+sym	crates/gen-drf/src/dataclass_schemas.rs	dataclass_schemas_module	function	pub(crate)		The `schemas` module of the api `ir` describes.
+sym	crates/gen-drf/src/dataclass_schemas.rs	declare_enum	function	private	2	
+sym	crates/gen-drf/src/dataclass_schemas.rs	is_sensitive_use	function	pub(crate)		A use of a declared scalar marked sensitive.
+sym	crates/gen-drf/src/dataclass_schemas.rs	member	function	private	6	
+sym	crates/gen-drf/src/dataclass_schemas.rs	refuse_schema_form	function	private	3	
+file	crates/gen-drf/src/drf_module.rs	The `drf` module of an api: one serializer per operation input and per object schema it reads, its fields built in `get_fields()` so none...
+sym	crates/gen-drf/src/drf_module.rs	CONTRACT_ALIAS	constant	private		
+sym	crates/gen-drf/src/drf_module.rs	CONTRACT_MODULE	constant	private		
+sym	crates/gen-drf/src/drf_module.rs	DJANGO_RUNTIME_ALIAS	constant	private		
+sym	crates/gen-drf/src/drf_module.rs	DJANGO_RUNTIME_MODULE	constant	private		
+sym	crates/gen-drf/src/drf_module.rs	DrfModuleInput	struct	pub(crate)	2	What the `drf` module reads.
+sym	crates/gen-drf/src/drf_module.rs	Emission	struct	private	2	
+sym	crates/gen-drf/src/drf_module.rs	Emission.base_view	method	private	2	
+sym	crates/gen-drf/src/drf_module.rs	Emission.claim	method	private		
+sym	crates/gen-drf/src/drf_module.rs	Emission.credentials_types	method	private	2	The generated credentials class of each identity, by identity, and its attribute per scheme id.
+sym	crates/gen-drf/src/drf_module.rs	Emission.handlers_builder	method	private	2	
+sym	crates/gen-drf/src/drf_module.rs	Emission.input_expression	method	private	2	
+sym	crates/gen-drf/src/drf_module.rs	Emission.input_serializers	method	private	2	
+sym	crates/gen-drf/src/drf_module.rs	Emission.params	method	private	6	
+sym	crates/gen-drf/src/drf_module.rs	Emission.principal_class	method	private	2	
+sym	crates/gen-drf/src/drf_module.rs	Emission.schema_serializer_block	method	private	2	
+sym	crates/gen-drf/src/drf_module.rs	Emission.serializer	method	private	6	
+sym	crates/gen-drf/src/drf_module.rs	Emission.view	method	private	4	
+sym	crates/gen-drf/src/drf_module.rs	Emission.view_method	method	private	2	
+sym	crates/gen-drf/src/drf_module.rs	HTTP_ALIAS	constant	private		
+sym	crates/gen-drf/src/drf_module.rs	HTTP_MODULE	constant	private		
+sym	crates/gen-drf/src/drf_module.rs	OBJECT_TYPE	constant	private		
+sym	crates/gen-drf/src/drf_module.rs	OPERATIONS_ALIAS	constant	private		
+sym	crates/gen-drf/src/drf_module.rs	OPERATIONS_MODULE	constant	private		
+sym	crates/gen-drf/src/drf_module.rs	REQUEST_ALIAS	constant	private		
+sym	crates/gen-drf/src/drf_module.rs	REQUEST_MODULE	constant	private		
+sym	crates/gen-drf/src/drf_module.rs	RUNTIME_ALIAS	constant	private		
+sym	crates/gen-drf/src/drf_module.rs	RUNTIME_MODULE	constant	private		
+sym	crates/gen-drf/src/drf_module.rs	SCHEMAS_ALIAS	constant	private		
+sym	crates/gen-drf/src/drf_module.rs	SCHEMAS_MODULE	constant	private		
+sym	crates/gen-drf/src/drf_module.rs	SERIALIZER_SUFFIX	constant	private		
+sym	crates/gen-drf/src/drf_module.rs	VIEW_SEGMENT	constant	private		
+sym	crates/gen-drf/src/drf_module.rs	drf_module	function	pub(crate)		The `drf` module of the api `ir` describes.
+sym	crates/gen-drf/src/drf_module.rs	named	function	private	21	
+sym	crates/gen-drf/src/drf_module.rs	operation_of	function	private	3	
+sym	crates/gen-drf/src/drf_module.rs	read_schemas	function	private	2	The object schemas an operation input reads, directly or through members, sorted by id.
+sym	crates/gen-drf/src/drf_module.rs	split_call	function	private	6	A call whose arguments one per line when it does not fit, as `ruff format` keeps it.
+sym	crates/gen-drf/src/drf_module.rs	split_call_with	function	private	4	
+sym	crates/gen-drf/src/drf_module.rs	view_class	function	pub(crate)	2	The view class of one operation's contract path.
+file	crates/gen-drf/src/generate.rs	The drf target's files for one api (`generator.py`): the schemas, the operation types, the contract, the `URLconf`, the typed settings, t...
+sym	crates/gen-drf/src/generate.rs	ACCESS_KEY_ANNOTATION	constant	private		
+sym	crates/gen-drf/src/generate.rs	ACCESS_KEY_NAME	constant	private		DRF's own names for the classes an app sets per access kind.
+sym	crates/gen-drf/src/generate.rs	BOUNDARY_BASE	constant	private		
+sym	crates/gen-drf/src/generate.rs	DRF_MODULE_ALIAS	constant	private		
+sym	crates/gen-drf/src/generate.rs	DRF_MODULE_PATH	constant	private		
+sym	crates/gen-drf/src/generate.rs	FRAMEWORKS	constant	private		
+sym	crates/gen-drf/src/generate.rs	INPUT_RULES_KEY_ANNOTATION	constant	private		
+sym	crates/gen-drf/src/generate.rs	INPUT_RULES_KEY_NAME	constant	private		The dotted path of the serializer of each operation's input part, which the app's input rules extend; the key exists only when the entry ...
+sym	crates/gen-drf/src/generate.rs	TARGET_TITLE	constant	private		
+sym	crates/gen-drf/src/generate.rs	boundary_file	function	private	2	
+sym	crates/gen-drf/src/generate.rs	generate_drf	function	pub(crate)		Writes the files of the entry, sorted by path.
+sym	crates/gen-drf/src/generate.rs	operations_by_resource	function	private	2	Each handler resource's settings key and the operations its handlers serve, in operation order.
+sym	crates/gen-drf/src/generate.rs	refuse_input_media	function	private	2	
+sym	crates/gen-drf/src/generate.rs	refuse_restricted_sort_keys_of	function	private	2	
+sym	crates/gen-drf/src/generate.rs	target_settings_keys	function	private		The keys of `settings.SEAMPACT["<api>"]` DRF adds to the shared ones.
+sym	crates/gen-drf/src/generate.rs	view_expression	function	private	2	
+sym	crates/gen-drf/src/generate.rs	view_names	function	private	2	The view class of each path's first operation, by operation id.
+file	crates/gen-drf/src/lib.rs	The `drf` target: per api one package holding `schemas.py`, `operations.py`, `contract.py`, `routes.py` (unless `routeHelpers` is off), `...
+sym	crates/gen-drf/src/lib.rs	api_layout	module	private		
+sym	crates/gen-drf/src/lib.rs	dataclass_schemas	module	private	2	
+sym	crates/gen-drf/src/lib.rs	drf_module	module	private	2	
+sym	crates/gen-drf/src/lib.rs	generate	module	private	2	
+sym	crates/gen-drf/src/lib.rs	module_parts	module	private		
+sym	crates/gen-drf/src/lib.rs	operation_types	module	private	2	
+sym	crates/gen-drf/src/lib.rs	options	module	private	2	
+sym	crates/gen-drf/src/lib.rs	python_types	module	private		
+sym	crates/gen-drf/src/lib.rs	serializer_fields	module	private		
+sym	crates/gen-drf/src/lib.rs	target	module	private	3	
+file	crates/gen-drf/src/module_parts.rs	The imports, items and refusals of one generated module, collected as its emitters write.
+sym	crates/gen-drf/src/module_parts.rs	ModuleParts	struct	pub(crate)		A module being written: what it imports, what it declares and where its refusals go.
+sym	crates/gen-drf/src/module_parts.rs	ModuleParts.add_imports	method	pub(crate)		Adds the imports a member brought along, such as a request's deadline property.
+sym	crates/gen-drf/src/module_parts.rs	ModuleParts.declare	method	pub(crate)		
+sym	crates/gen-drf/src/module_parts.rs	ModuleParts.define	method	pub(crate)		
+sym	crates/gen-drf/src/module_parts.rs	ModuleParts.imported	method	pub(crate)		Imports `path` under `alias` and returns the alias; a sibling module is `.name`.
+sym	crates/gen-drf/src/module_parts.rs	ModuleParts.into_source_file	method	pub(crate)		The module with its docstring, its imports grouped and its items in order.
+sym	crates/gen-drf/src/module_parts.rs	ModuleParts.new	method	pub(crate)		
+sym	crates/gen-drf/src/module_parts.rs	ModuleParts.script	method	pub(crate)		
+file	crates/gen-drf/src/operation_types.rs	The `operations` module of an api on the DRF target: per operation the frozen dataclasses its handler reads (the input and its path, quer...
+sym	crates/gen-drf/src/operation_types.rs	BODY_MEMBER	constant	private		
+sym	crates/gen-drf/src/operation_types.rs	Emission	struct	private	2	
+sym	crates/gen-drf/src/operation_types.rs	Emission.caller	method	private	2	Who is calling: the principal on a route with an identity, the scopes on a scoped route.
+sym	crates/gen-drf/src/operation_types.rs	Emission.credentials	method	private	2	
+sym	crates/gen-drf/src/operation_types.rs	Emission.dataclass	method	private	2	A frozen dataclass; its repr prints the `redacted` attributes `[redacted]`.
+sym	crates/gen-drf/src/operation_types.rs	Emission.errors	method	private	5	
+sym	crates/gen-drf/src/operation_types.rs	Emission.exceptions	method	private	3	
+sym	crates/gen-drf/src/operation_types.rs	Emission.is_signed	method	private	3	
+sym	crates/gen-drf/src/operation_types.rs	Emission.operation	method	private	7	
+sym	crates/gen-drf/src/operation_types.rs	Emission.page	method	private	7	The page a paged list's handler returns: its items and the facts its paging style reads, each optional.
+sym	crates/gen-drf/src/operation_types.rs	Emission.params_class	method	private	2	
+sym	crates/gen-drf/src/operation_types.rs	Emission.part	method	private	5	
+sym	crates/gen-drf/src/operation_types.rs	Emission.principal	method	private	5	
+sym	crates/gen-drf/src/operation_types.rs	Emission.protocols	method	private	3	
+sym	crates/gen-drf/src/operation_types.rs	Emission.response_body	method	private	2	
+sym	crates/gen-drf/src/operation_types.rs	Emission.results	method	private	2	
+sym	crates/gen-drf/src/operation_types.rs	Emission.schemas	method	private	2	
+sym	crates/gen-drf/src/operation_types.rs	INPUT_MEMBER	constant	private		
+sym	crates/gen-drf/src/operation_types.rs	OBJECT_TYPE	constant	private		
+sym	crates/gen-drf/src/operation_types.rs	PRINCIPAL_MEMBER	constant	private		
+sym	crates/gen-drf/src/operation_types.rs	SCHEMAS_ALIAS	constant	private		
+sym	crates/gen-drf/src/operation_types.rs	SCHEMAS_MODULE	constant	private		
+sym	crates/gen-drf/src/operation_types.rs	SCOPES_MEMBER	constant	private		
+sym	crates/gen-drf/src/operation_types.rs	class_var	function	private	3	
+sym	crates/gen-drf/src/operation_types.rs	keyword	function	private	3	
+sym	crates/gen-drf/src/operation_types.rs	operations_module	function	pub(crate)		The operations module of the api `ir` describes.
+sym	crates/gen-drf/src/operation_types.rs	page_fact_type	function	private	2	The page fact types the handler result lists; a fact outside them waits.
+sym	crates/gen-drf/src/operation_types.rs	super_init	function	private	3	`super().__init__(arguments)`
+file	crates/gen-drf/src/options.rs	What a drf entry asks: the Django targets' shared options, `rules` and the `nativeDocs` switch is not offered, each refusal collected and...
+sym	crates/gen-drf/src/options.rs	DrfOptions	struct	pub(crate)		The options and artefact switches of one drf entry.
+sym	crates/gen-drf/src/options.rs	OWN_OPTION_KEYS	constant	private		
+sym	crates/gen-drf/src/options.rs	read_options	function	pub(crate)		The entry's options and artefacts; every refusal goes to `refusals`.
+file	crates/gen-drf/src/python_types.rs	The Python annotation of a contract type use in the dataclass types of the DRF target: `str`, `int`, `float` and `bool` for scalars, `dat...
+sym	crates/gen-drf/src/python_types.rs	FORMAT_TYPES	constant	pub(crate)		
+sym	crates/gen-drf/src/python_types.rs	FormatType	struct	pub(crate)		A string `format` the type layer converts: the module and alias to import and the type.
+sym	crates/gen-drf/src/python_types.rs	NULLABLE	constant	private		
+sym	crates/gen-drf/src/python_types.rs	OBJECT_TYPE	constant	private		
+sym	crates/gen-drf/src/python_types.rs	PythonTypes	struct	pub(crate)		Writes annotations.
+sym	crates/gen-drf/src/python_types.rs	PythonTypes.annotation	method	pub(crate)	5	The annotation, with `| None` when the use itself is nullable, then `suffix`; quoted whole when it names a class written further down.
+sym	crates/gen-drf/src/python_types.rs	PythonTypes.array	method	private	3	
+sym	crates/gen-drf/src/python_types.rs	PythonTypes.base	method	private	2	
+sym	crates/gen-drf/src/python_types.rs	PythonTypes.enumeration	method	private	2	
+sym	crates/gen-drf/src/python_types.rs	PythonTypes.mark_defined	method	pub(crate)	2	
+sym	crates/gen-drf/src/python_types.rs	PythonTypes.new	method	pub(crate)		
+sym	crates/gen-drf/src/python_types.rs	PythonTypes.nullable	method	private	4	
+sym	crates/gen-drf/src/python_types.rs	PythonTypes.object	method	private	7	
+sym	crates/gen-drf/src/python_types.rs	PythonTypes.scalar	method	private	2	
+sym	crates/gen-drf/src/python_types.rs	PythonTypes.tracking_defined	method	pub(crate)		The same types, quoting a schema class until [`PythonTypes::mark_defined`] names it.
+sym	crates/gen-drf/src/python_types.rs	PythonTypes.unwritten_kind	method	private	3	
+sym	crates/gen-drf/src/python_types.rs	Written	struct	private		An annotation, and whether it names a class written further down the module.
+sym	crates/gen-drf/src/python_types.rs	Written.plain	method	private		
+sym	crates/gen-drf/src/python_types.rs	format_type	function	pub(crate)		The conversion of `format`, when the type layer has one.
+sym	crates/gen-drf/src/python_types.rs	plain_scalar	function	private	2	
+sym	crates/gen-drf/src/python_types.rs	use_nullable	function	pub(crate)	2	Whether the use itself allows null.
+file	crates/gen-drf/src/serializer_fields.rs	The DRF field a serializer builds for a contract type use.
+sym	crates/gen-drf/src/serializer_fields.rs	DIGITS	constant	private		
+sym	crates/gen-drf/src/serializer_fields.rs	NUMBER_RULES_DRF_LEAVES	constant	private		The rules of a number that DRF's own arguments (`min_value`, `max_value`) do not cover.
+sym	crates/gen-drf/src/serializer_fields.rs	Presence	struct	pub(crate)	2	Whether a member or parameter must be present, and whether null is allowed there.
+sym	crates/gen-drf/src/serializer_fields.rs	RULE_KEYS	constant	private		
+sym	crates/gen-drf/src/serializer_fields.rs	RUNTIME_ALIAS	constant	private		
+sym	crates/gen-drf/src/serializer_fields.rs	RUNTIME_MODULE	constant	private		
+sym	crates/gen-drf/src/serializer_fields.rs	Rounding	enum	private		How a bound of an integer use rounds to the whole number inside it.
+sym	crates/gen-drf/src/serializer_fields.rs	SCHEMAS_ALIAS	constant	private		
+sym	crates/gen-drf/src/serializer_fields.rs	SCHEMAS_MODULE	constant	private		
+sym	crates/gen-drf/src/serializer_fields.rs	SERIALIZERS_ALIAS	constant	private		
+sym	crates/gen-drf/src/serializer_fields.rs	SERIALIZERS_MODULE	constant	private		
+sym	crates/gen-drf/src/serializer_fields.rs	SERIALIZER_SUFFIX	constant	private		
+sym	crates/gen-drf/src/serializer_fields.rs	SerializerFields	struct	pub(crate)		Builds the field of each type use under one `rules` mode.
+sym	crates/gen-drf/src/serializer_fields.rs	SerializerFields.array	method	private	2	
+sym	crates/gen-drf/src/serializer_fields.rs	SerializerFields.enumeration	method	private	3	
+sym	crates/gen-drf/src/serializer_fields.rs	SerializerFields.field	method	pub(crate)	6	The field of a member or a parameter: `required` unless optional, `allow_null` when null is allowed.
+sym	crates/gen-drf/src/serializer_fields.rs	SerializerFields.field_of	method	private	2	
+sym	crates/gen-drf/src/serializer_fields.rs	SerializerFields.length_validators	method	private	2	
+sym	crates/gen-drf/src/serializer_fields.rs	SerializerFields.lengths	method	private	3	DRF's own length arguments under `native`; otherwise the generated validator joins `validators`.
+sym	crates/gen-drf/src/serializer_fields.rs	SerializerFields.new	method	pub(crate)		Fields of the module `parts`, which imports the DRF runtime once.
+sym	crates/gen-drf/src/serializer_fields.rs	SerializerFields.number	method	private	4	
+sym	crates/gen-drf/src/serializer_fields.rs	SerializerFields.pattern	method	private	4	
+sym	crates/gen-drf/src/serializer_fields.rs	SerializerFields.refuse_unchecked_under_native	method	private	3	Under `native`, the rules DRF has no argument for on this field are refused until the release that runs the DRF steps checks them, never ...
+sym	crates/gen-drf/src/serializer_fields.rs	SerializerFields.scalar	method	private	2	
+sym	crates/gen-drf/src/serializer_fields.rs	SerializerFields.unwritten_kind	method	private	3	
+sym	crates/gen-drf/src/serializer_fields.rs	bound_literal	function	private	2	An integer use's fractional bound is the nearest whole number inside it: `minimum: 1.5` admits 2 and above.
+sym	crates/gen-drf/src/serializer_fields.rs	call	function	private	10	A call whose arguments one per line when it does not fit, as `ruff format` keeps it.
+sym	crates/gen-drf/src/serializer_fields.rs	incremented	function	private	2	The decimal digit text `digits` plus one.
+sym	crates/gen-drf/src/serializer_fields.rs	keyword	function	private	6	
+sym	crates/gen-drf/src/serializer_fields.rs	length_validator	function	private	3	
+sym	crates/gen-drf/src/serializer_fields.rs	native_bounds	function	private	2	
+sym	crates/gen-drf/src/serializer_fields.rs	number_validators	function	private	3	The bounds DRF does not check itself (all of them under `seampact-consistent`), and `multipleOf`.
+sym	crates/gen-drf/src/serializer_fields.rs	rule_presence	function	private	2	Each value rule by its contract key, and whether the use carries it.
+sym	crates/gen-drf/src/serializer_fields.rs	scalar_word	function	private	2	
+sym	crates/gen-drf/src/serializer_fields.rs	schema_serializer	function	pub(crate)		The serializer class of the object schema `schema_id`, when the names hold its class.
+sym	crates/gen-drf/src/serializer_fields.rs	serializers_call	function	private	7	A call of DRF's `serializers` module, which a field imports once it needs it.
+sym	crates/gen-drf/src/serializer_fields.rs	validators_argument	function	private	4	
+file	crates/gen-drf/src/target.rs	The `drf` target as the registry holds it: its framework row over the Python server adapter.
+sym	crates/gen-drf/src/target.rs	COMPATIBILITY_PACKAGE	constant	pub(crate)		
+sym	crates/gen-drf/src/target.rs	DRF	variable	pub	3	The `DRF` target, the instance the registry holds.
+sym	crates/gen-drf/src/target.rs	DRF_FRAMEWORK	variable	pub		The `DRF` framework: its row and the metadata it sets.
+sym	crates/gen-drf/src/target.rs	DRF_ID	constant	pub(crate)		The target's id and the distribution of its record in the compatibility data.
+sym	crates/gen-drf/src/target.rs	DRF_ROW	constant	private		
+sym	crates/gen-drf/src/target.rs	FRAMEWORK_DOCS_OFF_FIX	constant	private		

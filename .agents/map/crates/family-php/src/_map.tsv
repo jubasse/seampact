@@ -1,0 +1,118 @@
+dir	crates/family-php/src		The PHP server library every PHP target shares: its optio...
+file	crates/family-php/src/artefact_switches.rs	The artefact switches a PHP framework target reads (ADR 0023 and 0024 "Refused by name or waiting").
+sym	crates/family-php/src/artefact_switches.rs	ARTEFACTS_KEY	constant	private		
+sym	crates/family-php/src/artefact_switches.rs	ArtefactSwitches	struct	pub		What an entry's artefact switches ask of a target that does not generate them all yet.
+sym	crates/family-php/src/artefact_switches.rs	ArtefactSwitches.new	method	pub		The switches of a target whose boundary release is `boundary_release` (`None` once the target generates the boot check and the hooks acce...
+sym	crates/family-php/src/artefact_switches.rs	ArtefactSwitches.read	method	pub		Refuses each switch the entry wrote that the target waits to generate.
+sym	crates/family-php/src/artefact_switches.rs	ArtefactSwitches.read_known	method	private	2	
+sym	crates/family-php/src/artefact_switches.rs	ArtefactSwitches.route_helpers_on	method	pub		Whether the entry keeps the route helpers, on unless `routeHelpers: false`.
+sym	crates/family-php/src/artefact_switches.rs	ArtefactSwitches.written_value	method	private	2	The value the entry wrote for `artefact`, when its state is not the target's default.
+sym	crates/family-php/src/artefact_switches.rs	NativeAccessRelease	enum	pub		What brings native access, `accessHooks: false`.
+sym	crates/family-php/src/artefact_switches.rs	PENDING_ARTEFACTS	constant	pub(crate)		The artefacts of a target whose boundary release is pending: the boot check and the hooks access are off by default, so a switch the entr...
+sym	crates/family-php/src/artefact_switches.rs	RELEASED_ARTEFACTS	constant	pub(crate)		The artefacts of a PHP framework target whose boundary release is out: all on by default.
+file	crates/family-php/src/boot_check_switches.rs	Which checks the boot check runs (ADR 0012 and the entry's `artefacts.bootCheck`).
+sym	crates/family-php/src/boot_check_switches.rs	BootCheckSwitches	struct	pub		The checks the boot check runs: `bootCheck` on runs them all, `false` none, and the object form turns `frameworkRoutes` or `hooks` off.
+sym	crates/family-php/src/boot_check_switches.rs	BootCheckSwitches.of	method	pub	2	The switches of an entry, `None` when the boot check is off.
+sym	crates/family-php/src/boot_check_switches.rs	BootCheckSwitches.to_json	method	pub		The switches as the boundary configuration writes them.
+file	crates/family-php/src/declaration_idioms.rs	How PHP declares what the api-declarations builder decides: a final readonly class with a promoted constructor per record, a backed enum,...
+sym	crates/family-php/src/declaration_idioms.rs	AUTHENTICATE_CALL	constant	pub(crate)		The class a hook receives with the request, in the shared runtime.
+sym	crates/family-php/src/declaration_idioms.rs	AUTHENTICATE_HOOK	constant	private		The interface every authenticate hook extends (`seampact/hooks`).
+sym	crates/family-php/src/declaration_idioms.rs	EXCEPTION_BASE	constant	private		The exception class an api's exception base extends.
+sym	crates/family-php/src/declaration_idioms.rs	PhpTargetIdioms	struct	pub		What differs between the PHP targets in the declarations they write.
+sym	crates/family-php/src/declaration_idioms.rs	no_validation_attributes	function	pub		The validation attributes of a target that writes none on its schema members.
+sym	crates/family-php/src/declaration_idioms.rs	php_declaration_idioms	function	pub		The declaration idioms of a PHP target that hands its handler the principal and the scopes as `placement` says, and differs as `target` s...
+file	crates/family-php/src/framework_route_scope.rs	Which app routes the framework-route boot check reads (`artefacts.bootCheck.frameworkRoutes`).
+sym	crates/family-php/src/framework_route_scope.rs	framework_route_scope_of	function	pub		The scope of an entry's framework-route check: `strict` reads every app route, `contract` (the default) those that can serve a path under...
+file	crates/family-php/src/generate_prelude.rs	The steps every PHP target runs before it writes a file: the artefact switches, the forms the entry keeps and the refusals of the ones it...
+sym	crates/family-php/src/generate_prelude.rs	PhpPlan	struct	pub		What a PHP target plans before it writes its classes.
+sym	crates/family-php/src/generate_prelude.rs	namespace_not_available	function	private	2	
+sym	crates/family-php/src/generate_prelude.rs	php_generate_prelude	function	pub(crate)		Plans the kept forms of the entry and the layout of its classes under `namespace`, and collects the refusals of the switches, of the form...
+sym	crates/family-php/src/generate_prelude.rs	plan_layout	function	pub(crate)	2	The layout of the classes of the kept forms of `ir` under `namespace`, with the refusals of the names two forms take.
+file	crates/family-php/src/handler_access_placement.rs	Where a target hands its handler the principal and the scopes.
+sym	crates/family-php/src/handler_access_placement.rs	HandlerAccessPlacement	enum	pub		On the generated input, or on the target's own request class.
+file	crates/family-php/src/input_rules_option.rs	The transitional `inputRules` option of a PHP target that takes the app's input rules only when asked: off by default, so an api that reg...
+sym	crates/family-php/src/input_rules_option.rs	INPUT_RULES_KEY	constant	pub		The key of the option, which a target lists among its own option keys.
+sym	crates/family-php/src/input_rules_option.rs	read_input_rules_option	function	pub		Whether `own`, the raw members of a target's own option keys, turns the app's input rules on.
+file	crates/family-php/src/lib.rs	The PHP server library every PHP target shares: its options, the artefact and boot check switches, the runtime classes, the PHP idioms, t...
+sym	crates/family-php/src/lib.rs	artefact_switches	module	private		
+sym	crates/family-php/src/lib.rs	boot_check_switches	module	private		
+sym	crates/family-php/src/lib.rs	declaration_idioms	module	private		
+sym	crates/family-php/src/lib.rs	framework_route_scope	module	private		
+sym	crates/family-php/src/lib.rs	generate_prelude	module	private		
+sym	crates/family-php/src/lib.rs	handler_access_placement	module	private		
+sym	crates/family-php/src/lib.rs	input_rules_option	module	private		
+sym	crates/family-php/src/lib.rs	options	module	private	2	
+sym	crates/family-php/src/lib.rs	pcre_pattern	module	private		
+sym	crates/family-php/src/lib.rs	php_framework	module	private		
+sym	crates/family-php/src/lib.rs	php_releases	module	private		
+sym	crates/family-php/src/lib.rs	php_server	module	private		
+sym	crates/family-php/src/lib.rs	refusal_code	module	pub		
+sym	crates/family-php/src/lib.rs	runtime_classes	module	private		
+file	crates/family-php/src/options.rs	The options every PHP framework target takes (ADR 0023 and 0024 "Options and registration").
+sym	crates/family-php/src/options.rs	BODY_VALIDATION_KEY	constant	private		
+sym	crates/family-php/src/options.rs	CATCH_ALL_KEY	constant	private		
+sym	crates/family-php/src/options.rs	DEFAULT_INDENT_SPACES	constant	pub(crate)		The number of spaces of one indentation level when the entry leaves `indent` out.
+sym	crates/family-php/src/options.rs	FRAMEWORK_ETAG_KEY	constant	private		
+sym	crates/family-php/src/options.rs	FRAMEWORK_ETAG_OPTION	constant	private		
+sym	crates/family-php/src/options.rs	HANDLERS_KEY	constant	private		
+sym	crates/family-php/src/options.rs	INDENT_KEY	constant	private		
+sym	crates/family-php/src/options.rs	LAYOUT_KEY	constant	private		
+sym	crates/family-php/src/options.rs	NAMING_KEYS	constant	private		
+sym	crates/family-php/src/options.rs	PER_RESOURCE	constant	private		
+sym	crates/family-php/src/options.rs	PhpOptions	struct	pub		The shared options of a PHP framework target entry, parsed.
+sym	crates/family-php/src/options.rs	PhpOptions.default	method	public	4	
+sym	crates/family-php/src/options.rs	RESPONSES_KEY	constant	private		
+sym	crates/family-php/src/options.rs	RESPONSES_OPTION	constant	private		
+sym	crates/family-php/src/options.rs	RULES_KEY	constant	private		
+sym	crates/family-php/src/options.rs	RULES_OPTION	constant	private		
+sym	crates/family-php/src/options.rs	SHARED_OPTION_KEYS	constant	pub(crate)		Every key the shared options read, the ones refused by name included.
+sym	crates/family-php/src/options.rs	own_members	function	private	2	
+sym	crates/family-php/src/options.rs	parse_php_options	function	pub(crate)		The options of a PHP framework target entry: the shared ones read here, and the members of `own_keys` handed on raw.
+sym	crates/family-php/src/options.rs	refuse_unknown_keys	function	private	2	
+sym	crates/family-php/src/options.rs	refuse_unsupported	function	private	4	
+sym	crates/family-php/src/options.rs	refuse_unsupported_keys	function	private	2	
+file	crates/family-php/src/pcre_pattern.rs	The PCRE form of a contract pattern (ADR 0003 `pattern`), as the generated PHP code writes it.
+sym	crates/family-php/src/pcre_pattern.rs	DELIMITER_FORM	constant	private		
+sym	crates/family-php/src/pcre_pattern.rs	PCRE_DELIMITERS	constant	private		The delimiters tried in order; a pattern holding every one of them is refused by name.
+sym	crates/family-php/src/pcre_pattern.rs	pcre_pattern_of	function	pub		The normalised pattern between the first delimiter it does not hold, then `modifiers`; `None` when it holds all of them.
+sym	crates/family-php/src/pcre_pattern.rs	refuse_pcre_delimiter	function	pub		Refuses a pattern that holds every delimiter, as `pattern.delimiter.unsupported` at `at`.
+file	crates/family-php/src/php_framework.rs	A PHP framework as its family library holds it: the row of data that sets its metadata, and the function that writes its files.
+sym	crates/family-php/src/php_framework.rs	KINDS	constant	private		The declaration kinds a PHP server target reads.
+sym	crates/family-php/src/php_framework.rs	PHP_SERVER_BOOT_CHECKS	constant	private		The boot checks a PHP server target generates that its app config entry may tune.
+sym	crates/family-php/src/php_framework.rs	PhpFramework	struct	pub		A PHP framework: its metadata and its row.
+sym	crates/family-php/src/php_framework.rs	PhpFramework.new	method	pub	2	The framework of `row`.
+sym	crates/family-php/src/php_framework.rs	PhpFrameworkRow	struct	pub		What sets a PHP framework target's metadata and what differs between the targets.
+sym	crates/family-php/src/php_framework.rs	PhpFrameworkRow.artefact_switches	method	pub	2	The artefact switches of the target.
+sym	crates/family-php/src/php_framework.rs	PhpFrameworkRow.declaration_idioms	method	pub	2	The declaration idioms of the target.
+sym	crates/family-php/src/php_framework.rs	PhpGenerate	typedef	pub		The function that writes a PHP target's files, after the prelude and its refusal gate.
+sym	crates/family-php/src/php_framework.rs	PhpGenerateInput	struct	pub		What a PHP target's generate function reads of the entry.
+sym	crates/family-php/src/php_framework.rs	php_server_metadata	function	pub		The metadata of a PHP server target: it reads the IR alone, consumes and provides no link.
+file	crates/family-php/src/php_releases.rs	The release of the PHP server targets that brings each pending form (ADR "Refused by name or waiting" and "Delivery").
+sym	crates/family-php/src/php_releases.rs	PHP_SERVER_RELEASES	constant	pub		The forms the PHP server targets do not generate yet, with what they wait for; every other pending form is generated by this release.
+sym	crates/family-php/src/php_releases.rs	later	function	private		
+file	crates/family-php/src/php_server.rs	The PHP server adapter: a registry entry is a `static` instance of it over a framework's row.
+sym	crates/family-php/src/php_server.rs	PhpServer	struct	pub		A PHP server target: it reads the IR alone, writes one class per file under its PSR-4 directory, and consumes and provides no link.
+sym	crates/family-php/src/php_server.rs	PhpServer.Options	typedef	public		
+sym	crates/family-php/src/php_server.rs	PhpServer.generate	method	public		
+sym	crates/family-php/src/php_server.rs	PhpServer.metadata	method	public		
+sym	crates/family-php/src/php_server.rs	PhpServer.parse_options	method	public		
+file	crates/family-php/src/refusal_code.rs	The literal refusal codes of the PHP library, one `const` each, and their list.
+sym	crates/family-php/src/refusal_code.rs	ALL	constant	pub		Every code of this module, in declaration order.
+sym	crates/family-php/src/refusal_code.rs	ARTEFACTS_ACCESS_HOOKS_UNSUPPORTED	constant	pub		The `accessHooks` switch waits for the target's boundary or native access release.
+sym	crates/family-php/src/refusal_code.rs	ARTEFACTS_BOOT_CHECK_HOOKS_WARN_UNSUPPORTED	constant	pub		`bootCheck.hooks: warn` waits for a consumer.
+sym	crates/family-php/src/refusal_code.rs	ARTEFACTS_BOOT_CHECK_UNSUPPORTED	constant	pub		The `bootCheck` switch waits for the target's boundary release.
+sym	crates/family-php/src/refusal_code.rs	OPTIONS_HANDLERS_UNSUPPORTED	constant	pub		The `handlers` option is something else than `perResource`.
+sym	crates/family-php/src/refusal_code.rs	OPTIONS_INDENT_INVALID	constant	pub		The `indent` option is not a number of spaces from 1 to 8.
+sym	crates/family-php/src/refusal_code.rs	OPTIONS_LAYOUT_UNSUPPORTED	constant	pub		The `layout` option is set; a PHP target takes no other layout than one file per class.
+sym	crates/family-php/src/refusal_code.rs	OPTIONS_NAMING_UNSUPPORTED	constant	pub		A naming option of ADR 0007 is set; a PHP target names with the defaults.
+sym	crates/family-php/src/refusal_code.rs	PATTERN_DELIMITER_UNSUPPORTED	constant	pub		A pattern that holds every PCRE delimiter the target uses.
+file	crates/family-php/src/runtime_classes.rs	The runtime classes generated PHP code imports from the installed packages (ADR 0025 "The runtime packages"): a target's own runtime firs...
+sym	crates/family-php/src/runtime_classes.rs	API_PLATFORM_RUNTIME	constant	pub		The runtime classes of `seampact/api-platform`.
+sym	crates/family-php/src/runtime_classes.rs	LARAVEL_RUNTIME	constant	pub		The runtime classes of `seampact/laravel`.
+sym	crates/family-php/src/runtime_classes.rs	RuntimeClasses	struct	pub		The runtime classes a target names: its own package first, then the shared one.
+sym	crates/family-php/src/runtime_classes.rs	RuntimeClasses.name	method	pub	4	The full name of the runtime class `simple_name`.
+sym	crates/family-php/src/runtime_classes.rs	RuntimeClasses.new	method	pub		The classes of a target whose own runtime is `target`.
+sym	crates/family-php/src/runtime_classes.rs	RuntimePackage	struct	pub		The runtime classes of one installed PHP package.
+sym	crates/family-php/src/runtime_classes.rs	RuntimePackage.holds	method	private		
+sym	crates/family-php/src/runtime_classes.rs	SHARED_RUNTIME	constant	pub	3	The runtime classes `seampact/codegen` ships, shared by every PHP target.
+sym	crates/family-php/src/runtime_classes.rs	SYMFONY_RUNTIME	constant	pub		The runtime classes of `seampact/symfony`.

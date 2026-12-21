@@ -1,0 +1,4 @@
+dir	crates/generators	seampact-generators	The registry of every first-party generator of the build.
+sub	crates/generators/src	The registry of every first-party generator of the binary.
+file	crates/generators/README.md	The registry of every first-party generator of the build.
+doc	crates/generators/README.md	##	Adding a target		generators writer xtask

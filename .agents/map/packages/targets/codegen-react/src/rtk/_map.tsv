@@ -1,0 +1,25 @@
+dir	packages/targets/codegen-react/src/rtk		The RTK Query renderer of the react target: the api.ts of...
+file	packages/targets/codegen-react/src/rtk/README.md	The RTK Query renderer of the react target: the api.ts of each api over createApi and fakeBaseQuery, with plain store errors, from the sh...
+file	packages/targets/codegen-react/src/rtk/api-module.ts	
+sym	packages/targets/codegen-react/src/rtk/api-module.ts	CORE_MODULE	constant	private		
+sym	packages/targets/codegen-react/src/rtk/api-module.ts	HOOKS_MODULE	constant	private		
+sym	packages/targets/codegen-react/src/rtk/api-module.ts	PAGES_SUFFIX	constant	private		
+sym	packages/targets/codegen-react/src/rtk/api-module.ts	RtkHooks	alias	export		Whether the module carries RTK's React hooks.
+sym	packages/targets/codegen-react/src/rtk/api-module.ts	TIMED_ARG_TYPE	constant	private	2	
+sym	packages/targets/codegen-react/src/rtk/api-module.ts	TO_CONTRACT_ERROR	constant	private	2	Distributed over the failure union, so a value narrowed to one operation keeps its operation's failure type.
+sym	packages/targets/codegen-react/src/rtk/api-module.ts	apiModuleSource	function	export		The source of `api.ts`.
+sym	packages/targets/codegen-react/src/rtk/api-module.ts	argType	function	private		The endpoint's argument: the request, or the request and the call options when the method requires a timeout.
+sym	packages/targets/codegen-react/src/rtk/api-module.ts	cacheKeyMember	function	private		A timed endpoint's cache key is its request's: two timeouts for one request are one entry.
+sym	packages/targets/codegen-react/src/rtk/api-module.ts	callOf	function	private		
+sym	packages/targets/codegen-react/src/rtk/api-module.ts	endpointSources	function	private	2	
+sym	packages/targets/codegen-react/src/rtk/api-module.ts	factorySource	function	private	2	
+sym	packages/targets/codegen-react/src/rtk/api-module.ts	failureTypeSource	function	private	2	`fakeBaseQuery` types one error for the whole api: the union over the operations, discriminated by `kind`.
+sym	packages/targets/codegen-react/src/rtk/api-module.ts	infiniteSource	function	private	2	The page param is the page's request; the first page's is null and reads the argument's own request.
+sym	packages/targets/codegen-react/src/rtk/api-module.ts	invalidatesTagsMember	function	private		RTK invalidates on a rejected mutation too, and every returned `{ error }` is one: a failed write refreshes nothing.
+sym	packages/targets/codegen-react/src/rtk/api-module.ts	mutationSource	function	private	2	
+sym	packages/targets/codegen-react/src/rtk/api-module.ts	pagesEndpointName	function	export	3	The endpoint of an operation's infinite query: `<op>Pages`, so RTK names its hook `use<Op>PagesInfiniteQuery`.
+sym	packages/targets/codegen-react/src/rtk/api-module.ts	providesTagsMember	function	private		
+sym	packages/targets/codegen-react/src/rtk/api-module.ts	querySource	function	private	2	
+sym	packages/targets/codegen-react/src/rtk/api-module.ts	refusePagesEndpointCollisions	function	export		Each `<op>Pages` endpoint whose name is already another operation's endpoint, refused by name.
+sym	packages/targets/codegen-react/src/rtk/api-module.ts	requestOf	function	private		
+sym	packages/targets/codegen-react/src/rtk/api-module.ts	settled	function	private	2	The client call settled into the store's plain data or error.

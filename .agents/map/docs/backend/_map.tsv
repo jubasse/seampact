@@ -1,0 +1,252 @@
+dir	docs/backend		
+file	docs/backend/adonisjs.md	
+doc	docs/backend/adonisjs.md	#	AdonisJS		@seampact/cli codegen-adonis codegen-ts generate hooks server-runtime
+doc	docs/backend/adonisjs.md	##	Set up		@seampact/cli codegen-adonis codegen-ts hooks server-runtime
+doc	docs/backend/adonisjs.md	###	What changes for AdonisJS 6		
+doc	docs/backend/adonisjs.md	##	Write a handler		
+doc	docs/backend/adonisjs.md	###	Who is calling		
+doc	docs/backend/adonisjs.md	##	Wire it in		hooks
+doc	docs/backend/adonisjs.md	##	Write the hooks		hooks
+doc	docs/backend/adonisjs.md	###	Use AdonisJS's own auth		
+doc	docs/backend/adonisjs.md	##	Options		
+doc	docs/backend/adonisjs.md	##	Add your own rules		
+doc	docs/backend/adonisjs.md	##	Rate limits		
+doc	docs/backend/adonisjs.md	##	Paging		
+doc	docs/backend/adonisjs.md	##	Test your routes		
+doc	docs/backend/adonisjs.md	###	Debug locally		
+doc	docs/backend/adonisjs.md	##	Deploy		
+doc	docs/backend/adonisjs.md	##	Limits		generate
+doc	docs/backend/adonisjs.md	##	Next		
+file	docs/backend/api-platform.md	seampact/api-platform generates the contract's PHP code for API Platform 5 on Symfony.
+doc	docs/backend/api-platform.md	#	API Platform		generate pack-api-platform validate
+doc	docs/backend/api-platform.md	##	Set up		
+doc	docs/backend/api-platform.md	##	What is generated		
+doc	docs/backend/api-platform.md	##	Write a handler		
+doc	docs/backend/api-platform.md	##	Wire it in		
+doc	docs/backend/api-platform.md	##	What the boundary keeps		validate
+doc	docs/backend/api-platform.md	##	Security		
+doc	docs/backend/api-platform.md	##	The API Platform pack		generate pack-api-platform
+doc	docs/backend/api-platform.md	##	Refusals		generate validate
+file	docs/backend/drf.md	seampact-drf generates the contract's Python code for Django REST Framework.
+doc	docs/backend/drf.md	#	Django REST Framework		generate hooks ir seampact-compiler
+doc	docs/backend/drf.md	##	Set up		ir seampact-compiler
+doc	docs/backend/drf.md	##	Write a handler		
+doc	docs/backend/drf.md	###	Who is calling		
+doc	docs/backend/drf.md	##	Wire it in		
+doc	docs/backend/drf.md	##	Write the hooks		
+doc	docs/backend/drf.md	###	Use DRF's own auth		
+doc	docs/backend/drf.md	##	Options		
+doc	docs/backend/drf.md	##	Paging		
+doc	docs/backend/drf.md	##	Docs and OpenAPI		
+doc	docs/backend/drf.md	##	Test your routes		
+doc	docs/backend/drf.md	###	Debug locally		
+doc	docs/backend/drf.md	##	Deploy		generate hooks
+doc	docs/backend/drf.md	###	The boot check		generate hooks
+doc	docs/backend/drf.md	##	Versions		
+doc	docs/backend/drf.md	##	Limits		generate
+doc	docs/backend/drf.md	##	Next		
+file	docs/backend/express.md	
+doc	docs/backend/express.md	#	Express		@seampact/cli codegen-express codegen-ts codegen-zod generate hooks server-runtime
+doc	docs/backend/express.md	##	Set up		@seampact/cli codegen-express codegen-ts codegen-zod hooks server-runtime
+doc	docs/backend/express.md	##	Write a handler		
+doc	docs/backend/express.md	###	Who is calling		
+doc	docs/backend/express.md	##	Wire it in		hooks
+doc	docs/backend/express.md	##	Write the hooks		hooks
+doc	docs/backend/express.md	###	Use Express's own auth		
+doc	docs/backend/express.md	##	Options		
+doc	docs/backend/express.md	##	Add your own rules		hooks
+doc	docs/backend/express.md	##	Rate limits		
+doc	docs/backend/express.md	##	Paging		
+doc	docs/backend/express.md	##	Test your routes		
+doc	docs/backend/express.md	###	Debug locally		
+doc	docs/backend/express.md	##	Deploy		
+doc	docs/backend/express.md	##	Limits		generate
+doc	docs/backend/express.md	##	Next		
+file	docs/backend/fastapi.md	seampact-fastapi generates the contract's Python code for FastAPI.
+doc	docs/backend/fastapi.md	#	FastAPI		generate hooks ir seampact-compiler
+doc	docs/backend/fastapi.md	##	Set up		ir seampact-compiler
+doc	docs/backend/fastapi.md	##	Write a handler		
+doc	docs/backend/fastapi.md	###	Who is calling		
+doc	docs/backend/fastapi.md	##	Wire it in		
+doc	docs/backend/fastapi.md	##	Write the hooks		
+doc	docs/backend/fastapi.md	###	Use FastAPI's own auth		
+doc	docs/backend/fastapi.md	##	Options		
+doc	docs/backend/fastapi.md	###	Change a setting at run time		
+doc	docs/backend/fastapi.md	##	Paging		
+doc	docs/backend/fastapi.md	##	Docs		generate ir
+doc	docs/backend/fastapi.md	##	Test your routes		
+doc	docs/backend/fastapi.md	###	Debug locally		
+doc	docs/backend/fastapi.md	##	Deploy		generate hooks
+doc	docs/backend/fastapi.md	###	The boot check		generate hooks
+doc	docs/backend/fastapi.md	##	Versions		generate
+doc	docs/backend/fastapi.md	###	Starlette		
+doc	docs/backend/fastapi.md	##	Limits		generate
+doc	docs/backend/fastapi.md	##	Next		
+file	docs/backend/fastify.md	
+doc	docs/backend/fastify.md	#	Fastify		@seampact/cli codegen-fastify codegen-ts generate hooks server-runtime
+doc	docs/backend/fastify.md	##	Set up		@seampact/cli codegen-fastify codegen-ts hooks server-runtime
+doc	docs/backend/fastify.md	##	Write a handler		
+doc	docs/backend/fastify.md	###	Who is calling		
+doc	docs/backend/fastify.md	##	Wire it in		hooks
+doc	docs/backend/fastify.md	##	Write the hooks		hooks
+doc	docs/backend/fastify.md	###	Use Fastify's own auth		
+doc	docs/backend/fastify.md	##	Options		
+doc	docs/backend/fastify.md	##	Add your own rules		hooks
+doc	docs/backend/fastify.md	##	Rate limits		
+doc	docs/backend/fastify.md	##	Paging		
+doc	docs/backend/fastify.md	##	Docs and OpenAPI		
+doc	docs/backend/fastify.md	##	Test your routes		
+doc	docs/backend/fastify.md	###	Debug locally		
+doc	docs/backend/fastify.md	##	Deploy		
+doc	docs/backend/fastify.md	##	Limits		generate
+doc	docs/backend/fastify.md	##	Next		
+file	docs/backend/hono.md	
+doc	docs/backend/hono.md	#	Hono		@seampact/cli codegen-hono codegen-ts codegen-zod generate hooks server-runtime
+doc	docs/backend/hono.md	##	Set up		@seampact/cli codegen-hono codegen-ts codegen-zod hooks server-runtime
+doc	docs/backend/hono.md	##	Write a handler		
+doc	docs/backend/hono.md	###	Who is calling		
+doc	docs/backend/hono.md	##	Wire it in		hooks
+doc	docs/backend/hono.md	##	Write the hooks		hooks
+doc	docs/backend/hono.md	###	Use Hono's own auth		
+doc	docs/backend/hono.md	##	Options		
+doc	docs/backend/hono.md	##	Add your own rules		hooks
+doc	docs/backend/hono.md	##	Rate limits		
+doc	docs/backend/hono.md	##	Paging		
+doc	docs/backend/hono.md	##	Test your routes		
+doc	docs/backend/hono.md	###	Debug locally		
+doc	docs/backend/hono.md	##	Deploy		
+doc	docs/backend/hono.md	##	Limits		generate
+doc	docs/backend/hono.md	##	Next		
+file	docs/backend/laravel.md	seampact/laravel generates the contract's PHP code for Laravel 13.
+doc	docs/backend/laravel.md	#	Laravel		generate json pack-jsonapi pack-laravel
+doc	docs/backend/laravel.md	##	Set up		json
+doc	docs/backend/laravel.md	##	Write a handler		
+doc	docs/backend/laravel.md	###	Who is calling		
+doc	docs/backend/laravel.md	###	With Eloquent		
+doc	docs/backend/laravel.md	##	Wire it in		
+doc	docs/backend/laravel.md	###	Route names and URLs		
+doc	docs/backend/laravel.md	##	Write the hooks		
+doc	docs/backend/laravel.md	###	Use Laravel's own auth		
+doc	docs/backend/laravel.md	##	Add your own rules		
+doc	docs/backend/laravel.md	##	Options		
+doc	docs/backend/laravel.md	###	Change a setting without generating again		
+doc	docs/backend/laravel.md	##	Paging		pack-jsonapi pack-laravel
+doc	docs/backend/laravel.md	##	Signed webhooks		
+doc	docs/backend/laravel.md	##	Test your routes		
+doc	docs/backend/laravel.md	###	Debug locally		
+doc	docs/backend/laravel.md	##	Deploy		
+doc	docs/backend/laravel.md	###	The boot check		
+doc	docs/backend/laravel.md	##	Other Laravel packages		
+doc	docs/backend/laravel.md	##	Limits		generate
+doc	docs/backend/laravel.md	##	Next		
+file	docs/backend/nestjs.md	
+doc	docs/backend/nestjs.md	#	NestJS		@seampact/cli codegen-nestjs codegen-ts codegen-zod generate hooks nestjs-casl server-runtime
+doc	docs/backend/nestjs.md	##	Set up		@seampact/cli codegen-nestjs codegen-ts codegen-zod hooks server-runtime
+doc	docs/backend/nestjs.md	##	Write a handler		
+doc	docs/backend/nestjs.md	###	Who is calling		
+doc	docs/backend/nestjs.md	###	Read one part of the input		
+doc	docs/backend/nestjs.md	##	Wire it in		
+doc	docs/backend/nestjs.md	###	Hooks that need providers		
+doc	docs/backend/nestjs.md	###	Your own JSON parser and filters		
+doc	docs/backend/nestjs.md	##	Write the hooks		nestjs-casl
+doc	docs/backend/nestjs.md	###	Use NestJS's own auth		
+doc	docs/backend/nestjs.md	###	Answer rights with CASL		nestjs-casl
+doc	docs/backend/nestjs.md	##	Options		
+doc	docs/backend/nestjs.md	##	Add your own rules		
+doc	docs/backend/nestjs.md	##	Rate limits		
+doc	docs/backend/nestjs.md	##	Paging		
+doc	docs/backend/nestjs.md	##	Docs and OpenAPI		
+doc	docs/backend/nestjs.md	##	Test your routes		
+doc	docs/backend/nestjs.md	###	Debug locally		
+doc	docs/backend/nestjs.md	##	Deploy		
+doc	docs/backend/nestjs.md	##	Limits		generate
+doc	docs/backend/nestjs.md	##	Next		
+file	docs/backend/nextjs.md	
+doc	docs/backend/nextjs.md	#	Next.js		@seampact/cli codegen-nextjs codegen-ts codegen-yup codegen-zod generate hooks server-runtime
+doc	docs/backend/nextjs.md	##	Set up		@seampact/cli codegen-nextjs codegen-ts codegen-yup codegen-zod hooks server-runtime
+doc	docs/backend/nextjs.md	##	Write a handler		
+doc	docs/backend/nextjs.md	##	Wire it in		hooks
+doc	docs/backend/nextjs.md	##	Write the hooks		
+doc	docs/backend/nextjs.md	##	Options		
+doc	docs/backend/nextjs.md	##	Errors from your own code		
+doc	docs/backend/nextjs.md	##	Test your routes		
+doc	docs/backend/nextjs.md	##	Deploy		
+doc	docs/backend/nextjs.md	##	Limits		generate
+doc	docs/backend/nextjs.md	##	Next		
+file	docs/backend/ninja.md	seampact-ninja generates the contract's Python code for Django Ninja.
+doc	docs/backend/ninja.md	#	Django Ninja		generate hooks ir seampact-compiler
+doc	docs/backend/ninja.md	##	Set up		ir seampact-compiler
+doc	docs/backend/ninja.md	##	Write a handler		
+doc	docs/backend/ninja.md	###	Who is calling		
+doc	docs/backend/ninja.md	##	Wire it in		
+doc	docs/backend/ninja.md	##	Write the hooks		
+doc	docs/backend/ninja.md	###	Use Ninja's own auth		
+doc	docs/backend/ninja.md	##	Options		
+doc	docs/backend/ninja.md	##	Paging		
+doc	docs/backend/ninja.md	##	Docs		generate ir
+doc	docs/backend/ninja.md	##	Test your routes		
+doc	docs/backend/ninja.md	###	Debug locally		
+doc	docs/backend/ninja.md	##	Deploy		generate hooks
+doc	docs/backend/ninja.md	###	The boot check		generate hooks
+doc	docs/backend/ninja.md	##	Versions		
+doc	docs/backend/ninja.md	##	Limits		generate
+doc	docs/backend/ninja.md	##	Next		
+file	docs/backend/node-hooks.md	A hook is a function you write and seampact calls.
+doc	docs/backend/node-hooks.md	#	Hooks for Node servers		idempotency-memory signed-webhooks
+doc	docs/backend/node-hooks.md	##	The hooks		
+doc	docs/backend/node-hooks.md	##	Write the hooks		idempotency-memory signed-webhooks
+doc	docs/backend/node-hooks.md	###	Authenticate		
+doc	docs/backend/node-hooks.md	###	Decide		
+doc	docs/backend/node-hooks.md	###	Scope resolver		
+doc	docs/backend/node-hooks.md	###	Idempotency store		
+doc	docs/backend/node-hooks.md	###	Unexpected-error listener		
+doc	docs/backend/node-hooks.md	###	Signed webhooks		signed-webhooks
+doc	docs/backend/node-hooks.md	##	Use your framework's own auth		
+doc	docs/backend/node-hooks.md	##	Who is calling in a handler		
+doc	docs/backend/node-hooks.md	##	Boot check		
+doc	docs/backend/node-hooks.md	##	Next		
+file	docs/backend/spring-boot.md	The Gradle or Maven plugin generates the contract's Java code when you build.
+doc	docs/backend/spring-boot.md	#	Spring Boot		generate pack-spring
+doc	docs/backend/spring-boot.md	##	Set up		generate
+doc	docs/backend/spring-boot.md	###	With Maven		generate
+doc	docs/backend/spring-boot.md	###	The runtime must match the plugin		generate
+doc	docs/backend/spring-boot.md	##	Write a handler		
+doc	docs/backend/spring-boot.md	###	Who is calling		
+doc	docs/backend/spring-boot.md	##	Wire it in		
+doc	docs/backend/spring-boot.md	##	Write the hooks		
+doc	docs/backend/spring-boot.md	###	Use Spring Security		
+doc	docs/backend/spring-boot.md	##	Options		
+doc	docs/backend/spring-boot.md	##	Paging		pack-spring
+doc	docs/backend/spring-boot.md	##	Docs and OpenAPI		
+doc	docs/backend/spring-boot.md	##	Format envelopes and null		
+doc	docs/backend/spring-boot.md	##	Test your routes		
+doc	docs/backend/spring-boot.md	###	Debug locally		
+doc	docs/backend/spring-boot.md	##	Deploy		
+doc	docs/backend/spring-boot.md	###	Behind a reverse proxy		
+doc	docs/backend/spring-boot.md	###	In Docker		
+doc	docs/backend/spring-boot.md	###	The boot check		
+doc	docs/backend/spring-boot.md	##	Versions		
+doc	docs/backend/spring-boot.md	##	Limits		generate
+doc	docs/backend/spring-boot.md	##	Next		
+file	docs/backend/symfony.md	seampact/symfony generates the contract's PHP code for Symfony.
+doc	docs/backend/symfony.md	#	Symfony		generate json
+doc	docs/backend/symfony.md	##	Set up		json
+doc	docs/backend/symfony.md	##	Write a handler		
+doc	docs/backend/symfony.md	###	Who is calling		
+doc	docs/backend/symfony.md	###	With Doctrine		
+doc	docs/backend/symfony.md	##	Wire it in		
+doc	docs/backend/symfony.md	###	Route names and URLs		
+doc	docs/backend/symfony.md	##	Write the hooks		
+doc	docs/backend/symfony.md	###	Use SecurityBundle		
+doc	docs/backend/symfony.md	##	Add your own rules		
+doc	docs/backend/symfony.md	##	Options		
+doc	docs/backend/symfony.md	###	Change a setting without generating again		
+doc	docs/backend/symfony.md	##	Paging		
+doc	docs/backend/symfony.md	##	Signed webhooks		
+doc	docs/backend/symfony.md	##	Validate your own objects		
+doc	docs/backend/symfony.md	##	Test your routes		
+doc	docs/backend/symfony.md	###	Debug locally		
+doc	docs/backend/symfony.md	##	Deploy		
+doc	docs/backend/symfony.md	###	The boot check		
+doc	docs/backend/symfony.md	##	Limits		generate
+doc	docs/backend/symfony.md	##	Next		

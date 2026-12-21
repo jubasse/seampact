@@ -46,9 +46,13 @@ pnpm install --frozen-lockfile
 pnpm gate
 ```
 
-It runs typecheck, lint, the format check and the tests, and fails on any error. `pnpm format` rewrites files to the expected style. `pnpm install` sets up two git hooks. Pre-commit refuses added lines that cite a maintainer decision id or point into the maintainers' git-ignored working folder, then formats and lints the staged files with biome; a file with unstaged changes is skipped, so stage whole files. Pre-push regenerates `docs/agents/cartography.md` and stops the push when it changed: commit it, then push again. A narrower run while you work is `pnpm vitest run <paths>`, `pnpm typecheck` and `pnpm lint` (which does not check format: `pnpm exec biome check <files>` does).
+It runs typecheck, lint, the format check and the tests, and fails on any error. `pnpm format` rewrites files to the expected style. `pnpm install` sets up two git hooks. Pre-commit refuses added lines that cite a maintainer decision id or point into the maintainers' git-ignored working folder, then formats and lints the staged files with biome (a file with unstaged changes is skipped, so stage whole files) and, when `agent-map` is installed, refreshes the agent map for the staged files. Post-commit unstages map files a partial commit left in the index. A narrower run while you work is `pnpm vitest run <paths>`, `pnpm typecheck` and `pnpm lint` (which does not check format: `pnpm exec biome check <files>` does).
 
-Two repository checks run in the `checklist` job, and you run them before a PR: `node scripts/checklist/cli.ts check` (the conformance checklist, its proofs and the workflows' job names) and `node scripts/cartography/cli.ts --check` (the generated map `docs/agents/cartography.md`; `--write` regenerates it). `node scripts/package-rules/cli.ts` checks the package manifests and READMEs.
+The `checklist` job runs `node scripts/checklist/cli.ts check` (the conformance checklist, its proofs and the workflows' job names); run it before a PR. `node scripts/package-rules/cli.ts` checks the package manifests and READMEs.
+
+### Agent map
+
+`.agents/` holds a generated map of the code that coding agents query (`.agents/query-map`); it is committed. Install `agent-map` once per machine so commits keep it current: `MISE_GITHUB_TOKEN=$(gh auth token) mise use -g github:jubasse/agent-tools@0.3.2` (the release is private). Without it commits still work, the map just goes stale: `agent-map refresh --all` rewrites it, and `agent-map refresh --check` says whether it is current.
 
 ## Conventions
 

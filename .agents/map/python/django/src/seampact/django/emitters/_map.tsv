@@ -1,0 +1,47 @@
+dir	python/django/src/seampact/django/emitters		The emitters of the modules every Django target writes pe...
+file	python/django/src/seampact/django/emitters/__init__.py	The emitters of the modules every Django target writes per api: the URLconf of the contract paths, the typed settings
+sym	python/django/src/seampact/django/emitters/__init__.py	__all__	variable	protected		
+file	python/django/src/seampact/django/emitters/boundary_module.py	The `django` module of one api: the declaration of its boundary middleware (ADR 0027 "The boundary middleware"),
+sym	python/django/src/seampact/django/emitters/boundary_module.py	BoundaryBase	class	public		The runtime class a generated boundary extends, and the alias of its module.
+sym	python/django/src/seampact/django/emitters/boundary_module.py	DJANGO_BOUNDARY_BASE	variable	public		
+sym	python/django/src/seampact/django/emitters/boundary_module.py	SETTINGS_MODULE	variable	public		
+sym	python/django/src/seampact/django/emitters/boundary_module.py	_DJANGO_RUNTIME	variable	protected		
+sym	python/django/src/seampact/django/emitters/boundary_module.py	_accepted_frameworks	function	protected	2	The matrix row's frameworks, each by its unit, with the entry's `allowUntested` units and the tested minors.
+sym	python/django/src/seampact/django/emitters/boundary_module.py	_framework_routes	function	protected	2	
+sym	python/django/src/seampact/django/emitters/boundary_module.py	_handler_resources	function	protected	2	Each handler resource's settings key and the operations it serves, so a missing factory names them.
+sym	python/django/src/seampact/django/emitters/boundary_module.py	_model_framework	function	protected	2	
+sym	python/django/src/seampact/django/emitters/boundary_module.py	_tuple_attribute	function	protected	3	
+sym	python/django/src/seampact/django/emitters/boundary_module.py	boundary_module	function	public		
+file	python/django/src/seampact/django/emitters/settings_module.py	The `settings` module of one api (ADR 0027 "Settings"): the typed shape of `settings.SEAMPACT["<api>"]`, whose
+sym	python/django/src/seampact/django/emitters/settings_module.py	SettingsKey	class	public		
+sym	python/django/src/seampact/django/emitters/settings_module.py	_DOTTED_PATHS_BY_NAME	variable	protected		
+sym	python/django/src/seampact/django/emitters/settings_module.py	_RESPONSES_MODES	variable	protected		
+sym	python/django/src/seampact/django/emitters/settings_module.py	_SHARED_KEYS	variable	protected		
+sym	python/django/src/seampact/django/emitters/settings_module.py	settings_module	function	public		`handler_owners` are the attribute names of the api's handler groups, one factory each.
+file	python/django/src/seampact/django/emitters/target_options.py	The options and artefact switches every Django target reads (ADR 0026 "Options and registration", ADR 0027 "Options
+sym	python/django/src/seampact/django/emitters/target_options.py	BootCheck	class	public		The boot check, on unless `bootCheck: false`; its framework-route and hook parts each turned off alone.
+sym	python/django/src/seampact/django/emitters/target_options.py	DjangoTargetOptions	class	public		
+sym	python/django/src/seampact/django/emitters/target_options.py	OptionReader	class	public	3	Reads one option of an entry, refusing by name a value outside its set.
+sym	python/django/src/seampact/django/emitters/target_options.py	_ACCESS_HOOKS	variable	protected		
+sym	python/django/src/seampact/django/emitters/target_options.py	_BOOT_CHECK	variable	protected		
+sym	python/django/src/seampact/django/emitters/target_options.py	_BOOT_CHECK_PARTS	variable	protected		
+sym	python/django/src/seampact/django/emitters/target_options.py	_HANDLERS	variable	protected		
+sym	python/django/src/seampact/django/emitters/target_options.py	_INDENT	variable	protected		
+sym	python/django/src/seampact/django/emitters/target_options.py	_INDENT_SPACES	variable	protected		
+sym	python/django/src/seampact/django/emitters/target_options.py	_LAYOUT	variable	protected		
+sym	python/django/src/seampact/django/emitters/target_options.py	_NAMING_KEYS	variable	protected		
+sym	python/django/src/seampact/django/emitters/target_options.py	_PER_RESOURCE	variable	protected		
+sym	python/django/src/seampact/django/emitters/target_options.py	_ROUTE_HELPERS	variable	protected		
+sym	python/django/src/seampact/django/emitters/target_options.py	_SHARED_OPTIONS	variable	protected		
+sym	python/django/src/seampact/django/emitters/target_options.py	_artefacts	function	protected	2	
+sym	python/django/src/seampact/django/emitters/target_options.py	_at	function	protected	4	
+sym	python/django/src/seampact/django/emitters/target_options.py	_boot_check	function	protected	2	
+sym	python/django/src/seampact/django/emitters/target_options.py	_is_switch	function	protected	2	
+sym	python/django/src/seampact/django/emitters/target_options.py	_shown	function	protected	6	
+sym	python/django/src/seampact/django/emitters/target_options.py	django_target_options	function	public		
+file	python/django/src/seampact/django/emitters/urls_module.py	The URLconf of one api (ADR 0027 "Routes"): one `path()` entry per contract path, which the app includes at `""`
+sym	python/django/src/seampact/django/emitters/urls_module.py	ContractPath	class	public		A contract path and the route entries of the operations it serves, in the api's operation order.
+sym	python/django/src/seampact/django/emitters/urls_module.py	PATH_ARGUMENT_PREFIX	variable	public		The prefix of each converter name: the view receives the value of parameter attribute `a` as `path_a`.
+sym	python/django/src/seampact/django/emitters/urls_module.py	contract_paths	function	public		The api's paths in route order, each with its operations in `operation_order`.
+sym	python/django/src/seampact/django/emitters/urls_module.py	routes_named_by_path	function	public		Each operation's route under the name the URLconf registers for its path, for `<Api>RouteNames`.
+sym	python/django/src/seampact/django/emitters/urls_module.py	urls_module	function	public		`view_of` imports the target's views module into the URLconf and returns the view expression of a path.

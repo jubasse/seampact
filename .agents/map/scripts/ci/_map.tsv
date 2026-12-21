@@ -1,0 +1,23 @@
+dir	scripts/ci		
+file	scripts/ci/README.md	
+doc	scripts/ci/README.md	#	CI helpers: the matrix row reader, the merge group pull request reader of `ci-watch`, and the tests of the shared GitHub Actions (change ...		
+file	scripts/ci/matrix-rows.ts	
+sym	scripts/ci/matrix-rows.ts	MatrixRow	alias	export		
+sym	scripts/ci/matrix-rows.ts	MatrixValue	alias	export		
+sym	scripts/ci/matrix-rows.ts	WORKFLOWS_DIRECTORY	constant	export		
+sym	scripts/ci/matrix-rows.ts	WorkflowConcurrency	interface	export		
+sym	scripts/ci/matrix-rows.ts	WorkflowDocument	interface	export		
+sym	scripts/ci/matrix-rows.ts	WorkflowJob	interface	export		
+sym	scripts/ci/matrix-rows.ts	WorkflowMatrix	alias	export		The `include` and `exclude` lists, and one list of values per axis.
+sym	scripts/ci/matrix-rows.ts	WorkflowStep	interface	export		
+sym	scripts/ci/matrix-rows.ts	axesProduct	function	private		
+sym	scripts/ci/matrix-rows.ts	axisValues	function	private		
+sym	scripts/ci/matrix-rows.ts	isMatrixRow	function	private		
+sym	scripts/ci/matrix-rows.ts	isMatrixValue	function	private		
+sym	scripts/ci/matrix-rows.ts	matchesEveryKey	function	private		
+sym	scripts/ci/matrix-rows.ts	matrixRows	function	export		The rows GitHub expands a matrix to: the product of the axes without the excluded rows, then each include entry added to every row whose ...
+sym	scripts/ci/matrix-rows.ts	readWorkflow	function	export		
+sym	scripts/ci/matrix-rows.ts	rowLabel	function	export		One row as `key=value` pairs in key order, so rows compare as strings.
+sym	scripts/ci/matrix-rows.ts	rowList	function	private		
+sym	scripts/ci/matrix-rows.ts	workflowFiles	function	export		
+file	scripts/ci/queue-pull-request.sh	Prints the number of the pull request a merge group tests, from the group's branch, `gh-readonly-queue/<base>/pr-<number>-<head sha>`: th...

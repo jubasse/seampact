@@ -1,0 +1,219 @@
+dir	packages/core/codegen-core/src		The API the code generators are written against: target d...
+sub	packages/core/codegen-core/src/fetch-client	The fetch client's reading of the contract (ADR 0021): th...
+sub	packages/core/codegen-core/src/front-queries	The framework-neutral query plan the front targets render...
+sub	packages/core/codegen-core/src/node-server	The shared server boundary every Node and Web-standard se...
+sub	packages/core/codegen-core/src/validators	The validator-neutral half of every validators target: th...
+file	packages/core/codegen-core/src/api-index.ts	
+sym	packages/core/codegen-core/src/api-index.ts	INDEX_FILE	constant	private		
+sym	packages/core/codegen-core/src/api-index.ts	IndexedModule	alias	export		A module the api index re-exports: all of it flat, all of it under a namespace, or a listed set of names.
+sym	packages/core/codegen-core/src/api-index.ts	apiIndexSource	function	export		The source of an api's `index.ts`.
+sym	packages/core/codegen-core/src/api-index.ts	indexLine	function	private	2	
+file	packages/core/codegen-core/src/client-filled-headers.ts	
+sym	packages/core/codegen-core/src/client-filled-headers.ts	ClientFilledHeaders	interface	export		The headers the client fills for one operation, and whether its method needs a timeout from the caller.
+sym	packages/core/codegen-core/src/client-filled-headers.ts	clientFilledHeadersOf	function	export		
+file	packages/core/codegen-core/src/code-unit-order.ts	Code-unit order, never a locale's (ADR 0015 "Generate is pure").
+sym	packages/core/codegen-core/src/code-unit-order.ts	compareCodeUnits	function	export		Code-unit order, never a locale's (ADR 0015 "Generate is pure").
+file	packages/core/codegen-core/src/define-target.ts	
+sym	packages/core/codegen-core/src/define-target.ts	artefactDeclarationProblems	function	private	2	
+sym	packages/core/codegen-core/src/define-target.ts	assertArtefactDeclarations	function	private	2	Ids an app config can switch, unique, each need a declared artefact other than itself, and no artefact on by default that needs one off b...
+sym	packages/core/codegen-core/src/define-target.ts	defineTarget	function	export		Wraps a target's pure generate into the target the CLI calls.
+sym	packages/core/codegen-core/src/define-target.ts	isDeclaredArtefactSet	function	private	2	
+sym	packages/core/codegen-core/src/define-target.ts	refuseUndeclaredArtefacts	function	private	2	
+file	packages/core/codegen-core/src/descriptors.ts	
+sym	packages/core/codegen-core/src/descriptors.ts	ClientDescriptor	interface	export		What a client target provides: the generated client's public exports, the way it hands back errors, and the method of each operation, so ...
+sym	packages/core/codegen-core/src/descriptors.ts	ClientErrorStyle	alias	export		How a client hands back a declared error or an unexpected answer: as a result the caller checks, or thrown as its `ContractError`.
+sym	packages/core/codegen-core/src/descriptors.ts	ClientExports	interface	export	2	
+sym	packages/core/codegen-core/src/descriptors.ts	ClientOperationExports	interface	export	2	
+sym	packages/core/codegen-core/src/descriptors.ts	Descriptor	alias	export		
+sym	packages/core/codegen-core/src/descriptors.ts	DescriptorByKind	alias	export	2	
+sym	packages/core/codegen-core/src/descriptors.ts	DescriptorByKind	interface	export		The one list of link kinds: each kind, its descriptor, and through it its styles.
+sym	packages/core/codegen-core/src/descriptors.ts	DescriptorSet	alias	export		What the CLI receives from any provider, keyed by kind.
+sym	packages/core/codegen-core/src/descriptors.ts	ExportRef	interface	export		A generated export a descriptor points at.
+sym	packages/core/codegen-core/src/descriptors.ts	LinkKind	alias	export		
+sym	packages/core/codegen-core/src/descriptors.ts	LinkStyle	alias	export		
+sym	packages/core/codegen-core/src/descriptors.ts	OperationTypeExports	interface	export	2	
+sym	packages/core/codegen-core/src/descriptors.ts	OperationValidatorExports	interface	export	2	
+sym	packages/core/codegen-core/src/descriptors.ts	ProvidedDescriptors	alias	export		What a provider's `describe` returns: one descriptor per kind it provides.
+sym	packages/core/codegen-core/src/descriptors.ts	SchemaDirection	alias	export		The directions a schema entry carries an export for.
+sym	packages/core/codegen-core/src/descriptors.ts	SchemaExports	alias	export		One export per direction the schema is used in (its `directions` in the IR).
+sym	packages/core/codegen-core/src/descriptors.ts	TypesDescriptor	interface	export		What the types target provides: each export is a TypeScript type, so a target never re-emits another's types.
+sym	packages/core/codegen-core/src/descriptors.ts	ValidatorsDescriptor	interface	export		What a validator target provides (ADR 0009 "The provider seam").
+file	packages/core/codegen-core/src/file-presence.ts	
+sym	packages/core/codegen-core/src/file-presence.ts	isMissingFileError	function	private	3	
+sym	packages/core/codegen-core/src/file-presence.ts	lstatIfPresent	function	export		The entry itself, never what a symbolic link points at, or undefined when nothing is there.
+sym	packages/core/codegen-core/src/file-presence.ts	readFileIfPresent	function	export		Reads a file, or undefined when it does not exist; any other error is thrown.
+file	packages/core/codegen-core/src/finish-files.ts	
+sym	packages/core/codegen-core/src/finish-files.ts	FILE_KIND_BY_EXTENSION	constant	private		
+sym	packages/core/codegen-core/src/finish-files.ts	FileKind	interface	private		
+sym	packages/core/codegen-core/src/finish-files.ts	HeaderSource	interface	export		
+sym	packages/core/codegen-core/src/finish-files.ts	fileKindOf	function	private	2	
+sym	packages/core/codegen-core/src/finish-files.ts	finishFile	function	private	2	
+sym	packages/core/codegen-core/src/finish-files.ts	finishFiles	function	export		Adds the header and formats each file with the target's own Prettier `format`, its defaults and the parser its extension selects.
+sym	packages/core/codegen-core/src/finish-files.ts	generatedHeader	function	export		The one line every generated file with comment syntax starts with (ADR 0015 "The generated header").
+file	packages/core/codegen-core/src/framework-route-check.ts	The framework-route boot check of a server target entry (ADR 0012 "The boot check", ADR 0011 "The app config"): the routes outside the co...
+sym	packages/core/codegen-core/src/framework-route-check.ts	DEFAULT_FRAMEWORK_ROUTE_CHECK	constant	export		The check of an entry that writes neither key: on, with nothing allow-listed, over the contract's base paths.
+sym	packages/core/codegen-core/src/framework-route-check.ts	DEFAULT_HOOK_BOOT_CHECK	constant	export		
+sym	packages/core/codegen-core/src/framework-route-check.ts	FrameworkRouteAllowance	interface	export		One `frameworkRoutes` entry: a path or a pattern (`*` one segment, `**` any number, a `*` inside a segment any characters but `/`), an op...
+sym	packages/core/codegen-core/src/framework-route-check.ts	FrameworkRouteCheck	alias	export		The check as the target entry asks it: on with its allow-list, or off (`artefacts.bootCheck.frameworkRoutes`).
+sym	packages/core/codegen-core/src/framework-route-check.ts	FrameworkRouteScope	alias	export		Which app routes the check reads: `contract` those that can serve a path under one of the contract's (mounted) base paths, `strict` every...
+sym	packages/core/codegen-core/src/framework-route-check.ts	HookBootCheck	alias	export		How the boot check treats a hook the contract needs and the app did not register (`artefacts.bootCheck.hooks`): `error` refuses to boot, ...
+sym	packages/core/codegen-core/src/framework-route-check.ts	NO_MOUNT	constant	export		The mount of an entry that writes none: every contract route at its contract path.
+sym	packages/core/codegen-core/src/framework-route-check.ts	TunableBootCheck	alias	export		The boot checks a target generates that an app config entry may tune; a server target declares them.
+file	packages/core/codegen-core/src/generate-warning.ts	
+sym	packages/core/codegen-core/src/generate-warning.ts	GenerateWarning	interface	export		A form a target generates around but leaves to the developer's code: generation goes on, and the warning names the form, where it is and ...
+sym	packages/core/codegen-core/src/generate-warning.ts	warnLeftToHandler	function	export		A form the boundary leaves to the handler, or validates without enforcing.
+file	packages/core/codegen-core/src/generated-paths.ts	
+sym	packages/core/codegen-core/src/generated-paths.ts	CASE_AWARE_FIX	constant	private	2	
+sym	packages/core/codegen-core/src/generated-paths.ts	MANIFEST_FILE_NAME	constant	export		The writer's own file in each target's output directory; no target may generate it.
+sym	packages/core/codegen-core/src/generated-paths.ts	SeenPaths	interface	private		The paths seen so far, by exact spelling and by case-folded key.
+sym	packages/core/codegen-core/src/generated-paths.ts	caseFolded	function	export		The key two paths share on a case-insensitive file system.
+sym	packages/core/codegen-core/src/generated-paths.ts	checkGeneratedPaths	function	export		Refuses each unsafe, duplicate or reserved path, else returns the files in code-unit order of path.
+sym	packages/core/codegen-core/src/generated-paths.ts	directoryPrefixes	function	private		Each directory of the path, from the outermost: `a/b/c.ts` has `a` and `a/b`.
+sym	packages/core/codegen-core/src/generated-paths.ts	directoryRefusalReason	function	private	2	
+sym	packages/core/codegen-core/src/generated-paths.ts	manifestRefusalReason	function	private	2	
+sym	packages/core/codegen-core/src/generated-paths.ts	pathRefusalReason	function	private	2	
+sym	packages/core/codegen-core/src/generated-paths.ts	rememberPath	function	private	2	
+sym	packages/core/codegen-core/src/generated-paths.ts	unsafePathReason	function	export		Why a path is not a relative POSIX path that stays inside the output directory, or undefined when it is.
+file	packages/core/codegen-core/src/import-specifier.ts	
+sym	packages/core/codegen-core/src/import-specifier.ts	DEFAULT_IMPORT_SPECIFIER_STYLE	constant	export		
+sym	packages/core/codegen-core/src/import-specifier.ts	ImportSpecifierStyle	alias	export		How a generated relative import names its module: `js` with the suffix that resolves under NodeNext, bundler and CommonJS resolution alik...
+sym	packages/core/codegen-core/src/import-specifier.ts	MODULE_SUFFIXES	constant	private		
+sym	packages/core/codegen-core/src/import-specifier.ts	PACKAGE_MODULE_SUFFIX	constant	private		A package subpath resolves through the package's own exports, whatever the style.
+sym	packages/core/codegen-core/src/import-specifier.ts	importSpecifier	function	export		The specifier a file at `fromFile` (relative to the consumer's output root) imports `exportRef` with: a POSIX relative path to the provid...
+sym	packages/core/codegen-core/src/import-specifier.ts	relativeModuleSpecifier	function	export	2	The POSIX relative specifier a file at `fromFile` imports the module `toModule` with, both relative to one root.
+file	packages/core/codegen-core/src/index.ts	The API the code generators are written against: target definitions, link descriptors, refusals, and the steps around a target's generate...
+file	packages/core/codegen-core/src/ir-location.ts	
+sym	packages/core/codegen-core/src/ir-location.ts	IrLocation	interface	export		Where a generated form comes from in the IR: a JSON Pointer, and the operation it belongs to, if any.
+sym	packages/core/codegen-core/src/ir-location.ts	below	function	export	3	The location of a member below `location`, each segment escaped as a JSON Pointer token (RFC 6901).
+sym	packages/core/codegen-core/src/ir-location.ts	operationLocation	function	export		
+sym	packages/core/codegen-core/src/ir-location.ts	schemaLocation	function	export		
+file	packages/core/codegen-core/src/ir-support-refusal.ts	
+sym	packages/core/codegen-core/src/ir-support-refusal.ts	fixFor	function	private	2	
+sym	packages/core/codegen-core/src/ir-support-refusal.ts	refuseUnsupportedIr	function	export		Runs spec's IR support check for a target and names, beyond it, the target package to update with the IR's value and the expected one (AD...
+sym	packages/core/codegen-core/src/ir-support-refusal.ts	toRefusal	function	private	2	
+file	packages/core/codegen-core/src/link-check.ts	
+sym	packages/core/codegen-core/src/link-check.ts	linkCheckByKind	constant	private	2	One check per kind, so a new kind cannot be left unchecked.
+sym	packages/core/codegen-core/src/link-check.ts	listOf	function	private	2	
+sym	packages/core/codegen-core/src/link-check.ts	meetsEveryNeed	function	export		True when every consumed kind has a link the link check accepts.
+sym	packages/core/codegen-core/src/link-check.ts	noLinkAlternative	function	private	2	
+sym	packages/core/codegen-core/src/link-check.ts	providerList	function	private	2	The first-party packages of every accepted style, read from the compatibility matrix, such as "`@seampact/codegen-zod` or `@seampact/code...
+sym	packages/core/codegen-core/src/link-check.ts	refuseUnmetLink	function	private	4	
+sym	packages/core/codegen-core/src/link-check.ts	refuseUnmetLinks	function	export		One refusal per consumed kind whose link is missing (unless the kind is optional), of another kind or of a style the target does not read...
+file	packages/core/codegen-core/src/links.ts	
+sym	packages/core/codegen-core/src/links.ts	Link	interface	export		
+sym	packages/core/codegen-core/src/links.ts	LinkLocation	alias	export		Where the provider's output root is, seen from the consumer (ADR 0009, ADR 0011): a POSIX path relative to the consumer's output root, or...
+sym	packages/core/codegen-core/src/links.ts	LinkNeeds	alias	export		A consumer's needs, keyed by kind so a consumed kind cannot be left out: one link per kind, in one of these styles.
+sym	packages/core/codegen-core/src/links.ts	LinkOffers	alias	export		What a provider offers, keyed by kind: one descriptor per kind, in this style.
+sym	packages/core/codegen-core/src/links.ts	LinkSet	alias	export		The links the CLI passes, keyed by kind as the app config's `link` is; the link check refuses a missing one.
+sym	packages/core/codegen-core/src/links.ts	Links	alias	export		The links a target's own generate receives: one per kind it consumes, present since the link check passed, except the kinds it marks opti...
+sym	packages/core/codegen-core/src/links.ts	OptionalNeed	interface	export		What a target generates itself when an optional link is not given, such as `ajv`, named in the refusal of a link of a style the target do...
+file	packages/core/codegen-core/src/located-refusals.ts	
+sym	packages/core/codegen-core/src/located-refusals.ts	pointAt	function	private	3	
+sym	packages/core/codegen-core/src/located-refusals.ts	refuseInconsistentIr	function	export		An IR that breaks a rule the compiler guarantees, such as a reference to a missing schema.
+sym	packages/core/codegen-core/src/located-refusals.ts	refuseNotGeneratedYet	function	export		A form of the IR this target knows but does not generate yet (A47): the code names the form, the message the operation, `member` the IR m...
+sym	packages/core/codegen-core/src/located-refusals.ts	refuseUnknownValueAt	function	export		An IR member this target must act on, holding an open-enum value it does not know (ADR 0005 section 3).
+sym	packages/core/codegen-core/src/located-refusals.ts	where	function	private	2	
+file	packages/core/codegen-core/src/manifest.ts	
+sym	packages/core/codegen-core/src/manifest.ts	ManifestEntry	interface	export		What the writer keeps in a target's output directory (ADR 0015 "Writing files"): the target that owns the directory, and each file it gen...
+sym	packages/core/codegen-core/src/manifest.ts	ManifestRead	alias	export		
+sym	packages/core/codegen-core/src/manifest.ts	SHA256_HEX	constant	private		
+sym	packages/core/codegen-core/src/manifest.ts	entriesOf	function	private	2	
+sym	packages/core/codegen-core/src/manifest.ts	invalidEntryReason	function	private	2	
+sym	packages/core/codegen-core/src/manifest.ts	isEntryShape	function	private	2	
+sym	packages/core/codegen-core/src/manifest.ts	readManifest	function	export		Reads the manifest of `rootDir`; a missing one is an empty manifest without an owner (a first run).
+sym	packages/core/codegen-core/src/manifest.ts	serializeManifest	function	export		
+file	packages/core/codegen-core/src/mounted-base-paths.ts	
+sym	packages/core/codegen-core/src/mounted-base-paths.ts	mountedBasePaths	function	export		The api's mounted base paths, in surface order, each once; an api without a prefix or mount gives `""`.
+file	packages/core/codegen-core/src/native-docs-document.ts	A JSON value, as the parsed OpenAPI document of an api is passed to a target.
+sym	packages/core/codegen-core/src/native-docs-document.ts	NativeDocsDocument	interface	export		The seampact OpenAPI document of an api, parsed, that a target turns into its framework's own documentation metadata (ADR 0009 "Artefacts...
+sym	packages/core/codegen-core/src/native-docs-document.ts	NativeDocsJson	alias	export		A JSON value, as the parsed OpenAPI document of an api is passed to a target.
+sym	packages/core/codegen-core/src/native-docs-document.ts	NativeDocsJsonObject	interface	export	2	
+file	packages/core/codegen-core/src/no-options.ts	
+sym	packages/core/codegen-core/src/no-options.ts	NoOptions	alias	export		The options of a target that takes none yet: naming and style options wait (A47).
+sym	packages/core/codegen-core/src/no-options.ts	describeValue	function	private	2	
+sym	packages/core/codegen-core/src/no-options.ts	parseNoOptions	function	export		Accepts `{}` only; each key is refused by name.
+sym	packages/core/codegen-core/src/no-options.ts	refuseUnknownOption	function	private	2	
+file	packages/core/codegen-core/src/not-generated-fixes.ts	The fix and the troubleshooting section of each form a Node target refuses as not generated yet, so that every refusal says what to chang...
+sym	packages/core/codegen-core/src/not-generated-fixes.ts	GENERATE_TROUBLESHOOTING_SECTIONS	constant	export		The sections of the generate troubleshooting page that hold the Node targets' refusals, by heading anchor.
+sym	packages/core/codegen-core/src/not-generated-fixes.ts	GENERATE_TROUBLESHOOTING_URL	constant	export		The troubleshooting pages of the refusals `generate` prints.
+sym	packages/core/codegen-core/src/not-generated-fixes.ts	GenerateTroubleshootingSection	alias	export		
+sym	packages/core/codegen-core/src/not-generated-fixes.ts	LINK_TROUBLESHOOTING_URL	constant	export		
+sym	packages/core/codegen-core/src/not-generated-fixes.ts	NOT_GENERATED_FIXES	constant	export		
+sym	packages/core/codegen-core/src/not-generated-fixes.ts	NotGeneratedFix	interface	export		
+sym	packages/core/codegen-core/src/not-generated-fixes.ts	NotGeneratedForm	alias	export		
+sym	packages/core/codegen-core/src/not-generated-fixes.ts	TROUBLESHOOTING_URL	constant	private		
+sym	packages/core/codegen-core/src/not-generated-fixes.ts	clients	constant	private	2	
+sym	packages/core/codegen-core/src/not-generated-fixes.ts	everyNodeTarget	constant	private	2	
+sym	packages/core/codegen-core/src/not-generated-fixes.ts	everyServer	constant	private	2	
+sym	packages/core/codegen-core/src/not-generated-fixes.ts	nodeServers	constant	private	2	
+sym	packages/core/codegen-core/src/not-generated-fixes.ts	openapiDocuments	constant	private	2	
+sym	packages/core/codegen-core/src/not-generated-fixes.ts	troubleshootingUrl	function	export		The URL of the troubleshooting section that holds the form's row.
+file	packages/core/codegen-core/src/not-generated-forms.ts	
+sym	packages/core/codegen-core/src/not-generated-forms.ts	NOT_GENERATED_SHAPES	constant	private		A file download and a redirect bypass the format (ADR 0004 section 8); no generated code answers either yet.
+sym	packages/core/codegen-core/src/not-generated-forms.ts	refuseBracketsQueryList	function	export		The refusal of a query list sent as `name[]`, at the query param's wire.
+sym	packages/core/codegen-core/src/not-generated-forms.ts	refuseResponseShape	function	export		The refusal of a response shape the target does not serve: by name when known, else as an unknown value.
+file	packages/core/codegen-core/src/planned-names.ts	
+sym	packages/core/codegen-core/src/planned-names.ts	ExportNames	class	export		The names one module exports; a second export of one name is refused, naming both members.
+sym	packages/core/codegen-core/src/planned-names.ts	ExportNames.claim	method	public		
+sym	packages/core/codegen-core/src/planned-names.ts	ExportNames.constructor	method	public		
+sym	packages/core/codegen-core/src/planned-names.ts	declaredTypeIdentifier	function	export		The TypeScript type name of a declared name (ADR 0007); an unknown role is refused and gives an empty name.
+sym	packages/core/codegen-core/src/planned-names.ts	requireName	function	export		A planned name; the layout holds every id of the IR it was planned from.
+sym	packages/core/codegen-core/src/planned-names.ts	typeScriptIdentifier	function	export	2	The TypeScript identifier of a derived type name.
+file	packages/core/codegen-core/src/property-key.ts	
+sym	packages/core/codegen-core/src/property-key.ts	IDENTIFIER_NAME	constant	private		
+sym	packages/core/codegen-core/src/property-key.ts	propertyKey	function	export		A wire name as an object key: bare when it is an identifier name, quoted otherwise, and computed for `__proto__`, which as a plain key wo...
+file	packages/core/codegen-core/src/query-list-wire.ts	
+sym	packages/core/codegen-core/src/query-list-wire.ts	queryListWireOf	function	export		An exploded list is the default `repeat` form (`tag=a&tag=b`); an unexploded one is the `comma` form (`tag=a,b`).
+file	packages/core/codegen-core/src/refusal.ts	
+sym	packages/core/codegen-core/src/refusal.ts	Refusal	interface	export		Why a target produces no file, with the fix (lesson 2: refuse, never weaken a check).
+sym	packages/core/codegen-core/src/refusal.ts	Refused	interface	export		
+sym	packages/core/codegen-core/src/refusal.ts	refused	function	export	2	
+sym	packages/core/codegen-core/src/refusal.ts	withoutRepeats	function	export		A form shared by several operations, such as an error code's params, is refused once.
+file	packages/core/codegen-core/src/target.ts	
+sym	packages/core/codegen-core/src/target.ts	AnyTargetMetadata	interface	export		The metadata of any target, as the CLI reads it: each kind is present when the target consumes or provides it.
+sym	packages/core/codegen-core/src/target.ts	ArtefactDeclaration	interface	export		One artefact a target can emit, whether it is emitted when the app config does not switch it, and the artefacts it cannot be emitted with...
+sym	packages/core/codegen-core/src/target.ts	DescribeMember	alias	private		A provider must describe what it provides; a target that provides nothing has no `describe`.
+sym	packages/core/codegen-core/src/target.ts	DescribeOutcome	alias	export		
+sym	packages/core/codegen-core/src/target.ts	FormatterParser	alias	export		The Prettier parsers a target formats its files with (ADR 0015).
+sym	packages/core/codegen-core/src/target.ts	GenerateInput	interface	export		
+sym	packages/core/codegen-core/src/target.ts	GenerateOutcome	alias	export		`warnings` name the forms the files leave to the developer's code (`GenerateWarning`).
+sym	packages/core/codegen-core/src/target.ts	GenerateRequest	interface	export		What the CLI passes to any target: raw options, re-parsed by the target, and the links the link check passed.
+sym	packages/core/codegen-core/src/target.ts	GeneratedFile	interface	export		One file a target writes.
+sym	packages/core/codegen-core/src/target.ts	ParseOptionsOutcome	alias	export		
+sym	packages/core/codegen-core/src/target.ts	SourceFormat	alias	export		Prettier's `format`, passed by the target so that each target pins its own Prettier version (ADR 0015).
+sym	packages/core/codegen-core/src/target.ts	TARGET_ROLES	constant	export		What a target generates for an app: a server serves the contract's routes, a client calls them, a provider gives other targets descriptor...
+sym	packages/core/codegen-core/src/target.ts	Target	interface	export		The target as the CLI sees it, whatever its options, artefacts and links.
+sym	packages/core/codegen-core/src/target.ts	Target.describe	method	public	4	
+sym	packages/core/codegen-core/src/target.ts	Target.generate	method	public	3	
+sym	packages/core/codegen-core/src/target.ts	Target.parseOptions	method	public	2	
+sym	packages/core/codegen-core/src/target.ts	TargetDefinitionBase	interface	private		
+sym	packages/core/codegen-core/src/target.ts	TargetDefinitionBase.generate	method	public	2	
+sym	packages/core/codegen-core/src/target.ts	TargetDefinitionBase.parseOptions	method	public		
+sym	packages/core/codegen-core/src/target.ts	TargetMetadata	interface	export		What the CLI reads before it calls the target (ADR 0009): its package, its role, the IR it reads, its artefacts and links.
+sym	packages/core/codegen-core/src/target.ts	TargetRole	alias	export		
+file	packages/core/codegen-core/src/unknown-value.ts	
+sym	packages/core/codegen-core/src/unknown-value.ts	refuseUnknownValue	function	export		The refusal a target returns when it must act on an open-enum value it does not know (ADR 0005 section 3 item 2): it names the value, the...
+file	packages/core/codegen-core/src/writer.ts	
+sym	packages/core/codegen-core/src/writer.ts	BYTE_ORDER_MARK	constant	private		
+sym	packages/core/codegen-core/src/writer.ts	ExistingFileState	alias	private		
+sym	packages/core/codegen-core/src/writer.ts	HAND_EDIT_FIX	constant	private		
+sym	packages/core/codegen-core/src/writer.ts	HandEditPolicy	alias	export		What the writer does with a generated file that was edited by hand since it was written: refuse the whole write (the default), or write o...
+sym	packages/core/codegen-core/src/writer.ts	PlanWriteOptions	interface	export		
+sym	packages/core/codegen-core/src/writer.ts	PlanWriteOutcome	alias	export		
+sym	packages/core/codegen-core/src/writer.ts	PlannedFile	interface	private	2	
+sym	packages/core/codegen-core/src/writer.ts	PlannedWrite	interface	export		A write whose checks all passed, not yet done: what `commitGeneratedWrite` writes, keeps and removes.
+sym	packages/core/codegen-core/src/writer.ts	REFUSE_HAND_EDITS	constant	private		
+sym	packages/core/codegen-core/src/writer.ts	WriteOutcome	alias	export		
+sym	packages/core/codegen-core/src/writer.ts	WrittenFiles	interface	export		
+sym	packages/core/codegen-core/src/writer.ts	commitGeneratedWrite	function	export	3	Writes a planned write: the changed files, the removal of the stale ones, then the manifest.
+sym	packages/core/codegen-core/src/writer.ts	existingFileState	function	private	3	What is at `path` now: nothing, the file the manifest recorded, or something the writer must not touch.
+sym	packages/core/codegen-core/src/writer.ts	isOutside	function	private	2	
+sym	packages/core/codegen-core/src/writer.ts	leavesRoot	function	private	2	True when the deepest existing directory above `filePath` is, once symbolic links resolve, outside `rootDir`.
+sym	packages/core/codegen-core/src/writer.ts	manifestFileRefusal	function	private	2	The manifest is the writer's own file: a link or a directory in its place is never read or written through.
+sym	packages/core/codegen-core/src/writer.ts	planFile	function	private	2	
+sym	packages/core/codegen-core/src/writer.ts	planGeneratedWrite	function	export	2	Every check of `writeGeneratedFiles`, with nothing written, so a caller writing several directories checks them all before the first write.
+sym	packages/core/codegen-core/src/writer.ts	realpathOfMissing	function	private	2	The real path `directory` has or will have once created: its deepest existing ancestor's real path, then the rest of it, so planning a wr...
+sym	packages/core/codegen-core/src/writer.ts	refusedState	function	private	6	
+sym	packages/core/codegen-core/src/writer.ts	removeEmptyDirectories	function	private	2	
+sym	packages/core/codegen-core/src/writer.ts	sha256Of	function	private	3	
+sym	packages/core/codegen-core/src/writer.ts	writeGeneratedFiles	function	export		Writes a target's files into its output directory (ADR 0015 "Writing files"): UTF-8 without a byte-order mark, LF line endings and a fina...

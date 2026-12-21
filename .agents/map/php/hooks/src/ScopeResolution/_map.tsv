@@ -1,0 +1,7 @@
+dir	php/hooks/src/ScopeResolution		
+file	php/hooks/src/ScopeResolution/Denied.php	
+sym	php/hooks/src/ScopeResolution/Denied.php	Denied	class	public		The scope is not resolved; the code is one of the scope's declared codes.
+sym	php/hooks/src/ScopeResolution/Denied.php	Denied.__construct	method	public		
+file	php/hooks/src/ScopeResolution/Resolved.php	
+sym	php/hooks/src/ScopeResolution/Resolved.php	Resolved	class	public		The scope is resolved.
+sym	php/hooks/src/ScopeResolution/Resolved.php	Resolved.__construct	method	public		

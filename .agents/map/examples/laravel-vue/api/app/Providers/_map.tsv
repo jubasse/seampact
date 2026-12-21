@@ -1,0 +1,4 @@
+dir	examples/laravel-vue/api/app/Providers		
+file	examples/laravel-vue/api/app/Providers/NotesServiceProvider.php	
+sym	examples/laravel-vue/api/app/Providers/NotesServiceProvider.php	NotesServiceProvider	class	public		
+sym	examples/laravel-vue/api/app/Providers/NotesServiceProvider.php	NotesServiceProvider.register	method	public		

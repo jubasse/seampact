@@ -1,0 +1,3 @@
+dir	packages/packs/pack-api-platform	@seampact/pack-api-platform	Seampact convention pack for API Platform: JSON-LD items,...
+file	packages/packs/pack-api-platform/README.md	Seampact convention pack for API Platform: JSON-LD items, Hydra collections and the iri-reference format.
+doc	packages/packs/pack-api-platform/README.md	#	@seampact/pack-api-platform		pack-api-platform

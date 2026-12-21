@@ -1,0 +1,312 @@
+dir	packages/core/compiler/src/bundle		Contract bundles in the compiler (ADR 0011): the workspac...
+file	packages/core/compiler/src/bundle/build.ts	
+sym	packages/core/compiler/src/bundle/build.ts	BundleBuildOptions	interface	export		
+sym	packages/core/compiler/src/bundle/build.ts	BundleBuildResult	alias	export		
+sym	packages/core/compiler/src/bundle/build.ts	COMPILER	constant	private		
+sym	packages/core/compiler/src/bundle/build.ts	PACKAGE_MANIFEST	constant	private		
+sym	packages/core/compiler/src/bundle/build.ts	RecordingReader	interface	private		
+sym	packages/core/compiler/src/bundle/build.ts	RecordingReader.textOf	method	public		The text the load stage read for a file it lists, undefined when it read none.
+sym	packages/core/compiler/src/bundle/build.ts	buildBundle	function	export		The bundle of the workspace `options.entry` names, or every reason it cannot be made.
+sym	packages/core/compiler/src/bundle/build.ts	labelFailures	function	private	2	The manifest's names and versions are printable ASCII (`$defs/label`): refused here rather than written.
+sym	packages/core/compiler/src/bundle/build.ts	recordingReader	function	private	2	The reader the compilation uses, keeping each text it returns: the bundle carries the very text the IR was compiled from, never a second ...
+sym	packages/core/compiler/src/bundle/build.ts	textEncoder	constant	private		
+sym	packages/core/compiler/src/bundle/build.ts	workspaceImportsFailure	function	private	2	The bundle format has no place for the pinned bundles `workspace.imports` reads (ADR 0011), so a workspace declaring any is refused befor...
+file	packages/core/compiler/src/bundle/bundle.test-support.ts	
+sym	packages/core/compiler/src/bundle/bundle.test-support.ts	GOLDEN_REFERENCE	constant	export		
+sym	packages/core/compiler/src/bundle/bundle.test-support.ts	PACK_CONTRACT	constant	export		A one-api contract applying an npm pack, for a memory reader.
+sym	packages/core/compiler/src/bundle/bundle.test-support.ts	REFERENCE	constant	export		
+sym	packages/core/compiler/src/bundle/bundle.test-support.ts	REFERENCE_BUNDLE_APIS	constant	export		The reference contract's apis, sorted by name as a bundle lists them.
+sym	packages/core/compiler/src/bundle/bundle.test-support.ts	REFERENCE_CONTRACT	constant	export		
+sym	packages/core/compiler/src/bundle/bundle.test-support.ts	builtContents	function	export		The bundle of `options`, failing the test when it cannot be made.
+sym	packages/core/compiler/src/bundle/bundle.test-support.ts	referenceBuildOptions	function	export		
+sym	packages/core/compiler/src/bundle/bundle.test-support.ts	temporaryDirectories	constant	private		
+sym	packages/core/compiler/src/bundle/bundle.test-support.ts	temporaryDirectory	function	export		A new empty directory, removed after the test.
+file	packages/core/compiler/src/bundle/cache.ts	
+sym	packages/core/compiler/src/bundle/cache.ts	BUNDLES_DIRECTORY	constant	private		
+sym	packages/core/compiler/src/bundle/cache.ts	CACHE_DIRECTORY_VARIABLE	constant	export		
+sym	packages/core/compiler/src/bundle/cache.ts	CACHE_NAME	constant	private		
+sym	packages/core/compiler/src/bundle/cache.ts	Environment	alias	private		
+sym	packages/core/compiler/src/bundle/cache.ts	SHA256_INTEGRITY	constant	private		A SHA-256 digest as `sha256-` and its padded standard base64.
+sym	packages/core/compiler/src/bundle/cache.ts	TEMPORARY_PREFIX	constant	private		
+sym	packages/core/compiler/src/bundle/cache.ts	TEMPORARY_SUFFIX_BYTES	constant	private		
+sym	packages/core/compiler/src/bundle/cache.ts	bundleCacheDirectory	function	export		The cache root for `env` on `platform`.
+sym	packages/core/compiler/src/bundle/cache.ts	bundleCacheEntry	function	export		The entry directory of `integrity` under `cacheDirectory`, or undefined when the value is not a SHA-256 one.
+sym	packages/core/compiler/src/bundle/cache.ts	nonEmpty	function	private	4	An empty variable counts as unset, as the XDG base directory rules say.
+sym	packages/core/compiler/src/bundle/cache.ts	storeBundleCacheEntry	function	export		Copies the checked bundle at `directory` to `entry`; an entry another run wrote first is kept.
+file	packages/core/compiler/src/bundle/contents.ts	
+sym	packages/core/compiler/src/bundle/contents.ts	BundleContents	interface	export		
+sym	packages/core/compiler/src/bundle/contents.ts	BundleEntry	interface	export		
+sym	packages/core/compiler/src/bundle/contents.ts	bundleEntries	function	export	2	The manifest and every listed file, sorted by path in code-unit order.
+sym	packages/core/compiler/src/bundle/contents.ts	bundleManifestBytes	function	export		The manifest's bytes: byte-stable JSON (`docs/ir/10-byte-stable-serialisation.md`) as UTF-8.
+file	packages/core/compiler/src/bundle/fetch-failure.ts	
+sym	packages/core/compiler/src/bundle/fetch-failure.ts	BUNDLE_FETCH_FAILURE_CODES	constant	export		
+sym	packages/core/compiler/src/bundle/fetch-failure.ts	BundleFetchFailureCode	alias	export		
+sym	packages/core/compiler/src/bundle/fetch-failure.ts	BundleSourceFailure	interface	export		A failure of the fetch, of the archive reader or of the pinned-bundle check.
+sym	packages/core/compiler/src/bundle/fetch-failure.ts	bundleSourceText	function	export		The source as the config writes it, for messages.
+file	packages/core/compiler/src/bundle/fetch-git.ts	
+sym	packages/core/compiler/src/bundle/fetch-git.ts	DRIVE_PATH	constant	private		
+sym	packages/core/compiler/src/bundle/fetch-git.ts	FETCHED	constant	private		
+sym	packages/core/compiler/src/bundle/fetch-git.ts	FETCH_TIMEOUT_MILLISECONDS	constant	private		
+sym	packages/core/compiler/src/bundle/fetch-git.ts	FILES	constant	private		
+sym	packages/core/compiler/src/bundle/fetch-git.ts	GIT	constant	private		
+sym	packages/core/compiler/src/bundle/fetch-git.ts	GIT_OUTPUT_BYTES_MAX	constant	private		
+sym	packages/core/compiler/src/bundle/fetch-git.ts	GitFetch	alias	export		
+sym	packages/core/compiler/src/bundle/fetch-git.ts	GitRunner	interface	private		
+sym	packages/core/compiler/src/bundle/fetch-git.ts	GitRunner.run	method	public	5	Runs git on the temporary repository; `timeout` in milliseconds, none when absent.
+sym	packages/core/compiler/src/bundle/fetch-git.ts	LOCAL_PROTOCOL	constant	private		
+sym	packages/core/compiler/src/bundle/fetch-git.ts	NON_INTERACTIVE_SSH	constant	private		ssh would otherwise ask for a host key or a passphrase on the terminal, which `GIT_TERMINAL_PROMPT` does not cover.
+sym	packages/core/compiler/src/bundle/fetch-git.ts	REGULAR_FILE_MODES	constant	private		
+sym	packages/core/compiler/src/bundle/fetch-git.ts	REMOTE_PROTOCOLS	constant	private		
+sym	packages/core/compiler/src/bundle/fetch-git.ts	REPOSITORY	constant	private		
+sym	packages/core/compiler/src/bundle/fetch-git.ts	REPOSITORY_LOCATING_VARIABLES	constant	private		
+sym	packages/core/compiler/src/bundle/fetch-git.ts	SCP_LIKE	constant	private		`[user@]host:path`, git's scp-like ssh form: a colon before any slash, after a host longer than a drive letter.
+sym	packages/core/compiler/src/bundle/fetch-git.ts	SIZE_CHECK_MILLISECONDS	constant	private		
+sym	packages/core/compiler/src/bundle/fetch-git.ts	TEMPORARY_PREFIX	constant	private		
+sym	packages/core/compiler/src/bundle/fetch-git.ts	TOO_LARGE_REASON	constant	private		
+sym	packages/core/compiler/src/bundle/fetch-git.ts	TreeFile	interface	private		
+sym	packages/core/compiler/src/bundle/fetch-git.ts	URL_SCHEME	constant	private		
+sym	packages/core/compiler/src/bundle/fetch-git.ts	badDirectory	function	private	2	
+sym	packages/core/compiler/src/bundle/fetch-git.ts	badTag	function	private	2	
+sym	packages/core/compiler/src/bundle/fetch-git.ts	bundleDirectoryPrefix	function	private	3	`directory` as a tree path prefix (`""` for the root, else `a/b/`), or undefined when it is not a plain relative path.
+sym	packages/core/compiler/src/bundle/fetch-git.ts	directoryBytes	function	private	2	The bytes of the files below `directory`; a file that vanishes while git renames it counts as nothing.
+sym	packages/core/compiler/src/bundle/fetch-git.ts	fetchGitBundle	function	export		The bundle directory of the tag's tree, written into a new temporary directory; `remove` deletes it.
+sym	packages/core/compiler/src/bundle/fetch-git.ts	gitEnvironment	function	private	2	The user's environment, less every variable that would point git at another repository.
+sym	packages/core/compiler/src/bundle/fetch-git.ts	gitFailed	function	private	2	
+sym	packages/core/compiler/src/bundle/fetch-git.ts	gitFailureReason	function	private	2	
+sym	packages/core/compiler/src/bundle/fetch-git.ts	gitRunner	function	private	2	
+sym	packages/core/compiler/src/bundle/fetch-git.ts	gitSourceProblem	function	export		Why the source cannot be fetched before any git command runs: its URL, its tag, its directory.
+sym	packages/core/compiler/src/bundle/fetch-git.ts	isLocalRepository	function	private	2	
+sym	packages/core/compiler/src/bundle/fetch-git.ts	repositoryUrl	function	private	2	A local path as a `file:` URL, relative to the base directory; any other URL as written.
+sym	packages/core/compiler/src/bundle/fetch-git.ts	run	constant	private	2	
+sym	packages/core/compiler/src/bundle/fetch-git.ts	treeFiles	function	private	2	The listing's entries below `prefix`, each checked as the archive reader checks a tarball entry.
+sym	packages/core/compiler/src/bundle/fetch-git.ts	writeTree	function	private	2	Reads the tree below `prefix` and writes its files under `target`, or the failure refusing it.
+file	packages/core/compiler/src/bundle/fetch-package.ts	
+sym	packages/core/compiler/src/bundle/fetch-package.ts	NPM_PACKAGE_NAME	constant	private		An npm package name: a name with `..` or an absolute path would climb out of `node_modules`.
+sym	packages/core/compiler/src/bundle/fetch-package.ts	PACKAGE_MANIFEST	constant	private		
+sym	packages/core/compiler/src/bundle/fetch-package.ts	installedBundlePackage	function	export		The installed package's real directory, or the failure naming what is missing or which version is installed.
+sym	packages/core/compiler/src/bundle/fetch-package.ts	installedPackageDirectory	function	export	2	The real directory of the package `name` as Node finds it from `baseDirectory`, or undefined when none.
+sym	packages/core/compiler/src/bundle/fetch-package.ts	installedVersion	function	private	2	
+file	packages/core/compiler/src/bundle/fetch-release.ts	
+sym	packages/core/compiler/src/bundle/fetch-release.ts	DOWNLOAD_TIMEOUT_MILLISECONDS	constant	private		
+sym	packages/core/compiler/src/bundle/fetch-release.ts	Download	alias	private		
+sym	packages/core/compiler/src/bundle/fetch-release.ts	HTTPS_PROTOCOL	constant	private		
+sym	packages/core/compiler/src/bundle/fetch-release.ts	HTTP_OK	constant	private		
+sym	packages/core/compiler/src/bundle/fetch-release.ts	REDIRECTS_MAX	constant	private		
+sym	packages/core/compiler/src/bundle/fetch-release.ts	REDIRECT_STATUSES	constant	private		
+sym	packages/core/compiler/src/bundle/fetch-release.ts	RELEASE_FIX	constant	private		
+sym	packages/core/compiler/src/bundle/fetch-release.ts	download	function	private	3	
+sym	packages/core/compiler/src/bundle/fetch-release.ts	downloadReleaseTarball	function	export		The tarball bytes the source's URL serves, or why they could not be fetched.
+sym	packages/core/compiler/src/bundle/fetch-release.ts	httpsUrl	function	private	3	
+sym	packages/core/compiler/src/bundle/fetch-release.ts	notHttpsUrl	function	private	3	
+sym	packages/core/compiler/src/bundle/fetch-release.ts	redirected	function	private	2	
+sym	packages/core/compiler/src/bundle/fetch-release.ts	releaseFailed	function	private	6	
+sym	packages/core/compiler/src/bundle/fetch-release.ts	releaseSourceProblem	function	export		Why the source's URL cannot be downloaded from, before any request or cache read.
+sym	packages/core/compiler/src/bundle/fetch-release.ts	tooLarge	function	private	2	
+file	packages/core/compiler/src/bundle/fetch.ts	
+sym	packages/core/compiler/src/bundle/fetch.ts	BundleFetchOptions	interface	export		
+sym	packages/core/compiler/src/bundle/fetch.ts	BundleFetchResult	alias	export		
+sym	packages/core/compiler/src/bundle/fetch.ts	Fetched	alias	private		
+sym	packages/core/compiler/src/bundle/fetch.ts	IR_CHECK_CODE_PREFIX	constant	private		The codes of the pinned-bundle check's step 3 (`bundle.ir-version`, `bundle.ir-revision`...).
+sym	packages/core/compiler/src/bundle/fetch.ts	fetchBundle	function	export		Fetches the bundle `source` names and checks it against its `integrity`.
+sym	packages/core/compiler/src/bundle/fetch.ts	fetchRelease	function	private	2	
+sym	packages/core/compiler/src/bundle/fetch.ts	firstFailure	function	private	2	The archive reader refuses a tarball on its first problem.
+sym	packages/core/compiler/src/bundle/fetch.ts	mavenJvmOnly	function	private	2	A Maven artefact is resolved through a JVM build's own repositories (ADR 0010), which the Node CLI has not.
+sym	packages/core/compiler/src/bundle/fetch.ts	readCacheEntry	function	private	2	A cache entry is checked again on every read; one whose files fail (steps 1-2) names itself, since only removing it heals it.
+file	packages/core/compiler/src/bundle/imports.ts	
+sym	packages/core/compiler/src/bundle/imports.ts	DeclaredImport	interface	private		
+sym	packages/core/compiler/src/bundle/imports.ts	SOURCE_FORM_KEYS	constant	private		The key that names each source form; an entry holds exactly one.
+sym	packages/core/compiler/src/bundle/imports.ts	WorkspaceImportFailure	interface	export		
+sym	packages/core/compiler/src/bundle/imports.ts	WorkspaceImportsOptions	interface	export		
+sym	packages/core/compiler/src/bundle/imports.ts	WorkspaceImportsResult	alias	export		
+sym	packages/core/compiler/src/bundle/imports.ts	bundleSourceOf	function	private	2	
+sym	packages/core/compiler/src/bundle/imports.ts	compileWorkspaceWithImports	function	export		Fetches and checks every import the workspace declares, then compiles it with their IRs.
+sym	packages/core/compiler/src/bundle/imports.ts	declaredImports	function	private	2	The entries of `workspace.imports` whose shape the workspace schema accepts, in declaration order.
+sym	packages/core/compiler/src/bundle/imports.ts	importedIr	function	private	2	
+file	packages/core/compiler/src/bundle/index.ts	Contract bundles in the compiler (ADR 0011): the workspace bundled and written as a directory or a reproducible tarball, the tarball read...
+file	packages/core/compiler/src/bundle/integrity.ts	
+sym	packages/core/compiler/src/bundle/integrity.ts	bundleIntegrity	function	export		`sha256-` and the padded standard base64 of the SHA-256 of the canonical file list, as UTF-8.
+sym	packages/core/compiler/src/bundle/integrity.ts	bundleSha256Hex	function	export		The lowercase hexadecimal SHA-256 of a file's bytes.
+file	packages/core/compiler/src/bundle/ir-check.ts	
+sym	packages/core/compiler/src/bundle/ir-check.ts	FIX	constant	private		
+sym	packages/core/compiler/src/bundle/ir-check.ts	LISTED_PROBLEM_LIMIT	constant	private		
+sym	packages/core/compiler/src/bundle/ir-check.ts	checkBundleIr	function	export		The api's IR, or the failure naming its file and the values that differ.
+sym	packages/core/compiler/src/bundle/ir-check.ts	openValidator	variable	private		
+sym	packages/core/compiler/src/bundle/ir-check.ts	validator	function	private	2	Compiling the schemas takes a while: one validator serves the process.
+file	packages/core/compiler/src/bundle/local-packages.ts	
+sym	packages/core/compiler/src/bundle/local-packages.ts	DEPENDENCY_FIELDS	constant	private		
+sym	packages/core/compiler/src/bundle/local-packages.ts	LOCAL_PROTOCOL_SPEC	constant	private		
+sym	packages/core/compiler/src/bundle/local-packages.ts	LocalPackageSource	interface	export		
+sym	packages/core/compiler/src/bundle/local-packages.ts	NODE_MODULES	constant	private		
+sym	packages/core/compiler/src/bundle/local-packages.ts	PACKAGE_MANIFEST	constant	private		
+sym	packages/core/compiler/src/bundle/local-packages.ts	PATH_SPEC	constant	private		
+sym	packages/core/compiler/src/bundle/local-packages.ts	dependencySpecs	function	private	2	Each dependency's spec in the app's `package.json`; none when it has none.
+sym	packages/core/compiler/src/bundle/local-packages.ts	findLocalPackageSources	function	export		Each of `packages` that the app at `appDirectory` installs from a local path, in the order given.
+file	packages/core/compiler/src/bundle/local-sources.ts	Refusing local sources on shared branches (ADR 0011): `allowLocal` in the config, true when absent, and the environment variable `SEAMPAC...
+sym	packages/core/compiler/src/bundle/local-sources.ts	ALLOW_LOCAL_VARIABLE	constant	export		
+sym	packages/core/compiler/src/bundle/local-sources.ts	FORCED_REFUSAL	constant	private		
+sym	packages/core/compiler/src/bundle/local-sources.ts	LocalSourcePolicy	alias	export		
+sym	packages/core/compiler/src/bundle/local-sources.ts	localSourcePolicy	function	export		The policy of a config whose `allowLocal` is `configured`, under the environment `env`.
+sym	packages/core/compiler/src/bundle/local-sources.ts	localSourceRefusalReason	function	export		Which setting refuses local sources, for a message: the environment variable wins.
+file	packages/core/compiler/src/bundle/manifest-read.ts	
+sym	packages/core/compiler/src/bundle/manifest-read.ts	LISTED_PROBLEM_LIMIT	constant	private		A refusal lists at most this many problems, then how many more there are.
+sym	packages/core/compiler/src/bundle/manifest-read.ts	invalidManifest	function	private	6	
+sym	packages/core/compiler/src/bundle/manifest-read.ts	manifestTooLarge	function	export	2	The failure of a manifest over `BUNDLE_MANIFEST_BYTES_MAX`, refused before it is read.
+sym	packages/core/compiler/src/bundle/manifest-read.ts	manifestValidator	variable	private		
+sym	packages/core/compiler/src/bundle/manifest-read.ts	readBundleManifest	function	export		The manifest of `bytes`, or the failure naming why it is refused.
+sym	packages/core/compiler/src/bundle/manifest-read.ts	validator	function	private	2	Compiling the schema takes a while: one validator serves the process.
+file	packages/core/compiler/src/bundle/printable-url.ts	A source URL as a diagnostic may print it: the user name, the password, the query and the fragment are dropped, since a token in them (`h...
+sym	packages/core/compiler/src/bundle/printable-url.ts	AUTHORITY_SLASHES	constant	private		
+sym	packages/core/compiler/src/bundle/printable-url.ts	LAST_CONTROL_OR_SPACE_CODE	constant	private		
+sym	packages/core/compiler/src/bundle/printable-url.ts	QUERY_OR_FRAGMENT	constant	private		
+sym	packages/core/compiler/src/bundle/printable-url.ts	SCHEME_PREFIX	constant	private		The WHATWG parser reads `https:/` or `https:\\` as `https://`, so the text fallback does too.
+sym	packages/core/compiler/src/bundle/printable-url.ts	TAB_OR_NEWLINE	constant	private		
+sym	packages/core/compiler/src/bundle/printable-url.ts	asTheUrlParserReadsIt	function	private	2	Before parsing, WHATWG drops every tab, CR and LF, then the C0 controls and spaces at both ends.
+sym	packages/core/compiler/src/bundle/printable-url.ts	isControlOrSpace	function	private	3	
+sym	packages/core/compiler/src/bundle/printable-url.ts	printableUrl	function	export		
+sym	packages/core/compiler/src/bundle/printable-url.ts	redactedByText	function	private	2	A URL that does not parse (a bad port, a bad bracket) still may hold a token.
+sym	packages/core/compiler/src/bundle/printable-url.ts	withPrintableUrl	function	export		A tool's error text may repeat the URL it was given; the printable form takes its place.
+sym	packages/core/compiler/src/bundle/printable-url.ts	withoutUserQueryAndFragment	function	private	2	
+file	packages/core/compiler/src/bundle/raw-tarball.test-support.ts	
+sym	packages/core/compiler/src/bundle/raw-tarball.test-support.ts	RawEntry	interface	export		
+sym	packages/core/compiler/src/bundle/raw-tarball.test-support.ts	paxRecord	function	export		
+sym	packages/core/compiler/src/bundle/raw-tarball.test-support.ts	put	function	private		
+sym	packages/core/compiler/src/bundle/raw-tarball.test-support.ts	rawHeader	function	private		
+sym	packages/core/compiler/src/bundle/raw-tarball.test-support.ts	rawTarball	function	export		
+file	packages/core/compiler/src/bundle/reference-tarball.test-support.ts	
+sym	packages/core/compiler/src/bundle/reference-tarball.test-support.ts	REFERENCE	constant	private		
+sym	packages/core/compiler/src/bundle/reference-tarball.test-support.ts	REFERENCE_TARBALL_CONTRACT	constant	export		
+sym	packages/core/compiler/src/bundle/reference-tarball.test-support.ts	RESTRICTIVE_UMASK	constant	private		
+sym	packages/core/compiler/src/bundle/reference-tarball.test-support.ts	referenceTarball	function	export		The reference contract's bundle tarball, built from `directory` (the fixture by default).
+file	packages/core/compiler/src/bundle/reseal.test-support.ts	
+sym	packages/core/compiler/src/bundle/reseal.test-support.ts	ManifestEdit	alias	export		
+sym	packages/core/compiler/src/bundle/reseal.test-support.ts	resealBundle	function	export		`resealFiles` on a bundle directory.
+sym	packages/core/compiler/src/bundle/reseal.test-support.ts	resealFiles	function	export		Rewrites the manifest among `files` (bundle path to bytes) over the other files, after `edit`; returns the integrity.
+sym	packages/core/compiler/src/bundle/reseal.test-support.ts	unchanged	constant	private		
+file	packages/core/compiler/src/bundle/tarball-read.ts	
+sym	packages/core/compiler/src/bundle/tarball-read.ts	BUNDLE_TOP_DIRECTORIES	constant	private		
+sym	packages/core/compiler/src/bundle/tarball-read.ts	BundleArchiveExtraction	alias	export		
+sym	packages/core/compiler/src/bundle/tarball-read.ts	BundleArchiveRead	alias	export		
+sym	packages/core/compiler/src/bundle/tarball-read.ts	DECIMAL	constant	private		
+sym	packages/core/compiler/src/bundle/tarball-read.ts	DRIVE_PATH	constant	private		
+sym	packages/core/compiler/src/bundle/tarball-read.ts	FILE_MODE	constant	private		
+sym	packages/core/compiler/src/bundle/tarball-read.ts	GNU_MAGIC_FIELD	constant	private		The magic and version fields read as one, as GNU writes them.
+sym	packages/core/compiler/src/bundle/tarball-read.ts	NUL	constant	private		
+sym	packages/core/compiler/src/bundle/tarball-read.ts	OCTAL	constant	private		
+sym	packages/core/compiler/src/bundle/tarball-read.ts	PaxOverrides	interface	private		
+sym	packages/core/compiler/src/bundle/tarball-read.ts	TEMPORARY_PREFIX	constant	private		
+sym	packages/core/compiler/src/bundle/tarball-read.ts	UTF8	constant	private		
+sym	packages/core/compiler/src/bundle/tarball-read.ts	UstarParser	class	private	2	
+sym	packages/core/compiler/src/bundle/tarball-read.ts	UstarParser.addParentDirectories	method	private	3	
+sym	packages/core/compiler/src/bundle/tarball-read.ts	UstarParser.constructor	method	public		
+sym	packages/core/compiler/src/bundle/tarball-read.ts	UstarParser.directory	method	private	13	
+sym	packages/core/compiler/src/bundle/tarball-read.ts	UstarParser.entry	method	private	7	
+sym	packages/core/compiler/src/bundle/tarball-read.ts	UstarParser.file	method	private	10	
+sym	packages/core/compiler/src/bundle/tarball-read.ts	UstarParser.headerProblem	method	private	3	
+sym	packages/core/compiler/src/bundle/tarball-read.ts	UstarParser.parse	method	public	2	
+sym	packages/core/compiler/src/bundle/tarball-read.ts	UstarParser.typed	method	private	2	
+sym	packages/core/compiler/src/bundle/tarball-read.ts	directoryPathProblem	function	private	2	`sources`, `ir`, or a directory a portable bundle path may hold.
+sym	packages/core/compiler/src/bundle/tarball-read.ts	entryPathProblem	function	private	3	The unsafe paths, named before the portable rule so the refusal says what makes them unsafe.
+sym	packages/core/compiler/src/bundle/tarball-read.ts	extractBundleTarball	function	export		Extracts a bundle tarball into a new temporary directory the caller removes, or refuses it whole.
+sym	packages/core/compiler/src/bundle/tarball-read.ts	filePathProblem	function	private	2	The manifest, or a portable bundle path.
+sym	packages/core/compiler/src/bundle/tarball-read.ts	gunzipped	function	private	2	
+sym	packages/core/compiler/src/bundle/tarball-read.ts	headerPath	function	private	2	GNU headers hold times where ustar holds the prefix: their path is the name field only.
+sym	packages/core/compiler/src/bundle/tarball-read.ts	invalid	function	private	2	
+sym	packages/core/compiler/src/bundle/tarball-read.ts	octal	function	private	4	Octal digits, with the leading and trailing spaces and NULs tar writers leave; base-256 sizes are refused.
+sym	packages/core/compiler/src/bundle/tarball-read.ts	parentPaths	function	private	3	`a`, `a/b` for `a/b/c`.
+sym	packages/core/compiler/src/bundle/tarball-read.ts	paxOverrides	function	private	2	A pax extended header's records, `<length> <key>=<value>\n`: `path` and `size` are read, the others ignored.
+sym	packages/core/compiler/src/bundle/tarball-read.ts	readBundleTarball	function	export	2	The regular files of a bundle tarball, or the one failure that refuses it.
+sym	packages/core/compiler/src/bundle/tarball-read.ts	refused	function	private	4	
+sym	packages/core/compiler/src/bundle/tarball-read.ts	text	function	private	9	A field's text up to its first NUL; a non-UTF-8 byte reads as U+FFFD, which no bundle path holds.
+sym	packages/core/compiler/src/bundle/tarball-read.ts	unsafePath	function	private	5	
+file	packages/core/compiler/src/bundle/tarball-write.ts	
+sym	packages/core/compiler/src/bundle/tarball-write.ts	END_OF_ARCHIVE_BLOCKS	constant	private		
+sym	packages/core/compiler/src/bundle/tarball-write.ts	FILE_MODE	constant	private		
+sym	packages/core/compiler/src/bundle/tarball-write.ts	GZIP_OPTIONS	constant	private		
+sym	packages/core/compiler/src/bundle/tarball-write.ts	GZIP_OS_BYTE_OFFSET	constant	private		
+sym	packages/core/compiler/src/bundle/tarball-write.ts	GZIP_OS_UNKNOWN	constant	private		
+sym	packages/core/compiler/src/bundle/tarball-write.ts	bundleTarball	function	export		The gzipped ustar bytes of a bundle.
+sym	packages/core/compiler/src/bundle/tarball-write.ts	ustarArchive	function	private	2	
+sym	packages/core/compiler/src/bundle/tarball-write.ts	ustarHeader	function	private	2	
+sym	packages/core/compiler/src/bundle/tarball-write.ts	writeChecksum	function	private	2	Six octal digits, a NUL and a space, as POSIX tar writes it.
+sym	packages/core/compiler/src/bundle/tarball-write.ts	writeOctal	function	private	8	Zero-padded octal digits filling the field but its last byte, which stays NUL.
+sym	packages/core/compiler/src/bundle/tarball-write.ts	writeText	function	private	6	ASCII only: bundle paths and the fixed fields are.
+file	packages/core/compiler/src/bundle/untrusted-json.ts	
+sym	packages/core/compiler/src/bundle/untrusted-json.ts	BYTE_ORDER_MARK	constant	private		
+sym	packages/core/compiler/src/bundle/untrusted-json.ts	RESERVED_KEYS	constant	private		
+sym	packages/core/compiler/src/bundle/untrusted-json.ts	STRICT_UTF8	constant	private		
+sym	packages/core/compiler/src/bundle/untrusted-json.ts	ScanFrame	interface	private		The byte order mark is kept, so the caller refuses it.
+sym	packages/core/compiler/src/bundle/untrusted-json.ts	UntrustedJson	alias	export		
+sym	packages/core/compiler/src/bundle/untrusted-json.ts	childPointer	function	private	2	
+sym	packages/core/compiler/src/bundle/untrusted-json.ts	duplicateKeyPointer	function	export		The JSON Pointer of the first key given twice in one object of `text`, which `JSON.parse` already accepted; undefined when every key is g...
+sym	packages/core/compiler/src/bundle/untrusted-json.ts	parseUntrustedJson	function	export		The parsed text, or why it is refused: not JSON, or a reserved key with its JSON Pointer.
+sym	packages/core/compiler/src/bundle/untrusted-json.ts	reservedKeyPointer	function	private	2	Iterative: a hostile document may nest deeper than the call stack.
+sym	packages/core/compiler/src/bundle/untrusted-json.ts	stringEnd	function	private	2	The index of the quote that closes the string opened at `start`.
+sym	packages/core/compiler/src/bundle/untrusted-json.ts	utf8Text	function	export		The UTF-8 text of `bytes`, or undefined when they are not UTF-8.
+file	packages/core/compiler/src/bundle/ustar.ts	The ustar header layout (POSIX.1-1988) the bundle tarball writer and reader share: field offsets and lengths, the block size and the head...
+sym	packages/core/compiler/src/bundle/ustar.ts	GNU_MAGIC_AND_VERSION	constant	export		GNU tar's magic and version, one 8-byte field: read like ustar's, since its regular and directory entries agree.
+sym	packages/core/compiler/src/bundle/ustar.ts	PAX_TYPE_EXTENDED	constant	export		
+sym	packages/core/compiler/src/bundle/ustar.ts	PAX_TYPE_GLOBAL	constant	export		
+sym	packages/core/compiler/src/bundle/ustar.ts	USTAR_BLOCK_BYTES	constant	export		
+sym	packages/core/compiler/src/bundle/ustar.ts	USTAR_FIELDS	constant	export		
+sym	packages/core/compiler/src/bundle/ustar.ts	USTAR_MAGIC	constant	export		
+sym	packages/core/compiler/src/bundle/ustar.ts	USTAR_TYPE_DIRECTORY	constant	export		
+sym	packages/core/compiler/src/bundle/ustar.ts	USTAR_TYPE_FILE	constant	export		
+sym	packages/core/compiler/src/bundle/ustar.ts	USTAR_TYPE_FILE_OLD	constant	export		Pre-POSIX archives mark a regular file with a NUL type.
+sym	packages/core/compiler/src/bundle/ustar.ts	USTAR_VERSION	constant	export		
+sym	packages/core/compiler/src/bundle/ustar.ts	UstarField	interface	export		
+sym	packages/core/compiler/src/bundle/ustar.ts	ustarChecksum	function	export		The header checksum: the byte sum with the checksum field read as eight spaces.
+sym	packages/core/compiler/src/bundle/ustar.ts	ustarPadded	function	export		The bytes a block-aligned record of `size` bytes takes.
+sym	packages/core/compiler/src/bundle/ustar.ts	ustarPathSplit	function	export		Where a path is split into the prefix and name fields, or undefined when it does not fit them.
+file	packages/core/compiler/src/bundle/vectors.test-support.ts	
+sym	packages/core/compiler/src/bundle/vectors.test-support.ts	ARCHIVE_CASES	constant	private		
+sym	packages/core/compiler/src/bundle/vectors.test-support.ts	ArchiveCase	interface	private		
+sym	packages/core/compiler/src/bundle/vectors.test-support.ts	ArchiveVector	interface	export		
+sym	packages/core/compiler/src/bundle/vectors.test-support.ts	BundleVectors	interface	export		
+sym	packages/core/compiler/src/bundle/vectors.test-support.ts	DIRECTORY_CASES	constant	private		
+sym	packages/core/compiler/src/bundle/vectors.test-support.ts	DirectoryCase	interface	private		
+sym	packages/core/compiler/src/bundle/vectors.test-support.ts	DirectoryVector	interface	export		
+sym	packages/core/compiler/src/bundle/vectors.test-support.ts	Files	alias	private		
+sym	packages/core/compiler/src/bundle/vectors.test-support.ts	IR_FILE	constant	private		
+sym	packages/core/compiler/src/bundle/vectors.test-support.ts	MANIFEST_INVALID	constant	private		
+sym	packages/core/compiler/src/bundle/vectors.test-support.ts	OTHER_INTEGRITY	constant	private		
+sym	packages/core/compiler/src/bundle/vectors.test-support.ts	SOURCE_FILE	constant	private		
+sym	packages/core/compiler/src/bundle/vectors.test-support.ts	VECTORS_FILE	constant	export		
+sym	packages/core/compiler/src/bundle/vectors.test-support.ts	VECTOR_COMPILER	constant	private		The compiler version is in the manifest only, never in the integrity: fixed, so a release does not move the file.
+sym	packages/core/compiler/src/bundle/vectors.test-support.ts	VectorFailure	interface	export		
+sym	packages/core/compiler/src/bundle/vectors.test-support.ts	archiveVector	function	private		
+sym	packages/core/compiler/src/bundle/vectors.test-support.ts	base64	function	private	3	
+sym	packages/core/compiler/src/bundle/vectors.test-support.ts	baseFiles	function	private		
+sym	packages/core/compiler/src/bundle/vectors.test-support.ts	bundleVectors	function	export		Every vector, as the current compiler and verifier give them.
+sym	packages/core/compiler/src/bundle/vectors.test-support.ts	directoryVector	function	private		Writes the files, verifies them and checks the outcome is the one the case declares.
+sym	packages/core/compiler/src/bundle/vectors.test-support.ts	editManifest	function	private		Edits the manifest's members, with no reseal.
+sym	packages/core/compiler/src/bundle/vectors.test-support.ts	editManifestText	function	private		Edits the manifest's text, with no reseal: the manifest itself is what the case refuses.
+sym	packages/core/compiler/src/bundle/vectors.test-support.ts	flipFirstByte	function	private		
+sym	packages/core/compiler/src/bundle/vectors.test-support.ts	listingAlso	function	private		The manifest listing one more file (absent from the bundle), at its sorted place.
+sym	packages/core/compiler/src/bundle/vectors.test-support.ts	read	constant	private	2	
+sym	packages/core/compiler/src/bundle/vectors.test-support.ts	replaceIn	function	private		
+sym	packages/core/compiler/src/bundle/vectors.test-support.ts	text	constant	private		
+sym	packages/core/compiler/src/bundle/vectors.test-support.ts	vectorFailure	function	private		
+sym	packages/core/compiler/src/bundle/vectors.test-support.ts	withApi	constant	private		
+file	packages/core/compiler/src/bundle/verify.ts	
+sym	packages/core/compiler/src/bundle/verify.ts	BundleChannel	alias	export		How the bundle was fetched: an npm package root may also hold npm's own files (`package.json`, `README*`...).
+sym	packages/core/compiler/src/bundle/verify.ts	BundleVerifyOptions	interface	export		
+sym	packages/core/compiler/src/bundle/verify.ts	BundleVerifyResult	alias	export		
+sym	packages/core/compiler/src/bundle/verify.ts	NPM_ALWAYS_INCLUDED	constant	private		
+sym	packages/core/compiler/src/bundle/verify.ts	NPM_PACKAGE_MANIFEST	constant	private		Files npm adds to or keeps in every package, at the package root (npm's `files` rules).
+sym	packages/core/compiler/src/bundle/verify.ts	REFETCH	constant	private		
+sym	packages/core/compiler/src/bundle/verify.ts	checkFiles	function	private	2	Step 1: the bytes of every listed file, or every file failure in path order (listed files, then unlisted ones).
+sym	packages/core/compiler/src/bundle/verify.ts	checkIntegrity	function	private	2	Step 2: the manifest's integrity against the recomputed one, then the pin against both.
+sym	packages/core/compiler/src/bundle/verify.ts	isNpmFile	function	private	2	
+sym	packages/core/compiler/src/bundle/verify.ts	overCap	function	private	2	
+sym	packages/core/compiler/src/bundle/verify.ts	verifyBundle	function	export		Runs the three steps on the bundle at `directory` against the pinned integrity (undefined: no pin).
+sym	packages/core/compiler/src/bundle/verify.ts	walkBundle	function	private	2	Every regular file under `directory` with its size, by POSIX path; a link or special file, or a bundle over the caps, is the failure.
+file	packages/core/compiler/src/bundle/write.ts	
+sym	packages/core/compiler/src/bundle/write.ts	BUNDLE_PACKAGE_ROLE	constant	private		
+sym	packages/core/compiler/src/bundle/write.ts	BundleOutput	alias	export		A new or empty directory; the same with npm's `package.json` beside the manifest (the bundle directory is the package root, `seampact.rol...
+sym	packages/core/compiler/src/bundle/write.ts	BundleWriteOptions	interface	export		
+sym	packages/core/compiler/src/bundle/write.ts	BundleWriteResult	alias	export		
+sym	packages/core/compiler/src/bundle/write.ts	NPM_PACKAGE_MANIFEST	constant	private		
+sym	packages/core/compiler/src/bundle/write.ts	directoryOf	function	private	3	
+sym	packages/core/compiler/src/bundle/write.ts	isNewOrEmpty	function	private	2	
+sym	packages/core/compiler/src/bundle/write.ts	npmPackageManifest	function	private	2	
+sym	packages/core/compiler/src/bundle/write.ts	writeBundle	function	export		

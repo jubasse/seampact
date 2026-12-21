@@ -1,0 +1,218 @@
+dir	scripts/golden		Golden checker, the scale fixture generator and their tes...
+file	scripts/golden/README.md	Golden checker, the scale fixture generator and their tests (scripts/golden).
+file	scripts/golden/agreement.ts	
+sym	scripts/golden/agreement.ts	ADR_0003_CASES	constant	export		The ADR 0003 cases the shared payload table holds (sections 2, 8 and 9).
+sym	scripts/golden/agreement.ts	ADR_0015_CASES	constant	export		The cases ADR 0015 lists besides those of ADR 0003.
+sym	scripts/golden/agreement.ts	AGREEMENT_DIRECTORY	constant	export		
+sym	scripts/golden/agreement.ts	AGREEMENT_ENTRY	constant	export		
+sym	scripts/golden/agreement.ts	AgreementFiles	interface	export		
+sym	scripts/golden/agreement.ts	AgreementRow	interface	export		
+sym	scripts/golden/agreement.ts	INLINE_SHAPES	constant	private		The shapes the IR keeps inline in their use instead of as a named schema (docs/ir/05-schemas.md).
+sym	scripts/golden/agreement.ts	agreementIrProblems	function	export		Every row whose schema the compiled IR does not hold with the row's direction (a scalar or array stays inline).
+sym	scripts/golden/agreement.ts	agreementProblems	function	export		Every problem of the table against its JSON Schema and the contract it names; empty when it is complete.
+sym	scripts/golden/agreement.ts	agreementRows	function	export		
+sym	scripts/golden/agreement.ts	duplicateIds	function	private		
+sym	scripts/golden/agreement.ts	irRowProblems	function	private		
+sym	scripts/golden/agreement.ts	irSchemaDirections	function	private		
+sym	scripts/golden/agreement.ts	isObject	function	private		
+sym	scripts/golden/agreement.ts	isRow	function	private	2	
+sym	scripts/golden/agreement.ts	missingCases	function	private		
+sym	scripts/golden/agreement.ts	readAgreementFiles	function	export		
+sym	scripts/golden/agreement.ts	routeSchemaUses	function	export		The schema names each direction of the contract's routes uses, by the `input` and `output` they spell.
+sym	scripts/golden/agreement.ts	rowProblems	function	private		
+sym	scripts/golden/agreement.ts	tableShapeProblems	function	private		
+file	scripts/golden/cli.ts	
+sym	scripts/golden/cli.ts	EXIT_FAILED	constant	private		
+sym	scripts/golden/cli.ts	EXIT_OK	constant	private		
+sym	scripts/golden/cli.ts	EXIT_USAGE	constant	private		
+sym	scripts/golden/cli.ts	USAGE	constant	private		
+sym	scripts/golden/cli.ts	main	function	private		
+sym	scripts/golden/cli.ts	parseOptions	function	private		
+sym	scripts/golden/cli.ts	writeFiles	function	private		
+file	scripts/golden/compiler.ts	
+sym	scripts/golden/compiler.ts	COMPILER_ENTRY	constant	private		
+sym	scripts/golden/compiler.ts	COMPILER_FUNCTIONS	constant	private		
+sym	scripts/golden/compiler.ts	CompiledApi	interface	export		
+sym	scripts/golden/compiler.ts	CompiledWorkspace	interface	export		
+sym	scripts/golden/compiler.ts	CompilerModule	interface	private		
+sym	scripts/golden/compiler.ts	CompilerModule.compileWorkspace	method	public		
+sym	scripts/golden/compiler.ts	CompilerModule.finalizeSerializeJson	method	public		
+sym	scripts/golden/compiler.ts	CompilerModule.loadFsReader	method	public		
+sym	scripts/golden/compiler.ts	CompilerModule.loadWorkspace	method	public		
+sym	scripts/golden/compiler.ts	CompilerModule.printDiagnostics	method	public		
+sym	scripts/golden/compiler.ts	CompilerModule.validateWorkspace	method	public		
+sym	scripts/golden/compiler.ts	Diagnostics	interface	private	2	
+sym	scripts/golden/compiler.ts	GoldenCompiler	interface	export		
+sym	scripts/golden/compiler.ts	GoldenCompiler.compile	method	public		`parts` replaces the pipeline's default parts (`PipelineOptions.parts`); the golden scripts leave it out.
+sym	scripts/golden/compiler.ts	GoldenCompiler.loadValidated	method	public		
+sym	scripts/golden/compiler.ts	JsonObject	alias	export		
+sym	scripts/golden/compiler.ts	LoadedApi	interface	export		One api of a loaded workspace: the layers as the loader read them and the tree they merge into.
+sym	scripts/golden/compiler.ts	LoadedWorkspace	interface	export		
+sym	scripts/golden/compiler.ts	goldenCompiler	function	private		
+sym	scripts/golden/compiler.ts	isCompilerModule	function	private		
+sym	scripts/golden/compiler.ts	loadGoldenCompiler	function	export		The compiler's entry module, loaded once.
+sym	scripts/golden/compiler.ts	printed	function	private	2	
+file	scripts/golden/golden.ts	
+sym	scripts/golden/golden.ts	CONTRACT_SOURCE_DIRECTORY	constant	private		The directory of a hand-written case that holds its contract source; the generators leave it alone.
+sym	scripts/golden/golden.ts	GENERATED_DIRECTORIES	constant	export		Directories the generators own whole: a file there that they do not write is stale.
+sym	scripts/golden/golden.ts	GOLDEN_CASES	constant	export		
+sym	scripts/golden/golden.ts	GOLDEN_DIRECTORY	constant	export		
+sym	scripts/golden/golden.ts	GoldenCase	interface	export		
+sym	scripts/golden/golden.ts	GoldenFiles	interface	export		
+sym	scripts/golden/golden.ts	REFERENCE_DIRECTORY	constant	private		
+sym	scripts/golden/golden.ts	WRITE_COMMAND	constant	export		
+sym	scripts/golden/golden.ts	allGeneratedFiles	function	export		Every file the generators write: the golden files of the cases, their OpenAPI documents and the generated part of the scale fixture.
+sym	scripts/golden/golden.ts	filesBelow	function	private	3	
+sym	scripts/golden/golden.ts	findUnlistedFiles	function	export		The files under the generated directories that no generator writes.
+sym	scripts/golden/golden.ts	goldenFiles	function	export		The golden files of the cases, keyed by repository-relative path.
+sym	scripts/golden/golden.ts	packVariantContracts	function	export	2	The pack variant contracts, generated from the reference as it is on disk.
+file	scripts/golden/openapi.ts	
+sym	scripts/golden/openapi.ts	EmitOutcome	alias	private		
+sym	scripts/golden/openapi.ts	EmittedDocument	interface	private		
+sym	scripts/golden/openapi.ts	GoldenOpenApi	interface	export		
+sym	scripts/golden/openapi.ts	GoldenOpenApi.documents	method	public	4	The documents of one IR, keyed by file name (`<api>.<document>.yaml`, or `<api>.yaml` for an api without `documents`).
+sym	scripts/golden/openapi.ts	IR_FILE_SUFFIX	constant	private		
+sym	scripts/golden/openapi.ts	OPENAPI_DIRECTORY	constant	private		
+sym	scripts/golden/openapi.ts	OPENAPI_ENTRY	constant	private		
+sym	scripts/golden/openapi.ts	OpenApiModule	interface	private		The module is typed only as far as the guard checks it; each outcome is checked when it is read.
+sym	scripts/golden/openapi.ts	OpenApiModule.emitDocuments	method	public		
+sym	scripts/golden/openapi.ts	goldenOpenApi	function	private		
+sym	scripts/golden/openapi.ts	goldenOpenApiFiles	function	export		The documents of every golden IR in `irFiles`, keyed by repository-relative path.
+sym	scripts/golden/openapi.ts	isEmitOutcome	function	private		
+sym	scripts/golden/openapi.ts	isEmittedDocument	function	private	2	
+sym	scripts/golden/openapi.ts	isOpenApiModule	function	private		
+sym	scripts/golden/openapi.ts	isRefusal	function	private	2	
+sym	scripts/golden/openapi.ts	loadGoldenOpenApi	function	export		The emitter's entry module, loaded once.
+file	scripts/golden/pack-variants.ts	The pack variants of the reference contract: one directory per first-party pack under `fixtures/golden/pack-<name>/contract`, the referen...
+sym	scripts/golden/pack-variants.ts	DROP_LIST_SORT	constant	private		A paging style with no sort role cannot send the sort keys the tasks list declares.
+sym	scripts/golden/pack-variants.ts	DROP_SCHEMA_INVALID_BINDING	constant	private		The shared binding of `schemaInvalid` goes, so the pack's own 422 binding applies (an api's setting wins over a pack's).
+sym	scripts/golden/pack-variants.ts	DROP_SEARCH_EXAMPLES	constant	private		The search example would render `$self`, `$resource` and a merge, which the examples do not generate yet.
+sym	scripts/golden/pack-variants.ts	FROZEN_PACKS_DIRECTORY	constant	export		
+sym	scripts/golden/pack-variants.ts	PACK_VARIANTS	constant	export		
+sym	scripts/golden/pack-variants.ts	PackVariant	interface	export		
+sym	scripts/golden/pack-variants.ts	SHARED_FILE	constant	private		
+sym	scripts/golden/pack-variants.ts	SHARED_HEADER	constant	private		
+sym	scripts/golden/pack-variants.ts	SHARED_PAGING	constant	private		
+sym	scripts/golden/pack-variants.ts	TASKS_FILE	constant	private		
+sym	scripts/golden/pack-variants.ts	TASKS_LIST_PAGING	constant	private		
+sym	scripts/golden/pack-variants.ts	TASKS_LIST_SORTABLE	constant	private		
+sym	scripts/golden/pack-variants.ts	TextEdit	interface	private		
+sym	scripts/golden/pack-variants.ts	applyEdit	function	private		
+sym	scripts/golden/pack-variants.ts	listPack	function	private		
+sym	scripts/golden/pack-variants.ts	packVariantFiles	function	export		The variant contracts, keyed by repository-relative path, from the reference files (keyed by path under the reference), the golden direct...
+sym	scripts/golden/pack-variants.ts	usePagingStyle	function	private		The pack's own paging default applies: the shared default goes and the tasks list names the pack's style.
+file	scripts/golden/repo-root.ts	
+sym	scripts/golden/repo-root.ts	REPO_ROOT	constant	export		
+file	scripts/golden/scale-counts.ts	
+sym	scripts/golden/scale-counts.ts	ALWAYS_REACHED_ROOTS	constant	private		Catalogues that the api's conventions reach whether or not a route names them.
+sym	scripts/golden/scale-counts.ts	CATALOGUES	constant	private	2	
+sym	scripts/golden/scale-counts.ts	Catalogue	alias	private		
+sym	scripts/golden/scale-counts.ts	Declarations	alias	private		
+sym	scripts/golden/scale-counts.ts	ScaleCounts	interface	export		
+sym	scripts/golden/scale-counts.ts	declarationsOf	function	private		The declarations of every layer of the workspace's apis, each file once.
+sym	scripts/golden/scale-counts.ts	declaredSchemas	function	export		The named schemas the apis declare, each by its raw declaration.
+sym	scripts/golden/scale-counts.ts	emptyDeclarations	function	private	2	
+sym	scripts/golden/scale-counts.ts	enumUseCounts	function	export		How many times each enum is used by a schema property or item, `enum: <Name>` or a narrowing of it.
+sym	scripts/golden/scale-counts.ts	errorFamilyOf	function	private		
+sym	scripts/golden/scale-counts.ts	exampleCount	function	private		
+sym	scripts/golden/scale-counts.ts	isObject	function	private		
+sym	scripts/golden/scale-counts.ts	objectAt	function	private		
+sym	scripts/golden/scale-counts.ts	operationsInNode	function	private		
+sym	scripts/golden/scale-counts.ts	operationsInRoutes	function	private	2	
+sym	scripts/golden/scale-counts.ts	scaleCounts	function	export		
+sym	scripts/golden/scale-counts.ts	surfaceOperationCount	function	export		The operations a surface declares: each method route and each entry of an `ops` list or map, at any depth.
+sym	scripts/golden/scale-counts.ts	tokensIn	function	private		Every string value and every mapping key below a value.
+sym	scripts/golden/scale-counts.ts	unreachableDeclarations	function	export		The declarations no route reaches, as `<catalogue>.<name>`.
+file	scripts/golden/scale-ir-counts.ts	
+sym	scripts/golden/scale-ir-counts.ts	CORE_LAYER	constant	private		
+sym	scripts/golden/scale-ir-counts.ts	DECLARED_SCHEMA_POINTER	constant	private		
+sym	scripts/golden/scale-ir-counts.ts	ScaleIrCounts	interface	export		
+sym	scripts/golden/scale-ir-counts.ts	declaredSchemaName	function	private		
+sym	scripts/golden/scale-ir-counts.ts	entriesOf	function	private		
+sym	scripts/golden/scale-ir-counts.ts	isObject	function	private		
+sym	scripts/golden/scale-ir-counts.ts	membersOf	function	private		
+sym	scripts/golden/scale-ir-counts.ts	scaleIrCounts	function	export		
+file	scripts/golden/scale-words.ts	The word lists the scale generator draws names from.
+sym	scripts/golden/scale-words.ts	API_EXTRA_ERROR_STEMS	constant	export		
+sym	scripts/golden/scale-words.ts	BILLING_FAMILIES	constant	export		
+sym	scripts/golden/scale-words.ts	BILLING_GENERATED_ACTIONS	constant	export		
+sym	scripts/golden/scale-words.ts	BILLING_GENERATED_RESOURCES	constant	export		
+sym	scripts/golden/scale-words.ts	DOMAIN_ENUMS	constant	export		Domain enums of the catalogue: dense reuse comes from every resource and value schema using one of them.
+sym	scripts/golden/scale-words.ts	ERROR_STEMS	constant	export		Error code stems shared by the domain families; the status and nature follow from the stem.
+sym	scripts/golden/scale-words.ts	INVENTORY_FAMILIES	constant	export		
+sym	scripts/golden/scale-words.ts	INVENTORY_GENERATED_ACTIONS	constant	export		The verbs of the custom routes the generator writes, one per resource from the first resource on.
+sym	scripts/golden/scale-words.ts	INVENTORY_GENERATED_RESOURCES	constant	export		
+sym	scripts/golden/scale-words.ts	NOTIFY_FAMILIES	constant	export		
+sym	scripts/golden/scale-words.ts	ResourceName	interface	export		
+sym	scripts/golden/scale-words.ts	SCALE_SEED	constant	export		
+sym	scripts/golden/scale-words.ts	VALUE_ADJECTIVES	constant	export		Value schemas are named an adjective and a noun; the first VALUE_SCHEMA_COUNT pairs in this order are used.
+sym	scripts/golden/scale-words.ts	VALUE_NOUNS	constant	export		
+sym	scripts/golden/scale-words.ts	VALUE_SCHEMA_COUNT	constant	export		
+file	scripts/golden/scale.ts	
+sym	scripts/golden/scale.ts	Attachment	interface	private		
+sym	scripts/golden/scale.ts	ERROR_EXAMPLE_COUNT	constant	private		
+sym	scripts/golden/scale.ts	ErrorCode	interface	private		
+sym	scripts/golden/scale.ts	FIRST_BILLING_INDEX	constant	private		
+sym	scripts/golden/scale.ts	FIRST_GENERATED_INVENTORY_INDEX	constant	private		
+sym	scripts/golden/scale.ts	GENERATED_SURFACES	constant	export		Surfaces whose routes the generator writes; every other surface of the fixture is hand-written.
+sym	scripts/golden/scale.ts	HAND_ATTACHED_CODES	constant	private		Codes the hand-written files attach themselves; the generator attaches the others.
+sym	scripts/golden/scale.ts	HAND_WRITTEN_RESOURCE_COUNT	constant	export		Resources written by hand, in the order of the global resource index the generated references continue from.
+sym	scripts/golden/scale.ts	HEADER	constant	private		
+sym	scripts/golden/scale.ts	ODD_VALUE_SCHEMAS	constant	private		
+sym	scripts/golden/scale.ts	PARAMS	constant	private		
+sym	scripts/golden/scale.ts	Resource	interface	private		
+sym	scripts/golden/scale.ts	SCALE_DIRECTORY	constant	export		
+sym	scripts/golden/scale.ts	accountScope	function	private		
+sym	scripts/golden/scale.ts	apiExtraCodes	function	private		
+sym	scripts/golden/scale.ts	attachmentsOf	function	private		The codes a pool attaches to each resource, round-robin, with the example a route repeats for it.
+sym	scripts/golden/scale.ts	billingPool	function	private		
+sym	scripts/golden/scale.ts	capitalised	function	private	2	
+sym	scripts/golden/scale.ts	enumsFile	function	private		
+sym	scripts/golden/scale.ts	enumsOf	function	private		
+sym	scripts/golden/scale.ts	errorsFile	function	private		
+sym	scripts/golden/scale.ts	familyCodes	function	private		
+sym	scripts/golden/scale.ts	firstMember	function	private		
+sym	scripts/golden/scale.ts	generateScaleFiles	function	export		Every file of the generated part of the scale fixture, keyed by repository-relative path.
+sym	scripts/golden/scale.ts	indented	function	private	2	
+sym	scripts/golden/scale.ts	inventoryPool	function	private		
+sym	scripts/golden/scale.ts	lowerFirst	function	private		
+sym	scripts/golden/scale.ts	resourceRoutes	function	private		
+sym	scripts/golden/scale.ts	resourceSchemas	function	private		
+sym	scripts/golden/scale.ts	resourcesOf	function	private		
+sym	scripts/golden/scale.ts	surfacesOf	function	private		
+sym	scripts/golden/scale.ts	valueReferencesOf	function	private		The two value schemas a resource's `detail` and `extra` properties use; together they cover every odd one.
+sym	scripts/golden/scale.ts	valueSchemaName	function	export		
+sym	scripts/golden/scale.ts	valuesFile	function	private		
+file	scripts/golden/seeded-random.ts	Seeded random choices shared by the scale generator and the inline = include property test.
+sym	scripts/golden/seeded-random.ts	pick	function	export		
+sym	scripts/golden/seeded-random.ts	seededRandom	function	export		A small deterministic generator (mulberry32): the same seed always gives the same sequence.
+file	scripts/golden/variants.ts	
+sym	scripts/golden/variants.ts	ContractVariant	interface	export		
+sym	scripts/golden/variants.ts	DATA_KEYS	constant	private		Keys whose value is data: only a `$file` is processed inside, an `$include` is data.
+sym	scripts/golden/variants.ts	EXAMPLES_KEY	constant	private		The mapping of named examples: each example's `value` may move to a `$file`.
+sym	scripts/golden/variants.ts	FIXED_FILES	constant	private		The files that stay as they are: the workspace file lists apis and takes no `$include`.
+sym	scripts/golden/variants.ts	FRAGMENT_PROBABILITY	constant	private		
+sym	scripts/golden/variants.ts	IDENTIFIER_KEY	constant	private		
+sym	scripts/golden/variants.ts	MOVE_DATA_PROBABILITY	constant	private		
+sym	scripts/golden/variants.ts	MOVE_NODE_PROBABILITY	constant	private		
+sym	scripts/golden/variants.ts	MOVE_SLICE_PROBABILITY	constant	private		
+sym	scripts/golden/variants.ts	NODE_MAP_KEY	constant	private		The mapping of named tree nodes: it holds no `$include` key (ADR 0002 section 2).
+sym	scripts/golden/variants.ts	Tree	alias	export		
+sym	scripts/golden/variants.ts	TreeValue	alias	export	2	
+sym	scripts/golden/variants.ts	VariantWriter	class	private		
+sym	scripts/golden/variants.ts	VariantWriter.chooseSlice	method	private	2	
+sym	scripts/golden/variants.ts	VariantWriter.constructor	method	public		
+sym	scripts/golden/variants.ts	VariantWriter.dataEntry	method	private	2	
+sym	scripts/golden/variants.ts	VariantWriter.entry	method	private	2	
+sym	scripts/golden/variants.ts	VariantWriter.includeSlice	method	private	2	
+sym	scripts/golden/variants.ts	VariantWriter.key	method	private	6	
+sym	scripts/golden/variants.ts	VariantWriter.mapping	method	private	6	
+sym	scripts/golden/variants.ts	VariantWriter.newPart	method	private		The relative path from a file's folder to a new part file below `parts/`.
+sym	scripts/golden/variants.ts	VariantWriter.writeFile	method	public		
+sym	scripts/golden/variants.ts	contractVariant	function	export		One variant of the contract: with `moving` false the folder written back whole, else with random moves.
+sym	scripts/golden/variants.ts	isTree	function	private		
+sym	scripts/golden/variants.ts	parseFile	function	private		
+sym	scripts/golden/variants.ts	pointerTarget	function	private		
+sym	scripts/golden/variants.ts	readContractTrees	function	export		One folder of contract files, every file as a plain tree.
+sym	scripts/golden/variants.ts	resolveInclude	function	private		
+sym	scripts/golden/variants.ts	resolveTree	function	private	2	The tree with every `$include` merged in place and every `$file` replaced by its content.

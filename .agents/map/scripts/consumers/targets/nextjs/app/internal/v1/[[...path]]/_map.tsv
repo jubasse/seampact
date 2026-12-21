@@ -1,0 +1,3 @@
+dir	scripts/consumers/targets/nextjs/app/internal/v1/[[...path]]		
+file	scripts/consumers/targets/nextjs/app/internal/v1/[[...path]]/route.tsx	
+sym	scripts/consumers/targets/nextjs/app/internal/v1/[[...path]]/route.tsx	runtime	constant	export		

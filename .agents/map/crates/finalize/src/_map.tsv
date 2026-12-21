@@ -1,0 +1,132 @@
+dir	crates/finalize/src		The finalize stage: the complete draft of one api to its ...
+file	crates/finalize/src/canonical_order.rs	The canonical order of the IR's arrays (ADR 0004 section 9): each array of the "Sorted" column is sorted by its key, then by the element'...
+sym	crates/finalize/src/canonical_order.rs	CONTRACT_IR_REFERENCE	constant	private		
+sym	crates/finalize/src/canonical_order.rs	ErrorStatuses	typedef	private		The status of each declared error code, read before any array moves.
+sym	crates/finalize/src/canonical_order.rs	HEADER_USE	constant	private		
+sym	crates/finalize/src/canonical_order.rs	KeyPart	enum	private		One comparison of a sort key: an item's text or number at a path below it.
+sym	crates/finalize/src/canonical_order.rs	SORTED_ARRAYS	constant	private		The key of each "Sorted" row of ADR 0004 section 9, by `Definition.member`.
+sym	crates/finalize/src/canonical_order.rs	SORTED_ARRAY_KEYS	variable	private		
+sym	crates/finalize/src/canonical_order.rs	STATUS_LAST	constant	private		
+sym	crates/finalize/src/canonical_order.rs	SortPlan	struct	private		The order one array takes: `order[new position]` is the old position.
+sym	crates/finalize/src/canonical_order.rs	VALUE	constant	private		
+sym	crates/finalize/src/canonical_order.rs	apply	function	private		
+sym	crates/finalize/src/canonical_order.rs	compare_elements	function	private		By each key in turn, then by the element's canonical bytes on a tie.
+sym	crates/finalize/src/canonical_order.rs	compare_number	function	private		The sign of `a - b`, as the TypeScript comparator answers it.
+sym	crates/finalize/src/canonical_order.rs	compare_part	function	private		
+sym	crates/finalize/src/canonical_order.rs	error_statuses	function	private		
+sym	crates/finalize/src/canonical_order.rs	finalize_canonical_order	function	pub		Sorts the "Sorted" arrays of `ir`, finalize's copy of the draft, in place (ADR 0004 section 9).
+sym	crates/finalize/src/canonical_order.rs	finalize_is_record_value	function	private	2	
+sym	crates/finalize/src/canonical_order.rs	finalize_sorted_array_rows	function	pub		The `Definition.member` rows finalize sorts, for the test against ADR 0004 section 9.
+sym	crates/finalize/src/canonical_order.rs	member_at	function	private		The value at `path` below an array element; absent when a step is no record or lacks the member.
+sym	crates/finalize/src/canonical_order.rs	number_of	function	private		
+sym	crates/finalize/src/canonical_order.rs	plan_for	function	private		
+sym	crates/finalize/src/canonical_order.rs	plans_of	function	private		
+sym	crates/finalize/src/canonical_order.rs	status_of	function	private		
+sym	crates/finalize/src/canonical_order.rs	str	variable	private	4	
+sym	crates/finalize/src/canonical_order.rs	text_of	function	private		
+sym	crates/finalize/src/canonical_order.rs	value_at_mut	function	private		
+file	crates/finalize/src/collisions.rs	The id collision check of finalize (ADR 0004 section 9): every name that becomes a key of `components.schemas` in a document is distinct.
+sym	crates/finalize/src/collisions.rs	CollisionSide	struct	private		One side of a collision: what it is, in a message's words, and where it is declared.
+sym	crates/finalize/src/collisions.rs	ComponentName	struct	private		A name that becomes a key of `components.schemas`.
+sym	crates/finalize/src/collisions.rs	FINALIZE_ID_COLLISION_RULE	constant	pub		The rule id of an id collision.
+sym	crates/finalize/src/collisions.rs	RULE_IDS	constant	pub		The rule ids finalize reports.
+sym	crates/finalize/src/collisions.rs	STRICT_INPUT_SUFFIX	constant	private		
+sym	crates/finalize/src/collisions.rs	capitalized	function	private		
+sym	crates/finalize/src/collisions.rs	catalogue_collisions	function	private		Two catalogues sharing an id: located at the first in catalogue order (a schema before an enum before a format).
+sym	crates/finalize/src/collisions.rs	code_collisions	function	private		An error code equal to a component name, located at the code.
+sym	crates/finalize/src/collisions.rs	collision_diagnostic	function	private		The diagnostic located at `located`, or at `other` when `located` is a core declaration, which has no file (ADR 0004 section 11); a core ...
+sym	crates/finalize/src/collisions.rs	component_names	function	private		The component names of the IR, in catalogue order: schemas, enums, named formats, then the strict inputs.
+sym	crates/finalize/src/collisions.rs	diagnostic_origin	function	private		
+sym	crates/finalize/src/collisions.rs	entries_of	function	private		
+sym	crates/finalize/src/collisions.rs	finalize_id_collisions	function	pub		Every id collision of `ir`, finalize's pruned copy of the draft, in catalogue, then code, then operation order.
+sym	crates/finalize/src/collisions.rs	name_segments	function	private		
+sym	crates/finalize/src/collisions.rs	proof_input_collisions	function	private		A proof input name equal to another id: a component name or an error code, located at the operation.
+sym	crates/finalize/src/collisions.rs	proof_input_name	function	private		The input name of an operation that reads body proofs (ADR 0004 section 13), when it is not the operation's own input schema, which alrea...
+file	crates/finalize/src/context.rs	What finalize reads besides the draft, and where it reports.
+sym	crates/finalize/src/context.rs	FinalizeContext	struct	pub		The context of one api's finalize: the loaded api, its locations, and the diagnostics it reports.
+sym	crates/finalize/src/context.rs	FinalizeContext.into_diagnostics	method	pub		The diagnostics reported, in order.
+sym	crates/finalize/src/context.rs	FinalizeContext.new	method	pub		A context for `raw`, whose side table `locations` already holds each span as a location.
+sym	crates/finalize/src/context.rs	FinalizeContext.report	method	pub		Reports `diagnostic`.
+sym	crates/finalize/src/context.rs	PackFileParts	struct	pub		The package name and the path inside the package of a pack file.
+sym	crates/finalize/src/context.rs	PackFiles	interface	pub		How the side table names a file: the load stage owns the pack file paths, which this crate does not depend on, so the caller supplies them.
+sym	crates/finalize/src/context.rs	PackFiles.is_inside_workspace	method	public		Whether `file` is inside the workspace root (no `..` segment leaves it).
+sym	crates/finalize/src/context.rs	PackFiles.parts	method	public		The package and the path inside it of a pack file, `None` for a file in no pack package.
+sym	crates/finalize/src/context.rs	PackFiles.vendored_file	method	public		The pack file as the bundle vendors it: `.packs/<name>@<version>/<inside>`.
+file	crates/finalize/src/finalize.rs	Finalize (ADR 0006 sections 1 and 3, ADR 0004 sections 9 to 11): from the complete draft of one api, the canonical IR with its finalize m...
+sym	crates/finalize/src/finalize.rs	Finalized	struct	pub		What finalize produces for one api: the canonical IR and its side table.
+sym	crates/finalize/src/finalize.rs	decode_ir	function	private		
+sym	crates/finalize/src/finalize.rs	finalize	function	pub	4	Finalizes the complete draft of one api; its parts move into the IR.
+sym	crates/finalize/src/finalize.rs	number	function	private		
+sym	crates/finalize/src/finalize.rs	strings	function	private		
+sym	crates/finalize/src/finalize.rs	write_members	function	private		The operations with their `features`, and the top-level members finalize writes.
+file	crates/finalize/src/json_origin.rs	The origin of a catalogue entry or an operation, read from its JSON.
+sym	crates/finalize/src/json_origin.rs	origin_member	function	pub(crate)	2	The `origin` member of an object.
+sym	crates/finalize/src/json_origin.rs	origin_of	function	pub(crate)		The `origin` member of `entry`, `None` when the entry is no object or has none.
+file	crates/finalize/src/lib.rs	The finalize stage: the complete draft of one api to its canonical IR and its side table.
+sym	crates/finalize/src/lib.rs	canonical_order	module	private		
+sym	crates/finalize/src/lib.rs	collisions	module	private		
+sym	crates/finalize/src/lib.rs	context	module	private		
+sym	crates/finalize/src/lib.rs	finalize	module	private	4	
+sym	crates/finalize/src/lib.rs	json_origin	module	private		
+sym	crates/finalize/src/lib.rs	members	module	private	2	
+sym	crates/finalize/src/lib.rs	prune	module	private		
+sym	crates/finalize/src/lib.rs	record	module	private		
+sym	crates/finalize/src/lib.rs	serialize	module	private		
+sym	crates/finalize/src/lib.rs	source_map	module	private		
+sym	crates/finalize/src/lib.rs	validate	module	private		
+file	crates/finalize/src/members.rs	The members finalize writes: `irVersion`, `irRevision`, the declaration `kinds` present, and the must-understand `features` each operatio...
+sym	crates/finalize/src/members.rs	FEATURE_TABLE	constant	pub		The member-to-feature table: empty at this irRevision, since every member is understood by every target.
+sym	crates/finalize/src/members.rs	FeatureRow	struct	pub		One must-understand feature: its name and whether an operation of the complete draft uses it.
+sym	crates/finalize/src/members.rs	FinalizeMembers	struct	pub		The top-level members finalize writes.
+sym	crates/finalize/src/members.rs	finalize_members	function	pub		The top-level members, from the features each operation uses.
+sym	crates/finalize/src/members.rs	finalize_operation_features	function	pub		The features an operation uses, sorted, each once.
+sym	crates/finalize/src/members.rs	sorted_once	function	private		
+file	crates/finalize/src/prune.rs	The pruning of finalize (ADR 0004 section 2): only the declarations reachable from an operation, an identity or a convention stay in the ...
+sym	crates/finalize/src/prune.rs	CATALOGUES	variable	private		
+sym	crates/finalize/src/prune.rs	CONTRACT_IR_REFERENCE	constant	private		
+sym	crates/finalize/src/prune.rs	CORE_LAYER	constant	private		
+sym	crates/finalize/src/prune.rs	CatalogueEntry	struct	private		One catalogue entry: its top-level member (`schemas`) and its key.
+sym	crates/finalize/src/prune.rs	Catalogues	struct	private		The catalogue members of the `ContractIR` schema and the id definition each holds.
+sym	crates/finalize/src/prune.rs	EXTENSION_KEYS_MEMBER	constant	private		
+sym	crates/finalize/src/prune.rs	ORIGIN_DEFINITION	constant	private		
+sym	crates/finalize/src/prune.rs	ROOT_CATALOGUES	constant	private		The catalogues identities live in: every identity is kept, as a root of the reachability.
+sym	crates/finalize/src/prune.rs	References	typedef	private	2	Every reference of the draft, keyed by the entry that holds it (`None` for a root).
+sym	crates/finalize/src/prune.rs	catalogue_of	function	private		The entries of a catalogue member of the draft, or `None` for a member that is no catalogue.
+sym	crates/finalize/src/prune.rs	catalogues	function	private	2	
+sym	crates/finalize/src/prune.rs	core_origin_target	function	private		The entry a core origin points at: `/errors/api.rate_limited/params` names `errors` entry `api.rate_limited`.
+sym	crates/finalize/src/prune.rs	extension_key_ids	function	private		The extension key declarations, by their prefix and key, as an extension slot names them.
+sym	crates/finalize/src/prune.rs	extension_targets	function	private		The entries an extension slot uses: one per `<prefix>.<key>` written that has a declaration.
+sym	crates/finalize/src/prune.rs	finalize_prune	function	pub		Drops from `ir`, finalize's copy of the draft, every catalogue entry no operation, identity or other root reaches.
+sym	crates/finalize/src/prune.rs	owner_of	function	private		The catalogue entry a pointer of the draft is inside, or `None` for a pointer outside every catalogue (an operation, the api, the convent...
+sym	crates/finalize/src/prune.rs	reachable_entries	function	private		The entries reachable from the operations, the identities and every other root member.
+sym	crates/finalize/src/prune.rs	read_catalogues	function	private	2	The catalogue member of each id definition, read from the ContractIR schema: every top-level map whose keys are a `$ref` to an id definit...
+sym	crates/finalize/src/prune.rs	references_by_owner	function	private		
+file	crates/finalize/src/record.rs	A JSON object read without its type.
+sym	crates/finalize/src/record.rs	finalize_is_record	function	pub(crate)		The object of `value`, or `None` for null, an array or a scalar: the TypeScript `finalizeIsRecord`.
+file	crates/finalize/src/serialize.rs	The byte-stable text of the IR (ADR 0004 section 10): the canonical writer's output.
+sym	crates/finalize/src/serialize.rs	finalize_canonical_ir	function	pub		The IR as its file holds it: the parse of [`finalize_serialize_ir`]'s own output, so a consumer sees the IR file's member order and numbe...
+sym	crates/finalize/src/serialize.rs	finalize_serialize_ir	function	pub		The IR file text: the same IR value gives the same text, whatever order its members were written in.
+file	crates/finalize/src/source_map.rs	The side table of one api's IR (ADR 0004 section 11): one entry per origin of the IR, found in the api's locations.
+sym	crates/finalize/src/source_map.rs	CONTRACT_IR_REFERENCE	constant	private		
+sym	crates/finalize/src/source_map.rs	FoundOrigin	struct	private		An origin of the IR as the walk found it.
+sym	crates/finalize/src/source_map.rs	ORIGIN_DEFINITION	constant	private		
+sym	crates/finalize/src/source_map.rs	PACK_LAYER_PREFIX	constant	private		
+sym	crates/finalize/src/source_map.rs	api_layer_of	function	private		The layer of an api's raw tree: `core` has no file and no IR element carries `workspace`.
+sym	crates/finalize/src/source_map.rs	finalize_source_map	function	pub		The side table of `ir`, the finalized IR as JSON: one location per authored origin.
+sym	crates/finalize/src/source_map.rs	found_origins	function	private		
+sym	crates/finalize/src/source_map.rs	layer_text	function	private		
+sym	crates/finalize/src/source_map.rs	no_valid_origin	function	private	3	
+sym	crates/finalize/src/source_map.rs	side_table_file	function	private		The side table's `file` allows no `..` segment, and where a pack sits depends on the package manager's hoisting.
+file	crates/finalize/src/validate.rs	The output check of finalize: the built IR against the strict IR JSON Schema and the IR invariants, and the side table against its schema.
+sym	crates/finalize/src/validate.rs	FailureParts	struct	private		The rule, pointer and detail of a failure.
+sym	crates/finalize/src/validate.rs	LISTED_FAILURE_LIMIT	constant	private		An internal error lists at most this many failures, then how many more there are.
+sym	crates/finalize/src/validate.rs	OPERATION_POINTER_PREFIX	constant	private		
+sym	crates/finalize/src/validate.rs	assert_ir_invariants	function	private	2	The invariants of ADR 0004 section 13, checked once the strict form holds.
+sym	crates/finalize/src/validate.rs	check_parts_of	function	private	2	
+sym	crates/finalize/src/validate.rs	describe_failure	function	private		
+sym	crates/finalize/src/validate.rs	finalize_assert_ir	function	pub		Checks the built IR; an internal error naming every failure otherwise.
+sym	crates/finalize/src/validate.rs	finalize_assert_source_map	function	pub		Checks the built side table against its schema; an internal error naming every failure otherwise.
+sym	crates/finalize/src/validate.rs	invalid	function	private		
+sym	crates/finalize/src/validate.rs	invariant_parts_of	function	private		
+sym	crates/finalize/src/validate.rs	operation_id_at	function	private		The id of the operation a pointer is inside, so a pass author finds it without counting sorted operations.
+sym	crates/finalize/src/validate.rs	parts_of	function	private		

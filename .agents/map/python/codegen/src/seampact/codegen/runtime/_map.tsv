@@ -1,0 +1,549 @@
+dir	python/codegen/src/seampact/codegen/runtime		The framework-free runtime of generated Python code: step...
+sub	python/codegen/src/seampact/codegen/runtime/pydantic	The type layer of the generated Pydantic models FastAPI a...
+file	python/codegen/src/seampact/codegen/runtime/__init__.py	The framework-free runtime of generated Python code: step 1's raw-target match and decoding, the wire codec,
+sym	python/codegen/src/seampact/codegen/runtime/__init__.py	__all__	variable	protected		
+file	python/codegen/src/seampact/codegen/runtime/access_kinds.py	The access kind of an operation, which a framework's own security layer is configured by (ADR 0027 "DRF" and
+sym	python/codegen/src/seampact/codegen/runtime/access_kinds.py	ACCESS_KINDS	variable	public		The kinds of the PHP targets' native security layers: a signed identity never shares the classes of a signed-in caller's routes.
+sym	python/codegen/src/seampact/codegen/runtime/access_kinds.py	SIGNED_KIND	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/access_kinds.py	access_kind	function	public		`public`, `optional` or `identity` from the operation's access, or `signed` when a signature verifies its
+file	python/codegen/src/seampact/codegen/runtime/access_steps.py	Steps 2 to 5 of the check order (ADR 0012 "The check order"), written once as coroutines for every Python
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	AccessHooks	class	public		The hooks one request may call, keyed by the contract's names; a placement builds them per request.
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	AccessState	class	public		What steps 2 to 5 read of one contract request and what they leave for the handler: `raw_parameters` the raw
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	CSRF_INVALID_ROLE	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	CredentialsType	class	public		The generated credentials class of one identity and its attribute per scheme id: the authenticate hook receives
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	HookCaller	class	public		How a placement calls a hook method: FastAPI awaits an `async def` and runs a `def` in its threadpool; a sync
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	UNAUTHENTICATED_ROLE	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_ANONYMOUS	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_BEARER	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_BEARER_PREFIX	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_COOKIE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_HEADER	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_OPTIONAL_ACCESS	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_RULE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_SIGNATURE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_authenticate	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_bearer_token	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_bucket_key_value	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_checked_path_value	function	protected	4	A path parameter that a scope, a subject or a bucket reads: decoded and checked by its type before any hook
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_cookie	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_credentials	function	protected	2	Each credential the operation's schemes find, by scheme id, and whether every one found is a cookie.
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_decide_requirements	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_first	function	protected	3	
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_neither	function	protected	4	
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_principal_member	function	protected	2	A principal member by its wire name, read through the principal schema's member table.
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_proof	function	protected	2	The body member a rule reads its proof from, checked first: an issue there is the `schemaInvalid` refusal
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_resolve_scopes	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_signed_request	function	protected	2	A signed route's signature, parsed from its header over the raw body the input step kept; a missing or
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_throttle_bucket	function	protected	2	The bucket a throttle rule counts in: its key is the SHA-256 hex of `[api, bucket, values]` as every target
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	decided	function	public	2	The decider's answer to `request`; a missing decider or an answer that is neither class fails the boundary.
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	extensions_of	function	public	4	A deep copy: a hook that changes what it got never changes the contract later requests read.
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	headers_view	function	public		Every header by lower-case name, with its values in order, as `RequestView` holds them.
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	refusal_of	function	public		The refusal of a hook's denial, whose code the operation must declare.
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	run_access_steps	function	public		Raises `ContractRefusal` with the operation's code, or `BoundaryFailureError` for a missing hook or an
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	subject_of	function	public	2	
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	subject_type	function	public		The subject type a right declares: its scope, or its schema type's dotted name.
+file	python/codegen/src/seampact/codegen/runtime/body_reader.py	Step 1's bounded body read: a declared `Content-Length` above the route's limit is refused before reading; the
+sym	python/codegen/src/seampact/codegen/runtime/body_reader.py	BodyRead	class	public		The decoded bytes, or the role of the refusal; `repr` never shows the bytes.
+sym	python/codegen/src/seampact/codegen/runtime/body_reader.py	PAYLOAD_TOO_LARGE_ROLE	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/body_reader.py	SCHEMA_INVALID_ROLE	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/body_reader.py	UNSUPPORTED_MEDIA_TYPE_ROLE	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/body_reader.py	_GZIP_WINDOW	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/body_reader.py	_IDENTITY_CODINGS	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/body_reader.py	_WINDOWS	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/body_reader.py	_inflate	function	protected		
+sym	python/codegen/src/seampact/codegen/runtime/body_reader.py	read_body	function	public		
+file	python/codegen/src/seampact/codegen/runtime/cache_headers.py	The cache headers of a success the boundary writes (ADR 0012 step 10): `Cache-Control` by caller kind, `Vary`, and
+sym	python/codegen/src/seampact/codegen/runtime/cache_headers.py	ETAG	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/cache_headers.py	NOT_MODIFIED	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/cache_headers.py	VARY	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/cache_headers.py	_ANONYMOUS	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/cache_headers.py	_ANY_TAG	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/cache_headers.py	_IDENTIFIED	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/cache_headers.py	_WEAK_ETAG_PREFIX	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/cache_headers.py	_cache_control	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/cache_headers.py	_if_none_match_holds	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/cache_headers.py	strong_etag	function	public		The quoted SHA-256 base64url of the body bytes, without padding.
+sym	python/codegen/src/seampact/codegen/runtime/cache_headers.py	with_cache_headers	function	public		
+file	python/codegen/src/seampact/codegen/runtime/contract.py	The api's contract as the boundary reads it: the IR view of the kept operations and the declarations they read,
+sym	python/codegen/src/seampact/codegen/runtime/contract.py	ApiContract	class	public		`ir_view` is the IR's JSON subset the generator wrote (`api`, `formats`, `errors`, `schemas`, `enums`,
+sym	python/codegen/src/seampact/codegen/runtime/contract.py	HEADER_PART	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/contract.py	INTERNAL_STATUS	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/contract.py	NOT_FOUND_ROLE	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/contract.py	PATH_PART	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/contract.py	PROOFS_PART	variable	public		The parts of an operation's input whose wire names `operation_members` maps: its path, query and header
+sym	python/codegen/src/seampact/codegen/runtime/contract.py	QUERY_PART	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/contract.py	ROLE_OF_STATUS	variable	public		The role a framework's HTTP error takes on a contract route, by its status; another status has no role.
+sym	python/codegen/src/seampact/codegen/runtime/contract.py	UNDECLARED_STATUS_ROLE	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/contract.py	_GET	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/contract.py	_HEAD	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/contract.py	_IGNORE_POLICY	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/contract.py	_KNOWN_PARTS	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/contract.py	_REFUSE_POLICY	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/contract.py	_under	function	protected	2	
+file	python/codegen/src/seampact/codegen/runtime/cors_preflight.py	A CORS preflight: an `OPTIONS` request with `Origin` and `Access-Control-Request-Method`, which no contract
+sym	python/codegen/src/seampact/codegen/runtime/cors_preflight.py	_ORIGIN	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/cors_preflight.py	_PREFLIGHT_METHOD	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/cors_preflight.py	_REQUESTED_METHOD	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/cors_preflight.py	is_cors_preflight	function	public		`header_names` in any case; the method as sent, since HTTP methods are case-sensitive.
+file	python/codegen/src/seampact/codegen/runtime/deadline.py	The request deadline (grammar section 9, a header of semantic `deadline`): an RFC 3339 instant the caller sends in
+sym	python/codegen/src/seampact/codegen/runtime/deadline.py	DEADLINE_EXCEEDED_ROLE	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/deadline.py	RequestDeadline	class	public		The instant the caller stops waiting, aware of its offset.
+sym	python/codegen/src/seampact/codegen/runtime/deadline.py	_FORMAT_RULE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/deadline.py	_HEADER_PART	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/deadline.py	_MILLISECONDS_PER_SECOND	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/deadline.py	deadline_exceeded	function	public	2	The refusal a handler raises when the deadline passes while it works.
+sym	python/codegen/src/seampact/codegen/runtime/deadline.py	request_deadline	function	public		
+sym	python/codegen/src/seampact/codegen/runtime/deadline.py	sent_deadline	function	public		The deadline a header's text carries, None when the caller sent none.
+file	python/codegen/src/seampact/codegen/runtime/digests.py	The SHA-256 digests of the boundary (the throttle bucket key, and later the idempotency key and the strong ETag),
+sym	python/codegen/src/seampact/codegen/runtime/digests.py	_DECIMAL_TEXT	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/digests.py	_INDEX_NAME	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/digests.py	_MAX_SAFE_INTEGER	variable	protected		2^53 - 1: an integer past it is written as the double JavaScript reads it as, so `str` would differ.
+sym	python/codegen/src/seampact/codegen/runtime/digests.py	_NOT_AN_INDEX	variable	protected		2^32 - 1, the first integer that is not an array index in JavaScript.
+sym	python/codegen/src/seampact/codegen/runtime/digests.py	_PLAIN_LOWER_EXPONENT	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/digests.py	_PLAIN_UPPER_EXPONENT	variable	protected		`JSON.stringify` writes an exponent from 1e21 up and below 1e-6.
+sym	python/codegen/src/seampact/codegen/runtime/digests.py	_UTF16	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/digests.py	_as_double	function	protected	2	The double JavaScript reads an integer literal as, infinite past the largest double, which it writes `null`.
+sym	python/codegen/src/seampact/codegen/runtime/digests.py	_name_order	function	protected	2	Array-index names first in numeric order, as every JavaScript object orders its own keys, then the others by
+sym	python/codegen/src/seampact/codegen/runtime/digests.py	_number	function	protected	3	A number as JavaScript prints its double: the shortest digits, plain between 1e-6 and 1e21, an exponent
+sym	python/codegen/src/seampact/codegen/runtime/digests.py	canonical	function	public	3	`value` as `JSON.stringify` writes it, object members sorted by name.
+sym	python/codegen/src/seampact/codegen/runtime/digests.py	hex_of	function	public		The SHA-256 of the canonical JSON of `parts`, as lowercase hex.
+file	python/codegen/src/seampact/codegen/runtime/failures.py	What stops a contract request before its handler's reply: a refusal answered with one of the api's codes, and a
+sym	python/codegen/src/seampact/codegen/runtime/failures.py	BoundaryFailureError	class	public		A fault of the generated code or the handler that the boundary answers with the api's 500, logged with the
+sym	python/codegen/src/seampact/codegen/runtime/failures.py	ContractRefusal	class	public		A request the boundary answers with `code` of `api`, its params rendered from the code's role binding.
+sym	python/codegen/src/seampact/codegen/runtime/failures.py	failure_place	function	public		The exception's class and where it was raised; the boundary's own failures name no input and keep their
+file	python/codegen/src/seampact/codegen/runtime/field_rights.py	Field rights (ADR 0012 section 6, Restricted fields): step 7 refuses a restricted top-level input member sent
+sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_ABSENT	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_FORBIDDEN_ROLE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_HOLDER_FIELD	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_INPUT	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_ITEMS_SHAPES	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_OUTPUT	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_STRIP	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_TABLE_SHAPE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_WILDCARD	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_allowed	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_forbidden_field	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_holders	function	protected	2	The objects a pointer's parent segments reach, `*` standing for every item of an array.
+sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_instances	function	protected	2	A table's values and a list's or page's items are each an instance of the body's schema.
+sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_pointer_segments	function	protected	3	The member names a JSON pointer walks, `~1` and `~0` unescaped.
+sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_request	function	protected	3	
+sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	checked_input_fields	function	public		The decoded body with each restricted member the decider denies left out under `strip`.
+sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	visible_output	function	public		
+file	python/codegen/src/seampact/codegen/runtime/framework_routes.py	The entry's `frameworkRoutes` allow-list as the Python boot checks read it (FR-25): an app route at or under one of
+sym	python/codegen/src/seampact/codegen/runtime/framework_routes.py	FrameworkRouteRule	class	public		An item of the entry's `frameworkRoutes`: `path` a pattern where `*` takes one segment and `**` any number,
+sym	python/codegen/src/seampact/codegen/runtime/framework_routes.py	_ANY_NUMBER	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/framework_routes.py	_CATCH_ALL_ROUTE_SEGMENT	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/framework_routes.py	_segment_rule	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/framework_routes.py	_segments	function	protected	3	
+sym	python/codegen/src/seampact/codegen/runtime/framework_routes.py	_takes	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/framework_routes.py	_under	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/framework_routes.py	allow_listed	function	public		
+sym	python/codegen/src/seampact/codegen/runtime/framework_routes.py	base_path_of	function	public		The first base path `path` sits at or under, None when it sits under none.
+file	python/codegen/src/seampact/codegen/runtime/framework_versions.py	The framework versions `generate` accepted (ADR 0026 "The boot check"): the generated code records, per framework
+sym	python/codegen/src/seampact/codegen/runtime/framework_versions.py	AcceptedFramework	class	public		A distribution (`fastapi`) and the units `generate` accepted for it, compared by `unit`.
+sym	python/codegen/src/seampact/codegen/runtime/framework_versions.py	VersionUnit	class	public		
+sym	python/codegen/src/seampact/codegen/runtime/framework_versions.py	_VERSION	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/framework_versions.py	_units	function	protected	3	
+sym	python/codegen/src/seampact/codegen/runtime/framework_versions.py	_untested_minor	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/framework_versions.py	_version_problem	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/framework_versions.py	framework_version_problems	function	public		
+sym	python/codegen/src/seampact/codegen/runtime/framework_versions.py	framework_version_warnings	function	public		One line per installed framework whose minor is outside the tested minors of its major.
+file	python/codegen/src/seampact/codegen/runtime/handler_call.py	How an async placement calls a handler or hook method (ADR 0026 "Sync and async"): an `async def` on the event
+sym	python/codegen/src/seampact/codegen/runtime/handler_call.py	ThreadRunner	class	public		Runs a plain `def` off the event loop and gives back its result.
+sym	python/codegen/src/seampact/codegen/runtime/handler_call.py	call_handler_in	function	public		
+file	python/codegen/src/seampact/codegen/runtime/handler_reply.py	The reply of a handler's result or of a raised contract exception (ADR 0026 "The reply path"): a declared success
+sym	python/codegen/src/seampact/codegen/runtime/handler_reply.py	ReplyContext	class	public		What a success reads of its request: the access steps' state and hooks (the output field rights ask the
+sym	python/codegen/src/seampact/codegen/runtime/handler_reply.py	_ITEMS	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/handler_reply.py	_ITEM_SHAPE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/handler_reply.py	_PAGE_SHAPE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/handler_reply.py	_page	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/handler_reply.py	code_reply	function	public	2	A declared code of the operation, its params model written in wire names.
+sym	python/codegen/src/seampact/codegen/runtime/handler_reply.py	result_reply	function	public		
+file	python/codegen/src/seampact/codegen/runtime/hinted_values.py	A generated frozen dataclass built from a tree keyed by Python attribute whose scalars are already converted, each
+sym	python/codegen/src/seampact/codegen/runtime/hinted_values.py	_converted	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/hinted_values.py	built_dataclass	function	public		
+file	python/codegen/src/seampact/codegen/runtime/hook_check.py	The hook problems of the boot check (ADR 0016 "The boot check"): an identity without its authenticate hook, a scope
+sym	python/codegen/src/seampact/codegen/runtime/hook_check.py	HookFixes	class	public		How the app registers each kind of hook, ending a problem line.
+sym	python/codegen/src/seampact/codegen/runtime/hook_check.py	HookNeeds	class	public		The hook names the api's operations call, in first-use order.
+sym	python/codegen/src/seampact/codegen/runtime/hook_check.py	_add	function	protected	5	
+sym	python/codegen/src/seampact/codegen/runtime/hook_check.py	hook_needs	function	public		The hooks the given operations call, every operation of the api by default.
+sym	python/codegen/src/seampact/codegen/runtime/hook_check.py	hook_problems	function	public		
+file	python/codegen/src/seampact/codegen/runtime/idempotency.py	Idempotency at the boundary (ADR 0012 "Target obligations"): after the input step, the claim's fixed-size key and
+sym	python/codegen/src/seampact/codegen/runtime/idempotency.py	IN_PROGRESS_ROLE	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/idempotency.py	IdempotencyClaimed	class	public		The request holds the record of `key`: its handler runs, then the placement settles the record.
+sym	python/codegen/src/seampact/codegen/runtime/idempotency.py	IdempotencyReplayed	class	public		The stored reply of an earlier request with the same key and input: the handler must not run.
+sym	python/codegen/src/seampact/codegen/runtime/idempotency.py	IdempotencyStart	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/idempotency.py	IdempotencyStoreFailure	class	public		The store failed after the reply was decided, so the reply stands: the placement logs `reason` with `cause`
+sym	python/codegen/src/seampact/codegen/runtime/idempotency.py	KEY_REUSED_ROLE	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/idempotency.py	_AUTHORIZATION_HEADER	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/idempotency.py	_BOUNDARY	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/idempotency.py	_CLIENT_ERROR_FLOOR	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/idempotency.py	_CONTENT_HEADER_PREFIX	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/idempotency.py	_DERIVED	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/idempotency.py	_REPLAYED	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/idempotency.py	_SERVER_ERROR_FLOOR	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/idempotency.py	_UNION_TAG_DERIVATION	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/idempotency.py	_credential_headers	function	protected	2	The headers carrying a credential, lower case: a retry after a token or session refresh is the same request.
+sym	python/codegen/src/seampact/codegen/runtime/idempotency.py	_fingerprint_headers	function	protected	2	The header params a retry repeats: those the author declared, and a union tag.
+sym	python/codegen/src/seampact/codegen/runtime/idempotency.py	_is_kept_for_replay	function	protected	2	A server error is dropped, and so is an error reply its sender marked no-store; a no-store success is kept,
+sym	python/codegen/src/seampact/codegen/runtime/idempotency.py	_replayed	function	protected	2	The stored reply as it went out, authored by the boundary; a stored success carries the replay header.
+sym	python/codegen/src/seampact/codegen/runtime/idempotency.py	_stored_headers	function	protected	2	The contract reply only: its content headers and the headers the operation declares for its status.
+sym	python/codegen/src/seampact/codegen/runtime/idempotency.py	abandon_idempotency	function	public		
+sym	python/codegen/src/seampact/codegen/runtime/idempotency.py	begin_idempotency	function	public		
+sym	python/codegen/src/seampact/codegen/runtime/idempotency.py	enforces_idempotency	function	public		Whether the boundary enforces the operation's idempotency, so it needs the api's idempotency store.
+sym	python/codegen/src/seampact/codegen/runtime/idempotency.py	idempotency_fingerprint	function	public	2	The digest a retry under the same key must match: the method, the contract path and the decoded input, its
+sym	python/codegen/src/seampact/codegen/runtime/idempotency.py	idempotency_partition_key	function	public	2	
+sym	python/codegen/src/seampact/codegen/runtime/idempotency.py	settle_idempotency	function	public		
+file	python/codegen/src/seampact/codegen/runtime/input_decoding.py	Step 1's decoding: the path parameters percent-decoded from the raw path, the query from the raw query string, the
+sym	python/codegen/src/seampact/codegen/runtime/input_decoding.py	DecodedInput	class	public		The params by name, decoded by the IR's wire form, and the body tree (None when the request carries none);
+sym	python/codegen/src/seampact/codegen/runtime/input_decoding.py	IncomingRequest	class	public		What a placement reads of a contract request: header names in lower case, the first value of each.
+sym	python/codegen/src/seampact/codegen/runtime/input_decoding.py	Issue	class	public		One refused input value: where (`path`, `query`, `header`, `body`), the JSON pointer and the contract rule.
+sym	python/codegen/src/seampact/codegen/runtime/input_decoding.py	_CONTENT_ENCODING	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/input_decoding.py	_CONTENT_LENGTH	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/input_decoding.py	_CONTENT_TYPE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/input_decoding.py	_LONE_SURROGATE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/input_decoding.py	_MAX_JSON_DEPTH	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/input_decoding.py	_TRANSFER_ENCODING	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/input_decoding.py	_body_bytes	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/input_decoding.py	_carries_body	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/input_decoding.py	_depth	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/input_decoding.py	_holds_lone_surrogate	function	protected	2	A string with a lone surrogate, in a value or a key, which is not Unicode text.
+sym	python/codegen/src/seampact/codegen/runtime/input_decoding.py	_json_tree	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/input_decoding.py	_query	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/input_decoding.py	_refuse_constant	function	protected	2	`NaN` and the infinities are not JSON.
+sym	python/codegen/src/seampact/codegen/runtime/input_decoding.py	decode_input	function	public		
+sym	python/codegen/src/seampact/codegen/runtime/input_decoding.py	role_refusal	function	public	2	
+sym	python/codegen/src/seampact/codegen/runtime/input_decoding.py	schema_invalid	function	public	2	The operation's `schemaInvalid` refusal with its issues.
+file	python/codegen/src/seampact/codegen/runtime/input_rules.py	Step 8b of the check order (ADR 0028): the app's own input rules, run after the idempotency claim, on a copy of each
+sym	python/codegen/src/seampact/codegen/runtime/input_rules.py	APP_RULE_PREFIX	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/input_rules.py	BODY_PART	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/input_rules.py	INVALID_RULE	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/input_rules.py	InputRuleSets	variable	public		What an app registers: its rules by operation id, then by input part (`path`, `query`, `headers`, `body`).
+sym	python/codegen/src/seampact/codegen/runtime/input_rules.py	MAX_RENDERED_ISSUES	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/input_rules.py	PartCheck	class	public		The app's rules on one part of one operation.
+sym	python/codegen/src/seampact/codegen/runtime/input_rules.py	RULE_PARTS	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/input_rules.py	RuleNameLog	class	public		Renders the name an app rule reports, and logs the fix once per rule that has no usable name.
+sym	python/codegen/src/seampact/codegen/runtime/input_rules.py	WIRE_PART	variable	public		The contract's name of each part an app registers rules on; the contract calls the headers `header`.
+sym	python/codegen/src/seampact/codegen/runtime/input_rules.py	_NAME	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/input_rules.py	_UUID_SHAPED	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/input_rules.py	input_rule_problems	function	public		
+sym	python/codegen/src/seampact/codegen/runtime/input_rules.py	refuse_by_rules	function	public		
+file	python/codegen/src/seampact/codegen/runtime/ir_view.py	Typed reads of the IR view the generated code holds as JSON values: a missing or mistyped member reads as an
+sym	python/codegen/src/seampact/codegen/runtime/ir_view.py	IrJson	variable	public		A JSON value as the generated code writes it, so a type checker reads each empty object or array it holds.
+sym	python/codegen/src/seampact/codegen/runtime/ir_view.py	IrMap	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/ir_view.py	_EMPTY	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/ir_view.py	ir_int	function	public		
+sym	python/codegen/src/seampact/codegen/runtime/ir_view.py	ir_list	function	public		
+sym	python/codegen/src/seampact/codegen/runtime/ir_view.py	ir_map	function	public		
+sym	python/codegen/src/seampact/codegen/runtime/ir_view.py	ir_maps	function	public		Each member of the list that is a map.
+sym	python/codegen/src/seampact/codegen/runtime/ir_view.py	ir_string	function	public		
+sym	python/codegen/src/seampact/codegen/runtime/ir_view.py	ir_strings	function	public		
+sym	python/codegen/src/seampact/codegen/runtime/ir_view.py	ir_true	function	public		
+file	python/codegen/src/seampact/codegen/runtime/native_docs.py	seampact's operation objects and components a `nativeDocs` placement carries (ADR 0026 "Native docs"), read from the
+sym	python/codegen/src/seampact/codegen/runtime/native_docs.py	DocumentJoin	class	public		Whose document the api's operations join, as a refusal names them: the framework's and the api's names.
+sym	python/codegen/src/seampact/codegen/runtime/native_docs.py	JsonObject	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/native_docs.py	NativeDocs	class	public		What `nativeDocs` adds to FastAPI's document: each kept operation's object by operation id, and seampact's
+sym	python/codegen/src/seampact/codegen/runtime/native_docs.py	NativeDocsError	class	public		The framework's document and seampact's name one component with two values, or the generated file does not
+sym	python/codegen/src/seampact/codegen/runtime/native_docs.py	NativeOperation	class	public		seampact's operation object of one contract operation, with the path and lower-case method it sits under in
+sym	python/codegen/src/seampact/codegen/runtime/native_docs.py	_COMPONENTS	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/native_docs.py	_METHOD	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/native_docs.py	_OPERATION	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/native_docs.py	_OPERATIONS	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/native_docs.py	_PATH	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/native_docs.py	_member	function	protected	5	The object `document` holds at `key`, added empty when absent.
+sym	python/codegen/src/seampact/codegen/runtime/native_docs.py	_text_member	function	protected	3	
+sym	python/codegen/src/seampact/codegen/runtime/native_docs.py	add_native_docs	function	public		
+sym	python/codegen/src/seampact/codegen/runtime/native_docs.py	json_object	function	public	6	
+sym	python/codegen/src/seampact/codegen/runtime/native_docs.py	read_native_docs	function	public		The generated `native_docs.json` beside the placement module.
+sym	python/codegen/src/seampact/codegen/runtime/native_docs.py	require_every_operation	function	public		An operation `native_docs.json` lacks means the file is stale or edited: fail at boot, not in the document.
+file	python/codegen/src/seampact/codegen/runtime/page_facts.py	The fact table of a generated page class: the paging style's fact name of each attribute, written by the generator
+sym	python/codegen/src/seampact/codegen/runtime/page_facts.py	PAGE_FACTS	variable	public		The class attribute of a generated page that holds its table, attribute name to fact name.
+sym	python/codegen/src/seampact/codegen/runtime/page_facts.py	page_facts	function	public		The page's attribute values by fact name, read through its class's fact table.
+file	python/codegen/src/seampact/codegen/runtime/page_reply.py	The page a paged list answers (ADR 0002 section 14): the limit the handler receives, then the body, headers and
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	LINK	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	PageParts	class	public		The page body (`{}` when the template writes none) and the headers its style writes, names in lower case.
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_AFTER_ROLE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_BEFORE_ROLE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_CLAMP	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_CURSOR	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_DEFAULT_PAGE_BASE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_EXCLUSIVE_CURSORS_RULE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_FIRST_OFFSET	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_INT64_MAX	variable	protected		The largest position the contract's int64 page and offset parameters carry.
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_LIMIT_ROLE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_MORE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_NULL_ABSENT	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_OFFSET	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_PAGE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_PageLinks	class	protected		The query the client sent and what each link starts with: nothing under relative URLs, the public origin and
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_SINCE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_TOTAL	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_add_numbered_slots	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_add_token_slots	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_effective_limit	function	protected	3	The default for none sent, `maxLimit` for a larger one under `clamp`.
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_headers	function	protected	2	The style's headers, each its value's text; an absent or null value writes none.
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_is_int	function	protected	7	
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_limit_of	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_page_body	function	protected	2	The style's own body, or the format's page body, whose `$meta` the style's meta joins.
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_page_url	function	protected	3	Under relative URLs a query-only reference (RFC 3986): it resolves against the URL the client called, so it
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_position_at	function	protected	4	The page number, or the offset, of the page at `index`.
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_position_role	function	protected	3	A cursor style may carry its position in `after` and `before` instead of `cursor`.
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_rendered_meta	function	protected	2	The style's meta members, joined into the format's `$meta`; none leaves `$meta` without a value.
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_role_name	function	protected	5	
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_role_of	function	protected	4	
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_style	function	protected	4	
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_url_base	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_with_query_member	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	_without_query_members	function	protected	3	
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	cursor_issues	function	public		A style whose cursors travel in an `after` and a `before` parameter takes one of them: both sent is one
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	filled_page_query	function	public		The query the handler receives: the route's default limit when the client sent none, and the route's
+sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	page_parts	function	public		
+file	python/codegen/src/seampact/codegen/runtime/pattern.py	The framework-free pattern check: a contract pattern's normalised form (ADR 0003 section 9) translated for
+sym	python/codegen/src/seampact/codegen/runtime/pattern.py	ContractPattern	class	public		
+sym	python/codegen/src/seampact/codegen/runtime/pattern.py	_ANCHORS	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/pattern.py	_ASTRAL_ESCAPE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/pattern.py	_escape	function	protected	2	The escape starting after the backslash at `index - 1`, and the index after it.
+sym	python/codegen/src/seampact/codegen/runtime/pattern.py	contract_pattern	function	public		The compiled check of a normalised pattern, compiled once per process.
+sym	python/codegen/src/seampact/codegen/runtime/pattern.py	python_regex	function	public	2	The `re` source of a normalised pattern.
+file	python/codegen/src/seampact/codegen/runtime/principal_members.py	The members of an authenticated principal the boundary reads (ADR 0023 "Keys"): only those the principal schema
+sym	python/codegen/src/seampact/codegen/runtime/principal_members.py	principal_members	function	public		
+file	python/codegen/src/seampact/codegen/runtime/public_origin.py	The origin absolute URLs start with (`api.wire.urls: absolute`): a scheme, a host and an optional port, from the
+sym	python/codegen/src/seampact/codegen/runtime/public_origin.py	_ABSOLUTE_URLS	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/public_origin.py	_AUTHORITY_END	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/public_origin.py	_EXAMPLE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/public_origin.py	_HIGHEST_PORT	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/public_origin.py	_HOST_AND_PORT	variable	protected		What Java's `URI` reads as a server authority: a DNS name or IPv4 address, or a bracketed IPv6 address, then an optional port of digits.
+sym	python/codegen/src/seampact/codegen/runtime/public_origin.py	_LOWEST_PORT	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/public_origin.py	_SCHEMES	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/public_origin.py	_SCHEME_SEPARATOR	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/public_origin.py	_USER_INFO_SEPARATOR	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/public_origin.py	_problem_of	function	protected	3	
+sym	python/codegen/src/seampact/codegen/runtime/public_origin.py	configured_origin	function	public		The configured origin under absolute URLs; None under relative ones, or when the boot check refuses it.
+sym	python/codegen/src/seampact/codegen/runtime/public_origin.py	public_origin_problem	function	public		The boot check's problem with the origin set in `setting`: one set under relative URLs, or a missing or invalid
+sym	python/codegen/src/seampact/codegen/runtime/public_origin.py	writes_absolute_urls	function	public		
+file	python/codegen/src/seampact/codegen/runtime/raw_target.py	The raw request target as the client sent it, without its query: the ASGI `raw_path` (minus a raw prefix equal to
+sym	python/codegen/src/seampact/codegen/runtime/raw_target.py	RawTarget	class	public		`path` starts with `/`; `query` is the raw query string; `raw` is False when the server gave no raw target
+sym	python/codegen/src/seampact/codegen/runtime/raw_target.py	_BYTES_AS_TEXT	variable	protected		ASGI and WSGI carry raw bytes as Latin-1 text, one character per byte.
+sym	python/codegen/src/seampact/codegen/runtime/raw_target.py	_ORIGIN	variable	protected		An absolute-form request target (`http://host/path`) keeps only its path.
+sym	python/codegen/src/seampact/codegen/runtime/raw_target.py	_raw_text	function	protected	3	A decoded prefix as the raw bytes of a target spell it when sent unescaped.
+sym	python/codegen/src/seampact/codegen/runtime/raw_target.py	_rooted	function	protected	6	
+sym	python/codegen/src/seampact/codegen/runtime/raw_target.py	_stripped_prefix	function	protected	3	`path` after `prefix` when the prefix ends at a segment boundary, else None.
+sym	python/codegen/src/seampact/codegen/runtime/raw_target.py	_text	function	protected	8	
+sym	python/codegen/src/seampact/codegen/runtime/raw_target.py	_without_query	function	protected	3	
+sym	python/codegen/src/seampact/codegen/runtime/raw_target.py	asgi_raw_target	function	public		None when `root_path` is set and the target does not start with it: the request is not a contract request.
+sym	python/codegen/src/seampact/codegen/runtime/raw_target.py	without_origin	function	public	3	The path of an absolute-form target (RFC 9112 section 3.2.2) without its `scheme://authority`.
+sym	python/codegen/src/seampact/codegen/runtime/raw_target.py	wsgi_raw_target	function	public		The raw target minus `SCRIPT_NAME`, None (not a contract request) when it does not start with a non-empty
+file	python/codegen/src/seampact/codegen/runtime/replies.py	Writes every contract reply as status, headers and bytes: a contract error in the api's format, a role's code, the
+sym	python/codegen/src/seampact/codegen/runtime/replies.py	CACHE_CONTROL	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/replies.py	CONTENT_TYPE	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/replies.py	JSON_MEDIA	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/replies.py	NO_STORE	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/replies.py	Reply	class	public		A reply the boundary writes; header names are lower case.
+sym	python/codegen/src/seampact/codegen/runtime/replies.py	_MILLISECONDS_PER_SECOND	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/replies.py	_NULL_ABSENT	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/replies.py	_PAYLOAD_SLOT	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/replies.py	_SECONDS_UNIT	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/replies.py	_is_bare_payload	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/replies.py	_retry_header	function	protected	2	The delay param of a refusal, in integer milliseconds, written in its retry header's unit.
+sym	python/codegen/src/seampact/codegen/runtime/replies.py	error_reply	function	public		
+sym	python/codegen/src/seampact/codegen/runtime/replies.py	internal_error_reply	function	public		The api's 500; the placement logs the cause and tells the unexpected-error listener.
+sym	python/codegen/src/seampact/codegen/runtime/replies.py	json_bytes	function	public		The boundary's JSON: UTF-8, no escaped slashes or non-ASCII, `1.0` kept; NaN and infinities refused.
+sym	python/codegen/src/seampact/codegen/runtime/replies.py	role_params	function	public		
+sym	python/codegen/src/seampact/codegen/runtime/replies.py	role_reply	function	public		The role's code in the api's format, or a bare status when the api declares no code for the role.
+sym	python/codegen/src/seampact/codegen/runtime/replies.py	success_body	function	public		The success body in its format's envelope (ADR 0002 section 13): the payload itself under a bare format.
+file	python/codegen/src/seampact/codegen/runtime/reply_verdict.py	Step 10, the outgoing response check (ADR 0016), on a reply the placement has in hand: a reply the boundary wrote
+sym	python/codegen/src/seampact/codegen/runtime/reply_verdict.py	AuthoredReplies	class	public		The replies the boundary wrote for one request, kept in the request's state.
+sym	python/codegen/src/seampact/codegen/runtime/reply_verdict.py	AuthoredReply	class	public		
+sym	python/codegen/src/seampact/codegen/runtime/reply_verdict.py	FrameworkEtagMode	class	public		
+sym	python/codegen/src/seampact/codegen/runtime/reply_verdict.py	MAX_CHECKED_ERROR_BODY_BYTES	variable	public	2	
+sym	python/codegen/src/seampact/codegen/runtime/reply_verdict.py	OutgoingReply	class	public		A reply as it leaves the app: lower-case header names; `body` None when it was not held (a stream, or past
+sym	python/codegen/src/seampact/codegen/runtime/reply_verdict.py	ResponsesMode	class	public		
+sym	python/codegen/src/seampact/codegen/runtime/reply_verdict.py	Verdict	class	public		The reply to send; `violation` names what the check found, `replaced` tells the api's 500 took its place.
+sym	python/codegen/src/seampact/codegen/runtime/reply_verdict.py	_CONTENT_ENCODING	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/reply_verdict.py	_DEFLATE_WINDOW	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/reply_verdict.py	_ERROR_FLOOR	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/reply_verdict.py	_ETAG	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/reply_verdict.py	_GZIP_WINDOW	variable	protected		`wbits` of zlib: a gzip header, and a zlib header for HTTP's `deflate`.
+sym	python/codegen/src/seampact/codegen/runtime/reply_verdict.py	_HEAD	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/reply_verdict.py	_code_member	function	protected	2	The top-level member of the format's error body that the `code` slot fills.
+sym	python/codegen/src/seampact/codegen/runtime/reply_verdict.py	_decoded	function	protected	2	The body without its content coding; None for a coding the standard library cannot decode (`br`) or a
+sym	python/codegen/src/seampact/codegen/runtime/reply_verdict.py	_digest	function	protected	3	
+sym	python/codegen/src/seampact/codegen/runtime/reply_verdict.py	_error_body_violation	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/reply_verdict.py	_without_foreign_etag	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/reply_verdict.py	foreign_reply_violation	function	public	2	
+sym	python/codegen/src/seampact/codegen/runtime/reply_verdict.py	verdict	function	public	2	
+file	python/codegen/src/seampact/codegen/runtime/requirement_params.py	The params a decide request carries: the use site's values as the right's or rule's generated params class, a
+sym	python/codegen/src/seampact/codegen/runtime/requirement_params.py	_DECLARATIONS	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/requirement_params.py	_ITEM_RULES	variable	protected		An array's item counts, checked as lengths: each length rule names its item rule.
+sym	python/codegen/src/seampact/codegen/runtime/requirement_params.py	_OBJECT_SCHEMA	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/requirement_params.py	_ParamsCheck	class	protected	2	The params values checked against their schema and renamed to Python attributes, scalars converted; each
+sym	python/codegen/src/seampact/codegen/runtime/requirement_params.py	_REGENERATE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/requirement_params.py	_UNKNOWN_KEYS_RULE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/requirement_params.py	_ValidatingModel	class	protected		A generated Pydantic model, read without importing Pydantic, which the DRF target does not install.
+sym	python/codegen/src/seampact/codegen/runtime/requirement_params.py	_params_instance	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/requirement_params.py	requirement_params	function	public		`use_site` is the requirement or the field right of the IR.
+file	python/codegen/src/seampact/codegen/runtime/response_header_entries.py	The entries a success's derived response headers are written from (ADR 0004 section 7), resolved from the IR: the
+sym	python/codegen/src/seampact/codegen/runtime/response_header_entries.py	EntityTagHeader	class	public		The strong entity tag of the item's version `field`.
+sym	python/codegen/src/seampact/codegen/runtime/response_header_entries.py	HeaderEntry	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/response_header_entries.py	HeaderProblem	class	public		Why the boundary cannot write a response header: `code` the form or the IR rule, `description` the header.
+sym	python/codegen/src/seampact/codegen/runtime/response_header_entries.py	ProblemKind	class	public		Whether a header the boundary cannot write waits for a later release, or breaks a rule the compiler keeps.
+sym	python/codegen/src/seampact/codegen/runtime/response_header_entries.py	SuccessorLinkHeader	class	public		The successor's link: `path` the successor's mounted path with `{name}` params, each the request's own.
+sym	python/codegen/src/seampact/codegen/runtime/response_header_entries.py	TextHeader	class	public		A fixed text: a deprecation or sunset date.
+sym	python/codegen/src/seampact/codegen/runtime/response_header_entries.py	_CALENDAR_DATE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/response_header_entries.py	_CONCURRENCY_DERIVATION	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/response_header_entries.py	_DEPRECATION	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/response_header_entries.py	_EPOCH	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/response_header_entries.py	_HEADER_SOURCE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/response_header_entries.py	_MONTHS	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/response_header_entries.py	_SUCCESSOR_LINK	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/response_header_entries.py	_SUNSET	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/response_header_entries.py	_WEEKDAYS	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/response_header_entries.py	_calendar_day	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/response_header_entries.py	_deprecation_entry	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/response_header_entries.py	_entity_tag_entry	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/response_header_entries.py	_if_match_field	function	protected	3	
+sym	python/codegen/src/seampact/codegen/runtime/response_header_entries.py	_same_origin	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/response_header_entries.py	_successor_link_entry	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/response_header_entries.py	deprecation_value	function	public		RFC 9745: `@` and the unix seconds of the day at 00:00:00 UTC.
+sym	python/codegen/src/seampact/codegen/runtime/response_header_entries.py	response_header_entry	function	public		
+sym	python/codegen/src/seampact/codegen/runtime/response_header_entries.py	sunset_value	function	public		RFC 8594 and RFC 9110 section 5.6.7: the IMF-fixdate of the day at 00:00:00 GMT.
+file	python/codegen/src/seampact/codegen/runtime/response_headers.py	The response headers a success writes from its response's entries (ADR 0004 section 7): the Deprecation and Sunset
+sym	python/codegen/src/seampact/codegen/runtime/response_headers.py	DerivedHeaders	class	public		A success's derived headers: those of a success, and the entity tag, which a 304 keeps too.
+sym	python/codegen/src/seampact/codegen/runtime/response_headers.py	_ENTITY_TAG_TEXT	variable	protected		RFC 9110 section 8.8.3 `etagc`: a version whose text holds another character makes no strong entity tag.
+sym	python/codegen/src/seampact/codegen/runtime/response_headers.py	_PATH_PARAM	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/response_headers.py	_is_safe_integer	function	protected	2	A version beyond 2^53 - 1 is no ETag: a JavaScript client could not hold it exactly, so every target refuses it.
+sym	python/codegen/src/seampact/codegen/runtime/response_headers.py	_version_entity_tag	function	protected	2	The item's version as a strong entity tag, `"7"`: the field's integer or text, as the client sends it back.
+sym	python/codegen/src/seampact/codegen/runtime/response_headers.py	derived_response_headers	function	public		
+sym	python/codegen/src/seampact/codegen/runtime/response_headers.py	successor_link	function	public	2	RFC 8288: `<target>; rel="<rel>"`, each param of the successor's path the request's param of the same name, its
+sym	python/codegen/src/seampact/codegen/runtime/response_headers.py	with_entity_tag	function	public		`headers` and the item's entity tag, which `cache.etag` then uses (grammar section 6).
+sym	python/codegen/src/seampact/codegen/runtime/response_headers.py	with_success_headers	function	public		`reply` with the success headers; the cache's 304 for a `success_status` reply is no success, so it keeps only
+file	python/codegen/src/seampact/codegen/runtime/route_match.py	The contract's operations as the boundary matches them against the raw path: each route's method and template
+sym	python/codegen/src/seampact/codegen/runtime/route_match.py	ContractRoute	class	public		
+sym	python/codegen/src/seampact/codegen/runtime/route_match.py	RouteMatch	class	public		The operation a raw path matched with its raw parameters; `operation_id` None for a path under one of the
+sym	python/codegen/src/seampact/codegen/runtime/route_match.py	TemplateSegment	class	public		
+sym	python/codegen/src/seampact/codegen/runtime/route_match.py	_DOT_SEGMENTS	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/route_match.py	_PARAMETER	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/route_match.py	_compare_specificity	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/route_match.py	most_specific_first	function	public		Literal segments sort before parameters at the first segment where two templates differ.
+file	python/codegen/src/seampact/codegen/runtime/run_settings.py	The run-time settings and generated types every Pydantic target's `bind_<api>()` hands its runtime: the settings
+sym	python/codegen/src/seampact/codegen/runtime/run_settings.py	OperationSettings	class	public		The run-time settings of one operation, which win over the api's.
+sym	python/codegen/src/seampact/codegen/runtime/run_settings.py	OperationTypes	class	public		The generated types of one operation the runtime builds and reads: its request, its success classes by status,
+sym	python/codegen/src/seampact/codegen/runtime/run_settings.py	RunSettings	class	public		The run-time settings `bind_<api>()` takes from the app's own settings; None keeps the target option.
+file	python/codegen/src/seampact/codegen/runtime/signature_header.py	A template scheme's signature header parsed by its format (ADR 0013 "Test vectors"), as every target parses it:
+sym	python/codegen/src/seampact/codegen/runtime/signature_header.py	SignatureHeader	class	public		The signed timestamp text when the format has one, and every signature the header carries, still encoded.
+sym	python/codegen/src/seampact/codegen/runtime/signature_header.py	_DIGITS	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/signature_header.py	_PAIR_FORMAT	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/signature_header.py	_SIGNATURE_SLOT	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/signature_header.py	_TIMESTAMP_SLOT	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/signature_header.py	_pairs	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/signature_header.py	_prefixed	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/signature_header.py	parsed_signature_header	function	public		None for a missing or malformed header: no signature, a timestamp that is not digits, a repeated timestamp,
+file	python/codegen/src/seampact/codegen/runtime/sync_driver.py	Runs a step written as a coroutine from sync code (a WSGI placement): the step must finish without suspending,
+sym	python/codegen/src/seampact/codegen/runtime/sync_driver.py	call_without_suspension	function	public		The hook caller of a sync placement: a `def` answers at once, an `async def` is awaited in the same step, and
+sym	python/codegen/src/seampact/codegen/runtime/sync_driver.py	run_without_suspension	function	public		Raises `BoundaryFailureError` when the step suspends, naming the awaitable it waited on.
+file	python/codegen/src/seampact/codegen/runtime/templates.py	Renders an IR template (ADR 0004 section 8) over its slots: the format's error body, a role's params and a
+sym	python/codegen/src/seampact/codegen/runtime/templates.py	Rendered	class	public		
+sym	python/codegen/src/seampact/codegen/runtime/templates.py	_ITEM_SLOT	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/templates.py	_MISSING	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/templates.py	_each	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/templates.py	_member_name	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/templates.py	_object	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/templates.py	_scalar_text	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/templates.py	_slot	function	protected	3	
+sym	python/codegen/src/seampact/codegen/runtime/templates.py	_text	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/templates.py	render	function	public		Raises `LookupError` for a template kind the boundary does not render.
+file	python/codegen/src/seampact/codegen/runtime/uuid_text.py	The text of a UUID as the contract's `uuid` format takes it: 8-4-4-4-12 hexadecimal digits in either case, shared
+sym	python/codegen/src/seampact/codegen/runtime/uuid_text.py	UUID_TEXT	variable	public		
+file	python/codegen/src/seampact/codegen/runtime/value_rules.py	The framework-free type layer and value rules of ADR 0003: a decoded wire value checked against its scalar type and
+sym	python/codegen/src/seampact/codegen/runtime/value_rules.py	FORMAT_RULE	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/value_rules.py	MAX_SAFE_INTEGER	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/value_rules.py	TYPE_RULE	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/value_rules.py	ValueRuleError	class	public	2	A value the contract refuses; `rule` is the contract rule's name (`type`, `format`, `minLength`, ...).
+sym	python/codegen/src/seampact/codegen/runtime/value_rules.py	_DATE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/value_rules.py	_DATE_TIME	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/value_rules.py	_DECIMAL	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/value_rules.py	_FORMATS	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/value_rules.py	_MICROSECOND_DIGITS	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/value_rules.py	_checked	function	protected	5	
+sym	python/codegen/src/seampact/codegen/runtime/value_rules.py	_format_error	function	protected	6	
+sym	python/codegen/src/seampact/codegen/runtime/value_rules.py	check_bounds	function	public	2	
+sym	python/codegen/src/seampact/codegen/runtime/value_rules.py	check_length	function	public	2	`minLength` and `maxLength`, counted in code points for a string.
+sym	python/codegen/src/seampact/codegen/runtime/value_rules.py	check_multiple_of	function	public	2	Compared as exact fractions: a decimal remainder raises past the context's precision on a large value.
+sym	python/codegen/src/seampact/codegen/runtime/value_rules.py	checked_scalar	function	public		`scalar_from_wire`, then every refinement of the type use with ADR 0003's meaning; a framework-free check for
+sym	python/codegen/src/seampact/codegen/runtime/value_rules.py	date_from_text	function	public		
+sym	python/codegen/src/seampact/codegen/runtime/value_rules.py	date_time_from_text	function	public		An RFC 3339 date-time as an aware `datetime`, kept with the offset it was sent with.
+sym	python/codegen/src/seampact/codegen/runtime/value_rules.py	decimal_from_text	function	public		
+sym	python/codegen/src/seampact/codegen/runtime/value_rules.py	exact_decimal	function	public	3	A float as the shortest decimal that reads back to it, the text the wire wrote, never its binary expansion.
+sym	python/codegen/src/seampact/codegen/runtime/value_rules.py	scalar_from_wire	function	public		A decoded value of a `scalar`, `enum` or `opaque` type use, checked by its type and converted by its format;
+sym	python/codegen/src/seampact/codegen/runtime/value_rules.py	uuid_from_text	function	public		
+sym	python/codegen/src/seampact/codegen/runtime/value_rules.py	whole_number	function	public		A whole-number float in the safe range as an `int` (ADR 0003: `1.0` is an integer); `1.5`, `true` and `"1"`
+file	python/codegen/src/seampact/codegen/runtime/version.py	The version of the installed runtime and of the generator shipped with it (ADR 0025 "Version guards", G3): the
+sym	python/codegen/src/seampact/codegen/runtime/version.py	GENERATED_FOR_OTHER_VERSION	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/version.py	RUNTIME_VERSION	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/version.py	RuntimeVersionError	class	public		The api's generated code was written for another runtime; the message names both versions and the fix.
+sym	python/codegen/src/seampact/codegen/runtime/version.py	_VERSION	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/version.py	accepts	function	public		The same version, or the same `major.minor` with an installed patch at or above the generator's; a
+sym	python/codegen/src/seampact/codegen/runtime/version.py	other_version_problem	function	public		The boot check's first line, or None when the runtime accepts the generated code.
+sym	python/codegen/src/seampact/codegen/runtime/version.py	refuse_other_version	function	public		Raises `RuntimeVersionError` when the runtime does not accept the generated code.
+file	python/codegen/src/seampact/codegen/runtime/version_token.py	The version check of an operation with `concurrency` (grammar section 6): the client sends the version it last
+sym	python/codegen/src/seampact/codegen/runtime/version_token.py	PRECONDITION_FAILED_ROLE	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/version_token.py	PRECONDITION_REQUIRED_ROLE	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/version_token.py	STATE_CONFLICT_ROLE	variable	public		
+sym	python/codegen/src/seampact/codegen/runtime/version_token.py	_ANY_TAG	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/version_token.py	_HEADER_SOURCE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/version_token.py	_IF_MATCH	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/version_token.py	_TAG_QUOTE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/version_token.py	_WEAK_TAG_PREFIX	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/version_token.py	_tag_value	function	protected	2	The version inside `"7"` or `W/"7"`; a list or bare text names no version, so it is stale.
+sym	python/codegen/src/seampact/codegen/runtime/version_token.py	sent_version	function	public		The version the request carries, None when the client sent none in a body or query source.
+sym	python/codegen/src/seampact/codegen/runtime/version_token.py	stale_version	function	public		The refusal a handler raises when the sent version is not the stored one.
+sym	python/codegen/src/seampact/codegen/runtime/version_token.py	with_sent_version	function	public		The decoded input after the version check, a header version unquoted (`If-Match: "7"` or `W/"7"` reads `7`),
+file	python/codegen/src/seampact/codegen/runtime/wire_codec.py	Turns a decoded wire body into the tree a generated model validates, and a generated value back into the wire
+sym	python/codegen/src/seampact/codegen/runtime/wire_codec.py	PythonTree	class	public		The tree a model validates; `unknown_keys` holds the wire pointer of each unknown member taken out.
+sym	python/codegen/src/seampact/codegen/runtime/wire_codec.py	WireCodec	class	public		
+sym	python/codegen/src/seampact/codegen/runtime/wire_codec.py	_FRACTION_DIGITS	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/wire_codec.py	_LIST_SHAPES	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/wire_codec.py	_OBJECT_SCHEMA	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/wire_codec.py	_TABLE_SHAPE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/wire_codec.py	_WHOLE_MINUTE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/wire_codec.py	_date_time_text	function	protected	2	RFC 3339 with the fraction the value holds, without trailing zeros (ADR 0003 section 8); an offset with
+sym	python/codegen/src/seampact/codegen/runtime/wire_codec.py	_decimal_text	function	protected	2	ADR 0003's decimal wire form, never an exponent.
+sym	python/codegen/src/seampact/codegen/runtime/wire_codec.py	_entries	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/wire_codec.py	_escaped	function	protected	2	A JSON Pointer token (RFC 6901).
+sym	python/codegen/src/seampact/codegen/runtime/wire_codec.py	_items	function	protected	3	
+sym	python/codegen/src/seampact/codegen/runtime/wire_codec.py	scalar_to_wire	function	public	2	A scalar, enum or opaque value as the wire writes it.
+file	python/codegen/src/seampact/codegen/runtime/wire_values.py	The IR's wire form of path, query and header values (ADR 0003): each is text on the wire, read as the integer,
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	_BOOLEAN	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	_BYTES_AS_TEXT	variable	protected		The raw query is text read from its bytes one to one (`RawTarget`), so a pair goes back to its bytes the same way.
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	_COMPONENT_SAFE	variable	protected		`encodeURIComponent` keeps the unreserved set and `!*'()`.
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	_DECIMAL_DIGITS_MAX	variable	protected		`Number#toString` writes plain digits while the decimal point sits at most 21 digits right and 6 zeros left.
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	_DECIMAL_ZEROS_MIN	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	_FALSE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	_HEX_DIGITS	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	_INTEGER	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	_NUMBER	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	_PATH_SAFE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	_PERCENT	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	_PLACEHOLDER	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	_QUERY_SAFE	variable	protected		RFC 3986's query characters beside the alphanumerics: what a kept query pair may hold unescaped in a `Link` target.
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	_SCALAR_TYPES	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	_TRUE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	_escaped_outside	function	protected	3	
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	_form_decoded	function	protected	3	`+` is a space; bytes that are not UTF-8 keep the text as received, so the type rule reports it.
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	_is_escape	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	_javascript_number	function	protected	2	The text JavaScript's `String(value)` writes of a finite number: plain digits from 1e-7 up to 1e21, an exponent
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	_wire_text	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	component_encoded	function	public	2	`text` as JavaScript's `encodeURIComponent` writes it: every UTF-8 byte outside the unreserved set and `!*'()`
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	contract_path	function	public		The contract path `template` with each `{wire name}` replaced by its value encoded as one segment, as the
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	decoded_segment	function	public		A raw path segment percent-decoded, or None when its bytes are not UTF-8.
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	kept_query_pairs	function	public		The raw query's pairs whose form-decoded name is not one of `names`, in order, each made link safe.
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	link_safe	function	public	2	Bytes outside the RFC 3986 query set, and a `%` that starts no escape, percent-encoded, so a raw `>` or `"` the
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	list_items	function	public		A parameter's values form-decoded; a list written with `explode: false` is one comma-separated value, split
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	path_link_safe	function	public		The request path with every byte but the unreserved ones and `/` percent-encoded, valid escapes kept, so a
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	path_segment	function	public	2	A path value as one segment, as the generated clients send it: its wire text, encoded as JavaScript's
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	path_value	function	public		
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	query_value	function	public		An array parameter takes every value, a scalar one its only value; several values for a scalar stay a list,
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	raw_query	function	public		Each query member by its form-decoded name, with all its raw values in order as received.
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	scalar	function	public	3	The text of a parameter read as its scalar type names it, else the text itself.
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	scalar_issue	function	public		The rule a scalar breaks among its type, its `uuid` format and its length bounds, the check a scope id, a
+sym	python/codegen/src/seampact/codegen/runtime/wire_values.py	scalar_text	function	public		A scalar's wire text as JavaScript's `String(value)` writes it, so every target writes the same text; None for

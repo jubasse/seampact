@@ -1,0 +1,29 @@
+dir	crates/gen-nextjs/src		The `nextjs` target: the `next` module of each api, a rou...
+file	crates/gen-nextjs/src/entry_refusals.rs	What a Next.js entry asks and the placement cannot serve: no framework-route boot check reads the app's routes on Next.js, a catch-all ro...
+sym	crates/gen-nextjs/src/entry_refusals.rs	NO_BASE_PATH	constant	private		
+sym	crates/gen-nextjs/src/entry_refusals.rs	catch_all_refusals	function	private	2	
+sym	crates/gen-nextjs/src/entry_refusals.rs	empty_base_path_refusals	function	private	2	
+sym	crates/gen-nextjs/src/entry_refusals.rs	framework_route_refusals	function	private	2	
+sym	crates/gen-nextjs/src/entry_refusals.rs	next_entry_refusals	function	pub		The refusals of the entry, in the order the placement reads it.
+file	crates/gen-nextjs/src/lib.rs	The `nextjs` target: the `next` module of each api, a route handler for its catch-all `route.ts`, over the Next.js placement and the Web-...
+sym	crates/gen-nextjs/src/lib.rs	entry_refusals	module	private		
+sym	crates/gen-nextjs/src/lib.rs	next_module	module	private		
+sym	crates/gen-nextjs/src/lib.rs	refusal_code	module	pub		
+sym	crates/gen-nextjs/src/lib.rs	target	module	private	2	
+file	crates/gen-nextjs/src/next_module.rs	The `next` module of one api: the route handler built from its route table and handler bindings, and the fixed exports of the Next.js pla...
+sym	crates/gen-nextjs/src/next_module.rs	HOOKS_MODULE	constant	private		
+sym	crates/gen-nextjs/src/next_module.rs	NEXT_IMPORT_SPECIFIERS	constant	pub		The import style of the generated files.
+sym	crates/gen-nextjs/src/next_module.rs	NEXT_MODULE	constant	pub		The module name of the api's framework module.
+sym	crates/gen-nextjs/src/next_module.rs	NEXT_ROUTER_SYNTAX	variable	private		Next.js reads a segment such as `:batch` as a param or a wildcard, and one that mixes a placeholder with literal text as one param.
+sym	crates/gen-nextjs/src/next_module.rs	ROUTES_MODULE	constant	private		
+sym	crates/gen-nextjs/src/next_module.rs	next_module_source	function	pub		The source of the `next` module; pushes the refusals of the paths and handler names.
+file	crates/gen-nextjs/src/refusal_code.rs	The literal refusal codes of the `nextjs` target, one `const` each, and their list.
+sym	crates/gen-nextjs/src/refusal_code.rs	ALL	constant	pub		Every code of this module, in declaration order.
+sym	crates/gen-nextjs/src/refusal_code.rs	BOOT_CHECK_FRAMEWORK_ROUTES_UNSUPPORTED	constant	pub		The entry writes `artefacts.bootCheck.frameworkRoutes`, which Next.js has no check for.
+sym	crates/gen-nextjs/src/refusal_code.rs	FRAMEWORK_ROUTES_UNSUPPORTED	constant	pub		The entry allow-lists `frameworkRoutes`, which no Next.js check reads.
+sym	crates/gen-nextjs/src/refusal_code.rs	OPTIONS_CATCH_ALL_UNSUPPORTED	constant	pub		The entry sets `catchAll: false`, but the catch-all route file is the api's only route.
+sym	crates/gen-nextjs/src/refusal_code.rs	PATH_BASE_EMPTY_UNSUPPORTED	constant	pub		The api is served under an empty base path, so its catch-all route file would take every page.
+file	crates/gen-nextjs/src/target.rs	The `nextjs` target as the registry holds it: its framework row over the Node server adapter.
+sym	crates/gen-nextjs/src/target.rs	NEXTJS	variable	pub		The Next.js target, the instance the registry holds.
+sym	crates/gen-nextjs/src/target.rs	NEXTJS_FRAMEWORK	variable	pub		The Next.js framework.
+sym	crates/gen-nextjs/src/target.rs	NEXTJS_ROW	constant	private		The app routes each api to its catch-all route files by base path, so two apis may not share or nest one.

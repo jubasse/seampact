@@ -1,0 +1,71 @@
+dir	docs/troubleshooting		Find your error by its code, then open the page for that ...
+file	docs/troubleshooting/README.md	Find your error by its code, then open the page for that code.
+doc	docs/troubleshooting/README.md	#	Troubleshooting		generate
+doc	docs/troubleshooting/README.md	##	Read an error		generate
+doc	docs/troubleshooting/README.md	##	Find the page		generate
+doc	docs/troubleshooting/README.md	##	Generate errors by family		
+doc	docs/troubleshooting/README.md	##	Errors with no code		
+file	docs/troubleshooting/access-and-errors.md	Codes that start with seampact/access/ and seampact/derive/.
+doc	docs/troubleshooting/access-and-errors.md	#	Access, error code and throttle errors		
+file	docs/troubleshooting/boot.md	The generated server checks itself when the app starts.
+doc	docs/troubleshooting/boot.md	#	Boot errors		generate idempotency-memory
+doc	docs/troubleshooting/boot.md	##	Every server		generate
+doc	docs/troubleshooting/boot.md	###	Allow-listing framework routes		
+doc	docs/troubleshooting/boot.md	##	Node servers		generate idempotency-memory
+doc	docs/troubleshooting/boot.md	###	NestJS		generate
+doc	docs/troubleshooting/boot.md	##	Symfony		
+doc	docs/troubleshooting/boot.md	##	API Platform		
+doc	docs/troubleshooting/boot.md	##	Laravel		
+doc	docs/troubleshooting/boot.md	##	Django (DRF)		
+doc	docs/troubleshooting/boot.md	##	Django Ninja		
+doc	docs/troubleshooting/boot.md	##	Spring Boot		
+doc	docs/troubleshooting/boot.md	##	FastAPI		
+file	docs/troubleshooting/bundle.md	A bundle is a contract packed to share.
+doc	docs/troubleshooting/bundle.md	#	Bundle errors		generate
+doc	docs/troubleshooting/bundle.md	##	Reading a pinned bundle (`generate`, `check`)		generate
+doc	docs/troubleshooting/bundle.md	##	Downloading it		
+doc	docs/troubleshooting/bundle.md	##	Publishing it (`seampact bundle`)		
+file	docs/troubleshooting/check.md	seampact check and seampact generate fail with these codes.
+doc	docs/troubleshooting/check.md	#	Check errors		generate
+file	docs/troubleshooting/cli.md	The command line, the Gradle and Maven plugins and the Python and PHP commands print these.
+doc	docs/troubleshooting/cli.md	#	CLI errors		bundle generate ir seampact-compiler
+doc	docs/troubleshooting/cli.md	##	Commands		
+doc	docs/troubleshooting/cli.md	##	Compiler binary		generate ir seampact-compiler
+doc	docs/troubleshooting/cli.md	##	IR		
+doc	docs/troubleshooting/cli.md	##	Bundle command		bundle
+doc	docs/troubleshooting/cli.md	##	Next		generate
+file	docs/troubleshooting/config-root.md	Codes for the root config and for the openapi key.
+doc	docs/troubleshooting/config-root.md	#	Monorepo and OpenAPI errors		
+doc	docs/troubleshooting/config-root.md	##	Monorepo		
+doc	docs/troubleshooting/config-root.md	##	OpenAPI documents		
+file	docs/troubleshooting/config.md	Codes that start with config.
+doc	docs/troubleshooting/config.md	#	Config errors		ir
+doc	docs/troubleshooting/config.md	##	The file		
+doc	docs/troubleshooting/config.md	##	Sources		
+doc	docs/troubleshooting/config.md	##	Targets and apis		
+doc	docs/troubleshooting/config.md	##	Output and artefacts		
+doc	docs/troubleshooting/config.md	##	Framework versions		ir
+file	docs/troubleshooting/generate.md	seampact generate refuses a target option it does not know, or a form of your contract that a target does not generate yet.
+doc	docs/troubleshooting/generate.md	#	Generate errors		generate hooks ir server-runtime
+doc	docs/troubleshooting/generate.md	##	Clients		
+doc	docs/troubleshooting/generate.md	##	Node servers		
+doc	docs/troubleshooting/generate.md	##	Every Node target		
+doc	docs/troubleshooting/generate.md	##	Spring Boot		
+doc	docs/troubleshooting/generate.md	##	PHP		
+doc	docs/troubleshooting/generate.md	##	Python		hooks ir
+doc	docs/troubleshooting/generate.md	##	Spring Boot, PHP and Python		
+doc	docs/troubleshooting/generate.md	##	Every server		server-runtime
+doc	docs/troubleshooting/generate.md	##	OpenAPI documents		generate
+doc	docs/troubleshooting/generate.md	##	Warnings		
+doc	docs/troubleshooting/generate.md	##	Next		
+file	docs/troubleshooting/link.md	A link tells a target which other entry it builds on.
+doc	docs/troubleshooting/link.md	#	Link errors		
+doc	docs/troubleshooting/link.md	##	Next		
+file	docs/troubleshooting/load.md	Codes that start with seampact/load/ come from reading your YAML files.
+doc	docs/troubleshooting/load.md	#	Contract file errors: load		
+file	docs/troubleshooting/signed-webhooks.md	Codes that start with signature..
+doc	docs/troubleshooting/signed-webhooks.md	#	Signed webhook errors		
+file	docs/troubleshooting/tree.md	Codes that start with seampact/tree/ say your routes or schemas do not fit together.
+doc	docs/troubleshooting/tree.md	#	Contract content errors: tree		format
+file	docs/troubleshooting/validate.md	Codes that start with seampact/validate/ say a key or a value is not allowed.
+doc	docs/troubleshooting/validate.md	#	Contract key errors: validate		

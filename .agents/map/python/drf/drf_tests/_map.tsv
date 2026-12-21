@@ -1,0 +1,8 @@
+dir	python/drf/drf_tests		The tests of `seampact-drf`: a package, so pytest never i...
+sub	python/drf/drf_tests/golden/reference/tasks	The generated code of api 'tasks' for the DRF target.
+sub	python/drf/drf_tests/golden/reference/tasks_service	The generated code of api 'tasksService' for the DRF target.
+sub	python/drf/drf_tests/golden/serializer_attributes/tasks	The generated code of api 'tasks' for the DRF target.
+file	python/drf/drf_tests/__init__.py	The tests of `seampact-drf`: a package, so pytest never imports them under a `drf` parent module, beside the
+file	python/drf/drf_tests/conftest.py	Fixtures shared by the tests of `seampact-drf`: the repository the golden IRs live in, and Django settings for the
+sym	python/drf/drf_tests/conftest.py	_REPOSITORY_ROOT	variable	protected		python/drf/drf_tests/conftest.py: the repository root is three directories up from this one.
+sym	python/drf/drf_tests/conftest.py	repository_root	function	public		

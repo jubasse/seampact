@@ -1,0 +1,64 @@
+dir	crates/pass-tree-shared/src		The `tree.nodes` code an earlier half reaches: `tree.sche...
+file	crates/pass-tree-shared/src/extensions.rs	The `x-<prefix>-<key>` extension member names every half reads the same way.
+sym	crates/pass-tree-shared/src/extensions.rs	extension_key_parts	function	pub		The prefix and the key of `x-<prefix>-<key>` (`^x-([a-z][a-z0-9]*)-(.+)$`): the prefix holds no dash, so the key is everything after it, ...
+sym	crates/pass-tree-shared/src/extensions.rs	is_line_terminator	function	private	2	
+file	crates/pass-tree-shared/src/lib.rs	The `tree.nodes` code an earlier half reaches: `tree.schemas` runs before `tree.nodes` and names inline route schemas with [`tree_nodes_o...
+sym	crates/pass-tree-shared/src/lib.rs	extensions	module	private		
+sym	crates/pass-tree-shared/src/lib.rs	names	module	private	2	
+sym	crates/pass-tree-shared/src/lib.rs	raw	module	private	2	
+sym	crates/pass-tree-shared/src/lib.rs	relays	module	private		
+file	crates/pass-tree-shared/src/names.rs	Operation ids and names (ADR 0002 section 6, ADR 0007 sections 2 and 3).
+sym	crates/pass-tree-shared/src/names.rs	BARE_ID_PARAM	constant	private		An id parameter with no noun in it.
+sym	crates/pass-tree-shared/src/names.rs	BATCH_SUFFIX	constant	private		
+sym	crates/pass-tree-shared/src/names.rs	BATCH_VERB	constant	private		ADR 0002 section 6: the batch op reads as `get` + plural + `Batch` (`getTasksBatch`).
+sym	crates/pass-tree-shared/src/names.rs	ID_SUFFIX	constant	private		The id parameter suffix the singular drops (`taskId` gives `task`).
+sym	crates/pass-tree-shared/src/names.rs	IdOrder	enum	private		
+sym	crates/pass-tree-shared/src/names.rs	MEMBER_SCOPE	constant	private		
+sym	crates/pass-tree-shared/src/names.rs	PLURAL_OPS	constant	private		The ops whose noun is the plural; the others take the singular.
+sym	crates/pass-tree-shared/src/names.rs	TREE_NODES_BATCH_OP	constant	pub		The `batch` op shorthand.
+sym	crates/pass-tree-shared/src/names.rs	TREE_NODES_DELETE_OP	constant	pub		The `delete` op shorthand.
+sym	crates/pass-tree-shared/src/names.rs	TREE_NODES_LIST_OP	constant	pub		The `list` op shorthand.
+sym	crates/pass-tree-shared/src/names.rs	TreeNodesOperationName	struct	pub		The id and the name of one operation.
+sym	crates/pass-tree-shared/src/names.rs	TreeNodesRawSchemas	typedef	pub		The declared schemas of the merged raw tree (`raw.merged.schemas`), which a fields map may name.
+sym	crates/pass-tree-shared/src/names.rs	Words	struct	private		
+sym	crates/pass-tree-shared/src/names.rs	convention_text	function	private		
+sym	crates/pass-tree-shared/src/names.rs	declares_id	function	private		Whether a collection writes `id`, as a fields map or a schema name.
+sym	crates/pass-tree-shared/src/names.rs	id_case	function	private		
+sym	crates/pass-tree-shared/src/names.rs	id_order	function	private		
+sym	crates/pass-tree-shared/src/names.rs	named	function	private	5	The authoring grammar spells node names and operation ids with a leading letter, so each gives a segment.
+sym	crates/pass-tree-shared/src/names.rs	naming_fault	function	private		
+sym	crates/pass-tree-shared/src/names.rs	op_words	function	private	2	An op reading several records: the single's name, or the collection's plural (`getTasksBatch` for a batch).
+sym	crates/pass-tree-shared/src/names.rs	route_words	function	private	2	A route off the member scope: the single's name, the collection's plural, or none under a surface root.
+sym	crates/pass-tree-shared/src/names.rs	singular_words	function	private		The singular of a collection: `singular`, else the id parameter without its `Id` suffix, else the whole parameter; `None` when it declare...
+sym	crates/pass-tree-shared/src/names.rs	tree_nodes_id_param	function	pub		The id parameter of a collection: the one key of its `id` fields map, or the one property of the schema it names (ADR 0002 section 4: `id...
+sym	crates/pass-tree-shared/src/names.rs	tree_nodes_idless_collection	function	pub		The nearest collection without `id` whose member scope holds the operation node.
+sym	crates/pass-tree-shared/src/names.rs	tree_nodes_is_operation	function	pub		Whether a tree node is an operation: a route, a relay route or an `ops` entry.
+sym	crates/pass-tree-shared/src/names.rs	tree_nodes_op_owner	function	pub		The collection or single an op entry belongs to: an op's parent is its scope, or the single it is written on.
+sym	crates/pass-tree-shared/src/names.rs	tree_nodes_op_shorthand	function	pub		The shorthand of an `ops` entry; `None` for any other node.
+sym	crates/pass-tree-shared/src/names.rs	tree_nodes_operation_name	function	pub		The id and name of one operation node.
+sym	crates/pass-tree-shared/src/names.rs	tree_nodes_operation_names	function	pub		The id and the name of every operation of the api, keyed by the JSON Pointer of its node in the merged raw tree: the route, the relay rou...
+sym	crates/pass-tree-shared/src/names.rs	tree_nodes_singular_is_bare_id	function	pub		Whether the singular of a collection is the bare id parameter `id`, which reads `getId` in an operation id.
+sym	crates/pass-tree-shared/src/names.rs	tree_nodes_singular_owner	function	pub		The collection whose singular names an operation node: the collection of a member-scope route or of an op that reads one record.
+sym	crates/pass-tree-shared/src/names.rs	words_of	function	private		The verb and noun words of an operation node, before the order is applied; `None` when the noun is the singular of a collection that give...
+sym	crates/pass-tree-shared/src/names.rs	written_text	function	private		What `String(value)` writes for a resolved convention, for a message about a broken invariant.
+file	crates/pass-tree-shared/src/raw.rs	Reading the merged raw tree, the conventions and the draft's schemas: the small helpers every part of `tree.nodes` shares.
+sym	crates/pass-tree-shared/src/raw.rs	TREE_NODES_MATURITIES	constant	pub		The maturity levels, least first (ADR 0002 section 5).
+sym	crates/pass-tree-shared/src/raw.rs	WrittenConvention	struct	pub		A convention as written at its own leaf, with its origin.
+sym	crates/pass-tree-shared/src/raw.rs	referred_schema	function	private		The schema a use refers to, when the use is a reference.
+sym	crates/pass-tree-shared/src/raw.rs	tree_nodes_answered_use	function	pub		The use the schema service answers at `pointer`.
+sym	crates/pass-tree-shared/src/raw.rs	tree_nodes_draft_schema	function	pub		A schema of the draft's catalogue that a use refers to.
+sym	crates/pass-tree-shared/src/raw.rs	tree_nodes_member	function	pub		A member of a raw mapping, `None` when the value is no mapping or lacks it.
+sym	crates/pass-tree-shared/src/raw.rs	tree_nodes_object_of	function	pub		The object schema a use refers to, else `None`.
+sym	crates/pass-tree-shared/src/raw.rs	tree_nodes_origin_at	function	pub		The origin of a raw pointer, else of the nearest pointer above it the raw tree locates.
+sym	crates/pass-tree-shared/src/raw.rs	tree_nodes_schema	function	pub		A schema of the draft's catalogue, read by its id.
+sym	crates/pass-tree-shared/src/raw.rs	tree_nodes_setting	function	pub		A setting written on a tree node.
+sym	crates/pass-tree-shared/src/raw.rs	tree_nodes_tag_header	function	pub		The header a union reads its tag from, when the use refers to a header-tagged union.
+sym	crates/pass-tree-shared/src/raw.rs	tree_nodes_text	function	pub		A setting written on a tree node as text, else `None`.
+sym	crates/pass-tree-shared/src/raw.rs	tree_nodes_written_convention	function	pub		A convention as written at its own leaf, with its origin.
+file	crates/pass-tree-shared/src/relays.rs	The part of the relay routes that `derive.errors` reaches: the kind of a relayed operation, the target a route names and the origin of a ...
+sym	crates/pass-tree-shared/src/relays.rs	RelayTarget	struct	pub		The target a relay route names: `relays: <api>.<operationId>`.
+sym	crates/pass-tree-shared/src/relays.rs	TREE_NODES_OPERATION_KIND	constant	pub		The kind of declaration a relayed operation names.
+sym	crates/pass-tree-shared/src/relays.rs	relay_target	function	pub		The target a written `relays` names: the api is the text before the first dot and is never empty; `None` for a text with no dot or no api.
+sym	crates/pass-tree-shared/src/relays.rs	relay_target_api	function	pub		The api a written `relays` names, borrowed from it: as [`relay_target`], without the copies.
+sym	crates/pass-tree-shared/src/relays.rs	relay_target_parts	function	private	3	
+sym	crates/pass-tree-shared/src/relays.rs	tree_nodes_relay_origin	function	pub		The origin an element copied from another api carries.

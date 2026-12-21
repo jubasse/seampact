@@ -1,0 +1,159 @@
+dir	crates/plan/src/server_forms		
+sub	crates/plan/src/server_forms/reader	
+file	crates/plan/src/server_forms/access_kind.rs	How an operation is reached: the access kinds the native targets tell apart (`AccessKind.php`).
+sym	crates/plan/src/server_forms/access_kind.rs	AccessKind	enum	pub	3	The access kind of an operation, as `AccessKind.php` names it.
+sym	crates/plan/src/server_forms/access_kind.rs	AccessKind.ALL	constant	pub		Every kind, in the order the targets list them.
+sym	crates/plan/src/server_forms/access_kind.rs	AccessKind.as_str	method	pub		The kind's name, as the 1.x targets write it.
+sym	crates/plan/src/server_forms/access_kind.rs	access_kind_of	function	pub		The access kind of `operation`'s route: `signed` when its identity is verified by a signature, so a webhook never shares the layers of a ...
+sym	crates/plan/src/server_forms/access_kind.rs	is_signed	function	pub	2	Whether the identity `operation`'s access names is verified by a signature.
+sym	crates/plan/src/server_forms/access_kind.rs	reads_cookie	function	pub		Whether one of the operation's credential schemes is a cookie, the only credential a cross-site form can forge.
+file	crates/plan/src/server_forms/handler_forms.rs	The forms the generated boundary validates but does not enforce, which the handler owes (`HandlerForms.php`): each is named with a warnin...
+sym	crates/plan/src/server_forms/handler_forms.rs	IDENTITY_HEADERS_FIX	constant	private		
+sym	crates/plan/src/server_forms/handler_forms.rs	IDENTITY_HEADERS_FORM	constant	private		The form of the warning of an identity that declares request headers.
+sym	crates/plan/src/server_forms/handler_forms.rs	IDENTITY_RESPONSE_HEADER_FORM	constant	private		The form of the refusal of an identity header written on a response.
+sym	crates/plan/src/server_forms/handler_forms.rs	handler_form_warnings	function	pub		One warning per operation whose identity declares request headers.
+sym	crates/plan/src/server_forms/handler_forms.rs	refuse_response_headers	function	pub(super)		Refuses by name each identity header an operation would write on its responses, at the header's declaration.
+file	crates/plan/src/server_forms/hook_artefact_refusals.rs	The refusals of the hook artefact switches a native server target does not generate yet: native access (`accessHooks: false`) and `bootCh...
+sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	ARTEFACTS_KEY	constant	private		
+sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	HOOKS_KEY	constant	private		
+sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	HOOKS_WARN_DESCRIPTION	constant	private		
+sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	HOOKS_WARN_FORM	constant	private		
+sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	NATIVE_ACCESS_FORM	constant	private		
+sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	refuse_hooks_warn	function	pub		Refuses `bootCheck.hooks: warn` as a form that waits for a consumer.
+sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	refuse_native_access	function	pub		Refuses native access, `accessHooks: false`, as a form that waits for a consumer; the target words the switch in `description`.
+file	crates/plan/src/server_forms/integer_step.rs	The exact integer step of a `multipleOf` on an integer, as a 64-bit integer (`IntegerStep.php`).
+sym	crates/plan/src/server_forms/integer_step.rs	FACTORS_OF_TEN	constant	private		The prime factors of 10: the only ones `gcd(p, 10^d)` can hold.
+sym	crates/plan/src/server_forms/integer_step.rs	MAX_INT_DIGITS	constant	private		Up to 18 digits always fit a 64-bit integer.
+sym	crates/plan/src/server_forms/integer_step.rs	MULTIPLE_OF_WIDE_FORM	constant	private		The form of the refusal of a step beyond the 64-bit range.
+sym	crates/plan/src/server_forms/integer_step.rs	digits_value	function	private	3	
+sym	crates/plan/src/server_forms/integer_step.rs	fractional_step	function	private	2	
+sym	crates/plan/src/server_forms/integer_step.rs	integer_step_of	function	pub	2	The reduced step of the nonzero decimal `literal`, or `None` when it is beyond the 64-bit range.
+sym	crates/plan/src/server_forms/integer_step.rs	integer_step_of_member	function	pub		The exact integer step of a member's `multipleOf`, `None` when it has none or it is refused at `at`: a `multipleOf` stays on `integer` an...
+sym	crates/plan/src/server_forms/integer_step.rs	is_nonzero_decimal	function	pub	2	Whether `literal` is a decimal literal with a nonzero mantissa.
+sym	crates/plan/src/server_forms/integer_step.rs	mantissa_digits_of	function	private	2	
+sym	crates/plan/src/server_forms/integer_step.rs	not_a_nonzero_decimal	function	private	3	
+sym	crates/plan/src/server_forms/integer_step.rs	saturating_exponent	function	private	2	The exponent's digits can exceed the 64-bit range, which saturates as the PHP integer cast does.
+sym	crates/plan/src/server_forms/integer_step.rs	split_decimal	function	private	2	A leading `-` is part of the 1.x literal pattern.
+sym	crates/plan/src/server_forms/integer_step.rs	whole_step	function	private	2	The digits with the zeros the exponent adds, when they fit.
+sym	crates/plan/src/server_forms/integer_step.rs	without_factor	function	private	2	Divides out `factor` at most `times` times, the share of 10^scale the numerator holds.
+file	crates/plan/src/server_forms/kept_forms.rs	The forms a native server target generates, read from the operations the entry keeps (`KeptForms.php`, `ResponseHeaderEntries.php`).
+sym	crates/plan/src/server_forms/kept_forms.rs	BOUNDARY_HEADER_DERIVATIONS	constant	private		The derivations of the header params the boundary consumes itself: the credentials and the CSRF token never reach the handler.
+sym	crates/plan/src/server_forms/kept_forms.rs	FORMAT_DATE_TIME	constant	pub		The format of a string that holds a date and time.
+sym	crates/plan/src/server_forms/kept_forms.rs	FORMAT_UUID	constant	pub		The format of a string that holds a UUID.
+sym	crates/plan/src/server_forms/kept_forms.rs	KeptForms	struct	pub	2	The forms an entry keeps: its operations, and the schemas, enums and errors they reach.
+sym	crates/plan/src/server_forms/kept_forms.rs	KeptFormsRequest	struct	pub		What a target asks of the kept-forms plan.
+sym	crates/plan/src/server_forms/kept_forms.rs	KeptOperation	struct	pub		One kept operation and its index in the IR.
+sym	crates/plan/src/server_forms/kept_forms.rs	ResponseHeaderEntry	struct	pub		One header a response writes.
+sym	crates/plan/src/server_forms/kept_forms.rs	ResponseHeaderValue	enum	pub		What a header a response writes from its own IR header carries.
+sym	crates/plan/src/server_forms/kept_forms.rs	StatusHeaders	struct	pub		The headers the response of one status writes.
+sym	crates/plan/src/server_forms/kept_forms.rs	handler_headers	function	pub		The header params of `operation` that reach the handler.
+sym	crates/plan/src/server_forms/kept_forms.rs	is_consumed_by	function	private	2	
+sym	crates/plan/src/server_forms/kept_forms.rs	plan_kept_forms	function	pub		The kept forms of `ir`, with the refusals of the forms the target does not generate.
+file	crates/plan/src/server_forms/member_route.rs	The member route of a resource beside an operation (`php/codegen/runtime/MemberRoute.php`, which the generator calls to refuse a format t...
+sym	crates/plan/src/server_forms/member_route.rs	MemberRoute	struct	pub(super)	2	The member route found beside an operation: the path through the id placeholder.
+sym	crates/plan/src/server_forms/member_route.rs	RouteCandidate	struct	pub(super)		One operation of the contract, as the member route search reads it.
+sym	crates/plan/src/server_forms/member_route.rs	find_member_route	function	pub(super)		The first route of resource `resource_type` through its id placeholder whose parent path `own_path` is, or starts with followed by `/`.
+sym	crates/plan/src/server_forms/member_route.rs	member_route_below	function	private	2	
+file	crates/plan/src/server_forms/pending_form.rs	A form a native target does not generate yet, when it arrives, and its refusal.
+sym	crates/plan/src/server_forms/pending_form.rs	Delivery	enum	pub	2	Why a form waits when no release of the target names it (`Delivery.php`).
+sym	crates/plan/src/server_forms/pending_form.rs	Delivery.description	method	pub		The clause the refusal message ends with.
+sym	crates/plan/src/server_forms/pending_form.rs	FormArrival	enum	pub	2	When a pending form arrives (`FormArrival.php`).
+sym	crates/plan/src/server_forms/pending_form.rs	FormRelease	struct	pub	2	One row of a target's releases: the arrival of one pending form.
+sym	crates/plan/src/server_forms/pending_form.rs	PendingForm	enum	pub	2	A form a native target may bring in a later release (`PendingForm.php`).
+sym	crates/plan/src/server_forms/pending_form.rs	arrival_of	function	pub(super)		When `form` arrives for a target whose releases are `releases`, or `None` when this release of the target generates it (`FormReleases.arr...
+sym	crates/plan/src/server_forms/pending_form.rs	refuse_pending_form	function	pub		The refusal of a form `target` does not generate yet (`Refusals::pending`): the code `<form_code>.unsupported`, the 1.x message with the ...
+file	crates/plan/src/server_forms/reader.rs	The walk of the kept operations that collects the forms a native server target generates and refuses the ones it does not (`KeptForms.php...
+sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader	struct	pub(super)		The state of one walk of the kept operations.
+sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.into_collected	method	private	2	The ids come out sorted in byte order, as the 1.x `ksort` leaves them.
+sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.new	method	pub(super)		
+sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.pending	method	private		
+sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.pending_with_fix	method	private	3	
+sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.read	method	pub(super)	2	Walks every operation of the IR and returns what the entry keeps with the refusals found.
+sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.read_after_one_zero_members	method	private	2	Forms no boundary runtime of the reference contract runs, refused by name as on the Node and Spring targets.
+sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.read_operation	method	private	2	
+sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.read_operation_errors	method	private	2	
+sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.read_params	method	private	2	
+sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.read_responses	method	private	2	
+sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.read_waiting_members	method	private	2	
+sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.record_response_headers	method	private	2	A later response of the same status replaces the earlier entries, in the same place.
+sym	crates/plan/src/server_forms/reader.rs	ParamPart	enum	private		Which parameters of an operation a read covers.
+sym	crates/plan/src/server_forms/reader.rs	ParamPart.as_str	method	private		
+sym	crates/plan/src/server_forms/reader.rs	access	module	private		
+sym	crates/plan/src/server_forms/reader.rs	format	module	private		
+sym	crates/plan/src/server_forms/reader.rs	is_top_level_pointer	function	private	2	One member below the root: a slash, then at least one character that is no slash.
+sym	crates/plan/src/server_forms/reader.rs	issue_members	module	private		
+sym	crates/plan/src/server_forms/reader.rs	map_capability	module	private		
+sym	crates/plan/src/server_forms/reader.rs	path_segments	module	private		
+sym	crates/plan/src/server_forms/reader.rs	record_wire	module	private		
+sym	crates/plan/src/server_forms/reader.rs	types	module	private		
+file	crates/plan/src/server_forms/redacted_members.rs	Which values of a generated class are sensitive and redacted when it is dumped (`RedactedMembers.php`); the class that holds them prints ...
+sym	crates/plan/src/server_forms/redacted_members.rs	REDACTED	constant	pub		What a dump of a sensitive value shows instead of the value.
+sym	crates/plan/src/server_forms/redacted_members.rs	is_sensitive	function	pub		Whether a value of `type_use` is sensitive: a sensitive scalar, or a list of them.
+file	crates/plan/src/server_forms/refusals.rs	The refusals a native server target collects while it plans (`Refusals.php`): each reason with its code, message and fix, one form refuse...
+sym	crates/plan/src/server_forms/refusals.rs	ABSOLUTE_URLS_FIX	constant	pub		The fix of absolute URLs, which no operation filter clears.
+sym	crates/plan/src/server_forms/refusals.rs	ARTEFACT_SWITCH_FIX	constant	pub		The fix of an artefact switch of the entry, which no operation filter clears.
+sym	crates/plan/src/server_forms/refusals.rs	ERROR_NO_STORE_FIX	constant	pub		The fix of an error that forbids caching, which no operation filter clears.
+sym	crates/plan/src/server_forms/refusals.rs	EXTENSION_KEYS_FIX	constant	pub		The fix of typed extension values, which no operation filter clears.
+sym	crates/plan/src/server_forms/refusals.rs	INCONSISTENT_FIX	constant	private		The fix of an IR that breaks a rule the compiler guarantees.
+sym	crates/plan/src/server_forms/refusals.rs	OPERATION_FIX	constant	pub		The fix of a form an operation uses.
+sym	crates/plan/src/server_forms/refusals.rs	Refusals	struct	pub	2	Why a native server target writes no file, collected while it plans.
+sym	crates/plan/src/server_forms/refusals.rs	Refusals.add	method	pub		Adds a refusal of `code` at `at`; the same code at the same place is kept once, at [`Refusals::into_refusals`].
+sym	crates/plan/src/server_forms/refusals.rs	Refusals.inconsistent	method	pub		An IR that breaks a rule the compiler guarantees, such as a reference to a missing schema.
+sym	crates/plan/src/server_forms/refusals.rs	Refusals.into_refusals	method	pub	2	The refusals in the order they were found, a code at one place once, the first kept.
+sym	crates/plan/src/server_forms/refusals.rs	Refusals.is_empty	method	pub		Whether nothing is refused yet.
+sym	crates/plan/src/server_forms/refusals.rs	Refusals.new	method	pub		An empty collector for `target`, whose short name the messages carry.
+sym	crates/plan/src/server_forms/refusals.rs	Refusals.pending	method	pub	3	A form this release of the target does not generate, with its arrival.
+sym	crates/plan/src/server_forms/refusals.rs	Refusals.unknown_value	method	pub		A value this IR revision allows but this generator does not know.
+sym	crates/plan/src/server_forms/refusals.rs	Refusals.waiting	method	pub		A form a later release, or a consumer, brings: `<form>.unsupported`, with the fix of an operation form.
+sym	crates/plan/src/server_forms/refusals.rs	Refusals.waiting_for_release	method	pub		A form a named later release of the target brings, such as `laravel-3`.
+sym	crates/plan/src/server_forms/refusals.rs	Refusals.waiting_with_fix	method	pub	2	A form a later release, or a consumer, brings, with the fix that suits it.
+sym	crates/plan/src/server_forms/refusals.rs	fix_with_code_row	macro	private		A fix text followed by the troubleshooting row of the generate refusals.
+file	crates/plan/src/server_forms/response_header_entries.rs	The response headers the boundary writes from a response's own IR headers (`ResponseHeaderEntries.php`, ADR 0004 section 7): the deprecat...
+sym	crates/plan/src/server_forms/response_header_entries.rs	ETAG_WITHOUT_WRITE_FORM	constant	private		The form of the refusal of an `ETag` no `If-Match` write of this api versions.
+sym	crates/plan/src/server_forms/response_header_entries.rs	ResponseHeaderEntries	struct	pub(super)	2	The reader of the response headers of an IR, which refuses by name a header it cannot write.
+sym	crates/plan/src/server_forms/response_header_entries.rs	ResponseHeaderEntries.deprecation_entry	method	private	2	
+sym	crates/plan/src/server_forms/response_header_entries.rs	ResponseHeaderEntries.entity_tag_entry	method	private	2	The `ETag` of an item versioned by `If-Match`, from the item property the version is compared with.
+sym	crates/plan/src/server_forms/response_header_entries.rs	ResponseHeaderEntries.entry	method	private	3	None for a header another member writes, or one refused here.
+sym	crates/plan/src/server_forms/response_header_entries.rs	ResponseHeaderEntries.new	method	pub(super)		
+sym	crates/plan/src/server_forms/response_header_entries.rs	ResponseHeaderEntries.of	method	pub(super)	6	The entries of one response, each a header the boundary writes, in the response's order; a header it cannot write is refused by name at `...
+sym	crates/plan/src/server_forms/response_header_entries.rs	ResponseHeaderEntries.successor_link_entry	method	private	2	
+sym	crates/plan/src/server_forms/response_header_entries.rs	SUCCESSOR_OTHER_API_FORM	constant	private		The form of the refusal of a successor link to an operation of another api.
+sym	crates/plan/src/server_forms/response_header_entries.rs	deprecation_value_of	function	private	2	RFC 9745: `@` and the unix seconds of the day at 00:00:00 UTC; `None` for a text that is no calendar date.
+sym	crates/plan/src/server_forms/response_header_entries.rs	entity_tag	function	private	3	
+sym	crates/plan/src/server_forms/response_header_entries.rs	sunset_value_of	function	private	2	RFC 8594 and RFC 9110 section 5.6.7: the IMF-fixdate of the day at 00:00:00 GMT; `None` for no calendar date.
+file	crates/plan/src/server_forms/restricted_sort_keys.rs	The sort keys a right restricts, which the boundary does not ask yet (`RestrictedSortKeys.php`).
+sym	crates/plan/src/server_forms/restricted_sort_keys.rs	SORT_KEY_RIGHT_FORM	constant	private		The form of the refusal of a sort key a right restricts.
+sym	crates/plan/src/server_forms/restricted_sort_keys.rs	refuse_restricted_sort_keys	function	pub		Refuses by name each sort key of the operation that a right restricts.
+file	crates/plan/src/server_forms/route_helpers.rs	The route helpers of one api on the PHP targets (`RouteHelpers.php`): the route name each operation registers under, and the pieces of th...
+sym	crates/plan/src/server_forms/route_helpers.rs	UrlPart	enum	pub		One piece of the path a URL builder writes, in path order.
+sym	crates/plan/src/server_forms/route_helpers.rs	plan_url_parts	function	pub		The pieces of `mount` and the operation's path, one [`UrlPart::PathParam`] per placeholder, or `None` when a placeholder names no path pa...
+sym	crates/plan/src/server_forms/route_helpers.rs	push_literal	function	private	3	
+sym	crates/plan/src/server_forms/route_helpers.rs	route_name	function	pub		The route name a PHP target registers for an operation, as the runtime's route name reads it.
+file	crates/plan/src/server_forms/route_placeholder.rs	The names of a route's placeholders on the PHP targets (`RoutePlaceholder.php`): each input property's name (`{taskId}`), so route genera...
+sym	crates/plan/src/server_forms/route_placeholder.rs	PLACEHOLDER_MAX_LENGTH	constant	pub		The most characters a placeholder name takes in Symfony's route compiler.
+sym	crates/plan/src/server_forms/route_placeholder.rs	POSITIONAL_PREFIX	constant	private		
+sym	crates/plan/src/server_forms/route_placeholder.rs	SEGMENT_REQUIREMENT	constant	pub		The requirement of every placeholder: one whole segment, as Symfony's default, so no app pattern narrows it.
+sym	crates/plan/src/server_forms/route_placeholder.rs	placeholder_names_of	function	pub		The placeholders of the path segments `segments`, in path order, or `None` when a parameter yields no name (`member_identifier` answers `...
+sym	crates/plan/src/server_forms/route_placeholder.rs	placeholder_wire_name	function	pub		The wire name inside a path segment that is one whole placeholder, `{taskId}`: the pattern
+sym	crates/plan/src/server_forms/route_placeholder.rs	positional_name	function	private	2	The prefix is repeated until the name is no other placeholder's.
+file	crates/plan/src/server_forms/template_slots.rs	What a template writes, read from its JSON form as `KeptForms.php` reads it: the slots it names, the member names down to one slot, and w...
+sym	crates/plan/src/server_forms/template_slots.rs	EACH_ITEM_SLOT	constant	private		The slot `each` binds to each item inside its `as`: the renderer fills it.
+sym	crates/plan/src/server_forms/template_slots.rs	EACH_KIND	constant	private		
+sym	crates/plan/src/server_forms/template_slots.rs	KIND_MEMBER	constant	private		
+sym	crates/plan/src/server_forms/template_slots.rs	LITERAL_KIND	constant	private		
+sym	crates/plan/src/server_forms/template_slots.rs	OBJECT_KIND	constant	private		
+sym	crates/plan/src/server_forms/template_slots.rs	PATH_MEMBER	constant	private		
+sym	crates/plan/src/server_forms/template_slots.rs	PAYLOAD_SLOT	constant	pub(super)		The slot a success body writes the handler's payload through.
+sym	crates/plan/src/server_forms/template_slots.rs	SLOT_KIND	constant	private		
+sym	crates/plan/src/server_forms/template_slots.rs	SLOT_MEMBER	constant	private		
+sym	crates/plan/src/server_forms/template_slots.rs	STRUCTURED_PAGE_SLOTS	constant	private		The page slots that hold an object or a list, which no header can carry.
+sym	crates/plan/src/server_forms/template_slots.rs	TEXT_KIND	constant	private		
+sym	crates/plan/src/server_forms/template_slots.rs	each_slots	function	private	2	
+sym	crates/plan/src/server_forms/template_slots.rs	is_scalar_template	function	pub(super)		Whether a header written from the template has a text value: a template that renders an object or an array has none.
+sym	crates/plan/src/server_forms/template_slots.rs	object_slots	function	private	2	
+sym	crates/plan/src/server_forms/template_slots.rs	path_through_member	function	private	2	
+sym	crates/plan/src/server_forms/template_slots.rs	slot_is_scalar	function	private	2	
+sym	crates/plan/src/server_forms/template_slots.rs	slot_path	function	pub(super)		The member names down to `slot`, reached through named object members only, or the slot's `merge` into one of them; `None` when the templ...
+sym	crates/plan/src/server_forms/template_slots.rs	slot_without_path	function	private	2	
+sym	crates/plan/src/server_forms/template_slots.rs	template_json	function	pub(super)		The JSON form of `template`, the one the slot readers walk.
+sym	crates/plan/src/server_forms/template_slots.rs	template_slots	function	pub(super)		The slot names a template writes, at any depth, without the item each `each` binds.

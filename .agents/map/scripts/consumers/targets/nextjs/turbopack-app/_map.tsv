@@ -1,0 +1,3 @@
+dir	scripts/consumers/targets/nextjs/turbopack-app		
+sub	scripts/consumers/targets/nextjs/turbopack-app/app/probe	
+file	scripts/consumers/targets/nextjs/turbopack-app/next.config.mjs	The generated tree alone, built by Turbopack (Next.js 16's default bundler): the project root is the consumer's, so the route file can im...

@@ -1,0 +1,11 @@
+dir	crates/bundle-source/src		Where an imported bundle comes from, as a workspace or a ...
+file	crates/bundle-source/src/lib.rs	Where an imported bundle comes from, as a workspace or a config names it.
+sym	crates/bundle-source/src/lib.rs	BundleSource	struct	pub		Where an imported bundle comes from, and the integrity it is pinned to.
+sym	crates/bundle-source/src/lib.rs	BundleSourceForm	enum	pub		How a bundle is reached.
+sym	crates/bundle-source/src/lib.rs	GitBundleSource	struct	pub		A bundle directory in a git repository at a tag; the repository root when `directory` is absent.
+sym	crates/bundle-source/src/lib.rs	PackageBundleSource	struct	pub		An npm package installed in the project, resolved from the config file's directory.
+sym	crates/bundle-source/src/lib.rs	ReleaseBundleSource	struct	pub		A bundle tarball served over HTTPS.
+sym	crates/bundle-source/src/lib.rs	WrittenGit	struct	private	2	
+sym	crates/bundle-source/src/lib.rs	WrittenRelease	struct	private	2	
+sym	crates/bundle-source/src/lib.rs	WrittenSource	struct	private		The members a source entry writes; the schemas allow one form per entry.
+sym	crates/bundle-source/src/lib.rs	written_bundle_source	function	pub		The bundle source a workspace import or a config entry writes, or `None` when the entry is a `path` source, names no form or several, or ...

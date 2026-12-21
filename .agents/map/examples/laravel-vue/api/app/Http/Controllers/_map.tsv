@@ -1,0 +1,8 @@
+dir	examples/laravel-vue/api/app/Http/Controllers		
+file	examples/laravel-vue/api/app/Http/Controllers/NotesController.php	
+sym	examples/laravel-vue/api/app/Http/Controllers/NotesController.php	NotesController	class	public		
+sym	examples/laravel-vue/api/app/Http/Controllers/NotesController.php	NotesController.__construct	method	public		
+sym	examples/laravel-vue/api/app/Http/Controllers/NotesController.php	NotesController.createNote	method	public		
+sym	examples/laravel-vue/api/app/Http/Controllers/NotesController.php	NotesController.deleteNote	method	public		
+sym	examples/laravel-vue/api/app/Http/Controllers/NotesController.php	NotesController.getNote	method	public		
+sym	examples/laravel-vue/api/app/Http/Controllers/NotesController.php	NotesController.listNotes	method	public		

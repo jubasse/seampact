@@ -1,0 +1,91 @@
+dir	crates/family-fetch-client/src		The fetch client library every client target shares: its ...
+file	crates/family-fetch-client/src/axios_module.rs	The axios client: the fetch client, sending through the app's axios instance.
+sym	crates/family-fetch-client/src/axios_module.rs	ADAPTER_EXPORT	constant	private		
+sym	crates/family-fetch-client/src/axios_module.rs	ADAPTER_SOURCE	constant	private		The adapter, written beside the client as is.
+sym	crates/family-fetch-client/src/axios_module.rs	AXIOS	variable	pub		The axios target, the instance the registry holds.
+sym	crates/family-fetch-client/src/axios_module.rs	AXIOS_MODULE	constant	pub		The module of the adapter the generated client imports.
+sym	crates/family-fetch-client/src/axios_module.rs	axios_module_source	function	pub		The text of the `axios.ts` the client sends through.
+sym	crates/family-fetch-client/src/axios_module.rs	generate_axios_client	function	pub		The fetch client's files, plus the adapter module and its export from the index: the fetch client refuses what it refuses, and the axios ...
+file	crates/family-fetch-client/src/client_module.rs	The client module: a plan per operation, the `Client` interface typed from the types link, and `createClient`.
+sym	crates/family-fetch-client/src/client_module.rs	CLIENT_MODULE	constant	pub		The module that holds the client.
+sym	crates/family-fetch-client/src/client_module.rs	ClientOperation	struct	pub		One operation as the client module writes it: its method name, plan and the types link exports it reads.
+sym	crates/family-fetch-client/src/client_module.rs	MODULE_SUFFIX	constant	private		
+sym	crates/family-fetch-client/src/client_module.rs	RUNTIME_MODULE	constant	pub		The module that holds the runtime.
+sym	crates/family-fetch-client/src/client_module.rs	RUNTIME_TYPES	constant	private		
+sym	crates/family-fetch-client/src/client_module.rs	RUNTIME_VALUES	constant	private		
+sym	crates/family-fetch-client/src/client_module.rs	arguments_type	function	private	2	
+sym	crates/family-fetch-client/src/client_module.rs	client_interface_source	function	private	2	
+sym	crates/family-fetch-client/src/client_module.rs	client_module_source	function	pub		The source of the client module: a plan per operation, the `Client` interface typed from the types link, and `createClient`.
+sym	crates/family-fetch-client/src/client_module.rs	contract_error_source	function	private	2	
+sym	crates/family-fetch-client/src/client_module.rs	create_client_source	function	private	2	
+sym	crates/family-fetch-client/src/client_module.rs	fact_type	function	private	2	
+sym	crates/family-fetch-client/src/client_module.rs	is_used	function	private		Whether `name` appears in `body` as a whole word, as a `\b<name>\b` test reads it.
+sym	crates/family-fetch-client/src/client_module.rs	is_word_character	function	private	2	
+sym	crates/family-fetch-client/src/client_module.rs	output_type	function	private	2	
+sym	crates/family-fetch-client/src/client_module.rs	plans_source	function	private	2	
+sym	crates/family-fetch-client/src/client_module.rs	runtime_import	function	private	2	
+sym	crates/family-fetch-client/src/client_module.rs	success_type	function	private	2	
+sym	crates/family-fetch-client/src/client_module.rs	type_namespaces	function	private	2	The modules the client imports its types from, in UTF-16 order, each once.
+file	crates/family-fetch-client/src/describe.rs	The `client` descriptor the front targets read, and the name of each operation's method.
+sym	crates/family-fetch-client/src/describe.rs	client_exports	function	private		The client's public names, all read from the api's index module.
+sym	crates/family-fetch-client/src/describe.rs	client_method_name	function	pub	2	The member of `Client` that calls the operation.
+sym	crates/family-fetch-client/src/describe.rs	describe_client	function	pub		The `client` descriptor: the exports a front target imports, the client's error style, and the method of each operation.
+file	crates/family-fetch-client/src/fetch_client.rs	The fetch client adapter: a registry entry is a `static` instance of it over the files its target writes.
+sym	crates/family-fetch-client/src/fetch_client.rs	ARTEFACTS	constant	private		The artefacts an app config can switch: the client, on by default.
+sym	crates/family-fetch-client/src/fetch_client.rs	CONSUMED	constant	private		What a client target reads: the operation types, in the TypeScript style.
+sym	crates/family-fetch-client/src/fetch_client.rs	FetchClient	struct	pub		A fetch client target: its metadata and the files it writes.
+sym	crates/family-fetch-client/src/fetch_client.rs	FetchClient.Options	typedef	public		
+sym	crates/family-fetch-client/src/fetch_client.rs	FetchClient.describe	method	public	2	
+sym	crates/family-fetch-client/src/fetch_client.rs	FetchClient.generate	method	public	3	
+sym	crates/family-fetch-client/src/fetch_client.rs	FetchClient.metadata	method	public	5	
+sym	crates/family-fetch-client/src/fetch_client.rs	FetchClient.parse_options	method	public		
+sym	crates/family-fetch-client/src/fetch_client.rs	GenerateClientFiles	typedef	pub		What the target writes for one api.
+sym	crates/family-fetch-client/src/fetch_client.rs	KINDS	constant	private		The declaration kinds the target reads.
+sym	crates/family-fetch-client/src/fetch_client.rs	PROVIDED	constant	private		What it provides: the `client` link, in the `fetch` style.
+sym	crates/family-fetch-client/src/fetch_client.rs	fetch_client_metadata	function	pub		The metadata of the client target `id`: it reads the operation types through the `types` link and provides the `client` link the front ta...
+file	crates/family-fetch-client/src/generate.rs	The client's files: the client module, its runtime and the api index, or every refusal at once.
+sym	crates/family-fetch-client/src/generate.rs	CLIENT_ARTEFACT	constant	pub		The artefact that switches the client on.
+sym	crates/family-fetch-client/src/generate.rs	RUNTIME_TYPE_NAMES	constant	private		The runtime's public names; its plan and call helpers stay private to the client.
+sym	crates/family-fetch-client/src/generate.rs	RUNTIME_VALUE_NAMES	constant	private		
+sym	crates/family-fetch-client/src/generate.rs	client_operations	function	private	2	
+sym	crates/family-fetch-client/src/generate.rs	generate_client	function	pub		The client module and its runtime, or every refusal at once: a form the slice does not use is refused by name, never approximated.
+sym	crates/family-fetch-client/src/generate.rs	indexed_modules	function	private	2	
+sym	crates/family-fetch-client/src/generate.rs	refuse_api_forms	function	private	2	
+file	crates/family-fetch-client/src/lib.rs	The fetch client library every client target shares: its options, the client module and its runtime, the `client` descriptor, the `FetchC...
+sym	crates/family-fetch-client/src/lib.rs	axios_module	module	private		
+sym	crates/family-fetch-client/src/lib.rs	client_module	module	private		
+sym	crates/family-fetch-client/src/lib.rs	describe	module	private		
+sym	crates/family-fetch-client/src/lib.rs	fetch_client	module	private		
+sym	crates/family-fetch-client/src/lib.rs	generate	module	private		
+sym	crates/family-fetch-client/src/lib.rs	options	module	private	2	
+sym	crates/family-fetch-client/src/lib.rs	plan_json	module	private		
+sym	crates/family-fetch-client/src/lib.rs	refusal_code	module	pub		
+sym	crates/family-fetch-client/src/lib.rs	runtime_module	module	private		
+sym	crates/family-fetch-client/src/lib.rs	type_namespace	module	private		
+file	crates/family-fetch-client/src/options.rs	The client options: `errorStyle`, how a method hands back a declared error.
+sym	crates/family-fetch-client/src/options.rs	ERROR_STYLE_KEY	constant	private		The only option name.
+sym	crates/family-fetch-client/src/options.rs	FetchClientOptions	struct	pub		How a generated method hands back a declared error or an unexpected answer: as a result the caller checks, or as a thrown `ContractError`...
+sym	crates/family-fetch-client/src/options.rs	error_style_of	function	private	2	
+sym	crates/family-fetch-client/src/options.rs	parse_fetch_client_options	function	pub		Accepts `{}` or `{ errorStyle: result | throw }`; any other key or value is refused by name.
+sym	crates/family-fetch-client/src/options.rs	refuse_invalid_error_style	function	private	2	
+sym	crates/family-fetch-client/src/options.rs	refuse_unknown_option	function	private	2	
+sym	crates/family-fetch-client/src/options.rs	refused	function	private	3	
+file	crates/family-fetch-client/src/plan_json.rs	An operation's plan as the JSON the client module writes: the members of the runtime's `OperationPlan`, in the order the TypeScript's pla...
+sym	crates/family-fetch-client/src/plan_json.rs	array_of	function	private	5	
+sym	crates/family-fetch-client/src/plan_json.rs	error_json	function	private	2	
+sym	crates/family-fetch-client/src/plan_json.rs	fact_json	function	private	2	
+sym	crates/family-fetch-client/src/plan_json.rs	header_json	function	private	2	
+sym	crates/family-fetch-client/src/plan_json.rs	number	function	private	2	
+sym	crates/family-fetch-client/src/plan_json.rs	operation_plan_json	function	pub(crate)		The JSON value of `plan`.
+sym	crates/family-fetch-client/src/plan_json.rs	query_json	function	private	2	
+sym	crates/family-fetch-client/src/plan_json.rs	source_json	function	pub	2	The JSON value of where a page fact is read from, as the runtime plan holds it.
+sym	crates/family-fetch-client/src/plan_json.rs	success_json	function	private	2	
+file	crates/family-fetch-client/src/refusal_code.rs	The literal refusal codes of the fetch client library, one `const` each, and their list.
+sym	crates/family-fetch-client/src/refusal_code.rs	ALL	constant	pub		Every code of this module, in declaration order.
+sym	crates/family-fetch-client/src/refusal_code.rs	OPTIONS_ERROR_STYLE_INVALID	constant	pub		The `errorStyle` option is not one of the styles.
+file	crates/family-fetch-client/src/runtime_module.rs	The runtime the generated client calls, written beside it as is.
+sym	crates/family-fetch-client/src/runtime_module.rs	RUNTIME_SOURCE	constant	private		The runtime source, a checked file of the TypeScript package that the generator copies.
+sym	crates/family-fetch-client/src/runtime_module.rs	runtime_module_source	function	pub		The text of the `runtime.ts` the client module imports.
+file	crates/family-fetch-client/src/type_namespace.rs	The name a generated module imports an output module's types by.
+sym	crates/family-fetch-client/src/type_namespace.rs	NAMESPACE_SUFFIX	constant	private		
+sym	crates/family-fetch-client/src/type_namespace.rs	type_namespace_name	function	pub		The namespace `module` is imported as: `operations/input` is imported as `operationsInputTypes`; a module path is letters, digits, `-`, `...

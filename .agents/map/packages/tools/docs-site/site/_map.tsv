@@ -1,0 +1,3 @@
+dir	packages/tools/docs-site/site		
+file	packages/tools/docs-site/site/content.config.ts	
+sym	packages/tools/docs-site/site/content.config.ts	collections	constant	export		

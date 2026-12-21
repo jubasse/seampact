@@ -1,0 +1,24 @@
+dir	packages/targets/codegen-react/src/swr		The SWR renderer of the react target: the server-safe que...
+file	packages/targets/codegen-react/src/swr/README.md	The SWR renderer of the react target: the server-safe queries.ts (keys and { key, fetcher } pairs) and the "use client" hooks.ts of each ...
+file	packages/targets/codegen-react/src/swr/hooks-module.ts	
+sym	packages/targets/codegen-react/src/swr/hooks-module.ts	configParameter	function	private		The caller config parameter and how the hook takes `call` out of it.
+sym	packages/targets/codegen-react/src/swr/hooks-module.ts	configRead	function	private		
+sym	packages/targets/codegen-react/src/swr/hooks-module.ts	hookSources	function	private	2	
+sym	packages/targets/codegen-react/src/swr/hooks-module.ts	hooksModuleSource	function	export		The source of `hooks.ts`; `imports` holds the specifiers of the client, the queries module and the runtime.
+sym	packages/targets/codegen-react/src/swr/hooks-module.ts	infiniteHookSource	function	private	2	
+sym	packages/targets/codegen-react/src/swr/hooks-module.ts	invalidatesResource	function	private	2	
+sym	packages/targets/codegen-react/src/swr/hooks-module.ts	mutationHookSource	function	private	2	
+sym	packages/targets/codegen-react/src/swr/hooks-module.ts	queryHookSource	function	private	2	
+sym	packages/targets/codegen-react/src/swr/hooks-module.ts	revalidateResourceSource	function	private	2	
+sym	packages/targets/codegen-react/src/swr/hooks-module.ts	swrImport	function	private	2	`useSWR` is the default export; the other names are named exports of the same module.
+file	packages/targets/codegen-react/src/swr/queries-module.ts	
+sym	packages/targets/codegen-react/src/swr/queries-module.ts	callParameter	function	private		The call options parameter: optional, or required when the method requires a timeout.
+sym	packages/targets/codegen-react/src/swr/queries-module.ts	callerConfigTypesSource	function	private	2	
+sym	packages/targets/codegen-react/src/swr/queries-module.ts	factorySource	function	private	2	
+sym	packages/targets/codegen-react/src/swr/queries-module.ts	infiniteSource	function	private	2	Each page's key holds the request it reads; the request of the page after one is built from the request that page was read with, which SW...
+sym	packages/targets/codegen-react/src/swr/queries-module.ts	memberSources	function	private	2	
+sym	packages/targets/codegen-react/src/swr/queries-module.ts	mutationSource	function	private	2	
+sym	packages/targets/codegen-react/src/swr/queries-module.ts	pageRequestsConstants	function	private	2	At module scope: a page is one object whoever read it, so every factory over one SWR cache finds its request.
+sym	packages/targets/codegen-react/src/swr/queries-module.ts	pageRequestsName	function	private		
+sym	packages/targets/codegen-react/src/swr/queries-module.ts	queriesModuleSource	function	export		The source of `queries.ts`.
+sym	packages/targets/codegen-react/src/swr/queries-module.ts	querySource	function	private	2	

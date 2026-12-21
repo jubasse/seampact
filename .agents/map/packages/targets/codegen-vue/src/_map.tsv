@@ -1,0 +1,31 @@
+dir	packages/targets/codegen-vue/src		The Vue target: TanStack Query options and composables, o...
+sub	packages/targets/codegen-vue/src/fetch	The plain fetch renderer of the vue target (query: fetch)...
+sub	packages/targets/codegen-vue/src/pinia-colada	The Pinia Colada renderer of the vue target (query: pinia...
+sub	packages/targets/codegen-vue/src/tanstack	The TanStack Query renderer of the vue target (query: tan...
+file	packages/targets/codegen-vue/src/composable-options-parameters.ts	
+sym	packages/targets/codegen-vue/src/composable-options-parameters.ts	mutationOptionsParameter	function	export		A mutation composable's options, required when the client method requires a timeout.
+sym	packages/targets/codegen-vue/src/composable-options-parameters.ts	reactiveOptionsParameter	function	export		A query composable's options: a value, a `ref` or a getter, required when the client method requires a timeout.
+file	packages/targets/codegen-vue/src/generate.ts	
+sym	packages/targets/codegen-vue/src/generate.ts	COMPOSABLES_ARTEFACT	constant	export		
+sym	packages/targets/codegen-vue/src/generate.ts	COMPOSABLES_MODULE	constant	private		
+sym	packages/targets/codegen-vue/src/generate.ts	INDEX_MODULE	constant	private		
+sym	packages/targets/codegen-vue/src/generate.ts	ITEMS_OF	constant	private		
+sym	packages/targets/codegen-vue/src/generate.ts	ITEMS_OF_ARTEFACT	constant	export		
+sym	packages/targets/codegen-vue/src/generate.ts	LibraryFiles	interface	private		
+sym	packages/targets/codegen-vue/src/generate.ts	LibrarySources	interface	private		
+sym	packages/targets/codegen-vue/src/generate.ts	MODULE_EXTENSION	constant	private		
+sym	packages/targets/codegen-vue/src/generate.ts	QUERIES_ARTEFACT	constant	export		
+sym	packages/targets/codegen-vue/src/generate.ts	QUERIES_MODULE	constant	private		
+sym	packages/targets/codegen-vue/src/generate.ts	VueArtefact	alias	export		
+sym	packages/targets/codegen-vue/src/generate.ts	generateVueQueries	function	export		Per api: the front runtime, `queries.ts`, `composables.ts` unless the artefact is off, and an index re-exporting them; or every refusal a...
+sym	packages/targets/codegen-vue/src/generate.ts	librarySources	function	private	2	
+sym	packages/targets/codegen-vue/src/generate.ts	queriesAndComposablesFiles	function	private	2	
+sym	packages/targets/codegen-vue/src/generate.ts	refuseUnsupportedArtefacts	function	private	2	`itemsOf` flattens an infinite query's pages, which plain fetch has not.
+file	packages/targets/codegen-vue/src/index.ts	The Vue target: TanStack Query options and composables, or plain fetch composables on Vue's `ref` and `watch`, per api over the linked fe...
+file	packages/targets/codegen-vue/src/options.ts	
+sym	packages/targets/codegen-vue/src/options.ts	QUERY_LIBRARIES	constant	export		`fetch` is no library: composables built on Vue's own `ref` and `watch`, with no cache.
+sym	packages/targets/codegen-vue/src/options.ts	QueryLibrary	alias	export		
+sym	packages/targets/codegen-vue/src/options.ts	VueQueryOptions	alias	export		
+sym	packages/targets/codegen-vue/src/options.ts	parseVueQueryOptions	function	export		Parses the options, every unknown key or value and a missing `query` refused by name.
+file	packages/targets/codegen-vue/src/target.ts	
+sym	packages/targets/codegen-vue/src/target.ts	target	constant	export	2	The vue target, as the CLI loads it.

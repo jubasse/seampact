@@ -1,0 +1,122 @@
+dir	php/ir/src/Run		
+file	php/ir/src/Run/Command.php	
+sym	php/ir/src/Run/Command.php	Command	class	public		The `vendor/bin/seampact` command line: `generate [--config <file>] [--force]` and `check [--config <file>]`, run from the project's root...
+sym	php/ir/src/Run/Command.php	Command.__construct	method	private		
+sym	php/ir/src/Run/Command.php	Command.internalError	method	private	2	A failure no refusal names exits as the Node CLI does on an uncaught error: code 1, the error on stderr, on one line here rather than a s...
+sym	php/ir/src/Run/Command.php	Command.parsed	method	private	2	
+sym	php/ir/src/Run/Command.php	Command.run	method	public	2	
+file	php/ir/src/Run/ContractApis.php	
+sym	php/ir/src/Run/ContractApis.php	ContractApis	class	public		Gets the IR of each source the PHP entries use (ADR 0010 "How a native plugin gets the IR"): a bundle source through its channel and the ...
+sym	php/ir/src/Run/ContractApis.php	ContractApis.__construct	method	public		
+sym	php/ir/src/Run/ContractApis.php	ContractApis.binary	method	public	7	The binary is installed once, on the first `path` source or the documents, and only then (ADR 0010 section 9, The PHP channels).
+sym	php/ir/src/Run/ContractApis.php	ContractApis.compileConfig	method	private	2	The binary compiles the sources its config's entries name: one source, named by one entry, and no document, so a run never fetches a bund...
+sym	php/ir/src/Run/ContractApis.php	ContractApis.compiled	method	private	3	
+sym	php/ir/src/Run/ContractApis.php	ContractApis.fetched	method	private	2	
+sym	php/ir/src/Run/ContractApis.php	ContractApis.handedBundles	method	public		The checked cache entry of each bundle source this run read, by source name, for the binary's documents run; and the problems of the entr...
+sym	php/ir/src/Run/ContractApis.php	ContractApis.localRefusal	method	private	2	
+sym	php/ir/src/Run/ContractApis.php	ContractApis.localRefusals	method	public		The refusal of each `path` source among `$names` that local sources are refused for, without compiling it: the sources only the binary's ...
+sym	php/ir/src/Run/ContractApis.php	ContractApis.read	method	public		
+file	php/ir/src/Run/Documents.php	
+sym	php/ir/src/Run/Documents.php	Documents	class	public		The app's seampact OpenAPI documents (ADR 0011 "Which OpenAPI documents exist"), which the pinned binary writes and checks: unless `opena...
+sym	php/ir/src/Run/Documents.php	Documents.__construct	method	private		
+sym	php/ir/src/Run/Documents.php	Documents.asked	method	public		
+sym	php/ir/src/Run/Documents.php	Documents.leftEntryLine	method	private	2	The line the binary prints for an entry it leaves to its build plugin; for this runner's own entries it is not shown, since this runner w...
+sym	php/ir/src/Run/Documents.php	Documents.printedLines	method	private	3	
+sym	php/ir/src/Run/Documents.php	Documents.run	method	public	4	Asks the binary to write or check the documents, handing over each bundle source the run checked as its checked cache entry; the binary f...
+sym	php/ir/src/Run/Documents.php	Documents.sources	method	public	2	The sources the binary reads for the documents, by the rule of its own run: those holding the api of any target entry, this runner's or a...
+file	php/ir/src/Run/DocumentsRun.php	
+sym	php/ir/src/Run/DocumentsRun.php	DocumentsRun	class	public		What the binary's documents run printed: its lines, and its warnings without their `warning: ` prefix.
+sym	php/ir/src/Run/DocumentsRun.php	DocumentsRun.__construct	method	public		
+file	php/ir/src/Run/EntryPlan.php	
+sym	php/ir/src/Run/EntryPlan.php	EntryPlan	class	public		One entry's plan: the writer's plan of its files, or why it does not generate.
+sym	php/ir/src/Run/EntryPlan.php	EntryPlan.__construct	method	public		
+sym	php/ir/src/Run/EntryPlan.php	EntryPlan.allProblems	method	public		
+file	php/ir/src/Run/FrameworkRoute.php	
+sym	php/ir/src/Run/FrameworkRoute.php	FrameworkRoute	class	public		One item of an entry's `frameworkRoutes`: an app route the boot check lets through, its `path` a pattern where `*` takes one segment and ...
+sym	php/ir/src/Run/FrameworkRoute.php	FrameworkRoute.__construct	method	public		
+sym	php/ir/src/Run/FrameworkRoute.php	FrameworkRoute.listOf	method	public		The entry's `frameworkRoutes`, already checked against the app config schema, empty when absent.
+file	php/ir/src/Run/GeneratedApi.php	
+sym	php/ir/src/Run/GeneratedApi.php	GeneratedApi	class	public		One api's files, their paths below the entry root, and the forms its target leaves to the handler.
+sym	php/ir/src/Run/GeneratedApi.php	GeneratedApi.__construct	method	public		
+file	php/ir/src/Run/GenerationRefusedException.php	
+sym	php/ir/src/Run/GenerationRefusedException.php	GenerationRefusedException	class	public		A generator refuses what it reads (a contract form, an option), each refusal named with its code and fix.
+sym	php/ir/src/Run/GenerationRefusedException.php	GenerationRefusedException.__construct	method	public		
+file	php/ir/src/Run/Generator.php	
+sym	php/ir/src/Run/Generator.php	Generator	interface	public		A PHP target (ADR 0010): a class a Composer package names in its `extra.seampact.generator`, built with no argument.
+sym	php/ir/src/Run/Generator.php	Generator.generate	method	public	2	The files of one api of `$entry`, each path relative to `$entry->outputDirectory`.
+sym	php/ir/src/Run/Generator.php	Generator.irSupport	method	public	2	The IR versions, revision, declaration kinds and must-understand features this target reads.
+file	php/ir/src/Run/HandlerWarningGenerator.php	
+sym	php/ir/src/Run/HandlerWarningGenerator.php	HandlerWarningGenerator	interface	public		What a PHP target adds to `Generator`: the forms of one api of `$entry` the generated boundary leaves to the handler, each a warning `ven...
+sym	php/ir/src/Run/HandlerWarningGenerator.php	HandlerWarningGenerator.handlerWarnings	method	public		
+file	php/ir/src/Run/InstalledTarget.php	
+sym	php/ir/src/Run/InstalledTarget.php	InstalledTarget	class	public		A target package found in `vendor/composer/installed.json`: its name, its version and its generator.
+sym	php/ir/src/Run/InstalledTarget.php	InstalledTarget.__construct	method	public		
+file	php/ir/src/Run/MatrixCheck.php	
+sym	php/ir/src/Run/MatrixCheck.php	MatrixCheck	class	public		The compatibility check of the PHP entries (ADR 0011 "The app config", ADR 0009), as the Node CLI and the JVM plugins run it and with the...
+sym	php/ir/src/Run/MatrixCheck.php	MatrixCheck.__construct	method	private		
+sym	php/ir/src/Run/MatrixCheck.php	MatrixCheck.allowedTested	method	private	2	
+sym	php/ir/src/Run/MatrixCheck.php	MatrixCheck.check	method	public	2	
+sym	php/ir/src/Run/MatrixCheck.php	MatrixCheck.checkAgainst	method	public	2	The check against `$frameworks`, the PHP targets of a matrix by their `use` package.
+sym	php/ir/src/Run/MatrixCheck.php	MatrixCheck.foreignFramework	method	private	2	
+sym	php/ir/src/Run/MatrixCheck.php	MatrixCheck.frameworkIdOf	method	private	2	`<framework>@<major>` or `<framework>@0.<minor>`, as the app config schema checked it.
+sym	php/ir/src/Run/MatrixCheck.php	MatrixCheck.frameworks	method	private	2	
+sym	php/ir/src/Run/MatrixCheck.php	MatrixCheck.installedVersion	method	private	2	Composer writes `version_normalized` (13.38.2.0) beside the tag (`v13.38.2`); a branch is `dev-<name>`.
+sym	php/ir/src/Run/MatrixCheck.php	MatrixCheck.shownVersion	method	private	2	The tag Composer shows (`v13.38.2`), which the messages print.
+sym	php/ir/src/Run/MatrixCheck.php	MatrixCheck.versionOutcome	method	private	2	
+sym	php/ir/src/Run/MatrixCheck.php	MatrixCheck.where	method	private	6	
+file	php/ir/src/Run/MatrixFramework.php	
+sym	php/ir/src/Run/MatrixFramework.php	MatrixFramework	class	public		A PHP target's framework as the compatibility matrix records it: the majors it is tested on, those it does not work on, and the `floor`, ...
+sym	php/ir/src/Run/MatrixFramework.php	MatrixFramework.__construct	method	public		
+sym	php/ir/src/Run/MatrixFramework.php	MatrixFramework.isBelowFloor	method	public		Whether `$major`.`$minor` is below the floor.
+sym	php/ir/src/Run/MatrixFramework.php	MatrixFramework.major	method	private	7	
+sym	php/ir/src/Run/MatrixFramework.php	MatrixFramework.of	method	public	2	
+sym	php/ir/src/Run/MatrixFramework.php	MatrixFramework.testedItems	method	public		
+sym	php/ir/src/Run/MatrixFramework.php	MatrixFramework.testedText	method	public		
+file	php/ir/src/Run/PreparedRun.php	
+sym	php/ir/src/Run/PreparedRun.php	PreparedRun	class	public		A run with every entry planned, or refused one by one, before anything is written; the documents run after it.
+sym	php/ir/src/Run/PreparedRun.php	PreparedRun.__construct	method	public		
+file	php/ir/src/Run/Psr4Namespaces.php	
+sym	php/ir/src/Run/Psr4Namespaces.php	Psr4Namespaces	class	public		The PSR-4 `autoload` entries of the app's root `composer.json`: the generated code is autoloaded like the app's own, so `outDir` must sit...
+sym	php/ir/src/Run/Psr4Namespaces.php	Psr4Namespaces.__construct	method	private		
+sym	php/ir/src/Run/Psr4Namespaces.php	Psr4Namespaces.deepestDirectory	method	private	3	
+sym	php/ir/src/Run/Psr4Namespaces.php	Psr4Namespaces.namespaceOf	method	public		The namespace of `$directory`, or the refusal of a directory segment that is not a PHP name.
+sym	php/ir/src/Run/Psr4Namespaces.php	Psr4Namespaces.of	method	public	3	
+sym	php/ir/src/Run/Psr4Namespaces.php	Psr4Namespaces.outDirProblem	method	public		The refusal of an `outDir` no PSR-4 directory holds, or null.
+file	php/ir/src/Run/RunProblems.php	
+sym	php/ir/src/Run/RunProblems.php	RunProblems	class	public		Every refusal of a run as one shape, the config problem's (code, message, fix, where), so a run prints them alike and the codes stay thos...
+sym	php/ir/src/Run/RunProblems.php	RunProblems.__construct	method	private		
+sym	php/ir/src/Run/RunProblems.php	RunProblems.ofBinary	method	public		
+sym	php/ir/src/Run/RunProblems.php	RunProblems.ofBundle	method	public		
+sym	php/ir/src/Run/RunProblems.php	RunProblems.ofIr	method	public		
+sym	php/ir/src/Run/RunProblems.php	RunProblems.ofWriter	method	public		
+file	php/ir/src/Run/RunReport.php	
+sym	php/ir/src/Run/RunReport.php	RunReport	class	public		What a run did: the lines it prints, the warnings, and the problems that fail it; no problem passes.
+sym	php/ir/src/Run/RunReport.php	RunReport.__construct	method	public		
+sym	php/ir/src/Run/RunReport.php	RunReport.refused	method	public		
+file	php/ir/src/Run/RunSettings.php	
+sym	php/ir/src/Run/RunSettings.php	RunSettings	class	public		What one `vendor/bin/seampact` run reads besides the app config: the project directory (the root package's), the app config file, the Com...
+sym	php/ir/src/Run/RunSettings.php	RunSettings.__construct	method	public		
+file	php/ir/src/Run/Runner.php	
+sym	php/ir/src/Run/Runner.php	Runner	class	public		`vendor/bin/seampact generate` and `check`: reads the app config, gets the IR of each source the PHP entries use, then generates each ent...
+sym	php/ir/src/Run/Runner.php	Runner.__construct	method	private		
+sym	php/ir/src/Run/Runner.php	Runner.check	method	public	4	
+sym	php/ir/src/Run/Runner.php	Runner.checkedWarnings	method	private	2	The generator's warnings, each a `ConfigProblem`; anything else is the generator's fault and ends as `config.target.generate-failed`.
+sym	php/ir/src/Run/Runner.php	Runner.contractApis	method	private	3	
+sym	php/ir/src/Run/Runner.php	Runner.drift	method	private	4	
+sym	php/ir/src/Run/Runner.php	Runner.driftProblem	method	private	3	
+sym	php/ir/src/Run/Runner.php	Runner.generate	method	public	3	
+sym	php/ir/src/Run/Runner.php	Runner.generatedApi	method	private	2	
+sym	php/ir/src/Run/Runner.php	Runner.leftEntries	method	private	4	
+sym	php/ir/src/Run/Runner.php	Runner.plan	method	private	2	
+sym	php/ir/src/Run/Runner.php	Runner.prepare	method	private	3	
+sym	php/ir/src/Run/Runner.php	Runner.printedWarnings	method	private	3	The warnings `warnings.ignore` does not silence.
+file	php/ir/src/Run/TargetDiscovery.php	
+sym	php/ir/src/Run/TargetDiscovery.php	TargetDiscovery	class	public		Finds the target of a Composer `use` among the installed packages (`vendor/composer/installed.json`): the package of that name, its `extr...
+sym	php/ir/src/Run/TargetDiscovery.php	TargetDiscovery.__construct	method	private		
+sym	php/ir/src/Run/TargetDiscovery.php	TargetDiscovery.generatorOf	method	private	2	
+sym	php/ir/src/Run/TargetDiscovery.php	TargetDiscovery.installedPackages	method	public		
+sym	php/ir/src/Run/TargetDiscovery.php	TargetDiscovery.of	method	public	4	The installed packages, or the refusal of an `installed.json` that does not read.
+sym	php/ir/src/Run/TargetDiscovery.php	TargetDiscovery.target	method	public	4	
+file	php/ir/src/Run/TargetEntry.php	
+sym	php/ir/src/Run/TargetEntry.php	TargetEntry	class	public		One api of a target entry, as a generator receives it: the entry's `id` and `use`, the api, the entry's `options` and `artefacts` (copies...
+sym	php/ir/src/Run/TargetEntry.php	TargetEntry.__construct	method	public		

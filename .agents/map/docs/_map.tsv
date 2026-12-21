@@ -1,0 +1,52 @@
+dir	docs		seampact turns one YAML contract into the server code, th...
+sub	docs/adr	
+sub	docs/agents	
+sub	docs/backend	
+sub	docs/concepts	What seampact is and the words these docs use.
+sub	docs/configuration	
+sub	docs/contract	Use these pages to write the contract.
+sub	docs/features	
+sub	docs/frontend	
+sub	docs/getting-started	You write a contract in YAML.
+sub	docs/grammar	
+sub	docs/ir	
+sub	docs/maintainers	
+sub	docs/release-notes	- [1.1.0](1.1.0.md): API Platform and Next.js servers, an...
+sub	docs/troubleshooting	Find your error by its code, then open the page for that ...
+sub	docs/types-and-validation	These pages show what each stack gets from your contract:...
+file	docs/README.md	seampact turns one YAML contract into the server code, the typed clients and the OpenAPI document of your HTTP API.
+doc	docs/README.md	#	Documentation		example-laravel-vue example-nestjs-react example-nextjs
+doc	docs/README.md	##	Introduction		
+doc	docs/README.md	##	Getting started		example-laravel-vue example-nestjs-react example-nextjs
+doc	docs/README.md	##	Writing the contract		
+doc	docs/README.md	##	Types and validation		
+doc	docs/README.md	##	Server guides		
+doc	docs/README.md	##	Client guides		
+doc	docs/README.md	##	Workflow		
+doc	docs/README.md	##	Configuration		
+doc	docs/README.md	##	Troubleshooting		
+doc	docs/README.md	##	Reference		
+doc	docs/README.md	##	Release notes		
+doc	docs/README.md	##	Design		
+file	docs/decisions.md	The ADRs and the conformance checklist cite product decisions by id, from A1 to A48.
+doc	docs/decisions.md	#	Product decisions		http-suite seampact-compiler
+doc	docs/decisions.md	##	Decisions		http-suite seampact-compiler
+doc	docs/decisions.md	##	Lessons		
+file	docs/design-decisions.md	The ADRs cite product decisions by id (A<n>); [decisions.md](decisions.md) states each one.
+doc	docs/design-decisions.md	#	Design decisions		
+file	docs/roadmap.md	- App input rules: add your own rules on top of the generated validation, written in your validator library, on the Node and PHP servers ...
+doc	docs/roadmap.md	#	Roadmap after 1.0		@seampact/cli codegen-core http-suite
+doc	docs/roadmap.md	##	1.1 (delivered)		
+doc	docs/roadmap.md	##	2.0.0: the core in Rust		@seampact/cli codegen-core http-suite
+doc	docs/roadmap.md	##	After 2.0.0		
+doc	docs/roadmap.md	##	Later		
+file	docs/supported-versions.md	Use this page to check that your framework version works, and to know what happens when its maintainers drop it.
+doc	docs/supported-versions.md	#	Supported versions		generate ir
+doc	docs/supported-versions.md	##	Supported stacks		ir
+doc	docs/supported-versions.md	###	Servers		ir
+doc	docs/supported-versions.md	###	Clients		
+doc	docs/supported-versions.md	##	The rule		generate
+doc	docs/supported-versions.md	##	Dependencies of the framework		
+doc	docs/supported-versions.md	##	A version its maintainers no longer maintain		
+doc	docs/supported-versions.md	##	PHP patch releases		
+doc	docs/supported-versions.md	##	Next		

@@ -1,0 +1,23 @@
+dir	jvm/seampact-spring-boot		The seampact Spring Boot server generator both build plug...
+sub	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot	
+file	jvm/seampact-spring-boot/README.md	The seampact Spring Boot server generator both build plugins call.
+file	jvm/seampact-spring-boot/build.gradle.kts	seampact-spring-boot (ADR 0022): the Spring Boot server target, a pure generator both build plugins call.
+sym	jvm/seampact-spring-boot/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-spring-boot/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-spring-boot/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-spring-boot/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-spring-boot/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-spring-boot/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-spring-boot/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-spring-boot/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-spring-boot/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-spring-boot/build.gradle.kts	<lambda>	method	public	-	The golden tree as an app compiles it: the Spring Boot 4 starters the generated code needs, the runtime, and the checks that run the comp...
+sym	jvm/seampact-spring-boot/build.gradle.kts	<lambda>	method	public	-	The version the generated code carries, which the runtime's boot check compares with its own (ADR 0025, G3).
+sym	jvm/seampact-spring-boot/build.gradle.kts	golden	constant	public	13	The golden tree as an app compiles it: the Spring Boot 4 starters the generated code needs, the runtime, and the checks that run the comp...
+sym	jvm/seampact-spring-boot/build.gradle.kts	goldenDirectory	constant	public		
+sym	jvm/seampact-spring-boot/build.gradle.kts	goldenTest	constant	public		
+sym	jvm/seampact-spring-boot/build.gradle.kts	optInsGoldenDirectory	constant	public		The golden tree of the opt-ins every default leaves off: Spring Security, springdoc, `frameworkDocs: off`.
+sym	jvm/seampact-spring-boot/build.gradle.kts	repositoryRoot	constant	public		
+sym	jvm/seampact-spring-boot/build.gradle.kts	testJdk	constant	public		`-PtestJdk=<major>` also compiles the golden tree on that JDK (the convention plugin runs the tests on it).
+sym	jvm/seampact-spring-boot/build.gradle.kts	updateGolden	constant	public		`-PupdateGolden` rewrites the golden tree from the generator instead of comparing with it.
+sym	jvm/seampact-spring-boot/build.gradle.kts	writeTargetVersion	constant	public		The version the generated code carries, which the runtime's boot check compares with its own (ADR 0025, G3).

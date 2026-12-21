@@ -1,0 +1,92 @@
+dir	php/ir/src/Read		
+file	php/ir/src/Read/IrMalformedException.php	
+sym	php/ir/src/Read/IrMalformedException.php	IrMalformedException	class	public		The text is not JSON, or its JSON is not an IR of this model's shape.
+file	php/ir/src/Read/IrReader.php	
+sym	php/ir/src/Read/IrReader.php	IrReader	class	public		Reads an IR document into the generated model.
+sym	php/ir/src/Read/IrReader.php	IrReader.causeOf	method	private	3	
+sym	php/ir/src/Read/IrReader.php	IrReader.isAssociativeObject	method	private	2	A list root stays as it is, for parity with `read('[...]')`; only a keyed array shows the wrong decode mode.
+sym	php/ir/src/Read/IrReader.php	IrReader.parse	method	private	2	
+sym	php/ir/src/Read/IrReader.php	IrReader.read	method	public	2	
+sym	php/ir/src/Read/IrReader.php	IrReader.readDocument	method	public		Reads the output of `json_decode($text)` with objects as `stdClass` (not the associative mode).
+sym	php/ir/src/Read/IrReader.php	IrReader.readWithinNestingBound	method	private	3	
+sym	php/ir/src/Read/IrReader.php	IrReader.refuseIfPresent	method	private	3	
+sym	php/ir/src/Read/IrReader.php	IrReader.refuseUnlessEmpty	method	private	3	
+file	php/ir/src/Read/IrRefusal.php	
+sym	php/ir/src/Read/IrRefusal.php	IrRefusal	class	public		One named reason to refuse an IR.
+sym	php/ir/src/Read/IrRefusal.php	IrRefusal.__construct	method	public		
+file	php/ir/src/Read/IrRefusalCode.php	
+file	php/ir/src/Read/IrRefusedException.php	
+sym	php/ir/src/Read/IrRefusedException.php	IrRefusedException	class	public		The IR is one this reader must not act on: every reason, named, up to 100 (ADR 0005 sections 2 and 3).
+sym	php/ir/src/Read/IrRefusedException.php	IrRefusedException.__construct	method	public		
+file	php/ir/src/Read/IrSupport.php	
+sym	php/ir/src/Read/IrSupport.php	IrSupport	class	public	2	What a reader declares it reads (ADR 0005 sections 2 and 3), mirroring `IrSupport` of `@seampact/spec/ir`: the `irVersion` values, the ex...
+sym	php/ir/src/Read/IrSupport.php	IrSupport.__construct	method	public		
+sym	php/ir/src/Read/IrSupport.php	IrSupport.ofModel	method	public		The support of this model: its own version and revision, the given kinds and features.
+file	php/ir/src/Read/Missing.php	
+file	php/ir/src/Read/MustActCheck.php	
+sym	php/ir/src/Read/MustActCheck.php	MustActCheck	class	public		Returns one refusal per unknown tag or value of a must-act union or open enum (ADR 0005 section 3), found by walking the raw document wit...
+sym	php/ir/src/Read/MustActCheck.php	MustActCheck.__construct	method	private		
+sym	php/ir/src/Read/MustActCheck.php	MustActCheck.check	method	public		
+sym	php/ir/src/Read/MustActCheck.php	MustActCheck.operationAt	method	private	2	
+sym	php/ir/src/Read/MustActCheck.php	MustActCheck.refuse	method	private	3	
+sym	php/ir/src/Read/MustActCheck.php	MustActCheck.walk	method	private	4	
+sym	php/ir/src/Read/MustActCheck.php	MustActCheck.walkItems	method	private	2	
+sym	php/ir/src/Read/MustActCheck.php	MustActCheck.walkNamed	method	private	2	
+sym	php/ir/src/Read/MustActCheck.php	MustActCheck.walkOpenEnum	method	private	2	
+sym	php/ir/src/Read/MustActCheck.php	MustActCheck.walkStruct	method	private	2	
+sym	php/ir/src/Read/MustActCheck.php	MustActCheck.walkUnion	method	private	2	
+sym	php/ir/src/Read/MustActCheck.php	MustActCheck.walkValues	method	private	2	
+file	php/ir/src/Read/NestingCheck.php	
+sym	php/ir/src/Read/NestingCheck.php	NestingCheck	class	public		The deepest JSON nesting a reader reads: each array or object is one level, the root one is level 1 (the same count as the Kotlin reader).
+sym	php/ir/src/Read/NestingCheck.php	NestingCheck.checkDocument	method	public		The same check on a document already parsed, by an explicit stack instead of recursion.
+sym	php/ir/src/Read/NestingCheck.php	NestingCheck.checkText	method	public		Returns the refusal of a JSON text nested past the bound, or null.
+sym	php/ir/src/Read/NestingCheck.php	NestingCheck.childrenOf	method	private	3	
+sym	php/ir/src/Read/NestingCheck.php	NestingCheck.firstPointerPastBound	method	private	3	Visits the containers depth first in document order, as the text scan meets them.
+sym	php/ir/src/Read/NestingCheck.php	NestingCheck.pointerOf	method	private	2	
+sym	php/ir/src/Read/NestingCheck.php	NestingCheck.refusal	method	private	4	
+file	php/ir/src/Read/OpenContainer.php	
+sym	php/ir/src/Read/OpenContainer.php	OpenContainer	class	public		An open array or object of a JSON text, with the member or index the scan is in.
+sym	php/ir/src/Read/OpenContainer.php	OpenContainer.__construct	method	public		
+sym	php/ir/src/Read/OpenContainer.php	OpenContainer.segment	method	public		
+file	php/ir/src/Read/OpenElement.php	
+sym	php/ir/src/Read/OpenElement.php	OpenElement	class	public		An open array or object of a parsed document: its children left to visit and the segment being visited.
+sym	php/ir/src/Read/OpenElement.php	OpenElement.__construct	method	public		
+file	php/ir/src/Read/PointerStep.php	
+sym	php/ir/src/Read/PointerStep.php	PointerStep	class	public		A JSON Pointer as a link to its parent: a step costs one node, and the string is built only for a refusal, so a long key is not copied fo...
+sym	php/ir/src/Read/PointerStep.php	PointerStep.__construct	method	public		
+sym	php/ir/src/Read/PointerStep.php	PointerStep.toPointer	method	public		
+file	php/ir/src/Read/RefusalList.php	
+sym	php/ir/src/Read/RefusalList.php	RefusalList	class	public		The refusals of one check, stopping after 100: a pointer repeats every map key above it, so an unbounded list of refusals under a long ke...
+sym	php/ir/src/Read/RefusalList.php	RefusalList.add	method	public		
+sym	php/ir/src/Read/RefusalList.php	RefusalList.all	method	public		
+sym	php/ir/src/Read/RefusalList.php	RefusalList.isFull	method	public		
+file	php/ir/src/Read/RefusalText.php	
+sym	php/ir/src/Read/RefusalText.php	RefusalText	class	public		The text of a refusal: untrusted strings are cut, numbers shown plainly, pointers escaped.
+sym	php/ir/src/Read/RefusalText.php	RefusalText.escapePointerSegment	method	public		A member name as one JSON Pointer segment (RFC 6901).
+sym	php/ir/src/Read/RefusalText.php	RefusalText.inMessage	method	public		An untrusted string cut for a message; the refusal's other members keep it whole.
+sym	php/ir/src/Read/RefusalText.php	RefusalText.jsonType	method	public		
+sym	php/ir/src/Read/RefusalText.php	RefusalText.shown	method	public	3	A string as is, a number in plain form, 'true', 'false' or 'null', and an array or object by its JSON type: rendering a container would c...
+sym	php/ir/src/Read/RefusalText.php	RefusalText.shownFloat	method	private	2	
+file	php/ir/src/Read/SupportCheck.php	
+sym	php/ir/src/Read/SupportCheck.php	SupportCheck	class	public		The check of `irVersion`, `irRevision`, declaration kinds and features (the port of `checkIrSupport`).
+sym	php/ir/src/Read/SupportCheck.php	SupportCheck.check	method	public	2	Returns one named refusal per unsupported `irVersion`, different `irRevision`, unknown kind or unknown feature, top level and per operation.
+sym	php/ir/src/Read/SupportCheck.php	SupportCheck.checkOperation	method	private	2	
+sym	php/ir/src/Read/SupportCheck.php	SupportCheck.isNumberEqual	method	private	2	
+sym	php/ir/src/Read/SupportCheck.php	SupportCheck.isStringIn	method	private	3	
+sym	php/ir/src/Read/SupportCheck.php	SupportCheck.isSupportedVersion	method	private	2	
+sym	php/ir/src/Read/SupportCheck.php	SupportCheck.listOf	method	private	5	The items of a list, or none and a refusal naming what was found instead.
+sym	php/ir/src/Read/SupportCheck.php	SupportCheck.member	method	private	9	
+sym	php/ir/src/Read/SupportCheck.php	SupportCheck.revisionRefusal	method	private	2	
+sym	php/ir/src/Read/SupportCheck.php	SupportCheck.unknownIn	method	private	4	
+sym	php/ir/src/Read/SupportCheck.php	SupportCheck.versionRefusal	method	private	2	
+file	php/ir/src/Read/TextNestingScan.php	
+sym	php/ir/src/Read/TextNestingScan.php	TextNestingScan	class	public		One scan of a JSON text for the first array or object past the nesting bound, see `NestingCheck::checkText`.
+sym	php/ir/src/Read/TextNestingScan.php	TextNestingScan.__construct	method	public		
+sym	php/ir/src/Read/TextNestingScan.php	TextNestingScan.firstPointerPastBound	method	public		
+sym	php/ir/src/Read/TextNestingScan.php	TextNestingScan.nextMember	method	private	2	
+sym	php/ir/src/Read/TextNestingScan.php	TextNestingScan.pointer	method	private	2	
+sym	php/ir/src/Read/TextNestingScan.php	TextNestingScan.readEscape	method	private	2	The decoded text of an escape, or '' when the string is not a key.
+sym	php/ir/src/Read/TextNestingScan.php	TextNestingScan.readHexUnit	method	private	2	Four hex digits make a \u escape; anything else keeps the `u` as written, as the parser rejects it anyway.
+sym	php/ir/src/Read/TextNestingScan.php	TextNestingScan.readString	method	private	2	Only a key is kept, decoded, for the pointer; any other string is skipped.
+sym	php/ir/src/Read/TextNestingScan.php	TextNestingScan.readSurrogatePair	method	private	2	A high surrogate followed by a \u low surrogate is one code point; a lone surrogate is U+FFFD.
+sym	php/ir/src/Read/TextNestingScan.php	TextNestingScan.utf8	method	private	5	

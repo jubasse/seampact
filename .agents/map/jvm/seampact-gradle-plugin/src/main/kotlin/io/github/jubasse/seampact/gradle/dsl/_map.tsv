@@ -1,0 +1,111 @@
+dir	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl		
+file	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/BinarySpec.kt	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/BinarySpec.kt	BinarySpec	class	public		The build file's override of the compiler binary the plugin pins (ADR 0010 "Pin"): another release, `version` with the SHA-256 of its bin...
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/BinarySpec.kt	BinarySpec.path	constant	public	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/BinarySpec.kt	BinarySpec.sha256	constant	public	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/BinarySpec.kt	BinarySpec.sha256ByClassifier	constant	public	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/BinarySpec.kt	BinarySpec.version	constant	public	2	
+file	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/ConfigChecksSpec.kt	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/ConfigChecksSpec.kt	ChecksSpec	class	public		The app config's `checks`: `openapi`, `generated` and `matrix`, each `error`, `warning` or `disabled`.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/ConfigChecksSpec.kt	ChecksSpec.generated	constant	public	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/ConfigChecksSpec.kt	ChecksSpec.matrix	constant	public	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/ConfigChecksSpec.kt	ChecksSpec.openapi	constant	public	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/ConfigChecksSpec.kt	ChecksSpec.toJson	method	internal		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/ConfigChecksSpec.kt	DiffSpec	class	public		The app config's `diff`: its `gate` and the changes it `exempt`s.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/ConfigChecksSpec.kt	DiffSpec.exempt	constant	public	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/ConfigChecksSpec.kt	DiffSpec.gate	constant	public	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/ConfigChecksSpec.kt	DiffSpec.toJson	method	internal	3	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/ConfigChecksSpec.kt	WarningsSpec	class	public		The app config's `warnings`: the warning codes to `ignore`.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/ConfigChecksSpec.kt	WarningsSpec.ignore	constant	public	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/ConfigChecksSpec.kt	WarningsSpec.toJson	method	internal	2	
+file	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/DslMembers.kt	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/DslMembers.kt	JsonMembers	class	internal		The members of one JSON object, in the order the DSL adds them.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/DslMembers.kt	JsonMembers.boolean	method	public		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/DslMembers.kt	JsonMembers.element	method	public		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/DslMembers.kt	JsonMembers.isEmpty	method	public		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/DslMembers.kt	JsonMembers.members	constant	private	3	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/DslMembers.kt	JsonMembers.string	method	public		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/DslMembers.kt	JsonMembers.stringMap	method	public		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/DslMembers.kt	JsonMembers.strings	method	public		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/DslMembers.kt	JsonMembers.toJson	method	public		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/DslMembers.kt	JsonMembers.toJsonOrNull	method	public		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/DslMembers.kt	JsonMembers.valueMap	method	public		A map of free values (`options`, `artefacts`), each converted by [dslValueToJson]; [where] names it in errors.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/DslMembers.kt	dslValueToJson	method	internal	3	A value of a free map as JSON: strings, booleans, numbers, lists and maps with string keys.
+file	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	ApiDocuments.AtPath	class	public		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	ApiDocuments.Described	class	public		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	ApiDocumentsSpec	class	public	4	The documents of one api: one document's options, or several named documents, `document("public") { ...
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	ApiDocumentsSpec.document	method	public	7	The named document [name] of the api at [path].
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	ApiDocumentsSpec.document	method	public	9	The named document [name] of the api, with its emitter options.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	ApiDocumentsSpec.documentSpecs	constant	private		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	ApiDocumentsSpec.documents	constant	private	9	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	ApiDocumentsSpec.objects	constant	public	3	The documents of one api: one document's options, or several named documents, `document("public") { ...
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	ApiDocumentsSpec.toJson	method	public	4	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	AtPath.path	constant	public		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	Companion.NONE	constant	public	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	Described.spec	constant	public		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	DocumentSpec	class	public		The emitter options of one OpenAPI document: `path`, `extensions` (`"all"`, `"none"` or a list), `reasons`, `inputSchemas` and `servers`.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	DocumentSpec.documentMembers	method	internal		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	DocumentSpec.extensions	method	public	4	`extensions: all` or `extensions: none`.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	DocumentSpec.extensions	method	public	7	The extensions to write, by name.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	DocumentSpec.inputSchemas	constant	public	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	DocumentSpec.path	constant	public	7	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	DocumentSpec.reasons	constant	public	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	DocumentSpec.server	method	public		One item of `servers`.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	DocumentSpec.servers	constant	private	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	DocumentSpec.toJson	method	internal	3	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	OpenApiSpec	class	public		The app config's `openapi` (ADR 0011 "Which OpenAPI documents exist"): `none()`, or the documents of each api, `api("tasks", "openapi/tas...
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	OpenApiSpec.ApiDocuments	interface	private	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	OpenApiSpec.api	method	public	8	The one document of [api] at [path].
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	OpenApiSpec.api	method	public	11	The document or documents of [api], with their emitter options.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	OpenApiSpec.apis	constant	private		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	OpenApiSpec.none	method	public	4	`openapi: none`: the app writes no seampact OpenAPI document.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	OpenApiSpec.objects	constant	public		The app config's `openapi` (ADR 0011 "Which OpenAPI documents exist"): `none()`, or the documents of each api, `api("tasks", "openapi/tas...
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	OpenApiSpec.toJson	method	internal		
+file	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/SourceSpec.kt	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/SourceSpec.kt	GitSpec	class	public	4	The `git` of a bundle source.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/SourceSpec.kt	GitSpec.directory	constant	public	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/SourceSpec.kt	GitSpec.tag	constant	public	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/SourceSpec.kt	GitSpec.toJson	method	internal	6	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/SourceSpec.kt	GitSpec.url	constant	public	5	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/SourceSpec.kt	ReleaseSpec	class	public	4	The `release` of a bundle source.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/SourceSpec.kt	ReleaseSpec.toJson	method	internal	5	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/SourceSpec.kt	ReleaseSpec.url	constant	public	3	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/SourceSpec.kt	SourceSpec	class	public		One entry of the app config's `sources`: a `path`, or a bundle with its `integrity` (ADR 0011 "Channels", ADR 0010 section 8, The JVM cha...
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/SourceSpec.kt	SourceSpec.git	method	public	3	A git tag: `git { url = "..."; tag = "v1.4.0"; directory = "bundle" }`.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/SourceSpec.kt	SourceSpec.integrity	constant	public	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/SourceSpec.kt	SourceSpec.maven	constant	public		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/SourceSpec.kt	SourceSpec.objects	constant	public		One entry of the app config's `sources`: a `path`, or a bundle with its `integrity` (ADR 0011 "Channels", ADR 0010 section 8, The JVM cha...
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/SourceSpec.kt	SourceSpec.packageName	constant	public	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/SourceSpec.kt	SourceSpec.path	constant	public	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/SourceSpec.kt	SourceSpec.release	method	public	3	A release asset: `release { url = "https://..." }`.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/SourceSpec.kt	SourceSpec.toJson	method	internal		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/SourceSpec.kt	SourceSpec.version	constant	public		
+file	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/TargetSpec.kt	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/TargetSpec.kt	FrameworkRouteSpec	class	public	4	One allow-listed framework route of a server target entry.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/TargetSpec.kt	FrameworkRouteSpec.method	constant	public	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/TargetSpec.kt	FrameworkRouteSpec.path	constant	public	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/TargetSpec.kt	FrameworkRouteSpec.reason	constant	public	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/TargetSpec.kt	FrameworkRouteSpec.toJson	method	internal	7	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/TargetSpec.kt	OperationsSpec	class	public	4	The `operations` filter of a target entry.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/TargetSpec.kt	OperationsSpec.exclude	constant	public	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/TargetSpec.kt	OperationsSpec.include	constant	public	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/TargetSpec.kt	OperationsSpec.toJson	method	internal	5	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/TargetSpec.kt	TargetSpec	class	public		One entry of the app config's `targets`, named by its `id`.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/TargetSpec.kt	TargetSpec.allowUntested	constant	public		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/TargetSpec.kt	TargetSpec.api	constant	public	6	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/TargetSpec.kt	TargetSpec.apis	constant	public		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/TargetSpec.kt	TargetSpec.artefacts	constant	public	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/TargetSpec.kt	TargetSpec.document	constant	public		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/TargetSpec.kt	TargetSpec.frameworkDocs	constant	public		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/TargetSpec.kt	TargetSpec.frameworkRoute	method	public	2	One item of `frameworkRoutes`: `frameworkRoute { path = "/actuator/health"; reason = "..."; method = "GET" }`.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/TargetSpec.kt	TargetSpec.frameworkRoutes	constant	private		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/TargetSpec.kt	TargetSpec.id	constant	public	2	One entry of the app config's `targets`, named by its `id`.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/TargetSpec.kt	TargetSpec.link	constant	public		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/TargetSpec.kt	TargetSpec.mount	constant	public		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/TargetSpec.kt	TargetSpec.objects	constant	public		One entry of the app config's `targets`, named by its `id`.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/TargetSpec.kt	TargetSpec.operations	method	public	3	`operations { include = listOf(...); exclude = listOf(...) }`.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/TargetSpec.kt	TargetSpec.options	constant	public	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/TargetSpec.kt	TargetSpec.out	constant	public		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/TargetSpec.kt	TargetSpec.toJson	method	internal		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/TargetSpec.kt	TargetSpec.use	constant	public		

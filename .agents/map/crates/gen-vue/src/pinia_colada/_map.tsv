@@ -1,0 +1,18 @@
+dir	crates/gen-vue/src/pinia_colada		
+file	crates/gen-vue/src/pinia_colada/composables_module.rs	The `composables.ts` of one api for Pinia Colada: `create<Api>Composables` returns the members of `create<Api>Queries` plus a `use*` comp...
+sym	crates/gen-vue/src/pinia_colada/composables_module.rs	composable_sources	function	private		
+sym	crates/gen-vue/src/pinia_colada/composables_module.rs	composables_module_source	function	pub		The source of `composables.ts`; `imports` holds the specifiers of the client and the queries module.
+file	crates/gen-vue/src/pinia_colada/queries_module.rs	The `queries.ts` of one api for Pinia Colada: the operation types, the caller option types and `create<Api>Queries`, which returns `keys`...
+sym	crates/gen-vue/src/pinia_colada/queries_module.rs	ABSENT_REQUEST_SEGMENT	constant	private		A key segment for an operation with no request: Pinia Colada keys take no `undefined`.
+sym	crates/gen-vue/src/pinia_colada/queries_module.rs	CALL_OPTION	constant	private		
+sym	crates/gen-vue/src/pinia_colada/queries_module.rs	INFINITE_OPTIONS	constant	private		
+sym	crates/gen-vue/src/pinia_colada/queries_module.rs	PINIA_COLADA_MODULE	constant	pub		The module the generated Pinia Colada sources import from.
+sym	crates/gen-vue/src/pinia_colada/queries_module.rs	PiniaColadaQueriesOptions	struct	pub		The options the Pinia Colada queries module reads.
+sym	crates/gen-vue/src/pinia_colada/queries_module.rs	caller_option_types_source	function	private		
+sym	crates/gen-vue/src/pinia_colada/queries_module.rs	factory_source	function	private		
+sym	crates/gen-vue/src/pinia_colada/queries_module.rs	infinite_source	function	private	2	
+sym	crates/gen-vue/src/pinia_colada/queries_module.rs	member_sources	function	private	2	
+sym	crates/gen-vue/src/pinia_colada/queries_module.rs	mutation_source	function	private	2	
+sym	crates/gen-vue/src/pinia_colada/queries_module.rs	queries_module_source	function	pub		The source of the Pinia Colada `queries.ts`.
+sym	crates/gen-vue/src/pinia_colada/queries_module.rs	query_source	function	private	2	
+sym	crates/gen-vue/src/pinia_colada/queries_module.rs	refreshes_resource	function	pub		Whether a mutation refreshes the queries of its resource, so its options take the query cache.

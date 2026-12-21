@@ -1,0 +1,20 @@
+dir	crates/code-model/src/languages		
+sub	crates/code-model/src/languages/java	
+sub	crates/code-model/src/languages/php	
+sub	crates/code-model/src/languages/python	
+file	crates/code-model/src/languages/java.rs	The Java rules, type mapping and the parts only Java has: the classes the Spring Boot code names, the member types with their validation ...
+sym	crates/code-model/src/languages/java.rs	java_classes	module	pub		
+sym	crates/code-model/src/languages/java.rs	java_file	module	private		
+sym	crates/code-model/src/languages/java.rs	java_types	module	private		
+sym	crates/code-model/src/languages/java.rs	record_components	module	private		
+sym	crates/code-model/src/languages/java.rs	rules	module	private	2	
+file	crates/code-model/src/languages/php.rs	The PHP rules, type mapping and the parts only PHP has: its types, its builder idioms and its float text.
+sym	crates/code-model/src/languages/php.rs	php_float	module	private		
+sym	crates/code-model/src/languages/php.rs	php_syntax	module	private		
+sym	crates/code-model/src/languages/php.rs	php_types	module	private		
+sym	crates/code-model/src/languages/php.rs	rules	module	private	2	
+file	crates/code-model/src/languages/python.rs	The Python rules, as the 1.x `printer.py` writes them for ruff, and the literal printing only Python has.
+sym	crates/code-model/src/languages/python.rs	python_data	module	private		
+sym	crates/code-model/src/languages/python.rs	python_imports	module	private		
+sym	crates/code-model/src/languages/python.rs	rules	module	private	2	
+sym	crates/code-model/src/languages/python.rs	stdlib_modules	module	private		

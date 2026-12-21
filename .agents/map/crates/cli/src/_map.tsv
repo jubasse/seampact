@@ -1,0 +1,303 @@
+dir	crates/cli/src		The seampact CLI, ported from `packages/core/cli/src`: ar...
+sub	crates/cli/src/oracle	
+file	crates/cli/src/args.rs	The strict subset of Node's `util.parseArgs` the commands use, with Node's messages.
+sym	crates/cli/src/args.rs	OptionKind	enum	pub		What an option takes.
+sym	crates/cli/src/args.rs	OptionSpec	struct	pub		One option a command declares.
+sym	crates/cli/src/args.rs	OptionToken	struct	private		One option as Node's tokenizer reads it: its name, the text it was written as, and its value.
+sym	crates/cli/src/args.rs	OptionValue	enum	private		The value one option was given.
+sym	crates/cli/src/args.rs	ParseArgsError	struct	pub		Why Node's `parseArgs` refused a command line: its message, ending with a period as the CLI prints it.
+sym	crates/cli/src/args.rs	ParseArgsError.message	method	pub	7	The message, as the usage error prints it.
+sym	crates/cli/src/args.rs	ParseArgsError.new	method	private		
+sym	crates/cli/src/args.rs	ParsedArgs	struct	pub		The options and positionals of a command line Node's `parseArgs` accepted.
+sym	crates/cli/src/args.rs	ParsedArgs.flag	method	pub	2	Whether the flag `name` was given.
+sym	crates/cli/src/args.rs	ParsedArgs.positionals	method	pub	3	The positional arguments, in order.
+sym	crates/cli/src/args.rs	ParsedArgs.text	method	pub	2	The value of the text option `name`, when given.
+sym	crates/cli/src/args.rs	ParsedArgs.texts	method	pub		Every value of the repeatable option `name`, in command-line order.
+sym	crates/cli/src/args.rs	Positionals	enum	pub		Whether a command takes positional arguments besides its options (`allowPositionals`).
+sym	crates/cli/src/args.rs	Token	enum	private		One token of the command line, in order.
+sym	crates/cli/src/args.rs	is_option_like	function	private	2	A value Node takes for a forgotten option argument: a dash and at least one more character.
+sym	crates/cli/src/args.rs	long_option_token	function	private	2	`--name=value` when an `=` follows the first letter of the name, else `--name`, which takes the next argument whatever it is when the opt...
+sym	crates/cli/src/args.rs	parse_command_args	function	pub		Parses `args` against `options` as `parseArgs({ args, options, strict: true, allowPositionals })` does; the tokens are checked in command...
+sym	crates/cli/src/args.rs	spec_of	function	private	2	
+sym	crates/cli/src/args.rs	store_option	function	private	2	
+sym	crates/cli/src/args.rs	store_text	function	private	2	
+sym	crates/cli/src/args.rs	tokens_of	function	private	2	
+sym	crates/cli/src/args.rs	unknown_option_message	function	private	2	
+file	crates/cli/src/bundle_command.rs	`seampact bundle`: writes the bundle of a `path` source and prints its integrity.
+sym	crates/cli/src/bundle_command.rs	BundleCommandOptions	struct	pub(crate)		What `bundle` was asked.
+sym	crates/cli/src/bundle_command.rs	BundleOutputFlag	enum	pub(crate)		The flags that each name where the bundle is written; a command line gives exactly one.
+sym	crates/cli/src/bundle_command.rs	BundleOutputFlag.ALL	constant	pub(crate)		Every flag, in the order the command line is checked.
+sym	crates/cli/src/bundle_command.rs	BundleOutputFlag.as_str	method	pub(crate)		The option name, without its leading `--`.
+sym	crates/cli/src/bundle_command.rs	BundleOutputFlag.output	method	pub(crate)	2	The output the flag names at `path`.
+sym	crates/cli/src/bundle_command.rs	PathSource	struct	pub(crate)		A `path` source of the app config.
+sym	crates/cli/src/bundle_command.rs	SourceChoice	enum	private		The source to bundle, or why there is none.
+sym	crates/cli/src/bundle_command.rs	bundle_command	function	pub(crate)		Writes the bundle of the chosen `path` source; answers the exit code.
+sym	crates/cli/src/bundle_command.rs	chosen_source	function	private	2	The only `path` source, or the one `named`; a problem when there is none or several.
+sym	crates/cli/src/bundle_command.rs	named_source	function	private	2	The `path` source `--source` names, or why it cannot be bundled.
+sym	crates/cli/src/bundle_command.rs	output_path	function	private	2	
+sym	crates/cli/src/bundle_command.rs	resolved_output	function	private	2	
+file	crates/cli/src/check_command.rs	`seampact check`: regenerates the run in memory and reports drift from the files on disk.
+sym	crates/cli/src/check_command.rs	check_command	function	pub(crate)		Plans the run, generates every entry and document, and compares them with the written files.
+file	crates/cli/src/cli_io.rs	What a command reads and writes besides files: the working directory, the two output streams, the environment and today; the one module t...
+sym	crates/cli/src/cli_io.rs	EXIT_REFUSED	constant	pub		The exit code of a refusal or a compile error.
+sym	crates/cli/src/cli_io.rs	EXIT_SUCCESS	constant	pub		The exit code of a command that wrote everything.
+sym	crates/cli/src/cli_io.rs	EXIT_USAGE	constant	pub		The exit code of a usage error.
+sym	crates/cli/src/cli_io.rs	ProcessIo	struct	pub		The process: its working directory, streams, environment and the UTC date of the system clock.
+sym	crates/cli/src/cli_io.rs	ProcessIo.cwd	method	public	5	
+sym	crates/cli/src/cli_io.rs	ProcessIo.environment_variable	method	public		
+sym	crates/cli/src/cli_io.rs	ProcessIo.new	method	pub		The process with `cwd` as its working directory.
+sym	crates/cli/src/cli_io.rs	ProcessIo.stderr	method	public		
+sym	crates/cli/src/cli_io.rs	ProcessIo.stdout	method	public	2	A closed stream drops the text, as Node's `process.stdout.write` does once the pipe closes.
+sym	crates/cli/src/cli_io.rs	ProcessIo.today	method	public	2	
+sym	crates/cli/src/cli_io.rs	SECONDS_PER_DAY	constant	private		The seconds in one day.
+sym	crates/cli/src/cli_io.rs	refuse	function	pub(crate)		Prints the problems of a refusal and answers the refusal exit code.
+sym	crates/cli/src/cli_io.rs	utc_date_of	function	private	2	The UTC date `YYYY-MM-DD` of `seconds` after the Unix epoch, as `toISOString().slice(0, 10)` reads it (the civil-from-days algorithm of t...
+file	crates/cli/src/command.rs	The commands of the CLI, in the order the usage text lists them, with their usage lines.
+sym	crates/cli/src/command.rs	Command	enum	pub(crate)		One command of the CLI.
+sym	crates/cli/src/command.rs	Command.ALL	constant	pub(crate)		Every command, in the order of the usage text.
+sym	crates/cli/src/command.rs	Command.as_str	method	pub(crate)	2	
+sym	crates/cli/src/command.rs	Command.from_name	method	pub(crate)		
+sym	crates/cli/src/command.rs	Command.usage	method	pub(crate)	4	The command's lines of the usage text.
+file	crates/cli/src/compile_command.rs	`seampact compile`: compiles the sources the targets use, then writes IR files and editor schemas when asked.
+sym	crates/cli/src/compile_command.rs	CompileOutputs	struct	pub(crate)		What `compile` writes besides checking the contracts.
+sym	crates/cli/src/compile_command.rs	EditorSchemasMode	enum	pub(crate)		Whether `compile` writes the editor schemas of its sources.
+sym	crates/cli/src/compile_command.rs	IR_FILE_SUFFIX	constant	pub(crate)		The suffix of the IR file `compile --out` writes for an api.
+sym	crates/cli/src/compile_command.rs	PlannedEditorSchemas	struct	pub(crate)		The editor schemas to write, or the problems that stop all writing.
+sym	crates/cli/src/compile_command.rs	compile_command	function	pub(crate)		Compiles the sources the app config's targets use and writes what `outputs` asks for; answers the exit code.
+sym	crates/cli/src/compile_command.rs	plan_sources_editor_schemas	function	pub(crate)	2	Checks where the editor schemas of each `path` source go and writes nothing; a bundle source has none.
+sym	crates/cli/src/compile_command.rs	same_name_problems	function	private	2	One problem for each api that an earlier source already holds under the same name.
+sym	crates/cli/src/compile_command.rs	write_ir_files	function	private	2	
+file	crates/cli/src/config_location.rs	Where a command finds the app config and how it names it in messages.
+sym	crates/cli/src/config_location.rs	APP_CONFIG_FILE_NAME	constant	pub(crate)		The file name of an app config, read from the working directory when `--config` is absent.
+sym	crates/cli/src/config_location.rs	ConfigLocation	struct	pub(crate)		The app config file and the name problems show for it.
+sym	crates/cli/src/config_location.rs	command_config_location	function	pub(crate)		The location a command reads: as [`config_location`], except that a config file that does not exist is named from `cwd`, the path the use...
+sym	crates/cli/src/config_location.rs	config_location	function	pub(crate)	3	The app config named by `--config`, else the default file, resolved against `cwd`; problems name it from its own directory, the project r...
+file	crates/cli/src/diff_baseline.rs	The IRs `seampact diff --against` compares with: an IR file, or a directory of them.
+sym	crates/cli/src/diff_baseline.rs	AGAINST_FIX	constant	private		
+sym	crates/cli/src/diff_baseline.rs	LISTED_PROBLEM_LIMIT	constant	private		How many schema problems a message lists.
+sym	crates/cli/src/diff_baseline.rs	baseline_files	function	private	2	
+sym	crates/cli/src/diff_baseline.rs	in_utf16_order	function	private	2	`names` sorted as JavaScript's default sort orders them, by UTF-16 code unit.
+sym	crates/cli/src/diff_baseline.rs	invalid_message	function	private	2	What the open IR schema found wrong in `file`: its schema problems, the first few listed.
+sym	crates/cli/src/diff_baseline.rs	read_baseline	function	pub(crate)		Reads the IR file `path`, or every `*.ir.json` file of the directory `path`, by api id.
+sym	crates/cli/src/diff_baseline.rs	read_ir_file	function	private	2	
+sym	crates/cli/src/diff_baseline.rs	refused	function	private	6	
+sym	crates/cli/src/diff_baseline.rs	stat_if_present	function	private	2	The metadata of `path`, `None` when nothing is there.
+file	crates/cli/src/diff_command.rs	`seampact diff`: classifies what changed since the IRs `--against` names.
+sym	crates/cli/src/diff_command.rs	diff_command	function	pub(crate)		Compares the compiled sources with the baseline at `against`, one report per api; answers the exit code, refused when a comparison fails ...
+file	crates/cli/src/document_order.rs	A value with every object's members in the canonical document order of the IR.
+sym	crates/cli/src/document_order.rs	in_document_order	function	pub(crate)		The value as a document file holds it once read: every object's members sorted by UTF-16 code units, which `JSON.parse` of the file keeps.
+file	crates/cli/src/error.rs	The error of a command: a bug, or the environment refusing a file.
+sym	crates/cli/src/error.rs	CliError	enum	pub		What stops a command before it answers an exit code: a bug, or a file the system refused.
+sym	crates/cli/src/error.rs	CliError.from	method	public	10	
+sym	crates/cli/src/error.rs	CliError.io	method	pub(crate)		A file the system refused, named by `path`.
+file	crates/cli/src/explain_command.rs	`seampact explain`: prints one operation of a compiled api as commented YAML.
+sym	crates/cli/src/explain_command.rs	ExplainTarget	struct	pub(crate)		What `explain` was asked to print: an operation, and the api it belongs to when given.
+sym	crates/cli/src/explain_command.rs	OPERATION_SEPARATOR	constant	private		Separates the api from the operation id in `<api>.<operationId>`.
+sym	crates/cli/src/explain_command.rs	chosen_api	function	private	2	The one api the target names, or the problem of none, several without a name, or several sources holding the name.
+sym	crates/cli/src/explain_command.rs	explain_command	function	pub(crate)		Prints the operation `operation_text` (`<api>.<operationId>`, or the id alone when the sources hold one api) of the apis the app config's...
+sym	crates/cli/src/explain_command.rs	explain_target	function	pub(crate)		The operation id alone, or `<api>.<operationId>` split at its last separator.
+file	crates/cli/src/explain_flow.rs	The YAML flow text `seampact explain` writes a value as, and the type names it shows.
+sym	crates/cli/src/explain_flow.rs	flow	function	pub(crate)	4	A value as a YAML flow: `[a, b]`, `{ key: value }`, a string plain when a YAML reader would read it back as that string and JSON-quoted o...
+sym	crates/cli/src/explain_flow.rs	flow_of	function	pub(crate)		[`flow`] of a member that may be absent, which JavaScript writes `undefined`.
+sym	crates/cli/src/explain_flow.rs	flow_text	function	private	2	
+sym	crates/cli/src/explain_flow.rs	is_plain_text	function	private	2	`^[A-Za-z_/][\w./-]*$`.
+sym	crates/cli/src/explain_flow.rs	is_yaml_keyword	function	private	2	Words a YAML reader takes for a boolean or null when written plain.
+sym	crates/cli/src/explain_flow.rs	object_of_present	function	pub(crate)		An object of the members whose value is present, in the order given; a member the TypeScript leaves `undefined` is `None` and left out, a...
+sym	crates/cli/src/explain_flow.rs	type_text	function	pub(crate)		The name a type use shows: a schema ref its schema, a scalar its format, scalar or type, an enum its name, an array its items in brackets...
+file	crates/cli/src/explain_not_shown.rs	The `# not shown yet` line: the members of an operation the explain view does not render.
+sym	crates/cli/src/explain_not_shown.rs	NESTED_RENDERED	constant	private		The nested members of the params, the errors and the response headers the view renders or only comments, by the list they sit in.
+sym	crates/cli/src/explain_not_shown.rs	RENDERED	constant	pub(crate)		The members the view writes a line or block for.
+sym	crates/cli/src/explain_not_shown.rs	SHOWN_THROUGH_OTHERS	constant	private		Members the view shows through others, or that only name the operation.
+sym	crates/cli/src/explain_not_shown.rs	is_empty_value	function	pub(crate)		Whether the view would write nothing for `value`: an empty array or mapping, `false`.
+sym	crates/cli/src/explain_not_shown.rs	nested_not_shown	function	private	2	`list.member` for each nested member the view leaves out, each once per list.
+sym	crates/cli/src/explain_not_shown.rs	not_shown_line	function	pub(crate)		The names of the members left out, sorted, on one comment line; none when nothing is left out.
+file	crates/cli/src/explain_origin.rs	Where a member of an operation comes from, as `seampact explain` comments it.
+sym	crates/cli/src/explain_origin.rs	origin_text	function	private		The text of an origin: a core declaration is `built in`, a located one its `file:line`, else its api, layer and pointer.
+sym	crates/cli/src/explain_origin.rs	provenance	function	pub(crate)		The derivation and the origins of `value`, each once, joined by commas; empty for a value that is not a mapping or has none.
+file	crates/cli/src/explain_values.rs	The value each member of an operation shows as in `seampact explain`.
+sym	crates/cli/src/explain_values.rs	JSON_MEDIA	constant	private		
+sym	crates/cli/src/explain_values.rs	REQUIREMENT_SET_APART	constant	private		The members of a requirement the grammar writes apart or not at all.
+sym	crates/cli/src/explain_values.rs	concurrency_value	function	pub(crate)		The `concurrency` member as the grammar writes it.
+sym	crates/cli/src/explain_values.rs	csrf_value	function	pub(crate)		The `csrf` member as the grammar writes it.
+sym	crates/cli/src/explain_values.rs	deprecated_value	function	pub(crate)		The `deprecated` member as the grammar writes it: its successor, when a mapping, as `api.id`.
+sym	crates/cli/src/explain_values.rs	idempotency_value	function	pub(crate)		The `idempotency` member as the grammar writes it.
+sym	crates/cli/src/explain_values.rs	is_json_media	function	pub(crate)		Whether `media` is the JSON media type, which the view leaves unsaid.
+sym	crates/cli/src/explain_values.rs	maturity_value	function	pub(crate)		The maturity without its provenance.
+sym	crates/cli/src/explain_values.rs	paging_value	function	pub(crate)		The `paging` member as the grammar writes it: its sort keys, when any, by key name and last.
+sym	crates/cli/src/explain_values.rs	requirement_value	function	pub(crate)		A requirement as the grammar writes it: its subject as text, its `kind` first unless a right or a rule.
+sym	crates/cli/src/explain_values.rs	response_value	function	pub(crate)		A response as its status, shape, body type, non-JSON media and header names.
+sym	crates/cli/src/explain_values.rs	sort_key_name	function	private	2	The `key` of a sort key that is a mapping, else the sort key itself.
+sym	crates/cli/src/explain_values.rs	source_text	function	pub(crate)	3	A value source as the grammar writes it: `path.taskId`, `host`, `address/24`, `resolver`.
+sym	crates/cli/src/explain_values.rs	subject_defaulted	function	pub(crate)		Whether the subject of a requirement is the member id by default.
+sym	crates/cli/src/explain_values.rs	unknown_query_value	function	pub(crate)		The `unknownQuery` policy, or `{ ignore: <reason> }` for an ignored one that says why.
+sym	crates/cli/src/explain_values.rs	without_provenance	function	pub(crate)		The members of `value` except its provenance, `origin` and `derivedFrom`; a value that is not a mapping has no members.
+sym	crates/cli/src/explain_values.rs	without_provenance_object	function	private	3	[`without_provenance`] as the mapping it always is.
+file	crates/cli/src/explain_view.rs	The text `seampact explain` prints: one operation of the IR as YAML in the grammar's words, each line commented with the derivation that ...
+sym	crates/cli/src/explain_view.rs	COMMENT_COLUMN	constant	private		The column a comment starts at; a longer line takes its comment two spaces after it.
+sym	crates/cli/src/explain_view.rs	DEFAULTED_SUBJECT	constant	private		
+sym	crates/cli/src/explain_view.rs	MIN_COMMENT_GAP	constant	private		
+sym	crates/cli/src/explain_view.rs	NOT_IN_REGISTRY	constant	private		
+sym	crates/cli/src/explain_view.rs	ViewLine	struct	private		One line of the view and the comment that follows it.
+sym	crates/cli/src/explain_view.rs	ViewLine.commented	method	private	2	
+sym	crates/cli/src/explain_view.rs	ViewLine.plain	method	private		
+sym	crates/cli/src/explain_view.rs	ViewLine.written	method	private		
+sym	crates/cli/src/explain_view.rs	Where	struct	private		The provenance comment of a value, read through the file and line of the declarations.
+sym	crates/cli/src/explain_view.rs	Where.of	method	private	4	
+sym	crates/cli/src/explain_view.rs	access_lines	function	private		
+sym	crates/cli/src/explain_view.rs	block	function	private		`key:` followed by `items`, nothing when there are none.
+sym	crates/cli/src/explain_view.rs	error_lines	function	private		
+sym	crates/cli/src/explain_view.rs	explain_operation_text	function	pub(crate)		The view of `operation` of `ir`: the lines of its members, then what the view leaves out.
+sym	crates/cli/src/explain_view.rs	field_right_lines	function	private		
+sym	crates/cli/src/explain_view.rs	identity_lines	function	private		
+sym	crates/cli/src/explain_view.rs	identity_member	function	private		
+sym	crates/cli/src/explain_view.rs	input_lines	function	private		
+sym	crates/cli/src/explain_view.rs	member_line	function	private		`key: <value>` for a member that is present, its text from `render`.
+sym	crates/cli/src/explain_view.rs	member_lines	function	private		The lines from `csrf` to `relays`: the members that carry rules and their provenance.
+sym	crates/cli/src/explain_view.rs	operation_id_comment	function	private		
+sym	crates/cli/src/explain_view.rs	param_lines	function	private		
+sym	crates/cli/src/explain_view.rs	plain_member	function	private		
+sym	crates/cli/src/explain_view.rs	relay_member	function	private		
+sym	crates/cli/src/explain_view.rs	requirement_lines	function	private		
+sym	crates/cli/src/explain_view.rs	response_lines	function	private		
+sym	crates/cli/src/explain_view.rs	scope_lines	function	private		
+sym	crates/cli/src/explain_view.rs	tail_lines	function	private		The lines from `upstream` to the members the view leaves out.
+file	crates/cli/src/generate_command.rs	`seampact generate`: writes every entry's files and documents of the run.
+sym	crates/cli/src/generate_command.rs	GenerateOptions	struct	pub(crate)		The options of `generate` beside the run.
+sym	crates/cli/src/generate_command.rs	generate_command	function	pub(crate)		Plans the run, generates every entry and document, writes them and reports.
+file	crates/cli/src/git_ignore.rs	The `.gitignore` of a directory, with the entries `init` adds to it.
+sym	crates/cli/src/git_ignore.rs	GIT_IGNORE_FILE	constant	private		
+sym	crates/cli/src/git_ignore.rs	GitIgnoreChange	enum	pub(crate)		How `.gitignore` changes: created, given the missing entries at its end, or already holding them all.
+sym	crates/cli/src/git_ignore.rs	git_ignore_with_entries	function	pub(crate)		The `.gitignore` of `directory` holding each entry (such as `.seampact/`) once.
+sym	crates/cli/src/git_ignore.rs	without_trailing_slash	function	private		
+file	crates/cli/src/init_command.rs	`seampact init`: writes a new project, or the modelines of an existing one.
+sym	crates/cli/src/init_command.rs	DEFAULT_IGNORE_ENTRY	constant	pub(crate)		The ignore entry of the default editor schemas directory, at any depth below the app root.
+sym	crates/cli/src/init_command.rs	EditorSchemasPolicy	enum	pub(crate)		Where the editor schemas go: written and git-ignored (the default), written and committed, or not written, the modelines then pointing at...
+sym	crates/cli/src/init_command.rs	EditorSchemasPolicy.ALL	constant	pub(crate)		The policies in the order the usage error lists them.
+sym	crates/cli/src/init_command.rs	EditorSchemasPolicy.as_str	method	pub(crate)		
+sym	crates/cli/src/init_command.rs	InitOptions	enum	pub(crate)		What `init` was asked to do.
+sym	crates/cli/src/init_command.rs	InitWrite	enum	pub(crate)		Whether `init` touches a file of a given sort (`--no-modelines`, `--no-ignore-files`).
+sym	crates/cli/src/init_command.rs	StarterWrite	struct	private		What the starter files are made of.
+sym	crates/cli/src/init_command.rs	file_exists_problem	function	pub(crate)	2	The refusal when `existing` files already stand where a new project goes.
+sym	crates/cli/src/init_command.rs	ignore_file_link_problem	function	pub(crate)	2	The refusal when `.gitignore` is a symbolic link.
+sym	crates/cli/src/init_command.rs	ignore_missing	function	private	3	A removal that finds nothing there succeeded, as `rm --force` does.
+sym	crates/cli/src/init_command.rs	init_command	function	pub(crate)		Writes a new project, or the modelines of an existing one; answers the exit code.
+sym	crates/cli/src/init_command.rs	init_new_project	function	private	2	
+sym	crates/cli/src/init_command.rs	local_sources_refusal	function	private	2	The refusal when local sources are refused here, and the starter contract is a local folder.
+sym	crates/cli/src/init_command.rs	no_path_source_problem	function	pub(crate)		The refusal when the app config names no `path` source.
+sym	crates/cli/src/init_command.rs	planned_ignore	function	pub(crate)	2	How `.gitignore` would change, when `init` touches it at all.
+sym	crates/cli/src/init_command.rs	remove_written	function	private	3	
+sym	crates/cli/src/init_command.rs	starter_path	function	private	4	Writes the config, the contract and its editor schemas; when a step fails, removes what it wrote, which did not exist before, so the fold...
+sym	crates/cli/src/init_command.rs	write_ignore	function	pub(crate)	2	Writes the `.gitignore` the plan changes and says so.
+sym	crates/cli/src/init_command.rs	write_starter	function	private	2	
+sym	crates/cli/src/init_command.rs	write_starter_files	function	private	2	
+file	crates/cli/src/init_modelines.rs	`seampact init --modelines`: the modeline of every file of the app config's `path` sources.
+sym	crates/cli/src/init_modelines.rs	ModelineEdit	struct	private		A file whose modeline is missing or points elsewhere, and the text it gets.
+sym	crates/cli/src/init_modelines.rs	ignore_entry	function	private	2	The `.gitignore` entry of the editor schemas of one source.
+sym	crates/cli/src/init_modelines.rs	init_modelines	function	pub(crate)		Writes the modelines of the `path` sources of the app config at `location`, and their editor schemas; answers the exit code.
+sym	crates/cli/src/init_modelines.rs	modeline_edits	function	private	2	The files of one workspace whose modeline is missing or points elsewhere; each file left without one is printed.
+sym	crates/cli/src/init_modelines.rs	posix_relative	function	private	3	
+file	crates/cli/src/init_starter.rs	What `seampact init` writes in a new project: the app config and a contract that compiles as written.
+sym	crates/cli/src/init_starter.rs	BLANK_API	constant	private		
+sym	crates/cli/src/init_starter.rs	BLANK_CONTRACT	constant	private		
+sym	crates/cli/src/init_starter.rs	EXAMPLE_API	constant	private		
+sym	crates/cli/src/init_starter.rs	EXAMPLE_CONTRACT	constant	private		
+sym	crates/cli/src/init_starter.rs	STARTER_CONTRACT_FILE	constant	pub(crate)		The contract's single api file: the entry of a workspace without `workspace.yaml`.
+sym	crates/cli/src/init_starter.rs	STARTER_SOURCE_DIRECTORY	constant	pub(crate)		The folder of the starter contract, as the getting-started guide names it.
+sym	crates/cli/src/init_starter.rs	StarterContent	enum	pub(crate)		`--blank`: the api header alone; otherwise a small example to edit.
+sym	crates/cli/src/init_starter.rs	starter_config	function	pub(crate)		The app config of a new project; its source is named after its api.
+sym	crates/cli/src/init_starter.rs	starter_contract	function	pub(crate)		The contract of a new project.
+file	crates/cli/src/lib.rs	The seampact CLI, ported from `packages/core/cli/src`: argument parsing, dispatch, help, the problem printer and the commands; the binary...
+sym	crates/cli/src/lib.rs	RULE_IDS	constant	pub		Every rule id the crate reports, read by the oracle's rule id registry.
+sym	crates/cli/src/lib.rs	args	module	private		
+sym	crates/cli/src/lib.rs	bundle_command	module	private		
+sym	crates/cli/src/lib.rs	check_command	module	private		
+sym	crates/cli/src/lib.rs	cli_io	module	private		
+sym	crates/cli/src/lib.rs	command	module	private		
+sym	crates/cli/src/lib.rs	compile_command	module	private		
+sym	crates/cli/src/lib.rs	config_location	module	private		
+sym	crates/cli/src/lib.rs	diff_baseline	module	private		
+sym	crates/cli/src/lib.rs	diff_command	module	private		
+sym	crates/cli/src/lib.rs	document_order	module	private		
+sym	crates/cli/src/lib.rs	error	module	private		
+sym	crates/cli/src/lib.rs	explain_command	module	private		
+sym	crates/cli/src/lib.rs	explain_flow	module	private		
+sym	crates/cli/src/lib.rs	explain_not_shown	module	private		
+sym	crates/cli/src/lib.rs	explain_origin	module	private		
+sym	crates/cli/src/lib.rs	explain_values	module	private		
+sym	crates/cli/src/lib.rs	explain_view	module	private		
+sym	crates/cli/src/lib.rs	generate_command	module	private		
+sym	crates/cli/src/lib.rs	git_ignore	module	private		
+sym	crates/cli/src/lib.rs	init_command	module	private		
+sym	crates/cli/src/lib.rs	init_modelines	module	private		
+sym	crates/cli/src/lib.rs	init_starter	module	private		
+sym	crates/cli/src/lib.rs	line_end	module	private		
+sym	crates/cli/src/lib.rs	lint_command	module	private		
+sym	crates/cli/src/lib.rs	modelines	module	private		
+sym	crates/cli/src/lib.rs	oracle	module	pub	2	
+sym	crates/cli/src/lib.rs	run_cli	module	private	2	
+sym	crates/cli/src/lib.rs	stop	module	private		
+file	crates/cli/src/line_end.rs	The line ends of a text, `\r?\n` as the TypeScript's `LINE_END` reads them.
+sym	crates/cli/src/line_end.rs	first_line_end	function	pub(crate)		The first line end of `text`, `\r\n` or `\n`, and the byte offset it starts at.
+sym	crates/cli/src/line_end.rs	split_lines	function	pub(crate)		`text.split(/\r?\n/)`: each line without its end; a lone `\r` at the very end stays.
+file	crates/cli/src/lint_command.rs	`seampact lint`: the core lint rules over each `path` source's contract.
+sym	crates/cli/src/lint_command.rs	is_error	function	private	2	
+sym	crates/cli/src/lint_command.rs	lint_command	function	pub(crate)		Lints every `path` source of the app config and answers the exit code: refused when a diagnostic is an error.
+file	crates/cli/src/main.rs	The `seampact` binary: runs one command line with the process streams and exits with its code.
+sym	crates/cli/src/main.rs	main	function	private		
+file	crates/cli/src/modelines.rs	The modeline an editor reads to pick the schema of a contract file, and the file each one goes in.
+sym	crates/cli/src/modelines.rs	AuthoringFile	typedef	pub(crate)		The kind of an authoring schema file: `workspace`, `api`, `base`, `pack` or the kind of an included file (`node-errors`).
+sym	crates/cli/src/modelines.rs	BYTE_ORDER_MARK	constant	private		
+sym	crates/cli/src/modelines.rs	FileLeftOut	struct	pub(crate)		A file of the workspace that gets no modeline, and why.
+sym	crates/cli/src/modelines.rs	INSTALLED_AUTHORING_SCHEMAS	constant	pub(crate)		Where the installed `@seampact/spec` keeps its authoring schemas, below the app root (`--editor-schemas=none`).
+sym	crates/cli/src/modelines.rs	INSTALLED_PACKAGES	constant	private		
+sym	crates/cli/src/modelines.rs	MODELINE_PREFIX	constant	private		The comment an editor reads to pick a file's schema; `compile` never reads it.
+sym	crates/cli/src/modelines.rs	WorkspaceFileKinds	struct	pub(crate)		Each file the load read with the schema it is checked against, and those left out.
+sym	crates/cli/src/modelines.rs	add_candidate	function	private		
+sym	crates/cli/src/modelines.rs	layer_file_kind	function	private		
+sym	crates/cli/src/modelines.rs	modeline_of	function	pub(crate)		The modeline of `file` (absolute) pointing at the schema of `kind` in `schema_directory`, relative to the file.
+sym	crates/cli/src/modelines.rs	single_kind	function	private		
+sym	crates/cli/src/modelines.rs	str	variable	pub(crate)	4	The kind of an authoring schema file: `workspace`, `api`, `base`, `pack` or the kind of an included file (`node-errors`).
+sym	crates/cli/src/modelines.rs	with_modeline	function	pub(crate)		`text` with `modeline` as its first line: a first line that is a modeline is replaced, else the modeline is put before it.
+sym	crates/cli/src/modelines.rs	workspace_file_kinds	function	pub(crate)		Each file the load read, with its kind: the entry `workspace.yaml`, an api file, a base, a pack of the workspace, then each included file...
+file	crates/cli/src/oracle.rs	The oracle's tool subject: each tool case run through the entry functions of the port, one module per tool so each port lane fills its own.
+sym	crates/cli/src/oracle.rs	bundle	module	private		
+sym	crates/cli/src/oracle.rs	cli_case	module	private		
+sym	crates/cli/src/oracle.rs	diff	module	private		
+sym	crates/cli/src/oracle.rs	failed_answer	module	private		
+sym	crates/cli/src/oracle.rs	family_use	module	private		
+sym	crates/cli/src/oracle.rs	generator_registry	module	private		
+sym	crates/cli/src/oracle.rs	json	module	private		
+sym	crates/cli/src/oracle.rs	lint	module	private		
+sym	crates/cli/src/oracle.rs	openapi	module	private		
+sym	crates/cli/src/oracle.rs	recorded	module	private		
+sym	crates/cli/src/oracle.rs	tool_subject	module	private		
+file	crates/cli/src/run_cli.rs	The two entries of the CLI: [`run_command`] dispatches one command line, [`run_cli`] prints a bug as the binary does.
+sym	crates/cli/src/run_cli.rs	EDITOR_SCHEMAS_FLAG	constant	private		A bare `--editor-schemas` asks for the default policy.
+sym	crates/cli/src/run_cli.rs	HELP_ARGUMENTS	constant	private		
+sym	crates/cli/src/run_cli.rs	PLUGIN_RUN_OPTIONS	constant	private		The options `generate` and `check` share: where the config is and the local bundles.
+sym	crates/cli/src/run_cli.rs	PluginRun	struct	pub(crate)		What `generate` and `check` run on: the app config, the file its text is read from when a host hands it over (`--app-directory`), and the...
+sym	crates/cli/src/run_cli.rs	WAITING_FLAGS	constant	private		The flags of the CLI design that are not available yet; each answers with exit code 2.
+sym	crates/cli/src/run_cli.rs	config_location_of	function	private	7	
+sym	crates/cli/src/run_cli.rs	flag_option	function	private	6	
+sym	crates/cli/src/run_cli.rs	listed	function	private	2	`a`, `b` or `c`.
+sym	crates/cli/src/run_cli.rs	not_available	function	private	2	
+sym	crates/cli/src/run_cli.rs	plugin_run_of	function	private	3	The run `generate` or `check` reads, or the usage message refusing its flags.
+sym	crates/cli/src/run_cli.rs	quoted_commands	function	private	2	`seampact compile`, then the other names, each in backticks.
+sym	crates/cli/src/run_cli.rs	run_bundle	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_check	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_cli	function	pub	2	[`run_command`] as the binary runs it: an error prints its message and exits with 1, as an uncaught error ends Node.
+sym	crates/cli/src/run_cli.rs	run_command	function	pub	2	Runs one command line, `argv` being the arguments after the program name, and answers the exit code: 0 when everything was written, 1 on ...
+sym	crates/cli/src/run_cli.rs	run_command_with	function	pub(crate)	2	[`run_command`] with the generators of `registry`, as the oracle adds the probes.
+sym	crates/cli/src/run_cli.rs	run_compile	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_diff	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_explain	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_generate	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_init	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_lint	function	private	2	
+sym	crates/cli/src/run_cli.rs	text_option	function	private	18	
+sym	crates/cli/src/run_cli.rs	usage_error	function	pub(crate)	19	Prints a `cli.usage` problem and the usage text, and answers the usage exit code.
+sym	crates/cli/src/run_cli.rs	usage_text	function	private	3	
+file	crates/cli/src/stop.rs	What stops a read of the CLI: problems the user fixes, or a failure of the run.
+sym	crates/cli/src/stop.rs	Stop	enum	pub(crate)		What stops a read that gives a value.
+sym	crates/cli/src/stop.rs	Stop.from	method	public		
+sym	crates/cli/src/stop.rs	Stop.from	method	public	2	

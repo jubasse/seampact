@@ -1,0 +1,43 @@
+dir	docs/adr/0026-python-fastapi-target		
+file	docs/adr/0026-python-fastapi-target/01-python-core.md	Every package is a PEP 420 seampact.
+doc	docs/adr/0026-python-fastapi-target/01-python-core.md	###	Python core		generate hooks ir seampact-compiler
+file	docs/adr/0026-python-fastapi-target/02-placement.md	The developer writes a class per resource that implements the api's generated protocol (ADR 0007 handlers: perResource, TasksEndpoints), ...
+doc	docs/adr/0026-python-fastapi-target/02-placement.md	###	Placement		target
+file	docs/adr/0026-python-fastapi-target/03-routes.md	Each operation is one addapiroute call with Starlette's path syntax, each placeholder named after its input attribute (/v1/tasks/{taskid}...
+doc	docs/adr/0026-python-fastapi-target/03-routes.md	###	Routes		generate
+file	docs/adr/0026-python-fastapi-target/04-the-reply-path.md	The endpoint turns the handler's result into a Starlette Response whose status, headers and body the boundary writes, with its own JSON e...
+doc	docs/adr/0026-python-fastapi-target/04-the-reply-path.md	###	The reply path		
+file	docs/adr/0026-python-fastapi-target/05-exceptions-on-contract-routes.md	The generated exceptions of an api derive from its contract base (TasksContractError).
+doc	docs/adr/0026-python-fastapi-target/05-exceptions-on-contract-routes.md	###	Exceptions on contract routes		
+file	docs/adr/0026-python-fastapi-target/06-the-outgoing-response-check.md	The boundary wraps send for each contract request.
+doc	docs/adr/0026-python-fastapi-target/06-the-outgoing-response-check.md	###	The outgoing response check		
+file	docs/adr/0026-python-fastapi-target/07-errors-raised-before-the-boundary.md	Before the boundary, the ASGI server, any ASGI wrapper around the app object and ServerErrorMiddleware run: the server's own limits (uvic...
+doc	docs/adr/0026-python-fastapi-target/07-errors-raised-before-the-boundary.md	###	Errors raised before the boundary		
+file	docs/adr/0026-python-fastapi-target/08-types-and-validation.md	A rule's proof members in the body (ADR 0012 requirements) are read by the access steps from the decoded body and handed to the rule's de...
+doc	docs/adr/0026-python-fastapi-target/08-types-and-validation.md	###	Types and validation		json
+file	docs/adr/0026-python-fastapi-target/09-query-and-bounded-values.md	The rules of ADR 0023 "Query and bounded values" hold, with these Python details:
+doc	docs/adr/0026-python-fastapi-target/09-query-and-bounded-values.md	###	Query and bounded values		
+file	docs/adr/0026-python-fastapi-target/10-redaction.md	Every generated class that holds a value of ADR 0023's "Redaction" list (credentials, the CSRF token, an identity's credentials, a signed...
+doc	docs/adr/0026-python-fastapi-target/10-redaction.md	###	Redaction		
+file	docs/adr/0026-python-fastapi-target/11-options-and-registration.md	The target options, validated against the schema the target publishes, with unknown keys refused by name:
+doc	docs/adr/0026-python-fastapi-target/11-options-and-registration.md	###	Options and registration		
+file	docs/adr/0026-python-fastapi-target/12-the-boot-check.md	Before any other check, the generated GENERATEDBY is compared with seampact.codegen.runtime.RUNTIMEVERSION (ADR 0025 "Version guards", G3...
+doc	docs/adr/0026-python-fastapi-target/12-the-boot-check.md	###	The boot check		generate target
+file	docs/adr/0026-python-fastapi-target/13-native-security-layers.md	FastAPI's security tools stay the app's.
+doc	docs/adr/0026-python-fastapi-target/13-native-security-layers.md	###	Native security layers		
+file	docs/adr/0026-python-fastapi-target/14-native-access-instead-of-hooks.md	artefacts.accessHooks: false with access: { native } (ADR 0012) is refused by name until a consumer needs it, as on Laravel.
+doc	docs/adr/0026-python-fastapi-target/14-native-access-instead-of-hooks.md	###	Native access instead of hooks		
+file	docs/adr/0026-python-fastapi-target/15-what-the-shape-imposing-features.md	The target imposes no wire shape ([A36](../../decisions.md#a36)):
+doc	docs/adr/0026-python-fastapi-target/15-what-the-shape-imposing-features.md	###	What the shape-imposing features turn off with		
+file	docs/adr/0026-python-fastapi-target/16-native-docs.md	nativeDocs is off by default, as on every target (ADR 0009).
+doc	docs/adr/0026-python-fastapi-target/16-native-docs.md	###	Native docs		generate
+file	docs/adr/0026-python-fastapi-target/17-links-and-the-client.md	The target consumes no link (ADR 0009 "The provider seam"): it generates its own Pydantic models.
+doc	docs/adr/0026-python-fastapi-target/17-links-and-the-client.md	###	Links and the client		generate
+file	docs/adr/0026-python-fastapi-target/18-what-the-generated-code-depends.md	At run time:
+doc	docs/adr/0026-python-fastapi-target/18-what-the-generated-code-depends.md	###	What the generated code depends on		generate
+file	docs/adr/0026-python-fastapi-target/19-refused-by-name-or-waiting.md	generate refuses by name, with its code and fix, every input the target does not serve ([A47](../../decisions.md#a47)).
+doc	docs/adr/0026-python-fastapi-target/19-refused-by-name-or-waiting.md	###	Refused by name or waiting		generate
+file	docs/adr/0026-python-fastapi-target/20-the-consumer-and-the-proof.md	The sample app lives in scripts/consumers/targets/fastapi/.
+doc	docs/adr/0026-python-fastapi-target/20-the-consumer-and-the-proof.md	###	The consumer and the proof		ir
+file	docs/adr/0026-python-fastapi-target/21-delivery.md	
+doc	docs/adr/0026-python-fastapi-target/21-delivery.md	###	Delivery		

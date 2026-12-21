@@ -1,0 +1,14 @@
+dir	crates/gen-angular/src/fetch		
+file	crates/gen-angular/src/fetch/http_client_fetch_module.rs	The `http-client-fetch.ts` every api of the angular target gets: a `fetch` that sends through Angular's `HttpClient`, so the app's interc...
+sym	crates/gen-angular/src/fetch/http_client_fetch_module.rs	HTTP_CLIENT_FETCH_MODULE	constant	pub		The module name of the `HttpClient` fetch, beside the service.
+sym	crates/gen-angular/src/fetch/http_client_fetch_module.rs	HTTP_CLIENT_FETCH_SOURCE	constant	pub		The source of `http-client-fetch.ts`.
+file	crates/gen-angular/src/fetch/service_module.rs	The `service.ts` of one api for plain fetch: the `<Api>Api` service, provided by `provide<Api>Api(config)`, whose client sends through th...
+sym	crates/gen-angular/src/fetch/service_module.rs	FETCH_READER_SOURCE	constant	private		The request is compared by its key, so a new object with the same members reads nothing.
+sym	crates/gen-angular/src/fetch/service_module.rs	MUTATION_STATE_TYPES_BODY	constant	private		
+sym	crates/gen-angular/src/fetch/service_module.rs	QUERY_STATE_TYPES	constant	private		
+sym	crates/gen-angular/src/fetch/service_module.rs	SERVICE_OWN_MEMBERS	constant	pub		The members of the service the operations' members sit beside, so no operation takes one of their names.
+sym	crates/gen-angular/src/fetch/service_module.rs	ServiceImports	struct	pub		The specifiers `service.ts` imports the client, the queries module, the runtime and the `HttpClient` fetch from.
+sym	crates/gen-angular/src/fetch/service_module.rs	fetch_mutation_source	function	private		
+sym	crates/gen-angular/src/fetch/service_module.rs	member_source	function	private	2	
+sym	crates/gen-angular/src/fetch/service_module.rs	mutation_state_types	function	private		
+sym	crates/gen-angular/src/fetch/service_module.rs	service_module_source	function	pub		The source of `service.ts`.

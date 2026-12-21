@@ -1,0 +1,102 @@
+dir	packages/core/compiler/src/finalize		The finalize stage (ADR 0006 section 1): pruning, canonic...
+file	packages/core/compiler/src/finalize/canonical-order.ts	
+sym	packages/core/compiler/src/finalize/canonical-order.ts	Comparator	alias	private		
+sym	packages/core/compiler/src/finalize/canonical-order.ts	byCanonicalBytes	constant	private		
+sym	packages/core/compiler/src/finalize/canonical-order.ts	byErrorStatus	function	private		An operation's errors sort by their code's status, then code: a code with no declaration fails the IR invariants after this and sorts las...
+sym	packages/core/compiler/src/finalize/canonical-order.ts	byHeaderUse	constant	private		
+sym	packages/core/compiler/src/finalize/canonical-order.ts	byKeys	function	private		Compares by each key in turn: the first that differs decides.
+sym	packages/core/compiler/src/finalize/canonical-order.ts	byNumber	constant	private		An absent number sorts first, as zero; `false` before `true`.
+sym	packages/core/compiler/src/finalize/canonical-order.ts	byText	constant	private		An absent text sorts first, as an empty one.
+sym	packages/core/compiler/src/finalize/canonical-order.ts	byValue	constant	private		
+sym	packages/core/compiler/src/finalize/canonical-order.ts	byValueSource	constant	private		
+sym	packages/core/compiler/src/finalize/canonical-order.ts	compareNumber	constant	private		
+sym	packages/core/compiler/src/finalize/canonical-order.ts	finalizeCanonicalOrder	function	export		Sorts the "Sorted" arrays of `ir`, finalize's copy of the draft, in place (ADR 0004 section 9).
+sym	packages/core/compiler/src/finalize/canonical-order.ts	finalizeCompareText	constant	export		Compares two texts by their UTF-16 code units, the order of RFC 8785.
+sym	packages/core/compiler/src/finalize/canonical-order.ts	finalizeSortedArrayRows	constant	export		The `Definition.member` rows finalize sorts, for the test against ADR 0004 section 9.
+sym	packages/core/compiler/src/finalize/canonical-order.ts	memberAt	function	private		The value at `path` below an array element, which the walk hands over untyped.
+sym	packages/core/compiler/src/finalize/canonical-order.ts	sortedArrayKeys	function	private		The key of each "Sorted" row of ADR 0004 section 9, by `Definition.member`.
+file	packages/core/compiler/src/finalize/collisions.ts	
+sym	packages/core/compiler/src/finalize/collisions.ts	CollisionSide	interface	private		One side of a collision: what it is, in a message's words, and where it is declared.
+sym	packages/core/compiler/src/finalize/collisions.ts	ComponentName	interface	private		A name that becomes a key of `components.schemas`.
+sym	packages/core/compiler/src/finalize/collisions.ts	FINALIZE_ID_COLLISION_RULE	constant	export		
+sym	packages/core/compiler/src/finalize/collisions.ts	INPUT_ROLE	constant	private		
+sym	packages/core/compiler/src/finalize/collisions.ts	STRICT_INPUT_SUFFIX	constant	private		
+sym	packages/core/compiler/src/finalize/collisions.ts	capitalized	constant	private	2	
+sym	packages/core/compiler/src/finalize/collisions.ts	catalogueCollisions	function	private		Two catalogues sharing an id: located at the first in catalogue order (a schema before an enum before a format).
+sym	packages/core/compiler/src/finalize/collisions.ts	codeCollisions	function	private		An error code equal to a component name, located at the code.
+sym	packages/core/compiler/src/finalize/collisions.ts	collisionDiagnostic	function	private		The diagnostic located at `located`, or at `other` when `located` is a core declaration, which has no file (ADR 0004 section 11); a core ...
+sym	packages/core/compiler/src/finalize/collisions.ts	componentNames	function	private		The component names of the IR, in catalogue order: schemas, enums, named formats, then the strict inputs.
+sym	packages/core/compiler/src/finalize/collisions.ts	finalizeIdCollisions	function	export		Every id collision of `ir`, finalize's pruned copy of the draft, in catalogue, then code, then operation order.
+sym	packages/core/compiler/src/finalize/collisions.ts	proofInputCollisions	function	private		A proof input name equal to another id: a component name or an error code, located at the operation.
+sym	packages/core/compiler/src/finalize/collisions.ts	proofInputName	function	private		The input name of an operation that reads body proofs (ADR 0004 section 13), when it is not the operation's own input schema, which alrea...
+file	packages/core/compiler/src/finalize/complete-draft.ts	
+sym	packages/core/compiler/src/finalize/complete-draft.ts	ERROR_CODE_DEFINITION	constant	private		
+sym	packages/core/compiler/src/finalize/complete-draft.ts	STAND_IN_API_WIRE	constant	private		
+sym	packages/core/compiler/src/finalize/complete-draft.ts	STAND_IN_BODY_LIMIT_BYTES	constant	private		
+sym	packages/core/compiler/src/finalize/complete-draft.ts	STAND_IN_ERROR_STATUS	constant	private		
+sym	packages/core/compiler/src/finalize/complete-draft.ts	finalizeAddStandIns	function	export	2	Fills the members the passes not yet written would derive, so `draft` of api `api` finalizes.
+sym	packages/core/compiler/src/finalize/complete-draft.ts	finalizeCompleteDraft	function	export		
+sym	packages/core/compiler/src/finalize/complete-draft.ts	finalizeExpectIr	function	export		Finalizes a draft that must give an IR: one finalize refuses is a test failure naming the api.
+sym	packages/core/compiler/src/finalize/complete-draft.ts	finalizeReferenceContext	function	export		The finalize context of a reference api, whose `report` throws: these drafts give no diagnostic.
+sym	packages/core/compiler/src/finalize/complete-draft.ts	finalizeReferenceRaw	function	export		
+sym	packages/core/compiler/src/finalize/complete-draft.ts	namedErrorCodes	function	private		The codes the draft names: by an error code member, or by the core origin of a code's params schema.
+sym	packages/core/compiler/src/finalize/complete-draft.ts	reference	variable	private	4	
+sym	packages/core/compiler/src/finalize/complete-draft.ts	referenceWorkspace	function	private		Loaded on first use, so an import of this module reads no file.
+file	packages/core/compiler/src/finalize/finalize.ts	
+sym	packages/core/compiler/src/finalize/finalize.ts	finalizeIr	function	export		Finalize (ADR 0006 sections 1 and 3, ADR 0004 sections 9 to 11): from the complete draft of one api, the canonical IR with its finalize m...
+file	packages/core/compiler/src/finalize/index.ts	The finalize stage (ADR 0006 section 1): pruning, canonical ids and ordering, the id collision check, IR validation and serialisation.
+file	packages/core/compiler/src/finalize/members.ts	
+sym	packages/core/compiler/src/finalize/members.ts	FINALIZE_FEATURE_TABLE	constant	export		The member-to-feature table: empty at this irRevision, since every member is understood by every target.
+sym	packages/core/compiler/src/finalize/members.ts	FinalizeFeatureRow	interface	export		One must-understand feature: its name and whether an operation of the complete draft uses it.
+sym	packages/core/compiler/src/finalize/members.ts	FinalizeMembers	interface	export		The top-level members finalize writes.
+sym	packages/core/compiler/src/finalize/members.ts	finalizeMembers	function	export		The top-level members, from the operations once each carries its `features`.
+sym	packages/core/compiler/src/finalize/members.ts	finalizeOperationFeatures	function	export		The features an operation uses, sorted, each once.
+file	packages/core/compiler/src/finalize/prune.ts	
+sym	packages/core/compiler/src/finalize/prune.ts	CATALOGUES	constant	private		
+sym	packages/core/compiler/src/finalize/prune.ts	CATALOGUE_MEMBERS	constant	private		
+sym	packages/core/compiler/src/finalize/prune.ts	CORE_LAYER	constant	private		
+sym	packages/core/compiler/src/finalize/prune.ts	EXTENSION_KEYS_MEMBER	constant	private		
+sym	packages/core/compiler/src/finalize/prune.ts	FinalizeCatalogueEntry	interface	private		One catalogue entry: its top-level member (`schemas`) and its key.
+sym	packages/core/compiler/src/finalize/prune.ts	ROOT_CATALOGUES	constant	private		The catalogues identities live in: every identity is kept, as a root of the reachability.
+sym	packages/core/compiler/src/finalize/prune.ts	catalogueOf	function	private		The entries of a catalogue member of the draft, or `undefined` for a member that is no catalogue.
+sym	packages/core/compiler/src/finalize/prune.ts	coreOriginTarget	function	private		The entry a core origin points at: `/errors/api.rate_limited/params` names `errors` entry `api.rate_limited`.
+sym	packages/core/compiler/src/finalize/prune.ts	entryKey	constant	private		
+sym	packages/core/compiler/src/finalize/prune.ts	extensionKeyIds	function	private		The extension key declarations, by their prefix and key, as an extension slot names them.
+sym	packages/core/compiler/src/finalize/prune.ts	extensionTargets	function	private		The entries an extension slot uses: one per `<prefix>.<key>` written that has a declaration.
+sym	packages/core/compiler/src/finalize/prune.ts	finalizePrune	function	export		Drops from `ir`, finalize's copy of the draft, every catalogue entry no operation, identity or other root reaches.
+sym	packages/core/compiler/src/finalize/prune.ts	ownerOf	function	private		The catalogue entry a pointer of the draft is inside, or `undefined` for a pointer outside every catalogue (an operation, the api, the co...
+sym	packages/core/compiler/src/finalize/prune.ts	reachableEntries	function	private		The entries reachable from the operations, the identities and every other root member, as entry keys.
+sym	packages/core/compiler/src/finalize/prune.ts	readCatalogueMembers	function	private		The catalogue member of each id definition, read from the ContractIR schema: every top-level map whose keys are a `$ref` to an id definit...
+sym	packages/core/compiler/src/finalize/prune.ts	referencesByOwner	function	private		Every reference of the draft, keyed by the entry that holds it ("" for a root).
+file	packages/core/compiler/src/finalize/record.ts	A JSON object of an IR or draft value read without its type: neither null nor an array.
+sym	packages/core/compiler/src/finalize/record.ts	finalizeIsRecord	constant	export		A JSON object of an IR or draft value read without its type: neither null nor an array.
+file	packages/core/compiler/src/finalize/serialize.ts	
+sym	packages/core/compiler/src/finalize/serialize.ts	INDENT	constant	private		
+sym	packages/core/compiler/src/finalize/serialize.ts	LONE_SURROGATE	constant	private		A lone surrogate has no UTF-8 form, so RFC 8785 refuses it rather than escaping it.
+sym	packages/core/compiler/src/finalize/serialize.ts	finalizeCanonicalIr	function	export		The IR as its file holds it, members in the serialised order, so a consumer that walks members in insertion order sees the IR file's order.
+sym	packages/core/compiler/src/finalize/serialize.ts	finalizeSerializeIr	function	export		The IR file text: the same IR value gives the same text, whatever order its members were written in.
+sym	packages/core/compiler/src/finalize/serialize.ts	finalizeSerializeJson	function	export	2	Any JSON document written as the IR is, such as its side table (ADR 0004 section 11).
+sym	packages/core/compiler/src/finalize/serialize.ts	notSerializable	function	private	5	
+sym	packages/core/compiler/src/finalize/serialize.ts	serializedArray	function	private	2	
+sym	packages/core/compiler/src/finalize/serialize.ts	serializedNumber	function	private	2	
+sym	packages/core/compiler/src/finalize/serialize.ts	serializedObject	function	private	2	
+sym	packages/core/compiler/src/finalize/serialize.ts	serializedString	function	private	2	
+sym	packages/core/compiler/src/finalize/serialize.ts	serializedValue	function	private	2	
+file	packages/core/compiler/src/finalize/source-map.ts	
+sym	packages/core/compiler/src/finalize/source-map.ts	API_LAYERS	constant	private		
+sym	packages/core/compiler/src/finalize/source-map.ts	ORIGIN_DEFINITION	constant	private		
+sym	packages/core/compiler/src/finalize/source-map.ts	finalizeSourceMap	function	export		
+sym	packages/core/compiler/src/finalize/source-map.ts	isApiLayer	constant	private		A layer of an api's raw tree: `core` has no file and no IR element carries `workspace` (ADR 0004 section 6).
+sym	packages/core/compiler/src/finalize/source-map.ts	sideTableFile	function	private		The side table's `file` allows no `..` segment, and where a pack sits depends on the package manager's hoisting.
+file	packages/core/compiler/src/finalize/validate.ts	
+sym	packages/core/compiler/src/finalize/validate.ts	LISTED_FAILURE_LIMIT	constant	private		An internal error lists at most this many failures, then how many more there are.
+sym	packages/core/compiler/src/finalize/validate.ts	OPERATION_POINTER	constant	private		
+sym	packages/core/compiler/src/finalize/validate.ts	ValidationFailure	interface	private		One failure: its rule, its pointer and, when it has one, the message or the value it refuses.
+sym	packages/core/compiler/src/finalize/validate.ts	describeFailure	function	private		
+sym	packages/core/compiler/src/finalize/validate.ts	finalizeAssertIr	function	export		Checks the built IR, which is then a `ContractIR`; throws an internal error naming every failure otherwise.
+sym	packages/core/compiler/src/finalize/validate.ts	finalizeAssertSourceMap	function	export		Checks the built side table against its schema; throws an internal error naming every failure otherwise.
+sym	packages/core/compiler/src/finalize/validate.ts	invalid	function	private		
+sym	packages/core/compiler/src/finalize/validate.ts	operationIdAt	function	private		The id of the operation a pointer is inside, so a pass author finds it without counting sorted operations.
+sym	packages/core/compiler/src/finalize/validate.ts	reportFailures	function	private		Every failure of a report; a refused value is quoted and cut, as it may be an author's text.
+sym	packages/core/compiler/src/finalize/validate.ts	strictValidator	variable	private		
+sym	packages/core/compiler/src/finalize/validate.ts	validator	function	private	2	Compiling the schemas takes a while: one validator serves every api of the process.

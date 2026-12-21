@@ -1,0 +1,74 @@
+dir	crates/family-validators/src		The TypeScript validators library every validators target...
+file	crates/family-validators/src/index_file.rs	The api index: each schema module under its direction's namespace, the operation input validators flat.
+sym	crates/family-validators/src/index_file.rs	SCHEMA_DIRECTIONS	constant	private		
+sym	crates/family-validators/src/index_file.rs	index_file	function	pub		The index of the api, `import * as Tasks from "<out>/index.js"` reaches every name; `wire-checks` stays internal.
+file	crates/family-validators/src/layout.rs	The planned names of a validators target: every export, named once so that `describe` and `generate` cannot disagree, and the descriptor ...
+sym	crates/family-validators/src/layout.rs	OPERATION_INPUT_MODULE	constant	pub		The module path of the operation input validators.
+sym	crates/family-validators/src/layout.rs	SCHEMA_DIRECTIONS	constant	private		The directions of a schema this target knows, in the order the layout lists them.
+sym	crates/family-validators/src/layout.rs	SCHEMA_INPUT_MODULE	constant	private		The module path of the input schemas, without extension, relative to the output root.
+sym	crates/family-validators/src/layout.rs	SCHEMA_INPUT_NAMESPACE	constant	private		The namespace of the input schema module in the index.
+sym	crates/family-validators/src/layout.rs	SCHEMA_MODULE_SCOPE	constant	private		The export scope of the schema modules.
+sym	crates/family-validators/src/layout.rs	SCHEMA_OUTPUT_MODULE	constant	private		The module path of the output schemas.
+sym	crates/family-validators/src/layout.rs	SCHEMA_OUTPUT_NAMESPACE	constant	private		The namespace of the output schema module in the index.
+sym	crates/family-validators/src/layout.rs	VALIDATOR_SUFFIX	constant	private		The suffix of every validator export, beside the type name of ADR 0007 (`TaskSchema` validates `Task`).
+sym	crates/family-validators/src/layout.rs	WIRE_CHECKS_MODULE	constant	pub		The module path of the generated checks.
+sym	crates/family-validators/src/layout.rs	known_directions	function	private	2	
+sym	crates/family-validators/src/layout.rs	operation_input_identifier	function	private	2	
+sym	crates/family-validators/src/layout.rs	plan_validators_layout	function	pub		Names each schema and operation validator through ADR 0007, and refuses two exports of one module that would take one name, or a schema k...
+sym	crates/family-validators/src/layout.rs	schema_module	function	pub		The module path of the schemas of `direction`.
+sym	crates/family-validators/src/layout.rs	schema_namespace	function	pub		The namespace the index groups the schemas of `direction` under: the two schema modules export the same `<TypeName>Schema` names, while t...
+sym	crates/family-validators/src/layout.rs	validator_name	function	private	2	
+sym	crates/family-validators/src/layout.rs	validators_descriptor	function	pub		What a validators provider tells its consumers about the layout: the export of each schema direction and of each operation's input valida...
+file	crates/family-validators/src/lib.rs	The TypeScript validators library every validators target shares.
+sym	crates/family-validators/src/lib.rs	index_file	module	private		
+sym	crates/family-validators/src/lib.rs	layout	module	private	2	
+sym	crates/family-validators/src/lib.rs	module_source	module	private		
+sym	crates/family-validators/src/lib.rs	refusal_code	module	pub		
+sym	crates/family-validators/src/lib.rs	rules_option	module	private		
+sym	crates/family-validators/src/lib.rs	shared_generation	module	private		
+sym	crates/family-validators/src/lib.rs	validators_library	module	private		
+sym	crates/family-validators/src/lib.rs	wire_checks	module	private		
+file	crates/family-validators/src/module_source.rs	The text of one validators module: its library import, what it imports beside it, and its declarations.
+sym	crates/family-validators/src/module_source.rs	ModuleSource	struct	pub		A module's declarations and what it imports beside its validator library.
+sym	crates/family-validators/src/module_source.rs	NamespaceImport	struct	pub		A module imported whole under a name.
+sym	crates/family-validators/src/module_source.rs	module_contents	function	pub		The file contents of a module, its validator library import first, or `None` when it declares nothing.
+file	crates/family-validators/src/refusal_code.rs	The literal refusal codes of the validators library, one `const` each, and their list.
+sym	crates/family-validators/src/refusal_code.rs	ALL	constant	pub		Every code of this module, in declaration order.
+file	crates/family-validators/src/rules_option.rs	The validators options: `rules`, the mode every validators target reads.
+sym	crates/family-validators/src/rules_option.rs	RULES_KEY	constant	private		The only option name.
+sym	crates/family-validators/src/rules_option.rs	RULES_MODES	constant	pub		Every rules mode, in the order the refusal lists them.
+sym	crates/family-validators/src/rules_option.rs	ValidatorsOptions	struct	pub		The options of a validators target.
+sym	crates/family-validators/src/rules_option.rs	parse_validators_options	function	pub		Accepts `{}` and `rules: native | seampact-consistent`; any other key or value is refused by name.
+sym	crates/family-validators/src/rules_option.rs	refuse_invalid_rules	function	private	2	
+sym	crates/family-validators/src/rules_option.rs	refuse_unknown_option	function	private	2	
+sym	crates/family-validators/src/rules_option.rs	rules_mode_of	function	private	2	
+file	crates/family-validators/src/shared_generation.rs	The skeleton the zod and yup targets share to write their files: the schema modules of each direction, the operation input module, the ge...
+sym	crates/family-validators/src/shared_generation.rs	LibraryModuleSource	struct	pub		A module's source and the names it takes from the library's support module.
+sym	crates/family-validators/src/shared_generation.rs	LibraryModuleSource.without_support	method	pub		A module source that imports nothing from a support module.
+sym	crates/family-validators/src/shared_generation.rs	RenderedModule	struct	private		A module and what it declares.
+sym	crates/family-validators/src/shared_generation.rs	SupportModule	struct	pub		The module a library writes beside its validators when one of them imports from it.
+sym	crates/family-validators/src/shared_generation.rs	ValidatorsRendering	struct	pub		What a library renders with the shared skeleton, as data.
+sym	crates/family-validators/src/shared_generation.rs	generate_shared_validators	function	pub		Writes the validators of the api with the renderers of `rendering`, or nothing when the artefact is off.
+file	crates/family-validators/src/validators_library.rs	The row of a validators library and the adapter that makes it a target.
+sym	crates/family-validators/src/validators_library.rs	ARTEFACTS	constant	private		The artefacts an app config can switch: the validators, on by default.
+sym	crates/family-validators/src/validators_library.rs	KINDS	constant	private		The declaration kinds a validators target reads.
+sym	crates/family-validators/src/validators_library.rs	VALIDATORS_ARTEFACT	constant	pub		The artefact that switches the validators on.
+sym	crates/family-validators/src/validators_library.rs	ValidatorsGeneration	enum	pub		How a library writes its files: the shared skeleton over its renderers, or a skeleton of its own.
+sym	crates/family-validators/src/validators_library.rs	ValidatorsLibrary	struct	pub		What a validators library sets, as data.
+sym	crates/family-validators/src/validators_library.rs	ValidatorsTarget	struct	pub		A validators target: a registry entry is a `static` instance of it over a library's row.
+sym	crates/family-validators/src/validators_library.rs	ValidatorsTarget.Options	typedef	public		
+sym	crates/family-validators/src/validators_library.rs	ValidatorsTarget.describe	method	public		
+sym	crates/family-validators/src/validators_library.rs	ValidatorsTarget.generate	method	public		
+sym	crates/family-validators/src/validators_library.rs	ValidatorsTarget.metadata	method	public	4	
+sym	crates/family-validators/src/validators_library.rs	ValidatorsTarget.new	method	pub	4	The target of the library `library`.
+sym	crates/family-validators/src/validators_library.rs	ValidatorsTarget.parse_options	method	public		
+sym	crates/family-validators/src/validators_library.rs	validators_metadata	function	pub		The metadata of a validators target: it reads the declaration kinds of an HTTP api and provides the `validators` link.
+file	crates/family-validators/src/wire_checks.rs	The generated checks the validators share: the code point counter, the `date-time` check and the exact integer `multipleOf` check.
+sym	crates/family-validators/src/wire_checks.rs	CODE_POINT_LENGTH	constant	pub		The export of the code point counter.
+sym	crates/family-validators/src/wire_checks.rs	IS_DATE_TIME	constant	pub		The export of the `date-time` check.
+sym	crates/family-validators/src/wire_checks.rs	IS_INTEGER_MULTIPLE	constant	pub		The export of the exact integer `multipleOf` check.
+sym	crates/family-validators/src/wire_checks.rs	UUID_LAYOUT	constant	pub		The `8-4-4-4-12` hex layout of ADR 0003 section 8, in either case.
+sym	crates/family-validators/src/wire_checks.rs	WIRE_CHECKS_SOURCE	constant	pub		The checks module.
+sym	crates/family-validators/src/wire_checks.rs	WireCheck	enum	pub		One check of the `wire-checks` module that a validators module imports.
+sym	crates/family-validators/src/wire_checks.rs	WireCheck.fmt	method	public	3	
+sym	crates/family-validators/src/wire_checks.rs	WireCheck.name	method	pub	2	The name the check is exported and imported by.

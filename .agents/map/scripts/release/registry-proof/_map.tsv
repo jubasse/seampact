@@ -1,0 +1,63 @@
+dir	scripts/release/registry-proof		The registry proof of a release: one consumer per family ...
+file	scripts/release/registry-proof/README.md	The registry proof of a release: one consumer per family installs the released artefacts from a registry, the rehearsal's local ones in r...
+file	scripts/release/registry-proof/composer-registry.ts	Points an assembled PHP consumer at the released Composer packages: each `seampact/*` requirement of the app and of its copy of the suite...
+sym	scripts/release/registry-proof/composer-registry.ts	COMPOSER_FILE	constant	private		
+sym	scripts/release/registry-proof/composer-registry.ts	ComposerRepository	alias	export		
+sym	scripts/release/registry-proof/composer-registry.ts	PACKAGIST_URL	constant	private		
+sym	scripts/release/registry-proof/composer-registry.ts	ReleasedPackageSource	alias	export		Where the released packages come from: the rehearsal's bare mirrors, or Packagist.
+sym	scripts/release/registry-proof/composer-registry.ts	SEAMPACT_PACKAGES	constant	private		
+sym	scripts/release/registry-proof/composer-registry.ts	SEAMPACT_VENDOR	constant	private		
+sym	scripts/release/registry-proof/composer-registry.ts	SUITE_PACKAGE	constant	private		
+sym	scripts/release/registry-proof/composer-registry.ts	SUITE_VERSION	constant	private		The suite doubles package's version for the app's requirement, as the consumer's own path repository gives it.
+sym	scripts/release/registry-proof/composer-registry.ts	USAGE	constant	private		
+sym	scripts/release/registry-proof/composer-registry.ts	consumerRepositories	function	export		The repositories of the app: the suite copy by path, then the released packages' source.
+sym	scripts/release/registry-proof/composer-registry.ts	main	function	private		
+sym	scripts/release/registry-proof/composer-registry.ts	readManifest	function	private		
+sym	scripts/release/registry-proof/composer-registry.ts	releasedPackageSource	function	private		
+sym	scripts/release/registry-proof/composer-registry.ts	withReleasedRequirements	function	export		[manifest] with every released `seampact/*` requirement at [version], the suite package left as it is.
+sym	scripts/release/registry-proof/composer-registry.ts	writeManifest	function	private		
+file	scripts/release/registry-proof/default-profile.suite.ts	Runs the shared http suite's `default` profile against one consumer built from the released artefacts (the Spring Boot jar, the Laravel a...
+sym	scripts/release/registry-proof/default-profile.suite.ts	CREDENTIALS_FILE	constant	private		
+sym	scripts/release/registry-proof/default-profile.suite.ts	PROFILE	constant	private		
+sym	scripts/release/registry-proof/default-profile.suite.ts	PROOF_TARGETS	constant	private		
+sym	scripts/release/registry-proof/default-profile.suite.ts	ProofTarget	interface	private		
+sym	scripts/release/registry-proof/default-profile.suite.ts	SUITE_TIMEOUT_MS	constant	private		
+sym	scripts/release/registry-proof/default-profile.suite.ts	app	constant	private	7	
+sym	scripts/release/registry-proof/default-profile.suite.ts	credentialField	function	private		
+sym	scripts/release/registry-proof/default-profile.suite.ts	proofTarget	function	private		
+sym	scripts/release/registry-proof/default-profile.suite.ts	readCredentials	function	private		
+sym	scripts/release/registry-proof/default-profile.suite.ts	reportDirectory	constant	private		
+sym	scripts/release/registry-proof/default-profile.suite.ts	requiredEnvironment	function	private	2	
+sym	scripts/release/registry-proof/default-profile.suite.ts	target	constant	private	4	
+sym	scripts/release/registry-proof/default-profile.suite.ts	targetName	constant	private		
+file	scripts/release/registry-proof/fastapi.sh	The FastAPI consumer of the registry proof: a new virtual environment with the third-party requirements of the workspace lock pinned by h...
+file	scripts/release/registry-proof/laravel.sh	The Laravel consumer of the registry proof: the consumer of scripts/consumers/targets/laravel with seampact/hooks, seampact/laravel and s...
+file	scripts/release/registry-proof/node-consumer.ts	The NestJS consumer of the registry proof: the test consumer of `scripts/consumers` (template and `nestjs` overlay, zod validators) with ...
+sym	scripts/release/registry-proof/node-consumer.ts	CONSUMERS_ROOT	constant	private		
+sym	scripts/release/registry-proof/node-consumer.ts	CONSUMER_STEPS	constant	private		
+sym	scripts/release/registry-proof/node-consumer.ts	DEPENDENCY_FIELDS	constant	private		
+sym	scripts/release/registry-proof/node-consumer.ts	INSTALL_ARGS	constant	private		
+sym	scripts/release/registry-proof/node-consumer.ts	LISTING_MAX_BYTES	constant	private		The full dependency tree of the consumer, well under this.
+sym	scripts/release/registry-proof/node-consumer.ts	LIST_ARGS	constant	private		
+sym	scripts/release/registry-proof/node-consumer.ts	NPM_SETTINGS_FILE	constant	private		
+sym	scripts/release/registry-proof/node-consumer.ts	PACKAGE_FILE	constant	private		
+sym	scripts/release/registry-proof/node-consumer.ts	PNPM_SETTINGS	constant	private		esbuild, under the tsx that starts the suite's boot processes, checks its platform binary in a build script, which pnpm runs only when told.
+sym	scripts/release/registry-proof/node-consumer.ts	PNPM_SETTINGS_FILE	constant	private		
+sym	scripts/release/registry-proof/node-consumer.ts	SEAMPACT_PREFIX	constant	private		
+sym	scripts/release/registry-proof/node-consumer.ts	SEAMPACT_SCOPE	constant	private		
+sym	scripts/release/registry-proof/node-consumer.ts	TARGET	constant	private		
+sym	scripts/release/registry-proof/node-consumer.ts	USAGE	constant	private		
+sym	scripts/release/registry-proof/node-consumer.ts	assembleFromRegistry	function	private		
+sym	scripts/release/registry-proof/node-consumer.ts	checkInstalledVersions	function	private		
+sym	scripts/release/registry-proof/node-consumer.ts	main	function	private		
+sym	scripts/release/registry-proof/node-consumer.ts	newDirectory	function	private		
+sym	scripts/release/registry-proof/node-consumer.ts	registrySettings	function	export		The `.npmrc` that sends every install of the consumer to [registry].
+sym	scripts/release/registry-proof/node-consumer.ts	seampactPackagesOffVersion	function	export		Each `@seampact/*` package of a `pnpm list --json --depth Infinity` listing, at any depth, whose version is not [version], as `name@versi...
+sym	scripts/release/registry-proof/node-consumer.ts	withPublishedPackages	function	export		The consumer's manifest with each published package added at exactly [version].
+file	scripts/release/registry-proof/release-binary.sh	Downloads the linux-x64 compiler binary and SHA256SUMS of a published GitHub release into <dir> and checks the binary against SHA256SUMS:...
+file	scripts/release/registry-proof/spring-boot.sh	The JVM consumers of the registry proof: the Spring Boot consumer (scripts/consumers/targets/spring-boot) built by the Gradle plugin into...
+sym	scripts/release/registry-proof/spring-boot.sh	build_gradle	function	-		
+sym	scripts/release/registry-proof/spring-boot.sh	build_maven	function	-		
+sym	scripts/release/registry-proof/spring-boot.sh	drop_gradle_pin	function	-		Without the consumer's path pin, the build file's own binary block, so the plugin uses the pin it ships.
+sym	scripts/release/registry-proof/spring-boot.sh	drop_maven_pin	function	-		
+file	scripts/release/registry-proof/vitest.config.ts	Runs the registry proof's suite against a consumer built from the released artefacts; never part of the repository's own test run.

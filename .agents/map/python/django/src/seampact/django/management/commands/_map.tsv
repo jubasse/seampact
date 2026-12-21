@@ -1,0 +1,8 @@
+dir	python/django/src/seampact/django/management/commands		`seampact_check` and `seampact_generate`.
+file	python/django/src/seampact/django/management/commands/__init__.py	`seampact_check` and `seampact_generate`.
+file	python/django/src/seampact/django/management/commands/seampact_check.py	`python manage.py seampact_check`, for CI: the boot check of every api, without starting a server; it exits
+sym	python/django/src/seampact/django/management/commands/seampact_check.py	Command	class	public		
+file	python/django/src/seampact/django/management/commands/seampact_generate.py	`python manage.py seampact_generate`: runs `seampact generate` from the project root (ADR 0026's runner).
+sym	python/django/src/seampact/django/management/commands/seampact_generate.py	Command	class	public		
+sym	python/django/src/seampact/django/management/commands/seampact_generate.py	_GENERATE	variable	protected		
+sym	python/django/src/seampact/django/management/commands/seampact_generate.py	_RUNNER_MODULE	variable	protected		

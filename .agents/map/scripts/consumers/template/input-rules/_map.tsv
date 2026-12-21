@@ -1,0 +1,27 @@
+dir	scripts/consumers/template/input-rules		The app input rules of the input-rules http-suite case, o...
+file	scripts/consumers/template/input-rules/README.md	The app input rules of the input-rules http-suite case, one file per validator library (zod, yup, Ajv, class-validator, VineJS): the cons...
+file	scripts/consumers/template/input-rules/ajv.mts	The `input-rules` case's app input rules in Ajv: a custom keyword names the rule, and the unnamed one reports an error with an empty keyw...
+sym	scripts/consumers/template/input-rules/ajv.mts	ajv	constant	private	2	
+sym	scripts/consumers/template/input-rules/ajv.mts	endAfterStartKeyword	constant	private		Ajv points a keyword's error at the value the keyword sits on, so this one names `/end` itself.
+sym	scripts/consumers/template/input-rules/ajv.mts	inputRules	constant	export	3	The rules of the `inputRules` api, by operation and part.
+sym	scripts/consumers/template/input-rules/ajv.mts	refusalAt	function	private	3	
+sym	scripts/consumers/template/input-rules/ajv.mts	scheduleTaskBody	constant	private		
+sym	scripts/consumers/template/input-rules/ajv.mts	unnamedKeyword	constant	private		
+file	scripts/consumers/template/input-rules/class-validator.mts	The `input-rules` case's app input rules in class-validator: a subclass of the generated body DTO whose custom constraints carry the rule...
+sym	scripts/consumers/template/input-rules/class-validator.mts	ScheduleTaskRules	class	private		
+sym	scripts/consumers/template/input-rules/class-validator.mts	inputRules	constant	export	3	The rules of the `inputRules` api, by operation and part.
+sym	scripts/consumers/template/input-rules/class-validator.mts	windowOf	function	private	4	
+file	scripts/consumers/template/input-rules/vinejs.mts	The `input-rules` case's app input rules in VineJS: each rule from `vine.createRule` reports with its name, and the unnamed one reports w...
+sym	scripts/consumers/template/input-rules/vinejs.mts	UNNAMED_RULE	constant	private		
+sym	scripts/consumers/template/input-rules/vinejs.mts	endAfterStart	constant	private		On the `end` member, so the refusal points at it; the start is read from its parent.
+sym	scripts/consumers/template/input-rules/vinejs.mts	inputRules	constant	export	2	The rules of the `inputRules` api, by operation and part.
+sym	scripts/consumers/template/input-rules/vinejs.mts	scheduleTaskBody	constant	private		
+sym	scripts/consumers/template/input-rules/vinejs.mts	unnamedNoteRule	constant	private		
+sym	scripts/consumers/template/input-rules/vinejs.mts	windowOf	function	private	4	
+sym	scripts/consumers/template/input-rules/vinejs.mts	windowTooLong	constant	private		On the whole body, so the refusal points at its root.
+file	scripts/consumers/template/input-rules/yup.mts	The `input-rules` case's app input rules in yup: the test's `name` names the rule, and the unnamed one has none.
+sym	scripts/consumers/template/input-rules/yup.mts	inputRules	constant	export	2	The rules of the `inputRules` api, by operation and part.
+sym	scripts/consumers/template/input-rules/yup.mts	scheduleTaskBody	constant	private		
+file	scripts/consumers/template/input-rules/zod.mts	The `input-rules` case's app input rules in zod: the refinement's `params.rule` names the rule, and the unnamed one gives none.
+sym	scripts/consumers/template/input-rules/zod.mts	inputRules	constant	export	2	The rules of the `inputRules` api, by operation and part.
+sym	scripts/consumers/template/input-rules/zod.mts	scheduleTaskBody	constant	private		

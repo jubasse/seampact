@@ -1,0 +1,9 @@
+dir	examples/laravel-vue/api/app/Rules		
+file	examples/laravel-vue/api/app/Rules/CreateNoteBodyRules.php	
+sym	examples/laravel-vue/api/app/Rules/CreateNoteBodyRules.php	CreateNoteBodyRules	class	public		The app's rules on the body of `createNote`: the one thing the contract cannot say.
+sym	examples/laravel-vue/api/app/Rules/CreateNoteBodyRules.php	CreateNoteBodyRules.operationId	method	public		
+sym	examples/laravel-vue/api/app/Rules/CreateNoteBodyRules.php	CreateNoteBodyRules.part	method	public		
+sym	examples/laravel-vue/api/app/Rules/CreateNoteBodyRules.php	CreateNoteBodyRules.rules	method	public	2	
+file	examples/laravel-vue/api/app/Rules/TitleNotBlank.php	
+sym	examples/laravel-vue/api/app/Rules/TitleNotBlank.php	TitleNotBlank	class	public		A title of only spaces passes the contract's `minLength: 1`; the class name gives the wire rule `app.titleNotBlank`.
+sym	examples/laravel-vue/api/app/Rules/TitleNotBlank.php	TitleNotBlank.validate	method	public		

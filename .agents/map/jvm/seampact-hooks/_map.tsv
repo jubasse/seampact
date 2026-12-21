@@ -1,0 +1,16 @@
+dir	jvm/seampact-hooks		The access hook interfaces and runtime types the generate...
+sub	jvm/seampact-hooks/src/main/java/io/github/jubasse/seampact/hooks	The neutral hook interfaces and runtime types every gener...
+file	jvm/seampact-hooks/README.md	The access hook interfaces and runtime types the generated Java code of seampact imports.
+file	jvm/seampact-hooks/build.gradle.kts	seampact-hooks (ADR 0010): the access hook interfaces and runtime types generated Java imports, plain Java with no runtime dependency (AD...
+sym	jvm/seampact-hooks/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-hooks/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-hooks/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-hooks/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-hooks/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-hooks/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-hooks/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-hooks/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-hooks/build.gradle.kts	mainClassesDirectory	constant	public		
+sym	jvm/seampact-hooks/build.gradle.kts	repositoryRoot	constant	public		
+sym	jvm/seampact-hooks/build.gradle.kts	runtimeDependencies	constant	public		
+sym	jvm/seampact-hooks/build.gradle.kts	verifyNoRuntimeDependency	constant	public		

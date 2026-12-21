@@ -1,0 +1,7 @@
+dir	packages/targets/codegen-express/src		The Express server target: a router per api that places t...
+file	packages/targets/codegen-express/src/express-module.ts	
+sym	packages/targets/codegen-express/src/express-module.ts	EXPRESS_MODULE	constant	private		
+sym	packages/targets/codegen-express/src/express-module.ts	expressModuleSource	function	export		
+file	packages/targets/codegen-express/src/index.ts	The Express server target: a router per api that places the shared Node request checks of `@seampact/server-runtime` around the app's han...
+file	packages/targets/codegen-express/src/target.ts	
+sym	packages/targets/codegen-express/src/target.ts	target	constant	export	2	The Express target, as the CLI loads it.

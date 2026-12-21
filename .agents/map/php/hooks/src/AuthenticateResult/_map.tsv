@@ -1,0 +1,7 @@
+dir	php/hooks/src/AuthenticateResult		
+file	php/hooks/src/AuthenticateResult/Authenticated.php	
+sym	php/hooks/src/AuthenticateResult/Authenticated.php	Authenticated	class	public		The request is authenticated as this principal.
+sym	php/hooks/src/AuthenticateResult/Authenticated.php	Authenticated.__construct	method	public		
+file	php/hooks/src/AuthenticateResult/Denied.php	
+sym	php/hooks/src/AuthenticateResult/Denied.php	Denied	class	public		The request is not authenticated; the code is one of the identity's declared codes.
+sym	php/hooks/src/AuthenticateResult/Denied.php	Denied.__construct	method	public		

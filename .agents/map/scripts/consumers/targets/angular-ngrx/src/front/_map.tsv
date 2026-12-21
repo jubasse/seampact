@@ -1,0 +1,14 @@
+dir	scripts/consumers/targets/angular-ngrx/src/front		
+file	scripts/consumers/targets/angular-ngrx/src/front/app.mts	The angular-ngrx consumer's app: its own store, whose reducer keeps the channel's task titles and the last failure from the generated `Ta...
+sym	scripts/consumers/targets/angular-ngrx/src/front/app.mts	AppState	interface	export		
+sym	scripts/consumers/targets/angular-ngrx/src/front/app.mts	GENERAL_CHANNEL_ID	constant	export		
+sym	scripts/consumers/targets/angular-ngrx/src/front/app.mts	INITIAL_TASK_LIST	constant	private		
+sym	scripts/consumers/targets/angular-ngrx/src/front/app.mts	TaskBoard	class	export		
+sym	scripts/consumers/targets/angular-ngrx/src/front/app.mts	TaskBoard.constructor	method	public		
+sym	scripts/consumers/targets/angular-ngrx/src/front/app.mts	TaskBoard.create	method	public	2	
+sym	scripts/consumers/targets/angular-ngrx/src/front/app.mts	TaskListState	interface	export		
+sym	scripts/consumers/targets/angular-ngrx/src/front/app.mts	appProviders	function	export		The token interceptor first, then `interceptors`, the app's store, the tasks api and its effects.
+sym	scripts/consumers/targets/angular-ngrx/src/front/app.mts	failureText	function	private		The declared error shown to the user, with the wait a throttled user is told, else the error's message.
+sym	scripts/consumers/targets/angular-ngrx/src/front/app.mts	taskListReducer	constant	export		The app's own reducer: the state shape is the app's, the events are the generated ones.
+file	scripts/consumers/targets/angular-ngrx/src/front/main.mts	The app's entry, which `vite build` bundles: the channel's tasks from the app's store, fed by the generated effects.
+sym	scripts/consumers/targets/angular-ngrx/src/front/main.mts	token	constant	private		

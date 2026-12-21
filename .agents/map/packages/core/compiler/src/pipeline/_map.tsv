@@ -1,0 +1,253 @@
+dir	packages/core/compiler/src/pipeline		The pipeline barrel: the seam (`seam.ts`) and the orchest...
+file	packages/core/compiler/src/pipeline/context.ts	
+sym	packages/core/compiler/src/pipeline/context.ts	PipelineContextOptions	interface	export		
+sym	packages/core/compiler/src/pipeline/context.ts	PipelineContextOptions.report	method	public		
+sym	packages/core/compiler/src/pipeline/context.ts	pipelineContext	function	export		The context of one half of one api (ADR 0006 section 2), as the orchestrator builds it; a pass test builds its context with it too, `guar...
+sym	packages/core/compiler/src/pipeline/context.ts	viewOf	function	private	3	
+file	packages/core/compiler/src/pipeline/conventions.ts	
+sym	packages/core/compiler/src/pipeline/conventions.ts	ConventionOp	alias	private		
+sym	packages/core/compiler/src/pipeline/conventions.ts	ConventionPath	alias	export		A path `ResolvedConventions.get` reads: a leaf of the conventions authoring schema (a value, a list or a map), or one entry of a map leaf...
+sym	packages/core/compiler/src/pipeline/conventions.ts	ConventionReading	interface	export		A convention value: written (with its origin) or the core default (no origin).
+sym	packages/core/compiler/src/pipeline/conventions.ts	DEFAULTS	constant	private		
+sym	packages/core/compiler/src/pipeline/conventions.ts	LEAVES	constant	private		The leaves of the conventions authoring schema but the `ops` ones; a test keeps them equal to the schema's.
+sym	packages/core/compiler/src/pipeline/conventions.ts	OPS	constant	private		The `ops` table of ADR 0002 section 6: method, path relative to the op's scope, success status.
+sym	packages/core/compiler/src/pipeline/conventions.ts	PipelineConventionDefault	alias	export		One core default of ADR 0002 section 13, at a leaf path: a value, or another key's reading (`from`, which then carries that key's origin).
+sym	packages/core/compiler/src/pipeline/conventions.ts	ResolvedConventions	interface	export	2	
+sym	packages/core/compiler/src/pipeline/conventions.ts	ResolvedConventions.get	method	public	4	The value at a dotted path under `conventions` (`bodyLimit`, `idempotency.header`, `errors.derived.notFound`), or its core default; undef...
+sym	packages/core/compiler/src/pipeline/conventions.ts	SENSITIVE_ELSEWHERE_REFUSE	constant	export		The `cache.sensitiveElsewhere` value that refuses a sensitive value outside a body field; the default is `noStore`.
+sym	packages/core/compiler/src/pipeline/conventions.ts	isConventionPath	function	private		Whether `path` is a schema leaf, or one entry of a map leaf whose key its pattern accepts.
+sym	packages/core/compiler/src/pipeline/conventions.ts	isRecord	constant	private		
+sym	packages/core/compiler/src/pipeline/conventions.ts	pipelineConventionDefaults	constant	export		The core defaults of ADR 0002 section 13, deep-frozen; a key without a default (`paging.default`, `rateLimit`, `idempotency.header`) is a...
+sym	packages/core/compiler/src/pipeline/conventions.ts	pipelineConventionLeaves	constant	export		Every leaf `ConventionPath` names, map entries aside; a test keeps it equal to the schema's leaves.
+sym	packages/core/compiler/src/pipeline/conventions.ts	pipelineConventionSchemaLeaves	function	export		The leaves of the conventions authoring schema (`@seampact/spec/authoring`), each with the key pattern of its entries when it is a map: a...
+sym	packages/core/compiler/src/pipeline/conventions.ts	pipelineConventions	function	export		The conventions of one api: written values with their origins, else the core defaults.
+sym	packages/core/compiler/src/pipeline/conventions.ts	pipelineRateLimitParam	function	export		The param `conventions.rateLimit` names for `rateLimited`'s delay, if any.
+sym	packages/core/compiler/src/pipeline/conventions.ts	schemaLeaves	variable	private		
+file	packages/core/compiler/src/pipeline/declared.ts	
+sym	packages/core/compiler/src/pipeline/declared.ts	CONVENTIONS_MEMBER	constant	private		
+sym	packages/core/compiler/src/pipeline/declared.ts	DECLARED_CATALOGUES	constant	private		The catalogues of grammar 01 (the `requirements` entries expand into each route's `requires`) and `formats`.
+sym	packages/core/compiler/src/pipeline/declared.ts	DECLARED_CATALOGUE_NAMES	constant	private		
+sym	packages/core/compiler/src/pipeline/declared.ts	INLINED_CATALOGUES	constant	private		Catalogues whose uses finalize cannot see: a scalar, array or enum use schema is inlined at each use (ADR 0007 section 3) and a requireme...
+sym	packages/core/compiler/src/pipeline/declared.ts	PipelineDeclared	interface	export		
+sym	packages/core/compiler/src/pipeline/declared.ts	entryKey	constant	private	2	
+sym	packages/core/compiler/src/pipeline/declared.ts	inlinedEntriesReached	function	private	2	The inlined entries the contract reaches, as entry keys: an entry is reached when its id is a string value of a reached part of the raw t...
+sym	packages/core/compiler/src/pipeline/declared.ts	irHolds	function	private	2	Finalize keeps exactly the entries its reach walk reaches (`finalize/prune.ts`), so the IR holds a reached one.
+sym	packages/core/compiler/src/pipeline/declared.ts	newlyReachedEntries	function	private	2	The raw values of the inlined entries `name` names that were not reached yet, marked reached.
+sym	packages/core/compiler/src/pipeline/declared.ts	pipelineDeclared	function	export		Every entry of the api's merged catalogues, in catalogue then key order, with its winning layer's origin and whether `ir`, the finalized ...
+sym	packages/core/compiler/src/pipeline/declared.ts	stringsOf	function	private	3	Every string value under `value`, keys excluded.
+file	packages/core/compiler/src/pipeline/draft-fixture.ts	
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	DIRECTIONS	constant	private		
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	DRAFT_FIXTURE_INVALID_EXAMPLE	constant	export		An example value holding this string anywhere fails `checkExample` of the fixture service, at that place.
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	DraftFixtureApi	alias	export		The apis of the reference contract.
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	DraftFixtureFile	alias	export		A fixture file.
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	DraftFixtureHalf	interface	export		One half's members in a fixture file.
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	DraftFixtureQueryWire	interface	export		A rule proof schema position and the query wire the service answers for it.
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	DraftFixtureSchemaTables	interface	export		The tables of `<api>.schema-uses.json`.
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	DraftFixtureSchemaUse	interface	export		A raw-tree position whose schema the fixture service answers, and where the fixtures write its use.
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	DraftFixtureStage	alias	export		The draft after tree, or after tree and access.
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	FILES_OF_STAGE	constant	private		
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	FIXTURES	constant	private		
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	OPERATIONS	constant	private		The members of `operations` in a delta are keyed by operation id, every other list's by index.
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	draftFixture	function	export	2	The draft of `api` at `stage`, checked against the derived draft form.
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	draftFixtureApply	function	export	3	Adds a half's members to a draft (a guarded one in the ownership test): an absent member is set, an object is merged member by member, a ...
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	draftFixtureDelta	function	export		The members a half wrote, in the convention `draftFixtureApply` reads (its inverse): `before` is the draft before the half, `after` the d...
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	draftFixtureHalves	function	export		The halves of a fixture file, in run order.
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	draftFixtureSchemaService	function	export	2	The schema service of the after-tree state, from `<api>.schema-uses.json`: `typeUse` and `queryWire` answer the listed positions (a fresh...
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	draftFixtureSchemaTables	function	export		The tables of `<api>.schema-uses.json`, each row checked against the strict IR definition it holds.
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	elementDelta	function	private	2	
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	invalidExampleMarkers	function	private	3	
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	isDirection	constant	private		
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	isHalfName	constant	private		
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	isJsonObject	constant	private		
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	isJsonValue	constant	private		
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	isNextElement	constant	private	2	A key naming no element yet: the next index of a list, or under `operations` the id the new element carries.
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	isObject	constant	private		
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	isQueryWire	constant	private		
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	isTypeUse	constant	private		
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	join	constant	private		
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	jsonOf	function	private	4	A written value is JSON by the draft's own form (`draft-schema.ts`); the round trip also copies it.
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	listDelta	function	private	2	
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	memberDelta	function	private	2	
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	mergeList	function	private	2	
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	mergeObject	function	private	2	
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	objectDelta	function	private	2	
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	operationById	constant	private	2	
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	operationIdOf	function	private	3	
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	setMember	function	private	3	Defined, not assigned, as `draftFixtureApply` does: a `__proto__` key stays a member.
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	strictAjv	variable	private		
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	strictDefinition	function	private		A definition of the strict IR schema, so a table row is checked with every member it requires.
+sym	packages/core/compiler/src/pipeline/draft-fixture.ts	validator	variable	private		
+file	packages/core/compiler/src/pipeline/draft-schema.ts	
+sym	packages/core/compiler/src/pipeline/draft-schema.ts	DraftValidator	interface	export		
+sym	packages/core/compiler/src/pipeline/draft-schema.ts	DraftValidator.validate	method	public		A draft read as the strict form reads an IR, with no member required (a union tag aside).
+sym	packages/core/compiler/src/pipeline/draft-schema.ts	SchemaObject	alias	private		
+sym	packages/core/compiler/src/pipeline/draft-schema.ts	createDraftValidator	function	export		A validator of the derived draft form, for the draft fixtures and the pass lanes' tests.
+sym	packages/core/compiler/src/pipeline/draft-schema.ts	definitionName	constant	private		
+sym	packages/core/compiler/src/pipeline/draft-schema.ts	draftIrSchemas	function	export		The IR schema documents in the derived draft form.
+sym	packages/core/compiler/src/pipeline/draft-schema.ts	forEachSchemaObject	function	private		Every object of a schema document, nested ones included.
+sym	packages/core/compiler/src/pipeline/draft-schema.ts	isSchemaObject	constant	private		
+sym	packages/core/compiler/src/pipeline/draft-schema.ts	variantTags	function	private		The tag of each union variant, by definition name (unique across the IR schema files, `schemas/ir/README.md`).
+file	packages/core/compiler/src/pipeline/draft.ts	
+sym	packages/core/compiler/src/pipeline/draft.ts	DraftApi	alias	export		The api in the draft: `wire` is written by derive.wire, after tree.nodes writes the rest.
+sym	packages/core/compiler/src/pipeline/draft.ts	DraftConcurrency	alias	export		The concurrency of an operation in the draft: `derivedFrom` is written by derive.wire.
+sym	packages/core/compiler/src/pipeline/draft.ts	DraftFinalizeMember	alias	export		The members finalize writes; absent from the draft.
+sym	packages/core/compiler/src/pipeline/draft.ts	DraftFinalizeOperationMember	alias	export		The operation member finalize writes; absent from a draft operation.
+sym	packages/core/compiler/src/pipeline/draft.ts	DraftIR	alias	export		The draft IR of one api (ADR 0006 section 2).
+sym	packages/core/compiler/src/pipeline/draft.ts	DraftOperation	alias	export		An operation in the draft: every member optional until its owner writes it, `features` absent.
+sym	packages/core/compiler/src/pipeline/draft.ts	DraftOperationInput	alias	export		The request body of an operation in the draft: the members of later halves are optional.
+sym	packages/core/compiler/src/pipeline/draft.ts	DraftOptionalMember	alias	private		
+sym	packages/core/compiler/src/pipeline/draft.ts	OperationMember	alias	private		
+sym	packages/core/compiler/src/pipeline/draft.ts	catalogue	constant	private	3	A catalogue with no prototype: a right or a principal variant may be named `__proto__` (ADR 0004 section 13), and assigning that key on a...
+sym	packages/core/compiler/src/pipeline/draft.ts	createDraftIR	function	export		A new draft: every catalogue empty (without a prototype), `packs` and `operations` empty, nothing else.
+file	packages/core/compiler/src/pipeline/guard.ts	
+sym	packages/core/compiler/src/pipeline/guard.ts	CATALOGUES	constant	private		The catalogues of the draft (`schemas`, `rights`, ...): the members `createDraftIR` creates without a prototype.
+sym	packages/core/compiler/src/pipeline/guard.ts	DraftAccessError	class	export	2	An access outside a half's declaration or its ownership.
+sym	packages/core/compiler/src/pipeline/guard.ts	DraftAccessError.constructor	method	public	2	
+sym	packages/core/compiler/src/pipeline/guard.ts	DraftGuard	interface	export		A guarded draft for one half's run, and the call that ends it.
+sym	packages/core/compiler/src/pipeline/guard.ts	DraftGuard.dispose	method	public	2	Revokes every guard handed out for this run, so a guard the half kept past its run throws a `TypeError` on any later access.
+sym	packages/core/compiler/src/pipeline/guard.ts	GuardedPart	interface	export		What a guarded part declares: its name, its reads and its writes.
+sym	packages/core/compiler/src/pipeline/guard.ts	PASS_THROUGH	constant	private		Keys a runtime reads on any object (JSON.stringify, await, string conversion) that are no draft member.
+sym	packages/core/compiler/src/pipeline/guard.ts	PROTOTYPE_KEYS	constant	private		Keys that reach a prototype when they are not an own member: read through a guard, they would hand out `Object.prototype` (or a construct...
+sym	packages/core/compiler/src/pipeline/guard.ts	Position	interface	private		Where a value sits: its concrete path, its normalised path, the trie node it matches (none below the deepest one), the row in force (the ...
+sym	packages/core/compiler/src/pipeline/guard.ts	ROOT	constant	private		
+sym	packages/core/compiler/src/pipeline/guard.ts	START	constant	private		
+sym	packages/core/compiler/src/pipeline/guard.ts	TrieNode	interface	private		
+sym	packages/core/compiler/src/pipeline/guard.ts	buildTrie	function	private	2	
+sym	packages/core/compiler/src/pipeline/guard.ts	child	function	private	6	
+sym	packages/core/compiler/src/pipeline/guard.ts	concreteText	function	private		
+sym	packages/core/compiler/src/pipeline/guard.ts	dataMember	constant	private		A data member as a plain assignment creates it.
+sym	packages/core/compiler/src/pipeline/guard.ts	isIndex	constant	private		
+sym	packages/core/compiler/src/pipeline/guard.ts	isObject	constant	private		
+sym	packages/core/compiler/src/pipeline/guard.ts	isPrefix	constant	private		
+sym	packages/core/compiler/src/pipeline/guard.ts	member	constant	private	24	
+sym	packages/core/compiler/src/pipeline/guard.ts	memberKeys	function	private	2	The members of either value; for lists, every index of either.
+sym	packages/core/compiler/src/pipeline/guard.ts	normalText	function	private		
+sym	packages/core/compiler/src/pipeline/guard.ts	pipelineGuard	function	export		Wraps `draft` so `part` may read and write only what it declares and owns, until `dispose`.
+file	packages/core/compiler/src/pipeline/halves.ts	A leaf module: it imports nothing, so `derivations/table.ts` (its owner columns) and `pipeline/` both import it without a cycle.
+sym	packages/core/compiler/src/pipeline/halves.ts	HalfName	alias	export		
+sym	packages/core/compiler/src/pipeline/halves.ts	PassName	alias	export		The pass a half belongs to (ADR 0006 section 2).
+sym	packages/core/compiler/src/pipeline/halves.ts	PassOf	alias	export	2	The pass of a half: `PassOf<"tree.nodes">` is `"tree"`.
+sym	packages/core/compiler/src/pipeline/halves.ts	pipelineHalves	constant	export		A leaf module: it imports nothing, so `derivations/table.ts` (its owner columns) and `pipeline/` both import it without a cycle.
+sym	packages/core/compiler/src/pipeline/halves.ts	pipelinePassOf	function	export		The pass of a half, at run time.
+file	packages/core/compiler/src/pipeline/index.ts	The pipeline barrel: the seam (`seam.ts`) and the orchestrator with its default parts.
+file	packages/core/compiler/src/pipeline/inherited.ts	
+sym	packages/core/compiler/src/pipeline/inherited.ts	Inherited	alias	export		
+sym	packages/core/compiler/src/pipeline/inherited.ts	InheritedEntry	interface	export		A value with the origin of the node that set it.
+sym	packages/core/compiler/src/pipeline/inherited.ts	InheritedList	interface	export		
+sym	packages/core/compiler/src/pipeline/inherited.ts	InheritedNearest	interface	export		
+sym	packages/core/compiler/src/pipeline/inherited.ts	InheritedPerKey	interface	export		
+sym	packages/core/compiler/src/pipeline/inherited.ts	InheritedReader	alias	export		Reads an inherited setting at a node: undefined when no node from the root to it sets it.
+sym	packages/core/compiler/src/pipeline/inherited.ts	Missing	alias	private		
+sym	packages/core/compiler/src/pipeline/inherited.ts	NEAREST	constant	private		The shape of each setting at run time; the type tests below keep the lists equal to the unions above.
+sym	packages/core/compiler/src/pipeline/inherited.ts	NearestSetting	alias	export		The nearest node that sets it wins.
+sym	packages/core/compiler/src/pipeline/inherited.ts	ORDERED	constant	private		
+sym	packages/core/compiler/src/pipeline/inherited.ts	OrderedSetting	alias	export		Every entry, ordered from the root down to the node.
+sym	packages/core/compiler/src/pipeline/inherited.ts	PerKeySetting	alias	export		Per key, the nearest node that sets it wins.
+sym	packages/core/compiler/src/pipeline/inherited.ts	SettingName	alias	export	2	
+sym	packages/core/compiler/src/pipeline/inherited.ts	UNION	constant	private		
+sym	packages/core/compiler/src/pipeline/inherited.ts	UnionSetting	alias	export		The union of the entries of every node, from the root down to the node.
+sym	packages/core/compiler/src/pipeline/inherited.ts	covered	constant	private		
+sym	packages/core/compiler/src/pipeline/inherited.ts	pipelineInherited	function	export		The inherited-setting reader of one api (ADR 0002 section 8): `inherited(node, setting)` merges the setting from the root down to `node` ...
+sym	packages/core/compiler/src/pipeline/inherited.ts	readonlyMap	function	private	2	A map no caller can change: a frozen object over a private `Map`, since freezing a `Map` leaves `set` working.
+sym	packages/core/compiler/src/pipeline/inherited.ts	shapeOf	function	private		A name outside the unions (a cast, or JavaScript) throws instead of reading as some shape.
+file	packages/core/compiler/src/pipeline/orchestrator.ts	
+sym	packages/core/compiler/src/pipeline/orchestrator.ts	ApiRun	interface	private		
+sym	packages/core/compiler/src/pipeline/orchestrator.ts	PipelineApiResult	interface	export		
+sym	packages/core/compiler/src/pipeline/orchestrator.ts	PipelineOptions	interface	export		
+sym	packages/core/compiler/src/pipeline/orchestrator.ts	PipelineResult	interface	export		
+sym	packages/core/compiler/src/pipeline/orchestrator.ts	compileWorkspace	function	export		Compiles a workspace (ADR 0006 section 1); see the module comment for the stop rule.
+sym	packages/core/compiler/src/pipeline/orchestrator.ts	hasError	constant	private		
+sym	packages/core/compiler/src/pipeline/orchestrator.ts	link	function	private	7	The link pass over every api's derived draft, in workspace order; read-only by guard as well as by type.
+file	packages/core/compiler/src/pipeline/ownership.ts	
+sym	packages/core/compiler/src/pipeline/ownership.ts	API_MEMBERS	constant	private		The members of the api tree.nodes writes (ADR 0004 section 2), every one but `wire`.
+sym	packages/core/compiler/src/pipeline/ownership.ts	DraftContainerField	alias	export		
+sym	packages/core/compiler/src/pipeline/ownership.ts	DraftField	alias	export		A normalised draft-IR path a half declares it reads or writes (ADR 0006 section 2).
+sym	packages/core/compiler/src/pipeline/ownership.ts	DraftOwnedField	alias	export		A field of the ownership table.
+sym	packages/core/compiler/src/pipeline/ownership.ts	DraftOwner	alias	export		
+sym	packages/core/compiler/src/pipeline/ownership.ts	OwnershipRow	alias	export		
+sym	packages/core/compiler/src/pipeline/ownership.ts	ROWS	constant	private		
+sym	packages/core/compiler/src/pipeline/ownership.ts	draftElementOwner	function	export		The owner of an element of an `elements` row: `declared` without `derivedFrom`, else its derivation's.
+sym	packages/core/compiler/src/pipeline/ownership.ts	draftFieldSegments	function	export		The segments of a normalised path: `operations[].requires` is `operations`, `[]`, `requires`.
+sym	packages/core/compiler/src/pipeline/ownership.ts	draftOwnerText	function	export		The owner of a row, in words, for diagnostics and error messages.
+sym	packages/core/compiler/src/pipeline/ownership.ts	draftOwnershipRow	constant	export		The row of a field, if the field is a row.
+sym	packages/core/compiler/src/pipeline/ownership.ts	elements	constant	private	6	A list declared by tree.nodes, with the halves whose derivations add to it.
+sym	packages/core/compiler/src/pipeline/ownership.ts	inputDefaults	constant	private		Members of an operation's input written by `first`, else by access.rights where still absent.
+sym	packages/core/compiler/src/pipeline/ownership.ts	op	constant	private		
+sym	packages/core/compiler/src/pipeline/ownership.ts	ops	constant	private		
+sym	packages/core/compiler/src/pipeline/ownership.ts	owned	constant	private	4	
+sym	packages/core/compiler/src/pipeline/ownership.ts	pipelineContainers	constant	export		The containers above the rows: navigable, and written only through the rows below them.
+sym	packages/core/compiler/src/pipeline/ownership.ts	pipelineOwnership	constant	export		The ownership table, one row per field.
+file	packages/core/compiler/src/pipeline/pass.ts	
+sym	packages/core/compiler/src/pipeline/pass.ts	PassContext	interface	export		What every half receives besides the draft (ADR 0006 section 2).
+sym	packages/core/compiler/src/pipeline/pass.ts	PassContext.imported	method	public	3	The IR of an imported api, when the `imports` option supplies one, in the open reader types: an IR from another compiler version may hold...
+sym	packages/core/compiler/src/pipeline/pass.ts	PassContext.origin	method	public	3	The origin of a node of the merged raw tree, from `RawApi.leafOrigins` and the layers.
+sym	packages/core/compiler/src/pipeline/pass.ts	PassContext.relayed	method	public	2	The derived draft of a workspace api that already ran (relay order), in the closed writer view; undefined for an api of no workspace or o...
+sym	packages/core/compiler/src/pipeline/pass.ts	PassContext.report	method	public		
+sym	packages/core/compiler/src/pipeline/pass.ts	PassContextOf	alias	export		The context of a half: every half after `tree.schemas` also receives its schema service.
+sym	packages/core/compiler/src/pipeline/pass.ts	PassPart	interface	export	2	One half of a pass (ADR 0006 section 2).
+sym	packages/core/compiler/src/pipeline/pass.ts	PassPart.run	method	public	8	
+sym	packages/core/compiler/src/pipeline/pass.ts	PassParts	alias	export		The six halves, one part each, as the orchestrator receives them.
+sym	packages/core/compiler/src/pipeline/pass.ts	PassResultOf	alias	export	2	What a half's run returns: `tree.schemas` hands its schema service to every later half.
+sym	packages/core/compiler/src/pipeline/pass.ts	TreeSchemaExampleIssue	interface	export		A problem an example has against a type use, located inside the example value.
+sym	packages/core/compiler/src/pipeline/pass.ts	TreeSchemaService	interface	export		What `tree.schemas` exposes to every later half (ADR 0006 section 2): `tree.nodes` compiles routes, parameters and examples with it witho...
+sym	packages/core/compiler/src/pipeline/pass.ts	TreeSchemaService.checkExample	method	public		Checks an example value against a use (FR-3); an empty list means the example fits.
+sym	packages/core/compiler/src/pipeline/pass.ts	TreeSchemaService.checkTextExample	method	public		Checks an example written as text against a use, the text read by the use's wire form: a table example's key by the id schema, a path or ...
+sym	packages/core/compiler/src/pipeline/pass.ts	TreeSchemaService.queryWire	method	public		The query wire form of the query or form field at `pointer` (ADR 0002 section 7): a query field, or a form or multipart field keyed by it...
+sym	packages/core/compiler/src/pipeline/pass.ts	TreeSchemaService.typeUse	method	public		The type use the schema written at `pointer` compiles to, used in `direction`.
+sym	packages/core/compiler/src/pipeline/pass.ts	WorkspacePass	interface	export		The link pass: diagnostics only, over the derived draft of every api (ADR 0006 section 3).
+sym	packages/core/compiler/src/pipeline/pass.ts	WorkspacePass.run	method	public	9	
+sym	packages/core/compiler/src/pipeline/pass.ts	WorkspacePassContext	interface	export		The context of the link pass: the whole workspace, no single api.
+sym	packages/core/compiler/src/pipeline/pass.ts	WorkspacePassContext.imported	method	public	4	The IR of an import, when the `imports` option supplies one, in the open reader types.
+sym	packages/core/compiler/src/pipeline/pass.ts	WorkspacePassContext.report	method	public	2	Reports a diagnostic under the workspace api whose side table locates its origin (the relay route's api for a `relays` superset failure);...
+file	packages/core/compiler/src/pipeline/pointer.ts	
+sym	packages/core/compiler/src/pipeline/pointer.ts	Json	alias	private		
+sym	packages/core/compiler/src/pipeline/pointer.ts	escapeSegment	constant	private		
+sym	packages/core/compiler/src/pipeline/pointer.ts	isJsonList	constant	export		
+sym	packages/core/compiler/src/pipeline/pointer.ts	isJsonObject	constant	export		
+sym	packages/core/compiler/src/pipeline/pointer.ts	jsonAt	function	export		The value at `segments` below `value`, own members only; undefined when absent.
+sym	packages/core/compiler/src/pipeline/pointer.ts	jsonAtPointer	function	export		The value a pointer names in a tree, by reference (a pass copies it with `pipelineCopy` before storing it); undefined when it names nothing.
+sym	packages/core/compiler/src/pipeline/pointer.ts	originCopy	constant	private		
+sym	packages/core/compiler/src/pipeline/pointer.ts	pipelineOrigin	function	export	2	The origin of the node `pointer` names in the api's merged raw tree (ADR 0004 section 6), a new object a half may store in the draft; und...
+sym	packages/core/compiler/src/pipeline/pointer.ts	pointerBelow	constant	export		The pointer below `base` through `segments`.
+sym	packages/core/compiler/src/pipeline/pointer.ts	segmentsOf	function	private		
+file	packages/core/compiler/src/pipeline/readonly.ts	A leaf module: it imports nothing, so `pipeline/` and `derivations/` both import it without a cycle.
+sym	packages/core/compiler/src/pipeline/readonly.ts	PassReadonly	alias	export		A value no pass may change: the raw tree, the workspace, the drafts of other apis, the derivation data.
+sym	packages/core/compiler/src/pipeline/readonly.ts	PassWritable	alias	export		The writable form of a value read through `PassReadonly`: what `pipelineCopy` returns.
+file	packages/core/compiler/src/pipeline/registry.ts	
+sym	packages/core/compiler/src/pipeline/registry.ts	pipelineDefaultParts	constant	export		The default parts, read when called.
+file	packages/core/compiler/src/pipeline/seam.ts	The seam barrel: every leaf module of `pipeline/`, and never the orchestrator or the registry.
+file	packages/core/compiler/src/pipeline/stages.ts	
+sym	packages/core/compiler/src/pipeline/stages.ts	PipelineFinalize	alias	export		Finalize of one api (p2-finalize, `finalizeIr`); an api whose finalize reports an error produces no IR.
+sym	packages/core/compiler/src/pipeline/stages.ts	PipelineFinalizeContext	interface	export		What finalize receives besides the complete draft, which it gets unwrapped (no guard).
+sym	packages/core/compiler/src/pipeline/stages.ts	PipelineFinalizeContext.report	method	public		
+sym	packages/core/compiler/src/pipeline/stages.ts	PipelineFinalized	interface	export		What finalize produces for one api: the canonical IR and its side table (ADR 0004 sections 9 to 11).
+sym	packages/core/compiler/src/pipeline/stages.ts	PipelineParts	interface	export	2	Every part the orchestrator runs, as `compileWorkspace` receives them (`parts`, over the defaults).
+sym	packages/core/compiler/src/pipeline/stages.ts	PipelineRelayOrder	interface	export		The relay order of a workspace (ADR 0006 section 1), owned by p2-finalize (`workspaceRelayOrder`).
+sym	packages/core/compiler/src/pipeline/stages.ts	PipelineRelayStage	alias	export		
+file	packages/core/compiler/src/pipeline/tree.ts	
+sym	packages/core/compiler/src/pipeline/tree.ts	COLLECTION_SCOPE_OPS	constant	private		ADR 0002 section 6: the scope of each op of a collection; a single's ops sit under the single.
+sym	packages/core/compiler/src/pipeline/tree.ts	EMPTY	constant	private		
+sym	packages/core/compiler/src/pipeline/tree.ts	TreeNode	interface	export		
+sym	packages/core/compiler/src/pipeline/tree.ts	TreeNodeKind	alias	export		The kind of a tree node.
+sym	packages/core/compiler/src/pipeline/tree.ts	pipelineTreeNodes	function	export		Every node of the api's surfaces in document order (ADR 0002 section 6): a node before its children, children in written order; a collect...
+file	packages/core/compiler/src/pipeline/units.ts	
+sym	packages/core/compiler/src/pipeline/units.ts	UnitKind	alias	private		
+sym	packages/core/compiler/src/pipeline/units.ts	parse	function	private		
+sym	packages/core/compiler/src/pipeline/units.ts	patterns	constant	private	2	
+sym	packages/core/compiler/src/pipeline/units.ts	pipelineParseDuration	constant	export		A duration in milliseconds (`24h` is 86400000); undefined for a text outside the grammar or too large.
+sym	packages/core/compiler/src/pipeline/units.ts	pipelineParseSize	constant	export		A size in bytes (`1MiB` is 1048576); undefined for a text outside the grammar or beyond a safe integer.
+sym	packages/core/compiler/src/pipeline/units.ts	pipelineUnitPattern	function	export		The grammar's pattern of a unit definition (`size` or `duration`).
+sym	packages/core/compiler/src/pipeline/units.ts	pipelineUnits	constant	export		The units of each grammar definition, in its base unit; a test keeps them equal to the patterns' units.
+file	packages/core/compiler/src/pipeline/view.ts	
+sym	packages/core/compiler/src/pipeline/view.ts	NOT_JSON_PRIMITIVES	constant	private		Primitives JSON has no form for: a function (a method of a facade), a bigint, a symbol.
+sym	packages/core/compiler/src/pipeline/view.ts	PipelineReadonlyError	class	export		A change to a read-only view.
+sym	packages/core/compiler/src/pipeline/view.ts	PipelineReadonlyError.constructor	method	public		
+sym	packages/core/compiler/src/pipeline/view.ts	PipelineViewSource	alias	export		What a view guards, for the error message.
+sym	packages/core/compiler/src/pipeline/view.ts	copy	function	private	6	
+sym	packages/core/compiler/src/pipeline/view.ts	isObject	constant	private		
+sym	packages/core/compiler/src/pipeline/view.ts	join	constant	private	3	
+sym	packages/core/compiler/src/pipeline/view.ts	notJsonShaped	function	private	5	
+sym	packages/core/compiler/src/pipeline/view.ts	pipelineCopy	function	export	3	A plain, writable deep copy of `value`, a read-only view or a plain value: what a half stores in its draft from `raw`, `workspace`, `rela...
+sym	packages/core/compiler/src/pipeline/view.ts	pipelineView	function	export		A read-only view of `value`, all the way down; a primitive is returned as is.
+sym	packages/core/compiler/src/pipeline/view.ts	pipelineViewSource	function	export	2	The source of a read-only view, or `undefined` when `value` is no view.
+sym	packages/core/compiler/src/pipeline/view.ts	targets	constant	private		Each view's target and source, for `pipelineCopy` and `pipelineViewSource`.

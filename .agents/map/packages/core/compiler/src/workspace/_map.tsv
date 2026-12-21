@@ -1,0 +1,12 @@
+dir	packages/core/compiler/src/workspace		Workspace order (ADR 0006 section 1): the relay order the...
+file	packages/core/compiler/src/workspace/index.ts	Workspace order (ADR 0006 section 1): the relay order the apis of a workspace compile in.
+file	packages/core/compiler/src/workspace/order.ts	
+sym	packages/core/compiler/src/workspace/order.ts	WORKSPACE_RELAY_CYCLE_RULE	constant	export		
+sym	packages/core/compiler/src/workspace/order.ts	WorkspaceRelayRoute	interface	private		A relay route of an api that names a workspace api, located at its `relays` member.
+sym	packages/core/compiler/src/workspace/order.ts	isDiagnosticOrigin	constant	export		Whether an origin can locate a diagnostic: any layer but `core`, which has no file.
+sym	packages/core/compiler/src/workspace/order.ts	relayComponents	function	private		The strongly connected components of the relay graph (Tarjan), each listed in workspace order.
+sym	packages/core/compiler/src/workspace/order.ts	relayCycleDiagnostics	function	private		One error per api of a cycle, at its first relay route into the cycle, with the other apis' routes related.
+sym	packages/core/compiler/src/workspace/order.ts	relayPlacement	function	private		Workspace order, each api after the apis it relays to.
+sym	packages/core/compiler/src/workspace/order.ts	relayTargetApi	function	private		`relays: <api>.<operationId>`: the api is the text before the first dot.
+sym	packages/core/compiler/src/workspace/order.ts	workspaceRelayOrder	constant	export		
+sym	packages/core/compiler/src/workspace/order.ts	workspaceRelayRoutes	function	private		

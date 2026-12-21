@@ -1,0 +1,568 @@
+dir	packages/core/codegen-core/src/node-server		The shared server boundary every Node and Web-standard se...
+file	packages/core/codegen-core/src/node-server/asked-requirements.ts	
+sym	packages/core/codegen-core/src/node-server/asked-requirements.ts	AskedRequirement	interface	export		
+sym	packages/core/codegen-core/src/node-server/asked-requirements.ts	askedRequirements	function	export		The rights and rules an operation asks, through its requires and its field rights; one walk for every reader.
+file	packages/core/codegen-core/src/node-server/boundary-files.ts	
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	BOUNDARY_ARTEFACT	constant	export		
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	BoundaryArtefact	alias	export		
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	HOOKS_MODULE	constant	private		
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	INDEX_ARTEFACT	constant	export		The artefact of the api `index` module, which re-exports the framework module, the handlers and the hooks.
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	INDEX_MODULE	constant	private		
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	MODULE_EXTENSION	constant	private		
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	NATIVE_DOCS_ARTEFACT	constant	export		The artefact of a target whose framework writes an OpenAPI document of its own, completed with the contract.
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	NODE_SERVER_BOOT_CHECKS	constant	export		The boot checks a Node server target generates that its app config entry may tune.
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	NativeDocsPlacement	interface	export		The docs a placement writes for its framework's own OpenAPI generator, from seampact's document of the api.
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	NativeDocsPlacement.docsSource	method	public		The docs module source; pushes its refusals.
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	NodeServerArtefact	alias	export		
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	NodeServerPlacement	interface	export		What a Node server target adds to the shared files, over the runtime its generated code imports.
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	NodeServerPlacement.entryRefusals	method	public		The refusals of what the entry asks and this placement cannot serve, such as a boot check its framework gives no hook for; read before an...
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	NodeServerPlacement.frameworkSource	method	public		`docsModule` is the name of the docs module when `nativeDocs` is on, for the framework module to use.
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	NodeServerPlacement.ownValidators	method	public		The validators in the target's own library, written under `validators/` when the entry gives no `validators` link; absent when the target...
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	NodeServerTargetPackage	interface	export		A Node server target package: its name and version, its Prettier and its placement.
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	OWN_VALIDATORS_ARTEFACT	constant	export		The artefact of a target that generates its own validators when its entry gives no `validators` link.
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	OWN_VALIDATORS_DIRECTORY	constant	private		
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	OwnValidators	interface	export		The validators a target writes itself: files relative to the validators directory, and what they provide.
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	OwnValidatorsOutcome	alias	private		
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	PlacementEntry	interface	export	2	What a placement's `entryRefusals` reads of the entry and its api.
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	ROUTES_MODULE	constant	private		
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	boundaryFiles	function	private	2	
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	ignoredRulesOption	function	private	2	
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	ignoredValidatorsArtefact	function	private	2	
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	moduleFile	function	private	10	
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	nativeDocsFiles	function	private	2	The docs module of the framework's own generator and the guards it imports; none (and a refusal pushed) when the target has no docs place...
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	nodeServerBoundaryFiles	function	export	2	Every module of one api's boundary, or every refusal at once (A47).
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	nodeServerTarget	function	export		A Node server target, as the CLI loads it.
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	ownValidatorsLibrary	function	private	2	The library of the target's own validators, read from the compatibility matrix; none when the placement writes none.
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	validatorsArtefactNeeded	function	private	2	
+sym	packages/core/codegen-core/src/node-server/boundary-files.ts	writeOwnValidators	function	private	2	
+file	packages/core/codegen-core/src/node-server/fingerprint-headers.ts	
+sym	packages/core/codegen-core/src/node-server/fingerprint-headers.ts	UNION_TAG_DERIVATION	constant	private		The one derived header param that is part of the request: it selects the body variant of a header-tagged union.
+sym	packages/core/codegen-core/src/node-server/fingerprint-headers.ts	fingerprintHeaderNames	function	export		The header params an idempotency fingerprint digests, lower case: the ones the author declared and a union tag.
+file	packages/core/codegen-core/src/node-server/forms-refused.test-support.ts	
+sym	packages/core/codegen-core/src/node-server/forms-refused.test-support.ts	ACCESS_ORIGIN	constant	private		
+sym	packages/core/codegen-core/src/node-server/forms-refused.test-support.ts	BEARER_SCHEME	constant	private		
+sym	packages/core/codegen-core/src/node-server/forms-refused.test-support.ts	CURSOR_STYLE	constant	private		
+sym	packages/core/codegen-core/src/node-server/forms-refused.test-support.ts	DEGRADABLE_ORIGIN	constant	private		
+sym	packages/core/codegen-core/src/node-server/forms-refused.test-support.ts	FORMS_REFUSED_BY_ONE_ZERO	constant	export		The forms the Node servers refuse by name: each fails generation of the golden tasks api.
+sym	packages/core/codegen-core/src/node-server/forms-refused.test-support.ts	NON_PATH_SCOPE_SOURCES	constant	private		Each scope id source other than the path, as the IR writes it: no Node server generates one yet.
+sym	packages/core/codegen-core/src/node-server/forms-refused.test-support.ts	Operation	alias	private		
+sym	packages/core/codegen-core/src/node-server/forms-refused.test-support.ts	RefusedForm	interface	export		A form 1.0 refuses by name: how to put it in the golden tasks api, the code the refusal carries and, when named, the IR member it points at.
+sym	packages/core/codegen-core/src/node-server/forms-refused.test-support.ts	SCOPE_SOURCE_REFUSAL	constant	private		
+sym	packages/core/codegen-core/src/node-server/forms-refused.test-support.ts	SIGNATURE_SCHEME	constant	private		
+sym	packages/core/codegen-core/src/node-server/forms-refused.test-support.ts	SORT_ROLE	constant	private		
+sym	packages/core/codegen-core/src/node-server/forms-refused.test-support.ts	SPLIT_SORT_DIRECTION	constant	private		
+sym	packages/core/codegen-core/src/node-server/forms-refused.test-support.ts	ScopeSourceRefusal	interface	export		One generation of the golden tasks api with its first scope read from [source], and what it refused there.
+sym	packages/core/codegen-core/src/node-server/forms-refused.test-support.ts	answerGetTaskWith	function	private		getTask's success answered with [shape] and no body, as a file download or a redirect is.
+sym	packages/core/codegen-core/src/node-server/forms-refused.test-support.ts	expectedNonPathScopeSourceRefusals	function	export		What [nonPathScopeSourceRefusals] lists when every source is refused once, by name, at the scope's source.
+sym	packages/core/codegen-core/src/node-server/forms-refused.test-support.ts	generateWithRefusedForm	function	export		The outcome of generating the golden tasks api with [form] in it.
+sym	packages/core/codegen-core/src/node-server/forms-refused.test-support.ts	guardedOperationOf	function	private		The first guarded operation of the tasks api.
+sym	packages/core/codegen-core/src/node-server/forms-refused.test-support.ts	identityAccessOf	function	private		
+sym	packages/core/codegen-core/src/node-server/forms-refused.test-support.ts	nonPathScopeSourceRefusals	function	export		Generates the golden tasks api once per non-path scope source, the first scoped operation's first scope read from it, and lists each `sco...
+sym	packages/core/codegen-core/src/node-server/forms-refused.test-support.ts	operationOf	function	private		The operation of the tasks api with [id], which the golden tasks api must hold.
+sym	packages/core/codegen-core/src/node-server/forms-refused.test-support.ts	refusalOf	function	export		What a refusal of [form] holds: its code, and its operation and member when the form states them.
+sym	packages/core/codegen-core/src/node-server/forms-refused.test-support.ts	replaceBearerScheme	function	private		The user identity's bearer scheme, replaced by a scheme of another kind.
+sym	packages/core/codegen-core/src/node-server/forms-refused.test-support.ts	scopedOperationOf	function	private	3	
+sym	packages/core/codegen-core/src/node-server/forms-refused.test-support.ts	sendCreateTaskBodyAs	function	private		createTask's JSON body, sent with another media type.
+file	packages/core/codegen-core/src/node-server/generation-proofs.test-support.ts	
+sym	packages/core/codegen-core/src/node-server/generation-proofs.test-support.ts	API	constant	private		
+sym	packages/core/codegen-core/src/node-server/generation-proofs.test-support.ts	Generated	interface	private		
+sym	packages/core/codegen-core/src/node-server/generation-proofs.test-support.ts	GenerationProofSubject	interface	export		
+sym	packages/core/codegen-core/src/node-server/generation-proofs.test-support.ts	MEMORY_STORE_SOURCE	constant	private		
+sym	packages/core/codegen-core/src/node-server/generation-proofs.test-support.ts	PROBES	constant	private		Each probe is a controller of `getTask`; the first returns what the operation declares.
+sym	packages/core/codegen-core/src/node-server/generation-proofs.test-support.ts	PROBE_IMPORTS	constant	private		
+sym	packages/core/codegen-core/src/node-server/generation-proofs.test-support.ts	ProbeName	alias	private		
+sym	packages/core/codegen-core/src/node-server/generation-proofs.test-support.ts	RULE_WITH_EXTENSIONS	constant	private		
+sym	packages/core/codegen-core/src/node-server/generation-proofs.test-support.ts	SCOPE_WITH_EXTENSIONS	constant	private		
+sym	packages/core/codegen-core/src/node-server/generation-proofs.test-support.ts	describeGenerationProofs	function	export	2	Registers the shared generation proofs of one Node server target.
+sym	packages/core/codegen-core/src/node-server/generation-proofs.test-support.ts	errorsOfProbe	function	private	10	
+sym	packages/core/codegen-core/src/node-server/generation-proofs.test-support.ts	generate	function	private	3	
+sym	packages/core/codegen-core/src/node-server/generation-proofs.test-support.ts	generateFrom	function	private	8	
+sym	packages/core/codegen-core/src/node-server/generation-proofs.test-support.ts	probeFile	function	private	3	
+file	packages/core/codegen-core/src/node-server/handler-map-module.ts	
+sym	packages/core/codegen-core/src/node-server/handler-map-module.ts	NO_BODY_LIMIT	constant	private		
+sym	packages/core/codegen-core/src/node-server/handler-map-module.ts	handlerMapDeclarations	function	export		The module's imports and local declarations: `ContractHandlers`, `OperationName`, `HANDLER_BINDINGS`, `GENERATED_SETTINGS`.
+sym	packages/core/codegen-core/src/node-server/handler-map-module.ts	largestBodyLimit	function	export		The largest route body limit of the api, 0 when no operation takes a body.
+file	packages/core/codegen-core/src/node-server/identity-headers.ts	
+sym	packages/core/codegen-core/src/node-server/identity-headers.ts	IDENTITY_RESPONSE_HEADER_FORM	constant	export		The refusal code of an identity header the server would write on a response.
+sym	packages/core/codegen-core/src/node-server/identity-headers.ts	OperationIdentityHeaders	interface	export		
+sym	packages/core/codegen-core/src/node-server/identity-headers.ts	RESPONSE_SIDE	constant	private		
+sym	packages/core/codegen-core/src/node-server/identity-headers.ts	ResponseSideHeader	interface	export		
+sym	packages/core/codegen-core/src/node-server/identity-headers.ts	VERSION_TOKEN_SEMANTIC	constant	private		
+sym	packages/core/codegen-core/src/node-server/identity-headers.ts	identityResponseHeaderRefusals	function	export		One refusal per identity header the operation would write on its responses, at the header's declaration.
+sym	packages/core/codegen-core/src/node-server/identity-headers.ts	isResponseSide	constant	private	2	
+sym	packages/core/codegen-core/src/node-server/identity-headers.ts	operationIdentityHeaders	function	export		The identity headers of the operation, or undefined when its access names no identity with headers.
+sym	packages/core/codegen-core/src/node-server/identity-headers.ts	responseHeaderName	function	private	2	A versionToken answers on every success of the identity; another semantic only where its `for` applies.
+file	packages/core/codegen-core/src/node-server/index.ts	The shared server boundary every Node and Web-standard server target generates (ADR 0016, ADR 0020) over the runtime it imports from `@se...
+file	packages/core/codegen-core/src/node-server/input-rules-type.ts	
+sym	packages/core/codegen-core/src/node-server/input-rules-type.ts	HANDLER_INPUTS_EXPORT	constant	private		
+sym	packages/core/codegen-core/src/node-server/input-rules-type.ts	INPUT_RULES_EXPORT	constant	private		
+sym	packages/core/codegen-core/src/node-server/input-rules-type.ts	InputPart	alias	private		
+sym	packages/core/codegen-core/src/node-server/input-rules-type.ts	InputRulesTypeSource	interface	export		The type's imports and declaration in the routes module.
+sym	packages/core/codegen-core/src/node-server/input-rules-type.ts	inputRulesTypeSource	function	export		The type in the routes module; `validatorOf` gives the expression of an operation's input validator.
+sym	packages/core/codegen-core/src/node-server/input-rules-type.ts	partType	function	private	2	
+sym	packages/core/codegen-core/src/node-server/input-rules-type.ts	partsWithInput	function	private	2	
+file	packages/core/codegen-core/src/node-server/ir-reading.test-support.ts	
+sym	packages/core/codegen-core/src/node-server/ir-reading.test-support.ts	IrReadingSubject	interface	export		
+sym	packages/core/codegen-core/src/node-server/ir-reading.test-support.ts	REFERENCE_API	constant	private		
+sym	packages/core/codegen-core/src/node-server/ir-reading.test-support.ts	UNKNOWN_KIND	constant	private		
+sym	packages/core/codegen-core/src/node-server/ir-reading.test-support.ts	UNSUPPORTED_IR_REVISION	constant	private		
+sym	packages/core/codegen-core/src/node-server/ir-reading.test-support.ts	UNSUPPORTED_IR_VERSION	constant	private		
+sym	packages/core/codegen-core/src/node-server/ir-reading.test-support.ts	clientLinks	function	export		The link to a fetch client whose operations are methods of their own id, for the front targets built on it.
+sym	packages/core/codegen-core/src/node-server/ir-reading.test-support.ts	describeIrReadingProofs	function	export		Registers the IR reading proofs of one client target.
+sym	packages/core/codegen-core/src/node-server/ir-reading.test-support.ts	generateFrom	function	private		
+file	packages/core/codegen-core/src/node-server/live-debug-exceptions.test-support.ts	
+sym	packages/core/codegen-core/src/node-server/live-debug-exceptions.test-support.ts	BEARER	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-debug-exceptions.test-support.ts	CHANNEL	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-debug-exceptions.test-support.ts	DEBUG_NODE_ENV	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-debug-exceptions.test-support.ts	INTERNAL_ERROR	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-debug-exceptions.test-support.ts	STRICT_OPERATION	constant	private		An operation the test apps leave under the default `responses: strict`.
+sym	packages/core/codegen-core/src/node-server/live-debug-exceptions.test-support.ts	STRICT_PATH	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-debug-exceptions.test-support.ts	TASK	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-debug-exceptions.test-support.ts	THIS_FILE	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-debug-exceptions.test-support.ts	THROWN_MESSAGE	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-debug-exceptions.test-support.ts	describeDebugExceptions	function	export		The debug test of one api: the same unmapped exception with and without `NODE_ENV=development`.
+sym	packages/core/codegen-core/src/node-server/live-debug-exceptions.test-support.ts	throwUnmapped	function	private		
+file	packages/core/codegen-core/src/node-server/live-handler-access.test-support.ts	
+sym	packages/core/codegen-core/src/node-server/live-handler-access.test-support.ts	CALLER_MEMBERS	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-handler-access.test-support.ts	CHANNEL	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-handler-access.test-support.ts	CHANNEL_OPERATION	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-handler-access.test-support.ts	HANDLER_DELAY_MILLISECONDS	constant	private		Long enough for the requests of two apis to be served at once.
+sym	packages/core/codegen-core/src/node-server/live-handler-access.test-support.ts	HandlerAccessApp	interface	export		What the test app's handler answers receive, as the shared reference scenario calls them.
+sym	packages/core/codegen-core/src/node-server/live-handler-access.test-support.ts	HandlerAccessBoot	interface	export		A booted test app and a request to it.
+sym	packages/core/codegen-core/src/node-server/live-handler-access.test-support.ts	HandlerAccessBoot.send	method	public		
+sym	packages/core/codegen-core/src/node-server/live-handler-access.test-support.ts	INTERNAL_ERROR	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-handler-access.test-support.ts	OTHER_CHANNEL	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-handler-access.test-support.ts	OTHER_SCOPE	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-handler-access.test-support.ts	OTHER_USER	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-handler-access.test-support.ts	ReadAccess	interface	export		What a handler read: its path, the caller members its input has, their values, the input members a serialisation keeps, and the caller me...
+sym	packages/core/codegen-core/src/node-server/live-handler-access.test-support.ts	USER	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-handler-access.test-support.ts	bearerOf	function	private		
+sym	packages/core/codegen-core/src/node-server/live-handler-access.test-support.ts	channelAnswer	function	private		
+sym	packages/core/codegen-core/src/node-server/live-handler-access.test-support.ts	describeHandlerAccess	function	export		The handler access tests of one api: an identified caller in a scope, and a public route outside any.
+sym	packages/core/codegen-core/src/node-server/live-handler-access.test-support.ts	describeTwoApiHandlerAccess	function	export		Two apis served at once on one app, `tasks` and the one beside it under `/v1/beside`: each handler reads the caller of its own request.
+sym	packages/core/codegen-core/src/node-server/live-handler-access.test-support.ts	dumpedCallerMembers	function	private	2	The dumps that show non-enumerable members: `console.log("%o")` formats as `%o` does.
+sym	packages/core/codegen-core/src/node-server/live-handler-access.test-support.ts	readAccessOf	function	export		Records what the operation's handler reads, then answers as the scenario's default does.
+file	packages/core/codegen-core/src/node-server/live-pages.test-support.ts	
+sym	packages/core/codegen-core/src/node-server/live-pages.test-support.ts	BEARER	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-pages.test-support.ts	BootedPages	interface	export		A generated pages api served by a target's test app.
+sym	packages/core/codegen-core/src/node-server/live-pages.test-support.ts	BootedPages.close	method	public	2	
+sym	packages/core/codegen-core/src/node-server/live-pages.test-support.ts	BootedPages.send	method	public		
+sym	packages/core/codegen-core/src/node-server/live-pages.test-support.ts	CLAMPED_MAX_LIMIT	constant	export		The `maxLimit` of the channel list that clamps a larger limit.
+sym	packages/core/codegen-core/src/node-server/live-pages.test-support.ts	GOLDEN	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-pages.test-support.ts	PAGE_CHANNEL	constant	export		
+sym	packages/core/codegen-core/src/node-server/live-pages.test-support.ts	PAGE_CHANNELS	constant	export		
+sym	packages/core/codegen-core/src/node-server/live-pages.test-support.ts	PAGING_PARAMS_DERIVATION	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-pages.test-support.ts	PagesAppModule	interface	private		
+sym	packages/core/codegen-core/src/node-server/live-pages.test-support.ts	PagesAppModule.resetScenario	method	public		
+sym	packages/core/codegen-core/src/node-server/live-pages.test-support.ts	PagesAppModule.startReferenceApp	method	public		
+sym	packages/core/codegen-core/src/node-server/live-pages.test-support.ts	PagesProject	interface	export		Where a pages api boots: the test file, its project name, the target and the target's test app.
+sym	packages/core/codegen-core/src/node-server/live-pages.test-support.ts	USER	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-pages.test-support.ts	answerPage	function	export		The handler of a list answers the two channels and the page facts given.
+sym	packages/core/codegen-core/src/node-server/live-pages.test-support.ts	bootPages	function	export		
+sym	packages/core/codegen-core/src/node-server/live-pages.test-support.ts	laravelClampedChannels	function	export		The Laravel tasks api, its channel list serving a `per_page` above its `maxLimit` as the `maxLimit`.
+sym	packages/core/codegen-core/src/node-server/live-pages.test-support.ts	laravelOffsetChannels	function	export		The Laravel tasks api, its channel list on the offset style.
+sym	packages/core/codegen-core/src/node-server/live-pages.test-support.ts	objectOf	function	export		
+sym	packages/core/codegen-core/src/node-server/live-pages.test-support.ts	offsetPages	function	private		An offset style from a pack's page style: the offset and limit in the query, the total beside the items.
+sym	packages/core/codegen-core/src/node-server/live-pages.test-support.ts	packIr	function	export		
+sym	packages/core/codegen-core/src/node-server/live-pages.test-support.ts	pagingParam	function	private	2	A query param for a request role, derived as the list's own paging params are: a number for the limit and the offset, text for a cursor o...
+sym	packages/core/codegen-core/src/node-server/live-pages.test-support.ts	queryRole	function	export		
+sym	packages/core/codegen-core/src/node-server/live-pages.test-support.ts	requirePaging	function	export		
+sym	packages/core/codegen-core/src/node-server/live-pages.test-support.ts	slot	function	export		
+sym	packages/core/codegen-core/src/node-server/live-pages.test-support.ts	withRequestStyle	function	export		Moves a list to a paging style whose request roles differ, its paging query params written from those roles.
+sym	packages/core/codegen-core/src/node-server/live-pages.test-support.ts	withStyle	function	export		Moves a list to a paging style, its paging query params kept.
+sym	packages/core/codegen-core/src/node-server/live-pages.test-support.ts	withoutPagingMaximum	function	private	2	Under `clamp` the compiler writes no maximum on the limit param, so a larger limit passes the input check.
+file	packages/core/codegen-core/src/node-server/live-query-lists.test-support.ts	
+sym	packages/core/codegen-core/src/node-server/live-query-lists.test-support.ts	BAD_REQUEST	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-query-lists.test-support.ts	LIST_OPERATION	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-query-lists.test-support.ts	LIST_PARAM	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-query-lists.test-support.ts	NUMBER_LIST_PARAM	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-query-lists.test-support.ts	REPEATED_LIST_PARAM	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-query-lists.test-support.ts	REPEATED_NUMBER_LIST_PARAM	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-query-lists.test-support.ts	SCALAR_PARAM	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-query-lists.test-support.ts	SCALAR_TEXT_PARAM	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-query-lists.test-support.ts	TEXT	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-query-lists.test-support.ts	describeRepeatedQueryList	function	export		The query list tests of a test app serving the reference changed by `referenceRepeatedQueryList`.
+sym	packages/core/codegen-core/src/node-server/live-query-lists.test-support.ts	receivedQueries	function	private		Records the query each `health` call receives, then answers as the scenario's default does.
+sym	packages/core/codegen-core/src/node-server/live-query-lists.test-support.ts	referenceRepeatedQueryList	constant	export		Gives the `tasks` api's public `health` route a text list and an integer list query param in the default form, and a scalar one.
+file	packages/core/codegen-core/src/node-server/live-request.test-support.ts	
+sym	packages/core/codegen-core/src/node-server/live-request.test-support.ts	CLIENT_ADDRESS_CASES	constant	export		The address the hooks see behind a proxy the app trusts, and behind one it does not.
+sym	packages/core/codegen-core/src/node-server/live-request.test-support.ts	FORWARDED_CLIENT_ADDRESS	constant	export		The client address a trusted proxy forwards in `X-Forwarded-For`, from the documentation range of RFC 5737.
+sym	packages/core/codegen-core/src/node-server/live-request.test-support.ts	LOOPBACK_ADDRESS	constant	export		The socket address of a test request: the loopback, in its IPv4, IPv6 or IPv4-mapped form.
+sym	packages/core/codegen-core/src/node-server/live-request.test-support.ts	ListeningApp	interface	export		Where a booted test app listens.
+sym	packages/core/codegen-core/src/node-server/live-request.test-support.ts	ProxyScenario	interface	export		The part of a test app's scenario that sets its trust-proxy setting and its authenticate hook.
+sym	packages/core/codegen-core/src/node-server/live-request.test-support.ts	REPLY_TIMEOUT_MILLISECONDS	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-request.test-support.ts	RawReply	interface	export		A reply as the test reads it.
+sym	packages/core/codegen-core/src/node-server/live-request.test-support.ts	clientAddressesTheHookSees	function	export		Sends one request through a proxy that forwards `FORWARDED_CLIENT_ADDRESS`, with the app trusting it or not, and answers the reply and th...
+sym	packages/core/codegen-core/src/node-server/live-request.test-support.ts	problemBody	function	export		The body of a refusal in the reference api's problem format.
+sym	packages/core/codegen-core/src/node-server/live-request.test-support.ts	requestViewOf	function	private	2	
+sym	packages/core/codegen-core/src/node-server/live-request.test-support.ts	sendRawRequest	function	export		A raw request: the path goes out byte for byte, without WHATWG URL normalization; a body is sent as JSON.
+file	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	BEARER	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	BODY_VERSION_PROPERTY	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	CHANNEL	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	COMPRESSED_TITLE	constant	private		Over the 1 KiB a compressing server (Fastify's own, `hono/compress`) starts at.
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	CONCURRENCY_DERIVED	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	DEPRECATED_OPERATION	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	DEPRECATION_DERIVED	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	DEPRECATION_VALUE	constant	private		`since` 2026-12-31 and `sunset` 2027-06-30, as RFC 9745 and RFC 8594 write them.
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	ENTITY_TAG_HEADER	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	IF_MATCH	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	LEGACY_DEPRECATED	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	NOT_FOUND_CODE	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	PRECONDITION_FAILED_CODE	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	PRECONDITION_REQUIRED_CODE	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	ResponseHeadersApp	interface	export		What the test app's handler answers receive, as the shared reference scenario calls them.
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	ResponseHeadersBoot	interface	export		A booted test app serving the reference api with `referenceResponseHeaders`, and a request to it.
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	ResponseHeadersBoot.send	method	public		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	STALE_CODE	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	STRING_USE	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	SUCCESSOR_LINK	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	SUCCESSOR_OPERATION	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	SUNSET_VALUE	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	TASK	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	TASKS_CONCURRENCY	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	TASK_PATH	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	TITLE_PROPERTY	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	USER	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	VERSIONED_WRITE	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	VERSION_FIELD	constant	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	deprecatedRead	function	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	describeCompressedVersionTag	function	export		On a server that compresses its replies: the ETag of a compressed item read comes back weak, and a write that echoes it reaches the handl...
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	describeResponseHeaders	function	export		The response header tests of the reference api changed by `referenceResponseHeaders`.
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	ifMatchWrite	function	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	preconditionCode	function	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	recordSentVersions	function	private		The versions the write's handler receives in `If-Match`; it answers the saved task at version 2.
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	referenceResponseHeaders	constant	export		Deprecates `getTask` in favour of `getChannel`, and moves the version of `updateTask` from its body to `If-Match`, with the codes and hea...
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	savedTask	function	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	sentIfMatch	function	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	withHeaders	function	private		
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	withoutTitleLimit	function	private		A task item can outgrow the compression threshold through its title.
+sym	packages/core/codegen-core/src/node-server/live-response-headers.test-support.ts	writeHeaders	function	private		
+file	packages/core/codegen-core/src/node-server/native-access-refused.test-support.ts	
+sym	packages/core/codegen-core/src/node-server/native-access-refused.test-support.ts	ACCESS_HOOKS_ARTEFACT	constant	private		
+sym	packages/core/codegen-core/src/node-server/native-access-refused.test-support.ts	describeNativeAccessRefusal	function	export		Registers the refusal test of native access for one Node server target.
+file	packages/core/codegen-core/src/node-server/native-docs-agreement.test-support.ts	
+sym	packages/core/codegen-core/src/node-server/native-docs-agreement.test-support.ts	COMPONENT_REFERENCE	constant	private		
+sym	packages/core/codegen-core/src/node-server/native-docs-agreement.test-support.ts	FoundOperation	interface	private		
+sym	packages/core/codegen-core/src/node-server/native-docs-agreement.test-support.ts	GOLDEN_OPENAPI	constant	private		
+sym	packages/core/codegen-core/src/node-server/native-docs-agreement.test-support.ts	Json	alias	private		
+sym	packages/core/codegen-core/src/node-server/native-docs-agreement.test-support.ts	OPERATION_METHODS	constant	private		
+sym	packages/core/codegen-core/src/node-server/native-docs-agreement.test-support.ts	REFERENCE_DOCUMENTS	constant	private		
+sym	packages/core/codegen-core/src/node-server/native-docs-agreement.test-support.ts	WRITE_GOLDEN_VARIABLE	constant	private		
+sym	packages/core/codegen-core/src/node-server/native-docs-agreement.test-support.ts	extraOperations	function	private	2	
+sym	packages/core/codegen-core/src/node-server/native-docs-agreement.test-support.ts	mediaDifferences	function	private	2	
+sym	packages/core/codegen-core/src/node-server/native-docs-agreement.test-support.ts	memberAt	function	private	3	
+sym	packages/core/codegen-core/src/node-server/native-docs-agreement.test-support.ts	methodPaths	function	private	3	Every `METHOD path` that carries an operation object.
+sym	packages/core/codegen-core/src/node-server/native-docs-agreement.test-support.ts	nativeDocsDisagreements	function	export		The differences between the framework's document and the seampact one; empty when they agree.
+sym	packages/core/codegen-core/src/node-server/native-docs-agreement.test-support.ts	nativeGoldenComparison	function	export		The committed native document at `golden` as text, and what `document` renders to as YAML.
+sym	packages/core/codegen-core/src/node-server/native-docs-agreement.test-support.ts	operationDifferences	function	private	2	
+sym	packages/core/codegen-core/src/node-server/native-docs-agreement.test-support.ts	operationsOf	function	private	3	
+sym	packages/core/codegen-core/src/node-server/native-docs-agreement.test-support.ts	parameterKeys	function	private	3	Each parameter as `in:name:required:schema` (the schema with `$ref` resolved), sorted.
+sym	packages/core/codegen-core/src/node-server/native-docs-agreement.test-support.ts	pointerValue	function	private	3	
+sym	packages/core/codegen-core/src/node-server/native-docs-agreement.test-support.ts	primitiveJson	function	private	2	
+sym	packages/core/codegen-core/src/node-server/native-docs-agreement.test-support.ts	recordAt	function	private	10	
+sym	packages/core/codegen-core/src/node-server/native-docs-agreement.test-support.ts	referenceNativeDocsDocument	function	export		The committed golden document of a reference api that holds every route, parsed as the CLI passes it.
+sym	packages/core/codegen-core/src/node-server/native-docs-agreement.test-support.ts	referenceTarget	function	private	3	
+sym	packages/core/codegen-core/src/node-server/native-docs-agreement.test-support.ts	resolved	function	private	5	A response or request body written as a `$ref` to `#/components/...` is read through it.
+sym	packages/core/codegen-core/src/node-server/native-docs-agreement.test-support.ts	resolvedDeep	function	private	4	Every `$ref` of a schema replaced by what it points at, a cycle left as its reference.
+file	packages/core/codegen-core/src/node-server/native-docs-reader.ts	
+sym	packages/core/codegen-core/src/node-server/native-docs-reader.ts	DocumentedOperation	interface	export		
+sym	packages/core/codegen-core/src/node-server/native-docs-reader.ts	MALFORMED_CODE	constant	private		
+sym	packages/core/codegen-core/src/node-server/native-docs-reader.ts	MISSING_CODE	constant	private		
+sym	packages/core/codegen-core/src/node-server/native-docs-reader.ts	NativeDocsContract	interface	export		
+sym	packages/core/codegen-core/src/node-server/native-docs-reader.ts	OPERATION_MISSING_CODE	constant	private		
+sym	packages/core/codegen-core/src/node-server/native-docs-reader.ts	PATH_ITEM_METHODS	constant	private		
+sym	packages/core/codegen-core/src/node-server/native-docs-reader.ts	documentLabel	function	private	2	
+sym	packages/core/codegen-core/src/node-server/native-docs-reader.ts	documentedOperations	function	private	2	
+sym	packages/core/codegen-core/src/node-server/native-docs-reader.ts	isObject	function	private	5	
+sym	packages/core/codegen-core/src/node-server/native-docs-reader.ts	readNativeDocsDocument	function	export		The contract of the passed document, or nothing with the refusals pushed: no document, a document without `paths`, or an operation of the...
+file	packages/core/codegen-core/src/node-server/native-docs-runtime-file.ts	
+sym	packages/core/codegen-core/src/node-server/native-docs-runtime-file.ts	NATIVE_DOCS_RUNTIME_DIRECTORY	constant	export		The directory, under an api's output, that holds the copied guards.
+sym	packages/core/codegen-core/src/node-server/native-docs-runtime-file.ts	RUNTIME_SOURCE_URL	constant	private		The guards of the framework's own document, a checked source two directories above both `src/node-server` and `dist/node-server`, shipped...
+sym	packages/core/codegen-core/src/node-server/native-docs-runtime-file.ts	nativeDocsRuntimeFile	function	export		
+file	packages/core/codegen-core/src/node-server/options.ts	
+sym	packages/core/codegen-core/src/node-server/options.ts	AcceptedNodeServerOptions	interface	export		What a target's placement lets its entry's `options` name beyond the options every Node server target takes.
+sym	packages/core/codegen-core/src/node-server/options.ts	BODY_VALIDATION_KEY	constant	private		
+sym	packages/core/codegen-core/src/node-server/options.ts	CATCH_ALL_KEY	constant	private		
+sym	packages/core/codegen-core/src/node-server/options.ts	COMPRESSION_KEY	constant	private		
+sym	packages/core/codegen-core/src/node-server/options.ts	CompressionOption	alias	export		`off` never compresses a reply; otherwise a body of at least `thresholdBytes` is.
+sym	packages/core/codegen-core/src/node-server/options.ts	DEFAULT_COMPRESSION_THRESHOLD_BYTES	constant	private		
+sym	packages/core/codegen-core/src/node-server/options.ts	DEFAULT_NODE_SERVER_OPTIONS	constant	private		
+sym	packages/core/codegen-core/src/node-server/options.ts	FRAMEWORK_ETAG_KEY	constant	private		
+sym	packages/core/codegen-core/src/node-server/options.ts	FRAMEWORK_ETAG_MODES	constant	private		
+sym	packages/core/codegen-core/src/node-server/options.ts	FrameworkEtagMode	alias	export		
+sym	packages/core/codegen-core/src/node-server/options.ts	NodeServerOptions	interface	export		
+sym	packages/core/codegen-core/src/node-server/options.ts	RESPONSES_KEY	constant	private		
+sym	packages/core/codegen-core/src/node-server/options.ts	RESPONSES_MODES	constant	private		The options every Node server target takes (ADR 0016 "Target options"): what a reply outside the contract does, whether JSON success repl...
+sym	packages/core/codegen-core/src/node-server/options.ts	ResponseSettingsOptions	alias	export		The settings the registration may override; the rest of the options are fixed at generation.
+sym	packages/core/codegen-core/src/node-server/options.ts	ResponsesMode	alias	export		
+sym	packages/core/codegen-core/src/node-server/options.ts	THRESHOLD_BYTES_KEY	constant	private		
+sym	packages/core/codegen-core/src/node-server/options.ts	isCompressionOption	function	private	3	
+sym	packages/core/codegen-core/src/node-server/options.ts	isFrameworkEtagMode	function	private	3	
+sym	packages/core/codegen-core/src/node-server/options.ts	isResponsesMode	function	private	3	
+sym	packages/core/codegen-core/src/node-server/options.ts	optionValue	function	private	7	
+sym	packages/core/codegen-core/src/node-server/options.ts	parseNodeServerOptions	function	export		Accepts `{}`, `responses: strict | warn`, `bodyValidation: true | false`, `frameworkEtag: strip | keep`, `catchAll: true | false` and, wh...
+sym	packages/core/codegen-core/src/node-server/options.ts	refuseUnknownOption	function	private	2	
+sym	packages/core/codegen-core/src/node-server/options.ts	responseSettingsOf	function	export		The options the generated settings object carries; the registration may override them.
+file	packages/core/codegen-core/src/node-server/own-validators-files.ts	
+sym	packages/core/codegen-core/src/node-server/own-validators-files.ts	OwnValidatorsLibrary	interface	export		A server target's own validator library: its support module, which exports the adapter that wraps each rendered validator into a Standard...
+sym	packages/core/codegen-core/src/node-server/own-validators-files.ts	OwnValidatorsLibrary.objectValidator	method	public		
+sym	packages/core/codegen-core/src/node-server/own-validators-files.ts	OwnValidatorsLibrary.operationInputValidator	method	public		
+sym	packages/core/codegen-core/src/node-server/own-validators-files.ts	ownValidatorsFiles	function	export		The validators a server target writes in its own library, under the boundary's `validators/` directory when the entry gives no `validator...
+file	packages/core/codegen-core/src/node-server/paging-entry.ts	
+sym	packages/core/codegen-core/src/node-server/paging-entry.ts	ABSENT_RENDERINGS	constant	private		
+sym	packages/core/codegen-core/src/node-server/paging-entry.ts	AFTER_ROLE	constant	private		
+sym	packages/core/codegen-core/src/node-server/paging-entry.ts	API_LOCATION	constant	private		
+sym	packages/core/codegen-core/src/node-server/paging-entry.ts	BEFORE_ROLE	constant	private		
+sym	packages/core/codegen-core/src/node-server/paging-entry.ts	CLAMP_POLICY	constant	private		
+sym	packages/core/codegen-core/src/node-server/paging-entry.ts	DEFAULT_PAGE_BASE	constant	private		
+sym	packages/core/codegen-core/src/node-server/paging-entry.ts	ITEMS_SLOT	constant	private		
+sym	packages/core/codegen-core/src/node-server/paging-entry.ts	LIMIT_ROLE	constant	private		
+sym	packages/core/codegen-core/src/node-server/paging-entry.ts	OVER_LIMIT_POLICIES	constant	private		
+sym	packages/core/codegen-core/src/node-server/paging-entry.ts	PAGE_SLOT	constant	private		
+sym	packages/core/codegen-core/src/node-server/paging-entry.ts	POSITION_ROLES	constant	private		The request role that carries each position kind; a cursor kind may carry it in `after` and `before` instead.
+sym	packages/core/codegen-core/src/node-server/paging-entry.ts	QUERY_PLACEMENT	constant	private		
+sym	packages/core/codegen-core/src/node-server/paging-entry.ts	RENDERED_PAGE_SLOTS	constant	private		The slots a page template may write that the boundary fills: the response roles, the request path and status, and the format's `$meta`.
+sym	packages/core/codegen-core/src/node-server/paging-entry.ts	SIGNED_SORT_STYLE	constant	private		
+sym	packages/core/codegen-core/src/node-server/paging-entry.ts	SORT_ROLE	constant	private		
+sym	packages/core/codegen-core/src/node-server/paging-entry.ts	STRUCTURED_PAGE_SLOTS	constant	private		The page slots whose value is an array or an object, never a header value.
+sym	packages/core/codegen-core/src/node-server/paging-entry.ts	absentRendering	function	export	2	The `absent` of a style or a format, as the runtime renders it.
+sym	packages/core/codegen-core/src/node-server/paging-entry.ts	isScalarTemplate	function	private	2	
+sym	packages/core/codegen-core/src/node-server/paging-entry.ts	pageBody	function	private	2	
+sym	packages/core/codegen-core/src/node-server/paging-entry.ts	pageBodyLocation	function	export		Where the page body of a list is written: the style's own body, or the format's page body.
+sym	packages/core/codegen-core/src/node-server/paging-entry.ts	pageBodyTemplate	function	export		The page body a list answers: the style's own, or the format's page body, whose `$meta` the style's meta joins.
+sym	packages/core/codegen-core/src/node-server/paging-entry.ts	pageHeaderTemplate	function	private	2	A header is written as text: a template that renders an object or an array has no header value.
+sym	packages/core/codegen-core/src/node-server/paging-entry.ts	pageTemplate	function	private	2	
+sym	packages/core/codegen-core/src/node-server/paging-entry.ts	pageTemplateValue	function	private	3	
+sym	packages/core/codegen-core/src/node-server/paging-entry.ts	pagingEntry	function	export		The paging entry of a paged list, undefined for an unpaged one or a style the boundary cannot render.
+sym	packages/core/codegen-core/src/node-server/paging-entry.ts	positionRoleOf	function	export	2	The request role that carries a style's position, undefined for a position kind this version does not know.
+sym	packages/core/codegen-core/src/node-server/paging-entry.ts	refuseRequestRoles	function	private	2	The boundary reads the position and the limit from the query and builds page URLs by replacing them there.
+sym	packages/core/codegen-core/src/node-server/paging-entry.ts	slotPath	function	export		The members leading from a template to the slot it writes whole, undefined when no member path reaches it.
+sym	packages/core/codegen-core/src/node-server/paging-entry.ts	templateSlots	function	export	2	The slots a template reads, nested members and `$as` included; `meta` is the format's, joined by the style.
+file	packages/core/codegen-core/src/node-server/path-segment-refusals.ts	
+sym	packages/core/codegen-core/src/node-server/path-segment-refusals.ts	CONTROL_ESCAPE_WIDTH	constant	private		
+sym	packages/core/codegen-core/src/node-server/path-segment-refusals.ts	ENCODED_SEGMENT_FIX	constant	private		
+sym	packages/core/codegen-core/src/node-server/path-segment-refusals.ts	FIRST_ENCODED_HIGH_CODE_POINT	constant	private		
+sym	packages/core/codegen-core/src/node-server/path-segment-refusals.ts	LAST_ENCODED_LOW_CODE_POINT	constant	private		
+sym	packages/core/codegen-core/src/node-server/path-segment-refusals.ts	PARAMETER_PREFIX	constant	private		
+sym	packages/core/codegen-core/src/node-server/path-segment-refusals.ts	PLACEHOLDER	constant	private		
+sym	packages/core/codegen-core/src/node-server/path-segment-refusals.ts	UNREACHABLE_PRINTABLE_CHARACTERS	constant	private		A client percent-encodes in a path the controls, the space, DEL and every non-ASCII character, and a server refuses or rewrites these (`\...
+sym	packages/core/codegen-core/src/node-server/path-segment-refusals.ts	WHOLE_PLACEHOLDER	constant	private		
+sym	packages/core/codegen-core/src/node-server/path-segment-refusals.ts	WILDCARD	constant	private		
+sym	packages/core/codegen-core/src/node-server/path-segment-refusals.ts	encodedSegmentRefusals	function	export		A static segment a client sends percent-encoded or a server cannot read raw, such as `my tasks`: the boundary matches the raw path, so no...
+sym	packages/core/codegen-core/src/node-server/path-segment-refusals.ts	isSentPercentEncoded	function	private	2	
+sym	packages/core/codegen-core/src/node-server/path-segment-refusals.ts	literalSegmentRefusals	function	export		A static segment a router without escapes reads as syntax: Hono takes a segment starting with `:` as a param and `*` as a wildcard.
+sym	packages/core/codegen-core/src/node-server/path-segment-refusals.ts	mixedSegmentRefusals	function	export		A segment that mixes a placeholder with literal text, such as `{id}:archive`: find-my-way and Hono read a param up to the next `/`, so it...
+sym	packages/core/codegen-core/src/node-server/path-segment-refusals.ts	segmentRefusals	function	private	3	
+sym	packages/core/codegen-core/src/node-server/path-segment-refusals.ts	withControlsEscaped	function	private	2	A control character is printed as `\u0007`, never raw, since the CLI prints the message as is.
+file	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	API_NOT_FOUND_CODE	constant	private		
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	BESIDE_API_ID	constant	private		
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	BESIDE_ONLY_BASE_PATH	constant	private		
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	BESIDE_ONLY_SURFACE	constant	private		
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	BESIDE_PATH_START	constant	private		
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	BOUNDARY_ONLY	constant	private		
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	DOMAIN_NOT_FOUND_CODE	constant	private		
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	FRAMEWORK_ROUTE_CHECK_OFF	constant	private		The test apps serve routes of their own, so the framework-route check is off unless a test asks for it.
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	GENERATE_TIMEOUT_MILLISECONDS	constant	export		Generating the reference project outruns vitest's default 10 s hook limit on a loaded machine.
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	HooksRequirementUsage	interface	export		A source that registers an api with no hooks: `Tasks` is the public `tasks` api, `Service` the `tasksService` one.
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	KEEPS_NOT_FOUND_ROLE	constant	private		
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	LINKED_PACKAGES	constant	private		
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	PAGING_DERIVATION	constant	private	3	
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	Providers	interface	private		
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	REFERENCE_APIS	constant	export		
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	REFERENCE_COMPILER_OPTIONS	constant	export		The consumer's compiler options: strict, NodeNext, and the legacy decorators NestJS needs.
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	REFERENCE_SCENARIO	constant	private		
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	REPOSITORY_ROOT	constant	private		
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	ReferenceIrChange	alias	export		A change a test makes to a reference api's IR before generating it, as a probe contract.
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	ReferencePageShape	interface	export		The page shape a paging style of the `tasks` api answers, and the format page body it joins its `meta` to.
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	ReferenceServerRequest	interface	export		What a test adds to the server target's request: its artefacts, and the document `nativeDocs` follows per api.
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	SHARED_BASE_PATH	constant	private		
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	TEST_APP_DIRECTORY	constant	private		
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	TYPE_CHECK_TIMEOUT_MILLISECONDS	constant	export		Type-checking both apis takes tens of seconds on a busy machine.
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	UNCHANGED_IR	constant	private		
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	besideTasksOnSharedBasePaths	constant	export		Puts, in the `tasksService` slot, a second api beside `tasks` on the same base paths (`/v1`, `/v1/hooks`): the tasks contract under anoth...
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	copyTestApp	function	export		Copies a target's test app and the shared scenario it imports into `build/app/`, next to the compiled generated tree; answers the app mod...
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	emitProject	function	export		Compiles the files to JavaScript under `outDir`; returns the type and emit errors.
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	formatted	function	private	4	
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	generateApi	function	private	2	
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	generateReferenceProject	function	export		Writes both reference apis' generated trees into a fresh project; returns every file written.
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	generated	function	private	7	
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	hooksRequirementErrors	function	export		The type errors of registering the public api without hooks (none expected), and of registering one that needs hooks without them (the mi...
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	linkWorkspacePackages	function	private	2	
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	linkedProviders	function	private	2	
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	linkedTarget	function	private	3	
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	linksOf	function	private	2	
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	projectDirectory	function	export		A project directory under the `.vitest/` of the package whose `src/` holds the test file.
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	publicTasksApi	constant	export		Makes every operation of the `tasks` api public, with no right, rule, scope or idempotency: an api that needs no hook.
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	readGoldenIr	function	export	3	
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	referenceChanges	function	export		Applies each change to the golden IR in order.
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	referenceCompilerOptionsOf	function	export		The consumer's compiler options for a target's generated code: the reference ones, under bundler resolution for a target whose relative i...
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	referenceErrorTitle	function	export		Writes a `title` on one error code of the `tasks` api, which declares none.
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	referenceLinks	function	export		The types and validators links of a reference api, as the generated project places them.
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	referenceNoStoreCode	function	export		Marks one error code of the `tasks` api `noStore`, as the compiler does for a code whose params are sensitive.
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	referenceNoStoreOperation	function	export		Marks one cached operation of the `tasks` api `noStore`, as the compiler does for a sensitive field it returns.
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	referencePageShape	function	export		Gives a paging style of the `tasks` api another response, and its page responses the paging headers it writes: its own headers, and `Link...
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	referenceServerOutput	function	export		The output directory of a reference api's server tree in a project, from which the runtime check reads.
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	referenceUnpagedList	function	export		Makes one paged list of the `tasks` api a `paging: none` list: a bare array, no cursor or limit parameter and no paged `Link` header.
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	typeErrorsOf	function	export	3	The type errors of a set of files, formatted with their location.
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	withPagingHeaders	function	private	2	
+sym	packages/core/codegen-core/src/node-server/reference-project.test-support.ts	writeFiles	function	private		
+file	packages/core/codegen-core/src/node-server/response-headers.ts	
+sym	packages/core/codegen-core/src/node-server/response-headers.ts	CONCURRENCY_DERIVATION	constant	private		
+sym	packages/core/codegen-core/src/node-server/response-headers.ts	DAY_DIGITS	constant	private		
+sym	packages/core/codegen-core/src/node-server/response-headers.ts	DeprecationSemantic	alias	private		
+sym	packages/core/codegen-core/src/node-server/response-headers.ts	HEADER_SOURCE	constant	private		
+sym	packages/core/codegen-core/src/node-server/response-headers.ts	HeaderEntry	alias	private	2	
+sym	packages/core/codegen-core/src/node-server/response-headers.ts	MILLISECONDS_PER_SECOND	constant	private		
+sym	packages/core/codegen-core/src/node-server/response-headers.ts	MONTHS	constant	private		
+sym	packages/core/codegen-core/src/node-server/response-headers.ts	WEEKDAYS	constant	private		
+sym	packages/core/codegen-core/src/node-server/response-headers.ts	YEAR_DIGITS	constant	private		
+sym	packages/core/codegen-core/src/node-server/response-headers.ts	deprecationEntry	function	private	2	
+sym	packages/core/codegen-core/src/node-server/response-headers.ts	deprecationValue	function	export	2	RFC 9745: `@` and the unix seconds of the day at 00:00:00 UTC.
+sym	packages/core/codegen-core/src/node-server/response-headers.ts	entityTagEntry	function	private	2	The `ETag` of an item versioned by `If-Match`, from the item property the version is compared with.
+sym	packages/core/codegen-core/src/node-server/response-headers.ts	headerEntry	function	private	2	Undefined for a header another member of the table writes.
+sym	packages/core/codegen-core/src/node-server/response-headers.ts	isDeprecationSemantic	function	private		
+sym	packages/core/codegen-core/src/node-server/response-headers.ts	isRefusal	function	private	2	
+sym	packages/core/codegen-core/src/node-server/response-headers.ts	isSameOrigin	function	private	2	
+sym	packages/core/codegen-core/src/node-server/response-headers.ts	responseHeaderEntries	function	export		The headers of one response the boundary writes from this table: a fixed text, the successor link, the ETag.
+sym	packages/core/codegen-core/src/node-server/response-headers.ts	successorLinkEntry	function	private	2	
+sym	packages/core/codegen-core/src/node-server/response-headers.ts	sunsetValue	function	export	2	RFC 8594 and RFC 9110 section 5.6.7: the IMF-fixdate of the day at 00:00:00 GMT.
+sym	packages/core/codegen-core/src/node-server/response-headers.ts	utcMidnight	function	private		The calendar day at 00:00:00 UTC, from its fields alone: `setUTCFullYear` reads years below 100 as written.
+file	packages/core/codegen-core/src/node-server/response-shape.ts	
+sym	packages/core/codegen-core/src/node-server/response-shape.ts	SERVED_SHAPES	constant	private		The response shapes the node-server runtime answers through the api's format.
+sym	packages/core/codegen-core/src/node-server/response-shape.ts	servedResponseShape	function	export		The shape of the response at [location] as the route table holds it, or null with its refusal.
+file	packages/core/codegen-core/src/node-server/rights-version-header.test-support.ts	
+sym	packages/core/codegen-core/src/node-server/rights-version-header.test-support.ts	HEADER_ORIGIN	constant	private		
+sym	packages/core/codegen-core/src/node-server/rights-version-header.test-support.ts	RIGHTS_VERSION_HEADER	constant	private		
+sym	packages/core/codegen-core/src/node-server/rights-version-header.test-support.ts	RIGHTS_VERSION_OPERATION	constant	export		The operation of the tasksService api that the rights-version header is the only identity header of.
+sym	packages/core/codegen-core/src/node-server/rights-version-header.test-support.ts	SERVICE_IDENTITY	constant	private		
+sym	packages/core/codegen-core/src/node-server/rights-version-header.test-support.ts	USE_ORIGIN	constant	private		
+sym	packages/core/codegen-core/src/node-server/rights-version-header.test-support.ts	generateWithRightsVersionHeader	function	export		The outcome of generating the tasksService api with the rights-version header on its service identity.
+sym	packages/core/codegen-core/src/node-server/rights-version-header.test-support.ts	tasksServiceWithRightsVersionHeader	function	export		The golden tasksService api whose service identity uses the rights-version header and no other (CHK-013).
+file	packages/core/codegen-core/src/node-server/route-order.ts	The order every Node server target registers its contract routes in, and the shared matcher iterates: most specific first.
+sym	packages/core/codegen-core/src/node-server/route-order.ts	PATH_PARAM_SEGMENT	constant	private		
+sym	packages/core/codegen-core/src/node-server/route-order.ts	compareRouteSpecificity	function	export		Compares two path templates segment by segment, a static segment before a param, so `/tasks/search` comes before `/tasks/{id}`; when the ...
+file	packages/core/codegen-core/src/node-server/route-table-source.ts	The source values the route table module writes: plain data, source expressions such as an imported validator, and the IR templates as th...
+sym	packages/core/codegen-core/src/node-server/route-table-source.ts	SourceExpression	class	export		
+sym	packages/core/codegen-core/src/node-server/route-table-source.ts	SourceExpression.constructor	method	public		
+sym	packages/core/codegen-core/src/node-server/route-table-source.ts	SourceValue	alias	export		
+sym	packages/core/codegen-core/src/node-server/route-table-source.ts	isSlot	function	export		
+sym	packages/core/codegen-core/src/node-server/route-table-source.ts	jsonValue	function	export	2	IR values such as a requirement's params are JSON, written as is.
+sym	packages/core/codegen-core/src/node-server/route-table-source.ts	sourceOf	function	export		
+sym	packages/core/codegen-core/src/node-server/route-table-source.ts	template	function	export		
+file	packages/core/codegen-core/src/node-server/route-table.ts	
+sym	packages/core/codegen-core/src/node-server/route-table.ts	API_LOCATION	constant	private		
+sym	packages/core/codegen-core/src/node-server/route-table.ts	BOUNDARY_ENFORCEMENT	constant	private		
+sym	packages/core/codegen-core/src/node-server/route-table.ts	CLASS_VALIDATOR_CALLS	constant	private	2	
+sym	packages/core/codegen-core/src/node-server/route-table.ts	CLASS_VALIDATOR_OPTIONS_MODULE	constant	private		
+sym	packages/core/codegen-core/src/node-server/route-table.ts	CLASS_VALIDATOR_STYLE	constant	private	2	The class-validator calls app input rules run through (ADR 0028): the app's own `class-transformer` and `class-validator`, with the stric...
+sym	packages/core/codegen-core/src/node-server/route-table.ts	ENCODED_ASCII_LENGTH	constant	private		
+sym	packages/core/codegen-core/src/node-server/route-table.ts	ENCODED_CODE_POINT_LENGTH	constant	private		Percent-encoded, a code point takes up to 12 characters (4 UTF-8 bytes) and an ASCII character 3.
+sym	packages/core/codegen-core/src/node-server/route-table.ts	IF_MATCH_HEADER	constant	private		
+sym	packages/core/codegen-core/src/node-server/route-table.ts	JSON_MEDIA	constant	private		
+sym	packages/core/codegen-core/src/node-server/route-table.ts	ModuleImports	class	private	3	
+sym	packages/core/codegen-core/src/node-server/route-table.ts	ModuleImports.constructor	method	public		
+sym	packages/core/codegen-core/src/node-server/route-table.ts	ModuleImports.expression	method	public	2	
+sym	packages/core/codegen-core/src/node-server/route-table.ts	ModuleImports.lines	method	public	2	
+sym	packages/core/codegen-core/src/node-server/route-table.ts	NON_ASCII_PATTERN_PART	constant	private		A pattern part that can match a non-ASCII character: a non-ASCII literal, `.`, a negated class, a Unicode or hex escape, or a negated sho...
+sym	packages/core/codegen-core/src/node-server/route-table.ts	RouteTableOptions	interface	export		
+sym	packages/core/codegen-core/src/node-server/route-table.ts	UUID_ENCODED_LENGTH	constant	private		A uuid is 36 unreserved ASCII characters, sent as is; a client that percent-encodes them is out of contract.
+sym	packages/core/codegen-core/src/node-server/route-table.ts	VALUE_SOURCES	constant	private		
+sym	packages/core/codegen-core/src/node-server/route-table.ts	VERSION_HEADER_SOURCE	constant	private		
+sym	packages/core/codegen-core/src/node-server/route-table.ts	ValidatorLink	interface	private		The validators link's descriptor and the module's imports of its validators.
+sym	packages/core/codegen-core/src/node-server/route-table.ts	accessEntry	function	private	2	
+sym	packages/core/codegen-core/src/node-server/route-table.ts	accessExtensionRefusals	function	private	2	The extension values of a right, rule or scope an operation asks: the decide and resolve requests do not carry them yet, so each is refus...
+sym	packages/core/codegen-core/src/node-server/route-table.ts	classValidatorImports	function	private	2	
+sym	packages/core/codegen-core/src/node-server/route-table.ts	concurrencyFix	function	private	2	A header version answers a stale tag with 412 (grammar section 6); `If-Match` reaches the handler unquoted, and the item's ETag carries t...
+sym	packages/core/codegen-core/src/node-server/route-table.ts	credentialSource	function	private	2	
+sym	packages/core/codegen-core/src/node-server/route-table.ts	encodedCharacterLength	function	private	2	A JSON Schema pattern matches anywhere in the value (ADR 0003 section 9), so only a pattern anchored at both ends, without a top-level al...
+sym	packages/core/codegen-core/src/node-server/route-table.ts	errorEntry	function	private	2	
+sym	packages/core/codegen-core/src/node-server/route-table.ts	errorFormat	function	private	2	
+sym	packages/core/codegen-core/src/node-server/route-table.ts	frameworkRoutesValue	function	private		The allow-list as written in the config, each entry copied member by member, and the (mounted) base paths whose overlapping app routes th...
+sym	packages/core/codegen-core/src/node-server/route-table.ts	handlerForms	function	private	2	Forms the boundary validates or passes on but does not enforce: the handler does (ADR 0016 "Left to the handler").
+sym	packages/core/codegen-core/src/node-server/route-table.ts	hasTopLevelAlternation	function	private	2	
+sym	packages/core/codegen-core/src/node-server/route-table.ts	idempotencyEntry	function	private	2	
+sym	packages/core/codegen-core/src/node-server/route-table.ts	inputEntry	function	private	2	
+sym	packages/core/codegen-core/src/node-server/route-table.ts	itemValidator	function	private	3	
+sym	packages/core/codegen-core/src/node-server/route-table.ts	listRule	function	private	2	Text items keep the rule as it was before item decoding, so a text list's generated rule names no `items`.
+sym	packages/core/codegen-core/src/node-server/route-table.ts	namesOf	function	private	3	
+sym	packages/core/codegen-core/src/node-server/route-table.ts	objectParamMembers	function	private	2	The members of an error code's object params schema; undefined when there are no params or they are not an object, whose members the boun...
+sym	packages/core/codegen-core/src/node-server/route-table.ts	outputShapes	function	private	2	Each schema an output may reach: an object keeps its declared members, an enum is a leaf.
+sym	packages/core/codegen-core/src/node-server/route-table.ts	paramRule	function	private	2	
+sym	packages/core/codegen-core/src/node-server/route-table.ts	paramsRequireAMember	function	private	2	Whether the params schema has a member with no default the reply must carry; a schema that is not an object counts as required, so a stat...
+sym	packages/core/codegen-core/src/node-server/route-table.ts	pathParamRule	function	private	2	A path param's rule with the longest percent-encoded form of its value, for a router that bounds the encoded length (Fastify's `maxParamL...
+sym	packages/core/codegen-core/src/node-server/route-table.ts	principalEntry	function	private	2	The principal schema's output validator: the boundary checks every principal a hook returns against it.
+sym	packages/core/codegen-core/src/node-server/route-table.ts	queryRule	function	private	2	
+sym	packages/core/codegen-core/src/node-server/route-table.ts	refuseOperationForms	function	private	2	Forms the reference contract does not hold, refused until a consumer needs them (A47).
+sym	packages/core/codegen-core/src/node-server/route-table.ts	requirementEntry	function	private	2	
+sym	packages/core/codegen-core/src/node-server/route-table.ts	routeEntry	function	private	2	
+sym	packages/core/codegen-core/src/node-server/route-table.ts	routeTableSource	function	export		The route table module source, or the refusals of every form it cannot serve; `warnings` gets each form the boundary leaves to the handler.
+sym	packages/core/codegen-core/src/node-server/route-table.ts	scalarDecoding	function	private	3	
+sym	packages/core/codegen-core/src/node-server/route-table.ts	scopeSource	function	private	2	A scope id is validated by the operation's input validator before its resolver runs, so it is a path param.
+sym	packages/core/codegen-core/src/node-server/route-table.ts	signedSource	function	private	2	
+sym	packages/core/codegen-core/src/node-server/route-table.ts	subjectType	function	private	3	
+sym	packages/core/codegen-core/src/node-server/route-table.ts	tableKeyProperty	function	private	3	A table is keyed by each item's id property (ADR 0002 section 6), which the operation's resource carries.
+sym	packages/core/codegen-core/src/node-server/route-table.ts	templateWritesSlot	function	private		Whether a template writes the slot anywhere: as a value, a member name, a text part or inside a nested template.
+sym	packages/core/codegen-core/src/node-server/route-table.ts	valueShape	function	private	2	
+sym	packages/core/codegen-core/src/node-server/route-table.ts	valueSource	function	private	5	
+sym	packages/core/codegen-core/src/node-server/route-table.ts	versionHeaderEntry	function	private	2	A version sent in a header is read by the boundary first: a missing one answers 428, never 400 (grammar section 6).
+file	packages/core/codegen-core/src/node-server/server-runtime-check.ts	
+sym	packages/core/codegen-core/src/node-server/server-runtime-check.ts	NODE_MODULES	constant	private		
+sym	packages/core/codegen-core/src/node-server/server-runtime-check.ts	OUTPUT_DIRECTORY_MISSING	constant	export		The rule id of a generate refused because the request does not give the api's output directory to check from.
+sym	packages/core/codegen-core/src/node-server/server-runtime-check.ts	RELEASE_VERSION	constant	private		
+sym	packages/core/codegen-core/src/node-server/server-runtime-check.ts	RUNTIME_MISSING	constant	export		The rule id of a generate refused because the app does not install the runtime.
+sym	packages/core/codegen-core/src/node-server/server-runtime-check.ts	RUNTIME_VERSION_MISMATCH	constant	export		The rule id of a generate refused because the installed runtime is not one the generator writes for.
+sym	packages/core/codegen-core/src/node-server/server-runtime-check.ts	RuntimeGenerator	interface	export		The target package that generates, as its refusals name it.
+sym	packages/core/codegen-core/src/node-server/server-runtime-check.ts	RuntimeVerdict	alias	private		
+sym	packages/core/codegen-core/src/node-server/server-runtime-check.ts	SERVER_RUNTIME_PACKAGE	constant	export		The package the generated code of every Node server target imports its runtime from (ADR 0025).
+sym	packages/core/codegen-core/src/node-server/server-runtime-check.ts	VERSION_EXPORT	constant	private		
+sym	packages/core/codegen-core/src/node-server/server-runtime-check.ts	VERSION_MODULE	constant	private		The runtime module that holds its version constant and imports nothing, so it loads alone.
+sym	packages/core/codegen-core/src/node-server/server-runtime-check.ts	freshlyLoadedVersionModule	function	private	2	
+sym	packages/core/codegen-core/src/node-server/server-runtime-check.ts	installLine	function	private		
+sym	packages/core/codegen-core/src/node-server/server-runtime-check.ts	installedRuntimeVersion	function	private	2	The version constant of the runtime resolved from the output directory, which may not exist yet; undefined when no runtime resolves from ...
+sym	packages/core/codegen-core/src/node-server/server-runtime-check.ts	nearestRuntimeInstall	function	private	2	The nearest directory, from `directory` up, whose `node_modules` holds the runtime: Node's own lookup without the `NODE_PATH` and global ...
+sym	packages/core/codegen-core/src/node-server/server-runtime-check.ts	olderRuntimePatch	function	private	2	
+sym	packages/core/codegen-core/src/node-server/server-runtime-check.ts	otherRuntimeMinor	function	private	2	
+sym	packages/core/codegen-core/src/node-server/server-runtime-check.ts	outputDirectoryMissing	function	private	2	
+sym	packages/core/codegen-core/src/node-server/server-runtime-check.ts	runtimeMissing	function	private	2	
+sym	packages/core/codegen-core/src/node-server/server-runtime-check.ts	runtimeVerdict	function	private	2	The same version serves; otherwise both are release versions of one `major.minor` and the runtime's patch is at or above the generator's.
+sym	packages/core/codegen-core/src/node-server/server-runtime-check.ts	serverRuntimeRefusals	function	export		The refusals of the runtime installed for `outputDirectory`; none when it serves the generator's code.
+file	packages/core/codegen-core/src/node-server/server-types.ts	
+sym	packages/core/codegen-core/src/node-server/server-types.ts	HANDLERS_MODULE	constant	export		The module name of an api's handler interfaces.
+sym	packages/core/codegen-core/src/node-server/server-types.ts	HANDLER_INPUTS_EXPORT	constant	private		
+sym	packages/core/codegen-core/src/node-server/server-types.ts	HOOKS_PACKAGE	constant	private		
+sym	packages/core/codegen-core/src/node-server/server-types.ts	HandlerParameters	alias	export		What a handler method takes: its input alone, or its input then the arguments the app's param decorators give (NestJS), which a method co...
+sym	packages/core/codegen-core/src/node-server/server-types.ts	OPERATION_ACCESS_EXPORT	constant	private		
+sym	packages/core/codegen-core/src/node-server/server-types.ts	RequirementParams	interface	private		
+sym	packages/core/codegen-core/src/node-server/server-types.ts	TypeImports	class	private		
+sym	packages/core/codegen-core/src/node-server/server-types.ts	TypeImports.constructor	method	public		
+sym	packages/core/codegen-core/src/node-server/server-types.ts	TypeImports.lines	method	public		
+sym	packages/core/codegen-core/src/node-server/server-types.ts	TypeImports.reference	method	public		
+sym	packages/core/codegen-core/src/node-server/server-types.ts	WORD	constant	private		
+sym	packages/core/codegen-core/src/node-server/server-types.ts	denialTypes	function	private	2	A code's denial type: the code with its params as an operation's errors type declares them.
+sym	packages/core/codegen-core/src/node-server/server-types.ts	handlerAccessType	function	private	2	What the operation's handler reads of its caller: the principal unless the route is public (null for an anonymous caller on an optional-a...
+sym	packages/core/codegen-core/src/node-server/server-types.ts	handlerInterfaceName	function	export		The handler interface of an operation: a resource's operations share one, one without a resource joins its surface's.
+sym	packages/core/codegen-core/src/node-server/server-types.ts	handlersSource	function	export		The handlers module: one interface per resource, each method taking the operation's input with the caller's read-only `principal` and `sc...
+sym	packages/core/codegen-core/src/node-server/server-types.ts	hookTypesSource	function	export		The hooks module: the hook types of each identity, right, rule and scope, and the registration object.
+sym	packages/core/codegen-core/src/node-server/server-types.ts	importLine	function	private	4	An import of the names the body uses, so a strict consumer's `noUnusedLocals` finds none unused.
+sym	packages/core/codegen-core/src/node-server/server-types.ts	operationIdentifier	function	export		The name of an operation's method, decorator and handler member (ADR 0007 `operation` role).
+sym	packages/core/codegen-core/src/node-server/server-types.ts	principalType	function	private	3	
+sym	packages/core/codegen-core/src/node-server/server-types.ts	requirementNames	function	private	2	Each right and rule an operation asks, with its denial codes, the operations that ask it and its params schema.
+sym	packages/core/codegen-core/src/node-server/server-types.ts	requirementParamsType	function	private	2	The params type of a right or rule: the input type of its params schema, which types the values a use site declares.
+sym	packages/core/codegen-core/src/node-server/server-types.ts	unauthenticatedCodes	function	private	2	
+file	packages/core/codegen-core/src/node-server/success-envelope.ts	
+sym	packages/core/codegen-core/src/node-server/success-envelope.ts	API_LOCATION	constant	private		
+sym	packages/core/codegen-core/src/node-server/success-envelope.ts	ITEMS_SLOT	constant	private		
+sym	packages/core/codegen-core/src/node-server/success-envelope.ts	PAYLOAD_SLOT	constant	private		
+sym	packages/core/codegen-core/src/node-server/success-envelope.ts	RENDERED_ENVELOPE_SLOTS	constant	private		The slots an item, list or table envelope may write that the boundary fills; `$meta` is the format's, empty while format meta members are...
+sym	packages/core/codegen-core/src/node-server/success-envelope.ts	envelopeOf	function	private	2	
+sym	packages/core/codegen-core/src/node-server/success-envelope.ts	pageItemsPath	function	private	2	
+sym	packages/core/codegen-core/src/node-server/success-envelope.ts	shapeOf	function	private	2	
+sym	packages/core/codegen-core/src/node-server/success-envelope.ts	successEnvelope	function	export		The response entry members of a body's envelope: the template, undefined when bare, and the payload's path.
+file	packages/core/codegen-core/src/node-server/test-support.ts	The test support the Node server targets share: the generated reference project, live requests to a test app and the access forms 1.0 ref...
+file	packages/core/codegen-core/src/node-server/types-links.test-support.ts	
+sym	packages/core/codegen-core/src/node-server/types-links.test-support.ts	typesLinks	function	export		The links of a client target generated beside a types target whose operations export Input, Output and Errors.
+file	packages/core/codegen-core/src/node-server/unknown-keys-refused.test-support.ts	
+sym	packages/core/codegen-core/src/node-server/unknown-keys-refused.test-support.ts	AGREEMENT_IR	constant	private		
+sym	packages/core/codegen-core/src/node-server/unknown-keys-refused.test-support.ts	describeUnknownKeysRefusals	function	export		Registers the refusal test of the unknown keys policies for one validators target.

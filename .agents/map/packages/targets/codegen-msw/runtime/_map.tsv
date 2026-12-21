@@ -1,0 +1,39 @@
+dir	packages/targets/codegen-msw/runtime		
+file	packages/targets/codegen-msw/runtime/mock-runtime.ts	The runtime the generated MSW handlers call, copied beside them as is: it writes a typed answer the way the api's server would put it on ...
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	CACHE_CONTROL_HEADER	constant	private		
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	CONTENT_TYPE_HEADER	constant	private		
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	ErrorAttachment	interface	private		What one operation adds to a code it answers: the retry header it derives from the code's params.
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	ErrorWriting	interface	export		How one error code is written in one format, the same on every operation that answers it.
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	ErrorWritings	alias	export		The error writings of an api, by format id, then by code.
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	FactSource	alias	private		
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	LINK_HEADER	constant	private		
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	MILLISECONDS_PER_SECOND	constant	private		
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	MissingMockReply	class	export		Thrown by a default handler whose operation has no example: MSW answers it as a 500 carrying this message.
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	MissingMockReply.constructor	method	public		
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	MockAnswer	alias	export		What a resolver answers: a declared success (`status`, `body`) or a declared error (`status`, `code`, `params`).
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	MockConfig	interface	export		Where the mocked api lives: the `baseUrl` the app gives its client.
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	MockErrorArguments	alias	export		The arguments of `error`: a declared error code and its params, when the code declares any.
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	MockMethod	alias	private		
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	MockPlan	interface	export		What the generator tells the runtime about one operation.
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	MockReplyInit	interface	export		Headers a test adds to one answer, such as an `ETag` or the replay header of an idempotent write.
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	MockRequest	interface	export		
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	MockResolver	alias	export		
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	MockSuccessArguments	alias	export		The arguments of `reply`: a declared success status and the body its handler returns.
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	NO_STORE	constant	private		
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	OperationMocks	interface	export		The handlers of one operation; pass one to `server.use` or `worker.use` to override the default in a test.
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	OperationMocks.error	method	public	4	
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	OperationMocks.reply	method	public	2	
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	OperationMocks.resolve	method	public		
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	SECONDS_UNIT	constant	private		
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	SuccessWriting	alias	private		
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	answerResponse	function	private	2	
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	errorResponse	function	private	3	
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	isRecord	function	private	7	
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	jsonResponse	function	private	4	The body as JSON under the media type the headers already carry (`application/problem+json` for an error).
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	operationMocks	function	export		
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	pageResponse	function	private	2	
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	placedAt	function	private	3	The value at a member path of an otherwise empty body; `[]` is the value itself.
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	queryReference	function	private	2	The page link a server writes for a cursor: the request's own query with the cursor replaced, as a query-only reference the client resolv...
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	successResponse	function	private	4	
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	textRecord	function	private	2	
+sym	packages/targets/codegen-msw/runtime/mock-runtime.ts	withMemberAt	function	private	2	

@@ -1,0 +1,75 @@
+dir	scripts/consumers/targets/ninja/app		
+file	scripts/consumers/targets/ninja/app/api.py	The consumer's NinjaAPI: the `tasks` api bound with the shared handlers, the hook doubles and Ninja's own bearer
+sym	scripts/consumers/targets/ninja/app/api.py	CHANNEL_SCOPE	variable	public		
+sym	scripts/consumers/targets/ninja/app/api.py	DECIDED_NAMES	variable	public		Every right and rule the tasks api's operations ask a decider for.
+sym	scripts/consumers/targets/ninja/app/api.py	DEVICE_IDENTITY	variable	public		
+sym	scripts/consumers/targets/ninja/app/api.py	IDENTITY_ACCESS	variable	public		
+sym	scripts/consumers/targets/ninja/app/api.py	MISSING_DECIDER_RIGHT	variable	public		The right the `missing-decider` boot variant leaves without a decider, as the suite's case names it.
+sym	scripts/consumers/targets/ninja/app/api.py	PUBLIC_ORIGIN	variable	public		The origin the tasksAbsoluteUrls api writes its absolute URLs from, never the request's Host.
+sym	scripts/consumers/targets/ninja/app/api.py	SERVICE_IDENTITY	variable	public		
+sym	scripts/consumers/targets/ninja/app/api.py	STRIPE_IDENTITY	variable	public		
+sym	scripts/consumers/targets/ninja/app/api.py	USER_IDENTITY	variable	public		
+sym	scripts/consumers/targets/ninja/app/api.py	_bind_security_apis	function	protected	2	The apis of the security cases: service writes, a device identity, optional auth and absolute URLs.
+sym	scripts/consumers/targets/ninja/app/api.py	_deciders	function	protected		
+sym	scripts/consumers/targets/ninja/app/api.py	_handler_factories	function	protected		
+sym	scripts/consumers/targets/ninja/app/api.py	_refuse_everyone	function	protected		
+sym	scripts/consumers/targets/ninja/app/api.py	_scope_resolvers	function	protected		
+sym	scripts/consumers/targets/ninja/app/api.py	api	variable	public	20	
+sym	scripts/consumers/targets/ninja/app/api.py	create_api	function	public		
+file	scripts/consumers/targets/ninja/app/asgi.py	The Django Ninja consumer as an ASGI app, as uvicorn serves it; building it runs the boot check.
+sym	scripts/consumers/targets/ninja/app/asgi.py	application	variable	public		
+file	scripts/consumers/targets/ninja/app/auth.py	The consumer's own Ninja authentication of the `identity` access kind, which `bind_tasks(access=...)` names: it signs
+sym	scripts/consumers/targets/ninja/app/auth.py	AnonymousCaller	class	public		A request without a known bearer token; truthy, so Ninja lets it through to the `user` hook.
+sym	scripts/consumers/targets/ninja/app/auth.py	_BEARER_PREFIX	variable	protected		
+sym	scripts/consumers/targets/ninja/app/auth.py	suite_token_auth	function	public		
+file	scripts/consumers/targets/ninja/app/handler_factories.py	The handler factories the `bind_*()` functions take: each builds the shared handlers of
+sym	scripts/consumers/targets/ninja/app/handler_factories.py	SyncDraftsHandlers	class	public		
+sym	scripts/consumers/targets/ninja/app/handler_factories.py	channels_handlers	function	public		
+sym	scripts/consumers/targets/ninja/app/handler_factories.py	devices_handlers	function	public		
+sym	scripts/consumers/targets/ninja/app/handler_factories.py	drafts_handlers	function	public		
+sym	scripts/consumers/targets/ninja/app/handler_factories.py	hooks_handlers	function	public		
+sym	scripts/consumers/targets/ninja/app/handler_factories.py	input_rules_handlers	function	public		
+sym	scripts/consumers/targets/ninja/app/handler_factories.py	internal_handlers	function	public		
+sym	scripts/consumers/targets/ninja/app/handler_factories.py	internal_writes_handlers	function	public		
+sym	scripts/consumers/targets/ninja/app/handler_factories.py	notes_handlers	function	public		
+sym	scripts/consumers/targets/ninja/app/handler_factories.py	preferences_handlers	function	public		
+sym	scripts/consumers/targets/ninja/app/handler_factories.py	responses_handlers	function	public	5	
+sym	scripts/consumers/targets/ninja/app/handler_factories.py	responses_memos_handlers	function	public		
+sym	scripts/consumers/targets/ninja/app/handler_factories.py	responses_notes_handlers	function	public		
+sym	scripts/consumers/targets/ninja/app/handler_factories.py	tasks_handlers	function	public		
+sym	scripts/consumers/targets/ninja/app/handler_factories.py	welcome_handlers	function	public		
+file	scripts/consumers/targets/ninja/app/health_handler_factories.py	The factory of the `tasks` api's `health` handlers, in a module of its own: the app built with `health` filtered out
+sym	scripts/consumers/targets/ninja/app/health_handler_factories.py	app_handlers	function	public		
+file	scripts/consumers/targets/ninja/app/hooks.py	The hook factories the `bind_*()` functions take: each builds its shared hook double per request,
+sym	scripts/consumers/targets/ninja/app/hooks.py	_IDEMPOTENCY_STORE_FILE	variable	protected		
+sym	scripts/consumers/targets/ninja/app/hooks.py	channel_resolver	function	public		
+sym	scripts/consumers/targets/ninja/app/hooks.py	device_hook	function	public		
+sym	scripts/consumers/targets/ninja/app/hooks.py	idempotency_store	function	public		
+sym	scripts/consumers/targets/ninja/app/hooks.py	input_rules_user_hook	function	public		
+sym	scripts/consumers/targets/ninja/app/hooks.py	optional_user_hook	function	public		The `user` hook of the optional-auth api: Ninja refuses an `auth=` on its routes, which declare no 401, so the
+sym	scripts/consumers/targets/ninja/app/hooks.py	overridden_right_decider	function	public		
+sym	scripts/consumers/targets/ninja/app/hooks.py	service_decider	function	public		
+sym	scripts/consumers/targets/ninja/app/hooks.py	service_hook	function	public		
+sym	scripts/consumers/targets/ninja/app/hooks.py	stripe_hook	function	public		
+sym	scripts/consumers/targets/ninja/app/hooks.py	tasks_decider	function	public		
+sym	scripts/consumers/targets/ninja/app/hooks.py	unexpected_errors	function	public		
+sym	scripts/consumers/targets/ninja/app/hooks.py	user_hook	function	public		
+file	scripts/consumers/targets/ninja/app/settings.py	The Django settings of the Django Ninja consumer: the `tasks` and `tasksService` apis' boundaries first in
+sym	scripts/consumers/targets/ninja/app/settings.py	ALLOWED_HOSTS	variable	public		
+sym	scripts/consumers/targets/ninja/app/settings.py	APP_DIRECTORY	variable	public		
+sym	scripts/consumers/targets/ninja/app/settings.py	CONTROL_STATE_FILE	variable	public		
+sym	scripts/consumers/targets/ninja/app/settings.py	CREDENTIALS_FILE	variable	public		
+sym	scripts/consumers/targets/ninja/app/settings.py	DATABASES	variable	public		
+sym	scripts/consumers/targets/ninja/app/settings.py	DEBUG	variable	public		
+sym	scripts/consumers/targets/ninja/app/settings.py	FORGED_HOST	variable	public		The absolute-URLs case's forged Host is accepted, so the case proves the boundary writes its links from the public origin, never from a H...
+sym	scripts/consumers/targets/ninja/app/settings.py	INSTALLED_APPS	variable	public		
+sym	scripts/consumers/targets/ninja/app/settings.py	MIDDLEWARE	variable	public	2	
+sym	scripts/consumers/targets/ninja/app/settings.py	ROOT_URLCONF	variable	public		
+sym	scripts/consumers/targets/ninja/app/settings.py	SECRET_KEY	variable	public		A throwaway key: the consumer signs nothing and keeps no session.
+sym	scripts/consumers/targets/ninja/app/settings.py	USE_TZ	variable	public		
+file	scripts/consumers/targets/ninja/app/urls.py	The root URLconf of the Django Ninja consumer: the NinjaAPI that serves the `tasks` and `tasksService` apis, the
+sym	scripts/consumers/targets/ninja/app/urls.py	UNLISTED_PATH	variable	public		
+sym	scripts/consumers/targets/ninja/app/urls.py	_unlisted	function	protected		
+sym	scripts/consumers/targets/ninja/app/urls.py	urlpatterns	variable	public		
+file	scripts/consumers/targets/ninja/app/wsgi.py	The Django Ninja consumer as a WSGI app, as gunicorn serves it; building it runs the boot check.
+sym	scripts/consumers/targets/ninja/app/wsgi.py	application	variable	public		

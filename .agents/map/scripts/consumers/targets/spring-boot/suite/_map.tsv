@@ -1,0 +1,22 @@
+dir	scripts/consumers/targets/spring-boot/suite		
+file	scripts/consumers/targets/spring-boot/suite/http-suite.suite.ts	Runs the shared http suite's `default`, `hand-written`, `boot`, `pack:spring` and `pack:laravel` profiles against the Spring Boot consume...
+sym	scripts/consumers/targets/spring-boot/suite/http-suite.suite.ts	BOOT_TIMEOUT_MS	constant	private		
+sym	scripts/consumers/targets/spring-boot/suite/http-suite.suite.ts	GOLDEN_DIRECTORY	constant	private		
+sym	scripts/consumers/targets/spring-boot/suite/http-suite.suite.ts	LIST_TASKS_PATH	constant	private		
+sym	scripts/consumers/targets/spring-boot/suite/http-suite.suite.ts	SUITE_TIMEOUT_MS	constant	private		
+sym	scripts/consumers/targets/spring-boot/suite/http-suite.suite.ts	TARGET	constant	private		
+sym	scripts/consumers/targets/spring-boot/suite/http-suite.suite.ts	bootJarOf	constant	private		
+sym	scripts/consumers/targets/spring-boot/suite/http-suite.suite.ts	credentials	constant	private		
+sym	scripts/consumers/targets/spring-boot/suite/http-suite.suite.ts	describeHttpProfile	function	private		
+sym	scripts/consumers/targets/spring-boot/suite/http-suite.suite.ts	describePackProfile	function	private		A pack jar serves the reference contract with the pack applied; its profile reads the default cases through the pack's format and paging ...
+sym	scripts/consumers/targets/spring-boot/suite/http-suite.suite.ts	jar	constant	private		
+sym	scripts/consumers/targets/spring-boot/suite/http-suite.suite.ts	packGoldenIr	function	private		
+sym	scripts/consumers/targets/spring-boot/suite/http-suite.suite.ts	packJar	constant	private		
+sym	scripts/consumers/targets/spring-boot/suite/http-suite.suite.ts	packLaravelJar	constant	private		
+sym	scripts/consumers/targets/spring-boot/suite/http-suite.suite.ts	readCredentials	function	private	2	
+sym	scripts/consumers/targets/spring-boot/suite/http-suite.suite.ts	reportDirectory	constant	private		
+sym	scripts/consumers/targets/spring-boot/suite/http-suite.suite.ts	requiredEnvironment	function	private	8	
+sym	scripts/consumers/targets/spring-boot/suite/http-suite.suite.ts	runBootProfile	function	private		A variant built from another app config boots that config's jar (`boot-apps.ts`); the other cases boot the first.
+file	scripts/consumers/targets/spring-boot/suite/spring-app.ts	Starts the consumer's jar with `java -jar` on a free port and waits until its control routes answer, so the http suite runs against the a...
+sym	scripts/consumers/targets/spring-boot/suite/spring-app.ts	startSpringApp	function	export		Starts [jar]; [properties] are Spring properties passed as `--name=value` arguments.
+file	scripts/consumers/targets/spring-boot/suite/vitest.config.ts	Runs the http suite against the Spring Boot consumer's jars; never part of the repository's own test run.

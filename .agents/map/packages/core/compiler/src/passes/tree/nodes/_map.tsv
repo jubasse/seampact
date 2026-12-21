@@ -1,0 +1,547 @@
+dir	packages/core/compiler/src/passes/tree/nodes		The tree.nodes half (ADR 0006): the api tree, conventions...
+file	packages/core/compiler/src/passes/tree/nodes/api.ts	
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	API_KINDS	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	API_ROLES	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	COMPAT_POLICIES	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	DEFAULT_API_KIND	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	DEFAULT_COMPAT	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	DEFAULT_INTERNAL	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	DEFAULT_MATURITY	constant	private		The grammar gives `api.maturity` no default and the IR needs one: an api that states none promises the least.
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	DEFAULT_VERSIONED_PREFIX	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	INTERNAL_POLICIES	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	LITERAL_VERSION_SEGMENT	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	NAME_ROLE	constant	private		Names of the api and its surfaces take the role the after-tree fixture writes.
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	PATH_VERSION_MODES	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	PLACEHOLDER	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	PrefixSite	interface	private		
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	SurfaceEntry	interface	private		
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	TreeNodesSurfacePrefixes	alias	export		The resolved prefix of each surface, by surface name.
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	VERSION_PLACEHOLDER	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	callerOf	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	checkPrefix	function	private	2	`{version}` under `pathVersion: none`, and a literal version segment under `prefix`, are refused (FR-2, SCN-032).
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	checkPrefixPlaceholders	function	private	2	A prefix's only placeholder is `{version}`: no parameter fills any other, so it would reach the client as written.
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	documentsOf	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	leadingSlash	constant	private	4	
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	oneOf	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	pathVersionOf	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	requiredOrigin	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	resolvePrefix	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	surfacesOf	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	textOf	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	treeNodesApi	function	export		Writes `api` to the draft and returns each surface's resolved prefix, which every path starts with.
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	treeNodesDocs	function	export	2	The `summary` and `description` written on a mapping.
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	trimTrailingSlash	constant	private	3	
+sym	packages/core/compiler/src/passes/tree/nodes/api.ts	versionOf	function	private	2	An integer version is the path version; a string one a label, allowed only with every surface unversioned.
+file	packages/core/compiler/src/passes/tree/nodes/collections.ts	
+sym	packages/core/compiler/src/passes/tree/nodes/collections.ts	idPropertyPointer	function	private	2	`idProperty` when written, else the id parameter: its `id` entry, or the schema name `id` writes.
+sym	packages/core/compiler/src/passes/tree/nodes/collections.ts	treeNodesCheckIdProperties	function	export		Reports each collection whose item schema has no property named by its `idProperty` (or id parameter).
+sym	packages/core/compiler/src/passes/tree/nodes/collections.ts	treeNodesReportIdlessCollection	function	export		Reports, once per collection, an operation in the member scope of a collection without `id`.
+file	packages/core/compiler/src/passes/tree/nodes/degradable.ts	
+sym	packages/core/compiler/src/passes/tree/nodes/degradable.ts	DEGRADED_FILL	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/degradable.ts	HEADER_UNSAFE_NAME	constant	private		The header value is a comma-separated list (RFC 9110 section 5.6.1) of the paths as written.
+sym	packages/core/compiler/src/passes/tree/nodes/degradable.ts	NO_PROPERTY	constant	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/degradable.ts	checkPath	function	private	2	The success data a path reaches into; a route with no success body has none to leave out.
+sym	packages/core/compiler/src/passes/tree/nodes/degradable.ts	formatFillsDegraded	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/degradable.ts	nameUnfitForHeader	constant	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/degradable.ts	pathFault	function	private	2	Each segment names a property of the object reached so far, in every variant of a union; the last one must be optional.
+sym	packages/core/compiler/src/passes/tree/nodes/degradable.ts	reportPath	function	private	3	
+sym	packages/core/compiler/src/passes/tree/nodes/degradable.ts	treeNodesDegradable	function	export		The degradable paths of an operation, checked against its success body.
+sym	packages/core/compiler/src/passes/tree/nodes/degradable.ts	variantsFault	function	private	2	
+file	packages/core/compiler/src/passes/tree/nodes/diagnostics.ts	
+sym	packages/core/compiler/src/passes/tree/nodes/diagnostics.ts	TreeNodesDiagnosticOptions	interface	export		
+sym	packages/core/compiler/src/passes/tree/nodes/diagnostics.ts	TreeNodesReportOnce	alias	export		Reports a diagnostic the first time its key is seen in a run of the half, and drops it after that.
+sym	packages/core/compiler/src/passes/tree/nodes/diagnostics.ts	TreeNodesRule	alias	export		The rules tree.nodes reports, without their `seampact/tree/` prefix.
+sym	packages/core/compiler/src/passes/tree/nodes/diagnostics.ts	isDiagnosticOrigin	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/diagnostics.ts	treeNodesError	function	export		
+sym	packages/core/compiler/src/passes/tree/nodes/diagnostics.ts	treeNodesLocate	function	export		The origin a diagnostic is located at: `origin` itself, or `fallback` when `origin` is a core declaration, which no file holds (a core sc...
+sym	packages/core/compiler/src/passes/tree/nodes/diagnostics.ts	treeNodesNodeOrigin	function	export		An origin of the merged raw tree as a diagnostic origin; a tree node's origin is never `core`.
+sym	packages/core/compiler/src/passes/tree/nodes/diagnostics.ts	treeNodesReportOnce	function	export		A setting written above several operations (an inherited `query`, a collection's `id`) is checked once per operation it reaches, and repo...
+sym	packages/core/compiler/src/passes/tree/nodes/diagnostics.ts	treeNodesRuleId	constant	export		
+sym	packages/core/compiler/src/passes/tree/nodes/diagnostics.ts	treeNodesWarning	function	export		
+file	packages/core/compiler/src/passes/tree/nodes/examples.ts	
+sym	packages/core/compiler/src/passes/tree/nodes/examples.ts	ARRAY_SHAPES	constant	private		The shapes whose handler result is an array of the body's item.
+sym	packages/core/compiler/src/passes/tree/nodes/examples.ts	ExampleTargets	interface	private		
+sym	packages/core/compiler/src/passes/tree/nodes/examples.ts	TABLE_SHAPE	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/examples.ts	TableKey	interface	private		A key of a table example: the example's name, the pointer of its entry and the key as written.
+sym	packages/core/compiler/src/passes/tree/nodes/examples.ts	WrittenExample	interface	private		A written example: its name, its pointer, the record written to the draft and its raw value.
+sym	packages/core/compiler/src/passes/tree/nodes/examples.ts	checkExample	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/examples.ts	checkSuccess	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/examples.ts	checkValue	function	private	5	
+sym	packages/core/compiler/src/passes/tree/nodes/examples.ts	exampleOf	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/examples.ts	reportIssue	function	private	3	
+sym	packages/core/compiler/src/passes/tree/nodes/examples.ts	reportKeyIssue	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/examples.ts	reportTarget	function	private	5	
+sym	packages/core/compiler/src/passes/tree/nodes/examples.ts	tableIdUse	function	private	2	A table is keyed by the id of the batch op's collection, read in its text form: the entry of an `id` fields map, or the one property of t...
+sym	packages/core/compiler/src/passes/tree/nodes/examples.ts	treeNodesExamples	function	export		The examples a route writes, each checked where it targets the request or a success status.
+file	packages/core/compiler/src/passes/tree/nodes/field-wire.ts	
+sym	packages/core/compiler/src/passes/tree/nodes/field-wire.ts	plainWire	function	private		The wire of a field without asking the schema service: a file or a JSON text field; undefined otherwise.
+sym	packages/core/compiler/src/passes/tree/nodes/field-wire.ts	treeNodesFieldWire	function	export		The wire form of the form or multipart field at `schemaPointer`, its position in the input schema (`/schemas/<SchemaId>/properties/<name>...
+sym	packages/core/compiler/src/passes/tree/nodes/field-wire.ts	treeNodesFieldWireOf	function	export		The wire of a field, or undefined when the schema service has no query wire for it (an opaque value, a union): the pass reports that fiel...
+sym	packages/core/compiler/src/passes/tree/nodes/field-wire.ts	treeNodesIsFileField	function	export		Whether a use is a file, or a list of files (a multipart field with several files).
+file	packages/core/compiler/src/passes/tree/nodes/fields.ts	
+sym	packages/core/compiler/src/passes/tree/nodes/fields.ts	DEFAULT_KEY	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/fields.ts	OPTIONAL_SUFFIX	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/fields.ts	TEXTLESS_KINDS	constant	private		ADR 0003 section 2: an opaque value and a file never sit in a query, a path parameter or a header, nor do their lists.
+sym	packages/core/compiler/src/passes/tree/nodes/fields.ts	TreeNodesField	interface	export		One field of a fields map.
+sym	packages/core/compiler/src/passes/tree/nodes/fields.ts	TreeNodesFields	interface	export		The fields of a map, and whether every name is known (a schema name that is no object schema is not).
+sym	packages/core/compiler/src/passes/tree/nodes/fields.ts	TreeNodesSite	interface	export		One operation being written, with what its parts read and report through.
+sym	packages/core/compiler/src/passes/tree/nodes/fields.ts	namedSchemaFields	function	private	2	`query: TaskQuery`: the properties of the named object schema, each asked for its wire at its position there.
+sym	packages/core/compiler/src/passes/tree/nodes/fields.ts	treeNodesFieldTravels	function	export		Whether a field may travel in a parameter or a header: an opaque value or a file, or a list of them, has no text form (ADR 0003 section 2).
+sym	packages/core/compiler/src/passes/tree/nodes/fields.ts	treeNodesFields	function	export		The fields of the map written at `pointer`, each schema compiled in `direction`.
+sym	packages/core/compiler/src/passes/tree/nodes/fields.ts	treeNodesInnermost	function	export	2	The innermost item of a list use: a list of files is still a file in an item position.
+file	packages/core/compiler/src/passes/tree/nodes/formats.ts	
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	BARE_ERROR	constant	private		ADR 0006 section 7: the RFC 9457 members of the bare error, its params spread beside them.
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	BARE_ERROR_MEDIA	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	COLLECTION_SLOT	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	DEFAULT_ABSENT	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	DEFAULT_BODY_SLOT	constant	private		A shape left out writes the payload (the page's records for `page`) and no header.
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	FormatReader	class	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	FormatReader.codeRequired	method	public	2	`conventions.errors.requireCode: false` lifts the refusal of an error body that writes no `$code`.
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	FormatReader.constructor	method	public		
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	FormatReader.error	method	public	10	A format without `error` takes the bare one; its `media` defaults to the format's, and it must write `$code`.
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	FormatReader.meta	method	public	6	
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	FormatReader.metaMember	method	public	2	`now`, `traceId` and `degraded` have a core type; `handler` and a principal field take the written `schema`.
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	FormatReader.refuseCodeless	method	public	3	
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	FormatReader.refuseUntypedMeta	method	public	2	
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	FormatReader.schemaType	method	public	2	
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	FormatReader.shape	method	public	5	
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	FormatReader.site	method	public	3	
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	FormatReader.success	method	public	6	
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	HANDLER_FILL	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	IDLESS_SLOTS	constant	private		The slots that hold the record without its id member.
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	ID_SLOTS	constant	private		The slots that read the item's id property (ADR 0002 section 13).
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	IrWriter	alias	private	4	
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	METAFILLS	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	META_TYPES	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	NULL_ABSENT	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	PRINCIPAL_PREFIX	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	PayloadCheck	interface	private		
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	PayloadFault	interface	private		
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	SHAPES	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	ShapeName	alias	private		
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	SlotValue	alias	private		What a slot holds for one response: an object, an id-keyed table, an array, or another value.
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	TREE_NODES_BARE_FORMAT	constant	export		The format every api has: the core one, unless a layer declares its own `bare`.
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	TREE_NODES_BARE_ORIGIN	constant	export		The origin of the core `bare` format (ADR 0004 section 6).
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	TREE_NODES_DEFAULT_MEDIA	constant	export		The success media of a format that writes none, and of the core `bare`.
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	TemplateOwner	interface	private		The format or paging style a template belongs to, as messages name it.
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	WrittenTemplate	interface	private		
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	bareErrorMember	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	checkIdSlots	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	checkItemCollectionSlot	function	private	2	`$collection` in an item names the collection or single the operation belongs to; outside one it has no value.
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	checkMemberNames	function	private	2	A member name written twice in one object would be one member in the document: `$collection` names a member by the resource type the oper...
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	checkMerge	function	private	2	A table's id-keyed payload is an object whose members are ids, so no member clash is checked.
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	checkSlotValues	function	private	2	Walks a template with the element `$item` holds inside `$as`.
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	coreBare	function	private		
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	declaredFormat	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	duplicateMemberName	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	eachElement	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	formatOf	function	private	3	Reads a declared format; undefined when it is refused (reported) or declared nowhere (`format-unknown`).
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	hasProperty	constant	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	isSuccessShape	constant	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	memberNameText	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	metaFill	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	originOfOperation	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	ownOf	constant	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	payloadOf	function	private	2	`$payload` is the item, the id-keyed table, or the records of a list or page.
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	recordOf	constant	private	3	
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	reportPayload	function	private	7	Two success responses of one operation may share a fault: it is reported once.
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	slot	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	slotValue	function	private		The value a slot holds for this response; undefined for an object slot the payload does not set (`$meta`).
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	slotValueOfUse	function	private		
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	textOf	constant	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	treeNodesAbsent	constant	export	2	What a slot with no value writes: `null` when `absent` is written null, else omitted.
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	treeNodesCheckPayloads	function	export		Checks each success response of each operation against the templates its format and paging style write.
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	treeNodesFormats	function	export		Writes `formats`: every declared format, used or not, and `bare`, from the core where no layer declares it.
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	treeNodesNamedTemplates	function	export		The templates of a mapping (`headers`, a style's `meta`), each named as written; undefined when one is refused.
+sym	packages/core/compiler/src/passes/tree/nodes/formats.ts	writtenTemplates	function	private	2	
+file	packages/core/compiler/src/passes/tree/nodes/index.ts	The tree.nodes half (ADR 0006): the api tree, conventions, packs and every tree member but the schemas.
+file	packages/core/compiler/src/passes/tree/nodes/input.ts	
+sym	packages/core/compiler/src/passes/tree/nodes/input.ts	FORM_MEDIA	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/input.ts	FileWalkSchema	interface	private		
+sym	packages/core/compiler/src/passes/tree/nodes/input.ts	FileWalkStep	alias	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/input.ts	FileWalkUse	interface	private		A use to walk, or a schema to walk, each at its path below the use `filesBelow` started from.
+sym	packages/core/compiler/src/passes/tree/nodes/input.ts	InputSite	interface	private		One operation's input, read from its node.
+sym	packages/core/compiler/src/passes/tree/nodes/input.ts	JSON_MEDIA	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/input.ts	MEDIA_OF_INPUT_MEDIA	constant	private		`inputMedia` as written, and the media type it names.
+sym	packages/core/compiler/src/passes/tree/nodes/input.ts	MEDIA_WORD	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/input.ts	MULTIPART_MEDIA	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/input.ts	Media	alias	private		
+sym	packages/core/compiler/src/passes/tree/nodes/input.ts	NestedFile	interface	private		A file reached from an input use, below its top level.
+sym	packages/core/compiler/src/passes/tree/nodes/input.ts	REF_KEY	constant	private		ADR 0003 section 2: a reference to a named schema, written `{ $ref: X }`.
+sym	packages/core/compiler/src/passes/tree/nodes/input.ts	checkFileField	function	private	2	A file field: only in multipart, each file within the route's body limit.
+sym	packages/core/compiler/src/passes/tree/nodes/input.ts	fieldWire	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/input.ts	filesBelow	function	private	3	Every file reached from `use` (a file itself included), through schemas, items, map values, union variants and the schema of a JSON text ...
+sym	packages/core/compiler/src/passes/tree/nodes/input.ts	formFields	function	private	2	The fields of a form or multipart input: each property of its object schema, with its wire.
+sym	packages/core/compiler/src/passes/tree/nodes/input.ts	inputSchemaPointer	function	private	2	Where the input schema sits, which keys the wire of each of its fields: the declared schema it names (a string or `{ $ref: X }`), or the ...
+sym	packages/core/compiler/src/passes/tree/nodes/input.ts	joinPath	constant	private	3	
+sym	packages/core/compiler/src/passes/tree/nodes/input.ts	mediaOf	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/input.ts	mediaWord	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/input.ts	reportNestedFiles	function	private	3	A file reached below the top level of an input: a JSON body carries none, a form or multipart field neither.
+sym	packages/core/compiler/src/passes/tree/nodes/input.ts	schemaSteps	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/input.ts	treeNodesBatchInput	function	export		The ids input of a batch op that writes no input (`batch.read`, ADR 0006 section 5): the schema tree.schemas hoists for it, asked at the ...
+sym	packages/core/compiler/src/passes/tree/nodes/input.ts	treeNodesInput	function	export		The input a route or an op entry declares (`input`), or undefined when it declares none.
+sym	packages/core/compiler/src/passes/tree/nodes/input.ts	useSteps	function	private	2	
+file	packages/core/compiler/src/passes/tree/nodes/lifecycle.ts	
+sym	packages/core/compiler/src/passes/tree/nodes/lifecycle.ts	BATCH_BUDGET	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/lifecycle.ts	EXTENSION_KEY	constant	private		`x-<prefix>-<key>` (ADR 0002 section 12): the prefix holds no dash, so the key is everything after it.
+sym	packages/core/compiler/src/passes/tree/nodes/lifecycle.ts	SERVICE_API	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/lifecycle.ts	STATED	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/lifecycle.ts	treeNodesBudgetMs	function	export		`budget` in milliseconds: the nearest, else `conventions.batch.budget` for a batch.
+sym	packages/core/compiler/src/passes/tree/nodes/lifecycle.ts	treeNodesDeprecated	function	export		The nearest `deprecated` whose dates hold; its successor is checked once every operation is written.
+file	packages/core/compiler/src/passes/tree/nodes/limits.ts	
+sym	packages/core/compiler/src/passes/tree/nodes/limits.ts	BYTES_PER_MIB	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/limits.ts	LARGEST_CHECKED_MIB	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/limits.ts	LIMIT_CONVENTIONS	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/limits.ts	TreeNodesBodyLimit	interface	export		A route's body limit in bytes, and where it is written.
+sym	packages/core/compiler/src/passes/tree/nodes/limits.ts	TreeNodesBodyLimitContext	alias	export		What the body limit resolver reads of a pass context: the inherited settings and the conventions.
+sym	packages/core/compiler/src/passes/tree/nodes/limits.ts	checkLimit	function	private	3	
+sym	packages/core/compiler/src/passes/tree/nodes/limits.ts	parsedBodyLimit	function	private	3	
+sym	packages/core/compiler/src/passes/tree/nodes/limits.ts	treeNodesBodyLimit	function	export		The body limit of an operation node: the nearest `bodyLimit` of the tree, else the convention (`batch.bodyLimit` for a batch).
+sym	packages/core/compiler/src/passes/tree/nodes/limits.ts	treeNodesCheckBodyLimits	function	export	2	Reports every written body limit that does not parse as a size.
+file	packages/core/compiler/src/passes/tree/nodes/names.ts	
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	BARE_ID_PARAM	constant	private		An id parameter with no noun in it.
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	BATCH_SUFFIX	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	BATCH_VERB	constant	private		ADR 0002 section 6: the batch op reads as `get` + plural + `Batch` (`getTasksBatch`).
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	ID_SUFFIX	constant	private		The id parameter suffix the singular drops (`taskId` gives `task`).
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	IdOrder	alias	private		
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	OP_SHORTHANDS	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	PLURAL_OPS	constant	private		The ops whose noun is the plural; the others take the singular.
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	ROLE_OPERATION	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	TREE_NODES_BATCH_OP	constant	export		
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	TREE_NODES_DELETE_OP	constant	export		
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	TREE_NODES_LIST_OP	constant	export		
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	TreeNodesOperationName	interface	export		The id and the name of one operation.
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	TreeNodesRawSchemas	alias	export		The declared schemas of the merged raw tree (`raw.merged.schemas`), which a fields map may name.
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	Words	interface	private		
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	declaresId	constant	private		Whether a collection writes `id`, as a fields map or a schema name.
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	idCase	function	private		
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	idOrder	function	private		
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	named	function	private	5	The authoring grammar spells node names and operation ids with a leading letter, so each gives a segment.
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	opWords	function	private	2	An op reading several records: the single's name, or the collection's plural (`getTasksBatch` for a batch).
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	routeWords	function	private	2	A route off the member scope: the single's name, the collection's plural, or none under a surface root.
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	singularWords	function	private		The singular of a collection: `singular`, else the id parameter without its `Id` suffix, else the whole parameter; undefined when it decl...
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	treeNodesIdParam	function	export		The id parameter of a collection: the one key of its `id` fields map, or the one property of the schema it names (ADR 0002 section 4: `id...
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	treeNodesIdlessCollection	function	export		The nearest collection without `id` whose member scope holds the operation node: its member path has no id parameter (ADR 0002 section 6)...
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	treeNodesIsOperation	constant	export		Whether a tree node is an operation: a route, a relay route or an `ops` entry.
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	treeNodesOpOwner	function	export		The collection or single an op entry belongs to: an op's parent is its scope, or the single it is written on.
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	treeNodesOpShorthand	function	export		The shorthand of an `ops` entry; undefined for any other node.
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	treeNodesOperationName	function	export		The id and name of one operation node; undefined when its noun is the singular of a collection that declares neither `singular` nor `id` ...
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	treeNodesOperationNames	function	export		The id and the name of every operation of the api, keyed by the JSON Pointer of its node in the merged raw tree: the route, the relay rou...
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	treeNodesSingularIsBareId	function	export		Whether the singular of a collection is the bare id parameter `id`, which reads `getId` in an operation id.
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	treeNodesSingularOwner	function	export		The collection whose singular names an operation node: the collection of a member-scope route or of an op that reads one record.
+sym	packages/core/compiler/src/passes/tree/nodes/names.ts	wordsOf	function	private		The verb and noun words of an operation node, before the order is applied; undefined when the noun is the singular of a collection that g...
+file	packages/core/compiler/src/passes/tree/nodes/operations.ts	
+sym	packages/core/compiler/src/passes/tree/nodes/operations.ts	HTTP_METHODS	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/operations.ts	OPS_NEEDING_INPUT	constant	private		ADR 0002 section 6: the item schema holds fields a client never sends, so these ops have no default input.
+sym	packages/core/compiler/src/passes/tree/nodes/operations.ts	Route	interface	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/operations.ts	SAFE_METHOD	constant	private		ADR 0002 section 6: a get is safe, and so is a batch, a read sent as POST.
+sym	packages/core/compiler/src/passes/tree/nodes/operations.ts	Written	interface	private		An operation written to the draft, with the node it came from, its name and its route when it has one.
+sym	packages/core/compiler/src/passes/tree/nodes/operations.ts	checkSuccessors	function	private	2	A successor names an operation of this api whose path params it can fill, known once every operation is written.
+sym	packages/core/compiler/src/passes/tree/nodes/operations.ts	isHttpMethod	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/operations.ts	lifecycleOf	function	private	3	The lifecycle members (ADR 0002 section 10), docs and extensions, on every operation, a relay route's too.
+sym	packages/core/compiler/src/passes/tree/nodes/operations.ts	memberIdFailed	function	private	2	A member route under a collection whose `id` gives no parameter has no placeholder in its path; the `id` is already refused, so comparing...
+sym	packages/core/compiler/src/passes/tree/nodes/operations.ts	methodOf	function	private	2	The method a route writes, an op's own or `conventions.ops.<op>.method`.
+sym	packages/core/compiler/src/passes/tree/nodes/operations.ts	operationOf	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/operations.ts	relayOperationOf	function	private	2	A relay route's method, path, params, input and shape are copied from the operation it relays; a refused target leaves it with empty para...
+sym	packages/core/compiler/src/passes/tree/nodes/operations.ts	reportClash	function	private	3	
+sym	packages/core/compiler/src/passes/tree/nodes/operations.ts	reportClashes	function	private	2	ADR 0002 section 6 and ADR 0007 section 2: ids are unique across the api, and two operations whose names give equal segments would collid...
+sym	packages/core/compiler/src/passes/tree/nodes/operations.ts	reportGetInput	function	private	2	A get carries no body (grammar section 9: a get is a route without a body).
+sym	packages/core/compiler/src/passes/tree/nodes/operations.ts	reportNoInput	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/operations.ts	reportNoSingular	function	private	2	ADR 0002 section 6: the singular comes from `singular` or `id` only.
+sym	packages/core/compiler/src/passes/tree/nodes/operations.ts	reportRouteClashes	function	private	2	ADR 0006 section 3: two operations of one api never share a method and a path, whatever their origin.
+sym	packages/core/compiler/src/passes/tree/nodes/operations.ts	resourceOf	function	private	2	The collection or single an operation belongs to (its nearest one), with the member id parameter when the operation sits on the member sc...
+sym	packages/core/compiler/src/passes/tree/nodes/operations.ts	routeOf	function	private	2	The method and the path, each placeholder compared by position only: `/tasks/{id}` and `/tasks/{taskId}` are one route to a router, `/tas...
+sym	packages/core/compiler/src/passes/tree/nodes/operations.ts	shapeOf	function	private	2	The members a route's own shape gives: format, responses, write semantics, paging, degradable and examples.
+sym	packages/core/compiler/src/passes/tree/nodes/operations.ts	surfaceOf	function	private	3	
+sym	packages/core/compiler/src/passes/tree/nodes/operations.ts	treeNodesOperations	function	export		Writes every operation of the api to the draft, in tree order, and reports the id and name clashes.
+sym	packages/core/compiler/src/passes/tree/nodes/operations.ts	warnBareIdSingular	function	private	2	A collection whose id parameter is `id` and sets no `singular` names its member operations `getId`, `createId`.
+file	packages/core/compiler/src/passes/tree/nodes/paging.ts	
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	ConventionLimit	interface	private		
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	ConventionLimits	interface	private		
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	DEFAULT_OVER_LIMIT	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	DEFAULT_TOKEN	constant	private		ADR 0002 section 14: a changes-since token is opaque unless `token: instant` makes it a date-time.
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	LIMIT_ROLE	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	LimitPair	interface	private		
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	Limits	interface	private		The members of a list's paging the route and the conventions give.
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	NamedStyle	interface	private		The paging style a list uses, as written: its id, its route settings and where it is named.
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	OVER_LIMITS	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	PAGING_STYLE_FIX	constant	private	2	The shape is the api's own: the example is one page-numbers style among many, not a default.
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	RouteLimits	interface	private		
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	SIGNED_DESCENDING_PREFIX	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	SIGNED_LIST_SEPARATOR	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	SIGNED_SORT_STYLE	constant	private		A signed sort list splits its items on `,` and reads a leading `-` as descending (ADR 0002 section 14).
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	SINCE_ROLE	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	SORT_ROLE	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	TOKENS	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	aboveMaxLimit	function	private	3	
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	conventionLimit	function	private	3	
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	conventionLimits	function	private	2	`conventions.paging.defaultLimit` reads `maxLimit` when unwritten, so only a written one counts as a default.
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	declaredStyle	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	limitsOf	function	private	2	ADR 0002 sections 13 and 14: `maxLimit` is required for a style with a `limit` role, `defaultLimit` is the limit of a request that sends ...
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	namedStyle	function	private	2	The style the route names (`cursor`, `{ cursor: { maxLimit } }`, `none`), else the convention's.
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	numberOf	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	overLimitOf	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	refuseOutsideList	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	refuseSortWithoutRole	function	private	3	
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	refuseTakenNames	function	private	2	ADR 0002 section 14: a request name already used by the route's `query` is a compile error naming the style.
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	refuseUnsignableKeys	function	private	2	A key holding the separator or starting with the descending sign could not be read back from a signed list.
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	reportConventionContradiction	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	reportMissingLimit	function	private	3	A limit missing from a style the conventions name is one fault, reported once at `conventions.paging.default`.
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	reportRouteContradiction	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	reportUnknownKey	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	requestRelated	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	requestRoles	constant	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	sortKeysOf	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	sortStyleOf	constant	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	tokenOf	function	private	2	`token` belongs to a style with a `since` role only.
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	treeNodesPaging	function	export		The paging of a list operation, undefined when the list has no style (reported).
+sym	packages/core/compiler/src/passes/tree/nodes/paging.ts	writtenLimits	function	private	2	
+file	packages/core/compiler/src/passes/tree/nodes/pagings.ts	
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	DEFAULT_PAGE_BASE	constant	private		`page` counts from 1 unless `base` says 0.
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	HANDLER_RESULT	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	KEYED_STYLE	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	KEY_PLACEHOLDER	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	PLACEMENTS	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	POSITION_ROLES	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	REQUEST_ROLES	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	ROLE_KINDS	constant	private		The kinds each response role belongs to; a role left out belongs to every kind.
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	SORT_STYLES	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	SPLIT_STYLE	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	SortFault	interface	private		
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	StyleReader	class	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	StyleReader.checkItemsOnce	method	public	2	
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	StyleReader.checkKinds	method	public	2	ADR 0002 section 14: a role used outside its kinds is a compile error naming the style.
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	StyleReader.checkSentOnce	method	public	2	ADR 0002 section 14: two request roles naming one parameter or header could not be told apart.
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	StyleReader.checkSort	method	public	2	`split` names its direction parameter, and only it does; `keyed` holds `{key}` in its name.
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	StyleReader.constructor	method	public		
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	StyleReader.links	method	public	6	Each link is one URL role, written as its slot (`next: $next`).
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	StyleReader.meta	method	public	5	
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	StyleReader.position	method	public	11	Exactly one position role, or the pair `after` and `before`, which is a cursor kind.
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	StyleReader.refuseRequest	method	public	4	
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	StyleReader.report	method	public	7	
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	StyleReader.request	method	public	6	
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	StyleReader.requestRole	method	public	2	
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	StyleReader.response	method	public	13	
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	StyleReader.site	method	public	2	
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	TOTAL_ROLES	constant	private		The roles that make the handler return the total.
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	TREE_NODES_DEFAULT_SORT_STYLE	constant	export		A sort role without `style` sends `sort=-createdAt,title`.
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	URL_ROLES	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	URL_ROLE_RESULTS	constant	private		The URL roles a cursor or since kind builds from a value the handler returns.
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	checkFormats	function	private	2	ADR 0002 section 14: a style adding `meta` needs a format page that writes `$meta`, and the style and the format name no meta member twice.
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	checkMeta	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	formatRelated	function	private	3	
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	handlerResultOf	function	private	2	ADR 0002 section 14: the members the roles use, `total` for a role computed from it, `more` for a page or offset style that needs no tota...
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	refuseReservedStyle	function	private	2	ADR 0002 section 13: `none` names an unpaged list, never a style.
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	sentKey	constant	private	3	Header names are case-insensitive (RFC 9110 section 5.1); query parameter names are not.
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	sortFault	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	styleOf	function	private	2	Reads a declared style; undefined when it is refused (reported) or declared nowhere (`paging-unknown`).
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	treeNodesPagings	function	export		Writes `pagings`: every declared style, used or not, but the reserved `none`.
+sym	packages/core/compiler/src/passes/tree/nodes/pagings.ts	usedRoles	function	private	2	The response roles a style's templates and links write.
+file	packages/core/compiler/src/passes/tree/nodes/params.ts	
+sym	packages/core/compiler/src/passes/tree/nodes/params.ts	PLACE	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/params.ts	PLACEHOLDER	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/params.ts	ParamList	alias	private		
+sym	packages/core/compiler/src/passes/tree/nodes/params.ts	REFUSE	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/params.ts	chainOf	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/params.ts	checkPlaceholders	function	private	2	Every placeholder of the path names a path parameter, once, and every path parameter has its placeholder.
+sym	packages/core/compiler/src/passes/tree/nodes/params.ts	checkQueryNotNamedLikePath	function	private	2	Merged-bag frameworks read a path parameter and a query key of one name as one value, so a query field takes no path parameter's name (a ...
+sym	packages/core/compiler/src/passes/tree/nodes/params.ts	checkTagHeaderNotDeclared	function	private	2	A header-tagged input adds its tag header itself (ADR 0003 section 4), so the route declares it no second time.
+sym	packages/core/compiler/src/passes/tree/nodes/params.ts	inheritedFields	function	private	3	An inherited fields map (`query`, `headers`): each node that writes one, from the root down, kept by `reaches`.
+sym	packages/core/compiler/src/passes/tree/nodes/params.ts	paramOf	function	private	2	A query field carries its query wire and its default; one the service answers no wire for has no query encoding.
+sym	packages/core/compiler/src/passes/tree/nodes/params.ts	paramsOf	function	private	4	Each field once per list (a header name in any case), with a type the service answers, and that may travel there.
+sym	packages/core/compiler/src/passes/tree/nodes/params.ts	pathParamFields	function	private	2	The member id of each collection whose member scope the route sits in, and each node's `pathParams`, from the surface down: the order the...
+sym	packages/core/compiler/src/passes/tree/nodes/params.ts	placeholdersOf	constant	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/params.ts	policyOf	function	private	3	
+sym	packages/core/compiler/src/passes/tree/nodes/params.ts	reportRepeatedPlaceholder	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/params.ts	reportTwice	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/params.ts	reportUndeclaredPlaceholder	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/params.ts	treeNodesParams	function	export		One route's declared parameters.
+sym	packages/core/compiler/src/passes/tree/nodes/params.ts	treeNodesUnknownQuery	function	export		The policy for undeclared query keys: the nearest `unknownQuery`, else `conventions.query.unknownKeys`.
+file	packages/core/compiler/src/passes/tree/nodes/pass.ts	
+sym	packages/core/compiler/src/passes/tree/nodes/pass.ts	treeNodesPass	constant	export		The tree.nodes half (ADR 0006 sections 2 and 3): the api, its conventions, lint, packs and services, every declared wire format and pagin...
+file	packages/core/compiler/src/passes/tree/nodes/paths.ts	
+sym	packages/core/compiler/src/passes/tree/nodes/paths.ts	PATH_CASES	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/paths.ts	PATH_SEGMENT_CHECKS	constant	private		A written path is relative segments the router reads as written: no leading `/`, no empty, `.` or `..` segment, and no `?`, `#` or `%`, w...
+sym	packages/core/compiler/src/passes/tree/nodes/paths.ts	PathCase	alias	private		
+sym	packages/core/compiler/src/passes/tree/nodes/paths.ts	PathSite	interface	private		
+sym	packages/core/compiler/src/passes/tree/nodes/paths.ts	TreeNodesPath	interface	export		An operation's path, the surface prefix it starts with (whose braces are no path parameters), and its parts.
+sym	packages/core/compiler/src/passes/tree/nodes/paths.ts	TreeNodesPathPart	interface	export		The piece of a path one node adds: its text (possibly empty, or several segments) and where it is written.
+sym	packages/core/compiler/src/passes/tree/nodes/paths.ts	opPart	function	private		
+sym	packages/core/compiler/src/passes/tree/nodes/paths.ts	partOf	function	private		
+sym	packages/core/compiler/src/passes/tree/nodes/paths.ts	pathCaseOf	function	private		
+sym	packages/core/compiler/src/passes/tree/nodes/paths.ts	segmentOfName	function	private		
+sym	packages/core/compiler/src/passes/tree/nodes/paths.ts	treeNodesCheckPathParts	function	export		Reports, once where it is written, each written path part a router would not read as relative segments.
+sym	packages/core/compiler/src/passes/tree/nodes/paths.ts	treeNodesPath	function	export		The path of a route or an `ops` entry; a relay route's path is copied from the operation it relays.
+sym	packages/core/compiler/src/passes/tree/nodes/paths.ts	writtenPart	function	private		
+file	packages/core/compiler/src/passes/tree/nodes/raw.ts	
+sym	packages/core/compiler/src/passes/tree/nodes/raw.ts	Json	alias	private		
+sym	packages/core/compiler/src/passes/tree/nodes/raw.ts	TREE_NODES_MATURITIES	constant	export		The maturity levels, least first (ADR 0002 section 5).
+sym	packages/core/compiler/src/passes/tree/nodes/raw.ts	TreeNodesContext	alias	export		The context tree.nodes runs in.
+sym	packages/core/compiler/src/passes/tree/nodes/raw.ts	TreeNodesJson	alias	export		A value of the merged raw tree.
+sym	packages/core/compiler/src/passes/tree/nodes/raw.ts	treeNodesAnsweredUse	function	export		The use the schema service answers at `pointer`.
+sym	packages/core/compiler/src/passes/tree/nodes/raw.ts	treeNodesDraftSchema	function	export		tree.schemas writes every schema a use it answers refers to, so a missing one is an internal error.
+sym	packages/core/compiler/src/passes/tree/nodes/raw.ts	treeNodesIsObject	constant	export		Whether a raw value is a mapping (the seam's shared check).
+sym	packages/core/compiler/src/passes/tree/nodes/raw.ts	treeNodesMember	function	export		A member of a raw mapping, undefined when the value is no mapping or lacks it.
+sym	packages/core/compiler/src/passes/tree/nodes/raw.ts	treeNodesObjectOf	function	export		The object schema a use refers to, else undefined.
+sym	packages/core/compiler/src/passes/tree/nodes/raw.ts	treeNodesOriginAt	function	export		The origin of a raw pointer, else of the nearest pointer above it the raw tree locates (a member left out is located at its owner); nothi...
+sym	packages/core/compiler/src/passes/tree/nodes/raw.ts	treeNodesPointer	constant	export	2	The JSON Pointer of `segments` below `base`, each segment escaped (the seam's shared helper).
+sym	packages/core/compiler/src/passes/tree/nodes/raw.ts	treeNodesSchema	function	export		A schema of the draft's catalogue, read by its id.
+sym	packages/core/compiler/src/passes/tree/nodes/raw.ts	treeNodesSetting	constant	export		A setting written on a tree node.
+sym	packages/core/compiler/src/passes/tree/nodes/raw.ts	treeNodesTagHeader	function	export		The header a union reads its tag from, when the use refers to a header-tagged union.
+sym	packages/core/compiler/src/passes/tree/nodes/raw.ts	treeNodesText	function	export		A setting written on a tree node as text, else undefined.
+sym	packages/core/compiler/src/passes/tree/nodes/raw.ts	treeNodesWrittenConvention	function	export		A convention as written at its own leaf, with its origin; undefined for a core default or one read elsewhere.
+file	packages/core/compiler/src/passes/tree/nodes/relays.ts	
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	COPIED_ELEMENT_DERIVATIONS	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	COPIED_RESPONSE_DERIVATIONS	constant	private		The derivations of tree.nodes that a relay route copies, since it has no `op` to derive them again.
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	ImportedMissing	interface	private		
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	RELAY_DERIVATION	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	RelayDeclarationSite	interface	private	3	
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	RelaySource	interface	private		The public operation of a relay route, with what its copy reads from its api.
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	RelayStamp	interface	private	2	The api a copied element comes from, and the public operation's origin its `derivedFrom` names.
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	RelayTarget	interface	private		The target a relay route names: `relays: <api>.<operationId>`.
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	RelayedFormat	alias	private		
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	RelayedOperation	alias	private		
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	RelayedPagingStyle	alias	private		
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	TREE_NODES_OPERATION_KIND	constant	export		The `kind` of the operations tree.nodes writes and relays.
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	TreeNodesRelayDeclaration	alias	export		A wire format or a paging style a relay route copies, joined to this api's catalogue once both are written.
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	addDeclaration	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	checkRouteName	function	private	2	The route name is the public operation id unless the route sets `operationId` (grammar section 7).
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	copiedInput	function	private	2	The body input with its media, schema and fields; never `proofs`, `rawBody` or `bodyLimitBytes`, which the relay route derives under its ...
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	copiedPaging	function	private	2	Sort keys carry their key and origin only: their rights are the gateway's, and the paging's relay provenance is the operation's `relays`.
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	copiedParams	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	copiedResponses	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	heldDeclaration	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	importInconsistency	function	private	2	What an imported operation holds that contradicts its own IR, else undefined: a path outside its surface's prefix, a format or a paging s...
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	importedDeclaration	function	private	3	An imported catalogue entry the operation names, checked by the closed-IR guard; undefined when it names none or the catalogue lacks it.
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	importedOperationIndex	function	private	2	The operation of an id, an `httpOperation` first: one of another kind is refused by the closed-IR guard.
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	importedSource	function	private	2	An imported IR may hold a union arm, an open-enum value or a member this compiler does not know: the operation is copied only when none s...
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	isCopied	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	namedUnknowns	constant	private	4	
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	ownEntry	constant	private	4	
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	pathUnderPrefix	function	private		A path is under a prefix at a segment boundary: `/v10/x` is not under `/v1`.
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	pushDeclarations	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	relayPath	function	private	2	The public path after its surface's prefix, appended to this surface's prefix.
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	relaySource	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	relayTarget	function	private	2	The authoring schema admits `relays` as `<api>.<operationId>` only.
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	relayedSource	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	relaysOrigin	function	private	4	
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	reportDifferentDeclaration	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	reportNoOperation	function	private	3	
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	reportTarget	function	private	5	
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	sameDeclaration	function	private	2	Two declarations are one when they differ by their origin only: a shared file read by both apis.
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	stamped	function	private	2	A copied element: its origin in the other api, and `derivedFrom: relay.route` from the public operation.
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	treeNodesJoinRelayDeclarations	function	export		Joins each copied format and paging style to this api's catalogue: absent, it is added; present, it is the same.
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	treeNodesRelayOrigin	function	export	4	An element copied from another api carries that api; an element that api copied in turn keeps its own, and a core declaration, which no a...
+sym	packages/core/compiler/src/passes/tree/nodes/relays.ts	treeNodesRelayShape	function	export		The members of a relay route copied from the public operation: method, safety, path, params, input, success responses, paging, concurrenc...
+file	packages/core/compiler/src/passes/tree/nodes/responses.ts	
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	BATCH_DERIVATION	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	BYPASSING_SHAPES	constant	private		ADR 0006 section 5: a download and a redirect bypass the format.
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	DEFAULT_STATUS	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	FORMAT_DERIVATION	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	ITEM_OPS	constant	private		The ops whose default response is the owner's `item`.
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	NO_CONTENT	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	Op	alias	private		
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	REDIRECT_STATUSES	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	RESPONSES_INSTEAD_OF	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	TREE_NODES_PAGING_NONE	constant	export		`paging: none`: a list served whole.
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	batchTable	function	private	2	ADR 0002 section 6 and ADR 0006 section 5 (`batch.read`): the id-keyed table of the owner's items.
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	bodyResponse	function	private	4	A response whose body is written at `<owner>/<member>` (`output` or `item`).
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	checkNoContentBody	function	private	2	204 No Content carries no body (RFC 9110 section 15.3.5).
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	checkResponsesAlone	function	private	2	ADR 0002 section 7: `responses` is written instead of `output` (and of a list's `item`), never beside them.
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	declaredResponses	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	docsOf	function	private	2	The docs written on a response entry, absent when it writes none.
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	emptyResponse	function	private	3	
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	formatOriginOf	function	private	2	A declared format's origin, else the core `bare`'s; a format declared nowhere is refused where it is named.
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	listShape	constant	private	3	
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	mediaOf	function	private		A format's success media: as its declaration writes it, else JSON, which the core `bare` format uses.
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	opResponses	function	private	2	The `ops` table's default response: the op's own `item`, else the owner's, for list, get, create and update; no body for delete.
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	opStatus	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	outputStatus	function	private	2	`output` takes the op's status, or 200; a delete with a body answers 200 (SCN-040).
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	reportHeaderTwice	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	reportNoItem	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	reportRedirectBody	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	responseHeaders	function	private	2	Each header name once, in any case (RFC 9110 section 5.1).
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	treeNodesFormat	function	export		The wire format of an operation: the nearest `format`, else `conventions.format`.
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	treeNodesIsList	function	export		Whether a route is a list: the list op, or a route that sets `item` instead of `output` (ADR 0002 section 10).
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	treeNodesResponses	function	export		The responses a route declares, sorted by status.
+sym	packages/core/compiler/src/passes/tree/nodes/responses.ts	writtenResponse	function	private	2	One entry of `responses`: its body, headers and docs; a redirect status with no body.
+file	packages/core/compiler/src/passes/tree/nodes/settings.ts	
+sym	packages/core/compiler/src/passes/tree/nodes/settings.ts	ALLOWING_CATALOGUES	constant	private		The catalogues whose entries take `lint.allow` (ADR 0002 section 12); an allow there holds for the entry only.
+sym	packages/core/compiler/src/passes/tree/nodes/settings.ts	AddAllows	alias	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/settings.ts	LINT_SEVERITIES	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/settings.ts	NESTED_SCHEMAS	constant	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/settings.ts	NESTED_SCHEMA_LISTS	constant	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/settings.ts	NESTED_SCHEMA_MAPS	constant	private	2	Where a schema holds other schemas: by name, in a list, or one schema.
+sym	packages/core/compiler/src/passes/tree/nodes/settings.ts	NODE_ONLY_RULE	constant	private		An allow of this rule holds for its own node only (ADR 0002 sections 8 and 12).
+sym	packages/core/compiler/src/passes/tree/nodes/settings.ts	PACK_LAYER_PREFIX	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/settings.ts	ROUTE_FIELDS_MAPS	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/settings.ts	ROUTE_SCHEMA_POSITIONS	constant	private		The schema positions of a node (ADR 0002 sections 4 and 7): an inline schema there holds its own allows.
+sym	packages/core/compiler/src/passes/tree/nodes/settings.ts	addFieldsMapAllows	function	private	3	
+sym	packages/core/compiler/src/passes/tree/nodes/settings.ts	addInlineSchemaAllows	function	private	3	A schema name holds no allow of its own; its declaration does.
+sym	packages/core/compiler/src/passes/tree/nodes/settings.ts	addNestedAllows	function	private	3	The allows below a schema: on each property, list item, variant and member, at any depth (ADR 0003).
+sym	packages/core/compiler/src/passes/tree/nodes/settings.ts	addRoutePositionAllows	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/settings.ts	lintAllows	function	private	2	Every `lint.allow`: on a tree node (reaching the nodes below it, except the subtree-exception rule), then on a catalogue entry, on a prop...
+sym	packages/core/compiler/src/passes/tree/nodes/settings.ts	lintRules	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/settings.ts	packsOf	function	private	2	The pack layers in application order (the loader's layer order), each with its manifest's name and version.
+sym	packages/core/compiler/src/passes/tree/nodes/settings.ts	treeNodesApiSettings	function	export		Writes `conventions`, `lint`, `packs` and `services` to the draft.
+sym	packages/core/compiler/src/passes/tree/nodes/settings.ts	writeConventions	function	private	2	Written conventions only, keyed by leaf: a core default, or a default read from another key (`batch.bodyLimit` from `bodyLimit`), is no w...
+sym	packages/core/compiler/src/passes/tree/nodes/settings.ts	writeServices	function	private	2	
+file	packages/core/compiler/src/passes/tree/nodes/templates.ts	
+sym	packages/core/compiler/src/passes/tree/nodes/templates.ts	EACH_SLOTS	constant	private		Inside `$as`, the element of the array slot and what is read from it.
+sym	packages/core/compiler/src/passes/tree/nodes/templates.ts	EVERYWHERE	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/templates.ts	PAGING	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/templates.ts	PLACE_NAMES	constant	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/templates.ts	SLOTS_BY_PLACE	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/templates.ts	SLOT_KINDS	constant	private		What a slot holds (ADR 0002 section 13): `collection` is the only name; `payload` holds the operation's payload and `item` an element of ...
+sym	packages/core/compiler/src/passes/tree/nodes/templates.ts	SUCCESS	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/templates.ts	TREE_NODES_RESPONSE_ROLES	constant	export		The response roles of a paging style (ADR 0002 section 14), each a slot of its templates.
+sym	packages/core/compiler/src/passes/tree/nodes/templates.ts	TreeNodesTemplatePlace	alias	export		Where a template is written, which sets the slots it may use.
+sym	packages/core/compiler/src/passes/tree/nodes/templates.ts	TreeNodesTemplateSite	interface	export		Where a template is read and who it belongs to, for its diagnostics.
+sym	packages/core/compiler/src/passes/tree/nodes/templates.ts	slotsOf	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/templates.ts	treeNodesTemplate	function	export		The template written at `pointer`, undefined when it is refused (each fault reported where it is written).
+file	packages/core/compiler/src/passes/tree/nodes/test-support.ts	
+sym	packages/core/compiler/src/passes/tree/nodes/test-support.ts	FIXTURES	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/test-support.ts	REFERENCE_BATCH_INPUT	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/test-support.ts	REFERENCE_BATCH_OP	constant	private		The fixture service has no row for the batch ids input, the schema tree.schemas hoists at the batch op entry.
+sym	packages/core/compiler/src/passes/tree/nodes/test-support.ts	REFERENCE_CONTRACT	constant	export		The directory of the reference contract.
+sym	packages/core/compiler/src/passes/tree/nodes/test-support.ts	TREE_NODES_CURSOR_PAGING	constant	export		A cursor paging style and the conventions naming it, for an inline contract whose lists are not what its test checks: every list names a ...
+sym	packages/core/compiler/src/passes/tree/nodes/test-support.ts	TREE_NODES_FIXTURES	constant	export		The directory of this lane's fixtures.
+sym	packages/core/compiler/src/passes/tree/nodes/test-support.ts	TREE_NODES_INVALID_EXAMPLE	constant	export		An example value holding this string anywhere fails `checkExample` of the stub service, at that place.
+sym	packages/core/compiler/src/passes/tree/nodes/test-support.ts	TREE_NODES_UNLISTED_USE	constant	export		The use the stub service answers at a pointer it does not list: every written position has a type.
+sym	packages/core/compiler/src/passes/tree/nodes/test-support.ts	TREE_NODES_UNLISTED_WIRE	constant	export		The query wire of a text field, which the stub service answers where it lists neither a use nor a wire.
+sym	packages/core/compiler/src/passes/tree/nodes/test-support.ts	TreeNodesRun	interface	export		
+sym	packages/core/compiler/src/passes/tree/nodes/test-support.ts	TreeNodesRunOptions	interface	export		
+sym	packages/core/compiler/src/passes/tree/nodes/test-support.ts	TreeNodesStubRows	interface	export		The rows of a small schema service: the type use of each pointer, the query wire of each form field.
+sym	packages/core/compiler/src/passes/tree/nodes/test-support.ts	markersIn	function	private	3	
+sym	packages/core/compiler/src/passes/tree/nodes/test-support.ts	treeNodesApiOf	function	export		
+sym	packages/core/compiler/src/passes/tree/nodes/test-support.ts	treeNodesDraftWith	function	export		A new draft holding `schemas`, as tree.schemas would leave it.
+sym	packages/core/compiler/src/passes/tree/nodes/test-support.ts	treeNodesHeaderUnion	function	export		A union of the draft catalogue whose tag is read from the request header `header`.
+sym	packages/core/compiler/src/passes/tree/nodes/test-support.ts	treeNodesLoadDirectory	function	export		A workspace loaded from a directory, its entry `api.yaml` unless named; load diagnostics throw.
+sym	packages/core/compiler/src/passes/tree/nodes/test-support.ts	treeNodesLoadFiles	function	export	2	A one-api workspace from inline files, its entry `api.yaml` (packs beside it); load diagnostics throw.
+sym	packages/core/compiler/src/passes/tree/nodes/test-support.ts	treeNodesLoadInline	function	export		A one-api workspace from an inline api file; load diagnostics throw.
+sym	packages/core/compiler/src/passes/tree/nodes/test-support.ts	treeNodesObjectSchema	function	export		An object schema of the draft catalogue, each property required, declared at `pointer`.
+sym	packages/core/compiler/src/passes/tree/nodes/test-support.ts	treeNodesRelayedTasks	function	export		The derived draft a relay route to `tasks` copies from: the reference `tasks` api after its access pass.
+sym	packages/core/compiler/src/passes/tree/nodes/test-support.ts	treeNodesRun	function	export		Runs tree.nodes on `raw` with the guard on, as the orchestrator does.
+sym	packages/core/compiler/src/passes/tree/nodes/test-support.ts	treeNodesRunAfterSchemas	function	export		Runs the real tree.schemas, then tree.nodes on its draft and service; a tree.schemas diagnostic throws.
+sym	packages/core/compiler/src/passes/tree/nodes/test-support.ts	treeNodesStrictStubService	function	export		A schema service answering the listed pointers only: an unlisted pointer answers no type and no wire, so a test of a new service call pro...
+sym	packages/core/compiler/src/passes/tree/nodes/test-support.ts	treeNodesStubService	function	export		A schema service answering the listed pointers in either direction, and a text field at any other; an example fails where it holds the ma...
+sym	packages/core/compiler/src/passes/tree/nodes/test-support.ts	treeNodesUnansweredAt	function	export		The service answering no type at `pointers`, as no tree.schemas does for a position it accepted.
+sym	packages/core/compiler/src/passes/tree/nodes/test-support.ts	treeNodesWithBatchInput	function	export		The fixture service of the reference contract, also answering its batch ids input.
+file	packages/core/compiler/src/passes/tree/nodes/writes.ts	
+sym	packages/core/compiler/src/passes/tree/nodes/writes.ts	INHERIT	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/writes.ts	OWNER_CALLER	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/writes.ts	VERSIONED_OPS	constant	private		The ops that inherit the resource's concurrency.
+sym	packages/core/compiler/src/passes/tree/nodes/writes.ts	VERSION_SOURCE	constant	private		
+sym	packages/core/compiler/src/passes/tree/nodes/writes.ts	VersionPlace	alias	private		
+sym	packages/core/compiler/src/passes/tree/nodes/writes.ts	VersionSource	interface	private		
+sym	packages/core/compiler/src/passes/tree/nodes/writes.ts	checkDeclaration	function	private	2	ADR 0002 section 6: a caller-owned record has no version.
+sym	packages/core/compiler/src/passes/tree/nodes/writes.ts	checkNotRestated	function	private	2	ADR 0002 section 6: the compiler adds the version parameter, so an input or a parameter declaring it is an error, located at the field th...
+sym	packages/core/compiler/src/passes/tree/nodes/writes.ts	checkOwnerAlone	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/writes.ts	onMemberScope	function	private	2	A collection's member routes take its version; a single's routes are its own members.
+sym	packages/core/compiler/src/passes/tree/nodes/writes.ts	originOf	constant	private	3	
+sym	packages/core/compiler/src/passes/tree/nodes/writes.ts	parseSource	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/writes.ts	reportNothingToInherit	function	private	3	
+sym	packages/core/compiler/src/passes/tree/nodes/writes.ts	resourceNodeOf	function	private		The collection or single an operation writes: the owner of its op, else its nearest one.
+sym	packages/core/compiler/src/passes/tree/nodes/writes.ts	restatingOrigin	function	private	2	
+sym	packages/core/compiler/src/passes/tree/nodes/writes.ts	treeNodesConcurrency	function	export		The version an operation compares: its resource's `concurrency`, for an `update` or `delete` op, and for a member route with `concurrency...
+sym	packages/core/compiler/src/passes/tree/nodes/writes.ts	treeNodesOwner	function	export		`owner: caller`, written on the collection or single the operation belongs to.

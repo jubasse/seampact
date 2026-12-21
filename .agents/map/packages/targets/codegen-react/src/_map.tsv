@@ -1,0 +1,40 @@
+dir	packages/targets/codegen-react/src		The React target: TanStack Query or SWR options and hooks...
+sub	packages/targets/codegen-react/src/fetch	The plain fetch renderer of the react target (query: fetc...
+sub	packages/targets/codegen-react/src/rtk	The RTK Query renderer of the react target: the api.ts of...
+sub	packages/targets/codegen-react/src/shared	The source part the react target's query libraries share ...
+sub	packages/targets/codegen-react/src/swr	The SWR renderer of the react target: the server-safe que...
+sub	packages/targets/codegen-react/src/tanstack	The TanStack Query renderer of the react target: the serv...
+file	packages/targets/codegen-react/src/generate.ts	
+sym	packages/targets/codegen-react/src/generate.ts	HOOKS_ARTEFACT	constant	export		
+sym	packages/targets/codegen-react/src/generate.ts	HOOKS_MODULE	constant	private		
+sym	packages/targets/codegen-react/src/generate.ts	INDEX_MODULE	constant	private		
+sym	packages/targets/codegen-react/src/generate.ts	ITEMS_OF	constant	private		
+sym	packages/targets/codegen-react/src/generate.ts	ITEMS_OF_ARTEFACT	constant	export		
+sym	packages/targets/codegen-react/src/generate.ts	LibraryFiles	interface	private		
+sym	packages/targets/codegen-react/src/generate.ts	MODULE_EXTENSION	constant	private		
+sym	packages/targets/codegen-react/src/generate.ts	QUERIES_ARTEFACT	constant	export		
+sym	packages/targets/codegen-react/src/generate.ts	QUERIES_MODULE	constant	private		
+sym	packages/targets/codegen-react/src/generate.ts	RTK_API_MODULE	constant	private		
+sym	packages/targets/codegen-react/src/generate.ts	RTK_RUNTIME_TYPE_NAMES	constant	private		RTK Query's error is a plain value whose types the app reads.
+sym	packages/targets/codegen-react/src/generate.ts	ReactArtefact	alias	export		
+sym	packages/targets/codegen-react/src/generate.ts	generateReactQueries	function	export		Per api: the front runtime, the library's modules and an index re-exporting them; or every refusal at once.
+sym	packages/targets/codegen-react/src/generate.ts	librarySources	function	private	2	
+sym	packages/targets/codegen-react/src/generate.ts	queriesAndHooksFiles	function	private	2	
+sym	packages/targets/codegen-react/src/generate.ts	refuseUnsupportedArtefacts	function	private	2	`itemsOf` flattens an infinite query's pages, which plain fetch has not.
+sym	packages/targets/codegen-react/src/generate.ts	rtkFiles	function	private	2	
+sym	packages/targets/codegen-react/src/generate.ts	runtimeModule	function	private	3	
+file	packages/targets/codegen-react/src/index.ts	The React target: TanStack Query or SWR options and hooks, or an RTK Query api, per api over the linked fetch client, from the shared que...
+file	packages/targets/codegen-react/src/options.ts	
+sym	packages/targets/codegen-react/src/options.ts	KEYS_KEY	constant	private		
+sym	packages/targets/codegen-react/src/options.ts	NO_STALE_TIME	constant	private		The libraries `staleTime: contract` has no per-query place in (ADR 0021 "SWR", "RTK Query").
+sym	packages/targets/codegen-react/src/options.ts	OPTIONS_LOCATION	constant	private		
+sym	packages/targets/codegen-react/src/options.ts	QUERY_LIBRARIES	constant	export		`fetch` is no library: hooks built on React's own state and effects, with no cache.
+sym	packages/targets/codegen-react/src/options.ts	QueryLibrary	alias	export		
+sym	packages/targets/codegen-react/src/options.ts	ROOT_KEY	constant	private		
+sym	packages/targets/codegen-react/src/options.ts	RTK	constant	private	2	
+sym	packages/targets/codegen-react/src/options.ts	ReactOwnOptions	interface	private		
+sym	packages/targets/codegen-react/src/options.ts	ReactQueryOptions	alias	export		
+sym	packages/targets/codegen-react/src/options.ts	parseReactQueryOptions	function	export		Parses the options, every unknown key or value, a missing `query` and each unsupported pair refused by name.
+sym	packages/targets/codegen-react/src/options.ts	refuseUnsupportedPairs	function	private	2	
+file	packages/targets/codegen-react/src/target.ts	
+sym	packages/targets/codegen-react/src/target.ts	target	constant	export	2	The react target, as the CLI loads it.

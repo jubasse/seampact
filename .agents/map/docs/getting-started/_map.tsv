@@ -1,0 +1,52 @@
+dir	docs/getting-started		You write a contract in YAML.
+file	docs/getting-started/01-install.md	Install the seampact command from npm and start a project.
+doc	docs/getting-started/01-install.md	#	Install		@seampact/cli
+doc	docs/getting-started/01-install.md	##	Create the folder		
+doc	docs/getting-started/01-install.md	##	Install seampact		@seampact/cli
+doc	docs/getting-started/01-install.md	##	Start the project		
+file	docs/getting-started/02-first-contract.md	This page moved.
+doc	docs/getting-started/02-first-contract.md	#	Write the contract		
+file	docs/getting-started/03-generate-and-run.md	This page moved.
+doc	docs/getting-started/03-generate-and-run.md	#	Generate the code and run it		
+doc	docs/getting-started/03-generate-and-run.md	##	Run it		
+file	docs/getting-started/04-existing-project.md	You keep your routes.
+doc	docs/getting-started/04-existing-project.md	#	Add seampact to an existing app		@seampact/cli codegen-adonis codegen-class-validator codegen-express codegen-fastify codegen-hono codegen-nestjs codegen-nextjs codegen-ts codegen-yup codegen-zod hooks server-runtime
+doc	docs/getting-started/04-existing-project.md	##	Describe the routes you move		
+doc	docs/getting-started/04-existing-project.md	##	Add it to your server		@seampact/cli codegen-adonis codegen-class-validator codegen-express codegen-fastify codegen-hono codegen-nestjs codegen-nextjs codegen-ts codegen-yup codegen-zod hooks server-runtime
+doc	docs/getting-started/04-existing-project.md	##	Keep your other routes		
+doc	docs/getting-started/04-existing-project.md	##	Check it		
+doc	docs/getting-started/04-existing-project.md	##	Move the next route		
+doc	docs/getting-started/04-existing-project.md	##	What changes for your clients		
+file	docs/getting-started/05-project-layout.md	What [Your first API](your-first-api.md) leaves in your app folder.
+doc	docs/getting-started/05-project-layout.md	#	Project layout		
+doc	docs/getting-started/05-project-layout.md	##	Repository layouts		
+file	docs/getting-started/06-ai-agents.md	The contract and the config are the source of truth.
+doc	docs/getting-started/06-ai-agents.md	#	Work with an AI agent		generate
+doc	docs/getting-started/06-ai-agents.md	##	Install the skills		
+doc	docs/getting-started/06-ai-agents.md	##	Add the block		generate
+doc	docs/getting-started/06-ai-agents.md	##	The block		generate
+doc	docs/getting-started/06-ai-agents.md	##	The four skills		generate
+doc	docs/getting-started/06-ai-agents.md	##	What checks the agent		generate
+file	docs/getting-started/README.md	You write a contract in YAML.
+doc	docs/getting-started/README.md	#	Getting started		generate
+file	docs/getting-started/call-it-from-react.md	The same contract generates a typed client for your frontend.
+doc	docs/getting-started/call-it-from-react.md	#	Call it from React		@seampact/cli codegen-fetch codegen-react codegen-ts
+doc	docs/getting-started/call-it-from-react.md	##	1. Create the React app		@seampact/cli codegen-fetch codegen-react codegen-ts
+doc	docs/getting-started/call-it-from-react.md	##	2. Reach the backend		
+doc	docs/getting-started/call-it-from-react.md	##	3. Use the hooks		
+doc	docs/getting-started/call-it-from-react.md	##	Without hooks		
+file	docs/getting-started/install-other-ecosystems.md	Every package is on its ecosystem's registry, at the same version.
+doc	docs/getting-started/install-other-ecosystems.md	#	Install in other ecosystems		@seampact/cli bundle codegen-ts generate ir
+doc	docs/getting-started/install-other-ecosystems.md	##	npm		@seampact/cli codegen-ts
+doc	docs/getting-started/install-other-ecosystems.md	##	Maven Central (Gradle and Maven)		
+doc	docs/getting-started/install-other-ecosystems.md	##	Composer (Packagist)		
+doc	docs/getting-started/install-other-ecosystems.md	##	PyPI		generate ir
+doc	docs/getting-started/install-other-ecosystems.md	##	The compiler binary		bundle
+doc	docs/getting-started/install-other-ecosystems.md	##	From a checkout		
+file	docs/getting-started/your-first-api.md	You write a contract in YAML.
+doc	docs/getting-started/your-first-api.md	#	Your first API		@seampact/cli codegen-adonis codegen-express codegen-fastify codegen-hono codegen-nestjs codegen-nextjs codegen-ts codegen-zod hooks ir server-runtime
+doc	docs/getting-started/your-first-api.md	##	1. Install		
+doc	docs/getting-started/your-first-api.md	##	2. Write the contract		
+doc	docs/getting-started/your-first-api.md	##	3. Generate the code		
+doc	docs/getting-started/your-first-api.md	##	4. Write your first handler		@seampact/cli codegen-adonis codegen-express codegen-fastify codegen-hono codegen-nestjs codegen-nextjs codegen-ts codegen-zod hooks ir server-runtime
+doc	docs/getting-started/your-first-api.md	##	5. Run it		

@@ -1,0 +1,92 @@
+dir	scripts/consumers/targets/symfony/src/Controller		
+file	scripts/consumers/targets/symfony/src/Controller/AppController.php	
+sym	scripts/consumers/targets/symfony/src/Controller/AppController.php	AppController	class	public		
+sym	scripts/consumers/targets/symfony/src/Controller/AppController.php	AppController.health	method	public	2	
+file	scripts/consumers/targets/symfony/src/Controller/ChannelsController.php	
+sym	scripts/consumers/targets/symfony/src/Controller/ChannelsController.php	ChannelsController	class	public		
+sym	scripts/consumers/targets/symfony/src/Controller/ChannelsController.php	ChannelsController.getChannel	method	public	2	
+sym	scripts/consumers/targets/symfony/src/Controller/ChannelsController.php	ChannelsController.listChannels	method	public	2	
+file	scripts/consumers/targets/symfony/src/Controller/DevicesController.php	
+sym	scripts/consumers/targets/symfony/src/Controller/DevicesController.php	DevicesController	class	public		The `tasksDevices` api's controller: the status of the device the boundary authenticated.
+sym	scripts/consumers/targets/symfony/src/Controller/DevicesController.php	DevicesController.status	method	public	3	
+file	scripts/consumers/targets/symfony/src/Controller/DraftsController.php	
+sym	scripts/consumers/targets/symfony/src/Controller/DraftsController.php	DraftsController	class	public		
+sym	scripts/consumers/targets/symfony/src/Controller/DraftsController.php	DraftsController.deleteDraft	method	public	2	
+sym	scripts/consumers/targets/symfony/src/Controller/DraftsController.php	DraftsController.getDraft	method	public	2	
+file	scripts/consumers/targets/symfony/src/Controller/HooksController.php	
+sym	scripts/consumers/targets/symfony/src/Controller/HooksController.php	HooksController	class	public		
+sym	scripts/consumers/targets/symfony/src/Controller/HooksController.php	HooksController.payments	method	public	2	
+file	scripts/consumers/targets/symfony/src/Controller/InputRulesController.php	
+sym	scripts/consumers/targets/symfony/src/Controller/InputRulesController.php	InputRulesController	class	public		The `inputRules` api's controller: it schedules the window the app's input rules let through.
+sym	scripts/consumers/targets/symfony/src/Controller/InputRulesController.php	InputRulesController.scheduleTask	method	public	2	
+file	scripts/consumers/targets/symfony/src/Controller/InternalController.php	
+sym	scripts/consumers/targets/symfony/src/Controller/InternalController.php	InternalController	class	public		The `tasksService` api's controller; stopping the work once the deadline has passed is the handler's part.
+sym	scripts/consumers/targets/symfony/src/Controller/InternalController.php	InternalController.__construct	method	public		
+sym	scripts/consumers/targets/symfony/src/Controller/InternalController.php	InternalController.getTask	method	public	2	
+sym	scripts/consumers/targets/symfony/src/Controller/InternalController.php	InternalController.logTraceContext	method	private	2	The trace context reaches the handler as sent, never refused, so the handler can relay it on its own calls.
+file	scripts/consumers/targets/symfony/src/Controller/InternalWritesController.php	
+sym	scripts/consumers/targets/symfony/src/Controller/InternalWritesController.php	InternalWritesController	class	public		The `tasksServiceWrites` api's controller: the relayed write creates the task it is given.
+sym	scripts/consumers/targets/symfony/src/Controller/InternalWritesController.php	InternalWritesController.createTask	method	public	2	
+file	scripts/consumers/targets/symfony/src/Controller/NotesController.php	
+sym	scripts/consumers/targets/symfony/src/Controller/NotesController.php	NotesController	class	public		The `tasksAbsoluteUrls` api's controller; the boundary writes its page links from the configured public origin.
+sym	scripts/consumers/targets/symfony/src/Controller/NotesController.php	NotesController.getNote	method	public	2	
+sym	scripts/consumers/targets/symfony/src/Controller/NotesController.php	NotesController.listNotes	method	public	2	
+file	scripts/consumers/targets/symfony/src/Controller/PagedLists.php	
+sym	scripts/consumers/targets/symfony/src/Controller/PagedLists.php	PagedLists	class	public		The paged lists of the reference contract, answered with the generated page classes.
+sym	scripts/consumers/targets/symfony/src/Controller/PagedLists.php	PagedLists.__construct	method	private		
+sym	scripts/consumers/targets/symfony/src/Controller/PagedLists.php	PagedLists.listChannels	method	public		
+sym	scripts/consumers/targets/symfony/src/Controller/PagedLists.php	PagedLists.listNotes	method	public		
+sym	scripts/consumers/targets/symfony/src/Controller/PagedLists.php	PagedLists.listTasks	method	public		
+file	scripts/consumers/targets/symfony/src/Controller/PagingCappedController.php	
+sym	scripts/consumers/targets/symfony/src/Controller/PagingCappedController.php	PagingCappedController	class	public		The `tasksPaging` api's clamped list: one note whose text tells the limit the handler received.
+sym	scripts/consumers/targets/symfony/src/Controller/PagingCappedController.php	PagingCappedController.listCapped	method	public	2	
+file	scripts/consumers/targets/symfony/src/Controller/PagingNotesController.php	
+sym	scripts/consumers/targets/symfony/src/Controller/PagingNotesController.php	PagingNotesController	class	public		The `tasksPaging` api's Stripe-style list: the first note with more to come, then the second one, the last, and the first one again befor...
+sym	scripts/consumers/targets/symfony/src/Controller/PagingNotesController.php	PagingNotesController.listNotes	method	public	2	
+file	scripts/consumers/targets/symfony/src/Controller/PreferencesController.php	
+sym	scripts/consumers/targets/symfony/src/Controller/PreferencesController.php	PreferencesController	class	public		
+sym	scripts/consumers/targets/symfony/src/Controller/PreferencesController.php	PreferencesController.getPreferences	method	public	2	
+sym	scripts/consumers/targets/symfony/src/Controller/PreferencesController.php	PreferencesController.updatePreferences	method	public	2	
+file	scripts/consumers/targets/symfony/src/Controller/ResponsesController.php	
+sym	scripts/consumers/targets/symfony/src/Controller/ResponsesController.php	ResponsesController	class	public		The `tasksResponses` api's public digest.
+sym	scripts/consumers/targets/symfony/src/Controller/ResponsesController.php	ResponsesController.digest	method	public	3	
+file	scripts/consumers/targets/symfony/src/Controller/ResponsesMemosController.php	
+sym	scripts/consumers/targets/symfony/src/Controller/ResponsesMemosController.php	ResponsesMemosController	class	public		The `tasksResponses` api's memos: one memo at its first version, which a delete with another expected version leaves.
+sym	scripts/consumers/targets/symfony/src/Controller/ResponsesMemosController.php	ResponsesMemosController.deleteMemo	method	public	2	
+sym	scripts/consumers/targets/symfony/src/Controller/ResponsesMemosController.php	ResponsesMemosController.getMemo	method	public	2	
+file	scripts/consumers/targets/symfony/src/Controller/ResponsesNotesController.php	
+sym	scripts/consumers/targets/symfony/src/Controller/ResponsesNotesController.php	ResponsesNotesController	class	public		The `tasksResponses` api's notes: one note at its first revision, saved as 200 when it exists and 201 otherwise, and the If-Match compari...
+sym	scripts/consumers/targets/symfony/src/Controller/ResponsesNotesController.php	ResponsesNotesController.getNote	method	public	2	
+sym	scripts/consumers/targets/symfony/src/Controller/ResponsesNotesController.php	ResponsesNotesController.keyNote	method	public	2	
+sym	scripts/consumers/targets/symfony/src/Controller/ResponsesNotesController.php	ResponsesNotesController.legacyNote	method	public	2	
+sym	scripts/consumers/targets/symfony/src/Controller/ResponsesNotesController.php	ResponsesNotesController.saveNote	method	public	2	
+sym	scripts/consumers/targets/symfony/src/Controller/ResponsesNotesController.php	ResponsesNotesController.updateNote	method	public	2	
+file	scripts/consumers/targets/symfony/src/Controller/SplitSortNotesController.php	
+sym	scripts/consumers/targets/symfony/src/Controller/SplitSortNotesController.php	SplitSortNotesController	class	public		The `tasksSplitSort` api's GitHub-style pages, whose note's text tells the sort and the page size received.
+sym	scripts/consumers/targets/symfony/src/Controller/SplitSortNotesController.php	SplitSortNotesController.listNotes	method	public	2	
+file	scripts/consumers/targets/symfony/src/Controller/SuiteControlController.php	
+sym	scripts/consumers/targets/symfony/src/Controller/SuiteControlController.php	SuiteControlController	class	public		The suite's control routes (ADR 0015 "Control routes").
+sym	scripts/consumers/targets/symfony/src/Controller/SuiteControlController.php	SuiteControlController.hookCalls	method	public		
+sym	scripts/consumers/targets/symfony/src/Controller/SuiteControlController.php	SuiteControlController.loadScript	method	public		
+sym	scripts/consumers/targets/symfony/src/Controller/SuiteControlController.php	SuiteControlController.logLines	method	public		
+file	scripts/consumers/targets/symfony/src/Controller/TasksController.php	
+sym	scripts/consumers/targets/symfony/src/Controller/TasksController.php	TasksController	class	public		The tasks endpoints; `getTask` also checks the route helpers against the router.
+sym	scripts/consumers/targets/symfony/src/Controller/TasksController.php	TasksController.__construct	method	public		
+sym	scripts/consumers/targets/symfony/src/Controller/TasksController.php	TasksController.archiveTask	method	public	2	
+sym	scripts/consumers/targets/symfony/src/Controller/TasksController.php	TasksController.assignTask	method	public	2	
+sym	scripts/consumers/targets/symfony/src/Controller/TasksController.php	TasksController.checkedTaskPath	method	private	2	The route helpers build the path this request came on, as the router builds it from the route name.
+sym	scripts/consumers/targets/symfony/src/Controller/TasksController.php	TasksController.createTask	method	public	2	
+sym	scripts/consumers/targets/symfony/src/Controller/TasksController.php	TasksController.getTask	method	public	3	
+sym	scripts/consumers/targets/symfony/src/Controller/TasksController.php	TasksController.getTasksBatch	method	public	2	
+sym	scripts/consumers/targets/symfony/src/Controller/TasksController.php	TasksController.listTasks	method	public	2	The first page links a second one; the second is the last.
+sym	scripts/consumers/targets/symfony/src/Controller/TasksController.php	TasksController.purgeTask	method	public	2	
+sym	scripts/consumers/targets/symfony/src/Controller/TasksController.php	TasksController.searchTasks	method	public	2	
+sym	scripts/consumers/targets/symfony/src/Controller/TasksController.php	TasksController.updateTask	method	public	2	
+sym	scripts/consumers/targets/symfony/src/Controller/TasksController.php	TasksController.withNextVersion	method	private	3	
+file	scripts/consumers/targets/symfony/src/Controller/UnlistedRouteController.php	
+sym	scripts/consumers/targets/symfony/src/Controller/UnlistedRouteController.php	UnlistedRouteController	class	public		The framework route outside the contract that the framework-route boot variants serve.
+sym	scripts/consumers/targets/symfony/src/Controller/UnlistedRouteController.php	UnlistedRouteController.__invoke	method	public		
+file	scripts/consumers/targets/symfony/src/Controller/WelcomeController.php	
+sym	scripts/consumers/targets/symfony/src/Controller/WelcomeController.php	WelcomeController	class	public		The `tasksOptionalAuth` api's controller: a caller is signed in when the boundary hands it a principal.
+sym	scripts/consumers/targets/symfony/src/Controller/WelcomeController.php	WelcomeController.greeting	method	public	2	
+sym	scripts/consumers/targets/symfony/src/Controller/WelcomeController.php	WelcomeController.strictGreeting	method	public	2	

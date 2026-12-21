@@ -1,0 +1,5 @@
+dir	php/api-platform		Seampact target for API Platform 5: generates the resourc...
+sub	php/api-platform/runtime	
+sub	php/api-platform/src	
+file	php/api-platform/README.md	Seampact target for API Platform 5: generates the resources, operations and processors of an API contract on top of the Symfony target.
+doc	php/api-platform/README.md	#	seampact/api-platform		

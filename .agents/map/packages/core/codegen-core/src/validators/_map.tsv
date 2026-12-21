@@ -1,0 +1,106 @@
+dir	packages/core/codegen-core/src/validators		The validator-neutral half of every validators target: th...
+file	packages/core/codegen-core/src/validators/index-file.ts	
+sym	packages/core/codegen-core/src/validators/index-file.ts	indexFile	function	export		The api index: each schema module under its direction's namespace, the operation input validators flat, so `import * as Tasks from "<out>...
+file	packages/core/codegen-core/src/validators/index.ts	The validator-neutral half of every validators target: the module layout and export names, the descriptor, the `rules` option, the shared...
+file	packages/core/codegen-core/src/validators/integer-step.ts	
+sym	packages/core/codegen-core/src/validators/integer-step.ts	DECIMAL_LITERAL	constant	private		
+sym	packages/core/codegen-core/src/validators/integer-step.ts	greatestCommonDivisor	function	private	2	
+sym	packages/core/codegen-core/src/validators/integer-step.ts	reducedIntegerStep	function	export		An integer is a multiple of `p / 10^d` exactly when it is a multiple of `p / gcd(p, 10^d)`: the exact integer step of a decimal `multiple...
+file	packages/core/codegen-core/src/validators/layout.ts	
+sym	packages/core/codegen-core/src/validators/layout.ts	INDEX_MODULE	constant	export		
+sym	packages/core/codegen-core/src/validators/layout.ts	MODULE_EXTENSION	constant	export		
+sym	packages/core/codegen-core/src/validators/layout.ts	OPERATION_INPUT_MODULE	constant	export		
+sym	packages/core/codegen-core/src/validators/layout.ts	SCHEMA_DIRECTIONS	constant	private		
+sym	packages/core/codegen-core/src/validators/layout.ts	SCHEMA_MODULES	constant	export		The module paths of the generated files, without extension, relative to the output root.
+sym	packages/core/codegen-core/src/validators/layout.ts	SCHEMA_NAMESPACES	constant	export		The two schema modules export the same `<TypeName>Schema` names, so the index groups each under its direction; the operation input valida...
+sym	packages/core/codegen-core/src/validators/layout.ts	VALIDATOR_SUFFIX	constant	private		The suffix of every validator export, beside the type name of ADR 0007 (`TaskSchema` validates `Task`).
+sym	packages/core/codegen-core/src/validators/layout.ts	ValidatorsLayout	interface	export		Every export name a validators target writes, the same in every style, computed once so that `describe` and `generate` cannot disagree.
+sym	packages/core/codegen-core/src/validators/layout.ts	WIRE_CHECKS_MODULE	constant	export		
+sym	packages/core/codegen-core/src/validators/layout.ts	knownDirections	function	private	2	
+sym	packages/core/codegen-core/src/validators/layout.ts	planValidatorsLayout	function	export		Names each schema and operation validator through ADR 0007, and refuses two exports of one module that would take one name, or a schema k...
+sym	packages/core/codegen-core/src/validators/layout.ts	validatorName	function	private	2	
+sym	packages/core/codegen-core/src/validators/layout.ts	validatorsDescriptor	function	export		The `validators` descriptor of a style: each schema's validator in every direction it has, and each operation's input validator.
+file	packages/core/codegen-core/src/validators/module-source.ts	
+sym	packages/core/codegen-core/src/validators/module-source.ts	ModuleSource	interface	export		A module's declarations and what it imports beside its validator library.
+sym	packages/core/codegen-core/src/validators/module-source.ts	moduleContents	function	export		The file contents of a module, its validator library import first, or undefined when it declares nothing.
+sym	packages/core/codegen-core/src/validators/module-source.ts	modulePath	function	export		
+file	packages/core/codegen-core/src/validators/operation-input-plan.ts	
+sym	packages/core/codegen-core/src/validators/operation-input-plan.ts	BodyPlan	interface	export	2	The JSON body: the input schema's validator, extended with the body fields of rule proofs (ADR 0004 section 7), which keep the schema's s...
+sym	packages/core/codegen-core/src/validators/operation-input-plan.ts	JSON_MEDIA	constant	private		
+sym	packages/core/codegen-core/src/validators/operation-input-plan.ts	NOT_GENERATED_MEDIA	constant	private		
+sym	packages/core/codegen-core/src/validators/operation-input-plan.ts	OperationInputPlan	interface	export		One validator per operation for the whole request, `{ path, query, headers, body }` after query decoding, each member present when the op...
+sym	packages/core/codegen-core/src/validators/operation-input-plan.ts	bodyPlan	function	private	2	
+sym	packages/core/codegen-core/src/validators/operation-input-plan.ts	operationInputPlan	function	private	2	
+sym	packages/core/codegen-core/src/validators/operation-input-plan.ts	paramsObject	function	private	4	
+sym	packages/core/codegen-core/src/validators/operation-input-plan.ts	planOperationInputs	function	export		
+sym	packages/core/codegen-core/src/validators/operation-input-plan.ts	refuseDuplicateHeaders	function	private	2	
+sym	packages/core/codegen-core/src/validators/operation-input-plan.ts	refuseQueryForms	function	private	2	Undeclared query keys are refused (`unknownQuery: refuse`); ignoring them is not generated yet.
+file	packages/core/codegen-core/src/validators/rules-option.ts	
+sym	packages/core/codegen-core/src/validators/rules-option.ts	DEFAULT_VALIDATORS_OPTIONS	constant	export		
+sym	packages/core/codegen-core/src/validators/rules-option.ts	RULES_KEY	constant	export		
+sym	packages/core/codegen-core/src/validators/rules-option.ts	RULES_MODES	constant	export		`native` renders the validator library's own rule wherever it has one, so the library behaves as its users know it; `seampact-consistent`...
+sym	packages/core/codegen-core/src/validators/rules-option.ts	RulesMode	alias	export		
+sym	packages/core/codegen-core/src/validators/rules-option.ts	ValidatorsOptions	interface	export		
+sym	packages/core/codegen-core/src/validators/rules-option.ts	isRulesMode	function	private	3	
+sym	packages/core/codegen-core/src/validators/rules-option.ts	parseValidatorsOptions	function	export		Accepts `{}` and `rules: native | seampact-consistent`; any other key or value is refused by name.
+sym	packages/core/codegen-core/src/validators/rules-option.ts	refuseUnknownOption	function	private	2	
+file	packages/core/codegen-core/src/validators/schema-plan.ts	
+sym	packages/core/codegen-core/src/validators/schema-plan.ts	PlannedSchema	interface	private		
+sym	packages/core/codegen-core/src/validators/schema-plan.ts	SchemaPlan	interface	export		The validator of one object schema in one direction.
+sym	packages/core/codegen-core/src/validators/schema-plan.ts	SchemasById	alias	export		The schemas of one direction by id, for a renderer that writes a reference inline.
+sym	packages/core/codegen-core/src/validators/schema-plan.ts	UNKNOWN_KEYS_BY_DIRECTION	constant	private		An input refuses unknown keys and reports every issue (ADR 0003 section 4), an output strips them.
+sym	packages/core/codegen-core/src/validators/schema-plan.ts	dependencyOrder	function	private	2	The plans with each one after those it references: a generated `const` cannot be read before it is declared.
+sym	packages/core/codegen-core/src/validators/schema-plan.ts	objectSchemaPlan	function	private	2	
+sym	packages/core/codegen-core/src/validators/schema-plan.ts	planSchemaModule	function	export		The validators of the schemas used in one direction, each after the schemas it references.
+sym	packages/core/codegen-core/src/validators/schema-plan.ts	propertyField	function	private	2	
+sym	packages/core/codegen-core/src/validators/schema-plan.ts	refusePropertyForms	function	private	2	The property members that change the validator and that the slice does not use.
+file	packages/core/codegen-core/src/validators/type-plan.ts	
+sym	packages/core/codegen-core/src/validators/type-plan.ts	BOUND_RULES	constant	private		The numeric bounds of an integer or a number, each the exact decimal literal of the contract.
+sym	packages/core/codegen-core/src/validators/type-plan.ts	BoundRule	alias	private		
+sym	packages/core/codegen-core/src/validators/type-plan.ts	FORMAT_MESSAGES	constant	private		
+sym	packages/core/codegen-core/src/validators/type-plan.ts	FieldPlan	interface	export		One member of an object, parameter set or proof list: its key as written on the wire, its type and whether it may be absent.
+sym	packages/core/codegen-core/src/validators/type-plan.ts	NUMERIC_TYPES	constant	private		
+sym	packages/core/codegen-core/src/validators/type-plan.ts	ObjectPlan	interface	export		
+sym	packages/core/codegen-core/src/validators/type-plan.ts	PlanContext	interface	export		What a plan walk needs: the IR, the planned names, where refusals go, and the direction its schema references resolve in.
+sym	packages/core/codegen-core/src/validators/type-plan.ts	REFUSED	constant	private		
+sym	packages/core/codegen-core/src/validators/type-plan.ts	SCALAR_BASES	constant	private		
+sym	packages/core/codegen-core/src/validators/type-plan.ts	ScalarBase	alias	export		
+sym	packages/core/codegen-core/src/validators/type-plan.ts	ScalarCheck	alias	export	2	A string length counts Unicode code points (ADR 0003 section 1); a bound is the exact decimal literal of the contract, which a JavaScript...
+sym	packages/core/codegen-core/src/validators/type-plan.ts	ScalarPlan	interface	export	2	
+sym	packages/core/codegen-core/src/validators/type-plan.ts	StringFormat	alias	export		
+sym	packages/core/codegen-core/src/validators/type-plan.ts	TypePlan	alias	export		What every validator library checks for one type use, whatever its syntax: the kind, each check under its contract rule name with the mes...
+sym	packages/core/codegen-core/src/validators/type-plan.ts	UnknownKeys	alias	export		`refuse` reports an unknown key as an issue; `strip` drops it.
+sym	packages/core/codegen-core/src/validators/type-plan.ts	boundChecks	function	private	2	
+sym	packages/core/codegen-core/src/validators/type-plan.ts	characters	function	private	3	
+sym	packages/core/codegen-core/src/validators/type-plan.ts	enumPlan	function	private	2	
+sym	packages/core/codegen-core/src/validators/type-plan.ts	isExactLiteral	function	private	2	
+sym	packages/core/codegen-core/src/validators/type-plan.ts	isExactNumberLiteral	function	private	2	True when the decimal literal reads back unchanged from the nearest double, as a JSON decoder would read it (`0.1` does).
+sym	packages/core/codegen-core/src/validators/type-plan.ts	lengthChecks	function	private	2	
+sym	packages/core/codegen-core/src/validators/type-plan.ts	multipleOfChecks	function	private	2	A step on a number is refused by the compiler, where floating point would make validators disagree; a hand-built IR that holds one is ref...
+sym	packages/core/codegen-core/src/validators/type-plan.ts	patternChecks	function	private	2	The normalised pattern is ECMAScript `u` syntax with no engine-dependent construct left (ADR 0003 section 9).
+sym	packages/core/codegen-core/src/validators/type-plan.ts	planTypeUse	function	export		The plan of a property, item, body or parameter.
+sym	packages/core/codegen-core/src/validators/type-plan.ts	refPlan	function	private	2	
+sym	packages/core/codegen-core/src/validators/type-plan.ts	referencedSchemas	function	export		The schemas a plan references, in walk order, so a module declares each after them.
+sym	packages/core/codegen-core/src/validators/type-plan.ts	refuseScalarForms	function	private	2	
+sym	packages/core/codegen-core/src/validators/type-plan.ts	scalarBase	function	private	2	The base type, with its format check first, or undefined once refused.
+sym	packages/core/codegen-core/src/validators/type-plan.ts	scalarPlan	function	private	2	
+sym	packages/core/codegen-core/src/validators/type-plan.ts	schemaReferencePlan	function	private		A schema reference in the context's direction, after the checks every reference to a schema takes.
+sym	packages/core/codegen-core/src/validators/type-plan.ts	stringFormat	function	private	2	
+file	packages/core/codegen-core/src/validators/validators-plan.ts	
+sym	packages/core/codegen-core/src/validators/validators-plan.ts	ValidatorsPlan	interface	export		What every validators target writes for one api, whatever its library: the planned names, the schema validators of each direction and one...
+sym	packages/core/codegen-core/src/validators/validators-plan.ts	planValidators	function	export		The plan, or every refusal at once: a form the slice does not use is refused by name, never approximated (A47), so every validators targe...
+sym	packages/core/codegen-core/src/validators/validators-plan.ts	planValidatorsCollectingRefusals	function	export		The plan with the refusals found while building it, for a target that adds refusals of its own to the shared ones; a layout refusal leave...
+sym	packages/core/codegen-core/src/validators/validators-plan.ts	refuseApiForms	function	private	2	The enum forms that change a validator: open output enums, an enum's fallback and its code names.
+file	packages/core/codegen-core/src/validators/wire-checks.ts	The generated checks the validators share: the code point counter, the `date-time` check and the exact integer `multipleOf` check.
+sym	packages/core/codegen-core/src/validators/wire-checks.ts	CODE_POINT_LENGTH	constant	export		The generated checks the validators share: the code point counter, the `date-time` check and the exact integer `multipleOf` check.
+sym	packages/core/codegen-core/src/validators/wire-checks.ts	IS_DATE_TIME	constant	export		
+sym	packages/core/codegen-core/src/validators/wire-checks.ts	IS_INTEGER_MULTIPLE	constant	export		
+sym	packages/core/codegen-core/src/validators/wire-checks.ts	UUID_LAYOUT	constant	export		The `8-4-4-4-12` hex layout of ADR 0003 section 8, in either case.
+sym	packages/core/codegen-core/src/validators/wire-checks.ts	WIRE_CHECKS_SOURCE	constant	export		The checks module.
+sym	packages/core/codegen-core/src/validators/wire-checks.ts	WireCheck	alias	export		
+file	packages/core/codegen-core/src/validators/wire-name-check.ts	
+sym	packages/core/codegen-core/src/validators/wire-name-check.ts	WireNameLimit	interface	export		The wire names a validator library cannot hold exactly, such as one its issue paths cannot tell from a nested path: `unsafe` matches such...
+sym	packages/core/codegen-core/src/validators/wire-name-check.ts	WireNameLimit.description	method	public	2	
+sym	packages/core/codegen-core/src/validators/wire-name-check.ts	planValidatorsWithinWireNames	function	export		The shared plan, or the shared refusals together with those of the wire names the library cannot hold, so that `generate` and `describe` ...
+sym	packages/core/codegen-core/src/validators/wire-name-check.ts	refuseFields	function	private	4	
+sym	packages/core/codegen-core/src/validators/wire-name-check.ts	refuseUnsafeWireNames	function	private	2	

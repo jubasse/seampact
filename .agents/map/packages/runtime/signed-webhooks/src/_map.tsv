@@ -1,0 +1,34 @@
+dir	packages/runtime/signed-webhooks/src		The template signature verifier an authenticate hook call...
+file	packages/runtime/signed-webhooks/src/index.ts	The template signature verifier an authenticate hook calls for a signed identity (ADR 0013): HMAC over the raw body, timestamp tolerance ...
+file	packages/runtime/signed-webhooks/src/verify-template-signature.ts	
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	BASE64	constant	private		
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	EmptySignatureSecretError	class	export		Thrown when the lookup returns an empty secret: anyone can compute a MAC with it, so the check fails closed.
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	EmptySignatureSecretError.constructor	method	public	4	
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	HEX	constant	private		
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	HMAC_SHA256_BYTES	constant	private		
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	MILLISECONDS_PER_SECOND	constant	private		
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	RAW_BODY_PLACEHOLDER	constant	private		
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	SUPPORTED_ALGORITHM	constant	export		The only MAC this helper computes; the IR enum is open, so another algorithm is refused by name.
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	SecretLookup	alias	export		The secrets currently valid for a key id: one, or several during a rotation.
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	SignatureFailure	alias	export		Why a signature failed; the authenticate hook answers its declared 401 for each of them.
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	SignaturePayloadInvalidError	class	export		Thrown when the payload does not hold `{rawBody}` exactly once and `{ts}` at most once: a captured signature could pass with another body.
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	SignaturePayloadInvalidError.constructor	method	public	2	
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	SignatureToleranceInvalidError	class	export		Thrown when the tolerance does not fit the payload: missing for a `{ts}` payload (a replay of any age would pass), negative (every reques...
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	SignatureToleranceInvalidError.constructor	method	private	3	
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	SignatureToleranceInvalidError.missing	method	public	3	
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	SignatureToleranceInvalidError.notWholeMilliseconds	method	public		
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	SignatureToleranceInvalidError.withoutTimestamp	method	public		
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	SignatureVerification	alias	export		
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	TIMESTAMP_PLACEHOLDER	constant	private		
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	UNIX_SECONDS	constant	private		
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	UnsupportedSignatureAlgorithmError	class	export		Thrown when the scheme names an algorithm this helper does not compute: a contract it cannot verify.
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	UnsupportedSignatureAlgorithmError.constructor	method	public		
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	VerifyTemplateSignatureOptions	interface	export		
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	anySecretMatches	function	private	2	Every secret against every candidate, without stopping at the first match.
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	decodeCandidate	function	private	2	A candidate that does not decode in the declared encoding, or decodes to the wrong length, never matches.
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	failed	function	private	5	
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	occurrences	function	private		
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	refuseInvalidPayload	function	private	2	
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	signedPayload	function	private	2	The payload template with `{ts}` replaced by the timestamp text as received and `{rawBody}` by the raw bytes; undefined when the template...
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	timestampFailure	function	private	2	
+sym	packages/runtime/signed-webhooks/src/verify-template-signature.ts	verifyTemplateSignature	function	export		Verifies a template-signed request (ADR 0013 "Where the verification happens"): rebuilds the signed payload from the raw bytes, computes ...

@@ -1,0 +1,87 @@
+dir	crates/diagnostics/src		Diagnostics of the Rust port: what every layer reports an...
+file	crates/diagnostics/src/diagnostic.rs	
+sym	crates/diagnostics/src/diagnostic.rs	Diagnostic	struct	pub		One problem reported to the author (ADR 0006 section 4).
+sym	crates/diagnostics/src/diagnostic.rs	DiagnosticLayer	enum	pub		The layer of a diagnostic's origin: any layer but `core`, which has no file and no side table entry, so a diagnostic about a core declara...
+sym	crates/diagnostics/src/diagnostic.rs	DiagnosticLayer.fmt	method	public	7	
+sym	crates/diagnostics/src/diagnostic.rs	DiagnosticOrigin	struct	pub		Where a diagnostic is located: a layer and a pointer, found in the side table by [`diagnostic_location_key`](crate::diagnostic_location_k...
+sym	crates/diagnostics/src/diagnostic.rs	DiagnosticOrigin.of	method	pub	5	The diagnostic origin of an IR origin, or `None` for the `core` layer, which has no file.
+sym	crates/diagnostics/src/diagnostic.rs	RelatedLocation	struct	pub		A second position a diagnostic points to, with what it is.
+sym	crates/diagnostics/src/diagnostic.rs	RuleId	struct	pub		A rule id, `seampact/<stage>/<rule>` for the compiler's own rules.
+sym	crates/diagnostics/src/diagnostic.rs	RuleId.as_str	method	pub	3	The id text.
+sym	crates/diagnostics/src/diagnostic.rs	RuleId.fmt	method	public	5	
+sym	crates/diagnostics/src/diagnostic.rs	RuleId.from_static	method	pub		A rule id a stage declares as a constant.
+sym	crates/diagnostics/src/diagnostic.rs	RuleId.new	method	pub		A rule id built at run time: the load stage's prefixed ids, a lint plugin's.
+sym	crates/diagnostics/src/diagnostic.rs	Severity	enum	pub		How bad a diagnostic is: an error refuses the contract, a warning does not.
+sym	crates/diagnostics/src/diagnostic.rs	Severity.as_str	method	pub		The text the printer and `diagnostics.json` use.
+sym	crates/diagnostics/src/diagnostic.rs	Severity.fmt	method	public	3	
+sym	crates/diagnostics/src/diagnostic.rs	assert_send_sync	function	private		
+file	crates/diagnostics/src/diagnostics_json.rs	
+sym	crates/diagnostics/src/diagnostics_json.rs	ApiDiagnostics	struct	pub		The diagnostics of one api, under the api's name.
+sym	crates/diagnostics/src/diagnostics_json.rs	diagnostic_list_json	function	pub		The value of a list of diagnostics as `diagnostics.json` writes one: an array of entries in the given order.
+sym	crates/diagnostics/src/diagnostics_json.rs	diagnostic_value	function	private		
+sym	crates/diagnostics/src/diagnostics_json.rs	diagnostics_json	function	pub		The value of a run's `diagnostics.json`: `workspace`, then `apis`, each api with its `diagnostics`.
+sym	crates/diagnostics/src/diagnostics_json.rs	object_of	function	private		
+sym	crates/diagnostics/src/diagnostics_json.rs	origin_value	function	private		
+sym	crates/diagnostics/src/diagnostics_json.rs	related_value	function	private		
+file	crates/diagnostics/src/internal.rs	
+sym	crates/diagnostics/src/internal.rs	EXIT_INTERNAL	constant	pub		The exit code of a run stopped by an [`InternalError`]; the native channels read it as `binary.compile-failed`.
+sym	crates/diagnostics/src/internal.rs	EXIT_REFUSED	constant	pub		The exit code of a run that refused the contract with diagnostics.
+sym	crates/diagnostics/src/internal.rs	EXIT_SUCCESS	constant	pub		The exit code of a run that compiled.
+sym	crates/diagnostics/src/internal.rs	EXIT_USAGE	constant	pub		The exit code of a command line the CLI cannot run.
+sym	crates/diagnostics/src/internal.rs	InternalError	struct	pub	2	A bug: a state the code itself should have made impossible (a span outside its file, a table entry the code wrote and cannot find).
+sym	crates/diagnostics/src/internal.rs	InternalError.at	method	pub	4	The Rust source position that reported it.
+sym	crates/diagnostics/src/internal.rs	InternalError.fmt	method	public	4	
+sym	crates/diagnostics/src/internal.rs	InternalError.from	method	public	2	
+sym	crates/diagnostics/src/internal.rs	InternalError.from	method	public	3	
+sym	crates/diagnostics/src/internal.rs	InternalError.new	method	pub		The bug `what`, located at the source line that calls this.
+sym	crates/diagnostics/src/internal.rs	InternalError.what	method	pub	6	What broke.
+sym	crates/diagnostics/src/internal.rs	assert_send_sync	function	private		
+file	crates/diagnostics/src/lib.rs	Diagnostics of the Rust port: what every layer reports and how it is shown.
+sym	crates/diagnostics/src/lib.rs	diagnostic	module	private	2	
+sym	crates/diagnostics/src/lib.rs	diagnostics_json	module	private	2	
+sym	crates/diagnostics/src/lib.rs	internal	module	private		
+sym	crates/diagnostics/src/lib.rs	mapping_keys	module	private		
+sym	crates/diagnostics/src/lib.rs	print	module	private		
+sym	crates/diagnostics/src/lib.rs	sink	module	private		
+sym	crates/diagnostics/src/lib.rs	text	module	private		
+file	crates/diagnostics/src/mapping_keys.rs	
+sym	crates/diagnostics/src/mapping_keys.rs	SHOWN_KEY_LIMIT	constant	private		
+sym	crates/diagnostics/src/mapping_keys.rs	mapping_keys_hint	function	pub		The tail of a fix that asks for a mapping: the keys it may hold, the first eight then `...`; empty when none is known.
+file	crates/diagnostics/src/print.rs	
+sym	crates/diagnostics/src/print.rs	BASIC_PLANE_LAST	constant	private		The last code point an escape writes with four hex digits.
+sym	crates/diagnostics/src/print.rs	PrintedLocation	struct	pub	2	The position a diagnostic is printed at.
+sym	crates/diagnostics/src/print.rs	SENTENCE_ENDINGS	constant	private		
+sym	crates/diagnostics/src/print.rs	UNKNOWN	constant	private		
+sym	crates/diagnostics/src/print.rs	collapse_white_space	function	private		`text.replace(/\s+/g, " ")`: each run of ECMAScript white space becomes one space.
+sym	crates/diagnostics/src/print.rs	compare_locations	function	private		
+sym	crates/diagnostics/src/print.rs	diagnostic_inert	function	pub		Authored text made safe for a terminal: every Cc, Cf, Zl and Zp character (an escape sequence, a bidirectional override, a zero-width joi...
+sym	crates/diagnostics/src/print.rs	diagnostic_location	function	pub		Where `origin` is printed: its entry of `locations` (the table of the api it belongs to, or the workspace's for load diagnostics), `(unkn...
+sym	crates/diagnostics/src/print.rs	diagnostic_location_key	function	pub		The side table key of `origin`, `"<layer>#<pointer>"` (ADR 0004 section 11).
+sym	crates/diagnostics/src/print.rs	diagnostic_sort	function	pub		ADR 0006 section 4: sorted by file, line, column, then rule; the message breaks any remaining tie, and the sort is stable.
+sym	crates/diagnostics/src/print.rs	print_diagnostics	function	pub		One line per diagnostic in the form editors read, related locations indented below it.
+sym	crates/diagnostics/src/print.rs	sentence	function	private		
+sym	crates/diagnostics/src/print.rs	sorted_by_location	function	private		
+file	crates/diagnostics/src/sink.rs	
+sym	crates/diagnostics/src/sink.rs	DiagnosticSink	struct	pub		The diagnostics of one api, or of the workspace, in emit order.
+sym	crates/diagnostics/src/sink.rs	DiagnosticSink.diagnostics	method	pub	9	The diagnostics reported so far, in emit order.
+sym	crates/diagnostics/src/sink.rs	DiagnosticSink.error_count	method	pub		The number of errors so far, so a builder knows whether its element had one.
+sym	crates/diagnostics/src/sink.rs	DiagnosticSink.into_diagnostics	method	pub		The diagnostics in emit order; [`diagnostic_sort`](crate::diagnostic_sort) gives the order users see.
+sym	crates/diagnostics/src/sink.rs	DiagnosticSink.is_empty	method	pub		Whether nothing was reported.
+sym	crates/diagnostics/src/sink.rs	DiagnosticSink.len	method	pub		The number of diagnostics so far.
+sym	crates/diagnostics/src/sink.rs	DiagnosticSink.new	method	pub		An empty sink.
+sym	crates/diagnostics/src/sink.rs	DiagnosticSink.report	method	pub		Records `diagnostic` after those reported before it.
+sym	crates/diagnostics/src/sink.rs	assert_send_sync	function	private		
+file	crates/diagnostics/src/text.rs	How messages show authored text: the quote of `validate/diagnostics.ts`, the cut of `access/rights/report.ts`, and the character classes ...
+sym	crates/diagnostics/src/text.rs	ACCESS_RIGHTS_CUT_MARK	constant	private		What [`access_rights_quoted`] ends a cut text with.
+sym	crates/diagnostics/src/text.rs	ACCESS_RIGHTS_QUOTED_LIMIT	constant	private		Past this many UTF-16 code units, [`access_rights_quoted`] cuts the text.
+sym	crates/diagnostics/src/text.rs	ACTIVE_RANGES	constant	private		Cc, Cf, Zl and Zp: the characters a terminal acts on, or that hide or reorder text.
+sym	crates/diagnostics/src/text.rs	QUOTE_CUT_MARK	constant	private		What [`quote`] appends to a value it cut.
+sym	crates/diagnostics/src/text.rs	QUOTE_LIMIT	constant	private		Past this many code points, [`quote`] cuts the authored value and appends an ellipsis.
+sym	crates/diagnostics/src/text.rs	access_rights_quoted	function	pub	3	An author's text as an `access.rights` message quotes it: as is up to 80 UTF-16 code units, else its first 77 units and `...`.
+sym	crates/diagnostics/src/text.rs	in_ranges	function	private		
+sym	crates/diagnostics/src/text.rs	is_active_character	function	pub(crate)		Whether `character` is Cc, Cf, Zl or Zp.
+sym	crates/diagnostics/src/text.rs	is_unsafe_in_quote	function	private	2	The characters [`quote`] escapes: C0, DEL and C1 controls, the bidi controls (ALM, LRM, RLM, LRE to RLO, LRI to PDI) and the line and par...
+sym	crates/diagnostics/src/text.rs	quote	function	pub	4	An authored value as a message shows it: a string between single quotes, any other value as `JSON.stringify` writes it; past 80 code poin...
+sym	crates/diagnostics/src/text.rs	quote_shown	function	private	3	
+sym	crates/diagnostics/src/text.rs	quote_text	function	pub	2	[`quote`] of a string value: the text between single quotes.
+sym	crates/diagnostics/src/text.rs	write_upper_unicode_escape	function	private	2	

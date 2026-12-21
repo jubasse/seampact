@@ -1,0 +1,37 @@
+dir	packages/tools/binary/src		The standalone compiler binary: the CLI entry the single ...
+file	packages/tools/binary/src/binary-refusals.ts	
+sym	packages/tools/binary/src/binary-refusals.ts	BINARY_NATIVE_ONLY_COMMANDS	constant	export		The commands the binary runs only on an app config whose target entries are all native (a Maven coordinate, a Composer package or a pip d...
+sym	packages/tools/binary/src/binary-refusals.ts	MIXED_APP_FIX	constant	private		The npm CLI refuses a Maven, Composer or pip entry in turn, so an app that mixes both has no runner for its documents.
+sym	packages/tools/binary/src/binary-refusals.ts	NPM_CLI	constant	private		
+file	packages/tools/binary/src/embedded-pack-reader.ts	
+sym	packages/tools/binary/src/embedded-pack-reader.ts	EMBEDDED_LABEL_PREFIX	constant	private		
+sym	packages/tools/binary/src/embedded-pack-reader.ts	EmbeddedPackReader	interface	export		
+sym	packages/tools/binary/src/embedded-pack-reader.ts	EmbeddedPackReader.embeddedLabel	method	public		`embedded:<package>/<file>` for a file this reader served from an embedded package; undefined for any other.
+sym	packages/tools/binary/src/embedded-pack-reader.ts	EmbeddedPackage	interface	export		
+sym	packages/tools/binary/src/embedded-pack-reader.ts	EmbeddedTree	interface	private		
+sym	packages/tools/binary/src/embedded-pack-reader.ts	NODE_MODULES	constant	private		
+sym	packages/tools/binary/src/embedded-pack-reader.ts	addToParents	function	private	2	Registers `path` in its parent directory, then that directory in its own parent, up to and including `top`.
+sym	packages/tools/binary/src/embedded-pack-reader.ts	embeddedTree	function	private	2	
+sym	packages/tools/binary/src/embedded-pack-reader.ts	normalized	function	private	8	`./a//b/` and `a/b` are the same key; the root itself is `.`.
+sym	packages/tools/binary/src/embedded-pack-reader.ts	readerWithEmbeddedPacks	function	export		Wraps a reader so the embedded packages exist as `node_modules/<name>` at the topmost directory the pack walk reaches (ADR 0002 section 2).
+file	packages/tools/binary/src/embedded-packs.ts	
+sym	packages/tools/binary/src/embedded-packs.ts	EMBEDDED_PACKS	constant	export		The first-party packs the binary carries, each file as the bytes the npm package holds (a bundle vendors them), so a contract naming one ...
+sym	packages/tools/binary/src/embedded-packs.ts	PACK_FILE_NAME	constant	private		
+sym	packages/tools/binary/src/embedded-packs.ts	embeddedPackage	function	private		
+file	packages/tools/binary/src/index.ts	The standalone compiler binary: the CLI entry the single executable wraps, the commands it runs on native target entries only, and the re...
+file	packages/tools/binary/src/main.ts	
+sym	packages/tools/binary/src/main.ts	YAML_DEBUG_VARIABLES	constant	private		`yaml` prints its debug output to stdout when these are set, which would mix into the compiler's output.
+sym	packages/tools/binary/src/main.ts	currentReader	variable	private		The reader of the source being compiled, so a diagnostic in an embedded pack names its `embedded:` copy.
+sym	packages/tools/binary/src/main.ts	main	function	private	2	
+file	packages/tools/binary/src/release-pins.ts	The binary pins a release writes into the PHP and Python packages (`binaries.json`, ADR 0010 "Pin"): the compiler version and one SHA-256...
+sym	packages/tools/binary/src/release-pins.ts	JSON_INDENT	constant	private		
+sym	packages/tools/binary/src/release-pins.ts	MANIFEST_FIX	constant	private		
+sym	packages/tools/binary/src/release-pins.ts	MANIFEST_LINE_PATTERN	constant	private		A `sha256sum` line in text mode: the lowercase hash, two spaces, the file name.
+sym	packages/tools/binary/src/release-pins.ts	RELEASE_VERSION_PATTERN	constant	private		A release version: semver, a pre-release and build metadata allowed.
+sym	packages/tools/binary/src/release-pins.ts	ReleasePins	interface	export		
+sym	packages/tools/binary/src/release-pins.ts	ReleasePinsError	class	export		A refusal of the pin writer, with the fix it prints.
+sym	packages/tools/binary/src/release-pins.ts	ReleasePinsError.constructor	method	public		
+sym	packages/tools/binary/src/release-pins.ts	hashesOfManifest	function	private	2	
+sym	packages/tools/binary/src/release-pins.ts	releasePinsFromSha256Sums	function	export		The pins of `version` from the text of `SHA256SUMS`, which must list each of `assetNames` once and nothing else.
+sym	packages/tools/binary/src/release-pins.ts	releasePinsText	function	export		The `binaries.json` text the PHP and Python readers take: the layout of the empty pin, one asset per line.
+file	packages/tools/binary/src/text-modules.d.ts	The build bundles a `.yaml` file, and a specifier ending in `?text`, as the file's text (esbuild `text` loader).

@@ -1,0 +1,21 @@
+dir	packages/core/compiler/src/diagnostics		Located diagnostics: the diagnostic type, its sort order ...
+file	packages/core/compiler/src/diagnostics/diagnostic.ts	
+sym	packages/core/compiler/src/diagnostics/diagnostic.ts	Diagnostic	interface	export		ADR 0006 section 4
+sym	packages/core/compiler/src/diagnostics/diagnostic.ts	DiagnosticOrigin	alias	export		Where a diagnostic is located: an origin of any layer but `core`.
+sym	packages/core/compiler/src/diagnostics/diagnostic.ts	RelatedLocation	interface	export		
+file	packages/core/compiler/src/diagnostics/index.ts	Located diagnostics: the diagnostic type, its sort order and the printer.
+file	packages/core/compiler/src/diagnostics/mapping-keys.ts	
+sym	packages/core/compiler/src/diagnostics/mapping-keys.ts	SHOWN_KEY_LIMIT	constant	private		
+sym	packages/core/compiler/src/diagnostics/mapping-keys.ts	mappingKeysHint	function	export		The tail of a fix that asks for a mapping: the keys it may hold; empty when none is known.
+file	packages/core/compiler/src/diagnostics/print.ts	
+sym	packages/core/compiler/src/diagnostics/print.ts	ACTIVE	constant	private		Every control (Cc: C0, DEL, C1) and format character (Cf: the bidirectional marks, embeddings, overrides and isolates, U+061C, the zero-w...
+sym	packages/core/compiler/src/diagnostics/print.ts	Locations	alias	private		
+sym	packages/core/compiler/src/diagnostics/print.ts	PrintedLocation	interface	export		
+sym	packages/core/compiler/src/diagnostics/print.ts	UNKNOWN	constant	private		
+sym	packages/core/compiler/src/diagnostics/print.ts	compare	function	private		
+sym	packages/core/compiler/src/diagnostics/print.ts	diagnosticInert	function	export		Authored strings and file names reach the terminal through messages: a character a terminal acts on, or one that hides or reorders text (...
+sym	packages/core/compiler/src/diagnostics/print.ts	diagnosticLocation	function	export		`locations` is the table the origin belongs to: an api's, or the workspace's for load diagnostics.
+sym	packages/core/compiler/src/diagnostics/print.ts	diagnosticLocationKey	function	export		ADR 0004 section 11: the side table key is `"<layer>#<pointer>"`, the serialised form of an origin.
+sym	packages/core/compiler/src/diagnostics/print.ts	diagnosticSort	function	export		ADR 0006 section 4: sorted by file, line, column, then rule; the message breaks any remaining tie.
+sym	packages/core/compiler/src/diagnostics/print.ts	printDiagnostics	function	export		One line per diagnostic in the form editors read, related locations indented below it.
+sym	packages/core/compiler/src/diagnostics/print.ts	sentence	function	private		

@@ -1,0 +1,23 @@
+dir	packages/targets/codegen-adonis/src		The AdonisJS server target: the boundary around the app's...
+sub	packages/targets/codegen-adonis/src/vinejs	The VineJS validators the AdonisJS target writes itself w...
+file	packages/targets/codegen-adonis/src/adonis-major.test-support.ts	
+sym	packages/targets/codegen-adonis/src/adonis-major.test-support.ts	ADONIS_MAJORS	constant	export		The AdonisJS majors the target serves, each the devDependency that installs it.
+sym	packages/targets/codegen-adonis/src/adonis-major.test-support.ts	AdonisMajor	alias	export		
+sym	packages/targets/codegen-adonis/src/adonis-major.test-support.ts	PACKAGE_MODULES	constant	private		
+sym	packages/targets/codegen-adonis/src/adonis-major.test-support.ts	generateAdonisProject	function	export		Writes both reference apis' AdonisJS trees into a fresh project for one major; returns every file written.
+file	packages/targets/codegen-adonis/src/adonis-module.ts	
+sym	packages/targets/codegen-adonis/src/adonis-module.ts	ADONIS_MODULE	constant	private		
+sym	packages/targets/codegen-adonis/src/adonis-module.ts	FIXED_EXPORTS	constant	private		The fixed exports; an operation of the same name takes the reserved-name suffix (ADR 0007 section 5).
+sym	packages/targets/codegen-adonis/src/adonis-module.ts	LOCAL_NAMES	constant	private		The module's own local names, which an operation accessor must not shadow either.
+sym	packages/targets/codegen-adonis/src/adonis-module.ts	NO_BODY_LIMIT	constant	private		
+sym	packages/targets/codegen-adonis/src/adonis-module.ts	OperationEntry	interface	private		
+sym	packages/targets/codegen-adonis/src/adonis-module.ts	PATH_PARAM	constant	private		
+sym	packages/targets/codegen-adonis/src/adonis-module.ts	RESERVED_SUFFIX	constant	private		
+sym	packages/targets/codegen-adonis/src/adonis-module.ts	STRICT_BODY_SCHEMAS	constant	private		A JSON body the bodyparser's strict mode accepts: an object or an array at the top level.
+sym	packages/targets/codegen-adonis/src/adonis-module.ts	adonisModuleSource	function	export		
+sym	packages/targets/codegen-adonis/src/adonis-module.ts	adonisRefusals	function	private	2	The forms this placement cannot serve yet (ADR 0019 "Refused by name or waiting").
+sym	packages/targets/codegen-adonis/src/adonis-module.ts	isMixedSegment	function	private	2	
+sym	packages/targets/codegen-adonis/src/adonis-module.ts	isStrictJsonBody	function	private	2	
+file	packages/targets/codegen-adonis/src/index.ts	The AdonisJS server target: the boundary around the app's controllers for each api, placing the shared Node request checks of codegen-cor...
+file	packages/targets/codegen-adonis/src/target.ts	
+sym	packages/targets/codegen-adonis/src/target.ts	target	constant	export	2	The AdonisJS target, as the CLI loads it.

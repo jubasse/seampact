@@ -1,0 +1,107 @@
+dir	python/drf/src/seampact/drf/runtime		The DRF runtime of generated code: the base of the contra...
+file	python/drf/src/seampact/drf/runtime/__init__.py	The DRF runtime of generated code: the base of the contract views and serializers, the typed field that keeps a
+sym	python/drf/src/seampact/drf/runtime/__init__.py	__all__	variable	protected		
+file	python/drf/src/seampact/drf/runtime/access_classes.py	The DRF classes an app names per access kind (ADR 0027 "DRF"): `settings.SEAMPACT["<api>"]["access"]` maps an
+sym	python/drf/src/seampact/drf/runtime/access_classes.py	ACCESS_KEY	variable	public		
+sym	python/drf/src/seampact/drf/runtime/access_classes.py	AUTHENTICATION_CLASSES	variable	public		
+sym	python/drf/src/seampact/drf/runtime/access_classes.py	PERMISSION_CLASSES	variable	public		
+sym	python/drf/src/seampact/drf/runtime/access_classes.py	THROTTLE_CLASSES	variable	public		
+sym	python/drf/src/seampact/drf/runtime/access_classes.py	_BASES	variable	protected		
+sym	python/drf/src/seampact/drf/runtime/access_classes.py	_classes	function	protected	3	
+sym	python/drf/src/seampact/drf/runtime/access_classes.py	_kind_problems	function	protected	2	
+sym	python/drf/src/seampact/drf/runtime/access_classes.py	_not_a_mapping	function	protected	5	
+sym	python/drf/src/seampact/drf/runtime/access_classes.py	_setting	function	protected	3	
+sym	python/drf/src/seampact/drf/runtime/access_classes.py	access_instances	function	public		One instance of each class the app names under `name` for the operation's access kind; raises `SettingsError`
+sym	python/drf/src/seampact/drf/runtime/access_classes.py	access_problems	function	public		Every problem of the api's `access` setting: a value of the wrong type, an unknown kind or name, a kind no
+sym	python/drf/src/seampact/drf/runtime/access_classes.py	imported_class	function	public	2	The class `path` names, a subclass of `base`; raises `SettingsError` naming `setting` and the fix.
+file	python/drf/src/seampact/drf/runtime/admission.py	What a generated DRF view does once DRF's `initial()` ran (ADR 0027 "DRF"): it checks the boundary's mark and
+sym	python/drf/src/seampact/drf/runtime/admission.py	ContractAdmission	class	public		A request the view admitted, and what it reads next.
+sym	python/drf/src/seampact/drf/runtime/admission.py	_EMPTY_SHAPE	variable	protected		
+sym	python/drf/src/seampact/drf/runtime/admission.py	_IF_NONE_MATCH	variable	protected		
+sym	python/drf/src/seampact/drf/runtime/admission.py	_PAGE_SHAPE	variable	protected		
+sym	python/drf/src/seampact/drf/runtime/admission.py	_QUERY_STRING	variable	protected		
+sym	python/drf/src/seampact/drf/runtime/admission.py	_page_facts	function	protected	2	The facts the paging style reads, by name, from the page the handler returned.
+sym	python/drf/src/seampact/drf/runtime/admission.py	_page_items	function	protected	2	
+sym	python/drf/src/seampact/drf/runtime/admission.py	_params	function	protected	3	
+sym	python/drf/src/seampact/drf/runtime/admission.py	admit	function	public		
+sym	python/drf/src/seampact/drf/runtime/admission.py	contract_error_reply	function	public		A generated contract exception raised by a handler or a hook, or a boundary refusal.
+sym	python/drf/src/seampact/drf/runtime/admission.py	declared_error_reply	function	public	2	A declared error the handler returned instead of raising it.
+file	python/drf/src/seampact/drf/runtime/boundary.py	The boundary middleware a DRF api's generated `<Api>Boundary` extends: the Django boundary, whose boot check also
+sym	python/drf/src/seampact/drf/runtime/boundary.py	DrfContractBoundary	class	public		
+file	python/drf/src/seampact/drf/runtime/decoded_body_parser.py	The one parser of the contract views (ADR 0027 "DRF"): DRF's `request.data` and `request.POST` are a copy of the
+sym	python/drf/src/seampact/drf/runtime/decoded_body_parser.py	DecodedBodyParser	class	public		
+sym	python/drf/src/seampact/drf/runtime/decoded_body_parser.py	_ANY_MEDIA	variable	protected		
+file	python/drf/src/seampact/drf/runtime/exception_handler.py	The exception handler of the contract views (ADR 0027 "DRF", "Exceptions"): each view returns its api's handler
+sym	python/drf/src/seampact/drf/runtime/exception_handler.py	ExceptionHandler	variable	public		
+sym	python/drf/src/seampact/drf/runtime/exception_handler.py	_CROSSED_VIEW	variable	protected		
+sym	python/drf/src/seampact/drf/runtime/exception_handler.py	_CSRF_INVALID	variable	protected		
+sym	python/drf/src/seampact/drf/runtime/exception_handler.py	_FORBIDDEN	variable	protected		
+sym	python/drf/src/seampact/drf/runtime/exception_handler.py	_MILLISECONDS_PER_SECOND	variable	protected		
+sym	python/drf/src/seampact/drf/runtime/exception_handler.py	_NOT_FOUND	variable	protected		
+sym	python/drf/src/seampact/drf/runtime/exception_handler.py	_RATE_LIMITED	variable	protected		
+sym	python/drf/src/seampact/drf/runtime/exception_handler.py	_UNAUTHENTICATED	variable	protected		
+sym	python/drf/src/seampact/drf/runtime/exception_handler.py	_is_contract_error	function	protected	2	
+sym	python/drf/src/seampact/drf/runtime/exception_handler.py	_role	function	protected	2	
+sym	python/drf/src/seampact/drf/runtime/exception_handler.py	_slots	function	protected	2	
+sym	python/drf/src/seampact/drf/runtime/exception_handler.py	contract_exception_reply	function	public		The contract reply for an exception a contract view raised.
+file	python/drf/src/seampact/drf/runtime/input_rules.py	The app's input rules on DRF (ADR 0028 section 4): `settings.SEAMPACT["<api>"]["input_rules"]` maps an operation id,
+sym	python/drf/src/seampact/drf/runtime/input_rules.py	INPUT_RULES_KEY	variable	public		
+sym	python/drf/src/seampact/drf/runtime/input_rules.py	RuleClass	variable	public		
+sym	python/drf/src/seampact/drf/runtime/input_rules.py	SerializerPartCheck	class	public		The rules of one part: the app's serializer, run on a copy of the part's validated data.
+sym	python/drf/src/seampact/drf/runtime/input_rules.py	_REF_KIND	variable	protected		
+sym	python/drf/src/seampact/drf/runtime/input_rules.py	_UNNAMED	variable	protected		DRF's code for an error raised without one: it names no rule.
+sym	python/drf/src/seampact/drf/runtime/input_rules.py	_checks	function	protected	2	
+sym	python/drf/src/seampact/drf/runtime/input_rules.py	_has_input	function	protected	2	
+sym	python/drf/src/seampact/drf/runtime/input_rules.py	_registered	function	protected	3	The registration of `own`, an operation id to its parts; raises `SettingsError` when it has another shape.
+sym	python/drf/src/seampact/drf/runtime/input_rules.py	_registration_problem	function	protected	2	
+sym	python/drf/src/seampact/drf/runtime/input_rules.py	_rule_class	function	protected	3	The serializer class `path` names; raises `SettingsError` for a value that is no dotted path to one.
+sym	python/drf/src/seampact/drf/runtime/input_rules.py	_rule_names	function	protected	2	
+sym	python/drf/src/seampact/drf/runtime/input_rules.py	_setting	function	protected	4	
+sym	python/drf/src/seampact/drf/runtime/input_rules.py	input_rules_problems	function	public		Every problem of the api's `input_rules` setting, each by operation and part with the fix.
+sym	python/drf/src/seampact/drf/runtime/input_rules.py	issues.rule_name	method	private		
+sym	python/drf/src/seampact/drf/runtime/input_rules.py	refuse_by_input_rules	function	public		
+file	python/drf/src/seampact/drf/runtime/serializers.py	The base of the generated serializers and the typed field (ADR 0027 "Types and validation").
+sym	python/drf/src/seampact/drf/runtime/serializers.py	ContractSerializer	class	public		Validates the decoded tree of one input part or object schema; it never saves or renders an instance.
+sym	python/drf/src/seampact/drf/runtime/serializers.py	ContractTextField	class	public		A contract string.
+sym	python/drf/src/seampact/drf/runtime/serializers.py	SerializerFields	variable	public		DRF's stubs type a serializer's fields with `Any`; the generated `get_fields()` returns this.
+sym	python/drf/src/seampact/drf/runtime/serializers.py	TypedValueField	class	public		Keeps a value of exactly `value_type` as the type layer gave it, so a date field refuses a date-time; anything
+sym	python/drf/src/seampact/drf/runtime/serializers.py	_ENUM	variable	protected		
+sym	python/drf/src/seampact/drf/runtime/serializers.py	_WRONG_TYPE	variable	protected		
+sym	python/drf/src/seampact/drf/runtime/serializers.py	_enum_member	function	protected	2	The enum member the type layer left as its wire text.
+file	python/drf/src/seampact/drf/runtime/session_csrf.py	The CSRF failure of DRF's `SessionAuthentication` on a contract route (ADR 0027 "Exceptions"): DRF checks CSRF only
+sym	python/drf/src/seampact/drf/runtime/session_csrf.py	CsrfRefusal	class	public		The CSRF failure of a `SessionAuthentication`.
+sym	python/drf/src/seampact/drf/runtime/session_csrf.py	_ENFORCE_CSRF	variable	protected		
+sym	python/drf/src/seampact/drf/runtime/session_csrf.py	csrf_tagged	function	public		The authenticator, its CSRF failure raised as `CsrfRefusal` when it is a `SessionAuthentication`.
+file	python/drf/src/seampact/drf/runtime/typed_input.py	Steps 6 to 8 on DRF (ADR 0027 "Types and validation"): the generated type layer checks every type of the
+sym	python/drf/src/seampact/drf/runtime/typed_input.py	MAX_RENDERED_ISSUES	variable	public	2	
+sym	python/drf/src/seampact/drf/runtime/typed_input.py	RuleName	variable	public		The rule an error code names, given the type use of the member that carries it.
+sym	python/drf/src/seampact/drf/runtime/typed_input.py	TypedParts	class	public		The parts as the serializer reads them, keyed by Python attribute, and the type layer's issues.
+sym	python/drf/src/seampact/drf/runtime/typed_input.py	_BODY	variable	protected		
+sym	python/drf/src/seampact/drf/runtime/typed_input.py	_IGNORE	variable	protected		
+sym	python/drf/src/seampact/drf/runtime/typed_input.py	_ITEM_RULES	variable	protected		
+sym	python/drf/src/seampact/drf/runtime/typed_input.py	_KEEP	variable	protected		
+sym	python/drf/src/seampact/drf/runtime/typed_input.py	_PARTS	variable	protected		The serializer's key of each part, and the `in` of its issues.
+sym	python/drf/src/seampact/drf/runtime/typed_input.py	_RULES	variable	protected		DRF's error codes and Django's validator codes as the contract names the rule; an array's length rule is its own.
+sym	python/drf/src/seampact/drf/runtime/typed_input.py	_TypeWalker	class	protected	3	Checks a decoded tree against its type use, renames object members to their Python attributes, converts
+sym	python/drf/src/seampact/drf/runtime/typed_input.py	_UNKNOWN_KEYS_RULE	variable	protected		
+sym	python/drf/src/seampact/drf/runtime/typed_input.py	_escaped	function	protected	5	
+sym	python/drf/src/seampact/drf/runtime/typed_input.py	_issues	function	protected	4	
+sym	python/drf/src/seampact/drf/runtime/typed_input.py	_param_pointer	function	protected	3	A parameter's pointer; a header's is lower case, since header names are not case sensitive.
+sym	python/drf/src/seampact/drf/runtime/typed_input.py	built_input	function	public		The input dataclass from the serializer's validated data, nested dataclasses built from their hints.
+sym	python/drf/src/seampact/drf/runtime/typed_input.py	contract_rule	function	public		The contract's rule for a DRF or Django error code; an array's length rules are its own.
+sym	python/drf/src/seampact/drf/runtime/typed_input.py	rendered	function	public		
+sym	python/drf/src/seampact/drf/runtime/typed_input.py	serializer_issues	function	public		
+sym	python/drf/src/seampact/drf/runtime/typed_input.py	typed_parts	function	public		
+file	python/drf/src/seampact/drf/runtime/validators.py	The value-rule validators of the generated serializers (ADR 0027 "Types and validation").
+sym	python/drf/src/seampact/drf/runtime/validators.py	Number	variable	public		
+sym	python/drf/src/seampact/drf/runtime/validators.py	_PATTERN_RULE	variable	protected		
+sym	python/drf/src/seampact/drf/runtime/validators.py	_checked	function	protected	4	
+sym	python/drf/src/seampact/drf/runtime/validators.py	bounds	function	public	2	
+sym	python/drf/src/seampact/drf/runtime/validators.py	length	function	public	2	`minLength` and `maxLength` under `rules: seampact-consistent`, counted in code points.
+sym	python/drf/src/seampact/drf/runtime/validators.py	multiple_of	function	public		
+sym	python/drf/src/seampact/drf/runtime/validators.py	pattern	function	public	5	The contract pattern, searched anywhere in the text as JSON Schema reads `pattern`.
+file	python/drf/src/seampact/drf/runtime/views.py	The base of the generated contract views (ADR 0027 "DRF").
+sym	python/drf/src/seampact/drf/runtime/views.py	Admission	class	public	2	A request the view admitted (the boundary's mark, the chosen route, steps 2 to 5), and what it reads next.
+sym	python/drf/src/seampact/drf/runtime/views.py	ContractView	class	public		
+sym	python/drf/src/seampact/drf/runtime/views.py	_NOT_FOUND_STATUS	variable	protected		
+sym	python/drf/src/seampact/drf/runtime/views.py	_RENDERER	variable	protected		

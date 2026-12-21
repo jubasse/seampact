@@ -1,0 +1,201 @@
+dir	scripts/release		Release scripts of release.yml: the version stamp and its...
+sub	scripts/release/jvm	The JVM side of release.yml: staging the Maven Central an...
+sub	scripts/release/php	Release scripts of the PHP mirrors: the mirror commits of...
+sub	scripts/release/python	Release scripts of the PyPI publish: the manifest of the ...
+sub	scripts/release/registry-proof	The registry proof of a release: one consumer per family ...
+file	scripts/release/README.md	Release scripts of release.yml: the version stamp and its check, the npm packing with its content check, the idempotent publish to npm, t...
+file	scripts/release/bounded-text.ts	Text from outside the run (a remote's stderr, an index's file names) cut to a length an error message can carry.
+sym	scripts/release/bounded-text.ts	ELLIPSIS	constant	private		Text from outside the run (a remote's stderr, an index's file names) cut to a length an error message can carry.
+sym	scripts/release/bounded-text.ts	boundedText	function	export		The text, or its first `maxLength` characters followed by the count of the ones cut.
+file	scripts/release/changeset-access.ts	The changesets side of the stamp: `access` turns "public" in `.changeset/config.json`, the form the package rules expect of a stamped rel...
+sym	scripts/release/changeset-access.ts	ACCESS_MEMBER	constant	private		
+sym	scripts/release/changeset-access.ts	CHANGESET_CONFIG	constant	export		
+sym	scripts/release/changeset-access.ts	RELEASE_CHANGESET_ACCESS	constant	export		
+sym	scripts/release/changeset-access.ts	changesetAccessEdit	function	export		
+file	scripts/release/check-version.ts	The version check of a release: every version field of the checkout is at the release version, as the stamp writes it.
+sym	scripts/release/check-version.ts	USAGE	constant	private		
+file	scripts/release/docs-versions.ts	The docs side of the stamp: the release version the install snippets show, so a reader who copies them gets the release the docs describe.
+sym	scripts/release/docs-versions.ts	DOCS_VERSION_FILES	constant	export		
+sym	scripts/release/docs-versions.ts	GRADLE_PLUGIN	constant	private		
+sym	scripts/release/docs-versions.ts	MAVEN_PLUGIN	constant	private		
+sym	scripts/release/docs-versions.ts	SEAMPACT_VERSION_PROPERTY	constant	private		
+sym	scripts/release/docs-versions.ts	docsVersionEdits	function	export		
+file	scripts/release/generated-versions.ts	The generated side of the stamp: the version each committed golden tree embeds.
+sym	scripts/release/generated-versions.ts	GeneratedVersionForm	interface	private		
+sym	scripts/release/generated-versions.ts	GoldenTree	interface	private		
+sym	scripts/release/generated-versions.ts	IR_PACK_VERSION	constant	private		
+sym	scripts/release/generated-versions.ts	JAVA_GENERATOR_VERSION	constant	private		
+sym	scripts/release/generated-versions.ts	NODE_GENERATED_BY_HEADER	constant	private		
+sym	scripts/release/generated-versions.ts	NODE_GOLDEN_HEADER	constant	private		
+sym	scripts/release/generated-versions.ts	NODE_SNAPSHOT_HEADER	constant	private		
+sym	scripts/release/generated-versions.ts	PHP_GENERATED_BY	constant	private		
+sym	scripts/release/generated-versions.ts	PYTHON_GENERATED_BY	constant	private		
+sym	scripts/release/generated-versions.ts	SOURCE_MAP_PACK_VERSION	constant	private		
+file	scripts/release/json-record.ts	The JSON object test the release scripts read manifests and registry answers with.
+sym	scripts/release/json-record.ts	isJsonRecord	function	export		The JSON object test the release scripts read manifests and registry answers with.
+file	scripts/release/jvm-versions.ts	The JVM side of the stamp: `version` in `jvm/gradle.properties`, which Gradle gives every project of the build, and the `seampact.version...
+sym	scripts/release/jvm-versions.ts	CONSUMER_MAVEN_BUILD	constant	private		
+sym	scripts/release/jvm-versions.ts	CONSUMER_SEAMPACT_VERSION	constant	private		
+sym	scripts/release/jvm-versions.ts	GRADLE_PROPERTIES	constant	export		
+sym	scripts/release/jvm-versions.ts	VERSION_LINE	constant	private		
+sym	scripts/release/jvm-versions.ts	gradlePropertiesEdits	function	private	2	
+sym	scripts/release/jvm-versions.ts	jvmVersionEdits	function	export		
+file	scripts/release/latest-release.ts	Whether a release is marked latest on GitHub: only when its version is above every published release, so a hotfix of an older line never ...
+sym	scripts/release/latest-release.ts	STANDARD_INPUT	constant	private		
+sym	scripts/release/latest-release.ts	TAG_PREFIX	constant	private		
+sym	scripts/release/latest-release.ts	compareVersions	function	private	2	
+sym	scripts/release/latest-release.ts	isLatestRelease	function	export		Tags outside the `v<MAJOR.MINOR.PATCH>` form this workflow writes are no release of it, and are not compared.
+file	scripts/release/npm-versions.ts	The npm side of the stamp: every workspace `package.json` at the release version, and the published packages without `private`.
+sym	scripts/release/npm-versions.ts	MANIFEST	constant	private		
+sym	scripts/release/npm-versions.ts	PUBLISHED_PACKAGES	constant	export		
+sym	scripts/release/npm-versions.ts	UNPUBLISHED_PACKAGES	constant	export		The binary is a release asset (ADR 0009), and the docs site is deployed, not installed.
+sym	scripts/release/npm-versions.ts	checkEveryPackageIsClassified	function	private	2	
+sym	scripts/release/npm-versions.ts	manifestEdit	function	private	2	
+sym	scripts/release/npm-versions.ts	npmVersionEdits	function	export		
+sym	scripts/release/npm-versions.ts	publishedPackageNames	function	export		The npm names of the published packages, read from their manifests in the checkout.
+file	scripts/release/pack-npm.ts	Builds and packs every published npm package into one directory, then checks each tarball's contents; the directory is the artefact the b...
+sym	scripts/release/pack-npm.ts	PackRun	interface	private	2	
+sym	scripts/release/pack-npm.ts	TARBALL_PACKAGE_DIRECTORY	constant	private		
+sym	scripts/release/pack-npm.ts	USAGE	constant	private		
+sym	scripts/release/pack-npm.ts	buildAndPack	function	private	2	
+sym	scripts/release/pack-npm.ts	packageProblems	function	private	2	
+sym	scripts/release/pack-npm.ts	tarballFile	function	private	3	
+sym	scripts/release/pack-npm.ts	tarballFiles	function	private	2	
+sym	scripts/release/pack-npm.ts	trackedFiles	function	private	2	
+file	scripts/release/pack-versions.ts	The pack side of the stamp: the `pack.version` of each published pack's manifest, which the loader requires to equal the version of the p...
+sym	scripts/release/pack-versions.ts	PACK_VERSION_LINE	constant	export		The `version` of the one-line `pack: { name: ..., version: ..., ...
+sym	scripts/release/pack-versions.ts	packEntry	function	export		The pack manifest a package.json names in `seampact.pack`, relative to the package.
+sym	scripts/release/pack-versions.ts	packManifest	function	private	2	The repository-relative path of the pack manifest the package's `seampact.pack` names.
+sym	scripts/release/pack-versions.ts	packVersionEdits	function	export		
+file	scripts/release/publish-npm.ts	The idempotent npm publish of the packed tarballs: exactly the ones pack-npm's manifest lists, checked against it and against the package...
+sym	scripts/release/publish-npm.ts	FIRST_RATE_LIMIT_PAUSE_MILLISECONDS	constant	private		The pauses on a 429 double from the first; their total stays well under the publish job's 20-minute timeout.
+sym	scripts/release/publish-npm.ts	HTTP_NOT_FOUND	constant	private		
+sym	scripts/release/publish-npm.ts	HTTP_TOO_MANY_REQUESTS	constant	private		
+sym	scripts/release/publish-npm.ts	NPM	constant	private		
+sym	scripts/release/publish-npm.ts	NPM_OUTPUT_MAX_BYTES	constant	private		npm's output is read whole: far above the 1 MiB default of spawnSync, which would end npm with ENOBUFS.
+sym	scripts/release/publish-npm.ts	NPM_RATE_LIMITED	constant	private		npm prints `npm error code E429` and `429 Too Many Requests` when it refuses a publish for its rate.
+sym	scripts/release/publish-npm.ts	PlannedPublish	interface	export		
+sym	scripts/release/publish-npm.ts	PublishOutcome	alias	export		What publishing one tarball gave: published, or refused for the registry's rate.
+sym	scripts/release/publish-npm.ts	PublishPlan	interface	export		
+sym	scripts/release/publish-npm.ts	REGISTRY_TIMEOUT_MILLISECONDS	constant	private		A registry that does not answer within this time fails the job instead of holding it to its timeout.
+sym	scripts/release/publish-npm.ts	RateLimitStop	interface	private		
+sym	scripts/release/publish-npm.ts	RegistryHolding	alias	private		
+sym	scripts/release/publish-npm.ts	TOTAL_RATE_LIMIT_WAIT_MILLISECONDS	constant	private		
+sym	scripts/release/publish-npm.ts	USAGE	constant	private		
+sym	scripts/release/publish-npm.ts	fetchPackument	function	private	3	
+sym	scripts/release/publish-npm.ts	publish	function	private	9	
+sym	scripts/release/publish-npm.ts	publishInOrder	function	export		Publishes the plan in order and answers how many were published.
+sym	scripts/release/publish-npm.ts	publishPlan	function	export		Asks the registry for each version; throws a `ReleaseError` naming every version held with other bytes.
+sym	scripts/release/publish-npm.ts	rateLimitStop	function	private	2	
+sym	scripts/release/publish-npm.ts	rateLimitWait	constant	export		
+sym	scripts/release/publish-npm.ts	registryHolding	function	private	2	
+sym	scripts/release/publish-npm.ts	versionIntegrity	function	private	2	The version's integrity, `undefined` when the version is absent, `null` when it is listed without one.
+file	scripts/release/python-versions.ts	The Python side of the stamp: the `project.version` of every `python/*/pyproject.toml`, each requirement on another seampact distribution...
+sym	scripts/release/python-versions.ts	DEPENDENCIES_START	constant	private		
+sym	scripts/release/python-versions.ts	EXACT_PIN	constant	private		
+sym	scripts/release/python-versions.ts	NAME_LINE	constant	private		
+sym	scripts/release/python-versions.ts	OPTIONAL_DEPENDENCIES_TABLE	constant	private		
+sym	scripts/release/python-versions.ts	PROJECT_TABLE	constant	private		
+sym	scripts/release/python-versions.ts	PYPROJECT	constant	private		
+sym	scripts/release/python-versions.ts	PYTHON_DIRECTORY	constant	private		
+sym	scripts/release/python-versions.ts	PinContext	interface	private		
+sym	scripts/release/python-versions.ts	Project	interface	export		
+sym	scripts/release/python-versions.ts	QUOTED_STRING	constant	private		
+sym	scripts/release/python-versions.ts	REQUIREMENT	constant	private		
+sym	scripts/release/python-versions.ts	TABLE_HEADER	constant	private		
+sym	scripts/release/python-versions.ts	UV_LOCK	constant	export		
+sym	scripts/release/python-versions.ts	VERSION_LINE	constant	private		
+sym	scripts/release/python-versions.ts	escapedForPattern	function	private	2	
+sym	scripts/release/python-versions.ts	lockEdit	function	private	2	
+sym	scripts/release/python-versions.ts	normalizedName	function	export	2	PEP 503: names compare lower-cased, with runs of `-`, `_` and `.` as one `-`.
+sym	scripts/release/python-versions.ts	pinnedRequirement	function	private	2	
+sym	scripts/release/python-versions.ts	projectEdit	function	private	2	
+sym	scripts/release/python-versions.ts	projectName	function	private	2	
+sym	scripts/release/python-versions.ts	pythonProjects	function	export	2	Every Python project of the workspace with its distribution name, sorted by directory.
+sym	scripts/release/python-versions.ts	pythonVersionEdits	function	export		
+sym	scripts/release/python-versions.ts	versionLine	function	private	2	
+file	scripts/release/rate-limit-wait.ts	The waits a release script spends on a registry's 429 Too Many Requests: a doubling pause, or the one the registry asks for in `Retry-Aft...
+sym	scripts/release/rate-limit-wait.ts	MILLISECONDS_PER_SECOND	constant	private		
+sym	scripts/release/rate-limit-wait.ts	Pause	alias	export		
+sym	scripts/release/rate-limit-wait.ts	RateLimitWait	class	export		
+sym	scripts/release/rate-limit-wait.ts	RateLimitWait.beforeRetry	method	public		Waits before the next attempt: the registry's own delay when it gave one, else the doubling pause, cut to what is left of the total.
+sym	scripts/release/rate-limit-wait.ts	RateLimitWait.constructor	method	public		
+sym	scripts/release/rate-limit-wait.ts	RateLimitWait.waitedMinutes	method	public		The minutes waited so far, rounded up, for a message.
+sym	scripts/release/rate-limit-wait.ts	WHOLE_SECONDS	constant	private		
+sym	scripts/release/rate-limit-wait.ts	retryAfterMilliseconds	function	export	3	A `Retry-After` header in milliseconds: whole seconds or an HTTP date; `undefined` when absent or unreadable.
+sym	scripts/release/rate-limit-wait.ts	sleep	constant	export		
+file	scripts/release/registry-failure.sh	Reads a failed job's log on stdin and tells whether it failed on a registry or network error rather than on the code: prints the first li...
+file	scripts/release/release-cli.ts	The command line shared by the release scripts: arguments parsed strictly, `--root` defaulting to this repository, and a `ReleaseError` p...
+sym	scripts/release/release-cli.ts	EXIT_FAILURE	constant	private		
+sym	scripts/release/release-cli.ts	REPOSITORY_ROOT	constant	private		
+sym	scripts/release/release-cli.ts	ROOT_OPTION	constant	export		
+sym	scripts/release/release-cli.ts	parsedArguments	function	export		
+sym	scripts/release/release-cli.ts	repositoryRoot	function	export		
+sym	scripts/release/release-cli.ts	runReleaseCommand	function	export		
+file	scripts/release/release-version.ts	The one version a release gives every package of every ecosystem, and the error the release scripts fail with.
+sym	scripts/release/release-version.ts	DEVELOPMENT_VERSION	constant	export		The version every package carries between releases.
+sym	scripts/release/release-version.ts	DRY_RUN_VERSION	constant	export		The version a pull request's dry run stamps: a release form no real run ever publishes.
+sym	scripts/release/release-version.ts	RELEASE_VERSION_PATTERN	constant	private		`MAJOR.MINOR.PATCH` only: npm, PyPI and Maven spell a pre-release differently, so one string cannot serve all three.
+sym	scripts/release/release-version.ts	RUN_MODES	constant	export		
+sym	scripts/release/release-version.ts	ReleaseError	class	export		A release input or checkout the release cannot go on with; the message names the file and the fix.
+sym	scripts/release/release-version.ts	RunMode	alias	export		
+sym	scripts/release/release-version.ts	hasReleaseForm	function	export		`MAJOR.MINOR.PATCH`, the development version included.
+sym	scripts/release/release-version.ts	isReleaseVersion	function	export		
+sym	scripts/release/release-version.ts	releaseVersion	function	export		The version, or a `ReleaseError` naming the accepted form.
+sym	scripts/release/release-version.ts	runVersion	function	export		The version of a run: any release form for a dry run, `DRY_RUN_VERSION` when it names none; a real run names its version and refuses the ...
+file	scripts/release/run-gate-workflows.sh	Starts every workflow of <workflow-list> on <ref> and waits until every run completes.
+sym	scripts/release/run-gate-workflows.sh	failed_log_of	function	-		The failed jobs' log of a completed run, which can lag the run: an unreadable or empty log is read again after a doubling pause.
+sym	scripts/release/run-gate-workflows.sh	rerun_on_registry_failure	function	-		Reruns the failed jobs of a failed run when their log names a registry error; fails, saying why, otherwise.
+sym	scripts/release/run-gate-workflows.sh	run_state_of	function	-		The status, conclusion, commit and attempt number of a run, on one line; a failed read is retried, and only the last failure fails.
+file	scripts/release/run-version.ts	The version check of a release run, before anything is built: a release form, and not the development version in a real run.
+sym	scripts/release/run-version.ts	USAGE	constant	private		
+sym	scripts/release/run-version.ts	isRunMode	constant	private		
+file	scripts/release/runtime-versions.ts	The runtime side of the stamp: the version constant each runtime carries (ADR 0025, "Version guards").
+sym	scripts/release/runtime-versions.ts	RUNTIME_CONSTANTS	constant	export		
+sym	scripts/release/runtime-versions.ts	RuntimeConstant	interface	private		
+sym	scripts/release/runtime-versions.ts	runtimeVersionEdits	function	export		
+file	scripts/release/stamp.ts	Writes the release version into every version field of the repository: run once on the release branch, then commit.
+sym	scripts/release/stamp.ts	USAGE	constant	private		
+file	scripts/release/start-verdaccio.sh	Starts the local npm registry of the release rehearsal in the background and registers a throwaway publisher.
+file	scripts/release/tarball-contents.ts	
+sym	scripts/release/tarball-contents.ts	DEPENDENCY_FIELDS	constant	private		
+sym	scripts/release/tarball-contents.ts	ExpectedPackage	interface	export		
+sym	scripts/release/tarball-contents.ts	LOCAL_SPECIFIER	constant	private		
+sym	scripts/release/tarball-contents.ts	PACKED_BY_PNPM	constant	private		`pnpm pack` writes the manifest and copies the workspace LICENSE when the package has none.
+sym	scripts/release/tarball-contents.ts	PackedPackage	interface	export		
+sym	scripts/release/tarball-contents.ts	REPOSITORY_URL	constant	export		
+sym	scripts/release/tarball-contents.ts	REQUIRED_FILES	constant	private		
+sym	scripts/release/tarball-contents.ts	RUNTIME_DEPENDENCY_FIELDS	constant	private		
+sym	scripts/release/tarball-contents.ts	SEAMPACT_SCOPE	constant	private		
+sym	scripts/release/tarball-contents.ts	TEST_DIRECTORY_NAMES	constant	private		
+sym	scripts/release/tarball-contents.ts	TEST_FILE_NAME	constant	private		
+sym	scripts/release/tarball-contents.ts	fileProblems	function	private	2	
+sym	scripts/release/tarball-contents.ts	manifestProblems	function	private	2	
+sym	scripts/release/tarball-contents.ts	packManifestProblems	function	private	2	The loader refuses a pack whose manifest version differs from its package.json (grammar section 02).
+sym	scripts/release/tarball-contents.ts	repositoryProblems	function	private	2	npm refuses a provenance statement whose source repository differs from the manifest's `repository`.
+sym	scripts/release/tarball-contents.ts	seampactDependencyProblems	function	private	2	A range would let an install mix two releases; a local specifier is reported on its own above.
+sym	scripts/release/tarball-contents.ts	tarballProblems	function	export		One line per problem, each naming the file or field; empty when the tarball can be published.
+file	scripts/release/tarball-manifest.ts	The manifest of the packed tarballs: the file, name, version and SHA-256 of each, written by pack-npm and passed to the publish jobs as a...
+sym	scripts/release/tarball-manifest.ts	ExpectedRelease	interface	export		What a release publishes: the names of its packages, each at its version.
+sym	scripts/release/tarball-manifest.ts	TARBALL_MANIFEST_FILE	constant	private		
+sym	scripts/release/tarball-manifest.ts	Tarball	interface	export		
+sym	scripts/release/tarball-manifest.ts	TarballManifestEntry	interface	export		
+sym	scripts/release/tarball-manifest.ts	directoryProblems	function	private	2	
+sym	scripts/release/tarball-manifest.ts	manifestTarballs	function	export		The tarballs the manifest lists, once the directory holds exactly them with their hashes, each tarball's own manifest names the listed pa...
+sym	scripts/release/tarball-manifest.ts	packedIdentity	function	export	3	The name and version of a tarball's own package.json; a tarball without them is refused by file.
+sym	scripts/release/tarball-manifest.ts	parsedTarballManifest	function	export		
+sym	scripts/release/tarball-manifest.ts	releaseProblems	function	private	2	
+sym	scripts/release/tarball-manifest.ts	tarballManifest	function	export		
+file	scripts/release/verify-assets.sh	The check of the release assets before any upload: SHA256SUMS is the manifest the binary call hashed (and, in a real run, attested), and ...
+file	scripts/release/version-edit.ts	The edit the stamp makes to one version file: its text before and after, and each change in words, which the version check reports when t...
+sym	scripts/release/version-edit.ts	CRLF	constant	private		
+sym	scripts/release/version-edit.ts	VersionEdit	interface	export		
+sym	scripts/release/version-edit.ts	VersionField	interface	export		One version a file spells, in the form `lineVersionEdit` reads it.
+sym	scripts/release/version-edit.ts	fieldsVersionEdit	function	export	2	The edit of several versions one file spells, each in its own known line.
+sym	scripts/release/version-edit.ts	lineVersionEdit	function	export		The edit of the one version a file spells in a known line: `line` captures the text before the version, the version and the text after it.
+sym	scripts/release/version-edit.ts	readRepositoryFile	function	export		The file's text with LF line endings, so the stamp's patterns read a Windows checkout as on Linux.
+sym	scripts/release/version-edit.ts	writeVersionEdit	function	export		Writes the edit's text in the line endings the file has on disk.
+file	scripts/release/version-plan.ts	Every version edit of a release, across npm, changesets, the packs, the runtime constants, the JVM, Python, the generator version of the ...
+sym	scripts/release/version-plan.ts	pendingVersionChanges	function	export		One line per change, `<file>: <change>`, for the files not at the version yet.
+sym	scripts/release/version-plan.ts	releaseVersionEdits	function	export		
+sym	scripts/release/version-plan.ts	versionFileEdits	function	export	2	The version fields outside the npm manifests and the changesets config, which the package rules read themselves.

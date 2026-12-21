@@ -1,0 +1,59 @@
+dir	crates/lint/src		The contract lint, ported from `packages/core/lint/src` w...
+sub	crates/lint/src/rules	The core rules, one module each, in the order of the gram...
+file	crates/lint/src/core_rule.rs	The core rules of the `seampact` plugin, in the order of the grammar table.
+sym	crates/lint/src/core_rule.rs	CORE_PLUGIN_NAME	constant	pub(crate)		The name of the plugin that owns the core rules; the prefix of their ids.
+sym	crates/lint/src/core_rule.rs	CoreRule	enum	pub		A rule of the core plugin.
+sym	crates/lint/src/core_rule.rs	CoreRule.ALL	constant	pub		Every core rule, in the order the rules run.
+sym	crates/lint/src/core_rule.rs	CoreRule.as_str	method	pub		The full id text, `seampact/<name>`.
+sym	crates/lint/src/core_rule.rs	CoreRule.check	method	pub(crate)		The findings of the rule over one api.
+sym	crates/lint/src/core_rule.rs	CoreRule.rule_id	method	pub		The rule as a diagnostic's rule id.
+file	crates/lint/src/error.rs	The error of the lint: a bug.
+sym	crates/lint/src/error.rs	LintError	enum	pub		What stops the lint: a bug.
+file	crates/lint/src/lib.rs	The contract lint, ported from `packages/core/lint/src` without the plugin loader (ADR 0031): [`run_lint`] runs the core rules over one c...
+sym	crates/lint/src/lib.rs	RULE_IDS	constant	pub		Every rule id the crate reports, read by the oracle's rule id registry.
+sym	crates/lint/src/lib.rs	core_rule	module	private		
+sym	crates/lint/src/lib.rs	error	module	private		
+sym	crates/lint/src/lib.rs	lint_finding	module	private		
+sym	crates/lint/src/lib.rs	lint_setting_rule	module	private		
+sym	crates/lint/src/lib.rs	origins	module	private		
+sym	crates/lint/src/lib.rs	resolve	module	private		
+sym	crates/lint/src/lib.rs	rules	module	private	2	
+sym	crates/lint/src/lib.rs	run_lint	module	private	2	
+file	crates/lint/src/lint_finding.rs	What a rule reads and what it reports.
+sym	crates/lint/src/lint_finding.rs	LintFinding	struct	pub(crate)		One finding of a rule.
+sym	crates/lint/src/lint_finding.rs	LintRuleContext	struct	pub(crate)		What a rule's check reads.
+file	crates/lint/src/lint_setting_rule.rs	The rules of the diagnostics about the `lint` settings themselves.
+sym	crates/lint/src/lint_setting_rule.rs	LintSettingRule	enum	pub		A rule that reports a `lint.rules` or `lint.allow` entry.
+sym	crates/lint/src/lint_setting_rule.rs	LintSettingRule.ALL	constant	pub		Every rule of the settings.
+sym	crates/lint/src/lint_setting_rule.rs	LintSettingRule.as_str	method	pub		The full id text.
+sym	crates/lint/src/lint_setting_rule.rs	LintSettingRule.rule_id	method	pub		The rule as a diagnostic's rule id.
+file	crates/lint/src/origins.rs	Origins as the rules read them: the contract's own elements only, and the node a key is written on.
+sym	crates/lint/src/origins.rs	LintOriginGroup	struct	pub(crate)		The entries written at one origin, in the order they were met.
+sym	crates/lint/src/origins.rs	lint_group_by_origin	function	pub(crate)		Groups entries by origin key, first met first.
+sym	crates/lint/src/origins.rs	lint_node_of	function	pub(crate)		The origin of the node that holds the key `origin` names (`/surfaces/app/routes/tasks/access` gives the route).
+sym	crates/lint/src/origins.rs	lint_origin_key	function	pub(crate)		The side table key of an origin, `<layer>#<pointer>`.
+sym	crates/lint/src/origins.rs	lint_owns_origin	function	pub(crate)		Whether the contract wrote the element: a core declaration has no file, a relay copy is linted by its own api.
+sym	crates/lint/src/origins.rs	lint_routes_named	function	pub(crate)		`route 'a'` for one operation, `routes 'a', 'b'` for several.
+file	crates/lint/src/resolve.rs	Severity and allows (ADR 0006 section 4, grammar 12): a rule's severity is the contract's setting, else the rule's default; an allow sile...
+sym	crates/lint/src/resolve.rs	EffectiveSeverity	enum	pub(crate)		What a rule does once the contract's setting is read.
+sym	crates/lint/src/resolve.rs	LINT_RESERVED_RULE_IDS	constant	pub(crate)		Ids the grammar table lists that no rule implements yet: the compiler refuses an unresolved output subject instead of writing `always: ab...
+sym	crates/lint/src/resolve.rs	MentionPlace	enum	private		Where a rule id is named in the settings.
+sym	crates/lint/src/resolve.rs	MentionPlace.as_str	method	private		
+sym	crates/lint/src/resolve.rs	RuleMention	struct	private		A rule id named in `lint.rules` or `lint.allow`.
+sym	crates/lint/src/resolve.rs	allow_covers	function	private		
+sym	crates/lint/src/resolve.rs	allow_entry_origin	function	private		The side table origin of the allow entry, else the origin of the allows list.
+sym	crates/lint/src/resolve.rs	diagnostic_origin_of	function	pub(crate)		An origin as a diagnostic's, without the api of a relay copy.
+sym	crates/lint/src/resolve.rs	is_below	function	private		
+sym	crates/lint/src/resolve.rs	lint_is_allowed	function	pub(crate)		Whether an allow for `rule_id` covers one of `places`.
+sym	crates/lint/src/resolve.rs	lint_severity_of	function	pub(crate)		The severity of the rule `id`: the contract's setting, else `default`.
+sym	crates/lint/src/resolve.rs	lint_unknown_rule_diagnostics	function	pub(crate)		One diagnostic per setting that names a rule no core rule has, once per place.
+sym	crates/lint/src/resolve.rs	mentions_of	function	private		
+sym	crates/lint/src/resolve.rs	plugin_prefix	function	private		The plugin name before the first `/` of a rule id, empty without one.
+sym	crates/lint/src/resolve.rs	same_origin	function	private		
+sym	crates/lint/src/resolve.rs	unclaimed_rule_diagnostic	function	private		
+sym	crates/lint/src/resolve.rs	unknown_rule_diagnostic	function	private		
+file	crates/lint/src/run_lint.rs	The lint of one compiled api.
+sym	crates/lint/src/run_lint.rs	RunLintInput	struct	pub		What the lint of one api reads, borrowed from the compilation.
+sym	crates/lint/src/run_lint.rs	diagnostic_of	function	private	2	
+sym	crates/lint/src/run_lint.rs	finding_origin	function	private	2	
+sym	crates/lint/src/run_lint.rs	run_lint	function	pub		The diagnostics of the core rules over one api, sorted.

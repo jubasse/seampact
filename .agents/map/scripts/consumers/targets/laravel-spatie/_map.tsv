@@ -1,0 +1,6 @@
+dir	scripts/consumers/targets/laravel-spatie		The Laravel spatie consumer (CHK-074, CHK-097): the Larav...
+sub	scripts/consumers/targets/laravel-spatie/app/Models	
+sub	scripts/consumers/targets/laravel-spatie/app/Spatie	
+sub	scripts/consumers/targets/laravel-spatie/database/migrations	
+sub	scripts/consumers/targets/laravel-spatie/suite	
+file	scripts/consumers/targets/laravel-spatie/README.md	The Laravel spatie consumer (CHK-074, CHK-097): the Laravel consumer's app with seampact/laravel-spatie and spatie/laravel-permission ins...

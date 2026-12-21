@@ -1,0 +1,99 @@
+dir	crates/compiler/src		The compiler of the Rust port: the stages in run order.
+sub	crates/compiler/src/oracle	
+file	crates/compiler/src/context.rs	The readers and the context of one half of one api.
+sym	crates/compiler/src/context.rs	HalfReaders	struct	pub		What every half of one api reads besides the draft: its conventions and its inherited-setting reader, built once from the api's raw tree.
+sym	crates/compiler/src/context.rs	HalfReaders.context	method	pub	3	The context of one half: what it reads, and the sink its diagnostics go to.
+sym	crates/compiler/src/context.rs	HalfReaders.new	method	pub		The readers of `raw`.
+file	crates/compiler/src/half_run.rs	The dispatch of one half: which crate runs it and how its output joins the draft.
+sym	crates/compiler/src/half_run.rs	merge_answer	function	pub(crate)	6	Merges what a later half's entry answered into `draft` with `merge`.
+sym	crates/compiler/src/half_run.rs	run_half	function	pub		Runs the later half `half` over `draft`, reading schemas through `schemas`, and merges its output into it.
+sym	crates/compiler/src/half_run.rs	run_tree_schemas	function	pub		Runs `tree.schemas` over `draft`, merges its catalogues into it and answers the service every later half reads schemas through.
+file	crates/compiler/src/lib.rs	The compiler of the Rust port: the stages in run order.
+sym	crates/compiler/src/lib.rs	context	module	private		
+sym	crates/compiler/src/lib.rs	half_run	module	private		
+sym	crates/compiler/src/lib.rs	oracle	module	pub	4	
+sym	crates/compiler/src/lib.rs	orchestrator	module	private		
+sym	crates/compiler/src/lib.rs	relay	module	private	2	
+sym	crates/compiler/src/lib.rs	result	module	private		
+sym	crates/compiler/src/lib.rs	stages	module	private	2	
+file	crates/compiler/src/oracle.rs	The oracle subject: the compiler as `cargo xtask oracle` runs it over a fixture.
+sym	crates/compiler/src/oracle.rs	CompileFailure	enum	private		Why a fixture could not be compiled at all.
+sym	crates/compiler/src/oracle.rs	CompilerSubject	struct	pub		The compiler the oracle checks.
+sym	crates/compiler/src/oracle.rs	CompilerSubject.compile	method	public		
+sym	crates/compiler/src/oracle.rs	CompilerSubject.replay_schema_calls	method	public		
+sym	crates/compiler/src/oracle.rs	CompilerSubject.rule_id_registry	method	public		
+sym	crates/compiler/src/oracle.rs	CompilerSubject.run_half	method	public		
+sym	crates/compiler/src/oracle.rs	FINALIZE_STAGE	constant	private		
+sym	crates/compiler/src/oracle.rs	LINK_STAGE	constant	private		The stage name of the link rules.
+sym	crates/compiler/src/oracle.rs	LOAD_STAGE	constant	private		The stage name of the load rules: the second segment of their ids.
+sym	crates/compiler/src/oracle.rs	VALIDATE_STAGE	constant	private		The stage name of the validate rules.
+sym	crates/compiler/src/oracle.rs	WORKSPACE_STAGE	constant	private		The stage name of the relay order rule.
+sym	crates/compiler/src/oracle.rs	compilation_of	function	private	2	
+sym	crates/compiler/src/oracle.rs	compile_fixture	function	private	2	Compiles the fixture, without the `imports` option: a fixture whose workspace declares `imports` is excluded by the oracle.
+sym	crates/compiler/src/oracle.rs	compiled_api_of	function	private	2	
+sym	crates/compiler/src/oracle.rs	half	module	private		
+sym	crates/compiler/src/oracle.rs	recorded_service	module	private		
+sym	crates/compiler/src/oracle.rs	replay	module	private		
+sym	crates/compiler/src/oracle.rs	rule_id_stages	function	private	2	The rule ids of every stage, each from the crate that reports them.
+file	crates/compiler/src/orchestrator.rs	The orchestrator: load, validate, relay order, the six halves of each api, link, finalize.
+sym	crates/compiler/src/orchestrator.rs	ApiRun	struct	private		One api of the run: where its raw tree is, what it reported, what finalize gave.
+sym	crates/compiler/src/orchestrator.rs	HalfStep	enum	private	3	Whether the next half of an api runs.
+sym	crates/compiler/src/orchestrator.rs	HalvesEnd	enum	private		How the six halves of one api ended.
+sym	crates/compiler/src/orchestrator.rs	HalvesRun	struct	private		The six halves of one api and every diagnostic they reported.
+sym	crates/compiler/src/orchestrator.rs	PipelineOptions	struct	pub		What a run reads and where it starts.
+sym	crates/compiler/src/orchestrator.rs	Run	struct	private	2	The state of one run after load.
+sym	crates/compiler/src/orchestrator.rs	Run.apply_validation	method	private	2	Whether validate reported anything, which stops the run.
+sym	crates/compiler/src/orchestrator.rs	Run.check_every_api_has_a_draft	method	private	2	With no error anywhere, every api ran all its halves, so every api has its draft.
+sym	crates/compiler/src/orchestrator.rs	Run.clean	method	private	3	
+sym	crates/compiler/src/orchestrator.rs	Run.complete	method	private	2	The run after validate: relay order, the halves of each api, link, finalize.
+sym	crates/compiler/src/orchestrator.rs	Run.finalize	method	private	6	Finalize of every api, each taking its draft by value.
+sym	crates/compiler/src/orchestrator.rs	Run.finish	method	private	4	
+sym	crates/compiler/src/orchestrator.rs	Run.link	method	private	6	The link pass over every api's derived draft, in workspace order.
+sym	crates/compiler/src/orchestrator.rs	Run.new	method	private	2	
+sym	crates/compiler/src/orchestrator.rs	Run.raw_of	method	private		
+sym	crates/compiler/src/orchestrator.rs	Run.register_apis	method	private	2	A name written twice keeps its first position and its last raw tree, as a `Map` built from pairs.
+sym	crates/compiler/src/orchestrator.rs	Run.run_apis	method	private	2	The halves of every api in relay order; a stopped api, or one that relays to a stopped one, gets no draft.
+sym	crates/compiler/src/orchestrator.rs	Run.run_of	method	private		
+sym	crates/compiler/src/orchestrator.rs	compile_workspace	function	pub		Compiles a workspace; see the module documentation for the stop rule.
+sym	crates/compiler/src/orchestrator.rs	has_error	function	private	2	
+sym	crates/compiler/src/orchestrator.rs	keep_or_stop	function	private	3	Keeps what a half that ran reported; an error stops the api.
+sym	crates/compiler/src/orchestrator.rs	run_halves	function	private	2	The six halves of one api, each a step of the stop rule: one that reports an error completes, and no later half runs.
+sym	crates/compiler/src/orchestrator.rs	sorted	function	pub(crate)	3	The diagnostics in the order users see, their spans read in `spans`.
+file	crates/compiler/src/relay.rs	The relay order of a workspace (ADR 0006 section 1): each api compiles after every workspace api its relay routes name, in workspace orde...
+sym	crates/compiler/src/relay.rs	RELAYS_MEMBER	constant	private		
+sym	crates/compiler/src/relay.rs	RELAY_CYCLE_RULE_ID	constant	pub(crate)		The rule id a relay cycle is reported under.
+sym	crates/compiler/src/relay.rs	RULE_IDS	constant	pub(crate)		Every rule id the relay order reports, read by the oracle's rule id registry.
+sym	crates/compiler/src/relay.rs	RelayComponents	struct	private		The strongly connected components of the relay graph, each listed in workspace order, in the order Tarjan completes them.
+sym	crates/compiler/src/relay.rs	RelayComponents.members_of	method	private		
+sym	crates/compiler/src/relay.rs	Tarjan	struct	private	2	
+sym	crates/compiler/src/relay.rs	Tarjan.complete_component	method	private	2	
+sym	crates/compiler/src/relay.rs	Tarjan.connect	method	private		
+sym	crates/compiler/src/relay.rs	Tarjan.index_of	method	private		
+sym	crates/compiler/src/relay.rs	Tarjan.low_link_of	method	private		
+sym	crates/compiler/src/relay.rs	WORKSPACE_RELAY_CYCLE_RULE	constant	private		
+sym	crates/compiler/src/relay.rs	WorkspaceRelayRoute	struct	private		A relay route of an api that names a workspace api, located at its `relays` member.
+sym	crates/compiler/src/relay.rs	check_relay_order	function	pub		Checks that the order lists every workspace api once and no other name.
+sym	crates/compiler/src/relay.rs	is_component_placed	function	private		
+sym	crates/compiler/src/relay.rs	is_ready	function	private	2	
+sym	crates/compiler/src/relay.rs	reaches_stopped	function	private	2	
+sym	crates/compiler/src/relay.rs	relay_components	function	private		The strongly connected components of the relay graph (Tarjan), each listed in workspace order.
+sym	crates/compiler/src/relay.rs	relay_cycle_diagnostics	function	private		One error per api of a cycle, at its first relay route into the cycle, with the other apis' routes related.
+sym	crates/compiler/src/relay.rs	relay_placement	function	private		Workspace order, each api after the apis it relays to.
+sym	crates/compiler/src/relay.rs	relays_to_stopped	function	pub		Whether `api` relays to a stopped api, directly or through other workspace apis.
+sym	crates/compiler/src/relay.rs	workspace_relay_order	function	pub(crate)		The relay order of the workspace's apis, with the relay cycles it refuses.
+sym	crates/compiler/src/relay.rs	workspace_relay_routes	function	private		
+file	crates/compiler/src/result.rs	What a pipeline run gives back.
+sym	crates/compiler/src/result.rs	PipelineApiResult	struct	pub		The result of one api of the workspace.
+sym	crates/compiler/src/result.rs	PipelineResult	struct	pub		The result of a whole run.
+file	crates/compiler/src/stages.rs	The stages the orchestrator runs besides the halves: validate, the relay order, link and finalize.
+sym	crates/compiler/src/stages.rs	FinalizeRun	struct	pub		What one api's finalize gave: the diagnostics it reported, and its output when it has one.
+sym	crates/compiler/src/stages.rs	LoadPackFiles	struct	private	2	The pack file paths of the load stage, which finalize does not depend on.
+sym	crates/compiler/src/stages.rs	LoadPackFiles.is_inside_workspace	method	public		
+sym	crates/compiler/src/stages.rs	LoadPackFiles.parts	method	public	2	
+sym	crates/compiler/src/stages.rs	LoadPackFiles.vendored_file	method	public		
+sym	crates/compiler/src/stages.rs	RelayOrder	struct	pub		The relay order of a workspace: every api once, each after every api its relay routes name.
+sym	crates/compiler/src/stages.rs	Validated	struct	pub		The diagnostics of the validation, workspace-wide and per api.
+sym	crates/compiler/src/stages.rs	finalize_api	function	pub		Finalizes one api's complete draft, which it takes by value: its parts move into the IR.
+sym	crates/compiler/src/stages.rs	link_workspace	function	pub		Links every api's derived draft, in workspace order; answers the diagnostics it reports, each under the api it belongs to.
+sym	crates/compiler/src/stages.rs	validate_workspace	function	pub		Validates the loaded workspace.
+sym	crates/compiler/src/stages.rs	workspace_relay_order	function	pub		The relay order of the workspace's apis.

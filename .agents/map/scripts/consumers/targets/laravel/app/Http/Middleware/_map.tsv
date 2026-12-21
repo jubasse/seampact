@@ -1,0 +1,5 @@
+dir	scripts/consumers/targets/laravel/app/Http/Middleware		
+file	scripts/consumers/targets/laravel/app/Http/Middleware/NativeLayers.php	
+sym	scripts/consumers/targets/laravel/app/Http/Middleware/NativeLayers.php	NativeLayers	class	public		The native layers the suite reaches on identity routes, chosen by the `X-Suite-Native-Layer` header: `sanctum` runs Laravel's `auth:sanct...
+sym	scripts/consumers/targets/laravel/app/Http/Middleware/NativeLayers.php	NativeLayers.__construct	method	public		
+sym	scripts/consumers/targets/laravel/app/Http/Middleware/NativeLayers.php	NativeLayers.handle	method	public		

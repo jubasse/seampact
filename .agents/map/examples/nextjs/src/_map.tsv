@@ -1,0 +1,17 @@
+dir	examples/nextjs/src		
+sub	examples/nextjs/src/app	
+file	examples/nextjs/src/input-rules.ts	
+sym	examples/nextjs/src/input-rules.ts	createNoteBody	constant	private		The one rule the contract cannot say: a title of only spaces passes `minLength: 1`, so the app refuses it.
+sym	examples/nextjs/src/input-rules.ts	inputRules	constant	export		The app's rules, by operation and part.
+file	examples/nextjs/src/notes-handlers.ts	
+sym	examples/nextjs/src/notes-handlers.ts	notes	constant	private	3	
+sym	examples/nextjs/src/notes-handlers.ts	notesEndpoints	constant	export		
+file	examples/nextjs/src/notes-page.tsx	
+sym	examples/nextjs/src/notes-page.tsx	Notes	function	export	2	
+sym	examples/nextjs/src/notes-page.tsx	NotesList	function	private		
+file	examples/nextjs/src/notes-route.ts	
+sym	examples/nextjs/src/notes-route.ts	notesRouteOptions	constant	export		A public api needs no hooks.
+file	examples/nextjs/src/notes.ts	
+sym	examples/nextjs/src/notes.ts	NotesHooks	constant	export		
+sym	examples/nextjs/src/notes.ts	baseUrl	constant	private		The backend URL is an argument, never generated: Next.js reads it from NEXT_PUBLIC_API_URL (see `.env.example`).
+sym	examples/nextjs/src/notes.ts	client	constant	private	2	

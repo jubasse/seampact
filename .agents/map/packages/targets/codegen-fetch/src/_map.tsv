@@ -1,0 +1,51 @@
+dir	packages/targets/codegen-fetch/src		The fetch client target: one typed method per operation o...
+file	packages/targets/codegen-fetch/src/client-module.ts	
+sym	packages/targets/codegen-fetch/src/client-module.ts	CLIENT_MODULE	constant	export		
+sym	packages/targets/codegen-fetch/src/client-module.ts	ClientOperation	interface	export		One operation as the client module writes it: its method name, plan and the types link exports it reads.
+sym	packages/targets/codegen-fetch/src/client-module.ts	FACT_TYPES	constant	private	2	
+sym	packages/targets/codegen-fetch/src/client-module.ts	INDEX_MODULE	constant	export		
+sym	packages/targets/codegen-fetch/src/client-module.ts	MODULE_EXTENSION	constant	export		
+sym	packages/targets/codegen-fetch/src/client-module.ts	MODULE_SUFFIX	constant	private		
+sym	packages/targets/codegen-fetch/src/client-module.ts	RUNTIME_MODULE	constant	export		
+sym	packages/targets/codegen-fetch/src/client-module.ts	RUNTIME_TYPES	constant	private	2	
+sym	packages/targets/codegen-fetch/src/client-module.ts	RUNTIME_VALUES	constant	private	2	
+sym	packages/targets/codegen-fetch/src/client-module.ts	argumentsType	function	private	2	
+sym	packages/targets/codegen-fetch/src/client-module.ts	clientInterfaceSource	function	private	2	
+sym	packages/targets/codegen-fetch/src/client-module.ts	clientModuleSource	function	export		The client module: a plan per operation, the `Client` interface typed from the types link, and `createClient`.
+sym	packages/targets/codegen-fetch/src/client-module.ts	contractErrorSource	function	private	2	
+sym	packages/targets/codegen-fetch/src/client-module.ts	createClientSource	function	private	2	
+sym	packages/targets/codegen-fetch/src/client-module.ts	escapeJsdoc	function	private	2	`*/` inside a path would end the generated comment.
+sym	packages/targets/codegen-fetch/src/client-module.ts	outputType	function	private	2	A page's handler output, its body replaced by the items and the facts the client reads.
+sym	packages/targets/codegen-fetch/src/client-module.ts	plansSource	function	private	2	
+sym	packages/targets/codegen-fetch/src/client-module.ts	runtimeImport	function	private	2	Imports the runtime names the module body uses, so the module has no unused import.
+sym	packages/targets/codegen-fetch/src/client-module.ts	successType	function	private	2	
+sym	packages/targets/codegen-fetch/src/client-module.ts	typeNamespaces	function	private	2	
+file	packages/targets/codegen-fetch/src/describe.ts	
+sym	packages/targets/codegen-fetch/src/describe.ts	CLIENT_EXPORTS	constant	private		The client's public names, all read from the api's index module.
+sym	packages/targets/codegen-fetch/src/describe.ts	clientMethodName	function	export	2	The member of `Client` that calls the operation.
+sym	packages/targets/codegen-fetch/src/describe.ts	describeClient	function	export		The `client` descriptor (ADR 0009 "The provider seam"): the exports a front target imports, the client's error style, and the method of e...
+file	packages/targets/codegen-fetch/src/generate.ts	
+sym	packages/targets/codegen-fetch/src/generate.ts	ABSOLUTE_URLS	constant	private		
+sym	packages/targets/codegen-fetch/src/generate.ts	CLIENT_ARTEFACT	constant	export		
+sym	packages/targets/codegen-fetch/src/generate.ts	ClientArtefact	alias	export		
+sym	packages/targets/codegen-fetch/src/generate.ts	INDEXED_MODULES	constant	private		The runtime's public names; its plan and call helpers stay private to the client.
+sym	packages/targets/codegen-fetch/src/generate.ts	RELATIVE_URLS	constant	private		
+sym	packages/targets/codegen-fetch/src/generate.ts	clientOperations	function	private	2	
+sym	packages/targets/codegen-fetch/src/generate.ts	generateClient	function	export		The client module and its runtime, or every refusal at once: a form the slice does not use is refused by name, never approximated (A47).
+sym	packages/targets/codegen-fetch/src/generate.ts	refuseApiForms	function	private	2	
+file	packages/targets/codegen-fetch/src/index.ts	The fetch client target: one typed method per operation over the platform fetch, reading its request, success and error types from the `t...
+file	packages/targets/codegen-fetch/src/options.ts	
+sym	packages/targets/codegen-fetch/src/options.ts	DEFAULT_OPTIONS	constant	export		
+sym	packages/targets/codegen-fetch/src/options.ts	ERROR_STYLES	constant	export		How a generated method hands back a declared error or an unexpected answer: as a result the caller checks, or as a thrown `ContractError`...
+sym	packages/targets/codegen-fetch/src/options.ts	ERROR_STYLE_KEY	constant	private		
+sym	packages/targets/codegen-fetch/src/options.ts	ErrorStyle	alias	export		
+sym	packages/targets/codegen-fetch/src/options.ts	FetchClientOptions	interface	export		
+sym	packages/targets/codegen-fetch/src/options.ts	isErrorStyle	function	private	3	
+sym	packages/targets/codegen-fetch/src/options.ts	parseFetchClientOptions	function	export		Accepts `{}` or `{ errorStyle: result | throw }`; any other key or value is refused by name.
+sym	packages/targets/codegen-fetch/src/options.ts	refuseUnknownOption	function	private	2	
+sym	packages/targets/codegen-fetch/src/options.ts	refused	function	private	4	
+file	packages/targets/codegen-fetch/src/runtime-module.ts	
+sym	packages/targets/codegen-fetch/src/runtime-module.ts	RUNTIME_SOURCE_URL	constant	private		The runtime the generated client calls, written beside it as is: it lives in this package as a checked source file, one directory above b...
+sym	packages/targets/codegen-fetch/src/runtime-module.ts	runtimeModuleSource	function	export		
+file	packages/targets/codegen-fetch/src/target.ts	
+sym	packages/targets/codegen-fetch/src/target.ts	target	constant	export	2	The fetch client target, as the CLI loads it.

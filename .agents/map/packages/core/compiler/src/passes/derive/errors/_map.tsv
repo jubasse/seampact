@@ -1,0 +1,279 @@
+dir	packages/core/compiler/src/passes/derive/errors		The derive.errors half (ADR 0006): errors, natures and pe...
+file	packages/core/compiler/src/passes/derive/errors/attached.ts	
+sym	packages/core/compiler/src/passes/derive/errors/attached.ts	DeriveErrorsAttachedCode	interface	export		A code attached to an operation, with the derivation that attached it.
+sym	packages/core/compiler/src/passes/derive/errors/attached.ts	EVERY_POINTER	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/attached.ts	READS	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/attached.ts	RESOURCE_BOUNDARIES	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/attached.ts	RESOURCE_REACH	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/attached.ts	WRITES	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/attached.ts	deriveErrorsAttached	function	export		The attached codes of one operation, nearest attachment first, each code once.
+sym	packages/core/compiler/src/passes/derive/errors/attached.ts	deriveErrorsIdentityAttached	function	export		The codes the identity of an operation's access lists in `errors`: attached to every route it guards, derived from `identity.authenticate...
+sym	packages/core/compiler/src/passes/derive/errors/attached.ts	forReaches	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/attached.ts	lineage	function	private		The ancestors of a node, nearest first, the node itself included.
+file	packages/core/compiler/src/passes/derive/errors/bindings.ts	
+sym	packages/core/compiler/src/passes/derive/errors/bindings.ts	DERIVED_POINTER	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/bindings.ts	DeriveErrorsBinding	interface	export		The code a role answers with where a binding applies.
+sym	packages/core/compiler/src/passes/derive/errors/bindings.ts	DeriveErrorsBindingCheck	interface	export		What the binding checks read and report through.
+sym	packages/core/compiler/src/passes/derive/errors/bindings.ts	DeriveErrorsBoundParams	alias	export		The params each checked binding gives, by `deriveErrorsBindingKey`; a binding refused or unregistered is absent.
+sym	packages/core/compiler/src/passes/derive/errors/bindings.ts	REFUSED	constant	private	3	
+sym	packages/core/compiler/src/passes/derive/errors/bindings.ts	checkBinding	function	private		A checked binding's params: the template the operations write, or refused (each fault reported); undefined when the bound code is unregis...
+sym	packages/core/compiler/src/passes/derive/errors/bindings.ts	checkRequiredData	function	private		Whether every datum a binding must carry reaches a param; each missing datum reported.
+sym	packages/core/compiler/src/passes/derive/errors/bindings.ts	datumReached	function	private		A required datum reaches the param it fills when a member of the params template reads it: the member of its param, or, for a datum filli...
+sym	packages/core/compiler/src/passes/derive/errors/bindings.ts	deriveErrorsApiBinding	function	export		The api-wide binding of a role: `conventions.errors.derived`, else the role's default code.
+sym	packages/core/compiler/src/passes/derive/errors/bindings.ts	deriveErrorsBindingAt	function	export		The binding of a role at a tree node: the nearest `errorRoles` entry, else the api-wide binding.
+sym	packages/core/compiler/src/passes/derive/errors/bindings.ts	deriveErrorsBindingKey	constant	export	2	The key of a binding in `DeriveErrorsBoundParams`: its pointer, or its role for a default binding.
+sym	packages/core/compiler/src/passes/derive/errors/bindings.ts	deriveErrorsCheckBindings	function	export		Checks every written binding (`conventions.errors.derived` and each node's `errorRoles`), and each default binding whose default code a l...
+sym	packages/core/compiler/src/passes/derive/errors/bindings.ts	deriveErrorsCheckConditionalDatum	function	export		Whether a datum the role supplies only on some operations reaches a param of the bound code where it is required (`forbidden`'s pointer o...
+sym	packages/core/compiler/src/passes/derive/errors/bindings.ts	deriveErrorsParamsSite	function	export		The params site of a binding to a registered code, its problems located at `pointer`.
+sym	packages/core/compiler/src/passes/derive/errors/bindings.ts	nodeBindings	function	private	2	
+sym	packages/core/compiler/src/passes/derive/errors/bindings.ts	plainBindingKey	constant	private		A binding the check reads, keyed so a default binding whose check a written binding repeats is checked once.
+sym	packages/core/compiler/src/passes/derive/errors/bindings.ts	roleOf	function	private		A role named in the raw tree: the authoring schema admits role names only, and the validate stage runs first.
+sym	packages/core/compiler/src/passes/derive/errors/bindings.ts	writtenBinding	function	private		
+file	packages/core/compiler/src/passes/derive/errors/examples.ts	
+sym	packages/core/compiler/src/passes/derive/errors/examples.ts	DeriveErrorsExampleCheck	interface	export		What the example check reads.
+sym	packages/core/compiler/src/passes/derive/errors/examples.ts	checkExample	function	private	2	
+sym	packages/core/compiler/src/passes/derive/errors/examples.ts	deriveErrorsCheckRouteExamples	function	export		Checks the `error` examples of every route.
+file	packages/core/compiler/src/passes/derive/errors/index.ts	The derive.errors half (ADR 0006): errors, natures and per-operation errors.
+file	packages/core/compiler/src/passes/derive/errors/natures.ts	
+sym	packages/core/compiler/src/passes/derive/errors/natures.ts	ALLOWED_BASES	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/natures.ts	deriveErrorsBaseNatures	constant	export		The base natures, in the order of ADR 0002 section 11.
+sym	packages/core/compiler/src/passes/derive/errors/natures.ts	deriveErrorsIsBaseNature	constant	export		
+sym	packages/core/compiler/src/passes/derive/errors/natures.ts	deriveErrorsNatures	function	export		The declared natures, each mapped onto its base; a refused one is reported and left out.
+file	packages/core/compiler/src/passes/derive/errors/operations.ts	
+sym	packages/core/compiler/src/passes/derive/errors/operations.ts	BUCKET_DERIVATION	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/operations.ts	DeriveErrorsOperationsSources	interface	export		What the per-operation writer reads.
+sym	packages/core/compiler/src/passes/derive/errors/operations.ts	PACK_ROW_ORDER	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/operations.ts	PendingError	interface	private		
+sym	packages/core/compiler/src/passes/derive/errors/operations.ts	RATE_LIMITED_STATUS	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/operations.ts	RETRY_UNITS	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/operations.ts	TABLE_ORDER	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/operations.ts	addFrom	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/operations.ts	bindingOrigin	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/operations.ts	bindingParams	function	private		The params a binding writes: its checked outcome, else (a default binding nobody redeclares) the by-name template, which reports nothing.
+sym	packages/core/compiler/src/passes/derive/errors/operations.ts	checkForbiddenPointer	function	private		`forbidden`'s pointer is required where a restricted input field is rejected: checked once per binding.
+sym	packages/core/compiler/src/passes/derive/errors/operations.ts	collect	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/operations.ts	compareOrigins	function	private	2	`docs/ir/09`: trigger origins by api (absent first), layer in the workspace's layer order, then pointer.
+sym	packages/core/compiler/src/passes/derive/errors/operations.ts	dedupe	function	private	4	
+sym	packages/core/compiler/src/passes/derive/errors/operations.ts	deriveErrorsOperations	function	export		Writes `errors` on every operation of the draft.
+sym	packages/core/compiler/src/passes/derive/errors/operations.ts	deriveErrorsRoutes	function	export		Every operation of the draft with its tree node, matched by the origin pointer tree.nodes sets.
+sym	packages/core/compiler/src/passes/derive/errors/operations.ts	elementOf	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/operations.ts	originKey	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/operations.ts	pendingOf	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/operations.ts	registeredStatus	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/operations.ts	retryHeaderOf	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/operations.ts	tableIndexOf	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/operations.ts	unreadMemberIds	function	private		The member ids of the path of a route below one or more `member` scopes that no scope of the operation reads.
+file	packages/core/compiler/src/passes/derive/errors/pass.ts	
+sym	packages/core/compiler/src/passes/derive/errors/pass.ts	deriveErrorsPass	constant	export		The derive.errors half (ADR 0006 sections 2 and 3): the `natures` catalogue, the error registry (`errors`: the catalogue, the declaration...
+file	packages/core/compiler/src/passes/derive/errors/read.ts	
+sym	packages/core/compiler/src/passes/derive/errors/read.ts	DeriveErrorsRawObject	alias	export		
+sym	packages/core/compiler/src/passes/derive/errors/read.ts	DeriveErrorsRawValue	alias	export		
+sym	packages/core/compiler/src/passes/derive/errors/read.ts	deriveErrorsDocs	function	export		The `docs` of a declaration: its written `summary` and `description`.
+sym	packages/core/compiler/src/passes/derive/errors/read.ts	deriveErrorsEntries	function	export		The entries of a mapping whose values are mappings, in written order.
+sym	packages/core/compiler/src/passes/derive/errors/read.ts	deriveErrorsMember	constant	export		An own member of a raw mapping; undefined when absent or when `object` is no mapping.
+sym	packages/core/compiler/src/passes/derive/errors/read.ts	deriveErrorsOriginOf	function	export		The origin of a node of the merged raw tree the half read, copied for the draft.
+sym	packages/core/compiler/src/passes/derive/errors/read.ts	deriveErrorsString	function	export		A string member; undefined when absent or of another type.
+file	packages/core/compiler/src/passes/derive/errors/registry.ts	
+sym	packages/core/compiler/src/passes/derive/errors/registry.ts	ATTACHMENT_ONLY_MEMBERS	constant	private		The members of a node attachment that say where it reaches, not what the code is.
+sym	packages/core/compiler/src/passes/derive/errors/registry.ts	DeriveErrorsContext	alias	export		
+sym	packages/core/compiler/src/passes/derive/errors/registry.ts	DeriveErrorsRegistered	interface	export		A code of the registry with the merged raw tree pointer of its declaration (absent for a core default).
+sym	packages/core/compiler/src/passes/derive/errors/registry.ts	DeriveErrorsRegistry	alias	export		
+sym	packages/core/compiler/src/passes/derive/errors/registry.ts	DeriveErrorsRegistrySources	interface	export		What the registry is built from besides the raw tree.
+sym	packages/core/compiler/src/passes/derive/errors/registry.ts	ERROR_EVERY_POINTER	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/registry.ts	ERROR_PATTERN_POINTER	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/registry.ts	ErrorSite	interface	private		One `errors` entry of the catalogue or of a tree node, at its pointer.
+sym	packages/core/compiler/src/passes/derive/errors/registry.ts	FIRST_SERVER_STATUS	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/registry.ts	LISTING_CATALOGUES	constant	private		The catalogues whose entries list the codes they answer (ADR 0002 section 9).
+sym	packages/core/compiler/src/passes/derive/errors/registry.ts	Nature	interface	private		
+sym	packages/core/compiler/src/passes/derive/errors/registry.ts	UNAVAILABLE_STATUSES	constant	private		ADR 0002 section 11: an error without `nature` is `unavailable` for these statuses.
+sym	packages/core/compiler/src/passes/derive/errors/registry.ts	checkAttachments	function	private		An attached code nobody declares: the node attachments and `conventions.errors.every`.
+sym	packages/core/compiler/src/passes/derive/errors/registry.ts	checkExample	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/registry.ts	checkPattern	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/registry.ts	coreDeclarationOf	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/registry.ts	declarationOf	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/registry.ts	defaultCodeNature	function	private		ADR 0006 section 6: a layer that redeclares a default code may add or change its params and docs, never its status or nature; without `na...
+sym	packages/core/compiler/src/passes/derive/errors/registry.ts	definitionOf	constant	private		What a declaration defines: every member but the attachment's `reach` and `for`, key order aside.
+sym	packages/core/compiler/src/passes/derive/errors/registry.ts	deriveErrorsDefaultFamily	function	export		The family of a code without `family`: the code up to its first dot, none without a dot (ADR 0002 section 4).
+sym	packages/core/compiler/src/passes/derive/errors/registry.ts	deriveErrorsDefaultNature	function	export		The base nature of a status, for a declaration that writes no `nature` (ADR 0002 section 11).
+sym	packages/core/compiler/src/passes/derive/errors/registry.ts	deriveErrorsRegistry	function	export		The api's error registry, every default code included; each problem reported.
+sym	packages/core/compiler/src/passes/derive/errors/registry.ts	errorPattern	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/registry.ts	errorSites	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/registry.ts	listedCodes	function	private		Every code an identity, right, rule or scope lists in its `errors`, and each identity header use's `stale` code, with its pointer.
+sym	packages/core/compiler/src/passes/derive/errors/registry.ts	natureOf	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/registry.ts	paramsOf	function	private		The params schema of a declaration: the schema its written params compile to, or the core params schema of a default code that writes none.
+sym	packages/core/compiler/src/passes/derive/errors/registry.ts	roleOfDefaultCode	constant	private		
+file	packages/core/compiler/src/passes/derive/errors/relays.ts	
+sym	packages/core/compiler/src/passes/derive/errors/relays.ts	DERIVE_ERRORS_RELAY_DERIVATION	constant	export		The derivation of a code a relay route copies.
+sym	packages/core/compiler/src/passes/derive/errors/relays.ts	DOMAIN_DERIVATIONS	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/relays.ts	Declaration	alias	private		A declaration as compared: a closed one, or one an imported IR holds in the open reader types.
+sym	packages/core/compiler/src/passes/derive/errors/relays.ts	DeriveErrorsRelayCode	interface	export		A domain code a relay route copies from the public operation.
+sym	packages/core/compiler/src/passes/derive/errors/relays.ts	DeriveErrorsRelayCopies	interface	export		What the relay routes copy: the declarations and natures this api lacks, and each route's codes by its id.
+sym	packages/core/compiler/src/passes/derive/errors/relays.ts	DeriveErrorsRelaySources	interface	export		
+sym	packages/core/compiler/src/passes/derive/errors/relays.ts	FirstCopy	interface	private		
+sym	packages/core/compiler/src/passes/derive/errors/relays.ts	PACK_DERIVATION_PREFIX	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/relays.ts	PublicSide	alias	private		The public operation and the catalogues its codes are declared in: a workspace api's derived draft, or an import, whose declarations this...
+sym	packages/core/compiler/src/passes/derive/errors/relays.ts	RelayCopier	class	private		
+sym	packages/core/compiler/src/passes/derive/errors/relays.ts	RelayCopier.constructor	method	public		
+sym	packages/core/compiler/src/passes/derive/errors/relays.ts	RelayCopier.copyRoute	method	public		
+sym	packages/core/compiler/src/passes/derive/errors/relays.ts	RelayCopier.joinDeclaration	method	private	2	Whether the code's declaration is this api's, the same as one already copied, or copied now.
+sym	packages/core/compiler/src/passes/derive/errors/relays.ts	RelayCopier.natureJoins	method	private	2	
+sym	packages/core/compiler/src/passes/derive/errors/relays.ts	RelayCopier.paramsJoin	method	private	2	
+sym	packages/core/compiler/src/passes/derive/errors/relays.ts	RelayCopier.sameAsFirst	method	private	3	
+sym	packages/core/compiler/src/passes/derive/errors/relays.ts	RelayCopier.sameAsLocal	method	private	3	A local declaration without a pointer is a core one, located at the relay route alone.
+sym	packages/core/compiler/src/passes/derive/errors/relays.ts	RelaySite	interface	private		One relay route's copy: where it is reported and what it relays.
+sym	packages/core/compiler/src/passes/derive/errors/relays.ts	contentOf	function	private		What two declarations of one name must agree on: everything but the origin, which names each api's file.
+sym	packages/core/compiler/src/passes/derive/errors/relays.ts	deriveErrorsRelayCopies	function	export		The domain codes every relay route copies, with the declarations and natures this api lacks.
+sym	packages/core/compiler/src/passes/derive/errors/relays.ts	entryOf	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/relays.ts	isDomainCode	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/relays.ts	publicSide	function	private		
+file	packages/core/compiler/src/passes/derive/errors/report.ts	
+sym	packages/core/compiler/src/passes/derive/errors/report.ts	DeriveErrorsProblem	interface	export		
+sym	packages/core/compiler/src/passes/derive/errors/report.ts	DeriveErrorsRelated	interface	export		
+sym	packages/core/compiler/src/passes/derive/errors/report.ts	DeriveErrorsReporter	interface	export		
+sym	packages/core/compiler/src/passes/derive/errors/report.ts	DeriveErrorsReporter.error	method	public	8	
+sym	packages/core/compiler/src/passes/derive/errors/report.ts	DeriveErrorsRule	alias	export		The rules this half reports, each `seampact/derive/<rule>`.
+sym	packages/core/compiler/src/passes/derive/errors/report.ts	deriveErrorsReporter	function	export		Reports the half's errors through its context, each located at its pointer.
+sym	packages/core/compiler/src/passes/derive/errors/report.ts	isDiagnosticOrigin	constant	private		
+file	packages/core/compiler/src/passes/derive/errors/retry-param.ts	
+sym	packages/core/compiler/src/passes/derive/errors/retry-param.ts	RATE_LIMIT_PARAM_POINTER	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/retry-param.ts	SAFE_MAXIMUM	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/retry-param.ts	deriveErrorsCheckRetryParam	function	export		Whether the code's param can carry the retry header; reports a refusal once per code.
+sym	packages/core/compiler/src/passes/derive/errors/retry-param.ts	retryParamPointer	function	private		The param's own pointer when the declaration writes its params inline, else the declaration, else the convention.
+sym	packages/core/compiler/src/passes/derive/errors/retry-param.ts	retryParamProblem	function	private		Why the param cannot render as a non-negative safe integer, or undefined when it can.
+file	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	BOUND_KEEPERS	constant	private		For each bound of the param, the datum bounds that keep within it, each checked as `{ <key>: <param bound> }`.
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	Bound	alias	private		
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	DERIVE_ERRORS_ANY_KIND	constant	export		
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	DeriveErrorsFit	interface	export		What the fit reads: the draft's schemas and the example validator of tree.schemas.
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	DeriveErrorsJsonKind	alias	export		A JSON type a rendered value may have.
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	DeriveErrorsKinds	alias	export		
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	DeriveErrorsMember	interface	export		A member of an object schema as the fit reads it.
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	DeriveErrorsMemberMisfit	interface	export		A member of a rendered object that may not validate against the param's object schema.
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	DeriveErrorsMisfitReason	interface	export		Why a rendered value may not fit a param: `omittable` when the value may be left out where the param requires it (the reporter files it a...
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	DeriveErrorsObject	interface	export		An object schema as the fit reads it: its id and members.
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	DeriveErrorsSchemas	alias	export		
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	DeriveErrorsTyped	interface	export		A use with whether JSON null is a value of it (a property holds its nullability beside its use).
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	DeriveErrorsUse	alias	export		
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	OMITTABLE_REASON	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	Schemas	alias	private		
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	Use	alias	private		
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	arrayMisfit	function	private	2	
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	constraintMisfit	function	private	2	The kinds fit; what the accepted use narrows beyond them.
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	decimalKeeps	function	private		A decimal text checked by the example validator against one refinement: exact, whatever the bound's size.
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	deriveErrorsDescribeKinds	constant	export		
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	deriveErrorsKindsFit	constant	export		
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	deriveErrorsKindsOf	function	export		
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	deriveErrorsMemberMisfits	function	export	2	The members of `source`, but `skipped` (written beside a merge), that may not validate against `target`: one the target lacks, or one who...
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	deriveErrorsMisfit	constant	export		Why a value of `rendered` may not validate against `accepted`, or undefined when every such value does.
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	deriveErrorsMisfitReason	constant	export		A reason of kind `misfit`.
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	deriveErrorsObjectOfUse	function	export		The object schema a use names, if it names one.
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	deriveErrorsSchemaOf	function	export		The schema a ref names; tree.schemas writes every schema a use names, so a missing one is an internal error.
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	describeScalar	constant	private	2	
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	enumMisfit	function	private	2	
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	memberMisfit	function	private	2	
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	misfitOrNone	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	nestedReason	constant	private		A reason about a part of the value (a member, an item) keeps that part's kind.
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	refMisfit	function	private	2	
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	refinementsMisfit	function	private	2	
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	scalarMisfit	function	private	2	
+sym	packages/core/compiler/src/passes/derive/errors/role-param-fit.ts	typedMisfit	function	private	2	`seen` holds the pairs of object schemas under comparison, so a recursive schema ends.
+file	packages/core/compiler/src/passes/derive/errors/role-param-types.ts	
+sym	packages/core/compiler/src/passes/derive/errors/role-param-types.ts	Position	interface	private		Where a template stands: the top-level param it fills and its raw pointer.
+sym	packages/core/compiler/src/passes/derive/errors/role-param-types.ts	STRING_USE	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/role-param-types.ts	SlotValue	alias	private		The value a slot renders and whether it always has one; or the member its path names that does not exist.
+sym	packages/core/compiler/src/passes/derive/errors/role-param-types.ts	Template	alias	private		
+sym	packages/core/compiler/src/passes/derive/errors/role-param-types.ts	TypedCheck	interface	private		
+sym	packages/core/compiler/src/passes/derive/errors/role-param-types.ts	Use	alias	private		
+sym	packages/core/compiler/src/passes/derive/errors/role-param-types.ts	alwaysValued	function	private		Whether a template always renders a value (docs/ir/07: a slot without a value has none, and so on up).
+sym	packages/core/compiler/src/passes/derive/errors/role-param-types.ts	checkArrayValue	function	private	2	
+sym	packages/core/compiler/src/passes/derive/errors/role-param-types.ts	checkItems	function	private	2	
+sym	packages/core/compiler/src/passes/derive/errors/role-param-types.ts	checkLiteral	function	private	2	A literal goes through the example validator of tree.schemas, each issue located inside the literal.
+sym	packages/core/compiler/src/passes/derive/errors/role-param-types.ts	checkMerged	function	private	2	`$merge` of an object slot writes each member of its schema beside the written ones: each is checked as if written (located at the merge)...
+sym	packages/core/compiler/src/passes/derive/errors/role-param-types.ts	checkObject	function	private	3	
+sym	packages/core/compiler/src/passes/derive/errors/role-param-types.ts	checkObjectValue	function	private	2	
+sym	packages/core/compiler/src/passes/derive/errors/role-param-types.ts	checkSlot	function	private	2	
+sym	packages/core/compiler/src/passes/derive/errors/role-param-types.ts	checkText	function	private	2	A text renders a string; a number or boolean part is its JSON text, an object or array part has no text form.
+sym	packages/core/compiler/src/passes/derive/errors/role-param-types.ts	checkValue	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/role-param-types.ts	deriveErrorsCheckRoleParamTypes	function	export		Checks that the params a template renders validate against the code's params schema; false when refused.
+sym	packages/core/compiler/src/passes/derive/errors/role-param-types.ts	itemCounts	function	private		The number of items an array template writes, or an `each` maps from its array datum.
+sym	packages/core/compiler/src/passes/derive/errors/role-param-types.ts	refuse	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/role-param-types.ts	refuseMember	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/role-param-types.ts	refuseMissing	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/role-param-types.ts	refuseType	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/role-param-types.ts	refuseUnknownPath	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/role-param-types.ts	slotValue	function	private		
+file	packages/core/compiler/src/passes/derive/errors/role-params.ts	
+sym	packages/core/compiler/src/passes/derive/errors/role-params.ts	DERIVE_ERRORS_ITEM_SLOT	constant	export		The slot an `each`'s `as` reads its item from.
+sym	packages/core/compiler/src/passes/derive/errors/role-params.ts	DatumSite	alias	private		
+sym	packages/core/compiler/src/passes/derive/errors/role-params.ts	DeriveErrorsRoleParams	alias	export		What reading a binding's params gives: refused (each fault reported), or the params template, absent without params.
+sym	packages/core/compiler/src/passes/derive/errors/role-params.ts	DeriveErrorsRoleParamsSite	interface	export		A role binding's params as one reading needs them.
+sym	packages/core/compiler/src/passes/derive/errors/role-params.ts	Schemas	alias	private		
+sym	packages/core/compiler/src/passes/derive/errors/role-params.ts	Template	alias	private		
+sym	packages/core/compiler/src/passes/derive/errors/role-params.ts	Use	alias	private		
+sym	packages/core/compiler/src/passes/derive/errors/role-params.ts	byNameTemplate	function	private		The by-name template: one member per param that has a datum of its name, in the params schema's order.
+sym	packages/core/compiler/src/passes/derive/errors/role-params.ts	checkTopLevelKeys	function	private		The top-level keys of a written template must be params of the code: a `$` key (a merge, a map, a slot name or a literal dollar) names no...
+sym	packages/core/compiler/src/passes/derive/errors/role-params.ts	deriveErrorsDatumAlways	constant	export		Whether a datum has a value wherever its role answers (see `derivationDatumAlways`).
+sym	packages/core/compiler/src/passes/derive/errors/role-params.ts	deriveErrorsParamOfDatum	constant	export		The param a datum fills by name (see `derivationParamOfDatum`).
+sym	packages/core/compiler/src/passes/derive/errors/role-params.ts	deriveErrorsParamProperties	function	export		The properties of a code's params schema, in its order; empty without params.
+sym	packages/core/compiler/src/passes/derive/errors/role-params.ts	deriveErrorsRawKeyOf	constant	export		The raw key of a member: a member name starting with `$` is written `$$`.
+sym	packages/core/compiler/src/passes/derive/errors/role-params.ts	deriveErrorsReadRoleParams	function	export		Reads the params of a binding: the written template or the by-name one; each fault is reported at its pointer.
+sym	packages/core/compiler/src/passes/derive/errors/role-params.ts	nestedEachPointer	function	private		The raw pointer of an `each` written inside another `each`'s `as`, if any.
+sym	packages/core/compiler/src/passes/derive/errors/role-params.ts	rawKeyOfMember	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/role-params.ts	readWritten	function	private	2	
+sym	packages/core/compiler/src/passes/derive/errors/role-params.ts	siteOf	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/role-params.ts	slotKindOf	function	private		A datum's slot kind sets where the reader lets it stand: `$each` takes an array, `$merge` an object.
+file	packages/core/compiler/src/passes/derive/errors/sensitive-params.ts	
+sym	packages/core/compiler/src/passes/derive/errors/sensitive-params.ts	DeriveErrorsSensitiveSite	interface	export		An error code's params, and the pointer a refusal is located at.
+sym	packages/core/compiler/src/passes/derive/errors/sensitive-params.ts	DeriveErrorsSensitiveSources	interface	export		What the check reads: the conventions, the reporter and the schemas tree.schemas wrote.
+sym	packages/core/compiler/src/passes/derive/errors/sensitive-params.ts	deriveErrorsParamsNoStore	function	export		Whether the params of the code make it no-store; under `refuse`, a sensitive value is reported and it is not.
+sym	packages/core/compiler/src/passes/derive/errors/sensitive-params.ts	reportRefused	function	private	2	
+file	packages/core/compiler/src/passes/derive/errors/test-support.ts	
+sym	packages/core/compiler/src/passes/derive/errors/test-support.ts	DERIVE_ERRORS_FIXTURES	constant	export		The directory of this lane's fixtures.
+sym	packages/core/compiler/src/passes/derive/errors/test-support.ts	DERIVE_ERRORS_PING_SURFACE	constant	export		A surface with one public route, which inline contracts end with.
+sym	packages/core/compiler/src/passes/derive/errors/test-support.ts	DeriveErrorsRun	interface	export		
+sym	packages/core/compiler/src/passes/derive/errors/test-support.ts	DeriveErrorsRunOptions	interface	export	2	Which api of the workspace a run compiles (the first by default), and the derived drafts its relay routes read.
+sym	packages/core/compiler/src/passes/derive/errors/test-support.ts	FIXTURES	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/test-support.ts	REFERENCE_CONTRACT	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/test-support.ts	REFERENCE_PUBLIC_API	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/test-support.ts	SECOND_PUBLIC_API	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/test-support.ts	apiOf	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/test-support.ts	deriveErrorsLoadFiles	function	export		A workspace from in-memory files, its entry `api.yaml`; load or validate diagnostics throw.
+sym	packages/core/compiler/src/passes/derive/errors/test-support.ts	deriveErrorsLoadFixture	function	export		A workspace from a directory of this lane's fixtures, its entry `api.yaml`.
+sym	packages/core/compiler/src/passes/derive/errors/test-support.ts	deriveErrorsLoadThreeApis	function	export		The reference workspace with a second public api `tasksTwo` (a copy of `tasks`) that the service also relays on its route `health`; the `...
+sym	packages/core/compiler/src/passes/derive/errors/test-support.ts	deriveErrorsLocated	constant	export		A diagnostic as the tests compare it: its rule and where it is located.
+sym	packages/core/compiler/src/passes/derive/errors/test-support.ts	deriveErrorsReferenceWorkspace	function	export		The reference workspace.
+sym	packages/core/compiler/src/passes/derive/errors/test-support.ts	deriveErrorsRunContract	function	export		Runs the tree, access and derive.wire halves, then derive.errors (guarded), on an api of `workspace`.
+sym	packages/core/compiler/src/passes/derive/errors/test-support.ts	deriveErrorsRunReference	function	export		Runs derive.errors (guarded) on the after-access fixture draft of a reference api, which holds the core schemas tree.schemas seeds.
+sym	packages/core/compiler/src/passes/derive/errors/test-support.ts	loaded	function	private	2	A loaded workspace that also passes the validate stage, as every contract a half receives does.
+sym	packages/core/compiler/src/passes/derive/errors/test-support.ts	replaceInFiles	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/test-support.ts	runOn	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/test-support.ts	schemaServiceOf	function	private		The real schema service of an api: the fixture service answers no error params position.
+file	packages/core/compiler/src/passes/derive/errors/triggers.ts	
+sym	packages/core/compiler/src/passes/derive/errors/triggers.ts	BOUNDARY_ENFORCEMENT	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/triggers.ts	DERIVED_CSRF	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/triggers.ts	DeriveErrorsCodeTrigger	interface	export		A row that answers declared codes on the operation.
+sym	packages/core/compiler/src/passes/derive/errors/triggers.ts	DeriveErrorsRoleTrigger	interface	export		A row that answers a role on the operation.
+sym	packages/core/compiler/src/passes/derive/errors/triggers.ts	DeriveErrorsRoute	interface	export		An operation of the draft with the tree node tree.nodes wrote it from.
+sym	packages/core/compiler/src/passes/derive/errors/triggers.ts	DeriveErrorsTriggerSources	interface	export		The parts of the draft the triggers read besides the operation.
+sym	packages/core/compiler/src/passes/derive/errors/triggers.ts	DeriveErrorsTriggers	interface	export		
+sym	packages/core/compiler/src/passes/derive/errors/triggers.ts	GATEWAY_ROLES	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/triggers.ts	IF_MATCH_SOURCE	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/triggers.ts	REJECT_POLICY	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/triggers.ts	SIGNED_IDENTITY	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/triggers.ts	SINCE_ROLE	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/triggers.ts	VERSION_TOKEN_DERIVATION	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/triggers.ts	accessRoles	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/triggers.ts	apiRoles	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/triggers.ts	deadlineOrigins	function	private		The trigger is the `deadline` identity header: the origins derive.wire wrote it from, else the operation's.
+sym	packages/core/compiler/src/passes/derive/errors/triggers.ts	deriveErrorsRejectsInputField	constant	export		Whether an operation has a restricted input field whose rejection answers `forbidden`.
+sym	packages/core/compiler/src/passes/derive/errors/triggers.ts	deriveErrorsTriggers	function	export		The derived triggers of one operation, in no particular order (the writer orders by the derivation table).
+sym	packages/core/compiler/src/passes/derive/errors/triggers.ts	hasInput	constant	private		A refused undeclared query key is an invalid input, so such an operation answers schemaInvalid even when it declares no input.
+sym	packages/core/compiler/src/passes/derive/errors/triggers.ts	memberRoles	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/triggers.ts	operationOrigin	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/triggers.ts	rejectedInputFields	constant	private		
+sym	packages/core/compiler/src/passes/derive/errors/triggers.ts	requirementOrigins	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/triggers.ts	requirementTriggers	function	private		A requirement's codes (`requirement.errors`), and a bucket rule's own `rule.bucket` row: its codes, or the `rateLimited` role when the ru...
+sym	packages/core/compiler/src/passes/derive/errors/triggers.ts	rightRoles	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/triggers.ts	versionTokenCodes	function	private		A versionToken use's `stale` code, where derive.wire wrote its request header: on the writes of the identity.
+sym	packages/core/compiler/src/passes/derive/errors/triggers.ts	wireRoles	function	private		
+sym	packages/core/compiler/src/passes/derive/errors/triggers.ts	writeRoles	function	private		

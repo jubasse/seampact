@@ -1,0 +1,3 @@
+dir	python/django/src/seampact/django/management		The management commands of the seampact Django layer.
+sub	python/django/src/seampact/django/management/commands	`seampact_check` and `seampact_generate`.
+file	python/django/src/seampact/django/management/__init__.py	The management commands of the seampact Django layer.

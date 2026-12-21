@@ -1,0 +1,39 @@
+dir	scripts/consumers/python/reference_doubles		Framework-free hook doubles of every api of the reference...
+file	scripts/consumers/python/reference_doubles/README.md	Framework-free hook doubles of every api of the reference contract that a Python consumer app copies in beside its generated packages (th...
+file	scripts/consumers/python/reference_doubles/hook_doubles.py	The framework-free hook doubles of every api of the reference contract, answering from the loaded script and the
+sym	scripts/consumers/python/reference_doubles/hook_doubles.py	CALLER_SERVICE_RIGHT	variable	public		
+sym	scripts/consumers/python/reference_doubles/hook_doubles.py	ChannelResolver	class	public		Resolves a declared channel id to its sample channel, the sample user a member of every channel but one,
+sym	scripts/consumers/python/reference_doubles/hook_doubles.py	DeviceHook	class	public		The `tasksDevices` api's `device` identity: the paired device's token, accepted as is.
+sym	scripts/consumers/python/reference_doubles/hook_doubles.py	OVERRIDDEN_RIGHT	variable	public		
+sym	scripts/consumers/python/reference_doubles/hook_doubles.py	OverriddenRightDecider	class	public		The app's own decider for the overridden right (CHK-091): it records under its own hook name and denies what
+sym	scripts/consumers/python/reference_doubles/hook_doubles.py	ServiceDecider	class	public		The decider of the `tasksService` and `tasksServiceWrites` apis: denies what the script denies, else
+sym	scripts/consumers/python/reference_doubles/hook_doubles.py	ServiceHook	class	public		The `service` identity of the `tasksService` and `tasksServiceWrites` apis: one of the fixed service JWTs,
+sym	scripts/consumers/python/reference_doubles/hook_doubles.py	StripeHook	class	public		The `stripe` identity: the shared suite check verifies the signature over the raw body.
+sym	scripts/consumers/python/reference_doubles/hook_doubles.py	TasksDecider	class	public		The `tasks` api's decider for every right and rule: it spends the throttled user's bucket, denies what the
+sym	scripts/consumers/python/reference_doubles/hook_doubles.py	TasksUnexpectedErrors	class	public		
+sym	scripts/consumers/python/reference_doubles/hook_doubles.py	TokenUser	class	public		The caller a bearer token of the suite's credentials signs in; DRF reads `is_authenticated`.
+sym	scripts/consumers/python/reference_doubles/hook_doubles.py	UNAUTHENTICATED	variable	public		
+sym	scripts/consumers/python/reference_doubles/hook_doubles.py	UserHook	class	public	2	The `user` identity of the `tasks`, `tasksOptionalAuth`, `tasksAbsoluteUrls` and `tasksResponses` apis: a bearer
+sym	scripts/consumers/python/reference_doubles/hook_doubles.py	_FORBIDDEN	variable	protected		
+sym	scripts/consumers/python/reference_doubles/hook_doubles.py	_LOGGER	variable	protected		
+sym	scripts/consumers/python/reference_doubles/hook_doubles.py	_NON_MEMBER_CHANNEL_ID	variable	protected		The sample channel the sample user is not a member of: the resolver denies it, so no handler runs for it.
+sym	scripts/consumers/python/reference_doubles/hook_doubles.py	_NOT_FOUND	variable	protected		
+sym	scripts/consumers/python/reference_doubles/hook_doubles.py	_RATE_LIMITED	variable	protected		
+sym	scripts/consumers/python/reference_doubles/hook_doubles.py	_SERVICE_CREDENTIALS	variable	protected		
+sym	scripts/consumers/python/reference_doubles/hook_doubles.py	_THROTTLE_RULE	variable	protected		
+sym	scripts/consumers/python/reference_doubles/hook_doubles.py	_USER_CREDENTIALS	variable	protected		The user credentials of every api the `user` identity guards.
+sym	scripts/consumers/python/reference_doubles/hook_doubles.py	_caller_listed	function	protected	2	
+sym	scripts/consumers/python/reference_doubles/hook_doubles.py	_spends_throttled_bucket	function	protected	2	The throttled user's bucket is always spent; every other caller's never is.
+sym	scripts/consumers/python/reference_doubles/hook_doubles.py	_user_principal	function	protected	2	The principal of the api whose credentials the request presents.
+sym	scripts/consumers/python/reference_doubles/hook_doubles.py	user_id_of	function	public		The user id the suite's credentials give a token, None for an unknown one.
+file	scripts/consumers/python/reference_doubles/paging_doubles.py	The framework-free handlers and `user` hook double of the reference contract's `tasksPaging` and `tasksSplitSort`
+sym	scripts/consumers/python/reference_doubles/paging_doubles.py	ABSENT	variable	public		
+sym	scripts/consumers/python/reference_doubles/paging_doubles.py	CREATED	variable	public		
+sym	scripts/consumers/python/reference_doubles/paging_doubles.py	FIRST_NOTE_ID	variable	public		
+sym	scripts/consumers/python/reference_doubles/paging_doubles.py	PagingCappedHandlers	class	public		The `tasksPaging` api's clamped list: one note whose text tells the limit the handler received.
+sym	scripts/consumers/python/reference_doubles/paging_doubles.py	PagingNotesHandlers	class	public		The `tasksPaging` api's Stripe-style list: the first note with more to come, then the second one, the last, and
+sym	scripts/consumers/python/reference_doubles/paging_doubles.py	PagingUserHook	class	public		The `user` identity of both apis: a bearer token of the credentials, or the same token as the session cookie.
+sym	scripts/consumers/python/reference_doubles/paging_doubles.py	SECOND_NOTE_ID	variable	public		
+sym	scripts/consumers/python/reference_doubles/paging_doubles.py	SPLIT_SORT_TOTAL	variable	public		Three pages of 100, so a page size above the maximum served as sent would link no next page.
+sym	scripts/consumers/python/reference_doubles/paging_doubles.py	SplitSortNotesHandlers	class	public		The `tasksSplitSort` api's GitHub-style pages, whose note's text tells the sort and the page size received.
+sym	scripts/consumers/python/reference_doubles/paging_doubles.py	_paging_note	function	protected		

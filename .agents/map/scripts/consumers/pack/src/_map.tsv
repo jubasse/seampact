@@ -1,0 +1,6 @@
+dir	scripts/consumers/pack/src		
+file	scripts/consumers/pack/src/paged-lists.mts	The page bodies of the paged lists under a page-number pack (pack-laravel): the handler answers its items and their total, and the bounda...
+sym	scripts/consumers/pack/src/paged-lists.mts	SAMPLE_TASK_TOTAL	constant	private		More tasks than one page of two holds, so a page case has a next page to follow.
+sym	scripts/consumers/pack/src/paged-lists.mts	SuccessBody	alias	private		
+sym	scripts/consumers/pack/src/paged-lists.mts	listChannelsPage	function	export		
+sym	scripts/consumers/pack/src/paged-lists.mts	listTasksPage	function	export		

@@ -1,0 +1,43 @@
+dir	scripts/consumers/targets/laravel/app/Suite		
+sub	scripts/consumers/targets/laravel/app/Suite/Rules	
+file	scripts/consumers/targets/laravel/app/Suite/ChannelResolver.php	
+sym	scripts/consumers/targets/laravel/app/Suite/ChannelResolver.php	ChannelResolver	class	public		Resolves a declared channel id to itself and loads its sample channel, the sample user a member of every channel but one, unless the scri...
+sym	scripts/consumers/targets/laravel/app/Suite/ChannelResolver.php	ChannelResolver.resolveScope	method	public		
+sym	scripts/consumers/targets/laravel/app/Suite/ChannelResolver.php	ChannelResolver.scope	method	public	2	
+file	scripts/consumers/targets/laravel/app/Suite/DeviceHook.php	
+sym	scripts/consumers/targets/laravel/app/Suite/DeviceHook.php	DeviceHook	class	public		The `tasksDevices` api's `device` identity double: the paired device's token, accepted as is.
+sym	scripts/consumers/targets/laravel/app/Suite/DeviceHook.php	DeviceHook.authenticate	method	public		
+file	scripts/consumers/targets/laravel/app/Suite/OverriddenRightDecider.php	
+sym	scripts/consumers/targets/laravel/app/Suite/OverriddenRightDecider.php	OverriddenRightDecider	class	public		The app's own decider for the overridden right (CHK-091): it records under its own hook name and denies what the script denies, while eve...
+sym	scripts/consumers/targets/laravel/app/Suite/OverriddenRightDecider.php	OverriddenRightDecider.decide	method	public		
+sym	scripts/consumers/targets/laravel/app/Suite/OverriddenRightDecider.php	OverriddenRightDecider.names	method	public		
+file	scripts/consumers/targets/laravel/app/Suite/PagingUnexpectedErrors.php	
+sym	scripts/consumers/targets/laravel/app/Suite/PagingUnexpectedErrors.php	PagingUnexpectedErrors	class	public		Logs each unexpected failure of the paging apis as an app's error reporter would; the log-lines route captures the line.
+sym	scripts/consumers/targets/laravel/app/Suite/PagingUnexpectedErrors.php	PagingUnexpectedErrors.onUnexpectedError	method	public		
+file	scripts/consumers/targets/laravel/app/Suite/PagingUserHook.php	
+sym	scripts/consumers/targets/laravel/app/Suite/PagingUserHook.php	PagingUserHook	class	public		The `user` identity's hook double of the `tasksPaging` and `tasksSplitSort` apis: a bearer token of the credentials.
+sym	scripts/consumers/targets/laravel/app/Suite/PagingUserHook.php	PagingUserHook.authenticate	method	public		
+file	scripts/consumers/targets/laravel/app/Suite/ServiceDecider.php	
+sym	scripts/consumers/targets/laravel/app/Suite/ServiceDecider.php	ServiceDecider	class	public		The decide double of the `tasksService` and `tasksServiceWrites` apis: denies what the script denies, else `callerService` for a service ...
+sym	scripts/consumers/targets/laravel/app/Suite/ServiceDecider.php	ServiceDecider.callerAllowed	method	private	2	
+sym	scripts/consumers/targets/laravel/app/Suite/ServiceDecider.php	ServiceDecider.decide	method	public	2	
+sym	scripts/consumers/targets/laravel/app/Suite/ServiceDecider.php	ServiceDecider.names	method	public		
+file	scripts/consumers/targets/laravel/app/Suite/ServiceHook.php	
+sym	scripts/consumers/targets/laravel/app/Suite/ServiceHook.php	ServiceHook	class	public		The `service` identity double of the `tasksService` and `tasksServiceWrites` apis: one of the fixed service JWTs, accepted as is.
+sym	scripts/consumers/targets/laravel/app/Suite/ServiceHook.php	ServiceHook.authenticate	method	public		
+file	scripts/consumers/targets/laravel/app/Suite/StripeHook.php	
+sym	scripts/consumers/targets/laravel/app/Suite/StripeHook.php	StripeHook	class	public		The `stripe` identity's hook: the shared suite check verifies the signature over the raw body.
+sym	scripts/consumers/targets/laravel/app/Suite/StripeHook.php	StripeHook.authenticate	method	public		
+file	scripts/consumers/targets/laravel/app/Suite/TasksDecider.php	
+sym	scripts/consumers/targets/laravel/app/Suite/TasksDecider.php	TasksDecider	class	public		The `tasks` api's decide double for every right and rule: it spends the throttled user's bucket, denies what the script denies and allows...
+sym	scripts/consumers/targets/laravel/app/Suite/TasksDecider.php	TasksDecider.decide	method	public	2	
+sym	scripts/consumers/targets/laravel/app/Suite/TasksDecider.php	TasksDecider.isThrottledUser	method	private	2	The throttled user's bucket is always spent; every other caller's never is.
+sym	scripts/consumers/targets/laravel/app/Suite/TasksDecider.php	TasksDecider.names	method	public		
+file	scripts/consumers/targets/laravel/app/Suite/TasksUnexpectedErrors.php	
+sym	scripts/consumers/targets/laravel/app/Suite/TasksUnexpectedErrors.php	TasksUnexpectedErrors	class	public		Logs each unexpected failure of every api as an app's error reporter would; the log-lines route captures the line.
+sym	scripts/consumers/targets/laravel/app/Suite/TasksUnexpectedErrors.php	TasksUnexpectedErrors.onUnexpectedError	method	public		
+file	scripts/consumers/targets/laravel/app/Suite/UserHook.php	
+sym	scripts/consumers/targets/laravel/app/Suite/UserHook.php	UserHook	class	public		The `user` identity's hook double of the `tasks`, `tasksOptionalAuth`, `tasksAbsoluteUrls`, `tasksResponses` and `inputRules` apis: a bea...
+sym	scripts/consumers/targets/laravel/app/Suite/UserHook.php	UserHook.authenticate	method	public	2	
+sym	scripts/consumers/targets/laravel/app/Suite/UserHook.php	UserHook.principalOf	method	private	2	The principal of the api whose credentials the request presents.
+sym	scripts/consumers/targets/laravel/app/Suite/UserHook.php	UserHook.tokenOf	method	private	2	

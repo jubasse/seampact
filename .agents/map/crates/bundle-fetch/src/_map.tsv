@@ -1,0 +1,191 @@
+dir	crates/bundle-fetch/src		Fetching contract bundles, ported from `packages/core/com...
+file	crates/bundle-fetch/src/cache.rs	The bundle cache, by integrity value: `SEAMPACT_CACHE_DIR`, else the OS user cache directory.
+sym	crates/bundle-fetch/src/cache.rs	BUNDLES_DIRECTORY	constant	private		
+sym	crates/bundle-fetch/src/cache.rs	CACHE_DIRECTORY_VARIABLE	constant	pub		The variable that names the cache root.
+sym	crates/bundle-fetch/src/cache.rs	CACHE_NAME	constant	private		
+sym	crates/bundle-fetch/src/cache.rs	CachePlatform	enum	pub		The operating system whose user cache directory convention applies.
+sym	crates/bundle-fetch/src/cache.rs	CachePlatform.current	method	pub		The platform this build runs on.
+sym	crates/bundle-fetch/src/cache.rs	DIGEST_BASE64_CHARACTERS	constant	private		A SHA-256 digest in padded standard base64: 43 characters and one `=`.
+sym	crates/bundle-fetch/src/cache.rs	TEMPORARY_PREFIX	constant	private		
+sym	crates/bundle-fetch/src/cache.rs	TEMPORARY_SUFFIX_CHARACTERS	constant	private		
+sym	crates/bundle-fetch/src/cache.rs	bundle_cache_directory	function	pub		The cache root for `env` on `platform`, with `home` the user's home directory.
+sym	crates/bundle-fetch/src/cache.rs	bundle_cache_entry	function	pub		The cache entry of `integrity` below `cache_directory`, or `None` when `integrity` is not a `sha256-` value of a 32-byte digest (a pin th...
+sym	crates/bundle-fetch/src/cache.rs	copy_directory	function	private	2	Copies the files and directories below `from` into the existing directory `to`.
+sym	crates/bundle-fetch/src/cache.rs	non_empty	function	private	2	
+sym	crates/bundle-fetch/src/cache.rs	process_cache_directory	function	pub(crate)		The cache root of this process: its environment, platform and user home.
+sym	crates/bundle-fetch/src/cache.rs	store_bundle_cache_entry	function	pub		Copies the verified bundle `directory` to `entry` through a temporary directory and a rename; an entry another run stored meanwhile stands.
+file	crates/bundle-fetch/src/environment.rs	The process environment as the TypeScript reads `process.env`: text names to text values.
+sym	crates/bundle-fetch/src/environment.rs	Environment	typedef	pub		The variables a fetch reads, looked up by name and never iterated into output.
+sym	crates/bundle-fetch/src/environment.rs	process_environment	function	pub		The environment of this process; a value that is not UTF-8 is read lossily, as Node reads it.
+file	crates/bundle-fetch/src/error.rs	The error of a bundle fetch: a bug, or the environment.
+sym	crates/bundle-fetch/src/error.rs	BundleFetchError	enum	pub		What stops a bundle fetch: a bug, or the environment.
+sym	crates/bundle-fetch/src/error.rs	BundleFetchError.from	method	public	2	
+sym	crates/bundle-fetch/src/error.rs	BundleFetchError.io	method	pub(crate)		An [`Io`](Self::Io) error about `path`, with what the system answered.
+file	crates/bundle-fetch/src/fetch.rs	A bundle source fetched from its channel and put through the pinned-bundle check.
+sym	crates/bundle-fetch/src/fetch.rs	BundleFetchOptions	struct	pub		How bundles are fetched.
+sym	crates/bundle-fetch/src/fetch.rs	BundleFetchOptions.fmt	method	public	2	
+sym	crates/bundle-fetch/src/fetch.rs	BundleFetchResult	enum	pub		A fetched and verified bundle, or the failures that stop it.
+sym	crates/bundle-fetch/src/fetch.rs	BundleFetchResult.from	method	public	3	
+sym	crates/bundle-fetch/src/fetch.rs	BundleFetchResult.refused	method	private	2	
+sym	crates/bundle-fetch/src/fetch.rs	IR_CHECK_CODE_PREFIX	constant	private		The codes of the pinned-bundle check's IR step (`bundle.ir-version`, `bundle.ir-revision`...).
+sym	crates/bundle-fetch/src/fetch.rs	fetch_bundle	function	pub		Fetches the bundle `source` names, through the cache, and verifies it.
+sym	crates/bundle-fetch/src/fetch.rs	fetch_release	function	private	3	
+sym	crates/bundle-fetch/src/fetch.rs	first_failure	function	private	2	
+sym	crates/bundle-fetch/src/fetch.rs	maven_jvm_only	function	private	2	A Maven artefact is resolved through a JVM build's own repositories, which the Node CLI has not.
+sym	crates/bundle-fetch/src/fetch.rs	read_cache_entry	function	private	2	Verifies a cached bundle again; a failure other than the IR step's means it was changed after it was cached.
+sym	crates/bundle-fetch/src/fetch.rs	verified	function	private	4	
+file	crates/bundle-fetch/src/fetch_failure.rs	The failures of fetching a bundle source before the pinned-bundle check reads it.
+sym	crates/bundle-fetch/src/fetch_failure.rs	BundleSourceFailure	struct	pub		Why a bundle source cannot be fetched or verified, with the fix.
+sym	crates/bundle-fetch/src/fetch_failure.rs	BundleSourceFailure.about	method	pub	3	The same failure, about `file`.
+sym	crates/bundle-fetch/src/fetch_failure.rs	BundleSourceFailure.expecting	method	pub		The same failure, with the value expected.
+sym	crates/bundle-fetch/src/fetch_failure.rs	BundleSourceFailure.finding	method	pub		The same failure, with the value found.
+sym	crates/bundle-fetch/src/fetch_failure.rs	BundleSourceFailure.from	method	public		
+sym	crates/bundle-fetch/src/fetch_failure.rs	BundleSourceFailure.new	method	pub		A failure with no file and no pair of values.
+sym	crates/bundle-fetch/src/fetch_failure.rs	BundleSourceFailureCode	enum	pub		The code of a failure of the fetch, of the archive reader or of the pinned-bundle check.
+sym	crates/bundle-fetch/src/fetch_failure.rs	BundleSourceFailureCode.as_str	method	pub		The code as the failure files write it.
+sym	crates/bundle-fetch/src/fetch_failure.rs	bundle_source_text	function	pub		The source as the config writes it, for messages.
+file	crates/bundle-fetch/src/fetch_git.rs	The git-tag channel: a shallow fetch of the tag with the system `git` into a new bare repository, then the files of the tag's tree.
+sym	crates/bundle-fetch/src/fetch_git.rs	FILES	constant	private		
+sym	crates/bundle-fetch/src/fetch_git.rs	REPOSITORY	constant	private		
+sym	crates/bundle-fetch/src/fetch_git.rs	TEMPORARY_PREFIX	constant	private		
+sym	crates/bundle-fetch/src/fetch_git.rs	fetch_git_bundle	function	pub(crate)		Fetches the tag of `source` into a temporary directory.
+sym	crates/bundle-fetch/src/fetch_git.rs	fetch_tree	function	private	2	
+file	crates/bundle-fetch/src/fetch_package.rs	
+sym	crates/bundle-fetch/src/fetch_package.rs	InstalledPackage	enum	pub(crate)		The installed package's real directory, or the failure naming what is missing or which version is installed.
+sym	crates/bundle-fetch/src/fetch_package.rs	PACKAGE_MANIFEST	constant	private		
+sym	crates/bundle-fetch/src/fetch_package.rs	installed_bundle_package	function	pub(crate)		Finds the package `source` names from `base_directory` and checks its installed version.
+sym	crates/bundle-fetch/src/fetch_package.rs	installed_version	function	private	2	
+file	crates/bundle-fetch/src/fetch_release.rs	The release-asset channel: the bundle tarball downloaded over HTTPS.
+sym	crates/bundle-fetch/src/fetch_release.rs	DOWNLOAD_TIMEOUT	constant	private		
+sym	crates/bundle-fetch/src/fetch_release.rs	HTTPS_SCHEME	constant	private		
+sym	crates/bundle-fetch/src/fetch_release.rs	HTTP_OK	constant	private		
+sym	crates/bundle-fetch/src/fetch_release.rs	READ_CHUNK_BYTES	constant	private		
+sym	crates/bundle-fetch/src/fetch_release.rs	REDIRECTS_MAX	constant	private		
+sym	crates/bundle-fetch/src/fetch_release.rs	REDIRECT_STATUSES	constant	private		
+sym	crates/bundle-fetch/src/fetch_release.rs	RELEASE_FIX	constant	private		
+sym	crates/bundle-fetch/src/fetch_release.rs	ReleaseTarball	enum	pub(crate)		The tarball's bytes, or why it cannot be downloaded.
+sym	crates/bundle-fetch/src/fetch_release.rs	download	function	private	4	
+sym	crates/bundle-fetch/src/fetch_release.rs	download_release_tarball	function	pub(crate)		Downloads the tarball of `source` through `get`, following at most five redirects within one 60 s deadline.
+sym	crates/bundle-fetch/src/fetch_release.rs	https_url	function	private	3	
+sym	crates/bundle-fetch/src/fetch_release.rs	not_https_url	function	private	3	
+sym	crates/bundle-fetch/src/fetch_release.rs	read_body	function	private	2	Reads the body, stopping at the archive cap.
+sym	crates/bundle-fetch/src/fetch_release.rs	redirect_location	function	private	2	
+sym	crates/bundle-fetch/src/fetch_release.rs	redirected	function	private	2	
+sym	crates/bundle-fetch/src/fetch_release.rs	release_failed	function	private	6	
+sym	crates/bundle-fetch/src/fetch_release.rs	release_source_problem	function	pub(crate)		Why the source's URL cannot be downloaded from, before any request or cache read.
+sym	crates/bundle-fetch/src/fetch_release.rs	request_failed	function	private	3	
+sym	crates/bundle-fetch/src/fetch_release.rs	timed_out	function	private	3	
+sym	crates/bundle-fetch/src/fetch_release.rs	too_large	function	private	2	
+file	crates/bundle-fetch/src/fetched.rs	What a channel fetched: a directory to verify, or why nothing was fetched.
+sym	crates/bundle-fetch/src/fetched.rs	Fetched	enum	pub(crate)		What a channel fetched.
+sym	crates/bundle-fetch/src/fetched.rs	FetchedRemoval	enum	pub(crate)	2	
+file	crates/bundle-fetch/src/git_run.rs	Running `git` against the temporary bare repository, and what its failure says.
+sym	crates/bundle-fetch/src/git_run.rs	CappedBytes	struct	private		What a reader thread kept of a stream.
+sym	crates/bundle-fetch/src/git_run.rs	FETCH_TIMEOUT	constant	pub(crate)		How long a `git fetch` may run, and the whole of the `git cat-file` calls that read its tree.
+sym	crates/bundle-fetch/src/git_run.rs	GIT	constant	private		
+sym	crates/bundle-fetch/src/git_run.rs	GIT_OUTPUT_BYTES_MAX	constant	private		
+sym	crates/bundle-fetch/src/git_run.rs	GitFailure	enum	pub(crate)		Why a `git` command, or a write of its output, failed.
+sym	crates/bundle-fetch/src/git_run.rs	GitRunner	struct	pub(crate)		Runs `git` commands against one repository, in the environment [`git_environment`] builds.
+sym	crates/bundle-fetch/src/git_run.rs	GitRunner.fetch	method	pub(crate)	5	Runs a `git fetch`: killed past `timeout`, and past the cap on the bytes the repository holds, which bounds a pack the remote streams wit...
+sym	crates/bundle-fetch/src/git_run.rs	GitRunner.new	method	pub(crate)		Runs commands against the bare repository `repository`.
+sym	crates/bundle-fetch/src/git_run.rs	GitRunner.repository_exceeds_cap	method	private	3	
+sym	crates/bundle-fetch/src/git_run.rs	GitRunner.run	method	pub(crate)	4	Runs `git <args>` and answers its standard output; a command past `timeout` is killed.
+sym	crates/bundle-fetch/src/git_run.rs	GitRunner.run_watching	method	private	3	
+sym	crates/bundle-fetch/src/git_run.rs	GitRunner.with_limit	method	private	2	
+sym	crates/bundle-fetch/src/git_run.rs	NON_INTERACTIVE_SSH	constant	private		ssh would otherwise ask for a host key or a passphrase on the terminal, which `GIT_TERMINAL_PROMPT` does not cover.
+sym	crates/bundle-fetch/src/git_run.rs	POLL_INTERVAL	constant	private		
+sym	crates/bundle-fetch/src/git_run.rs	READ_CHUNK_BYTES	constant	private		
+sym	crates/bundle-fetch/src/git_run.rs	REPOSITORY_LOCATING_VARIABLES	constant	private		
+sym	crates/bundle-fetch/src/git_run.rs	RepositoryWatch	enum	private		Whether the size of the repository is measured while a command runs.
+sym	crates/bundle-fetch/src/git_run.rs	SIZE_CHECK_INTERVAL	constant	private		How often the size of the repository is measured while a fetch runs.
+sym	crates/bundle-fetch/src/git_run.rs	directory_bytes	function	private	2	The bytes of the files below `directory`; a file that disappears while git renames it counts as nothing.
+sym	crates/bundle-fetch/src/git_run.rs	git_environment	function	pub(crate)		The environment `git` runs in: the inherited one without the variables that locate a repository, so a run from a git hook never touches t...
+sym	crates/bundle-fetch/src/git_run.rs	git_failed	function	pub(crate)		The failure of fetching the tag of `source`, with the URL as it prints.
+sym	crates/bundle-fetch/src/git_run.rs	git_failure_reason	function	pub(crate)		What a failed command says, as the user reads it after "failed:".
+sym	crates/bundle-fetch/src/git_run.rs	joined	function	private	3	
+sym	crates/bundle-fetch/src/git_run.rs	read_capped	function	private	3	Reads a stream to its end on a thread, keeping at most the output cap; the rest is read and dropped, so the command never blocks on a ful...
+file	crates/bundle-fetch/src/git_source.rs	What a git source names: its URL, its tag and its directory, checked before any `git` runs.
+sym	crates/bundle-fetch/src/git_source.rs	ALLOWED_SCHEMES	constant	private		
+sym	crates/bundle-fetch/src/git_source.rs	LOCAL_PROTOCOL	constant	pub(crate)		The scheme of a local repository.
+sym	crates/bundle-fetch/src/git_source.rs	REMOTE_PROTOCOLS	constant	pub(crate)		The protocols a remote repository is fetched over, as `GIT_ALLOW_PROTOCOL` lists them.
+sym	crates/bundle-fetch/src/git_source.rs	SCP_HOST_CHARACTERS_MIN	constant	private		The shortest host of an scp-like address: a drive letter is one character.
+sym	crates/bundle-fetch/src/git_source.rs	bad_directory	function	private	2	
+sym	crates/bundle-fetch/src/git_source.rs	bad_tag	function	private	2	
+sym	crates/bundle-fetch/src/git_source.rs	bundle_directory_prefix	function	pub(crate)	2	The directory of the bundle in the repository as a `tree` path prefix (`""` for the root), or `None` for a path that is not a plain relat...
+sym	crates/bundle-fetch/src/git_source.rs	file_url	function	private	2	`pathToFileURL`: a trailing slash of the written path stays.
+sym	crates/bundle-fetch/src/git_source.rs	git_source_problem	function	pub(crate)		Why the source's URL, directory or tag cannot be fetched, before any `git` runs.
+sym	crates/bundle-fetch/src/git_source.rs	is_drive_path	function	private		`^[A-Za-z]:[\\/]`.
+sym	crates/bundle-fetch/src/git_source.rs	is_local_repository	function	private		
+sym	crates/bundle-fetch/src/git_source.rs	is_scp_like	function	private		`[user@]host:path`, git's scp-like ssh form: a colon before any slash, after a host longer than a drive letter (`^[^/:]{2,}:`).
+sym	crates/bundle-fetch/src/git_source.rs	repository_url	function	pub(crate)		The URL `git fetch` is given: a local path becomes a `file:` URL, resolved against `base_directory`.
+sym	crates/bundle-fetch/src/git_source.rs	url_scheme	function	private		The scheme of a `scheme://` URL, as written: `^([A-Za-z][A-Za-z0-9+.-]*):\/\/`.
+file	crates/bundle-fetch/src/git_tree.rs	The files of a tag's tree, read with `git ls-tree` and `git cat-file`, never through a work tree, so `autocrlf`, attributes, smudge filte...
+sym	crates/bundle-fetch/src/git_tree.rs	FETCHED	constant	private		The ref `git fetch` leaves the fetched commit under.
+sym	crates/bundle-fetch/src/git_tree.rs	FIX_TOO_LARGE	constant	private		
+sym	crates/bundle-fetch/src/git_tree.rs	REGULAR_FILE_MODES	constant	private		
+sym	crates/bundle-fetch/src/git_tree.rs	TreeFile	struct	private		A blob of the tag's tree below the bundle directory.
+sym	crates/bundle-fetch/src/git_tree.rs	TreeFiles	enum	private		The files of a tree, or the failure that refuses it.
+sym	crates/bundle-fetch/src/git_tree.rs	archive_failure	function	private		
+sym	crates/bundle-fetch/src/git_tree.rs	tree_files	function	private	2	The blobs of a `git ls-tree -r -z` listing below `prefix`, or the failure of the first entry that is no bundle file.
+sym	crates/bundle-fetch/src/git_tree.rs	without_last_character	function	private	2	`line.slice(0, -1)`: what the TypeScript reads as the header of a line with no tab.
+sym	crates/bundle-fetch/src/git_tree.rs	write_failure	function	private	4	
+sym	crates/bundle-fetch/src/git_tree.rs	write_tree	function	pub(crate)		Reads the tree of the fetched tag and writes the files below `prefix` into the new directory `target`, or answers the failure that refuse...
+file	crates/bundle-fetch/src/imports.rs	A workspace compiled with the apis it imports from pinned bundles.
+sym	crates/bundle-fetch/src/imports.rs	DeclaredImport	struct	private		
+sym	crates/bundle-fetch/src/imports.rs	ImportedApi	enum	private		What an import's bundle gave: the api's IR, or why there is none.
+sym	crates/bundle-fetch/src/imports.rs	WorkspaceImportFailure	struct	pub		Why a workspace import cannot be fetched.
+sym	crates/bundle-fetch/src/imports.rs	WorkspaceImportsOptions	struct	pub		What a workspace with imports is compiled from.
+sym	crates/bundle-fetch/src/imports.rs	WorkspaceImportsOptions.fmt	method	public	2	
+sym	crates/bundle-fetch/src/imports.rs	WorkspaceImportsResult	enum	pub		The compilation, or the import failures that stop it.
+sym	crates/bundle-fetch/src/imports.rs	compile_workspace_with_imports	function	pub		Fetches the workspace's imports, then compiles it with them.
+sym	crates/bundle-fetch/src/imports.rs	declared_imports	function	private	2	The entries of `workspace.imports` whose shape the workspace schema accepts, in declaration order.
+sym	crates/bundle-fetch/src/imports.rs	imported_ir	function	private	2	
+sym	crates/bundle-fetch/src/imports.rs	ir_error	function	private	3	An IR the check read does not encode or decode again: a bug.
+file	crates/bundle-fetch/src/lib.rs	Fetching contract bundles, ported from `packages/core/compiler/src/bundle`: [`fetch_bundle`] through the package, git and release channel...
+sym	crates/bundle-fetch/src/lib.rs	RULE_IDS	constant	pub		Every rule id the crate reports, read by the oracle's rule id registry.
+sym	crates/bundle-fetch/src/lib.rs	cache	module	private	2	
+sym	crates/bundle-fetch/src/lib.rs	environment	module	private		
+sym	crates/bundle-fetch/src/lib.rs	error	module	private		
+sym	crates/bundle-fetch/src/lib.rs	fetch	module	private		
+sym	crates/bundle-fetch/src/lib.rs	fetch_failure	module	private		
+sym	crates/bundle-fetch/src/lib.rs	fetch_git	module	private		
+sym	crates/bundle-fetch/src/lib.rs	fetch_package	module	private		
+sym	crates/bundle-fetch/src/lib.rs	fetch_release	module	private		
+sym	crates/bundle-fetch/src/lib.rs	fetched	module	private		
+sym	crates/bundle-fetch/src/lib.rs	git_run	module	private		
+sym	crates/bundle-fetch/src/lib.rs	git_source	module	private		
+sym	crates/bundle-fetch/src/lib.rs	git_tree	module	private		
+sym	crates/bundle-fetch/src/lib.rs	imports	module	private		
+sym	crates/bundle-fetch/src/lib.rs	local_sources	module	private		
+sym	crates/bundle-fetch/src/lib.rs	printable_url	module	private		
+sym	crates/bundle-fetch/src/lib.rs	release_get	module	private		
+sym	crates/bundle-fetch/src/lib.rs	removed_on_drop	module	private		
+file	crates/bundle-fetch/src/local_sources.rs	Refusing local sources on shared branches: `allowLocal` in the config, and the environment.
+sym	crates/bundle-fetch/src/local_sources.rs	ALLOW_LOCAL_VARIABLE	constant	pub		The variable whose value `false` forces the refusal; no other value lifts a refusal the config holds.
+sym	crates/bundle-fetch/src/local_sources.rs	FORCED_REFUSAL	constant	private		
+sym	crates/bundle-fetch/src/local_sources.rs	LocalSourcePolicy	enum	pub		Whether a local git repository (`file:` or a path) may be fetched.
+sym	crates/bundle-fetch/src/local_sources.rs	is_forced_refusal	function	private		
+sym	crates/bundle-fetch/src/local_sources.rs	local_source_policy	function	pub		The policy of a config whose `allowLocal` is `configured`, under the environment `env`.
+sym	crates/bundle-fetch/src/local_sources.rs	local_source_refusal_reason	function	pub		What names the refusal in a message: the variable when it forced it, else the config key.
+file	crates/bundle-fetch/src/printable_url.rs	A source URL as a diagnostic may print it: no credentials, query or fragment.
+sym	crates/bundle-fetch/src/printable_url.rs	LAST_CONTROL_OR_SPACE	constant	private		
+sym	crates/bundle-fetch/src/printable_url.rs	as_the_url_parser_reads_it	function	private	2	The WHATWG parser drops tabs and newlines anywhere and control characters and spaces at both ends, so the text fallback reads the same text.
+sym	crates/bundle-fetch/src/printable_url.rs	is_control_or_space	function	private	2	
+sym	crates/bundle-fetch/src/printable_url.rs	printable_url	function	pub		`text` without the user name, the password, the query and the fragment of a URL; text that is no absolute URL (an scp-like git address, a...
+sym	crates/bundle-fetch/src/printable_url.rs	redacted_by_text	function	private	2	Everything up to the last `@` goes first, since a password may hold a raw `?` or `#`; an `@` in the query then drops more than needed, ne...
+sym	crates/bundle-fetch/src/printable_url.rs	starts_with_scheme	function	private	2	`^[A-Za-z][A-Za-z0-9+.-]*:`.
+sym	crates/bundle-fetch/src/printable_url.rs	with_printable_url	function	pub		A tool's error text may repeat the URL it was given; the printable form takes its place.
+sym	crates/bundle-fetch/src/printable_url.rs	without_user_query_and_fragment	function	private	2	
+file	crates/bundle-fetch/src/release_get.rs	The HTTPS get of the release channel: the trait the channel reads through and its `ureq` implementation.
+sym	crates/bundle-fetch/src/release_get.rs	ReleaseGet	interface	pub		The HTTPS get of the release channel; production answers through `ureq`, tests from records.
+sym	crates/bundle-fetch/src/release_get.rs	ReleaseGet.get	method	public	3	Requests `url` over HTTPS; the whole answer, body included, must end within `timeout`.
+sym	crates/bundle-fetch/src/release_get.rs	ReleaseGetError	enum	pub		Why a GET gave no response.
+sym	crates/bundle-fetch/src/release_get.rs	ReleaseResponse	struct	pub		What a GET answered: the status line and header the channel reads, and the body as a stream.
+sym	crates/bundle-fetch/src/release_get.rs	ReleaseResponse.fmt	method	public	2	
+sym	crates/bundle-fetch/src/release_get.rs	UreqReleaseGet	struct	pub		The release channel's GET over `ureq` and `rustls`, against the operating system's roots.
+sym	crates/bundle-fetch/src/release_get.rs	UreqReleaseGet.get	method	public	4	
+file	crates/bundle-fetch/src/removed_on_drop.rs	A directory the fetch made and removes when it is done with it.
+sym	crates/bundle-fetch/src/removed_on_drop.rs	RemovedOnDrop	struct	pub(crate)		A directory removed, with what it holds, when the value drops.
+sym	crates/bundle-fetch/src/removed_on_drop.rs	RemovedOnDrop.drop	method	public		
+sym	crates/bundle-fetch/src/removed_on_drop.rs	RemovedOnDrop.new	method	pub(crate)		Takes ownership of the removal of `path`.
+sym	crates/bundle-fetch/src/removed_on_drop.rs	RemovedOnDrop.path	method	pub(crate)	5	The directory.

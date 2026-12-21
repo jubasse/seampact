@@ -1,0 +1,3 @@
+dir	crates/generators/src		The registry of every first-party generator of the binary.
+file	crates/generators/src/lib.rs	The registry of every first-party generator of the binary.
+sym	crates/generators/src/lib.rs	registry	function	pub	2	Every first-party generator, in no meaningful order: a lookup is a scan by short id.

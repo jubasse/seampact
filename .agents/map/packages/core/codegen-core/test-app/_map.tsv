@@ -1,0 +1,26 @@
+dir	packages/core/codegen-core/test-app		The scenario the Node server targets' test apps share: ha...
+file	packages/core/codegen-core/test-app/README.md	The scenario the Node server targets' test apps share: handlers, hooks and the calls they record, for the live boundary tests.
+file	packages/core/codegen-core/test-app/reference-scenario.js	The scenario every Node server target's test app shares, for the live boundary tests: the `tasks` api's handler objects (one class instan...
+sym	packages/core/codegen-core/test-app/reference-scenario.js	ALLOWED_ORIGIN	constant	export		
+sym	packages/core/codegen-core/test-app/reference-scenario.js	AppReply	class	export		Thrown by a handler to make the app's error handler write a reply, with the framework's own send, Node's `writeHead`, or a body in a cont...
+sym	packages/core/codegen-core/test-app/reference-scenario.js	AppReply.constructor	method	public		
+sym	packages/core/codegen-core/test-app/reference-scenario.js	DEFAULT_ANSWERS	constant	private		
+sym	packages/core/codegen-core/test-app/reference-scenario.js	ENCODING_WRITER	constant	private		
+sym	packages/core/codegen-core/test-app/reference-scenario.js	FAIL_BEFORE_HEADER	constant	export		A request carrying this header with a status is refused with it by app middleware before the router.
+sym	packages/core/codegen-core/test-app/reference-scenario.js	HANDLER_INTERFACES	variable	private		
+sym	packages/core/codegen-core/test-app/reference-scenario.js	ScenarioHandlers	class	private		A class instance per interface, so the test proves the router keeps `this`.
+sym	packages/core/codegen-core/test-app/reference-scenario.js	ScenarioHandlers.answer	method	public	3	
+sym	packages/core/codegen-core/test-app/reference-scenario.js	ScenarioHandlers.constructor	method	public	2	
+sym	packages/core/codegen-core/test-app/reference-scenario.js	THROTTLE_RETRY_AFTER_HEADER	constant	export		A request carrying this header gets its value as the reply's `Retry-After` from app middleware, as a throttler sets it.
+sym	packages/core/codegen-core/test-app/reference-scenario.js	USER_TOKEN_PREFIX	constant	private		
+sym	packages/core/codegen-core/test-app/reference-scenario.js	authenticateByBearer	function	private	2	
+sym	packages/core/codegen-core/test-app/reference-scenario.js	calls	variable	export		What the hooks and handlers saw, read by the test.
+sym	packages/core/codegen-core/test-app/reference-scenario.js	channel.resolveScope	method	public		
+sym	packages/core/codegen-core/test-app/reference-scenario.js	hooks	variable	export	5	
+sym	packages/core/codegen-core/test-app/reference-scenario.js	hooks.onUnexpectedError	method	public		
+sym	packages/core/codegen-core/test-app/reference-scenario.js	memoryIdempotencyStore	function	private		
+sym	packages/core/codegen-core/test-app/reference-scenario.js	resetScenario	function	export	2	
+sym	packages/core/codegen-core/test-app/reference-scenario.js	sampleTask	function	private		
+sym	packages/core/codegen-core/test-app/reference-scenario.js	scenario	constant	export	2	How the hooks and handlers answer; the test replaces members and calls `resetScenario` between tests.
+sym	packages/core/codegen-core/test-app/reference-scenario.js	scenario.decide	method	public		
+sym	packages/core/codegen-core/test-app/reference-scenario.js	trustsProxy	function	export	3	The app's trust-proxy setting, as the function form Express, Fastify and Adonis take: the test turns it on with `scenario.trustsProxy`, s...

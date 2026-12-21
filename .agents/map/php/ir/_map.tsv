@@ -1,0 +1,13 @@
+dir	php/ir		Reads a seampact API contract's IR into PHP value types, ...
+sub	php/ir/bin	
+sub	php/ir/src/Binary	
+sub	php/ir/src/Bundle	
+sub	php/ir/src/Config	
+sub	php/ir/src/Https	
+sub	php/ir/src/Model	
+sub	php/ir/src/Naming	
+sub	php/ir/src/Read	
+sub	php/ir/src/Run	
+sub	php/ir/src/Write	
+file	php/ir/README.md	Reads a seampact API contract's IR into PHP value types, for the seampact PHP generators.
+doc	php/ir/README.md	#	seampact/ir		

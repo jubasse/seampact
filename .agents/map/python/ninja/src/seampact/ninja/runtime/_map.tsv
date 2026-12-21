@@ -1,0 +1,73 @@
+dir	python/ninja/src/seampact/ninja/runtime		The Ninja placement runtime the generated code imports (A...
+file	python/ninja/src/seampact/ninja/runtime/__init__.py	The Ninja placement runtime the generated code imports (ADR 0027 "Ninja"): the declarations of one api's placement,
+sym	python/ninja/src/seampact/ninja/runtime/__init__.py	__all__	variable	protected		
+file	python/ninja/src/seampact/ninja/runtime/binding.py	What `bind_<api>()` hands the runtime (ADR 0027 "Ninja", "Placement"): the api's binding, one `add_operation` per
+sym	python/ninja/src/seampact/ninja/runtime/binding.py	ApiBinding	class	public		The api's run-time values as `bind_<api>()` took them; the Django layer reads them as the api's
+sym	python/ninja/src/seampact/ninja/runtime/binding.py	BindingError	class	public		`bind_<api>()` was given a value it cannot use; the message names it and the fix.
+sym	python/ninja/src/seampact/ninja/runtime/binding.py	BoundOperation	class	public		
+sym	python/ninja/src/seampact/ninja/runtime/binding.py	_NO_ACCESS	variable	protected		
+sym	python/ninja/src/seampact/ninja/runtime/binding.py	_bindings	variable	protected		
+sym	python/ninja/src/seampact/ninja/runtime/binding.py	add_operation	function	public	2	
+sym	python/ninja/src/seampact/ninja/runtime/binding.py	api_binding	function	public		
+sym	python/ninja/src/seampact/ninja/runtime/binding.py	bind_api	function	public	2	Adds the api's Router to the app's NinjaAPI; each operation runs the `auth=` and throttles the app gave its
+sym	python/ninja/src/seampact/ninja/runtime/binding.py	binding_of	function	public		The binding of the api, None until `bind_<api>()` ran.
+file	python/ninja/src/seampact/ninja/runtime/boot_check.py	The Ninja part of the boot check (ADR 0027 "The system check and the boot check"): the api's values come from
+sym	python/ninja/src/seampact/ninja/runtime/boot_check.py	_AccessRefusal	class	protected		What Ninja runs for an access kind, the role its refusal takes and that role's status.
+sym	python/ninja/src/seampact/ninja/runtime/boot_check.py	_HOOK_METHODS	variable	protected		
+sym	python/ninja/src/seampact/ninja/runtime/boot_check.py	_access_problems	function	protected	2	
+sym	python/ninja/src/seampact/ninja/runtime/boot_check.py	_access_role_problems	function	protected	2	An `auth=` or a throttle on an access kind with an operation that declares no reply for its refusal: Ninja's
+sym	python/ninja/src/seampact/ninja/runtime/boot_check.py	_handler_problems	function	protected	2	
+sym	python/ninja/src/seampact/ninja/runtime/boot_check.py	_on_exception_problems	function	protected	2	
+sym	python/ninja/src/seampact/ninja/runtime/boot_check.py	_operation_settings_problems	function	protected	2	
+sym	python/ninja/src/seampact/ninja/runtime/boot_check.py	_settings_entry_problems	function	protected	2	
+sym	python/ninja/src/seampact/ninja/runtime/boot_check.py	_store_problems	function	protected	2	
+sym	python/ninja/src/seampact/ninja/runtime/boot_check.py	_sync_view_problems	function	protected	4	
+sym	python/ninja/src/seampact/ninja/runtime/boot_check.py	binding_hook_problems	function	public		The hooks the contract needs that `bind_<api>()` was not given, then those it was given in vain.
+sym	python/ninja/src/seampact/ninja/runtime/boot_check.py	binding_problems	function	public		Every problem of the values `bind_<api>()` took; a `settings.SEAMPACT` entry for the api is refused, since
+file	python/ninja/src/seampact/ninja/runtime/boundary.py	The boundary middleware a Ninja api's generated `<Api>Boundary` extends (ADR 0027 "Ninja"): the Django boundary,
+sym	python/ninja/src/seampact/ninja/runtime/boundary.py	LOGIN_REQUIRED_MARK	variable	public		
+sym	python/ninja/src/seampact/ninja/runtime/boundary.py	NinjaContractBoundary	class	public		
+sym	python/ninja/src/seampact/ninja/runtime/boundary.py	_NINJA_FRAMEWORK_NAMES	variable	protected		The patterns `NinjaAPI.urls` adds beside the operations: its OpenAPI document, its docs page and its root.
+sym	python/ninja/src/seampact/ninja/runtime/boundary.py	_named_patterns	function	protected	2	
+file	python/ninja/src/seampact/ninja/runtime/exceptions.py	Ninja's exceptions on a contract route (ADR 0027 "Ninja", "Exceptions"): the app's `NinjaAPI.on_exception`, which
+sym	python/ninja/src/seampact/ninja/runtime/exceptions.py	ON_EXCEPTION_MARK	variable	public		
+sym	python/ninja/src/seampact/ninja/runtime/exceptions.py	RATE_LIMITED_ROLE	variable	public		
+sym	python/ninja/src/seampact/ninja/runtime/exceptions.py	_FORBIDDEN_ROLE	variable	protected		
+sym	python/ninja/src/seampact/ninja/runtime/exceptions.py	_MILLISECONDS_PER_SECOND	variable	protected		
+sym	python/ninja/src/seampact/ninja/runtime/exceptions.py	_RETRY_AFTER_SLOT	variable	protected		
+sym	python/ninja/src/seampact/ninja/runtime/exceptions.py	_boundary_answers	function	protected	2	The boundary that matched the request replaces any reply after this exception with the api's 500; Django keeps
+sym	python/ninja/src/seampact/ninja/runtime/exceptions.py	ninja_role	function	public		The role of Ninja's own HTTP errors; None for any other exception.
+sym	python/ninja/src/seampact/ninja/runtime/exceptions.py	recording_on_exception	function	public		Wraps the app's `on_exception` once; the wrapper records the exception, then calls the app's.
+file	python/ninja/src/seampact/ninja/runtime/native_docs.py	Django Ninja's own OpenAPI document beside the contract (ADR 0026 "Native docs", ADR 0027 "Ninja"): with
+sym	python/ninja/src/seampact/ninja/runtime/native_docs.py	_FRAMEWORK	variable	protected		
+sym	python/ninja/src/seampact/ninja/runtime/native_docs.py	complete_ninja_document	function	public		Wraps `api.get_openapi_schema()`, which Ninja's documentation routes call, so each document it builds holds
+file	python/ninja/src/seampact/ninja/runtime/placement.py	The declarations of one api's Ninja placement, which the generated `ninja` module writes: its contract routes, how
+sym	python/ninja/src/seampact/ninja/runtime/placement.py	AccessSettings	class	public		What Ninja runs before the view of an operation of one access kind: its `auth=` and its throttles.
+sym	python/ninja/src/seampact/ninja/runtime/placement.py	ApiPlacement	class	public		
+sym	python/ninja/src/seampact/ninja/runtime/placement.py	Factory	variable	public		Builds a `T` from the request: an endpoints protocol's handlers, or a hook.
+sym	python/ninja/src/seampact/ninja/runtime/placement.py	NinjaAuth	variable	public		One of Ninja's `auth=` callables, such as an `HttpBearer` instance.
+sym	python/ninja/src/seampact/ninja/runtime/placement.py	OperationRoute	class	public		One contract operation as the api's Router declares it: its URL name (its path's first operation's), its path
+file	python/ninja/src/seampact/ninja/runtime/preflight.py	A CORS preflight the boundary left to the app reaches Ninja when no CORS layer answered it; `OPTIONS` is no contract
+sym	python/ninja/src/seampact/ninja/runtime/preflight.py	PREFLIGHT_METHOD	variable	public		
+sym	python/ninja/src/seampact/ninja/runtime/preflight.py	PreflightView	variable	public		
+sym	python/ninja/src/seampact/ninja/runtime/preflight.py	_NOT_FOUND_STATUS	variable	protected		
+sym	python/ninja/src/seampact/ninja/runtime/preflight.py	unserved_preflight_view	function	public		The view of the api's views mode, since Ninja refuses a path whose views mix sync and async, with the signature
+file	python/ninja/src/seampact/ninja/runtime/views.py	The body of a generated Ninja view (ADR 0027 "Ninja"): Ninja ran the operation's `auth=` and throttles; the view
+sym	python/ninja/src/seampact/ninja/runtime/views.py	_CROSSED_VIEW	variable	protected		
+sym	python/ninja/src/seampact/ninja/runtime/views.py	_IF_NONE_MATCH	variable	protected		
+sym	python/ninja/src/seampact/ninja/runtime/views.py	_QUERY_STRING	variable	protected		
+sym	python/ninja/src/seampact/ninja/runtime/views.py	_access_state	function	protected	3	
+sym	python/ninja/src/seampact/ninja/runtime/views.py	_admitted_state	function	protected	3	
+sym	python/ninja/src/seampact/ninja/runtime/views.py	_answer	function	protected	3	The contract reply of an exception the view answers itself; a fault answering it is the api's 500.
+sym	python/ninja/src/seampact/ninja/runtime/views.py	_bound	function	protected	3	
+sym	python/ninja/src/seampact/ninja/runtime/views.py	_checked	function	protected	3	
+sym	python/ninja/src/seampact/ninja/runtime/views.py	_handlers	function	protected	3	
+sym	python/ninja/src/seampact/ninja/runtime/views.py	_in_thread	function	protected	2	
+sym	python/ninja/src/seampact/ninja/runtime/views.py	_refused_by_rules	function	protected	3	
+sym	python/ninja/src/seampact/ninja/runtime/views.py	_reply_context	function	protected	3	
+sym	python/ninja/src/seampact/ninja/runtime/views.py	_served	function	protected	2	
+sym	python/ninja/src/seampact/ninja/runtime/views.py	_served_async	function	protected	2	The factories and the idempotency store run in Django's sync thread, as an ORM-backed store needs.
+sym	python/ninja/src/seampact/ninja/runtime/views.py	async_handler_error	function	public		The error a sync view raises when a handler method returned an awaitable; the boot check refuses an `async def`
+sym	python/ninja/src/seampact/ninja/runtime/views.py	call_handler_async	function	public		Calls a handler or hook method from an async view: an `async def` method is awaited, a plain `def` runs
+sym	python/ninja/src/seampact/ninja/runtime/views.py	serve_operation	function	public		The body of a sync contract view.
+sym	python/ninja/src/seampact/ninja/runtime/views.py	serve_operation_async	function	public		The body of an async contract view.

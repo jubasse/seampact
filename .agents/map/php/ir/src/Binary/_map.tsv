@@ -1,0 +1,185 @@
+dir	php/ir/src/Binary		
+file	php/ir/src/Binary/AbsolutePath.php	
+sym	php/ir/src/Binary/AbsolutePath.php	AbsolutePath	class	public		Absolute paths for the binary channel: a path is made absolute once, before any check, and then used as is, so the file checked and the f...
+sym	php/ir/src/Binary/AbsolutePath.php	AbsolutePath.__construct	method	private		
+sym	php/ir/src/Binary/AbsolutePath.php	AbsolutePath.isAbsolute	method	public		Whether `$path` is absolute on this host: `isAbsoluteOnWindows` on Windows, else `isAbsoluteOnPosix`.
+sym	php/ir/src/Binary/AbsolutePath.php	AbsolutePath.isAbsoluteOnPosix	method	public	3	A path from the filesystem root; `\x` and `C:/x` are relative names on POSIX.
+sym	php/ir/src/Binary/AbsolutePath.php	AbsolutePath.isAbsoluteOnWindows	method	public	3	A drive path, a UNC path or a path from the root of the current drive.
+sym	php/ir/src/Binary/AbsolutePath.php	AbsolutePath.resolved	method	public		`$path` itself when absolute, else `$path` below the working directory of this process.
+file	php/ir/src/Binary/BinaryCompileOutput.php	
+sym	php/ir/src/Binary/BinaryCompileOutput.php	BinaryCompileOutput	class	public		A compile that exited with 0: the IR text of each api, read with the `seampact/ir` reader by the caller with its own support, and the bin...
+sym	php/ir/src/Binary/BinaryCompileOutput.php	BinaryCompileOutput.__construct	method	public		
+file	php/ir/src/Binary/BinaryDocumentsOutput.php	
+sym	php/ir/src/Binary/BinaryDocumentsOutput.php	BinaryDocumentsOutput	class	public		A documents run that exited with 0: the lines the binary printed on standard output and its warnings on standard error, with control char...
+sym	php/ir/src/Binary/BinaryDocumentsOutput.php	BinaryDocumentsOutput.__construct	method	public		
+file	php/ir/src/Binary/BinaryDownload.php	
+sym	php/ir/src/Binary/BinaryDownload.php	BinaryDownload	class	public		Where the compiler binary is downloaded from, and how (ADR 0010 section 9, The PHP channels): a release asset of the seampact GitHub rele...
+sym	php/ir/src/Binary/BinaryDownload.php	BinaryDownload.__construct	method	public		`$caFile` replaces the system's certificate authorities; tests serve the assets themselves.
+sym	php/ir/src/Binary/BinaryDownload.php	BinaryDownload.fetchFailed	method	private	4	
+sym	php/ir/src/Binary/BinaryDownload.php	BinaryDownload.mirrorUrl	method	public		
+sym	php/ir/src/Binary/BinaryDownload.php	BinaryDownload.refuseUnlessHttps	method	public		Refuses a URL that is not `https:`, or holds a control character or a space, before the cache is touched.
+sym	php/ir/src/Binary/BinaryDownload.php	BinaryDownload.releaseUrl	method	public		The URL of `$asset` in the release of `$version`, tagged `v<version>`.
+sym	php/ir/src/Binary/BinaryDownload.php	BinaryDownload.stream	method	public		Streams the asset at `$url` into `$sink`.
+file	php/ir/src/Binary/BinaryFailure.php	
+sym	php/ir/src/Binary/BinaryFailure.php	BinaryFailure	class	public		Why the compiler binary is not run: the code, what was found, and the fix.
+sym	php/ir/src/Binary/BinaryFailure.php	BinaryFailure.__construct	method	public		
+file	php/ir/src/Binary/BinaryFailureCode.php	
+file	php/ir/src/Binary/BinaryInstaller.php	
+sym	php/ir/src/Binary/BinaryInstaller.php	BinaryInstaller	class	public		Hashes a `path` source first, so a warm cache never hides a source that changed; a download runs only when the cache holds no intact entr...
+sym	php/ir/src/Binary/BinaryInstaller.php	BinaryInstaller.__construct	method	private		
+sym	php/ir/src/Binary/BinaryInstaller.php	BinaryInstaller.copyHashing	method	private	2	The SHA-256 of the bytes streamed from `$source` into the new file `$temporary`.
+sym	php/ir/src/Binary/BinaryInstaller.php	BinaryInstaller.createTemporary	method	private	3	
+sym	php/ir/src/Binary/BinaryInstaller.php	BinaryInstaller.downloadHashing	method	private	2	The SHA-256 of the bytes downloaded from `$url` into the new file `$temporary`, which any failure removes.
+sym	php/ir/src/Binary/BinaryInstaller.php	BinaryInstaller.hashMismatch	method	public	3	
+sym	php/ir/src/Binary/BinaryInstaller.php	BinaryInstaller.install	method	public		
+sym	php/ir/src/Binary/BinaryInstaller.php	BinaryInstaller.installDownload	method	public		Downloads `$url` into the cache unless an intact entry of `$sha256` is already there.
+sym	php/ir/src/Binary/BinaryInstaller.php	BinaryInstaller.installInto	method	private	3	
+sym	php/ir/src/Binary/BinaryInstaller.php	BinaryInstaller.realCacheRoot	method	private	2	
+sym	php/ir/src/Binary/BinaryInstaller.php	BinaryInstaller.renamed	method	private	4	A failed rename over an entry another run installed with the right hash counts as success.
+sym	php/ir/src/Binary/BinaryInstaller.php	BinaryInstaller.sourceSha256	method	private	2	The source is hashed before any cache lookup, so a warm cache never hides a source that changed.
+sym	php/ir/src/Binary/BinaryInstaller.php	BinaryInstaller.unreadableSource	method	private	2	
+sym	php/ir/src/Binary/BinaryInstaller.php	BinaryInstaller.writeFailed	method	private	3	
+file	php/ir/src/Binary/BinaryOverride.php	
+sym	php/ir/src/Binary/BinaryOverride.php	BinaryOverride	class	public		The root package's `extra.seampact.binary`: a local `path` with its `sha256`; a `version` with the `sha256` of every release asset; or a ...
+sym	php/ir/src/Binary/BinaryOverride.php	BinaryOverride.__construct	method	private		
+sym	php/ir/src/Binary/BinaryOverride.php	BinaryOverride.fileHash	method	private	3	
+sym	php/ir/src/Binary/BinaryOverride.php	BinaryOverride.hashesOfEveryAsset	method	public	2	One valid hash per release asset and no other key.
+sym	php/ir/src/Binary/BinaryOverride.php	BinaryOverride.invalid	method	private	9	
+sym	php/ir/src/Binary/BinaryOverride.php	BinaryOverride.missing	method	private	4	
+sym	php/ir/src/Binary/BinaryOverride.php	BinaryOverride.read	method	public		
+sym	php/ir/src/Binary/BinaryOverride.php	BinaryOverride.resolvedPath	method	private	2	
+file	php/ir/src/Binary/BinaryOverrideSource.php	
+file	php/ir/src/Binary/BinaryPins.php	
+sym	php/ir/src/Binary/BinaryPins.php	BinaryPins	class	public		The pin `seampact/ir` ships in `resources/binaries.json`: the binary version and one SHA-256 per release asset, written at release time f...
+sym	php/ir/src/Binary/BinaryPins.php	BinaryPins.__construct	method	public		
+sym	php/ir/src/Binary/BinaryPins.php	BinaryPins.embedded	method	public	2	The embedded pins, or null while they are empty (before publication).
+sym	php/ir/src/Binary/BinaryPins.php	BinaryPins.invalid	method	private	5	
+file	php/ir/src/Binary/BinaryRefusedException.php	
+sym	php/ir/src/Binary/BinaryRefusedException.php	BinaryRefusedException	class	public		The compiler binary is refused before or while it runs; `failure` names the code and the fix.
+sym	php/ir/src/Binary/BinaryRefusedException.php	BinaryRefusedException.__construct	method	public		
+sym	php/ir/src/Binary/BinaryRefusedException.php	BinaryRefusedException.of	method	public		
+file	php/ir/src/Binary/BinaryRunner.php	
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner	class	public		Runs `compile --config <app config> --out <directory>` of the private binary copy through `proc_open` with an array command, so no shell ...
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.__construct	method	private		
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.compile	method	public	7	
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.documents	method	public	5	Runs `generate` or `check` on the app config `$configFile`, from its directory, with the checks, environment and deadline of `compile`: t...
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.failed	method	private	11	
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.newOutputDirectory	method	private	2	
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.newStreamFile	method	private	3	
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.output	method	private	5	
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.refuseRelativeBinary	method	private	3	
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.refuseUnsafeApiNames	method	private	2	
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.refused	method	private	6	
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.removeOutputDirectory	method	private	2	The directory this runner created; links inside it are removed, never followed.
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.run	method	private	6	Standard output and error go to private temporary files, read once the child exits: a pipe would block on Windows, where pipes cannot be ...
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.streamTextOf	method	private	3	
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.temporaryPath	method	private	2	Below the system temporary directory, made absolute: a relative TMPDIR is resolved once here.
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.waitForExit	method	private	2	
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.withInvalidBytesReplaced	method	private	2	
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.withoutControlCharacters	method	private	2	Invalid UTF-8 is replaced first, so the C1 controls (U+0080 to U+009F) are always found and removed.
+file	php/ir/src/Binary/CacheRoot.php	
+sym	php/ir/src/Binary/CacheRoot.php	CacheRoot	class	public		The binary cache root: `$COMPOSER_CACHE_DIR/seampact`, else `$XDG_CACHE_HOME/seampact`, else `$HOME/.cache/seampact`; on Windows `%LOCALA...
+sym	php/ir/src/Binary/CacheRoot.php	CacheRoot.__construct	method	private		
+sym	php/ir/src/Binary/CacheRoot.php	CacheRoot.locate	method	public		
+sym	php/ir/src/Binary/CacheRoot.php	CacheRoot.relative	method	private	6	
+file	php/ir/src/Binary/CacheSafety.php	
+sym	php/ir/src/Binary/CacheSafety.php	CacheSafety	interface	public		The cache checks run on the private copy of the binary before each start (`binary.cache-unsafe`).
+sym	php/ir/src/Binary/CacheSafety.php	CacheSafety.createPrivateDirectory	method	public		Creates the cache root, each missing directory on its way and `$directory` owner-only, whatever the umask.
+sym	php/ir/src/Binary/CacheSafety.php	CacheSafety.refuseUnsafe	method	public		
+file	php/ir/src/Binary/ChildEnvironment.php	
+sym	php/ir/src/Binary/ChildEnvironment.php	ChildEnvironment	class	public		The environment the binary starts with: only the variables of its contract, `TMPDIR`, `TEMP`, `TMP` and, on Windows, `SystemRoot`, so no ...
+sym	php/ir/src/Binary/ChildEnvironment.php	ChildEnvironment.__construct	method	private		
+sym	php/ir/src/Binary/ChildEnvironment.php	ChildEnvironment.of	method	public	2	
+file	php/ir/src/Binary/CompilerBinary.php	
+sym	php/ir/src/Binary/CompilerBinary.php	CompilerBinary	class	public		The compiler binary of a PHP build: pinned by the root package's `extra.seampact.binary` (a dependency's is refused) or the pins `seampac...
+sym	php/ir/src/Binary/CompilerBinary.php	CompilerBinary.__construct	method	private		
+sym	php/ir/src/Binary/CompilerBinary.php	CompilerBinary.install	method	public		
+sym	php/ir/src/Binary/CompilerBinary.php	CompilerBinary.releaseAsset	method	private	2	The URL of this host's asset and its pinned hash, from a `version` or `url` override or the embedded pins.
+file	php/ir/src/Binary/DocumentsCommand.php	
+sym	php/ir/src/Binary/DocumentsCommand.php	arguments	function	public		
+file	php/ir/src/Binary/HostLibc.php	
+sym	php/ir/src/Binary/HostLibc.php	anyStartsWith	function	private	5	
+sym	php/ir/src/Binary/HostLibc.php	ofLinux	function	public		The libc PHP has mapped, read from the text of `/proc/self/maps` (null when unreadable): musl when a mapped file is musl's loader or libc...
+file	php/ir/src/Binary/HostPlatform.php	
+sym	php/ir/src/Binary/HostPlatform.php	HostPlatform	class	public		The host as PHP reports it: `PHP_OS_FAMILY`, `php_uname('m')` and, on Linux, the C library PHP has mapped.
+sym	php/ir/src/Binary/HostPlatform.php	HostPlatform.__construct	method	public		
+sym	php/ir/src/Binary/HostPlatform.php	HostPlatform.assetName	method	public		
+sym	php/ir/src/Binary/HostPlatform.php	HostPlatform.current	method	public		
+sym	php/ir/src/Binary/HostPlatform.php	HostPlatform.isWindows	method	public		
+sym	php/ir/src/Binary/HostPlatform.php	HostPlatform.libraryEntries	method	private	2	
+sym	php/ir/src/Binary/HostPlatform.php	HostPlatform.processMaps	method	private	2	
+file	php/ir/src/Binary/InstalledBinary.php	
+sym	php/ir/src/Binary/InstalledBinary.php	InstalledBinary	class	public		The private, content-addressed copy of the binary, the only file seampact runs, and the checks it passes.
+sym	php/ir/src/Binary/InstalledBinary.php	InstalledBinary.__construct	method	public		
+sym	php/ir/src/Binary/InstalledBinary.php	InstalledBinary.refuseUnlessIntact	method	public		Runs the cache checks and hashes the copy again, right before a start.
+file	php/ir/src/Binary/InstalledPackages.php	
+sym	php/ir/src/Binary/InstalledPackages.php	InstalledPackages	class	public		The packages Composer installed, by name, from `vendor/composer/installed.json` in the Composer 2 shape (`{ "packages": [...] }`): the on...
+sym	php/ir/src/Binary/InstalledPackages.php	InstalledPackages.__construct	method	private		
+sym	php/ir/src/Binary/InstalledPackages.php	InstalledPackages.read	method	public	2	
+file	php/ir/src/Binary/PathFact.php	
+sym	php/ir/src/Binary/PathFact.php	PathFact	class	public		What the POSIX cache rule reads of one path, from `lstat`: a link is never followed.
+sym	php/ir/src/Binary/PathFact.php	PathFact.__construct	method	public		
+file	php/ir/src/Binary/PathFacts.php	
+sym	php/ir/src/Binary/PathFacts.php	PathFacts	interface	public		The file facts the POSIX cache rule reads, injected so the rule is tested without a second user.
+sym	php/ir/src/Binary/PathFacts.php	PathFacts.currentGid	method	public		The primary group id of the running process.
+sym	php/ir/src/Binary/PathFacts.php	PathFacts.currentUid	method	public		
+sym	php/ir/src/Binary/PathFacts.php	PathFacts.of	method	public	2	The facts of `$path`, or null when nothing is there.
+file	php/ir/src/Binary/PhpRuntimeCheck.php	
+sym	php/ir/src/Binary/PhpRuntimeCheck.php	PhpRuntimeCheck	class	public		Refuses a PHP release without the October 2026 fixes (PHP2Shell, CVE-2026-109618 and CVE-2026-109619), since Composer's runtime platform ...
+sym	php/ir/src/Binary/PhpRuntimeCheck.php	PhpRuntimeCheck.__construct	method	private		
+sym	php/ir/src/Binary/PhpRuntimeCheck.php	PhpRuntimeCheck.check	method	public	2	
+sym	php/ir/src/Binary/PhpRuntimeCheck.php	PhpRuntimeCheck.isAtLeast	method	private	3	A pre-release of a version comes before it: `8.5.12RC1` is not `8.5.12`.
+file	php/ir/src/Binary/PosixCacheSafety.php	
+sym	php/ir/src/Binary/PosixCacheSafety.php	PosixCacheSafety	class	public		The POSIX cache rule, on the real path of the cache root: the copy, its directory and each directory up to the cache root are owned by th...
+sym	php/ir/src/Binary/PosixCacheSafety.php	PosixCacheSafety.__construct	method	public		
+sym	php/ir/src/Binary/PosixCacheSafety.php	PosixCacheSafety.createPrivateDirectory	method	public		
+sym	php/ir/src/Binary/PosixCacheSafety.php	PosixCacheSafety.refuseUnsafe	method	public		
+sym	php/ir/src/Binary/PosixCacheSafety.php	PosixCacheSafety.refuseUnsafeAncestor	method	private	2	
+sym	php/ir/src/Binary/PosixCacheSafety.php	PosixCacheSafety.refuseUnsafeEntry	method	private	2	
+sym	php/ir/src/Binary/PosixCacheSafety.php	PosixCacheSafety.unsafe	method	private	12	
+file	php/ir/src/Binary/PosixPathFacts.php	
+sym	php/ir/src/Binary/PosixPathFacts.php	PosixPathFacts	class	public		The facts of the running system: `lstat`, and the effective user id and primary group id of `ext-posix`.
+sym	php/ir/src/Binary/PosixPathFacts.php	PosixPathFacts.currentGid	method	public		
+sym	php/ir/src/Binary/PosixPathFacts.php	PosixPathFacts.currentUid	method	public		
+sym	php/ir/src/Binary/PosixPathFacts.php	PosixPathFacts.of	method	public	2	
+sym	php/ir/src/Binary/PosixPathFacts.php	PosixPathFacts.refuseWithoutPosix	method	private	3	
+file	php/ir/src/Binary/PowerShellPathFacts.php	
+sym	php/ir/src/Binary/PowerShellPathFacts.php	PowerShellPathFacts	class	public		The Windows facts read through Windows PowerShell (`Get-Item`, `Get-Acl`), by SID so no account name depends on the system language.
+sym	php/ir/src/Binary/PowerShellPathFacts.php	PowerShellPathFacts.currentUserSid	method	public		
+sym	php/ir/src/Binary/PowerShellPathFacts.php	PowerShellPathFacts.factsOf	method	public	2	The facts of the reader's JSON output, by path.
+sym	php/ir/src/Binary/PowerShellPathFacts.php	PowerShellPathFacts.of	method	public		
+sym	php/ir/src/Binary/PowerShellPathFacts.php	PowerShellPathFacts.read	method	private	4	
+sym	php/ir/src/Binary/PowerShellPathFacts.php	PowerShellPathFacts.unreadable	method	private	8	
+file	php/ir/src/Binary/ReleaseAssets.php	
+sym	php/ir/src/Binary/ReleaseAssets.php	ReleaseAssets	class	public		The binary contract's release assets: one binary per platform and the manifest of their SHA-256 hashes, the names of `packages/tools/bina...
+sym	php/ir/src/Binary/ReleaseAssets.php	ReleaseAssets.__construct	method	private		
+sym	php/ir/src/Binary/ReleaseAssets.php	ReleaseAssets.isSha256	method	public		
+file	php/ir/src/Binary/RootPackage.php	
+sym	php/ir/src/Binary/RootPackage.php	RootPackage	class	public		The root package's `composer.json`: the file the `COMPOSER` variable names (relative to the project directory, made absolute first), else...
+sym	php/ir/src/Binary/RootPackage.php	RootPackage.__construct	method	private		
+sym	php/ir/src/Binary/RootPackage.php	RootPackage.binaryOverride	method	public		The `extra.seampact.binary` override, or null when the root package sets none.
+sym	php/ir/src/Binary/RootPackage.php	RootPackage.locate	method	public		
+sym	php/ir/src/Binary/RootPackage.php	RootPackage.phpPatched	method	public	2	Whether the root package says its PHP backports the fixes under an older version number.
+sym	php/ir/src/Binary/RootPackage.php	RootPackage.readJson	method	private	2	
+sym	php/ir/src/Binary/RootPackage.php	RootPackage.refuseDependencyOverrides	method	public		Refuses an `extra.seampact.binary` set by any installed package (`binary.override-not-root`), so a dependency never chooses the binary th...
+file	php/ir/src/Binary/UserProfile.php	
+sym	php/ir/src/Binary/UserProfile.php	UserProfile	class	public		The Windows user profile directory (`%USERPROFILE%`), resolved to its real path as the cache root is, so a profile reached through a junc...
+sym	php/ir/src/Binary/UserProfile.php	UserProfile.__construct	method	private		
+sym	php/ir/src/Binary/UserProfile.php	UserProfile.locate	method	public		
+file	php/ir/src/Binary/WindowsCacheSafety.php	
+sym	php/ir/src/Binary/WindowsCacheSafety.php	WindowsCacheSafety	class	public		The Windows cache rule, which replaces both POSIX owner rules: from the copy up to the user profile directory (`%USERPROFILE%`), which Wi...
+sym	php/ir/src/Binary/WindowsCacheSafety.php	WindowsCacheSafety.__construct	method	public		
+sym	php/ir/src/Binary/WindowsCacheSafety.php	WindowsCacheSafety.createPrivateDirectory	method	public		
+sym	php/ir/src/Binary/WindowsCacheSafety.php	WindowsCacheSafety.isUnderProfile	method	private	2	
+sym	php/ir/src/Binary/WindowsCacheSafety.php	WindowsCacheSafety.normalized	method	private	5	
+sym	php/ir/src/Binary/WindowsCacheSafety.php	WindowsCacheSafety.parentOf	method	private	3	The parent of a path without a trailing backslash; a drive root (`C:\`) or a share root is its own parent.
+sym	php/ir/src/Binary/WindowsCacheSafety.php	WindowsCacheSafety.pathsUpToProfile	method	private	2	
+sym	php/ir/src/Binary/WindowsCacheSafety.php	WindowsCacheSafety.refuseUnsafe	method	public		
+sym	php/ir/src/Binary/WindowsCacheSafety.php	WindowsCacheSafety.unsafe	method	private	5	
+file	php/ir/src/Binary/WindowsPathFact.php	
+sym	php/ir/src/Binary/WindowsPathFact.php	WindowsPathFact	class	public		What the Windows cache rule reads of one path: a reparse point, and the SIDs its ACL lets write.
+sym	php/ir/src/Binary/WindowsPathFact.php	WindowsPathFact.__construct	method	public		
+file	php/ir/src/Binary/WindowsPathFacts.php	
+sym	php/ir/src/Binary/WindowsPathFacts.php	WindowsPathFacts	interface	public		The file facts the Windows cache rule reads, injected so the rule is tested on any system.
+sym	php/ir/src/Binary/WindowsPathFacts.php	WindowsPathFacts.currentUserSid	method	public		
+sym	php/ir/src/Binary/WindowsPathFacts.php	WindowsPathFacts.of	method	public	2	The facts of each path, by path; a missing path is absent from the result.

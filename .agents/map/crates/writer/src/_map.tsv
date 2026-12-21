@@ -1,0 +1,115 @@
+dir	crates/writer/src		Writes and checks generated files: paths, headers, format...
+file	crates/writer/src/error.rs	The error of a write: a bug, or the system refusing a file.
+sym	crates/writer/src/error.rs	WriterError	enum	pub		What stops a write before it answers: a bug, or a file the system refused.
+sym	crates/writer/src/error.rs	WriterError.io	method	pub(crate)		An [`WriterError::Io`] for `path` from the system's `error`.
+file	crates/writer/src/existing_file.rs	What is already at a path the writer is about to write or remove.
+sym	crates/writer/src/existing_file.rs	ExistingFileState	enum	pub(crate)		What the writer found at a path.
+sym	crates/writer/src/existing_file.rs	HAND_EDIT_FIX	constant	private		
+sym	crates/writer/src/existing_file.rs	existing_file_state	function	pub(crate)		What the writer found at `path` below `root`, given the SHA-256 the manifest recorded for it.
+sym	crates/writer/src/existing_file.rs	refused	function	private	7	
+sym	crates/writer/src/existing_file.rs	unrecorded_file_refusal	function	private	2	
+file	crates/writer/src/file_presence.rs	Reads of a file that may be missing: a missing file is `None`, any other failure an error.
+sym	crates/writer/src/file_presence.rs	CappedRead	enum	pub		What [`read_regular_file_capped`] found at a path that holds something.
+sym	crates/writer/src/file_presence.rs	NOT_A_REGULAR_FILE	constant	private		
+sym	crates/writer/src/file_presence.rs	lstat_entry	function	pub(crate)	2	The metadata of `file` without following a symbolic link, `None` when there is nothing there.
+sym	crates/writer/src/file_presence.rs	read_file_if_present	function	pub		The text of `file`, `None` when there is no file there; bytes that are not UTF-8 read as U+FFFD, as Node's `readFile` does.
+sym	crates/writer/src/file_presence.rs	read_regular_file_capped	function	pub	2	Like [`read_file_if_present`], but a link or any entry that is not a regular file is not followed or opened, and a file above `max_bytes`...
+file	crates/writer/src/finish_files.rs	The finishing of generated files: the header line and the formatting their extension selects.
+sym	crates/writer/src/finish_files.rs	FINISHING_BY_EXTENSION	constant	private		The extensions the writer knows, in the order a refusal names them.
+sym	crates/writer/src/finish_files.rs	Finishing	enum	private		What the writer does with a file of one extension.
+sym	crates/writer/src/finish_files.rs	HeaderSource	struct	pub		What the header of a generated file names.
+sym	crates/writer/src/finish_files.rs	PHP_CLOSE_TAG	constant	private		
+sym	crates/writer/src/finish_files.rs	PHP_OPEN_TAG_LINE	constant	private		
+sym	crates/writer/src/finish_files.rs	REPORT_FIX	constant	private		
+sym	crates/writer/src/finish_files.rs	extension_of	function	private		The extension of the file name, with its dot; none for a name that starts with its only dot.
+sym	crates/writer/src/finish_files.rs	finish_file	function	private	2	
+sym	crates/writer/src/finish_files.rs	finish_files	function	pub		Adds the header and formats each file as its extension selects; a file of another extension, one the formatter cannot parse or a header f...
+sym	crates/writer/src/finish_files.rs	finishing_of	function	private		
+sym	crates/writer/src/finish_files.rs	format_failed	function	private	3	
+sym	crates/writer/src/finish_files.rs	generated_header	function	pub		The one line every generated file with comment syntax starts with, without the comment marker.
+sym	crates/writer/src/finish_files.rs	is_unsafe_header_field	function	private		A control character or a Unicode line break ends a comment line, and a PHP close tag ends PHP mode even inside one.
+sym	crates/writer/src/finish_files.rs	json_rewritten	function	private	2	
+sym	crates/writer/src/finish_files.rs	php_headed	function	private	2	The file with the header on the line after its `<?php` open tag, after a blank line under the Pint style; CRLF is read as LF.
+sym	crates/writer/src/finish_files.rs	unsafe_header_refusal	function	private	2	
+file	crates/writer/src/generated_paths.rs	The checks on the paths a target generates: unsafe, duplicate and reserved paths.
+sym	crates/writer/src/generated_paths.rs	CASE_AWARE_FIX	constant	private		
+sym	crates/writer/src/generated_paths.rs	MANIFEST_FILE_NAME	constant	pub		The file in each output directory that lists what the writer wrote there.
+sym	crates/writer/src/generated_paths.rs	check_generated_paths	function	pub		Refuses each unsafe, duplicate or reserved path, else answers the files in UTF-16 order of path.
+sym	crates/writer/src/generated_paths.rs	remembered_path_problem	function	private	2	Adds the path to `seen`, then names why it is refused: a clash first, else the manifest name.
+file	crates/writer/src/generated_write.rs	The write of a target's files into its output directory: planned with every check first, then committed, so a run checks every directory ...
+sym	crates/writer/src/generated_write.rs	BYTE_ORDER_MARK	constant	private		
+sym	crates/writer/src/generated_write.rs	Classified	struct	private	2	What the planned and the stale files of a write turned out to be.
+sym	crates/writer/src/generated_write.rs	PlannedFile	struct	private	2	One file of a planned write: its path, its final bytes and their SHA-256.
+sym	crates/writer/src/generated_write.rs	PlannedWrite	struct	pub		A write whose checks all passed, nothing written yet: what [`commit_generated_write`] writes, keeps and removes.
+sym	crates/writer/src/generated_write.rs	PlannedWrite.files	method	pub	7	Each file the write holds, its path and its final bytes.
+sym	crates/writer/src/generated_write.rs	PlannedWrite.removable	method	pub	2	The paths of the files an earlier write generated and this one does not.
+sym	crates/writer/src/generated_write.rs	PlannedWrite.root_directory	method	pub	3	The output directory the paths of the files are relative to.
+sym	crates/writer/src/generated_write.rs	PlannedWrite.unchanged	method	pub	3	The paths of the files already holding these bytes.
+sym	crates/writer/src/generated_write.rs	WrittenFiles	struct	pub		What a committed write did, each list a path relative to the output directory.
+sym	crates/writer/src/generated_write.rs	classify_files	function	private	2	
+sym	crates/writer/src/generated_write.rs	commit_generated_write	function	pub	2	Writes a planned write: the changed files, the removal of the stale ones, then the manifest.
+sym	crates/writer/src/generated_write.rs	create_directories	function	private	3	
+sym	crates/writer/src/generated_write.rs	manifest_file_refusal	function	private	2	A refusal when the manifest path exists and is not a regular file.
+sym	crates/writer/src/generated_write.rs	plan_generated_write	function	pub		Every check of a write with nothing written: the manifest, unsafe and duplicate paths, files the writer did not generate, hand edits and ...
+sym	crates/writer/src/generated_write.rs	planned_file	function	private	2	The bytes a file is written with: no byte order mark, LF line endings, one final newline.
+sym	crates/writer/src/generated_write.rs	refused_one	function	private	3	
+file	crates/writer/src/hand_edit_policy.rs	What a write does with a generated file edited by hand since the last write.
+sym	crates/writer/src/hand_edit_policy.rs	HandEditPolicy	enum	pub		`--force` overwrites a hand-edited file; without it the write is refused.
+sym	crates/writer/src/hand_edit_policy.rs	HandEditPolicy.as_str	method	pub		The policy as the TypeScript's `onHandEdit` writes it.
+file	crates/writer/src/lib.rs	Writes and checks generated files: paths, headers, formatting, the manifest and hand edits.
+sym	crates/writer/src/lib.rs	error	module	private		
+sym	crates/writer/src/lib.rs	existing_file	module	private		
+sym	crates/writer/src/lib.rs	file_presence	module	private		
+sym	crates/writer/src/lib.rs	finish_files	module	private		
+sym	crates/writer/src/lib.rs	generated_paths	module	private		
+sym	crates/writer/src/lib.rs	generated_write	module	private		
+sym	crates/writer/src/lib.rs	hand_edit_policy	module	private		
+sym	crates/writer/src/lib.rs	manifest	module	private	2	
+sym	crates/writer/src/lib.rs	repeated_json_key	module	private		
+sym	crates/writer/src/lib.rs	root_directory	module	private		
+sym	crates/writer/src/lib.rs	sha256	module	private		
+sym	crates/writer/src/lib.rs	write_stop	module	private		
+file	crates/writer/src/manifest.rs	The manifest of an output directory, version 2: its owner and each file with its hashes.
+sym	crates/writer/src/manifest.rs	MANIFEST_MAX_BYTES	constant	private		The largest manifest read, the loader's file size limit (4 MiB).
+sym	crates/writer/src/manifest.rs	MANIFEST_VERSION	constant	private		The version the writer writes and reads besides the 1.x manifest, which has none.
+sym	crates/writer/src/manifest.rs	ManifestEntry	struct	pub		One file of a manifest.
+sym	crates/writer/src/manifest.rs	ManifestLayout	enum	private		Which manifest layout the entries follow.
+sym	crates/writer/src/manifest.rs	ManifestRead	enum	pub		The manifest of a directory as read: its owner and entries, or why it is refused.
+sym	crates/writer/src/manifest.rs	entries_of	function	private	2	
+sym	crates/writer/src/manifest.rs	entry_of	function	private	2	The entry, or why the manifest is invalid because of it.
+sym	crates/writer/src/manifest.rs	entry_value	function	private	2	
+sym	crates/writer/src/manifest.rs	entry_with_shape	function	private	2	
+sym	crates/writer/src/manifest.rs	invalid	function	private	5	
+sym	crates/writer/src/manifest.rs	is_sha256_hex	function	private	2	`/^[0-9a-f]{64}$/`.
+sym	crates/writer/src/manifest.rs	layout_of	function	private		
+sym	crates/writer/src/manifest.rs	read_manifest	function	pub		Reads the manifest of `root_directory`; a missing one is an empty manifest without an owner.
+sym	crates/writer/src/manifest.rs	serialize_manifest	function	pub(crate)		The manifest text of `owner` and its entries, version 2, written with `indented_json`; the entries go in UTF-16 order of path and `format...
+sym	crates/writer/src/manifest.rs	version_text	function	private	2	The version as written: a string keeps its quotes, so `"2"` is not read as the number 2.
+file	crates/writer/src/repeated_json_key.rs	The first key a JSON text repeats inside one object, which a parse into a map would hide.
+sym	crates/writer/src/repeated_json_key.rs	RepeatedKeySearch	struct	private	2	
+sym	crates/writer/src/repeated_json_key.rs	RepeatedKeySearch.Value	typedef	public		
+sym	crates/writer/src/repeated_json_key.rs	RepeatedKeySearch.Value	typedef	public	3	
+sym	crates/writer/src/repeated_json_key.rs	RepeatedKeySearch.deserialize	method	public	2	
+sym	crates/writer/src/repeated_json_key.rs	RepeatedKeySearch.expecting	method	public		
+sym	crates/writer/src/repeated_json_key.rs	RepeatedKeySearch.visit_bool	method	public		
+sym	crates/writer/src/repeated_json_key.rs	RepeatedKeySearch.visit_f64	method	public		
+sym	crates/writer/src/repeated_json_key.rs	RepeatedKeySearch.visit_i64	method	public		
+sym	crates/writer/src/repeated_json_key.rs	RepeatedKeySearch.visit_map	method	public		
+sym	crates/writer/src/repeated_json_key.rs	RepeatedKeySearch.visit_seq	method	public		
+sym	crates/writer/src/repeated_json_key.rs	RepeatedKeySearch.visit_str	method	public		
+sym	crates/writer/src/repeated_json_key.rs	RepeatedKeySearch.visit_u64	method	public		
+sym	crates/writer/src/repeated_json_key.rs	RepeatedKeySearch.visit_unit	method	public		
+sym	crates/writer/src/repeated_json_key.rs	first_repeated_key	function	pub(crate)		The first key `text` repeats within one object, at any depth; `None` when none does or when `text` is not JSON, which the caller's own pa...
+file	crates/writer/src/root_directory.rs	The output directory as the file system holds it: real paths, links that leave it, empty directories to clean.
+sym	crates/writer/src/root_directory.rs	leaves_root	function	pub(crate)		Whether the nearest existing directory of `file_path` resolves outside `root`, through a link.
+sym	crates/writer/src/root_directory.rs	parent_of	function	private	3	
+sym	crates/writer/src/root_directory.rs	real_path	function	private		
+sym	crates/writer/src/root_directory.rs	real_path_of_missing	function	pub(crate)		The real path of `directory`, or, when it is missing, of its nearest existing parent with the missing names joined back.
+sym	crates/writer/src/root_directory.rs	remove_empty_directories	function	pub(crate)		Removes `directory` and then each parent below `root` while it is empty.
+file	crates/writer/src/sha256.rs	The SHA-256 of bytes as the manifest writes it.
+sym	crates/writer/src/sha256.rs	READ_BUFFER_BYTES	constant	private		
+sym	crates/writer/src/sha256.rs	hex_of	function	private	3	
+sym	crates/writer/src/sha256.rs	sha256_hex	function	pub(crate)		The lowercase hexadecimal SHA-256 of `bytes`.
+sym	crates/writer/src/sha256.rs	sha256_hex_of_file	function	pub(crate)		The lowercase hexadecimal SHA-256 of the file at `path`, read in chunks, never whole.
+file	crates/writer/src/write_stop.rs	What stops a write before it commits: refusals the user can fix, or a failure of the system.
+sym	crates/writer/src/write_stop.rs	WriteStop	enum	pub		Why a write did not happen; `?` carries either from a step that checks and does I/O.

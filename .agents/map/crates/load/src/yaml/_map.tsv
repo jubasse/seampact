@@ -1,0 +1,61 @@
+dir	crates/load/src/yaml		
+file	crates/load/src/yaml/builder.rs	Events to tree: an explicit stack, so no input depth recurses.
+sym	crates/load/src/yaml/builder.rs	Built	struct	private		A finished node and where its trailing white space and comment end (`range[2]` of the `yaml` package), which is where a block collection ...
+sym	crates/load/src/yaml/builder.rs	ByteSpan	struct	private		A parser span in byte offsets.
+sym	crates/load/src/yaml/builder.rs	CollectionKind	enum	private	3	
+sym	crates/load/src/yaml/builder.rs	Frame	struct	private		
+sym	crates/load/src/yaml/builder.rs	KeySlot	enum	private		
+sym	crates/load/src/yaml/builder.rs	MAX_KEPT_DEPTH	constant	private		The deepest level kept in the tree: the walk reports a node one level below the limit.
+sym	crates/load/src/yaml/builder.rs	Members	enum	private		
+sym	crates/load/src/yaml/builder.rs	RECURSION_LIMIT_INFO	constant	private		
+sym	crates/load/src/yaml/builder.rs	TreeBuilder	struct	private	2	
+sym	crates/load/src/yaml/builder.rs	TreeBuilder.alias	method	private	2	
+sym	crates/load/src/yaml/builder.rs	TreeBuilder.attach	method	private	5	Gives a finished node to the collection being built, or makes it the root.
+sym	crates/load/src/yaml/builder.rs	TreeBuilder.attach_absent_value	method	private	2	The pending key has no value: it is a pair with `value` `None`.
+sym	crates/load/src/yaml/builder.rs	TreeBuilder.byte_of	method	private		The byte offset of a marker.
+sym	crates/load/src/yaml/builder.rs	TreeBuilder.byte_span	method	private	2	
+sym	crates/load/src/yaml/builder.rs	TreeBuilder.close	method	private	2	
+sym	crates/load/src/yaml/builder.rs	TreeBuilder.empty_scalar	method	private	2	An empty plain scalar: an empty value after `:` or `-` (or after properties), an empty key, or the value a mapping does not have (`{a, b}...
+sym	crates/load/src/yaml/builder.rs	TreeBuilder.is_next_node_kept	method	private		Whether a node about to be built is kept: the root is, a child is when its parent keeps children.
+sym	crates/load/src/yaml/builder.rs	TreeBuilder.new	method	private	2	
+sym	crates/load/src/yaml/builder.rs	TreeBuilder.node	method	private	16	A node in the tree when it is kept.
+sym	crates/load/src/yaml/builder.rs	TreeBuilder.open	method	private	3	
+sym	crates/load/src/yaml/builder.rs	TreeBuilder.refused	method	private	2	
+sym	crates/load/src/yaml/builder.rs	TreeBuilder.scalar	method	private	2	
+sym	crates/load/src/yaml/builder.rs	TreeBuilder.second_document	method	private	2	
+sym	crates/load/src/yaml/builder.rs	TreeBuilder.span	method	private	7	
+sym	crates/load/src/yaml/builder.rs	parse_document	function	pub(super)		
+sym	crates/load/src/yaml/builder.rs	scalar_style	function	private	2	
+sym	crates/load/src/yaml/builder.rs	to_text_size	function	private	3	
+file	crates/load/src/yaml/char_offsets.rs	Parser markers count characters; spans hold byte offsets.
+sym	crates/load/src/yaml/char_offsets.rs	CHARACTERS_PER_CHECKPOINT	constant	private		A character count between two checkpoints: a lookup walks at most this many characters less one.
+sym	crates/load/src/yaml/char_offsets.rs	CharOffsets	struct	pub(super)		The byte offset of every 64th character of a text, so a marker's character index becomes a byte offset without a walk from the start.
+sym	crates/load/src/yaml/char_offsets.rs	CharOffsets.byte_offset	method	pub(super)	3	The byte offset of character `character_index`; the text's length for the index just past its last character, `None` beyond.
+sym	crates/load/src/yaml/char_offsets.rs	CharOffsets.new	method	pub(super)		
+file	crates/load/src/yaml/ranges.rs	The `range` of a `yaml` package node, found again in the text around a parser event.
+sym	crates/load/src/yaml/ranges.rs	BLANKS	constant	private		
+sym	crates/load/src/yaml/ranges.rs	FLOW_INDICATORS	constant	private		
+sym	crates/load/src/yaml/ranges.rs	Properties	struct	pub(super)		The properties at the start of a node.
+sym	crates/load/src/yaml/ranges.rs	block_header_start	function	pub(super)		Where the header of a block scalar starts when the parser's span starts at the content.
+sym	crates/load/src/yaml/ranges.rs	block_scalar_end	function	pub(super)		Where the `yaml` package ends a block scalar whose header starts at `header_start`: the parser's end, less the blank lines after the last...
+sym	crates/load/src/yaml/ranges.rs	byte_at	function	private		
+sym	crates/load/src/yaml/ranges.rs	flow_close_end	function	pub(super)		The offset just past the `]` or `}` that closes a flow collection, searched from where its last member ends: only white space, comments, ...
+sym	crates/load/src/yaml/ranges.rs	is_blank_or_break	function	private		
+sym	crates/load/src/yaml/ranges.rs	is_header_tail	function	private	2	What may follow the `|` or `>` of a block scalar header on its line.
+sym	crates/load/src/yaml/ranges.rs	line_end	function	private	2	The offset of the line break that ends the line holding `from`, or the end of the text.
+sym	crates/load/src/yaml/ranges.rs	property_end	function	private	2	The end of the property token that starts at `start`: a verbatim tag `!<...>` ends at its `>`, any other at white space or a flow indicator.
+sym	crates/load/src/yaml/ranges.rs	quoted_end	function	pub(super)		The end of the quoted scalar that starts at `start`, after its closing quote: the parser's span goes on to the comment that follows.
+sym	crates/load/src/yaml/ranges.rs	scan_properties	function	pub(super)		The properties written from `from`: an anchor and a tag, in either order.
+sym	crates/load/src/yaml/ranges.rs	sequence_indicator_start	function	pub(super)		The `-` that starts a block sequence.
+sym	crates/load/src/yaml/ranges.rs	skip_blanks	function	pub(super)		Past the spaces and tabs from `from`, on the same line.
+sym	crates/load/src/yaml/ranges.rs	skip_gap	function	private	2	Past the white space, line breaks and comments from `from`.
+sym	crates/load/src/yaml/ranges.rs	trailing_end	function	pub(super)		The `yaml` package's `range[2]` of a value that ends at `value_end`: the white space, a comment and the first line break that follow it.
+file	crates/load/src/yaml/tests.rs	
+sym	crates/load/src/yaml/tests.rs	RECORDED_INPUT_MARKER	constant	private		
+sym	crates/load/src/yaml/tests.rs	RECORDED_RANGES	constant	private		
+sym	crates/load/src/yaml/tests.rs	arbitrary_text	module	private		
+sym	crates/load/src/yaml/tests.rs	assert_inside	function	private	2	
+sym	crates/load/src/yaml/tests.rs	dump	function	private		One line per node, in the format of the recorded table.
+sym	crates/load/src/yaml/tests.rs	parse	function	private		
+sym	crates/load/src/yaml/tests.rs	root_of	function	private		
+sym	crates/load/src/yaml/tests.rs	start_end	function	private		

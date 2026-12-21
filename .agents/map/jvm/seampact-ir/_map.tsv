@@ -1,0 +1,19 @@
+dir	jvm/seampact-ir		The seampact IR model and reader, the contract bundle cha...
+sub	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/binary	
+sub	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle	
+sub	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config	
+sub	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model	
+sub	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming	
+sub	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read	
+sub	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/schema	
+sub	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/write	
+file	jvm/seampact-ir/README.md	The seampact IR model and reader, the contract bundle channels, the pinned compiler binary and the app config reader.
+file	jvm/seampact-ir/build.gradle.kts	seampact-ir (ADR 0010): the IR model generated from the IR JSON Schema, the native naming, the reader, the contract bundle reader, verifi...
+sym	jvm/seampact-ir/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-ir/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-ir/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-ir/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-ir/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-ir/build.gradle.kts	<lambda>	method	public	-	The JSON Schemas of `@seampact/spec` this module validates against, copied into the jar beside their readers, so each schema stays the on...
+sym	jvm/seampact-ir/build.gradle.kts	copySpecSchemas	constant	public		The JSON Schemas of `@seampact/spec` this module validates against, copied into the jar beside their readers, so each schema stays the on...
+sym	jvm/seampact-ir/build.gradle.kts	repositoryRoot	constant	public		

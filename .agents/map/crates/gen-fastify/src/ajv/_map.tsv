@@ -1,0 +1,52 @@
+dir	crates/gen-fastify/src/ajv		
+file	crates/gen-fastify/src/ajv/ajv_support.ts.in	
+sym	crates/gen-fastify/src/ajv/ajv_support.ts.in	InputIssue	interface	export		
+sym	crates/gen-fastify/src/ajv/ajv_support.ts.in	InputResult	alias	export		
+sym	crates/gen-fastify/src/ajv/ajv_support.ts.in	InputStandardSchema	interface	export		
+sym	crates/gen-fastify/src/ajv/ajv_support.ts.in	IntegerMultipleCheck	interface	private		
+sym	crates/gen-fastify/src/ajv/ajv_support.ts.in	IntegerStep	interface	private		An integer is a multiple of a decimal step when it is a multiple of the plan's reduced integer step: the shared check's remainder is exac...
+sym	crates/gen-fastify/src/ajv/ajv_support.ts.in	RULE_OF_KEYWORD	constant	private		Ajv keyword to contract rule: the same name, except `not` (a null where a value is required), a type.
+sym	crates/gen-fastify/src/ajv/ajv_support.ts.in	UNKNOWN_KEYS_CODE	constant	private		
+sym	crates/gen-fastify/src/ajv/ajv_support.ts.in	UUID_FORMAT	constant	private		
+sym	crates/gen-fastify/src/ajv/ajv_support.ts.in	ajv	constant	private	2	
+sym	crates/gen-fastify/src/ajv/ajv_support.ts.in	declaredValue	function	private		A copy holding the declared keys only, so an undeclared key never reaches the handler or the client.
+sym	crates/gen-fastify/src/ajv/ajv_support.ts.in	isRecord	function	private		
+sym	crates/gen-fastify/src/ajv/ajv_support.ts.in	issueOf	function	private		
+sym	crates/gen-fastify/src/ajv/ajv_support.ts.in	issues	constant	private	2	
+sym	crates/gen-fastify/src/ajv/ajv_support.ts.in	issuesOf	function	private		A value of the wrong type reports its type alone: the other rules of Ajv's keywords read a value of the right type.
+sym	crates/gen-fastify/src/ajv/ajv_support.ts.in	messageOf	function	private		
+sym	crates/gen-fastify/src/ajv/ajv_support.ts.in	pathOf	function	private		
+sym	crates/gen-fastify/src/ajv/ajv_support.ts.in	validate	constant	private	3	
+sym	crates/gen-fastify/src/ajv/ajv_support.ts.in	validateIntegerMultiple	constant	private		
+file	crates/gen-fastify/src/ajv/json_schema.rs	The JSON Schema 2020-12 (Ajv strict mode) of each planned validator.
+sym	crates/gen-fastify/src/ajv/json_schema.rs	body_schema	function	private	2	
+sym	crates/gen-fastify/src/ajv/json_schema.rs	check_messages	function	private	2	
+sym	crates/gen-fastify/src/ajv/json_schema.rs	count_value	function	private	3	
+sym	crates/gen-fastify/src/ajv/json_schema.rs	finite_bound	function	private	3	
+sym	crates/gen-fastify/src/ajv/json_schema.rs	message_of	function	private	2	
+sym	crates/gen-fastify/src/ajv/json_schema.rs	number_of_literal	function	private	2	`Number(literal)` as a JSON number.
+sym	crates/gen-fastify/src/ajv/json_schema.rs	number_value	function	private	2	
+sym	crates/gen-fastify/src/ajv/json_schema.rs	object_schema	function	pub	2	The schema of one object plan.
+sym	crates/gen-fastify/src/ajv/json_schema.rs	operation_input_schema	function	pub		The schema of one operation input: its path, query, headers and body, each present as the operation declares it.
+sym	crates/gen-fastify/src/ajv/json_schema.rs	require_schema	function	private	3	
+sym	crates/gen-fastify/src/ajv/json_schema.rs	safe_integer_bounds	function	private	2	The minimum and maximum of an integer, each clamped to the safe integers: an integer outside them is no exact value in JavaScript.
+sym	crates/gen-fastify/src/ajv/json_schema.rs	scalar_rule	function	private	3	
+sym	crates/gen-fastify/src/ajv/json_schema.rs	scalar_schema	function	private	2	
+sym	crates/gen-fastify/src/ajv/json_schema.rs	type_schema	function	pub		The schema of one type plan.
+sym	crates/gen-fastify/src/ajv/json_schema.rs	without_bounds	function	private	2	
+file	crates/gen-fastify/src/ajv/own_validators.rs	The Ajv validators of one api, written under the boundary's `validators/` directory when the entry gives no `validators` link: the JSON S...
+sym	crates/gen-fastify/src/ajv/own_validators.rs	AjvLibrary	struct	private		The Ajv library: its support module and the JSON Schema it renders.
+sym	crates/gen-fastify/src/ajv/own_validators.rs	AjvLibrary.adapter_export	method	public		
+sym	crates/gen-fastify/src/ajv/own_validators.rs	AjvLibrary.object_validator	method	public		
+sym	crates/gen-fastify/src/ajv/own_validators.rs	AjvLibrary.operation_input_validator	method	public		
+sym	crates/gen-fastify/src/ajv/own_validators.rs	AjvLibrary.support_module	method	public		
+sym	crates/gen-fastify/src/ajv/own_validators.rs	AjvLibrary.support_source	method	public	2	
+sym	crates/gen-fastify/src/ajv/own_validators.rs	ajv_own_validators	function	pub		The own validators of `ir`, or nothing with the refusals pushed.
+sym	crates/gen-fastify/src/ajv/own_validators.rs	planned_validators	function	private	2	The plan, or its refusals; a failure that is no refusal goes up.
+file	crates/gen-fastify/src/ajv/support.rs	The generated module the Ajv validators share: the one boundary-owned Ajv instance, and the Standard Schema that validates without conver...
+sym	crates/gen-fastify/src/ajv/support.rs	AJV_STANDARD_SCHEMA	constant	pub		The support module's export that wraps a rendered schema.
+sym	crates/gen-fastify/src/ajv/support.rs	AJV_SUPPORT_MODULE	constant	pub		The module name of the support source, under the validators directory.
+sym	crates/gen-fastify/src/ajv/support.rs	AJV_SUPPORT_TEMPLATE	constant	private		The support source with its fixed names written in.
+sym	crates/gen-fastify/src/ajv/support.rs	INTEGER_MULTIPLE_KEYWORD	constant	pub		The keyword the module registers for the exact multiple of an integer.
+sym	crates/gen-fastify/src/ajv/support.rs	MESSAGES_KEYWORD	constant	pub		The keyword the module registers beside Ajv's own: the plan's messages.
+sym	crates/gen-fastify/src/ajv/support.rs	ajv_support_source	function	pub		The support source of the Ajv validators.

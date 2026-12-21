@@ -1,0 +1,2 @@
+dir	examples/laravel-vue/api/config		
+file	examples/laravel-vue/api/config/cors.php	Every path answers CORS, so a preflight on a contract path proves the boundary leaves it to HandleCors.

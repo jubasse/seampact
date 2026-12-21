@@ -1,0 +1,88 @@
+dir	python/hooks/src/seampact/hooks		The hook protocols an app implements and the values they ...
+file	python/hooks/src/seampact/hooks/__init__.py	The hook protocols an app implements and the values they exchange, with the shape every hooks package shares.
+sym	python/hooks/src/seampact/hooks/__init__.py	__all__	variable	protected		
+file	python/hooks/src/seampact/hooks/_redaction.py	The redacted rendering of a value that may carry a secret, so a logged or captured object never leaks it.
+sym	python/hooks/src/seampact/hooks/_redaction.py	REDACTED	variable	public		
+sym	python/hooks/src/seampact/hooks/_redaction.py	RedactedRepr	class	public		A base for the frozen dataclasses holding a credential or raw bytes: `repr`, `str`, `pprint` and `rich` print
+sym	python/hooks/src/seampact/hooks/_redaction.py	_Redacted	class	protected	2	
+file	python/hooks/src/seampact/hooks/authenticate_hook.py	The authenticate hook: a plain `def` or an `async def` method satisfies it.
+sym	python/hooks/src/seampact/hooks/authenticate_hook.py	AuthenticateHook	class	public		
+file	python/hooks/src/seampact/hooks/authenticate_request.py	What the authenticate hook gets: the identity, its credentials and the request; credentials never show.
+sym	python/hooks/src/seampact/hooks/authenticate_request.py	AuthenticateRequest	class	public		`credentials` holds what the identity's schemes found in the request; `signature` is set for a signed one.
+file	python/hooks/src/seampact/hooks/authenticate_result.py	The authenticate hook's answer: the authenticated principal, or a denial with its declared error.
+sym	python/hooks/src/seampact/hooks/authenticate_result.py	AuthenticateResult	variable	public		
+sym	python/hooks/src/seampact/hooks/authenticate_result.py	Authenticated	class	public		
+sym	python/hooks/src/seampact/hooks/authenticate_result.py	Denied	class	public		
+file	python/hooks/src/seampact/hooks/decide_hook.py	The decide hook, which answers each right and rule: a plain `def` or an `async def` method satisfies it.
+sym	python/hooks/src/seampact/hooks/decide_hook.py	DecideHook	class	public		
+file	python/hooks/src/seampact/hooks/decision.py	The decide hook's answer: allowed, or a denial with its declared error.
+sym	python/hooks/src/seampact/hooks/decision.py	Allowed	class	public		
+sym	python/hooks/src/seampact/hooks/decision.py	Decision	variable	public		
+sym	python/hooks/src/seampact/hooks/decision.py	Denied	class	public		
+file	python/hooks/src/seampact/hooks/error_code_with_params.py	A declared error code and its parameters, the answer of a hook that denies.
+sym	python/hooks/src/seampact/hooks/error_code_with_params.py	ErrorCodeWithParams	class	public		
+file	python/hooks/src/seampact/hooks/field.py	`Field`: a value that may be absent, told apart from an explicit null (`None`) by the `Absent` sentinel.
+sym	python/hooks/src/seampact/hooks/field.py	Absent	class	public	2	The one value of an absent field.
+sym	python/hooks/src/seampact/hooks/field.py	Field	variable	public	2	
+file	python/hooks/src/seampact/hooks/field_direction.py	Whether a field right is checked on the way in or on the way out.
+sym	python/hooks/src/seampact/hooks/field_direction.py	FieldDirection	class	public		
+file	python/hooks/src/seampact/hooks/idempotency_begin.py	The idempotency store's answer to a claim: started, still running, a fingerprint mismatch, or a replay.
+sym	python/hooks/src/seampact/hooks/idempotency_begin.py	IdempotencyBegin	variable	public		
+sym	python/hooks/src/seampact/hooks/idempotency_begin.py	Mismatch	class	public		
+sym	python/hooks/src/seampact/hooks/idempotency_begin.py	Replay	class	public		
+sym	python/hooks/src/seampact/hooks/idempotency_begin.py	Running	class	public		
+sym	python/hooks/src/seampact/hooks/idempotency_begin.py	Started	class	public		
+file	python/hooks/src/seampact/hooks/idempotency_claim.py	The claim an idempotent request makes on its key: the key, the request's fingerprint and the key's lifetime.
+sym	python/hooks/src/seampact/hooks/idempotency_claim.py	IdempotencyClaim	class	public		
+file	python/hooks/src/seampact/hooks/idempotency_store.py	The store of idempotent requests: plain `def` or `async def` methods satisfy it.
+sym	python/hooks/src/seampact/hooks/idempotency_store.py	IdempotencyStore	class	public		
+file	python/hooks/src/seampact/hooks/operation_ref.py	The operation a hook call is about: its api and its operation id.
+sym	python/hooks/src/seampact/hooks/operation_ref.py	OperationRef	class	public		
+file	python/hooks/src/seampact/hooks/purpose.py	Why a requirement is checked: for the route, for one field, or for a sort key.
+sym	python/hooks/src/seampact/hooks/purpose.py	Field	class	public		`pointer` is the JSON pointer of the field in the body.
+sym	python/hooks/src/seampact/hooks/purpose.py	Purpose	variable	public		
+sym	python/hooks/src/seampact/hooks/purpose.py	Route	class	public		
+sym	python/hooks/src/seampact/hooks/purpose.py	SortKey	class	public		
+file	python/hooks/src/seampact/hooks/request_view.py	What a hook sees of the HTTP request; its headers never show in a repr.
+sym	python/hooks/src/seampact/hooks/request_view.py	RequestView	class	public		`headers` holds every header by lower-case name, each with its values in order.
+file	python/hooks/src/seampact/hooks/requirement_kind.py	Whether a requirement is a right or a rule.
+sym	python/hooks/src/seampact/hooks/requirement_kind.py	RequirementKind	class	public		
+file	python/hooks/src/seampact/hooks/requirement_request.py	What the decide hook gets: the requirement, the principal, the subject, the scopes and the request.
+sym	python/hooks/src/seampact/hooks/requirement_request.py	RequirementRequest	class	public		`params` holds the use site's params as an instance of the right's or rule's generated params class, None when
+sym	python/hooks/src/seampact/hooks/requirement_request.py	RequirementRequest.Extensions	class	public		The extension values of the requirement and of the operation.
+file	python/hooks/src/seampact/hooks/resolve_scope_hook.py	The resolve-scope hook: a plain `def` or an `async def` method satisfies it.
+sym	python/hooks/src/seampact/hooks/resolve_scope_hook.py	ResolveScopeHook	class	public		
+file	python/hooks/src/seampact/hooks/resolve_scope_request.py	What the resolve-scope hook gets: the scope, where its id comes from, the principal and the outer scopes.
+sym	python/hooks/src/seampact/hooks/resolve_scope_request.py	ResolveScopeRequest	class	public		`outer_scopes` are the scopes already resolved, outermost first.
+sym	python/hooks/src/seampact/hooks/resolve_scope_request.py	ResolveScopeRequest.Extensions	class	public		The extension values of the scope and of the operation.
+file	python/hooks/src/seampact/hooks/resolved_scope.py	A scope resolved for the request: its name, its id and, when loaded, its value.
+sym	python/hooks/src/seampact/hooks/resolved_scope.py	ResolvedScope	class	public		
+file	python/hooks/src/seampact/hooks/scope_id_source.py	Where a scope's id comes from: declared in the contract, or resolved by the application from the request.
+sym	python/hooks/src/seampact/hooks/scope_id_source.py	Custom	class	public		
+sym	python/hooks/src/seampact/hooks/scope_id_source.py	Declared	class	public		
+sym	python/hooks/src/seampact/hooks/scope_id_source.py	ScopeIdSource	variable	public		
+file	python/hooks/src/seampact/hooks/scope_resolution.py	The resolve-scope hook's answer: the resolved scope, or a denial with its declared error.
+sym	python/hooks/src/seampact/hooks/scope_resolution.py	Denied	class	public		
+sym	python/hooks/src/seampact/hooks/scope_resolution.py	Resolved	class	public		
+sym	python/hooks/src/seampact/hooks/scope_resolution.py	ScopeResolution	variable	public		
+file	python/hooks/src/seampact/hooks/signature_encoding.py	How a signature scheme writes its MAC in the header.
+sym	python/hooks/src/seampact/hooks/signature_encoding.py	SignatureEncoding	class	public		
+file	python/hooks/src/seampact/hooks/signature_template.py	A template signature scheme of the IR (ADR 0013): algorithm, signed payload, encoding and tolerance.
+sym	python/hooks/src/seampact/hooks/signature_template.py	SignatureTemplate	class	public		`payload` holds the `{ts}` and `{rawBody}` placeholders; `tolerance_ms` is set when it holds `{ts}`.
+file	python/hooks/src/seampact/hooks/signed_application_request.py	A request signed by a scheme the application verifies itself; its body, signature and headers never show.
+sym	python/hooks/src/seampact/hooks/signed_application_request.py	SignedApplicationRequest	class	public		The decoded body bytes exactly as received, the signature header, and the headers the scheme declares.
+file	python/hooks/src/seampact/hooks/signed_request.py	A signed request: by a template scheme the verifier checks, or by one the application checks.
+sym	python/hooks/src/seampact/hooks/signed_request.py	SignedRequest	variable	public		
+file	python/hooks/src/seampact/hooks/signed_template_request.py	A request signed by a template scheme, for the verifier; its body and signatures never show in a repr.
+sym	python/hooks/src/seampact/hooks/signed_template_request.py	SignedTemplateRequest	class	public		The decoded body bytes exactly as received, the signed timestamp text when the format has one, and every
+file	python/hooks/src/seampact/hooks/stored_response.py	The response an idempotency store keeps for a replay; its body and header values never show in a repr.
+sym	python/hooks/src/seampact/hooks/stored_response.py	StoredResponse	class	public		
+sym	python/hooks/src/seampact/hooks/stored_response.py	StoredResponse.Header	class	public		
+file	python/hooks/src/seampact/hooks/subject_ref.py	The subject a requirement is checked against: its type, its id and, when loaded, its record.
+sym	python/hooks/src/seampact/hooks/subject_ref.py	SubjectRef	class	public		
+file	python/hooks/src/seampact/hooks/throttle_bucket.py	The throttle bucket a requirement counts against.
+sym	python/hooks/src/seampact/hooks/throttle_bucket.py	ThrottleBucket	class	public		`key` is a fixed-size digest of the key values; `values` are the values of the key sources in order.
+file	python/hooks/src/seampact/hooks/unexpected_error_listener.py	The listener the boundary calls for each failure it answers with the api's 500: a plain `def` or an `async def`
+sym	python/hooks/src/seampact/hooks/unexpected_error_listener.py	UnexpectedErrorListener	class	public		
+file	python/hooks/src/seampact/hooks/unexpected_failure.py	One failure the boundary answered with the api's 500: the api, the operation when one matched, a reason that holds
+sym	python/hooks/src/seampact/hooks/unexpected_failure.py	UnexpectedFailure	class	public		

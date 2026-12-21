@@ -1,0 +1,48 @@
+dir	php/api-platform/src		
+file	php/api-platform/src/ApiPlatformFlavour.php	
+sym	php/api-platform/src/ApiPlatformFlavour.php	ApiPlatformFlavour	class	public		The API Platform flavour of the Symfony placement (ADR 0029 "Placement"): the boundary subscriber reads the operation marker from the rou...
+sym	php/api-platform/src/ApiPlatformFlavour.php	ApiPlatformFlavour.__construct	method	public		
+sym	php/api-platform/src/ApiPlatformFlavour.php	ApiPlatformFlavour.boundaryParent	method	public		
+sym	php/api-platform/src/ApiPlatformFlavour.php	ApiPlatformFlavour.bundleStatements	method	public		
+sym	php/api-platform/src/ApiPlatformFlavour.php	ApiPlatformFlavour.files	method	public		
+sym	php/api-platform/src/ApiPlatformFlavour.php	ApiPlatformFlavour.frameworkRouteControllers	method	public		
+sym	php/api-platform/src/ApiPlatformFlavour.php	ApiPlatformFlavour.metadataCheck	method	private	2	
+sym	php/api-platform/src/ApiPlatformFlavour.php	ApiPlatformFlavour.namesOf	method	private	3	
+sym	php/api-platform/src/ApiPlatformFlavour.php	ApiPlatformFlavour.ownOptionKeys	method	public		
+sym	php/api-platform/src/ApiPlatformFlavour.php	ApiPlatformFlavour.package	method	public		
+sym	php/api-platform/src/ApiPlatformFlavour.php	ApiPlatformFlavour.refusesInputRules	method	public		Without the transitional `inputRules` option the placement generates no interface, and the metadata check refuses a tagged service.
+sym	php/api-platform/src/ApiPlatformFlavour.php	ApiPlatformFlavour.replyDecorator	method	private	2	
+sym	php/api-platform/src/ApiPlatformFlavour.php	ApiPlatformFlavour.target	method	public		
+file	php/api-platform/src/ApiPlatformGenerator.php	
+sym	php/api-platform/src/ApiPlatformGenerator.php	ApiPlatformGenerator	class	public		The api-platform target (ADR 0029), which `vendor/bin/seampact` finds through `extra.seampact.generator`: the Symfony target's whole tree...
+sym	php/api-platform/src/ApiPlatformGenerator.php	ApiPlatformGenerator.__construct	method	public		
+sym	php/api-platform/src/ApiPlatformGenerator.php	ApiPlatformGenerator.generate	method	public		
+sym	php/api-platform/src/ApiPlatformGenerator.php	ApiPlatformGenerator.handlerWarnings	method	public		
+sym	php/api-platform/src/ApiPlatformGenerator.php	ApiPlatformGenerator.irSupport	method	public		
+file	php/api-platform/src/ApiPlatformPlacement.php	
+sym	php/api-platform/src/ApiPlatformPlacement.php	ApiPlatformPlacement	class	public		The names of one api's API Platform placement (ADR 0029 "Placement"), claimed beside the Symfony placement's under `<namespace>\ApiPlatfo...
+sym	php/api-platform/src/ApiPlatformPlacement.php	ApiPlatformPlacement.__construct	method	public		
+sym	php/api-platform/src/ApiPlatformPlacement.php	ApiPlatformPlacement.groupName	method	private	3	
+sym	php/api-platform/src/ApiPlatformPlacement.php	ApiPlatformPlacement.groups	method	public	2	
+sym	php/api-platform/src/ApiPlatformPlacement.php	ApiPlatformPlacement.operationName	method	private	2	
+sym	php/api-platform/src/ApiPlatformPlacement.php	ApiPlatformPlacement.processorClass	method	public		
+sym	php/api-platform/src/ApiPlatformPlacement.php	ApiPlatformPlacement.resourceClass	method	public		
+sym	php/api-platform/src/ApiPlatformPlacement.php	ApiPlatformPlacement.shortName	method	public		The API Platform short name of the resource that serves `$operations`.
+file	php/api-platform/src/OperationSwitches.php	
+sym	php/api-platform/src/OperationSwitches.php	OperationSwitches	class	public		The switches every contract operation sets on its API Platform operation (ADR 0029 "The check order"), which turn off API Platform's own ...
+sym	php/api-platform/src/OperationSwitches.php	OperationSwitches.__construct	method	private		
+file	php/api-platform/src/ProcessorFile.php	
+sym	php/api-platform/src/ProcessorFile.php	ProcessorFile	class	public		The processor of one operation (ADR 0029 "Placement"): API Platform runs it after the boundary admitted the request, and it hands the typ...
+sym	php/api-platform/src/ProcessorFile.php	ProcessorFile.__construct	method	public		
+sym	php/api-platform/src/ProcessorFile.php	ProcessorFile.file	method	public		
+file	php/api-platform/src/ReplyDecoratorFile.php	
+sym	php/api-platform/src/ReplyDecoratorFile.php	ReplyDecoratorFile	class	public		The api's decorator of API Platform's main state processor (ADR 0029 "The reply path"): it names the api's contract class and id, and the...
+sym	php/api-platform/src/ReplyDecoratorFile.php	ReplyDecoratorFile.__construct	method	public		
+sym	php/api-platform/src/ReplyDecoratorFile.php	ReplyDecoratorFile.file	method	public		
+file	php/api-platform/src/ResourceFile.php	
+sym	php/api-platform/src/ResourceFile.php	ResourceFile	class	public		One `#[ApiResource]` class of an api (ADR 0029 "Routes"): the operations of one endpoints interface, each an API Platform operation whose...
+sym	php/api-platform/src/ResourceFile.php	ResourceFile.__construct	method	public		
+sym	php/api-platform/src/ResourceFile.php	ResourceFile.file	method	public		
+sym	php/api-platform/src/ResourceFile.php	ResourceFile.indent	method	private	3	
+sym	php/api-platform/src/ResourceFile.php	ResourceFile.operation	method	private	5	
+sym	php/api-platform/src/ResourceFile.php	ResourceFile.uriVariables	method	private	3	

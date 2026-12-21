@@ -1,0 +1,36 @@
+dir	crates/pipeline/src/testing		What hand-ported half tests share, behind the `test-suppo...
+file	crates/pipeline/src/testing/draft_operation.rs	A draft operation for the tests of a half that reads one.
+sym	crates/pipeline/src/testing/draft_operation.rs	draft_operation	function	pub		A draft operation of `id` written at the `api` layer pointer `pointer`, every other member absent until the test sets it.
+file	crates/pipeline/src/testing/fake_schema_service.rs	A schema service answering what a test sets: `tree.schemas` stands behind every later half.
+sym	crates/pipeline/src/testing/fake_schema_service.rs	FakeSchemaService	struct	pub		A schema service answering the listed pointers only.
+sym	crates/pipeline/src/testing/fake_schema_service.rs	FakeSchemaService.check_example	method	public		
+sym	crates/pipeline/src/testing/fake_schema_service.rs	FakeSchemaService.check_text_example	method	public		
+sym	crates/pipeline/src/testing/fake_schema_service.rs	FakeSchemaService.new	method	pub	2	A service answering nothing: no type use, no query wire, no example issue.
+sym	crates/pipeline/src/testing/fake_schema_service.rs	FakeSchemaService.query_wire	method	public	4	
+sym	crates/pipeline/src/testing/fake_schema_service.rs	FakeSchemaService.type_use	method	public	4	
+sym	crates/pipeline/src/testing/fake_schema_service.rs	FakeSchemaService.with_example_issues	method	pub		Answers `issues` to every example value checked.
+sym	crates/pipeline/src/testing/fake_schema_service.rs	FakeSchemaService.with_query_wire	method	pub		Answers `query_wire` for the field at `pointer`.
+sym	crates/pipeline/src/testing/fake_schema_service.rs	FakeSchemaService.with_text_example_issues	method	pub		Answers `issues` to every example text checked.
+sym	crates/pipeline/src/testing/fake_schema_service.rs	FakeSchemaService.with_type_use	method	pub		Answers `type_use` for the schema written at `pointer`, in either direction.
+file	crates/pipeline/src/testing/half_fixture.rs	A loaded api built from the JSON text of its layers, standing in for the loader, and the context a half receives over it.
+sym	crates/pipeline/src/testing/half_fixture.rs	FIXTURE_API_NAME	constant	private		The name of the api every fixture loads.
+sym	crates/pipeline/src/testing/half_fixture.rs	FIXTURE_LAYER_FILE	constant	private		The file every fixture layer is read from.
+sym	crates/pipeline/src/testing/half_fixture.rs	FIXTURE_WORKSPACE_ROOT	constant	private		The workspace root of every fixture.
+sym	crates/pipeline/src/testing/half_fixture.rs	HalfFixture	struct	pub		One api run as a half sees it: the loaded api, a workspace holding it, the drafts relayed to it, the imported contracts and the sink its ...
+sym	crates/pipeline/src/testing/half_fixture.rs	HalfFixture.from_json	method	pub		The fixture of an api whose one `api` layer is the JSON object `text`, with no relayed draft and no import.
+sym	crates/pipeline/src/testing/half_fixture.rs	HalfFixture.from_layers	method	pub	2	The fixture of an api whose layers are given in application order with their JSON text.
+sym	crates/pipeline/src/testing/half_fixture.rs	HalfFixture.into_diagnostics	method	pub		The diagnostics reported so far, in report order.
+sym	crates/pipeline/src/testing/half_fixture.rs	HalfFixture.raw	method	pub	5	The loaded api.
+sym	crates/pipeline/src/testing/half_fixture.rs	HalfFixture.with_context	method	pub		Runs `body` over the context of the api, its conventions and inherited settings read from the loaded tree; what it reports stays in the f...
+sym	crates/pipeline/src/testing/half_fixture.rs	HalfFixture.with_import	method	pub		The same fixture where `imported` is the imported IR of `api`.
+sym	crates/pipeline/src/testing/half_fixture.rs	HalfFixture.with_relayed	method	pub		The same fixture where `draft` is the derived draft of the workspace api `api`.
+sym	crates/pipeline/src/testing/half_fixture.rs	api_layer_origin	function	pub		The origin a fixture gives the `api` layer at `pointer`.
+sym	crates/pipeline/src/testing/half_fixture.rs	merge	function	private	4	Objects merge by member, any other value (a list included) is replaced, as the layers merge.
+sym	crates/pipeline/src/testing/half_fixture.rs	parse_object	function	private	2	
+sym	crates/pipeline/src/testing/half_fixture.rs	raw_api_from_json	function	pub		An api named `a` of one `api` layer, the JSON object `text`.
+sym	crates/pipeline/src/testing/half_fixture.rs	raw_api_from_layers	function	pub	3	An api named `a` whose layers are given in application order with their JSON text.
+sym	crates/pipeline/src/testing/half_fixture.rs	record_origins	function	private	2	
+file	crates/pipeline/src/testing/mod.rs	What hand-ported half tests share, behind the `test-support` feature: a loaded api built from JSON text, the context a half runs in, a dr...
+sym	crates/pipeline/src/testing/mod.rs	draft_operation	module	private		
+sym	crates/pipeline/src/testing/mod.rs	fake_schema_service	module	private		
+sym	crates/pipeline/src/testing/mod.rs	half_fixture	module	private		

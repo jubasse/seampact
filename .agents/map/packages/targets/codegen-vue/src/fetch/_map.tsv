@@ -1,0 +1,9 @@
+dir	packages/targets/codegen-vue/src/fetch		The plain fetch renderer of the vue target (query: fetch)...
+file	packages/targets/codegen-vue/src/fetch/README.md	The plain fetch renderer of the vue target (query: fetch): composables.ts, built on Vue's ref and watch alone over the shared fetcher fac...
+file	packages/targets/codegen-vue/src/fetch/composables-module.ts	
+sym	packages/targets/codegen-vue/src/fetch/composables-module.ts	MUTATION_STATE_TYPES	constant	private		
+sym	packages/targets/codegen-vue/src/fetch/composables-module.ts	QUERY_STATE_TYPES	constant	private		
+sym	packages/targets/codegen-vue/src/fetch/composables-module.ts	USE_FETCH_MUTATION_SOURCE	constant	private		
+sym	packages/targets/codegen-vue/src/fetch/composables-module.ts	USE_FETCH_QUERY_SOURCE	constant	private		One read at a time: a new read aborts the previous one, whose answer is then dropped.
+sym	packages/targets/codegen-vue/src/fetch/composables-module.ts	composableSource	function	private	2	
+sym	packages/targets/codegen-vue/src/fetch/composables-module.ts	composablesModuleSource	function	export		The source of `composables.ts`; `imports` holds the specifiers of the client, the queries module and the runtime.

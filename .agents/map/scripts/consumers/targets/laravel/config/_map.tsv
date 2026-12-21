@@ -1,0 +1,3 @@
+dir	scripts/consumers/targets/laravel/config		
+sub	scripts/consumers/targets/laravel/config/seampact	
+file	scripts/consumers/targets/laravel/config/cors.php	Every path answers CORS, so a preflight on a contract path proves the boundary leaves it to HandleCors.

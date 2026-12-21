@@ -1,0 +1,42 @@
+dir	php/signed-webhooks/src		
+file	php/signed-webhooks/src/Clock.php	
+sym	php/signed-webhooks/src/Clock.php	Clock	interface	public		The current time the timestamp tolerance is checked against; a test passes a fixed one.
+sym	php/signed-webhooks/src/Clock.php	Clock.nowMilliseconds	method	public		Milliseconds since the Unix epoch.
+file	php/signed-webhooks/src/EmptySignatureSecret.php	
+sym	php/signed-webhooks/src/EmptySignatureSecret.php	EmptySignatureSecret	class	public		The lookup returned an empty secret, or a value that is not a string (an unset environment variable): anyone can compute a MAC with an em...
+sym	php/signed-webhooks/src/EmptySignatureSecret.php	EmptySignatureSecret.__construct	method	public		
+file	php/signed-webhooks/src/SecretLookup.php	
+sym	php/signed-webhooks/src/SecretLookup.php	SecretLookup	interface	public		The secrets currently valid for a key id: one, or several during a rotation.
+sym	php/signed-webhooks/src/SecretLookup.php	SecretLookup.secretsFor	method	public		
+file	php/signed-webhooks/src/SignatureEncoding.php	
+file	php/signed-webhooks/src/SignatureFailure.php	
+file	php/signed-webhooks/src/SignaturePayloadInvalid.php	
+sym	php/signed-webhooks/src/SignaturePayloadInvalid.php	SignaturePayloadInvalid	class	public		The signed payload does not hold `{rawBody}` exactly once and `{ts}` at most once: a captured signature could pass with another body.
+sym	php/signed-webhooks/src/SignaturePayloadInvalid.php	SignaturePayloadInvalid.__construct	method	public		
+file	php/signed-webhooks/src/SignatureScheme.php	
+sym	php/signed-webhooks/src/SignatureScheme.php	SignatureScheme	class	public	2	A template signature scheme (ADR 0013): the MAC algorithm, the signed payload template and the encoding.
+sym	php/signed-webhooks/src/SignatureScheme.php	SignatureScheme.__construct	method	public		
+file	php/signed-webhooks/src/SignatureToleranceInvalid.php	
+sym	php/signed-webhooks/src/SignatureToleranceInvalid.php	SignatureToleranceInvalid	class	public		The tolerance is negative, which refuses every request, or is given for a payload that signs no `{ts}`.
+sym	php/signed-webhooks/src/SignatureToleranceInvalid.php	SignatureToleranceInvalid.negative	method	public	2	
+sym	php/signed-webhooks/src/SignatureToleranceInvalid.php	SignatureToleranceInvalid.withoutTimestamp	method	public		
+file	php/signed-webhooks/src/SignatureVerification.php	
+sym	php/signed-webhooks/src/SignatureVerification.php	SignatureVerification	class	public		The verifier's answer: verified, or the failure that refused the request.
+sym	php/signed-webhooks/src/SignatureVerification.php	SignatureVerification.__construct	method	private		
+sym	php/signed-webhooks/src/SignatureVerification.php	SignatureVerification.failed	method	public		
+sym	php/signed-webhooks/src/SignatureVerification.php	SignatureVerification.isVerified	method	public		
+sym	php/signed-webhooks/src/SignatureVerification.php	SignatureVerification.verified	method	public	2	
+file	php/signed-webhooks/src/SystemClock.php	
+sym	php/signed-webhooks/src/SystemClock.php	SystemClock	class	public		The system clock.
+sym	php/signed-webhooks/src/SystemClock.php	SystemClock.nowMilliseconds	method	public		
+file	php/signed-webhooks/src/TemplateSignatureVerifier.php	
+sym	php/signed-webhooks/src/TemplateSignatureVerifier.php	TemplateSignatureVerifier	class	public		Verifies a template-signed request (ADR 0013 "Where the verification happens"): rebuilds the signed payload from the raw bytes, computes ...
+sym	php/signed-webhooks/src/TemplateSignatureVerifier.php	TemplateSignatureVerifier.__construct	method	public		
+sym	php/signed-webhooks/src/TemplateSignatureVerifier.php	TemplateSignatureVerifier.refuseUnusableSecrets	method	private	2	Before any hashing, so a bad secret never reaches `hash_hmac` and its trace never carries the other secrets.
+sym	php/signed-webhooks/src/TemplateSignatureVerifier.php	TemplateSignatureVerifier.verify	method	public		
+file	php/signed-webhooks/src/TimestampWithoutTolerance.php	
+sym	php/signed-webhooks/src/TimestampWithoutTolerance.php	TimestampWithoutTolerance	class	public		The scheme signs `{ts}` without a tolerance (ADR 0013 requires one): a replay of any age would pass.
+sym	php/signed-webhooks/src/TimestampWithoutTolerance.php	TimestampWithoutTolerance.__construct	method	public		
+file	php/signed-webhooks/src/UnsupportedSignatureAlgorithm.php	
+sym	php/signed-webhooks/src/UnsupportedSignatureAlgorithm.php	UnsupportedSignatureAlgorithm	class	public		The scheme names an algorithm this verifier does not compute: a contract it cannot verify.
+sym	php/signed-webhooks/src/UnsupportedSignatureAlgorithm.php	UnsupportedSignatureAlgorithm.__construct	method	public		

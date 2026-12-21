@@ -1,0 +1,13 @@
+dir	docs/maintainers		
+sub	docs/maintainers/rust-design	
+file	docs/maintainers/release.md	For maintainers.
+doc	docs/maintainers/release.md	#	Release		ir seampact-compiler
+file	docs/maintainers/rust-rewrite.md	For maintainers and contributors.
+doc	docs/maintainers/rust-rewrite.md	#	The 2.0.0 Rust rewrite		generate plan xtask
+doc	docs/maintainers/rust-rewrite.md	##	Why		
+doc	docs/maintainers/rust-rewrite.md	##	Scope		
+doc	docs/maintainers/rust-rewrite.md	##	Principles		
+doc	docs/maintainers/rust-rewrite.md	##	Generators		generate plan
+doc	docs/maintainers/rust-rewrite.md	##	How the port is checked		
+doc	docs/maintainers/rust-rewrite.md	##	How work runs during the port		xtask
+doc	docs/maintainers/rust-rewrite.md	##	Order		

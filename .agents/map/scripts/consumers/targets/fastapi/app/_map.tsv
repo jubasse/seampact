@@ -1,0 +1,119 @@
+dir	scripts/consumers/targets/fastapi/app		
+file	scripts/consumers/targets/fastapi/app/control.py	The suite's control routes (ADR 0015 "Control routes") on FastAPI, outside the api's base path.
+sym	scripts/consumers/targets/fastapi/app/control.py	_response	function	protected		
+sym	scripts/consumers/targets/fastapi/app/control.py	control_router	variable	public		
+sym	scripts/consumers/targets/fastapi/app/control.py	hook_calls	function	public		
+sym	scripts/consumers/targets/fastapi/app/control.py	load_script	function	public		
+sym	scripts/consumers/targets/fastapi/app/control.py	log_lines	function	public		
+file	scripts/consumers/targets/fastapi/app/handlers.py	The developer's handlers of every api of the reference contract, each answering the loaded script when it says
+sym	scripts/consumers/targets/fastapi/app/handlers.py	ChannelsHandlers	class	public		
+sym	scripts/consumers/targets/fastapi/app/handlers.py	DevicesHandlers	class	public		The `tasksDevices` api's handlers: the status of the device the boundary authenticated.
+sym	scripts/consumers/targets/fastapi/app/handlers.py	DraftsHandlers	class	public		
+sym	scripts/consumers/targets/fastapi/app/handlers.py	HooksHandlers	class	public		
+sym	scripts/consumers/targets/fastapi/app/handlers.py	InternalHandlers	class	public		The `tasksService` api's handlers; the boundary refuses a request whose deadline has passed, and the handler
+sym	scripts/consumers/targets/fastapi/app/handlers.py	InternalWritesHandlers	class	public		The `tasksServiceWrites` api's handlers: the relayed write creates the task it is given.
+sym	scripts/consumers/targets/fastapi/app/handlers.py	NotesHandlers	class	public		The `tasksAbsoluteUrls` api's handlers; the boundary writes their page links from the public origin.
+sym	scripts/consumers/targets/fastapi/app/handlers.py	PreferencesHandlers	class	public		
+sym	scripts/consumers/targets/fastapi/app/handlers.py	TasksHandlers	class	public		
+sym	scripts/consumers/targets/fastapi/app/handlers.py	WelcomeHandlers	class	public		The `tasksOptionalAuth` api's handlers: a caller is signed in when the boundary hands it a principal.
+sym	scripts/consumers/targets/fastapi/app/handlers.py	_CREATED	variable	protected		
+sym	scripts/consumers/targets/fastapi/app/handlers.py	_DEFAULT_LOCALE	variable	protected		
+sym	scripts/consumers/targets/fastapi/app/handlers.py	_NOT_FOUND	variable	protected		
+sym	scripts/consumers/targets/fastapi/app/handlers.py	_OK	variable	protected		
+sym	scripts/consumers/targets/fastapi/app/handlers.py	_SERVICE_API	variable	protected		
+sym	scripts/consumers/targets/fastapi/app/handlers.py	_batch_of	function	protected		
+sym	scripts/consumers/targets/fastapi/app/handlers.py	_channel_reply_of	function	protected		
+sym	scripts/consumers/targets/fastapi/app/handlers.py	_created_task_reply_of	function	protected		
+sym	scripts/consumers/targets/fastapi/app/handlers.py	_page_of	function	protected		
+sym	scripts/consumers/targets/fastapi/app/handlers.py	_search_result_of	function	protected		
+sym	scripts/consumers/targets/fastapi/app/handlers.py	_service_task_reply_of	function	protected		
+sym	scripts/consumers/targets/fastapi/app/handlers.py	_task_reply_of	function	protected		
+sym	scripts/consumers/targets/fastapi/app/handlers.py	_updated_preferences	function	protected		
+file	scripts/consumers/targets/fastapi/app/health_handlers.py	The developer's handlers of the `tasks` api's `health` operation, in a module of their own: the app built with
+sym	scripts/consumers/targets/fastapi/app/health_handlers.py	AppHandlers	class	public		
+sym	scripts/consumers/targets/fastapi/app/health_handlers.py	_HEALTHY	variable	protected		
+sym	scripts/consumers/targets/fastapi/app/health_handlers.py	_OK	variable	protected		
+sym	scripts/consumers/targets/fastapi/app/health_handlers.py	_health_of	function	protected		
+file	scripts/consumers/targets/fastapi/app/hooks.py	The `user` and `service` hook factories of the shared hook doubles, and the `inputRules` api's `user` hook: they read
+sym	scripts/consumers/targets/fastapi/app/hooks.py	BearerServiceHook	class	public		The `service` identity with the token the app's `HTTPBearer` read.
+sym	scripts/consumers/targets/fastapi/app/hooks.py	_SERVICE_BEARER	variable	protected		
+sym	scripts/consumers/targets/fastapi/app/hooks.py	_USER_BEARER	variable	protected		Without a bearer token the scheme hands None to the factory, so a session-cookie caller still reaches the hook.
+sym	scripts/consumers/targets/fastapi/app/hooks.py	_signed_in	function	protected		
+sym	scripts/consumers/targets/fastapi/app/hooks.py	input_rules_user_hook	function	public		
+sym	scripts/consumers/targets/fastapi/app/hooks.py	service_hook	function	public		
+sym	scripts/consumers/targets/fastapi/app/hooks.py	user_hook	function	public		
+file	scripts/consumers/targets/fastapi/app/input_rules_app.py	The `inputRules` api of the http suite's `input-rules` case, for the Pydantic consumers (FastAPI and Ninja): the
+sym	scripts/consumers/targets/fastapi/app/input_rules_app.py	INPUT_RULES	variable	public		
+sym	scripts/consumers/targets/fastapi/app/input_rules_app.py	InputRulesHandlers	class	public		The `app` group of the `inputRules` api: it schedules the window the app's input rules let through.
+sym	scripts/consumers/targets/fastapi/app/input_rules_app.py	InputRulesUserHook	class	public		The `user` identity of the `inputRules` api: the bearer token the framework's authentication signed in.
+sym	scripts/consumers/targets/fastapi/app/input_rules_app.py	MAX_WINDOW_DAYS	variable	public		
+sym	scripts/consumers/targets/fastapi/app/input_rules_app.py	SCHEDULED_TASK_ID	variable	public		
+sym	scripts/consumers/targets/fastapi/app/input_rules_app.py	ScheduleTaskBodyRules	class	public		The rules of the body of `scheduleTask`: the end comes after the start (named `app.endAfterStart`, on `/end`),
+sym	scripts/consumers/targets/fastapi/app/input_rules_app.py	_API	variable	protected		
+sym	scripts/consumers/targets/fastapi/app/input_rules_app.py	_END_AFTER_START_HOOK	variable	protected		The script gives this hook a failure to prove that a rule that throws answers the api's 500.
+sym	scripts/consumers/targets/fastapi/app/input_rules_app.py	_OPERATION	variable	protected		
+sym	scripts/consumers/targets/fastapi/app/input_rules_app.py	_UNNAMED_NOTE	variable	protected		
+sym	scripts/consumers/targets/fastapi/app/input_rules_app.py	_days_between	function	protected	2	
+file	scripts/consumers/targets/fastapi/app/main.py	The FastAPI consumer of the http suite: the `tasks` api bound with the developer's handlers and the hook doubles,
+sym	scripts/consumers/targets/fastapi/app/main.py	APP_DIRECTORY	variable	public		
+sym	scripts/consumers/targets/fastapi/app/main.py	CHANNEL_SCOPE	variable	public		
+sym	scripts/consumers/targets/fastapi/app/main.py	CONTROL_STATE_FILE	variable	public		
+sym	scripts/consumers/targets/fastapi/app/main.py	CREDENTIALS_FILE	variable	public		
+sym	scripts/consumers/targets/fastapi/app/main.py	DECIDED_NAMES	variable	public		Every right and rule the tasks api's operations ask a decider for.
+sym	scripts/consumers/targets/fastapi/app/main.py	DEVICE_IDENTITY	variable	public		
+sym	scripts/consumers/targets/fastapi/app/main.py	IDEMPOTENCY_STORE_FILE	variable	public		
+sym	scripts/consumers/targets/fastapi/app/main.py	PUBLIC_ORIGIN	variable	public		The origin the tasksAbsoluteUrls api writes its absolute URLs from, never the request's Host.
+sym	scripts/consumers/targets/fastapi/app/main.py	SERVICE_IDENTITY	variable	public		
+sym	scripts/consumers/targets/fastapi/app/main.py	STRIPE_IDENTITY	variable	public		
+sym	scripts/consumers/targets/fastapi/app/main.py	UNLISTED_PATH	variable	public		
+sym	scripts/consumers/targets/fastapi/app/main.py	USER_IDENTITY	variable	public		
+sym	scripts/consumers/targets/fastapi/app/main.py	_bind_security_apis	function	protected	2	The apis of the security cases: service writes, a device identity, optional auth and absolute URLs.
+sym	scripts/consumers/targets/fastapi/app/main.py	_deciders	function	protected		
+sym	scripts/consumers/targets/fastapi/app/main.py	_handler_factories	function	protected		
+sym	scripts/consumers/targets/fastapi/app/main.py	_idempotency_store	function	protected		
+sym	scripts/consumers/targets/fastapi/app/main.py	_scripted_reply	function	protected		
+sym	scripts/consumers/targets/fastapi/app/main.py	_unlisted	function	protected		
+sym	scripts/consumers/targets/fastapi/app/main.py	app	variable	public	24	
+sym	scripts/consumers/targets/fastapi/app/main.py	create_app	function	public		
+file	scripts/consumers/targets/fastapi/app/paging_apis.py	Binds the reference contract's `tasksPaging` and `tasksSplitSort` apis on the FastAPI app, with the shared paging
+sym	scripts/consumers/targets/fastapi/app/paging_apis.py	USER_IDENTITY	variable	public		
+sym	scripts/consumers/targets/fastapi/app/paging_apis.py	bind_paging_apis	function	public		
+file	scripts/consumers/targets/fastapi/app/responses_handlers.py	The `tasksResponses` api's handlers, which the FastAPI and Ninja consumers bind beside their other apis: one note
+sym	scripts/consumers/targets/fastapi/app/responses_handlers.py	MemosHandlers	class	public		
+sym	scripts/consumers/targets/fastapi/app/responses_handlers.py	NOTE_ID	variable	public		
+sym	scripts/consumers/targets/fastapi/app/responses_handlers.py	NotesHandlers	class	public		
+sym	scripts/consumers/targets/fastapi/app/responses_handlers.py	ResponsesHandlers	class	public		
+sym	scripts/consumers/targets/fastapi/app/responses_handlers.py	_API	variable	protected		
+sym	scripts/consumers/targets/fastapi/app/responses_handlers.py	_FIRST_MEMO_TEXT	variable	protected		
+sym	scripts/consumers/targets/fastapi/app/responses_handlers.py	_FIRST_MEMO_VERSION	variable	protected		
+sym	scripts/consumers/targets/fastapi/app/responses_handlers.py	_FIRST_NOTE_TEXT	variable	protected		
+sym	scripts/consumers/targets/fastapi/app/responses_handlers.py	_FIRST_REVISION	variable	protected		
+sym	scripts/consumers/targets/fastapi/app/responses_handlers.py	_NOTE_SECRET	variable	protected		
+sym	scripts/consumers/targets/fastapi/app/responses_handlers.py	_OK	variable	protected		
+sym	scripts/consumers/targets/fastapi/app/responses_handlers.py	_first_note	function	protected		
+sym	scripts/consumers/targets/fastapi/app/responses_handlers.py	_note_key_reply_of	function	protected		
+file	scripts/consumers/targets/fastapi/app/sample_data.py	The values the handlers answer without a script, and the scripted bodies read into the generated types.
+sym	scripts/consumers/targets/fastapi/app/sample_data.py	CREATED_AT	variable	public		
+sym	scripts/consumers/targets/fastapi/app/sample_data.py	DONE_TASK_ID	variable	public		
+sym	scripts/consumers/targets/fastapi/app/sample_data.py	DRAFT_TEXT	variable	public		
+sym	scripts/consumers/targets/fastapi/app/sample_data.py	FIRST_NOTE_ID	variable	public		
+sym	scripts/consumers/targets/fastapi/app/sample_data.py	FIRST_VERSION	variable	public		
+sym	scripts/consumers/targets/fastapi/app/sample_data.py	GENERAL_CHANNEL_ID	variable	public		
+sym	scripts/consumers/targets/fastapi/app/sample_data.py	GENERAL_CHANNEL_NAME	variable	public		
+sym	scripts/consumers/targets/fastapi/app/sample_data.py	NEW_TASK_ID	variable	public		
+sym	scripts/consumers/targets/fastapi/app/sample_data.py	NOTE_TEXT	variable	public		
+sym	scripts/consumers/targets/fastapi/app/sample_data.py	TASK_TITLE	variable	public		
+sym	scripts/consumers/targets/fastapi/app/sample_data.py	_service_task_from	function	protected	3	The tasksService api's own task: its state is that api's enum, which the strict model requires.
+sym	scripts/consumers/targets/fastapi/app/sample_data.py	channel	function	public		
+sym	scripts/consumers/targets/fastapi/app/sample_data.py	channel_of	function	public		
+sym	scripts/consumers/targets/fastapi/app/sample_data.py	draft	function	public		
+sym	scripts/consumers/targets/fastapi/app/sample_data.py	listed_tasks	function	public		The tasks `listTasks` answers: the new open task without a state filter, else the seeded tasks in the states
+sym	scripts/consumers/targets/fastapi/app/sample_data.py	loaded_channel	function	public		The channel the scope resolver loaded, as the handler reads it with its caller's id: the consumer proves the
+sym	scripts/consumers/targets/fastapi/app/sample_data.py	note	function	public		
+sym	scripts/consumers/targets/fastapi/app/sample_data.py	relayed_task	function	public		The task a service's relayed write creates, as the `tasksServiceWrites` api types it.
+sym	scripts/consumers/targets/fastapi/app/sample_data.py	scripted_search_result	function	public		
+sym	scripts/consumers/targets/fastapi/app/sample_data.py	service_task	function	public		
+sym	scripts/consumers/targets/fastapi/app/sample_data.py	service_task_of	function	public		
+sym	scripts/consumers/targets/fastapi/app/sample_data.py	task	function	public		
+sym	scripts/consumers/targets/fastapi/app/sample_data.py	task_of	function	public		
+sym	scripts/consumers/targets/fastapi/app/sample_data.py	with_next_version	function	public		

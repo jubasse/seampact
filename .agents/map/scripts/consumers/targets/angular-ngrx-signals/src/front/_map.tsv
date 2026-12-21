@@ -1,0 +1,11 @@
+dir	scripts/consumers/targets/angular-ngrx-signals/src/front		
+file	scripts/consumers/targets/angular-ngrx-signals/src/front/app.mts	The angular-ngrx-signals consumer's app: its own Signal Store, which composes the generated `withListTasks` and `withCreateTask` features...
+sym	scripts/consumers/targets/angular-ngrx-signals/src/front/app.mts	GENERAL_CHANNEL_ID	constant	export		
+sym	scripts/consumers/targets/angular-ngrx-signals/src/front/app.mts	TaskBoard	class	export		
+sym	scripts/consumers/targets/angular-ngrx-signals/src/front/app.mts	TaskBoard.constructor	method	public		
+sym	scripts/consumers/targets/angular-ngrx-signals/src/front/app.mts	TaskBoard.create	method	public		
+sym	scripts/consumers/targets/angular-ngrx-signals/src/front/app.mts	TaskBoardStore	constant	export		The app's own store: its state beside the generated slices, and what it reads from them.
+sym	scripts/consumers/targets/angular-ngrx-signals/src/front/app.mts	appProviders	function	export		The token interceptor first, then `interceptors`, the tasks api and the app's store.
+sym	scripts/consumers/targets/angular-ngrx-signals/src/front/app.mts	failureText	function	private		The declared error shown to the user, with the wait a throttled user is told, else the error's message.
+file	scripts/consumers/targets/angular-ngrx-signals/src/front/main.mts	The app's entry, which `vite build` bundles: the channel's tasks from the app's Signal Store, fed by the generated features.
+sym	scripts/consumers/targets/angular-ngrx-signals/src/front/main.mts	token	constant	private		

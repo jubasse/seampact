@@ -1,0 +1,72 @@
+dir	crates/editor-schemas/src		The editor schemas, ported from `packages/core/cli/src/ed...
+file	crates/editor-schemas/src/editor_catalogue.rs	The catalogues whose names the editor schemas list.
+sym	crates/editor-schemas/src/editor_catalogue.rs	EditorCatalogue	enum	pub		A catalogue whose declared names an editor schema lists.
+sym	crates/editor-schemas/src/editor_catalogue.rs	EditorCatalogue.as_str	method	pub		The catalogue's name, as a declaration's `catalogue` member writes it.
+sym	crates/editor-schemas/src/editor_catalogue.rs	EditorCatalogue.from_name	method	pub		The catalogue a declaration's `catalogue` member names, or `None` when the editor schemas list no names of it.
+file	crates/editor-schemas/src/editor_names.rs	The catalogue entries an api declares, located, and the names an editor schema lists.
+sym	crates/editor-schemas/src/editor_names.rs	EditorDeclaration	struct	pub		One catalogue entry an api declares, with the file and line its winning layer writes it at.
+sym	crates/editor-schemas/src/editor_names.rs	EditorNames	typedef	pub		The names a position may take: each name with the sentence an editor shows beside it.
+sym	crates/editor-schemas/src/editor_names.rs	NODE_MODULES_SEGMENT	constant	private		
+sym	crates/editor-schemas/src/editor_names.rs	add_core_error_codes	function	private	2	
+sym	crates/editor-schemas/src/editor_names.rs	declared_sentence	function	private	2	
+sym	crates/editor-schemas/src/editor_names.rs	editor_declarations	function	pub		Every entry the api's layers declare, located in the api's side table.
+sym	crates/editor-schemas/src/editor_names.rs	editor_names	function	pub		The names each editor catalogue lists, each with the sentence naming where it is declared, sorted by name; the `errors` catalogue also ho...
+sym	crates/editor-schemas/src/editor_names.rs	located_declaration	function	private	2	
+sym	crates/editor-schemas/src/editor_names.rs	pack_name	function	private	3	
+sym	crates/editor-schemas/src/editor_names.rs	pack_of	function	private	2	The package name of the first `node_modules/<package>/` segment of `file`, the scope included.
+sym	crates/editor-schemas/src/editor_names.rs	scoped_pack	function	private	2	
+sym	crates/editor-schemas/src/editor_names.rs	site_description	function	private	2	A pack's file path depends on where node_modules is installed: name the pack instead.
+sym	crates/editor-schemas/src/editor_names.rs	sorted_by_name	function	private	2	
+file	crates/editor-schemas/src/error.rs	The error of the editor schemas: a bug or the environment.
+sym	crates/editor-schemas/src/error.rs	EditorSchemasError	enum	pub		What stops the editor schemas: a bug, or the environment.
+file	crates/editor-schemas/src/lib.rs	The editor schemas, ported from `packages/core/cli/src/editor-schemas`: the declarations an api names ([`editor_declarations`]) and the s...
+sym	crates/editor-schemas/src/lib.rs	RULE_IDS	constant	pub		Every rule id the crate reports, read by the oracle's rule id registry.
+sym	crates/editor-schemas/src/lib.rs	editor_catalogue	module	private		
+sym	crates/editor-schemas/src/lib.rs	editor_names	module	private		
+sym	crates/editor-schemas/src/lib.rs	error	module	private		
+sym	crates/editor-schemas/src/lib.rs	name_position	module	private		
+sym	crates/editor-schemas/src/lib.rs	plan_editor_schemas	module	private		
+sym	crates/editor-schemas/src/lib.rs	specialise	module	private		
+sym	crates/editor-schemas/src/lib.rs	write_editor_schemas	module	private	2	
+file	crates/editor-schemas/src/name_position.rs	The positions of the authoring schemas that name a declaration (grammar section 3).
+sym	crates/editor-schemas/src/name_position.rs	ERROR_CODE	constant	private		
+sym	crates/editor-schemas/src/name_position.rs	ERROR_CODES	constant	private		
+sym	crates/editor-schemas/src/name_position.rs	FILTERED_ROUTES	constant	private		
+sym	crates/editor-schemas/src/name_position.rs	LISTING_CATALOGUES	constant	private		
+sym	crates/editor-schemas/src/name_position.rs	NAME	constant	private		
+sym	crates/editor-schemas/src/name_position.rs	NODE_IDENTITIES	constant	private		
+sym	crates/editor-schemas/src/name_position.rs	NO_PAGING	constant	private		
+sym	crates/editor-schemas/src/name_position.rs	NamePosition	struct	pub(crate)		One position of a published authoring schema that holds a declared name.
+sym	crates/editor-schemas/src/name_position.rs	NamePositionForm	enum	pub(crate)		How a position holds the name.
+sym	crates/editor-schemas/src/name_position.rs	RIGHT_NAME	constant	private		
+sym	crates/editor-schemas/src/name_position.rs	SCHEMA_NAME	constant	private		
+sym	crates/editor-schemas/src/name_position.rs	enum_name	function	private		
+sym	crates/editor-schemas/src/name_position.rs	error_code	function	private		
+sym	crates/editor-schemas/src/name_position.rs	error_codes	function	private		
+sym	crates/editor-schemas/src/name_position.rs	identity	function	private		
+sym	crates/editor-schemas/src/name_position.rs	name_position	function	private		
+sym	crates/editor-schemas/src/name_position.rs	name_positions	function	pub(crate)		Every position of the published authoring schemas that names a declaration, in published order.
+sym	crates/editor-schemas/src/name_position.rs	right	function	private		
+file	crates/editor-schemas/src/plan_editor_schemas.rs	The check of where `compile --editor-schemas` writes: inside the workspace root, by real path, with no symbolic link in the way.
+sym	crates/editor-schemas/src/plan_editor_schemas.rs	DEFAULT_EDITOR_SCHEMAS_DIRECTORY	constant	pub		Where `compile --editor-schemas` writes when `workspace.editorSchemas` names nothing.
+sym	crates/editor-schemas/src/plan_editor_schemas.rs	EditorSchemasPlanOutcome	enum	pub		A plan, or the refusal that says why nothing is written.
+sym	crates/editor-schemas/src/plan_editor_schemas.rs	EditorSchemasSource	struct	pub		What a plan reads: the workspace and what its apis declare.
+sym	crates/editor-schemas/src/plan_editor_schemas.rs	OUTSIDE_CODE	constant	private		
+sym	crates/editor-schemas/src/plan_editor_schemas.rs	plan_editor_schemas	function	pub		Checks where the workspace's editor schemas go (`workspace.editorSchemas`, under its root) and writes nothing.
+sym	crates/editor-schemas/src/plan_editor_schemas.rs	real_path	function	private	3	`None` when nothing is at `path`, a dangling symbolic link included.
+sym	crates/editor-schemas/src/plan_editor_schemas.rs	real_target_directory	function	private	2	The real path of `directory`, with the part that does not exist yet appended unchanged; `None` when a symbolic link on the way leads nowh...
+sym	crates/editor-schemas/src/plan_editor_schemas.rs	refused	function	private	4	
+file	crates/editor-schemas/src/specialise.rs	The published authoring schemas with the workspace's names listed at each name position.
+sym	crates/editor-schemas/src/specialise.rs	EditorSchemaFile	struct	pub		One editor schema file: its published name and its text.
+sym	crates/editor-schemas/src/specialise.rs	FILE_REFERENCE_PATTERN	constant	private		A schema reference also takes a file (`./schemas/task.yaml#/Task`), which the published pattern still checks.
+sym	crates/editor-schemas/src/specialise.rs	SCHEMA_REFERENCE_TITLE	constant	private		
+sym	crates/editor-schemas/src/specialise.rs	editor_schema_files	function	pub		The published authoring schemas, each name position listing the names `names` holds, one file per authoring file in published order; the ...
+sym	crates/editor-schemas/src/specialise.rs	file_reference	function	private	2	
+sym	crates/editor-schemas/src/specialise.rs	holds_name	function	private	2	
+sym	crates/editor-schemas/src/specialise.rs	name_position_node	function	private	2	
+sym	crates/editor-schemas/src/specialise.rs	specialise	function	private	2	
+file	crates/editor-schemas/src/write_editor_schemas.rs	The schema files of `compile --editor-schemas`, written through temporary files.
+sym	crates/editor-schemas/src/write_editor_schemas.rs	EditorSchemasPlan	struct	pub		A checked write: the directory is inside the workspace root by real path, and no target or temporary file is a symlink.
+sym	crates/editor-schemas/src/write_editor_schemas.rs	TEMPORARY_SUFFIX	constant	pub(crate)		
+sym	crates/editor-schemas/src/write_editor_schemas.rs	io_error	function	pub(crate)	4	
+sym	crates/editor-schemas/src/write_editor_schemas.rs	write_editor_schemas	function	pub		Writes every file of `plan`, each through a temporary file; answers how many were written.

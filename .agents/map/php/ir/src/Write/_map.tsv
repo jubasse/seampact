@@ -1,0 +1,59 @@
+dir	php/ir/src/Write		
+file	php/ir/src/Write/CodeUnitOrder.php	
+sym	php/ir/src/Write/CodeUnitOrder.php	CodeUnitOrder	class	public		Code-unit order of two UTF-8 strings, as JavaScript compares strings (ADR 0015 "Generate is pure"), never a locale's.
+sym	php/ir/src/Write/CodeUnitOrder.php	CodeUnitOrder.__construct	method	private		
+sym	php/ir/src/Write/CodeUnitOrder.php	CodeUnitOrder.codePoint	method	private	2	
+sym	php/ir/src/Write/CodeUnitOrder.php	CodeUnitOrder.compare	method	public		
+sym	php/ir/src/Write/CodeUnitOrder.php	CodeUnitOrder.units	method	private	4	
+file	php/ir/src/Write/GeneratedFile.php	
+sym	php/ir/src/Write/GeneratedFile.php	GeneratedFile	class	public		One file a target generated: a relative POSIX `path` inside its output root and its text.
+sym	php/ir/src/Write/GeneratedFile.php	GeneratedFile.__construct	method	public		
+file	php/ir/src/Write/GeneratedHeader.php	
+sym	php/ir/src/Write/GeneratedHeader.php	GeneratedHeader	class	public		The one line every generated file with comment syntax starts with (ADR 0015 "The generated header"): the target package, its version and ...
+sym	php/ir/src/Write/GeneratedHeader.php	GeneratedHeader.__construct	method	private		
+sym	php/ir/src/Write/GeneratedHeader.php	GeneratedHeader.added	method	public	2	Each file with the header added, or one refusal per file the writer cannot head.
+sym	php/ir/src/Write/GeneratedHeader.php	GeneratedHeader.extensionOf	method	private	2	
+sym	php/ir/src/Write/GeneratedHeader.php	GeneratedHeader.headed	method	private	2	
+sym	php/ir/src/Write/GeneratedHeader.php	GeneratedHeader.line	method	public	5	
+file	php/ir/src/Write/GeneratedPaths.php	
+sym	php/ir/src/Write/GeneratedPaths.php	GeneratedPaths	class	public		The paths a target may generate: relative POSIX paths that stay inside its output root, each once.
+sym	php/ir/src/Write/GeneratedPaths.php	GeneratedPaths.__construct	method	private		
+sym	php/ir/src/Write/GeneratedPaths.php	GeneratedPaths.caseFolded	method	public		The key two paths share on a case-insensitive file system.
+sym	php/ir/src/Write/GeneratedPaths.php	GeneratedPaths.checked	method	public		Each unsafe, duplicate or reserved path refused, else the files in code-unit order of path.
+sym	php/ir/src/Write/GeneratedPaths.php	GeneratedPaths.collisionReason	method	private	2	
+sym	php/ir/src/Write/GeneratedPaths.php	GeneratedPaths.directoryPrefixes	method	private		Each directory of the path, from the outermost: `a/b/c.php` has `a` and `a/b`.
+sym	php/ir/src/Write/GeneratedPaths.php	GeneratedPaths.directoryReason	method	private	2	
+sym	php/ir/src/Write/GeneratedPaths.php	GeneratedPaths.remembered	method	private	2	
+sym	php/ir/src/Write/GeneratedPaths.php	GeneratedPaths.unsafeReason	method	public		Why `$path` is not a relative POSIX path that stays inside the output directory, or null when it is.
+file	php/ir/src/Write/GeneratedWriter.php	
+sym	php/ir/src/Write/GeneratedWriter.php	GeneratedWriter	class	public		Writes a target's files into its output directory (ADR 0015 "Writing files"), as the Node writer (`codegen-core/src/writer.ts`) and the J...
+sym	php/ir/src/Write/GeneratedWriter.php	GeneratedWriter.__construct	method	private		
+sym	php/ir/src/Write/GeneratedWriter.php	GeneratedWriter.commit	method	public		Writes a planned write: the changed files, the removal of the stale ones, then the manifest.
+sym	php/ir/src/Write/GeneratedWriter.php	GeneratedWriter.createDirectory	method	private	3	
+sym	php/ir/src/Write/GeneratedWriter.php	GeneratedWriter.existingFileState	method	private	3	What is at `$path` now: nothing (null), the SHA-256 of the file the manifest recorded, or a refusal.
+sym	php/ir/src/Write/GeneratedWriter.php	GeneratedWriter.exists	method	private	7	
+sym	php/ir/src/Write/GeneratedWriter.php	GeneratedWriter.leavesRoot	method	private	2	True when the deepest existing directory above `$file` is, once links resolve, outside `$rootDir`.
+sym	php/ir/src/Write/GeneratedWriter.php	GeneratedWriter.normalizedBytes	method	private	2	
+sym	php/ir/src/Write/GeneratedWriter.php	GeneratedWriter.plan	method	public		Every check of a write of `$files` into `$outDir` for the target entry `$owner`, with nothing written, so a caller writing several direct...
+sym	php/ir/src/Write/GeneratedWriter.php	GeneratedWriter.planFiles	method	private	2	
+sym	php/ir/src/Write/GeneratedWriter.php	GeneratedWriter.realPathOfMissing	method	private	2	The real path `$directory` has or will have once created: its deepest existing ancestor's real path, then the rest.
+sym	php/ir/src/Write/GeneratedWriter.php	GeneratedWriter.removeEmptyDirectories	method	private	2	
+sym	php/ir/src/Write/GeneratedWriter.php	GeneratedWriter.writeFile	method	private	3	
+file	php/ir/src/Write/HandEditPolicy.php	
+file	php/ir/src/Write/PlannedWrite.php	
+sym	php/ir/src/Write/PlannedWrite.php	PlannedWrite	class	public		A write whose checks all passed, not yet done: what `GeneratedWriter::commit` writes, keeps and removes.
+sym	php/ir/src/Write/PlannedWrite.php	PlannedWrite.__construct	method	public		
+sym	php/ir/src/Write/PlannedWrite.php	PlannedWrite.changed	method	public		The paths a commit writes: each planned file whose bytes differ from the file on disk, or that is missing.
+file	php/ir/src/Write/WriterManifest.php	
+sym	php/ir/src/Write/WriterManifest.php	WriterManifest	class	public		What the writer keeps in a target's output directory (ADR 0015 "Writing files"), as `manifest.ts`: the target that owns the directory, an...
+sym	php/ir/src/Write/WriterManifest.php	WriterManifest.__construct	method	private		
+sym	php/ir/src/Write/WriterManifest.php	WriterManifest.entries	method	private	2	
+sym	php/ir/src/Write/WriterManifest.php	WriterManifest.jsonString	method	private	3	
+sym	php/ir/src/Write/WriterManifest.php	WriterManifest.read	method	public	3	The manifest of `$rootDir`, or why it cannot be read; a missing one is empty, with no owner (a first run).
+sym	php/ir/src/Write/WriterManifest.php	WriterManifest.serialized	method	public		The manifest's text, byte for byte the Node writer's `JSON.stringify(..., null, 2)` and a final newline.
+file	php/ir/src/Write/WriterRefusal.php	
+sym	php/ir/src/Write/WriterRefusal.php	WriterRefusal	class	public		Why the writer refuses a write: the codes of the Node writer (`codegen-core`), a message and its fix.
+sym	php/ir/src/Write/WriterRefusal.php	WriterRefusal.__construct	method	public		
+file	php/ir/src/Write/WrittenFiles.php	
+sym	php/ir/src/Write/WrittenFiles.php	WrittenFiles	class	public		The paths a committed write wrote, left unchanged and removed.
+sym	php/ir/src/Write/WrittenFiles.php	WrittenFiles.__construct	method	public		

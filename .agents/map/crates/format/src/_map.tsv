@@ -1,0 +1,10 @@
+dir	crates/format/src		Formats generated TypeScript and JavaScript with oxc's fo...
+file	crates/format/src/lib.rs	Formats generated TypeScript and JavaScript with oxc's formatter at Prettier's settings.
+sym	crates/format/src/lib.rs	FailedAttempt	enum	private	3	Why one parse-and-print attempt failed, before the kind is known to the caller.
+sym	crates/format/src/lib.rs	FormatSourceError	enum	pub		Why a source could not be formatted.
+sym	crates/format/src/lib.rs	PRETTIER_PRINT_WIDTH	constant	private		Prettier's `printWidth`; oxc's own default is 100.
+sym	crates/format/src/lib.rs	SourceKind	enum	pub		The language a generated source is parsed as.
+sym	crates/format/src/lib.rs	SourceKind.as_str	method	pub		The parser name Prettier gives the kind, as a refusal names it.
+sym	crates/format/src/lib.rs	format_as	function	private	2	
+sym	crates/format/src/lib.rs	format_source	function	pub	2	Formats `source` as `kind` with Prettier's defaults (80 columns, 2-space indents, double quotes, semicolons, trailing commas everywhere).
+sym	crates/format/src/lib.rs	prettier_options	function	private	2	oxc's defaults match Prettier 3's (double quotes, semicolons, all trailing commas, bracket spacing, always-parenthesised arrows, 2-space ...

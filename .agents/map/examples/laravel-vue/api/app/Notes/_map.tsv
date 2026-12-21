@@ -1,0 +1,11 @@
+dir	examples/laravel-vue/api/app/Notes		
+file	examples/laravel-vue/api/app/Notes/NoteStore.php	
+sym	examples/laravel-vue/api/app/Notes/NoteStore.php	NoteStore	class	public		Keeps the notes in one JSON file, since each request of PHP's built-in server starts from nothing.
+sym	examples/laravel-vue/api/app/Notes/NoteStore.php	NoteStore.add	method	public		
+sym	examples/laravel-vue/api/app/Notes/NoteStore.php	NoteStore.all	method	public		
+sym	examples/laravel-vue/api/app/Notes/NoteStore.php	NoteStore.delete	method	public		
+sym	examples/laravel-vue/api/app/Notes/NoteStore.php	NoteStore.file	method	private	5	
+sym	examples/laravel-vue/api/app/Notes/NoteStore.php	NoteStore.find	method	public		
+sym	examples/laravel-vue/api/app/Notes/NoteStore.php	NoteStore.read	method	private	4	
+sym	examples/laravel-vue/api/app/Notes/NoteStore.php	NoteStore.toNote	method	private	3	
+sym	examples/laravel-vue/api/app/Notes/NoteStore.php	NoteStore.write	method	private	3	

@@ -1,0 +1,370 @@
+dir	crates/openapi/src		The emitter of OpenAPI documents, ported from `packages/c...
+file	crates/openapi/src/bodies.rs	The request and response bodies of an operation.
+sym	crates/openapi/src/bodies.rs	EMPTY_BODY_SCHEMA_ID	constant	private		The schema of an input with no member of its own, which only proofs fill.
+sym	crates/openapi/src/bodies.rs	ENCODED_FIELD_KINDS	constant	private		The field kinds a form body writes with a style and explode.
+sym	crates/openapi/src/bodies.rs	FORM_MEDIA	constant	private		The media type of a form body.
+sym	crates/openapi/src/bodies.rs	InputTopLevel	enum	private		How the top level of an input with proofs reads its object schema.
+sym	crates/openapi/src/bodies.rs	JSON_MEDIA	constant	private		The media type of the JSON bodies an input declares.
+sym	crates/openapi/src/bodies.rs	MULTIPART_MEDIA	constant	private		The media type of a multipart body.
+sym	crates/openapi/src/bodies.rs	body_encoding	function	private	2	The `encoding` of a form or multipart body: styles of form lists and objects, media of files.
+sym	crates/openapi/src/bodies.rs	body_media	function	private		The media type an input is written with: the format's own when the input says plain JSON.
+sym	crates/openapi/src/bodies.rs	body_schema	function	private	2	The schema of a request body: the input's own, or the input and its proofs under `allOf`.
+sym	crates/openapi/src/bodies.rs	file_field_media	function	private	2	The media types the file property `field_name` of the input's schema accepts.
+sym	crates/openapi/src/bodies.rs	form_field_encoding	function	private	2	The `encoding` entry of a form field: its style and explode, for a list or an object.
+sym	crates/openapi/src/bodies.rs	input_object_property_type	function	private	2	
+sym	crates/openapi/src/bodies.rs	input_top_level	function	private	2	The top level of an input with proofs: the shared schema, or the object written in place.
+sym	crates/openapi/src/bodies.rs	proof_field	function	private	2	The field a proof writes in a form body, if it has a wire.
+sym	crates/openapi/src/bodies.rs	proofs_schema	function	private	2	The object schema of the body proofs, each sensitive and marked with where it derives from.
+sym	crates/openapi/src/bodies.rs	request_body	function	pub(crate)		The request body of an operation, or `None` for an operation without input.
+sym	crates/openapi/src/bodies.rs	write_unknown_keys	function	private	2	The `x-seampact-unknown-keys` of a body whose input ignores or keeps unknown keys.
+file	crates/openapi/src/body_slots.rs	What a body slot holds: the shape an operation answers, the resource, the url schema.
+sym	crates/openapi/src/body_slots.rs	ALWAYS_FILLED_META	constant	private		The meta fills that always write a value.
+sym	crates/openapi/src/body_slots.rs	COLLECTION_SLOT	constant	private		The slot that holds the resource type of the operation.
+sym	crates/openapi/src/body_slots.rs	EmittedShape	enum	pub(crate)		The response shapes a body is written as.
+sym	crates/openapi/src/body_slots.rs	EmittedShape.as_str	method	pub(crate)		The shape as the IR writes it.
+sym	crates/openapi/src/body_slots.rs	EmittedShape.of	method	pub(crate)	5	The shape of a response, or `None` for a shape the emitter does not write as a body.
+sym	crates/openapi/src/body_slots.rs	EmittedShape.payload_shape	method	pub(crate)		The shape of a payload wrapper, or `None` for a page, which has its own body.
+sym	crates/openapi/src/body_slots.rs	EmittedShape.success_of	method	pub(crate)		The success shape of a format that writes this response shape.
+sym	crates/openapi/src/body_slots.rs	META_SLOT	constant	private		The slot that holds the meta members of the body.
+sym	crates/openapi/src/body_slots.rs	PAYLOAD_SLOT	constant	pub(crate)		The slot of a body template that holds the payload.
+sym	crates/openapi/src/body_slots.rs	RESOURCE_SLOT	constant	private		The slot that holds the resource an item type names.
+sym	crates/openapi/src/body_slots.rs	add_meta_slot	function	pub(crate)		Sets the `$meta` slot: the format's meta members and the style's own, always present.
+sym	crates/openapi/src/body_slots.rs	constant_slot	function	pub(crate)	3	A slot that always holds the text `value`.
+sym	crates/openapi/src/body_slots.rs	resource_name	function	pub(crate)		The resource an item type names: its object schema's type name, else the schema id.
+sym	crates/openapi/src/body_slots.rs	success_slots	function	pub(crate)		The slots every success body template reads: status, path, self url, and the resource slots.
+sym	crates/openapi/src/body_slots.rs	url_schema	function	pub(crate)		The schema of a url: a `uri` when the api writes absolute urls, else a `uri-reference`.
+file	crates/openapi/src/documents.rs	The OpenAPI documents of one api.
+sym	crates/openapi/src/documents.rs	DocumentPlan	struct	private		One document to write: its name, and the surfaces and internal routes it keeps.
+sym	crates/openapi/src/documents.rs	EmitOutcome	enum	pub		The documents of an api, or the refusals that stop them.
+sym	crates/openapi/src/documents.rs	EmittedDocument	struct	pub		One document of an api.
+sym	crates/openapi/src/documents.rs	HTTP_OPERATION_KIND	constant	private		The declaration kind of an HTTP operation.
+sym	crates/openapi/src/documents.rs	METHOD_ORDER	constant	private		The methods of a path item, in the order its operations are written.
+sym	crates/openapi/src/documents.rs	OPENAPI_VERSION	constant	pub(crate)		The OpenAPI version every document declares.
+sym	crates/openapi/src/documents.rs	PlannedDocument	struct	pub(crate)		A planned document with the refusals met while writing it.
+sym	crates/openapi/src/documents.rs	Route	struct	pub(crate)	2	The path and method an entry answers.
+sym	crates/openapi/src/documents.rs	SelectedOperation	struct	private		An operation a document keeps, with its index in the IR.
+sym	crates/openapi/src/documents.rs	UNSUPPORTED_IR_FIX	constant	private		What to do about an IR this release does not read.
+sym	crates/openapi/src/documents.rs	api_extension_value	function	pub(crate)	2	The value of the `x-seampact-api` extension: kind, role and caller.
+sym	crates/openapi/src/documents.rs	api_version_text	function	private	2	The api version as the text `info.version` holds.
+sym	crates/openapi/src/documents.rs	build_document	function	private	2	One document: its info, tags, extensions, paths and components.
+sym	crates/openapi/src/documents.rs	build_planned_document	function	pub(crate)	2	One planned document and the refusals met while writing it.
+sym	crates/openapi/src/documents.rs	document_plans	function	private	2	The documents an api declares, or the one document of every surface when it declares none.
+sym	crates/openapi/src/documents.rs	drain_schema_components	function	private	2	Writes every component referenced, those they reference included, sorted by key.
+sym	crates/openapi/src/documents.rs	emit_documents	function	pub		The OpenAPI documents of an api, or the refusals that stop them.
+sym	crates/openapi/src/documents.rs	every_surface_selection	function	pub(crate)	2	The selection of every surface, internal routes included.
+sym	crates/openapi/src/documents.rs	info_object	function	private	2	The `info` object: title, version, summary and description.
+sym	crates/openapi/src/documents.rs	method_rank	function	private	2	The position of a method in a path item; a method no list names goes last.
+sym	crates/openapi/src/documents.rs	most_used_format	function	pub(crate)	2	The format most operations use, the first by UTF-16 order on a tie.
+sym	crates/openapi/src/documents.rs	operation_object	function	private	2	The object of one operation: its docs, parameters, bodies, responses, security and marks.
+sym	crates/openapi/src/documents.rs	paths_by_route	function	pub(crate)	2	Paths by UTF-16 order, each holding its operations by method rank.
+sym	crates/openapi/src/documents.rs	paths_object	function	private	2	The `paths` object of the selected operations.
+sym	crates/openapi/src/documents.rs	responses_object	function	private	2	The `responses` of an operation: success and error responses by status.
+sym	crates/openapi/src/documents.rs	selected_operations	function	private		The operations a selection keeps, with their index in the IR.
+sym	crates/openapi/src/documents.rs	servers_array	function	pub(crate)	2	The servers of the options as the `servers` array.
+sym	crates/openapi/src/documents.rs	tag_objects	function	private	2	The `tags` array: one `{ name }` per tag the selected operations use, by UTF-16 order.
+sym	crates/openapi/src/documents.rs	unsupported_ir_refusals	function	pub(crate)	2	The refusals of an IR this emitter's release does not support.
+file	crates/openapi/src/drift.rs	Where a committed OpenAPI document and the freshly emitted one first differ.
+sym	crates/openapi/src/drift.rs	DocumentDrift	struct	pub		The first line where two documents differ, with each side's text when it has that line.
+sym	crates/openapi/src/drift.rs	find_document_drift	function	pub		The first line where the committed and the emitted document differ, or `None` when equal.
+file	crates/openapi/src/emit_context.rs	What every mapping module of one document shares: the IR, the options, the refusals, and the components and security schemes the document...
+sym	crates/openapi/src/emit_context.rs	COMPONENT_SCHEMA_PREFIX	constant	pub(crate)		The prefix of a reference to a `components.schemas` entry.
+sym	crates/openapi/src/emit_context.rs	ComponentBuilder	typedef	pub(crate)		Writes a component once the operations are done.
+sym	crates/openapi/src/emit_context.rs	ComponentRequest	struct	pub(crate)		A component referenced and the function that writes it.
+sym	crates/openapi/src/emit_context.rs	EXTENSION_PREFIX	constant	pub(crate)		The prefix of every `x-seampact-*` extension.
+sym	crates/openapi/src/emit_context.rs	EmitContext	struct	pub(crate)	2	The state of one document being written.
+sym	crates/openapi/src/emit_context.rs	INCONSISTENT_CODE_PREFIX	constant	private		The prefix of the code of an inconsistent-IR refusal.
+sym	crates/openapi/src/emit_context.rs	SchemaVariant	enum	pub(crate)		A named schema as a document writes it: the shared component, or its strict `.input` twin.
+sym	crates/openapi/src/emit_context.rs	create_emit_context	function	pub(crate)		An empty context for one document of `ir`.
+sym	crates/openapi/src/emit_context.rs	extension_member	function	pub(crate)	2	The document member of an extension: `x-seampact-` and its name.
+sym	crates/openapi/src/emit_context.rs	fixture_ir	function	pub(crate)		An IR of the golden fixtures, for the tests of the modules that need a context.
+sym	crates/openapi/src/emit_context.rs	fixture_ir_edited	function	pub(crate)	2	The same IR with its JSON document edited first.
+sym	crates/openapi/src/emit_context.rs	is_extension_selected	function	pub(crate)	2	Whether a selection keeps the extension `name`.
+sym	crates/openapi/src/emit_context.rs	optional_reason	function	pub(crate)		A reason member that is not the whole meaning of its object, left out under `reasons: omit`.
+sym	crates/openapi/src/emit_context.rs	reason_value	function	pub(crate)		A reason as an extension writes it: the text, or `true` under `reasons: omit`, so the member keeps its meaning.
+sym	crates/openapi/src/emit_context.rs	reference_component	function	pub(crate)		The reference to a component, queuing it to be written the first time it is referenced.
+sym	crates/openapi/src/emit_context.rs	refuse_inconsistent	function	pub(crate)		Records the refusal of an IR that breaks a rule the compiler guarantees; the code gets the `openapi.` prefix.
+sym	crates/openapi/src/emit_context.rs	refuse_not_emitted	function	pub(crate)		Records the refusal of a form the emitter does not write yet.
+sym	crates/openapi/src/emit_context.rs	refuse_unknown	function	pub(crate)		Records the refusal of an open-enum value the emitter must act on and does not know.
+sym	crates/openapi/src/emit_context.rs	write_consumer_extensions	function	pub(crate)		Writes the consumer extension keys of an element as `x-<prefix>-<key>`.
+sym	crates/openapi/src/emit_context.rs	write_extension	function	pub(crate)		Writes the extension `name` into `target` when the options keep it.
+file	crates/openapi/src/emitter_options.rs	The emitter options of A40 (ADR 0011): which `x-seampact-*` extensions a document keeps, whether it keeps their reasons, whether request ...
+sym	crates/openapi/src/emitter_options.rs	ALL_EXTENSIONS	constant	private		The `extensions` value that keeps every extension.
+sym	crates/openapi/src/emitter_options.rs	EmitterOptions	struct	pub		The emitter options; the default is the TypeScript's `DEFAULT_EMITTER_OPTIONS`.
+sym	crates/openapi/src/emitter_options.rs	ExtensionName	enum	pub		The name of one `x-seampact-*` extension a document may keep.
+sym	crates/openapi/src/emitter_options.rs	ExtensionName.ALL	constant	pub		Every extension the emitter writes, in the TypeScript's `EXTENSION_NAMES` order.
+sym	crates/openapi/src/emitter_options.rs	ExtensionName.as_str	method	pub	3	The name without the `x-seampact-` prefix.
+sym	crates/openapi/src/emitter_options.rs	ExtensionName.from_text	method	pub		The extension a name designates, if it is one the emitter writes.
+sym	crates/openapi/src/emitter_options.rs	ExtensionName.schema_path	method	pub		The path of the extension's JSON Schema, relative to the package.
+sym	crates/openapi/src/emitter_options.rs	ExtensionSelection	enum	pub		Which extensions a document keeps.
+sym	crates/openapi/src/emitter_options.rs	INPUT_SCHEMAS_VALUES	constant	private		The values of the `inputSchemas` option, each with its text.
+sym	crates/openapi/src/emitter_options.rs	InputSchemasOption	enum	pub		Whether request bodies point at the shared schemas or at strict input schemas.
+sym	crates/openapi/src/emitter_options.rs	NO_EXTENSIONS	constant	private		The `extensions` value that keeps none.
+sym	crates/openapi/src/emitter_options.rs	OPTION_KEYS	constant	private		The members the options may hold.
+sym	crates/openapi/src/emitter_options.rs	ParsedEmitterOptions	enum	pub		The options read from a config, or the refusals that stop them.
+sym	crates/openapi/src/emitter_options.rs	REASONS_VALUES	constant	private		The values of the `reasons` option, each with its text.
+sym	crates/openapi/src/emitter_options.rs	ReasonsOption	enum	pub		Whether a document keeps the reasons of its extensions.
+sym	crates/openapi/src/emitter_options.rs	ServerOption	struct	pub		One entry of the `servers` a document lists.
+sym	crates/openapi/src/emitter_options.rs	has_other_member	function	private	2	
+sym	crates/openapi/src/emitter_options.rs	option_value_text	function	private	2	How a message names a refused value: a string quoted and bounded, any other value by its kind.
+sym	crates/openapi/src/emitter_options.rs	parse_choice	function	private	3	
+sym	crates/openapi/src/emitter_options.rs	parse_emitter_options	function	pub		Reads the raw `openapi` options of a config; absent options are the defaults.
+sym	crates/openapi/src/emitter_options.rs	parse_extensions	function	private	2	
+sym	crates/openapi/src/emitter_options.rs	parse_server	function	private	2	
+sym	crates/openapi/src/emitter_options.rs	parse_servers	function	private	2	
+sym	crates/openapi/src/emitter_options.rs	refused_with	function	private	3	
+file	crates/openapi/src/error.rs	The error of the OpenAPI emitter: a bug.
+sym	crates/openapi/src/error.rs	OpenApiError	enum	pub		What stops the OpenAPI emitter: a bug.
+file	crates/openapi/src/errors.rs	The error responses of an operation and the error code components they reference.
+sym	crates/openapi/src/errors.rs	CODE_SLOT	constant	private		The slot of an error body that holds the code.
+sym	crates/openapi/src/errors.rs	PARAMS_SLOT	constant	private		The slot of an error body that holds the code's params.
+sym	crates/openapi/src/errors.rs	RATE_LIMITED_STATUS	constant	private		The status that answers a rate limit, which carries the retry headers.
+sym	crates/openapi/src/errors.rs	StatusCodes	struct	pub(crate)		The errors of an operation that answer one status.
+sym	crates/openapi/src/errors.rs	StatusError	struct	pub(crate)	2	One error of a [`StatusCodes`] group.
+sym	crates/openapi/src/errors.rs	codes_by_status	function	private	2	The errors of an operation grouped by status, the statuses and the codes in order.
+sym	crates/openapi/src/errors.rs	error_code_component	function	private	4	The component of an error code in a format: the format's error body with the code's slots.
+sym	crates/openapi/src/errors.rs	error_code_formats_of	function	pub(crate)		The formats each error code is answered in by the given operations.
+sym	crates/openapi/src/errors.rs	error_code_schema	function	private		The schema of an error code in a format: the reference to its component, or the body written in place when the code is also answered in a...
+sym	crates/openapi/src/errors.rs	error_item	function	private		The item of an error list: its code and where it comes from.
+sym	crates/openapi/src/errors.rs	error_response	function	private	2	The response of one error status: a reference, or a `oneOf` the code discriminates.
+sym	crates/openapi/src/errors.rs	error_responses	function	pub(crate)		The error responses of an operation by status.
+sym	crates/openapi/src/errors.rs	retry_headers	function	private		The retry headers of a rate-limited status, one per error that names one.
+sym	crates/openapi/src/errors.rs	string_schema	function	private	6	The `{ "type": "string" }` schema.
+file	crates/openapi/src/examples.rs	The examples of an operation: the request examples and the success responses they belong to.
+sym	crates/openapi/src/examples.rs	ExampleSet	struct	pub(crate)		The examples of an operation, by the place they are written in.
+sym	crates/openapi/src/examples.rs	ResponseExample	struct	pub(crate)		An example that answers a success status.
+sym	crates/openapi/src/examples.rs	collect_examples	function	pub(crate)		Sorts the examples of an operation into request and response examples, refusing the rest.
+sym	crates/openapi/src/examples.rs	response_examples	function	pub(crate)		The examples of one response, rendered through the format's body template.
+file	crates/openapi/src/ir_text.rs	The IR's own text forms: origins, value sources and derivations as a document writes them.
+sym	crates/openapi/src/ir_text.rs	derived_from_value	function	pub(crate)		`{ derivation, from }`, the value of `x-seampact-derived-from`.
+sym	crates/openapi/src/ir_text.rs	origin_key	function	pub(crate)		An origin as the text `[<api>#]<layer>#<pointer>`.
+sym	crates/openapi/src/ir_text.rs	value_source_text	function	pub(crate)		A value source as the grammar writes it: `path.taskId`, `scope.channel`, `host`, `address/64`.
+file	crates/openapi/src/json_value.rs	The JSON values a document holds: optional members and numbers written as the TypeScript does.
+sym	crates/openapi/src/json_value.rs	copy_optional	function	pub(crate)		A copy of an IR value, so a document never shares a value with the IR.
+sym	crates/openapi/src/json_value.rs	integer_value	function	pub(crate)		The JSON number of an IR integer.
+sym	crates/openapi/src/json_value.rs	json_of	function	pub(crate)		A JSON value read from text, for the tests.
+sym	crates/openapi/src/json_value.rs	object_from_text	function	pub(crate)		A JSON object read from text, for the tests.
+sym	crates/openapi/src/json_value.rs	optional_integer	function	pub(crate)		The JSON number of an optional IR integer.
+sym	crates/openapi/src/json_value.rs	optional_text	function	pub(crate)		The JSON string of an optional text.
+sym	crates/openapi/src/json_value.rs	set_defined	function	pub(crate)		Sets `member` to `value` unless it is absent.
+file	crates/openapi/src/lib.rs	The emitter of OpenAPI documents, ported from `packages/core/openapi`.
+sym	crates/openapi/src/lib.rs	bodies	module	private		
+sym	crates/openapi/src/lib.rs	body_slots	module	private		
+sym	crates/openapi/src/lib.rs	documents	module	private	3	
+sym	crates/openapi/src/lib.rs	drift	module	private		
+sym	crates/openapi/src/lib.rs	emit_context	module	private		
+sym	crates/openapi/src/lib.rs	emitter_options	module	private		
+sym	crates/openapi/src/lib.rs	error	module	private		
+sym	crates/openapi/src/lib.rs	errors	module	private		
+sym	crates/openapi/src/lib.rs	examples	module	private		
+sym	crates/openapi/src/lib.rs	ir_text	module	private		
+sym	crates/openapi/src/lib.rs	json_value	module	private		
+sym	crates/openapi/src/lib.rs	merge_documents	module	private	2	
+sym	crates/openapi/src/lib.rs	merged_document	module	private		
+sym	crates/openapi/src/lib.rs	operation_marks	module	private		
+sym	crates/openapi/src/lib.rs	paging	module	private		
+sym	crates/openapi/src/lib.rs	parameters	module	private		
+sym	crates/openapi/src/lib.rs	prefix_document	module	private		
+sym	crates/openapi/src/lib.rs	record_slots	module	private		
+sym	crates/openapi/src/lib.rs	responses	module	private		
+sym	crates/openapi/src/lib.rs	rights	module	private		
+sym	crates/openapi/src/lib.rs	schemas	module	private		
+sym	crates/openapi/src/lib.rs	security	module	private		
+sym	crates/openapi/src/lib.rs	serialize	module	private		
+sym	crates/openapi/src/lib.rs	templates	module	private		
+file	crates/openapi/src/merge_documents.rs	A monorepo root's merged document (ADR 0004 section 12, ADR 0011): each api's document mapped under the merged document's options, its pr...
+sym	crates/openapi/src/merge_documents.rs	BuiltInput	enum	private	3	An input's document, or the refusals that stop it.
+sym	crates/openapi/src/merge_documents.rs	MergeInput	struct	pub		One api a merged document holds, as an app serves or documents it.
+sym	crates/openapi/src/merge_documents.rs	MergeOptions	struct	pub		The options of a merged document.
+sym	crates/openapi/src/merge_documents.rs	MergeOutcome	enum	pub		The merged document, or the refusals that stop it.
+sym	crates/openapi/src/merge_documents.rs	build_input_document	function	private	2	The document an input writes, prefixed when the api has a prefix.
+sym	crates/openapi/src/merge_documents.rs	input_selection	function	private		The selection an input names: every surface, or the `api.documents` entry it gives.
+sym	crates/openapi/src/merge_documents.rs	merge_documents	function	pub		The merged document of several apis, or the refusals that stop it.
+sym	crates/openapi/src/merge_documents.rs	prefix_refusals	function	private	2	The refusals of the prefixes: one for an api no input gives, one for a prefix that is no key.
+sym	crates/openapi/src/merge_documents.rs	refused	function	private	4	
+sym	crates/openapi/src/merge_documents.rs	unknown_document_refusal	function	private	2	
+file	crates/openapi/src/merged_document.rs	The api documents of a merged document written as one: an element two apis write identically is kept once, two different elements under o...
+sym	crates/openapi/src/merged_document.rs	ApiSource	struct	pub(crate)		One api's document, mapped and prefixed, with what `x-seampact-api` says of the api.
+sym	crates/openapi/src/merged_document.rs	AssembledDocument	struct	pub(crate)		The merged document and the refusals met while assembling it.
+sym	crates/openapi/src/merged_document.rs	Assembly	struct	private		What the placed elements of all apis make up, before the merged document is written.
+sym	crates/openapi/src/merged_document.rs	COMPONENTS_MEMBER	constant	private		The root member that holds the components.
+sym	crates/openapi/src/merged_document.rs	COMPONENT_SECTIONS	constant	private		The component sections a merged document holds.
+sym	crates/openapi/src/merged_document.rs	ClashKind	enum	private		What two elements of one name have in common, which words the refusal.
+sym	crates/openapi/src/merged_document.rs	PLAIN_ROOT_MEMBERS	constant	private		The root members an api document holds besides its consumer extensions, each merged below.
+sym	crates/openapi/src/merged_document.rs	Placed	struct	private		An element placed in the merged document, with the api it came from and how a refusal names it.
+sym	crates/openapi/src/merged_document.rs	Placed.as_ref	method	public		
+sym	crates/openapi/src/merged_document.rs	PlacedOperation	struct	private		A placed operation, with where it answers.
+sym	crates/openapi/src/merged_document.rs	PlacedOperation.as_ref	method	public	2	
+sym	crates/openapi/src/merged_document.rs	api_header	function	private	2	The `x-seampact-api` header of an api: its name, kind and role, its version and summary, and the consumer extensions of its document.
+sym	crates/openapi/src/merged_document.rs	assemble_merged_document	function	pub(crate)		The merged document of the sources, and the refusals met placing them.
+sym	crates/openapi/src/merged_document.rs	blank_path_parameters	function	private	2	A path template with its parameter names blanked: two paths of one shape are one path (OAS 3.1).
+sym	crates/openapi/src/merged_document.rs	clash_refusal	function	private	2	
+sym	crates/openapi/src/merged_document.rs	is_consumer_extension	function	private	3	
+sym	crates/openapi/src/merged_document.rs	is_merged_root_member	function	private	2	
+sym	crates/openapi/src/merged_document.rs	merged_document	function	private	2	
+sym	crates/openapi/src/merged_document.rs	merged_operation	function	private	2	
+sym	crates/openapi/src/merged_document.rs	merged_paths	function	private	2	
+sym	crates/openapi/src/merged_document.rs	merged_version	function	private	2	
+sym	crates/openapi/src/merged_document.rs	place	function	private	7	Keeps the first element of a key; a different second one is a refusal, and so is a route two apis both write.
+sym	crates/openapi/src/merged_document.rs	place_components	function	private	2	
+sym	crates/openapi/src/merged_document.rs	place_operations	function	private	2	
+sym	crates/openapi/src/merged_document.rs	place_source	function	private	2	
+sym	crates/openapi/src/merged_document.rs	sorted_entries	function	private	3	
+sym	crates/openapi/src/merged_document.rs	sorted_values	function	private	3	
+sym	crates/openapi/src/merged_document.rs	string_member	function	private	5	
+file	crates/openapi/src/operation_marks.rs	The `x-seampact-*` marks an operation carries: concurrency, idempotency, maturity and the rest.
+sym	crates/openapi/src/operation_marks.rs	write_degradable	function	private	2	Writes the paths and header an operation degrades under.
+sym	crates/openapi/src/operation_marks.rs	write_deprecation	function	private		Writes the deprecation of an operation: the dates, the successor and its link relation.
+sym	crates/openapi/src/operation_marks.rs	write_idempotency	function	private	2	Writes the idempotency of an operation: its header contract, or the reason it is exempt.
+sym	crates/openapi/src/operation_marks.rs	write_maturity	function	private	2	Writes the maturity level, its source and, unless reasons are omitted, its reason.
+sym	crates/openapi/src/operation_marks.rs	write_operation_marks	function	pub(crate)		Writes the marks of an operation: concurrency, idempotency, owner, limits, maturity and more.
+sym	crates/openapi/src/operation_marks.rs	write_unknown_query	function	private		Writes the mark of an ignored unknown query; a refused one is the default and has none.
+file	crates/openapi/src/paging.rs	The paging of an operation: the default limit its parameters carry.
+sym	crates/openapi/src/paging.rs	ITEMS_SLOT	constant	private		The slot of the records of a page.
+sym	crates/openapi/src/paging.rs	ITEM_SELF_SLOT	constant	private		The slot of the member URL of one record, inside `$each`.
+sym	crates/openapi/src/paging.rs	ITEM_SLOT	constant	private		The slot of one record, inside `$each` over the records.
+sym	crates/openapi/src/paging.rs	page_body_schema	function	pub(crate)		The schema of a page body: the style's own body, or the format's page shape, over the item schema.
+sym	crates/openapi/src/paging.rs	paging_limit_default	function	pub(crate)		The default limit of the operation when the parameter `name` in `place` is its limit role.
+sym	crates/openapi/src/paging.rs	paging_role_slots	function	private		The slots a paging style's response body reads, by role.
+sym	crates/openapi/src/paging.rs	value_source_place	function	private	2	The place a paging request role reads, as a value source place; `None` for an unknown one.
+sym	crates/openapi/src/paging.rs	write_paging	function	pub(crate)		The `x-seampact-paging` extension of an operation: its style, roles, limits and sort keys.
+file	crates/openapi/src/parameters.rs	The parameters of an operation.
+sym	crates/openapi/src/parameters.rs	BRACKETS_SUFFIX	constant	private		The suffix of the name of a bracketed list parameter.
+sym	crates/openapi/src/parameters.rs	ParameterPlace	enum	pub(crate)		Where a parameter travels.
+sym	crates/openapi/src/parameters.rs	ParameterPlace.as_str	method	pub(crate)		The place as the IR and OpenAPI write it.
+sym	crates/openapi/src/parameters.rs	SCHEME_DERIVATIONS	constant	private		The derivations that write a credential parameter, which the security schemes carry instead.
+sym	crates/openapi/src/parameters.rs	identity_header_semantic	function	private	2	The semantic of the identity header named `header_name`, compared without case.
+sym	crates/openapi/src/parameters.rs	operation_parameters	function	pub(crate)		The parameters of an operation: path, query, then header, those a security scheme writes left out.
+sym	crates/openapi/src/parameters.rs	parameter_object	function	private	2	The parameter object of one parameter: its place, schema, default and identity semantic.
+sym	crates/openapi/src/parameters.rs	written_by_security	function	private		Whether a parameter is a credential a security scheme writes.
+file	crates/openapi/src/prefix_document.rs	An api's prefix in a merged document: `<prefix>.` before each of its operation ids and component keys, with every reference to a componen...
+sym	crates/openapi/src/prefix_document.rs	RESTRICTED_TO_KEY_MEMBER	constant	private		The item member of the `restricted-to` extension that names a schema component key.
+sym	crates/openapi/src/prefix_document.rs	SchemaRenaming	struct	private		The schema keys of a document and the prefix they take.
+sym	crates/openapi/src/prefix_document.rs	is_restricted_to_member	function	private	2	
+sym	crates/openapi/src/prefix_document.rs	is_valid_prefix	function	pub(crate)		Whether a prefix is made of the characters of an OpenAPI component key.
+sym	crates/openapi/src/prefix_document.rs	keys_of_member	function	private	3	
+sym	crates/openapi/src/prefix_document.rs	prefix_document	function	pub(crate)		A copy of the document with `prefix` applied; the document itself is left as it is.
+sym	crates/openapi/src/prefix_document.rs	prefix_operation	function	private	2	
+sym	crates/openapi/src/prefix_document.rs	prefix_operations	function	private	2	
+sym	crates/openapi/src/prefix_document.rs	prefixed_components	function	private	2	
+sym	crates/openapi/src/prefix_document.rs	prefixed_discriminator	function	private	2	The discriminator with its mapping on the prefixed keys; a missing mapping is written from the `oneOf` branches that reference a schema.
+sym	crates/openapi/src/prefix_document.rs	prefixed_keys	function	private	2	
+sym	crates/openapi/src/prefix_document.rs	prefixed_reference	function	private		
+sym	crates/openapi/src/prefix_document.rs	prefixed_requirement	function	private	2	
+sym	crates/openapi/src/prefix_document.rs	prefixed_schema_key	function	private		
+sym	crates/openapi/src/prefix_document.rs	renamed_member	function	private	2	
+sym	crates/openapi/src/prefix_document.rs	with_mapping	function	private	3	
+sym	crates/openapi/src/prefix_document.rs	with_prefixed_key_member	function	private	2	
+sym	crates/openapi/src/prefix_document.rs	with_schema_references	function	private		A copy where each `$ref`, discriminator mapping and extension member naming a schema of the document names the prefixed key; any other st...
+sym	crates/openapi/src/prefix_document.rs	with_schema_references_in_object	function	private	3	
+file	crates/openapi/src/record_slots.rs	The record slots of a body template: `$id` and `$fields` of an item, `$itemId` and `$itemFields` of a page element.
+sym	crates/openapi/src/record_slots.rs	RecordSlotNames	enum	pub(crate)		Which slot names a record's id and fields take.
+sym	crates/openapi/src/record_slots.rs	RecordSlotNames.fields	method	private	2	The slot that holds the record without its id member.
+sym	crates/openapi/src/record_slots.rs	RecordSlotNames.id	method	private	4	The slot that holds the record's id.
+sym	crates/openapi/src/record_slots.rs	add_record_slots	function	pub(crate)		Adds the id and fields slots of `record` to `slots`.
+sym	crates/openapi/src/record_slots.rs	fields_schema	function	private	2	The record without its id member: the object schema with that property and its `required` entry left out.
+file	crates/openapi/src/responses.rs	The responses of an operation.
+sym	crates/openapi/src/responses.rs	CACHE_CONTROL_HEADER	constant	private		The `Cache-Control` header.
+sym	crates/openapi/src/responses.rs	NOT_MODIFIED_STATUS	constant	private		The status of a response that reuses the cached body.
+sym	crates/openapi/src/responses.rs	PayloadShape	enum	pub(crate)		The shapes whose payload is wrapped into a schema.
+sym	crates/openapi/src/responses.rs	REDIRECT_STATUS_LIMIT	constant	private		The first status that is no redirection.
+sym	crates/openapi/src/responses.rs	SUCCESS_STATUS_LIMIT	constant	private		The first status that is no success.
+sym	crates/openapi/src/responses.rs	attach_examples	function	private	2	Sets `examples` on the media object of `media`, when the content holds one.
+sym	crates/openapi/src/responses.rs	has_body	function	private	2	Whether the response object has a content object and the response names a media type.
+sym	crates/openapi/src/responses.rs	header_object	function	private	3	The header object of a response header: its description, schema and semantic.
+sym	crates/openapi/src/responses.rs	payload_schema_of	function	private		The schema of a response body of a shape, around the schema of its payload.
+sym	crates/openapi/src/responses.rs	response_body_schema	function	private	2	The schema of a response body, or `None` for an empty or redirect response.
+sym	crates/openapi/src/responses.rs	response_description	function	private		The description of a response: what its docs say, else a default by status.
+sym	crates/openapi/src/responses.rs	response_headers	function	private	2	The headers of a response: its own, the cache control, and the degraded-mode header.
+sym	crates/openapi/src/responses.rs	success_response	function	private		The response object of a success status.
+sym	crates/openapi/src/responses.rs	success_responses	function	pub(crate)		The success responses of an operation by status, their examples attached.
+file	crates/openapi/src/rights.rs	The rights an operation requires, as the extensions write them.
+sym	crates/openapi/src/rights.rs	field_right_items	function	private	2	The `restricted-to` items of the field rights of an operation.
+sym	crates/openapi/src/rights.rs	requirement_item	function	private	2	One requirement of an operation, or `None` for a kind the emitter does not know.
+sym	crates/openapi/src/rights.rs	scope_item	function	private	2	One scope an operation requires, with the consumer extensions of its declaration.
+sym	crates/openapi/src/rights.rs	source_value	function	private		The text of a value source, as a JSON string.
+sym	crates/openapi/src/rights.rs	write_operation_rights	function	pub(crate)		Writes the principal requirements, bindings, scopes, requirements, field rights and filter of an operation as extensions.
+file	crates/openapi/src/schemas.rs	The JSON Schemas of type uses and named schemas.
+sym	crates/openapi/src/schemas.rs	ANNOTATION_KEYWORDS	constant	private		The keywords that annotate a schema without asserting anything.
+sym	crates/openapi/src/schemas.rs	DECIMAL_FORMAT	constant	private		The `format` of an exact decimal.
+sym	crates/openapi/src/schemas.rs	DECIMAL_PATTERN	constant	private		The pattern of a decimal written as a string.
+sym	crates/openapi/src/schemas.rs	INPUT_COMPONENT_SUFFIX	constant	private		The suffix of the key of the strict input twin of a component.
+sym	crates/openapi/src/schemas.rs	INT64_FORMAT	constant	private		The `format` of a 64-bit integer.
+sym	crates/openapi/src/schemas.rs	INT64_PATTERN	constant	private		The pattern of an int64 written as a string.
+sym	crates/openapi/src/schemas.rs	MAX_SAFE_INTEGER	constant	private		The largest integer a JavaScript number holds exactly.
+sym	crates/openapi/src/schemas.rs	NULL_TYPE	constant	private		The `type` of the JSON `null`.
+sym	crates/openapi/src/schemas.rs	PASSWORD_FORMAT	constant	private		The `format` of a sensitive scalar.
+sym	crates/openapi/src/schemas.rs	SchemaMarks	struct	private		The members every named schema kind carries.
+sym	crates/openapi/src/schemas.rs	accepts_any_value	function	private		Whether a schema holds annotations and extensions only, so it already accepts any value.
+sym	crates/openapi/src/schemas.rs	array_schema	function	private		The schema of an array type use.
+sym	crates/openapi/src/schemas.rs	body_tagged_branch	function	private	2	A branch of a body-tagged union: the variant and its tag.
+sym	crates/openapi/src/schemas.rs	enum_component	function	private		The component of a declared enum: closed with `enum`, or open with the `enum` extension.
+sym	crates/openapi/src/schemas.rs	enum_use_schema	function	private	2	The reference to an enum component, closed to its narrowed values or, under strict input, to all its values.
+sym	crates/openapi/src/schemas.rs	exact_integer	function	private	2	`BigInt(text)`: the sign, then the digits without leading zeros.
+sym	crates/openapi/src/schemas.rs	file_schema	function	pub(crate)	2	The schema of a file: a string, with its media type when only one is allowed.
+sym	crates/openapi/src/schemas.rs	is_integer_literal	function	private		Whether the text is an integer literal: an optional minus and decimal digits.
+sym	crates/openapi/src/schemas.rs	is_open_enum	function	private		Whether an output enum is open and `declared` is used as an output.
+sym	crates/openapi/src/schemas.rs	is_safe_integer	function	private		Whether a number is an integer a JavaScript number holds exactly.
+sym	crates/openapi/src/schemas.rs	known_schema_component	function	private		The schema of a named schema, by its kind.
+sym	crates/openapi/src/schemas.rs	known_use_schema	function	private	2	The schema of a known type use, by its kind.
+sym	crates/openapi/src/schemas.rs	map_schema	function	private	2	The schema of a map: an object whose keys and values are typed.
+sym	crates/openapi/src/schemas.rs	mark_sensitive	function	pub(crate)	2	Marks a scalar schema `password`; refuses any other shape.
+sym	crates/openapi/src/schemas.rs	named_schema_component	function	pub(crate)	3	The component of a named schema, with its deprecation, examples and consumer extensions.
+sym	crates/openapi/src/schemas.rs	nullable_schema	function	pub(crate)	3	The schema widened to accept `null`.
+sym	crates/openapi/src/schemas.rs	number_literal	function	pub(crate)		The number a decimal literal denotes: the exact integer when a JavaScript number cannot hold it.
+sym	crates/openapi/src/schemas.rs	object_schema	function	pub(crate)	2	The schema of an object: its properties, the required ones, and a closed shape for input.
+sym	crates/openapi/src/schemas.rs	property_schema	function	pub(crate)		The schema of a property: its type, nullability, docs, default, examples and extensions.
+sym	crates/openapi/src/schemas.rs	ref_schema	function	private		The schema of a reference use: the named schema's component, or `{}` for one not declared.
+sym	crates/openapi/src/schemas.rs	reference_refuses_unknown_keys	function	private	2	
+sym	crates/openapi/src/schemas.rs	refuses_unknown_keys	function	pub(crate)		Whether a type use refuses the keys its schema does not name: a reference with no policy does.
+sym	crates/openapi/src/schemas.rs	scalar_schema	function	private	2	The schema of a scalar type use: its type and format, refinements and JSON content.
+sym	crates/openapi/src/schemas.rs	schema_marks	function	private	3	
+sym	crates/openapi/src/schemas.rs	schema_reference	function	pub(crate)		The `$ref` to a named schema, the strict twin when the schema is an input.
+sym	crates/openapi/src/schemas.rs	string_number_schema	function	private	3	The schema of a number written as a string: its pattern, its bounds as extensions.
+sym	crates/openapi/src/schemas.rs	text_array	function	private	4	The JSON strings of a list of texts.
+sym	crates/openapi/src/schemas.rs	type_use_marks	function	private	2	The docs, examples and nullability every known type use carries.
+sym	crates/openapi/src/schemas.rs	type_use_schema	function	pub(crate)	2	The schema of a type use, with its docs and examples, nullable when the use says so.
+sym	crates/openapi/src/schemas.rs	union_schema	function	private	2	The `oneOf` of a union, with its discriminator: the tag's property and mapping, or its header.
+sym	crates/openapi/src/schemas.rs	wire_value	function	pub(crate)	4	A value as the wire writes it: an int64 text is a number under the `number` wire.
+sym	crates/openapi/src/schemas.rs	write_docs	function	pub(crate)		Writes the `title` and `description` of docs.
+sym	crates/openapi/src/schemas.rs	write_length_refinements	function	private		Writes the length and pattern refinements.
+sym	crates/openapi/src/schemas.rs	write_numeric_refinements	function	private		Writes the numeric refinements.
+file	crates/openapi/src/security.rs	The security schemes an operation uses and the `components.securitySchemes` they become.
+sym	crates/openapi/src/security.rs	api_key_scheme	function	private	4	An `apiKey` scheme read from `place`.
+sym	crates/openapi/src/security.rs	bearer_scheme	function	private	2	The scheme object of a bearer scheme: OAuth 2, `OpenID` Connect, or plain HTTP bearer.
+sym	crates/openapi/src/security.rs	empty_scopes	function	private	3	
+sym	crates/openapi/src/security.rs	optional_read_schemes	function	private		The schemes an identity reads an optional request through, for a safe operation only.
+sym	crates/openapi/src/security.rs	requirements_of	function	private		The `security` requirement of each distinct scheme, a cookie's CSRF scheme alongside it.
+sym	crates/openapi/src/security.rs	scheme_key_value	function	private	3	The key a signature is verified with: its id, or where the request carries it.
+sym	crates/openapi/src/security.rs	security_scheme	function	private	2	The security scheme object of one declared scheme.
+sym	crates/openapi/src/security.rs	security_schemes_component	function	pub(crate)		The `components.securitySchemes` of the schemes the operations used, sorted by id.
+sym	crates/openapi/src/security.rs	signature_scheme	function	private	2	The `apiKey` scheme of a signature in a header, with its verification as an extension.
+sym	crates/openapi/src/security.rs	use_scheme	function	private		Records that an operation uses the scheme `scheme_id`, refusing one the IR does not declare.
+sym	crates/openapi/src/security.rs	write_csrf	function	private		Writes the mark of an operation exempt from the CSRF check.
+sym	crates/openapi/src/security.rs	write_operation_security	function	pub(crate)		Writes the `security` of an operation and its `x-seampact-access` mark.
+file	crates/openapi/src/serialize.rs	A document as the YAML text a file holds.
+sym	crates/openapi/src/serialize.rs	escaped_for_double_quotes	function	private	2	The body of a double-quoted scalar: the controls below U+0020 escaped, the rest written as is.
+sym	crates/openapi/src/serialize.rs	is_double_quoted_control	function	private	2	DEL and the C1 controls: the TypeScript `yaml` double-quotes a string holding one, where the Rust emitter writes it plain.
+sym	crates/openapi/src/serialize.rs	object_yaml	function	private	2	
+sym	crates/openapi/src/serialize.rs	serialize_document	function	pub(crate)		The YAML text of a document: LF line ends, a final newline, no alias for a repeated object.
+sym	crates/openapi/src/serialize.rs	string_yaml	function	private	2	
+file	crates/openapi/src/templates.rs	The templates of a wire format and the schemas of the slots they write.
+sym	crates/openapi/src/templates.rs	SlotPresence	enum	pub(crate)		Whether a slot always has a value, may have none, or never has one here.
+sym	crates/openapi/src/templates.rs	SlotSchemas	typedef	pub(crate)	2	The slots a template can read, by name.
+sym	crates/openapi/src/templates.rs	SlotValue	struct	pub(crate)		The schema of a slot, whether it is present, and for an array slot the slots inside `$each`.
+sym	crates/openapi/src/templates.rs	SlotValue.always	method	pub(crate)	3	A slot that always has `schema` as its value.
+sym	crates/openapi/src/templates.rs	SlotValue.maybe	method	pub(crate)		A slot that may have `schema` as its value.
+sym	crates/openapi/src/templates.rs	SlotValue.never_sent	method	pub(crate)		A slot with no value here.
+sym	crates/openapi/src/templates.rs	SlotValue.with_presence	method	private	4	
+sym	crates/openapi/src/templates.rs	array_template_schema	function	private	2	The schema of an array template: its items in order, each always written, since an item with no value would shift the others.
+sym	crates/openapi/src/templates.rs	constant_text	function	private	2	The text a template always writes, or `None` when a part is not a known constant.
+sym	crates/openapi/src/templates.rs	each_schema	function	private	2	The array schema of `$each`: the schema of `$as` over the elements of the array slot.
+sym	crates/openapi/src/templates.rs	is_in_plain_object	function	private		Whether `name` is a key of a fresh JavaScript object holding `properties`: its own members and the names `Object.prototype` carries.
+sym	crates/openapi/src/templates.rs	member_name_of	function	private	2	The text a member name writes: its own, or the constant of the slot that names it.
+sym	crates/openapi/src/templates.rs	members_writing_slot	function	pub(crate)		The names of the members of an object template that write `slot` whole.
+sym	crates/openapi/src/templates.rs	merge_object_schema	function	private	2	The object schema with the template's `merge` slot folded in under `allOf`.
+sym	crates/openapi/src/templates.rs	object_template_schema	function	private	2	The schema of an object template: its members, the `merge` slot folded in with `allOf`.
+sym	crates/openapi/src/templates.rs	render_object_template	function	private	2	The object an object template writes; a merging template and a slot-named member are refused.
+sym	crates/openapi/src/templates.rs	render_template	function	pub(crate)		The JSON a template writes with the slot values `values`, or `None` when a part is refused.
+sym	crates/openapi/src/templates.rs	slot_schema	function	private	2	The value a slot holds, refusing a member path and a slot the place does not offer.
+sym	crates/openapi/src/templates.rs	template_schema	function	pub(crate)		The schema of a template over the slots it reads, or `None` when a part is refused.
+sym	crates/openapi/src/templates.rs	text_template_schema	function	private	2	The schema of a text template: a constant when every part is one, else a string.

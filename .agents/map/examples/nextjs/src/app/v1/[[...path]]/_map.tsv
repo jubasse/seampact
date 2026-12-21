@@ -1,0 +1,4 @@
+dir	examples/nextjs/src/app/v1/[[...path]]		
+file	examples/nextjs/src/app/v1/[[...path]]/route.ts	
+sym	examples/nextjs/src/app/v1/[[...path]]/route.ts	handler	constant	private		
+sym	examples/nextjs/src/app/v1/[[...path]]/route.ts	runtime	constant	export		

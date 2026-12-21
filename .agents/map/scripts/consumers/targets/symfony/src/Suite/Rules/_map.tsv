@@ -1,0 +1,14 @@
+dir	scripts/consumers/targets/symfony/src/Suite/Rules		
+file	scripts/consumers/targets/symfony/src/Suite/Rules/EndAfterStart.php	
+sym	scripts/consumers/targets/symfony/src/Suite/Rules/EndAfterStart.php	EndAfterStart	class	public		The end of a window comes after its start; the class name gives the wire rule `app.endAfterStart`.
+sym	scripts/consumers/targets/symfony/src/Suite/Rules/EndAfterStart.php	EndAfterStart.getTargets	method	public		
+file	scripts/consumers/targets/symfony/src/Suite/Rules/EndAfterStartValidator.php	
+sym	scripts/consumers/targets/symfony/src/Suite/Rules/EndAfterStartValidator.php	EndAfterStartValidator	class	public		Checks the end of a window against its start, and records the call so the case sees the rule ran.
+sym	scripts/consumers/targets/symfony/src/Suite/Rules/EndAfterStartValidator.php	EndAfterStartValidator.validate	method	public		
+file	scripts/consumers/targets/symfony/src/Suite/Rules/ScheduleTaskBodyRules.php	
+sym	scripts/consumers/targets/symfony/src/Suite/Rules/ScheduleTaskBodyRules.php	ScheduleTaskBodyRules	class	public		The rules of the body of `scheduleTask`.
+sym	scripts/consumers/targets/symfony/src/Suite/Rules/ScheduleTaskBodyRules.php	ScheduleTaskBodyRules.constraints	method	public		
+sym	scripts/consumers/targets/symfony/src/Suite/Rules/ScheduleTaskBodyRules.php	ScheduleTaskBodyRules.operationId	method	public		
+sym	scripts/consumers/targets/symfony/src/Suite/Rules/ScheduleTaskBodyRules.php	ScheduleTaskBodyRules.part	method	public		
+sym	scripts/consumers/targets/symfony/src/Suite/Rules/ScheduleTaskBodyRules.php	ScheduleTaskBodyRules.unnamedNoteRule	method	private	2	A callback with no payload and no code is a built-in constraint with no name: the suite checks that it answers `app.invalid`.
+sym	scripts/consumers/targets/symfony/src/Suite/Rules/ScheduleTaskBodyRules.php	ScheduleTaskBodyRules.windowTooLong	method	private	2	It runs on the whole body, so its issue points at the root, and its payload names it.

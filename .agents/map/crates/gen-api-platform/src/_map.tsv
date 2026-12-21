@@ -1,0 +1,26 @@
+dir	crates/gen-api-platform/src		The `api-platform` target: the Symfony target's whole tre...
+sub	crates/gen-api-platform/src/convention	
+sub	crates/gen-api-platform/src/php	
+file	crates/gen-api-platform/src/convention.rs	What API Platform decides, as plain data: the switches of every operation, the names a resource and a processor take, the resource each e...
+sym	crates/gen-api-platform/src/convention.rs	operation_switches	module	private		
+sym	crates/gen-api-platform/src/convention.rs	resource_names	module	private		
+sym	crates/gen-api-platform/src/convention.rs	resource_plan	module	private		
+sym	crates/gen-api-platform/src/convention.rs	services	module	private		
+file	crates/gen-api-platform/src/lib.rs	The `api-platform` target: the Symfony target's whole tree for the api, with its boundary reading the operation marker from the route, an...
+sym	crates/gen-api-platform/src/lib.rs	convention	module	private	2	
+sym	crates/gen-api-platform/src/lib.rs	php	module	private	2	
+sym	crates/gen-api-platform/src/lib.rs	target	module	private	2	
+file	crates/gen-api-platform/src/php.rs	Everything the api-platform target prints, through the code model and the PHP family library: the resource of each endpoints interface, t...
+sym	crates/gen-api-platform/src/php.rs	bundle_services	module	private		
+sym	crates/gen-api-platform/src/php.rs	placement	module	private		
+sym	crates/gen-api-platform/src/php.rs	processor	module	private	2	
+sym	crates/gen-api-platform/src/php.rs	reply_decorator	module	private		
+sym	crates/gen-api-platform/src/php.rs	resource	module	private	2	
+sym	crates/gen-api-platform/src/php.rs	runtime	module	private		
+file	crates/gen-api-platform/src/target.rs	The `api-platform` target as the registry holds it: the Symfony framework row with its own id, package and runtime, over the Symfony plac...
+sym	crates/gen-api-platform/src/target.rs	API_PLATFORM	variable	pub		The API Platform target, the instance the registry holds.
+sym	crates/gen-api-platform/src/target.rs	API_PLATFORM_FLAVOUR	variable	private		The API Platform flavour of the Symfony placement: the boundary subscriber reads the operation marker from the route, the app's input rul...
+sym	crates/gen-api-platform/src/target.rs	API_PLATFORM_FRAMEWORK	variable	pub		The API Platform framework: its row and the metadata it sets.
+sym	crates/gen-api-platform/src/target.rs	API_PLATFORM_ROW	constant	private		
+sym	crates/gen-api-platform/src/target.rs	api_platform_files	function	private	2	The reply decorator, a resource per endpoints interface and a processor per operation.
+sym	crates/gen-api-platform/src/target.rs	generate_api_platform	function	private	2	

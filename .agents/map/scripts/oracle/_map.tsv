@@ -1,0 +1,533 @@
+dir	scripts/oracle		Expected outputs of every fixture and the differential ch...
+file	scripts/oracle/README.md	Expected outputs of every fixture and the differential checks of the Rust port: the oracle CLI (scripts/oracle).
+doc	scripts/oracle/README.md	##	Commands		oracle xtask
+doc	scripts/oracle/README.md	##	Fixtures and expected files		@seampact/compiler
+doc	scripts/oracle/README.md	##	Tool outputs		bundle bundle-fetch cli-config diff-table editor-schemas generate
+doc	scripts/oracle/README.md	###	Cases		bundle bundle-fetch cli-config diff-table editor-schemas
+doc	scripts/oracle/README.md	###	Expected files		bundle-fetch cli-config editor-schemas generate
+doc	scripts/oracle/README.md	##	Generate and check cases		codegen-ts format gen-probe generate
+doc	scripts/oracle/README.md	##	Family cases		cli-config codegen-zod generate oracle
+doc	scripts/oracle/README.md	##	Native cases		generate
+doc	scripts/oracle/README.md	##	Intended differences		format
+doc	scripts/oracle/README.md	##	Rules without a fixture		
+file	scripts/oracle/call-recording.ts	
+sym	scripts/oracle/call-recording.ts	FileState	interface	export		
+sym	scripts/oracle/call-recording.ts	ORIGINAL_SUFFIX	constant	private		
+sym	scripts/oracle/call-recording.ts	PACKAGES_DIRECTORY	constant	private		
+sym	scripts/oracle/call-recording.ts	RECORDED_FUNCTIONS	constant	export		
+sym	scripts/oracle/call-recording.ts	RecordedCall	interface	export		
+sym	scripts/oracle/call-recording.ts	RecordedFunction	interface	private		
+sym	scripts/oracle/call-recording.ts	RecordedUnit	alias	export		
+sym	scripts/oracle/call-recording.ts	Session	interface	private		
+sym	scripts/oracle/call-recording.ts	TARBALL_SUFFIX	constant	private		
+sym	scripts/oracle/call-recording.ts	WRAP_NAME	constant	private		
+sym	scripts/oracle/call-recording.ts	argsOf	function	private		The reader a `compileWorkspaceWithImports` call holds is a closure: its root is the call's `fetch.baseDirectory`.
+sym	scripts/oracle/call-recording.ts	fileStateOf	function	export		
+sym	scripts/oracle/call-recording.ts	fileStateOfPath	function	private		
+sym	scripts/oracle/call-recording.ts	installCallRecording	function	export		Installs the load hook; call it before the compiler's modules are imported.
+sym	scripts/oracle/call-recording.ts	installed	variable	private		
+sym	scripts/oracle/call-recording.ts	isRecord	constant	private		
+sym	scripts/oracle/call-recording.ts	jsonCopy	function	private		A Map is written as an object and a Set as an array, in insertion order; any other value as `JSON.stringify` writes it.
+sym	scripts/oracle/call-recording.ts	recordCalls	function	export		Runs `run` and returns the recorded calls, with the files each one wrote under `root`; the paths of `skip` (links into the repository) ar...
+sym	scripts/oracle/call-recording.ts	session	variable	private		
+sym	scripts/oracle/call-recording.ts	settle	function	private		
+sym	scripts/oracle/call-recording.ts	snapshotTree	function	export		Every file below `root` as `/`-separated relative paths, `skip` names left out.
+sym	scripts/oracle/call-recording.ts	sourceWithWrappers	function	private		
+sym	scripts/oracle/call-recording.ts	textDecoder	constant	private		
+sym	scripts/oracle/call-recording.ts	wrapperFor	function	private		
+sym	scripts/oracle/call-recording.ts	writtenBetween	function	export		The files of `after` that are new or changed against `before`.
+file	scripts/oracle/cli-steps.ts	
+sym	scripts/oracle/cli-steps.ts	CliStep	alias	export		
+sym	scripts/oracle/cli-steps.ts	CommandStep	interface	export		
+sym	scripts/oracle/cli-steps.ts	RemoveStep	interface	export		
+sym	scripts/oracle/cli-steps.ts	WriteStep	interface	export		
+sym	scripts/oracle/cli-steps.ts	applyTreeStep	function	export		Runs a `write` or `remove` step on `root`.
+sym	scripts/oracle/cli-steps.ts	cliStepsProblems	function	export		The problems of a `steps` member, empty when it is valid.
+sym	scripts/oracle/cli-steps.ts	isCommandStep	constant	export		
+sym	scripts/oracle/cli-steps.ts	isRecord	constant	private		
+sym	scripts/oracle/cli-steps.ts	isStringList	constant	private		
+sym	scripts/oracle/cli-steps.ts	pathInside	function	private		
+sym	scripts/oracle/cli-steps.ts	stepCwd	constant	export		
+sym	scripts/oracle/cli-steps.ts	stepProblems	function	private		
+file	scripts/oracle/cli.ts	
+sym	scripts/oracle/cli.ts	EXIT_FAILED	constant	private		
+sym	scripts/oracle/cli.ts	EXIT_OK	constant	private		
+sym	scripts/oracle/cli.ts	EXIT_USAGE	constant	private		
+sym	scripts/oracle/cli.ts	NODE_FLAGS	constant	private		The compiler's sources need `--experimental-transform-types` and the `.js` to `.ts` resolve hook.
+sym	scripts/oracle/cli.ts	USAGE	constant	private		
+sym	scripts/oracle/cli.ts	command	constant	private	7	
+sym	scripts/oracle/cli.ts	glob	constant	private	11	
+sym	scripts/oracle/cli.ts	relaunchWithCompilerFlags	function	private		
+sym	scripts/oracle/cli.ts	run	function	private		
+file	scripts/oracle/commands.ts	
+sym	scripts/oracle/commands.ts	CheckResult	interface	export		
+sym	scripts/oracle/commands.ts	CoverageResult	interface	export		
+sym	scripts/oracle/commands.ts	DIFF_TABLE_CASE	constant	private		
+sym	scripts/oracle/commands.ts	DIFF_TABLE_PATH	constant	private		
+sym	scripts/oracle/commands.ts	EMITTED_RULE	constant	private		
+sym	scripts/oracle/commands.ts	JSON_INDENT	constant	private		
+sym	scripts/oracle/commands.ts	RULE_COVERAGE_FILE	constant	export		
+sym	scripts/oracle/commands.ts	RuleCoverage	interface	export		
+sym	scripts/oracle/commands.ts	checkFixtures	function	export		Runs the selected targets and compares them with their expected outputs; a whole run also checks the tree.
+sym	scripts/oracle/commands.ts	checkReport	function	export		
+sym	scripts/oracle/commands.ts	coverageCommand	function	export		Writes `rule-coverage.json`, lists the uncovered rule ids and fails on an emitted id no source declares.
+sym	scripts/oracle/commands.ts	diffTableMismatch	function	private		
+sym	scripts/oracle/commands.ts	discoveredTargets	function	private		Every target not excluded, a fixture the oracle cannot compile alone leaving only its tool case, if any.
+sym	scripts/oracle/commands.ts	ruleCoverage	function	export		The fixtures whose expected diagnostics hold each declared rule id, and the emitted ids no source declares.
+sym	scripts/oracle/commands.ts	selectedTargets	function	export		The targets a command works on: discovered, not excluded, matching the glob.
+sym	scripts/oracle/commands.ts	selectsAnything	constant	export		Whether the glob selects anything: a target or the global case.
+sym	scripts/oracle/commands.ts	selectsDiffTable	constant	export		Whether the glob selects the global `diff-table.json` case.
+sym	scripts/oracle/commands.ts	treeProblems	function	private		
+sym	scripts/oracle/commands.ts	writeCommand	function	export		Runs the selected targets and writes their expected outputs.
+file	scripts/oracle/compare.ts	
+sym	scripts/oracle/compare.ts	CONTEXT_LINES	constant	private		
+sym	scripts/oracle/compare.ts	Mismatch	interface	export		
+sym	scripts/oracle/compare.ts	contextAround	function	private		
+sym	scripts/oracle/compare.ts	escapePointerSegment	constant	private		
+sym	scripts/oracle/compare.ts	firstDifferingObjectPointer	function	private	2	
+sym	scripts/oracle/compare.ts	firstDifferingPointer	function	export		The pointer of the first value, in document order, where two JSON values differ; undefined when equal.
+sym	scripts/oracle/compare.ts	firstMismatch	function	export		The first mismatch in file name order, or undefined when the two sets of files are the same bytes.
+sym	scripts/oracle/compare.ts	isObject	constant	private		
+sym	scripts/oracle/compare.ts	printMismatch	function	export		
+sym	scripts/oracle/compare.ts	textMismatch	function	private		
+file	scripts/oracle/compiler.ts	
+sym	scripts/oracle/compiler.ts	DeltaModule	interface	private		
+sym	scripts/oracle/compiler.ts	DeltaModule.draftFixtureDelta	method	public		
+sym	scripts/oracle/compiler.ts	HalfDelta	interface	export		The delta one half wrote to the draft of an api, in the `draft-fixture.ts` convention.
+sym	scripts/oracle/compiler.ts	JsonValue	alias	export		
+sym	scripts/oracle/compiler.ts	OracleApiResult	interface	export		
+sym	scripts/oracle/compiler.ts	OracleCompilation	interface	export		
+sym	scripts/oracle/compiler.ts	OracleCompiler	interface	export		
+sym	scripts/oracle/compiler.ts	OracleCompiler.compile	method	public		
+sym	scripts/oracle/compiler.ts	OracleDiagnostic	alias	export		One diagnostic as the compiler returns it; the oracle writes it whole, so no member is named here.
+sym	scripts/oracle/compiler.ts	Part	interface	private		
+sym	scripts/oracle/compiler.ts	Part.run	method	public	3	
+sym	scripts/oracle/compiler.ts	PipelineModule	interface	private		
+sym	scripts/oracle/compiler.ts	PipelineModule.compileWorkspace	method	public		
+sym	scripts/oracle/compiler.ts	PipelineModule.diagnosticSort	method	public		
+sym	scripts/oracle/compiler.ts	PipelineModule.finalizeSerializeJson	method	public		
+sym	scripts/oracle/compiler.ts	PipelineModule.loadFsReader	method	public		
+sym	scripts/oracle/compiler.ts	PipelineModule.pipelineCopy	method	public		
+sym	scripts/oracle/compiler.ts	PipelineModule.pipelineDefaultParts	method	public		
+sym	scripts/oracle/compiler.ts	Recording	interface	private		
+sym	scripts/oracle/compiler.ts	SCHEMA_SERVICE_METHODS	constant	private		
+sym	scripts/oracle/compiler.ts	SOURCES	constant	private		
+sym	scripts/oracle/compiler.ts	SchemaCall	interface	export		One question the later halves asked the schema service of an api, with its answer (absent: it answered undefined).
+sym	scripts/oracle/compiler.ts	SchemaCalls	interface	export		
+sym	scripts/oracle/compiler.ts	apiNameOf	function	private		The name of the api a half ran for: `context.raw.name`.
+sym	scripts/oracle/compiler.ts	contextKeepingReports	function	private		The context of a half whose `report` also keeps what the half reported.
+sym	scripts/oracle/compiler.ts	hasFunctions	constant	private		
+sym	scripts/oracle/compiler.ts	isDeltaModule	constant	private		
+sym	scripts/oracle/compiler.ts	isObject	constant	private		
+sym	scripts/oracle/compiler.ts	isPipelineModule	function	private		
+sym	scripts/oracle/compiler.ts	loadOracleCompiler	function	export		The compiler, loaded once.
+sym	scripts/oracle/compiler.ts	locationsOf	function	private		
+sym	scripts/oracle/compiler.ts	loggingSchemaService	function	private		The schema service, answering as `service` does and logging each distinct call.
+sym	scripts/oracle/compiler.ts	oracleCompiler	function	private		
+sym	scripts/oracle/compiler.ts	recordingPasses	function	private		
+sym	scripts/oracle/compiler.ts	refuseWorkspaceImports	function	private		`compileWorkspace` does not resolve workspace imports as the CLI does, so such a fixture is named in `excluded.json`.
+file	scripts/oracle/differences.ts	
+sym	scripts/oracle/differences.ts	DIFFERENCES_FILE	constant	export		
+sym	scripts/oracle/differences.ts	Difference	interface	export		
+sym	scripts/oracle/differences.ts	DifferenceChange	alias	export		
+sym	scripts/oracle/differences.ts	DifferenceOutput	alias	export		
+sym	scripts/oracle/differences.ts	Differences	interface	export		
+sym	scripts/oracle/differences.ts	SCHEMA_FILE	constant	private		
+sym	scripts/oracle/differences.ts	anchorProblem	function	private		
+sym	scripts/oracle/differences.ts	differencesProblems	function	export		The problems of a parsed differences file: schema, duplicate ids, decision docs.
+sym	scripts/oracle/differences.ts	hasAnchor	function	private		
+sym	scripts/oracle/differences.ts	headingAnchor	constant	private		The anchor a Markdown heading gets: lower case, punctuation dropped, spaces to hyphens.
+sym	scripts/oracle/differences.ts	isDifferences	constant	private		Only asked of a document the schema accepted.
+sym	scripts/oracle/differences.ts	isObject	constant	private		
+sym	scripts/oracle/differences.ts	narrowedIntegers	function	private		The YAML reader gives every integer as a bigint; only an integer beyond 2^53 stays one.
+sym	scripts/oracle/differences.ts	readDifferences	function	export		Reads and validates a differences file; throws with every problem when it is invalid.
+sym	scripts/oracle/differences.ts	schemaProblems	function	private		
+sym	scripts/oracle/differences.ts	validationCopy	function	private		Validation does not depend on the size of an integer, so a bigint is checked as the number it rounds to.
+file	scripts/oracle/differential.ts	
+sym	scripts/oracle/differential.ts	CACHE_DIRECTORY	constant	private		
+sym	scripts/oracle/differential.ts	CONFIG_FILE	constant	private		
+sym	scripts/oracle/differential.ts	DEFAULT_RUST_BINARY	constant	private		
+sym	scripts/oracle/differential.ts	DifferentialInput	interface	export		
+sym	scripts/oracle/differential.ts	DifferentialOutcome	alias	export		
+sym	scripts/oracle/differential.ts	EXIT_DIFFERENT	constant	private		
+sym	scripts/oracle/differential.ts	EXIT_NOT_BUILT	constant	private		
+sym	scripts/oracle/differential.ts	EXIT_OK	constant	private		
+sym	scripts/oracle/differential.ts	EXIT_USAGE	constant	private		
+sym	scripts/oracle/differential.ts	FIRST_PARTY_STRING	constant	private		
+sym	scripts/oracle/differential.ts	FIXED_TODAY	constant	private		
+sym	scripts/oracle/differential.ts	INSTALLED_PACKAGES	constant	private		
+sym	scripts/oracle/differential.ts	MANIFEST_FILE	constant	private		
+sym	scripts/oracle/differential.ts	NOT_BUILT_CODE	constant	private		
+sym	scripts/oracle/differential.ts	PACKAGE_NAME	constant	private		
+sym	scripts/oracle/differential.ts	REPOSITORY_ROOT	constant	private		
+sym	scripts/oracle/differential.ts	ROOT_TOKEN	constant	private		
+sym	scripts/oracle/differential.ts	SideRun	interface	private		What one side of the run gave.
+sym	scripts/oracle/differential.ts	YAML_EXTENSIONS	constant	private		
+sym	scripts/oracle/differential.ts	answersNotBuilt	constant	private		
+sym	scripts/oracle/differential.ts	configFilesBelow	function	private		
+sym	scripts/oracle/differential.ts	differences	function	private	2	
+sym	scripts/oracle/differential.ts	differential	function	export	4	Runs `argv` on a clean copy of the project with each CLI and compares what they gave.
+sym	scripts/oracle/differential.ts	fileDifference	function	private		
+sym	scripts/oracle/differential.ts	generatedDirectories	function	private		A file under a directory that holds a written manifest is generated output.
+sym	scripts/oracle/differential.ts	isGenerated	constant	private		
+sym	scripts/oracle/differential.ts	main	function	private		
+sym	scripts/oracle/differential.ts	manifestOf	function	private		
+sym	scripts/oracle/differential.ts	projectCopy	function	private		
+sym	scripts/oracle/differential.ts	rewriteConfigs	function	private		
+sym	scripts/oracle/differential.ts	rustRun	function	private		
+sym	scripts/oracle/differential.ts	shortIdsOf	constant	private		
+sym	scripts/oracle/differential.ts	typeScriptRun	function	private		
+sym	scripts/oracle/differential.ts	withShortIds	constant	export		The text of a config with each exact 1.x first-party string written as its short id, as the oracle harness does.
+sym	scripts/oracle/differential.ts	withoutRoot	constant	private		
+file	scripts/oracle/expected-text.ts	The expected files of one case, keyed by their path under `fixtures/expected/<case path>/`, and the JSON text the oracle writes them with.
+sym	scripts/oracle/expected-text.ts	ExpectedFiles	alias	export		
+sym	scripts/oracle/expected-text.ts	JSON_INDENT	constant	private		
+sym	scripts/oracle/expected-text.ts	jsonText	constant	export		
+file	scripts/oracle/expected.ts	
+sym	scripts/oracle/expected.ts	GLOBAL_EXPECTED_FILES	constant	private		
+sym	scripts/oracle/expected.ts	NATIVE_TREES_PREFIX	constant	private		The trees the 1.x native runtimes wrote (`native-record.ts`), the TypeScript side of the native cases: no target owns them.
+sym	scripts/oracle/expected.ts	OWN_ENTRIES	constant	private		
+sym	scripts/oracle/expected.ts	OracleContext	interface	export		
+sym	scripts/oracle/expected.ts	diagnosticsText	function	private		
+sym	scripts/oracle/expected.ts	expectedDirectoryOf	constant	export		
+sym	scripts/oracle/expected.ts	expectedFilePaths	function	private		
+sym	scripts/oracle/expected.ts	expectedFilesOf	function	export		The expected files of one target.
+sym	scripts/oracle/expected.ts	filesBelow	function	private		
+sym	scripts/oracle/expected.ts	fixtureFiles	function	private		
+sym	scripts/oracle/expected.ts	halveFiles	function	private		
+sym	scripts/oracle/expected.ts	loadOracleContext	function	export		
+sym	scripts/oracle/expected.ts	readExpectedFiles	function	export		The expected files on disk, empty when the fixture has none.
+sym	scripts/oracle/expected.ts	unclaimedExpectedDirectories	function	export		The directories under `fixtures/expected/` holding an expected file that no target claims: a file is claimed when the directory above its...
+sym	scripts/oracle/expected.ts	writeExpectedFiles	function	export		Replaces a fixture's expected files; its own files only, never a nested fixture's tree.
+file	scripts/oracle/family-cases.ts	
+sym	scripts/oracle/family-cases.ts	CASES_ROOT	constant	export		
+sym	scripts/oracle/family-cases.ts	CONFIG_FILE	constant	export		
+sym	scripts/oracle/family-cases.ts	CONTRACT_DIRECTORY	constant	export		
+sym	scripts/oracle/family-cases.ts	DEFAULT_REFERENCE_API	constant	private		
+sym	scripts/oracle/family-cases.ts	EXPECTED_CASES_ROOT	constant	export		
+sym	scripts/oracle/family-cases.ts	EntrySpec	interface	private		
+sym	scripts/oracle/family-cases.ts	FAMILY_TARGETS	constant	private		The 16 TypeScript targets of ADR 0031 "Target ids"; the native generators have their own cases.
+sym	scripts/oracle/family-cases.ts	FETCH_QUERY	constant	private		
+sym	scripts/oracle/family-cases.ts	FRONT_SWITCH_CASES	constant	private		
+sym	scripts/oracle/family-cases.ts	FamilyCase	interface	private		
+sym	scripts/oracle/family-cases.ts	FamilyTarget	interface	private		
+sym	scripts/oracle/family-cases.ts	GENERATE_AND_CHECK	constant	export		
+sym	scripts/oracle/family-cases.ts	JSON_INDENT	constant	export		
+sym	scripts/oracle/family-cases.ts	LINKED_PROVIDERS	constant	private		The providers a case links, as a real app does: the TypeScript types, the zod validators, the fetch client.
+sym	scripts/oracle/family-cases.ts	NODE_SERVER_CASES	constant	private		
+sym	scripts/oracle/family-cases.ts	OPTION_CASE_API	constant	export		
+sym	scripts/oracle/family-cases.ts	OUTPUT_DIRECTORY	constant	private		
+sym	scripts/oracle/family-cases.ts	OptionCase	interface	export		One value of an enumerated option, as the family cases run it.
+sym	scripts/oracle/family-cases.ts	Options	alias	export		
+sym	scripts/oracle/family-cases.ts	PROVIDER_ORDER	constant	private		
+sym	scripts/oracle/family-cases.ts	ProviderKind	alias	private		What a target provides to the targets that read it, which is also the id of its entry.
+sym	scripts/oracle/family-cases.ts	REFERENCE_ROOT	constant	private		
+sym	scripts/oracle/family-cases.ts	REFERENCE_WORKSPACE_FILE	constant	private		
+sym	scripts/oracle/family-cases.ts	REFUSAL_CONTRACTS	constant	private		
+sym	scripts/oracle/family-cases.ts	RELAYED_APIS	constant	private		The apis a reference api relays, which its workspace holds too (`relays: tasks.getTask`).
+sym	scripts/oracle/family-cases.ts	RULES_CASES	constant	private		
+sym	scripts/oracle/family-cases.ts	ReferenceApi	interface	export		
+sym	scripts/oracle/family-cases.ts	RefusalContract	interface	private		A contract the refusal cases run every target on: it compiles, and a target refuses forms of it.
+sym	scripts/oracle/family-cases.ts	SERVER_RUNTIME_PACKAGE	constant	private		
+sym	scripts/oracle/family-cases.ts	SHARED_DIRECTORY	constant	private		
+sym	scripts/oracle/family-cases.ts	STUB_VERSION_SUFFIX	constant	private		
+sym	scripts/oracle/family-cases.ts	TANSTACK	constant	private		
+sym	scripts/oracle/family-cases.ts	TARGETS_ROOT	constant	private		
+sym	scripts/oracle/family-cases.ts	allCases	function	private		
+sym	scripts/oracle/family-cases.ts	configText	function	private		
+sym	scripts/oracle/family-cases.ts	entriesOf	function	private		
+sym	scripts/oracle/family-cases.ts	familyDirectories	constant	private		
+sym	scripts/oracle/family-cases.ts	generatorVersionOf	function	private		
+sym	scripts/oracle/family-cases.ts	installedPackagesOf	function	private		The framework and library packages the compatibility check reads from `node_modules`, at the first tested major.
+sym	scripts/oracle/family-cases.ts	kebabCase	constant	private		
+sym	scripts/oracle/family-cases.ts	optionCase	constant	export		
+sym	scripts/oracle/family-cases.ts	packageOf	constant	private		
+sym	scripts/oracle/family-cases.ts	referenceApis	function	export		
+sym	scripts/oracle/family-cases.ts	referenceContract	function	export		
+sym	scripts/oracle/family-cases.ts	writeCase	function	private		
+sym	scripts/oracle/family-cases.ts	writeFamilyCases	function	export		Replaces every family case with the table's, and drops the recorded outputs of a case no longer written.
+sym	scripts/oracle/family-cases.ts	writeServerRuntimeStub	function	private		What the generate-time check reads of the installed runtime: its version module, at the generator's version.
+file	scripts/oracle/first-party-targets.ts	
+sym	scripts/oracle/first-party-targets.ts	FAMILY_CASE_PREFIX	constant	export		The directory-name prefix of a family case (`fixtures/cli/family-<id>-<variant>`).
+sym	scripts/oracle/first-party-targets.ts	PACKAGE_DIRECTORY_PREFIX	constant	private		
+sym	scripts/oracle/first-party-targets.ts	PACKAGE_SCOPE	constant	private		
+sym	scripts/oracle/first-party-targets.ts	TARGETS_ROOT	constant	private		
+sym	scripts/oracle/first-party-targets.ts	isFamilyCase	constant	export		
+sym	scripts/oracle/first-party-targets.ts	linkFirstPartyTargets	function	export		Links each first-party target into `<root>/node_modules/@seampact/<directory>`, leaving a package the case's tree already holds alone, an...
+sym	scripts/oracle/first-party-targets.ts	targetDirectories	function	private		
+file	scripts/oracle/fixtures.ts	
+sym	scripts/oracle/fixtures.ts	CLI_CASE_FILE	constant	private		
+sym	scripts/oracle/fixtures.ts	CONVERTED_PREFIX	constant	private		
+sym	scripts/oracle/fixtures.ts	ENTRY_FILES	constant	private		
+sym	scripts/oracle/fixtures.ts	EXCLUDED_FILE	constant	private		
+sym	scripts/oracle/fixtures.ts	EXPECTED_ROOT	constant	export		
+sym	scripts/oracle/fixtures.ts	ExcludedFixtures	interface	export		`excluded.json`: fixtures the oracle cannot compile standalone, and fixtures whose halves it skips.
+sym	scripts/oracle/fixtures.ts	FIXTURES_ROOT	constant	export		
+sym	scripts/oracle/fixtures.ts	OWN_EXPECTED_NAMES	constant	export		The names under a case's expected directory that hold its own files: a nested fixture there would collide.
+sym	scripts/oracle/fixtures.ts	OracleFixture	interface	export		
+sym	scripts/oracle/fixtures.ts	REPO_ROOT	constant	export		
+sym	scripts/oracle/fixtures.ts	TOOL_UNIT_DIRECTORIES	constant	export		The tool outputs written under a case's expected directory, one directory per unit.
+sym	scripts/oracle/fixtures.ts	byCodeUnits	constant	private		UTF-16 code unit order, as the compiler sorts.
+sym	scripts/oracle/fixtures.ts	discoverFixtures	function	export		Every directory under `fixtures/` holding a `workspace.yaml` or an `api.yaml`, sorted, `expected/` left out.
+sym	scripts/oracle/fixtures.ts	entryFileOf	function	export		`workspace.yaml` when the directory has one, else `api.yaml`, else undefined.
+sym	scripts/oracle/fixtures.ts	escapeRegExp	constant	private		
+sym	scripts/oracle/fixtures.ts	fixtureMatcher	function	export		A fixture glob: `**` matches any path, `*` one segment, `?` one character; no glob matches by prefix too.
+sym	scripts/oracle/fixtures.ts	readExcluded	function	export		
+sym	scripts/oracle/fixtures.ts	refuseCollidingNames	function	private		
+sym	scripts/oracle/fixtures.ts	walk	function	private		
+file	scripts/oracle/generated-tokens.ts	The token streams generated files are compared as, whitespace aside: a comment, a string or a template literal is one token, a word one t...
+sym	scripts/oracle/generated-tokens.ts	HEADER_PATTERN	constant	private		
+sym	scripts/oracle/generated-tokens.ts	RUST_HEADER_SHORT_ID	constant	private		
+sym	scripts/oracle/generated-tokens.ts	TOKEN_COMPARED_EXTENSIONS	constant	private		
+sym	scripts/oracle/generated-tokens.ts	TYPESCRIPT_EXTENSIONS	constant	private		
+sym	scripts/oracle/generated-tokens.ts	TYPESCRIPT_HEADER_PACKAGE	constant	private		
+sym	scripts/oracle/generated-tokens.ts	UNION_START_PREDECESSORS	constant	private		The tokens a union's leading `|` follows: it starts a type, so it is no operator.
+sym	scripts/oracle/generated-tokens.ts	WHITESPACE	constant	private		
+sym	scripts/oracle/generated-tokens.ts	WORD_CHARACTER	constant	private		
+sym	scripts/oracle/generated-tokens.ts	afterWhitespace	function	private		
+sym	scripts/oracle/generated-tokens.ts	characterAt	function	private		
+sym	scripts/oracle/generated-tokens.ts	comparableTokens	function	export		The tokens of a generated file, the header normalised and the two formatters' rewrites of TypeScript dropped.
+sym	scripts/oracle/generated-tokens.ts	isTokenCompared	constant	export		Whether `path` is compared as a token stream once it is generated output.
+sym	scripts/oracle/generated-tokens.ts	quotedEnd	function	private		
+sym	scripts/oracle/generated-tokens.ts	sourceTokens	function	export		The tokens of a JavaScript, TypeScript or JSON text, whitespace aside.
+sym	scripts/oracle/generated-tokens.ts	templateEnd	function	private		
+sym	scripts/oracle/generated-tokens.ts	tokenEnd	function	private		
+sym	scripts/oracle/generated-tokens.ts	withNormalizedHeader	function	private		The first line's header with the generator written `<generator>` and its short id kept, as both sides name it.
+sym	scripts/oracle/generated-tokens.ts	wordEnd	function	private		
+file	scripts/oracle/git-source.ts	
+sym	scripts/oracle/git-source.ts	GIT_ENVIRONMENT	constant	private		
+sym	scripts/oracle/git-source.ts	GIT_SOURCE_DIRECTORY	constant	export		
+sym	scripts/oracle/git-source.ts	GIT_SOURCE_REPOSITORY	constant	export		
+sym	scripts/oracle/git-source.ts	MAIN_BRANCH	constant	private		
+sym	scripts/oracle/git-source.ts	buildGitSource	function	export		Builds `<root>/git-source.git` from the tag directories under `source`.
+sym	scripts/oracle/git-source.ts	emptyWorkTree	function	private		
+sym	scripts/oracle/git-source.ts	git	function	private	4	
+file	scripts/oracle/native-bundle.ts	
+sym	scripts/oracle/native-bundle.ts	BUNDLE_DIRECTORY	constant	private		
+sym	scripts/oracle/native-bundle.ts	BUNDLE_NAME	constant	private		
+sym	scripts/oracle/native-bundle.ts	BUNDLE_TAG	constant	private		
+sym	scripts/oracle/native-bundle.ts	BUNDLE_VERSION	constant	private		
+sym	scripts/oracle/native-bundle.ts	BundledContract	interface	export		A contract bundled and committed: the config lines that name it as a source.
+sym	scripts/oracle/native-bundle.ts	CLI_ENTRY	constant	private		
+sym	scripts/oracle/native-bundle.ts	GIT_IDENTITY	constant	private		A fixed identity and date, so the repository's commit is the same on every run.
+sym	scripts/oracle/native-bundle.ts	INTEGRITY_PREFIX	constant	private		
+sym	scripts/oracle/native-bundle.ts	REGISTER_ENTRY	constant	private		
+sym	scripts/oracle/native-bundle.ts	bundleContract	function	export		Bundles `contractDirectory` into a git repository under `directory` (replaced), tagged `v1.0.0`, and returns the source lines that read i...
+file	scripts/oracle/native-cases.ts	
+sym	scripts/oracle/native-cases.ts	NATIVE_EXPECTED_ROOT	constant	export		The recorded native trees, one directory per target and variant.
+sym	scripts/oracle/native-cases.ts	NativeCase	interface	export		One native case: a target on one contract, with its options.
+sym	scripts/oracle/native-cases.ts	allNativeCases	function	export		
+sym	scripts/oracle/native-cases.ts	configText	function	export		
+sym	scripts/oracle/native-cases.ts	entryOf	function	export		The entry of a native case's config, in the 1.x shape of a native entry.
+sym	scripts/oracle/native-cases.ts	nativeDirectories	constant	private		
+sym	scripts/oracle/native-cases.ts	writeCase	function	private		
+sym	scripts/oracle/native-cases.ts	writeNativeCases	function	export		Replaces every native case with the table's, and drops the recorded outputs of a case no longer written.
+file	scripts/oracle/native-record.ts	
+sym	scripts/oracle/native-record.ts	FAILURE_LINE_LIMIT	constant	private		
+sym	scripts/oracle/native-record.ts	MAX_REPORTED_DIFFERENCES	constant	private		
+sym	scripts/oracle/native-record.ts	PATH_CONTRACT_SOURCE	constant	private		
+sym	scripts/oracle/native-record.ts	RUNTIMES	constant	private		
+sym	scripts/oracle/native-record.ts	VERIFY_DIRECTORY	constant	private		
+sym	scripts/oracle/native-record.ts	configOf	function	private		The case's config with its path source replaced by the bundle's git source.
+sym	scripts/oracle/native-record.ts	filesBelow	function	private		
+sym	scripts/oracle/native-record.ts	main	function	private		
+sym	scripts/oracle/native-record.ts	recordCase	function	private		
+sym	scripts/oracle/native-record.ts	treeDifferences	function	private		Every difference between two recorded trees of one case, as lines.
+file	scripts/oracle/native-run-command.ts	
+sym	scripts/oracle/native-run-command.ts	CommandOptions	interface	export		
+sym	scripts/oracle/native-run-command.ts	CommandResult	interface	export		
+sym	scripts/oracle/native-run-command.ts	MAX_OUTPUT_BYTES	constant	private		
+sym	scripts/oracle/native-run-command.ts	runChecked	function	export		Runs the command and returns its stdout; a non-zero exit throws with both streams.
+sym	scripts/oracle/native-run-command.ts	runCommand	function	export		
+file	scripts/oracle/native-runtimes.ts	
+sym	scripts/oracle/native-runtimes.ts	COMPOSER_ARGS	constant	private		
+sym	scripts/oracle/native-runtimes.ts	DEV_VERSION	constant	private		
+sym	scripts/oracle/native-runtimes.ts	GRADLE_TASKS	constant	private		
+sym	scripts/oracle/native-runtimes.ts	JVM_ROOT	constant	private		
+sym	scripts/oracle/native-runtimes.ts	NativeProject	interface	export		One prepared project of a target: where its config is written and its commands run.
+sym	scripts/oracle/native-runtimes.ts	NativeProject.check	method	public	2	
+sym	scripts/oracle/native-runtimes.ts	NativeProject.generate	method	public	2	
+sym	scripts/oracle/native-runtimes.ts	PHP_ROOT	constant	private		
+sym	scripts/oracle/native-runtimes.ts	PYTHON_ROOT	constant	private		
+sym	scripts/oracle/native-runtimes.ts	RuntimeEnvironment	interface	export		
+sym	scripts/oracle/native-runtimes.ts	UV_VERSION_PIN	constant	private		
+sym	scripts/oracle/native-runtimes.ts	composerName	function	private		
+sym	scripts/oracle/native-runtimes.ts	environmentOf	constant	private		
+sym	scripts/oracle/native-runtimes.ts	phpRepositories	function	private		The sibling packages through path repositories, copied (`symlink: false`) as the consumers install them.
+sym	scripts/oracle/native-runtimes.ts	prepareJvm	function	private		A Gradle build that applies the seampact plugin from the repository's JVM build and puts Spring Boot 4 on the compile classpath, which th...
+sym	scripts/oracle/native-runtimes.ts	preparePhp	function	private		
+sym	scripts/oracle/native-runtimes.ts	prepareProject	function	export		Prepares the project of `target` below `work` in its runtime.
+sym	scripts/oracle/native-runtimes.ts	preparePython	function	private		
+sym	scripts/oracle/native-runtimes.ts	pythonEnvironment	variable	private		
+sym	scripts/oracle/native-runtimes.ts	pythonVirtualEnvironment	function	private		
+sym	scripts/oracle/native-runtimes.ts	stopGradleDaemons	function	export		Stops what a runtime leaves running: the Gradle daemons of the projects that have a wrapper.
+file	scripts/oracle/native-targets.ts	
+sym	scripts/oracle/native-targets.ts	NATIVE_CASE_PREFIX	constant	export		The case-name prefix of the native cases; `fixtures/expected/native/` holds the recorded trees.
+sym	scripts/oracle/native-targets.ts	NATIVE_ENTRY_ID	constant	export		The id of the one entry of a native case, and the name its generated directory takes.
+sym	scripts/oracle/native-targets.ts	NATIVE_TARGETS	constant	export		
+sym	scripts/oracle/native-targets.ts	NativeRuntime	alias	export		The runtime that runs a native target's 1.x generator.
+sym	scripts/oracle/native-targets.ts	NativeTarget	interface	export		
+sym	scripts/oracle/native-targets.ts	PAGE_FACT_REFUSAL	constant	private		What the 1.0 PHP, Python and JVM generators answer on the paged api of the reference: a page fact they do not serve.
+sym	scripts/oracle/native-targets.ts	PHP_COMPOSER_JSON	constant	private		
+sym	scripts/oracle/native-targets.ts	SHARED_OPTION_CASES	constant	private		The options every PHP target and the FastAPI, DRF and Ninja targets read, at their non-default values.
+sym	scripts/oracle/native-targets.ts	php	constant	private	2	
+sym	scripts/oracle/native-targets.ts	python	constant	private	2	
+file	scripts/oracle/probe-generators.ts	
+sym	scripts/oracle/probe-generators.ts	GENERATORS_ROOT	constant	private		
+sym	scripts/oracle/probe-generators.ts	PROBE_GLOBAL	constant	private		
+sym	scripts/oracle/probe-generators.ts	PROBE_PREFIX	constant	private		
+sym	scripts/oracle/probe-generators.ts	linkProbeGenerators	function	export		Links each probe into `<root>/node_modules/<id>`, leaving a package the case's tree already holds alone, and returns the root-relative pa...
+sym	scripts/oracle/probe-generators.ts	probeIds	function	private		
+file	scripts/oracle/record-environment.ts	The environment variable that names the directory a recording run of the unit tests notes its calls in.
+sym	scripts/oracle/record-environment.ts	RECORD_DIRECTORY_VARIABLE	constant	export		The environment variable that names the directory a recording run of the unit tests notes its calls in.
+file	scripts/oracle/record-setup.ts	
+sym	scripts/oracle/record-setup.ts	Wrapped	alias	private		
+sym	scripts/oracle/record-setup.ts	note	function	private		
+file	scripts/oracle/record.ts	
+sym	scripts/oracle/record.ts	CONFIG	constant	private		
+sym	scripts/oracle/record.ts	DIFF_DIRECTORY	constant	private		
+sym	scripts/oracle/record.ts	MAX_SLUG	constant	private		
+sym	scripts/oracle/record.ts	NEUTRAL_REASON	constant	private		
+sym	scripts/oracle/record.ts	Note	interface	private		
+sym	scripts/oracle/record.ts	OPENAPI_DIRECTORY	constant	private		
+sym	scripts/oracle/record.ts	caseDirectory	function	private		
+sym	scripts/oracle/record.ts	compactJson	constant	private		The IRs are big and the tests make hundreds: one line each, as the IR writer emits them.
+sym	scripts/oracle/record.ts	diffFeatures	function	private		
+sym	scripts/oracle/record.ts	digest	constant	private		
+sym	scripts/oracle/record.ts	fixtureIrDigests	function	private		
+sym	scripts/oracle/record.ts	notesOf	function	private		
+sym	scripts/oracle/record.ts	openApiFeatures	function	private		
+sym	scripts/oracle/record.ts	recordCommand	function	export		
+sym	scripts/oracle/record.ts	slugOf	constant	private		
+sym	scripts/oracle/record.ts	withRequiredMembers	function	private		A test builds its IR by hand and may leave out a member the IR schema requires; the Rust decode refuses such an IR, so the recorded copy ...
+sym	scripts/oracle/record.ts	writeDiffCase	function	private		
+sym	scripts/oracle/record.ts	writeOpenApiCase	function	private		
+file	scripts/oracle/record.vitest.config.ts	
+file	scripts/oracle/rule-ids.ts	
+sym	scripts/oracle/rule-ids.ts	COMPILER_SOURCES	constant	private		
+sym	scripts/oracle/rule-ids.ts	FULL_LITERAL	constant	private		
+sym	scripts/oracle/rule-ids.ts	RULE_LITERAL	constant	private		
+sym	scripts/oracle/rule-ids.ts	STAGE_BY_DIRECTORY	constant	private		
+sym	scripts/oracle/rule-ids.ts	UNION_MEMBER	constant	private		
+sym	scripts/oracle/rule-ids.ts	UNION_TYPE	constant	private		
+sym	scripts/oracle/rule-ids.ts	declaredRuleIds	function	export		Every rule id the compiler can emit, sorted by UTF-16 code units.
+sym	scripts/oracle/rule-ids.ts	matches	function	private		
+sym	scripts/oracle/rule-ids.ts	shortIdsOf	function	private		
+sym	scripts/oracle/rule-ids.ts	sourceFiles	function	private		
+sym	scripts/oracle/rule-ids.ts	stageOf	constant	private		
+file	scripts/oracle/targets.ts	
+sym	scripts/oracle/targets.ts	OracleTarget	interface	export		
+sym	scripts/oracle/targets.ts	byCodeUnits	constant	private		UTF-16 code unit order, as the compiler sorts.
+sym	scripts/oracle/targets.ts	discoverTargets	function	export		
+file	scripts/oracle/tool-bundle.ts	
+sym	scripts/oracle/tool-bundle.ts	BLOCK	constant	private		
+sym	scripts/oracle/tool-bundle.ts	BundleSpec	interface	export		
+sym	scripts/oracle/tool-bundle.ts	MANIFEST_FILE	constant	private		
+sym	scripts/oracle/tool-bundle.ts	OCTAL	constant	private		
+sym	scripts/oracle/tool-bundle.ts	bundleFiles	function	export		The bundle of the workspace `entry` in `root`; the name and version over its `package.json`.
+sym	scripts/oracle/tool-bundle.ts	octalField	constant	private		
+sym	scripts/oracle/tool-bundle.ts	textField	constant	private		
+sym	scripts/oracle/tool-bundle.ts	ustarEntries	function	export		The entries of an uncompressed ustar archive, in order.
+file	scripts/oracle/tool-cases.ts	
+sym	scripts/oracle/tool-cases.ts	AFTER_DIRECTORY	constant	private		
+sym	scripts/oracle/tool-cases.ts	AFTER_IR_FILE	constant	private		
+sym	scripts/oracle/tool-cases.ts	BEFORE_DIRECTORY	constant	private		
+sym	scripts/oracle/tool-cases.ts	BEFORE_IR_FILE	constant	private		
+sym	scripts/oracle/tool-cases.ts	BUNDLE_FILE	constant	export		
+sym	scripts/oracle/tool-cases.ts	CLI_FILE	constant	export		
+sym	scripts/oracle/tool-cases.ts	CompileCache	interface	export		Compiles directories once for the cases that read several.
+sym	scripts/oracle/tool-cases.ts	CompileCache.compile	method	public		
+sym	scripts/oracle/tool-cases.ts	DIFF_OPTIONS_FILE	constant	export		
+sym	scripts/oracle/tool-cases.ts	IR_FILE	constant	export		
+sym	scripts/oracle/tool-cases.ts	MERGE_FILE	constant	export		
+sym	scripts/oracle/tool-cases.ts	OPENAPI_OPTIONS_FILE	constant	export		
+sym	scripts/oracle/tool-cases.ts	ToolCase	interface	export		
+sym	scripts/oracle/tool-cases.ts	ToolKind	alias	export		
+sym	scripts/oracle/tool-cases.ts	compileCacheOf	function	export		
+sym	scripts/oracle/tool-cases.ts	diffFilesOf	function	private		
+sym	scripts/oracle/tool-cases.ts	discoverToolCases	function	export		
+sym	scripts/oracle/tool-cases.ts	irOf	function	private		
+sym	scripts/oracle/tool-cases.ts	isRecord	constant	private		
+sym	scripts/oracle/tool-cases.ts	keepOperations	function	private	2	
+sym	scripts/oracle/tool-cases.ts	kindOf	function	private		
+sym	scripts/oracle/tool-cases.ts	mergeCaseOf	function	private		
+sym	scripts/oracle/tool-cases.ts	openApiCaseFiles	function	private		A converted OpenAPI case: an IR in `ir.json` and the emitter options as the config writes them.
+sym	scripts/oracle/tool-cases.ts	readCaseJson	function	export		
+sym	scripts/oracle/tool-cases.ts	sideIrs	function	private		A side is a fixture directory, or one IR file `before.ir.json` / `after.ir.json` (an api the tests built in memory).
+sym	scripts/oracle/tool-cases.ts	toolCaseFiles	function	export		The expected files of one tool case.
+sym	scripts/oracle/tool-cases.ts	walk	function	private		
+file	scripts/oracle/tool-cli.ts	
+sym	scripts/oracle/tool-cli.ts	CliEnvironment	interface	private		
+sym	scripts/oracle/tool-cli.ts	CliSpec	alias	export		
+sym	scripts/oracle/tool-cli.ts	CommandRun	interface	private		
+sym	scripts/oracle/tool-cli.ts	DEFAULT_CACHE_DIRECTORY	constant	private		
+sym	scripts/oracle/tool-cli.ts	ENVIRONMENT_NAMES	constant	private		
+sym	scripts/oracle/tool-cli.ts	FIXED_TODAY	constant	export		
+sym	scripts/oracle/tool-cli.ts	ROOT_TOKEN	constant	export		
+sym	scripts/oracle/tool-cli.ts	StepCall	interface	private		
+sym	scripts/oracle/tool-cli.ts	TREE_DIRECTORY	constant	private		
+sym	scripts/oracle/tool-cli.ts	UNITS_NOT_RECORDED	constant	private		`init` writes the config and the contract its own run then reads: replaying a read on the tree before the command cannot match.
+sym	scripts/oracle/tool-cli.ts	cliFiles	function	export		The transcript and the recorded calls of one case.
+sym	scripts/oracle/tool-cli.ts	cliSpecProblems	function	export		
+sym	scripts/oracle/tool-cli.ts	isObject	constant	private		
+sym	scripts/oracle/tool-cli.ts	normalizedFiles	function	private		
+sym	scripts/oracle/tool-cli.ts	recordedFiles	function	private		
+sym	scripts/oracle/tool-cli.ts	runCase	function	private	2	
+sym	scripts/oracle/tool-cli.ts	runCommand	function	private		
+sym	scripts/oracle/tool-cli.ts	stateOutsideRoot	function	private		
+sym	scripts/oracle/tool-cli.ts	stepsOf	constant	private		
+sym	scripts/oracle/tool-cli.ts	withCanonicalIrs	function	private		A `compileWorkspaceWithImports` result holds each api's IR and source map as the compiler built them, members in construction order; they...
+sym	scripts/oracle/tool-cli.ts	withEnvironment	function	private		
+file	scripts/oracle/tool-diff.ts	
+sym	scripts/oracle/tool-diff.ts	DEFAULT_DIFF_OPTIONS	constant	export		
+sym	scripts/oracle/tool-diff.ts	DIFF_TABLE_FILE	constant	export		
+sym	scripts/oracle/tool-diff.ts	SideIrs	alias	export		The IR of each api a side compiles to, by api name.
+sym	scripts/oracle/tool-diff.ts	diffFiles	function	export		`diffContracts` when each side holds one api, else `diffContractSets` with one report per api.
+sym	scripts/oracle/tool-diff.ts	diffTableText	function	export		
+file	scripts/oracle/tool-lint.ts	
+sym	scripts/oracle/tool-lint.ts	lintFiles	function	export		
+file	scripts/oracle/tool-modules.ts	
+sym	scripts/oracle/tool-modules.ts	BuildBundleOutcomeLike	alias	export		
+sym	scripts/oracle/tool-modules.ts	BundleContentsLike	interface	export		
+sym	scripts/oracle/tool-modules.ts	CODEGEN_TS_PACKAGE_JSON	constant	private		Prettier as the first-party targets pin it, loaded from the package that pins it.
+sym	scripts/oracle/tool-modules.ts	EmitOutcomeLike	alias	export		
+sym	scripts/oracle/tool-modules.ts	LoadedReader	interface	export		
+sym	scripts/oracle/tool-modules.ts	LoadedReader.readText	method	public		
+sym	scripts/oracle/tool-modules.ts	MergeOutcomeLike	alias	export		
+sym	scripts/oracle/tool-modules.ts	OracleCliIo	interface	export		
+sym	scripts/oracle/tool-modules.ts	OracleCliIo.stderr	method	public		
+sym	scripts/oracle/tool-modules.ts	OracleCliIo.stdout	method	public		
+sym	scripts/oracle/tool-modules.ts	OracleCliIo.today	method	public		
+sym	scripts/oracle/tool-modules.ts	OracleTools	interface	export		
+sym	scripts/oracle/tool-modules.ts	OracleTools.buildBundle	method	public		
+sym	scripts/oracle/tool-modules.ts	OracleTools.bundleManifestBytes	method	public		
+sym	scripts/oracle/tool-modules.ts	OracleTools.bundleTarball	method	public		
+sym	scripts/oracle/tool-modules.ts	OracleTools.diffContractSets	method	public		
+sym	scripts/oracle/tool-modules.ts	OracleTools.diffContracts	method	public		
+sym	scripts/oracle/tool-modules.ts	OracleTools.emitDocuments	method	public		
+sym	scripts/oracle/tool-modules.ts	OracleTools.finalizeSerializeJson	method	public		The IR writer: members in UTF-16 order, the bytes the compile oracle writes.
+sym	scripts/oracle/tool-modules.ts	OracleTools.formatDiffReport	method	public		
+sym	scripts/oracle/tool-modules.ts	OracleTools.loadFsReader	method	public		
+sym	scripts/oracle/tool-modules.ts	OracleTools.mergeDocuments	method	public		
+sym	scripts/oracle/tool-modules.ts	OracleTools.parseEmitterOptions	method	public		
+sym	scripts/oracle/tool-modules.ts	OracleTools.runCli	method	public		
+sym	scripts/oracle/tool-modules.ts	OracleTools.runLint	method	public		
+sym	scripts/oracle/tool-modules.ts	PACKAGES	constant	private		
+sym	scripts/oracle/tool-modules.ts	ParsedOptionsLike	alias	export		
+sym	scripts/oracle/tool-modules.ts	ProbeTools	interface	export		What the probe generators' twins read from `globalThis.seampactOracleProbe`.
+sym	scripts/oracle/tool-modules.ts	RefusalLike	interface	export		
+sym	scripts/oracle/tool-modules.ts	functionOf	function	private		
+sym	scripts/oracle/tool-modules.ts	importSource	constant	private		
+sym	scripts/oracle/tool-modules.ts	isObject	constant	private		
+sym	scripts/oracle/tool-modules.ts	loadOracleTools	function	export		The tools, loaded once.
+sym	scripts/oracle/tool-modules.ts	loadTools	function	private		
+sym	scripts/oracle/tool-modules.ts	loaded	variable	private	3	
+sym	scripts/oracle/tool-modules.ts	member	function	private	2	
+sym	scripts/oracle/tool-modules.ts	numberOf	function	private		
+file	scripts/oracle/tool-openapi.ts	
+sym	scripts/oracle/tool-openapi.ts	DEFAULT_DOCUMENT	constant	private		
+sym	scripts/oracle/tool-openapi.ts	MergeCase	interface	export		
+sym	scripts/oracle/tool-openapi.ts	MergeInputCase	interface	export		One input of a `merge.json`, its IR already read.
+sym	scripts/oracle/tool-openapi.ts	mergeFiles	function	export		The merged document of one case.
+sym	scripts/oracle/tool-openapi.ts	openApiFiles	function	export		The documents of one api as the IR text says it, the emitter options as the config writes them.
+sym	scripts/oracle/tool-openapi.ts	refusalFiles	function	private		

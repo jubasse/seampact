@@ -1,0 +1,27 @@
+dir	docs/ir		
+file	docs/ir/01-one-document-per-api.md	A workspace compiles to one IR document per api.
+doc	docs/ir/01-one-document-per-api.md	###	1. One IR document per api		spec
+file	docs/ir/02-top-level-layout.md	- kinds lists every declaration kind the document uses.
+doc	docs/ir/02-top-level-layout.md	###	2. Top-level layout		
+file	docs/ir/03-common-members.md	Every IR object of the kinds below has the members it needs from this list, with these meanings:
+doc	docs/ir/03-common-members.md	###	3. Common members		
+file	docs/ir/04-declarations.md	Every params of a right, rule or error is a SchemaRef to a named object schema (an inline params map is hoisted and named, for example Ro...
+doc	docs/ir/04-declarations.md	###	4. Declarations		
+file	docs/ir/05-schemas.md	- Objects, maps and unions are always named schemas, hoisted to schemas with the deterministic name of ADR 0007; scalars, enum uses and a...
+doc	docs/ir/05-schemas.md	###	5. Schemas		
+file	docs/ir/06-origins-and-derivedfrom.md	- pointer is a JSON Pointer into the merged authoring tree of its layer: /surfaces/app/routes/channels/member/routes/tasks/member/routes/...
+doc	docs/ir/06-origins-and-derivedfrom.md	###	6. Origins and `derivedFrom`		
+file	docs/ir/07-the-operation.md	- The operation holds everything a target renders: identity and schemes, CSRF, the ordered requirements, scopes, field rights, headers, e...
+doc	docs/ir/07-the-operation.md	###	7. The operation		paths
+file	docs/ir/08-wire-formats-and-paging.md	A wire format ([A30](../decisions.md#a30), ADR 0008) is data in formats, and a paging style ([A31](../decisions.md#a31)) is data in pagin...
+doc	docs/ir/08-wire-formats-and-paging.md	###	8. Wire formats and paging styles		
+file	docs/ir/09-canonical-ids-and-ordering.md	- Ids are the catalogue names as written (schemas, enums, rights, codes...).
+doc	docs/ir/09-canonical-ids-and-ordering.md	###	9. Canonical ids and ordering		
+file	docs/ir/10-byte-stable-serialisation.md	The IR file is the IR value serialised as:
+doc	docs/ir/10-byte-stable-serialisation.md	###	10. Byte-stable serialisation		
+file	docs/ir/11-source-location-side-table.md	Source locations live in a separate document, written next to the IR when asked (compile --source-map) and never inside it:
+doc	docs/ir/11-source-location-side-table.md	###	11. The source-location side table		
+file	docs/ir/12-the-openapi-mapping.md	The OpenAPI 3.1 document is emitted from the IR only (FR-11), and it is the interop surface every other tool reads, so what each IR membe...
+doc	docs/ir/12-the-openapi-mapping.md	###	12. The OpenAPI mapping		@seampact/openapi format generate
+file	docs/ir/13-schema-forms.md	From M1, the merge of the IR JSON Schema (p1-ir-schema), the schema files in packages/core/spec/schemas/ir are normative for member shape...
+doc	docs/ir/13-schema-forms.md	###	13. Schema forms (from M1)		@seampact/compiler format json spec

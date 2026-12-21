@@ -1,0 +1,205 @@
+dir	packages/core/diff/src/walk		The structural walk of two IRs: reaches, the catalogue, d...
+file	packages/core/diff/src/walk/README.md	The structural walk of two IRs: reaches, the catalogue, declaration, operation, access and behaviour comparisons, the change sink and the...
+file	packages/core/diff/src/walk/access.ts	
+sym	packages/core/diff/src/walk/access.ts	ACCESS_DEFINITIONS	constant	private		
+sym	packages/core/diff/src/walk/access.ts	FIELD_RIGHT_POSITIONS	constant	private		
+sym	packages/core/diff/src/walk/access.ts	IDENTITY_RANK	constant	private		
+sym	packages/core/diff/src/walk/access.ts	MemberComparisons	alias	private		
+sym	packages/core/diff/src/walk/access.ts	OPTIONAL_ANONYMOUS_RANK	constant	private		
+sym	packages/core/diff/src/walk/access.ts	OPTIONAL_REJECT_RANK	constant	private		
+sym	packages/core/diff/src/walk/access.ts	PUBLIC_RANK	constant	private		The more callers an access admits, the lower its rank.
+sym	packages/core/diff/src/walk/access.ts	UNKNOWN_QUERY_CASES	constant	private		
+sym	packages/core/diff/src/walk/access.ts	accessComparisons	function	export		
+sym	packages/core/diff/src/walk/access.ts	accessRank	function	private	3	
+sym	packages/core/diff/src/walk/access.ts	compareAccess	function	private	2	
+sym	packages/core/diff/src/walk/access.ts	compareBindings	function	private	2	
+sym	packages/core/diff/src/walk/access.ts	compareCallerKinds	function	private	2	
+sym	packages/core/diff/src/walk/access.ts	compareCsrf	function	private	2	CSRF protection is on when derived; absent and exempt both leave it off.
+sym	packages/core/diff/src/walk/access.ts	compareFieldRights	function	private	2	A field right is classified at its own direction.
+sym	packages/core/diff/src/walk/access.ts	compareNames	function	private	3	Names added to or removed from a list, each one change; a reorder alone is `order`.
+sym	packages/core/diff/src/walk/access.ts	comparePrincipalRequirements	function	private	2	
+sym	packages/core/diff/src/walk/access.ts	compareRequirements	function	private	2	
+sym	packages/core/diff/src/walk/access.ts	compareScopes	function	private	2	
+sym	packages/core/diff/src/walk/access.ts	compareUnknownQuery	function	private	2	
+sym	packages/core/diff/src/walk/access.ts	emitPresence	function	export	3	An optional member added, removed or changed: the `added`, `removed` or `changed` case of `kind`.
+sym	packages/core/diff/src/walk/access.ts	rankChangeCase	function	private	2	Public and optional-anonymous admit the same clients; only the principal the handler may receive differs.
+sym	packages/core/diff/src/walk/access.ts	requirementKey	function	private		A requirement is matched by its right or rule and its rank among the requirements naming the same one.
+sym	packages/core/diff/src/walk/access.ts	requirementName	function	private	3	
+file	packages/core/diff/src/walk/api.ts	
+sym	packages/core/diff/src/walk/api.ts	API_POINTER	constant	private		
+sym	packages/core/diff/src/walk/api.ts	changedPackNames	function	export		The names of the packs added, removed or at another version: the causes the changes carry.
+sym	packages/core/diff/src/walk/api.ts	commonOperationIds	function	private	2	
+sym	packages/core/diff/src/walk/api.ts	compareApi	function	export		
+sym	packages/core/diff/src/walk/api.ts	comparePacks	function	export		
+sym	packages/core/diff/src/walk/api.ts	compareSurface	function	private	2	
+sym	packages/core/diff/src/walk/api.ts	compareSurfaces	function	private	2	
+sym	packages/core/diff/src/walk/api.ts	compareWire	function	private	2	
+sym	packages/core/diff/src/walk/api.ts	emitWireChange	function	private	4	A wire form no use reaches alters nothing on the wire: reported as an annotation.
+sym	packages/core/diff/src/walk/api.ts	operationsFollowingPathVersion	function	private	2	The common operations whose surface takes the api's pathVersion in both IRs, not a value of its own.
+sym	packages/core/diff/src/walk/api.ts	surfaceFollowsPathVersion	function	private	3	
+file	packages/core/diff/src/walk/behaviour.ts	
+sym	packages/core/diff/src/walk/behaviour.ts	ENFORCE_CASES	constant	private		
+sym	packages/core/diff/src/walk/behaviour.ts	MemberComparisons	alias	private		
+sym	packages/core/diff/src/walk/behaviour.ts	OVER_LIMIT_CASES	constant	private		
+sym	packages/core/diff/src/walk/behaviour.ts	behaviourComparisons	function	export		
+sym	packages/core/diff/src/walk/behaviour.ts	compareErrors	function	private	2	
+sym	packages/core/diff/src/walk/behaviour.ts	compareIdempotency	function	private	2	Idempotency is on when derived; absent and exempt both leave it off.
+sym	packages/core/diff/src/walk/behaviour.ts	comparePaging	function	private	2	
+sym	packages/core/diff/src/walk/behaviour.ts	compareSortKeys	function	private	2	
+sym	packages/core/diff/src/walk/behaviour.ts	derivedOf	function	private	3	
+sym	packages/core/diff/src/walk/behaviour.ts	lifetimeCase	function	private		
+file	packages/core/diff/src/walk/catalogue.ts	
+sym	packages/core/diff/src/walk/catalogue.ts	FlagComparison	alias	private		
+sym	packages/core/diff/src/walk/catalogue.ts	commonIds	function	export	4	The ids both catalogues hold, sorted.
+sym	packages/core/diff/src/walk/catalogue.ts	compareEnumCatalogue	function	export		
+sym	packages/core/diff/src/walk/catalogue.ts	compareMapSchema	function	private	2	
+sym	packages/core/diff/src/walk/catalogue.ts	compareObjectSchema	function	private	2	
+sym	packages/core/diff/src/walk/catalogue.ts	compareProperties	function	private	2	
+sym	packages/core/diff/src/walk/catalogue.ts	compareProperty	function	private	2	
+sym	packages/core/diff/src/walk/catalogue.ts	compareScalarCatalogue	function	export		
+sym	packages/core/diff/src/walk/catalogue.ts	compareSchema	function	private	2	
+sym	packages/core/diff/src/walk/catalogue.ts	compareSchemaCatalogue	function	export		
+sym	packages/core/diff/src/walk/catalogue.ts	compareUnionSchema	function	private	2	
+sym	packages/core/diff/src/walk/catalogue.ts	compareVariants	function	private	2	
+sym	packages/core/diff/src/walk/catalogue.ts	emitDefaultChange	function	export	2	A default added, changed or removed.
+sym	packages/core/diff/src/walk/catalogue.ts	nameOf	function	private	2	
+file	packages/core/diff/src/walk/context.ts	
+sym	packages/core/diff/src/walk/context.ts	ChangeSite	interface	export		Where the changes of one element go: its reaches, and its origin for the pack cause.
+sym	packages/core/diff/src/walk/context.ts	INFORMATIVE_MEMBER_ROWS	constant	private		
+sym	packages/core/diff/src/walk/context.ts	KeyedListComparison	interface	export		How one list of entries matched by key is compared: each added, removed or changed kept entry is reported.
+sym	packages/core/diff/src/walk/context.ts	MemberComparison	alias	export		
+sym	packages/core/diff/src/walk/context.ts	MemberComparisons	alias	private		
+sym	packages/core/diff/src/walk/context.ts	WalkContext	interface	export		
+sym	packages/core/diff/src/walk/context.ts	compareKeptOrder	function	export		An `order` change when the names both lists keep are in another order.
+sym	packages/core/diff/src/walk/context.ts	compareKeyedList	function	export		Matches the entries of two lists by key; pointers of added and kept entries are into `after`.
+sym	packages/core/diff/src/walk/context.ts	compareMembers	function	export		Compares the members of two values of `definition`.
+sym	packages/core/diff/src/walk/context.ts	emitAt	function	export		
+sym	packages/core/diff/src/walk/context.ts	refuseUnknownValue	function	export		Refuses the diff on an open enum value the walk must act on, naming the value, the member and the operations.
+sym	packages/core/diff/src/walk/context.ts	unknownValueRefusal	function	export	2	
+sym	packages/core/diff/src/walk/context.ts	withoutPosition	function	export		The reaches moved to position `none`, their operations kept: for rows that hold no position.
+file	packages/core/diff/src/walk/decimal.ts	Decimal literal strings of the IR (`-?(0|[1-9][0-9]*)(\.[0-9]+)?`), compared exactly as scaled integers.
+sym	packages/core/diff/src/walk/decimal.ts	ScaledDecimal	interface	private		
+sym	packages/core/diff/src/walk/decimal.ts	atScale	function	private		
+sym	packages/core/diff/src/walk/decimal.ts	compareDecimals	function	export		Negative, zero or positive as `left` is below, equal to or above `right`.
+sym	packages/core/diff/src/walk/decimal.ts	isDecimalMultiple	function	export		True when `multiple` is an integer multiple of `divisor` (both non-zero, as `multipleOf` is).
+sym	packages/core/diff/src/walk/decimal.ts	parseDecimal	function	private		
+file	packages/core/diff/src/walk/declarations.ts	
+sym	packages/core/diff/src/walk/declarations.ts	CATALOGUE_DEFINITIONS	constant	private		
+sym	packages/core/diff/src/walk/declarations.ts	DECLARATION_CATALOGUES	constant	export		
+sym	packages/core/diff/src/walk/declarations.ts	DeclarationCatalogue	alias	export		
+sym	packages/core/diff/src/walk/declarations.ts	MemberComparisons	alias	private		
+sym	packages/core/diff/src/walk/declarations.ts	compareDeclarations	function	export		
+sym	packages/core/diff/src/walk/declarations.ts	compareGuest	function	private	2	A reason edit keeps guests admitted.
+sym	packages/core/diff/src/walk/declarations.ts	compareIdentityHeaders	function	private	2	
+sym	packages/core/diff/src/walk/declarations.ts	comparePrincipal	function	private	2	
+sym	packages/core/diff/src/walk/declarations.ts	compareSchemeLists	function	private	2	A scheme an identity reads is one its clients may send: removing one refuses them, adding one admits more.
+sym	packages/core/diff/src/walk/declarations.ts	credentialSchemes	function	private	3	
+sym	packages/core/diff/src/walk/declarations.ts	definitionOf	function	private	3	The definition of an entry, by its `kind` for the tagged catalogues; a kind of another revision names none.
+sym	packages/core/diff/src/walk/declarations.ts	entryComparisons	function	private	2	The members compared by a walk of their own; every other member takes its row in the member table.
+sym	packages/core/diff/src/walk/declarations.ts	identityComparisons	function	private	2	
+sym	packages/core/diff/src/walk/declarations.ts	isDeclarationCatalogue	function	export		
+sym	packages/core/diff/src/walk/declarations.ts	originOf	function	private	3	
+sym	packages/core/diff/src/walk/declarations.ts	pagingStyleComparisons	function	private	2	A paging style's request roles are read on input, its page body, absent policy and handler result on output.
+sym	packages/core/diff/src/walk/declarations.ts	schemeRoles	function	private	3	The roles each scheme holds, as `read`, `write` and `optionalRead`.
+file	packages/core/diff/src/walk/json.ts	
+sym	packages/core/diff/src/walk/json.ts	compareText	function	export		Code unit order, the same in every locale.
+sym	packages/core/diff/src/walk/json.ts	isRecord	function	export		
+sym	packages/core/diff/src/walk/json.ts	isSameJson	function	export		True when the two JSON values are equal, object member order aside.
+sym	packages/core/diff/src/walk/json.ts	memberNames	function	export		The union of the two objects' member names, sorted.
+sym	packages/core/diff/src/walk/json.ts	pointerJoin	function	export		`base` extended by the escaped segments (RFC 6901).
+sym	packages/core/diff/src/walk/json.ts	scalarValue	function	export		The value as a report value when it is a scalar, else undefined.
+file	packages/core/diff/src/walk/maturity.ts	
+sym	packages/core/diff/src/walk/maturity.ts	MATURITY_RANKS	constant	private		
+sym	packages/core/diff/src/walk/maturity.ts	compareMaturityLevel	function	export		
+sym	packages/core/diff/src/walk/maturity.ts	isKnownMaturity	function	export		
+file	packages/core/diff/src/walk/operations.ts	
+sym	packages/core/diff/src/walk/operations.ts	HTTP_OPERATION_KIND	constant	private		
+sym	packages/core/diff/src/walk/operations.ts	PARAM_PLACES	constant	private		
+sym	packages/core/diff/src/walk/operations.ts	UNKNOWN_QUERY_REFUSE	constant	private		
+sym	packages/core/diff/src/walk/operations.ts	compareBody	function	private	2	
+sym	packages/core/diff/src/walk/operations.ts	compareDeprecation	function	private	2	
+sym	packages/core/diff/src/walk/operations.ts	compareInputFields	function	private	2	A form field follows a top-level body property, whose rows classify it added or removed.
+sym	packages/core/diff/src/walk/operations.ts	compareOperation	function	private	2	
+sym	packages/core/diff/src/walk/operations.ts	compareOperationMaturity	function	private	2	
+sym	packages/core/diff/src/walk/operations.ts	compareOperations	function	export		
+sym	packages/core/diff/src/walk/operations.ts	compareParamList	function	private	2	
+sym	packages/core/diff/src/walk/operations.ts	compareParams	function	private	2	
+sym	packages/core/diff/src/walk/operations.ts	compareProofs	function	private	2	
+sym	packages/core/diff/src/walk/operations.ts	compareResponse	function	private	3	
+sym	packages/core/diff/src/walk/operations.ts	compareResponseHeaders	function	private	2	Response headers act as output properties: a client reads the required ones, a handler must send them.
+sym	packages/core/diff/src/walk/operations.ts	compareResponses	function	private	2	
+sym	packages/core/diff/src/walk/operations.ts	indexById	function	private	3	
+sym	packages/core/diff/src/walk/operations.ts	operationSite	function	private	3	
+file	packages/core/diff/src/walk/reach.ts	
+sym	packages/core/diff/src/walk/reach.ts	INT64_REACH_KEY	constant	export		
+sym	packages/core/diff/src/walk/reach.ts	OUTPUT_ENUMS_REACH_KEY	constant	export		
+sym	packages/core/diff/src/walk/reach.ts	ReachEntry	interface	private		
+sym	packages/core/diff/src/walk/reach.ts	ReachIndex	alias	export		Entries by reach key (`schemas/<id>`, `enums/<id>`, `scalars/<id>`, `<declaration catalogue>/<id>`, `wire/int64`, `wire/outputEnums`).
+sym	packages/core/diff/src/walk/reach.ts	ReachPosition	alias	private		
+sym	packages/core/diff/src/walk/reach.ts	UNKNOWN_KEYS_REFUSE	constant	private		
+sym	packages/core/diff/src/walk/reach.ts	buildReachIndex	function	export		
+sym	packages/core/diff/src/walk/reach.ts	commonReaches	function	export		The reaches of `key` common to both IRs, grouped by position and unknown-key policy.
+sym	packages/core/diff/src/walk/reach.ts	declarationReachKey	function	export		The reach key of an entry of a declaration catalogue (`errors`, `identities`, `formats`...).
+sym	packages/core/diff/src/walk/reach.ts	enumReachKey	function	export		
+sym	packages/core/diff/src/walk/reach.ts	scalarReachKey	function	export		
+sym	packages/core/diff/src/walk/reach.ts	schemaReachKey	function	export		
+file	packages/core/diff/src/walk/refusals.ts	
+sym	packages/core/diff/src/walk/refusals.ts	KNOWN_COMPAT_POLICIES	constant	private		
+sym	packages/core/diff/src/walk/refusals.ts	apiVersionText	function	export	4	`v1` for a path version, the label otherwise.
+sym	packages/core/diff/src/walk/refusals.ts	gateValueRefusals	function	private	2	The values the gate acts on: the policy, the api maturity and each operation's maturity level.
+sym	packages/core/diff/src/walk/refusals.ts	wholeDiffRefusals	function	export		
+file	packages/core/diff/src/walk/same-wire.ts	
+sym	packages/core/diff/src/walk/same-wire.ts	WIRE_NEUTRAL_MEMBERS	constant	private		
+sym	packages/core/diff/src/walk/same-wire.ts	WireComparison	interface	private		
+sym	packages/core/diff/src/walk/same-wire.ts	isSameWireEnum	function	export		
+sym	packages/core/diff/src/walk/same-wire.ts	isSameWireSchema	function	export		
+sym	packages/core/diff/src/walk/same-wire.ts	sameArrays	function	private	2	
+sym	packages/core/diff/src/walk/same-wire.ts	sameEnumIds	function	private	2	
+sym	packages/core/diff/src/walk/same-wire.ts	sameSchemaIds	function	private	2	
+sym	packages/core/diff/src/walk/same-wire.ts	sameWire	function	private	3	
+file	packages/core/diff/src/walk/sink.ts	
+sym	packages/core/diff/src/walk/sink.ts	BREAK_ORDER	constant	private		
+sym	packages/core/diff/src/walk/sink.ts	ChangeReach	interface	export		A position and the operations that reach a member there, with the facts true for that reach.
+sym	packages/core/diff/src/walk/sink.ts	ChangeSink	class	export		
+sym	packages/core/diff/src/walk/sink.ts	ChangeSink.#causePack	method	public	2	
+sym	packages/core/diff/src/walk/sink.ts	ChangeSink.#emitAt	method	public	2	
+sym	packages/core/diff/src/walk/sink.ts	ChangeSink.constructor	method	public		
+sym	packages/core/diff/src/walk/sink.ts	ChangeSink.emit	method	public		
+sym	packages/core/diff/src/walk/sink.ts	ChangeSink.refusals	method	public	3	
+sym	packages/core/diff/src/walk/sink.ts	ChangeSink.refuse	method	public		
+sym	packages/core/diff/src/walk/sink.ts	ChangeSink.sortedChanges	method	public		The changes, sorted by first operation id, pointer, kind, case, position and breaks.
+sym	packages/core/diff/src/walk/sink.ts	ElementOrigin	interface	export		The part of an element's `Origin` the pack cause reads.
+sym	packages/core/diff/src/walk/sink.ts	NO_POSITION	constant	export		
+sym	packages/core/diff/src/walk/sink.ts	PACK_LAYER_PREFIX	constant	private		
+sym	packages/core/diff/src/walk/sink.ts	RawChange	interface	export		
+sym	packages/core/diff/src/walk/sink.ts	compareChanges	function	private	2	
+file	packages/core/diff/src/walk/type-use.ts	
+sym	packages/core/diff/src/walk/type-use.ts	BoundSide	alias	export		
+sym	packages/core/diff/src/walk/type-use.ts	DEFAULT_UNKNOWN_KEYS	constant	private		The policy of a reference without `unknownKeys`: refused on input, left out on output.
+sym	packages/core/diff/src/walk/type-use.ts	NullableComparison	alias	private		
+sym	packages/core/diff/src/walk/type-use.ts	RefinementCase	alias	private		
+sym	packages/core/diff/src/walk/type-use.ts	UNKNOWN_KEYS_CASES	constant	private		
+sym	packages/core/diff/src/walk/type-use.ts	boundChange	function	private	2	
+sym	packages/core/diff/src/walk/type-use.ts	compareArrayUse	function	private	2	
+sym	packages/core/diff/src/walk/type-use.ts	compareBound	function	export	5	A bound added or moved inwards tightens; removed or moved outwards loosens.
+sym	packages/core/diff/src/walk/type-use.ts	compareContent	function	private	2	
+sym	packages/core/diff/src/walk/type-use.ts	compareEnumUse	function	private	2	
+sym	packages/core/diff/src/walk/type-use.ts	compareEnumValues	function	export	2	Values added and removed, then a reorder of the values both hold.
+sym	packages/core/diff/src/walk/type-use.ts	compareFileUse	function	private	2	
+sym	packages/core/diff/src/walk/type-use.ts	compareMultipleOf	function	private	2	
+sym	packages/core/diff/src/walk/type-use.ts	compareNarrowingReason	function	private	2	
+sym	packages/core/diff/src/walk/type-use.ts	compareNullable	function	export	2	`nullable` added or removed; absent means false.
+sym	packages/core/diff/src/walk/type-use.ts	comparePattern	function	private	2	A pattern added tightens and one removed loosens; an edited one cannot be ordered.
+sym	packages/core/diff/src/walk/type-use.ts	compareRefUse	function	private	2	
+sym	packages/core/diff/src/walk/type-use.ts	compareRefinements	function	private	2	
+sym	packages/core/diff/src/walk/type-use.ts	compareSameKind	function	private	2	
+sym	packages/core/diff/src/walk/type-use.ts	compareScalarUse	function	private	2	
+sym	packages/core/diff/src/walk/type-use.ts	compareSchemaRef	function	export	2	A reference moved to another schema: `name` when both have the same wire, else `type.changed`.
+sym	packages/core/diff/src/walk/type-use.ts	compareTypeUse	function	export		
+sym	packages/core/diff/src/walk/type-use.ts	compareUnknownKeys	function	private	2	The policy is read per position, an absent one being that position's default.
+sym	packages/core/diff/src/walk/type-use.ts	emitRefinement	function	private	6	
+sym	packages/core/diff/src/walk/type-use.ts	enumValueFacts	function	private		The facts an enum value change holds: output enums open in both IRs make an added output value additive.
+sym	packages/core/diff/src/walk/type-use.ts	numericText	function	private	3	
+file	packages/core/diff/src/walk/walk.ts	
+sym	packages/core/diff/src/walk/walk.ts	WalkOutcome	interface	export		
+sym	packages/core/diff/src/walk/walk.ts	walkContracts	function	export		

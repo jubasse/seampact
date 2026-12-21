@@ -1,0 +1,26 @@
+dir	crates/code-model/src/languages/php		
+file	crates/code-model/src/languages/php/php_float.rs	A float as PHP's `var_export` writes it (`serialize_precision` -1): the shortest digits that read back, with a fraction always, and an ex...
+sym	crates/code-model/src/languages/php/php_float.rs	PLAIN_INTEGER_DIGITS	constant	private		The most digits before the decimal point `php_gcvt` writes in plain notation.
+sym	crates/code-model/src/languages/php/php_float.rs	PLAIN_SMALLEST_POINT	constant	private		The decimal exponent below which `php_gcvt` switches to the exponent notation.
+sym	crates/code-model/src/languages/php/php_float.rs	php_float_text	function	pub(crate)		The text of `value`: `1.0`, `0.5`, `1.0E+25`, `1.5E-5`, `-0.0`.
+sym	crates/code-model/src/languages/php/php_float.rs	plain_notation	function	private	2	
+sym	crates/code-model/src/languages/php/php_float.rs	shortest_digits	function	private	2	The shortest digits of `value` (non-negative) and the position of the decimal point; zero has the digit `0` and the point `1`.
+file	crates/code-model/src/languages/php/php_syntax.rs	The small expressions the PHP targets' classes are written from: calls, class constants, array reads, strings as the dumper and as `var_e...
+sym	crates/code-model/src/languages/php/php_syntax.rs	CLASS_CONSTANT	constant	private		
+sym	crates/code-model/src/languages/php/php_syntax.rs	class_constant	function	pub		`Name::class`.
+sym	crates/code-model/src/languages/php/php_syntax.rs	dumped	function	pub		A string as Nette's dumper writes it.
+sym	crates/code-model/src/languages/php/php_syntax.rs	exported	function	pub		A string as `var_export` writes it.
+sym	crates/code-model/src/languages/php/php_syntax.rs	index_of	function	pub		`target['key']`, the key written as `var_export` writes it.
+sym	crates/code-model/src/languages/php/php_syntax.rs	variable	function	pub	2	A variable.
+file	crates/code-model/src/languages/php/php_types.rs	The PHP types of the IR's type uses (ADR 0023 "Types and validation"): `DateTimeImmutable` for a `date-time`, `int` for an integer, a bac...
+sym	crates/code-model/src/languages/php/php_types.rs	DOC_LIST	constant	private		What the `PHPDoc` writes for the PHP type of an array.
+sym	crates/code-model/src/languages/php/php_types.rs	FIELD_CLASS	constant	pub(crate)		The class a member both optional and nullable is typed with.
+sym	crates/code-model/src/languages/php/php_types.rs	GENERIC_OPEN	constant	private		The marker of a generic in a `PHPDoc` type.
+sym	crates/code-model/src/languages/php/php_types.rs	php_doc_type	function	pub		The `PHPDoc` form of `type_use`: `list<T>` for an array, `?T` or `T|null` for a nullable type.
+sym	crates/code-model/src/languages/php/php_types.rs	php_param_doc_line	function	pub		The `@param` line of the parameter `parameter_name` when the `PHPDoc` says more than the native type (a generic), so the line is worth wr...
+sym	crates/code-model/src/languages/php/php_types.rs	php_param_type	function	pub		The type of a parameter: `?T` when it is optional.
+sym	crates/code-model/src/languages/php/php_types.rs	php_property_type	function	pub		The type of an object property: `?T` when optional or nullable, `Field<T>` when both.
+file	crates/code-model/src/languages/php/rules.rs	PHP as the 1.x generators print it through Nette's `PsrPrinter`.
+sym	crates/code-model/src/languages/php/rules.rs	PHP	constant	pub	3	PHP: 4 spaces (the 1.x `indent` default), Nette's 120-column wrap length, PSR-12 braces.
+sym	crates/code-model/src/languages/php/rules.rs	PHP_LARAVEL	constant	pub		PHP laid out as Laravel Pint's default `laravel` preset leaves it, for the Laravel target.
+sym	crates/code-model/src/languages/php/rules.rs	PHP_TYPES	constant	pub		The PHP types of the IR's type uses (`PhpTypes.php`): `array` for a list, with a `list<T>` `PHPDoc`, and for a map, which no PHP target w...

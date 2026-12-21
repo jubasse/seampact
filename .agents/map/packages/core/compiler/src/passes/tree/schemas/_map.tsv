@@ -1,0 +1,398 @@
+dir	packages/core/compiler/src/passes/tree/schemas		The tree.schemas half (ADR 0006): schemas, scalars, enums...
+file	packages/core/compiler/src/passes/tree/schemas/code-params.ts	
+sym	packages/core/compiler/src/passes/tree/schemas/code-params.ts	TreeSchemasCodeParams	interface	export		One declaration of a code's params, at `pointer` (`.../errors/<code>/params`).
+sym	packages/core/compiler/src/passes/tree/schemas/code-params.ts	TreeSchemasCodeParamsDeclarations	alias	export		The params declarations of each code, in declaration order: the catalogue's first, then the tree's.
+sym	packages/core/compiler/src/passes/tree/schemas/code-params.ts	addDeclarations	function	private		
+sym	packages/core/compiler/src/passes/tree/schemas/code-params.ts	treeSchemasCodeParamsDeclarations	function	export		Collects every declaration of a code's params in the merged catalogue and on the tree nodes.
+sym	packages/core/compiler/src/passes/tree/schemas/code-params.ts	treeSchemasCompileCodeParams	function	export		Hoists each code's params once and gives every declaration with equal params the same use; error params are output.
+file	packages/core/compiler/src/passes/tree/schemas/compile.ts	
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	ANNOTATION_FIX	constant	private		The written annotations, each with where the author moves it when this position cannot keep it.
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	COLLISION_FIX	constant	private		What the author renames when a derived name meets another; an operation-derived name also takes operationId.
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	COMMON_KEYWORDS	constant	private		Annotations and marks any shape may hold; where each mark may sit is checked apart (`checkMarks`).
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	Claim	interface	private		
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	DEFAULT_PLACES	constant	private		A `default` fills an absent value: it sits on a property or an optional query field (ADR 0003 section 10).
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	DeclaredTarget	interface	private		
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	HEADER_SOURCE	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	JSON_MEDIA	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	Meta	alias	private	3	
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	NAMED	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	NamedKind	alias	private		
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	OPERATION_COLLISION_FIX	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	SCALAR_TYPES	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	SCHEMA_WRITING_SHAPES	constant	private		The shapes written as a schema of their own, which holds their examples and docs.
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	SHAPE_KEYWORDS	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	SHAPE_TEXT	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	Shape	alias	private		
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	TreeSchemasCompiled	interface	export		
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	TreeSchemasCompiler	class	export		The schemas of one api, compiled once each, and the type use at each schema position compiled.
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	TreeSchemasCompiler.annotateUse	method	private	2	A nested use (array items, map keys and values, a JSON content schema) holds its own docs and examples.
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	TreeSchemasCompiler.applyUnknownKeys	method	private	2	ADR 0003 section 4: a use's own `unknownKeys` wins over the one of the schema it names.
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	TreeSchemasCompiler.checkKeywords	method	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	TreeSchemasCompiler.checkMarks	method	private	3	ADR 0003 sections 2, 6 and 10: where each mark may sit.
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	TreeSchemasCompiler.compileAt	method	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	TreeSchemasCompiler.compileCatalogue	method	public		Compiles every declared schema of the `schemas` catalogue, in written order.
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	TreeSchemasCompiler.compileShape	method	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	TreeSchemasCompiler.constructor	method	public		
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	TreeSchemasCompiler.derivedObject	method	public		Writes an object schema this half derives, with no written shape, under `name` at `pointer` (its origin), and records its use there.
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	TreeSchemasCompiler.fields	method	public	3	Compiles a fields map (ADR 0002 section 4) into an object hoisted under `name` (a field ending with `?` is optional), or the object schem...
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	TreeSchemasCompiler.finish	method	public		The checks that need every schema: union tags, required cycles and declared names (ADR 0007 section 2).
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	TreeSchemasCompiler.if	method	public	55	
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	TreeSchemasCompiler.objectProperties	method	public		The properties of the object schema a `ref` use names, the written schema's own list; else undefined.
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	TreeSchemasCompiler.position	method	public	9	Compiles the schema at a position used in `directions` and records its use there.
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	TreeSchemasCompiler.recordExtensionHolder	method	private	2	A property's mapping extends the property; one that writes a named schema extends it, any other nothing.
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	TreeSchemasCompiler.recordUse	method	private	3	
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	TreeSchemasCompiler.refuseDeclaredReserved	method	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	TreeSchemasCompiler.reserve	method	public		Reserves the core schema ids and seeds their core schemas (ADR 0004 section 13).
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	TreeSchemasCompiler.seedReservation	method	private	2	A yielding reservation is only seeded: a declaration or hoist under its id replaces the seed.
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	TreeSchemasCompiler.shareUse	method	public		Records at `pointer` a copy of the use compiled at `from`, if any: one schema declared at both.
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	TreeSchemasCompiler.unknownKeys	method	private	14	
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	TreeSchemasCompiler.writtenDefault	method	private	2	A copy of the written default, queued to be parsed against `use` like an example (ADR 0003 section 10).
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	TreeSchemasCompiler.writtenExamples	method	private	2	A copy of the written examples, each queued to be parsed against `use`.
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	TreeSchemasExampleCheck	interface	export		A value written in the run, an example or a default, parsed against its use once every schema and enum is compiled (ADR 0003 sections 10 ...
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	TreeSchemasPlace	alias	export		Where a schema sits, which decides the marks it may carry and the unions it may be.
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	TreeSchemasPosition	interface	export		
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	TreeSchemasWrittenValue	alias	export		What a written value is: an entry of `examples`, a `default` or an extension value; each is parsed like an example.
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	childName	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	claimKeys	constant	private		The keys a schema claims: its id, and the identifier it gives in every language as its words, since two names with equal words collide (A...
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	guaranteedString	function	private		A string member the authoring schema requires: validate refuses a contract without it before this half runs.
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	has	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	irName	constant	private		The IR form of a name: `status` only on a response name.
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	markSensitive	constant	private		A declared scalar marked sensitive: every use of it carries the mark, so a body, an item, a map key or a header holding it stays sensitiv...
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	ownTypeUse	constant	private	2	A property's own type use: `nullable` and `sensitive` move to the property.
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	reservedMessage	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	sameProperty	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	treeSchemasShapeOf	function	export		The shape a written schema mapping has, or undefined for none (ADR 0003 section 2).
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	withoutNullable	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/compile.ts	wordsOf	constant	private		The words a child name starts with: the parent's segments, then its role's default suffix words (`RolesParams` gives `roles params`), so ...
+file	packages/core/compiler/src/passes/tree/schemas/core.ts	
+sym	packages/core/compiler/src/passes/tree/schemas/core.ts	TreeSchemasReservation	interface	export		A reserved schema id: the core schema seeded under it, or the layer params that take it.
+sym	packages/core/compiler/src/passes/tree/schemas/core.ts	coreObject	function	private		
+sym	packages/core/compiler/src/passes/tree/schemas/core.ts	coreOrigin	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/core.ts	coreProperty	function	private		
+sym	packages/core/compiler/src/passes/tree/schemas/core.ts	emptyBodyReservation	function	private		
+sym	packages/core/compiler/src/passes/tree/schemas/core.ts	issueReservation	function	private		
+sym	packages/core/compiler/src/passes/tree/schemas/core.ts	paramsReservation	function	private		
+sym	packages/core/compiler/src/passes/tree/schemas/core.ts	schemaInvalidCode	function	private		The code whose `issues` items are the issue schema.
+sym	packages/core/compiler/src/passes/tree/schemas/core.ts	treeSchemasCoreReservations	function	export		The reserved schema ids of an api, in the order of `derivationCoreSchemaIds`, each with its core schema.
+file	packages/core/compiler/src/passes/tree/schemas/decimal.ts	Exact decimals for the refinement checks of examples (ADR 0003 section 8): a bound is a decimal literal string and a value a JSON number ...
+sym	packages/core/compiler/src/passes/tree/schemas/decimal.ts	DECIMAL_TEXT	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/decimal.ts	TEN	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/decimal.ts	TreeSchemasDecimal	interface	export		The value `units / 10^scale`.
+sym	packages/core/compiler/src/passes/tree/schemas/decimal.ts	aligned	function	private		
+sym	packages/core/compiler/src/passes/tree/schemas/decimal.ts	treeSchemasCompareDecimals	function	export		Negative when `a` is below `b`, zero when equal, positive when above.
+sym	packages/core/compiler/src/passes/tree/schemas/decimal.ts	treeSchemasDecimalOf	function	export		The exact value of a decimal text or of a number's shortest form (`1e-7` included); undefined for other text.
+sym	packages/core/compiler/src/passes/tree/schemas/decimal.ts	treeSchemasIsMultipleOf	function	export		Whether `value` is a whole multiple of a non-zero `step`.
+file	packages/core/compiler/src/passes/tree/schemas/derived.ts	
+sym	packages/core/compiler/src/passes/tree/schemas/derived.ts	DerivedKind	alias	private		
+sym	packages/core/compiler/src/passes/tree/schemas/derived.ts	TreeSchemasDerivedHost	interface	export		What the merge asks of the schema compiler.
+sym	packages/core/compiler/src/passes/tree/schemas/derived.ts	TreeSchemasDerivedHost.defaultValue	method	public		A copy of the default written on `value`, queued to be parsed against `use`; undefined when none.
+sym	packages/core/compiler/src/passes/tree/schemas/derived.ts	TreeSchemasDerivedHost.examples	method	public	2	A copy of the examples written on `value`, each queued to be parsed against `use`; undefined when none.
+sym	packages/core/compiler/src/passes/tree/schemas/derived.ts	TreeSchemasDerivedHost.restriction	method	public		
+sym	packages/core/compiler/src/passes/tree/schemas/derived.ts	TreeSchemasDerivedHost.sourceProperties	method	public		A copy of the properties of the object schema `name`, or undefined once a problem is reported.
+sym	packages/core/compiler/src/passes/tree/schemas/derived.ts	applyOverlays	function	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/derived.ts	applyRequired	function	private	2	`required` replaces the source's list for the kept properties; without it each keeps its own.
+sym	packages/core/compiler/src/passes/tree/schemas/derived.ts	checkRequiredOverlay	function	private	2	A restricted or defaulted property is optional by nature, as on a written property (ADR 0003 sections 6, 10).
+sym	packages/core/compiler/src/passes/tree/schemas/derived.ts	keptProperties	function	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/derived.ts	overlayProperty	function	private	2	The members an overlay sets replace the source's (the authoring schema admits no other key).
+sym	packages/core/compiler/src/passes/tree/schemas/derived.ts	treeSchemasDerivedProperties	function	export		The properties of a `pick` or `omit` schema, or undefined once a problem is reported.
+sym	packages/core/compiler/src/passes/tree/schemas/derived.ts	writtenStrings	constant	private		
+file	packages/core/compiler/src/passes/tree/schemas/directions.ts	
+sym	packages/core/compiler/src/passes/tree/schemas/directions.ts	DIRECTION_ORDER	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/directions.ts	DirectionHolder	interface	private		
+sym	packages/core/compiler/src/passes/tree/schemas/directions.ts	DirectionTargets	interface	private		
+sym	packages/core/compiler/src/passes/tree/schemas/directions.ts	ReachItem	alias	private		A use to follow, or a schema id (a reference or a union variant).
+sym	packages/core/compiler/src/passes/tree/schemas/directions.ts	addDirection	function	private		Adds a direction in the fixed order; false when it was already there, which ends the walk of a cycle.
+sym	packages/core/compiler/src/passes/tree/schemas/directions.ts	directionsAt	function	private		The directions of the nearest position or written schema holding `pointer`; none when no use reaches it yet.
+sym	packages/core/compiler/src/passes/tree/schemas/directions.ts	reach	function	private		An explicit worklist: a long reference chain must not grow the call stack.
+sym	packages/core/compiler/src/passes/tree/schemas/directions.ts	reachSchema	function	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/directions.ts	reachUse	function	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/directions.ts	treeSchemasRefuseOutputUnknownKeys	function	export		Refuses each written `unknownKeys` whose nearest holder, a position or a written schema, is used in output only.
+sym	packages/core/compiler/src/passes/tree/schemas/directions.ts	treeSchemasWriteDirections	function	export		Writes the directions of every schema, enum and named format, the relay-copied ones included, from the position uses and the relay routes...
+sym	packages/core/compiler/src/passes/tree/schemas/directions.ts	within	constant	private		
+file	packages/core/compiler/src/passes/tree/schemas/enums.ts	
+sym	packages/core/compiler/src/passes/tree/schemas/enums.ts	ChainStep	alias	private		Where a chain stops at `name`: its own values, none, or the enum it takes its values from.
+sym	packages/core/compiler/src/passes/tree/schemas/enums.ts	EnumChainMemo	interface	private		What an enum chain already resolved: the values each enum ends on, the code names each one inherits.
+sym	packages/core/compiler/src/passes/tree/schemas/enums.ts	EnumValues	alias	private		
+sym	packages/core/compiler/src/passes/tree/schemas/enums.ts	WrittenCodeNames	alias	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/enums.ts	chainStep	function	private		
+sym	packages/core/compiler/src/passes/tree/schemas/enums.ts	checkFallback	function	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/enums.ts	codeNamesOf	function	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/enums.ts	compileEnum	function	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/enums.ts	newChainMemo	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/enums.ts	sourceOf	function	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/enums.ts	strings	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/enums.ts	treeSchemasCompileEnums	function	export		Compiles every enum of the catalogue, in written order; a refused one is left out once reported.
+sym	packages/core/compiler/src/passes/tree/schemas/enums.ts	treeSchemasEnumValues	function	export		The values of the enum `name`, followed through `source.enum` with a list, never by recursion.
+sym	packages/core/compiler/src/passes/tree/schemas/enums.ts	treeSchemasReportEnumWithoutValues	function	export		Reports why an enum named at `pointer` has no values: it is unknown, or its sources form a cycle.
+sym	packages/core/compiler/src/passes/tree/schemas/enums.ts	uniqueValues	function	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/enums.ts	valuesOf	function	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/enums.ts	writtenCodeNames	function	private		ADR 0007 sections 1 and 2: a code name replaces a value's segments, a value with none is named `value<position>`, and two values with equ...
+file	packages/core/compiler/src/passes/tree/schemas/example-check.ts	
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	BOOLEAN_TEXT	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	BOUND_CHECKS	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	DATE	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	DATE_TIME	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	DECIMAL	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	FORMAT_CHECKS	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	HOURS	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	INT64	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	INT64_MAX	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	INT64_MIN	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	MINUTES	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	NUMBER_TEXT	constant	private		A JSON number, the text form of a number on the wire.
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	TextReading	alias	private		A text read by its wire form: the value it stands for, or why it stands for none.
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	TreeSchemasExampleChecker	class	export		Checks values against type uses over the compiled schemas and enums, which it never changes.
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	TreeSchemasExampleChecker.array	method	private	3	
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	TreeSchemasExampleChecker.boundsProblem	method	private	3	
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	TreeSchemasExampleChecker.check	method	public		The issues of `value` against `use`, each at its pointer inside the value; empty when it fits.
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	TreeSchemasExampleChecker.checkText	method	public		The issues of a text, a path segment, a query value or a key, read by the use's wire form: a string, an `int64`, a decimal or an enum val...
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	TreeSchemasExampleChecker.constructor	method	public		
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	TreeSchemasExampleChecker.content	method	private	4	Every issue of the JSON text is reported at the string that holds it.
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	TreeSchemasExampleChecker.enumValue	method	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	TreeSchemasExampleChecker.map	method	private	4	
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	TreeSchemasExampleChecker.object	method	private	4	
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	TreeSchemasExampleChecker.scalar	method	private	5	
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	TreeSchemasExampleChecker.scalarProblem	method	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	TreeSchemasExampleChecker.schema	method	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	TreeSchemasExampleChecker.stringProblem	method	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	TreeSchemasExampleChecker.textValue	method	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	TreeSchemasExampleChecker.union	method	private	4	A header-tagged union reads its tag outside the value, so the value fits when it fits one variant.
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	TreeSchemasExampleChecker.use	method	private	15	
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	TreeSchemasWrittenRule	alias	private		
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	UUID	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	WRITTEN_FIX	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	WRITTEN_RULE	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	boundOf	function	private	3	
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	isCalendarDate	function	private		
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	isDateTime	function	private		RFC 3339 `date-time` as ADR 0003 section 8 reads it: an offset is required, a leap second refused.
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	isRecord	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/example-check.ts	treeSchemasCheckWrittenExamples	function	export		Parses every example and default the run wrote against its use: each issue fails compilation at its pointer inside the value, or at the d...
+file	packages/core/compiler/src/passes/tree/schemas/extensions.ts	
+sym	packages/core/compiler/src/passes/tree/schemas/extensions.ts	EXTENSION_KEY	constant	private		`x-<prefix>-<key>`: the prefix holds no dash, so the key is everything after it.
+sym	packages/core/compiler/src/passes/tree/schemas/extensions.ts	PLACES	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/extensions.ts	TreeSchemasExtensionHolder	interface	export		A mapping holding written extension values, and the place of the IR element they extend.
+sym	packages/core/compiler/src/passes/tree/schemas/extensions.ts	catalogueHolders	function	private		The mappings outside the schemas that hold extension values: the api, every tree node, rights, rules, scopes.
+sym	packages/core/compiler/src/passes/tree/schemas/extensions.ts	isPlace	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/extensions.ts	treeSchemasCompileExtensionKeys	function	export		Compiles the `extensions` catalogue into its declarations, each schema a position no use reads.
+sym	packages/core/compiler/src/passes/tree/schemas/extensions.ts	treeSchemasExtensionSlot	function	export		The IR slot `{ <prefix>: { <key>: value } }` of the extension values a mapping writes, each copied.
+sym	packages/core/compiler/src/passes/tree/schemas/extensions.ts	treeSchemasHasExtensions	constant	export		Whether a mapping writes any extension key.
+file	packages/core/compiler/src/passes/tree/schemas/index.ts	The tree.schemas half (ADR 0006): schemas, scalars, enums and extension keys.
+file	packages/core/compiler/src/passes/tree/schemas/operations.ts	
+sym	packages/core/compiler/src/passes/tree/schemas/operations.ts	BATCH_OP	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/operations.ts	BODY_SOURCE	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/operations.ts	BodyRoute	interface	private		
+sym	packages/core/compiler/src/passes/tree/schemas/operations.ts	INHERIT	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/operations.ts	VERSIONED_OPS	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/operations.ts	Version	interface	private		A versioned write: where its version is read and the item property it is compared with.
+sym	packages/core/compiler/src/passes/tree/schemas/operations.ts	addVersionProperty	function	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/operations.ts	batchIds	function	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/operations.ts	checkVersionField	function	private	2	Grammar section 6: the item of a `concurrency` owner has the property `field`, whatever the version source.
+sym	packages/core/compiler/src/passes/tree/schemas/operations.ts	fieldType	function	private	2	The version is typed like the item property it is compared with; a missing one is reported per owner.
+sym	packages/core/compiler/src/passes/tree/schemas/operations.ts	idTypeOf	function	private	2	The type of a collection's one id parameter: the entry of its `id` fields map, or the one property of the object schema it names.
+sym	packages/core/compiler/src/passes/tree/schemas/operations.ts	itemProperty	function	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/operations.ts	refersToSchema	function	private	3	A ref type use and a union variant both name their schema in a `schema` member.
+sym	packages/core/compiler/src/passes/tree/schemas/operations.ts	refuseNonObjectInput	function	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/operations.ts	treeSchemasCompileBatchInputs	function	export		Writes the ids input of each `batch` op without a declared `input`, and its use at the op entry.
+sym	packages/core/compiler/src/passes/tree/schemas/operations.ts	treeSchemasCompileVersionProperties	function	export		Adds the version property of a body version source to the input schema of each versioned write, after its authored properties.
+sym	packages/core/compiler/src/passes/tree/schemas/operations.ts	useOutsideInputs	function	private	2	Where a schema is used besides the inputs of the given routes: another schema position, or a schema that refers to it.
+sym	packages/core/compiler/src/passes/tree/schemas/operations.ts	versionOf	function	private		ADR 0002 section 6: `update` and `delete` take their resource's `concurrency`; a member route only with `concurrency: inherit`.
+sym	packages/core/compiler/src/passes/tree/schemas/operations.ts	versionedAncestor	function	private	2	
+file	packages/core/compiler/src/passes/tree/schemas/pass.ts	
+sym	packages/core/compiler/src/passes/tree/schemas/pass.ts	TreeSchemasServiceState	interface	export		What the run compiled that the service answers from.
+sym	packages/core/compiler/src/passes/tree/schemas/pass.ts	copiedMap	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/pass.ts	treeSchemasPass	constant	export		
+sym	packages/core/compiler/src/passes/tree/schemas/pass.ts	treeSchemasService	function	export		The schema service over the type uses, query wires, schemas and enums the run compiled: each answer a new copy, the run's state unreachable.
+file	packages/core/compiler/src/passes/tree/schemas/pattern.ts	The portable regular expressions of ADR 0003 section 9: a written pattern is parsed against the kept subset and stored with its normalise...
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	Atom	interface	private		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	BACKTRACKING_FIX	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	CLASS_SYNTAX	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	DIGITS	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	Fragment	interface	private		What the backtracking checks know of a parsed fragment besides its normalised text: the code points it can start and end with, the charac...
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	LINE_ENDS	constant	private		What `.` never matches: \n, \r, U+0085, U+2028 and U+2029.
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	MAX_CODE_POINT	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	MAX_GROUP_DEPTH	constant	private		The parser recurses once per group: deeper nesting is refused before it exhausts the stack.
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	MAX_REPEAT	constant	private		RE2 refuses a repetition count above 1000, so a portable pattern stays within it.
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	METACHARACTERS	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	Matched	interface	private		A single-character atom: its normalised text and the code points it matches.
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	ONCE	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	POLYNOMIAL_FIX	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	PORTABLE_FIX	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	PatternParser	class	private		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	PatternParser.alternation	method	private	5	
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	PatternParser.atom	method	private	23	
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	PatternParser.characterClass	method	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	PatternParser.classItem	method	private	3	One class member: a code point, or undefined for a shorthand whose ranges it added to `ranges`.
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	PatternParser.constructor	method	public	2	
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	PatternParser.count	method	private	10	
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	PatternParser.counted	method	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	PatternParser.escape	method	private	4	
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	PatternParser.group	method	private	7	
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	PatternParser.next	method	private	6	
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	PatternParser.noQuantifier	method	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	PatternParser.parse	method	public		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	PatternParser.peek	method	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	PatternParser.quantifier	method	private	4	
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	PatternParser.sequence	method	private	4	
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	PatternParser.writtenQuantifier	method	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	PatternRefusal	class	private		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	PatternRefusal.constructor	method	public		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	Range	alias	private		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	Repetition	interface	private		A quantifier as written: its normalised text and its bounds, `max` undefined when unbounded.
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	SHORTHANDS	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	SPACE	constant	private		\t \n \v \f \r and the space: ASCII only, as ADR 0003 section 9 fixes it.
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	SYMBOL_BOUNDS	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	SequenceItem	interface	private		One item of a sequence: an atom and the quantifier written after it, if any.
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	TreeSchemasPatternResult	alias	export		The result of normalising a pattern: its normalised form, or why it is refused and how to fix it.
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	WORD	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	anyOverlap	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	anyTwoOverlap	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	classText	function	private		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	codePointText	function	private		A code point as text: astral and invisible ones as `\u` escapes, the characters `syntax` names escaped.
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	complement	function	private		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	hex	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	isInvisible	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	isOptional	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	literal	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	matching	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	merged	function	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	overlaps	constant	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	refuse	function	private		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	refuseBacktracking	function	private		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	refuseExponentialRepetition	function	private		A repetition that can run more than once must not wrap a fragment that can split one text several ways: one whose trailing repetition can...
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	refusePolynomialBacktracking	function	private		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	runsAtMostOnce	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	treeSchemasEscapePatternLiteral	function	export		Escapes every character ADR 0003 section 9 lets a pattern escape, so `text` matches itself literally.
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	treeSchemasNormalizePattern	function	export		Parses a written pattern against the portable subset and returns its normalised form (ADR 0003 section 9).
+sym	packages/core/compiler/src/passes/tree/schemas/pattern.ts	varies	constant	private		
+file	packages/core/compiler/src/passes/tree/schemas/positions.ts	
+sym	packages/core/compiler/src/passes/tree/schemas/positions.ts	BOTH	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/positions.ts	FIELDS_MAPS	constant	private		Every fields map of a route is read from the request; an optional query field may hold a default (ADR 0003 section 10).
+sym	packages/core/compiler/src/passes/tree/schemas/positions.ts	INPUT	constant	private		The directions of ADR 0003 section 4, by position kind.
+sym	packages/core/compiler/src/passes/tree/schemas/positions.ts	OPERATION_KINDS	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/positions.ts	OUTPUT	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/positions.ts	RouteRole	alias	private		The name an inline schema at a route position is hoisted under: the operation's segments and the position's role (ADR 0007 section 3); a ...
+sym	packages/core/compiler/src/passes/tree/schemas/positions.ts	headerDirections	constant	private		A header declaration's schema is used as its `in` says; a version token (no `in`) is read and answered.
+sym	packages/core/compiler/src/passes/tree/schemas/positions.ts	paramsAt	constant	private		The params of a right, rule or error: a fields map hoisted as `<owner>Params` (ADR 0007 section 3).
+sym	packages/core/compiler/src/passes/tree/schemas/positions.ts	positionAt	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/positions.ts	responseName	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/positions.ts	routeFieldsAt	constant	private		A fields map entry: an inline schema there is named as a property of the map's derived name.
+sym	packages/core/compiler/src/passes/tree/schemas/positions.ts	routeName	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/positions.ts	treeSchemasCompileDeclarations	function	export		Compiles the schemas written in the catalogues besides `schemas`.
+sym	packages/core/compiler/src/passes/tree/schemas/positions.ts	treeSchemasCompileRoutes	function	export		Compiles the route positions of the tree (ADR 0002 sections 6 and 7), an inline schema hoisted under the name its operation derives.
+file	packages/core/compiler/src/passes/tree/schemas/property.ts	
+sym	packages/core/compiler/src/passes/tree/schemas/property.ts	treeSchemasDerivedProperty	function	export		
+file	packages/core/compiler/src/passes/tree/schemas/query-wire.ts	
+sym	packages/core/compiler/src/passes/tree/schemas/query-wire.ts	Encoding	alias	private		
+sym	packages/core/compiler/src/passes/tree/schemas/query-wire.ts	FIELD_MEDIA	constant	private		The `inputMedia` words whose body names each value by a field, as a query string does.
+sym	packages/core/compiler/src/passes/tree/schemas/query-wire.ts	LISTS	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/query-wire.ts	OBJECTS	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/query-wire.ts	ROUTE_KINDS	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/query-wire.ts	SINGLE	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/query-wire.ts	SingleKind	alias	private		
+sym	packages/core/compiler/src/passes/tree/schemas/query-wire.ts	encodingOf	function	private		
+sym	packages/core/compiler/src/passes/tree/schemas/query-wire.ts	isListOfSingles	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/query-wire.ts	isMap	constant	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/query-wire.ts	refuseMapField	function	private	2	A query string, a form or a header names each value by a declared key: no wire encodes a map's free keys.
+sym	packages/core/compiler/src/passes/tree/schemas/query-wire.ts	refuseMapFormProof	function	private	2	A body proof on a form or multipart route travels as one more field of the form.
+sym	packages/core/compiler/src/passes/tree/schemas/query-wire.ts	singleKind	function	private		
+sym	packages/core/compiler/src/passes/tree/schemas/query-wire.ts	treeSchemasFormProofRoutes	function	export		The body proofs a form or multipart input carries as a field (ADR 0002 section 9): each rule proof schema pointer, with the input pointer...
+sym	packages/core/compiler/src/passes/tree/schemas/query-wire.ts	treeSchemasQueryWires	function	export		The query wires of one run: every object property, query field and rule proof whose use has one.
+file	packages/core/compiler/src/passes/tree/schemas/raw.ts	
+sym	packages/core/compiler/src/passes/tree/schemas/raw.ts	TreeSchemasProblem	interface	export		A located problem of the half's run, its other locations by pointer.
+sym	packages/core/compiler/src/passes/tree/schemas/raw.ts	TreeSchemasRaw	alias	export		
+sym	packages/core/compiler/src/passes/tree/schemas/raw.ts	TreeSchemasRawObject	alias	export		
+sym	packages/core/compiler/src/passes/tree/schemas/raw.ts	TreeSchemasReporter	class	export		Origins and diagnostics at pointers of the merged raw tree.
+sym	packages/core/compiler/src/passes/tree/schemas/raw.ts	TreeSchemasReporter.constructor	method	public		
+sym	packages/core/compiler/src/passes/tree/schemas/raw.ts	TreeSchemasReporter.error	method	public		
+sym	packages/core/compiler/src/passes/tree/schemas/raw.ts	TreeSchemasReporter.located	method	private	4	
+sym	packages/core/compiler/src/passes/tree/schemas/raw.ts	TreeSchemasReporter.origin	method	public	2	The origin of a node the half read; a pointer naming nothing is a bug of the half.
+sym	packages/core/compiler/src/passes/tree/schemas/raw.ts	TreeSchemasReporter.resolves	method	public		Whether a node of the merged raw tree sits at `pointer`.
+sym	packages/core/compiler/src/passes/tree/schemas/raw.ts	escapeSegment	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/raw.ts	treeSchemasEntries	function	export		The own entries of a raw mapping, in written order; none when `value` is no mapping.
+sym	packages/core/compiler/src/passes/tree/schemas/raw.ts	treeSchemasIsObject	constant	export		
+sym	packages/core/compiler/src/passes/tree/schemas/raw.ts	treeSchemasMember	function	export		The own member `key` of a raw mapping; undefined when absent or when `value` is no mapping.
+sym	packages/core/compiler/src/passes/tree/schemas/raw.ts	treeSchemasPointer	constant	export		The pointer below `base` through `segments` (RFC 6901).
+file	packages/core/compiler/src/passes/tree/schemas/relays.ts	
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	CATALOGUES	constant	private		Each catalogue a copy is read from, with the IR definition it is checked against and its kind in messages.
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	CatalogueDefinition	alias	private		
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	CatalogueName	alias	private		
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	CopySite	interface	private		
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	Declaration	alias	private		
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	DeclarationKind	alias	private		
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	ERROR_STATUS	constant	private		The first status of an error response: the copied shape holds the success responses only.
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	FirstCopy	interface	private		
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	IGNORED_MEMBERS	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	RelayCopier	class	private		
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	RelayCopier.compareFirst	method	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	RelayCopier.compareLocal	method	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	RelayCopier.constructor	method	public		
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	RelayCopier.copied	method	private	22	
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	RelayCopier.copyOf	method	private	5	A copy of a declaration of the public api, once per name and api; undefined once seen, or when it holds what this IR revision does not kn...
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	RelayCopier.copyRoute	method	public		
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	RelayCopier.enumOf	method	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	RelayCopier.extensionKey	method	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	RelayCopier.join	method	private	6	A declaration this api lacks is copied once; a later copy of that id from another api is compared with it.
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	RelayCopier.reach	method	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	RelayCopier.reportUnknowns	method	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	RelayCopier.scalar	method	private	3	
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	RelayCopier.schema	method	private	12	
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	RelayedOperation	alias	private		The operation members a relay route's copied shape is read from.
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	TreeSchemasLocalDeclarations	interface	export		This api's declarations a copy is compared with, by id.
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	TreeSchemasRelayCopies	interface	export		What the relay routes of the api copy: the declarations this api lacks, and every copied use.
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	TreeSchemasRelayUse	interface	export		A use of a relay route's copied shape, in the direction its position is read or written.
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	WRITTEN_VALUE_MEMBERS	constant	private		The members holding values the contract wrote: compared whole, since an `origin` key there is data.
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	comparedMember	function	private	2	A `derivedFrom.from` origin is compared without the api a copy marked on it, as an `origin` is not compared.
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	contentOf	constant	private		What two declarations of one name must agree on: everything but the directions, which each api takes from its own uses, and the origins, ...
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	extensionKeyIds	function	private		The extension key ids a copied schema's values use: its own and its properties'.
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	isCopiedOrigin	constant	private		A copied declaration passed the IR's closed check, so an `origin` or `derivedFrom.from` member there is an origin.
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	operationUses	function	private		A member the public api's tree.nodes has not written holds no use to copy.
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	publicOperation	function	private		The public operation a relay route names, from a workspace api that ran or an import; undefined when neither holds it, or when the import...
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	relayTarget	function	private		`relays: <api>.<operationId>`: the api is the text before the first dot.
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	treeSchemasCopyRelayDeclarations	function	export		Copies the declarations each relay route's public operation uses (ADR 0002 section 7) from the derived draft of the workspace api it name...
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	withApiOrigin	function	private		
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	withApiOrigins	function	private		Every origin of a copied declaration keeps its pointer and layer and names the public api: each `origin` and each origin of a `derivedFro...
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	withoutIgnored	function	private		
+sym	packages/core/compiler/src/passes/tree/schemas/relays.ts	withoutOriginApi	function	private	2	
+file	packages/core/compiler/src/passes/tree/schemas/scalars.ts	
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	BOUNDS	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	Bound	interface	private		
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	DECIMAL	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	LENGTHS	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	LOWER_BOUNDS	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	MAX_FRACTION_DIGITS	constant	private		A double holds 15 to 17 significant digits: a fraction whose shortest form takes 17 was written with digits the loaded number may no long...
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	PASSWORD	constant	private		What `sensitive` emits; never written as a format or a named format.
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	RefinementTarget	interface	private		
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	TreeSchemasScalars	class	export		The scalar uses of the api: plain scalars, portable formats and the named formats of `scalars`.
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	TreeSchemasScalars.all	method	public		Every named format of the `scalars` catalogue, in written order; a refused one is left out.
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	TreeSchemasScalars.bound	method	private	5	
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	TreeSchemasScalars.checkFormatBesideType	method	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	TreeSchemasScalars.checkRanges	method	private	4	
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	TreeSchemasScalars.compileDeclaration	method	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	TreeSchemasScalars.constructor	method	public		
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	TreeSchemasScalars.declaration	method	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	TreeSchemasScalars.namedFormatUse	method	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	TreeSchemasScalars.passwordFormat	method	private	3	
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	TreeSchemasScalars.pattern	method	private	5	
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	TreeSchemasScalars.refinements	method	private	21	
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	TreeSchemasScalars.unknownFormat	method	private	3	
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	TreeSchemasScalars.use	method	public	2	The scalar use of a mapping with `type`, or of a named format written without one.
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	UPPER_BOUNDS	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	emptyBetween	function	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	emptyRanges	function	private		The bounds no value fits between: a lower bound above an upper one, equal to it with either exclusive, or, for an integer, no integer lef...
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	highestInteger	constant	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	lowestInteger	constant	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	portableTypeOf	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	significantDigits	constant	private	2	
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	treeSchemasDecimalLiteral	function	private		A number as the decimal literal string of its loaded value: undefined for an integer beyond the safe range or a fraction whose shortest f...
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	treeSchemasDocs	function	export	2	The docs of a schema: its `title` as the summary, and its `description`.
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	treeSchemasPortableFormats	constant	private		The portable formats of ADR 0003 section 8, each with the type it is written beside.
+sym	packages/core/compiler/src/passes/tree/schemas/scalars.ts	withoutExponent	function	private	2	A fraction's shortest form as plain digits: JavaScript writes one below 1e-6 with an exponent (`1e-7`).
+file	packages/core/compiler/src/passes/tree/schemas/test-support.ts	
+sym	packages/core/compiler/src/passes/tree/schemas/test-support.ts	FIXTURES	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/test-support.ts	REFERENCE	constant	private		
+sym	packages/core/compiler/src/passes/tree/schemas/test-support.ts	TreeSchemasRun	interface	export		
+sym	packages/core/compiler/src/passes/tree/schemas/test-support.ts	run	function	private		
+sym	packages/core/compiler/src/passes/tree/schemas/test-support.ts	treeSchemasRules	constant	export		The rules of a run's diagnostics, without the `seampact/tree/` prefix.
+sym	packages/core/compiler/src/passes/tree/schemas/test-support.ts	treeSchemasRunApi	constant	export		tree.schemas on a single api file `api.yaml` named `t`, its catalogues given as YAML text; `relayed` holds the drafts of the workspace ap...
+sym	packages/core/compiler/src/passes/tree/schemas/test-support.ts	treeSchemasRunFixture	constant	export		tree.schemas on the `api.yaml` of a fixture under `fixtures/passes/tree-schemas/<name>`.
+sym	packages/core/compiler/src/passes/tree/schemas/test-support.ts	treeSchemasRunReference	constant	export		tree.schemas on the reference contract, for one of its apis; tasksService relays from the after-tree draft of tasks.

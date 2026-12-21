@@ -1,0 +1,82 @@
+dir	skills/seampact-implement-handler/references		
+file	skills/seampact-implement-handler/references/adonisjs.md	Page: https://jubasse.github.io/seampact/backend/adonisjs/
+doc	skills/seampact-implement-handler/references/adonisjs.md	#	AdonisJS		hooks
+doc	skills/seampact-implement-handler/references/adonisjs.md	##	Write a handler		
+doc	skills/seampact-implement-handler/references/adonisjs.md	###	Who is calling		
+doc	skills/seampact-implement-handler/references/adonisjs.md	##	Paging		
+doc	skills/seampact-implement-handler/references/adonisjs.md	##	Wire it in		hooks
+file	skills/seampact-implement-handler/references/api-platform.md	Page: https://jubasse.github.io/seampact/backend/api-platform/
+doc	skills/seampact-implement-handler/references/api-platform.md	#	API Platform		
+doc	skills/seampact-implement-handler/references/api-platform.md	##	Write a handler		
+doc	skills/seampact-implement-handler/references/api-platform.md	##	Wire it in		
+file	skills/seampact-implement-handler/references/drf.md	Page: https://jubasse.github.io/seampact/backend/drf/
+doc	skills/seampact-implement-handler/references/drf.md	#	Django REST Framework		
+doc	skills/seampact-implement-handler/references/drf.md	##	Write a handler		
+doc	skills/seampact-implement-handler/references/drf.md	###	Who is calling		
+doc	skills/seampact-implement-handler/references/drf.md	##	Paging		
+doc	skills/seampact-implement-handler/references/drf.md	##	Wire it in		
+file	skills/seampact-implement-handler/references/express.md	Page: https://jubasse.github.io/seampact/backend/express/
+doc	skills/seampact-implement-handler/references/express.md	#	Express		hooks
+doc	skills/seampact-implement-handler/references/express.md	##	Write a handler		
+doc	skills/seampact-implement-handler/references/express.md	###	Who is calling		
+doc	skills/seampact-implement-handler/references/express.md	##	Paging		
+doc	skills/seampact-implement-handler/references/express.md	##	Wire it in		hooks
+file	skills/seampact-implement-handler/references/fastapi.md	Page: https://jubasse.github.io/seampact/backend/fastapi/
+doc	skills/seampact-implement-handler/references/fastapi.md	#	FastAPI		
+doc	skills/seampact-implement-handler/references/fastapi.md	##	Write a handler		
+doc	skills/seampact-implement-handler/references/fastapi.md	###	Who is calling		
+doc	skills/seampact-implement-handler/references/fastapi.md	##	Paging		
+doc	skills/seampact-implement-handler/references/fastapi.md	##	Wire it in		
+file	skills/seampact-implement-handler/references/fastify.md	Page: https://jubasse.github.io/seampact/backend/fastify/
+doc	skills/seampact-implement-handler/references/fastify.md	#	Fastify		hooks
+doc	skills/seampact-implement-handler/references/fastify.md	##	Write a handler		
+doc	skills/seampact-implement-handler/references/fastify.md	###	Who is calling		
+doc	skills/seampact-implement-handler/references/fastify.md	##	Paging		
+doc	skills/seampact-implement-handler/references/fastify.md	##	Wire it in		hooks
+file	skills/seampact-implement-handler/references/hono.md	Page: https://jubasse.github.io/seampact/backend/hono/
+doc	skills/seampact-implement-handler/references/hono.md	#	Hono		hooks
+doc	skills/seampact-implement-handler/references/hono.md	##	Write a handler		
+doc	skills/seampact-implement-handler/references/hono.md	###	Who is calling		
+doc	skills/seampact-implement-handler/references/hono.md	##	Paging		
+doc	skills/seampact-implement-handler/references/hono.md	##	Wire it in		hooks
+file	skills/seampact-implement-handler/references/laravel.md	Page: https://jubasse.github.io/seampact/backend/laravel/
+doc	skills/seampact-implement-handler/references/laravel.md	#	Laravel		pack-laravel
+doc	skills/seampact-implement-handler/references/laravel.md	##	Write a handler		
+doc	skills/seampact-implement-handler/references/laravel.md	###	Who is calling		
+doc	skills/seampact-implement-handler/references/laravel.md	###	With Eloquent		
+doc	skills/seampact-implement-handler/references/laravel.md	##	Paging		pack-laravel
+doc	skills/seampact-implement-handler/references/laravel.md	##	Wire it in		
+doc	skills/seampact-implement-handler/references/laravel.md	###	Route names and URLs		
+file	skills/seampact-implement-handler/references/nestjs.md	Page: https://jubasse.github.io/seampact/backend/nestjs/
+doc	skills/seampact-implement-handler/references/nestjs.md	#	NestJS		
+doc	skills/seampact-implement-handler/references/nestjs.md	##	Write a handler		
+doc	skills/seampact-implement-handler/references/nestjs.md	###	Who is calling		
+doc	skills/seampact-implement-handler/references/nestjs.md	###	Read one part of the input		
+doc	skills/seampact-implement-handler/references/nestjs.md	##	Paging		
+doc	skills/seampact-implement-handler/references/nestjs.md	##	Wire it in		
+doc	skills/seampact-implement-handler/references/nestjs.md	###	Hooks that need providers		
+doc	skills/seampact-implement-handler/references/nestjs.md	###	Your own JSON parser and filters		
+file	skills/seampact-implement-handler/references/nextjs.md	Page: https://jubasse.github.io/seampact/backend/nextjs/
+doc	skills/seampact-implement-handler/references/nextjs.md	#	Next.js		hooks
+doc	skills/seampact-implement-handler/references/nextjs.md	##	Write a handler		
+doc	skills/seampact-implement-handler/references/nextjs.md	##	Wire it in		hooks
+file	skills/seampact-implement-handler/references/ninja.md	Page: https://jubasse.github.io/seampact/backend/ninja/
+doc	skills/seampact-implement-handler/references/ninja.md	#	Django Ninja		
+doc	skills/seampact-implement-handler/references/ninja.md	##	Write a handler		
+doc	skills/seampact-implement-handler/references/ninja.md	###	Who is calling		
+doc	skills/seampact-implement-handler/references/ninja.md	##	Paging		
+doc	skills/seampact-implement-handler/references/ninja.md	##	Wire it in		
+file	skills/seampact-implement-handler/references/spring-boot.md	Page: https://jubasse.github.io/seampact/backend/spring-boot/
+doc	skills/seampact-implement-handler/references/spring-boot.md	#	Spring Boot		pack-spring
+doc	skills/seampact-implement-handler/references/spring-boot.md	##	Write a handler		
+doc	skills/seampact-implement-handler/references/spring-boot.md	###	Who is calling		
+doc	skills/seampact-implement-handler/references/spring-boot.md	##	Paging		pack-spring
+doc	skills/seampact-implement-handler/references/spring-boot.md	##	Wire it in		
+file	skills/seampact-implement-handler/references/symfony.md	Page: https://jubasse.github.io/seampact/backend/symfony/
+doc	skills/seampact-implement-handler/references/symfony.md	#	Symfony		
+doc	skills/seampact-implement-handler/references/symfony.md	##	Write a handler		
+doc	skills/seampact-implement-handler/references/symfony.md	###	Who is calling		
+doc	skills/seampact-implement-handler/references/symfony.md	###	With Doctrine		
+doc	skills/seampact-implement-handler/references/symfony.md	##	Paging		
+doc	skills/seampact-implement-handler/references/symfony.md	##	Wire it in		
+doc	skills/seampact-implement-handler/references/symfony.md	###	Route names and URLs		

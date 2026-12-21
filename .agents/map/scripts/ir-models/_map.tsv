@@ -1,0 +1,290 @@
+dir	scripts/ir-models		Writes or checks the native IR models of the targets.
+file	scripts/ir-models/README.md	Writes or checks the native IR models of the targets.
+file	scripts/ir-models/cli.ts	
+sym	scripts/ir-models/cli.ts	CliOptions	interface	private		
+sym	scripts/ir-models/cli.ts	EXIT_FAILED	constant	private		
+sym	scripts/ir-models/cli.ts	EXIT_OK	constant	private		
+sym	scripts/ir-models/cli.ts	EXIT_USAGE	constant	private		
+sym	scripts/ir-models/cli.ts	REPO_ROOT	constant	private		
+sym	scripts/ir-models/cli.ts	USAGE	constant	private		
+sym	scripts/ir-models/cli.ts	main	function	private		
+sym	scripts/ir-models/cli.ts	parseOptions	function	private		
+file	scripts/ir-models/corpus.ts	
+sym	scripts/ir-models/corpus.ts	CATALOGUE_ERROR	constant	private		
+sym	scripts/ir-models/corpus.ts	CATALOGUE_RIGHT	constant	private		
+sym	scripts/ir-models/corpus.ts	CORPUS_FILE	constant	export		
+sym	scripts/ir-models/corpus.ts	CaseInput	alias	private		
+sym	scripts/ir-models/corpus.ts	CorpusCase	alias	export		
+sym	scripts/ir-models/corpus.ts	CorpusEdit	alias	export		
+sym	scripts/ir-models/corpus.ts	CorpusLiteral	alias	export		
+sym	scripts/ir-models/corpus.ts	CorpusRefusal	alias	export		A refusal as the native readers must give it.
+sym	scripts/ir-models/corpus.ts	CorpusSupport	alias	export		
+sym	scripts/ir-models/corpus.ts	CorpusVerdict	alias	export		
+sym	scripts/ir-models/corpus.ts	EVERY_MEMBER	constant	private		
+sym	scripts/ir-models/corpus.ts	EXAMPLES_DIRECTORY	constant	export		
+sym	scripts/ir-models/corpus.ts	EXAMPLE_FILES	constant	private		The examples that stand for themselves: what each says is in the IR README, the verdict is computed.
+sym	scripts/ir-models/corpus.ts	HUNDRED_DIGITS	constant	private		
+sym	scripts/ir-models/corpus.ts	MINIMAL	constant	private		
+sym	scripts/ir-models/corpus.ts	MUST_ACT_CODE	constant	export		The refusal of an unknown tag or value of a must-act definition: the TypeScript reader has no code for it.
+sym	scripts/ir-models/corpus.ts	MustActLocation	interface	private		
+sym	scripts/ir-models/corpus.ts	REPO_ROOT	constant	private		
+sym	scripts/ir-models/corpus.ts	RESPONSE_STATUS	constant	private		
+sym	scripts/ir-models/corpus.ts	SUPPORTS	constant	private		
+sym	scripts/ir-models/corpus.ts	catalogueCase	function	private		
+sym	scripts/ir-models/corpus.ts	catalogueCases	function	private		A catalogue key that looks like an integer, and one that is a JavaScript prototype member name.
+sym	scripts/ir-models/corpus.ts	compareText	constant	private		
+sym	scripts/ir-models/corpus.ts	corpusCaseInputs	function	export		
+sym	scripts/ir-models/corpus.ts	corpusCases	function	export		
+sym	scripts/ir-models/corpus.ts	corpusSupports	function	export		
+sym	scripts/ir-models/corpus.ts	documentTextOf	function	export		The document text of a case: the example, its edits, then its literals written as they are.
+sym	scripts/ir-models/corpus.ts	exampleCases	function	private		
+sym	scripts/ir-models/corpus.ts	exampleText	function	export		
+sym	scripts/ir-models/corpus.ts	generateCorpus	function	export		The corpus file: the support declarations and the cases, in Biome's JSON layout.
+sym	scripts/ir-models/corpus.ts	isContainer	function	private		
+sym	scripts/ir-models/corpus.ts	literalCase	constant	private		
+sym	scripts/ir-models/corpus.ts	literalCases	function	private		The number literals of the PR #42 reviews: the readers accept and refuse the same text.
+sym	scripts/ir-models/corpus.ts	literalPlaceholder	constant	private		
+sym	scripts/ir-models/corpus.ts	mustActCases	function	private		
+sym	scripts/ir-models/corpus.ts	mustActLocations	function	private		The first place of every must-act union and open enum in the every-member example.
+sym	scripts/ir-models/corpus.ts	mustActRefusals	function	private		
+sym	scripts/ir-models/corpus.ts	parentOf	function	private		
+sym	scripts/ir-models/corpus.ts	refusalsOf	function	private		
+sym	scripts/ir-models/corpus.ts	removeAt	function	private		
+sym	scripts/ir-models/corpus.ts	segmentsOf	function	private		
+sym	scripts/ir-models/corpus.ts	setAt	function	private		
+sym	scripts/ir-models/corpus.ts	standaloneTagCases	function	private		A variant used on its own (`Scalar.type`) is not a union: its tag is a fixed value, not a choice.
+sym	scripts/ir-models/corpus.ts	supportCases	function	private		
+sym	scripts/ir-models/corpus.ts	supportRefusalOf	function	private		
+sym	scripts/ir-models/corpus.ts	unescapePointerSegment	constant	private		
+sym	scripts/ir-models/corpus.ts	validator	constant	private		
+sym	scripts/ir-models/corpus.ts	verdictOf	function	export		What the TypeScript reader does with `text`: the same order of checks as the native readers.
+file	scripts/ir-models/generate.ts	
+sym	scripts/ir-models/generate.ts	GENERATED_DIRECTORIES	constant	private		The directories the generator owns whole: a file there that it does not write is stale.
+sym	scripts/ir-models/generate.ts	JSON_INDENT	constant	private		
+sym	scripts/ir-models/generate.ts	JsonValue	alias	export		
+sym	scripts/ir-models/generate.ts	MAPPING_TABLE_FILE	constant	export		
+sym	scripts/ir-models/generate.ts	MappingEntry	alias	export		
+sym	scripts/ir-models/generate.ts	OrphanEntry	interface	export		
+sym	scripts/ir-models/generate.ts	PYTHON_BYTECODE_CACHE	constant	private		Python writes its bytecode cache beside the modules it imports; git ignores it and it is never stale.
+sym	scripts/ir-models/generate.ts	WRITE_COMMAND	constant	export		
+sym	scripts/ir-models/generate.ts	biomeStableJson	function	export	2	Biome's JSON layout for the shapes the generator writes: one member per line, and an array of scalars on one line (the arrays written her...
+sym	scripts/ir-models/generate.ts	findOrphanFiles	function	export		The entries of the generated directories under `root` that the generator does not write.
+sym	scripts/ir-models/generate.ts	findStaleFiles	function	export		The generated files whose committed copy under `root` differs, each with why.
+sym	scripts/ir-models/generate.ts	generateIrModels	function	export		
+sym	scripts/ir-models/generate.ts	mappingTable	function	export		
+sym	scripts/ir-models/generate.ts	mappingTableJson	function	private	2	
+file	scripts/ir-models/kotlin.ts	
+sym	scripts/ir-models/kotlin.ts	INDENT	constant	private		
+sym	scripts/ir-models/kotlin.ts	KOTLIN_CLAIMED_NAMES	constant	export		The names the generated files define beside the definitions, import, or take from `kotlin.*`: a definition with one of these names would ...
+sym	scripts/ir-models/kotlin.ts	KOTLIN_MODEL_DIRECTORY	constant	export		
+sym	scripts/ir-models/kotlin.ts	KOTLIN_PACKAGE	constant	export		
+sym	scripts/ir-models/kotlin.ts	KotlinContext	interface	export		
+sym	scripts/ir-models/kotlin.ts	KotlinEmitter	class	private	2	
+sym	scripts/ir-models/kotlin.ts	KotlinEmitter.alias	method	private	4	
+sym	scripts/ir-models/kotlin.ts	KotlinEmitter.constructor	method	public		
+sym	scripts/ir-models/kotlin.ts	KotlinEmitter.definition	method	public	29	
+sym	scripts/ir-models/kotlin.ts	KotlinEmitter.struct	method	private	5	
+sym	scripts/ir-models/kotlin.ts	KotlinEmitter.type	method	private	14	
+sym	scripts/ir-models/kotlin.ts	KotlinEmitter.typeName	method	private	2	
+sym	scripts/ir-models/kotlin.ts	MODEL_FILE_ANNOTATIONS	constant	private	2	`@EncodeDefault` writes a variant's fixed tag and `@Required` refuses a document without it; every `Long` reads through the IR integer se...
+sym	scripts/ir-models/kotlin.ts	MODEL_IMPORTS	constant	private	2	
+sym	scripts/ir-models/kotlin.ts	RESERVED_ESCAPE	constant	private		
+sym	scripts/ir-models/kotlin.ts	SERIALIZER_SUFFIX	constant	private		
+sym	scripts/ir-models/kotlin.ts	SHAPES_TABLE	constant	private		
+sym	scripts/ir-models/kotlin.ts	SUPPORT_FILE_ANNOTATIONS	constant	private	2	
+sym	scripts/ir-models/kotlin.ts	SUPPORT_IMPORTS	constant	private	2	
+sym	scripts/ir-models/kotlin.ts	UNKNOWN_VARIANT	constant	private		
+sym	scripts/ir-models/kotlin.ts	assertTopLevelNamesDistinct	function	private	2	
+sym	scripts/ir-models/kotlin.ts	emitKotlin	function	export		The Kotlin model files, keyed by repository-relative path.
+sym	scripts/ir-models/kotlin.ts	fileText	function	private	4	
+sym	scripts/ir-models/kotlin.ts	headerLines	function	private	3	
+sym	scripts/ir-models/kotlin.ts	kdoc	function	private		
+sym	scripts/ir-models/kotlin.ts	kotlinFileName	function	private	2	
+sym	scripts/ir-models/kotlin.ts	kotlinShape	function	private	2	
+sym	scripts/ir-models/kotlin.ts	kotlinTypeName	function	private	2	
+sym	scripts/ir-models/kotlin.ts	propertyName	function	private		A member's Kotlin property name: its IR name, escaped when it is a Kotlin keyword (`in` becomes `in_`).
+sym	scripts/ir-models/kotlin.ts	serialNameAnnotation	function	private		
+sym	scripts/ir-models/kotlin.ts	shapeEntry	function	private	2	
+sym	scripts/ir-models/kotlin.ts	shapesLines	function	private	2	The shape table: every definition that holds a walked member, a union or an open enum, one function per schema file.
+sym	scripts/ir-models/kotlin.ts	supportLines	function	private	2	
+file	scripts/ir-models/model.ts	
+sym	scripts/ir-models/model.ts	AliasDefinition	interface	export		A string, integer, reference or map definition: a type alias in every model.
+sym	scripts/ir-models/model.ts	Construct	alias	private		
+sym	scripts/ir-models/model.ts	DEFINITION_REF	constant	private		A reference names a whole definition, of the same file or of a sibling file.
+sym	scripts/ir-models/model.ts	DISCRIMINATOR_KEYWORDS	constant	private		
+sym	scripts/ir-models/model.ts	DOCUMENT_KEYWORDS	constant	private		
+sym	scripts/ir-models/model.ts	Definition	alias	export		
+sym	scripts/ir-models/model.ts	DefinitionBase	interface	private		
+sym	scripts/ir-models/model.ts	EXTENSION_SLOT_DEFINITION	constant	export		The extension slot of ADR 0004 section 3: kept as a raw JSON object by every model.
+sym	scripts/ir-models/model.ts	ExtensionSlotDefinition	interface	export		
+sym	scripts/ir-models/model.ts	KEYWORDS	constant	private		The keywords each construct may carry.
+sym	scripts/ir-models/model.ts	KNOWN_VALUES_KEYWORD	constant	private		
+sym	scripts/ir-models/model.ts	MEMBER_NAME	constant	private		A member becomes a property in every model language, so its name must be an identifier as written.
+sym	scripts/ir-models/model.ts	MUST_ACT_KEYWORD	constant	private		
+sym	scripts/ir-models/model.ts	Member	interface	export		
+sym	scripts/ir-models/model.ts	NeutralModel	interface	export		
+sym	scripts/ir-models/model.ts	OpenEnumDefinition	interface	export		
+sym	scripts/ir-models/model.ts	SCHEMA_FILE_SUFFIX	constant	private		
+sym	scripts/ir-models/model.ts	SCHEMA_ID_PREFIX	constant	private		The schema file of each document of `IR_SCHEMA_DOCUMENTS`, by its `$id`.
+sym	scripts/ir-models/model.ts	StructDefinition	interface	export		
+sym	scripts/ir-models/model.ts	TypeRef	alias	export		
+sym	scripts/ir-models/model.ts	UnhandledSchemaError	class	export		
+sym	scripts/ir-models/model.ts	UnionDefinition	interface	export		
+sym	scripts/ir-models/model.ts	VariantTag	interface	export		
+sym	scripts/ir-models/model.ts	assertKeywords	function	private		
+sym	scripts/ir-models/model.ts	descriptionOf	function	private		
+sym	scripts/ir-models/model.ts	fail	function	private		
+sym	scripts/ir-models/model.ts	fileOf	function	private		
+sym	scripts/ir-models/model.ts	isSchemaNode	function	private		
+sym	scripts/ir-models/model.ts	keyTypeOf	function	private	2	
+sym	scripts/ir-models/model.ts	mapTypeOf	function	private	2	
+sym	scripts/ir-models/model.ts	memberOf	function	private	2	A string `const` is kept as the member's fixed value; `linkVariants` accepts it only as a variant's tag.
+sym	scripts/ir-models/model.ts	refName	function	private		
+sym	scripts/ir-models/model.ts	requiredNames	function	private	2	
+sym	scripts/ir-models/model.ts	structOf	function	private		
+sym	scripts/ir-models/model.ts	typeRefOf	function	private		The type of a member, an array item or a map value.
+file	scripts/ir-models/names.ts	
+sym	scripts/ir-models/names.ts	DefinitionNames	interface	export		
+sym	scripts/ir-models/names.ts	MODEL_LANGUAGES	constant	export		
+sym	scripts/ir-models/names.ts	ModelLanguage	alias	export		
+sym	scripts/ir-models/names.ts	NameCollisionError	class	export		
+sym	scripts/ir-models/names.ts	RESERVED_ESCAPE	constant	private		
+sym	scripts/ir-models/names.ts	TYPE_ROLE	constant	private		Every definition is a type, so it is judged with a type role.
+sym	scripts/ir-models/names.ts	assertDistinct	function	private	2	
+sym	scripts/ir-models/names.ts	comparable	function	private		
+sym	scripts/ir-models/names.ts	definitionNames	function	export		The names of every definition.
+sym	scripts/ir-models/names.ts	namesOf	function	private	2	
+file	scripts/ir-models/naming.ts	
+sym	scripts/ir-models/naming.ts	KOTLIN_NAMING_DIRECTORY	constant	export		
+sym	scripts/ir-models/naming.ts	KOTLIN_PACKAGE	constant	private		
+sym	scripts/ir-models/naming.ts	LIST_KEYS	constant	private		
+sym	scripts/ir-models/naming.ts	ListKey	alias	private		
+sym	scripts/ir-models/naming.ts	PHP_METHODS	constant	private		
+sym	scripts/ir-models/naming.ts	PHP_NAMESPACE	constant	private		
+sym	scripts/ir-models/naming.ts	PHP_NAMING_DIRECTORY	constant	export		
+sym	scripts/ir-models/naming.ts	ReservedList	interface	private		
+sym	scripts/ir-models/naming.ts	WORDS_PER_LINE	constant	private		
+sym	scripts/ir-models/naming.ts	chunked	function	private		
+sym	scripts/ir-models/naming.ts	emitNamingLists	function	export		The generated naming files, by repository path.
+sym	scripts/ir-models/naming.ts	header	constant	private		
+sym	scripts/ir-models/naming.ts	kotlinListLines	function	private		
+sym	scripts/ir-models/naming.ts	kotlinReservedWords	function	private		
+sym	scripts/ir-models/naming.ts	listOf	function	private		
+sym	scripts/ir-models/naming.ts	phpReservedWords	function	private		
+sym	scripts/ir-models/naming.ts	wordsOf	function	private		
+file	scripts/ir-models/php-support.ts	The fixed PHP classes the generated model needs beside the definitions: the hydration and encoding helpers, the exception, the optional-o...
+sym	scripts/ir-models/php-support.ts	EXCEPTION	constant	private		
+sym	scripts/ir-models/php-support.ts	HYDRATION	constant	private		
+sym	scripts/ir-models/php-support.ts	OPAQUE	constant	private		
+sym	scripts/ir-models/php-support.ts	PHP_SUPPORT_FILES	constant	export		The class name and body (without the file header) of each fixed support file.
+sym	scripts/ir-models/php-support.ts	SHAPE	constant	private		
+file	scripts/ir-models/php.ts	
+sym	scripts/ir-models/php.ts	HYDRATION	constant	private		
+sym	scripts/ir-models/php.ts	INDENT	constant	private		
+sym	scripts/ir-models/php.ts	PHP_CLAIMED_NAMES	constant	export		The classes the generated files define beside the definitions: a definition with one of these names would clash.
+sym	scripts/ir-models/php.ts	PHP_MODEL_DIRECTORY	constant	export		
+sym	scripts/ir-models/php.ts	PHP_NAMESPACE	constant	export		
+sym	scripts/ir-models/php.ts	PhpContext	interface	export		
+sym	scripts/ir-models/php.ts	PhpEmitter	class	private	2	
+sym	scripts/ir-models/php.ts	PhpEmitter.className	method	private	7	
+sym	scripts/ir-models/php.ts	PhpEmitter.classes	method	public	5	The classes of a definition: the class name and its body lines.
+sym	scripts/ir-models/php.ts	PhpEmitter.constructor	method	public		
+sym	scripts/ir-models/php.ts	PhpEmitter.constructorLines	method	private	2	
+sym	scripts/ir-models/php.ts	PhpEmitter.definition	method	private	22	
+sym	scripts/ir-models/php.ts	PhpEmitter.doc	method	private	2	The type for a doc comment: a list or map says its item type.
+sym	scripts/ir-models/php.ts	PhpEmitter.encode	method	private		The expression writing a value back as JSON-encodable data, or undefined when the value is already that.
+sym	scripts/ir-models/php.ts	PhpEmitter.fromJson	method	private	3	
+sym	scripts/ir-models/php.ts	PhpEmitter.hydrate	method	private		
+sym	scripts/ir-models/php.ts	PhpEmitter.hydrator	method	private	5	
+sym	scripts/ir-models/php.ts	PhpEmitter.isExtensionSlot	method	private		
+sym	scripts/ir-models/php.ts	PhpEmitter.isOptionalOpaque	method	private		
+sym	scripts/ir-models/php.ts	PhpEmitter.memberDoc	method	private		
+sym	scripts/ir-models/php.ts	PhpEmitter.memberHydration	method	private	2	
+sym	scripts/ir-models/php.ts	PhpEmitter.memberNative	method	private		
+sym	scripts/ir-models/php.ts	PhpEmitter.native	method	private	2	The native PHP type; an alias is its target.
+sym	scripts/ir-models/php.ts	PhpEmitter.openEnum	method	private	3	
+sym	scripts/ir-models/php.ts	PhpEmitter.struct	method	private	3	
+sym	scripts/ir-models/php.ts	PhpEmitter.toJson	method	private	3	
+sym	scripts/ir-models/php.ts	PhpEmitter.typesClass	method	public	2	The class carrying one `@phpstan-type` per alias definition and extension slot.
+sym	scripts/ir-models/php.ts	PhpEmitter.union	method	private	6	
+sym	scripts/ir-models/php.ts	RESERVED_ESCAPE	constant	private		
+sym	scripts/ir-models/php.ts	UNKNOWN_SUFFIX	constant	private		
+sym	scripts/ir-models/php.ts	assertClassNamesDistinct	function	private	2	
+sym	scripts/ir-models/php.ts	docLine	function	private		
+sym	scripts/ir-models/php.ts	emitPhp	function	export		The PHP model files, keyed by repository-relative path.
+sym	scripts/ir-models/php.ts	enumConstants	function	private	2	The constant of each known value: the ADR 0007 enum member identifier (`application/json` gives `ApplicationJson`).
+sym	scripts/ir-models/php.ts	fileText	function	private	6	
+sym	scripts/ir-models/php.ts	headerLines	function	private	2	
+sym	scripts/ir-models/php.ts	neutralisedComment	function	private	2	
+sym	scripts/ir-models/php.ts	phpShape	function	private		
+sym	scripts/ir-models/php.ts	phpString	function	private		A PHP single-quoted string literal.
+sym	scripts/ir-models/php.ts	phpTypeName	function	private	2	
+sym	scripts/ir-models/php.ts	propertyName	function	private		A member's PHP property name: its IR name, escaped when PHP reserves it (`this` becomes `this_`).
+sym	scripts/ir-models/php.ts	shapesClass	function	private	2	The shape table: every definition that holds a walked member, a union or an open enum.
+sym	scripts/ir-models/php.ts	versionClass	function	private	2	
+file	scripts/ir-models/python-printer.ts	A small line printer for the Python the IR model generator writes, laid out as `ruff format` lays it out: an expression stays on one line...
+sym	scripts/ir-models/python-printer.ts	PYTHON_INDENT	constant	export		
+sym	scripts/ir-models/python-printer.ts	PYTHON_LINE_LENGTH	constant	export		
+sym	scripts/ir-models/python-printer.ts	PythonArgument	alias	export	2	
+sym	scripts/ir-models/python-printer.ts	PythonExpression	alias	export		
+sym	scripts/ir-models/python-printer.ts	docstringLines	function	export		A docstring wrapped at the line length: one line when it fits, else the closing quotes on their own line.
+sym	scripts/ir-models/python-printer.ts	docstringText	function	private		A docstring's text: a backslash is doubled and a run of three quotes broken, so the literal ends where it should.
+sym	scripts/ir-models/python-printer.ts	flatArgument	function	private		
+sym	scripts/ir-models/python-printer.ts	flatExpression	function	export	3	
+sym	scripts/ir-models/python-printer.ts	isKeywordArgument	function	private		
+sym	scripts/ir-models/python-printer.ts	pythonString	function	export		A Python string literal as ruff writes it: double quotes, or single quotes when the text holds more double quotes than single ones.
+sym	scripts/ir-models/python-printer.ts	renderExpression	function	export		The lines of `head`, the expression and `tail` at `indent`, split at the outer brackets only when too long.
+file	scripts/ir-models/python.ts	
+sym	scripts/ir-models/python.ts	CLAIMED_MEMBER_NAMES	constant	private		The methods and fields the generated classes define beside the members.
+sym	scripts/ir-models/python.ts	HYDRATION_MODULE	constant	private		
+sym	scripts/ir-models/python.ts	PYTHON_CLAIMED_NAMES	constant	export		The names the generated definitions module imports: a definition with one of these names would clash.
+sym	scripts/ir-models/python.ts	PYTHON_KEYWORDS	constant	private		The keywords of Python 3.12 (`keyword.kwlist`); a soft keyword is a valid attribute name.
+sym	scripts/ir-models/python.ts	PYTHON_MODEL_DIRECTORY	constant	export		
+sym	scripts/ir-models/python.ts	PythonContext	interface	export		
+sym	scripts/ir-models/python.ts	PythonEmitter	class	private	2	
+sym	scripts/ir-models/python.ts	PythonEmitter.alias	method	private	9	
+sym	scripts/ir-models/python.ts	PythonEmitter.annotation	method	private	2	
+sym	scripts/ir-models/python.ts	PythonEmitter.blocks	method	private	3	
+sym	scripts/ir-models/python.ts	PythonEmitter.classDecorators	method	private		
+sym	scripts/ir-models/python.ts	PythonEmitter.constructor	method	public		
+sym	scripts/ir-models/python.ts	PythonEmitter.copied	method	private		The statement copying a kept container in `__post_init__`, or undefined for a value that needs none.
+sym	scripts/ir-models/python.ts	PythonEmitter.definition	method	private	33	
+sym	scripts/ir-models/python.ts	PythonEmitter.definitionsModule	method	public	2	
+sym	scripts/ir-models/python.ts	PythonEmitter.encoded	method	private		The expression encoding `value`, or `value` itself when it is already plain data.
+sym	scripts/ir-models/python.ts	PythonEmitter.encoder	method	private	3	The expression of an encoder: a callable from the model's value to data `json.dumps` writes.
+sym	scripts/ir-models/python.ts	PythonEmitter.field	method	private	3	
+sym	scripts/ir-models/python.ts	PythonEmitter.fromJson	method	private	2	
+sym	scripts/ir-models/python.ts	PythonEmitter.memberReader	method	private	2	
+sym	scripts/ir-models/python.ts	PythonEmitter.openEnum	method	private	8	
+sym	scripts/ir-models/python.ts	PythonEmitter.raised	method	private		The `raise` of a model error with `message`, inside an `if` of a method.
+sym	scripts/ir-models/python.ts	PythonEmitter.reader	method	private	2	The expression of a reader: a callable from a decoded JSON value to the model's value.
+sym	scripts/ir-models/python.ts	PythonEmitter.resolved	method	private	2	The resolved definition a type names: an alias is followed to its target.
+sym	scripts/ir-models/python.ts	PythonEmitter.struct	method	private	6	
+sym	scripts/ir-models/python.ts	PythonEmitter.toJson	method	private	2	
+sym	scripts/ir-models/python.ts	PythonEmitter.union	method	private	12	
+sym	scripts/ir-models/python.ts	PythonEmitter.use	method	private		
+sym	scripts/ir-models/python.ts	RESERVED_ESCAPE	constant	private		
+sym	scripts/ir-models/python.ts	SHAPE_CLASSES	constant	private		
+sym	scripts/ir-models/python.ts	SHAPE_MODULE	constant	private		
+sym	scripts/ir-models/python.ts	UNKNOWN_SUFFIX	constant	private		
+sym	scripts/ir-models/python.ts	assertClassNamesDistinct	function	private	2	
+sym	scripts/ir-models/python.ts	attributeName	function	private		
+sym	scripts/ir-models/python.ts	attributeNames	function	private		
+sym	scripts/ir-models/python.ts	compareImportNames	function	private	2	Ruff's isort order: constants, then classes, then functions and variables, each in code-unit order.
+sym	scripts/ir-models/python.ts	emitPython	function	export		The Python model files, keyed by repository-relative path.
+sym	scripts/ir-models/python.ts	enumMembers	function	private		The member name of each known value: its ADR 0007 segments in upper snake case (`application/json`).
+sym	scripts/ir-models/python.ts	headerLines	function	private	2	
+sym	scripts/ir-models/python.ts	importLines	function	private		
+sym	scripts/ir-models/python.ts	moduleText	function	private		
+sym	scripts/ir-models/python.ts	pythonAttributeName	function	export		A member's Python attribute name: its IR name in snake case, `_` appended to a Python keyword (`in_`).
+sym	scripts/ir-models/python.ts	pythonTypeName	function	export		The Python type name of a definition: its IR name, which is never a Python keyword.
+sym	scripts/ir-models/python.ts	shapeExpression	function	private		
+sym	scripts/ir-models/python.ts	shapesModule	function	private	2	The shape table: every definition that holds a walked member, a union or an open enum.
+sym	scripts/ir-models/python.ts	versionModule	function	private	2	
+file	scripts/ir-models/register.ts	
+sym	scripts/ir-models/register.ts	REPOSITORY_PACKAGES_URL	constant	private		The repository's own `packages/` directory, so an ancestor directory named `packages` never matches.
+sym	scripts/ir-models/register.ts	isMissingModule	function	private		
+file	scripts/ir-models/shapes.ts	
+sym	scripts/ir-models/shapes.ts	Shape	alias	export		
+sym	scripts/ir-models/shapes.ts	shapeOfDefinition	function	export		The shape of a definition, or undefined when the walk never enters it.
+sym	scripts/ir-models/shapes.ts	shapeOfType	function	private	3	

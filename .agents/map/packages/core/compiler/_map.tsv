@@ -1,0 +1,4 @@
+dir	packages/core/compiler	@seampact/compiler	Compiles a seampact YAML API contract into the IR the gen...
+sub	packages/core/compiler/src	
+file	packages/core/compiler/README.md	Compiles a seampact YAML API contract into the IR the generators read, reporting errors with file, line and column.
+doc	packages/core/compiler/README.md	#	@seampact/compiler		@seampact/compiler

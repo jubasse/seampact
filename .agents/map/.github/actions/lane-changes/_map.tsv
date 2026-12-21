@@ -1,0 +1,10 @@
+dir	.github/actions/lane-changes		Says whether a lane runs, from the changed paths against ...
+file	.github/actions/lane-changes/README.md	Says whether a lane runs, from the changed paths against the lane's watched paths.
+file	.github/actions/lane-changes/change-range.sh	Prints the git range of the changes a run tests, from the event that started it, or nothing when the event has no base to compare with.
+sym	.github/actions/lane-changes/change-range.sh	commit_exists	function	-		
+file	.github/actions/lane-changes/fast-tier-base.sh	The base branch whose pull requests run the fast tier: their lane paths are the pull-request paths and they hold no queue rows.
+file	.github/actions/lane-changes/lane-paths.sh	Prints the one extended regular expression a lane's changed paths are matched against: the pull-request paths on a pull request to develo...
+sym	.github/actions/lane-changes/lane-paths.sh	joined_pattern	function	-		
+file	.github/actions/lane-changes/lane-run.sh	Decides whether a lane runs.
+sym	.github/actions/lane-changes/lane-run.sh	is_documentation	function	-		
+file	.github/actions/lane-changes/row-classes.sh	Says which row classes a run holds, from the event that started it, the lane's run verdict and, on a pull request, its base branch.

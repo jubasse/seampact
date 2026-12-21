@@ -1,0 +1,14 @@
+dir	scripts/consumers/targets/symfony/src		
+sub	scripts/consumers/targets/symfony/src/Controller	
+sub	scripts/consumers/targets/symfony/src/Suite	
+file	scripts/consumers/targets/symfony/src/Kernel.php	
+sym	scripts/consumers/targets/symfony/src/Kernel.php	Kernel	class	public	3	The consumer app: FrameworkBundle, SecurityBundle with one lazy `http_basic` firewall on the tasks api's paths, its `login_throttling` an...
+sym	scripts/consumers/targets/symfony/src/Kernel.php	Kernel.boot	method	public	3	
+sym	scripts/consumers/targets/symfony/src/Kernel.php	Kernel.configureContainer	method	private		
+sym	scripts/consumers/targets/symfony/src/Kernel.php	Kernel.configureRoutes	method	private		
+sym	scripts/consumers/targets/symfony/src/Kernel.php	Kernel.getCacheDir	method	public		
+sym	scripts/consumers/targets/symfony/src/Kernel.php	Kernel.getLogDir	method	public		
+sym	scripts/consumers/targets/symfony/src/Kernel.php	Kernel.leftOutClasses	method	private	2	The classes the boot variant leaves out of the container.
+sym	scripts/consumers/targets/symfony/src/Kernel.php	Kernel.registerBundles	method	public		
+sym	scripts/consumers/targets/symfony/src/Kernel.php	Kernel.registerUserHookOutsideTasks	method	private	2	Leaves the `tasks` api without an authenticate hook for the identity `user` and keeps it on the other apis, as the Laravel app unbinds on...
+sym	scripts/consumers/targets/symfony/src/Kernel.php	Kernel.sourceFileOf	method	private	2	

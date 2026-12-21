@@ -1,0 +1,23 @@
+dir	docs/adr/0027-django-targets		
+file	docs/adr/0027-django-targets/01-the-shared-django-layer.md	seampact-drf needs neither seampact-ninja nor Pydantic.
+doc	docs/adr/0027-django-targets/01-the-shared-django-layer.md	###	The shared Django layer		generate
+file	docs/adr/0027-django-targets/02-drf.md	The developer writes a class per resource that implements the api's generated protocol, and a factory that builds it from the request:
+doc	docs/adr/0027-django-targets/02-drf.md	###	DRF		
+file	docs/adr/0027-django-targets/03-ninja.md	This section can be cut alone.
+doc	docs/adr/0027-django-targets/03-ninja.md	###	Ninja		
+file	docs/adr/0027-django-targets/04-redaction.md	ADR 0026 "Redaction" holds: dataclasses get a generated repr and richrepr, Pydantic models a generated reprargs.
+doc	docs/adr/0027-django-targets/04-redaction.md	###	Redaction		
+file	docs/adr/0027-django-targets/05-options-and-registration.md	The target options are ADR 0026's: handlers (perResource only), indent, rules, responses, bodyValidation, frameworkEtag and catchAll, wit...
+doc	docs/adr/0027-django-targets/05-options-and-registration.md	###	Options and registration		
+file	docs/adr/0027-django-targets/06-what-the-shape-imposing-features.md	The targets impose no wire shape ([A36](../../decisions.md#a36)):
+doc	docs/adr/0027-django-targets/06-what-the-shape-imposing-features.md	###	What the shape-imposing features turn off with		
+file	docs/adr/0027-django-targets/07-links-and-the-client.md	The targets consume no link and generate no client, as ADR 0026 says (link.kind.not-consumed).
+doc	docs/adr/0027-django-targets/07-links-and-the-client.md	###	Links and the client		
+file	docs/adr/0027-django-targets/08-what-the-generated-code-depends.md	At run time: Python 3.12 or later; Django 5.2 or 6.x; DRF 3.18 for DRF; Ninja 1.5.3 or later and Pydantic for Ninja; seampact-hooks, seam...
+doc	docs/adr/0027-django-targets/08-what-the-generated-code-depends.md	###	What the generated code depends on		
+file	docs/adr/0027-django-targets/09-refused-by-name-or-waiting.md	generate refuses by name, with its code and fix, every input the targets do not serve ([A47](../../decisions.md#a47)), as ADR 0026 lists ...
+doc	docs/adr/0027-django-targets/09-refused-by-name-or-waiting.md	###	Refused by name or waiting		generate
+file	docs/adr/0027-django-targets/10-the-consumer-and-the-proof.md	The sample apps live in scripts/consumers/targets/drf/ and scripts/consumers/targets/ninja/, shaped as ADR 0026's: the handlers, the hook...
+doc	docs/adr/0027-django-targets/10-the-consumer-and-the-proof.md	###	The consumer and the proof		
+file	docs/adr/0027-django-targets/11-delivery.md	
+doc	docs/adr/0027-django-targets/11-delivery.md	###	Delivery		

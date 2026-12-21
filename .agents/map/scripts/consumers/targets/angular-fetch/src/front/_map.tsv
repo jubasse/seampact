@@ -1,0 +1,12 @@
+dir	scripts/consumers/targets/angular-fetch/src/front		
+file	scripts/consumers/targets/angular-fetch/src/front/app.mts	The angular-fetch consumer's app: the channel's tasks through the generated `TasksApi` service, whose client sends through the app's `Htt...
+sym	scripts/consumers/targets/angular-fetch/src/front/app.mts	CreateTask	class	export		
+sym	scripts/consumers/targets/angular-fetch/src/front/app.mts	CreateTask.failureText	method	public		The declared error shown to the user, with the wait a throttled user is told.
+sym	scripts/consumers/targets/angular-fetch/src/front/app.mts	CreateTask.send	method	public		
+sym	scripts/consumers/targets/angular-fetch/src/front/app.mts	GENERAL_CHANNEL_ID	constant	export		
+sym	scripts/consumers/targets/angular-fetch/src/front/app.mts	TaskList	class	export		
+sym	scripts/consumers/targets/angular-fetch/src/front/app.mts	TasksPage	class	export		
+sym	scripts/consumers/targets/angular-fetch/src/front/app.mts	appProviders	function	export		The app's providers: HttpClient with the token interceptor first, then `interceptors`, and the tasks api.
+sym	scripts/consumers/targets/angular-fetch/src/front/app.mts	bearerToken	function	export		The interceptor that sends the user's token with every request.
+file	scripts/consumers/targets/angular-fetch/src/front/main.mts	The app's entry, which `vite build` bundles: the channel's tasks and the form that creates one.
+sym	scripts/consumers/targets/angular-fetch/src/front/main.mts	token	constant	private		

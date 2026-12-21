@@ -1,0 +1,4 @@
+dir	php/hooks/src/RequirementRequest		
+file	php/hooks/src/RequirementRequest/Extensions.php	
+sym	php/hooks/src/RequirementRequest/Extensions.php	Extensions	class	public		The extension values a decider receives: the right's or rule's, and the operation's.
+sym	php/hooks/src/RequirementRequest/Extensions.php	Extensions.__construct	method	public		

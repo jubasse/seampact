@@ -1,0 +1,27 @@
+dir	docs/adr/0003-schema-language		
+file	docs/adr/0003-schema-language/01-keywords-of-json-schema-2020.md	Every keyword of the 2020-12 vocabularies, kept or refused.
+doc	docs/adr/0003-schema-language/01-keywords-of-json-schema-2020.md	###	1. Keywords of JSON Schema 2020-12		format
+file	docs/adr/0003-schema-language/02-shapes.md	A schema is one of:
+doc	docs/adr/0003-schema-language/02-shapes.md	###	2. Shapes		format
+file	docs/adr/0003-schema-language/03-tagged-unions.md	oneOf is a mapping from tag value to variant, and discriminator names the tag property.
+doc	docs/adr/0003-schema-language/03-tagged-unions.md	###	3. Tagged unions		
+file	docs/adr/0003-schema-language/04-direction.md	Every use of a schema is input or output, known from where it appears: input (JSON, form or multipart), query, pathParams, request header...
+doc	docs/adr/0003-schema-language/04-direction.md	###	4. Direction		generate
+file	docs/adr/0003-schema-language/05-optional-and-nullable.md	The IR keeps both, as two fields of a property (FR-3, SCN-005):
+doc	docs/adr/0003-schema-language/05-optional-and-nullable.md	###	5. Optional and nullable		
+file	docs/adr/0003-schema-language/06-marks-and-other-additions.md	These keywords are not JSON Schema.
+doc	docs/adr/0003-schema-language/06-marks-and-other-additions.md	###	6. Marks and other additions		
+file	docs/adr/0003-schema-language/07-enums-at-a-use.md	enum: <Name> uses a catalogue enum (ADR 0002 section 12).
+doc	docs/adr/0003-schema-language/07-enums-at-a-use.md	###	7. Enums at a use		
+file	docs/adr/0003-schema-language/08-formats.md	The closed set (FR-3):
+doc	docs/adr/0003-schema-language/08-formats.md	###	8. Formats		format generate spec
+file	docs/adr/0003-schema-language/09-portable-regular-expressions.md	pattern (and a scalar's pattern) accepts a subset that ECMAScript (with the u flag), java.util.regex, PCRE2 (PHP, with the u modifier) an...
+doc	docs/adr/0003-schema-language/09-portable-regular-expressions.md	###	9. Portable regular expressions		
+file	docs/adr/0003-schema-language/10-defaults.md	default is allowed on an optional input property or query field, and nowhere else.
+doc	docs/adr/0003-schema-language/10-defaults.md	###	10. Defaults		
+file	docs/adr/0003-schema-language/11-examples.md	examples on a schema is a list of values, each parsed against the schema at compile time with the strict input rules (unknown keys refuse...
+doc	docs/adr/0003-schema-language/11-examples.md	###	11. Examples		
+file	docs/adr/0003-schema-language/12-names.md	Every named schema becomes a named type in every target.
+doc	docs/adr/0003-schema-language/12-names.md	###	12. Names		
+file	docs/adr/0003-schema-language/13-what-a-schema-never-holds.md	- Envelope, page or error-body fields: they come from the wire format (A30, ADR 0002 section 13).
+doc	docs/adr/0003-schema-language/13-what-a-schema-never-holds.md	###	13. What a schema never holds		

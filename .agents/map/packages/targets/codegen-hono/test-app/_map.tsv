@@ -1,0 +1,25 @@
+dir	packages/targets/codegen-hono/test-app		A Hono app around the generated reference registration, b...
+file	packages/targets/codegen-hono/test-app/README.md	A Hono app around the generated reference registration, booted by the live boundary test.
+file	packages/targets/codegen-hono/test-app/reference-app.js	A Hono app around the generated `tasks` registration, for the live boundary test: the shared scenario's handler map and hooks, app middle...
+sym	packages/targets/codegen-hono/test-app/reference-app.js	HOST	constant	private		
+sym	packages/targets/codegen-hono/test-app/reference-app.js	INTERNAL_STATUS	constant	private		
+sym	packages/targets/codegen-hono/test-app/reference-app.js	LISTED_OWN_ROUTE	constant	export		The app's own route the framework-route test allow-lists.
+sym	packages/targets/codegen-hono/test-app/reference-app.js	NOT_FOUND_STATUS	constant	private		
+sym	packages/targets/codegen-hono/test-app/reference-app.js	READ_BODY_HEADER	constant	export		A request carrying this header has its body read by app middleware before the boundary.
+sym	packages/targets/codegen-hono/test-app/reference-app.js	RELABEL_REPLY_HEADER	constant	export		A request carrying this header has the boundary's reply relabelled by app middleware after `next()`: `content-type` or `content-encoding`...
+sym	packages/targets/codegen-hono/test-app/reference-app.js	RENDER_CONTRACT_ERROR_HEADER	constant	export		A request carrying this header has its errors rendered by the app's `onError` through `renderContractError`.
+sym	packages/targets/codegen-hono/test-app/reference-app.js	REWRITE_REPLY_HEADER	constant	export		A request carrying this header has its reply replaced by app middleware after `next()`.
+sym	packages/targets/codegen-hono/test-app/reference-app.js	appReplyResponse	function	private		The `writeHead` writer passes a framework ETag, which the check strips.
+sym	packages/targets/codegen-hono/test-app/reference-app.js	appWithOwnRoutes	function	export		An app that adds its own routes with `addOwnRoutes` before registering the api, for the framework-route check.
+sym	packages/targets/codegen-hono/test-app/reference-app.js	bootTwice	function	export		Registers the api twice on one app; throws the boot check's problems.
+sym	packages/targets/codegen-hono/test-app/reference-app.js	bootWith	function	export		Registers the api on a fresh app, under `basePath` when given; throws the boot check's problems.
+sym	packages/targets/codegen-hono/test-app/reference-app.js	checkFrameworkRoutes	constant	export		The generated framework-route check of the `tasks` api, for the app below.
+sym	packages/targets/codegen-hono/test-app/reference-app.js	listen	function	private		
+sym	packages/targets/codegen-hono/test-app/reference-app.js	referenceApp	function	private		
+sym	packages/targets/codegen-hono/test-app/reference-app.js	registerApi	function	export		Registers the api on an app another module built, for two apis in one app.
+sym	packages/targets/codegen-hono/test-app/reference-app.js	relabelReply	function	private		
+sym	packages/targets/codegen-hono/test-app/reference-app.js	requestThroughApp	function	export		A request through `app.request()` of an app registered as the served one, with `extraOptions` when given.
+sym	packages/targets/codegen-hono/test-app/reference-app.js	requestThroughSubApp	function	export		A request to a root app serving the api from a sub-app mounted with `app.route()`.
+sym	packages/targets/codegen-hono/test-app/reference-app.js	startReferenceApp	function	export		Builds the app and listens on a free port.
+sym	packages/targets/codegen-hono/test-app/reference-app.js	startTwoApiApp	function	export		Builds an app registering the `tasks` api and, after it, the api the test generated in the `tasksService` slot, on the same base paths; l...
+sym	packages/targets/codegen-hono/test-app/reference-app.js	uncheckedApp	function	export		An app registering the api and an allow-listed route of its own, whose framework-route check has not run.

@@ -1,0 +1,38 @@
+dir	crates/span/src		Source spans of the Rust port: where a loaded value sits ...
+file	crates/span/src/error.rs	A failure of the file table: a limit the loader enforces earlier, or a span the code broke.
+sym	crates/span/src/error.rs	SpanError	enum	pub		A failure of the file table: a limit the loader enforces earlier, or a span the code broke.
+file	crates/span/src/lib.rs	Source spans of the Rust port: where a loaded value sits in its file.
+sym	crates/span/src/lib.rs	error	module	private		
+sym	crates/span/src/lib.rs	location	module	private		
+sym	crates/span/src/lib.rs	location_key	module	private		
+sym	crates/span/src/lib.rs	source_files	module	private		
+sym	crates/span/src/lib.rs	span	module	private	2	
+file	crates/span/src/location.rs	A range of a file in 1-based lines and 1-based UTF-16 columns: one record of the source map's `locations` table.
+sym	crates/span/src/location.rs	Location	struct	pub		A range of a file in 1-based lines and 1-based UTF-16 columns: one record of the source map's `locations` table.
+file	crates/span/src/location_key.rs	
+sym	crates/span/src/location_key.rs	location_key	function	pub		The side table key of one pointer of a layer, `<layer>#<pointer>` (ADR 0004 section 11).
+file	crates/span/src/source_files.rs	
+sym	crates/span/src/source_files.rs	BYTE_ORDER_MARK	constant	private		
+sym	crates/span/src/source_files.rs	LineColumn	struct	private		A 1-based line and a 1-based UTF-16 column.
+sym	crates/span/src/source_files.rs	SourceFile	struct	pub		One loaded file: its workspace-relative path, its normalised text and the line index of that text.
+sym	crates/span/src/source_files.rs	SourceFile.line_column	method	private	3	`LineCounter.linePos` of the `yaml` package: lines start at 0 and after each `\n`; the column counts UTF-16 units from the line start.
+sym	crates/span/src/source_files.rs	SourceFile.location	method	pub	2	The location of `range`; `None` when an end of the range is past the text or inside a character.
+sym	crates/span/src/source_files.rs	SourceFile.new	method	pub		The file at `path` holding `raw_text`, normalised by [`normalize_text`].
+sym	crates/span/src/source_files.rs	SourceFile.path	method	pub	8	The workspace-relative path, as the diagnostics and the source map show it.
+sym	crates/span/src/source_files.rs	SourceFile.text	method	pub	14	The normalised text the spans point into.
+sym	crates/span/src/source_files.rs	SourceFiles	struct	pub		The files of one run, in load order; a [`FileId`] is an index into it.
+sym	crates/span/src/source_files.rs	SourceFiles.add	method	pub		Adds the file at `path` holding `raw_text` and returns its id.
+sym	crates/span/src/source_files.rs	SourceFiles.get	method	pub		The file of `file`; `None` for an id past the table.
+sym	crates/span/src/source_files.rs	SourceFiles.is_empty	method	pub		Whether the table holds no file.
+sym	crates/span/src/source_files.rs	SourceFiles.len	method	pub	5	The number of files.
+sym	crates/span/src/source_files.rs	SourceFiles.location	method	pub	4	The loader's `siteOf`: the location of `span`, or `None` when its file is not in the table or its range leaves the text.
+sym	crates/span/src/source_files.rs	SourceFiles.locations	method	pub	2	The side table of spans as a table of locations, in the same key order: what the printer and the source map read.
+sym	crates/span/src/source_files.rs	SourceFiles.new	method	pub	3	An empty table.
+sym	crates/span/src/source_files.rs	assert_send_sync	function	private		
+sym	crates/span/src/source_files.rs	normalize_text	function	pub		The loader's text normalisation, which every position is computed on: one leading byte order mark removed, then `\r\n` and a lone `\r` wr...
+file	crates/span/src/span.rs	
+sym	crates/span/src/span.rs	FileId	struct	pub		The index of a file in [`SourceFiles`](crate::SourceFiles), given in load order.
+sym	crates/span/src/span.rs	FileId.from_index	method	pub(crate)		
+sym	crates/span/src/span.rs	FileId.index	method	pub	4	The position of the file in load order.
+sym	crates/span/src/span.rs	Span	struct	pub		A byte range of one file's normalised text.
+sym	crates/span/src/span.rs	Span.new	method	pub	2	The span from `start` to `end`; an `end` before `start` is read as `start`, as the loader's `siteOf` does with a node whose range ends be...

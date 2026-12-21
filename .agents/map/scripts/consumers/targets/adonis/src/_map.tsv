@@ -1,0 +1,33 @@
+dir	scripts/consumers/targets/adonis/src		
+file	scripts/consumers/targets/adonis/src/controllers.mts	The consumer's AdonisJS controllers: plain classes, each implementing a generated endpoints interface and delegating to the shared handlers.
+sym	scripts/consumers/targets/adonis/src/controllers.mts	AppController	class	export		
+sym	scripts/consumers/targets/adonis/src/controllers.mts	ChannelsController	class	export		
+sym	scripts/consumers/targets/adonis/src/controllers.mts	DevicesController	class	export		
+sym	scripts/consumers/targets/adonis/src/controllers.mts	DraftsController	class	export		
+sym	scripts/consumers/targets/adonis/src/controllers.mts	HooksController	class	export		
+sym	scripts/consumers/targets/adonis/src/controllers.mts	InternalController	class	export		
+sym	scripts/consumers/targets/adonis/src/controllers.mts	InternalWritesController	class	export		
+sym	scripts/consumers/targets/adonis/src/controllers.mts	PreferencesController	class	export		
+sym	scripts/consumers/targets/adonis/src/controllers.mts	TasksController	class	export		
+file	scripts/consumers/targets/adonis/src/exception-handler.mts	The consumer's app/exceptions/handler: each api's pre-routing helper first, then AdonisJS's own rendering.
+sym	scripts/consumers/targets/adonis/src/exception-handler.mts	HttpExceptionHandler	class	export		
+sym	scripts/consumers/targets/adonis/src/exception-handler.mts	HttpExceptionHandler.handle	method	public		
+file	scripts/consumers/targets/adonis/src/input-rules-controllers.mts	The consumer's AdonisJS controller of the `inputRules` api: it implements the generated endpoints interface and delegates to the shared h...
+sym	scripts/consumers/targets/adonis/src/input-rules-controllers.mts	InputRulesController	class	export		
+file	scripts/consumers/targets/adonis/src/paging-controllers.mts	The consumer's AdonisJS controllers of the `tasksPaging` api: each implements a generated endpoints interface and delegates to the shared...
+sym	scripts/consumers/targets/adonis/src/paging-controllers.mts	CappedController	class	export		
+sym	scripts/consumers/targets/adonis/src/paging-controllers.mts	ChangesController	class	export		
+sym	scripts/consumers/targets/adonis/src/paging-controllers.mts	EventsController	class	export		
+sym	scripts/consumers/targets/adonis/src/paging-controllers.mts	NotesController	class	export		
+file	scripts/consumers/targets/adonis/src/responses-controllers.mts	The consumer's AdonisJS controllers of the `tasksResponses` api: each implements a generated endpoints interface and delegates to the sha...
+sym	scripts/consumers/targets/adonis/src/responses-controllers.mts	MemosController	class	export		
+sym	scripts/consumers/targets/adonis/src/responses-controllers.mts	NotesController	class	export		
+sym	scripts/consumers/targets/adonis/src/responses-controllers.mts	ResponsesController	class	export		
+file	scripts/consumers/targets/adonis/src/routes.mts	The consumer's start/routes: the http suite's control routes, the framework-route boot variants' route, and each api's routes with the sh...
+sym	scripts/consumers/targets/adonis/src/routes.mts	controllers	constant	private		
+sym	scripts/consumers/targets/adonis/src/routes.mts	inputRulesControllers	constant	private		
+sym	scripts/consumers/targets/adonis/src/routes.mts	pagingControllers	constant	private		
+sym	scripts/consumers/targets/adonis/src/routes.mts	registerContractRoutes	function	export		
+sym	scripts/consumers/targets/adonis/src/routes.mts	registerTasksRoutes	function	private	3	
+sym	scripts/consumers/targets/adonis/src/routes.mts	responsesControllers	constant	private		
+sym	scripts/consumers/targets/adonis/src/routes.mts	sendControlReply	function	private	4	

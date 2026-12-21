@@ -1,0 +1,70 @@
+dir	packages/core/lint/src		The lint plugin API, the core rules (plugin `seampact`) a...
+sub	packages/core/lint/src/core	The core lint rules of the plugin seampact, one file per ...
+file	packages/core/lint/src/describe-error.ts	The message of a caught value, for a diagnostic that names what failed.
+sym	packages/core/lint/src/describe-error.ts	describeError	function	export		The message of a caught value, for a diagnostic that names what failed.
+file	packages/core/lint/src/index.ts	The lint plugin API, the core rules (plugin `seampact`) and the runner that applies `lint.rules` and `lint.allow`.
+file	packages/core/lint/src/plugin-loader.ts	
+sym	packages/core/lint/src/plugin-loader.ts	LintPluginProblem	interface	export		
+sym	packages/core/lint/src/plugin-loader.ts	LoadLintPluginsOutcome	alias	export		
+sym	packages/core/lint/src/plugin-loader.ts	RESOLVE_ANCHOR	constant	private		
+sym	packages/core/lint/src/plugin-loader.ts	checkedPlugin	function	private	2	
+sym	packages/core/lint/src/plugin-loader.ts	loadLintPlugins	function	export		Loads the plugin packages `packageNames` name, resolved from `fromDirectory`; every failure is reported.
+sym	packages/core/lint/src/plugin-loader.ts	loadOne	function	private	2	
+sym	packages/core/lint/src/plugin-loader.ts	resolveFrom	function	private	2	
+file	packages/core/lint/src/plugin.ts	
+sym	packages/core/lint/src/plugin.ts	CORE_PLUGIN_NAME	constant	export		
+sym	packages/core/lint/src/plugin.ts	DEFINED_BRAND	constant	private		A registry symbol, so a plugin package holding its own copy of this package is still recognised.
+sym	packages/core/lint/src/plugin.ts	LINT_PLUGIN_API_VERSION	constant	export		The version of this plugin API; a plugin built against another one is refused by the loader.
+sym	packages/core/lint/src/plugin.ts	LintDeclared	interface	export		A catalogue entry the contract's layers declare, which finalize prunes from the IR when nothing reaches it.
+sym	packages/core/lint/src/plugin.ts	LintFinding	interface	export		
+sym	packages/core/lint/src/plugin.ts	LintPlugin	interface	export		
+sym	packages/core/lint/src/plugin.ts	LintRuleContext	interface	export		
+sym	packages/core/lint/src/plugin.ts	LintRuleContext.report	method	public		
+sym	packages/core/lint/src/plugin.ts	LintRuleDefinition	interface	export		
+sym	packages/core/lint/src/plugin.ts	LintRuleDefinition.check	method	public		May be async: the runner waits for it; a throw or a rejection is an error diagnostic naming the rule.
+sym	packages/core/lint/src/plugin.ts	LintSeverity	alias	export		
+sym	packages/core/lint/src/plugin.ts	NAME_PATTERN	constant	private		
+sym	packages/core/lint/src/plugin.ts	SEVERITIES	constant	private		
+sym	packages/core/lint/src/plugin.ts	assertRule	function	private	2	Checks one rule of plugin `pluginName` and returns its name.
+sym	packages/core/lint/src/plugin.ts	defineCoreLintPlugin	function	export		The core plugin only (`seampact`); not exported from the package.
+sym	packages/core/lint/src/plugin.ts	defineLintPlugin	function	export	2	Checks the names of a house plugin and returns it frozen; the name `seampact` is the core plugin's.
+sym	packages/core/lint/src/plugin.ts	frozenPlugin	function	private	3	
+sym	packages/core/lint/src/plugin.ts	isDefinedLintPlugin	function	export		Whether a value carries the brand `defineLintPlugin` puts on its result, of any API version.
+sym	packages/core/lint/src/plugin.ts	lintAssertPlugin	function	export	2	Checks a value is a plugin as `defineLintPlugin` accepts it, for `defineLintPlugin` and for a loaded package alike; throws the first prob...
+sym	packages/core/lint/src/plugin.ts	lintPluginApiVersion	function	export		The plugin API version a branded plugin was built against, as its brand holds it.
+sym	packages/core/lint/src/plugin.ts	lintRuleId	function	export		The full id of a rule.
+sym	packages/core/lint/src/plugin.ts	memberOf	function	private	7	
+file	packages/core/lint/src/resolve.ts	
+sym	packages/core/lint/src/resolve.ts	RuleMention	interface	private		
+sym	packages/core/lint/src/resolve.ts	UNCLAIMED_RULE_ID	constant	export		
+sym	packages/core/lint/src/resolve.ts	UNKNOWN_RULE_ID	constant	export		
+sym	packages/core/lint/src/resolve.ts	allowCovers	function	private		
+sym	packages/core/lint/src/resolve.ts	allowEntryOrigin	function	private	2	The `lint.allow` entry that wrote the id, when the side table has it; else the node holding the allow.
+sym	packages/core/lint/src/resolve.ts	diagnosticOriginOf	function	export		The origin of a diagnostic: `core` has no location, and a relay copy is located in the api that wrote it.
+sym	packages/core/lint/src/resolve.ts	isBelow	function	private		
+sym	packages/core/lint/src/resolve.ts	lintIsAllowed	function	export		Whether an allow of `ruleId` covers one of the places, in the layer and pointer sense of ADR 0004 section 11.
+sym	packages/core/lint/src/resolve.ts	lintSeverityOf	function	export		
+sym	packages/core/lint/src/resolve.ts	lintUnknownRuleDiagnostics	function	export		An id under a loaded plugin's prefix that the plugin lacks is an error at its origin; an id no loaded plugin owns is a warning, since the...
+sym	packages/core/lint/src/resolve.ts	mentionsOf	function	private		
+sym	packages/core/lint/src/resolve.ts	pluginPrefix	function	private		
+sym	packages/core/lint/src/resolve.ts	sameOrigin	function	private		
+sym	packages/core/lint/src/resolve.ts	unclaimedRuleDiagnostic	function	private		
+sym	packages/core/lint/src/resolve.ts	unknownRuleDiagnostic	function	private		
+file	packages/core/lint/src/run-lint.ts	
+sym	packages/core/lint/src/run-lint.ts	LintRejection	interface	private		
+sym	packages/core/lint/src/run-lint.ts	RunLintInput	interface	export		
+sym	packages/core/lint/src/run-lint.ts	checkRule	function	private	2	A check that throws or rejects fails; its cause is returned.
+sym	packages/core/lint/src/run-lint.ts	diagnosticOf	function	private	2	
+sym	packages/core/lint/src/run-lint.ts	findingOrigin	function	private	4	A finding the table cannot locate is a defect of the rule, not of the contract.
+sym	packages/core/lint/src/run-lint.ts	refuseDuplicatePlugins	function	private	2	
+sym	packages/core/lint/src/run-lint.ts	rejectedRuleDiagnostic	function	private	2	Located at the api header: a failed check has no place in the contract.
+sym	packages/core/lint/src/run-lint.ts	runLint	function	export		Lints one api (ADR 0006 section 4): each rule not `disabled` reads the IR, a finding an allow covers is dropped, the rest becomes a diagn...
+file	packages/core/lint/src/test-support.ts	
+sym	packages/core/lint/src/test-support.ts	CompiledApi	alias	private		
+sym	packages/core/lint/src/test-support.ts	FIXTURES	constant	private		
+sym	packages/core/lint/src/test-support.ts	compiledFixtureApi	function	export		The only api of a fixture workspace, compiled without a diagnostic.
+sym	packages/core/lint/src/test-support.ts	fixtureDirectory	function	export		
+sym	packages/core/lint/src/test-support.ts	lintInputOf	function	export	2	
+sym	packages/core/lint/src/test-support.ts	lintedFixtureText	function	export		
+sym	packages/core/lint/src/test-support.ts	lintedWorkspaceApis	function	export		Every api of a workspace directory outside the fixtures, linted by the core rules, with its diagnostics.
+sym	packages/core/lint/src/test-support.ts	rulesOf	function	export		

@@ -1,0 +1,9 @@
+dir	scripts/bench/project/baselines/adonis		
+file	scripts/bench/project/baselines/adonis/server.mts	The hand-written AdonisJS server: the app skeleton the consumer boots (Ignitor, bodyparser as router middleware, the logger at warn), the...
+sym	scripts/bench/project/baselines/adonis/server.mts	APP_ROOT	constant	private		The consumer root, the app root the generated server boots on as well.
+sym	scripts/bench/project/baselines/adonis/server.mts	BODY_LIMIT	constant	private		
+sym	scripts/bench/project/baselines/adonis/server.mts	HOST	constant	private		
+sym	scripts/bench/project/baselines/adonis/server.mts	RunningServer	interface	export		
+sym	scripts/bench/project/baselines/adonis/server.mts	RunningServer.close	method	public		
+sym	scripts/bench/project/baselines/adonis/server.mts	addBaselineRoutes	function	private	2	
+sym	scripts/bench/project/baselines/adonis/server.mts	startServer	function	export		

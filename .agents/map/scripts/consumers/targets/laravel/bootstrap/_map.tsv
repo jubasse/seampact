@@ -1,0 +1,3 @@
+dir	scripts/consumers/targets/laravel/bootstrap		
+file	scripts/consumers/targets/laravel/bootstrap/app.php	
+file	scripts/consumers/targets/laravel/bootstrap/providers.php	

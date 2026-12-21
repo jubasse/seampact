@@ -1,0 +1,21 @@
+dir	packages/targets/codegen-angular/src/ngrx-signals		Signal Store features over the generated api service, one...
+file	packages/targets/codegen-angular/src/ngrx-signals/README.md	Signal Store features over the generated api service, one per operation, for the option state: ngrx-signals.
+file	packages/targets/codegen-angular/src/ngrx-signals/signal-store-module.ts	
+sym	packages/targets/codegen-angular/src/ngrx-signals/signal-store-module.ts	FEATURE_PREFIX	constant	private		
+sym	packages/targets/codegen-angular/src/ngrx-signals/signal-store-module.ts	METHOD_PREFIX	constant	private		
+sym	packages/targets/codegen-angular/src/ngrx-signals/signal-store-module.ts	NGRX_SIGNALS_IMPORT	constant	private		The NgRx Signals names the module imports, aliased so that no feature takes their name.
+sym	packages/targets/codegen-angular/src/ngrx-signals/signal-store-module.ts	NGRX_SIGNALS_MODULE	constant	export		
+sym	packages/targets/codegen-angular/src/ngrx-signals/signal-store-module.ts	READ_SENDER_SOURCE	constant	private		
+sym	packages/targets/codegen-angular/src/ngrx-signals/signal-store-module.ts	SLICE_TYPES	constant	private		
+sym	packages/targets/codegen-angular/src/ngrx-signals/signal-store-module.ts	SignalStoreImports	interface	export		The specifiers `ngrx-signals.ts` imports the service, the queries module and the runtime from.
+sym	packages/targets/codegen-angular/src/ngrx-signals/signal-store-module.ts	WRITE_SENDER_SOURCE	constant	private		
+sym	packages/targets/codegen-angular/src/ngrx-signals/signal-store-module.ts	callArgumentType	function	private		The call options a method takes: required when the client method requires a timeout, else possibly absent.
+sym	packages/targets/codegen-angular/src/ngrx-signals/signal-store-module.ts	featureSource	function	private	2	
+sym	packages/targets/codegen-angular/src/ngrx-signals/signal-store-module.ts	methodName	function	private	2	
+sym	packages/targets/codegen-angular/src/ngrx-signals/signal-store-module.ts	pascalName	function	private		
+sym	packages/targets/codegen-angular/src/ngrx-signals/signal-store-module.ts	readSenderCall	function	private	2	
+sym	packages/targets/codegen-angular/src/ngrx-signals/signal-store-module.ts	refuseStoreMemberCollisions	function	export		A refusal per operation whose state member or method takes a name another operation's feature adds, as an operation named `sendTask` besi...
+sym	packages/targets/codegen-angular/src/ngrx-signals/signal-store-module.ts	signalStoreModuleSource	function	export		The source of `ngrx-signals.ts`.
+sym	packages/targets/codegen-angular/src/ngrx-signals/signal-store-module.ts	sliceWriter	function	private		
+sym	packages/targets/codegen-angular/src/ngrx-signals/signal-store-module.ts	storeMembersOf	function	private		The state member and the method one operation's feature adds to the app's store.
+sym	packages/targets/codegen-angular/src/ngrx-signals/signal-store-module.ts	writeSenderCall	function	private	2	

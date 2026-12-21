@@ -1,0 +1,5 @@
+dir	skills/seampact-setup		Install seampact, add a server or client target, add a ne...
+sub	skills/seampact-setup/references	
+file	skills/seampact-setup/SKILL.md	Install seampact, add a server or client target, add a new api, or move the routes of an existing app to seampact.
+doc	skills/seampact-setup/SKILL.md	#	Set up seampact		generate
+doc	skills/seampact-setup/SKILL.md	##	Stop and ask the user		

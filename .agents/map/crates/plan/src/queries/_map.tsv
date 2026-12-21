@@ -1,0 +1,38 @@
+dir	crates/plan/src/queries		
+file	crates/plan/src/queries/next_page_rule.rs	How an infinite query builds its next page's request from the page facts the client read (ADR 0021 "Paged lists"): the request member tha...
+sym	crates/plan/src/queries/next_page_rule.rs	DEFAULT_PAGE_BASE	constant	private		
+sym	crates/plan/src/queries/next_page_rule.rs	NEXT_CURSOR_ROLE	constant	private		
+sym	crates/plan/src/queries/next_page_rule.rs	NEXT_LINK_ROLE	constant	private		
+sym	crates/plan/src/queries/next_page_rule.rs	NextPageEvidence	enum	pub		A fact that tells a page or an offset list that a page follows.
+sym	crates/plan/src/queries/next_page_rule.rs	NextPageEvidence.ALL	constant	pub		Every fact, in the order the front runtime reads them.
+sym	crates/plan/src/queries/next_page_rule.rs	NextPageEvidence.as_str	method	pub	2	The fact as the front runtime names it.
+sym	crates/plan/src/queries/next_page_rule.rs	NextPageOutcome	enum	pub(super)		The rule of a paged operation, or why it gets no infinite query.
+sym	crates/plan/src/queries/next_page_rule.rs	NextPageRule	enum	pub	2	How an infinite query loads the next page of a paged operation.
+sym	crates/plan/src/queries/next_page_rule.rs	OFFSET_BASE	constant	private		
+sym	crates/plan/src/queries/next_page_rule.rs	PagedPosition	enum	pub		How a page or an offset list positions its pages.
+sym	crates/plan/src/queries/next_page_rule.rs	PagedPosition.as_str	method	pub	3	The position as the front runtime's `NextPageRule` writes it.
+sym	crates/plan/src/queries/next_page_rule.rs	RequestMember	struct	pub	2	A request role's member: a query parameter by its name, or a header by its lower-case key.
+sym	crates/plan/src/queries/next_page_rule.rs	RequestPlacement	enum	pub		Where a request role sits in the client's request.
+sym	crates/plan/src/queries/next_page_rule.rs	RequestPlacement.as_str	method	pub		The placement as the front runtime's `RequestMember` writes it.
+sym	crates/plan/src/queries/next_page_rule.rs	next_page_rule_of	function	pub(super)		The next-page rule of a paged operation's style; the caller checks that the operation has a style.
+sym	crates/plan/src/queries/next_page_rule.rs	paged_position	function	private	2	
+sym	crates/plan/src/queries/next_page_rule.rs	request_member	function	private	3	
+sym	crates/plan/src/queries/next_page_rule.rs	response_roles	function	private	2	
+sym	crates/plan/src/queries/next_page_rule.rs	role_slots	function	private	2	A text template's slot parts count as role slots, where `template_slots` reads none.
+file	crates/plan/src/queries/query_plan.rs	The query plan of an api over its linked client.
+sym	crates/plan/src/queries/query_plan.rs	FACTORY_MEMBER_KEYS	constant	private		
+sym	crates/plan/src/queries/query_plan.rs	HOOK_PREFIX	constant	private		
+sym	crates/plan/src/queries/query_plan.rs	INFINITE_SUFFIX	constant	private		
+sym	crates/plan/src/queries/query_plan.rs	KEY_MEMBERS	constant	private		
+sym	crates/plan/src/queries/query_plan.rs	MUTATION_OPTIONS_SUFFIX	constant	private		
+sym	crates/plan/src/queries/query_plan.rs	MemberNames	struct	private	5	The names one scope holds; a second claim of a name is refused, naming both operations.
+sym	crates/plan/src/queries/query_plan.rs	MemberNames.claim	method	private	10	
+sym	crates/plan/src/queries/query_plan.rs	MemberNames.new	method	private	6	
+sym	crates/plan/src/queries/query_plan.rs	NOT_STORED_MS	constant	private		
+sym	crates/plan/src/queries/query_plan.rs	OPTIONS_SUFFIX	constant	private		
+sym	crates/plan/src/queries/query_plan.rs	claim_names	function	private	2	
+sym	crates/plan/src/queries/query_plan.rs	freshness_of	function	private	2	
+sym	crates/plan/src/queries/query_plan.rs	next_page_of	function	private	2	
+sym	crates/plan/src/queries/query_plan.rs	plan_operation	function	private	2	
+sym	crates/plan/src/queries/query_plan.rs	plan_queries	function	pub		The query plan of `ir` over its linked `client`, with an infinite query for each paged query whose style allows one when `infinite` is on...
+sym	crates/plan/src/queries/query_plan.rs	query_names	function	private	2	

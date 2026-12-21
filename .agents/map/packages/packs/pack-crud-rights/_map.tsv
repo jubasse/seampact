@@ -1,0 +1,3 @@
+dir	packages/packs/pack-crud-rights	@seampact/pack-crud-rights	Seampact convention pack that derives a <resource>.<op> a...
+file	packages/packs/pack-crud-rights/README.md	Seampact convention pack that derives a <resource>.<op> access right for every list, get, create, update, delete and batch route.
+doc	packages/packs/pack-crud-rights/README.md	#	@seampact/pack-crud-rights		pack-crud-rights

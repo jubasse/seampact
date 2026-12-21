@@ -1,0 +1,236 @@
+dir	crates/pass-derive-wire/src		The `derive.wire` half (ADR 0006 section 2), ported from ...
+file	crates/pass-derive-wire/src/api_wire.rs	The api-wide wire conventions a target acts on (`api.wire`, ADR 0004 section 13): the `int64` wire form, the handling of output enums and...
+sym	crates/pass-derive-wire/src/api_wire.rs	derive_wire_api_wire	function	pub(crate)		Writes `api.wire` from the effective conventions.
+sym	crates/pass-derive-wire/src/api_wire.rs	effective_value	function	private	4	
+file	crates/pass-derive-wire/src/bodies.rs	The headers of the bodies beyond JSON (A39, ADR 0002 section 7, ADR 0006 section 5); their `binary` and `redirect` shapes are tree.nodes'.
+sym	crates/pass-derive-wire/src/bodies.rs	BodyHeader	struct	private		
+sym	crates/pass-derive-wire/src/bodies.rs	REDIRECT_STATUSES	constant	private		
+sym	crates/pass-derive-wire/src/bodies.rs	add	function	private	4	
+sym	crates/pass-derive-wire/src/bodies.rs	derive_wire_body_headers	function	pub(crate)		Writes the download and redirect headers of the operation's responses.
+sym	crates/pass-derive-wire/src/bodies.rs	origin_of	function	private	3	The response as written, else the route that declares it as its output.
+sym	crates/pass-derive-wire/src/bodies.rs	uri_reference_use	function	private		
+file	crates/pass-derive-wire/src/body_limit.rs	`input.bodyLimitBytes` (`body.limit`, ADR 0006 section 5) on every input, a proof-only one included: the nearest `bodyLimit` of the route...
+sym	crates/pass-derive-wire/src/body_limit.rs	derive_wire_body_limit	function	pub(crate)		Writes the body limit of the route's input.
+file	crates/pass-derive-wire/src/buckets.rs	Bucket limits (ADR 0006 section 3, derive checks; grammar 09, buckets): a bucket may leave its `limit` or `window` for the server to bind...
+sym	crates/pass-derive-wire/src/buckets.rs	derive_wire_bucket_limits	function	pub(crate)		Warns about each bucket that leaves its limit or its window unset.
+file	crates/pass-derive-wire/src/cache.rs	The cache of an operation (ADR 0002 section 10, ADR 0006 section 5).
+sym	crates/pass-derive-wire/src/cache.rs	COOKIE_HEADER	constant	private		
+sym	crates/pass-derive-wire/src/cache.rs	IF_NONE_MATCH	constant	private		
+sym	crates/pass-derive-wire/src/cache.rs	MAX_AGE	constant	private		
+sym	crates/pass-derive-wire/src/cache.rs	NEVER	constant	private		
+sym	crates/pass-derive-wire/src/cache.rs	NOT_MODIFIED	constant	private		
+sym	crates/pass-derive-wire/src/cache.rs	NO_STORE	constant	private		The `Cache-Control` value of a no-store response.
+sym	crates/pass-derive-wire/src/cache.rs	PUBLIC	constant	private		
+sym	crates/pass-derive-wire/src/cache.rs	SECOND_MS	constant	private		
+sym	crates/pass-derive-wire/src/cache.rs	SensitiveFound	struct	private		What `reportSensitive` names: the family the cache writes and the sensitive value it would store.
+sym	crates/pass-derive-wire/src/cache.rs	add_setting_fault	function	private	5	An inherited cache reaches every GET route below it: its fault is reported once, naming each route it reaches.
+sym	crates/pass-derive-wire/src/cache.rs	add_vary_name	function	private	4	
+sym	crates/pass-derive-wire/src/cache.rs	cache_control_of	function	private	2	The `Cache-Control` value; `shared` adds the shared-cache directives of a public value.
+sym	crates/pass-derive-wire/src/cache.rs	cache_of	function	private	2	
+sym	crates/pass-derive-wire/src/cache.rs	caller_kinds_of	function	private	3	
+sym	crates/pass-derive-wire/src/cache.rs	derive_wire_cache	function	pub(crate)		Writes the operation's `cache`, its `ETag` headers and 304 response, or the no-store a sensitive field needs.
+sym	crates/pass-derive-wire/src/cache.rs	derive_wire_report_setting_faults	function	pub(crate)		Reports each fault of an inherited setting once, the routes it reaches first in `related`.
+sym	crates/pass-derive-wire/src/cache.rs	directives_of	function	private	2	A family is a max-age (`60s`) or a mapping of directives in camel case; durations become milliseconds.
+sym	crates/pass-derive-wire/src/cache.rs	duration_of	function	private	5	
+sym	crates/pass-derive-wire/src/cache.rs	family_member	function	private		The member of a family: a bare value is the family's `maxAge`.
+sym	crates/pass-derive-wire/src/cache.rs	flag_of	function	private	4	
+sym	crates/pass-derive-wire/src/cache.rs	is_version_tag	function	private		A response of an item versioned by `If-Match` already carries the tag `cache.etag` uses.
+sym	crates/pass-derive-wire/src/cache.rs	no_store_value	function	private	2	The sensitive value that makes the operation no-store: its first field, else its first value elsewhere unless the convention refuses that...
+sym	crates/pass-derive-wire/src/cache.rs	report_elsewhere	function	private	2	
+sym	crates/pass-derive-wire/src/cache.rs	report_family	function	private	3	
+sym	crates/pass-derive-wire/src/cache.rs	report_freshness	function	private	2	
+sym	crates/pass-derive-wire/src/cache.rs	report_method	function	private	2	
+sym	crates/pass-derive-wire/src/cache.rs	report_sensitive	function	private	2	
+sym	crates/pass-derive-wire/src/cache.rs	sensitive_no_store	function	private	2	
+sym	crates/pass-derive-wire/src/cache.rs	vary_of	function	private	2	The credential headers of the accepted schemes (a query credential varies the URL itself), then `cache.vary`, each name once, compared ca...
+sym	crates/pass-derive-wire/src/cache.rs	write_entity_tag	function	private	2	
+file	crates/pass-derive-wire/src/concurrency.rs	The version a write compares (`concurrency.version`, A33, ADR 0006 section 5).
+sym	crates/pass-derive-wire/src/concurrency.rs	DERIVE_WIRE_ETAG	constant	pub(crate)		The entity tag response header of a versioned item and of `cache.etag`.
+sym	crates/pass-derive-wire/src/concurrency.rs	DeriveWireVersionParam	struct	pub(crate)		The type and wire of a version parameter.
+sym	crates/pass-derive-wire/src/concurrency.rs	IF_MATCH	constant	private		
+sym	crates/pass-derive-wire/src/concurrency.rs	derive_relayed_concurrency	function	private	2	
+sym	crates/pass-derive-wire/src/concurrency.rs	derive_wire_concurrency	function	pub(crate)		Writes the version parameter, the `ETag` header of an `If-Match` version, and `concurrency.derivedFrom`.
+sym	crates/pass-derive-wire/src/concurrency.rs	is_version_derivation	function	private	2	
+sym	crates/pass-derive-wire/src/concurrency.rs	item_schema_of	function	private	2	
+sym	crates/pass-derive-wire/src/concurrency.rs	resource_of	function	private	3	The collection or single declaring the version: the owner of an op, else the route's nearest one.
+sym	crates/pass-derive-wire/src/concurrency.rs	version_param	function	private	2	The version parameter: typed like `field`, a query one with the wire tree.schemas gives that property.
+sym	crates/pass-derive-wire/src/concurrency.rs	write_item_entity_tag	function	private	2	Under a resource versioned by `If-Match`, every success response carrying its item writes the `ETag`, on the write and on every read of t...
+sym	crates/pass-derive-wire/src/concurrency.rs	write_relayed_entity_tags	function	private	2	Each success response of the relay route carries the `ETag` the same response of the public operation carries.
+file	crates/pass-derive-wire/src/credentials.rs	The credential parameters of the accepted schemes (`identity.authenticate`) and the CSRF header parameter (`csrf.cookieWrite`), ADR 0006 ...
+sym	crates/pass-derive-wire/src/credentials.rs	AUTHORIZATION	constant	private		
+sym	crates/pass-derive-wire/src/credentials.rs	DeriveWireCredentialAccess	enum	pub(crate)		The accesses that carry credentials.
+sym	crates/pass-derive-wire/src/credentials.rs	DeriveWireCredentialPlace	struct	pub(crate)		Where a scheme's credential travels as a parameter.
+sym	crates/pass-derive-wire/src/credentials.rs	derive_wire_credential_place	function	pub(crate)	2	Where a scheme's credential travels as a parameter: a header or a query value; a cookie is none.
+sym	crates/pass-derive-wire/src/credentials.rs	derive_wire_credentials	function	pub(crate)		Writes the credential and CSRF parameters of the route's access.
+sym	crates/pass-derive-wire/src/credentials.rs	derive_wire_scheme_of	function	pub(crate)	2	A scheme of the draft by id; access.identity wrote every scheme an access names.
+sym	crates/pass-derive-wire/src/credentials.rs	scheme_origin	function	private	2	
+sym	crates/pass-derive-wire/src/credentials.rs	write_csrf_param	function	private	2	
+file	crates/pass-derive-wire/src/header_tag.rs	The tag header of a header-tagged union input (`union.headerTag`, ADR 0003 section 3): a required request header parameter.
+sym	crates/pass-derive-wire/src/header_tag.rs	derive_wire_header_tag	function	pub(crate)		Writes the tag header parameter of a route whose whole input is a header-tagged union.
+file	crates/pass-derive-wire/src/idempotency.rs	The idempotency key (`idempotency.write`, A34, ADR 0002 section 13, ADR 0006 section 5).
+sym	crates/pass-derive-wire/src/idempotency.rs	DeriveWireExemptions	struct	pub(crate)		Tracks which written exemptions an operation the key reaches inherits.
+sym	crates/pass-derive-wire/src/idempotency.rs	DeriveWireIdempotencyConvention	struct	pub(crate)		The idempotency convention, read once per api.
+sym	crates/pass-derive-wire/src/idempotency.rs	DeriveWireIdempotencyReading	enum	pub(crate)		The convention as read: unset, refused (and reported), or its settings.
+sym	crates/pass-derive-wire/src/idempotency.rs	WrittenExemption	struct	private		The exemption a node writes.
+sym	crates/pass-derive-wire/src/idempotency.rs	boolean_use	function	private	2	
+sym	crates/pass-derive-wire/src/idempotency.rs	convention_origin	function	private	2	The pointer of `conventions.idempotency` as written: every member is written in one layer's mapping or another, and the methods default c...
+sym	crates/pass-derive-wire/src/idempotency.rs	derive_wire_check_exemptions	function	pub(crate)		Reports each written exemption no operation the key reaches inherits.
+sym	crates/pass-derive-wire/src/idempotency.rs	derive_wire_idempotency	function	pub(crate)		Writes the route's idempotency member, key parameter and replay header.
+sym	crates/pass-derive-wire/src/idempotency.rs	derive_wire_idempotency_convention	function	pub(crate)		Reads `conventions.idempotency`, reporting one that misses a member without a default.
+sym	crates/pass-derive-wire/src/idempotency.rs	enforcement_of	function	private	2	`enforce` defaults to `boundary` (ADR 0002 section 13); the authoring schema refuses any other value.
+sym	crates/pass-derive-wire/src/idempotency.rs	key_reaches	function	private	2	
+sym	crates/pass-derive-wire/src/idempotency.rs	not_a_list	function	private	3	
+sym	crates/pass-derive-wire/src/idempotency.rs	report_incomplete	function	private	2	
+sym	crates/pass-derive-wire/src/idempotency.rs	string_list	function	private	2	
+sym	crates/pass-derive-wire/src/idempotency.rs	text_of	function	private	4	A member left unset reads `None`; one that is no string the authoring schema refuses.
+sym	crates/pass-derive-wire/src/idempotency.rs	write_key	function	private	2	
+sym	crates/pass-derive-wire/src/idempotency.rs	written_exemptions	function	private	2	The validate stage admits only `{ exempt: <reason> }` as a node's `idempotency`.
+file	crates/pass-derive-wire/src/identity_headers.rs	The identity headers of the route's identity (FR-28, ADR 0002 section 9, ADR 0006 section 5).
+sym	crates/pass-derive-wire/src/identity_headers.rs	DeriveWireUse	struct	pub(crate)		A use of a header by an identity, with the declaration it names.
+sym	crates/pass-derive-wire/src/identity_headers.rs	DeriveWireVersionTokenFacts	struct	pub(crate)		What `writeVersionToken` reads of the operation.
+sym	crates/pass-derive-wire/src/identity_headers.rs	applies	function	pub(crate)	3	
+sym	crates/pass-derive-wire/src/identity_headers.rs	derive_wire_identity_headers	function	pub(crate)		Writes the identity header parameters, response headers and `deadlineHeader` of the route.
+sym	crates/pass-derive-wire/src/identity_headers.rs	derived_of	function	private	4	
+sym	crates/pass-derive-wire/src/identity_headers.rs	response_semantic_of	function	private	3	The response header semantics are the header declarations' and more: a declaration's own is one of them, and access.identity writes only ...
+sym	crates/pass-derive-wire/src/identity_headers.rs	uses_of	function	private	2	
+sym	crates/pass-derive-wire/src/identity_headers.rs	write_header	function	private	2	`authenticated` is false on optional access, where a request may come without a principal.
+sym	crates/pass-derive-wire/src/identity_headers.rs	write_version_token	function	private	2	
+file	crates/pass-derive-wire/src/lib.rs	The `derive.wire` half (ADR 0006 section 2), ported from `packages/core/compiler/src/passes/derive/wire`.
+sym	crates/pass-derive-wire/src/lib.rs	RULE_IDS	constant	pub		Every rule id the half reports, read by the oracle's rule id registry.
+sym	crates/pass-derive-wire/src/lib.rs	api_wire	module	private		
+sym	crates/pass-derive-wire/src/lib.rs	bodies	module	private		
+sym	crates/pass-derive-wire/src/lib.rs	body_limit	module	private		
+sym	crates/pass-derive-wire/src/lib.rs	buckets	module	private		
+sym	crates/pass-derive-wire/src/lib.rs	cache	module	private		
+sym	crates/pass-derive-wire/src/lib.rs	concurrency	module	private		
+sym	crates/pass-derive-wire/src/lib.rs	credentials	module	private		
+sym	crates/pass-derive-wire/src/lib.rs	header_tag	module	private		
+sym	crates/pass-derive-wire/src/lib.rs	idempotency	module	private		
+sym	crates/pass-derive-wire/src/lib.rs	identity_headers	module	private		
+sym	crates/pass-derive-wire/src/lib.rs	lifecycle	module	private		
+sym	crates/pass-derive-wire/src/lib.rs	paging	module	private		
+sym	crates/pass-derive-wire/src/lib.rs	params	module	private		
+sym	crates/pass-derive-wire/src/lib.rs	pass	module	private		
+sym	crates/pass-derive-wire/src/lib.rs	relayed	module	private		
+sym	crates/pass-derive-wire/src/lib.rs	report	module	private		
+sym	crates/pass-derive-wire/src/lib.rs	routes	module	private		
+sym	crates/pass-derive-wire/src/lib.rs	run	function	pub		Runs `derive.wire` over the draft, reading schemas through the service `tree.schemas` built.
+sym	crates/pass-derive-wire/src/lib.rs	sensitive	module	private		
+sym	crates/pass-derive-wire/src/lib.rs	unknown_keys	module	private		
+file	crates/pass-derive-wire/src/lifecycle.rs	The lifecycle members derived from settings tree.nodes wrote (ADR 0002 section 10, ADR 0006 section 5).
+sym	crates/pass-derive-wire/src/lifecycle.rs	DeprecationHeader	struct	private		
+sym	crates/pass-derive-wire/src/lifecycle.rs	derive_wire_deprecation	function	pub(crate)		Writes the deprecation, sunset and successor `Link` response headers of a deprecated operation.
+sym	crates/pass-derive-wire/src/lifecycle.rs	derive_wire_maturity	function	pub(crate)		Writes the derived `maturity` of an operation that states none.
+sym	crates/pass-derive-wire/src/lifecycle.rs	text_of	function	private	3	
+file	crates/pass-derive-wire/src/paging.rs	The request parameters and page headers of a paged list (`paging.params`, ADR 0002 section 14, ADR 0006 section 5), from the style tree.n...
+sym	crates/pass-derive-wire/src/paging.rs	DEFAULT_PAGE_BASE	constant	private		
+sym	crates/pass-derive-wire/src/paging.rs	DESCENDING_PREFIX	constant	private		
+sym	crates/pass-derive-wire/src/paging.rs	KEY_PLACEHOLDER	constant	private		
+sym	crates/pass-derive-wire/src/paging.rs	PAIR_SEPARATOR	constant	private		
+sym	crates/pass-derive-wire/src/paging.rs	Paged	struct	private		What the writers of one paged list share.
+sym	crates/pass-derive-wire/src/paging.rs	SORT_DIRECTIONS	constant	private		A sort direction: `asc` or `desc` (grammar section 14); a signed key is descending with its `-` prefix.
+sym	crates/pass-derive-wire/src/paging.rs	alternation	function	private	4	
+sym	crates/pass-derive-wire/src/paging.rs	derive_wire_paging	function	pub(crate)		Writes the request parameters of the route's paging style and the headers of its page response.
+sym	crates/pass-derive-wire/src/paging.rs	integer_use	function	pub(crate)	4	The bounds are safe integers, whose `to_string` is `String(n)` of the number.
+sym	crates/pass-derive-wire/src/paging.rs	keyed_name	function	private	2	A name template with the key at its first placeholder only, as `String.replace` does, `$` patterns in the key included.
+sym	crates/pass-derive-wire/src/paging.rs	limit_use	function	private	2	
+sym	crates/pass-derive-wire/src/paging.rs	number_query_wire	function	private		
+sym	crates/pass-derive-wire/src/paging.rs	number_use	function	private	2	The integer roles with their bounds; `None` for a text role.
+sym	crates/pass-derive-wire/src/paging.rs	one_of_use	function	private	4	
+sym	crates/pass-derive-wire/src/paging.rs	optional	function	private	8	
+sym	crates/pass-derive-wire/src/paging.rs	pair_sort_use	function	private	2	
+sym	crates/pass-derive-wire/src/paging.rs	pattern_use	function	private	3	
+sym	crates/pass-derive-wire/src/paging.rs	position_use	function	private	2	
+sym	crates/pass-derive-wire/src/paging.rs	signed_sort_use	function	private	2	The sort values a style accepts, each a string of exactly the declared keys (ADR 0003 section 9 pattern): a signed item is a key or its d...
+sym	crates/pass-derive-wire/src/paging.rs	sort_direction_use	function	private	3	
+sym	crates/pass-derive-wire/src/paging.rs	write_page_headers	function	private	2	
+sym	crates/pass-derive-wire/src/paging.rs	write_role	function	private	2	
+sym	crates/pass-derive-wire/src/paging.rs	write_sort	function	private	2	No sort parameter on a list that sorts by nothing.
+file	crates/pass-derive-wire/src/params.rs	Derived parameters and response headers (ADR 0004 section 7): appended after the declared ones, in the order the writers run, which is th...
+sym	crates/pass-derive-wire/src/params.rs	DERIVE_WIRE_LINK	constant	pub(crate)		The response header of web links (RFC 8288): the paging links and the deprecation successor share it.
+sym	crates/pass-derive-wire/src/params.rs	DeriveWireCollision	struct	pub(crate)		A collision of a derived name with an element already in the list.
+sym	crates/pass-derive-wire/src/params.rs	DeriveWireDerived	struct	pub(crate)		A derived element to write: its name, type, whether it is required, and its derivation record.
+sym	crates/pass-derive-wire/src/params.rs	DeriveWireElementList	enum	pub(crate)		The list a derived element is added to.
+sym	crates/pass-derive-wire/src/params.rs	DeriveWireElementList.place	method	private	2	
+sym	crates/pass-derive-wire/src/params.rs	DeriveWireNamed	struct	pub(crate)		An element already in a list, a request parameter or a response header alike.
+sym	crates/pass-derive-wire/src/params.rs	DeriveWireNamed.from	method	public	5	
+sym	crates/pass-derive-wire/src/params.rs	DeriveWireParamPlace	enum	pub(crate)		Where a derived request parameter goes.
+sym	crates/pass-derive-wire/src/params.rs	DeriveWireParamPlace.as_str	method	pub(crate)		The place as the messages write it.
+sym	crates/pass-derive-wire/src/params.rs	NamedRef	struct	private		An element of a list, borrowed from the draft or from what the half accumulated.
+sym	crates/pass-derive-wire/src/params.rs	NamedRef.from	method	public	3	
+sym	crates/pass-derive-wire/src/params.rs	NamedRef.from	method	public	4	
+sym	crates/pass-derive-wire/src/params.rs	SUCCESS_FIRST	constant	private		
+sym	crates/pass-derive-wire/src/params.rs	SUCCESS_LAST	constant	private		
+sym	crates/pass-derive-wire/src/params.rs	accumulated_derived_from	function	private		The derivation record of an element the half wrote, at `position` of the list's elements.
+sym	crates/pass-derive-wire/src/params.rs	derive_wire_add_param	function	pub(crate)		Appends a derived request parameter to the operation's `place` list.
+sym	crates/pass-derive-wire/src/params.rs	derive_wire_add_response_header	function	pub(crate)	2	Appends a derived header to one response of the operation, at its position.
+sym	crates/pass-derive-wire/src/params.rs	derive_wire_add_success_header	function	pub(crate)		Appends a derived response header to every success response (2xx) of the operation.
+sym	crates/pass-derive-wire/src/params.rs	derive_wire_no_refinements	function	pub(crate)		Refinements that refine nothing.
+sym	crates/pass-derive-wire/src/params.rs	derive_wire_scalar_use	function	pub(crate)		A scalar type use that sets nothing but its type, its format and its refinements.
+sym	crates/pass-derive-wire/src/params.rs	derive_wire_string_use	function	pub(crate)		The string type use of a header or query value that declares no schema.
+sym	crates/pass-derive-wire/src/params.rs	derive_wire_success_responses	function	pub(crate)	2	The positions of the success responses of the operation tree.nodes wrote, 2xx only: a redirect or a 304 is no success.
+sym	crates/pass-derive-wire/src/params.rs	derive_wire_text_query_wire	function	pub(crate)		The query wire of a single text value: `name=value`, as a query credential travels.
+sym	crates/pass-derive-wire/src/params.rs	describe	function	private	2	
+sym	crates/pass-derive-wire/src/params.rs	elements_of	function	private		The elements of a list as the half has them so far, and how many of them the draft holds: the draft's first, then the half's own.
+sym	crates/pass-derive-wire/src/params.rs	find_named	function	private		The element of the list that takes `name`, with its position and the draft's share of the list.
+sym	crates/pass-derive-wire/src/params.rs	last_authored	function	private	2	The name of a derived element comes from its last authored origin, which every route it reaches shares.
+sym	crates/pass-derive-wire/src/params.rs	merged_into	function	private	3	True when the name is already in the list: merged when the same derivation wrote it with the same semantic, type and requirement, else re...
+sym	crates/pass-derive-wire/src/params.rs	new_origins_of	function	private	2	The origins of the derived element the record does not name yet, each once.
+sym	crates/pass-derive-wire/src/params.rs	related_of	function	private	3	The authored origins of both sides but the location, a core default having none.
+sym	crates/pass-derive-wire/src/params.rs	report_collision	function	private	4	A route that declared the name taken wrote the fault, so it is located there.
+sym	crates/pass-derive-wire/src/params.rs	same_name	function	pub(crate)		
+sym	crates/pass-derive-wire/src/params.rs	same_origin	function	private	2	
+sym	crates/pass-derive-wire/src/params.rs	same_shape	function	private	2	Type uses are plain data written by the IR writers, so equal values have equal JSON text.
+file	crates/pass-derive-wire/src/pass.rs	The run of the half (ADR 0006 sections 2 and 3): the api's wire conventions (`api.wire`) and the wire members the derivation table gives ...
+sym	crates/pass-derive-wire/src/pass.rs	derive_wire_pass_run	function	pub(crate)		Runs the half over the draft.
+file	crates/pass-derive-wire/src/relayed.rs	The public operation a relay route relays, as its own api derived it: the derived draft of a workspace api (`relayed`) or the IR of an im...
+sym	crates/pass-derive-wire/src/relayed.rs	DeriveWireRelayed	struct	pub(crate)		The public operation of a relay route, with the api that declares it.
+sym	crates/pass-derive-wire/src/relayed.rs	DeriveWireRelayedOperation	enum	pub(crate)		The public operation of a relay route: from a workspace api's draft, or an import's closed IR.
+sym	crates/pass-derive-wire/src/relayed.rs	DeriveWireRelayedOperation.concurrency_derived_from	method	pub(crate)		The derivation of the operation's `concurrency`, when it has one.
+sym	crates/pass-derive-wire/src/relayed.rs	DeriveWireRelayedOperation.param_named	method	pub(crate)		The parameter of the `place` list named `name`.
+sym	crates/pass-derive-wire/src/relayed.rs	DeriveWireRelayedOperation.responses	method	pub(crate)	2	The operation's responses.
+sym	crates/pass-derive-wire/src/relayed.rs	derive_wire_relayed_derived_from	function	pub(crate)		A copy of a derivation of the public operation, its origins in that api named by `api`.
+sym	crates/pass-derive-wire/src/relayed.rs	derive_wire_relayed_of	function	pub(crate)		The public operation the route relays, or `None` on a route that relays nothing.
+file	crates/pass-derive-wire/src/report.rs	The diagnostics of the half (ADR 0006 section 4): rule `seampact/derive/<rule>`, located at a pointer of the merged raw tree through the ...
+sym	crates/pass-derive-wire/src/report.rs	DeriveWireProblem	struct	pub(crate)		What a check found, before it is located and reported.
+sym	crates/pass-derive-wire/src/report.rs	DeriveWireRelated	struct	pub(crate)		A second location of a problem.
+sym	crates/pass-derive-wire/src/report.rs	DeriveWireReporter	struct	pub(crate)		Reports the half's errors and warnings through its context, each located at its pointer.
+sym	crates/pass-derive-wire/src/report.rs	DeriveWireReporter.error	method	pub(crate)	3	Reports one error.
+sym	crates/pass-derive-wire/src/report.rs	DeriveWireReporter.locate	method	private		Every pointer reported is one the half read from an authored layer, so it has an authored origin.
+sym	crates/pass-derive-wire/src/report.rs	DeriveWireReporter.report	method	private		
+sym	crates/pass-derive-wire/src/report.rs	DeriveWireReporter.warning	method	pub(crate)	2	Reports one warning.
+sym	crates/pass-derive-wire/src/report.rs	DeriveWireRule	enum	pub(crate)		The rules the half reports, each `seampact/derive/<rule>`.
+sym	crates/pass-derive-wire/src/report.rs	DeriveWireRule.ALL	constant	pub(crate)		Every rule the half reports; the registry test compares it with `RULE_IDS`.
+sym	crates/pass-derive-wire/src/report.rs	DeriveWireRule.name	method	pub(crate)	2	The rule as the setting-fault keys write it, after `seampact/derive/`.
+sym	crates/pass-derive-wire/src/report.rs	DeriveWireRule.rule_id	method	pub(crate)		The rule id as `diagnostics.json` writes it.
+sym	crates/pass-derive-wire/src/report.rs	derive_wire_reporter	function	pub(crate)		The reporter of a context.
+file	crates/pass-derive-wire/src/routes.rs	Each operation of the draft with the tree node `tree.nodes` wrote it from, matched by the origin pointer, which `tree.nodes` sets to the ...
+sym	crates/pass-derive-wire/src/routes.rs	DeriveWireRoute	struct	pub(crate)		An operation with its node and what every writer of the half reads.
+sym	crates/pass-derive-wire/src/routes.rs	DeriveWireScope	struct	pub(crate)		What the writers of the half share: the draft they read, the context they report through, the service, and the output they accumulate.
+sym	crates/pass-derive-wire/src/routes.rs	DeriveWireScope.add_derived_response	method	pub(crate)		Places a response the half derives.
+sym	crates/pass-derive-wire/src/routes.rs	DeriveWireScope.add_response_header	method	pub(crate)		Appends a header to the response at `response` of the operation's merged responses.
+sym	crates/pass-derive-wire/src/routes.rs	DeriveWireScope.into_output	method	pub(crate)		Hands the accumulated output to the dispatch.
+sym	crates/pass-derive-wire/src/routes.rs	DeriveWireScope.new	method	pub(crate)		The scope of one run: one output entry per draft operation.
+sym	crates/pass-derive-wire/src/routes.rs	DeriveWireScope.node_of	method	pub(crate)		The tree node of a route; it borrows the run, not the scope.
+sym	crates/pass-derive-wire/src/routes.rs	DeriveWireScope.operation_of	method	pub(crate)		The draft operation at `operation`.
+sym	crates/pass-derive-wire/src/routes.rs	DeriveWireScope.output_of	method	pub(crate)		What the half accumulates for the operation.
+sym	crates/pass-derive-wire/src/routes.rs	DeriveWireScope.reporter	method	pub(crate)	2	The reporter over the scope's context.
+sym	crates/pass-derive-wire/src/routes.rs	DeriveWireScope.responses_of	method	pub(crate)	2	The responses of the operation as the half has them so far: the draft's, then the ones the half appended, each with the headers the half ...
+sym	crates/pass-derive-wire/src/routes.rs	DeriveWireSettingFault	struct	pub(crate)		A fault of an inherited setting, with every route it reaches.
+sym	crates/pass-derive-wire/src/routes.rs	derive_wire_access_of	function	pub(crate)		The access `access.identity` wrote on the operation, a relay route's included; none is an internal error.
+sym	crates/pass-derive-wire/src/routes.rs	derive_wire_origin_at	function	pub(crate)		The origin of a pointer of the merged raw tree the half read; one without an origin is an internal error.
+sym	crates/pass-derive-wire/src/routes.rs	derive_wire_routes	function	pub(crate)		Every operation of the draft with its tree node, in draft order.
+file	crates/pass-derive-wire/src/sensitive.rs	The sensitive values the responses of the operation carry (ADR 0003 section 6): the walk is the IR invariant's, shared from `seampact-ir`...
+sym	crates/pass-derive-wire/src/sensitive.rs	DeriveWireSensitive	struct	pub(crate)		The first sensitive field of a body, and the first sensitive value elsewhere, in response order.
+sym	crates/pass-derive-wire/src/sensitive.rs	DeriveWireSensitiveValue	struct	pub(crate)		A sensitive value a response carries, where it is written and how a message names it.
+sym	crates/pass-derive-wire/src/sensitive.rs	derive_wire_sensitive	function	pub(crate)		The sensitive values the responses of the operation carry.
+sym	crates/pass-derive-wire/src/sensitive.rs	property_origin	function	private	2	
+sym	crates/pass-derive-wire/src/sensitive.rs	response_origin	function	private	3	The response as written, else the route that declares it as its output.
+sym	crates/pass-derive-wire/src/sensitive.rs	schema_origin	function	private	2	
+sym	crates/pass-derive-wire/src/sensitive.rs	sensitive_value_of	function	private	3	
+file	crates/pass-derive-wire/src/tests.rs	Unit tests of the ported functions that read a context the fixtures never fake, and of the JavaScript behaviours they depend on.
+sym	crates/pass-derive-wire/src/tests.rs	ported_functions	module	private		
+file	crates/pass-derive-wire/src/unknown_keys.rs	The api's unknown-key policy for body inputs (`input.unknownKeys`, ADR 0006 section 5): a `conventions.input.unknownKeys` other than `ref...
+sym	crates/pass-derive-wire/src/unknown_keys.rs	POLICIES	constant	private		
+sym	crates/pass-derive-wire/src/unknown_keys.rs	derive_wire_unknown_keys	function	pub(crate)		Writes the api's policy on the route's body input when its use sets none.
+sym	crates/pass-derive-wire/src/unknown_keys.rs	derive_wire_unknown_keys_policy	function	pub(crate)		The policy the conventions set, or `None` for `refuse`.

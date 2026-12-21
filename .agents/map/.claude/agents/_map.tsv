@@ -1,0 +1,13 @@
+dir	.claude/agents		
+file	.claude/agents/seampact-implementer.md	Implements one seampact lane PR, one review's fixes, or committed docs, on its own branch and worktree, from the lead's task prompt.
+doc	.claude/agents/seampact-implementer.md	##	Work		@seampact/compiler
+doc	.claude/agents/seampact-implementer.md	##	Limits		
+doc	.claude/agents/seampact-implementer.md	##	Report		
+doc	.claude/agents/seampact-implementer.md	##	Before hand-back		
+file	.claude/agents/seampact-mechanical.md	Applies a precise list from the lead on a seampact branch (listed review nits, rebase plus gate, regenerated files).
+file	.claude/agents/seampact-refactor.md	Writes and dry-runs a one-shot seampact refactor script for the lead (moves, renames, codemods, whole-repo reformats), with a lossless ch...
+file	.claude/agents/seampact-reviewer.md	Reviews a seampact PR for the lead (single review, one lens of a full review, or the synthesis of the lens reviews) and writes one review...
+doc	.claude/agents/seampact-reviewer.md	##	How		xtask
+doc	.claude/agents/seampact-reviewer.md	##	Recurring defect families (check each)		
+doc	.claude/agents/seampact-reviewer.md	##	Output		
+file	.claude/agents/seampact-writer.md	Writes seampact planning text under .work/ for the lead (lane briefs, decision syntheses).

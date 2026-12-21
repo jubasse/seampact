@@ -1,0 +1,370 @@
+dir	crates/diff/src		The contract diff, ported from `packages/core/diff/src`: ...
+file	crates/diff/src/change_sink.rs	Collects the walk's changes: each raw change is classified once per reach, changes of one member at one position with one outcome are mer...
+sym	crates/diff/src/change_sink.rs	BREAK_ORDER	constant	private		The sides a change with no table row breaks, in report order.
+sym	crates/diff/src/change_sink.rs	ChangeReach	struct	pub(crate)		A position and the operations that reach a member there, with the facts true for that reach.
+sym	crates/diff/src/change_sink.rs	ChangeSink	struct	pub(crate)		The changes of one walk, merged by member, position and outcome.
+sym	crates/diff/src/change_sink.rs	ChangeSink.cause_pack	method	private	2	
+sym	crates/diff/src/change_sink.rs	ChangeSink.emit	method	pub(crate)		Classifies `raw` at each of `reaches` and records it.
+sym	crates/diff/src/change_sink.rs	ChangeSink.emit_at	method	private	2	
+sym	crates/diff/src/change_sink.rs	ChangeSink.new	method	pub(crate)	5	A sink that names a pack as a cause only when it is in `changed_packs`.
+sym	crates/diff/src/change_sink.rs	ChangeSink.refusals	method	pub(crate)	5	The refusals recorded so far.
+sym	crates/diff/src/change_sink.rs	ChangeSink.refuse	method	pub(crate)		Records a refusal.
+sym	crates/diff/src/change_sink.rs	ChangeSink.sorted_changes	method	pub(crate)		The changes in report order.
+sym	crates/diff/src/change_sink.rs	ElementOrigin	struct	pub(crate)		The part of an element's `Origin` the pack cause reads.
+sym	crates/diff/src/change_sink.rs	ElementOrigin.from	method	public		
+sym	crates/diff/src/change_sink.rs	NO_POSITION	variable	pub(crate)		The one reach of a change that no operation reaches.
+sym	crates/diff/src/change_sink.rs	PACK_LAYER_PREFIX	constant	private		The prefix of an `Origin.layer` that names a pack.
+sym	crates/diff/src/change_sink.rs	RawChange	struct	pub(crate)		A change before it is classified.
+sym	crates/diff/src/change_sink.rs	RawChange.between	method	pub(crate)		The change with the value on each side.
+sym	crates/diff/src/change_sink.rs	RawChange.new	method	pub(crate)		A change with no values, facts or origin; the site's origin is set when it is emitted.
+sym	crates/diff/src/change_sink.rs	RawChange.with_facts	method	pub(crate)		The change with the facts that hold for it.
+sym	crates/diff/src/change_sink.rs	compare_changes	function	private	2	
+sym	crates/diff/src/change_sink.rs	sorted_unique	function	private	3	
+file	crates/diff/src/deprecation.rs	The deprecation report: each operation deprecated in `after`, each operation deprecated in `before` and gone from `after`, and each schem...
+sym	crates/diff/src/deprecation.rs	after_status	function	private	2	What became of an operation deprecated in `after`.
+sym	crates/diff/src/deprecation.rs	deprecated_pointer	function	private	3	
+sym	crates/diff/src/deprecation.rs	deprecation_report	function	pub(crate)		The deprecation entries of the two contracts, sorted by operation then pointer.
+sym	crates/diff/src/deprecation.rs	epoch_day	function	private	2	The days between 1970-01-01 and the calendar date `text` (`YYYY-MM-DD`), as `Date.parse` reads it in UTC; the days-from-civil algorithm o...
+sym	crates/diff/src/deprecation.rs	flag_of	function	private	3	Whether the schema's `deprecated` member is `true`; an unknown schema kind is read as raw JSON.
+sym	crates/diff/src/deprecation.rs	operation_entries	function	private	2	
+sym	crates/diff/src/deprecation.rs	operation_entry	function	private	3	The entry of one deprecated operation.
+sym	crates/diff/src/deprecation.rs	operation_of	function	private	2	
+sym	crates/diff/src/deprecation.rs	pointer_of	function	private	2	
+sym	crates/diff/src/deprecation.rs	property_entries	function	private	2	
+sym	crates/diff/src/deprecation.rs	schema_entries	function	private	2	
+sym	crates/diff/src/deprecation.rs	status_of	function	private	2	
+file	crates/diff/src/diff_contracts.rs	The diff of two contracts, or of two sets of contracts.
+sym	crates/diff/src/diff_contracts.rs	diff_contract_sets	function	pub		The diff of each api of two sets, keyed and ordered by api name.
+sym	crates/diff/src/diff_contracts.rs	diff_contracts	function	pub		The changes from `before` to `after` of one api, the gate and the deprecations.
+sym	crates/diff/src/diff_contracts.rs	side_of	function	private	3	
+sym	crates/diff/src/diff_contracts.rs	without_operations	function	private	3	The contract with no operation: the baseline of an api that only one side has.
+file	crates/diff/src/error.rs	The error of the contract diff: invalid options, a bug.
+sym	crates/diff/src/error.rs	DiffError	enum	pub		What stops the contract diff: invalid options, a bug.
+file	crates/diff/src/gate.rs	The release gate: under `additive-only` every change breaking a gated side fails, unless an exemption covers it; under `none` the changes...
+sym	crates/diff/src/gate.rs	POLICY_FIX	constant	private		The fix of a `diff.policy.breaking` failure.
+sym	crates/diff/src/gate.rs	STABLE_FIX	constant	private		The fix of a `diff.maturity.stable` failure.
+sym	crates/diff/src/gate.rs	applied_policy	function	pub(crate)		The stricter of the two policies: relaxing and breaking in one release would escape the gate.
+sym	crates/diff/src/gate.rs	apply_gate	function	pub(crate)		The failures of `changes` under the gate, setting `exemption` on each change an exemption covers.
+sym	crates/diff/src/gate.rs	before_operation	function	private	3	
+sym	crates/diff/src/gate.rs	breaks_text	function	pub(crate)	3	The sides a change breaks, as a sentence part.
+sym	crates/diff/src/gate.rs	change_text	function	private	3	
+sym	crates/diff/src/gate.rs	exemption_of	function	private	2	The exemption that covers `change`, if one does.
+sym	crates/diff/src/gate.rs	failure_base	function	private	3	
+sym	crates/diff/src/gate.rs	is_on_experimental	function	private	2	A change only on experimental operations, or on an experimental api when it reaches none.
+sym	crates/diff/src/gate.rs	is_removal_past_sunset	function	private	2	A removal whose operation sunset on or before `today` (ISO dates compare as text).
+sym	crates/diff/src/gate.rs	policy_failure	function	private	2	The `diff.policy.breaking` failure of `change`.
+sym	crates/diff/src/gate.rs	stable_failure	function	private	3	
+sym	crates/diff/src/gate.rs	stable_failures	function	private	2	The `diff.maturity.stable` failures of `change`: the api when it reaches no operation, else each operation that is stable before or after.
+file	crates/diff/src/lib.rs	The contract diff, ported from `packages/core/diff/src`: [`diff_contracts`] compares two IRs of one api, [`diff_contract_sets`] two sets ...
+sym	crates/diff/src/lib.rs	change_sink	module	private		
+sym	crates/diff/src/lib.rs	deprecation	module	private		
+sym	crates/diff/src/lib.rs	diff_contracts	module	private	2	
+sym	crates/diff/src/lib.rs	error	module	private		
+sym	crates/diff/src/lib.rs	gate	module	private		
+sym	crates/diff/src/lib.rs	report	module	private	2	
+sym	crates/diff/src/lib.rs	sample_ir	module	private		
+sym	crates/diff/src/lib.rs	test_walk	module	private		
+sym	crates/diff/src/lib.rs	walk_access	module	private		
+sym	crates/diff/src/lib.rs	walk_api	module	private		
+sym	crates/diff/src/lib.rs	walk_behaviour	module	private		
+sym	crates/diff/src/lib.rs	walk_body	module	private		
+sym	crates/diff/src/lib.rs	walk_catalogue	module	private		
+sym	crates/diff/src/lib.rs	walk_context	module	private		
+sym	crates/diff/src/lib.rs	walk_contracts	module	private		
+sym	crates/diff/src/lib.rs	walk_decimal	module	private		
+sym	crates/diff/src/lib.rs	walk_declarations	module	private		
+sym	crates/diff/src/lib.rs	walk_deprecation	module	private		
+sym	crates/diff/src/lib.rs	walk_json	module	private		
+sym	crates/diff/src/lib.rs	walk_maturity	module	private		
+sym	crates/diff/src/lib.rs	walk_operations	module	private		
+sym	crates/diff/src/lib.rs	walk_params	module	private		
+sym	crates/diff/src/lib.rs	walk_reach	module	private		
+sym	crates/diff/src/lib.rs	walk_refusals	module	private		
+sym	crates/diff/src/lib.rs	walk_responses	module	private		
+sym	crates/diff/src/lib.rs	walk_same_wire	module	private		
+sym	crates/diff/src/lib.rs	walk_type_use	module	private		
+file	crates/diff/src/report.rs	The text form of a diff report: one line per change, then the deprecations, then each gate failure in the CLI's diagnostic form (`<code>:...
+sym	crates/diff/src/report.rs	NO_OPERATION	constant	private		The operations column of a change no operation reaches.
+sym	crates/diff/src/report.rs	change_line	function	private	2	
+sym	crates/diff/src/report.rs	compared_report	function	private	2	
+sym	crates/diff/src/report.rs	deprecation_line	function	private	2	
+sym	crates/diff/src/report.rs	diagnostic_line	function	private	3	
+sym	crates/diff/src/report.rs	format_diff_report	function	pub		The report `seampact diff` prints for `result`.
+sym	crates/diff/src/report.rs	lines	function	private	3	
+sym	crates/diff/src/report.rs	value_text	function	private	4	`String(value)` of a report value.
+sym	crates/diff/src/report.rs	values_text	function	private	2	` (before -> after)`, or ` (value)` for one side.
+file	crates/diff/src/sample_ir.rs	A compiled contract the unit tests of the crate start from.
+sym	crates/diff/src/sample_ir.rs	sample_ir	function	pub(crate)		The IR of the `ordering` api of the `no-change` diff fixture.
+file	crates/diff/src/test_walk.rs	The harness the unit tests of the walk share: a context over two IRs and the changes a comparison emits there.
+sym	crates/diff/src/test_walk.rs	changes_of	function	pub(crate)		Runs `walk` over a context of `before` and `after`; each change comes back as `Kind:case@pointer`, in the order of the sink.
+sym	crates/diff/src/test_walk.rs	ir_value	function	pub(crate)		An IR value written as JSON.
+file	crates/diff/src/walk_access.rs	The comparison of who may call an operation: access, caller kinds, requirements, scopes, bindings, field rights, csrf, owner and the unkn...
+sym	crates/diff/src/walk_access.rs	FieldRightCase	enum	private		Whether a field right was added, removed or changed.
+sym	crates/diff/src/walk_access.rs	FieldRightCase.as_str	method	private	15	
+sym	crates/diff/src/walk_access.rs	IDENTITY_RANK	constant	private		
+sym	crates/diff/src/walk_access.rs	NameChange	struct	private	3	The kind and the two cases a name list reports its additions and removals as.
+sym	crates/diff/src/walk_access.rs	OPTIONAL_ANONYMOUS_RANK	constant	private		
+sym	crates/diff/src/walk_access.rs	OPTIONAL_REJECT_RANK	constant	private		
+sym	crates/diff/src/walk_access.rs	PUBLIC_RANK	constant	private		The rank of an access: the more callers it admits, the lower.
+sym	crates/diff/src/walk_access.rs	RankedRequirement	struct	private		A requirement with its place key: its name and how many earlier ones carry that name.
+sym	crates/diff/src/walk_access.rs	access_comparisons	function	pub(crate)		The comparisons of the access members of two operations; changes go to `input`, except `filteredBy`, which goes to `output`.
+sym	crates/diff/src/walk_access.rs	access_definition	function	private	2	
+sym	crates/diff/src/walk_access.rs	access_member_comparisons	function	private	2	The comparisons of the members of an access; `credentials` holds the schemes of both sides when neither is public.
+sym	crates/diff/src/walk_access.rs	access_rank	function	private	3	The rank of an access; an optional access refused with an unknown value refuses the diff.
+sym	crates/diff/src/walk_access.rs	compare_access	function	private	2	Compares the access of two operations: a move between ranks, then the members of the kind.
+sym	crates/diff/src/walk_access.rs	compare_bindings	function	private	2	Compares the bindings of two operations by where they write.
+sym	crates/diff/src/walk_access.rs	compare_caller_kinds	function	private	2	Compares the caller kinds of two operations.
+sym	crates/diff/src/walk_access.rs	compare_csrf	function	private	2	Compares the csrf protection of two operations: switched on or off, reworded, else by member.
+sym	crates/diff/src/walk_access.rs	compare_field_rights	function	private	2	Compares the field rights of two operations by direction, schema and pointer.
+sym	crates/diff/src/walk_access.rs	compare_names	function	private	3	Compares two name lists: names added, names removed, then the order of the names both keep.
+sym	crates/diff/src/walk_access.rs	compare_principal_requirements	function	private	2	Compares the principal requirements of two operations by field.
+sym	crates/diff/src/walk_access.rs	compare_requirements	function	private	2	Compares the requirements of two operations by name and rank, then their order.
+sym	crates/diff/src/walk_access.rs	compare_scopes	function	private	2	Compares the scopes of two operations by scope id, then their order.
+sym	crates/diff/src/walk_access.rs	compare_unknown_query	function	private	2	Compares the unknown-query policy of two operations: a move between policies, else the members.
+sym	crates/diff/src/walk_access.rs	emit_field_right	function	private		Emits a field right change at its direction; the removed one reports `before`, the others `after`.
+sym	crates/diff/src/walk_access.rs	emit_presence	function	pub(crate)	3	A change of presence: added when `before` is absent, removed when `after` is, else changed.
+sym	crates/diff/src/walk_access.rs	field_right_reaches	function	private		The one reach a field right changes at: its direction, over the operations of `input`.
+sym	crates/diff/src/walk_access.rs	insert_caller_comparisons	function	private	2	
+sym	crates/diff/src/walk_access.rs	insert_protection_comparisons	function	private	2	
+sym	crates/diff/src/walk_access.rs	insert_requirement_comparisons	function	private	2	
+sym	crates/diff/src/walk_access.rs	rank_change_case	function	private	2	The case of an access that moves from one rank to another.
+sym	crates/diff/src/walk_access.rs	ranked_requirements	function	private		The requirements with their keys: the name, then the rank among the requirements of that name.
+sym	crates/diff/src/walk_access.rs	requirement_name	function	private		The name a requirement is matched by: its kind, then the right or the rule it names.
+sym	crates/diff/src/walk_access.rs	schemes_of	function	private	3	The scheme ids an access with credentials accepts; a public access has none.
+sym	crates/diff/src/walk_access.rs	unknown_query_case	function	private		The case of an `unknownQuery` change by the policy the operation moves to.
+file	crates/diff/src/walk_api.rs	The comparison of the api member and of the packs.
+sym	crates/diff/src/walk_api.rs	API_POINTER	constant	private		The JSON Pointer of the api member.
+sym	crates/diff/src/walk_api.rs	changed_pack_names	function	pub(crate)		The names of the packs whose version differs between the two sides, or that only one has.
+sym	crates/diff/src/walk_api.rs	common_operation_ids	function	private	2	The ids of the operations both IRs hold, in the order of `after`.
+sym	crates/diff/src/walk_api.rs	compare_api	function	pub(crate)		Compares the api member of the two IRs.
+sym	crates/diff/src/walk_api.rs	compare_packs	function	pub(crate)		Compares the two lists of packs: added and removed by name, a version moved, then the order.
+sym	crates/diff/src/walk_api.rs	compare_surface	function	private	2	Compares one surface kept by both apis: its route members change the operations it holds.
+sym	crates/diff/src/walk_api.rs	compare_surfaces	function	private	2	Compares the surfaces of the two apis by id, in UTF-16 order of the ids.
+sym	crates/diff/src/walk_api.rs	compare_wire	function	private	2	Compares the wire member of the two apis; each form changes at the uses that reach it.
+sym	crates/diff/src/walk_api.rs	emit_wire_change	function	private		A change of one wire form: a type change at the uses that reach it, else an annotation.
+sym	crates/diff/src/walk_api.rs	insert_compat_comparison	function	private	2	
+sym	crates/diff/src/walk_api.rs	insert_path_version_comparison	function	private	2	
+sym	crates/diff/src/walk_api.rs	operations_following_path_version	function	private	2	The ids of the operations both IRs hold whose surface follows the api's path version.
+sym	crates/diff/src/walk_api.rs	surface_follows_path_version	function	private	3	
+file	crates/diff/src/walk_behaviour.rs	The comparison of how an operation behaves: errors, idempotency, concurrency and paging.
+sym	crates/diff/src/walk_behaviour.rs	behaviour_comparisons	function	pub(crate)		The comparisons of the behaviour members of two operations: errors and the output side go to `output`, the rest to `input`.
+sym	crates/diff/src/walk_behaviour.rs	compare_derived_idempotency	function	private	2	Compares two derived idempotencies by member; the replay header is an output.
+sym	crates/diff/src/walk_behaviour.rs	compare_errors	function	private	2	Compares the errors of two operations by code; a kept error is compared by member.
+sym	crates/diff/src/walk_behaviour.rs	compare_idempotency	function	private	2	Compares the idempotency of two operations; `sites` are the input and the output site.
+sym	crates/diff/src/walk_behaviour.rs	compare_paging	function	private	2	Compares the paging of two operations: gained or lost, else member by member.
+sym	crates/diff/src/walk_behaviour.rs	compare_retry_header	function	private	2	Compares the retry header of two errors: gained or lost, else by member.
+sym	crates/diff/src/walk_behaviour.rs	compare_sort_keys	function	private	2	Compares the sort keys of two pagings by key, then the order of the keys both keep.
+sym	crates/diff/src/walk_behaviour.rs	derived_of	function	private		The derived idempotency, when that is the kind of the one given and this revision knows it.
+sym	crates/diff/src/walk_behaviour.rs	enforce_case	function	private		The case of an `enforce` change by the enforcement the idempotency moves to.
+sym	crates/diff/src/walk_behaviour.rs	lifetime_case	function	private		The case of a lifetime change: a shorter one lets a replay reach the handler sooner; a longer one, under a boundary, replays or refuses a...
+sym	crates/diff/src/walk_behaviour.rs	over_limit_case	function	private		The case of a `paging` change by the policy an over-limit request moves to.
+file	crates/diff/src/walk_body.rs	The comparison of the request body of two operations: media, schema, limit, fields and proofs.
+sym	crates/diff/src/walk_body.rs	compare_body	function	pub(crate)		Compares the input bodies of two operations: added, removed, or member by member.
+sym	crates/diff/src/walk_body.rs	compare_input_fields	function	private	2	Compares the fields of two input bodies by name: a field added or removed follows its property.
+sym	crates/diff/src/walk_body.rs	compare_proofs	function	private	2	Compares the proofs of two input bodies by name.
+file	crates/diff/src/walk_catalogue.rs	The comparison of the schema, scalar and enum catalogues.
+sym	crates/diff/src/walk_catalogue.rs	FlagComparison	typedef	private		The comparison of a member that holds a deprecation flag.
+sym	crates/diff/src/walk_catalogue.rs	common_ids	function	pub(crate)		The ids both catalogues hold, in UTF-16 code unit order.
+sym	crates/diff/src/walk_catalogue.rs	compare_enum_catalogue	function	pub(crate)		Compares the values of the enums both IRs hold.
+sym	crates/diff/src/walk_catalogue.rs	compare_kept_variant	function	private	2	Compares a variant both unions keep: its schema is a rename when the wire stays the same.
+sym	crates/diff/src/walk_catalogue.rs	compare_map_schema	function	private	2	Compares the members of two map schemas: the key type is a change of type when only one side has it.
+sym	crates/diff/src/walk_catalogue.rs	compare_object_schema	function	private	2	
+sym	crates/diff/src/walk_catalogue.rs	compare_properties	function	private	2	
+sym	crates/diff/src/walk_catalogue.rs	compare_property	function	private	2	
+sym	crates/diff/src/walk_catalogue.rs	compare_restriction	function	private	2	Compares the `restrictedTo` marks of a property: a mark gained or lost, or changed in place.
+sym	crates/diff/src/walk_catalogue.rs	compare_scalar_catalogue	function	pub(crate)		Compares the scalars of the two IRs; the type of a scalar is compared where each use holds it.
+sym	crates/diff/src/walk_catalogue.rs	compare_schema	function	private	2	Compares two schemas: another kind is a change of type, the same kind is compared by its members.
+sym	crates/diff/src/walk_catalogue.rs	compare_schema_catalogue	function	pub(crate)		Compares the schemas both IRs hold; an unknown kind is refused.
+sym	crates/diff/src/walk_catalogue.rs	compare_union_schema	function	private	2	Compares the tag and the variants of two unions.
+sym	crates/diff/src/walk_catalogue.rs	compare_variants	function	private	2	Compares the variants of two unions by tag: added, removed, kept and changed, then the order.
+sym	crates/diff/src/walk_catalogue.rs	emit_default_change	function	pub(crate)	2	A `default.changed` change: added, removed or changed.
+sym	crates/diff/src/walk_catalogue.rs	emit_deprecation_flip	function	private	2	A `deprecation` change when the flag flipped, at no position; an absent flag means false.
+sym	crates/diff/src/walk_catalogue.rs	name_of	function	private		
+sym	crates/diff/src/walk_catalogue.rs	optional_case	function	private	3	
+sym	crates/diff/src/walk_catalogue.rs	schema_kind	function	private		
+sym	crates/diff/src/walk_catalogue.rs	schema_origin	function	private	2	
+file	crates/diff/src/walk_context.rs	What every comparison of the walk shares: the two IRs, their reach indexes and the sink, and the generic member comparison driven by the ...
+sym	crates/diff/src/walk_context.rs	ChangeSite	struct	pub(crate)		Where the changes of one element go: its reaches, and its origin for the pack cause.
+sym	crates/diff/src/walk_context.rs	EntryCallback	typedef	pub(crate)		The callback of a keyed list for one entry.
+sym	crates/diff/src/walk_context.rs	INFORMATIVE_MEMBER_ROWS	constant	private		The rows whose change is only informative.
+sym	crates/diff/src/walk_context.rs	KeptEntryCallback	typedef	pub(crate)		The callback of a keyed list for an entry kept in both lists with other content.
+sym	crates/diff/src/walk_context.rs	KeyOf	typedef	pub(crate)		The key of an entry in a keyed list; encoding it can fail.
+sym	crates/diff/src/walk_context.rs	KeyedListComparison	struct	pub(crate)		How the entries of a list keyed by `key_of` are compared: added, removed, or kept and changed.
+sym	crates/diff/src/walk_context.rs	MemberComparison	typedef	pub(crate)		The comparison of one member: the pointer, then the value before and the value after.
+sym	crates/diff/src/walk_context.rs	MemberComparisons	typedef	pub(crate)		The comparisons of the members that have one of their own, by member name.
+sym	crates/diff/src/walk_context.rs	MemberDefinition	enum	pub(crate)		What names the rows of a member: a table definition, or a catalogue whose entry has a kind no definition lists, so its members have no row.
+sym	crates/diff/src/walk_context.rs	MemberDefinition.from	method	public		
+sym	crates/diff/src/walk_context.rs	NAME_SEPARATOR	constant	private		Joins the names a kept-order comparison compares.
+sym	crates/diff/src/walk_context.rs	UNKNOWN_VALUE_FIX	constant	private		The fix every unknown-value refusal gives.
+sym	crates/diff/src/walk_context.rs	WalkContext	struct	pub(crate)		The two IRs of one walk, their reach indexes and the sink that collects the changes.
+sym	crates/diff/src/walk_context.rs	compare_kept_order	function	pub(crate)		An `order` change when the names both lists keep are in another order.
+sym	crates/diff/src/walk_context.rs	compare_keyed_list	function	pub(crate)		Compares two lists entry by entry on their keys; a kept entry with other content goes to `kept`.
+sym	crates/diff/src/walk_context.rs	compare_members	function	pub(crate)		Compares the members of two objects by the sorted union of their names: a member with a comparison goes to it, any other becomes the chan...
+sym	crates/diff/src/walk_context.rs	emit_at	function	pub(crate)		Records `change` at the reaches of `site`, with the origin of the site.
+sym	crates/diff/src/walk_context.rs	refuse_unknown_value	function	pub(crate)		Refuses the diff on an open enum value the walk must act on, naming the member and the operations.
+sym	crates/diff/src/walk_context.rs	row_change	function	private	2	The kind and case a member without a comparison is reported as.
+sym	crates/diff/src/walk_context.rs	table_row_change	function	private	2	
+sym	crates/diff/src/walk_context.rs	unknown_value_refusal	function	pub(crate)		The refusal for an open enum value the diff does not know, naming the member and the operations.
+sym	crates/diff/src/walk_context.rs	without_position	function	pub(crate)		The reaches moved to position `none`, their operations kept: for rows that hold no position.
+file	crates/diff/src/walk_contracts.rs	The structural walk of two IRs of one api: every top-level member is compared, by the walk of its own or by its row in the member table, ...
+sym	crates/diff/src/walk_contracts.rs	WalkOutcome	struct	pub(crate)		The changes and the refusals of one walk.
+sym	crates/diff/src/walk_contracts.rs	members_of	function	private	3	
+sym	crates/diff/src/walk_contracts.rs	no_comparison	function	private	3	A member the walk leaves to another comparison.
+sym	crates/diff/src/walk_contracts.rs	walk_contracts	function	pub(crate)		Walks `before` and `after` and collects every change and refusal.
+file	crates/diff/src/walk_decimal.rs	Decimal literals of the IR, compared exactly as scaled integers.
+sym	crates/diff/src/walk_decimal.rs	ScaledDecimal	struct	private		The value `units / 10^scale`.
+sym	crates/diff/src/walk_decimal.rs	TEN	constant	private		The ten the units are scaled by.
+sym	crates/diff/src/walk_decimal.rs	at_scale	function	private		
+sym	crates/diff/src/walk_decimal.rs	compare_decimals	function	pub(crate)		Whether `left` is below, equal to or above `right`, without rounding.
+sym	crates/diff/src/walk_decimal.rs	is_decimal_multiple	function	pub(crate)		Whether `multiple` is a whole multiple of `divisor`; a zero divisor divides nothing.
+sym	crates/diff/src/walk_decimal.rs	parse_decimal	function	private		Reads a literal as `BigInt` reads its digits: an empty digit run is zero, any other character than a digit makes the TypeScript throw, wh...
+file	crates/diff/src/walk_declarations.rs	The declaration catalogues (errors, natures, schemes, headers, identities, rights, rules, scopes, buckets, services, extension keys, form...
+sym	crates/diff/src/walk_declarations.rs	DeclarationCatalogue	enum	pub(crate)		A declaration catalogue of the IR.
+sym	crates/diff/src/walk_declarations.rs	DeclarationCatalogue.ALL	constant	pub(crate)		Every catalogue, in the order the TypeScript lists them.
+sym	crates/diff/src/walk_declarations.rs	DeclarationCatalogue.as_str	method	pub(crate)		The IR member holding the catalogue.
+sym	crates/diff/src/walk_declarations.rs	REQUEST_POSITIONS	constant	private		The positions a paging style member is read at, besides `none`.
+sym	crates/diff/src/walk_declarations.rs	RESPONSE_POSITIONS	constant	private		
+sym	crates/diff/src/walk_declarations.rs	catalogue_entries	function	private		The entries of one catalogue of an IR, as the JSON the TypeScript walk reads.
+sym	crates/diff/src/walk_declarations.rs	compare_declarations	function	pub(crate)		Compares the entries of one catalogue: an entry both IRs hold member by member, at the operations reaching it in both; an entry added or ...
+sym	crates/diff/src/walk_declarations.rs	compare_guest	function	private	2	Compares the guest reason of two rights: a guest added or removed moves the right, any other change of the reason is an annotation.
+sym	crates/diff/src/walk_declarations.rs	compare_identity_headers	function	private	2	Compares the headers two identities use: a header added or removed, or one whose use changed.
+sym	crates/diff/src/walk_declarations.rs	compare_principal	function	private	2	Compares the principals of two identities: two schema principals by their schema, any other pair is an identity change.
+sym	crates/diff/src/walk_declarations.rs	compare_scheme_lists	function	private	2	Reports the schemes an identity gained or lost, and a kept scheme that changed roles.
+sym	crates/diff/src/walk_declarations.rs	credential_schemes	function	private	3	The schemes a credential identity reads, writes or optionally reads, each once; none for another kind of identity.
+sym	crates/diff/src/walk_declarations.rs	definition_of	function	pub(crate)	2	The definition of an entry of `catalogue`: by its `kind` for schemes and identities.
+sym	crates/diff/src/walk_declarations.rs	entry_comparisons	function	private	2	The comparisons of the members of one catalogue entry that have one of their own.
+sym	crates/diff/src/walk_declarations.rs	headers_of	function	private	3	
+sym	crates/diff/src/walk_declarations.rs	identity_comparisons	function	private	2	The comparisons of an identity's schemes, principal and headers; none when an identity is missing on a side or is of a kind this revision...
+sym	crates/diff/src/walk_declarations.rs	insert_bucket_comparisons	function	private	2	
+sym	crates/diff/src/walk_declarations.rs	insert_header_schema_comparison	function	private	2	
+sym	crates/diff/src/walk_declarations.rs	insert_schema_ref_comparison	function	private	4	
+sym	crates/diff/src/walk_declarations.rs	is_tagged_catalogue	function	private		Whether the entries of the catalogue have a definition each, by their kind.
+sym	crates/diff/src/walk_declarations.rs	kind_only	function	private	3	An object holding only the `kind` of `members`, when it has one.
+sym	crates/diff/src/walk_declarations.rs	origin_of	function	pub(crate)	3	The `layer` of the origin of an entry, when the entry and its origin are objects.
+sym	crates/diff/src/walk_declarations.rs	paging_style_comparisons	function	private	2	
+sym	crates/diff/src/walk_declarations.rs	principal_of	function	private	3	
+sym	crates/diff/src/walk_declarations.rs	scheme_roles	function	private	3	The roles each scheme of a credential identity holds, as a comma-joined list.
+sym	crates/diff/src/walk_declarations.rs	without_origin	function	private	3	The value without its `origin` member, when it is an object.
+file	crates/diff/src/walk_deprecation.rs	The comparison of the deprecation of two operations.
+sym	crates/diff/src/walk_deprecation.rs	compare_deprecation	function	pub(crate)		Compares the deprecations of two operations: added, removed, or member by member.
+sym	crates/diff/src/walk_deprecation.rs	emit_deprecation	function	private		
+sym	crates/diff/src/walk_deprecation.rs	successor_id	function	private		
+file	crates/diff/src/walk_json.rs	JSON comparison and JSON Pointer helpers of the walk.
+sym	crates/diff/src/walk_json.rs	flag_value	function	pub(crate)		A flag as a change value.
+sym	crates/diff/src/walk_json.rs	is_same_json	function	pub(crate)		Whether two values are the same JSON, object member order aside; two absent values are.
+sym	crates/diff/src/walk_json.rs	json_of	function	pub(crate)		The JSON of an IR value, as the TypeScript walk reads it.
+sym	crates/diff/src/walk_json.rs	member_names	function	pub(crate)		The sorted union of the member names of two objects, in UTF-16 code unit order.
+sym	crates/diff/src/walk_json.rs	object_members	function	pub(crate)		The members of an IR object as JSON.
+sym	crates/diff/src/walk_json.rs	scalar_value	function	pub(crate)		The value as a report value when it is a scalar, else `None`.
+sym	crates/diff/src/walk_json.rs	text_value	function	pub(crate)		A text as a change value.
+file	crates/diff/src/walk_maturity.rs	Maturity levels in the order of their promise.
+sym	crates/diff/src/walk_maturity.rs	compare_maturity_level	function	pub(crate)		A `lowered` or `raised` change when the level moves; an unknown level refuses the diff.
+sym	crates/diff/src/walk_maturity.rs	is_known_maturity	function	pub(crate)		Whether `level` is one this diff ranks.
+sym	crates/diff/src/walk_maturity.rs	maturity_rank	function	private	2	The promise of a level: the higher, the more clients may rely on it.
+file	crates/diff/src/walk_operations.rs	The comparison of the operations of the two IRs.
+sym	crates/diff/src/walk_operations.rs	OperationSite	struct	pub(crate)		The reaches and the origin of one operation's changes, owned so a comparison can keep them.
+sym	crates/diff/src/walk_operations.rs	OperationSite.site	method	pub(crate)	2	The site to emit at.
+sym	crates/diff/src/walk_operations.rs	compare_operation	function	private	2	
+sym	crates/diff/src/walk_operations.rs	compare_operation_maturity	function	private	2	Compares the maturity of two operations: the level moves, any other member by its row.
+sym	crates/diff/src/walk_operations.rs	compare_operations	function	pub(crate)		Compares the operations both IRs hold by id: added, removed, or compared member by member.
+sym	crates/diff/src/walk_operations.rs	emit_route	function	private	2	
+sym	crates/diff/src/walk_operations.rs	index_by_id	function	private	3	The index of each operation by id; a repeated id keeps its last index.
+sym	crates/diff/src/walk_operations.rs	insert_route_comparisons	function	private	2	The comparisons of the members that are an operation's route.
+sym	crates/diff/src/walk_operations.rs	operation_site	function	pub(crate)	3	The site of one operation's changes: the operation at `position`, with its origin.
+sym	crates/diff/src/walk_operations.rs	operation_site_of	function	private	3	The site of the changes `after` makes at `position`.
+sym	crates/diff/src/walk_operations.rs	operation_site_with_origin	function	pub(crate)	2	The site of one operation's changes, with the origin of the element when it has one.
+file	crates/diff/src/walk_params.rs	The comparison of the path, query and header parameters of two operations.
+sym	crates/diff/src/walk_params.rs	ParamPlace	enum	private		Where a parameter travels.
+sym	crates/diff/src/walk_params.rs	ParamPlace.ALL	constant	private		
+sym	crates/diff/src/walk_params.rs	ParamPlace.as_str	method	private		
+sym	crates/diff/src/walk_params.rs	ParamPlace.params_of	method	private		
+sym	crates/diff/src/walk_params.rs	UNKNOWN_QUERY_REFUSE	constant	private		The policy of an operation that refuses undeclared query keys.
+sym	crates/diff/src/walk_params.rs	compare_kept_param	function	private	2	
+sym	crates/diff/src/walk_params.rs	compare_param_list	function	private	2	Compares two lists of params by name: added, removed, changed, and the order they keep.
+sym	crates/diff/src/walk_params.rs	compare_params	function	pub(crate)		Compares the params of two operations place by place.
+sym	crates/diff/src/walk_params.rs	param_case	function	private		
+sym	crates/diff/src/walk_params.rs	param_site	function	private		The site of one param's changes: the operation's input, with the param's own origin.
+file	crates/diff/src/walk_reach.rs	Which operations reach each named schema, enum, scalar and declaration, and from which position: input is the request, output the success...
+sym	crates/diff/src/walk_reach.rs	INT64_FORMAT	constant	private		The `format` of a scalar use that reaches the int64 wire form.
+sym	crates/diff/src/walk_reach.rs	INT64_REACH_KEY	constant	pub(crate)		The reach key of the int64 wire form.
+sym	crates/diff/src/walk_reach.rs	OUTPUT_ENUMS_REACH_KEY	constant	pub(crate)		The reach key of the output enum wire form.
+sym	crates/diff/src/walk_reach.rs	ReachEntry	struct	pub(crate)		One operation reaching a member from one position.
+sym	crates/diff/src/walk_reach.rs	ReachGroup	struct	private	3	The operations reaching one member the same way.
+sym	crates/diff/src/walk_reach.rs	ReachIndex	typedef	pub(crate)		Entries by reach key (`schemas/<id>`, `enums/<id>`, `scalars/<id>`, `<declaration catalogue>/<id>`, `wire/int64`, `wire/outputEnums`), th...
+sym	crates/diff/src/walk_reach.rs	ReachPosition	enum	pub(crate)		The position an operation reaches a member from.
+sym	crates/diff/src/walk_reach.rs	ReachPosition.as_str	method	private		
+sym	crates/diff/src/walk_reach.rs	ReachPosition.diff_position	method	private		
+sym	crates/diff/src/walk_reach.rs	add_reach	function	private	12	Records `entry` under `key`; `false` when the key already held it.
+sym	crates/diff/src/walk_reach.rs	build_reach_index	function	pub(crate)		The reaches of every operation of `ir`.
+sym	crates/diff/src/walk_reach.rs	common_reaches	function	pub(crate)		The entries of the reach key `key` in both indexes that sit at a place `before` also reaches, grouped by position and unknown-keys policy...
+sym	crates/diff/src/walk_reach.rs	declaration_reach_key	function	pub(crate)		The reach key of an entry of a declaration catalogue (`errors`, `identities`, `formats`...).
+sym	crates/diff/src/walk_reach.rs	enum_reach_key	function	pub(crate)		
+sym	crates/diff/src/walk_reach.rs	place_of	function	private		
+sym	crates/diff/src/walk_reach.rs	scalar_reach_key	function	pub(crate)		
+sym	crates/diff/src/walk_reach.rs	schema_reach_key	function	pub(crate)		
+sym	crates/diff/src/walk_reach.rs	visit_identity	function	private	3	The reaches of an identity and what it names.
+sym	crates/diff/src/walk_reach.rs	visit_operation	function	private	2	
+sym	crates/diff/src/walk_reach.rs	visit_operation_declarations	function	private	2	
+sym	crates/diff/src/walk_reach.rs	visit_right	function	private	5	The reaches of a right and what it names.
+sym	crates/diff/src/walk_reach.rs	visit_rule	function	private	2	The reaches of a rule and what it names.
+sym	crates/diff/src/walk_reach.rs	visit_schema	function	private	3	
+sym	crates/diff/src/walk_reach.rs	visit_scheme	function	private	4	The reaches of a scheme and what it names: a cookie scheme reaches its csrf scheme.
+sym	crates/diff/src/walk_reach.rs	visit_scope	function	private	3	The reaches of a scope and what it names: its id schema, then the scope it sits within.
+sym	crates/diff/src/walk_reach.rs	visit_type_use	function	private	6	
+file	crates/diff/src/walk_refusals.rs	The refusals of the whole diff: two IR formats, two apis, two api versions, or a value the gate must act on that this diff does not know.
+sym	crates/diff/src/walk_refusals.rs	api_version_text	function	pub(crate)	3	The version as the report writes it: `v<number>` for a path version, else the label.
+sym	crates/diff/src/walk_refusals.rs	gate_value_refusals	function	private	3	
+sym	crates/diff/src/walk_refusals.rs	is_same_api_version	function	private	2	Two api versions are the same when their JSON is; a known version compares by its members.
+sym	crates/diff/src/walk_refusals.rs	refusal	function	private	5	
+sym	crates/diff/src/walk_refusals.rs	whole_diff_refusals	function	pub(crate)		The refusals that stop a diff before the walk, in the order the report prints them.
+file	crates/diff/src/walk_responses.rs	The comparison of the responses of two operations: status, media, body and headers.
+sym	crates/diff/src/walk_responses.rs	IndexedResponse	typedef	private		A response with the position it has in its list.
+sym	crates/diff/src/walk_responses.rs	compare_kept_header	function	private	2	
+sym	crates/diff/src/walk_responses.rs	compare_response	function	private	3	Compares two responses of one status: media, body and headers.
+sym	crates/diff/src/walk_responses.rs	compare_response_headers	function	private	2	Compares the headers of two responses by case-folded name.
+sym	crates/diff/src/walk_responses.rs	compare_responses	function	pub(crate)		Compares the responses of two operations by status: added, removed, a status replaced, and the content of the statuses both keep.
+sym	crates/diff/src/walk_responses.rs	emit_response	function	private		
+sym	crates/diff/src/walk_responses.rs	lacking_status	function	private		
+sym	crates/diff/src/walk_responses.rs	required_case	function	private		
+sym	crates/diff/src/walk_responses.rs	status_value	function	private		
+file	crates/diff/src/walk_same_wire.rs	Whether two schemas, enums or type uses of two IRs are one thing on the wire.
+sym	crates/diff/src/walk_same_wire.rs	PAIR_SEPARATOR	constant	private		Joins the two ids of a schema pair the TypeScript assumed equal.
+sym	crates/diff/src/walk_same_wire.rs	WIRE_NEUTRAL_MEMBERS	constant	private		The members that name, document or derive a thing without changing what the wire carries.
+sym	crates/diff/src/walk_same_wire.rs	WireComparison	struct	private		The two IRs of one comparison and the schema pairs assumed equal while they are compared, which ends a recursive schema.
+sym	crates/diff/src/walk_same_wire.rs	is_same_wire_enum	function	pub(crate)		Whether the enum `before_id` of `before` and `after_id` of `after` have one wire shape.
+sym	crates/diff/src/walk_same_wire.rs	is_same_wire_schema	function	pub(crate)		Whether the schema `before_id` of `before` and `after_id` of `after` have one wire shape.
+sym	crates/diff/src/walk_same_wire.rs	same_arrays	function	private	2	
+sym	crates/diff/src/walk_same_wire.rs	same_enum_ids	function	private	2	
+sym	crates/diff/src/walk_same_wire.rs	same_schema_ids	function	private	2	
+sym	crates/diff/src/walk_same_wire.rs	same_wire	function	private	3	Whether two JSON values have one wire shape: arrays item by item, objects member by member outside the neutral ones, any other value by `...
+sym	crates/diff/src/walk_same_wire.rs	strictly_equal	function	private	2	JavaScript `===` on two values that are not both objects: numbers by value, so `-0` equals `0`.
+file	crates/diff/src/walk_type_use.rs	The comparison of type uses and of the enum values they share.
+sym	crates/diff/src/walk_type_use.rs	BoundSide	enum	pub(crate)		Which end of a range a bound limits.
+sym	crates/diff/src/walk_type_use.rs	RefinementCase	enum	private		Whether a refinement got tighter or looser.
+sym	crates/diff/src/walk_type_use.rs	RefinementCase.as_str	method	private		
+sym	crates/diff/src/walk_type_use.rs	bound_change	function	private		How a bound moved: a new bound tightens, a dropped one loosens, a moved one by its side.
+sym	crates/diff/src/walk_type_use.rs	bound_comparison	function	private		
+sym	crates/diff/src/walk_type_use.rs	compare_array_use	function	private	2	Compares the item type and the length bounds of two array uses.
+sym	crates/diff/src/walk_type_use.rs	compare_bound	function	pub(crate)		Compares one bound of two refinements; a number or a string is read as its JavaScript text.
+sym	crates/diff/src/walk_type_use.rs	compare_content	function	private	2	Compares the JSON content of two scalar uses: content on one side only is a change of type.
+sym	crates/diff/src/walk_type_use.rs	compare_enum_use	function	private	2	Compares two enum uses: another enum is a rename on one wire, else a change of type.
+sym	crates/diff/src/walk_type_use.rs	compare_enum_values	function	pub(crate)	2	Compares the values of two enums: added, removed, then the order of the values both keep.
+sym	crates/diff/src/walk_type_use.rs	compare_file_use	function	private	2	
+sym	crates/diff/src/walk_type_use.rs	compare_multiple_of	function	private	2	Compares the `multipleOf` of two refinements: a new one tightens, a dropped one loosens, a moved one tightens when it divides the old one...
+sym	crates/diff/src/walk_type_use.rs	compare_narrowing_reason	function	private	2	Compares the reason of two narrowings, when both have one; the values are compared apart.
+sym	crates/diff/src/walk_type_use.rs	compare_nullable	function	pub(crate)	2	A `nullable` change when the flag flipped; an absent flag means false.
+sym	crates/diff/src/walk_type_use.rs	compare_pattern	function	private	2	Compares the pattern of two refinements: a new one tightens, a dropped one loosens.
+sym	crates/diff/src/walk_type_use.rs	compare_ref_use	function	private	2	
+sym	crates/diff/src/walk_type_use.rs	compare_refinements	function	private	2	
+sym	crates/diff/src/walk_type_use.rs	compare_same_kind	function	private	2	Compares two type uses of one kind by their members.
+sym	crates/diff/src/walk_type_use.rs	compare_scalar_use	function	private	2	
+sym	crates/diff/src/walk_type_use.rs	compare_schema_ref	function	pub(crate)	2	Compares the reference of a use or of a declaration to a schema: another wire is a change of type, the same wire under another id a rename.
+sym	crates/diff/src/walk_type_use.rs	compare_type_use	function	pub(crate)		Compares two type uses: an unknown kind is refused, another kind is a change of type, the same kind is compared by its own members.
+sym	crates/diff/src/walk_type_use.rs	compare_unknown_keys	function	private	2	Compares the unknown-key policy of two uses, once per reach: the default depends on the position.
+sym	crates/diff/src/walk_type_use.rs	default_unknown_keys	function	private		The policy an absent `unknownKeys` stands for at a position.
+sym	crates/diff/src/walk_type_use.rs	emit_refinement	function	private		A `tightened` or `loosened` refinement change.
+sym	crates/diff/src/walk_type_use.rs	enum_value_facts	function	private		The facts an enum value change holds: output enums are open on both sides.
+sym	crates/diff/src/walk_type_use.rs	narrowed_values	function	private	3	The values of an enum use: its narrowing's, else those of the catalogue enum, else none.
+sym	crates/diff/src/walk_type_use.rs	nullable_comparisons	function	private	2	The member comparisons every type use shares: its `nullable` flag.
+sym	crates/diff/src/walk_type_use.rs	numeric_text	function	private		A refinement member as the text a bound compares: a number by its JavaScript text, a string as is.
+sym	crates/diff/src/walk_type_use.rs	unknown_keys_case	function	private		The case of an `unknownKeys` change by the policy the use moves to.

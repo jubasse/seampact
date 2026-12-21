@@ -1,0 +1,65 @@
+dir	python/ir/src/seampact/ir		The seampact IR for Python generators (ADR 0010): the gen...
+sub	python/ir/src/seampact/ir/binary	The compiler binary of a Python build (ADR 0010): wheel l...
+sub	python/ir/src/seampact/ir/bundle	The bundle reader and verifier (ADR 0011): reads a tarbal...
+sub	python/ir/src/seampact/ir/config	The app config of a Python build (ADR 0011 "The app confi...
+sub	python/ir/src/seampact/ir/https	The HTTPS download both release channels share (the bundl...
+sub	python/ir/src/seampact/ir/model	Generated from packages/core/spec/schemas/ir by scripts/i...
+sub	python/ir/src/seampact/ir/naming	The native naming of ADR 0007: name segments, roles, oper...
+sub	python/ir/src/seampact/ir/read	The IR reader: the nesting, support and must-act checks o...
+sub	python/ir/src/seampact/ir/run	The `seampact` runner of a Python build: `generate` and `...
+sub	python/ir/src/seampact/ir/write	The generated-file writer (ADR 0015 "Writing files" and "...
+file	python/ir/src/seampact/ir/__init__.py	The seampact IR for Python generators (ADR 0010): the generated model, the native naming and the reader.
+file	python/ir/src/seampact/ir/hydration.py	The helpers the generated IR model reads and writes JSON with.
+sym	python/ir/src/seampact/ir/hydration.py	FrozenJson	variable	public		A JSON value the model keeps: an opaque value or an extension slot, frozen.
+sym	python/ir/src/seampact/ir/hydration.py	IrModelError	class	public		The JSON does not have the shape of the IR model: the message names the definition and member.
+sym	python/ir/src/seampact/ir/hydration.py	JsonEncodable	class	public		
+sym	python/ir/src/seampact/ir/hydration.py	JsonValue	variable	public		Data `json.dumps` writes: what `to_json` returns.
+sym	python/ir/src/seampact/ir/hydration.py	MAX_SAFE_INTEGER	variable	public		The largest IR integer, 2^53 - 1: IR integers are in the safe range of I-JSON (RFC 7493).
+sym	python/ir/src/seampact/ir/hydration.py	OMITTED	variable	public	2	
+sym	python/ir/src/seampact/ir/hydration.py	Omitted	class	public		An optional opaque member the document does not have, apart from one that is JSON null.
+sym	python/ir/src/seampact/ir/hydration.py	UnknownEnumValue	class	public		A value of an open enum this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/hydration.py	UnknownVariant	class	public		A variant of a tagged union this IR revision does not know: every union's `Unknown` class mixes it in.
+sym	python/ir/src/seampact/ir/hydration.py	boolean_reader	function	public		
+sym	python/ir/src/seampact/ir/hydration.py	copy_list	function	public		
+sym	python/ir/src/seampact/ir/hydration.py	copy_map	function	public		
+sym	python/ir/src/seampact/ir/hydration.py	encode_list	function	public	2	
+sym	python/ir/src/seampact/ir/hydration.py	encode_map	function	public	2	
+sym	python/ir/src/seampact/ir/hydration.py	encode_model	function	public		
+sym	python/ir/src/seampact/ir/hydration.py	encode_open_enum	function	public		
+sym	python/ir/src/seampact/ir/hydration.py	encode_plain	function	public		
+sym	python/ir/src/seampact/ir/hydration.py	expect_tag	function	public		A variant read on its own must carry its own tag.
+sym	python/ir/src/seampact/ir/hydration.py	extensions_reader	function	public		
+sym	python/ir/src/seampact/ir/hydration.py	freeze	function	public	2	A frozen deep copy of decoded JSON, refusing a value JSON cannot hold.
+sym	python/ir/src/seampact/ir/hydration.py	freeze_extensions	function	public		An extension slot: an object of objects of opaque values (ADR 0004 section 3).
+sym	python/ir/src/seampact/ir/hydration.py	freeze_object	function	public	2	
+sym	python/ir/src/seampact/ir/hydration.py	integer_reader	function	public		
+sym	python/ir/src/seampact/ir/hydration.py	json_type	function	public		The JSON type of a decoded value, `bool` before `int` since a Python bool is an int.
+sym	python/ir/src/seampact/ir/hydration.py	list_encoder	function	public		
+sym	python/ir/src/seampact/ir/hydration.py	list_reader	function	public		
+sym	python/ir/src/seampact/ir/hydration.py	map_encoder	function	public		
+sym	python/ir/src/seampact/ir/hydration.py	map_reader	function	public		
+sym	python/ir/src/seampact/ir/hydration.py	opaque_reader	function	public		
+sym	python/ir/src/seampact/ir/hydration.py	open_enum_reader	function	public		
+sym	python/ir/src/seampact/ir/hydration.py	optional	function	public	2	An optional member: absent and JSON null are both `None`.
+sym	python/ir/src/seampact/ir/hydration.py	optional_opaque	function	public		An optional opaque member: absent is `OMITTED`, JSON null is `None`.
+sym	python/ir/src/seampact/ir/hydration.py	read_boolean	function	public		
+sym	python/ir/src/seampact/ir/hydration.py	read_integer	function	public		An IR integer from -(2^53 - 1) to 2^53 - 1: a JSON integer, or a number with a zero fraction (`2.0`).
+sym	python/ir/src/seampact/ir/hydration.py	read_list	function	public		
+sym	python/ir/src/seampact/ir/hydration.py	read_map	function	public		
+sym	python/ir/src/seampact/ir/hydration.py	read_object	function	public		
+sym	python/ir/src/seampact/ir/hydration.py	read_open_enum	function	public		A known value as its enum member, any other string kept as `unknown(raw)`.
+sym	python/ir/src/seampact/ir/hydration.py	read_string	function	public		
+sym	python/ir/src/seampact/ir/hydration.py	required	function	public		
+sym	python/ir/src/seampact/ir/hydration.py	string_reader	function	public		
+sym	python/ir/src/seampact/ir/hydration.py	thaw	function	public		Kept JSON back as data `json.dumps` writes; a fresh copy each time.
+sym	python/ir/src/seampact/ir/hydration.py	thaw_extensions	function	public		
+sym	python/ir/src/seampact/ir/hydration.py	thaw_object	function	public	2	
+sym	python/ir/src/seampact/ir/hydration.py	union_tag	function	public		The tag of a union object: a string member, or an error naming the union.
+file	python/ir/src/seampact/ir/shape.py	The shape of the IR the reader walks on the raw JSON to find an unknown must-act tag or value.
+sym	python/ir/src/seampact/ir/shape.py	ItemsShape	class	public		
+sym	python/ir/src/seampact/ir/shape.py	NamedShape	class	public		
+sym	python/ir/src/seampact/ir/shape.py	OpenEnumShape	class	public		
+sym	python/ir/src/seampact/ir/shape.py	Shape	variable	public	4	
+sym	python/ir/src/seampact/ir/shape.py	StructShape	class	public		
+sym	python/ir/src/seampact/ir/shape.py	UnionShape	class	public		
+sym	python/ir/src/seampact/ir/shape.py	ValuesShape	class	public		

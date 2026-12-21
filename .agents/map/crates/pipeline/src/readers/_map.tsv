@@ -1,0 +1,123 @@
+dir	crates/pipeline/src/readers		The readers every half uses over the loaded tree: JSON po...
+file	crates/pipeline/src/readers/authoring_schema.rs	The embedded authoring schema files, parsed once, for the readers that take their patterns and leaves from the grammar.
+sym	crates/pipeline/src/readers/authoring_schema.rs	SCHEMAS	variable	private		
+sym	crates/pipeline/src/readers/authoring_schema.rs	authoring_schema	function	pub(super)		The authoring schema file of `kind` (`conventions`, `common`), as a JSON object.
+sym	crates/pipeline/src/readers/authoring_schema.rs	parse_schemas	function	private	2	
+sym	crates/pipeline/src/readers/authoring_schema.rs	str	variable	private		
+file	crates/pipeline/src/readers/conventions.rs	The conventions a pass reads (ADR 0002 section 13, ADR 0006 section 2): the merged `conventions` of the api's layers, each value with the...
+sym	crates/pipeline/src/readers/conventions.rs	CONVENTIONS_MEMBER	constant	private		
+sym	crates/pipeline/src/readers/conventions.rs	ConventionDefault	struct	pub		One core default of ADR 0002 section 13, at a leaf path.
+sym	crates/pipeline/src/readers/conventions.rs	ConventionDefaultValue	enum	pub		What one core default holds.
+sym	crates/pipeline/src/readers/conventions.rs	ConventionReading	struct	pub		A convention value: written (with its origin) or the core default (no origin).
+sym	crates/pipeline/src/readers/conventions.rs	ConventionSchemaLeaves	typedef	pub		The leaves of the conventions authoring schema, each with the key pattern of its entries when it is a map.
+sym	crates/pipeline/src/readers/conventions.rs	DEFAULTS	variable	private		
+sym	crates/pipeline/src/readers/conventions.rs	INCLUDE_MEMBER	constant	private		The member that makes a conventions fragment include another; never a convention path.
+sym	crates/pipeline/src/readers/conventions.rs	LEAVES	constant	private		The leaves of the conventions authoring schema but the `ops` ones; a test keeps them equal to the schema's.
+sym	crates/pipeline/src/readers/conventions.rs	OPS	constant	private		The `ops` table of ADR 0002 section 6: method, path relative to the op's scope, success status.
+sym	crates/pipeline/src/readers/conventions.rs	ResolvedConventions	struct	pub		The conventions of one api: written values with their origins, else the core defaults.
+sym	crates/pipeline/src/readers/conventions.rs	ResolvedConventions.get	method	pub	5	The value at a dotted path under `conventions` (`bodyLimit`, `idempotency.header`, `errors.derived.notFound`), or its core default; `None...
+sym	crates/pipeline/src/readers/conventions.rs	ResolvedConventions.read	method	private	3	`depth` bounds a chain of `from` defaults, so a table mistake cannot loop.
+sym	crates/pipeline/src/readers/conventions.rs	SCHEMA_LEAVES	variable	private		
+sym	crates/pipeline/src/readers/conventions.rs	SENSITIVE_ELSEWHERE_REFUSE	constant	pub		The `cache.sensitiveElsewhere` value that refuses a sensitive value outside a body field; the default is `noStore`.
+sym	crates/pipeline/src/readers/conventions.rs	build_defaults	function	private		The core defaults of ADR 0002 section 13, in the order of the table; a key without a default (`paging.default`, `rateLimit`, `idempotency...
+sym	crates/pipeline/src/readers/conventions.rs	convention_defaults	function	pub		The core defaults of ADR 0002 section 13.
+sym	crates/pipeline/src/readers/conventions.rs	convention_leaves	function	private		Every leaf a convention path names, map entries aside; a test keeps it equal to the schema's leaves.
+sym	crates/pipeline/src/readers/conventions.rs	convention_schema_leaves	function	pub		The leaves of the conventions authoring schema, each with the key pattern of its entries when it is a map, built once.
+sym	crates/pipeline/src/readers/conventions.rs	from_other	function	private		
+sym	crates/pipeline/src/readers/conventions.rs	is_convention_path	function	private		Whether `path` is a schema leaf, or one entry of a map leaf whose key its pattern accepts.
+sym	crates/pipeline/src/readers/conventions.rs	ops_defaults	function	private		
+sym	crates/pipeline/src/readers/conventions.rs	pipeline_conventions	function	pub		The conventions of one api.
+sym	crates/pipeline/src/readers/conventions.rs	pipeline_rate_limit_param	function	pub		The param `conventions.rateLimit` names for `rateLimited`'s delay, if any.
+sym	crates/pipeline/src/readers/conventions.rs	plain	function	private		
+sym	crates/pipeline/src/readers/conventions.rs	read_schema_leaves	function	private		
+sym	crates/pipeline/src/readers/conventions.rs	strings	function	private		
+sym	crates/pipeline/src/readers/conventions.rs	text	function	private		
+sym	crates/pipeline/src/readers/conventions.rs	walk_schema	function	private		A closed object is walked into, anything else is a leaf.
+sym	crates/pipeline/src/readers/conventions.rs	within_idempotency	function	private		
+file	crates/pipeline/src/readers/declared.rs	The declarations an api's layers write and whether the contract reaches each, for the lint rule that reports the unused ones.
+sym	crates/pipeline/src/readers/declared.rs	CONVENTIONS_MEMBER	constant	private		
+sym	crates/pipeline/src/readers/declared.rs	DECLARED_CATALOGUES	constant	private		The catalogues of grammar 01 (the `requirements` entries expand into each route's `requires`) and `formats`.
+sym	crates/pipeline/src/readers/declared.rs	INLINED_CATALOGUES	constant	private		Catalogues whose uses finalize cannot see: a scalar, array or enum use schema is inlined at each use (ADR 0007 section 3) and a requireme...
+sym	crates/pipeline/src/readers/declared.rs	PipelineDeclared	struct	pub		One entry of the api's merged catalogues.
+sym	crates/pipeline/src/readers/declared.rs	entry_key	function	private	2	A catalogue and an id, as one key of a set.
+sym	crates/pipeline/src/readers/declared.rs	inlined_entries_reached	function	private	2	The inlined entries the contract reaches, as entry keys: an entry is reached when its id is a string value of a reached part of the raw t...
+sym	crates/pipeline/src/readers/declared.rs	ir_holds	function	private	2	Finalize keeps exactly the entries its reach walk reaches (`finalize/prune.ts`), so the IR holds a reached one.
+sym	crates/pipeline/src/readers/declared.rs	newly_reached_entries	function	private	2	The raw values of the inlined entries `name` names that were not reached yet, marked reached.
+sym	crates/pipeline/src/readers/declared.rs	pipeline_declared	function	pub		Every entry of the api's merged catalogues, in catalogue then key order, with its winning layer's origin and whether `ir`, the finalized ...
+sym	crates/pipeline/src/readers/declared.rs	strings_of	function	private	3	Every string value under `value`, keys excluded.
+file	crates/pipeline/src/readers/inherited.rs	The inherited settings of ADR 0002 section 8 and the merge shape of each (ADR 0006 section 2).
+sym	crates/pipeline/src/readers/inherited.rs	EXTENSION_PREFIX	constant	private		The prefix of an extension setting (`x-owner-team`).
+sym	crates/pipeline/src/readers/inherited.rs	EntryPlace	enum	private		How an entry sits in its setting's value.
+sym	crates/pipeline/src/readers/inherited.rs	Inherited	struct	pub	3	The inherited-setting reader of one api (ADR 0002 section 8): it merges a setting from the root down to a node by its shape and returns e...
+sym	crates/pipeline/src/readers/inherited.rs	Inherited.entry_of	method	private		
+sym	crates/pipeline/src/readers/inherited.rs	Inherited.list_entries	method	private		
+sym	crates/pipeline/src/readers/inherited.rs	Inherited.nearest	method	pub	4	The nearest node that sets `setting`, from the root down to `node`; `None` when none does.
+sym	crates/pipeline/src/readers/inherited.rs	Inherited.new	method	pub		The reader of `raw`, with its tree nodes built.
+sym	crates/pipeline/src/readers/inherited.rs	Inherited.nodes	method	pub	5	The tree nodes of the api.
+sym	crates/pipeline/src/readers/inherited.rs	Inherited.ordered	method	pub	2	Every entry of `setting` from the root down to `node`, in written order within a node: a list's items, a map's entries (with `key`), or a...
+sym	crates/pipeline/src/readers/inherited.rs	Inherited.per_key	method	pub		Each key of `setting` with the entry of the nearest node that set it, in first-set order; `None` when no node sets the setting.
+sym	crates/pipeline/src/readers/inherited.rs	Inherited.union	method	pub	5	The union of the entries of `setting` over every node from the root down to `node`: an entry equal to an earlier one (same key, and the s...
+sym	crates/pipeline/src/readers/inherited.rs	Inherited.written	method	private	2	The nodes from the root down to `node` that set `path`, with the value each wrote.
+sym	crates/pipeline/src/readers/inherited.rs	InheritedEntry	struct	pub		A value with the origin of the node that set it.
+sym	crates/pipeline/src/readers/inherited.rs	NearestSetting	enum	pub		A setting where the nearest node that sets it wins.
+sym	crates/pipeline/src/readers/inherited.rs	NearestSetting.extension	method	pub	4	The extension setting named `key`; `None` when `key` does not start with `x-`.
+sym	crates/pipeline/src/readers/inherited.rs	NearestSetting.name	method	private	2	
+sym	crates/pipeline/src/readers/inherited.rs	NearestSetting.path	method	private		An extension key is one member name, dots included.
+sym	crates/pipeline/src/readers/inherited.rs	OrderedSetting	enum	pub		A setting whose every entry is kept, ordered from the root down to the node.
+sym	crates/pipeline/src/readers/inherited.rs	OrderedSetting.name	method	private	6	
+sym	crates/pipeline/src/readers/inherited.rs	PerKeySetting	enum	pub		A setting where, per key, the nearest node that sets it wins.
+sym	crates/pipeline/src/readers/inherited.rs	PerKeySetting.name	method	private	5	
+sym	crates/pipeline/src/readers/inherited.rs	UnionSetting	enum	pub		A setting that is the union of the entries of every node, from the root down to the node.
+sym	crates/pipeline/src/readers/inherited.rs	UnionSetting.name	method	private	7	
+sym	crates/pipeline/src/readers/inherited.rs	entry_identity	function	private	2	The identity of a union entry: its key and its value in canonical form, so key order is ignored.
+file	crates/pipeline/src/readers/mod.rs	The readers every half uses over the loaded tree: JSON pointers and origins, the tree-node model, the inherited settings, the conventions...
+sym	crates/pipeline/src/readers/mod.rs	authoring_schema	module	private		
+sym	crates/pipeline/src/readers/mod.rs	conventions	module	private	2	
+sym	crates/pipeline/src/readers/mod.rs	declared	module	private	2	
+sym	crates/pipeline/src/readers/mod.rs	inherited	module	private	2	
+sym	crates/pipeline/src/readers/mod.rs	pointer	module	private		
+sym	crates/pipeline/src/readers/mod.rs	tree	module	private	2	
+sym	crates/pipeline/src/readers/mod.rs	units	module	private	2	
+file	crates/pipeline/src/readers/pointer.rs	JSON Pointers into the merged raw tree (RFC 6901), and the origin of the node a pointer names.
+sym	crates/pipeline/src/readers/pointer.rs	is_json_list	function	pub		Whether `value` is a list.
+sym	crates/pipeline/src/readers/pointer.rs	is_json_object	function	pub		Whether `value` is an object (`null` and arrays are not).
+sym	crates/pipeline/src/readers/pointer.rs	object_names_node	function	private		Whether `pointer` names a node of `object`, the root included.
+sym	crates/pipeline/src/readers/pointer.rs	origin_copy	function	private		
+sym	crates/pipeline/src/readers/pointer.rs	pipeline_origin	function	pub		The origin of the node `pointer` names in the api's merged raw tree (ADR 0004 section 6), a new value a half may store in the draft; `Non...
+file	crates/pipeline/src/readers/tree.rs	The tree-node model of the merged raw tree (ADR 0002 section 6), which `inherited` walks (ADR 0006 section 2).
+sym	crates/pipeline/src/readers/tree.rs	Builder	struct	private		
+sym	crates/pipeline/src/readers/tree.rs	Builder.add	method	private		`settings` absent: a scope not written, which takes its parent's origin.
+sym	crates/pipeline/src/readers/tree.rs	Builder.fallback_origin	method	private	2	
+sym	crates/pipeline/src/readers/tree.rs	Builder.ops	method	private	7	The op entries of `owner` that sit under `scope`: every entry of a single, a collection's by its table.
+sym	crates/pipeline/src/readers/tree.rs	Builder.routes	method	private		
+sym	crates/pipeline/src/readers/tree.rs	Builder.visit	method	private	2	
+sym	crates/pipeline/src/readers/tree.rs	Builder.visit_collection	method	private	2	
+sym	crates/pipeline/src/readers/tree.rs	COLLECTION_SCOPE_OPS	constant	private		ADR 0002 section 6: the scope of each op of a collection; a single's ops sit under the single.
+sym	crates/pipeline/src/readers/tree.rs	EMPTY	variable	private		
+sym	crates/pipeline/src/readers/tree.rs	OpKey	enum	private		The key of an op entry: its name in a mapping, its place in a list.
+sym	crates/pipeline/src/readers/tree.rs	TreeNode	struct	pub		One node of the api's surfaces.
+sym	crates/pipeline/src/readers/tree.rs	TreeNodeId	struct	pub		The place of a node in [`TreeNodes`].
+sym	crates/pipeline/src/readers/tree.rs	TreeNodeKind	enum	pub		The kind of a tree node.
+sym	crates/pipeline/src/readers/tree.rs	TreeNodeKind.as_str	method	pub		The kind as the tree-node tests write it.
+sym	crates/pipeline/src/readers/tree.rs	TreeNodes	struct	pub	2	Every node of the api's surfaces in document order.
+sym	crates/pipeline/src/readers/tree.rs	TreeNodes.chain	method	pub		The nodes from the root down to `id`.
+sym	crates/pipeline/src/readers/tree.rs	TreeNodes.get	method	pub	3	The node at `id`, which is one of this list's ids.
+sym	crates/pipeline/src/readers/tree.rs	TreeNodes.is_empty	method	pub		Whether the api has no surface node.
+sym	crates/pipeline/src/readers/tree.rs	TreeNodes.iter	method	pub		The nodes in document order.
+sym	crates/pipeline/src/readers/tree.rs	TreeNodes.len	method	pub		The number of nodes.
+sym	crates/pipeline/src/readers/tree.rs	pipeline_tree_nodes	function	pub		Every node of the api's surfaces in document order (ADR 0002 section 6): a node before its children, children in written order; a collect...
+file	crates/pipeline/src/readers/units.rs	The unit readers tree and derive both need (ADR 0002 section 4): a size (`1MiB`) in bytes and a duration (`150ms`, `24h`) in milliseconds.
+sym	crates/pipeline/src/readers/units.rs	DIGITS_AND_UNIT	variable	private		The text split into its digits and its unit, once the grammar's pattern accepted it.
+sym	crates/pipeline/src/readers/units.rs	DURATION_PATTERN	variable	private		
+sym	crates/pipeline/src/readers/units.rs	DURATION_UNITS	constant	private		
+sym	crates/pipeline/src/readers/units.rs	SIZE_PATTERN	variable	private		
+sym	crates/pipeline/src/readers/units.rs	SIZE_UNITS	constant	private		
+sym	crates/pipeline/src/readers/units.rs	UnitKind	enum	pub		A grammar definition read as a number with a unit.
+sym	crates/pipeline/src/readers/units.rs	UnitKind.definition	method	private	2	
+sym	crates/pipeline/src/readers/units.rs	compile	function	private	3	
+sym	crates/pipeline/src/readers/units.rs	compiled	function	private		
+sym	crates/pipeline/src/readers/units.rs	parse	function	private		
+sym	crates/pipeline/src/readers/units.rs	parse_duration	function	pub		A duration in milliseconds (`24h` is 86400000); `None` for a text outside the grammar or too large.
+sym	crates/pipeline/src/readers/units.rs	parse_size	function	pub		A size in bytes (`1MiB` is 1048576); `None` for a text outside the grammar or beyond a safe integer.
+sym	crates/pipeline/src/readers/units.rs	unit_pattern	function	pub		The grammar's pattern of a unit definition.
+sym	crates/pipeline/src/readers/units.rs	unit_table	function	pub		The units of a grammar definition with the value of each in its base unit; a test keeps them equal to the pattern's units.

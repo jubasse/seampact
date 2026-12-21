@@ -1,0 +1,131 @@
+dir	crates/ir/src/invariants		The cross-member rules of the IR that the schema subset c...
+file	crates/ir/src/invariants/catalogue_refs.rs	The rules of the ids that name a catalogue entry and of the origins of the core layer.
+sym	crates/ir/src/invariants/catalogue_refs.rs	check_catalogue_id	function	pub(super)		Every member holding a catalogue id names an existing entry.
+sym	crates/ir/src/invariants/catalogue_refs.rs	check_core_origin	function	pub(super)		A core origin's pointer starts with its entry of a catalogue (`/errors/api.internal`, or `/errors/api.rate_limited/params` for that code'...
+sym	crates/ir/src/invariants/catalogue_refs.rs	unescape_segment	function	private		
+file	crates/ir/src/invariants/decode.rs	Typed reads of a part of the untyped IR document.
+sym	crates/ir/src/invariants/decode.rs	decode_member	function	pub(super)		Decodes a member into an IR type; an absent member reads as `null`.
+file	crates/ir/src/invariants/deprecation.rs	The rules of a deprecated operation: its headers, its successor and its dates.
+sym	crates/ir/src/invariants/deprecation.rs	DEPRECATION_SEMANTICS	constant	private		The header semantics a deprecated operation's success responses carry.
+sym	crates/ir/src/invariants/deprecation.rs	SUCCESS_STATUSES	constant	private		The status range of a success response.
+sym	crates/ir/src/invariants/deprecation.rs	check_deprecation_dates	function	pub(super)		A deprecation's `since` and `sunset` are calendar days, and `since` is not after `sunset`.
+sym	crates/ir/src/invariants/deprecation.rs	check_deprecation_headers	function	pub(super)		The deprecation rules that read an operation as a whole: `successorRel` against `successor`, the headers of each response, and the succes...
+sym	crates/ir/src/invariants/deprecation.rs	check_successor_params	function	private	2	The successor link fills the successor's path params from the deprecated request's, so each is one of them.
+sym	crates/ir/src/invariants/deprecation.rs	header_count	function	private		
+sym	crates/ir/src/invariants/deprecation.rs	is_success	function	private		
+sym	crates/ir/src/invariants/deprecation.rs	path_params_of	function	private		
+sym	crates/ir/src/invariants/deprecation.rs	same_type_use	function	private	2	
+file	crates/ir/src/invariants/document.rs	The entry point: every invariant violation of an IR document.
+sym	crates/ir/src/invariants/document.rs	ROOT_REFERENCE	constant	private		The root definition the walk reads a document as.
+sym	crates/ir/src/invariants/document.rs	check_ir_invariants	function	pub		Every invariant violation of an IR document, empty for a sound one.
+file	crates/ir/src/invariants/error_declarations.rs	The rules of an error code: its role bindings, its retry header and its no-store.
+sym	crates/ir/src/invariants/error_declarations.rs	RETRY_STATUS	constant	private		The status of the code a retry header sits on.
+sym	crates/ir/src/invariants/error_declarations.rs	SAFE_MAXIMUM	constant	private		The largest integer a retry delay may be, 2^53 - 1.
+sym	crates/ir/src/invariants/error_declarations.rs	TEMPLATE_REFERENCE	constant	private		The template definition the `each` search starts from.
+sym	crates/ir/src/invariants/error_declarations.rs	bindings_in	function	pub(super)		The role bindings an error's `roles` member holds.
+sym	crates/ir/src/invariants/error_declarations.rs	check_error_sensitive_no_store	function	pub(super)		An error code whose params carry a sensitive value is never stored: its declaration sets `noStore`.
+sym	crates/ir/src/invariants/error_declarations.rs	check_retry_header	function	pub(super)		A retry header sits on a bucket-derived 429 code and reads a non-negative safe integer param.
+sym	crates/ir/src/invariants/error_declarations.rs	check_role_params	function	pub(super)		A role binding has `params` if and only if its code declares params, and no `each` of its params sits inside another.
+sym	crates/ir/src/invariants/error_declarations.rs	declaration_of	function	private		
+sym	crates/ir/src/invariants/error_declarations.rs	each_pointers	function	private		The pointers of the `each` templates of `template`, relative to it.
+sym	crates/ir/src/invariants/error_declarations.rs	retry_param_of	function	private		The property of the code's params schema a retry header reads its delay from.
+sym	crates/ir/src/invariants/error_declarations.rs	retry_param_problem	function	private		Why a retry header's param cannot render as a non-negative safe integer, if it cannot.
+file	crates/ir/src/invariants/exact_numbers.rs	The rule that an opaque value of a scalar use is exact: `int64` and `decimal` are strings.
+sym	crates/ir/src/invariants/exact_numbers.rs	MAX_SAFE_INTEGER	constant	private		The largest integer a JavaScript number holds exactly, 2^53 - 1.
+sym	crates/ir/src/invariants/exact_numbers.rs	check_exact_numbers	function	pub(super)		The values a member holds for its type use: `default` and each of `examples`, with their pointers.
+sym	crates/ir/src/invariants/exact_numbers.rs	inexact_number	function	private		Why an opaque value breaks the rule for its scalar use, if it does.
+sym	crates/ir/src/invariants/exact_numbers.rs	inexact_text_number	function	private	2	
+sym	crates/ir/src/invariants/exact_numbers.rs	is_decimal_text	function	private		
+sym	crates/ir/src/invariants/exact_numbers.rs	is_integer_text	function	private		
+sym	crates/ir/src/invariants/exact_numbers.rs	is_safe_integer	function	private		
+sym	crates/ir/src/invariants/exact_numbers.rs	not_a_string_form	function	private	3	
+file	crates/ir/src/invariants/input_proofs.rs	The rules of the body proofs of an operation input.
+sym	crates/ir/src/invariants/input_proofs.rs	body_names_of	function	private		The names a body already carries: the properties of the input's object schema and its form fields.
+sym	crates/ir/src/invariants/input_proofs.rs	check_proof_input	function	pub(super)		The input of a body proof is a `ref` use of an object schema.
+sym	crates/ir/src/invariants/input_proofs.rs	check_proof_names	function	pub(super)		A proof is identified by its name: one element per name, and no name the body already carries.
+sym	crates/ir/src/invariants/input_proofs.rs	check_proof_wires	function	pub(super)		A body proof is sent as the input's other fields are: with a wire form in a form or multipart body, none in a JSON one, and never a file ...
+sym	crates/ir/src/invariants/input_proofs.rs	proofs_of	function	private		
+sym	crates/ir/src/invariants/input_proofs.rs	ref_target_of	function	private		The schema entry a `ref` use names, if the document has it.
+file	crates/ir/src/invariants/json_members.rs	Reads of the untyped IR document, as the TypeScript reads it: an absent or mistyped member is `None` or empty, never an error.
+sym	crates/ir/src/invariants/json_members.rs	entry	function	pub(super)	2	The entry of `entries` a string key names, `None` for another key type or a missing key.
+sym	crates/ir/src/invariants/json_members.rs	is_listed	function	pub(super)		Whether `String(value)` is one of `list`.
+sym	crates/ir/src/invariants/json_members.rs	js_number_of	function	pub(super)		`Number(value)`.
+file	crates/ir/src/invariants/mod.rs	The cross-member rules of the IR that the schema subset cannot state, by stable id.
+sym	crates/ir/src/invariants/mod.rs	catalogue_refs	module	private		
+sym	crates/ir/src/invariants/mod.rs	decode	module	private		
+sym	crates/ir/src/invariants/mod.rs	deprecation	module	private		
+sym	crates/ir/src/invariants/mod.rs	document	module	private	2	
+sym	crates/ir/src/invariants/mod.rs	error_declarations	module	private		
+sym	crates/ir/src/invariants/mod.rs	exact_numbers	module	private		
+sym	crates/ir/src/invariants/mod.rs	input_proofs	module	private		
+sym	crates/ir/src/invariants/mod.rs	json_members	module	private		
+sym	crates/ir/src/invariants/mod.rs	object_rules	module	private		
+sym	crates/ir/src/invariants/mod.rs	open_values	module	private		
+sym	crates/ir/src/invariants/mod.rs	operation	module	private		
+sym	crates/ir/src/invariants/mod.rs	partitions	module	private		
+sym	crates/ir/src/invariants/mod.rs	right_subjects	module	private		
+sym	crates/ir/src/invariants/mod.rs	violation	module	private		
+file	crates/ir/src/invariants/object_rules.rs	The rules of one object of the IR, chosen by the definition the schema reads it as.
+sym	crates/ir/src/invariants/object_rules.rs	DocumentView	struct	pub(super)		The members of the document the rules of an object read.
+sym	crates/ir/src/invariants/object_rules.rs	ObjectDefinitions	typedef	pub(super)		The definition of each object seen so far, by pointer: a placement rule reads its parent's.
+sym	crates/ir/src/invariants/object_rules.rs	check_cache	function	private	2	
+sym	crates/ir/src/invariants/object_rules.rs	check_field_wire	function	private	2	
+sym	crates/ir/src/invariants/object_rules.rs	check_header_declaration	function	private	2	
+sym	crates/ir/src/invariants/object_rules.rs	check_id_type_use	function	private	2	
+sym	crates/ir/src/invariants/object_rules.rs	check_meta_member	function	private	2	
+sym	crates/ir/src/invariants/object_rules.rs	check_name	function	private	2	
+sym	crates/ir/src/invariants/object_rules.rs	check_object	function	pub(super)		Runs the rules of the definition `definition` on `value`.
+sym	crates/ir/src/invariants/object_rules.rs	check_proof_type_use	function	private	2	A rule's proof and the body field it adds to an operation's input (`InputProof`) are typed alike.
+sym	crates/ir/src/invariants/object_rules.rs	check_property	function	private	2	
+sym	crates/ir/src/invariants/object_rules.rs	check_scalar	function	private	2	
+sym	crates/ir/src/invariants/object_rules.rs	check_value_source	function	private	2	
+file	crates/ir/src/invariants/open_values.rs	The known values of the open enums and the catalogues an id names, read from the schema files.
+sym	crates/ir/src/invariants/open_values.rs	CATALOGUE_OWNERS	constant	private		The members of the document root and of the api whose keys are ids.
+sym	crates/ir/src/invariants/open_values.rs	Catalogue	struct	pub(super)		A map of the document whose keys are the ids of one definition.
+sym	crates/ir/src/invariants/open_values.rs	CatalogueOwner	enum	pub(super)	4	Where a catalogue sits.
+sym	crates/ir/src/invariants/open_values.rs	broken	function	private		
+sym	crates/ir/src/invariants/open_values.rs	catalogues	function	pub(super)	3	The catalogues an id names, by the id definition that keys them: every map of the document root and of the api whose keys are a `$ref` to...
+sym	crates/ir/src/invariants/open_values.rs	is_known	function	pub(super)		Whether `value` is a string among the known values of `definition.member`.
+sym	crates/ir/src/invariants/open_values.rs	key_definition	function	private	2	The definition a map schema's `propertyNames` references.
+sym	crates/ir/src/invariants/open_values.rs	known_values	function	pub(super)		The known values of the open enum that `definition.member` references.
+sym	crates/ir/src/invariants/open_values.rs	last_segment	function	private		
+file	crates/ir/src/invariants/operation.rs	The rules that read an operation as a whole.
+sym	crates/ir/src/invariants/operation.rs	OperationScope	struct	pub(super)		What the rules of an operation read beside the operation.
+sym	crates/ir/src/invariants/operation.rs	check_cookie_csrf	function	pub(super)		An unsafe operation that accepts a cookie scheme has `csrf`.
+sym	crates/ir/src/invariants/operation.rs	check_operation_members	function	pub(super)		The degradable header, the deprecation headers, the role bindings and the no-store of a sensitive response.
+sym	crates/ir/src/invariants/operation.rs	check_roles_once	function	private		A role is answered by one code on an operation: one binding across its errors.
+sym	crates/ir/src/invariants/operation.rs	check_sensitive_no_store	function	private		A response that carries a sensitive value is never stored: the operation has a `cache` that sets `noStore`.
+sym	crates/ir/src/invariants/operation.rs	has_degraded_meta	function	private		Whether the format fills a meta member with the degraded parts; `None` for a format the document does not hold.
+file	crates/ir/src/invariants/partitions.rs	The hand-written partitions of the values that decide a struct's members.
+sym	crates/ir/src/invariants/partitions.rs	BARE_SOURCES	constant	pub(super)		Value sources that name no member.
+sym	crates/ir/src/invariants/partitions.rs	CORE_CATALOGUES	constant	pub(super)		The catalogues of the declarations the compiler supplies (origin layer `core`).
+sym	crates/ir/src/invariants/partitions.rs	DOCUMENT_MEDIA	constant	pub(super)		The input media of a JSON document.
+sym	crates/ir/src/invariants/partitions.rs	FIELD_MEDIA	constant	pub(super)		The input media whose body is a list of fields, each with a wire form.
+sym	crates/ir/src/invariants/partitions.rs	ID_TYPE_KINDS	constant	pub(super)		An id is a scalar or an enum use.
+sym	crates/ir/src/invariants/partitions.rs	IR_PARTITIONS	constant	pub		Each deciding member, as `Definition.member`, with its known values split into disjoint parts.
+sym	crates/ir/src/invariants/partitions.rs	KNOWN_SCHEMA_KINDS	constant	pub(super)		Every known schema kind.
+sym	crates/ir/src/invariants/partitions.rs	KNOWN_TYPE_USE_KINDS	constant	pub(super)		Every known type use kind.
+sym	crates/ir/src/invariants/partitions.rs	NAMED_SOURCES	constant	pub(super)		Value sources that name a member of the request or the principal.
+sym	crates/ir/src/invariants/partitions.rs	NON_OBJECT_SCHEMA_KINDS	constant	pub(super)		The known schema kinds that are no object.
+sym	crates/ir/src/invariants/partitions.rs	OBJECT_SCHEMA_KINDS	constant	pub(super)		A body proof is a property beside the input's own, so its input is an object schema.
+sym	crates/ir/src/invariants/partitions.rs	OTHER_TYPE_KINDS	constant	pub(super)		Neither an id nor a refused proof.
+sym	crates/ir/src/invariants/partitions.rs	PLAIN_WIRE_KINDS	constant	pub(super)		Field wire kinds that carry none of them.
+sym	crates/ir/src/invariants/partitions.rs	PROOF_REFUSED_KINDS	constant	pub(super)		A proof is any use but these.
+sym	crates/ir/src/invariants/partitions.rs	QUERY_WIRE_KINDS	constant	pub(super)		Field wire kinds that carry style, explode and brackets.
+sym	crates/ir/src/invariants/partitions.rs	QUERY_WIRE_MEMBERS	constant	pub(super)		The members only a query wire kind has.
+file	crates/ir/src/invariants/right_subjects.rs	The rules of the subject of a field right and of a sort key.
+sym	crates/ir/src/invariants/right_subjects.rs	ALWAYS_EXCLUDED	constant	private		The members a field right with `always` cannot have.
+sym	crates/ir/src/invariants/right_subjects.rs	NO_SUBJECT_KIND	constant	private		The subject kind that reads nothing on the request.
+sym	crates/ir/src/invariants/right_subjects.rs	RIGHT_SUBJECT_UNION	constant	private		The union that decides whether a right reads a subject.
+sym	crates/ir/src/invariants/right_subjects.rs	check_field_right	function	pub(super)		A field right that is always absent needs no decide call: an output right with nothing to decide on.
+sym	crates/ir/src/invariants/right_subjects.rs	check_sort_key	function	pub(super)		A sort key has `params` and `subject` only with `right`, and a subject read on the request.
+sym	crates/ir/src/invariants/right_subjects.rs	check_subject_presence	function	private		
+sym	crates/ir/src/invariants/right_subjects.rs	subject_needed	function	private		Whether the right's subject kind needs a subject on the request: every known one but `none`.
+file	crates/ir/src/invariants/violation.rs	The invariant ids, one violation, and the list that collects them.
+sym	crates/ir/src/invariants/violation.rs	IrInvariantId	enum	pub		The stable id of one cross-member rule of the IR.
+sym	crates/ir/src/invariants/violation.rs	IrInvariantId.as_str	method	pub		The dotted id the diagnostics and the documentation use (`ir.name.status`).
+sym	crates/ir/src/invariants/violation.rs	IrInvariantId.fmt	method	public	3	
+sym	crates/ir/src/invariants/violation.rs	IrInvariantViolation	struct	pub		One broken invariant of an IR document.
+sym	crates/ir/src/invariants/violation.rs	Violations	struct	pub(super)		The violations found so far, in the order the rules ran.
+sym	crates/ir/src/invariants/violation.rs	Violations.fail	method	pub(super)		
+sym	crates/ir/src/invariants/violation.rs	Violations.into_vec	method	pub(super)		

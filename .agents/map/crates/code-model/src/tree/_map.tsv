@@ -1,0 +1,37 @@
+dir	crates/code-model/src/tree		
+file	crates/code-model/src/tree/declaration.rs	A type declaration and its members.
+sym	crates/code-model/src/tree/declaration.rs	Attribute	struct	pub	6	An attribute, annotation or decorator: `#[A(x)]`, `@a(x)`, `@A(x)`.
+sym	crates/code-model/src/tree/declaration.rs	Constant	struct	pub	2	A class constant: `const` in PHP, `static final` in Java, a class attribute in Python.
+sym	crates/code-model/src/tree/declaration.rs	Declaration	struct	pub		A class, interface, record or enum declaration.
+sym	crates/code-model/src/tree/declaration.rs	Declaration.new	method	pub		A declaration of `kind` named `name`, with every other part empty.
+sym	crates/code-model/src/tree/declaration.rs	DeclarationKind	enum	pub	3	What a declaration declares.
+sym	crates/code-model/src/tree/declaration.rs	EnumCase	struct	pub	2	An enum case, with its backing value when it has one.
+sym	crates/code-model/src/tree/declaration.rs	Field	struct	pub	2	A field, a property or a record component.
+sym	crates/code-model/src/tree/declaration.rs	Member	enum	pub	2	A member of a declaration.
+sym	crates/code-model/src/tree/declaration.rs	Method	struct	pub	2	A method; a constructor is the method the language names so (`__construct`, `__init__`).
+sym	crates/code-model/src/tree/declaration.rs	Method.new	method	pub	9	A method named `name`, with every other part empty.
+sym	crates/code-model/src/tree/declaration.rs	Modifier	enum	pub	5	A modifier of a declaration, a member or a parameter.
+sym	crates/code-model/src/tree/declaration.rs	Parameter	struct	pub	2	A parameter of a method.
+sym	crates/code-model/src/tree/declaration.rs	Visibility	enum	pub	6	A member's or a type's visibility.
+file	crates/code-model/src/tree/expression.rs	An expression of a statement, an argument or an initializer.
+sym	crates/code-model/src/tree/expression.rs	Argument	struct	pub	7	An argument of a call, a creation or an attribute; named when `name` is present.
+sym	crates/code-model/src/tree/expression.rs	Argument.positional	method	pub	2	A positional argument.
+sym	crates/code-model/src/tree/expression.rs	ArrayEntry	struct	pub	2	One entry of a PHP array.
+sym	crates/code-model/src/tree/expression.rs	ArrayEntry.keyed	method	pub	2	An entry under `key`.
+sym	crates/code-model/src/tree/expression.rs	ArrayEntry.listed	method	pub		An entry with the next integer key.
+sym	crates/code-model/src/tree/expression.rs	ArrayLayout	enum	pub	2	How a PHP array is laid out.
+sym	crates/code-model/src/tree/expression.rs	BinaryOperator	enum	pub	2	The binary operators of the model, written by the language's rules.
+sym	crates/code-model/src/tree/expression.rs	CallSplit	enum	pub	2	How a [`Expression::SplitCall`] splits when it does not fit one line.
+sym	crates/code-model/src/tree/expression.rs	Closure	struct	pub	2	A PHP closure.
+sym	crates/code-model/src/tree/expression.rs	ClosureBody	enum	pub	2	What a closure runs.
+sym	crates/code-model/src/tree/expression.rs	Expression	enum	pub		An expression; the printer writes each form in the language's own syntax.
+sym	crates/code-model/src/tree/expression.rs	InterpolatedPart	enum	pub	2	A piece of an interpolated string.
+sym	crates/code-model/src/tree/expression.rs	LogicalOperator	enum	pub	2	The logical operators of [`Expression::Logical`].
+sym	crates/code-model/src/tree/expression.rs	MatchArm	struct	pub	2	An arm of a PHP `match`.
+file	crates/code-model/src/tree/statement.rs	A statement of a method body.
+sym	crates/code-model/src/tree/statement.rs	Statement	enum	pub		A statement; the printer writes the language's terminator and block syntax.
+file	crates/code-model/src/tree/type_use.rs	A type as a declaration, a member or a parameter writes it.
+sym	crates/code-model/src/tree/type_use.rs	TypeUse	enum	pub		A written type: a name with its type arguments, or a nullable type.
+sym	crates/code-model/src/tree/type_use.rs	TypeUse.annotated	method	pub	3	This type with `attributes` written before it.
+sym	crates/code-model/src/tree/type_use.rs	TypeUse.named	method	pub	2	The type named `name`, with no type argument.
+sym	crates/code-model/src/tree/type_use.rs	TypeUse.nullable	method	pub	2	This type, admitting null.

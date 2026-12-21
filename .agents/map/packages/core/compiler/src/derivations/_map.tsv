@@ -1,0 +1,40 @@
+dir	packages/core/compiler/src/derivations		The derivation table and the derivation roles of ADR 0006...
+file	packages/core/compiler/src/derivations/freeze.ts	
+sym	packages/core/compiler/src/derivations/freeze.ts	derivationCopy	function	export	3	A fresh, writable deep copy of frozen derivation data, to write into a draft: `derivationCopy<IrWriter.TypeUse>(datum.type)`.
+sym	packages/core/compiler/src/derivations/freeze.ts	derivationFreeze	function	export		Freezes `value` and everything reachable from it.
+file	packages/core/compiler/src/derivations/index.ts	The derivation table and the derivation roles of ADR 0006 sections 5 and 6, held as data.
+file	packages/core/compiler/src/derivations/roles.ts	
+sym	packages/core/compiler/src/derivations/roles.ts	BY_ROLE	constant	private		
+sym	packages/core/compiler/src/derivations/roles.ts	DERIVATION_EMPTY_BODY_SCHEMA_ID	constant	export		The schema id of a proof-only input's body: an object schema with no property (ADR 0004 section 13).
+sym	packages/core/compiler/src/derivations/roles.ts	DERIVATION_ISSUE_SCHEMA_ID	constant	export		The schema id of one item of the `schemaInvalid` role's `issues`: `{ in, pointer, rule }`, `in` one of `derivationIssueLocations`.
+sym	packages/core/compiler/src/derivations/roles.ts	DerivationDatumRequired	alias	export		Whether a datum must reach a param of the bound code (ADR 0006 section 6, the Data column).
+sym	packages/core/compiler/src/derivations/roles.ts	DerivationIssueLocation	alias	export		Where an issue of the `schemaInvalid` role sits in the request (ADR 0006 section 6).
+sym	packages/core/compiler/src/derivations/roles.ts	DerivationRole	interface	export		
+sym	packages/core/compiler/src/derivations/roles.ts	DerivationRoleDatum	interface	export		
+sym	packages/core/compiler/src/derivations/roles.ts	DerivationRoleName	alias	export		
+sym	packages/core/compiler/src/derivations/roles.ts	MAX_SAFE_INTEGER	constant	private		The largest integer a JSON number holds exactly: the bound a Retry-After header value must fit (ir.error.retry-header).
+sym	packages/core/compiler/src/derivations/roles.ts	RATE_LIMITED_ROLE	constant	private		
+sym	packages/core/compiler/src/derivations/roles.ts	count	constant	private		
+sym	packages/core/compiler/src/derivations/roles.ts	derivationCoreSchemaIds	constant	export	2	The reserved ids of the core schemas (ADR 0004 section 13), in its order: the params schema of each default code that carries data, in th...
+sym	packages/core/compiler/src/derivations/roles.ts	derivationDatumAlways	function	export		Whether a datum has a value wherever its role answers (ADR 0006 section 6, the Data column).
+sym	packages/core/compiler/src/derivations/roles.ts	derivationIssueLocations	constant	export		The values of an issue's `in`, in the order of ADR 0006 section 6.
+sym	packages/core/compiler/src/derivations/roles.ts	derivationIssueMembers	constant	export		The members of one issue, in the order of ADR 0006 section 6.
+sym	packages/core/compiler/src/derivations/roles.ts	derivationParamOfDatum	function	export		The param a datum fills by name: `rateLimited`'s delay fills the param `conventions.rateLimit` names.
+sym	packages/core/compiler/src/derivations/roles.ts	derivationParamsSchemaId	function	export		The ADR 0007 params schema id of an error code: `api.rate_limited` gives `ApiRateLimitedParams`.
+sym	packages/core/compiler/src/derivations/roles.ts	derivationRoleOf	constant	export		The role of a name, with its default code.
+sym	packages/core/compiler/src/derivations/roles.ts	derivationRoles	constant	export		Every role of ADR 0006 section 6, in the ADR's order.
+sym	packages/core/compiler/src/derivations/roles.ts	fillsRateLimitParam	constant	private		`rateLimited`'s conditional datum, the delay, fills the param `conventions.rateLimit` names wherever it names one.
+sym	packages/core/compiler/src/derivations/roles.ts	location	constant	private	2	`in` as a closed set: a string matching one location.
+sym	packages/core/compiler/src/derivations/roles.ts	role	constant	private	5	
+sym	packages/core/compiler/src/derivations/roles.ts	text	constant	private		Each call a new object, so no two data share one.
+file	packages/core/compiler/src/derivations/table.ts	
+sym	packages/core/compiler/src/derivations/table.ts	BY_ID	constant	private		
+sym	packages/core/compiler/src/derivations/table.ts	DerivationRoleName	alias	export	2	The roles a derivation answers: role names, the codes the declaration itself names, or none.
+sym	packages/core/compiler/src/derivations/table.ts	DerivationRoles	alias	export		The roles a derivation answers: role names, the codes the declaration itself names, or none.
+sym	packages/core/compiler/src/derivations/table.ts	DerivationRow	interface	export		
+sym	packages/core/compiler/src/derivations/table.ts	PACK_DERIVATION_ROW	constant	export		The id pattern of a pack derivation entry (ADR 0008): `pack.<pack>.<entry>`.
+sym	packages/core/compiler/src/derivations/table.ts	PACK_ENTRY	constant	private		A pack entry id: `pack.` then a pack name and an entry name, neither empty.
+sym	packages/core/compiler/src/derivations/table.ts	derivationRowOf	function	export		The row of a derivation id; a pack entry id resolves to the `pack.<pack>.<entry>` row.
+sym	packages/core/compiler/src/derivations/table.ts	derivationTable	constant	export		Every row of ADR 0006 section 5, in the ADR's order.
+sym	packages/core/compiler/src/derivations/table.ts	isDerivationId	function	export		True for a derivation id of the table, or a pack entry id `pack.<pack>.<entry>`.
+sym	packages/core/compiler/src/derivations/table.ts	row	constant	private	4	

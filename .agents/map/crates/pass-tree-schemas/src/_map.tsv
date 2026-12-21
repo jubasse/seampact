@@ -1,0 +1,588 @@
+dir	crates/pass-tree-schemas/src		The `tree.schemas` half (ADR 0006 section 2), ported from...
+file	crates/pass-tree-schemas/src/code_params.rs	The params of the error codes declared in the `errors` catalogue or on any tree node, a relay included: hoisted once per code as `<Code>P...
+sym	crates/pass-tree-schemas/src/code_params.rs	TreeSchemasCodeParams	struct	pub(crate)		One declaration of a code's params, at `pointer` (`.../errors/<code>/params`).
+sym	crates/pass-tree-schemas/src/code_params.rs	TreeSchemasCodeParamsDeclarations	typedef	pub(crate)		The params declarations of each code, in declaration order: the catalogue's first, then the tree's.
+sym	crates/pass-tree-schemas/src/code_params.rs	add_declarations	function	private		
+sym	crates/pass-tree-schemas/src/code_params.rs	tree_schemas_code_params_declarations	function	pub(crate)		Collects every declaration of a code's params in the merged catalogue and on the tree nodes.
+sym	crates/pass-tree-schemas/src/code_params.rs	tree_schemas_compile_code_params	function	pub(crate)		Hoists each code's params once and gives every declaration with equal params the same use; error params are output.
+file	crates/pass-tree-schemas/src/compile.rs	The schema compiler of `tree.schemas`: every written schema becomes a type use; objects, maps and unions are named schemas, an inline one...
+sym	crates/pass-tree-schemas/src/compile.rs	ANNOTATION_FIX	constant	private		The written annotations, each with where the author moves it when this position cannot keep it.
+sym	crates/pass-tree-schemas/src/compile.rs	BodyTag	struct	private		A union tag written in a body, checked against the properties of its variants.
+sym	crates/pass-tree-schemas/src/compile.rs	COMMON_KEYWORDS	constant	private		Annotations and marks any shape may hold; where each mark may sit is checked apart.
+sym	crates/pass-tree-schemas/src/compile.rs	ChildRole	enum	private		The role a derived child name takes.
+sym	crates/pass-tree-schemas/src/compile.rs	Claim	struct	private		
+sym	crates/pass-tree-schemas/src/compile.rs	CodeNameOutcome	enum	private		A union's tag and what the author named it.
+sym	crates/pass-tree-schemas/src/compile.rs	DEFAULT_PLACES	constant	private		A `default` fills an absent value: it sits on a property or an optional query field.
+sym	crates/pass-tree-schemas/src/compile.rs	DeclaredClaim	struct	private		A declared schema with the keys it claims, since `claims` keeps only the first holder of a key.
+sym	crates/pass-tree-schemas/src/compile.rs	DeclaredEntry	enum	private		What the compiler knows of a declared schema while it compiles.
+sym	crates/pass-tree-schemas/src/compile.rs	DeclaredTarget	struct	private		
+sym	crates/pass-tree-schemas/src/compile.rs	HEADER_SOURCE_PREFIX	constant	private		The prefix of a header source, `header.<name>`.
+sym	crates/pass-tree-schemas/src/compile.rs	HoistedBody	enum	private		The body of a schema hoisted under a derived name: the members that are not the schema's meta.
+sym	crates/pass-tree-schemas/src/compile.rs	JSON_MEDIA	constant	private		
+sym	crates/pass-tree-schemas/src/compile.rs	NamedKind	enum	private		
+sym	crates/pass-tree-schemas/src/compile.rs	NamedKind.as_str	method	private		
+sym	crates/pass-tree-schemas/src/compile.rs	NullableSplit	struct	private		What a property's own type use is, once `nullable` moved out.
+sym	crates/pass-tree-schemas/src/compile.rs	OPERATION_COLLISION_FIX	constant	private		What makes up a name collision's fix.
+sym	crates/pass-tree-schemas/src/compile.rs	PropertyEntry	struct	private		A property entry of a fields map, before it compiles.
+sym	crates/pass-tree-schemas/src/compile.rs	PropertyHolder	enum	private		What a `allOf` or derived object reads its properties from.
+sym	crates/pass-tree-schemas/src/compile.rs	RequiredCycleWalk	struct	private		The depth-first walk over required, non-nullable object properties that finds a cycle.
+sym	crates/pass-tree-schemas/src/compile.rs	RequiredCycleWalk.report_cycle	method	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	RequiredCycleWalk.visit	method	private		
+sym	crates/pass-tree-schemas/src/compile.rs	SCALAR_TYPES	constant	private		
+sym	crates/pass-tree-schemas/src/compile.rs	SCHEMA_WRITING_SHAPES	constant	private		The shapes written as a schema of their own, which holds their examples and docs.
+sym	crates/pass-tree-schemas/src/compile.rs	Shape	enum	pub(crate)		The shape a written schema mapping has (ADR 0003 section 2).
+sym	crates/pass-tree-schemas/src/compile.rs	Shape.keywords	method	private	2	The keywords the shape holds, besides the common ones.
+sym	crates/pass-tree-schemas/src/compile.rs	Shape.text	method	private		How a message names the shape.
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiled	struct	pub(crate)		
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler	struct	pub(crate)		The schemas of one api, compiled once each, and the type use at each schema position compiled.
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.alias_of	method	private	2	The name a declaration only repeats: a bare string, or the `$ref` of an object.
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.alias_target	method	private	2	An alias over the target it reaches; the alias alone when that target is not declared.
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.all_of	method	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.annotate_use	method	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.apply_unknown_keys	method	private	2	A use's own `unknownKeys` wins over the one of the schema it names.
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.array	method	private	6	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.check_annotations	method	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.check_body_tags	method	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.check_header_union	method	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.check_keywords	method	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.check_marks	method	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.check_names	method	private	4	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.check_required_cycles	method	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.claim_hoisted	method	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.claimed	method	private		
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.code_name	method	private	6	ADR 0007 sections 1 and 2: a codeName replaces the segments of the wire name; a name with none needs one.
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.compile_at	method	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.compile_catalogue	method	pub(crate)		
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.compile_declared	method	private	3	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.compile_shape	method	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.declared_properties	method	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.declared_target	method	private	2	A declared name followed through plain references, walked once with a list so a long chain cannot overflow the stack; each name outside a...
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.default_value	method	public	3	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.derived	method	private	18	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.derived_host	method	private		The host the derived-object merge reads through: the compiler itself.
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.derived_object	method	pub(crate)		
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.enum_use	method	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.error	method	public	40	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.examples	method	public	30	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.fields	method	pub(crate)	3	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.fields_reference	method	private	2	A fields position written as an object schema name: its properties are the fields.
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.file	method	private	7	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.finish	method	pub(crate)		
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.hoist	method	private		
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.id_of	method	private		
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.is_header_tagged	method	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.kind_of	method	private	3	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.map	method	private	27	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.member_properties	method	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.merged_properties	method	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.new	method	pub(crate)	12	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.not_a_derived_source	method	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.not_an_object_member	method	private	4	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.object	method	private	46	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.object_properties	method	pub(crate)		
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.object_schema	method	private	3	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.plain_target	method	private	3	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.position	method	pub(crate)	8	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.properties	method	private	30	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.property	method	private	30	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.property_list	method	private	3	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.record_extension_holder	method	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.record_unknown_keys_use	method	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.record_use	method	private	4	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.reference	method	private	17	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.reference_use	method	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.refuse_annotations	method	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.refuse_declared_matching	method	private	2	Refuses every declared schema not yet compiled that holds a key of the reservation.
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.refuse_declared_reserved	method	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.report_cycle	method	private	4	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.reserve	method	pub(crate)		
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.restriction	method	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.restriction	method	public	3	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.scalar	method	private	14	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.seed_reservation	method	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.seeded_core_target	method	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.share_use	method	pub(crate)		
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.source_properties	method	public		
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.union	method	private	15	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.union_tag	method	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.unknown_keys	method	private	3	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.variant_docs	method	private	2	A variant naming a schema holds its own docs; an inline variant keeps them on its hoisted schema.
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.writes_unknown_keys	method	private		
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.written_default	method	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasCompiler.written_examples	method	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasExampleCheck	struct	pub(crate)		A value written in the run, an example or a default, parsed against its use once every schema and enum is compiled.
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasPlace	enum	pub(crate)		Where a schema sits, which decides the marks it may carry and the unions it may be.
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasPosition	struct	pub(crate)		
+sym	crates/pass-tree-schemas/src/compile.rs	TreeSchemasWrittenValue	enum	pub(crate)		What a written value is: an entry of `examples`, a `default` or an extension value; each is parsed like an example.
+sym	crates/pass-tree-schemas/src/compile.rs	WRITTEN_NULL	variable	private		A written `null`, what a map without `additionalProperties` compiles.
+sym	crates/pass-tree-schemas/src/compile.rs	child_name	function	private		
+sym	crates/pass-tree-schemas/src/compile.rs	claim_keys	function	private		The keys a schema claims: its id, and the identifier it gives in every language as its words, since two names with equal words collide wh...
+sym	crates/pass-tree-schemas/src/compile.rs	collision_fix	function	private		What the author renames when a derived name meets another.
+sym	crates/pass-tree-schemas/src/compile.rs	enum_type_use	function	private		The words a child name starts with: the parent's segments, then its role's default suffix words, so the child of a derived schema never m...
+sym	crates/pass-tree-schemas/src/compile.rs	guaranteed_string	function	private		A string member the authoring schema requires: validate refuses a contract without it before this half runs.
+sym	crates/pass-tree-schemas/src/compile.rs	has	function	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	ir_name	function	pub(crate)		The IR form of a name: `status` only on a response name.
+sym	crates/pass-tree-schemas/src/compile.rs	is_string_key	function	private		A map key must be a string or an enum.
+sym	crates/pass-tree-schemas/src/compile.rs	js_number_text	function	private		A written number as JavaScript prints it in a message.
+sym	crates/pass-tree-schemas/src/compile.rs	mark_sensitive	function	private		A declared scalar marked sensitive: every use of it carries the mark, so a body, an item, a map key or a header holding it stays sensitiv...
+sym	crates/pass-tree-schemas/src/compile.rs	own_type_use	function	private		A property's own type use: `nullable` and `sensitive` move to the property.
+sym	crates/pass-tree-schemas/src/compile.rs	plain_compiled	function	private		A compiled use that holds no mark: the form every inlined use takes.
+sym	crates/pass-tree-schemas/src/compile.rs	required_object_targets	function	private	2	The object schemas an object schema holds through required, non-nullable properties.
+sym	crates/pass-tree-schemas/src/compile.rs	reserved_message	function	private		
+sym	crates/pass-tree-schemas/src/compile.rs	same_property	function	private		Whether two properties agree on everything but their origin and `optional`.
+sym	crates/pass-tree-schemas/src/compile.rs	schema_origin_pointer	function	private	2	
+sym	crates/pass-tree-schemas/src/compile.rs	tree_schemas_shape_of	function	pub(crate)		The shape a written schema mapping has, or `None` for none (ADR 0003 section 2).
+sym	crates/pass-tree-schemas/src/compile.rs	without_nullable	function	private		
+sym	crates/pass-tree-schemas/src/compile.rs	words_of	function	private		
+sym	crates/pass-tree-schemas/src/compile.rs	written_string_list	function	private		
+file	crates/pass-tree-schemas/src/core.rs	The core schemas: the params schema of each default code that carries data, the schema of one schema issue and the empty body schema, see...
+sym	crates/pass-tree-schemas/src/core.rs	TreeSchemasReservation	struct	pub(crate)		A reserved schema id: the core schema seeded under it, or the layer params that take it.
+sym	crates/pass-tree-schemas/src/core.rs	core_object	function	private		
+sym	crates/pass-tree-schemas/src/core.rs	core_origin	function	private		
+sym	crates/pass-tree-schemas/src/core.rs	core_property	function	private		
+sym	crates/pass-tree-schemas/src/core.rs	empty_body_reservation	function	private		
+sym	crates/pass-tree-schemas/src/core.rs	issue_reservation	function	private		
+sym	crates/pass-tree-schemas/src/core.rs	params_reservation	function	private		
+sym	crates/pass-tree-schemas/src/core.rs	schema_invalid_code	function	private		The code whose `issues` items are the issue schema.
+sym	crates/pass-tree-schemas/src/core.rs	tree_schemas_core_reservations	function	pub(crate)		Every reservation of the api, in the order the compiler seeds them.
+file	crates/pass-tree-schemas/src/decimal.rs	Exact decimals for the refinement checks of examples: a bound is a decimal literal string and a value a JSON number or an int64 or decima...
+sym	crates/pass-tree-schemas/src/decimal.rs	DecimalParts	struct	private	2	The groups of the decimal text: sign, whole digits, fraction digits and exponent, as written.
+sym	crates/pass-tree-schemas/src/decimal.rs	DecimalParts.read	method	private	3	Splits a text of the form `-?[0-9]+(.[0-9]+)?([eE][+-]?[0-9]+)?`, else `None`.
+sym	crates/pass-tree-schemas/src/decimal.rs	MAX_POWER_OF_TEN	constant	private		The most decimal digits a power of ten may have: V8 throws a `RangeError` for a `bigint` past 2^30 bits, which the TypeScript never catches.
+sym	crates/pass-tree-schemas/src/decimal.rs	TEN	constant	private		The ten the units are scaled by.
+sym	crates/pass-tree-schemas/src/decimal.rs	TreeSchemasDecimal	struct	pub(crate)		The value `units / 10^scale`.
+sym	crates/pass-tree-schemas/src/decimal.rs	TreeSchemasDecimalSource	enum	pub(crate)		A decimal text or a number, a number read through its shortest form.
+sym	crates/pass-tree-schemas/src/decimal.rs	aligned	function	private		
+sym	crates/pass-tree-schemas/src/decimal.rs	beyond_bigint	function	private	6	
+sym	crates/pass-tree-schemas/src/decimal.rs	power_of_ten	function	private	2	`10n ** BigInt(steps)`, refused where V8 throws.
+sym	crates/pass-tree-schemas/src/decimal.rs	split_digits	function	private	4	The leading run of ASCII digits (at least one) and what follows it.
+sym	crates/pass-tree-schemas/src/decimal.rs	tree_schemas_compare_decimals	function	pub(crate)		`Less` when `a` is below `b`, `Equal` when equal, `Greater` when above.
+sym	crates/pass-tree-schemas/src/decimal.rs	tree_schemas_decimal_of	function	pub(crate)		The exact value of a decimal text or of a number's shortest form (`1e-7` included); `None` for other text.
+sym	crates/pass-tree-schemas/src/decimal.rs	tree_schemas_is_multiple_of	function	pub(crate)		Whether `value` is a whole multiple of a non-zero `step`.
+sym	crates/pass-tree-schemas/src/decimal.rs	units_at	function	private	2	The units of `decimal` once written at `scale`, which is not below its own.
+file	crates/pass-tree-schemas/src/derived.rs	Derived objects: `pick` and `omit` merged into the properties of a plain object.
+sym	crates/pass-tree-schemas/src/derived.rs	DerivedKind	enum	private		
+sym	crates/pass-tree-schemas/src/derived.rs	DerivedKind.as_str	method	private		
+sym	crates/pass-tree-schemas/src/derived.rs	TreeSchemasDerivedHost	interface	pub(crate)		What the merge asks of the schema compiler.
+sym	crates/pass-tree-schemas/src/derived.rs	TreeSchemasDerivedHost.default_value	method	public		A copy of the default written on `value`, queued to be parsed against `schema_use`; `None` when none.
+sym	crates/pass-tree-schemas/src/derived.rs	TreeSchemasDerivedHost.error	method	public	2	Reports an error at the problem's pointer.
+sym	crates/pass-tree-schemas/src/derived.rs	TreeSchemasDerivedHost.examples	method	public	2	A copy of the examples written on `value`, each queued to be parsed against `schema_use`; `None` when none.
+sym	crates/pass-tree-schemas/src/derived.rs	TreeSchemasDerivedHost.restriction	method	public		
+sym	crates/pass-tree-schemas/src/derived.rs	TreeSchemasDerivedHost.source_properties	method	public		A copy of the properties of the object schema `name`, or `None` once a problem is reported.
+sym	crates/pass-tree-schemas/src/derived.rs	apply_overlays	function	private	2	
+sym	crates/pass-tree-schemas/src/derived.rs	apply_required	function	private	2	`required` replaces the source's list for the kept properties; without it each keeps its own.
+sym	crates/pass-tree-schemas/src/derived.rs	check_required_overlay	function	private	2	A restricted or defaulted property is optional by nature, as on a written property.
+sym	crates/pass-tree-schemas/src/derived.rs	kept_properties	function	private	2	
+sym	crates/pass-tree-schemas/src/derived.rs	overlay_property	function	private	2	The members an overlay sets replace the source's (the authoring schema admits no other key).
+sym	crates/pass-tree-schemas/src/derived.rs	tree_schemas_derived_properties	function	pub(crate)		
+sym	crates/pass-tree-schemas/src/derived.rs	written_strings	function	private		
+file	crates/pass-tree-schemas/src/directions.rs	Directions: each position use carries the direction of its kind, and a named schema, enum or named format takes every direction it is rea...
+sym	crates/pass-tree-schemas/src/directions.rs	DIRECTION_ORDER	constant	private		
+sym	crates/pass-tree-schemas/src/directions.rs	DirectionHolder	struct	pub(crate)		
+sym	crates/pass-tree-schemas/src/directions.rs	DirectionHolder.new	method	pub(crate)		
+sym	crates/pass-tree-schemas/src/directions.rs	DirectionTargets	struct	private		The declarations a walk reaches, by id.
+sym	crates/pass-tree-schemas/src/directions.rs	Reached	enum	private	13	A schema the walk reaches: a named schema's own children, owned so the walk can write.
+sym	crates/pass-tree-schemas/src/directions.rs	add_direction	function	private		Adds a direction in the fixed order; `false` when it was already there, which ends the walk of a cycle.
+sym	crates/pass-tree-schemas/src/directions.rs	directions_at	function	pub(crate)		The directions of the nearest position or written schema holding `pointer`; none when no use reaches it yet.
+sym	crates/pass-tree-schemas/src/directions.rs	positions_by_id	function	private	3	
+sym	crates/pass-tree-schemas/src/directions.rs	reach	function	private		Follows a use with an explicit worklist: a long reference chain must not grow the call stack.
+sym	crates/pass-tree-schemas/src/directions.rs	reach_schema	function	private	2	
+sym	crates/pass-tree-schemas/src/directions.rs	reach_use	function	private	2	
+sym	crates/pass-tree-schemas/src/directions.rs	reached_by	function	private	2	What a named schema reaches, in the order the walk follows: property types, the keys then the values of a map, the variants of a union.
+sym	crates/pass-tree-schemas/src/directions.rs	schema_directions	function	private	2	
+sym	crates/pass-tree-schemas/src/directions.rs	schema_directions_mut	function	private	2	
+sym	crates/pass-tree-schemas/src/directions.rs	tree_schemas_refuse_output_unknown_keys	function	pub(crate)		
+sym	crates/pass-tree-schemas/src/directions.rs	tree_schemas_write_directions	function	pub(crate)		
+sym	crates/pass-tree-schemas/src/directions.rs	within	function	pub(crate)		
+file	crates/pass-tree-schemas/src/enums.rs	The enums catalogue: values in written order, their source or local reason, code names and fallback.
+sym	crates/pass-tree-schemas/src/enums.rs	ChainStep	enum	private		Where a chain stops at one enum: its own values, none, or the enum it takes its values from.
+sym	crates/pass-tree-schemas/src/enums.rs	CodeNamesSite	struct	private		Where the code names of one enum are read.
+sym	crates/pass-tree-schemas/src/enums.rs	EnumChainMemo	struct	pub(crate)		What an enum chain already resolved: the values each enum ends on and the code names each one inherits, so each chain of a catalogue is w...
+sym	crates/pass-tree-schemas/src/enums.rs	EnumValues	enum	pub(crate)		The values of an enum: its own, or the cycle its `source.enum` chain closes.
+sym	crates/pass-tree-schemas/src/enums.rs	WrittenCodeName	struct	pub(crate)		A code name written beside the enum's values, with the pointer it is written at.
+sym	crates/pass-tree-schemas/src/enums.rs	chain_step	function	private		
+sym	crates/pass-tree-schemas/src/enums.rs	check_fallback	function	private	2	
+sym	crates/pass-tree-schemas/src/enums.rs	code_names_of	function	private	2	
+sym	crates/pass-tree-schemas/src/enums.rs	compile_enum	function	private	2	
+sym	crates/pass-tree-schemas/src/enums.rs	source_of	function	private	2	
+sym	crates/pass-tree-schemas/src/enums.rs	strings	function	private		
+sym	crates/pass-tree-schemas/src/enums.rs	tree_schemas_compile_enums	function	pub(crate)		
+sym	crates/pass-tree-schemas/src/enums.rs	tree_schemas_enum_values	function	pub(crate)		The values of the enum `name`, followed through `source.enum` with a list, never by recursion; `None` when it has none.
+sym	crates/pass-tree-schemas/src/enums.rs	tree_schemas_report_enum_without_values	function	pub(crate)		Reports why an enum named at `pointer` has no values: it is unknown, or its sources form a cycle.
+sym	crates/pass-tree-schemas/src/enums.rs	unique_values	function	private	2	
+sym	crates/pass-tree-schemas/src/enums.rs	values_of	function	private	2	
+sym	crates/pass-tree-schemas/src/enums.rs	written_code_names	function	private		ADR 0007 sections 1 and 2: a code name replaces a value's segments, a value with none is named `value<position>`, and two values with equ...
+sym	crates/pass-tree-schemas/src/enums.rs	written_text	function	private	3	
+file	crates/pass-tree-schemas/src/example_check.rs	Example values parsed against a type use with the strict input rules: unknown keys, unknown enum members and union tags, a missing requir...
+sym	crates/pass-tree-schemas/src/example_check.rs	BOUND_CHECKS	constant	private		
+sym	crates/pass-tree-schemas/src/example_check.rs	BoundCheck	struct	private		One bound of a refinement: the check its comparison must pass, and how a message names it.
+sym	crates/pass-tree-schemas/src/example_check.rs	CLOCK_LENGTH	constant	private		The length of `HH:MM:SS`.
+sym	crates/pass-tree-schemas/src/example_check.rs	DATE_LENGTH	constant	private		The length of `YYYY-MM-DD`.
+sym	crates/pass-tree-schemas/src/example_check.rs	FORMAT_CHECKS	constant	private		The checks of the formats the checker reads by text, keyed by format name.
+sym	crates/pass-tree-schemas/src/example_check.rs	FormatCheck	typedef	private		A format check over a text.
+sym	crates/pass-tree-schemas/src/example_check.rs	HOURS	constant	private		
+sym	crates/pass-tree-schemas/src/example_check.rs	MAX_FRACTION_DIGITS	constant	private		
+sym	crates/pass-tree-schemas/src/example_check.rs	MINUTES	constant	private		
+sym	crates/pass-tree-schemas/src/example_check.rs	TWO_DIGITS_LENGTH	constant	private		
+sym	crates/pass-tree-schemas/src/example_check.rs	TextReading	enum	private		A text read by its wire form: the value it stands for, or why it stands for none.
+sym	crates/pass-tree-schemas/src/example_check.rs	TreeSchemasExampleChecker	struct	pub(crate)		Checks values against type uses over the compiled schemas and enums, which it never changes.
+sym	crates/pass-tree-schemas/src/example_check.rs	TreeSchemasExampleChecker.array	method	private	3	
+sym	crates/pass-tree-schemas/src/example_check.rs	TreeSchemasExampleChecker.bounds_problem	method	private	3	
+sym	crates/pass-tree-schemas/src/example_check.rs	TreeSchemasExampleChecker.check	method	pub(crate)	3	The issues of `value` against `schema_use`, each at its pointer inside the value; empty when it fits.
+sym	crates/pass-tree-schemas/src/example_check.rs	TreeSchemasExampleChecker.check_text	method	pub(crate)		The issues of a value written as text, read by the wire form of `schema_use`.
+sym	crates/pass-tree-schemas/src/example_check.rs	TreeSchemasExampleChecker.check_use	method	private	2	
+sym	crates/pass-tree-schemas/src/example_check.rs	TreeSchemasExampleChecker.content	method	private	4	
+sym	crates/pass-tree-schemas/src/example_check.rs	TreeSchemasExampleChecker.enum_value	method	private	2	
+sym	crates/pass-tree-schemas/src/example_check.rs	TreeSchemasExampleChecker.header_union	method	private	2	A header-tagged union reads its tag outside the value, so the value fits when it fits one variant.
+sym	crates/pass-tree-schemas/src/example_check.rs	TreeSchemasExampleChecker.map	method	private	3	
+sym	crates/pass-tree-schemas/src/example_check.rs	TreeSchemasExampleChecker.new	method	pub(crate)	3	
+sym	crates/pass-tree-schemas/src/example_check.rs	TreeSchemasExampleChecker.object	method	private	2	
+sym	crates/pass-tree-schemas/src/example_check.rs	TreeSchemasExampleChecker.scalar	method	private	6	
+sym	crates/pass-tree-schemas/src/example_check.rs	TreeSchemasExampleChecker.scalar_problem	method	private	2	
+sym	crates/pass-tree-schemas/src/example_check.rs	TreeSchemasExampleChecker.schema	method	private	5	
+sym	crates/pass-tree-schemas/src/example_check.rs	TreeSchemasExampleChecker.string_problem	method	private	2	
+sym	crates/pass-tree-schemas/src/example_check.rs	TreeSchemasExampleChecker.text_value	method	private	2	
+sym	crates/pass-tree-schemas/src/example_check.rs	TreeSchemasExampleChecker.union	method	private	3	
+sym	crates/pass-tree-schemas/src/example_check.rs	UUID_GROUP_LENGTHS	constant	private		The hex digits of each hyphen-separated group of a uuid.
+sym	crates/pass-tree-schemas/src/example_check.rs	after_fraction	function	private	4	The text after an optional fraction `.d{1,9}`, or `None` when a fraction is malformed.
+sym	crates/pass-tree-schemas/src/example_check.rs	bound_of	function	private	3	
+sym	crates/pass-tree-schemas/src/example_check.rs	format_check_decimal	function	private	2	
+sym	crates/pass-tree-schemas/src/example_check.rs	format_check_int64	function	private	2	`^-?(0|[1-9][0-9]*)$` within the range of a signed 64-bit integer.
+sym	crates/pass-tree-schemas/src/example_check.rs	format_check_uuid	function	private	2	`^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$`.
+sym	crates/pass-tree-schemas/src/example_check.rs	is_canonical_integer	function	private	2	A written integer without a leading zero: `0|[1-9][0-9]*`.
+sym	crates/pass-tree-schemas/src/example_check.rs	is_date_time	function	private	2	RFC 3339 `date-time` as ADR 0003 section 8 reads it: an offset is required, a leap second refused.
+sym	crates/pass-tree-schemas/src/example_check.rs	is_nullable	function	private		Whether a use accepts JSON `null`.
+sym	crates/pass-tree-schemas/src/example_check.rs	is_number_text	function	private		`^-?(0|[1-9][0-9]*)(\.[0-9]+)?([eE][+-]?[0-9]+)?$`.
+sym	crates/pass-tree-schemas/src/example_check.rs	issue_at	function	private		
+sym	crates/pass-tree-schemas/src/example_check.rs	no_text_form	function	private		
+sym	crates/pass-tree-schemas/src/example_check.rs	parse_json_text	function	private		`JSON.parse`: the value, or the reason it refuses, in V8's words.
+sym	crates/pass-tree-schemas/src/example_check.rs	pattern_matches	function	private		`new RegExp(source, "u").test(text)`: the normalised source was accepted by the pattern parser, so a source the engine refuses is a bug.
+sym	crates/pass-tree-schemas/src/example_check.rs	quoted_source	function	private	4	`quote` of the number or text a bound is checked on.
+sym	crates/pass-tree-schemas/src/example_check.rs	string_reading	function	private		
+sym	crates/pass-tree-schemas/src/example_check.rs	strip_digits	function	private	3	What follows the leading run of ASCII digits, which holds at least one.
+sym	crates/pass-tree-schemas/src/example_check.rs	tree_schemas_check_written_examples	function	pub(crate)		Parses every example and default the run wrote against its use: each issue fails compilation at its pointer inside the value, or at the d...
+sym	crates/pass-tree-schemas/src/example_check.rs	two_digits	function	private		The value of a text of exactly two ASCII digits.
+sym	crates/pass-tree-schemas/src/example_check.rs	written_fix	function	private		
+sym	crates/pass-tree-schemas/src/example_check.rs	written_name	function	private		How a message names the written value.
+sym	crates/pass-tree-schemas/src/example_check.rs	written_rule	function	private		The rule a problem of a written value is reported under.
+file	crates/pass-tree-schemas/src/extensions.rs	Consumer extension keys: each declared under a prefix with a schema and the places it may sit, written `x-<prefix>-<key>` there.
+sym	crates/pass-tree-schemas/src/extensions.rs	PLACES	constant	private		The places an extension key may be declared for.
+sym	crates/pass-tree-schemas/src/extensions.rs	TreeSchemasExtensionHolder	struct	pub(crate)		A mapping holding written extension values, and the place of the IR element they extend.
+sym	crates/pass-tree-schemas/src/extensions.rs	TreeSchemasExtensionSite	struct	pub(crate)		Where the written values are read: the merged raw tree and the nodes of its surfaces.
+sym	crates/pass-tree-schemas/src/extensions.rs	catalogue_holders	function	private		
+sym	crates/pass-tree-schemas/src/extensions.rs	extension_place_problem	function	private	2	
+sym	crates/pass-tree-schemas/src/extensions.rs	is_place	function	private		
+sym	crates/pass-tree-schemas/src/extensions.rs	places_text	function	private		
+sym	crates/pass-tree-schemas/src/extensions.rs	tree_schemas_check_extension_values	function	pub(crate)		
+sym	crates/pass-tree-schemas/src/extensions.rs	tree_schemas_compile_extension_keys	function	pub(crate)		
+sym	crates/pass-tree-schemas/src/extensions.rs	tree_schemas_extension_slot	function	pub(crate)		The IR slot `{ <prefix>: { <key>: value } }` of the extension values a mapping writes, each copied.
+sym	crates/pass-tree-schemas/src/extensions.rs	tree_schemas_has_extensions	function	pub(crate)		Whether a mapping writes any extension key.
+sym	crates/pass-tree-schemas/src/extensions.rs	written_places	function	private	2	The written `at` entries that name a place; any other entry is left out.
+file	crates/pass-tree-schemas/src/lib.rs	The `tree.schemas` half (ADR 0006 section 2), ported from `packages/core/compiler/src/passes/tree/schemas`: the schema catalogues and the...
+sym	crates/pass-tree-schemas/src/lib.rs	RULE_IDS	constant	pub		Every rule id the half reports, read by the oracle's rule id registry.
+sym	crates/pass-tree-schemas/src/lib.rs	code_params	module	private		
+sym	crates/pass-tree-schemas/src/lib.rs	compile	module	private		
+sym	crates/pass-tree-schemas/src/lib.rs	core	module	private	2	
+sym	crates/pass-tree-schemas/src/lib.rs	decimal	module	private		
+sym	crates/pass-tree-schemas/src/lib.rs	derived	module	private		
+sym	crates/pass-tree-schemas/src/lib.rs	directions	module	private		
+sym	crates/pass-tree-schemas/src/lib.rs	enums	module	private		
+sym	crates/pass-tree-schemas/src/lib.rs	example_check	module	private		
+sym	crates/pass-tree-schemas/src/lib.rs	extensions	module	private		
+sym	crates/pass-tree-schemas/src/lib.rs	operations	module	private		
+sym	crates/pass-tree-schemas/src/lib.rs	pass	module	private		
+sym	crates/pass-tree-schemas/src/lib.rs	pattern	module	private		
+sym	crates/pass-tree-schemas/src/lib.rs	positions	module	private		
+sym	crates/pass-tree-schemas/src/lib.rs	property	module	private		
+sym	crates/pass-tree-schemas/src/lib.rs	query_wire	module	private		
+sym	crates/pass-tree-schemas/src/lib.rs	raw	module	private		
+sym	crates/pass-tree-schemas/src/lib.rs	relays	module	private		
+sym	crates/pass-tree-schemas/src/lib.rs	rule	module	private		
+sym	crates/pass-tree-schemas/src/lib.rs	run	function	pub		Runs `tree.schemas` over the draft: its catalogues, and the service that owns everything it reads (it copies from the draft and the conte...
+sym	crates/pass-tree-schemas/src/lib.rs	scalars	module	private		
+sym	crates/pass-tree-schemas/src/lib.rs	use_members	module	private		
+file	crates/pass-tree-schemas/src/operations.rs	The input schemas an operation derives: the ids input of a `batch` op (derivation `batch.read`), and the version property a body version ...
+sym	crates/pass-tree-schemas/src/operations.rs	BATCH_OP	constant	private		
+sym	crates/pass-tree-schemas/src/operations.rs	BODY_SOURCE_PREFIX	constant	private		The prefix of a body version source, `body.<property>`.
+sym	crates/pass-tree-schemas/src/operations.rs	BodyRoute	struct	private		
+sym	crates/pass-tree-schemas/src/operations.rs	INHERIT	constant	private		
+sym	crates/pass-tree-schemas/src/operations.rs	VERSIONED_OPS	constant	private		
+sym	crates/pass-tree-schemas/src/operations.rs	Version	struct	private		A versioned write: where its version is read and the item property it is compared with.
+sym	crates/pass-tree-schemas/src/operations.rs	add_version_property	function	private	2	
+sym	crates/pass-tree-schemas/src/operations.rs	batch_ids	function	private	2	
+sym	crates/pass-tree-schemas/src/operations.rs	check_version_field	function	private	2	The item of a `concurrency` owner has the property `field`, whatever the version source.
+sym	crates/pass-tree-schemas/src/operations.rs	collected_object_mut	function	private	3	The object schema a versioned input was collected under: any other kind is a bug.
+sym	crates/pass-tree-schemas/src/operations.rs	encoded	function	pub(crate)	3	An IR value as the JSON the walk of `refers_to_schema` reads.
+sym	crates/pass-tree-schemas/src/operations.rs	field_type	function	private	2	
+sym	crates/pass-tree-schemas/src/operations.rs	id_type_of	function	private	2	
+sym	crates/pass-tree-schemas/src/operations.rs	integer_count	function	private	2	`maxIds` as an IR count: a whole number in the safe range.
+sym	crates/pass-tree-schemas/src/operations.rs	item_property	function	private	2	
+sym	crates/pass-tree-schemas/src/operations.rs	refers_to_schema	function	private	4	
+sym	crates/pass-tree-schemas/src/operations.rs	refuse_non_object_input	function	private	2	
+sym	crates/pass-tree-schemas/src/operations.rs	tree_schemas_compile_batch_inputs	function	pub(crate)		Writes the ids input of each `batch` op without a declared `input`, and its use at the op entry.
+sym	crates/pass-tree-schemas/src/operations.rs	tree_schemas_compile_version_properties	function	pub(crate)		Adds the version property of a body version source to the input schema of each versioned write, after its authored properties.
+sym	crates/pass-tree-schemas/src/operations.rs	use_outside_inputs	function	private	2	
+sym	crates/pass-tree-schemas/src/operations.rs	version_of	function	private		`update` and `delete` take their resource's `concurrency`; a member route only with `concurrency: inherit`.
+sym	crates/pass-tree-schemas/src/operations.rs	versioned_ancestor	function	private	2	
+file	crates/pass-tree-schemas/src/pass.rs	The schema service every later half receives: the type uses, query wires, schemas and enums the run compiled, each answer a new copy and ...
+sym	crates/pass-tree-schemas/src/pass.rs	TreeSchemasRun	struct	pub(crate)		What the run of `tree.schemas` answers before its diagnostics move into the context's sink.
+sym	crates/pass-tree-schemas/src/pass.rs	TreeSchemasService	struct	pub(crate)		The schema service over the state of a run.
+sym	crates/pass-tree-schemas/src/pass.rs	TreeSchemasService.check_example	method	public		
+sym	crates/pass-tree-schemas/src/pass.rs	TreeSchemasService.check_text_example	method	public		
+sym	crates/pass-tree-schemas/src/pass.rs	TreeSchemasService.checker	method	private		
+sym	crates/pass-tree-schemas/src/pass.rs	TreeSchemasService.query_wire	method	public	2	
+sym	crates/pass-tree-schemas/src/pass.rs	TreeSchemasService.type_use	method	public		
+sym	crates/pass-tree-schemas/src/pass.rs	TreeSchemasServiceState	struct	pub(crate)		What the run compiled that the service answers from.
+sym	crates/pass-tree-schemas/src/pass.rs	enums_by_id	function	private	2	An enum by id; where two share one, the last is kept, as a map has it.
+sym	crates/pass-tree-schemas/src/pass.rs	schema_id	function	private		
+sym	crates/pass-tree-schemas/src/pass.rs	tree_schemas_run	function	pub(crate)		The body of `treeSchemasPass.run`: it reads the context only through a shared borrow, so the reporter and the relay copies can read it si...
+sym	crates/pass-tree-schemas/src/pass.rs	tree_schemas_service	function	pub(crate)		The service owns the state of the run: nothing else reaches it, and each answer is a copy.
+sym	crates/pass-tree-schemas/src/pass.rs	written_members	function	private	2	The catalogues the half writes into the draft, each value a copy.
+file	crates/pass-tree-schemas/src/pattern.rs	The portable regular expressions: a written pattern is parsed against the kept subset and stored with its normalised form, in ECMAScript ...
+sym	crates/pass-tree-schemas/src/pattern.rs	Atom	struct	private		
+sym	crates/pass-tree-schemas/src/pattern.rs	BACKTRACKING_FIX	constant	private		
+sym	crates/pass-tree-schemas/src/pattern.rs	CLASS_SYNTAX	constant	private		The characters a class escapes.
+sym	crates/pass-tree-schemas/src/pattern.rs	DIGITS	constant	private		
+sym	crates/pass-tree-schemas/src/pattern.rs	Fragment	struct	private		What the backtracking checks know of a parsed fragment besides its normalised text: the code points it can start and end with, the charac...
+sym	crates/pass-tree-schemas/src/pattern.rs	LINE_ENDS	constant	private		What `.` never matches: `\n`, `\r`, U+0085, U+2028 and U+2029.
+sym	crates/pass-tree-schemas/src/pattern.rs	MAX_CODE_POINT	constant	private		
+sym	crates/pass-tree-schemas/src/pattern.rs	MAX_GROUP_DEPTH	constant	private		The parser recurses once per group: deeper nesting is refused before it exhausts the stack.
+sym	crates/pass-tree-schemas/src/pattern.rs	MAX_REPEAT	constant	private		RE2 refuses a repetition count above 1000, so a portable pattern stays within it.
+sym	crates/pass-tree-schemas/src/pattern.rs	METACHARACTERS	constant	private		The characters ADR 0003 section 9 lets a pattern escape.
+sym	crates/pass-tree-schemas/src/pattern.rs	Matched	struct	private		A single-character atom: its normalised text and the code points it matches.
+sym	crates/pass-tree-schemas/src/pattern.rs	ONCE	constant	private		
+sym	crates/pass-tree-schemas/src/pattern.rs	POLYNOMIAL_FIX	constant	private		
+sym	crates/pass-tree-schemas/src/pattern.rs	PORTABLE_FIX	constant	private		
+sym	crates/pass-tree-schemas/src/pattern.rs	PatternFailure	enum	private		Why a parser step stopped: the pattern is refused (the TypeScript throw), or the half hit a bug.
+sym	crates/pass-tree-schemas/src/pattern.rs	PatternFailure.from	method	public		
+sym	crates/pass-tree-schemas/src/pattern.rs	PatternParser	struct	private		A recursive-descent parser over the code points of one pattern.
+sym	crates/pass-tree-schemas/src/pattern.rs	PatternParser.alternation	method	private	5	
+sym	crates/pass-tree-schemas/src/pattern.rs	PatternParser.atom	method	private	23	
+sym	crates/pass-tree-schemas/src/pattern.rs	PatternParser.character_class	method	private	2	
+sym	crates/pass-tree-schemas/src/pattern.rs	PatternParser.class_item	method	private	3	One class member: a code point, or `None` for a shorthand whose ranges it added to `ranges`.
+sym	crates/pass-tree-schemas/src/pattern.rs	PatternParser.count	method	private	10	
+sym	crates/pass-tree-schemas/src/pattern.rs	PatternParser.counted	method	private	2	
+sym	crates/pass-tree-schemas/src/pattern.rs	PatternParser.escape	method	private	6	
+sym	crates/pass-tree-schemas/src/pattern.rs	PatternParser.group	method	private	7	
+sym	crates/pass-tree-schemas/src/pattern.rs	PatternParser.new	method	private	10	
+sym	crates/pass-tree-schemas/src/pattern.rs	PatternParser.next	method	private	8	
+sym	crates/pass-tree-schemas/src/pattern.rs	PatternParser.no_quantifier	method	private	2	
+sym	crates/pass-tree-schemas/src/pattern.rs	PatternParser.parse	method	private		
+sym	crates/pass-tree-schemas/src/pattern.rs	PatternParser.peek	method	private	2	
+sym	crates/pass-tree-schemas/src/pattern.rs	PatternParser.quantifier	method	private	5	
+sym	crates/pass-tree-schemas/src/pattern.rs	PatternParser.sequence	method	private	4	
+sym	crates/pass-tree-schemas/src/pattern.rs	PatternParser.written_quantifier	method	private	2	
+sym	crates/pass-tree-schemas/src/pattern.rs	PatternRefusal	struct	private		What the parser throws when a pattern is refused.
+sym	crates/pass-tree-schemas/src/pattern.rs	PatternRefusal.new	method	private		
+sym	crates/pass-tree-schemas/src/pattern.rs	REPETITION_SYNTAX	constant	private		What a malformed `{` says.
+sym	crates/pass-tree-schemas/src/pattern.rs	Range	typedef	private		A range of code points, both ends included.
+sym	crates/pass-tree-schemas/src/pattern.rs	Repetition	struct	private		A quantifier as written: its normalised text and its bounds, `max` `None` when unbounded.
+sym	crates/pass-tree-schemas/src/pattern.rs	SHORTHANDS	constant	private		The shorthand classes and the ranges each stands for.
+sym	crates/pass-tree-schemas/src/pattern.rs	SPACE	constant	private		`\t \n \v \f \r` and the space: ASCII only, as ADR 0003 section 9 fixes it.
+sym	crates/pass-tree-schemas/src/pattern.rs	SYMBOL_BOUNDS	constant	private		
+sym	crates/pass-tree-schemas/src/pattern.rs	SequenceItem	struct	private		One item of a sequence: an atom and the quantifier written after it, if any.
+sym	crates/pass-tree-schemas/src/pattern.rs	SymbolBound	struct	private		The bounds a one-character quantifier stands for.
+sym	crates/pass-tree-schemas/src/pattern.rs	TreeSchemasPatternResult	enum	pub		The result of normalising a pattern: its normalised form, or why it is refused and how to fix it.
+sym	crates/pass-tree-schemas/src/pattern.rs	WORD	constant	private		
+sym	crates/pass-tree-schemas/src/pattern.rs	any_overlap	function	private		
+sym	crates/pass-tree-schemas/src/pattern.rs	any_two_overlap	function	private		
+sym	crates/pass-tree-schemas/src/pattern.rs	class_text	function	private		
+sym	crates/pass-tree-schemas/src/pattern.rs	code_point_text	function	private		A code point as text: astral and invisible ones as `\u` escapes, the characters `syntax` names escaped.
+sym	crates/pass-tree-schemas/src/pattern.rs	complement	function	private		Every code point the ranges leave out.
+sym	crates/pass-tree-schemas/src/pattern.rs	hex	function	private		Four digits at least, upper case.
+sym	crates/pass-tree-schemas/src/pattern.rs	is_invisible	function	private		
+sym	crates/pass-tree-schemas/src/pattern.rs	is_optional	function	private		
+sym	crates/pass-tree-schemas/src/pattern.rs	literal	function	private	2	
+sym	crates/pass-tree-schemas/src/pattern.rs	matching	function	private		
+sym	crates/pass-tree-schemas/src/pattern.rs	merged	function	private	2	The ranges sorted and joined where they touch or overlap.
+sym	crates/pass-tree-schemas/src/pattern.rs	overlaps	function	private	2	
+sym	crates/pass-tree-schemas/src/pattern.rs	refuse	function	private		
+sym	crates/pass-tree-schemas/src/pattern.rs	refuse_backtracking	function	private		
+sym	crates/pass-tree-schemas/src/pattern.rs	refuse_exponential_repetition	function	private		A repetition that can run more than once must not wrap a fragment that can split one text several ways: one whose trailing repetition can...
+sym	crates/pass-tree-schemas/src/pattern.rs	refuse_polynomial_backtracking	function	private		
+sym	crates/pass-tree-schemas/src/pattern.rs	runs_at_most_once	function	private		
+sym	crates/pass-tree-schemas/src/pattern.rs	shorthand_ranges	function	private		The ranges of the shorthand class named by its lower-case letter.
+sym	crates/pass-tree-schemas/src/pattern.rs	tree_schemas_escape_pattern_literal	function	pub		Escapes every character ADR 0003 section 9 lets a pattern escape, so `text` matches itself literally.
+sym	crates/pass-tree-schemas/src/pattern.rs	tree_schemas_normalize_pattern	function	pub		Parses `source` against the portable subset and answers its normalised form, or why it is refused.
+sym	crates/pass-tree-schemas/src/pattern.rs	varies	function	private		
+file	crates/pass-tree-schemas/src/positions.rs	The schema positions of the catalogues (principals, header schemas, scope and subject ids, params, rule proofs) and the route positions o...
+sym	crates/pass-tree-schemas/src/positions.rs	BOTH	constant	private		The directions of a position both read and written.
+sym	crates/pass-tree-schemas/src/positions.rs	FIELDS_MAPS	constant	private		Every fields map of a route is read from the request; an optional query field may hold a default.
+sym	crates/pass-tree-schemas/src/positions.rs	INPUT	constant	private		The directions of a position read by the server.
+sym	crates/pass-tree-schemas/src/positions.rs	OUTPUT	constant	private		The directions of a position written by the server.
+sym	crates/pass-tree-schemas/src/positions.rs	RouteFieldsMap	struct	private		One fields map of a route: its key, the role its inline schemas are named after, and the place its entries sit in.
+sym	crates/pass-tree-schemas/src/positions.rs	RouteRole	enum	private		The roles a route's schema name is derived for.
+sym	crates/pass-tree-schemas/src/positions.rs	RouteRole.naming_role	method	private		
+sym	crates/pass-tree-schemas/src/positions.rs	compile_identity	function	private	2	
+sym	crates/pass-tree-schemas/src/positions.rs	compile_right	function	private	2	
+sym	crates/pass-tree-schemas/src/positions.rs	compile_route	function	private	2	
+sym	crates/pass-tree-schemas/src/positions.rs	compile_rule	function	private	2	
+sym	crates/pass-tree-schemas/src/positions.rs	header_directions	function	private		A header declaration's schema is used as its `in` says; a version token (no `in`) is read and answered.
+sym	crates/pass-tree-schemas/src/positions.rs	is_operation_kind	function	private	2	
+sym	crates/pass-tree-schemas/src/positions.rs	naming_fault	function	private		
+sym	crates/pass-tree-schemas/src/positions.rs	params_at	function	private		The params of a right, rule or error: a fields map hoisted as `<owner>Params`.
+sym	crates/pass-tree-schemas/src/positions.rs	position_at	function	private		
+sym	crates/pass-tree-schemas/src/positions.rs	response_name	function	private		The status is read as a JavaScript number: a key that is no integer is a bug of the contract validation.
+sym	crates/pass-tree-schemas/src/positions.rs	route_fields_at	function	private		A fields map entry: an inline schema there is named as a property of the map's derived name.
+sym	crates/pass-tree-schemas/src/positions.rs	route_name	function	private		The name an inline schema at a route position is hoisted under; a position outside an operation derives none.
+sym	crates/pass-tree-schemas/src/positions.rs	tree_schemas_compile_declarations	function	pub(crate)		
+sym	crates/pass-tree-schemas/src/positions.rs	tree_schemas_compile_routes	function	pub(crate)		Compiles the route positions of the tree, an inline schema hoisted under the name its operation derives.
+file	crates/pass-tree-schemas/src/property.rs	A property the compiler writes itself (a core schema's field, a derived input's field): required or optional, never nullable, sensitive o...
+sym	crates/pass-tree-schemas/src/property.rs	TreeSchemasWrittenProperty	struct	pub(crate)		The members a compiler-written property sets itself.
+sym	crates/pass-tree-schemas/src/property.rs	tree_schemas_derived_property	function	pub(crate)		
+file	crates/pass-tree-schemas/src/query_wire.rs	The query wire form of each query or form field (ADR 0002 section 7), keyed by its position in the input schema, and of each rule proof s...
+sym	crates/pass-tree-schemas/src/query_wire.rs	Encoding	struct	private		How a query field is written on the wire, besides its kind.
+sym	crates/pass-tree-schemas/src/query_wire.rs	EncodingConvention	enum	private		The node kinds a form proof route may be.
+sym	crates/pass-tree-schemas/src/query_wire.rs	EncodingConvention.path	method	private		
+sym	crates/pass-tree-schemas/src/query_wire.rs	FIELD_MEDIA	constant	private		The `inputMedia` words whose body names each value by a field, as a query string does.
+sym	crates/pass-tree-schemas/src/query_wire.rs	LISTS	constant	private		The `query.lists` conventions and the encoding each gives.
+sym	crates/pass-tree-schemas/src/query_wire.rs	OBJECTS	constant	private		The `query.objects` conventions and the encoding each gives.
+sym	crates/pass-tree-schemas/src/query_wire.rs	SINGLE	constant	private		The encoding of a single value.
+sym	crates/pass-tree-schemas/src/query_wire.rs	SingleKind	enum	private		The single kinds a list holds or a field is: a query wire kind but `list` and `object`.
+sym	crates/pass-tree-schemas/src/query_wire.rs	SingleKind.wire_kind	method	private		
+sym	crates/pass-tree-schemas/src/query_wire.rs	encoding_of	function	private		
+sym	crates/pass-tree-schemas/src/query_wire.rs	is_list_of_singles	function	private		
+sym	crates/pass-tree-schemas/src/query_wire.rs	is_map	function	private	2	
+sym	crates/pass-tree-schemas/src/query_wire.rs	record_wire	function	private	3	
+sym	crates/pass-tree-schemas/src/query_wire.rs	refuse_map_field	function	private	2	
+sym	crates/pass-tree-schemas/src/query_wire.rs	refuse_map_form_proof	function	private	2	
+sym	crates/pass-tree-schemas/src/query_wire.rs	shown_convention_value	function	private	2	`String(value)` of a convention value.
+sym	crates/pass-tree-schemas/src/query_wire.rs	single_kind	function	private		
+sym	crates/pass-tree-schemas/src/query_wire.rs	tree_schemas_form_proof_routes	function	pub(crate)		The route each form proof schema belongs to, written at the use or through a `requirements` entry (ADR 0002 section 9).
+sym	crates/pass-tree-schemas/src/query_wire.rs	tree_schemas_query_wires	function	pub(crate)		
+sym	crates/pass-tree-schemas/src/query_wire.rs	wire_of	function	private	2	The wire of a use: a single, a list of singles, or an object whose properties all are either.
+sym	crates/pass-tree-schemas/src/query_wire.rs	wire_with	function	private	4	
+file	crates/pass-tree-schemas/src/raw.rs	What the `tree.schemas` modules share: the raw values they read, JSON Pointers, origins and the diagnostics they report (rules `seampact/...
+sym	crates/pass-tree-schemas/src/raw.rs	TreeSchemasProblem	struct	pub(crate)		A located problem of the half's run, its other locations by pointer.
+sym	crates/pass-tree-schemas/src/raw.rs	TreeSchemasRelated	struct	pub(crate)	2	Another location a problem points at.
+sym	crates/pass-tree-schemas/src/raw.rs	TreeSchemasReporter	struct	pub(crate)		Origins and diagnostics at pointers of the merged raw tree.
+sym	crates/pass-tree-schemas/src/raw.rs	TreeSchemasReporter.error	method	pub(crate)	2	Reports an error at the problem's pointer.
+sym	crates/pass-tree-schemas/src/raw.rs	TreeSchemasReporter.into_reported	method	pub(crate)		The diagnostics reported so far, in report order.
+sym	crates/pass-tree-schemas/src/raw.rs	TreeSchemasReporter.located	method	private	4	
+sym	crates/pass-tree-schemas/src/raw.rs	TreeSchemasReporter.new	method	pub(crate)	2	
+sym	crates/pass-tree-schemas/src/raw.rs	TreeSchemasReporter.origin	method	pub(crate)	2	The origin of a node the half read; a pointer naming nothing is a bug of the half.
+sym	crates/pass-tree-schemas/src/raw.rs	TreeSchemasReporter.resolves	method	pub(crate)		Whether the merged raw tree holds a node at `pointer`.
+sym	crates/pass-tree-schemas/src/raw.rs	escape_segment	function	private		
+sym	crates/pass-tree-schemas/src/raw.rs	tree_schemas_entries	function	pub(crate)		The own entries of a raw mapping, in written order; none when `value` is no mapping.
+sym	crates/pass-tree-schemas/src/raw.rs	tree_schemas_is_object	function	pub(crate)		Whether a raw value is a mapping.
+sym	crates/pass-tree-schemas/src/raw.rs	tree_schemas_member	function	pub(crate)		The own member `key` of a raw mapping; `None` when absent or when `value` is no mapping.
+sym	crates/pass-tree-schemas/src/raw.rs	tree_schemas_pointer	function	pub(crate)		The pointer below `base` through `segments` (RFC 6901).
+sym	crates/pass-tree-schemas/src/raw.rs	tree_schemas_source_property	function	pub(crate)		The property of a written source `<prefix><property>`: the text after the prefix when it is not empty and holds no line terminator, as th...
+file	crates/pass-tree-schemas/src/relays.rs	Relay-copied declarations: the schemas, enums and named formats a relay route's copied shape uses join this api, each keeping its origin ...
+sym	crates/pass-tree-schemas/src/relays.rs	CatalogueName	enum	private		Each catalogue a copy is read from.
+sym	crates/pass-tree-schemas/src/relays.rs	CatalogueName.kind	method	private	3	
+sym	crates/pass-tree-schemas/src/relays.rs	CatalogueName.member	method	private	2	The member of the IR holding the catalogue.
+sym	crates/pass-tree-schemas/src/relays.rs	CopySite	struct	private		
+sym	crates/pass-tree-schemas/src/relays.rs	CopySource	enum	private		The api a relay copies from: a workspace api that ran, or an import.
+sym	crates/pass-tree-schemas/src/relays.rs	CopySource.enums	method	private	5	
+sym	crates/pass-tree-schemas/src/relays.rs	CopySource.extension_keys	method	private	3	
+sym	crates/pass-tree-schemas/src/relays.rs	CopySource.scalars	method	private	3	
+sym	crates/pass-tree-schemas/src/relays.rs	CopySource.schemas	method	private	5	
+sym	crates/pass-tree-schemas/src/relays.rs	Declaration	enum	private		A declaration a relay copies.
+sym	crates/pass-tree-schemas/src/relays.rs	Declaration.decoded_like	method	private		The declaration of the same kind that `value` encodes.
+sym	crates/pass-tree-schemas/src/relays.rs	Declaration.encoded	method	private	2	The declaration as the JSON the comparison and the origin stamping read.
+sym	crates/pass-tree-schemas/src/relays.rs	Declaration.id	method	private		
+sym	crates/pass-tree-schemas/src/relays.rs	Declaration.origin_pointer	method	private		
+sym	crates/pass-tree-schemas/src/relays.rs	DeclarationKind	enum	private		How a kind of declaration is named in messages.
+sym	crates/pass-tree-schemas/src/relays.rs	DeclarationKind.text	method	private		
+sym	crates/pass-tree-schemas/src/relays.rs	ERROR_STATUS	constant	private		The first status of an error response: the copied shape holds the success responses only.
+sym	crates/pass-tree-schemas/src/relays.rs	FirstCopy	struct	private		The first copy of a declaration, with the route that made it.
+sym	crates/pass-tree-schemas/src/relays.rs	IGNORED_MEMBERS	constant	private		The members a comparison of two copies of one declaration leaves out.
+sym	crates/pass-tree-schemas/src/relays.rs	OperationMembers	struct	private		The members of a relayed operation a copied shape is read from.
+sym	crates/pass-tree-schemas/src/relays.rs	OperationMembers.from	method	public	6	
+sym	crates/pass-tree-schemas/src/relays.rs	ReadDeclaration	typedef	private		A declaration read from a catalogue: it is closed, or the unknowns it holds.
+sym	crates/pass-tree-schemas/src/relays.rs	RelayCopier	struct	private		Copies the declarations the relay routes of one api use.
+sym	crates/pass-tree-schemas/src/relays.rs	RelayCopier.compare_first	method	private	2	
+sym	crates/pass-tree-schemas/src/relays.rs	RelayCopier.compare_local	method	private	2	
+sym	crates/pass-tree-schemas/src/relays.rs	RelayCopier.copied	method	private	21	
+sym	crates/pass-tree-schemas/src/relays.rs	RelayCopier.copy_of	method	private	5	A copy of a declaration of the public api, once per name and api; `None` once seen, or when it holds what this IR revision does not know ...
+sym	crates/pass-tree-schemas/src/relays.rs	RelayCopier.copy_route	method	private		
+sym	crates/pass-tree-schemas/src/relays.rs	RelayCopier.enum_of	method	private	2	
+sym	crates/pass-tree-schemas/src/relays.rs	RelayCopier.extension_key	method	private	2	
+sym	crates/pass-tree-schemas/src/relays.rs	RelayCopier.join	method	private	6	A declaration this api lacks is copied once; a later copy of that id from another api is compared with it.
+sym	crates/pass-tree-schemas/src/relays.rs	RelayCopier.new	method	private	9	
+sym	crates/pass-tree-schemas/src/relays.rs	RelayCopier.reach	method	private	2	
+sym	crates/pass-tree-schemas/src/relays.rs	RelayCopier.report_unknowns	method	private	2	
+sym	crates/pass-tree-schemas/src/relays.rs	RelayCopier.scalar	method	private	3	
+sym	crates/pass-tree-schemas/src/relays.rs	RelayCopier.schema	method	private	13	
+sym	crates/pass-tree-schemas/src/relays.rs	RelayedOperation	enum	private		The operation members a relay route's copied shape is read from, in the source it comes from.
+sym	crates/pass-tree-schemas/src/relays.rs	TreeSchemasLocalDeclarations	struct	pub(crate)		This api's declarations a copy is compared with, by id.
+sym	crates/pass-tree-schemas/src/relays.rs	TreeSchemasRelayCopies	struct	pub(crate)		What the relay routes of the api copy: the declarations this api lacks, and every copied use.
+sym	crates/pass-tree-schemas/src/relays.rs	TreeSchemasRelayUse	struct	pub(crate)		A use of a relay route's copied shape, in the direction its position is read or written.
+sym	crates/pass-tree-schemas/src/relays.rs	WRITTEN_VALUE_MEMBERS	constant	private		The members holding values the contract wrote: compared whole, since an `origin` key there is data.
+sym	crates/pass-tree-schemas/src/relays.rs	compared_member	function	private	2	A `derivedFrom.from` origin is compared without the api a copy marked on it, as an `origin` is not compared.
+sym	crates/pass-tree-schemas/src/relays.rs	content_of	function	private		What two declarations of one name must agree on: everything but the directions, which each api takes from its own uses, and the origins, ...
+sym	crates/pass-tree-schemas/src/relays.rs	decode_failure	function	private	6	
+sym	crates/pass-tree-schemas/src/relays.rs	extension_key_ids	function	private		The extension key ids a copied schema's values use: its own and its properties'.
+sym	crates/pass-tree-schemas/src/relays.rs	is_copied_origin	function	private		A copied declaration passed the IR's closed check, so an `origin` or `derivedFrom.from` member there is an origin.
+sym	crates/pass-tree-schemas/src/relays.rs	mismatched	function	private		The declaration of a catalogue that a copy was asked for, which is of another kind: a bug.
+sym	crates/pass-tree-schemas/src/relays.rs	operation_uses	function	private		A member the public api's tree.nodes has not written holds no use to copy.
+sym	crates/pass-tree-schemas/src/relays.rs	public_operation	function	private		The operation a relay target names, in the api that ran or the import, with where it comes from.
+sym	crates/pass-tree-schemas/src/relays.rs	read_declaration	function	private		`declared` as a copy: an imported one passes the IR's closed check at its place in the document, a workspace api's own draft holds only w...
+sym	crates/pass-tree-schemas/src/relays.rs	tree_schemas_copy_relay_declarations	function	pub(crate)		Copies the declarations every relay route of the tree uses and answers them with the copied uses.
+sym	crates/pass-tree-schemas/src/relays.rs	with_api_origin	function	private		
+sym	crates/pass-tree-schemas/src/relays.rs	with_api_origins	function	private		Every origin of a copied declaration keeps its pointer and layer and names the public api: each `origin` and each origin of a `derivedFro...
+sym	crates/pass-tree-schemas/src/relays.rs	with_api_origins_of_members	function	private	2	
+sym	crates/pass-tree-schemas/src/relays.rs	without_ignored	function	private		
+sym	crates/pass-tree-schemas/src/relays.rs	without_origin_api	function	private	2	
+file	crates/pass-tree-schemas/src/rule.rs	The rules this half reports, each `seampact/tree/<rule>`.
+sym	crates/pass-tree-schemas/src/rule.rs	TreeSchemasRule	enum	pub(crate)		A rule of `tree.schemas`.
+sym	crates/pass-tree-schemas/src/rule.rs	TreeSchemasRule.rule_id	method	pub(crate)		The full rule id.
+file	crates/pass-tree-schemas/src/scalars.rs	Scalars, formats and refinements: the portable formats, the named formats of the `scalars` catalogue, and refinements with numeric bounds...
+sym	crates/pass-tree-schemas/src/scalars.rs	BOUNDS	constant	private		
+sym	crates/pass-tree-schemas/src/scalars.rs	Bound	struct	private		A written bound: the refinement key and its decimal literal.
+sym	crates/pass-tree-schemas/src/scalars.rs	DECIMAL	constant	private		
+sym	crates/pass-tree-schemas/src/scalars.rs	ExponentForm	struct	private		The parts of a number written with a negative exponent: `^(-?)([0-9])(?:\.([0-9]+))?e-([0-9]+)$`.
+sym	crates/pass-tree-schemas/src/scalars.rs	LENGTHS	constant	private		
+sym	crates/pass-tree-schemas/src/scalars.rs	LOWER_BOUNDS	constant	private		
+sym	crates/pass-tree-schemas/src/scalars.rs	MAX_FRACTION_DIGITS	constant	private		A double holds 15 to 17 significant digits: a fraction whose shortest form takes 17 was written with digits the loaded number may no long...
+sym	crates/pass-tree-schemas/src/scalars.rs	MAX_SAFE_INTEGER	constant	pub(crate)		The largest magnitude `Number.isSafeInteger` accepts, 2^53 - 1.
+sym	crates/pass-tree-schemas/src/scalars.rs	PASSWORD	constant	private		What `sensitive` emits; never written as a format or a named format.
+sym	crates/pass-tree-schemas/src/scalars.rs	PORTABLE_FORMATS	constant	private		The portable formats, each with the type it is written beside.
+sym	crates/pass-tree-schemas/src/scalars.rs	RefinementTarget	struct	private		
+sym	crates/pass-tree-schemas/src/scalars.rs	TreeSchemasScalars	struct	pub(crate)		The scalar uses of the api: plain scalars, portable formats and the named formats of `scalars`.
+sym	crates/pass-tree-schemas/src/scalars.rs	TreeSchemasScalars.all	method	pub(crate)	2	Every named format of the `scalars` catalogue, in written order; a refused one is left out.
+sym	crates/pass-tree-schemas/src/scalars.rs	TreeSchemasScalars.bound	method	private	13	
+sym	crates/pass-tree-schemas/src/scalars.rs	TreeSchemasScalars.check_format_beside_type	method	private	2	
+sym	crates/pass-tree-schemas/src/scalars.rs	TreeSchemasScalars.check_ranges	method	private	4	
+sym	crates/pass-tree-schemas/src/scalars.rs	TreeSchemasScalars.compile_declaration	method	private	2	
+sym	crates/pass-tree-schemas/src/scalars.rs	TreeSchemasScalars.declaration	method	private	2	
+sym	crates/pass-tree-schemas/src/scalars.rs	TreeSchemasScalars.named_format_use	method	private	2	
+sym	crates/pass-tree-schemas/src/scalars.rs	TreeSchemasScalars.new	method	pub(crate)	6	
+sym	crates/pass-tree-schemas/src/scalars.rs	TreeSchemasScalars.password_format	method	private	3	
+sym	crates/pass-tree-schemas/src/scalars.rs	TreeSchemasScalars.pattern	method	private	8	
+sym	crates/pass-tree-schemas/src/scalars.rs	TreeSchemasScalars.refinements	method	private	45	
+sym	crates/pass-tree-schemas/src/scalars.rs	TreeSchemasScalars.unknown_format	method	private	3	
+sym	crates/pass-tree-schemas/src/scalars.rs	TreeSchemasScalars.use_of	method	pub(crate)		
+sym	crates/pass-tree-schemas/src/scalars.rs	UPPER_BOUNDS	constant	private		
+sym	crates/pass-tree-schemas/src/scalars.rs	bound_number	function	private		The text of a bound as the JavaScript number it reads as; NaN for text that is none.
+sym	crates/pass-tree-schemas/src/scalars.rs	empty_between	function	private	2	
+sym	crates/pass-tree-schemas/src/scalars.rs	empty_ranges	function	private		The bounds no value fits between: a lower bound above an upper one, equal to it with either exclusive, or, for an integer, no integer lef...
+sym	crates/pass-tree-schemas/src/scalars.rs	empty_refinements	function	private		
+sym	crates/pass-tree-schemas/src/scalars.rs	exponent_form	function	private		
+sym	crates/pass-tree-schemas/src/scalars.rs	highest_integer	function	private	2	
+sym	crates/pass-tree-schemas/src/scalars.rs	is_digits	function	private		
+sym	crates/pass-tree-schemas/src/scalars.rs	lowest_integer	function	private	2	
+sym	crates/pass-tree-schemas/src/scalars.rs	merged_refinements	function	private		`{ ...declared, ...own }`: a refinement of `own` wins.
+sym	crates/pass-tree-schemas/src/scalars.rs	portable_type_of	function	private		
+sym	crates/pass-tree-schemas/src/scalars.rs	refinement_bound	function	private		
+sym	crates/pass-tree-schemas/src/scalars.rs	refinement_keys	function	private		The refinements set, in the order the half writes them.
+sym	crates/pass-tree-schemas/src/scalars.rs	refuse_misplaced	function	private		Reports a refinement written where its type does not take it.
+sym	crates/pass-tree-schemas/src/scalars.rs	set_refinement_bound	function	private		
+sym	crates/pass-tree-schemas/src/scalars.rs	significant_digits	function	private	2	
+sym	crates/pass-tree-schemas/src/scalars.rs	tree_schemas_decimal_literal	function	private		A number as the decimal literal string of its loaded value: `None` for an integer beyond the safe range or a fraction whose shortest form...
+sym	crates/pass-tree-schemas/src/scalars.rs	tree_schemas_docs	function	pub(crate)		The docs of a schema: its `title` as the summary, and its `description`.
+sym	crates/pass-tree-schemas/src/scalars.rs	tree_schemas_mapping_docs	function	pub(crate)	3	The docs of a schema mapping.
+sym	crates/pass-tree-schemas/src/scalars.rs	without_exponent	function	private	2	A fraction's shortest form as plain digits: JavaScript writes one below 1e-6 with an exponent (`1e-7`).
+sym	crates/pass-tree-schemas/src/scalars.rs	written_count	function	pub(crate)		A written length: validate guarantees a non-negative integer.
+file	crates/pass-tree-schemas/src/tests.rs	Unit tests of the ported bricks the fixtures do not pin: JavaScript key order, pointer escaping, the reporter over a fake context, and th...
+sym	crates/pass-tree-schemas/src/tests.rs	CHAIN_BUDGET	constant	private		
+sym	crates/pass-tree-schemas/src/tests.rs	CHAIN_LINKS	constant	private		
+sym	crates/pass-tree-schemas/src/tests.rs	COMPILE_CHAIN_BUDGET	constant	private		A compile of 100,000 links takes about a second alone and several under a loaded run; a walk that repeats per link takes far longer.
+sym	crates/pass-tree-schemas/src/tests.rs	SMALL_STACK_BYTES	constant	private		
+sym	crates/pass-tree-schemas/src/tests.rs	compiled_catalogue	function	private		What compiling the catalogue of `text` gave: the schemas, the uses at each declaration and the reported messages.
+sym	crates/pass-tree-schemas/src/tests.rs	on_small_stack	function	private		Runs `work` on a thread with a 2 MiB stack, as a host thread may have, and returns its answer.
+sym	crates/pass-tree-schemas/src/tests.rs	parsed	function	private		
+file	crates/pass-tree-schemas/src/use_members.rs	The members every kind of type use holds (`nullable`, `docs`, `examples`), read and written without a match on the kind at each call.
+sym	crates/pass-tree-schemas/src/use_members.rs	UseMembers	struct	pub(crate)		The members shared by every type use the IR knows, borrowed for writing.
+sym	crates/pass-tree-schemas/src/use_members.rs	use_members	function	pub(crate)		The shared members of a type use.

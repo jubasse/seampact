@@ -1,0 +1,236 @@
+dir	php/laravel/runtime		
+file	php/laravel/runtime/AccessMiddleware.php	
+sym	php/laravel/runtime/AccessMiddleware.php	AccessMiddleware	class	public		The api's route middleware, placed before `SubstituteBindings`: it checks that the route Laravel chose carries the operation the raw path...
+sym	php/laravel/runtime/AccessMiddleware.php	AccessMiddleware.__construct	method	public		
+sym	php/laravel/runtime/AccessMiddleware.php	AccessMiddleware.contractClass	method	protected		The generated contract class of the api.
+sym	php/laravel/runtime/AccessMiddleware.php	AccessMiddleware.handle	method	public		
+file	php/laravel/runtime/BlankStrings.php	
+file	php/laravel/runtime/BootCheck.php	
+sym	php/laravel/runtime/BootCheck.php	BootCheck	class	public		The api's boot check (ADR 0023 "The boot check"): every problem listed at once, with the operation, the name and the fix, then thrown, so...
+sym	php/laravel/runtime/BootCheck.php	BootCheck.__construct	method	private		
+sym	php/laravel/runtime/BootCheck.php	BootCheck.exceptionHandler	method	private	2	
+sym	php/laravel/runtime/BootCheck.php	BootCheck.hooks	method	private	4	
+sym	php/laravel/runtime/BootCheck.php	BootCheck.idempotencyStoreFix	method	private	2	
+sym	php/laravel/runtime/BootCheck.php	BootCheck.inputRules	method	private	2	
+sym	php/laravel/runtime/BootCheck.php	BootCheck.isAllowListed	method	private	2	Entries of `frameworkRoutes` take the route when their path patterns match the route's URI (`*` one segment, `**` any number or a catch-a...
+sym	php/laravel/runtime/BootCheck.php	BootCheck.isLaravelsOwn	method	private	2	
+sym	php/laravel/runtime/BootCheck.php	BootCheck.isOtherApisRoute	method	private	2	A generated route of another api of the app: its name is in the route table that api's provider registered.
+sym	php/laravel/runtime/BootCheck.php	BootCheck.methods	method	private	3	
+sym	php/laravel/runtime/BootCheck.php	BootCheck.middleware	method	private	3	
+sym	php/laravel/runtime/BootCheck.php	BootCheck.platform	method	private	2	
+sym	php/laravel/runtime/BootCheck.php	BootCheck.publicOrigin	method	private	2	
+sym	php/laravel/runtime/BootCheck.php	BootCheck.routes	method	private	3	
+sym	php/laravel/runtime/BootCheck.php	BootCheck.run	method	public		
+sym	php/laravel/runtime/BootCheck.php	BootCheck.scopedUri	method	private	2	The route's URI as the scope of the check reads it: a placeholder whose `where` pattern takes a `/` (the `->where('any', '.*')` of a fall...
+sym	php/laravel/runtime/BootCheck.php	BootCheck.wherePatternOf	method	private	3	
+file	php/laravel/runtime/BootCheckFailedException.php	
+sym	php/laravel/runtime/BootCheckFailedException.php	BootCheckFailedException	class	public		The api's boot check found problems; its message lists each one with its fix.
+file	php/laravel/runtime/BoundaryMark.php	
+sym	php/laravel/runtime/BoundaryMark.php	BoundaryMark	class	public		The mark the access middleware puts on a request once steps 2 to 5 admitted it: the operation id, in a request attribute named after the ...
+sym	php/laravel/runtime/BoundaryMark.php	BoundaryMark.__construct	method	private		
+sym	php/laravel/runtime/BoundaryMark.php	BoundaryMark.assertMarked	method	public		
+sym	php/laravel/runtime/BoundaryMark.php	BoundaryMark.attributeName	method	public		
+file	php/laravel/runtime/BoundaryMiddleware.php	
+sym	php/laravel/runtime/BoundaryMiddleware.php	BoundaryMiddleware	class	public		The api's global middleware, prepended before every other one: step 1 (the raw-path match, the query, the media type, the bounded body re...
+sym	php/laravel/runtime/BoundaryMiddleware.php	BoundaryMiddleware.__construct	method	public		
+sym	php/laravel/runtime/BoundaryMiddleware.php	BoundaryMiddleware.answered	method	private	2	
+sym	php/laravel/runtime/BoundaryMiddleware.php	BoundaryMiddleware.checked	method	private	2	
+sym	php/laravel/runtime/BoundaryMiddleware.php	BoundaryMiddleware.contractClass	method	protected		The generated contract class of the api.
+sym	php/laravel/runtime/BoundaryMiddleware.php	BoundaryMiddleware.handle	method	public		
+sym	php/laravel/runtime/BoundaryMiddleware.php	BoundaryMiddleware.hooks	method	private	9	
+sym	php/laravel/runtime/BoundaryMiddleware.php	BoundaryMiddleware.isFirst	method	private	2	Checked on the first request of each booted application, which under php-fpm is every request.
+sym	php/laravel/runtime/BoundaryMiddleware.php	BoundaryMiddleware.passed	method	private	5	
+sym	php/laravel/runtime/BoundaryMiddleware.php	BoundaryMiddleware.routedElsewhere	method	private	2	Once routing ran, a route other than this operation's contract route answers the raw path's 404.
+sym	php/laravel/runtime/BoundaryMiddleware.php	BoundaryMiddleware.served	method	private	2	Every reply on a contract or base path, prepared here since the boundary writes some outside the router.
+sym	php/laravel/runtime/BoundaryMiddleware.php	BoundaryMiddleware.setting	method	private	6	An operation's setting: `config('seampact.<api>.operations.<id>.<name>')`, then the api's, then the default.
+sym	php/laravel/runtime/BoundaryMiddleware.php	BoundaryMiddleware.text	method	private	3	
+sym	php/laravel/runtime/BoundaryMiddleware.php	BoundaryMiddleware.unmapped	method	private	4	An exception no role or status maps and no contract reply rendered: the api's 500 in every `responses` mode, so Laravel's error page and ...
+file	php/laravel/runtime/ContractExceptionHandling.php	
+sym	php/laravel/runtime/ContractExceptionHandling.php	ContractExceptionHandling	class	public		What the api asks of Laravel's exception handler: a contract refusal and a replayed reply are answers, never reported, and an `Authentica...
+sym	php/laravel/runtime/ContractExceptionHandling.php	ContractExceptionHandling.__construct	method	private		
+sym	php/laravel/runtime/ContractExceptionHandling.php	ContractExceptionHandling.register	method	public		
+file	php/laravel/runtime/ContractIssue.php	
+sym	php/laravel/runtime/ContractIssue.php	ContractIssue	class	public		One contract issue a generated rule found: the request part, the JSON Pointer inside it and the contract rule.
+sym	php/laravel/runtime/ContractIssue.php	ContractIssue.__construct	method	public		
+file	php/laravel/runtime/ContractRule.php	
+sym	php/laravel/runtime/ContractRule.php	ContractRule	class	public		The base of the generated rule objects: each reads its value in the input tree, never in Laravel's validation data, and is implicit, so L...
+sym	php/laravel/runtime/ContractRule.php	ContractRule.__construct	method	public		
+sym	php/laravel/runtime/ContractRule.php	ContractRule.failWith	method	protected		Records the issue in the input tree and fails the attribute in Laravel's validator.
+sym	php/laravel/runtime/ContractRule.php	ContractRule.presentValue	method	protected		The value at `$attribute`, or null when it is absent, null or not reachable: the type rule judges those.
+file	php/laravel/runtime/ContractServiceProvider.php	
+sym	php/laravel/runtime/ContractServiceProvider.php	ContractServiceProvider	class	public		The base of an api's generated service provider: it merges the api's generated settings file, whose `env()` variables apply before it is ...
+sym	php/laravel/runtime/ContractServiceProvider.php	ContractServiceProvider.accessClass	method	protected		
+sym	php/laravel/runtime/ContractServiceProvider.php	ContractServiceProvider.boot	method	public	3	
+sym	php/laravel/runtime/ContractServiceProvider.php	ContractServiceProvider.bootCheck	method	protected		
+sym	php/laravel/runtime/ContractServiceProvider.php	ContractServiceProvider.bootCheckRuns	method	private	2	An HTTP boot without a route cache, and `route:cache` and `optimize`, which boot a fresh application.
+sym	php/laravel/runtime/ContractServiceProvider.php	ContractServiceProvider.boundaries	method	private	6	
+sym	php/laravel/runtime/ContractServiceProvider.php	ContractServiceProvider.boundaryClass	method	protected		
+sym	php/laravel/runtime/ContractServiceProvider.php	ContractServiceProvider.claimsPathsOf	method	private	2	Whether an earlier api's boundary answers its catch-all 404 under one of `$basePaths`.
+sym	php/laravel/runtime/ContractServiceProvider.php	ContractServiceProvider.contract	method	private	4	The version check steps aside while the generate command runs, read from the command line at each boot.
+sym	php/laravel/runtime/ContractServiceProvider.php	ContractServiceProvider.contractClass	method	protected		
+sym	php/laravel/runtime/ContractServiceProvider.php	ContractServiceProvider.generateCommandRuns	method	private	2	
+sym	php/laravel/runtime/ContractServiceProvider.php	ContractServiceProvider.leadsGlobalStack	method	public		Whether `$boundaryClass` leads the global middleware stack: only the boundaries of the app's other apis may come before it, and none whos...
+sym	php/laravel/runtime/ContractServiceProvider.php	ContractServiceProvider.publishedConfig	method	protected		The path of the api's generated settings file, which `vendor:publish` copies into the app's config.
+sym	php/laravel/runtime/ContractServiceProvider.php	ContractServiceProvider.register	method	public		
+sym	php/laravel/runtime/ContractServiceProvider.php	ContractServiceProvider.routeTableKey	method	public	3	The container key of the api's generated route table class.
+sym	php/laravel/runtime/ContractServiceProvider.php	ContractServiceProvider.runningConsoleCommand	method	private	2	
+file	php/laravel/runtime/EnumRule.php	
+sym	php/laravel/runtime/EnumRule.php	EnumRule	class	public		A string member holds one of its listed values, compared exactly (Laravel's `in` compares loosely).
+sym	php/laravel/runtime/EnumRule.php	EnumRule.__construct	method	public		
+sym	php/laravel/runtime/EnumRule.php	EnumRule.validate	method	public		
+file	php/laravel/runtime/ExceptionRoles.php	
+sym	php/laravel/runtime/ExceptionRoles.php	ExceptionRoles	class	public		The role of a native layer's refusal, read from the exception Laravel's pipeline set on the reply it rendered (`$response->exception`): a...
+sym	php/laravel/runtime/ExceptionRoles.php	ExceptionRoles.__construct	method	private		
+sym	php/laravel/runtime/ExceptionRoles.php	ExceptionRoles.deniedStatusRoleOf	method	private	2	An authorization denial given a status (`Response::denyAsNotFound()`, `withStatus(401)`) takes the role of that status when it has one.
+sym	php/laravel/runtime/ExceptionRoles.php	ExceptionRoles.isNativeRefusal	method	public		Whether the boundary maps `$exception` to a contract code: a mapped class or any HTTP exception.
+sym	php/laravel/runtime/ExceptionRoles.php	ExceptionRoles.roleIn	method	public		The role of `$exception` on one operation: an authorization denial given a status the operation has no answer for (`denyAsNotFound()` wit...
+sym	php/laravel/runtime/ExceptionRoles.php	ExceptionRoles.roleOf	method	public		
+file	php/laravel/runtime/FormSteps.php	
+sym	php/laravel/runtime/FormSteps.php	FormSteps	class	public		The FormRequest's side of the check order: a failed validation becomes the operation's `schemaInvalid` 400 with every issue, the generate...
+sym	php/laravel/runtime/FormSteps.php	FormSteps.__construct	method	private		
+sym	php/laravel/runtime/FormSteps.php	FormSteps.cursorIssues	method	private	3	The issue of a request sending both cursors of a Stripe-style pair, which no Laravel rule sees: listed with the failed rules' issues, or ...
+sym	php/laravel/runtime/FormSteps.php	FormSteps.failed	method	public	2	
+sym	php/laravel/runtime/FormSteps.php	FormSteps.issueAt	method	private	2	
+sym	php/laravel/runtime/FormSteps.php	FormSteps.nativeRule	method	private	2	
+sym	php/laravel/runtime/FormSteps.php	FormSteps.passed	method	public	2	Step 7, the typed input of the operation with a paged list's limit filled in, then the idempotency claim: a replayed reply is thrown, so ...
+sym	php/laravel/runtime/FormSteps.php	FormSteps.queryOf	method	private	3	
+sym	php/laravel/runtime/FormSteps.php	FormSteps.rendered	method	public	2	The issues a 400 answers: listed by part, without repeats, capped.
+sym	php/laravel/runtime/FormSteps.php	FormSteps.unique	method	private	2	
+file	php/laravel/runtime/FormatRule.php	
+sym	php/laravel/runtime/FormatRule.php	FormatRule	class	public		A string member's portable format: `date-time` (RFC 3339, with its offset), which Laravel has no rule for, and `uuid`.
+sym	php/laravel/runtime/FormatRule.php	FormatRule.__construct	method	public		
+sym	php/laravel/runtime/FormatRule.php	FormatRule.isDateTime	method	private	2	
+sym	php/laravel/runtime/FormatRule.php	FormatRule.matches	method	private	2	
+sym	php/laravel/runtime/FormatRule.php	FormatRule.validate	method	public		
+file	php/laravel/runtime/GateDecider.php	
+sym	php/laravel/runtime/GateDecider.php	GateDecider	class	public		An opt-in decider that asks Laravel's Gate, so the app answers its rights and rules with Policies and `Gate::define()`: the ability is th...
+sym	php/laravel/runtime/GateDecider.php	GateDecider.__construct	method	public		
+sym	php/laravel/runtime/GateDecider.php	GateDecider.abilityArguments	method	private	2	
+sym	php/laravel/runtime/GateDecider.php	GateDecider.decide	method	public		
+sym	php/laravel/runtime/GateDecider.php	GateDecider.names	method	public	2	
+sym	php/laravel/runtime/GateDecider.php	GateDecider.scopeOf	method	private	2	
+file	php/laravel/runtime/GuestRedirects.php	
+sym	php/laravel/runtime/GuestRedirects.php	GuestRedirects	class	public		The guest redirect of Laravel's `auth` and `auth.session` middleware, skipped on a contract request: Laravel registers `fn () => route('l...
+sym	php/laravel/runtime/GuestRedirects.php	GuestRedirects.__construct	method	private		
+sym	php/laravel/runtime/GuestRedirects.php	GuestRedirects.callbackOf	method	private	2	
+sym	php/laravel/runtime/GuestRedirects.php	GuestRedirects.isContractRequest	method	private	2	
+sym	php/laravel/runtime/GuestRedirects.php	GuestRedirects.skipOnContractRequests	method	public		
+sym	php/laravel/runtime/GuestRedirects.php	GuestRedirects.wrap	method	private	2	A callback the app installs after this one is wrapped in turn, so in a long-lived process the chain could grow by one closure per request...
+file	php/laravel/runtime/HandlerTestRequest.php	
+sym	php/laravel/runtime/HandlerTestRequest.php	HandlerTestRequest	class	public		The FormRequest a generated `forTest()` builds, for a unit test that calls a handler directly: it holds the boundary state of an admitted...
+sym	php/laravel/runtime/HandlerTestRequest.php	HandlerTestRequest.__construct	method	private		
+sym	php/laravel/runtime/HandlerTestRequest.php	HandlerTestRequest.admitted	method	public	2	
+file	php/laravel/runtime/Hooks.php	
+sym	php/laravel/runtime/Hooks.php	Hooks	class	public	3	The api's hooks as container bindings, resolved per request: an authenticate hook per identity bound to its generated interface, the deci...
+sym	php/laravel/runtime/Hooks.php	Hooks.__construct	method	public		
+sym	php/laravel/runtime/Hooks.php	Hooks.authenticateHook	method	public		
+sym	php/laravel/runtime/Hooks.php	Hooks.binding	method	private	3	What the app bound, of whatever type: the container's own signature assumes the bound class implements the id.
+sym	php/laravel/runtime/Hooks.php	Hooks.deciders	method	public	3	
+sym	php/laravel/runtime/Hooks.php	Hooks.decidersTag	method	public		
+sym	php/laravel/runtime/Hooks.php	Hooks.idempotencyStore	method	public		
+sym	php/laravel/runtime/Hooks.php	Hooks.idempotencyStoreKey	method	public		The container key the app binds the api's idempotency store under.
+sym	php/laravel/runtime/Hooks.php	Hooks.inputRules	method	public		
+sym	php/laravel/runtime/Hooks.php	Hooks.inputRulesInterface	method	public		
+sym	php/laravel/runtime/Hooks.php	Hooks.inputRulesTag	method	public		
+sym	php/laravel/runtime/Hooks.php	Hooks.isAccessDenial	method	public		
+sym	php/laravel/runtime/Hooks.php	Hooks.isDebug	method	public		Read as Laravel's own exception handler reads it; a container without a config repository sets no debug mode.
+sym	php/laravel/runtime/Hooks.php	Hooks.isNotFoundDenial	method	public		
+sym	php/laravel/runtime/Hooks.php	Hooks.logger	method	public	2	
+sym	php/laravel/runtime/Hooks.php	Hooks.scopeResolvers	method	public		
+sym	php/laravel/runtime/Hooks.php	Hooks.scopeResolversTag	method	public		
+sym	php/laravel/runtime/Hooks.php	Hooks.unexpectedErrorListener	method	public		
+sym	php/laravel/runtime/Hooks.php	Hooks.validators	method	public		The app's validator factory, so a rule reads its translator and presence verifier as the app's own rules do.
+file	php/laravel/runtime/InputPartData.php	
+sym	php/laravel/runtime/InputPartData.php	InputPartData	class	public		One part of the handler's typed input as the validator reads it (ADR 0028 section 2, Written in the configured library only): an array ke...
+sym	php/laravel/runtime/InputPartData.php	InputPartData.__construct	method	private		
+sym	php/laravel/runtime/InputPartData.php	InputPartData.body	method	private	4	
+sym	php/laravel/runtime/InputPartData.php	InputPartData.of	method	public	3	
+sym	php/laravel/runtime/InputPartData.php	InputPartData.params	method	private	2	
+file	php/laravel/runtime/InputRules.php	
+sym	php/laravel/runtime/InputRules.php	InputRules	interface	public		The app's input rules of one operation and one input part, in Laravel's validation syntax (ADR 0028): the keys of `rules()` are wire name...
+sym	php/laravel/runtime/InputRules.php	InputRules.rules	method	public	4	
+file	php/laravel/runtime/InputRulesStep.php	
+sym	php/laravel/runtime/InputRulesStep.php	InputRulesStep	class	public		Step 8b (ADR 0028), after the idempotency claim and before the handler: the app's input rules of the operation run through Laravel's vali...
+sym	php/laravel/runtime/InputRulesStep.php	InputRulesStep.__construct	method	private		
+sym	php/laravel/runtime/InputRulesStep.php	InputRulesStep.issueAt	method	private	3	
+sym	php/laravel/runtime/InputRulesStep.php	InputRulesStep.issuesOf	method	private	2	
+sym	php/laravel/runtime/InputRulesStep.php	InputRulesStep.nameOf	method	private	2	`failed()` keys a rule object by its class and a built-in rule by its name (`After`); a closure and an anonymous class have no name of th...
+sym	php/laravel/runtime/InputRulesStep.php	InputRulesStep.readable	method	private	2	An anonymous class's name holds a NUL byte and its file path; the log keeps `Parent@anonymous`.
+sym	php/laravel/runtime/InputRulesStep.php	InputRulesStep.run	method	public	2	
+file	php/laravel/runtime/InputStep.php	
+sym	php/laravel/runtime/InputStep.php	InputStep	class	public		Step 1's decoding stored as the request's input tree, which the FormRequest's rules read in step 6.
+sym	php/laravel/runtime/InputStep.php	InputStep.__construct	method	private		
+sym	php/laravel/runtime/InputStep.php	InputStep.read	method	public	2	
+file	php/laravel/runtime/InputTree.php	
+sym	php/laravel/runtime/InputTree.php	InputTree	class	public		The input of one contract request as the boundary decoded it: the path, query and header values by wire name, and the body with its objec...
+sym	php/laravel/runtime/InputTree.php	InputTree.__construct	method	private		
+sym	php/laravel/runtime/InputTree.php	InputTree.asArrays	method	public	2	A decoded value as arrays, every wire name escaped as the validator needs it.
+sym	php/laravel/runtime/InputTree.php	InputTree.attributeName	method	public		
+sym	php/laravel/runtime/InputTree.php	InputTree.child	method	private	4	
+sym	php/laravel/runtime/InputTree.php	InputTree.escape	method	public		
+sym	php/laravel/runtime/InputTree.php	InputTree.issues	method	public	3	
+sym	php/laravel/runtime/InputTree.php	InputTree.lookup	method	public		What the input holds at a rule key's attribute, such as `body.tags.3`.
+sym	php/laravel/runtime/InputTree.php	InputTree.of	method	public	2	
+sym	php/laravel/runtime/InputTree.php	InputTree.parts	method	public		
+sym	php/laravel/runtime/InputTree.php	InputTree.placeOf	method	public	2	The issue part and JSON pointer of a validator attribute; a header's pointer is its lower-case name, since header names are case-insensit...
+sym	php/laravel/runtime/InputTree.php	InputTree.record	method	public	2	
+sym	php/laravel/runtime/InputTree.php	InputTree.validationData	method	public		Laravel's validation data: each part as arrays, every wire name escaped.
+sym	php/laravel/runtime/InputTree.php	InputTree.withBody	method	public		
+sym	php/laravel/runtime/InputTree.php	InputTree.withoutBody	method	public		
+file	php/laravel/runtime/ItemCountRule.php	
+sym	php/laravel/runtime/ItemCountRule.php	ItemCountRule	class	public		A list member's item count (`rules: seampact-consistent`).
+sym	php/laravel/runtime/ItemCountRule.php	ItemCountRule.__construct	method	public		
+sym	php/laravel/runtime/ItemCountRule.php	ItemCountRule.validate	method	public		
+file	php/laravel/runtime/KindMiddleware.php	
+sym	php/laravel/runtime/KindMiddleware.php	KindMiddleware	class	public		The app's own route middleware for the routes of one access kind (`public`, `optional`, `identity`, `signed`), read from `config('seampac...
+sym	php/laravel/runtime/KindMiddleware.php	KindMiddleware.__construct	method	private		
+sym	php/laravel/runtime/KindMiddleware.php	KindMiddleware.of	method	public	2	
+file	php/laravel/runtime/Lookup.php	
+sym	php/laravel/runtime/Lookup.php	Lookup	class	public		What the input holds at a rule's attribute: a value, an absent key in an object that is there, or nothing to read because a container abo...
+sym	php/laravel/runtime/Lookup.php	Lookup.__construct	method	private		
+sym	php/laravel/runtime/Lookup.php	Lookup.absent	method	public	4	
+sym	php/laravel/runtime/Lookup.php	Lookup.isAbsent	method	public		
+sym	php/laravel/runtime/Lookup.php	Lookup.isPresent	method	public		
+sym	php/laravel/runtime/Lookup.php	Lookup.present	method	public	2	
+sym	php/laravel/runtime/Lookup.php	Lookup.unreachable	method	public	2	
+file	php/laravel/runtime/NumberRule.php	
+sym	php/laravel/runtime/NumberRule.php	NumberRule	class	public		A number member's bounds and step with the contract's meaning (`rules: seampact-consistent`).
+sym	php/laravel/runtime/NumberRule.php	NumberRule.__construct	method	public		
+sym	php/laravel/runtime/NumberRule.php	NumberRule.isMultiple	method	private	2	The type rule let through only whole floats up to 2^53 - 1 in magnitude, which convert to an int exactly.
+sym	php/laravel/runtime/NumberRule.php	NumberRule.validate	method	public		
+file	php/laravel/runtime/PaginatorPages.php	
+sym	php/laravel/runtime/PaginatorPages.php	PaginatorPages	class	public		The page facts of Laravel's paginators, which a handler answers under the `laravelPages` and `laravelCursor` styles of `@seampact/pack-la...
+sym	php/laravel/runtime/PaginatorPages.php	PaginatorPages.factsOf	method	public		
+file	php/laravel/runtime/Position.php	
+file	php/laravel/runtime/RedactingDumper.php	
+sym	php/laravel/runtime/RedactingDumper.php	RedactingDumper	class	public		Hides sensitive values from `dump()` and `dd()`: Laravel's dumper copies VarDumper's casters once, when its foundation provider registers...
+sym	php/laravel/runtime/RedactingDumper.php	RedactingDumper.__construct	method	private		
+sym	php/laravel/runtime/RedactingDumper.php	RedactingDumper.currentHandler	method	private	2	
+sym	php/laravel/runtime/RedactingDumper.php	RedactingDumper.install	method	public		
+sym	php/laravel/runtime/RedactingDumper.php	RedactingDumper.isLaravels	method	private	2	Laravel's handler is a closure its CLI or HTML dumper registered; any other handler belongs to the app.
+file	php/laravel/runtime/ReplayedReply.php	
+sym	php/laravel/runtime/ReplayedReply.php	ReplayedReply	class	public		The stored reply of an idempotent write, replayed in place of the handler: thrown by the FormRequest once the store answers a replay, and...
+sym	php/laravel/runtime/ReplayedReply.php	ReplayedReply.__construct	method	public		
+sym	php/laravel/runtime/ReplayedReply.php	ReplayedReply.render	method	public	2	
+file	php/laravel/runtime/Services.php	
+sym	php/laravel/runtime/Services.php	Services	class	public		The framework services the runtime reads, resolved from the container and checked for their type.
+sym	php/laravel/runtime/Services.php	Services.__construct	method	private		
+sym	php/laravel/runtime/Services.php	Services.config	method	public		
+sym	php/laravel/runtime/Services.php	Services.events	method	public		
+sym	php/laravel/runtime/Services.php	Services.route	method	public	2	The route Laravel chose for `$request`, null before routing ran or when it found none.
+file	php/laravel/runtime/StringRule.php	
+sym	php/laravel/runtime/StringRule.php	StringRule	class	public		A string member's length, counted in code points, and its pattern, a PCRE rendering of the contract's normalised pattern searched anywher...
+sym	php/laravel/runtime/StringRule.php	StringRule.__construct	method	public		
+sym	php/laravel/runtime/StringRule.php	StringRule.matchesPattern	method	private	2	
+sym	php/laravel/runtime/StringRule.php	StringRule.validate	method	public		
+file	php/laravel/runtime/TypeRule.php	
+sym	php/laravel/runtime/TypeRule.php	TypeRule	class	public		The member's presence and JSON type, read on the objects-preserved input with `array_key_exists`, so an explicit null and an absent key n...
+sym	php/laravel/runtime/TypeRule.php	TypeRule.__construct	method	public		
+sym	php/laravel/runtime/TypeRule.php	TypeRule.boundIssue	method	private	3	
+sym	php/laravel/runtime/TypeRule.php	TypeRule.typeIssue	method	private	2	
+sym	php/laravel/runtime/TypeRule.php	TypeRule.validate	method	public		
+sym	php/laravel/runtime/TypeRule.php	TypeRule.wholeFloatIssue	method	private	2	A JSON integer that fits an `int` decodes to an `int`; a float here is `1.0` or a number beyond that range.
+file	php/laravel/runtime/UnknownKeysRule.php	
+sym	php/laravel/runtime/UnknownKeysRule.php	UnknownKeysRule	class	public		An object member refuses every key its schema does not declare, each reported at its own pointer.
+sym	php/laravel/runtime/UnknownKeysRule.php	UnknownKeysRule.__construct	method	public		
+sym	php/laravel/runtime/UnknownKeysRule.php	UnknownKeysRule.validate	method	public		

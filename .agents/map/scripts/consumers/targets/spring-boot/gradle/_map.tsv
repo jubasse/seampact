@@ -1,0 +1,12 @@
+dir	scripts/consumers/targets/spring-boot/gradle		
+file	scripts/consumers/targets/spring-boot/gradle/build.gradle.kts	The Spring Boot consumer: its sources, the code the seampact plugin generates from `seampact.config.yaml`, and the compiler binary pinned...
+sym	scripts/consumers/targets/spring-boot/gradle/build.gradle.kts	<lambda>	method	public	-	
+sym	scripts/consumers/targets/spring-boot/gradle/build.gradle.kts	<lambda>	method	public	-	
+sym	scripts/consumers/targets/spring-boot/gradle/build.gradle.kts	<lambda>	method	public	-	
+sym	scripts/consumers/targets/spring-boot/gradle/build.gradle.kts	<lambda>	method	public	-	
+sym	scripts/consumers/targets/spring-boot/gradle/build.gradle.kts	<lambda>	method	public	-	
+sym	scripts/consumers/targets/spring-boot/gradle/build.gradle.kts	<lambda>	method	public	-	
+sym	scripts/consumers/targets/spring-boot/gradle/build.gradle.kts	<lambda>	method	public	-	
+sym	scripts/consumers/targets/spring-boot/gradle/build.gradle.kts	compilerBinary	constant	public		
+file	scripts/consumers/targets/spring-boot/gradle/settings.gradle.kts	The consumer's Gradle build root (ADR 0022 "The consumer and the proof"): the seampact plugin and seampact-hooks come from the repository...
+sym	scripts/consumers/targets/spring-boot/gradle/settings.gradle.kts	<lambda>	method	public	-	

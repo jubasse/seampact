@@ -1,0 +1,6 @@
+dir	php/hooks/src/Decision		
+file	php/hooks/src/Decision/Allowed.php	
+sym	php/hooks/src/Decision/Allowed.php	Allowed	class	public		The requirement is met.
+file	php/hooks/src/Decision/Denied.php	
+sym	php/hooks/src/Decision/Denied.php	Denied	class	public		The requirement is not met; the code is one of the requirement's declared codes, with its params.
+sym	php/hooks/src/Decision/Denied.php	Denied.__construct	method	public		

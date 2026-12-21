@@ -1,0 +1,148 @@
+dir	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven		
+file	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/BinaryElement.kt	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/BinaryElement.kt	BinaryElement.BY_CLASSIFIER	constant	private		
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/BinaryElement.kt	BinaryElement.KNOWN	constant	private		
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/BinaryElement.kt	BinaryElement.Reader	class	private	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/BinaryElement.kt	BinaryElement.WHERE	constant	private		
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/BinaryElement.kt	BinaryElement.read	method	public		
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/BinaryElement.kt	BinaryElementRead	interface	internal		
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/BinaryElement.kt	BinaryElementRead.Read	class	public		
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/BinaryElement.kt	BinaryElementRead.Refused	class	public		
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/BinaryElement.kt	Read.settings	constant	public		
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/BinaryElement.kt	Reader.children	method	public	9	The child elements of [element] by name; text in their place, a repeated name or an attribute is refused.
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/BinaryElement.kt	Reader.evaluate	constant	private	3	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/BinaryElement.kt	Reader.problems	constant	public	3	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/BinaryElement.kt	Reader.refuse	method	public	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/BinaryElement.kt	Reader.refuseAttributes	method	private	3	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/BinaryElement.kt	Reader.text	method	public	8	The evaluated, trimmed text of a leaf element, null when empty.
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/BinaryElement.kt	Refused.problems	constant	public		
+file	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/CheckMojo.kt	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/CheckMojo.kt	CheckMojo	class	public		The `check` goal, bound to `verify`: the pinned-bundle check of each bundle source (its integrity printed) and the `checks.generated` dri...
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/CheckMojo.kt	execute	method	public		
+file	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	Companion.<lambda>	method	public	-	`app.schema.json` as seampact-ir's jar holds it: the schema the app config reader checks the tree against.
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	Companion.APP_SCHEMA_RESOURCE	constant	private		
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	Companion.ARRAY	constant	private	6	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	Companion.BOOLEAN	constant	private	3	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	Companion.BRANCH_KEYWORDS	constant	private	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	Companion.CONFIGURATION	constant	private	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	Companion.INTEGER	constant	private	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	Companion.MAVEN_MERGE_PREFIX	constant	public	2	Maven's own merge directives (`combine.children`, `combine.self`) are read by Maven, not by the plugin.
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	Companion.NUMBER	constant	private	3	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	Companion.NUMBER_TEXT	constant	private	3	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	Companion.OBJECT	constant	private	5	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	Companion.SHAPE_CODE	constant	public		
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	Companion.STRING	constant	private	3	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	Companion.UNRESOLVED_FIX	constant	public	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	Companion.YAML_BOOLEANS	constant	private		The spellings YAML 1.2's core schema reads as booleans, so a value reads as it would in seampact.config.yaml.
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	Companion.appSchema	constant	public		`app.schema.json` as seampact-ir's jar holds it: the schema the app config reader checks the tree against.
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	Companion.shapeProblem	method	public	2	A `config.maven.shape` problem on the `<configuration>` element at [path].
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	Companion.unresolvedReason	method	public	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	Companion.yamlBoolean	method	private	3	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	ConfigurationConverter	class	internal		Converts the app-config elements of the plugin's `<configuration>` into the JSON tree a `seampact.config.yaml` gives (A42), with the JSON...
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	ConfigurationConverter.alternatives	method	private	2	Every schema a value may match: `$ref`s resolved, `oneOf`, `anyOf` and `allOf` branches flattened.
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	ConfigurationConverter.convert	method	public	2	Converts [elements], the top-level app-config keys the POM sets, each named by its key.
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	ConfigurationConverter.convert	method	private	3	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	ConfigurationConverter.evaluate	constant	internal	2	Converts the app-config elements of the plugin's `<configuration>` into the JSON tree a `seampact.config.yaml` gives (A42), with the JSON...
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	ConfigurationConverter.fixFor	method	private	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	ConfigurationConverter.freeScalar	method	private	2	A value the schema leaves free (a target's `options`): the JSON a YAML file would give for the same text.
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	ConfigurationConverter.itemSchemas	method	private	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	ConfigurationConverter.jsonType	method	private	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	ConfigurationConverter.leaf	method	private	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	ConfigurationConverter.objectOf	method	private	3	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	ConfigurationConverter.problems	constant	private	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	ConfigurationConverter.propertySchemas	method	private	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	ConfigurationConverter.refuse	method	private	6	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	ConfigurationConverter.refuseAttributes	method	private	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	ConfigurationConverter.resolve	method	private	3	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	ConfigurationConverter.schema	constant	internal	4	Converts the app-config elements of the plugin's `<configuration>` into the JSON tree a `seampact.config.yaml` gives (A42), with the JSON...
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	ConfigurationConverter.typesOf	method	private	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	ConfigurationConverter.typesText	method	private	3	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	ConversionOutcome	interface	internal		The `<configuration>` app-config keys as the JSON tree the app config reader takes, or why they do not convert.
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	ConversionOutcome.Converted	class	public		
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	ConversionOutcome.Refused	class	public		
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	Converted.tree	constant	public	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ConfigurationConverter.kt	Refused.problems	constant	public		
+file	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateMojo.kt	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateMojo.kt	Companion.GENERATED_RESOURCES	constant	public	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateMojo.kt	Companion.STAMP_FILE	constant	public	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateMojo.kt	GenerateMojo	class	public		The `generate` goal, bound to `generate-sources`: generates each JVM target entry of the app config into its output root (ADR 0015 "Writi...
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateMojo.kt	execute	method	public		
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateMojo.kt	generatedResources	method	private	2	The properties files the target writes (`frameworkDocs: off`) go on the classpath; the sources do not.
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateMojo.kt	inputsHash	method	private	4	Every input of a run: the app config as the POM or the file writes it, the `path` source trees, the binary pin, SEAMPACT_ALLOW_LOCAL, the...
+file	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	CodeArtefact.coordinates	constant	public	6	One jar of the plugin's classpath: `group:artifact:version`, and its file once resolved.
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	CodeArtefact.file	constant	public	19	One jar of the plugin's classpath: `group:artifact:version`, and its file once resolved.
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	CodeArtefact.isSnapshot	constant	public		One jar of the plugin's classpath: `group:artifact:version`, and its file once resolved.
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	CodeArtefact.isUnpublished	constant	public	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	Companion.INPUTS	constant	public	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	Companion.LOOP	constant	public		
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	Companion.NONE	constant	public	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	Companion.OUTPUTS	constant	public	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	Companion.PRESENT_FILE	constant	public		
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	Companion.SHA_256	constant	public	3	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	Companion.UNPUBLISHED_VERSION	constant	public	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	Companion.treesHash	method	public	4	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	GenerateStamp	class	internal		The record of the last generate run, in the build directory: the hash of its inputs and of the files it left in its outputs, the entry ro...
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	GenerateStamp.CodeArtefact	class	public	3	One jar of the plugin's classpath: `group:artifact:version`, and its file once resolved.
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	GenerateStamp.Inputs	class	public		A fingerprint of every input of a run, each given as a named part, in order.
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	GenerateStamp.TreeEntries	class	private	2	Every file under a directory, reached through symbolic links as the compiler reads a `path` source; a link back into a directory being wa...
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	GenerateStamp.file	constant	internal	10	The record of the last generate run, in the build directory: the hash of its inputs and of the files it left in its outputs, the entry ro...
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	GenerateStamp.isCurrent	method	public		Whether the last run had [inputsHash] and left the [roots], directories or files, as they are now.
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	GenerateStamp.record	method	public	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	Inputs.code	method	public	2	The plugin's own code: each jar by its coordinates, and by its bytes when its version is a snapshot or the unpublished `0.0.0`, which a n...
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	Inputs.digest	constant	private		
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	Inputs.fileHash	method	private	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	Inputs.hash	method	public	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	Inputs.text	method	public		
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	Inputs.trees	method	public		Every file under each of [directories], by its path relative to that directory and its bytes.
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	TreeEntries.found	constant	public	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	TreeEntries.relative	method	private	6	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	TreeEntries.root	constant	private		Every file under a directory, reached through symbolic links as the compiler reads a `path` source; a link back into a directory being wa...
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	TreeEntries.visitFile	method	public		
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/GenerateStamp.kt	TreeEntries.visitFileFailed	method	public		
+file	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ResolverArtefacts.kt	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ResolverArtefacts.kt	Companion.FILE_SCHEME	constant	public	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ResolverArtefacts.kt	Companion.NO_CLASSIFIER	constant	public	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ResolverArtefacts.kt	Resolved.file	constant	private	6	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ResolverArtefacts.kt	Resolved.repository	constant	private	6	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ResolverArtefacts.kt	ResolverArtefacts	class	internal		Resolves the `maven` bundle sources and the pinned compiler binary through Resolver, with the project's remote repositories, so `settings...
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ResolverArtefacts.kt	ResolverArtefacts.Resolved	class	private		
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ResolverArtefacts.kt	ResolverArtefacts.isLocal	method	private	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ResolverArtefacts.kt	ResolverArtefacts.origins	method	public		Where each bundle of [coordinates] is served from, `<coordinates> local|remote`: part of the generate stamp.
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ResolverArtefacts.kt	ResolverArtefacts.repositories	constant	private	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ResolverArtefacts.kt	ResolverArtefacts.resolve	method	public		
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ResolverArtefacts.kt	ResolverArtefacts.resolveArtifact	method	private	3	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ResolverArtefacts.kt	ResolverArtefacts.resolveBinary	method	public		The pinned binary's file; an [ArtefactUnresolvedException] with Resolver's reason when it cannot be resolved.
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ResolverArtefacts.kt	ResolverArtefacts.session	constant	private		
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/ResolverArtefacts.kt	ResolverArtefacts.system	constant	private		
+file	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	Companion.BINARY_CACHE	constant	private	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	Companion.BUNDLE_CACHE	constant	private	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	Companion.CACHE_DIRECTORY	constant	private	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	Companion.DSL_NAME	constant	public	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	Companion.EXPRESSION_START	constant	private	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	Companion.MAVEN_BUILD_TOOL	constant	public	2	The Maven plugin as the run's problems and messages name it.
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	Companion.MAVEN_USER_DIRECTORY	constant	private	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	Companion.SPRING_BOOT_ARTIFACT	constant	private	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	Companion.SPRING_BOOT_GROUP	constant	private	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	Companion.SPRING_SECURITY_CONFIG_ARTIFACT	constant	private	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	Companion.SPRING_SECURITY_GROUP	constant	private	3	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	Companion.SPRING_SECURITY_WEB_ARTIFACT	constant	private	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	Companion.TEMPORARY_DIRECTORY	constant	private	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	Companion.USER_HOME	constant	private	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	SeampactMojo	class	public		What the `generate` and `check` goals read: the app config, from `seampact.config.yaml` or the app-config keys of the plugin's `<configur...
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	SeampactMojo.<lambda>	method	private	-	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	SeampactMojo.appConfigElements	method	private	2	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	SeampactMojo.appDirectory	constant	private		
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	SeampactMojo.artefactVersion	method	private	4	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	SeampactMojo.artefacts	constant	private		
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	SeampactMojo.buildDirectory	constant	protected		
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	SeampactMojo.bundleOrigins	method	protected		Where each `maven` bundle source is served from, local or remote repository.
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	SeampactMojo.configFile	constant	protected		The config file the run reads when the POM sets no app-config key.
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	SeampactMojo.expressionEvaluator	method	private	2	Maven gives a `PlexusConfiguration` parameter its XML as written; `${...}` is evaluated here, as for any other.
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	SeampactMojo.layoutOf	method	protected		The app's layout, read as the run reads it: the entry roots, the `path` and the `maven` sources.
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	SeampactMojo.pluginCodeArtefacts	method	internal		The jars of the plugin's own classpath, as Maven resolved them for this execution.
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	SeampactMojo.refused	method	protected	3	
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	SeampactMojo.repositorySystem	constant	public		What the `generate` and `check` goals read: the app config, from `seampact.config.yaml` or the app-config keys of the plugin's `<configur...
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	SeampactMojo.runSettings	method	protected		What one run reads, or a [MojoFailureException] naming every problem of the POM's configuration.

@@ -1,0 +1,175 @@
+dir	packages/tools/docs-site/src/prebuild		The prebuild of the docs site: copies docs/ into Starligh...
+file	packages/tools/docs-site/src/prebuild/agent-files.ts	
+sym	packages/tools/docs-site/src/prebuild/agent-files.ts	AgentFiles	alias	export		The agent files, by path from the site's static folder.
+sym	packages/tools/docs-site/src/prebuild/agent-files.ts	FULL_FILE_NAME	constant	private		
+sym	packages/tools/docs-site/src/prebuild/agent-files.ts	INDEX_FILE_NAME	constant	private		
+sym	packages/tools/docs-site/src/prebuild/agent-files.ts	MARKDOWN_TWIN_FOLDER	constant	private		
+sym	packages/tools/docs-site/src/prebuild/agent-files.ts	UserPage	interface	private		A user page as an agent reads it.
+sym	packages/tools/docs-site/src/prebuild/agent-files.ts	buildAgentFiles	function	export		Builds `llms.txt`, a raw Markdown twin of every user page, one file per stack and `llms-full.txt`.
+sym	packages/tools/docs-site/src/prebuild/agent-files.ts	folderIndexTwins	function	private	2	A folder without a README gets `<folder>/index.md`, which lists its user pages, so a link to the folder resolves.
+sym	packages/tools/docs-site/src/prebuild/agent-files.ts	fullFile	function	private	2	Every user page in one file, each opened by a line that names its source.
+sym	packages/tools/docs-site/src/prebuild/agent-files.ts	userPageOf	function	private	2	
+sym	packages/tools/docs-site/src/prebuild/agent-files.ts	writeAgentFiles	function	export		Replaces the generated agent files of the static folder; the committed files beside them stay.
+file	packages/tools/docs-site/src/prebuild/excerpt-check.ts	
+sym	packages/tools/docs-site/src/prebuild/excerpt-check.ts	ELISION_LINE	constant	private		
+sym	packages/tools/docs-site/src/prebuild/excerpt-check.ts	EXCERPT_MARKER	constant	private		
+sym	packages/tools/docs-site/src/prebuild/excerpt-check.ts	PageExcerpt	interface	export		One excerpt a page claims: the golden file it comes from and the lines it shows.
+sym	packages/tools/docs-site/src/prebuild/excerpt-check.ts	checkPageExcerpts	function	export		The problems of a page's excerpts against the golden files under `repositoryRoot`, one sentence each.
+sym	packages/tools/docs-site/src/prebuild/excerpt-check.ts	listPageExcerpts	function	export		The excerpts of a page: each `<!-- excerpt: <path> -->` comment and the code fence right after it.
+sym	packages/tools/docs-site/src/prebuild/excerpt-check.ts	missingExcerptLines	function	export		The excerpt lines the golden does not show in order, empty when the excerpt is true.
+sym	packages/tools/docs-site/src/prebuild/excerpt-check.ts	readGolden	function	private	2	
+file	packages/tools/docs-site/src/prebuild/folder-index.ts	
+sym	packages/tools/docs-site/src/prebuild/folder-index.ts	ListedPage	interface	export		A page the folder index lists.
+sym	packages/tools/docs-site/src/prebuild/folder-index.ts	PAGES_NAMED_IN_DESCRIPTION	constant	private		
+sym	packages/tools/docs-site/src/prebuild/folder-index.ts	escapeLinkText	function	private	2	
+sym	packages/tools/docs-site/src/prebuild/folder-index.ts	folderDescription	function	private	2	
+sym	packages/tools/docs-site/src/prebuild/folder-index.ts	folderIndexMarkdown	function	export		The index page of a docs/ folder with no README: its title, then a link to each of its pages.
+sym	packages/tools/docs-site/src/prebuild/folder-index.ts	pagesDirectlyIn	function	export		The pages directly in a folder, in path order.
+file	packages/tools/docs-site/src/prebuild/index.ts	The prebuild of the docs site: copies docs/ into Starlight's content folder, adds the site-only home page, takes each page's title from i...
+sym	packages/tools/docs-site/src/prebuild/index.ts	SiteContentSummary	interface	export		What the prebuild wrote, for its summary line.
+sym	packages/tools/docs-site/src/prebuild/index.ts	brokenLinksMessage	function	private	2	
+sym	packages/tools/docs-site/src/prebuild/index.ts	buildSiteContent	function	export		Regenerates the content folder and the sidebar from docs/; stops on any link the site cannot serve.
+sym	packages/tools/docs-site/src/prebuild/index.ts	writeSiteContent	function	private	2	
+file	packages/tools/docs-site/src/prebuild/last-commit-date.ts	
+sym	packages/tools/docs-site/src/prebuild/last-commit-date.ts	lastCommitDate	function	export		When a repository file last changed, from its git history; undefined for a file git has no commit for.
+file	packages/tools/docs-site/src/prebuild/link-target.ts	
+sym	packages/tools/docs-site/src/prebuild/link-target.ts	DOCS_FOLDER_PREFIX	constant	private		
+sym	packages/tools/docs-site/src/prebuild/link-target.ts	LinkContext	interface	export		What the prebuild knows when it resolves a link.
+sym	packages/tools/docs-site/src/prebuild/link-target.ts	LinkStyle	alias	export		Where the links of a page point: the site routes, or the raw Markdown twins for agents.
+sym	packages/tools/docs-site/src/prebuild/link-target.ts	LinkTarget	alias	export		What a link of docs/ becomes on the site.
+sym	packages/tools/docs-site/src/prebuild/link-target.ts	URL_SCHEME_PATTERN	constant	private		
+sym	packages/tools/docs-site/src/prebuild/link-target.ts	decodeLinkedPath	function	private	2	
+sym	packages/tools/docs-site/src/prebuild/link-target.ts	isContributorTarget	function	private	2	
+sym	packages/tools/docs-site/src/prebuild/link-target.ts	markdownTwinPathFor	function	private	2	The twin path of a published user page or folder index.
+sym	packages/tools/docs-site/src/prebuild/link-target.ts	movedPageTwinUrl	function	private	2	The twin of a moved page's target; an anchor the link wrote wins over the target's own.
+sym	packages/tools/docs-site/src/prebuild/link-target.ts	movedPageUrl	function	private	2	The route of a moved page's target; an anchor the link wrote wins over the target's own.
+sym	packages/tools/docs-site/src/prebuild/link-target.ts	resolveLinkTarget	function	export		A relative link to a published page becomes its site route, anchor kept; a link to any other repository file or folder becomes its GitHub...
+sym	packages/tools/docs-site/src/prebuild/link-target.ts	siteRoute	function	export	2	The absolute route of a page under the site base: `/seampact/backend/hono/`.
+sym	packages/tools/docs-site/src/prebuild/link-target.ts	siteSlugFor	function	private	2	
+file	packages/tools/docs-site/src/prebuild/llms-index.ts	
+sym	packages/tools/docs-site/src/prebuild/llms-index.ts	FOLDER_INDEX_PAGES_LEFT_OUT	constant	private		Entries that only list the pages below them; the index already lists those pages.
+sym	packages/tools/docs-site/src/prebuild/llms-index.ts	IndexEntry	interface	private		
+sym	packages/tools/docs-site/src/prebuild/llms-index.ts	IndexSection	interface	private		
+sym	packages/tools/docs-site/src/prebuild/llms-index.ts	LINKS_NOTE	constant	private		
+sym	packages/tools/docs-site/src/prebuild/llms-index.ts	SECTIONS_LEFT_OUT	constant	private		Sections of the docs index that are for contributors, not users.
+sym	packages/tools/docs-site/src/prebuild/llms-index.ts	START_LINES	constant	private		
+sym	packages/tools/docs-site/src/prebuild/llms-index.ts	SUMMARY	constant	private		
+sym	packages/tools/docs-site/src/prebuild/llms-index.ts	buildLlmsIndex	function	export		The `llms.txt` of the site (llmstxt.org): what seampact is, how to start, then one line per user page.
+sym	packages/tools/docs-site/src/prebuild/llms-index.ts	capitalized	function	private	2	
+sym	packages/tools/docs-site/src/prebuild/llms-index.ts	claim	function	private	2	
+sym	packages/tools/docs-site/src/prebuild/llms-index.ts	entryLine	function	private	2	
+sym	packages/tools/docs-site/src/prebuild/llms-index.ts	entryOf	function	private	2	
+sym	packages/tools/docs-site/src/prebuild/llms-index.ts	optionalSection	function	private	2	
+sym	packages/tools/docs-site/src/prebuild/llms-index.ts	readSections	function	private	2	
+sym	packages/tools/docs-site/src/prebuild/llms-index.ts	stackKind	function	private	2	The summary up to its first colon: "Node server", "PHP server".
+file	packages/tools/docs-site/src/prebuild/markdown-sections.ts	
+sym	packages/tools/docs-site/src/prebuild/markdown-sections.ts	PAGE_INTRODUCTION	constant	export		Selects the text before the first heading of a page.
+sym	packages/tools/docs-site/src/prebuild/markdown-sections.ts	introductionOf	function	private	2	
+sym	packages/tools/docs-site/src/prebuild/markdown-sections.ts	sectionOf	function	export		The text of one section: its heading and everything below it, down to the next heading of the same or a higher level.
+sym	packages/tools/docs-site/src/prebuild/markdown-sections.ts	withoutPageAnchors	function	export		The section with the links to its own page reduced to their text; links to other pages keep their URL.
+file	packages/tools/docs-site/src/prebuild/markdown-tree.ts	
+sym	packages/tools/docs-site/src/prebuild/markdown-tree.ts	parseMarkdown	function	export		The GitHub-flavoured Markdown tree of a page, with source positions, as GitHub reads it.
+sym	packages/tools/docs-site/src/prebuild/markdown-tree.ts	plainText	function	export		The text a reader sees in a node: code spans keep their text, markup is dropped.
+sym	packages/tools/docs-site/src/prebuild/markdown-tree.ts	sourceRange	function	export		The source offsets of a node, refused when the parser gave none.
+file	packages/tools/docs-site/src/prebuild/page-heading.ts	
+sym	packages/tools/docs-site/src/prebuild/page-heading.ts	DESCRIPTION_MAX_LENGTH	constant	private		
+sym	packages/tools/docs-site/src/prebuild/page-heading.ts	MIN_SENTENCE_CUT_LENGTH	constant	private		
+sym	packages/tools/docs-site/src/prebuild/page-heading.ts	PageHeading	interface	export		The title a page takes from its first heading, and the source range that heading spans.
+sym	packages/tools/docs-site/src/prebuild/page-heading.ts	blockText	function	private	3	
+sym	packages/tools/docs-site/src/prebuild/page-heading.ts	cutDescription	function	export	2	A description cut at the last sentence end under the length search engines show, else at a word.
+sym	packages/tools/docs-site/src/prebuild/page-heading.ts	readPageDescription	function	export		The meta description: the first real sentence of the page that no other page uses.
+sym	packages/tools/docs-site/src/prebuild/page-heading.ts	readPageHeading	function	export		A page's title is its first block, a heading of any level: most pages open with an H1, the grammar and IR section files with the H3 of th...
+file	packages/tools/docs-site/src/prebuild/page-policy.ts	
+sym	packages/tools/docs-site/src/prebuild/page-policy.ts	CONTRIBUTOR_FILES	constant	private		
+sym	packages/tools/docs-site/src/prebuild/page-policy.ts	CONTRIBUTOR_FOLDERS	constant	private		Pages for people who work on seampact, not for the people who use it.
+sym	packages/tools/docs-site/src/prebuild/page-policy.ts	DOCS_INDEX_SLUG	constant	export		The route of the docs index page: the home page is site-only, so the index sits beside it.
+sym	packages/tools/docs-site/src/prebuild/page-policy.ts	MOVED_PAGES	constant	export		
+sym	packages/tools/docs-site/src/prebuild/page-policy.ts	MovedPage	interface	export		A page that moved: GitHub readers keep its stub in docs/; the site redirects instead of serving it.
+sym	packages/tools/docs-site/src/prebuild/page-policy.ts	RELEASE_NOTES_FOLDER	constant	private		
+sym	packages/tools/docs-site/src/prebuild/page-policy.ts	isContributorPage	function	export		
+sym	packages/tools/docs-site/src/prebuild/page-policy.ts	isReleaseNotesPage	function	export		
+sym	packages/tools/docs-site/src/prebuild/page-policy.ts	movedPageFor	function	export		
+sym	packages/tools/docs-site/src/prebuild/page-policy.ts	movedPageRedirects	function	export		The Astro `redirects` entry of every moved page: old route to new route.
+sym	packages/tools/docs-site/src/prebuild/page-policy.ts	placementFrontmatter	function	export		The frontmatter a page gets from where it sits: contributor pages stay out of search and reading order.
+file	packages/tools/docs-site/src/prebuild/page-transform.ts	
+sym	packages/tools/docs-site/src/prebuild/page-transform.ts	BrokenLink	interface	export		A link of docs/ the site cannot serve, with where it is written.
+sym	packages/tools/docs-site/src/prebuild/page-transform.ts	FIRST_SECTION_DEPTH	constant	private		
+sym	packages/tools/docs-site/src/prebuild/page-transform.ts	HTML_REFERENCE_PATTERN	constant	private		
+sym	packages/tools/docs-site/src/prebuild/page-transform.ts	SourceEdit	interface	private		
+sym	packages/tools/docs-site/src/prebuild/page-transform.ts	TransformOptions	interface	export		What the prebuild knows about a page beyond its source.
+sym	packages/tools/docs-site/src/prebuild/page-transform.ts	TransformedPage	interface	export		A page as the site reads it: its frontmatter, and its body without the title heading.
+sym	packages/tools/docs-site/src/prebuild/page-transform.ts	applyEdits	function	private	2	
+sym	packages/tools/docs-site/src/prebuild/page-transform.ts	endOfBlankLines	function	private	2	
+sym	packages/tools/docs-site/src/prebuild/page-transform.ts	frontmatterFor	function	export	2	The YAML frontmatter of a site page; JSON strings are valid YAML scalars.
+sym	packages/tools/docs-site/src/prebuild/page-transform.ts	headingLevelEdits	function	private	2	The page title becomes the page's h1, so the headings below it move up by as many levels as the title sat below h1: a grammar section ope...
+sym	packages/tools/docs-site/src/prebuild/page-transform.ts	isRelativeReference	function	private		
+sym	packages/tools/docs-site/src/prebuild/page-transform.ts	linkDestinationRange	function	private	2	The source range of a link's destination: after `](` for an inline link, after `]:` for a definition.
+sym	packages/tools/docs-site/src/prebuild/page-transform.ts	linkTextEnd	function	private	2	
+sym	packages/tools/docs-site/src/prebuild/page-transform.ts	relativeAssetPaths	function	private	2	
+sym	packages/tools/docs-site/src/prebuild/page-transform.ts	transformPage	function	export		Turns one docs/ page into a site page: title and description in frontmatter, links rewritten.
+file	packages/tools/docs-site/src/prebuild/sidebar.ts	
+sym	packages/tools/docs-site/src/prebuild/sidebar.ts	CONTRIBUTOR_SECTION_LABEL	constant	private		
+sym	packages/tools/docs-site/src/prebuild/sidebar.ts	CONTRIBUTOR_SECTION_SIDEBAR_LABEL	constant	private		
+sym	packages/tools/docs-site/src/prebuild/sidebar.ts	DOCS_INDEX_SIDEBAR_LABEL	constant	private		
+sym	packages/tools/docs-site/src/prebuild/sidebar.ts	IndexSection	interface	private		One group of the docs index: a `##` section and the first link of each of its list items.
+sym	packages/tools/docs-site/src/prebuild/sidebar.ts	OPEN_SECTION_LABEL	constant	private		
+sym	packages/tools/docs-site/src/prebuild/sidebar.ts	SidebarEntry	alias	export		A Starlight sidebar entry, as `starlight({ sidebar })` reads it.
+sym	packages/tools/docs-site/src/prebuild/sidebar.ts	SiteSidebar	interface	export		The sidebar in the order docs/README.md gives: one group per section, one entry per listed page.
+sym	packages/tools/docs-site/src/prebuild/sidebar.ts	buildSidebar	function	export		Builds the sidebar from the docs index.
+sym	packages/tools/docs-site/src/prebuild/sidebar.ts	commonFolder	function	private	2	
+sym	packages/tools/docs-site/src/prebuild/sidebar.ts	findFirstLink	function	private	2	
+sym	packages/tools/docs-site/src/prebuild/sidebar.ts	firstLinkOfEachItem	function	private	2	
+sym	packages/tools/docs-site/src/prebuild/sidebar.ts	readIndexSections	function	private	2	
+sym	packages/tools/docs-site/src/prebuild/sidebar.ts	sectionEntry	function	private	2	Every group starts closed except the first steps; the contributor group says who it is for.
+sym	packages/tools/docs-site/src/prebuild/sidebar.ts	sidebarEntryFor	function	private	2	
+file	packages/tools/docs-site/src/prebuild/site-layout.ts	
+sym	packages/tools/docs-site/src/prebuild/site-layout.ts	FOLDERS_LEFT_OUT	constant	export		The docs/ folders the site leaves out: contributor and agent material, not user documentation.
+sym	packages/tools/docs-site/src/prebuild/site-layout.ts	INDEX_DOCS_PATH	constant	export		The docs index page, from docs/.
+sym	packages/tools/docs-site/src/prebuild/site-layout.ts	MARKDOWN_TWIN_URL	constant	export		Where the raw Markdown twin of every user page is served: `<twin url><docs path>`.
+sym	packages/tools/docs-site/src/prebuild/site-layout.ts	REPOSITORY_BRANCH	constant	export		
+sym	packages/tools/docs-site/src/prebuild/site-layout.ts	REPOSITORY_URL	constant	export		
+sym	packages/tools/docs-site/src/prebuild/site-layout.ts	SITE_BASE	constant	export		
+sym	packages/tools/docs-site/src/prebuild/site-layout.ts	SITE_URL	constant	export		Where the site lives on GitHub Pages and where links out of the site point.
+sym	packages/tools/docs-site/src/prebuild/site-layout.ts	SiteLayout	interface	export		The paths the prebuild reads and writes, all absolute.
+sym	packages/tools/docs-site/src/prebuild/site-layout.ts	repositoryLink	function	export		A link to a repository file or folder on GitHub, on the development branch.
+sym	packages/tools/docs-site/src/prebuild/site-layout.ts	siteLayoutFrom	function	export		
+file	packages/tools/docs-site/src/prebuild/source-pages.ts	
+sym	packages/tools/docs-site/src/prebuild/source-pages.ts	FOLDER_INDEX_NAME	constant	private		
+sym	packages/tools/docs-site/src/prebuild/source-pages.ts	MARKDOWN_EXTENSION	constant	private		
+sym	packages/tools/docs-site/src/prebuild/source-pages.ts	SourcePage	interface	export		One Markdown file of docs/ the site publishes, and the route it gets.
+sym	packages/tools/docs-site/src/prebuild/source-pages.ts	folderIndexDocsPath	function	export		The docs path of a folder's index page, whether docs/ has it or the prebuild writes it.
+sym	packages/tools/docs-site/src/prebuild/source-pages.ts	isFolderLeftOut	function	private	2	
+sym	packages/tools/docs-site/src/prebuild/source-pages.ts	listMarkdownFiles	function	private	2	
+sym	packages/tools/docs-site/src/prebuild/source-pages.ts	listSourcePages	function	export		Every published page of docs/, keyed by its docs path, in a stable order.
+sym	packages/tools/docs-site/src/prebuild/source-pages.ts	sourcePageFor	function	export	2	A folder's README is its index page: `getting-started/README.md` is served at `getting-started/`.
+file	packages/tools/docs-site/src/prebuild/stack-files.ts	
+sym	packages/tools/docs-site/src/prebuild/stack-files.ts	COMMANDS_PAGE	constant	private		
+sym	packages/tools/docs-site/src/prebuild/stack-files.ts	CONTRACT_ESSENTIALS	constant	private		The contract pages every stack shares, by heading: the file layout and a list with paging.
+sym	packages/tools/docs-site/src/prebuild/stack-files.ts	EVERY_SERVER_FAMILY	constant	private		
+sym	packages/tools/docs-site/src/prebuild/stack-files.ts	NODE_COLUMNS	constant	private		
+sym	packages/tools/docs-site/src/prebuild/stack-files.ts	NODE_FAMILIES	constant	private		
+sym	packages/tools/docs-site/src/prebuild/stack-files.ts	NODE_VALIDATOR	constant	private		
+sym	packages/tools/docs-site/src/prebuild/stack-files.ts	NODE_VALIDATOR_SECTIONS	constant	private		
+sym	packages/tools/docs-site/src/prebuild/stack-files.ts	OTHER_SERVERS_VALIDATOR	constant	private		
+sym	packages/tools/docs-site/src/prebuild/stack-files.ts	PAGING_SECTION	constant	private		
+sym	packages/tools/docs-site/src/prebuild/stack-files.ts	PageSelection	interface	private		Some sections of one docs page.
+sym	packages/tools/docs-site/src/prebuild/stack-files.ts	SERVER_GUIDE_SECTIONS	constant	private		
+sym	packages/tools/docs-site/src/prebuild/stack-files.ts	SHARED_FAMILY	constant	private		
+sym	packages/tools/docs-site/src/prebuild/stack-files.ts	STACK_FILES	constant	export		
+sym	packages/tools/docs-site/src/prebuild/stack-files.ts	SUMMARY_NODE	constant	private		
+sym	packages/tools/docs-site/src/prebuild/stack-files.ts	StackFile	interface	export		One stack file: the pages by heading that an agent needs to work on one stack.
+sym	packages/tools/docs-site/src/prebuild/stack-files.ts	TROUBLESHOOTING_PAGE	constant	private		
+sym	packages/tools/docs-site/src/prebuild/stack-files.ts	TwinPages	alias	export		The pages of docs/ as their markdown twins, by docs path.
+sym	packages/tools/docs-site/src/prebuild/stack-files.ts	buildStackFile	function	export		The text of `llms-<stack>.txt`: plain text with `##` headings; links to other pages keep their URL.
+sym	packages/tools/docs-site/src/prebuild/stack-files.ts	commandsText	function	private	2	The commands of the stack, read from the table of commands-per-stack.md by column.
+sym	packages/tools/docs-site/src/prebuild/stack-files.ts	otherServerFamilies	function	private		
+sym	packages/tools/docs-site/src/prebuild/stack-files.ts	selectionText	function	private	2	
+sym	packages/tools/docs-site/src/prebuild/stack-files.ts	serverGuide	function	private		
+sym	packages/tools/docs-site/src/prebuild/stack-files.ts	stackFileName	function	export		
+sym	packages/tools/docs-site/src/prebuild/stack-files.ts	stackFileUrl	function	export		
+sym	packages/tools/docs-site/src/prebuild/stack-files.ts	troubleshootingText	function	private	2	
+sym	packages/tools/docs-site/src/prebuild/stack-files.ts	validatorLibraryPage	function	private		The page of a stack's default validator library in docs/types-and-validation/.
+file	packages/tools/docs-site/src/prebuild/token-budget.ts	
+sym	packages/tools/docs-site/src/prebuild/token-budget.ts	BYTES_PER_TOKEN	constant	private		
+sym	packages/tools/docs-site/src/prebuild/token-budget.ts	TOKEN_BUDGETS	constant	export		The most tokens each kind of agent file may hold, with room for growth over today's size.
+sym	packages/tools/docs-site/src/prebuild/token-budget.ts	estimateTokens	function	export		Tokens as the budgets count them: a quarter of the bytes, rounded up.

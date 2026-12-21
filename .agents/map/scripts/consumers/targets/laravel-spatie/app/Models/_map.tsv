@@ -1,0 +1,3 @@
+dir	scripts/consumers/targets/laravel-spatie/app/Models		
+file	scripts/consumers/targets/laravel-spatie/app/Models/User.php	
+sym	scripts/consumers/targets/laravel-spatie/app/Models/User.php	User	class	public	2	The sample user as spatie sees it: its permissions are read from the table by the contract's user id.

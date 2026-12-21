@@ -1,0 +1,8 @@
+dir	scripts/consumers/targets/laravel/pack-laravel/app/Http/Controllers		
+file	scripts/consumers/targets/laravel/pack-laravel/app/Http/Controllers/PagedLists.php	
+sym	scripts/consumers/targets/laravel/pack-laravel/app/Http/Controllers/PagedLists.php	PagedLists	class	public		The paged lists of the pack-laravel contract, paged by Laravel: the handler reads the page and `per_page` the boundary validated and answ...
+sym	scripts/consumers/targets/laravel/pack-laravel/app/Http/Controllers/PagedLists.php	PagedLists.__construct	method	private		
+sym	scripts/consumers/targets/laravel/pack-laravel/app/Http/Controllers/PagedLists.php	PagedLists.listChannels	method	public		
+sym	scripts/consumers/targets/laravel/pack-laravel/app/Http/Controllers/PagedLists.php	PagedLists.listNotes	method	public		
+sym	scripts/consumers/targets/laravel/pack-laravel/app/Http/Controllers/PagedLists.php	PagedLists.listTasks	method	public		
+sym	scripts/consumers/targets/laravel/pack-laravel/app/Http/Controllers/PagedLists.php	PagedLists.sampleTasksPage	method	private	2	The sample page: the one new task out of the sample total, or the tasks in the states the client filters on.

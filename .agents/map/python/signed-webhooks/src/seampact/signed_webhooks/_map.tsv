@@ -1,0 +1,43 @@
+dir	python/signed-webhooks/src/seampact/signed_webhooks		The template signature verifier an authenticate hook call...
+file	python/signed-webhooks/src/seampact/signed_webhooks/__init__.py	The template signature verifier an authenticate hook calls for a signed identity (ADR 0013).
+sym	python/signed-webhooks/src/seampact/signed_webhooks/__init__.py	__all__	variable	protected		
+file	python/signed-webhooks/src/seampact/signed_webhooks/clock.py	The clock the timestamp tolerance is checked against: the system clock, or a fixed one in a test.
+sym	python/signed-webhooks/src/seampact/signed_webhooks/clock.py	Clock	class	public		
+sym	python/signed-webhooks/src/seampact/signed_webhooks/clock.py	SystemClock	class	public		The system clock.
+sym	python/signed-webhooks/src/seampact/signed_webhooks/clock.py	_NANOSECONDS_PER_MILLISECOND	variable	protected		
+file	python/signed-webhooks/src/seampact/signed_webhooks/placeholders.py	The constants of a template signature scheme: the placeholders of its payload and the one algorithm computed.
+sym	python/signed-webhooks/src/seampact/signed_webhooks/placeholders.py	RAW_BODY_PLACEHOLDER	variable	public		
+sym	python/signed-webhooks/src/seampact/signed_webhooks/placeholders.py	SUPPORTED_ALGORITHM	variable	public		The only MAC this verifier computes; the IR enum is open, so another algorithm is refused by name.
+sym	python/signed-webhooks/src/seampact/signed_webhooks/placeholders.py	TIMESTAMP_PLACEHOLDER	variable	public		
+file	python/signed-webhooks/src/seampact/signed_webhooks/refusals.py	The refusals of the verifier: a scheme or a secret it cannot check safely, each with a stable code.
+sym	python/signed-webhooks/src/seampact/signed_webhooks/refusals.py	EmptySignatureSecretError	class	public		The lookup returned an empty secret, one that is neither text nor bytes, or text that does not encode as UTF-8:
+sym	python/signed-webhooks/src/seampact/signed_webhooks/refusals.py	SignaturePayloadInvalidError	class	public		The signed payload does not hold `{rawBody}` exactly once and `{ts}` at most once.
+sym	python/signed-webhooks/src/seampact/signed_webhooks/refusals.py	SignatureToleranceInvalidError	class	public		The tolerance does not fit the payload: missing for a `{ts}` payload, negative, or given without `{ts}`.
+sym	python/signed-webhooks/src/seampact/signed_webhooks/refusals.py	UnsupportedSignatureAlgorithmError	class	public		The scheme names an algorithm this verifier does not compute: a contract it cannot verify.
+file	python/signed-webhooks/src/seampact/signed_webhooks/scheme.py	A template signature scheme (ADR 0013): the MAC algorithm, the signed payload, the encoding and the tolerance.
+sym	python/signed-webhooks/src/seampact/signed_webhooks/scheme.py	SignatureEncoding	class	public		How a signature scheme writes its MAC in the header.
+sym	python/signed-webhooks/src/seampact/signed_webhooks/scheme.py	SignatureScheme	class	public		The scheme the application copies from the hook's signature template, tolerance included.
+sym	python/signed-webhooks/src/seampact/signed_webhooks/scheme.py	_refuse_unfit_tolerance	function	protected	2	
+file	python/signed-webhooks/src/seampact/signed_webhooks/secret_lookup.py	The secrets currently valid for a key id: one, or several during a rotation.
+sym	python/signed-webhooks/src/seampact/signed_webhooks/secret_lookup.py	SecretLookup	class	public		
+file	python/signed-webhooks/src/seampact/signed_webhooks/signed_message.py	What a template-signed request carries: the raw body and the signature header's timestamp and candidates.
+sym	python/signed-webhooks/src/seampact/signed_webhooks/signed_message.py	REDACTED	variable	public		
+sym	python/signed-webhooks/src/seampact/signed_webhooks/signed_message.py	SignedMessage	class	public		The decoded body bytes exactly as received, the signed timestamp text as received when the header carries one,
+file	python/signed-webhooks/src/seampact/signed_webhooks/verification.py	The verifier's answer: verified, or the failure that refused the request.
+sym	python/signed-webhooks/src/seampact/signed_webhooks/verification.py	SignatureFailure	class	public		Why a signature failed; the authenticate hook answers its declared 401 for each of them.
+sym	python/signed-webhooks/src/seampact/signed_webhooks/verification.py	SignatureVerification	class	public		
+file	python/signed-webhooks/src/seampact/signed_webhooks/verifier.py	Verifies a template-signed request (ADR 0013 "Where the verification happens").
+sym	python/signed-webhooks/src/seampact/signed_webhooks/verifier.py	TemplateSignatureVerifier	class	public		Verifies template-signed requests with the application's secrets; the clock is injectable for tests.
+sym	python/signed-webhooks/src/seampact/signed_webhooks/verifier.py	_BASE64	variable	protected		
+sym	python/signed-webhooks/src/seampact/signed_webhooks/verifier.py	_HEX	variable	protected		
+sym	python/signed-webhooks/src/seampact/signed_webhooks/verifier.py	_HMAC_SHA256_BYTES	variable	protected		
+sym	python/signed-webhooks/src/seampact/signed_webhooks/verifier.py	_LookedUpSecrets	class	protected		The secrets of one verification, held so that a frame capturing them shows no secret.
+sym	python/signed-webhooks/src/seampact/signed_webhooks/verifier.py	_MAX_TIMESTAMP_DIGITS	variable	protected		Longer than any Unix time in seconds for millions of years; beyond it the timestamp is outside every tolerance, and `int()` of a very lon...
+sym	python/signed-webhooks/src/seampact/signed_webhooks/verifier.py	_MILLISECONDS_PER_SECOND	variable	protected		
+sym	python/signed-webhooks/src/seampact/signed_webhooks/verifier.py	_UNIX_SECONDS	variable	protected		
+sym	python/signed-webhooks/src/seampact/signed_webhooks/verifier.py	_UsableSecrets	class	protected	3	The encoded secrets of one verification, kept in the holder through the MAC loop.
+sym	python/signed-webhooks/src/seampact/signed_webhooks/verifier.py	_as_utf8	function	protected	2	
+sym	python/signed-webhooks/src/seampact/signed_webhooks/verifier.py	_decoded_candidate	function	protected		A candidate that does not decode in the declared encoding, or decodes to the wrong length, never matches.
+sym	python/signed-webhooks/src/seampact/signed_webhooks/verifier.py	_decoded_candidates	function	protected	2	
+sym	python/signed-webhooks/src/seampact/signed_webhooks/verifier.py	_is_usable_secret	function	protected	2	
+sym	python/signed-webhooks/src/seampact/signed_webhooks/verifier.py	_signed_payload	function	protected	2	The payload with `{ts}` replaced by the timestamp text as received and `{rawBody}` by the raw bytes.

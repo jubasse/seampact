@@ -1,1 +1,1 @@
-The git pre-commit and pre-push hooks installed by pnpm install.
+The git pre-commit and post-commit hooks installed by pnpm install.

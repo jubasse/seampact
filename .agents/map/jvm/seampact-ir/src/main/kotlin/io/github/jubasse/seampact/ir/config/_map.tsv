@@ -1,0 +1,221 @@
+dir	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config		
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfig	class	public		An app config as the JVM runner reads it, from `seampact.config.yaml` or the plugin's DSL (A42).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfig.allowLocal	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfig.checks	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfig.diff	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfig.directory	constant	public	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfig.displayName	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfig.entries	constant	public	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfig.openapi	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfig.otherEntries	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfig.outDir	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfig.sources	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfig.warnings	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfigEntry	class	public		One target entry with its output root, `<outDir>/<out>`, absolute.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfigEntry.<lambda>	method	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfigEntry.apiRefs	constant	public		The entry's `api`, or each of its `apis`: an api name alone, or `<source>/<api>`.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfigEntry.artefacts	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfigEntry.document	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfigEntry.ecosystem	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfigEntry.entry	constant	public	3	One target entry with its output root, `<outDir>/<out>`, absolute.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfigEntry.exclude	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfigEntry.frameworkDocs	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfigEntry.id	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfigEntry.include	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfigEntry.link	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfigEntry.mount	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfigEntry.options	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfigEntry.root	constant	public	2	One target entry with its output root, `<outDir>/<out>`, absolute.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfigEntry.use	constant	public	6	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfigRead	interface	public		The outcome of reading an app config.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfigRead.Read	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	AppConfigRead.Refused	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	Bundle.source	constant	public	4	A bundle source, as the config writes it.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	Companion.PYPI_PREFIX	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	Companion.of	method	public	2	npm names never hold a colon, and an unscoped npm name never holds a slash.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	ConfigSource	interface	public		A source an app config names: a local contract workspace, or a bundle (ADR 0011 "The app config").
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	ConfigSource.Bundle	class	public		A bundle source, as the config writes it.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	ConfigSource.Local	class	public		A `path` source, resolved against the directory of the config that writes it.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	Local.directory	constant	public	2	A `path` source, resolved against the directory of the config that writes it.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	Read.config	constant	public	9	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	Refused.problems	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	TargetEcosystem	class	public		The runner a target entry's `use` belongs to: the forms cannot be confused (ADR 0011).
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	AppConfigReader.FILE_NAME	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	AppConfigReader.readDsl	method	public		Reads the app config a build plugin's DSL writes, as its JSON tree [dsl]; [dslName] names the block in problems (`build.gradle.kts seampa...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	AppConfigReader.readFile	method	public		Reads the app config file [file]; [displayName] names it in problems.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	AppConfigReader.readTree	method	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	DEFAULT_OUT_DIR	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	REPOSITORY_MARKER	constant	private		The directory that ends the search for a root config: a repository's top, the first one holding `.git`.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	ROOT_CONFIG_MARKER_KEY	constant	internal	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	caseFoldedAfterNfc	method	private	2	A name written composed or decomposed is one directory on a disk that ignores the difference (macOS).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	configSourceOf	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	deepCopy	method	private	6	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	duplicateIdProblems	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	frameworkDocsConflictProblems	method	private	2	`frameworkDocs: off` asks for no framework document while `nativeDocs` completes one.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	frameworkRouteSwitchOff	method	private	3	The switch that turns the framework-route check off: the whole boot check, or its framework-route check alone.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	isNestedOrSame	method	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	isStrictlyInside	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	listingRootProblems	method	private	2	A monorepo root config that lists this app is refused by name: folding a root's sources into an app waits for a JVM consumer that needs it.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	notAnAppProblem	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	outsideOutDirProblems	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	overlappingOutProblem	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	overlappingOutProblems	method	private	2	Two entries writing to the same directory, or one inside the other, would remove each other's files; so would two whose directories match...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	reservedKeyProblems	method	private	2	The DSL has no YAML reader in front of it, so its keys are checked here as the file's are.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	resolveAppConfig	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	rootListingProblems	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	switchedOffAllowListProblems	method	private	2	An allow-list of a check switched off would be dropped without a word.
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigProblem.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigProblem.kt	ConfigProblem	class	public		Why an app config, or a target entry's view of the IR, is refused: the same [code] as the Node CLI gives for the same case, a [message] a...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigProblem.kt	ConfigProblem.code	constant	public	2	Why an app config, or a target entry's view of the IR, is refused: the same [code] as the Node CLI gives for the same case, a [message] a...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigProblem.kt	ConfigProblem.fix	constant	public	2	Why an app config, or a target entry's view of the IR, is refused: the same [code] as the Node CLI gives for the same case, a [message] a...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigProblem.kt	ConfigProblem.message	constant	public	2	Why an app config, or a target entry's view of the IR, is refused: the same [code] as the Node CLI gives for the same case, a [message] a...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigProblem.kt	ConfigProblem.where	constant	public	2	Why an app config, or a target entry's view of the IR, is refused: the same [code] as the Node CLI gives for the same case, a [message] a...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigProblem.kt	formatKeyPath	method	public		A key path as the config problems print it: `targets[1].link.validators`, as the Node CLI prints it.
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	<lambda>	method	private	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	ALLOW_UNTESTED_FIX	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	ALLOW_UNTESTED_KEY	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	ALLOW_UNTESTED_RULE	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	APP_SCHEMA	constant	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	BOOT_CHECK_ARTEFACT	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	CONFIG_SCHEMAS	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	KeyProblem	class	internal		A problem the reader reports at a key before the schema check; the schema errors at or under it would repeat it.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	KeyProblem.path	constant	internal	2	A problem the reader reports at a key before the schema check; the schema errors at or under it would repeat it.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	KeyProblem.problem	constant	internal	3	A problem the reader reports at a key before the schema check; the schema errors at or under it would repeat it.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	LocatedProblem	class	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	LocatedProblem.keyPath	constant	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	LocatedProblem.problem	constant	private	6	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	MOUNT_FIX	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	MOUNT_KEY	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	MOUNT_RULE	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	ONE_OF	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	ROOT_SCHEMA	constant	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	SCHEMA_FIX	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	TARGET_USE_FIX	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	TARGET_USE_RULE	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	USE_KEY	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	hasDeeperPath	method	private	2	An outer `oneOf` fails because an inner one did; the inner one names the value to correct.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	holdsReportedPath	method	private	2	A value fails its `oneOf` because of a key reported already, such as a waiting key: that report names it.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	isAtOrUnder	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	isBelow	method	private	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	oneOfSentences	method	private	2	The forms a `oneOf` of the config schemas lets a value take, by where it sits.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	schemaProblems	method	internal		The key problems first, then the schema problems they do not cover; empty when the value is valid.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	violationProblem	method	private	2	
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigTree.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigTree.kt	ConfigPosition	class	internal	3	A one-based line and column, as the Node CLI prints them.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigTree.kt	ConfigPosition.column	constant	internal	5	A one-based line and column, as the Node CLI prints them.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigTree.kt	ConfigPosition.line	constant	internal	5	A one-based line and column, as the Node CLI prints them.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigTree.kt	ConfigTree	class	internal		A config value as JSON, from a YAML file or a build plugin's DSL (A42: the same tree), with the line and column of each key of a file, so...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigTree.kt	ConfigTree.displayName	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigTree.kt	ConfigTree.positionOf	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigTree.kt	ConfigTree.positions	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigTree.kt	ConfigTree.value	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigTree.kt	ConfigTree.whereOf	method	public		`<file>:<line>:<column> <key path>`, the position of the key when the path ends at one.
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigWaits.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigWaits.kt	BOOT_CHECK_HANDLERS	constant	private		The handler check of the boot check comes with the access hooks (ADR 0012).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigWaits.kt	ConfigWait	class	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigWaits.kt	ConfigWait.bringer	constant	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigWaits.kt	ConfigWait.path	constant	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigWaits.kt	ConfigWait.what	constant	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigWaits.kt	ENTRY_KEY_WAITS	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigWaits.kt	MODULE_LINK_BRINGER	constant	private		A module link only arises across the apps of a monorepo, and no app links across apps yet.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigWaits.kt	SERVER_ENTRY_BRINGER	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigWaits.kt	findConfigWaits	method	internal		Every key or value form of an app config that waits; [config] is the parsed value, not yet schema-checked.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigWaits.kt	targetEntryWaits	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigWaits.kt	waitProblems	method	internal		Each waiting key as the problem `config.key.waits`.
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	AliasData	class	private		`count` starts at one: `yaml` counts the anchor itself as a use.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	BYTE_ORDER_MARK	constant	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	ConfigFileRead	interface	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	ConfigFileRead.Read	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	ConfigFileRead.Refused	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	ConfigKind	class	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	ConfigKind.articled	constant	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	ConfigKind.text	constant	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	ExcessiveAliasesException	class	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	ExcessiveAliasesException.path	constant	private	5	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	MAX_ALIAS_COUNT	constant	private		`yaml`'s default `maxAliasCount`, so one config reads the same in both runners.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	MAX_CONFIG_BYTES	constant	private		The config is trusted (A46), but a stray huge file is refused before it is parsed.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	READ_TAGS	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	RESERVED_KEYS	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	Read.tree	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	Refused.problems	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	SETTINGS	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	YamlTreeBuilder	class	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	YamlTreeBuilder.aliasCountOf	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	YamlTreeBuilder.aliasData	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	YamlTreeBuilder.aliasValue	method	private	2	An alias is the anchored value itself, never a copy, under the Node CLI's `yaml` budget: each use of an anchor counts its uses times the ...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	YamlTreeBuilder.anchoredValues	constant	private		Each anchored node's value, the path it was first read at, and its alias budget data (`yaml`'s rule).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	YamlTreeBuilder.build	method	public	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	YamlTreeBuilder.buildOpen	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	YamlTreeBuilder.displayName	constant	private	7	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	YamlTreeBuilder.firstPaths	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	YamlTreeBuilder.mapping	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	YamlTreeBuilder.open	constant	private		The collections being built, by identity: an alias inside the collection it names has no JSON value.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	YamlTreeBuilder.positionOf	method	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	YamlTreeBuilder.positions	constant	private	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	YamlTreeBuilder.problems	constant	private	6	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	YamlTreeBuilder.scalar	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	YamlTreeBuilder.whereOf	method	private	6	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	floatOf	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	integerOf	method	private	2	The core schema's integer forms: decimal, `0o` octal and `0x` hexadecimal.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	parseConfigText	method	internal	2	[text] as a config tree, or the YAML and reserved-key problems refusing it.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	readConfigFile	method	internal		The file's YAML as a config tree: its presence, size, YAML syntax and reserved keys checked.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	refusedWith	method	private	6	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	sentenceOf	method	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigYaml.kt	syntaxProblem	method	private	4	
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	ApiRef.api	constant	private	26	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	ApiRef.source	constant	private	23	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	EntryView.ApiRef	class	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	EntryView.SOURCE_SEPARATOR	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	EntryView.duplicateApiProblem	method	private	2	ADR 0011 places each api under `<out>/<api>`, so two items of one entry cannot share an api name.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	EntryView.mayHoldAny	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	EntryView.of	method	public	9	The view of [entry] over the apis of its sources.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	EntryView.parseApiRef	method	private	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	EntryView.sourcesHoldingRefs	method	public	3	The sources that may hold [apiRefs], `<api>` or `<source>/<api>`, by the rule of [usedSources].
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	EntryView.unknownSourceProblems	method	public		Each `<source>/<api>` of the JVM entries whose source the app config does not define.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	EntryView.usedSources	method	public		The sources the JVM entries use (ADR 0011: a source no entry uses is never resolved), as the Node CLI's `sourcesHoldingRefs`: each source...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	EntryViewOutcome	interface	public		The outcome of an entry's view: each api it names with only the operations it keeps, or the problems.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	EntryViewOutcome.Refused	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	EntryViewOutcome.Viewed	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	FilterOutcome	interface	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	FilterOutcome.Filtered	class	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	FilterOutcome.Refused	class	public	5	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	Filtered.ir	constant	public	5	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	Refused.problems	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	Refused.problems	constant	public	10	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	SourceApi	class	public		One api a source holds, as its IR JSON document: what a bundle check or the binary's compile gives.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	SourceApi.api	constant	public	2	One api a source holds, as its IR JSON document: what a bundle check or the binary's compile gives.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	SourceApi.ir	constant	public	2	One api a source holds, as its IR JSON document: what a bundle check or the binary's compile gives.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	SourceApi.source	constant	public	2	One api a source holds, as its IR JSON document: what a bundle check or the binary's compile gives.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	Viewed.apis	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	entryWhere	method	private	6	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	filterOperations	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	isInDocument	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	matches	method	private	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	unknownSelectionProblems	method	private	2	
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/JsonMembers.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/JsonMembers.kt	booleanAt	method	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/JsonMembers.kt	requiredStringAt	method	internal		A member the schema requires.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/JsonMembers.kt	stringAt	method	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/JsonMembers.kt	stringValue	method	internal		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/JsonMembers.kt	stringsAt	method	internal		
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/LocalSourcePolicy.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/LocalSourcePolicy.kt	Companion.ALLOW_LOCAL_VARIABLE	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/LocalSourcePolicy.kt	Companion.FORCED_REFUSAL	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/LocalSourcePolicy.kt	Companion.of	method	public	2	The policy of a config whose `allowLocal` is [configured], under [environment].
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/LocalSourcePolicy.kt	Companion.refusalReason	method	public		Which setting refuses local sources, for a message: the environment variable wins.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/LocalSourcePolicy.kt	LocalSourcePolicy	class	public		Refusing local sources on shared branches (ADR 0011): `allowLocal` in the config, true when absent, and the environment variable `SEAMPAC...
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/MavenSource.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/MavenSource.kt	LATEST_PREFIX	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/MavenSource.kt	RANGE_CHARACTERS	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/MavenSource.kt	SNAPSHOT_SUFFIX	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/MavenSource.kt	isUnpinnedVersion	method	private	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/MavenSource.kt	unpinnedMavenProblems	method	internal		
+file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/WorkspaceApiNames.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/WorkspaceApiNames.kt	SINGLE_API_ENTRY	constant	private		A workspace with a single api may omit `workspace.yaml` (grammar section 1): its api file is then this one.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/WorkspaceApiNames.kt	WORKSPACE_ENTRY	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/WorkspaceApiNames.kt	workspaceApiNames	method	internal		The api names a `path` source holds, read without compiling it, as the Node CLI's `workspace-api-names.ts`: the `workspace.apis` of its `...

@@ -1,0 +1,5 @@
+dir	scripts/consumers/targets/laravel-spatie/database/migrations		
+file	scripts/consumers/targets/laravel-spatie/database/migrations/2026_01_01_000000_create_users_table.php	
+sym	scripts/consumers/targets/laravel-spatie/database/migrations/2026_01_01_000000_create_users_table.php	AnonymousClass38e9b6d60100	class	public	-	
+sym	scripts/consumers/targets/laravel-spatie/database/migrations/2026_01_01_000000_create_users_table.php	AnonymousClass38e9b6d60100.up	method	public		
+file	scripts/consumers/targets/laravel-spatie/database/migrations/2026_01_01_000001_create_permission_tables.php	Spatie's own migration, read with the permission teams on that the adapter's provider sets before it runs.

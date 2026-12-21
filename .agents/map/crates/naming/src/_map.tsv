@@ -1,0 +1,78 @@
+dir	crates/naming/src		The cross-language naming of ADR 0007.
+file	crates/naming/src/error.rs	The failure of a malformed name, never guessed around.
+sym	crates/naming/src/error.rs	NamingError	enum	pub		A name, a role, a language or an option the naming module refuses.
+file	crates/naming/src/identifier.rs	The identifier of a name in a language (ADR 0007 sections 4 and 5), and the canonical id of ADR 0004 section 9.
+sym	crates/naming/src/identifier.rs	CanonicalIdOptions	struct	pub		The options of [`canonical_id`].
+sym	crates/naming/src/identifier.rs	DEFAULT_ESCAPE_TEXT	constant	private		
+sym	crates/naming/src/identifier.rs	DIGIT_PREFIX	constant	private		
+sym	crates/naming/src/identifier.rs	Escape	struct	pub		The reserved-word escape: its text and where it goes.
+sym	crates/naming/src/identifier.rs	EscapePosition	enum	pub		Where the reserved-word escape goes.
+sym	crates/naming/src/identifier.rs	IdentifierOptions	struct	pub		The options every target offers for its own language, applied after the shared algorithm.
+sym	crates/naming/src/identifier.rs	OperationIdCase	enum	pub		The case of an operation id, `conventions.operationIds.case` (ADR 0002 section 13).
+sym	crates/naming/src/identifier.rs	PYTHON_MEMBER_DIGIT_PREFIX	constant	private		
+sym	crates/naming/src/identifier.rs	Style	enum	pub		The casing of an identifier.
+sym	crates/naming/src/identifier.rs	canonical_id	function	pub	2	The canonical id of ADR 0004 section 9 for a derived name.
+sym	crates/naming/src/identifier.rs	capitalize	function	private		
+sym	crates/naming/src/identifier.rs	digit_prefix	function	private		Pydantic keeps a `_` name as a private attribute, so a Python member takes `field_`.
+sym	crates/naming/src/identifier.rs	escape_of	function	private		
+sym	crates/naming/src/identifier.rs	identifier	function	pub	8	The identifier of `name` in `language`.
+sym	crates/naming/src/identifier.rs	is_digit	function	private		
+sym	crates/naming/src/identifier.rs	join	function	private		
+sym	crates/naming/src/identifier.rs	operation_id	function	pub		The string of an operation id for `segments` under `conventions.operationIds.case`.
+sym	crates/naming/src/identifier.rs	style_of	function	pub		The style of `role` in `language` (ADR 0007 section 4 table), or `None` when the language has no identifier for it: TypeScript enums are ...
+file	crates/naming/src/lib.rs	The cross-language naming of ADR 0007.
+sym	crates/naming/src/lib.rs	error	module	private		
+sym	crates/naming/src/lib.rs	identifier	module	private	2	
+sym	crates/naming/src/lib.rs	reserved	module	private		
+sym	crates/naming/src/lib.rs	roles	module	private		
+sym	crates/naming/src/lib.rs	split	module	private		
+file	crates/naming/src/reserved.rs	The reserved and shadowed names of each language (ADR 0007 section 5), read from the bundled `reserved-words.json`.
+sym	crates/naming/src/reserved.rs	LANGUAGES	constant	pub		Every language, in the order the vectors name them.
+sym	crates/naming/src/reserved.rs	Language	enum	pub		A target language the naming knows.
+sym	crates/naming/src/reserved.rs	Language.Err	typedef	public		
+sym	crates/naming/src/reserved.rs	Language.as_str	method	pub		The language as the vectors spell it.
+sym	crates/naming/src/reserved.rs	Language.from_str	method	public		
+sym	crates/naming/src/reserved.rs	Lists	struct	private		
+sym	crates/naming/src/reserved.rs	ListsByLanguage	typedef	private		
+sym	crates/naming/src/reserved.rs	RESERVED_WORDS_JSON	constant	private		
+sym	crates/naming/src/reserved.rs	RawFile	struct	private		
+sym	crates/naming/src/reserved.rs	RawList	struct	private	2	
+sym	crates/naming/src/reserved.rs	assert_language	function	pub	2	The language spelled `language`.
+sym	crates/naming/src/reserved.rs	is_language	function	pub		Whether `language` is one of the languages the naming knows.
+sym	crates/naming/src/reserved.rs	is_reserved	function	pub		Whether `identifier`, the final identifier of a name with `role`, collides in `language`.
+sym	crates/naming/src/reserved.rs	list_of	function	private		
+sym	crates/naming/src/reserved.rs	read_lists	function	private		One entry per language this implementation names, read by its key.
+file	crates/naming/src/roles.rs	Names as the IR stores them: word segments plus a role (ADR 0007 section 1).
+sym	crates/naming/src/roles.rs	MAX_STATUS	constant	pub(crate)		The highest status a `response` name can carry: success and redirect, what `responses` admits.
+sym	crates/naming/src/roles.rs	MIN_STATUS	constant	pub(crate)		The lowest status a `response` name can carry.
+sym	crates/naming/src/roles.rs	Name	struct	pub		A name as the IR stores it.
+sym	crates/naming/src/roles.rs	ROLES	constant	pub		Every role, in the order of ADR 0007 section 1.
+sym	crates/naming/src/roles.rs	Role	enum	pub		The role of a name (ADR 0007 section 1).
+sym	crates/naming/src/roles.rs	Role.Err	typedef	public		
+sym	crates/naming/src/roles.rs	Role.as_str	method	pub		The role as the IR spells it.
+sym	crates/naming/src/roles.rs	Role.from_str	method	public		
+sym	crates/naming/src/roles.rs	Role.suffix_role	method	pub		The role of the suffix word it takes, `None` for a role without one.
+sym	crates/naming/src/roles.rs	SuffixRole	enum	pub	14	The roles that take a suffix word, set through the `suffixes` option (ADR 0007 section 1).
+sym	crates/naming/src/roles.rs	Suffixes	struct	pub		The suffix word each derived role takes instead of its default (`input` gives `dto`).
+sym	crates/naming/src/roles.rs	Suffixes.new	method	pub		No override: every role keeps its default word.
+sym	crates/naming/src/roles.rs	Suffixes.with	method	pub	2	Replaces the word of `role`; the word is checked when a name uses it.
+sym	crates/naming/src/roles.rs	Suffixes.word_of	method	private		
+sym	crates/naming/src/roles.rs	assert_name	function	pub	2	Checks a name: valid segments, and a status exactly when the role is `response`.
+sym	crates/naming/src/roles.rs	assert_role	function	pub	2	The role spelled `role`.
+sym	crates/naming/src/roles.rs	assert_segments	function	pub		Checks that every segment is a `[a-z0-9]+` string: every identifier is built from them.
+sym	crates/naming/src/roles.rs	assert_status	function	private		
+sym	crates/naming/src/roles.rs	default_suffix	function	private		The default suffix word of each role (ADR 0007 section 1 table).
+sym	crates/naming/src/roles.rs	derive_name	function	pub		The derived name of an inline schema or a generated type (ADR 0007 section 3).
+sym	crates/naming/src/roles.rs	is_role	function	pub		Whether `role` is one of the roles of ADR 0007 section 1.
+sym	crates/naming/src/roles.rs	is_segment	function	pub(crate)		Whether `word` is a non-empty run of `[a-z0-9]`; ASCII only, as the TypeScript pattern is.
+sym	crates/naming/src/roles.rs	is_type_role	function	pub		Whether the identifier of `role` is a type, so that the shadowed type names apply to it.
+sym	crates/naming/src/roles.rs	suffix_words	function	pub		The suffix words appended after the segments of `name`, in order.
+file	crates/naming/src/split.rs	Splitting a written name into segments (ADR 0007 section 2).
+sym	crates/naming/src/split.rs	Kind	enum	private		
+sym	crates/naming/src/split.rs	NameSource	enum	pub		Where a written name comes from; it decides what a name without any segment means.
+sym	crates/naming/src/split.rs	SegmentsOptions	struct	pub		The options of [`segments_of`].
+sym	crates/naming/src/split.rs	SegmentsResult	enum	pub		The segments of a written name in its context, or the reason there is none.
+sym	crates/naming/src/split.rs	kind_of	function	private		
+sym	crates/naming/src/split.rs	lowered	function	private	4	
+sym	crates/naming/src/split.rs	segments_of	function	pub	2	The segments of a written name in its context (ADR 0007 section 2, last paragraph).
+sym	crates/naming/src/split.rs	split_name	function	pub		Splits a written name with the four rules of ADR 0007 section 2.

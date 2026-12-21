@@ -1,0 +1,32 @@
+dir	scripts/consumers/targets/laravel/suite		
+file	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	Runs the shared http suite's `default`, `hand-written`, `boot` and `pack:laravel` profiles against the assembled Laravel consumer (ADR 00...
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	ABOVE_BATCH_LIMIT_BYTES	constant	private		
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	BOOT_ROUTES_CACHE	constant	private		
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	BOOT_TIMEOUT_MS	constant	private		
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	GATE_DENIED_TOKEN	constant	private	2	The token the user hook double answers with Laravel's AuthorizationException (UserHook::GATE_DENIED_TOKEN).
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	GENERAL_CHANNEL	constant	private		
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	GUARD_DENIED_TOKEN	constant	private	2	The token it answers with Laravel's AuthenticationException (UserHook::GUARD_DENIED_TOKEN).
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	NATIVE_LAYER_HEADER	constant	private		The header the sample app's NativeLayers middleware reads (NativeLayers::HEADER).
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	PROBLEM_JSON	constant	private		
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	SUITE_TIMEOUT_MS	constant	private		
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	TARGET	constant	private		
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	TARGET_PROFILES	constant	private		
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	TASK_PATH	constant	private		
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	app	constant	private	3	
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	bootAppDirectoryOf	constant	private		
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	bootRun	function	private		A boot is `route:cache`, which boots a fresh app and runs the boot check as an HTTP boot without a route cache does; its cache goes to a ...
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	createTaskThrough	function	private		
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	credentials	constant	private		
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	describeHttpProfile	function	private		
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	packApp	constant	private		
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	problemCode	function	private		
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	readCredentials	function	private	2	
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	reportDirectory	constant	private		
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	requiredEnvironment	function	private	7	
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	runBootProfile	function	private		A variant built from another app config boots that config's app (`boot-apps.ts`); the other cases boot the first.
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	signedIn	function	private		
+file	scripts/consumers/targets/laravel/suite/laravel-app.ts	Serves the assembled Laravel consumer for the http suite.
+sym	scripts/consumers/targets/laravel/suite/laravel-app.ts	startLaravelApp	function	export		
+file	scripts/consumers/targets/laravel/suite/suite-refusals.ts	The cases the Laravel consumer does not run, by case id, with the reason: the paging cases its target refuses or fails by a known bug; it...
+sym	scripts/consumers/targets/laravel/suite/suite-refusals.ts	LARAVEL_SUITE_REFUSALS	constant	export		
+file	scripts/consumers/targets/laravel/suite/vitest.config.ts	Runs the http suite against the assembled Laravel consumer; never part of the repository's own test run.

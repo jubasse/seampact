@@ -1,0 +1,14 @@
+dir	jvm/seampact-signed-webhooks		Verifies template-signed webhooks (HMAC-SHA256) behind th...
+sub	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks	
+file	jvm/seampact-signed-webhooks/README.md	Verifies template-signed webhooks (HMAC-SHA256) behind the seampact authenticate hook.
+file	jvm/seampact-signed-webhooks/build.gradle.kts	seampact-signed-webhooks (ADR 0013): the optional helper that verifies a template-signed webhook behind the authenticate hook, plain Java...
+sym	jvm/seampact-signed-webhooks/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-signed-webhooks/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-signed-webhooks/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-signed-webhooks/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-signed-webhooks/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-signed-webhooks/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-signed-webhooks/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-signed-webhooks/build.gradle.kts	repositoryRoot	constant	public		
+sym	jvm/seampact-signed-webhooks/build.gradle.kts	runtimeDependencies	constant	public		
+sym	jvm/seampact-signed-webhooks/build.gradle.kts	verifyNoRuntimeDependency	constant	public		

@@ -1,0 +1,18 @@
+dir	scripts/consumers/targets/front		
+file	scripts/consumers/targets/front/vitest.config.mts	The front consumer's Vitest projects: a browser project on Playwright Chromium for `test/front`, and, when the base overlay provides a se...
+sym	scripts/consumers/targets/front/vitest.config.mts	PREBUNDLED_WHEN_INSTALLED	constant	private		The frameworks a browser test reaches only through `.mts` modules, which Vite's dependency scan does not read: pre-bundled up front when ...
+sym	scripts/consumers/targets/front/vitest.config.mts	PROXIED_PATHS	constant	private		The paths the page sends to the server: the base paths of the reference contract (`fixtures/reference`, copied into every consumer) and t...
+sym	scripts/consumers/targets/front/vitest.config.mts	ProxyRule	interface	private		
+sym	scripts/consumers/targets/front/vitest.config.mts	RunningServer	interface	private		
+sym	scripts/consumers/targets/front/vitest.config.mts	RunningServer.close	method	public		
+sym	scripts/consumers/targets/front/vitest.config.mts	SERVER_ENTRY	constant	private		
+sym	scripts/consumers/targets/front/vitest.config.mts	STRIPPED_PREFIX	constant	private		The prefix a page calls the api under when the proxy strips it before the server sees the path.
+sym	scripts/consumers/targets/front/vitest.config.mts	browserProject	function	private	2	
+sym	scripts/consumers/targets/front/vitest.config.mts	closeOnVitestClose	function	private	2	
+sym	scripts/consumers/targets/front/vitest.config.mts	installedOf	function	private	2	An entry is installed when its package is: `@angular/common/http` has no directory of its own.
+sym	scripts/consumers/targets/front/vitest.config.mts	isServerEntry	function	private	2	
+sym	scripts/consumers/targets/front/vitest.config.mts	nodeProjects	function	private	2	
+sym	scripts/consumers/targets/front/vitest.config.mts	packageNameOf	function	private	2	
+sym	scripts/consumers/targets/front/vitest.config.mts	proxyTo	function	private	2	
+sym	scripts/consumers/targets/front/vitest.config.mts	server	constant	private	8	
+sym	scripts/consumers/targets/front/vitest.config.mts	startProvidedServer	function	private	2	The base overlay's server entry imports the generated `.js` specifiers of `.ts` files, which tsx resolves.

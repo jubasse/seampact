@@ -1,0 +1,9 @@
+dir	packages/tools/binary	@seampact/binary	The standalone compiler binary (ADR 0010): the seampact C...
+sub	packages/tools/binary/scripts	
+sub	packages/tools/binary/src	The standalone compiler binary: the CLI entry the single ...
+file	packages/tools/binary/README.md	The standalone compiler binary (ADR 0010): the seampact CLI as a Node single executable application (SEA) on Node 24.21.0, for linux x64 ...
+doc	packages/tools/binary/README.md	#	@seampact/binary		binary bundle generate ir seampact-compiler
+doc	packages/tools/binary/README.md	##	Build		generate
+doc	packages/tools/binary/README.md	##	Release		ir seampact-compiler
+doc	packages/tools/binary/README.md	##	macOS: unsigned		
+doc	packages/tools/binary/README.md	##	Reference: the SEA spike		

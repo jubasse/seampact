@@ -1,0 +1,10 @@
+dir	examples/laravel-vue/api		
+sub	examples/laravel-vue/api/app/Http/Controllers	
+sub	examples/laravel-vue/api/app/Notes	
+sub	examples/laravel-vue/api/app/Providers	
+sub	examples/laravel-vue/api/app/Rules	
+sub	examples/laravel-vue/api/bootstrap	
+sub	examples/laravel-vue/api/config	
+sub	examples/laravel-vue/api/public	
+file	examples/laravel-vue/api/artisan	
+sym	examples/laravel-vue/api/artisan	app	variable	public		

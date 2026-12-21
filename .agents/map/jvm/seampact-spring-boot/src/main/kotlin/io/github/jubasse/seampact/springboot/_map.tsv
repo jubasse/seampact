@@ -1,0 +1,479 @@
+dir	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot		
+file	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/AuthenticateRequests.kt	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/AuthenticateRequests.kt	AUTHENTICATE_REQUEST	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/AuthenticateRequests.kt	EXTENSIONS_TYPE	constant	private		The operation's extension values: untyped until an api declares extension keys (refused until then).
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/AuthenticateRequests.kt	HOOKS_PACKAGE	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/AuthenticateRequests.kt	OPERATION_REF	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/AuthenticateRequests.kt	REQUEST_VIEW	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/AuthenticateRequests.kt	SIGNED_REQUEST	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/AuthenticateRequests.kt	SIGNED_TEMPLATE_REQUEST	constant	internal		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/AuthenticateRequests.kt	authenticateRequestTypes	method	internal		The authenticate request of one identity and its credentials record (ADR 0022 "Options and registration"): the request narrows `seampact-...
+file	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractExceptions.kt	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractExceptions.kt	ContractExceptions	class	internal		The api's checked exception base and one final exception per error code the kept operations list (ADR 0012 "Errors the handler answers"):...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractExceptions.kt	ContractExceptions.abstractAccessor	method	private	3	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractExceptions.kt	ContractExceptions.baseType	method	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractExceptions.kt	ContractExceptions.constant	method	private	3	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractExceptions.kt	ContractExceptions.exceptionType	method	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractExceptions.kt	ContractExceptions.layout	constant	internal		The api's checked exception base and one final exception per error code the kept operations list (ADR 0012 "Errors the handler answers"):...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractExceptions.kt	ContractExceptions.mapper	constant	internal		The api's checked exception base and one final exception per error code the kept operations list (ADR 0012 "Errors the handler answers"):...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractExceptions.kt	ContractExceptions.serialVersionField	method	private	3	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractExceptions.kt	OBJECTS	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractExceptions.kt	SERIAL_VERSION	constant	private		
+file	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractTableType.kt	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractTableType.kt	BOOT_CHECK	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractTableType.kt	CHUNK_CHARACTERS	constant	private		A Java string constant holds at most 65535 UTF-8 bytes: a chunk of 8000 characters always fits.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractTableType.kt	CONTRACT_SCOPE	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractTableType.kt	DECLARATION_MEMBERS	constant	private		The declarations the boundary reads beside the kept operations and the schemas and enums they reach.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractTableType.kt	EXEMPT_IDEMPOTENCY	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractTableType.kt	FRAMEWORK_DOCS_KEEP	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractTableType.kt	HOOKS_OFF	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractTableType.kt	STRICT_SCOPE	constant	private		Which app routes the framework-route check reads: those under the contract's base paths, or every one.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractTableType.kt	TOOLING_MEMBERS	constant	private		IR members only tooling reads; the boundary never does.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractTableType.kt	UNION_TAG_DERIVATION	constant	private		The one derived header param that is part of the request: it selects the body variant of a header-tagged union.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractTableType.kt	contractTable	method	private	3	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractTableType.kt	contractTableType	method	internal		The api's contract table (ADR 0022 "Placement"): the IR view of the kept operations, the declarations they read and the entry's settings,...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractTableType.kt	fingerprintHeaders	method	internal	3	Per idempotent operation, the header params the author declared and a union tag, lower case: the only headers its fingerprint digests.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractTableType.kt	isFingerprinted	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractTableType.kt	settings	method	private	5	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ContractTableType.kt	withoutToolingMembers	method	private	2	
+file	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/FormatForms.kt	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/FormatForms.kt	PAYLOAD_SLOT	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/FormatForms.kt	RENDERED_ENVELOPE_SLOTS	constant	private		The slots an item, table or list envelope may write that the boundary fills; `$meta` stays without a value while format meta members are ...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/FormatForms.kt	checkSuccessFormat	method	internal		The format's success shape of a response with a body (ADR 0002 section 13), as the Node and PHP targets render it: an item, table or list...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/FormatForms.kt	slotPath	method	private	2	The member names down to [slot], reached through named object members only; null when the template never writes it.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/FormatForms.kt	successShapeOf	method	private	2	
+file	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerForms.kt	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerForms.kt	IDENTITY_HEADERS_FIX	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerForms.kt	IDENTITY_HEADERS_HANDLER	constant	public		The code of the warning on an identity's `headers`, the rights-version header among them.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerForms.kt	IDENTITY_RESPONSE_HEADER	constant	public		The form of the refusal of an identity header the server would write on a response.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerForms.kt	IdentityHeaders	class	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerForms.kt	IdentityHeaders.identityId	constant	public	3	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerForms.kt	IdentityHeaders.requestSideUses	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerForms.kt	IdentityHeaders.responseSide	constant	public	2	The name of each response-side header that applies to the operation, by header id.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerForms.kt	SpringBootWarning	class	public		A form the generated boundary validates but does not enforce, which the handler owes (ADR 0016 "Left to the handler"): generation goes on...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerForms.kt	SpringBootWarning.code	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerForms.kt	SpringBootWarning.fix	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerForms.kt	SpringBootWarning.member	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerForms.kt	SpringBootWarning.message	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerForms.kt	SpringBootWarning.operation	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerForms.kt	handlerFormWarnings	method	internal		One warning per operation whose identity declares request headers, as on the Node servers: the boundary validates them as declared header...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerForms.kt	identityHeaders	method	private	3	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerForms.kt	isResponseSide	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerForms.kt	refuseIdentityResponseHeaders	method	internal		Refuses by name each identity header an operation would write on its responses, at the header's declaration: no handler can write it, a r...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerForms.kt	responseHeaderName	method	private	2	A versionToken answers on every success of the identity; another semantic only where its `for` applies.
+file	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerTypes.kt	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerTypes.kt	CONTROL_CHARACTER	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerTypes.kt	DOCUMENTED	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerTypes.kt	ELEMENT_TYPE	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerTypes.kt	ENCODED_SEGMENT_FIX	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerTypes.kt	PATTERN_WILDCARD	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerTypes.kt	PERCENT_ENCODED_PATH_CHARACTER	constant	private		The characters a client percent-encodes in a path: controls, space, `"`, `<`, `>`, `^`, a backquote, `\`, DEL and every non-ASCII charact...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerTypes.kt	PLACEHOLDER_END	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerTypes.kt	PLACEHOLDER_START	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerTypes.kt	REQUEST_MAPPING	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerTypes.kt	REQUEST_METHOD	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerTypes.kt	RETENTION	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerTypes.kt	RETENTION_POLICY	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerTypes.kt	SYNTAX_SEGMENT_FIX	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerTypes.kt	TARGET	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerTypes.kt	attribute	method	private	3	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerTypes.kt	composedAnnotation	method	internal		The composed annotation of an operation (ADR 0022 "Placement"): `@RequestMapping` with the method and the full contract path under the en...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerTypes.kt	endpointsTypes	method	internal		The endpoints interface of each resource (ADR 0007 `handlers: perResource`): one synchronous method per operation, taking its input recor...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerTypes.kt	refusePath	method	private	4	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerTypes.kt	requestMethod	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerTypes.kt	springPattern	method	internal	2	The `PathPatternParser` pattern of a contract path: each `{name}` segment becomes `{p1}`, `{p2}`...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/HandlerTypes.kt	withControlsEscaped	method	private	2	A control character is printed as `\u0007`, never raw, since the CLI prints the message as is.
+file	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	<lambda>	method	public	-	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	<lambda>	method	public	-	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	<lambda>	method	public	-	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	IdentityNames	class	internal		The class names of one identity's authenticate request and its credentials.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	IdentityNames.credentials	constant	internal	2	The class names of one identity's authenticate request and its credentials.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	IdentityNames.hook	constant	internal		The class names of one identity's authenticate request and its credentials.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	IdentityNames.request	constant	internal	2	The class names of one identity's authenticate request and its credentials.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	JavaLayout	class	internal		Every Java name the target writes for one api, computed once (ADR 0022 "Placement"): schema types under `<package>.schemas`, the operatio...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	JavaLayout.ir	constant	internal	19	Every Java name the target writes for one api, computed once (ADR 0022 "Placement"): schema types under `<package>.schemas`, the operatio...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	OperationNames	class	internal		The class names of one operation; the input parts exist when the operation declares them.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	OperationNames.annotation	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	OperationNames.endpoints	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	OperationNames.errors	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	OperationNames.headers	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	OperationNames.input	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	OperationNames.method	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	OperationNames.page	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	OperationNames.path	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	OperationNames.query	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	OperationNames.result	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	OperationNames.scopes	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	claim	method	private	14	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	code	method	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	credentialSchemes	method	internal		The schemes whose credentials an identity reads, in declaration order without repeats.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	endpointsOwner	method	private	4	A resource's operations share one interface; one without a resource joins its surface's, as on the Node targets.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	enumClass	method	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	errorArm	method	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	errorClass	method	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	identity	method	public	6	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	identityId	method	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	identityOf	method	internal		The identity an operation authenticates with, null on a public route.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	javaIdentifier	method	internal		The Java identifier of [segments] in [role] (ADR 0007 sections 4 and 5, Java column).
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	kept	constant	internal		Every Java name the target writes for one api, computed once (ADR 0022 "Placement"): schema types under `<package>.schemas`, the operatio...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	memberIdentifier	method	internal		The member identifier of a wire name, or of its `codeName` when it has one.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	operation	method	public	13	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	operationNamesOf	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	principalClass	method	public		The class of an identity's principal schema; null for an identity whose principal is not one schema.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	runtime	method	public	2	A class of seampact-spring-runtime, which the generated code imports (ADR 0025).
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	schema	method	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	schemaClass	method	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	schemaId	method	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaLayout.kt	typeIdentifier	method	private	3	
+file	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	Companion.DECIMAL_MAX_CLASS	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	Companion.DECIMAL_MIN_CLASS	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	Companion.MAX_CLASS	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	Companion.MIN_CLASS	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	Companion.SIZE_CLASS	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	Companion.STRING_FORMAT_TYPES	constant	public	2	Portable string formats with a java.time, java.util or java.math type; any other format stays a String, checked by the generated structur...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	Companion.of	method	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	DECIMAL_FORMAT	constant	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	JavaTypes.BIG_DECIMAL	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	JavaTypes.FIELD	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	JavaTypes.JACKSON_INJECT	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	JavaTypes.JSON_FORMAT	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	JavaTypes.JSON_IGNORE	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	JavaTypes.JSON_INCLUDE	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	JavaTypes.JSON_NODE	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	JavaTypes.JSON_PROPERTY	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	JavaTypes.LIST	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	JavaTypes.LOCAL_DATE	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	JavaTypes.MAP	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	JavaTypes.NOT_NULL	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	JavaTypes.OBJECT	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	JavaTypes.OFFSET_DATE_TIME	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	JavaTypes.OPTIONAL	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	JavaTypes.OPT_BOOLEAN	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	JavaTypes.OVERRIDE	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	JavaTypes.PAGE	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	JavaTypes.PAGEABLE	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	JavaTypes.STRING	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	JavaTypes.UUID	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	JavaTypes.VALID	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	Presence	class	internal		How a member holds its value (ADR 0022 "Types and validation").
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	RecordComponent	class	internal		One component of a generated record.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	RecordComponent.injectedAs	constant	public		The id of a value the boundary injects when it binds the record, never read from the request.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	RecordComponent.name	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	RecordComponent.redacted	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	RecordComponent.type	constant	public	30	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	RecordComponent.wireName	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	RecordComponent.withheld	constant	public		Left out of the record's Jackson serialization and of its `toString()`: not a wire value, may hold sensitive data.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	RecordComponent.writtenAsString	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	TypeMapper	class	internal		Java types of IR type uses, carrying the Bean Validation constraints whose Jakarta meaning is the contract's: `@Min`, `@Max`, `@DecimalMi...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	TypeMapper.arrayType	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	TypeMapper.bound	method	private	6	`@Min` and `@Max` take a long, so an inclusive whole bound of an integer uses them; any other bound is a `@DecimalMin` or `@DecimalMax` w...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	TypeMapper.boundAnnotations	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	TypeMapper.layout	constant	internal		Java types of IR type uses, carrying the Bean Validation constraints whose Jakarta meaning is the contract's: `@Min`, `@Max`, `@DecimalMi...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	TypeMapper.memberType	method	public		The type of a member with [presence]; a type the layout did not name is reported by [KeptForms] already.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	TypeMapper.required	method	private	3	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	TypeMapper.scalarType	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	TypeMapper.schemaReference	method	public		A required, validated reference to a generated record.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	TypeMapper.valueType	method	private	5	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	TypeMapper.wholeLiteral	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	isDecimal	method	internal	2	Whether a type use, or the items of an array of it, is a decimal: a `BigDecimal` written as a JSON string.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	isNullable	method	internal	2	Whether a type use, written as a parameter or an item, may be JSON null.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	isSensitive	method	internal		Whether a type use, or the items of an array of it, is a use of a scalar declared sensitive (ADR 0022 "Redaction").
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	recordConstructor	method	internal		The canonical constructor's parameters, each with `@JsonProperty` when its wire name differs from the Java name, `@JacksonInject` when th...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	redactedToString	method	internal		The generated `toString()` of a record or exception (ADR 0022 "Redaction"): the record's own form, `Name[a=1, b=2]` read through the acce...
+file	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	BODY_SOURCE	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	BUCKET_KEY_SOURCES	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	CHECKED_STRING_FORMATS	constant	private		The string formats the boundary runtime's structural pass checks.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	CONSUMER_BODY_MEDIA	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	ETAG_DERIVATION	constant	internal		The derivation of the 304 an ETag answers: the boundary's, never the handler's.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	HEADER_SOURCE	constant	internal		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	INT64_FORMAT	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	JSON_MEDIA	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms	class	internal		What one api's generation reads from its kept operations (ADR 0022 "Refused by name or waiting"): the operations, and the object schemas,...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.<lambda>	method	public	-	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.checkApiForms	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.checkBucket	method	private	2	A throttle rule's bucket: its key reads the request's path, a resolved scope or the principal.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.checkOperationForms	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.checkRuntimeForms	method	private	2	Forms the boundary runtime does not run yet, refused by name as on the Node targets.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.checkSignatureScheme	method	private	2	A signed identity's scheme: a named header, verified by its template with a key id the contract writes.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.enums	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.errors	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.identities	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.index	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.ir	constant	internal	41	What one api's generation reads from its kept operations (ADR 0022 "Refused by name or waiting"): the operations, and the object schemas,...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.objects	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.operation	constant	public	3	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.operations	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.readAccessDeclarationKeys	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.readAccessDeclarations	method	private	2	The rights, rules and scopes an operation asks: a declared params schema is generated, and an extension value is refused once, since no h...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.readCredentialSchemes	method	private	2	The query and HTTP Basic schemes no Spring boundary reads a credential from, refused as the Node servers do.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.readError	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.readIdentity	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.readOperation	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.readPrincipal	method	private	3	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.readRequirementParams	method	private	3	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.readResponse	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.readScalar	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.readSchema	method	private	5	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.readType	method	private	5	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.refusals	constant	internal		What one api's generation reads from its kept operations (ADR 0022 "Refused by name or waiting"): the operations, and the object schemas,...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.refuseExtensions	method	private	4	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.responseHeaders	constant	public		The response headers the boundary writes from each response's own IR headers.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.rightParams	constant	public		The params schema of each asked right and rule that declares one: its decide request carries it typed.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	KeptForms.ruleParams	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	OUTPUT_DIRECTION	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	PATH_SOURCE	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	PAYLOAD_SHAPES	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/KeptForms.kt	TOP_LEVEL_POINTER	constant	private		
+file	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt	Companion.of	method	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt	NATIVE_DOCS_ARTEFACT	constant	internal		The entry's `artefacts` member that turns the springdoc annotations on.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt	NativeDocs	class	internal		Whether the endpoints interfaces carry springdoc's annotations (ADR 0022, `artefacts.nativeDocs`).
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt	OBJECT_SCHEMA_TYPE	constant	private		The OpenAPI type of a table body, whose values the additional properties schema names.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt	SWAGGER_ANNOTATIONS	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt	SWAGGER_API_RESPONSE	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt	SWAGGER_ARRAY_SCHEMA	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt	SWAGGER_CONTENT	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt	SWAGGER_OPERATION	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt	SWAGGER_PARAMETER	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt	SWAGGER_SCHEMA	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt	implementationSchema	method	private	3	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt	springdocContent	method	private	2	An empty `@Content` documents a response without a body; null when the annotations cannot name the body's type.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt	springdocHiddenInput	method	internal		Hides the handler's `input` record from springdoc: the boundary binds it, never Spring's argument resolvers.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt	springdocOperation	method	internal		springdoc's `@Operation` of a contract operation: its id, its docs, whether it is deprecated, and one `@ApiResponse` per declared success...
+file	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/OperationTypes.kt	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/OperationTypes.kt	CREDENTIAL_DERIVATION_PREFIXES	constant	private		Header parameters that carry a credential or its CSRF companion: printed redacted, like the credentials record, as is a parameter of a se...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/OperationTypes.kt	OperationTypes	class	internal		The Java types of one operation: its input records, its result and its typed error result.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/OperationTypes.kt	OperationTypes.errorsType	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/OperationTypes.kt	OperationTypes.inputTypes	method	public		The input record and the path, query and headers records it holds, when the operation declares them.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/OperationTypes.kt	OperationTypes.layout	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/OperationTypes.kt	OperationTypes.mapper	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/OperationTypes.kt	OperationTypes.pageItemType	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/OperationTypes.kt	OperationTypes.paramComponents	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/OperationTypes.kt	OperationTypes.refusals	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/OperationTypes.kt	OperationTypes.responseBody	method	public	2	The Java type of a response's body, the `body` of its result arm; null without a body.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/OperationTypes.kt	OperationTypes.resultTypes	method	public		The result: a sealed interface whose arms are one record per declared success status (`Status200`) and the typed error result, itself a s...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/OperationTypes.kt	OperationTypes.scopesType	method	private	2	One component per scope the operation runs in, outermost first, each the scope its resolver answered.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/OperationTypes.kt	PRINCIPAL_COMPONENT	constant	private		The input components the boundary injects from what the access steps resolved, never read from the request; the runtime's input step inje...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/OperationTypes.kt	RESOLVED_SCOPE	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/OperationTypes.kt	SCOPES_COMPONENT	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/OperationTypes.kt	SCOPE_INJECTION_PREFIX	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/OperationTypes.kt	STATUS_ARM_PREFIX	constant	internal		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/OperationTypes.kt	boxedArgument	method	private	4	
+file	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt	EACH_ITEM_SLOT	constant	private		The slot `$each` binds to each item inside its `$as` (ADR 0002 section 13); the renderer fills it, so it is never a page or envelope slot.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt	ITEMS_MEMBER	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt	PAGEABLE_COMPONENT	constant	internal		The input component a `springPage` list's handler reads its Spring Data `Pageable` from.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt	PAGE_SLOT	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt	RENDERED_PAGE_SLOTS	constant	private		The slots a page template may write that the boundary fills: the response roles, the request path and status, and the format's `$meta` (A...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt	SPRING_PACK_LAYER	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt	SPRING_PAGE_STYLE	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt	STRUCTURED_PAGE_SLOTS	constant	private		The page slots whose value is an array or an object, never a header value.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt	checkPageTemplates	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt	checkPaging	method	internal	2	The paging forms of one list (ADR 0022 "Query and bounded values"): the style resolves, its request roles are read from the query, and ev...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt	checkRestrictedSortKeys	method	private	2	A sort key a right restricts: the boundary does not ask that right yet (ADR 0012 step 7), as on the PHP targets.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt	checkSlots	method	private	5	An offset kind has no page number of its own: its base is not declared.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt	checkSpringSortKeys	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt	isScalarTemplate	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt	isSpringPageList	method	internal		Whether [operation] is a list paged by the `springPage` style of `@seampact/pack-spring`, whose handler takes a Spring Data `Pageable` an...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt	pageRecord	method	internal		The page a paged list's handler returns (ADR 0002 section 14): its items, and the members its style asks for beside them; the cursors are...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt	springSortProperties	method	internal		The Java member each sort key of a `springPage` list names, the property Spring Data sorts the entity by: the item's member of that wire ...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt	templateSlots	method	internal	2	The slot names a template writes, at any depth, without the item each `$each` binds.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/PagingForms.kt	usesSpringPages	method	internal		Whether any kept operation of the api is a `springPage` list, so the Spring Data bridge is generated.
+file	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ResponseHeaderEntries.kt	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ResponseHeaderEntries.kt	CONCURRENCY_DERIVATION	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ResponseHeaderEntries.kt	ResponseHeaderEntries	class	internal		The response headers the boundary writes from a response's own IR headers (ADR 0004 section 7), listed in the contract table's settings (...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ResponseHeaderEntries.kt	ResponseHeaderEntries.dateEntry	method	private	3	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ResponseHeaderEntries.kt	ResponseHeaderEntries.entityTagEntry	method	private	2	The `ETag` of an item versioned by `If-Match`, from the item property the version is compared with.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ResponseHeaderEntries.kt	ResponseHeaderEntries.entries	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ResponseHeaderEntries.kt	ResponseHeaderEntries.entryOf	method	private	2	Null for a header another step writes, or one refused.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ResponseHeaderEntries.kt	ResponseHeaderEntries.ir	constant	internal	8	The response headers the boundary writes from a response's own IR headers (ADR 0004 section 7), listed in the contract table's settings (...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ResponseHeaderEntries.kt	ResponseHeaderEntries.isSameOrigin	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ResponseHeaderEntries.kt	ResponseHeaderEntries.read	method	public		Reads the headers of one response; a response without a header the boundary writes lists nothing.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ResponseHeaderEntries.kt	ResponseHeaderEntries.refusals	constant	internal		The response headers the boundary writes from a response's own IR headers (ADR 0004 section 7), listed in the contract table's settings (...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ResponseHeaderEntries.kt	ResponseHeaderEntries.resourceField	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ResponseHeaderEntries.kt	ResponseHeaderEntries.successorLinkEntry	method	private	2	The successor's contract path; the boundary puts it under the entry's mount and fills its params from the request.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ResponseHeaderEntries.kt	ResponseHeaderEntries.toJson	method	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/ResponseHeaderEntries.kt	SUNSET_DATE	constant	private		RFC 8594 and RFC 9110 section 5.6.7: the IMF-fixdate of the day at 00:00:00 GMT.
+file	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/RuntimeImports.kt	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/RuntimeImports.kt	RUNTIME_PACKAGE	constant	internal		The package of seampact-spring-runtime, which every api's generated code imports.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/RuntimeImports.kt	SPRING_DATA_PAGES	constant	internal		The runtime class that builds Spring Data's `Pageable` and reads its `Page`, named only by a `springPage` list.
+file	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SchemaTypes.kt	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SchemaTypes.kt	MemberNames	class	internal	2	The member names of one record: each Java name once, a second one refused by name.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SchemaTypes.kt	MemberNames.claim	method	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SchemaTypes.kt	MemberNames.claimed	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SchemaTypes.kt	MemberNames.owner	constant	internal		The member names of one record: each Java name once, a second one refused by name.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SchemaTypes.kt	MemberNames.refusals	constant	internal	5	The member names of one record: each Java name once, a second one refused by name.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SchemaTypes.kt	enumType	method	internal		An enum per enum declaration, each constant carrying its wire value.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SchemaTypes.kt	generatedRecord	method	internal	2	A public record with the canonical constructor of [components] and its redacted `toString()`.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SchemaTypes.kt	objectRecord	method	internal		A final record per object schema, its members in declaration order, sensitive ones redacted.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SchemaTypes.kt	redactionType	method	internal		The api's redaction constant: `seampact-hooks`'s own is package-private (ADR 0022 "Redaction").
+file	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt	AccessKind	class	private		The access kinds a matcher groups, in the order the matchers class declares them.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt	AccessKind.description	constant	private		The access kinds a matcher groups, in the order the matchers class declares them.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt	AccessKind.member	constant	private		The access kinds a matcher groups, in the order the matchers class declares them.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt	BEAN	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt	CONFIGURATION	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt	CUSTOMIZER	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt	HTTP_SECURITY	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt	ORDER	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt	ORDERED	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt	REQUEST_MATCHER	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt	SECURITY_REFUSALS	constant	internal		The runtime class answering Spring Security's refusals, named only by the Spring Security beans.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt	STRING_SET	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt	accessKindsOf	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt	matchersType	method	private	2	Each kind matches by the operation the boundary filter matched, its most specific route, so a template of one kind never covers a literal...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt	securityBean	method	private	4	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt	securityConfiguration	method	internal		The Spring Security configuration class of the api, imported by its boundary configuration.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt	securityConfigurationType	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt	securityMatchers	method	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SecurityTypes.kt	securityTypes	method	internal		The api's Spring Security beans, in classes of their own so an app without Spring Security never compiles against them (ADR 0022 "Native ...
+file	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootEntry.kt	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootEntry.kt	ACCESS_HOOKS	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootEntry.kt	BOOT_CHECK	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootEntry.kt	FrameworkRoute	class	public	2	One framework route the boot check accepts outside the contract (ADR 0011 `frameworkRoutes`, FR-25).
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootEntry.kt	FrameworkRoute.method	constant	public		One framework route the boot check accepts outside the contract (ADR 0011 `frameworkRoutes`, FR-25).
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootEntry.kt	FrameworkRoute.path	constant	public		One framework route the boot check accepts outside the contract (ADR 0011 `frameworkRoutes`, FR-25).
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootEntry.kt	FrameworkRoute.reason	constant	public		One framework route the boot check accepts outside the contract (ADR 0011 `frameworkRoutes`, FR-25).
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootEntry.kt	FrameworkRoute.toJson	method	internal		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootEntry.kt	SpringBootEntry	class	public		One spring-boot target entry of the app config, as a build plugin reads it (ADR 0011 "The app config"): its [id], its `options`, `artefac...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootEntry.kt	SpringBootEntry.artefacts	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootEntry.kt	SpringBootEntry.frameworkDocs	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootEntry.kt	SpringBootEntry.frameworkRoutes	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootEntry.kt	SpringBootEntry.id	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootEntry.kt	SpringBootEntry.link	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootEntry.kt	SpringBootEntry.mount	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootEntry.kt	SpringBootEntry.options	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootEntry.kt	checkArtefact	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootEntry.kt	checkEntry	method	internal		The entry members this release cannot serve, each refused by name with the release that brings it.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootEntry.kt	waitingEntryMember	method	private	3	
+file	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	Companion.BODY_VALIDATION	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	Companion.CATCH_ALL	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	Companion.DEFAULT_INDENT_SPACES	constant	internal		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	Companion.FRAMEWORK_ETAG	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	Companion.HANDLERS	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	Companion.INDENT	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	Companion.KNOWN_KEYS	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	Companion.LAYOUT	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	Companion.MATCHERS	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	Companion.MAX_INDENT_SPACES	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	Companion.NAMING_KEYS	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	Companion.PACKAGE	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	Companion.PER_RESOURCE	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	Companion.RESPONSES	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	Companion.SPRING_SECURITY	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	Companion.booleanValue	method	private	3	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	Companion.enumValue	method	private	3	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	Companion.indentOf	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	Companion.namingOptionRefused	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	Companion.packageOf	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	Companion.parse	method	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	Companion.pointer	method	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	Companion.refusal	method	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	Companion.refuseHandlers	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	Companion.refuseLayout	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	Companion.springSecurityOf	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	Companion.unknownKey	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	FrameworkEtagMode	class	public		What happens to an ETag the boundary did not set.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	FrameworkEtagMode.wire	constant	public	2	What happens to an ETag the boundary did not set.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	ResponsesMode	class	public		What a reply outside the contract does (ADR 0016 "Target options").
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	ResponsesMode.wire	constant	public		What a reply outside the contract does (ADR 0016 "Target options").
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	SpringBootOptions	class	public		The validated options of a spring-boot target entry (ADR 0022 "Options and registration").
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	SpringBootOptions.bodyValidation	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	SpringBootOptions.catchAll	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	SpringBootOptions.frameworkEtag	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	SpringBootOptions.indentSpaces	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	SpringBootOptions.packageName	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	SpringBootOptions.responses	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	SpringBootOptions.springSecurity	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	SpringSecurityMode	class	public		Whether the Spring Security beans are generated, and the opt-in customizer with them (ADR 0022).
+file	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	CODE_ROW	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	Companion.ROOT	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	Companion.ofOperation	method	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	Delivery	class	internal		The delivery that brings a form this release refuses (ADR 0022 "Refused by name or waiting").
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	Delivery.description	constant	internal		The delivery that brings a form this release refuses (ADR 0022 "Refused by name or waiting").
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	EXTENSION_KEYS_FIX	constant	internal		The fix of the api's typed extension keys, which no operation filter clears.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	IrPlace	class	internal	4	A place in the IR: its JSON Pointer and the operation it is in.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	IrPlace.below	method	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	IrPlace.member	constant	internal	10	A place in the IR: its JSON Pointer and the operation it is in.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	IrPlace.operation	constant	internal	11	A place in the IR: its JSON Pointer and the operation it is in.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	OPERATION_FIX	constant	internal		The fix of a form an operation uses.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	Refusals	class	internal		Collects refusals; a form shared by several operations is refused once.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	Refusals.add	method	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	Refusals.collected	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	Refusals.inconsistent	method	public		An IR that breaks a rule the compiler guarantees, such as a reference to a missing schema.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	Refusals.isEmpty	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	Refusals.throwIfAny	method	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	Refusals.unknownValue	method	public		An open-enum value or variant this IR revision knows but the generator does not (ADR 0005 section 3).
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	Refusals.waiting	method	public	2	A form a later release generates: `<form>.unsupported`, naming that release.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	SpringBootRefusal	class	public		Why the generator writes no file, with the fix.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	SpringBootRefusal.code	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	SpringBootRefusal.fix	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	SpringBootRefusal.member	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	SpringBootRefusal.message	constant	public		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	SpringBootRefusal.operation	constant	public	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	SpringBootRefusedException	class	public		The generator refused its input: every reason, named.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	SpringBootRefusedException.<lambda>	method	public	-	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	SpringBootRefusedException.refusals	constant	public		The generator refused its input: every reason, named.
+file	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootTarget.kt	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootTarget.kt	FRAMEWORK_DOCS_OFF	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootTarget.kt	GeneratedFile	class	public		One file the target writes: [path] is a POSIX path relative to the entry's output root, [contents] its text.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootTarget.kt	GeneratedFile.contents	constant	public	2	One file the target writes: [path] is a POSIX path relative to the entry's output root, [contents] its text.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootTarget.kt	GeneratedFile.path	constant	public	2	One file the target writes: [path] is a POSIX path relative to the entry's output root, [contents] its text.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootTarget.kt	SPRINGDOC_API_DOCS_ENABLED	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootTarget.kt	SpringBootTarget.IR_SUPPORT	constant	public		The IR kinds and features this target reads: a build plugin reads each api's IR with it (`IrReader.read`).
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootTarget.kt	SpringBootTarget.RUNTIME_MODULE	constant	public		The coordinates of the runtime the generated code imports, released at [VERSION] (ADR 0025, G1).
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootTarget.kt	SpringBootTarget.USE	constant	public		The `use` of a target entry this target generates (ADR 0011 "The app config").
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootTarget.kt	SpringBootTarget.VERSION	constant	public		The full version of this target, stamped into each api's binding and compared with the runtime's (ADR 0025).
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootTarget.kt	SpringBootTarget.boundaryTypes	method	private	2	The Spring placement of the api's boundary: its contract table, binding, registration and hook interfaces.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootTarget.kt	SpringBootTarget.frameworkDocsFiles	method	private	2	`frameworkDocs: off` turns springdoc's own document off in a properties file the app imports (ADR 0022).
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootTarget.kt	SpringBootTarget.generate	method	public		The Java files of one api: its types, the endpoints interfaces, the composed annotations, the results, the exceptions, the per-api hook i...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootTarget.kt	SpringBootTarget.handlerWarnings	method	public		The forms of one api the generated boundary leaves to the handler, each a warning the build prints.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootTarget.kt	SpringBootTarget.javaFile	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootTarget.kt	SpringBootTarget.javaTypes	method	private	2	
+file	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	ANNOTATION	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	ANNOTATION_CLASS	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	ANY_CLASS	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	AUTHENTICATE_HOOK	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	AUTHENTICATE_RESULT	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	BEAN	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	BEAN_POST_PROCESSOR	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	CLASS	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	CONFIGURATION	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	DISPATCHER_TYPE	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	ENVIRONMENT	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	FILTER_REGISTRATION_BEAN	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	HOOKS_PACKAGE	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	IMPORT	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	INTEGER	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	JSON_MAPPER	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	JSON_NODE	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	LISTABLE_BEAN_FACTORY	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	OBJECT_PROVIDER	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	OPERATION_REF	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	QUALIFIER	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	REQUEST_VIEW	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	THROWABLE	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	WEB_MVC_CONFIGURER	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	apiHookType	method	private	4	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	apiHookTypes	method	internal		The api's own interfaces of the runtime's hook types (ADR 0025 "The runtime packages"): two apis share the runtime, so each boundary call...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	authenticateHookTypes	method	internal		The authenticate hook interface of each identity the kept operations read (ADR 0022 "Options and registration"): the app's hook bean impl...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	authenticateMethod	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	bean	method	private	9	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	bindingType	method	internal		What the runtime needs to know of the api's Java types: inputs, annotations, result arms, exceptions, hooks.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	boundaryBeanName	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	boundaryParameter	method	internal	5	A bean method's parameter that takes the api's boundary bean by its name: every api's boundary is a `SeampactBoundary` of the shared runt...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	configurationType	method	internal		The api's registration (ADR 0022 "Options and registration"): one `@Configuration` class with the boundary, its filter, its MVC pieces, t...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	contractCodeMethod	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	hookTypeMethod	method	private	4	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	mapEntries	method	private	7	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	mapExpression	method	private	3	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	mapMethod	method	private	8	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	registrationPrefix	method	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	requirementParamsEntries	method	private	3	A params schema the layout names no record for was refused while the layout was built.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringRegistration.kt	springPageMethods	method	private	2	The Spring Data bridge of an api with a `springPage` list: only its binding and `SpringDataPages` name Spring Data types, so an app witho...

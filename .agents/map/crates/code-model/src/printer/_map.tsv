@@ -1,0 +1,122 @@
+dir	crates/code-model/src/printer		
+file	crates/code-model/src/printer/code.rs	Statements, expressions and type uses in a language's syntax.
+sym	crates/code-model/src/printer/code.rs	ANNOTATION_ARRAY_ENTRY_LEVELS	constant	private		The levels an annotation array's entries sit below the member that holds the array.
+sym	crates/code-model/src/printer/code.rs	binary_operator	function	private	2	
+sym	crates/code-model/src/printer/code.rs	escape_double_quoted	function	private	2	
+sym	crates/code-model/src/printer/code.rs	escape_f_string_text	function	private	2	The text of a Python f-string: escapes of a double-quoted literal, braces doubled.
+sym	crates/code-model/src/printer/code.rs	null_test	function	private	3	`value is None`, `value === null`: the operand, the language's test and its null.
+sym	crates/code-model/src/printer/code.rs	one_per_line_value	function	private	2	A data literal reads the width of its line: its indentation, the argument's name and the comma.
+sym	crates/code-model/src/printer/code.rs	operand	function	private	9	An operand of a test, a negation or a binary operation: in parentheses when it is itself one of those.
+sym	crates/code-model/src/printer/code.rs	print_annotation_array	function	private	2	The annotations one per line inside braces, each indented below the member that holds them.
+sym	crates/code-model/src/printer/code.rs	print_arguments	function	pub	5	The arguments of a call, a creation or an attribute, comma-separated on one line.
+sym	crates/code-model/src/printer/code.rs	print_closure	function	private	2	`static fn (parameters): returns => value`, or `function (parameters): returns { ...
+sym	crates/code-model/src/printer/code.rs	print_concat	function	private	2	Strings joined by what the language joins them with: Java's `+`, PHP's `.`.
+sym	crates/code-model/src/printer/code.rs	print_conditional	function	private	2	A choice between two values: `a if c else b` in Python, `c ?
+sym	crates/code-model/src/printer/code.rs	print_continued_call	function	private	2	`callee(first,` then each other argument on its own line, `)` after the last.
+sym	crates/code-model/src/printer/code.rs	print_dictionary_one_per_line	function	private	2	`{` with one `key: value` entry per line, each ending with a comma, then `}`.
+sym	crates/code-model/src/printer/code.rs	print_expression	function	pub	9	The text of `expression`: one line, but a PHP array or keyed list, which may span several.
+sym	crates/code-model/src/printer/code.rs	print_expression_at	function	pub(crate)	4	The text of `expression` starting `column` characters into its line, which a PHP array reads to decide whether it fits.
+sym	crates/code-model/src/printer/code.rs	print_interpolated	function	private	2	A double-quoted string: text escaped as PHP reads it, an embedded expression in braces.
+sym	crates/code-model/src/printer/code.rs	print_lambda	function	private		Java's `name -> value`, `(a, b) -> value` or `name -> { ...
+sym	crates/code-model/src/printer/code.rs	print_lines_call	function	private	2	`callee(` then each argument on its own line, `)` after the last.
+sym	crates/code-model/src/printer/code.rs	print_list	function	private	2	
+sym	crates/code-model/src/printer/code.rs	print_logical	function	private	2	The operands joined by the operator, none parenthesised.
+sym	crates/code-model/src/printer/code.rs	print_map	function	private	2	A keyed list: one entry per line in PHP, the way 1.x wrote it, one line elsewhere.
+sym	crates/code-model/src/printer/code.rs	print_match	function	private	2	`match (subject) {` with one arm per line, each ending with a comma.
+sym	crates/code-model/src/printer/code.rs	print_member	function	private	2	`target.name`, the member operator being the language's.
+sym	crates/code-model/src/printer/code.rs	print_new	function	private		A construction; Pint writes a named class without arguments bare: `new self`.
+sym	crates/code-model/src/printer/code.rs	print_new_one_per_line	function	private	2	`new Class(` with one argument per line and a trailing comma.
+sym	crates/code-model/src/printer/code.rs	print_set	function	private	2	A Python tuple: its items in parentheses, a trailing comma after a single one.
+sym	crates/code-model/src/printer/code.rs	print_statements	function	pub		The lines of `statements` at `depth` indent levels, each ending with a newline.
+sym	crates/code-model/src/printer/code.rs	print_switch	function	private	2	Java's `switch (subject) {` with one `case condition -> value;` per line, the `default` arm without a condition.
+sym	crates/code-model/src/printer/code.rs	print_tuple	function	private	2	
+sym	crates/code-model/src/printer/code.rs	print_type_use	function	pub	4	The text of `type_use`.
+sym	crates/code-model/src/printer/code.rs	push_assign	function	private	2	`target = value`, the value split over lines when it is a split call.
+sym	crates/code-model/src/printer/code.rs	push_definition	function	private	2	`definition` then `value`, the value split over lines when it is a split call.
+sym	crates/code-model/src/printer/code.rs	push_for_each	function	private	3	PHP's `foreach (collection as binding) {`, whatever the language's rules.
+sym	crates/code-model/src/printer/code.rs	push_if	function	private	2	
+sym	crates/code-model/src/printer/code.rs	push_statement	function	private	2	
+sym	crates/code-model/src/printer/code.rs	push_statements	function	pub(crate)	2	Pushes `statements` at `depth`; an empty body pushes the language's empty-body statement.
+sym	crates/code-model/src/printer/code.rs	push_throw	function	private	2	`raise exception` or its language's keyword, a split call laid out over lines when it does not fit one.
+file	crates/code-model/src/printer/java_forms.rs	Java declarations as `JavaPoet` writes them: its member order, its wrapped signatures and its annotation forms.
+sym	crates/code-model/src/printer/java_forms.rs	ANNOTATION_TYPE_WORD	constant	private		The word of an annotation type after the `@` of the language's attribute opening.
+sym	crates/code-model/src/printer/java_forms.rs	CONTINUATION_LEVELS	constant	private		How many indent levels a wrapped line continues with (`JavaPoet` indents a wrap by two).
+sym	crates/code-model/src/printer/java_forms.rs	ImplicitModifiers	struct	private		The modifiers a Java interface or annotation type gives its members, which `JavaPoet` leaves out when it writes them.
+sym	crates/code-model/src/printer/java_forms.rs	ImplicitModifiers.NONE	constant	private		
+sym	crates/code-model/src/printer/java_forms.rs	ImplicitModifiers.of_method	method	private		
+sym	crates/code-model/src/printer/java_forms.rs	ImplicitModifiers.of_nested_type	method	private		
+sym	crates/code-model/src/printer/java_forms.rs	MODIFIER_WORDS	constant	private		The modifier words in the order `JavaPoet` writes them, after the visibility.
+sym	crates/code-model/src/printer/java_forms.rs	Segment	struct	private		A piece of a signature `JavaPoet` may wrap before: the separator the wrap replaces and the text up to the next wrapping point.
+sym	crates/code-model/src/printer/java_forms.rs	annotated_after	function	private	2	The component's own annotations come before the ones its type carries, as `JavaPoet` writes a parameter's annotations before its type's.
+sym	crates/code-model/src/printer/java_forms.rs	annotation_text	function	private	2	
+sym	crates/code-model/src/printer/java_forms.rs	has_record_components	function	private	2	
+sym	crates/code-model/src/printer/java_forms.rs	is_interface_like	function	private	2	
+sym	crates/code-model/src/printer/java_forms.rs	keyword_of	function	private	2	
+sym	crates/code-model/src/printer/java_forms.rs	list_segments	function	private	4	The items of a comma-separated list as segments: each item with its comma, the last one with `closing`.
+sym	crates/code-model/src/printer/java_forms.rs	member_rank	function	private	2	
+sym	crates/code-model/src/printer/java_forms.rs	method_header	function	private	2	The signature with its `closing` (` {` or `;`), wrapped where `JavaPoet` wraps it.
+sym	crates/code-model/src/printer/java_forms.rs	modifier_words	function	private	2	
+sym	crates/code-model/src/printer/java_forms.rs	parameter_text	function	private	2	
+sym	crates/code-model/src/printer/java_forms.rs	parents_text	function	private	2	` extends A implements B, C permits D`; an interface lists all its parents after `extends`.
+sym	crates/code-model/src/printer/java_forms.rs	push_annotations	function	private	2	An annotation on its own line: one argument per line once any argument is named.
+sym	crates/code-model/src/printer/java_forms.rs	push_constant	function	private	2	
+sym	crates/code-model/src/printer/java_forms.rs	push_enum_case	function	private	2	
+sym	crates/code-model/src/printer/java_forms.rs	push_field	function	private	2	
+sym	crates/code-model/src/printer/java_forms.rs	push_java_declaration	function	pub(crate)		The declaration `declaration` of Java, nested in a declaration of kind `parent` when it has one.
+sym	crates/code-model/src/printer/java_forms.rs	push_members	function	private	2	The members in the order `JavaPoet` writes a type: enum constants, static fields, fields, constructors, methods, nested types, one blank ...
+sym	crates/code-model/src/printer/java_forms.rs	push_method	function	private	2	
+sym	crates/code-model/src/printer/java_forms.rs	record_components	function	private	2	The components of a record: its fields, each with its annotations before its type.
+sym	crates/code-model/src/printer/java_forms.rs	typed_name	function	private	2	
+sym	crates/code-model/src/printer/java_forms.rs	wrap_segments	function	private	3	`prefix` followed by `segments` and `ending`, a segment starting a new line, indented by two levels, when it would not end within the lin...
+file	crates/code-model/src/printer/lines.rs	The line buffer of the printer: indented lines, blank lines, LF endings.
+sym	crates/code-model/src/printer/lines.rs	Lines	struct	pub(crate)		Printed lines under one language's rules.
+sym	crates/code-model/src/printer/lines.rs	Lines.blank	method	pub(crate)	4	
+sym	crates/code-model/src/printer/lines.rs	Lines.blanks	method	pub(crate)		Pushes `count` blank lines.
+sym	crates/code-model/src/printer/lines.rs	Lines.insert_blank	method	pub(crate)		Inserts a blank line before the pushed line at `index`.
+sym	crates/code-model/src/printer/lines.rs	Lines.into_text	method	pub(crate)		The lines, each ending with a newline.
+sym	crates/code-model/src/printer/lines.rs	Lines.is_empty	method	pub(crate)	3	
+sym	crates/code-model/src/printer/lines.rs	Lines.len	method	pub(crate)		How many lines are pushed.
+sym	crates/code-model/src/printer/lines.rs	Lines.line	method	pub(crate)	7	The pushed line at `index`, indentation included.
+sym	crates/code-model/src/printer/lines.rs	Lines.new	method	pub(crate)		
+sym	crates/code-model/src/printer/lines.rs	Lines.push	method	pub(crate)		Pushes `text` at `depth` indent levels, each of its lines; an empty text is a blank line.
+sym	crates/code-model/src/printer/lines.rs	Lines.rules	method	pub(crate)	7	
+file	crates/code-model/src/printer/php_forms.rs	PHP arrays as Nette's dumper writes them, or one entry per line.
+sym	crates/code-model/src/printer/php_forms.rs	DUMPER_INDENT_LENGTH	constant	private	2	Characters of indentation Nette's dumper counts for each nesting level, whatever indentation it writes.
+sym	crates/code-model/src/printer/php_forms.rs	EMPTY_ARRAY	constant	private		
+sym	crates/code-model/src/printer/php_forms.rs	ENTRY_SEPARATOR	constant	private		
+sym	crates/code-model/src/printer/php_forms.rs	EXPORTED_INDENT	constant	private		The indentation `var_export` gives each entry, whatever the file's.
+sym	crates/code-model/src/printer/php_forms.rs	KEY_ARROW	constant	private		
+sym	crates/code-model/src/printer/php_forms.rs	Level	typedef	private		The nesting depth Nette's dumper multiplies by [`DUMPER_INDENT_LENGTH`] when it tests a line against the wrap length.
+sym	crates/code-model/src/printer/php_forms.rs	ResolvedKey	enum	private		The key of an array entry, resolved the way PHP numbers them.
+sym	crates/code-model/src/printer/php_forms.rs	dump_array	function	private	2	The array as Nette's dumper writes it at nesting `level`, starting `column` characters into its line: one line when it holds no newline a...
+sym	crates/code-model/src/printer/php_forms.rs	dumped_value	function	private	2	
+sym	crates/code-model/src/printer/php_forms.rs	exported_array	function	private	2	The array as `var_export` writes it: the keys always written, the indentation fixed.
+sym	crates/code-model/src/printer/php_forms.rs	first_key_is_zero	function	private	2	
+sym	crates/code-model/src/printer/php_forms.rs	inline_array	function	private	2	The array on one line, its keys as written.
+sym	crates/code-model/src/printer/php_forms.rs	key_text	function	private	4	
+sym	crates/code-model/src/printer/php_forms.rs	keys_are_consecutive_integers	function	private	2	Whether the keys are integers each one above the last, which the dumper leaves out.
+sym	crates/code-model/src/printer/php_forms.rs	one_per_line	function	private	2	The array, one entry per line, each level `rules.indent_width` further in than its parent.
+sym	crates/code-model/src/printer/php_forms.rs	print_array	function	pub(super)		The text of the array `entries` laid out as `layout`, its first line starting at `column` characters from the line's start.
+sym	crates/code-model/src/printer/php_forms.rs	resolved_keys	function	private	4	Each entry's key: an integer written or implied (the one after the last), else the expression written.
+file	crates/code-model/src/printer/pint_doc.rs	The doc comment lines as Laravel Pint's `phpdoc_align` and `phpdoc_separation` leave them.
+sym	crates/code-model/src/printer/pint_doc.rs	PARAM_TAG	constant	private		
+sym	crates/code-model/src/printer/pint_doc.rs	TAG_GROUPS	constant	private		The tags Pint keeps together without a blank line; any other tag, or a tag of another group, is set apart.
+sym	crates/code-model/src/printer/pint_doc.rs	aligned	function	private	3	
+sym	crates/code-model/src/printer/pint_doc.rs	are_together	function	private	2	
+sym	crates/code-model/src/printer/pint_doc.rs	pint_doc_lines	function	pub(crate)		`doc` with a blank line between the description and the first tag and between tags of different groups, and each `@param` line aligned as...
+sym	crates/code-model/src/printer/pint_doc.rs	split_type	function	private	2	The type at the start of `text`, which ends at the first whitespace outside brackets, and the rest after it.
+sym	crates/code-model/src/printer/pint_doc.rs	tag_of	function	private	2	The tag a line opens (`param` for `@param int $x`), none for any other line.
+file	crates/code-model/src/printer/split_lines.rs	The multi-line layouts of Python as the 1.x printer writes them for ruff: a call or a dictionary that does not fit one line, and a field ...
+sym	crates/code-model/src/printer/split_lines.rs	Layout	struct	private	2	
+sym	crates/code-model/src/printer/split_lines.rs	Layout.wrapped	method	private	4	The member line, or its `Annotated` items one per line with a trailing comma; a `| None` after an exploded annotation puts it in parenthe...
+sym	crates/code-model/src/printer/split_lines.rs	Layout.wrapped_in	method	private	2	A member whose annotation sits in one subscript (`prefix` ends with `[`, `suffix` starts with `]`): the annotation on its own line, else ...
+sym	crates/code-model/src/printer/split_lines.rs	OR_NONE	constant	private		
+sym	crates/code-model/src/printer/split_lines.rs	annotation	function	private	8	The items of an annotation: `Annotated[` then its base and metadata, or the type alone.
+sym	crates/code-model/src/printer/split_lines.rs	call_lines	function	private	2	
+sym	crates/code-model/src/printer/split_lines.rs	dictionary_lines	function	private	2	
+sym	crates/code-model/src/printer/split_lines.rs	is_split_form	function	pub(crate)		Whether `value` is written over several lines by [`split_lines`]: a split call, a one-per-line dictionary or a one-per-line tuple.
+sym	crates/code-model/src/printer/split_lines.rs	items_lines	function	private	3	
+sym	crates/code-model/src/printer/split_lines.rs	joined	function	private		
+sym	crates/code-model/src/printer/split_lines.rs	push_split	function	pub(crate)		Pushes `head`, `value` and `tail` at `depth`, split over lines when `value` is a split call.
+sym	crates/code-model/src/printer/split_lines.rs	split_field_lines	function	pub(crate)		The lines of a Python field whose one-line text is `one_line` when it does not fit; `None` for a field whose annotation ruff has no way t...
+sym	crates/code-model/src/printer/split_lines.rs	split_lines	function	pub(crate)	3	The lines of `head`, `expression` and `tail` at `indent` columns: a split call on one line when it fits, else laid out by its split; a di...
