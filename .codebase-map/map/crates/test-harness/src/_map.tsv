@@ -1,0 +1,245 @@
+dir	crates/test-harness/src		What `seampact test client` and `seampact test server` sh...
+file	crates/test-harness/src/bare_response.rs	A response in bare terms, and the bytes a wire format writes for it.
+sym	crates/test-harness/src/bare_response.rs	BareResponse	struct	pub		A response to write.
+sym	crates/test-harness/src/bare_response.rs	BareShape	enum	pub		What the bare value of a response is.
+sym	crates/test-harness/src/bare_response.rs	BareShape.as_str	method	pub		The name a case file writes.
+sym	crates/test-harness/src/bare_response.rs	BareShape.fmt	method	public	3	
+sym	crates/test-harness/src/bare_response.rs	WrittenResponse	struct	pub		A response as a wire format writes it.
+file	crates/test-harness/src/case_files.rs	Reads a cases directory: one `<id>.json` per case, in file name order.
+sym	crates/test-harness/src/case_files.rs	CASE_FILE_SUFFIX	constant	private		
+sym	crates/test-harness/src/case_files.rs	CaseFile	struct	pub		One case file: its header and the whole case, for the caller to read its body members.
+sym	crates/test-harness/src/case_files.rs	read_case_file	function	private	2	
+sym	crates/test-harness/src/case_files.rs	read_case_files	function	pub		The cases of `directory`, each holding no member outside the header and `body_members`.
+file	crates/test-harness/src/case_header.rs	The header of a case file: what the server and client suites read the same way.
+sym	crates/test-harness/src/case_header.rs	API_NAME	constant	private		
+sym	crates/test-harness/src/case_header.rs	CASE_ID	constant	private		
+sym	crates/test-harness/src/case_header.rs	CHECK_ID	constant	private		
+sym	crates/test-harness/src/case_header.rs	CaseHeader	struct	pub		The header of a case.
+sym	crates/test-harness/src/case_header.rs	CaseHeader.outside_targets_reason	method	pub		Why a run of `report_target` refuses the case, `None` when the case applies to it.
+sym	crates/test-harness/src/case_header.rs	CaseHeader.read	method	pub	2	Reads the header of a parsed case file and returns it with the whole case object, from which the caller reads its `body_members`; any oth...
+sym	crates/test-harness/src/case_header.rs	CaseHeader.read_members	method	private	2	
+sym	crates/test-harness/src/case_header.rs	CaseHeader.runs_in_profile	method	pub		Whether the case runs in `profile`: a pack profile also runs the `default` cases, read through the pack's format.
+sym	crates/test-harness/src/case_header.rs	HEADER_MEMBERS	constant	private		The members of the header, in the order an "unknown member" message lists them.
+sym	crates/test-harness/src/case_header.rs	PROFILE	constant	private		
+sym	crates/test-harness/src/case_header.rs	SCOPED_CHECK_MEMBERS	constant	private		
+sym	crates/test-harness/src/case_header.rs	TARGET_NAME	constant	private		
+sym	crates/test-harness/src/case_header.rs	is_api_name	function	private	2	
+sym	crates/test-harness/src/case_header.rs	is_check_id	function	private	2	
+sym	crates/test-harness/src/case_header.rs	is_hyphenated_name	function	private	2	
+sym	crates/test-harness/src/case_header.rs	read_check	function	private	2	
+sym	crates/test-harness/src/case_header.rs	read_names	function	private	3	A list of names of one form, refused with `empty_reason` when it holds none.
+sym	crates/test-harness/src/case_header.rs	read_profiles	function	private	2	
+sym	crates/test-harness/src/case_header.rs	refused	function	private	4	
+file	crates/test-harness/src/format_reader.rs	Reads a response of a wire format back into bare terms.
+sym	crates/test-harness/src/format_reader.rs	BARE_ERROR_SLOTS	constant	pub(crate)		
+sym	crates/test-harness/src/format_reader.rs	ERROR_STATUS_FLOOR	constant	private		
+sym	crates/test-harness/src/format_reader.rs	FormatReader	struct	pub		Reads the responses of the operations of a target, in the format each answers in.
+sym	crates/test-harness/src/format_reader.rs	FormatReader.error_media	method	pub		The media type of the format's error responses.
+sym	crates/test-harness/src/format_reader.rs	FormatReader.format_id	method	pub	2	The id of the profile's format.
+sym	crates/test-harness/src/format_reader.rs	FormatReader.media	method	pub	2	The media type of the format's success responses.
+sym	crates/test-harness/src/format_reader.rs	FormatReader.read	method	pub	4	Reads `body` with the shape the operation answering `request` declares for `status`.
+sym	crates/test-harness/src/format_reader.rs	FormatReader.read_success	method	private	2	
+sym	crates/test-harness/src/format_reader.rs	FormatReader.try_new	method	pub	2	The reader of `format` and, when the api pages, of the page body of `paging`.
+sym	crates/test-harness/src/format_reader.rs	PARAMS_SLOT	constant	pub(crate)		
+sym	crates/test-harness/src/format_reader.rs	ReadBody	struct	pub		A body in bare terms, and the ways it did not match the format's template.
+sym	crates/test-harness/src/format_reader.rs	ReadBody.read	method	private	2	
+sym	crates/test-harness/src/format_reader.rs	ReadBody.unread	method	private		
+sym	crates/test-harness/src/format_reader.rs	ReadFormat	struct	pub(crate)		A format and the template its pages are written with.
+sym	crates/test-harness/src/format_reader.rs	ReadFormat.try_new	method	pub(crate)		Refuses a format with a template that cannot be inverted.
+sym	crates/test-harness/src/format_reader.rs	read_error	function	pub(crate)	2	
+sym	crates/test-harness/src/format_reader.rs	read_payload	function	pub(crate)	2	The value `body` holds in `slot` of a success template, or why it holds none.
+file	crates/test-harness/src/format_writer.rs	Writes a bare response as a wire format writes it, the inverse of the format reader.
+sym	crates/test-harness/src/format_writer.rs	FormatWriter	struct	pub		Writes responses in a format and, when the api pages, its paging style.
+sym	crates/test-harness/src/format_writer.rs	FormatWriter.read_back	method	private	2	The members of the value a reader does not get back from `body`.
+sym	crates/test-harness/src/format_writer.rs	FormatWriter.templates_of	method	private	2	`None` for a shape without a body.
+sym	crates/test-harness/src/format_writer.rs	FormatWriter.try_new	method	pub		The writer of `format` and, for its pages, of `paging`.
+sym	crates/test-harness/src/format_writer.rs	FormatWriter.write	method	pub	2	The body, media type and headers of `response`.
+sym	crates/test-harness/src/format_writer.rs	FormatWriter.write_body	method	private	2	
+sym	crates/test-harness/src/format_writer.rs	LINK_HEADER	constant	private		
+sym	crates/test-harness/src/format_writer.rs	META_SLOT	constant	private		The slot the meta members of a paging style are joined into.
+sym	crates/test-harness/src/format_writer.rs	ResponseTemplates	struct	private		The templates one response is written with.
+sym	crates/test-harness/src/format_writer.rs	absent_members_of	function	private	3	
+sym	crates/test-harness/src/format_writer.rs	error_slots_of	function	private	2	The members of the error that have a slot, and `params` of the others.
+sym	crates/test-harness/src/format_writer.rs	item_selves_of	function	private	2	Takes the `itemSelf` fact of a page out of the slots: one URL for each item.
+sym	crates/test-harness/src/format_writer.rs	join_meta	function	private	2	Adds the members of the `meta` fact to those of the paging style.
+sym	crates/test-harness/src/format_writer.rs	link_header	function	private	2	The `Link` header of the page URLs the facts give.
+sym	crates/test-harness/src/format_writer.rs	rendered_headers	function	private	3	The headers that have a value, as text.
+sym	crates/test-harness/src/format_writer.rs	rendered_meta	function	private	2	The meta members of a paging style, none when no member has a value.
+sym	crates/test-harness/src/format_writer.rs	slots_of	function	private	2	The facts, then the slots the value gives.
+sym	crates/test-harness/src/format_writer.rs	unread_error_members	function	private	2	The members of an error the reader does not get back, refusing one it reads otherwise.
+sym	crates/test-harness/src/format_writer.rs	value_slots_of	function	private	2	
+sym	crates/test-harness/src/format_writer.rs	write_empty	function	private	2	
+file	crates/test-harness/src/harness_error.rs	The error of the harness.
+sym	crates/test-harness/src/harness_error.rs	HarnessError	enum	pub		Why a case or a cases directory is refused.
+file	crates/test-harness/src/lib.rs	What `seampact test client` and `seampact test server` share.
+sym	crates/test-harness/src/lib.rs	bare_response	module	private		
+sym	crates/test-harness/src/lib.rs	case_files	module	private		
+sym	crates/test-harness/src/lib.rs	case_header	module	private		
+sym	crates/test-harness/src/lib.rs	format_reader	module	private		
+sym	crates/test-harness/src/lib.rs	format_writer	module	private		
+sym	crates/test-harness/src/lib.rs	harness_error	module	private		
+sym	crates/test-harness/src/lib.rs	member_readers	module	private		
+sym	crates/test-harness/src/lib.rs	operation_match	module	private		
+sym	crates/test-harness/src/lib.rs	pack_profile	module	private		
+sym	crates/test-harness/src/lib.rs	placeholders	module	private		
+sym	crates/test-harness/src/lib.rs	readable_template	module	private		
+sym	crates/test-harness/src/lib.rs	scoped_check	module	private		
+sym	crates/test-harness/src/lib.rs	strict_equality	module	private		
+sym	crates/test-harness/src/lib.rs	suite_profile	module	private		
+sym	crates/test-harness/src/lib.rs	suite_report	module	private		
+sym	crates/test-harness/src/lib.rs	target_variant	module	private		
+sym	crates/test-harness/src/lib.rs	template_inversion	module	private		
+sym	crates/test-harness/src/lib.rs	template_rendering	module	private		
+sym	crates/test-harness/src/lib.rs	utc_instant	module	private		
+file	crates/test-harness/src/member_readers.rs	Reads a parsed JSON document member by member, each fault named by its JSON pointer.
+sym	crates/test-harness/src/member_readers.rs	NamePattern	struct	pub		A form a name must have, with the regular expression a message shows for it.
+sym	crates/test-harness/src/member_readers.rs	STATUS_RANGE	constant	private		The lowest and highest HTTP status.
+sym	crates/test-harness/src/member_readers.rs	array_at	function	pub		The array at `pointer`.
+sym	crates/test-harness/src/member_readers.rs	fault	function	private	2	
+sym	crates/test-harness/src/member_readers.rs	matching_at	function	pub		The string at `pointer`, which has the form of `pattern`.
+sym	crates/test-harness/src/member_readers.rs	object_at	function	pub		The object at `pointer`; with `allowed_members`, any other member is refused by name.
+sym	crates/test-harness/src/member_readers.rs	status_at	function	pub		The HTTP status at `pointer`: an integer from 100 to 599.
+sym	crates/test-harness/src/member_readers.rs	string_at	function	pub		The string at `pointer`.
+sym	crates/test-harness/src/member_readers.rs	string_map_at	function	pub		The object of strings at `pointer`, in its member order.
+file	crates/test-harness/src/operation_match.rs	The operation of a contract that answers a request.
+sym	crates/test-harness/src/operation_match.rs	SentRequest	struct	pub		A request as a suite sent it: its method and its path, query included.
+sym	crates/test-harness/src/operation_match.rs	is_path_parameter	function	private	2	
+sym	crates/test-harness/src/operation_match.rs	operation_answering	function	pub(crate)		The first operation with the method of the request (HEAD runs GET) whose path template fits.
+sym	crates/test-harness/src/operation_match.rs	path_fits	function	private	2	Segment by segment; a `{parameter}` segment takes any segment but an empty one.
+file	crates/test-harness/src/pack_profile.rs	The `pack:<name>` profile of a convention pack: the format and paging style its responses are written in, its request names, and the defa...
+sym	crates/test-harness/src/pack_profile.rs	BARE_FORMAT	constant	private		
+sym	crates/test-harness/src/pack_profile.rs	CaseRequest	struct	pub		The request of a case step, in the reference's names.
+sym	crates/test-harness/src/pack_profile.rs	CaseRequest.names_parameter	method	private		
+sym	crates/test-harness/src/pack_profile.rs	DEFAULT_PAGING_CONVENTION	constant	private		
+sym	crates/test-harness/src/pack_profile.rs	PackProfile	struct	pub		What a pack makes of the contracts a target serves.
+sym	crates/test-harness/src/pack_profile.rs	PackProfile.profile	method	pub	7	The `pack:<name>` profile.
+sym	crates/test-harness/src/pack_profile.rs	PackProfile.reader	method	pub	2	The reader of the responses of the operations of every contract, each in the format its route answers in.
+sym	crates/test-harness/src/pack_profile.rs	PackProfile.refusal_of	method	pub		Why the pack refuses a default case, `None` when it can run it: the case reaches an api the pack's app does not serve, or writes the refe...
+sym	crates/test-harness/src/pack_profile.rs	PackProfile.rename_request	method	pub		The request with the reference's `limit` parameter under the pack's name for it.
+sym	crates/test-harness/src/pack_profile.rs	PackProfile.role_of	method	private	3	The paging style's request parameter of the role.
+sym	crates/test-harness/src/pack_profile.rs	PackProfile.try_new	method	pub		The profile of the pack `package_name`: its format (`bare` when it only sets a paging style) and paging style come from `api`, the contra...
+sym	crates/test-harness/src/pack_profile.rs	PackProfile.writer	method	pub	2	The writer of the pack's responses.
+sym	crates/test-harness/src/pack_profile.rs	REFERENCE_CURSOR	constant	private		
+sym	crates/test-harness/src/pack_profile.rs	REFERENCE_LIMIT	constant	private		The reference's paging style, as the default cases write it.
+sym	crates/test-harness/src/pack_profile.rs	REFERENCE_SORT	constant	private		
+sym	crates/test-harness/src/pack_profile.rs	RenamedRequest	struct	pub		A request in the pack's names.
+sym	crates/test-harness/src/pack_profile.rs	format_of_pack	function	private	2	
+sym	crates/test-harness/src/pack_profile.rs	pack_profile_name	function	private	2	`pack:hal` for `@seampact/pack-hal`; a package that is no pack name keeps its whole name.
+sym	crates/test-harness/src/pack_profile.rs	paging_of_pack	function	private	2	
+sym	crates/test-harness/src/pack_profile.rs	renamed_member	function	private	2	
+file	crates/test-harness/src/placeholders.rs	The `{{...}}` placeholders of a case: credentials, captured values and generated values.
+sym	crates/test-harness/src/placeholders.rs	DEADLINE_PREFIX	constant	private		
+sym	crates/test-harness/src/placeholders.rs	FILLER_CHARACTER	constant	private		
+sym	crates/test-harness/src/placeholders.rs	FILLER_PREFIX	constant	private		
+sym	crates/test-harness/src/placeholders.rs	LONGEST_FILLER	constant	private		The longest string the TypeScript suite can build (the V8 limit), in characters.
+sym	crates/test-harness/src/placeholders.rs	Placeholders	struct	pub		The values one case reads: the named variables and one generated UUID per label.
+sym	crates/test-harness/src/placeholders.rs	Placeholders.capture	method	pub		Keeps a value a later step reads by name; it replaces a variable of the same name.
+sym	crates/test-harness/src/placeholders.rs	Placeholders.fill	method	pub		Fills every string of a value; object keys are left as written.
+sym	crates/test-harness/src/placeholders.rs	Placeholders.fill_string	method	private	2	
+sym	crates/test-harness/src/placeholders.rs	Placeholders.fill_text	method	pub		Replaces each placeholder of a text by the text of its value.
+sym	crates/test-harness/src/placeholders.rs	Placeholders.new	method	pub		The scope of a case, seeded with its credentials.
+sym	crates/test-harness/src/placeholders.rs	Placeholders.resolve	method	private	3	
+sym	crates/test-harness/src/placeholders.rs	Placeholders.resolve_text	method	private	2	
+sym	crates/test-harness/src/placeholders.rs	Placeholders.uuid	method	private	4	
+sym	crates/test-harness/src/placeholders.rs	UUID_PREFIX	constant	private		
+sym	crates/test-harness/src/placeholders.rs	deadline	function	private	3	The UTC date-time `milliseconds` from now, before now when negative.
+sym	crates/test-harness/src/placeholders.rs	filler	function	private	3	A text of `length` ASCII characters, for a body above a size limit.
+sym	crates/test-harness/src/placeholders.rs	is_digits	function	private	3	
+sym	crates/test-harness/src/placeholders.rs	is_whole_placeholder	function	pub		Whether a text is one placeholder and nothing else.
+sym	crates/test-harness/src/placeholders.rs	next_placeholder	function	private	4	The text before the first placeholder, its expression and the text after it.
+sym	crates/test-harness/src/placeholders.rs	random_uuid	function	private	2	A random version 4 UUID.
+file	crates/test-harness/src/readable_template.rs	Refuses a wire template no reader can invert.
+sym	crates/test-harness/src/readable_template.rs	CODE_SLOT	constant	pub(crate)		The slot that holds an error's code.
+sym	crates/test-harness/src/readable_template.rs	TemplatePlace	struct	pub(crate)		Where a template stands, for the message that refuses it.
+sym	crates/test-harness/src/readable_template.rs	TemplatePlace.refused	method	private		
+sym	crates/test-harness/src/readable_template.rs	literal_name_of	function	pub(crate)		The text of a member name, `None` for one a slot gives.
+sym	crates/test-harness/src/readable_template.rs	refuse_code_only_in_text	function	pub(crate)		Refuses an error body that writes its code only inside a text template, or not at all.
+sym	crates/test-harness/src/readable_template.rs	refuse_uninvertible	function	pub(crate)		Refuses a slot written with a member path, a member named by a slot beside `$merge`, and a kind this IR revision does not know.
+sym	crates/test-harness/src/readable_template.rs	refuse_uninvertible_object	function	private	2	
+sym	crates/test-harness/src/readable_template.rs	text_mentions_slot	function	private	2	
+sym	crates/test-harness/src/readable_template.rs	writes_slot_alone	function	private	2	
+file	crates/test-harness/src/scoped_check.rs	A checklist id that a case or a whole profile proves.
+sym	crates/test-harness/src/scoped_check.rs	ScopedCheck	struct	pub		A checklist id, proved for every target or only for the targets it names.
+sym	crates/test-harness/src/scoped_check.rs	ScopedCheck.counts_for	method	pub		Whether a report of `report_target` counts the id, a target variant counting as its target.
+file	crates/test-harness/src/strict_equality.rs	JSON equality as `isDeepStrictEqual` reads it.
+sym	crates/test-harness/src/strict_equality.rs	is_deep_strict_equal	function	pub(crate)		Members compare in any order; `-0` is not `0`, unlike `JsonValue`'s own equality.
+file	crates/test-harness/src/suite_profile.rs	The profile of a suite run.
+sym	crates/test-harness/src/suite_profile.rs	SuiteProfile	enum	pub		How the suite reads responses and which cases apply (ADR 0015 "Suite profiles").
+sym	crates/test-harness/src/suite_profile.rs	SuiteProfile.fmt	method	public	3	
+sym	crates/test-harness/src/suite_profile.rs	SuiteProfile.parse	method	pub		The profile a text names, `None` when it names none.
+file	crates/test-harness/src/suite_report.rs	The report of one suite run: every case with its outcome, and the outcome of every checklist id the cases prove, which the checklist scri...
+sym	crates/test-harness/src/suite_report.rs	BOOT_PROFILE_CHECKS	constant	private		
+sym	crates/test-harness/src/suite_report.rs	CaseOutcome	enum	pub		Whether a case passed, failed or was not sent.
+sym	crates/test-harness/src/suite_report.rs	CaseOutcome.as_str	method	pub		The text the report writes.
+sym	crates/test-harness/src/suite_report.rs	CaseResult	struct	pub		One case of a run.
+sym	crates/test-harness/src/suite_report.rs	CaseResult.failures	method	pub	5	Each mismatch of a failed case.
+sym	crates/test-harness/src/suite_report.rs	CaseResult.id	method	pub	8	The case id.
+sym	crates/test-harness/src/suite_report.rs	CaseResult.outcome	method	pub	2	Whether the case passed, failed or was refused.
+sym	crates/test-harness/src/suite_report.rs	CaseResult.ran	method	pub	2	The result of a case that ran: failed when a step left a failure, each prefixed with the step it was found in.
+sym	crates/test-harness/src/suite_report.rs	CaseResult.refused	method	pub	3	The result of a case the run did not send.
+sym	crates/test-harness/src/suite_report.rs	CaseResult.to_json	method	private		
+sym	crates/test-harness/src/suite_report.rs	DEFAULT_PROFILE_CHECKS	constant	private		
+sym	crates/test-harness/src/suite_report.rs	HAND_WRITTEN_PROFILE_CHECKS	constant	private		
+sym	crates/test-harness/src/suite_report.rs	ProfileCheck	typedef	private		A checklist id a whole profile proves rather than one case, with the targets it is proved for; no target is every target.
+sym	crates/test-harness/src/suite_report.rs	SUITE_REPORT_FORMAT	constant	private		The format id the checklist script reads.
+sym	crates/test-harness/src/suite_report.rs	SuiteReport	struct	pub		The report of a run of one server target in one profile.
+sym	crates/test-harness/src/suite_report.rs	SuiteReport.cases	method	pub	7	The cases, in run order.
+sym	crates/test-harness/src/suite_report.rs	SuiteReport.check_results	method	private	2	A checklist id fails when one of its cases fails, passes when all pass, and is refused otherwise.
+sym	crates/test-harness/src/suite_report.rs	SuiteReport.count	method	pub		How many cases have `outcome`.
+sym	crates/test-harness/src/suite_report.rs	SuiteReport.new	method	pub	3	The report of the `cases` run against `target`.
+sym	crates/test-harness/src/suite_report.rs	SuiteReport.profile_checks	method	private	2	The ids the profile as a whole proves for the target.
+sym	crates/test-harness/src/suite_report.rs	SuiteReport.to_json	method	pub	2	The report as JSON, with the members and order the checklist script reads.
+sym	crates/test-harness/src/suite_report.rs	SuiteReport.write	method	pub		Writes the report to `file`, creating its directories.
+sym	crates/test-harness/src/suite_report.rs	check_result	function	private	2	
+sym	crates/test-harness/src/suite_report.rs	str	variable	private	2	A checklist id a whole profile proves rather than one case, with the targets it is proved for; no target is every target.
+sym	crates/test-harness/src/suite_report.rs	texts	function	private	3	
+file	crates/test-harness/src/target_variant.rs	The consumers that run a server target in another framework major or module format.
+sym	crates/test-harness/src/target_variant.rs	TARGET_VARIANTS	constant	private		Each report target variant, and the server target it runs.
+sym	crates/test-harness/src/target_variant.rs	base_target_of	function	pub		The server target a report target names: a variant mapped to its target, else the name.
+file	crates/test-harness/src/template_inversion.rs	Reads a value back into the slots of the template that wrote it.
+sym	crates/test-harness/src/template_inversion.rs	Bindings	struct	pub(crate)		Whether a slot has a value or a text; a value written alone beats the text a text template gave it.
+sym	crates/test-harness/src/template_inversion.rs	Bindings.bind_text	method	private	2	
+sym	crates/test-harness/src/template_inversion.rs	Bindings.data	method	pub(crate)	2	The value of `slot`, or the record its id and fields slots make; a `null` value counts as none, as `??` reads it.
+sym	crates/test-harness/src/template_inversion.rs	Bindings.invert	method	pub(crate)		Reads `value` through `template`.
+sym	crates/test-harness/src/template_inversion.rs	Bindings.invert_array	method	private	2	
+sym	crates/test-harness/src/template_inversion.rs	Bindings.invert_each	method	private	2	Each element reads its own item slots, and checks the slots it shares with the page against the page's.
+sym	crates/test-harness/src/template_inversion.rs	Bindings.invert_object	method	private	2	
+sym	crates/test-harness/src/template_inversion.rs	Bindings.invert_slot	method	private	2	
+sym	crates/test-harness/src/template_inversion.rs	Bindings.invert_text	method	private	2	The constant parts match exactly; each slot part reads the text in its place.
+sym	crates/test-harness/src/template_inversion.rs	Bindings.non_null_value	method	private	2	
+sym	crates/test-harness/src/template_inversion.rs	Bindings.record	method	private	5	The members with the id put back first.
+sym	crates/test-harness/src/template_inversion.rs	Bindings.slot_named_member	method	private	2	A member named by a slot (`$collection`) is the one unclaimed member, or the one the slot already names; the error holds what does not ma...
+sym	crates/test-harness/src/template_inversion.rs	Bindings.value	method	pub(crate)	4	
+sym	crates/test-harness/src/template_inversion.rs	Bindings.with_id_property	method	pub(crate)		
+sym	crates/test-harness/src/template_inversion.rs	ELEMENT_RECORD_SLOTS	constant	pub(crate)		
+sym	crates/test-harness/src/template_inversion.rs	ITEMS_SLOT	constant	pub(crate)		
+sym	crates/test-harness/src/template_inversion.rs	ITEM_RECORD_SLOTS	constant	pub(crate)		
+sym	crates/test-harness/src/template_inversion.rs	ITEM_SLOT	constant	pub(crate)		
+sym	crates/test-harness/src/template_inversion.rs	MemberPresence	enum	pub(crate)		Whether a member of a template may be missing from a body.
+sym	crates/test-harness/src/template_inversion.rs	PAYLOAD_SLOT	constant	pub(crate)		
+sym	crates/test-harness/src/template_inversion.rs	RecordSlots	struct	pub(crate)		The slots a record is written as when its id stands apart from its other members.
+sym	crates/test-harness/src/template_inversion.rs	at	function	private	15	
+sym	crates/test-harness/src/template_inversion.rs	captures_of	function	private	2	Matches `text` against the parts, each slot part taking as little as it can.
+sym	crates/test-harness/src/template_inversion.rs	holds_each	function	private	2	
+sym	crates/test-harness/src/template_inversion.rs	is_required_member	function	private	2	
+sym	crates/test-harness/src/template_inversion.rs	slot_conflict	function	private	5	
+sym	crates/test-harness/src/template_inversion.rs	template_text_of	function	private	2	
+sym	crates/test-harness/src/template_inversion.rs	text_agrees	function	private	3	
+file	crates/test-harness/src/template_rendering.rs	Writes a value through a wire template, as the server runtimes render it.
+sym	crates/test-harness/src/template_rendering.rs	AbsentMembers	enum	pub(crate)		How a member without a value is written.
+sym	crates/test-harness/src/template_rendering.rs	ITEM_SELF_SLOT	constant	pub(crate)		The slot of an item's own URL, given by the caller for each item of a page.
+sym	crates/test-harness/src/template_rendering.rs	SlotValues	typedef	pub(crate)		The values of the slots, by name.
+sym	crates/test-harness/src/template_rendering.rs	TemplateRendering	struct	pub(crate)		Renders the templates of one response, and remembers the slots it wrote.
+sym	crates/test-harness/src/template_rendering.rs	TemplateRendering.each	method	private	4	
+sym	crates/test-harness/src/template_rendering.rs	TemplateRendering.element_slots	method	private	2	
+sym	crates/test-harness/src/template_rendering.rs	TemplateRendering.member_name	method	private	2	
+sym	crates/test-harness/src/template_rendering.rs	TemplateRendering.object	method	private	2	
+sym	crates/test-harness/src/template_rendering.rs	TemplateRendering.render	method	pub(crate)	2	The value `template` writes, `None` when it writes none.
+sym	crates/test-harness/src/template_rendering.rs	TemplateRendering.render_in	method	private	2	`element` holds the slots of the item an `$each` is writing, which hide the page's.
+sym	crates/test-harness/src/template_rendering.rs	TemplateRendering.slot_value	method	private	6	
+sym	crates/test-harness/src/template_rendering.rs	TemplateRendering.text	method	private	5	The text of the parts, `None` when a slot of them has no scalar value.
+sym	crates/test-harness/src/template_rendering.rs	record_slot_values	function	pub(crate)	2	The id and fields slots of a record, none for a value that is no record of `id_property`.
+file	crates/test-harness/src/utc_instant.rs	An instant as `toISOString` writes it.
+sym	crates/test-harness/src/utc_instant.rs	MILLISECONDS_PER_SECOND	constant	private		
+sym	crates/test-harness/src/utc_instant.rs	SECONDS_PER_DAY	constant	private		
+sym	crates/test-harness/src/utc_instant.rs	utc_instant	function	pub(crate)		The RFC 3339 text `YYYY-MM-DDTHH:MM:SS.sssZ` of an instant after (or before) the Unix epoch.

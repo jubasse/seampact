@@ -80,6 +80,7 @@ seampact-span = { path = "crates/span", version = "=2.0.0-alpha.1" }
 seampact-target = { path = "crates/target", version = "=2.0.0-alpha.1" }
 seampact-target-testing = { path = "crates/target-testing", version = "=2.0.0-alpha.1" }
 seampact-templates = { path = "crates/templates", version = "=2.0.0-alpha.1" }
+seampact-test-harness = { path = "crates/test-harness", version = "=2.0.0-alpha.1" }
 seampact-validate = { path = "crates/validate", version = "=2.0.0-alpha.1" }
 seampact-writer = { path = "crates/writer", version = "=2.0.0-alpha.1" }
 # Parse surface and ordered maps; the number features follow the IR types design note, section 3.
@@ -94,6 +95,7 @@ saphyr-parser = "0.3.4"
 # The OpenAPI YAML emitter, at the parser's version: no second parser version.
 saphyr = "=0.3.4"
 camino = "1.2.6"
+getrandom = "0.4.3"
 thiserror = "2.0.21"
 rayon = "1.12.0"
 line-index = "0.1.2"
