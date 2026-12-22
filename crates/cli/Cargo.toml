@@ -48,6 +48,7 @@ seampact-span.workspace = true
 seampact-target.workspace = true
 seampact-test-client.workspace = true
 seampact-test-harness.workspace = true
+seampact-test-server.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true

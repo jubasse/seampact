@@ -54,9 +54,51 @@ sym	crates/cli/src/cli_io.rs	refuse	function	pub(crate)		Prints the problems of 
 sym	crates/cli/src/cli_io.rs	utc_date_of	function	private	2	The UTC date `YYYY-MM-DD` of `seconds` after the Unix epoch, as `toISOString().slice(0, 10)` reads it (the civil-from-days algorithm of t...
 file	crates/cli/src/command.rs	The commands of the CLI, in the order the usage text lists them, with their usage lines.
 sym	crates/cli/src/command.rs	Command	enum	pub(crate)		One command of the CLI.
+sym	crates/cli/src/command.rs	Command	enum	pub(crate)		One command of the CLI.
+sym	crates/cli/src/command.rs	Command	enum	pub(crate)		One command of the CLI.
+sym	crates/cli/src/command.rs	Command.ALL	constant	pub(crate)		Every command, in the order of the usage text.
+sym	crates/cli/src/command.rs	Command.ALL	constant	pub(crate)		Every command, in the order of the usage text.
 sym	crates/cli/src/command.rs	Command.ALL	constant	pub(crate)		Every command, in the order of the usage text.
 sym	crates/cli/src/command.rs	Command.as_str	method	pub(crate)	2	
+sym	crates/cli/src/command.rs	Command.as_str	method	pub(crate)	2	
+sym	crates/cli/src/command.rs	Command.as_str	method	pub(crate)	2	
 sym	crates/cli/src/command.rs	Command.from_name	method	pub(crate)		
+sym	crates/cli/src/command.rs	Command.from_name	method	pub(crate)		
+sym	crates/cli/src/command.rs	Command.from_name	method	pub(crate)		
+sym	crates/cli/src/command.rs	Command.usage	method	pub(crate)	4	The command's lines of the usage text.
+sym	crates/cli/src/command.rs	Command.usage	method	pub(crate)	4	The command's lines of the usage text.
+sym	crates/cli/src/command.rs	Command.usage	method	pub(crate)	4	The command's lines of the usage text.
+file	crates/cli/src/command.rs	The commands of the CLI, in the order the usage text lists them, with their usage lines.
+sym	crates/cli/src/command.rs	Command	enum	pub(crate)		One command of the CLI.
+sym	crates/cli/src/command.rs	Command	enum	pub(crate)		One command of the CLI.
+sym	crates/cli/src/command.rs	Command	enum	pub(crate)		One command of the CLI.
+sym	crates/cli/src/command.rs	Command.ALL	constant	pub(crate)		Every command, in the order of the usage text.
+sym	crates/cli/src/command.rs	Command.ALL	constant	pub(crate)		Every command, in the order of the usage text.
+sym	crates/cli/src/command.rs	Command.ALL	constant	pub(crate)		Every command, in the order of the usage text.
+sym	crates/cli/src/command.rs	Command.as_str	method	pub(crate)	2	
+sym	crates/cli/src/command.rs	Command.as_str	method	pub(crate)	2	
+sym	crates/cli/src/command.rs	Command.as_str	method	pub(crate)	2	
+sym	crates/cli/src/command.rs	Command.from_name	method	pub(crate)		
+sym	crates/cli/src/command.rs	Command.from_name	method	pub(crate)		
+sym	crates/cli/src/command.rs	Command.from_name	method	pub(crate)		
+sym	crates/cli/src/command.rs	Command.usage	method	pub(crate)	4	The command's lines of the usage text.
+sym	crates/cli/src/command.rs	Command.usage	method	pub(crate)	4	The command's lines of the usage text.
+sym	crates/cli/src/command.rs	Command.usage	method	pub(crate)	4	The command's lines of the usage text.
+file	crates/cli/src/command.rs	The commands of the CLI, in the order the usage text lists them, with their usage lines.
+sym	crates/cli/src/command.rs	Command	enum	pub(crate)		One command of the CLI.
+sym	crates/cli/src/command.rs	Command	enum	pub(crate)		One command of the CLI.
+sym	crates/cli/src/command.rs	Command	enum	pub(crate)		One command of the CLI.
+sym	crates/cli/src/command.rs	Command.ALL	constant	pub(crate)		Every command, in the order of the usage text.
+sym	crates/cli/src/command.rs	Command.ALL	constant	pub(crate)		Every command, in the order of the usage text.
+sym	crates/cli/src/command.rs	Command.ALL	constant	pub(crate)		Every command, in the order of the usage text.
+sym	crates/cli/src/command.rs	Command.as_str	method	pub(crate)	2	
+sym	crates/cli/src/command.rs	Command.as_str	method	pub(crate)	2	
+sym	crates/cli/src/command.rs	Command.as_str	method	pub(crate)	2	
+sym	crates/cli/src/command.rs	Command.from_name	method	pub(crate)		
+sym	crates/cli/src/command.rs	Command.from_name	method	pub(crate)		
+sym	crates/cli/src/command.rs	Command.from_name	method	pub(crate)		
+sym	crates/cli/src/command.rs	Command.usage	method	pub(crate)	4	The command's lines of the usage text.
+sym	crates/cli/src/command.rs	Command.usage	method	pub(crate)	4	The command's lines of the usage text.
 sym	crates/cli/src/command.rs	Command.usage	method	pub(crate)	4	The command's lines of the usage text.
 file	crates/cli/src/compile_command.rs	`seampact compile`: compiles the sources the targets use, then writes IR files and editor schemas when asked.
 sym	crates/cli/src/compile_command.rs	CompileOutputs	struct	pub(crate)		What `compile` writes besides checking the contracts.
@@ -208,35 +250,286 @@ sym	crates/cli/src/init_starter.rs	starter_config	function	pub(crate)		The app c
 sym	crates/cli/src/init_starter.rs	starter_contract	function	pub(crate)		The contract of a new project.
 file	crates/cli/src/lib.rs	The seampact CLI, ported from `packages/core/cli/src`: argument parsing, dispatch, help, the problem printer and the commands; the binary...
 sym	crates/cli/src/lib.rs	RULE_IDS	constant	pub		Every rule id the crate reports, read by the oracle's rule id registry.
+sym	crates/cli/src/lib.rs	RULE_IDS	constant	pub		Every rule id the crate reports, read by the oracle's rule id registry.
+sym	crates/cli/src/lib.rs	RULE_IDS	constant	pub		Every rule id the crate reports, read by the oracle's rule id registry.
+sym	crates/cli/src/lib.rs	args	module	private		
+sym	crates/cli/src/lib.rs	args	module	private		
 sym	crates/cli/src/lib.rs	args	module	private		
 sym	crates/cli/src/lib.rs	bundle_command	module	private		
+sym	crates/cli/src/lib.rs	bundle_command	module	private		
+sym	crates/cli/src/lib.rs	bundle_command	module	private		
+sym	crates/cli/src/lib.rs	check_command	module	private		
+sym	crates/cli/src/lib.rs	check_command	module	private		
 sym	crates/cli/src/lib.rs	check_command	module	private		
 sym	crates/cli/src/lib.rs	cli_io	module	private		
+sym	crates/cli/src/lib.rs	cli_io	module	private		
+sym	crates/cli/src/lib.rs	cli_io	module	private		
+sym	crates/cli/src/lib.rs	command	module	private		
+sym	crates/cli/src/lib.rs	command	module	private		
 sym	crates/cli/src/lib.rs	command	module	private		
 sym	crates/cli/src/lib.rs	compile_command	module	private		
+sym	crates/cli/src/lib.rs	compile_command	module	private		
+sym	crates/cli/src/lib.rs	compile_command	module	private		
+sym	crates/cli/src/lib.rs	config_location	module	private		
+sym	crates/cli/src/lib.rs	config_location	module	private		
 sym	crates/cli/src/lib.rs	config_location	module	private		
 sym	crates/cli/src/lib.rs	diff_baseline	module	private		
+sym	crates/cli/src/lib.rs	diff_baseline	module	private		
+sym	crates/cli/src/lib.rs	diff_baseline	module	private		
+sym	crates/cli/src/lib.rs	diff_command	module	private		
+sym	crates/cli/src/lib.rs	diff_command	module	private		
 sym	crates/cli/src/lib.rs	diff_command	module	private		
 sym	crates/cli/src/lib.rs	document_order	module	private		
+sym	crates/cli/src/lib.rs	document_order	module	private		
+sym	crates/cli/src/lib.rs	document_order	module	private		
+sym	crates/cli/src/lib.rs	error	module	private		
+sym	crates/cli/src/lib.rs	error	module	private		
 sym	crates/cli/src/lib.rs	error	module	private		
 sym	crates/cli/src/lib.rs	explain_command	module	private		
+sym	crates/cli/src/lib.rs	explain_command	module	private		
+sym	crates/cli/src/lib.rs	explain_command	module	private		
+sym	crates/cli/src/lib.rs	explain_flow	module	private		
+sym	crates/cli/src/lib.rs	explain_flow	module	private		
 sym	crates/cli/src/lib.rs	explain_flow	module	private		
 sym	crates/cli/src/lib.rs	explain_not_shown	module	private		
+sym	crates/cli/src/lib.rs	explain_not_shown	module	private		
+sym	crates/cli/src/lib.rs	explain_not_shown	module	private		
+sym	crates/cli/src/lib.rs	explain_origin	module	private		
+sym	crates/cli/src/lib.rs	explain_origin	module	private		
 sym	crates/cli/src/lib.rs	explain_origin	module	private		
 sym	crates/cli/src/lib.rs	explain_values	module	private		
+sym	crates/cli/src/lib.rs	explain_values	module	private		
+sym	crates/cli/src/lib.rs	explain_values	module	private		
+sym	crates/cli/src/lib.rs	explain_view	module	private		
+sym	crates/cli/src/lib.rs	explain_view	module	private		
 sym	crates/cli/src/lib.rs	explain_view	module	private		
 sym	crates/cli/src/lib.rs	generate_command	module	private		
+sym	crates/cli/src/lib.rs	generate_command	module	private		
+sym	crates/cli/src/lib.rs	generate_command	module	private		
+sym	crates/cli/src/lib.rs	git_ignore	module	private		
+sym	crates/cli/src/lib.rs	git_ignore	module	private		
 sym	crates/cli/src/lib.rs	git_ignore	module	private		
 sym	crates/cli/src/lib.rs	init_command	module	private		
+sym	crates/cli/src/lib.rs	init_command	module	private		
+sym	crates/cli/src/lib.rs	init_command	module	private		
+sym	crates/cli/src/lib.rs	init_modelines	module	private		
+sym	crates/cli/src/lib.rs	init_modelines	module	private		
 sym	crates/cli/src/lib.rs	init_modelines	module	private		
 sym	crates/cli/src/lib.rs	init_starter	module	private		
+sym	crates/cli/src/lib.rs	init_starter	module	private		
+sym	crates/cli/src/lib.rs	init_starter	module	private		
+sym	crates/cli/src/lib.rs	line_end	module	private		
+sym	crates/cli/src/lib.rs	line_end	module	private		
 sym	crates/cli/src/lib.rs	line_end	module	private		
 sym	crates/cli/src/lib.rs	lint_command	module	private		
+sym	crates/cli/src/lib.rs	lint_command	module	private		
+sym	crates/cli/src/lib.rs	lint_command	module	private		
+sym	crates/cli/src/lib.rs	modelines	module	private		
+sym	crates/cli/src/lib.rs	modelines	module	private		
 sym	crates/cli/src/lib.rs	modelines	module	private		
 sym	crates/cli/src/lib.rs	oracle	module	pub	2	
+sym	crates/cli/src/lib.rs	oracle	module	pub	2	
+sym	crates/cli/src/lib.rs	oracle	module	pub	2	
+sym	crates/cli/src/lib.rs	run_cli	module	private	2	
+sym	crates/cli/src/lib.rs	run_cli	module	private	2	
 sym	crates/cli/src/lib.rs	run_cli	module	private	2	
 sym	crates/cli/src/lib.rs	stop	module	private		
+sym	crates/cli/src/lib.rs	stop	module	private		
+sym	crates/cli/src/lib.rs	stop	module	private		
 sym	crates/cli/src/lib.rs	test_client_command	module	private		
+sym	crates/cli/src/lib.rs	test_client_command	module	private		
+sym	crates/cli/src/lib.rs	test_client_command	module	private		
+sym	crates/cli/src/lib.rs	test_server_command	module	private		
+sym	crates/cli/src/lib.rs	test_server_command	module	private		
+sym	crates/cli/src/lib.rs	test_server_command	module	private		
+file	crates/cli/src/lib.rs	The seampact CLI, ported from `packages/core/cli/src`: argument parsing, dispatch, help, the problem printer and the commands; the binary...
+sym	crates/cli/src/lib.rs	RULE_IDS	constant	pub		Every rule id the crate reports, read by the oracle's rule id registry.
+sym	crates/cli/src/lib.rs	RULE_IDS	constant	pub		Every rule id the crate reports, read by the oracle's rule id registry.
+sym	crates/cli/src/lib.rs	RULE_IDS	constant	pub		Every rule id the crate reports, read by the oracle's rule id registry.
+sym	crates/cli/src/lib.rs	args	module	private		
+sym	crates/cli/src/lib.rs	args	module	private		
+sym	crates/cli/src/lib.rs	args	module	private		
+sym	crates/cli/src/lib.rs	bundle_command	module	private		
+sym	crates/cli/src/lib.rs	bundle_command	module	private		
+sym	crates/cli/src/lib.rs	bundle_command	module	private		
+sym	crates/cli/src/lib.rs	check_command	module	private		
+sym	crates/cli/src/lib.rs	check_command	module	private		
+sym	crates/cli/src/lib.rs	check_command	module	private		
+sym	crates/cli/src/lib.rs	cli_io	module	private		
+sym	crates/cli/src/lib.rs	cli_io	module	private		
+sym	crates/cli/src/lib.rs	cli_io	module	private		
+sym	crates/cli/src/lib.rs	command	module	private		
+sym	crates/cli/src/lib.rs	command	module	private		
+sym	crates/cli/src/lib.rs	command	module	private		
+sym	crates/cli/src/lib.rs	compile_command	module	private		
+sym	crates/cli/src/lib.rs	compile_command	module	private		
+sym	crates/cli/src/lib.rs	compile_command	module	private		
+sym	crates/cli/src/lib.rs	config_location	module	private		
+sym	crates/cli/src/lib.rs	config_location	module	private		
+sym	crates/cli/src/lib.rs	config_location	module	private		
+sym	crates/cli/src/lib.rs	diff_baseline	module	private		
+sym	crates/cli/src/lib.rs	diff_baseline	module	private		
+sym	crates/cli/src/lib.rs	diff_baseline	module	private		
+sym	crates/cli/src/lib.rs	diff_command	module	private		
+sym	crates/cli/src/lib.rs	diff_command	module	private		
+sym	crates/cli/src/lib.rs	diff_command	module	private		
+sym	crates/cli/src/lib.rs	document_order	module	private		
+sym	crates/cli/src/lib.rs	document_order	module	private		
+sym	crates/cli/src/lib.rs	document_order	module	private		
+sym	crates/cli/src/lib.rs	error	module	private		
+sym	crates/cli/src/lib.rs	error	module	private		
+sym	crates/cli/src/lib.rs	error	module	private		
+sym	crates/cli/src/lib.rs	explain_command	module	private		
+sym	crates/cli/src/lib.rs	explain_command	module	private		
+sym	crates/cli/src/lib.rs	explain_command	module	private		
+sym	crates/cli/src/lib.rs	explain_flow	module	private		
+sym	crates/cli/src/lib.rs	explain_flow	module	private		
+sym	crates/cli/src/lib.rs	explain_flow	module	private		
+sym	crates/cli/src/lib.rs	explain_not_shown	module	private		
+sym	crates/cli/src/lib.rs	explain_not_shown	module	private		
+sym	crates/cli/src/lib.rs	explain_not_shown	module	private		
+sym	crates/cli/src/lib.rs	explain_origin	module	private		
+sym	crates/cli/src/lib.rs	explain_origin	module	private		
+sym	crates/cli/src/lib.rs	explain_origin	module	private		
+sym	crates/cli/src/lib.rs	explain_values	module	private		
+sym	crates/cli/src/lib.rs	explain_values	module	private		
+sym	crates/cli/src/lib.rs	explain_values	module	private		
+sym	crates/cli/src/lib.rs	explain_view	module	private		
+sym	crates/cli/src/lib.rs	explain_view	module	private		
+sym	crates/cli/src/lib.rs	explain_view	module	private		
+sym	crates/cli/src/lib.rs	generate_command	module	private		
+sym	crates/cli/src/lib.rs	generate_command	module	private		
+sym	crates/cli/src/lib.rs	generate_command	module	private		
+sym	crates/cli/src/lib.rs	git_ignore	module	private		
+sym	crates/cli/src/lib.rs	git_ignore	module	private		
+sym	crates/cli/src/lib.rs	git_ignore	module	private		
+sym	crates/cli/src/lib.rs	init_command	module	private		
+sym	crates/cli/src/lib.rs	init_command	module	private		
+sym	crates/cli/src/lib.rs	init_command	module	private		
+sym	crates/cli/src/lib.rs	init_modelines	module	private		
+sym	crates/cli/src/lib.rs	init_modelines	module	private		
+sym	crates/cli/src/lib.rs	init_modelines	module	private		
+sym	crates/cli/src/lib.rs	init_starter	module	private		
+sym	crates/cli/src/lib.rs	init_starter	module	private		
+sym	crates/cli/src/lib.rs	init_starter	module	private		
+sym	crates/cli/src/lib.rs	line_end	module	private		
+sym	crates/cli/src/lib.rs	line_end	module	private		
+sym	crates/cli/src/lib.rs	line_end	module	private		
+sym	crates/cli/src/lib.rs	lint_command	module	private		
+sym	crates/cli/src/lib.rs	lint_command	module	private		
+sym	crates/cli/src/lib.rs	lint_command	module	private		
+sym	crates/cli/src/lib.rs	modelines	module	private		
+sym	crates/cli/src/lib.rs	modelines	module	private		
+sym	crates/cli/src/lib.rs	modelines	module	private		
+sym	crates/cli/src/lib.rs	oracle	module	pub	2	
+sym	crates/cli/src/lib.rs	oracle	module	pub	2	
+sym	crates/cli/src/lib.rs	oracle	module	pub	2	
+sym	crates/cli/src/lib.rs	run_cli	module	private	2	
+sym	crates/cli/src/lib.rs	run_cli	module	private	2	
+sym	crates/cli/src/lib.rs	run_cli	module	private	2	
+sym	crates/cli/src/lib.rs	stop	module	private		
+sym	crates/cli/src/lib.rs	stop	module	private		
+sym	crates/cli/src/lib.rs	stop	module	private		
+sym	crates/cli/src/lib.rs	test_client_command	module	private		
+sym	crates/cli/src/lib.rs	test_client_command	module	private		
+sym	crates/cli/src/lib.rs	test_client_command	module	private		
+sym	crates/cli/src/lib.rs	test_server_command	module	private		
+sym	crates/cli/src/lib.rs	test_server_command	module	private		
+sym	crates/cli/src/lib.rs	test_server_command	module	private		
+file	crates/cli/src/lib.rs	The seampact CLI, ported from `packages/core/cli/src`: argument parsing, dispatch, help, the problem printer and the commands; the binary...
+sym	crates/cli/src/lib.rs	RULE_IDS	constant	pub		Every rule id the crate reports, read by the oracle's rule id registry.
+sym	crates/cli/src/lib.rs	RULE_IDS	constant	pub		Every rule id the crate reports, read by the oracle's rule id registry.
+sym	crates/cli/src/lib.rs	RULE_IDS	constant	pub		Every rule id the crate reports, read by the oracle's rule id registry.
+sym	crates/cli/src/lib.rs	args	module	private		
+sym	crates/cli/src/lib.rs	args	module	private		
+sym	crates/cli/src/lib.rs	args	module	private		
+sym	crates/cli/src/lib.rs	bundle_command	module	private		
+sym	crates/cli/src/lib.rs	bundle_command	module	private		
+sym	crates/cli/src/lib.rs	bundle_command	module	private		
+sym	crates/cli/src/lib.rs	check_command	module	private		
+sym	crates/cli/src/lib.rs	check_command	module	private		
+sym	crates/cli/src/lib.rs	check_command	module	private		
+sym	crates/cli/src/lib.rs	cli_io	module	private		
+sym	crates/cli/src/lib.rs	cli_io	module	private		
+sym	crates/cli/src/lib.rs	cli_io	module	private		
+sym	crates/cli/src/lib.rs	command	module	private		
+sym	crates/cli/src/lib.rs	command	module	private		
+sym	crates/cli/src/lib.rs	command	module	private		
+sym	crates/cli/src/lib.rs	compile_command	module	private		
+sym	crates/cli/src/lib.rs	compile_command	module	private		
+sym	crates/cli/src/lib.rs	compile_command	module	private		
+sym	crates/cli/src/lib.rs	config_location	module	private		
+sym	crates/cli/src/lib.rs	config_location	module	private		
+sym	crates/cli/src/lib.rs	config_location	module	private		
+sym	crates/cli/src/lib.rs	diff_baseline	module	private		
+sym	crates/cli/src/lib.rs	diff_baseline	module	private		
+sym	crates/cli/src/lib.rs	diff_baseline	module	private		
+sym	crates/cli/src/lib.rs	diff_command	module	private		
+sym	crates/cli/src/lib.rs	diff_command	module	private		
+sym	crates/cli/src/lib.rs	diff_command	module	private		
+sym	crates/cli/src/lib.rs	document_order	module	private		
+sym	crates/cli/src/lib.rs	document_order	module	private		
+sym	crates/cli/src/lib.rs	document_order	module	private		
+sym	crates/cli/src/lib.rs	error	module	private		
+sym	crates/cli/src/lib.rs	error	module	private		
+sym	crates/cli/src/lib.rs	error	module	private		
+sym	crates/cli/src/lib.rs	explain_command	module	private		
+sym	crates/cli/src/lib.rs	explain_command	module	private		
+sym	crates/cli/src/lib.rs	explain_command	module	private		
+sym	crates/cli/src/lib.rs	explain_flow	module	private		
+sym	crates/cli/src/lib.rs	explain_flow	module	private		
+sym	crates/cli/src/lib.rs	explain_flow	module	private		
+sym	crates/cli/src/lib.rs	explain_not_shown	module	private		
+sym	crates/cli/src/lib.rs	explain_not_shown	module	private		
+sym	crates/cli/src/lib.rs	explain_not_shown	module	private		
+sym	crates/cli/src/lib.rs	explain_origin	module	private		
+sym	crates/cli/src/lib.rs	explain_origin	module	private		
+sym	crates/cli/src/lib.rs	explain_origin	module	private		
+sym	crates/cli/src/lib.rs	explain_values	module	private		
+sym	crates/cli/src/lib.rs	explain_values	module	private		
+sym	crates/cli/src/lib.rs	explain_values	module	private		
+sym	crates/cli/src/lib.rs	explain_view	module	private		
+sym	crates/cli/src/lib.rs	explain_view	module	private		
+sym	crates/cli/src/lib.rs	explain_view	module	private		
+sym	crates/cli/src/lib.rs	generate_command	module	private		
+sym	crates/cli/src/lib.rs	generate_command	module	private		
+sym	crates/cli/src/lib.rs	generate_command	module	private		
+sym	crates/cli/src/lib.rs	git_ignore	module	private		
+sym	crates/cli/src/lib.rs	git_ignore	module	private		
+sym	crates/cli/src/lib.rs	git_ignore	module	private		
+sym	crates/cli/src/lib.rs	init_command	module	private		
+sym	crates/cli/src/lib.rs	init_command	module	private		
+sym	crates/cli/src/lib.rs	init_command	module	private		
+sym	crates/cli/src/lib.rs	init_modelines	module	private		
+sym	crates/cli/src/lib.rs	init_modelines	module	private		
+sym	crates/cli/src/lib.rs	init_modelines	module	private		
+sym	crates/cli/src/lib.rs	init_starter	module	private		
+sym	crates/cli/src/lib.rs	init_starter	module	private		
+sym	crates/cli/src/lib.rs	init_starter	module	private		
+sym	crates/cli/src/lib.rs	line_end	module	private		
+sym	crates/cli/src/lib.rs	line_end	module	private		
+sym	crates/cli/src/lib.rs	line_end	module	private		
+sym	crates/cli/src/lib.rs	lint_command	module	private		
+sym	crates/cli/src/lib.rs	lint_command	module	private		
+sym	crates/cli/src/lib.rs	lint_command	module	private		
+sym	crates/cli/src/lib.rs	modelines	module	private		
+sym	crates/cli/src/lib.rs	modelines	module	private		
+sym	crates/cli/src/lib.rs	modelines	module	private		
+sym	crates/cli/src/lib.rs	oracle	module	pub	2	
+sym	crates/cli/src/lib.rs	oracle	module	pub	2	
+sym	crates/cli/src/lib.rs	oracle	module	pub	2	
+sym	crates/cli/src/lib.rs	run_cli	module	private	2	
+sym	crates/cli/src/lib.rs	run_cli	module	private	2	
+sym	crates/cli/src/lib.rs	run_cli	module	private	2	
+sym	crates/cli/src/lib.rs	stop	module	private		
+sym	crates/cli/src/lib.rs	stop	module	private		
+sym	crates/cli/src/lib.rs	stop	module	private		
+sym	crates/cli/src/lib.rs	test_client_command	module	private		
+sym	crates/cli/src/lib.rs	test_client_command	module	private		
+sym	crates/cli/src/lib.rs	test_client_command	module	private		
+sym	crates/cli/src/lib.rs	test_server_command	module	private		
+sym	crates/cli/src/lib.rs	test_server_command	module	private		
+sym	crates/cli/src/lib.rs	test_server_command	module	private		
 file	crates/cli/src/line_end.rs	The line ends of a text, `\r?\n` as the TypeScript's `LINE_END` reads them.
 sym	crates/cli/src/line_end.rs	first_line_end	function	pub(crate)		The first line end of `text`, `\r\n` or `\n`, and the byte offset it starts at.
 sym	crates/cli/src/line_end.rs	split_lines	function	pub(crate)		`text.split(/\r?\n/)`: each line without its end; a lone `\r` at the very end stays.
@@ -273,32 +566,286 @@ sym	crates/cli/src/oracle.rs	openapi	module	private
 sym	crates/cli/src/oracle.rs	recorded	module	private		
 sym	crates/cli/src/oracle.rs	tool_subject	module	private		
 file	crates/cli/src/run_cli.rs	The two entries of the CLI: [`run_command`] dispatches one command line, [`run_cli`] prints a bug as the binary does.
+sym	crates/cli/src/run_cli.rs	BASE_URL_SCHEME	constant	private		The only scheme `--base-url` takes.
+sym	crates/cli/src/run_cli.rs	BASE_URL_SCHEME	constant	private		The only scheme `--base-url` takes.
+sym	crates/cli/src/run_cli.rs	BASE_URL_SCHEME	constant	private		The only scheme `--base-url` takes.
+sym	crates/cli/src/run_cli.rs	DRIVER_SEPARATOR	constant	private	2	Ends the options of `test client`; the driver command follows.
+sym	crates/cli/src/run_cli.rs	DRIVER_SEPARATOR	constant	private	2	Ends the options of `test client`; the driver command follows.
 sym	crates/cli/src/run_cli.rs	DRIVER_SEPARATOR	constant	private	2	Ends the options of `test client`; the driver command follows.
 sym	crates/cli/src/run_cli.rs	EDITOR_SCHEMAS_FLAG	constant	private		A bare `--editor-schemas` asks for the default policy.
+sym	crates/cli/src/run_cli.rs	EDITOR_SCHEMAS_FLAG	constant	private		A bare `--editor-schemas` asks for the default policy.
+sym	crates/cli/src/run_cli.rs	EDITOR_SCHEMAS_FLAG	constant	private		A bare `--editor-schemas` asks for the default policy.
+sym	crates/cli/src/run_cli.rs	HELP_ARGUMENTS	constant	private		
+sym	crates/cli/src/run_cli.rs	HELP_ARGUMENTS	constant	private		
 sym	crates/cli/src/run_cli.rs	HELP_ARGUMENTS	constant	private		
 sym	crates/cli/src/run_cli.rs	PLUGIN_RUN_OPTIONS	constant	private		The options `generate` and `check` share: where the config is and the local bundles.
+sym	crates/cli/src/run_cli.rs	PLUGIN_RUN_OPTIONS	constant	private		The options `generate` and `check` share: where the config is and the local bundles.
+sym	crates/cli/src/run_cli.rs	PLUGIN_RUN_OPTIONS	constant	private		The options `generate` and `check` share: where the config is and the local bundles.
+sym	crates/cli/src/run_cli.rs	PluginRun	struct	pub(crate)		What `generate` and `check` run on: the app config, the file its text is read from when a host hands it over (`--app-directory`), and the...
+sym	crates/cli/src/run_cli.rs	PluginRun	struct	pub(crate)		What `generate` and `check` run on: the app config, the file its text is read from when a host hands it over (`--app-directory`), and the...
 sym	crates/cli/src/run_cli.rs	PluginRun	struct	pub(crate)		What `generate` and `check` run on: the app config, the file its text is read from when a host hands it over (`--app-directory`), and the...
 sym	crates/cli/src/run_cli.rs	WAITING_FLAGS	constant	private		The flags of the CLI design that are not available yet; each answers with exit code 2.
+sym	crates/cli/src/run_cli.rs	WAITING_FLAGS	constant	private		The flags of the CLI design that are not available yet; each answers with exit code 2.
+sym	crates/cli/src/run_cli.rs	WAITING_FLAGS	constant	private		The flags of the CLI design that are not available yet; each answers with exit code 2.
+sym	crates/cli/src/run_cli.rs	config_location_of	function	private	7	
+sym	crates/cli/src/run_cli.rs	config_location_of	function	private	7	
 sym	crates/cli/src/run_cli.rs	config_location_of	function	private	7	
 sym	crates/cli/src/run_cli.rs	flag_option	function	private	6	
+sym	crates/cli/src/run_cli.rs	flag_option	function	private	6	
+sym	crates/cli/src/run_cli.rs	flag_option	function	private	6	
+sym	crates/cli/src/run_cli.rs	listed	function	private	2	`a`, `b` or `c`.
+sym	crates/cli/src/run_cli.rs	listed	function	private	2	`a`, `b` or `c`.
 sym	crates/cli/src/run_cli.rs	listed	function	private	2	`a`, `b` or `c`.
 sym	crates/cli/src/run_cli.rs	not_available	function	private	2	
+sym	crates/cli/src/run_cli.rs	not_available	function	private	2	
+sym	crates/cli/src/run_cli.rs	not_available	function	private	2	
+sym	crates/cli/src/run_cli.rs	plugin_run_of	function	private	3	The run `generate` or `check` reads, or the usage message refusing its flags.
+sym	crates/cli/src/run_cli.rs	plugin_run_of	function	private	3	The run `generate` or `check` reads, or the usage message refusing its flags.
 sym	crates/cli/src/run_cli.rs	plugin_run_of	function	private	3	The run `generate` or `check` reads, or the usage message refusing its flags.
 sym	crates/cli/src/run_cli.rs	quoted_commands	function	private	2	`seampact compile`, then the other names, each in backticks.
+sym	crates/cli/src/run_cli.rs	quoted_commands	function	private	2	`seampact compile`, then the other names, each in backticks.
+sym	crates/cli/src/run_cli.rs	quoted_commands	function	private	2	`seampact compile`, then the other names, each in backticks.
+sym	crates/cli/src/run_cli.rs	run_bundle	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_bundle	function	private	2	
 sym	crates/cli/src/run_cli.rs	run_bundle	function	private	2	
 sym	crates/cli/src/run_cli.rs	run_check	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_check	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_check	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_cli	function	pub	2	[`run_command`] as the binary runs it: an error prints its message and exits with 1, as an uncaught error ends Node.
+sym	crates/cli/src/run_cli.rs	run_cli	function	pub	2	[`run_command`] as the binary runs it: an error prints its message and exits with 1, as an uncaught error ends Node.
 sym	crates/cli/src/run_cli.rs	run_cli	function	pub	2	[`run_command`] as the binary runs it: an error prints its message and exits with 1, as an uncaught error ends Node.
 sym	crates/cli/src/run_cli.rs	run_command	function	pub	2	Runs one command line, `argv` being the arguments after the program name, and answers the exit code: 0 when everything was written, 1 on ...
+sym	crates/cli/src/run_cli.rs	run_command	function	pub	2	Runs one command line, `argv` being the arguments after the program name, and answers the exit code: 0 when everything was written, 1 on ...
+sym	crates/cli/src/run_cli.rs	run_command	function	pub	2	Runs one command line, `argv` being the arguments after the program name, and answers the exit code: 0 when everything was written, 1 on ...
+sym	crates/cli/src/run_cli.rs	run_command_with	function	pub(crate)	2	[`run_command`] with the generators of `registry`, as the oracle adds the probes.
+sym	crates/cli/src/run_cli.rs	run_command_with	function	pub(crate)	2	[`run_command`] with the generators of `registry`, as the oracle adds the probes.
 sym	crates/cli/src/run_cli.rs	run_command_with	function	pub(crate)	2	[`run_command`] with the generators of `registry`, as the oracle adds the probes.
 sym	crates/cli/src/run_cli.rs	run_compile	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_compile	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_compile	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_diff	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_diff	function	private	2	
 sym	crates/cli/src/run_cli.rs	run_diff	function	private	2	
 sym	crates/cli/src/run_cli.rs	run_explain	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_explain	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_explain	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_generate	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_generate	function	private	2	
 sym	crates/cli/src/run_cli.rs	run_generate	function	private	2	
 sym	crates/cli/src/run_cli.rs	run_init	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_init	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_init	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_lint	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_lint	function	private	2	
 sym	crates/cli/src/run_cli.rs	run_lint	function	private	2	
 sym	crates/cli/src/run_cli.rs	run_test	function	private	2	
-sym	crates/cli/src/run_cli.rs	text_option	function	private	21	
-sym	crates/cli/src/run_cli.rs	usage_error	function	pub(crate)	23	Prints a `cli.usage` problem and the usage text, and answers the usage exit code.
+sym	crates/cli/src/run_cli.rs	run_test	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_test	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_test_client	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_test_client	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_test_client	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_test_server	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_test_server	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_test_server	function	private	2	
+sym	crates/cli/src/run_cli.rs	test_server_options	function	private	2	The run `test server` asks for, or the usage message refusing its options.
+sym	crates/cli/src/run_cli.rs	test_server_options	function	private	2	The run `test server` asks for, or the usage message refusing its options.
+sym	crates/cli/src/run_cli.rs	test_server_options	function	private	2	The run `test server` asks for, or the usage message refusing its options.
+sym	crates/cli/src/run_cli.rs	text_option	function	private	25	
+sym	crates/cli/src/run_cli.rs	text_option	function	private	25	
+sym	crates/cli/src/run_cli.rs	text_option	function	private	25	
+sym	crates/cli/src/run_cli.rs	usage_error	function	pub(crate)	25	Prints a `cli.usage` problem and the usage text, and answers the usage exit code.
+sym	crates/cli/src/run_cli.rs	usage_error	function	pub(crate)	25	Prints a `cli.usage` problem and the usage text, and answers the usage exit code.
+sym	crates/cli/src/run_cli.rs	usage_error	function	pub(crate)	25	Prints a `cli.usage` problem and the usage text, and answers the usage exit code.
+sym	crates/cli/src/run_cli.rs	usage_text	function	private	3	
+sym	crates/cli/src/run_cli.rs	usage_text	function	private	3	
+sym	crates/cli/src/run_cli.rs	usage_text	function	private	3	
+file	crates/cli/src/run_cli.rs	The two entries of the CLI: [`run_command`] dispatches one command line, [`run_cli`] prints a bug as the binary does.
+sym	crates/cli/src/run_cli.rs	BASE_URL_SCHEME	constant	private		The only scheme `--base-url` takes.
+sym	crates/cli/src/run_cli.rs	BASE_URL_SCHEME	constant	private		The only scheme `--base-url` takes.
+sym	crates/cli/src/run_cli.rs	BASE_URL_SCHEME	constant	private		The only scheme `--base-url` takes.
+sym	crates/cli/src/run_cli.rs	DRIVER_SEPARATOR	constant	private	2	Ends the options of `test client`; the driver command follows.
+sym	crates/cli/src/run_cli.rs	DRIVER_SEPARATOR	constant	private	2	Ends the options of `test client`; the driver command follows.
+sym	crates/cli/src/run_cli.rs	DRIVER_SEPARATOR	constant	private	2	Ends the options of `test client`; the driver command follows.
+sym	crates/cli/src/run_cli.rs	EDITOR_SCHEMAS_FLAG	constant	private		A bare `--editor-schemas` asks for the default policy.
+sym	crates/cli/src/run_cli.rs	EDITOR_SCHEMAS_FLAG	constant	private		A bare `--editor-schemas` asks for the default policy.
+sym	crates/cli/src/run_cli.rs	EDITOR_SCHEMAS_FLAG	constant	private		A bare `--editor-schemas` asks for the default policy.
+sym	crates/cli/src/run_cli.rs	HELP_ARGUMENTS	constant	private		
+sym	crates/cli/src/run_cli.rs	HELP_ARGUMENTS	constant	private		
+sym	crates/cli/src/run_cli.rs	HELP_ARGUMENTS	constant	private		
+sym	crates/cli/src/run_cli.rs	PLUGIN_RUN_OPTIONS	constant	private		The options `generate` and `check` share: where the config is and the local bundles.
+sym	crates/cli/src/run_cli.rs	PLUGIN_RUN_OPTIONS	constant	private		The options `generate` and `check` share: where the config is and the local bundles.
+sym	crates/cli/src/run_cli.rs	PLUGIN_RUN_OPTIONS	constant	private		The options `generate` and `check` share: where the config is and the local bundles.
+sym	crates/cli/src/run_cli.rs	PluginRun	struct	pub(crate)		What `generate` and `check` run on: the app config, the file its text is read from when a host hands it over (`--app-directory`), and the...
+sym	crates/cli/src/run_cli.rs	PluginRun	struct	pub(crate)		What `generate` and `check` run on: the app config, the file its text is read from when a host hands it over (`--app-directory`), and the...
+sym	crates/cli/src/run_cli.rs	PluginRun	struct	pub(crate)		What `generate` and `check` run on: the app config, the file its text is read from when a host hands it over (`--app-directory`), and the...
+sym	crates/cli/src/run_cli.rs	WAITING_FLAGS	constant	private		The flags of the CLI design that are not available yet; each answers with exit code 2.
+sym	crates/cli/src/run_cli.rs	WAITING_FLAGS	constant	private		The flags of the CLI design that are not available yet; each answers with exit code 2.
+sym	crates/cli/src/run_cli.rs	WAITING_FLAGS	constant	private		The flags of the CLI design that are not available yet; each answers with exit code 2.
+sym	crates/cli/src/run_cli.rs	config_location_of	function	private	7	
+sym	crates/cli/src/run_cli.rs	config_location_of	function	private	7	
+sym	crates/cli/src/run_cli.rs	config_location_of	function	private	7	
+sym	crates/cli/src/run_cli.rs	flag_option	function	private	6	
+sym	crates/cli/src/run_cli.rs	flag_option	function	private	6	
+sym	crates/cli/src/run_cli.rs	flag_option	function	private	6	
+sym	crates/cli/src/run_cli.rs	listed	function	private	2	`a`, `b` or `c`.
+sym	crates/cli/src/run_cli.rs	listed	function	private	2	`a`, `b` or `c`.
+sym	crates/cli/src/run_cli.rs	listed	function	private	2	`a`, `b` or `c`.
+sym	crates/cli/src/run_cli.rs	not_available	function	private	2	
+sym	crates/cli/src/run_cli.rs	not_available	function	private	2	
+sym	crates/cli/src/run_cli.rs	not_available	function	private	2	
+sym	crates/cli/src/run_cli.rs	plugin_run_of	function	private	3	The run `generate` or `check` reads, or the usage message refusing its flags.
+sym	crates/cli/src/run_cli.rs	plugin_run_of	function	private	3	The run `generate` or `check` reads, or the usage message refusing its flags.
+sym	crates/cli/src/run_cli.rs	plugin_run_of	function	private	3	The run `generate` or `check` reads, or the usage message refusing its flags.
+sym	crates/cli/src/run_cli.rs	quoted_commands	function	private	2	`seampact compile`, then the other names, each in backticks.
+sym	crates/cli/src/run_cli.rs	quoted_commands	function	private	2	`seampact compile`, then the other names, each in backticks.
+sym	crates/cli/src/run_cli.rs	quoted_commands	function	private	2	`seampact compile`, then the other names, each in backticks.
+sym	crates/cli/src/run_cli.rs	run_bundle	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_bundle	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_bundle	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_check	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_check	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_check	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_cli	function	pub	2	[`run_command`] as the binary runs it: an error prints its message and exits with 1, as an uncaught error ends Node.
+sym	crates/cli/src/run_cli.rs	run_cli	function	pub	2	[`run_command`] as the binary runs it: an error prints its message and exits with 1, as an uncaught error ends Node.
+sym	crates/cli/src/run_cli.rs	run_cli	function	pub	2	[`run_command`] as the binary runs it: an error prints its message and exits with 1, as an uncaught error ends Node.
+sym	crates/cli/src/run_cli.rs	run_command	function	pub	2	Runs one command line, `argv` being the arguments after the program name, and answers the exit code: 0 when everything was written, 1 on ...
+sym	crates/cli/src/run_cli.rs	run_command	function	pub	2	Runs one command line, `argv` being the arguments after the program name, and answers the exit code: 0 when everything was written, 1 on ...
+sym	crates/cli/src/run_cli.rs	run_command	function	pub	2	Runs one command line, `argv` being the arguments after the program name, and answers the exit code: 0 when everything was written, 1 on ...
+sym	crates/cli/src/run_cli.rs	run_command_with	function	pub(crate)	2	[`run_command`] with the generators of `registry`, as the oracle adds the probes.
+sym	crates/cli/src/run_cli.rs	run_command_with	function	pub(crate)	2	[`run_command`] with the generators of `registry`, as the oracle adds the probes.
+sym	crates/cli/src/run_cli.rs	run_command_with	function	pub(crate)	2	[`run_command`] with the generators of `registry`, as the oracle adds the probes.
+sym	crates/cli/src/run_cli.rs	run_compile	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_compile	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_compile	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_diff	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_diff	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_diff	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_explain	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_explain	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_explain	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_generate	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_generate	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_generate	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_init	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_init	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_init	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_lint	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_lint	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_lint	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_test	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_test	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_test	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_test_client	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_test_client	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_test_client	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_test_server	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_test_server	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_test_server	function	private	2	
+sym	crates/cli/src/run_cli.rs	test_server_options	function	private	2	The run `test server` asks for, or the usage message refusing its options.
+sym	crates/cli/src/run_cli.rs	test_server_options	function	private	2	The run `test server` asks for, or the usage message refusing its options.
+sym	crates/cli/src/run_cli.rs	test_server_options	function	private	2	The run `test server` asks for, or the usage message refusing its options.
+sym	crates/cli/src/run_cli.rs	text_option	function	private	25	
+sym	crates/cli/src/run_cli.rs	text_option	function	private	25	
+sym	crates/cli/src/run_cli.rs	text_option	function	private	25	
+sym	crates/cli/src/run_cli.rs	usage_error	function	pub(crate)	25	Prints a `cli.usage` problem and the usage text, and answers the usage exit code.
+sym	crates/cli/src/run_cli.rs	usage_error	function	pub(crate)	25	Prints a `cli.usage` problem and the usage text, and answers the usage exit code.
+sym	crates/cli/src/run_cli.rs	usage_error	function	pub(crate)	25	Prints a `cli.usage` problem and the usage text, and answers the usage exit code.
+sym	crates/cli/src/run_cli.rs	usage_text	function	private	3	
+sym	crates/cli/src/run_cli.rs	usage_text	function	private	3	
+sym	crates/cli/src/run_cli.rs	usage_text	function	private	3	
+file	crates/cli/src/run_cli.rs	The two entries of the CLI: [`run_command`] dispatches one command line, [`run_cli`] prints a bug as the binary does.
+sym	crates/cli/src/run_cli.rs	BASE_URL_SCHEME	constant	private		The only scheme `--base-url` takes.
+sym	crates/cli/src/run_cli.rs	BASE_URL_SCHEME	constant	private		The only scheme `--base-url` takes.
+sym	crates/cli/src/run_cli.rs	BASE_URL_SCHEME	constant	private		The only scheme `--base-url` takes.
+sym	crates/cli/src/run_cli.rs	DRIVER_SEPARATOR	constant	private	2	Ends the options of `test client`; the driver command follows.
+sym	crates/cli/src/run_cli.rs	DRIVER_SEPARATOR	constant	private	2	Ends the options of `test client`; the driver command follows.
+sym	crates/cli/src/run_cli.rs	DRIVER_SEPARATOR	constant	private	2	Ends the options of `test client`; the driver command follows.
+sym	crates/cli/src/run_cli.rs	EDITOR_SCHEMAS_FLAG	constant	private		A bare `--editor-schemas` asks for the default policy.
+sym	crates/cli/src/run_cli.rs	EDITOR_SCHEMAS_FLAG	constant	private		A bare `--editor-schemas` asks for the default policy.
+sym	crates/cli/src/run_cli.rs	EDITOR_SCHEMAS_FLAG	constant	private		A bare `--editor-schemas` asks for the default policy.
+sym	crates/cli/src/run_cli.rs	HELP_ARGUMENTS	constant	private		
+sym	crates/cli/src/run_cli.rs	HELP_ARGUMENTS	constant	private		
+sym	crates/cli/src/run_cli.rs	HELP_ARGUMENTS	constant	private		
+sym	crates/cli/src/run_cli.rs	PLUGIN_RUN_OPTIONS	constant	private		The options `generate` and `check` share: where the config is and the local bundles.
+sym	crates/cli/src/run_cli.rs	PLUGIN_RUN_OPTIONS	constant	private		The options `generate` and `check` share: where the config is and the local bundles.
+sym	crates/cli/src/run_cli.rs	PLUGIN_RUN_OPTIONS	constant	private		The options `generate` and `check` share: where the config is and the local bundles.
+sym	crates/cli/src/run_cli.rs	PluginRun	struct	pub(crate)		What `generate` and `check` run on: the app config, the file its text is read from when a host hands it over (`--app-directory`), and the...
+sym	crates/cli/src/run_cli.rs	PluginRun	struct	pub(crate)		What `generate` and `check` run on: the app config, the file its text is read from when a host hands it over (`--app-directory`), and the...
+sym	crates/cli/src/run_cli.rs	PluginRun	struct	pub(crate)		What `generate` and `check` run on: the app config, the file its text is read from when a host hands it over (`--app-directory`), and the...
+sym	crates/cli/src/run_cli.rs	WAITING_FLAGS	constant	private		The flags of the CLI design that are not available yet; each answers with exit code 2.
+sym	crates/cli/src/run_cli.rs	WAITING_FLAGS	constant	private		The flags of the CLI design that are not available yet; each answers with exit code 2.
+sym	crates/cli/src/run_cli.rs	WAITING_FLAGS	constant	private		The flags of the CLI design that are not available yet; each answers with exit code 2.
+sym	crates/cli/src/run_cli.rs	config_location_of	function	private	7	
+sym	crates/cli/src/run_cli.rs	config_location_of	function	private	7	
+sym	crates/cli/src/run_cli.rs	config_location_of	function	private	7	
+sym	crates/cli/src/run_cli.rs	flag_option	function	private	6	
+sym	crates/cli/src/run_cli.rs	flag_option	function	private	6	
+sym	crates/cli/src/run_cli.rs	flag_option	function	private	6	
+sym	crates/cli/src/run_cli.rs	listed	function	private	2	`a`, `b` or `c`.
+sym	crates/cli/src/run_cli.rs	listed	function	private	2	`a`, `b` or `c`.
+sym	crates/cli/src/run_cli.rs	listed	function	private	2	`a`, `b` or `c`.
+sym	crates/cli/src/run_cli.rs	not_available	function	private	2	
+sym	crates/cli/src/run_cli.rs	not_available	function	private	2	
+sym	crates/cli/src/run_cli.rs	not_available	function	private	2	
+sym	crates/cli/src/run_cli.rs	plugin_run_of	function	private	3	The run `generate` or `check` reads, or the usage message refusing its flags.
+sym	crates/cli/src/run_cli.rs	plugin_run_of	function	private	3	The run `generate` or `check` reads, or the usage message refusing its flags.
+sym	crates/cli/src/run_cli.rs	plugin_run_of	function	private	3	The run `generate` or `check` reads, or the usage message refusing its flags.
+sym	crates/cli/src/run_cli.rs	quoted_commands	function	private	2	`seampact compile`, then the other names, each in backticks.
+sym	crates/cli/src/run_cli.rs	quoted_commands	function	private	2	`seampact compile`, then the other names, each in backticks.
+sym	crates/cli/src/run_cli.rs	quoted_commands	function	private	2	`seampact compile`, then the other names, each in backticks.
+sym	crates/cli/src/run_cli.rs	run_bundle	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_bundle	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_bundle	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_check	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_check	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_check	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_cli	function	pub	2	[`run_command`] as the binary runs it: an error prints its message and exits with 1, as an uncaught error ends Node.
+sym	crates/cli/src/run_cli.rs	run_cli	function	pub	2	[`run_command`] as the binary runs it: an error prints its message and exits with 1, as an uncaught error ends Node.
+sym	crates/cli/src/run_cli.rs	run_cli	function	pub	2	[`run_command`] as the binary runs it: an error prints its message and exits with 1, as an uncaught error ends Node.
+sym	crates/cli/src/run_cli.rs	run_command	function	pub	2	Runs one command line, `argv` being the arguments after the program name, and answers the exit code: 0 when everything was written, 1 on ...
+sym	crates/cli/src/run_cli.rs	run_command	function	pub	2	Runs one command line, `argv` being the arguments after the program name, and answers the exit code: 0 when everything was written, 1 on ...
+sym	crates/cli/src/run_cli.rs	run_command	function	pub	2	Runs one command line, `argv` being the arguments after the program name, and answers the exit code: 0 when everything was written, 1 on ...
+sym	crates/cli/src/run_cli.rs	run_command_with	function	pub(crate)	2	[`run_command`] with the generators of `registry`, as the oracle adds the probes.
+sym	crates/cli/src/run_cli.rs	run_command_with	function	pub(crate)	2	[`run_command`] with the generators of `registry`, as the oracle adds the probes.
+sym	crates/cli/src/run_cli.rs	run_command_with	function	pub(crate)	2	[`run_command`] with the generators of `registry`, as the oracle adds the probes.
+sym	crates/cli/src/run_cli.rs	run_compile	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_compile	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_compile	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_diff	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_diff	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_diff	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_explain	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_explain	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_explain	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_generate	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_generate	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_generate	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_init	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_init	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_init	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_lint	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_lint	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_lint	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_test	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_test	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_test	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_test_client	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_test_client	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_test_client	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_test_server	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_test_server	function	private	2	
+sym	crates/cli/src/run_cli.rs	run_test_server	function	private	2	
+sym	crates/cli/src/run_cli.rs	test_server_options	function	private	2	The run `test server` asks for, or the usage message refusing its options.
+sym	crates/cli/src/run_cli.rs	test_server_options	function	private	2	The run `test server` asks for, or the usage message refusing its options.
+sym	crates/cli/src/run_cli.rs	test_server_options	function	private	2	The run `test server` asks for, or the usage message refusing its options.
+sym	crates/cli/src/run_cli.rs	text_option	function	private	25	
+sym	crates/cli/src/run_cli.rs	text_option	function	private	25	
+sym	crates/cli/src/run_cli.rs	text_option	function	private	25	
+sym	crates/cli/src/run_cli.rs	usage_error	function	pub(crate)	25	Prints a `cli.usage` problem and the usage text, and answers the usage exit code.
+sym	crates/cli/src/run_cli.rs	usage_error	function	pub(crate)	25	Prints a `cli.usage` problem and the usage text, and answers the usage exit code.
+sym	crates/cli/src/run_cli.rs	usage_error	function	pub(crate)	25	Prints a `cli.usage` problem and the usage text, and answers the usage exit code.
+sym	crates/cli/src/run_cli.rs	usage_text	function	private	3	
+sym	crates/cli/src/run_cli.rs	usage_text	function	private	3	
 sym	crates/cli/src/run_cli.rs	usage_text	function	private	3	
 file	crates/cli/src/stop.rs	What stops a read of the CLI: problems the user fixes, or a failure of the run.
 sym	crates/cli/src/stop.rs	Stop	enum	pub(crate)		What stops a read that gives a value.
@@ -313,3 +860,12 @@ sym	crates/cli/src/test_client_command.rs	print_cases	function	private	2	Prints 
 sym	crates/cli/src/test_client_command.rs	run_driver	function	private	2	
 sym	crates/cli/src/test_client_command.rs	suite_error	function	private	5	
 sym	crates/cli/src/test_client_command.rs	test_client_command	function	pub(crate)		Runs the client cases against the driver and answers the exit code: 0 when the driver ran to its end, no case failed and at least one pas...
+file	crates/cli/src/test_server_command.rs	`seampact test server`: sends the server conformance cases to a running server.
+sym	crates/cli/src/test_server_command.rs	TestServerOptions	struct	pub(crate)		What `test server` was asked.
+sym	crates/cli/src/test_server_command.rs	VARIANT_APP_CASES	constant	private		The cases that run on a sample app started with a boot variant, with the variant.
+sym	crates/cli/src/test_server_command.rs	harness_error	function	private	4	
+sym	crates/cli/src/test_server_command.rs	print_cases	function	private	2	Prints each failure, the refused cases and the count of each outcome.
+sym	crates/cli/src/test_server_command.rs	refusals_of	function	private	2	The cases this run cannot send, by id: those reaching an api the server does not serve, and those a variant app takes.
+sym	crates/cli/src/test_server_command.rs	run_profile	function	private	2	
+sym	crates/cli/src/test_server_command.rs	suite_error	function	private	2	
+sym	crates/cli/src/test_server_command.rs	test_server_command	function	pub(crate)		Runs each profile against the server and answers the exit code: refused when a case fails or a profile passes none.

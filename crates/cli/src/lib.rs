@@ -31,6 +31,7 @@ pub mod oracle;
 mod run_cli;
 mod stop;
 mod test_client_command;
+mod test_server_command;
 
 use seampact_diagnostics::RuleId;
 

@@ -131,7 +131,7 @@ differences:
     from: "broken.config.txt:2:1"
     to: "broken.config.txt:2:2"
   - id: cli-test-command-usage-stderr
-    reason: The Rust CLI has the `test` command and the TS CLI does not, so the usage text ends with its two lines; on stderr the first takes the place of the closing empty line.
+    reason: The Rust CLI has the `test` command and the TS CLI does not, so the usage text ends with the lines of `test client` and `test server`; on stderr the first takes the place of the closing empty line.
     decision: docs/adr/0031-rust-core.md#seampact-test
     applies:
       fixtures: ["cli/help", "cli/unknown-command", "cli/unknown-option", "cli/unknown-test-command", "cli/bundle-second-output"]
@@ -141,7 +141,7 @@ differences:
     from: ""
     to: "  test client --target <id> [--apis <list>] [--report <path>] -- <driver command>"
   - id: cli-test-command-usage-stderr-added
-    reason: The Rust CLI has the `test` command and the TS CLI does not, so the usage text ends with its two lines; on stderr the rest follows.
+    reason: The Rust CLI has the `test` command and the TS CLI does not, so the usage text ends with the lines of `test client` and `test server`; on stderr the rest follows.
     decision: docs/adr/0031-rust-core.md#seampact-test
     applies:
       fixtures: ["cli/help", "cli/unknown-command", "cli/unknown-option", "cli/unknown-test-command", "cli/bundle-second-output"]
@@ -149,7 +149,7 @@ differences:
       pointer: /stderr/*
     change: added
   - id: cli-test-command-usage-stdout
-    reason: The Rust CLI has the `test` command and the TS CLI does not, so the usage text ends with its two lines; on stdout the first takes the place of the closing empty line.
+    reason: The Rust CLI has the `test` command and the TS CLI does not, so the usage text ends with the lines of `test client` and `test server`; on stdout the first takes the place of the closing empty line.
     decision: docs/adr/0031-rust-core.md#seampact-test
     applies:
       fixtures: ["cli/help-command", "cli/help-flag"]
@@ -159,7 +159,7 @@ differences:
     from: ""
     to: "  test client --target <id> [--apis <list>] [--report <path>] -- <driver command>"
   - id: cli-test-command-usage-stdout-added
-    reason: The Rust CLI has the `test` command and the TS CLI does not, so the usage text ends with its two lines; on stdout the rest follows.
+    reason: The Rust CLI has the `test` command and the TS CLI does not, so the usage text ends with the lines of `test client` and `test server`; on stdout the rest follows.
     decision: docs/adr/0031-rust-core.md#seampact-test
     applies:
       fixtures: ["cli/help-command", "cli/help-flag"]
@@ -167,7 +167,7 @@ differences:
       pointer: /stdout/*
     change: added
   - id: cli-test-command-without-subcommand
-    reason: The `test` command is one of the Rust CLI alone, so without a subcommand it names the one it takes, where the TS CLI knows no such command.
+    reason: The `test` command is one of the Rust CLI alone, so without a subcommand it names the ones it takes, where the TS CLI knows no such command.
     decision: docs/adr/0031-rust-core.md#seampact-test
     applies:
       fixtures: ["cli/unknown-test-command"]
@@ -175,7 +175,7 @@ differences:
       pointer: /stderr/0
     change: value
     from: "cli.usage: Unknown command 'test'. Fix: Run `seampact help` for the commands and their options."
-    to: "cli.usage: `test` takes a subcommand: `client`. Fix: Run `seampact help` for the commands and their options."
+    to: "cli.usage: `test` takes a subcommand: `client` or `server`. Fix: Run `seampact help` for the commands and their options."
   - id: cli-test-command-listed-not-available
     reason: The Rust CLI has the `test` command and the TS CLI does not, so the commands a waiting flag points at end with it.
     decision: docs/adr/0031-rust-core.md#seampact-test

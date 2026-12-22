@@ -1853,6 +1853,7 @@ dependencies = [
  "seampact-target",
  "seampact-test-client",
  "seampact-test-harness",
+ "seampact-test-server",
  "seampact-writer",
  "serde",
  "serde_json",

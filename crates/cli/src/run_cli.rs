@@ -10,6 +10,7 @@ use seampact_cli_config::{CliIo, print_problems, printable_field};
 use seampact_generate::LocalBundles;
 use seampact_paths::node_path;
 use seampact_target::Registry;
+use seampact_test_harness::SuiteProfile;
 use seampact_writer::HandEditPolicy;
 
 use crate::bundle_command::{BundleCommandOptions, BundleOutputFlag, bundle_command};
@@ -24,6 +25,7 @@ use crate::init_command::{EditorSchemasPolicy, InitOptions, InitWrite, init_comm
 use crate::init_starter::StarterContent;
 use crate::lint_command::lint_command;
 use crate::test_client_command::{TestClientOptions, test_client_command};
+use crate::test_server_command::{TestServerOptions, test_server_command};
 use crate::{
     CliError, EXIT_REFUSED, EXIT_SUCCESS, EXIT_USAGE, OptionKind, OptionSpec, ParsedArgs,
     Positionals, parse_command_args,
@@ -333,14 +335,21 @@ fn run_bundle(args: &[String], io: &mut dyn CliIo) -> Result<i32, CliError> {
     bundle_command(&config_location_of(&parsed, io), &options, io)
 }
 
+fn run_test(args: &[String], io: &mut dyn CliIo) -> Result<i32, CliError> {
+    match args.split_first() {
+        Some((subcommand, rest)) if subcommand == "client" => run_test_client(rest, io),
+        Some((subcommand, rest)) if subcommand == "server" => run_test_server(rest, io),
+        _ => Ok(usage_error(
+            io,
+            "`test` takes a subcommand: `client` or `server`.",
+        )),
+    }
+}
+
 /// Ends the options of `test client`; the driver command follows.
 const DRIVER_SEPARATOR: &str = "--";
 
-fn run_test(args: &[String], io: &mut dyn CliIo) -> Result<i32, CliError> {
-    let client_arguments = match args.split_first() {
-        Some((subcommand, rest)) if subcommand == "client" => rest,
-        _ => return Ok(usage_error(io, "`test` takes a subcommand: `client`.")),
-    };
+fn run_test_client(client_arguments: &[String], io: &mut dyn CliIo) -> Result<i32, CliError> {
     let mut halves = client_arguments.splitn(2, |argument| argument == DRIVER_SEPARATOR);
     let own_arguments = halves.next().unwrap_or_default();
     let parsed = match parse_command_args(
@@ -383,6 +392,78 @@ fn run_test(args: &[String], io: &mut dyn CliIo) -> Result<i32, CliError> {
     };
 
     test_client_command(&options, io)
+}
+
+/// The only scheme `--base-url` takes.
+const BASE_URL_SCHEME: &str = "http://";
+
+fn run_test_server(server_arguments: &[String], io: &mut dyn CliIo) -> Result<i32, CliError> {
+    let parsed = match parse_command_args(
+        server_arguments,
+        &[
+            text_option("target"),
+            text_option("base-url"),
+            text_option("apis"),
+            text_option("report-dir"),
+            OptionSpec {
+                name: "profile",
+                kind: OptionKind::TextList,
+            },
+        ],
+        Positionals::Refused,
+    ) {
+        Ok(parsed) => parsed,
+        Err(error) => return Ok(usage_error(io, error.message())),
+    };
+
+    match test_server_options(&parsed, io) {
+        Ok(options) => test_server_command(&options, io),
+        Err(message) => Ok(usage_error(io, &message)),
+    }
+}
+
+/// The run `test server` asks for, or the usage message refusing its options.
+fn test_server_options(parsed: &ParsedArgs, io: &dyn CliIo) -> Result<TestServerOptions, String> {
+    let required = |name: &str| {
+        parsed
+            .text(name)
+            .filter(|value| !value.is_empty())
+            .ok_or_else(|| format!("`test server` needs `--{name}`."))
+    };
+    let target = required("target")?;
+    let base_url = required("base-url")?;
+
+    if !base_url.starts_with(BASE_URL_SCHEME) {
+        return Err(format!(
+            "`--base-url` takes an {BASE_URL_SCHEME} URL, not '{base_url}'; https is not available yet."
+        ));
+    }
+
+    let profiles = parsed
+        .texts("profile")
+        .iter()
+        .map(|text| match SuiteProfile::parse(text) {
+            Some(profile @ (SuiteProfile::Default | SuiteProfile::HandWritten)) => Ok(profile),
+            Some(profile) => Err(format!("The `{profile}` profile is not available yet.")),
+            None => Err(format!("`--profile` names no profile: '{text}'.")),
+        })
+        .collect::<Result<Vec<_>, _>>()?;
+
+    if profiles.is_empty() {
+        return Err("`test server` needs `--profile`.".to_owned());
+    }
+
+    Ok(TestServerOptions {
+        target: target.to_owned(),
+        base_url: base_url.to_owned(),
+        profiles,
+        apis: parsed
+            .text("apis")
+            .map(|list| list.split(',').map(str::to_owned).collect()),
+        report_directory: parsed
+            .text("report-dir")
+            .map(|path| node_path::resolve(io.cwd(), path)),
+    })
 }
 
 /// The options `generate` and `check` share: where the config is and the local bundles.
