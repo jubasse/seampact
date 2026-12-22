@@ -1,7 +1,6 @@
 use seampact_json::{JsonReadError, JsonValue};
-use seampact_test_harness::{NamePattern, matching_at, object_at};
+use seampact_test_harness::{NamePattern, header_map_at, matching_at, object_at};
 
-use crate::header_map::header_map_at;
 use crate::member_fault::{member_fault, optional_member};
 
 const CALL_MEMBERS: [&str; 5] = ["api", "operation", "input", "clientHeaders", "timeoutMs"];

@@ -1,7 +1,6 @@
 use seampact_json::{JsonObject, JsonReadError, JsonValue};
-use seampact_test_harness::{BareShape, array_at, object_at, status_at, string_at};
+use seampact_test_harness::{BareShape, array_at, header_map_at, object_at, status_at, string_at};
 
-use crate::header_map::header_map_at;
 use crate::member_fault::{member_fault, optional_member};
 
 const RESPONSE_MEMBERS: [&str; 5] = ["status", "shape", "body", "raw", "headers"];

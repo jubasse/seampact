@@ -11,7 +11,7 @@ macro_rules! case_file {
 }
 
 /// Every case file of `cases/`, by id, so the binary runs them without the repository.
-const CASE_FILES: [(&str, &str); 21] = [
+const CASE_FILES: [(&str, &str); 22] = [
     case_file!("absent-optionals-and-booleans"),
     case_file!("batch-table"),
     case_file!("caller-headers"),
@@ -22,6 +22,7 @@ const CASE_FILES: [(&str, &str); 21] = [
     case_file!("delete-answers-body"),
     case_file!("dot-segment-refused"),
     case_file!("etag-not-modified"),
+    case_file!("if-match-passed"),
     case_file!("item-read"),
     case_file!("list-link-cursor"),
     case_file!("malformed-body"),

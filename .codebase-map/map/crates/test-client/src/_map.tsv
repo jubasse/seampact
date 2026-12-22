@@ -41,20 +41,8 @@ sym	crates/test-client/src/expected_request.rs	ExpectedRequest	struct	pub		The r
 sym	crates/test-client/src/expected_request.rs	ExpectedRequest.read	method	pub(crate)		
 sym	crates/test-client/src/expected_request.rs	METHOD	constant	private		
 sym	crates/test-client/src/expected_request.rs	REQUEST_MEMBERS	constant	private		
-sym	crates/test-client/src/expected_request.rs	read_header_checks	function	private	2	
 sym	crates/test-client/src/expected_request.rs	read_query	function	private	2	
 sym	crates/test-client/src/expected_request.rs	read_query_values	function	private	2	One text, or a list for a name written in several pairs.
-file	crates/test-client/src/header_check.rs	
-sym	crates/test-client/src/header_check.rs	CHECK_MEMBERS	constant	private		
-sym	crates/test-client/src/header_check.rs	HeaderCheck	enum	pub		What one request header must be.
-sym	crates/test-client/src/header_check.rs	HeaderCheck.read	method	pub(crate)	2	
-sym	crates/test-client/src/header_check.rs	HeaderPattern	struct	pub	2	A compiled header pattern with the text the case writes.
-sym	crates/test-client/src/header_check.rs	PATTERN_FLAGS	constant	private		The flags of an ECMAScript pattern with the `u` flag, as contract patterns are read.
-sym	crates/test-client/src/header_check.rs	read_parts	function	private	2	
-sym	crates/test-client/src/header_check.rs	read_pattern	function	private	2	
-file	crates/test-client/src/header_map.rs	
-sym	crates/test-client/src/header_map.rs	check_header_name	function	pub(crate)		Refuses a header name a case does not write in lower case, the form the checks compare.
-sym	crates/test-client/src/header_map.rs	header_map_at	function	pub(crate)		The headers at `pointer`, names in lower case, each with a string value.
 file	crates/test-client/src/lib.rs	The client conformance suite of `seampact test client`: its cases, step by step.
 sym	crates/test-client/src/lib.rs	client_call	module	private		
 sym	crates/test-client/src/lib.rs	client_case	module	private		
@@ -62,8 +50,6 @@ sym	crates/test-client/src/lib.rs	client_step	module	private
 sym	crates/test-client/src/lib.rs	embedded_cases	module	private	2	
 sym	crates/test-client/src/lib.rs	expected_outcome	module	private		
 sym	crates/test-client/src/lib.rs	expected_request	module	private		
-sym	crates/test-client/src/lib.rs	header_check	module	private		
-sym	crates/test-client/src/lib.rs	header_map	module	private		
 sym	crates/test-client/src/lib.rs	member_fault	module	private		
 sym	crates/test-client/src/lib.rs	need	module	private		
 sym	crates/test-client/src/lib.rs	scripted_response	module	private		

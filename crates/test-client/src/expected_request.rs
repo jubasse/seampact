@@ -1,8 +1,8 @@
 use seampact_json::{JsonReadError, JsonValue};
-use seampact_test_harness::{NamePattern, array_at, matching_at, object_at, string_at};
+use seampact_test_harness::{
+    HeaderCheck, NamePattern, array_at, header_checks_at, matching_at, object_at, string_at,
+};
 
-use crate::header_check::HeaderCheck;
-use crate::header_map::check_header_name;
 use crate::member_fault::{member_fault, optional_member};
 
 const REQUEST_MEMBERS: [&str; 5] = ["method", "path", "query", "headers", "body"];
@@ -49,7 +49,7 @@ impl ExpectedRequest {
 
         let headers_pointer = format!("{pointer}/headers");
         let headers = match optional_member(request.get("headers"), &headers_pointer)? {
-            Some(headers) => read_header_checks(headers, &headers_pointer)?,
+            Some(headers) => header_checks_at(Some(headers), &headers_pointer)?,
             None => Vec::new(),
         };
 
@@ -100,20 +100,4 @@ fn read_query_values(value: &JsonValue, pointer: &str) -> Result<Vec<String>, Js
     }
 
     Ok(values)
-}
-
-fn read_header_checks(
-    value: &JsonValue,
-    pointer: &str,
-) -> Result<Vec<(String, HeaderCheck)>, JsonReadError> {
-    object_at(Some(value), pointer, None)?
-        .iter()
-        .map(|(name, check)| {
-            check_header_name(name, pointer)?;
-
-            let check = HeaderCheck::read(check, &format!("{pointer}/{name}"))?;
-
-            Ok((name.clone(), check))
-        })
-        .collect()
 }
