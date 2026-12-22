@@ -73,7 +73,7 @@ Levels: N1 Haiku, N2 Sonnet medium, N3 Sonnet high, N4 Opus medium, N5 Opus high
 
 ## Prompt
 
-One line each, in this order: task and PR or lane; worktree, branch and tip, lane id, report or review output path (absolute, review files named `pr<n>.iter<k>[.<lens>].md`); inputs (review file or brief section, decision ids to grep, ADR or grammar section files) with "read only the cited ranges"; owned paths and lead grants; first step (rebase, known gate failure); trailer `Co-Authored-By: Claude <Model> 5.5 <noreply@anthropic.com>`; the gates to end with; the return (max lines: tip, gate result, per-finding status, items for the lead). Never repeat AGENTS.md or the role file.
+One line each, in this order: task and PR or lane; worktree, branch and tip, lane id, report or review output path (absolute, review files named `pr<n>.iter<k>[.<lens>].md`); inputs (review file or brief section, decision ids to grep, ADR or grammar section files) with "read only the cited ranges"; owned paths and lead grants; first step (rebase, known gate failure); commit trailer: the `Co-Authored-By` line the agent's session gives it, which names the model it runs on (none given: `Co-Authored-By: Claude <exact model name> <noreply@anthropic.com>`); the gates to end with; the return (max lines: tip, gate result, per-finding status, items for the lead). Never repeat AGENTS.md or the role file.
 
 A docs prompt also states the audience (AI agents and mid-to-advanced developers: light on jargon, code that speaks for itself, short sentences) and that no information is lost: move or rewrite, never drop, and a moved fact leaves a link at its old place.
 
