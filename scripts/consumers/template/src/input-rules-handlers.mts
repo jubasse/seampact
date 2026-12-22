@@ -1,9 +1,9 @@
 // The `inputRules` api's handler, which the servers that enable the `input-rules` case register with the app input
 // rules of `input-rules.mts`, and what those rules check, library-neutral: each library's file writes the same three
 // rules (ADR 0028 "Tests").
-import { inputRuleHookName } from "@seampact/http-suite";
 import type * as InputRules from "../generated/types/inputRules/index.js";
 import { scripted } from "./handlers.mjs";
+import { inputRuleHookName } from "./suite/hook-names.mjs";
 import { throwScriptedHookFailure } from "./suite-control.mjs";
 
 const SCHEDULED_TASK_ID = "40000000-0000-4000-8000-000000000001";

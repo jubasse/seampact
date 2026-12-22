@@ -1,5 +1,5 @@
 // The credentials every consumer's hooks honour and the http suite run passes to its cases.
-import { STRIPE_V1_SCHEME, signRequestBody } from "@seampact/http-suite";
+import { STRIPE_V1_SCHEME, signRequestBody } from "../src/suite/request-signature.mjs";
 
 /** A signed-in user: `Authorization: Bearer <userToken>`. */
 export const USER_TOKEN = "seampact-user-token";

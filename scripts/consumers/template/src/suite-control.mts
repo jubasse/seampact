@@ -3,9 +3,9 @@
 // routes outside the contract, and the hooks and handlers read the script from here.
 import { setTimeout } from "node:timers/promises";
 import type { ThrottleBucket } from "@seampact/hooks";
+import { HOLD_HOOK_NAME } from "./suite/hook-names.mjs";
 import {
   type DecidePurpose,
-  HOLD_HOOK_NAME,
   HOLD_LIMIT_MS,
   operationKey,
   parseSampleAppScript,
@@ -13,7 +13,7 @@ import {
   SampleAppScriptError,
   type ScriptedAnswer,
   type ScriptedDenial,
-} from "@seampact/http-suite";
+} from "./suite/sample-app-script.mjs";
 
 /** What a control route answers: its status and, unless it is 204, a JSON body. */
 export interface ControlReply {

@@ -1,7 +1,8 @@
 // The script loader of the browser tests: drives the server's http suite control routes through the same-origin
 // proxy, at the routes the config provides, as the suite does over HTTP.
-import type { RecordedHookCall, SampleAppScript } from "@seampact/http-suite";
 import { inject } from "vitest";
+import type { RecordedHookCall } from "../../src/suite/recorded-hook-call.mjs";
+import type { SampleAppScript } from "../../src/suite/sample-app-script.mjs";
 import "./provided.mjs";
 
 /** Loads the script the server's hooks and handlers answer from, and starts recording hook calls. */

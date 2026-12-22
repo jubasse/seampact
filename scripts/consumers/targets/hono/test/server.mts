@@ -3,7 +3,6 @@
 // raises before them in each api's format; runs the framework-route check and listens on a free local port.
 import { type ServerType, serve } from "@hono/node-server";
 import { getConnInfo } from "@hono/node-server/conninfo";
-import { HOOK_CALLS_ROUTE, LOG_LINES_ROUTE, SCRIPT_ROUTE } from "@seampact/http-suite";
 import { type Context, Hono } from "hono";
 import { compress } from "hono/compress";
 import { cors } from "hono/cors";
@@ -40,6 +39,7 @@ import { inputRules } from "../src/input-rules.mjs";
 import { inputRulesHandlers } from "../src/input-rules-handlers.mjs";
 import { tasksPagingHandlers, tasksPagingHooks } from "../src/paging-handlers.mjs";
 import { tasksResponsesHandlers, tasksResponsesHooks } from "../src/responses-handlers.mjs";
+import { HOOK_CALLS_ROUTE, LOG_LINES_ROUTE, SCRIPT_ROUTE } from "../src/suite/control-routes.mjs";
 import {
   type ControlReply,
   hookCallsReply,

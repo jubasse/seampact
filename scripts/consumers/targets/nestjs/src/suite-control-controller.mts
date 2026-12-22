@@ -1,8 +1,8 @@
 // The http suite's control routes as a NestJS controller outside the contract, answering from the template's
 // framework-neutral control state, and the routes the framework-route boot variants serve.
 import { Body, Controller, Get, HttpCode, Put, Res } from "@nestjs/common";
-import { HOOK_CALLS_ROUTE, LOG_LINES_ROUTE, SCRIPT_ROUTE } from "@seampact/http-suite";
 import { PATTERNED_ROUTE, UNLISTED_ROUTE } from "./boot-variant.mjs";
+import { HOOK_CALLS_ROUTE, LOG_LINES_ROUTE, SCRIPT_ROUTE } from "./suite/control-routes.mjs";
 import {
   type ControlReply,
   hookCallsReply,

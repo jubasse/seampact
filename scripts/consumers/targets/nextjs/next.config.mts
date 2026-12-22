@@ -11,8 +11,6 @@ const STRIP_TYPES_LOADER = fileURLToPath(new URL("./strip-types-loader.cjs", imp
 // route files through a rewrite, since a folder that starts with an underscore is private in the App Router.
 const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
-  // The http suite's package reads its case files from disk, so Node loads it as it is instead of Next bundling it.
-  serverExternalPackages: ["@seampact/http-suite"],
   async rewrites() {
     return [{ source: "/__seampact/:name", destination: "/seampact-control/:name" }];
   },
