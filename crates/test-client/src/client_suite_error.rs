@@ -41,6 +41,12 @@ pub enum ClientSuiteError {
         /// What the format cannot carry.
         reason: String,
     },
+    /// The fake server cannot listen on a local port.
+    #[error("the fake server cannot listen: {0}")]
+    Listen(std::io::Error),
+    /// The thread of the fake server ended without its run.
+    #[error("the fake server stopped before the run ended")]
+    ServerStopped,
     /// A fault of the shared harness.
     #[error(transparent)]
     Harness(#[from] HarnessError),

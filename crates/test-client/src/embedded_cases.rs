@@ -1,4 +1,4 @@
-use camino::Utf8PathBuf;
+use camino::{Utf8Path, Utf8PathBuf};
 use seampact_json::JsonValue;
 use seampact_test_harness::HarnessError;
 
@@ -42,23 +42,37 @@ const CASE_FILES: [(&str, &str); 22] = [
 ///
 /// A case file does not follow the format, or its name is not its id.
 pub fn embedded_cases() -> Result<Vec<ClientCase>, HarnessError> {
-    CASE_FILES
+    embedded_case_values()?
         .iter()
-        .map(|&(id, text)| read_embedded_case(id, text))
+        .map(|(path, value)| read_embedded_case(path, value))
         .collect()
 }
 
-fn read_embedded_case(id: &str, text: &str) -> Result<ClientCase, HarnessError> {
-    let path = Utf8PathBuf::from(format!("cases/{id}.json"));
-    let value: JsonValue = match serde_json::from_str(text) {
-        Ok(value) => value,
-        Err(cause) => return Err(HarnessError::NotJson { path, cause }),
-    };
-    let case = ClientCase::read(&value, path.as_str())?;
+/// The path and the parsed JSON of each case file, placeholders not filled, in id order.
+///
+/// # Errors
+///
+/// A case file is not JSON.
+pub fn embedded_case_values() -> Result<Vec<(Utf8PathBuf, JsonValue)>, HarnessError> {
+    CASE_FILES
+        .iter()
+        .map(|&(id, text)| {
+            let path = Utf8PathBuf::from(format!("cases/{id}.json"));
 
-    if case.header.id != id {
+            match serde_json::from_str(text) {
+                Ok(value) => Ok((path, value)),
+                Err(cause) => Err(HarnessError::NotJson { path, cause }),
+            }
+        })
+        .collect()
+}
+
+fn read_embedded_case(path: &Utf8Path, value: &JsonValue) -> Result<ClientCase, HarnessError> {
+    let case = ClientCase::read(value, path.as_str())?;
+
+    if path.file_stem() != Some(case.header.id.as_str()) {
         return Err(HarnessError::MisnamedCase {
-            path,
+            path: path.to_owned(),
             id: case.header.id,
         });
     }

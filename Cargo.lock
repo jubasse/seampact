@@ -2855,6 +2855,7 @@ dependencies = [
  "seampact-test-harness",
  "serde_json",
  "thiserror",
+ "url",
 ]
 
 [[package]]
