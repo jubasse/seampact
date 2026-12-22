@@ -40,11 +40,11 @@ doc	skills/seampact-implement-handler/references/hono.md	###	Who is calling
 doc	skills/seampact-implement-handler/references/hono.md	##	Paging		
 doc	skills/seampact-implement-handler/references/hono.md	##	Wire it in		hooks
 file	skills/seampact-implement-handler/references/laravel.md	Page: https://jubasse.github.io/seampact/backend/laravel/
-doc	skills/seampact-implement-handler/references/laravel.md	#	Laravel		pack-laravel
+doc	skills/seampact-implement-handler/references/laravel.md	#	Laravel		pack-jsonapi pack-laravel
 doc	skills/seampact-implement-handler/references/laravel.md	##	Write a handler		
 doc	skills/seampact-implement-handler/references/laravel.md	###	Who is calling		
 doc	skills/seampact-implement-handler/references/laravel.md	###	With Eloquent		
-doc	skills/seampact-implement-handler/references/laravel.md	##	Paging		pack-laravel
+doc	skills/seampact-implement-handler/references/laravel.md	##	Paging		pack-jsonapi pack-laravel
 doc	skills/seampact-implement-handler/references/laravel.md	##	Wire it in		
 doc	skills/seampact-implement-handler/references/laravel.md	###	Route names and URLs		
 file	skills/seampact-implement-handler/references/nestjs.md	Page: https://jubasse.github.io/seampact/backend/nestjs/

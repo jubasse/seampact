@@ -89,3 +89,25 @@ fn an_operation_id_with_a_comment_end_cannot_close_a_decorator_comment() -> Test
 
     Ok(())
 }
+
+#[test]
+fn the_module_imports_its_siblings_without_extension_when_the_entry_asks_for_it() -> TestResult {
+    let ir = reference_ir_with("tasks", |_| Ok(()))?;
+    let options = NodeServerOptions::default();
+    let mut refusals = Vec::new();
+    let source = (NESTJS_HANDLER_FRAMEWORK.framework_source)(
+        &FrameworkModuleInput {
+            ir: &ir,
+            options: &options,
+            import_specifiers: ImportSpecifierStyle::Extensionless,
+            docs_module: Some("nestjs-docs"),
+        },
+        &mut refusals,
+    )
+    .map_err(|failure| failure.to_string())?;
+
+    assert!(source.contains("from \"./nestjs-docs\";"));
+    assert!(!source.contains(".js\""));
+
+    Ok(())
+}

@@ -5,6 +5,7 @@
 use seampact_family_node_server::{
     OwnValidators, OwnValidatorsLibrary, own_validators_files, planned_or_refused,
 };
+use seampact_family_typescript::copied_module_source;
 use seampact_family_validators::{ValidatorsOptions, plan_validators_layout};
 use seampact_ir::ContractIr;
 use seampact_json::JsonValue;
@@ -67,7 +68,7 @@ pub fn ajv_own_validators(
         ir,
         planned_validators(ir)?,
         &AjvLibrary {
-            support_source: ajv_support_source(),
+            support_source: copied_module_source(&ajv_support_source(), style),
         },
         style,
         refusals,

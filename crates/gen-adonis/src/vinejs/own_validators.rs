@@ -5,6 +5,7 @@
 use seampact_family_node_server::{
     OwnValidators, OwnValidatorsLibrary, own_validators_files, planned_or_refused,
 };
+use seampact_family_typescript::copied_module_source;
 use seampact_family_validators::{RulesMode, ValidatorsOptions, plan_validators_layout};
 use seampact_ir::ContractIr;
 use seampact_json::JsonValue;
@@ -20,6 +21,7 @@ use super::support::{VINE_STANDARD_SCHEMA, VINE_SUPPORT_MODULE, VINE_SUPPORT_SOU
 /// The `VineJS` library: its support module and the shapes it renders under one `rules` mode.
 struct VineLibrary {
     rules: RulesMode,
+    support_source: String,
 }
 
 impl OwnValidatorsLibrary for VineLibrary {
@@ -28,7 +30,7 @@ impl OwnValidatorsLibrary for VineLibrary {
     }
 
     fn support_source(&self) -> &str {
-        VINE_SUPPORT_SOURCE
+        &self.support_source
     }
 
     fn adapter_export(&self) -> &str {
@@ -70,6 +72,7 @@ pub fn vine_own_validators(
         planned,
         &VineLibrary {
             rules: options.rules,
+            support_source: copied_module_source(VINE_SUPPORT_SOURCE, style),
         },
         style,
         refusals,

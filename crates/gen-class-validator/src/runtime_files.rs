@@ -2,7 +2,9 @@
 //! constraints the decorators lack, the strict validation options and the Standard Schema adapter
 //! over a decorated DTO class.
 
+use seampact_family_typescript::copied_module_source;
 use seampact_target::GeneratedFile;
+use seampact_target::ImportSpecifierStyle;
 
 /// The runtime modules, by file name in name order, as the package keeps them.
 const RUNTIME_SOURCES: [(&str, &str); 3] = [
@@ -28,12 +30,12 @@ const RUNTIME_SOURCES: [(&str, &str); 3] = [
 
 /// The files of the copied runtime.
 #[must_use]
-pub fn validator_runtime_files() -> Vec<GeneratedFile> {
+pub fn validator_runtime_files(style: ImportSpecifierStyle) -> Vec<GeneratedFile> {
     RUNTIME_SOURCES
         .iter()
         .map(|(name, contents)| GeneratedFile {
             path: (*name).to_owned(),
-            contents: (*contents).to_owned(),
+            contents: copied_module_source(contents, style),
         })
         .collect()
 }
@@ -49,7 +51,7 @@ mod tests {
 
     #[test]
     fn the_runtime_is_every_ts_module_of_the_package_in_name_order() {
-        let copied: Vec<String> = validator_runtime_files()
+        let copied: Vec<String> = validator_runtime_files(ImportSpecifierStyle::Js)
             .into_iter()
             .map(|file| file.path)
             .collect();

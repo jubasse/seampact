@@ -121,11 +121,20 @@ sym	crates/generate/src/framework_route_check.rs	framework_route_check_of	functi
 sym	crates/generate/src/framework_route_check.rs	unread_framework_route_key_problems	function	pub		One problem for each key of `entry` that tunes a boot check its target does not generate.
 file	crates/generate/src/generated_output.rs	The files of one entry and api, generated in memory before anything is written.
 sym	crates/generate/src/generated_output.rs	GeneratedOutput	struct	pub		The files and warnings of one entry and api; `level` is the `checks.generated` that governs their drift, `app` the app of a root run.
-file	crates/generate/src/import_specifier_styles.rs	The import specifier style each provider entry is asked for by itself and by its consumers.
-sym	crates/generate/src/import_specifier_styles.rs	AskedBy	typedef	pub(crate)		The entries that asked each provider for a style, in the order they asked.
-sym	crates/generate/src/import_specifier_styles.rs	import_specifier_styles	function	pub		The style each linked entry generates in: the one its own target and its consumers agree on, or one problem for each entry they disagree on.
-sym	crates/generate/src/import_specifier_styles.rs	mixed_styles_problem	function	private	2	
-sym	crates/generate/src/import_specifier_styles.rs	record_ask	function	private	3	
+file	crates/generate/src/import_specifier_styles.rs	The one import specifier style each group of linked entries generates in.
+sym	crates/generate/src/import_specifier_styles.rs	AskedBy	typedef	private		The entry ids asking for each style that one asks for.
+sym	crates/generate/src/import_specifier_styles.rs	MIXED_STYLES_CODE	constant	private		
+sym	crates/generate/src/import_specifier_styles.rs	STYLES	constant	private		The order the styles are named in.
+sym	crates/generate/src/import_specifier_styles.rs	ask_of	function	private	2	The style `entry` asks its group for, with its id.
+sym	crates/generate/src/import_specifier_styles.rs	asked_of_files	function	private		The asks on the files of `entry_id`: its own, and one per link to it.
+sym	crates/generate/src/import_specifier_styles.rs	by_style	function	private	2	
+sym	crates/generate/src/import_specifier_styles.rs	described	function	private	3	
+sym	crates/generate/src/import_specifier_styles.rs	import_specifier_styles	function	pub		The style each entry generates in: the one its link group asks for, `.js` when no entry of the group asks for one.
+sym	crates/generate/src/import_specifier_styles.rs	joined_entries_problem	function	private	2	
+sym	crates/generate/src/import_specifier_styles.rs	link_groups	function	private	2	The entry ids in groups joined by links, directly or through others, the groups and their ids in id order.
+sym	crates/generate/src/import_specifier_styles.rs	members_of	function	private	2	
+sym	crates/generate/src/import_specifier_styles.rs	mixed_styles_problems	function	private	2	One problem per entry of the group whose files are asked for in two styles; when the two styles only meet through other entries, one for ...
+sym	crates/generate/src/import_specifier_styles.rs	shared_entry_problem	function	private	2	
 file	crates/generate/src/in_app.rs	A problem of one app of a root run, located in front of its own location.
 sym	crates/generate/src/in_app.rs	in_app	function	pub		`problem` located inside `app`, in front of its own location.
 file	crates/generate/src/lib.rs	The run planning of `generate` and `check`: run preparation, the app plan, entry links and generation, documents, writes and drift.

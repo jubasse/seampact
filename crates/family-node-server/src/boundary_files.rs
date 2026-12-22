@@ -36,8 +36,8 @@ pub const INDEX_ARTEFACT: ArtefactId = ArtefactId::new("index");
 pub const OWN_VALIDATORS_ARTEFACT: ArtefactId = ArtefactId::new("validators");
 
 const OWN_VALIDATORS_DIRECTORY: &str = "validators";
-const ROUTES_MODULE: &str = "routes";
-const HOOKS_MODULE: &str = "hooks";
+pub(crate) const ROUTES_MODULE: &str = "routes";
+pub(crate) const HOOKS_MODULE: &str = "hooks";
 
 /// The validators a target writes itself: files relative to the validators directory, and what
 /// they provide.
@@ -296,7 +296,13 @@ fn boundary_files(
         *import_specifiers,
     )?;
     let docs = if input.artefacts.is_on(NATIVE_DOCS_ARTEFACT) {
-        native_docs_files(ir, input.native_docs_document, framework, &mut refusals)?
+        native_docs_files(
+            ir,
+            input.native_docs_document,
+            framework,
+            *import_specifiers,
+            &mut refusals,
+        )?
     } else {
         Vec::new()
     };
@@ -378,6 +384,7 @@ pub fn native_docs_files(
     ir: &ContractIr,
     native_docs_document: Option<&NativeDocsDocument>,
     framework: &NodeFramework,
+    style: ImportSpecifierStyle,
     refusals: &mut Vec<Refusal>,
 ) -> Result<Vec<GeneratedFile>, TargetFailure> {
     let Some(placement) = framework.native_docs else {
@@ -391,7 +398,7 @@ pub fn native_docs_files(
         return Ok(Vec::new());
     };
 
-    let source = (placement.docs_source)(ir, &contract, refusals)?;
+    let source = (placement.docs_source)(ir, &contract, style, refusals)?;
 
     Ok(vec![
         native_docs_runtime_file(),

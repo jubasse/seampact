@@ -1,11 +1,8 @@
 //! The api's `index.ts`: one re-export line per module.
 
-use seampact_target::{ImportSpecifierStyle, relative_module_specifier};
+use seampact_target::ImportSpecifierStyle;
 
-use crate::module_specifier_literal;
-
-/// The file the specifiers are relative to.
-const INDEX_FILE: &str = "index.ts";
+use crate::{module_specifier_literal, root_module_specifier};
 
 /// A module the api index re-exports: all of it flat, all of it under a namespace, or a listed
 /// set of names.
@@ -78,5 +75,5 @@ fn index_line(indexed: &IndexedModule, style: ImportSpecifierStyle) -> String {
 }
 
 fn specifier_literal(module: &str, style: ImportSpecifierStyle) -> String {
-    module_specifier_literal(&relative_module_specifier(INDEX_FILE, module, style))
+    module_specifier_literal(&root_module_specifier(module, style))
 }

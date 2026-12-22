@@ -2,9 +2,7 @@
 //! same `client` link, so the front targets run over it unchanged.
 
 use seampact_family_typescript::{INDEX_MODULE, IndexedModule, api_index_source, module_path};
-use seampact_target::{
-    GenerateInput, Generated, GeneratedFile, ImportSpecifierStyle, TargetFailure, TargetId,
-};
+use seampact_target::{GenerateInput, Generated, GeneratedFile, TargetFailure, TargetId};
 
 use crate::fetch_client::{FetchClient, fetch_client_metadata};
 use crate::generate::{CLIENT_ARTEFACT, generate_client};
@@ -46,7 +44,7 @@ pub fn generate_axios_client(
             type_names: Vec::new(),
             value_names: vec![ADAPTER_EXPORT.to_owned()],
         }],
-        ImportSpecifierStyle::default(),
+        input.import_specifiers,
     );
     let index_path = module_path(INDEX_MODULE);
 

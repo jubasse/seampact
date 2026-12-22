@@ -52,7 +52,7 @@ Generate, then commit the files: `seampact check` fails later if they drift from
 npx seampact generate
 ```
 
-The files appear in `src/__generated__`. Their imports have no `.js` extension, as Next.js expects. Types come from `types/notes`. The handlers interface and `routeHandler` come from `server/notes`.
+The files appear in `src/__generated__`. Their imports have no `.js` extension, as Next.js expects. Types come from `types/notes`. The handlers interface and `routeHandler` come from `server/notes`. One `types` entry serves the server and the client: a fetch client or front queries linked to it are generated without `.js` too.
 
 In `next.config.ts`, turn off the trailing-slash redirect, so the contract answers those paths itself.
 

@@ -3,7 +3,7 @@
 
 use seampact_family_typescript::{
     ImportClause, import_statement, jsdoc_text, literal_union, module_path, property_key,
-    string_literal, union_or_never,
+    root_module_specifier, string_literal, union_or_never,
 };
 use seampact_js::cmp_utf16;
 use seampact_json::stringify_json;
@@ -19,8 +19,6 @@ use crate::type_namespace::type_namespace_name;
 pub const CLIENT_MODULE: &str = "client";
 /// The module that holds the runtime.
 pub const RUNTIME_MODULE: &str = "runtime";
-
-const MODULE_SUFFIX: &str = ".js";
 
 const RUNTIME_VALUES: [&str; 4] = [
     "callOperation",
@@ -69,6 +67,7 @@ pub fn client_module_source(
     operations: &[ClientOperation],
     types_link: &Link,
     error_style: ClientErrorStyle,
+    style: ImportSpecifierStyle,
 ) -> String {
     let client_file = module_path(CLIENT_MODULE);
     let namespaces = type_namespaces(operations);
@@ -86,12 +85,7 @@ pub fn client_module_source(
                 module: module.clone(),
                 export: String::new(),
             };
-            let specifier = import_specifier(
-                types_link,
-                &types_module,
-                &client_file,
-                ImportSpecifierStyle::default(),
-            );
+            let specifier = import_specifier(types_link, &types_module, &client_file, style);
 
             import_statement(
                 ImportClause::TypeNamespace(&type_namespace_name(module)),
@@ -114,7 +108,7 @@ pub fn client_module_source(
     let body = body_parts.join("\n\n");
     let mut header_lines = import_lines;
 
-    header_lines.push(runtime_import(&body));
+    header_lines.push(runtime_import(&body, style));
 
     [header_lines.join("\n"), body].join("\n\n")
 }
@@ -154,7 +148,7 @@ fn is_word_character(character: char) -> bool {
     character.is_ascii_alphanumeric() || character == '_'
 }
 
-fn runtime_import(body: &str) -> String {
+fn runtime_import(body: &str, style: ImportSpecifierStyle) -> String {
     let values = RUNTIME_VALUES.iter().filter(|name| is_used(name, body));
     let types = RUNTIME_TYPES
         .iter()
@@ -162,9 +156,9 @@ fn runtime_import(body: &str) -> String {
         .map(|name| format!("type {name}"));
     let names: Vec<String> = values.map(|name| (*name).to_owned()).chain(types).collect();
 
-    format!(
-        "import {{ {} }} from \"./{RUNTIME_MODULE}{MODULE_SUFFIX}\";",
-        names.join(", ")
+    import_statement(
+        ImportClause::Named(&names.join(", ")),
+        &root_module_specifier(RUNTIME_MODULE, style),
     )
 }
 
@@ -424,7 +418,7 @@ mod tests {
         let body = "SuccessResult<A> callOperationOrThrow ContractError CallResult";
 
         assert_eq!(
-            runtime_import(body),
+            runtime_import(body, ImportSpecifierStyle::Js),
             "import { callOperationOrThrow, ContractError, type CallResult, type SuccessResult } from \"./runtime.js\";"
         );
     }

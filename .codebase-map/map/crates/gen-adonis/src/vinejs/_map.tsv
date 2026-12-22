@@ -5,7 +5,7 @@ sym	crates/gen-adonis/src/vinejs/own_validators.rs	VineLibrary.adapter_export	me
 sym	crates/gen-adonis/src/vinejs/own_validators.rs	VineLibrary.object_validator	method	public		
 sym	crates/gen-adonis/src/vinejs/own_validators.rs	VineLibrary.operation_input_validator	method	public		
 sym	crates/gen-adonis/src/vinejs/own_validators.rs	VineLibrary.support_module	method	public		
-sym	crates/gen-adonis/src/vinejs/own_validators.rs	VineLibrary.support_source	method	public		
+sym	crates/gen-adonis/src/vinejs/own_validators.rs	VineLibrary.support_source	method	public	2	
 sym	crates/gen-adonis/src/vinejs/own_validators.rs	planned_validators	function	private	2	The plan within the wire names `VineJS` holds, or its refusals; a failure that is no refusal goes up.
 sym	crates/gen-adonis/src/vinejs/own_validators.rs	vine_own_validators	function	pub		The own validators of `ir`, or nothing with the refusals pushed.
 file	crates/gen-adonis/src/vinejs/path_keys.rs	The wire names `VineJS`'s field paths and compiled validators cannot hold exactly.

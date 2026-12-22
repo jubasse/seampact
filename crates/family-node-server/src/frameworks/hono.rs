@@ -1,6 +1,7 @@
 //! The Hono target: the `hono` module of each api, over the Hono placement and the Web-standard
 //! modules of `@seampact/server-runtime`.
 
+use crate::sibling_imports::hooks_and_routes_imports;
 use seampact_plan::routes::{RefusedSegment, RouterSyntax, refuse_router_segments};
 use seampact_target::{BasePathRouting, Refusal, TargetFailure, TargetId};
 
@@ -49,11 +50,11 @@ fn hono_module_source(
 ) -> Result<String, TargetFailure> {
     refusals.extend(refuse_router_segments(input.ir, &HONO_ROUTER_SYNTAX));
 
-    let mut lines = vec![
-        format!("import {{ createHonoBoundary }} from \"{SERVER_RUNTIME_PACKAGE}/hono\";"),
-        r#"import type { SeampactHooks } from "./hooks.js";"#.to_owned(),
-        r#"import { CONTRACT_API, type InputRules } from "./routes.js";"#.to_owned(),
-    ];
+    let mut lines = vec![format!(
+        "import {{ createHonoBoundary }} from \"{SERVER_RUNTIME_PACKAGE}/hono\";"
+    )];
+
+    lines.extend(hooks_and_routes_imports(input.import_specifiers));
 
     lines.extend(handler_map_declarations(
         input.ir,

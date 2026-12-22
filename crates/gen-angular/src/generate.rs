@@ -4,10 +4,11 @@
 //! re-exporting them; or every refusal at once.
 
 use seampact_family_front_queries::{
-    FRONT_MODULE_SUFFIX, FRONT_RUNTIME_SPECIFIER, FRONT_RUNTIME_TYPE_NAMES, FetchQueriesOptions,
-    FrontInput, fetch_queries_module_source, front_module_imports, front_runtime_file,
-    plan_front_queries, runtime_indexed_module,
+    FRONT_RUNTIME_MODULE, FRONT_RUNTIME_TYPE_NAMES, FetchQueriesOptions, FrontInput,
+    fetch_queries_module_source, front_module_imports, front_runtime_file, plan_front_queries,
+    runtime_indexed_module,
 };
+use seampact_family_typescript::root_module_specifier;
 use seampact_family_typescript::{
     INDEX_MODULE, IndexedModule, api_index_source, module_file, module_path, whole_module,
 };
@@ -107,9 +108,9 @@ fn queries_and_service_files(
     let with_ngrx = options.state == Some(StateLibrary::Ngrx);
     let with_signal_store = options.state == Some(StateLibrary::NgrxSignals);
     let state_imports = StateImports {
-        service: format!("./{SERVICE_MODULE}{FRONT_MODULE_SUFFIX}"),
-        queries: format!("./{QUERIES_MODULE}{FRONT_MODULE_SUFFIX}"),
-        runtime: FRONT_RUNTIME_SPECIFIER.to_owned(),
+        service: root_module_specifier(SERVICE_MODULE, style),
+        queries: root_module_specifier(QUERIES_MODULE, style),
+        runtime: root_module_specifier(FRONT_RUNTIME_MODULE, style),
     };
     let queries = fetch_queries_module_source(
         plan,
@@ -132,7 +133,7 @@ fn queries_and_service_files(
     if with_service {
         indexed.push(whole_module(SERVICE_MODULE));
         indexed.push(whole_module(HTTP_CLIENT_FETCH_MODULE));
-        files.extend(service_files(plan, options, imports));
+        files.extend(service_files(plan, options, imports, style));
     }
 
     indexed.push(whole_module(QUERIES_MODULE));
@@ -164,6 +165,7 @@ fn service_files(
     plan: &QueryPlan,
     options: AngularQueryOptions,
     imports: &seampact_family_front_queries::FrontImports,
+    style: ImportSpecifierStyle,
 ) -> Vec<GeneratedFile> {
     let service = service_module_source(
         plan,
@@ -172,7 +174,7 @@ fn service_files(
             client: imports.units.client.clone(),
             queries: imports.units.queries.clone(),
             runtime: imports.units.runtime.clone(),
-            http_client_fetch: format!("./{HTTP_CLIENT_FETCH_MODULE}{FRONT_MODULE_SUFFIX}"),
+            http_client_fetch: root_module_specifier(HTTP_CLIENT_FETCH_MODULE, style),
         },
     );
 

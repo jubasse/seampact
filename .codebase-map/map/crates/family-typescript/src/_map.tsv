@@ -1,10 +1,12 @@
 dir	crates/family-typescript/src		The TypeScript printing basics two or more generator fami...
 file	crates/family-typescript/src/api_index.rs	The api's `index.ts`: one re-export line per module.
-sym	crates/family-typescript/src/api_index.rs	INDEX_FILE	constant	private		The file the specifiers are relative to.
 sym	crates/family-typescript/src/api_index.rs	IndexedModule	enum	pub		A module the api index re-exports: all of it flat, all of it under a namespace, or a listed set of names.
 sym	crates/family-typescript/src/api_index.rs	api_index_source	function	pub		The source of an api's `index.ts`, its relative imports named in `style`.
 sym	crates/family-typescript/src/api_index.rs	index_line	function	private	2	
 sym	crates/family-typescript/src/api_index.rs	specifier_literal	function	private	3	
+file	crates/family-typescript/src/copied_module_source.rs	A module copied into the generated tree, its relative specifiers in the run's style.
+sym	crates/family-typescript/src/copied_module_source.rs	copied_module_source	function	pub		`source`, a module that writes its relative specifiers with `.js`, with them in `style`.
+sym	crates/family-typescript/src/copied_module_source.rs	extensionless_line	function	private	2	
 file	crates/family-typescript/src/import_statement.rs	An `import` line whose specifier is written as a string literal.
 sym	crates/family-typescript/src/import_statement.rs	ImportClause	enum	pub		What an `import` line brings in.
 sym	crates/family-typescript/src/import_statement.rs	import_statement	function	pub		The `import` line of `clause` from `specifier`, ended by `;`.
@@ -14,6 +16,7 @@ file	crates/family-typescript/src/json_texts.rs	A JSON array of texts, as a gene
 sym	crates/family-typescript/src/json_texts.rs	texts	function	pub	3	A JSON array of the texts in `items`.
 file	crates/family-typescript/src/lib.rs	The TypeScript printing basics two or more generator families share.
 sym	crates/family-typescript/src/lib.rs	api_index	module	private		
+sym	crates/family-typescript/src/lib.rs	copied_module_source	module	private		
 sym	crates/family-typescript/src/lib.rs	import_statement	module	private		
 sym	crates/family-typescript/src/lib.rs	jsdoc_text	module	private		
 sym	crates/family-typescript/src/lib.rs	json_texts	module	private		
@@ -22,6 +25,7 @@ sym	crates/family-typescript/src/lib.rs	module_specifier_literal	module	private
 sym	crates/family-typescript/src/lib.rs	planned_names	module	private		
 sym	crates/family-typescript/src/lib.rs	property_key	module	private		
 sym	crates/family-typescript/src/lib.rs	refusal_code	module	pub		
+sym	crates/family-typescript/src/lib.rs	root_module_specifier	module	private		
 sym	crates/family-typescript/src/lib.rs	string_literal	module	private		
 sym	crates/family-typescript/src/lib.rs	union_type	module	private		
 file	crates/family-typescript/src/module_layout.rs	The file layout every TypeScript generator shares: the extension, the index and a module's file.
@@ -46,6 +50,8 @@ sym	crates/family-typescript/src/property_key.rs	quoted	function	private	4
 file	crates/family-typescript/src/refusal_code.rs	The literal refusal codes of the TypeScript printing basics, one `const` each, and their list.
 sym	crates/family-typescript/src/refusal_code.rs	ALL	constant	pub		Every code of this module, in declaration order.
 sym	crates/family-typescript/src/refusal_code.rs	EXPORT_NAME_DUPLICATE	constant	pub		A second export of one name in one module.
+file	crates/family-typescript/src/root_module_specifier.rs	How one module at the root of the generated tree imports another.
+sym	crates/family-typescript/src/root_module_specifier.rs	root_module_specifier	function	pub		The specifier a root module of the generated tree imports the module `module` with.
 file	crates/family-typescript/src/string_literal.rs	A text as a TypeScript string literal.
 sym	crates/family-typescript/src/string_literal.rs	string_literal	function	pub		`text` as a quoted TypeScript string literal: its JSON string text, which is a valid JavaScript string literal whatever the text holds.
 file	crates/family-typescript/src/union_type.rs	A TypeScript union type of printed members, `never` when it has none.
