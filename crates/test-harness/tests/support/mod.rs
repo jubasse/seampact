@@ -45,6 +45,16 @@ impl PackContracts {
         }
     }
 
+    /// The reference's contracts: the `bare` format and the shared cursor paging style.
+    #[allow(dead_code, reason = "not every test binary uses every helper")]
+    pub fn reference() -> Self {
+        Self {
+            api: contract("fixtures/golden/reference/tasks.ir.json"),
+            service: contract("fixtures/golden/reference/tasksService.ir.json"),
+            layer: "shared".to_owned(),
+        }
+    }
+
     /// The pack's format, or `bare` for a pack that only sets a paging style.
     pub fn format(&self) -> &WireFormat {
         let formats = &self.api.formats;

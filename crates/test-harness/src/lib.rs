@@ -5,9 +5,11 @@
 //! siblings, so every fault names its JSON pointer. [`Placeholders`] fills a case's `{{...}}`
 //! and [`FormatReader`] reads a response of a wire format back into bare terms.
 
+mod bare_response;
 mod case_files;
 mod case_header;
 mod format_reader;
+mod format_writer;
 mod harness_error;
 mod member_readers;
 mod operation_match;
@@ -18,11 +20,14 @@ mod strict_equality;
 mod suite_profile;
 mod target_variant;
 mod template_inversion;
+mod template_rendering;
 mod utc_instant;
 
+pub use bare_response::{BareResponse, BareShape, WrittenResponse};
 pub use case_files::{CaseFile, read_case_files};
 pub use case_header::CaseHeader;
 pub use format_reader::{FormatReader, ReadBody};
+pub use format_writer::FormatWriter;
 pub use harness_error::HarnessError;
 pub use member_readers::{
     NamePattern, array_at, matching_at, object_at, status_at, string_at, string_map_at,

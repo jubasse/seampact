@@ -3,6 +3,8 @@
 use camino::Utf8PathBuf;
 use seampact_json::JsonReadError;
 
+use crate::bare_response::BareShape;
+
 /// Why a case or a cases directory is refused.
 #[derive(Debug, thiserror::Error)]
 pub enum HarnessError {
@@ -82,6 +84,16 @@ pub enum HarnessError {
         /// The shape, or `error`.
         place: String,
         /// What cannot be read back.
+        reason: String,
+    },
+    /// A response a format cannot write so that a reader gets it back.
+    #[error("format '{format_id}' cannot write this {shape}: {reason}")]
+    UnwritableResponse {
+        /// The format.
+        format_id: String,
+        /// What the value is.
+        shape: BareShape,
+        /// What the format cannot carry.
         reason: String,
     },
     /// The system gave no random bytes.

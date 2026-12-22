@@ -13,20 +13,20 @@ use crate::strict_equality::is_deep_strict_equal;
 
 pub(crate) const PAYLOAD_SLOT: &str = "payload";
 pub(crate) const ITEMS_SLOT: &str = "items";
-const ITEM_SLOT: &str = "item";
+pub(crate) const ITEM_SLOT: &str = "item";
 
 /// The slots a record is written as when its id stands apart from its other members.
 #[derive(Debug, Clone, Copy)]
-struct RecordSlots {
-    id: &'static str,
-    fields: &'static str,
+pub(crate) struct RecordSlots {
+    pub(crate) id: &'static str,
+    pub(crate) fields: &'static str,
 }
 
-const ITEM_RECORD_SLOTS: RecordSlots = RecordSlots {
+pub(crate) const ITEM_RECORD_SLOTS: RecordSlots = RecordSlots {
     id: "id",
     fields: "fields",
 };
-const ELEMENT_RECORD_SLOTS: RecordSlots = RecordSlots {
+pub(crate) const ELEMENT_RECORD_SLOTS: RecordSlots = RecordSlots {
     id: "itemId",
     fields: "itemFields",
 };

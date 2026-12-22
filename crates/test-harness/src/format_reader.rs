@@ -17,8 +17,8 @@ use crate::readable_template::{
 use crate::template_inversion::{Bindings, ITEMS_SLOT, MemberPresence, PAYLOAD_SLOT};
 
 const ERROR_STATUS_FLOOR: u16 = 400;
-const PARAMS_SLOT: &str = "params";
-const BARE_ERROR_SLOTS: [&str; 7] = [
+pub(crate) const PARAMS_SLOT: &str = "params";
+pub(crate) const BARE_ERROR_SLOTS: [&str; 7] = [
     CODE_SLOT, "nature", "title", "status", "detail", "instance", "traceId",
 ];
 
@@ -51,14 +51,14 @@ impl ReadBody {
 
 /// A format and the template its pages are written with.
 #[derive(Debug, Clone, Copy)]
-struct ReadFormat<'ir> {
-    format: &'ir WireFormat,
-    page_body: &'ir Template,
+pub(crate) struct ReadFormat<'ir> {
+    pub(crate) format: &'ir WireFormat,
+    pub(crate) page_body: &'ir Template,
 }
 
 impl<'ir> ReadFormat<'ir> {
     /// Refuses a format with a template that cannot be inverted.
-    fn try_new(
+    pub(crate) fn try_new(
         format: &'ir WireFormat,
         paging: Option<&'ir PagingStyle>,
     ) -> Result<Self, HarnessError> {
@@ -231,17 +231,9 @@ impl<'ir> FormatReader<'ir> {
                 .as_deref()
                 .or(resource.id_param.as_deref())
         });
-        let mut bindings = Bindings::with_id_property(id_property);
-        let failures = bindings.invert(template, body, "", MemberPresence::Required);
-
-        match bindings.data(slot) {
-            Some(read) if failures.is_empty() => ReadBody::read(read),
-            _ => {
-                let why = if failures.is_empty() {
-                    format!("no ${slot}")
-                } else {
-                    failures.join(", ")
-                };
+        match read_payload(template, slot, id_property, body) {
+            Ok(read) => ReadBody::read(read),
+            Err(why) => {
                 let failure = format!(
                     "the body is no {shape} of format '{}' ({why})",
                     self.format_id()
@@ -253,7 +245,24 @@ impl<'ir> FormatReader<'ir> {
     }
 }
 
-fn read_error(format: &WireFormat, body: &JsonValue) -> ReadBody {
+/// The value `body` holds in `slot` of a success template, or why it holds none.
+pub(crate) fn read_payload<'ir>(
+    template: &'ir Template,
+    slot: &'ir str,
+    id_property: Option<&'ir str>,
+    body: &JsonValue,
+) -> Result<JsonValue, String> {
+    let mut bindings = Bindings::with_id_property(id_property);
+    let failures = bindings.invert(template, body, "", MemberPresence::Required);
+
+    if !failures.is_empty() {
+        return Err(failures.join(", "));
+    }
+
+    bindings.data(slot).ok_or_else(|| format!("no ${slot}"))
+}
+
+pub(crate) fn read_error(format: &WireFormat, body: &JsonValue) -> ReadBody {
     let mut bindings = Bindings::default();
     let failures = bindings.invert(&format.error.body, body, "", MemberPresence::Optional);
 
