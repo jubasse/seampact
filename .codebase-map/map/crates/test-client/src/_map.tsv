@@ -1,0 +1,82 @@
+dir	crates/test-client/src		The client conformance suite of `seampact test client`: i...
+file	crates/test-client/src/client_call.rs	
+sym	crates/test-client/src/client_call.rs	CALL_MEMBERS	constant	private		
+sym	crates/test-client/src/client_call.rs	ClientCall	struct	pub		The call of one step: what the driver hands to the generated client.
+sym	crates/test-client/src/client_call.rs	ClientCall.read	method	pub(crate)		
+sym	crates/test-client/src/client_call.rs	INPUT_MEMBERS	constant	private		
+sym	crates/test-client/src/client_call.rs	NAME	constant	private		
+sym	crates/test-client/src/client_call.rs	check_input	function	private	2	
+sym	crates/test-client/src/client_call.rs	is_camel_name	function	private	2	
+sym	crates/test-client/src/client_call.rs	read_timeout	function	private	2	
+file	crates/test-client/src/client_case.rs	
+sym	crates/test-client/src/client_case.rs	BODY_MEMBERS	constant	private		The members of a case beside its header.
+sym	crates/test-client/src/client_case.rs	ClientCase	struct	pub		One client case.
+sym	crates/test-client/src/client_case.rs	ClientCase.read	method	pub		Reads a parsed case file; `case_source` names it in errors.
+sym	crates/test-client/src/client_case.rs	ClientCase.read_body	method	private	2	
+sym	crates/test-client/src/client_case.rs	DEFAULT_APIS	constant	pub		The apis a run generates unless it names others; a case reaching another lists it in `apis`.
+sym	crates/test-client/src/client_case.rs	check_api_is_listed	function	private	2	A case reaching an api the run may not generate names it in the header, where the run refuses it.
+sym	crates/test-client/src/client_case.rs	read_steps	function	private	2	
+file	crates/test-client/src/client_step.rs	
+sym	crates/test-client/src/client_step.rs	ClientStep	struct	pub		One call of the generated client and what must come of it.
+sym	crates/test-client/src/client_step.rs	ClientStep.read	method	pub(crate)		
+sym	crates/test-client/src/client_step.rs	Exchange	enum	pub	2	What a step sends and receives.
+sym	crates/test-client/src/client_step.rs	Exchange.read	method	private	5	
+sym	crates/test-client/src/client_step.rs	STEP_MEMBERS	constant	private		
+file	crates/test-client/src/expected_outcome.rs	
+sym	crates/test-client/src/expected_outcome.rs	ExpectedOutcome	struct	pub		The outcome a step's call must report.
+sym	crates/test-client/src/expected_outcome.rs	ExpectedOutcome.read	method	pub(crate)		
+sym	crates/test-client/src/expected_outcome.rs	KINDS	constant	private		
+sym	crates/test-client/src/expected_outcome.rs	OutcomeKind	enum	pub		What a call of the generated client came to.
+sym	crates/test-client/src/expected_outcome.rs	OutcomeKind.as_str	method	pub		The name the driver posts.
+sym	crates/test-client/src/expected_outcome.rs	OutcomeKind.members	method	private		
+sym	crates/test-client/src/expected_outcome.rs	check_members	function	private	2	
+file	crates/test-client/src/expected_request.rs	
+sym	crates/test-client/src/expected_request.rs	ENCODED_PATH	constant	private		
+sym	crates/test-client/src/expected_request.rs	ExpectedRequest	struct	pub		The request a step's call must send.
+sym	crates/test-client/src/expected_request.rs	ExpectedRequest.read	method	pub(crate)		
+sym	crates/test-client/src/expected_request.rs	METHOD	constant	private		
+sym	crates/test-client/src/expected_request.rs	REQUEST_MEMBERS	constant	private		
+sym	crates/test-client/src/expected_request.rs	read_header_checks	function	private	2	
+sym	crates/test-client/src/expected_request.rs	read_query	function	private	2	
+sym	crates/test-client/src/expected_request.rs	read_query_values	function	private	2	One text, or a list for a name written in several pairs.
+file	crates/test-client/src/header_check.rs	
+sym	crates/test-client/src/header_check.rs	CHECK_MEMBERS	constant	private		
+sym	crates/test-client/src/header_check.rs	HeaderCheck	enum	pub		What one request header must be.
+sym	crates/test-client/src/header_check.rs	HeaderCheck.read	method	pub(crate)	2	
+sym	crates/test-client/src/header_check.rs	HeaderPattern	struct	pub	2	A compiled header pattern with the text the case writes.
+sym	crates/test-client/src/header_check.rs	PATTERN_FLAGS	constant	private		The flags of an ECMAScript pattern with the `u` flag, as contract patterns are read.
+sym	crates/test-client/src/header_check.rs	read_parts	function	private	2	
+sym	crates/test-client/src/header_check.rs	read_pattern	function	private	2	
+file	crates/test-client/src/header_map.rs	
+sym	crates/test-client/src/header_map.rs	check_header_name	function	pub(crate)		Refuses a header name a case does not write in lower case, the form the checks compare.
+sym	crates/test-client/src/header_map.rs	header_map_at	function	pub(crate)		The headers at `pointer`, names in lower case, each with a string value.
+file	crates/test-client/src/lib.rs	The client conformance suite of `seampact test client`: its cases, step by step.
+sym	crates/test-client/src/lib.rs	client_call	module	private		
+sym	crates/test-client/src/lib.rs	client_case	module	private		
+sym	crates/test-client/src/lib.rs	client_step	module	private		
+sym	crates/test-client/src/lib.rs	expected_outcome	module	private		
+sym	crates/test-client/src/lib.rs	expected_request	module	private		
+sym	crates/test-client/src/lib.rs	header_check	module	private		
+sym	crates/test-client/src/lib.rs	header_map	module	private		
+sym	crates/test-client/src/lib.rs	member_fault	module	private		
+sym	crates/test-client/src/lib.rs	need	module	private		
+sym	crates/test-client/src/lib.rs	scripted_response	module	private		
+file	crates/test-client/src/member_fault.rs	
+sym	crates/test-client/src/member_fault.rs	member_fault	function	pub(crate)		The refusal of the member at `pointer`.
+sym	crates/test-client/src/member_fault.rs	optional_member	function	pub(crate)		The value of a member a case may leave out, or an error when it is `null`.
+file	crates/test-client/src/need.rs	
+sym	crates/test-client/src/need.rs	NEEDS	constant	private		The closed list of needs, in the order an "unknown need" message lists them.
+sym	crates/test-client/src/need.rs	Need	enum	pub		What a case asks of a client that no run can give yet, so the run refuses the case.
+sym	crates/test-client/src/need.rs	Need.as_str	method	pub		The name a case file writes, also the reason of the refusal.
+sym	crates/test-client/src/need.rs	Need.read	method	private	2	
+sym	crates/test-client/src/need.rs	Need.read_list	method	pub(crate)		The needs listed at `pointer`.
+file	crates/test-client/src/scripted_response.rs	
+sym	crates/test-client/src/scripted_response.rs	RAW_MEMBERS	constant	private		
+sym	crates/test-client/src/scripted_response.rs	RESPONSE_MEMBERS	constant	private		
+sym	crates/test-client/src/scripted_response.rs	ResponseContent	enum	pub	2	The body of a scripted response.
+sym	crates/test-client/src/scripted_response.rs	ResponseContent.read	method	private	3	
+sym	crates/test-client/src/scripted_response.rs	ResponseContent.read_shaped	method	private	2	
+sym	crates/test-client/src/scripted_response.rs	SHAPES	constant	private		The shapes a case writes, in the order an "unknown shape" message lists them.
+sym	crates/test-client/src/scripted_response.rs	ScriptedResponse	struct	pub		What the fake server answers a step's request with.
+sym	crates/test-client/src/scripted_response.rs	ScriptedResponse.read	method	pub(crate)		
+sym	crates/test-client/src/scripted_response.rs	check_body	function	private	2	

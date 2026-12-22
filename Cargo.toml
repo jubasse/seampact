@@ -80,6 +80,7 @@ seampact-span = { path = "crates/span", version = "=2.0.0-alpha.1" }
 seampact-target = { path = "crates/target", version = "=2.0.0-alpha.1" }
 seampact-target-testing = { path = "crates/target-testing", version = "=2.0.0-alpha.1" }
 seampact-templates = { path = "crates/templates", version = "=2.0.0-alpha.1" }
+seampact-test-client = { path = "crates/test-client", version = "=2.0.0-alpha.1" }
 seampact-test-harness = { path = "crates/test-harness", version = "=2.0.0-alpha.1" }
 seampact-validate = { path = "crates/validate", version = "=2.0.0-alpha.1" }
 seampact-writer = { path = "crates/writer", version = "=2.0.0-alpha.1" }

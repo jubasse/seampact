@@ -2842,6 +2842,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "seampact-test-client"
+version = "2.0.0-alpha.1"
+dependencies = [
+ "regress",
+ "seampact-json",
+ "seampact-test-harness",
+ "serde_json",
+]
+
+[[package]]
 name = "seampact-test-harness"
 version = "2.0.0-alpha.1"
 dependencies = [
