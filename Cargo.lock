@@ -2875,6 +2875,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "seampact-test-server"
+version = "2.0.0-alpha.1"
+dependencies = [
+ "camino",
+ "regress",
+ "seampact-json",
+ "seampact-test-harness",
+ "serde_json",
+ "sha2",
+]
+
+[[package]]
 name = "seampact-validate"
 version = "2.0.0-alpha.1"
 dependencies = [

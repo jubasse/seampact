@@ -82,6 +82,7 @@ seampact-target-testing = { path = "crates/target-testing", version = "=2.0.0-al
 seampact-templates = { path = "crates/templates", version = "=2.0.0-alpha.1" }
 seampact-test-client = { path = "crates/test-client", version = "=2.0.0-alpha.1" }
 seampact-test-harness = { path = "crates/test-harness", version = "=2.0.0-alpha.1" }
+seampact-test-server = { path = "crates/test-server", version = "=2.0.0-alpha.1" }
 seampact-validate = { path = "crates/validate", version = "=2.0.0-alpha.1" }
 seampact-writer = { path = "crates/writer", version = "=2.0.0-alpha.1" }
 # Parse surface and ordered maps; the number features follow the IR types design note, section 3.

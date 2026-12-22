@@ -1,0 +1,127 @@
+dir	crates/test-server/src		What `seampact test server` runs: the server conformance ...
+file	crates/test-server/src/boot_expectation.rs	What a boot case expects of the sample app started with a misconfiguration.
+sym	crates/test-server/src/boot_expectation.rs	BOOT_MEMBERS	constant	private		
+sym	crates/test-server/src/boot_expectation.rs	BootExpectation	enum	pub		Whether the app starts, or refuses to and writes each diagnostic text.
+sym	crates/test-server/src/boot_expectation.rs	BootExpectation.read	method	pub(crate)		
+sym	crates/test-server/src/boot_expectation.rs	BootVariant	enum	pub		The misconfiguration a boot case starts the sample app with (ADR 0015 "Boot tests").
+sym	crates/test-server/src/boot_expectation.rs	BootVariant.ALL	constant	private		
+sym	crates/test-server/src/boot_expectation.rs	BootVariant.as_str	method	pub		The name a case file and a boot process use.
+sym	crates/test-server/src/boot_expectation.rs	BootVariant.parse	method	private		
+file	crates/test-server/src/capture.rs	A value a step takes from its response, for `{{name}}` in this step and the later ones.
+sym	crates/test-server/src/capture.rs	BODY_CAPTURE_MEMBERS	constant	private		
+sym	crates/test-server/src/capture.rs	BODY_TEXT_CAPTURE_MEMBERS	constant	private		
+sym	crates/test-server/src/capture.rs	CREDENTIAL_VARIABLES	constant	pub		The variable names the runner fills from its credentials; a capture cannot take one.
+sym	crates/test-server/src/capture.rs	Capture	struct	pub		A named value of the response.
+sym	crates/test-server/src/capture.rs	CaptureSource	enum	pub	2	Where a captured value comes from.
+sym	crates/test-server/src/capture.rs	HEADER_CAPTURE_MEMBERS	constant	private		
+sym	crates/test-server/src/capture.rs	read_body_text_source	function	private	2	
+sym	crates/test-server/src/capture.rs	read_captures	function	pub(crate)		The captures of a step, in the order the case writes them.
+sym	crates/test-server/src/capture.rs	read_header_pattern	function	private	2	
+sym	crates/test-server/src/capture.rs	read_source	function	private	2	
+file	crates/test-server/src/case_step.rs	A step of a case: a request and its expectation, or a script load.
+sym	crates/test-server/src/case_step.rs	CaseStep	enum	pub		One step.
+sym	crates/test-server/src/case_step.rs	CaseStep.read	method	pub(crate)	2	
+sym	crates/test-server/src/case_step.rs	RequestStep	struct	pub	2	A request and its expectation.
+sym	crates/test-server/src/case_step.rs	RequestStep.read	method	private	5	
+sym	crates/test-server/src/case_step.rs	SCRIPT_STEP_MEMBERS	constant	private		
+sym	crates/test-server/src/case_step.rs	STEP_MEMBERS	constant	private		
+sym	crates/test-server/src/case_step.rs	ScriptStep	struct	pub	2	Another script, loaded so the next steps meet the doubles' new answers.
+sym	crates/test-server/src/case_step.rs	ScriptStep.read	method	private	9	
+sym	crates/test-server/src/case_step.rs	StepTiming	enum	pub	2	When the response of a step is checked.
+sym	crates/test-server/src/case_step.rs	read_title	function	private	3	
+file	crates/test-server/src/header_expectation.rs	The check of one response header.
+sym	crates/test-server/src/header_expectation.rs	HEADER_EXPECTATION_MEMBERS	constant	private		
+sym	crates/test-server/src/header_expectation.rs	HeaderExpectation	enum	pub		What one response header must show.
+sym	crates/test-server/src/header_expectation.rs	read_header_expectations	function	pub(crate)		The header checks of an expectation, by lowercase name in the order written.
+sym	crates/test-server/src/header_expectation.rs	read_one	function	private	2	
+file	crates/test-server/src/lib.rs	What `seampact test server` runs: the server conformance cases, sent to a running server.
+sym	crates/test-server/src/lib.rs	boot_expectation	module	private		
+sym	crates/test-server/src/lib.rs	capture	module	private		
+sym	crates/test-server/src/lib.rs	case_step	module	private		
+sym	crates/test-server/src/lib.rs	header_expectation	module	private		
+sym	crates/test-server/src/lib.rs	member_checks	module	private		
+sym	crates/test-server/src/lib.rs	recorded_hook_call	module	private		
+sym	crates/test-server/src/lib.rs	request_signature	module	private		
+sym	crates/test-server/src/lib.rs	sample_app_script	module	private		
+sym	crates/test-server/src/lib.rs	server_case	module	private		
+sym	crates/test-server/src/lib.rs	step_expectation	module	private		
+sym	crates/test-server/src/lib.rs	step_request	module	private		
+file	crates/test-server/src/member_checks.rs	The member forms a server case shares between its parts, each fault named by its JSON pointer.
+sym	crates/test-server/src/member_checks.rs	LOWERCASE_HEADER	constant	pub(crate)		
+sym	crates/test-server/src/member_checks.rs	is_lowercase_header_name	function	pub(crate)	2	
+sym	crates/test-server/src/member_checks.rs	refusal	function	pub(crate)		A member that has the right JSON type and breaks a rule of the case format.
+sym	crates/test-server/src/member_checks.rs	strings_at	function	pub(crate)		The strings of the array at `pointer`, in order.
+sym	crates/test-server/src/member_checks.rs	whole_number_at	function	pub(crate)		The whole number of `range` at `pointer`, else refused with `reason`.
+file	crates/test-server/src/recorded_hook_call.rs	One hook call a sample app records, read the same way from a case and from the control route.
+sym	crates/test-server/src/recorded_hook_call.rs	BUCKET_MEMBERS	constant	private		
+sym	crates/test-server/src/recorded_hook_call.rs	HOOK_CALL_MEMBERS	constant	private		
+sym	crates/test-server/src/recorded_hook_call.rs	RecordedBucket	struct	pub	2	A throttle bucket; the key digest is left out, each target computes it its own way.
+sym	crates/test-server/src/recorded_hook_call.rs	RecordedBucket.read	method	private	4	
+sym	crates/test-server/src/recorded_hook_call.rs	RecordedHookCall	struct	pub		The hook's name, the operation it ran for and the bucket of a throttle call.
+sym	crates/test-server/src/recorded_hook_call.rs	RecordedHookCall.read	method	pub(crate)	2	
+file	crates/test-server/src/request_signature.rs	The signature a case's `sign` member asks for, computed over the exact body bytes sent.
+sym	crates/test-server/src/request_signature.rs	RequestSignature	struct	pub		A signature the runner computes, timestamped `age_seconds` before now.
+sym	crates/test-server/src/request_signature.rs	RequestSignature.read	method	pub(crate)		
+sym	crates/test-server/src/request_signature.rs	SIGN_MEMBERS	constant	private		
+sym	crates/test-server/src/request_signature.rs	STRIPE_V1_SCHEME	constant	pub		`t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>.<body>">`, as Stripe webhooks sign.
+file	crates/test-server/src/sample_app_script.rs	The script a case loads so the sample app's hook doubles and handlers answer the case's way.
+sym	crates/test-server/src/sample_app_script.rs	DECIDE_PURPOSES	constant	private		Why the boundary asks the decide hook, as `RequirementRequest.purpose.kind` names it.
+sym	crates/test-server/src/sample_app_script.rs	DECISION_MEMBERS	constant	private		
+sym	crates/test-server/src/sample_app_script.rs	DENIAL_MEMBERS	constant	private		
+sym	crates/test-server/src/sample_app_script.rs	FAILING_HOOK_NAME	constant	private		
+sym	crates/test-server/src/sample_app_script.rs	FAILING_HOOK_PREFIXES	constant	private		
+sym	crates/test-server/src/sample_app_script.rs	OPERATION_KEY	constant	private		
+sym	crates/test-server/src/sample_app_script.rs	RESULT_ANSWER_MEMBERS	constant	private		
+sym	crates/test-server/src/sample_app_script.rs	SCOPE_MEMBERS	constant	private		
+sym	crates/test-server/src/sample_app_script.rs	SCRIPT_MEMBERS	constant	private		
+sym	crates/test-server/src/sample_app_script.rs	SampleAppScript	struct	pub		A checked script; the default is the empty one, which only resets the calls and log lines.
+sym	crates/test-server/src/sample_app_script.rs	SampleAppScript.read	method	pub(crate)		
+sym	crates/test-server/src/sample_app_script.rs	SampleAppScript.to_json	method	pub		The script as the control route receives it.
+sym	crates/test-server/src/sample_app_script.rs	THROWING_ANSWER_MEMBERS	constant	private		
+sym	crates/test-server/src/sample_app_script.rs	check_answer	function	private	2	
+sym	crates/test-server/src/sample_app_script.rs	check_answers	function	private	2	
+sym	crates/test-server/src/sample_app_script.rs	check_decision	function	private	2	
+sym	crates/test-server/src/sample_app_script.rs	check_decisions	function	private	2	
+sym	crates/test-server/src/sample_app_script.rs	check_denial	function	private	3	
+sym	crates/test-server/src/sample_app_script.rs	check_holds	function	private	2	
+sym	crates/test-server/src/sample_app_script.rs	check_hook_failures	function	private	2	
+sym	crates/test-server/src/sample_app_script.rs	check_scopes	function	private	2	
+sym	crates/test-server/src/sample_app_script.rs	is_failing_hook_name	function	private	2	
+sym	crates/test-server/src/sample_app_script.rs	is_operation_key	function	private	2	
+sym	crates/test-server/src/sample_app_script.rs	is_word	function	private		
+file	crates/test-server/src/server_case.rs	One server case file: the shared header and what the server suite does with it.
+sym	crates/test-server/src/server_case.rs	BODY_MEMBERS	constant	private		The members beside the header, in the order an "unknown member" message lists them.
+sym	crates/test-server/src/server_case.rs	CaseBody	enum	pub	2	The body of a case.
+sym	crates/test-server/src/server_case.rs	CaseBody.read	method	private	5	
+sym	crates/test-server/src/server_case.rs	HTTP_CASE_MEMBERS	constant	private		The members a boot case has `boot` in place of.
+sym	crates/test-server/src/server_case.rs	HttpCase	struct	pub	2	A case that sends requests.
+sym	crates/test-server/src/server_case.rs	HttpCase.read	method	private	8	
+sym	crates/test-server/src/server_case.rs	ServerCase	struct	pub		A case: its header and its body.
+sym	crates/test-server/src/server_case.rs	ServerCase.read	method	pub	2	Reads a parsed case file; `case_source` names it in errors.
+sym	crates/test-server/src/server_case.rs	read_boot	function	private	2	The boot profile starts the sample app and sends no request, so a boot case is in no other.
+file	crates/test-server/src/step_expectation.rs	What the response of a step must show.
+sym	crates/test-server/src/step_expectation.rs	BodyExpectation	enum	pub	2	How the body is checked.
+sym	crates/test-server/src/step_expectation.rs	EXPECT_MEMBERS	constant	private		
+sym	crates/test-server/src/step_expectation.rs	LOG_LINES_MEMBERS	constant	private		
+sym	crates/test-server/src/step_expectation.rs	LogLinesExpectation	struct	pub	2	Some line holds each `contains` text and no line holds a text of `excludes`.
+sym	crates/test-server/src/step_expectation.rs	LogLinesExpectation.read	method	private	3	
+sym	crates/test-server/src/step_expectation.rs	StepExpectation	struct	pub		The expectation of a step.
+sym	crates/test-server/src/step_expectation.rs	StepExpectation.read	method	pub(crate)		
+sym	crates/test-server/src/step_expectation.rs	read_absent_pointers	function	private	2	
+sym	crates/test-server/src/step_expectation.rs	read_texts	function	private	2	
+file	crates/test-server/src/step_request.rs	The request of a step, sent as written so a malformed path or body reaches the server.
+sym	crates/test-server/src/step_request.rs	BodyCoding	enum	pub	2	A content coding the runner compresses a request body in.
+sym	crates/test-server/src/step_request.rs	BodyCoding.as_str	method	pub		The name in `content-encoding`.
+sym	crates/test-server/src/step_request.rs	BodyCompression	struct	pub	2	The compression of a body, with the ways a case damages the stream.
+sym	crates/test-server/src/step_request.rs	BodyContent	enum	pub	2	What a body holds.
+sym	crates/test-server/src/step_request.rs	COMPRESSION_MEMBERS	constant	private		The members that only shape a compressed body.
+sym	crates/test-server/src/step_request.rs	HTTP_METHOD	constant	private		
+sym	crates/test-server/src/step_request.rs	REQUEST_MEMBERS	constant	private		
+sym	crates/test-server/src/step_request.rs	RequestBody	struct	pub	2	A body and how it is compressed before it is sent.
+sym	crates/test-server/src/step_request.rs	StepRequest	struct	pub		One request of a case.
+sym	crates/test-server/src/step_request.rs	StepRequest.read	method	pub(crate)		
+sym	crates/test-server/src/step_request.rs	check_members_agree	function	private	2	
+sym	crates/test-server/src/step_request.rs	count_at	function	private	3	
+sym	crates/test-server/src/step_request.rs	read_body	function	private	2	
+sym	crates/test-server/src/step_request.rs	read_compression	function	private	2	
+sym	crates/test-server/src/step_request.rs	read_headers	function	private	2	
