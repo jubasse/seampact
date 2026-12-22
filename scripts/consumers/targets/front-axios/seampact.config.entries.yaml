@@ -1,0 +1,6 @@
+  # The fetch client sent through the app's own axios instance, in its own directory beside `client`.
+  - id: axios-client
+    use: "@seampact/codegen-axios"
+    apis: [tasks]
+    link:
+      types: types

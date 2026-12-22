@@ -102,12 +102,12 @@ export async function startServer(): Promise<RunningServer> {
     clientAddress,
   });
   TasksServiceHono.registerRoutes(app, {
-    handlers: { InternalEndpoints: tasksServiceHandlers },
+    handlers: { TasksEndpoints: tasksServiceHandlers },
     hooks: tasksServiceHooks(),
     clientAddress,
   });
   TasksServiceWritesHono.registerRoutes(app, {
-    handlers: { InternalWritesEndpoints: tasksServiceWritesHandlers },
+    handlers: { TasksEndpoints: tasksServiceWritesHandlers },
     hooks: tasksServiceWritesHooks(),
     clientAddress,
   });
