@@ -6,10 +6,11 @@ use std::thread::{self, Scope, ScopedJoinHandle};
 use std::time::{Duration, Instant};
 
 use seampact_json::{JsonValue, stringify_json};
-use seampact_test_harness::{FormatReader, HeaderCheck, Placeholders, SentRequest};
+use seampact_test_harness::{HeaderCheck, Placeholders, SentRequest};
 
 use crate::capture::Capture;
 use crate::case_step::{CaseStep, RequestStep, StepTiming};
+use crate::contract_path_reader::ContractPathReader;
 use crate::http_target::HttpTarget;
 use crate::log_lines_check::check_log_lines;
 use crate::outgoing_request::outgoing_request;
@@ -29,7 +30,7 @@ pub(crate) struct CaseRun<'run> {
     pub(crate) request_timeout: Duration,
     /// Shared with the background steps, so a `{{uuid:...}}` is one value in the whole case.
     pub(crate) scope: Mutex<Placeholders>,
-    pub(crate) reader: Option<&'run FormatReader<'run>>,
+    pub(crate) reader: Option<&'run ContractPathReader<'run>>,
 }
 
 type BackgroundRun<'scope> = (String, ScopedJoinHandle<'scope, Vec<String>>);

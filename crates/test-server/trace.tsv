@@ -100,3 +100,29 @@ src/report_file.rs#report_file_of	packages/tools/http-suite/src/profile-run.ts#r
 -	packages/tools/http-suite/src/profile-run.ts#refusalsOf	skip: a consumer keeps only the refusals its run holds, the runner refuses the others
 -	packages/tools/http-suite/src/profile-run.ts#caseProblems	skip: a consumer's vitest registration reads the report
 -	packages/tools/http-suite/src/profile-run.ts#testEachCase	skip: a consumer's vitest registration reads the report
+-	packages/tools/http-suite/src/pack-profile.ts#packProfileName	merged: ../test-harness/src/pack_profile.rs#pack_profile_name
+src/pack_suite.rs#try_new	packages/tools/http-suite/src/pack-profile.ts#packProfileOf
+-	packages/tools/http-suite/src/pack-profile.ts#formatOfPack	merged: ../test-harness/src/pack_profile.rs#format_of_pack
+-	packages/tools/http-suite/src/pack-profile.ts#pagingOfPack	merged: ../test-harness/src/pack_profile.rs#paging_of_pack
+-	packages/tools/http-suite/src/pack-profile.ts#routeFormatsOf	merged: ../test-harness/src/pack_profile.rs#reader
+-	packages/tools/http-suite/src/pack-profile.ts#bareFormat	merged: ../test-harness/src/pack_profile.rs#try_new
+src/contract_path_reader.rs#new	packages/tools/http-suite/src/pack-profile.ts#readingContractPathsOnly
+src/contract_path_reader.rs#is_under_a_prefix	packages/tools/http-suite/src/pack-profile.ts#isUnderAPrefix
+-	packages/tools/http-suite/src/pack-profile.ts#roleOf	merged: ../test-harness/src/pack_profile.rs#role_of
+-	packages/tools/http-suite/src/pack-profile.ts#limitParameterOf	merged: ../test-harness/src/pack_profile.rs#limit_parameter
+-	packages/tools/http-suite/src/pack-profile.ts#refusalOf	merged: ../test-harness/src/pack_profile.rs#refusal_of
+-	packages/tools/http-suite/src/pack-profile.ts#namesParameter	merged: ../test-harness/src/pack_profile.rs#names_parameter
+src/pack_suite.rs#adapt_case	packages/tools/http-suite/src/pack-profile.ts#adaptCase
+src/pack_suite.rs#operations_asking_total	packages/tools/http-suite/src/pack-profile.ts#operationsAskingTotal
+src/pack_suite.rs#add_page_totals	packages/tools/http-suite/src/pack-profile.ts#withPageTotals
+src/pack_suite.rs#add_page_total	packages/tools/http-suite/src/pack-profile.ts#withPageTotal
+src/pack_suite.rs#adapt_step	packages/tools/http-suite/src/pack-profile.ts#adaptStep
+-	packages/tools/http-suite/src/pack-profile.ts#renameLimit	merged: ../test-harness/src/pack_profile.rs#rename_request
+src/pack_suite.rs#rename_limit_pointer	packages/tools/http-suite/src/pack-profile.ts#renameLimitPointer
+src/pack_suite.rs#replace_media	packages/tools/http-suite/src/pack-profile.ts#replaceMedia
+src/pack_schema_invalid.rs#object	packages/tools/http-suite/src/pack-schema-invalid.ts#isObject
+src/pack_schema_invalid.rs#of	packages/tools/http-suite/src/pack-schema-invalid.ts#schemaInvalidBindingOf
+src/pack_schema_invalid.rs#of	packages/tools/http-suite/src/pack-schema-invalid.ts#issuesMemberOf
+src/pack_schema_invalid.rs#of	packages/tools/http-suite/src/pack-schema-invalid.ts#itemFieldsOf
+src/pack_schema_invalid.rs#apply	packages/tools/http-suite/src/pack-schema-invalid.ts#withSchemaInvalidBinding
+src/pack_schema_invalid.rs#item_of	packages/tools/http-suite/src/pack-schema-invalid.ts#issuesAs

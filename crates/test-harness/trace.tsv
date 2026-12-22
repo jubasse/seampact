@@ -96,19 +96,19 @@ src/pack_profile.rs#paging_of_pack	packages/tools/http-suite/src/pack-profile.ts
 src/pack_profile.rs#reader	packages/tools/http-suite/src/pack-profile.ts#routeFormatsOf
 src/pack_profile.rs#try_new	packages/tools/http-suite/src/pack-profile.ts#bareFormat
 src/pack_profile.rs#role_of	packages/tools/http-suite/src/pack-profile.ts#roleOf
-src/pack_profile.rs#rename_request	packages/tools/http-suite/src/pack-profile.ts#limitParameterOf
+src/pack_profile.rs#limit_parameter	packages/tools/http-suite/src/pack-profile.ts#limitParameterOf
 src/pack_profile.rs#refusal_of	packages/tools/http-suite/src/pack-profile.ts#refusalOf
 src/pack_profile.rs#names_parameter	packages/tools/http-suite/src/pack-profile.ts#namesParameter
 src/pack_profile.rs#rename_request	packages/tools/http-suite/src/pack-profile.ts#renameLimit
--	packages/tools/http-suite/src/pack-profile.ts#readingContractPathsOnly	skip: server suite only, adapts what a server answers; test-server ports it
--	packages/tools/http-suite/src/pack-profile.ts#isUnderAPrefix	skip: server suite only, adapts what a server answers; test-server ports it
--	packages/tools/http-suite/src/pack-profile.ts#adaptCase	skip: server suite only, adapts what a server answers; test-server ports it
--	packages/tools/http-suite/src/pack-profile.ts#operationsAskingTotal	skip: server suite only, adapts what a server answers; test-server ports it
--	packages/tools/http-suite/src/pack-profile.ts#withPageTotals	skip: server suite only, adapts what a server answers; test-server ports it
--	packages/tools/http-suite/src/pack-profile.ts#withPageTotal	skip: server suite only, adapts what a server answers; test-server ports it
--	packages/tools/http-suite/src/pack-profile.ts#adaptStep	skip: server suite only, adapts what a server answers; test-server ports it
--	packages/tools/http-suite/src/pack-profile.ts#renameLimitPointer	skip: server suite only, adapts what a server answers; test-server ports it
--	packages/tools/http-suite/src/pack-profile.ts#replaceMedia	skip: server suite only, adapts what a server answers; test-server ports it
+-	packages/tools/http-suite/src/pack-profile.ts#readingContractPathsOnly	merged: ../test-server/src/contract_path_reader.rs#new
+-	packages/tools/http-suite/src/pack-profile.ts#isUnderAPrefix	merged: ../test-server/src/contract_path_reader.rs#is_under_a_prefix
+-	packages/tools/http-suite/src/pack-profile.ts#adaptCase	merged: ../test-server/src/pack_suite.rs#adapt_case
+-	packages/tools/http-suite/src/pack-profile.ts#operationsAskingTotal	merged: ../test-server/src/pack_suite.rs#operations_asking_total
+-	packages/tools/http-suite/src/pack-profile.ts#withPageTotals	merged: ../test-server/src/pack_suite.rs#add_page_totals
+-	packages/tools/http-suite/src/pack-profile.ts#withPageTotal	merged: ../test-server/src/pack_suite.rs#add_page_total
+-	packages/tools/http-suite/src/pack-profile.ts#adaptStep	merged: ../test-server/src/pack_suite.rs#adapt_step
+-	packages/tools/http-suite/src/pack-profile.ts#renameLimitPointer	merged: ../test-server/src/pack_suite.rs#rename_limit_pointer
+-	packages/tools/http-suite/src/pack-profile.ts#replaceMedia	merged: ../test-server/src/pack_suite.rs#replace_media
 src/header_check.rs#header_map_at	packages/tools/http-suite/src/suite-case.ts#readHeaders
 src/header_check.rs#header_checks_at	packages/tools/http-suite/src/suite-case.ts#readHeaderExpectations
 src/header_check.rs#read	packages/tools/http-suite/src/suite-case.ts#readHeaderExpectation

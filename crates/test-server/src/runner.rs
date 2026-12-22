@@ -4,9 +4,10 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Mutex;
 use std::time::Duration;
 
-use seampact_test_harness::{CaseResult, FormatReader, Placeholders, SuiteProfile, SuiteReport};
+use seampact_test_harness::{CaseResult, Placeholders, SuiteProfile, SuiteReport};
 
 use crate::case_run::CaseRun;
+use crate::contract_path_reader::ContractPathReader;
 use crate::http_target::HttpTarget;
 use crate::server_case::{CaseBody, ServerCase};
 use crate::server_suite_error::ServerSuiteError;
@@ -27,7 +28,7 @@ pub struct SuiteRun<'run> {
     /// The credentials the sample app's hooks honour.
     pub credentials: &'run SuiteCredentials,
     /// A pack profile's reader, which the `default` cases read their responses through.
-    pub reader: Option<&'run FormatReader<'run>>,
+    pub reader: Option<&'run ContractPathReader<'run>>,
     /// Cases the sample app does not run, by case id, with the reason the report names.
     pub refusals: &'run BTreeMap<String, String>,
     /// The time a request may take.

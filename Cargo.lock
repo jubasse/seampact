@@ -2908,6 +2908,7 @@ dependencies = [
  "flate2",
  "hmac",
  "regress",
+ "seampact-ir",
  "seampact-json",
  "seampact-test-harness",
  "serde_json",

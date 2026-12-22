@@ -47,6 +47,13 @@ sym	crates/test-server/src/case_step.rs	ScriptStep	struct	pub	2	Another script, 
 sym	crates/test-server/src/case_step.rs	ScriptStep.read	method	private	9	
 sym	crates/test-server/src/case_step.rs	StepTiming	enum	pub	2	When the response of a step is checked.
 sym	crates/test-server/src/case_step.rs	read_title	function	private	3	
+file	crates/test-server/src/contract_path_reader.rs	A pack's reader, applied only to the paths the contracts answer.
+sym	crates/test-server/src/contract_path_reader.rs	ContractPathReader	struct	pub		A pack's [`FormatReader`] over the paths under a surface prefix of the contracts.
+sym	crates/test-server/src/contract_path_reader.rs	ContractPathReader.error_media	method	pub		The media type of the format's error responses.
+sym	crates/test-server/src/contract_path_reader.rs	ContractPathReader.is_under_a_prefix	method	private	2	
+sym	crates/test-server/src/contract_path_reader.rs	ContractPathReader.media	method	pub	2	The media type of the format's success responses.
+sym	crates/test-server/src/contract_path_reader.rs	ContractPathReader.new	method	pub(crate)		
+sym	crates/test-server/src/contract_path_reader.rs	ContractPathReader.read	method	pub		Reads `body` in the pack's format, or leaves it as sent for a path outside the contracts.
 file	crates/test-server/src/control_routes.rs	The routes a sample app serves beside the contract: a script load, the hook calls it recorded and the lines it logged, under the same pat...
 sym	crates/test-server/src/control_routes.rs	HOOK_CALLS_ROUTE	constant	private		
 sym	crates/test-server/src/control_routes.rs	HttpTarget.hook_calls	method	pub(crate)		The hook calls recorded since the last script load, in call order.
@@ -72,12 +79,15 @@ sym	crates/test-server/src/lib.rs	boot_expectation	module	private
 sym	crates/test-server/src/lib.rs	capture	module	private		
 sym	crates/test-server/src/lib.rs	case_run	module	private		
 sym	crates/test-server/src/lib.rs	case_step	module	private		
+sym	crates/test-server/src/lib.rs	contract_path_reader	module	private		
 sym	crates/test-server/src/lib.rs	control_routes	module	private		
 sym	crates/test-server/src/lib.rs	hmac_sha256	module	private		
 sym	crates/test-server/src/lib.rs	http_target	module	private		
 sym	crates/test-server/src/lib.rs	log_lines_check	module	private		
 sym	crates/test-server/src/lib.rs	member_checks	module	private		
 sym	crates/test-server/src/lib.rs	outgoing_request	module	private		
+sym	crates/test-server/src/lib.rs	pack_schema_invalid	module	private		
+sym	crates/test-server/src/lib.rs	pack_suite	module	private		
 sym	crates/test-server/src/lib.rs	received_response	module	private		
 sym	crates/test-server/src/lib.rs	recorded_hook_call	module	private		
 sym	crates/test-server/src/lib.rs	report_file	module	private		
@@ -113,6 +123,36 @@ sym	crates/test-server/src/outgoing_request.rs	has_header	function	private	3
 sym	crates/test-server/src/outgoing_request.rs	now_unix_seconds	function	private	2	A clock before 1970 signs as 1970, which the server then refuses.
 sym	crates/test-server/src/outgoing_request.rs	outgoing_request	function	pub(crate)		The request to send; `capture_targets` holds, per capture name, the path and query of the request whose response it came from.
 sym	crates/test-server/src/outgoing_request.rs	query_of	function	private	2	The `query` member, encoded as `URLSearchParams` writes it.
+file	crates/test-server/src/pack_schema_invalid.rs	How a pack that rebinds the `schemaInvalid` role changes what the default cases expect: the bound code and its status, and the issues und...
+sym	crates/test-server/src/pack_schema_invalid.rs	ERRORS_DERIVED_CONVENTION	constant	private		
+sym	crates/test-server/src/pack_schema_invalid.rs	ISSUES_SLOT	constant	private		
+sym	crates/test-server/src/pack_schema_invalid.rs	ITEM_SLOT_PREFIX	constant	private		
+sym	crates/test-server/src/pack_schema_invalid.rs	IssuesMember	struct	private		The member the issues are written under, and the issue field each key of an item reads.
+sym	crates/test-server/src/pack_schema_invalid.rs	IssuesMember.item_of	method	private	2	
+sym	crates/test-server/src/pack_schema_invalid.rs	IssuesMember.of	method	private	6	
+sym	crates/test-server/src/pack_schema_invalid.rs	REFERENCE_CODE	constant	private		
+sym	crates/test-server/src/pack_schema_invalid.rs	REFERENCE_STATUS	constant	private		
+sym	crates/test-server/src/pack_schema_invalid.rs	SCHEMA_INVALID_ROLE	constant	private		
+sym	crates/test-server/src/pack_schema_invalid.rs	SchemaInvalidBinding	struct	pub(crate)		A pack's rebinding of `schemaInvalid`.
+sym	crates/test-server/src/pack_schema_invalid.rs	SchemaInvalidBinding.apply	method	pub(crate)	2	An expectation of the reference's schema issue answer, written as the binding answers it; others stay as they are.
+sym	crates/test-server/src/pack_schema_invalid.rs	SchemaInvalidBinding.of	method	pub(crate)	3	`None` while the role still answers the reference's code.
+sym	crates/test-server/src/pack_schema_invalid.rs	object	function	private	7	
+file	crates/test-server/src/pack_suite.rs	The run of a convention pack's profile: the `default` cases adapted to the pack's request names and media types, then the pack's own cases.
+sym	crates/test-server/src/pack_suite.rs	Adaptation	struct	private		What the adaptation of the `default` cases to one pack reads.
+sym	crates/test-server/src/pack_suite.rs	Adaptation.adapt_case	method	private	2	
+sym	crates/test-server/src/pack_suite.rs	Adaptation.adapt_step	method	private	2	
+sym	crates/test-server/src/pack_suite.rs	Adaptation.add_page_totals	method	private	3	A default case scripts a page in the reference's handler shape, its items without a total; under a style that asks the handler for the to...
+sym	crates/test-server/src/pack_suite.rs	CONTENT_TYPE	constant	private		
+sym	crates/test-server/src/pack_suite.rs	ERROR_STATUS_FLOOR	constant	private		
+sym	crates/test-server/src/pack_suite.rs	JSON_MEDIA	constant	private		
+sym	crates/test-server/src/pack_suite.rs	PROBLEM_MEDIA	constant	private		
+sym	crates/test-server/src/pack_suite.rs	PackSuite	struct	pub		What a run of a pack's profile takes.
+sym	crates/test-server/src/pack_suite.rs	PackSuite.try_new	method	pub		The suite of the pack `package_name` over `cases`, from the IRs of the contracts the target serves: `api`, which applies the pack, then t...
+sym	crates/test-server/src/pack_suite.rs	add_page_total	function	private	2	
+sym	crates/test-server/src/pack_suite.rs	operations_asking_total	function	private	4	
+sym	crates/test-server/src/pack_suite.rs	rename_limit_pointer	function	private	2	An issue the case expects on the reference's limit parameter sits on the pack's name for it.
+sym	crates/test-server/src/pack_suite.rs	replace_media	function	private	3	The default cases expect the bare format's media types; a pack's format writes its own.
+sym	crates/test-server/src/pack_suite.rs	requests_of	function	private	2	
 file	crates/test-server/src/received_response.rs	A response as the runner read it: the status, the headers, the body text and its JSON value.
 sym	crates/test-server/src/received_response.rs	REPEATED_HEADER_SEPARATOR	constant	private		The separator of the values of a header sent more than once.
 sym	crates/test-server/src/received_response.rs	ReceivedResponse	struct	pub		One response.
@@ -161,6 +201,7 @@ sym	crates/test-server/src/sample_app_script.rs	RESULT_ANSWER_MEMBERS	constant	p
 sym	crates/test-server/src/sample_app_script.rs	SCOPE_MEMBERS	constant	private		
 sym	crates/test-server/src/sample_app_script.rs	SCRIPT_MEMBERS	constant	private		
 sym	crates/test-server/src/sample_app_script.rs	SampleAppScript	struct	pub		A checked script; the default is the empty one, which only resets the calls and log lines.
+sym	crates/test-server/src/sample_app_script.rs	SampleAppScript.answers_mut	method	pub(crate)		The scripted answers by `<api>.<operationId>`, to change in place.
 sym	crates/test-server/src/sample_app_script.rs	SampleAppScript.read	method	pub(crate)		
 sym	crates/test-server/src/sample_app_script.rs	SampleAppScript.to_json	method	pub		The script as the control route receives it.
 sym	crates/test-server/src/sample_app_script.rs	THROWING_ANSWER_MEMBERS	constant	private		

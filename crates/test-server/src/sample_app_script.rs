@@ -63,6 +63,14 @@ impl SampleAppScript {
         JsonValue::Object(self.0.clone())
     }
 
+    /// The scripted answers by `<api>.<operationId>`, to change in place.
+    pub(crate) fn answers_mut(&mut self) -> Option<&mut JsonObject> {
+        match self.0.get_mut("answers") {
+            Some(JsonValue::Object(answers)) => Some(answers),
+            _ => None,
+        }
+    }
+
     pub(crate) fn read(value: Option<&JsonValue>, pointer: &str) -> Result<Self, JsonReadError> {
         let script = object_at(value, pointer, Some(&SCRIPT_MEMBERS))?;
 
