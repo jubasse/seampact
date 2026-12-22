@@ -2842,6 +2842,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "seampact-test-harness"
+version = "2.0.0-alpha.1"
+dependencies = [
+ "camino",
+ "seampact-json",
+ "serde_json",
+ "tempfile",
+ "thiserror",
+]
+
+[[package]]
 name = "seampact-validate"
 version = "2.0.0-alpha.1"
 dependencies = [

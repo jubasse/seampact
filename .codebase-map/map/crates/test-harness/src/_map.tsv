@@ -1,0 +1,55 @@
+dir	crates/test-harness/src		What `seampact test client` and `seampact test server` sh...
+file	crates/test-harness/src/case_files.rs	Reads a cases directory: one `<id>.json` per case, in file name order.
+sym	crates/test-harness/src/case_files.rs	CASE_FILE_SUFFIX	constant	private		
+sym	crates/test-harness/src/case_files.rs	CaseFile	struct	pub		One case file: its header and the whole case, for the caller to read its body members.
+sym	crates/test-harness/src/case_files.rs	read_case_file	function	private	2	
+sym	crates/test-harness/src/case_files.rs	read_case_files	function	pub		The cases of `directory`, each holding no member outside the header and `body_members`.
+file	crates/test-harness/src/case_header.rs	The header of a case file: what the server and client suites read the same way.
+sym	crates/test-harness/src/case_header.rs	API_NAME	constant	private		
+sym	crates/test-harness/src/case_header.rs	CASE_ID	constant	private		
+sym	crates/test-harness/src/case_header.rs	CHECK_ID	constant	private		
+sym	crates/test-harness/src/case_header.rs	CaseHeader	struct	pub		The header of a case.
+sym	crates/test-harness/src/case_header.rs	CaseHeader.outside_targets_reason	method	pub		Why a run of `report_target` refuses the case, `None` when the case applies to it.
+sym	crates/test-harness/src/case_header.rs	CaseHeader.read	method	pub	2	Reads the header of a parsed case file and returns it with the whole case object, from which the caller reads its `body_members`; any oth...
+sym	crates/test-harness/src/case_header.rs	CaseHeader.read_members	method	private	2	
+sym	crates/test-harness/src/case_header.rs	CaseHeader.runs_in_profile	method	pub		Whether the case runs in `profile`: a pack profile also runs the `default` cases, read through the pack's format.
+sym	crates/test-harness/src/case_header.rs	HEADER_MEMBERS	constant	private		The members of the header, in the order an "unknown member" message lists them.
+sym	crates/test-harness/src/case_header.rs	PROFILE	constant	private		
+sym	crates/test-harness/src/case_header.rs	SCOPED_CHECK_MEMBERS	constant	private		
+sym	crates/test-harness/src/case_header.rs	TARGET_NAME	constant	private		
+sym	crates/test-harness/src/case_header.rs	is_api_name	function	private	2	
+sym	crates/test-harness/src/case_header.rs	is_check_id	function	private	2	
+sym	crates/test-harness/src/case_header.rs	is_hyphenated_name	function	private	2	
+sym	crates/test-harness/src/case_header.rs	read_check	function	private	2	
+sym	crates/test-harness/src/case_header.rs	read_names	function	private	3	A list of names of one form, refused with `empty_reason` when it holds none.
+sym	crates/test-harness/src/case_header.rs	read_profiles	function	private	2	
+sym	crates/test-harness/src/case_header.rs	refused	function	private	4	
+file	crates/test-harness/src/harness_error.rs	The error of the harness.
+sym	crates/test-harness/src/harness_error.rs	HarnessError	enum	pub		Why a case or a cases directory is refused.
+file	crates/test-harness/src/lib.rs	What `seampact test client` and `seampact test server` share.
+sym	crates/test-harness/src/lib.rs	case_files	module	private		
+sym	crates/test-harness/src/lib.rs	case_header	module	private		
+sym	crates/test-harness/src/lib.rs	harness_error	module	private		
+sym	crates/test-harness/src/lib.rs	member_readers	module	private		
+sym	crates/test-harness/src/lib.rs	scoped_check	module	private		
+sym	crates/test-harness/src/lib.rs	suite_profile	module	private		
+sym	crates/test-harness/src/lib.rs	target_variant	module	private		
+file	crates/test-harness/src/member_readers.rs	Reads a parsed JSON document member by member, each fault named by its JSON pointer.
+sym	crates/test-harness/src/member_readers.rs	NamePattern	struct	pub		A form a name must have, with the regular expression a message shows for it.
+sym	crates/test-harness/src/member_readers.rs	STATUS_RANGE	constant	private		The lowest and highest HTTP status.
+sym	crates/test-harness/src/member_readers.rs	array_at	function	pub		The array at `pointer`.
+sym	crates/test-harness/src/member_readers.rs	fault	function	private	2	
+sym	crates/test-harness/src/member_readers.rs	matching_at	function	pub		The string at `pointer`, which has the form of `pattern`.
+sym	crates/test-harness/src/member_readers.rs	object_at	function	pub		The object at `pointer`; with `allowed_members`, any other member is refused by name.
+sym	crates/test-harness/src/member_readers.rs	status_at	function	pub		The HTTP status at `pointer`: an integer from 100 to 599.
+sym	crates/test-harness/src/member_readers.rs	string_at	function	pub		The string at `pointer`.
+sym	crates/test-harness/src/member_readers.rs	string_map_at	function	pub		The object of strings at `pointer`, in its member order.
+file	crates/test-harness/src/scoped_check.rs	A checklist id that a case or a whole profile proves.
+sym	crates/test-harness/src/scoped_check.rs	ScopedCheck	struct	pub		A checklist id, proved for every target or only for the targets it names.
+file	crates/test-harness/src/suite_profile.rs	The profile of a suite run.
+sym	crates/test-harness/src/suite_profile.rs	SuiteProfile	enum	pub		How the suite reads responses and which cases apply (ADR 0015 "Suite profiles").
+sym	crates/test-harness/src/suite_profile.rs	SuiteProfile.fmt	method	public	3	
+sym	crates/test-harness/src/suite_profile.rs	SuiteProfile.parse	method	pub		The profile a text names, `None` when it names none.
+file	crates/test-harness/src/target_variant.rs	The consumers that run a server target in another framework major or module format.
+sym	crates/test-harness/src/target_variant.rs	TARGET_VARIANTS	constant	private		Each report target variant, and the server target it runs.
+sym	crates/test-harness/src/target_variant.rs	base_target_of	function	pub		The server target a report target names: a variant mapped to its target, else the name.

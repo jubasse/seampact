@@ -1,0 +1,43 @@
+src/case_header.rs#read	packages/tools/http-suite/src/suite-case.ts#parseSuiteCase
+src/case_header.rs#runs_in_profile	packages/tools/http-suite/src/suite-case.ts#runsInProfile
+src/case_header.rs#outside_targets_reason	packages/tools/http-suite/src/suite-case.ts#outsideTargetsReason
+src/case_header.rs#read_names	packages/tools/http-suite/src/suite-case.ts#readCaseTargets
+src/case_header.rs#read_names	packages/tools/http-suite/src/suite-case.ts#readApis
+src/case_header.rs#read_check	packages/tools/http-suite/src/suite-case.ts#readCheck
+src/case_header.rs#read_profiles	packages/tools/http-suite/src/suite-case.ts#readProfiles
+src/target_variant.rs#base_target_of	packages/tools/http-suite/src/target-variant.ts#baseTargetOf
+src/case_files.rs#read_case_files	packages/tools/http-suite/src/load-cases.ts#readCaseFiles
+src/case_files.rs#read_case_file	packages/tools/http-suite/src/load-cases.ts#parseJsonFile
+src/member_readers.rs#object_at	packages/tools/http-suite/src/json-reader.ts#objectAt
+src/member_readers.rs#array_at	packages/tools/http-suite/src/json-reader.ts#arrayAt
+src/member_readers.rs#string_at	packages/tools/http-suite/src/json-reader.ts#stringAt
+src/member_readers.rs#matching_at	packages/tools/http-suite/src/json-reader.ts#patternAt
+src/member_readers.rs#string_map_at	packages/tools/http-suite/src/json-reader.ts#stringMapAt
+src/member_readers.rs#status_at	packages/tools/http-suite/src/json-reader.ts#statusAt
+-	packages/tools/http-suite/src/suite-case.ts#isScriptStep	skip: a case step, read by the server suite, not part of the shared header
+-	packages/tools/http-suite/src/suite-case.ts#readHookCalls	skip: a case step, read by the server suite, not part of the shared header
+-	packages/tools/http-suite/src/suite-case.ts#readStep	skip: a case step, read by the server suite, not part of the shared header
+-	packages/tools/http-suite/src/suite-case.ts#readScriptStep	skip: a case step, read by the server suite, not part of the shared header
+-	packages/tools/http-suite/src/suite-case.ts#readCaptures	skip: a case step, read by the server suite, not part of the shared header
+-	packages/tools/http-suite/src/suite-case.ts#readCaptureSource	skip: a case step, read by the server suite, not part of the shared header
+-	packages/tools/http-suite/src/suite-case.ts#capturingGroupCount	skip: a case step, read by the server suite, not part of the shared header
+-	packages/tools/http-suite/src/suite-case.ts#readRequest	skip: a case step, read by the server suite, not part of the shared header
+-	packages/tools/http-suite/src/suite-case.ts#cutBytesAt	skip: a case step, read by the server suite, not part of the shared header
+-	packages/tools/http-suite/src/suite-case.ts#memberCountAt	skip: a case step, read by the server suite, not part of the shared header
+-	packages/tools/http-suite/src/suite-case.ts#readBodyCoding	skip: a case step, read by the server suite, not part of the shared header
+-	packages/tools/http-suite/src/suite-case.ts#readSignature	skip: a case step, read by the server suite, not part of the shared header
+-	packages/tools/http-suite/src/suite-case.ts#ageSecondsAt	skip: a case step, read by the server suite, not part of the shared header
+-	packages/tools/http-suite/src/suite-case.ts#readHeaders	skip: a case step, read by the server suite, not part of the shared header
+-	packages/tools/http-suite/src/suite-case.ts#readExpectation	skip: a case step, read by the server suite, not part of the shared header
+-	packages/tools/http-suite/src/suite-case.ts#readLogLinesExpectation	skip: a case step, read by the server suite, not part of the shared header
+-	packages/tools/http-suite/src/suite-case.ts#readTexts	skip: a case step, read by the server suite, not part of the shared header
+-	packages/tools/http-suite/src/suite-case.ts#readAbsentPointers	skip: a case step, read by the server suite, not part of the shared header
+-	packages/tools/http-suite/src/suite-case.ts#readHeaderExpectations	skip: a case step, read by the server suite, not part of the shared header
+-	packages/tools/http-suite/src/suite-case.ts#readHeaderExpectation	skip: a case step, read by the server suite, not part of the shared header
+-	packages/tools/http-suite/src/suite-case.ts#readBootCase	skip: a boot rule of the server suite, not part of the shared header
+-	packages/tools/http-suite/src/suite-case.ts#readBootExpectation	skip: a boot rule of the server suite, not part of the shared header
+-	packages/tools/http-suite/src/suite-case.ts#SuiteCaseError.constructor	skip: the `HarnessError::Case` variant
+-	packages/tools/http-suite/src/suite-case.ts#isSuiteProfile	skip: `SuiteProfile::parse` checks and reads at once
+-	packages/tools/http-suite/src/load-cases.ts#loadSuiteCases	skip: the caller filters the files read with `runs_in_profile` or the profile list
+-	packages/tools/http-suite/src/json-reader.ts#jsonObjectAt	skip: a parsed JsonValue is already a copy of finite values: `object_at` then clone
+-	packages/tools/http-suite/src/json-reader.ts#jsonAt	skip: a parsed JsonValue is already a copy of finite values: clone
