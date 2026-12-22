@@ -22,6 +22,8 @@ sym	crates/test-client/src/client_step.rs	ClientStep.read	method	pub(crate)
 sym	crates/test-client/src/client_step.rs	Exchange	enum	pub	2	What a step sends and receives.
 sym	crates/test-client/src/client_step.rs	Exchange.read	method	private	5	
 sym	crates/test-client/src/client_step.rs	STEP_MEMBERS	constant	private		
+file	crates/test-client/src/client_suite_error.rs	
+sym	crates/test-client/src/client_suite_error.rs	ClientSuiteError	enum	pub		Why a run of the client suite cannot go on.
 file	crates/test-client/src/embedded_cases.rs	
 sym	crates/test-client/src/embedded_cases.rs	CASE_FILES	constant	private		Every case file of `cases/`, by id, so the binary runs them without the repository.
 sym	crates/test-client/src/embedded_cases.rs	case_file	macro	private		
@@ -47,12 +49,15 @@ file	crates/test-client/src/lib.rs	The client conformance suite of `seampact tes
 sym	crates/test-client/src/lib.rs	client_call	module	private		
 sym	crates/test-client/src/lib.rs	client_case	module	private		
 sym	crates/test-client/src/lib.rs	client_step	module	private		
+sym	crates/test-client/src/lib.rs	client_suite_error	module	private		
 sym	crates/test-client/src/lib.rs	embedded_cases	module	private	2	
 sym	crates/test-client/src/lib.rs	expected_outcome	module	private		
 sym	crates/test-client/src/lib.rs	expected_request	module	private		
 sym	crates/test-client/src/lib.rs	member_fault	module	private		
 sym	crates/test-client/src/lib.rs	need	module	private		
+sym	crates/test-client/src/lib.rs	reference_contract	module	private		
 sym	crates/test-client/src/lib.rs	scripted_response	module	private		
+sym	crates/test-client/src/lib.rs	wire_response	module	private		
 file	crates/test-client/src/member_fault.rs	
 sym	crates/test-client/src/member_fault.rs	member_fault	function	pub(crate)		The refusal of the member at `pointer`.
 sym	crates/test-client/src/member_fault.rs	optional_member	function	pub(crate)		The value of a member a case may leave out, or an error when it is `null`.
@@ -62,6 +67,14 @@ sym	crates/test-client/src/need.rs	Need	enum	pub		What a case asks of a client t
 sym	crates/test-client/src/need.rs	Need.as_str	method	pub		The name a case file writes, also the reason of the refusal.
 sym	crates/test-client/src/need.rs	Need.read	method	private	2	
 sym	crates/test-client/src/need.rs	Need.read_list	method	pub(crate)		The needs listed at `pointer`.
+file	crates/test-client/src/reference_contract.rs	
+sym	crates/test-client/src/reference_contract.rs	ENTRY_FILE	constant	private		
+sym	crates/test-client/src/reference_contract.rs	REFERENCE_FILES	constant	private		Every file of `fixtures/reference`, so the binary compiles the contract without the repository.
+sym	crates/test-client/src/reference_contract.rs	ReferenceContract	struct	pub		The IR of each api of the reference contract, as the run compiles it.
+sym	crates/test-client/src/reference_contract.rs	ReferenceContract.compile	method	pub	2	Compiles the embedded `fixtures/reference` workspace for `profile`.
+sym	crates/test-client/src/reference_contract.rs	ReferenceContract.operation	method	pub	3	The contract of `api` and its operation `operation`.
+sym	crates/test-client/src/reference_contract.rs	reference_file	macro	private		
+sym	crates/test-client/src/reference_contract.rs	refuse_errors	function	private	2	
 file	crates/test-client/src/scripted_response.rs	
 sym	crates/test-client/src/scripted_response.rs	RAW_MEMBERS	constant	private		
 sym	crates/test-client/src/scripted_response.rs	RESPONSE_MEMBERS	constant	private		
@@ -72,3 +85,14 @@ sym	crates/test-client/src/scripted_response.rs	SHAPES	constant	private		The sha
 sym	crates/test-client/src/scripted_response.rs	ScriptedResponse	struct	pub		What the fake server answers a step's request with.
 sym	crates/test-client/src/scripted_response.rs	ScriptedResponse.read	method	pub(crate)		
 sym	crates/test-client/src/scripted_response.rs	check_body	function	private	2	
+file	crates/test-client/src/wire_response.rs	
+sym	crates/test-client/src/wire_response.rs	CONTENT_TYPE	constant	private		
+sym	crates/test-client/src/wire_response.rs	HeadersAndBody	typedef	private		
+sym	crates/test-client/src/wire_response.rs	PAGE_ITEMS	constant	private		The member of a page body that holds the items; the others are facts of the page.
+sym	crates/test-client/src/wire_response.rs	WireResponse	struct	pub		The bytes the fake server answers one request with.
+sym	crates/test-client/src/wire_response.rs	WireResponse.of	method	pub	4	What `scripted` is on the wire for `operation` of `contract`.
+sym	crates/test-client/src/wire_response.rs	data_and_facts	function	private	2	A case writes a page as its `items` and one member per paging fact.
+sym	crates/test-client/src/wire_response.rs	paging_style_of	function	private	2	
+sym	crates/test-client/src/wire_response.rs	refuse_lost_parts	function	private	2	
+sym	crates/test-client/src/wire_response.rs	written_parts	function	private	2	
+sym	crates/test-client/src/wire_response.rs	written_response	function	private	2	

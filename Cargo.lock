@@ -2846,9 +2846,15 @@ name = "seampact-test-client"
 version = "2.0.0-alpha.1"
 dependencies = [
  "camino",
+ "indexmap",
+ "seampact-compiler",
+ "seampact-diagnostics",
+ "seampact-ir",
  "seampact-json",
+ "seampact-load",
  "seampact-test-harness",
  "serde_json",
+ "thiserror",
 ]
 
 [[package]]
