@@ -46,4 +46,35 @@ pub enum HarnessError {
         /// The id the file holds.
         id: String,
     },
+    /// A placeholder no variable or generator answers.
+    #[error(
+        "no value for '{{{{{name}}}}}'; known names: {}, and the generators uuid:<label>, \
+         deadline:<ms>, filler:<length>",
+        known.join(", ")
+    )]
+    UnknownPlaceholder {
+        /// What the placeholder holds.
+        name: String,
+        /// The variable names of the scope, sorted.
+        known: Vec<String>,
+    },
+    /// A generator whose argument is no whole number.
+    #[error("'{{{{{placeholder}}}}}' needs a whole number of {unit}")]
+    PlaceholderArgument {
+        /// The generator and its argument.
+        placeholder: String,
+        /// What the number counts.
+        unit: &'static str,
+    },
+    /// A generator whose argument is too large.
+    #[error("'{{{{{placeholder}}}}}' is out of range: {limit}")]
+    PlaceholderRange {
+        /// The generator and its argument.
+        placeholder: String,
+        /// The bound it passes.
+        limit: &'static str,
+    },
+    /// The system gave no random bytes.
+    #[error("no random bytes for a uuid: {0}")]
+    NoRandomness(getrandom::Error),
 }

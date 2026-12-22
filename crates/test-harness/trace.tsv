@@ -41,3 +41,14 @@ src/member_readers.rs#status_at	packages/tools/http-suite/src/json-reader.ts#sta
 -	packages/tools/http-suite/src/load-cases.ts#loadSuiteCases	skip: the caller filters the files read with `runs_in_profile` or the profile list
 -	packages/tools/http-suite/src/json-reader.ts#jsonObjectAt	skip: a parsed JsonValue is already a copy of finite values: `object_at` then clone
 -	packages/tools/http-suite/src/json-reader.ts#jsonAt	skip: a parsed JsonValue is already a copy of finite values: clone
+src/placeholders.rs#new	packages/tools/http-suite/src/template.ts#TemplateScope.constructor
+src/placeholders.rs#capture	packages/tools/http-suite/src/template.ts#TemplateScope.capture
+src/placeholders.rs#fill	packages/tools/http-suite/src/template.ts#TemplateScope.fill
+src/placeholders.rs#fill_text	packages/tools/http-suite/src/template.ts#TemplateScope.fillText
+src/placeholders.rs#fill_string	packages/tools/http-suite/src/template.ts#TemplateScope.#fillString
+src/placeholders.rs#resolve_text	packages/tools/http-suite/src/template.ts#TemplateScope.#resolveText
+src/placeholders.rs#resolve	packages/tools/http-suite/src/template.ts#TemplateScope.#resolve
+src/placeholders.rs#uuid	packages/tools/http-suite/src/template.ts#TemplateScope.#uuid
+src/placeholders.rs#deadline	packages/tools/http-suite/src/template.ts#deadline
+src/placeholders.rs#filler	packages/tools/http-suite/src/template.ts#filler
+-	packages/tools/http-suite/src/template.ts#TemplateError.constructor	skip: the placeholder variants of `HarnessError`

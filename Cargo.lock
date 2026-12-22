@@ -2846,6 +2846,7 @@ name = "seampact-test-harness"
 version = "2.0.0-alpha.1"
 dependencies = [
  "camino",
+ "getrandom 0.4.3",
  "seampact-json",
  "serde_json",
  "tempfile",

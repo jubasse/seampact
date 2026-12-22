@@ -31,9 +31,11 @@ sym	crates/test-harness/src/lib.rs	case_files	module	private
 sym	crates/test-harness/src/lib.rs	case_header	module	private		
 sym	crates/test-harness/src/lib.rs	harness_error	module	private		
 sym	crates/test-harness/src/lib.rs	member_readers	module	private		
+sym	crates/test-harness/src/lib.rs	placeholders	module	private		
 sym	crates/test-harness/src/lib.rs	scoped_check	module	private		
 sym	crates/test-harness/src/lib.rs	suite_profile	module	private		
 sym	crates/test-harness/src/lib.rs	target_variant	module	private		
+sym	crates/test-harness/src/lib.rs	utc_instant	module	private		
 file	crates/test-harness/src/member_readers.rs	Reads a parsed JSON document member by member, each fault named by its JSON pointer.
 sym	crates/test-harness/src/member_readers.rs	NamePattern	struct	pub		A form a name must have, with the regular expression a message shows for it.
 sym	crates/test-harness/src/member_readers.rs	STATUS_RANGE	constant	private		The lowest and highest HTTP status.
@@ -44,6 +46,27 @@ sym	crates/test-harness/src/member_readers.rs	object_at	function	pub		The object
 sym	crates/test-harness/src/member_readers.rs	status_at	function	pub		The HTTP status at `pointer`: an integer from 100 to 599.
 sym	crates/test-harness/src/member_readers.rs	string_at	function	pub		The string at `pointer`.
 sym	crates/test-harness/src/member_readers.rs	string_map_at	function	pub		The object of strings at `pointer`, in its member order.
+file	crates/test-harness/src/placeholders.rs	The `{{...}}` placeholders of a case: credentials, captured values and generated values.
+sym	crates/test-harness/src/placeholders.rs	DEADLINE_PREFIX	constant	private		
+sym	crates/test-harness/src/placeholders.rs	FILLER_CHARACTER	constant	private		
+sym	crates/test-harness/src/placeholders.rs	FILLER_PREFIX	constant	private		
+sym	crates/test-harness/src/placeholders.rs	LONGEST_FILLER	constant	private		The longest string the TypeScript suite can build (the V8 limit), in characters.
+sym	crates/test-harness/src/placeholders.rs	Placeholders	struct	pub		The values one case reads: the named variables and one generated UUID per label.
+sym	crates/test-harness/src/placeholders.rs	Placeholders.capture	method	pub		Keeps a value a later step reads by name; it replaces a variable of the same name.
+sym	crates/test-harness/src/placeholders.rs	Placeholders.fill	method	pub		Fills every string of a value; object keys are left as written.
+sym	crates/test-harness/src/placeholders.rs	Placeholders.fill_string	method	private	2	
+sym	crates/test-harness/src/placeholders.rs	Placeholders.fill_text	method	pub		Replaces each placeholder of a text by the text of its value.
+sym	crates/test-harness/src/placeholders.rs	Placeholders.new	method	pub		The scope of a case, seeded with its credentials.
+sym	crates/test-harness/src/placeholders.rs	Placeholders.resolve	method	private	3	
+sym	crates/test-harness/src/placeholders.rs	Placeholders.resolve_text	method	private	2	
+sym	crates/test-harness/src/placeholders.rs	Placeholders.uuid	method	private	4	
+sym	crates/test-harness/src/placeholders.rs	UUID_PREFIX	constant	private		
+sym	crates/test-harness/src/placeholders.rs	deadline	function	private	3	The UTC date-time `milliseconds` from now, before now when negative.
+sym	crates/test-harness/src/placeholders.rs	filler	function	private	3	A text of `length` ASCII characters, for a body above a size limit.
+sym	crates/test-harness/src/placeholders.rs	is_digits	function	private	3	
+sym	crates/test-harness/src/placeholders.rs	is_whole_placeholder	function	pub		Whether a text is one placeholder and nothing else.
+sym	crates/test-harness/src/placeholders.rs	next_placeholder	function	private	4	The text before the first placeholder, its expression and the text after it.
+sym	crates/test-harness/src/placeholders.rs	random_uuid	function	private	2	A random version 4 UUID.
 file	crates/test-harness/src/scoped_check.rs	A checklist id that a case or a whole profile proves.
 sym	crates/test-harness/src/scoped_check.rs	ScopedCheck	struct	pub		A checklist id, proved for every target or only for the targets it names.
 file	crates/test-harness/src/suite_profile.rs	The profile of a suite run.
@@ -53,3 +76,7 @@ sym	crates/test-harness/src/suite_profile.rs	SuiteProfile.parse	method	pub		The 
 file	crates/test-harness/src/target_variant.rs	The consumers that run a server target in another framework major or module format.
 sym	crates/test-harness/src/target_variant.rs	TARGET_VARIANTS	constant	private		Each report target variant, and the server target it runs.
 sym	crates/test-harness/src/target_variant.rs	base_target_of	function	pub		The server target a report target names: a variant mapped to its target, else the name.
+file	crates/test-harness/src/utc_instant.rs	An instant as `toISOString` writes it.
+sym	crates/test-harness/src/utc_instant.rs	MILLISECONDS_PER_SECOND	constant	private		
+sym	crates/test-harness/src/utc_instant.rs	SECONDS_PER_DAY	constant	private		
+sym	crates/test-harness/src/utc_instant.rs	utc_instant	function	pub(crate)		The RFC 3339 text `YYYY-MM-DDTHH:MM:SS.sssZ` of an instant after (or before) the Unix epoch.
