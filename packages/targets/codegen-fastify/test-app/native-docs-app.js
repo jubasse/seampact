@@ -7,7 +7,7 @@ import Fastify from "fastify";
 import { handlers, hooks, resetScenario } from "./reference-scenario.js";
 
 // The `tasksService` api's one operation, and the service identity it authenticates.
-const SERVICE_HANDLERS = { InternalEndpoints: { getTask: () => ({}) } };
+const SERVICE_HANDLERS = { TasksEndpoints: { getTask: () => ({}) } };
 const SERVICE_HOOKS = {
   ...hooks,
   authenticate: { ...hooks.authenticate, service: { authenticate: () => ({ principal: {} }) } },

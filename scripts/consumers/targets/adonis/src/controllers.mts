@@ -95,13 +95,13 @@ export class HooksController implements TasksAdonis.HooksEndpoints {
   }
 }
 
-export class InternalController implements TasksServiceAdonis.InternalEndpoints {
+export class InternalController implements TasksServiceAdonis.TasksEndpoints {
   getTask(input: TasksService.GetTaskInput) {
     return tasksServiceHandlers.getTask(input);
   }
 }
 
-export class InternalWritesController implements TasksServiceWritesAdonis.InternalWritesEndpoints {
+export class InternalWritesController implements TasksServiceWritesAdonis.TasksEndpoints {
   createTask(input: TasksServiceWrites.CreateTaskInput) {
     return tasksServiceWritesHandlers.createTask(input);
   }

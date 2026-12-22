@@ -59,14 +59,14 @@ export function registerContractRoutes(router: Router): void {
 
   TasksServiceAdonis.registerRoutes(router, {
     controllers: {
-      InternalEndpoints: async () => ({ default: (await controllers()).InternalController }),
+      TasksEndpoints: async () => ({ default: (await controllers()).InternalController }),
     },
     hooks: tasksServiceHooks(),
   });
 
   TasksServiceWritesAdonis.registerRoutes(router, {
     controllers: {
-      InternalWritesEndpoints: async () => ({
+      TasksEndpoints: async () => ({
         default: (await controllers()).InternalWritesController,
       }),
     },
