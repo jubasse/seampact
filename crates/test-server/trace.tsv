@@ -50,3 +50,13 @@ src/boot_expectation.rs#parse	packages/tools/http-suite/src/boot-variant.ts#isBo
 -	packages/tools/http-suite/src/suite-case.ts#readProfiles	merged: ../test-harness/src/case_header.rs#read_profiles
 -	packages/tools/http-suite/src/suite-case.ts#SuiteCaseError.constructor	skip: the `HarnessError::Case` variant
 -	packages/tools/http-suite/src/suite-case.ts#isSuiteProfile	skip: `SuiteProfile::parse` checks and reads at once, in the harness
+src/response_check.rs#check_response	packages/tools/http-suite/src/response-check.ts#checkResponse
+src/response_check.rs#check_absent	packages/tools/http-suite/src/response-check.ts#checkAbsent
+src/response_check.rs#check_header	packages/tools/http-suite/src/response-check.ts#checkHeader
+src/response_check.rs#check_body	packages/tools/http-suite/src/response-check.ts#checkBody
+src/response_check.rs#subset_mismatches	packages/tools/http-suite/src/response-check.ts#subsetMismatches
+src/response_check.rs#mismatch	packages/tools/http-suite/src/response-check.ts#mismatch
+-	packages/tools/http-suite/src/response-check.ts#readPointer	merged: ../json/src/pointer.rs#json_at_pointer
+-	packages/tools/http-suite/src/response-check.ts#isJsonObject	skip: a match on `JsonValue::Object`
+src/log_lines_check.rs#check_log_lines	packages/tools/http-suite/src/log-lines-check.ts#checkLogLines
+src/request_signature.rs#header_value	packages/tools/http-suite/src/request-signature.ts#signRequestBody

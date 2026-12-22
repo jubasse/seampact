@@ -34,24 +34,44 @@ sym	crates/test-server/src/header_expectation.rs	HEADER_EXPECTATION_MEMBERS	cons
 sym	crates/test-server/src/header_expectation.rs	HeaderExpectation	enum	pub		What one response header must show.
 sym	crates/test-server/src/header_expectation.rs	read_header_expectations	function	pub(crate)		The header checks of an expectation, by lowercase name in the order written.
 sym	crates/test-server/src/header_expectation.rs	read_one	function	private	2	
+file	crates/test-server/src/hmac_sha256.rs	HMAC-SHA256 (RFC 2104).
+sym	crates/test-server/src/hmac_sha256.rs	BLOCK_LENGTH	constant	private		The block length of SHA-256, in bytes.
+sym	crates/test-server/src/hmac_sha256.rs	INNER_PAD	constant	private		
+sym	crates/test-server/src/hmac_sha256.rs	OUTER_PAD	constant	private		
+sym	crates/test-server/src/hmac_sha256.rs	hmac_sha256	function	pub(crate)		The authentication code of `message` under `key`.
 file	crates/test-server/src/lib.rs	What `seampact test server` runs: the server conformance cases, sent to a running server.
 sym	crates/test-server/src/lib.rs	boot_expectation	module	private		
 sym	crates/test-server/src/lib.rs	capture	module	private		
 sym	crates/test-server/src/lib.rs	case_step	module	private		
 sym	crates/test-server/src/lib.rs	header_expectation	module	private		
+sym	crates/test-server/src/lib.rs	hmac_sha256	module	private		
+sym	crates/test-server/src/lib.rs	log_lines_check	module	private		
 sym	crates/test-server/src/lib.rs	member_checks	module	private		
+sym	crates/test-server/src/lib.rs	received_response	module	private		
 sym	crates/test-server/src/lib.rs	recorded_hook_call	module	private		
 sym	crates/test-server/src/lib.rs	request_signature	module	private		
+sym	crates/test-server/src/lib.rs	response_check	module	private		
 sym	crates/test-server/src/lib.rs	sample_app_script	module	private		
 sym	crates/test-server/src/lib.rs	server_case	module	private		
+sym	crates/test-server/src/lib.rs	server_suite_error	module	private		
 sym	crates/test-server/src/lib.rs	step_expectation	module	private		
 sym	crates/test-server/src/lib.rs	step_request	module	private		
+file	crates/test-server/src/log_lines_check.rs	Checks the lines an app logged while one step ran against the step's log lines expectation.
+sym	crates/test-server/src/log_lines_check.rs	check_log_lines	function	pub		Every mismatch: a `contains` text no line holds, or an `excludes` text some line holds.
+sym	crates/test-server/src/log_lines_check.rs	listed	function	private	3	
 file	crates/test-server/src/member_checks.rs	The member forms a server case shares between its parts, each fault named by its JSON pointer.
 sym	crates/test-server/src/member_checks.rs	LOWERCASE_HEADER	constant	pub(crate)		
 sym	crates/test-server/src/member_checks.rs	is_lowercase_header_name	function	pub(crate)	2	
 sym	crates/test-server/src/member_checks.rs	refusal	function	pub(crate)		A member that has the right JSON type and breaks a rule of the case format.
 sym	crates/test-server/src/member_checks.rs	strings_at	function	pub(crate)		The strings of the array at `pointer`, in order.
 sym	crates/test-server/src/member_checks.rs	whole_number_at	function	pub(crate)		The whole number of `range` at `pointer`, else refused with `reason`.
+file	crates/test-server/src/received_response.rs	A response as the runner read it: the status, the headers, the body text and its JSON value.
+sym	crates/test-server/src/received_response.rs	REPEATED_HEADER_SEPARATOR	constant	private		The separator of the values of a header sent more than once.
+sym	crates/test-server/src/received_response.rs	ReceivedResponse	struct	pub		One response.
+sym	crates/test-server/src/received_response.rs	ReceivedResponse.new	method	pub		The response, its body parsed when it is JSON.
+sym	crates/test-server/src/received_response.rs	ResponseHeaders	struct	pub	3	The headers by lowercase name, a repeated one holding its values joined with `, `.
+sym	crates/test-server/src/received_response.rs	ResponseHeaders.from_iter	method	public		
+sym	crates/test-server/src/received_response.rs	ResponseHeaders.get	method	pub		The value of the header `name`, written lowercase.
 file	crates/test-server/src/recorded_hook_call.rs	One hook call a sample app records, read the same way from a case and from the control route.
 sym	crates/test-server/src/recorded_hook_call.rs	BUCKET_MEMBERS	constant	private		
 sym	crates/test-server/src/recorded_hook_call.rs	HOOK_CALL_MEMBERS	constant	private		
@@ -61,9 +81,19 @@ sym	crates/test-server/src/recorded_hook_call.rs	RecordedHookCall	struct	pub		Th
 sym	crates/test-server/src/recorded_hook_call.rs	RecordedHookCall.read	method	pub(crate)	2	
 file	crates/test-server/src/request_signature.rs	The signature a case's `sign` member asks for, computed over the exact body bytes sent.
 sym	crates/test-server/src/request_signature.rs	RequestSignature	struct	pub		A signature the runner computes, timestamped `age_seconds` before now.
+sym	crates/test-server/src/request_signature.rs	RequestSignature.header_value	method	pub		The value of the signature header for `body`, signed with the secret once filled.
 sym	crates/test-server/src/request_signature.rs	RequestSignature.read	method	pub(crate)		
 sym	crates/test-server/src/request_signature.rs	SIGN_MEMBERS	constant	private		
 sym	crates/test-server/src/request_signature.rs	STRIPE_V1_SCHEME	constant	pub		`t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>.<body>">`, as Stripe webhooks sign.
+file	crates/test-server/src/response_check.rs	Checks one received response against a step's expectation, each mismatch as a sentence.
+sym	crates/test-server/src/response_check.rs	check_absent	function	private	2	
+sym	crates/test-server/src/response_check.rs	check_body	function	private	2	
+sym	crates/test-server/src/response_check.rs	check_header	function	private	2	
+sym	crates/test-server/src/response_check.rs	check_response	function	pub		Every mismatch of the status, headers and body; the log lines are checked apart.
+sym	crates/test-server/src/response_check.rs	mismatch	function	private	5	
+sym	crates/test-server/src/response_check.rs	not_json	function	private		
+sym	crates/test-server/src/response_check.rs	quoted	function	private	3	
+sym	crates/test-server/src/response_check.rs	subset_mismatches	function	private	2	Objects match member by member, arrays element by element with the same length, other values by equality.
 file	crates/test-server/src/sample_app_script.rs	The script a case loads so the sample app's hook doubles and handlers answer the case's way.
 sym	crates/test-server/src/sample_app_script.rs	DECIDE_PURPOSES	constant	private		Why the boundary asks the decide hook, as `RequirementRequest.purpose.kind` names it.
 sym	crates/test-server/src/sample_app_script.rs	DECISION_MEMBERS	constant	private		
@@ -99,6 +129,8 @@ sym	crates/test-server/src/server_case.rs	HttpCase.read	method	private	8
 sym	crates/test-server/src/server_case.rs	ServerCase	struct	pub		A case: its header and its body.
 sym	crates/test-server/src/server_case.rs	ServerCase.read	method	pub	2	Reads a parsed case file; `case_source` names it in errors.
 sym	crates/test-server/src/server_case.rs	read_boot	function	private	2	The boot profile starts the sample app and sends no request, so a boot case is in no other.
+file	crates/test-server/src/server_suite_error.rs	The error of the server suite.
+sym	crates/test-server/src/server_suite_error.rs	ServerSuiteError	enum	pub		Why a step cannot be run.
 file	crates/test-server/src/step_expectation.rs	What the response of a step must show.
 sym	crates/test-server/src/step_expectation.rs	BodyExpectation	enum	pub	2	How the body is checked.
 sym	crates/test-server/src/step_expectation.rs	EXPECT_MEMBERS	constant	private		

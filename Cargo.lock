@@ -2884,6 +2884,7 @@ dependencies = [
  "seampact-test-harness",
  "serde_json",
  "sha2",
+ "thiserror",
 ]
 
 [[package]]
