@@ -13,7 +13,7 @@ use crate::server_case::ServerCase;
 use crate::server_suite_error::ServerSuiteError;
 
 /// The line a variant app writes once it serves, followed by its base URL.
-const SERVING_LINE_PREFIX: &str = "seampact-suite: serving ";
+pub const SERVING_LINE_PREFIX: &str = "seampact-suite: serving ";
 
 /// The variant app the case runs on; `None` for a case of the running server.
 #[must_use]

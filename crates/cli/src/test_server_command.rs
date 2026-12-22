@@ -15,9 +15,10 @@ use seampact_ir::ContractIr;
 use seampact_json::JsonValue;
 use seampact_test_harness::{CaseOutcome, HarnessError, SuiteProfile, SuiteReport};
 use seampact_test_server::{
-    AppCommand, BootRun, ContractPathReader, DEFAULT_APP_TIMEOUT, DEFAULT_REQUEST_TIMEOUT,
-    PackSuite, ServerCase, ServerSuiteError, SuiteCredentials, SuiteRun, report_file_of,
-    run_boot_suite, run_suite, run_suite_with_variant_apps, shipped_cases, variant_app_of,
+    AppCommand, BOOT_VARIANT_VARIABLE, BootRun, ContractPathReader, DEFAULT_APP_TIMEOUT,
+    DEFAULT_REQUEST_TIMEOUT, PackSuite, SERVING_LINE_PREFIX, ServerCase, ServerSuiteError,
+    SuiteCredentials, SuiteRun, report_file_of, run_boot_suite, run_suite,
+    run_suite_with_variant_apps, shipped_cases, variant_app_of,
 };
 
 use crate::{CliError, EXIT_REFUSED, EXIT_SUCCESS, refuse};
@@ -247,7 +248,9 @@ fn app_problem(error: ServerSuiteError) -> Result<CliProblem, CliError> {
                 "The '{variant}' app {problem}; output: {}.",
                 printable_field(output.trim_end())
             ),
-            "Make the command after `--` write `seampact-suite: serving <url>` once it listens as the variant of SEAMPACT_SUITE_BOOT_VARIANT, and serve until it is stopped.",
+            &format!(
+                "Make the command after `--` write `{SERVING_LINE_PREFIX}<url>` once it listens as the variant of {BOOT_VARIANT_VARIABLE}, and serve until it is stopped."
+            ),
         )),
         other => Err(suite_error(other)),
     }

@@ -56,4 +56,4 @@ pub use shipped_cases::shipped_cases;
 pub use step_expectation::{BodyExpectation, LogLinesExpectation, StepExpectation};
 pub use step_request::{BodyCoding, BodyCompression, BodyContent, RequestBody, StepRequest};
 pub use suite_credentials::SuiteCredentials;
-pub use variant_app::{run_suite_with_variant_apps, variant_app_of};
+pub use variant_app::{SERVING_LINE_PREFIX, run_suite_with_variant_apps, variant_app_of};

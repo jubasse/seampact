@@ -300,7 +300,7 @@ sym	crates/test-server/src/suite_credentials.rs	SuiteCredentials	struct	pub		The
 sym	crates/test-server/src/suite_credentials.rs	SuiteCredentials.reference	method	pub	2	The values the reference sample apps of this repository honour.
 sym	crates/test-server/src/suite_credentials.rs	SuiteCredentials.variables	method	pub(crate)	2	The variables the placeholders answer; `Retry-After` carries whole seconds, rounded up.
 file	crates/test-server/src/variant_app.rs	The HTTP cases only a misconfigured app shows, sent to the app started with their variant in place of the running server.
-sym	crates/test-server/src/variant_app.rs	SERVING_LINE_PREFIX	constant	private		The line a variant app writes once it serves, followed by its base URL.
+sym	crates/test-server/src/variant_app.rs	SERVING_LINE_PREFIX	constant	pub		The line a variant app writes once it serves, followed by its base URL.
 sym	crates/test-server/src/variant_app.rs	run_on_variant_app	function	private	2	
 sym	crates/test-server/src/variant_app.rs	run_suite_with_variant_apps	function	pub		Runs `cases` as [`run_suite`] does, except that each case of a variant app is sent to that app, started with `app`; the report keeps the ...
 sym	crates/test-server/src/variant_app.rs	serving_url	function	private	2	
