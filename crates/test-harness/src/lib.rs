@@ -15,6 +15,7 @@ mod case_header;
 mod format_reader;
 mod format_writer;
 mod harness_error;
+mod header_check;
 mod member_readers;
 mod operation_match;
 mod pack_profile;
@@ -35,6 +36,7 @@ pub use case_header::CaseHeader;
 pub use format_reader::{FormatReader, ReadBody};
 pub use format_writer::FormatWriter;
 pub use harness_error::HarnessError;
+pub use header_check::{HeaderCheck, HeaderPattern, header_checks_at, header_map_at};
 pub use member_readers::{
     NamePattern, array_at, matching_at, object_at, status_at, string_at, string_map_at,
 };

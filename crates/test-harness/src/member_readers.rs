@@ -16,7 +16,7 @@ pub struct NamePattern {
     pub matches: fn(&str) -> bool,
 }
 
-fn fault(pointer: &str, reason: String) -> JsonReadError {
+pub(crate) fn fault(pointer: &str, reason: String) -> JsonReadError {
     JsonReadError {
         pointer: pointer.to_owned(),
         reason,

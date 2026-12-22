@@ -27,13 +27,10 @@ src/member_readers.rs#status_at	packages/tools/http-suite/src/json-reader.ts#sta
 -	packages/tools/http-suite/src/suite-case.ts#readBodyCoding	skip: a case step, read by the server suite, not part of the shared header
 -	packages/tools/http-suite/src/suite-case.ts#readSignature	skip: a case step, read by the server suite, not part of the shared header
 -	packages/tools/http-suite/src/suite-case.ts#ageSecondsAt	skip: a case step, read by the server suite, not part of the shared header
--	packages/tools/http-suite/src/suite-case.ts#readHeaders	skip: a case step, read by the server suite, not part of the shared header
 -	packages/tools/http-suite/src/suite-case.ts#readExpectation	skip: a case step, read by the server suite, not part of the shared header
 -	packages/tools/http-suite/src/suite-case.ts#readLogLinesExpectation	skip: a case step, read by the server suite, not part of the shared header
 -	packages/tools/http-suite/src/suite-case.ts#readTexts	skip: a case step, read by the server suite, not part of the shared header
 -	packages/tools/http-suite/src/suite-case.ts#readAbsentPointers	skip: a case step, read by the server suite, not part of the shared header
--	packages/tools/http-suite/src/suite-case.ts#readHeaderExpectations	skip: a case step, read by the server suite, not part of the shared header
--	packages/tools/http-suite/src/suite-case.ts#readHeaderExpectation	skip: a case step, read by the server suite, not part of the shared header
 -	packages/tools/http-suite/src/suite-case.ts#readBootCase	skip: a boot rule of the server suite, not part of the shared header
 -	packages/tools/http-suite/src/suite-case.ts#readBootExpectation	skip: a boot rule of the server suite, not part of the shared header
 -	packages/tools/http-suite/src/suite-case.ts#SuiteCaseError.constructor	skip: the `HarnessError::Case` variant
@@ -112,3 +109,14 @@ src/pack_profile.rs#rename_request	packages/tools/http-suite/src/pack-profile.ts
 -	packages/tools/http-suite/src/pack-profile.ts#adaptStep	skip: server suite only, adapts what a server answers; test-server ports it
 -	packages/tools/http-suite/src/pack-profile.ts#renameLimitPointer	skip: server suite only, adapts what a server answers; test-server ports it
 -	packages/tools/http-suite/src/pack-profile.ts#replaceMedia	skip: server suite only, adapts what a server answers; test-server ports it
+src/header_check.rs#header_map_at	packages/tools/http-suite/src/suite-case.ts#readHeaders
+src/header_check.rs#header_checks_at	packages/tools/http-suite/src/suite-case.ts#readHeaderExpectations
+src/header_check.rs#read	packages/tools/http-suite/src/suite-case.ts#readHeaderExpectation
+src/header_check.rs#failures	packages/tools/http-suite/src/response-check.ts#checkHeader
+-	packages/tools/http-suite/src/response-check.ts#checkResponse	skip: server suite only, checks what a server answers; test-server ports it
+-	packages/tools/http-suite/src/response-check.ts#checkAbsent	skip: server suite only, checks what a server answers; test-server ports it
+-	packages/tools/http-suite/src/response-check.ts#checkBody	skip: server suite only, checks what a server answers; test-server ports it
+-	packages/tools/http-suite/src/response-check.ts#subsetMismatches	skip: server suite only, checks what a server answers; test-server ports it
+-	packages/tools/http-suite/src/response-check.ts#mismatch	skip: server suite only, checks what a server answers; test-server ports it
+-	packages/tools/http-suite/src/response-check.ts#isJsonObject	skip: server suite only, checks what a server answers; test-server ports it
+-	packages/tools/http-suite/src/response-check.ts#readPointer	skip: server suite only, checks what a server answers; test-server ports it
