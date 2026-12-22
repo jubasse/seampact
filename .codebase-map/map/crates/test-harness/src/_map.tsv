@@ -85,6 +85,7 @@ sym	crates/test-harness/src/lib.rs	readable_template	module	private
 sym	crates/test-harness/src/lib.rs	scoped_check	module	private		
 sym	crates/test-harness/src/lib.rs	strict_equality	module	private		
 sym	crates/test-harness/src/lib.rs	suite_profile	module	private		
+sym	crates/test-harness/src/lib.rs	suite_report	module	private		
 sym	crates/test-harness/src/lib.rs	target_variant	module	private		
 sym	crates/test-harness/src/lib.rs	template_inversion	module	private		
 sym	crates/test-harness/src/lib.rs	template_rendering	module	private		
@@ -137,12 +138,39 @@ sym	crates/test-harness/src/readable_template.rs	text_mentions_slot	function	pri
 sym	crates/test-harness/src/readable_template.rs	writes_slot_alone	function	private	2	
 file	crates/test-harness/src/scoped_check.rs	A checklist id that a case or a whole profile proves.
 sym	crates/test-harness/src/scoped_check.rs	ScopedCheck	struct	pub		A checklist id, proved for every target or only for the targets it names.
+sym	crates/test-harness/src/scoped_check.rs	ScopedCheck.counts_for	method	pub		Whether a report of `report_target` counts the id, a target variant counting as its target.
 file	crates/test-harness/src/strict_equality.rs	JSON equality as `isDeepStrictEqual` reads it.
 sym	crates/test-harness/src/strict_equality.rs	is_deep_strict_equal	function	pub(crate)		Members compare in any order; `-0` is not `0`, unlike `JsonValue`'s own equality.
 file	crates/test-harness/src/suite_profile.rs	The profile of a suite run.
 sym	crates/test-harness/src/suite_profile.rs	SuiteProfile	enum	pub		How the suite reads responses and which cases apply (ADR 0015 "Suite profiles").
 sym	crates/test-harness/src/suite_profile.rs	SuiteProfile.fmt	method	public	3	
 sym	crates/test-harness/src/suite_profile.rs	SuiteProfile.parse	method	pub		The profile a text names, `None` when it names none.
+file	crates/test-harness/src/suite_report.rs	The report of one suite run: every case with its outcome, and the outcome of every checklist id the cases prove, which the checklist scri...
+sym	crates/test-harness/src/suite_report.rs	BOOT_PROFILE_CHECKS	constant	private		
+sym	crates/test-harness/src/suite_report.rs	CaseOutcome	enum	pub		Whether a case passed, failed or was not sent.
+sym	crates/test-harness/src/suite_report.rs	CaseOutcome.as_str	method	pub		The text the report writes.
+sym	crates/test-harness/src/suite_report.rs	CaseResult	struct	pub		One case of a run.
+sym	crates/test-harness/src/suite_report.rs	CaseResult.failures	method	pub	5	Each mismatch of a failed case.
+sym	crates/test-harness/src/suite_report.rs	CaseResult.id	method	pub	8	The case id.
+sym	crates/test-harness/src/suite_report.rs	CaseResult.outcome	method	pub	2	Whether the case passed, failed or was refused.
+sym	crates/test-harness/src/suite_report.rs	CaseResult.ran	method	pub	2	The result of a case that ran: failed when a step left a failure, each prefixed with the step it was found in.
+sym	crates/test-harness/src/suite_report.rs	CaseResult.refused	method	pub	3	The result of a case the run did not send.
+sym	crates/test-harness/src/suite_report.rs	CaseResult.to_json	method	private		
+sym	crates/test-harness/src/suite_report.rs	DEFAULT_PROFILE_CHECKS	constant	private		
+sym	crates/test-harness/src/suite_report.rs	HAND_WRITTEN_PROFILE_CHECKS	constant	private		
+sym	crates/test-harness/src/suite_report.rs	ProfileCheck	typedef	private		A checklist id a whole profile proves rather than one case, with the targets it is proved for; no target is every target.
+sym	crates/test-harness/src/suite_report.rs	SUITE_REPORT_FORMAT	constant	private		The format id the checklist script reads.
+sym	crates/test-harness/src/suite_report.rs	SuiteReport	struct	pub		The report of a run of one server target in one profile.
+sym	crates/test-harness/src/suite_report.rs	SuiteReport.cases	method	pub	7	The cases, in run order.
+sym	crates/test-harness/src/suite_report.rs	SuiteReport.check_results	method	private	2	A checklist id fails when one of its cases fails, passes when all pass, and is refused otherwise.
+sym	crates/test-harness/src/suite_report.rs	SuiteReport.count	method	pub		How many cases have `outcome`.
+sym	crates/test-harness/src/suite_report.rs	SuiteReport.new	method	pub	3	The report of the `cases` run against `target`.
+sym	crates/test-harness/src/suite_report.rs	SuiteReport.profile_checks	method	private	2	The ids the profile as a whole proves for the target.
+sym	crates/test-harness/src/suite_report.rs	SuiteReport.to_json	method	pub	2	The report as JSON, with the members and order the checklist script reads.
+sym	crates/test-harness/src/suite_report.rs	SuiteReport.write	method	pub		Writes the report to `file`, creating its directories.
+sym	crates/test-harness/src/suite_report.rs	check_result	function	private	2	
+sym	crates/test-harness/src/suite_report.rs	str	variable	private	2	A checklist id a whole profile proves rather than one case, with the targets it is proved for; no target is every target.
+sym	crates/test-harness/src/suite_report.rs	texts	function	private	3	
 file	crates/test-harness/src/target_variant.rs	The consumers that run a server target in another framework major or module format.
 sym	crates/test-harness/src/target_variant.rs	TARGET_VARIANTS	constant	private		Each report target variant, and the server target it runs.
 sym	crates/test-harness/src/target_variant.rs	base_target_of	function	pub		The server target a report target names: a variant mapped to its target, else the name.

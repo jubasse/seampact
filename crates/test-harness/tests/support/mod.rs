@@ -3,6 +3,7 @@
     clippy::unwrap_used,
     reason = "a helper fails the test as the test would"
 )]
+#![allow(dead_code, reason = "not every test binary uses every helper")]
 
 use std::fs;
 
@@ -46,7 +47,6 @@ impl PackContracts {
     }
 
     /// The reference's contracts: the `bare` format and the shared cursor paging style.
-    #[allow(dead_code, reason = "not every test binary uses every helper")]
     pub fn reference() -> Self {
         Self {
             api: contract("fixtures/golden/reference/tasks.ir.json"),

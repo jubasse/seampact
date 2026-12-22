@@ -96,6 +96,14 @@ pub enum HarnessError {
         /// What the format cannot carry.
         reason: String,
     },
+    /// A report that cannot be written.
+    #[error("cannot write the report to {path}: {source}")]
+    ReportNotWritten {
+        /// The report file.
+        path: Utf8PathBuf,
+        /// What the system refused.
+        source: std::io::Error,
+    },
     /// The system gave no random bytes.
     #[error("no random bytes for a uuid: {0}")]
     NoRandomness(getrandom::Error),

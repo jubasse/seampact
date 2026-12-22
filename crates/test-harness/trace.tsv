@@ -86,3 +86,9 @@ src/readable_template.rs#text_mentions_slot	packages/tools/http-suite/src/format
 src/operation_match.rs#operation_answering	packages/tools/http-suite/src/operation-match.ts#operationAnswering
 src/operation_match.rs#operation_answering	packages/tools/http-suite/src/operation-match.ts#pathWithoutQuery
 src/operation_match.rs#path_fits	packages/tools/http-suite/src/operation-match.ts#pathFits
+src/suite_report.rs#new	packages/tools/http-suite/src/suite-report.ts#suiteReportOf
+src/suite_report.rs#write	packages/tools/http-suite/src/suite-report.ts#writeSuiteReport
+src/suite_report.rs#count	packages/tools/http-suite/src/suite-report.ts#countOutcome
+src/suite_report.rs#check_results	packages/tools/http-suite/src/suite-report.ts#checkResultsOf
+src/suite_report.rs#check_result	packages/tools/http-suite/src/suite-report.ts#checkOutcomeOf
+src/scoped_check.rs#counts_for	packages/tools/http-suite/src/scoped-check.ts#checkIdsForTarget
