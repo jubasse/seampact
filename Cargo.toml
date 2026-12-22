@@ -82,6 +82,7 @@ seampact-target-testing = { path = "crates/target-testing", version = "=2.0.0-al
 seampact-templates = { path = "crates/templates", version = "=2.0.0-alpha.1" }
 seampact-test-client = { path = "crates/test-client", version = "=2.0.0-alpha.1" }
 seampact-test-harness = { path = "crates/test-harness", version = "=2.0.0-alpha.1" }
+seampact-test-server = { path = "crates/test-server", version = "=2.0.0-alpha.1" }
 seampact-validate = { path = "crates/validate", version = "=2.0.0-alpha.1" }
 seampact-writer = { path = "crates/writer", version = "=2.0.0-alpha.1" }
 # Parse surface and ordered maps; the number features follow the IR types design note, section 3.
@@ -105,6 +106,7 @@ unicode-normalization = "0.1.26"
 annotate-snippets = "0.12.18"
 flate2 = "1.1.11"
 sha2 = "0.11.1"
+hmac = "0.13.0"
 # The formatter of generated TypeScript and JavaScript, seampact-format only: one git rev (tag oxfmt_v0.78.0), each
 # with its version so cargo-deny reads no wildcard. The pin moves only in a lead PR that reruns the oracle.
 oxc_formatter = { git = "https://github.com/oxc-project/oxc", rev = "7d8e1f49", version = "0.78.0" }

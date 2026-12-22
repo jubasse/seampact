@@ -1,0 +1,102 @@
+src/case_step.rs#read	packages/tools/http-suite/src/suite-case.ts#isScriptStep
+src/server_case.rs#read	packages/tools/http-suite/src/suite-case.ts#readHookCalls
+src/case_step.rs#read	packages/tools/http-suite/src/suite-case.ts#readStep
+src/case_step.rs#read	packages/tools/http-suite/src/suite-case.ts#readScriptStep
+src/capture.rs#read_captures	packages/tools/http-suite/src/suite-case.ts#readCaptures
+src/capture.rs#read_source	packages/tools/http-suite/src/suite-case.ts#readCaptureSource
+src/capture.rs#read_header_pattern	packages/tools/http-suite/src/suite-case.ts#capturingGroupCount
+src/step_request.rs#read	packages/tools/http-suite/src/suite-case.ts#readRequest
+src/step_request.rs#count_at	packages/tools/http-suite/src/suite-case.ts#cutBytesAt
+src/step_request.rs#count_at	packages/tools/http-suite/src/suite-case.ts#memberCountAt
+src/step_request.rs#read_compression	packages/tools/http-suite/src/suite-case.ts#readBodyCoding
+src/request_signature.rs#read	packages/tools/http-suite/src/suite-case.ts#readSignature
+src/request_signature.rs#read	packages/tools/http-suite/src/suite-case.ts#ageSecondsAt
+-	packages/tools/http-suite/src/suite-case.ts#readHeaders	merged: ../test-harness/src/header_check.rs#header_map_at
+src/step_expectation.rs#read	packages/tools/http-suite/src/suite-case.ts#readExpectation
+src/step_expectation.rs#read	packages/tools/http-suite/src/suite-case.ts#readLogLinesExpectation
+src/step_expectation.rs#read_texts	packages/tools/http-suite/src/suite-case.ts#readTexts
+src/step_expectation.rs#read_absent_pointers	packages/tools/http-suite/src/suite-case.ts#readAbsentPointers
+-	packages/tools/http-suite/src/suite-case.ts#readHeaderExpectations	merged: ../test-harness/src/header_check.rs#header_checks_at
+-	packages/tools/http-suite/src/suite-case.ts#readHeaderExpectation	merged: ../test-harness/src/header_check.rs#read
+src/server_case.rs#read_boot	packages/tools/http-suite/src/suite-case.ts#readBootCase
+src/boot_expectation.rs#read	packages/tools/http-suite/src/suite-case.ts#readBootExpectation
+src/sample_app_script.rs#read	packages/tools/http-suite/src/sample-app-script.ts#readSampleAppScript
+src/sample_app_script.rs#check_hook_failures	packages/tools/http-suite/src/sample-app-script.ts#readHookFailures
+src/sample_app_script.rs#check_decision	packages/tools/http-suite/src/sample-app-script.ts#readDecision
+src/sample_app_script.rs#check_decision	packages/tools/http-suite/src/sample-app-script.ts#readPurpose
+src/sample_app_script.rs#check_scopes	packages/tools/http-suite/src/sample-app-script.ts#readScopes
+src/sample_app_script.rs#check_denial	packages/tools/http-suite/src/sample-app-script.ts#readDenial
+src/sample_app_script.rs#check_answers	packages/tools/http-suite/src/sample-app-script.ts#readAnswers
+src/sample_app_script.rs#check_answer	packages/tools/http-suite/src/sample-app-script.ts#readAnswer
+-	packages/tools/http-suite/src/sample-app-script.ts#parseSampleAppScript	skip: the sample app reads its own script, the runner reads it inside a case
+-	packages/tools/http-suite/src/sample-app-script.ts#SampleAppScriptError.constructor	skip: the `HarnessError::Case` variant, at the pointer in the case
+-	packages/tools/http-suite/src/sample-app-script.ts#authenticateHookName	skip: the name a sample app double records under, not used by the runner
+-	packages/tools/http-suite/src/sample-app-script.ts#decideHookName	skip: the name a sample app double records under, not used by the runner
+-	packages/tools/http-suite/src/sample-app-script.ts#resolveScopeHookName	skip: the name a sample app double records under, not used by the runner
+-	packages/tools/http-suite/src/sample-app-script.ts#overriddenDecideHookName	skip: the name a sample app double records under, not used by the runner
+-	packages/tools/http-suite/src/sample-app-script.ts#inputRuleHookName	skip: the name a sample app double records under, not used by the runner
+-	packages/tools/http-suite/src/sample-app-script.ts#operationKey	skip: the name a sample app double records under, not used by the runner
+src/recorded_hook_call.rs#read	packages/tools/http-suite/src/recorded-hook-call.ts#readRecordedHookCall
+src/recorded_hook_call.rs#read	packages/tools/http-suite/src/recorded-hook-call.ts#readRecordedBucket
+src/recorded_hook_call.rs#read	packages/tools/http-suite/src/recorded-hook-call.ts#integerAt
+src/boot_expectation.rs#parse	packages/tools/http-suite/src/boot-variant.ts#isBootVariant
+-	packages/tools/http-suite/src/boot-variant.ts#bootVariantOf	skip: read by a sample app boot process, not by the runner
+-	packages/tools/http-suite/src/suite-case.ts#parseSuiteCase	merged: ../test-harness/src/case_header.rs#read
+-	packages/tools/http-suite/src/suite-case.ts#runsInProfile	merged: ../test-harness/src/case_header.rs#runs_in_profile
+-	packages/tools/http-suite/src/suite-case.ts#outsideTargetsReason	merged: ../test-harness/src/case_header.rs#outside_targets_reason
+-	packages/tools/http-suite/src/suite-case.ts#readCaseTargets	merged: ../test-harness/src/case_header.rs#read_names
+-	packages/tools/http-suite/src/suite-case.ts#readApis	merged: ../test-harness/src/case_header.rs#read_names
+-	packages/tools/http-suite/src/suite-case.ts#readCheck	merged: ../test-harness/src/case_header.rs#read_check
+-	packages/tools/http-suite/src/suite-case.ts#readProfiles	merged: ../test-harness/src/case_header.rs#read_profiles
+-	packages/tools/http-suite/src/suite-case.ts#SuiteCaseError.constructor	skip: the `HarnessError::Case` variant
+-	packages/tools/http-suite/src/suite-case.ts#isSuiteProfile	skip: `SuiteProfile::parse` checks and reads at once, in the harness
+src/response_check.rs#check_response	packages/tools/http-suite/src/response-check.ts#checkResponse
+src/response_check.rs#check_absent	packages/tools/http-suite/src/response-check.ts#checkAbsent
+-	packages/tools/http-suite/src/response-check.ts#checkHeader	merged: ../test-harness/src/header_check.rs#failures
+src/response_check.rs#check_body	packages/tools/http-suite/src/response-check.ts#checkBody
+src/response_check.rs#subset_mismatches	packages/tools/http-suite/src/response-check.ts#subsetMismatches
+src/response_check.rs#mismatch	packages/tools/http-suite/src/response-check.ts#mismatch
+-	packages/tools/http-suite/src/response-check.ts#readPointer	merged: ../json/src/pointer.rs#json_at_pointer
+-	packages/tools/http-suite/src/response-check.ts#isJsonObject	skip: a match on `JsonValue::Object`
+src/log_lines_check.rs#check_log_lines	packages/tools/http-suite/src/log-lines-check.ts#checkLogLines
+src/request_signature.rs#header_value	packages/tools/http-suite/src/request-signature.ts#signRequestBody
+src/runner.rs#run_suite	packages/tools/http-suite/src/suite-runner.ts#runSuite
+src/runner.rs#check_run	packages/tools/http-suite/src/suite-runner.ts#refuseForeignCases
+src/runner.rs#check_run	packages/tools/http-suite/src/suite-runner.ts#refuseMisplacedReader
+src/runner.rs#check_run	packages/tools/http-suite/src/suite-runner.ts#refuseUnknownRefusals
+src/suite_credentials.rs#variables	packages/tools/http-suite/src/suite-runner.ts#variablesOf
+src/case_run.rs#run	packages/tools/http-suite/src/suite-runner.ts#runCase
+src/case_run.rs#release_background	packages/tools/http-suite/src/suite-runner.ts#releaseBackgroundRuns
+src/case_run.rs#run_steps	packages/tools/http-suite/src/suite-runner.ts#failureOf
+src/case_run.rs#run_step	packages/tools/http-suite/src/suite-runner.ts#runStepAfterItsHookCall
+src/case_run.rs#hook_call_recorded	packages/tools/http-suite/src/suite-runner.ts#hookCallRecorded
+src/case_run.rs#check_hook_calls	packages/tools/http-suite/src/suite-runner.ts#checkHookCalls
+src/case_run.rs#run_step	packages/tools/http-suite/src/suite-runner.ts#runStep
+src/case_run.rs#run_step	packages/tools/http-suite/src/suite-runner.ts#logLineCountBefore
+src/case_run.rs#log_lines_failures	packages/tools/http-suite/src/suite-runner.ts#logLinesFailures
+src/case_run.rs#read_through_format	packages/tools/http-suite/src/suite-runner.ts#readThroughFormat
+src/capture.rs#value_in	packages/tools/http-suite/src/suite-runner.ts#capturedValue
+src/case_run.rs#filled_expectation	packages/tools/http-suite/src/suite-runner.ts#filledExpectation
+src/outgoing_request.rs#filled_path	packages/tools/http-suite/src/suite-runner.ts#filledPath
+src/http_target.rs#send	packages/tools/http-suite/src/suite-runner.ts#send
+src/http_target.rs#send	packages/tools/http-suite/src/suite-runner.ts#sendWithForgedHost
+src/http_target.rs#send	packages/tools/http-suite/src/suite-runner.ts#receivedHeaders
+src/outgoing_request.rs#outgoing_request	packages/tools/http-suite/src/suite-runner.ts#bodyOf
+src/outgoing_request.rs#compressed	packages/tools/http-suite/src/suite-runner.ts#compressedBody
+src/outgoing_request.rs#compressed	packages/tools/http-suite/src/suite-runner.ts#splitIntoMembers
+src/outgoing_request.rs#query_of	packages/tools/http-suite/src/suite-runner.ts#queryOf
+src/received_response.rs#new	packages/tools/http-suite/src/suite-runner.ts#parseJson
+src/http_target.rs#new	packages/tools/http-suite/src/suite-runner.ts#timeoutSignal
+-	packages/tools/http-suite/src/suite-runner.ts#refusedResult	merged: ../test-harness/src/suite_report.rs#refused
+-	packages/tools/http-suite/src/suite-runner.ts#caseHeader	merged: ../test-harness/src/suite_report.rs#ran
+src/control_routes.rs#load_script	packages/tools/http-suite/src/control-routes.ts#loadScript
+src/control_routes.rs#hook_calls	packages/tools/http-suite/src/control-routes.ts#readHookCalls
+src/control_routes.rs#log_lines	packages/tools/http-suite/src/control-routes.ts#readLogLines
+src/control_routes.rs#read_control_route	packages/tools/http-suite/src/control-routes.ts#readControlRoute
+-	packages/tools/http-suite/src/control-routes.ts#isRecord	skip: a match on `JsonValue::Object`
+src/suite_credentials.rs#variables	packages/tools/http-suite/src/input-rules-case.ts#inputRulePointerVariables
+-	packages/tools/http-suite/src/input-rules-case.ts#inputRulesNotYetRefusal	skip: a consumer's refusal entry, passed to the run by the consumer
+src/report_file.rs#report_file_of	packages/tools/http-suite/src/profile-run.ts#reportFileOf
+-	packages/tools/http-suite/src/profile-run.ts#refusalsOf	skip: a consumer keeps only the refusals its run holds, the runner refuses the others
+-	packages/tools/http-suite/src/profile-run.ts#caseProblems	skip: a consumer's vitest registration reads the report
+-	packages/tools/http-suite/src/profile-run.ts#testEachCase	skip: a consumer's vitest registration reads the report
