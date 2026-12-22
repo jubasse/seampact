@@ -1,0 +1,66 @@
+{
+  "id": "batch-table",
+  "title": "A batch read posts its ids and reads a table",
+  "checks": ["CHK-035"],
+  "profiles": ["default"],
+  "steps": [
+    {
+      "call": {
+        "api": "tasks",
+        "operation": "getTasksBatch",
+        "clientHeaders": {
+          "authorization": "Bearer {{userToken}}"
+        },
+        "input": {
+          "path": {
+            "channelId": "10000000-0000-4000-8000-000000000001"
+          },
+          "body": {
+            "ids": ["20000000-0000-4000-8000-000000000001"]
+          }
+        }
+      },
+      "request": {
+        "method": "POST",
+        "path": "/v1/channels/10000000-0000-4000-8000-000000000001/tasks/batch",
+        "headers": {
+          "content-type": {
+            "equals": "application/json"
+          },
+          "idempotency-key": {
+            "absent": true
+          }
+        },
+        "body": {
+          "ids": ["20000000-0000-4000-8000-000000000001"]
+        }
+      },
+      "response": {
+        "status": 200,
+        "shape": "table",
+        "body": {
+          "20000000-0000-4000-8000-000000000001": {
+            "taskId": "20000000-0000-4000-8000-000000000001",
+            "title": "First",
+            "state": "open",
+            "version": 1,
+            "createdAt": "2026-12-01T09:00:00Z"
+          }
+        }
+      },
+      "outcome": {
+        "kind": "ok",
+        "status": 200,
+        "body": {
+          "20000000-0000-4000-8000-000000000001": {
+            "taskId": "20000000-0000-4000-8000-000000000001",
+            "title": "First",
+            "state": "open",
+            "version": 1,
+            "createdAt": "2026-12-01T09:00:00Z"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "id": "absent-optionals-and-booleans",
+  "title": "Absent optional members stay out and a false boolean is sent",
+  "checks": [],
+  "profiles": ["default"],
+  "steps": [
+    {
+      "call": {
+        "api": "tasks",
+        "operation": "listTasks",
+        "clientHeaders": {
+          "authorization": "Bearer {{userToken}}"
+        },
+        "input": {
+          "path": {
+            "channelId": "10000000-0000-4000-8000-000000000001"
+          }
+        }
+      },
+      "request": {
+        "method": "GET",
+        "path": "/v1/channels/10000000-0000-4000-8000-000000000001/tasks"
+      },
+      "response": {
+        "status": 200,
+        "shape": "page",
+        "body": {
+          "items": []
+        }
+      },
+      "outcome": {
+        "kind": "ok",
+        "status": 200,
+        "body": {
+          "items": []
+        }
+      }
+    },
+    {
+      "call": {
+        "api": "tasks",
+        "operation": "updatePreferences",
+        "clientHeaders": {
+          "authorization": "Bearer {{userToken}}"
+        },
+        "input": {
+          "body": {
+            "digest": false
+          }
+        }
+      },
+      "request": {
+        "method": "PATCH",
+        "path": "/v1/me/preferences",
+        "headers": {
+          "content-type": {
+            "equals": "application/json"
+          }
+        },
+        "body": {
+          "digest": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "shape": "item",
+        "body": {
+          "locale": "en",
+          "digest": false
+        }
+      },
+      "outcome": {
+        "kind": "ok",
+        "status": 200,
+        "body": {
+          "locale": "en",
+          "digest": false
+        },
+        "replayed": false
+      }
+    },
+    {
+      "call": {
+        "api": "tasks",
+        "operation": "updatePreferences",
+        "clientHeaders": {
+          "authorization": "Bearer {{userToken}}"
+        },
+        "input": {
+          "body": {
+            "locale": "fr"
+          }
+        }
+      },
+      "request": {
+        "method": "PATCH",
+        "path": "/v1/me/preferences",
+        "headers": {
+          "content-type": {
+            "equals": "application/json"
+          }
+        },
+        "body": {
+          "locale": "fr"
+        }
+      },
+      "response": {
+        "status": 200,
+        "shape": "item",
+        "body": {
+          "locale": "fr"
+        }
+      },
+      "outcome": {
+        "kind": "ok",
+        "status": 200,
+        "body": {
+          "locale": "fr"
+        },
+        "replayed": false
+      }
+    }
+  ]
+}

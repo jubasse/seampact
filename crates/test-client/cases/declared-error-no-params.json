@@ -1,0 +1,39 @@
+{
+  "id": "declared-error-no-params",
+  "title": "A declared error without params has no params member",
+  "checks": ["CHK-044"],
+  "profiles": ["default"],
+  "steps": [
+    {
+      "call": {
+        "api": "tasks",
+        "operation": "getTask",
+        "clientHeaders": {
+          "authorization": "Bearer {{userToken}}"
+        },
+        "input": {
+          "path": {
+            "channelId": "10000000-0000-4000-8000-000000000001",
+            "taskId": "20000000-0000-4000-8000-000000000001"
+          }
+        }
+      },
+      "request": {
+        "method": "GET",
+        "path": "/v1/channels/10000000-0000-4000-8000-000000000001/tasks/20000000-0000-4000-8000-000000000001"
+      },
+      "response": {
+        "status": 404,
+        "shape": "error",
+        "body": {
+          "code": "api.not_found"
+        }
+      },
+      "outcome": {
+        "kind": "error",
+        "status": 404,
+        "code": "api.not_found"
+      }
+    }
+  ]
+}

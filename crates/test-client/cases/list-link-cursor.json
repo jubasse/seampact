@@ -1,0 +1,115 @@
+{
+  "id": "list-link-cursor",
+  "title": "A list encodes its query and reads the next cursor from the Link header",
+  "checks": ["CHK-030", "CHK-034", "CHK-106"],
+  "profiles": ["default"],
+  "steps": [
+    {
+      "call": {
+        "api": "tasks",
+        "operation": "listTasks",
+        "clientHeaders": {
+          "authorization": "Bearer {{userToken}}"
+        },
+        "input": {
+          "path": {
+            "channelId": "10000000-0000-4000-8000-000000000001"
+          },
+          "query": {
+            "state": ["open", "done"],
+            "sort": ["-createdAt", "createdAt"],
+            "limit": 1
+          }
+        }
+      },
+      "request": {
+        "method": "GET",
+        "path": "/v1/channels/10000000-0000-4000-8000-000000000001/tasks",
+        "query": {
+          "state": ["open", "done"],
+          "sort": "-createdAt,createdAt",
+          "limit": "1"
+        },
+        "headers": {
+          "authorization": {
+            "equals": "Bearer {{userToken}}"
+          },
+          "content-type": {
+            "absent": true
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "shape": "page",
+        "body": {
+          "next": "?cursor=page%202",
+          "items": [
+            {
+              "taskId": "20000000-0000-4000-8000-000000000001",
+              "title": "First",
+              "state": "open",
+              "version": 1,
+              "createdAt": "2026-12-01T09:00:00Z"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "kind": "ok",
+        "status": 200,
+        "body": {
+          "next": "?cursor=page%202",
+          "nextCursor": "page 2",
+          "items": [
+            {
+              "taskId": "20000000-0000-4000-8000-000000000001",
+              "title": "First",
+              "state": "open",
+              "version": 1,
+              "createdAt": "2026-12-01T09:00:00Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": {
+        "api": "tasks",
+        "operation": "listTasks",
+        "clientHeaders": {
+          "authorization": "Bearer {{userToken}}"
+        },
+        "input": {
+          "path": {
+            "channelId": "10000000-0000-4000-8000-000000000001"
+          },
+          "query": {
+            "cursor": "page 2"
+          }
+        }
+      },
+      "request": {
+        "method": "GET",
+        "path": "/v1/channels/10000000-0000-4000-8000-000000000001/tasks",
+        "query": {
+          "cursor": "page 2"
+        }
+      },
+      "response": {
+        "status": 200,
+        "shape": "page",
+        "body": {
+          "items": []
+        }
+      },
+      "outcome": {
+        "kind": "ok",
+        "status": 200,
+        "body": {
+          "items": []
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "id": "page-facts-in-body",
+  "title": "A changes feed reads its page facts from the body and reports a cursor too old",
+  "checks": ["CHK-032", "CHK-106"],
+  "profiles": ["default"],
+  "apis": ["tasksPaging"],
+  "steps": [
+    {
+      "call": {
+        "api": "tasksPaging",
+        "operation": "listChanges",
+        "clientHeaders": {
+          "authorization": "Bearer {{userToken}}"
+        },
+        "input": {
+          "query": {
+            "limit": 50
+          }
+        }
+      },
+      "request": {
+        "method": "GET",
+        "path": "/paging/v1/changes",
+        "query": {
+          "limit": "50"
+        }
+      },
+      "response": {
+        "status": 200,
+        "shape": "page",
+        "body": {
+          "items": [
+            {
+              "noteId": "40000000-0000-4000-8000-000000000001",
+              "text": "Changed"
+            }
+          ],
+          "nextSince": "change-2",
+          "complete": false,
+          "limit": 10
+        }
+      },
+      "outcome": {
+        "kind": "ok",
+        "status": 200,
+        "body": {
+          "items": [
+            {
+              "noteId": "40000000-0000-4000-8000-000000000001",
+              "text": "Changed"
+            }
+          ],
+          "nextSince": "change-2",
+          "complete": false,
+          "limit": 10
+        }
+      }
+    },
+    {
+      "call": {
+        "api": "tasksPaging",
+        "operation": "listChanges",
+        "clientHeaders": {
+          "authorization": "Bearer {{userToken}}"
+        },
+        "input": {
+          "query": {
+            "since": "expired"
+          }
+        }
+      },
+      "request": {
+        "method": "GET",
+        "path": "/paging/v1/changes",
+        "query": {
+          "since": "expired"
+        }
+      },
+      "response": {
+        "status": 410,
+        "shape": "error",
+        "body": {
+          "code": "api.cursor_too_old"
+        }
+      },
+      "outcome": {
+        "kind": "error",
+        "status": 410,
+        "code": "api.cursor_too_old"
+      }
+    }
+  ]
+}

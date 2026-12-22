@@ -1,0 +1,49 @@
+{
+  "id": "path-segment-encoding",
+  "title": "A path parameter with reserved characters stays one segment",
+  "checks": [],
+  "profiles": ["default"],
+  "steps": [
+    {
+      "call": {
+        "api": "tasks",
+        "operation": "getTask",
+        "clientHeaders": {
+          "authorization": "Bearer {{userToken}}"
+        },
+        "input": {
+          "path": {
+            "channelId": "10000000-0000-4000-8000-000000000001",
+            "taskId": "a/b c?#%"
+          }
+        }
+      },
+      "request": {
+        "method": "GET",
+        "path": "/v1/channels/10000000-0000-4000-8000-000000000001/tasks/a%2Fb%20c%3F%23%25"
+      },
+      "response": {
+        "status": 200,
+        "shape": "item",
+        "body": {
+          "taskId": "20000000-0000-4000-8000-000000000001",
+          "title": "First",
+          "state": "open",
+          "version": 1,
+          "createdAt": "2026-12-01T09:00:00Z"
+        }
+      },
+      "outcome": {
+        "kind": "ok",
+        "status": 200,
+        "body": {
+          "taskId": "20000000-0000-4000-8000-000000000001",
+          "title": "First",
+          "state": "open",
+          "version": 1,
+          "createdAt": "2026-12-01T09:00:00Z"
+        }
+      }
+    }
+  ]
+}

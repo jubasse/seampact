@@ -1,0 +1,68 @@
+{
+  "id": "undeclared-answer",
+  "title": "An undeclared status and an unknown code are unexpected answers",
+  "checks": [],
+  "profiles": ["default"],
+  "steps": [
+    {
+      "call": {
+        "api": "tasks",
+        "operation": "getTask",
+        "clientHeaders": {
+          "authorization": "Bearer {{userToken}}"
+        },
+        "input": {
+          "path": {
+            "channelId": "10000000-0000-4000-8000-000000000001",
+            "taskId": "20000000-0000-4000-8000-000000000001"
+          }
+        }
+      },
+      "request": {
+        "method": "GET",
+        "path": "/v1/channels/10000000-0000-4000-8000-000000000001/tasks/20000000-0000-4000-8000-000000000001"
+      },
+      "response": {
+        "status": 418,
+        "raw": {
+          "contentType": "text/plain",
+          "text": "short and stout"
+        }
+      },
+      "outcome": {
+        "kind": "unexpected",
+        "status": 418
+      }
+    },
+    {
+      "call": {
+        "api": "tasks",
+        "operation": "getTask",
+        "clientHeaders": {
+          "authorization": "Bearer {{userToken}}"
+        },
+        "input": {
+          "path": {
+            "channelId": "10000000-0000-4000-8000-000000000001",
+            "taskId": "20000000-0000-4000-8000-000000000001"
+          }
+        }
+      },
+      "request": {
+        "method": "GET",
+        "path": "/v1/channels/10000000-0000-4000-8000-000000000001/tasks/20000000-0000-4000-8000-000000000001"
+      },
+      "response": {
+        "status": 404,
+        "raw": {
+          "contentType": "application/problem+json",
+          "text": "{\"code\":\"task.vanished\",\"status\":404}"
+        }
+      },
+      "outcome": {
+        "kind": "unexpected",
+        "status": 404
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "query-encoding-date",
+  "title": "A date-time with an offset keeps its plus sign",
+  "checks": ["CHK-032", "CHK-034"],
+  "profiles": ["default"],
+  "apis": ["tasksPaging"],
+  "steps": [
+    {
+      "call": {
+        "api": "tasksPaging",
+        "operation": "listEvents",
+        "clientHeaders": {
+          "authorization": "Bearer {{userToken}}"
+        },
+        "input": {
+          "query": {
+            "since": "2026-12-01T10:00:00+02:00"
+          }
+        }
+      },
+      "request": {
+        "method": "GET",
+        "path": "/paging/v1/events",
+        "query": {
+          "since": "2026-12-01T10:00:00+02:00"
+        }
+      },
+      "response": {
+        "status": 200,
+        "shape": "page",
+        "body": {
+          "items": [],
+          "nextSince": "change-3",
+          "complete": true,
+          "limit": 10
+        }
+      },
+      "outcome": {
+        "kind": "ok",
+        "status": 200,
+        "body": {
+          "items": [],
+          "nextSince": "change-3",
+          "complete": true,
+          "limit": 10
+        }
+      }
+    }
+  ]
+}

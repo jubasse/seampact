@@ -1,0 +1,42 @@
+{
+  "id": "etag-not-modified",
+  "title": "A read with a known entity tag gets 304 as a success",
+  "checks": ["CHK-037"],
+  "profiles": ["default"],
+  "steps": [
+    {
+      "call": {
+        "api": "tasks",
+        "operation": "getPreferences",
+        "clientHeaders": {
+          "authorization": "Bearer {{userToken}}"
+        },
+        "input": {
+          "headers": {
+            "if-none-match": "\"v1\""
+          }
+        }
+      },
+      "request": {
+        "method": "GET",
+        "path": "/v1/me/preferences",
+        "headers": {
+          "if-none-match": {
+            "equals": "\"v1\""
+          }
+        }
+      },
+      "response": {
+        "status": 304,
+        "shape": "empty",
+        "headers": {
+          "etag": "\"v1\""
+        }
+      },
+      "outcome": {
+        "kind": "ok",
+        "status": 304
+      }
+    }
+  ]
+}

@@ -22,6 +22,11 @@ sym	crates/test-client/src/client_step.rs	ClientStep.read	method	pub(crate)
 sym	crates/test-client/src/client_step.rs	Exchange	enum	pub	2	What a step sends and receives.
 sym	crates/test-client/src/client_step.rs	Exchange.read	method	private	5	
 sym	crates/test-client/src/client_step.rs	STEP_MEMBERS	constant	private		
+file	crates/test-client/src/embedded_cases.rs	
+sym	crates/test-client/src/embedded_cases.rs	CASE_FILES	constant	private		Every case file of `cases/`, by id, so the binary runs them without the repository.
+sym	crates/test-client/src/embedded_cases.rs	case_file	macro	private		
+sym	crates/test-client/src/embedded_cases.rs	embedded_cases	function	pub		The cases the binary holds, in id order.
+sym	crates/test-client/src/embedded_cases.rs	read_embedded_case	function	private	2	
 file	crates/test-client/src/expected_outcome.rs	
 sym	crates/test-client/src/expected_outcome.rs	ExpectedOutcome	struct	pub		The outcome a step's call must report.
 sym	crates/test-client/src/expected_outcome.rs	ExpectedOutcome.read	method	pub(crate)		
@@ -54,6 +59,7 @@ file	crates/test-client/src/lib.rs	The client conformance suite of `seampact tes
 sym	crates/test-client/src/lib.rs	client_call	module	private		
 sym	crates/test-client/src/lib.rs	client_case	module	private		
 sym	crates/test-client/src/lib.rs	client_step	module	private		
+sym	crates/test-client/src/lib.rs	embedded_cases	module	private	2	
 sym	crates/test-client/src/lib.rs	expected_outcome	module	private		
 sym	crates/test-client/src/lib.rs	expected_request	module	private		
 sym	crates/test-client/src/lib.rs	header_check	module	private		

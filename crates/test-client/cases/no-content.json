@@ -1,0 +1,50 @@
+{
+  "id": "no-content",
+  "title": "A 204 has no body and a proof travels in the request body",
+  "checks": [],
+  "profiles": ["default"],
+  "steps": [
+    {
+      "call": {
+        "api": "tasks",
+        "operation": "purgeTask",
+        "clientHeaders": {
+          "authorization": "Bearer {{userToken}}"
+        },
+        "input": {
+          "path": {
+            "channelId": "10000000-0000-4000-8000-000000000001",
+            "taskId": "20000000-0000-4000-8000-000000000001"
+          },
+          "body": {
+            "reauthToken": "{{uuid:reauth}}"
+          }
+        }
+      },
+      "request": {
+        "method": "POST",
+        "path": "/v1/channels/10000000-0000-4000-8000-000000000001/tasks/20000000-0000-4000-8000-000000000001/purge",
+        "headers": {
+          "content-type": {
+            "equals": "application/json"
+          },
+          "idempotency-key": {
+            "pattern": "^[0-9a-f-]{36}$"
+          }
+        },
+        "body": {
+          "reauthToken": "{{uuid:reauth}}"
+        }
+      },
+      "response": {
+        "status": 204,
+        "shape": "empty"
+      },
+      "outcome": {
+        "kind": "ok",
+        "status": 204,
+        "replayed": false
+      }
+    }
+  ]
+}
