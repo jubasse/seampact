@@ -50,7 +50,7 @@ src/entry_generation.rs#generate_entries	packages/core/cli/src/commands/entry-ge
 src/document_emission.rs#emit_app_documents	packages/core/cli/src/commands/document-emission.ts#emitAppDocuments
 src/entry_generation.rs#build_links	packages/core/cli/src/commands/entry-generation.ts#buildLinks
 src/entry_generation.rs#generate_api	packages/core/cli/src/commands/entry-generation.ts#generateApi
-src/import_specifier_styles.rs#record_ask	packages/core/cli/src/commands/import-specifier-styles.ts#recordAsk
+src/import_specifier_styles.rs#by_style	packages/core/cli/src/commands/import-specifier-styles.ts#recordAsk
 src/link_set.rs#is_link_kind	packages/core/cli/src/commands/link-set.ts#isLinkKind
 src/write_plan.rs#document_directories	packages/core/cli/src/commands/write-plan.ts#documentDirectories
 src/write_plan.rs#commit_writes	packages/core/cli/src/commands/write-plan.ts#commitWrites
@@ -70,7 +70,7 @@ src/link_set.rs#relative_location	packages/core/cli/src/commands/link-set.ts#rel
 src/exclusive_base_paths.rs#shared_base_path_problem	packages/core/cli/src/commands/exclusive-base-paths.ts#sharedBasePathProblem
 src/link_set.rs#add_link	packages/core/cli/src/commands/link-set.ts#addLink
 -	packages/core/cli/src/commands/link-set.ts#addLinkByKind.validators	merged: src/link_set.rs#add_link
-src/import_specifier_styles.rs#mixed_styles_problem	packages/core/cli/src/commands/import-specifier-styles.ts#mixedStylesProblem
+src/import_specifier_styles.rs#shared_entry_problem	packages/core/cli/src/commands/import-specifier-styles.ts#mixedStylesProblem
 -	packages/core/cli/src/commands/link-set.ts#addLinkByKind.types	merged: src/link_set.rs#add_link
 -	packages/core/cli/src/commands/link-set.ts#addLinkByKind.client	merged: src/link_set.rs#add_link
 src/native_docs_document.rs#quoted	packages/core/cli/src/commands/native-docs-document.ts#quoted
