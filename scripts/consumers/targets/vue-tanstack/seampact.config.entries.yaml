@@ -29,3 +29,24 @@
       staleTime: contract
     link:
       client: client
+  # The client suite's query options for the two apis `queries` leaves out, each over the fetch client of its api
+  # in `fetch-client`, without the notes operations that client leaves out.
+  - id: client-suite-queries-paging
+    use: "@seampact/codegen-vue"
+    apis: [tasksPaging]
+    options:
+      query: tanstack
+    artefacts:
+      composables: false
+    link:
+      client: client-suite-paging
+  - id: client-suite-queries-responses
+    use: "@seampact/codegen-vue"
+    apis: [tasksResponses]
+    options:
+      query: tanstack
+    artefacts:
+      composables: false
+    link:
+      client: client-suite-responses
+    operations: { exclude: [getNote, saveNote, updateNote, legacyNote] }

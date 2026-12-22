@@ -1,4 +1,4 @@
-// `seampact test client` over the generated fetch client: the fake server of the binary checks what
+// `seampact test client` over the consumer's generated client: the fake server of the binary checks what
 // each call sends and receives, through `client-driver.mts`.
 import { execFile } from "node:child_process";
 import { readFile } from "node:fs/promises";
@@ -35,7 +35,7 @@ function reportedCases(report: unknown): ReportedCase[] {
 }
 
 test(
-  "the generated fetch client passes the client cases",
+  "the generated client passes the client cases",
   async () => {
     const binary = process.env[BINARY_VARIABLE];
 
