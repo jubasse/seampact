@@ -30,3 +30,24 @@
       useClientDirective: "off"
     link:
       client: client
+  # The client suite's query options for the two apis `queries` leaves out, each over the fetch client of its api
+  # in `fetch-client`, without the notes operations that client leaves out.
+  - id: client-suite-queries-paging
+    use: "@seampact/codegen-react"
+    apis: [tasksPaging]
+    options:
+      query: tanstack
+    artefacts:
+      hooks: false
+    link:
+      client: client-suite-paging
+  - id: client-suite-queries-responses
+    use: "@seampact/codegen-react"
+    apis: [tasksResponses]
+    options:
+      query: tanstack
+    artefacts:
+      hooks: false
+    link:
+      client: client-suite-responses
+    operations: { exclude: [getNote, saveNote, updateNote, legacyNote] }
