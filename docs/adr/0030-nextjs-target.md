@@ -89,7 +89,7 @@ There is no `fetch` to wrap. Each call opens its request slot with `servedInRequ
 
 Every relative import of the generated tree is extensionless: the target's own modules and the modules its links write for it (the zod validators, the types). The specifier comes from the one shared helper of codegen-core that writes `.js` today, with the specifier style chosen by the target. The runtime package is unaffected, since it ships JavaScript.
 
-From 2.0.0, one types or validators entry serves the Next.js server and its clients. Entries joined by links, directly or through others, generate in one specifier style: the one their targets state, `.js` when none does. A target that states no style has no preference, so a fetch client and front queries linked with a Next.js server are extensionless too, their own imports included. A group whose targets state two styles is refused by `link.importSpecifiers.mixed`, which names the entries that state each.
+From 2.0.0, one types or validators entry serves the Next.js server and its clients. Entries joined by links, directly or through others, generate in one specifier style: the one their targets state, `.js` when none does. A server that states no style counts as stating `.js`, the only specifiers a Node server loads as ES modules. A client or a provider that states none has no preference, so a fetch client and front queries linked with a Next.js server are extensionless too, their own imports included. A group whose targets state two styles, such as a Next.js server and a Hono server sharing one types entry, is refused by `link.importSpecifiers.mixed`, which names the entries of each style; each group then takes provider entries of its own.
 
 ### The boot check
 

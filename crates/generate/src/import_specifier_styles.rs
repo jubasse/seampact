@@ -3,25 +3,34 @@
 use std::collections::BTreeSet;
 
 use indexmap::IndexMap;
-use seampact_cli_config::{CliProblem, Problems, unlocated_problem};
-use seampact_target::ImportSpecifierStyle;
+use seampact_cli_config::{CliProblem, Problems, entry_where, located_problem, unlocated_problem};
+use seampact_target::{ImportSpecifierStyle, TargetRole};
 
 use crate::entry_links::links_of;
 use crate::planned_entry::PlannedEntry;
 use crate::stop::Stop;
 
-/// The entries of one link group that state each style.
-type StatedBy<'plan> = IndexMap<ImportSpecifierStyle, Vec<&'plan str>>;
+const MIXED_STYLES_CODE: &str = "link.importSpecifiers.mixed";
 
-/// The style each entry generates in: the one the targets of its link group state, `.js` when
-/// none of them states one.
+/// The order the styles are named in.
+const STYLES: [ImportSpecifierStyle; 2] = [
+    ImportSpecifierStyle::Js,
+    ImportSpecifierStyle::Extensionless,
+];
+
+/// The entry ids asking for each style that one asks for.
+type AskedBy<'plan> = Vec<(ImportSpecifierStyle, Vec<&'plan str>)>;
+
+/// The style each entry generates in: the one its link group asks for, `.js` when no entry of
+/// the group asks for one.
 ///
-/// A target that states no style has no preference. The order of `planned` changes neither the
-/// styles nor the problems.
+/// A server that states no style asks for `.js`; a client or a provider that states none has no
+/// preference. The order of `planned` changes neither the styles nor the problems.
 ///
 /// # Errors
 ///
-/// [`Stop::Refused`] with one problem per group whose targets state two styles.
+/// [`Stop::Refused`] for the groups that ask for two styles: one problem per entry imported in
+/// both, else one for the group.
 pub fn import_specifier_styles(
     planned: &[PlannedEntry],
 ) -> Result<IndexMap<String, ImportSpecifierStyle>, Stop> {
@@ -29,14 +38,15 @@ pub fn import_specifier_styles(
     let mut problems = Vec::new();
 
     for group in link_groups(planned) {
-        let stated = stated_by(&group, planned);
+        let members = members_of(&group, planned);
+        let asked = by_style(members.iter().filter_map(|each| ask_of(each)));
 
-        if stated.len() > 1 {
-            problems.push(mixed_styles_problem(&stated));
+        if asked.len() > 1 {
+            problems.extend(mixed_styles_problems(&members, &asked));
             continue;
         }
 
-        let style = stated.keys().next().copied().unwrap_or_default();
+        let style = asked.first().map(|(style, _)| *style).unwrap_or_default();
 
         styles.extend(group.into_iter().map(|id| (id.to_owned(), style)));
     }
@@ -73,49 +83,133 @@ fn link_groups(planned: &[PlannedEntry]) -> Vec<BTreeSet<&str>> {
     groups
 }
 
-fn stated_by<'plan>(group: &BTreeSet<&'plan str>, planned: &[PlannedEntry]) -> StatedBy<'plan> {
-    let mut stated = StatedBy::new();
+fn members_of<'plan>(
+    group: &BTreeSet<&str>,
+    planned: &'plan [PlannedEntry],
+) -> Vec<&'plan PlannedEntry> {
+    let mut members: Vec<&PlannedEntry> = planned
+        .iter()
+        .filter(|each| group.contains(each.settings.id.as_str()))
+        .collect();
 
-    for &id in group {
-        let own = planned
-            .iter()
-            .find(|each| each.settings.id == id)
-            .and_then(|each| each.target.metadata().import_specifiers);
+    members.sort_by(|left, right| left.settings.id.cmp(&right.settings.id));
 
-        if let Some(style) = own {
-            stated.entry(style).or_default().push(id);
-        }
-    }
-
-    stated
+    members
 }
 
-fn mixed_styles_problem(stated: &StatedBy<'_>) -> CliProblem {
-    let described: Vec<String> = stated
-        .iter()
-        .map(|(style, stating)| {
-            let ids: Vec<String> = stating.iter().map(|id| format!("'{id}'")).collect();
-            let verb = if ids.len() == 1 { "states" } else { "state" };
+/// The style `entry` asks its group for, with its id. A server that states none asks for `.js`,
+/// the only specifiers a Node ES module server loads.
+fn ask_of(entry: &PlannedEntry) -> Option<(ImportSpecifierStyle, &str)> {
+    let stated = entry.target.metadata().import_specifiers;
+    let asked = match entry.role {
+        TargetRole::Server => Some(stated.unwrap_or_default()),
+        TargetRole::Client | TargetRole::Provider => stated,
+    };
 
-            format!("{} {verb} '{}'", ids.join(", "), style.as_str())
+    asked.map(|style| (style, entry.settings.id.as_str()))
+}
+
+fn by_style<'plan>(
+    asks: impl Iterator<Item = (ImportSpecifierStyle, &'plan str)>,
+) -> AskedBy<'plan> {
+    let asks: Vec<_> = asks.collect();
+
+    STYLES
+        .into_iter()
+        .map(|style| {
+            let ids = asks.iter().filter(|(asked, _)| *asked == style);
+
+            (style, ids.map(|(_, id)| *id).collect::<Vec<_>>())
+        })
+        .filter(|(_, ids)| !ids.is_empty())
+        .collect()
+}
+
+/// The asks on the files of `entry_id`: its own, and one per link to it.
+fn asked_of_files<'plan>(entry_id: &str, members: &[&'plan PlannedEntry]) -> AskedBy<'plan> {
+    by_style(members.iter().flat_map(|&each| {
+        let own = usize::from(each.settings.id == entry_id);
+        let links = links_of(&each.settings)
+            .into_iter()
+            .filter(|(_, provider_id)| *provider_id == entry_id)
+            .count();
+
+        ask_of(each)
+            .into_iter()
+            .flat_map(move |ask| std::iter::repeat_n(ask, own + links))
+    }))
+}
+
+/// One problem per entry of the group whose files are asked for in two styles; when the two
+/// styles only meet through other entries, one for the group.
+fn mixed_styles_problems(
+    members: &[&PlannedEntry],
+    asked_of_group: &AskedBy<'_>,
+) -> Vec<CliProblem> {
+    let problems: Vec<CliProblem> = members
+        .iter()
+        .filter_map(|each| {
+            let id = each.settings.id.as_str();
+            let asked = asked_of_files(id, members);
+
+            (asked.len() > 1).then(|| shared_entry_problem(id, &asked))
         })
         .collect();
 
-    unlocated_problem(
-        "link.importSpecifiers.mixed",
+    if problems.is_empty() {
+        return vec![joined_entries_problem(asked_of_group)];
+    }
+
+    problems
+}
+
+fn shared_entry_problem(entry_id: &str, asked: &AskedBy<'_>) -> CliProblem {
+    located_problem(
+        MIXED_STYLES_CODE,
         format!(
-            "Linked entries generate in one import specifier style, and these state two: {}.",
-            described.join("; ")
+            "The entry '{entry_id}' is linked from entries that import its files differently: {}.",
+            described(asked)
         ),
-        "Link the entries of each style to providers of their own, each with its own 'out'.",
+        &format!(
+            "Give each group of entries its own '{entry_id}' entry, with its own 'out', and link each group to its own."
+        ),
+        entry_where(entry_id, None),
     )
+}
+
+fn joined_entries_problem(asked: &AskedBy<'_>) -> CliProblem {
+    unlocated_problem(
+        MIXED_STYLES_CODE,
+        format!(
+            "Entries joined by links import their files differently: {}.",
+            described(asked)
+        ),
+        "Give each group of entries its own linked entries, each with its own 'out', and link each group to its own.",
+    )
+}
+
+fn described(asked: &AskedBy<'_>) -> String {
+    let described: Vec<String> = asked
+        .iter()
+        .map(|(style, asking)| {
+            let ids: Vec<String> = asking.iter().map(|id| format!("'{id}'")).collect();
+
+            format!(
+                "{} import with '{}' specifiers",
+                ids.join(", "),
+                style.as_str()
+            )
+        })
+        .collect();
+
+    described.join("; ")
 }
 
 #[cfg(test)]
 mod tests {
     use camino::Utf8PathBuf;
     use seampact_cli_config::format_problem;
-    use seampact_gen_probe::{PROBE_CLIENT, PROBE_SERVER, Probe};
+    use seampact_gen_probe::{PROBE_PROVIDER, PROBE_SERVER, Probe};
     use seampact_target::{
         ArtefactSet, Generator, InstalledRuntimes, ResolvedLinkNeeds, TargetMetadata,
     };
@@ -123,10 +217,21 @@ mod tests {
 
     use super::*;
 
-    static STATES_JS: Probe = Probe::new(TargetMetadata {
-        import_specifiers: Some(ImportSpecifierStyle::Js),
+    static NEXT: Probe = Probe::new(TargetMetadata {
+        role: TargetRole::Server,
+        import_specifiers: Some(ImportSpecifierStyle::Extensionless),
         ..TargetMetadata::BASE
     });
+
+    static FETCH: Probe = Probe::new(TargetMetadata {
+        role: TargetRole::Client,
+        ..TargetMetadata::BASE
+    });
+
+    /// A server stating no style.
+    static HONO: &Probe = &PROBE_SERVER;
+
+    static TYPES: &Probe = &PROBE_PROVIDER;
 
     const EXTENSIONLESS: ImportSpecifierStyle = ImportSpecifierStyle::Extensionless;
     const JS: ImportSpecifierStyle = ImportSpecifierStyle::Js;
@@ -184,12 +289,16 @@ mod tests {
             .collect()
     }
 
+    fn mixed(problem: &str) -> String {
+        format!("link.importSpecifiers.mixed: {problem}")
+    }
+
     #[test]
-    fn a_target_stating_no_style_takes_the_one_of_the_entry_it_shares_types_with() {
+    fn a_client_stating_no_style_takes_the_one_of_the_next_server_it_shares_types_with() {
         let styles = styles_in_both_orders(vec![
-            entry("types", &PROBE_SERVER, &[]),
-            entry("next", &PROBE_CLIENT, &["types"]),
-            entry("fetch", &PROBE_SERVER, &["types"]),
+            entry("types", TYPES, &[]),
+            entry("next", &NEXT, &["types"]),
+            entry("fetch", &FETCH, &["types"]),
         ]);
 
         assert_eq!(
@@ -203,17 +312,60 @@ mod tests {
     }
 
     #[test]
+    fn a_server_stating_no_style_cannot_share_types_with_a_next_server() {
+        let styles = styles_in_both_orders(vec![
+            entry("types", TYPES, &[]),
+            entry("next", &NEXT, &["types"]),
+            entry("fetch", &FETCH, &["types"]),
+            entry("hono", HONO, &["types"]),
+        ]);
+
+        assert_eq!(
+            styles,
+            Err(vec![mixed(
+                "entry 'types': The entry 'types' is linked from entries that import its files \
+                 differently: 'hono' import with 'js' specifiers; 'next' import with \
+                 'extensionless' specifiers. Fix: Give each group of entries its own 'types' \
+                 entry, with its own 'out', and link each group to its own."
+            )])
+        );
+    }
+
+    #[test]
+    fn styles_meeting_only_through_a_client_are_refused_for_the_group() {
+        let styles = styles_in_both_orders(vec![
+            entry("types", TYPES, &[]),
+            entry("validators", TYPES, &[]),
+            entry("next", &NEXT, &["types"]),
+            entry("fetch", &FETCH, &["types", "validators"]),
+            entry("hono", HONO, &["validators"]),
+        ]);
+
+        assert_eq!(
+            styles,
+            Err(vec![mixed(
+                "Entries joined by links import their files differently: 'hono' import with 'js' \
+                 specifiers; 'next' import with 'extensionless' specifiers. Fix: Give each group \
+                 of entries its own linked entries, each with its own 'out', and link each group \
+                 to its own."
+            )])
+        );
+    }
+
+    #[test]
     fn a_stated_style_reaches_every_entry_of_a_chain_of_links() {
         let styles = styles_in_both_orders(vec![
-            entry("types", &PROBE_SERVER, &[]),
-            entry("client", &PROBE_SERVER, &["types"]),
-            entry("queries", &PROBE_CLIENT, &["client"]),
+            entry("types", TYPES, &[]),
+            entry("next", &NEXT, &["types"]),
+            entry("client", &FETCH, &["types"]),
+            entry("queries", &FETCH, &["client"]),
         ]);
 
         assert_eq!(
             styles,
             Ok(styled(&[
                 ("client", EXTENSIONLESS),
+                ("next", EXTENSIONLESS),
                 ("queries", EXTENSIONLESS),
                 ("types", EXTENSIONLESS),
             ]))
@@ -223,41 +375,26 @@ mod tests {
     #[test]
     fn each_group_of_linked_entries_has_its_own_style() {
         let styles = styles_in_both_orders(vec![
-            entry("web-types", &PROBE_SERVER, &[]),
-            entry("web", &PROBE_CLIENT, &["web-types"]),
-            entry("worker-types", &PROBE_SERVER, &[]),
-            entry("worker", &PROBE_SERVER, &["worker-types"]),
+            entry("web-types", TYPES, &[]),
+            entry("web", &NEXT, &["web-types"]),
+            entry("worker-types", TYPES, &[]),
+            entry("worker", HONO, &["worker-types"]),
+            entry("worker-client", &FETCH, &["worker-types"]),
+            entry("admin-types", TYPES, &[]),
+            entry("admin", &FETCH, &["admin-types"]),
         ]);
 
         assert_eq!(
             styles,
             Ok(styled(&[
+                ("admin", JS),
+                ("admin-types", JS),
                 ("web", EXTENSIONLESS),
                 ("web-types", EXTENSIONLESS),
                 ("worker", JS),
+                ("worker-client", JS),
                 ("worker-types", JS),
             ]))
-        );
-    }
-
-    #[test]
-    fn a_group_stating_two_styles_is_refused_naming_who_states_each() {
-        let styles = styles_in_both_orders(vec![
-            entry("types", &PROBE_SERVER, &[]),
-            entry("next", &PROBE_CLIENT, &["types"]),
-            entry("other-next", &PROBE_CLIENT, &["types"]),
-            entry("node", &STATES_JS, &["types"]),
-        ]);
-
-        assert_eq!(
-            styles,
-            Err(vec![
-                "link.importSpecifiers.mixed: Linked entries generate in one import specifier \
-                 style, and these state two: 'next', 'other-next' state 'extensionless'; 'node' \
-                 states 'js'. Fix: Link the entries of each style to providers of their own, each \
-                 with its own 'out'."
-                    .to_owned()
-            ])
         );
     }
 }
