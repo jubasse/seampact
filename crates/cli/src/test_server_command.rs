@@ -2,13 +2,20 @@
 
 use std::collections::BTreeMap;
 
-use camino::Utf8PathBuf;
-use seampact_cli_config::{CliIo, printable_field, unlocated_problem};
+use camino::{Utf8Path, Utf8PathBuf};
+use indexmap::IndexMap;
+use seampact_cli_config::{
+    AppChecksSettings, CliIo, CliProblem, LoadedAppConfig, ResolvedSource, WarningsSettings,
+    printable_field, unlocated_problem,
+};
 use seampact_diagnostics::InternalError;
+use seampact_generate::{LocalBundles, compile_sources};
+use seampact_ir::ContractIr;
+use seampact_json::JsonValue;
 use seampact_test_harness::{CaseOutcome, HarnessError, SuiteProfile, SuiteReport};
 use seampact_test_server::{
-    DEFAULT_REQUEST_TIMEOUT, ServerCase, ServerSuiteError, SuiteCredentials, SuiteRun,
-    report_file_of, run_suite, shipped_cases,
+    ContractPathReader, DEFAULT_REQUEST_TIMEOUT, PackSuite, ServerCase, ServerSuiteError,
+    SuiteCredentials, SuiteRun, report_file_of, run_suite, shipped_cases,
 };
 
 use crate::{CliError, EXIT_REFUSED, EXIT_SUCCESS, refuse};
@@ -16,6 +23,20 @@ use crate::{CliError, EXIT_REFUSED, EXIT_SUCCESS, refuse};
 /// The cases that run on a sample app started with a boot variant, with the variant.
 const VARIANT_APP_CASES: [(&str, &str); 1] =
     [("mount-mismatch-refused-at-first-request", "mount-mismatch")];
+
+/// The name of the contract source and of the config it would sit in, which the diagnostics of
+/// `--contract` print.
+const CONTRACT_SOURCE: &str = "contract";
+const CONTRACT_CONFIG_FILE: &str = "seampact.config.yaml";
+
+/// The contract a pack profile reads, compiled from a directory.
+#[derive(Debug)]
+pub(crate) struct PackContract {
+    /// The directory holding the workspace file.
+    pub(crate) directory: Utf8PathBuf,
+    /// The apis the app serves, in order; the first applies the pack. Never empty.
+    pub(crate) apis: Vec<String>,
+}
 
 /// What `test server` was asked.
 #[derive(Debug)]
@@ -30,24 +51,53 @@ pub(crate) struct TestServerOptions {
     pub(crate) apis: Option<Vec<String>>,
     /// The directory of the report files; `None` to write none.
     pub(crate) report_directory: Option<Utf8PathBuf>,
+    /// Given exactly when a profile is a pack's.
+    pub(crate) pack_contract: Option<PackContract>,
 }
 
-/// Runs each profile against the server and answers the exit code: refused when a case fails or
-/// a profile passes none.
+/// One profile ready to send: its cases, the ones it refuses and how it reads the answers.
+struct PreparedRun<'ir> {
+    profile: SuiteProfile,
+    cases: Vec<ServerCase>,
+    refusals: BTreeMap<String, String>,
+    reader: Option<ContractPathReader<'ir>>,
+}
+
+/// Runs each profile against the server and answers the exit code: refused when a case fails, a
+/// profile passes none or the contract of a pack profile cannot be read.
 ///
 /// # Errors
 ///
-/// [`CliError::Io`] when a report cannot be written, [`CliError::Internal`] for a bug in the
-/// embedded cases.
+/// [`CliError::Io`] when a report cannot be written or the contract cannot be read,
+/// [`CliError::Internal`] for a bug in the embedded cases.
 pub(crate) fn test_server_command(
     options: &TestServerOptions,
     io: &mut dyn CliIo,
 ) -> Result<i32, CliError> {
     let cases = shipped_cases().map_err(harness_error)?;
-    let mut exit_code = EXIT_SUCCESS;
+    let served_irs = match &options.pack_contract {
+        Some(pack_contract) => match served_irs(pack_contract, io)? {
+            Ok(irs) => irs,
+            Err(problems) => return Ok(refuse(io, &problems)),
+        },
+        None => Vec::new(),
+    };
+
+    // Every profile is prepared before any request, so a contract a pack cannot read sends none.
+    let mut prepared = Vec::with_capacity(options.profiles.len());
 
     for profile in &options.profiles {
-        let report = run_profile(options, profile, &cases)?;
+        match prepared_run(options, profile, &cases, &served_irs)? {
+            Ok(run) => prepared.push(run),
+            Err(problem) => return Ok(refuse(io, &[*problem])),
+        }
+    }
+
+    let mut exit_code = EXIT_SUCCESS;
+
+    for run in &prepared {
+        let profile = &run.profile;
+        let report = run_prepared(options, run)?;
 
         if let Some(directory) = &options.report_directory {
             report
@@ -76,29 +126,131 @@ pub(crate) fn test_server_command(
     Ok(exit_code)
 }
 
-fn run_profile(
+/// The IRs of the served apis, in `--apis` order, or the problems that refuse the contract.
+fn served_irs(
+    pack_contract: &PackContract,
+    io: &mut dyn CliIo,
+) -> Result<Result<Vec<ContractIr>, Vec<CliProblem>>, CliError> {
+    let config = contract_config(&pack_contract.directory, io.cwd());
+    let names = [CONTRACT_SOURCE.to_owned()];
+    let compiled = compile_sources(&config, &names, &LocalBundles::new(), io)?;
+
+    if compiled.failed {
+        return Ok(Err(compiled.problems));
+    }
+
+    let mut irs = Vec::with_capacity(pack_contract.apis.len());
+
+    for api in &pack_contract.apis {
+        let Some(found) = compiled.apis.iter().find(|compiled| &compiled.api == api) else {
+            let known: Vec<&str> = compiled
+                .apis
+                .iter()
+                .map(|compiled| compiled.api.as_str())
+                .collect();
+
+            return Ok(Err(vec![unlocated_problem(
+                "test.contract.unknown-api",
+                format!("The contract of `--contract` has no api '{api}'."),
+                &format!("Name apis it has in `--apis`: {}.", known.join(", ")),
+            )]));
+        };
+
+        irs.push(found.ir.clone());
+    }
+
+    Ok(Ok(irs))
+}
+
+// The contract of `--contract` compiles as the one `path` source of a config in the working
+// directory would, so its packs resolve and its diagnostics print as with `check`.
+fn contract_config(directory: &Utf8Path, working_directory: &Utf8Path) -> LoadedAppConfig {
+    let source = ResolvedSource::Path {
+        directory: directory.to_owned(),
+    };
+
+    LoadedAppConfig {
+        file: working_directory.join(CONTRACT_CONFIG_FILE),
+        out_dir: working_directory.to_owned(),
+        allow_local: None,
+        sources: IndexMap::from([(CONTRACT_SOURCE.to_owned(), source)]),
+        entries: Vec::new(),
+        openapi: None,
+        checks: AppChecksSettings::default(),
+        diff: None,
+        warnings: WarningsSettings::default(),
+        root_file: None,
+        written: JsonValue::Null,
+    }
+}
+
+fn prepared_run<'ir>(
     options: &TestServerOptions,
     profile: &SuiteProfile,
     cases: &[ServerCase],
+    served_irs: &'ir [ContractIr],
+) -> Result<Result<PreparedRun<'ir>, Box<CliProblem>>, CliError> {
+    let SuiteProfile::Pack(name) = profile else {
+        let selected: Vec<ServerCase> = cases
+            .iter()
+            .filter(|case| case.header.runs_in_profile(profile))
+            .cloned()
+            .collect();
+
+        return Ok(Ok(PreparedRun {
+            profile: profile.clone(),
+            refusals: refusals_of(options, &selected),
+            cases: selected,
+            reader: None,
+        }));
+    };
+    let Some((api, services)) = served_irs.split_first() else {
+        return Err(InternalError::new(format!("the '{profile}' profile has no contract")).into());
+    };
+    let package_name = format!("@seampact/pack-{name}");
+    let services: Vec<&ContractIr> = services.iter().collect();
+
+    let suite = match PackSuite::try_new(api, &services, &package_name, cases) {
+        Ok(suite) => suite,
+        Err(error @ HarnessError::UnreadablePack { .. }) => {
+            return Ok(Err(Box::new(unlocated_problem(
+                "test.contract.pack",
+                format!("The '{profile}' profile cannot run: {error}."),
+                &format!(
+                    "Give `--contract` the contract that applies {package_name}, and name the api that applies it first in `--apis`."
+                ),
+            ))));
+        }
+        Err(error) => return Err(harness_error(error)),
+    };
+
+    let mut refusals = refusals_of(options, &suite.cases);
+    refusals.extend(suite.refusals);
+
+    Ok(Ok(PreparedRun {
+        profile: suite.profile,
+        cases: suite.cases,
+        refusals,
+        reader: Some(suite.reader),
+    }))
+}
+
+fn run_prepared(
+    options: &TestServerOptions,
+    prepared: &PreparedRun<'_>,
 ) -> Result<SuiteReport, CliError> {
-    let selected: Vec<ServerCase> = cases
-        .iter()
-        .filter(|case| case.header.runs_in_profile(profile))
-        .cloned()
-        .collect();
-    let refusals = refusals_of(options, &selected);
     let credentials = SuiteCredentials::reference();
     let run = SuiteRun {
         base_url: &options.base_url,
         target: &options.target,
-        profile,
+        profile: &prepared.profile,
         credentials: &credentials,
-        reader: None,
-        refusals: &refusals,
+        reader: prepared.reader.as_ref(),
+        refusals: &prepared.refusals,
         request_timeout: DEFAULT_REQUEST_TIMEOUT,
     };
 
-    run_suite(&run, &selected).map_err(suite_error)
+    run_suite(&run, &prepared.cases).map_err(suite_error)
 }
 
 // The cases this run cannot send, by id: those reaching an api the server does not serve, and
@@ -202,7 +354,7 @@ mod tests {
 
     use camino::Utf8PathBuf;
 
-    use crate::{EXIT_USAGE, ProcessIo, run_command};
+    use crate::{EXIT_REFUSED, EXIT_USAGE, ProcessIo, run_command};
 
     fn exit_code_of(line: &[&str]) -> i32 {
         let argv: Vec<OsString> = line.iter().map(OsString::from).collect();
@@ -266,6 +418,20 @@ mod tests {
             assert_eq!(exit_code_of(line), EXIT_USAGE, "line {line:?}");
         }
 
+        for extra in [
+            &["--contract", "contract"][..],
+            &["--profile", "pack:hal", "--apis", "tasks"],
+            &["--profile", "pack:hal", "--contract", "contract"],
+        ] {
+            let line: Vec<&str> = ["test", "server"]
+                .into_iter()
+                .chain(complete)
+                .chain(extra.iter().copied())
+                .collect();
+
+            assert_eq!(exit_code_of(&line), EXIT_USAGE, "options {extra:?}");
+        }
+
         for profile in ["pack:hal", "adapter:casl", "nothing"] {
             let line: Vec<&str> = ["test", "server"]
                 .into_iter()
@@ -274,6 +440,33 @@ mod tests {
                 .collect();
 
             assert_eq!(exit_code_of(&line), EXIT_USAGE, "profile {profile}");
+        }
+    }
+
+    #[test]
+    fn a_contract_the_pack_profile_cannot_read_is_refused_before_any_request() {
+        let contract = concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../fixtures/golden/pack-hal/contract"
+        );
+
+        for (profile, apis) in [("pack:laravel", "tasks"), ("pack:hal", "tasks,unknown")] {
+            let line = [
+                "test",
+                "server",
+                "--target",
+                "hono",
+                "--base-url",
+                "http://127.0.0.1:1",
+                "--contract",
+                contract,
+                "--profile",
+                profile,
+                "--apis",
+                apis,
+            ];
+
+            assert_eq!(exit_code_of(&line), EXIT_REFUSED, "{profile} {apis}");
         }
     }
 }

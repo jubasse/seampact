@@ -25,7 +25,7 @@ use crate::init_command::{EditorSchemasPolicy, InitOptions, InitWrite, init_comm
 use crate::init_starter::StarterContent;
 use crate::lint_command::lint_command;
 use crate::test_client_command::{TestClientOptions, test_client_command};
-use crate::test_server_command::{TestServerOptions, test_server_command};
+use crate::test_server_command::{PackContract, TestServerOptions, test_server_command};
 use crate::{
     CliError, EXIT_REFUSED, EXIT_SUCCESS, EXIT_USAGE, OptionKind, OptionSpec, ParsedArgs,
     Positionals, parse_command_args,
@@ -404,6 +404,7 @@ fn run_test_server(server_arguments: &[String], io: &mut dyn CliIo) -> Result<i3
             text_option("target"),
             text_option("base-url"),
             text_option("apis"),
+            text_option("contract"),
             text_option("report-dir"),
             OptionSpec {
                 name: "profile",
@@ -443,7 +444,11 @@ fn test_server_options(parsed: &ParsedArgs, io: &dyn CliIo) -> Result<TestServer
         .texts("profile")
         .iter()
         .map(|text| match SuiteProfile::parse(text) {
-            Some(profile @ (SuiteProfile::Default | SuiteProfile::HandWritten)) => Ok(profile),
+            Some(
+                profile @ (SuiteProfile::Default
+                | SuiteProfile::HandWritten
+                | SuiteProfile::Pack(_)),
+            ) => Ok(profile),
             Some(profile) => Err(format!("The `{profile}` profile is not available yet.")),
             None => Err(format!("`--profile` names no profile: '{text}'.")),
         })
@@ -453,17 +458,53 @@ fn test_server_options(parsed: &ParsedArgs, io: &dyn CliIo) -> Result<TestServer
         return Err("`test server` needs `--profile`.".to_owned());
     }
 
+    let apis: Option<Vec<String>> = parsed
+        .text("apis")
+        .map(|list| list.split(',').map(str::to_owned).collect());
+    let pack_contract = pack_contract_of(parsed, &profiles, apis.as_deref(), io)?;
+
     Ok(TestServerOptions {
         target: target.to_owned(),
         base_url: base_url.to_owned(),
         profiles,
-        apis: parsed
-            .text("apis")
-            .map(|list| list.split(',').map(str::to_owned).collect()),
+        apis,
+        pack_contract,
         report_directory: parsed
             .text("report-dir")
             .map(|path| node_path::resolve(io.cwd(), path)),
     })
+}
+
+/// The contract a pack profile reads, or the usage message refusing `--contract` and `--apis`.
+fn pack_contract_of(
+    parsed: &ParsedArgs,
+    profiles: &[SuiteProfile],
+    apis: Option<&[String]>,
+    io: &dyn CliIo,
+) -> Result<Option<PackContract>, String> {
+    let pack_profile = profiles
+        .iter()
+        .find(|profile| matches!(profile, SuiteProfile::Pack(_)));
+    let directory = parsed.text("contract").filter(|path| !path.is_empty());
+    let Some(profile) = pack_profile else {
+        return match parsed.text("contract") {
+            Some(_) => Err("`--contract` is read by a `pack:<name>` profile only.".to_owned()),
+            None => Ok(None),
+        };
+    };
+    let Some(directory) = directory else {
+        return Err(format!("The `{profile}` profile needs `--contract`."));
+    };
+    let Some(apis) = apis else {
+        return Err(format!(
+            "The `{profile}` profile needs `--apis`, the api that applies the pack first."
+        ));
+    };
+
+    Ok(Some(PackContract {
+        directory: node_path::resolve(io.cwd(), directory),
+        apis: apis.to_vec(),
+    }))
 }
 
 /// The options `generate` and `check` share: where the config is and the local bundles.
