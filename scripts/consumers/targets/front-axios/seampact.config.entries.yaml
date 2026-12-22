@@ -1,6 +1,15 @@
-  # The fetch client sent through the app's own axios instance, in its own directory beside `client`.
+  # The fetch client sent through the app's own axios instance, in its own directory beside `client`, for the two
+  # main apis and the paging api of the client suite.
   - id: axios-client
     use: "@seampact/codegen-axios"
-    apis: [tasks]
+    apis: [tasks, tasksService, tasksPaging]
     link:
       types: types
+  # The client suite's responses api, without the notes operations that declare an `ETag` response header, as in
+  # the fetch client of `fetch-client`.
+  - id: axios-client-responses
+    use: "@seampact/codegen-axios"
+    apis: [tasksResponses]
+    link:
+      types: types
+    operations: { exclude: [getNote, saveNote, updateNote, legacyNote] }
