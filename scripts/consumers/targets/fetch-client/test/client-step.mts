@@ -11,6 +11,9 @@ export interface Step {
 
 export type Outcome = Readonly<Record<string, unknown>>;
 
+// What generated query functions throw for a declared error or an unexpected answer.
+export type QueryContractError = abstract new (...args: never[]) => { readonly failure: unknown };
+
 export interface ClientSettings {
   readonly baseUrl: string;
   readonly headers?: Record<string, string>;
@@ -93,6 +96,31 @@ export async function callClientMethod(client: object, step: Step): Promise<Outc
 
     return outcomeOf(result);
   } catch (error) {
+    return failedOutcome(error);
+  }
+}
+
+// The call options a step gives to a generated query function.
+export function callOptionsOf(step: Step): { readonly timeoutMs?: unknown } {
+  return step.timeoutMs === undefined ? {} : { timeoutMs: step.timeoutMs };
+}
+
+// The call through a generated query function, which throws its ContractError where the client returns a result;
+// `run` is undefined when the step's operation has none.
+export async function callQueryFunction(
+  step: Step,
+  run: (() => Promise<unknown>) | undefined,
+  ContractError: QueryContractError,
+): Promise<Outcome> {
+  if (run === undefined) {
+    return { kind: "unsupported", reason: `the queries have no options for ${step.operation}` };
+  }
+
+  try {
+    return outcomeOf(await run());
+  } catch (error) {
+    if (error instanceof ContractError) return outcomeOf(error.failure);
+
     return failedOutcome(error);
   }
 }

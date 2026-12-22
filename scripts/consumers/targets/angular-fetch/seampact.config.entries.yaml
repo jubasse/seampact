@@ -25,3 +25,20 @@
       errors: data
     link:
       client: client
+  # The client suite's api services for the two apis `queries` leaves out, each over the fetch client of its api
+  # in `fetch-client`, without the notes operations that client leaves out.
+  - id: client-suite-queries-paging
+    use: "@seampact/codegen-angular"
+    apis: [tasksPaging]
+    options:
+      query: fetch
+    link:
+      client: client-suite-paging
+  - id: client-suite-queries-responses
+    use: "@seampact/codegen-angular"
+    apis: [tasksResponses]
+    options:
+      query: fetch
+    link:
+      client: client-suite-responses
+    operations: { exclude: [getNote, saveNote, updateNote, legacyNote] }

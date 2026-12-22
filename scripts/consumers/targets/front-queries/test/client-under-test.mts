@@ -23,12 +23,13 @@ import { createTasksQueries } from "../generated/queries/tasks/index.js";
 import { createTasksServiceQueries } from "../generated/queries/tasksService/index.js";
 import {
   type ClientSettings,
+  callOptionsOf,
+  callQueryFunction,
   clientSettings,
   entryOfApi,
-  failedOutcome,
   isRecord,
   type Outcome,
-  outcomeOf,
+  type QueryContractError,
   type Step,
 } from "./client-step.mjs";
 import {
@@ -42,10 +43,7 @@ type WriteOptions = MutationObserverOptions<unknown, Error, unknown>;
 
 interface QueriedApi {
   readonly createQueries: (settings: ClientSettings) => object;
-  // What the query functions throw for a declared error or an unexpected answer.
-  readonly ContractError: abstract new (
-    ...args: never[]
-  ) => { readonly failure: unknown };
+  readonly ContractError: QueryContractError;
 }
 
 const APIS: Readonly<Record<string, QueriedApi>> = {
@@ -73,18 +71,9 @@ export async function callStep(serverUrl: string, step: Step): Promise<Outcome> 
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
   });
-  const run = libraryRun(queries, queryClient, step);
-
-  if (run === undefined) {
-    return { kind: "unsupported", reason: `the queries have no options for ${step.operation}` };
-  }
 
   try {
-    return outcomeOf(await run());
-  } catch (error) {
-    if (error instanceof api.ContractError) return outcomeOf(error.failure);
-
-    return failedOutcome(error);
+    return await callQueryFunction(step, libraryRun(queries, queryClient, step), api.ContractError);
   } finally {
     queryClient.clear();
   }
@@ -97,7 +86,7 @@ function libraryRun(
   step: Step,
 ): (() => Promise<unknown>) | undefined {
   const request = step.input ?? {};
-  const call = step.timeoutMs === undefined ? {} : { timeoutMs: step.timeoutMs };
+  const call = callOptionsOf(step);
   const readOptions: unknown = Reflect.get(queries, `${step.operation}Options`);
 
   if (typeof readOptions === "function") {
