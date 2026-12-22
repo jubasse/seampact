@@ -176,3 +176,13 @@ differences:
     change: value
     from: "cli.usage: Unknown command 'test'. Fix: Run `seampact help` for the commands and their options."
     to: "cli.usage: `test` takes a subcommand: `client`. Fix: Run `seampact help` for the commands and their options."
+  - id: cli-test-command-listed-not-available
+    reason: The Rust CLI has the `test` command and the TS CLI does not, so the commands a waiting flag points at end with it.
+    decision: docs/adr/0031-rust-core.md#seampact-test
+    applies:
+      fixtures: ["cli/not-available-watch"]
+      output: cli-stderr
+      pointer: /stderr/0
+    change: value
+    from: "cli.not-available: The flag '--watch' is not available yet. Fix: Use `init`, `seampact compile`, `generate`, `check`, `lint`, `diff`, `explain` or `bundle`."
+    to: "cli.not-available: The flag '--watch' is not available yet. Fix: Use `init`, `seampact compile`, `generate`, `check`, `lint`, `diff`, `explain`, `bundle` or `test`."
