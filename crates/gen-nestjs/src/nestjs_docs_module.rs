@@ -3,6 +3,8 @@
 //! the document it returns. Operation objects are copied from the api's OpenAPI document, never
 //! re-derived.
 
+use seampact_family_node_server::contract_document_import;
+use seampact_target::ImportSpecifierStyle;
 use std::collections::HashSet;
 
 use seampact_diagnostics::InternalError;
@@ -185,6 +187,7 @@ const DOCS_MODULE_TAIL: [&str; 79] = [
 pub fn nestjs_docs_module_source(
     ir: &ContractIr,
     contract: &NativeDocsContract<'_>,
+    style: ImportSpecifierStyle,
     refusals: &mut Vec<Refusal>,
 ) -> Result<String, TargetFailure> {
     let mut operations: Vec<String> = Vec::new();
@@ -263,7 +266,10 @@ pub fn nestjs_docs_module_source(
         "  type ApiResponseOptions,".to_owned(),
         "  SwaggerModule,".to_owned(),
         r#"} from "@nestjs/swagger";"#.to_owned(),
-        r#"import { assertComponentsHeld, assertOpenApi31, type ComponentSections, mergeComponents } from "./native-docs/contract-document.js";"#.to_owned(),
+        contract_document_import(
+            "assertComponentsHeld, assertOpenApi31, type ComponentSections, mergeComponents",
+            style,
+        ),
         String::new(),
         format!("const API_ID = {};", string_literal(&ir.api.id)),
         String::new(),

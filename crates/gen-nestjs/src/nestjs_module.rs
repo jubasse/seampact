@@ -8,6 +8,8 @@ use seampact_family_node_server::{
     FrameworkModuleInput, SERVER_RUNTIME_PACKAGE, handler_interface_name, largest_body_limit,
     response_settings_of,
 };
+use seampact_family_node_server::{handlers_import, hooks_and_routes_imports};
+use seampact_family_typescript::root_module_specifier;
 use seampact_family_typescript::{
     ExportNames, jsdoc_text, operation_identifier, string_literal, type_script_identifier,
     union_or_never,
@@ -223,14 +225,15 @@ pub fn nestjs_module_source(
         format!(
             "import {{ ContractException as BoundaryContractException, createNestBoundary, type ErrorsOf }} from \"{SERVER_RUNTIME_PACKAGE}/nestjs\";"
         ),
-        r#"import type * as Handlers from "./handlers.js";"#.to_owned(),
-        r#"import type { SeampactHooks } from "./hooks.js";"#.to_owned(),
-        r#"import { CONTRACT_API, type InputRules } from "./routes.js";"#.to_owned(),
+        handlers_import(input.import_specifiers),
     ];
+
+    lines.extend(hooks_and_routes_imports(input.import_specifiers));
 
     if let Some(docs_module) = docs_module {
         lines.push(format!(
-            "import {{ documentedOperation }} from \"./{docs_module}.js\";"
+            "import {{ documentedOperation }} from \"{}\";",
+            root_module_specifier(docs_module, input.import_specifiers)
         ));
     }
 

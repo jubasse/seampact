@@ -240,6 +240,7 @@ fn fake_framework_module(
 fn fake_docs_source(
     _ir: &ContractIr,
     contract: &crate::NativeDocsContract<'_>,
+    _style: ImportSpecifierStyle,
     _refusals: &mut Vec<Refusal>,
 ) -> Result<String, TargetFailure> {
     Ok(format!("// {} operations\n", contract.operations.len()))
@@ -297,7 +298,13 @@ fn fake_framework(own_validators: bool, native_docs: bool) -> NodeFramework {
 fn native_docs_files_without_a_document_refuse_and_write_nothing() -> TestResult {
     let ir = tasks_ir()?;
     let mut refusals = Vec::new();
-    let files = native_docs_files(&ir, None, &fake_framework(false, true), &mut refusals)?;
+    let files = native_docs_files(
+        &ir,
+        None,
+        &fake_framework(false, true),
+        ImportSpecifierStyle::Js,
+        &mut refusals,
+    )?;
 
     assert_eq!(files, vec![]);
     assert_eq!(codes(&refusals), ["nativeDocs.document.missing"]);
@@ -308,9 +315,15 @@ fn native_docs_files_without_a_document_refuse_and_write_nothing() -> TestResult
 #[test]
 fn a_framework_that_declares_native_docs_without_a_placement_is_an_internal_error() -> TestResult {
     let ir = tasks_ir()?;
-    let failure = native_docs_files(&ir, None, &fake_framework(false, false), &mut Vec::new())
-        .err()
-        .ok_or("wrote files")?;
+    let failure = native_docs_files(
+        &ir,
+        None,
+        &fake_framework(false, false),
+        ImportSpecifierStyle::Js,
+        &mut Vec::new(),
+    )
+    .err()
+    .ok_or("wrote files")?;
 
     assert!(matches!(failure, TargetFailure::Internal(_)));
 

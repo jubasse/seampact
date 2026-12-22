@@ -11,10 +11,9 @@ use seampact_ir::{ContractIr, UrlForm};
 use seampact_js::cmp_utf16;
 use seampact_plan::client::{plan_operation, refuse_format_forms};
 use seampact_target::{
-    ArtefactId, GenerateInput, Generated, GeneratedFile, ImportSpecifierStyle, IrLocation,
-    NotGeneratedForm, OperationTypeExports, Refusal, Refused, TargetFailure,
-    refuse_inconsistent_ir, refuse_not_generated_yet, refuse_unknown_value_at, types_descriptor_of,
-    without_repeats,
+    ArtefactId, GenerateInput, Generated, GeneratedFile, IrLocation, NotGeneratedForm,
+    OperationTypeExports, Refusal, Refused, TargetFailure, refuse_inconsistent_ir,
+    refuse_not_generated_yet, refuse_unknown_value_at, types_descriptor_of, without_repeats,
 };
 
 use crate::client_module::{CLIENT_MODULE, ClientOperation, RUNTIME_MODULE, client_module_source};
@@ -80,12 +79,17 @@ pub fn generate_client(
             path: module_path(CLIENT_MODULE),
             contents: format!(
                 "{}\n",
-                client_module_source(&operations, types_link, options.error_style)
+                client_module_source(
+                    &operations,
+                    types_link,
+                    options.error_style,
+                    input.import_specifiers
+                )
             ),
         },
         GeneratedFile {
             path: module_path(INDEX_MODULE),
-            contents: api_index_source(&indexed_modules(), ImportSpecifierStyle::default()),
+            contents: api_index_source(&indexed_modules(), input.import_specifiers),
         },
     ];
 

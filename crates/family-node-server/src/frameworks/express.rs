@@ -1,6 +1,7 @@
 //! The Express target: the `express` module of each api, over the Express placement of
 //! `@seampact/server-runtime`.
 
+use crate::sibling_imports::hooks_and_routes_imports;
 use seampact_target::{BasePathRouting, Refusal, TargetFailure, TargetId};
 
 use crate::handler_map_module::{handler_map_declarations, largest_body_limit};
@@ -43,9 +44,9 @@ fn express_module_source(
     let mut lines = vec![
         r#"import express from "express";"#.to_owned(),
         format!("import {{ createExpressBoundary }} from \"{SERVER_RUNTIME_PACKAGE}/express\";"),
-        r#"import type { SeampactHooks } from "./hooks.js";"#.to_owned(),
-        r#"import { CONTRACT_API, type InputRules } from "./routes.js";"#.to_owned(),
     ];
+
+    lines.extend(hooks_and_routes_imports(input.import_specifiers));
 
     lines.extend(handler_map_declarations(
         input.ir,

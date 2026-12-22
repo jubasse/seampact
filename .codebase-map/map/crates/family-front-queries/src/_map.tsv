@@ -33,9 +33,7 @@ sym	crates/family-front-queries/src/front_modules.rs	plan_front_queries	function
 sym	crates/family-front-queries/src/front_modules.rs	refuse_items_of_without_infinite	function	pub		The refusal of the `itemsOf` artefact with a library that has no infinite query; `fix` names the libraries to choose.
 sym	crates/family-front-queries/src/front_modules.rs	runtime_indexed_module	function	pub		The index entry of the front runtime: its types, and the values `value_names` re-export.
 file	crates/family-front-queries/src/front_runtime_file.rs	The front runtime every generated front module of a framework imports, copied beside the queries as is.
-sym	crates/family-front-queries/src/front_runtime_file.rs	FRONT_MODULE_SUFFIX	constant	pub		The suffix of a relative import between generated front modules.
 sym	crates/family-front-queries/src/front_runtime_file.rs	FRONT_RUNTIME_MODULE	constant	pub		The module name, beside the generated queries, of the copied front runtime.
-sym	crates/family-front-queries/src/front_runtime_file.rs	FRONT_RUNTIME_SPECIFIER	constant	pub		How a generated front module imports the copied front runtime: `./<module><suffix>`.
 sym	crates/family-front-queries/src/front_runtime_file.rs	FRONT_RUNTIME_TYPE_NAMES	constant	pub		The front runtime types every generated front module of a framework re-exports.
 sym	crates/family-front-queries/src/front_runtime_file.rs	RUNTIME_SOURCE	constant	private		The runtime, a checked file of the TypeScript package that the generator copies.
 sym	crates/family-front-queries/src/front_runtime_file.rs	front_runtime_file	function	pub		The front runtime, copied as is beside the generated queries.

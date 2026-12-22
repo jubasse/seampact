@@ -1,6 +1,7 @@
 //! What every front framework's `generate` does the same way: the refusal gate and the plan, the
 //! import specifiers of its modules, and its queries module, units module and api index.
 
+use seampact_family_typescript::root_module_specifier;
 use seampact_family_typescript::{
     INDEX_MODULE, IndexedModule, api_index_source, module_file, module_path, whole_module,
 };
@@ -14,9 +15,7 @@ use seampact_target::{
 
 use crate::client_error_style::refuse_unsupported_client_error_style;
 use crate::front_framework::FrontFramework;
-use crate::front_runtime_file::{
-    FRONT_MODULE_SUFFIX, FRONT_RUNTIME_MODULE, FRONT_RUNTIME_SPECIFIER,
-};
+use crate::front_runtime_file::FRONT_RUNTIME_MODULE;
 use crate::operation_sources::QueriesImports;
 use crate::refusal_code;
 
@@ -101,16 +100,17 @@ pub fn front_module_imports(
         |from_file: &str| import_specifier(client_link, &client.exports.Client, from_file, style);
     let queries_file = module_path(framework.queries_module);
     let units_file = module_path(framework.units_module);
+    let runtime = root_module_specifier(FRONT_RUNTIME_MODULE, style);
 
     FrontImports {
         queries: QueriesImports {
             client: client_specifier(&queries_file),
-            runtime: FRONT_RUNTIME_SPECIFIER.to_owned(),
+            runtime: runtime.clone(),
         },
         units: UnitsImports {
             client: client_specifier(&units_file),
-            queries: format!("./{}{FRONT_MODULE_SUFFIX}", framework.queries_module),
-            runtime: FRONT_RUNTIME_SPECIFIER.to_owned(),
+            queries: root_module_specifier(framework.queries_module, style),
+            runtime,
         },
     }
 }

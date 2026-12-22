@@ -2,6 +2,7 @@
 //! reference contract.
 
 use seampact_family_node_server::OwnValidators;
+use seampact_family_node_server::{FrameworkModuleInput, NodeServerOptions};
 use seampact_family_validators::{RulesMode, ValidatorsOptions};
 use seampact_gen_adonis::ADONIS_FRAMEWORK;
 use seampact_ir::ContractIr;
@@ -105,6 +106,40 @@ fn a_wire_name_vine_cannot_hold_is_refused_with_the_name() -> TestResult {
             .message
             .starts_with(r#"The wire name "a.b", which VineJS"#)
     );
+
+    Ok(())
+}
+
+#[test]
+fn the_module_and_the_validators_are_extensionless_when_the_entry_asks_for_it() -> TestResult {
+    let ir = reference_ir(REFERENCE_API)?;
+    let options = NodeServerOptions::default();
+    let mut refusals = Vec::new();
+    let module = (ADONIS_FRAMEWORK.framework_source)(
+        &FrameworkModuleInput {
+            ir: &ir,
+            options: &options,
+            import_specifiers: ImportSpecifierStyle::Extensionless,
+            docs_module: None,
+        },
+        &mut refusals,
+    )?;
+    let own_validators = ADONIS_FRAMEWORK
+        .own_validators
+        .ok_or("the AdonisJS framework writes no validators")?;
+    let own = own_validators(
+        &ir,
+        &mut refusals,
+        ValidatorsOptions::default(),
+        ImportSpecifierStyle::Extensionless,
+    )?
+    .ok_or("no validators were written")?;
+
+    assert!(!module.contains(".js\""));
+
+    for file in &own.files {
+        assert!(!file.contents.contains(".js\""), "{}", file.path);
+    }
 
     Ok(())
 }

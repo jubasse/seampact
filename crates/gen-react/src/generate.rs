@@ -3,11 +3,11 @@
 //! `hooks.ts` unless the artefact is off, RTK Query one `api.ts`.
 
 use seampact_family_front_queries::{
-    FRONT_RUNTIME_SPECIFIER, FRONT_RUNTIME_TYPE_NAMES, FrontImports, FrontInput,
-    FrontModuleSources, ITEMS_OF, QueriesImports, front_module_files, front_module_imports,
-    front_runtime_file, plan_front_queries, refuse_items_of_without_infinite,
-    runtime_indexed_module,
+    FRONT_RUNTIME_MODULE, FRONT_RUNTIME_TYPE_NAMES, FrontImports, FrontInput, FrontModuleSources,
+    ITEMS_OF, QueriesImports, front_module_files, front_module_imports, front_runtime_file,
+    plan_front_queries, refuse_items_of_without_infinite, runtime_indexed_module,
 };
+use seampact_family_typescript::root_module_specifier;
 use seampact_family_typescript::{INDEX_MODULE, IndexedModule, api_index_source, module_path};
 use seampact_plan::queries::QueryPlan;
 use seampact_target::{
@@ -174,7 +174,7 @@ fn rtk_files(
             &api_file,
             library.style,
         ),
-        runtime: FRONT_RUNTIME_SPECIFIER.to_owned(),
+        runtime: root_module_specifier(FRONT_RUNTIME_MODULE, library.style),
     };
     let source = api_module_source(plan, options, reducer_path, hooks, &imports);
     let indexed = [

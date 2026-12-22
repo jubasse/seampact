@@ -154,15 +154,19 @@ pub type FrameworkSource =
     fn(&FrameworkModuleInput<'_>, &mut Vec<Refusal>) -> Result<String, TargetFailure>;
 
 /// The source of a framework's docs module, from the document of the api; pushes its refusals.
-pub type NativeDocsSource =
-    fn(&ContractIr, &NativeDocsContract<'_>, &mut Vec<Refusal>) -> Result<String, TargetFailure>;
+pub type NativeDocsSource = fn(
+    &ContractIr,
+    &NativeDocsContract<'_>,
+    ImportSpecifierStyle,
+    &mut Vec<Refusal>,
+) -> Result<String, TargetFailure>;
 
 /// The docs a framework writes for its own OpenAPI generator, from seampact's document of the api.
 #[derive(Debug, Clone, Copy)]
 pub struct NativeDocsPlacement {
     /// The module name of the api's docs module, such as `nestjs-docs`, re-exported by the index.
     pub docs_module: &'static str,
-    /// The docs module source; it imports the guards from `./native-docs/contract-document.js`.
+    /// The docs module source; it imports the guards from `native-docs/contract-document`.
     pub docs_source: NativeDocsSource,
 }
 

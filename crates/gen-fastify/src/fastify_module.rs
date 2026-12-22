@@ -2,6 +2,7 @@
 //! and the fixed exports of the Fastify placement of the Node server runtime. No export is named
 //! by an operation.
 
+use seampact_family_node_server::hooks_and_routes_imports;
 use seampact_family_node_server::{
     FrameworkModuleInput, SERVER_RUNTIME_PACKAGE, handler_map_declarations,
 };
@@ -28,11 +29,11 @@ pub fn fastify_module_source(
 ) -> Result<String, TargetFailure> {
     refusals.extend(refuse_router_segments(input.ir, &FASTIFY_ROUTER_SYNTAX));
 
-    let mut lines = vec![
-        format!("import {{ createFastifyBoundary }} from \"{SERVER_RUNTIME_PACKAGE}/fastify\";"),
-        r#"import type { SeampactHooks } from "./hooks.js";"#.to_owned(),
-        r#"import { CONTRACT_API, type InputRules } from "./routes.js";"#.to_owned(),
-    ];
+    let mut lines = vec![format!(
+        "import {{ createFastifyBoundary }} from \"{SERVER_RUNTIME_PACKAGE}/fastify\";"
+    )];
+
+    lines.extend(hooks_and_routes_imports(input.import_specifiers));
 
     lines.extend(handler_map_declarations(
         input.ir,

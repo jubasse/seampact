@@ -3,6 +3,7 @@
 use seampact_gen_react::REACT;
 use seampact_ir::ContractIr;
 use seampact_json::JsonValue;
+use seampact_target::ImportSpecifierStyle;
 use seampact_target::{
     ArtefactSet, GenerateRequest, Generated, Generator, Link, LinkKind, LinkSet, TargetFailure,
 };
@@ -227,6 +228,36 @@ fn an_infinite_query_whose_pages_endpoint_is_another_operations_is_refused_with_
         refusals[0].message,
         "The RTK Query endpoint 'listTasksPages', the infinite query of the operation 'listTasks', is already the endpoint of another operation."
     );
+
+    Ok(())
+}
+
+#[test]
+fn every_relative_import_is_extensionless_when_the_entry_asks_for_it() -> TestResult {
+    let ir = reference_ir("tasks")?;
+    let mut links = LinkSet::default();
+    let link = client_link(&ir, "result", |operation| {
+        Ok(operation.id.as_str().to_owned())
+    })?;
+
+    links.insert(LinkKind::Client, link);
+
+    let artefacts = ArtefactSet::new(DEFAULT_ARTEFACTS.map(str::to_owned));
+
+    for library in ["tanstack", "rtk"] {
+        let options = JsonValue::try_from(json!({ "query": library }))?;
+        let request = GenerateRequest::new(&ir)
+            .with_options(Some(&options))
+            .with_links(&links)
+            .with_artefacts(&artefacts)
+            .with_import_specifiers(Some(ImportSpecifierStyle::Extensionless));
+        let generated =
+            Generator::generate(&REACT, &request).map_err(|failure| failure.to_string())?;
+
+        for file in &generated.files {
+            assert!(!file.contents.contains(".js\""), "{library} {}", file.path);
+        }
+    }
 
     Ok(())
 }

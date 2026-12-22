@@ -32,13 +32,13 @@ sym	crates/family-node-server/src/asked_requirements.rs	RequirementMember.as_str
 sym	crates/family-node-server/src/asked_requirements.rs	asked_requirements	function	pub		The requirements `operation` asks, those of its `requires` first, then its field rights'.
 file	crates/family-node-server/src/boundary_files.rs	The files of one api's Node server boundary: the route table, handler interfaces and hook types, the target's framework module and the ap...
 sym	crates/family-node-server/src/boundary_files.rs	BOUNDARY_ARTEFACT	constant	pub		The artefact of the boundary: the route table, handler interfaces, hook types and the framework module.
-sym	crates/family-node-server/src/boundary_files.rs	HOOKS_MODULE	constant	private		
+sym	crates/family-node-server/src/boundary_files.rs	HOOKS_MODULE	constant	pub(crate)		
 sym	crates/family-node-server/src/boundary_files.rs	INDEX_ARTEFACT	constant	pub		The artefact of the api `index` module, which re-exports the framework module, the handlers and the hooks.
 sym	crates/family-node-server/src/boundary_files.rs	OWN_VALIDATORS_ARTEFACT	constant	pub		The artefact of a target that generates its own validators when its entry gives no `validators` link.
 sym	crates/family-node-server/src/boundary_files.rs	OWN_VALIDATORS_DIRECTORY	constant	private		
 sym	crates/family-node-server/src/boundary_files.rs	OwnValidators	struct	pub		The validators a target writes itself: files relative to the validators directory, and what they provide.
 sym	crates/family-node-server/src/boundary_files.rs	OwnValidatorsOutcome	enum	pub		What writing the target's own validators comes to.
-sym	crates/family-node-server/src/boundary_files.rs	ROUTES_MODULE	constant	private		
+sym	crates/family-node-server/src/boundary_files.rs	ROUTES_MODULE	constant	pub(crate)		
 sym	crates/family-node-server/src/boundary_files.rs	WrittenOwnValidators	struct	pub		The validators a target wrote itself, under the validators directory, and the link to them.
 sym	crates/family-node-server/src/boundary_files.rs	boundary_files	function	private	2	
 sym	crates/family-node-server/src/boundary_files.rs	ignored_rules_option	function	private		
@@ -145,6 +145,7 @@ sym	crates/family-node-server/src/lib.rs	route_table	module	private
 sym	crates/family-node-server/src/lib.rs	route_table_source	module	private		
 sym	crates/family-node-server/src/lib.rs	server_runtime_check	module	private		
 sym	crates/family-node-server/src/lib.rs	server_types	module	private		
+sym	crates/family-node-server/src/lib.rs	sibling_imports	module	private		
 sym	crates/family-node-server/src/lib.rs	template_writes_slot	module	private		
 sym	crates/family-node-server/src/lib.rs	test_support	module	private		
 sym	crates/family-node-server/src/lib.rs	type_imports	module	private		
@@ -398,6 +399,11 @@ sym	crates/family-node-server/src/server_types.rs	principal_type	function	pub		T
 sym	crates/family-node-server/src/server_types.rs	requirement_names	function	pub		Each right and rule an operation of `ir` asks, in the order first asked.
 sym	crates/family-node-server/src/server_types.rs	unauthenticated_codes	function	pub		The denial codes the operations of `identity_id` declare for a missing or refused credential.
 sym	crates/family-node-server/src/server_types.rs	uses_word	function	private	2	`new RegExp("\\b" + name + "\\b").test(body)` for a name of word characters.
+file	crates/family-node-server/src/sibling_imports.rs	The imports a framework module takes from the generated modules beside it.
+sym	crates/family-node-server/src/sibling_imports.rs	CONTRACT_DOCUMENT_MODULE	constant	private		The module, below the root of the generated tree, holding the copied contract document guards.
+sym	crates/family-node-server/src/sibling_imports.rs	contract_document_import	function	pub		The import of `names` from the copied contract document guards, in a docs module.
+sym	crates/family-node-server/src/sibling_imports.rs	handlers_import	function	pub		The import of the handler types, as `Handlers`.
+sym	crates/family-node-server/src/sibling_imports.rs	hooks_and_routes_imports	function	pub		The imports of the app's hooks type and of the route table.
 file	crates/family-node-server/src/template_writes_slot.rs	Whether a template writes a slot.
 sym	crates/family-node-server/src/template_writes_slot.rs	template_writes_slot	function	pub		Whether `node` writes the slot `slot`, as a slot, in a text, in an item, in an `each` or in an object member's name or value.
 file	crates/family-node-server/src/test_support.rs	The links and lookups the route table and server module tests share.

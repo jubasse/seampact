@@ -15,9 +15,9 @@ use seampact_plan::headers::identity_response_header_refusals;
 use seampact_plan::refusal_code::NAMES_COLLISION;
 use seampact_plan::routes::{RefusedSegment, RouterSyntax, refuse_router_segments};
 use seampact_target::{
-    ArtefactId, GenerateInput, Generated, GeneratedFile, ImportSpecifierStyle, IrLocation,
-    NoOptions, NotGeneratedForm, OperationTypeExports, Refusal, Refused, TargetFailure,
-    refuse_inconsistent_ir, refuse_not_generated_yet, types_descriptor_of, without_repeats,
+    ArtefactId, GenerateInput, Generated, GeneratedFile, IrLocation, NoOptions, NotGeneratedForm,
+    OperationTypeExports, Refusal, Refused, TargetFailure, refuse_inconsistent_ir,
+    refuse_not_generated_yet, types_descriptor_of, without_repeats,
 };
 
 use crate::error_writings::error_writings_of;
@@ -92,12 +92,17 @@ pub fn generate_mocks(input: &GenerateInput<'_, NoOptions>) -> Result<Generated,
             path: module_path(MOCKS_MODULE),
             contents: format!(
                 "{}\n",
-                mocks_module_source(&operations, &error_writings, types_link)
+                mocks_module_source(
+                    &operations,
+                    &error_writings,
+                    types_link,
+                    input.import_specifiers
+                )
             ),
         },
         GeneratedFile {
             path: module_path(INDEX_MODULE),
-            contents: api_index_source(&indexed_modules(), ImportSpecifierStyle::default()),
+            contents: api_index_source(&indexed_modules(), input.import_specifiers),
         },
     ];
 

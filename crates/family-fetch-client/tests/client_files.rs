@@ -3,6 +3,7 @@
 use seampact_family_fetch_client::AXIOS;
 use seampact_ir::ContractIr;
 use seampact_json::JsonValue;
+use seampact_target::ImportSpecifierStyle;
 use seampact_target::{
     ArtefactSet, GenerateRequest, Generated, Generator, LinkKind, LinkSet, Refusal, TargetFailure,
 };
@@ -213,6 +214,27 @@ fn the_refusals_of_every_form_come_at_once_without_repeats() -> TestResult {
 
     assert!(codes(&refusals).contains(&"wire.urls.absolute.unsupported"));
     assert!(codes(&refusals).contains(&"deprecated.unsupported"));
+
+    Ok(())
+}
+
+#[test]
+fn every_relative_import_is_extensionless_when_the_entry_asks_for_it() -> TestResult {
+    let ir = reference_ir_with("tasks", |_| Ok(()))?;
+    let mut links = LinkSet::default();
+
+    links.insert(LinkKind::Types, types_link(&ir, None)?);
+
+    let artefacts = ArtefactSet::new([CLIENT_ARTEFACT_ID.to_owned()]);
+    let request = GenerateRequest::new(&ir)
+        .with_links(&links)
+        .with_artefacts(&artefacts)
+        .with_import_specifiers(Some(ImportSpecifierStyle::Extensionless));
+    let generated = Generator::generate(&AXIOS, &request).map_err(|failure| failure.to_string())?;
+
+    for file in &generated.files {
+        assert!(!file.contents.contains(".js\""), "{}", file.path);
+    }
 
     Ok(())
 }

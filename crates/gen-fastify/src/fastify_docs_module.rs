@@ -4,9 +4,11 @@
 
 use seampact_diagnostics::InternalError;
 use seampact_family_node_server::NativeDocsContract;
+use seampact_family_node_server::contract_document_import;
 use seampact_family_typescript::string_literal;
 use seampact_ir::ContractIr;
 use seampact_json::{JsonValue, stringify_json};
+use seampact_target::ImportSpecifierStyle;
 use seampact_target::{Refusal, TargetFailure};
 
 /// The module name of the api's docs module, re-exported by the index.
@@ -72,6 +74,7 @@ fn base_path_wildcards(ir: &ContractIr) -> Vec<String> {
 pub fn fastify_docs_module_source(
     ir: &ContractIr,
     contract: &NativeDocsContract<'_>,
+    style: ImportSpecifierStyle,
     _refusals: &mut Vec<Refusal>,
 ) -> Result<String, TargetFailure> {
     let mut operations: Vec<String> = Vec::new();
@@ -103,7 +106,10 @@ pub fn fastify_docs_module_source(
         stringify_json(&JsonValue::Object(contract.components.clone().into_owned()));
     let mut lines = vec![
         r#"import type { SwaggerTransformObject } from "@fastify/swagger";"#.to_owned(),
-        r#"import { assertOpenApi31, type ComponentSections, mergeComponents } from "./native-docs/contract-document.js";"#.to_owned(),
+        contract_document_import(
+            "assertOpenApi31, type ComponentSections, mergeComponents",
+            style,
+        ),
         String::new(),
         format!("const API_ID = {};", string_literal(ir.api.id.as_str())),
         String::new(),

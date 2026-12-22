@@ -99,12 +99,9 @@ pub fn generate_validators(
         library_imports,
     } in &modules
     {
-        let Some(contents) = module_contents(
-            module,
-            source,
-            library_imports,
-            ImportSpecifierStyle::default(),
-        ) else {
+        let Some(contents) =
+            module_contents(module, source, library_imports, input.import_specifiers)
+        else {
             continue;
         };
 
@@ -118,9 +115,9 @@ pub fn generate_validators(
         return Ok(Generated::default());
     }
 
-    let index = index_file(&files);
+    let index = index_file(&files, input.import_specifiers);
 
-    files.extend(validator_runtime_files());
+    files.extend(validator_runtime_files(input.import_specifiers));
     files.push(GeneratedFile {
         path: module_path(WIRE_CHECKS_MODULE),
         contents: WIRE_CHECKS_SOURCE.to_owned(),
@@ -143,7 +140,7 @@ fn refused_without_repeats(refusals: Vec<Refusal>, dto_refusals: Vec<Refusal>) -
 
 /// The api index: each DTO and schema module under its direction's namespace, the operation input
 /// flat.
-fn index_file(files: &[GeneratedFile]) -> GeneratedFile {
+fn index_file(files: &[GeneratedFile], style: ImportSpecifierStyle) -> GeneratedFile {
     let written = |module: &str| files.iter().any(|file| file.path == module_path(module));
     let mut modules: Vec<IndexedModule> = Vec::new();
 
@@ -170,6 +167,6 @@ fn index_file(files: &[GeneratedFile]) -> GeneratedFile {
 
     GeneratedFile {
         path: module_path(INDEX_MODULE),
-        contents: api_index_source(&modules, ImportSpecifierStyle::default()),
+        contents: api_index_source(&modules, style),
     }
 }

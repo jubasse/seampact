@@ -139,3 +139,39 @@ fn a_wire_name_that_would_set_the_prototype_is_refused_instead_of_written_unchec
 
     Ok(())
 }
+
+#[test]
+fn the_module_and_the_validators_are_extensionless_when_the_entry_asks_for_it() -> TestResult {
+    let ir = reference_ir(REFERENCE_API)?;
+    let options = NodeServerOptions::default();
+    let mut refusals = Vec::new();
+    let module = (FASTIFY_FRAMEWORK.framework_source)(
+        &FrameworkModuleInput {
+            ir: &ir,
+            options: &options,
+            import_specifiers: ImportSpecifierStyle::Extensionless,
+            docs_module: None,
+        },
+        &mut refusals,
+    )?;
+    let own_validators = FASTIFY_FRAMEWORK
+        .own_validators
+        .ok_or("the Fastify framework writes no validators")?;
+    let own = own_validators(
+        &ir,
+        &mut refusals,
+        ValidatorsOptions::default(),
+        ImportSpecifierStyle::Extensionless,
+    )?
+    .ok_or("no validators were written")?;
+
+    assert!(!module.contains(".js\""));
+
+    for file in &own.files {
+        let relative = file.contents.replace("\"ajv/dist/2020.js\"", "");
+
+        assert!(!relative.contains(".js\""), "{}", file.path);
+    }
+
+    Ok(())
+}

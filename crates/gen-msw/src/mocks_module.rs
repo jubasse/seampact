@@ -2,6 +2,7 @@
 //! `createMocks`.
 
 use seampact_family_fetch_client::type_namespace_name;
+use seampact_family_typescript::root_module_specifier;
 use seampact_family_typescript::{
     ImportClause, import_statement, jsdoc_text, module_path, property_key,
 };
@@ -42,6 +43,7 @@ pub fn mocks_module_source(
     operations: &[MockedOperation],
     error_writings: &ErrorWritings,
     types_link: &Link,
+    style: ImportSpecifierStyle,
 ) -> String {
     let mocks_file = module_path(MOCKS_MODULE);
     let type_of = |export_ref: &ExportRef| {
@@ -71,12 +73,7 @@ pub fn mocks_module_source(
             module: module.to_owned(),
             export: String::new(),
         };
-        let specifier = import_specifier(
-            types_link,
-            &types_module,
-            &mocks_file,
-            ImportSpecifierStyle::default(),
-        );
+        let specifier = import_specifier(types_link, &types_module, &mocks_file, style);
 
         import_statement(
             ImportClause::TypeNamespace(&type_namespace_name(module)),
@@ -84,7 +81,8 @@ pub fn mocks_module_source(
         )
     }));
     import_lines.push(format!(
-        "import {{ type ErrorWritings, type MockConfig, type MockPlan, type OperationMocks, operationMocks }} from \"./{RUNTIME_MODULE}.js\";"
+        "import {{ type ErrorWritings, type MockConfig, type MockPlan, type OperationMocks, operationMocks }} from \"{}\";",
+        root_module_specifier(RUNTIME_MODULE, style)
     ));
 
     [

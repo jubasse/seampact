@@ -9,7 +9,6 @@ sym	crates/family-fetch-client/src/axios_module.rs	generate_axios_client	functio
 file	crates/family-fetch-client/src/client_module.rs	The client module: a plan per operation, the `Client` interface typed from the types link, and `createClient`.
 sym	crates/family-fetch-client/src/client_module.rs	CLIENT_MODULE	constant	pub		The module that holds the client.
 sym	crates/family-fetch-client/src/client_module.rs	ClientOperation	struct	pub		One operation as the client module writes it: its method name, plan and the types link exports it reads.
-sym	crates/family-fetch-client/src/client_module.rs	MODULE_SUFFIX	constant	private		
 sym	crates/family-fetch-client/src/client_module.rs	RUNTIME_MODULE	constant	pub		The module that holds the runtime.
 sym	crates/family-fetch-client/src/client_module.rs	RUNTIME_TYPES	constant	private		
 sym	crates/family-fetch-client/src/client_module.rs	RUNTIME_VALUES	constant	private		
