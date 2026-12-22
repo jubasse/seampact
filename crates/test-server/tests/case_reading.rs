@@ -9,10 +9,10 @@
 
 use camino::Utf8PathBuf;
 use seampact_json::JsonValue;
-use seampact_test_harness::read_case_files;
+use seampact_test_harness::{HeaderCheck, read_case_files};
 use seampact_test_server::{
-    BootExpectation, BootVariant, CaptureSource, CaseBody, CaseStep, HeaderExpectation,
-    RequestStep, ServerCase, StepTiming,
+    BootExpectation, BootVariant, CaptureSource, CaseBody, CaseStep, RequestStep, ServerCase,
+    StepTiming,
 };
 use serde_json::{Value, json};
 
@@ -147,19 +147,18 @@ fn a_step_keeps_what_it_sends_captures_and_expects() {
     assert!(
         matches!(&captures[2].source, CaptureSource::Header { header, .. } if header == "link")
     );
-    assert_eq!(
-        step.expect
-            .headers
-            .iter()
-            .map(|(_, expectation)| expectation)
-            .collect::<Vec<_>>(),
-        [
-            &HeaderExpectation::Contains(vec!["rel=\"next\"".to_owned()]),
-            &HeaderExpectation::Equals("\"1\"".to_owned()),
-            &HeaderExpectation::Excludes("origin".to_owned()),
-            &HeaderExpectation::Absent,
-        ]
-    );
+    let [
+        (_, HeaderCheck::Contains(parts)),
+        (_, HeaderCheck::Equals(etag)),
+        (_, HeaderCheck::Excludes(excluded)),
+        (_, HeaderCheck::Absent),
+    ] = step.expect.headers.as_slice()
+    else {
+        panic!("not the four checks in order: {:?}", step.expect.headers)
+    };
+
+    assert_eq!(parts, &["rel=\"next\""]);
+    assert_eq!((etag.as_str(), excluded.as_str()), ("\"1\"", "origin"));
 }
 
 #[test]
@@ -418,6 +417,10 @@ fn a_malformed_expectation_is_refused_by_its_pointer() {
         (
             json!({ "headers": { "link": { "contains": [] } } }),
             "/headers/link/contains': `contains` lists",
+        ),
+        (
+            json!({ "headers": { "link": { "pattern": "x" } } }),
+            "/headers/link/pattern': a server case takes no `pattern`",
         ),
         (json!({ "absent": [] }), "/absent': `absent` lists"),
         (

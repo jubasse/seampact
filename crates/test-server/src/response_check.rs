@@ -2,7 +2,6 @@
 
 use seampact_json::{JsonValue, json_at_pointer, stringify_json};
 
-use crate::header_expectation::HeaderExpectation;
 use crate::received_response::ReceivedResponse;
 use crate::step_expectation::{BodyExpectation, StepExpectation};
 
@@ -18,12 +17,8 @@ pub fn check_response(expectation: &StepExpectation, response: &ReceivedResponse
         ));
     }
 
-    for (name, header_expectation) in &expectation.headers {
-        failures.extend(check_header(
-            name,
-            header_expectation,
-            response.headers.get(name),
-        ));
+    for (name, check) in &expectation.headers {
+        failures.extend(check.failures(name, response.headers.get(name)));
     }
 
     match &expectation.body {
@@ -73,35 +68,6 @@ fn check_absent(pointers: &[String], response: &ReceivedResponse) -> Vec<String>
             ))
         })
         .collect()
-}
-
-fn check_header(name: &str, expectation: &HeaderExpectation, value: Option<&str>) -> Vec<String> {
-    let absent_header = || vec![format!("header '{name}' is absent")];
-
-    match (expectation, value) {
-        (HeaderExpectation::Absent, Some(value)) => {
-            vec![format!("header '{name}' is '{value}', expected absent")]
-        }
-        (HeaderExpectation::Excludes(part), Some(value)) if value.contains(part.as_str()) => {
-            vec![format!(
-                "header '{name}' is '{value}', expected without '{part}'"
-            )]
-        }
-        (HeaderExpectation::Equals(_) | HeaderExpectation::Contains(_), None) => absent_header(),
-        (HeaderExpectation::Equals(expected), Some(value)) if value != expected => {
-            vec![format!(
-                "header '{name}' is '{value}', expected '{expected}'"
-            )]
-        }
-        (HeaderExpectation::Absent, None)
-        | (HeaderExpectation::Excludes(_), _)
-        | (HeaderExpectation::Equals(_), Some(_)) => Vec::new(),
-        (HeaderExpectation::Contains(parts), Some(value)) => parts
-            .iter()
-            .filter(|part| !value.contains(part.as_str()))
-            .map(|part| format!("header '{name}' is '{value}', expected to contain '{part}'"))
-            .collect(),
-    }
 }
 
 fn check_body(expected: &JsonValue, response: &ReceivedResponse) -> Vec<String> {

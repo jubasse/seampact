@@ -2,10 +2,10 @@
 
 use seampact_json::{JsonObject, JsonReadError, JsonValue};
 use seampact_test_harness::{
-    NamePattern, is_whole_placeholder, matching_at, object_at, string_at, string_map_at,
+    NamePattern, header_map_at, is_whole_placeholder, matching_at, object_at, string_at,
 };
 
-use crate::member_checks::{is_lowercase_header_name, refusal, whole_number_at};
+use crate::member_checks::{refusal, whole_number_at};
 use crate::request_signature::RequestSignature;
 
 const REQUEST_MEMBERS: [&str; 11] = [
@@ -112,7 +112,7 @@ impl StepRequest {
             .map(|query| object_at(Some(query), &format!("{pointer}/query"), None).cloned())
             .transpose()?;
         let headers = match request.get("headers") {
-            Some(headers) => read_headers(headers, &format!("{pointer}/headers"))?,
+            Some(headers) => header_map_at(Some(headers), &format!("{pointer}/headers"))?,
             None => Vec::new(),
         };
         let body = read_body(request, pointer)?;
@@ -171,21 +171,6 @@ fn check_members_agree(
     }
 
     Ok(())
-}
-
-fn read_headers(value: &JsonValue, pointer: &str) -> Result<Vec<(String, String)>, JsonReadError> {
-    let headers = string_map_at(Some(value), pointer)?;
-
-    for (name, _) in &headers {
-        if !is_lowercase_header_name(name) {
-            return Err(refusal(
-                &format!("{pointer}/{name}"),
-                "header names are lowercase",
-            ));
-        }
-    }
-
-    Ok(headers)
 }
 
 fn read_body(request: &JsonObject, pointer: &str) -> Result<Option<RequestBody>, JsonReadError> {

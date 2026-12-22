@@ -1,9 +1,10 @@
 //! What the response of a step must show.
 
 use seampact_json::{JsonReadError, JsonValue};
-use seampact_test_harness::{array_at, object_at, status_at, string_at};
+use seampact_test_harness::{
+    HeaderCheck, array_at, header_checks_at, object_at, status_at, string_at,
+};
 
-use crate::header_expectation::{HeaderExpectation, read_header_expectations};
 use crate::member_checks::{refusal, strings_at};
 
 const EXPECT_MEMBERS: [&str; 6] = [
@@ -12,12 +13,12 @@ const EXPECT_MEMBERS: [&str; 6] = [
 const LOG_LINES_MEMBERS: [&str; 2] = ["contains", "excludes"];
 
 /// The expectation of a step.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct StepExpectation {
     /// The HTTP status.
     pub status: u16,
     /// The header checks by lowercase name, in the order written.
-    pub headers: Vec<(String, HeaderExpectation)>,
+    pub headers: Vec<(String, HeaderCheck)>,
     /// The check of the body, if any.
     pub body: Option<BodyExpectation>,
     /// JSON pointers the body must hold nothing at.
@@ -57,7 +58,7 @@ impl StepExpectation {
 
         let status = status_at(expect.get("status"), &format!("{pointer}/status"))?;
         let headers = match expect.get("headers") {
-            Some(headers) => read_header_expectations(headers, &format!("{pointer}/headers"))?,
+            Some(headers) => read_header_checks(headers, &format!("{pointer}/headers"))?,
             None => Vec::new(),
         };
         let body = match (expect.get("body"), expect.get("bodyText")) {
@@ -86,6 +87,26 @@ impl StepExpectation {
             log_lines,
         })
     }
+}
+
+// The shared reader also accepts `pattern`, which no server case uses.
+fn read_header_checks(
+    value: &JsonValue,
+    pointer: &str,
+) -> Result<Vec<(String, HeaderCheck)>, JsonReadError> {
+    let checks = header_checks_at(Some(value), pointer)?;
+
+    if let Some((name, _)) = checks
+        .iter()
+        .find(|(_, check)| matches!(check, HeaderCheck::Pattern(_)))
+    {
+        return Err(refusal(
+            &format!("{pointer}/{name}/pattern"),
+            "a server case takes no `pattern`; use one of equals, contains, excludes, absent",
+        ));
+    }
+
+    Ok(checks)
 }
 
 impl LogLinesExpectation {

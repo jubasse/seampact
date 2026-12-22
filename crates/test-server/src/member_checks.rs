@@ -10,7 +10,7 @@ pub(crate) const LOWERCASE_HEADER: NamePattern = NamePattern {
     matches: is_lowercase_header_name,
 };
 
-pub(crate) fn is_lowercase_header_name(name: &str) -> bool {
+fn is_lowercase_header_name(name: &str) -> bool {
     !name.is_empty()
         && name
             .bytes()

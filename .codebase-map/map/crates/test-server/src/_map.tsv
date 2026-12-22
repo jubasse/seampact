@@ -29,11 +29,6 @@ sym	crates/test-server/src/case_step.rs	ScriptStep	struct	pub	2	Another script, 
 sym	crates/test-server/src/case_step.rs	ScriptStep.read	method	private	9	
 sym	crates/test-server/src/case_step.rs	StepTiming	enum	pub	2	When the response of a step is checked.
 sym	crates/test-server/src/case_step.rs	read_title	function	private	3	
-file	crates/test-server/src/header_expectation.rs	The check of one response header.
-sym	crates/test-server/src/header_expectation.rs	HEADER_EXPECTATION_MEMBERS	constant	private		
-sym	crates/test-server/src/header_expectation.rs	HeaderExpectation	enum	pub		What one response header must show.
-sym	crates/test-server/src/header_expectation.rs	read_header_expectations	function	pub(crate)		The header checks of an expectation, by lowercase name in the order written.
-sym	crates/test-server/src/header_expectation.rs	read_one	function	private	2	
 file	crates/test-server/src/hmac_sha256.rs	HMAC-SHA256 (RFC 2104).
 sym	crates/test-server/src/hmac_sha256.rs	BLOCK_LENGTH	constant	private		The block length of SHA-256, in bytes.
 sym	crates/test-server/src/hmac_sha256.rs	INNER_PAD	constant	private		
@@ -43,7 +38,6 @@ file	crates/test-server/src/lib.rs	What `seampact test server` runs: the server 
 sym	crates/test-server/src/lib.rs	boot_expectation	module	private		
 sym	crates/test-server/src/lib.rs	capture	module	private		
 sym	crates/test-server/src/lib.rs	case_step	module	private		
-sym	crates/test-server/src/lib.rs	header_expectation	module	private		
 sym	crates/test-server/src/lib.rs	hmac_sha256	module	private		
 sym	crates/test-server/src/lib.rs	log_lines_check	module	private		
 sym	crates/test-server/src/lib.rs	member_checks	module	private		
@@ -61,7 +55,7 @@ sym	crates/test-server/src/log_lines_check.rs	check_log_lines	function	pub		Ever
 sym	crates/test-server/src/log_lines_check.rs	listed	function	private	3	
 file	crates/test-server/src/member_checks.rs	The member forms a server case shares between its parts, each fault named by its JSON pointer.
 sym	crates/test-server/src/member_checks.rs	LOWERCASE_HEADER	constant	pub(crate)		
-sym	crates/test-server/src/member_checks.rs	is_lowercase_header_name	function	pub(crate)	2	
+sym	crates/test-server/src/member_checks.rs	is_lowercase_header_name	function	private	2	
 sym	crates/test-server/src/member_checks.rs	refusal	function	pub(crate)		A member that has the right JSON type and breaks a rule of the case format.
 sym	crates/test-server/src/member_checks.rs	strings_at	function	pub(crate)		The strings of the array at `pointer`, in order.
 sym	crates/test-server/src/member_checks.rs	whole_number_at	function	pub(crate)		The whole number of `range` at `pointer`, else refused with `reason`.
@@ -88,7 +82,6 @@ sym	crates/test-server/src/request_signature.rs	STRIPE_V1_SCHEME	constant	pub		`
 file	crates/test-server/src/response_check.rs	Checks one received response against a step's expectation, each mismatch as a sentence.
 sym	crates/test-server/src/response_check.rs	check_absent	function	private	2	
 sym	crates/test-server/src/response_check.rs	check_body	function	private	2	
-sym	crates/test-server/src/response_check.rs	check_header	function	private	2	
 sym	crates/test-server/src/response_check.rs	check_response	function	pub		Every mismatch of the status, headers and body; the log lines are checked apart.
 sym	crates/test-server/src/response_check.rs	mismatch	function	private	5	
 sym	crates/test-server/src/response_check.rs	not_json	function	private		
@@ -140,6 +133,7 @@ sym	crates/test-server/src/step_expectation.rs	LogLinesExpectation.read	method	p
 sym	crates/test-server/src/step_expectation.rs	StepExpectation	struct	pub		The expectation of a step.
 sym	crates/test-server/src/step_expectation.rs	StepExpectation.read	method	pub(crate)		
 sym	crates/test-server/src/step_expectation.rs	read_absent_pointers	function	private	2	
+sym	crates/test-server/src/step_expectation.rs	read_header_checks	function	private	2	The shared reader also accepts `pattern`, which no server case uses.
 sym	crates/test-server/src/step_expectation.rs	read_texts	function	private	2	
 file	crates/test-server/src/step_request.rs	The request of a step, sent as written so a malformed path or body reaches the server.
 sym	crates/test-server/src/step_request.rs	BodyCoding	enum	pub	2	A content coding the runner compresses a request body in.
@@ -156,4 +150,3 @@ sym	crates/test-server/src/step_request.rs	check_members_agree	function	private	
 sym	crates/test-server/src/step_request.rs	count_at	function	private	3	
 sym	crates/test-server/src/step_request.rs	read_body	function	private	2	
 sym	crates/test-server/src/step_request.rs	read_compression	function	private	2	
-sym	crates/test-server/src/step_request.rs	read_headers	function	private	2	

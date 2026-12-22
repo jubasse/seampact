@@ -6,7 +6,6 @@
 mod boot_expectation;
 mod capture;
 mod case_step;
-mod header_expectation;
 mod hmac_sha256;
 mod log_lines_check;
 mod member_checks;
@@ -23,7 +22,6 @@ mod step_request;
 pub use boot_expectation::{BootExpectation, BootVariant};
 pub use capture::{CREDENTIAL_VARIABLES, Capture, CaptureSource};
 pub use case_step::{CaseStep, RequestStep, ScriptStep, StepTiming};
-pub use header_expectation::HeaderExpectation;
 pub use log_lines_check::check_log_lines;
 pub use received_response::{ReceivedResponse, ResponseHeaders};
 pub use recorded_hook_call::{RecordedBucket, RecordedHookCall};
