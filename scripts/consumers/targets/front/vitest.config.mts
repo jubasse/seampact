@@ -39,6 +39,7 @@ const PREBUNDLED_WHEN_INSTALLED = [
   "@ngrx/signals",
   "@ngrx/store",
   "rxjs",
+  "axios",
 ];
 
 interface RunningServer {
