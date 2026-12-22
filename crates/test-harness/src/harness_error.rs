@@ -74,6 +74,16 @@ pub enum HarnessError {
         /// The bound it passes.
         limit: &'static str,
     },
+    /// A wire format a response cannot be read back from.
+    #[error("format '{format_id}', {place}: {reason}")]
+    UnreadableTemplate {
+        /// The format.
+        format_id: String,
+        /// The shape, or `error`.
+        place: String,
+        /// What cannot be read back.
+        reason: String,
+    },
     /// The system gave no random bytes.
     #[error("no random bytes for a uuid: {0}")]
     NoRandomness(getrandom::Error),

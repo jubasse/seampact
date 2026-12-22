@@ -52,3 +52,37 @@ src/placeholders.rs#uuid	packages/tools/http-suite/src/template.ts#TemplateScope
 src/placeholders.rs#deadline	packages/tools/http-suite/src/template.ts#deadline
 src/placeholders.rs#filler	packages/tools/http-suite/src/template.ts#filler
 -	packages/tools/http-suite/src/template.ts#TemplateError.constructor	skip: the placeholder variants of `HarnessError`
+src/format_reader.rs#try_new	packages/tools/http-suite/src/format-reader.ts#formatReaderOf
+src/format_reader.rs#try_new	packages/tools/http-suite/src/format-reader.ts#shapesOf
+src/format_reader.rs#read	packages/tools/http-suite/src/format-reader.ts#formatOf
+src/format_reader.rs#read	packages/tools/http-suite/src/format-reader.ts#expectedShapeOf
+src/format_reader.rs#read_success	packages/tools/http-suite/src/format-reader.ts#readSuccess
+src/format_reader.rs#read_error	packages/tools/http-suite/src/format-reader.ts#readError
+src/template_inversion.rs#with_id_property	packages/tools/http-suite/src/format-reader.ts#emptyBindings
+src/template_inversion.rs#with_id_property	packages/tools/http-suite/src/format-reader.ts#copyOf
+src/template_inversion.rs#record	packages/tools/http-suite/src/format-reader.ts#recordOf
+src/template_inversion.rs#invert	packages/tools/http-suite/src/format-reader.ts#invert
+src/template_inversion.rs#invert_slot	packages/tools/http-suite/src/format-reader.ts#invertSlot
+src/template_inversion.rs#invert_text	packages/tools/http-suite/src/format-reader.ts#invertText
+src/template_inversion.rs#bind_text	packages/tools/http-suite/src/format-reader.ts#bindText
+src/template_inversion.rs#text_agrees	packages/tools/http-suite/src/format-reader.ts#textAgrees
+src/template_inversion.rs#slot_conflict	packages/tools/http-suite/src/format-reader.ts#slotConflict
+src/template_inversion.rs#template_text_of	packages/tools/http-suite/src/format-reader.ts#textOf
+src/template_inversion.rs#invert_array	packages/tools/http-suite/src/format-reader.ts#invertArray
+src/template_inversion.rs#invert_each	packages/tools/http-suite/src/format-reader.ts#invertEach
+src/template_inversion.rs#invert_object	packages/tools/http-suite/src/format-reader.ts#invertObject
+src/template_inversion.rs#slot_named_member	packages/tools/http-suite/src/format-reader.ts#slotNamedMember
+src/template_inversion.rs#holds_each	packages/tools/http-suite/src/format-reader.ts#holdsEach
+src/template_inversion.rs#is_required_member	packages/tools/http-suite/src/format-reader.ts#isRequiredMember
+src/template_inversion.rs#at	packages/tools/http-suite/src/format-reader.ts#at
+src/template_inversion.rs#captures_of	packages/tools/http-suite/src/format-reader.ts#escapeForPattern
+src/readable_template.rs#literal_name_of	packages/tools/http-suite/src/format-reader.ts#literalNameOf
+src/readable_template.rs#refuse_uninvertible	packages/tools/http-suite/src/format-reader.ts#refuseUninvertible
+src/readable_template.rs#refuse_uninvertible_object	packages/tools/http-suite/src/format-reader.ts#refuseUninvertibleObject
+src/readable_template.rs#refuse_code_only_in_text	packages/tools/http-suite/src/format-reader.ts#refuseCodeOnlyInText
+src/readable_template.rs#writes_slot_alone	packages/tools/http-suite/src/format-reader.ts#writesSlotAlone
+src/readable_template.rs#text_mentions_slot	packages/tools/http-suite/src/format-reader.ts#textMentionsSlot
+-	packages/tools/http-suite/src/format-reader.ts#FormatReaderError.constructor	skip: the `HarnessError::UnreadableTemplate` variant
+src/operation_match.rs#operation_answering	packages/tools/http-suite/src/operation-match.ts#operationAnswering
+src/operation_match.rs#operation_answering	packages/tools/http-suite/src/operation-match.ts#pathWithoutQuery
+src/operation_match.rs#path_fits	packages/tools/http-suite/src/operation-match.ts#pathFits
