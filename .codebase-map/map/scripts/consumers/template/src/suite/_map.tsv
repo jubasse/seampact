@@ -1,0 +1,74 @@
+dir	scripts/consumers/template/src/suite		What the sample app shares with the http suite: its contr...
+file	scripts/consumers/template/src/suite/README.md	What the sample app shares with the http suite: its control routes, script format, hook names, boot variants, recorded hook calls, input ...
+file	scripts/consumers/template/src/suite/boot-variants.mts	The boot variants of the sample app (ADR 0015 "Boot tests") and how a boot process tells the runner it started.
+sym	scripts/consumers/template/src/suite/boot-variants.mts	BOOT_APP_OF_VARIANT	constant	export		The app each variant starts as, when it is not the main one.
+sym	scripts/consumers/template/src/suite/boot-variants.mts	BOOT_STARTED_LINE	constant	export		The line a boot process writes to its standard output once the app has started, before it exits with 0.
+sym	scripts/consumers/template/src/suite/boot-variants.mts	BOOT_VARIANTS	constant	export		Each misconfiguration a boot case starts the sample app with: - `missing-authenticate-hook`: the `tasks` api registers no authenticate ho...
+sym	scripts/consumers/template/src/suite/boot-variants.mts	BOOT_VARIANT_ENV	constant	export		The environment variable a boot process reads its variant from; unset, the sample app boots as configured.
+sym	scripts/consumers/template/src/suite/boot-variants.mts	BootApp	alias	export		The sample apps built from another app config than the main one, for the variants that need it: - `allow-listed`: the main config with th...
+sym	scripts/consumers/template/src/suite/boot-variants.mts	BootVariant	alias	export		
+sym	scripts/consumers/template/src/suite/boot-variants.mts	bootVariantOf	function	export		The variant named by a boot process's environment, `undefined` when it names none; an unknown name throws.
+sym	scripts/consumers/template/src/suite/boot-variants.mts	isBootVariant	function	private	2	
+file	scripts/consumers/template/src/suite/control-routes.mts	The test-only routes the sample app serves beside the contract, so a case loads the doubles' script and reads what the hooks recorded and...
+sym	scripts/consumers/template/src/suite/control-routes.mts	HOOK_CALLS_ROUTE	constant	export		`GET`: answers 200 with `{ "calls": RecordedHookCall[] }`, in call order since the last script load: each authenticate and decide call, n...
+sym	scripts/consumers/template/src/suite/control-routes.mts	LOG_LINES_ROUTE	constant	export		`GET`: answers 200 with `{ "lines": string[] }`, every log line the app wrote since the last script load.
+sym	scripts/consumers/template/src/suite/control-routes.mts	SCRIPT_ROUTE	constant	export		`PUT` with the case's script as its JSON body (`SampleAppScript`): the doubles answer from it, and the recorded hook calls and captured l...
+file	scripts/consumers/template/src/suite/hook-names.mts	The names the sample app's hook doubles and handlers record their calls under, which a case reads back and names in the script's `hookFai...
+sym	scripts/consumers/template/src/suite/hook-names.mts	HOLD_HOOK_NAME	constant	export		The hook name a held handler records when it starts waiting, so a case sends its next request then.
+sym	scripts/consumers/template/src/suite/hook-names.mts	OVERRIDDEN_RIGHT	constant	export		The right the sample app maps to a decide hook of its own (CHK-091): its own double answers the right, every other right and rule reaches...
+sym	scripts/consumers/template/src/suite/hook-names.mts	authenticateHookName	function	export		The hook name an authenticate double records: `authenticate:<identity>`.
+sym	scripts/consumers/template/src/suite/hook-names.mts	decideHookName	function	export		The hook name a decide double records: `decide:<right or rule>`.
+sym	scripts/consumers/template/src/suite/hook-names.mts	inputRuleHookName	function	export		The hook name an app input rule's double records, and a `hookFailures` entry gives it to make the rule throw: `input-rule:<name>`, the na...
+sym	scripts/consumers/template/src/suite/hook-names.mts	overriddenDecideHookName	function	export		The hook name the sample app's own decide double records: `decide-override:<right>`.
+sym	scripts/consumers/template/src/suite/hook-names.mts	resolveScopeHookName	function	export		The name a `hookFailures` entry gives the resolve-scope double of `scope`: `resolve-scope:<scope>`.
+file	scripts/consumers/template/src/suite/input-rule-pointers.mts	Where the app input rules of the `input-rules` case point their refusals, as the sample app's library hands them.
+sym	scripts/consumers/template/src/suite/input-rule-pointers.mts	InputRulePointers	interface	export		Where the case's cross-member rule and unnamed rule point: the body root, or, on a library without a rule on the whole object (class-vali...
+sym	scripts/consumers/template/src/suite/input-rule-pointers.mts	ROOT_INPUT_RULE_POINTERS	constant	export		The body root, where a library with object rules points both.
+file	scripts/consumers/template/src/suite/json-reader.mts	Reads a parsed JSON document member by member, each fault named by its JSON pointer: what reads the sample app script.
+sym	scripts/consumers/template/src/suite/json-reader.mts	JsonReader	interface	export		Where a reader reports a fault: `fail` throws the caller's error, naming the pointer.
+sym	scripts/consumers/template/src/suite/json-reader.mts	JsonReader.fail	method	public	2	
+sym	scripts/consumers/template/src/suite/json-reader.mts	JsonValue	alias	export		
+sym	scripts/consumers/template/src/suite/json-reader.mts	MAX_STATUS	constant	private		
+sym	scripts/consumers/template/src/suite/json-reader.mts	MIN_STATUS	constant	private		
+sym	scripts/consumers/template/src/suite/json-reader.mts	arrayAt	function	export		
+sym	scripts/consumers/template/src/suite/json-reader.mts	jsonAt	function	export		A copy of a parsed JSON value, so what is read never shares its members with the caller's object.
+sym	scripts/consumers/template/src/suite/json-reader.mts	objectAt	function	export		
+sym	scripts/consumers/template/src/suite/json-reader.mts	patternAt	function	export		
+sym	scripts/consumers/template/src/suite/json-reader.mts	statusAt	function	export		An HTTP status: an integer from 100 to 599.
+sym	scripts/consumers/template/src/suite/json-reader.mts	stringAt	function	export		
+file	scripts/consumers/template/src/suite/recorded-hook-call.mts	One hook call the sample app records, as the hook-calls control route answers it.
+sym	scripts/consumers/template/src/suite/recorded-hook-call.mts	RecordedBucket	interface	export		The throttle bucket a decide call received (CHK-015): its id, the values of its key sources in declared order, and its limit and window i...
+sym	scripts/consumers/template/src/suite/recorded-hook-call.mts	RecordedHookCall	interface	export		The hook's name, the operation it ran for, and the bucket of a throttle call.
+file	scripts/consumers/template/src/suite/request-signature.mts	The signature a signed request to the sample app carries, computed over the exact body bytes sent.
+sym	scripts/consumers/template/src/suite/request-signature.mts	MILLISECONDS_PER_SECOND	constant	private		
+sym	scripts/consumers/template/src/suite/request-signature.mts	STRIPE_V1_SCHEME	constant	export		`t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>.<body>">`, the timestamped scheme Stripe webhooks use.
+sym	scripts/consumers/template/src/suite/request-signature.mts	signRequestBody	function	export		The signature header value for `body` at `nowMs` (the current time by default).
+file	scripts/consumers/template/src/suite/sample-app-script.mts	The sample app script: what a case loads through the script control route so the app's hook doubles and handlers answer the case's way.
+sym	scripts/consumers/template/src/suite/sample-app-script.mts	DECIDE_PURPOSES	constant	private		
+sym	scripts/consumers/template/src/suite/sample-app-script.mts	DECISION_MEMBERS	constant	private		
+sym	scripts/consumers/template/src/suite/sample-app-script.mts	DENIAL_MEMBERS	constant	private		
+sym	scripts/consumers/template/src/suite/sample-app-script.mts	DecidePurpose	alias	export		Why the boundary asks the decide hook, as `RequirementRequest.purpose.kind` names it.
+sym	scripts/consumers/template/src/suite/sample-app-script.mts	FAILING_HOOK_NAME	constant	private		
+sym	scripts/consumers/template/src/suite/sample-app-script.mts	HOLD_LIMIT_MS	constant	export	2	How long a held handler waits for its release before it answers anyway; below the runner's request timeout.
+sym	scripts/consumers/template/src/suite/sample-app-script.mts	OPERATION_KEY	constant	private		
+sym	scripts/consumers/template/src/suite/sample-app-script.mts	RESULT_ANSWER_MEMBERS	constant	private		
+sym	scripts/consumers/template/src/suite/sample-app-script.mts	SCOPE_MEMBERS	constant	private		
+sym	scripts/consumers/template/src/suite/sample-app-script.mts	SCRIPT_MEMBERS	constant	private		
+sym	scripts/consumers/template/src/suite/sample-app-script.mts	SCRIPT_READER	constant	private		
+sym	scripts/consumers/template/src/suite/sample-app-script.mts	SampleAppScript	interface	export		The script of one case.
+sym	scripts/consumers/template/src/suite/sample-app-script.mts	SampleAppScriptError	class	export		A script the sample app was sent that does not follow the format, named by the JSON pointer of the fault.
+sym	scripts/consumers/template/src/suite/sample-app-script.mts	SampleAppScriptError.constructor	method	public		
+sym	scripts/consumers/template/src/suite/sample-app-script.mts	ScriptedAnswer	alias	export		What a handler answers in place of its own result: a handler result as the server target reads it (`status` and `body`, or `status`, `cod...
+sym	scripts/consumers/template/src/suite/sample-app-script.mts	ScriptedDecision	interface	export		The decide double denies every call for the right or rule `name`, or only the calls of one `purpose` when it is given; any other call ans...
+sym	scripts/consumers/template/src/suite/sample-app-script.mts	ScriptedDenial	interface	export		A denial a double answers with: one of the hook's declared error codes and its params.
+sym	scripts/consumers/template/src/suite/sample-app-script.mts	ScriptedScope	interface	export		The resolve-scope double of one scope kind denies every call with `deny`.
+sym	scripts/consumers/template/src/suite/sample-app-script.mts	THROWING_ANSWER_MEMBERS	constant	private		
+sym	scripts/consumers/template/src/suite/sample-app-script.mts	operationKey	function	export		The operation a double records and an answer is keyed by: `<api>.<operationId>`.
+sym	scripts/consumers/template/src/suite/sample-app-script.mts	parseSampleAppScript	function	export		Reads the body of a script control route request; the sample app answers 400 with the error's message.
+sym	scripts/consumers/template/src/suite/sample-app-script.mts	readAnswer	function	private	2	
+sym	scripts/consumers/template/src/suite/sample-app-script.mts	readAnswers	function	private	2	
+sym	scripts/consumers/template/src/suite/sample-app-script.mts	readDecision	function	private	2	
+sym	scripts/consumers/template/src/suite/sample-app-script.mts	readDenial	function	private	3	
+sym	scripts/consumers/template/src/suite/sample-app-script.mts	readHookFailures	function	private	2	
+sym	scripts/consumers/template/src/suite/sample-app-script.mts	readPurpose	function	private	2	
+sym	scripts/consumers/template/src/suite/sample-app-script.mts	readScopes	function	private	2	

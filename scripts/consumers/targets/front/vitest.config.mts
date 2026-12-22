@@ -5,11 +5,11 @@
 // proxies `/api/` to the server with the prefix stripped, as a reverse proxy in front of a deployed app does.
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { HOOK_CALLS_ROUTE, SCRIPT_ROUTE } from "@seampact/http-suite";
 import { playwright } from "@vitest/browser-playwright";
 import { tsImport } from "tsx/esm/api";
 import { defineConfig, type TestProjectInlineConfiguration } from "vitest/config";
 import type { Vite } from "vitest/node";
+import { HOOK_CALLS_ROUTE, SCRIPT_ROUTE } from "./src/suite/control-routes.mjs";
 import { THROTTLE_RETRY_AFTER_MS, THROTTLED_USER_TOKEN, USER_TOKEN } from "./test/credentials.mjs";
 import "./test/front/provided.mjs";
 

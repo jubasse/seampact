@@ -11,14 +11,6 @@ import type {
   ResolveScopeRequest,
   ScopeResolution,
 } from "@seampact/hooks";
-import {
-  authenticateHookName,
-  decideHookName,
-  OVERRIDDEN_RIGHT,
-  overriddenDecideHookName,
-  resolveScopeHookName,
-  type ScriptedDenial,
-} from "@seampact/http-suite";
 import { createMemoryIdempotencyStore } from "@seampact/idempotency-memory";
 import { verifyTemplateSignature } from "@seampact/signed-webhooks";
 import {
@@ -37,6 +29,14 @@ import {
   USER_TOKEN,
 } from "../test/credentials.mjs";
 import { bootVariantIs, withoutMemberUnder } from "./boot-variant.mjs";
+import {
+  authenticateHookName,
+  decideHookName,
+  OVERRIDDEN_RIGHT,
+  overriddenDecideHookName,
+  resolveScopeHookName,
+} from "./suite/hook-names.mjs";
+import type { ScriptedDenial } from "./suite/sample-app-script.mjs";
 import {
   recordHookCall,
   scriptedDecision,

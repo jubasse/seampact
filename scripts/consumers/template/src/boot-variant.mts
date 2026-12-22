@@ -5,7 +5,7 @@ import {
   type BootApp,
   type BootVariant,
   bootVariantOf,
-} from "@seampact/http-suite";
+} from "./suite/boot-variants.mjs";
 
 export const BOOT_VARIANT: BootVariant | undefined = bootVariantOf(process.env);
 

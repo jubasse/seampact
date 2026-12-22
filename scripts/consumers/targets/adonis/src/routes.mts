@@ -1,7 +1,6 @@
 // The consumer's start/routes: the http suite's control routes, the framework-route boot variants' route, and each
 // api's routes with the shared hooks, each controller imported lazily, and the `inputRules` api's with its app rules.
 import type { HttpContext, Router } from "@adonisjs/core/http";
-import { HOOK_CALLS_ROUTE, LOG_LINES_ROUTE, SCRIPT_ROUTE } from "@seampact/http-suite";
 import * as InputRulesAdonis from "../generated/server/inputRules/index.js";
 import * as TasksAdonis from "../generated/server/tasks/index.js";
 import * as TasksDevicesAdonis from "../generated/server/tasksDevices/index.js";
@@ -28,6 +27,7 @@ import {
 import { inputRules } from "./input-rules.mjs";
 import { tasksPagingHooks } from "./paging-handlers.mjs";
 import { tasksResponsesHooks } from "./responses-handlers.mjs";
+import { HOOK_CALLS_ROUTE, LOG_LINES_ROUTE, SCRIPT_ROUTE } from "./suite/control-routes.mjs";
 import {
   type ControlReply,
   hookCallsReply,

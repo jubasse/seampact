@@ -3,12 +3,8 @@
 // framework learns from the request.
 import { type ChildProcess, spawn } from "node:child_process";
 import { createInterface } from "node:readline";
-import {
-  BOOT_VARIANT_ENV,
-  type BootVariant,
-  outsideTargetsReason,
-  type SuiteCase,
-} from "@seampact/http-suite";
+import { outsideTargetsReason, type SuiteCase } from "@seampact/http-suite";
+import { BOOT_VARIANT_ENV, type BootVariant } from "../src/suite/boot-variants.mjs";
 
 /** The line the serve process writes once it listens, followed by its base URL. */
 export const SERVING_LINE_PREFIX = "seampact-suite: serving ";

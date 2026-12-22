@@ -4,7 +4,6 @@
 // runs the same app on Express 4.
 import { once } from "node:events";
 import type { AddressInfo } from "node:net";
-import { HOOK_CALLS_ROUTE, LOG_LINES_ROUTE, SCRIPT_ROUTE } from "@seampact/http-suite";
 import express, { type Response } from "express";
 import * as InputRulesExpress from "../generated/server/inputRules/index.js";
 import * as TasksExpress from "../generated/server/tasks/index.js";
@@ -39,6 +38,7 @@ import { inputRules } from "../src/input-rules.mjs";
 import { inputRulesHandlers } from "../src/input-rules-handlers.mjs";
 import { tasksPagingHandlers, tasksPagingHooks } from "../src/paging-handlers.mjs";
 import { tasksResponsesHandlers, tasksResponsesHooks } from "../src/responses-handlers.mjs";
+import { HOOK_CALLS_ROUTE, LOG_LINES_ROUTE, SCRIPT_ROUTE } from "../src/suite/control-routes.mjs";
 import {
   type ControlReply,
   hookCallsReply,

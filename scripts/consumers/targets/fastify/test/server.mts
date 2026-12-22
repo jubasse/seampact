@@ -3,7 +3,6 @@
 // answer the requests the plugins never see in each api's format, on a free local port. The app collects its routes
 // first, for the plugins' framework-route check at ready.
 import compress from "@fastify/compress";
-import { HOOK_CALLS_ROUTE, LOG_LINES_ROUTE, SCRIPT_ROUTE } from "@seampact/http-suite";
 import Fastify, { type FastifyError, type FastifyReply, type FastifyRequest } from "fastify";
 import * as InputRulesFastify from "../generated/server/inputRules/index.js";
 import * as TasksFastify from "../generated/server/tasks/index.js";
@@ -38,6 +37,7 @@ import { inputRules } from "../src/input-rules.mjs";
 import { inputRulesHandlers } from "../src/input-rules-handlers.mjs";
 import { tasksPagingHandlers, tasksPagingHooks } from "../src/paging-handlers.mjs";
 import { tasksResponsesHandlers, tasksResponsesHooks } from "../src/responses-handlers.mjs";
+import { HOOK_CALLS_ROUTE, LOG_LINES_ROUTE, SCRIPT_ROUTE } from "../src/suite/control-routes.mjs";
 import {
   type ControlReply,
   hookCallsReply,

@@ -3,8 +3,11 @@
 // body root. The rules module defines decorated classes on class-validator, so the metadata polyfill loads first, as
 // in the server.
 import "reflect-metadata";
-import { type InputRulePointers, ROOT_INPUT_RULE_POINTERS } from "@seampact/http-suite";
 import { inputRules } from "../src/input-rules.mjs";
+import {
+  type InputRulePointers,
+  ROOT_INPUT_RULE_POINTERS,
+} from "../src/suite/input-rule-pointers.mjs";
 
 const RULES_ARE_CLASSES = typeof inputRules.scheduleTask.body === "function";
 
