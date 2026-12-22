@@ -122,7 +122,7 @@ export class HooksController implements TasksNest.HooksEndpoints {
 }
 
 @Controller()
-export class InternalController implements TasksServiceNest.InternalEndpoints {
+export class InternalController implements TasksServiceNest.TasksEndpoints {
   @TasksServiceNest.getTask()
   getTask(@TasksServiceNest.getTask.input() input: TasksService.GetTaskInput) {
     return tasksServiceHandlers.getTask(input);
@@ -130,7 +130,7 @@ export class InternalController implements TasksServiceNest.InternalEndpoints {
 }
 
 @Controller()
-export class InternalWritesController implements TasksServiceWritesNest.InternalWritesEndpoints {
+export class InternalWritesController implements TasksServiceWritesNest.TasksEndpoints {
   @TasksServiceWritesNest.createTask()
   createTask(@TasksServiceWritesNest.createTask.input() input: TasksServiceWrites.CreateTaskInput) {
     return tasksServiceWritesHandlers.createTask(input);

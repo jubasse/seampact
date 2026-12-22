@@ -1,5 +1,6 @@
 // Body streams of the Web-standard server profile: a gzip, deflate or br body decoded with the runtime's
-// `DecompressionStream`, and a stream read into bytes within a cap.
+// `DecompressionStream` (gzip with `node:zlib` where provided), and a stream read into bytes within a cap.
+import { zlibGunzipped } from "./gzip-members.js";
 import { IDENTITY_ENCODING } from "./transport-checks.js";
 
 // The content codings the boundary decodes, by their `DecompressionStream` format.
@@ -45,6 +46,10 @@ export function decodedStream(source: ByteStream, coding: string): ByteStream | 
   const decoder = decoderOf(coding);
 
   if (decoder === undefined) return undefined;
+
+  const membersDecoded = coding === "gzip" ? zlibGunzipped(source) : undefined;
+
+  if (membersDecoded !== undefined) return membersDecoded;
 
   const input: ReadableStream<DecoderChunk> = source.pipeThrough(
     new TransformStream<Uint8Array, Bytes>({

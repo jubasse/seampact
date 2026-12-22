@@ -84,13 +84,13 @@ export async function startServer(): Promise<RunningServer> {
   );
   app.use(
     TasksServiceExpress.router({
-      handlers: { InternalEndpoints: tasksServiceHandlers },
+      handlers: { TasksEndpoints: tasksServiceHandlers },
       hooks: tasksServiceHooks(),
     }),
   );
   app.use(
     TasksServiceWritesExpress.router({
-      handlers: { InternalWritesEndpoints: tasksServiceWritesHandlers },
+      handlers: { TasksEndpoints: tasksServiceWritesHandlers },
       hooks: tasksServiceWritesHooks(),
     }),
   );

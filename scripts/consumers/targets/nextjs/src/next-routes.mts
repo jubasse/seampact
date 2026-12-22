@@ -44,13 +44,13 @@ export const tasksRouteHandler = tasksRouteHandlerOf({
 });
 
 export const tasksServiceHandler = tasksServiceRouteHandler({
-  handlers: { InternalEndpoints: tasksServiceHandlers },
+  handlers: { TasksEndpoints: tasksServiceHandlers },
   hooks: tasksServiceHooks(),
   clientAddress,
 });
 
 export const tasksServiceWritesHandler = tasksServiceWritesRouteHandler({
-  handlers: { InternalWritesEndpoints: tasksServiceWritesHandlers },
+  handlers: { TasksEndpoints: tasksServiceWritesHandlers },
   hooks: tasksServiceWritesHooks(),
   clientAddress,
 });

@@ -119,11 +119,11 @@ export async function startServer(): Promise<RunningServer> {
     ...tasksRegistration(),
   });
   await app.register(TasksServiceFastify.plugin, {
-    handlers: { InternalEndpoints: tasksServiceHandlers },
+    handlers: { TasksEndpoints: tasksServiceHandlers },
     hooks: tasksServiceHooks(),
   });
   await app.register(TasksServiceWritesFastify.plugin, {
-    handlers: { InternalWritesEndpoints: tasksServiceWritesHandlers },
+    handlers: { TasksEndpoints: tasksServiceWritesHandlers },
     hooks: tasksServiceWritesHooks(),
   });
   await app.register(TasksDevicesFastify.plugin, {
