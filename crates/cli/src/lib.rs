@@ -30,6 +30,7 @@ mod modelines;
 pub mod oracle;
 mod run_cli;
 mod stop;
+mod test_client_command;
 
 use seampact_diagnostics::RuleId;
 

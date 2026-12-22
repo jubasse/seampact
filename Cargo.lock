@@ -1826,6 +1826,8 @@ dependencies = [
  "seampact-pipeline",
  "seampact-span",
  "seampact-target",
+ "seampact-test-client",
+ "seampact-test-harness",
  "seampact-writer",
  "serde",
  "serde_json",

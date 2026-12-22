@@ -130,6 +130,7 @@ sym	crates/test-client/src/reference_contract.rs	ENTRY_FILE	constant	private
 sym	crates/test-client/src/reference_contract.rs	REFERENCE_FILES	constant	private		Every file of `fixtures/reference`, so the binary compiles the contract without the repository.
 sym	crates/test-client/src/reference_contract.rs	ReferenceContract	struct	pub		The IR of each api of the reference contract, as the run compiles it.
 sym	crates/test-client/src/reference_contract.rs	ReferenceContract.compile	method	pub	2	Compiles the embedded `fixtures/reference` workspace for `profile`.
+sym	crates/test-client/src/reference_contract.rs	ReferenceContract.has_api	method	pub		Whether the reference contract has an api of this name.
 sym	crates/test-client/src/reference_contract.rs	ReferenceContract.operation	method	pub	3	The contract of `api` and its operation `operation`.
 sym	crates/test-client/src/reference_contract.rs	reference_file	macro	private		
 sym	crates/test-client/src/reference_contract.rs	refuse_errors	function	private	2	

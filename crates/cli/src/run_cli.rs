@@ -23,6 +23,7 @@ use crate::generate_command::{GenerateOptions, generate_command};
 use crate::init_command::{EditorSchemasPolicy, InitOptions, InitWrite, init_command};
 use crate::init_starter::StarterContent;
 use crate::lint_command::lint_command;
+use crate::test_client_command::{TestClientOptions, test_client_command};
 use crate::{
     CliError, EXIT_REFUSED, EXIT_SUCCESS, EXIT_USAGE, OptionKind, OptionSpec, ParsedArgs,
     Positionals, parse_command_args,
@@ -66,13 +67,18 @@ pub(crate) fn run_command_with(
         return Ok(EXIT_SUCCESS);
     }
 
-    let waiting_flag = rest.iter().find(|argument| {
-        let flag_name = argument
-            .split_once('=')
-            .map_or(argument.as_str(), |(name, _)| name);
+    // What follows `--` on a `test` line belongs to the driver command, flags included.
+    let is_test_line = command_name == Command::Test.as_str();
+    let waiting_flag = rest
+        .iter()
+        .take_while(|argument| !(is_test_line && *argument == DRIVER_SEPARATOR))
+        .find(|argument| {
+            let flag_name = argument
+                .split_once('=')
+                .map_or(argument.as_str(), |(name, _)| name);
 
-        WAITING_FLAGS.contains(&flag_name)
-    });
+            WAITING_FLAGS.contains(&flag_name)
+        });
 
     if let Some(waiting_flag) = waiting_flag {
         return Ok(not_available(io, &format!("The flag '{waiting_flag}'")));
@@ -95,6 +101,7 @@ pub(crate) fn run_command_with(
         Command::Diff => run_diff(rest, io),
         Command::Explain => run_explain(rest, io),
         Command::Bundle => run_bundle(rest, io),
+        Command::Test => run_test(rest, io),
     }
 }
 
@@ -324,6 +331,58 @@ fn run_bundle(args: &[String], io: &mut dyn CliIo) -> Result<i32, CliError> {
     };
 
     bundle_command(&config_location_of(&parsed, io), &options, io)
+}
+
+/// Ends the options of `test client`; the driver command follows.
+const DRIVER_SEPARATOR: &str = "--";
+
+fn run_test(args: &[String], io: &mut dyn CliIo) -> Result<i32, CliError> {
+    let client_arguments = match args.split_first() {
+        Some((subcommand, rest)) if subcommand == "client" => rest,
+        _ => return Ok(usage_error(io, "`test` takes a subcommand: `client`.")),
+    };
+    let mut halves = client_arguments.splitn(2, |argument| argument == DRIVER_SEPARATOR);
+    let own_arguments = halves.next().unwrap_or_default();
+    let parsed = match parse_command_args(
+        own_arguments,
+        &[
+            text_option("target"),
+            text_option("apis"),
+            text_option("report"),
+        ],
+        Positionals::Refused,
+    ) {
+        Ok(parsed) => parsed,
+        Err(error) => return Ok(usage_error(io, error.message())),
+    };
+
+    let Some(target) = parsed.text("target").filter(|target| !target.is_empty()) else {
+        return Ok(usage_error(io, "`test client` needs `--target <id>`."));
+    };
+
+    let Some((driver_program, driver_arguments)) = halves.next().and_then(<[String]>::split_first)
+    else {
+        return Ok(usage_error(
+            io,
+            "`test client` needs the driver command after `--`.",
+        ));
+    };
+
+    let apis: Vec<String> = parsed
+        .text("apis")
+        .map(|list| list.split(',').map(str::to_owned).collect())
+        .unwrap_or_default();
+    let options = TestClientOptions {
+        target: target.to_owned(),
+        apis,
+        report_file: parsed
+            .text("report")
+            .map(|path| node_path::resolve(io.cwd(), path)),
+        driver_program: driver_program.clone(),
+        driver_arguments: driver_arguments.to_vec(),
+    };
+
+    test_client_command(&options, io)
 }
 
 /// The options `generate` and `check` share: where the config is and the local bundles.

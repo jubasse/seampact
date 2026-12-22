@@ -78,6 +78,12 @@ impl ReferenceContract {
         Ok(Self { contracts })
     }
 
+    /// Whether the reference contract has an api of this name.
+    #[must_use]
+    pub fn has_api(&self, api: &str) -> bool {
+        self.contracts.contains_key(api)
+    }
+
     /// The contract of `api` and its operation `operation`.
     ///
     /// # Errors

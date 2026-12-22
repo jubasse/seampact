@@ -236,6 +236,7 @@ sym	crates/cli/src/lib.rs	modelines	module	private
 sym	crates/cli/src/lib.rs	oracle	module	pub	2	
 sym	crates/cli/src/lib.rs	run_cli	module	private	2	
 sym	crates/cli/src/lib.rs	stop	module	private		
+sym	crates/cli/src/lib.rs	test_client_command	module	private		
 file	crates/cli/src/line_end.rs	The line ends of a text, `\r?\n` as the TypeScript's `LINE_END` reads them.
 sym	crates/cli/src/line_end.rs	first_line_end	function	pub(crate)		The first line end of `text`, `\r\n` or `\n`, and the byte offset it starts at.
 sym	crates/cli/src/line_end.rs	split_lines	function	pub(crate)		`text.split(/\r?\n/)`: each line without its end; a lone `\r` at the very end stays.
@@ -272,6 +273,7 @@ sym	crates/cli/src/oracle.rs	openapi	module	private
 sym	crates/cli/src/oracle.rs	recorded	module	private		
 sym	crates/cli/src/oracle.rs	tool_subject	module	private		
 file	crates/cli/src/run_cli.rs	The two entries of the CLI: [`run_command`] dispatches one command line, [`run_cli`] prints a bug as the binary does.
+sym	crates/cli/src/run_cli.rs	DRIVER_SEPARATOR	constant	private	2	Ends the options of `test client`; the driver command follows.
 sym	crates/cli/src/run_cli.rs	EDITOR_SCHEMAS_FLAG	constant	private		A bare `--editor-schemas` asks for the default policy.
 sym	crates/cli/src/run_cli.rs	HELP_ARGUMENTS	constant	private		
 sym	crates/cli/src/run_cli.rs	PLUGIN_RUN_OPTIONS	constant	private		The options `generate` and `check` share: where the config is and the local bundles.
@@ -294,10 +296,20 @@ sym	crates/cli/src/run_cli.rs	run_explain	function	private	2
 sym	crates/cli/src/run_cli.rs	run_generate	function	private	2	
 sym	crates/cli/src/run_cli.rs	run_init	function	private	2	
 sym	crates/cli/src/run_cli.rs	run_lint	function	private	2	
-sym	crates/cli/src/run_cli.rs	text_option	function	private	18	
-sym	crates/cli/src/run_cli.rs	usage_error	function	pub(crate)	19	Prints a `cli.usage` problem and the usage text, and answers the usage exit code.
+sym	crates/cli/src/run_cli.rs	run_test	function	private	2	
+sym	crates/cli/src/run_cli.rs	text_option	function	private	21	
+sym	crates/cli/src/run_cli.rs	usage_error	function	pub(crate)	23	Prints a `cli.usage` problem and the usage text, and answers the usage exit code.
 sym	crates/cli/src/run_cli.rs	usage_text	function	private	3	
 file	crates/cli/src/stop.rs	What stops a read of the CLI: problems the user fixes, or a failure of the run.
 sym	crates/cli/src/stop.rs	Stop	enum	pub(crate)		What stops a read that gives a value.
 sym	crates/cli/src/stop.rs	Stop.from	method	public		
 sym	crates/cli/src/stop.rs	Stop.from	method	public	2	
+file	crates/cli/src/test_client_command.rs	`seampact test client`: the scripted cases served on a local port, the driver that calls the generated client, and the judgement of each ...
+sym	crates/cli/src/test_client_command.rs	CLIENT_URL_VARIABLE	constant	private		The environment variable the driver reads the fake server's address from.
+sym	crates/cli/src/test_client_command.rs	TestClientOptions	struct	pub(crate)		What one `test client` command line asks for.
+sym	crates/cli/src/test_client_command.rs	exit_code_of	function	private	2	
+sym	crates/cli/src/test_client_command.rs	harness_error	function	private	4	
+sym	crates/cli/src/test_client_command.rs	print_cases	function	private	2	Prints each failure, the refused cases and the count of each outcome.
+sym	crates/cli/src/test_client_command.rs	run_driver	function	private	2	
+sym	crates/cli/src/test_client_command.rs	suite_error	function	private	5	
+sym	crates/cli/src/test_client_command.rs	test_client_command	function	pub(crate)		Runs the client cases against the driver and answers the exit code: 0 when the driver ran to its end, no case failed and at least one pas...
