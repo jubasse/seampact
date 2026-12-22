@@ -1,8 +1,10 @@
 //! The error of the server suite.
 
+use seampact_test_harness::{HarnessError, SuiteProfile};
+
 use crate::request_signature::STRIPE_V1_SCHEME;
 
-/// Why a step cannot be run.
+/// Why a run or a step cannot go on.
 #[derive(Debug, thiserror::Error)]
 pub enum ServerSuiteError {
     /// A signature scheme the runner does not compute.
@@ -11,4 +13,39 @@ pub enum ServerSuiteError {
         /// The scheme the case names.
         scheme: String,
     },
+    /// A signing key the digest refuses.
+    #[error("cannot sign with the secret: {0}")]
+    SigningKey(hmac::digest::InvalidLength),
+    /// The boot profile starts the app itself.
+    #[error("the boot profile sends no request; a boot run checks its cases")]
+    BootProfile,
+    /// Cases that do not run in the profile of the run.
+    #[error("the cases {} do not run in the '{profile}' profile", ids.join(", "))]
+    ForeignCases {
+        /// The case ids.
+        ids: Vec<String>,
+        /// The profile of the run.
+        profile: SuiteProfile,
+    },
+    /// A pack profile run without the reader of its format.
+    #[error("the '{profile}' profile reads responses through a format reader")]
+    ReaderMissing {
+        /// The profile of the run.
+        profile: SuiteProfile,
+    },
+    /// A reader given to a profile that is no pack's.
+    #[error("the '{profile}' profile reads bare responses and takes no format reader")]
+    ReaderMisplaced {
+        /// The profile of the run.
+        profile: SuiteProfile,
+    },
+    /// A refusal of a case the run does not hold, so a stale refusal is removed.
+    #[error("refusals name cases this run does not hold: {}", ids.join(", "))]
+    UnknownRefusals {
+        /// The case ids.
+        ids: Vec<String>,
+    },
+    /// A case or a report the harness refuses.
+    #[error(transparent)]
+    Harness(#[from] HarnessError),
 }

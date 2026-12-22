@@ -47,7 +47,8 @@ impl RequestSignature {
 
         let timestamp = i128::from(now_unix_seconds) - i128::from(self.age_seconds);
         let signed = format!("{timestamp}.{body}");
-        let code = hmac_sha256(filled_secret.as_bytes(), signed.as_bytes());
+        let code = hmac_sha256(filled_secret.as_bytes(), signed.as_bytes())
+            .map_err(ServerSuiteError::SigningKey)?;
         let mut value = format!("t={timestamp},v1=");
 
         for byte in code {

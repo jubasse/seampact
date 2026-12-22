@@ -13,11 +13,29 @@ sym	crates/test-server/src/capture.rs	BODY_TEXT_CAPTURE_MEMBERS	constant	private
 sym	crates/test-server/src/capture.rs	CREDENTIAL_VARIABLES	constant	pub		The variable names the runner fills from its credentials; a capture cannot take one.
 sym	crates/test-server/src/capture.rs	Capture	struct	pub		A named value of the response.
 sym	crates/test-server/src/capture.rs	CaptureSource	enum	pub	2	Where a captured value comes from.
+sym	crates/test-server/src/capture.rs	CaptureSource.value_in	method	pub(crate)		The value the source names in `response`, `None` when the response holds none.
+sym	crates/test-server/src/capture.rs	CaptureSource.written	method	pub(crate)	2	The source as the case writes it.
 sym	crates/test-server/src/capture.rs	HEADER_CAPTURE_MEMBERS	constant	private		
 sym	crates/test-server/src/capture.rs	read_body_text_source	function	private	2	
 sym	crates/test-server/src/capture.rs	read_captures	function	pub(crate)		The captures of a step, in the order the case writes them.
 sym	crates/test-server/src/capture.rs	read_header_pattern	function	private	2	
 sym	crates/test-server/src/capture.rs	read_source	function	private	2	
+file	crates/test-server/src/case_run.rs	Runs the steps of one case, one after another, and answers each mismatch.
+sym	crates/test-server/src/case_run.rs	BackgroundRun	typedef	private		
+sym	crates/test-server/src/case_run.rs	CaseRun	struct	pub(crate)		The state of the case being run.
+sym	crates/test-server/src/case_run.rs	CaseRun.check_hook_calls	method	private	2	
+sym	crates/test-server/src/case_run.rs	CaseRun.filled_expectation	method	private	2	
+sym	crates/test-server/src/case_run.rs	CaseRun.hook_call_recorded	method	private	2	
+sym	crates/test-server/src/case_run.rs	CaseRun.log_lines_failures	method	private	2	
+sym	crates/test-server/src/case_run.rs	CaseRun.read_through_format	method	private	2	A case written in bare terms sees a pack's response as the bare format would have written it.
+sym	crates/test-server/src/case_run.rs	CaseRun.release_background	method	private	2	A step failed before the case released what it holds: an empty script releases a held request, so none outlives its case and answers from...
+sym	crates/test-server/src/case_run.rs	CaseRun.run	method	pub(crate)	5	Each mismatch of the case, none when it passes.
+sym	crates/test-server/src/case_run.rs	CaseRun.run_step	method	private	3	
+sym	crates/test-server/src/case_run.rs	CaseRun.run_steps	method	private	2	
+sym	crates/test-server/src/case_run.rs	CaseRun.scope	method	private	7	
+sym	crates/test-server/src/case_run.rs	CaseRun.take_capture	method	private	2	The failure of a capture the response does not hold.
+sym	crates/test-server/src/case_run.rs	HOOK_CALL_POLL	constant	private		
+sym	crates/test-server/src/case_run.rs	join_background	function	private	3	
 file	crates/test-server/src/case_step.rs	A step of a case: a request and its expectation, or a script load.
 sym	crates/test-server/src/case_step.rs	CaseStep	enum	pub		One step.
 sym	crates/test-server/src/case_step.rs	CaseStep.read	method	pub(crate)	2	
@@ -29,27 +47,51 @@ sym	crates/test-server/src/case_step.rs	ScriptStep	struct	pub	2	Another script, 
 sym	crates/test-server/src/case_step.rs	ScriptStep.read	method	private	9	
 sym	crates/test-server/src/case_step.rs	StepTiming	enum	pub	2	When the response of a step is checked.
 sym	crates/test-server/src/case_step.rs	read_title	function	private	3	
+file	crates/test-server/src/control_routes.rs	The routes a sample app serves beside the contract: a script load, the hook calls it recorded and the lines it logged, under the same pat...
+sym	crates/test-server/src/control_routes.rs	HOOK_CALLS_ROUTE	constant	private		
+sym	crates/test-server/src/control_routes.rs	HttpTarget.hook_calls	method	pub(crate)		The hook calls recorded since the last script load, in call order.
+sym	crates/test-server/src/control_routes.rs	HttpTarget.load_script	method	pub(crate)		Loads the doubles' script, which empties the recorded calls and log lines.
+sym	crates/test-server/src/control_routes.rs	HttpTarget.log_lines	method	pub(crate)		The lines the app logged since the last script load.
+sym	crates/test-server/src/control_routes.rs	HttpTarget.read_control_route	method	private	3	
+sym	crates/test-server/src/control_routes.rs	LOG_LINES_ROUTE	constant	private		
+sym	crates/test-server/src/control_routes.rs	NO_CONTENT	constant	private		
+sym	crates/test-server/src/control_routes.rs	OK	constant	private		
+sym	crates/test-server/src/control_routes.rs	SCRIPT_ROUTE	constant	private		
 file	crates/test-server/src/hmac_sha256.rs	HMAC-SHA256 (RFC 2104).
-sym	crates/test-server/src/hmac_sha256.rs	BLOCK_LENGTH	constant	private		The block length of SHA-256, in bytes.
-sym	crates/test-server/src/hmac_sha256.rs	INNER_PAD	constant	private		
-sym	crates/test-server/src/hmac_sha256.rs	OUTER_PAD	constant	private		
-sym	crates/test-server/src/hmac_sha256.rs	hmac_sha256	function	pub(crate)		The authentication code of `message` under `key`.
+sym	crates/test-server/src/hmac_sha256.rs	hmac_sha256	function	pub(crate)		The authentication code of `message` under `key`, of any length.
+file	crates/test-server/src/http_target.rs	The server under test: requests sent as written, redirects and error statuses answered as they are.
+sym	crates/test-server/src/http_target.rs	BODY_METHODS	constant	private		The methods whose request carries a length even without a body, as `fetch` sends them.
+sym	crates/test-server/src/http_target.rs	BYTE_ORDER_MARK	constant	private		
+sym	crates/test-server/src/http_target.rs	HttpTarget	struct	pub(crate)		The base URL and the client that sends to it.
+sym	crates/test-server/src/http_target.rs	HttpTarget.new	method	pub(crate)		
+sym	crates/test-server/src/http_target.rs	HttpTarget.send	method	pub(crate)	2	
+sym	crates/test-server/src/http_target.rs	HttpTarget.url_of	method	private		The URL of `target`, normalised as `fetch` does: what is not encoded yet is encoded, dot segments are resolved.
+sym	crates/test-server/src/http_target.rs	OutgoingRequest	struct	pub(crate)		A request ready to send.
 file	crates/test-server/src/lib.rs	What `seampact test server` runs: the server conformance cases, sent to a running server.
 sym	crates/test-server/src/lib.rs	boot_expectation	module	private		
 sym	crates/test-server/src/lib.rs	capture	module	private		
+sym	crates/test-server/src/lib.rs	case_run	module	private		
 sym	crates/test-server/src/lib.rs	case_step	module	private		
+sym	crates/test-server/src/lib.rs	control_routes	module	private		
 sym	crates/test-server/src/lib.rs	hmac_sha256	module	private		
+sym	crates/test-server/src/lib.rs	http_target	module	private		
 sym	crates/test-server/src/lib.rs	log_lines_check	module	private		
 sym	crates/test-server/src/lib.rs	member_checks	module	private		
+sym	crates/test-server/src/lib.rs	outgoing_request	module	private		
 sym	crates/test-server/src/lib.rs	received_response	module	private		
 sym	crates/test-server/src/lib.rs	recorded_hook_call	module	private		
+sym	crates/test-server/src/lib.rs	report_file	module	private		
 sym	crates/test-server/src/lib.rs	request_signature	module	private		
 sym	crates/test-server/src/lib.rs	response_check	module	private		
+sym	crates/test-server/src/lib.rs	runner	module	private		
 sym	crates/test-server/src/lib.rs	sample_app_script	module	private		
 sym	crates/test-server/src/lib.rs	server_case	module	private		
 sym	crates/test-server/src/lib.rs	server_suite_error	module	private		
+sym	crates/test-server/src/lib.rs	shipped_cases	module	private		
+sym	crates/test-server/src/lib.rs	step_error	module	private		
 sym	crates/test-server/src/lib.rs	step_expectation	module	private		
 sym	crates/test-server/src/lib.rs	step_request	module	private		
+sym	crates/test-server/src/lib.rs	suite_credentials	module	private		
 file	crates/test-server/src/log_lines_check.rs	Checks the lines an app logged while one step ran against the step's log lines expectation.
 sym	crates/test-server/src/log_lines_check.rs	check_log_lines	function	pub		Every mismatch: a `contains` text no line holds, or an `excludes` text some line holds.
 sym	crates/test-server/src/log_lines_check.rs	listed	function	private	3	
@@ -59,6 +101,18 @@ sym	crates/test-server/src/member_checks.rs	is_lowercase_header_name	function	pr
 sym	crates/test-server/src/member_checks.rs	refusal	function	pub(crate)		A member that has the right JSON type and breaks a rule of the case format.
 sym	crates/test-server/src/member_checks.rs	strings_at	function	pub(crate)		The strings of the array at `pointer`, in order.
 sym	crates/test-server/src/member_checks.rs	whole_number_at	function	pub(crate)		The whole number of `range` at `pointer`, else refused with `reason`.
+file	crates/test-server/src/outgoing_request.rs	Turns the request of a step into the bytes to send: placeholders filled, body compressed and signed.
+sym	crates/test-server/src/outgoing_request.rs	CONTENT_ENCODING	constant	private		
+sym	crates/test-server/src/outgoing_request.rs	CONTENT_TYPE	constant	private		
+sym	crates/test-server/src/outgoing_request.rs	HEADER_WHITESPACE	constant	private		The characters `fetch` trims from a header value.
+sym	crates/test-server/src/outgoing_request.rs	JSON_MEDIA	constant	private		
+sym	crates/test-server/src/outgoing_request.rs	RESOLUTION_ORIGIN	constant	private		The origin a captured link is resolved under; only its path and query are sent to the target.
+sym	crates/test-server/src/outgoing_request.rs	compressed	function	private	4	The body as one gzip stream of `members` members, then damaged as the case asks.
+sym	crates/test-server/src/outgoing_request.rs	filled_path	function	private	2	A path filled from a response (`{{nextPage}}`) must stay on the target: `@host/x` or `//host/x` would send the request and its credential...
+sym	crates/test-server/src/outgoing_request.rs	has_header	function	private	3	
+sym	crates/test-server/src/outgoing_request.rs	now_unix_seconds	function	private	2	A clock before 1970 signs as 1970, which the server then refuses.
+sym	crates/test-server/src/outgoing_request.rs	outgoing_request	function	pub(crate)		The request to send; `capture_targets` holds, per capture name, the path and query of the request whose response it came from.
+sym	crates/test-server/src/outgoing_request.rs	query_of	function	private	2	The `query` member, encoded as `URLSearchParams` writes it.
 file	crates/test-server/src/received_response.rs	A response as the runner read it: the status, the headers, the body text and its JSON value.
 sym	crates/test-server/src/received_response.rs	REPEATED_HEADER_SEPARATOR	constant	private		The separator of the values of a header sent more than once.
 sym	crates/test-server/src/received_response.rs	ReceivedResponse	struct	pub		One response.
@@ -71,8 +125,12 @@ sym	crates/test-server/src/recorded_hook_call.rs	BUCKET_MEMBERS	constant	private
 sym	crates/test-server/src/recorded_hook_call.rs	HOOK_CALL_MEMBERS	constant	private		
 sym	crates/test-server/src/recorded_hook_call.rs	RecordedBucket	struct	pub	2	A throttle bucket; the key digest is left out, each target computes it its own way.
 sym	crates/test-server/src/recorded_hook_call.rs	RecordedBucket.read	method	private	4	
+sym	crates/test-server/src/recorded_hook_call.rs	RecordedBucket.to_json	method	private	3	
 sym	crates/test-server/src/recorded_hook_call.rs	RecordedHookCall	struct	pub		The hook's name, the operation it ran for and the bucket of a throttle call.
 sym	crates/test-server/src/recorded_hook_call.rs	RecordedHookCall.read	method	pub(crate)	2	
+sym	crates/test-server/src/recorded_hook_call.rs	RecordedHookCall.to_json	method	pub(crate)		The call as a case writes it, its members in the format's order.
+file	crates/test-server/src/report_file.rs	Where the report of a profile is written.
+sym	crates/test-server/src/report_file.rs	report_file_of	function	pub		The report file of `profile` in `directory`: `http-suite-pack-spring.json` for `pack:spring`.
 file	crates/test-server/src/request_signature.rs	The signature a case's `sign` member asks for, computed over the exact body bytes sent.
 sym	crates/test-server/src/request_signature.rs	RequestSignature	struct	pub		A signature the runner computes, timestamped `age_seconds` before now.
 sym	crates/test-server/src/request_signature.rs	RequestSignature.header_value	method	pub		The value of the signature header for `body`, signed with the secret once filled.
@@ -87,6 +145,11 @@ sym	crates/test-server/src/response_check.rs	mismatch	function	private	5
 sym	crates/test-server/src/response_check.rs	not_json	function	private		
 sym	crates/test-server/src/response_check.rs	quoted	function	private	3	
 sym	crates/test-server/src/response_check.rs	subset_mismatches	function	private	2	Objects match member by member, arrays element by element with the same length, other values by equality.
+file	crates/test-server/src/runner.rs	Runs the cases of one profile against a server and answers the report.
+sym	crates/test-server/src/runner.rs	DEFAULT_REQUEST_TIMEOUT	constant	pub		How long a request may take, and a waited-for hook call may take to show.
+sym	crates/test-server/src/runner.rs	SuiteRun	struct	pub		What a run sends its cases to and how it reads the answers.
+sym	crates/test-server/src/runner.rs	check_run	function	private	2	
+sym	crates/test-server/src/runner.rs	run_suite	function	pub		Runs `cases` in order; a case that is refused or applies to other targets is not sent.
 file	crates/test-server/src/sample_app_script.rs	The script a case loads so the sample app's hook doubles and handlers answer the case's way.
 sym	crates/test-server/src/sample_app_script.rs	DECIDE_PURPOSES	constant	private		Why the boundary asks the decide hook, as `RequirementRequest.purpose.kind` names it.
 sym	crates/test-server/src/sample_app_script.rs	DECISION_MEMBERS	constant	private		
@@ -123,7 +186,13 @@ sym	crates/test-server/src/server_case.rs	ServerCase	struct	pub		A case: its hea
 sym	crates/test-server/src/server_case.rs	ServerCase.read	method	pub	2	Reads a parsed case file; `case_source` names it in errors.
 sym	crates/test-server/src/server_case.rs	read_boot	function	private	2	The boot profile starts the sample app and sends no request, so a boot case is in no other.
 file	crates/test-server/src/server_suite_error.rs	The error of the server suite.
-sym	crates/test-server/src/server_suite_error.rs	ServerSuiteError	enum	pub		Why a step cannot be run.
+sym	crates/test-server/src/server_suite_error.rs	ServerSuiteError	enum	pub		Why a run or a step cannot go on.
+file	crates/test-server/src/shipped_cases.rs	The case files of `packages/tools/http-suite/cases`, compiled into the binary.
+sym	crates/test-server/src/shipped_cases.rs	CASE_FILES	constant	private		Every case file by id, in file name order.
+sym	crates/test-server/src/shipped_cases.rs	case_file	macro	private		
+sym	crates/test-server/src/shipped_cases.rs	shipped_cases	function	pub		Every shipped case, so a run needs no file on disk.
+file	crates/test-server/src/step_error.rs	Why a step could not be run, reported as a failure of its case.
+sym	crates/test-server/src/step_error.rs	StepError	enum	pub(crate)		The problem of a step or of a control route, its message a failure of the case.
 file	crates/test-server/src/step_expectation.rs	What the response of a step must show.
 sym	crates/test-server/src/step_expectation.rs	BodyExpectation	enum	pub	2	How the body is checked.
 sym	crates/test-server/src/step_expectation.rs	EXPECT_MEMBERS	constant	private		
@@ -150,3 +219,7 @@ sym	crates/test-server/src/step_request.rs	check_members_agree	function	private	
 sym	crates/test-server/src/step_request.rs	count_at	function	private	3	
 sym	crates/test-server/src/step_request.rs	read_body	function	private	2	
 sym	crates/test-server/src/step_request.rs	read_compression	function	private	2	
+file	crates/test-server/src/suite_credentials.rs	The credentials a sample app's hooks honour, which the cases read as `{{userToken}}` and its siblings.
+sym	crates/test-server/src/suite_credentials.rs	SuiteCredentials	struct	pub		The credentials of a run.
+sym	crates/test-server/src/suite_credentials.rs	SuiteCredentials.reference	method	pub	2	The values the reference sample apps of this repository honour.
+sym	crates/test-server/src/suite_credentials.rs	SuiteCredentials.variables	method	pub(crate)	2	The variables the placeholders answer; `Retry-After` carries whole seconds, rounded up.

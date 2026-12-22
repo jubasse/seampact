@@ -1,10 +1,11 @@
 //! A value a step takes from its response, for `{{name}}` in this step and the later ones.
 
 use regress::Regex;
-use seampact_json::{JsonReadError, JsonValue};
+use seampact_json::{JsonReadError, JsonValue, json_at_pointer};
 use seampact_test_harness::{matching_at, object_at, string_at};
 
 use crate::member_checks::{LOWERCASE_HEADER, refusal};
+use crate::received_response::ReceivedResponse;
 
 /// The variable names the runner fills from its credentials; a capture cannot take one.
 pub const CREDENTIAL_VARIABLES: [&str; 8] = [
@@ -42,9 +43,50 @@ pub enum CaptureSource {
     Header {
         /// The header name, lowercase.
         header: String,
+        /// The expression as the case writes it.
+        written: String,
         /// The expression, which holds a capturing group.
         pattern: Regex,
     },
+}
+
+impl CaptureSource {
+    /// The value the source names in `response`, `None` when the response holds none.
+    pub(crate) fn value_in(&self, response: &ReceivedResponse) -> Option<JsonValue> {
+        match self {
+            Self::BodyText => Some(JsonValue::text(&response.text)),
+            Self::Body(pointer) => json_at_pointer(response.json.as_ref()?, pointer).cloned(),
+            Self::Header {
+                header, pattern, ..
+            } => {
+                let value = response.headers.get(header).unwrap_or_default();
+                let group = pattern.find(value)?.captures.first()?.clone()?;
+
+                value.get(group).map(JsonValue::text)
+            }
+        }
+    }
+
+    /// The source as the case writes it.
+    pub(crate) fn written(&self) -> JsonValue {
+        let members = match self {
+            Self::Body(pointer) => vec![("body", JsonValue::text(pointer))],
+            Self::BodyText => vec![("bodyText", JsonValue::Bool(true))],
+            Self::Header {
+                header, written, ..
+            } => vec![
+                ("header", JsonValue::text(header)),
+                ("pattern", JsonValue::text(written)),
+            ],
+        };
+
+        JsonValue::Object(
+            members
+                .into_iter()
+                .map(|(name, value)| (name.to_owned(), value))
+                .collect(),
+        )
+    }
 }
 
 /// The captures of a step, in the order the case writes them.
@@ -99,6 +141,7 @@ fn read_source(value: &JsonValue, pointer: &str) -> Result<CaptureSource, JsonRe
 
     Ok(CaptureSource::Header {
         header: header.to_owned(),
+        written: written.to_owned(),
         pattern,
     })
 }

@@ -1,6 +1,6 @@
 //! One hook call a sample app records, read the same way from a case and from the control route.
 
-use seampact_json::{JsonReadError, JsonValue};
+use seampact_json::{JsonNumber, JsonObject, JsonReadError, JsonValue};
 use seampact_test_harness::{array_at, object_at, string_at};
 
 use crate::member_checks::whole_number_at;
@@ -33,6 +33,20 @@ pub struct RecordedBucket {
 }
 
 impl RecordedHookCall {
+    /// The call as a case writes it, its members in the format's order.
+    pub(crate) fn to_json(&self) -> JsonValue {
+        let mut call = JsonObject::new();
+
+        call.insert("hook".to_owned(), JsonValue::text(&self.hook));
+        call.insert("operation".to_owned(), JsonValue::text(&self.operation));
+
+        if let Some(bucket) = &self.bucket {
+            call.insert("bucket".to_owned(), bucket.to_json());
+        }
+
+        JsonValue::Object(call)
+    }
+
     pub(crate) fn read(value: &JsonValue, pointer: &str) -> Result<Self, JsonReadError> {
         let call = object_at(Some(value), pointer, Some(&HOOK_CALL_MEMBERS))?;
         let hook = string_at(call.get("hook"), &format!("{pointer}/hook"))?.to_owned();
@@ -52,6 +66,24 @@ impl RecordedHookCall {
 }
 
 impl RecordedBucket {
+    fn to_json(&self) -> JsonValue {
+        let mut bucket = JsonObject::new();
+
+        bucket.insert("id".to_owned(), JsonValue::text(&self.id));
+        bucket.insert("values".to_owned(), JsonValue::Array(self.values.clone()));
+
+        for (name, number) in [("limit", self.limit), ("windowMs", self.window_ms)] {
+            if let Some(number) = number {
+                bucket.insert(
+                    name.to_owned(),
+                    JsonValue::Number(JsonNumber::from_i64(number)),
+                );
+            }
+        }
+
+        JsonValue::Object(bucket)
+    }
+
     fn read(value: &JsonValue, pointer: &str) -> Result<Self, JsonReadError> {
         let bucket = object_at(Some(value), pointer, Some(&BUCKET_MEMBERS))?;
         let id = string_at(bucket.get("id"), &format!("{pointer}/id"))?.to_owned();

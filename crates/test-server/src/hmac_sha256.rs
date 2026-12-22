@@ -1,38 +1,15 @@
 //! HMAC-SHA256 (RFC 2104).
 
-use sha2::{Digest, Sha256};
+use hmac::digest::InvalidLength;
+use hmac::{Hmac, KeyInit, Mac};
+use sha2::Sha256;
 
-/// The block length of SHA-256, in bytes.
-const BLOCK_LENGTH: usize = 64;
-const INNER_PAD: u8 = 0x36;
-const OUTER_PAD: u8 = 0x5c;
+/// The authentication code of `message` under `key`, of any length.
+pub(crate) fn hmac_sha256(key: &[u8], message: &[u8]) -> Result<[u8; 32], InvalidLength> {
+    let mut code = <Hmac<Sha256>>::new_from_slice(key)?;
+    code.update(message);
 
-/// The authentication code of `message` under `key`.
-pub(crate) fn hmac_sha256(key: &[u8], message: &[u8]) -> [u8; 32] {
-    let mut block = [0_u8; BLOCK_LENGTH];
-    let digested_key: [u8; 32];
-    let short_key = if key.len() > BLOCK_LENGTH {
-        digested_key = Sha256::digest(key).into();
-
-        &digested_key[..]
-    } else {
-        key
-    };
-
-    for (slot, byte) in block.iter_mut().zip(short_key) {
-        *slot = *byte;
-    }
-
-    let inner = Sha256::new()
-        .chain_update(block.map(|byte| byte ^ INNER_PAD))
-        .chain_update(message)
-        .finalize();
-
-    Sha256::new()
-        .chain_update(block.map(|byte| byte ^ OUTER_PAD))
-        .chain_update(inner)
-        .finalize()
-        .into()
+    Ok(code.finalize().into_bytes().into())
 }
 
 #[cfg(test)]
@@ -66,7 +43,7 @@ mod tests {
         ];
 
         for (key, message, expected) in cases {
-            assert_eq!(hex(&hmac_sha256(key, message)), expected);
+            assert_eq!(hex(&hmac_sha256(key, message).unwrap()), expected);
         }
     }
 }
