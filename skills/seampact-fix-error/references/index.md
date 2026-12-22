@@ -11,8 +11,10 @@ Find your error by its code, then open the page for that code.
 A contract or config error prints the file, the line, the column, a severity, the code and the message:
 
 ```text
-api.yaml:5:13: error seampact/load/yaml-boolean: ...
+contract/api.yaml:5:13: error seampact/load/yaml-boolean: ...
 ```
+
+Every file path in a diagnostic is relative to the folder of `seampact.config.yaml`, whatever folder you run in, with `/` separators. A file inside a fetched bundle shows as `<source name>/<path in the bundle>`.
 
 A `generate` refusal starts with the contract line when it has one, and ends with the docs section of its code:
 
