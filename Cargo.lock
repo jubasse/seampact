@@ -2909,6 +2909,7 @@ dependencies = [
  "hmac",
  "regress",
  "seampact-ir",
+ "seampact-js",
  "seampact-json",
  "seampact-test-harness",
  "serde_json",

@@ -45,6 +45,33 @@ pub enum ServerSuiteError {
         /// The case ids.
         ids: Vec<String>,
     },
+    /// A command that starts no app.
+    #[error("the app command '{program}' cannot run: {source}")]
+    AppNotRun {
+        /// The program of the command.
+        program: String,
+        /// Why it cannot run.
+        source: std::io::Error,
+    },
+    /// A started app whose process cannot be watched or stopped.
+    #[error("cannot follow the app process: {0}")]
+    AppProcess(std::io::Error),
+    /// A variant app that never served.
+    #[error("the '{variant}' app {problem}; output: {output}")]
+    VariantAppNotServing {
+        /// The variant the app was started as.
+        variant: &'static str,
+        /// What it did instead.
+        problem: String,
+        /// The end of what it wrote.
+        output: String,
+    },
+    /// A boot run given a case without a boot expectation.
+    #[error("the case '{id}' holds no boot expectation")]
+    NotABootCase {
+        /// The case id.
+        id: String,
+    },
     /// A case or a report the harness refuses.
     #[error(transparent)]
     Harness(#[from] HarnessError),

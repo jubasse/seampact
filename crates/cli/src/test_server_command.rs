@@ -1,4 +1,5 @@
-//! `seampact test server`: sends the server conformance cases to a running server.
+//! `seampact test server`: sends the server conformance cases to a running server, or proves the
+//! boot cases by starting the app.
 
 use std::collections::BTreeMap;
 
@@ -14,15 +15,12 @@ use seampact_ir::ContractIr;
 use seampact_json::JsonValue;
 use seampact_test_harness::{CaseOutcome, HarnessError, SuiteProfile, SuiteReport};
 use seampact_test_server::{
-    ContractPathReader, DEFAULT_REQUEST_TIMEOUT, PackSuite, ServerCase, ServerSuiteError,
-    SuiteCredentials, SuiteRun, report_file_of, run_suite, shipped_cases,
+    AppCommand, BootRun, ContractPathReader, DEFAULT_APP_TIMEOUT, DEFAULT_REQUEST_TIMEOUT,
+    PackSuite, ServerCase, ServerSuiteError, SuiteCredentials, SuiteRun, report_file_of,
+    run_boot_suite, run_suite, run_suite_with_variant_apps, shipped_cases, variant_app_of,
 };
 
 use crate::{CliError, EXIT_REFUSED, EXIT_SUCCESS, refuse};
-
-/// The cases that run on a sample app started with a boot variant, with the variant.
-const VARIANT_APP_CASES: [(&str, &str); 1] =
-    [("mount-mismatch-refused-at-first-request", "mount-mismatch")];
 
 /// The name of the contract source and of the config it would sit in, which the diagnostics of
 /// `--contract` print.
@@ -38,15 +36,38 @@ pub(crate) struct PackContract {
     pub(crate) apis: Vec<String>,
 }
 
+/// The command after `--`, which starts the sample app.
+#[derive(Debug)]
+pub(crate) struct AppCommandLine {
+    /// The program to run.
+    pub(crate) program: String,
+    /// Its arguments.
+    pub(crate) arguments: Vec<String>,
+}
+
+/// What the run proves, and how it reaches the app.
+#[derive(Debug)]
+pub(crate) enum ServerRun {
+    /// `--profile boot`: the command starts the app once per boot case.
+    Boot(AppCommandLine),
+    /// The HTTP profiles, sent to a running server.
+    Http {
+        /// The URL the server answers at.
+        base_url: String,
+        /// The profiles to run, in command-line order.
+        profiles: Vec<SuiteProfile>,
+        /// The command that starts a case's variant app; without it those cases are refused.
+        variant_app: Option<AppCommandLine>,
+    },
+}
+
 /// What `test server` was asked.
 #[derive(Debug)]
 pub(crate) struct TestServerOptions {
     /// The server target, as the report names it.
     pub(crate) target: String,
-    /// The URL the server answers at.
-    pub(crate) base_url: String,
-    /// The profiles to run, in command-line order.
-    pub(crate) profiles: Vec<SuiteProfile>,
+    /// What it runs.
+    pub(crate) server_run: ServerRun,
     /// The apis the server serves; `None` for every one.
     pub(crate) apis: Option<Vec<String>>,
     /// The directory of the report files; `None` to write none.
@@ -63,8 +84,8 @@ struct PreparedRun<'ir> {
     reader: Option<ContractPathReader<'ir>>,
 }
 
-/// Runs each profile against the server and answers the exit code: refused when a case fails, a
-/// profile passes none or the contract of a pack profile cannot be read.
+/// Runs each profile and answers the exit code: refused when a case fails, a profile passes none,
+/// the app cannot be started or the contract of a pack profile cannot be read.
 ///
 /// # Errors
 ///
@@ -75,6 +96,64 @@ pub(crate) fn test_server_command(
     io: &mut dyn CliIo,
 ) -> Result<i32, CliError> {
     let cases = shipped_cases().map_err(harness_error)?;
+
+    match &options.server_run {
+        ServerRun::Boot(app) => run_boot_profile(options, app, &cases, io),
+        ServerRun::Http {
+            base_url,
+            profiles,
+            variant_app,
+        } => {
+            let server = HttpServer {
+                base_url,
+                variant_app: variant_app.as_ref(),
+            };
+
+            run_http_profiles(options, &server, profiles, &cases, io)
+        }
+    }
+}
+
+/// The running server of the HTTP profiles, and the command for its variant apps.
+struct HttpServer<'line> {
+    base_url: &'line str,
+    variant_app: Option<&'line AppCommandLine>,
+}
+
+fn run_boot_profile(
+    options: &TestServerOptions,
+    app: &AppCommandLine,
+    cases: &[ServerCase],
+    io: &mut dyn CliIo,
+) -> Result<i32, CliError> {
+    let selected: Vec<ServerCase> = cases_of(cases, &SuiteProfile::Boot);
+    let refusals = refusals_of(options, &selected);
+    let working_directory = io.cwd().to_owned();
+    let run = BootRun {
+        target: &options.target,
+        app: app_command(app, &working_directory),
+        refusals: &refusals,
+    };
+
+    match run_boot_suite(&run, &selected) {
+        Ok(report) => publish_report(
+            options,
+            &SuiteProfile::Boot,
+            &report,
+            "Check the failures above, the command after `--` and `--target`.",
+            io,
+        ),
+        Err(error) => Ok(refuse(io, &[app_problem(error)?])),
+    }
+}
+
+fn run_http_profiles(
+    options: &TestServerOptions,
+    server: &HttpServer<'_>,
+    profiles: &[SuiteProfile],
+    cases: &[ServerCase],
+    io: &mut dyn CliIo,
+) -> Result<i32, CliError> {
     let served_irs = match &options.pack_contract {
         Some(pack_contract) => match served_irs(pack_contract, io)? {
             Ok(irs) => irs,
@@ -84,46 +163,114 @@ pub(crate) fn test_server_command(
     };
 
     // Every profile is prepared before any request, so a contract a pack cannot read sends none.
-    let mut prepared = Vec::with_capacity(options.profiles.len());
+    let mut prepared = Vec::with_capacity(profiles.len());
 
-    for profile in &options.profiles {
-        match prepared_run(options, profile, &cases, &served_irs)? {
+    for profile in profiles {
+        match prepared_run(options, profile, cases, &served_irs)? {
             Ok(run) => prepared.push(run),
             Err(problem) => return Ok(refuse(io, &[*problem])),
         }
     }
 
+    let working_directory = io.cwd().to_owned();
     let mut exit_code = EXIT_SUCCESS;
 
     for run in &prepared {
-        let profile = &run.profile;
-        let report = run_prepared(options, run)?;
-
-        if let Some(directory) = &options.report_directory {
-            report
-                .write(&report_file_of(directory, profile))
-                .map_err(harness_error)?;
-        }
-
-        print_cases(profile, &report, io);
-
-        if report.count(CaseOutcome::Passed) == 0 {
-            exit_code = refuse(
+        let profile_exit_code = match run_prepared(options, server, &working_directory, run) {
+            Ok(report) => publish_report(
+                options,
+                &run.profile,
+                &report,
+                "Check the failures above, `--base-url`, `--apis` and `--target`.",
                 io,
-                &[unlocated_problem(
-                    "test.nothing-proved",
-                    format!(
-                        "No case of the '{profile}' profile passed, so the run proves nothing."
-                    ),
-                    "Check the failures above, `--base-url`, `--apis` and `--target`.",
-                )],
-            );
-        } else if report.count(CaseOutcome::Failed) > 0 {
-            exit_code = EXIT_REFUSED;
+            )?,
+            Err(error) => refuse(io, &[app_problem(error)?]),
+        };
+
+        if profile_exit_code != EXIT_SUCCESS {
+            exit_code = profile_exit_code;
         }
     }
 
     Ok(exit_code)
+}
+
+/// Writes and prints the report of a profile, and answers its exit code.
+fn publish_report(
+    options: &TestServerOptions,
+    profile: &SuiteProfile,
+    report: &SuiteReport,
+    nothing_proved_fix: &str,
+    io: &mut dyn CliIo,
+) -> Result<i32, CliError> {
+    if let Some(directory) = &options.report_directory {
+        report
+            .write(&report_file_of(directory, profile))
+            .map_err(harness_error)?;
+    }
+
+    print_cases(profile, report, io);
+
+    if report.count(CaseOutcome::Passed) == 0 {
+        return Ok(refuse(
+            io,
+            &[unlocated_problem(
+                "test.nothing-proved",
+                format!("No case of the '{profile}' profile passed, so the run proves nothing."),
+                nothing_proved_fix,
+            )],
+        ));
+    }
+
+    if report.count(CaseOutcome::Failed) > 0 {
+        return Ok(EXIT_REFUSED);
+    }
+
+    Ok(EXIT_SUCCESS)
+}
+
+/// The problem of an app that cannot be started; any other error stops the command.
+fn app_problem(error: ServerSuiteError) -> Result<CliProblem, CliError> {
+    match error {
+        ServerSuiteError::AppNotRun { program, source } => Ok(unlocated_problem(
+            "test.app-not-run",
+            format!("The app command '{program}' cannot run: {source}."),
+            "Name after `--` a program the working directory can run, as `-- node --import tsx test/boot-entry.mts`.",
+        )),
+        ServerSuiteError::VariantAppNotServing {
+            variant,
+            problem,
+            output,
+        } => Ok(unlocated_problem(
+            "test.app-not-serving",
+            format!(
+                "The '{variant}' app {problem}; output: {}.",
+                printable_field(output.trim_end())
+            ),
+            "Make the command after `--` write `seampact-suite: serving <url>` once it listens as the variant of SEAMPACT_SUITE_BOOT_VARIANT, and serve until it is stopped.",
+        )),
+        other => Err(suite_error(other)),
+    }
+}
+
+fn app_command<'run>(
+    app: &'run AppCommandLine,
+    working_directory: &'run Utf8Path,
+) -> AppCommand<'run> {
+    AppCommand {
+        program: &app.program,
+        arguments: &app.arguments,
+        working_directory,
+        start_timeout: DEFAULT_APP_TIMEOUT,
+    }
+}
+
+fn cases_of(cases: &[ServerCase], profile: &SuiteProfile) -> Vec<ServerCase> {
+    cases
+        .iter()
+        .filter(|case| case.header.runs_in_profile(profile))
+        .cloned()
+        .collect()
 }
 
 /// The IRs of the served apis, in `--apis` order, or the problems that refuse the contract.
@@ -191,11 +338,7 @@ fn prepared_run<'ir>(
     served_irs: &'ir [ContractIr],
 ) -> Result<Result<PreparedRun<'ir>, Box<CliProblem>>, CliError> {
     let SuiteProfile::Pack(name) = profile else {
-        let selected: Vec<ServerCase> = cases
-            .iter()
-            .filter(|case| case.header.runs_in_profile(profile))
-            .cloned()
-            .collect();
+        let selected = cases_of(cases, profile);
 
         return Ok(Ok(PreparedRun {
             profile: profile.clone(),
@@ -237,11 +380,13 @@ fn prepared_run<'ir>(
 
 fn run_prepared(
     options: &TestServerOptions,
+    server: &HttpServer<'_>,
+    working_directory: &Utf8Path,
     prepared: &PreparedRun<'_>,
-) -> Result<SuiteReport, CliError> {
+) -> Result<SuiteReport, ServerSuiteError> {
     let credentials = SuiteCredentials::reference();
     let run = SuiteRun {
-        base_url: &options.base_url,
+        base_url: server.base_url,
         target: &options.target,
         profile: &prepared.profile,
         credentials: &credentials,
@@ -250,13 +395,25 @@ fn run_prepared(
         request_timeout: DEFAULT_REQUEST_TIMEOUT,
     };
 
-    run_suite(&run, &prepared.cases).map_err(suite_error)
+    match server.variant_app {
+        Some(app) => {
+            run_suite_with_variant_apps(&run, &prepared.cases, &app_command(app, working_directory))
+        }
+        None => run_suite(&run, &prepared.cases),
+    }
 }
 
 // The cases this run cannot send, by id: those reaching an api the server does not serve, and
-// those a variant app takes.
+// those of a variant app when the run has no command to start one.
 fn refusals_of(options: &TestServerOptions, cases: &[ServerCase]) -> BTreeMap<String, String> {
     let mut refusals = BTreeMap::new();
+    let starts_variant_apps = matches!(
+        &options.server_run,
+        ServerRun::Http {
+            variant_app: Some(_),
+            ..
+        }
+    );
 
     for case in cases {
         let id = &case.header.id;
@@ -277,9 +434,7 @@ fn refusals_of(options: &TestServerOptions, cases: &[ServerCase]) -> BTreeMap<St
                 .map(String::as_str)
                 .collect()
         });
-        let variant = VARIANT_APP_CASES
-            .iter()
-            .find(|(variant_case, _)| variant_case == id);
+        let variant = variant_app_of(id).filter(|_| !starts_variant_apps);
 
         if !unserved.is_empty() {
             refusals.insert(
@@ -289,10 +444,13 @@ fn refusals_of(options: &TestServerOptions, cases: &[ServerCase]) -> BTreeMap<St
                     unserved.join(", ")
                 ),
             );
-        } else if let Some((_, variant)) = variant {
+        } else if let Some(variant) = variant {
             refusals.insert(
                 id.clone(),
-                format!("runs on the '{variant}' app, which `test server` does not start yet"),
+                format!(
+                    "runs on the '{}' app; name the command that starts it after `--`",
+                    variant.as_str()
+                ),
             );
         }
     }
@@ -467,6 +625,36 @@ mod tests {
             ];
 
             assert_eq!(exit_code_of(&line), EXIT_REFUSED, "{profile} {apis}");
+        }
+    }
+
+    #[test]
+    fn a_boot_line_with_no_command_or_with_what_it_does_not_read_is_a_usage_error() {
+        for extra in [
+            &[][..],
+            &["--"],
+            &["--profile", "default", "--", "app"],
+            &["--base-url", "http://a", "--", "app"],
+            &["--apis", "tasks", "--", "app"],
+        ] {
+            let line: Vec<&str> = ["test", "server", "--target", "h", "--profile", "boot"]
+                .into_iter()
+                .chain(extra.iter().copied())
+                .collect();
+
+            assert_eq!(exit_code_of(&line), EXIT_USAGE, "options {extra:?}");
+        }
+    }
+
+    #[test]
+    fn a_boot_run_proves_nothing_or_cannot_start_its_app() {
+        for command in [&["seampact-no-such-app"][..], &["cargo", "--list-nothing"]] {
+            let line: Vec<&str> = ["test", "server", "--target", "h", "--profile", "boot", "--"]
+                .into_iter()
+                .chain(command.iter().copied())
+                .collect();
+
+            assert_eq!(exit_code_of(&line), EXIT_REFUSED, "command {command:?}");
         }
     }
 }

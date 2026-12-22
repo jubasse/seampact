@@ -61,9 +61,9 @@ src/response_check.rs#mismatch	packages/tools/http-suite/src/response-check.ts#m
 src/log_lines_check.rs#check_log_lines	packages/tools/http-suite/src/log-lines-check.ts#checkLogLines
 src/request_signature.rs#header_value	packages/tools/http-suite/src/request-signature.ts#signRequestBody
 src/runner.rs#run_suite	packages/tools/http-suite/src/suite-runner.ts#runSuite
-src/runner.rs#check_run	packages/tools/http-suite/src/suite-runner.ts#refuseForeignCases
+src/runner.rs#check_case_profiles	packages/tools/http-suite/src/suite-runner.ts#refuseForeignCases
 src/runner.rs#check_run	packages/tools/http-suite/src/suite-runner.ts#refuseMisplacedReader
-src/runner.rs#check_run	packages/tools/http-suite/src/suite-runner.ts#refuseUnknownRefusals
+src/runner.rs#check_refused_cases	packages/tools/http-suite/src/suite-runner.ts#refuseUnknownRefusals
 src/suite_credentials.rs#variables	packages/tools/http-suite/src/suite-runner.ts#variablesOf
 src/case_run.rs#run	packages/tools/http-suite/src/suite-runner.ts#runCase
 src/case_run.rs#release_background	packages/tools/http-suite/src/suite-runner.ts#releaseBackgroundRuns
@@ -126,3 +126,12 @@ src/pack_schema_invalid.rs#of	packages/tools/http-suite/src/pack-schema-invalid.
 src/pack_schema_invalid.rs#of	packages/tools/http-suite/src/pack-schema-invalid.ts#itemFieldsOf
 src/pack_schema_invalid.rs#apply	packages/tools/http-suite/src/pack-schema-invalid.ts#withSchemaInvalidBinding
 src/pack_schema_invalid.rs#item_of	packages/tools/http-suite/src/pack-schema-invalid.ts#issuesAs
+src/boot_runner.rs#run_boot_suite	packages/tools/http-suite/src/boot-runner.ts#runBootSuite
+src/boot_runner.rs#run_boot_suite	packages/tools/http-suite/src/boot-runner.ts#runBootCase
+src/boot_runner.rs#boot_failures	packages/tools/http-suite/src/boot-runner.ts#bootFailures
+src/boot_runner.rs#without_white_space	packages/tools/http-suite/src/boot-runner.ts#withoutWhitespace
+src/boot_runner.rs#boot_attempt	packages/tools/http-suite/src/boot-runner.ts#startSampleApp
+src/variant_app.rs#run_suite_with_variant_apps	scripts/consumers/template/test/variant-app-cases.mts#variantAppRefusals
+src/variant_app.rs#run_suite_with_variant_apps	scripts/consumers/template/test/variant-app-cases.mts#runOnVariantApps
+src/variant_app.rs#run_suite_with_variant_apps	scripts/consumers/template/test/variant-app-cases.mts#variantAppRunsOf
+src/variant_app.rs#serving_url	scripts/consumers/template/test/variant-app-cases.mts#startVariantApp
