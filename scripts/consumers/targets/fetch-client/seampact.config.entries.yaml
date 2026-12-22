@@ -1,0 +1,14 @@
+  # The fetch clients of the apis the client suite reaches besides the two main ones. The fetch target
+  # refuses a declared `ETag` response header, so the notes operations that declare one are left out and
+  # the suite reports their cases as refused.
+  - id: client-suite-paging
+    use: "@seampact/codegen-fetch"
+    apis: [tasksPaging]
+    link:
+      types: types
+  - id: client-suite-responses
+    use: "@seampact/codegen-fetch"
+    apis: [tasksResponses]
+    link:
+      types: types
+    operations: { exclude: [getNote, saveNote, updateNote, legacyNote] }
