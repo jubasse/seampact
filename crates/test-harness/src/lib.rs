@@ -41,7 +41,7 @@ pub use member_readers::{
     NamePattern, array_at, matching_at, object_at, status_at, string_at, string_map_at,
 };
 pub use operation_match::SentRequest;
-pub use pack_profile::{CaseRequest, PackProfile, RenamedRequest};
+pub use pack_profile::{CaseRequest, PackProfile, REFERENCE_LIMIT, RenamedRequest};
 pub use placeholders::{Placeholders, is_whole_placeholder};
 pub use scoped_check::ScopedCheck;
 pub use suite_profile::SuiteProfile;

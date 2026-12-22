@@ -1,12 +1,41 @@
 dir	crates/test-server/src		What `seampact test server` runs: the server conformance ...
+file	crates/test-server/src/app_process.rs	A sample app started with a boot variant, its two output streams read while it runs.
+sym	crates/test-server/src/app_process.rs	AppCommand	struct	pub		The command that starts the sample app.
+sym	crates/test-server/src/app_process.rs	AppEvent	enum	pub(crate)		How watching an app ended.
+sym	crates/test-server/src/app_process.rs	AppProcess	struct	pub(crate)	2	A started app; [`AppProcess::stop`] ends it.
+sym	crates/test-server/src/app_process.rs	AppProcess.start	method	pub(crate)	4	
+sym	crates/test-server/src/app_process.rs	AppProcess.stop	method	pub(crate)	4	Asks the app to stop, kills it when it has not within the grace, and reaps it.
+sym	crates/test-server/src/app_process.rs	AppProcess.watch	method	pub(crate)		Hands each line to `on_line` until it finds something, the app exits or `deadline` passes.
+sym	crates/test-server/src/app_process.rs	BOOT_VARIANT_VARIABLE	constant	pub		The environment variable a sample app reads the variant it starts as from.
+sym	crates/test-server/src/app_process.rs	DEFAULT_APP_TIMEOUT	constant	pub		How long a start may take: a whole boot, or a variant app until it serves.
+sym	crates/test-server/src/app_process.rs	OUTPUT_GRACE	constant	private		How long the output of an exited app may stay open, held by a process it left behind.
+sym	crates/test-server/src/app_process.rs	OutputLine	struct	pub(crate)		One line an app wrote, its line end included.
+sym	crates/test-server/src/app_process.rs	OutputStream	enum	pub(crate)		
+sym	crates/test-server/src/app_process.rs	POLL_INTERVAL	constant	private		
+sym	crates/test-server/src/app_process.rs	QUOTED_OUTPUT_UNITS	constant	private		A failed start is told by the end of the output, where the app prints the cause.
+sym	crates/test-server/src/app_process.rs	STOP_GRACE	constant	private		How long an app asked to stop may take before it is killed.
+sym	crates/test-server/src/app_process.rs	asked_to_stop	function	private	2	Sends SIGTERM, which a package runner forwards to the app it wraps; `false` where it cannot be sent, and the app is killed.
+sym	crates/test-server/src/app_process.rs	asked_to_stop	function	private	3	
+sym	crates/test-server/src/app_process.rs	forward_lines	function	private	3	
+sym	crates/test-server/src/app_process.rs	output_tail	function	pub(crate)		The end of `output` a failure quotes, counted in UTF-16 code units as `text.slice(-n)` does; a cut inside a surrogate pair writes U+FFFD.
 file	crates/test-server/src/boot_expectation.rs	What a boot case expects of the sample app started with a misconfiguration.
 sym	crates/test-server/src/boot_expectation.rs	BOOT_MEMBERS	constant	private		
 sym	crates/test-server/src/boot_expectation.rs	BootExpectation	enum	pub		Whether the app starts, or refuses to and writes each diagnostic text.
 sym	crates/test-server/src/boot_expectation.rs	BootExpectation.read	method	pub(crate)		
+sym	crates/test-server/src/boot_expectation.rs	BootExpectation.variant	method	pub(crate)	5	The misconfiguration the app is started with.
 sym	crates/test-server/src/boot_expectation.rs	BootVariant	enum	pub		The misconfiguration a boot case starts the sample app with (ADR 0015 "Boot tests").
 sym	crates/test-server/src/boot_expectation.rs	BootVariant.ALL	constant	private		
 sym	crates/test-server/src/boot_expectation.rs	BootVariant.as_str	method	pub		The name a case file and a boot process use.
 sym	crates/test-server/src/boot_expectation.rs	BootVariant.parse	method	private		
+file	crates/test-server/src/boot_runner.rs	The `boot` profile: the sample app started once per case, in a process of its own with the case's variant, and checked to start or to ref...
+sym	crates/test-server/src/boot_runner.rs	BootAttempt	struct	private		
+sym	crates/test-server/src/boot_runner.rs	BootEnd	enum	private	2	
+sym	crates/test-server/src/boot_runner.rs	BootRun	struct	pub		What a boot run starts, and the cases it leaves out.
+sym	crates/test-server/src/boot_runner.rs	STARTED_LINE	constant	private		The line a boot process writes once the app has started, before it exits with 0.
+sym	crates/test-server/src/boot_runner.rs	boot_attempt	function	private	2	
+sym	crates/test-server/src/boot_runner.rs	boot_failures	function	private	2	Each way the boot attempt differs from the expectation.
+sym	crates/test-server/src/boot_runner.rs	run_boot_suite	function	pub		Starts the app once for each of `cases` in order; a case that is refused or applies to other targets starts none.
+sym	crates/test-server/src/boot_runner.rs	without_white_space	function	private	3	A console wraps a long diagnostic at its width, even inside a quoted name: its white space is presentation.
 file	crates/test-server/src/capture.rs	A value a step takes from its response, for `{{name}}` in this step and the later ones.
 sym	crates/test-server/src/capture.rs	BODY_CAPTURE_MEMBERS	constant	private		
 sym	crates/test-server/src/capture.rs	BODY_TEXT_CAPTURE_MEMBERS	constant	private		
@@ -47,6 +76,13 @@ sym	crates/test-server/src/case_step.rs	ScriptStep	struct	pub	2	Another script, 
 sym	crates/test-server/src/case_step.rs	ScriptStep.read	method	private	9	
 sym	crates/test-server/src/case_step.rs	StepTiming	enum	pub	2	When the response of a step is checked.
 sym	crates/test-server/src/case_step.rs	read_title	function	private	3	
+file	crates/test-server/src/contract_path_reader.rs	A pack's reader, applied only to the paths the contracts answer.
+sym	crates/test-server/src/contract_path_reader.rs	ContractPathReader	struct	pub		A pack's [`FormatReader`] over the paths under a surface prefix of the contracts.
+sym	crates/test-server/src/contract_path_reader.rs	ContractPathReader.error_media	method	pub		The media type of the format's error responses.
+sym	crates/test-server/src/contract_path_reader.rs	ContractPathReader.is_under_a_prefix	method	private	2	
+sym	crates/test-server/src/contract_path_reader.rs	ContractPathReader.media	method	pub	2	The media type of the format's success responses.
+sym	crates/test-server/src/contract_path_reader.rs	ContractPathReader.new	method	pub(crate)		
+sym	crates/test-server/src/contract_path_reader.rs	ContractPathReader.read	method	pub		Reads `body` in the pack's format, or leaves it as sent for a path outside the contracts.
 file	crates/test-server/src/control_routes.rs	The routes a sample app serves beside the contract: a script load, the hook calls it recorded and the lines it logged, under the same pat...
 sym	crates/test-server/src/control_routes.rs	HOOK_CALLS_ROUTE	constant	private		
 sym	crates/test-server/src/control_routes.rs	HttpTarget.hook_calls	method	pub(crate)		The hook calls recorded since the last script load, in call order.
@@ -67,17 +103,22 @@ sym	crates/test-server/src/http_target.rs	HttpTarget.new	method	pub(crate)
 sym	crates/test-server/src/http_target.rs	HttpTarget.send	method	pub(crate)	2	
 sym	crates/test-server/src/http_target.rs	HttpTarget.url_of	method	private		The URL of `target`, normalised as `fetch` does: what is not encoded yet is encoded, dot segments are resolved.
 sym	crates/test-server/src/http_target.rs	OutgoingRequest	struct	pub(crate)		A request ready to send.
-file	crates/test-server/src/lib.rs	What `seampact test server` runs: the server conformance cases, sent to a running server.
+file	crates/test-server/src/lib.rs	What `seampact test server` runs: the server conformance cases, sent to a running server or proved by starting the app.
+sym	crates/test-server/src/lib.rs	app_process	module	private		
 sym	crates/test-server/src/lib.rs	boot_expectation	module	private		
+sym	crates/test-server/src/lib.rs	boot_runner	module	private		
 sym	crates/test-server/src/lib.rs	capture	module	private		
 sym	crates/test-server/src/lib.rs	case_run	module	private		
 sym	crates/test-server/src/lib.rs	case_step	module	private		
+sym	crates/test-server/src/lib.rs	contract_path_reader	module	private		
 sym	crates/test-server/src/lib.rs	control_routes	module	private		
 sym	crates/test-server/src/lib.rs	hmac_sha256	module	private		
 sym	crates/test-server/src/lib.rs	http_target	module	private		
 sym	crates/test-server/src/lib.rs	log_lines_check	module	private		
 sym	crates/test-server/src/lib.rs	member_checks	module	private		
 sym	crates/test-server/src/lib.rs	outgoing_request	module	private		
+sym	crates/test-server/src/lib.rs	pack_schema_invalid	module	private		
+sym	crates/test-server/src/lib.rs	pack_suite	module	private		
 sym	crates/test-server/src/lib.rs	received_response	module	private		
 sym	crates/test-server/src/lib.rs	recorded_hook_call	module	private		
 sym	crates/test-server/src/lib.rs	report_file	module	private		
@@ -92,6 +133,7 @@ sym	crates/test-server/src/lib.rs	step_error	module	private
 sym	crates/test-server/src/lib.rs	step_expectation	module	private		
 sym	crates/test-server/src/lib.rs	step_request	module	private		
 sym	crates/test-server/src/lib.rs	suite_credentials	module	private		
+sym	crates/test-server/src/lib.rs	variant_app	module	private		
 file	crates/test-server/src/log_lines_check.rs	Checks the lines an app logged while one step ran against the step's log lines expectation.
 sym	crates/test-server/src/log_lines_check.rs	check_log_lines	function	pub		Every mismatch: a `contains` text no line holds, or an `excludes` text some line holds.
 sym	crates/test-server/src/log_lines_check.rs	listed	function	private	3	
@@ -113,6 +155,36 @@ sym	crates/test-server/src/outgoing_request.rs	has_header	function	private	3
 sym	crates/test-server/src/outgoing_request.rs	now_unix_seconds	function	private	2	A clock before 1970 signs as 1970, which the server then refuses.
 sym	crates/test-server/src/outgoing_request.rs	outgoing_request	function	pub(crate)		The request to send; `capture_targets` holds, per capture name, the path and query of the request whose response it came from.
 sym	crates/test-server/src/outgoing_request.rs	query_of	function	private	2	The `query` member, encoded as `URLSearchParams` writes it.
+file	crates/test-server/src/pack_schema_invalid.rs	How a pack that rebinds the `schemaInvalid` role changes what the default cases expect: the bound code and its status, and the issues und...
+sym	crates/test-server/src/pack_schema_invalid.rs	ERRORS_DERIVED_CONVENTION	constant	private		
+sym	crates/test-server/src/pack_schema_invalid.rs	ISSUES_SLOT	constant	private		
+sym	crates/test-server/src/pack_schema_invalid.rs	ITEM_SLOT_PREFIX	constant	private		
+sym	crates/test-server/src/pack_schema_invalid.rs	IssuesMember	struct	private		The member the issues are written under, and the issue field each key of an item reads.
+sym	crates/test-server/src/pack_schema_invalid.rs	IssuesMember.item_of	method	private	2	
+sym	crates/test-server/src/pack_schema_invalid.rs	IssuesMember.of	method	private	6	
+sym	crates/test-server/src/pack_schema_invalid.rs	REFERENCE_CODE	constant	private		
+sym	crates/test-server/src/pack_schema_invalid.rs	REFERENCE_STATUS	constant	private		
+sym	crates/test-server/src/pack_schema_invalid.rs	SCHEMA_INVALID_ROLE	constant	private		
+sym	crates/test-server/src/pack_schema_invalid.rs	SchemaInvalidBinding	struct	pub(crate)		A pack's rebinding of `schemaInvalid`.
+sym	crates/test-server/src/pack_schema_invalid.rs	SchemaInvalidBinding.apply	method	pub(crate)	2	An expectation of the reference's schema issue answer, written as the binding answers it; others stay as they are.
+sym	crates/test-server/src/pack_schema_invalid.rs	SchemaInvalidBinding.of	method	pub(crate)	3	`None` while the role still answers the reference's code.
+sym	crates/test-server/src/pack_schema_invalid.rs	object	function	private	7	
+file	crates/test-server/src/pack_suite.rs	The run of a convention pack's profile: the `default` cases adapted to the pack's request names and media types, then the pack's own cases.
+sym	crates/test-server/src/pack_suite.rs	Adaptation	struct	private		What the adaptation of the `default` cases to one pack reads.
+sym	crates/test-server/src/pack_suite.rs	Adaptation.adapt_case	method	private	2	
+sym	crates/test-server/src/pack_suite.rs	Adaptation.adapt_step	method	private	2	
+sym	crates/test-server/src/pack_suite.rs	Adaptation.add_page_totals	method	private	3	A default case scripts a page in the reference's handler shape, its items without a total; under a style that asks the handler for the to...
+sym	crates/test-server/src/pack_suite.rs	CONTENT_TYPE	constant	private		
+sym	crates/test-server/src/pack_suite.rs	ERROR_STATUS_FLOOR	constant	private		
+sym	crates/test-server/src/pack_suite.rs	JSON_MEDIA	constant	private		
+sym	crates/test-server/src/pack_suite.rs	PROBLEM_MEDIA	constant	private		
+sym	crates/test-server/src/pack_suite.rs	PackSuite	struct	pub		What a run of a pack's profile takes.
+sym	crates/test-server/src/pack_suite.rs	PackSuite.try_new	method	pub		The suite of the pack `package_name` over `cases`, from the IRs of the contracts the target serves: `api`, which applies the pack, then t...
+sym	crates/test-server/src/pack_suite.rs	add_page_total	function	private	2	
+sym	crates/test-server/src/pack_suite.rs	operations_asking_total	function	private	4	
+sym	crates/test-server/src/pack_suite.rs	rename_limit_pointer	function	private	2	An issue the case expects on the reference's limit parameter sits on the pack's name for it.
+sym	crates/test-server/src/pack_suite.rs	replace_media	function	private	3	The default cases expect the bare format's media types; a pack's format writes its own.
+sym	crates/test-server/src/pack_suite.rs	requests_of	function	private	2	
 file	crates/test-server/src/received_response.rs	A response as the runner read it: the status, the headers, the body text and its JSON value.
 sym	crates/test-server/src/received_response.rs	REPEATED_HEADER_SEPARATOR	constant	private		The separator of the values of a header sent more than once.
 sym	crates/test-server/src/received_response.rs	ReceivedResponse	struct	pub		One response.
@@ -148,7 +220,10 @@ sym	crates/test-server/src/response_check.rs	subset_mismatches	function	private	
 file	crates/test-server/src/runner.rs	Runs the cases of one profile against a server and answers the report.
 sym	crates/test-server/src/runner.rs	DEFAULT_REQUEST_TIMEOUT	constant	pub		How long a request may take, and a waited-for hook call may take to show.
 sym	crates/test-server/src/runner.rs	SuiteRun	struct	pub		What a run sends its cases to and how it reads the answers.
+sym	crates/test-server/src/runner.rs	check_case_profiles	function	pub(crate)	2	
+sym	crates/test-server/src/runner.rs	check_refused_cases	function	pub(crate)	2	
 sym	crates/test-server/src/runner.rs	check_run	function	private	2	
+sym	crates/test-server/src/runner.rs	refusal_of	function	pub(crate)	2	Why the run leaves `case` out: its own refusal, or the targets the case applies to.
 sym	crates/test-server/src/runner.rs	run_suite	function	pub		Runs `cases` in order; a case that is refused or applies to other targets is not sent.
 file	crates/test-server/src/sample_app_script.rs	The script a case loads so the sample app's hook doubles and handlers answer the case's way.
 sym	crates/test-server/src/sample_app_script.rs	DECIDE_PURPOSES	constant	private		Why the boundary asks the decide hook, as `RequirementRequest.purpose.kind` names it.
@@ -161,6 +236,7 @@ sym	crates/test-server/src/sample_app_script.rs	RESULT_ANSWER_MEMBERS	constant	p
 sym	crates/test-server/src/sample_app_script.rs	SCOPE_MEMBERS	constant	private		
 sym	crates/test-server/src/sample_app_script.rs	SCRIPT_MEMBERS	constant	private		
 sym	crates/test-server/src/sample_app_script.rs	SampleAppScript	struct	pub		A checked script; the default is the empty one, which only resets the calls and log lines.
+sym	crates/test-server/src/sample_app_script.rs	SampleAppScript.answers_mut	method	pub(crate)		The scripted answers by `<api>.<operationId>`, to change in place.
 sym	crates/test-server/src/sample_app_script.rs	SampleAppScript.read	method	pub(crate)		
 sym	crates/test-server/src/sample_app_script.rs	SampleAppScript.to_json	method	pub		The script as the control route receives it.
 sym	crates/test-server/src/sample_app_script.rs	THROWING_ANSWER_MEMBERS	constant	private		
@@ -223,3 +299,9 @@ file	crates/test-server/src/suite_credentials.rs	The credentials a sample app's 
 sym	crates/test-server/src/suite_credentials.rs	SuiteCredentials	struct	pub		The credentials of a run.
 sym	crates/test-server/src/suite_credentials.rs	SuiteCredentials.reference	method	pub	2	The values the reference sample apps of this repository honour.
 sym	crates/test-server/src/suite_credentials.rs	SuiteCredentials.variables	method	pub(crate)	2	The variables the placeholders answer; `Retry-After` carries whole seconds, rounded up.
+file	crates/test-server/src/variant_app.rs	The HTTP cases only a misconfigured app shows, sent to the app started with their variant in place of the running server.
+sym	crates/test-server/src/variant_app.rs	SERVING_LINE_PREFIX	constant	pub		The line a variant app writes once it serves, followed by its base URL.
+sym	crates/test-server/src/variant_app.rs	run_on_variant_app	function	private	2	
+sym	crates/test-server/src/variant_app.rs	run_suite_with_variant_apps	function	pub		Runs `cases` as [`run_suite`] does, except that each case of a variant app is sent to that app, started with `app`; the report keeps the ...
+sym	crates/test-server/src/variant_app.rs	serving_url	function	private	2	
+sym	crates/test-server/src/variant_app.rs	variant_app_of	function	pub		The variant app the case runs on; `None` for a case of the running server.

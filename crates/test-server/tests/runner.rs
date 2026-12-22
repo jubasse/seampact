@@ -9,9 +9,13 @@ use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::{Duration, Instant};
 
+#[cfg(unix)]
+use camino::Utf8Path;
 use flate2::read::MultiGzDecoder;
 use seampact_json::JsonValue;
 use seampact_test_harness::{CaseOutcome, SuiteProfile};
+#[cfg(unix)]
+use seampact_test_server::{AppCommand, run_suite_with_variant_apps};
 use seampact_test_server::{ServerCase, ServerSuiteError, SuiteCredentials, SuiteRun, run_suite};
 
 /// What the server saw, one entry per request: `<METHOD> <path> <headers and body>`.
@@ -251,5 +255,96 @@ fn a_refusal_of_a_case_the_run_does_not_hold_is_an_error() {
     assert_eq!(
         error.to_string(),
         "refusals name cases this run does not hold: gone"
+    );
+}
+
+#[cfg(unix)]
+fn run_with_variant_app(
+    base_url: &str,
+    script: &str,
+    cases: &[ServerCase],
+) -> Result<seampact_test_harness::SuiteReport, ServerSuiteError> {
+    let arguments = ["-c".to_owned(), script.to_owned()];
+    let refusals = BTreeMap::new();
+
+    run_suite_with_variant_apps(
+        &SuiteRun {
+            base_url,
+            target: "stub",
+            profile: &SuiteProfile::Default,
+            credentials: &SuiteCredentials::reference(),
+            reader: None,
+            refusals: &refusals,
+            request_timeout: Duration::from_secs(10),
+        },
+        cases,
+        &AppCommand {
+            program: "sh",
+            arguments: &arguments,
+            working_directory: Utf8Path::new("."),
+            start_timeout: Duration::from_secs(20),
+        },
+    )
+}
+
+#[cfg(unix)]
+#[test]
+fn a_variant_app_case_is_sent_to_the_app_started_with_its_variant_and_keeps_its_place() {
+    let (main_url, main_seen) = scripted_server();
+    let (variant_url, variant_seen) = scripted_server();
+    let step = |path: &str| {
+        format!(
+            r#""steps":[{{"request":{{"method":"GET","path":"{path}"}},"expect":{{"status":200}}}}]"#
+        )
+    };
+    let cases = [
+        case("mount-mismatch-refused-at-first-request", &step("/mounted")),
+        case("on-the-server", &step("/tasks")),
+    ];
+    let script = format!(
+        r#"[ "$SEAMPACT_SUITE_BOOT_VARIANT" = mount-mismatch ] || exit 1
+echo starting >&2
+echo 'seampact-suite: serving {variant_url}'
+exec sleep 60"#
+    );
+
+    let report = run_with_variant_app(&main_url, &script, &cases).unwrap();
+
+    let ids: Vec<&str> = report
+        .cases()
+        .iter()
+        .map(seampact_test_harness::CaseResult::id)
+        .collect();
+    assert_eq!(
+        ids,
+        ["mount-mismatch-refused-at-first-request", "on-the-server"]
+    );
+    assert_eq!(report.count(CaseOutcome::Passed), 2);
+
+    let asked_for = |seen: &Seen, path: &str| {
+        seen.lock()
+            .unwrap()
+            .iter()
+            .any(|entry| entry.starts_with(&format!("GET {path}\n")))
+    };
+    assert!(asked_for(&variant_seen, "/mounted"));
+    assert!(!asked_for(&main_seen, "/mounted"));
+    assert!(asked_for(&main_seen, "/tasks"));
+}
+
+#[cfg(unix)]
+#[test]
+fn a_variant_app_that_exits_before_it_serves_stops_the_run_with_its_output() {
+    let (base_url, _) = scripted_server();
+    let cases = [case(
+        "mount-mismatch-refused-at-first-request",
+        r#""steps":[{"request":{"method":"GET","path":"/"},"expect":{"status":200}}]"#,
+    )];
+
+    let failed = run_with_variant_app(&base_url, "echo 'no port free' >&2; exit 3", &cases);
+
+    assert_eq!(
+        failed.unwrap_err().to_string(),
+        "the 'mount-mismatch' app exited with 3 before it served; output: no port free\n"
     );
 }

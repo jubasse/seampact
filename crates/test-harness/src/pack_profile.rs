@@ -15,8 +15,10 @@ use crate::suite_profile::SuiteProfile;
 const BARE_FORMAT: &str = "bare";
 const DEFAULT_PAGING_CONVENTION: &str = "paging.default";
 
-// The reference's paging style, as the default cases write it.
-const REFERENCE_LIMIT: &str = "limit";
+/// The reference's name of the page size parameter, as the default cases write it.
+pub const REFERENCE_LIMIT: &str = "limit";
+
+// The rest of the reference's paging style.
 const REFERENCE_SORT: &str = "sort";
 const REFERENCE_CURSOR: &str = "cursor";
 
@@ -171,12 +173,23 @@ impl<'ir> PackProfile<'ir> {
         None
     }
 
+    /// The pack's name of the reference's `limit` parameter, `limit` when it renames none.
+    #[must_use]
+    pub fn limit_parameter(&self) -> &'ir str {
+        self.role_of(&PagingRole::Limit)
+            .map_or(REFERENCE_LIMIT, |role| role.name.as_str())
+    }
+
+    /// The contracts the target serves: the api that applies the pack, then the services.
+    #[must_use]
+    pub fn contracts(&self) -> &[&'ir ContractIr] {
+        &self.contracts
+    }
+
     /// The request with the reference's `limit` parameter under the pack's name for it.
     #[must_use]
     pub fn rename_request(&self, request: CaseRequest<'_>) -> RenamedRequest {
-        let limit = self
-            .role_of(&PagingRole::Limit)
-            .map_or(REFERENCE_LIMIT, |role| role.name.as_str());
+        let limit = self.limit_parameter();
         let path = request
             .path
             .replacen(&format!("?{REFERENCE_LIMIT}="), &format!("?{limit}="), 1)

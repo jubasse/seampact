@@ -275,18 +275,22 @@ sym	crates/cli/src/oracle.rs	recorded	module	private
 sym	crates/cli/src/oracle.rs	tool_subject	module	private		
 file	crates/cli/src/run_cli.rs	The two entries of the CLI: [`run_command`] dispatches one command line, [`run_cli`] prints a bug as the binary does.
 sym	crates/cli/src/run_cli.rs	BASE_URL_SCHEME	constant	private		The only scheme `--base-url` takes.
-sym	crates/cli/src/run_cli.rs	DRIVER_SEPARATOR	constant	private	2	Ends the options of `test client`; the driver command follows.
+sym	crates/cli/src/run_cli.rs	DRIVER_SEPARATOR	constant	private	2	Ends the options of a `test` subcommand; the command it runs follows.
 sym	crates/cli/src/run_cli.rs	EDITOR_SCHEMAS_FLAG	constant	private		A bare `--editor-schemas` asks for the default policy.
 sym	crates/cli/src/run_cli.rs	HELP_ARGUMENTS	constant	private		
 sym	crates/cli/src/run_cli.rs	PLUGIN_RUN_OPTIONS	constant	private		The options `generate` and `check` share: where the config is and the local bundles.
 sym	crates/cli/src/run_cli.rs	PluginRun	struct	pub(crate)		What `generate` and `check` run on: the app config, the file its text is read from when a host hands it over (`--app-directory`), and the...
 sym	crates/cli/src/run_cli.rs	WAITING_FLAGS	constant	private		The flags of the CLI design that are not available yet; each answers with exit code 2.
+sym	crates/cli/src/run_cli.rs	boot_run	function	private	2	The `boot` run, or the usage message refusing what it would not read.
 sym	crates/cli/src/run_cli.rs	config_location_of	function	private	7	
 sym	crates/cli/src/run_cli.rs	flag_option	function	private	6	
+sym	crates/cli/src/run_cli.rs	http_run	function	private	2	The HTTP profiles of a running server, or the usage message refusing `--base-url`.
 sym	crates/cli/src/run_cli.rs	listed	function	private	2	`a`, `b` or `c`.
 sym	crates/cli/src/run_cli.rs	not_available	function	private	2	
+sym	crates/cli/src/run_cli.rs	pack_contract_of	function	private	2	The contract a pack profile reads, or the usage message refusing `--contract` and `--apis`.
 sym	crates/cli/src/run_cli.rs	plugin_run_of	function	private	3	The run `generate` or `check` reads, or the usage message refusing its flags.
 sym	crates/cli/src/run_cli.rs	quoted_commands	function	private	2	`seampact compile`, then the other names, each in backticks.
+sym	crates/cli/src/run_cli.rs	required_server_option	function	private	2	
 sym	crates/cli/src/run_cli.rs	run_bundle	function	private	2	
 sym	crates/cli/src/run_cli.rs	run_check	function	private	2	
 sym	crates/cli/src/run_cli.rs	run_cli	function	pub	2	[`run_command`] as the binary runs it: an error prints its message and exits with 1, as an uncaught error ends Node.
@@ -301,8 +305,9 @@ sym	crates/cli/src/run_cli.rs	run_lint	function	private	2
 sym	crates/cli/src/run_cli.rs	run_test	function	private	2	
 sym	crates/cli/src/run_cli.rs	run_test_client	function	private	2	
 sym	crates/cli/src/run_cli.rs	run_test_server	function	private	2	
+sym	crates/cli/src/run_cli.rs	split_at_driver_separator	function	private		The arguments before `--`, and the command after it when the line has one.
 sym	crates/cli/src/run_cli.rs	test_server_options	function	private	2	The run `test server` asks for, or the usage message refusing its options.
-sym	crates/cli/src/run_cli.rs	text_option	function	private	25	
+sym	crates/cli/src/run_cli.rs	text_option	function	private	26	
 sym	crates/cli/src/run_cli.rs	usage_error	function	pub(crate)	25	Prints a `cli.usage` problem and the usage text, and answers the usage exit code.
 sym	crates/cli/src/run_cli.rs	usage_text	function	private	3	
 file	crates/cli/src/stop.rs	What stops a read of the CLI: problems the user fixes, or a failure of the run.
@@ -318,12 +323,27 @@ sym	crates/cli/src/test_client_command.rs	print_cases	function	private	2	Prints 
 sym	crates/cli/src/test_client_command.rs	run_driver	function	private	2	
 sym	crates/cli/src/test_client_command.rs	suite_error	function	private	5	
 sym	crates/cli/src/test_client_command.rs	test_client_command	function	pub(crate)		Runs the client cases against the driver and answers the exit code: 0 when the driver ran to its end, no case failed and at least one pas...
-file	crates/cli/src/test_server_command.rs	`seampact test server`: sends the server conformance cases to a running server.
+file	crates/cli/src/test_server_command.rs	`seampact test server`: sends the server conformance cases to a running server, or proves the boot cases by starting the app.
+sym	crates/cli/src/test_server_command.rs	AppCommandLine	struct	pub(crate)		The command after `--`, which starts the sample app.
+sym	crates/cli/src/test_server_command.rs	CONTRACT_CONFIG_FILE	constant	private		
+sym	crates/cli/src/test_server_command.rs	CONTRACT_SOURCE	constant	private		The name of the contract source and of the config it would sit in, which the diagnostics of `--contract` print.
+sym	crates/cli/src/test_server_command.rs	HttpServer	struct	private	2	The running server of the HTTP profiles, and the command for its variant apps.
+sym	crates/cli/src/test_server_command.rs	PackContract	struct	pub(crate)		The contract a pack profile reads, compiled from a directory.
+sym	crates/cli/src/test_server_command.rs	PreparedRun	struct	private		One profile ready to send: its cases, the ones it refuses and how it reads the answers.
+sym	crates/cli/src/test_server_command.rs	ServerRun	enum	pub(crate)		What the run proves, and how it reaches the app.
 sym	crates/cli/src/test_server_command.rs	TestServerOptions	struct	pub(crate)		What `test server` was asked.
-sym	crates/cli/src/test_server_command.rs	VARIANT_APP_CASES	constant	private		The cases that run on a sample app started with a boot variant, with the variant.
-sym	crates/cli/src/test_server_command.rs	harness_error	function	private	4	
+sym	crates/cli/src/test_server_command.rs	app_command	function	private	2	
+sym	crates/cli/src/test_server_command.rs	app_problem	function	private	3	The problem of an app that cannot be started; any other error stops the command.
+sym	crates/cli/src/test_server_command.rs	cases_of	function	private	2	
+sym	crates/cli/src/test_server_command.rs	contract_config	function	private	2	The contract of `--contract` compiles as the one `path` source of a config in the working directory would, so its packs resolve and its d...
+sym	crates/cli/src/test_server_command.rs	harness_error	function	private	5	
+sym	crates/cli/src/test_server_command.rs	prepared_run	function	private	2	
 sym	crates/cli/src/test_server_command.rs	print_cases	function	private	2	Prints each failure, the refused cases and the count of each outcome.
-sym	crates/cli/src/test_server_command.rs	refusals_of	function	private	2	The cases this run cannot send, by id: those reaching an api the server does not serve, and those a variant app takes.
-sym	crates/cli/src/test_server_command.rs	run_profile	function	private	2	
+sym	crates/cli/src/test_server_command.rs	publish_report	function	private	3	Writes and prints the report of a profile, and answers its exit code.
+sym	crates/cli/src/test_server_command.rs	refusals_of	function	private	4	The cases this run cannot send, by id: those reaching an api the server does not serve, and those of a variant app when the run has no co...
+sym	crates/cli/src/test_server_command.rs	run_boot_profile	function	private	2	
+sym	crates/cli/src/test_server_command.rs	run_http_profiles	function	private	2	
+sym	crates/cli/src/test_server_command.rs	run_prepared	function	private	2	
+sym	crates/cli/src/test_server_command.rs	served_irs	function	private	4	The IRs of the served apis, in `--apis` order, or the problems that refuse the contract.
 sym	crates/cli/src/test_server_command.rs	suite_error	function	private	2	
-sym	crates/cli/src/test_server_command.rs	test_server_command	function	pub(crate)		Runs each profile against the server and answers the exit code: refused when a case fails or a profile passes none.
+sym	crates/cli/src/test_server_command.rs	test_server_command	function	pub(crate)		Runs each profile and answers the exit code: refused when a case fails, a profile passes none, the app cannot be started or the contract ...

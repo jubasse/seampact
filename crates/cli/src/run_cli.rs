@@ -25,7 +25,9 @@ use crate::init_command::{EditorSchemasPolicy, InitOptions, InitWrite, init_comm
 use crate::init_starter::StarterContent;
 use crate::lint_command::lint_command;
 use crate::test_client_command::{TestClientOptions, test_client_command};
-use crate::test_server_command::{TestServerOptions, test_server_command};
+use crate::test_server_command::{
+    AppCommandLine, PackContract, ServerRun, TestServerOptions, test_server_command,
+};
 use crate::{
     CliError, EXIT_REFUSED, EXIT_SUCCESS, EXIT_USAGE, OptionKind, OptionSpec, ParsedArgs,
     Positionals, parse_command_args,
@@ -346,12 +348,18 @@ fn run_test(args: &[String], io: &mut dyn CliIo) -> Result<i32, CliError> {
     }
 }
 
-/// Ends the options of `test client`; the driver command follows.
+/// Ends the options of a `test` subcommand; the command it runs follows.
 const DRIVER_SEPARATOR: &str = "--";
 
+/// The arguments before `--`, and the command after it when the line has one.
+fn split_at_driver_separator(arguments: &[String]) -> (&[String], Option<&[String]>) {
+    let mut halves = arguments.splitn(2, |argument| argument == DRIVER_SEPARATOR);
+
+    (halves.next().unwrap_or_default(), halves.next())
+}
+
 fn run_test_client(client_arguments: &[String], io: &mut dyn CliIo) -> Result<i32, CliError> {
-    let mut halves = client_arguments.splitn(2, |argument| argument == DRIVER_SEPARATOR);
-    let own_arguments = halves.next().unwrap_or_default();
+    let (own_arguments, driver_command) = split_at_driver_separator(client_arguments);
     let parsed = match parse_command_args(
         own_arguments,
         &[
@@ -369,7 +377,7 @@ fn run_test_client(client_arguments: &[String], io: &mut dyn CliIo) -> Result<i3
         return Ok(usage_error(io, "`test client` needs `--target <id>`."));
     };
 
-    let Some((driver_program, driver_arguments)) = halves.next().and_then(<[String]>::split_first)
+    let Some((driver_program, driver_arguments)) = driver_command.and_then(<[String]>::split_first)
     else {
         return Ok(usage_error(
             io,
@@ -398,12 +406,14 @@ fn run_test_client(client_arguments: &[String], io: &mut dyn CliIo) -> Result<i3
 const BASE_URL_SCHEME: &str = "http://";
 
 fn run_test_server(server_arguments: &[String], io: &mut dyn CliIo) -> Result<i32, CliError> {
+    let (own_arguments, app_command) = split_at_driver_separator(server_arguments);
     let parsed = match parse_command_args(
-        server_arguments,
+        own_arguments,
         &[
             text_option("target"),
             text_option("base-url"),
             text_option("apis"),
+            text_option("contract"),
             text_option("report-dir"),
             OptionSpec {
                 name: "profile",
@@ -416,34 +426,29 @@ fn run_test_server(server_arguments: &[String], io: &mut dyn CliIo) -> Result<i3
         Err(error) => return Ok(usage_error(io, error.message())),
     };
 
-    match test_server_options(&parsed, io) {
+    match test_server_options(&parsed, app_command, io) {
         Ok(options) => test_server_command(&options, io),
         Err(message) => Ok(usage_error(io, &message)),
     }
 }
 
 /// The run `test server` asks for, or the usage message refusing its options.
-fn test_server_options(parsed: &ParsedArgs, io: &dyn CliIo) -> Result<TestServerOptions, String> {
-    let required = |name: &str| {
-        parsed
-            .text(name)
-            .filter(|value| !value.is_empty())
-            .ok_or_else(|| format!("`test server` needs `--{name}`."))
-    };
-    let target = required("target")?;
-    let base_url = required("base-url")?;
-
-    if !base_url.starts_with(BASE_URL_SCHEME) {
-        return Err(format!(
-            "`--base-url` takes an {BASE_URL_SCHEME} URL, not '{base_url}'; https is not available yet."
-        ));
-    }
-
+fn test_server_options(
+    parsed: &ParsedArgs,
+    app_command: Option<&[String]>,
+    io: &dyn CliIo,
+) -> Result<TestServerOptions, String> {
+    let target = required_server_option(parsed, "target")?;
     let profiles = parsed
         .texts("profile")
         .iter()
         .map(|text| match SuiteProfile::parse(text) {
-            Some(profile @ (SuiteProfile::Default | SuiteProfile::HandWritten)) => Ok(profile),
+            Some(
+                profile @ (SuiteProfile::Default
+                | SuiteProfile::HandWritten
+                | SuiteProfile::Boot
+                | SuiteProfile::Pack(_)),
+            ) => Ok(profile),
             Some(profile) => Err(format!("The `{profile}` profile is not available yet.")),
             None => Err(format!("`--profile` names no profile: '{text}'.")),
         })
@@ -453,17 +458,122 @@ fn test_server_options(parsed: &ParsedArgs, io: &dyn CliIo) -> Result<TestServer
         return Err("`test server` needs `--profile`.".to_owned());
     }
 
+    let app = app_command
+        .map(|line| {
+            line.split_first()
+                .map(|(program, arguments)| AppCommandLine {
+                    program: program.clone(),
+                    arguments: arguments.to_vec(),
+                })
+                .ok_or_else(|| "`test server` needs the app command after `--`.".to_owned())
+        })
+        .transpose()?;
+    let apis: Option<Vec<String>> = parsed
+        .text("apis")
+        .map(|list| list.split(',').map(str::to_owned).collect());
+    let pack_contract = pack_contract_of(parsed, &profiles, apis.as_deref(), io)?;
+    let server_run = if profiles.contains(&SuiteProfile::Boot) {
+        boot_run(parsed, &profiles, app)?
+    } else {
+        http_run(parsed, profiles, app)?
+    };
+
     Ok(TestServerOptions {
         target: target.to_owned(),
-        base_url: base_url.to_owned(),
-        profiles,
-        apis: parsed
-            .text("apis")
-            .map(|list| list.split(',').map(str::to_owned).collect()),
+        server_run,
+        apis,
+        pack_contract,
         report_directory: parsed
             .text("report-dir")
             .map(|path| node_path::resolve(io.cwd(), path)),
     })
+}
+
+fn required_server_option<'parsed>(
+    parsed: &'parsed ParsedArgs,
+    name: &str,
+) -> Result<&'parsed str, String> {
+    parsed
+        .text(name)
+        .filter(|value| !value.is_empty())
+        .ok_or_else(|| format!("`test server` needs `--{name}`."))
+}
+
+/// The HTTP profiles of a running server, or the usage message refusing `--base-url`.
+fn http_run(
+    parsed: &ParsedArgs,
+    profiles: Vec<SuiteProfile>,
+    variant_app: Option<AppCommandLine>,
+) -> Result<ServerRun, String> {
+    let base_url = required_server_option(parsed, "base-url")?;
+
+    if !base_url.starts_with(BASE_URL_SCHEME) {
+        return Err(format!(
+            "`--base-url` takes an {BASE_URL_SCHEME} URL, not '{base_url}'; https is not available yet."
+        ));
+    }
+
+    Ok(ServerRun::Http {
+        base_url: base_url.to_owned(),
+        profiles,
+        variant_app,
+    })
+}
+
+/// The `boot` run, or the usage message refusing what it would not read.
+fn boot_run(
+    parsed: &ParsedArgs,
+    profiles: &[SuiteProfile],
+    app: Option<AppCommandLine>,
+) -> Result<ServerRun, String> {
+    if profiles
+        .iter()
+        .any(|profile| *profile != SuiteProfile::Boot)
+    {
+        return Err("`--profile boot` runs alone: the command after `--` starts the app there, and a variant app in an HTTP profile.".to_owned());
+    }
+
+    for name in ["base-url", "apis"] {
+        if parsed.text(name).is_some() {
+            return Err(format!("`--{name}` is not read by the `boot` profile."));
+        }
+    }
+
+    app.map(ServerRun::Boot).ok_or_else(|| {
+        "The `boot` profile needs the command that starts the app, after `--`.".to_owned()
+    })
+}
+
+/// The contract a pack profile reads, or the usage message refusing `--contract` and `--apis`.
+fn pack_contract_of(
+    parsed: &ParsedArgs,
+    profiles: &[SuiteProfile],
+    apis: Option<&[String]>,
+    io: &dyn CliIo,
+) -> Result<Option<PackContract>, String> {
+    let pack_profile = profiles
+        .iter()
+        .find(|profile| matches!(profile, SuiteProfile::Pack(_)));
+    let directory = parsed.text("contract").filter(|path| !path.is_empty());
+    let Some(profile) = pack_profile else {
+        return match parsed.text("contract") {
+            Some(_) => Err("`--contract` is read by a `pack:<name>` profile only.".to_owned()),
+            None => Ok(None),
+        };
+    };
+    let Some(directory) = directory else {
+        return Err(format!("The `{profile}` profile needs `--contract`."));
+    };
+    let Some(apis) = apis else {
+        return Err(format!(
+            "The `{profile}` profile needs `--apis`, the api that applies the pack first."
+        ));
+    };
+
+    Ok(Some(PackContract {
+        directory: node_path::resolve(io.cwd(), directory),
+        apis: apis.to_vec(),
+    }))
 }
 
 /// The options `generate` and `check` share: where the config is and the local bundles.

@@ -100,6 +100,13 @@ pub enum BootExpectation {
 }
 
 impl BootExpectation {
+    /// The misconfiguration the app is started with.
+    pub(crate) fn variant(&self) -> BootVariant {
+        match self {
+            Self::Starts { variant } | Self::Refuses { variant, .. } => *variant,
+        }
+    }
+
     pub(crate) fn read(value: Option<&JsonValue>) -> Result<Self, JsonReadError> {
         let boot = object_at(value, "/boot", Some(&BOOT_MEMBERS))?;
         let variant_name = string_at(boot.get("variant"), "/boot/variant")?;

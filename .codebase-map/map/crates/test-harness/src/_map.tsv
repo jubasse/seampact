@@ -125,6 +125,8 @@ sym	crates/test-harness/src/pack_profile.rs	CaseRequest	struct	pub		The request 
 sym	crates/test-harness/src/pack_profile.rs	CaseRequest.names_parameter	method	private		
 sym	crates/test-harness/src/pack_profile.rs	DEFAULT_PAGING_CONVENTION	constant	private		
 sym	crates/test-harness/src/pack_profile.rs	PackProfile	struct	pub		What a pack makes of the contracts a target serves.
+sym	crates/test-harness/src/pack_profile.rs	PackProfile.contracts	method	pub	8	The contracts the target serves: the api that applies the pack, then the services.
+sym	crates/test-harness/src/pack_profile.rs	PackProfile.limit_parameter	method	pub		The pack's name of the reference's `limit` parameter, `limit` when it renames none.
 sym	crates/test-harness/src/pack_profile.rs	PackProfile.profile	method	pub	7	The `pack:<name>` profile.
 sym	crates/test-harness/src/pack_profile.rs	PackProfile.reader	method	pub	2	The reader of the responses of the operations of every contract, each in the format its route answers in.
 sym	crates/test-harness/src/pack_profile.rs	PackProfile.refusal_of	method	pub		Why the pack refuses a default case, `None` when it can run it: the case reaches an api the pack's app does not serve, or writes the refe...
@@ -133,8 +135,8 @@ sym	crates/test-harness/src/pack_profile.rs	PackProfile.role_of	method	private	3
 sym	crates/test-harness/src/pack_profile.rs	PackProfile.try_new	method	pub		The profile of the pack `package_name`: its format (`bare` when it only sets a paging style) and paging style come from `api`, the contra...
 sym	crates/test-harness/src/pack_profile.rs	PackProfile.writer	method	pub	2	The writer of the pack's responses.
 sym	crates/test-harness/src/pack_profile.rs	REFERENCE_CURSOR	constant	private		
-sym	crates/test-harness/src/pack_profile.rs	REFERENCE_LIMIT	constant	private		The reference's paging style, as the default cases write it.
-sym	crates/test-harness/src/pack_profile.rs	REFERENCE_SORT	constant	private		
+sym	crates/test-harness/src/pack_profile.rs	REFERENCE_LIMIT	constant	pub		The reference's name of the page size parameter, as the default cases write it.
+sym	crates/test-harness/src/pack_profile.rs	REFERENCE_SORT	constant	private		The rest of the reference's paging style.
 sym	crates/test-harness/src/pack_profile.rs	RenamedRequest	struct	pub		A request in the pack's names.
 sym	crates/test-harness/src/pack_profile.rs	format_of_pack	function	private	2	
 sym	crates/test-harness/src/pack_profile.rs	pack_profile_name	function	private	2	`pack:hal` for `@seampact/pack-hal`; a package that is no pack name keeps its whole name.

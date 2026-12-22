@@ -1,18 +1,24 @@
-//! What `seampact test server` runs: the server conformance cases, sent to a running server.
+//! What `seampact test server` runs: the server conformance cases, sent to a running server or
+//! proved by starting the app.
 //!
 //! A [`ServerCase`] is one case file: its shared header and either the [`HttpCase`] steps sent to
 //! the server or the [`BootExpectation`] a boot run checks.
 
+mod app_process;
 mod boot_expectation;
+mod boot_runner;
 mod capture;
 mod case_run;
 mod case_step;
+mod contract_path_reader;
 mod control_routes;
 mod hmac_sha256;
 mod http_target;
 mod log_lines_check;
 mod member_checks;
 mod outgoing_request;
+mod pack_schema_invalid;
+mod pack_suite;
 mod received_response;
 mod recorded_hook_call;
 mod report_file;
@@ -27,11 +33,16 @@ mod step_error;
 mod step_expectation;
 mod step_request;
 mod suite_credentials;
+mod variant_app;
 
+pub use app_process::{AppCommand, BOOT_VARIANT_VARIABLE, DEFAULT_APP_TIMEOUT};
 pub use boot_expectation::{BootExpectation, BootVariant};
+pub use boot_runner::{BootRun, run_boot_suite};
 pub use capture::{CREDENTIAL_VARIABLES, Capture, CaptureSource};
 pub use case_step::{CaseStep, RequestStep, ScriptStep, StepTiming};
+pub use contract_path_reader::ContractPathReader;
 pub use log_lines_check::check_log_lines;
+pub use pack_suite::PackSuite;
 pub use received_response::{ReceivedResponse, ResponseHeaders};
 pub use recorded_hook_call::{RecordedBucket, RecordedHookCall};
 pub use report_file::report_file_of;
@@ -45,3 +56,4 @@ pub use shipped_cases::shipped_cases;
 pub use step_expectation::{BodyExpectation, LogLinesExpectation, StepExpectation};
 pub use step_request::{BodyCoding, BodyCompression, BodyContent, RequestBody, StepRequest};
 pub use suite_credentials::SuiteCredentials;
+pub use variant_app::{SERVING_LINE_PREFIX, run_suite_with_variant_apps, variant_app_of};
