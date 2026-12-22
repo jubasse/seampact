@@ -21,11 +21,18 @@ const REPOSITORY_ROOT = new URL("../../../../", import.meta.url);
 const LINKED_PACKAGES = {
   "@seampact/codegen-ts": "packages/targets/codegen-ts",
   "@seampact/hooks": "packages/runtime/hooks",
-  "@seampact/http-suite": "packages/tools/http-suite",
   "@seampact/idempotency-memory": "packages/runtime/idempotency-memory",
   "@seampact/signed-webhooks": "packages/runtime/signed-webhooks",
 };
 const CONSUMERS = new URL("scripts/consumers/", REPOSITORY_ROOT);
+// The template's modules the copied consumer files import from `src/suite/`.
+const SUITE_MODULES = [
+  "control-routes",
+  "hook-names",
+  "json-reader",
+  "request-signature",
+  "sample-app-script",
+] as const;
 const APIS = ["tasks", "tasksService"] as const;
 // The tasks api with `listChannels` declared `paging: none`, generated beside the goldens.
 const UNPAGED_API = "tasksUnpaged";
@@ -456,6 +463,11 @@ beforeAll(async () => {
   copyConsumerFile("template/test/credentials.mts", "test/credentials.mts");
   copyConsumerFile("targets/stub/test/server.mts", "test/server.mts");
   copyConsumerFile("template/src/suite-control.mts", "src/suite-control.mts");
+
+  for (const module of SUITE_MODULES) {
+    copyConsumerFile(`template/src/suite/${module}.mts`, `src/suite/${module}.mts`);
+  }
+
   linkWorkspacePackages();
 
   typesTarget = (
