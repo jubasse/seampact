@@ -92,3 +92,23 @@ src/suite_report.rs#count	packages/tools/http-suite/src/suite-report.ts#countOut
 src/suite_report.rs#check_results	packages/tools/http-suite/src/suite-report.ts#checkResultsOf
 src/suite_report.rs#check_result	packages/tools/http-suite/src/suite-report.ts#checkOutcomeOf
 src/scoped_check.rs#counts_for	packages/tools/http-suite/src/scoped-check.ts#checkIdsForTarget
+src/pack_profile.rs#pack_profile_name	packages/tools/http-suite/src/pack-profile.ts#packProfileName
+src/pack_profile.rs#try_new	packages/tools/http-suite/src/pack-profile.ts#packProfileOf
+src/pack_profile.rs#format_of_pack	packages/tools/http-suite/src/pack-profile.ts#formatOfPack
+src/pack_profile.rs#paging_of_pack	packages/tools/http-suite/src/pack-profile.ts#pagingOfPack
+src/pack_profile.rs#reader	packages/tools/http-suite/src/pack-profile.ts#routeFormatsOf
+src/pack_profile.rs#try_new	packages/tools/http-suite/src/pack-profile.ts#bareFormat
+src/pack_profile.rs#role_of	packages/tools/http-suite/src/pack-profile.ts#roleOf
+src/pack_profile.rs#rename_request	packages/tools/http-suite/src/pack-profile.ts#limitParameterOf
+src/pack_profile.rs#refusal_of	packages/tools/http-suite/src/pack-profile.ts#refusalOf
+src/pack_profile.rs#names_parameter	packages/tools/http-suite/src/pack-profile.ts#namesParameter
+src/pack_profile.rs#rename_request	packages/tools/http-suite/src/pack-profile.ts#renameLimit
+-	packages/tools/http-suite/src/pack-profile.ts#readingContractPathsOnly	skip: server suite only, adapts what a server answers; test-server ports it
+-	packages/tools/http-suite/src/pack-profile.ts#isUnderAPrefix	skip: server suite only, adapts what a server answers; test-server ports it
+-	packages/tools/http-suite/src/pack-profile.ts#adaptCase	skip: server suite only, adapts what a server answers; test-server ports it
+-	packages/tools/http-suite/src/pack-profile.ts#operationsAskingTotal	skip: server suite only, adapts what a server answers; test-server ports it
+-	packages/tools/http-suite/src/pack-profile.ts#withPageTotals	skip: server suite only, adapts what a server answers; test-server ports it
+-	packages/tools/http-suite/src/pack-profile.ts#withPageTotal	skip: server suite only, adapts what a server answers; test-server ports it
+-	packages/tools/http-suite/src/pack-profile.ts#adaptStep	skip: server suite only, adapts what a server answers; test-server ports it
+-	packages/tools/http-suite/src/pack-profile.ts#renameLimitPointer	skip: server suite only, adapts what a server answers; test-server ports it
+-	packages/tools/http-suite/src/pack-profile.ts#replaceMedia	skip: server suite only, adapts what a server answers; test-server ports it

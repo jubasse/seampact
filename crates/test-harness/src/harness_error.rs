@@ -96,6 +96,14 @@ pub enum HarnessError {
         /// What the format cannot carry.
         reason: String,
     },
+    /// A pack that has no profile the suites can read.
+    #[error("pack '{package_name}' {reason}")]
+    UnreadablePack {
+        /// The pack's package.
+        package_name: String,
+        /// Why it has none.
+        reason: String,
+    },
     /// A report that cannot be written.
     #[error("cannot write the report to {path}: {source}")]
     ReportNotWritten {

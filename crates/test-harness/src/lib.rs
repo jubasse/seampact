@@ -6,7 +6,8 @@
 //! [`CaseHeader`] is the part of a case file both suites read the same way; [`read_case_files`]
 //! reads a cases directory. A caller reads its own body members with [`object_at`] and its
 //! siblings, so every fault names its JSON pointer. [`Placeholders`] fills a case's `{{...}}`
-//! and [`FormatReader`] reads a response of a wire format back into bare terms.
+//! and [`FormatReader`] reads a response of a wire format back into bare terms. A [`PackProfile`]
+//! picks the format, paging style and request names of a convention pack.
 
 mod bare_response;
 mod case_files;
@@ -16,6 +17,7 @@ mod format_writer;
 mod harness_error;
 mod member_readers;
 mod operation_match;
+mod pack_profile;
 mod placeholders;
 mod readable_template;
 mod scoped_check;
@@ -37,6 +39,7 @@ pub use member_readers::{
     NamePattern, array_at, matching_at, object_at, status_at, string_at, string_map_at,
 };
 pub use operation_match::SentRequest;
+pub use pack_profile::{CaseRequest, PackProfile, RenamedRequest};
 pub use placeholders::{Placeholders, is_whole_placeholder};
 pub use scoped_check::ScopedCheck;
 pub use suite_profile::SuiteProfile;
