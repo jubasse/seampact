@@ -1,0 +1,27 @@
+{
+  "id": "dot-segment-refused",
+  "title": "A path parameter that is a dot segment sends nothing",
+  "checks": [],
+  "profiles": ["default"],
+  "steps": [
+    {
+      "call": {
+        "api": "tasks",
+        "operation": "getTask",
+        "clientHeaders": {
+          "authorization": "Bearer {{userToken}}"
+        },
+        "input": {
+          "path": {
+            "channelId": "10000000-0000-4000-8000-000000000001",
+            "taskId": ".."
+          }
+        }
+      },
+      "request": null,
+      "outcome": {
+        "kind": "failed"
+      }
+    }
+  ]
+}

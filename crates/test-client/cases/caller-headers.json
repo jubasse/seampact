@@ -1,0 +1,55 @@
+{
+  "id": "caller-headers",
+  "title": "The client's headers travel on every call",
+  "checks": [],
+  "profiles": ["default"],
+  "steps": [
+    {
+      "call": {
+        "api": "tasks",
+        "operation": "getTask",
+        "clientHeaders": {
+          "authorization": "Bearer {{userToken}}",
+          "x-client-version": "1.2.3"
+        },
+        "input": {
+          "path": {
+            "channelId": "10000000-0000-4000-8000-000000000001",
+            "taskId": "20000000-0000-4000-8000-000000000001"
+          }
+        }
+      },
+      "request": {
+        "method": "GET",
+        "path": "/v1/channels/10000000-0000-4000-8000-000000000001/tasks/20000000-0000-4000-8000-000000000001",
+        "headers": {
+          "x-client-version": {
+            "equals": "1.2.3"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "shape": "item",
+        "body": {
+          "taskId": "20000000-0000-4000-8000-000000000001",
+          "title": "First",
+          "state": "open",
+          "version": 1,
+          "createdAt": "2026-12-01T09:00:00Z"
+        }
+      },
+      "outcome": {
+        "kind": "ok",
+        "status": 200,
+        "body": {
+          "taskId": "20000000-0000-4000-8000-000000000001",
+          "title": "First",
+          "state": "open",
+          "version": 1,
+          "createdAt": "2026-12-01T09:00:00Z"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "malformed-body",
+  "title": "A success body that is not JSON is an unexpected answer, not a failed call",
+  "checks": [],
+  "profiles": ["default"],
+  "steps": [
+    {
+      "call": {
+        "api": "tasks",
+        "operation": "getTask",
+        "clientHeaders": {
+          "authorization": "Bearer {{userToken}}"
+        },
+        "input": {
+          "path": {
+            "channelId": "10000000-0000-4000-8000-000000000001",
+            "taskId": "20000000-0000-4000-8000-000000000001"
+          }
+        }
+      },
+      "request": {
+        "method": "GET",
+        "path": "/v1/channels/10000000-0000-4000-8000-000000000001/tasks/20000000-0000-4000-8000-000000000001"
+      },
+      "response": {
+        "status": 200,
+        "raw": {
+          "contentType": "application/json",
+          "text": "{\"taskId\":"
+        }
+      },
+      "outcome": {
+        "kind": "unexpected",
+        "status": 200
+      }
+    },
+    {
+      "call": {
+        "api": "tasks",
+        "operation": "getTask",
+        "clientHeaders": {
+          "authorization": "Bearer {{userToken}}"
+        },
+        "input": {
+          "path": {
+            "channelId": "10000000-0000-4000-8000-000000000001",
+            "taskId": "20000000-0000-4000-8000-000000000001"
+          }
+        }
+      },
+      "request": {
+        "method": "GET",
+        "path": "/v1/channels/10000000-0000-4000-8000-000000000001/tasks/20000000-0000-4000-8000-000000000001"
+      },
+      "response": {
+        "status": 200,
+        "raw": {
+          "contentType": "text/html",
+          "text": "<p>Maintenance</p>"
+        }
+      },
+      "outcome": {
+        "kind": "unexpected",
+        "status": 200
+      }
+    }
+  ]
+}

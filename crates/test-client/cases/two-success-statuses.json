@@ -1,0 +1,105 @@
+{
+  "id": "two-success-statuses",
+  "title": "A write with two success statuses reports the one it got",
+  "checks": ["CHK-021"],
+  "profiles": ["default"],
+  "apis": ["tasksResponses"],
+  "steps": [
+    {
+      "call": {
+        "api": "tasksResponses",
+        "operation": "saveNote",
+        "clientHeaders": {
+          "authorization": "Bearer {{userToken}}"
+        },
+        "input": {
+          "path": {
+            "noteId": "40000000-0000-4000-8000-000000000001"
+          },
+          "body": {
+            "text": "Saved"
+          }
+        }
+      },
+      "request": {
+        "method": "POST",
+        "path": "/responses/v1/notes/40000000-0000-4000-8000-000000000001/save",
+        "headers": {
+          "idempotency-key": {
+            "pattern": "^[0-9a-f-]{36}$"
+          }
+        },
+        "body": {
+          "text": "Saved"
+        }
+      },
+      "response": {
+        "status": 200,
+        "shape": "item",
+        "body": {
+          "noteId": "40000000-0000-4000-8000-000000000001",
+          "text": "Saved",
+          "revision": 2
+        }
+      },
+      "outcome": {
+        "kind": "ok",
+        "status": 200,
+        "body": {
+          "noteId": "40000000-0000-4000-8000-000000000001",
+          "text": "Saved",
+          "revision": 2
+        },
+        "replayed": false
+      }
+    },
+    {
+      "call": {
+        "api": "tasksResponses",
+        "operation": "saveNote",
+        "clientHeaders": {
+          "authorization": "Bearer {{userToken}}"
+        },
+        "input": {
+          "path": {
+            "noteId": "40000000-0000-4000-8000-000000000001"
+          },
+          "body": {
+            "text": "Saved"
+          }
+        }
+      },
+      "request": {
+        "method": "POST",
+        "path": "/responses/v1/notes/40000000-0000-4000-8000-000000000001/save",
+        "headers": {
+          "idempotency-key": {
+            "pattern": "^[0-9a-f-]{36}$"
+          }
+        },
+        "body": {
+          "text": "Saved"
+        }
+      },
+      "response": {
+        "status": 201,
+        "shape": "item",
+        "body": {
+          "noteId": "40000000-0000-4000-8000-000000000001",
+          "text": "Saved",
+          "revision": 2
+        }
+      },
+      "outcome": {
+        "kind": "ok",
+        "status": 201,
+        "body": {
+          "noteId": "40000000-0000-4000-8000-000000000001",
+          "text": "Saved",
+          "revision": 2
+        },
+        "replayed": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "declared-error-params",
+  "title": "A declared error reaches the caller with its code and params",
+  "checks": ["CHK-044", "CHK-105"],
+  "profiles": ["default"],
+  "steps": [
+    {
+      "call": {
+        "api": "tasks",
+        "operation": "createTask",
+        "clientHeaders": {
+          "authorization": "Bearer {{userToken}}"
+        },
+        "input": {
+          "path": {
+            "channelId": "10000000-0000-4000-8000-000000000001"
+          },
+          "body": {
+            "title": "One too many"
+          }
+        }
+      },
+      "request": {
+        "method": "POST",
+        "path": "/v1/channels/10000000-0000-4000-8000-000000000001/tasks",
+        "headers": {
+          "content-type": {
+            "equals": "application/json"
+          },
+          "idempotency-key": {
+            "pattern": "^[0-9a-f-]{36}$"
+          }
+        },
+        "body": {
+          "title": "One too many"
+        }
+      },
+      "response": {
+        "status": 429,
+        "shape": "error",
+        "body": {
+          "code": "api.rate_limited",
+          "retryAfterMs": 1500
+        }
+      },
+      "outcome": {
+        "kind": "error",
+        "status": 429,
+        "code": "api.rate_limited",
+        "params": {
+          "retryAfterMs": 1500
+        }
+      }
+    }
+  ]
+}

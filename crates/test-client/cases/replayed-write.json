@@ -1,0 +1,69 @@
+{
+  "id": "replayed-write",
+  "title": "A retried write keeps the caller's idempotency key and reads the replay",
+  "checks": ["CHK-043"],
+  "profiles": ["default"],
+  "steps": [
+    {
+      "call": {
+        "api": "tasks",
+        "operation": "createTask",
+        "clientHeaders": {
+          "authorization": "Bearer {{userToken}}"
+        },
+        "input": {
+          "path": {
+            "channelId": "10000000-0000-4000-8000-000000000001"
+          },
+          "body": {
+            "title": "Write the client cases"
+          },
+          "headers": {
+            "idempotency-key": "{{uuid:key}}"
+          }
+        }
+      },
+      "request": {
+        "method": "POST",
+        "path": "/v1/channels/10000000-0000-4000-8000-000000000001/tasks",
+        "headers": {
+          "content-type": {
+            "equals": "application/json"
+          },
+          "idempotency-key": {
+            "equals": "{{uuid:key}}"
+          }
+        },
+        "body": {
+          "title": "Write the client cases"
+        }
+      },
+      "response": {
+        "status": 201,
+        "shape": "item",
+        "body": {
+          "taskId": "20000000-0000-4000-8000-000000000001",
+          "title": "Write the client cases",
+          "state": "open",
+          "version": 1,
+          "createdAt": "2026-12-01T09:00:00Z"
+        },
+        "headers": {
+          "idempotency-replayed": "true"
+        }
+      },
+      "outcome": {
+        "kind": "ok",
+        "status": 201,
+        "body": {
+          "taskId": "20000000-0000-4000-8000-000000000001",
+          "title": "Write the client cases",
+          "state": "open",
+          "version": 1,
+          "createdAt": "2026-12-01T09:00:00Z"
+        },
+        "replayed": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "deadline-and-trace",
+  "title": "A service call sends its deadline and passes the trace context",
+  "checks": ["CHK-011"],
+  "profiles": ["default"],
+  "steps": [
+    {
+      "call": {
+        "api": "tasksService",
+        "operation": "getTask",
+        "clientHeaders": {
+          "authorization": "Bearer {{serviceJwt}}"
+        },
+        "input": {
+          "path": {
+            "channelId": "10000000-0000-4000-8000-000000000001",
+            "taskId": "20000000-0000-4000-8000-000000000001"
+          },
+          "headers": {
+            "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01"
+          }
+        },
+        "timeoutMs": 5000
+      },
+      "request": {
+        "method": "GET",
+        "path": "/internal/v1/channels/10000000-0000-4000-8000-000000000001/tasks/20000000-0000-4000-8000-000000000001",
+        "headers": {
+          "x-deadline": {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+          },
+          "traceparent": {
+            "equals": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "shape": "item",
+        "body": {
+          "taskId": "20000000-0000-4000-8000-000000000001",
+          "title": "First",
+          "state": "open",
+          "version": 1,
+          "createdAt": "2026-12-01T09:00:00Z"
+        }
+      },
+      "outcome": {
+        "kind": "ok",
+        "status": 200,
+        "body": {
+          "taskId": "20000000-0000-4000-8000-000000000001",
+          "title": "First",
+          "state": "open",
+          "version": 1,
+          "createdAt": "2026-12-01T09:00:00Z"
+        }
+      }
+    }
+  ]
+}

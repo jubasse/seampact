@@ -1,0 +1,50 @@
+{
+  "id": "query-encoding-text",
+  "title": "A query text with reserved characters arrives whole",
+  "checks": ["CHK-034"],
+  "profiles": ["default"],
+  "apis": ["tasksPaging"],
+  "steps": [
+    {
+      "call": {
+        "api": "tasksPaging",
+        "operation": "listChanges",
+        "clientHeaders": {
+          "authorization": "Bearer {{userToken}}"
+        },
+        "input": {
+          "query": {
+            "since": "a b+c&d=e#"
+          }
+        }
+      },
+      "request": {
+        "method": "GET",
+        "path": "/paging/v1/changes",
+        "query": {
+          "since": "a b+c&d=e#"
+        }
+      },
+      "response": {
+        "status": 200,
+        "shape": "page",
+        "body": {
+          "items": [],
+          "nextSince": "change-3",
+          "complete": true,
+          "limit": 10
+        }
+      },
+      "outcome": {
+        "kind": "ok",
+        "status": 200,
+        "body": {
+          "items": [],
+          "nextSince": "change-3",
+          "complete": true,
+          "limit": 10
+        }
+      }
+    }
+  ]
+}

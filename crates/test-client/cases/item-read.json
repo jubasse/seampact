@@ -1,0 +1,59 @@
+{
+  "id": "item-read",
+  "title": "A bare item reaches the caller with its unknown member and enum value",
+  "checks": ["CHK-047", "CHK-049", "CHK-105"],
+  "profiles": ["default"],
+  "steps": [
+    {
+      "call": {
+        "api": "tasks",
+        "operation": "getTask",
+        "clientHeaders": {
+          "authorization": "Bearer {{userToken}}"
+        },
+        "input": {
+          "path": {
+            "channelId": "10000000-0000-4000-8000-000000000001",
+            "taskId": "20000000-0000-4000-8000-000000000001"
+          }
+        }
+      },
+      "request": {
+        "method": "GET",
+        "path": "/v1/channels/10000000-0000-4000-8000-000000000001/tasks/20000000-0000-4000-8000-000000000001",
+        "headers": {
+          "authorization": {
+            "equals": "Bearer {{userToken}}"
+          },
+          "content-type": {
+            "absent": true
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "shape": "item",
+        "body": {
+          "taskId": "20000000-0000-4000-8000-000000000001",
+          "title": "First",
+          "state": "snoozed",
+          "version": 1,
+          "createdAt": "2026-12-01T09:00:00Z",
+          "colour": "blue"
+        }
+      },
+      "outcome": {
+        "kind": "ok",
+        "status": 200,
+        "body": {
+          "taskId": "20000000-0000-4000-8000-000000000001",
+          "title": "First",
+          "state": "snoozed",
+          "version": 1,
+          "createdAt": "2026-12-01T09:00:00Z",
+          "colour": "blue"
+        }
+      }
+    }
+  ]
+}

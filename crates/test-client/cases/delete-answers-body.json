@@ -1,0 +1,51 @@
+{
+  "id": "delete-answers-body",
+  "title": "A delete sends no body and reads the one it gets",
+  "checks": ["CHK-023"],
+  "profiles": ["default"],
+  "steps": [
+    {
+      "call": {
+        "api": "tasks",
+        "operation": "deleteDraft",
+        "clientHeaders": {
+          "authorization": "Bearer {{userToken}}"
+        },
+        "input": {
+          "path": {
+            "draftId": "30000000-0000-4000-8000-000000000001"
+          }
+        }
+      },
+      "request": {
+        "method": "DELETE",
+        "path": "/v1/me/drafts/30000000-0000-4000-8000-000000000001",
+        "headers": {
+          "content-type": {
+            "absent": true
+          },
+          "idempotency-key": {
+            "pattern": "^[0-9a-f-]{36}$"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "shape": "item",
+        "body": {
+          "draftId": "30000000-0000-4000-8000-000000000001",
+          "body": "Kept until now"
+        }
+      },
+      "outcome": {
+        "kind": "ok",
+        "status": 200,
+        "body": {
+          "draftId": "30000000-0000-4000-8000-000000000001",
+          "body": "Kept until now"
+        },
+        "replayed": false
+      }
+    }
+  ]
+}

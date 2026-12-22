@@ -11,11 +11,12 @@ pub(crate) enum Command {
     Diff,
     Explain,
     Bundle,
+    Test,
 }
 
 impl Command {
     /// Every command, in the order of the usage text.
-    pub(crate) const ALL: [Self; 8] = [
+    pub(crate) const ALL: [Self; 9] = [
         Self::Init,
         Self::Compile,
         Self::Generate,
@@ -24,6 +25,7 @@ impl Command {
         Self::Diff,
         Self::Explain,
         Self::Bundle,
+        Self::Test,
     ];
 
     pub(crate) fn from_name(name: &str) -> Option<Self> {
@@ -42,6 +44,7 @@ impl Command {
             Self::Diff => "diff",
             Self::Explain => "explain",
             Self::Bundle => "bundle",
+            Self::Test => "test",
         }
     }
 
@@ -71,6 +74,9 @@ impl Command {
             }
             Self::Bundle => {
                 "  bundle (--out <dir> | --tarball <file> | --npm-package <dir>) [--source <name>] [--name <name>] [--version <version>] [--config <path>]\n                                           Write the bundle of a `path` source (the config's only one, or --source) and print its integrity; the contract name and version default to the workspace's package.json."
+            }
+            Self::Test => {
+                "  test client --target <id> [--apis <list>] [--report <path>] -- <driver command>\n                                           Prove a generated client: serve the scripted cases on a local port, run the driver with SEAMPACT_CLIENT_URL set to that address, and fail on a case that does not pass; --apis names the apis the client was generated for (tasks,tasksService by default)."
             }
         }
     }
