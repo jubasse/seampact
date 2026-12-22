@@ -119,9 +119,9 @@ impl AppProcess {
             };
 
             if let Some(status) = self.child.try_wait()? {
-                let exit_seen_at = *exit_seen_at.get_or_insert_with(Instant::now);
+                let first_seen = *exit_seen_at.get_or_insert_with(Instant::now);
 
-                if output_closed || exit_seen_at.elapsed() >= OUTPUT_GRACE {
+                if output_closed || first_seen.elapsed() >= OUTPUT_GRACE {
                     return Ok(AppEvent::Exited(status));
                 }
             }

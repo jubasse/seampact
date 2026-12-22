@@ -69,8 +69,7 @@ pub fn run_boot_suite(
                     id: case.header.id.clone(),
                 });
             };
-            let (variant, _) = parts_of(expectation);
-            let attempt = boot_attempt(&run.app, variant)?;
+            let attempt = boot_attempt(&run.app, expectation.variant())?;
 
             Ok(CaseResult::ran(
                 &case.header,
@@ -85,17 +84,6 @@ pub fn run_boot_suite(
         SuiteProfile::Boot,
         results,
     ))
-}
-
-/// The variant, and the diagnostic texts of an app that must refuse.
-fn parts_of(expectation: &BootExpectation) -> (BootVariant, Option<&[String]>) {
-    match expectation {
-        BootExpectation::Starts { variant } => (*variant, None),
-        BootExpectation::Refuses {
-            variant,
-            diagnostic,
-        } => (*variant, Some(diagnostic)),
-    }
 }
 
 fn boot_attempt(
@@ -130,8 +118,7 @@ fn boot_attempt(
 
 /// Each way the boot attempt differs from the expectation.
 fn boot_failures(expectation: &BootExpectation, attempt: &BootAttempt) -> Vec<String> {
-    let (variant, diagnostic) = parts_of(expectation);
-    let variant = variant.as_str();
+    let variant = expectation.variant().as_str();
     let started = attempt.output.contains(STARTED_LINE);
     let tail = JsonValue::text(&output_tail(&attempt.output));
     let quoted = format!("output: {}", stringify_json(&tail));
@@ -140,7 +127,7 @@ fn boot_failures(expectation: &BootExpectation, attempt: &BootAttempt) -> Vec<St
             "the '{variant}' app neither started nor exited in time; {quoted}"
         )];
     };
-    let Some(diagnostic) = diagnostic else {
+    let BootExpectation::Refuses { diagnostic, .. } = expectation else {
         if started && exit_code == Some(0) {
             return Vec::new();
         }

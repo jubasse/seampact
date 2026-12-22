@@ -22,6 +22,7 @@ file	crates/test-server/src/boot_expectation.rs	What a boot case expects of the 
 sym	crates/test-server/src/boot_expectation.rs	BOOT_MEMBERS	constant	private		
 sym	crates/test-server/src/boot_expectation.rs	BootExpectation	enum	pub		Whether the app starts, or refuses to and writes each diagnostic text.
 sym	crates/test-server/src/boot_expectation.rs	BootExpectation.read	method	pub(crate)		
+sym	crates/test-server/src/boot_expectation.rs	BootExpectation.variant	method	pub(crate)	5	The misconfiguration the app is started with.
 sym	crates/test-server/src/boot_expectation.rs	BootVariant	enum	pub		The misconfiguration a boot case starts the sample app with (ADR 0015 "Boot tests").
 sym	crates/test-server/src/boot_expectation.rs	BootVariant.ALL	constant	private		
 sym	crates/test-server/src/boot_expectation.rs	BootVariant.as_str	method	pub		The name a case file and a boot process use.
@@ -33,7 +34,6 @@ sym	crates/test-server/src/boot_runner.rs	BootRun	struct	pub		What a boot run st
 sym	crates/test-server/src/boot_runner.rs	STARTED_LINE	constant	private		The line a boot process writes once the app has started, before it exits with 0.
 sym	crates/test-server/src/boot_runner.rs	boot_attempt	function	private	2	
 sym	crates/test-server/src/boot_runner.rs	boot_failures	function	private	2	Each way the boot attempt differs from the expectation.
-sym	crates/test-server/src/boot_runner.rs	parts_of	function	private	2	The variant, and the diagnostic texts of an app that must refuse.
 sym	crates/test-server/src/boot_runner.rs	run_boot_suite	function	pub		Starts the app once for each of `cases` in order; a case that is refused or applies to other targets starts none.
 sym	crates/test-server/src/boot_runner.rs	without_white_space	function	private	3	A console wraps a long diagnostic at its width, even inside a quoted name: its white space is presentation.
 file	crates/test-server/src/capture.rs	A value a step takes from its response, for `{{name}}` in this step and the later ones.
