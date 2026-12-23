@@ -677,6 +677,7 @@ describe("checklist release scope", () => {
 
     it("passes when a refused case does not apply to the target", () => {
       const mountMismatch = shippedCase("mount-mismatch-refused-at-first-request");
+
       expect(mountMismatch.targets).not.toContain(target);
 
       const reason = `the case applies only to ${mountMismatch.targets?.join(", ")}`;
