@@ -406,3 +406,30 @@ doc	docs/adr/0031-rust-core.md	###	Formatting		format generate
 doc	docs/adr/0031-rust-core.md	###	Building the port		
 doc	docs/adr/0031-rust-core.md	##	Earlier decisions amended		seampact-compiler
 doc	docs/adr/0031-rust-core.md	##	Consequences		
+file	docs/adr/0032-go-targets.md	Status: proposed
+doc	docs/adr/0032-go-targets.md	#	ADR 0032: The Go server targets, echo and gin		generate
+doc	docs/adr/0032-go-targets.md	##	Context		
+doc	docs/adr/0032-go-targets.md	##	Options		
+doc	docs/adr/0032-go-targets.md	##	Decisions		generate
+doc	docs/adr/0032-go-targets.md	###	Placement		
+doc	docs/adr/0032-go-targets.md	###	The generated tree		
+doc	docs/adr/0032-go-targets.md	###	Handlers and types		
+doc	docs/adr/0032-go-targets.md	###	Errors		
+doc	docs/adr/0032-go-targets.md	###	Hooks		
+doc	docs/adr/0032-go-targets.md	###	The check order		
+doc	docs/adr/0032-go-targets.md	###	Routes		
+doc	docs/adr/0032-go-targets.md	###	Replies and errors		
+doc	docs/adr/0032-go-targets.md	###	Body		
+doc	docs/adr/0032-go-targets.md	###	App input rules		
+doc	docs/adr/0032-go-targets.md	###	The boot check		
+doc	docs/adr/0032-go-targets.md	###	Runtime modules		
+doc	docs/adr/0032-go-targets.md	###	Names and format		
+doc	docs/adr/0032-go-targets.md	###	Options and their defaults		
+doc	docs/adr/0032-go-targets.md	###	Refused by name		generate
+doc	docs/adr/0032-go-targets.md	###	Compatibility floors		
+doc	docs/adr/0032-go-targets.md	###	The consumer and the proof		
+doc	docs/adr/0032-go-targets.md	##	Delivery		
+doc	docs/adr/0032-go-targets.md	##	What rests on reading alone		
+doc	docs/adr/0032-go-targets.md	##	Spike		
+doc	docs/adr/0032-go-targets.md	##	Consequences		
+doc	docs/adr/0032-go-targets.md	##	Traceability		

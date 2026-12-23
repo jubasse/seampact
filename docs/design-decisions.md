@@ -35,3 +35,4 @@ The ADRs cite product decisions by id (`A<n>`); [`decisions.md`](decisions.md) s
 | [0029](adr/0029-api-platform-target.md) | the API Platform server target |
 | [0030](adr/0030-nextjs-target.md) | the Next.js server target |
 | [0031](adr/0031-rust-core.md) | the 2.0.0 Rust core: one binary with the generators, short target ids, launchers, packages per registry, bytes that change once |
+| [0032](adr/0032-go-targets.md) | the echo and gin server targets: a framework-free runtime core, generated checks, published Go modules |
