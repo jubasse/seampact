@@ -210,7 +210,7 @@ No outgoing check is installed. ADR 0016 needs one because app filters may answe
 
 The wrappers give the framework's own 404 and 405 the api's format, as the `notFound` 404 of ADR 0016, on paths under the api's base paths only. The contract has no 405. A base path that another api of the app also claims is left to `next`. The wrappers are opt-in: without them the framework's body answers. On gin, a 405 exists only when the app sets `HandleMethodNotAllowed`.
 
-**Open**: a 401, 403 or 429 that app middleware raises before the boundary on a contract route. ADR 0012 "Native security layers" wants it in the api's format; whether echo's wrapper renders it is not decided. On gin the middleware writes its own body, so no wrapper can.
+echo's wrapper also renders a 401, 403 or 429 that app middleware returned as an error on a path that matches a contract template, in the api's format, as Hono does ([ADR 0012](0012-access-hooks.md) "Native security layers"). On gin the middleware writes its own body, so no wrapper can: the guide says so, and moves such a check into a hook.
 
 ### Body
 
