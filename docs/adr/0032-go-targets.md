@@ -245,7 +245,7 @@ type InputRules struct {
 
 | Call | Refuses |
 |---|---|
-| `New` | another runtime version (ADR 0025, G3), checked first on the core and the adapter; nil handlers or hooks; a missing idempotency store |
+| `New` | another runtime version (ADR 0025 "Version guards"), checked first on the core and the adapter; nil handlers or hooks; a missing idempotency store |
 | `Register` | a prefixed group; a second call; a route the framework refuses |
 | `Check`, both | an app route under a base path that `frameworkRoutes` does not list |
 | `Check`, echo | a contract route the app replaced: its `RouteInfo.Name` is no longer `seampact.<api>.<operationId>` |
@@ -266,8 +266,8 @@ Four modules in this repository, under `go/` as `php/` and `python/` are. **Path
 
 - One module per framework, so no app downloads the other framework. The core is not named `runtime`, which would shadow the standard package.
 - Generated code imports the core and its adapter. `seampactvalidator` is an optional helper it never imports.
-- All four carry the seampact version (ADR 0025, G1). A major 3 moves every path to `/v3`.
-- G2 reads the version from the `go.mod` that covers the output directory, or the `Version` constant of a `replace` or `go.work` directory. The fix of `runtime.missing` is the `go get` line.
+- All four carry the seampact version, in lockstep (ADR 0025 "Version guards"). A major 3 moves every path to `/v3`.
+- The generate-time check of ADR 0025 reads the version from the `go.mod` that covers the output directory, or the `Version` constant of a `replace` or `go.work` directory. The fix of `runtime.missing` is the `go get` line.
 - Go has no launcher: the app downloads the binary, as ADR 0031 "Launchers" says.
 
 ### Names and format
