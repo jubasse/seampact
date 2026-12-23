@@ -157,6 +157,8 @@ sym	scripts/consumers/run-step.ts	runLocalStep	function	export		A step done in t
 sym	scripts/consumers/run-step.ts	runStep	function	export		Prints the step, runs it with the output shown, and throws a `StepFailure` carrying its exit code.
 sym	scripts/consumers/run-step.ts	runStepExpectingFailure	function	export		Runs the step, which must fail with an error output naming `expectedText`: the proof that a check catches what it should.
 sym	scripts/consumers/run-step.ts	runStepSilently	function	private	2	
+file	scripts/consumers/served-app-suite.ts	A run of `seampact test server` against an app started for it, which is closed once the command has ended.
+sym	scripts/consumers/served-app-suite.ts	describeSuiteOnApp	function	export		
 file	scripts/consumers/served-app.ts	Starts a consumer app's server process on a free loopback port and waits until its control routes answer, so the http suite runs against ...
 sym	scripts/consumers/served-app.ts	QUOTED_OUTPUT_LENGTH	constant	private		A failed start is told by the end of the output, where the server prints the cause.
 sym	scripts/consumers/served-app.ts	READY_PATH	constant	private		

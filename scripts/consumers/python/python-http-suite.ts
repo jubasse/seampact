@@ -8,7 +8,8 @@ import { resolve } from "node:path";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { bootAppCommand, type ConsumerBootApp } from "../boot-apps.ts";
 import { goldenPackSuite } from "../golden-pack-profile.ts";
-import { describeServerSuite, type ServerSuite } from "../template/test/server-suite.mts";
+import { describeSuiteOnApp } from "../served-app-suite.ts";
+import { describeServerSuite } from "../template/test/server-suite.mts";
 import { type PythonApp, pythonOf, type RunningApp } from "./python-app.ts";
 
 /** What a Python target's suite run needs: its app, how it is served, and how one boot case starts it. */
@@ -78,19 +79,6 @@ export async function describePythonHttpSuite(suiteTarget: PythonSuiteTarget): P
     reportDirectory: pathOf("REPORTS"),
   };
 
-  async function describeOnServer(
-    served: PythonApp,
-    suiteOn: (baseUrl: string) => ServerSuite,
-  ): Promise<void> {
-    const running = await suiteTarget.start(served);
-
-    try {
-      await describeServerSuite(suiteOn(running.baseUrl));
-    } finally {
-      await running.close();
-    }
-  }
-
   // What the shared cases do not reach: a request target in absolute form, which the server passes with its origin.
   describe(`boundary edges of the ${target} runtime`, () => {
     let running: RunningApp | undefined;
@@ -115,20 +103,26 @@ export async function describePythonHttpSuite(suiteTarget: PythonSuiteTarget): P
     });
   });
 
-  await describeOnServer(app, (baseUrl) => ({
-    ...consumerSuite,
-    profiles: ["default", "hand-written"],
-    directory: app.appDirectory,
-    server: { baseUrl },
-  }));
+  await describeSuiteOnApp(
+    () => suiteTarget.start(app),
+    (baseUrl) => ({
+      ...consumerSuite,
+      profiles: ["default", "hand-written"],
+      directory: app.appDirectory,
+      server: { baseUrl },
+    }),
+  );
 
   // The pack-laravel app serves the reference contract with `@seampact/pack-laravel` applied; its profile reads the
   // default cases through the pack's format and paging style, then runs the pack's own cases.
-  await describeOnServer(packApp, (baseUrl) => ({
-    ...consumerSuite,
-    directory: packApp.appDirectory,
-    ...goldenPackSuite("laravel", baseUrl),
-  }));
+  await describeSuiteOnApp(
+    () => suiteTarget.start(packApp),
+    (baseUrl) => ({
+      ...consumerSuite,
+      directory: packApp.appDirectory,
+      ...goldenPackSuite("laravel", baseUrl),
+    }),
+  );
 
   // A boot starts the app once with the case's variant, which runs the boot check.
   await describeServerSuite({
