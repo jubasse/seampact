@@ -3,7 +3,7 @@ package io.github.jubasse.seampact.maven
 import io.github.jubasse.seampact.ir.config.AppConfigReader
 import io.github.jubasse.seampact.ir.config.ConfigProblem
 import io.github.jubasse.seampact.ir.config.LocalSourcePolicy
-import io.github.jubasse.seampact.runner.AppLayout
+import io.github.jubasse.seampact.runner.ConfigLayout
 import io.github.jubasse.seampact.runner.BuildTool
 import io.github.jubasse.seampact.runner.RunSettings
 import io.github.jubasse.seampact.runner.problemsText
@@ -103,10 +103,10 @@ public abstract class SeampactMojo(private val repositorySystem: RepositorySyste
     }
 
     /** The app's layout, read as the run reads it: the entry roots, the `path` and the `maven` sources. */
-    protected fun layoutOf(settings: RunSettings): AppLayout = AppLayout.read(settings.appDirectory, settings.dslTree, settings.dslName)
+    protected fun layoutOf(settings: RunSettings): ConfigLayout = ConfigLayout.read(settings.appDirectory, settings.dslTree, settings.dslName)
 
     /** Where each `maven` bundle source is served from, local or remote repository. */
-    protected fun bundleOrigins(layout: AppLayout): List<String> = artefacts.origins(layout.mavenSources)
+    protected fun bundleOrigins(layout: ConfigLayout): List<String> = artefacts.origins(layout.mavenSources)
 
     /** The jars of the plugin's own classpath, as Maven resolved them for this execution. */
     internal fun pluginCodeArtefacts(): List<GenerateStamp.CodeArtefact> {

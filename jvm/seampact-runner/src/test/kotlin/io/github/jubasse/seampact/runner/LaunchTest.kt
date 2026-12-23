@@ -39,15 +39,21 @@ class LaunchTest {
     private val temporary: Path get() = directory.resolve("tmp")
 
     @Test
-    fun passesTheConfigFileTheBundlesAndTheEnvironmentAndGivesTheStatusBack() {
+    fun passesTheConfigFileTheRunArgumentsAndTheEnvironmentAndGivesTheStatusBack() {
         app.resolve("seampact.config.yaml").writeText("targets: []\n")
         val stub = stub("echo \"\$PWD\"\necho \"\$@\"\necho \"\$MARK\"\necho refused >&2\nexit 7")
 
-        val outcome = launch(settings(stub, bundles = mapOf("contract" to directory.resolve("bundle"))), LaunchCommand.CHECK, recorded)
+        val outcome = launch(
+            settings(stub),
+            LaunchCommand.CHECK,
+            recorded,
+            RunArguments(mapOf("b:b" to "2", "a:a" to "1"), mapOf("contract" to directory.resolve("bundle")), directory.resolve("build")),
+        )
 
         val config = app.resolve("seampact.config.yaml")
         assertEquals(LaunchOutcome.Exited(7), outcome)
-        assertEquals(listOf("$app", "check --config $config --bundle-directory contract=${directory.resolve("bundle")}", "kept"), standardOutput)
+        assertEquals(listOf("$app", "check --config $config --installed a:a=1 --installed b:b=2" +
+            " --bundle-directory contract=${directory.resolve("bundle")} --build-directory ${directory.resolve("build")}", "kept"), standardOutput)
         assertEquals(listOf("refused"), standardError)
     }
 
@@ -126,12 +132,11 @@ class LaunchTest {
 
     private fun pinned(binary: Path) = BinarySettings(null, emptyMap(), "$binary", BinaryInstaller.sha256Of(binary))
 
-    private fun settings(binary: Path, dslTree: String? = null, bundles: Map<String, Path> = emptyMap()) = settings(pinned(binary), dslTree, bundles)
+    private fun settings(binary: Path, dslTree: String? = null) = settings(pinned(binary), dslTree)
 
     private fun settings(
         binary: BinarySettings,
         dslTree: String? = null,
-        bundles: Map<String, Path> = emptyMap(),
         resolve: (BinaryPin.Artifact) -> Path = { error("no artefact to resolve") },
     ) = LaunchSettings(
         buildTool = BuildTool("the test plugin", "test generate", "add the repository", "the test cache", "install {version}"),
@@ -141,7 +146,6 @@ class LaunchTest {
         binary = binary,
         binaryCacheDirectory = directory.resolve("cache"),
         temporaryDirectory = temporary,
-        bundleDirectories = bundles,
         environment = System.getenv() + ("MARK" to "kept"),
         resolveBinaryArtefact = resolve,
     )

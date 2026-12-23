@@ -100,6 +100,7 @@ tasks.test {
     val repositoryRoot = rootProject.projectDir.parentFile
     systemProperty("seampact.repositoryRoot", repositoryRoot.absolutePath)
     inputs.file(repositoryRoot.resolve("packages/tools/binary/scripts/binary-names.mjs"))
+    inputs.file(repositoryRoot.resolve("packages/core/spec/vectors/bundle/vectors.json"))
     // The binary cache refuses a directory others may write above it, such as /tmp.
     val testTemporaryDirectory = layout.buildDirectory.dir("tmp/test-temporary").get().asFile
     systemProperty("java.io.tmpdir", testTemporaryDirectory.absolutePath)

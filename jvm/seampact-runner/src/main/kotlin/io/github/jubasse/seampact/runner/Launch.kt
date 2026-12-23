@@ -21,6 +21,7 @@ import kotlin.io.path.writeText
 
 /** The commands of the binary a build plugin runs. */
 public enum class LaunchCommand(public val command: String) {
+    LAYOUT("layout"),
     GENERATE("generate"),
     CHECK("check"),
 }
@@ -28,8 +29,7 @@ public enum class LaunchCommand(public val command: String) {
 /**
  * What one launch reads from its build. [dslTree] is the app config the build file writes, as JSON, named [dslName] in
  * problems; null runs on the `seampact.config.yaml` of [appDirectory]. [temporaryDirectory] is the build's own, where
- * the binary reads that JSON during the run. [bundleDirectories] are the bundles the build resolved itself, by source.
- * [environment] reaches the binary whole.
+ * the binary reads that JSON during the run. [environment] reaches the binary whole.
  */
 public class LaunchSettings(
     public val buildTool: BuildTool,
@@ -39,10 +39,26 @@ public class LaunchSettings(
     public val binary: BinarySettings,
     public val binaryCacheDirectory: Path,
     public val temporaryDirectory: Path,
-    public val bundleDirectories: Map<String, Path>,
     public val environment: Map<String, String>,
     public val resolveBinaryArtefact: (BinaryPin.Artifact) -> Path,
 )
+
+/**
+ * What only the build knows of one run, handed to the binary as options: the version of each [installedModules]
+ * coordinate the compile classpath resolves, the [bundleDirectories] it unpacked, by source, and for a check the
+ * [buildDirectory], whose missing files are not drift.
+ */
+public class RunArguments(
+    public val installedModules: Map<String, String> = emptyMap(),
+    public val bundleDirectories: Map<String, Path> = emptyMap(),
+    public val buildDirectory: Path? = null,
+) {
+    internal fun toOptions(): List<String> = buildList {
+        for ((coordinates, version) in installedModules.toSortedMap()) addAll(listOf("--installed", "$coordinates=$version"))
+        for ((source, directory) in bundleDirectories.toSortedMap()) addAll(listOf("--bundle-directory", "$source=${directory.toAbsolutePath()}"))
+        if (buildDirectory != null) addAll(listOf("--build-directory", buildDirectory.toAbsolutePath().toString()))
+    }
+}
 
 /** The outcome of [launch]. */
 public sealed interface LaunchOutcome {
@@ -60,7 +76,12 @@ public sealed interface LaunchOutcome {
  * Runs the pinned seampact binary on the app: the launcher holds no generation logic, so what the binary prints goes
  * to [output] and its exit code comes back, both unchanged.
  */
-public fun launch(settings: LaunchSettings, command: LaunchCommand, output: BinaryOutput): LaunchOutcome {
+public fun launch(
+    settings: LaunchSettings,
+    command: LaunchCommand,
+    output: BinaryOutput,
+    runArguments: RunArguments = RunArguments(),
+): LaunchOutcome {
     val appDirectory = settings.appDirectory.toAbsolutePath().normalize()
     val configFile = appDirectory.resolve(CONFIG_FILE_NAME)
     if (settings.dslTree != null && configFile.exists()) return configBesideDsl(configFile, settings.dslName)
@@ -75,7 +96,7 @@ public fun launch(settings: LaunchSettings, command: LaunchCommand, output: Bina
     }
 
     fun run(configArguments: List<String>): LaunchOutcome {
-        val arguments = listOf(command.command) + configArguments + bundleArguments(settings.bundleDirectories)
+        val arguments = listOf(command.command) + configArguments + runArguments.toOptions()
 
         return when (val run = BinaryRunner.run(installed, arguments, appDirectory, settings.environment, output)) {
             is BinaryRun.Exited -> LaunchOutcome.Exited(run.status)
@@ -154,9 +175,6 @@ private fun artefactUnresolved(pin: BinaryPin.Artifact, unresolved: ArtefactUnre
     buildTool.unresolvedBinaryFix,
 )
 
-private fun bundleArguments(bundleDirectories: Map<String, Path>): List<String> =
-    bundleDirectories.toSortedMap().flatMap { (source, directory) -> listOf("--bundle-directory", "$source=${directory.toAbsolutePath()}") }
-
 // The DSL's config lives only as long as the run.
 private fun withDslConfig(temporaryDirectory: Path, dslTree: String, run: (Path) -> LaunchOutcome): LaunchOutcome {
     val directory = Files.createDirectories(temporaryDirectory.toAbsolutePath())
@@ -171,7 +189,7 @@ private fun withDslConfig(temporaryDirectory: Path, dslTree: String, run: (Path)
     }
 }
 
-private fun refusedBy(failure: BinaryFailure) = LaunchOutcome.Refused(failure.code.code, failure.message, failure.fix)
+internal fun refusedBy(failure: BinaryFailure) = LaunchOutcome.Refused(failure.code.code, failure.message, failure.fix)
 
 private fun configBesideDsl(configFile: Path, dslName: String) = LaunchOutcome.Refused(
     "config.file.beside-dsl",
