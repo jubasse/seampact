@@ -1,6 +1,6 @@
 # ADR 0032: The Go server targets, echo and gin
 
-Status: proposed
+Status: accepted
 
 ## Context
 
@@ -27,7 +27,7 @@ Framework facts that shape the design (echo v5.5.0, gin v1.12.0, Go 1.27.2), eac
 - **Validation**: struct tags with go-playground/validator, or generated checks. Choice: generated checks. The library sees the decoded struct, so presence, unknown members and wrong JSON types are already lost, and its `required` rejects `0`, `""` and `false`.
 - **App rules**: the app's `*validator.Validate`, or a generated struct of typed functions. Choice: the struct. A rule found by type at run time hides a typo and cannot be listed; the compiler checks a field.
 - **Runtime**: copied into the app, or published modules. Choice: published, for ADR 0025's reasons.
-- **Entry point**: package functions, or a value built by `New`. Choice: the value. `Register`, `Check` and the error wrappers share state, which package functions would keep in a global registry keyed by engine.
+- **Entry point**: package functions, or a value built by `New`. Choice: the value. It holds the api's handlers, hooks and options, which package functions would keep in a global map keyed by engine. Only the list of the apis checked on an engine is process-wide ("Replies and errors").
 - **Go floor**: 1.26 or 1.27. Choice: 1.27, whose stable `encoding/json/v2` refuses duplicate names and matches case-sensitively. 1.26 would need a strict JSON reader of our own to maintain and secure.
 
 ## Decisions
@@ -117,15 +117,18 @@ type CreateTaskInput struct {
 	Scopes    CreateTaskScopes
 }
 
-type CreateTaskResult interface{ createTaskResult() }
+type CreateTaskResult interface{ createTaskResult() seampact.Reply }
 
 type CreateTaskResponse201 struct{ Body schemas.Task }
 
-func (CreateTaskResponse201) createTaskResult() {}
+func (r CreateTaskResponse201) createTaskResult() seampact.Reply {
+	return seampact.Reply{Status: 201, Body: r.Body}
+}
 ```
 
-- The principal and the scopes are fields, not context values: the compiler checks them. The principal is a pointer on an optional-auth route, nil for an anonymous caller.
-- The result is a sealed interface even with one success, so adding a status renames nothing (ADR 0007). A nil result without an error is a 500.
+- The principal and the scopes are fields, not context values: the compiler checks them. The principal is a pointer on an optional-auth route (the interface itself when it has `variants`), nil for an anonymous caller.
+- The result is a sealed interface even with one success, so adding a status renames nothing (ADR 0007). Its unexported method returns the reply, so a pointer works; a nil pointer is a nil result. A nil result without an error is a 500.
+- A record the app's loader gives ([ADR 0012](0012-access-hooks/01-one-neutral-typed-hook-per.md)) is a field `Record any` of the input, only on an operation whose loader gives one, read through the same kind of helper as a scope's value ("Hooks").
 - `ctx` is the request's context on both frameworks, never the gin context.
 
 `schemas/schemas.go`:
@@ -141,7 +144,9 @@ type Task struct {
 }
 ```
 
-A required member is a plain field; an optional or a nullable one is a pointer; one that is both is `seampact.Optional[T]`, which tells absent, null and value apart. Integers are `int64`, never read through `float64`. A date-time is a `time.Time`; any other format stays a checked `string`. A union is a sealed interface. A type holding a `sensitive` member prints it `[redacted]` through `String`, `GoString` and `LogValue`; `json.Marshal` does not redact.
+A required member is a plain field; an optional or a nullable one is a pointer; one that is both is `seampact.Optional[T]`, which tells absent, null and value apart. Integers are `int64`, never read through `float64`. A date-time is a `time.Time`; any other format stays a checked `string`. A union is a sealed interface; an optional or a nullable one is the interface itself, nil when absent, and one that is both stays `Optional`.
+
+The redacted values are those of ADR 0023 [Redaction](0023-laravel-target/09-redaction.md). Every generated type that reaches one, through any depth, prints it `[redacted]` through `String`, `GoString` and `LogValue`: operation inputs, results and hook requests included, since slog's JSON handler marshals a nested value without calling its `LogValue`. `json.Marshal` does not redact, nor does that handler on an app struct that holds such a value, and the guide says so.
 
 ### Errors
 
@@ -166,17 +171,19 @@ The boundary looks for the `seampact.ContractError` interface, so a value and a 
 ```go
 type Hooks interface {
 	AuthenticateUser(c *echo.Context, req AuthenticateUserRequest) (*schemas.UserPrincipal, error)
-	DecideRoles(c *echo.Context, req DecideRolesRequest) (seampact.Decision, error)
+	DecideRightRoles(c *echo.Context, req DecideRightRolesRequest) (seampact.Decision, error)
 	ResolveChannel(c *echo.Context, req ResolveChannelRequest) (*seampact.ResolvedScope, error)
 }
 ```
 
 - Hooks receive the framework's context, since app middleware leaves its session or token there.
+- A right's method is `DecideRight<Name>` and a rule's `DecideRule<Name>`, so a right and a rule of one name do not clash.
 - A missing hook does not compile, and two deciders cannot claim one name. A generic decider is an app function the methods call, so ADR 0012's overrides need no mechanism here.
-- A denial is a declared error of the requirement. The zero `Decision` is `Undecided`, a nil principal or scope is no answer, and each without an error is a 500, as is any other error: nothing falls back to allow.
+- A denial is a declared error of the requirement. The zero `Decision` is `Undecided`, a nil principal or scope is no answer, and each without an error is a 500, as is any other error: nothing falls back to allow. A value and an error together, such as `Allow` with a denial, is a 500 too ([Failures inside hooks](0012-access-hooks/14-failures-inside-hooks.md)).
+- `ResolvedScope` is not generic: the value a resolver attaches to a scope is an `any`, read with the core's `ScopeValue[T any](scope seampact.ResolvedScope) (T, bool)`; the scope's contract id stays typed. A type parameter would spread to `Hooks`, `Handlers` and `New`.
 - The hook types live in the runtime core. Go interfaces are structural, so no separate hooks module is needed.
 
-`Options.IdempotencyStore` is required when an operation is idempotent; `New` refuses its absence. `Options.OnUnexpectedError(c, err, failure)` is optional. It is the only channel for an unknown error: adding it to gin's `c.Errors` too would report it twice.
+`Options.IdempotencyStore` is required when an operation is idempotent; `New` refuses its absence. `Options.OnUnexpectedError(c, err, failure)` is optional. Its default logs through `slog`, and so do the boundary's own messages. It is the only channel for an unknown error: adding it to gin's `c.Errors` too would report it twice.
 
 ### The check order
 
@@ -184,15 +191,34 @@ The steps are ADR 0012's. What each framework does to them:
 
 | Step | In the generated handler | Where the framework interferes |
 |---|---|---|
-| 1. Transport | raw path match, exact media type, bounded read, decoding | the router answers first: 404 and 405, gin's trailing-slash redirect. App middleware runs before the boundary |
+| 1. Transport | raw path match, exact media type, bounded read, decoding | the router answers first: 404 and 405, gin's path redirects. App middleware runs before the boundary |
 | 2. Authenticate | `Hooks.Authenticate<Identity>`, over the raw body when signed | an app decompression middleware changes the bytes a signature covers |
-| 3 to 5. Principal, scopes, requirements | the generated id checks, then `Resolve<Scope>` and `Decide<Name>` | none |
+| 3 to 5. Principal, scopes, requirements | the generated id checks, then `Resolve<Scope>`, `DecideRight<Name>` and `DecideRule<Name>` | none |
 | 6. Input | every issue of the four parts at once, then the typed input | none: `Bind`, `ShouldBind`, `Validate` and `c.Param` are never called |
 | 7, 8. Restricted fields, bindings | generated | none |
-| Idempotency | replay or claim | none; settled under `context.WithoutCancel`, so a disconnect does not leave a claim |
+| Idempotency | replay or claim | none; every store call outlives the request's context ("Idempotency") |
 | 8b. App rules | `InputRules`, "App input rules" below | none |
 | 9. Handler | the interface method | gin: `c.Request.Context()`, since `*gin.Context` has a nil `Done` |
 | 10. Response | projection, encoding, headers, one write | app middleware or a hook, which holds the context, may already have written: the boundary then writes nothing and reports it |
+
+### Idempotency
+
+The store is an interface of the core, with the three calls of the other runtimes; a claim names its owner and expires.
+
+```go
+type IdempotencyStore interface {
+	Begin(ctx context.Context, claim IdempotencyClaim) (IdempotencyBegin, error)
+	Complete(ctx context.Context, claim ClaimID, reply StoredResponse) error
+	Abandon(ctx context.Context, claim ClaimID) error
+}
+```
+
+- `ClaimID` is the key and a random owner token. `IdempotencyClaim` holds it, with the request fingerprint, the operation and the contract's idempotency lifetime. `IdempotencyBegin` answers started, running, mismatch or the stored reply to replay.
+- `Complete` and `Abandon` change only a claim with that token, and `Abandon` may be called twice. `Complete` also stores the reply when the claim has expired and no other owner holds the key.
+- All three calls run under `context.WithoutCancel` with a timeout, so a disconnect neither leaves a claim nor loses a reply. An error from `Begin` abandons the claim by its owner token, since the backend may have recorded it, and a deferred release covers a panic, `http.ErrAbortHandler` included.
+- What is kept and what is released is ADR 0012's: a handler's 4xx is kept for replay unless marked `no-store`; a rule refusal, a 5xx and a `no-store` error release the claim. A release for a refusal or an error reply ends before the reply goes out.
+- Every store expires its claims, since a kill or a crash runs no release. A running claim is kept for the contract's lifetime unless the app sets a shorter expiry, which must exceed its longest handler.
+- The idempotency key, the request fingerprint and the throttle bucket key have the same bytes as on the Node targets: the SHA-256 of the text `JSON.stringify` writes, with members sorted in UTF-16 order (array-index names first, in numeric order) and ECMAScript numbers. They are computed from the decoded JSON tree, never from the typed input. The strong ETag is the SHA-256, base64url, of the reply's body bytes, as on the Node targets. Shared vectors prove all four before the first release.
 
 ### Routes
 
@@ -208,7 +234,9 @@ The boundary encodes with `encoding/json/v2` and its own options and writes the 
 
 No outgoing check is installed. ADR 0016 needs one because app filters may answer on a contract route; here only the boundary writes once its handler has started. The targets thus have no `responses` nor `bodyValidation` option. A middleware that rewrites a reply afterwards is not checked, and the guide says so.
 
-The wrappers give the framework's own 404 and 405 the api's format, as the `notFound` 404 of ADR 0016, on paths under the api's base paths only. The contract has no 405. A base path that another api of the app also claims is left to `next`. The wrappers are opt-in: without them the framework's body answers. On gin, a 405 exists only when the app sets `HandleMethodNotAllowed`.
+The wrappers give the framework's own 404 and 405 the api's format, as the `notFound` 404 of ADR 0016, on paths under the api's base paths only. The contract has no 405. A base path that another api of the app also claims is left to `next`. On echo the wrapper acts on a 404 or a 405 only when the router raised it, where `c.RouteInfo().Path` is empty; an app route's own 404 goes to `next`. The wrappers are opt-in: without them the framework's body answers. On gin, a 405 exists only when the app sets `HandleMethodNotAllowed`.
+
+Each adapter module keeps one process-wide registry of the apis checked on an engine, keyed by the engine given to `Check`, as ADR 0016 keys its base paths by app. The wrappers read it at request time. A route another seampact api registered is never an app route: echo tells it by the `seampact.` prefix of `RouteInfo.Name`, gin by the adapter's handler function in `RouteInfo`.
 
 echo's wrapper also renders a 401, 403 or 429 that app middleware returned as an error on a path that matches a contract template, in the api's format, as Hono does ([ADR 0012](0012-access-hooks.md) "Native security layers"). On gin the middleware writes its own body, so no wrapper can: the guide says so, and moves such a check into a hook.
 
@@ -216,7 +244,7 @@ echo's wrapper also renders a 401, 403 or 429 that app middleware returned as an
 
 - The boundary reads the request body itself, under ADR 0016's limits on both the encoded and the decoded bytes. `gzip` and `deflate` are decoded; `br` and any other encoding answer 415, since the standard library has no decoder. A corrupt stream is a malformed body.
 - The JSON is decoded once, in strict mode, then checked, then converted. Bytes after the value are malformed. The contract's openness decides on unknown members, never a decoder default.
-- An app decompression middleware leaves `Content-Encoding` on echo: the boundary tells a decoded body by the missing gzip magic bytes and does not decode it twice. On gin the header is removed and nothing can be detected: the decoded limit still holds, and a signed route fails closed. The guide keeps such middleware off contract routes.
+- An app decompression middleware leaves `Content-Encoding` on echo: a body declared `gzip` without the gzip header is the malformed-body 400, and the log names the decompression middleware. On gin the header is removed and nothing can be detected: the decoded limit still holds, and a signed route fails closed. The guide keeps such middleware off contract routes.
 
 ### App input rules
 
@@ -247,11 +275,11 @@ type InputRules struct {
 |---|---|
 | `New` | another runtime version (ADR 0025 "Version guards"), checked first on the core and the adapter; nil handlers or hooks; a missing idempotency store |
 | `Register` | a prefixed group; a second call; a route the framework refuses |
-| `Check`, both | an app route under a base path that `frameworkRoutes` does not list |
+| `Check`, both | an app route under a base path that `frameworkRoutes` does not list; another seampact api's route is none |
 | `Check`, echo | a contract route the app replaced: its `RouteInfo.Name` is no longer `seampact.<api>.<operationId>` |
-| `Check`, gin | `RedirectTrailingSlash` left true, with the line to write: `e.RedirectTrailingSlash = false` |
+| `Check`, gin | `RedirectTrailingSlash` or `RedirectFixedPath` true, with the line to write, such as `e.RedirectTrailingSlash = false` |
 
-The redirect setting is the whole engine's, so it also changes the app's own routes. `Options.AcceptTrailingSlashRedirect` keeps it, knowingly losing the contract's 404. Wrapping the engine in an `http.Handler` was rejected: the app would have to serve our wrapper instead of its engine.
+Either setting redirects `/v1/tasks/7/` or `/v1//tasks/7`, and both are the whole engine's, so turning them off also changes the app's own routes. `Options.AcceptPathRedirects` keeps them, knowingly losing the contract's 404. Wrapping the engine in an `http.Handler` was rejected: the app would have to serve our wrapper instead of its engine.
 
 ### Runtime modules
 
@@ -265,6 +293,7 @@ Four modules in this repository, under `go/` as `php/` and `python/` are. A publ
 | `github.com/jubasse/seampact/go/seampactvalidator/v2` | `go/seampactvalidator/vX.Y.Z` | the core, validator v10 |
 
 - One module per framework, so no app downloads the other framework. The core is not named `runtime`, which would shadow the standard package.
+- The core takes its own request and reply types and never a framework's or `http.ResponseWriter`, so an adapter for another router needs no change to it.
 - Generated code imports the core and its adapter. `seampactvalidator` is an optional helper it never imports.
 - All four carry the seampact version, in lockstep (ADR 0025 "Version guards"). A major 3 moves every path to `/v3`.
 - The generate-time check of ADR 0025 reads the version from the `go.mod` that covers the output directory, or the `Version` constant of a `replace` or `go.work` directory. The fix of `runtime.missing` is the `go get` line.
@@ -277,6 +306,7 @@ ADR 0007 gains a Go column, additive as its section 5 allows:
 - Types, operations and members are Pascal case; an enum constant is its type then its value (`TaskStateOpen`). Initialisms keep one case (`TaskID`, `APIForbiddenError`), from a list frozen with the vectors: a later addition would rename generated code.
 - A leading digit takes `X` (`X404GoneError`), not `_`: a name starting with `_` is not exported.
 - `Error`, `String`, `GoString`, `LogValue` and `ContractError` are escaped as members (`Error_`), since a field and a method cannot share a name.
+- Two identifiers of one Go package, struct or interface that are equal after casing, initialisms and the `X` prefix are refused by `generate` (`name.collision`), naming both.
 
 The printer emits gofmt's output and only the imports a file uses. CI runs `gofmt -l`, `go vet` and golangci-lint on the goldens with `linters.exclusions.generated: disable`, since golangci-lint skips generated files by default.
 
@@ -288,13 +318,14 @@ The printer emits gofmt's output and only the imports a file uses. CI runs `gofm
 | target | `suffixes`, `escape` (ADR 0007) | ADR 0007's |
 | entry | `mount`, `operations`, `frameworkRoutes`, `artefacts.bootCheck.frameworkRoutes` | ADR 0011's |
 | `Options` | `IdempotencyStore` | none, required when used |
-| `Options` | `InputRules`, `OnUnexpectedError` | none |
+| `Options` | `InputRules` | none |
+| `Options` | `OnUnexpectedError` | logs through `slog` |
 | `Options` | `ClientAddress` | the connection's peer. Not gin's `c.ClientIP()`, which trusts a forged `X-Forwarded-For` until the app calls `SetTrustedProxies` |
-| `Options`, gin | `AcceptTrailingSlashRedirect` | false |
+| `Options`, gin | `AcceptPathRedirects` | false |
 
 ### Refused by name
 
-`generate` refuses everything ADR 0016 "Refused by name or waiting" lists that applies outside NestJS, and:
+`generate` refuses everything ADR 0016 "Refused by name or waiting" lists that applies outside NestJS, except record loaders ("Handlers and types"), and:
 
 | Target | What | Code | Fix |
 |---|---|---|---|
@@ -302,6 +333,8 @@ The printer emits gofmt's output and only the imports a file uses. CI runs `gofm
 | echo | a mixed segment other than `{param}:text`, the one shape probed | `path.segment.mixed.unsupported` | a segment of its own |
 | both | a literal `*`, which neither router can escape | `path.segment.literal.unsupported` | rename the segment |
 | both | an output path `./...` skips | `out.package.unsupported` | `outDir: internal/generated` |
+| both | two identifiers equal in one package, struct or interface ("Names and format") | `name.collision` | rename one |
+| both | `catchAll`: the wrappers take its place | `options.catchAll.unsupported` | install or leave out the wrapper |
 | both | `artefacts.bootCheck.hooks` other than `error`: the compiler already refuses a missing hook | `artefacts.bootCheck.hooks.unsupported` | remove the key |
 | both | `hooks: vendored` | `options.hooks.unsupported` | the published core |
 | both | `artefacts.nativeDocs`, not declared: neither framework has a document to complete | `config.artefacts.unknown` | seampact's OpenAPI document |
@@ -321,7 +354,7 @@ CI runs each framework at its floor and at its latest release.
 
 ### The consumer and the proof
 
-One sample app per framework, `scripts/consumers/targets/echo` and `gin`, serves the reference contract. `seampact test server` runs the `default`, `hand-written` and `boot` profiles on it (ADR 0015), built with `-race`. A missing hook or handler is a compile failure here, so those boot variants are proven by `go build` failing with the method's name. The two apps share their handler sources but for the import path: generated types are distinct per entry.
+One sample app per framework, `scripts/consumers/targets/echo` and `gin`, serves the reference contract. `seampact test server` runs the `default`, `hand-written` and `boot` profiles on it (ADR 0015), built with `-race`. A missing hook or handler is a compile failure here, so those boot variants are proven by `go build` failing with the method's name. A test logs a secret held by each kind of type in ADR 0023's "Redaction" and finds it neither in `%+v` nor in either slog handler's output. The two apps share their handler sources but for the import path: generated types are distinct per entry.
 
 ## Delivery
 
@@ -350,6 +383,7 @@ go-1 checks these before anything is built on them. One that fails reopens its s
 6. echo's `Committed` and gin's `Written` seen from the boundary behind compression and timeout middleware.
 7. The mapping of validator's namespaces to pointers, map keys holding a `.` included.
 8. The module paths on the public proxy and checksum database, whose entries are permanent: the first pre-release proves them, not go-1.
+9. Telling another api's route on gin by the adapter's handler function in `RouteInfo`.
 
 ## Spike
 
@@ -357,11 +391,22 @@ No boundary was written and no contract was served. The facts of "Context" come 
 
 | Case | Result |
 |---|---|
-| the registration, handler, type, error and hook samples against echo v5.4.7 and v5.5.0; gin's `Router` interface and engine settings against v1.12.0 | `go vet` passes |
+| the registration, handler, type, error and hook samples, as first written, against echo v5.4.7 and v5.5.0; gin's `Router` interface and engine settings against v1.12.0 | `go vet` passes |
 | an app route registered on echo over a contract route | replaced; its `RouteInfo.Name` changed |
 | `errors.As` to `ContractError` on a value and on a pointer | both match |
 | a package that does not type-check under `__generated__/` | `go vet ./...` passes without seeing it; importing a valid one works |
 | the four module paths tagged `go/<module>/v2.0.0-trial.1` on one commit of the GitHub repository, fetched without the public proxy, the tags deleted since | `go get` resolves the four, and a program that imports the three adapters builds against the core |
+
+Probed later, outside the repository, on Go 1.27.2, gin v1.12.0 and echo v5:
+
+| Case | Result |
+|---|---|
+| `slog.NewJSONHandler` on a struct holding a value with `LogValue` | writes the secret; the text handler prints the redaction |
+| a type switch on result values, given a pointer | takes the default arm |
+| gin with `RedirectTrailingSlash` off and `RedirectFixedPath` on, `/v1/tasks/7/` and `/v1//tasks/7` | 301 |
+| `c.RouteInfo().Path` on echo | empty on the router's own 404 and 405, set on an app route |
+
+The result method, the `DecideRight` and `DecideRule` names and the store of this ADR were not compiled.
 
 ## Consequences
 
@@ -370,6 +415,7 @@ No boundary was written and no contract was served. The facts of "Context" come 
 - An app on Go 1.26 cannot use the targets.
 - An app without the wrappers answers unknown paths under a base path in the framework's format.
 - A CORS preflight stays with the app's middleware.
+- Laravel Rust and Laravel Go are later adapters, each on its language's runtime, designed once each ships a stable release; nothing of them is designed here.
 - ADR 0007 gains its Go column, ADR 0012's target table two rows, and ADR 0028 the family without a library, in the lanes that deliver them.
 
 ## Traceability
