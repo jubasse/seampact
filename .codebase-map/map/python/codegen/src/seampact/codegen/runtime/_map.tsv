@@ -258,6 +258,7 @@ sym	python/codegen/src/seampact/codegen/runtime/native_docs.py	read_native_docs	
 sym	python/codegen/src/seampact/codegen/runtime/native_docs.py	require_every_operation	function	public		An operation `native_docs.json` lacks means the file is stale or edited: fail at boot, not in the document.
 file	python/codegen/src/seampact/codegen/runtime/page_facts.py	The fact table of a generated page class: the paging style's fact name of each attribute, written by the generator
 sym	python/codegen/src/seampact/codegen/runtime/page_facts.py	PAGE_FACTS	variable	public		The class attribute of a generated page that holds its table, attribute name to fact name.
+sym	python/codegen/src/seampact/codegen/runtime/page_facts.py	PAGE_FACT_ATTRIBUTES	variable	public		The attribute of each fact a page holds beside its items, by fact name.
 sym	python/codegen/src/seampact/codegen/runtime/page_facts.py	page_facts	function	public		The page's attribute values by fact name, read through its class's fact table.
 file	python/codegen/src/seampact/codegen/runtime/page_reply.py	The page a paged list answers (ADR 0002 section 14): the limit the handler receives, then the body, headers and
 sym	python/codegen/src/seampact/codegen/runtime/page_reply.py	LINK	variable	public		

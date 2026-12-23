@@ -4,11 +4,14 @@ from typing import Final
 
 import pytest
 
+from seampact.codegen.names import member_identifier
 from seampact.codegen.runtime.contract import ApiContract
 from seampact.codegen.runtime.failures import BoundaryFailureError
 from seampact.codegen.runtime.input_decoding import Issue
 from seampact.codegen.runtime.ir_view import IrJson
+from seampact.codegen.runtime.page_facts import PAGE_FACT_ATTRIBUTES
 from seampact.codegen.runtime.page_reply import PageParts, cursor_issues, filled_page_query, page_parts
+from seampact.ir.model import HandlerResultMember
 
 _LIST_CHANNELS: Final = "listChannels"
 _LIST_CHARGES: Final = "listCharges"
@@ -226,3 +229,10 @@ def test_an_absolute_link_percent_encodes_the_request_path_so_a_segment_adds_no_
     assert parts.body["next"] == (
         "https://api.example.com/v1/a%3E%3B%20rel%3D%22evil%22%2Cb/caf%C3%A9%20x?per_page=2&page=2"
     )
+
+
+def test_each_page_fact_attribute_is_the_one_the_member_naming_rule_gives() -> None:
+    # `complete` is refused by name by every target, so no page class holds it.
+    served_facts = [fact for fact in HandlerResultMember if fact is not HandlerResultMember.COMPLETE]
+
+    assert {fact.value: member_identifier(fact.value) for fact in served_facts} == PAGE_FACT_ATTRIBUTES

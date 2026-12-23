@@ -13,7 +13,6 @@ from typing import Final
 
 from django.http import HttpRequest, HttpResponseBase
 
-from seampact.codegen.names import member_identifier
 from seampact.codegen.runtime.access_steps import (
     AccessHooks,
     AccessState,
@@ -28,6 +27,7 @@ from seampact.codegen.runtime.failures import BoundaryFailureError, ContractRefu
 from seampact.codegen.runtime.field_rights import checked_input_fields, visible_output
 from seampact.codegen.runtime.input_decoding import DecodedInput, schema_invalid
 from seampact.codegen.runtime.ir_view import ir_int, ir_map, ir_maps, ir_string, ir_strings
+from seampact.codegen.runtime.page_facts import PAGE_FACT_ATTRIBUTES
 from seampact.codegen.runtime.page_reply import cursor_issues, filled_page_query, page_parts
 from seampact.codegen.runtime.public_origin import configured_origin
 from seampact.codegen.runtime.replies import CONTENT_TYPE, JSON_MEDIA, Reply, error_reply, json_bytes, success_body
@@ -337,7 +337,7 @@ def _page_facts(contract: ApiContract, operation_id: str, page: object) -> dict[
     facts: dict[str, object] = {}
 
     for fact in ir_strings(contract.declaration("pagings", style_id), "handlerResult"):
-        attribute = member_identifier(fact)
+        attribute = PAGE_FACT_ATTRIBUTES.get(fact)
 
         if attribute is None:
             raise BoundaryFailureError(f"seampact: the page fact '{fact}' has no attribute; regenerate the api.")

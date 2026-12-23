@@ -1,5 +1,6 @@
 """The fact table of a generated page class: the paging style's fact name of each attribute, written by the generator
-so the runtime never rebuilds a fact name from an attribute name."""
+so the runtime never rebuilds a fact name from an attribute name. A DRF page class has no such table, so the attribute
+of each page fact is fixed here for its generator and its runtime."""
 
 from collections.abc import Mapping
 from typing import Final
@@ -8,6 +9,15 @@ from seampact.codegen.runtime.failures import BoundaryFailureError
 
 # The class attribute of a generated page that holds its table, attribute name to fact name.
 PAGE_FACTS: Final = "_FACTS"
+
+# The attribute of each fact a page holds beside its items, by fact name.
+PAGE_FACT_ATTRIBUTES: Final[Mapping[str, str]] = {
+    "nextCursor": "next_cursor",
+    "previousCursor": "previous_cursor",
+    "nextSince": "next_since",
+    "total": "total",
+    "more": "more",
+}
 
 
 def page_facts(operation_id: str, page: object, attributes: Mapping[str, object]) -> dict[str, object]:
