@@ -255,7 +255,7 @@ The redirect setting is the whole engine's, so it also changes the app's own rou
 
 ### Runtime modules
 
-Four modules in this repository, under `go/` as `php/` and `python/` are. **Paths to confirm by a trial tag resolved by `go get`: a published path cannot be changed.**
+Four modules in this repository, under `go/` as `php/` and `python/` are. A published path cannot be changed, so these were tried with temporary tags on GitHub ("Spike").
 
 | Module path | Tag | Imports |
 |---|---|---|
@@ -329,7 +329,7 @@ Each lane is one PR and ends green.
 
 | Lane | Delivers | Proof |
 |---|---|---|
-| go-1 | the compile check: a hand-written boundary for `createTask`, `getTask` and `payments` on both frameworks, covering "What rests on reading alone"; the trial tag of the module paths | tests at the floor and the latest versions; `go get` of the trial tag |
+| go-1 | the compile check: a hand-written boundary for `createTask`, `getTask` and `payments` on both frameworks, covering "What rests on reading alone" | tests at the floor and the latest versions |
 | go-2 | `go/seampact`: decoding, path match, steps 1 to 10, idempotency, versions | unit tests; the shared vectors |
 | go-3 | the Go column of ADR 0007, the Go printer, the shared generator family: types, checks, errors, rules | naming vectors; goldens under `gofmt`, `go vet`, golangci-lint |
 | echo-1 | `go/seampactecho`, the `echo` generator, its compatibility row | golden compiled |
@@ -349,7 +349,7 @@ go-1 checks these before anything is built on them. One that fails reopens its s
 5. Whether gin's advisories in `x/net`, `x/crypto` and `quic-go` are reachable, and the patched versions build with gin v1.12.0.
 6. echo's `Committed` and gin's `Written` seen from the boundary behind compression and timeout middleware.
 7. The mapping of validator's namespaces to pointers, map keys holding a `.` included.
-8. The module paths on the public proxy and checksum database.
+8. The module paths on the public proxy and checksum database, whose entries are permanent: the first pre-release proves them, not go-1.
 
 ## Spike
 
@@ -361,7 +361,7 @@ No boundary was written and no contract was served. The facts of "Context" come 
 | an app route registered on echo over a contract route | replaced; its `RouteInfo.Name` changed |
 | `errors.As` to `ContractError` on a value and on a pointer | both match |
 | a package that does not type-check under `__generated__/` | `go vet ./...` passes without seeing it; importing a valid one works |
-| the core and echo module paths tagged `v2.1.0` on one commit of a local repository, git redirected to it | `go get` resolves both |
+| the four module paths tagged `go/<module>/v2.0.0-trial.1` on one commit of the GitHub repository, fetched without the public proxy, the tags deleted since | `go get` resolves the four, and a program that imports the three adapters builds against the core |
 
 ## Consequences
 
