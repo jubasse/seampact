@@ -12,11 +12,12 @@ pub(crate) enum Command {
     Explain,
     Bundle,
     Test,
+    Layout,
 }
 
 impl Command {
     /// Every command, in the order of the usage text.
-    pub(crate) const ALL: [Self; 9] = [
+    pub(crate) const ALL: [Self; 10] = [
         Self::Init,
         Self::Compile,
         Self::Generate,
@@ -26,6 +27,7 @@ impl Command {
         Self::Explain,
         Self::Bundle,
         Self::Test,
+        Self::Layout,
     ];
 
     pub(crate) fn from_name(name: &str) -> Option<Self> {
@@ -45,6 +47,7 @@ impl Command {
             Self::Explain => "explain",
             Self::Bundle => "bundle",
             Self::Test => "test",
+            Self::Layout => "layout",
         }
     }
 
@@ -77,6 +80,9 @@ impl Command {
             }
             Self::Test => {
                 "  test client --target <id> [--apis <list>] [--report <path>] -- <driver command>\n                                           Prove a generated client: serve the scripted cases on a local port, run the driver with SEAMPACT_CLIENT_URL set to that address, and fail on a case that does not pass; --apis names the apis the client was generated for (tasks,tasksService by default).\n  test server --target <id> [--base-url <url>] --profile <p>... [--apis <list>] [--contract <directory>] [--report-dir <dir>] [--expectations <file>] [-- <app command>]\n                                           Prove a running server: send it the server cases of each profile and fail on a case that does not pass; --apis names the apis it serves (every one by default). A pack:<name> profile needs --contract, the directory of the workspace.yaml the app serves, and --apis, the api that applies the pack first. --expectations names a JSON file of the app's own facts: refusals (case id to reason) and inputRulePointers (crossMember and unnamed). The command after `--` starts the app as the variant SEAMPACT_SUITE_BOOT_VARIANT names: once per case for --profile boot, run alone and without --base-url (it writes `seampact-suite: started` and exits 0, or refuses), and for an HTTP case that needs a variant (it writes `seampact-suite: serving <url>` and serves until stopped)."
+            }
+            Self::Layout => {
+                "  layout [--config <path>] [--app-directory <dir> [--config-name <label>]]\n                                           Print, as one JSON object, where a run of one app reads and writes: its output directory, entries, sources and documents. Only the config is read; --app-directory and --config-name as for generate."
             }
         }
     }

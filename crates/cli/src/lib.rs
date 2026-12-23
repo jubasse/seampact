@@ -23,6 +23,7 @@ mod git_ignore;
 mod init_command;
 mod init_modelines;
 mod init_starter;
+mod layout_command;
 mod line_end;
 mod lint_command;
 mod modelines;

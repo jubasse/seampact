@@ -23,6 +23,7 @@ use crate::explain_command::explain_command;
 use crate::generate_command::{GenerateOptions, generate_command};
 use crate::init_command::{EditorSchemasPolicy, InitOptions, InitWrite, init_command};
 use crate::init_starter::StarterContent;
+use crate::layout_command::layout_command;
 use crate::lint_command::lint_command;
 use crate::test_client_command::{TestClientOptions, test_client_command};
 use crate::test_server_command::{
@@ -106,6 +107,7 @@ pub(crate) fn run_command_with(
         Command::Explain => run_explain(rest, io),
         Command::Bundle => run_bundle(rest, io),
         Command::Test => run_test(rest, io),
+        Command::Layout => run_layout(rest, io),
     }
 }
 
@@ -580,18 +582,20 @@ fn pack_contract_of(
     }))
 }
 
-/// The options `generate` and `check` share: where the config is and the local bundles.
-const PLUGIN_RUN_OPTIONS: [OptionSpec; 4] = [
+/// The options that say where the config of a plugin run is.
+const PLUGIN_CONFIG_OPTIONS: [OptionSpec; 3] = [
     text_option("config"),
     text_option("app-directory"),
-    OptionSpec {
-        name: "bundle-directory",
-        kind: OptionKind::TextList,
-    },
     text_option("config-name"),
 ];
 
-/// What `generate` and `check` run on: the app config, the file its text is read from when a
+/// The options `generate` and `check` share beside those of the config.
+const PLUGIN_RUN_OPTIONS: [OptionSpec; 1] = [OptionSpec {
+    name: "bundle-directory",
+    kind: OptionKind::TextList,
+}];
+
+/// What `generate`, `check` and `layout` run on: the app config, the file its text is read from when a
 /// host hands it over (`--app-directory`), and the bundle directories handed over per source.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct PluginRun {
@@ -604,10 +608,12 @@ pub(crate) struct PluginRun {
 }
 
 fn run_generate(args: &[String], registry: &Registry, io: &mut dyn CliIo) -> Result<i32, CliError> {
-    let mut options = PLUGIN_RUN_OPTIONS.to_vec();
-
-    options.push(flag_option("force"));
-
+    let options = [
+        PLUGIN_CONFIG_OPTIONS.as_slice(),
+        &PLUGIN_RUN_OPTIONS,
+        &[flag_option("force")],
+    ]
+    .concat();
     let parsed = match parse_command_args(args, &options, Positionals::Refused) {
         Ok(parsed) => parsed,
         Err(error) => return Ok(usage_error(io, error.message())),
@@ -626,7 +632,8 @@ fn run_generate(args: &[String], registry: &Registry, io: &mut dyn CliIo) -> Res
 }
 
 fn run_check(args: &[String], registry: &Registry, io: &mut dyn CliIo) -> Result<i32, CliError> {
-    let parsed = match parse_command_args(args, &PLUGIN_RUN_OPTIONS, Positionals::Refused) {
+    let options = [PLUGIN_CONFIG_OPTIONS.as_slice(), &PLUGIN_RUN_OPTIONS].concat();
+    let parsed = match parse_command_args(args, &options, Positionals::Refused) {
         Ok(parsed) => parsed,
         Err(error) => return Ok(usage_error(io, error.message())),
     };
@@ -638,7 +645,20 @@ fn run_check(args: &[String], registry: &Registry, io: &mut dyn CliIo) -> Result
     check_command(&run, registry, io)
 }
 
-/// The run `generate` or `check` reads, or the usage message refusing its flags.
+fn run_layout(args: &[String], io: &mut dyn CliIo) -> Result<i32, CliError> {
+    let parsed = match parse_command_args(args, &PLUGIN_CONFIG_OPTIONS, Positionals::Refused) {
+        Ok(parsed) => parsed,
+        Err(error) => return Ok(usage_error(io, error.message())),
+    };
+    let run = match plugin_run_of(&parsed, io) {
+        Ok(run) => run,
+        Err(message) => return Ok(usage_error(io, &message)),
+    };
+
+    layout_command(&run, io)
+}
+
+/// The run `generate`, `check` or `layout` reads, or the usage message refusing its flags.
 fn plugin_run_of(parsed: &ParsedArgs, io: &dyn CliIo) -> Result<PluginRun, String> {
     let config = parsed.text("config");
     let app_directory = parsed.text("app-directory");
