@@ -70,7 +70,7 @@ sym	scripts/consumers/consumer-project.ts	CONTRACT_DIRECTORY	constant	private
 sym	scripts/consumers/consumer-project.ts	ConsumerExtras	interface	export		Files a tool copies into the consumer, in `into` relative to its root, with the dependencies they need.
 sym	scripts/consumers/consumer-project.ts	ConsumerManifest	interface	private		
 sym	scripts/consumers/consumer-project.ts	ENTRY_START	constant	private		
-sym	scripts/consumers/consumer-project.ts	INPUT_RULES_CONTRACT	constant	private		The `input-rules` case's contract, beside the case in the http suite, which the template config compiles as its second source from this d...
+sym	scripts/consumers/consumer-project.ts	INPUT_RULES_CONTRACT	constant	private		The `input-rules` case's contract, beside the case files, which the template config compiles as its second source from this directory.
 sym	scripts/consumers/consumer-project.ts	INPUT_RULES_FILE	constant	private		
 sym	scripts/consumers/consumer-project.ts	INPUT_RULES_SOURCE_DIRECTORY	constant	private		
 sym	scripts/consumers/consumer-project.ts	INPUT_RULES_TEMPLATE_DIRECTORY	constant	private		The app input rules of the `input-rules` case, one file per validator library under the template's `input-rules` directory: the chosen li...

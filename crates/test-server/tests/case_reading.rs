@@ -529,8 +529,7 @@ fn a_malformed_script_is_refused_by_its_pointer() {
 
 #[test]
 fn every_shipped_case_reads() {
-    let directory =
-        Utf8PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../packages/tools/http-suite/cases");
+    let directory = Utf8PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("cases");
     let files = read_case_files(&directory, &BODY_MEMBERS).unwrap();
 
     assert_ne!(files.len(), 0);

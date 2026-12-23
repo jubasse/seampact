@@ -280,7 +280,7 @@ sym	crates/test-server/src/server_case.rs	ServerCase.read	method	pub	2	Reads a p
 sym	crates/test-server/src/server_case.rs	read_boot	function	private	2	The boot profile starts the sample app and sends no request, so a boot case is in no other.
 file	crates/test-server/src/server_suite_error.rs	The error of the server suite.
 sym	crates/test-server/src/server_suite_error.rs	ServerSuiteError	enum	pub		Why a run or a step cannot go on.
-file	crates/test-server/src/shipped_cases.rs	The case files of `packages/tools/http-suite/cases`, compiled into the binary.
+file	crates/test-server/src/shipped_cases.rs	The case files of the crate's `cases` folder, compiled into the binary.
 sym	crates/test-server/src/shipped_cases.rs	CASE_FILES	constant	private		Every case file by id, in file name order.
 sym	crates/test-server/src/shipped_cases.rs	case_file	macro	private		
 sym	crates/test-server/src/shipped_cases.rs	shipped_cases	function	pub		Every shipped case, so a run needs no file on disk.

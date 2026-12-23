@@ -67,6 +67,6 @@ These are Python packages, installed from PyPI. See [FastAPI](../backend/fastapi
 | `@seampact/pack-jsonapi` | your api speaks JSON:API |
 | `@seampact/pack-hal` | your api serves HAL |
 | `@seampact/signed-webhooks`, and its Java and PHP equivalents | you receive Stripe-style or GitHub-style signed webhooks and want the signature checked for you; other senders (Standard Webhooks, Slack) are verified by your own hook with their own library |
-| `@seampact/http-suite` | you write your own server target and want to prove it against the shared HTTP suite |
+| the `seampact test server` command (no package to add) | you write your own server target and want to prove it against the shared HTTP suite |
 
 Next: [Install](../getting-started/01-install.md), or the [glossary](glossary.md).

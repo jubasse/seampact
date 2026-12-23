@@ -45,9 +45,9 @@ const CONFIG_FILE = "seampact.config.yaml";
 const PACKAGE_FILE = "package.json";
 const CONTRACT_DIRECTORY = "contract";
 
-// The `input-rules` case's contract, beside the case in the http suite, which the template config compiles as its
+// The `input-rules` case's contract, beside the case files, which the template config compiles as its
 // second source from this directory.
-const INPUT_RULES_CONTRACT = "packages/tools/http-suite/contracts/input-rules";
+const INPUT_RULES_CONTRACT = "crates/test-server/contracts/input-rules";
 const INPUT_RULES_SOURCE_DIRECTORY = "input-rules-contract";
 
 // The app input rules of the `input-rules` case, one file per validator library under the template's `input-rules`

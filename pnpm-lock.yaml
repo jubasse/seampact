@@ -1040,16 +1040,6 @@ importers:
         specifier: 4.0.4
         version: 4.0.4
 
-  packages/tools/http-suite:
-    dependencies:
-      '@seampact/spec':
-        specifier: workspace:*
-        version: link:../../core/spec
-    devDependencies:
-      yaml:
-        specifier: 2.9.1
-        version: 2.9.1
-
 packages:
 
   '@adonisjs/ace@13.4.0':

@@ -139,16 +139,29 @@ sym	scripts/checklist/suite-consumers.ts	SUITE_CONSUMERS_FILE	constant	export
 sym	scripts/checklist/suite-consumers.ts	gateWorkflows	function	export		The workflows the release runs at its commit for the gate: every consumer, then every workflow a proof cites.
 sym	scripts/checklist/suite-consumers.ts	missingReportProblems	function	export		Each consumer whose server target has no valid report among the fetched ones.
 sym	scripts/checklist/suite-consumers.ts	suiteConsumerProblems	function	export		Each server target the gate requires without a consumer workflow, each entry outside them, each missing file.
+file	scripts/checklist/suite-report-builder.ts	Test support: reports in the format `seampact test server` writes, built from the shipped case files, so the release gate is tested over ...
+sym	scripts/checklist/suite-report-builder.ts	CaseResult	interface	export		
+sym	scripts/checklist/suite-report-builder.ts	CheckResult	interface	private		
+sym	scripts/checklist/suite-report-builder.ts	SHIPPED_CASES	constant	private		
+sym	scripts/checklist/suite-report-builder.ts	ShippedCase	interface	export		The members of a case file a report is built from.
+sym	scripts/checklist/suite-report-builder.ts	ShippedCheck	alias	private		A checklist id a case proves, scoped to some targets when written as an object.
+sym	scripts/checklist/suite-report-builder.ts	SuiteReport	interface	export		
+sym	scripts/checklist/suite-report-builder.ts	caseHeader	function	export		The case's id, title and the checklist ids it proves in a report of [target].
+sym	scripts/checklist/suite-report-builder.ts	checkOutcomeOf	function	private	2	
+sym	scripts/checklist/suite-report-builder.ts	refusedResult	function	export		
+sym	scripts/checklist/suite-report-builder.ts	shippedCase	function	export		
+sym	scripts/checklist/suite-report-builder.ts	suiteReportOf	function	export		A report of [cases], whose [wholeSuiteIds] are proved by all of them together.
 file	scripts/checklist/suite-reports.ts	The http-suite reports of the consumer runs (ADR 0015, The shared black-box HTTP suite), read as proofs for the release gate: each report...
 sym	scripts/checklist/suite-reports.ts	CASE_OUTCOMES	constant	private		
 sym	scripts/checklist/suite-reports.ts	CHECK_ID	constant	private		
-sym	scripts/checklist/suite-reports.ts	OUTSIDE_TARGETS_REASON	constant	private		The reason the http-suite gives a case outside the run's target (`outsideTargetsReason`); a test pins the two.
+sym	scripts/checklist/suite-reports.ts	CaseOutcome	alias	export		`refused`: the run did not send the case, for the reason the report gives.
+sym	scripts/checklist/suite-reports.ts	OUTSIDE_TARGETS_REASON	constant	private		The reason `seampact test server` gives a case outside the run's target; a test on each side pins the wording.
 sym	scripts/checklist/suite-reports.ts	REPORT_FILE	constant	private		
 sym	scripts/checklist/suite-reports.ts	Rec	alias	private		
 sym	scripts/checklist/suite-reports.ts	RefusedCase	interface	export	2	A refused case: the checklist ids it cites for the report's target, and whether it applies to that target.
 sym	scripts/checklist/suite-reports.ts	RefusedIdCases	interface	export	2	The cases behind a refused id in one report.
 sym	scripts/checklist/suite-reports.ts	ReportedCase	interface	private	2	One entry of a report's `cases`, as the gate reads it.
-sym	scripts/checklist/suite-reports.ts	SUITE_REPORT_FORMAT	constant	private		Typed from the http-suite's own format, so a format change there fails the typecheck here.
+sym	scripts/checklist/suite-reports.ts	SUITE_REPORT_FORMAT	constant	export		The format `seampact test server` writes.
 sym	scripts/checklist/suite-reports.ts	SuiteProof	interface	export		One checklist id's outcome in one suite report.
 sym	scripts/checklist/suite-reports.ts	SuiteReports	interface	export		The proofs of every report under a directory, and the server targets that have a report of their own: a valid report that names the targe...
 sym	scripts/checklist/suite-reports.ts	TARGET_LIST_SEPARATOR	constant	private		
@@ -170,7 +183,8 @@ sym	scripts/checklist/suite-reports.ts	withArtefact	function	private	2
 file	scripts/checklist/targets.ts	The checklist's target vocabulary (docs/conformance/checklist.yaml header, A17).
 sym	scripts/checklist/targets.ts	ALIASES	constant	export		
 sym	scripts/checklist/targets.ts	CONCRETE_TARGETS	constant	export		
-sym	scripts/checklist/targets.ts	SERVER_TARGETS	constant	export		
+sym	scripts/checklist/targets.ts	SERVER_TARGETS	constant	export		The checklist's target vocabulary (docs/conformance/checklist.yaml header, A17).
+sym	scripts/checklist/targets.ts	TARGET_VARIANTS	constant	export		Each report target variant, a consumer that runs a server target in another framework major or module format, and the server target it runs.
 sym	scripts/checklist/targets.ts	expandTargets	function	export		The concrete targets an item's `targets` list stands for, sorted and unique.
 sym	scripts/checklist/targets.ts	isKnownTarget	function	export		
 sym	scripts/checklist/targets.ts	reportTargetOf	function	export		The concrete target a suite report's target names, a variant mapped to its target; undefined when unknown.

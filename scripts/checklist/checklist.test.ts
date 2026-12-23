@@ -5,20 +5,6 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { parse } from "yaml";
-import {
-  INPUT_RULES_CASE_ID,
-  inputRulesNotYetRefusal,
-} from "../../packages/tools/http-suite/src/input-rules-case.ts";
-import {
-  outsideTargetsReason,
-  parseSuiteCase,
-} from "../../packages/tools/http-suite/src/suite-case.ts";
-import {
-  type CaseResult,
-  type SuiteReport,
-  suiteReportOf,
-} from "../../packages/tools/http-suite/src/suite-report.ts";
-import { caseHeader, refusedResult } from "../../packages/tools/http-suite/src/suite-runner.ts";
 import type { CheckOptions } from "./check.ts";
 import { check } from "./check.ts";
 import { buildIds, exportFromDir, privateTerms } from "./export-ids.ts";
@@ -37,6 +23,14 @@ import {
 } from "./release-scope.ts";
 import { parseResults, renderReport, shares, testPassed } from "./report.ts";
 import { SUITE_CONSUMERS, suiteConsumerProblems } from "./suite-consumers.ts";
+import {
+  type CaseResult,
+  caseHeader,
+  refusedResult,
+  type SuiteReport,
+  shippedCase,
+  suiteReportOf,
+} from "./suite-report-builder.ts";
 import { expandTargets, SERVER_TARGETS } from "./targets.ts";
 import { VARIANT_ROW_SETS } from "./variant-rows.ts";
 
@@ -530,12 +524,13 @@ describe("checklist release scope", () => {
 
   it("a target-scoped check counts only for its targets", () => {
     const directory = mkdtempSync(join(tmpdir(), "checklist-scope-"));
-    const bodyLimit = parseSuiteCase(
-      JSON.parse(
-        readFileSync(join(REPO, "packages/tools/http-suite/cases/batch-body-limit.json"), "utf8"),
-      ),
-      "batch-body-limit",
-    );
+    const bodyLimit = shippedCase("batch-body-limit");
+    // What a whole boot run proves for a target beside its cases.
+    const bootRunIds = new Map([
+      ["laravel", ["CHK-083"]],
+      ["symfony", ["CHK-084"]],
+      ["ninja", ["CHK-186"]],
+    ]);
 
     for (const target of SERVER_TARGETS) {
       const result: CaseResult = {
@@ -549,7 +544,13 @@ describe("checklist release scope", () => {
       for (const profile of ["default", "boot"] as const) {
         writeFileSync(
           join(directory, target, `http-suite-${profile}.json`),
-          JSON.stringify(suiteReportOf({ target, profile }, [result])),
+          JSON.stringify(
+            suiteReportOf(
+              { target, profile },
+              [result],
+              profile === "boot" ? bootRunIds.get(target) : [],
+            ),
+          ),
         );
       }
     }
@@ -630,11 +631,6 @@ describe("checklist release scope", () => {
 
   describe("a whole-suite id with refused cases", () => {
     const target = "fastify";
-    const caseOf = (id: string) =>
-      parseSuiteCase(
-        JSON.parse(readFileSync(join(REPO, `packages/tools/http-suite/cases/${id}.json`), "utf8")),
-        id,
-      );
     const passedCase = (id: string, checks: string[]): CaseResult => ({
       id,
       title: id,
@@ -657,14 +653,16 @@ describe("checklist release scope", () => {
       mkdirSync(join(directory, runTarget));
       writeFileSync(
         join(directory, runTarget, "http-suite-hand-written.json"),
-        JSON.stringify(edit(suiteReportOf({ target: runTarget, profile: "hand-written" }, cases))),
+        JSON.stringify(
+          edit(suiteReportOf({ target: runTarget, profile: "hand-written" }, cases, ["CHK-098"])),
+        ),
       );
 
       return gateOver(directory, { itemsDeferred: ITEMS_DEFERRED }, REPO);
     }
 
     it("passes when each refused case cites only ids deferred for the target", () => {
-      const absoluteUrls = caseOf("absolute-urls-from-public-origin");
+      const absoluteUrls = shippedCase("absolute-urls-from-public-origin");
       const out = handWrittenRun([
         passedCase("plain-case", ["CHK-130"]),
         refusedResult(absoluteUrls, "the Node servers refuse this form, after 1.0", target),
@@ -678,12 +676,10 @@ describe("checklist release scope", () => {
     });
 
     it("passes when a refused case does not apply to the target", () => {
-      const mountMismatch = caseOf("mount-mismatch-refused-at-first-request");
-      const reason = outsideTargetsReason(mountMismatch, target);
+      const mountMismatch = shippedCase("mount-mismatch-refused-at-first-request");
+      expect(mountMismatch.targets).not.toContain(target);
 
-      if (reason === undefined)
-        throw new Error("mount-mismatch-refused-at-first-request applies to every target");
-
+      const reason = `the case applies only to ${mountMismatch.targets?.join(", ")}`;
       const out = handWrittenRun([
         passedCase("plain-case", []),
         refusedResult(mountMismatch, reason, target),
@@ -696,7 +692,7 @@ describe("checklist release scope", () => {
       const out = handWrittenRun([
         passedCase("plain-case", []),
         refusedResult(
-          caseOf("mount-mismatch-fails-boot"),
+          shippedCase("mount-mismatch-fails-boot"),
           "the sample app does not serve it",
           target,
         ),
@@ -706,7 +702,7 @@ describe("checklist release scope", () => {
     });
 
     it("stays refused when a case of the id failed, whatever its checks entry says", () => {
-      const absoluteUrls = caseOf("absolute-urls-from-public-origin");
+      const absoluteUrls = shippedCase("absolute-urls-from-public-origin");
       const failedCase: CaseResult = {
         ...passedCase("failing-case", ["CHK-098"]),
         outcome: "failed",
@@ -739,7 +735,7 @@ describe("checklist release scope", () => {
         [
           passedCase("plain-case", []),
           refusedResult(
-            caseOf("absolute-urls-from-public-origin"),
+            shippedCase("absolute-urls-from-public-origin"),
             "the native servers write them",
             "laravel",
           ),
@@ -753,7 +749,7 @@ describe("checklist release scope", () => {
     it("stays refused when the run passed no case", () => {
       const out = handWrittenRun([
         refusedResult(
-          caseOf("mount-mismatch-fails-boot"),
+          shippedCase("mount-mismatch-fails-boot"),
           "the sample app does not serve it",
           target,
         ),
@@ -766,7 +762,7 @@ describe("checklist release scope", () => {
       const refusedWith = (reason: string) =>
         handWrittenRun([
           passedCase("plain-case", []),
-          refusedResult(caseOf("mount-mismatch-fails-boot"), reason, target),
+          refusedResult(shippedCase("mount-mismatch-fails-boot"), reason, target),
         ]);
       const refusedId = `${noTest("CHK-098", target)} (its suite run refused the id)`;
 
@@ -870,12 +866,7 @@ describe("checklist release scope", () => {
         "spring-boot",
         "symfony",
       ];
-      const inputRules = parseSuiteCase(
-        JSON.parse(
-          readFileSync(join(REPO, "packages/tools/http-suite/cases/input-rules.json"), "utf8"),
-        ),
-        "input-rules",
-      );
+      const inputRules = shippedCase("input-rules");
 
       expect(expandTargets(item("CHK-190").targets)).toEqual(deliveredTargets);
       expect(inputRules.checks).toEqual([
@@ -886,12 +877,7 @@ describe("checklist release scope", () => {
 
   describe("a case refused by a declared deferral", () => {
     const target = "api-platform";
-    const inputRules = parseSuiteCase(
-      JSON.parse(
-        readFileSync(join(REPO, "packages/tools/http-suite/cases/input-rules.json"), "utf8"),
-      ),
-      "input-rules",
-    );
+    const inputRules = shippedCase("input-rules");
     const plain: CaseResult = {
       id: "plain-case",
       title: "plain-case",
@@ -908,19 +894,20 @@ describe("checklist release scope", () => {
       writeFileSync(
         join(directory, target, "http-suite-default.json"),
         JSON.stringify(
-          suiteReportOf({ target, profile: "default" }, [
-            plain,
-            refusedResult(inputRules, reason, target),
-          ]),
+          suiteReportOf(
+            { target, profile: "default" },
+            [plain, refusedResult(inputRules, reason, target)],
+            ["CHK-074"],
+          ),
         ),
       );
 
       return gateOver(directory, options, REPO);
     }
 
-    const declaredReason = inputRulesNotYetRefusal(target, "1.2.0")[INPUT_RULES_CASE_ID] ?? "";
+    const declaredReason = `${target} does not implement app input rules before 1.2.0`;
     const inputRulesDeferrals: readonly DeclaredDeferral[] = [
-      { caseId: INPUT_RULES_CASE_ID, targets: [target], reasonOn: () => declaredReason },
+      { caseId: inputRules.id, targets: [target], reasonOn: () => declaredReason },
     ];
     const refusedId = `${noTest("CHK-074", target)} (its suite run refused the id)`;
 
@@ -963,7 +950,7 @@ describe("checklist release scope", () => {
       mkdirSync(join(directory, target));
       writeFileSync(
         join(directory, target, "http-suite-default.json"),
-        JSON.stringify(suiteReportOf({ target, profile: "default" }, [plain, citing])),
+        JSON.stringify(suiteReportOf({ target, profile: "default" }, [plain, citing], ["CHK-074"])),
       );
 
       expect(gateOver(directory, { declaredDeferrals: inputRulesDeferrals }, REPO)).toContain(

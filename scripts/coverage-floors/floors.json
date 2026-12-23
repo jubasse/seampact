@@ -128,10 +128,6 @@
       "lines": 84,
       "branches": 84
     },
-    "packages/tools/http-suite": {
-      "lines": 90,
-      "branches": 81
-    },
     "php/api-platform": {
       "lines": 70
     },
