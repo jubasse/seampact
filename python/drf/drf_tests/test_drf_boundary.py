@@ -544,6 +544,17 @@ def test_an_operation_the_contract_relays_is_served(monkeypatch: pytest.MonkeyPa
     assert failures == []
 
 
+def test_a_page_fact_of_the_handlers_page_reaches_the_reply() -> None:
+    answers["list_tasks"] = lambda _: _module("operations").ListTasksResponse200(
+        body=_module("operations").ListTasksPage(items=[], next_cursor="c-2")
+    )
+
+    response = Client().get(f"/v1/channels/{_CHANNEL_ID}/tasks?limit=5", headers=_bearer())
+
+    assert response.status_code == HTTPStatus.OK, response.content
+    assert "cursor=c-2" in response["Link"] and 'rel="next"' in response["Link"], response["Link"]
+
+
 def test_page_links_start_with_the_public_origin_under_absolute_urls(monkeypatch: pytest.MonkeyPatch) -> None:
     _write_absolute_urls(monkeypatch)
     answers["list_tasks"] = lambda _: _module("operations").ListTasksResponse200(

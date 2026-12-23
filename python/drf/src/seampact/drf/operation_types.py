@@ -12,6 +12,7 @@ from seampact.codegen.names import ApiNames, member_identifier, part_attributes
 from seampact.codegen.printer import INDENT, PythonModule, string_literal
 from seampact.codegen.refusals import Delivery, IrPlace, Refusals
 from seampact.codegen.request_deadline import deadline_property
+from seampact.codegen.runtime.page_facts import PAGE_FACT_ATTRIBUTES
 from seampact.drf.api_layout import ApiLayout, OperationNames, handler_headers, principal_schema
 from seampact.drf.dataclass_schemas import DATACLASS_DECORATOR, FrozenDataclasses, is_sensitive_use
 from seampact.drf.python_types import PythonTypes
@@ -329,7 +330,7 @@ class _Emission:
 
         for fact in style.handler_result:
             fact_type = _PAGE_FACT_TYPES.get(fact) if isinstance(fact, HandlerResultMember) else None
-            attribute = member_identifier(fact.value if isinstance(fact, HandlerResultMember) else fact.raw)
+            attribute = PAGE_FACT_ATTRIBUTES.get(fact) if isinstance(fact, HandlerResultMember) else None
 
             if fact_type is None or attribute is None:
                 self.refusals.waiting(
