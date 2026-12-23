@@ -5,8 +5,8 @@ build-backend = "hatchling.build"
 [project]
 name = "seampact-compiler"
 version = "1.1.0"
-description = "The seampact compiler binary for one platform, installed with the seampact-ir[compiler] extra."
-keywords = ["compiler", "python", "seampact", "api-contract", "openapi", "codegen"]
+description = "The seampact command for Python projects: the seampact binary of one platform, checked against its SHA-256 and run."
+keywords = ["cli", "compiler", "python", "seampact", "api-contract", "openapi", "codegen"]
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -16,6 +16,7 @@ classifiers = [
     "Topic :: Software Development :: Code Generators",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
+    "Typing :: Typed",
 ]
 
 [project.urls]
@@ -23,6 +24,9 @@ Homepage = "https://jubasse.github.io/seampact/concepts/packages/"
 Documentation = "https://jubasse.github.io/seampact/"
 Source = "https://github.com/jubasse/seampact"
 Issues = "https://github.com/jubasse/seampact/issues"
+
+[project.scripts]
+seampact = "seampact.compiler.launcher:main"
 
 # PEP 420: `seampact` is a namespace shared by every seampact distribution, so it has no `__init__.py`.
 # `hatch_build.py` puts one release asset under `seampact/compiler/bin/` and tags the wheel for its platform; the
