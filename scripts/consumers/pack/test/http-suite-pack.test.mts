@@ -2,4 +2,4 @@
 // report to `reports/`, and passes one test per case: passed, or refused by name.
 import { describePackProfile } from "./suite-run.mjs";
 
-describePackProfile();
+await describePackProfile();

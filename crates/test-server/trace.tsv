@@ -131,7 +131,3 @@ src/boot_runner.rs#run_boot_suite	packages/tools/http-suite/src/boot-runner.ts#r
 src/boot_runner.rs#boot_failures	packages/tools/http-suite/src/boot-runner.ts#bootFailures
 src/boot_runner.rs#without_white_space	packages/tools/http-suite/src/boot-runner.ts#withoutWhitespace
 src/boot_runner.rs#boot_attempt	packages/tools/http-suite/src/boot-runner.ts#startSampleApp
-src/variant_app.rs#run_suite_with_variant_apps	scripts/consumers/template/test/variant-app-cases.mts#variantAppRefusals
-src/variant_app.rs#run_suite_with_variant_apps	scripts/consumers/template/test/variant-app-cases.mts#runOnVariantApps
-src/variant_app.rs#run_suite_with_variant_apps	scripts/consumers/template/test/variant-app-cases.mts#variantAppRunsOf
-src/variant_app.rs#serving_url	scripts/consumers/template/test/variant-app-cases.mts#startVariantApp

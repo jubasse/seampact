@@ -55,11 +55,9 @@ const INPUT_RULES_SOURCE_DIRECTORY = "input-rules-contract";
 const INPUT_RULES_TEMPLATE_DIRECTORY = "input-rules";
 const INPUT_RULES_FILE = "src/input-rules.mts";
 
-// A pack consumer: the overlay copied after the target's, the golden IRs its suite profile reads and the template's
-// profile tests it runs in place of (they read the reference contract's own wire format).
+// A pack consumer: the overlay copied after the target's, and the template's profile tests it runs in place of
+// (they read the reference contract's own wire format).
 const PACK_OVERLAY_DIRECTORY = "pack";
-const PACK_IR_DIRECTORY = "pack-ir";
-const PACK_SERVED_APIS = ["tasks", "tasksService"];
 const TEST_DIRECTORY = "test";
 const TEST_FILE = /\.test\.mts$/;
 const PACK_OVERLAY_NOTES = "README.md";
@@ -205,7 +203,7 @@ export function assembleConsumer(options: {
   writeFileSync(join(directory, TARGET_FILE), `${options.target}\n`);
 }
 
-// The contract with the pack applied and its golden IRs, from the pack's golden case, and the pack overlay, whose
+// The contract with the pack applied, from the pack's golden case, and the pack overlay, whose
 // profile test replaces the template's and the overlays' tests.
 function usePack(
   pack: string,
@@ -224,15 +222,6 @@ function usePack(
   cpSync(join(goldenCase, CONTRACT_DIRECTORY), join(directory, CONTRACT_DIRECTORY), {
     recursive: true,
   });
-  mkdirSync(join(directory, PACK_IR_DIRECTORY));
-
-  for (const api of PACK_SERVED_APIS) {
-    cpSync(
-      join(goldenCase, `${api}.ir.json`),
-      join(directory, PACK_IR_DIRECTORY, `${api}.ir.json`),
-    );
-  }
-
   const testDirectory = join(directory, TEST_DIRECTORY);
 
   for (const entry of readdirSync(testDirectory, { recursive: true, withFileTypes: true })) {
