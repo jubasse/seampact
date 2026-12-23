@@ -32,12 +32,9 @@ sub	scripts/consumers/template/src
 file	scripts/consumers/README.md	Test consumers of the packed packages: each builds a target's app from a template and overlays, generates, typechecks and runs the HTTP s...
 doc	scripts/consumers/README.md	##	A Python test consumer outside the repository		binary
 file	scripts/consumers/boot-apps.ts	The one command that starts a consumer's boot apps: `seampact test server` runs it once per boot case, and it starts the app the case's v...
-sym	scripts/consumers/boot-apps.ts	BootOnApp	alias	export		Boots [cases] on the app [app], each case [refusals] names reported refused.
 sym	scripts/consumers/boot-apps.ts	CONSUMER_BOOT_APPS	constant	private		
 sym	scripts/consumers/boot-apps.ts	ConsumerBootApp	alias	export		A sample app of the consumer: the main one, built from `seampact.config.yaml`, or one built from another config.
 sym	scripts/consumers/boot-apps.ts	bootAppCommand	function	export		The app command of a boot run: [shellLine] in `sh`, where `$app` is what [appOf] gives for the app of the case's variant (its directory o...
-sym	scripts/consumers/boot-apps.ts	bootAppOf	function	export		The app a boot case starts.
-sym	scripts/consumers/boot-apps.ts	runBootProfileOnApps	function	export		The boot report of [target]: each case of [cases] booted on its app through [bootOn], refused by [refusals].
 file	scripts/consumers/build-and-pack.ts	
 sym	scripts/consumers/build-and-pack.ts	COMMONJS_MARKER	constant	private		
 sym	scripts/consumers/build-and-pack.ts	TARBALL_SUFFIX	constant	private		
@@ -120,8 +117,6 @@ sym	scripts/consumers/consumer-project.ts	withoutValidatorsLinks	function	privat
 file	scripts/consumers/golden-pack-profile.ts	The pack run of a consumer app that serves the reference contract with a first-party pack applied: the profile reads the pack's golden co...
 sym	scripts/consumers/golden-pack-profile.ts	GOLDEN_DIRECTORY	constant	private		
 sym	scripts/consumers/golden-pack-profile.ts	PACK_SERVED_APIS	constant	private		The apis every server consumer serves, the first one applying the pack.
-sym	scripts/consumers/golden-pack-profile.ts	goldenIr	function	private		
-sym	scripts/consumers/golden-pack-profile.ts	goldenPackProfile	function	export		The profile of [pack] (`pack-laravel`) over the golden `tasks` and `tasksService` IRs.
 sym	scripts/consumers/golden-pack-profile.ts	goldenPackSuite	function	export		The profile of [pack] (`laravel`) against the server at [baseUrl].
 file	scripts/consumers/ignore-vendor.ts	
 sym	scripts/consumers/ignore-vendor.ts	GITIGNORE_FILE	constant	private		
