@@ -5,8 +5,8 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { expect, test } from "vitest";
+import { seampactBinary } from "./seampact-binary.mjs";
 
-const BINARY_VARIABLE = "SEAMPACT_BIN";
 const CONSUMER_ROOT = fileURLToPath(new URL("..", import.meta.url));
 const REPORT_FILE = "reports/client-suite.json";
 const APIS = "tasks,tasksService,tasksResponses,tasksPaging";
@@ -37,14 +37,7 @@ function reportedCases(report: unknown): ReportedCase[] {
 test(
   "the generated client passes the client cases",
   async () => {
-    const binary = process.env[BINARY_VARIABLE];
-
-    if (binary === undefined) {
-      throw new Error(
-        `client suite: set ${BINARY_VARIABLE} to the seampact binary that has 'test client' (cargo build -p seampact-cli, then ${BINARY_VARIABLE}=<repository>/target/debug/seampact).`,
-      );
-    }
-
+    const binary = seampactBinary();
     const target = (await readFile(`${CONSUMER_ROOT}.seampact-target`, "utf8")).trim();
     const driver = [process.execPath, "--import", "tsx", "test/client-driver.mts"];
 

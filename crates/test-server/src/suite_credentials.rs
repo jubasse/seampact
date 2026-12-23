@@ -52,16 +52,9 @@ impl SuiteCredentials {
             ("deviceToken", &self.device_token),
             ("stripeSecret", &self.stripe_secret),
         ];
-        // The body root, where a rule library with rules on a whole object points both.
-        let pointers = ["inputRulesCrossMemberPointer", "inputRulesUnnamedPointer"];
         let mut variables: Vec<(String, JsonValue)> = texts
             .into_iter()
             .map(|(name, value)| (name.to_owned(), JsonValue::text(value)))
-            .chain(
-                pointers
-                    .into_iter()
-                    .map(|name| (name.to_owned(), JsonValue::text(""))),
-            )
             .collect();
 
         variables.push((

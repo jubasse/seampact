@@ -31,12 +31,10 @@ sub	scripts/consumers/template/input-rules	The app input rules of the input-rule
 sub	scripts/consumers/template/src	
 file	scripts/consumers/README.md	Test consumers of the packed packages: each builds a target's app from a template and overlays, generates, typechecks and runs the HTTP s...
 doc	scripts/consumers/README.md	##	A Python test consumer outside the repository		binary
-file	scripts/consumers/boot-apps.ts	Runs the http suite's boot profile across the sample apps a consumer builds: each case boots the app its variant starts as (`BOOT_APP_OF_...
-sym	scripts/consumers/boot-apps.ts	BootOnApp	alias	export		Boots [cases] on the app [app], each case [refusals] names reported refused.
+file	scripts/consumers/boot-apps.ts	The one command that starts a consumer's boot apps: `seampact test server` runs it once per boot case, and it starts the app the case's v...
 sym	scripts/consumers/boot-apps.ts	CONSUMER_BOOT_APPS	constant	private		
-sym	scripts/consumers/boot-apps.ts	ConsumerBootApp	alias	export		A sample app of the consumer: the main one, built from `seampact.config.yaml`, or one of `BOOT_APPS`.
-sym	scripts/consumers/boot-apps.ts	bootAppOf	function	export		The app a boot case starts.
-sym	scripts/consumers/boot-apps.ts	runBootProfileOnApps	function	export		The boot report of [target]: each case of [cases] booted on its app through [bootOn], refused by [refusals].
+sym	scripts/consumers/boot-apps.ts	ConsumerBootApp	alias	export		A sample app of the consumer: the main one, built from `seampact.config.yaml`, or one built from another config.
+sym	scripts/consumers/boot-apps.ts	bootAppCommand	function	export		The app command of a boot run: [shellLine] in `sh`, where `$app` is what [appOf] gives for the app of the case's variant (its directory o...
 file	scripts/consumers/build-and-pack.ts	
 sym	scripts/consumers/build-and-pack.ts	COMMONJS_MARKER	constant	private		
 sym	scripts/consumers/build-and-pack.ts	TARBALL_SUFFIX	constant	private		
@@ -72,7 +70,7 @@ sym	scripts/consumers/consumer-project.ts	CONTRACT_DIRECTORY	constant	private
 sym	scripts/consumers/consumer-project.ts	ConsumerExtras	interface	export		Files a tool copies into the consumer, in `into` relative to its root, with the dependencies they need.
 sym	scripts/consumers/consumer-project.ts	ConsumerManifest	interface	private		
 sym	scripts/consumers/consumer-project.ts	ENTRY_START	constant	private		
-sym	scripts/consumers/consumer-project.ts	INPUT_RULES_CONTRACT	constant	private		The `input-rules` case's contract, beside the case in the http suite, which the template config compiles as its second source from this d...
+sym	scripts/consumers/consumer-project.ts	INPUT_RULES_CONTRACT	constant	private		The `input-rules` case's contract, beside the case files, which the template config compiles as its second source from this directory.
 sym	scripts/consumers/consumer-project.ts	INPUT_RULES_FILE	constant	private		
 sym	scripts/consumers/consumer-project.ts	INPUT_RULES_SOURCE_DIRECTORY	constant	private		
 sym	scripts/consumers/consumer-project.ts	INPUT_RULES_TEMPLATE_DIRECTORY	constant	private		The app input rules of the `input-rules` case, one file per validator library under the template's `input-rules` directory: the chosen li...
@@ -81,11 +79,9 @@ sym	scripts/consumers/consumer-project.ts	OVERLAY_FILES	constant	private
 sym	scripts/consumers/consumer-project.ts	PACKAGE_ENTRIES_FILE	constant	private		Dependencies an overlay adds to the template manifest's `dependencies`, as a name-to-version JSON object: copying an overlay package.json...
 sym	scripts/consumers/consumer-project.ts	PACKAGE_FILE	constant	private		
 sym	scripts/consumers/consumer-project.ts	PACK_FILE	constant	export		The file that names the pack a pack consumer's contract applies, which its suite profile reads.
-sym	scripts/consumers/consumer-project.ts	PACK_IR_DIRECTORY	constant	private		
 sym	scripts/consumers/consumer-project.ts	PACK_NAME	constant	export		A pack name: the `<name>` of `@seampact/pack-<name>`, whose golden case holds the contract with it applied.
-sym	scripts/consumers/consumer-project.ts	PACK_OVERLAY_DIRECTORY	constant	private		A pack consumer: the overlay copied after the target's, the golden IRs its suite profile reads and the template's profile tests it runs i...
+sym	scripts/consumers/consumer-project.ts	PACK_OVERLAY_DIRECTORY	constant	private		A pack consumer: the overlay copied after the target's, and the template's profile tests it runs in place of (they read the reference con...
 sym	scripts/consumers/consumer-project.ts	PACK_OVERLAY_NOTES	constant	private		
-sym	scripts/consumers/consumer-project.ts	PACK_SERVED_APIS	constant	private		
 sym	scripts/consumers/consumer-project.ts	PNPM_SETTINGS_FILE	constant	private		pnpm 11 and later read `overrides` from the workspace file only, not from the `pnpm` field of package.json.
 sym	scripts/consumers/consumer-project.ts	TARGET_FILE	constant	export		The file that names the target a consumer was assembled for, which the http suite's reports carry.
 sym	scripts/consumers/consumer-project.ts	TARGET_ID	constant	export		A target id names one directory under `targets/`: lowercase letters, digits and dashes.
@@ -112,16 +108,16 @@ sym	scripts/consumers/consumer-project.ts	parseTargetOptions	function	export		Th
 sym	scripts/consumers/consumer-project.ts	prepareConsumerDirectory	function	export		Empties the directory for a fresh consumer; refuses a non-empty directory this script did not make.
 sym	scripts/consumers/consumer-project.ts	recordOf	function	private	4	
 sym	scripts/consumers/consumer-project.ts	useInputRules	function	private	2	The `input-rules` case's contract and the rules written in the chosen library, which the overlays that enable the case register; the othe...
-sym	scripts/consumers/consumer-project.ts	usePack	function	private	2	The contract with the pack applied and its golden IRs, from the pack's golden case, and the pack overlay, whose profile test replaces the...
+sym	scripts/consumers/consumer-project.ts	usePack	function	private	2	The contract with the pack applied, from the pack's golden case, and the pack overlay, whose profile test replaces the template's and the...
 sym	scripts/consumers/consumer-project.ts	useTarballs	function	export		Lists every tarball as a dependency and maps every `@seampact/*` to its tarball, so the packages' own dependencies on each other resolve ...
 sym	scripts/consumers/consumer-project.ts	useValidators	function	private	2	
 sym	scripts/consumers/consumer-project.ts	withTargetOptions	function	export	2	The overlay's config entries, a YAML list, with each target option set in every entry's `options`.
 sym	scripts/consumers/consumer-project.ts	withoutValidatorsEntry	function	private	2	The config without the `validators` entry: its lines up to the next entry.
 sym	scripts/consumers/consumer-project.ts	withoutValidatorsLinks	function	private	2	
-file	scripts/consumers/golden-pack-profile.ts	The pack profile of a consumer app that serves the reference contract with a first-party pack applied: read from the golden IRs of both a...
+file	scripts/consumers/golden-pack-profile.ts	The pack run of a consumer app that serves the reference contract with a first-party pack applied: the profile reads the pack's golden co...
 sym	scripts/consumers/golden-pack-profile.ts	GOLDEN_DIRECTORY	constant	private		
-sym	scripts/consumers/golden-pack-profile.ts	goldenIr	function	private		
-sym	scripts/consumers/golden-pack-profile.ts	goldenPackProfile	function	export		The profile of [pack] (`pack-laravel`) over the golden `tasks` and `tasksService` IRs.
+sym	scripts/consumers/golden-pack-profile.ts	PACK_SERVED_APIS	constant	private		The apis every server consumer serves, the first one applying the pack.
+sym	scripts/consumers/golden-pack-profile.ts	goldenPackSuite	function	export		The profile of [pack] (`laravel`) against the server at [baseUrl].
 file	scripts/consumers/ignore-vendor.ts	
 sym	scripts/consumers/ignore-vendor.ts	GITIGNORE_FILE	constant	private		
 sym	scripts/consumers/ignore-vendor.ts	VENDOR_IGNORE_LINES	constant	private		
@@ -156,6 +152,8 @@ sym	scripts/consumers/run-step.ts	runLocalStep	function	export		A step done in t
 sym	scripts/consumers/run-step.ts	runStep	function	export		Prints the step, runs it with the output shown, and throws a `StepFailure` carrying its exit code.
 sym	scripts/consumers/run-step.ts	runStepExpectingFailure	function	export		Runs the step, which must fail with an error output naming `expectedText`: the proof that a check catches what it should.
 sym	scripts/consumers/run-step.ts	runStepSilently	function	private	2	
+file	scripts/consumers/served-app-suite.ts	A run of `seampact test server` against an app started for it, which is closed once the command has ended.
+sym	scripts/consumers/served-app-suite.ts	describeSuiteOnApp	function	export		
 file	scripts/consumers/served-app.ts	Starts a consumer app's server process on a free loopback port and waits until its control routes answer, so the http suite runs against ...
 sym	scripts/consumers/served-app.ts	QUOTED_OUTPUT_LENGTH	constant	private		A failed start is told by the end of the output, where the server prints the cause.
 sym	scripts/consumers/served-app.ts	READY_PATH	constant	private		

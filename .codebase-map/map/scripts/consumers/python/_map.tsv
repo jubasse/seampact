@@ -49,13 +49,10 @@ sym	scripts/consumers/python/python-app.ts	PythonApp	interface	export		Where the
 sym	scripts/consumers/python/python-app.ts	pythonOf	function	export		
 sym	scripts/consumers/python/python-app.ts	startGunicornApp	function	export		Serves the app with gunicorn and [workers] processes, of [workerClass] when given (an ASGI app's worker).
 sym	scripts/consumers/python/python-app.ts	startUvicornApp	function	export		Serves the app with uvicorn, with [env] added to its environment.
-file	scripts/consumers/python/python-http-suite.ts	Runs the shared http suite's `default`, `hand-written`, `boot` and `pack:laravel` profiles against an assembled Python consumer (ADR 0015...
-sym	scripts/consumers/python/python-http-suite.ts	BOOT_TIMEOUT_MS	constant	private		
+file	scripts/consumers/python/python-http-suite.ts	Runs `seampact test server` (the binary `SEAMPACT_BIN` names) with the `default`, `hand-written`, `pack:laravel` and `boot` profiles agai...
 sym	scripts/consumers/python/python-http-suite.ts	PythonSuiteTarget	interface	export		What a Python target's suite run needs: its app, how it is served, and how one boot case starts it.
 sym	scripts/consumers/python/python-http-suite.ts	SUITE_TIMEOUT_MS	constant	private		
-sym	scripts/consumers/python/python-http-suite.ts	TARGET_PROFILES	constant	private		
 sym	scripts/consumers/python/python-http-suite.ts	describePythonHttpSuite	function	export		
 sym	scripts/consumers/python/python-http-suite.ts	rawStatusLine	function	private		Sends [requestHead] as written on a raw socket and gives the status line of the reply.
-sym	scripts/consumers/python/python-http-suite.ts	readCredentials	function	private		
 sym	scripts/consumers/python/python-http-suite.ts	requiredEnvironment	function	private		
 file	scripts/consumers/python/requirements.sh	Writes a Python consumer's third-party requirements, every file pinned by hash, from the workspace lock `python/uv.lock` (ADR 0011 "Unpub...

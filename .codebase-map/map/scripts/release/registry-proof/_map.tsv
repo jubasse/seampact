@@ -16,16 +16,11 @@ sym	scripts/release/registry-proof/composer-registry.ts	readManifest	function	pr
 sym	scripts/release/registry-proof/composer-registry.ts	releasedPackageSource	function	private		
 sym	scripts/release/registry-proof/composer-registry.ts	withReleasedRequirements	function	export		[manifest] with every released `seampact/*` requirement at [version], the suite package left as it is.
 sym	scripts/release/registry-proof/composer-registry.ts	writeManifest	function	private		
-file	scripts/release/registry-proof/default-profile.suite.ts	Runs the shared http suite's `default` profile against one consumer built from the released artefacts (the Spring Boot jar, the Laravel a...
-sym	scripts/release/registry-proof/default-profile.suite.ts	CREDENTIALS_FILE	constant	private		
-sym	scripts/release/registry-proof/default-profile.suite.ts	PROFILE	constant	private		
+file	scripts/release/registry-proof/default-profile.suite.ts	Runs `seampact test server` (the binary `SEAMPACT_BIN` names) with the `default` profile against one consumer built from the released art...
 sym	scripts/release/registry-proof/default-profile.suite.ts	PROOF_TARGETS	constant	private		
 sym	scripts/release/registry-proof/default-profile.suite.ts	ProofTarget	interface	private		
-sym	scripts/release/registry-proof/default-profile.suite.ts	SUITE_TIMEOUT_MS	constant	private		
-sym	scripts/release/registry-proof/default-profile.suite.ts	app	constant	private	7	
-sym	scripts/release/registry-proof/default-profile.suite.ts	credentialField	function	private		
+sym	scripts/release/registry-proof/default-profile.suite.ts	app	constant	private	8	Absolute, since the command runs in the report directory.
 sym	scripts/release/registry-proof/default-profile.suite.ts	proofTarget	function	private		
-sym	scripts/release/registry-proof/default-profile.suite.ts	readCredentials	function	private		
 sym	scripts/release/registry-proof/default-profile.suite.ts	reportDirectory	constant	private		
 sym	scripts/release/registry-proof/default-profile.suite.ts	requiredEnvironment	function	private	2	
 sym	scripts/release/registry-proof/default-profile.suite.ts	target	constant	private	4	

@@ -74,7 +74,7 @@ jobs:
             ^scripts/consumers/served-app\.ts$
             ^packages/core/
             ^packages/tools/binary/
-            ^packages/tools/http-suite/
+            ^crates/test-server/
             ^pnpm-lock\.yaml$
             ^\.github/actions/
             ^\.github/workflows/p6-spring-boot\.yml$

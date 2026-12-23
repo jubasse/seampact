@@ -415,6 +415,7 @@ fn run_test_server(server_arguments: &[String], io: &mut dyn CliIo) -> Result<i3
             text_option("apis"),
             text_option("contract"),
             text_option("report-dir"),
+            text_option("expectations"),
             OptionSpec {
                 name: "profile",
                 kind: OptionKind::TextList,
@@ -485,6 +486,9 @@ fn test_server_options(
         pack_contract,
         report_directory: parsed
             .text("report-dir")
+            .map(|path| node_path::resolve(io.cwd(), path)),
+        expectations: parsed
+            .text("expectations")
             .map(|path| node_path::resolve(io.cwd(), path)),
     })
 }

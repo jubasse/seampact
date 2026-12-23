@@ -29,15 +29,15 @@ doc	docs/README.md	##	Reference
 doc	docs/README.md	##	Release notes		
 doc	docs/README.md	##	Design		
 file	docs/decisions.md	The ADRs and the conformance checklist cite product decisions by id, from A1 to A48.
-doc	docs/decisions.md	#	Product decisions		http-suite seampact-compiler
-doc	docs/decisions.md	##	Decisions		http-suite seampact-compiler
+doc	docs/decisions.md	#	Product decisions		seampact-compiler
+doc	docs/decisions.md	##	Decisions		seampact-compiler
 doc	docs/decisions.md	##	Lessons		
 file	docs/design-decisions.md	The ADRs cite product decisions by id (A<n>); [decisions.md](decisions.md) states each one.
 doc	docs/design-decisions.md	#	Design decisions		
 file	docs/roadmap.md	- App input rules: add your own rules on top of the generated validation, written in your validator library, on the Node and PHP servers ...
-doc	docs/roadmap.md	#	Roadmap after 1.0		@seampact/cli codegen-core http-suite
+doc	docs/roadmap.md	#	Roadmap after 1.0		@seampact/cli codegen-core
 doc	docs/roadmap.md	##	1.1 (delivered)		
-doc	docs/roadmap.md	##	2.0.0: the core in Rust		@seampact/cli codegen-core http-suite
+doc	docs/roadmap.md	##	2.0.0: the core in Rust		@seampact/cli codegen-core
 doc	docs/roadmap.md	##	After 2.0.0		
 doc	docs/roadmap.md	##	Later		
 file	docs/supported-versions.md	Use this page to check that your framework version works, and to know what happens when its maintainers drop it.

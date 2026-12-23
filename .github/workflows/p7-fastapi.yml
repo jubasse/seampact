@@ -59,7 +59,7 @@ jobs:
             ^fixtures/reference/
             ^packages/core/
             ^packages/tools/binary/
-            ^packages/tools/http-suite/
+            ^crates/test-server/
             ^scripts/consumers/targets/fastapi/
             ^scripts/consumers/python/
             ^scripts/consumers/php/bundle\.sh$
@@ -157,7 +157,7 @@ jobs:
         run: |
           scripts/consumers/php/bundle.sh packages/tools/binary/dist/bin/seampact-linux-x64 "$RUNNER_TEMP/bundles/reference"
           scripts/consumers/php/bundle.sh packages/tools/binary/dist/bin/seampact-linux-x64 "$RUNNER_TEMP/bundles/pack-laravel" fixtures/golden/pack-laravel/contract
-          scripts/consumers/php/bundle.sh packages/tools/binary/dist/bin/seampact-linux-x64 "$RUNNER_TEMP/bundles/input-rules" packages/tools/http-suite/contracts/input-rules
+          scripts/consumers/php/bundle.sh packages/tools/binary/dist/bin/seampact-linux-x64 "$RUNNER_TEMP/bundles/input-rules" crates/test-server/contracts/input-rules
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: fastapi-contract-bundle

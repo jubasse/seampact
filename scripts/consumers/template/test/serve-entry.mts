@@ -1,7 +1,9 @@
 // One sample app started with the variant of `SEAMPACT_SUITE_BOOT_VARIANT`, in a process of its own, serving until
-// it is stopped: the HTTP cases that run on a variant app (`variant-app-cases.mts`) send their requests to it.
-import { SERVING_LINE_PREFIX } from "./variant-app-cases.mjs";
+// it is stopped: `seampact test server` sends the HTTP cases that need a variant app to it.
 import { startVariantServer } from "./variant-server.mjs";
+
+/** The line this process writes once it listens, followed by its base URL; the command waits for it. */
+const SERVING_LINE_PREFIX = "seampact-suite: serving ";
 
 const server = await startVariantServer();
 

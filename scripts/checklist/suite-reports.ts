@@ -2,17 +2,20 @@
 // names its server target and the outcome of every checklist id its cases prove.
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
-import type { CaseOutcome, SuiteReport } from "../../packages/tools/http-suite/src/suite-report.ts";
 import type { Problem } from "./model.ts";
 import { shown } from "./shown.ts";
 import { CONCRETE_TARGETS, reportTargetOf, SERVER_TARGETS, TARGET_VARIANTS } from "./targets.ts";
 
-// Typed from the http-suite's own format, so a format change there fails the typecheck here.
-const SUITE_REPORT_FORMAT: SuiteReport["format"] = "seampact-http-suite-report/1";
+/** The format `seampact test server` writes. */
+export const SUITE_REPORT_FORMAT = "seampact-http-suite-report/1";
+
+/** `refused`: the run did not send the case, for the reason the report gives. */
+export type CaseOutcome = "passed" | "failed" | "refused";
+
 const CASE_OUTCOMES: readonly CaseOutcome[] = ["passed", "failed", "refused"];
 const CHECK_ID = /^CHK-\d{3,}$/;
 const REPORT_FILE = /^http-suite-.+\.json$/;
-// The reason the http-suite gives a case outside the run's target (`outsideTargetsReason`); a test pins the two.
+// The reason `seampact test server` gives a case outside the run's target; a test on each side pins the wording.
 const OUTSIDE_TARGETS_REASON = /^the case applies only to (.+)$/;
 const TARGET_LIST_SEPARATOR = ", ";
 

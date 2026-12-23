@@ -1,4 +1,4 @@
-//! The case files of `packages/tools/http-suite/cases`, compiled into the binary.
+//! The case files of the crate's `cases` folder, compiled into the binary.
 
 use seampact_json::JsonValue;
 use seampact_test_harness::HarnessError;
@@ -7,14 +7,7 @@ use crate::server_case::ServerCase;
 
 macro_rules! case_file {
     ($id:literal) => {
-        (
-            $id,
-            include_str!(concat!(
-                "../../../packages/tools/http-suite/cases/",
-                $id,
-                ".json"
-            )),
-        )
+        ($id, include_str!(concat!("../cases/", $id, ".json")))
     };
 }
 
@@ -180,10 +173,7 @@ mod tests {
 
     #[test]
     fn every_case_file_of_the_folder_is_embedded_under_its_id() {
-        let folder = concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../packages/tools/http-suite/cases"
-        );
+        let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/cases");
         let mut on_disk: Vec<String> = fs::read_dir(folder)
             .unwrap()
             .map(|entry| entry.unwrap().file_name().into_string().unwrap())

@@ -1,9 +1,5 @@
 // The checklist's target vocabulary (docs/conformance/checklist.yaml header, A17).
 // "server" and "all targets" are aliases that expand to concrete targets.
-import { baseTargetOf } from "../../packages/tools/http-suite/src/target-variant.ts";
-
-export { TARGET_VARIANTS } from "../../packages/tools/http-suite/src/target-variant.ts";
-
 export const SERVER_TARGETS: readonly string[] = [
   "nestjs",
   "fastify",
@@ -35,6 +31,16 @@ export const CONCRETE_TARGETS: readonly string[] = [
   "laravel-spatie",
 ];
 
+/**
+ * Each report target variant, a consumer that runs a server target in another framework major or module format, and
+ * the server target it runs. `seampact test server` holds the same table.
+ */
+export const TARGET_VARIANTS: ReadonlyMap<string, string> = new Map([
+  ["nestjs-cjs", "nestjs"],
+  ["adonis6", "adonis"],
+  ["express4", "express"],
+]);
+
 export const ALIASES = ["server", "all targets"] as const;
 
 export function isKnownTarget(target: string): boolean {
@@ -56,7 +62,7 @@ export function expandTargets(targets: readonly string[]): string[] {
 
 /** The concrete target a suite report's target names, a variant mapped to its target; undefined when unknown. */
 export function reportTargetOf(reportTarget: string): string | undefined {
-  const target = baseTargetOf(reportTarget);
+  const target = TARGET_VARIANTS.get(reportTarget) ?? reportTarget;
 
   return SERVER_TARGETS.includes(target) ? target : undefined;
 }

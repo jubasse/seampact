@@ -15,10 +15,10 @@ describe("the Node consumer of the registry proof", () => {
     };
 
     expect(
-      withPublishedPackages(manifest, ["@seampact/cli", "@seampact/http-suite"], "1.0.0"),
+      withPublishedPackages(manifest, ["@seampact/cli", "@seampact/codegen-ts"], "1.0.0"),
     ).toEqual({
       name: "test-seampact-consumer",
-      dependencies: { zod: "4.6.7", "@seampact/cli": "1.0.0", "@seampact/http-suite": "1.0.0" },
+      dependencies: { zod: "4.6.7", "@seampact/cli": "1.0.0", "@seampact/codegen-ts": "1.0.0" },
     });
   });
 
@@ -46,7 +46,7 @@ describe("the installed versions of the Node consumer", () => {
           },
           zod: { version: "4.6.7" },
         },
-        devDependencies: { "@seampact/http-suite": { version: "1.0.0" } },
+        devDependencies: { "@seampact/codegen-ts": { version: "1.0.0" } },
         optionalDependencies: { "@seampact/spec": {} },
       },
     ];
@@ -57,7 +57,7 @@ describe("the installed versions of the Node consumer", () => {
     ]);
     expect(seampactPackagesOffVersion(listing, "1.0.1")).toEqual([
       "@seampact/cli@1.0.0",
-      "@seampact/http-suite@1.0.0",
+      "@seampact/codegen-ts@1.0.0",
       "@seampact/spec@undefined",
     ]);
   });

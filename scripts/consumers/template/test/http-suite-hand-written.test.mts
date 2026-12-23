@@ -1,15 +1,13 @@
-// Runs the hand-written profile of the shared HTTP suite (CHK-098): the hooks are the template's scripted doubles,
-// and no adapter or authorization library is installed, which the manifest check below holds.
+// The server suite's hand-written profile (CHK-098) runs on the template's scripted doubles, which this check
+// holds: the consumer installs no adapter and no authorization library.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "vitest";
-import { CONSUMER_ROOT, describeHttpProfile, SUITE_TARGET } from "./suite-run.mjs";
+import { CONSUMER_ROOT, SUITE_TARGET } from "./suite-run.mjs";
 
 // The adapters of ADR 0009, by the end of their package name, and the authorization libraries they wrap.
 const ADAPTER_IDS = ["nestjs-casl", "laravel-spatie"];
 const AUTHORIZATION_PACKAGES = [/^@casl\//, /casbin/, /^accesscontrol$/];
-
-describeHttpProfile("hand-written");
 
 // An adapter's own consumer installs its adapter, so the check holds for every other consumer.
 test.skipIf(ADAPTER_IDS.includes(SUITE_TARGET))(

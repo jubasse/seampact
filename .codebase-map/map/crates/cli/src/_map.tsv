@@ -307,7 +307,7 @@ sym	crates/cli/src/run_cli.rs	run_test_client	function	private	2
 sym	crates/cli/src/run_cli.rs	run_test_server	function	private	2	
 sym	crates/cli/src/run_cli.rs	split_at_driver_separator	function	private		The arguments before `--`, and the command after it when the line has one.
 sym	crates/cli/src/run_cli.rs	test_server_options	function	private	2	The run `test server` asks for, or the usage message refusing its options.
-sym	crates/cli/src/run_cli.rs	text_option	function	private	26	
+sym	crates/cli/src/run_cli.rs	text_option	function	private	27	
 sym	crates/cli/src/run_cli.rs	usage_error	function	pub(crate)	25	Prints a `cli.usage` problem and the usage text, and answers the usage exit code.
 sym	crates/cli/src/run_cli.rs	usage_text	function	private	3	
 file	crates/cli/src/stop.rs	What stops a read of the CLI: problems the user fixes, or a failure of the run.
@@ -335,12 +335,13 @@ sym	crates/cli/src/test_server_command.rs	TestServerOptions	struct	pub(crate)		W
 sym	crates/cli/src/test_server_command.rs	app_command	function	private	2	
 sym	crates/cli/src/test_server_command.rs	app_problem	function	private	3	The problem of an app that cannot be started; any other error stops the command.
 sym	crates/cli/src/test_server_command.rs	cases_of	function	private	2	
+sym	crates/cli/src/test_server_command.rs	consumer_expectations	function	private	2	The facts of the `--expectations` file, none without one, or the problem refusing it.
 sym	crates/cli/src/test_server_command.rs	contract_config	function	private	2	The contract of `--contract` compiles as the one `path` source of a config in the working directory would, so its packs resolve and its d...
 sym	crates/cli/src/test_server_command.rs	harness_error	function	private	5	
 sym	crates/cli/src/test_server_command.rs	prepared_run	function	private	2	
 sym	crates/cli/src/test_server_command.rs	print_cases	function	private	2	Prints each failure, the refused cases and the count of each outcome.
 sym	crates/cli/src/test_server_command.rs	publish_report	function	private	3	Writes and prints the report of a profile, and answers its exit code.
-sym	crates/cli/src/test_server_command.rs	refusals_of	function	private	4	The cases this run cannot send, by id: those reaching an api the server does not serve, and those of a variant app when the run has no co...
+sym	crates/cli/src/test_server_command.rs	refusals_of	function	private	6	The cases this run cannot send, by id: those reaching an api the server does not serve, and those of a variant app when the run has no co...
 sym	crates/cli/src/test_server_command.rs	run_boot_profile	function	private	2	
 sym	crates/cli/src/test_server_command.rs	run_http_profiles	function	private	2	
 sym	crates/cli/src/test_server_command.rs	run_prepared	function	private	2	

@@ -24,8 +24,7 @@ fn member<'json>(value: &'json JsonValue, name: &str) -> Option<&'json JsonValue
 
 /// The header and the requests of a shipped server case.
 fn shipped_case(id: &str) -> (CaseHeader, Vec<(String, Option<JsonObject>)>) {
-    let directory =
-        Utf8PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../packages/tools/http-suite/cases");
+    let directory = Utf8PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../test-server/cases");
     let body_members = ["script", "steps", "hookCalls", "boot"];
     let file = read_case_files(&directory, &body_members)
         .unwrap()

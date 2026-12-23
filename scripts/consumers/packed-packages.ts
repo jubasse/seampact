@@ -32,7 +32,6 @@ export const PACKED_PACKAGES: readonly string[] = [
   "packages/runtime/signed-webhooks",
   "packages/runtime/idempotency-memory",
   "packages/adapters/nestjs-casl",
-  "packages/tools/http-suite",
 ];
 
 // The adapters among them: a consumer lists one as a dependency only when the consumer is the adapter's own.

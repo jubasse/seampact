@@ -16,7 +16,9 @@ use seampact_json::JsonValue;
 use seampact_test_harness::{CaseOutcome, SuiteProfile};
 #[cfg(unix)]
 use seampact_test_server::{AppCommand, run_suite_with_variant_apps};
-use seampact_test_server::{ServerCase, ServerSuiteError, SuiteCredentials, SuiteRun, run_suite};
+use seampact_test_server::{
+    InputRulePointers, ServerCase, ServerSuiteError, SuiteCredentials, SuiteRun, run_suite,
+};
 
 /// What the server saw, one entry per request: `<METHOD> <path> <headers and body>`.
 type Seen = Arc<Mutex<Vec<String>>>;
@@ -158,6 +160,7 @@ fn run(
             target: "stub",
             profile: &SuiteProfile::Default,
             credentials: &SuiteCredentials::reference(),
+            input_rule_pointers: &InputRulePointers::default(),
             reader: None,
             refusals,
             request_timeout: Duration::from_secs(10),
@@ -273,6 +276,7 @@ fn run_with_variant_app(
             target: "stub",
             profile: &SuiteProfile::Default,
             credentials: &SuiteCredentials::reference(),
+            input_rule_pointers: &InputRulePointers::default(),
             reader: None,
             refusals: &refusals,
             request_timeout: Duration::from_secs(10),

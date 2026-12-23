@@ -96,12 +96,12 @@ doc	docs/adr/0008-convention-packs-and-extensions.md	###	First-party packs in 1.
 doc	docs/adr/0008-convention-packs-and-extensions.md	##	Consequences		
 doc	docs/adr/0008-convention-packs-and-extensions.md	##	Traceability		
 file	docs/adr/0009-modular-packaging-and-target-composition.md	Status: accepted.
-doc	docs/adr/0009-modular-packaging-and-target-composition.md	#	ADR 0009: Modular packaging and target composition		@seampact/cli bundle codegen-adonis codegen-angular codegen-class-validator codegen-core codegen-express codegen-fastify codegen-fetch codegen-hono codegen-nestjs codegen-react codegen-ts codegen-vue codegen-yup codegen-zod generate hooks http-suite idempotency-memory nestjs-casl pack-api-platform pack-crud-rights pack-hal pack-jsonapi pack-laravel pack-spring server-runtime signed-webhooks spec
+doc	docs/adr/0009-modular-packaging-and-target-composition.md	#	ADR 0009: Modular packaging and target composition		@seampact/cli bundle codegen-adonis codegen-angular codegen-class-validator codegen-core codegen-express codegen-fastify codegen-fetch codegen-hono codegen-nestjs codegen-react codegen-ts codegen-vue codegen-yup codegen-zod generate hooks idempotency-memory nestjs-casl pack-api-platform pack-crud-rights pack-hal pack-jsonapi pack-laravel pack-spring server-runtime signed-webhooks spec
 doc	docs/adr/0009-modular-packaging-and-target-composition.md	##	Context		codegen-nestjs
 doc	docs/adr/0009-modular-packaging-and-target-composition.md	##	Options		
-doc	docs/adr/0009-modular-packaging-and-target-composition.md	##	Decisions		@seampact/cli bundle codegen-adonis codegen-angular codegen-class-validator codegen-core codegen-express codegen-fastify codegen-fetch codegen-hono codegen-nestjs codegen-react codegen-ts codegen-vue codegen-yup codegen-zod generate hooks http-suite idempotency-memory nestjs-casl pack-api-platform pack-crud-rights pack-hal pack-jsonapi pack-laravel pack-spring server-runtime signed-webhooks spec
+doc	docs/adr/0009-modular-packaging-and-target-composition.md	##	Decisions		@seampact/cli bundle codegen-adonis codegen-angular codegen-class-validator codegen-core codegen-express codegen-fastify codegen-fetch codegen-hono codegen-nestjs codegen-react codegen-ts codegen-vue codegen-yup codegen-zod generate hooks idempotency-memory nestjs-casl pack-api-platform pack-crud-rights pack-hal pack-jsonapi pack-laravel pack-spring server-runtime signed-webhooks spec
 doc	docs/adr/0009-modular-packaging-and-target-composition.md	###	Package roles		
-doc	docs/adr/0009-modular-packaging-and-target-composition.md	###	Package list for 1.0		bundle codegen-adonis codegen-angular codegen-class-validator codegen-core codegen-express codegen-fastify codegen-fetch codegen-hono codegen-nestjs codegen-react codegen-ts codegen-vue codegen-yup codegen-zod generate hooks http-suite idempotency-memory nestjs-casl pack-api-platform pack-crud-rights pack-hal pack-jsonapi pack-laravel pack-spring server-runtime signed-webhooks spec
+doc	docs/adr/0009-modular-packaging-and-target-composition.md	###	Package list for 1.0		bundle codegen-adonis codegen-angular codegen-class-validator codegen-core codegen-express codegen-fastify codegen-fetch codegen-hono codegen-nestjs codegen-react codegen-ts codegen-vue codegen-yup codegen-zod generate hooks idempotency-memory nestjs-casl pack-api-platform pack-crud-rights pack-hal pack-jsonapi pack-laravel pack-spring server-runtime signed-webhooks spec
 doc	docs/adr/0009-modular-packaging-and-target-composition.md	###	Dependency rules		@seampact/cli codegen-core codegen-nestjs hooks spec
 doc	docs/adr/0009-modular-packaging-and-target-composition.md	###	Target resolution from the app config		generate hooks server-runtime
 doc	docs/adr/0009-modular-packaging-and-target-composition.md	###	The provider seam		codegen-adonis codegen-angular codegen-class-validator codegen-core codegen-express codegen-fastify codegen-fetch codegen-hono codegen-nestjs codegen-react codegen-ts codegen-vue codegen-yup codegen-zod generate
@@ -161,10 +161,10 @@ doc	docs/adr/0014-room-for-real-time-and-rpc.md	###	What is not reserved
 doc	docs/adr/0014-room-for-real-time-and-rpc.md	##	Consequences		
 doc	docs/adr/0014-room-for-real-time-and-rpc.md	##	Traceability		
 file	docs/adr/0015-codegen-determinism-and-conformance.md	Status: accepted.
-doc	docs/adr/0015-codegen-determinism-and-conformance.md	#	ADR 0015: Codegen determinism and the conformance suite		codegen-core codegen-nestjs generate http-suite nestjs-casl spec
+doc	docs/adr/0015-codegen-determinism-and-conformance.md	#	ADR 0015: Codegen determinism and the conformance suite		codegen-core codegen-nestjs generate nestjs-casl spec
 doc	docs/adr/0015-codegen-determinism-and-conformance.md	##	Context		
 doc	docs/adr/0015-codegen-determinism-and-conformance.md	##	Options		
-doc	docs/adr/0015-codegen-determinism-and-conformance.md	##	Decisions		codegen-core codegen-nestjs http-suite nestjs-casl spec
+doc	docs/adr/0015-codegen-determinism-and-conformance.md	##	Decisions		codegen-core codegen-nestjs nestjs-casl spec
 doc	docs/adr/0015-codegen-determinism-and-conformance.md	###	Generate is pure		
 doc	docs/adr/0015-codegen-determinism-and-conformance.md	###	Writing files		codegen-core spec
 doc	docs/adr/0015-codegen-determinism-and-conformance.md	###	The generated header		codegen-nestjs
@@ -172,7 +172,7 @@ doc	docs/adr/0015-codegen-determinism-and-conformance.md	###	Formatter pinning
 doc	docs/adr/0015-codegen-determinism-and-conformance.md	###	Golden tests		
 doc	docs/adr/0015-codegen-determinism-and-conformance.md	###	The determinism matrix		
 doc	docs/adr/0015-codegen-determinism-and-conformance.md	###	Runtime helpers		
-doc	docs/adr/0015-codegen-determinism-and-conformance.md	###	The shared black-box HTTP suite		http-suite
+doc	docs/adr/0015-codegen-determinism-and-conformance.md	###	The shared black-box HTTP suite		
 doc	docs/adr/0015-codegen-determinism-and-conformance.md	###	Suite profiles		nestjs-casl
 doc	docs/adr/0015-codegen-determinism-and-conformance.md	###	The validator agreement table		
 doc	docs/adr/0015-codegen-determinism-and-conformance.md	##	Consequences		generate
@@ -390,15 +390,15 @@ doc	docs/adr/0030-nextjs-target.md	##	Spike		server-runtime
 doc	docs/adr/0030-nextjs-target.md	##	Consequences		
 doc	docs/adr/0030-nextjs-target.md	##	Traceability		
 file	docs/adr/0031-rust-core.md	Status: accepted, delivered by the 2.0.0 port
-doc	docs/adr/0031-rust-core.md	#	ADR 0031: The 2.0.0 Rust core		@seampact/cli codegen-core codegen-zod format generate hooks http-suite ir seampact-compiler server-runtime spec
+doc	docs/adr/0031-rust-core.md	#	ADR 0031: The 2.0.0 Rust core		@seampact/cli codegen-core codegen-zod format generate hooks ir seampact-compiler server-runtime spec
 doc	docs/adr/0031-rust-core.md	##	Context		
-doc	docs/adr/0031-rust-core.md	##	Decision		@seampact/cli codegen-core codegen-zod format generate hooks http-suite ir seampact-compiler server-runtime spec
+doc	docs/adr/0031-rust-core.md	##	Decision		@seampact/cli codegen-core codegen-zod format generate hooks ir seampact-compiler server-runtime spec
 doc	docs/adr/0031-rust-core.md	###	What stays		hooks server-runtime
 doc	docs/adr/0031-rust-core.md	###	One binary, first-party generators inside		
 doc	docs/adr/0031-rust-core.md	###	Target ids		codegen-zod
 doc	docs/adr/0031-rust-core.md	###	External generators		
-doc	docs/adr/0031-rust-core.md	###	`seampact test`		http-suite
-doc	docs/adr/0031-rust-core.md	###	Packages per registry		@seampact/cli codegen-core http-suite ir seampact-compiler spec
+doc	docs/adr/0031-rust-core.md	###	`seampact test`		
+doc	docs/adr/0031-rust-core.md	###	Packages per registry		@seampact/cli codegen-core ir seampact-compiler spec
 doc	docs/adr/0031-rust-core.md	###	Launchers		
 doc	docs/adr/0031-rust-core.md	###	Platforms		
 doc	docs/adr/0031-rust-core.md	###	Bytes that change once		

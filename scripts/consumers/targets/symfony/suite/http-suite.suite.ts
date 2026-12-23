@@ -1,55 +1,36 @@
-// Runs the shared http suite's `default`, `hand-written`, `boot` and `pack:laravel` profiles against the assembled
-// Symfony consumer (ADR 0015 "Suite profiles") served by PHP's built-in server, and writes one report per profile.
-// The app directories and the report directory come from the environment: SEAMPACT_SYMFONY_APP,
-// SEAMPACT_SYMFONY_ALLOW_LISTED_APP, SEAMPACT_SYMFONY_ROUTE_CHECK_OFF_APP, SEAMPACT_SYMFONY_HOOK_CHECK_OFF_APP,
-// SEAMPACT_SYMFONY_PACK_APP and SEAMPACT_SYMFONY_REPORTS.
+// Runs `seampact test server` (the binary `SEAMPACT_BIN` names) with the `default`, `hand-written`, `pack:laravel` and
+// `boot` profiles against the assembled Symfony consumer (ADR 0015 "Suite profiles") served by PHP's built-in server,
+// one report per profile. The app directories and the report directory come from the environment:
+// SEAMPACT_SYMFONY_APP, SEAMPACT_SYMFONY_ALLOW_LISTED_APP, SEAMPACT_SYMFONY_ROUTE_CHECK_OFF_APP,
+// SEAMPACT_SYMFONY_HOOK_CHECK_OFF_APP, SEAMPACT_SYMFONY_PACK_APP and SEAMPACT_SYMFONY_REPORTS.
 import { randomUUID } from "node:crypto";
-import { mkdirSync, mkdtempSync, readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
-import {
-  loadSuiteCases,
-  refusalsOf,
-  reportFileOf,
-  runBootSuite,
-  runSuite,
-  type SuiteCase,
-  type SuiteCredentials,
-  type SuiteProfile,
-  type SuiteReport,
-  testEachCase,
-  writeSuiteReport,
-} from "../../../../../packages/tools/http-suite/src/index.ts";
-import { type ConsumerBootApp, runBootProfileOnApps } from "../../../boot-apps.ts";
-import { goldenPackProfile } from "../../../golden-pack-profile.ts";
+import { bootAppCommand, type ConsumerBootApp } from "../../../boot-apps.ts";
+import { goldenPackSuite } from "../../../golden-pack-profile.ts";
+import { describeSuiteOnApp } from "../../../served-app-suite.ts";
+import { describeServerSuite } from "../../../template/test/server-suite.mts";
 import { SYMFONY_SUITE_REFUSALS } from "./suite-refusals.ts";
 import { type RunningApp, startSymfonyApp } from "./symfony-app.ts";
 
 const TARGET = "symfony";
 const SUITE_TIMEOUT_MS = 600_000;
-const BOOT_TIMEOUT_MS = 120_000;
-const TARGET_PROFILES: readonly SuiteProfile[] = [
-  "default",
-  "hand-written",
-  "boot",
-  "pack:laravel",
-];
 
-const app = requiredEnvironment("SEAMPACT_SYMFONY_APP");
+const app = requiredPath("SEAMPACT_SYMFONY_APP");
 const bootAppDirectoryOf: Readonly<Record<ConsumerBootApp, string>> = {
   main: app,
-  "allow-listed": requiredEnvironment("SEAMPACT_SYMFONY_ALLOW_LISTED_APP"),
-  "route-check-off": requiredEnvironment("SEAMPACT_SYMFONY_ROUTE_CHECK_OFF_APP"),
-  "hook-check-off": requiredEnvironment("SEAMPACT_SYMFONY_HOOK_CHECK_OFF_APP"),
+  "allow-listed": requiredPath("SEAMPACT_SYMFONY_ALLOW_LISTED_APP"),
+  "route-check-off": requiredPath("SEAMPACT_SYMFONY_ROUTE_CHECK_OFF_APP"),
+  "hook-check-off": requiredPath("SEAMPACT_SYMFONY_HOOK_CHECK_OFF_APP"),
 };
-const packApp = requiredEnvironment("SEAMPACT_SYMFONY_PACK_APP");
-const reportDirectory = requiredEnvironment("SEAMPACT_SYMFONY_REPORTS");
+const packApp = requiredPath("SEAMPACT_SYMFONY_PACK_APP");
+const reportDirectory = requiredPath("SEAMPACT_SYMFONY_REPORTS");
 const credentials = readCredentials();
 
-mkdirSync(reportDirectory, { recursive: true });
-
-function requiredEnvironment(name: string): string {
+// Absolute, since the command and its apps run in the app directories.
+function requiredPath(name: string): string {
   const value = process.env[name];
 
   if (value === undefined || value === "") {
@@ -58,89 +39,19 @@ function requiredEnvironment(name: string): string {
     );
   }
 
-  return value;
+  return resolve(value);
 }
 
-function readCredentials(): SuiteCredentials {
-  const shared = JSON.parse(
+// The user token of the credentials file the consumer's app reads.
+function readCredentials(): { readonly userToken: string } {
+  return JSON.parse(
     readFileSync(join(import.meta.dirname, "../../spring-boot/credentials.json"), "utf8"),
   );
-
-  return {
-    userToken: shared.userToken,
-    throttledUserToken: shared.throttledUserToken,
-    serviceJwt: shared.serviceJwt,
-    stripeSecret: shared.stripeSecret,
-    throttleRetryAfterMs: shared.throttleRetryAfterMs,
-    foreignServiceJwt: shared.foreignServiceJwt,
-    deviceToken: shared.deviceToken,
-  };
 }
 
-function describeHttpProfile(profile: SuiteProfile): void {
-  describe(`http suite, ${profile} profile`, () => {
-    const cases = loadSuiteCases(profile);
-    let running: RunningApp | undefined;
-    let report: SuiteReport | undefined;
-
-    beforeAll(async () => {
-      running = await startSymfonyApp(app);
-      report = await runSuite({
-        baseUrl: running.baseUrl,
-        target: TARGET,
-        profile,
-        credentials,
-        cases,
-        refusals: refusalsOf(cases, SYMFONY_SUITE_REFUSALS),
-      });
-      writeSuiteReport(report, reportFileOf(reportDirectory, profile));
-    }, SUITE_TIMEOUT_MS);
-
-    afterAll(async () => {
-      await running?.close();
-    });
-
-    testEachCase(cases, () => report, SYMFONY_SUITE_REFUSALS, test);
-  });
-}
-
-// A boot is `cache:warmup` into a cache directory of its own, which builds the container (the boot check's compiler
+// A boot is `cache:warmup` in a cache directory of its own, which compiles the container (the bundles' missing-hook
 // pass), loads the routes (its route check) and runs the hook check's warmer, as a deploy's warm-up does.
 const bootCacheRoot = mkdtempSync(join(tmpdir(), "seampact-symfony-boot-"));
-let bootRuns = 0;
-
-function bootRun(
-  cases: readonly SuiteCase[],
-  appDirectory: string,
-  refusals: Readonly<Record<string, string>>,
-) {
-  bootRuns += 1;
-
-  return runBootSuite({
-    target: TARGET,
-    cases,
-    refusals,
-    command: "sh",
-    args: [
-      "-c",
-      'SEAMPACT_SUITE_CACHE_DIR="$1/$$" php bin/console cache:warmup && echo "seampact-suite: started"',
-      "sh",
-      join(bootCacheRoot, `${bootRuns}`),
-    ],
-    cwd: appDirectory,
-    bootTimeoutMs: BOOT_TIMEOUT_MS,
-  });
-}
-
-// A variant built from another app config boots that config's app (`boot-apps.ts`); the other cases boot the first.
-function runBootProfile(cases: readonly SuiteCase[]): Promise<SuiteReport> {
-  return runBootProfileOnApps(
-    TARGET,
-    cases,
-    SYMFONY_SUITE_REFUSALS,
-    (bootApp, appCases, refusals) => bootRun(appCases, bootAppDirectoryOf[bootApp], refusals),
-  );
-}
 
 const GENERAL_CHANNEL = "/v1/channels/10000000-0000-4000-8000-000000000001";
 const TASK_PATH = `${GENERAL_CHANNEL}/tasks/20000000-0000-4000-8000-000000000001`;
@@ -527,57 +438,36 @@ describeServed(
   },
 );
 
-describeHttpProfile("default");
-describeHttpProfile("hand-written");
+const consumerSuite = {
+  target: TARGET,
+  expectations: { refusals: SYMFONY_SUITE_REFUSALS },
+  reportDirectory,
+};
+
+await describeSuiteOnApp(
+  () => startSymfonyApp(app),
+  (baseUrl) => ({
+    ...consumerSuite,
+    profiles: ["default", "hand-written"],
+    directory: app,
+    server: { baseUrl },
+  }),
+);
 
 // The pack-laravel app serves the reference contract with `@seampact/pack-laravel` applied; its profile reads the
 // default cases through the pack's format and paging style, then runs the pack's own cases.
-describe("http suite, pack:laravel profile", () => {
-  const pack = goldenPackProfile("pack-laravel");
-  const refusals = {
-    ...pack.refusals,
-    ...refusalsOf(pack.cases, SYMFONY_SUITE_REFUSALS),
-  };
-  let running: RunningApp | undefined;
-  let report: SuiteReport | undefined;
+await describeSuiteOnApp(
+  () => startSymfonyApp(packApp),
+  (baseUrl) => ({ ...consumerSuite, directory: packApp, ...goldenPackSuite("laravel", baseUrl) }),
+);
 
-  beforeAll(async () => {
-    running = await startSymfonyApp(packApp);
-    report = await runSuite({
-      baseUrl: running.baseUrl,
-      target: TARGET,
-      profile: pack.profile,
-      credentials,
-      cases: pack.cases,
-      reader: pack.reader,
-      refusals,
-    });
-    writeSuiteReport(report, reportFileOf(reportDirectory, pack.profile));
-  }, SUITE_TIMEOUT_MS);
-
-  afterAll(async () => {
-    await running?.close();
-  });
-
-  testEachCase(pack.cases, () => report, refusals, test);
-});
-
-describe("http suite, boot profile", () => {
-  const cases = loadSuiteCases("boot");
-  let report: SuiteReport | undefined;
-
-  beforeAll(async () => {
-    report = await runBootProfile(cases);
-    writeSuiteReport(report, reportFileOf(reportDirectory, "boot"));
-  }, SUITE_TIMEOUT_MS);
-
-  testEachCase(cases, () => report, SYMFONY_SUITE_REFUSALS, test);
-});
-
-test("every refusal names a case of a profile the target runs", () => {
-  const caseIds = new Set(
-    TARGET_PROFILES.flatMap((profile) => loadSuiteCases(profile).map((suiteCase) => suiteCase.id)),
-  );
-
-  expect(Object.keys(SYMFONY_SUITE_REFUSALS).filter((id) => !caseIds.has(id))).toEqual([]);
+await describeServerSuite({
+  ...consumerSuite,
+  profiles: ["boot"],
+  directory: app,
+  appCommand: bootAppCommand(
+    bootAppDirectoryOf,
+    'cd "$app" && SEAMPACT_SUITE_CACHE_DIR="$1/$$" php bin/console cache:warmup && echo "seampact-suite: started"',
+    bootCacheRoot,
+  ),
 });

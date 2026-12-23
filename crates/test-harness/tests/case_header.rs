@@ -146,8 +146,7 @@ fn a_case_applies_to_its_targets_and_their_variants() {
 
 #[test]
 fn every_shipped_server_case_has_a_header() {
-    let directory =
-        Utf8PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../packages/tools/http-suite/cases");
+    let directory = Utf8PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../test-server/cases");
     let file_count = directory.read_dir_utf8().unwrap().count();
 
     let cases = read_case_files(&directory, &SERVER_BODY_MEMBERS).unwrap();

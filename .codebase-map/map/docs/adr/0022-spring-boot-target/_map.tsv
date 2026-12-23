@@ -34,6 +34,6 @@ doc	docs/adr/0022-spring-boot-target/16-what-the-generated-code-depends.md	###	W
 file	docs/adr/0022-spring-boot-target/17-refused-by-name-or-waiting.md	generate refuses by name, with its code and fix, every input the delivered PRs do not serve ([A47](../../decisions.md#a47)), each with th...
 doc	docs/adr/0022-spring-boot-target/17-refused-by-name-or-waiting.md	###	Refused by name or waiting		generate
 file	docs/adr/0022-spring-boot-target/18-the-consumer-and-the-proof.md	The sample app lives in scripts/consumers/targets/spring-boot/.
-doc	docs/adr/0022-spring-boot-target/18-the-consumer-and-the-proof.md	###	The consumer and the proof		http-suite pack-spring
+doc	docs/adr/0022-spring-boot-target/18-the-consumer-and-the-proof.md	###	The consumer and the proof		pack-spring
 file	docs/adr/0022-spring-boot-target/19-delivery.md	
 doc	docs/adr/0022-spring-boot-target/19-delivery.md	###	Delivery		

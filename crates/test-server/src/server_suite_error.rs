@@ -1,5 +1,7 @@
 //! The error of the server suite.
 
+use camino::Utf8PathBuf;
+use seampact_json::JsonReadError;
 use seampact_test_harness::{HarnessError, SuiteProfile};
 
 use crate::request_signature::STRIPE_V1_SCHEME;
@@ -44,6 +46,14 @@ pub enum ServerSuiteError {
     UnknownRefusals {
         /// The case ids.
         ids: Vec<String>,
+    },
+    /// An `--expectations` file holding another member or another kind of value.
+    #[error("{path}: {source}")]
+    ExpectationsRefused {
+        /// The file.
+        path: Utf8PathBuf,
+        /// What it holds, and where.
+        source: JsonReadError,
     },
     /// A command that starts no app.
     #[error("the app command '{program}' cannot run: {source}")]
