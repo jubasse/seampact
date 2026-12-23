@@ -1543,14 +1543,14 @@ dependencies = [
 
 [package.optional-dependencies]
 generate = [
-    { name = "seampact-codegen", extra = ["generate"] },
+    { name = "seampact-compiler" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "django", specifier = ">=5.2" },
     { name = "seampact-codegen", editable = "codegen" },
-    { name = "seampact-codegen", extras = ["generate"], marker = "extra == 'generate'", editable = "codegen" },
+    { name = "seampact-compiler", marker = "extra == 'generate'", editable = "compiler" },
 ]
 provides-extras = ["generate"]
 

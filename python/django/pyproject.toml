@@ -31,8 +31,8 @@ Source = "https://github.com/jubasse/seampact"
 Issues = "https://github.com/jubasse/seampact/issues"
 
 [project.optional-dependencies]
-# What the emitters need; a production install of an app leaves it out.
-generate = ["seampact-codegen[generate]==1.1.0"]
+# The `seampact` command and the binary that generates the code; a production install of an app leaves it out.
+generate = ["seampact-compiler==1.1.0"]
 
 # PEP 420: `seampact` is a namespace shared by every seampact distribution, so it has no `__init__.py`.
 [tool.hatch.build.targets.wheel]
@@ -43,3 +43,4 @@ include = ["src/seampact", "LICENSE"]
 
 [tool.uv.sources]
 seampact-codegen = { workspace = true }
+seampact-compiler = { workspace = true }
