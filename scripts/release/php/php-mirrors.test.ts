@@ -165,6 +165,24 @@ describe("the mirror commits", () => {
     expect(git(root, ["show", `${ir?.split}:resources/binaries.json`])).toBe(EMPTY_PINS.trim());
   });
 
+  it("writes the release pins into seampact/compiler too, whose launcher starts no binary without them", () => {
+    const root = monorepo("seampact/ir", {
+      "php/ir/resources/binaries.json": EMPTY_PINS,
+      "php/compiler/composer.json": JSON.stringify({ name: "seampact/compiler" }),
+      "php/compiler/resources/binaries.json": EMPTY_PINS,
+    });
+    const compiler = releaseCommits(root).manifest.find(
+      (entry) => entry.package === "seampact/compiler",
+    );
+
+    expect(git(root, ["show", `${compiler?.release}:resources/binaries.json`])).toBe(
+      RELEASE_PINS.trim(),
+    );
+    expect(git(root, ["show", `${compiler?.split}:resources/binaries.json`])).toBe(
+      EMPTY_PINS.trim(),
+    );
+  });
+
   it("makes the same pin commit on a rerun of the same source commit", () => {
     const root = monorepo();
 

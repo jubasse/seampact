@@ -10,7 +10,7 @@ sym	scripts/release/php/mirror-commits.ts	MIRROR_REF_NAMESPACE	constant	private
 sym	scripts/release/php/mirror-commits.ts	MirrorCommitsInput	interface	export		
 sym	scripts/release/php/mirror-commits.ts	MirrorManifestEntry	interface	export		
 sym	scripts/release/php/mirror-commits.ts	PACKAGE_NAME	constant	private		
-sym	scripts/release/php/mirror-commits.ts	PINNED_PACKAGE	constant	private		
+sym	scripts/release/php/mirror-commits.ts	PINNED_PACKAGES	constant	private		
 sym	scripts/release/php/mirror-commits.ts	PINS_PATH	constant	private		
 sym	scripts/release/php/mirror-commits.ts	RELEASE_AUTHOR_EMAIL	constant	private		
 sym	scripts/release/php/mirror-commits.ts	RELEASE_AUTHOR_NAME	constant	private		
@@ -26,7 +26,7 @@ sym	scripts/release/php/mirror-commits.ts	parsedMirrorManifest	function	export
 sym	scripts/release/php/mirror-commits.ts	parsedSplits	function	private	2	
 sym	scripts/release/php/mirror-commits.ts	phpPackageNames	function	export		The PHP packages of the repository, as scripts/php-split.sh splits them: every `php/<name>` with a composer.json.
 sym	scripts/release/php/mirror-commits.ts	pinsInSplit	function	private	2	
-sym	scripts/release/php/mirror-commits.ts	releaseCommit	function	private	2	The split's tree with the repository's LICENSE added, and for seampact/ir the release pins in place of the empty ones, committed on the s...
+sym	scripts/release/php/mirror-commits.ts	releaseCommit	function	private	2	The split's tree with the repository's LICENSE added, and for a pinned package the release pins in place of the empty ones, committed on ...
 sym	scripts/release/php/mirror-commits.ts	sourceLicenseBlob	function	private	2	The repository's LICENSE at the source commit: every mirror ships it, though no php/<name> holds a copy.
 sym	scripts/release/php/mirror-commits.ts	splitPackageName	function	private	2	
 file	scripts/release/php/push-mirrors.ts	The idempotent push of the PHP mirrors: exactly the commits of split-php's manifest, read from their bundles and checked against it, then...

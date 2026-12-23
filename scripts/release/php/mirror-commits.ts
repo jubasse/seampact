@@ -1,6 +1,6 @@
 // The commits the release pushes to the PHP mirrors, from the splits of scripts/php-split.sh: each mirror's `main`
 // is its split, and its tag `v<version>` is one release commit on the split that adds the repository's LICENSE (no
-// php/<name> holds a copy) and, for seampact/ir, writes the release's `resources/binaries.json`. The commit sits on
+// php/<name> holds a copy) and, for seampact/compiler and seampact/ir, writes the release's `resources/binaries.json`. The commit sits on
 // the tag only, so the next split still extends `main`. It takes the source commit's date and a fixed author, so a
 // rerun on the same commit makes the same one. Each mirror's commits go into `<out>/<mirror>.bundle`,
 // and the manifest lists the split, release commit and tree of each: the publish job pushes exactly these.
@@ -23,7 +23,7 @@ import { parsedArguments, ROOT_OPTION, repositoryRoot, runReleaseCommand } from 
 import { ReleaseError, releaseVersion } from "../release-version.ts";
 
 const VENDOR = "seampact";
-const PINNED_PACKAGE = "ir";
+const PINNED_PACKAGES: readonly string[] = ["compiler", "ir"];
 const PINS_PATH = "resources/binaries.json";
 
 export const LICENSE_PATH = "LICENSE";
@@ -137,14 +137,14 @@ function splitPackageName(root: string, split: string, name: string): string {
   return expected;
 }
 
-// The split's tree with the repository's LICENSE added, and for seampact/ir the release pins in place of the empty
-// ones, committed on the split.
+// The split's tree with the repository's LICENSE added, and for a pinned package the release pins in place of the
+// empty ones, committed on the split.
 function releaseCommit(input: MirrorCommitsInput, name: string, split: string): string {
   const composerName = `${VENDOR}/${name}`;
   const licenseBlob = sourceLicenseBlob(input);
-  const pinned = name === PINNED_PACKAGE;
+  const pinned = PINNED_PACKAGES.includes(name);
 
-  if (pinned) pinsInSplit(input, split);
+  if (pinned) pinsInSplit(input, name, split);
 
   const index = mkdtempSync(join(tmpdir(), "mirror-index-"));
 
@@ -206,12 +206,12 @@ function sourceLicenseBlob(input: MirrorCommitsInput): string {
   }
 }
 
-function pinsInSplit(input: MirrorCommitsInput, split: string): void {
+function pinsInSplit(input: MirrorCommitsInput, name: string, split: string): void {
   try {
     git(input.root, ["cat-file", "-e", `${split}:${PINS_PATH}`]);
   } catch {
     throw new ReleaseError(
-      `the split of ${VENDOR}/${PINNED_PACKAGE} has no ${PINS_PATH}: php/${PINNED_PACKAGE} must hold the empty pins the release replaces`,
+      `the split of ${VENDOR}/${name} has no ${PINS_PATH}: php/${name} must hold the empty pins the release replaces`,
     );
   }
 }

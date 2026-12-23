@@ -1588,17 +1588,15 @@ dependencies = [
 
 [package.optional-dependencies]
 generate = [
-    { name = "seampact-codegen", extra = ["generate"] },
-    { name = "seampact-ir" },
+    { name = "seampact-compiler" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "fastapi", specifier = ">=0.162" },
-    { name = "seampact-codegen", extras = ["generate"], marker = "extra == 'generate'", editable = "codegen" },
     { name = "seampact-codegen", extras = ["pydantic"], editable = "codegen" },
+    { name = "seampact-compiler", marker = "extra == 'generate'", editable = "compiler" },
     { name = "seampact-hooks", editable = "hooks" },
-    { name = "seampact-ir", marker = "extra == 'generate'", editable = "ir" },
 ]
 provides-extras = ["generate"]
 
