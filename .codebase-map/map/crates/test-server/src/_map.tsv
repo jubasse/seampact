@@ -76,6 +76,18 @@ sym	crates/test-server/src/case_step.rs	ScriptStep	struct	pub	2	Another script, 
 sym	crates/test-server/src/case_step.rs	ScriptStep.read	method	private	9	
 sym	crates/test-server/src/case_step.rs	StepTiming	enum	pub	2	When the response of a step is checked.
 sym	crates/test-server/src/case_step.rs	read_title	function	private	3	
+file	crates/test-server/src/consumer_expectations.rs	A consumer's own facts about its run, read from the `--expectations` file.
+sym	crates/test-server/src/consumer_expectations.rs	CROSS_MEMBER	constant	private		
+sym	crates/test-server/src/consumer_expectations.rs	ConsumerExpectations	struct	pub		The cases a consumer refuses and where its input rules point.
+sym	crates/test-server/src/consumer_expectations.rs	ConsumerExpectations.check_refusals	method	pub		Refuses a refusal naming no case of `profiles`, nor of the profiles every server target runs.
+sym	crates/test-server/src/consumer_expectations.rs	ConsumerExpectations.from_json	method	private	2	
+sym	crates/test-server/src/consumer_expectations.rs	ConsumerExpectations.read	method	pub	3	Reads `file`: a JSON object with optional `refusals` (case id to reason) and `inputRulePointers` (`crossMember` and `unnamed`).
+sym	crates/test-server/src/consumer_expectations.rs	ConsumerExpectations.refusals_of	method	pub		The refusals of the cases a run holds.
+sym	crates/test-server/src/consumer_expectations.rs	INPUT_RULE_POINTERS	constant	private		
+sym	crates/test-server/src/consumer_expectations.rs	REFUSALS	constant	private		
+sym	crates/test-server/src/consumer_expectations.rs	TARGET_PROFILES	constant	private		The profiles every server target runs, so one file serves each command line of a consumer.
+sym	crates/test-server/src/consumer_expectations.rs	UNNAMED	constant	private		
+sym	crates/test-server/src/consumer_expectations.rs	pointers_from_json	function	private	2	
 file	crates/test-server/src/contract_path_reader.rs	A pack's reader, applied only to the paths the contracts answer.
 sym	crates/test-server/src/contract_path_reader.rs	ContractPathReader	struct	pub		A pack's [`FormatReader`] over the paths under a surface prefix of the contracts.
 sym	crates/test-server/src/contract_path_reader.rs	ContractPathReader.error_media	method	pub		The media type of the format's error responses.
@@ -103,6 +115,9 @@ sym	crates/test-server/src/http_target.rs	HttpTarget.new	method	pub(crate)
 sym	crates/test-server/src/http_target.rs	HttpTarget.send	method	pub(crate)	2	
 sym	crates/test-server/src/http_target.rs	HttpTarget.url_of	method	private		The URL of `target`, normalised as `fetch` does: what is not encoded yet is encoded, dot segments are resolved.
 sym	crates/test-server/src/http_target.rs	OutgoingRequest	struct	pub(crate)		A request ready to send.
+file	crates/test-server/src/input_rule_pointers.rs	Where the `input-rules` case's app rules point, which depends on the consumer's rule library.
+sym	crates/test-server/src/input_rule_pointers.rs	InputRulePointers	struct	pub		Where the cross-member and unnamed rules point; the body root by default.
+sym	crates/test-server/src/input_rule_pointers.rs	InputRulePointers.variables	method	pub(crate)	2	The variables the case's placeholders answer.
 file	crates/test-server/src/lib.rs	What `seampact test server` runs: the server conformance cases, sent to a running server or proved by starting the app.
 sym	crates/test-server/src/lib.rs	app_process	module	private		
 sym	crates/test-server/src/lib.rs	boot_expectation	module	private		
@@ -110,10 +125,12 @@ sym	crates/test-server/src/lib.rs	boot_runner	module	private
 sym	crates/test-server/src/lib.rs	capture	module	private		
 sym	crates/test-server/src/lib.rs	case_run	module	private		
 sym	crates/test-server/src/lib.rs	case_step	module	private		
+sym	crates/test-server/src/lib.rs	consumer_expectations	module	private		
 sym	crates/test-server/src/lib.rs	contract_path_reader	module	private		
 sym	crates/test-server/src/lib.rs	control_routes	module	private		
 sym	crates/test-server/src/lib.rs	hmac_sha256	module	private		
 sym	crates/test-server/src/lib.rs	http_target	module	private		
+sym	crates/test-server/src/lib.rs	input_rule_pointers	module	private		
 sym	crates/test-server/src/lib.rs	log_lines_check	module	private		
 sym	crates/test-server/src/lib.rs	member_checks	module	private		
 sym	crates/test-server/src/lib.rs	outgoing_request	module	private		

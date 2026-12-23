@@ -9,6 +9,7 @@ use seampact_test_harness::{CaseResult, Placeholders, SuiteProfile, SuiteReport}
 use crate::case_run::CaseRun;
 use crate::contract_path_reader::ContractPathReader;
 use crate::http_target::HttpTarget;
+use crate::input_rule_pointers::InputRulePointers;
 use crate::server_case::{CaseBody, ServerCase};
 use crate::server_suite_error::ServerSuiteError;
 use crate::suite_credentials::SuiteCredentials;
@@ -27,6 +28,8 @@ pub struct SuiteRun<'run> {
     pub profile: &'run SuiteProfile,
     /// The credentials the sample app's hooks honour.
     pub credentials: &'run SuiteCredentials,
+    /// Where the `input-rules` case's app rules point.
+    pub input_rule_pointers: &'run InputRulePointers,
     /// A pack profile's reader, which the `default` cases read their responses through.
     pub reader: Option<&'run ContractPathReader<'run>>,
     /// Cases the sample app does not run, by case id, with the reason the report names.
@@ -48,7 +51,10 @@ pub fn run_suite(
     check_run(run, cases)?;
 
     let target = HttpTarget::new(run.base_url, run.request_timeout);
-    let variables = run.credentials.variables();
+    let mut variables = run.credentials.variables();
+    variables.extend(run.input_rule_pointers.variables());
+
+    let variables = variables;
     let results = cases
         .iter()
         .map(|case| {
@@ -130,11 +136,14 @@ pub(crate) fn check_case_profiles(
     Ok(())
 }
 
-pub(crate) fn check_refused_cases(
+pub(crate) fn check_refused_cases<'case>(
     refusals: &BTreeMap<String, String>,
-    cases: &[ServerCase],
+    cases: impl IntoIterator<Item = &'case ServerCase>,
 ) -> Result<(), ServerSuiteError> {
-    let ids: BTreeSet<&str> = cases.iter().map(|case| case.header.id.as_str()).collect();
+    let ids: BTreeSet<&str> = cases
+        .into_iter()
+        .map(|case| case.header.id.as_str())
+        .collect();
     let unknown: Vec<String> = refusals
         .keys()
         .filter(|id| !ids.contains(id.as_str()))

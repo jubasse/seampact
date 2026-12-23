@@ -15,9 +15,9 @@ use seampact_ir::ContractIr;
 use seampact_json::JsonValue;
 use seampact_test_harness::{CaseOutcome, HarnessError, SuiteProfile, SuiteReport};
 use seampact_test_server::{
-    AppCommand, BOOT_VARIANT_VARIABLE, BootRun, ContractPathReader, DEFAULT_APP_TIMEOUT,
-    DEFAULT_REQUEST_TIMEOUT, PackSuite, SERVING_LINE_PREFIX, ServerCase, ServerSuiteError,
-    SuiteCredentials, SuiteRun, report_file_of, run_boot_suite, run_suite,
+    AppCommand, BOOT_VARIANT_VARIABLE, BootRun, ConsumerExpectations, ContractPathReader,
+    DEFAULT_APP_TIMEOUT, DEFAULT_REQUEST_TIMEOUT, PackSuite, SERVING_LINE_PREFIX, ServerCase,
+    ServerSuiteError, SuiteCredentials, SuiteRun, report_file_of, run_boot_suite, run_suite,
     run_suite_with_variant_apps, shipped_cases, variant_app_of,
 };
 
@@ -75,6 +75,8 @@ pub(crate) struct TestServerOptions {
     pub(crate) report_directory: Option<Utf8PathBuf>,
     /// Given exactly when a profile is a pack's.
     pub(crate) pack_contract: Option<PackContract>,
+    /// The file of the consumer's refusals and input rule pointers.
+    pub(crate) expectations: Option<Utf8PathBuf>,
 }
 
 /// One profile ready to send: its cases, the ones it refuses and how it reads the answers.
@@ -97,9 +99,13 @@ pub(crate) fn test_server_command(
     io: &mut dyn CliIo,
 ) -> Result<i32, CliError> {
     let cases = shipped_cases().map_err(harness_error)?;
+    let expectations = match consumer_expectations(options, &cases) {
+        Ok(expectations) => expectations,
+        Err(problem) => return Ok(refuse(io, &[*problem])),
+    };
 
     match &options.server_run {
-        ServerRun::Boot(app) => run_boot_profile(options, app, &cases, io),
+        ServerRun::Boot(app) => run_boot_profile(options, app, &cases, &expectations, io),
         ServerRun::Http {
             base_url,
             profiles,
@@ -110,9 +116,37 @@ pub(crate) fn test_server_command(
                 variant_app: variant_app.as_ref(),
             };
 
-            run_http_profiles(options, &server, profiles, &cases, io)
+            run_http_profiles(options, &server, profiles, &cases, &expectations, io)
         }
     }
+}
+
+/// The facts of the `--expectations` file, none without one, or the problem refusing it.
+fn consumer_expectations(
+    options: &TestServerOptions,
+    cases: &[ServerCase],
+) -> Result<ConsumerExpectations, Box<CliProblem>> {
+    let Some(file) = &options.expectations else {
+        return Ok(ConsumerExpectations::default());
+    };
+    let profiles = match &options.server_run {
+        ServerRun::Boot(_) => &[SuiteProfile::Boot],
+        ServerRun::Http { profiles, .. } => profiles.as_slice(),
+    };
+
+    ConsumerExpectations::read(file)
+        .and_then(|expectations| {
+            expectations.check_refusals(cases, profiles)?;
+
+            Ok(expectations)
+        })
+        .map_err(|error| {
+            Box::new(unlocated_problem(
+                "test.expectations",
+                format!("The `--expectations` file cannot be used: {error}."),
+                "Give a JSON object with `refusals` (case id to reason) and `inputRulePointers` (`crossMember` and `unnamed`), both optional, naming only shipped cases of the run's profiles.",
+            ))
+        })
 }
 
 /// The running server of the HTTP profiles, and the command for its variant apps.
@@ -125,10 +159,12 @@ fn run_boot_profile(
     options: &TestServerOptions,
     app: &AppCommandLine,
     cases: &[ServerCase],
+    expectations: &ConsumerExpectations,
     io: &mut dyn CliIo,
 ) -> Result<i32, CliError> {
     let selected: Vec<ServerCase> = cases_of(cases, &SuiteProfile::Boot);
-    let refusals = refusals_of(options, &selected);
+    let mut refusals = refusals_of(options, &selected);
+    refusals.extend(expectations.refusals_of(&selected));
     let working_directory = io.cwd().to_owned();
     let run = BootRun {
         target: &options.target,
@@ -153,6 +189,7 @@ fn run_http_profiles(
     server: &HttpServer<'_>,
     profiles: &[SuiteProfile],
     cases: &[ServerCase],
+    expectations: &ConsumerExpectations,
     io: &mut dyn CliIo,
 ) -> Result<i32, CliError> {
     let served_irs = match &options.pack_contract {
@@ -168,7 +205,11 @@ fn run_http_profiles(
 
     for profile in profiles {
         match prepared_run(options, profile, cases, &served_irs)? {
-            Ok(run) => prepared.push(run),
+            Ok(mut run) => {
+                // The consumer's reason replaces the one the run computed.
+                run.refusals.extend(expectations.refusals_of(&run.cases));
+                prepared.push(run);
+            }
             Err(problem) => return Ok(refuse(io, &[*problem])),
         }
     }
@@ -177,7 +218,8 @@ fn run_http_profiles(
     let mut exit_code = EXIT_SUCCESS;
 
     for run in &prepared {
-        let profile_exit_code = match run_prepared(options, server, &working_directory, run) {
+        let outcome = run_prepared(options, server, &working_directory, expectations, run);
+        let profile_exit_code = match outcome {
             Ok(report) => publish_report(
                 options,
                 &run.profile,
@@ -385,6 +427,7 @@ fn run_prepared(
     options: &TestServerOptions,
     server: &HttpServer<'_>,
     working_directory: &Utf8Path,
+    expectations: &ConsumerExpectations,
     prepared: &PreparedRun<'_>,
 ) -> Result<SuiteReport, ServerSuiteError> {
     let credentials = SuiteCredentials::reference();
@@ -393,6 +436,7 @@ fn run_prepared(
         target: &options.target,
         profile: &prepared.profile,
         credentials: &credentials,
+        input_rule_pointers: &expectations.input_rule_pointers,
         reader: prepared.reader.as_ref(),
         refusals: &prepared.refusals,
         request_timeout: DEFAULT_REQUEST_TIMEOUT,
@@ -647,6 +691,34 @@ mod tests {
 
             assert_eq!(exit_code_of(&line), EXIT_USAGE, "options {extra:?}");
         }
+    }
+
+    #[test]
+    fn the_report_names_the_reason_of_the_expectations_file() {
+        let directory = tempfile::tempdir().unwrap();
+        let file = directory.path().join("expectations.json");
+        std::fs::write(&file, r#"{"refusals":{"input-rules":"not here"}}"#).unwrap();
+        let line = [
+            "test",
+            "server",
+            "--target",
+            "hono",
+            "--base-url",
+            "http://127.0.0.1:1",
+            "--profile",
+            "default",
+            "--expectations",
+            file.to_str().unwrap(),
+            "--report-dir",
+            directory.path().to_str().unwrap(),
+        ];
+
+        assert_eq!(exit_code_of(&line), EXIT_REFUSED);
+
+        let report =
+            std::fs::read_to_string(directory.path().join("http-suite-default.json")).unwrap();
+
+        assert!(report.contains(r#""reason": "not here""#), "{report}");
     }
 
     #[test]

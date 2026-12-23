@@ -94,10 +94,10 @@ src/control_routes.rs#hook_calls	packages/tools/http-suite/src/control-routes.ts
 src/control_routes.rs#log_lines	packages/tools/http-suite/src/control-routes.ts#readLogLines
 src/control_routes.rs#read_control_route	packages/tools/http-suite/src/control-routes.ts#readControlRoute
 -	packages/tools/http-suite/src/control-routes.ts#isRecord	skip: a match on `JsonValue::Object`
-src/suite_credentials.rs#variables	packages/tools/http-suite/src/input-rules-case.ts#inputRulePointerVariables
+src/input_rule_pointers.rs#variables	packages/tools/http-suite/src/input-rules-case.ts#inputRulePointerVariables
 -	packages/tools/http-suite/src/input-rules-case.ts#inputRulesNotYetRefusal	skip: a consumer's refusal entry, passed to the run by the consumer
 src/report_file.rs#report_file_of	packages/tools/http-suite/src/profile-run.ts#reportFileOf
--	packages/tools/http-suite/src/profile-run.ts#refusalsOf	skip: a consumer keeps only the refusals its run holds, the runner refuses the others
+src/consumer_expectations.rs#refusals_of	packages/tools/http-suite/src/profile-run.ts#refusalsOf
 -	packages/tools/http-suite/src/profile-run.ts#caseProblems	skip: a consumer's vitest registration reads the report
 -	packages/tools/http-suite/src/profile-run.ts#testEachCase	skip: a consumer's vitest registration reads the report
 -	packages/tools/http-suite/src/pack-profile.ts#packProfileName	merged: ../test-harness/src/pack_profile.rs#pack_profile_name
