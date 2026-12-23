@@ -1,0 +1,171 @@
+dir	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary		The seampact binary as the build plugins run it: its pins...
+file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	BinaryCache.ACL_VIEW	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	BinaryCache.ADMINISTRATORS_SID	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	BinaryCache.OUTSIDE_PROFILE_FIX	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	BinaryCache.OWNER_ONLY_DIRECTORY	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	BinaryCache.POSIX_VIEW	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	BinaryCache.PRIVATE_CACHE_FIX	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	BinaryCache.ROOT_UID	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	BinaryCache.SYSTEM_SID	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	BinaryCache.UNIX_GID_ATTRIBUTE	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	BinaryCache.UNIX_UID_ATTRIBUTE	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	BinaryCache.UNIX_VIEW	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	BinaryCache.USER_PROFILE_VARIABLE	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	BinaryCache.WELL_KNOWN_WRITER_SIDS	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	BinaryCache.WINDOWS_OS_PREFIX	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	BinaryCache.WINDOWS_WRITE_RIGHTS	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	BinaryCache.ancestorWritableByOthers	method	private	2	Above the cache, whoever shares the process's primary group can already change the build tool's own files, so that group may write; no ac...
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	BinaryCache.cacheUnsafe	method	private	13	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	BinaryCache.createOwnerOnlyDirectory	method	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	BinaryCache.createPrivateDirectories	method	public		Creates [directory] and each missing directory above it, each owner-only (0700) on a POSIX file system.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	BinaryCache.isAllowedWriter	method	private	2	The current user, SYSTEM and Administrators by their SIDs, never by a name Windows translates.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	BinaryCache.isWindows	method	public	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	BinaryCache.pathsUpTo	method	private	3	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	BinaryCache.profileDirectory	method	public	2	The real path of the user profile, which Windows creates private and which ends the walk, so a profile reached through a junction or an 8...
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	BinaryCache.supportsPosix	method	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	BinaryCache.unixNumber	method	private	4	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	BinaryCache.unsafeEntry	method	public		The first unsafe entry from [copy] (when it exists) up to [cacheRoot] and above it, or null.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	BinaryCache.unsafeOnPosix	method	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	BinaryCache.unsafeOnWindows	method	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryCache.kt	BinaryCache.writableByGroupOrOthers	method	private	2	Inside the cache, which the runner creates owner-only, no group write is accepted.
+file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryFailure.kt	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryFailure.kt	BinaryFailure	class	public		One named reason and its fix.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryFailure.kt	BinaryFailure.code	constant	public	2	One named reason and its fix.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryFailure.kt	BinaryFailure.fix	constant	public	2	One named reason and its fix.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryFailure.kt	BinaryFailure.message	constant	public		One named reason and its fix.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryFailure.kt	BinaryFailureCode	class	public		Why a build plugin does not run the seampact binary, with the codes of every seampact launcher.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryFailure.kt	BinaryFailureCode.code	constant	public		Why a build plugin does not run the seampact binary, with the codes of every seampact launcher.
+file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryFormat.kt	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryFormat.kt	BinaryFormat.DOS_MAGIC	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryFormat.kt	BinaryFormat.ELF_MACHINES	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryFormat.kt	BinaryFormat.ELF_MACHINE_OFFSET	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryFormat.kt	BinaryFormat.ELF_MAGIC	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryFormat.kt	BinaryFormat.HEADER_BYTES	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryFormat.kt	BinaryFormat.MACH_O_64_MAGIC	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryFormat.kt	BinaryFormat.MACH_O_CPUS	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryFormat.kt	BinaryFormat.MACH_O_CPU_OFFSET	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryFormat.kt	BinaryFormat.PE_MACHINES	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryFormat.kt	BinaryFormat.PE_MACHINE_OFFSET	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryFormat.kt	BinaryFormat.PE_MAGIC	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryFormat.kt	BinaryFormat.PE_OFFSET_OFFSET	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryFormat.kt	BinaryFormat.holds	method	private	3	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryFormat.kt	BinaryFormat.intAt	method	private	5	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryFormat.kt	BinaryFormat.platformOf	method	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryFormat.kt	BinaryFormat.platformOf	method	public	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryFormat.kt	BinaryFormat.shortAt	method	private	4	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryFormat.kt	BinaryFormat.windowsPlatform	method	private	2	
+file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	BinaryInstall	interface	public		The outcome of [BinaryInstaller.install].
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	BinaryInstall.Installed	class	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	BinaryInstall.Refused	class	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	BinaryInstaller.BINARY_NAME	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	BinaryInstaller.COPY_BUFFER_BYTES	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	BinaryInstaller.OWNER_ONLY_EXECUTABLE	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	BinaryInstaller.POSIX_VIEW	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	BinaryInstaller.SHA_256	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	BinaryInstaller.TEMPORARY_SUFFIX	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	BinaryInstaller.WINDOWS_SUFFIX	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	BinaryInstaller.binaryFileName	method	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	BinaryInstaller.cacheUnavailable	method	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	BinaryInstaller.copyHashing	method	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	BinaryInstaller.createOwnerOnlyFile	method	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	BinaryInstaller.digestAll	method	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	BinaryInstaller.hashMismatch	method	private	3	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	BinaryInstaller.install	method	public	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	BinaryInstaller.isInstalled	method	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	BinaryInstaller.makeExecutable	method	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	BinaryInstaller.moveIntoPlace	method	private	2	Another build may have installed the same binary meanwhile, and Windows refuses to replace a running `.exe`: an entry already there with ...
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	BinaryInstaller.platformMismatch	method	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	BinaryInstaller.sha256Of	method	internal	3	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	BinaryInstaller.supportsPosix	method	private	3	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	BinaryInstaller.unreadable	method	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	Installed.binary	constant	public	4	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	Refused.failure	constant	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	VerifiedBinary	class	public		A binary whose bytes matched its pin when it was copied into the private cache under [cacheRoot], the real path of the cache root: the on...
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	VerifiedBinary.cacheRoot	constant	internal	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	VerifiedBinary.path	constant	public	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryInstaller.kt	VerifiedBinary.sha256	constant	public		
+file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPinning.kt	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPinning.kt	Artifact.coordinates	constant	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPinning.kt	Artifact.platform	constant	public	3	The release artefact of [platform] at [version], resolved through the build's own repositories.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPinning.kt	Artifact.sha256	constant	public	4	The release artefact of [platform] at [version], resolved through the build's own repositories.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPinning.kt	Artifact.version	constant	public	4	The release artefact of [platform] at [version], resolved through the build's own repositories.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPinning.kt	BinaryOverride	interface	public		A consumer's override of the embedded pins, from the build file (ADR 0011 "The app config", last rule).
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPinning.kt	BinaryOverride.LocalPath	class	public		A binary on disk, the consumer's own build, with its SHA-256; [sha256] null when the build file gives none.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPinning.kt	BinaryOverride.Version	class	public		Another compiler version, with the SHA-256 of its binary on every platform, by classifier.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPinning.kt	BinaryPin	interface	public		The binary to use and the SHA-256 it must have before it is ever started.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPinning.kt	BinaryPin.Artifact	class	public		The release artefact of [platform] at [version], resolved through the build's own repositories.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPinning.kt	BinaryPin.LocalFile	class	public		The consumer's own binary.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPinning.kt	BinaryPin.sha256	constant	public	3	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPinning.kt	BinaryPinResolution	interface	public		The outcome of [BinaryPinning.pin].
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPinning.kt	BinaryPinResolution.Pinned	class	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPinning.kt	BinaryPinResolution.Refused	class	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPinning.kt	BinaryPinning.OVERRIDE_SOURCE	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPinning.kt	BinaryPinning.localFile	method	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPinning.kt	BinaryPinning.pin	method	public	4	[embedded] is null when the plugin was built without a release `SHA256SUMS`: only an override pins then.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPinning.kt	BinaryPinning.platformUnsupported	method	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPinning.kt	LocalFile.path	constant	public	2	The consumer's own binary.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPinning.kt	LocalFile.sha256	constant	public	5	The consumer's own binary.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPinning.kt	LocalPath.path	constant	public		A binary on disk, the consumer's own build, with its SHA-256; [sha256] null when the build file gives none.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPinning.kt	LocalPath.sha256	constant	public	2	A binary on disk, the consumer's own build, with its SHA-256; [sha256] null when the build file gives none.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPinning.kt	Pinned.pin	constant	public	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPinning.kt	Refused.failure	constant	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPinning.kt	Version.sha256ByClassifier	constant	public		Another compiler version, with the SHA-256 of its binary on every platform, by classifier.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPinning.kt	Version.version	constant	public	2	Another compiler version, with the SHA-256 of its binary on every platform, by classifier.
+file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPins.kt	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPins.kt	BinaryPins	class	public		The binary a plugin release pins (ADR 0010 section 5, The standalone compiler binary): one compiler [version] and the SHA-256 of its bina...
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPins.kt	BinaryPins.sha256ByPlatform	constant	public		The binary a plugin release pins (ADR 0010 section 5, The standalone compiler binary): one compiler [version] and the SHA-256 of its bina...
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPins.kt	BinaryPins.toProperties	method	public		The [RESOURCE_NAME] text of these pins, the same bytes for the same pins.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPins.kt	BinaryPins.version	constant	public	3	The binary a plugin release pins (ADR 0010 section 5, The standalone compiler binary): one compiler [version] and the SHA-256 of its bina...
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPins.kt	BinaryPinsRead	interface	public	6	The outcome of reading pins.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPins.kt	BinaryPinsRead.Read	class	public	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPins.kt	BinaryPinsRead.Refused	class	public	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPins.kt	Companion.DEVELOPMENT_VERSION	constant	private		The version of every package of the checkout until the release stamps it: a pin at it hashes no released binary.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPins.kt	Companion.HASH_KEY_PREFIX	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPins.kt	Companion.RESOURCE_NAME	constant	public	2	The resource a plugin jar embeds.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPins.kt	Companion.VERSION_KEY	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPins.kt	Companion.fromSha256Sums	method	public		The pins of [version] from a release `SHA256SUMS` text, `<sha256> <asset name>` per line.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPins.kt	Companion.pinsOf	method	public	3	The pins of a version and its hashes by classifier, every platform's hash given, checked.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPins.kt	Companion.readProperties	method	public		The pins of an embedded [RESOURCE_NAME] text; a pin of the development version is refused.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPins.kt	Companion.refused	method	private	10	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPins.kt	Read.pins	constant	public	13	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPins.kt	Refused.failure	constant	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPins.kt	SHA_256_HEX	constant	internal	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPins.kt	VERSION	constant	private	2	Printable ASCII with no space, as a release version is.
+file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPlatform.kt	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPlatform.kt	BinaryPlatform	class	public		The platforms the standalone compiler binary is built for (ADR 0010): the release asset name, as `packages/tools/binary/scripts/binary-na...
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPlatform.kt	BinaryPlatform.assetName	constant	public		The platforms the standalone compiler binary is built for (ADR 0010): the release asset name, as `packages/tools/binary/scripts/binary-na...
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPlatform.kt	BinaryPlatform.classifier	constant	public	2	The platforms the standalone compiler binary is built for (ADR 0010): the release asset name, as `packages/tools/binary/scripts/binary-na...
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPlatform.kt	BinaryPlatform.coordinates	method	public	3	The Maven coordinates of this platform's binary at [version], `group:artifact:version:classifier@type`.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPlatform.kt	BinaryPlatform.hostName	constant	public	2	The platforms the standalone compiler binary is built for (ADR 0010): the release asset name, as `packages/tools/binary/scripts/binary-na...
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPlatform.kt	Companion.ARTIFACT_ID	constant	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPlatform.kt	Companion.ARTIFACT_TYPE	constant	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPlatform.kt	Companion.GROUP_ID	constant	public		The Maven coordinates' group, artifact and type of the binary artefacts.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPlatform.kt	Companion.MANIFEST_FILE_NAME	constant	public		The release manifest of the binaries' SHA-256 hashes, in `sha256sum` format.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPlatform.kt	Companion.ofAssetName	method	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPlatform.kt	Companion.ofClassifier	method	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryPlatform.kt	Companion.ofHost	method	public		The binary built for [host], or null when the release has none.
+file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryRunner.kt	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryRunner.kt	BinaryOutput	interface	public		Where a run's output goes, line by line as the binary prints it.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryRunner.kt	BinaryOutput.standardError	method	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryRunner.kt	BinaryOutput.standardOutput	method	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryRunner.kt	BinaryRun	interface	public		The outcome of [BinaryRunner.run].
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryRunner.kt	BinaryRun.Exited	class	public		The binary ran: its exit code, 128 plus the signal's number when a signal stopped it on a POSIX system.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryRunner.kt	BinaryRun.Refused	class	public		The binary was not started.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryRunner.kt	BinaryRunner.changeSinceInstall	method	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryRunner.kt	BinaryRunner.relay	method	private	3	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryRunner.kt	BinaryRunner.run	method	public	3	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryRunner.kt	BinaryRunner.startFailed	method	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryRunner.kt	Exited.status	constant	public		The binary ran: its exit code, 128 plus the signal's number when a signal stopped it on a POSIX system.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/BinaryRunner.kt	Refused.failure	constant	public		The binary was not started.
+file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/HostPlatform.kt	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/HostPlatform.kt	Companion.MACHINES	constant	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/HostPlatform.kt	Companion.WINDOWS	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/HostPlatform.kt	Companion.current	method	public		The running JVM's host.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/HostPlatform.kt	Companion.systemOf	method	private	2	`os.name` holds the Windows release (`Windows 11`).
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/HostPlatform.kt	HostPlatform	class	public		The host as the JVM reports it, `os.name` and `os.arch`.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/HostPlatform.kt	HostPlatform.name	constant	public	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/HostPlatform.kt	HostPlatform.osArch	constant	public		The host as the JVM reports it, `os.name` and `os.arch`.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/HostPlatform.kt	HostPlatform.osName	constant	public		The host as the JVM reports it, `os.name` and `os.arch`.
+file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary/README.md	The seampact binary as the build plugins run it: its pins and overrides, the host's platform, the private cache and the process.

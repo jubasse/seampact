@@ -97,5 +97,12 @@ sourceSets.main {
 
 tasks.test {
     useJUnitPlatform()
+    val repositoryRoot = rootProject.projectDir.parentFile
+    systemProperty("seampact.repositoryRoot", repositoryRoot.absolutePath)
+    inputs.file(repositoryRoot.resolve("packages/tools/binary/scripts/binary-names.mjs"))
+    // The binary cache refuses a directory others may write above it, such as /tmp.
+    val testTemporaryDirectory = layout.buildDirectory.dir("tmp/test-temporary").get().asFile
+    systemProperty("java.io.tmpdir", testTemporaryDirectory.absolutePath)
+    doFirst { testTemporaryDirectory.mkdirs() }
     systemProperty("seampact.binaryPinExpected", (binarySums != null).toString())
 }
