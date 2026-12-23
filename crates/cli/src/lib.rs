@@ -33,6 +33,7 @@ mod run_cli;
 mod stop;
 mod test_client_command;
 mod test_server_command;
+mod unwritten_build_output;
 
 use seampact_diagnostics::RuleId;
 

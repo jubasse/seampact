@@ -166,6 +166,46 @@ differences:
       output: cli-stdout
       pointer: /stdout/*
     change: added
+  - id: cli-check-build-directory-options-stderr
+    reason: The Rust `check` takes `--build-directory`, which the Gradle and Maven plugins pass, and the TS CLI does not, so its usage lines differ.
+    decision: docs/adr/0031-rust-core.md#launchers
+    applies:
+      fixtures: ["cli/help", "cli/unknown-command", "cli/unknown-option", "cli/unknown-test-command", "cli/bundle-second-output"]
+      output: cli-stderr
+      pointer: /stderr/*
+    change: value
+    from: "  check [--config <path>] [--app-directory <dir> [--config-name <label>]] [--bundle-directory <source>=<dir>]"
+    to: "  check [--config <path>] [--app-directory <dir> [--config-name <label>]] [--bundle-directory <source>=<dir>] [--build-directory <dir>]"
+  - id: cli-check-build-directory-text-stderr
+    reason: The Rust `check` takes `--build-directory`, which the Gradle and Maven plugins pass, and the TS CLI does not, so its usage lines differ.
+    decision: docs/adr/0031-rust-core.md#launchers
+    applies:
+      fixtures: ["cli/help", "cli/unknown-command", "cli/unknown-option", "cli/unknown-test-command", "cli/bundle-second-output"]
+      output: cli-stderr
+      pointer: /stderr/*
+    change: value
+    from: "                                           Fail when the committed generated files or documents differ from a fresh run; --app-directory, --config-name and --bundle-directory as for generate."
+    to: "                                           Fail when the committed generated files or documents differ from a fresh run; --app-directory, --config-name and --bundle-directory as for generate. A build plugin passes --build-directory, its own output directory: generated files that do not exist under it are not compared."
+  - id: cli-check-build-directory-options-stdout
+    reason: The Rust `check` takes `--build-directory`, which the Gradle and Maven plugins pass, and the TS CLI does not, so its usage lines differ.
+    decision: docs/adr/0031-rust-core.md#launchers
+    applies:
+      fixtures: ["cli/help-command", "cli/help-flag"]
+      output: cli-stdout
+      pointer: /stdout/*
+    change: value
+    from: "  check [--config <path>] [--app-directory <dir> [--config-name <label>]] [--bundle-directory <source>=<dir>]"
+    to: "  check [--config <path>] [--app-directory <dir> [--config-name <label>]] [--bundle-directory <source>=<dir>] [--build-directory <dir>]"
+  - id: cli-check-build-directory-text-stdout
+    reason: The Rust `check` takes `--build-directory`, which the Gradle and Maven plugins pass, and the TS CLI does not, so its usage lines differ.
+    decision: docs/adr/0031-rust-core.md#launchers
+    applies:
+      fixtures: ["cli/help-command", "cli/help-flag"]
+      output: cli-stdout
+      pointer: /stdout/*
+    change: value
+    from: "                                           Fail when the committed generated files or documents differ from a fresh run; --app-directory, --config-name and --bundle-directory as for generate."
+    to: "                                           Fail when the committed generated files or documents differ from a fresh run; --app-directory, --config-name and --bundle-directory as for generate. A build plugin passes --build-directory, its own output directory: generated files that do not exist under it are not compared."
   - id: cli-test-command-without-subcommand
     reason: The `test` command is one of the Rust CLI alone, so without a subcommand it names the ones it takes, where the TS CLI knows no such command.
     decision: docs/adr/0031-rust-core.md#seampact-test

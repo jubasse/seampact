@@ -14,7 +14,7 @@ use seampact_test_harness::SuiteProfile;
 use seampact_writer::HandEditPolicy;
 
 use crate::bundle_command::{BundleCommandOptions, BundleOutputFlag, bundle_command};
-use crate::check_command::check_command;
+use crate::check_command::{CheckOptions, check_command};
 use crate::command::Command;
 use crate::compile_command::{CompileOutputs, EditorSchemasMode, compile_command};
 use crate::config_location::{ConfigLocation, command_config_location, config_location};
@@ -631,8 +631,15 @@ fn run_generate(args: &[String], registry: &Registry, io: &mut dyn CliIo) -> Res
     generate_command(&run, registry, io, GenerateOptions { on_hand_edit })
 }
 
+const BUILD_DIRECTORY_OPTION: &str = "build-directory";
+
 fn run_check(args: &[String], registry: &Registry, io: &mut dyn CliIo) -> Result<i32, CliError> {
-    let options = [PLUGIN_CONFIG_OPTIONS.as_slice(), &PLUGIN_RUN_OPTIONS].concat();
+    let options = [
+        PLUGIN_CONFIG_OPTIONS.as_slice(),
+        &PLUGIN_RUN_OPTIONS,
+        &[text_option(BUILD_DIRECTORY_OPTION)],
+    ]
+    .concat();
     let parsed = match parse_command_args(args, &options, Positionals::Refused) {
         Ok(parsed) => parsed,
         Err(error) => return Ok(usage_error(io, error.message())),
@@ -642,7 +649,21 @@ fn run_check(args: &[String], registry: &Registry, io: &mut dyn CliIo) -> Result
         Err(message) => return Ok(usage_error(io, &message)),
     };
 
-    check_command(&run, registry, io)
+    // An empty value would resolve to the working directory and skip the whole project.
+    if parsed.text(BUILD_DIRECTORY_OPTION) == Some("") {
+        return Ok(usage_error(
+            io,
+            "`--build-directory` takes a directory, not an empty value.",
+        ));
+    }
+
+    let options = CheckOptions {
+        build_directory: parsed
+            .text(BUILD_DIRECTORY_OPTION)
+            .map(|directory| node_path::resolve(io.cwd(), directory)),
+    };
+
+    check_command(&run, registry, io, &options)
 }
 
 fn run_layout(args: &[String], io: &mut dyn CliIo) -> Result<i32, CliError> {

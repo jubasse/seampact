@@ -10,7 +10,7 @@ mod common;
 
 use common::{TestResult, empty_directory, run};
 
-const APP_CONFIG: &str = r#"outDir: build/generated/seampact
+const APP_CONFIG: &str = r"outDir: build/generated/seampact
 sources:
   tasks:
     path: ./contract
@@ -30,7 +30,7 @@ openapi:
   tasks: docs/tasks.yaml
   billing:
     path: docs/billing.yaml
-"#;
+";
 
 const DSL_TREE: &str = r#"{
   "outDir": "build/generated/seampact",
