@@ -309,6 +309,7 @@ fn check_app_compatibility_of(
 
     check_app_compatibility(
         &targets,
+        None,
         config.checks.matrix.unwrap_or_default(),
         &matrix_of(record),
     )

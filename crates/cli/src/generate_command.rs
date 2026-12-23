@@ -35,6 +35,7 @@ pub(crate) fn generate_command(
     };
     let inputs = PlanInputs {
         local_bundles: &run.local_bundles,
+        installed_modules: run.installed_modules.as_ref(),
     };
     let prepared = match prepare_run(&location, io, options.on_hand_edit, &inputs, registry) {
         Ok(prepared) => prepared,

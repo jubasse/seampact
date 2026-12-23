@@ -166,8 +166,48 @@ differences:
       output: cli-stdout
       pointer: /stdout/*
     change: added
+  - id: cli-generate-installed-options-stderr
+    reason: The Rust `generate` takes `--installed`, which the Gradle and Maven plugins pass, and the TS CLI does not, so its usage lines differ.
+    decision: docs/adr/0031-rust-core.md#launchers
+    applies:
+      fixtures: ["cli/help", "cli/unknown-command", "cli/unknown-option", "cli/unknown-test-command", "cli/bundle-second-output"]
+      output: cli-stderr
+      pointer: /stderr/*
+    change: value
+    from: "  generate [--config <path>] [--force] [--app-directory <dir> [--config-name <label>]] [--bundle-directory <source>=<dir>]"
+    to: "  generate [--config <path>] [--force] [--app-directory <dir> [--config-name <label>]] [--bundle-directory <source>=<dir>] [--installed <group:artifact>=<version>]"
+  - id: cli-generate-installed-text-stderr
+    reason: The Rust `generate` takes `--installed`, which the Gradle and Maven plugins pass, and the TS CLI does not, so its usage lines differ.
+    decision: docs/adr/0031-rust-core.md#launchers
+    applies:
+      fixtures: ["cli/help", "cli/unknown-command", "cli/unknown-option", "cli/unknown-test-command", "cli/bundle-second-output"]
+      output: cli-stderr
+      pointer: /stderr/*
+    change: value
+    from: "                                           Generate every target entry of the app config, or of every app a root config lists; --force overwrites, or removes when stale, a generated file edited by hand. A build plugin passes --app-directory (the --config text read as that directory's app config, named --config-name in problems) and --bundle-directory (a bundle it already fetched, checked against the source's integrity, never fetched)."
+    to: "                                           Generate every target entry of the app config, or of every app a root config lists; --force overwrites, or removes when stale, a generated file edited by hand. A build plugin passes --app-directory (the --config text read as that directory's app config, named --config-name in problems), --bundle-directory (a bundle it already fetched, checked against the source's integrity, never fetched) and --installed (once for each module of the compile classpath the Spring Boot entries are checked against; one left out is not installed)."
+  - id: cli-generate-installed-options-stdout
+    reason: The Rust `generate` takes `--installed`, which the Gradle and Maven plugins pass, and the TS CLI does not, so its usage lines differ.
+    decision: docs/adr/0031-rust-core.md#launchers
+    applies:
+      fixtures: ["cli/help-command", "cli/help-flag"]
+      output: cli-stdout
+      pointer: /stdout/*
+    change: value
+    from: "  generate [--config <path>] [--force] [--app-directory <dir> [--config-name <label>]] [--bundle-directory <source>=<dir>]"
+    to: "  generate [--config <path>] [--force] [--app-directory <dir> [--config-name <label>]] [--bundle-directory <source>=<dir>] [--installed <group:artifact>=<version>]"
+  - id: cli-generate-installed-text-stdout
+    reason: The Rust `generate` takes `--installed`, which the Gradle and Maven plugins pass, and the TS CLI does not, so its usage lines differ.
+    decision: docs/adr/0031-rust-core.md#launchers
+    applies:
+      fixtures: ["cli/help-command", "cli/help-flag"]
+      output: cli-stdout
+      pointer: /stdout/*
+    change: value
+    from: "                                           Generate every target entry of the app config, or of every app a root config lists; --force overwrites, or removes when stale, a generated file edited by hand. A build plugin passes --app-directory (the --config text read as that directory's app config, named --config-name in problems) and --bundle-directory (a bundle it already fetched, checked against the source's integrity, never fetched)."
+    to: "                                           Generate every target entry of the app config, or of every app a root config lists; --force overwrites, or removes when stale, a generated file edited by hand. A build plugin passes --app-directory (the --config text read as that directory's app config, named --config-name in problems), --bundle-directory (a bundle it already fetched, checked against the source's integrity, never fetched) and --installed (once for each module of the compile classpath the Spring Boot entries are checked against; one left out is not installed)."
   - id: cli-check-build-directory-options-stderr
-    reason: The Rust `check` takes `--build-directory`, which the Gradle and Maven plugins pass, and the TS CLI does not, so its usage lines differ.
+    reason: The Rust `check` takes `--installed` and `--build-directory`, which the Gradle and Maven plugins pass, and the TS CLI does not, so its usage lines differ.
     decision: docs/adr/0031-rust-core.md#launchers
     applies:
       fixtures: ["cli/help", "cli/unknown-command", "cli/unknown-option", "cli/unknown-test-command", "cli/bundle-second-output"]
@@ -175,9 +215,9 @@ differences:
       pointer: /stderr/*
     change: value
     from: "  check [--config <path>] [--app-directory <dir> [--config-name <label>]] [--bundle-directory <source>=<dir>]"
-    to: "  check [--config <path>] [--app-directory <dir> [--config-name <label>]] [--bundle-directory <source>=<dir>] [--build-directory <dir>]"
+    to: "  check [--config <path>] [--app-directory <dir> [--config-name <label>]] [--bundle-directory <source>=<dir>] [--installed <group:artifact>=<version>] [--build-directory <dir>]"
   - id: cli-check-build-directory-text-stderr
-    reason: The Rust `check` takes `--build-directory`, which the Gradle and Maven plugins pass, and the TS CLI does not, so its usage lines differ.
+    reason: The Rust `check` takes `--installed` and `--build-directory`, which the Gradle and Maven plugins pass, and the TS CLI does not, so its usage lines differ.
     decision: docs/adr/0031-rust-core.md#launchers
     applies:
       fixtures: ["cli/help", "cli/unknown-command", "cli/unknown-option", "cli/unknown-test-command", "cli/bundle-second-output"]
@@ -185,9 +225,9 @@ differences:
       pointer: /stderr/*
     change: value
     from: "                                           Fail when the committed generated files or documents differ from a fresh run; --app-directory, --config-name and --bundle-directory as for generate."
-    to: "                                           Fail when the committed generated files or documents differ from a fresh run; --app-directory, --config-name and --bundle-directory as for generate. A build plugin passes --build-directory, its own output directory: generated files that do not exist under it are not compared."
+    to: "                                           Fail when the committed generated files or documents differ from a fresh run; --app-directory, --config-name, --bundle-directory and --installed as for generate. A build plugin passes --build-directory, its own output directory: generated files that do not exist under it are not compared."
   - id: cli-check-build-directory-options-stdout
-    reason: The Rust `check` takes `--build-directory`, which the Gradle and Maven plugins pass, and the TS CLI does not, so its usage lines differ.
+    reason: The Rust `check` takes `--installed` and `--build-directory`, which the Gradle and Maven plugins pass, and the TS CLI does not, so its usage lines differ.
     decision: docs/adr/0031-rust-core.md#launchers
     applies:
       fixtures: ["cli/help-command", "cli/help-flag"]
@@ -195,9 +235,9 @@ differences:
       pointer: /stdout/*
     change: value
     from: "  check [--config <path>] [--app-directory <dir> [--config-name <label>]] [--bundle-directory <source>=<dir>]"
-    to: "  check [--config <path>] [--app-directory <dir> [--config-name <label>]] [--bundle-directory <source>=<dir>] [--build-directory <dir>]"
+    to: "  check [--config <path>] [--app-directory <dir> [--config-name <label>]] [--bundle-directory <source>=<dir>] [--installed <group:artifact>=<version>] [--build-directory <dir>]"
   - id: cli-check-build-directory-text-stdout
-    reason: The Rust `check` takes `--build-directory`, which the Gradle and Maven plugins pass, and the TS CLI does not, so its usage lines differ.
+    reason: The Rust `check` takes `--installed` and `--build-directory`, which the Gradle and Maven plugins pass, and the TS CLI does not, so its usage lines differ.
     decision: docs/adr/0031-rust-core.md#launchers
     applies:
       fixtures: ["cli/help-command", "cli/help-flag"]
@@ -205,7 +245,7 @@ differences:
       pointer: /stdout/*
     change: value
     from: "                                           Fail when the committed generated files or documents differ from a fresh run; --app-directory, --config-name and --bundle-directory as for generate."
-    to: "                                           Fail when the committed generated files or documents differ from a fresh run; --app-directory, --config-name and --bundle-directory as for generate. A build plugin passes --build-directory, its own output directory: generated files that do not exist under it are not compared."
+    to: "                                           Fail when the committed generated files or documents differ from a fresh run; --app-directory, --config-name, --bundle-directory and --installed as for generate. A build plugin passes --build-directory, its own output directory: generated files that do not exist under it are not compared."
   - id: cli-test-command-without-subcommand
     reason: The `test` command is one of the Rust CLI alone, so without a subcommand it names the ones it takes, where the TS CLI knows no such command.
     decision: docs/adr/0031-rust-core.md#seampact-test

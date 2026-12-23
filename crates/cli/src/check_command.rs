@@ -40,6 +40,7 @@ pub(crate) fn check_command(
     };
     let inputs = PlanInputs {
         local_bundles: &run.local_bundles,
+        installed_modules: run.installed_modules.as_ref(),
     };
     let mut prepared = match prepare_run(&location, io, HandEditPolicy::Refuse, &inputs, registry) {
         Ok(prepared) => prepared,

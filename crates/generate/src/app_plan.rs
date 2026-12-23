@@ -3,9 +3,10 @@
 
 use camino::Utf8PathBuf;
 use seampact_cli_config::{
-    CliIo, CliProblem, ConfiguredTargetEntry, EntryTarget, LoadedAppConfig, Problems,
-    TargetEntrySettings, check_app_compatibility, default_document_directory, entry_where,
-    located_problem, open_api_api_names, print_warnings, read_runtime_version, select_artefacts,
+    CliIo, CliProblem, ConfiguredTargetEntry, EntryTarget, InstalledModules, LoadedAppConfig,
+    Problems, TargetEntrySettings, check_app_compatibility, default_document_directory,
+    entry_where, located_problem, open_api_api_names, options_with_spring_security_default,
+    print_warnings, read_runtime_version, select_artefacts,
 };
 use seampact_ir::ContractIr;
 use seampact_target::{
@@ -69,9 +70,14 @@ pub fn plan_app<'run>(
         .map(|entry| entry.id.as_str())
         .collect();
     let targets = resolve_targets(&config.entries, registry)?;
-    let (mut planned, mut config_problems) = select_entry_artefacts(&targets, matrix)?;
-    let compatibility =
-        check_app_compatibility(&targets, config.checks.matrix.unwrap_or_default(), matrix)?;
+    let (mut planned, mut config_problems) =
+        select_entry_artefacts(&targets, inputs.installed_modules, matrix)?;
+    let compatibility = check_app_compatibility(
+        &targets,
+        inputs.installed_modules,
+        config.checks.matrix.unwrap_or_default(),
+        matrix,
+    )?;
 
     print_warnings(io, &compatibility.warnings);
     config_problems.extend(compatibility.problems);
@@ -117,6 +123,7 @@ pub fn plan_app<'run>(
 /// looked up, in config order, and the problems of the entries whose switches the target refuses.
 fn select_entry_artefacts(
     targets: &[EntryTarget<'_>],
+    installed_modules: Option<&InstalledModules>,
     matrix: &CompatibilityMatrix,
 ) -> Result<(Vec<PlannedEntry>, Vec<CliProblem>), Stop> {
     let mut planned = Vec::with_capacity(targets.len());
@@ -130,13 +137,17 @@ fn select_entry_artefacts(
                     .map_err(GenerateError::from)?;
                 let installed_runtimes = installed_runtimes_of(each.entry, metadata)?;
 
-                planned.push(PlannedEntry::resolved(
+                let mut entry = PlannedEntry::resolved(
                     each.entry,
                     each.target,
                     artefacts,
                     needs,
                     installed_runtimes,
-                ));
+                );
+
+                entry.settings.options =
+                    options_with_spring_security_default(each, installed_modules, matrix);
+                planned.push(entry);
             }
             Err(refused) => problems.extend(refused),
         }

@@ -5,17 +5,19 @@ use camino::Utf8Path;
 use seampact_diagnostics::InternalError;
 use seampact_json::{object_of, text_of};
 use seampact_target::{
-    CompatibilityKey, CompatibilityMatrix, Generator, LibrarySupport, TargetCompatibility,
-    supported_majors_of,
+    CompatibilityKey, CompatibilityMatrix, FrameworkSupport, Generator, LibrarySupport,
+    TargetCompatibility,
 };
 
 use crate::artefact_switches::select_artefacts;
 use crate::check_level::MatrixCheckLevel;
+use crate::installed_modules::InstalledModules;
 use crate::installed_version::{
     FRAMEWORK_MISSING_CODE, InstalledPackageRole, InstalledVersion, InstalledVersionOutcome,
     read_installed_version,
 };
 use crate::package_manager::{DependencyKind, install_fix};
+use crate::spring_compatibility::{check_spring_entries, spring_boot_support};
 use crate::target_entry_settings::{ConfiguredTargetEntry, TargetEntrySettings};
 use crate::{CliConfigError, CliProblem, entry_where, located_problem};
 
@@ -79,7 +81,8 @@ struct TestedSubject<'subject> {
 }
 
 /// Reads each entry's installed framework version from its output directory, where the generated
-/// code resolves its imports, then checks the entries against `matrix`.
+/// code resolves its imports, then checks the entries against `matrix`; a Spring Boot entry is
+/// checked against `installed_modules`, which only its build tool knows.
 ///
 /// # Errors
 ///
@@ -87,13 +90,19 @@ struct TestedSubject<'subject> {
 /// bug.
 pub fn check_app_compatibility(
     targets: &[EntryTarget<'_>],
+    installed_modules: Option<&InstalledModules>,
     level: MatrixCheckLevel,
     matrix: &CompatibilityMatrix,
 ) -> Result<CompatibilityOutcome, CliConfigError> {
+    let mut outcome = check_spring_entries(targets, installed_modules, level, matrix);
     let mut entries = Vec::with_capacity(targets.len());
     let mut problems = Vec::new();
 
     for each in targets {
+        if spring_boot_support(each.target, matrix).is_some() {
+            continue;
+        }
+
         let entry = &each.entry.settings;
         let installed = match matrix_record_of(each.target, matrix) {
             Some(record) => read_installed_versions(each, record, &mut problems)?,
@@ -108,17 +117,21 @@ pub fn check_app_compatibility(
     }
 
     if !problems.is_empty() {
-        return Ok(CompatibilityOutcome {
-            problems,
-            warnings: Vec::new(),
-        });
+        outcome.problems.extend(problems);
+
+        return Ok(outcome);
     }
 
-    Ok(check_compatibility(&CompatibilityInput {
+    let checked = check_compatibility(&CompatibilityInput {
         entries: &entries,
         matrix,
         level,
-    })?)
+    })?;
+
+    outcome.problems.extend(checked.problems);
+    outcome.warnings.extend(checked.warnings);
+
+    Ok(outcome)
 }
 
 /// The versions installed for `each`, whose target the matrix records as `record`; the problems
@@ -220,18 +233,40 @@ fn check_entry(
     outcome: &mut CompatibilityOutcome,
 ) {
     let framework = &record.framework;
+    let libraries = record.libraries.as_deref().unwrap_or_default();
+
+    check_allow_untested(entry, framework, libraries, outcome);
+    check_framework_version(entry, framework, installed, level, outcome);
+}
+
+/// Checks the `allowUntested` items of `entry` against the framework and libraries of its target.
+pub(crate) fn check_allow_untested(
+    entry: &TargetEntrySettings,
+    framework: &FrameworkSupport,
+    libraries: &[LibrarySupport],
+    outcome: &mut CompatibilityOutcome,
+) {
     let allowed = &entry.allow_untested;
 
     outcome.problems.extend(foreign_framework_problems(
         entry,
-        &known_ids(record),
+        &known_ids(framework, libraries),
         &framework.id,
         allowed,
     ));
     outcome
         .warnings
-        .extend(tested_major_warnings(entry, record, allowed));
+        .extend(tested_major_warnings(entry, framework, libraries, allowed));
+}
 
+/// Checks the installed version of the framework `entry` generates for against its tested majors.
+pub(crate) fn check_framework_version(
+    entry: &TargetEntrySettings,
+    framework: &FrameworkSupport,
+    installed: &InstalledVersion,
+    level: MatrixCheckLevel,
+    outcome: &mut CompatibilityOutcome,
+) {
     let incompatible = framework
         .incompatible
         .iter()
@@ -252,7 +287,7 @@ fn check_entry(
             &format!(
                 "Install a major of {} the target is tested on: {}.",
                 framework.package,
-                tested_majors_text(record)
+                majors_text_of(framework)
             ),
             entry_where(&entry.id, None),
         ));
@@ -260,7 +295,7 @@ fn check_entry(
         return;
     }
 
-    let tested_majors = supported_majors_of(record);
+    let tested_majors = tested_majors_of(framework);
 
     report_untested_major(
         entry,
@@ -411,13 +446,14 @@ fn foreign_framework_problems(
 
 fn tested_major_warnings(
     entry: &TargetEntrySettings,
-    record: &TargetCompatibility,
+    framework: &FrameworkSupport,
+    libraries: &[LibrarySupport],
     allowed: &[String],
 ) -> Vec<CliProblem> {
-    let framework_items = supported_majors_of(record)
+    let framework_items = tested_majors_of(framework)
         .into_iter()
-        .map(|major| format!("{}@{major}", record.framework.id));
-    let library_items = record.libraries.iter().flatten().flat_map(|library| {
+        .map(|major| format!("{}@{major}", framework.id));
+    let library_items = libraries.iter().flat_map(|library| {
         library
             .tested_majors
             .iter()
@@ -534,15 +570,12 @@ fn own_validators_library_problems(
     )])
 }
 
-fn known_ids(record: &TargetCompatibility) -> Vec<&str> {
-    std::iter::once(record.framework.id.as_str())
-        .chain(
-            record
-                .libraries
-                .iter()
-                .flatten()
-                .map(|library| library.id.as_str()),
-        )
+fn known_ids<'record>(
+    framework: &'record FrameworkSupport,
+    libraries: &'record [LibrarySupport],
+) -> Vec<&'record str> {
+    std::iter::once(framework.id.as_str())
+        .chain(libraries.iter().map(|library| library.id.as_str()))
         .collect()
 }
 
@@ -554,7 +587,7 @@ fn matrix_record_of<'matrix>(
 ) -> Option<&'matrix TargetCompatibility> {
     let package = match target.metadata().compatibility? {
         CompatibilityKey::Server(package) | CompatibilityKey::Client(package) => package,
-        // A native record has no framework majors to check yet.
+        // A Spring Boot entry is checked on its own; no version of the others is read yet.
         CompatibilityKey::Native { .. } => return None,
     };
 
@@ -563,8 +596,13 @@ fn matrix_record_of<'matrix>(
         .find(|record| record.package == package)
 }
 
-fn tested_majors_text(record: &TargetCompatibility) -> String {
-    majors_text(&supported_majors_of(record))
+fn tested_majors_of(framework: &FrameworkSupport) -> Vec<u32> {
+    framework.tested.iter().map(|tested| tested.major).collect()
+}
+
+/// The tested majors of `framework`, as a message lists them.
+pub(crate) fn majors_text_of(framework: &FrameworkSupport) -> String {
+    majors_text(&tested_majors_of(framework))
 }
 
 /// The framework of an `allowUntested` item: the text before its last `@`, all but the last

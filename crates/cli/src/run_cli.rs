@@ -5,8 +5,9 @@ use std::ffi::OsString;
 
 use camino::Utf8PathBuf;
 use seampact_bundle::BundleNamedVersionOverride;
-use seampact_cli_config::unlocated_problem;
-use seampact_cli_config::{CliIo, print_problems, printable_field};
+use seampact_cli_config::{
+    CliIo, InstalledModules, print_problems, printable_field, unlocated_problem,
+};
 use seampact_generate::LocalBundles;
 use seampact_paths::node_path;
 use seampact_target::Registry;
@@ -590,13 +591,19 @@ const PLUGIN_CONFIG_OPTIONS: [OptionSpec; 3] = [
 ];
 
 /// The options `generate` and `check` share beside those of the config.
-const PLUGIN_RUN_OPTIONS: [OptionSpec; 1] = [OptionSpec {
-    name: "bundle-directory",
-    kind: OptionKind::TextList,
-}];
+const PLUGIN_RUN_OPTIONS: [OptionSpec; 2] = [
+    OptionSpec {
+        name: "bundle-directory",
+        kind: OptionKind::TextList,
+    },
+    OptionSpec {
+        name: "installed",
+        kind: OptionKind::TextList,
+    },
+];
 
 /// What `generate`, `check` and `layout` run on: the app config, the file its text is read from when a
-/// host hands it over (`--app-directory`), and the bundle directories handed over per source.
+/// host hands it over (`--app-directory`), and what a build plugin already resolved.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct PluginRun {
     /// The app config and its display name.
@@ -605,6 +612,9 @@ pub(crate) struct PluginRun {
     pub(crate) text_file: Option<Utf8PathBuf>,
     /// The bundle directory of each source, `--bundle-directory <source>=<dir>`.
     pub(crate) local_bundles: LocalBundles,
+    /// The modules of the compile classpath, `--installed <group:artifact>=<version>`; `layout`
+    /// takes none.
+    pub(crate) installed_modules: Option<InstalledModules>,
 }
 
 fn run_generate(args: &[String], registry: &Registry, io: &mut dyn CliIo) -> Result<i32, CliError> {
@@ -684,6 +694,8 @@ fn plugin_run_of(parsed: &ParsedArgs, io: &dyn CliIo) -> Result<PluginRun, Strin
     let config = parsed.text("config");
     let app_directory = parsed.text("app-directory");
     let config_name = parsed.text("config-name");
+    let installed_modules =
+        InstalledModules::parse(parsed.texts("installed")).map_err(|error| error.to_string())?;
     let mut local_bundles = LocalBundles::new();
 
     for pair in parsed.texts("bundle-directory") {
@@ -727,6 +739,7 @@ fn plugin_run_of(parsed: &ParsedArgs, io: &dyn CliIo) -> Result<PluginRun, Strin
             location: command_config_location(io.cwd(), config),
             text_file: None,
             local_bundles,
+            installed_modules,
         });
     };
 
@@ -749,6 +762,7 @@ fn plugin_run_of(parsed: &ParsedArgs, io: &dyn CliIo) -> Result<PluginRun, Strin
         },
         text_file: Some(node_path::resolve(io.cwd(), config)),
         local_bundles,
+        installed_modules,
     })
 }
 
