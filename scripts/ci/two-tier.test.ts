@@ -72,7 +72,7 @@ const LANE_INPUTS: Readonly<Record<string, readonly string[]>> = {
     "fixtures/reference/tasks.yaml",
     "packages/runtime/server-runtime/src/index.ts",
     "packages/targets/codegen-fetch/src/index.ts",
-    "packages/tools/http-suite/src/index.ts",
+    "crates/test-server/cases/body-above-limit.json",
     "scripts/consumers/targets/express4/overlay.base",
   ],
   "p6-react.yml": [
