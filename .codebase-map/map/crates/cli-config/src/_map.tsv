@@ -66,9 +66,11 @@ sym	crates/cli-config/src/compatibility_check.rs	InstalledVersions	struct	pub		T
 sym	crates/cli-config/src/compatibility_check.rs	OWN_VALIDATORS_ARTEFACT	constant	private	2	The artefact whose own validators import their library, as `OWN_VALIDATORS_ARTEFACT` of the node-server boundary files.
 sym	crates/cli-config/src/compatibility_check.rs	TestedSubject	struct	private		The majors a framework or a library is tested on.
 sym	crates/cli-config/src/compatibility_check.rs	allow_untested_item_of	function	private		The `allowUntested` item that accepts `installed`: its major, or its minor for a 0.x version.
+sym	crates/cli-config/src/compatibility_check.rs	check_allow_untested	function	pub(crate)	2	Checks the `allowUntested` items of `entry` against the framework and libraries of its target.
 sym	crates/cli-config/src/compatibility_check.rs	check_app_compatibility	function	pub		Reads each entry's installed framework version from its output directory, where the generated code resolves its imports, then checks the ...
 sym	crates/cli-config/src/compatibility_check.rs	check_compatibility	function	pub	4	Checks each entry's installed framework and library versions against the matrix.
 sym	crates/cli-config/src/compatibility_check.rs	check_entry	function	private	2	
+sym	crates/cli-config/src/compatibility_check.rs	check_framework_version	function	pub(crate)	2	Checks the installed version of the framework `entry` generates for against its tested majors.
 sym	crates/cli-config/src/compatibility_check.rs	check_library	function	private	2	
 sym	crates/cli-config/src/compatibility_check.rs	foreign_framework_problems	function	private	2	
 sym	crates/cli-config/src/compatibility_check.rs	framework_id_of	function	private	3	The framework of an `allowUntested` item: the text before its last `@`, all but the last character when it has none, as `slice(0, lastInd...
@@ -76,12 +78,13 @@ sym	crates/cli-config/src/compatibility_check.rs	is_selected	function	private	2
 sym	crates/cli-config/src/compatibility_check.rs	known_ids	function	private	2	
 sym	crates/cli-config/src/compatibility_check.rs	libraries_in_use	function	private	2	
 sym	crates/cli-config/src/compatibility_check.rs	majors_text	function	private	2	
+sym	crates/cli-config/src/compatibility_check.rs	majors_text_of	function	pub(crate)	2	The tested majors of `framework`, as a message lists them.
 sym	crates/cli-config/src/compatibility_check.rs	matrix_record_of	function	private	3	The record the matrix holds for the entry's target; none for a target the matrix does not record.
 sym	crates/cli-config/src/compatibility_check.rs	own_validators_library_problems	function	private	2	
 sym	crates/cli-config/src/compatibility_check.rs	read_installed_versions	function	private	2	The versions installed for `each`, whose target the matrix records as `record`; the problems of what is missing go to `problems`.
 sym	crates/cli-config/src/compatibility_check.rs	report_untested_major	function	private	3	
 sym	crates/cli-config/src/compatibility_check.rs	tested_major_warnings	function	private	2	
-sym	crates/cli-config/src/compatibility_check.rs	tested_majors_text	function	private	2	
+sym	crates/cli-config/src/compatibility_check.rs	tested_majors_of	function	private	3	
 sym	crates/cli-config/src/compatibility_check.rs	tested_on_of	function	private		
 sym	crates/cli-config/src/compatibility_check.rs	unrecorded_target_problems	function	private	2	
 file	crates/cli-config/src/config_file.rs	One `seampact.config.yaml` read with the loader's YAML rules: size, syntax and reserved keys.
@@ -203,6 +206,16 @@ file	crates/cli-config/src/framework_route_entry.rs	A server route outside the c
 sym	crates/cli-config/src/framework_route_entry.rs	FrameworkRouteEntry	struct	pub		A path or pattern, for one method or every method, with its reason.
 sym	crates/cli-config/src/framework_route_entry.rs	HttpMethod	enum	pub		The HTTP methods a framework route entry names.
 sym	crates/cli-config/src/framework_route_entry.rs	HttpMethod.as_str	method	pub		The method as the config and the generators write it: upper case.
+file	crates/cli-config/src/installed_modules.rs	The installed JVM modules a build tool hands over (`--installed <group:artifact>=<version>`): only the build resolves the compile classpa...
+sym	crates/cli-config/src/installed_modules.rs	InstalledModules	struct	pub		The modules on the compile classpath of the generated code; a module it does not hold is absent there.
+sym	crates/cli-config/src/installed_modules.rs	InstalledModules.parse	method	pub		Reads the values of `--installed`; `None` without one, since nothing is then known of the classpath.
+sym	crates/cli-config/src/installed_modules.rs	InstalledModules.version_of	method	pub		The version of `module`; `None` when the classpath does not hold it.
+sym	crates/cli-config/src/installed_modules.rs	JvmModule	enum	pub		A module whose version, or presence, a run reads.
+sym	crates/cli-config/src/installed_modules.rs	JvmModule.ALL	constant	pub		Every module, in the order the messages list them.
+sym	crates/cli-config/src/installed_modules.rs	JvmModule.coordinates	method	pub		The module's `<group>:<artifact>`.
+sym	crates/cli-config/src/installed_modules.rs	JvmModule.from_coordinates	method	private		
+sym	crates/cli-config/src/installed_modules.rs	ParseInstalledModulesError	enum	pub		Why the values of `--installed` are refused.
+sym	crates/cli-config/src/installed_modules.rs	listed_coordinates	function	pub(crate)		The coordinates of every module, as a message lists them.
 file	crates/cli-config/src/installed_version.rs	The installed version of a framework or library package, read from its `package.json` in the `node_modules` directories from a lookup dir...
 sym	crates/cli-config/src/installed_version.rs	DeclaredMajor	enum	private		What the `package.json` declares, or why it cannot be read.
 sym	crates/cli-config/src/installed_version.rs	FRAMEWORK_MISSING_CODE	constant	pub(crate)		The code of the problem for a package that is not installed in the project.
@@ -250,6 +263,7 @@ sym	crates/cli-config/src/lib.rs	document_plan	module	private
 sym	crates/cli-config/src/lib.rs	error	module	private		
 sym	crates/cli-config/src/lib.rs	find_root_config	module	private		
 sym	crates/cli-config/src/lib.rs	framework_route_entry	module	private		
+sym	crates/cli-config/src/lib.rs	installed_modules	module	private		
 sym	crates/cli-config/src/lib.rs	installed_version	module	private		
 sym	crates/cli-config/src/lib.rs	key_path	module	private		
 sym	crates/cli-config/src/lib.rs	key_problem	module	private		
@@ -269,6 +283,7 @@ sym	crates/cli-config/src/lib.rs	resolved_source	module	private
 sym	crates/cli-config/src/lib.rs	schema_failure	module	private		
 sym	crates/cli-config/src/lib.rs	schema_order	module	private		
 sym	crates/cli-config/src/lib.rs	schema_problems	module	private		
+sym	crates/cli-config/src/lib.rs	spring_compatibility	module	private		
 sym	crates/cli-config/src/lib.rs	symbolic_link	module	private		
 sym	crates/cli-config/src/lib.rs	target_entry_settings	module	private		
 sym	crates/cli-config/src/lib.rs	warnings_settings	module	private		
@@ -426,6 +441,18 @@ sym	crates/cli-config/src/schema_problems.rs	pattern_sentences	function	private	
 sym	crates/cli-config/src/schema_problems.rs	schema_error_problem	function	private	2	
 sym	crates/cli-config/src/schema_problems.rs	schema_error_problems	function	pub(crate)		The problems of the schema failures, without the ones a `oneOf` repeats or a key problem already reported.
 sym	crates/cli-config/src/schema_problems.rs	segment_from_end	function	private	3	`path.at(-n)` as a mapping key; a list position is no key.
+file	crates/cli-config/src/spring_compatibility.rs	The checks of an app's Spring Boot entries against the modules its build tool resolved: the runtime, Spring Boot and Spring Security.
+sym	crates/cli-config/src/spring_compatibility.rs	MATCHERS_MEMBER	constant	private		
+sym	crates/cli-config/src/spring_compatibility.rs	ReleaseNumbers	struct	private		The numbers of a release version.
+sym	crates/cli-config/src/spring_compatibility.rs	SPRING_SECURITY_OPTION	constant	private		
+sym	crates/cli-config/src/spring_compatibility.rs	check_spring_entries	function	pub(crate)		Checks the Spring Boot entries of `targets`; an app without one finds nothing, whatever `installed` holds.
+sym	crates/cli-config/src/spring_compatibility.rs	installed_not_given_warning	function	private	2	
+sym	crates/cli-config/src/spring_compatibility.rs	options_with_spring_security_default	function	pub		The options `each` generates with: a Spring Boot entry that leaves `springSecurity` out gets it off when `installed` holds no Spring Secu...
+sym	crates/cli-config/src/spring_compatibility.rs	release_numbers	function	private	3	The numbers of `<major>.<minor>.<patch>`; `None` for a prerelease or any other text.
+sym	crates/cli-config/src/spring_compatibility.rs	runtime_problem	function	private	2	The refusal of the installed runtime, `None` when it serves the code `target` generates: the same version does, and so does a later patch...
+sym	crates/cli-config/src/spring_compatibility.rs	spring_boot_support	function	pub(crate)		The framework the matrix records for a Spring Boot target; `None` for any other target.
+sym	crates/cli-config/src/spring_compatibility.rs	spring_boot_version	function	private	2	
+sym	crates/cli-config/src/spring_compatibility.rs	spring_security_problem	function	private	2	The refusal of `springSecurity` written on without the module its beans, or its matchers customizer, compile against.
 file	crates/cli-config/src/symbolic_link.rs	Whether a path is a symbolic link, the check before a write that would follow it.
 sym	crates/cli-config/src/symbolic_link.rs	is_path_taken	function	pub		Whether anything is at `path`, a dangling symbolic link included.
 sym	crates/cli-config/src/symbolic_link.rs	is_symbolic_link	function	pub	2	Whether `path` is a symbolic link, dangling or not; `false` when nothing is there.

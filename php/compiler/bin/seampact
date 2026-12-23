@@ -1,0 +1,42 @@
+#!/usr/bin/env php
+<?php
+
+// vendor/bin/seampact: runs the pinned seampact binary with the arguments it is given.
+
+declare(strict_types=1);
+
+use Seampact\Compiler\Launcher;
+
+// Composer's bin proxy names the autoloader; the file run by its own path finds it from the package's place.
+$autoloadCandidates = [$GLOBALS['_composer_autoload_path'] ?? null, __DIR__ . '/../../../autoload.php', __DIR__ . '/../vendor/autoload.php'];
+$autoload = null;
+foreach ($autoloadCandidates as $candidate) {
+    if (is_string($candidate) && is_file($candidate)) {
+        $autoload = $candidate;
+        break;
+    }
+}
+
+if ($autoload === null) {
+    fwrite(STDERR, "seampact: Composer's autoloader was not found. Fix: Run `composer install` first.\n");
+    exit(1);
+}
+
+require $autoload;
+
+$projectDirectory = getcwd();
+if ($projectDirectory === false) {
+    fwrite(STDERR, "seampact: the working directory cannot be read. Fix: Run the command from the project's root directory.\n");
+    exit(Launcher::EXIT_REFUSED);
+}
+
+$arguments = is_array($_SERVER['argv'] ?? null) ? array_slice($_SERVER['argv'], 1) : [];
+
+exit(Launcher::run(
+    array_values(array_filter($arguments, is_string(...))),
+    $projectDirectory,
+    dirname(realpath($autoload) ?: $autoload),
+    getenv(),
+    STDOUT,
+    STDERR,
+));

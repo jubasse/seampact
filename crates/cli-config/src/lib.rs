@@ -24,6 +24,7 @@ mod document_plan;
 mod error;
 mod find_root_config;
 mod framework_route_entry;
+mod installed_modules;
 mod installed_version;
 mod key_path;
 mod key_problem;
@@ -43,6 +44,7 @@ mod resolved_source;
 mod schema_failure;
 mod schema_order;
 mod schema_problems;
+mod spring_compatibility;
 mod symbolic_link;
 mod target_entry_settings;
 mod warnings_settings;
@@ -80,6 +82,7 @@ pub use document_plan::{
 pub use error::CliConfigError;
 pub use find_root_config::{RootDiscovery, find_root_config};
 pub use framework_route_entry::{FrameworkRouteEntry, HttpMethod};
+pub use installed_modules::{InstalledModules, JvmModule, ParseInstalledModulesError};
 pub use installed_version::{
     InstalledPackageRole, InstalledVersion, InstalledVersionOutcome, read_installed_version,
     read_runtime_version,
@@ -105,6 +108,7 @@ pub use read_workspace_configs::{
     LoadedWorkspace, LoadedWorkspaceApp, ReadWorkspaceOutcome, read_workspace_configs,
 };
 pub use resolved_source::ResolvedSource;
+pub use spring_compatibility::options_with_spring_security_default;
 pub use symbolic_link::{is_path_taken, is_symbolic_link};
 pub use target_entry_settings::{ConfiguredTargetEntry, FrameworkDocsSwitch, TargetEntrySettings};
 pub use warnings_settings::WarningsSettings;

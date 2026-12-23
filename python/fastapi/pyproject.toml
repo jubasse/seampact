@@ -34,8 +34,8 @@ Source = "https://github.com/jubasse/seampact"
 Issues = "https://github.com/jubasse/seampact/issues"
 
 [project.optional-dependencies]
-# What the generator itself needs; a production install of an app leaves it out.
-generate = ["seampact-codegen[generate]==1.1.0", "seampact-ir==1.1.0"]
+# The `seampact` command and the binary that generates the code; a production install of an app leaves it out.
+generate = ["seampact-compiler==1.1.0"]
 
 [project.entry-points."seampact.generators"]
 fastapi = "seampact.fastapi.generator:FastApiGenerator"
@@ -49,5 +49,5 @@ include = ["src/seampact", "LICENSE"]
 
 [tool.uv.sources]
 seampact-codegen = { workspace = true }
+seampact-compiler = { workspace = true }
 seampact-hooks = { workspace = true }
-seampact-ir = { workspace = true }

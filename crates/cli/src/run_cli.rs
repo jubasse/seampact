@@ -5,8 +5,9 @@ use std::ffi::OsString;
 
 use camino::Utf8PathBuf;
 use seampact_bundle::BundleNamedVersionOverride;
-use seampact_cli_config::unlocated_problem;
-use seampact_cli_config::{CliIo, print_problems, printable_field};
+use seampact_cli_config::{
+    CliIo, InstalledModules, print_problems, printable_field, unlocated_problem,
+};
 use seampact_generate::LocalBundles;
 use seampact_paths::node_path;
 use seampact_target::Registry;
@@ -14,7 +15,7 @@ use seampact_test_harness::SuiteProfile;
 use seampact_writer::HandEditPolicy;
 
 use crate::bundle_command::{BundleCommandOptions, BundleOutputFlag, bundle_command};
-use crate::check_command::check_command;
+use crate::check_command::{CheckOptions, check_command};
 use crate::command::Command;
 use crate::compile_command::{CompileOutputs, EditorSchemasMode, compile_command};
 use crate::config_location::{ConfigLocation, command_config_location, config_location};
@@ -23,6 +24,7 @@ use crate::explain_command::explain_command;
 use crate::generate_command::{GenerateOptions, generate_command};
 use crate::init_command::{EditorSchemasPolicy, InitOptions, InitWrite, init_command};
 use crate::init_starter::StarterContent;
+use crate::layout_command::layout_command;
 use crate::lint_command::lint_command;
 use crate::test_client_command::{TestClientOptions, test_client_command};
 use crate::test_server_command::{
@@ -106,6 +108,7 @@ pub(crate) fn run_command_with(
         Command::Explain => run_explain(rest, io),
         Command::Bundle => run_bundle(rest, io),
         Command::Test => run_test(rest, io),
+        Command::Layout => run_layout(rest, io),
     }
 }
 
@@ -580,19 +583,27 @@ fn pack_contract_of(
     }))
 }
 
-/// The options `generate` and `check` share: where the config is and the local bundles.
-const PLUGIN_RUN_OPTIONS: [OptionSpec; 4] = [
+/// The options that say where the config of a plugin run is.
+const PLUGIN_CONFIG_OPTIONS: [OptionSpec; 3] = [
     text_option("config"),
     text_option("app-directory"),
+    text_option("config-name"),
+];
+
+/// The options `generate` and `check` share beside those of the config.
+const PLUGIN_RUN_OPTIONS: [OptionSpec; 2] = [
     OptionSpec {
         name: "bundle-directory",
         kind: OptionKind::TextList,
     },
-    text_option("config-name"),
+    OptionSpec {
+        name: "installed",
+        kind: OptionKind::TextList,
+    },
 ];
 
-/// What `generate` and `check` run on: the app config, the file its text is read from when a
-/// host hands it over (`--app-directory`), and the bundle directories handed over per source.
+/// What `generate`, `check` and `layout` run on: the app config, the file its text is read from when a
+/// host hands it over (`--app-directory`), and what a build plugin already resolved.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct PluginRun {
     /// The app config and its display name.
@@ -601,13 +612,18 @@ pub(crate) struct PluginRun {
     pub(crate) text_file: Option<Utf8PathBuf>,
     /// The bundle directory of each source, `--bundle-directory <source>=<dir>`.
     pub(crate) local_bundles: LocalBundles,
+    /// The modules of the compile classpath, `--installed <group:artifact>=<version>`; `layout`
+    /// takes none.
+    pub(crate) installed_modules: Option<InstalledModules>,
 }
 
 fn run_generate(args: &[String], registry: &Registry, io: &mut dyn CliIo) -> Result<i32, CliError> {
-    let mut options = PLUGIN_RUN_OPTIONS.to_vec();
-
-    options.push(flag_option("force"));
-
+    let options = [
+        PLUGIN_CONFIG_OPTIONS.as_slice(),
+        &PLUGIN_RUN_OPTIONS,
+        &[flag_option("force")],
+    ]
+    .concat();
     let parsed = match parse_command_args(args, &options, Positionals::Refused) {
         Ok(parsed) => parsed,
         Err(error) => return Ok(usage_error(io, error.message())),
@@ -625,8 +641,16 @@ fn run_generate(args: &[String], registry: &Registry, io: &mut dyn CliIo) -> Res
     generate_command(&run, registry, io, GenerateOptions { on_hand_edit })
 }
 
+const BUILD_DIRECTORY_OPTION: &str = "build-directory";
+
 fn run_check(args: &[String], registry: &Registry, io: &mut dyn CliIo) -> Result<i32, CliError> {
-    let parsed = match parse_command_args(args, &PLUGIN_RUN_OPTIONS, Positionals::Refused) {
+    let options = [
+        PLUGIN_CONFIG_OPTIONS.as_slice(),
+        &PLUGIN_RUN_OPTIONS,
+        &[text_option(BUILD_DIRECTORY_OPTION)],
+    ]
+    .concat();
+    let parsed = match parse_command_args(args, &options, Positionals::Refused) {
         Ok(parsed) => parsed,
         Err(error) => return Ok(usage_error(io, error.message())),
     };
@@ -635,14 +659,43 @@ fn run_check(args: &[String], registry: &Registry, io: &mut dyn CliIo) -> Result
         Err(message) => return Ok(usage_error(io, &message)),
     };
 
-    check_command(&run, registry, io)
+    // An empty value would resolve to the working directory and skip the whole project.
+    if parsed.text(BUILD_DIRECTORY_OPTION) == Some("") {
+        return Ok(usage_error(
+            io,
+            "`--build-directory` takes a directory, not an empty value.",
+        ));
+    }
+
+    let options = CheckOptions {
+        build_directory: parsed
+            .text(BUILD_DIRECTORY_OPTION)
+            .map(|directory| node_path::resolve(io.cwd(), directory)),
+    };
+
+    check_command(&run, registry, io, &options)
 }
 
-/// The run `generate` or `check` reads, or the usage message refusing its flags.
+fn run_layout(args: &[String], io: &mut dyn CliIo) -> Result<i32, CliError> {
+    let parsed = match parse_command_args(args, &PLUGIN_CONFIG_OPTIONS, Positionals::Refused) {
+        Ok(parsed) => parsed,
+        Err(error) => return Ok(usage_error(io, error.message())),
+    };
+    let run = match plugin_run_of(&parsed, io) {
+        Ok(run) => run,
+        Err(message) => return Ok(usage_error(io, &message)),
+    };
+
+    layout_command(&run, io)
+}
+
+/// The run `generate`, `check` or `layout` reads, or the usage message refusing its flags.
 fn plugin_run_of(parsed: &ParsedArgs, io: &dyn CliIo) -> Result<PluginRun, String> {
     let config = parsed.text("config");
     let app_directory = parsed.text("app-directory");
     let config_name = parsed.text("config-name");
+    let installed_modules =
+        InstalledModules::parse(parsed.texts("installed")).map_err(|error| error.to_string())?;
     let mut local_bundles = LocalBundles::new();
 
     for pair in parsed.texts("bundle-directory") {
@@ -686,6 +739,7 @@ fn plugin_run_of(parsed: &ParsedArgs, io: &dyn CliIo) -> Result<PluginRun, Strin
             location: command_config_location(io.cwd(), config),
             text_file: None,
             local_bundles,
+            installed_modules,
         });
     };
 
@@ -708,6 +762,7 @@ fn plugin_run_of(parsed: &ParsedArgs, io: &dyn CliIo) -> Result<PluginRun, Strin
         },
         text_file: Some(node_path::resolve(io.cwd(), config)),
         local_bundles,
+        installed_modules,
     })
 }
 

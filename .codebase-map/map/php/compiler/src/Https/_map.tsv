@@ -1,0 +1,37 @@
+dir	php/compiler/src/Https		
+file	php/compiler/src/Https/HttpsDownload.php	
+sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload	class	public		A download over HTTPS, streamed chunk by chunk to a sink.
+sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload.__construct	method	public		
+sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload.cappedBody	method	private	2	
+sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload.connect	method	private	2	
+sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload.context	method	private	2	
+sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload.get	method	private	2	Null once a 200's body is streamed, else the head of the answer, or the failure.
+sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload.head	method	private	3	
+sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload.isHttpsUrl	method	public		
+sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload.read	method	private	6	The next bytes of the answer, '' at its end, or the failure.
+sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload.redirectRefusal	method	private	2	
+sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload.request	method	private	5	A user name and password in the URL are sent as basic credentials, as PHP's https wrapper does.
+sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload.resolved	method	private	3	
+sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload.stream	method	public		Streams the body `$url` answers into `$sink`, or says why it stopped; the sink may have received part of it.
+sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload.tookTooLong	method	private	5	
+sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload.untriedReason	method	public		Why `$url` is not requested at all, or null when it may be.
+sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload.withoutUrl	method	private	2	PHP's socket warnings may repeat the URL, which may hold a token; the printable form replaces it.
+file	php/compiler/src/Https/HttpsFailure.php	
+sym	php/compiler/src/Https/HttpsFailure.php	HttpsFailure	class	public		Why a download stopped: the URL that failed (after redirects), what happened to it, and, for a body over the cap, the bytes received so far.
+sym	php/compiler/src/Https/HttpsFailure.php	HttpsFailure.__construct	method	public		
+file	php/compiler/src/Https/HttpsHead.php	
+sym	php/compiler/src/Https/HttpsHead.php	HttpsHead	class	public		The status line and headers of one answer, as far as the download reads them: the status, the `Location` headers of a redirect, the `Cont...
+sym	php/compiler/src/Https/HttpsHead.php	HttpsHead.__construct	method	private		
+sym	php/compiler/src/Https/HttpsHead.php	HttpsHead.contentLength	method	private	2	The one length the headers give, null without one, false for a value that is not a number or two that differ.
+sym	php/compiler/src/Https/HttpsHead.php	HttpsHead.parse	method	public		`$head` is the text before the blank line; `$url` names the answer in a failure.
+file	php/compiler/src/Https/PrintableUrl.php	
+sym	php/compiler/src/Https/PrintableUrl.php	PrintableUrl	class	public		A URL as a message may print it: the user name, the password, the query and the fragment are dropped, since a token in them would land in...
+sym	php/compiler/src/Https/PrintableUrl.php	PrintableUrl.__construct	method	private		
+sym	php/compiler/src/Https/PrintableUrl.php	PrintableUrl.of	method	public		
+file	php/compiler/src/Https/UntrustedText.php	
+sym	php/compiler/src/Https/UntrustedText.php	UntrustedText	class	public		Untrusted text in a message, as the compiler's `quote` prints it: in single quotes, at most 80 code points, the C0, DEL and C1 controls, ...
+sym	php/compiler/src/Https/UntrustedText.php	UntrustedText.__construct	method	private		
+sym	php/compiler/src/Https/UntrustedText.php	UntrustedText.codePointOf	method	private	2	The unsafe code points are all in the Basic Multilingual Plane: one to three UTF-8 bytes.
+sym	php/compiler/src/Https/UntrustedText.php	UntrustedText.isUtf8	method	public	2	
+sym	php/compiler/src/Https/UntrustedText.php	UntrustedText.quoted	method	public		
+sym	php/compiler/src/Https/UntrustedText.php	UntrustedText.utf8OrReplaced	method	public	2	`$value` when it is UTF-8; otherwise each byte outside ASCII as U+FFFD.

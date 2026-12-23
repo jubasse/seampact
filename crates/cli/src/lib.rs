@@ -23,6 +23,7 @@ mod git_ignore;
 mod init_command;
 mod init_modelines;
 mod init_starter;
+mod layout_command;
 mod line_end;
 mod lint_command;
 mod modelines;
@@ -32,6 +33,7 @@ mod run_cli;
 mod stop;
 mod test_client_command;
 mod test_server_command;
+mod unwritten_build_output;
 
 use seampact_diagnostics::RuleId;
 

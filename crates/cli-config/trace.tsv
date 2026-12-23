@@ -121,5 +121,5 @@ src/compatibility_check.rs#libraries_in_use	packages/core/cli/src/config/compati
 src/compatibility_check.rs#is_selected	packages/core/cli/src/config/compatibility-check.ts#isSelected
 src/compatibility_check.rs#own_validators_library_problems	packages/core/cli/src/config/compatibility-check.ts#ownValidatorsLibraryProblems
 src/compatibility_check.rs#known_ids	packages/core/cli/src/config/compatibility-check.ts#knownIds
-src/compatibility_check.rs#tested_majors_text	packages/core/cli/src/config/compatibility-check.ts#testedMajorsText
+src/compatibility_check.rs#majors_text_of	packages/core/cli/src/config/compatibility-check.ts#testedMajorsText
 src/compatibility_check.rs#framework_id_of	packages/core/cli/src/config/compatibility-check.ts#frameworkIdOf

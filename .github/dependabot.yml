@@ -79,6 +79,7 @@ updates:
     target-branch: develop
     directories:
       - "/php/codegen"
+      - "/php/compiler"
       - "/php/hooks"
       - "/php/ir"
       - "/php/laravel"

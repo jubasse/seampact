@@ -1,0 +1,7 @@
+dir	php/compiler/src		
+sub	php/compiler/src/Binary	
+sub	php/compiler/src/Https	
+file	php/compiler/src/Launcher.php	
+sym	php/compiler/src/Launcher.php	Launcher	class	public		The `seampact` command of a PHP project: gets the binary the root package pins, checks it and runs it from the project directory.
+sym	php/compiler/src/Launcher.php	Launcher.__construct	method	private		
+sym	php/compiler/src/Launcher.php	Launcher.run	method	public		

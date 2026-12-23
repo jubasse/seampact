@@ -1,0 +1,6 @@
+dir	php/compiler/bin		
+file	php/compiler/bin/seampact	vendor/bin/seampact: runs the pinned seampact binary with the arguments it is given.
+sym	php/compiler/bin/seampact	arguments	variable	public	-	
+sym	php/compiler/bin/seampact	autoload	variable	public	-	
+sym	php/compiler/bin/seampact	autoloadCandidates	variable	public	-	Composer's bin proxy names the autoloader; the file run by its own path finds it from the package's place.
+sym	php/compiler/bin/seampact	projectDirectory	variable	public	-	

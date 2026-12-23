@@ -1,4 +1,5 @@
 dir	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner		
+sub	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/binary	The seampact binary as the build plugins run it: its pins...
 file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppLayout.kt	
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppLayout.kt	AppLayout	class	public		What the build must know of the app config before a run: the output root of each JVM entry (the generated Java sources), the `path` sourc...
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppLayout.kt	AppLayout.documentDirectories	constant	public		
@@ -152,6 +153,41 @@ sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Genera
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/GenerateRun.kt	Generated.warnings	constant	public	2	
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/GenerateRun.kt	Refused.problems	constant	public		
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/GenerateRun.kt	generate	method	public	2	Generates each JVM target entry of the app config into its output root (ADR 0015 "Writing files").
+file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	CONFIG_FILE_NAME	constant	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	DSL_CONFIG_PREFIX	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	DSL_CONFIG_SUFFIX	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	Exited.status	constant	public	2	The binary ran and printed its own lines; [status] is its exit code.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	LaunchCommand	class	public		The commands of the binary a build plugin runs.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	LaunchCommand.command	constant	public		The commands of the binary a build plugin runs.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	LaunchOutcome	interface	public		The outcome of [launch].
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	LaunchOutcome.Exited	class	public		The binary ran and printed its own lines; [status] is its exit code.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	LaunchOutcome.Refused	class	public		The launcher's own refusal; nothing ran.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	LaunchSettings	class	public		What one launch reads from its build.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	LaunchSettings.appDirectory	constant	public	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	LaunchSettings.binary	constant	public	18	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	LaunchSettings.binaryCacheDirectory	constant	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	LaunchSettings.buildTool	constant	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	LaunchSettings.bundleDirectories	constant	public	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	LaunchSettings.dslName	constant	public	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	LaunchSettings.dslTree	constant	public	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	LaunchSettings.environment	constant	public	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	LaunchSettings.resolveBinaryArtefact	constant	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	LaunchSettings.temporaryDirectory	constant	public	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	Refused.code	constant	public	2	The launcher's own refusal; nothing ran.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	Refused.fix	constant	public		The launcher's own refusal; nothing ran.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	Refused.message	constant	public		The launcher's own refusal; nothing ran.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	Refused.text	constant	public		The one line a build prints, in the binary's own format.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	artefactUnresolved	method	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	bundleArguments	method	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	configBesideDsl	method	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	contradictionIn	method	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	installPinned	method	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	launch	method	public	3	Runs the pinned seampact binary on the app: the launcher holds no generation logic, so what the binary prints goes to [output] and its ex...
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	launchedPin	method	public	2	The binary the build launches, from the pins this jar embeds and the build file's override, on [host].
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	launcherPins	method	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	refusedBy	method	private	4	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	withDslConfig	method	private	2	The DSL's config lives only as long as the run.
 file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	ALLOW_UNTESTED_KEY	constant	private		
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	ERROR_LEVEL	constant	private		

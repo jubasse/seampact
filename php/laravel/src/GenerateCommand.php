@@ -5,23 +5,33 @@ declare(strict_types=1);
 namespace Seampact\Laravel;
 
 use Illuminate\Console\Command;
-use Seampact\Ir\Run\Command as SeampactCommand;
+use Seampact\Compiler\Launcher;
 use Seampact\Laravel\Runtime\ContractServiceProvider;
 
 /**
- * `php artisan seampact:generate`: runs `vendor/bin/seampact generate` from the app's base path, with its options, so
- * an app generates its contract code without leaving artisan.
+ * `php artisan seampact:generate`: runs the seampact binary's `generate` from the app's base path through the launcher
+ * of `seampact/compiler`, a development dependency of the app, so it generates its contract code without leaving
+ * artisan.
  */
 final class GenerateCommand extends Command
 {
+    private const PACKAGE_MISSING = 'binary.package-missing: seampact:generate runs the seampact binary of the package '
+        . 'seampact/compiler, which is not installed. Fix: Run `composer require --dev seampact/compiler`.';
+
     /** @var string */
-    protected $signature = ContractServiceProvider::GENERATE_COMMAND . ' {--force : Overwrite generated files edited by hand} {--config= : The seampact config file to read}';
+    protected $signature = ContractServiceProvider::GENERATE_COMMAND . ' {--force : Overwrite generated files edited by hand} {--config= : The seampact config file to read, relative to the base path of the app}';
 
     /** @var string */
     protected $description = 'Generate the contract code of every seampact target entry of the app.';
 
     public function handle(): int
     {
+        if (!class_exists(Launcher::class)) {
+            $this->output->getErrorStyle()->writeln(self::PACKAGE_MISSING);
+
+            return self::FAILURE;
+        }
+
         $arguments = ['generate'];
         if ($this->option('force') === true) {
             $arguments[] = '--force';
@@ -31,9 +41,6 @@ final class GenerateCommand extends Command
             array_push($arguments, '--config', $config);
         }
 
-        $vendorDirectory = $this->laravel->basePath('vendor');
-        $environment = array_filter(getenv(), is_string(...));
-
-        return SeampactCommand::run($arguments, $this->laravel->basePath(), $vendorDirectory, $environment, STDOUT, STDERR);
+        return Launcher::run($arguments, $this->laravel->basePath(), $this->laravel->basePath('vendor'), getenv(), STDOUT, STDERR);
     }
 }

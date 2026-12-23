@@ -27,7 +27,7 @@ sym	php/symfony/src/EndpointsInterfaces.php	EndpointsInterfaces	class	public		Th
 sym	php/symfony/src/EndpointsInterfaces.php	EndpointsInterfaces.__construct	method	public		
 sym	php/symfony/src/EndpointsInterfaces.php	EndpointsInterfaces.files	method	public		
 file	php/symfony/src/GenerateCommand.php	
-sym	php/symfony/src/GenerateCommand.php	GenerateCommand	class	public		`bin/console seampact:generate`: runs `vendor/bin/seampact generate` from the app's project directory, with its options, so an app genera...
+sym	php/symfony/src/GenerateCommand.php	GenerateCommand	class	public		`bin/console seampact:generate`: runs the seampact binary's `generate` from the app's project directory through the launcher of `seampact...
 sym	php/symfony/src/GenerateCommand.php	GenerateCommand.__construct	method	public		
 sym	php/symfony/src/GenerateCommand.php	GenerateCommand.configure	method	protected		
 sym	php/symfony/src/GenerateCommand.php	GenerateCommand.execute	method	protected		

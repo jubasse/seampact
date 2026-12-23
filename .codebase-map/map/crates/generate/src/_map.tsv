@@ -229,7 +229,7 @@ sym	crates/generate/src/refusal_problem.rs	names_pointer	function	private		Wheth
 sym	crates/generate/src/refusal_problem.rs	problem_from_refusal	function	pub		The problem a target's refusal prints: its message followed by the operation and IR member it names when the message does not, and the co...
 sym	crates/generate/src/refusal_problem.rs	problems_at_api	function	pub(crate)		The problems of `refusals` of the contract of `api`, each at the location `location_of` gives and at the position in the contract it names.
 file	crates/generate/src/run_preparation.rs	The preparation of a run of generate or check: the config read, each app planned and generated in memory, and every write checked before ...
-sym	crates/generate/src/run_preparation.rs	PlanInputs	struct	pub		What a run takes besides the config: the bundles its host already fetched.
+sym	crates/generate/src/run_preparation.rs	PlanInputs	struct	pub		What a run takes besides the config: the bundles its host already fetched and the module versions only its build tool knows.
 sym	crates/generate/src/run_preparation.rs	PlannedApp	struct	private		An app with its plan.
 sym	crates/generate/src/run_preparation.rs	RunApp	struct	private		An app of the run: its name in a root's `apps`, absent for a run of one app.
 sym	crates/generate/src/run_preparation.rs	RunConfigLocation	struct	pub		The app or root config a run reads: its file, the name problems give it, and the file its text is read from when a host hands it over.

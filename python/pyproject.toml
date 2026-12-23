@@ -174,11 +174,12 @@ filterwarnings = ["error"]
 
 # Read by `pytest --cov` in CI. Each entry is the package directory of one member of `scripts/coverage-floors/floors.json`:
 # coverage.py lists every file of a directory path, so a module no test imports reports 0%. Naming `src` instead would
-# skip such a module, because `seampact/` is a namespace directory. `compiler` has no executable source and is not listed.
+# skip such a module, because `seampact/` is a namespace directory.
 [tool.coverage.run]
 branch = true
 source = [
     "codegen/src/seampact/codegen",
+    "compiler/src/seampact/compiler",
     "django/src/seampact/django",
     "drf/src/seampact/drf",
     "fastapi/src/seampact/fastapi",

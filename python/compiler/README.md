@@ -1,11 +1,22 @@
 # seampact-compiler
 
-The seampact compiler binary for one platform, installed with the seampact-ir[compiler] extra.
+The `seampact` command for Python projects: the wheel holds the seampact binary of your platform, which the command checks against its SHA-256 and runs.
 
 ```sh
-pip install "seampact-ir[compiler]"
+uv add --dev seampact-compiler
+uv run seampact generate
 ```
+
+With pip, `pip install seampact-compiler`, then `seampact generate`, or `python -m seampact.compiler generate`. Every argument goes to the binary unchanged; `seampact help` lists the commands. To run your own build, set it in your root `pyproject.toml`:
+
+```toml
+[tool.seampact.binary]
+path = "<file>"
+sha256 = "<its SHA-256>"
+```
+
+The macOS binaries are signed ad hoc only, which a pip install does not need.
 
 Guide: https://jubasse.github.io/seampact/concepts/packages/
 
-The seampact compiler binary for one platform, as a wheel: `seampact-ir[compiler]` installs it and runs it after checking its SHA-256 against the pins of `seampact-ir`. The macOS binaries are signed ad hoc only, which a pip install does not need.
+Part of [seampact](https://github.com/jubasse/seampact). Documentation: https://jubasse.github.io/seampact/

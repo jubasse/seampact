@@ -4,8 +4,8 @@
 use camino::Utf8Path;
 use indexmap::IndexMap;
 use seampact_cli_config::{
-    CliIo, CliProblem, LoadedAppConfig, LoadedWorkspace, Problems, ReadRunConfigOutcome,
-    ResolvedSource, RunConfig, read_run_config, unlocated_problem,
+    CliIo, CliProblem, InstalledModules, LoadedAppConfig, LoadedWorkspace, Problems,
+    ReadRunConfigOutcome, ResolvedSource, RunConfig, read_run_config, unlocated_problem,
 };
 use seampact_target::{CompatibilityMatrix, Registry};
 use seampact_writer::HandEditPolicy;
@@ -32,11 +32,14 @@ pub struct RunConfigLocation<'run> {
     pub text_file: Option<&'run Utf8Path>,
 }
 
-/// What a run takes besides the config: the bundles its host already fetched.
+/// What a run takes besides the config: the bundles its host already fetched and the module
+/// versions only its build tool knows.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct PlanInputs<'run> {
     /// The bundle directory of each source, never fetched.
     pub local_bundles: &'run LocalBundles,
+    /// The JVM modules on the app's compile classpath; `None` when the host gave none.
+    pub installed_modules: Option<&'run InstalledModules>,
 }
 
 /// An app of the run: its name in a root's `apps`, absent for a run of one app.

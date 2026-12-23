@@ -1,0 +1,46 @@
+{
+  "name": "seampact/compiler",
+  "description": "The seampact command for PHP projects: gets the seampact binary pinned by its SHA-256, checks it and runs it.",
+  "type": "library",
+  "license": "MIT",
+  "keywords": ["cli", "generator", "php", "seampact", "api-contract", "openapi", "codegen"],
+  "homepage": "https://jubasse.github.io/seampact/concepts/packages/",
+  "support": {
+    "docs": "https://jubasse.github.io/seampact/",
+    "issues": "https://github.com/jubasse/seampact/issues",
+    "source": "https://github.com/jubasse/seampact"
+  },
+  "bin": ["bin/seampact"],
+  "require": {
+    "php": ">=8.3.36 <8.4 || >=8.4.27 <8.5 || >=8.5.12",
+    "ext-json": "*"
+  },
+  "require-dev": {
+    "phpstan/phpstan": "2.2.16",
+    "phpunit/phpunit": "11.5.56"
+  },
+  "suggest": {
+    "ext-openssl": "Downloads the seampact binary over HTTPS; not needed with a local `extra.seampact.binary.path`.",
+    "ext-posix": "Checks that only your user can write the seampact binary cache; needed to run the binary on Linux and macOS."
+  },
+  "autoload": {
+    "psr-4": {
+      "Seampact\\Compiler\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Seampact\\Compiler\\Tests\\": "tests/"
+    }
+  },
+  "config": {
+    "platform": {
+      "php": "8.3.36"
+    },
+    "sort-packages": true
+  },
+  "scripts": {
+    "test": "phpunit",
+    "analyse": "phpstan analyse"
+  }
+}

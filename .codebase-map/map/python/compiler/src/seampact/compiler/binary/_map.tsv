@@ -1,0 +1,158 @@
+dir	python/compiler/src/seampact/compiler/binary		The seampact binary of a Python project: found, checked a...
+file	python/compiler/src/seampact/compiler/binary/__init__.py	The seampact binary of a Python project: found, checked against its SHA-256, copied into a private cache and run.
+sym	python/compiler/src/seampact/compiler/binary/__init__.py	__all__	variable	protected		
+file	python/compiler/src/seampact/compiler/binary/absolute_path.py	Absolute paths for the binary channel: a path is made absolute once, before any check, and then used as is, so the
+sym	python/compiler/src/seampact/compiler/binary/absolute_path.py	_WINDOWS_DRIVE_PATH	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/absolute_path.py	is_absolute	function	public		Whether `path` is absolute on this host: `is_absolute_on_windows` on Windows, else `is_absolute_on_posix`.
+sym	python/compiler/src/seampact/compiler/binary/absolute_path.py	is_absolute_on_posix	function	public	3	A path from the filesystem root; `\\x` and `C:/x` are relative names on POSIX.
+sym	python/compiler/src/seampact/compiler/binary/absolute_path.py	is_absolute_on_windows	function	public	3	A drive path, a UNC path or a path from the root of the current drive.
+sym	python/compiler/src/seampact/compiler/binary/absolute_path.py	resolved	function	public		`path` itself when absolute, else `path` below the working directory of this process.
+file	python/compiler/src/seampact/compiler/binary/binary_format.py	The platform an executable is built for, read from the header of the ELF, Mach-O or PE format and named as Python
+sym	python/compiler/src/seampact/compiler/binary/binary_format.py	_DOS_MAGIC	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/binary_format.py	_ELF_MACHINE_OFFSET	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/binary_format.py	_ELF_MAGIC	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/binary_format.py	_ELF_PLATFORMS	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/binary_format.py	_HEADER_BYTES	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/binary_format.py	_MACHINE_BYTES	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/binary_format.py	_MACH_O_64_MAGIC	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/binary_format.py	_MACH_O_CPU_BYTES	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/binary_format.py	_MACH_O_CPU_OFFSET	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/binary_format.py	_MACH_O_PLATFORMS	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/binary_format.py	_PE_MAGIC	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/binary_format.py	_PE_OFFSET_BYTES	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/binary_format.py	_PE_OFFSET_OFFSET	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/binary_format.py	_PE_PLATFORMS	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/binary_format.py	_bytes_at	function	protected	6	
+sym	python/compiler/src/seampact/compiler/binary/binary_format.py	_pe_platform	function	protected	2	
+sym	python/compiler/src/seampact/compiler/binary/binary_format.py	platform_of_header	function	public	2	The platform the header names, or `None` for a format or a machine it does not know, which the system judges.
+sym	python/compiler/src/seampact/compiler/binary/binary_format.py	refuse_other_platform	function	public		Raises `binary.platform-mismatch` when the header of `file` names another platform than `host`.
+file	python/compiler/src/seampact/compiler/binary/cache_root.py	The binary cache root: `$XDG_CACHE_HOME/seampact`, else `$HOME/.cache/seampact`; on Windows
+sym	python/compiler/src/seampact/compiler/binary/cache_root.py	_DIRECTORY	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/cache_root.py	_IGNORED_WHEN_RELATIVE	variable	protected		A relative value of this variable is ignored (XDG Base Directory specification); others are refused.
+sym	python/compiler/src/seampact/compiler/binary/cache_root.py	_relative	function	protected	2	
+sym	python/compiler/src/seampact/compiler/binary/cache_root.py	locate_cache_root	function	public		An absolute path.
+file	python/compiler/src/seampact/compiler/binary/cache_safety.py	The cache checks run on the private copy of the binary before each start (`binary.cache-unsafe`).
+sym	python/compiler/src/seampact/compiler/binary/cache_safety.py	CacheSafety	class	public		
+sym	python/compiler/src/seampact/compiler/binary/cache_safety.py	unsafe_cache_path	function	public		
+file	python/compiler/src/seampact/compiler/binary/compiler_binary.py	The binary a Python project runs: the one the root project's `[tool.seampact.binary]` pins (a dependency's is
+sym	python/compiler/src/seampact/compiler/binary/compiler_binary.py	_FILE_NAME	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/compiler_binary.py	_Install	variable	protected		Installs the pinned binary into a cache root, under a file name and a cache rule.
+sym	python/compiler/src/seampact/compiler/binary/compiler_binary.py	_WINDOWS_FILE_NAME	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/compiler_binary.py	_download_install	function	protected	2	
+sym	python/compiler/src/seampact/compiler/binary/compiler_binary.py	_host_cache_safety	function	protected	2	
+sym	python/compiler/src/seampact/compiler/binary/compiler_binary.py	_local_install	function	protected	3	
+sym	python/compiler/src/seampact/compiler/binary/compiler_binary.py	_path_source	function	protected	2	
+sym	python/compiler/src/seampact/compiler/binary/compiler_binary.py	_wheel_source	function	protected	2	
+sym	python/compiler/src/seampact/compiler/binary/compiler_binary.py	install_compiler_binary	function	public		
+file	python/compiler/src/seampact/compiler/binary/dependency_overrides.py	Refuses a `[tool.seampact.binary]` table set outside the root project (`binary.override-not-root`), so a
+sym	python/compiler/src/seampact/compiler/binary/dependency_overrides.py	_DIRECT_URL_FILE	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/dependency_overrides.py	_FILE_SCHEME	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/dependency_overrides.py	_local_directory_url	function	protected	2	
+sym	python/compiler/src/seampact/compiler/binary/dependency_overrides.py	_local_installs	function	protected	2	
+sym	python/compiler/src/seampact/compiler/binary/dependency_overrides.py	_reachable_pyproject_files	function	protected	2	
+sym	python/compiler/src/seampact/compiler/binary/dependency_overrides.py	_table	function	protected	2	
+sym	python/compiler/src/seampact/compiler/binary/dependency_overrides.py	_workspace_members	function	protected	2	
+sym	python/compiler/src/seampact/compiler/binary/dependency_overrides.py	refuse_dependency_overrides	function	public		
+file	python/compiler/src/seampact/compiler/binary/download.py	Where the compiler binary is downloaded from, and how: a release asset of the seampact GitHub releases, or a mirror
+sym	python/compiler/src/seampact/compiler/binary/download.py	BYTES_MAX	variable	public		
+sym	python/compiler/src/seampact/compiler/binary/download.py	BinaryDownload	class	public		
+sym	python/compiler/src/seampact/compiler/binary/download.py	DEADLINE_SECONDS	variable	public		
+sym	python/compiler/src/seampact/compiler/binary/download.py	RELEASE_BASE_URL	variable	public		
+sym	python/compiler/src/seampact/compiler/binary/download.py	_FETCH_FIX	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/download.py	_MIRROR_QUERY_OR_FRAGMENT	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/download.py	_fetch_failed	function	protected	4	
+file	python/compiler/src/seampact/compiler/binary/failure.py	The refusals of the Python launcher: the codes are those of the PHP and JVM launchers.
+sym	python/compiler/src/seampact/compiler/binary/failure.py	BinaryFailure	class	public		Why the seampact binary is not run: the code, what was found, and the fix.
+sym	python/compiler/src/seampact/compiler/binary/failure.py	BinaryFailureCode	class	public		
+sym	python/compiler/src/seampact/compiler/binary/failure.py	BinaryRefusedError	class	public		The seampact binary is refused before it runs.
+file	python/compiler/src/seampact/compiler/binary/host_platform.py	The host as Python reports it: `platform.system()` and `platform.machine()`.
+sym	python/compiler/src/seampact/compiler/binary/host_platform.py	HostPlatform	class	public		
+sym	python/compiler/src/seampact/compiler/binary/host_platform.py	_ASSETS	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/host_platform.py	_WINDOWS	variable	protected		
+file	python/compiler/src/seampact/compiler/binary/installed_binary.py	The private, content-addressed copy of the binary, the only file seampact runs, and the checks it passes.
+sym	python/compiler/src/seampact/compiler/binary/installed_binary.py	InstalledBinary	class	public		
+sym	python/compiler/src/seampact/compiler/binary/installed_binary.py	OVERRIDE_MISMATCH_FIX	variable	public		
+sym	python/compiler/src/seampact/compiler/binary/installed_binary.py	hash_mismatch	function	public	3	
+file	python/compiler/src/seampact/compiler/binary/installer.py	Hashes a `path` source first, so a warm cache never hides a source that changed; a download runs only when the cache
+sym	python/compiler/src/seampact/compiler/binary/installer.py	LocalBinary	class	public		A binary on this machine, the hash it must have, and the fix of each refusal, which depends on who pinned it.
+sym	python/compiler/src/seampact/compiler/binary/installer.py	_CHUNK_BYTES	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/installer.py	_EXECUTABLE_BY_OWNER	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/installer.py	_PRIVATE_TO_OWNER	variable	protected		The copy is made executable only once its hash matches the pin.
+sym	python/compiler/src/seampact/compiler/binary/installer.py	_TEMPORARY_SUFFIX_BYTES	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/installer.py	_copy_hashing	function	protected	2	The SHA-256 of the bytes streamed from `source` into the new file `temporary`.
+sym	python/compiler/src/seampact/compiler/binary/installer.py	_download_hashing	function	protected	2	The SHA-256 of the bytes downloaded from `url` into the new file `temporary`, which a failed download removes.
+sym	python/compiler/src/seampact/compiler/binary/installer.py	_file_sha256	function	protected	3	
+sym	python/compiler/src/seampact/compiler/binary/installer.py	_install_into	function	protected	3	
+sym	python/compiler/src/seampact/compiler/binary/installer.py	_real_cache_root	function	protected	2	
+sym	python/compiler/src/seampact/compiler/binary/installer.py	_remove_quietly	function	protected	5	
+sym	python/compiler/src/seampact/compiler/binary/installer.py	_rename	function	protected	2	A failed rename over an entry another run installed with the right hash counts as success.
+sym	python/compiler/src/seampact/compiler/binary/installer.py	_source_sha256	function	protected	2	The source is hashed before any cache lookup, so a warm cache never hides a source that changed.
+sym	python/compiler/src/seampact/compiler/binary/installer.py	install_binary	function	public		Raises `BinaryRefusedError`.
+sym	python/compiler/src/seampact/compiler/binary/installer.py	install_downloaded_binary	function	public		
+file	python/compiler/src/seampact/compiler/binary/override.py	The root project's `[tool.seampact.binary]`: a local `path` with its `sha256`; a `version` with the `sha256` of
+sym	python/compiler/src/seampact/compiler/binary/override.py	BinaryOverride	class	public		
+sym	python/compiler/src/seampact/compiler/binary/override.py	BinaryOverrideSource	class	public		
+sym	python/compiler/src/seampact/compiler/binary/override.py	_FIX	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/override.py	_KEYS	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/override.py	_file_hash	function	protected	3	
+sym	python/compiler/src/seampact/compiler/binary/override.py	_invalid	function	protected	8	
+sym	python/compiler/src/seampact/compiler/binary/override.py	_missing	function	protected	3	
+sym	python/compiler/src/seampact/compiler/binary/override.py	hashes_of_every_asset	function	public	2	One valid hash per release asset and no other key.
+sym	python/compiler/src/seampact/compiler/binary/override.py	read_binary_override	function	public		Raises `binary.pin-missing` or `binary.pin-invalid`.
+file	python/compiler/src/seampact/compiler/binary/posix_cache_safety.py	The POSIX cache rule, on the real path of the cache root: the copy, its directory and each directory up to the
+sym	python/compiler/src/seampact/compiler/binary/posix_cache_safety.py	PathFact	class	public		What the POSIX cache rule reads of one path, from `lstat`: a link is never followed.
+sym	python/compiler/src/seampact/compiler/binary/posix_cache_safety.py	PathFacts	class	public		The file facts the POSIX cache rule reads, injected so the rule is tested without a second user.
+sym	python/compiler/src/seampact/compiler/binary/posix_cache_safety.py	PosixCacheSafety	class	public		
+sym	python/compiler/src/seampact/compiler/binary/posix_cache_safety.py	PosixPathFacts	class	public		The facts of the running system: `lstat`, and the effective user id and primary group id of `os`.
+sym	python/compiler/src/seampact/compiler/binary/posix_cache_safety.py	_GROUP_WRITE	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/posix_cache_safety.py	_MODE_BITS	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/posix_cache_safety.py	_OTHER_WRITE	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/posix_cache_safety.py	_OWNER_ONLY	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/posix_cache_safety.py	_ROOT_UID	variable	protected		
+file	python/compiler/src/seampact/compiler/binary/release_assets.py	The release assets, one binary per platform: the names of `packages/tools/binary/scripts/binary-names.mjs`.
+sym	python/compiler/src/seampact/compiler/binary/release_assets.py	BINARIES	variable	public		
+sym	python/compiler/src/seampact/compiler/binary/release_assets.py	DARWIN_ARM64	variable	public		
+sym	python/compiler/src/seampact/compiler/binary/release_assets.py	DARWIN_X64	variable	public		
+sym	python/compiler/src/seampact/compiler/binary/release_assets.py	LINUX_ARM64	variable	public		
+sym	python/compiler/src/seampact/compiler/binary/release_assets.py	LINUX_X64	variable	public		
+sym	python/compiler/src/seampact/compiler/binary/release_assets.py	WIN32_X64	variable	public		
+sym	python/compiler/src/seampact/compiler/binary/release_assets.py	_SHA256_PATTERN	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/release_assets.py	is_sha256	function	public		
+file	python/compiler/src/seampact/compiler/binary/root_project.py	The root project's `pyproject.toml`: the one in the project directory.
+sym	python/compiler/src/seampact/compiler/binary/root_project.py	PYPROJECT_FILE	variable	public		
+sym	python/compiler/src/seampact/compiler/binary/root_project.py	RootProject	class	public		
+sym	python/compiler/src/seampact/compiler/binary/root_project.py	_invalid	function	protected	4	
+sym	python/compiler/src/seampact/compiler/binary/root_project.py	read_toml	function	public		
+sym	python/compiler/src/seampact/compiler/binary/root_project.py	tool_table	function	public	2	
+file	python/compiler/src/seampact/compiler/binary/runner.py	Starts the private binary copy with an argument list and no shell.
+sym	python/compiler/src/seampact/compiler/binary/runner.py	_EXIT_SIGNAL_BASE	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/runner.py	_wait_for_exit	function	protected	2	No deadline: `seampact test` serves for as long as the command it runs.
+sym	python/compiler/src/seampact/compiler/binary/runner.py	run_binary	function	public		
+file	python/compiler/src/seampact/compiler/binary/wheel.py	The binary a `seampact-compiler` platform wheel holds: the release asset, unchanged, under `bin/` of this package,
+sym	python/compiler/src/seampact/compiler/binary/wheel.py	REINSTALL_FIX	variable	public		
+sym	python/compiler/src/seampact/compiler/binary/wheel.py	WheelBinary	class	public		
+sym	python/compiler/src/seampact/compiler/binary/wheel.py	_BINARY_DIRECTORY	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/wheel.py	_PACKAGE_DIRECTORY	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/wheel.py	_RECORD_FILE	variable	protected		Both names are written by `hatch_build.py`.
+sym	python/compiler/src/seampact/compiler/binary/wheel.py	_invalid	function	protected	3	
+sym	python/compiler/src/seampact/compiler/binary/wheel.py	wheel_binary	function	public		The binary of the installed wheel, or `None` for an install from a checkout, which holds none.
+file	python/compiler/src/seampact/compiler/binary/windows_cache_safety.py	The Windows cache rule, which replaces both POSIX owner rules: from the copy up to the user profile directory
+sym	python/compiler/src/seampact/compiler/binary/windows_cache_safety.py	WindowsCacheSafety	class	public		
+sym	python/compiler/src/seampact/compiler/binary/windows_cache_safety.py	_ADMINISTRATORS_SID	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/windows_cache_safety.py	_DRIVE_ONLY	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/windows_cache_safety.py	_DRIVE_ROOT	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/windows_cache_safety.py	_OWNER_ONLY	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/windows_cache_safety.py	_SHARE_ROOT	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/windows_cache_safety.py	_SYSTEM_SID	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/windows_cache_safety.py	_normalized	function	protected	5	
+sym	python/compiler/src/seampact/compiler/binary/windows_cache_safety.py	_parent_of	function	protected	3	The parent of a path without a trailing backslash; a drive root (`C:\\`) or a share root is its own parent.
+sym	python/compiler/src/seampact/compiler/binary/windows_cache_safety.py	locate_user_profile	function	public		The Windows user profile directory (`%USERPROFILE%`), resolved to its real path as the cache root is, so a
+file	python/compiler/src/seampact/compiler/binary/windows_path_facts.py	The Windows facts the cache rule reads, through Windows PowerShell (`Get-Item`, `Get-Acl`), by SID so no account
+sym	python/compiler/src/seampact/compiler/binary/windows_path_facts.py	PowerShellPathFacts	class	public		
+sym	python/compiler/src/seampact/compiler/binary/windows_path_facts.py	WindowsPathFact	class	public		What the Windows cache rule reads of one path: a reparse point, and the SIDs its ACL lets write.
+sym	python/compiler/src/seampact/compiler/binary/windows_path_facts.py	WindowsPathFacts	class	public		The file facts the Windows cache rule reads, injected so the rule is tested on any system.
+sym	python/compiler/src/seampact/compiler/binary/windows_path_facts.py	_PATHS_VARIABLE	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/windows_path_facts.py	_SCRIPT	variable	protected		
+sym	python/compiler/src/seampact/compiler/binary/windows_path_facts.py	_WRITE_RIGHTS	variable	protected		WriteData 0x2, AppendData 0x4, DeleteSubdirectoriesAndFiles 0x40, Delete 0x10000, ChangePermissions 0x40000, TakeOwnership 0x80000, GENER...
+sym	python/compiler/src/seampact/compiler/binary/windows_path_facts.py	_unreadable	function	protected	8	
+sym	python/compiler/src/seampact/compiler/binary/windows_path_facts.py	facts_of_output	function	public	2	The facts of the reader's JSON output, by path.
