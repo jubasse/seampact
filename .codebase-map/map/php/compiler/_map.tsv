@@ -1,0 +1,5 @@
+dir	php/compiler		The seampact command for PHP projects: it gets the seampa...
+sub	php/compiler/bin	
+sub	php/compiler/src	
+file	php/compiler/README.md	The seampact command for PHP projects: it gets the seampact binary pinned by its SHA-256, checks it and runs it.
+doc	php/compiler/README.md	#	seampact/compiler		
