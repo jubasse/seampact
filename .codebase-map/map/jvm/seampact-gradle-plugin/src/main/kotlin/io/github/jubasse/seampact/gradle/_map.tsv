@@ -1,15 +1,20 @@
 dir	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle		
 sub	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl	
 file	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/AppLayoutSource.kt	
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/AppLayoutSource.kt	AppLayoutSource	class	internal		The [AppLayout] of the app, read at configuration time.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/AppLayoutSource.kt	AppLayoutSource	class	internal		The layout of the app, asked of the pinned binary at configuration time.
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/AppLayoutSource.kt	AppLayoutSource.Parameters	interface	public	2	
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/AppLayoutSource.kt	AppLayoutSource.obtain	method	public		
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/AppLayoutSource.kt	Parameters.appDirectory	constant	public		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/AppLayoutSource.kt	Parameters.binaryArtefact	constant	public		The release artefact the build resolved, or [binaryUnresolved], why it did not; neither for a local binary.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/AppLayoutSource.kt	Parameters.binaryCacheDirectory	constant	public		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/AppLayoutSource.kt	Parameters.binaryPath	constant	public		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/AppLayoutSource.kt	Parameters.binarySha256	constant	public		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/AppLayoutSource.kt	Parameters.binarySha256ByClassifier	constant	public		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/AppLayoutSource.kt	Parameters.binaryUnresolved	constant	public	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/AppLayoutSource.kt	Parameters.binaryVersion	constant	public		
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/AppLayoutSource.kt	Parameters.dslTree	constant	public		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/AppLayoutSource.kt	Parameters.temporaryDirectory	constant	public		
 file	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/GradleArtefacts.kt	
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/GradleArtefacts.kt	ClasspathModule	class	internal		A module of the compile classpath the spring-boot target reads the version or presence of.
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/GradleArtefacts.kt	ClasspathModule.group	constant	internal		A module of the compile classpath the spring-boot target reads the version or presence of.
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/GradleArtefacts.kt	ClasspathModule.module	constant	internal	4	A module of the compile classpath the spring-boot target reads the version or presence of.
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/GradleArtefacts.kt	GradleBundleArtefacts	class	internal		Resolves the `maven` bundle sources through the build's own repositories: [bundleFiles] is the detached configuration of every one of the...
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/GradleArtefacts.kt	GradleBundleArtefacts.<lambda>	method	private	-	
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/GradleArtefacts.kt	GradleBundleArtefacts.bundleFiles	constant	private	2	
@@ -19,13 +24,13 @@ sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/GradleArtefacts.kt	bundleArtefactNotation	method	internal		The dependency notation of the bundle artefact at [coordinates], `groupId:artifactId:version`.
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/GradleArtefacts.kt	bundleOrigins	method	internal		The task input that tells where each resolved bundle came from: `<file name> local` or `<file name> remote`.
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/GradleArtefacts.kt	failureText	method	private	3	Gradle's resolution failure names the repositories it searched in its causes.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/GradleArtefacts.kt	installedModulesIn	method	internal		The version of each [InstalledModule] in the resolved graph of [root], by coordinates; an included build that stands in for a module coun...
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/GradleArtefacts.kt	isFromLocalRepository	method	internal	2	Whether Gradle took [file] from a local repository: it lies outside each of Gradle's module caches.
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/GradleArtefacts.kt	moduleVersionIn	method	internal		The version of [module] in the resolved graph of [root], or null without one.
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/GradleArtefacts.kt	resolvedSingleFile	method	internal		The binary artefact's one file, resolved by the build.
 file	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactCheckTask.kt	
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactCheckTask.kt	SeampactCheckTask	class	public		`seampactCheck`, run by `check`: the pinned-bundle check of each bundle source (its integrity printed) and the `checks.generated` drift o...
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactCheckTask.kt	SeampactCheckTask.buildDirectory	constant	public		The project's build directory: an `outDir` under it is never committed, so its drift is not compared.
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactCheckTask.kt	SeampactCheckTask.check	method	public	3	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactCheckTask.kt	SeampactCheckTask	class	public		`seampactCheck`, run by `check`: the pinned binary checks each bundle source, the files `seampactGenerate` writes and the OpenAPI documen...
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactCheckTask.kt	SeampactCheckTask.buildDirectory	constant	public		The project's build directory: files under it are never committed, so a missing one is not drift.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactCheckTask.kt	SeampactCheckTask.check	method	public	2	
 file	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactExtension.kt	
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactExtension.kt	Companion.DSL_NAME	constant	public		
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactExtension.kt	Companion.NAME	constant	public		
@@ -49,17 +54,16 @@ sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactExtension.kt	SeampactExtension.warnings	constant	public		
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactExtension.kt	SeampactExtension.warnings	method	public	2	
 file	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactGenerateTask.kt	
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactGenerateTask.kt	SeampactGenerateTask	class	public		`seampactGenerate`: generates each JVM target entry of the app config into its output root (ADR 0015 "Writing files"), the roots the main...
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactGenerateTask.kt	SeampactGenerateTask	class	public		`seampactGenerate`: the pinned binary generates each target entry of the app config into its output root (ADR 0015 "Writing files"), the ...
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactGenerateTask.kt	SeampactGenerateTask.<lambda>	method	public	-	
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactGenerateTask.kt	SeampactGenerateTask.<lambda>	method	public	-	
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactGenerateTask.kt	SeampactGenerateTask.compileClasspath	constant	public		The compile classpath of the main source set, whose seampact-spring-runtime the run checks (ADR 0025, G2).
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactGenerateTask.kt	SeampactGenerateTask.documentDirectories	constant	public		The `openapi` directory of the default documents, when the app config has no `openapi` key.
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactGenerateTask.kt	SeampactGenerateTask.documentFiles	constant	public		The OpenAPI documents the app's `openapi` lists, with the manifest of each document directory.
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactGenerateTask.kt	SeampactGenerateTask.entryRoots	constant	public		Each JVM entry's output root, `<outDir>/<out>`.
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactGenerateTask.kt	SeampactGenerateTask.generate	method	public	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactGenerateTask.kt	SeampactGenerateTask.entryRoots	constant	public		Each entry's output root, `<outDir>/<out>`.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactGenerateTask.kt	SeampactGenerateTask.generate	method	public		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactGenerateTask.kt	SeampactGenerateTask.outputsAreKnown	method	private	3	A layout that was not read declares no output: the task runs, and fails with the reason.
 file	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	The Gradle plugin `io.github.jubasse.seampact` (ADR 0010, ADR 0011): the `seampact { }` DSL, `seampactGenerate` wired into the main Java ...
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	Companion.BINARY_CACHE	constant	public	2	
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	Companion.BUNDLE_CACHE	constant	public	2	
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	Companion.CACHE_DIRECTORY	constant	public	2	
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	Companion.CHECK_LIFECYCLE_TASK	constant	public	2	
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	Companion.CHECK_TASK	constant	public	3	
@@ -68,9 +72,8 @@ sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	Companion.GENERATE_TASK	constant	public	2	
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	Companion.IMPLEMENTATION	constant	public	2	
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	Companion.JAVA_PLUGIN	constant	public	2	
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	Companion.MAIN_SOURCE_SET	constant	public	3	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	Companion.MAIN_SOURCE_SET	constant	public	2	
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	Companion.MODULE_CACHE_DIRECTORY	constant	public	3	
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	Companion.NO_MODULE	constant	public	3	
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	Companion.PROCESS_RESOURCES_TASK	constant	public	2	
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	Companion.READ_ONLY_CACHE_VARIABLE	constant	public	2	
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	Companion.TASK_GROUP	constant	public	2	
@@ -79,31 +82,37 @@ sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	SeampactPlugin.apply	method	public		
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	SeampactPlugin.binaryConfiguration	method	private	2	The pinned binary's artefact; nothing to resolve when the pin is the consumer's own build or is refused (the task then reports why).
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	SeampactPlugin.bundleConfiguration	method	private	2	
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	SeampactPlugin.compileClasspathVersion	method	private	4	
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	SeampactPlugin.detached	method	private	4	A detached configuration resolves through the build's own repositories (settings or project), so mirrors, proxies and offline mode apply ...
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	SeampactPlugin.setResolved	method	private	2	The value source gets a path, not the configuration: an artefact the repositories do not hold is a problem of the seampact tasks, not of ...
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	SeampactPlugin.wireIntoJava	method	private	2	
 file	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactRefusedException.kt	
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactRefusedException.kt	SeampactRefusedException	class	internal		A run that refused: every problem, named, so one build shows them all.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactRefusedException.kt	SeampactRefusedException	class	internal		A run the plugin or the binary refused, with the reason the build ends on.
 file	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	GRADLE_BUILD_TOOL	constant	internal	2	The Gradle plugin as the run's problems and messages name it.
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask	class	public		What `seampactGenerate` and `seampactCheck` read: the app config (the file or the DSL tree), the trees of the `path` sources, the binary ...
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.allowLocalVariable	constant	public		
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.appDirectory	constant	public		
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.binaryArtefact	constant	public		The pinned binary's artefact, resolved only when a `path` source needs it.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.binaryArtefact	constant	public		The pinned binary's artefact; empty for a local binary.
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.binaryCacheDirectory	constant	public		
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.binaryPath	constant	public		The override binary's path; its `sha256` is the input, and a file of another hash never runs.
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.binarySha256	constant	public		
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.binarySha256ByClassifier	constant	public		
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.binaryVersion	constant	public		
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.bundleCacheDirectory	constant	public		
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.configFile	constant	public		
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.dslTree	constant	public		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.installedModules	constant	public		The version of each module the compile classpath resolves among those the binary checks, by coordinates.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.launchSettings	method	private	2	The binary reads the build's environment, with SEAMPACT_ALLOW_LOCAL as the task's input holds it.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.layoutRead	constant	internal		The app's layout, whose paths are absolute; what it comes from, the config and the sources, is an input.
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.mavenBundleOrigins	constant	public		Where each `maven` bundle was resolved from, local or remote repository: an input, so an output cached on a machine that resolved it remo...
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.mavenBundles	constant	public		The `maven` bundle sources' artefacts, resolved only when a bundle is not cached.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.mavenBundles	constant	public		The `maven` bundle sources' artefacts.
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.moduleCacheRoots	constant	public		
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.pathSources	constant	public		
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.runSettings	method	internal		
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.springBootVersion	constant	public		
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.springSecurityConfigVersion	constant	public		
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.springSecurityWebVersion	constant	public		
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.temporaryDirectory	constant	public		Where a run hands the binary the DSL's app config, under the build directory; removed after each run.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.runBinary	method	internal		Runs the binary's [command] on the app, or fails the build with what stopped it.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.temporaryDirectory	constant	public		Where a run hands the binary the DSL's app config and the unpacked bundles; what it writes there is removed.
+file	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/TaskOutput.kt	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/TaskOutput.kt	TaskOutput	class	internal		The binary's lines in the build's log: its standard output as it prints, its standard error once the run ends, as warnings when it succee...
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/TaskOutput.kt	TaskOutput.logger	constant	internal		The binary's lines in the build's log: its standard output as it prints, its standard error once the run ends, as warnings when it succee...
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/TaskOutput.kt	TaskOutput.printStandardError	method	public		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/TaskOutput.kt	TaskOutput.standardError	constant	private		
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/TaskOutput.kt	TaskOutput.standardError	method	public	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/TaskOutput.kt	TaskOutput.standardOutput	method	public		

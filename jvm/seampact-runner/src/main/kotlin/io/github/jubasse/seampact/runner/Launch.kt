@@ -19,6 +19,9 @@ import java.nio.file.Path
 import kotlin.io.path.exists
 import kotlin.io.path.writeText
 
+/** The app config file of an app directory. */
+public const val CONFIG_FILE_NAME: String = "seampact.config.yaml"
+
 /** The commands of the binary a build plugin runs. */
 public enum class LaunchCommand(public val command: String) {
     LAYOUT("layout"),
@@ -131,7 +134,6 @@ public fun launchedPin(settings: BinarySettings, host: HostPlatform = HostPlatfo
     }
 }
 
-private const val CONFIG_FILE_NAME = "seampact.config.yaml"
 private const val DSL_CONFIG_PREFIX = "seampact-dsl-"
 private const val DSL_CONFIG_SUFFIX = ".json"
 

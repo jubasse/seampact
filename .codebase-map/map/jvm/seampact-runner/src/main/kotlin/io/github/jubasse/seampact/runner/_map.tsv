@@ -204,7 +204,7 @@ sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Genera
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/GenerateRun.kt	Refused.problems	constant	public		
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/GenerateRun.kt	generate	method	public	2	Generates each JVM target entry of the app config into its output root (ADR 0015 "Writing files").
 file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	CONFIG_FILE_NAME	constant	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	CONFIG_FILE_NAME	constant	public		The app config file of an app directory.
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	DSL_CONFIG_PREFIX	constant	private		
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	DSL_CONFIG_SUFFIX	constant	private		
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	Exited.status	constant	public	2	The binary ran and printed its own lines; [status] is its exit code.
