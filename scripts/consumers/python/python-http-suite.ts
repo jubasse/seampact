@@ -1,27 +1,14 @@
-// Runs the shared http suite's `default`, `hand-written`, `boot` and `pack:laravel` profiles against an assembled Python
-// consumer (ADR 0015 "Suite profiles") and writes one report per profile. The app directories, the virtual environment
-// they run in and the report directory come from the environment, `<prefix>_APP`, `<prefix>_ALLOW_LISTED_APP`,
+// Runs `seampact test server` (the binary `SEAMPACT_BIN` names) with the `default`, `hand-written`, `pack:laravel` and
+// `boot` profiles against an assembled Python consumer (ADR 0015 "Suite profiles"), one report per profile. The app
+// directories, the virtual environment they run in and the report directory come from the environment, `<prefix>_APP`, `<prefix>_ALLOW_LISTED_APP`,
 // `<prefix>_ROUTE_CHECK_OFF_APP`, `<prefix>_HOOK_CHECK_OFF_APP`, `<prefix>_PACK_APP`, `<prefix>_VENV` and
 // `<prefix>_REPORTS`; the target gives how its app is served and booted.
-import { mkdirSync, readFileSync } from "node:fs";
 import { connect } from "node:net";
-import { join } from "node:path";
+import { resolve } from "node:path";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
-import {
-  loadSuiteCases,
-  refusalsOf,
-  reportFileOf,
-  runBootSuite,
-  runSuite,
-  type SuiteCase,
-  type SuiteCredentials,
-  type SuiteProfile,
-  type SuiteReport,
-  testEachCase,
-  writeSuiteReport,
-} from "../../../packages/tools/http-suite/src/index.ts";
-import { type ConsumerBootApp, runBootProfileOnApps } from "../boot-apps.ts";
-import { goldenPackProfile } from "../golden-pack-profile.ts";
+import { bootAppCommand, type ConsumerBootApp } from "../boot-apps.ts";
+import { goldenPackSuite } from "../golden-pack-profile.ts";
+import { describeServerSuite, type ServerSuite } from "../template/test/server-suite.mts";
 import { type PythonApp, pythonOf, type RunningApp } from "./python-app.ts";
 
 /** What a Python target's suite run needs: its app, how it is served, and how one boot case starts it. */
@@ -37,13 +24,6 @@ export interface PythonSuiteTarget {
 }
 
 const SUITE_TIMEOUT_MS = 600_000;
-const BOOT_TIMEOUT_MS = 120_000;
-const TARGET_PROFILES: readonly SuiteProfile[] = [
-  "default",
-  "hand-written",
-  "boot",
-  "pack:laravel",
-];
 
 function requiredEnvironment(name: string): string {
   const value = process.env[name];
@@ -55,22 +35,6 @@ function requiredEnvironment(name: string): string {
   }
 
   return value;
-}
-
-function readCredentials(): SuiteCredentials {
-  const shared = JSON.parse(
-    readFileSync(join(import.meta.dirname, "../targets/spring-boot/credentials.json"), "utf8"),
-  );
-
-  return {
-    userToken: shared.userToken,
-    throttledUserToken: shared.throttledUserToken,
-    serviceJwt: shared.serviceJwt,
-    stripeSecret: shared.stripeSecret,
-    throttleRetryAfterMs: shared.throttleRetryAfterMs,
-    foreignServiceJwt: shared.foreignServiceJwt,
-    deviceToken: shared.deviceToken,
-  };
 }
 
 /** Sends [requestHead] as written on a raw socket and gives the status line of the reply. */
@@ -95,71 +59,36 @@ function rawStatusLine(baseUrl: string, requestHead: string): Promise<string> {
   });
 }
 
-export function describePythonHttpSuite(suiteTarget: PythonSuiteTarget): void {
+export async function describePythonHttpSuite(suiteTarget: PythonSuiteTarget): Promise<void> {
   const { target, environmentPrefix, refusals } = suiteTarget;
-  const venv = requiredEnvironment(`${environmentPrefix}_VENV`);
-  const app = suiteTarget.appOf(requiredEnvironment(`${environmentPrefix}_APP`), venv);
+  // Absolute, since the command and its apps run in the app directories.
+  const pathOf = (name: string) => resolve(requiredEnvironment(`${environmentPrefix}_${name}`));
+  const venv = pathOf("VENV");
+  const app = suiteTarget.appOf(pathOf("APP"), venv);
   const bootAppDirectoryOf: Readonly<Record<ConsumerBootApp, string>> = {
     main: app.appDirectory,
-    "allow-listed": requiredEnvironment(`${environmentPrefix}_ALLOW_LISTED_APP`),
-    "route-check-off": requiredEnvironment(`${environmentPrefix}_ROUTE_CHECK_OFF_APP`),
-    "hook-check-off": requiredEnvironment(`${environmentPrefix}_HOOK_CHECK_OFF_APP`),
+    "allow-listed": pathOf("ALLOW_LISTED_APP"),
+    "route-check-off": pathOf("ROUTE_CHECK_OFF_APP"),
+    "hook-check-off": pathOf("HOOK_CHECK_OFF_APP"),
   };
-  const packApp = suiteTarget.appOf(requiredEnvironment(`${environmentPrefix}_PACK_APP`), venv);
-  const reportDirectory = requiredEnvironment(`${environmentPrefix}_REPORTS`);
-  const credentials = readCredentials();
+  const packApp = suiteTarget.appOf(pathOf("PACK_APP"), venv);
+  const consumerSuite = {
+    target,
+    expectations: { refusals },
+    reportDirectory: pathOf("REPORTS"),
+  };
 
-  mkdirSync(reportDirectory, { recursive: true });
+  async function describeOnServer(
+    served: PythonApp,
+    suiteOn: (baseUrl: string) => ServerSuite,
+  ): Promise<void> {
+    const running = await suiteTarget.start(served);
 
-  function describeHttpProfile(profile: SuiteProfile): void {
-    describe(`http suite, ${profile} profile`, () => {
-      const cases = loadSuiteCases(profile);
-      let running: RunningApp | undefined;
-      let report: SuiteReport | undefined;
-
-      beforeAll(async () => {
-        running = await suiteTarget.start(app);
-        report = await runSuite({
-          baseUrl: running.baseUrl,
-          target,
-          profile,
-          credentials,
-          cases,
-          refusals: refusalsOf(cases, refusals),
-        });
-        writeSuiteReport(report, reportFileOf(reportDirectory, profile));
-      }, SUITE_TIMEOUT_MS);
-
-      afterAll(async () => {
-        await running?.close();
-      });
-
-      testEachCase(cases, () => report, refusals, test);
-    });
-  }
-
-  // A boot starts the app once with the case's variant, which runs the boot check.
-  function bootRun(
-    cases: readonly SuiteCase[],
-    appDirectory: string,
-    caseRefusals: Readonly<Record<string, string>>,
-  ) {
-    return runBootSuite({
-      target,
-      cases,
-      refusals: caseRefusals,
-      command: pythonOf(venv),
-      args: [...suiteTarget.bootArguments],
-      cwd: appDirectory,
-      bootTimeoutMs: BOOT_TIMEOUT_MS,
-    });
-  }
-
-  // A variant built from another app config boots that config's app (`boot-apps.ts`); the other cases boot the first.
-  function runBootProfile(cases: readonly SuiteCase[]): Promise<SuiteReport> {
-    return runBootProfileOnApps(target, cases, refusals, (bootApp, appCases, caseRefusals) =>
-      bootRun(appCases, bootAppDirectoryOf[bootApp], caseRefusals),
-    );
+    try {
+      await describeServerSuite(suiteOn(running.baseUrl));
+    } finally {
+      await running.close();
+    }
   }
 
   // What the shared cases do not reach: a request target in absolute form, which the server passes with its origin.
@@ -186,57 +115,31 @@ export function describePythonHttpSuite(suiteTarget: PythonSuiteTarget): void {
     });
   });
 
-  describeHttpProfile("default");
-  describeHttpProfile("hand-written");
+  await describeOnServer(app, (baseUrl) => ({
+    ...consumerSuite,
+    profiles: ["default", "hand-written"],
+    directory: app.appDirectory,
+    server: { baseUrl },
+  }));
 
   // The pack-laravel app serves the reference contract with `@seampact/pack-laravel` applied; its profile reads the
   // default cases through the pack's format and paging style, then runs the pack's own cases.
-  describe("http suite, pack:laravel profile", () => {
-    const pack = goldenPackProfile("pack-laravel");
-    const packRefusals = { ...pack.refusals, ...refusalsOf(pack.cases, refusals) };
-    let running: RunningApp | undefined;
-    let report: SuiteReport | undefined;
+  await describeOnServer(packApp, (baseUrl) => ({
+    ...consumerSuite,
+    directory: packApp.appDirectory,
+    ...goldenPackSuite("laravel", baseUrl),
+  }));
 
-    beforeAll(async () => {
-      running = await suiteTarget.start(packApp);
-      report = await runSuite({
-        baseUrl: running.baseUrl,
-        target,
-        profile: pack.profile,
-        credentials,
-        cases: pack.cases,
-        reader: pack.reader,
-        refusals: packRefusals,
-      });
-      writeSuiteReport(report, reportFileOf(reportDirectory, pack.profile));
-    }, SUITE_TIMEOUT_MS);
-
-    afterAll(async () => {
-      await running?.close();
-    });
-
-    testEachCase(pack.cases, () => report, packRefusals, test);
-  });
-
-  describe("http suite, boot profile", () => {
-    const cases = loadSuiteCases("boot");
-    let report: SuiteReport | undefined;
-
-    beforeAll(async () => {
-      report = await runBootProfile(cases);
-      writeSuiteReport(report, reportFileOf(reportDirectory, "boot"));
-    }, SUITE_TIMEOUT_MS);
-
-    testEachCase(cases, () => report, refusals, test);
-  });
-
-  test("every refusal names a case of a profile the target runs", () => {
-    const caseIds = new Set(
-      TARGET_PROFILES.flatMap((profile) =>
-        loadSuiteCases(profile).map((suiteCase) => suiteCase.id),
-      ),
-    );
-
-    expect(Object.keys(refusals).filter((id) => !caseIds.has(id))).toEqual([]);
+  // A boot starts the app once with the case's variant, which runs the boot check.
+  await describeServerSuite({
+    ...consumerSuite,
+    profiles: ["boot"],
+    directory: app.appDirectory,
+    appCommand: bootAppCommand(
+      bootAppDirectoryOf,
+      'cd "$app" && exec "$@"',
+      pythonOf(venv),
+      ...suiteTarget.bootArguments,
+    ),
   });
 }
