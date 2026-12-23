@@ -6,8 +6,9 @@ namespace Seampact\Compiler\Binary;
 
 /**
  * The root package's `composer.json`: the file the `COMPOSER` variable names (relative to the project directory,
- * made absolute first), else `composer.json` in the project directory. Only this file sets the binary override; a
- * dependency's `extra.seampact.binary`, which Composer copies into `vendor/composer/installed.json`, is refused.
+ * made absolute first), else `composer.json` in the project directory. Only this file sets the binary override and
+ * the `extra.seampact.phpPatched` opt-out; a dependency's `extra.seampact.binary`, which Composer copies into
+ * `vendor/composer/installed.json`, is refused.
  */
 final readonly class RootPackage
 {
@@ -52,6 +53,22 @@ final readonly class RootPackage
         }
 
         return BinaryOverride::read($this->seampactExtra->binary, $this->composerFile);
+    }
+
+    /** Whether the root package says its PHP backports the fixes under an older version number. */
+    public function phpPatched(): bool
+    {
+        $patched = $this->seampactExtra->phpPatched ?? false;
+
+        if (!is_bool($patched)) {
+            throw BinaryRefusedException::of(
+                BinaryFailureCode::PhpUnpatched,
+                "`extra.seampact.phpPatched` of '{$this->composerFile}' is not true or false.",
+                'Set `"phpPatched": true` only when your distribution backports the PHP fixes; otherwise remove it.',
+            );
+        }
+
+        return $patched;
     }
 
     /**

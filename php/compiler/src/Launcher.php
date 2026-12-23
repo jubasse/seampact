@@ -9,6 +9,7 @@ use Seampact\Compiler\Binary\BinaryRunner;
 use Seampact\Compiler\Binary\CacheSafety;
 use Seampact\Compiler\Binary\CompilerBinary;
 use Seampact\Compiler\Binary\HostPlatform;
+use Seampact\Compiler\Binary\PhpRuntimeCheck;
 use Seampact\Compiler\Binary\RootPackage;
 
 /**
@@ -21,6 +22,9 @@ final class Launcher
 {
     public const EXIT_REFUSED = 1;
 
+    // The commands that write or check generated code, which a PHP without the security fixes never does.
+    private const PHP_CHECKED_COMMANDS = ['generate', 'check'];
+
     private function __construct()
     {
     }
@@ -32,6 +36,7 @@ final class Launcher
      * @param resource $stdout
      * @param resource $stderr
      * @param ?CacheSafety $safety the host's cache rule unless a test injects one
+     * @param string $phpVersion the running PHP unless a test names another
      */
     public static function run(
         array $arguments,
@@ -41,10 +46,16 @@ final class Launcher
         $stdout,
         $stderr,
         ?CacheSafety $safety = null,
+        string $phpVersion = PHP_VERSION,
     ): int {
         try {
+            $root = RootPackage::locate($projectDirectory, $environment);
+            if (in_array($arguments[0] ?? null, self::PHP_CHECKED_COMMANDS, true)) {
+                PhpRuntimeCheck::check($phpVersion, $root->phpPatched());
+            }
+
             $binary = CompilerBinary::install(
-                RootPackage::locate($projectDirectory, $environment),
+                $root,
                 $vendorDirectory,
                 HostPlatform::current(),
                 $environment,

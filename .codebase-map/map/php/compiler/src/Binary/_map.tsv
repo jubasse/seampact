@@ -101,6 +101,11 @@ sym	php/compiler/src/Binary/PathFacts.php	PathFacts	interface	public		The file f
 sym	php/compiler/src/Binary/PathFacts.php	PathFacts.currentGid	method	public		The primary group id of the running process.
 sym	php/compiler/src/Binary/PathFacts.php	PathFacts.currentUid	method	public		
 sym	php/compiler/src/Binary/PathFacts.php	PathFacts.of	method	public	2	The facts of `$path`, or null when nothing is there.
+file	php/compiler/src/Binary/PhpRuntimeCheck.php	
+sym	php/compiler/src/Binary/PhpRuntimeCheck.php	PhpRuntimeCheck	class	public		Refuses a PHP release without the October 2026 fixes (PHP2Shell, CVE-2026-109618 and CVE-2026-109619), since Composer's runtime platform ...
+sym	php/compiler/src/Binary/PhpRuntimeCheck.php	PhpRuntimeCheck.__construct	method	private		
+sym	php/compiler/src/Binary/PhpRuntimeCheck.php	PhpRuntimeCheck.check	method	public	2	
+sym	php/compiler/src/Binary/PhpRuntimeCheck.php	PhpRuntimeCheck.isAtLeast	method	private	3	A pre-release of a version comes before it: `8.5.12RC1` is not `8.5.12`.
 file	php/compiler/src/Binary/PosixCacheSafety.php	
 sym	php/compiler/src/Binary/PosixCacheSafety.php	PosixCacheSafety	class	public		The POSIX cache rule, on the real path of the cache root: the copy, its directory and each directory up to the cache root are owned by th...
 sym	php/compiler/src/Binary/PosixCacheSafety.php	PosixCacheSafety.__construct	method	public		
@@ -131,6 +136,7 @@ sym	php/compiler/src/Binary/RootPackage.php	RootPackage	class	public		The root p
 sym	php/compiler/src/Binary/RootPackage.php	RootPackage.__construct	method	private		
 sym	php/compiler/src/Binary/RootPackage.php	RootPackage.binaryOverride	method	public		The `extra.seampact.binary` override, or null when the root package sets none.
 sym	php/compiler/src/Binary/RootPackage.php	RootPackage.locate	method	public		
+sym	php/compiler/src/Binary/RootPackage.php	RootPackage.phpPatched	method	public	2	Whether the root package says its PHP backports the fixes under an older version number.
 sym	php/compiler/src/Binary/RootPackage.php	RootPackage.readJson	method	private	2	
 sym	php/compiler/src/Binary/RootPackage.php	RootPackage.refuseDependencyOverrides	method	public		Refuses an `extra.seampact.binary` set by any installed package (`binary.override-not-root`), so a dependency never chooses the binary th...
 file	php/compiler/src/Binary/UserProfile.php	

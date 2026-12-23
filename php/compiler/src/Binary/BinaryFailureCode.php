@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace Seampact\Compiler\Binary;
 
-/** Why the launcher does not run the seampact binary; every other problem is the binary's own to report. */
+/**
+ * Why the launcher does not run the seampact binary, `php.unpatched` being the check of the PHP that runs it; every
+ * other problem is the binary's own to report.
+ */
 enum BinaryFailureCode: string
 {
     case Unpublished = 'binary.unpublished';
@@ -18,4 +21,5 @@ enum BinaryFailureCode: string
     case CacheUnavailable = 'binary.cache-unavailable';
     case CacheUnsafe = 'binary.cache-unsafe';
     case StartFailed = 'binary.start-failed';
+    case PhpUnpatched = 'php.unpatched';
 }

@@ -19,6 +19,8 @@ use Seampact\Compiler\Tests\Support\TrustedAncestorFacts;
 #[RequiresOperatingSystemFamily('Linux')]
 final class LauncherTest extends TestCase
 {
+    private const PATCHED_PHP = '8.5.12';
+
     private const OTHER_SHA256 = '0000000000000000000000000000000000000000000000000000000000000000';
 
     private string $project;
@@ -152,19 +154,49 @@ final class LauncherTest extends TestCase
         $this->assertRefused('binary.start-failed');
     }
 
-    /** @return string the SHA-256 of the stub binary */
-    private function pin(string $script, ?string $sha256 = null): string
+    public function testRefusesToGenerateOrCheckOnAnUnpatchedPhpBeforeResolvingTheBinary(): void
+    {
+        TemporaryDirectory::write($this->project, 'composer.json', '{}');
+
+        foreach (['generate', 'check'] as $command) {
+            [$exitCode, , $stderr] = $this->launch([$command], [], '8.5.4');
+
+            self::assertSame(Launcher::EXIT_REFUSED, $exitCode);
+            self::assertStringStartsWith('php.unpatched: PHP 8.5.4 lacks', $stderr);
+        }
+    }
+
+    public function testRunsTheOtherCommandsOnAnUnpatchedPhp(): void
+    {
+        $this->pin('echo ran');
+
+        self::assertSame([0, "ran\n", ''], $this->launch(['lint'], [], '8.5.4'));
+    }
+
+    public function testGeneratesOnABackportedPhpTheRootPackageVouchesFor(): void
+    {
+        $this->pin('echo ran', extra: ['phpPatched' => true]);
+
+        self::assertSame([0, "ran\n", ''], $this->launch(['generate'], [], '8.5.4'));
+    }
+
+    /**
+     * @param array<string, mixed> $extra other keys of `extra.seampact`
+     * @return string the SHA-256 of the stub binary
+     */
+    private function pin(string $script, ?string $sha256 = null, array $extra = []): string
     {
         $actual = StubBinary::sha256(StubBinary::script("{$this->project}/seampact", $script));
-        $this->writePin($sha256 ?? $actual);
+        $this->writePin($sha256 ?? $actual, $extra);
 
         return $actual;
     }
 
-    private function writePin(string $sha256): void
+    /** @param array<string, mixed> $extra */
+    private function writePin(string $sha256, array $extra = []): void
     {
         TemporaryDirectory::write($this->project, 'composer.json', json_encode(
-            ['extra' => ['seampact' => ['binary' => ['path' => 'seampact', 'sha256' => $sha256]]]],
+            ['extra' => ['seampact' => ['binary' => ['path' => 'seampact', 'sha256' => $sha256], ...$extra]]],
             JSON_THROW_ON_ERROR,
         ));
     }
@@ -184,7 +216,7 @@ final class LauncherTest extends TestCase
      * @param array<string, string> $environment
      * @return array{int, string, string} the exit code, standard output and standard error
      */
-    private function launch(array $arguments, array $environment = []): array
+    private function launch(array $arguments, array $environment = [], string $phpVersion = self::PATCHED_PHP): array
     {
         $stdout = tmpfile();
         $stderr = tmpfile();
@@ -199,6 +231,7 @@ final class LauncherTest extends TestCase
             $stdout,
             $stderr,
             new PosixCacheSafety(new TrustedAncestorFacts($this->project)),
+            $phpVersion,
         );
 
         return [$exitCode, self::written($stdout), self::written($stderr)];
