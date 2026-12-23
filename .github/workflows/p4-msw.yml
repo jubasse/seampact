@@ -50,7 +50,7 @@ jobs:
           watched-paths: |
             ^packages/(core|packs|runtime)/
             ^packages/targets/codegen-(ts|fetch|zod|yup|class-validator|hono|react|vue|angular|msw)/
-            ^packages/tools/http-suite/
+            ^crates/test-server/
             ^scripts/consumers/(cli|build-and-pack|consumer-project|install-into|ignore-vendor|packed-packages|run-step|served-app|validator-choice)\.ts$
             ^scripts/consumers/template/
             ^scripts/consumers/targets/(front|vite|hono|front-msw)
