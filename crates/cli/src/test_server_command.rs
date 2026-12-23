@@ -144,7 +144,7 @@ fn consumer_expectations(
             Box::new(unlocated_problem(
                 "test.expectations",
                 format!("The `--expectations` file cannot be used: {error}."),
-                "Give a JSON object with `refusals` (case id to reason) and `inputRulePointers` (`crossMember` and `unnamed`), both optional, naming only shipped cases of the run's profiles.",
+                "Give a JSON object with `refusals` (case id to reason) and `inputRulePointers` (`crossMember` and `unnamed`), both optional, naming only shipped cases of the run's profiles or of the default, hand-written and boot profiles.",
             ))
         })
 }
