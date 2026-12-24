@@ -12,7 +12,9 @@ sym	scripts/consumers/python/boot.py	STARTUP_FAILURE	variable	public
 sym	scripts/consumers/python/boot.py	_POLL_SECONDS	variable	protected		
 sym	scripts/consumers/python/boot.py	_USAGE	variable	protected		
 sym	scripts/consumers/python/boot.py	boot	function	public	3	
-file	scripts/consumers/python/build-wheels.sh	Builds a wheel of every uv workspace member of `python/` except `seampact-compiler` into <out-dir> (ADR 0011 "Unpublished installs for te...
+file	scripts/consumers/python/build-wheels.sh	Builds a wheel of every uv workspace member of `python/` into <out-dir> (ADR 0011 "Unpublished installs for test consumers").
+sym	scripts/consumers/python/build-wheels.sh	build_compiler_wheel	function	-		The compiler wheel holds the binary as the release asset of its platform, listed in a SHA256SUMS beside it.
+sym	scripts/consumers/python/build-wheels.sh	build_wheel	function	-		
 file	scripts/consumers/python/channel-smoke.sh	The Python leg of the channel smoke tests (ADR 0011 "Channel smoke tests"): `channel-smoke.sh <work> <venv> <served> <distribution>` make...
 sym	scripts/consumers/python/channel-smoke.sh	git_source	function	-		
 sym	scripts/consumers/python/channel-smoke.sh	release_source	function	-		

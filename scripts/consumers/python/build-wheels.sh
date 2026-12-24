@@ -1,7 +1,8 @@
 #!/bin/sh
-# Builds a wheel of every uv workspace member of `python/` except `seampact-compiler` into <out-dir>
-# (ADR 0011 "Unpublished installs for test consumers"): the compiler wheel is built only by `p3-binary.yml`, from the
-# release binaries, and its build hook refuses to run without them. The members come from `python/pyproject.toml`.
+# Builds a wheel of every uv workspace member of `python/` into <out-dir> (ADR 0011 "Unpublished installs for test
+# consumers"). The members come from `python/pyproject.toml`. The `seampact-compiler` wheel, which holds the binary of
+# the `seampact` command, is built from the binary SEAMPACT_BIN names; without it that one wheel is left out, so a
+# `[generate]` install from <out-dir> is refused. A release builds it from its signed assets (`p3-binary.yml`).
 # Run it from anywhere; a failed build fails the script.
 set -eu
 
@@ -11,6 +12,7 @@ if [ "$#" -ne 1 ]; then
 fi
 
 here=$(cd "$(dirname "$0")" && pwd)
+. "$here/absolute-path.sh"
 workspace=$(cd "$here/../../../python" && pwd)
 excluded="seampact-compiler"
 
@@ -33,7 +35,37 @@ PY
 mkdir -p "$1"
 out=$(cd "$1" && pwd)
 
+build_wheel() {
+  uv build --wheel --package "$1" --out-dir "$out"
+}
+
+# The compiler wheel holds the binary as the release asset of its platform, listed in a SHA256SUMS beside it.
+build_compiler_wheel() (
+  binary=$(absolute_path "$SEAMPACT_BIN")
+
+  case "$(uname -s)-$(uname -m)" in
+    Linux-x86_64) asset=seampact-linux-x64 ;;
+    Linux-aarch64) asset=seampact-linux-arm64 ;;
+    Darwin-x86_64) asset=seampact-darwin-x64 ;;
+    Darwin-arm64) asset=seampact-darwin-arm64 ;;
+    *) echo "build-wheels.sh: no release asset for $(uname -s) $(uname -m)." >&2; exit 1 ;;
+  esac
+
+  assets=$(mktemp -d)
+  trap 'rm -rf "$assets"' EXIT
+  cp "$binary" "$assets/$asset"
+  (cd "$assets" && sha256sum "$asset" > SHA256SUMS)
+
+  SEAMPACT_COMPILER_ASSETS="$assets" SEAMPACT_COMPILER_ASSET="$asset" build_wheel "$excluded"
+)
+
 cd "$workspace"
 for package in $packages; do
-  uv build --wheel --package "$package" --out-dir "$out"
+  build_wheel "$package"
 done
+
+if [ -n "${SEAMPACT_BIN:-}" ]; then
+  build_compiler_wheel
+else
+  echo "build-wheels.sh: SEAMPACT_BIN is not set, so no $excluded wheel was built." >&2
+fi

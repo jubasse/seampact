@@ -1,7 +1,7 @@
 #!/bin/bash
 # The Python leg of the channel smoke tests (ADR 0011 "Channel smoke tests"): `channel-smoke.sh <work> <venv> <served>
 # <distribution>` makes a project in <work> that uses <distribution> (installed in <venv>) with `openapi: none` and no
-# binary, and runs `seampact generate` and `seampact check` from the release and git channels that
+# binary override, and runs `seampact generate` and `seampact check` from the release and git channels that
 # `scripts/dist-smoke/cli.ts serve` started (<served> holds its JSON line). A genuine copy must pass; each tampered
 # copy must be refused as `bundle.file-hash`, naming the tampered file. The bundle cache is emptied before each case,
 # since it is keyed by integrity, which the tampered copy shares. <work> is new.
@@ -36,8 +36,8 @@ SSL_CERT_FILE=$(jq -r .release.caFile "$served")
 run_case() {
   local name="$1" source_lines="$2" expected="$3" outcome
   rm -rf "$app/generated" "$work/cache/seampact/bundles"
-  printf 'outDir: generated\nopenapi: none\nallowLocal: true\nsources:\n%s\ntargets:\n  - { id: tasks, out: tasks, use: "pypi:%s", api: tasks, operations: { include: [health, getTask] } }\n' \
-    "$source_lines" "$distribution" > "$app/seampact.config.yaml"
+  printf 'outDir: generated\nopenapi: none\nallowLocal: true\nsources:\n%s\ntargets:\n  - { id: tasks, out: tasks, use: %s, api: tasks, operations: { include: [health, getTask] } }\n' \
+    "$source_lines" "${distribution#seampact-}" > "$app/seampact.config.yaml"
 
   if (cd "$app" && "$venv/bin/seampact" generate && "$venv/bin/seampact" check) > "$work/$name.log" 2>&1; then
     outcome=pass
