@@ -54,6 +54,9 @@ fi
 
 if [ "$variant" = "pack-spring" ]; then
   cp -R "$repository/fixtures/golden/pack-spring/contract" "$destination/contract"
+  # The binary resolves the pack the contract names from the `node_modules` beside it, as an npm install leaves it.
+  mkdir -p "$destination/contract/node_modules/@seampact/pack-spring"
+  cp "$repository/packages/packs/pack-spring/package.json" "$repository/packages/packs/pack-spring/pack.yaml" "$destination/contract/node_modules/@seampact/pack-spring/"
   cp -R "$here/pack-spring/src" "$destination/"
   add_spring_data_commons
 elif [ "$variant" = "pack-laravel" ]; then
