@@ -11,7 +11,7 @@ sym	jvm/seampact-compiler/compiler-publication.gradle.kts	<lambda>	method	public
 sym	jvm/seampact-compiler/compiler-publication.gradle.kts	<lambda>	method	public	-	
 sym	jvm/seampact-compiler/compiler-publication.gradle.kts	binariesDirectory	constant	public		
 sym	jvm/seampact-compiler/compiler-publication.gradle.kts	binariesDirectoryProperty	constant	public		
-sym	jvm/seampact-compiler/compiler-publication.gradle.kts	classifierByAssetName	constant	public		Release asset to Maven classifier (ADR 0010): seampact-ir's `BinaryPlatform` holds the same table, and the publication test checks that b...
+sym	jvm/seampact-compiler/compiler-publication.gradle.kts	classifierByAssetName	constant	public		Release asset to Maven classifier (ADR 0010): seampact-runner's `BinaryPlatform` holds the same table, and the publication test checks th...
 sym	jvm/seampact-compiler/compiler-publication.gradle.kts	compilerVersion	constant	public		
 sym	jvm/seampact-compiler/compiler-publication.gradle.kts	manifestFileName	constant	public		
 sym	jvm/seampact-compiler/compiler-publication.gradle.kts	stageCompilerBinaries	constant	public		

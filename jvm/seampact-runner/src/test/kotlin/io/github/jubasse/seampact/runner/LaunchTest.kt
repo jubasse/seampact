@@ -139,7 +139,7 @@ class LaunchTest {
         dslTree: String? = null,
         resolve: (BinaryPin.Artifact) -> Path = { error("no artefact to resolve") },
     ) = LaunchSettings(
-        buildTool = BuildTool("the test plugin", "test generate", "add the repository", "the test cache", "install {version}"),
+        buildTool = BuildTool("add the repository", "the test cache"),
         appDirectory = app,
         dslTree = dslTree,
         dslName = "the test DSL",

@@ -169,14 +169,10 @@ public abstract class SeampactMojo(private val repositorySystem: RepositorySyste
         private const val BINARY_CACHE = "binaries"
         private const val TEMPORARY_DIRECTORY = "seampact"
 
-        /** The Maven plugin as the run's problems and messages name it. */
+        /** The Maven plugin as the run's refusals name it. */
         val MAVEN_BUILD_TOOL = BuildTool(
-            pluginName = "the Maven plugin",
-            generateCommand = "mvn generate-sources",
             unresolvedBinaryFix = "Add the repository that holds it to the POM or settings.xml (Maven Central, or your mirror of it), or point `<binary><path>` at your own build with its `<sha256>`.",
             binaryCacheSetting = "the `user.home` system property (the binary cache is `~/.m2/seampact/binaries`)",
-            runtimeInstallTemplate = "declare `<dependency><groupId>io.github.jubasse</groupId><artifactId>seampact-spring-runtime</artifactId>" +
-                "<version>${BuildTool.VERSION_PLACEHOLDER}</version></dependency>` in the POM's `<dependencies>`",
         )
     }
 }

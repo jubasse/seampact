@@ -20,71 +20,14 @@ import kotlin.io.path.writeBytes
 import kotlin.io.path.writeText
 
 /**
- * What the plugins' tests build: the reference contract as a `path` source, compiled by a stub of the compiler
- * binary that writes the golden IR, so no Node and no release is needed.
+ * What the plugins' tests build: an app whose seampact binary is a stub that stands for the launched one, and the Maven
+ * artefacts it resolves, so no Node and no release is needed.
  */
 public object ReferenceApp {
-    /** The reference app config: the core operations of `tasks` the spring-boot target generates today. */
-    public const val CONFIG: String = """
-        outDir: build/generated/sources/seampact/main
-        openapi: none
-        sources:
-          contract: { path: contract }
-        targets:
-          - id: server
-            use: io.github.jubasse:seampact-spring-boot
-            api: tasks
-            operations: { include: [health, getChannel, getDraft, getTask, getTasksBatch, searchTasks] }
-            options: { package: com.example.tasks.api }
-        """
-
     public val repositoryRoot: Path get() = Path.of(System.getProperty("seampact.repositoryRoot"))
 
-    /** Copies the reference contract into `<app>/contract`. */
-    public fun copyContract(app: Path) {
-        repositoryRoot.resolve("fixtures/reference").toFile().copyRecursively(app.resolve("contract").toFile())
-    }
-
     /**
-     * Writes at [binary] a stub of the compiler binary: it adds its command to [marker], one line per run; on
-     * `generate` or `check` it adds `app-directory` when it is given one, and `bundle-directory <source>` for each
-     * handed-over bundle directory that exists, then prints one line and exits 0, or exits 1 while [failMarkerOf] of
-     * [marker] exists. Any other command writes the golden IR where `--out` points.
-     */
-    public fun writeStubBinary(binary: Path, marker: Path) {
-        val golden = repositoryRoot.resolve("fixtures/golden/reference")
-        val markerPath = marker.absolutePathString()
-        binary.writeText(
-            """
-            #!/bin/sh
-            echo "${'$'}1" >> '$markerPath'
-            case "${'$'}1" in
-              generate|check)
-                command="${'$'}1"
-                while [ "${'$'}#" -gt 0 ]; do
-                  case "${'$'}1" in
-                    --app-directory) echo "app-directory" >> '$markerPath' ;;
-                    --bundle-directory) if [ -d "${'$'}{2#*=}" ]; then echo "bundle-directory ${'$'}{2%%=*}" >> '$markerPath'; fi ;;
-                  esac
-                  shift
-                done
-                if [ -e '${failMarkerOf(marker).absolutePathString()}' ]; then echo "$STUB_REFUSAL_LINE" >&2; exit 1; fi
-                echo "$STUB_DOCUMENTS_LINE ${'$'}command"; exit 0 ;;
-            esac
-            out=""
-            while [ "${'$'}#" -gt 0 ]; do
-              if [ "${'$'}1" = "--out" ]; then out="${'$'}2"; fi
-              shift
-            done
-            mkdir -p "${'$'}out"
-            cp '${golden.resolve("tasks.ir.json")}' '${golden.resolve("tasksService.ir.json")}' "${'$'}out/"
-            """.trimIndent() + "\n",
-        )
-        binary.toFile().setExecutable(true)
-    }
-
-    /**
-     * Writes at [binary] a stub of the compiler binary as the plugins launch it: it adds its arguments to [marker],
+     * Writes at [binary] a stub of the seampact binary as the plugins launch it: it adds its arguments to [marker],
      * one line per run. On `layout` it prints [layoutFileOf]. On `generate` and `check` it copies its `--config` file
      * to [configCopyOf] and lists the files of each handed-over bundle directory in [marker]; it then exits 1 while
      * [failMarkerOf] exists, and else copies [generatedTreeOf] into the app directory on `generate`.

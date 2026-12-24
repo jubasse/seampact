@@ -3,7 +3,7 @@ package io.github.jubasse.seampact.compiler;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import io.github.jubasse.seampact.ir.binary.BinaryPlatform;
+import io.github.jubasse.seampact.runner.binary.BinaryPlatform;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -19,7 +19,7 @@ import org.gradle.testkit.runner.GradleRunner;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-// Publishing stub binaries to a file repository writes one `exe` artefact per platform classifier of seampact-ir's
+// Publishing stub binaries to a file repository writes one `exe` artefact per platform classifier of seampact-runner's
 // `BinaryPlatform`, each with the hash `SHA256SUMS` lists; a binary that differs from the manifest is never published.
 class CompilerPublicationTest {
     private static final String VERSION = "0.0.0-test";

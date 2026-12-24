@@ -69,8 +69,5 @@ private fun localRefusalReason(layout: AppLayout, environment: Map<String, Strin
 private fun springBootUnresolved(entry: EntryLayout) = LaunchOutcome.Refused(
     "framework.version.unresolved",
     "entry '${entry.id}': The compile classpath resolves no ${InstalledModule.SPRING_BOOT.coordinates}, so the spring-boot target cannot check the Spring Boot version it generates for.",
-    "Add Spring Boot ${testedSpringBootMajors()} to the app's dependencies (the Spring Boot plugin's starters, or its BOM and spring-boot-starter-webmvc).",
+    "Add Spring Boot to the app's dependencies (the Spring Boot plugin's starters, or its BOM and spring-boot-starter-webmvc).",
 )
-
-private fun testedSpringBootMajors(): String =
-    jvmFrameworks().values.single { it.coordinates == InstalledModule.SPRING_BOOT.coordinates }.testedMajors.joinToString(", ")

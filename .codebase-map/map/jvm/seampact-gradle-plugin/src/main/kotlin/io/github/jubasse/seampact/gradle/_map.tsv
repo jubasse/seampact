@@ -88,7 +88,7 @@ sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle
 file	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactRefusedException.kt	
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactRefusedException.kt	SeampactRefusedException	class	internal		A run the plugin or the binary refused, with the reason the build ends on.
 file	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	GRADLE_BUILD_TOOL	constant	internal	2	The Gradle plugin as the run's problems and messages name it.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	GRADLE_BUILD_TOOL	constant	internal	2	The Gradle plugin as the run's refusals name it.
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask	class	public		What `seampactGenerate` and `seampactCheck` read: the app config (the file or the DSL tree), the trees of the `path` sources, the binary ...
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.allowLocalVariable	constant	public		
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.appDirectory	constant	public		

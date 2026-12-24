@@ -44,7 +44,7 @@ class AppRunTest {
         val refused = assertIs<LaunchOutcome.Refused>(run(springLayout, noArtefact))
 
         assertEquals("framework.version.unresolved", refused.code)
-        assertTrue("entry 'server'" in refused.message && "Add Spring Boot 4 " in refused.fix, refused.text)
+        assertTrue("entry 'server'" in refused.message && "Add Spring Boot to the app's dependencies " in refused.fix, refused.text)
         assertEquals(emptyList(), printed)
     }
 
@@ -90,7 +90,7 @@ class AppRunTest {
     private fun run(layout: AppLayout, artefacts: BundleArtefactResolver, environment: Map<String, String> = emptyMap()): LaunchOutcome {
         val stub = directory.resolve("stub").also { it.writeText("#!/bin/sh\nfor last; do :; done\nls \"\${last#*=}\"\n") }
         val settings = LaunchSettings(
-            buildTool = BuildTool("the test plugin", "test generate", "add the repository", "the test cache", "install {version}"),
+            buildTool = BuildTool("add the repository", "the test cache"),
             appDirectory = Files.createDirectories(directory.resolve("app")),
             dslTree = null,
             dslName = "the test DSL",

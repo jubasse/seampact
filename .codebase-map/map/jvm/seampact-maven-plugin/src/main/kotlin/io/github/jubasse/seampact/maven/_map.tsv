@@ -119,7 +119,7 @@ sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/S
 sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	Companion.CACHE_DIRECTORY	constant	private	2	
 sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	Companion.DSL_NAME	constant	public	2	
 sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	Companion.EXPRESSION_START	constant	private	2	
-sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	Companion.MAVEN_BUILD_TOOL	constant	public	2	The Maven plugin as the run's problems and messages name it.
+sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	Companion.MAVEN_BUILD_TOOL	constant	public	2	The Maven plugin as the run's refusals name it.
 sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	Companion.MAVEN_USER_DIRECTORY	constant	private	2	
 sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	Companion.TEMPORARY_DIRECTORY	constant	private	2	
 sym	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven/SeampactMojo.kt	Companion.USER_HOME	constant	private	2	

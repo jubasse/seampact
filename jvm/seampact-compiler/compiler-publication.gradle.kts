@@ -10,7 +10,7 @@ import java.util.HexFormat
 
 apply(plugin = "maven-publish")
 
-// Release asset to Maven classifier (ADR 0010): seampact-ir's `BinaryPlatform` holds the same table, and the
+// Release asset to Maven classifier (ADR 0010): seampact-runner's `BinaryPlatform` holds the same table, and the
 // publication test checks that both agree.
 val classifierByAssetName = linkedMapOf(
     "seampact-linux-x64" to "linux-x86_64",

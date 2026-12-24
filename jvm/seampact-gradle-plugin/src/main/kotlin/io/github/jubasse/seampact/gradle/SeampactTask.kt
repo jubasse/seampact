@@ -5,7 +5,6 @@ import io.github.jubasse.seampact.runner.AppLayoutRead
 import io.github.jubasse.seampact.runner.BinarySettings
 import io.github.jubasse.seampact.runner.BuildLogOutput
 import io.github.jubasse.seampact.runner.BuildTool
-import io.github.jubasse.seampact.runner.InstalledModule
 import io.github.jubasse.seampact.runner.LaunchCommand
 import io.github.jubasse.seampact.runner.LaunchSettings
 import io.github.jubasse.seampact.runner.failureText
@@ -128,12 +127,8 @@ public abstract class SeampactTask : DefaultTask() {
     )
 }
 
-/** The Gradle plugin as the run's problems and messages name it. */
+/** The Gradle plugin as the run's refusals name it. */
 internal val GRADLE_BUILD_TOOL = BuildTool(
-    pluginName = "the Gradle plugin",
-    generateCommand = "gradle seampactGenerate",
     unresolvedBinaryFix = "Add the repository that holds it (mavenCentral(), or your mirror of it), or point `binary { path }` at your own build with its `sha256`.",
     binaryCacheSetting = "the Gradle user home (`--gradle-user-home` or `GRADLE_USER_HOME`)",
-    runtimeInstallTemplate = "the Gradle plugin adds `${InstalledModule.SPRING_RUNTIME.coordinates}:${BuildTool.VERSION_PLACEHOLDER}` to the main source set's `implementation`;" +
-        " remove the exclusion, constraint, platform or forced version that drops or moves it",
 )

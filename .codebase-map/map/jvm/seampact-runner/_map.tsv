@@ -11,14 +11,12 @@ sym	jvm/seampact-runner/build.gradle.kts	<lambda>	method	public	-
 sym	jvm/seampact-runner/build.gradle.kts	<lambda>	method	public	-	
 sym	jvm/seampact-runner/build.gradle.kts	<lambda>	method	public	-	
 sym	jvm/seampact-runner/build.gradle.kts	<lambda>	method	public	-	An unpinned build after a pinned one: the skipped writer would leave the previous pin in the jar.
-sym	jvm/seampact-runner/build.gradle.kts	<lambda>	method	public	-	The compatibility matrix of `@seampact/spec`, packed into the jar beside its reader, so the matrix keeps one source.
 sym	jvm/seampact-runner/build.gradle.kts	<lambda>	method	public	-	The version the generated header names: the run's, the same for both plugins.
 sym	jvm/seampact-runner/build.gradle.kts	binaryPinsFile	constant	public		
 sym	jvm/seampact-runner/build.gradle.kts	binarySums	constant	public		The compiler binaries both plugins pin: `-PseampactBinarySums=<SHA256SUMS>` of the release `-PseampactCompilerVersion=<version>`.
 sym	jvm/seampact-runner/build.gradle.kts	compilerVersion	constant	public		
-sym	jvm/seampact-runner/build.gradle.kts	copyCompatibilityMatrix	constant	public		The compatibility matrix of `@seampact/spec`, packed into the jar beside its reader, so the matrix keeps one source.
 sym	jvm/seampact-runner/build.gradle.kts	generatedResources	constant	public		
-sym	jvm/seampact-runner/build.gradle.kts	pins	constant	public		The pin writer runs at build time on seampact-ir's own `BinaryPins`, so the jar holds the same bytes it reads.
+sym	jvm/seampact-runner/build.gradle.kts	pins	constant	public		The pin writer runs at build time on the module's own `BinaryPins`, so the jar holds the same bytes it reads.
 sym	jvm/seampact-runner/build.gradle.kts	removeBinaryPins	constant	public		An unpinned build after a pinned one: the skipped writer would leave the previous pin in the jar.
 sym	jvm/seampact-runner/build.gradle.kts	writeBinaryPins	constant	public		
 sym	jvm/seampact-runner/build.gradle.kts	writeRunnerVersion	constant	public		The version the generated header names: the run's, the same for both plugins.

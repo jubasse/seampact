@@ -48,7 +48,15 @@ sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppRun
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppRun.kt	localRefusalReason	method	private	2	The setting that refuses local sources, null when they are allowed; the environment variable wins.
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppRun.kt	runApp	method	public		Generates or checks the app: refuses what only the build can tell, unpacks its `maven` bundles for the length of the run, and launches th...
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppRun.kt	springBootUnresolved	method	private	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppRun.kt	testedSpringBootMajors	method	private	2	
+file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ArtefactUnresolvedException.kt	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ArtefactUnresolvedException.kt	ArtefactUnresolvedException	class	public		The build could not resolve an artefact; [message] is the build tool's own reason.
+file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BinarySettings.kt	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BinarySettings.kt	BinarySettings	class	public		The build file's `binary { }` values (ADR 0010 "Pin"), as a task input.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BinarySettings.kt	BinarySettings.path	constant	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BinarySettings.kt	BinarySettings.sha256	constant	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BinarySettings.kt	BinarySettings.sha256ByClassifier	constant	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BinarySettings.kt	BinarySettings.version	constant	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BinarySettings.kt	Companion.serialVersionUID	constant	private		
 file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BuildLogOutput.kt	
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BuildLogOutput.kt	BuildLogOutput	class	public		The binary's lines in a build's log: its standard output as it prints, its standard error once the run ends, as warnings when it succeede...
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BuildLogOutput.kt	BuildLogOutput.error	constant	private	2	
@@ -59,158 +67,11 @@ sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BuildL
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BuildLogOutput.kt	BuildLogOutput.standardOutput	method	public		
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BuildLogOutput.kt	BuildLogOutput.warning	constant	private		
 file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BuildTool.kt	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BuildTool.kt	BuildTool	class	public		The build tool a run serves, as the problems and messages name it: [pluginName] ("the Gradle plugin"), the [generateCommand] a fix tells ...
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BuildTool.kt	BuildTool	class	public		The build tool a run serves, as its refusals name it: the fix of a seampact binary the build's repositories do not resolve, and the setti...
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BuildTool.kt	BuildTool.binaryCacheSetting	constant	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BuildTool.kt	BuildTool.generateCommand	constant	public	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BuildTool.kt	BuildTool.pluginName	constant	public	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BuildTool.kt	BuildTool.runtimeInstall	method	public		How the app gets seampact-spring-runtime at [version], for a runtime refusal's fix.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BuildTool.kt	BuildTool.runtimeInstallTemplate	constant	public	2	
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BuildTool.kt	BuildTool.unresolvedBinaryFix	constant	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BuildTool.kt	Companion.VERSION_PLACEHOLDER	constant	public	3	The place of the version in [runtimeInstallTemplate].
 file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BundleArtefact.kt	
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BundleArtefact.kt	BUNDLE_ARTEFACT_TYPE	constant	public		The file type a contract bundle is published with as a Maven artefact: the bundle tarball, as a release asset holds it (ADR 0010 section ...
-file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CheckRun.kt	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CheckRun.kt	CheckReport	class	public		What a check run found: the [lines] the build prints, the [warnings] it prints as warnings, and the [problems] that fail it; an empty [pr...
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CheckRun.kt	CheckReport.lines	constant	public	2	What a check run found: the [lines] the build prints, the [warnings] it prints as warnings, and the [problems] that fail it; an empty [pr...
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CheckRun.kt	CheckReport.problems	constant	public	3	What a check run found: the [lines] the build prints, the [warnings] it prints as warnings, and the [problems] that fail it; an empty [pr...
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CheckRun.kt	CheckReport.warnings	constant	public	2	What a check run found: the [lines] the build prints, the [warnings] it prints as warnings, and the [problems] that fail it; an empty [pr...
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CheckRun.kt	DISABLED	constant	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CheckRun.kt	ERROR	constant	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CheckRun.kt	EntryDrift	interface	private	3	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CheckRun.kt	EntryDrift.Listed	class	public	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CheckRun.kt	EntryDrift.Unreadable	class	public	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CheckRun.kt	HAND_EDIT_CODES	constant	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CheckRun.kt	Listed.fix	constant	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CheckRun.kt	Listed.items	constant	public	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CheckRun.kt	Unreadable.problems	constant	public	8	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CheckRun.kt	check	method	public	4	The check both plugins run in their `check`: plans every entry as generate does, in memory, with each bundle source through the pinned-bu...
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CheckRun.kt	checkLevel	method	private	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CheckRun.kt	collectDrift	method	private	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CheckRun.kt	driftProblem	method	private	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CheckRun.kt	entryDrift	method	private	2	A hand-edited or foreign file is drift, named by the writer; any other refusal means the check cannot compare.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CheckRun.kt	ignoredWarnings	method	private	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CheckRun.kt	plannedDrift	method	private	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CheckRun.kt	printedWarnings	method	internal	3	The compatibility check's warnings, always printed (`warnings.ignore` scopes to a target's generate warnings, and `allowUntested` silence...
-file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CompilerBinary.kt	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CompilerBinary.kt	ArtefactUnresolvedException	class	public	2	The build could not resolve an artefact; [message] is the build tool's own reason.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CompilerBinary.kt	BinarySettings	class	public		The build file's `binary { }` values (ADR 0010 "Pin"), as a task input.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CompilerBinary.kt	BinarySettings.invalid	method	private	4	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CompilerBinary.kt	BinarySettings.override	method	internal	2	The override these values write, or the reason they write none that can be pinned.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CompilerBinary.kt	BinarySettings.path	constant	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CompilerBinary.kt	BinarySettings.sha256	constant	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CompilerBinary.kt	BinarySettings.sha256ByClassifier	constant	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CompilerBinary.kt	BinarySettings.version	constant	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CompilerBinary.kt	Companion.serialVersionUID	constant	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CompilerBinary.kt	OverrideRead	interface	internal	8	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CompilerBinary.kt	OverrideRead.Read	class	public	4	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CompilerBinary.kt	OverrideRead.Refused	class	public	4	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CompilerBinary.kt	PINS_RESOURCE	constant	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CompilerBinary.kt	Read.override	constant	public	5	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CompilerBinary.kt	Refused.failure	constant	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CompilerBinary.kt	embeddedPins	method	internal		The pins this runner jar embeds; null when it was built without a release `SHA256SUMS`.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CompilerBinary.kt	installBinary	method	internal		Pins, resolves and installs the binary: a release artefact resolved by the build ([resolveArtefact], given the pinned coordinates), or th...
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/CompilerBinary.kt	pinBinary	method	public		The binary the build uses, from the embedded pins and the override, on this host.
-file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ConfigLayout.kt	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ConfigLayout.kt	Companion.EMPTY	constant	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ConfigLayout.kt	Companion.of	method	public	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ConfigLayout.kt	Companion.read	method	public	8	The layout of the app config [appDirectory] holds or [dslTree] writes; [EMPTY] when it does not read.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ConfigLayout.kt	Companion.serialVersionUID	constant	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ConfigLayout.kt	ConfigLayout	class	public		What the build must know of the app config before a run: the output root of each JVM entry (the generated Java sources), the `path` sourc...
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ConfigLayout.kt	ConfigLayout.documentDirectories	constant	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ConfigLayout.kt	ConfigLayout.documentFiles	constant	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ConfigLayout.kt	ConfigLayout.documents	constant	public	4	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ConfigLayout.kt	ConfigLayout.entryRoots	constant	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ConfigLayout.kt	ConfigLayout.mavenSources	constant	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ConfigLayout.kt	ConfigLayout.needsBinary	constant	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ConfigLayout.kt	ConfigLayout.pathSources	constant	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ConfigLayout.kt	readAppConfig	method	public	2	Reads the app config [appDirectory] holds, or the DSL tree [dslTree] the build file writes as [dslName] (A42).
-file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ContractApis.kt	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ContractApis.kt	CheckedBundle	class	public		A bundle source that passed the pinned-bundle check, with the integrity it was checked against.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ContractApis.kt	CheckedBundle.integrity	constant	public	2	A bundle source that passed the pinned-bundle check, with the integrity it was checked against.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ContractApis.kt	CheckedBundle.source	constant	public	2	A bundle source that passed the pinned-bundle check, with the integrity it was checked against.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ContractApis.kt	Companion.COMPILE_CONFIG_FILE_NAME	constant	public	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ContractApis.kt	Companion.COMPILE_ENTRY_ID	constant	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ContractApis.kt	Companion.compileConfig	method	public	2	The binary compiles the sources its config's entries name: one source, named by one entry, and no document, so a run never fetches a bund...
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ContractApis.kt	ContractApis	class	internal		Gets the IR of each source the JVM entries use (ADR 0010 "How a native plugin gets the IR"): a bundle source through its channel and the ...
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ContractApis.kt	ContractApis.binary	constant	private	6	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ContractApis.kt	ContractApis.collectCompiled	method	private	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ContractApis.kt	ContractApis.compileLocal	method	private	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ContractApis.kt	ContractApis.fetcher	constant	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ContractApis.kt	ContractApis.installBinary	constant	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ContractApis.kt	ContractApis.localRefusalReason	constant	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ContractApis.kt	ContractApis.localSources	constant	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ContractApis.kt	ContractApis.read	method	public	3	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ContractApis.kt	ContractApis.readBundle	method	private	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ContractApis.kt	ContractApisOutcome	interface	internal		The apis of the used sources, each as its IR JSON document, and the bundles checked on the way.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ContractApis.kt	ContractApisOutcome.Read	class	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ContractApis.kt	ContractApisOutcome.Refused	class	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ContractApis.kt	Read.apis	constant	public	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ContractApis.kt	Read.bundles	constant	public	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ContractApis.kt	Refused.problems	constant	public		
-file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/DocumentOutputs.kt	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/DocumentOutputs.kt	Companion.DEFAULT_DOCUMENT_DIRECTORY	constant	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/DocumentOutputs.kt	Companion.MANIFEST_FILE_NAME	constant	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/DocumentOutputs.kt	Companion.NONE	constant	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/DocumentOutputs.kt	Companion.PATH_KEY	constant	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/DocumentOutputs.kt	Companion.documentPath	method	private	3	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/DocumentOutputs.kt	Companion.documentPaths	method	private	2	An api's documents: one path, one object with `path`, or named documents each a path or such an object.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/DocumentOutputs.kt	Companion.of	method	public	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/DocumentOutputs.kt	DocumentOutputs	class	internal		Where the binary writes an app's seampact OpenAPI documents, for the build to declare them as outputs (ADR 0011 "Which OpenAPI documents ...
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/DocumentOutputs.kt	DocumentOutputs.directories	constant	internal		Where the binary writes an app's seampact OpenAPI documents, for the build to declare them as outputs (ADR 0011 "Which OpenAPI documents ...
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/DocumentOutputs.kt	DocumentOutputs.files	constant	internal		Where the binary writes an app's seampact OpenAPI documents, for the build to declare them as outputs (ADR 0011 "Which OpenAPI documents ...
-file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Documents.kt	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Documents.kt	DSL_CONFIG_FILE_NAME	constant	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Documents.kt	DocumentsRun	interface	internal		What the binary's documents run printed, or the problems that refused it.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Documents.kt	DocumentsRun.Done	class	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Documents.kt	DocumentsRun.Refused	class	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Documents.kt	Done.lines	constant	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Documents.kt	Done.warnings	constant	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Documents.kt	NO_DOCUMENTS	constant	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Documents.kt	OPENAPI_WHERE	constant	private	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Documents.kt	RUN_DIRECTORY_PREFIX	constant	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Documents.kt	Refused.problems	constant	public	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Documents.kt	WARNING_PREFIX	constant	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Documents.kt	cacheEntryGone	method	private	2	The run checked the bundle a moment ago; its cache entry went missing or changed since.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Documents.kt	documentSources	method	internal		The sources the binary reads for the app's documents, by the rule of its own run: those holding the api of any target entry, this runner'...
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Documents.kt	documentsAsked	method	internal		Whether the app has seampact OpenAPI documents (ADR 0011 "Which OpenAPI documents exist"): unless `openapi` is `none`, the documents it l...
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Documents.kt	documentsOutcome	method	private	3	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Documents.kt	printedLines	method	private	3	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Documents.kt	runDocuments	method	internal		Asks the pinned binary to write or check the app's OpenAPI documents ([command]); a run with no documents does not start it.
-file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/EntryGeneration.kt	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/EntryGeneration.kt	EntryFiles	interface	private	3	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/EntryGeneration.kt	EntryFiles.Generated	class	public	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/EntryGeneration.kt	EntryFiles.Refused	class	public	4	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/EntryGeneration.kt	EntryPlan	interface	public	4	One entry's plan: the writer's plan of its files with the forms its target leaves to the handler, which generate and check print, or the ...
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/EntryGeneration.kt	EntryPlan.Planned	class	public	3	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/EntryGeneration.kt	EntryPlan.Refused	class	public	3	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/EntryGeneration.kt	EntryPlan.entryId	constant	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/EntryGeneration.kt	Generated.files	constant	public	5	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/EntryGeneration.kt	Generated.warnings	constant	public	3	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/EntryGeneration.kt	HAND_EDIT_CODE	constant	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/EntryGeneration.kt	MATCHERS_MEMBER	constant	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/EntryGeneration.kt	Planned.entryId	constant	public	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/EntryGeneration.kt	Planned.plan	constant	public	4	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/EntryGeneration.kt	Planned.warnings	constant	public	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/EntryGeneration.kt	Refused.entryId	constant	public	3	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/EntryGeneration.kt	Refused.problems	constant	public	3	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/EntryGeneration.kt	Refused.problems	constant	public	4	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/EntryGeneration.kt	SPRING_SECURITY_OPTION	constant	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/EntryGeneration.kt	frameworkRoutesOf	method	private		The entry's `frameworkRoutes`, already checked against the app config schema.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/EntryGeneration.kt	generateEntry	method	private	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/EntryGeneration.kt	handEditFix	method	private	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/EntryGeneration.kt	optionsWithSpringSecurityDefault	method	private		Without the option, the Spring Security beans follow the compile classpath (ADR 0022 "Native security layers"): on when spring-security-w...
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/EntryGeneration.kt	planEntries	method	internal		Generates each JVM entry from its view of the IR (ADR 0011 "The app config") and plans its write into its output root (ADR 0015 "Writing ...
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/EntryGeneration.kt	securityMatchersWithoutModule	method	private		`{ matchers: true }` adds a customizer typed against spring-security-config, which spring-security-web alone lacks.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/EntryGeneration.kt	springSecurityWithoutModule	method	private		The option turned on while the compile classpath has no spring-security-web: the beans would not compile.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/EntryGeneration.kt	withBuildToolFixes	method	private	2	The writer's hand-edit fix, in the build tool's own terms: the plugins have no force option.
-file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/GenerateRun.kt	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/GenerateRun.kt	GenerateOutcome	interface	public		What a generate run did: the lines and the warnings the build prints, or every problem that refused it, with nothing written.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/GenerateRun.kt	GenerateOutcome.Generated	class	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/GenerateRun.kt	GenerateOutcome.Refused	class	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/GenerateRun.kt	Generated.lines	constant	public	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/GenerateRun.kt	Generated.warnings	constant	public	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/GenerateRun.kt	Refused.problems	constant	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/GenerateRun.kt	generate	method	public	2	Generates each JVM target entry of the app config into its output root (ADR 0015 "Writing files").
 file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	CONFIG_FILE_NAME	constant	public		The app config file of an app directory.
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	DSL_CONFIG_PREFIX	constant	private		
@@ -251,86 +112,6 @@ sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	launcherPins	method	private	2	
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	refusedBy	method	internal	4	
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Launch.kt	withDslConfig	method	private	2	The DSL's config lives only as long as the run.
-file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	ALLOW_UNTESTED_KEY	constant	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	ERROR_LEVEL	constant	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	JvmFramework	class	internal		A JVM target's framework as the matrix records it: the majors it is tested on and those it does not work on.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	JvmFramework.coordinates	constant	internal		A JVM target's framework as the matrix records it: the majors it is tested on and those it does not work on.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	JvmFramework.id	constant	internal		A JVM target's framework as the matrix records it: the majors it is tested on and those it does not work on.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	JvmFramework.incompatible	constant	internal		A JVM target's framework as the matrix records it: the majors it is tested on and those it does not work on.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	JvmFramework.testedMajors	constant	internal		A JVM target's framework as the matrix records it: the majors it is tested on and those it does not work on.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	MATRIX_LEVEL_KEY	constant	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	MATRIX_RESOURCE	constant	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	MatrixOutcome	class	internal		What the check found: [problems] refuse the run, [warnings] are printed.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	MatrixOutcome.problems	constant	internal	2	What the check found: [problems] refuse the run, [warnings] are printed.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	MatrixOutcome.warnings	constant	internal	2	What the check found: [problems] refuse the run, [warnings] are printed.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	allowUntestedItemOf	method	private	2	A 0.x framework breaks in its minors, so its item names the minor: `fastapi@0.162`; any other names the major.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	allowUntestedOf	method	private	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	allowedTested	method	private	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	checkMatrix	method	internal		Checks each JVM entry's framework against the matrix.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	foreignFramework	method	private	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	frameworkIdOf	method	private	2	`<framework>@<major>` or `<framework>@0.<minor>`, as the app config schema checked it.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	incompatible	method	private	6	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	jvmFrameworks	method	internal		The framework of each JVM target of the matrix, by its `use` coordinates.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	major	method	private	3	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	member	method	private	9	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	parseJvmFrameworks	method	private	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	testedMajorsOf	method	internal		The tested majors of the target [use], as the matrix records them, for the messages that name the framework to add.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	testedText	method	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	unreadableVersion	method	private	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	untested	method	private	3	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/MatrixCheck.kt	where	method	private	7	
-file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/PreparedRun.kt	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/PreparedRun.kt	Prepared.binary	constant	internal	7	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/PreparedRun.kt	Prepared.bundles	constant	public	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/PreparedRun.kt	Prepared.cachedBundle	constant	internal	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/PreparedRun.kt	Prepared.config	constant	public	9	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/PreparedRun.kt	Prepared.plans	constant	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/PreparedRun.kt	Prepared.warnings	constant	public	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/PreparedRun.kt	PreparedRun	interface	public		A run with every entry planned (or refused one by one), or the problems that stop it before any entry.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/PreparedRun.kt	PreparedRun.Prepared	class	public		[warnings] are the compatibility check's, which generate and check print; [binary] installs the pinned binary once, when a `path` source ...
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/PreparedRun.kt	PreparedRun.Refused	class	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/PreparedRun.kt	RUNNER_PROPERTIES	constant	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/PreparedRun.kt	Refused.problems	constant	public	3	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/PreparedRun.kt	RunSettings	class	public		What one run of a seampact goal or task reads besides the app config: the build's inputs and resolvers.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/PreparedRun.kt	RunSettings.allowLocalVariable	constant	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/PreparedRun.kt	RunSettings.appDirectory	constant	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/PreparedRun.kt	RunSettings.binary	constant	public	4	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/PreparedRun.kt	RunSettings.binaryCacheDirectory	constant	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/PreparedRun.kt	RunSettings.buildTool	constant	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/PreparedRun.kt	RunSettings.bundleCacheDirectory	constant	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/PreparedRun.kt	RunSettings.dslName	constant	public	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/PreparedRun.kt	RunSettings.dslTree	constant	public	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/PreparedRun.kt	RunSettings.mavenArtefacts	constant	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/PreparedRun.kt	RunSettings.resolveBinaryArtefact	constant	public		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/PreparedRun.kt	RunSettings.springBootVersion	constant	public	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/PreparedRun.kt	RunSettings.springSecurityConfigVersion	constant	public	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/PreparedRun.kt	RunSettings.springSecurityWebVersion	constant	public	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/PreparedRun.kt	RunSettings.temporaryDirectory	constant	public	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/PreparedRun.kt	prepareRun	method	public	2	Reads the app config, gets the IR of each source the JVM entries use, and plans each entry's files, writing nothing: the steps generate a...
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/PreparedRun.kt	runnerVersion	method	public	2	The version of the plugins' shared run, which the generated header names: both plugins write the same files.
-file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/RunProblems.kt	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/RunProblems.kt	irPlaceInEntry	method	private	3	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/RunProblems.kt	problemsText	method	public		The text a build prints for [problems]: one block per problem, its code and place, its message and fix.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/RunProblems.kt	toProblem	method	internal		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/RunProblems.kt	toProblem	method	internal	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/RunProblems.kt	toProblem	method	internal	3	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/RunProblems.kt	toProblem	method	internal	4	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/RunProblems.kt	toProblem	method	internal	5	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/RunProblems.kt	toProblem	method	internal	6	
-file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/SpringRuntimeCheck.kt	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/SpringRuntimeCheck.kt	RELEASE_VERSION	constant	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/SpringRuntimeCheck.kt	RUNTIME_MISSING	constant	public		The rule id of a generate refused because the app's classpath has no runtime.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/SpringRuntimeCheck.kt	RUNTIME_VERSION_MISMATCH	constant	public		The rule id of a generate refused because the runtime on the classpath is not one the generator writes for.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/SpringRuntimeCheck.kt	RuntimeVerdict	class	private	4	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/SpringRuntimeCheck.kt	VERSION_CLASS	constant	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/SpringRuntimeCheck.kt	VERSION_FIELD	constant	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/SpringRuntimeCheck.kt	WHERE	constant	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/SpringRuntimeCheck.kt	generatorName	method	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/SpringRuntimeCheck.kt	installedSpringRuntimeVersion	method	public		The version constant of the runtime on [compileClasspath], or null when no entry holds the runtime.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/SpringRuntimeCheck.kt	olderRuntimePatch	method	private	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/SpringRuntimeCheck.kt	otherRuntimeMinor	method	private	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/SpringRuntimeCheck.kt	runtimeMissing	method	private	2	
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/SpringRuntimeCheck.kt	runtimeName	method	private		
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/SpringRuntimeCheck.kt	runtimeVerdict	method	private	2	The same version serves; otherwise both are release versions of one `major.minor` and the runtime's patch is at or above the generator's.
-sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/SpringRuntimeCheck.kt	springRuntimeProblems	method	public		The refusals of the runtime on [compileClasspath]; none when it serves the code [generatorVersion] writes.
+file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/RunnerVersion.kt	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/RunnerVersion.kt	RUNNER_PROPERTIES	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/RunnerVersion.kt	runnerVersion	method	public		The version of the run both plugins share, which is the plugins' own.
