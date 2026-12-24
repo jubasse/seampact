@@ -1,9 +1,8 @@
 package io.github.jubasse.seampact.runner.binary
 
+import java.io.InputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
-import java.nio.file.Files
-import java.nio.file.Path
 
 /**
  * The platform an executable is built for, read from its ELF, Mach-O or PE header and named as [HostPlatform.name], so
@@ -27,7 +26,7 @@ internal object BinaryFormat {
     private const val PE_MACHINE_OFFSET = 4
     private val PE_MACHINES = mapOf(0x8664 to BinaryPlatform.WIN32_X64.hostName, 0xaa64 to "Windows aarch64")
 
-    fun platformOf(file: Path): String? = platformOf(Files.newInputStream(file).use { it.readNBytes(HEADER_BYTES) })
+    fun platformOf(binary: InputStream): String? = platformOf(binary.readNBytes(HEADER_BYTES))
 
     fun platformOf(headerBytes: ByteArray): String? {
         val header = ByteBuffer.wrap(headerBytes).order(ByteOrder.LITTLE_ENDIAN)

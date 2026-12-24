@@ -15,7 +15,7 @@ public sealed interface BinaryOverride {
 public sealed interface BinaryPin {
     public val sha256: String
 
-    /** The release artefact of [platform] at [version], resolved through the build's own repositories. */
+    /** The release artefact of [platform] at [version], resolved through the build's own repositories; [sha256] is the unpacked binary's. */
     public data class Artifact(val platform: BinaryPlatform, val version: String, override val sha256: String) : BinaryPin {
         public val coordinates: String get() = platform.coordinates(version)
     }

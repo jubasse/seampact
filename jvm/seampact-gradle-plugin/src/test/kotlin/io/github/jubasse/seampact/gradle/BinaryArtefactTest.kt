@@ -1,6 +1,7 @@
 package io.github.jubasse.seampact.gradle
 
 import io.github.jubasse.seampact.runner.binary.BinaryPlatform
+import io.github.jubasse.seampact.runner.fixtures.writeReleaseArtefact
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.condition.DisabledOnOs
 import org.junit.jupiter.api.condition.OS
@@ -55,7 +56,7 @@ class BinaryArtefactTest {
         assertEquals(firstCopy, Files.readAttributes(cached, BasicFileAttributes::class.java).fileKey(), "the cached copy is reused")
     }
 
-    // A POM and the stub under every classifier, as a release publishes them.
+    // A POM and the gzipped stub under every classifier, as a release publishes them.
     private fun publishStub(stub: Path, version: String) {
         val module = repository.resolve("io/github/jubasse/${BinaryPlatform.ARTIFACT_ID}/$version").createDirectories()
         module.resolve("${BinaryPlatform.ARTIFACT_ID}-$version.pom").writeText(
@@ -71,7 +72,7 @@ class BinaryArtefactTest {
         )
 
         for (platform in BinaryPlatform.entries) {
-            Files.copy(stub, module.resolve("${BinaryPlatform.ARTIFACT_ID}-$version-${platform.classifier}.${BinaryPlatform.ARTIFACT_TYPE}"))
+            writeReleaseArtefact(stub, module.resolve("${BinaryPlatform.ARTIFACT_ID}-$version-${platform.classifier}.${BinaryPlatform.ARTIFACT_TYPE}"))
         }
     }
 

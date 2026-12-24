@@ -3,6 +3,7 @@ package io.github.jubasse.seampact.runner
 import io.github.jubasse.seampact.runner.binary.BinaryInstaller
 import io.github.jubasse.seampact.runner.binary.BinaryOutput
 import io.github.jubasse.seampact.runner.binary.BinaryPin
+import io.github.jubasse.seampact.runner.fixtures.writeReleaseArtefact
 import org.junit.jupiter.api.condition.DisabledOnOs
 import org.junit.jupiter.api.condition.OS
 import org.junit.jupiter.api.io.TempDir
@@ -110,9 +111,10 @@ class LaunchTest {
         val sha256 = BinaryInstaller.sha256Of(stub)
         val everyPlatform = listOf("linux-x86_64", "linux-aarch_64", "osx-x86_64", "osx-aarch_64", "windows-x86_64").associateWith { sha256 }
         val release = BinarySettings("2.0.0", everyPlatform, null, null)
+        val artefact = writeReleaseArtefact(stub, directory.resolve("stub.exe.gz"))
         val asked = mutableListOf<String>()
 
-        val resolved = launch(settings(release, resolve = { asked += it.coordinates; stub }), LaunchCommand.GENERATE, recorded)
+        val resolved = launch(settings(release, resolve = { asked += it.coordinates; artefact }), LaunchCommand.GENERATE, recorded)
         val unresolved = launch(settings(release, resolve = { throw ArtefactUnresolvedException("offline") }), LaunchCommand.GENERATE, recorded)
 
         assertEquals(LaunchOutcome.Exited(0), resolved)

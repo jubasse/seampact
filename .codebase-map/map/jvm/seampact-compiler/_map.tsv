@@ -16,4 +16,5 @@ sym	jvm/seampact-compiler/compiler-publication.gradle.kts	compilerVersion	consta
 sym	jvm/seampact-compiler/compiler-publication.gradle.kts	manifestFileName	constant	public		
 sym	jvm/seampact-compiler/compiler-publication.gradle.kts	stageCompilerBinaries	constant	public		
 sym	jvm/seampact-compiler/compiler-publication.gradle.kts	stagedDirectory	constant	public		
+sym	jvm/seampact-compiler/compiler-publication.gradle.kts	stagedSuffix	constant	public		
 sym	jvm/seampact-compiler/compiler-publication.gradle.kts	unsetVersion	constant	public		
