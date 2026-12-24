@@ -8,8 +8,12 @@ sym	scripts/consumers/targets/api-platform/derive.php	applied	function	public
 sym	scripts/consumers/targets/api-platform/derive.php	composer	variable	public	-	
 sym	scripts/consumers/targets/api-platform/derive.php	composerFile	variable	public	-	
 sym	scripts/consumers/targets/api-platform/derive.php	config	variable	public	-	
+sym	scripts/consumers/targets/api-platform/derive.php	config	variable	public	-	
 sym	scripts/consumers/targets/api-platform/derive.php	configFile	variable	public	-	
 sym	scripts/consumers/targets/api-platform/derive.php	kernel	variable	public	-	
 sym	scripts/consumers/targets/api-platform/derive.php	kernelFile	variable	public	-	
+sym	scripts/consumers/targets/api-platform/derive.php	seampactVersion	variable	public	-	
 sym	scripts/consumers/targets/api-platform/derive.php	symfonyConstraint	variable	public	-	
+sym	scripts/consumers/targets/api-platform/derive.php	symfonyPackage	variable	public	-	`use-binary.php` required the Symfony target at the binary's version; API Platform's package is required the same way.
+sym	scripts/consumers/targets/api-platform/derive.php	withUnpackedApis	function	public		
 sym	scripts/consumers/targets/api-platform/derive.php	withoutRouteImports	function	public		

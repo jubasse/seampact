@@ -45,14 +45,7 @@ if [ -e "$app" ]; then
   exit 1
 fi
 
-if [ ! -d "$contract_repo" ]; then
-  mkdir -p "$contract_repo"
-  cp -R "$bundled/bundle" "$contract_repo/bundle"
-  git -C "$contract_repo" init -q
-  git -C "$contract_repo" add bundle
-  git -C "$contract_repo" -c user.name=seampact -c user.email=seampact@localhost commit -qm "Bundle the reference contract."
-  git -C "$contract_repo" tag v1.0.0
-fi
+"$here/../../php/commit-bundle.sh" "$bundled" "$contract_repo" "Bundle the reference contract."
 
 # The bundle is committed only when `bundle.sh` wrote it; a Symfony config that lists the source without it fails
 # at generation.
@@ -61,13 +54,8 @@ if [ -d "$input_rules_bundled/bundle" ]; then
   has_input_rules_bundle=true
 fi
 
-if [ "$has_input_rules_bundle" = true ] && [ ! -d "$input_rules_repo" ]; then
-  mkdir -p "$input_rules_repo"
-  cp -R "$input_rules_bundled/bundle" "$input_rules_repo/bundle"
-  git -C "$input_rules_repo" init -q
-  git -C "$input_rules_repo" add bundle
-  git -C "$input_rules_repo" -c user.name=seampact -c user.email=seampact@localhost commit -qm "Bundle the input-rules contract."
-  git -C "$input_rules_repo" tag v1.0.0
+if [ "$has_input_rules_bundle" = true ]; then
+  "$here/../../php/commit-bundle.sh" "$input_rules_bundled" "$input_rules_repo" "Bundle the input-rules contract."
 fi
 
 mkdir -p "$app/var"
