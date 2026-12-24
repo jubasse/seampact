@@ -19,6 +19,7 @@ use crate::fixtures::{discover_fixtures, read_excluded};
 use crate::matcher::{ComparedFile, DifferenceLedger, MatchOutcome};
 use crate::raw_text::{AcceptedPointers, MemberOrder, identical_outside_accepted};
 use crate::rule_ids::check_rule_ids;
+use crate::stabilized::stabilized_text;
 use crate::time_limit::FixtureTimer;
 use crate::verdict::{FirstFailure, ServiceCalls, Verdict};
 use crate::{
@@ -664,6 +665,8 @@ impl Run<'_> {
         tally: &mut FixtureTally,
     ) -> Result<(), OracleError> {
         let output_file = OutputFile::of(name);
+        let stable_actual_text = actual_text.map(|text| stabilized_text(name, text, None));
+        let actual_text = stable_actual_text.as_deref();
         let mismatches: Vec<Mismatch> = self
             .file_mismatches(fixture, name, expected_text, actual_text)?
             .into_iter()

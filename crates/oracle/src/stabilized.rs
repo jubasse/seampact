@@ -1,0 +1,264 @@
+//! What a blessed expected file holds in place of what changes between runs and releases: the run
+//! root and the version of this workspace. The comparison applies the same to an actual output.
+
+use std::ops::Range;
+
+use camino::Utf8Path;
+use indexmap::IndexMap;
+
+use crate::ROOT_TOKEN;
+use crate::generated_compare::{file_tokens, is_token_compared};
+use crate::generator_version::RUST_VERSION;
+
+/// What the version of this workspace is written as.
+pub(crate) const VERSION_TOKEN: &str = "<version>";
+
+/// The name the build writes its version after: in a generated header and in the CLI's texts.
+const NAMED_VERSION_PREFIX: &str = "seampact ";
+
+/// The token sequences that lead to the version literal of a generated file: a TypeScript route
+/// table's `generatorVersion:`, the `GENERATED_BY =` constant of a PHP contract class, a Java
+/// binding's `generatorVersion() { return`, and the `generated_by=` argument and
+/// `GENERATED_BY: _typing.Final =` constant of the Python targets.
+const VERSION_LITERAL_PREFIXES: [&[&str]; 5] = [
+    &["generatorVersion", ":"],
+    &["GENERATED_BY", "="],
+    &["generatorVersion", "(", ")", "{", "return"],
+    &["generated_by", "="],
+    &["GENERATED_BY", ":", "_typing", ".", "Final", "="],
+];
+
+/// The tokens of the `compiler` member of a bundle manifest around the name, which the manifest
+/// writes before the version.
+const COMPILER_NAME_PREFIX: [&str; 5] = ["\"compiler\"", ":", "{", "\"name\"", ":"];
+const COMPILER_VERSION_PREFIX: [&str; 3] = [",", "\"version\"", ":"];
+
+/// `text`, the output written at `path`, with the run root written `<root>` and the version of
+/// this workspace written `<version>` where the build writes it: after its name, as a version
+/// literal of a generated file and as the compiler of a bundle manifest. Another version is kept.
+#[must_use]
+pub(crate) fn stabilized_text(path: &str, text: &str, root: Option<&Utf8Path>) -> String {
+    let rooted = match root {
+        Some(root) => text.replace(root.as_str(), ROOT_TOKEN),
+        None => text.to_owned(),
+    };
+    let named = with_named_version_token(&rooted);
+
+    if !is_token_compared(path) {
+        return named;
+    }
+
+    let tokens = file_tokens(path, &named);
+    let literals: Vec<usize> = version_literal_positions(&tokens, &[RUST_VERSION])
+        .into_iter()
+        .chain(compiler_version_positions(&tokens))
+        .collect();
+
+    with_literals_replaced(&named, &tokens, literals)
+}
+
+/// [`stabilized_text`] for the bytes of a written file; bytes that are no text are kept.
+#[must_use]
+pub(crate) fn stabilized_bytes(path: &str, bytes: &[u8], root: Option<&Utf8Path>) -> Vec<u8> {
+    match std::str::from_utf8(bytes) {
+        Ok(text) => stabilized_text(path, text, root).into_bytes(),
+        Err(_) => bytes.to_vec(),
+    }
+}
+
+/// [`stabilized_bytes`] for every file a step wrote, by path.
+#[must_use]
+pub(crate) fn stabilized_files(
+    files: &IndexMap<String, Vec<u8>>,
+    root: Option<&Utf8Path>,
+) -> IndexMap<String, Vec<u8>> {
+    files
+        .iter()
+        .map(|(path, bytes)| (path.clone(), stabilized_bytes(path, bytes, root)))
+        .collect()
+}
+
+/// The positions of the string tokens that follow a version property and hold exactly one of
+/// `versions`; another string, key or text that merely holds a version is not one.
+#[must_use]
+pub(crate) fn version_literal_positions(tokens: &[&str], versions: &[&str]) -> Vec<usize> {
+    VERSION_LITERAL_PREFIXES
+        .iter()
+        .flat_map(|prefix| {
+            tokens
+                .windows(prefix.len() + 1)
+                .enumerate()
+                .filter(|(_, window)| {
+                    window.starts_with(prefix)
+                        && window.last().is_some_and(|literal| {
+                            versions
+                                .iter()
+                                .any(|version| is_string_of(literal, version))
+                        })
+                })
+                .map(move |(start, _)| start + prefix.len())
+        })
+        .collect()
+}
+
+/// The position of the compiler version of a bundle manifest, when it is this workspace's.
+fn compiler_version_positions(tokens: &[&str]) -> Vec<usize> {
+    let name_position = COMPILER_NAME_PREFIX.len();
+    let version_position = name_position + 1 + COMPILER_VERSION_PREFIX.len();
+
+    tokens
+        .windows(version_position + 1)
+        .enumerate()
+        .filter(|(_, window)| {
+            window.starts_with(&COMPILER_NAME_PREFIX)
+                && window
+                    .get(name_position + 1..version_position)
+                    .is_some_and(|between| between == COMPILER_VERSION_PREFIX)
+                && window
+                    .last()
+                    .is_some_and(|literal| is_string_of(literal, RUST_VERSION))
+        })
+        .map(|(start, _)| start + version_position)
+        .collect()
+}
+
+/// Whether `token` is a single or double quoted string whose content is exactly `text`.
+fn is_string_of(token: &str, text: &str) -> bool {
+    ['"', '\''].into_iter().any(|quote| {
+        token
+            .strip_prefix(quote)
+            .and_then(|rest| rest.strip_suffix(quote))
+            == Some(text)
+    })
+}
+
+/// `seampact <version of this workspace>` written `seampact <version>`, unless the version goes
+/// on, as in `-alpha.10` after `-alpha.1`.
+fn with_named_version_token(text: &str) -> String {
+    let named = format!("{NAMED_VERSION_PREFIX}{RUST_VERSION}");
+    let versions = text
+        .match_indices(&named)
+        .map(|(start, _)| start + NAMED_VERSION_PREFIX.len()..start + named.len())
+        .filter(|version| !goes_on(text.get(version.end..).unwrap_or_default()))
+        .collect();
+
+    with_ranges_replaced(text, versions)
+}
+
+/// Whether `rest` continues the version before it: a full stop ending a sentence does not.
+fn goes_on(rest: &str) -> bool {
+    let mut characters = rest.chars();
+
+    match characters.next() {
+        Some('.') => characters
+            .next()
+            .is_some_and(|next| next.is_ascii_alphanumeric()),
+        Some(next) => next.is_ascii_alphanumeric() || next == '-' || next == '+',
+        None => false,
+    }
+}
+
+/// `text` with the content of the quoted tokens at `positions` written `<version>`; the tokens
+/// are slices of `text`.
+fn with_literals_replaced(text: &str, tokens: &[&str], mut positions: Vec<usize>) -> String {
+    positions.sort_unstable();
+
+    let contents = positions
+        .into_iter()
+        .filter_map(|position| tokens.get(position))
+        .map(|token| {
+            let start = token.as_ptr().addr() - text.as_ptr().addr();
+
+            start + 1..start + token.len() - 1
+        })
+        .collect();
+
+    with_ranges_replaced(text, contents)
+}
+
+/// `text` with each of the ascending, separate `ranges` written `<version>`.
+fn with_ranges_replaced(text: &str, ranges: Vec<Range<usize>>) -> String {
+    let mut replaced = String::with_capacity(text.len());
+    let mut copied = 0;
+
+    for range in ranges {
+        replaced.push_str(text.get(copied..range.start).unwrap_or_default());
+        replaced.push_str(VERSION_TOKEN);
+        copied = range.end;
+    }
+
+    replaced.push_str(text.get(copied..).unwrap_or_default());
+
+    replaced
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn stable(path: &str, text: &str) -> String {
+        stabilized_text(path, text, None)
+    }
+
+    #[test]
+    fn the_version_is_written_as_a_token_wherever_the_build_writes_it() {
+        let cases = [
+            ("a.ts", "// Generated by seampact @ (ts) from api \"a\".\n"),
+            ("a.ts", "const t = {\n  generatorVersion: \"@\",\n};\n"),
+            ("A.php", "const GENERATED_BY = '@';\n"),
+            (
+                "A.java",
+                "String generatorVersion() {\n  return \"@\";\n}\n",
+            ),
+            ("a.py", "call(generated_by=\"@\")\n"),
+            ("a.py", "GENERATED_BY: _typing.Final = \"@\"\n"),
+            (
+                "seampact-bundle.json",
+                "{\n  \"compiler\": {\n    \"name\": \"seampact\",\n    \"version\": \"@\"\n  }\n}\n",
+            ),
+            ("cli/stderr", "written by seampact @."),
+        ];
+
+        for (path, text) in cases {
+            assert_eq!(
+                stable(path, &text.replace('@', RUST_VERSION)),
+                text.replace('@', VERSION_TOKEN),
+                "{path}"
+            );
+        }
+    }
+
+    #[test]
+    fn another_version_stays_and_so_does_the_version_elsewhere() {
+        let longer = format!("{RUST_VERSION}0");
+        let cases = [
+            ("a.ts", format!("// Generated by seampact {longer} (ts)\n")),
+            (
+                "a.ts",
+                format!("// Generated by seampact {RUST_VERSION}.1 (ts)\n"),
+            ),
+            (
+                "a.ts",
+                format!("const t = {{ generatorVersion: \"{longer}\" }};\n"),
+            ),
+            ("A.php", "const GENERATED_BY = '1.1.0';\n".to_owned()),
+            ("a.ts", format!("const release = \"{RUST_VERSION}\";\n")),
+            ("a.json", format!("{{ \"version\": \"{RUST_VERSION}\" }}\n")),
+            ("notes.txt", format!("release {RUST_VERSION}\n")),
+        ];
+
+        for (path, text) in cases {
+            assert_eq!(stable(path, &text), text, "{path}");
+        }
+    }
+
+    #[test]
+    fn the_run_root_is_written_as_a_token() {
+        let root = Utf8Path::new("/tmp/run-1");
+
+        assert_eq!(
+            stabilized_text("cli/stdout", "read /tmp/run-1/a.yaml", Some(root)),
+            "read <root>/a.yaml"
+        );
+    }
+}

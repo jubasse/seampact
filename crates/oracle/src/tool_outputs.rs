@@ -6,6 +6,7 @@ use seampact_json::{JsonValue, indented_json};
 use serde_json::Value;
 
 use crate::compare::{Mismatch, MismatchKind, only_in_one, text_mismatches};
+use crate::stabilized::stabilized_text;
 use crate::tool_compare::{line_mismatches, manifest_mismatches, unparsable, yaml_mismatches};
 use crate::yaml_value::yaml_to_json;
 use crate::{OracleError, OutputFile, OutputKind};
@@ -120,7 +121,11 @@ pub(crate) fn compare_outputs(
 ) -> Result<Vec<ComparedOutput>, OracleError> {
     let mut actual_by_name: IndexMap<String, NamedOutput> = actual
         .into_iter()
-        .map(|output| (output.name.clone(), output))
+        .map(|mut output| {
+            output.text = stabilized_text(&output.name, &output.text, None);
+
+            (output.name.clone(), output)
+        })
         .collect();
     let mut compared = Vec::new();
 

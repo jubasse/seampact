@@ -13,9 +13,9 @@ use crate::generated_compare::{
     DOCUMENT_OWNER, GENERATED_MANIFEST_FILE, generated_file_mismatch, generated_file_pointer,
     holding_directory, is_token_compared, manifest_directory, manifest_v2_mismatches,
 };
-use crate::generator_version::RUST_VERSION;
 use crate::native_tree::read_native_tree;
-use crate::run_root::{ROOT_TOKEN, RunRoot, prepared_run_root};
+use crate::run_root::{RunRoot, prepared_run_root};
+use crate::stabilized::{stabilized_files, stabilized_text};
 use crate::tool_compare::{line_mismatches, unparsable, written_mismatches};
 use crate::tool_discovery::{ToolCaseKind, ToolCasePath};
 use crate::tool_job::{ToolJob, ToolWork};
@@ -41,8 +41,9 @@ const NATIVE_EXIT: i32 = 0;
 /// The command whose written files a native case compares with the recorded tree.
 const GENERATE_COMMAND: &str = "generate";
 
-/// What the Rust version is written as before a comparison.
-const VERSION_TOKEN: &str = "<version>";
+/// The names a command's streams are stabilised under: they hold no source.
+const STDOUT_STREAM: &str = "cli/stdout";
+const STDERR_STREAM: &str = "cli/stderr";
 
 impl ToolRun<'_> {
     /// Runs the steps of a CLI case on one root, comparing each command with its transcript; the
@@ -133,15 +134,14 @@ impl ToolRun<'_> {
         };
 
         let packages = self.subject.first_party_packages();
-        let root_text = root.as_str();
         let stdout = short_ids_of_family_case(
             cli_case,
-            &without_rust_version(&transcript.stdout.replace(root_text, ROOT_TOKEN)),
+            &stabilized_text(STDOUT_STREAM, &transcript.stdout, Some(root)),
             &packages,
         );
         let stderr = short_ids_of_family_case(
             cli_case,
-            &without_rust_version(&transcript.stderr.replace(root_text, ROOT_TOKEN)),
+            &stabilized_text(STDERR_STREAM, &transcript.stderr, Some(root)),
             &packages,
         );
         let expected_stdout = short_ids_of_family_case(cli_case, &expected.stdout, &packages);
@@ -149,7 +149,8 @@ impl ToolRun<'_> {
         let removed = in_utf16_order(&transcript.removed);
 
         let short_id_of = |package_name: &str| self.subject.target_short_id(package_name);
-        let split = split_generated(&expected.written, &transcript.written, root, &short_id_of)?;
+        let written = stabilized_files(&transcript.written, Some(root));
+        let split = split_generated(&expected.written, &written, root, &short_id_of)?;
 
         let fields = [
             (
@@ -227,7 +228,8 @@ impl ToolRun<'_> {
             IndexMap::new()
         };
         let short_id_of = |package_name: &str| self.subject.target_short_id(package_name);
-        let split = split_generated(&recorded_tree, &transcript.written, root, &short_id_of)?;
+        let written = stabilized_files(&transcript.written, Some(root));
+        let split = split_generated(&recorded_tree, &written, root, &short_id_of)?;
         let fields = [
             (
                 OutputKind::CliExit,
@@ -342,7 +344,8 @@ impl ToolRun<'_> {
             }
         };
 
-        let actual_text = indented_json(&answer.result).replace(root.path().as_str(), ROOT_TOKEN);
+        let actual_text = stabilized_text(name, &indented_json(&answer.result), Some(root.path()));
+        let written = stabilized_files(&answer.written, Some(root.path()));
         let Ok(actual_result) = serde_json::from_str::<Value>(&actual_text) else {
             return Ok(CaseOutcome::InternalError(format!(
                 "the result of {} is no JSON once the run root is replaced",
@@ -370,10 +373,7 @@ impl ToolRun<'_> {
                 "/result",
                 value_mismatches(&expected_result, &actual_result),
             ),
-            below(
-                "/written",
-                written_mismatches(&recorded.written, &answer.written),
-            ),
+            below("/written", written_mismatches(&recorded.written, &written)),
         ]
         .concat();
 
@@ -679,14 +679,6 @@ fn path_below(directory: &str, relative: &str) -> String {
     } else {
         format!("{directory}/{relative}")
     }
-}
-
-/// The Rust version in a stream written as `<version>`, as the run root is written `<root>`.
-fn without_rust_version(text: &str) -> String {
-    text.replace(
-        &format!("seampact {RUST_VERSION}"),
-        &format!("seampact {VERSION_TOKEN}"),
-    )
 }
 
 fn run_root_of(case: &CliCase) -> Result<RunRoot, OracleError> {
