@@ -1,8 +1,7 @@
 //! The runtime the generated handlers call, written beside them as is.
 
-/// The runtime source, a checked file of the TypeScript package that the generator copies.
-const RUNTIME_SOURCE: &str =
-    include_str!("../../../packages/targets/codegen-msw/runtime/mock-runtime.ts");
+/// The runtime source, a checked TypeScript file of this crate that the generator copies.
+const RUNTIME_SOURCE: &str = include_str!("../runtime/mock-runtime.ts");
 
 /// The text of the `runtime.ts` the mocks module imports.
 #[must_use]

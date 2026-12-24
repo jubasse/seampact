@@ -199,15 +199,30 @@ importers:
       '@types/node':
         specifier: 24.19.2
         version: 24.19.2
+      '@vinejs/vine':
+        specifier: 4.4.0
+        version: 4.4.0
       '@vitest/coverage-v8':
         specifier: 5.1.0
         version: 5.1.0(vitest@5.1.0)
       ajv:
         specifier: 8.20.0
         version: 8.20.0
+      axios:
+        specifier: 1.21.0
+        version: 1.21.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+      class-transformer:
+        specifier: 0.5.1
+        version: 0.5.1
+      class-validator:
+        specifier: 0.15.1
+        version: 0.15.1
       eslint:
         specifier: 10.14.0
         version: 10.14.0(supports-color@10.2.2)
+      msw:
+        specifier: 2.15.0
+        version: 2.15.0(@types/node@24.19.2)(typescript@6.0.3)
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -1039,6 +1054,8 @@ importers:
       '@types/mdast':
         specifier: 4.0.4
         version: 4.0.4
+
+  packages/tools/generated-runtimes: {}
 
 packages:
 

@@ -64,7 +64,7 @@ sym	packages/targets/codegen-msw/src/options.ts	REQUEST_VALIDATION_KEY	constant	
 sym	packages/targets/codegen-msw/src/options.ts	REQUEST_VALIDATION_REFUSAL	constant	private		
 sym	packages/targets/codegen-msw/src/options.ts	parseMswMockOptions	function	export		
 file	packages/targets/codegen-msw/src/runtime-module.ts	
-sym	packages/targets/codegen-msw/src/runtime-module.ts	RUNTIME_SOURCE_URL	constant	private		The runtime the generated handlers call, written beside them as is: it lives in this package as a checked source file, one directory abov...
+sym	packages/targets/codegen-msw/src/runtime-module.ts	RUNTIME_SOURCE_URL	constant	private		The runtime the generated handlers call, written beside them as is: a checked source file of the Rust crate that embeds it, read from thi...
 sym	packages/targets/codegen-msw/src/runtime-module.ts	runtimeModuleSource	function	export		
 file	packages/targets/codegen-msw/src/target.ts	
 sym	packages/targets/codegen-msw/src/target.ts	target	constant	export	2	The MSW target, as the CLI loads it.

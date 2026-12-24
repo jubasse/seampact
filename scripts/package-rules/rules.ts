@@ -38,8 +38,12 @@ const COMPOSER_VENDOR = "seampact";
 const REPOSITORY_URL = "git+https://github.com/jubasse/seampact.git";
 const ISSUES_URL = "https://github.com/jubasse/seampact/issues";
 const DOCS_SITE_URL = "https://jubasse.github.io/seampact/";
-// The two packages that are never published; every other npm package is public.
-const UNPUBLISHED_PACKAGES = ["@seampact/binary", "@seampact/docs-site"];
+// The packages that are never published; every other npm package is public.
+const UNPUBLISHED_PACKAGES = [
+  "@seampact/binary",
+  "@seampact/docs-site",
+  "@seampact/generated-runtimes",
+];
 // A target may not depend on another target, except these named peers: the axios client is the fetch client over
 // the app's axios instance, so it generates with the fetch target's own client and runtime sources.
 const TARGET_PEER_EXCEPTIONS: ReadonlyMap<string, readonly string[]> = new Map([

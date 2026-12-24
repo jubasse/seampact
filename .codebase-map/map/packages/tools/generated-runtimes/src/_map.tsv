@@ -1,0 +1,5 @@
+dir	packages/tools/generated-runtimes/src		The tests of the copied runtime files, and the plan build...
+file	packages/tools/generated-runtimes/src/README.md	The tests of the copied runtime files, and the plan builder the MSW mock tests share.
+file	packages/tools/generated-runtimes/src/payload-mock-plan.test-support.ts	
+sym	packages/tools/generated-runtimes/src/payload-mock-plan.test-support.ts	TaskOutput	interface	export		
+sym	packages/tools/generated-runtimes/src/payload-mock-plan.test-support.ts	payloadPlan	function	export		A mock of one `get` operation answering its payload bare, at the contract `route` and MSW `path`.

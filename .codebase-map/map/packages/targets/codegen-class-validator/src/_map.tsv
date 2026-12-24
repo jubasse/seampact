@@ -66,7 +66,7 @@ sym	packages/targets/codegen-class-validator/src/operation-input.ts	operationDec
 sym	packages/targets/codegen-class-validator/src/operation-input.ts	operationInputModuleSource	function	export		The request DTO of each planned operation, `{ path, query, headers, body }` as the operation declares them, and its input adapter.
 sym	packages/targets/codegen-class-validator/src/operation-input.ts	requireUnknownKeys	function	private	2	
 file	packages/targets/codegen-class-validator/src/runtime-files.ts	
-sym	packages/targets/codegen-class-validator/src/runtime-files.ts	RUNTIME_SOURCE_URL	constant	private		The runtime lives in this package as sources one directory above both `src` and `dist`, shipped by `files`.
+sym	packages/targets/codegen-class-validator/src/runtime-files.ts	RUNTIME_SOURCE_URL	constant	private		The runtime is the sources of the Rust crate that embeds it, read from this repository.
 sym	packages/targets/codegen-class-validator/src/runtime-files.ts	SOURCE_SUFFIX	constant	private		
 sym	packages/targets/codegen-class-validator/src/runtime-files.ts	validatorRuntimeFiles	function	export		The constraints, strict options and adapter modules, copied as is at the root of the generated tree.
 file	packages/targets/codegen-class-validator/src/schema-module.ts	

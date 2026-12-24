@@ -1,0 +1,12 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    // The validator runtimes import modules the generator writes beside them: `generated-tree` declares those.
+    "rootDirs": [
+      "../../../crates/gen-adonis/runtime",
+      "../../../crates/gen-class-validator/runtime",
+      "generated-tree"
+    ]
+  },
+  "include": ["src", "generated-tree", "../../../crates/*/runtime/*.ts"]
+}

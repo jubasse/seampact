@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 import type { GeneratedFile } from "../target.js";
 
-// The guards of the framework's own document, a checked source two directories above both `src/node-server` and
-// `dist/node-server`, shipped by `files`; copied only when `nativeDocs` is on.
+// The guards of the framework's own document, a source of the Rust crate that embeds it, read from this
+// repository; copied only when `nativeDocs` is on.
 const RUNTIME_SOURCE_URL = new URL(
-  "../../native-docs-runtime/contract-document.ts",
+  "../../../../../crates/family-node-server/runtime/contract-document.ts",
   import.meta.url,
 );
 

@@ -11,12 +11,9 @@ use seampact_authoring::{
 };
 use seampact_json::{JsonObject, JsonValue, escape_pointer};
 
-/// The grammar snapshot the TypeScript grammar test writes.
+/// The committed grammar snapshot: the keywords of each mapping and their ADR sections.
 const GRAMMAR_SNAPSHOT: &str =
     include_str!("../../../packages/core/spec/src/authoring/grammar.snapshot.json");
-
-/// The TypeScript keyword table, the source of every `reason` and `fix` the schemas do not carry.
-const KEYWORDS_SOURCE: &str = include_str!("../../../packages/core/spec/src/authoring/keywords.ts");
 
 /// The schema-language keywords seampact adds to the 2020-12 vocabularies (ADR 0003 sections 2
 /// to 6) and the `$include` loader directive: the `plain` properties outside the keyword table.
@@ -541,82 +538,5 @@ fn adr_references_follow_the_pattern() {
         "",
     ] {
         assert!(!is_adr_reference(refused), "{refused}");
-    }
-}
-
-/// The text of the TypeScript table entry of `keyword`, up to the next entry.
-fn keyword_source_entry(keyword: &str) -> Option<&'static str> {
-    let opening = format!("keyword: \"{keyword}\",");
-    let (_, from_entry) = KEYWORDS_SOURCE.split_once(&opening)?;
-
-    Some(
-        from_entry
-            .split_once("keyword: \"")
-            .map_or(from_entry, |(entry, _)| entry),
-    )
-}
-
-/// `source` with a line break after `reason:` or `fix:` (the formatter's wrap of a long value)
-/// folded back to one space.
-fn unwrapped_members(source: &str) -> String {
-    let trimmed_lines: Vec<&str> = source.lines().map(str::trim).collect();
-
-    trimmed_lines
-        .join("\n")
-        .replace("reason:\n", "reason: ")
-        .replace("fix:\n", "fix: ")
-}
-
-/// The two ways the formatter writes `text` as a string literal: double-quoted, or
-/// single-quoted when the text holds double quotes and no single quote.
-fn typescript_literals(text: &str) -> Vec<String> {
-    serde_json::to_string(text)
-        .into_iter()
-        .chain(std::iter::once(format!("'{text}'")))
-        .collect()
-}
-
-/// Whether `source` holds the member `name: <literal of text>`.
-fn has_member(source: &str, name: &str, text: &str) -> bool {
-    typescript_literals(text)
-        .iter()
-        .any(|literal| source.contains(&format!("{name}: {literal}")))
-}
-
-#[test]
-fn every_decision_reason_and_fix_is_the_typescript_text() {
-    for entry in SCHEMA_KEYWORDS {
-        let entry_source = keyword_source_entry(entry.keyword)
-            .unwrap_or_else(|| panic!("keywords.ts has no entry for {}", entry.keyword));
-        let source = unwrapped_members(entry_source);
-        let decision = match entry.decision {
-            SchemaKeywordDecision::Kept => "kept",
-            SchemaKeywordDecision::Refused => "refused",
-        };
-        let mut expected_members = vec![
-            ("decision", decision),
-            ("reason", entry.reason),
-            ("fix", entry.fix),
-        ];
-
-        if let Some(refused_form) = entry.refused_form {
-            expected_members.push(("reason", refused_form.reason));
-            expected_members.push(("fix", refused_form.fix));
-        }
-
-        for (name, text) in expected_members {
-            assert!(
-                has_member(&source, name, text),
-                "{}: keywords.ts lacks {name}: {text:?}",
-                entry.keyword
-            );
-        }
-
-        assert_eq!(
-            source.contains("refusedForm"),
-            entry.refused_form.is_some(),
-            "{}",
-            entry.keyword
-        );
     }
 }

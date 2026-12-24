@@ -1,8 +1,11 @@
 import { readdirSync, readFileSync } from "node:fs";
 import type { GeneratedFile } from "@seampact/codegen-core";
 
-// The runtime lives in this package as sources one directory above both `src` and `dist`, shipped by `files`.
-const RUNTIME_SOURCE_URL = new URL("../validator-runtime/", import.meta.url);
+// The runtime is the sources of the Rust crate that embeds it, read from this repository.
+const RUNTIME_SOURCE_URL = new URL(
+  "../../../../crates/gen-class-validator/runtime/",
+  import.meta.url,
+);
 const SOURCE_SUFFIX = ".ts";
 
 // The constraints, strict options and adapter modules, copied as is at the root of the generated tree.

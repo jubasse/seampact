@@ -45,7 +45,7 @@ sym	packages/targets/codegen-fetch/src/options.ts	parseFetchClientOptions	functi
 sym	packages/targets/codegen-fetch/src/options.ts	refuseUnknownOption	function	private	2	
 sym	packages/targets/codegen-fetch/src/options.ts	refused	function	private	4	
 file	packages/targets/codegen-fetch/src/runtime-module.ts	
-sym	packages/targets/codegen-fetch/src/runtime-module.ts	RUNTIME_SOURCE_URL	constant	private		The runtime the generated client calls, written beside it as is: it lives in this package as a checked source file, one directory above b...
+sym	packages/targets/codegen-fetch/src/runtime-module.ts	RUNTIME_SOURCE_URL	constant	private		The runtime the generated client calls, written beside it as is: a checked source file of the Rust crate that embeds it, read from this r...
 sym	packages/targets/codegen-fetch/src/runtime-module.ts	runtimeModuleSource	function	export		
 file	packages/targets/codegen-fetch/src/target.ts	
 sym	packages/targets/codegen-fetch/src/target.ts	target	constant	export	2	The fetch client target, as the CLI loads it.

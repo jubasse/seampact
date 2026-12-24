@@ -7,8 +7,7 @@ use seampact_target::GeneratedFile;
 pub const NATIVE_DOCS_RUNTIME_DIRECTORY: &str = "native-docs";
 
 /// The checked source of the guards, read at build time so the generator does no file I/O.
-const RUNTIME_SOURCE: &str =
-    include_str!("../../../packages/core/codegen-core/native-docs-runtime/contract-document.ts");
+const RUNTIME_SOURCE: &str = include_str!("../runtime/contract-document.ts");
 
 /// The file that holds the guards.
 #[must_use]

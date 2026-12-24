@@ -9,9 +9,8 @@ pub const FRONT_RUNTIME_MODULE: &str = "query-runtime";
 /// The front runtime types every generated front module of a framework re-exports.
 pub const FRONT_RUNTIME_TYPE_NAMES: [&str; 2] = ["PlainHeaders", "WithPlainHeaders"];
 
-/// The runtime, a checked file of the TypeScript package that the generator copies.
-const RUNTIME_SOURCE: &str =
-    include_str!("../../../packages/core/codegen-core/front-runtime/query-runtime.ts");
+/// The runtime, a checked TypeScript file of this crate that the generator copies.
+const RUNTIME_SOURCE: &str = include_str!("../runtime/query-runtime.ts");
 
 /// The front runtime, copied as is beside the generated queries.
 #[must_use]

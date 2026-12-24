@@ -1,0 +1,78 @@
+dir	crates/family-fetch-client/runtime		The fetch client runtime and its axios adapter, copied as...
+file	crates/family-fetch-client/runtime/README.md	The fetch client runtime and its axios adapter, copied as is beside each generated client; typechecked and tested by packages/tools/gener...
+file	crates/family-fetch-client/runtime/axios-fetch.ts	
+sym	crates/family-fetch-client/runtime/axios-fetch.ts	BODYLESS_STATUSES	constant	private		Statuses whose `Response` cannot carry a body.
+sym	crates/family-fetch-client/runtime/axios-fetch.ts	assertAxiosResponse	function	private	2	An interceptor that returns `response.data` hands over the body, not the response the client reads.
+sym	crates/family-fetch-client/runtime/axios-fetch.ts	fetchOfAxios	function	export		A `fetch` that sends through your axios instance, so its interceptors, base settings and adapter apply.
+sym	crates/family-fetch-client/runtime/axios-fetch.ts	isAxiosResponse	function	private		
+sym	crates/family-fetch-client/runtime/axios-fetch.ts	requestUrlOf	function	private	2	
+sym	crates/family-fetch-client/runtime/axios-fetch.ts	responseOf	function	private	2	
+file	crates/family-fetch-client/runtime/client-runtime.ts	The request and response machinery every generated method calls: it encodes the request the operation plan describes, sends it with the p...
+sym	crates/family-fetch-client/runtime/client-runtime.ts	Answer	alias	private		
+sym	crates/family-fetch-client/runtime/client-runtime.ts	BOOLEAN_TEXTS	constant	private		
+sym	crates/family-fetch-client/runtime/client-runtime.ts	CallArguments	alias	export		The arguments of a method: the request is optional when it has no required member.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	CallOptions	interface	export		Per-call settings: a caller signal, and a timeout that wins over the operation's budget.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	CallResult	alias	export		
+sym	crates/family-fetch-client/runtime/client-runtime.ts	CallSignal	interface	private		
+sym	crates/family-fetch-client/runtime/client-runtime.ts	ClientConfig	interface	export		The client's settings: the server root, an optional fetch (for credentials, tests or a platform without a global fetch), default headers,...
+sym	crates/family-fetch-client/runtime/client-runtime.ts	ClientInput	alias	export		The request after the client's own headers were made optional; a path, query or headers member whose keys are all optional is optional it...
+sym	crates/family-fetch-client/runtime/client-runtime.ts	ContractError	class	export		Thrown by a client generated with `errorStyle: throw`: carries the declared error or the unexpected answer.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	ContractError.constructor	method	public		
+sym	crates/family-fetch-client/runtime/client-runtime.ts	EmptyMembers	alias	private	3	
+sym	crates/family-fetch-client/runtime/client-runtime.ts	ErrorPlan	interface	export	2	
+sym	crates/family-fetch-client/runtime/client-runtime.ts	ErrorResult	alias	export		A declared error code of the operation, with its params when the code declares some.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	JSON_MEDIA	constant	private		
+sym	crates/family-fetch-client/runtime/client-runtime.ts	JSON_TYPE_OF_FACT	constant	private	2	
+sym	crates/family-fetch-client/runtime/client-runtime.ts	LINK_BASE	constant	private		Resolves a relative `Link` target; only its query is read.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	LINK_HEADER	constant	private		
+sym	crates/family-fetch-client/runtime/client-runtime.ts	LinkValue	interface	private		
+sym	crates/family-fetch-client/runtime/client-runtime.ts	NOT_MODIFIED	constant	private		
+sym	crates/family-fetch-client/runtime/client-runtime.ts	NotModifiedResult	interface	export		The derived 304 of an operation with an ETag: the cached copy is still current.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	OperationPlan	interface	export		How the generated code describes one operation to the runtime.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	OptionalKeys	alias	private	2	
+sym	crates/family-fetch-client/runtime/client-runtime.ts	OptionalMembers	alias	private	2	
+sym	crates/family-fetch-client/runtime/client-runtime.ts	PageFact	interface	export	2	One page fact, named after its paging response role, and where the response carries it.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	PagedOutput	alias	export		A page success as the client reads it: the items, and the page facts its paging style declares.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	QueryPlan	interface	export	2	
+sym	crates/family-fetch-client/runtime/client-runtime.ts	RELATION_PARAMETER	constant	private		
+sym	crates/family-fetch-client/runtime/client-runtime.ts	ReplayFlag	interface	export		Whether the server answered from its idempotency store instead of running the request again.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	RequestValues	interface	export		
+sym	crates/family-fetch-client/runtime/client-runtime.ts	SuccessPlan	alias	export	2	
+sym	crates/family-fetch-client/runtime/client-runtime.ts	SuccessResult	alias	export		A declared success response, with the response headers.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	TimedCallArguments	alias	export		The arguments of a method whose options carry a required timeout.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	TimedCallOptions	interface	export		The settings of an operation with a deadline header and no budget: the timeout sets the deadline.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	UnexpectedResult	interface	export		Any answer the contract does not declare for the operation; `body` is the parsed JSON, or the text.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	answerOf	function	private	3	
+sym	crates/family-fetch-client/runtime/client-runtime.ts	anySignal	function	private	2	
+sym	crates/family-fetch-client/runtime/client-runtime.ts	asDeclared	function	private	3	The one unchecked step: the response is read as the contract declares it, never validated.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	callOperation	function	export		Sends one operation and answers its result.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	callOperationOrThrow	function	export		As `callOperation`, but a declared error or an unexpected answer is thrown as a `ContractError`.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	callSignal	function	private	2	
+sym	crates/family-fetch-client/runtime/client-runtime.ts	checkClientConfig	function	export		Refuses, when the client is created, a config that a call would fail on: no fetch on the platform and none given, an operation with a gen...
+sym	crates/family-fetch-client/runtime/client-runtime.ts	describeFailure	function	private	2	
+sym	crates/family-fetch-client/runtime/client-runtime.ts	endOfToken	function	private	3	
+sym	crates/family-fetch-client/runtime/client-runtime.ts	errorAnswer	function	private	2	
+sym	crates/family-fetch-client/runtime/client-runtime.ts	factFromText	function	private	2	
+sym	crates/family-fetch-client/runtime/client-runtime.ts	factValue	function	private	2	A missing or `null` fact, or one of another JSON type, reads as undefined.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	idempotencyKeyOf	function	private	2	`checkClientConfig` refuses a missing generator at creation; the throw covers a direct `callOperation`.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	isJsonMediaType	function	private	2	`application/json` or a `+json` suffix, whatever the parameters or case.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	isTable	function	private	3	A table is a JSON object keyed by item id; an array or a scalar is outside the contract.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	linkParametersOf	function	private	2	The parameters of one link-value from `start` to the `,` ending it; the first occurrence of a name wins.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	linkTargetOf	function	private	2	The target of the first `Link` value whose relations hold `rel`; absent at either end of the list.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	linkValuesOf	function	private	2	Splits a `Link` header into its `<target>; param=value` link-values; a quoted string may hold `,`, `;` or `<`.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	memberAt	function	private	4	The member at `path`, or undefined when a step is not a JSON object member.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	pageOf	function	private	2	The items and every fact the paging style declares; undefined when the items or a required fact is missing.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	parameterValueOf	function	private	2	
+sym	crates/family-fetch-client/runtime/client-runtime.ts	pathSegment	function	private	2	One escaped segment.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	platformRandomUuid	function	private	2	
+sym	crates/family-fetch-client/runtime/client-runtime.ts	queryPairs	function	private	2	`encodeURIComponent` writes `+` as `%2B`: servers decode a query string as a form, where `+` is a space (ADR 0002 section 7).
+sym	crates/family-fetch-client/runtime/client-runtime.ts	queryParamOf	function	private	2	`URL.canParse` is missing on some platforms (Hermes), so an unparsable target is caught instead.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	readAnswer	function	private	2	
+sym	crates/family-fetch-client/runtime/client-runtime.ts	readBody	function	private	2	The parsed JSON (typed only under a JSON media type), the text when it is not JSON, or undefined when the response has no body.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	readsLinkParams	function	private	2	
+sym	crates/family-fetch-client/runtime/client-runtime.ts	refuseFilledDefaultHeaders	function	private	2	Only a call's own request supplies these: a default would be shared by every call, so a repeated key or a stale deadline.
+sym	crates/family-fetch-client/runtime/client-runtime.ts	requestHeaders	function	private	2	
+sym	crates/family-fetch-client/runtime/client-runtime.ts	requestUrl	function	private	2	
+sym	crates/family-fetch-client/runtime/client-runtime.ts	successAnswer	function	private	2	
+sym	crates/family-fetch-client/runtime/client-runtime.ts	timeoutSignal	function	private	2	`AbortSignal.timeout` and `AbortSignal.any` are missing on some platforms (React Native's Hermes): an `AbortController` stands in for the...
+sym	crates/family-fetch-client/runtime/client-runtime.ts	unexpected	function	private	11	
