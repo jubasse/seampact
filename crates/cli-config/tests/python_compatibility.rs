@@ -361,3 +361,18 @@ fn a_distribution_no_check_reads_is_refused_with_those_that_are() {
     assert!(refused.contains("pypi:django-ninja"), "{refused}");
     assert!(!refused.contains("org.springframework"), "{refused}");
 }
+
+#[test]
+fn a_version_below_the_floor_is_told_the_floor_and_the_tested_versions() {
+    let outcome = outcome_of(
+        FASTAPI,
+        &[("fastapi", "0.161.0"), ("starlette", "0.46.2")],
+        &json!({}),
+        MatrixCheckLevel::Warning,
+    );
+
+    assert_eq!(
+        outcome.problems[0].fix,
+        "Install fastapi 0.162 or later (tested versions: 0.162)."
+    );
+}

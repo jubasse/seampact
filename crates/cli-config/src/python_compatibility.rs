@@ -223,7 +223,7 @@ fn check_framework(
             package,
             version,
             &framework.floor,
-            &format!("{id} {tested}"),
+            &tested,
         ));
 
         return;

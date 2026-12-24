@@ -380,7 +380,7 @@ pub(crate) fn check_framework_version(
             &framework.package,
             &installed.version,
             floor,
-            &format!("major {}", majors_text_of(framework)),
+            &majors_text_of(framework),
         ));
 
         return;
@@ -402,14 +402,14 @@ pub(crate) fn check_framework_version(
 }
 
 /// The refusal of the installed `version` of `package`, below the floor of the framework
-/// `framework_id`; `accepted` names what else a version must be.
+/// `framework_id`; `tested_versions` lists those the target is tested on.
 pub(crate) fn below_floor_problem(
     entry: &TargetEntrySettings,
     framework_id: &str,
     package: &str,
     version: &str,
     floor: &str,
-    accepted: &str,
+    tested_versions: &str,
 ) -> CliProblem {
     located_problem(
         "config.matrix.incompatible",
@@ -417,7 +417,7 @@ pub(crate) fn below_floor_problem(
             "{package} {version} is installed, and the target '{}' works on {framework_id} {floor} or later only.",
             entry.use_name
         ),
-        &format!("Install {package} {floor} or later, {accepted}."),
+        &format!("Install {package} {floor} or later (tested versions: {tested_versions})."),
         entry_where(&entry.id, None),
     )
 }
