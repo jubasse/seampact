@@ -1,6 +1,5 @@
-// seampact-runner (ADR 0010, ADR 0011): the run both JVM build plugins share. It reads the app config, gets each
-// api's IR from a pinned bundle or the pinned compiler binary, plans and writes the spring-boot entries, and checks
-// the generated files; each plugin adds only its build tool's inputs, resolution and wording.
+// seampact-runner (ADR 0010, ADR 0011): what both JVM build plugins share. It launches the pinned seampact binary,
+// reads the app's layout from it and unpacks the Maven bundles it is handed.
 
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
@@ -11,20 +10,17 @@ plugins {
     `java-test-fixtures`
 }
 
-description = "The run the seampact Gradle and Maven plugins share: app config, IR, generation and checks."
+description = "The run the seampact Gradle and Maven plugins share: the pinned seampact binary, the app layout and Maven bundles."
 
 // The compiler binaries both plugins pin: `-PseampactBinarySums=<SHA256SUMS>` of the release
-// `-PseampactCompilerVersion=<version>`. Without them the jar embeds no pin, and a `path` source needs a binary
-// override.
+// `-PseampactCompilerVersion=<version>`. Without them the jar embeds no pin, and a build needs a binary override.
 val binarySums: String? = providers.gradleProperty("seampactBinarySums").orNull
 val compilerVersion: String? = providers.gradleProperty("seampactCompilerVersion").orNull
 
-// The pin writer runs at build time on seampact-ir's own `BinaryPins`, so the jar holds the same bytes it reads.
+// The pin writer runs at build time on the module's own `BinaryPins`, so the jar holds the same bytes it reads.
 val pins: SourceSet = sourceSets.create("pins")
 
 dependencies {
-    api(project(":seampact-ir"))
-    api(project(":seampact-spring-boot"))
     implementation(libs.kotlinx.serialization.json)
     testFixturesImplementation(libs.kotlinx.serialization.json)
     testImplementation(platform(libs.junit.bom))
@@ -32,7 +28,8 @@ dependencies {
     testImplementation(kotlin("test"))
     testRuntimeOnly(libs.junit.platform.launcher)
 
-    "pinsImplementation"(project(":seampact-ir"))
+    // The classes alone: the module's resources hold the pins this source set writes.
+    "pinsImplementation"(sourceSets.main.get().output.classesDirs)
 }
 
 kotlin {
@@ -80,19 +77,8 @@ val writeRunnerVersion = tasks.register<WriteProperties>("writeRunnerVersion") {
     property("version", project.version.toString())
 }
 
-// The compatibility matrix of `@seampact/spec`, packed into the jar beside its reader, so the matrix keeps one source.
-val copyCompatibilityMatrix = tasks.register<Sync>("copyCompatibilityMatrix") {
-    val matrixFile = rootProject.projectDir.parentFile.resolve("packages/core/spec/compatibility/matrix.json")
-    doFirst { require(matrixFile.exists()) { "The compatibility matrix is missing: $matrixFile" } }
-    from(matrixFile) {
-        into("io/github/jubasse/seampact/runner")
-    }
-    into(layout.buildDirectory.dir("generated/compatibility-matrix"))
-}
-
 sourceSets.main {
     resources.srcDir(files(generatedResources).builtBy(writeBinaryPins, writeRunnerVersion))
-    resources.srcDir(copyCompatibilityMatrix)
 }
 
 tasks.test {
@@ -100,6 +86,7 @@ tasks.test {
     val repositoryRoot = rootProject.projectDir.parentFile
     systemProperty("seampact.repositoryRoot", repositoryRoot.absolutePath)
     inputs.file(repositoryRoot.resolve("packages/tools/binary/scripts/binary-names.mjs"))
+    inputs.file(repositoryRoot.resolve("packages/core/spec/vectors/bundle/vectors.json"))
     // The binary cache refuses a directory others may write above it, such as /tmp.
     val testTemporaryDirectory = layout.buildDirectory.dir("tmp/test-temporary").get().asFile
     systemProperty("java.io.tmpdir", testTemporaryDirectory.absolutePath)

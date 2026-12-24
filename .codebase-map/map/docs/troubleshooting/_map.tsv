@@ -28,9 +28,9 @@ doc	docs/troubleshooting/bundle.md	##	Publishing it (`seampact bundle`)
 file	docs/troubleshooting/check.md	seampact check and seampact generate fail with these codes.
 doc	docs/troubleshooting/check.md	#	Check errors		generate
 file	docs/troubleshooting/cli.md	The command line, the Gradle and Maven plugins and the Python and PHP commands print these.
-doc	docs/troubleshooting/cli.md	#	CLI errors		bundle generate ir seampact-compiler
+doc	docs/troubleshooting/cli.md	#	CLI errors		binary bundle format generate ir seampact-compiler
 doc	docs/troubleshooting/cli.md	##	Commands		
-doc	docs/troubleshooting/cli.md	##	Compiler binary		generate ir seampact-compiler
+doc	docs/troubleshooting/cli.md	##	Compiler binary		binary format generate ir seampact-compiler
 doc	docs/troubleshooting/cli.md	##	IR		
 doc	docs/troubleshooting/cli.md	##	Bundle command		bundle
 doc	docs/troubleshooting/cli.md	##	Next		generate

@@ -1,1 +1,1 @@
-The Maven plugin that generates the Spring Boot code of a seampact contract from a pinned bundle or the pinned compiler.
+The Maven plugin that generates the Spring Boot code of a seampact contract by running the pinned seampact binary.

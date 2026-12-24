@@ -10,6 +10,7 @@ sym	scripts/release/jvm/bundle-layout.ts	REQUIRED_CHECKSUMS	constant	private		Th
 sym	scripts/release/jvm/bundle-layout.ts	SIGNATURE_SUFFIX	constant	export		
 sym	scripts/release/jvm/bundle-layout.ts	SUMS_LINE	constant	private		
 sym	scripts/release/jvm/bundle-layout.ts	StagedArtefact	interface	private		
+sym	scripts/release/jvm/bundle-layout.ts	UnpackedBinary	alias	private		
 sym	scripts/release/jvm/bundle-layout.ts	artefactProblems	function	private	2	
 sym	scripts/release/jvm/bundle-layout.ts	block	function	export	14	The trimmed text inside the first `<tag>` of the text, empty when it has none.
 sym	scripts/release/jvm/bundle-layout.ts	bundleLayoutProblems	function	export		Every way the bundle differs from what Central accepts for the expected release; empty when it matches.
@@ -18,6 +19,7 @@ sym	scripts/release/jvm/bundle-layout.ts	derivedFileProblems	function	private	2
 sym	scripts/release/jvm/bundle-layout.ts	isDerivedFile	function	export		A signature or a digest of the file beside it, which is not signed itself.
 sym	scripts/release/jvm/bundle-layout.ts	parsedReleaseSums	function	export		The SHA-256 per release asset of a `SHA256SUMS` text.
 sym	scripts/release/jvm/bundle-layout.ts	pomProblems	function	private	2	The POM fields Central requires.
+sym	scripts/release/jvm/bundle-layout.ts	unpackedBinary	function	private	2	
 sym	scripts/release/jvm/bundle-layout.ts	withoutBlocks	function	private	2	
 file	scripts/release/jvm/bundle-manifest.ts	The manifest of a JVM staging bundle: the path and SHA-256 of every file of a Maven repository directory, written by build-jvm once the b...
 sym	scripts/release/jvm/bundle-manifest.ts	BundleManifestEntry	interface	export		

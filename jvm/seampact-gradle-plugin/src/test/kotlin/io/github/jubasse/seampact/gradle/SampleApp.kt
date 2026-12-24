@@ -1,5 +1,7 @@
 package io.github.jubasse.seampact.gradle
 
+import io.github.jubasse.seampact.runner.ALLOW_LOCAL_VARIABLE
+import io.github.jubasse.seampact.runner.fixtures.LaunchedStub
 import io.github.jubasse.seampact.runner.fixtures.ReferenceApp
 import org.gradle.testkit.runner.BuildResult
 import org.gradle.testkit.runner.GradleRunner
@@ -7,16 +9,15 @@ import java.nio.file.Files
 import java.nio.file.Path
 
 /**
- * A throwaway Spring Boot app built by TestKit with the plugin under test: the reference contract as a `path`
- * source in `contract/`, compiled by a stub binary that writes the golden IR, so no Node and no release is needed.
+ * A throwaway Spring Boot app built by TestKit with the plugin under test. The pinned binary is the [LaunchedStub],
+ * so no release is needed.
  */
 internal class SampleApp(val directory: Path) {
-    val stubBinary: Path = directory.resolve("stub-seampact")
-    val stubMarker: Path = directory.resolve("stub-ran")
+    val stub: LaunchedStub
+    val stubBinary: Path get() = stub.binary
 
     init {
-        ReferenceApp.copyContract(directory)
-        ReferenceApp.writeStubBinary(stubBinary, stubMarker)
+        stub = LaunchedStub(directory, OUT_DIRECTORY)
 
         write(
             "settings.gradle.kts",
@@ -36,6 +37,12 @@ internal class SampleApp(val directory: Path) {
         val classpath = System.getProperty("seampact.sampleAppClasspath").split(java.io.File.pathSeparator)
             .joinToString(", ") { "\"${it.replace("\\", "/")}\"" }
         write("build.gradle.kts", buildScript(classpath, seampactBlock, extraDependencies, extraRepositories))
+    }
+
+    /** Writes the app's `seampact.config.yaml` and a build file that pins the stub, with [extraDependencies]. */
+    fun writeFileConfigApp(extraDependencies: String = "") {
+        write("seampact.config.yaml", CONFIG)
+        writeBuildScript("seampact {\n${stubBinaryBlock()}\n}", extraDependencies)
     }
 
     // The seampact modules, seampact-spring-runtime among them, come from the root build's file repository.
@@ -118,9 +125,10 @@ internal class SampleApp(val directory: Path) {
 
         private const val RETRY_KEY_PREFIX = "systemProp.org.gradle.internal.repository."
 
-        const val ALLOW_LOCAL_VARIABLE = "SEAMPACT_ALLOW_LOCAL"
+        const val OUT_DIRECTORY = "build/generated/seampact"
+        const val SERVER_ROOT = "$OUT_DIRECTORY/server"
 
-        const val REFERENCE_CONFIG = ReferenceApp.CONFIG
+        val CONFIG: String = LaunchedStub.configFor(OUT_DIRECTORY)
 
         fun sha256Of(file: Path): String = ReferenceApp.sha256Of(file)
     }

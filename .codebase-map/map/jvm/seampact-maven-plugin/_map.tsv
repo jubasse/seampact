@@ -1,15 +1,16 @@
 dir	jvm/seampact-maven-plugin		The Maven plugin that generates the Spring Boot code of a...
 sub	jvm/seampact-maven-plugin/src/main/kotlin/io/github/jubasse/seampact/maven	
-file	jvm/seampact-maven-plugin/README.md	The Maven plugin that generates the Spring Boot code of a seampact contract from a pinned bundle or the pinned compiler.
+file	jvm/seampact-maven-plugin/README.md	The Maven plugin that generates the Spring Boot code of a seampact contract by running the pinned seampact binary.
 file	jvm/seampact-maven-plugin/build.gradle.kts	seampact-maven-plugin (ADR 0010, ADR 0011): the Maven plugin `io.github.jubasse:seampact-maven-plugin`.
 sym	jvm/seampact-maven-plugin/build.gradle.kts	<lambda>	method	public	-	
 sym	jvm/seampact-maven-plugin/build.gradle.kts	<lambda>	method	public	-	
 sym	jvm/seampact-maven-plugin/build.gradle.kts	<lambda>	method	public	-	
 sym	jvm/seampact-maven-plugin/build.gradle.kts	<lambda>	method	public	-	
 sym	jvm/seampact-maven-plugin/build.gradle.kts	<lambda>	method	public	-	
-sym	jvm/seampact-maven-plugin/build.gradle.kts	<lambda>	method	public	-	The Gradle plugin's classpath, for the test that generates the same app with both plugins.
+sym	jvm/seampact-maven-plugin/build.gradle.kts	<lambda>	method	public	-	
+sym	jvm/seampact-maven-plugin/build.gradle.kts	<lambda>	method	public	-	The app config's schema of `@seampact/spec`, which types the XML of `<configuration>`, so the schema keeps one source.
 sym	jvm/seampact-maven-plugin/build.gradle.kts	<lambda>	method	public	-	The mojos are Kotlin: the descriptor is read from the Kotlin classes too, not only the Java ones.
-sym	jvm/seampact-maven-plugin/build.gradle.kts	gradlePluginClasspath	constant	public		The Gradle plugin's classpath, for the test that generates the same app with both plugins.
+sym	jvm/seampact-maven-plugin/build.gradle.kts	copyAppSchema	constant	public		The app config's schema of `@seampact/spec`, which types the XML of `<configuration>`, so the schema keeps one source.
 sym	jvm/seampact-maven-plugin/build.gradle.kts	mavenDistributionSha256	constant	public		The SHA-256 of each Maven distribution the tests run, which `mvnw` checks before it unpacks it.
 sym	jvm/seampact-maven-plugin/build.gradle.kts	publishedModules	constant	public		The modules a test's Maven build resolves, published to the root build's file repository.
 sym	jvm/seampact-maven-plugin/build.gradle.kts	repositoryRoot	constant	public		

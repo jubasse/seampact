@@ -1,12 +1,15 @@
 package io.github.jubasse.seampact.maven
 
-import io.github.jubasse.seampact.ir.config.AppConfigReader
-import io.github.jubasse.seampact.ir.config.ConfigProblem
-import io.github.jubasse.seampact.ir.config.LocalSourcePolicy
 import io.github.jubasse.seampact.runner.AppLayout
+import io.github.jubasse.seampact.runner.BuildLogOutput
 import io.github.jubasse.seampact.runner.BuildTool
-import io.github.jubasse.seampact.runner.RunSettings
-import io.github.jubasse.seampact.runner.problemsText
+import io.github.jubasse.seampact.runner.CONFIG_FILE_NAME
+import io.github.jubasse.seampact.runner.InstalledModule
+import io.github.jubasse.seampact.runner.LaunchCommand
+import io.github.jubasse.seampact.runner.LaunchSettings
+import io.github.jubasse.seampact.runner.failureText
+import io.github.jubasse.seampact.runner.readAppLayout
+import io.github.jubasse.seampact.runner.runApp
 import org.apache.maven.execution.MavenSession
 import org.apache.maven.plugin.AbstractMojo
 import org.apache.maven.plugin.MojoExecution
@@ -19,10 +22,10 @@ import org.eclipse.aether.RepositorySystem
 import java.nio.file.Path
 
 /**
- * What the `generate` and `check` goals read: the app config, from `seampact.config.yaml` or the app-config keys of
- * the plugin's `<configuration>` (A42, converted by [ConfigurationConverter]), the `<binary>` pin override,
- * `SEAMPACT_ALLOW_LOCAL`, and the Spring Boot and Spring Security versions of the project's dependencies. Bundles and the compiler binary
- * are resolved through Resolver with the project's repositories.
+ * What the `generate` and `check` goals hand the binary: the app config, from `seampact.config.yaml` or the app-config
+ * keys of the plugin's `<configuration>` (A42, converted by [ConfigurationConverter]), the `<binary>` pin override, the
+ * build's environment and the module versions the compile classpath resolves. Bundles and the binary are resolved
+ * through Resolver with the project's repositories.
  */
 public abstract class SeampactMojo(private val repositorySystem: RepositorySystem) : AbstractMojo() {
     @field:Parameter(defaultValue = "\${project}", readonly = true, required = true)
@@ -71,8 +74,8 @@ public abstract class SeampactMojo(private val repositorySystem: RepositorySyste
         ResolverArtefacts(repositorySystem, session.repositorySession, project.remoteProjectRepositories)
     }
 
-    /** What one run reads, or a [MojoFailureException] naming every problem of the POM's configuration. */
-    protected fun runSettings(): RunSettings {
+    /** What one launch reads, or a [MojoFailureException] naming every element of the POM that does not convert. */
+    protected fun launchSettings(): LaunchSettings {
         val evaluate = expressionEvaluator()
         val dslTree = when (val converted = ConfigurationConverter(ConfigurationConverter.appSchema, evaluate).convert(appConfigElements())) {
             is ConversionOutcome.Refused -> throw refused(converted.problems)
@@ -82,31 +85,54 @@ public abstract class SeampactMojo(private val repositorySystem: RepositorySyste
             is BinaryElementRead.Refused -> throw refused(read.problems)
             is BinaryElementRead.Read -> read.settings
         }
-        val seampactCache = Path.of(System.getProperty(USER_HOME), MAVEN_USER_DIRECTORY, CACHE_DIRECTORY)
 
-        return RunSettings(
+        return LaunchSettings(
             buildTool = MAVEN_BUILD_TOOL,
             appDirectory = appDirectory,
             dslTree = dslTree,
             dslName = DSL_NAME,
-            allowLocalVariable = System.getenv(LocalSourcePolicy.ALLOW_LOCAL_VARIABLE),
-            springBootVersion = artefactVersion(SPRING_BOOT_GROUP, SPRING_BOOT_ARTIFACT),
-            springSecurityWebVersion = artefactVersion(SPRING_SECURITY_GROUP, SPRING_SECURITY_WEB_ARTIFACT),
-            springSecurityConfigVersion = artefactVersion(SPRING_SECURITY_GROUP, SPRING_SECURITY_CONFIG_ARTIFACT),
             binary = binarySettings,
-            bundleCacheDirectory = seampactCache.resolve(BUNDLE_CACHE),
-            binaryCacheDirectory = seampactCache.resolve(BINARY_CACHE),
+            binaryCacheDirectory = Path.of(System.getProperty(USER_HOME), MAVEN_USER_DIRECTORY, CACHE_DIRECTORY, BINARY_CACHE),
             temporaryDirectory = buildDirectory.resolve(TEMPORARY_DIRECTORY),
-            mavenArtefacts = artefacts,
+            environment = System.getenv(),
             resolveBinaryArtefact = artefacts::resolveBinary,
         )
     }
 
-    /** The app's layout, read as the run reads it: the entry roots, the `path` and the `maven` sources. */
-    protected fun layoutOf(settings: RunSettings): AppLayout = AppLayout.read(settings.appDirectory, settings.dslTree, settings.dslName)
+    /** The app's layout as the binary prints it, or a [MojoFailureException] with the reason it is not read. */
+    protected fun appLayout(settings: LaunchSettings): AppLayout {
+        val read = readAppLayout(settings)
+        read.problem?.let { throw MojoFailureException(it) }
+
+        return read.layout
+    }
+
+    /** The version of each [InstalledModule] the project's compile classpath resolves, by coordinates. */
+    protected fun installedModules(): Map<String, String> {
+        val modules = InstalledModule.entries.associateBy { it.coordinates }
+
+        return project.artifacts
+            .mapNotNull { artefact -> modules["${artefact.groupId}:${artefact.artifactId}"]?.let { it.coordinates to artefact.baseVersion } }
+            .toMap()
+            .toSortedMap()
+    }
+
+    /** Runs the binary's [command] on the app, or fails the build with what stopped it. */
+    protected fun runBinary(
+        settings: LaunchSettings,
+        command: LaunchCommand,
+        layout: AppLayout,
+        installedModules: Map<String, String>,
+        checkedBuildDirectory: Path? = null,
+    ) {
+        val output = BuildLogOutput(log::info, log::warn, log::error)
+        val failure = runApp(settings, command, layout, installedModules, artefacts, output, checkedBuildDirectory).failureText(command)
+        output.printStandardError(succeeded = failure == null)
+        failure?.let { throw MojoFailureException(it) }
+    }
 
     /** Where each `maven` bundle source is served from, local or remote repository. */
-    protected fun bundleOrigins(layout: AppLayout): List<String> = artefacts.origins(layout.mavenSources)
+    protected fun bundleOrigins(layout: AppLayout): List<String> = artefacts.origins(layout.mavenSources.values.distinct())
 
     /** The jars of the plugin's own classpath, as Maven resolved them for this execution. */
     internal fun pluginCodeArtefacts(): List<GenerateStamp.CodeArtefact> {
@@ -118,10 +144,10 @@ public abstract class SeampactMojo(private val repositorySystem: RepositorySyste
     }
 
     /** The config file the run reads when the POM sets no app-config key. */
-    protected val configFile: Path get() = appDirectory.resolve(AppConfigReader.FILE_NAME)
+    protected val configFile: Path get() = appDirectory.resolve(CONFIG_FILE_NAME)
 
-    protected fun refused(problems: List<ConfigProblem>): MojoFailureException =
-        MojoFailureException("seampact refused the app config:\n" + problemsText(problems))
+    private fun refused(problems: List<ShapeProblem>): MojoFailureException =
+        MojoFailureException("seampact refused the app config:\n" + problems.joinToString("\n") { it.text })
 
     private fun appConfigElements(): List<PlexusConfiguration> =
         listOfNotNull(allowLocal, outDir, sources, targets, openapi, checks, warnings, diff)
@@ -134,33 +160,19 @@ public abstract class SeampactMojo(private val repositorySystem: RepositorySyste
         return { text -> if (EXPRESSION_START in text) evaluator.evaluate(text)?.toString() else text }
     }
 
-    private fun artefactVersion(groupId: String, artifactId: String): String? = project.artifacts
-        .firstOrNull { it.groupId == groupId && it.artifactId == artifactId }
-        ?.baseVersion
-
     internal companion object {
         const val DSL_NAME = "pom.xml seampact-maven-plugin <configuration>"
         private const val EXPRESSION_START = "\${"
         private const val USER_HOME = "user.home"
         private const val MAVEN_USER_DIRECTORY = ".m2"
         private const val CACHE_DIRECTORY = "seampact"
-        private const val BUNDLE_CACHE = "bundles"
         private const val BINARY_CACHE = "binaries"
         private const val TEMPORARY_DIRECTORY = "seampact"
-        private const val SPRING_BOOT_GROUP = "org.springframework.boot"
-        private const val SPRING_BOOT_ARTIFACT = "spring-boot"
-        private const val SPRING_SECURITY_GROUP = "org.springframework.security"
-        private const val SPRING_SECURITY_WEB_ARTIFACT = "spring-security-web"
-        private const val SPRING_SECURITY_CONFIG_ARTIFACT = "spring-security-config"
 
-        /** The Maven plugin as the run's problems and messages name it. */
+        /** The Maven plugin as the run's refusals name it. */
         val MAVEN_BUILD_TOOL = BuildTool(
-            pluginName = "the Maven plugin",
-            generateCommand = "mvn generate-sources",
             unresolvedBinaryFix = "Add the repository that holds it to the POM or settings.xml (Maven Central, or your mirror of it), or point `<binary><path>` at your own build with its `<sha256>`.",
             binaryCacheSetting = "the `user.home` system property (the binary cache is `~/.m2/seampact/binaries`)",
-            runtimeInstallTemplate = "declare `<dependency><groupId>io.github.jubasse</groupId><artifactId>seampact-spring-runtime</artifactId>" +
-                "<version>${BuildTool.VERSION_PLACEHOLDER}</version></dependency>` in the POM's `<dependencies>`",
         )
     }
 }

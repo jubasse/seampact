@@ -38,7 +38,7 @@ In `seampact.config.yaml`, add one entry per api:
 ```yaml
 targets:
   - id: notes
-    use: io.github.jubasse:seampact-spring-boot
+    use: spring-boot
     api: notes
     options: { package: com.example.notes.api }
 ```
@@ -87,7 +87,7 @@ You can write the config in `<configuration>` instead of `seampact.config.yaml`,
   <targets>
     <target>
       <id>notes</id>
-      <use>io.github.jubasse:seampact-spring-boot</use>
+      <use>spring-boot</use>
       <api>notes</api>
       <options><package>com.example.notes.api</package></options>
     </target>
@@ -97,7 +97,7 @@ You can write the config in `<configuration>` instead of `seampact.config.yaml`,
 
 ### The runtime must match the plugin
 
-Before it writes, `generate` reads the runtime on the compile classpath, with Gradle as with Maven. It fails with `runtime.missing` when there is none. It fails with `runtime.version-mismatch` when the runtime is another `major.minor`, or an older patch, than the plugin. A later patch passes.
+`generate`, before it writes, and `check` read the runtime on the compile classpath, with Gradle as with Maven. They fail with `runtime.missing` when there is none. They fail with `runtime.version-mismatch` when the runtime is another `major.minor`, or an older patch, than the plugin. A later patch passes.
 
 ## Wire it in
 

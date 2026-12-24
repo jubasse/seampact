@@ -11,7 +11,7 @@ apply(from = "compiler-publication.gradle.kts")
 val publicationScript = file("compiler-publication.gradle.kts")
 
 dependencies {
-    testImplementation(project(":seampact-ir"))
+    testImplementation(project(":seampact-runner"))
     testImplementation(gradleTestKit())
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)

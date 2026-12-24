@@ -1,6 +1,5 @@
 package io.github.jubasse.seampact.maven
 
-import io.github.jubasse.seampact.ir.config.ConfigProblem
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -12,11 +11,11 @@ import kotlinx.serialization.json.jsonPrimitive
 import org.codehaus.plexus.configuration.PlexusConfiguration
 import java.math.BigDecimal
 
-/** The `<configuration>` app-config keys as the JSON tree the app config reader takes, or why they do not convert. */
+/** The `<configuration>` app-config keys as the JSON tree the binary takes, or why they do not convert. */
 internal sealed interface ConversionOutcome {
     data class Converted(val tree: JsonObject) : ConversionOutcome
 
-    data class Refused(val problems: List<ConfigProblem>) : ConversionOutcome
+    data class Refused(val problems: List<ShapeProblem>) : ConversionOutcome
 }
 
 /**
@@ -26,11 +25,11 @@ internal sealed interface ConversionOutcome {
  * elements, whatever their name (`<targets><target>`); an object's keys are its children's names. `options`, which
  * the schema leaves to the target, reads booleans (`true`, `True`, `TRUE`, as YAML does) and numbers as such and any
  * other text as a string. Each text is first evaluated as Maven evaluates `${...}` ([evaluate], null when an expression
- * does not resolve, which is refused). The tree is then checked by the app config reader against the same schema,
- * which names any key it does not know.
+ * does not resolve, which is refused). The binary then checks the tree against the same schema and names any key
+ * it does not know.
  */
 internal class ConfigurationConverter(private val schema: JsonObject, private val evaluate: (String) -> String?) {
-    private val problems = mutableListOf<ConfigProblem>()
+    private val problems = mutableListOf<ShapeProblem>()
 
     /** Converts [elements], the top-level app-config keys the POM sets, each named by its key. */
     fun convert(elements: List<PlexusConfiguration>): ConversionOutcome {
@@ -106,7 +105,7 @@ internal class ConfigurationConverter(private val schema: JsonObject, private va
     }
 
     private fun refuse(path: String, reason: String, fix: String): JsonElement {
-        problems += shapeProblem(path, reason, fix)
+        problems += ShapeProblem(path, reason, fix)
 
         return JsonObject(emptyMap())
     }
@@ -162,7 +161,6 @@ internal class ConfigurationConverter(private val schema: JsonObject, private va
     private fun typesText(types: Set<String>): String = types.joinToString(" or ") { if (it == ARRAY) "a list" else "a $it" }
 
     internal companion object {
-        const val SHAPE_CODE = "config.maven.shape"
         const val UNRESOLVED_FIX = "Define the property in the POM, settings.xml or with -D, or write the value itself."
         private const val CONFIGURATION = "<configuration>"
         // Maven's own merge directives (`combine.children`, `combine.self`) are read by Maven, not by the plugin.
@@ -181,18 +179,14 @@ internal class ConfigurationConverter(private val schema: JsonObject, private va
 
         private fun yamlBoolean(text: String): Boolean? = YAML_BOOLEANS[text]
 
-        /** A `config.maven.shape` problem on the `<configuration>` element at [path]. */
-        fun shapeProblem(path: String, reason: String, fix: String): ConfigProblem =
-            ConfigProblem(SHAPE_CODE, "The <configuration> element $path $reason", fix, path)
-
         fun unresolvedReason(written: String): String = "is '$written', whose \${...} expression Maven does not resolve."
 
-        private const val APP_SCHEMA_RESOURCE = "/io/github/jubasse/seampact/ir/config/app.schema.json"
+        private const val APP_SCHEMA_RESOURCE = "app.schema.json"
 
-        /** `app.schema.json` as seampact-ir's jar holds it: the schema the app config reader checks the tree against. */
+        /** `app.schema.json` as this jar holds it, copied from `@seampact/spec`: the schema the binary checks the tree against. */
         val appSchema: JsonObject by lazy {
             val text = ConfigurationConverter::class.java.getResourceAsStream(APP_SCHEMA_RESOURCE)?.use { it.readBytes().decodeToString() }
-                ?: error("seampact-ir holds no $APP_SCHEMA_RESOURCE; the plugin's classpath is incomplete.")
+                ?: error("The plugin jar holds no $APP_SCHEMA_RESOURCE; it was not built by its own build.")
             Json.parseToJsonElement(text).jsonObject
         }
     }

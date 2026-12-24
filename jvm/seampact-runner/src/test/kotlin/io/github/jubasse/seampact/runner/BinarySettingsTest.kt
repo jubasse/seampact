@@ -1,8 +1,8 @@
 package io.github.jubasse.seampact.runner
 
-import io.github.jubasse.seampact.ir.binary.BinaryFailureCode
-import io.github.jubasse.seampact.ir.binary.BinaryPin
-import io.github.jubasse.seampact.ir.binary.BinaryPinResolution
+import io.github.jubasse.seampact.runner.binary.BinaryFailureCode
+import io.github.jubasse.seampact.runner.binary.BinaryPin
+import io.github.jubasse.seampact.runner.binary.BinaryPinResolution
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -10,7 +10,7 @@ import kotlin.test.assertIs
 // The build file's `binary { }` values (ADR 0010 "Pin"): each inconsistent combination is refused by name.
 class BinarySettingsTest {
     private fun refusalOf(settings: BinarySettings): String {
-        val resolution = pinBinary(settings)
+        val resolution = launchedPin(settings)
 
         assertIs<BinaryPinResolution.Refused>(resolution)
         assertEquals(BinaryFailureCode.PIN_INVALID, resolution.failure.code)
@@ -45,7 +45,7 @@ class BinarySettingsTest {
 
     @Test
     fun pinsTheConsumersOwnBuildAtThePathItNames() {
-        val resolution = pinBinary(BinarySettings(null, emptyMap(), "/opt/seampact", "a".repeat(64)))
+        val resolution = launchedPin(BinarySettings(null, emptyMap(), "/opt/seampact", "a".repeat(64)))
 
         assertIs<BinaryPinResolution.Pinned>(resolution)
         val pin = resolution.pin

@@ -7,9 +7,8 @@ import kotlin.io.path.exists
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-// The `binary { }` override (ADR 0010 "Pin"): a binary whose hash differs is never started, an override without
-// its hash or with both forms is refused, a plugin built without pins runs no binary unless the build pins one,
-// and SEAMPACT_ALLOW_LOCAL=false refuses a `path` source before any binary is resolved.
+// The `binary { }` override (ADR 0010 "Pin"): a binary whose hash differs is never started, an override without its
+// hash or with both forms is refused, and a plugin built without pins runs no binary unless the build pins one.
 class BinaryOverrideTest {
     @TempDir
     lateinit var directory: Path
@@ -17,12 +16,11 @@ class BinaryOverrideTest {
     @Test
     fun onlyAPinnedBinaryRuns() {
         val app = SampleApp(directory)
-        app.write("seampact.config.yaml", SampleApp.REFERENCE_CONFIG)
+        app.write("seampact.config.yaml", SampleApp.CONFIG)
 
         app.writeBuildScript("seampact {\n${app.stubBinaryBlock("0".repeat(64))}\n}")
         val mismatch = app.fail("seampactGenerate")
         assertTrue("binary.hash-mismatch" in mismatch.output, mismatch.output)
-        assertFalse(app.stubMarker.exists(), "a binary with another hash is never started")
 
         app.writeBuildScript("seampact { binary { path = file(\"stub-seampact\") } }")
         val unpinned = app.fail("seampactGenerate")
@@ -35,14 +33,11 @@ class BinaryOverrideTest {
         // This plugin is built without a release SHA256SUMS, so it embeds no pin.
         app.writeBuildScript("")
         val noPin = app.fail("seampactGenerate")
-        assertTrue("embeds no compiler pin" in noPin.output, noPin.output)
+        assertTrue("binary.pin-missing" in noPin.output && "embeds no compiler pin" in noPin.output, noPin.output)
+        assertFalse(app.stub.marker.exists(), "no refused binary is ever started")
 
         app.writeBuildScript("seampact {\n${app.stubBinaryBlock()}\n}")
-        val refused = app.fail("seampactGenerate", environment = mapOf(SampleApp.ALLOW_LOCAL_VARIABLE to "false"))
-        assertTrue("config.source.local" in refused.output && "SEAMPACT_ALLOW_LOCAL=false" in refused.output, refused.output)
-        assertFalse(app.stubMarker.exists())
-
         app.run("seampactGenerate")
-        assertTrue(app.stubMarker.exists())
+        assertTrue(app.stub.marker.exists())
     }
 }

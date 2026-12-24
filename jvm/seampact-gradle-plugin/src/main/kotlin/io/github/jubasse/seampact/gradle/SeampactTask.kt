@@ -1,9 +1,14 @@
 package io.github.jubasse.seampact.gradle
 
+import io.github.jubasse.seampact.runner.ALLOW_LOCAL_VARIABLE
+import io.github.jubasse.seampact.runner.AppLayoutRead
 import io.github.jubasse.seampact.runner.BinarySettings
+import io.github.jubasse.seampact.runner.BuildLogOutput
 import io.github.jubasse.seampact.runner.BuildTool
-import io.github.jubasse.seampact.runner.RunSettings
-import io.github.jubasse.seampact.springboot.SpringBootTarget
+import io.github.jubasse.seampact.runner.LaunchCommand
+import io.github.jubasse.seampact.runner.LaunchSettings
+import io.github.jubasse.seampact.runner.failureText
+import io.github.jubasse.seampact.runner.runApp
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.provider.ListProperty
@@ -21,8 +26,8 @@ import java.nio.file.Path
 
 /**
  * What `seampactGenerate` and `seampactCheck` read: the app config (the file or the DSL tree), the trees of the
- * `path` sources, the binary pin override, `SEAMPACT_ALLOW_LOCAL` and the Spring Boot version the compile
- * classpath resolves. Bundle sources are pinned by their integrity, which the config holds. Absolute locations
+ * `path` sources, the binary pin override, `SEAMPACT_ALLOW_LOCAL` and the versions the compile classpath
+ * resolves. Bundle sources are pinned by their integrity, which the config holds. Absolute locations
  * (the app directory, the caches, the resolved artefacts) are internal, so the build cache is relocatable.
  */
 @DisableCachingByDefault(because = "The base of seampactGenerate and seampactCheck, which each say whether they cache.")
@@ -44,17 +49,9 @@ public abstract class SeampactTask : DefaultTask() {
     @get:Optional
     public abstract val allowLocalVariable: Property<String>
 
+    /** The version of each module the compile classpath resolves among those the binary checks, by coordinates. */
     @get:Input
-    @get:Optional
-    public abstract val springBootVersion: Property<String>
-
-    @get:Input
-    @get:Optional
-    public abstract val springSecurityWebVersion: Property<String>
-
-    @get:Input
-    @get:Optional
-    public abstract val springSecurityConfigVersion: Property<String>
+    public abstract val installedModules: MapProperty<String, String>
 
     @get:Input
     @get:Optional
@@ -74,21 +71,22 @@ public abstract class SeampactTask : DefaultTask() {
     @get:Internal
     public abstract val appDirectory: Property<String>
 
+    /** The app's layout, whose paths are absolute; what it comes from, the config and the sources, is an input. */
     @get:Internal
-    public abstract val bundleCacheDirectory: Property<String>
+    internal abstract val layoutRead: Property<AppLayoutRead>
 
     @get:Internal
     public abstract val binaryCacheDirectory: Property<String>
 
-    /** Where a run hands the binary the DSL's app config, under the build directory; removed after each run. */
+    /** Where a run hands the binary the DSL's app config and the unpacked bundles; what it writes there is removed. */
     @get:Internal
     public abstract val temporaryDirectory: Property<String>
 
-    /** The pinned binary's artefact, resolved only when a `path` source needs it. */
+    /** The pinned binary's artefact; empty for a local binary. */
     @get:Internal
     public abstract val binaryArtefact: ConfigurableFileCollection
 
-    /** The `maven` bundle sources' artefacts, resolved only when a bundle is not cached. */
+    /** The `maven` bundle sources' artefacts. */
     @get:Internal
     public abstract val mavenBundles: ConfigurableFileCollection
 
@@ -102,30 +100,35 @@ public abstract class SeampactTask : DefaultTask() {
     @get:Input
     public abstract val mavenBundleOrigins: ListProperty<String>
 
-    internal fun runSettings(): RunSettings = RunSettings(
+    /** Runs the binary's [command] on the app, or fails the build with what stopped it. */
+    internal fun runBinary(command: LaunchCommand, buildDirectory: Path?) {
+        val read = layoutRead.get()
+        read.problem?.let { throw SeampactRefusedException(it) }
+
+        val output = BuildLogOutput(logger::lifecycle, logger::warn, logger::error)
+        val bundles = GradleBundleArtefacts(mavenBundles, moduleCacheRoots.get().map { Path.of(it) })
+        val failure = runApp(launchSettings(), command, read.layout, installedModules.get(), bundles, output, buildDirectory)
+            .failureText(command)
+        output.printStandardError(succeeded = failure == null)
+        failure?.let { throw SeampactRefusedException(it) }
+    }
+
+    // The binary reads the build's environment, with SEAMPACT_ALLOW_LOCAL as the task's input holds it.
+    private fun launchSettings() = LaunchSettings(
         buildTool = GRADLE_BUILD_TOOL,
         appDirectory = Path.of(appDirectory.get()),
         dslTree = dslTree.orNull,
         dslName = SeampactExtension.DSL_NAME,
-        allowLocalVariable = allowLocalVariable.orNull,
-        springBootVersion = springBootVersion.orNull,
-        springSecurityWebVersion = springSecurityWebVersion.orNull,
-        springSecurityConfigVersion = springSecurityConfigVersion.orNull,
         binary = BinarySettings(binaryVersion.orNull, binarySha256ByClassifier.get(), binaryPath.orNull, binarySha256.orNull),
-        bundleCacheDirectory = Path.of(bundleCacheDirectory.get()),
         binaryCacheDirectory = Path.of(binaryCacheDirectory.get()),
         temporaryDirectory = Path.of(temporaryDirectory.get()),
-        mavenArtefacts = GradleBundleArtefacts(mavenBundles, moduleCacheRoots.get().map { Path.of(it) }),
+        environment = System.getenv() - ALLOW_LOCAL_VARIABLE + listOfNotNull(allowLocalVariable.orNull?.let { ALLOW_LOCAL_VARIABLE to it }),
         resolveBinaryArtefact = { resolvedSingleFile(binaryArtefact) },
     )
 }
 
-/** The Gradle plugin as the run's problems and messages name it. */
+/** The Gradle plugin as the run's refusals name it. */
 internal val GRADLE_BUILD_TOOL = BuildTool(
-    pluginName = "the Gradle plugin",
-    generateCommand = "gradle seampactGenerate",
     unresolvedBinaryFix = "Add the repository that holds it (mavenCentral(), or your mirror of it), or point `binary { path }` at your own build with its `sha256`.",
     binaryCacheSetting = "the Gradle user home (`--gradle-user-home` or `GRADLE_USER_HOME`)",
-    runtimeInstallTemplate = "the Gradle plugin adds `${SpringBootTarget.RUNTIME_MODULE}:${BuildTool.VERSION_PLACEHOLDER}` to the main source set's `implementation`;" +
-        " remove the exclusion, constraint, platform or forced version that drops or moves it",
 )

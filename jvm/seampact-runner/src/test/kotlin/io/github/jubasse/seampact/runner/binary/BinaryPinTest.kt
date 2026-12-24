@@ -7,6 +7,7 @@ import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import java.nio.file.attribute.PosixFilePermissions
+import io.github.jubasse.seampact.runner.fixtures.writeReleaseArtefact
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import com.sun.security.auth.module.UnixSystem
@@ -61,6 +62,52 @@ class BinaryPinTest {
 
         assertTrue(Files.exists(marker))
         assertEquals(BinaryRun.Exited(1), result)
+    }
+
+    @Test
+    @DisabledOnOs(OS.WINDOWS)
+    fun aReleaseArtefactIsUnpackedAndTheBinaryItHoldsIsInstalledAndStarted() {
+        val artefact = writeReleaseArtefact(stub, work.resolve("stub.exe.gz"))
+
+        val install = install(artefact, releasePin(BinaryInstaller.sha256Of(stub)), work.resolve("cache"))
+
+        check(install is BinaryInstall.Installed) { "$install" }
+        assertEquals(Files.readString(stub), Files.readString(install.binary.path))
+        assertEquals(BinaryRun.Exited(1), start(install.binary))
+    }
+
+    @Test
+    fun aCorruptOrCutReleaseArtefactIsNamedAndNothingIsInstalled() {
+        val whole = Files.readAllBytes(writeReleaseArtefact(stub, work.resolve("whole.exe.gz")))
+        val damaged = mapOf(
+            "not-gzip" to Files.readAllBytes(stub),
+            "corrupt-data" to whole.copyOf().also { it[GZIP_HEADER_BYTES] = RESERVED_DEFLATE_BLOCK },
+            "corrupt-checksum" to whole.copyOf().also { it[it.size - GZIP_TRAILER_BYTES]++ },
+            "cut-data" to whole.copyOf(whole.size / 2),
+            "cut-checksum" to whole.copyOf(whole.size - 1),
+            "empty" to ByteArray(0),
+        )
+
+        for ((damage, bytes) in damaged) {
+            val artefact = Files.write(work.resolve("$damage.exe.gz"), bytes)
+
+            val install = install(artefact, releasePin(BinaryInstaller.sha256Of(stub)), work.resolve("cache"))
+
+            val failure = (install as BinaryInstall.Refused).failure
+            assertEquals(BinaryFailureCode.FETCH_FAILED, failure.code, damage)
+            assertTrue("'$artefact' cannot be unpacked" in failure.message, failure.message)
+            assertFalse(Files.exists(work.resolve("cache")), damage)
+        }
+    }
+
+    @Test
+    fun theBinaryOfAReleaseArtefactIsCheckedForItsPlatform() {
+        val macBinary = Files.write(work.resolve("mac"), byteArrayOf(-49, -6, -19, -2, 12, 0, 0, 1))
+        val artefact = writeReleaseArtefact(macBinary, work.resolve("mac.exe.gz"))
+
+        val install = BinaryInstaller.install(artefact, releasePin(BinaryInstaller.sha256Of(macBinary)), work.resolve("cache"), TEST_CACHE_SETTING, linuxHost)
+
+        assertEquals(BinaryFailureCode.PLATFORM_MISMATCH, (install as BinaryInstall.Refused).failure.code)
     }
 
     @Test
@@ -266,12 +313,19 @@ class BinaryPinTest {
         return project
     }
 
+    private fun releasePin(sha256: String) = BinaryPin.Artifact(BinaryPlatform.LINUX_X64, "1.2.3", sha256)
+
     private fun install(binary: Path, pin: BinaryPin, cacheRoot: Path): BinaryInstall =
         BinaryInstaller.install(binary, pin, cacheRoot, TEST_CACHE_SETTING)
 
     private companion object {
         const val TEST_CACHE_SETTING = "the test cache setting"
         const val UNIX_GID = "unix:gid"
+
+        // A gzip file as Java writes it: a ten byte header, the deflated data, then the checksum and the length.
+        const val GZIP_HEADER_BYTES = 10
+        const val GZIP_TRAILER_BYTES = 8
+        const val RESERVED_DEFLATE_BLOCK: Byte = 7
     }
 
     @Test
@@ -336,7 +390,7 @@ class BinaryPinTest {
         val ownBuild = BinaryPinning.pin(embedded, BinaryOverride.LocalPath(stub, "f".repeat(64)), HostPlatform("FreeBSD", "amd64"))
 
         assertEquals(BinaryPin.Artifact(BinaryPlatform.LINUX_X64, "1.0.0", "0".repeat(64)), pinned.pin)
-        assertEquals("io.github.jubasse:seampact-compiler:1.0.0:linux-x86_64@exe", (pinned.pin as BinaryPin.Artifact).coordinates)
+        assertEquals("io.github.jubasse:seampact-compiler:1.0.0:linux-x86_64@exe.gz", (pinned.pin as BinaryPin.Artifact).coordinates)
         assertEquals(BinaryFailureCode.PLATFORM_UNSUPPORTED, (otherHost as BinaryPinResolution.Refused).failure.code)
         assertEquals(BinaryPin.LocalFile(stub, "f".repeat(64)), (ownBuild as BinaryPinResolution.Pinned).pin)
     }

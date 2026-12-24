@@ -1,16 +1,18 @@
 // The standalone compiler binaries as Maven artefacts (ADR 0010 section 5, The standalone compiler binary): one publication,
-// `io.github.jubasse:seampact-compiler:<version>`, with one artefact of type `exe` per platform classifier. The
-// binaries come from `-PseampactBinariesDir=<dir>`, the release assets beside their `SHA256SUMS`; each is checked
-// against the manifest before it is staged, so a published file always has the hash the release lists.
+// `io.github.jubasse:seampact-compiler:<version>`, with one artefact of type `exe.gz` per platform classifier, the
+// gzipped binary. The binaries come from `-PseampactBinariesDir=<dir>`, the release assets beside their `SHA256SUMS`;
+// each is checked against the manifest before it is compressed, so a published file always unpacks to the hash the
+// release lists.
 // The version is the project's, `version` of `jvm/gradle.properties`, which the release stamp writes. Applied by
 // `build.gradle.kts`, and alone by the publication test, which passes `-Pversion`.
 
 import java.security.MessageDigest
 import java.util.HexFormat
+import java.util.zip.GZIPOutputStream
 
 apply(plugin = "maven-publish")
 
-// Release asset to Maven classifier (ADR 0010): seampact-ir's `BinaryPlatform` holds the same table, and the
+// Release asset to Maven classifier (ADR 0010): seampact-runner's `BinaryPlatform` holds the same table, and the
 // publication test checks that both agree.
 val classifierByAssetName = linkedMapOf(
     "seampact-linux-x64" to "linux-x86_64",
@@ -22,6 +24,7 @@ val classifierByAssetName = linkedMapOf(
 val manifestFileName = "SHA256SUMS"
 val binariesDirectoryProperty = "seampactBinariesDir"
 val unsetVersion = Project.DEFAULT_VERSION
+val stagedSuffix = ".gz"
 
 val binariesDirectory: String? = providers.gradleProperty(binariesDirectoryProperty).orNull
 val compilerVersion: String = version.toString()
@@ -42,8 +45,9 @@ val stageCompilerBinaries = tasks.register("stageCompilerBinaries") {
     val stagingDirectory = stagedDirectory
     val binariesDirectoryFlag = "-P$binariesDirectoryProperty"
     val unsetReleaseVersion = unsetVersion
+    val compressedSuffix = stagedSuffix
 
-    fun sha256Of(file: File): String = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(file.readBytes()))
+    fun sha256Of(bytes: ByteArray): String = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes))
 
     // The manifest's hash of each asset; exactly the five assets, each once.
     fun manifestHashes(manifest: File): Map<String, String> {
@@ -81,13 +85,15 @@ val stageCompilerBinaries = tasks.register("stageCompilerBinaries") {
             val binary = source.resolve(asset)
             if (!binary.isFile) throw GradleException("'$binary' is missing; $manifestName lists it.")
 
-            // The staged copy is hashed, not the source: the published bytes are the ones checked.
-            val staged = binary.copyTo(target.resolve(asset))
-            val actual = sha256Of(staged)
+            // Read once: the bytes compressed are the bytes hashed.
+            val bytes = binary.readBytes()
+            val actual = sha256Of(bytes)
             val expected = hashes.getValue(asset)
             if (actual != expected) {
-                throw GradleException("'$binary' has the SHA-256 $actual once staged; $manifestName lists $expected. It is not published.")
+                throw GradleException("'$binary' has the SHA-256 $actual; $manifestName lists $expected. It is not published.")
             }
+
+            GZIPOutputStream(target.resolve(asset + compressedSuffix).outputStream()).use { it.write(bytes) }
         }
     }
 }
@@ -97,9 +103,9 @@ configure<PublishingExtension> {
         create<MavenPublication>("compiler") {
             artifactId = "seampact-compiler"
             for ((asset, assetClassifier) in classifierByAssetName) {
-                artifact(stagedDirectory.get().file(asset).asFile) {
+                artifact(stagedDirectory.get().file(asset + stagedSuffix).asFile) {
                     classifier = assetClassifier
-                    extension = "exe"
+                    extension = "exe.gz"
                     builtBy(stageCompilerBinaries)
                 }
             }

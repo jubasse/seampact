@@ -1,6 +1,6 @@
 package io.github.jubasse.seampact.runner
 
-import io.github.jubasse.seampact.ir.binary.BinaryPins
+import io.github.jubasse.seampact.runner.binary.BinaryPins
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 

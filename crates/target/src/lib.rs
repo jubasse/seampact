@@ -32,6 +32,7 @@ mod refusal;
 pub mod refusal_code;
 mod registry;
 mod required_name;
+mod runtime_verdict;
 mod target_failure;
 mod unknown_value;
 
@@ -46,7 +47,6 @@ pub use compatibility::{
     FrameworkSupport, IncompatibleMajor, LibrarySelector, LibrarySupport,
     NativeTargetCompatibility, OwnValidator, PythonFrameworkSupport, PythonIncompatible,
     PythonTargetCompatibility, PythonVersionUnit, TargetCompatibility, TestedMajor, ValidatorPair,
-    supported_majors_of,
 };
 pub use descriptors::{
     ClientDescriptor, ClientErrorStyle, ClientExports, ClientOperationExports, Descriptor,
@@ -94,5 +94,6 @@ pub use registry::{
     TargetLookupProblem,
 };
 pub use required_name::require_name;
+pub use runtime_verdict::{RuntimeVerdict, runtime_verdict, written_for_versions};
 pub use target_failure::TargetFailure;
 pub use unknown_value::refuse_unknown_value;

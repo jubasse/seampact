@@ -22,9 +22,9 @@ doc	skills/seampact-fix-error/references/bundle.md	##	Publishing it (`seampact b
 file	skills/seampact-fix-error/references/check.md	Page: https://jubasse.github.io/seampact/troubleshooting/check/
 doc	skills/seampact-fix-error/references/check.md	#	Check errors		generate
 file	skills/seampact-fix-error/references/cli.md	Page: https://jubasse.github.io/seampact/troubleshooting/cli/
-doc	skills/seampact-fix-error/references/cli.md	#	CLI errors		bundle generate ir seampact-compiler
+doc	skills/seampact-fix-error/references/cli.md	#	CLI errors		binary bundle format generate ir seampact-compiler
 doc	skills/seampact-fix-error/references/cli.md	##	Commands		
-doc	skills/seampact-fix-error/references/cli.md	##	Compiler binary		generate ir seampact-compiler
+doc	skills/seampact-fix-error/references/cli.md	##	Compiler binary		binary format generate ir seampact-compiler
 doc	skills/seampact-fix-error/references/cli.md	##	IR		
 doc	skills/seampact-fix-error/references/cli.md	##	Bundle command		bundle
 doc	skills/seampact-fix-error/references/cli.md	##	Next		generate

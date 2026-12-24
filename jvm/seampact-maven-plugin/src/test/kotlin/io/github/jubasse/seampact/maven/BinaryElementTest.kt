@@ -48,7 +48,7 @@ class BinaryElementTest {
             ),
             wheres.map { it.where },
         )
-        assertEquals(setOf(ConfigurationConverter.SHAPE_CODE), wheres.map { it.code }.toSet())
+        assertEquals(true, wheres.all { it.text.startsWith("config.maven.shape (${it.where}): ") })
     }
 
     private fun read(xml: String): BinaryElementRead = BinaryElement.read(plexusConfiguration(xml), evaluate, appDirectory)

@@ -1,0 +1,136 @@
+dir	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle		The maven contract bundles the build resolves, unpacked f...
+file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleFailure.kt	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleFailure.kt	BundleFailure	class	internal		Why a bundle is refused.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleFailure.kt	BundleFailure.actual	constant	public	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleFailure.kt	BundleFailure.code	constant	public	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleFailure.kt	BundleFailure.expected	constant	public	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleFailure.kt	BundleFailure.file	constant	public	3	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleFailure.kt	BundleFailure.fix	constant	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleFailure.kt	BundleFailure.message	constant	public	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleFailure.kt	BundleFailureCode	class	internal		Why a `maven` bundle is not handed to the binary, with the codes every bundle reader shares.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleFailure.kt	BundleFailureCode.code	constant	internal		Why a `maven` bundle is not handed to the binary, with the codes every bundle reader shares.
+file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleLayout.kt	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleLayout.kt	BUNDLE_ARCHIVE_BYTES_MAX	constant	internal		A tarball's compressed bytes.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleLayout.kt	BUNDLE_ENTRIES_MAX	constant	internal		The entries of a tarball, and the files of a bundle directory.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleLayout.kt	BUNDLE_EXTRACTED_BYTES_MAX	constant	internal		A tarball's uncompressed bytes, and the sum of a bundle directory's file sizes.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleLayout.kt	BUNDLE_IR_DIRECTORY	constant	internal		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleLayout.kt	BUNDLE_MANIFEST_FILE	constant	internal		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleLayout.kt	BUNDLE_SOURCES_DIRECTORY	constant	internal		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleLayout.kt	MEBIBYTE	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleLayout.kt	NOT_A_BUNDLE_FIX	constant	internal		The fixes the refusals share.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleLayout.kt	REBUILD_FIX	constant	internal		
+file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundlePath.kt	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundlePath.kt	DEVICE_STEM	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundlePath.kt	PATH_LENGTH_MAX	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundlePath.kt	SEGMENT_CHARACTER	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundlePath.kt	TOP_DIRECTORIES	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundlePath.kt	bundlePathFold	method	internal	2	The key two paths share when they differ only in ASCII letter case (a case-insensitive file system).
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundlePath.kt	bundlePathProblem	method	internal		Why [path] is not a portable bundle path, or null when it is one.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundlePath.kt	segmentProblem	method	private	2	
+file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	Archive.bytes	constant	public	8	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	BundleArchiveExtraction	interface	internal		A bundle tarball extracted into a new directory the caller removes, or the failure that refuses it.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	BundleArchiveExtraction.Extracted	class	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	BundleArchiveExtraction.Refused	class	public	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	BundleArchiveRead	interface	internal		The files of a bundle tarball, or the one failure that refuses it.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	BundleArchiveRead.Read	class	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	BundleArchiveRead.Refused	class	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	BundleEntry	class	internal		One regular file of a bundle tarball: its path and bytes.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	BundleEntry.bytes	constant	internal	2	One regular file of a bundle tarball: its path and bytes.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	BundleEntry.path	constant	internal	2	One regular file of a bundle tarball: its path and bytes.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	BundleTarball.TEMPORARY_PREFIX	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	BundleTarball.extract	method	public		Extracts a bundle tarball into a new directory under [parent], which the caller removes, or refuses it whole.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	BundleTarball.read	method	public	3	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	COPY_BUFFER_BYTES	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	Extracted.directory	constant	public	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	Gunzipped	interface	private	3	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	Gunzipped.Archive	class	public	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	Gunzipped.Refused	class	public	6	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	Read.entries	constant	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	Refused.failure	constant	public	5	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	Refused.failures	constant	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	Refused.failures	constant	public	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	archiveInvalid	method	internal		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	archiveRefused	method	internal	3	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	archiveTooLarge	method	internal	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	gunzipped	method	private	2	
+file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleText.kt	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleText.kt	QUOTE_LIMIT	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleText.kt	isUnsafe	method	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleText.kt	quoted	method	internal	2	[value] quoted for a message.
+file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/MavenBundles.kt	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/MavenBundles.kt	BundleArtefactResolver	interface	public		Resolves a bundle artefact through the build's own repositories, or throws an [IOException] naming why not.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/MavenBundles.kt	BundleArtefactResolver.resolve	method	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/MavenBundles.kt	MavenBundles	interface	internal		The directory of each `maven` source's bundle, or the first refusal.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/MavenBundles.kt	MavenBundles.Refused	class	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/MavenBundles.kt	MavenBundles.Unpacked	class	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/MavenBundles.kt	Refused.failure	constant	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/MavenBundles.kt	Refused.source	constant	public	3	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/MavenBundles.kt	ResolvedBundle	class	public		A bundle artefact the build resolved: its [file], and whether it came from a local repository (`mavenLocal()`, a `file:` repository), whi...
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/MavenBundles.kt	ResolvedBundle.file	constant	public	5	A bundle artefact the build resolved: its [file], and whether it came from a local repository (`mavenLocal()`, a `file:` repository), whi...
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/MavenBundles.kt	ResolvedBundle.fromLocalRepository	constant	public		A bundle artefact the build resolved: its [file], and whether it came from a local repository (`mavenLocal()`, a `file:` repository), whi...
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/MavenBundles.kt	Unpacked.directories	constant	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/MavenBundles.kt	artefactUnreadable	method	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/MavenBundles.kt	localArtefact	method	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/MavenBundles.kt	refused	method	private	4	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/MavenBundles.kt	unpackBundle	method	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/MavenBundles.kt	unpackMavenBundles	method	internal		Unpacks each `maven` bundle of [layout] under [parent], which the caller removes.
+file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/README.md	The maven contract bundles the build resolves, unpacked for the seampact binary, which checks them against their integrity.
+file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	BLOCK_BYTES	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	CHECKSUM	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	DECIMAL	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	DRIVE_PATH	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	GNU_MAGIC_AND_VERSION	constant	private		GNU tar's magic and version, one 8-byte field: read like ustar's, since its regular and directory entries agree.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	GNU_MAGIC_FIELD	constant	private		The magic and version fields read as one, as GNU writes them.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	Invalid.problem	constant	public	7	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	MAGIC	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	NAME	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	NEWLINE	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	NUL	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	OCTAL	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	OCTAL_RADIX	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	PAX_TYPE_EXTENDED	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	PAX_TYPE_GLOBAL	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	PREFIX	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	PaxOverrides	class	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	PaxRead	interface	private	3	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	PaxRead.Invalid	class	public	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	PaxRead.Read	class	public	3	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	Read.overrides	constant	public	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	SIZE	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	SPACE	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	TOP_DIRECTORIES	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	TYPE	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	TYPE_DIRECTORY	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	TYPE_FILE	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	TYPE_FILE_OLD	constant	private		Pre-POSIX archives mark a regular file with a NUL type.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	USTAR_MAGIC	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	USTAR_VERSION	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	UstarField	class	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	UstarField.length	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	UstarField.offset	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	UstarParser	class	internal		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	UstarParser.addParentDirectories	method	private	3	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	UstarParser.archive	constant	internal		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	UstarParser.directory	method	private	4	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	UstarParser.directoryFolds	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	UstarParser.entry	method	private	3	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	UstarParser.file	method	private	5	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	UstarParser.fileByFold	constant	private		Paths folded to ASCII lower case: of the files, and of every directory (an entry's or a file's parent).
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	UstarParser.files	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	UstarParser.headerProblem	method	private	3	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	UstarParser.parse	method	public		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	UstarParser.typed	method	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	VERSION	constant	private		
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	checksum	method	private	3	The header checksum: the byte sum with the checksum field read as eight spaces.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	directoryPathProblem	method	private	2	`sources`, `ir`, or a directory a portable bundle path may hold.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	entryPathProblem	method	private	3	The unsafe paths, named before the portable rule so the refusal says what makes them unsafe.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	filePathProblem	method	private	2	The manifest, or a portable bundle path.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	headerPath	method	private	2	GNU headers hold times where ustar holds the prefix: their path is the name field only.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	octal	method	private	3	Octal digits, with the leading and trailing spaces and NULs tar writers leave; base-256 sizes are refused.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	padded	method	private	2	
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	parentPaths	method	private	3	`a`, `a/b` for `a/b/c`.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	paxOverrides	method	private	2	A pax extended header's records, `<length> <key>=<value>\n`: `path` and `size` are read, the others ignored.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	text	method	private	7	A field's text up to its first NUL; a byte that is not UTF-8 reads as U+FFFD, which no bundle path holds.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/UstarParser.kt	unsafePath	method	private	5	

@@ -18,7 +18,7 @@ public enum class BinaryPlatform(public val assetName: String, public val classi
         /** The Maven coordinates' group, artifact and type of the binary artefacts. */
         public const val GROUP_ID: String = "io.github.jubasse"
         public const val ARTIFACT_ID: String = "seampact-compiler"
-        public const val ARTIFACT_TYPE: String = "exe"
+        public const val ARTIFACT_TYPE: String = "exe.gz"
 
         /** The release manifest of the binaries' SHA-256 hashes, in `sha256sum` format. */
         public const val MANIFEST_FILE_NAME: String = "SHA256SUMS"

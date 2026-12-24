@@ -22,6 +22,9 @@ public enum class BinaryFailureCode(public val code: String) {
 
     /** The build plugin could not resolve the pinned release artefact through the build's repositories. */
     ARTEFACT_UNRESOLVED("binary.artefact-unresolved"),
+
+    /** The binary printed a layout this plugin does not read. */
+    LAYOUT_UNREADABLE("binary.layout-unreadable"),
 }
 
 /** One named reason and its fix. */

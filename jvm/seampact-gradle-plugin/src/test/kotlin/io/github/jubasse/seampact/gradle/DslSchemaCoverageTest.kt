@@ -56,7 +56,7 @@ class DslSchemaCoverageTest {
         }
         seampact.source("maven") { it.maven.set("com.example:contract:1.0.0") }
         seampact.target("server") { target ->
-            target.use.set("io.github.jubasse:seampact-spring-boot")
+            target.use.set("spring-boot")
             target.api.set("tasks")
             target.document.set("public")
             target.out.set("server")
@@ -78,7 +78,7 @@ class DslSchemaCoverageTest {
             target.mount.set("/api")
         }
         seampact.target("client") { target ->
-            target.use.set("@seampact/client")
+            target.use.set("fetch")
             target.apis.add("tasks")
         }
         seampact.openapi { openapi ->

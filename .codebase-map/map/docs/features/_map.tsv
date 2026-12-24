@@ -1,8 +1,9 @@
 dir	docs/features		
 file	docs/features/check-in-ci.md	Use seampact check in CI to fail the build when the generated code or an OpenAPI document no longer matches the contract.
-doc	docs/features/check-in-ci.md	#	Check in CI		
+doc	docs/features/check-in-ci.md	#	Check in CI		generate
 doc	docs/features/check-in-ci.md	##	Try it locally		
 doc	docs/features/check-in-ci.md	##	Run it in GitHub Actions		
+doc	docs/features/check-in-ci.md	##	Calling the binary on a Spring Boot app		generate
 doc	docs/features/check-in-ci.md	##	Set the levels		
 doc	docs/features/check-in-ci.md	##	Next		
 file	docs/features/commands-per-stack.md	Every page of this guide writes seampact <command>.

@@ -1,11 +1,12 @@
 // The local check of a JVM staging bundle against what Maven Central validates, run before the manifest is written:
 // exactly the expected coordinates at the version and nothing else, a POM with the fields Central requires on each,
 // sources and javadoc jars beside each jar, an MD5 and a SHA-1 beside each file with the right digests, a signature
-// beside each file of a signed bundle and none in an unsigned one, and the compiler's five binaries each with the hash
-// `SHA256SUMS` lists for its asset. build-jvm stages unsigned bundles; publish-maven-central signs them once approved.
+// beside each file of a signed bundle and none in an unsigned one, and the compiler's five gzipped binaries, each
+// unpacking to the hash `SHA256SUMS` lists for its asset. build-jvm stages unsigned bundles; publish-maven-central signs them once approved.
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { gunzipSync } from "node:zlib";
 import { sha256Of } from "./bundle-manifest.ts";
 import {
   COMPILER_MODULE,
@@ -20,7 +21,7 @@ export const SIGNATURE_SUFFIX = ".asc";
 const REQUIRED_CHECKSUMS = ["md5", "sha1"] as const;
 const CHECKSUMS = ["md5", "sha1", "sha256", "sha512"] as const;
 const DERIVED_SUFFIXES = [SIGNATURE_SUFFIX, ...CHECKSUMS.map((algorithm) => `.${algorithm}`)];
-const COMPILER_EXTENSION = ".exe";
+const COMPILER_EXTENSION = ".exe.gz";
 const SUMS_LINE = /^([0-9a-f]{64}) {2}(\S+)$/;
 
 /** Whether each file of the bundle has its signature beside it, or none has one yet. */
@@ -290,13 +291,35 @@ function compilerProblems(
       continue;
     }
 
-    const actual = sha256Of(readFileSync(join(directory, binary)));
-
-    if (listed === undefined)
+    if (listed === undefined) {
       problems.push(`SHA256SUMS lists no ${asset}, so ${binary} cannot be checked`);
-    else if (actual !== listed)
-      problems.push(`${binary} hashes ${actual}, but SHA256SUMS lists ${listed} for ${asset}`);
+      continue;
+    }
+
+    const unpacked = unpackedBinary(readFileSync(join(directory, binary)));
+
+    if (unpacked.kind === "unreadable") {
+      problems.push(`${binary} does not unpack: ${unpacked.reason}`);
+      continue;
+    }
+
+    const actual = sha256Of(unpacked.bytes);
+
+    if (actual !== listed)
+      problems.push(`${binary} unpacks to ${actual}, but SHA256SUMS lists ${listed} for ${asset}`);
   }
 
   return problems;
+}
+
+type UnpackedBinary =
+  | { readonly kind: "unpacked"; readonly bytes: Uint8Array }
+  | { readonly kind: "unreadable"; readonly reason: string };
+
+function unpackedBinary(compressed: Uint8Array): UnpackedBinary {
+  try {
+    return { kind: "unpacked", bytes: gunzipSync(compressed) };
+  } catch (error) {
+    return { kind: "unreadable", reason: error instanceof Error ? error.message : String(error) };
+  }
 }

@@ -116,6 +116,22 @@ jobs:
 
 The `lint` step of the other stacks downloads the [compiler binary](../getting-started/install-other-ecosystems.md#the-compiler-binary) from the releases page. To also fail on a breaking contract change, add a step with `seampact diff --against <baseline>`: see [Diff](diff.md).
 
+## Calling the binary on a Spring Boot app
+
+The Gradle and Maven plugins pass the binary what only the build knows. A script that calls the binary itself passes the same options:
+
+```sh
+seampact check \
+  --installed org.springframework.boot:spring-boot=4.0.1 \
+  --installed io.github.jubasse:seampact-spring-runtime=<seampact version> \
+  --build-directory build
+```
+
+- `--installed <group:artifact>=<version>` (`generate` and `check`): once for each of these the compile classpath holds: `org.springframework.boot:spring-boot`, `org.springframework.security:spring-security-web`, `org.springframework.security:spring-security-config` and `io.github.jubasse:seampact-spring-runtime`. One left out counts as not installed. With none, the run warns `config.matrix.installed-not-given`.
+- `--build-directory <dir>` (`check`): generated files that do not exist yet under this directory are not drift. A changed or stale file there still fails.
+
+`seampact layout` prints, as JSON, where a run of one app reads and writes, for a build tool of your own.
+
 ## Set the levels
 
 Set each check to `error` (fails), `warning` (reports) or `disabled`. Put them under `checks` in `seampact.config.yaml`.

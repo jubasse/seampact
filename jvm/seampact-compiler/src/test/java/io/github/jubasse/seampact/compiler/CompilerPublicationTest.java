@@ -3,8 +3,9 @@ package io.github.jubasse.seampact.compiler;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import io.github.jubasse.seampact.ir.binary.BinaryPlatform;
+import io.github.jubasse.seampact.runner.binary.BinaryPlatform;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -14,13 +15,14 @@ import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.HexFormat;
 import java.util.List;
+import java.util.zip.GZIPInputStream;
 import org.gradle.testkit.runner.BuildResult;
 import org.gradle.testkit.runner.GradleRunner;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-// Publishing stub binaries to a file repository writes one `exe` artefact per platform classifier of seampact-ir's
-// `BinaryPlatform`, each with the hash `SHA256SUMS` lists; a binary that differs from the manifest is never published.
+// Publishing stub binaries to a file repository writes one `exe.gz` artefact per platform classifier of seampact-runner's
+// `BinaryPlatform`, each unpacking to the hash `SHA256SUMS` lists; a binary that differs from the manifest is never published.
 class CompilerPublicationTest {
     private static final String VERSION = "0.0.0-test";
     private static final Path PUBLICATION_SCRIPT = Path.of(System.getProperty("seampact.publicationScript"));
@@ -37,9 +39,9 @@ class CompilerPublicationTest {
 
         Path published = repository.resolve("io/github/jubasse/seampact-compiler/" + VERSION);
         for (BinaryPlatform platform : BinaryPlatform.getEntries()) {
-            Path artefact = published.resolve("seampact-compiler-" + VERSION + "-" + platform.getClassifier() + ".exe");
+            Path artefact = published.resolve("seampact-compiler-" + VERSION + "-" + platform.getClassifier() + "." + BinaryPlatform.ARTIFACT_TYPE);
             assertTrue(Files.isRegularFile(artefact), "missing " + artefact);
-            assertEquals(manifestHash(binaries, platform.getAssetName()), sha256(artefact), platform.getClassifier());
+            assertEquals(manifestHash(binaries, platform.getAssetName()), sha256(unpacked(artefact)), platform.getClassifier());
         }
         assertTrue(Files.isRegularFile(published.resolve("seampact-compiler-" + VERSION + ".pom")));
     }
@@ -95,7 +97,7 @@ class CompilerPublicationTest {
         for (BinaryPlatform platform : BinaryPlatform.getEntries()) {
             Path binary = binaries.resolve(platform.getAssetName());
             Files.writeString(binary, "stub binary for " + platform.getClassifier());
-            lines.add(sha256(binary) + "  " + platform.getAssetName());
+            lines.add(sha256(Files.readAllBytes(binary)) + "  " + platform.getAssetName());
         }
         Files.writeString(binaries.resolve(BinaryPlatform.MANIFEST_FILE_NAME), String.join("\n", lines) + "\n");
 
@@ -110,8 +112,14 @@ class CompilerPublicationTest {
         throw new AssertionError("SHA256SUMS lists no " + assetName);
     }
 
-    private static String sha256(Path file) throws IOException, NoSuchAlgorithmException {
-        return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file)));
+    private static byte[] unpacked(Path artefact) throws IOException {
+        try (InputStream binary = new GZIPInputStream(Files.newInputStream(artefact))) {
+            return binary.readAllBytes();
+        }
+    }
+
+    private static String sha256(byte[] bytes) throws NoSuchAlgorithmException {
+        return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
     }
 
     // A path inside a Kotlin string literal.

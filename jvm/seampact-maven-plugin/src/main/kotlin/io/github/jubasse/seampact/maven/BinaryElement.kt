@@ -1,6 +1,5 @@
 package io.github.jubasse.seampact.maven
 
-import io.github.jubasse.seampact.ir.config.ConfigProblem
 import io.github.jubasse.seampact.runner.BinarySettings
 import org.codehaus.plexus.configuration.PlexusConfiguration
 import java.nio.file.Path
@@ -8,7 +7,7 @@ import java.nio.file.Path
 internal sealed interface BinaryElementRead {
     data class Read(val settings: BinarySettings) : BinaryElementRead
 
-    data class Refused(val problems: List<ConfigProblem>) : BinaryElementRead
+    data class Refused(val problems: List<ShapeProblem>) : BinaryElementRead
 }
 
 /**
@@ -51,10 +50,10 @@ internal object BinaryElement {
     }
 
     private class Reader(private val evaluate: (String) -> String?) {
-        val problems = mutableListOf<ConfigProblem>()
+        val problems = mutableListOf<ShapeProblem>()
 
         fun refuse(path: String, reason: String, fix: String) {
-            problems += ConfigurationConverter.shapeProblem(path, reason, fix)
+            problems += ShapeProblem(path, reason, fix)
         }
 
         // The child elements of [element] by name; text in their place, a repeated name or an attribute is refused.

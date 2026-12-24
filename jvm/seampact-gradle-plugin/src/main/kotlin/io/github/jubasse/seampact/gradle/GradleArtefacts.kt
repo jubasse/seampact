@@ -1,10 +1,10 @@
 package io.github.jubasse.seampact.gradle
 
-import io.github.jubasse.seampact.ir.bundle.MavenArtefactResolver
-import io.github.jubasse.seampact.ir.bundle.ResolvedArtefact
 import io.github.jubasse.seampact.runner.ArtefactUnresolvedException
 import io.github.jubasse.seampact.runner.BUNDLE_ARTEFACT_TYPE
-import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+import io.github.jubasse.seampact.runner.InstalledModule
+import io.github.jubasse.seampact.runner.bundle.BundleArtefactResolver
+import io.github.jubasse.seampact.runner.bundle.ResolvedBundle
 import org.gradle.api.artifacts.result.ResolvedComponentResult
 import org.gradle.api.artifacts.result.ResolvedDependencyResult
 import org.gradle.api.file.FileCollection
@@ -23,7 +23,7 @@ internal fun bundleArtefactNotation(coordinates: String): String = "$coordinates
 internal class GradleBundleArtefacts(
     private val bundleFiles: FileCollection,
     private val moduleCacheRoots: List<Path>,
-) : MavenArtefactResolver {
+) : BundleArtefactResolver {
     private val files: Set<Path> by lazy {
         try {
             bundleFiles.files.map { it.toPath().toAbsolutePath().normalize() }.toSet()
@@ -32,14 +32,14 @@ internal class GradleBundleArtefacts(
         }
     }
 
-    override fun resolve(coordinates: String): ResolvedArtefact {
+    override fun resolve(coordinates: String): ResolvedBundle {
         val (_, artifactId, version) = coordinates.split(":")
         val fileName = "$artifactId-$version.$BUNDLE_ARTEFACT_TYPE"
         val matching = files.filter { it.fileName.toString() == fileName }
         val file = matching.singleOrNull()
             ?: throw IOException("the build resolved ${matching.size} files named $fileName for ${bundleArtefactNotation(coordinates)}")
 
-        return ResolvedArtefact(file, fromLocalRepository = isFromLocalRepository(file, moduleCacheRoots))
+        return ResolvedBundle(file, fromLocalRepository = isFromLocalRepository(file, moduleCacheRoots))
     }
 }
 
@@ -65,15 +65,13 @@ internal fun resolvedSingleFile(files: FileCollection): Path = try {
 private fun failureText(failure: Throwable): String =
     generateSequence(failure) { it.cause }.mapNotNull { it.message }.distinct().joinToString(": ")
 
-/** A module of the compile classpath the spring-boot target reads the version or presence of. */
-internal enum class ClasspathModule(val group: String, val module: String) {
-    SPRING_BOOT("org.springframework.boot", "spring-boot"),
-    SPRING_SECURITY_WEB("org.springframework.security", "spring-security-web"),
-    SPRING_SECURITY_CONFIG("org.springframework.security", "spring-security-config"),
-}
-
-/** The version of [module] in the resolved graph of [root], or null without one. */
-internal fun moduleVersionIn(root: ResolvedComponentResult, module: ClasspathModule): String? {
+/**
+ * The version of each [InstalledModule] in the resolved graph of [root], by coordinates; an included build that
+ * stands in for a module counts as that module.
+ */
+internal fun installedModulesIn(root: ResolvedComponentResult): Map<String, String> {
+    val modules = InstalledModule.entries.associateBy { it.coordinates }
+    val installed = sortedMapOf<String, String>()
     val seen = mutableSetOf<ResolvedComponentResult>()
     val pending = ArrayDeque(listOf(root))
 
@@ -81,11 +79,9 @@ internal fun moduleVersionIn(root: ResolvedComponentResult, module: ClasspathMod
         val component = pending.removeFirst()
         if (!seen.add(component)) continue
 
-        val id = component.id
-        if (id is ModuleComponentIdentifier && id.group == module.group && id.module == module.module) return id.version
-
+        component.moduleVersion?.let { id -> modules["${id.group}:${id.name}"]?.let { installed[it.coordinates] = id.version } }
         component.dependencies.filterIsInstance<ResolvedDependencyResult>().forEach { pending += it.selected }
     }
 
-    return null
+    return installed.toMap()
 }

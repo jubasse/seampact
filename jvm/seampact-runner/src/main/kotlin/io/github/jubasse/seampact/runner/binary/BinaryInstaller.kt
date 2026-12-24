@@ -1,5 +1,6 @@
 package io.github.jubasse.seampact.runner.binary
 
+import java.io.EOFException
 import java.io.IOException
 import java.io.InputStream
 import java.nio.file.Files
@@ -11,6 +12,8 @@ import java.nio.file.attribute.PosixFilePermissions
 import java.security.DigestInputStream
 import java.security.MessageDigest
 import java.util.HexFormat
+import java.util.zip.GZIPInputStream
+import java.util.zip.ZipException
 
 /**
  * A binary whose bytes matched its pin when it was copied into the private cache under [cacheRoot], the real path of
@@ -30,16 +33,17 @@ public sealed interface BinaryInstall {
 }
 
 /**
- * Installs a resolved binary for use (ADR 0010, "The JVM channels", Cache): hashes it and
- * refuses one whose SHA-256 differs from the pin (`binary.hash-mismatch`, naming both), then one built for another
- * platform (`binary.platform-mismatch`), and copies it into
- * `<cache root>/<sha256>/`, the only copy that runs. A resolved artefact and a `path` override are copied alike, so a
- * file someone else may change is never started. The source is hashed before the cache is looked at, so a warm cache
- * never hides a changed source. A relative cache directory is refused (`binary.cache-unavailable`,
- * naming the setting it comes from). The cache root and each directory the runner creates are owner-only whatever
- * the umask; the cache root is then resolved to its real path once, and only that path is checked and run, so a link
- * on the way cannot be swapped between the check and the start; an unsafe cache entry is refused
- * (`binary.cache-unsafe`, [BinaryCache]).
+ * Installs a resolved binary for use (ADR 0010, "The JVM channels", Cache). A release artefact is the gzipped binary
+ * and is unpacked as it is read; a `path` override is the binary itself. The pin, the platform check and the cached
+ * copy are all of the binary's own bytes, and a damaged artefact is refused (`binary.fetch-failed`). One whose SHA-256
+ * differs from the pin is refused (`binary.hash-mismatch`, naming both), then one built for another platform
+ * (`binary.platform-mismatch`); what passes is copied into `<cache root>/<sha256>/`, the only copy that runs. A
+ * resolved artefact and a `path` override are copied alike, so a file someone else may change is never started. The
+ * source is hashed before the cache is looked at, so a warm cache never hides a changed source. A relative cache
+ * directory is refused (`binary.cache-unavailable`, naming the setting it comes from). The cache root and each
+ * directory the runner creates are owner-only whatever the umask; the cache root is then resolved to its real path
+ * once, and only that path is checked and run, so a link on the way cannot be swapped between the check and the start;
+ * an unsafe cache entry is refused (`binary.cache-unsafe`, [BinaryCache]).
  */
 public object BinaryInstaller {
     private const val BINARY_NAME = "seampact"
@@ -57,13 +61,17 @@ public object BinaryInstaller {
         // Absolute before any check, so the hash and the copy read one file.
         val source = resolved.toAbsolutePath()
         val resolvedSha256 = try {
-            sha256Of(source)
+            readBinary(source, pin, ::hashOf)
+        } catch (error: ZipException) {
+            return BinaryInstall.Refused(notUnpackable(source, error))
+        } catch (error: EOFException) {
+            return BinaryInstall.Refused(notUnpackable(source, error))
         } catch (error: IOException) {
             return BinaryInstall.Refused(unreadable(source, error))
         }
         if (resolvedSha256 != pin.sha256) return BinaryInstall.Refused(hashMismatch(source, pin.sha256, resolvedSha256))
 
-        val builtFor = BinaryFormat.platformOf(source)
+        val builtFor = readBinary(source, pin, BinaryFormat::platformOf)
         if (builtFor != null && builtFor != host.name) return BinaryInstall.Refused(platformMismatch(source, builtFor, host))
 
         BinaryCache.createPrivateDirectories(cacheDirectory.normalize().resolve(pin.sha256))
@@ -79,7 +87,7 @@ public object BinaryInstaller {
         val partial = createOwnerOnlyFile(directory)
         try {
             // Hashed as it streams: a file changed during the copy is caught here.
-            val copiedSha256 = copyHashing(source, partial)
+            val copiedSha256 = readBinary(source, pin) { binary -> copyHashing(binary, partial) }
             if (copiedSha256 != pin.sha256) return BinaryInstall.Refused(hashMismatch(source, pin.sha256, copiedSha256))
             makeExecutable(partial)
 
@@ -94,6 +102,14 @@ public object BinaryInstaller {
     private fun isInstalled(installed: Path, sha256: String): Boolean =
         Files.isRegularFile(installed, LinkOption.NOFOLLOW_LINKS) && Files.isExecutable(installed) && sha256Of(installed) == sha256
 
+    private fun <T> readBinary(source: Path, pin: BinaryPin, read: (InputStream) -> T): T =
+        Files.newInputStream(source).use { file ->
+            when (pin) {
+                is BinaryPin.Artifact -> GZIPInputStream(file).use(read)
+                is BinaryPin.LocalFile -> read(file)
+            }
+        }
+
     private fun createOwnerOnlyFile(directory: Path): Path {
         if (!supportsPosix(directory)) return Files.createTempFile(directory, BINARY_NAME, TEMPORARY_SUFFIX)
 
@@ -104,10 +120,10 @@ public object BinaryInstaller {
         return partial
     }
 
-    private fun copyHashing(source: Path, target: Path): String {
+    private fun copyHashing(binary: InputStream, target: Path): String {
         val digest = MessageDigest.getInstance(SHA_256)
-        DigestInputStream(Files.newInputStream(source), digest).use { input ->
-            Files.newOutputStream(target, StandardOpenOption.TRUNCATE_EXISTING).use { output -> input.transferTo(output) }
+        Files.newOutputStream(target, StandardOpenOption.TRUNCATE_EXISTING).use { output ->
+            DigestInputStream(binary, digest).transferTo(output)
         }
 
         return HexFormat.of().formatHex(digest.digest())
@@ -146,6 +162,12 @@ public object BinaryInstaller {
         "Point the binary `path` at an existing file you can read, or resolve the artefact again.",
     )
 
+    private fun notUnpackable(artefact: Path, error: IOException): BinaryFailure = BinaryFailure(
+        BinaryFailureCode.FETCH_FAILED,
+        "The seampact binary artefact '$artefact' cannot be unpacked, it is not a whole gzip file: $error.",
+        "Delete that file and build again, so that the build resolves it from a repository you trust.",
+    )
+
     private fun platformMismatch(file: Path, builtFor: String, host: HostPlatform): BinaryFailure = BinaryFailure(
         BinaryFailureCode.PLATFORM_MISMATCH,
         "The seampact binary '$file' is built for $builtFor; this host is ${host.name}. It is never run.",
@@ -158,18 +180,14 @@ public object BinaryInstaller {
         fix = "Resolve the binary again from a repository you trust; if it is your own build, pin its SHA-256.",
     )
 
-    internal fun sha256Of(file: Path): String {
+    internal fun sha256Of(file: Path): String = Files.newInputStream(file).use(::hashOf)
+
+    private fun hashOf(input: InputStream): String {
         val digest = MessageDigest.getInstance(SHA_256)
-        Files.newInputStream(file).use { input -> digestAll(input, digest) }
-
-        return HexFormat.of().formatHex(digest.digest())
-    }
-
-    private fun digestAll(input: InputStream, digest: MessageDigest) {
         val buffer = ByteArray(COPY_BUFFER_BYTES)
         while (true) {
             val read = input.read(buffer)
-            if (read < 0) return
+            if (read < 0) return HexFormat.of().formatHex(digest.digest())
             digest.update(buffer, 0, read)
         }
     }
