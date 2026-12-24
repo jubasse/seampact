@@ -37,7 +37,7 @@ use() {
   name="$4"
   tarball="$work/bundles/$name.tgz"
 
-  integrity=$(cd "$app" && "$binary" bundle --source contract --tarball "$tarball" --name "$name" --version 1.0.0| sed -n 's/^integrity: //p')
+  integrity=$(cd "$app" && "$binary" bundle --source contract --tarball "$tarball" --name "$name" --version 1.0.0 | sed -n 's/^integrity: //p')
   if [ -z "$integrity" ]; then
     echo "bundle-over-https.sh: the binary printed no integrity for $app." >&2
     exit 1

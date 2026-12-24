@@ -45,6 +45,9 @@ export async function startReleaseServer(
     `/CN=${LOOPBACK}`,
     "-addext",
     `subjectAltName=IP:${LOOPBACK}`,
+    // The seampact binary refuses a server certificate marked as an authority, openssl's default here.
+    "-addext",
+    "basicConstraints=critical,CA:FALSE",
   ]);
 
   const counts = new Map<string, number>();
