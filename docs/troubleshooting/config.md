@@ -82,7 +82,8 @@ Codes that start with `config.` come from `seampact.config.yaml`. Each line name
 | `config.matrix.unknown-framework` | Write the `allowUntested` item as `<framework>@<major>` for the framework this target serves (`<framework>@0.<minor>` for a 0.x framework). |
 | `config.matrix.allowed-tested` | That major is tested, so the item does nothing. Remove it. |
 | `config.matrix.pnp-unsupported` | Yarn Plug'n'Play hides the versions. Set `nodeLinker: node-modules` in `.yarnrc.yml`, run `yarn install`. |
-| `framework.version.unresolved` | The Gradle or Maven plugin found no Spring Boot on the compile classpath, or a version whose major it cannot read. Depend on a released Spring Boot 4. |
+| `framework.version.unresolved` | The target's framework is not installed, or its version cannot be read. Spring: depend on a released Spring Boot 4. Laravel: run `composer install` in the project above the entry's output directory. Python: install the framework (and its companion, Django or Starlette) in the app's environment. |
+| `config.matrix.version-unreadable` | An installed package or project file the message names cannot be read. Reinstall the package, or repair `composer.json` and run `composer install`. |
 | `config.own-validators.library-missing` | Install the validator library the message names. |
 | `config.matrix.row-missing` (FastAPI, DRF, Ninja) | Your `seampact-ir` has no compatibility row for the target. Install the same release of `seampact-ir` and the target (`seampact-fastapi`, `seampact-drf` or `seampact-ninja`). |
 
