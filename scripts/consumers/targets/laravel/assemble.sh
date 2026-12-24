@@ -9,8 +9,10 @@
 # into the local git repository <work>/contract-repo (<work>/contract-repo-pack-laravel) with the tag v1.0.0. The
 # `input-rules` case's contract, which a config lists as its `inputRules` source, is the bundle `bundle.sh` wrote to
 # the `input-rules` directory beside <bundled>, committed the same way into <work>/contract-repo-input-rules. The app
-# directory is new.
+# directory is new. `../../php/use-binary.php` then points the app at the `seampact` binary `SEAMPACT_BIN` names, the one
+# its launcher runs.
 set -eu
+: "${SEAMPACT_BIN:?set it to the absolute path of the seampact binary the app generates with}"
 
 work="$1"
 bundled="$2"
@@ -80,6 +82,8 @@ if [ "$variant" = "laravel-spatie" ]; then
     composer require --no-update --no-interaction seampact/laravel-spatie:dev-develop spatie/laravel-permission:^8.0
   )
 fi
+
+php "$here/../../php/use-binary.php" "$app"
 
 integrity=$(cat "$bundled/integrity")
 "$here/../spring-boot/contract-source.sh" "$app" \

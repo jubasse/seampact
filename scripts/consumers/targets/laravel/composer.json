@@ -14,6 +14,9 @@
     "seampact/laravel": "dev-develop",
     "seampact/signed-webhooks": "dev-develop"
   },
+  "require-dev": {
+    "seampact/compiler": "dev-develop"
+  },
   "repositories": [
     {
       "type": "path",
@@ -32,6 +35,16 @@
         "symlink": false,
         "versions": {
           "seampact/laravel": "dev-develop"
+        }
+      }
+    },
+    {
+      "type": "path",
+      "url": "../../../../php/compiler",
+      "options": {
+        "symlink": false,
+        "versions": {
+          "seampact/compiler": "dev-develop"
         }
       }
     },

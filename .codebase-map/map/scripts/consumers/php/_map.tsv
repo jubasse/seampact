@@ -5,3 +5,15 @@ file	scripts/consumers/php/bundle.sh	Bundles the reference contract with the com
 file	scripts/consumers/php/php-app.ts	Serves an assembled PHP consumer (Laravel or Symfony) with PHP's built-in server on a free port and waits until its control routes answer...
 sym	scripts/consumers/php/php-app.ts	SERVER_WORKERS	constant	private		Several workers, so a request a case holds in its handler does not keep the next one waiting; PHP shares nothing between requests, so the...
 sym	scripts/consumers/php/php-app.ts	startPhpApp	function	export		Serves the app in [appDirectory] through its `public/index.php` with several workers, with [env] added to its environment.
+file	scripts/consumers/php/use-binary.php	Points an assembled PHP consumer at the `seampact` binary `SEAMPACT_BIN` names: `php use-binary.php <app>` gives the launcher of `seampac...
+sym	scripts/consumers/php/use-binary.php	aliasedConstraint	variable	public	-	
+sym	scripts/consumers/php/use-binary.php	binary	variable	public	-	
+sym	scripts/consumers/php/use-binary.php	contents	variable	public	-	
+sym	scripts/consumers/php/use-binary.php	copyStampedRuntime	function	public		
+sym	scripts/consumers/php/use-binary.php	manifest	variable	public	-	
+sym	scripts/consumers/php/use-binary.php	manifestFile	variable	public	-	
+sym	scripts/consumers/php/use-binary.php	packagesDirectory	variable	public	-	
+sym	scripts/consumers/php/use-binary.php	stampedRuntime	variable	public	-	
+sym	scripts/consumers/php/use-binary.php	stop	function	public		
+sym	scripts/consumers/php/use-binary.php	version	variable	public	-	
+sym	scripts/consumers/php/use-binary.php	written	variable	public	-	
