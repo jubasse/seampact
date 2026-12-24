@@ -223,14 +223,14 @@ type IdempotencyStore interface {
 ### Routes
 
 - Full mounted paths are registered. `Register` takes the `AddRoute` interface on echo and `Handle` with `BasePath` on gin. A prefixed group is refused with the fix "set `mount`". The boundary creates no group: on echo, a group with middleware replaces the app's 404 and turns 405 into 404 under its prefix.
-- The boundary matches `URL.EscapedPath()` against the contract template and decodes each value itself. When that match and the route the framework ran differ, or a parameter is empty or holds a raw `/`, it answers the `notFound` 404 of ADR 0016. Engine flags such as gin's `UseRawPath` therefore change nothing it accepts.
+- The raw path is an input the adapter gives to the core, since a framework may normalise the URL first: `URL.EscapedPath()` on echo and gin. The boundary matches it against the contract template and decodes each value itself. When that match and the route the framework ran differ, or a parameter is empty or holds a raw `/`, it answers the `notFound` 404 of ADR 0016. Engine flags such as gin's `UseRawPath` therefore change nothing it accepts.
 - `HEAD` is registered beside each `GET` and runs it, as ADR 0016 says.
 - gin parameters take the contract's names. When two operations differ at a position, the first name serves both. `Register` recovers gin's panic and returns an error naming both routes; it is fatal, since the tree may be half built.
 - A static `:` is escaped (`\:`) on both. gin rewrites it at the first request, so a route added after that answers 404.
 
 ### Replies and errors
 
-The boundary encodes with `encoding/json/v2` and its own options and writes the status, headers and body once: no app serializer, gin build tag or error handler changes the wire. It recovers a panic on its own routes as an unknown error, except `http.ErrAbortHandler`, which it raises again. Once the client is gone, a handler's `context.Canceled` is not reported and the idempotency claim is released.
+The boundary encodes with `encoding/json/v2` and its own options and writes the status, headers and body once: no app serializer, gin build tag or error handler changes the wire. It recovers a panic on its own routes as an unknown error, except `http.ErrAbortHandler`: the core releases the claim and returns an abort outcome, and the adapter ends the connection. The echo and gin adapters raise the panic again. An adapter whose framework runs handlers in a goroutine of its own must not: nothing recovers it there, and the process exits. Once the client is gone, a handler's `context.Canceled` is not reported and the idempotency claim is released.
 
 No outgoing check is installed. ADR 0016 needs one because app filters may answer on a contract route; here only the boundary writes once its handler has started. The targets thus have no `responses` nor `bodyValidation` option. A middleware that rewrites a reply afterwards is not checked, and the guide says so.
 
@@ -293,7 +293,7 @@ Four modules in this repository, under `go/` as `php/` and `python/` are. A publ
 | `github.com/jubasse/seampact/go/seampactvalidator/v2` | `go/seampactvalidator/vX.Y.Z` | the core, validator v10 |
 
 - One module per framework, so no app downloads the other framework. The core is not named `runtime`, which would shadow the standard package.
-- The core takes its own request and reply types and never a framework's or `http.ResponseWriter`, so an adapter for another router needs no change to it.
+- The core takes its own request and reply types and never a framework's or `http.ResponseWriter`, so an adapter for another router needs no change to it, and one whose framework writes the reply itself hands back the core's reply value.
 - Generated code imports the core and its adapter. `seampactvalidator` is an optional helper it never imports.
 - All four carry the seampact version, in lockstep (ADR 0025 "Version guards"). A major 3 moves every path to `/v3`.
 - The generate-time check of ADR 0025 reads the version from the `go.mod` that covers the output directory, or the `Version` constant of a `replace` or `go.work` directory. The fix of `runtime.missing` is the `go get` line.
