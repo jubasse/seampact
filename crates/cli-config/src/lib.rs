@@ -39,6 +39,7 @@ mod package_manager;
 mod path_containment;
 mod php_compatibility;
 mod problems;
+mod python_compatibility;
 mod read_app_config;
 mod read_root_config;
 mod read_run_config;
@@ -85,7 +86,9 @@ pub use document_plan::{
 pub use error::CliConfigError;
 pub use find_root_config::{RootDiscovery, find_root_config};
 pub use framework_route_entry::{FrameworkRouteEntry, HttpMethod};
-pub use installed_modules::{InstalledModules, JvmModule, ParseInstalledModulesError};
+pub use installed_modules::{
+    InstalledModule, InstalledModules, JvmModule, ParseInstalledModulesError, PythonDistribution,
+};
 pub use installed_version::{
     InstalledPackageRole, InstalledVersion, InstalledVersionOutcome, read_installed_version,
     read_runtime_version,

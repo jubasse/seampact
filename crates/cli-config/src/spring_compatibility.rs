@@ -44,8 +44,8 @@ pub(crate) fn spring_boot_support<'matrix>(
 /// Checks the Spring Boot entries of `targets`; an app without one finds nothing, whatever
 /// `installed` holds.
 ///
-/// Without `installed` nothing is known of the classpath, so one warning names what is not
-/// checked.
+/// Without a JVM module in `installed` nothing is known of the classpath, so one warning names what
+/// is not checked.
 pub(crate) fn check_spring_entries(
     targets: &[EntryTarget<'_>],
     installed: Option<&InstalledModules>,
@@ -70,7 +70,7 @@ pub(crate) fn check_spring_entries(
         check_allow_untested(&each.entry.settings, framework, &[], &mut outcome);
     }
 
-    let Some(installed) = installed else {
+    let Some(installed) = classpath_of(installed) else {
         outcome
             .warnings
             .push(installed_not_given_warning(app_location));
@@ -116,7 +116,7 @@ pub fn options_with_spring_security_default(
     matrix: &CompatibilityMatrix,
 ) -> Option<JsonValue> {
     let written = each.entry.settings.options.clone();
-    let is_absent = installed
+    let is_absent = classpath_of(installed)
         .is_some_and(|installed| installed.version_of(JvmModule::SpringSecurityWeb).is_none());
 
     if !is_absent || spring_boot_support(each.target, matrix).is_none() {
@@ -135,6 +135,12 @@ pub fn options_with_spring_security_default(
     }
 
     Some(JsonValue::Object(options))
+}
+
+/// `installed` when it says something of the compile classpath: the Python launcher hands over
+/// distributions only.
+fn classpath_of(installed: Option<&InstalledModules>) -> Option<&InstalledModules> {
+    installed.filter(|installed| installed.holds_jvm_module())
 }
 
 fn installed_not_given_warning(location: String) -> CliProblem {

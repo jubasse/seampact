@@ -12,7 +12,7 @@ mod support;
 use camino::Utf8PathBuf;
 use seampact_cli_config::{
     CompatibilityOutcome, ConfiguredTargetEntry, EntryTarget, InstalledModules, JvmModule,
-    MatrixCheckLevel, check_app_compatibility,
+    MatrixCheckLevel, check_app_compatibility, options_with_spring_security_default,
 };
 use seampact_gen_probe::{PROBE_SERVER, Probe};
 use seampact_target::{
@@ -59,6 +59,48 @@ fn outcome_with_runtime(runtime_version: &str) -> CompatibilityOutcome {
         &CompatibilityMatrix::parse().expect("the matrix"),
     )
     .expect("an outcome")
+}
+
+#[test]
+fn distributions_alone_say_nothing_of_the_classpath() {
+    let entry = ConfiguredTargetEntry {
+        settings: entry_of(json!({ "id": "server", "use": "spring-boot", "api": "tasks" })),
+        root: Utf8PathBuf::from("app/generated"),
+    };
+    let metadata = TargetMetadata {
+        compatibility: Some(CompatibilityKey::Native {
+            language: CodeLanguage::Java,
+            package: TARGET_PACKAGE,
+        }),
+        ..*PROBE_SERVER.metadata()
+    };
+    let targets = [EntryTarget {
+        entry: &entry,
+        target: Box::leak(Box::new(Probe::new(metadata))),
+    }];
+    let installed = InstalledModules::parse(&["pypi:fastapi=0.162.0".to_owned()])
+        .expect("values the option takes");
+    let matrix = CompatibilityMatrix::parse().expect("the matrix");
+
+    let outcome = check_app_compatibility(
+        &targets,
+        installed.as_ref(),
+        MatrixCheckLevel::Error,
+        &matrix,
+    )
+    .expect("an outcome");
+
+    assert_eq!(outcome.problems, []);
+    assert_eq!(outcome.warnings.len(), 1, "{outcome:?}");
+    assert_eq!(
+        outcome.warnings[0].code,
+        "config.matrix.installed-not-given"
+    );
+    assert_eq!(
+        options_with_spring_security_default(&targets[0], installed.as_ref(), &matrix),
+        None,
+        "Spring Security is not switched off"
+    );
 }
 
 #[test]

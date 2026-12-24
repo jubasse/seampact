@@ -626,8 +626,8 @@ pub(crate) struct PluginRun {
     pub(crate) text_file: Option<Utf8PathBuf>,
     /// The bundle directory of each source, `--bundle-directory <source>=<dir>`.
     pub(crate) local_bundles: LocalBundles,
-    /// The modules of the compile classpath, `--installed <group:artifact>=<version>`; `layout`
-    /// takes none.
+    /// What is installed, `--installed <coordinates>=<version>`: the modules of the compile
+    /// classpath, or `pypi:` distributions; `layout` takes none.
     pub(crate) installed_modules: Option<InstalledModules>,
 }
 
