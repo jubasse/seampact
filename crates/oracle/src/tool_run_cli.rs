@@ -357,18 +357,14 @@ impl ToolRun<'_> {
                 problem: "a recorded call holds its result".to_owned(),
             });
         };
-        let (expected_result, actual_result) = if cli_case.is_family() {
-            let packages = self.subject.first_party_packages();
-
-            (
-                with_short_ids_in_value(&expected_result, &packages),
-                with_short_ids_in_value(&actual_result, &packages),
-            )
-        } else {
-            (expected_result, actual_result)
-        };
-        let expected_result = without_manifest_compiler(expected_result, is_fetch);
-        let actual_result = without_manifest_compiler(actual_result, is_fetch);
+        // The fixtures' configs name the short ids, the recorded results may name the 1.x packages.
+        let packages = self.subject.first_party_packages();
+        let expected_result = without_manifest_compiler(
+            with_short_ids_in_value(&expected_result, &packages),
+            is_fetch,
+        );
+        let actual_result =
+            without_manifest_compiler(with_short_ids_in_value(&actual_result, &packages), is_fetch);
         let mismatches = [
             below(
                 "/result",

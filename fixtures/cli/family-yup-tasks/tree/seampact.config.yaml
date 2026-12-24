@@ -2,4 +2,4 @@ outDir: src/__generated__
 sources:
   contract: { path: ./contract }
 targets:
-  - {"id":"validators","use":"@seampact/codegen-yup","apis":["tasks"]}
+  - {"id":"validators","use":"yup","apis":["tasks"]}

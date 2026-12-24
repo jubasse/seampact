@@ -2,6 +2,6 @@ outDir: src/__generated__
 sources:
   contract: { path: ./contract }
 targets:
-  - {"id":"types","use":"@seampact/codegen-ts","apis":["tasksAbsoluteUrls"]}
-  - {"id":"client","use":"@seampact/codegen-fetch","apis":["tasksAbsoluteUrls"],"link":{"types":"types"}}
-  - {"id":"queries","use":"@seampact/codegen-angular","apis":["tasksAbsoluteUrls"],"options":{"query":"fetch"},"link":{"client":"client"}}
+  - {"id":"types","use":"ts","apis":["tasksAbsoluteUrls"]}
+  - {"id":"client","use":"fetch","apis":["tasksAbsoluteUrls"],"link":{"types":"types"}}
+  - {"id":"queries","use":"angular","apis":["tasksAbsoluteUrls"],"options":{"query":"fetch"},"link":{"client":"client"}}

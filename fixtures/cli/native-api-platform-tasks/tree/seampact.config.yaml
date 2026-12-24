@@ -3,4 +3,4 @@ openapi: none
 sources:
   contract: { path: ./contract }
 targets:
-  - {"id":"api","out":"Api","use":"seampact/api-platform","api":"tasks"}
+  - {"id":"api","out":"Api","use":"api-platform","api":"tasks"}

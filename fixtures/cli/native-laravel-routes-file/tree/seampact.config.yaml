@@ -3,4 +3,4 @@ openapi: none
 sources:
   contract: { path: ./contract }
 targets:
-  - {"id":"api","out":"Api","use":"seampact/laravel","api":"tasks","options":{"routes":"file"}}
+  - {"id":"api","out":"Api","use":"laravel","api":"tasks","options":{"routes":"file"}}

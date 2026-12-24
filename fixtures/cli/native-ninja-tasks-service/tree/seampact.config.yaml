@@ -3,4 +3,4 @@ openapi: none
 sources:
   contract: { path: ./contract }
 targets:
-  - {"id":"api","out":"api","use":"pypi:seampact-ninja","api":"tasksService"}
+  - {"id":"api","out":"api","use":"ninja","api":"tasksService"}

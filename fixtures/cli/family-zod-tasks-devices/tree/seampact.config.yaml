@@ -2,4 +2,4 @@ outDir: src/__generated__
 sources:
   contract: { path: ./contract }
 targets:
-  - {"id":"validators","use":"@seampact/codegen-zod","apis":["tasksDevices"]}
+  - {"id":"validators","use":"zod","apis":["tasksDevices"]}

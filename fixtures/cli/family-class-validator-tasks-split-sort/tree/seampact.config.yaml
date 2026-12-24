@@ -2,4 +2,4 @@ outDir: src/__generated__
 sources:
   contract: { path: ./contract }
 targets:
-  - {"id":"validators","use":"@seampact/codegen-class-validator","apis":["tasksSplitSort"]}
+  - {"id":"validators","use":"class-validator","apis":["tasksSplitSort"]}

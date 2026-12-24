@@ -3,5 +3,5 @@ sources:
   service: { path: ./service }
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: "ts"
     apis: [notesService]

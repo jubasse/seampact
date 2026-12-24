@@ -2,5 +2,5 @@ outDir: src/__generated__
 sources:
   contract: { path: ./contract }
 targets:
-  - {"id":"types","use":"@seampact/codegen-ts","apis":["tasksPaging"]}
-  - {"id":"mocks","use":"@seampact/codegen-msw","apis":["tasksPaging"],"link":{"types":"types"}}
+  - {"id":"types","use":"ts","apis":["tasksPaging"]}
+  - {"id":"mocks","use":"msw","apis":["tasksPaging"],"link":{"types":"types"}}

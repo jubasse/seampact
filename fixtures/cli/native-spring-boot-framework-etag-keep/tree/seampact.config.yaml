@@ -3,4 +3,4 @@ openapi: none
 sources:
   contract: { path: ./contract }
 targets:
-  - {"id":"api","use":"io.github.jubasse:seampact-spring-boot","api":"tasks","options":{"package":"com.example.api","frameworkEtag":"keep"}}
+  - {"id":"api","use":"spring-boot","api":"tasks","options":{"package":"com.example.api","frameworkEtag":"keep"}}
