@@ -8,8 +8,8 @@
 # (<work>/contract-repo-pack-laravel) with the tag v1.0.0. The app directory is new.
 # A config that lists the `input-rules` case's contract as its `inputRules` source reads it from the bundle `bundle.sh`
 # wrote to the `input-rules` directory beside <bundled>, committed the same way into <work>/contract-repo-input-rules.
-# With SEAMPACT_CONSUMER_BINARY set to a compiler binary, the app's pyproject.toml pins it as `[tool.seampact.binary]`,
-# which the runner needs for `nativeDocs` until the binary is published.
+# With SEAMPACT_BIN set to a `seampact` binary, the app's pyproject.toml pins it as `[tool.seampact.binary]`, so the
+# `seampact` command of the virtual environment runs that build; without it, the binary of the installed wheel.
 set -eu
 
 target=$(cd "$1" && pwd)
@@ -58,8 +58,8 @@ cp "$paged_lists" "$app/paged_lists.py"
 cp "$target/$config" "$app/seampact.config.yaml"
 cp "$spring_boot/credentials.json" "$app/credentials.json"
 
-if [ -n "${SEAMPACT_CONSUMER_BINARY:-}" ]; then
-  binary=$(absolute_path "$SEAMPACT_CONSUMER_BINARY")
+if [ -n "${SEAMPACT_BIN:-}" ]; then
+  binary=$(absolute_path "$SEAMPACT_BIN")
   sha256=$(sha256sum "$binary" | cut -d " " -f 1)
   printf '[project]\nname = "seampact-consumer"\nversion = "0"\n\n[tool.seampact.binary]\npath = "%s"\nsha256 = "%s"\n' \
     "$binary" "$sha256" > "$app/pyproject.toml"

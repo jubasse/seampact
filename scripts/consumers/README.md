@@ -28,11 +28,12 @@ The Spring Boot, Laravel, Symfony, API Platform and FastAPI consumers are built 
 
 ## A Python test consumer outside the repository
 
-The recipe for a fresh FastAPI project in `~/Dev/test-seampact-fastapi` (ADR 0011 "Unpublished installs for test consumers"), as a user installs it. Build the binary once (`pnpm build` in `packages/tools/binary`); the other steps need no Node.
+The recipe for a fresh FastAPI project in `~/Dev/test-seampact-fastapi` (ADR 0011 "Unpublished installs for test consumers"), as a user installs it. Build the binary once (`cargo build -p seampact-cli`) and name it in `SEAMPACT_BIN`, which `build-wheels.sh` packs into the `seampact-compiler` wheel; no step needs Node.
 
 ```sh
 repo=~/Dev/seampact
 work=~/Dev/test-seampact-fastapi
+export SEAMPACT_BIN="$repo/target/debug/seampact"
 mkdir -p "$work" && cd "$work"
 
 # One wheel per package, then the third-party requirements pinned by hash from the lock file.
@@ -44,7 +45,7 @@ mkdir -p "$work" && cd "$work"
 git -C "$repo" rev-parse HEAD > .seampact-commit
 
 # Generate from the reference contract's local YAML (the binary is pinned by path and hash) and check it.
-"$repo/scripts/consumers/python/local-yaml.sh" projects venv "$repo/packages/tools/binary/dist/bin/seampact-linux-x64" seampact-fastapi
+"$repo/scripts/consumers/python/local-yaml.sh" projects venv "$SEAMPACT_BIN" seampact-fastapi
 ```
 
 `projects/fastapi` is the generated project (`seampact.config.yaml`, `pyproject.toml` with `[tool.seampact.binary]`, `generated/`, `openapi/`). To serve a full app, `targets/fastapi/assemble.sh` builds the sample app from a bundle (`targets/fastapi/README.md`); DRF takes the same steps with `seampact-drf` and `targets/drf`. To run the channel smoke by hand, start `scripts/dist-smoke/cli.ts serve --work <dir>` and run `scripts/consumers/python/channel-smoke.sh <new dir> venv <its JSON line saved to a file> seampact-fastapi`.

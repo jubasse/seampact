@@ -161,7 +161,7 @@ def create_app() -> FastAPI:
 
     bind_tasks_service(
         app,
-        handlers=TasksServiceHandlerFactories(internal=InternalHandlers),
+        handlers=TasksServiceHandlerFactories(tasks=InternalHandlers),
         authenticate={SERVICE_IDENTITY: service_hook},
         deciders={CALLER_SERVICE_RIGHT: ServiceDecider},
         on_unexpected_error=TasksUnexpectedErrors,
@@ -195,7 +195,7 @@ def _bind_security_apis(app: FastAPI) -> None:
     """The apis of the security cases: service writes, a device identity, optional auth and absolute URLs."""
     bind_tasks_service_writes(
         app,
-        handlers=TasksServiceWritesHandlerFactories(internal_writes=InternalWritesHandlers),
+        handlers=TasksServiceWritesHandlerFactories(tasks=InternalWritesHandlers),
         authenticate={SERVICE_IDENTITY: service_hook},
         deciders={CALLER_SERVICE_RIGHT: ServiceDecider},
         idempotency_store=_idempotency_store,

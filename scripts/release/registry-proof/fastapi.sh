@@ -42,7 +42,7 @@ if grep -v "==$version\$" "$work/installed.txt"; then
   exit 1
 fi
 
-# No SEAMPACT_CONSUMER_BINARY: the binary is the one the pins of seampact-ir name, from the seampact-compiler wheel.
-env -u SEAMPACT_CONSUMER_BINARY sh "$consumers/targets/fastapi/assemble.sh" "$work" "$bundled"
+# No SEAMPACT_BIN: the binary is the one the pins of seampact-ir name, from the seampact-compiler wheel.
+env -u SEAMPACT_BIN sh "$consumers/targets/fastapi/assemble.sh" "$work" "$bundled"
 (cd "$work/app" && "$work/venv/bin/seampact" generate)
 echo "fastapi: the consumer in $work/app installed seampact-* $version${local_index:+ from $local_index} and generated"

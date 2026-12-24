@@ -140,7 +140,7 @@ def create_api() -> NinjaAPI:
     bind_tasks_service(
         api,
         prefix="",
-        handlers=TasksServiceHandlerFactories(internal=internal_handlers),
+        handlers=TasksServiceHandlerFactories(tasks=internal_handlers),
         authenticate={SERVICE_IDENTITY: hooks.service_hook},
         deciders={CALLER_SERVICE_RIGHT: hooks.service_decider},
         on_unexpected_error=hooks.unexpected_errors,
@@ -192,7 +192,7 @@ def _bind_security_apis(api: NinjaAPI) -> None:
     bind_tasks_service_writes(
         api,
         prefix="",
-        handlers=TasksServiceWritesHandlerFactories(internal_writes=internal_writes_handlers),
+        handlers=TasksServiceWritesHandlerFactories(tasks=internal_writes_handlers),
         authenticate={SERVICE_IDENTITY: hooks.service_hook},
         deciders={CALLER_SERVICE_RIGHT: hooks.service_decider},
         idempotency_store=hooks.idempotency_store,

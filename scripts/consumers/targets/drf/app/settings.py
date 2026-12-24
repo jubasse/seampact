@@ -107,13 +107,13 @@ SEAMPACT = {
         "access": {"identity": _SUITE_TOKEN_AUTHENTICATION},
     },
     "tasksService": {
-        "handlers": {"internal": "handlers.internal_handlers"},
+        "handlers": {"tasks": "handlers.internal_handlers"},
         "authenticate": {SERVICE_IDENTITY: "hooks.service_hook"},
         "deciders": {name: "hooks.service_decider" for name in SERVICE_DECIDED},
         "on_unexpected_error": "hooks.unexpected_errors",
     },
     "tasksServiceWrites": {
-        "handlers": {"internal_writes": "handlers.internal_writes_handlers"},
+        "handlers": {"tasks": "handlers.internal_writes_handlers"},
         "authenticate": {SERVICE_IDENTITY: "hooks.service_hook"},
         "deciders": {name: "hooks.service_decider" for name in SERVICE_DECIDED},
         "idempotency_store": "hooks.idempotency_store",
