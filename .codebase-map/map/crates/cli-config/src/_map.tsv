@@ -443,13 +443,11 @@ sym	crates/cli-config/src/schema_problems.rs	schema_error_problems	function	pub(
 sym	crates/cli-config/src/schema_problems.rs	segment_from_end	function	private	3	`path.at(-n)` as a mapping key; a list position is no key.
 file	crates/cli-config/src/spring_compatibility.rs	The checks of an app's Spring Boot entries against the modules its build tool resolved: the runtime, Spring Boot and Spring Security.
 sym	crates/cli-config/src/spring_compatibility.rs	MATCHERS_MEMBER	constant	private		
-sym	crates/cli-config/src/spring_compatibility.rs	ReleaseNumbers	struct	private		The numbers of a release version.
 sym	crates/cli-config/src/spring_compatibility.rs	SPRING_SECURITY_OPTION	constant	private		
 sym	crates/cli-config/src/spring_compatibility.rs	check_spring_entries	function	pub(crate)		Checks the Spring Boot entries of `targets`; an app without one finds nothing, whatever `installed` holds.
 sym	crates/cli-config/src/spring_compatibility.rs	installed_not_given_warning	function	private	2	
 sym	crates/cli-config/src/spring_compatibility.rs	options_with_spring_security_default	function	pub		The options `each` generates with: a Spring Boot entry that leaves `springSecurity` out gets it off when `installed` holds no Spring Secu...
-sym	crates/cli-config/src/spring_compatibility.rs	release_numbers	function	private	3	The numbers of `<major>.<minor>.<patch>`; `None` for a prerelease or any other text.
-sym	crates/cli-config/src/spring_compatibility.rs	runtime_problem	function	private	2	The refusal of the installed runtime, `None` when it serves the code `target` generates: the same version does, and so does a later patch...
+sym	crates/cli-config/src/spring_compatibility.rs	runtime_problem	function	private	2	The refusal of the installed runtime, `None` when it serves the code `target` generates.
 sym	crates/cli-config/src/spring_compatibility.rs	spring_boot_support	function	pub(crate)		The framework the matrix records for a Spring Boot target; `None` for any other target.
 sym	crates/cli-config/src/spring_compatibility.rs	spring_boot_version	function	private	2	
 sym	crates/cli-config/src/spring_compatibility.rs	spring_security_problem	function	private	2	The refusal of `springSecurity` written on without the module its beans, or its matchers customizer, compile against.

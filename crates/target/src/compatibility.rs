@@ -404,17 +404,6 @@ impl CompatibilityMatrix {
     }
 }
 
-/// The tested majors of a target's framework.
-#[must_use]
-pub fn supported_majors_of(target: &TargetCompatibility) -> Vec<u32> {
-    target
-        .framework
-        .tested
-        .iter()
-        .map(|tested| tested.major)
-        .collect()
-}
-
 fn target_in<'matrix>(
     targets: &'matrix [TargetCompatibility],
     role: &'static str,

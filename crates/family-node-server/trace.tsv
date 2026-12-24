@@ -55,7 +55,7 @@ src/asked_requirements.rs#asked_requirements	packages/core/codegen-core/src/node
 src/handler_map_module.rs#largest_body_limit	packages/core/codegen-core/src/node-server/handler-map-module.ts#largestBodyLimit
 src/response_shape.rs#served_response_shape	packages/core/codegen-core/src/node-server/response-shape.ts#servedResponseShape
 src/server_runtime_check.rs#server_runtime_refusals	packages/core/codegen-core/src/node-server/server-runtime-check.ts#serverRuntimeRefusals
-src/server_runtime_check.rs#runtime_verdict	packages/core/codegen-core/src/node-server/server-runtime-check.ts#runtimeVerdict
+-	packages/core/codegen-core/src/node-server/server-runtime-check.ts#runtimeVerdict	merged: ../target/src/runtime_verdict.rs#runtime_verdict
 src/server_runtime_check.rs#install_line	packages/core/codegen-core/src/node-server/server-runtime-check.ts#installLine
 src/server_runtime_check.rs#runtime_missing	packages/core/codegen-core/src/node-server/server-runtime-check.ts#runtimeMissing
 src/server_runtime_check.rs#other_runtime_minor	packages/core/codegen-core/src/node-server/server-runtime-check.ts#otherRuntimeMinor

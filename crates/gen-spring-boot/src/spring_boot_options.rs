@@ -282,9 +282,8 @@ fn is_java_package_name(name: &str) -> bool {
 }
 
 fn read_spring_security(options: &JsonObject, refusals: &mut Vec<Refusal>) -> SpringSecurityMode {
-    // The 1.x build plugin reads the compile classpath when the key is absent and sets it on with
-    // Spring Security there; the command line has no classpath, so an absent key is on, as the
-    // recorded trees are.
+    // The run planning writes `false` for an absent key when the `--installed` versions hold no
+    // Spring Security. An absent key is otherwise on, as the recorded trees are.
     let Some(written) = options.get(SPRING_SECURITY_KEY) else {
         return SpringSecurityMode::On;
     };

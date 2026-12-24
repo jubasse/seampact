@@ -63,7 +63,6 @@ sym	crates/target/src/compatibility.rs	ValidatorPair	struct	pub		A framework, va
 sym	crates/target/src/compatibility.rs	check_php_floor	function	private	2	A PHP floor is `<major>.<minor>` of a tested major.
 sym	crates/target/src/compatibility.rs	check_styles	function	private	2	
 sym	crates/target/src/compatibility.rs	is_digits	function	private	2	
-sym	crates/target/src/compatibility.rs	supported_majors_of	function	pub		The tested majors of a target's framework.
 sym	crates/target/src/compatibility.rs	target_in	function	private	3	
 file	crates/target/src/descriptors.rs	What a provider's `describe` tells its consumers: the exports of each kind it writes.
 sym	crates/target/src/descriptors.rs	ClientDescriptor	struct	pub		What a client provider writes: its public exports, its error style and each operation's method.
@@ -279,6 +278,7 @@ sym	crates/target/src/lib.rs	refusal	module	private
 sym	crates/target/src/lib.rs	refusal_code	module	pub		
 sym	crates/target/src/lib.rs	registry	module	private		
 sym	crates/target/src/lib.rs	required_name	module	private		
+sym	crates/target/src/lib.rs	runtime_verdict	module	private		
 sym	crates/target/src/lib.rs	target_failure	module	private		
 sym	crates/target/src/lib.rs	unknown_value	module	private		
 file	crates/target/src/link_check.rs	The link check: every consumed kind has a link of an accepted style.
@@ -430,6 +430,12 @@ sym	crates/target/src/registry.rs	first_party	function	private
 sym	crates/target/src/registry.rs	lookup_problem	function	private	2	
 file	crates/target/src/required_name.rs	The lookup of a planned name that the layout must hold.
 sym	crates/target/src/required_name.rs	require_name	function	pub		The planned name of `key`; the layout holds every id of the IR it was planned from.
+file	crates/target/src/runtime_verdict.rs	Whether an installed runtime package serves the code of a generator: the generator's version does, and so does a later patch of the same ...
+sym	crates/target/src/runtime_verdict.rs	ReleaseVersion	struct	private		A release version's three numbers, as written.
+sym	crates/target/src/runtime_verdict.rs	RuntimeVerdict	enum	pub		What an installed runtime version means for a generator's version.
+sym	crates/target/src/runtime_verdict.rs	release_version	function	private		`^(\d+)\.(\d+)\.(\d+)$`
+sym	crates/target/src/runtime_verdict.rs	runtime_verdict	function	pub		Whether the runtime of `installed_version` serves the code of `generator_version`.
+sym	crates/target/src/runtime_verdict.rs	written_for_versions	function	pub		The runtime versions a refusal says the generator writes for: `<major>.<minor>.x` of a release, else the generator's version itself.
 file	crates/target/src/target_failure.rs	What a generator answers when it cannot write: a refusal or a bug.
 sym	crates/target/src/target_failure.rs	TargetFailure	enum	pub		Why a generator wrote nothing: a form it cannot write, or a state its own plan made impossible.
 sym	crates/target/src/target_failure.rs	TargetFailure.fmt	method	public	3	

@@ -367,16 +367,12 @@ sym	crates/family-node-server/src/route_table_source.rs	is_slot	function	pub		Wh
 sym	crates/family-node-server/src/route_table_source.rs	json_value	function	pub		An IR value such as a requirement's params, which is JSON, written as is; absent stays absent.
 sym	crates/family-node-server/src/route_table_source.rs	source_of	function	pub	2	The TypeScript text of `value`.
 file	crates/family-node-server/src/server_runtime_check.rs	The generate-time check of the runtime package: the runtime installed for the entry's output directory compared with the generator's full...
-sym	crates/family-node-server/src/server_runtime_check.rs	ReleaseVersion	struct	private		A release version's three numbers, as written.
 sym	crates/family-node-server/src/server_runtime_check.rs	RuntimeGenerator	struct	pub		The target package that generates, as its refusals name it.
-sym	crates/family-node-server/src/server_runtime_check.rs	RuntimeVerdict	enum	pub		What an installed runtime version means for a generator's version.
 sym	crates/family-node-server/src/server_runtime_check.rs	SERVER_RUNTIME_PACKAGE	constant	pub		The package the generated code of every Node server target imports its runtime from.
 sym	crates/family-node-server/src/server_runtime_check.rs	install_line	function	private		
 sym	crates/family-node-server/src/server_runtime_check.rs	older_runtime_patch	function	private	2	
 sym	crates/family-node-server/src/server_runtime_check.rs	other_runtime_minor	function	private	2	
-sym	crates/family-node-server/src/server_runtime_check.rs	release_version	function	private		`^(\d+)\.(\d+)\.(\d+)$`
 sym	crates/family-node-server/src/server_runtime_check.rs	runtime_missing	function	private	2	
-sym	crates/family-node-server/src/server_runtime_check.rs	runtime_verdict	function	pub	2	Whether the runtime of `installed_version` serves the code of `generator_version`.
 sym	crates/family-node-server/src/server_runtime_check.rs	server_runtime_refusals	function	pub		The refusals of the runtime installed for the entry; none when it serves the generator's code.
 file	crates/family-node-server/src/server_types.rs	The framework-neutral types of a Node server boundary, typed from the types link: the handler interface of each resource (ADR 0007 `handl...
 sym	crates/family-node-server/src/server_types.rs	EMPTY_ACCESS_TYPE	constant	private		

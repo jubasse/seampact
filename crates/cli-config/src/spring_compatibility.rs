@@ -4,6 +4,7 @@
 use seampact_json::{JsonObject, JsonValue, object_of, stringify_json};
 use seampact_target::{
     CodeLanguage, CompatibilityKey, CompatibilityMatrix, FrameworkSupport, Generator,
+    RuntimeVerdict, runtime_verdict, written_for_versions,
 };
 
 use crate::check_level::MatrixCheckLevel;
@@ -233,8 +234,7 @@ fn spring_security_problem(
     None
 }
 
-/// The refusal of the installed runtime, `None` when it serves the code `target` generates: the
-/// same version does, and so does a later patch of the same `major.minor`.
+/// The refusal of the installed runtime, `None` when it serves the code `target` generates.
 fn runtime_problem(
     installed: &InstalledModules,
     target: &dyn Generator,
@@ -255,31 +255,14 @@ fn runtime_problem(
         ));
     };
 
-    if version == generator_version {
-        return None;
-    }
-
-    let generator_release = release_numbers(generator_version);
-    let same_minor_patches = release_numbers(version)
-        .zip(generator_release)
-        .filter(|(runtime, generator)| runtime.major_minor == generator.major_minor)
-        .map(|(runtime, generator)| (runtime.patch, generator.patch));
-
-    let (message, fix) = match same_minor_patches {
-        Some((runtime_patch, generator_patch)) if runtime_patch >= generator_patch => return None,
-        Some(_) => (
+    let (message, fix) = match runtime_verdict(version, generator_version) {
+        RuntimeVerdict::Serves => return None,
+        RuntimeVerdict::OlderPatch => (
             format!("`{runtime} {version}` is older than the generator, {generator}."),
             format!("Install the runtime at `{generator_version}` or a later patch: {install}."),
         ),
-        None => {
-            let written_for = generator_release.map_or_else(
-                || generator_version.to_owned(),
-                |release| {
-                    let (major, minor) = release.major_minor;
-
-                    format!("{major}.{minor}.x")
-                },
-            );
+        RuntimeVerdict::OtherMinor => {
+            let written_for = written_for_versions(generator_version);
 
             (
                 format!(
@@ -298,32 +281,4 @@ fn runtime_problem(
         &fix,
         location,
     ))
-}
-
-/// The numbers of a release version.
-#[derive(Clone, Copy)]
-struct ReleaseNumbers {
-    major_minor: (u64, u64),
-    patch: u64,
-}
-
-/// The numbers of `<major>.<minor>.<patch>`; `None` for a prerelease or any other text.
-fn release_numbers(version: &str) -> Option<ReleaseNumbers> {
-    let numbers: Vec<u64> = version
-        .split('.')
-        .map(|part| {
-            part.chars()
-                .all(|character| character.is_ascii_digit())
-                .then(|| part.parse().ok())
-                .flatten()
-        })
-        .collect::<Option<_>>()?;
-    let [major, minor, patch] = numbers.as_slice() else {
-        return None;
-    };
-
-    Some(ReleaseNumbers {
-        major_minor: (*major, *minor),
-        patch: *patch,
-    })
 }

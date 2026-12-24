@@ -3,8 +3,7 @@
 
 use crate::refusal_code;
 use crate::server_runtime_check::{
-    RuntimeGenerator, RuntimeVerdict, SERVER_RUNTIME_PACKAGE, runtime_verdict,
-    server_runtime_refusals,
+    RuntimeGenerator, SERVER_RUNTIME_PACKAGE, server_runtime_refusals,
 };
 use seampact_json::JsonValue;
 use seampact_target::{InstalledRuntimes, TargetFailure};
@@ -87,40 +86,6 @@ fn passes_the_generators_version_and_a_later_patch() -> TestResult {
     }
 
     Ok(())
-}
-
-#[test]
-fn a_version_that_is_no_release_is_of_another_minor() {
-    assert_eq!(
-        runtime_verdict("1.4.2-beta.1", "1.4.2"),
-        RuntimeVerdict::OtherMinor
-    );
-    assert_eq!(runtime_verdict("1.4", "1.4.2"), RuntimeVerdict::OtherMinor);
-    assert_eq!(
-        runtime_verdict("1.4.2", "1.4.2.0"),
-        RuntimeVerdict::OtherMinor
-    );
-    assert_eq!(
-        runtime_verdict("1.04.2", "1.4.2"),
-        RuntimeVerdict::OtherMinor
-    );
-    assert_eq!(
-        runtime_verdict("1.4.2-beta.1", "1.4.2-beta.1"),
-        RuntimeVerdict::Serves
-    );
-}
-
-#[test]
-fn compares_patches_as_numbers() {
-    assert_eq!(runtime_verdict("1.4.10", "1.4.9"), RuntimeVerdict::Serves);
-    assert_eq!(
-        runtime_verdict("1.4.9", "1.4.10"),
-        RuntimeVerdict::OlderPatch
-    );
-    assert_eq!(
-        runtime_verdict("1.4.99999999999999999999", "1.4.99999999999999999998"),
-        RuntimeVerdict::Serves
-    );
 }
 
 #[test]

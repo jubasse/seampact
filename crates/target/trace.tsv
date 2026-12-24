@@ -48,7 +48,7 @@ src/compatibility.rs#check_php_floor	packages/core/spec/src/compatibility/index.
 -	packages/core/spec/src/compatibility/index.ts#pythonFrameworkOf	skip: serde reads the unit into PythonVersionUnit
 src/compatibility.rs#client_target	packages/core/spec/src/compatibility/index.ts#clientTargetCompatibility
 src/compatibility.rs#server_target	packages/core/spec/src/compatibility/index.ts#serverTargetCompatibility
-src/compatibility.rs#supported_majors_of	packages/core/spec/src/compatibility/index.ts#supportedMajorsOf
+-	packages/core/spec/src/compatibility/index.ts#supportedMajorsOf	skip: no caller in the Rust core; the matrix checks read the tested majors themselves
 src/compatibility.rs#first_party_packages_of_style	packages/core/spec/src/compatibility/index.ts#firstPartyPackagesOfStyle
 src/compatibility.rs#offered_validator_pairs	packages/core/spec/src/compatibility/index.ts#offeredValidatorPairs
 src/compatibility.rs#validator_packages_of	packages/core/spec/src/compatibility/index.ts#validatorPackagesOf
