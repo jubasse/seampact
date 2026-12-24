@@ -2786,6 +2786,7 @@ version = "2.0.0-alpha.1"
 dependencies = [
  "camino",
  "seampact-js",
+ "serde_json",
  "tempfile",
  "thiserror",
  "unicode-normalization",
