@@ -1,5 +1,5 @@
 dir	scripts/consumers/targets/laravel/suite		
-file	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	Runs `seampact test server` (the binary `SEAMPACT_BIN` names) with the `default`, `hand-written`, `pack:laravel` and `boot` profiles agai...
+file	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	Runs `seampact test server` (the binary `SEAMPACT_BIN` names) with the `default`, `hand-written`, `pack:laravel`, `pack:jsonapi` and `boo...
 sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	ABOVE_BATCH_LIMIT_BYTES	constant	private		
 sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	BOOT_ROUTES_CACHE	constant	private		
 sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	GATE_DENIED_TOKEN	constant	private	2	The token the user hook double answers with Laravel's AuthorizationException (UserHook::GATE_DENIED_TOKEN).
@@ -15,14 +15,18 @@ sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	bootAppDirectory
 sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	consumerSuite	constant	private		
 sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	createTaskThrough	function	private		
 sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	credentials	constant	private		
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	jsonApiApp	constant	private		
 sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	packApp	constant	private		
 sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	problemCode	function	private		
 sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	readCredentials	function	private	2	The user token of the credentials file the consumer's app reads.
 sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	reportDirectory	constant	private		
-sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	requiredPath	function	private	7	Absolute, since the command and its apps run in the app directories.
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	requiredPath	function	private	8	Absolute, since the command and its apps run in the app directories.
 sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	signedIn	function	private		
 file	scripts/consumers/targets/laravel/suite/laravel-app.ts	Serves the assembled Laravel consumer for the http suite.
 sym	scripts/consumers/targets/laravel/suite/laravel-app.ts	startLaravelApp	function	export		
 file	scripts/consumers/targets/laravel/suite/suite-refusals.ts	The cases the Laravel consumer does not run, by case id, with the reason: the paging cases its target refuses or fails by a known bug; it...
+sym	scripts/consumers/targets/laravel/suite/suite-refusals.ts	LARAVEL_JSONAPI_SUITE_REFUSALS	constant	export		What the pack-jsonapi app does not run: the default app's refusals, and the 404s it writes in the wrong format.
 sym	scripts/consumers/targets/laravel/suite/suite-refusals.ts	LARAVEL_SUITE_REFUSALS	constant	export		
+sym	scripts/consumers/targets/laravel/suite/suite-refusals.ts	UNSERVED_PATH_CASES	constant	private		
+sym	scripts/consumers/targets/laravel/suite/suite-refusals.ts	UNSERVED_PATH_FORMAT_REASON	constant	private		The PHP runtime answers a request no operation serves in the first of the api's formats by name, not in its `conventions.format`.
 file	scripts/consumers/targets/laravel/suite/vitest.config.ts	Runs the http suite against the assembled Laravel consumer; never part of the repository's own test run.

@@ -70,6 +70,10 @@ sym	scripts/consumers/targets/laravel/app/Http/Controllers/SuiteControlControlle
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/SuiteControlController.php	SuiteControlController.hookCalls	method	public		
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/SuiteControlController.php	SuiteControlController.loadScript	method	public		
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/SuiteControlController.php	SuiteControlController.logLines	method	public		
+file	scripts/consumers/targets/laravel/app/Http/Controllers/TaskBodies.php	
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/TaskBodies.php	TaskBodies	class	public		What a task reply carries for one task: the generated record itself; the pack-jsonapi variant replaces this file.
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/TaskBodies.php	TaskBodies.__construct	method	private		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/TaskBodies.php	TaskBodies.of	method	public		
 file	scripts/consumers/targets/laravel/app/Http/Controllers/TasksController.php	
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/TasksController.php	TasksController	class	public		The tasks endpoints; `getTask` also checks the route helpers against the router.
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/TasksController.php	TasksController.archiveTask	method	public		

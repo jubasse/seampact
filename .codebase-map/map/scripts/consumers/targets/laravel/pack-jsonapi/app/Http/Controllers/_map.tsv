@@ -1,0 +1,13 @@
+dir	scripts/consumers/targets/laravel/pack-jsonapi/app/Http/Controllers		
+file	scripts/consumers/targets/laravel/pack-jsonapi/app/Http/Controllers/PagedLists.php	
+sym	scripts/consumers/targets/laravel/pack-jsonapi/app/Http/Controllers/PagedLists.php	PagedLists	class	public		The paged lists of the pack-jsonapi contract, paged by number: each page gives the total its links and `meta` read, and the tasks are JSO...
+sym	scripts/consumers/targets/laravel/pack-jsonapi/app/Http/Controllers/PagedLists.php	PagedLists.__construct	method	private		
+sym	scripts/consumers/targets/laravel/pack-jsonapi/app/Http/Controllers/PagedLists.php	PagedLists.listChannels	method	public		
+sym	scripts/consumers/targets/laravel/pack-jsonapi/app/Http/Controllers/PagedLists.php	PagedLists.listNotes	method	public		
+sym	scripts/consumers/targets/laravel/pack-jsonapi/app/Http/Controllers/PagedLists.php	PagedLists.listTasks	method	public		
+sym	scripts/consumers/targets/laravel/pack-jsonapi/app/Http/Controllers/PagedLists.php	PagedLists.sampleTasksPage	method	private	2	The sample page: the one new task out of the sample total, or the tasks in the states the client filters on.
+sym	scripts/consumers/targets/laravel/pack-jsonapi/app/Http/Controllers/PagedLists.php	PagedLists.tasksPage	method	private	3	
+file	scripts/consumers/targets/laravel/pack-jsonapi/app/Http/Controllers/TaskBodies.php	
+sym	scripts/consumers/targets/laravel/pack-jsonapi/app/Http/Controllers/TaskBodies.php	TaskBodies	class	public		What a task reply carries for one task: a JSON:API resource over its Eloquent model.
+sym	scripts/consumers/targets/laravel/pack-jsonapi/app/Http/Controllers/TaskBodies.php	TaskBodies.__construct	method	private		
+sym	scripts/consumers/targets/laravel/pack-jsonapi/app/Http/Controllers/TaskBodies.php	TaskBodies.of	method	public		

@@ -52,9 +52,9 @@ final class TasksController implements TasksEndpoints
         return ScriptedAnswers::answer(
             'getTask',
             200,
-            static fn (array $body): GetTaskResult => new GetTaskResponse200(SampleData::taskOf($body)),
+            static fn (array $body): GetTaskResult => new GetTaskResponse200(TaskBodies::of(SampleData::taskOf($body))),
             ['api.not_found' => static fn (): GetTaskResult => GetTaskErrors::apiNotFound()],
-        ) ?? new GetTaskResponse200(SampleData::task(self::checkedTaskPath($request)->taskId));
+        ) ?? new GetTaskResponse200(TaskBodies::of(SampleData::task(self::checkedTaskPath($request)->taskId)));
     }
 
     // The route helpers build the path this request came on, as `route()` builds it from the route name.

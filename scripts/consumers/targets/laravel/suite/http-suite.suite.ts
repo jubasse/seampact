@@ -1,8 +1,9 @@
-// Runs `seampact test server` (the binary `SEAMPACT_BIN` names) with the `default`, `hand-written`, `pack:laravel` and
-// `boot` profiles against the assembled Laravel consumer (ADR 0015 "Suite profiles") served by PHP's built-in server,
+// Runs `seampact test server` (the binary `SEAMPACT_BIN` names) with the `default`, `hand-written`, `pack:laravel`,
+// `pack:jsonapi` and `boot` profiles against the assembled Laravel consumer (ADR 0015 "Suite profiles") served by PHP's built-in server,
 // one report per profile. The app directories and the report directory come from the environment:
 // SEAMPACT_LARAVEL_APP, SEAMPACT_LARAVEL_ALLOW_LISTED_APP, SEAMPACT_LARAVEL_ROUTE_CHECK_OFF_APP,
-// SEAMPACT_LARAVEL_HOOK_CHECK_OFF_APP, SEAMPACT_LARAVEL_PACK_APP and SEAMPACT_LARAVEL_REPORTS.
+// SEAMPACT_LARAVEL_HOOK_CHECK_OFF_APP, SEAMPACT_LARAVEL_PACK_APP, SEAMPACT_LARAVEL_JSONAPI_APP and
+// SEAMPACT_LARAVEL_REPORTS.
 import { mkdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
@@ -11,7 +12,7 @@ import { goldenPackSuite } from "../../../golden-pack-profile.ts";
 import { describeSuiteOnApp } from "../../../served-app-suite.ts";
 import { describeServerSuite } from "../../../template/test/server-suite.mts";
 import { type RunningApp, startLaravelApp } from "./laravel-app.ts";
-import { LARAVEL_SUITE_REFUSALS } from "./suite-refusals.ts";
+import { LARAVEL_JSONAPI_SUITE_REFUSALS, LARAVEL_SUITE_REFUSALS } from "./suite-refusals.ts";
 
 const TARGET = "laravel";
 const SUITE_TIMEOUT_MS = 600_000;
@@ -25,6 +26,7 @@ const bootAppDirectoryOf: Readonly<Record<ConsumerBootApp, string>> = {
   "hook-check-off": requiredPath("SEAMPACT_LARAVEL_HOOK_CHECK_OFF_APP"),
 };
 const packApp = requiredPath("SEAMPACT_LARAVEL_PACK_APP");
+const jsonApiApp = requiredPath("SEAMPACT_LARAVEL_JSONAPI_APP");
 const reportDirectory = requiredPath("SEAMPACT_LARAVEL_REPORTS");
 const credentials = readCredentials();
 
@@ -335,6 +337,21 @@ await describeSuiteOnApp(
 await describeSuiteOnApp(
   () => startLaravelApp(packApp),
   (baseUrl) => ({ ...consumerSuite, directory: packApp, ...goldenPackSuite("laravel", baseUrl) }),
+);
+
+// The pack-jsonapi app serves the reference contract with `@seampact/pack-jsonapi` applied, the contract of
+// `../pack-jsonapi/contract`; its profile reads the default cases through the pack's format and paging style, then runs
+// the pack's own cases.
+await describeSuiteOnApp(
+  () => startLaravelApp(jsonApiApp),
+  (baseUrl) => ({
+    ...consumerSuite,
+    directory: jsonApiApp,
+    profiles: ["pack:jsonapi"],
+    server: { baseUrl, apis: ["tasks", "tasksService"] },
+    expectations: { refusals: LARAVEL_JSONAPI_SUITE_REFUSALS },
+    contractDirectory: join(import.meta.dirname, "../pack-jsonapi/contract"),
+  }),
 );
 
 // A boot is `route:cache`, which boots a fresh app and runs the boot check as an HTTP boot without a route cache

@@ -1,0 +1,4 @@
+dir	scripts/consumers/targets/laravel/pack-jsonapi/app/Models		
+file	scripts/consumers/targets/laravel/pack-jsonapi/app/Models/TaskModel.php	
+sym	scripts/consumers/targets/laravel/pack-jsonapi/app/Models/TaskModel.php	TaskModel	class	public		A task as an Eloquent model, never saved: the consumer has no database.
+sym	scripts/consumers/targets/laravel/pack-jsonapi/app/Models/TaskModel.php	TaskModel.ofRecord	method	public		
