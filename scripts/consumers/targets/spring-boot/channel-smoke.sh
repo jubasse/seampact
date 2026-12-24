@@ -1,10 +1,11 @@
 #!/bin/sh
 # The JVM legs of the channel smoke tests (ADR 0011 "Channel smoke tests"): with the channels `scripts/dist-smoke/cli.ts
 # serve` started and its JSON line in <served>, `channel-smoke.sh <served> <gradle|maven> <work> <repository jvm/>`
-# assembles the consumer for each of the release and git channels, generates and checks it from the served bundle,
-# and expects the tampered copy served by the same channel to be refused as `bundle.file-hash`. The plugin's bundle
-# cache is emptied before each run: it is keyed by integrity, which the tampered copy shares. The Maven leg takes
-# the plugin from Maven local.
+# assembles the consumer for each of the release and git channels, generates and checks it from the served bundle with
+# the binary `SEAMPACT_BIN` names, and expects the tampered copy served by the same channel to be refused as
+# `bundle.file-hash`. The binary's bundle cache, in <work>, is emptied before each run: it is keyed by integrity, which
+# the tampered copy shares. The Gradle leg builds the JVM modules at the binary's version; the Maven leg takes the
+# plugin and the runtime from Maven local.
 set -eu
 
 served="$1"
@@ -12,6 +13,9 @@ build_tool="$2"
 work="$3"
 seampact_jvm="$4"
 here=$(cd "$(dirname "$0")" && pwd)
+binary="${SEAMPACT_BIN:?channel-smoke.sh: set SEAMPACT_BIN to the absolute path of the seampact binary.}"
+binary_sha256=$(sha256sum "$binary" | cut -d' ' -f1)
+binary_version=$("$binary" --version)
 
 integrity=$(jq -r .integrity "$served")
 tampered_file=$(jq -r .tamperedFile "$served")
@@ -26,13 +30,10 @@ git_directory=$(jq -r .git.directory "$served")
 java_version=$(java -XshowSettings:properties -version 2>&1 | sed -n 's/^ *java.specification.version = //p')
 
 mkdir -p "$work"
-sh "$here/trust-store.sh" "$(jq -r .release.caFile "$served")" "$work/truststore.p12"
-export JAVA_TOOL_OPTIONS="-Djavax.net.ssl.trustStore=$work/truststore.p12 -Djavax.net.ssl.trustStorePassword=changeit"
-
-# A bundle source is read with no compiler, so the pinned binary is a placeholder the run never installs.
-placeholder_binary="$work/no-compiler"
-printf 'A bundle source needs no compiler.\n' > "$placeholder_binary"
-placeholder_sha256=$(sha256sum "$placeholder_binary" | cut -d' ' -f1)
+# The binary fetches the release channel, trusting the certificate of the loopback server.
+SSL_CERT_FILE=$(jq -r .release.caFile "$served")
+export SSL_CERT_FILE
+export SEAMPACT_CACHE_DIR="$work/bundle-cache"
 
 release_source() {
   printf '  contract:\\n    release: { url: "%s" }\\n    integrity: %s' "$1" "$integrity"
@@ -45,14 +46,14 @@ git_source() {
 # Generates and checks the app in <app>, writing the output to <app>/run.log.
 generate_and_check() {
   app="$1"
+  rm -rf "$SEAMPACT_CACHE_DIR"
+
   if [ "$build_tool" = "maven" ]; then
-    rm -rf "$HOME/.m2/seampact/bundles"
-    (cd "$app" && ./mvnw -B generate-sources io.github.jubasse:seampact-maven-plugin:check -Djava.version="$java_version" -DseampactBinary="$placeholder_binary" \
-      -DseampactBinarySha256="$placeholder_sha256") > "$app/run.log" 2>&1
+    (cd "$app" && ./mvnw -B generate-sources io.github.jubasse:seampact-maven-plugin:check -Djava.version="$java_version" -DseampactBinary="$binary" \
+      -DseampactBinarySha256="$binary_sha256") > "$app/run.log" 2>&1
   else
-    rm -rf "${GRADLE_USER_HOME:-$HOME/.gradle}/caches/seampact/bundles"
     (cd "$app" && ./gradlew seampactGenerate seampactCheck -PjavaVersion="$java_version" -PseampactJvm="$seampact_jvm" \
-      -PseampactBinary="$placeholder_binary") > "$app/run.log" 2>&1
+      -PseampactBinary="$binary" -Pversion="$binary_version") > "$app/run.log" 2>&1
   fi
 }
 
