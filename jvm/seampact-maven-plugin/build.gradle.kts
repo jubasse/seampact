@@ -28,11 +28,6 @@ val testMavenSha256: String = mavenDistributionSha256[testMaven]
 
 val repositoryRoot = rootProject.projectDir.parentFile
 
-// The Gradle plugin's classpath, for the test that generates the same app with both plugins.
-val gradlePluginClasspath: Configuration = configurations.create("gradlePluginClasspath") {
-    isCanBeConsumed = false
-}
-
 dependencies {
     implementation(project(":seampact-runner"))
     implementation(libs.kotlinx.serialization.json)
@@ -43,13 +38,10 @@ dependencies {
     compileOnly(libs.maven.plugin.annotations)
     compileOnly(libs.javax.inject)
 
-    gradlePluginClasspath(project(":seampact-gradle-plugin"))
-
     testImplementation(libs.maven.core)
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)
     testImplementation(kotlin("test"))
-    testImplementation(gradleTestKit())
     testImplementation(testFixtures(project(":seampact-runner")))
     testRuntimeOnly(libs.junit.platform.launcher)
 }
@@ -79,16 +71,11 @@ tasks.test {
     systemProperty("seampact.repositoryRoot", repositoryRoot.absolutePath)
     systemProperty("seampact.testRepository", rootProject.layout.buildDirectory.dir("test-repository").get().asFile.absolutePath)
     systemProperty("seampact.testWorkDirectory", layout.buildDirectory.dir("maven-test").get().asFile.absolutePath)
-    systemProperty("seampact.testKitDirectory", layout.buildDirectory.dir("testkit").get().asFile.absolutePath)
     systemProperty("seampact.pluginVersion", project.version.toString())
     systemProperty("seampact.springBootVersion", libs.versions.spring.boot.get())
     systemProperty("seampact.testMaven", testMaven)
     systemProperty("seampact.testMavenSha256", testMavenSha256)
     inputs.property("testMaven", testMaven)
-    // A local copy: the provider must not capture the script, which the configuration cache cannot store.
-    val gradlePluginFiles: FileCollection = gradlePluginClasspath
-    inputs.files(gradlePluginFiles)
-    jvmArgumentProviders.add(CommandLineArgumentProvider { listOf("-Dseampact.gradlePluginClasspath=${gradlePluginFiles.asPath}") })
     inputs.file(repositoryRoot.resolve("packages/core/spec/schemas/config/app.schema.json"))
     inputs.dir(repositoryRoot.resolve("fixtures/golden/reference"))
     inputs.dir(repositoryRoot.resolve("fixtures/reference"))

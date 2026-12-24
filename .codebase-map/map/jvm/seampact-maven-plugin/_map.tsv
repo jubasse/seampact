@@ -7,9 +7,7 @@ sym	jvm/seampact-maven-plugin/build.gradle.kts	<lambda>	method	public	-
 sym	jvm/seampact-maven-plugin/build.gradle.kts	<lambda>	method	public	-	
 sym	jvm/seampact-maven-plugin/build.gradle.kts	<lambda>	method	public	-	
 sym	jvm/seampact-maven-plugin/build.gradle.kts	<lambda>	method	public	-	
-sym	jvm/seampact-maven-plugin/build.gradle.kts	<lambda>	method	public	-	The Gradle plugin's classpath, for the test that generates the same app with both plugins.
 sym	jvm/seampact-maven-plugin/build.gradle.kts	<lambda>	method	public	-	The mojos are Kotlin: the descriptor is read from the Kotlin classes too, not only the Java ones.
-sym	jvm/seampact-maven-plugin/build.gradle.kts	gradlePluginClasspath	constant	public		The Gradle plugin's classpath, for the test that generates the same app with both plugins.
 sym	jvm/seampact-maven-plugin/build.gradle.kts	mavenDistributionSha256	constant	public		The SHA-256 of each Maven distribution the tests run, which `mvnw` checks before it unpacks it.
 sym	jvm/seampact-maven-plugin/build.gradle.kts	publishedModules	constant	public		The modules a test's Maven build resolves, published to the root build's file repository.
 sym	jvm/seampact-maven-plugin/build.gradle.kts	repositoryRoot	constant	public		
