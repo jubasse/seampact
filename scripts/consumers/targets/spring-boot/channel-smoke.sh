@@ -4,8 +4,8 @@
 # assembles the consumer for each of the release and git channels, generates and checks it from the served bundle with
 # the binary `SEAMPACT_BIN` names, and expects the tampered copy served by the same channel to be refused as
 # `bundle.file-hash`. The binary's bundle cache, in <work>, is emptied before each run: it is keyed by integrity, which
-# the tampered copy shares. The Gradle leg builds the JVM modules at the binary's version; the Maven leg takes the
-# plugin and the runtime from Maven local.
+# the tampered copy shares. The plugin and the runtime are at the binary's version: the Gradle leg builds them from
+# <repository jvm/>, the Maven leg takes them from Maven local.
 set -eu
 
 served="$1"
@@ -50,7 +50,7 @@ generate_and_check() {
 
   if [ "$build_tool" = "maven" ]; then
     (cd "$app" && ./mvnw -B generate-sources io.github.jubasse:seampact-maven-plugin:check -Djava.version="$java_version" -DseampactBinary="$binary" \
-      -DseampactBinarySha256="$binary_sha256") > "$app/run.log" 2>&1
+      -DseampactBinarySha256="$binary_sha256" -Dseampact.version="$binary_version") > "$app/run.log" 2>&1
   else
     (cd "$app" && ./gradlew seampactGenerate seampactCheck -PjavaVersion="$java_version" -PseampactJvm="$seampact_jvm" \
       -PseampactBinary="$binary" -Pversion="$binary_version") > "$app/run.log" 2>&1
