@@ -2,7 +2,7 @@ dir	jvm/seampact-runner		The seampact run both JVM build plugins share: app conf
 sub	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner	
 sub	jvm/seampact-runner/src/pins/kotlin/io/github/jubasse/seampact/runner/pins	
 file	jvm/seampact-runner/README.md	The seampact run both JVM build plugins share: app config, IR, generation and checks.
-file	jvm/seampact-runner/build.gradle.kts	seampact-runner (ADR 0010, ADR 0011): the run both JVM build plugins share.
+file	jvm/seampact-runner/build.gradle.kts	seampact-runner (ADR 0010, ADR 0011): what both JVM build plugins share.
 sym	jvm/seampact-runner/build.gradle.kts	<lambda>	method	public	-	
 sym	jvm/seampact-runner/build.gradle.kts	<lambda>	method	public	-	
 sym	jvm/seampact-runner/build.gradle.kts	<lambda>	method	public	-	

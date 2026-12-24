@@ -1,6 +1,6 @@
-// seampact-runner (ADR 0010, ADR 0011): the run both JVM build plugins share. It reads the app config, gets each
-// api's IR from a pinned bundle or the pinned compiler binary, plans and writes the spring-boot entries, and checks
-// the generated files; each plugin adds only its build tool's inputs, resolution and wording.
+// seampact-runner (ADR 0010, ADR 0011): what both JVM build plugins share. It launches the pinned seampact binary,
+// reads the app's layout from it and unpacks the Maven bundles it is handed. The Maven plugin still runs the Kotlin
+// generation here: it reads the app config, gets each api's IR, writes the spring-boot entries and checks them.
 
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 

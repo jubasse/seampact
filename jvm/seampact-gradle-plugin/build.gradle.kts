@@ -1,6 +1,6 @@
-// seampact-gradle-plugin (ADR 0010, ADR 0011): the Gradle plugin `io.github.jubasse.seampact`. It reads the app config
-// from `seampact.config.yaml` or the `seampact { }` DSL, gets each api's IR from a pinned bundle or the pinned
-// compiler binary, and generates the spring-boot target into the main Java sources.
+// seampact-gradle-plugin (ADR 0010, ADR 0011): the Gradle plugin `io.github.jubasse.seampact`. It runs the pinned
+// seampact binary on `seampact.config.yaml` or the `seampact { }` DSL, declares what `seampact layout` names as the
+// tasks' inputs and outputs, and adds the spring-boot roots to the main Java sources.
 
 import io.github.jubasse.seampact.conventions.PublishedModulePlugin
 import org.gradle.api.tasks.PathSensitivity
@@ -86,8 +86,6 @@ tasks.test {
     inputs.files(sampleAppFiles)
     jvmArgumentProviders.add(CommandLineArgumentProvider { listOf("-Dseampact.sampleAppClasspath=${sampleAppFiles.asPath}") })
     inputs.file(repositoryRoot.resolve("packages/core/spec/schemas/config/app.schema.json"))
-    inputs.dir(repositoryRoot.resolve("fixtures/golden/reference"))
-    inputs.dir(repositoryRoot.resolve("fixtures/reference"))
     PublishedModulePlugin.declareTestRepositoryInputs(this, publishedModules)
     // The bundle a test publishes to its own repository.
     inputs.file(repositoryRoot.resolve("packages/core/spec/vectors/bundle/vectors.json"))
