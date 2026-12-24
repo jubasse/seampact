@@ -413,7 +413,7 @@ doc	docs/adr/0032-go-targets.md	##	Options
 doc	docs/adr/0032-go-targets.md	##	Decisions		generate
 doc	docs/adr/0032-go-targets.md	###	Placement		
 doc	docs/adr/0032-go-targets.md	###	The generated tree		
-doc	docs/adr/0032-go-targets.md	###	Handlers and types		
+doc	docs/adr/0032-go-targets.md	###	Handlers and types		generate
 doc	docs/adr/0032-go-targets.md	###	Errors		
 doc	docs/adr/0032-go-targets.md	###	Hooks		
 doc	docs/adr/0032-go-targets.md	###	The check order		

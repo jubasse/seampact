@@ -128,7 +128,7 @@ func (r CreateTaskResponse201) createTaskResult() seampact.Reply {
 
 - The principal and the scopes are fields, not context values: the compiler checks them. The principal is a pointer on an optional-auth route (the interface itself when it has `variants`), nil for an anonymous caller.
 - The result is a sealed interface even with one success, so adding a status renames nothing (ADR 0007). Its unexported method returns the reply, so a pointer works; a nil pointer is a nil result. A nil result without an error is a 500.
-- A record the app's loader gives ([ADR 0012](0012-access-hooks/01-one-neutral-typed-hook-per.md)) is a field `Record any` of the input, only on an operation whose loader gives one, read through the same kind of helper as a scope's value ("Hooks").
+- Record loaders ([ADR 0012](0012-access-hooks/01-one-neutral-typed-hook-per.md)) wait, as on the other servers: a handler loads its own record. `generate` cannot see what an app registers at run time, so a later release adds them through an entry key that names the resource types; an app without that key sees no change in its generated code.
 - `ctx` is the request's context on both frameworks, never the gin context.
 
 `schemas/schemas.go`:
@@ -325,7 +325,7 @@ The printer emits gofmt's output and only the imports a file uses. CI runs `gofm
 
 ### Refused by name
 
-`generate` refuses everything ADR 0016 "Refused by name or waiting" lists that applies outside NestJS, except record loaders ("Handlers and types"), and:
+`generate` refuses everything ADR 0016 "Refused by name or waiting" lists that applies outside NestJS, and:
 
 | Target | What | Code | Fix |
 |---|---|---|---|
