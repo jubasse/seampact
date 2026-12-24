@@ -18,7 +18,7 @@ use App\Generated\Tasks\Laravel\UnexpectedErrorListener;
 use App\Generated\Tasks\Laravel\UserAuthenticateHook;
 use App\Generated\Tasks\PreferencesEndpoints;
 use App\Generated\Tasks\TasksEndpoints;
-use App\Generated\TasksService\InternalEndpoints;
+use App\Generated\TasksService\TasksEndpoints as ServiceTasksEndpoints;
 use App\Generated\TasksService\Laravel\ServiceAuthenticateHook;
 use App\Generated\TasksService\Laravel\TasksServiceSeampactServiceProvider;
 use App\Generated\TasksService\Laravel\UnexpectedErrorListener as ServiceUnexpectedErrorListener;
@@ -37,7 +37,7 @@ use App\Generated\TasksResponses\Laravel\UserAuthenticateHook as ResponsesUserAu
 use App\Generated\TasksResponses\MemosEndpoints as ResponsesMemosEndpoints;
 use App\Generated\TasksResponses\NotesEndpoints as ResponsesNotesEndpoints;
 use App\Generated\TasksResponses\ResponsesEndpoints;
-use App\Generated\TasksServiceWrites\InternalWritesEndpoints;
+use App\Generated\TasksServiceWrites\TasksEndpoints as ServiceWritesTasksEndpoints;
 use App\Generated\TasksServiceWrites\Laravel\ServiceAuthenticateHook as WritesServiceAuthenticateHook;
 use App\Generated\TasksServiceWrites\Laravel\TasksServiceWritesSeampactServiceProvider;
 use App\Generated\TasksServiceWrites\Laravel\UnexpectedErrorListener as ServiceWritesUnexpectedErrorListener;
@@ -126,12 +126,12 @@ final class SuiteServiceProvider extends ServiceProvider
         $this->app->bind(UnexpectedErrorListener::class, TasksUnexpectedErrors::class);
         $this->app->bind(TasksSeampactServiceProvider::IDEMPOTENCY_STORE_KEY, FileIdempotencyStore::class);
 
-        $this->app->bind(InternalEndpoints::class, InternalController::class);
+        $this->app->bind(ServiceTasksEndpoints::class, InternalController::class);
         $this->app->bind(ServiceAuthenticateHook::class, ServiceHook::class);
         $this->app->tag([ServiceDecider::class], TasksServiceSeampactServiceProvider::DECIDERS_TAG);
         $this->app->bind(ServiceUnexpectedErrorListener::class, TasksUnexpectedErrors::class);
 
-        $this->app->bind(InternalWritesEndpoints::class, InternalWritesController::class);
+        $this->app->bind(ServiceWritesTasksEndpoints::class, InternalWritesController::class);
         $this->app->bind(WritesServiceAuthenticateHook::class, ServiceHook::class);
         $this->app->tag([ServiceDecider::class], TasksServiceWritesSeampactServiceProvider::DECIDERS_TAG);
         $this->app->bind(TasksServiceWritesSeampactServiceProvider::IDEMPOTENCY_STORE_KEY, FileIdempotencyStore::class);
