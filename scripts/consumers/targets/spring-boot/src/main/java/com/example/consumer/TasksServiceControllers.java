@@ -3,7 +3,7 @@ package com.example.consumer;
 import com.example.tasksservice.api.ApiDeadlineExceededError;
 import com.example.tasksservice.api.GetTaskInput;
 import com.example.tasksservice.api.GetTaskResult;
-import com.example.tasksservice.api.InternalEndpoints;
+import com.example.tasksservice.api.TasksEndpoints;
 import com.example.tasksservice.api.schemas.Task;
 import com.example.tasksservice.api.spring.GetTask;
 import java.time.OffsetDateTime;
@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 /** The `tasksService` api's controller; stopping the work once the deadline has passed is the handler's part. */
 @RestController
-final class TasksServiceControllers implements InternalEndpoints {
+final class TasksServiceControllers implements TasksEndpoints {
     private static final Logger LOG = LoggerFactory.getLogger("consumer.trace");
 
     private final ScriptedAnswers answers;
