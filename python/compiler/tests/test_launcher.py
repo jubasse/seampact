@@ -1,16 +1,20 @@
-"""The `seampact` command end to end over a stub binary: what passes through, and each refusal with its code and fix.
-A refused stub never starts, proved by a marker file it would have touched."""
+"""The `seampact` command end to end over a stub binary: what passes through, the installed versions added to it, and
+each refusal with its code and fix. A refused stub never starts, proved by a marker file it would have touched."""
 
 import hashlib
+import json
 import stat
 import subprocess
 import sys
+from importlib import metadata
 from pathlib import Path
-from typing import Protocol
+from typing import Final, Protocol
 
 import pytest
 
+from seampact.codegen.runtime import version as runtime_version
 from seampact.compiler.binary.posix_cache_safety import PosixCacheSafety
+from seampact.compiler.installed_distributions import ENVIRONMENT_DISTRIBUTIONS, RUNTIME_DISTRIBUTION
 from seampact.compiler.launcher import run
 
 pytestmark = pytest.mark.skipif(sys.platform == "win32", reason="the stubs are shell scripts")
@@ -19,6 +23,9 @@ _WRONG_HASH = "0" * 64
 _REFUSED = 1
 # The start of an ELF header for riscv64 (0xf3) is unknown to the launcher; 0xb7 is aarch64, 0x3e x86_64.
 _ELF_HEADER = b"\x7fELF" + bytes(14)
+_PYTHON_TARGETS: Final = (
+    Path(__file__).resolve().parents[3] / "packages" / "core" / "spec" / "compatibility" / "python-targets.json"
+)
 
 
 class _Project(Protocol):
@@ -58,8 +65,59 @@ def test_passes_arguments_output_and_exit_code_through_unchanged(
 ) -> None:
     project.pin_stub("printf '<%s>' \"$@\"; echo problem >&2; exit 7")
 
-    assert _run(project, "generate", "--config", "a b.yaml", "$HOME;*", "") == 7
-    assert capfd.readouterr() == ("<generate><--config><a b.yaml><$HOME;*><>", "problem\n")
+    assert _run(project, "lint", "--config", "a b.yaml", "$HOME;*", "") == 7
+    assert capfd.readouterr() == ("<lint><--config><a b.yaml><$HOME;*><>", "problem\n")
+
+
+def _install(monkeypatch: pytest.MonkeyPatch, distributions: dict[str, str]) -> None:
+    """Makes the environment hold `distributions` and no other."""
+
+    def version(name: str) -> str:
+        if name not in distributions:
+            raise metadata.PackageNotFoundError(name)
+
+        return distributions[name]
+
+    monkeypatch.setattr(metadata, "version", version)
+
+
+@pytest.mark.parametrize("command", ["generate", "check"])
+def test_hands_the_installed_versions_to_the_commands_that_read_them(
+    project: _Project, capfd: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch, command: str
+) -> None:
+    project.pin_stub("printf '<%s>' \"$@\"")
+    # The runtime's version is its constant, whatever its metadata says.
+    _install(monkeypatch, {"fastapi": "0.162.1", "seampact-fastapi": "2.0.0a1", "seampact-codegen": "0.0.1"})
+    monkeypatch.setattr(runtime_version, "RUNTIME_VERSION", "2.0.0-alpha.1")
+
+    assert _run(project, command, "--config", "api.yaml") == 0
+    assert capfd.readouterr().out == (
+        f"<{command}>"
+        "<--installed><pypi:fastapi=0.162.1>"
+        "<--installed><pypi:seampact-fastapi=2.0.0a1>"
+        "<--installed><pypi:seampact-codegen=2.0.0-alpha.1>"
+        "<--config><api.yaml>"
+    )
+
+
+def test_hands_over_no_version_of_what_is_not_installed(
+    project: _Project, capfd: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    project.pin_stub("printf '<%s>' \"$@\"")
+    _install(monkeypatch, {})
+    monkeypatch.setitem(sys.modules, "seampact.codegen.runtime.version", None)
+
+    assert _run(project, "generate") == 0
+    assert capfd.readouterr().out == "<generate>"
+
+
+def test_asks_for_every_package_the_python_targets_are_tested_with() -> None:
+    targets = json.loads(_PYTHON_TARGETS.read_text(encoding="utf-8"))["pythonTargets"]
+    packages = {target["package"].removeprefix("pypi:") for target in targets}
+    frameworks = {unit["package"] for target in targets for unit in (target["framework"], *target["companions"])}
+
+    assert {*ENVIRONMENT_DISTRIBUTIONS} == packages | frameworks
+    assert RUNTIME_DISTRIBUTION == "seampact-codegen"
 
 
 def test_runs_from_the_project_directory_with_the_whole_environment(
