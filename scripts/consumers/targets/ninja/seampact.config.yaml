@@ -12,7 +12,7 @@ sources:
 targets:
   - id: tasks
     out: tasks
-    use: pypi:seampact-ninja
+    use: ninja
     api: tasks
     options: { views: sync }
     artefacts: { nativeDocs: true }
@@ -20,48 +20,48 @@ targets:
       - { path: "/v1/patterned/**", reason: "The pattern-allow-listed-framework-route boot case's routes (ADR 0015)." }
   - id: tasksService
     out: tasks_service
-    use: pypi:seampact-ninja
+    use: ninja
     api: tasksService
     options: { views: sync }
   - id: tasksServiceWrites
     out: tasks_service_writes
-    use: pypi:seampact-ninja
+    use: ninja
     api: tasksServiceWrites
     options: { views: sync }
   - id: tasksDevices
     out: tasks_devices
-    use: pypi:seampact-ninja
+    use: ninja
     api: tasksDevices
     options: { views: sync }
   - id: tasksOptionalAuth
     out: tasks_optional_auth
-    use: pypi:seampact-ninja
+    use: ninja
     api: tasksOptionalAuth
     options: { views: sync }
   - id: tasksAbsoluteUrls
     out: tasks_absolute_urls
-    use: pypi:seampact-ninja
+    use: ninja
     api: tasksAbsoluteUrls
     options: { views: sync }
   - id: tasksResponses
     out: tasks_responses
-    use: pypi:seampact-ninja
+    use: ninja
     api: tasksResponses
     options: { views: sync }
   - id: tasksPaging
     out: tasks_paging
-    use: pypi:seampact-ninja
+    use: ninja
     api: tasksPaging
     # The changes-since feed carries the complete page fact, which this target refuses by name in 1.0.
     operations: { exclude: [listChanges, listEvents] }
     options: { views: sync }
   - id: tasksSplitSort
     out: tasks_split_sort
-    use: pypi:seampact-ninja
+    use: ninja
     api: tasksSplitSort
     options: { views: sync }
   - id: inputRules
     out: input_rules
-    use: pypi:seampact-ninja
+    use: ninja
     api: inputRules
     options: { inputRules: true, views: sync }
