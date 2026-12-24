@@ -6,7 +6,8 @@
 # `assemble.sh <work> <bundled> <7.4|8> pack-api-platform` builds the pack variant instead: <bundled> is the bundle of
 # fixtures/golden/pack-api-platform/contract, the Symfony consumer's paged-list variant (`pack-laravel`, whose handlers
 # answer the page items and total) is assembled over it into <work>/app-pack-laravel, and derive.php turns that app into
-# the API Platform one.
+# the API Platform one. The bundle of the reference contract is then expected beside <bundled>, in the `reference`
+# directory: the writes api is read from it, since API Platform refuses the pack's format on a relayed write.
 # `assemble.sh <work> <bundled> <7.4|8> allow-listed|route-check-off|hook-check-off` builds the boot variant's app in
 # <work>/app-<variant>, the Symfony consumer's one derived the same way; the `boot` profile starts them.
 set -eu
@@ -27,4 +28,13 @@ case "${4:-}" in
 esac
 
 "$here/../symfony/assemble.sh" "$1" "$2" "$3" $symfony_variant
-php "$here/derive.php" "$app" "$repo"
+
+# The pack app reads one api without the pack (`derive.php`), from the bundle of the reference contract beside <bundled>.
+if [ "$symfony_variant" != "pack-laravel" ]; then
+  php "$here/derive.php" "$app" "$repo"
+  exit 0
+fi
+
+reference_bundled="$(dirname "$2")/reference"
+"$here/../../php/commit-bundle.sh" "$reference_bundled" "$1/contract-repo" "Bundle the reference contract."
+php "$here/derive.php" "$app" "$repo" "$reference_bundled" "$1/contract-repo"

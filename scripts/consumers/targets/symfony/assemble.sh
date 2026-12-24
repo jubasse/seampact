@@ -9,7 +9,10 @@
 # git repository <work>/contract-repo (<work>/contract-repo-pack-laravel) with the tag v1.0.0. The `input-rules` case's
 # contract, which a config lists as its `inputRules` source, is the bundle `bundle.sh` wrote to the `input-rules`
 # directory beside <bundled>, committed the same way into <work>/contract-repo-input-rules. The app directory is new.
+# `../../php/use-binary.php` then points the app at the `seampact` binary `SEAMPACT_BIN` names, the one its launcher
+# runs.
 set -eu
+: "${SEAMPACT_BIN:?set it to the absolute path of the seampact binary the app generates with}"
 
 work="$1"
 bundled="$2"
@@ -42,14 +45,7 @@ if [ -e "$app" ]; then
   exit 1
 fi
 
-if [ ! -d "$contract_repo" ]; then
-  mkdir -p "$contract_repo"
-  cp -R "$bundled/bundle" "$contract_repo/bundle"
-  git -C "$contract_repo" init -q
-  git -C "$contract_repo" add bundle
-  git -C "$contract_repo" -c user.name=seampact -c user.email=seampact@localhost commit -qm "Bundle the reference contract."
-  git -C "$contract_repo" tag v1.0.0
-fi
+"$here/../../php/commit-bundle.sh" "$bundled" "$contract_repo" "Bundle the reference contract."
 
 # The bundle is committed only when `bundle.sh` wrote it; a Symfony config that lists the source without it fails
 # at generation.
@@ -58,13 +54,8 @@ if [ -d "$input_rules_bundled/bundle" ]; then
   has_input_rules_bundle=true
 fi
 
-if [ "$has_input_rules_bundle" = true ] && [ ! -d "$input_rules_repo" ]; then
-  mkdir -p "$input_rules_repo"
-  cp -R "$input_rules_bundled/bundle" "$input_rules_repo/bundle"
-  git -C "$input_rules_repo" init -q
-  git -C "$input_rules_repo" add bundle
-  git -C "$input_rules_repo" -c user.name=seampact -c user.email=seampact@localhost commit -qm "Bundle the input-rules contract."
-  git -C "$input_rules_repo" tag v1.0.0
+if [ "$has_input_rules_bundle" = true ]; then
+  "$here/../../php/commit-bundle.sh" "$input_rules_bundled" "$input_rules_repo" "Bundle the input-rules contract."
 fi
 
 mkdir -p "$app/var"
@@ -81,6 +72,8 @@ cp "$here/../spring-boot/credentials.json" "$app/credentials.json"
 sed -e "s#\"\.\./\.\./php/suite\"#\"$suite_package\"#" -e "s#\"\.\./\.\./\.\./\.\./php/#\"$repo/php/#" -e "s#\"~7\.4\.0\"#\"$constraint\"#" -e "s#\"php\": \"8\.3\.36\"#\"php\": \"$platform\"#" \
   "$app/composer.json" > "$app/composer.json.new"
 mv "$app/composer.json.new" "$app/composer.json"
+
+php "$here/../../php/use-binary.php" "$app"
 
 integrity=$(cat "$bundled/integrity")
 "$here/../spring-boot/contract-source.sh" "$app" \

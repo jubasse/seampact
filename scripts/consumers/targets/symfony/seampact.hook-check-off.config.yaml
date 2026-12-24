@@ -8,7 +8,7 @@ sources:
 targets:
   - id: tasks
     out: Tasks
-    use: seampact/symfony
+    use: symfony
     api: tasks
     operations: { exclude: [health] }
     artefacts:
@@ -17,43 +17,43 @@ targets:
       - { path: "/__seampact/**", reason: "The http suite's control routes (ADR 0015); not part of the api." }
   - id: tasksService
     out: TasksService
-    use: seampact/symfony
+    use: symfony
     api: tasksService
     frameworkRoutes:
       - { path: "/__seampact/**", reason: "The http suite's control routes (ADR 0015); not part of the api." }
   - id: tasksServiceWrites
     out: TasksServiceWrites
-    use: seampact/symfony
+    use: symfony
     api: tasksServiceWrites
     frameworkRoutes:
       - { path: "/__seampact/**", reason: "The http suite's control routes (ADR 0015); not part of the api." }
   - id: tasksDevices
     out: TasksDevices
-    use: seampact/symfony
+    use: symfony
     api: tasksDevices
     frameworkRoutes:
       - { path: "/__seampact/**", reason: "The http suite's control routes (ADR 0015); not part of the api." }
   - id: tasksOptionalAuth
     out: TasksOptionalAuth
-    use: seampact/symfony
+    use: symfony
     api: tasksOptionalAuth
     frameworkRoutes:
       - { path: "/__seampact/**", reason: "The http suite's control routes (ADR 0015); not part of the api." }
   - id: tasksAbsoluteUrls
     out: TasksAbsoluteUrls
-    use: seampact/symfony
+    use: symfony
     api: tasksAbsoluteUrls
     frameworkRoutes:
       - { path: "/__seampact/**", reason: "The http suite's control routes (ADR 0015); not part of the api." }
   - id: tasksResponses
     out: TasksResponses
-    use: seampact/symfony
+    use: symfony
     api: tasksResponses
     frameworkRoutes:
       - { path: "/__seampact/**", reason: "The http suite's control routes (ADR 0015); not part of the api." }
   - id: tasksPaging
     out: TasksPaging
-    use: seampact/symfony
+    use: symfony
     api: tasksPaging
     # The changes-since feed carries the complete page fact, which this target refuses by name in 1.0.
     operations: { exclude: [listChanges, listEvents] }
@@ -61,13 +61,13 @@ targets:
       - { path: "/__seampact/**", reason: "The http suite's control routes (ADR 0015); not part of the api." }
   - id: tasksSplitSort
     out: TasksSplitSort
-    use: seampact/symfony
+    use: symfony
     api: tasksSplitSort
     frameworkRoutes:
       - { path: "/__seampact/**", reason: "The http suite's control routes (ADR 0015); not part of the api." }
   - id: inputRules
     out: InputRules
-    use: seampact/symfony
+    use: symfony
     api: inputRules
     frameworkRoutes:
       - { path: "/__seampact/**", reason: "The http suite's control routes (ADR 0015); not part of the api." }
