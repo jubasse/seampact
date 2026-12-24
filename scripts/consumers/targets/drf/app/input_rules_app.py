@@ -70,7 +70,7 @@ class InputRulesHandlers:
     def schedule_task(self, request: ScheduleTaskRequest, /) -> ScheduleTaskResult:
         window = request.input.body
 
-        return ScheduleTaskResponse201(ScheduledTask(task_id=SCHEDULED_TASK_ID, start=window.start, end=window.end))
+        return ScheduleTaskResponse201(body=ScheduledTask(task_id=SCHEDULED_TASK_ID, start=window.start, end=window.end))
 
 
 class InputRulesUserHook:
