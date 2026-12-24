@@ -347,3 +347,87 @@ fn a_runtime_that_is_absent_or_of_another_version_is_refused() {
         assert_eq!(codes(&outcome), (vec![code], vec![]), "{constant:?}");
     }
 }
+
+#[test]
+fn a_path_package_without_a_vendor_directory_reads_the_installed_project_above_it() {
+    let installed = installed_json(LARAVEL, &[("laravel/framework", "v13.38.2")]);
+    let constant = runtime_constant(generator_of(LARAVEL).metadata().version);
+    let outcome = outcome_of(
+        LARAVEL,
+        &[
+            ("composer.json", "{}"),
+            (INSTALLED_FILE, &installed),
+            (RUNTIME_FILE, &constant),
+            ("app/composer.json", "{}"),
+        ],
+        &json!({}),
+        MatrixCheckLevel::Error,
+    );
+
+    assert_eq!(outcome, CompatibilityOutcome::default());
+}
+
+#[test]
+fn a_path_package_with_its_own_vendor_directory_wins_over_the_project_above() {
+    let above = installed_json(LARAVEL, &[("laravel/framework", "v12.4.0")]);
+    let own = installed_json(LARAVEL, &[("laravel/framework", "v13.38.2")]);
+    let constant = runtime_constant(generator_of(LARAVEL).metadata().version);
+    let outcome = outcome_of(
+        LARAVEL,
+        &[
+            ("composer.json", "{}"),
+            (INSTALLED_FILE, &above),
+            ("app/composer.json", "{}"),
+            (&format!("app/{INSTALLED_FILE}"), &own),
+            (&format!("app/{RUNTIME_FILE}"), &constant),
+        ],
+        &json!({}),
+        MatrixCheckLevel::Error,
+    );
+
+    assert_eq!(outcome, CompatibilityOutcome::default());
+}
+
+#[test]
+fn when_no_project_is_installed_the_nearest_one_is_reported() {
+    let outcome = outcome_of(
+        LARAVEL,
+        &[("composer.json", "{}"), ("app/composer.json", "{}")],
+        &json!({}),
+        MatrixCheckLevel::Warning,
+    );
+
+    assert_eq!(
+        codes(&outcome),
+        (vec!["framework.version.unresolved"], vec![])
+    );
+
+    let message = &outcome.problems[0].message;
+
+    assert!(
+        message.contains("app/composer.json") && message.contains("app/vendor"),
+        "{message}"
+    );
+}
+
+#[test]
+fn an_unreadable_file_met_before_an_installed_project_is_refused_by_name() {
+    let cases: [&[(&str, &str)]; 2] = [
+        &[("composer.json", "{"), ("app/composer.json", "{}")],
+        &[
+            ("composer.json", "{}"),
+            (INSTALLED_FILE, "["),
+            ("app/composer.json", "{}"),
+        ],
+    ];
+
+    for files in cases {
+        let outcome = outcome_of(LARAVEL, files, &json!({}), MatrixCheckLevel::Warning);
+
+        assert_eq!(
+            codes(&outcome),
+            (vec!["config.matrix.version-unreadable"], vec![]),
+            "{files:?}"
+        );
+    }
+}

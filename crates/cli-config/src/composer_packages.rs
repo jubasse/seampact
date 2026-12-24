@@ -1,5 +1,5 @@
-//! The packages Composer installed for a PHP project: the nearest `composer.json` from a
-//! directory up, and the `installed.json` of its vendor directory.
+//! The packages Composer installed for a PHP project: the `installed.json` of the nearest
+//! `composer.json` from a directory up whose vendor directory holds one.
 
 use camino::{Utf8Path, Utf8PathBuf};
 use indexmap::IndexMap;
@@ -56,27 +56,48 @@ pub(crate) enum ComposerInstallProblem {
 }
 
 /// Reads the packages installed for the project of `directory`, which may not exist yet.
+///
+/// The project is the nearest one, from `directory` up, that has an `installed.json`: a path
+/// package of a monorepo without a vendor directory reads the app above it. When none has one,
+/// the problem names the nearest project. A file that does not read on the way up is a problem,
+/// never skipped.
 pub(crate) fn read_composer_install(
     directory: &Utf8Path,
 ) -> Result<ComposerInstall, ComposerInstallProblem> {
-    let composer_file = directory
+    let composer_files = directory
         .ancestors()
         .map(|ancestor| ancestor.join(COMPOSER_FILE))
-        .find(|file| file.exists())
-        .ok_or(ComposerInstallProblem::NoProject)?;
-    let project_directory = node_path::dirname(&composer_file);
-    let manifest = read_json(&composer_file)?;
-    let vendor_directory = vendor_directory_of(&manifest, &composer_file)?;
-    let installed_file =
-        node_path::resolve(&project_directory, vendor_directory).join(INSTALLED_FILE);
+        .filter(|file| file.exists());
+    let mut nearest_not_installed = None;
 
-    if !installed_file.exists() {
-        return Err(ComposerInstallProblem::NotInstalled {
+    for composer_file in composer_files {
+        let installed_file = installed_file_of(&composer_file)?;
+
+        if installed_file.exists() {
+            return read_installed_file(installed_file);
+        }
+
+        nearest_not_installed.get_or_insert(ComposerInstallProblem::NotInstalled {
             composer_file,
             installed_file,
         });
     }
 
+    Err(nearest_not_installed.unwrap_or(ComposerInstallProblem::NoProject))
+}
+
+/// Where the project of `composer_file` has its `installed.json`, which may not exist.
+fn installed_file_of(composer_file: &Utf8Path) -> Result<Utf8PathBuf, ComposerInstallProblem> {
+    let project_directory = node_path::dirname(composer_file);
+    let manifest = read_json(composer_file)?;
+    let vendor_directory = vendor_directory_of(&manifest, composer_file)?;
+
+    Ok(node_path::resolve(&project_directory, vendor_directory).join(INSTALLED_FILE))
+}
+
+fn read_installed_file(
+    installed_file: Utf8PathBuf,
+) -> Result<ComposerInstall, ComposerInstallProblem> {
     let installed = read_json(&installed_file)?;
     let packages = packages_of(&installed, &installed_file)?;
 

@@ -95,7 +95,7 @@ sym	crates/cli-config/src/compatibility_check.rs	tested_on_of	function	private
 sym	crates/cli-config/src/compatibility_check.rs	tested_texts	function	private	3	
 sym	crates/cli-config/src/compatibility_check.rs	unrecorded_target_problems	function	private	2	
 sym	crates/cli-config/src/compatibility_check.rs	untested_problem	function	pub(crate)	2	The problem of the installed `version` of `package`, which nothing tested or `allow_item` accepts yet.
-file	crates/cli-config/src/composer_packages.rs	The packages Composer installed for a PHP project: the nearest `composer.json` from a directory up, and the `installed.json` of its vendo...
+file	crates/cli-config/src/composer_packages.rs	The packages Composer installed for a PHP project: the `installed.json` of the nearest `composer.json` from a directory up whose vendor d...
 sym	crates/cli-config/src/composer_packages.rs	COMPOSER_FILE	constant	private		
 sym	crates/cli-config/src/composer_packages.rs	ComposerInstall	struct	pub(crate)		The packages installed for one project, by name.
 sym	crates/cli-config/src/composer_packages.rs	ComposerInstall.package	method	pub(crate)	4	The package `name`, `None` when Composer did not install it.
@@ -103,8 +103,10 @@ sym	crates/cli-config/src/composer_packages.rs	ComposerInstallProblem	enum	pub(c
 sym	crates/cli-config/src/composer_packages.rs	ComposerPackage	struct	pub(crate)		One package as `installed.json` records it.
 sym	crates/cli-config/src/composer_packages.rs	DEFAULT_VENDOR_DIRECTORY	constant	private		
 sym	crates/cli-config/src/composer_packages.rs	INSTALLED_FILE	constant	private		Where Composer 2 records what it installed, below the vendor directory.
+sym	crates/cli-config/src/composer_packages.rs	installed_file_of	function	private	2	Where the project of `composer_file` has its `installed.json`, which may not exist.
 sym	crates/cli-config/src/composer_packages.rs	packages_of	function	private	2	
 sym	crates/cli-config/src/composer_packages.rs	read_composer_install	function	pub(crate)		Reads the packages installed for the project of `directory`, which may not exist yet.
+sym	crates/cli-config/src/composer_packages.rs	read_installed_file	function	private	2	
 sym	crates/cli-config/src/composer_packages.rs	read_json	function	private	3	
 sym	crates/cli-config/src/composer_packages.rs	vendor_directory_of	function	private	2	`config.vendor-dir` of `composer.json`, `vendor` when it writes none.
 file	crates/cli-config/src/config_file.rs	One `seampact.config.yaml` read with the loader's YAML rules: size, syntax and reserved keys.
