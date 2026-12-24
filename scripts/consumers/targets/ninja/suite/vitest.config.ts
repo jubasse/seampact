@@ -4,6 +4,8 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   test: {
     include: ["scripts/consumers/targets/ninja/suite/*.suite.ts"],
+    // The suite files serve one app and share its control file, so they run one after the other.
+    fileParallelism: false,
     testTimeout: 30_000,
   },
 });
