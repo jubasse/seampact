@@ -3,8 +3,8 @@
 package io.github.jubasse.seampact.gradle
 
 import io.github.jubasse.seampact.runner.ALLOW_LOCAL_VARIABLE
-import io.github.jubasse.seampact.runner.ArtefactUnresolvedException
 import io.github.jubasse.seampact.runner.AppLayout
+import io.github.jubasse.seampact.runner.ArtefactUnresolvedException
 import io.github.jubasse.seampact.runner.BinarySettings
 import io.github.jubasse.seampact.runner.CONFIG_FILE_NAME
 import io.github.jubasse.seampact.runner.InstalledModule

@@ -1,17 +1,19 @@
 package io.github.jubasse.seampact.gradle
 
+import io.github.jubasse.seampact.runner.fixtures.ReferenceApp
 import org.gradle.testkit.runner.TaskOutcome
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import java.nio.file.Path
 import kotlin.io.path.exists
-import kotlin.io.path.readText
+import kotlin.io.path.writeText
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-// The plugin end to end on the reference contract: the generated sources compile with the app, a second run is
-// up to date, a cleaned build takes them from the build cache, and the configuration cache is reused.
+// The plugin around the binary's run: the spring-boot roots compile with the app, a second run is up to date, a
+// cleaned build takes the files from the build cache, the configuration cache follows the layout, and a failed run or
+// layout fails the seampact tasks only.
 class GeneratePluginTest {
     @TempDir
     lateinit var directory: Path
@@ -21,87 +23,85 @@ class GeneratePluginTest {
     @Test
     fun generatesCompilesAndCaches() {
         val app = SampleApp(directory)
-        app.write("seampact.config.yaml", SampleApp.REFERENCE_CONFIG)
-        app.writeBuildScript("seampact {\n${app.stubBinaryBlock()}\n}")
+        app.writeGenerated("${SampleApp.SERVER_ROOT}/seampact-tasks.properties", "springdoc.api-docs.enabled=false")
+        app.writeFileConfigApp()
 
-        val first = app.run("compileJava", *cached)
+        val first = app.run("compileJava", "processResources", *cached)
         assertEquals(TaskOutcome.SUCCESS, first.task(":seampactGenerate")?.outcome)
-        assertEquals(TaskOutcome.SUCCESS, first.task(":compileJava")?.outcome)
-        val handlers = directory.resolve("build/classes/java/main/com/example/tasks/api/TasksEndpoints.class")
-        assertTrue(handlers.exists(), "the generated endpoints interface compiles")
+        assertTrue(directory.resolve(COMPILED_CLASS).exists(), "the generated interface compiles")
+        assertTrue(directory.resolve("build/resources/main/seampact-tasks.properties").exists(), "the properties file is a resource")
+        assertFalse(directory.resolve("build/resources/main/com").exists(), "the generated sources are not resources")
+        assertTrue("${ReferenceApp.STUB_DOCUMENTS_LINE} generate" in first.output, first.output)
+        assertTrue(ReferenceApp.STUB_WARNING_LINE in first.output, first.output)
 
         val second = app.run("compileJava", *cached)
         assertEquals(TaskOutcome.UP_TO_DATE, second.task(":seampactGenerate")?.outcome)
-        assertTrue("Reusing configuration cache." in second.output, "the configuration cache is reused")
+
+        val third = app.run("compileJava", *cached)
+        assertTrue(REUSED_CONFIGURATION_CACHE in third.output, "the configuration cache is reused")
 
         val cleaned = app.run("clean", "compileJava", *cached)
         assertEquals(TaskOutcome.FROM_CACHE, cleaned.task(":seampactGenerate")?.outcome)
     }
 
-    // `frameworkDocs: off` puts the generated properties file on the classpath, and without the `springSecurity`
-    // option the security beans follow spring-security-web on the compile classpath.
     @Test
-    fun putsTheFrameworkDocsFileOnTheClasspathAndTurnsSecurityOnFromTheClasspath() {
+    fun discardsTheConfigurationCacheWhenTheLayoutChanges() {
         val app = SampleApp(directory)
-        app.write("seampact.config.yaml", SampleApp.REFERENCE_CONFIG.replace(PACKAGE_OPTION, "$PACKAGE_OPTION\n            frameworkDocs: off"))
-        app.writeBuildScript("seampact {\n${app.stubBinaryBlock()}\n}", SECURITY_STARTER)
+        app.writeFileConfigApp()
+        app.run("compileJava", *cached)
+        val unchanged = app.run("compileJava", *cached)
+        assertTrue(REUSED_CONFIGURATION_CACHE in unchanged.output, unchanged.output)
 
-        app.run("compileJava", "processResources", *cached)
+        app.writeLayout(outDirectory = MOVED_OUT_DIRECTORY)
+        app.writeGenerated("$MOVED_OUT_DIRECTORY/server/com/example/MovedEndpoints.java", "package com.example;\n\npublic interface MovedEndpoints {\n}")
+        app.write("contract/api.yaml", "api: { name: moved }")
+        val moved = app.run("compileJava", *cached)
 
-        val properties = directory.resolve("build/resources/main/seampact-tasks.properties")
-        assertTrue(properties.exists(), "the properties file is a resource")
-        assertTrue("springdoc.api-docs.enabled=false" in properties.readText(), "it turns springdoc's document off")
-        assertFalse(directory.resolve("build/resources/main/com").exists(), "the generated sources are not resources")
-        val security = directory.resolve("build/classes/java/main/com/example/tasks/api/spring/TasksSecurityConfiguration.class")
-        assertTrue(security.exists(), "the security beans are generated and compile")
-    }
-
-    // The tasksService identity declares headers (`actorSurface`, `deadline`, `trace`) the handler checks: generation warns and
-    // goes on (ADR 0016 "Left to the handler").
-    @Test
-    fun warnsByNameOnTheIdentityHeadersTheHandlerChecks() {
-        val app = SampleApp(directory)
-        val serviceEntry = listOf(
-            "- id: service",
-            "  use: io.github.jubasse:seampact-spring-boot",
-            "  api: tasksService",
-            "  operations: { include: [getTask] }",
-            "  options: { package: com.example.tasksservice.api }",
-        ).joinToString("") { "\n          $it" }
-        app.write("seampact.config.yaml", SampleApp.REFERENCE_CONFIG.replace(PACKAGE_OPTION, PACKAGE_OPTION + serviceEntry))
-        app.writeBuildScript("seampact {\n${app.stubBinaryBlock()}\n}")
-
-        val generated = app.run("seampactGenerate")
-
-        assertEquals(TaskOutcome.SUCCESS, generated.task(":seampactGenerate")?.outcome)
-        assertTrue("seampact warning: identity.headers.handler (entry 'service' api 'tasksService' operation 'getTask'" in generated.output, generated.output)
+        assertFalse(REUSED_CONFIGURATION_CACHE in moved.output, moved.output)
+        assertTrue(directory.resolve("build/classes/java/main/com/example/MovedEndpoints.class").exists(), "the new root is a source")
     }
 
     @Test
-    fun refusesSpringSecurityOnWithoutSpringSecurityWeb() {
+    fun onlyTheSpringBootRootsAreJavaSources() {
         val app = SampleApp(directory)
-        app.write("seampact.config.yaml", SampleApp.REFERENCE_CONFIG.replace(PACKAGE_OPTION, "options: { package: com.example.tasks.api, springSecurity: true }"))
-        app.writeBuildScript("seampact {\n${app.stubBinaryBlock()}\n}")
+        app.writeLayout(entries = mapOf("server" to "spring-boot", "web" to "nestjs"))
+        app.writeGenerated("${SampleApp.OUT_DIRECTORY}/web/NotJava.java", "not a Java source")
+        app.writeFileConfigApp()
 
+        val compiled = app.run("compileJava")
+
+        assertEquals(TaskOutcome.SUCCESS, compiled.task(":compileJava")?.outcome)
+        assertTrue(directory.resolve("${SampleApp.OUT_DIRECTORY}/web/NotJava.java").exists(), "the other root is still written")
+    }
+
+    @Test
+    fun aFailedRunSaysWhyEvenWhenQuiet() {
+        val app = SampleApp(directory)
+        app.writeFileConfigApp()
+        ReferenceApp.failMarkerOf(app.stubMarker).writeText("")
+
+        val refused = app.fail("seampactGenerate", "--quiet")
+
+        assertTrue(ReferenceApp.STUB_REFUSAL_LINE in refused.output, refused.output)
+        assertTrue("seampact generate exited with status 1." in refused.output, refused.output)
+    }
+
+    @Test
+    fun aLayoutOfAnotherFormatFailsTheSeampactTasksOnly() {
+        val app = SampleApp(directory)
+        app.writeLayout(format = "seampact-layout/2")
+        app.writeFileConfigApp()
+
+        app.run("help")
         val refused = app.fail("seampactGenerate")
 
-        assertTrue("options.springSecurity.unavailable" in refused.output, refused.output)
-    }
-
-    @Test
-    fun refusesTheMatchersCustomizerWithoutSpringSecurityConfig() {
-        val app = SampleApp(directory)
-        app.write("seampact.config.yaml", SampleApp.REFERENCE_CONFIG.replace(PACKAGE_OPTION, "options: { package: com.example.tasks.api, springSecurity: { matchers: true } }"))
-        app.writeBuildScript("seampact {\n${app.stubBinaryBlock()}\n}", SECURITY_WEB_ONLY)
-
-        val refused = app.fail("seampactGenerate")
-
-        assertTrue("options.springSecurity.matchers.unavailable" in refused.output, refused.output)
+        assertTrue("binary.layout-unreadable" in refused.output && "seampact-layout/2" in refused.output, refused.output)
+        assertEquals(emptyList(), app.launchedRuns())
     }
 
     private companion object {
-        const val PACKAGE_OPTION = "options: { package: com.example.tasks.api }"
-        const val SECURITY_STARTER = "implementation(\"org.springframework.boot:spring-boot-starter-security\")"
-        const val SECURITY_WEB_ONLY = "implementation(\"org.springframework.security:spring-security-web\")"
+        const val COMPILED_CLASS = "build/classes/java/main/com/example/GeneratedEndpoints.class"
+        const val MOVED_OUT_DIRECTORY = "build/generated/moved"
+        const val REUSED_CONFIGURATION_CACHE = "Reusing configuration cache."
     }
 }

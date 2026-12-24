@@ -1,6 +1,6 @@
 package io.github.jubasse.seampact.gradle
 
-import io.github.jubasse.seampact.ir.binary.BinaryPlatform
+import io.github.jubasse.seampact.runner.binary.BinaryPlatform
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.condition.DisabledOnOs
 import org.junit.jupiter.api.condition.OS
@@ -30,7 +30,7 @@ class BinaryArtefactTest {
     @Test
     fun aPinnedArtefactOfTheBuildRepositoriesRunsAndIsCached() {
         val app = SampleApp(directory)
-        app.write("seampact.config.yaml", SampleApp.REFERENCE_CONFIG)
+        app.write("seampact.config.yaml", SampleApp.CONFIG)
         publishStub(app.stubBinary, VERSION)
         val stubSha256 = SampleApp.sha256Of(app.stubBinary)
 

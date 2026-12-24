@@ -1,17 +1,17 @@
 package io.github.jubasse.seampact.gradle
 
+import io.github.jubasse.seampact.runner.fixtures.ReferenceApp
 import org.gradle.testkit.runner.TaskOutcome
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import java.nio.file.Path
-import kotlin.io.path.appendText
+import kotlin.io.path.writeText
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-// `checks.generated` compares committed generated files (ADR 0011, ADR 0015): an `outDir` under the build directory
-// is never committed, so a fresh or cleaned `check` and `build` pass without a generate first; an `outDir` in the
-// source tree is compared, and a hand edit fails `seampactCheck` with the Gradle way to fix it.
+// `seampactCheck` is the binary's `check`, told the build directory, whose files are never committed: it runs in
+// `check`, before a generate of the same build, and its refusal fails the build.
 class GeneratedDriftTest {
     @TempDir
     lateinit var directory: Path
@@ -19,34 +19,39 @@ class GeneratedDriftTest {
     private val cached = arrayOf("--build-cache", "--configuration-cache")
 
     @Test
-    fun aFreshCleanCheckAndBuildPassWhenTheOutputIsUnderTheBuildDirectory() {
+    fun checkAloneIsToldTheBuildDirectory() {
         val app = SampleApp(directory)
-        app.write("seampact.config.yaml", SampleApp.REFERENCE_CONFIG)
-        app.writeBuildScript("seampact {\n${app.stubBinaryBlock()}\n}")
-
-        val checked = app.run("clean", "check", *cached)
-        assertEquals(TaskOutcome.SUCCESS, checked.task(":seampactCheck")?.outcome)
-        assertTrue("checks.generated is not compared" in checked.output, checked.output)
+        app.writeFileConfigApp()
 
         val built = app.run("clean", "build", *cached)
+
         assertEquals(TaskOutcome.SUCCESS, built.task(":seampactCheck")?.outcome)
+        val runs = app.launchedRuns().associateBy { it.substringBefore(' ') }
+        val buildDirectoryOption = "--build-directory ${directory.toRealPath().resolve("build")}"
+        assertTrue(buildDirectoryOption in runs.getValue("check"), runs.getValue("check"))
+        assertFalse("--build-directory" in runs.getValue("generate"), runs.getValue("generate"))
     }
 
     @Test
-    fun aHandEditOfCommittedOutputFailsTheCheck() {
+    fun checkRunsBeforeAGenerateOfTheSameBuild() {
         val app = SampleApp(directory)
-        app.write("seampact.config.yaml", SampleApp.REFERENCE_CONFIG.replace("outDir: build/generated/sources/seampact/main", ""))
-        app.writeBuildScript("seampact {\n${app.stubBinaryBlock()}\n}")
-        app.run("seampactGenerate", *cached)
+        app.writeFileConfigApp()
 
-        val checked = app.run("check", *cached)
-        assertTrue("the generated files match" in checked.output, checked.output)
+        app.run("seampactGenerate", "seampactCheck", *cached)
 
-        directory.resolve("__generated__/server/com/example/tasks/api/TasksEndpoints.java").appendText("// edited\n")
+        assertEquals(listOf("check", "generate"), app.launchedRuns().map { it.substringBefore(' ') })
+    }
+
+    @Test
+    fun aRefusedCheckFailsTheBuild() {
+        val app = SampleApp(directory)
+        app.writeFileConfigApp()
+        ReferenceApp.failMarkerOf(app.stubMarker).writeText("")
+
         val drifted = app.fail("seampactCheck", *cached)
 
-        assertTrue("check.generated.drift" in drifted.output, drifted.output)
-        assertTrue("run `gradle seampactGenerate`" in drifted.output && "force option" !in drifted.output, drifted.output)
+        assertTrue(ReferenceApp.STUB_REFUSAL_LINE in drifted.output, drifted.output)
+        assertTrue("seampact check exited with status 1." in drifted.output, drifted.output)
         assertFalse("Configuration cache problems" in drifted.output, "a task run alone stores its configuration cache")
     }
 }

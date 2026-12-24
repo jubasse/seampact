@@ -3,37 +3,47 @@ package io.github.jubasse.seampact.gradle
 import io.github.jubasse.seampact.runner.fixtures.ReferenceApp
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import java.nio.file.Files
 import java.nio.file.Path
-import kotlin.test.assertFalse
+import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-// A `maven` bundle source resolved through the build's repositories: from a `file:` repository it is a local
-// source, refused under `allowLocal: false` (ADR 0011), and a bundle-only app never needs the compiler binary.
+// A `maven` bundle source is resolved through the build's repositories and handed to the binary unpacked, for the
+// length of the run; from a `file:` repository it is a local source, refused under `allowLocal: false` (ADR 0011).
 class MavenBundleSourceTest {
     @TempDir
     lateinit var directory: Path
 
     @Test
+    fun handsTheUnpackedBundleToGenerateAndCheck() {
+        val app = appWithBundle(allowLocal = true)
+
+        app.run("seampactGenerate", "seampactCheck")
+
+        val runs = app.launchedRuns()
+        assertEquals(2, runs.count { "--bundle-directory contract=" in it }, runs.joinToString("\n"))
+        val unpacked = runs.filter { it.startsWith("${ReferenceApp.STUB_UNPACKED_LINE} contract:") }
+        assertTrue(unpacked.size == 2 && unpacked.all { it.substringAfter(':').isNotBlank() }, runs.joinToString("\n"))
+        assertEquals(emptyList(), Files.list(directory.resolve("build/tmp/seampact")).use { it.toList() }, "the unpacked bundle is removed")
+    }
+
+    @Test
     fun aBundleFromAFileRepositoryIsALocalSource() {
-        val app = SampleApp(directory)
-        ReferenceApp.publishValidBundle(directory.resolve("repository"))
-        app.write(
-            "seampact.config.yaml",
-            """
-            allowLocal: false
-            outDir: build/generated/sources/seampact/main
-            openapi: none
-            sources:
-              contract: { maven: 'com.example:contract:1.0.0', integrity: 'sha256-AAAA' }
-            targets:
-              - { id: server, use: 'io.github.jubasse:seampact-spring-boot', api: contract/tasks, options: { package: com.example.api } }
-            """,
-        )
-        app.writeBuildScript("repositories { maven { url = uri(\"repository\") } }")
+        val app = appWithBundle(allowLocal = false)
 
         val refused = app.fail("seampactGenerate")
 
-        assertTrue("bundle.source-local" in refused.output && "com.example:contract:1.0.0" in refused.output, refused.output)
-        assertFalse("binary." in refused.output, "a bundle-only app never resolves the binary")
+        assertTrue("bundle.source-local" in refused.output && ReferenceApp.VALID_BUNDLE_COORDINATES in refused.output, refused.output)
+        assertEquals(emptyList(), app.launchedRuns())
+    }
+
+    private fun appWithBundle(allowLocal: Boolean): SampleApp {
+        val app = SampleApp(directory)
+        ReferenceApp.publishValidBundle(directory.resolve("repository"))
+        app.writeLayout(mavenSources = mapOf("contract" to ReferenceApp.VALID_BUNDLE_COORDINATES), allowLocal = allowLocal)
+        app.write("seampact.config.yaml", SampleApp.CONFIG)
+        app.writeBuildScript("repositories { maven { url = uri(\"repository\") } }\nseampact {\n${app.stubBinaryBlock()}\n}")
+
+        return app
     }
 }

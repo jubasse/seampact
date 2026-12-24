@@ -83,8 +83,54 @@ public object ReferenceApp {
         binary.toFile().setExecutable(true)
     }
 
+    /**
+     * Writes at [binary] a stub of the compiler binary as the plugins launch it: it adds its arguments to [marker],
+     * one line per run. On `layout` it prints [layoutFileOf]. On `generate` and `check` it copies its `--config` file
+     * to [configCopyOf] and lists the files of each handed-over bundle directory in [marker]; it then exits 1 while
+     * [failMarkerOf] exists, and else copies [generatedTreeOf] into the app directory on `generate`.
+     */
+    public fun writeLaunchedStub(binary: Path, marker: Path) {
+        val markerPath = marker.absolutePathString()
+        binary.writeText(
+            """
+            #!/bin/sh
+            echo "${'$'}*" >> '$markerPath'
+            command="${'$'}1"
+            if [ "${'$'}command" = layout ]; then exec cat '${layoutFileOf(marker).absolutePathString()}'; fi
+            previous=""
+            for argument in "${'$'}@"; do
+              case "${'$'}previous" in
+                --config) if [ -e "${'$'}argument" ]; then cp "${'$'}argument" '${configCopyOf(marker).absolutePathString()}'; fi ;;
+                --bundle-directory) echo "$STUB_UNPACKED_LINE ${'$'}{argument%%=*}:" ${'$'}(ls "${'$'}{argument#*=}") >> '$markerPath' ;;
+              esac
+              previous="${'$'}argument"
+            done
+            if [ -e '${failMarkerOf(marker).absolutePathString()}' ]; then echo "$STUB_REFUSAL_LINE" >&2; exit 1; fi
+            if [ "${'$'}command" = generate ]; then cp -R '${generatedTreeOf(marker).absolutePathString()}/.' .; fi
+            echo "$STUB_WARNING_LINE" >&2
+            echo "$STUB_DOCUMENTS_LINE ${'$'}command"
+            """.trimIndent() + "\n",
+        )
+        binary.toFile().setExecutable(true)
+    }
+
     /** The file whose presence makes the stub refuse `generate` and `check`, beside its [marker]. */
     public fun failMarkerOf(marker: Path): Path = marker.resolveSibling("${marker.fileName}-fail")
+
+    /** The `seampact-layout/1` text the launched stub prints, beside its [marker]. */
+    public fun layoutFileOf(marker: Path): Path = marker.resolveSibling("${marker.fileName}-layout")
+
+    /** The files the launched stub copies into the app directory on `generate`, beside its [marker]. */
+    public fun generatedTreeOf(marker: Path): Path = marker.resolveSibling("${marker.fileName}-tree")
+
+    /** The last config the launched stub was given, beside its [marker]. */
+    public fun configCopyOf(marker: Path): Path = marker.resolveSibling("${marker.fileName}-config")
+
+    /** What the launched stub adds to its marker for a bundle directory, before the source's name. */
+    public const val STUB_UNPACKED_LINE: String = "unpacked"
+
+    /** What the launched stub prints on its standard error when it succeeds. */
+    public const val STUB_WARNING_LINE: String = "stub warning"
 
     /** What the stub prints on its standard error when it refuses. */
     public const val STUB_REFUSAL_LINE: String = "stub refused the documents"
