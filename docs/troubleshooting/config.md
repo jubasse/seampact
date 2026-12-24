@@ -46,7 +46,7 @@ Codes that start with `config.` come from `seampact.config.yaml`. Each line name
 | `config.target.load-failed` | Reinstall the package, or match its version to the CLI. |
 | `config.target.installed-unreadable` | PHP: `vendor/composer/installed.json` does not read. Run `composer install` again with Composer 2. |
 | `config.target.generate-failed` | PHP: the target's generator failed. Update the package the message names, or report the error to its maintainers. |
-| `config.target.unknown` | The Gradle and Maven plugins generate `io.github.jubasse:seampact-spring-boot` only. Move the entry to the app whose runner generates it. |
+| `config.target.unknown` | The Gradle and Maven plugins generate `spring-boot` only. Move the entry to the app whose runner generates it. |
 | `config.target.duplicate-id` | Give each entry of `targets` its own `id`. |
 | `config.api.unknown` | `api` or `apis` names an api that no source holds. Use a name from `workspace.yaml`. |
 | `config.api.ambiguous` | Two sources hold that api. Write it as `<source>/<api>`. |
