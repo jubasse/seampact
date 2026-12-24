@@ -6,25 +6,16 @@ use seampact_family_typescript::copied_module_source;
 use seampact_target::GeneratedFile;
 use seampact_target::ImportSpecifierStyle;
 
-/// The runtime modules, by file name in name order, as the package keeps them.
+/// The runtime modules, by file name in name order, as the crate's `runtime` directory keeps them.
 const RUNTIME_SOURCES: [(&str, &str); 3] = [
     (
         "class-validator-schema.ts",
-        include_str!(
-            "../../../packages/targets/codegen-class-validator/validator-runtime/class-validator-schema.ts"
-        ),
+        include_str!("../runtime/class-validator-schema.ts"),
     ),
-    (
-        "constraints.ts",
-        include_str!(
-            "../../../packages/targets/codegen-class-validator/validator-runtime/constraints.ts"
-        ),
-    ),
+    ("constraints.ts", include_str!("../runtime/constraints.ts")),
     (
         "validation-options.ts",
-        include_str!(
-            "../../../packages/targets/codegen-class-validator/validator-runtime/validation-options.ts"
-        ),
+        include_str!("../runtime/validation-options.ts"),
     ),
 ];
 
@@ -44,13 +35,10 @@ pub fn validator_runtime_files(style: ImportSpecifierStyle) -> Vec<GeneratedFile
 mod tests {
     use super::*;
 
-    const RUNTIME_DIRECTORY: &str = concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/../../packages/targets/codegen-class-validator/validator-runtime"
-    );
+    const RUNTIME_DIRECTORY: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/runtime");
 
     #[test]
-    fn the_runtime_is_every_ts_module_of_the_package_in_name_order() {
+    fn the_runtime_is_every_ts_module_of_the_directory_in_name_order() {
         let copied: Vec<String> = validator_runtime_files(ImportSpecifierStyle::Js)
             .into_iter()
             .map(|file| file.path)

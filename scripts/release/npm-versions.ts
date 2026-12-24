@@ -13,6 +13,7 @@ export const PUBLISHED_PACKAGES: readonly string[] = [...PACKED_PACKAGES, ...PAC
 export const UNPUBLISHED_PACKAGES: readonly string[] = [
   "packages/tools/binary",
   "packages/tools/docs-site",
+  "packages/tools/generated-runtimes",
 ];
 
 const MANIFEST = "package.json";

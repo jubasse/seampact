@@ -22,7 +22,7 @@ How each target copies today:
 | Symfony | `php/codegen/runtime/` and `php/symfony/runtime/` | `<ns>\Symfony\Runtime` | as Laravel |
 | Spring Boot | 43 classes in `jvm/seampact-spring-boot/src/main/resources/seampact-spring-runtime/`, plus `SpringDataPages` and `SecurityRefusals` when used | `<package>.spring.runtime` | `package` line rewritten |
 
-Adonis also copies `runtime/vine-support.ts` of its package as `validators/vine-support.ts`, the VineJS module its validators share.
+Adonis also copies `crates/gen-adonis/runtime/vine-support.ts` as `validators/vine-support.ts`, the VineJS module its validators share.
 
 The runtime is already contract-neutral: the Node targets copy it unchanged, Spring rewrites the `package` line, and PHP rewrites the namespace line, drops the shared runtime's `use` lines and refuses any other seampact reference. Three behaviours depend on per-api copies:
 

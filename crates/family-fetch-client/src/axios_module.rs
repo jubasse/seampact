@@ -12,8 +12,7 @@ use crate::options::FetchClientOptions;
 pub const AXIOS_MODULE: &str = "axios";
 
 /// The adapter, written beside the client as is.
-const ADAPTER_SOURCE: &str =
-    include_str!("../../../packages/targets/codegen-axios/runtime/axios-fetch.ts");
+const ADAPTER_SOURCE: &str = include_str!("../runtime/axios-fetch.ts");
 
 const ADAPTER_EXPORT: &str = "fetchOfAxios";
 

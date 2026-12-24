@@ -34,7 +34,7 @@ sym	scripts/package-rules/rules.ts	Role	alias	private
 sym	scripts/package-rules/rules.ts	SCOPE	constant	private		
 sym	scripts/package-rules/rules.ts	SPAWNED_PUBLISH	constant	private		
 sym	scripts/package-rules/rules.ts	TARGET_PEER_EXCEPTIONS	constant	private		A target may not depend on another target, except these named peers: the axios client is the fetch client over the app's axios instance, ...
-sym	scripts/package-rules/rules.ts	UNPUBLISHED_PACKAGES	constant	private		The two packages that are never published; every other npm package is public.
+sym	scripts/package-rules/rules.ts	UNPUBLISHED_PACKAGES	constant	private		The packages that are never published; every other npm package is public.
 sym	scripts/package-rules/rules.ts	VersionFileEdits	alias	export		The version fields of a stamped tree outside the npm manifests and the changesets config.
 sym	scripts/package-rules/rules.ts	Violation	interface	export		
 sym	scripts/package-rules/rules.ts	WHOLE_LINE_COMMENT	constant	private		A comment names a publish without running it: `//`, `#` and the lines of a `/** */` block.

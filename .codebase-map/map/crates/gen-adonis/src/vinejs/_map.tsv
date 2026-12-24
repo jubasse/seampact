@@ -25,7 +25,7 @@ sym	crates/gen-adonis/src/vinejs/shape.rs	operation_input_shape	function	pub		Th
 sym	crates/gen-adonis/src/vinejs/shape.rs	require_schema	function	private	3	
 sym	crates/gen-adonis/src/vinejs/shape.rs	shape_check	function	private	2	
 sym	crates/gen-adonis/src/vinejs/shape.rs	type_shape	function	pub		The shape of one type plan.
-file	crates/gen-adonis/src/vinejs/support.rs	The generated module the `VineJS` validators share: a checked source of the package, copied as it is.
+file	crates/gen-adonis/src/vinejs/support.rs	The generated module the `VineJS` validators share: a checked source of the crate, copied as it is.
 sym	crates/gen-adonis/src/vinejs/support.rs	VINE_STANDARD_SCHEMA	constant	pub		The support module's export that wraps a rendered shape.
 sym	crates/gen-adonis/src/vinejs/support.rs	VINE_SUPPORT_MODULE	constant	pub		The module name of the support source, under the validators directory.
 sym	crates/gen-adonis/src/vinejs/support.rs	VINE_SUPPORT_SOURCE	constant	pub		The support source.

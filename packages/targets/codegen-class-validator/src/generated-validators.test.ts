@@ -277,7 +277,7 @@ describe("a required opaque member must be present, null is a value", () => {
 
 test("the runtime uuid layout is the one codegen-core exports", () => {
   const runtime = readFileSync(
-    new URL("../validator-runtime/constraints.ts", import.meta.url),
+    new URL("../../../../crates/gen-class-validator/runtime/constraints.ts", import.meta.url),
     "utf8",
   );
 

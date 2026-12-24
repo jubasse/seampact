@@ -92,7 +92,7 @@ sym	crates/gen-class-validator/src/operation_input.rs	operation_declarations	fun
 sym	crates/gen-class-validator/src/operation_input.rs	operation_input_module_source	function	pub		The module source of the request DTOs and input adapters.
 sym	crates/gen-class-validator/src/operation_input.rs	require_unknown_keys	function	private	2	
 file	crates/gen-class-validator/src/runtime_files.rs	The class-validator runtime, copied as is at the root of the generated tree: the contract constraints the decorators lack, the strict val...
-sym	crates/gen-class-validator/src/runtime_files.rs	RUNTIME_SOURCES	constant	private		The runtime modules, by file name in name order, as the package keeps them.
+sym	crates/gen-class-validator/src/runtime_files.rs	RUNTIME_SOURCES	constant	private		The runtime modules, by file name in name order, as the crate's `runtime` directory keeps them.
 sym	crates/gen-class-validator/src/runtime_files.rs	validator_runtime_files	function	pub		The files of the copied runtime.
 file	crates/gen-class-validator/src/schema_module.rs	The Standard Schema adapter of each schema planned in one direction, built once at module load over its DTO.
 sym	crates/gen-class-validator/src/schema_module.rs	schema_module_source	function	pub		The module source of the schema adapters of one direction.

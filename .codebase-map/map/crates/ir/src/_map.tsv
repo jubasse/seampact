@@ -453,6 +453,6 @@ sym	crates/ir/src/unions.rs	serialize_tagged	function	private		Writes a known va
 sym	crates/ir/src/unions.rs	tag_of	function	private		The tag of a union value: a missing or non-string tag is a decode error, as in the schema.
 sym	crates/ir/src/unions.rs	tag_place	function	private		
 sym	crates/ir/src/unions.rs	union_tags	function	pub		The tag member and known tags of the union named `definition`, or `None` for a name that is no IR union.
-file	crates/ir/src/version.rs	The IR version and revision this crate reads and writes (ADR 0005 section 2).
+file	crates/ir/src/version.rs	The source of the IR version and revision (ADR 0005 section 2).
 sym	crates/ir/src/version.rs	IR_REVISION	constant	pub		`irRevision`: rises by one with every IR change PR (`schemas/ir/CHANGE-TEMPLATE.md`).
 sym	crates/ir/src/version.rs	IR_VERSION	constant	pub		`irVersion`: 1 until 1.0 and through 1.x.

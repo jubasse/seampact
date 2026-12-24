@@ -13,9 +13,12 @@ export const FRONT_RUNTIME_SPECIFIER = `./${FRONT_RUNTIME_MODULE}${FRONT_MODULE_
 /** The front runtime types every generated front module of a framework re-exports. */
 export const FRONT_RUNTIME_TYPE_NAMES: readonly string[] = ["PlainHeaders", "WithPlainHeaders"];
 
-// The runtime lives in this package as a source two directories above both `src/front-queries` and
-// `dist/front-queries`, shipped by `files`; the front consumers type-check it in their generated tree.
-const RUNTIME_SOURCE_URL = new URL("../../front-runtime/query-runtime.ts", import.meta.url);
+// The runtime is a source of the Rust crate that embeds it, read from this repository; the front consumers
+// type-check it in their generated tree.
+const RUNTIME_SOURCE_URL = new URL(
+  "../../../../../crates/family-front-queries/runtime/query-runtime.ts",
+  import.meta.url,
+);
 
 /** The front runtime, copied as is beside the generated queries. */
 export function frontRuntimeFile(): GeneratedFile {

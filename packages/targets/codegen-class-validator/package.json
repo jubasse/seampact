@@ -24,8 +24,7 @@
   ],
   "type": "module",
   "files": [
-    "dist",
-    "validator-runtime"
+    "dist"
   ],
   "main": "./src/index.ts",
   "exports": {

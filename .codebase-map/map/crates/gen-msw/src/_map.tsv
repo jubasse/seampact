@@ -85,7 +85,7 @@ file	crates/gen-msw/src/refusal_code.rs	The literal refusal codes of the msw tar
 sym	crates/gen-msw/src/refusal_code.rs	ALL	constant	pub		Every code of this module, in declaration order.
 sym	crates/gen-msw/src/refusal_code.rs	OPTIONS_VALIDATE_REQUESTS_UNSUPPORTED	constant	pub		The `validateRequests` option, a form that waits.
 file	crates/gen-msw/src/runtime_module.rs	The runtime the generated handlers call, written beside them as is.
-sym	crates/gen-msw/src/runtime_module.rs	RUNTIME_SOURCE	constant	private		The runtime source, a checked file of the TypeScript package that the generator copies.
+sym	crates/gen-msw/src/runtime_module.rs	RUNTIME_SOURCE	constant	private		The runtime source, a checked TypeScript file of this crate that the generator copies.
 sym	crates/gen-msw/src/runtime_module.rs	runtime_module_source	function	pub		The text of the `runtime.ts` the mocks module imports.
 file	crates/gen-msw/src/success_writing.rs	How a declared success is written on the wire: a payload in the format's success body, a page in the paging style's, or no body.
 sym	crates/gen-msw/src/success_writing.rs	ITEMS_SLOT	constant	private		

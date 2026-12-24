@@ -83,7 +83,7 @@ file	crates/family-fetch-client/src/refusal_code.rs	The literal refusal codes of
 sym	crates/family-fetch-client/src/refusal_code.rs	ALL	constant	pub		Every code of this module, in declaration order.
 sym	crates/family-fetch-client/src/refusal_code.rs	OPTIONS_ERROR_STYLE_INVALID	constant	pub		The `errorStyle` option is not one of the styles.
 file	crates/family-fetch-client/src/runtime_module.rs	The runtime the generated client calls, written beside it as is.
-sym	crates/family-fetch-client/src/runtime_module.rs	RUNTIME_SOURCE	constant	private		The runtime source, a checked file of the TypeScript package that the generator copies.
+sym	crates/family-fetch-client/src/runtime_module.rs	RUNTIME_SOURCE	constant	private		The runtime source, a checked TypeScript file of this crate that the generator copies.
 sym	crates/family-fetch-client/src/runtime_module.rs	runtime_module_source	function	pub		The text of the `runtime.ts` the client module imports.
 file	crates/family-fetch-client/src/type_namespace.rs	The name a generated module imports an output module's types by.
 sym	crates/family-fetch-client/src/type_namespace.rs	NAMESPACE_SUFFIX	constant	private		

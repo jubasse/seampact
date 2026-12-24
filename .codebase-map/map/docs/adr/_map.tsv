@@ -299,8 +299,8 @@ doc	docs/adr/0024-symfony-target.md	##	Spike
 doc	docs/adr/0024-symfony-target.md	##	Consequences		
 doc	docs/adr/0024-symfony-target.md	##	Traceability		
 file	docs/adr/0025-runtime-packaging.md	Status: accepted.
-doc	docs/adr/0025-runtime-packaging.md	#	ADR 0025: Runtime packaging		codegen-core generate hooks server-runtime
-doc	docs/adr/0025-runtime-packaging.md	##	Context		codegen-core
+doc	docs/adr/0025-runtime-packaging.md	#	ADR 0025: Runtime packaging		codegen-core gen-adonis generate hooks server-runtime
+doc	docs/adr/0025-runtime-packaging.md	##	Context		codegen-core gen-adonis
 doc	docs/adr/0025-runtime-packaging.md	##	Options		server-runtime
 doc	docs/adr/0025-runtime-packaging.md	##	Decisions		generate hooks server-runtime
 doc	docs/adr/0025-runtime-packaging.md	###	The runtime packages		server-runtime

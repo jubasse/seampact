@@ -1,0 +1,1 @@
+Typecheck and tests of the runtime files the generators copy into generated trees. Each file lives in `crates/<owner>/runtime/`, beside the crate that embeds it; what it imports is a devDependency of the repository root, the only `node_modules` those directories reach.

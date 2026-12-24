@@ -1,4 +1,4 @@
-//! The IR version and revision this crate reads and writes (ADR 0005 section 2).
+//! The source of the IR version and revision (ADR 0005 section 2).
 
 /// `irVersion`: 1 until 1.0 and through 1.x.
 pub const IR_VERSION: i64 = 1;
@@ -10,7 +10,7 @@ pub const IR_REVISION: i64 = 6;
 mod tests {
     use super::*;
 
-    /// The TypeScript source of the version, the one the IR schemas move with.
+    /// The TypeScript copy of the version, which the spec package publishes with the IR schemas.
     const TYPESCRIPT_VERSION: &str = include_str!("../../../packages/core/spec/src/ir/version.ts");
 
     #[test]

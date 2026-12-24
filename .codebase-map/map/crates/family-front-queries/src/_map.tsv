@@ -35,7 +35,7 @@ sym	crates/family-front-queries/src/front_modules.rs	runtime_indexed_module	func
 file	crates/family-front-queries/src/front_runtime_file.rs	The front runtime every generated front module of a framework imports, copied beside the queries as is.
 sym	crates/family-front-queries/src/front_runtime_file.rs	FRONT_RUNTIME_MODULE	constant	pub		The module name, beside the generated queries, of the copied front runtime.
 sym	crates/family-front-queries/src/front_runtime_file.rs	FRONT_RUNTIME_TYPE_NAMES	constant	pub		The front runtime types every generated front module of a framework re-exports.
-sym	crates/family-front-queries/src/front_runtime_file.rs	RUNTIME_SOURCE	constant	private		The runtime, a checked file of the TypeScript package that the generator copies.
+sym	crates/family-front-queries/src/front_runtime_file.rs	RUNTIME_SOURCE	constant	private		The runtime, a checked TypeScript file of this crate that the generator copies.
 sym	crates/family-front-queries/src/front_runtime_file.rs	front_runtime_file	function	pub		The front runtime, copied as is beside the generated queries.
 file	crates/family-front-queries/src/front_target.rs	The front target adapter: a registry entry is a `static` `FrontTarget` over a row of data, which sets the metadata every front target sha...
 sym	crates/family-front-queries/src/front_target.rs	CLIENT_CONSUMED	constant	private		What a front target reads: the client link, in the styles the compatibility data records.

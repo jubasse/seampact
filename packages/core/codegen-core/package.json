@@ -22,9 +22,7 @@
   ],
   "type": "module",
   "files": [
-    "dist",
-    "front-runtime",
-    "native-docs-runtime"
+    "dist"
   ],
   "main": "./src/index.ts",
   "publishConfig": {

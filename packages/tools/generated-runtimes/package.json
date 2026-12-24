@@ -1,0 +1,13 @@
+{
+  "name": "@seampact/generated-runtimes",
+  "description": "Typechecks and tests the runtime files the generators copy into generated trees, which live beside the Rust crates that embed them.",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "seampact": {
+    "role": "tool"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  }
+}

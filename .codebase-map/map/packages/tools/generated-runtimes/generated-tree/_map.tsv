@@ -1,0 +1,4 @@
+dir	packages/tools/generated-runtimes/generated-tree		Declarations of the modules the generator writes beside a...
+file	packages/tools/generated-runtimes/generated-tree/README.md	Declarations of the modules the generator writes beside a copied runtime, so that the runtime typechecks here.
+file	packages/tools/generated-runtimes/generated-tree/wire-checks.d.ts	The exports of the generated `wire-checks` module that the validator runtimes import.
+sym	packages/tools/generated-runtimes/generated-tree/wire-checks.d.ts	codePointLength	function	export		The exports of the generated `wire-checks` module that the validator runtimes import.

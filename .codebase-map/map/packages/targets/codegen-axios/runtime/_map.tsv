@@ -1,8 +1,0 @@
-dir	packages/targets/codegen-axios/runtime		
-file	packages/targets/codegen-axios/runtime/axios-fetch.ts	
-sym	packages/targets/codegen-axios/runtime/axios-fetch.ts	BODYLESS_STATUSES	constant	private		Statuses whose `Response` cannot carry a body.
-sym	packages/targets/codegen-axios/runtime/axios-fetch.ts	assertAxiosResponse	function	private	2	An interceptor that returns `response.data` hands over the body, not the response the client reads.
-sym	packages/targets/codegen-axios/runtime/axios-fetch.ts	fetchOfAxios	function	export		A `fetch` that sends through your axios instance, so its interceptors, base settings and adapter apply.
-sym	packages/targets/codegen-axios/runtime/axios-fetch.ts	isAxiosResponse	function	private		
-sym	packages/targets/codegen-axios/runtime/axios-fetch.ts	requestUrlOf	function	private	2	
-sym	packages/targets/codegen-axios/runtime/axios-fetch.ts	responseOf	function	private	2	

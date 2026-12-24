@@ -18,5 +18,5 @@ sym	packages/targets/codegen-adonis/src/vinejs/shape.ts	shapeCheck	function	priv
 sym	packages/targets/codegen-adonis/src/vinejs/shape.ts	typeShape	function	export		
 file	packages/targets/codegen-adonis/src/vinejs/vine-support.ts	
 sym	packages/targets/codegen-adonis/src/vinejs/vine-support.ts	VINE_STANDARD_SCHEMA	constant	export		
-sym	packages/targets/codegen-adonis/src/vinejs/vine-support.ts	VINE_SUPPORT_MODULE	constant	export		The generated module the VineJS validators share: a checked source of this package, one directory above both `src` and `dist`, read when ...
+sym	packages/targets/codegen-adonis/src/vinejs/vine-support.ts	VINE_SUPPORT_MODULE	constant	export		The generated module the VineJS validators share: a checked source of the Rust crate that embeds it, read from this repository when an ap...
 sym	packages/targets/codegen-adonis/src/vinejs/vine-support.ts	VINE_SUPPORT_SOURCE	constant	export		
