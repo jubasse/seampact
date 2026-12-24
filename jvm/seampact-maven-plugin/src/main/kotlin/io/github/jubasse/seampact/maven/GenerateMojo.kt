@@ -1,9 +1,9 @@
 package io.github.jubasse.seampact.maven
 
-import io.github.jubasse.seampact.runner.GenerateOutcome
-import io.github.jubasse.seampact.runner.RunSettings
-import io.github.jubasse.seampact.runner.generate
-import io.github.jubasse.seampact.runner.installedSpringRuntimeVersion
+import io.github.jubasse.seampact.runner.ALLOW_LOCAL_VARIABLE
+import io.github.jubasse.seampact.runner.AppLayout
+import io.github.jubasse.seampact.runner.LaunchCommand
+import io.github.jubasse.seampact.runner.LaunchSettings
 import org.apache.maven.model.Resource
 import org.apache.maven.plugins.annotations.LifecyclePhase
 import org.apache.maven.plugins.annotations.Mojo
@@ -14,37 +14,31 @@ import java.nio.file.Path
 import javax.inject.Inject
 
 /**
- * The `generate` goal, bound to `generate-sources`: generates each JVM target entry of the app config into its
- * output root (ADR 0015 "Writing files"), adds the roots to the project's compile sources and their properties files
- * to its resources. Every entry is planned first and the seampact-spring-runtime the compile classpath holds is
- * checked (ADR 0025, G2); one refusal writes nothing. The goal skips when the stamp of its inputs, the runtime's
- * version among them, and its outputs is unchanged.
+ * The `generate` goal, bound to `generate-sources`: the pinned binary generates each target entry of the app config
+ * into its output root (ADR 0015 "Writing files") and writes the app's OpenAPI documents. The spring-boot roots are
+ * added to the project's compile sources and their properties files to its resources. The goal skips the binary's
+ * `generate` when the stamp of its inputs and outputs is unchanged.
  */
 @Mojo(name = "generate", defaultPhase = LifecyclePhase.GENERATE_SOURCES, threadSafe = true, requiresDependencyResolution = ResolutionScope.COMPILE)
 public class GenerateMojo @Inject constructor(repositorySystem: RepositorySystem) : SeampactMojo(repositorySystem) {
     override fun execute() {
-        val settings = runSettings()
-        val layout = layoutOf(settings)
-        val compileClasspath = project.compileClasspathElements.map { Path.of(it) }
-        val roots = layout.entryRoots.map { Path.of(it) }
+        val settings = launchSettings()
+        val layout = appLayout(settings)
+        val installedModules = installedModules()
+        val roots = layout.entries.map { Path.of(it.root) }
         val outputs = roots + (layout.documentDirectories + layout.documentFiles).map { Path.of(it) }
         val stamp = GenerateStamp(buildDirectory.resolve(STAMP_FILE))
-        val inputsHash = inputsHash(settings, layout.pathSources.map { Path.of(it) }, bundleOrigins(layout), installedSpringRuntimeVersion(compileClasspath))
+        val inputsHash = inputsHash(settings, layout, installedModules)
 
         if (stamp.isCurrent(inputsHash, outputs)) {
             log.info("seampact: inputs and generated files unchanged since the last run; nothing to generate.")
         } else {
-            when (val outcome = generate(settings, compileClasspath)) {
-                is GenerateOutcome.Refused -> throw refused(outcome.problems)
-                is GenerateOutcome.Generated -> {
-                    outcome.lines.forEach(log::info)
-                    outcome.warnings.forEach(log::warn)
-                }
-            }
+            runBinary(settings, LaunchCommand.GENERATE, layout, installedModules)
             stamp.record(inputsHash, outputs)
         }
 
-        roots.forEach { root ->
+        // The spring-boot roots only: the binary's other outputs are no Java sources.
+        layout.springEntries.map { Path.of(it.root) }.forEach { root ->
             project.addCompileSourceRoot(root.toString())
             project.addResource(generatedResources(root))
         }
@@ -57,24 +51,21 @@ public class GenerateMojo @Inject constructor(repositorySystem: RepositorySystem
     }
 
     // Every input of a run: the app config as the POM or the file writes it, the `path` source trees, the binary pin,
-    // SEAMPACT_ALLOW_LOCAL, the Spring Boot and Spring Security versions, where each `maven` bundle is served from, the
-    // runtime's version, and the plugin's code.
-    private fun inputsHash(settings: RunSettings, pathSources: List<Path>, bundleOrigins: List<String>, springRuntimeVersion: String?): String {
+    // SEAMPACT_ALLOW_LOCAL, the module versions of the compile classpath, where each `maven` bundle is served from and
+    // the plugin's code.
+    private fun inputsHash(settings: LaunchSettings, layout: AppLayout, installedModules: Map<String, String>): String {
         val inputs = GenerateStamp.Inputs()
         inputs.code("code", pluginCodeArtefacts())
         inputs.text("dsl", settings.dslTree)
         inputs.text("file", if (Files.isRegularFile(configFile)) Files.readString(configFile) else null)
-        inputs.trees("pathSources", pathSources)
+        inputs.trees("pathSources", layout.pathSources.map { Path.of(it) })
         inputs.text("binaryVersion", settings.binary.version)
         inputs.text("binarySha256ByClassifier", settings.binary.sha256ByClassifier.toSortedMap().entries.joinToString(",") { "${it.key}=${it.value}" })
         inputs.text("binaryPath", settings.binary.path)
         inputs.text("binarySha256", settings.binary.sha256)
-        inputs.text("allowLocal", settings.allowLocalVariable)
-        inputs.text("springBoot", settings.springBootVersion)
-        inputs.text("springSecurityWeb", settings.springSecurityWebVersion)
-        inputs.text("springSecurityConfig", settings.springSecurityConfigVersion)
-        inputs.text("bundleOrigins", bundleOrigins.joinToString(","))
-        inputs.text("springRuntime", springRuntimeVersion)
+        inputs.text("allowLocal", settings.environment[ALLOW_LOCAL_VARIABLE])
+        inputs.text("installedModules", installedModules.entries.joinToString(",") { "${it.key}=${it.value}" })
+        inputs.text("bundleOrigins", bundleOrigins(layout).joinToString(","))
 
         return inputs.hash()
     }

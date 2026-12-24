@@ -109,10 +109,3 @@ sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.pathSources	constant	public		
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.runBinary	method	internal		Runs the binary's [command] on the app, or fails the build with what stopped it.
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactTask.kt	SeampactTask.temporaryDirectory	constant	public		Where a run hands the binary the DSL's app config and the unpacked bundles; what it writes there is removed.
-file	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/TaskOutput.kt	
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/TaskOutput.kt	TaskOutput	class	internal		The binary's lines in the build's log: its standard output as it prints, its standard error once the run ends, as warnings when it succee...
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/TaskOutput.kt	TaskOutput.logger	constant	internal		The binary's lines in the build's log: its standard output as it prints, its standard error once the run ends, as warnings when it succee...
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/TaskOutput.kt	TaskOutput.printStandardError	method	public		
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/TaskOutput.kt	TaskOutput.standardError	constant	private		
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/TaskOutput.kt	TaskOutput.standardError	method	public	2	
-sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/TaskOutput.kt	TaskOutput.standardOutput	method	public		

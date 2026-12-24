@@ -34,20 +34,20 @@ class FileAndDslConflictTest {
 
         app.run("seampactGenerate")
 
-        val run = app.launchedRuns().single()
+        val run = app.stub.launchedRuns().single()
         assertTrue("--app-directory ${directory.toRealPath()} --config-name ${SeampactExtension.DSL_NAME}" in run, run)
-        assertEquals(Json.parseToJsonElement(EXPECTED_TREE), Json.parseToJsonElement(ReferenceApp.configCopyOf(app.stubMarker).readText()))
+        assertEquals(Json.parseToJsonElement(EXPECTED_TREE), Json.parseToJsonElement(ReferenceApp.configCopyOf(app.stub.marker).readText()))
         assertEquals(emptyList(), runFilesLeft())
     }
 
     @Test
     fun removesTheDslConfigAfterARefusedRun() {
         val app = appWithDsl()
-        ReferenceApp.failMarkerOf(app.stubMarker).writeText("")
+        ReferenceApp.failMarkerOf(app.stub.marker).writeText("")
 
         app.fail("seampactGenerate")
 
-        assertEquals(1, app.launchedRuns().size)
+        assertEquals(1, app.stub.launchedRuns().size)
         assertEquals(emptyList(), runFilesLeft())
     }
 
@@ -59,7 +59,7 @@ class FileAndDslConflictTest {
         val refused = app.fail("seampactGenerate")
 
         assertTrue("config.file.beside-dsl" in refused.output, refused.output)
-        assertEquals(emptyList(), app.launchedRuns())
+        assertEquals(emptyList(), app.stub.launchedRuns())
     }
 
     private fun appWithDsl(): SampleApp {

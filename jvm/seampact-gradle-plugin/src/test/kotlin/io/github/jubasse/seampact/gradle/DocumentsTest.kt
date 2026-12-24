@@ -18,8 +18,8 @@ class DocumentsTest {
     @Test
     fun aDeletedListedDocumentIsWrittenAgain() {
         val app = SampleApp(directory)
-        app.writeLayout(documentFiles = listOf(DOCUMENT))
-        app.writeGenerated(DOCUMENT, "openapi: 3.1.0")
+        app.stub.writeLayout(documentFiles = listOf(DOCUMENT))
+        app.stub.writeGenerated(DOCUMENT, "openapi: 3.1.0")
         app.writeFileConfigApp()
         app.run("seampactGenerate")
         assertEquals(TaskOutcome.UP_TO_DATE, app.run("seampactGenerate").task(":seampactGenerate")?.outcome)
@@ -34,7 +34,7 @@ class DocumentsTest {
     @Test
     fun runsAgainWhileTheDefaultDocumentsAreUnlisted() {
         val app = SampleApp(directory)
-        app.writeLayout(documentDirectories = listOf("openapi"))
+        app.stub.writeLayout(documentDirectories = listOf("openapi"))
         app.writeFileConfigApp()
         app.run("seampactGenerate")
 

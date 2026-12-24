@@ -3,12 +3,12 @@ package io.github.jubasse.seampact.gradle
 import io.github.jubasse.seampact.runner.ALLOW_LOCAL_VARIABLE
 import io.github.jubasse.seampact.runner.AppLayoutRead
 import io.github.jubasse.seampact.runner.BinarySettings
+import io.github.jubasse.seampact.runner.BuildLogOutput
 import io.github.jubasse.seampact.runner.BuildTool
 import io.github.jubasse.seampact.runner.InstalledModule
 import io.github.jubasse.seampact.runner.LaunchCommand
-import io.github.jubasse.seampact.runner.LaunchOutcome
 import io.github.jubasse.seampact.runner.LaunchSettings
-import io.github.jubasse.seampact.runner.exitText
+import io.github.jubasse.seampact.runner.failureText
 import io.github.jubasse.seampact.runner.runApp
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.ConfigurableFileCollection
@@ -106,15 +106,12 @@ public abstract class SeampactTask : DefaultTask() {
         val read = layoutRead.get()
         read.problem?.let { throw SeampactRefusedException(it) }
 
-        val output = TaskOutput(logger)
+        val output = BuildLogOutput(logger::lifecycle, logger::warn, logger::error)
         val bundles = GradleBundleArtefacts(mavenBundles, moduleCacheRoots.get().map { Path.of(it) })
-        val outcome = runApp(launchSettings(), command, read.layout, installedModules.get(), bundles, output, buildDirectory)
-        output.printStandardError(succeeded = outcome == LaunchOutcome.Exited(0))
-
-        when (outcome) {
-            is LaunchOutcome.Refused -> throw SeampactRefusedException(outcome.text)
-            is LaunchOutcome.Exited -> if (outcome.status != 0) throw SeampactRefusedException(exitText(command, outcome.status))
-        }
+        val failure = runApp(launchSettings(), command, read.layout, installedModules.get(), bundles, output, buildDirectory)
+            .failureText(command)
+        output.printStandardError(succeeded = failure == null)
+        failure?.let { throw SeampactRefusedException(it) }
     }
 
     // The binary reads the build's environment, with SEAMPACT_ALLOW_LOCAL as the task's input holds it.

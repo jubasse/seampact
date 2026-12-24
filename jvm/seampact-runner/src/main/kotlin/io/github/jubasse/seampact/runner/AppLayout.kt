@@ -69,9 +69,6 @@ public fun readAppLayout(settings: LaunchSettings): AppLayoutRead {
     }
 }
 
-/** The line a build fails with when the binary exits with [status]; the binary printed the reason itself. */
-public fun exitText(command: LaunchCommand, status: Int): String = "seampact ${command.command} exited with status $status."
-
 private const val LAYOUT_FORMAT = "seampact-layout/1"
 
 private class CapturedOutput : BinaryOutput {

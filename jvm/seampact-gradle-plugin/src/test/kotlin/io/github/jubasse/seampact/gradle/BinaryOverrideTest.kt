@@ -34,10 +34,10 @@ class BinaryOverrideTest {
         app.writeBuildScript("")
         val noPin = app.fail("seampactGenerate")
         assertTrue("binary.pin-missing" in noPin.output && "embeds no compiler pin" in noPin.output, noPin.output)
-        assertFalse(app.stubMarker.exists(), "no refused binary is ever started")
+        assertFalse(app.stub.marker.exists(), "no refused binary is ever started")
 
         app.writeBuildScript("seampact {\n${app.stubBinaryBlock()}\n}")
         app.run("seampactGenerate")
-        assertTrue(app.stubMarker.exists())
+        assertTrue(app.stub.marker.exists())
     }
 }

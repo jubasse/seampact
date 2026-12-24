@@ -26,7 +26,7 @@ class GeneratedDriftTest {
         val built = app.run("clean", "build", *cached)
 
         assertEquals(TaskOutcome.SUCCESS, built.task(":seampactCheck")?.outcome)
-        val runs = app.launchedRuns().associateBy { it.substringBefore(' ') }
+        val runs = app.stub.launchedRuns().associateBy { it.substringBefore(' ') }
         val buildDirectoryOption = "--build-directory ${directory.toRealPath().resolve("build")}"
         assertTrue(buildDirectoryOption in runs.getValue("check"), runs.getValue("check"))
         assertFalse("--build-directory" in runs.getValue("generate"), runs.getValue("generate"))
@@ -39,14 +39,14 @@ class GeneratedDriftTest {
 
         app.run("seampactGenerate", "seampactCheck", *cached)
 
-        assertEquals(listOf("check", "generate"), app.launchedRuns().map { it.substringBefore(' ') })
+        assertEquals(listOf("check", "generate"), app.stub.launchedRuns().map { it.substringBefore(' ') })
     }
 
     @Test
     fun aRefusedCheckFailsTheBuild() {
         val app = SampleApp(directory)
         app.writeFileConfigApp()
-        ReferenceApp.failMarkerOf(app.stubMarker).writeText("")
+        ReferenceApp.failMarkerOf(app.stub.marker).writeText("")
 
         val drifted = app.fail("seampactCheck", *cached)
 

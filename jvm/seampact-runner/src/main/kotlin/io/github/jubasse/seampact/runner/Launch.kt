@@ -75,6 +75,15 @@ public sealed interface LaunchOutcome {
     }
 }
 
+/** The line a build fails with when the binary exits with [status]; the binary printed the reason itself. */
+public fun exitText(command: LaunchCommand, status: Int): String = "seampact ${command.command} exited with status $status."
+
+/** The text a build fails with after a launch of [command], null when it succeeded. */
+public fun LaunchOutcome.failureText(command: LaunchCommand): String? = when (this) {
+    is LaunchOutcome.Refused -> text
+    is LaunchOutcome.Exited -> if (status == 0) null else exitText(command, status)
+}
+
 /**
  * Runs the pinned seampact binary on the app: the launcher holds no generation logic, so what the binary prints goes
  * to [output] and its exit code comes back, both unchanged.

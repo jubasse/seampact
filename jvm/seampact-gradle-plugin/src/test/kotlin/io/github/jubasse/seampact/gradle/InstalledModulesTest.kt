@@ -87,12 +87,12 @@ class InstalledModulesTest {
         val refused = app.fail("seampactGenerate")
 
         assertTrue("framework.version.unresolved: entry 'server'" in refused.output, refused.output)
-        assertEquals(emptyList(), app.launchedRuns(), "the binary would only warn, so it does not run")
+        assertEquals(emptyList(), app.stub.launchedRuns(), "the binary would only warn, so it does not run")
     }
 
     // The `--installed` values of each launched run, by command.
     private fun installedByCommand(app: SampleApp): Map<String, Map<String, String>> =
-        app.launchedRuns().associate { run ->
+        app.stub.launchedRuns().associate { run ->
             val installed = INSTALLED_OPTION.findAll(run).associate { it.groupValues[1] to it.groupValues[2] }
 
             run.substringBefore(' ') to installed

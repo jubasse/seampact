@@ -1,11 +1,11 @@
 package io.github.jubasse.seampact.maven
 
-import io.github.jubasse.seampact.ir.binary.BinaryPin
-import io.github.jubasse.seampact.ir.binary.BinaryPlatform
-import io.github.jubasse.seampact.ir.bundle.MavenArtefactResolver
-import io.github.jubasse.seampact.ir.bundle.ResolvedArtefact
 import io.github.jubasse.seampact.runner.ArtefactUnresolvedException
 import io.github.jubasse.seampact.runner.BUNDLE_ARTEFACT_TYPE
+import io.github.jubasse.seampact.runner.binary.BinaryPin
+import io.github.jubasse.seampact.runner.binary.BinaryPlatform
+import io.github.jubasse.seampact.runner.bundle.BundleArtefactResolver
+import io.github.jubasse.seampact.runner.bundle.ResolvedBundle
 import org.eclipse.aether.RepositorySystem
 import org.eclipse.aether.RepositorySystemSession
 import org.eclipse.aether.artifact.DefaultArtifact
@@ -26,8 +26,8 @@ internal class ResolverArtefacts(
     private val system: RepositorySystem,
     private val session: RepositorySystemSession,
     private val repositories: List<RemoteRepository>,
-) : MavenArtefactResolver {
-    override fun resolve(coordinates: String): ResolvedArtefact {
+) : BundleArtefactResolver {
+    override fun resolve(coordinates: String): ResolvedBundle {
         val (groupId, artifactId, version) = coordinates.split(":")
         val resolved = try {
             resolveArtifact(DefaultArtifact(groupId, artifactId, NO_CLASSIFIER, BUNDLE_ARTEFACT_TYPE, version))
@@ -35,7 +35,7 @@ internal class ResolverArtefacts(
             throw IOException(unresolved.message, unresolved)
         }
 
-        return ResolvedArtefact(resolved.file, isLocal(resolved.repository))
+        return ResolvedBundle(resolved.file, isLocal(resolved.repository))
     }
 
     /** The pinned binary's file; an [ArtefactUnresolvedException] with Resolver's reason when it cannot be resolved. */

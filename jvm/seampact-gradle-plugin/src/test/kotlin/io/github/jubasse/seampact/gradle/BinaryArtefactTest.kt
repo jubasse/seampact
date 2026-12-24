@@ -37,7 +37,7 @@ class BinaryArtefactTest {
         app.writeBuildScript(versionPin(VERSION, OTHER_SHA256), extraRepositories = fileRepository())
         val mismatch = app.fail("seampactGenerate")
         assertTrue("binary.hash-mismatch" in mismatch.output, mismatch.output)
-        assertFalse(app.stubMarker.exists(), "an artefact with another hash is never started")
+        assertFalse(app.stub.marker.exists(), "an artefact with another hash is never started")
 
         app.writeBuildScript(versionPin(UNPUBLISHED_VERSION, stubSha256), extraRepositories = fileRepository())
         val unresolved = app.fail("seampactGenerate")
@@ -45,13 +45,13 @@ class BinaryArtefactTest {
 
         app.writeBuildScript(versionPin(VERSION, stubSha256), extraRepositories = fileRepository())
         app.run("seampactGenerate")
-        assertTrue(app.stubMarker.exists())
+        assertTrue(app.stub.marker.exists())
         val cached = cachedCopy(stubSha256)
         val firstCopy = Files.readAttributes(cached, BasicFileAttributes::class.java).fileKey()
 
-        app.stubMarker.deleteIfExists()
+        app.stub.marker.deleteIfExists()
         app.run("seampactGenerate", "--rerun-tasks")
-        assertTrue(app.stubMarker.exists())
+        assertTrue(app.stub.marker.exists())
         assertEquals(firstCopy, Files.readAttributes(cached, BasicFileAttributes::class.java).fileKey(), "the cached copy is reused")
     }
 

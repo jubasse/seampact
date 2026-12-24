@@ -23,7 +23,7 @@ class GeneratePluginTest {
     @Test
     fun generatesCompilesAndCaches() {
         val app = SampleApp(directory)
-        app.writeGenerated("${SampleApp.SERVER_ROOT}/seampact-tasks.properties", "springdoc.api-docs.enabled=false")
+        app.stub.writeGenerated("${SampleApp.SERVER_ROOT}/seampact-tasks.properties", "springdoc.api-docs.enabled=false")
         app.writeFileConfigApp()
 
         val first = app.run("compileJava", "processResources", *cached)
@@ -52,8 +52,8 @@ class GeneratePluginTest {
         val unchanged = app.run("compileJava", *cached)
         assertTrue(REUSED_CONFIGURATION_CACHE in unchanged.output, unchanged.output)
 
-        app.writeLayout(outDirectory = MOVED_OUT_DIRECTORY)
-        app.writeGenerated("$MOVED_OUT_DIRECTORY/server/com/example/MovedEndpoints.java", "package com.example;\n\npublic interface MovedEndpoints {\n}")
+        app.stub.writeLayout(outDirectory = MOVED_OUT_DIRECTORY)
+        app.stub.writeGenerated("$MOVED_OUT_DIRECTORY/server/com/example/MovedEndpoints.java", "package com.example;\n\npublic interface MovedEndpoints {\n}")
         app.write("contract/api.yaml", "api: { name: moved }")
         val moved = app.run("compileJava", *cached)
 
@@ -64,8 +64,8 @@ class GeneratePluginTest {
     @Test
     fun onlyTheSpringBootRootsAreJavaSources() {
         val app = SampleApp(directory)
-        app.writeLayout(entries = mapOf("server" to "spring-boot", "web" to "nestjs"))
-        app.writeGenerated("${SampleApp.OUT_DIRECTORY}/web/NotJava.java", "not a Java source")
+        app.stub.writeLayout(entries = mapOf("server" to "spring-boot", "web" to "nestjs"))
+        app.stub.writeGenerated("${SampleApp.OUT_DIRECTORY}/web/NotJava.java", "not a Java source")
         app.writeFileConfigApp()
 
         val compiled = app.run("compileJava")
@@ -78,7 +78,7 @@ class GeneratePluginTest {
     fun aFailedRunSaysWhyEvenWhenQuiet() {
         val app = SampleApp(directory)
         app.writeFileConfigApp()
-        ReferenceApp.failMarkerOf(app.stubMarker).writeText("")
+        ReferenceApp.failMarkerOf(app.stub.marker).writeText("")
 
         val refused = app.fail("seampactGenerate", "--quiet")
 
@@ -89,14 +89,14 @@ class GeneratePluginTest {
     @Test
     fun aLayoutOfAnotherFormatFailsTheSeampactTasksOnly() {
         val app = SampleApp(directory)
-        app.writeLayout(format = "seampact-layout/2")
+        app.stub.writeLayout(format = "seampact-layout/2")
         app.writeFileConfigApp()
 
         app.run("help")
         val refused = app.fail("seampactGenerate")
 
         assertTrue("binary.layout-unreadable" in refused.output && "seampact-layout/2" in refused.output, refused.output)
-        assertEquals(emptyList(), app.launchedRuns())
+        assertEquals(emptyList(), app.stub.launchedRuns())
     }
 
     private companion object {

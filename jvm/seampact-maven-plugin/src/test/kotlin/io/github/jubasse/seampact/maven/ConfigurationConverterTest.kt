@@ -121,7 +121,7 @@ class ConfigurationConverterTest {
             ),
             refused.problems.map { it.where },
         )
-        assertEquals(setOf(ConfigurationConverter.SHAPE_CODE), refused.problems.map { it.code }.toSet())
+        assertEquals(true, refused.problems.all { it.text.startsWith("config.maven.shape (${it.where}): ") })
     }
 
     @Test

@@ -1,8 +1,7 @@
-// seampact-maven-plugin (ADR 0010, ADR 0011): the Maven plugin `io.github.jubasse:seampact-maven-plugin`. Its goal
-// `generate` reads the app config from `seampact.config.yaml` or the plugin's `<configuration>`, gets each api's IR
-// from a pinned bundle or the pinned compiler binary, and generates the spring-boot target into the compile sources;
-// `check` runs the pinned-bundle check and the generated drift. Built here with Gradle (ADR 0010), so `jvm/` keeps one
-// build tool.
+// seampact-maven-plugin (ADR 0010, ADR 0011): the Maven plugin `io.github.jubasse:seampact-maven-plugin`. Its goals
+// `generate` and `check` run the pinned seampact binary on `seampact.config.yaml` or the plugin's `<configuration>`,
+// and `generate` adds the spring-boot roots to the compile sources. Built here with Gradle (ADR 0010), so `jvm/` keeps
+// one build tool.
 
 import io.github.jubasse.seampact.conventions.PublishedModulePlugin
 
@@ -46,6 +45,18 @@ dependencies {
     testRuntimeOnly(libs.junit.platform.launcher)
 }
 
+// The app config's schema of `@seampact/spec`, which types the XML of `<configuration>`, so the schema keeps one source.
+val copyAppSchema = tasks.register<Sync>("copyAppSchema") {
+    from(repositoryRoot.resolve("packages/core/spec/schemas/config/app.schema.json")) {
+        into("io/github/jubasse/seampact/maven")
+    }
+    into(layout.buildDirectory.dir("generated/app-schema"))
+}
+
+sourceSets.main {
+    resources.srcDir(copyAppSchema)
+}
+
 mavenPlugin {
     goalPrefix = "seampact"
 }
@@ -76,11 +87,7 @@ tasks.test {
     systemProperty("seampact.testMaven", testMaven)
     systemProperty("seampact.testMavenSha256", testMavenSha256)
     inputs.property("testMaven", testMaven)
-    inputs.file(repositoryRoot.resolve("packages/core/spec/schemas/config/app.schema.json"))
-    inputs.dir(repositoryRoot.resolve("fixtures/golden/reference"))
-    inputs.dir(repositoryRoot.resolve("fixtures/reference"))
     inputs.dir(repositoryRoot.resolve("scripts/consumers/targets/spring-boot/maven"))
-    inputs.dir(rootProject.file("seampact-spring-boot/src/test/golden"))
     PublishedModulePlugin.declareTestRepositoryInputs(this, publishedModules)
     // The bundle a test publishes to its own repository.
     inputs.file(repositoryRoot.resolve("packages/core/spec/vectors/bundle/vectors.json"))

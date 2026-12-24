@@ -20,7 +20,7 @@ class MavenBundleSourceTest {
 
         app.run("seampactGenerate", "seampactCheck")
 
-        val runs = app.launchedRuns()
+        val runs = app.stub.launchedRuns()
         assertEquals(2, runs.count { "--bundle-directory contract=" in it }, runs.joinToString("\n"))
         val unpacked = runs.filter { it.startsWith("${ReferenceApp.STUB_UNPACKED_LINE} contract:") }
         assertTrue(unpacked.size == 2 && unpacked.all { it.substringAfter(':').isNotBlank() }, runs.joinToString("\n"))
@@ -34,13 +34,13 @@ class MavenBundleSourceTest {
         val refused = app.fail("seampactGenerate")
 
         assertTrue("bundle.source-local" in refused.output && ReferenceApp.VALID_BUNDLE_COORDINATES in refused.output, refused.output)
-        assertEquals(emptyList(), app.launchedRuns())
+        assertEquals(emptyList(), app.stub.launchedRuns())
     }
 
     private fun appWithBundle(allowLocal: Boolean): SampleApp {
         val app = SampleApp(directory)
         ReferenceApp.publishValidBundle(directory.resolve("repository"))
-        app.writeLayout(mavenSources = mapOf("contract" to ReferenceApp.VALID_BUNDLE_COORDINATES), allowLocal = allowLocal)
+        app.stub.writeLayout(mavenSources = mapOf("contract" to ReferenceApp.VALID_BUNDLE_COORDINATES), allowLocal = allowLocal)
         app.write("seampact.config.yaml", SampleApp.CONFIG)
         app.writeBuildScript("repositories { maven { url = uri(\"repository\") } }\nseampact {\n${app.stubBinaryBlock()}\n}")
 

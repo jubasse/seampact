@@ -1,36 +1,23 @@
 package io.github.jubasse.seampact.gradle
 
 import io.github.jubasse.seampact.runner.ALLOW_LOCAL_VARIABLE
+import io.github.jubasse.seampact.runner.fixtures.LaunchedStub
 import io.github.jubasse.seampact.runner.fixtures.ReferenceApp
-import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.add
-import kotlinx.serialization.json.addJsonObject
-import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.put
-import kotlinx.serialization.json.putJsonArray
-import kotlinx.serialization.json.putJsonObject
 import org.gradle.testkit.runner.BuildResult
 import org.gradle.testkit.runner.GradleRunner
 import java.nio.file.Files
 import java.nio.file.Path
-import kotlin.io.path.exists
-import kotlin.io.path.readLines
-import kotlin.io.path.writeText
 
 /**
- * A throwaway Spring Boot app built by TestKit with the plugin under test. The pinned binary is a stub script: it
- * prints the layout the test writes, logs how it is launched and copies the test's tree on `generate`, so no release
- * is needed.
+ * A throwaway Spring Boot app built by TestKit with the plugin under test. The pinned binary is the [LaunchedStub],
+ * so no release is needed.
  */
 internal class SampleApp(val directory: Path) {
-    val stubBinary: Path = directory.resolve("stub-seampact")
-    val stubMarker: Path = directory.resolve("stub-ran")
+    val stub: LaunchedStub
+    val stubBinary: Path get() = stub.binary
 
     init {
-        write("contract/api.yaml", "api: { name: tasks }")
-        ReferenceApp.writeLaunchedStub(stubBinary, stubMarker)
-        writeLayout()
-        writeGenerated("$SERVER_ROOT/com/example/GeneratedEndpoints.java", "package com.example;\n\npublic interface GeneratedEndpoints {\n}")
+        stub = LaunchedStub(directory, OUT_DIRECTORY)
 
         write(
             "settings.gradle.kts",
@@ -41,66 +28,6 @@ internal class SampleApp(val directory: Path) {
         )
         writeBuildScript("")
     }
-
-    /**
-     * Writes the layout the stub prints: each entry of [entries], id to target, under [outDirectory]. The sources are
-     * [mavenSources], or the app's `contract` directory without any. Relative paths are of the app directory.
-     */
-    fun writeLayout(
-        entries: Map<String, String> = mapOf("server" to "spring-boot"),
-        outDirectory: String = OUT_DIRECTORY,
-        mavenSources: Map<String, String> = emptyMap(),
-        documentFiles: List<String> = emptyList(),
-        documentDirectories: List<String> = emptyList(),
-        allowLocal: Boolean = true,
-        format: String = LAYOUT_FORMAT,
-    ) {
-        val layout: JsonObject = buildJsonObject {
-            put("format", format)
-            put("outDir", absolute(outDirectory))
-            put("allowLocal", allowLocal)
-            putJsonArray("entries") {
-                entries.forEach { (id, use) ->
-                    addJsonObject {
-                        put("id", id)
-                        put("use", use)
-                        put("root", absolute("$outDirectory/$id"))
-                    }
-                }
-            }
-            putJsonArray("sources") {
-                if (mavenSources.isEmpty()) {
-                    addJsonObject {
-                        put("name", "contract")
-                        put("path", absolute("contract"))
-                    }
-                }
-                mavenSources.forEach { (name, coordinates) ->
-                    addJsonObject {
-                        put("name", name)
-                        put("maven", coordinates)
-                    }
-                }
-            }
-            putJsonObject("documents") {
-                putJsonArray("files") { documentFiles.forEach { add(absolute(it)) } }
-                putJsonArray("directories") { documentDirectories.forEach { add(absolute(it)) } }
-            }
-        }
-
-        ReferenceApp.layoutFileOf(stubMarker).writeText(layout.toString())
-    }
-
-    private fun absolute(relativePath: String): String = directory.resolve(relativePath).toAbsolutePath().toString()
-
-    /** Adds a file to the tree the stub copies into the app directory on `generate`. */
-    fun writeGenerated(relativePath: String, text: String) {
-        ReferenceApp.writeFile(ReferenceApp.generatedTreeOf(stubMarker), relativePath, text)
-    }
-
-    /** What the stub logged so far, its `layout` runs aside: one line per run, the command and its arguments. */
-    fun launchedRuns(): List<String> =
-        if (stubMarker.exists()) stubMarker.readLines().filterNot { it.startsWith("$LAYOUT_COMMAND ") } else emptyList()
 
     /**
      * Writes the build file, with [seampactBlock] after the plugin's setup, [extraDependencies] in `dependencies` and
@@ -197,20 +124,11 @@ internal class SampleApp(val directory: Path) {
         private val REPOSITORY_PROPERTIES: Path = Path.of("..", "gradle.properties")
 
         private const val RETRY_KEY_PREFIX = "systemProp.org.gradle.internal.repository."
-        private const val LAYOUT_FORMAT = "seampact-layout/1"
-        private const val LAYOUT_COMMAND = "layout"
 
         const val OUT_DIRECTORY = "build/generated/seampact"
         const val SERVER_ROOT = "$OUT_DIRECTORY/server"
 
-        const val CONFIG = """
-            outDir: $OUT_DIRECTORY
-            openapi: none
-            sources:
-              contract: { path: contract }
-            targets:
-              - { id: server, use: spring-boot, api: tasks, options: { package: com.example.tasks.api } }
-            """
+        val CONFIG: String = LaunchedStub.configFor(OUT_DIRECTORY)
 
         fun sha256Of(file: Path): String = ReferenceApp.sha256Of(file)
     }
