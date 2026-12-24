@@ -4,6 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+import { gzipSync } from "node:zlib";
 import { afterEach, describe, expect, it } from "vitest";
 import { bundleLayoutProblems } from "./bundle-layout.ts";
 import { bundleManifest, checkBundleAgainstManifest, repositoryFiles } from "./bundle-manifest.ts";
@@ -29,6 +30,7 @@ const LIBRARY: Coordinate = { group: JVM_GROUP, artifactId: "seampact-hooks" };
 const COMPILER: Coordinate = { group: JVM_GROUP, artifactId: COMPILER_MODULE };
 const ASSET = "seampact-linux-x64";
 const CLASSIFIER = "linux-x86_64";
+const COMPILER_FILE = `${COMPILER_MODULE}-${VERSION}-${CLASSIFIER}.exe.gz`;
 
 const cleanups: (() => void)[] = [];
 
@@ -44,12 +46,12 @@ const temporaryDirectory = (prefix: string) => {
   return directory;
 };
 
-const digest = (algorithm: string, bytes: string) =>
+const digest = (algorithm: string, bytes: string | Uint8Array) =>
   createHash(algorithm).update(bytes).digest("hex");
 
-function writeFile(file: string, text: string): void {
+function writeFile(file: string, content: string | Uint8Array): void {
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, text);
+  writeFileSync(file, content);
 }
 
 const pom = (coordinate: Coordinate, scm = true) =>
@@ -74,13 +76,13 @@ function writeStaged(
   repository: string,
   coordinate: Coordinate,
   fileName: string,
-  text: string,
+  content: string | Uint8Array,
 ): void {
   const file = join(repository, versionDirectory(coordinate, VERSION), fileName);
 
-  writeFile(file, text);
-  writeFile(`${file}.md5`, digest("md5", text));
-  writeFile(`${file}.sha1`, digest("sha1", text));
+  writeFile(file, content);
+  writeFile(`${file}.md5`, digest("md5", content));
+  writeFile(`${file}.sha1`, digest("sha1", content));
   writeFile(`${file}.asc`, "signature");
 }
 
@@ -93,7 +95,7 @@ function stagedBundle(): string {
   writeStaged(repository, LIBRARY, `${base}-sources.jar`, "sources");
   writeStaged(repository, LIBRARY, `${base}-javadoc.jar`, "javadoc");
   writeStaged(repository, COMPILER, `${COMPILER_MODULE}-${VERSION}.pom`, pom(COMPILER));
-  writeStaged(repository, COMPILER, `${COMPILER_MODULE}-${VERSION}-${CLASSIFIER}.exe`, "binary");
+  writeStaged(repository, COMPILER, COMPILER_FILE, gzipSync("binary"));
 
   return repository;
 }
@@ -206,24 +208,32 @@ describe("the bundle layout check", () => {
   it("names a compiler binary whose hash differs from SHA256SUMS, and a missing artefact", () => {
     const repository = stagedBundle();
 
-    writeStaged(
-      repository,
-      COMPILER,
-      `${COMPILER_MODULE}-${VERSION}-${CLASSIFIER}.exe`,
-      "other binary",
-    );
+    writeStaged(repository, COMPILER, COMPILER_FILE, gzipSync("other binary"));
     rmSync(join(repository, versionDirectory(LIBRARY, VERSION)), { recursive: true });
 
     const problems = layoutProblems(repository).join("\n");
 
     expect(problems).toMatch(
       new RegExp(
-        `${CLASSIFIER}\\.exe hashes [0-9a-f]{64}, but SHA256SUMS lists ${releaseSums.get(ASSET)} for ${ASSET}`,
+        `${CLASSIFIER}\\.exe\\.gz unpacks to [0-9a-f]{64}, but SHA256SUMS lists ${releaseSums.get(ASSET)} for ${ASSET}`,
       ),
     );
     expect(problems).toMatch(
       /io\.github\.jubasse:seampact-hooks:1\.2\.3 has no file in the bundle/,
     );
+  });
+
+  it.each([
+    ["not gzip at all", Buffer.from("binary")],
+    ["cut short", gzipSync("binary").subarray(0, 12)],
+  ])("refuses a compiler binary that does not unpack: %s", (_, content) => {
+    const repository = stagedBundle();
+
+    writeStaged(repository, COMPILER, COMPILER_FILE, content);
+
+    expect(layoutProblems(repository)).toEqual([
+      expect.stringMatching(/linux-x86_64\.exe\.gz does not unpack: /),
+    ]);
   });
 });
 
