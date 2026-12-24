@@ -7,12 +7,12 @@ namespace App\Controller;
 use App\Generated\TasksServiceWrites\CreateTaskInput;
 use App\Generated\TasksServiceWrites\CreateTaskResponse201;
 use App\Generated\TasksServiceWrites\CreateTaskResult;
-use App\Generated\TasksServiceWrites\InternalWritesEndpoints;
 use App\Generated\TasksServiceWrites\Symfony\SeampactOperation;
+use App\Generated\TasksServiceWrites\TasksEndpoints;
 use Seampact\ConsumerSuite\SampleData;
 
 /** The `tasksServiceWrites` api's controller: the relayed write creates the task it is given. */
-final class InternalWritesController implements InternalWritesEndpoints
+final class InternalWritesController implements TasksEndpoints
 {
     #[SeampactOperation('createTask')]
     public function createTask(CreateTaskInput $input): CreateTaskResult

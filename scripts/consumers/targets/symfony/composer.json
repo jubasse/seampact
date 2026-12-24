@@ -23,6 +23,9 @@
     "symfony/security-http": "~7.4.0",
     "symfony/validator": "~7.4.0"
   },
+  "require-dev": {
+    "seampact/compiler": "dev-develop"
+  },
   "repositories": [
     {
       "type": "path",
@@ -41,6 +44,16 @@
         "symlink": false,
         "versions": {
           "seampact/symfony": "dev-develop"
+        }
+      }
+    },
+    {
+      "type": "path",
+      "url": "../../../../php/compiler",
+      "options": {
+        "symlink": false,
+        "versions": {
+          "seampact/compiler": "dev-develop"
         }
       }
     },

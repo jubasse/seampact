@@ -9,7 +9,10 @@
 # git repository <work>/contract-repo (<work>/contract-repo-pack-laravel) with the tag v1.0.0. The `input-rules` case's
 # contract, which a config lists as its `inputRules` source, is the bundle `bundle.sh` wrote to the `input-rules`
 # directory beside <bundled>, committed the same way into <work>/contract-repo-input-rules. The app directory is new.
+# `../../php/use-binary.php` then points the app at the `seampact` binary `SEAMPACT_BIN` names, the one its launcher
+# runs.
 set -eu
+: "${SEAMPACT_BIN:?set it to the absolute path of the seampact binary the app generates with}"
 
 work="$1"
 bundled="$2"
@@ -81,6 +84,8 @@ cp "$here/../spring-boot/credentials.json" "$app/credentials.json"
 sed -e "s#\"\.\./\.\./php/suite\"#\"$suite_package\"#" -e "s#\"\.\./\.\./\.\./\.\./php/#\"$repo/php/#" -e "s#\"~7\.4\.0\"#\"$constraint\"#" -e "s#\"php\": \"8\.3\.36\"#\"php\": \"$platform\"#" \
   "$app/composer.json" > "$app/composer.json.new"
 mv "$app/composer.json.new" "$app/composer.json"
+
+php "$here/../../php/use-binary.php" "$app"
 
 integrity=$(cat "$bundled/integrity")
 "$here/../spring-boot/contract-source.sh" "$app" \
