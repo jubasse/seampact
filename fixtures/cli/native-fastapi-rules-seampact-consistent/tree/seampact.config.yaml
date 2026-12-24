@@ -3,4 +3,4 @@ openapi: none
 sources:
   contract: { path: ./contract }
 targets:
-  - {"id":"api","out":"api","use":"pypi:seampact-fastapi","api":"tasks","options":{"rules":"seampact-consistent"}}
+  - {"id":"api","out":"api","use":"fastapi","api":"tasks","options":{"rules":"seampact-consistent"}}

@@ -3,4 +3,4 @@ openapi: none
 sources:
   contract: { path: ./contract }
 targets:
-  - {"id":"api","out":"Api","use":"seampact/symfony","api":"tasks","options":{"catchAll":false}}
+  - {"id":"api","out":"Api","use":"symfony","api":"tasks","options":{"catchAll":false}}

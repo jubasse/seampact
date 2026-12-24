@@ -2,4 +2,4 @@ outDir: src/__generated__
 sources:
   contract: { path: ./contract }
 targets:
-  - {"id":"types","use":"@seampact/codegen-ts","apis":["tasksService"]}
+  - {"id":"types","use":"ts","apis":["tasksService"]}
