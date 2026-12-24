@@ -4,7 +4,7 @@ import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { REPO_ROOT as REPOSITORY_ROOT } from "../golden/repo-root.ts";
-import { buildPackages, packPackages } from "./build-and-pack.ts";
+import { buildPackages, packConsumerPackages } from "./build-and-pack.ts";
 import {
   assembleConsumer,
   PACK_NAME,
@@ -15,7 +15,10 @@ import {
   useTarballs,
   VENDOR_DIRECTORY,
 } from "./consumer-project.ts";
+import { consumerSteps } from "./consumer-steps.ts";
+import { CONSUMER_PACKAGES } from "./packed-packages.ts";
 import { runLocalStep, runStep, runStepExpectingFailure, StepFailure } from "./run-step.ts";
+import { requiredSeampactBinary, seampactVersion } from "./seampact-binary.ts";
 import {
   DEFAULT_VALIDATOR_CHOICE,
   isValidatorChoice,
@@ -23,9 +26,10 @@ import {
   validatorChoice,
 } from "./validator-choice.ts";
 
-// Builds and packs the seampact packages, assembles a test consumer from the template and a target overlay, and
-// installs (with the Playwright browser when an overlay adds a browser project), generates, typechecks and tests it as
-// a user would (ADR 0011 "Unpublished installs for test consumers"). The first failing step ends the run with its exit code.
+// Builds and packs the seampact runtimes and adapters, assembles a test consumer from the template and a target overlay,
+// and installs (with the Playwright browser when an overlay adds a browser project), generates and checks it with the
+// binary `SEAMPACT_BIN` names, typechecks and tests it as a user would (ADR 0011 "Unpublished installs for test
+// consumers"). The first failing step ends the run with its exit code.
 // node scripts/consumers/cli.ts --target <id> [--validators <id>] [--target-option <key>=<value>]... [--pack <name>] [--dir <path>]
 // A target option is written into the target's config entries; one the target does not know fails `generate`, named.
 // `--pack hal` builds a server consumer from the reference contract with `@seampact/pack-hal` applied and runs that
@@ -110,11 +114,13 @@ function defaultDirectory(
 }
 
 function runConsumer({ target, validators, targetOptions, pack, directory }: RunOptions): void {
+  const binary = requiredSeampactBinary();
+  const version = seampactVersion(binary);
   const commit = execFileSync("git", ["rev-parse", "HEAD"], { cwd: REPOSITORY_ROOT })
     .toString()
     .trim();
 
-  buildPackages(REPOSITORY_ROOT);
+  buildPackages(REPOSITORY_ROOT, "inherit", CONSUMER_PACKAGES);
   runLocalStep(`assemble the '${target}' consumer on ${validators} in ${directory}`, () => {
     prepareConsumerDirectory(directory);
     assembleConsumer({
@@ -129,7 +135,11 @@ function runConsumer({ target, validators, targetOptions, pack, directory }: Run
     });
   });
 
-  const tarballs = packPackages(REPOSITORY_ROOT, join(directory, VENDOR_DIRECTORY));
+  const tarballs = packConsumerPackages(
+    REPOSITORY_ROOT,
+    join(directory, VENDOR_DIRECTORY),
+    version,
+  );
 
   runLocalStep("list the tarballs in the consumer's package.json", () =>
     useTarballs(directory, tarballs, target),
@@ -151,16 +161,11 @@ function runConsumer({ target, validators, targetOptions, pack, directory }: Run
     });
   }
 
-  for (const [title, args] of [
-    ["generate", ["exec", "seampact", "generate"]],
-    ["check", ["exec", "seampact", "check"]],
-    ["typecheck", ["exec", "tsc", "--noEmit"]],
-    ["test", ["exec", "vitest", "run"]],
-  ] as const) {
-    runStep({ title, command: "pnpm", args, cwd: directory });
+  for (const [title, command, args] of consumerSteps(binary)) {
+    runStep({ title, command, args, cwd: directory });
   }
 
-  checkNamesHandEdit(directory);
+  checkNamesHandEdit(binary, directory);
 }
 
 // The package a consumer's overlays add for a Vitest browser project, whose browser the run installs.
@@ -187,7 +192,7 @@ interface OutputManifest {
 }
 
 // A generated file edited by hand makes `check` fail naming the file; the file is restored afterwards.
-function checkNamesHandEdit(directory: string): void {
+function checkNamesHandEdit(binary: string, directory: string): void {
   const outputDirectory = join(directory, EDITED_OUTPUT_DIRECTORY);
   const manifest: OutputManifest = JSON.parse(
     readFileSync(join(outputDirectory, MANIFEST_FILE), "utf8"),
@@ -205,8 +210,8 @@ function checkNamesHandEdit(directory: string): void {
     runStepExpectingFailure(
       {
         title: "check after a hand edit",
-        command: "pnpm",
-        args: ["exec", "seampact", "check"],
+        command: binary,
+        args: ["check"],
         cwd: directory,
       },
       first.path,

@@ -131,7 +131,7 @@ differences:
     from: "broken.config.txt:2:1"
     to: "broken.config.txt:2:2"
   - id: cli-test-command-usage-stderr
-    reason: The Rust CLI has the `test` and `layout` commands and the TS CLI does not, so the usage text ends with the lines of `test client`, `test server` and `layout`; on stderr the first takes the place of the closing empty line.
+    reason: The Rust CLI has the `test` and `layout` commands and the `--version` argument and the TS CLI does not, so the usage text ends with the lines of `test client`, `test server`, `layout` and `--version`; on stderr the first takes the place of the closing empty line.
     decision: docs/adr/0031-rust-core.md#seampact-test
     applies:
       fixtures: ["cli/help", "cli/unknown-command", "cli/unknown-option", "cli/unknown-test-command", "cli/bundle-second-output"]
@@ -141,7 +141,7 @@ differences:
     from: ""
     to: "  test client --target <id> [--apis <list>] [--report <path>] -- <driver command>"
   - id: cli-test-command-usage-stderr-added
-    reason: The Rust CLI has the `test` and `layout` commands and the TS CLI does not, so the usage text ends with the lines of `test client`, `test server` and `layout`; on stderr the rest follows.
+    reason: The Rust CLI has the `test` and `layout` commands and the `--version` argument and the TS CLI does not, so the usage text ends with the lines of `test client`, `test server`, `layout` and `--version`; on stderr the rest follows.
     decision: docs/adr/0031-rust-core.md#seampact-test
     applies:
       fixtures: ["cli/help", "cli/unknown-command", "cli/unknown-option", "cli/unknown-test-command", "cli/bundle-second-output"]
@@ -149,7 +149,7 @@ differences:
       pointer: /stderr/*
     change: added
   - id: cli-test-command-usage-stdout
-    reason: The Rust CLI has the `test` and `layout` commands and the TS CLI does not, so the usage text ends with the lines of `test client`, `test server` and `layout`; on stdout the first takes the place of the closing empty line.
+    reason: The Rust CLI has the `test` and `layout` commands and the `--version` argument and the TS CLI does not, so the usage text ends with the lines of `test client`, `test server`, `layout` and `--version`; on stdout the first takes the place of the closing empty line.
     decision: docs/adr/0031-rust-core.md#seampact-test
     applies:
       fixtures: ["cli/help-command", "cli/help-flag"]
@@ -159,7 +159,7 @@ differences:
     from: ""
     to: "  test client --target <id> [--apis <list>] [--report <path>] -- <driver command>"
   - id: cli-test-command-usage-stdout-added
-    reason: The Rust CLI has the `test` and `layout` commands and the TS CLI does not, so the usage text ends with the lines of `test client`, `test server` and `layout`; on stdout the rest follows.
+    reason: The Rust CLI has the `test` and `layout` commands and the `--version` argument and the TS CLI does not, so the usage text ends with the lines of `test client`, `test server`, `layout` and `--version`; on stdout the rest follows.
     decision: docs/adr/0031-rust-core.md#seampact-test
     applies:
       fixtures: ["cli/help-command", "cli/help-flag"]
@@ -266,3 +266,23 @@ differences:
     change: value
     from: "cli.not-available: The flag '--watch' is not available yet. Fix: Use `init`, `seampact compile`, `generate`, `check`, `lint`, `diff`, `explain` or `bundle`."
     to: "cli.not-available: The flag '--watch' is not available yet. Fix: Use `init`, `seampact compile`, `generate`, `check`, `lint`, `diff`, `explain`, `bundle`, `test` or `layout`."
+  - id: init-starter-config-comment
+    reason: "The starter config names its target by its short id, so its comment no longer names the npm package of the 1.x generator."
+    decision: docs/adr/0031-rust-core.md#target-ids
+    applies:
+      fixtures: ["cli/init-starter", "cli/init-blank"]
+      output: cli-files
+      pointer: /written/seampact.config.yaml/6
+    change: value
+    from: "  # The TypeScript types of the api (npm package @seampact/codegen-ts). Add a server or a client target beside it."
+    to: "  # The TypeScript types of the api. Add a server or a client target beside it."
+  - id: init-starter-config-use
+    reason: "The starter config of `init` writes the short id of the types target: the Rust CLI refuses the 1.x package name."
+    decision: docs/adr/0031-rust-core.md#target-ids
+    applies:
+      fixtures: ["cli/init-starter", "cli/init-blank"]
+      output: cli-files
+      pointer: /written/seampact.config.yaml/8
+    change: value
+    from: "    use: \"@seampact/codegen-ts\""
+    to: "    use: ts"

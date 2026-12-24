@@ -1,5 +1,5 @@
   - id: server
-    use: "@seampact/codegen-nestjs"
+    use: nestjs
     apis: [tasks, tasksService, tasksServiceWrites, tasksDevices, tasksResponses, tasksPaging, inputRules]
     options:
       bodyValidation: true
@@ -12,7 +12,7 @@
   # The same server with the route of the 'allow-listed-framework-route' boot variant allow-listed, which that
   # variant loads in place of the one above.
   - id: server-allow-listed
-    use: "@seampact/codegen-nestjs"
+    use: nestjs
     apis: [tasks, tasksService, tasksServiceWrites, tasksDevices, tasksResponses, tasksPaging, inputRules]
     options:
       bodyValidation: true
@@ -25,7 +25,7 @@
   # The same server with the framework-route check switched off, which the 'framework-route-check-off' boot
   # variants load in place of the first one.
   - id: server-route-check-off
-    use: "@seampact/codegen-nestjs"
+    use: nestjs
     apis: [tasks, tasksService, tasksServiceWrites, tasksDevices, tasksResponses, tasksPaging, inputRules]
     options:
       bodyValidation: true
@@ -37,7 +37,7 @@
   # The tasks api's server with the hook check switched off and the 'health' operation filtered out, which the
   # 'hook-check-off' and 'filtered-out-handler' boot variants load in place of the first one's.
   - id: server-hook-check-off
-    use: "@seampact/codegen-nestjs"
+    use: nestjs
     apis: [tasks]
     options:
       bodyValidation: true

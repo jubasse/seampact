@@ -1,8 +1,8 @@
-//! Command lines no oracle case runs: no command, the waiting flags, and a compile error under
-//! `lint` and `diff`.
+//! Command lines no oracle case runs: no command, `--version`, the waiting flags, and a compile
+//! error under `lint` and `diff`.
 
 use camino::{Utf8Path, Utf8PathBuf};
-use seampact_cli::{EXIT_REFUSED, EXIT_USAGE};
+use seampact_cli::{EXIT_REFUSED, EXIT_SUCCESS, EXIT_USAGE};
 
 mod common;
 
@@ -23,6 +23,32 @@ fn no_command_is_a_usage_error_that_prints_the_usage() -> TestResult {
         "{}",
         io.stderr
     );
+
+    Ok(())
+}
+
+#[test]
+fn version_prints_the_version_alone() -> TestResult {
+    let (exit, io) = run(Utf8Path::new("."), &["--version"])?;
+
+    assert_eq!(exit, EXIT_SUCCESS, "{}", io.stderr);
+    assert_eq!(io.stdout, format!("{}\n", env!("CARGO_PKG_VERSION")));
+    assert_eq!(io.stderr, "");
+
+    Ok(())
+}
+
+#[test]
+fn version_refuses_an_argument_it_would_not_read() -> TestResult {
+    let (exit, io) = run(Utf8Path::new("."), &["--version", "--config"])?;
+
+    assert_eq!(exit, EXIT_USAGE, "{}", io.stdout);
+    assert!(
+        io.stderr.contains("`--version` takes no argument."),
+        "{}",
+        io.stderr
+    );
+    assert_eq!(io.stdout, "");
 
     Ok(())
 }

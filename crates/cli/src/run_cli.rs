@@ -10,13 +10,13 @@ use seampact_cli_config::{
 };
 use seampact_generate::LocalBundles;
 use seampact_paths::node_path;
-use seampact_target::Registry;
+use seampact_target::{GENERATOR_VERSION, Registry};
 use seampact_test_harness::SuiteProfile;
 use seampact_writer::HandEditPolicy;
 
 use crate::bundle_command::{BundleCommandOptions, BundleOutputFlag, bundle_command};
 use crate::check_command::{CheckOptions, check_command};
-use crate::command::Command;
+use crate::command::{Command, VERSION_ARGUMENT, VERSION_USAGE};
 use crate::compile_command::{CompileOutputs, EditorSchemasMode, compile_command};
 use crate::config_location::{ConfigLocation, command_config_location, config_location};
 use crate::diff_command::diff_command;
@@ -73,6 +73,10 @@ pub(crate) fn run_command_with(
         return Ok(EXIT_SUCCESS);
     }
 
+    if command_name == VERSION_ARGUMENT {
+        return Ok(print_version(rest, io));
+    }
+
     // What follows `--` on a `test` line belongs to the driver command, flags included.
     let is_test_line = command_name == Command::Test.as_str();
     let waiting_flag = rest
@@ -110,6 +114,16 @@ pub(crate) fn run_command_with(
         Command::Test => run_test(rest, io),
         Command::Layout => run_layout(rest, io),
     }
+}
+
+fn print_version(rest: &[String], io: &mut dyn CliIo) -> i32 {
+    if !rest.is_empty() {
+        return usage_error(io, "`--version` takes no argument.");
+    }
+
+    io.stdout(&format!("{GENERATOR_VERSION}\n"));
+
+    EXIT_SUCCESS
 }
 
 /// [`run_command`] as the binary runs it: an error prints its message and exits with 1, as an
@@ -817,7 +831,7 @@ fn usage_text() -> String {
     let lines: Vec<&str> = Command::ALL.iter().map(|command| command.usage()).collect();
 
     format!(
-        "Usage: seampact <command> [options]\n\nCommands:\n{}\n",
+        "Usage: seampact <command> [options]\n\nCommands:\n{}\n{VERSION_USAGE}\n",
         lines.join("\n")
     )
 }

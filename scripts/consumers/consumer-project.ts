@@ -62,7 +62,7 @@ const TEST_DIRECTORY = "test";
 const TEST_FILE = /\.test\.mts$/;
 const PACK_OVERLAY_NOTES = "README.md";
 
-// The template config's `use:` value of its `validators` entry, replaced by the chosen provider package.
+// The template config's `use:` value of its `validators` entry, replaced by the chosen validator target.
 const VALIDATORS_PLACEHOLDER = "{{validators}}";
 
 // The template's `validators` entry and the `validators` link lines of an overlay, which a validator the target
@@ -163,7 +163,7 @@ export function assembleConsumer(options: {
   useInputRules(options.validators, options.repositoryRoot, directory);
 
   const linkedEntries =
-    options.validators.package === undefined ? withoutValidatorsLinks : keepAsWritten;
+    options.validators.use === undefined ? withoutValidatorsLinks : keepAsWritten;
   const overlayEntries = (entries: string) =>
     withTargetOptions(linkedEntries(entries), options.targetOptions ?? []);
 
@@ -247,9 +247,9 @@ function useValidators(choice: ValidatorChoice, directory: string): void {
 
   writeFileSync(
     configFile,
-    choice.package === undefined
+    choice.use === undefined
       ? withoutValidatorsEntry(config)
-      : config.replace(VALIDATORS_PLACEHOLDER, choice.package),
+      : config.replace(VALIDATORS_PLACEHOLDER, choice.use),
   );
   addDependencies(join(directory, PACKAGE_FILE), choice.dependencies);
 }

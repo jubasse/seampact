@@ -1,14 +1,17 @@
 // The NestJS consumer of the registry proof: the test consumer of `scripts/consumers` (template and `nestjs` overlay,
 // zod validators) with every published `@seampact/*` package at the release version from one npm registry, the
-// rehearsal's local one or npmjs, in place of the checkout's tarballs. It installs, generates, checks, typechecks and
-// runs the http suite's `default`, `hand-written` and `boot` profiles as a user's app would.
+// rehearsal's local one or npmjs, in place of the checkout's tarballs. It installs, generates and checks with the
+// release's `seampact` binary, which `SEAMPACT_BIN` names, typechecks and runs the http suite's `default`,
+// `hand-written` and `boot` profiles as a user's app would.
 //   node scripts/release/registry-proof/node-consumer.ts --registry <url> --version <version> --dir <new-dir>
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { stringify } from "yaml";
 import { assembleConsumer } from "../../consumers/consumer-project.ts";
+import { consumerSteps } from "../../consumers/consumer-steps.ts";
 import { runStep, StepFailure } from "../../consumers/run-step.ts";
+import { requiredSeampactBinary, seampactVersion } from "../../consumers/seampact-binary.ts";
 import { DEFAULT_VALIDATOR_CHOICE, validatorChoice } from "../../consumers/validator-choice.ts";
 import { REPO_ROOT as REPOSITORY_ROOT } from "../../golden/repo-root.ts";
 import { isJsonRecord } from "../json-record.ts";
@@ -38,13 +41,6 @@ const SEAMPACT_PREFIX = "@seampact/";
 // The full dependency tree of the consumer, well under this.
 const LISTING_MAX_BYTES = 64 * 1024 * 1024;
 const DEPENDENCY_FIELDS = ["dependencies", "devDependencies", "optionalDependencies"] as const;
-
-const CONSUMER_STEPS: readonly (readonly [string, readonly string[]])[] = [
-  ["generate", ["exec", "seampact", "generate"]],
-  ["check", ["exec", "seampact", "check"]],
-  ["typecheck", ["exec", "tsc", "--noEmit"]],
-  ["test", ["exec", "vitest", "run"]],
-];
 
 /** The consumer's manifest with each published package added at exactly [version]. */
 export function withPublishedPackages(
@@ -110,6 +106,20 @@ function newDirectory(written: string): string {
   return directory;
 }
 
+// The generated code takes the binary's version, and the installed runtimes take the release's.
+function releaseBinary(version: string): string {
+  const binary = requiredSeampactBinary();
+  const binaryVersion = seampactVersion(binary);
+
+  if (binaryVersion !== version) {
+    throw new ReleaseError(
+      `SEAMPACT_BIN=${binary} is seampact ${binaryVersion}, not the release ${version}: name the binary of the release.`,
+    );
+  }
+
+  return binary;
+}
+
 function assembleFromRegistry(directory: string, registry: string, version: string): void {
   const commit = execFileSync("git", ["rev-parse", "HEAD"], { cwd: REPOSITORY_ROOT })
     .toString()
@@ -170,6 +180,7 @@ function main(): void {
   }
 
   const version = releaseVersion(values.version);
+  const binary = releaseBinary(version);
   const directory = newDirectory(values.dir);
 
   assembleFromRegistry(directory, values.registry, version);
@@ -181,8 +192,8 @@ function main(): void {
     runStep({ title: "install", command: "pnpm", args: INSTALL_ARGS, cwd: directory });
     checkInstalledVersions(directory, version);
 
-    for (const [title, args] of CONSUMER_STEPS) {
-      runStep({ title, command: "pnpm", args, cwd: directory });
+    for (const [title, command, args] of consumerSteps(binary)) {
+      runStep({ title, command, args, cwd: directory });
     }
   } catch (error) {
     if (error instanceof StepFailure) throw new ReleaseError(error.message);

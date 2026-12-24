@@ -58,7 +58,9 @@ sym	crates/cli/src/command.rs	Command	enum	pub(crate)		One command of the CLI.
 sym	crates/cli/src/command.rs	Command.ALL	constant	pub(crate)		Every command, in the order of the usage text.
 sym	crates/cli/src/command.rs	Command.as_str	method	pub(crate)	2	
 sym	crates/cli/src/command.rs	Command.from_name	method	pub(crate)		
-sym	crates/cli/src/command.rs	Command.usage	method	pub(crate)	4	The command's lines of the usage text.
+sym	crates/cli/src/command.rs	Command.usage	method	pub(crate)	5	The command's lines of the usage text.
+sym	crates/cli/src/command.rs	VERSION_ARGUMENT	constant	pub(crate)		The argument that prints the version of the binary, given in place of a command.
+sym	crates/cli/src/command.rs	VERSION_USAGE	constant	pub(crate)		The line of [`VERSION_ARGUMENT`] in the usage text, after the commands.
 file	crates/cli/src/compile_command.rs	`seampact compile`: compiles the sources the targets use, then writes IR files and editor schemas when asked.
 sym	crates/cli/src/compile_command.rs	CompileOutputs	struct	pub(crate)		What `compile` writes besides checking the contracts.
 sym	crates/cli/src/compile_command.rs	EditorSchemasMode	enum	pub(crate)		Whether `compile` writes the editor schemas of its sources.
@@ -306,6 +308,7 @@ sym	crates/cli/src/run_cli.rs	listed	function	private	2	`a`, `b` or `c`.
 sym	crates/cli/src/run_cli.rs	not_available	function	private	2	
 sym	crates/cli/src/run_cli.rs	pack_contract_of	function	private	2	The contract a pack profile reads, or the usage message refusing `--contract` and `--apis`.
 sym	crates/cli/src/run_cli.rs	plugin_run_of	function	private	4	The run `generate`, `check` or `layout` reads, or the usage message refusing its flags.
+sym	crates/cli/src/run_cli.rs	print_version	function	private	2	
 sym	crates/cli/src/run_cli.rs	quoted_commands	function	private	2	`seampact compile`, then the other names, each in backticks.
 sym	crates/cli/src/run_cli.rs	required_server_option	function	private	2	
 sym	crates/cli/src/run_cli.rs	run_bundle	function	private	2	
@@ -326,7 +329,7 @@ sym	crates/cli/src/run_cli.rs	run_test_server	function	private	2
 sym	crates/cli/src/run_cli.rs	split_at_driver_separator	function	private		The arguments before `--`, and the command after it when the line has one.
 sym	crates/cli/src/run_cli.rs	test_server_options	function	private	2	The run `test server` asks for, or the usage message refusing its options.
 sym	crates/cli/src/run_cli.rs	text_option	function	private	28	
-sym	crates/cli/src/run_cli.rs	usage_error	function	pub(crate)	28	Prints a `cli.usage` problem and the usage text, and answers the usage exit code.
+sym	crates/cli/src/run_cli.rs	usage_error	function	pub(crate)	29	Prints a `cli.usage` problem and the usage text, and answers the usage exit code.
 sym	crates/cli/src/run_cli.rs	usage_text	function	private	3	
 file	crates/cli/src/stop.rs	What stops a read of the CLI: problems the user fixes, or a failure of the run.
 sym	crates/cli/src/stop.rs	Stop	enum	pub(crate)		What stops a read that gives a value.

@@ -1,5 +1,12 @@
 //! The commands of the CLI, in the order the usage text lists them, with their usage lines.
 
+/// The argument that prints the version of the binary, given in place of a command.
+pub(crate) const VERSION_ARGUMENT: &str = "--version";
+
+/// The line of [`VERSION_ARGUMENT`] in the usage text, after the commands.
+pub(crate) const VERSION_USAGE: &str =
+    "  --version                                Print the version of seampact.";
+
 /// One command of the CLI.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub(crate) enum Command {

@@ -199,6 +199,9 @@ export async function runBaselineRoute(
     query: decoded(routeId, request).query,
     headers: request.headers,
     body: request.body,
+    // Beside the input, the caller and the scope the generated boundary hands a Node handler.
+    principal,
+    scopes: route.scoped ? { channel: scopes[0] } : {},
   };
 
   if (!route.idempotent)
@@ -392,12 +395,14 @@ function pagedReply(
 
   if (nextCursor === undefined) return { status: output.status, body: items };
 
-  const separator = request.url.includes("?") ? "&" : "?";
+  // A query-only reference, as the generated boundary writes it.
+  const queryStart = request.url.indexOf("?");
+  const query = queryStart === -1 ? "" : `${request.url.slice(queryStart + 1)}&`;
 
   return {
     status: output.status,
     body: items,
-    headers: { link: `<${request.url}${separator}cursor=${nextCursor}>; rel="next"` },
+    headers: { link: `<?${query}cursor=${nextCursor}>; rel="next"` },
   };
 }
 

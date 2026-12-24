@@ -2,12 +2,12 @@
   # refuses a declared `ETag` response header, so the notes operations that declare one are left out and
   # the suite reports their cases as refused.
   - id: client-suite-paging
-    use: "@seampact/codegen-fetch"
+    use: fetch
     apis: [tasksPaging]
     link:
       types: types
   - id: client-suite-responses
-    use: "@seampact/codegen-fetch"
+    use: fetch
     apis: [tasksResponses]
     link:
       types: types
