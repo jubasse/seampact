@@ -5,8 +5,9 @@ use camino::Utf8Path;
 use seampact_json::escape_pointer;
 use serde_json::Value;
 
-use crate::generator_version::{RECORDED_TYPESCRIPT_VERSION, RUST_VERSION};
+use crate::generator_version::RECORDED_TYPESCRIPT_VERSION;
 use crate::native_tokens::{NativeLanguage, native_tokens};
+use crate::stabilized::{VERSION_TOKEN, stabilized_text, version_literal_positions};
 use crate::tool_compare::sha256_hex;
 use crate::{Mismatch, MismatchKind};
 
@@ -38,18 +39,6 @@ const HEADER_SUFFIX: &str = "\". Do not edit.";
 
 /// What a Python generator's `use` string starts with; its header names the distribution without it.
 const PYPI_PREFIX: &str = "pypi:";
-
-/// The token sequences that lead to the version literal of a generated file: a TypeScript route
-/// table's `generatorVersion:`, the `GENERATED_BY =` constant of a PHP contract class, a Java
-/// binding's `generatorVersion() { return`, and the `generated_by=` argument and
-/// `GENERATED_BY: _typing.Final =` constant of the Python targets.
-const VERSION_LITERAL_PREFIXES: [&[&str]; 5] = [
-    &["generatorVersion", ":"],
-    &["GENERATED_BY", "="],
-    &["generatorVersion", "(", ")", "{", "return"],
-    &["generated_by", "="],
-    &["GENERATED_BY", ":", "_typing", ".", "Final", "="],
-];
 
 /// What the generator's own version is written as, in a `generatorVersion` property, before a
 /// comparison.
@@ -101,14 +90,15 @@ pub fn generated_file_mismatch(
     actual_text: &str,
     short_id_of: &dyn Fn(&str) -> Option<String>,
 ) -> Option<Mismatch> {
+    let stable_actual_text = stabilized_text(path, actual_text, None);
     let expected_header = normalized_header(expected_text, short_id_of);
-    let actual_header = normalized_header(actual_text, short_id_of);
+    let actual_header = normalized_header(&stable_actual_text, short_id_of);
     let expected_tokens = with_generator_version_token(
         comparable_tokens(path, &expected_header),
-        RECORDED_TYPESCRIPT_VERSION,
+        &[RECORDED_TYPESCRIPT_VERSION, VERSION_TOKEN],
     );
     let actual_tokens =
-        with_generator_version_token(comparable_tokens(path, &actual_header), RUST_VERSION);
+        with_generator_version_token(comparable_tokens(path, &actual_header), &[VERSION_TOKEN]);
 
     if expected_tokens == actual_tokens {
         return None;
@@ -211,29 +201,12 @@ fn typescript_short_id(generator: &str, short_id_of: &dyn Fn(&str) -> Option<Str
         .unwrap_or_else(|| package_name.to_owned())
 }
 
-/// The tokens with the string that follows each version property and is exactly `version`
-/// replaced by one fixed token; another string, key or text that merely holds the version is kept.
+/// The tokens with each version literal that holds one of `versions` replaced by one fixed token.
 fn with_generator_version_token<'text>(
     mut tokens: Vec<&'text str>,
-    version: &str,
+    versions: &[&str],
 ) -> Vec<&'text str> {
-    let positions: Vec<usize> = VERSION_LITERAL_PREFIXES
-        .iter()
-        .flat_map(|prefix| {
-            tokens
-                .windows(prefix.len() + 1)
-                .enumerate()
-                .filter(|(_, window)| {
-                    window.starts_with(prefix)
-                        && window
-                            .last()
-                            .is_some_and(|literal| is_string_of(literal, version))
-                })
-                .map(move |(start, _)| start + prefix.len())
-        })
-        .collect();
-
-    for position in positions {
+    for position in version_literal_positions(&tokens, versions) {
         if let Some(token) = tokens.get_mut(position) {
             *token = GENERATOR_VERSION_TOKEN;
         }
@@ -242,24 +215,18 @@ fn with_generator_version_token<'text>(
     tokens
 }
 
-/// Whether `token` is a single or double quoted string whose content is exactly `text`.
-fn is_string_of(token: &str, text: &str) -> bool {
-    ['"', '\''].into_iter().any(|quote| {
-        token
-            .strip_prefix(quote)
-            .and_then(|rest| rest.strip_suffix(quote))
-            == Some(text)
-    })
+/// The tokens of a generated file as its language reads them, each a slice of `text`.
+pub(crate) fn file_tokens<'text>(path: &str, text: &'text str) -> Vec<&'text str> {
+    match NativeLanguage::of_path(path) {
+        Some(language) => native_tokens(language, text),
+        None => source_tokens(text),
+    }
 }
 
 /// The tokens of a file, with the two TypeScript formatter rewrites undone in `.ts` and `.tsx`: a
 /// `,` right before a closing `>`, and the leading `|` of a union.
 fn comparable_tokens<'text>(path: &str, text: &'text str) -> Vec<&'text str> {
-    if let Some(language) = NativeLanguage::of_path(path) {
-        return native_tokens(language, text);
-    }
-
-    let tokens = source_tokens(text);
+    let tokens = file_tokens(path, text);
     let is_typescript = TYPESCRIPT_EXTENSIONS
         .iter()
         .any(|extension| path.ends_with(extension));
@@ -538,6 +505,7 @@ fn value_mismatch(pointer: &str, expected: Option<Value>, actual: Option<Value>)
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::generator_version::RUST_VERSION;
 
     fn no_package(_: &str) -> Option<String> {
         None
@@ -778,6 +746,30 @@ mod tests {
         assert!(differs(&recorded, &quoted("2.5.0"), "generatorVersion"));
         assert!(differs(&recorded, &recorded, "generatorVersion"));
         assert!(differs(&rust, &rust, "generatorVersion"));
+    }
+
+    #[test]
+    fn a_blessed_version_accepts_this_version_and_no_other() {
+        let blessed = quoted(VERSION_TOKEN);
+        let header = |version: &str| {
+            format!("// Generated by seampact {version} (ts) from api \"tasks\". Do not edit.\n")
+        };
+
+        assert!(!differs(
+            &blessed,
+            &quoted(RUST_VERSION),
+            "generatorVersion"
+        ));
+        assert!(differs(&blessed, &quoted("2.5.0"), "generatorVersion"));
+        assert!(
+            generated_file_mismatch(
+                "a.ts",
+                &header(VERSION_TOKEN),
+                &header(RUST_VERSION),
+                &no_package,
+            )
+            .is_none()
+        );
     }
 
     #[test]

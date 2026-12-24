@@ -24,6 +24,7 @@ mod raw_text;
 mod rule_ids;
 mod run;
 mod run_root;
+mod stabilized;
 mod subject;
 mod time_limit;
 mod tool_cases;
