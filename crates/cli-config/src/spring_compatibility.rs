@@ -4,15 +4,15 @@
 use seampact_json::{JsonObject, JsonValue, object_of, stringify_json};
 use seampact_target::{
     CodeLanguage, CompatibilityKey, CompatibilityMatrix, FrameworkSupport, Generator,
-    RuntimeVerdict, runtime_verdict, written_for_versions,
 };
 
 use crate::check_level::MatrixCheckLevel;
 use crate::compatibility_check::{
-    CompatibilityOutcome, EntryTarget, check_allow_untested, check_framework_version,
-    majors_text_of,
+    CompatibilityOutcome, EntryTarget, InstalledMinor, check_allow_untested,
+    check_framework_version, majors_text_of,
 };
 use crate::installed_modules::{InstalledModules, JvmModule, listed_coordinates};
+use crate::installed_runtime::{runtime_missing_problem, runtime_version_problem};
 use crate::installed_version::InstalledVersion;
 use crate::{CliProblem, TargetEntrySettings, entry_where, located_problem};
 
@@ -87,7 +87,14 @@ pub(crate) fn check_spring_entries(
 
         match spring_boot_version(entry, framework, installed) {
             Ok(version) => {
-                check_framework_version(entry, framework, &version, level, &mut outcome);
+                check_framework_version(
+                    entry,
+                    framework,
+                    &version,
+                    InstalledMinor::Unchecked,
+                    level,
+                    &mut outcome,
+                );
             }
             Err(problem) => outcome.problems.push(*problem),
         }
@@ -241,44 +248,13 @@ fn runtime_problem(
     location: String,
 ) -> Option<CliProblem> {
     let runtime = JvmModule::SpringRuntime.coordinates();
-    let generator_version = target.metadata().version;
-    let generator = format!("`{} {generator_version}`", target.metadata().id);
-    let install = format!("declare the dependency `{runtime}:{generator_version}`");
+    let install = format!(
+        "declare the dependency `{runtime}:{}`",
+        target.metadata().version
+    );
     let Some(version) = installed.version_of(JvmModule::SpringRuntime) else {
-        return Some(located_problem(
-            "runtime.missing",
-            format!(
-                "{generator} generates code that imports `{runtime}`, which this app does not install."
-            ),
-            &format!("Install it at the generator's version: {install}."),
-            location,
-        ));
+        return Some(runtime_missing_problem(runtime, target, &install, location));
     };
 
-    let (message, fix) = match runtime_verdict(version, generator_version) {
-        RuntimeVerdict::Serves => return None,
-        RuntimeVerdict::OlderPatch => (
-            format!("`{runtime} {version}` is older than the generator, {generator}."),
-            format!("Install the runtime at `{generator_version}` or a later patch: {install}."),
-        ),
-        RuntimeVerdict::OtherMinor => {
-            let written_for = written_for_versions(generator_version);
-
-            (
-                format!(
-                    "`{runtime} {version}` is installed, {generator} generates for `{written_for}`."
-                ),
-                format!(
-                    "Install the runtime at the generator's version ({install}), or move the generator to the runtime's version, `{version}`."
-                ),
-            )
-        }
-    };
-
-    Some(located_problem(
-        "runtime.version-mismatch",
-        message,
-        &fix,
-        location,
-    ))
+    runtime_version_problem(runtime, version, target, &install, location)
 }

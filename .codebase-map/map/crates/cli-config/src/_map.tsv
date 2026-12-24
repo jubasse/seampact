@@ -62,6 +62,7 @@ sym	crates/cli-config/src/compatibility_check.rs	CompatibilityEntry	struct	pub		
 sym	crates/cli-config/src/compatibility_check.rs	CompatibilityInput	struct	pub		What `check_compatibility` reads: the entries with their installed versions.
 sym	crates/cli-config/src/compatibility_check.rs	CompatibilityOutcome	struct	pub		What the check finds: problems at the `error` level of `checks.matrix`, warnings otherwise.
 sym	crates/cli-config/src/compatibility_check.rs	EntryTarget	struct	pub		A target entry with the generator its `use` names.
+sym	crates/cli-config/src/compatibility_check.rs	InstalledMinor	enum	pub(crate)		The minor of an installed framework, which only a framework with a floor is checked by.
 sym	crates/cli-config/src/compatibility_check.rs	InstalledVersions	struct	pub		The versions installed for one entry: its framework and each library its artefacts import.
 sym	crates/cli-config/src/compatibility_check.rs	OWN_VALIDATORS_ARTEFACT	constant	private	2	The artefact whose own validators import their library, as `OWN_VALIDATORS_ARTEFACT` of the node-server boundary files.
 sym	crates/cli-config/src/compatibility_check.rs	TestedSubject	struct	private		The majors a framework or a library is tested on.
@@ -74,11 +75,12 @@ sym	crates/cli-config/src/compatibility_check.rs	check_framework_version	functio
 sym	crates/cli-config/src/compatibility_check.rs	check_library	function	private	2	
 sym	crates/cli-config/src/compatibility_check.rs	foreign_framework_problems	function	private	2	
 sym	crates/cli-config/src/compatibility_check.rs	framework_id_of	function	private	3	The framework of an `allowUntested` item: the text before its last `@`, all but the last character when it has none, as `slice(0, lastInd...
+sym	crates/cli-config/src/compatibility_check.rs	is_below_floor	function	private	2	Whether `major`.`minor` is below the `<major>.<minor>` floor, which the matrix load checked.
 sym	crates/cli-config/src/compatibility_check.rs	is_selected	function	private	2	
 sym	crates/cli-config/src/compatibility_check.rs	known_ids	function	private	2	
 sym	crates/cli-config/src/compatibility_check.rs	libraries_in_use	function	private	2	
 sym	crates/cli-config/src/compatibility_check.rs	majors_text	function	private	2	
-sym	crates/cli-config/src/compatibility_check.rs	majors_text_of	function	pub(crate)	2	The tested majors of `framework`, as a message lists them.
+sym	crates/cli-config/src/compatibility_check.rs	majors_text_of	function	pub(crate)	3	The tested majors of `framework`, as a message lists them.
 sym	crates/cli-config/src/compatibility_check.rs	matrix_record_of	function	private	3	The record the matrix holds for the entry's target; none for a target the matrix does not record.
 sym	crates/cli-config/src/compatibility_check.rs	own_validators_library_problems	function	private	2	
 sym	crates/cli-config/src/compatibility_check.rs	read_installed_versions	function	private	2	The versions installed for `each`, whose target the matrix records as `record`; the problems of what is missing go to `problems`.
@@ -87,6 +89,18 @@ sym	crates/cli-config/src/compatibility_check.rs	tested_major_warnings	function	
 sym	crates/cli-config/src/compatibility_check.rs	tested_majors_of	function	private	3	
 sym	crates/cli-config/src/compatibility_check.rs	tested_on_of	function	private		
 sym	crates/cli-config/src/compatibility_check.rs	unrecorded_target_problems	function	private	2	
+file	crates/cli-config/src/composer_packages.rs	The packages Composer installed for a PHP project: the nearest `composer.json` from a directory up, and the `installed.json` of its vendo...
+sym	crates/cli-config/src/composer_packages.rs	COMPOSER_FILE	constant	private		
+sym	crates/cli-config/src/composer_packages.rs	ComposerInstall	struct	pub(crate)		The packages installed for one project, by name.
+sym	crates/cli-config/src/composer_packages.rs	ComposerInstall.package	method	pub(crate)	4	The package `name`, `None` when Composer did not install it.
+sym	crates/cli-config/src/composer_packages.rs	ComposerInstallProblem	enum	pub(crate)		Why nothing is known of what a project installed.
+sym	crates/cli-config/src/composer_packages.rs	ComposerPackage	struct	pub(crate)		One package as `installed.json` records it.
+sym	crates/cli-config/src/composer_packages.rs	DEFAULT_VENDOR_DIRECTORY	constant	private		
+sym	crates/cli-config/src/composer_packages.rs	INSTALLED_FILE	constant	private		Where Composer 2 records what it installed, below the vendor directory.
+sym	crates/cli-config/src/composer_packages.rs	packages_of	function	private	2	
+sym	crates/cli-config/src/composer_packages.rs	read_composer_install	function	pub(crate)		Reads the packages installed for the project of `directory`, which may not exist yet.
+sym	crates/cli-config/src/composer_packages.rs	read_json	function	private	3	
+sym	crates/cli-config/src/composer_packages.rs	vendor_directory_of	function	private	2	`config.vendor-dir` of `composer.json`, `vendor` when it writes none.
 file	crates/cli-config/src/config_file.rs	One `seampact.config.yaml` read with the loader's YAML rules: size, syntax and reserved keys.
 sym	crates/cli-config/src/config_file.rs	ConfigText	enum	private	3	
 sym	crates/cli-config/src/config_file.rs	DUPLICATE_KEY_MESSAGE	constant	private		
@@ -216,6 +230,10 @@ sym	crates/cli-config/src/installed_modules.rs	JvmModule.coordinates	method	pub	
 sym	crates/cli-config/src/installed_modules.rs	JvmModule.from_coordinates	method	private		
 sym	crates/cli-config/src/installed_modules.rs	ParseInstalledModulesError	enum	pub		Why the values of `--installed` are refused.
 sym	crates/cli-config/src/installed_modules.rs	listed_coordinates	function	pub(crate)		The coordinates of every module, as a message lists them.
+file	crates/cli-config/src/installed_runtime.rs	The refusals of the runtime package an app installed for the code of a native target, in the words every ecosystem shares.
+sym	crates/cli-config/src/installed_runtime.rs	generator_of	function	private	3	
+sym	crates/cli-config/src/installed_runtime.rs	runtime_missing_problem	function	pub(crate)		The refusal of a run whose app does not install `runtime`, which `install` adds.
+sym	crates/cli-config/src/installed_runtime.rs	runtime_version_problem	function	pub(crate)		The refusal of the installed `version` of `runtime`, `None` when it serves the code `target` generates.
 file	crates/cli-config/src/installed_version.rs	The installed version of a framework or library package, read from its `package.json` in the `node_modules` directories from a lookup dir...
 sym	crates/cli-config/src/installed_version.rs	DeclaredMajor	enum	private		What the `package.json` declares, or why it cannot be read.
 sym	crates/cli-config/src/installed_version.rs	FRAMEWORK_MISSING_CODE	constant	pub(crate)		The code of the problem for a package that is not installed in the project.
@@ -227,6 +245,7 @@ sym	crates/cli-config/src/installed_version.rs	LARGEST_EXACT_MAJOR	constant	priv
 sym	crates/cli-config/src/installed_version.rs	PACKAGE_MANIFEST	constant	private		
 sym	crates/cli-config/src/installed_version.rs	PNP_FILES	constant	private		
 sym	crates/cli-config/src/installed_version.rs	declared_major	function	private	2	
+sym	crates/cli-config/src/installed_version.rs	major_minor_of	function	pub(crate)		The major and minor of `^([0-9]+)\.([0-9]+)`, `None` when the version does not start so.
 sym	crates/cli-config/src/installed_version.rs	major_of	function	private	2	The major of `^v?(0|[1-9][0-9]*)\.`, `None` when the version does not start so.
 sym	crates/cli-config/src/installed_version.rs	missing_package_problem	function	private	2	
 sym	crates/cli-config/src/installed_version.rs	read_installed_version	function	pub		Reads the installed version of `package_name` from `lookup_directory` up; `entry_where` names the entry in a problem.
@@ -250,6 +269,7 @@ sym	crates/cli-config/src/lib.rs	check_level	module	private
 sym	crates/cli-config/src/lib.rs	cli_io	module	private		
 sym	crates/cli-config/src/lib.rs	cli_problem	module	private		
 sym	crates/cli-config/src/lib.rs	compatibility_check	module	private		
+sym	crates/cli-config/src/lib.rs	composer_packages	module	private		
 sym	crates/cli-config/src/lib.rs	config_file	module	private		
 sym	crates/cli-config/src/lib.rs	config_kind	module	private		
 sym	crates/cli-config/src/lib.rs	config_names	module	private		
@@ -264,6 +284,7 @@ sym	crates/cli-config/src/lib.rs	error	module	private
 sym	crates/cli-config/src/lib.rs	find_root_config	module	private		
 sym	crates/cli-config/src/lib.rs	framework_route_entry	module	private		
 sym	crates/cli-config/src/lib.rs	installed_modules	module	private		
+sym	crates/cli-config/src/lib.rs	installed_runtime	module	private		
 sym	crates/cli-config/src/lib.rs	installed_version	module	private		
 sym	crates/cli-config/src/lib.rs	key_path	module	private		
 sym	crates/cli-config/src/lib.rs	key_problem	module	private		
@@ -274,6 +295,7 @@ sym	crates/cli-config/src/lib.rs	operations_filter	module	private
 sym	crates/cli-config/src/lib.rs	package_json	module	private		
 sym	crates/cli-config/src/lib.rs	package_manager	module	private		
 sym	crates/cli-config/src/lib.rs	path_containment	module	private		
+sym	crates/cli-config/src/lib.rs	php_compatibility	module	private		
 sym	crates/cli-config/src/lib.rs	problems	module	private		
 sym	crates/cli-config/src/lib.rs	read_app_config	module	private		
 sym	crates/cli-config/src/lib.rs	read_root_config	module	private		
@@ -334,6 +356,18 @@ sym	crates/cli-config/src/package_manager.rs	install_fix	function	pub		The fix o
 sym	crates/cli-config/src/package_manager.rs	package_manager_from	function	private	3	
 sym	crates/cli-config/src/package_manager.rs	package_manager_in	function	private	2	
 file	crates/cli-config/src/path_containment.rs	Whether one resolved path lies under another, by their text: the config's paths are not real paths.
+file	crates/cli-config/src/php_compatibility.rs	The checks of an app's PHP entries against what Composer installed in the project of each output directory: the framework's version and t...
+sym	crates/cli-config/src/php_compatibility.rs	RUNTIME_VERSION_DECLARATION	constant	private		What precedes the version on the line declaring it, as the release stamps it.
+sym	crates/cli-config/src/php_compatibility.rs	RUNTIME_VERSION_FILE	constant	private		The file of `seampact/codegen` that declares the runtime's version, which the boot check of the generated code compares with (ADR 0025 "V...
+sym	crates/cli-config/src/php_compatibility.rs	SHARED_RUNTIME_PACKAGE	constant	private		The package every PHP target's runtime requires, whose constant versions them all.
+sym	crates/cli-config/src/php_compatibility.rs	UNREADABLE_CODE	constant	private		
+sym	crates/cli-config/src/php_compatibility.rs	UNRESOLVED_CODE	constant	private		
+sym	crates/cli-config/src/php_compatibility.rs	check_php_entries	function	pub(crate)		Checks the PHP entries of `targets`.
+sym	crates/cli-config/src/php_compatibility.rs	check_php_framework	function	private	2	
+sym	crates/cli-config/src/php_compatibility.rs	php_support	function	pub(crate)		The record the matrix holds for a PHP target; `None` for any other target.
+sym	crates/cli-config/src/php_compatibility.rs	runtime_constant	function	private	2	The version the installed `seampact/codegen` declares, or why it cannot be read.
+sym	crates/cli-config/src/php_compatibility.rs	runtime_problem	function	private	2	The refusal of the runtime of the entry's target, whose package is `runtime_package`.
+sym	crates/cli-config/src/php_compatibility.rs	unknown_install_problem	function	private	2	
 file	crates/cli-config/src/problems.rs	The problems a pure check refuses with: the error side of a `Result` that carries a value.
 sym	crates/cli-config/src/problems.rs	Problems	struct	pub		The problems that refuse a step; none when the step already printed its diagnostics.
 sym	crates/cli-config/src/problems.rs	Problems.IntoIter	typedef	public		

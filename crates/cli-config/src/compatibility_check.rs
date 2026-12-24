@@ -14,9 +14,10 @@ use crate::check_level::MatrixCheckLevel;
 use crate::installed_modules::InstalledModules;
 use crate::installed_version::{
     FRAMEWORK_MISSING_CODE, InstalledPackageRole, InstalledVersion, InstalledVersionOutcome,
-    read_installed_version,
+    major_minor_of, read_installed_version,
 };
 use crate::package_manager::{DependencyKind, install_fix};
+use crate::php_compatibility::{check_php_entries, php_support};
 use crate::spring_compatibility::{check_spring_entries, spring_boot_support};
 use crate::target_entry_settings::{ConfiguredTargetEntry, TargetEntrySettings};
 use crate::{CliConfigError, CliProblem, entry_where, located_problem};
@@ -32,6 +33,15 @@ pub struct CompatibilityOutcome {
     pub problems: Vec<CliProblem>,
     /// What the run reports and goes on.
     pub warnings: Vec<CliProblem>,
+}
+
+/// The minor of an installed framework, which only a framework with a floor is checked by.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum InstalledMinor {
+    /// The minor read with the major.
+    Known(u64),
+    /// The ecosystem records no floor, so the minor is not read.
+    Unchecked,
 }
 
 /// A target entry with the generator its `use` names.
@@ -82,7 +92,8 @@ struct TestedSubject<'subject> {
 
 /// Reads each entry's installed framework version from its output directory, where the generated
 /// code resolves its imports, then checks the entries against `matrix`; a Spring Boot entry is
-/// checked against `installed_modules`, which only its build tool knows.
+/// checked against `installed_modules`, which only its build tool knows, and a PHP entry against
+/// what Composer installed.
 ///
 /// # Errors
 ///
@@ -95,11 +106,18 @@ pub fn check_app_compatibility(
     matrix: &CompatibilityMatrix,
 ) -> Result<CompatibilityOutcome, CliConfigError> {
     let mut outcome = check_spring_entries(targets, installed_modules, level, matrix);
+    let php = check_php_entries(targets, level, matrix);
+
+    outcome.problems.extend(php.problems);
+    outcome.warnings.extend(php.warnings);
+
     let mut entries = Vec::with_capacity(targets.len());
     let mut problems = Vec::new();
 
     for each in targets {
-        if spring_boot_support(each.target, matrix).is_some() {
+        if spring_boot_support(each.target, matrix).is_some()
+            || php_support(each.target, matrix).is_some()
+        {
             continue;
         }
 
@@ -236,7 +254,14 @@ fn check_entry(
     let libraries = record.libraries.as_deref().unwrap_or_default();
 
     check_allow_untested(entry, framework, libraries, outcome);
-    check_framework_version(entry, framework, installed, level, outcome);
+    check_framework_version(
+        entry,
+        framework,
+        installed,
+        InstalledMinor::Unchecked,
+        level,
+        outcome,
+    );
 }
 
 /// Checks the `allowUntested` items of `entry` against the framework and libraries of its target.
@@ -264,6 +289,7 @@ pub(crate) fn check_framework_version(
     entry: &TargetEntrySettings,
     framework: &FrameworkSupport,
     installed: &InstalledVersion,
+    minor: InstalledMinor,
     level: MatrixCheckLevel,
     outcome: &mut CompatibilityOutcome,
 ) {
@@ -295,6 +321,26 @@ pub(crate) fn check_framework_version(
         return;
     }
 
+    if let Some(floor) = &framework.floor
+        && is_below_floor(installed.major, minor, floor)
+    {
+        outcome.problems.push(located_problem(
+            "config.matrix.incompatible",
+            format!(
+                "{} {} is installed, and the target '{}' works on {} {floor} or later only.",
+                framework.package, installed.version, entry.use_name, framework.id
+            ),
+            &format!(
+                "Install {} {floor} or later, major {}.",
+                framework.package,
+                majors_text_of(framework)
+            ),
+            entry_where(&entry.id, None),
+        ));
+
+        return;
+    }
+
     let tested_majors = tested_majors_of(framework);
 
     report_untested_major(
@@ -307,6 +353,15 @@ pub(crate) fn check_framework_version(
         level,
         outcome,
     );
+}
+
+/// Whether `major`.`minor` is below the `<major>.<minor>` floor, which the matrix load checked.
+fn is_below_floor(major: u64, minor: InstalledMinor, floor: &str) -> bool {
+    let InstalledMinor::Known(minor) = minor else {
+        return false;
+    };
+
+    major_minor_of(floor).is_some_and(|floor| (major, minor) < floor)
 }
 
 fn check_library(

@@ -175,6 +175,7 @@ sym	crates/oracle/src/lib.rs	job_threads	module	private
 sym	crates/oracle/src/lib.rs	matcher	module	private		
 sym	crates/oracle/src/lib.rs	native_tokens	module	private		
 sym	crates/oracle/src/lib.rs	native_tree	module	private		
+sym	crates/oracle/src/lib.rs	php_install	module	private		
 sym	crates/oracle/src/lib.rs	raw_text	module	private		
 sym	crates/oracle/src/lib.rs	rule_ids	module	private		
 sym	crates/oracle/src/lib.rs	run	module	private		
@@ -245,6 +246,14 @@ sym	crates/oracle/src/native_tree.rs	NATIVE_CASE_PREFIX	constant	private		The na
 sym	crates/oracle/src/native_tree.rs	NATIVE_TREE_DIRECTORY	constant	private		The directory below the repository root that holds one directory per native target id, and below it one tree per case variant.
 sym	crates/oracle/src/native_tree.rs	read_native_tree	function	pub(crate)		The files the 1.x runtime wrote for the native case at `case_path` (`.../native-<id>-<variant>`), by path relative to the project root, w...
 sym	crates/oracle/src/native_tree.rs	tree_directory_of	function	private	2	`fixtures/expected/native/<id>/<variant>` of the case: the id is the longest recorded target id the case name continues, the variant the ...
+file	crates/oracle/src/php_install.rs	The installed packages a PHP app of the harness holds, which `generate` and `check` read.
+sym	crates/oracle/src/php_install.rs	BARE_PROJECT	constant	private		Its autoload maps every directory below the root, so any `outDir` loads.
+sym	crates/oracle/src/php_install.rs	COMPOSER_FILE	constant	private		
+sym	crates/oracle/src/php_install.rs	FRAMEWORKS	constant	private		A tested version of each framework a PHP target generates for.
+sym	crates/oracle/src/php_install.rs	RUNTIMES	constant	private		The seampact runtime packages; a checkout installs them as `dev-*`.
+sym	crates/oracle/src/php_install.rs	RUNTIME_VERSION_FILE	constant	private		
+sym	crates/oracle/src/php_install.rs	install_php_packages	function	pub		Writes into `root` what Composer installs for a PHP app, its runtime at this build's version, and a `composer.json` when `root` holds none.
+sym	crates/oracle/src/php_install.rs	write	function	private	4	
 file	crates/oracle/src/raw_text.rs	The text of a JSON file with the accepted differences taken out, so what is left can be held to byte identity: layout, string escapes, nu...
 sym	crates/oracle/src/raw_text.rs	ACCEPTED_VALUE_MARK	constant	private		What stands in the text for a value that an intended difference accepts.
 sym	crates/oracle/src/raw_text.rs	AcceptedPointers	struct	pub(crate)		The pointers of the accepted mismatches of one file, by what they accept.
@@ -317,6 +326,7 @@ sym	crates/oracle/src/run.rs	selected_fixtures	function	private	4
 sym	crates/oracle/src/run.rs	text_member_order	function	private	2	Half deltas compare without member order, as `is_unobservable_member_order` holds them.
 sym	crates/oracle/src/run.rs	tree_problems	function	private	2	The whole-tree problems: expected outputs of no compiled fixture, `excluded.json` keys naming no fixture.
 file	crates/oracle/src/run_root.rs	The run root of a CLI case: a fresh copy of its `tree/` in a temporary directory, with the bare repository of its `git-source/` beside th...
+sym	crates/oracle/src/run_root.rs	COMPOSER_FILE	constant	private		
 sym	crates/oracle/src/run_root.rs	GIT_ENVIRONMENT	constant	private		The author, committer and dates of `git-source.ts`: the same case gives the same repository on every machine.
 sym	crates/oracle/src/run_root.rs	GIT_SOURCE_DIRECTORY	constant	private		
 sym	crates/oracle/src/run_root.rs	GIT_SOURCE_REPOSITORY	constant	pub		The bare repository the harness builds from `git-source/`, relative to the run root.
@@ -334,6 +344,7 @@ sym	crates/oracle/src/run_root.rs	commit_tags	function	private	2
 sym	crates/oracle/src/run_root.rs	copy_tree	function	private	2	Copies every file and directory below `source` into `target`; a symbolic link is refused, since no case holds one and a copy would follow...
 sym	crates/oracle/src/run_root.rs	empty_work_tree	function	private	2	
 sym	crates/oracle/src/run_root.rs	git	function	private	21	
+sym	crates/oracle/src/run_root.rs	install_packages_of_php_project	function	private	2	A PHP case writes its `composer.json` alone: what Composer would install goes beside it.
 sym	crates/oracle/src/run_root.rs	prepared_run_root	function	pub		A fresh run root for `case`: its tree copied, its git source built when it has one.
 sym	crates/oracle/src/run_root.rs	restamp_stub_package_versions	function	private	2	Gives the Rust version to each stub `@seampact/*` package of the tree whose `version` is the recorded TypeScript one, as the Rust build c...
 sym	crates/oracle/src/run_root.rs	restamped_manifest	function	private	2	The text of a `package.json` whose `version` is the recorded TypeScript version, written with the Rust version; `None` for any other mani...

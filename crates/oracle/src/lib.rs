@@ -19,6 +19,7 @@ mod job_threads;
 mod matcher;
 mod native_tokens;
 mod native_tree;
+mod php_install;
 mod raw_text;
 mod rule_ids;
 mod run;
@@ -61,6 +62,7 @@ pub use generated_compare::{
 pub use glob::{FixtureGlob, entry_glob_matches};
 pub use job_threads::{THREADS_VARIABLE, WORKER_STACK_BYTES, thread_cap_from_environment};
 pub use matcher::{ComparedFile, DifferenceLedger, MatchOutcome, entry_matches};
+pub use php_install::install_php_packages;
 pub use rule_ids::{
     RULE_COVERAGE_FILE, RuleIdCheck, RuleIdRegistry, StagePorting, StageRuleIds, check_rule_ids,
     rule_id_check,
