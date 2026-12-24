@@ -434,3 +434,25 @@ doc	docs/adr/0032-go-targets.md	##	What rests on reading alone
 doc	docs/adr/0032-go-targets.md	##	Spike		
 doc	docs/adr/0032-go-targets.md	##	Consequences		
 doc	docs/adr/0032-go-targets.md	##	Traceability		
+file	docs/adr/0033-rust-targets.md	Status: accepted
+doc	docs/adr/0033-rust-targets.md	#	ADR 0033: The axum and actix-web server targets		generate
+doc	docs/adr/0033-rust-targets.md	##	Context		
+doc	docs/adr/0033-rust-targets.md	##	Options		
+doc	docs/adr/0033-rust-targets.md	##	Decisions		generate
+doc	docs/adr/0033-rust-targets.md	###	Crates		generate
+doc	docs/adr/0033-rust-targets.md	###	The generated tree		
+doc	docs/adr/0033-rust-targets.md	###	Names and types		generate
+doc	docs/adr/0033-rust-targets.md	###	Placement on axum		
+doc	docs/adr/0033-rust-targets.md	###	Placement on actix-web		generate
+doc	docs/adr/0033-rust-targets.md	###	The check order		
+doc	docs/adr/0033-rust-targets.md	###	Idempotency		
+doc	docs/adr/0033-rust-targets.md	###	App input rules		
+doc	docs/adr/0033-rust-targets.md	###	The boot check		
+doc	docs/adr/0033-rust-targets.md	###	Options		
+doc	docs/adr/0033-rust-targets.md	###	Compatibility floors		
+doc	docs/adr/0033-rust-targets.md	###	Refused by name or waiting		generate
+doc	docs/adr/0033-rust-targets.md	###	The consumer and the proof		
+doc	docs/adr/0033-rust-targets.md	###	Delivery		
+doc	docs/adr/0033-rust-targets.md	##	Sources and spike		
+doc	docs/adr/0033-rust-targets.md	##	Consequences		
+doc	docs/adr/0033-rust-targets.md	##	Traceability		
