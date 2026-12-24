@@ -1,10 +1,10 @@
 #!/bin/sh
 # Serves the consumer's contract as a bundle over HTTPS (ADR 0011 "Channels", release asset) with no Node:
-# `start <work>` makes a loopback certificate, a trust store of the JDK's authorities plus that certificate
-# (`<work>/truststore.p12`, password `changeit`), and starts `serve/Serve.java` on <work>/bundles at port 8443;
-# `use <work> <app> <binary> <name>` bundles the app's `path` source with the compiler binary into
+# `start <work>` makes a loopback certificate (`<work>/serve.cer`), a trust store of the JDK's authorities plus that
+# certificate (`<work>/truststore.p12`, password `changeit`), and starts `serve/Serve.java` on <work>/bundles at port
+# 8443; `use <work> <app> <binary> <name>` bundles the app's `contract` source with the compiler binary into
 # <work>/bundles/<name>.tgz and points the app config at that URL with the printed integrity (`contract-source.sh`).
-# The build then fetches the bundle with `-Djavax.net.ssl.trustStore=<work>/truststore.p12` in JAVA_TOOL_OPTIONS.
+# The build's binary then fetches the bundle trusting the certificate `SSL_CERT_FILE=<work>/serve.cer` names.
 set -eu
 
 port=8443
@@ -16,7 +16,8 @@ start() {
   mkdir -p "$work/bundles"
   keytool -genkeypair -alias serve -keyalg RSA -keysize 2048 -validity 2 -dname CN=localhost \
     -ext SAN=dns:localhost,ip:127.0.0.1 -storetype PKCS12 -keystore "$work/keystore.p12" -storepass "$password"
-  keytool -exportcert -alias serve -keystore "$work/keystore.p12" -storepass "$password" -file "$work/serve.cer"
+  # PEM, the form the seampact binary reads through SSL_CERT_FILE.
+  keytool -exportcert -rfc -alias serve -keystore "$work/keystore.p12" -storepass "$password" -file "$work/serve.cer"
   sh "$here/trust-store.sh" "$work/serve.cer" "$work/truststore.p12"
 
   java "$here/serve/Serve.java" "$work/bundles" "$port" "$work/keystore.p12" "$password" > "$work/serve.log" 2>&1 &
@@ -36,7 +37,7 @@ use() {
   name="$4"
   tarball="$work/bundles/$name.tgz"
 
-  integrity=$(cd "$app" && "$binary" bundle --tarball "$tarball" --name "$name" --version 1.0.0 | sed -n 's/^integrity: //p')
+  integrity=$(cd "$app" && "$binary" bundle --source contract --tarball "$tarball" --name "$name" --version 1.0.0| sed -n 's/^integrity: //p')
   if [ -z "$integrity" ]; then
     echo "bundle-over-https.sh: the binary printed no integrity for $app." >&2
     exit 1
