@@ -1,12 +1,14 @@
 #!/bin/sh
 # Assembles the Laravel consumer in <work>: `assemble.sh <work> <bundled>
-# [allow-listed|route-check-off|hook-check-off|pack-laravel|laravel-spatie]` copies the app into <work>/app (or
+# [allow-listed|route-check-off|hook-check-off|pack-laravel|pack-jsonapi|laravel-spatie]` copies the app into <work>/app (or
 # <work>/app-<variant> for a boot variant's app, built from `seampact.<variant>.config.yaml`, or <work>/app-pack-laravel,
-# whose paged lists answer Laravel's paginators from `pack-laravel/app`, or <work>/app-laravel-spatie, the default app
+# whose paged lists answer Laravel's paginators from `pack-laravel/app`, or <work>/app-pack-jsonapi, whose controllers in
+# `pack-jsonapi/app` answer JSON:API resources over Eloquent models, or <work>/app-laravel-spatie, the default app
 # with `seampact/laravel-spatie` and spatie/laravel-permission installed and the overlay of `../laravel-spatie`),
 # points its path repositories at the repository's php/ packages, and points its contract at the bundle that
-# `bundle.sh` wrote to <bundled> (for pack-laravel, the bundle of fixtures/golden/pack-laravel/contract), committed
-# into the local git repository <work>/contract-repo (<work>/contract-repo-pack-laravel) with the tag v1.0.0. The
+# `bundle.sh` wrote to <bundled> (for pack-laravel, the bundle of fixtures/golden/pack-laravel/contract; for
+# pack-jsonapi, the bundle of pack-jsonapi/contract), committed into the local git repository <work>/contract-repo
+# (<work>/contract-repo-pack-laravel, <work>/contract-repo-pack-jsonapi) with the tag v1.0.0. The
 # `input-rules` case's contract, which a config lists as its `inputRules` source, is the bundle `bundle.sh` wrote to
 # the `input-rules` directory beside <bundled>, committed the same way into <work>/contract-repo-input-rules. The app
 # directory is new. `../../php/use-binary.php` then points the app at the `seampact` binary `SEAMPACT_BIN` names, the one
@@ -29,8 +31,9 @@ case "$variant" in
   "") app="$work/app"; config="seampact.config.yaml" ;;
   allow-listed | route-check-off | hook-check-off) app="$work/app-$variant"; config="seampact.$variant.config.yaml" ;;
   pack-laravel) app="$work/app-pack-laravel"; config="seampact.config.yaml"; contract_repo="$work/contract-repo-pack-laravel" ;;
+  pack-jsonapi) app="$work/app-pack-jsonapi"; config="seampact.config.yaml"; contract_repo="$work/contract-repo-pack-jsonapi" ;;
   laravel-spatie) app="$work/app-laravel-spatie"; config="seampact.config.yaml" ;;
-  *) echo "usage: assemble.sh <work> <bundled> [allow-listed|route-check-off|hook-check-off|pack-laravel|laravel-spatie]" >&2; exit 1 ;;
+  *) echo "usage: assemble.sh <work> <bundled> [allow-listed|route-check-off|hook-check-off|pack-laravel|pack-jsonapi|laravel-spatie]" >&2; exit 1 ;;
 esac
 
 if [ -e "$app" ]; then
@@ -38,30 +41,15 @@ if [ -e "$app" ]; then
   exit 1
 fi
 
-if [ ! -d "$contract_repo" ]; then
-  mkdir -p "$contract_repo"
-  cp -R "$bundled/bundle" "$contract_repo/bundle"
-  git -C "$contract_repo" init -q
-  git -C "$contract_repo" add bundle
-  git -C "$contract_repo" -c user.name=seampact -c user.email=seampact@localhost commit -qm "Bundle the reference contract."
-  git -C "$contract_repo" tag v1.0.0
-fi
-
-if [ ! -d "$input_rules_repo" ]; then
-  mkdir -p "$input_rules_repo"
-  cp -R "$input_rules_bundled/bundle" "$input_rules_repo/bundle"
-  git -C "$input_rules_repo" init -q
-  git -C "$input_rules_repo" add bundle
-  git -C "$input_rules_repo" -c user.name=seampact -c user.email=seampact@localhost commit -qm "Bundle the input-rules contract."
-  git -C "$input_rules_repo" tag v1.0.0
-fi
+"$here/../../php/commit-bundle.sh" "$bundled" "$contract_repo" "Bundle the reference contract."
+"$here/../../php/commit-bundle.sh" "$input_rules_bundled" "$input_rules_repo" "Bundle the input-rules contract."
 
 mkdir -p "$app"
 cp -R "$here/app" "$here/bootstrap" "$here/config" "$here/public" "$here/routes" "$here/artisan" "$here/composer.json" "$app/"
 cp "$here/$config" "$app/seampact.config.yaml"
-if [ "$variant" = "pack-laravel" ]; then
-  cp -R "$here/pack-laravel/app" "$app/"
-fi
+case "$variant" in
+  pack-laravel | pack-jsonapi) cp -R "$here/$variant/app" "$app/" ;;
+esac
 cp "$here/../spring-boot/credentials.json" "$app/credentials.json"
 mkdir -p "$app/bootstrap/cache" "$app/storage/logs" "$app/storage/framework/cache" "$app/storage/framework/views"
 

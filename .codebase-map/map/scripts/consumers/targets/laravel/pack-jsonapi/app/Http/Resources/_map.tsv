@@ -1,0 +1,3 @@
+dir	scripts/consumers/targets/laravel/pack-jsonapi/app/Http/Resources		
+file	scripts/consumers/targets/laravel/pack-jsonapi/app/Http/Resources/TaskResource.php	
+sym	scripts/consumers/targets/laravel/pack-jsonapi/app/Http/Resources/TaskResource.php	TaskResource	class	public		A task's JSON:API resource, everything inherited from the generated base class.
