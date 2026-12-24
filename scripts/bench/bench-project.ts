@@ -2,14 +2,16 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { buildPackages, packPackages } from "../consumers/build-and-pack.ts";
+import { buildPackages, packConsumerPackages } from "../consumers/build-and-pack.ts";
 import {
   assembleConsumer,
   prepareConsumerDirectory,
   useTarballs,
   VENDOR_DIRECTORY,
 } from "../consumers/consumer-project.ts";
+import { CONSUMER_PACKAGES } from "../consumers/packed-packages.ts";
 import { runStep } from "../consumers/run-step.ts";
+import { requiredSeampactBinary, seampactVersion } from "../consumers/seampact-binary.ts";
 import { validatorChoice } from "../consumers/validator-choice.ts";
 import { REPO_ROOT } from "../golden/repo-root.ts";
 import type { BenchPair } from "./pairs.ts";
@@ -43,13 +45,14 @@ export interface PackedTarballs {
   readonly byPackage: ReadonlyMap<string, string>;
 }
 
-// Builds the seampact packages and packs them once for every project of the run.
+// Builds the seampact runtimes and adapters and packs them once for every project of the run.
 export function packOnce(workDirectory: string): PackedTarballs {
   const directory = join(workDirectory, TARBALLS_DIRECTORY);
+  const version = seampactVersion(requiredSeampactBinary());
 
-  buildPackages(REPO_ROOT);
+  buildPackages(REPO_ROOT, "inherit", CONSUMER_PACKAGES);
 
-  const byPackage = packPackages(REPO_ROOT, directory);
+  const byPackage = packConsumerPackages(REPO_ROOT, directory, version);
 
   for (const file of byPackage.values()) checkTarballContents(join(directory, file));
 
@@ -57,9 +60,9 @@ export function packOnce(workDirectory: string): PackedTarballs {
 }
 
 // The assembled project of a pair, installed and generated. A project of an earlier run on the same commit is
-// cached under the work directory and only takes the bench sources again, unless `fresh` asks for a rebuild or
-// `packages/` has uncommitted changes (the cache holds the packages packed from the commit). The packages build
-// and pack when the first project that needs them is assembled.
+// cached under the work directory and only takes the bench sources again, unless `fresh` asks for a rebuild,
+// `packages/` has uncommitted changes (the cache holds the packages packed from the commit) or the `seampact`
+// binary changed. The packages build and pack when the first project that needs them is assembled.
 export function prepareProject(options: {
   readonly pair: BenchPair;
   readonly workDirectory: string;
@@ -67,9 +70,10 @@ export function prepareProject(options: {
   readonly fresh: boolean;
 }): string {
   const directory = join(options.workDirectory, options.pair.id);
+  const binary = requiredSeampactBinary();
   const commit = currentCommit();
 
-  const sourceKey = cacheKey(commit, options.pair);
+  const sourceKey = cacheKey(commit, options.pair, binary);
 
   if (!options.fresh && isProjectOfKey(directory, sourceKey)) {
     cpSync(BENCH_SOURCES, join(directory, BENCH_DIRECTORY), { recursive: true });
@@ -108,8 +112,8 @@ export function prepareProject(options: {
   });
   runStep({
     title: `generate ${options.pair.id}`,
-    command: "pnpm",
-    args: ["exec", "seampact", "generate"],
+    command: binary,
+    args: ["generate"],
     cwd: directory,
   });
   writeFileSync(join(directory, READY_FILE), `${sourceKey}\n`);
@@ -136,11 +140,12 @@ function switchBodyValidationOff(directory: string): void {
 }
 
 // What a project is built from: the commit plus every uncommitted change (tracked diff and untracked file
-// contents) under the packages, the consumer template and overlays, and the bench sources, and the pair's run
-// settings.
-function cacheKey(commit: string, pair: BenchPair): string {
+// contents) under the packages, the consumer template and overlays, and the bench sources, the binary that
+// generates, and the pair's run settings.
+function cacheKey(commit: string, pair: BenchPair, binary: string): string {
   const hash = createHash("sha256")
     .update(commit)
+    .update(readFileSync(binary))
     .update(
       JSON.stringify({ targetOptions: pair.targetOptions, appInterceptor: pair.appInterceptor }),
     );

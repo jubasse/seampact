@@ -1,6 +1,6 @@
 // The validator libraries a test consumer can generate its validators with: each id is a validator provider of the
-// compatibility matrix, naming the provider package written into the template's `validators` entry and the
-// dependencies its generated code imports. A validator the target generates itself names no package: the consumer
+// compatibility matrix, naming the target id written into the template's `validators` entry and the
+// dependencies its generated code imports. A validator the target generates itself names no target: the consumer
 // has no `validators` entry and link, and only adds the library.
 
 import { FIRST_PARTY_PROVIDERS, SERVER_TARGETS } from "@seampact/spec/compatibility";
@@ -8,8 +8,8 @@ import { FIRST_PARTY_PROVIDERS, SERVER_TARGETS } from "@seampact/spec/compatibil
 export interface ValidatorChoice {
   /** The matrix id: `zod`, `yup`, `class-validator`, `ajv` or `vinejs`. */
   readonly id: string;
-  // Absent for a validator the target generates itself.
-  readonly package: string | undefined;
+  /** The `use:` of the `validators` entry; absent for a validator the target generates itself. */
+  readonly use: string | undefined;
   readonly dependencies: Readonly<Record<string, string>>;
 }
 
@@ -36,13 +36,13 @@ export const VALIDATOR_CHOICES: Readonly<Record<string, ValidatorChoice>> = Obje
     provider.id,
     {
       id: provider.id,
-      package: provider.package,
+      use: provider.id,
       dependencies: validatorDependencies(provider.id),
     },
   ]),
   ...[...OWN_VALIDATOR_IDS].map((id) => [
     id,
-    { id, package: undefined, dependencies: validatorDependencies(id) },
+    { id, use: undefined, dependencies: validatorDependencies(id) },
   ]),
 ]);
 

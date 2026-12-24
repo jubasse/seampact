@@ -61,12 +61,12 @@ test("writes the settings when the app has no pnpm-workspace.yaml", () => {
 test("writes each target option into every entry's options, read as YAML", () => {
   const entries = [
     "  - id: server",
-    '    use: "@seampact/codegen-nestjs"',
+    "    use: nestjs",
     "    options:",
     "      bodyValidation: true",
     "  # The variant entry.",
     "  - id: variant",
-    '    use: "@seampact/codegen-nestjs"',
+    "    use: nestjs",
   ].join("\n");
   const written = withTargetOptions(entries, [
     { key: "reply", value: "interceptor" },
@@ -76,12 +76,12 @@ test("writes each target option into every entry's options, read as YAML", () =>
   expect(parse(written)).toEqual([
     {
       id: "server",
-      use: "@seampact/codegen-nestjs",
+      use: "nestjs",
       options: { bodyValidation: true, reply: "interceptor", catchAll: false },
     },
     {
       id: "variant",
-      use: "@seampact/codegen-nestjs",
+      use: "nestjs",
       options: { reply: "interceptor", catchAll: false },
     },
   ]);

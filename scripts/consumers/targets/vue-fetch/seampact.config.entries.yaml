@@ -1,6 +1,6 @@
   # Plain fetch composables over the fetch client: Vue refs and watchers, no query library.
   - id: queries
-    use: "@seampact/codegen-vue"
+    use: vue
     apis: [tasks, tasksService]
     options:
       query: fetch
@@ -8,7 +8,7 @@
       client: client
   # The same fetchers without composables, as server code reads its data.
   - id: queriesPlain
-    use: "@seampact/codegen-vue"
+    use: vue
     apis: [tasks]
     options:
       query: fetch
@@ -18,7 +18,7 @@
       client: client
   # Declared errors returned as data.
   - id: queriesData
-    use: "@seampact/codegen-vue"
+    use: vue
     apis: [tasks]
     options:
       query: fetch

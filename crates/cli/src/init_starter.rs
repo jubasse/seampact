@@ -89,9 +89,9 @@ sources:
   {api}:
     path: ./{STARTER_SOURCE_DIRECTORY}
 targets:
-  # The TypeScript types of the api (npm package @seampact/codegen-ts). Add a server or a client target beside it.
+  # The TypeScript types of the api. Add a server or a client target beside it.
   - id: types
-    use: \"@seampact/codegen-ts\"
+    use: ts
     apis: [{api}]
 "
     )

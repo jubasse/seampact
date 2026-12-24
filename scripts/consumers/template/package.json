@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "generate": "seampact generate",
+    "generate": "\"$SEAMPACT_BIN\" generate",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },

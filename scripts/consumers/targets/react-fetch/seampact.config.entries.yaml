@@ -1,6 +1,6 @@
   # Plain fetch hooks over the fetch client: React state and effects, no query library.
   - id: queries
-    use: "@seampact/codegen-react"
+    use: react
     apis: [tasks, tasksService]
     options:
       query: fetch
@@ -8,7 +8,7 @@
       client: client
   # The same fetchers without hooks, as a server component reads its data.
   - id: queriesPlain
-    use: "@seampact/codegen-react"
+    use: react
     apis: [tasks]
     options:
       query: fetch
@@ -18,7 +18,7 @@
       client: client
   # Declared errors returned as data, with no "use client" line.
   - id: queriesData
-    use: "@seampact/codegen-react"
+    use: react
     apis: [tasks]
     options:
       query: fetch

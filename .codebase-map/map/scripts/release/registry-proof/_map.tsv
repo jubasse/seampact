@@ -29,7 +29,6 @@ file	scripts/release/registry-proof/fastapi.sh	The FastAPI consumer of the regis
 file	scripts/release/registry-proof/laravel.sh	The Laravel consumer of the registry proof: the consumer of scripts/consumers/targets/laravel with seampact/hooks, seampact/laravel and s...
 file	scripts/release/registry-proof/node-consumer.ts	The NestJS consumer of the registry proof: the test consumer of `scripts/consumers` (template and `nestjs` overlay, zod validators) with ...
 sym	scripts/release/registry-proof/node-consumer.ts	CONSUMERS_ROOT	constant	private		
-sym	scripts/release/registry-proof/node-consumer.ts	CONSUMER_STEPS	constant	private		
 sym	scripts/release/registry-proof/node-consumer.ts	DEPENDENCY_FIELDS	constant	private		
 sym	scripts/release/registry-proof/node-consumer.ts	INSTALL_ARGS	constant	private		
 sym	scripts/release/registry-proof/node-consumer.ts	LISTING_MAX_BYTES	constant	private		The full dependency tree of the consumer, well under this.
@@ -47,6 +46,7 @@ sym	scripts/release/registry-proof/node-consumer.ts	checkInstalledVersions	funct
 sym	scripts/release/registry-proof/node-consumer.ts	main	function	private		
 sym	scripts/release/registry-proof/node-consumer.ts	newDirectory	function	private		
 sym	scripts/release/registry-proof/node-consumer.ts	registrySettings	function	export		The `.npmrc` that sends every install of the consumer to [registry].
+sym	scripts/release/registry-proof/node-consumer.ts	releaseBinary	function	private		The generated code takes the binary's version, and the installed runtimes take the release's.
 sym	scripts/release/registry-proof/node-consumer.ts	seampactPackagesOffVersion	function	export		Each `@seampact/*` package of a `pnpm list --json --depth Infinity` listing, at any depth, whose version is not [version], as `name@versi...
 sym	scripts/release/registry-proof/node-consumer.ts	withPublishedPackages	function	export		The consumer's manifest with each published package added at exactly [version].
 file	scripts/release/registry-proof/release-binary.sh	Downloads the linux-x64 compiler binary and SHA256SUMS of a published GitHub release into <dir> and checks the binary against SHA256SUMS:...

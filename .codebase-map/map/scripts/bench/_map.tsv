@@ -17,7 +17,7 @@ sym	scripts/bench/bench-project.ts	TARBALLS_DIRECTORY	constant	private
 sym	scripts/bench/bench-project.ts	cacheKey	function	private	2	What a project is built from: the commit plus every uncommitted change (tracked diff and untracked file contents) under the packages, the...
 sym	scripts/bench/bench-project.ts	currentCommit	function	export		
 sym	scripts/bench/bench-project.ts	isProjectOfKey	function	private	2	
-sym	scripts/bench/bench-project.ts	packOnce	function	export		Builds the seampact packages and packs them once for every project of the run.
+sym	scripts/bench/bench-project.ts	packOnce	function	export		Builds the seampact runtimes and adapters and packs them once for every project of the run.
 sym	scripts/bench/bench-project.ts	prepareProject	function	export		The assembled project of a pair, installed and generated.
 sym	scripts/bench/bench-project.ts	switchBodyValidationOff	function	private	2	The consumer config of every target turns the outgoing body check on; the second row of a pair turns it off.
 file	scripts/bench/boundary-steps.ts	The map from the generated boundary's function names to the steps of ADR 0012 "The check order", the one place the profile reads.

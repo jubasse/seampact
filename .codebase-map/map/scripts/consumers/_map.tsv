@@ -41,6 +41,7 @@ sym	scripts/consumers/build-and-pack.ts	TARBALL_SUFFIX	constant	private
 sym	scripts/consumers/build-and-pack.ts	TYPESCRIPT_COMPILER	constant	private		
 sym	scripts/consumers/build-and-pack.ts	buildCommonJs	function	private	2	
 sym	scripts/consumers/build-and-pack.ts	buildPackages	function	export		Builds each packed package from a clean `dist/`, and its CommonJS build when it ships one.
+sym	scripts/consumers/build-and-pack.ts	packConsumerPackages	function	export		Packs what a test consumer installs, its own packages at the version of the `seampact` binary that generates for it.
 sym	scripts/consumers/build-and-pack.ts	packPackages	function	export		Packs each package and each convention pack into `destination` and answers the tarball file names, by package name.
 sym	scripts/consumers/build-and-pack.ts	packageNameOf	function	private	2	`seampact-codegen-fetch-0.0.0.tgz` is `@seampact/codegen-fetch`.
 file	scripts/consumers/cli.ts	
@@ -91,7 +92,7 @@ sym	scripts/consumers/consumer-project.ts	TEST_FILE	constant	private
 sym	scripts/consumers/consumer-project.ts	TargetOption	interface	export		A `key=value` pair written into the `options` of every config entry of the target overlay.
 sym	scripts/consumers/consumer-project.ts	VALIDATORS_ENTRY_START	constant	private		The template's `validators` entry and the `validators` link lines of an overlay, which a validator the target generates itself leaves out.
 sym	scripts/consumers/consumer-project.ts	VALIDATORS_LINK_LINE	constant	private		
-sym	scripts/consumers/consumer-project.ts	VALIDATORS_PLACEHOLDER	constant	private		The template config's `use:` value of its `validators` entry, replaced by the chosen provider package.
+sym	scripts/consumers/consumer-project.ts	VALIDATORS_PLACEHOLDER	constant	private		The template config's `use:` value of its `validators` entry, replaced by the chosen validator target.
 sym	scripts/consumers/consumer-project.ts	VENDOR_DIRECTORY	constant	export		
 sym	scripts/consumers/consumer-project.ts	WorkspaceSettings	alias	private		
 sym	scripts/consumers/consumer-project.ts	addDependencies	function	private	4	
@@ -114,6 +115,8 @@ sym	scripts/consumers/consumer-project.ts	useValidators	function	private	2
 sym	scripts/consumers/consumer-project.ts	withTargetOptions	function	export	2	The overlay's config entries, a YAML list, with each target option set in every entry's `options`.
 sym	scripts/consumers/consumer-project.ts	withoutValidatorsEntry	function	private	2	The config without the `validators` entry: its lines up to the next entry.
 sym	scripts/consumers/consumer-project.ts	withoutValidatorsLinks	function	private	2	
+file	scripts/consumers/consumer-steps.ts	The steps an installed consumer passes, in order: the `seampact` binary generates and checks, then the consumer's own tools typecheck and...
+sym	scripts/consumers/consumer-steps.ts	consumerSteps	function	export		The steps an installed consumer passes, in order: the `seampact` binary generates and checks, then the consumer's own tools typecheck and...
 file	scripts/consumers/golden-pack-profile.ts	The pack run of a consumer app that serves the reference contract with a first-party pack applied: the profile reads the pack's golden co...
 sym	scripts/consumers/golden-pack-profile.ts	GOLDEN_DIRECTORY	constant	private		
 sym	scripts/consumers/golden-pack-profile.ts	PACK_SERVED_APIS	constant	private		The apis every server consumer serves, the first one applying the pack.
@@ -138,6 +141,7 @@ sym	scripts/consumers/packed-packages.ts	BUILD_CONFIG	constant	export
 sym	scripts/consumers/packed-packages.ts	BUILD_DIRECTORY	constant	export		
 sym	scripts/consumers/packed-packages.ts	COMMONJS_BUILD_CONFIG	constant	export		
 sym	scripts/consumers/packed-packages.ts	COMMONJS_BUILD_DIRECTORY	constant	export		Where a dual package's CommonJS build lands, marked CommonJS by its own `package.json` in a `type: module` package.
+sym	scripts/consumers/packed-packages.ts	CONSUMER_PACKAGES	constant	export		The ones a test consumer installs, at the version of its `seampact` binary: what a generated app imports at run time.
 sym	scripts/consumers/packed-packages.ts	PACKED_PACKAGES	constant	export		The packages a consumer installs from tarballs, in build order: each is built to `dist/` through its `tsconfig.build.json` and packed wit...
 sym	scripts/consumers/packed-packages.ts	PACKED_PACKS	constant	export		The first-party convention packs: packed as they are (a `pack.yaml`, no build), so a contract naming `packs: ["@seampact/pack-hal"]` comp...
 file	scripts/consumers/paging-refusals.ts	The paging cases the PHP and Python consumers do not run, with the reason, which their suite refusal lists share.
@@ -152,6 +156,11 @@ sym	scripts/consumers/run-step.ts	runLocalStep	function	export		A step done in t
 sym	scripts/consumers/run-step.ts	runStep	function	export		Prints the step, runs it with the output shown, and throws a `StepFailure` carrying its exit code.
 sym	scripts/consumers/run-step.ts	runStepExpectingFailure	function	export		Runs the step, which must fail with an error output naming `expectedText`: the proof that a check catches what it should.
 sym	scripts/consumers/run-step.ts	runStepSilently	function	private	2	
+file	scripts/consumers/seampact-binary.ts	
+sym	scripts/consumers/seampact-binary.ts	BINARY_VARIABLE	constant	private		The `seampact` binary a consumer generates and checks with; the consumer's suite reads the same variable.
+sym	scripts/consumers/seampact-binary.ts	HOW_TO_SET	constant	private		
+sym	scripts/consumers/seampact-binary.ts	requiredSeampactBinary	function	export		
+sym	scripts/consumers/seampact-binary.ts	seampactVersion	function	export		
 file	scripts/consumers/served-app-suite.ts	A run of `seampact test server` against an app started for it, which is closed once the command has ended.
 sym	scripts/consumers/served-app-suite.ts	describeSuiteOnApp	function	export		
 file	scripts/consumers/served-app.ts	Starts a consumer app's server process on a free loopback port and waits until its control routes answer, so the http suite runs against ...
@@ -167,6 +176,18 @@ sym	scripts/consumers/served-app.ts	freePort	function	private	2
 sym	scripts/consumers/served-app.ts	startServedApp	function	export		
 sym	scripts/consumers/served-app.ts	stop	function	private	3	
 sym	scripts/consumers/served-app.ts	waitUntilReady	function	private	2	
+file	scripts/consumers/tarball-version.ts	
+sym	scripts/consumers/tarball-version.ts	DEPENDENCY_FIELDS	constant	private		
+sym	scripts/consumers/tarball-version.ts	MANIFEST_FILE	constant	private		
+sym	scripts/consumers/tarball-version.ts	PACKAGE_DIRECTORY	constant	private		The root directory of a packed tarball, as `pnpm pack` writes it.
+sym	scripts/consumers/tarball-version.ts	PackedManifest	interface	private		
+sym	scripts/consumers/tarball-version.ts	RUNTIME_WITH_VERSION_CONSTANT	constant	private		The server runtime also writes its version in a constant, which its boot check compares generated code with.
+sym	scripts/consumers/tarball-version.ts	Repack	interface	private		
+sym	scripts/consumers/tarball-version.ts	VERSION_CONSTANT	constant	private		
+sym	scripts/consumers/tarball-version.ts	VERSION_CONSTANT_FILES	constant	private		
+sym	scripts/consumers/tarball-version.ts	atVersion	function	export		Rewrites the tarballs of `packageNames` to declare `version`, and their dependencies on each other with it, answering every tarball file ...
+sym	scripts/consumers/tarball-version.ts	repack	function	private	2	
+sym	scripts/consumers/tarball-version.ts	writeVersionConstant	function	private	2	
 file	scripts/consumers/validator-choice.ts	The validator libraries a test consumer can generate its validators with: each id is a validator provider of the compatibility matrix, na...
 sym	scripts/consumers/validator-choice.ts	DEFAULT_VALIDATOR_CHOICE	constant	export		
 sym	scripts/consumers/validator-choice.ts	OWN_VALIDATOR_IDS	constant	private		The ids a target generates itself, which no provider package serves.

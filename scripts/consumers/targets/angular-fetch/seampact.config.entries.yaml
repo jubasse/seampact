@@ -1,6 +1,6 @@
   # An Angular api service over the fetch client, sending through HttpClient: resource() readers, no query library.
   - id: queries
-    use: "@seampact/codegen-angular"
+    use: angular
     apis: [tasks, tasksService]
     options:
       query: fetch
@@ -8,7 +8,7 @@
       client: client
   # The same fetchers without the service, as server code reads its data.
   - id: queriesPlain
-    use: "@seampact/codegen-angular"
+    use: angular
     apis: [tasks]
     options:
       query: fetch
@@ -18,7 +18,7 @@
       client: client
   # Declared errors returned as data.
   - id: queriesData
-    use: "@seampact/codegen-angular"
+    use: angular
     apis: [tasks]
     options:
       query: fetch
@@ -28,14 +28,14 @@
   # The client suite's api services for the two apis `queries` leaves out, each over the fetch client of its api
   # in `fetch-client`, without the notes operations that client leaves out.
   - id: client-suite-queries-paging
-    use: "@seampact/codegen-angular"
+    use: angular
     apis: [tasksPaging]
     options:
       query: fetch
     link:
       client: client-suite-paging
   - id: client-suite-queries-responses
-    use: "@seampact/codegen-angular"
+    use: angular
     apis: [tasksResponses]
     options:
       query: fetch

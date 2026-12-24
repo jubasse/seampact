@@ -233,6 +233,23 @@ fn no_modelines_and_no_ignore_files_leave_the_modeline_and_the_ignore_file_out()
 }
 
 #[test]
+fn the_starter_project_generates_and_checks_as_written() -> TestResult {
+    for flags in [&["init"][..], &["init", "--blank"][..]] {
+        let (_guard, app) = empty_directory()?;
+
+        run(&app, flags)?;
+
+        for command in ["generate", "check"] {
+            let (exit, io) = run(&app, &[command])?;
+
+            assert_eq!(exit, EXIT_SUCCESS, "{flags:?} {command}: {}", io.stderr);
+        }
+    }
+
+    Ok(())
+}
+
+#[test]
 fn a_failure_after_the_first_write_removes_what_init_wrote() -> TestResult {
     let (_guard, parent) = empty_directory()?;
     let app = parent.join("app");

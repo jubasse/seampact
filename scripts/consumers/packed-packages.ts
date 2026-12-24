@@ -34,6 +34,13 @@ export const PACKED_PACKAGES: readonly string[] = [
   "packages/adapters/nestjs-casl",
 ];
 
+// The ones a test consumer installs, at the version of its `seampact` binary: what a generated app imports at run
+// time. The others are the 1.x compiler and generators, which the release still publishes.
+export const CONSUMER_PACKAGES: readonly string[] = PACKED_PACKAGES.filter(
+  (directory) =>
+    directory.startsWith("packages/runtime/") || directory.startsWith("packages/adapters/"),
+);
+
 // The adapters among them: a consumer lists one as a dependency only when the consumer is the adapter's own.
 export const ADAPTER_PACKAGES: readonly string[] = ["@seampact/nestjs-casl"];
 
