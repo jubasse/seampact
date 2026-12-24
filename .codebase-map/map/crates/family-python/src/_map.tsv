@@ -22,7 +22,6 @@ sym	crates/family-python/src/contract_module.rs	HEADER_PART	constant	private
 sym	crates/family-python/src/contract_module.rs	IR_VIEW_MEMBERS	constant	private		The IR members the runtime reads beside the operations; the others stay out of the module.
 sym	crates/family-python/src/contract_module.rs	PATH_PART	constant	private		
 sym	crates/family-python/src/contract_module.rs	QUERY_PART	constant	private		
-sym	crates/family-python/src/contract_module.rs	RUNTIME_VERSION	constant	pub		The version of the Python runtime the generated code is stamped with, the one of `python/codegen/src/seampact/codegen/runtime/version.py`.
 sym	crates/family-python/src/contract_module.rs	SCHEMAS_ALIAS	constant	private		
 sym	crates/family-python/src/contract_module.rs	SCHEMAS_MODULE	constant	private		The module of the api's generated schemas, imported when a right or rule declares params.
 sym	crates/family-python/src/contract_module.rs	TYPING_ALIAS	constant	private		

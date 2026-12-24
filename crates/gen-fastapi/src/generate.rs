@@ -4,13 +4,13 @@
 use seampact_diagnostics::InternalError;
 use seampact_family_python::{
     ContractModuleInput, FrameworkDocument, NAMES_REGISTERED, OperationTypesInput,
-    PythonGenerateInput, RUNTIME_VERSION, api_layout, api_names, contract_module,
-    deadline_additions, native_docs_file, operation_types_module, package_module, printed_module,
-    proof_models, pydantic_schemas_module, refuse_missing_matrix_row, refuse_unserved_forms,
+    PythonGenerateInput, api_layout, api_names, contract_module, deadline_additions,
+    native_docs_file, operation_types_module, package_module, printed_module, proof_models,
+    pydantic_schemas_module, refuse_missing_matrix_row, refuse_unserved_forms,
     route_helpers_module, route_table, with_input_schemas,
 };
 use seampact_plan::server_forms::{Refusals, handler_form_warnings};
-use seampact_target::{CompatibilityMatrix, Generated, Refused, TargetFailure};
+use seampact_target::{CompatibilityMatrix, GENERATOR_VERSION, Generated, Refused, TargetFailure};
 
 use crate::options::read_options;
 use crate::placement_module::{PlacementInput, placement_module};
@@ -64,7 +64,7 @@ pub(crate) fn generate_fastapi(
             ir,
             names: &names,
             mount: generate.mount,
-            runtime_version: RUNTIME_VERSION,
+            runtime_version: GENERATOR_VERSION,
         },
         &mut refusals,
     )?;

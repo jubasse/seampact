@@ -207,6 +207,21 @@ fn declared_major(package_json_file: &Utf8Path) -> Result<DeclaredMajor, CliConf
     }
 }
 
+/// The major and minor of `^([0-9]+)\.([0-9]+)`, `None` when the version does not start so.
+pub(crate) fn major_minor_of(version: &str) -> Option<(u64, u64)> {
+    let (major, rest) = version.split_once('.')?;
+    let minor_end = rest
+        .find(|character: char| !character.is_ascii_digit())
+        .unwrap_or(rest.len());
+    let (minor, _) = rest.split_at_checked(minor_end)?;
+
+    if !major.bytes().all(|byte| byte.is_ascii_digit()) {
+        return None;
+    }
+
+    Some((major.parse().ok()?, minor.parse().ok()?))
+}
+
 /// The major of `^v?(0|[1-9][0-9]*)\.`, `None` when the version does not start so.
 fn major_of(version: &str) -> Option<u64> {
     let digits_start = version.strip_prefix('v').unwrap_or(version);

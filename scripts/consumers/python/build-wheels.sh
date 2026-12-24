@@ -3,6 +3,8 @@
 # consumers"). The members come from `python/pyproject.toml`. The `seampact-compiler` wheel, which holds the binary of
 # the `seampact` command, is built from the binary SEAMPACT_BIN names; without it that one wheel is left out, so a
 # `[generate]` install from <out-dir> is refused. A release builds it from its signed assets (`p3-binary.yml`).
+# Generated code refuses a runtime of another version and the checkout's runtime holds the version of its last release,
+# so with SEAMPACT_BIN the `seampact-codegen` wheel is built from a copy of the workspace stamped with the binary's.
 # Run it from anywhere; a failed build fails the script.
 set -eu
 
@@ -15,6 +17,8 @@ here=$(cd "$(dirname "$0")" && pwd)
 . "$here/absolute-path.sh"
 workspace=$(cd "$here/../../../python" && pwd)
 excluded="seampact-compiler"
+runtime="seampact-codegen"
+runtime_version_file="codegen/src/seampact/codegen/runtime/version.py"
 
 packages=$(python3 -I - "$workspace" "$excluded" <<'PY'
 import sys
@@ -39,10 +43,39 @@ build_wheel() {
   uv build --wheel --package "$1" --out-dir "$out"
 }
 
+build_stamped_runtime_wheel() (
+  version=$("$binary" --version)
+
+  copy=$(mktemp -d)
+  trap 'rm -rf "$copy"' EXIT
+  tar -C "$workspace" --exclude=.venv -cf - . | tar -C "$copy" -xf -
+
+  python3 -I - "$copy/$runtime_version_file" "$version" <<'PY'
+import re
+import sys
+from pathlib import Path
+
+version_file = Path(sys.argv[1])
+version = sys.argv[2]
+
+if not version:
+    sys.exit("build-wheels.sh: `seampact --version` prints no version.")
+
+constant = re.compile(r'^(RUNTIME_VERSION: Final = ")[^"]*(")$', re.MULTILINE)
+stamped, count = constant.subn(lambda found: found[1] + version + found[2], version_file.read_text())
+
+if count != 1:
+    sys.exit(f"build-wheels.sh: {count} RUNTIME_VERSION constants in {version_file}, not the one to stamp.")
+
+version_file.write_text(stamped)
+PY
+
+  cd "$copy"
+  build_wheel "$runtime"
+)
+
 # The compiler wheel holds the binary as the release asset of its platform, listed in a SHA256SUMS beside it.
 build_compiler_wheel() (
-  binary=$(absolute_path "$SEAMPACT_BIN")
-
   case "$(uname -s)-$(uname -m)" in
     Linux-x86_64) asset=seampact-linux-x64 ;;
     Linux-aarch64) asset=seampact-linux-arm64 ;;
@@ -59,9 +92,17 @@ build_compiler_wheel() (
   SEAMPACT_COMPILER_ASSETS="$assets" SEAMPACT_COMPILER_ASSET="$asset" build_wheel "$excluded"
 )
 
+if [ -n "${SEAMPACT_BIN:-}" ]; then
+  binary=$(absolute_path "$SEAMPACT_BIN")
+fi
+
 cd "$workspace"
 for package in $packages; do
-  build_wheel "$package"
+  if [ "$package" = "$runtime" ] && [ -n "${SEAMPACT_BIN:-}" ]; then
+    build_stamped_runtime_wheel
+  else
+    build_wheel "$package"
+  fi
 done
 
 if [ -n "${SEAMPACT_BIN:-}" ]; then

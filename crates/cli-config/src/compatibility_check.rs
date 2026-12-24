@@ -14,9 +14,11 @@ use crate::check_level::MatrixCheckLevel;
 use crate::installed_modules::InstalledModules;
 use crate::installed_version::{
     FRAMEWORK_MISSING_CODE, InstalledPackageRole, InstalledVersion, InstalledVersionOutcome,
-    read_installed_version,
+    major_minor_of, read_installed_version,
 };
 use crate::package_manager::{DependencyKind, install_fix};
+use crate::php_compatibility::{check_php_entries, php_support};
+use crate::python_compatibility::{check_python_entries, python_support};
 use crate::spring_compatibility::{check_spring_entries, spring_boot_support};
 use crate::target_entry_settings::{ConfiguredTargetEntry, TargetEntrySettings};
 use crate::{CliConfigError, CliProblem, entry_where, located_problem};
@@ -32,6 +34,15 @@ pub struct CompatibilityOutcome {
     pub problems: Vec<CliProblem>,
     /// What the run reports and goes on.
     pub warnings: Vec<CliProblem>,
+}
+
+/// The minor of an installed framework, which only a framework with a floor is checked by.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum InstalledMinor {
+    /// The minor read with the major.
+    Known(u64),
+    /// The ecosystem records no floor, so the minor is not read.
+    Unchecked,
 }
 
 /// A target entry with the generator its `use` names.
@@ -74,15 +85,46 @@ pub struct CompatibilityInput<'input> {
     pub level: MatrixCheckLevel,
 }
 
-/// The majors a framework or a library is tested on.
-struct TestedSubject<'subject> {
-    id: &'subject str,
-    tested_majors: &'subject [u32],
+/// What one item of a tested list is, as the messages name it: the majors of a framework or a
+/// library, or the versions of a Python framework, some of which are tested by minor.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum TestedUnit {
+    /// Majors.
+    Major,
+    /// Majors or minors, by the framework.
+    Version,
+}
+
+impl TestedUnit {
+    const fn noun(self) -> &'static str {
+        match self {
+            Self::Major => "major",
+            Self::Version => "version",
+        }
+    }
+
+    const fn placeholder(self) -> &'static str {
+        match self {
+            Self::Major => "<major>",
+            Self::Version => "<version>",
+        }
+    }
+}
+
+/// What a framework or a library is tested on.
+pub(crate) struct TestedSubject<'subject> {
+    /// The framework or library id.
+    pub(crate) id: &'subject str,
+    /// The units it is tested on.
+    pub(crate) tested: &'subject [String],
+    /// What one of them is.
+    pub(crate) unit: TestedUnit,
 }
 
 /// Reads each entry's installed framework version from its output directory, where the generated
-/// code resolves its imports, then checks the entries against `matrix`; a Spring Boot entry is
-/// checked against `installed_modules`, which only its build tool knows.
+/// code resolves its imports, then checks the entries against `matrix`; a Spring Boot and a Python
+/// entry are checked against `installed_modules`, which only the build tool and the Python launcher
+/// know, and a PHP entry against what Composer installed.
 ///
 /// # Errors
 ///
@@ -95,11 +137,22 @@ pub fn check_app_compatibility(
     matrix: &CompatibilityMatrix,
 ) -> Result<CompatibilityOutcome, CliConfigError> {
     let mut outcome = check_spring_entries(targets, installed_modules, level, matrix);
+    let php = check_php_entries(targets, level, matrix);
+    let python = check_python_entries(targets, installed_modules, level, matrix)?;
+
+    for native in [php, python] {
+        outcome.problems.extend(native.problems);
+        outcome.warnings.extend(native.warnings);
+    }
+
     let mut entries = Vec::with_capacity(targets.len());
     let mut problems = Vec::new();
 
     for each in targets {
-        if spring_boot_support(each.target, matrix).is_some() {
+        if spring_boot_support(each.target, matrix).is_some()
+            || php_support(each.target, matrix).is_some()
+            || python_support(each.target, matrix).is_some()
+        {
             continue;
         }
 
@@ -236,7 +289,14 @@ fn check_entry(
     let libraries = record.libraries.as_deref().unwrap_or_default();
 
     check_allow_untested(entry, framework, libraries, outcome);
-    check_framework_version(entry, framework, installed, level, outcome);
+    check_framework_version(
+        entry,
+        framework,
+        installed,
+        InstalledMinor::Unchecked,
+        level,
+        outcome,
+    );
 }
 
 /// Checks the `allowUntested` items of `entry` against the framework and libraries of its target.
@@ -248,15 +308,30 @@ pub(crate) fn check_allow_untested(
 ) {
     let allowed = &entry.allow_untested;
 
+    let framework_items = tested_majors_of(framework)
+        .into_iter()
+        .map(|major| format!("{}@{major}", framework.id));
+    let library_items = libraries.iter().flat_map(|library| {
+        library
+            .tested_majors
+            .iter()
+            .map(|major| format!("{}@{major}", library.id))
+    });
+    let tested_items: Vec<String> = framework_items.chain(library_items).collect();
+
     outcome.problems.extend(foreign_framework_problems(
         entry,
         &known_ids(framework, libraries),
         &framework.id,
+        TestedUnit::Major,
         allowed,
     ));
-    outcome
-        .warnings
-        .extend(tested_major_warnings(entry, framework, libraries, allowed));
+    outcome.warnings.extend(allowed_tested_warnings(
+        entry,
+        &tested_items,
+        TestedUnit::Major,
+        allowed,
+    ));
 }
 
 /// Checks the installed version of the framework `entry` generates for against its tested majors.
@@ -264,6 +339,7 @@ pub(crate) fn check_framework_version(
     entry: &TargetEntrySettings,
     framework: &FrameworkSupport,
     installed: &InstalledVersion,
+    minor: InstalledMinor,
     level: MatrixCheckLevel,
     outcome: &mut CompatibilityOutcome,
 ) {
@@ -295,18 +371,64 @@ pub(crate) fn check_framework_version(
         return;
     }
 
-    let tested_majors = tested_majors_of(framework);
+    if let Some(floor) = &framework.floor
+        && is_below_floor(installed.major, minor, floor)
+    {
+        outcome.problems.push(below_floor_problem(
+            entry,
+            &framework.id,
+            &framework.package,
+            &installed.version,
+            floor,
+            &format!("major {}", majors_text_of(framework)),
+        ));
+
+        return;
+    }
+
+    let tested = tested_texts(&tested_majors_of(framework));
 
     report_untested_major(
         entry,
         &TestedSubject {
             id: &framework.id,
-            tested_majors: &tested_majors,
+            tested: &tested,
+            unit: TestedUnit::Major,
         },
         installed,
         level,
         outcome,
     );
+}
+
+/// The refusal of the installed `version` of `package`, below the floor of the framework
+/// `framework_id`; `accepted` names what else a version must be.
+pub(crate) fn below_floor_problem(
+    entry: &TargetEntrySettings,
+    framework_id: &str,
+    package: &str,
+    version: &str,
+    floor: &str,
+    accepted: &str,
+) -> CliProblem {
+    located_problem(
+        "config.matrix.incompatible",
+        format!(
+            "{package} {version} is installed, and the target '{}' works on {framework_id} {floor} or later only.",
+            entry.use_name
+        ),
+        &format!("Install {package} {floor} or later, {accepted}."),
+        entry_where(&entry.id, None),
+    )
+}
+
+/// Whether `major`.`minor` is below the `<major>.<minor>` floor, which the matrix load checked.
+pub(crate) fn is_below_floor(major: u64, minor: InstalledMinor, floor: &str) -> bool {
+    let InstalledMinor::Known(minor) = minor else {
+        return false;
+    };
+
+    major_minor_of(floor).is_some_and(|floor| (major, minor) < floor)
 }
 
 fn check_library(
@@ -332,7 +454,8 @@ fn check_library(
         entry,
         &TestedSubject {
             id: &library.id,
-            tested_majors: &library.tested_majors,
+            tested: &tested_texts(&library.tested_majors),
+            unit: TestedUnit::Major,
         },
         installed,
         level,
@@ -365,21 +488,19 @@ fn allow_untested_item_of(framework_id: &str, installed: &InstalledVersion) -> S
 }
 
 fn tested_on_of(subject: &TestedSubject<'_>) -> String {
-    if subject.tested_majors.is_empty() {
-        return format!("tested on no {} major yet", subject.id);
+    if subject.tested.is_empty() {
+        return format!("tested on no {} {} yet", subject.id, subject.unit.noun());
     }
 
     format!(
         "tested on {} {} only",
         subject.id,
-        majors_text(subject.tested_majors)
+        subject.tested.join(", ")
     )
 }
 
-fn majors_text(majors: &[u32]) -> String {
-    let texts: Vec<String> = majors.iter().map(u32::to_string).collect();
-
-    texts.join(", ")
+fn tested_texts(majors: &[u32]) -> Vec<String> {
+    majors.iter().map(u32::to_string).collect()
 }
 
 fn report_untested_major(
@@ -390,40 +511,65 @@ fn report_untested_major(
     outcome: &mut CompatibilityOutcome,
 ) {
     let allow_item = allow_untested_item_of(subject.id, installed);
-    let is_tested = subject
-        .tested_majors
-        .iter()
-        .any(|major| u64::from(*major) == installed.major);
+    let major = installed.major.to_string();
 
-    if is_tested || entry.allow_untested.contains(&allow_item) {
+    if subject.tested.contains(&major) || entry.allow_untested.contains(&allow_item) {
         return;
     }
 
-    let untested = located_problem(
+    let problem = untested_problem(
+        entry,
+        subject,
+        &installed.package_name,
+        &installed.version,
+        &allow_item,
+    );
+
+    report_at_level(problem, level, outcome);
+}
+
+/// The problem of the installed `version` of `package`, which nothing tested or `allow_item`
+/// accepts yet.
+pub(crate) fn untested_problem(
+    entry: &TargetEntrySettings,
+    subject: &TestedSubject<'_>,
+    package: &str,
+    version: &str,
+    allow_item: &str,
+) -> CliProblem {
+    located_problem(
         "config.matrix.untested",
         format!(
-            "{} {} is installed, and the target '{}' is {}.",
-            installed.package_name,
-            installed.version,
+            "{package} {version} is installed, and the target '{}' is {}.",
             entry.use_name,
             tested_on_of(subject)
         ),
         &format!(
-            "Install a tested major, or accept this one with `allowUntested: [{allow_item}]` on the entry."
+            "Install a tested {}, or accept this one with `allowUntested: [{allow_item}]` on the entry.",
+            subject.unit.noun()
         ),
         entry_where(&entry.id, None),
-    );
+    )
+}
 
+/// Adds an untested version's `problem` as `checks.matrix` says.
+pub(crate) fn report_at_level(
+    problem: CliProblem,
+    level: MatrixCheckLevel,
+    outcome: &mut CompatibilityOutcome,
+) {
     match level {
-        MatrixCheckLevel::Error => outcome.problems.push(untested),
-        MatrixCheckLevel::Warning => outcome.warnings.push(untested),
+        MatrixCheckLevel::Error => outcome.problems.push(problem),
+        MatrixCheckLevel::Warning => outcome.warnings.push(problem),
     }
 }
 
-fn foreign_framework_problems(
+/// The refusals of the `allowUntested` items that name none of `known_framework_ids`.
+pub(crate) fn foreign_framework_problems(
     entry: &TargetEntrySettings,
     known_framework_ids: &[&str],
     framework_id: &str,
+    unit: TestedUnit,
     allowed: &[String],
 ) -> Vec<CliProblem> {
     allowed
@@ -437,30 +583,20 @@ fn foreign_framework_problems(
                     framework_id_of(item),
                     entry.use_name
                 ),
-                &format!("Write the item as '{framework_id}@<major>', or remove it."),
+                &format!("Write the item as '{framework_id}@{}', or remove it.", unit.placeholder()),
                 entry_where(&entry.id, None),
             )
         })
         .collect()
 }
 
-fn tested_major_warnings(
+/// The warnings of the `allowUntested` items among `tested_items`, which accept nothing.
+pub(crate) fn allowed_tested_warnings(
     entry: &TargetEntrySettings,
-    framework: &FrameworkSupport,
-    libraries: &[LibrarySupport],
+    tested_items: &[String],
+    unit: TestedUnit,
     allowed: &[String],
 ) -> Vec<CliProblem> {
-    let framework_items = tested_majors_of(framework)
-        .into_iter()
-        .map(|major| format!("{}@{major}", framework.id));
-    let library_items = libraries.iter().flat_map(|library| {
-        library
-            .tested_majors
-            .iter()
-            .map(|major| format!("{}@{major}", library.id))
-    });
-    let tested_items: Vec<String> = framework_items.chain(library_items).collect();
-
     allowed
         .iter()
         .filter(|item| tested_items.contains(item))
@@ -468,7 +604,8 @@ fn tested_major_warnings(
             located_problem(
                 "config.matrix.allowed-tested",
                 format!(
-                    "The `allowUntested` item '{item}' names a major the compatibility matrix tests the target '{}' on, so it accepts nothing.",
+                    "The `allowUntested` item '{item}' names a {} the compatibility matrix tests the target '{}' on, so it accepts nothing.",
+                    unit.noun(),
                     entry.use_name
                 ),
                 &format!("Remove '{item}' from the entry's `allowUntested`."),
@@ -587,7 +724,7 @@ fn matrix_record_of<'matrix>(
 ) -> Option<&'matrix TargetCompatibility> {
     let package = match target.metadata().compatibility? {
         CompatibilityKey::Server(package) | CompatibilityKey::Client(package) => package,
-        // A Spring Boot entry is checked on its own; no version of the others is read yet.
+        // A native entry is checked by the module of its ecosystem.
         CompatibilityKey::Native { .. } => return None,
     };
 
@@ -602,7 +739,7 @@ fn tested_majors_of(framework: &FrameworkSupport) -> Vec<u32> {
 
 /// The tested majors of `framework`, as a message lists them.
 pub(crate) fn majors_text_of(framework: &FrameworkSupport) -> String {
-    majors_text(&tested_majors_of(framework))
+    tested_texts(&tested_majors_of(framework)).join(", ")
 }
 
 /// The framework of an `allowUntested` item: the text before its last `@`, all but the last

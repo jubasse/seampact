@@ -39,14 +39,17 @@ const HEADER_SUFFIX: &str = "\". Do not edit.";
 /// What a Python generator's `use` string starts with; its header names the distribution without it.
 const PYPI_PREFIX: &str = "pypi:";
 
-/// The properties a generated file prints the generator's version under, each with the token
-/// that joins it to its value: a TypeScript route table's `generatorVersion:` and the
-/// `GENERATED_BY =` constant of a PHP contract class.
-const GENERATOR_VERSION_PROPERTIES: [(&str, &str); 2] =
-    [("generatorVersion", ":"), ("GENERATED_BY", "=")];
-
-/// The tokens that lead to the version literal of a Java binding: `generatorVersion() { return`.
-const JAVA_VERSION_METHOD_TOKENS: [&str; 5] = ["generatorVersion", "(", ")", "{", "return"];
+/// The token sequences that lead to the version literal of a generated file: a TypeScript route
+/// table's `generatorVersion:`, the `GENERATED_BY =` constant of a PHP contract class, a Java
+/// binding's `generatorVersion() { return`, and the `generated_by=` argument and
+/// `GENERATED_BY: _typing.Final =` constant of the Python targets.
+const VERSION_LITERAL_PREFIXES: [&[&str]; 5] = [
+    &["generatorVersion", ":"],
+    &["GENERATED_BY", "="],
+    &["generatorVersion", "(", ")", "{", "return"],
+    &["generated_by", "="],
+    &["GENERATED_BY", ":", "_typing", ".", "Final", "="],
+];
 
 /// What the generator's own version is written as, in a `generatorVersion` property, before a
 /// comparison.
@@ -214,29 +217,23 @@ fn with_generator_version_token<'text>(
     mut tokens: Vec<&'text str>,
     version: &str,
 ) -> Vec<&'text str> {
-    let literal_positions: Vec<usize> = tokens
-        .windows(3)
-        .enumerate()
-        .filter(|(_, window)| {
-            matches!(window, [key, joiner, literal]
-                if GENERATOR_VERSION_PROPERTIES.contains(&(*key, *joiner)) && is_string_of(literal, version))
+    let positions: Vec<usize> = VERSION_LITERAL_PREFIXES
+        .iter()
+        .flat_map(|prefix| {
+            tokens
+                .windows(prefix.len() + 1)
+                .enumerate()
+                .filter(|(_, window)| {
+                    window.starts_with(prefix)
+                        && window
+                            .last()
+                            .is_some_and(|literal| is_string_of(literal, version))
+                })
+                .map(move |(start, _)| start + prefix.len())
         })
-        .map(|(start, _)| start + 2)
         .collect();
 
-    let method_positions: Vec<usize> = tokens
-        .windows(JAVA_VERSION_METHOD_TOKENS.len() + 1)
-        .enumerate()
-        .filter(|(_, window)| {
-            window.starts_with(&JAVA_VERSION_METHOD_TOKENS)
-                && window
-                    .last()
-                    .is_some_and(|literal| is_string_of(literal, version))
-        })
-        .map(|(start, _)| start + JAVA_VERSION_METHOD_TOKENS.len())
-        .collect();
-
-    for position in literal_positions.into_iter().chain(method_positions) {
+    for position in positions {
         if let Some(token) = tokens.get_mut(position) {
             *token = GENERATOR_VERSION_TOKEN;
         }
@@ -745,6 +742,29 @@ mod tests {
         );
         assert!(
             generated_file_mismatch("A.php", &class("1.4.0"), &class(RUST_VERSION), &no_package)
+                .is_some()
+        );
+    }
+
+    #[test]
+    fn the_stamps_of_python_code_follow_the_same_rule() {
+        let module = |version: &str| {
+            format!(
+                "GENERATED_BY: _typing.Final = \"{version}\"\nC = build(generated_by=\"{version}\")\n"
+            )
+        };
+
+        assert!(
+            generated_file_mismatch(
+                "a.py",
+                &module(RECORDED_TYPESCRIPT_VERSION),
+                &module(RUST_VERSION),
+                &no_package,
+            )
+            .is_none()
+        );
+        assert!(
+            generated_file_mismatch("a.py", &module("1.4.0"), &module(RUST_VERSION), &no_package)
                 .is_some()
         );
     }

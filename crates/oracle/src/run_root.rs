@@ -9,6 +9,8 @@ use camino::{Utf8Path, Utf8PathBuf};
 use serde_json::Value;
 use tempfile::TempDir;
 
+use crate::php_install::install_php_packages;
+
 use crate::CliCase;
 use crate::fixtures::{child_directories, child_entries, file_name_of};
 use crate::generator_version::{RECORDED_TYPESCRIPT_VERSION, RUST_VERSION};
@@ -18,6 +20,8 @@ pub const ROOT_TOKEN: &str = "<root>";
 
 /// The bare repository the harness builds from `git-source/`, relative to the run root.
 pub const GIT_SOURCE_REPOSITORY: &str = "git-source.git";
+
+const COMPOSER_FILE: &str = "composer.json";
 
 const TREE_DIRECTORY: &str = "tree";
 
@@ -89,6 +93,7 @@ pub fn prepared_run_root(case: &CliCase) -> Result<RunRoot, String> {
 
     copy_tree(&case.directory.join(TREE_DIRECTORY), root.path())?;
     restamp_stub_package_versions(root.path())?;
+    install_packages_of_php_project(root.path())?;
 
     let git_source = case.directory.join(GIT_SOURCE_DIRECTORY);
 
@@ -97,6 +102,15 @@ pub fn prepared_run_root(case: &CliCase) -> Result<RunRoot, String> {
     }
 
     Ok(root)
+}
+
+/// A PHP case writes its `composer.json` alone: what Composer would install goes beside it.
+fn install_packages_of_php_project(root: &Utf8Path) -> Result<(), String> {
+    if !root.join(COMPOSER_FILE).is_file() {
+        return Ok(());
+    }
+
+    install_php_packages(root)
 }
 
 /// Copies every file and directory below `source` into `target`; a symbolic link is refused, since

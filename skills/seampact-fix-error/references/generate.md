@@ -207,8 +207,8 @@ Codes several servers share. The cause names the servers it applies to.
 | `path.segment.encoded.unsupported` | A fixed path part has a space, a control or non-ASCII character, or one of `"` `<` `>` `^` `\` `{` `}` `|` `[` `]` or a backtick, which a client would send percent-encoded. Ask the user first: use plain ASCII letters, digits and `-` in that part. |
 | `artefacts.accessHooks.unsupported` | Laravel, Symfony, FastAPI, DRF and Ninja: `accessHooks: false` (native access) is not generated yet. Keep the hooks, and read the framework's own auth in the authenticate hook. |
 | `artefacts.bootCheck.hooks.warn.unsupported`, `artefact.bootCheck.hooks.warn.unsupported` | PHP, Python and Spring Boot (`artefact.` there): starting with a hook missing (`warn`) is not generated yet. Use `error` (the default) or `off`. |
-| `runtime.missing` | Node servers and Spring: the app does not install the runtime. Install `@seampact/server-runtime` (Node) or add `seampact-spring-runtime` (Maven; the Gradle plugin adds it) at the generator's version. |
-| `runtime.version-mismatch` | Node servers and Spring: the installed runtime has another `major.minor`, or an older patch, than the generator. Install it at the generator's version; a later patch passes. With Gradle, remove the BOM or forced version that overrides the plugin's. |
+| `runtime.missing` | The app does not install the runtime the generated code imports. Install `@seampact/server-runtime` (Node), add `seampact-spring-runtime` (Maven; the Gradle plugin adds it), require `seampact/codegen` (Laravel) or install `seampact-fastapi`, `seampact-drf` or `seampact-ninja` (Python), at the generator's version. |
+| `runtime.version-mismatch` | Node servers, Spring, Laravel and Python: the installed runtime has another `major.minor`, or an older patch, than the generator. Install it at the generator's version; a later patch passes. With Gradle, remove the BOM or forced version that overrides the plugin's. |
 | `runtime.generated-for-other-version` | See [Boot errors](https://jubasse.github.io/seampact/troubleshooting/boot/). |
 
 ## OpenAPI documents

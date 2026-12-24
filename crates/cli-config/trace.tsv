@@ -116,7 +116,7 @@ src/compatibility_check.rs#allow_untested_item_of	packages/core/cli/src/config/c
 src/compatibility_check.rs#tested_on_of	packages/core/cli/src/config/compatibility-check.ts#testedOnOf
 src/compatibility_check.rs#report_untested_major	packages/core/cli/src/config/compatibility-check.ts#reportUntestedMajor
 src/compatibility_check.rs#foreign_framework_problems	packages/core/cli/src/config/compatibility-check.ts#foreignFrameworkProblems
-src/compatibility_check.rs#tested_major_warnings	packages/core/cli/src/config/compatibility-check.ts#testedMajorWarnings
+src/compatibility_check.rs#allowed_tested_warnings	packages/core/cli/src/config/compatibility-check.ts#testedMajorWarnings
 src/compatibility_check.rs#libraries_in_use	packages/core/cli/src/config/compatibility-check.ts#librariesInUse
 src/compatibility_check.rs#is_selected	packages/core/cli/src/config/compatibility-check.ts#isSelected
 src/compatibility_check.rs#own_validators_library_problems	packages/core/cli/src/config/compatibility-check.ts#ownValidatorsLibraryProblems

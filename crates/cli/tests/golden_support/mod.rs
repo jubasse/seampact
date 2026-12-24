@@ -3,6 +3,7 @@
 //! directory, compiled and generated, and the IR, the OpenAPI documents and the generated tree are
 //! compared with the `expected` directory of the fixture, which a golden's update variable rewrites.
 
+use seampact_oracle::install_php_packages;
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
@@ -50,6 +51,8 @@ impl PackGolden {
         for name in INPUT_FILES {
             fs::copy(fixture.join(name), root.join(name))?;
         }
+
+        install_php_packages(&root)?;
 
         let (compile_exit, compile_io) = run(&root, &["compile", "--out", "ir"])?;
         let (generate_exit, generate_io) = run(&root, &["generate"])?;

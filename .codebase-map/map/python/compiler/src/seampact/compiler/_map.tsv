@@ -3,6 +3,14 @@ sub	python/compiler/src/seampact/compiler/binary	The seampact binary of a Python
 sub	python/compiler/src/seampact/compiler/https	The HTTPS download of the seampact binary, with the print...
 file	python/compiler/src/seampact/compiler/__init__.py	The `seampact` command of Python projects, with the seampact binary of this platform: the release asset unchanged,
 file	python/compiler/src/seampact/compiler/__main__.py	`python -m seampact.compiler`: the `seampact` command.
+file	python/compiler/src/seampact/compiler/installed_distributions.py	The `--installed` options of `generate` and `check`: the versions of this interpreter's environment, which the binary
+sym	python/compiler/src/seampact/compiler/installed_distributions.py	ENVIRONMENT_DISTRIBUTIONS	variable	public		With the runtime below, the names `PythonDistribution::coordinates` of crates/cli-config reads.
+sym	python/compiler/src/seampact/compiler/installed_distributions.py	RUNTIME_DISTRIBUTION	variable	public		
+sym	python/compiler/src/seampact/compiler/installed_distributions.py	_COMMANDS_READING_VERSIONS	variable	protected		
+sym	python/compiler/src/seampact/compiler/installed_distributions.py	_RUNTIME_VERSION_MODULES	variable	protected		
+sym	python/compiler/src/seampact/compiler/installed_distributions.py	_installed_versions	function	protected	2	
+sym	python/compiler/src/seampact/compiler/installed_distributions.py	_runtime_version	function	protected	2	The runtime's constant, which its boot check compares; never its metadata (ADR 0025).
+sym	python/compiler/src/seampact/compiler/installed_distributions.py	with_installed_distributions	function	public		`arguments` with one `--installed pypi:<name>=<version>` per distribution found, after the command word of
 file	python/compiler/src/seampact/compiler/launcher.py	The `seampact` command of a Python project: finds the binary the root project pins, or the one of the installed
 sym	python/compiler/src/seampact/compiler/launcher.py	EXIT_REFUSED	variable	public		
 sym	python/compiler/src/seampact/compiler/launcher.py	main	function	public		The `seampact` console script.
