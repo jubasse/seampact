@@ -14,7 +14,8 @@ const ORACLE: &str = concat!(
     "/../../fixtures/expected/native/fastapi"
 );
 const GENERATED_HEADER_LINE: usize = 1;
-const RUNTIME_VERSION: &str = "1.1.0";
+/// The version the recorded 1.x trees are stamped with.
+const RECORDED_VERSION: &str = "1.1.0";
 
 fn without_header(text: &str) -> String {
     let body: Vec<&str> = text.lines().skip(GENERATED_HEADER_LINE).collect();
@@ -31,7 +32,7 @@ fn assert_contract_matches(api: &str, oracle_case: &str) -> TestResult {
             ir: &ir,
             names: &names,
             mount: "",
-            runtime_version: RUNTIME_VERSION,
+            runtime_version: RECORDED_VERSION,
         },
         &mut refusals,
     )?;

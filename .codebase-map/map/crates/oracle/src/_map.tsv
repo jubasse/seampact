@@ -102,18 +102,17 @@ sym	crates/oracle/src/fixtures.rs	walk	function	private	4
 file	crates/oracle/src/generated_compare.rs	The comparison of generated output: files as token streams with the header normalised, and the Rust manifest checked against the bytes it...
 sym	crates/oracle/src/generated_compare.rs	DOCUMENT_OWNER	constant	pub		The owner of the manifest of a directory of OpenAPI documents; a deliberate copy, as above.
 sym	crates/oracle/src/generated_compare.rs	GENERATED_MANIFEST_FILE	constant	pub		The manifest every output directory of a generated write holds.
-sym	crates/oracle/src/generated_compare.rs	GENERATOR_VERSION_PROPERTIES	constant	private		The properties a generated file prints the generator's version under, each with the token that joins it to its value: a TypeScript route ...
 sym	crates/oracle/src/generated_compare.rs	GENERATOR_VERSION_TOKEN	constant	private		What the generator's own version is written as, in a `generatorVersion` property, before a comparison.
 sym	crates/oracle/src/generated_compare.rs	HEADER_API_MARK	constant	private		
 sym	crates/oracle/src/generated_compare.rs	HEADER_PREFIXES	constant	private		The comments that open a generated header, in the web and PHP, Java and Kotlin style and in the Python style; a deliberate copy of the wr...
 sym	crates/oracle/src/generated_compare.rs	HEADER_SEARCH_LINES	constant	private		How many lines a header is looked for in: PHP opens its files with `<?php`.
 sym	crates/oracle/src/generated_compare.rs	HEADER_SUFFIX	constant	private		
-sym	crates/oracle/src/generated_compare.rs	JAVA_VERSION_METHOD_TOKENS	constant	private		The tokens that lead to the version literal of a Java binding: `generatorVersion() { return`.
 sym	crates/oracle/src/generated_compare.rs	PYPI_PREFIX	constant	private		What a Python generator's `use` string starts with; its header names the distribution without it.
 sym	crates/oracle/src/generated_compare.rs	RUST_MANIFEST_VERSION	constant	private		The manifest version the Rust writer writes.
 sym	crates/oracle/src/generated_compare.rs	TOKEN_COMPARED_EXTENSIONS	constant	private		The extensions of the web languages compared as token streams; the native languages are [`NativeLanguage`]'s.
 sym	crates/oracle/src/generated_compare.rs	TYPESCRIPT_EXTENSIONS	constant	private		The extensions where the two formatter rewrites are normalised.
 sym	crates/oracle/src/generated_compare.rs	UNION_START_PREDECESSORS	constant	private		The tokens a union's leading `|` follows: it starts a type, so it is no operator.
+sym	crates/oracle/src/generated_compare.rs	VERSION_LITERAL_PREFIXES	constant	private		The token sequences that lead to the version literal of a generated file: a TypeScript route table's `generatorVersion:`, the `GENERATED_...
 sym	crates/oracle/src/generated_compare.rs	comparable_tokens	function	private	3	The tokens of a file, with the two TypeScript formatter rewrites undone in `.ts` and `.tsx`: a `,` right before a closing `>`, and the le...
 sym	crates/oracle/src/generated_compare.rs	ends_where_a_union_starts	function	private	2	Whether a `|` after `tokens` starts a union: it follows one of `UNION_START_PREDECESSORS`, or an arrow, which the tokenizer splits as `=`...
 sym	crates/oracle/src/generated_compare.rs	equal_bytes_hash_mismatch	function	private	2	The TypeScript hash of a file whose bytes are equal on both sides must equal the Rust one.
@@ -121,7 +120,7 @@ sym	crates/oracle/src/generated_compare.rs	file_hash_mismatches	function	private
 sym	crates/oracle/src/generated_compare.rs	generated_file_mismatch	function	pub		The one mismatch of a generated file whose token streams differ: its pointer is `/<path>`, `expected` and `actual` the differing token text.
 sym	crates/oracle/src/generated_compare.rs	generated_file_pointer	function	pub	2	The pointer of the mismatch of a generated file.
 sym	crates/oracle/src/generated_compare.rs	holding_directory	function	pub		The manifest directory, among `directories`, that holds `path`, the deepest first.
-sym	crates/oracle/src/generated_compare.rs	is_string_of	function	private	3	Whether `token` is a single or double quoted string whose content is exactly `text`.
+sym	crates/oracle/src/generated_compare.rs	is_string_of	function	private	2	Whether `token` is a single or double quoted string whose content is exactly `text`.
 sym	crates/oracle/src/generated_compare.rs	is_token_compared	function	pub		Whether `path` is compared as a token stream once it is generated output.
 sym	crates/oracle/src/generated_compare.rs	is_word_character	function	pub(crate)	3	A word character: ASCII letters and digits, `_`, `$` and every non-ASCII character.
 sym	crates/oracle/src/generated_compare.rs	manifest_directory	function	pub		The directory of a manifest path, `None` when `path` is no manifest.

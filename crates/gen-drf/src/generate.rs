@@ -12,16 +12,17 @@ use seampact_family_django::{
     routes_named_by_path, settings_module, urls_module,
 };
 use seampact_family_python::{
-    ContractModuleInput, NAMES_REGISTERED, PythonGenerateInput, RUNTIME_VERSION, api_names,
-    contract_module, module_import, package_module, printed_module, refuse_missing_matrix_row,
-    route_helpers_module, route_table,
+    ContractModuleInput, NAMES_REGISTERED, PythonGenerateInput, api_names, contract_module,
+    module_import, package_module, printed_module, refuse_missing_matrix_row, route_helpers_module,
+    route_table,
 };
 use seampact_ir::{ContractIr, InputMediaType as IrInputMediaType};
 use seampact_plan::server_forms::{
     Delivery, Refusals, handler_form_warnings, refuse_restricted_sort_keys,
 };
 use seampact_target::{
-    CompatibilityMatrix, FrameworkRouteCheck, Generated, IrLocation, Refused, TargetFailure,
+    CompatibilityMatrix, FrameworkRouteCheck, GENERATOR_VERSION, Generated, IrLocation, Refused,
+    TargetFailure,
 };
 
 use crate::api_layout::{DrfLayout, api_layout};
@@ -105,7 +106,7 @@ pub(crate) fn generate_drf(input: &PythonGenerateInput<'_>) -> Result<Generated,
             ir,
             names: &names,
             mount: generate.mount,
-            runtime_version: RUNTIME_VERSION,
+            runtime_version: GENERATOR_VERSION,
         },
         &mut refusals,
     )?;
@@ -194,7 +195,7 @@ fn boundary_file(
     boundary_module(&BoundaryInput {
         api: ir.api.id.as_str(),
         api_class: &layout.api_class,
-        generated_by: RUNTIME_VERSION,
+        generated_by: GENERATOR_VERSION,
         handler_resources: &handler_resources,
         run_time_options: &options.shared.run_time_options(),
         matrix: matrix

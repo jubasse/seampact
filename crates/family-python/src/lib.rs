@@ -35,7 +35,7 @@ pub use class_parts::{
     call, class_declaration, class_method, constant, field, generic, method, parameter,
     python_repr, super_call, undocumented_class,
 };
-pub use contract_module::{ContractModuleInput, RUNTIME_VERSION, contract_module};
+pub use contract_module::{ContractModuleInput, contract_module};
 pub use credentials_classes::{CredentialsNames, credentials_class, identity_credentials};
 pub use declaration_idioms::{
     frozen_dataclass, frozen_keyword_dataclass, frozen_keyword_dataclass_with_own_repr,

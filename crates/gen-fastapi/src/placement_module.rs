@@ -14,16 +14,16 @@ use seampact_diagnostics::InternalError;
 use seampact_family_python::{
     ABC_ALIAS, GENERATED_BY_NAME, HOOKS_ALIAS, NATIVE_DOCS_FILE, OperationTypeNames,
     OperationTypesLayout, PLACEMENT_NAME, PYDANTIC_MAJOR, PYDANTIC_PACKAGE, PythonOptions,
-    RUNTIME_VERSION, RouteEntry, TYPING_ALIAS, credentials_types, factory_of,
-    generated_by_statement, handler_factories_declaration, hook_factories_parameter,
-    keyword_only_marker, module_import, name_expression, named_argument, operation_registration,
-    optional_parameter, or_empty_mapping, runtime_call, runtime_name, text_expression,
-    tuple_literal, typed_parameter, typing_final_declaration, unexpected_error_listener,
+    RouteEntry, TYPING_ALIAS, credentials_types, factory_of, generated_by_statement,
+    handler_factories_declaration, hook_factories_parameter, keyword_only_marker, module_import,
+    name_expression, named_argument, operation_registration, optional_parameter, or_empty_mapping,
+    runtime_call, runtime_name, text_expression, tuple_literal, typed_parameter,
+    typing_final_declaration, unexpected_error_listener,
 };
 use seampact_ir::ContractIr;
 use seampact_target::{
     CompatibilityMatrix, FrameworkDocs, FrameworkRouteAllowance, FrameworkRouteCheck,
-    GenerateInput, PythonFrameworkSupport, PythonVersionUnit, TargetFailure,
+    GENERATOR_VERSION, GenerateInput, PythonFrameworkSupport, PythonVersionUnit, TargetFailure,
 };
 
 use crate::options::FastApiOptions;
@@ -109,7 +109,7 @@ pub(crate) fn placement_module(input: &PlacementInput<'_>) -> Result<SourceFile,
     imports.extend(python_local_imports(local_modules, &root_names));
 
     let mut items = vec![
-        Item::Script(vec![generated_by_statement(RUNTIME_VERSION)]),
+        Item::Script(vec![generated_by_statement(GENERATOR_VERSION)]),
         Item::Script(vec![placement(input)]),
         Item::Declaration(handler_factories_declaration(
             layout,

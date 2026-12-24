@@ -10,16 +10,16 @@ use seampact_family_django::{
 };
 use seampact_family_python::{
     ContractModuleInput, FrameworkDocument, NAMES_REGISTERED_UNDER_NAMESPACE, OperationTypesInput,
-    PYDANTIC_MAJOR, PYDANTIC_PACKAGE, PythonGenerateInput, RUNTIME_VERSION, api_layout, api_names,
-    contract_module, deadline_additions, native_docs_file, operation_types_module, package_module,
-    printed_module, proof_models, pydantic_schemas_module, refuse_missing_matrix_row,
-    refuse_unserved_forms, route_helpers_module, route_table, with_input_schemas,
+    PYDANTIC_MAJOR, PYDANTIC_PACKAGE, PythonGenerateInput, api_layout, api_names, contract_module,
+    deadline_additions, native_docs_file, operation_types_module, package_module, printed_module,
+    proof_models, pydantic_schemas_module, refuse_missing_matrix_row, refuse_unserved_forms,
+    route_helpers_module, route_table, with_input_schemas,
 };
 use seampact_ir::ContractIr;
 use seampact_naming::Role;
 use seampact_plan::server_forms::{Refusals, handler_form_warnings};
 use seampact_target::{
-    CompatibilityMatrix, FrameworkRouteCheck, Generated, Refused, TargetFailure,
+    CompatibilityMatrix, FrameworkRouteCheck, GENERATOR_VERSION, Generated, Refused, TargetFailure,
 };
 
 use crate::options::{NinjaOptions, read_options};
@@ -87,7 +87,7 @@ pub(crate) fn generate_ninja(input: &PythonGenerateInput<'_>) -> Result<Generate
             ir,
             names: &names,
             mount: generate.mount,
-            runtime_version: RUNTIME_VERSION,
+            runtime_version: GENERATOR_VERSION,
         },
         &mut refusals,
     )?;
@@ -166,7 +166,7 @@ fn boundary_file(
     boundary_module(&BoundaryInput {
         api: ir.api.id.as_str(),
         api_class,
-        generated_by: RUNTIME_VERSION,
+        generated_by: GENERATOR_VERSION,
         handler_resources: &IndexMap::new(),
         run_time_options: &options.shared.run_time_options(),
         matrix: matrix
