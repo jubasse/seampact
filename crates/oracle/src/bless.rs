@@ -54,42 +54,97 @@ pub struct BlessSummary {
     pub unchanged: usize,
 }
 
-/// Writes every blessed file, deleting those without content.
+impl BlessSummary {
+    /// Whether no file was added, changed or removed.
+    #[must_use]
+    pub const fn changes_nothing(&self) -> bool {
+        self.added == 0 && self.changed == 0 && self.removed == 0
+    }
+
+    fn count(&mut self, before: Option<&[u8]>, after: Option<&[u8]>) {
+        match (before, after) {
+            (None, None) => {}
+            (Some(before), Some(after)) if before == after => self.unchanged += 1,
+            (Some(_), Some(_)) => self.changed += 1,
+            (None, Some(_)) => self.added += 1,
+            (Some(_), None) => self.removed += 1,
+        }
+    }
+}
+
+/// The expected files a bless wrote, each with the bytes it held before the first write.
+#[derive(Debug, Default)]
+pub struct BlessSession {
+    held_at_start: IndexMap<Utf8PathBuf, Option<Vec<u8>>>,
+}
+
+impl BlessSession {
+    /// Writes every file of one run, deleting those without content, and counts what it changed.
+    ///
+    /// # Errors
+    ///
+    /// [`OracleError::Shape`] when two cases bless one path differently, before anything is
+    /// written; [`OracleError::Read`] or [`OracleError::Write`] when a file cannot be reached.
+    pub fn write(&mut self, files: Vec<BlessedFile>) -> Result<BlessSummary, OracleError> {
+        let contents = one_content_per_path(files)?;
+        let mut summary = BlessSummary::default();
+
+        for (path, content) in contents {
+            let held = held_bytes(&path)?;
+
+            summary.count(held.as_deref(), content.as_deref());
+
+            let differs = held != content;
+
+            // Held before the write, so a write that fails halfway is put back too.
+            self.held_at_start.entry(path.clone()).or_insert(held);
+
+            if differs {
+                set_content(&path, content.as_deref())?;
+            }
+        }
+
+        Ok(summary)
+    }
+
+    /// What the files hold now against what they held before the first write.
+    ///
+    /// # Errors
+    ///
+    /// [`OracleError::Read`] when a file cannot be read.
+    pub fn summary(&self) -> Result<BlessSummary, OracleError> {
+        let mut summary = BlessSummary::default();
+
+        for (path, before) in &self.held_at_start {
+            summary.count(before.as_deref(), held_bytes(path)?.as_deref());
+        }
+
+        Ok(summary)
+    }
+
+    /// Puts every file back as it was before the first write.
+    ///
+    /// # Errors
+    ///
+    /// [`OracleError::Read`] or [`OracleError::Write`] when a file cannot be reached.
+    pub fn put_back(&self) -> Result<(), OracleError> {
+        for (path, before) in &self.held_at_start {
+            if held_bytes(path)? != *before {
+                set_content(path, before.as_deref())?;
+            }
+        }
+
+        Ok(())
+    }
+}
+
+/// Writes the files of one bless that nothing will put back.
 ///
 /// # Errors
 ///
-/// [`OracleError::Shape`] when two cases bless one path differently, before anything is written;
-/// [`OracleError::Read`] or [`OracleError::Write`] when a file cannot be reached.
+/// As [`BlessSession::write`].
 pub fn write_blessed_files(files: Vec<BlessedFile>) -> Result<BlessSummary, OracleError> {
-    let contents = one_content_per_path(files)?;
-    let mut summary = BlessSummary::default();
-
-    for (path, content) in contents {
-        let held = held_bytes(&path)?;
-
-        match (held, content) {
-            (None, None) => {}
-            (Some(held), Some(content)) if held == content => summary.unchanged += 1,
-            (held, Some(content)) => {
-                write_file(&path, &content)?;
-
-                if held.is_some() {
-                    summary.changed += 1;
-                } else {
-                    summary.added += 1;
-                }
-            }
-            (Some(_), None) => {
-                std::fs::remove_file(&path).map_err(|source| OracleError::Write {
-                    path: path.clone(),
-                    source,
-                })?;
-                summary.removed += 1;
-            }
-        }
-    }
-
-    Ok(summary)
+    BlessSession::default().write(files)
 }
 
 fn one_content_per_path(
@@ -125,10 +180,15 @@ fn held_bytes(path: &Utf8Path) -> Result<Option<Vec<u8>>, OracleError> {
     }
 }
 
-fn write_file(path: &Utf8Path, content: &[u8]) -> Result<(), OracleError> {
+/// Writes `content` to the file at `path`, or deletes the file when there is none.
+fn set_content(path: &Utf8Path, content: Option<&[u8]>) -> Result<(), OracleError> {
     let write_error = |source| OracleError::Write {
         path: path.to_owned(),
         source,
+    };
+
+    let Some(content) = content else {
+        return std::fs::remove_file(path).map_err(write_error);
     };
 
     if let Some(parent) = path.parent() {
@@ -194,5 +254,51 @@ mod tests {
 
         assert!(refused.is_err());
         assert!(!directory.join("first").exists());
+    }
+
+    #[test]
+    fn a_session_puts_back_what_its_writes_replaced_added_and_removed() {
+        let (_temporary, directory) = directory();
+        let mut session = BlessSession::default();
+
+        std::fs::write(directory.join("changed"), "old").unwrap();
+        std::fs::write(directory.join("gone"), "old").unwrap();
+
+        session
+            .write(vec![
+                BlessedFile::written(directory.join("changed"), "first"),
+                BlessedFile::written(directory.join("added"), "first"),
+                BlessedFile::removed(directory.join("gone")),
+            ])
+            .unwrap();
+        let second = session
+            .write(vec![BlessedFile::written(
+                directory.join("changed"),
+                "second",
+            )])
+            .unwrap();
+        let against_the_start = session.summary().unwrap();
+
+        session.put_back().unwrap();
+
+        assert_eq!(second.changed, 1);
+        assert_eq!(
+            against_the_start,
+            BlessSummary {
+                added: 1,
+                changed: 1,
+                removed: 1,
+                unchanged: 0,
+            }
+        );
+        assert_eq!(
+            std::fs::read_to_string(directory.join("changed")).unwrap(),
+            "old"
+        );
+        assert_eq!(
+            std::fs::read_to_string(directory.join("gone")).unwrap(),
+            "old"
+        );
+        assert!(!directory.join("added").exists());
     }
 }
