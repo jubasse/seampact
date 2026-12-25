@@ -17,7 +17,9 @@ mod request;
 mod request_body;
 mod strict_json;
 
-pub use digest::{IdempotencyKeyParts, idempotency_key, strong_etag, throttle_key};
+pub use digest::{
+    IdempotencyKeyParts, idempotency_key, request_fingerprint, strong_etag, throttle_key,
+};
 pub use headers::Headers;
 pub use issue::{Issue, RequestPart};
 pub use method::Method;

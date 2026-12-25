@@ -23,7 +23,8 @@ sym	rust/seampact-runtime/src/digest.rs	IdempotencyKeyParts	struct	pub		What kee
 sym	rust/seampact-runtime/src/digest.rs	IdempotencyKeyParts.fmt	method	public	3	
 sym	rust/seampact-runtime/src/digest.rs	base64_url	function	private	2	
 sym	rust/seampact-runtime/src/digest.rs	idempotency_key	function	pub		The fixed-size key an idempotency store keeps for a request.
-sym	rust/seampact-runtime/src/digest.rs	list_digest	function	private	4	
+sym	rust/seampact-runtime/src/digest.rs	list_digest	function	private	5	
+sym	rust/seampact-runtime/src/digest.rs	request_fingerprint	function	pub		The digest a retry under the same idempotency key has to match.
 sym	rust/seampact-runtime/src/digest.rs	strong_etag	function	pub		The strong `ETag` of a reply's body bytes, quotes included.
 sym	rust/seampact-runtime/src/digest.rs	throttle_key	function	pub		The fixed-size key of a throttle bucket, from the values the contract keys it on.
 file	rust/seampact-runtime/src/headers.rs	Header fields as bytes, whatever the framework.

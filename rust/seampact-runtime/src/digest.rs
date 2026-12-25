@@ -2,10 +2,12 @@
 
 use std::fmt;
 
-use serde_json::Value;
+use serde_json::{Map, Value};
 use sha2::{Digest, Sha256};
 
 use crate::canonical_json;
+use crate::method::Method;
+use crate::request::DecodedRequest;
 
 const BASE64_URL_ALPHABET: &[u8; 64] =
     b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
@@ -49,6 +51,41 @@ pub fn idempotency_key(parts: &IdempotencyKeyParts<'_>) -> String {
         &Value::from(parts.identity.unwrap_or_default()),
         &Value::from(principal_digest),
         &Value::from(parts.client_key),
+    ])
+}
+
+/// The digest a retry under the same idempotency key has to match.
+///
+/// `contract_path` is the declared path, with its `{name}` parameters. `counted_headers` names, in
+/// lower case, the declared headers that tell two requests apart. A credential is never one: a
+/// retry after a token refresh is the same request.
+#[must_use]
+pub fn request_fingerprint(
+    method: Method,
+    contract_path: &str,
+    request: &DecodedRequest,
+    counted_headers: &[&str],
+) -> String {
+    let headers: Map<String, Value> = request
+        .headers()
+        .iter()
+        .filter(|(name, _)| counted_headers.contains(&name.as_str()))
+        .map(|(name, value)| (name.clone(), value.clone()))
+        .collect();
+
+    let mut input = Map::new();
+    input.insert("path".to_owned(), Value::Object(request.path().clone()));
+    input.insert("query".to_owned(), Value::Object(request.query().clone()));
+    input.insert("headers".to_owned(), Value::Object(headers));
+
+    if let Some(body) = request.body() {
+        input.insert("body".to_owned(), body.clone());
+    }
+
+    list_digest(&[
+        &Value::from(method.as_str().to_ascii_lowercase()),
+        &Value::from(contract_path),
+        &Value::Object(input),
     ])
 }
 
