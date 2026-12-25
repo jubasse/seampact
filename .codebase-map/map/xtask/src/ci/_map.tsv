@@ -1,0 +1,99 @@
+dir	xtask/src/ci		cargo xtask ci: the fast CI tier, its selection of a chan...
+file	xtask/src/ci/README.md	cargo xtask ci: the fast CI tier, its selection of a change and the checks it runs.
+file	xtask/src/ci/binary.rs	`ci binary`: the release binary of the change, written where the app jobs take it.
+sym	xtask/src/ci/binary.rs	write_binary	function	pub		Builds `seampact` on the committed lock file and copies it to `out`.
+file	xtask/src/ci/checks.rs	`ci checks`: the steps of the gate that only read the workspace.
+sym	xtask/src/ci/checks.rs	run_checks	function	pub		Runs the check steps `names` asks for, every one when it names none.
+sym	xtask/src/ci/checks.rs	selected_checks	function	private	2	The check steps of the gate that `names` asks for, in report order.
+file	xtask/src/ci/command.rs	The command line of `cargo xtask ci`.
+sym	xtask/src/ci/command.rs	DEFAULT_HEAD	constant	private		The revision a plan compares with the base unless `--head` names another.
+sym	xtask/src/ci/command.rs	plan_request	function	private	2	The request of `plan --base <revision> [--head <revision>]`, or `None` when the arguments are not that.
+sym	xtask/src/ci/command.rs	run	function	pub		Runs `ci <arguments>`; `None` when the arguments name no command of it.
+file	xtask/src/ci/crate_graph.rs	The crates of the workspace and which of them depend on which, from `cargo metadata`.
+sym	xtask/src/ci/crate_graph.rs	CrateGraph	struct	pub		The workspace packages, by directory, and their direct dependencies within the workspace.
+sym	xtask/src/ci/crate_graph.rs	CrateGraph.from_metadata	method	private	2	
+sym	xtask/src/ci/crate_graph.rs	CrateGraph.package_in	method	pub		The package in `directory`, a repository-relative path such as `crates/ir`.
+sym	xtask/src/ci/crate_graph.rs	CrateGraph.packages	method	pub	8	Every package with its directory.
+sym	xtask/src/ci/crate_graph.rs	CrateGraph.read	method	pub		Reads the graph of the workspace at `workspace_root`.
+sym	xtask/src/ci/crate_graph.rs	CrateGraph.with_dependents	method	pub		`touched` and every workspace package that depends on one of them, directly or not.
+sym	xtask/src/ci/crate_graph.rs	string_member	function	private	5	
+file	xtask/src/ci/oracle_words.rs	`ci oracle`: one oracle run per word of the `oracle` output of `ci plan`.
+sym	xtask/src/ci/oracle_words.rs	oracle_arguments	function	private	2	The arguments of `cargo xtask oracle` for one word.
+sym	xtask/src/ci/oracle_words.rs	run_oracle	function	private	2	
+sym	xtask/src/ci/oracle_words.rs	run_oracle	function	private	3	
+sym	xtask/src/ci/oracle_words.rs	run_oracle_words	function	pub		Runs the oracle once per word; no word is an empty selection.
+file	xtask/src/ci/outside_reads.rs	The repository paths outside its own directory that each crate names in a string literal.
+sym	xtask/src/ci/outside_reads.rs	CRATES_DIRECTORY	constant	private		The directory whose packages are scanned.
+sym	xtask/src/ci/outside_reads.rs	OutsideReads	struct	pub		Which crates read which repository paths, as their sources name them.
+sym	xtask/src/ci/outside_reads.rs	OutsideReads.add_file	method	private	2	
+sym	xtask/src/ci/outside_reads.rs	OutsideReads.readers_of	method	pub		The crates that name `path` or a directory above it.
+sym	xtask/src/ci/outside_reads.rs	OutsideReads.scan	method	pub		Scans the `.rs` files of every crate of `graph`.
+sym	xtask/src/ci/outside_reads.rs	WALKED_DIRECTORY	constant	private		The only top directory a crate may name alone: its tests walk all of it.
+sym	xtask/src/ci/outside_reads.rs	is_read_of_another_place	function	private	2	
+sym	xtask/src/ci/outside_reads.rs	path_literals	function	private	2	The string literals of `text` that may name a path: path characters only, up to the closing quote, a format argument or an anchor.
+sym	xtask/src/ci/outside_reads.rs	resolved	function	private	2	`literal` read from `base`, `.` and `..` applied; `None` when it climbs above the repository.
+sym	xtask/src/ci/outside_reads.rs	rust_files	function	private	2	
+file	xtask/src/ci/plan.rs	`ci plan`: the selection of a change, printed and written to `GITHUB_OUTPUT`.
+sym	xtask/src/ci/plan.rs	EVERY_CASE_WORD	constant	pub		
+sym	xtask/src/ci/plan.rs	NAMED_PATHS	constant	private		How many paths a line of the summary names.
+sym	xtask/src/ci/plan.rs	OUTPUT_FILE_VARIABLE	constant	private		The variable GitHub Actions names the file of a step's outputs with.
+sym	xtask/src/ci/plan.rs	PlanRequest	struct	pub		What one plan compares.
+sym	xtask/src/ci/plan.rs	WHOLE_WORKSPACE_WORD	constant	pub		The word of `ci test` and `ci oracle` that selects everything.
+sym	xtask/src/ci/plan.rs	joined	function	private	4	
+sym	xtask/src/ci/plan.rs	json_array	function	private	3	A JSON array of `names`, so a job matrix reads it.
+sym	xtask/src/ci/plan.rs	oracle_words	function	private	2	The arguments of `ci oracle`, one word a run.
+sym	xtask/src/ci/plan.rs	outputs_of	function	private	2	The outputs, by name; an empty value is an empty selection.
+sym	xtask/src/ci/plan.rs	print_paths	function	private	3	Says which paths widened the selection, so no wide run is left unexplained.
+sym	xtask/src/ci/plan.rs	print_summary	function	private	2	
+sym	xtask/src/ci/plan.rs	run_plan	function	pub		Prints what the change of `request` needs checked, and writes it to `GITHUB_OUTPUT` when set.
+sym	xtask/src/ci/plan.rs	write_outputs	function	private	2	
+file	xtask/src/ci/rust_tests.rs	`ci test`: the test step of the gate on the selected crates, its output streamed.
+sym	xtask/src/ci/rust_tests.rs	CI_FLAGS	constant	private		What CI asks of nextest beyond the gate: the committed lock file, a selection that holds tests, and every failure in one run.
+sym	xtask/src/ci/rust_tests.rs	nextest_arguments	function	private	2	The arguments of the gate's test step, its workspace scope replaced by the one of `words`.
+sym	xtask/src/ci/rust_tests.rs	run_tests	function	pub		Runs the tests of `words`: [`WHOLE_WORKSPACE_WORD`], or crate names; none is an empty selection.
+file	xtask/src/ci/selection.rs	What a set of touched paths selects, read from the table, the crate graph and the repository.
+sym	xtask/src/ci/selection.rs	CASE_FILES	constant	private		The files that make a directory of `fixtures/` hold oracle fixtures or tool cases.
+sym	xtask/src/ci/selection.rs	CrateSelection	enum	pub		The crates that hold tests.
+sym	xtask/src/ci/selection.rs	EXPECTED_OUTPUTS	constant	private		The directory of `fixtures/` that holds the expected outputs of the others.
+sym	xtask/src/ci/selection.rs	Gathered	struct	private		The selection being built, before the dependents and the lone pass half are settled.
+sym	xtask/src/ci/selection.rs	OracleSelection	struct	pub		The oracle runs.
+sym	xtask/src/ci/selection.rs	Repository	struct	pub		What the selection reads beside the table.
+sym	xtask/src/ci/selection.rs	Repository.gather	method	private	2	
+sym	xtask/src/ci/selection.rs	Repository.gather_fixtures	method	private	2	
+sym	xtask/src/ci/selection.rs	Repository.package_of	method	private	2	
+sym	xtask/src/ci/selection.rs	Repository.row_of	method	private	2	The row of `path`; `None` also for a crate the graph no longer has, as its dependents are unknown.
+sym	xtask/src/ci/selection.rs	Repository.select	method	pub	2	What `touched_paths` select.
+sym	xtask/src/ci/selection.rs	Repository.settled	method	private	3	
+sym	xtask/src/ci/selection.rs	Repository.tested_package	method	private	2	The package directory of `path` when it has vitest tests: vitest fails on a filter that matches no test.
+sym	xtask/src/ci/selection.rs	Selection	struct	pub		What a change needs checked.
+sym	xtask/src/ci/selection.rs	consumer_target_of	function	private	2	The sample app target holding `path`.
+sym	xtask/src/ci/selection.rs	half_of	function	private	2	
+sym	xtask/src/ci/selection.rs	holds_a_file	function	private	3	Whether a file below `directory`, `node_modules` left out, has a name `wanted` accepts.
+sym	xtask/src/ci/selection.rs	leading_segments	function	private	4	The first `count` segments of `path`, when it has something below them.
+file	xtask/src/ci/selection_table.rs	The selection table of the fast tier: what a touched path needs checked.
+sym	xtask/src/ci/selection_table.rs	ALL_APPS	constant	private		
+sym	xtask/src/ci/selection_table.rs	CLI_CASES	constant	private		
+sym	xtask/src/ci/selection_table.rs	CONSUMERS	constant	private		The directory of the consumer scripts, whose unit tests run on any change below it.
+sym	xtask/src/ci/selection_table.rs	CONSUMER_TARGETS	constant	pub		Below it, a path that selects no app belongs to a target only the night run builds.
+sym	xtask/src/ci/selection_table.rs	CORE_APPS	constant	private		The apps a change of the compiler core is checked on.
+sym	xtask/src/ci/selection_table.rs	EVERYTHING	constant	pub		What a path no row matches selects.
+sym	xtask/src/ci/selection_table.rs	Family	enum	pub		A sample app the fast tier builds with the binary of the change.
+sym	xtask/src/ci/selection_table.rs	Family.as_str	method	pub		The name `ci app` takes and `ci plan` writes.
+sym	xtask/src/ci/selection_table.rs	NOTHING	constant	private		A row that selects nothing, which the other rows start from.
+sym	xtask/src/ci/selection_table.rs	OracleScope	enum	pub		The oracle run a path asks for.
+sym	xtask/src/ci/selection_table.rs	PASS_HALVES	constant	pub	2	The pass crates the oracle can check alone, with the name of their half.
+sym	xtask/src/ci/selection_table.rs	ROWS	constant	pub		
+sym	xtask/src/ci/selection_table.rs	Row	struct	pub		One row: paths and what they select.
+sym	xtask/src/ci/selection_table.rs	Runtime	enum	pub		A runtime published for apps of one language, with its own workspace and its own later job.
+sym	xtask/src/ci/selection_table.rs	Runtime.as_str	method	pub	2	The name `ci plan` writes.
+sym	xtask/src/ci/selection_table.rs	TestScope	enum	pub		The nextest run a path asks for.
+sym	xtask/src/ci/selection_table.rs	VitestScope	enum	pub		The vitest run a path asks for.
+sym	xtask/src/ci/selection_table.rs	apps_only	function	private		A row that runs no test and no oracle of its own.
+sym	xtask/src/ci/selection_table.rs	consumers	function	private	3	A row for consumer scripts: their vitest and the apps they build.
+sym	xtask/src/ci/selection_table.rs	crates	function	private	12	A row for crates tested with their dependents.
+sym	xtask/src/ci/selection_table.rs	fixtures	function	private	3	A row for fixtures: the oracle on their directory, and the apps built from them.
+sym	xtask/src/ci/selection_table.rs	matches	function	private	6	
+sym	xtask/src/ci/selection_table.rs	package	function	private	2	A row for TypeScript packages: their vitest and their family's app.
+sym	xtask/src/ci/selection_table.rs	row_of	function	pub		The row of `path`, `None` when no row matches it.
+file	xtask/src/ci/touched_paths.rs	The paths a change touches, from git.
+sym	xtask/src/ci/touched_paths.rs	touched_paths	function	pub		The paths changed on `head` since it left `base`, repository-relative.

@@ -4,10 +4,11 @@
 use std::fs;
 use std::process::Command;
 
-use camino::{Utf8Path, Utf8PathBuf};
+use camino::Utf8Path;
 use tempfile::TempDir;
 
 use crate::outcome::{StepOutcome, StepReport};
+use crate::release_binary::build_release_binary;
 
 /// The name of the step in the gate report.
 pub const RELEASE_STEP: &str = "release";
@@ -37,7 +38,7 @@ pub fn release_gate_step(workspace_root: &Utf8Path) -> StepReport {
 
 /// What is wrong with the release binary's answer, `None` when it refuses as expected.
 fn refusal_problem(workspace_root: &Utf8Path) -> Result<Option<String>, String> {
-    let binary = build_release_binary(workspace_root)?;
+    let binary = build_release_binary(workspace_root, &[])?;
     let project = scratch_project()?;
     let output = Command::new(binary.as_str())
         .arg("generate")
@@ -60,32 +61,6 @@ fn refusal_problem(workspace_root: &Utf8Path) -> Result<Option<String>, String> 
         "the release binary must refuse `use: probe-server` with {EXPECTED_RULE} and exit {REFUSED_EXIT_CODE}, got {:?}: {stderr}",
         output.status.code()
     )))
-}
-
-/// Builds `seampact` in release mode with the default features and answers its path.
-fn build_release_binary(workspace_root: &Utf8Path) -> Result<Utf8PathBuf, String> {
-    let status = Command::new("cargo")
-        .args([
-            "build",
-            "--release",
-            "--quiet",
-            "--package",
-            "seampact-cli",
-            "--bin",
-            "seampact",
-        ])
-        .current_dir(workspace_root)
-        .status()
-        .map_err(|error| format!("cannot start cargo: {error}"))?;
-
-    if !status.success() {
-        return Err("the release build of seampact-cli failed".to_owned());
-    }
-
-    let target = std::env::var("CARGO_TARGET_DIR")
-        .map_or_else(|_| workspace_root.join("target"), Utf8PathBuf::from);
-
-    Ok(target.join("release").join("seampact"))
 }
 
 /// A fresh, unpredictable directory holding a config with a probe target and one api; it is

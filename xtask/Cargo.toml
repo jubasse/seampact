@@ -7,14 +7,26 @@ rust-version.workspace = true
 license.workspace = true
 publish.workspace = true
 
+[features]
+default = ["compiler"]
+# The tasks that link the compiler (`gate`, `oracle`); `ci plan` builds without them.
+compiler = [
+    "dep:seampact-cli",
+    "dep:seampact-compiler",
+    "dep:seampact-json",
+    "dep:seampact-oracle",
+    "dep:tempfile",
+]
+
 [dependencies]
 anyhow.workspace = true
 camino.workspace = true
-seampact-cli = { workspace = true, features = ["oracle"] }
-seampact-compiler = { workspace = true, features = ["oracle"] }
-seampact-json.workspace = true
-seampact-oracle.workspace = true
-tempfile.workspace = true
+seampact-cli = { workspace = true, features = ["oracle"], optional = true }
+seampact-compiler = { workspace = true, features = ["oracle"], optional = true }
+seampact-json = { workspace = true, optional = true }
+seampact-oracle = { workspace = true, optional = true }
+serde_json.workspace = true
+tempfile = { workspace = true, optional = true }
 
 [lints]
 workspace = true

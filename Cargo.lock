@@ -3637,6 +3637,7 @@ dependencies = [
  "seampact-compiler",
  "seampact-json",
  "seampact-oracle",
+ "serde_json",
  "tempfile",
 ]
 
