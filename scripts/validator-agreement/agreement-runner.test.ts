@@ -1,6 +1,6 @@
 import { afterAll, describe, expect, it } from "vitest";
-import { type AgreementRow, agreementRows, readAgreementFiles } from "../golden/agreement.ts";
-import { REPO_ROOT } from "../golden/repo-root.ts";
+import { REPO_ROOT } from "../shared/repo-root.ts";
+import { type AgreementRow, agreementRows, readAgreementFiles } from "./agreement.ts";
 import { createAgreementProject } from "./agreement-project.ts";
 import { generatedSubset } from "./generated-subset.ts";
 import { loadProviderValidators, providerEntries, validatorProviderIds } from "./providers.ts";

@@ -1,9 +1,9 @@
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
+import { REPO_ROOT } from "../shared/repo-root.ts";
 import { loadGoldenCompiler } from "./compiler.ts";
 import { GOLDEN_DIRECTORY } from "./golden.ts";
-import { REPO_ROOT } from "./repo-root.ts";
 
 // `pack-jsonapi` has no golden case yet: this loads it on a copy of the hal variant so a pack file that does not
 // parse or resolve fails here.

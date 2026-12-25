@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { describe, expect, it } from "vitest";
-import { REPO_ROOT } from "../golden/repo-root.ts";
+import { REPO_ROOT } from "../shared/repo-root.ts";
 import {
   type MatrixRow,
   matrixRows,

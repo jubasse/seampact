@@ -1,0 +1,37 @@
+dir	scripts/shared		Helpers shared by the repository scripts: the repository ...
+file	scripts/shared/README.md	Helpers shared by the repository scripts: the repository root, the seeded random choices and the inline = include contract variants.
+file	scripts/shared/repo-root.ts	
+sym	scripts/shared/repo-root.ts	REPO_ROOT	constant	export		
+file	scripts/shared/seeded-random.ts	Seeded random choices shared by the scale generator and the inline = include property test.
+sym	scripts/shared/seeded-random.ts	pick	function	export		
+sym	scripts/shared/seeded-random.ts	seededRandom	function	export		A small deterministic generator (mulberry32): the same seed always gives the same sequence.
+file	scripts/shared/variants.ts	
+sym	scripts/shared/variants.ts	ContractVariant	interface	export		
+sym	scripts/shared/variants.ts	DATA_KEYS	constant	private		Keys whose value is data: only a `$file` is processed inside, an `$include` is data.
+sym	scripts/shared/variants.ts	EXAMPLES_KEY	constant	private		The mapping of named examples: each example's `value` may move to a `$file`.
+sym	scripts/shared/variants.ts	FIXED_FILES	constant	private		The files that stay as they are: the workspace file lists apis and takes no `$include`.
+sym	scripts/shared/variants.ts	FRAGMENT_PROBABILITY	constant	private		
+sym	scripts/shared/variants.ts	IDENTIFIER_KEY	constant	private		
+sym	scripts/shared/variants.ts	MOVE_DATA_PROBABILITY	constant	private		
+sym	scripts/shared/variants.ts	MOVE_NODE_PROBABILITY	constant	private		
+sym	scripts/shared/variants.ts	MOVE_SLICE_PROBABILITY	constant	private		
+sym	scripts/shared/variants.ts	NODE_MAP_KEY	constant	private		The mapping of named tree nodes: it holds no `$include` key (ADR 0002 section 2).
+sym	scripts/shared/variants.ts	Tree	alias	export		
+sym	scripts/shared/variants.ts	TreeValue	alias	export	2	
+sym	scripts/shared/variants.ts	VariantWriter	class	private		
+sym	scripts/shared/variants.ts	VariantWriter.chooseSlice	method	private	2	
+sym	scripts/shared/variants.ts	VariantWriter.constructor	method	public		
+sym	scripts/shared/variants.ts	VariantWriter.dataEntry	method	private	2	
+sym	scripts/shared/variants.ts	VariantWriter.entry	method	private	2	
+sym	scripts/shared/variants.ts	VariantWriter.includeSlice	method	private	2	
+sym	scripts/shared/variants.ts	VariantWriter.key	method	private	6	
+sym	scripts/shared/variants.ts	VariantWriter.mapping	method	private	6	
+sym	scripts/shared/variants.ts	VariantWriter.newPart	method	private		The relative path from a file's folder to a new part file below `parts/`.
+sym	scripts/shared/variants.ts	VariantWriter.writeFile	method	public		
+sym	scripts/shared/variants.ts	contractVariant	function	export		One variant of the contract: with `moving` false the folder written back whole, else with random moves.
+sym	scripts/shared/variants.ts	isTree	function	private		
+sym	scripts/shared/variants.ts	parseFile	function	private		
+sym	scripts/shared/variants.ts	pointerTarget	function	private		
+sym	scripts/shared/variants.ts	readContractTrees	function	export		One folder of contract files, every file as a plain tree.
+sym	scripts/shared/variants.ts	resolveInclude	function	private		
+sym	scripts/shared/variants.ts	resolveTree	function	private	2	The tree with every `$include` merged in place and every `$file` replaced by its content.

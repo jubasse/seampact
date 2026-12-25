@@ -14,7 +14,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import { afterAll, beforeAll, expect, test } from "vitest";
-import { REPO_ROOT } from "../golden/repo-root.ts";
+import { REPO_ROOT } from "../shared/repo-root.ts";
 import {
   REFERENCE_WORKSPACE,
   SMOKE_PACKAGE,

@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { REPO_ROOT } from "../golden/repo-root.ts";
+import { REPO_ROOT } from "../shared/repo-root.ts";
 import { readWorkflow, workflowFiles } from "./matrix-rows.ts";
 
 const CI_WATCH_WORKFLOW = "ci-watch.yml";

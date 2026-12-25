@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { REPO_ROOT } from "../golden/repo-root.ts";
+import { REPO_ROOT } from "../shared/repo-root.ts";
 import { runSeampact } from "./cli-process.ts";
 
 // The bundles the channels serve: the reference contract's bundle as a directory, an npm package and a tarball,

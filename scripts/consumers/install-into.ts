@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { REPO_ROOT as REPOSITORY_ROOT } from "../golden/repo-root.ts";
+import { REPO_ROOT as REPOSITORY_ROOT } from "../shared/repo-root.ts";
 import { buildPackages, packPackages } from "./build-and-pack.ts";
 import { useTarballs, VENDOR_DIRECTORY } from "./consumer-project.ts";
 import { ignoreVendorDirectory } from "./ignore-vendor.ts";

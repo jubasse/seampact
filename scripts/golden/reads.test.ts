@@ -10,8 +10,8 @@ import {
 } from "@seampact/spec/ir";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { describe, expect, it } from "vitest";
+import { REPO_ROOT } from "../shared/repo-root.ts";
 import { GOLDEN_DIRECTORY } from "./golden.ts";
-import { REPO_ROOT } from "./repo-root.ts";
 
 // The golden IRs, found by walking the directory: a case another lane adds is read without a change here.
 function goldenFilesEnding(suffix: string): string[] {

@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { matrixRows, type WorkflowJob } from "../../ci/matrix-rows.ts";
-import { REPO_ROOT } from "../../golden/repo-root.ts";
+import { REPO_ROOT } from "../../shared/repo-root.ts";
 import { type DistributionManifestEntry, releaseDistributionNames } from "./dist-manifest.ts";
 import { distributionsToPlan } from "./pypi-plan.ts";
 

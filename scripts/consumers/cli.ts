@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { REPO_ROOT as REPOSITORY_ROOT } from "../golden/repo-root.ts";
+import { REPO_ROOT as REPOSITORY_ROOT } from "../shared/repo-root.ts";
 import { buildPackages, packConsumerPackages } from "./build-and-pack.ts";
 import {
   assembleConsumer,

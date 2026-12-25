@@ -13,8 +13,8 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { parseDocument } from "yaml";
 import { requiredSeampactBinary } from "../consumers/seampact-binary.ts";
-import { AGREEMENT_DIRECTORY } from "../golden/agreement.ts";
-import { REPO_ROOT } from "../golden/repo-root.ts";
+import { REPO_ROOT } from "../shared/repo-root.ts";
+import { AGREEMENT_DIRECTORY } from "./agreement.ts";
 
 // The temporary project the binary generates every provider's validators into, from a copy of the agreement contract.
 
@@ -60,7 +60,7 @@ export interface AgreementProject {
   root: string;
   outputDirectory: string;
   /** The IR of the contract as it stands, compiled by the binary. */
-  compileIr(): object;
+  compileIr(): Record<string, unknown>;
   generate(): GenerateOutcome;
   /** Removes these schemas, and the routes that use one, from the project's copy of the contract. */
   cutSchemas(removed: ReadonlySet<string>): void;

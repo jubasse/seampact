@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { REPO_ROOT } from "../golden/repo-root.ts";
+import { REPO_ROOT } from "../shared/repo-root.ts";
 
 const AGGREGATE_SCRIPT = join(REPO_ROOT, ".github/actions/lane-aggregate/aggregate.sh");
 

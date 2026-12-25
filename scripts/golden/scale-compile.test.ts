@@ -2,8 +2,8 @@ import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:f
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
+import { REPO_ROOT } from "../shared/repo-root.ts";
 import { type JsonObject, loadGoldenCompiler } from "./compiler.ts";
-import { REPO_ROOT } from "./repo-root.ts";
 import { SCALE_DIRECTORY } from "./scale.ts";
 import { declaredSchemas } from "./scale-counts.ts";
 import { scaleIrCounts } from "./scale-ir-counts.ts";

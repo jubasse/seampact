@@ -4,8 +4,8 @@ import { dirname, join, relative } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { requiredSeampactBinary, seampactVersion } from "../consumers/seampact-binary.ts";
 import { runSeampact } from "../dist-smoke/cli-process.ts";
-import { REPO_ROOT } from "../golden/repo-root.ts";
-import { contractVariant, readContractTrees } from "../golden/variants.ts";
+import { REPO_ROOT } from "../shared/repo-root.ts";
+import { contractVariant, readContractTrees } from "../shared/variants.ts";
 
 // CHK-103 (FR-9, FR-1, FR-14, FR-38): every Node target generates the same bytes from the reference contract on
 // every run, whatever the time zone and the locale, and from the contract with mappings moved to `$include` files

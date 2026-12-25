@@ -1,5 +1,5 @@
-dir	scripts/validator-agreement		The validator agreement runner: generates the validators ...
-file	scripts/validator-agreement/README.md	The validator agreement runner: generates the validators of each first-party provider from the agreement contract and checks that they gi...
+dir	scripts/validator-agreement		The validator agreement table and its runner: the table c...
+file	scripts/validator-agreement/README.md	The validator agreement table and its runner: the table checks against the contract and its compiled IR, and the generation of each first...
 file	scripts/validator-agreement/agreement-project.ts	
 sym	scripts/validator-agreement/agreement-project.ts	API_FILE	constant	private		
 sym	scripts/validator-agreement/agreement-project.ts	API_NAME	constant	export		
@@ -24,6 +24,29 @@ sym	scripts/validator-agreement/agreement-project.ts	editYaml	function	private
 sym	scripts/validator-agreement/agreement-project.ts	isRecord	function	private		
 sym	scripts/validator-agreement/agreement-project.ts	linkLibrary	function	private		
 sym	scripts/validator-agreement/agreement-project.ts	writeProject	function	private		
+file	scripts/validator-agreement/agreement.ts	
+sym	scripts/validator-agreement/agreement.ts	ADR_0003_CASES	constant	export		The ADR 0003 cases the shared payload table holds (sections 2, 8 and 9).
+sym	scripts/validator-agreement/agreement.ts	ADR_0015_CASES	constant	export		The cases ADR 0015 lists besides those of ADR 0003.
+sym	scripts/validator-agreement/agreement.ts	AGREEMENT_DIRECTORY	constant	export		
+sym	scripts/validator-agreement/agreement.ts	AGREEMENT_ENTRY	constant	export		
+sym	scripts/validator-agreement/agreement.ts	AgreementFiles	interface	export		
+sym	scripts/validator-agreement/agreement.ts	AgreementRow	interface	export		
+sym	scripts/validator-agreement/agreement.ts	INLINE_SHAPES	constant	private		The shapes the IR keeps inline in their use instead of as a named schema (docs/ir/05-schemas.md).
+sym	scripts/validator-agreement/agreement.ts	JsonObject	alias	export		
+sym	scripts/validator-agreement/agreement.ts	agreementIrProblems	function	export		Every row whose schema the compiled IR does not hold with the row's direction (a scalar or array stays inline).
+sym	scripts/validator-agreement/agreement.ts	agreementProblems	function	export		Every problem of the table against its JSON Schema and the contract it names; empty when it is complete.
+sym	scripts/validator-agreement/agreement.ts	agreementRows	function	export		
+sym	scripts/validator-agreement/agreement.ts	duplicateIds	function	private		
+sym	scripts/validator-agreement/agreement.ts	irRowProblems	function	private		
+sym	scripts/validator-agreement/agreement.ts	irSchemaDirections	function	private		
+sym	scripts/validator-agreement/agreement.ts	isObject	function	private		
+sym	scripts/validator-agreement/agreement.ts	isRow	function	private	2	
+sym	scripts/validator-agreement/agreement.ts	missingCases	function	private		
+sym	scripts/validator-agreement/agreement.ts	readAgreementContract	function	export		The contract the table names, every `$include` and `$file` resolved.
+sym	scripts/validator-agreement/agreement.ts	readAgreementFiles	function	export		
+sym	scripts/validator-agreement/agreement.ts	routeSchemaUses	function	export		The schema names each direction of the contract's routes uses, by the `input` and `output` they spell.
+sym	scripts/validator-agreement/agreement.ts	rowProblems	function	private		
+sym	scripts/validator-agreement/agreement.ts	tableShapeProblems	function	private		
 file	scripts/validator-agreement/generated-subset.ts	
 sym	scripts/validator-agreement/generated-subset.ts	GeneratedSubset	interface	export		
 sym	scripts/validator-agreement/generated-subset.ts	IrWithSchemas	interface	private		

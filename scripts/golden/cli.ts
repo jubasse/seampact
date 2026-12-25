@@ -2,6 +2,7 @@ import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 import { findStaleFiles } from "../ir-models/generate.ts";
+import { REPO_ROOT } from "../shared/repo-root.ts";
 import { loadGoldenCompiler } from "./compiler.ts";
 import {
   allGeneratedFiles,
@@ -10,7 +11,6 @@ import {
   WRITE_COMMAND,
 } from "./golden.ts";
 import { loadGoldenOpenApi } from "./openapi.ts";
-import { REPO_ROOT } from "./repo-root.ts";
 
 // Writes or checks the golden IR, its OpenAPI documents and the generated part of the scale fixture. Run it through the resolve hook, and
 // with the flag that lets Node read the compiler's parameter properties:

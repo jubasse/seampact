@@ -4,9 +4,9 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { findStaleFiles } from "../ir-models/generate.ts";
+import { REPO_ROOT } from "../shared/repo-root.ts";
 import { loadGoldenCompiler } from "./compiler.ts";
 import { findUnlistedFiles, type GoldenCase, goldenFiles } from "./golden.ts";
-import { REPO_ROOT } from "./repo-root.ts";
 
 const compiler = await loadGoldenCompiler();
 const SPEC_EXAMPLES = join(REPO_ROOT, "packages/core/spec/schemas/ir/examples");

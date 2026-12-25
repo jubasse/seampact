@@ -1,32 +1,21 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
+import { REPO_ROOT } from "../shared/repo-root.ts";
 import {
   ADR_0003_CASES,
   ADR_0015_CASES,
-  AGREEMENT_DIRECTORY,
-  AGREEMENT_ENTRY,
   type AgreementFiles,
   type AgreementRow,
   agreementIrProblems,
   agreementProblems,
   agreementRows,
+  type JsonObject,
+  readAgreementContract,
   readAgreementFiles,
 } from "./agreement.ts";
-import { type JsonObject, type LoadedApi, loadGoldenCompiler } from "./compiler.ts";
-import { REPO_ROOT } from "./repo-root.ts";
+import { createAgreementProject } from "./agreement-project.ts";
 
-const compiler = await loadGoldenCompiler();
-const loaded = compiler.loadValidated(join(REPO_ROOT, AGREEMENT_DIRECTORY), AGREEMENT_ENTRY);
+const contract = readAgreementContract(REPO_ROOT);
 const files = readAgreementFiles(REPO_ROOT);
-
-function agreementApi(): LoadedApi {
-  const [api] = loaded.apis;
-
-  if (api === undefined) throw new Error("the agreement contract holds no api");
-
-  return api;
-}
 
 function committedRows(): AgreementRow[] {
   return structuredClone(agreementRows(files.table));
@@ -46,8 +35,7 @@ function tableOf(rows: readonly object[]): AgreementFiles {
 
 describe("validator agreement table", () => {
   it("validator agreement table is complete", () => {
-    expect(loaded.problems).toEqual([]);
-    expect(agreementProblems(files, agreementApi())).toEqual([]);
+    expect(agreementProblems(files, contract)).toEqual([]);
   });
 
   it("holds a row for every case of ADR 0015 and of ADR 0003", () => {
@@ -61,14 +49,13 @@ describe("validator agreement table", () => {
 
     rowNamed(rows, "Notice.assigned").schema = "Nothing";
 
-    expect(agreementProblems(tableOf(rows), agreementApi())).toContain(
+    expect(agreementProblems(tableOf(rows), contract)).toContain(
       "Notice.assigned: schema Nothing is not declared in the contract",
     );
   });
 
   it("refuses a row whose direction no route uses", () => {
-    const api = agreementApi();
-    const withoutRoutes: LoadedApi = { ...api, merged: { ...api.merged, surfaces: {} } };
+    const withoutRoutes = { ...contract, surfaces: {} };
 
     expect(agreementProblems(files, withoutRoutes)).toContain(
       "Notice.assigned: no route of the contract uses Notice as input",
@@ -80,7 +67,7 @@ describe("validator agreement table", () => {
 
     for (const row of rows) if (row.case === "opaque-value") delete row.case;
 
-    expect(agreementProblems(tableOf(rows), agreementApi())).toEqual([
+    expect(agreementProblems(tableOf(rows), contract)).toEqual([
       "no row for the case opaque-value",
     ]);
   });
@@ -90,7 +77,7 @@ describe("validator agreement table", () => {
 
     rows.push({ ...rowNamed(rows, "Notice.assigned") });
 
-    expect(agreementProblems(tableOf(rows), agreementApi())).toEqual([
+    expect(agreementProblems(tableOf(rows), contract)).toEqual([
       "Notice.assigned: the id is used by more than one row",
     ]);
   });
@@ -101,7 +88,7 @@ describe("validator agreement table", () => {
 
     const broken = { ...rowNamed(rows, "Notice.assigned"), id: "Notice.broken", expected: "maybe" };
 
-    expect(agreementProblems(tableOf([...rows, broken]), agreementApi())).toContainEqual(
+    expect(agreementProblems(tableOf([...rows, broken]), contract)).toContainEqual(
       expect.stringMatching(new RegExp(`^table\\.json${pointer}: `)),
     );
   });
@@ -111,7 +98,7 @@ describe("validator agreement table", () => {
 
     rowNamed(rows, "Quantity.float-spelling").payloadText = "{count:";
 
-    expect(agreementProblems(tableOf(rows), agreementApi())).toEqual([
+    expect(agreementProblems(tableOf(rows), contract)).toEqual([
       "Quantity.float-spelling: payloadText is not JSON text",
     ]);
   });
@@ -121,19 +108,27 @@ describe("validator agreement table", () => {
 
     rowNamed(rows, "StrictKeys.root-unknown-key").received = { label: "a" };
 
-    expect(agreementProblems(tableOf(rows), agreementApi())).toEqual([
+    expect(agreementProblems(tableOf(rows), contract)).toEqual([
       "StrictKeys.root-unknown-key: only an accepted input has a received value",
     ]);
   });
 });
 
 describe("validator agreement table on the compiled IR", () => {
-  const ir: JsonObject = JSON.parse(
-    readFileSync(join(REPO_ROOT, "fixtures/golden/agreement/agreement.ir.json"), "utf8"),
-  );
+  let ir: JsonObject;
+
+  beforeAll(() => {
+    const project = createAgreementProject([]);
+
+    try {
+      ir = project.compileIr();
+    } finally {
+      project.remove();
+    }
+  });
 
   it("validator agreement table rows name a schema and direction of the IR", () => {
-    expect(agreementIrProblems(files.table, ir, agreementApi())).toEqual([]);
+    expect(agreementIrProblems(files.table, ir, contract)).toEqual([]);
   });
 
   it("names a row whose direction the IR schema lacks", () => {
@@ -143,7 +138,7 @@ describe("validator agreement table on the compiled IR", () => {
     row.schema = "ApiPayloadTooLargeParams";
     row.direction = "input";
 
-    expect(agreementIrProblems({ rows }, ir, agreementApi())).toEqual([
+    expect(agreementIrProblems({ rows }, ir, contract)).toEqual([
       "Notice.assigned: the IR schema ApiPayloadTooLargeParams has no input direction",
     ]);
   });
@@ -153,7 +148,7 @@ describe("validator agreement table on the compiled IR", () => {
 
     rowNamed(rows, "Notice.assigned").schema = "Missing";
 
-    expect(agreementIrProblems({ rows }, ir, agreementApi())).toEqual([
+    expect(agreementIrProblems({ rows }, ir, contract)).toEqual([
       "Notice.assigned: the IR holds no schema Missing",
     ]);
   });

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Ajv2020 } from "ajv/dist/2020.js";
-import type { JsonObject, LoadedApi } from "./compiler.ts";
+import { readContractTrees, type Tree } from "../shared/variants.ts";
 
 // The validator agreement table (ADR 0015 "The validator agreement table"): the rows, the contract they name and
 // the checks that keep the two in step. The verdicts are written from ADR 0003; the TypeScript validator lanes
@@ -41,6 +41,8 @@ export interface AgreementRow {
   received?: unknown;
 }
 
+export type JsonObject = Record<string, unknown>;
+
 export interface AgreementFiles {
   table: unknown;
   tableSchema: object;
@@ -58,14 +60,24 @@ export function readAgreementFiles(root: string): AgreementFiles {
   return { table: read("table.json"), tableSchema };
 }
 
+/** The contract the table names, every `$include` and `$file` resolved. */
+export function readAgreementContract(root: string): Tree {
+  const directory = join(root, AGREEMENT_DIRECTORY);
+  const contract = readContractTrees(directory, [AGREEMENT_ENTRY]).get(AGREEMENT_ENTRY);
+
+  if (contract === undefined) throw new Error(`${AGREEMENT_DIRECTORY} holds no ${AGREEMENT_ENTRY}`);
+
+  return contract;
+}
+
 function isObject(value: unknown): value is JsonObject {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 /** The schema names each direction of the contract's routes uses, by the `input` and `output` they spell. */
-export function routeSchemaUses(api: LoadedApi): Record<AgreementRow["direction"], Set<string>> {
+export function routeSchemaUses(contract: Tree): Record<AgreementRow["direction"], Set<string>> {
   const uses = { input: new Set<string>(), output: new Set<string>() };
-  const surfaces = api.merged.surfaces;
+  const surfaces = contract.surfaces;
 
   for (const surface of isObject(surfaces) ? Object.values(surfaces) : []) {
     const routes = isObject(surface) ? surface.routes : undefined;
@@ -107,11 +119,11 @@ function isRow(value: unknown): value is AgreementRow {
 
 function rowProblems(
   row: AgreementRow,
-  api: LoadedApi,
+  contract: Tree,
   uses: ReturnType<typeof routeSchemaUses>,
 ): string[] {
   const problems: string[] = [];
-  const schemas = api.merged.schemas;
+  const schemas = contract.schemas;
 
   if (!isObject(schemas) || !(row.schema in schemas)) {
     problems.push(`${row.id}: schema ${row.schema} is not declared in the contract`);
@@ -152,15 +164,15 @@ function duplicateIds(rows: readonly AgreementRow[]): string[] {
 }
 
 /** Every problem of the table against its JSON Schema and the contract it names; empty when it is complete. */
-export function agreementProblems(files: AgreementFiles, api: LoadedApi): string[] {
+export function agreementProblems(files: AgreementFiles, contract: Tree): string[] {
   const shape = tableShapeProblems(files.table, files.tableSchema);
 
   if (shape.length > 0) return shape;
   const rows = agreementRows(files.table);
-  const uses = routeSchemaUses(api);
+  const uses = routeSchemaUses(contract);
 
   return [
-    ...rows.flatMap((row) => rowProblems(row, api, uses)),
+    ...rows.flatMap((row) => rowProblems(row, contract, uses)),
     ...duplicateIds(rows),
     ...missingCases(rows),
   ];
@@ -176,7 +188,7 @@ function irSchemaDirections(ir: JsonObject, name: string): unknown {
   return isObject(schema) ? schema.directions : undefined;
 }
 
-function irRowProblems(row: AgreementRow, ir: JsonObject, api: LoadedApi): string[] {
+function irRowProblems(row: AgreementRow, ir: JsonObject, contract: Tree): string[] {
   const directions = irSchemaDirections(ir, row.schema);
 
   if (Array.isArray(directions)) {
@@ -185,7 +197,7 @@ function irRowProblems(row: AgreementRow, ir: JsonObject, api: LoadedApi): strin
       : [`${row.id}: the IR schema ${row.schema} has no ${row.direction} direction`];
   }
 
-  const declarations = api.merged.schemas;
+  const declarations = contract.schemas;
   const declaration = isObject(declarations) ? declarations[row.schema] : undefined;
 
   if (isObject(declaration) && INLINE_SHAPES.includes(String(declaration.type))) return [];
@@ -194,6 +206,6 @@ function irRowProblems(row: AgreementRow, ir: JsonObject, api: LoadedApi): strin
 }
 
 /** Every row whose schema the compiled IR does not hold with the row's direction (a scalar or array stays inline). */
-export function agreementIrProblems(table: unknown, ir: JsonObject, api: LoadedApi): string[] {
-  return agreementRows(table).flatMap((row) => irRowProblems(row, ir, api));
+export function agreementIrProblems(table: unknown, ir: JsonObject, contract: Tree): string[] {
+  return agreementRows(table).flatMap((row) => irRowProblems(row, ir, contract));
 }
