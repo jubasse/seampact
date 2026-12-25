@@ -26,6 +26,12 @@ impl Headers {
         self.fields.push((name.to_ascii_lowercase(), value.into()));
     }
 
+    /// Drops every field of that name, whatever its case.
+    pub(crate) fn remove(&mut self, name: &str) {
+        self.fields
+            .retain(|(field_name, _)| !field_name.eq_ignore_ascii_case(name));
+    }
+
     /// Every field in the order it was added: its lower-case name, then its value.
     pub fn iter(&self) -> impl Iterator<Item = (&str, &[u8])> {
         self.fields

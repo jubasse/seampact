@@ -1,0 +1,188 @@
+//! What the contract says of an operation's idempotency, and the claim of a request on its key.
+
+use std::fmt;
+use std::sync::Arc;
+use std::time::Duration;
+
+use serde_json::{Map, Value};
+
+use crate::digest::{self, IdempotencyKeyParts};
+use crate::failure::{Failure, RefusalRole};
+use crate::idempotency_guard::IdempotencyGuard;
+use crate::idempotency_store::{
+    ClaimId, IdempotencyBegin, IdempotencyClaim, IdempotencyStore, StoredReply,
+};
+use crate::method::Method;
+use crate::operation::OperationContract;
+use crate::reply::{CLIENT_ERROR_STATUS, Reply};
+use crate::request::DecodedRequest;
+use crate::task_spawner::TaskSpawner;
+
+const OWNER_TOKEN_BYTES: usize = 16;
+
+/// What the contract says of an operation whose retries are safe.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct IdempotencyContract {
+    /// The operation.
+    pub operation: &'static OperationContract,
+    /// Its method.
+    pub method: Method,
+    /// Its declared path, with the `{name}` parameters.
+    pub path: &'static str,
+    /// The header that holds the client's key.
+    pub key_header: &'static str,
+    /// The header that marks a replayed success.
+    pub replay_header: &'static str,
+    /// In lower case, the declared headers that tell two requests apart. A credential is never one.
+    pub counted_headers: &'static [&'static str],
+    /// How long a key is remembered.
+    pub lifetime: Duration,
+}
+
+/// The authenticated caller of a request: the keys of two callers never meet.
+#[derive(Clone, Copy)]
+pub struct Caller<'request> {
+    /// The identity that authenticated the caller.
+    pub identity: &'request str,
+    /// The validated principal.
+    pub principal: &'request Value,
+}
+
+impl fmt::Debug for Caller<'_> {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter
+            .debug_struct("Caller")
+            .field("identity", &self.identity)
+            .finish_non_exhaustive()
+    }
+}
+
+/// What a request may do once its key is claimed.
+#[must_use]
+pub enum Claimed<Store: IdempotencyStore> {
+    /// The handler runs, and its reply settles the guard.
+    Started(IdempotencyGuard<Store>),
+    /// The reply of the first request with this key, to send as it is.
+    Replay(Reply),
+}
+
+/// By hand: a derived one would ask it of the app's store.
+impl<Store: IdempotencyStore> fmt::Debug for Claimed<Store> {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Started(guard) => formatter.debug_tuple("Started").field(guard).finish(),
+            Self::Replay(reply) => formatter.debug_tuple("Replay").field(reply).finish(),
+        }
+    }
+}
+
+impl IdempotencyContract {
+    /// Claims the key of a request that passed its validation, before the app's input rules and the handler.
+    ///
+    /// Without a key from the client, the guard it starts records nothing. No `caller` is an anonymous one.
+    ///
+    /// # Errors
+    ///
+    /// [`RefusalRole::IdempotencyInProgress`] and [`RefusalRole::IdempotencyKeyReused`], as the store answers, or the
+    /// unexpected failure of the store, once the claim it may have recorded is released.
+    pub async fn claim<Store: IdempotencyStore>(
+        &self,
+        request: &DecodedRequest,
+        caller: Option<Caller<'_>>,
+        store: Arc<Store>,
+        spawner: TaskSpawner,
+    ) -> Result<Claimed<Store>, Failure> {
+        let Some(client_key) = self.client_key(request) else {
+            return Ok(Claimed::Started(IdempotencyGuard::new(
+                store, spawner, None,
+            )));
+        };
+
+        let claim = self.new_claim(client_key, request, caller)?;
+
+        // Armed first: a store that fails, or whose call is cancelled, may have recorded the claim.
+        let guard = IdempotencyGuard::new(Arc::clone(&store), spawner, Some(claim.clone()));
+
+        match store.begin(&claim).await {
+            Ok(IdempotencyBegin::Started) => Ok(Claimed::Started(guard)),
+            Ok(IdempotencyBegin::Running) => {
+                guard.disarm();
+
+                Err(refused(RefusalRole::IdempotencyInProgress))
+            }
+            Ok(IdempotencyBegin::Mismatch) => {
+                guard.disarm();
+
+                Err(refused(RefusalRole::IdempotencyKeyReused))
+            }
+            Ok(IdempotencyBegin::Replay(stored)) => {
+                guard.disarm();
+
+                Ok(Claimed::Replay(self.replay(stored)))
+            }
+            Err(cause) => {
+                guard.release().await;
+
+                Err(Failure::unexpected(cause))
+            }
+        }
+    }
+
+    fn client_key<'request>(&self, request: &'request DecodedRequest) -> Option<&'request str> {
+        let (_, key) = request
+            .headers()
+            .iter()
+            .find(|(name, _)| name.eq_ignore_ascii_case(self.key_header))?;
+
+        key.as_str()
+    }
+
+    fn new_claim(
+        &self,
+        client_key: &str,
+        request: &DecodedRequest,
+        caller: Option<Caller<'_>>,
+    ) -> Result<IdempotencyClaim, Failure> {
+        let (api, operation) = (self.operation.api.id, self.operation.id);
+        let key = digest::idempotency_key(&IdempotencyKeyParts {
+            api,
+            operation,
+            identity: caller.map(|caller| caller.identity),
+            principal: caller.map(|caller| caller.principal),
+            client_key,
+        });
+        let fingerprint =
+            digest::request_fingerprint(self.method, self.path, request, self.counted_headers);
+
+        Ok(IdempotencyClaim::new(
+            ClaimId::new(key, new_owner_token()?),
+            fingerprint,
+            self.lifetime,
+            api,
+            operation,
+        ))
+    }
+
+    /// Only a success says it is a replay, as on every seampact server.
+    fn replay(&self, stored: StoredReply) -> Reply {
+        let mut headers = stored.headers;
+        headers.remove(self.replay_header);
+
+        if stored.status < CLIENT_ERROR_STATUS {
+            headers.append(self.replay_header, "true");
+        }
+
+        Reply::new(stored.status, headers, stored.body)
+    }
+}
+
+fn refused(role: RefusalRole) -> Failure {
+    Failure::refused(role, Map::new())
+}
+
+fn new_owner_token() -> Result<String, Failure> {
+    let mut bytes = [0; OWNER_TOKEN_BYTES];
+    getrandom::fill(&mut bytes).map_err(Failure::unexpected)?;
+
+    Ok(format!("{:032x}", u128::from_be_bytes(bytes)))
+}

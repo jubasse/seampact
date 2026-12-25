@@ -4,6 +4,10 @@ use std::fmt;
 
 use crate::headers::Headers;
 
+/// The first status that is an error of the request, and the first that is one of the server.
+pub(crate) const CLIENT_ERROR_STATUS: u16 = 400;
+pub(crate) const SERVER_ERROR_STATUS: u16 = 500;
+
 /// A reply ready to send: its status, its header fields and the bytes of its body.
 ///
 /// `Debug` shows neither the body nor the value of a header.

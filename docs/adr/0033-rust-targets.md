@@ -39,14 +39,14 @@ Three crates on crates.io, at the generators' version ([ADR 0025](0025-runtime-p
 
 | Crate | Holds | Imports |
 |---|---|---|
-| `seampact-runtime` | neutral request and reply types (method, status, headers as bytes); the raw-path match, body decoding, issues, reply and error rendering; the hook result types, the idempotency store trait and its claim guard; the version constant | `serde`, `serde_json`, `flate2`, `percent-encoding`, `regex`, `sha2`, `tracing`; `validator` behind the feature of that name. No framework, no `http`, no tokio |
+| `seampact-runtime` | neutral request and reply types (method, status, headers as bytes); the raw-path match, body decoding, issues, reply and error rendering; the hook result types, the idempotency store trait and its claim guard; the version constant | `serde`, `serde_json`, `flate2`, `getrandom`, `percent-encoding`, `regex`, `sha2`, `tracing`; `validator` behind the feature of that name. No framework, no `http`, no tokio |
 | `seampact-axum` | the body read, the conversion of requests and replies, the panic catch, the guard's spawner, `Options` | `seampact-runtime`, `axum` 0.8, `tokio` (`rt`), `futures-util` |
 | `seampact-actix-web` | the same for actix-web | `seampact-runtime`, `actix-web` 4.18.2 or later without its default features, `futures-util` |
 
 - The steps in `seampact-runtime` are synchronous, and nothing there asks app code for `Send`. The one exception is the idempotency store: the trait is `Send + Sync` with `Send` futures, which both frameworks accept and real stores satisfy.
 - The crates live in a Cargo workspace of their own, `rust/`, beside `jvm/`, `php/` and `python/`. The root workspace's minimum Rust is its pinned toolchain (ADR 0031), which is too high for apps.
 - ADR 0025's guards apply to `seampact-runtime` and the adapter crate. `generate` reads both installed versions from the app's `Cargo.lock` (`runtime.missing`, `runtime.version-mismatch`), and the constructor checks both again at start (`runtime.generated-for-other-version`).
-- `Options`, `BootError`, `IdempotencyClaim`, `IdempotencyBegin`, `StoredReply` and `Violation` are `#[non_exhaustive]` with constructors, so a minor release can add to them.
+- `Options`, `BootError`, `ClaimId`, `IdempotencyClaim`, `IdempotencyBegin`, `StoredReply` and `Violation` are `#[non_exhaustive]` with constructors, so a minor release can add to them.
 - `seampact-axum` also exports its per-request steps (body read, conversions, panic catch) without an `axum::Router`, for an adapter whose router cannot merge one.
 - Rust has no launcher: the app downloads the binary (ADR 0031, "Launchers").
 
@@ -272,15 +272,16 @@ The store trait has the three calls of the other runtimes, with two additions: a
 
 ```rust
 pub trait IdempotencyStore: Send + Sync + 'static {
-    fn begin(&self, claim: &IdempotencyClaim) -> impl Future<Output = Result<IdempotencyBegin, StoreError>> + Send;
-    fn complete(&self, claim: &ClaimId, reply: StoredReply) -> impl Future<Output = Result<(), StoreError>> + Send;
-    fn abandon(&self, claim: &ClaimId) -> impl Future<Output = Result<(), StoreError>> + Send;
+    fn begin(&self, claim: &IdempotencyClaim) -> impl Future<Output = Result<IdempotencyBegin, BoxError>> + Send;
+    fn complete(&self, claim: &ClaimId, reply: StoredReply) -> impl Future<Output = Result<(), BoxError>> + Send;
+    fn abandon(&self, claim: &ClaimId) -> impl Future<Output = Result<(), BoxError>> + Send;
 }
 ```
 
-- `ClaimId` is the key and a random owner token. `IdempotencyClaim` holds it, with the request fingerprint, the operation and the contract's idempotency lifetime. `IdempotencyBegin` answers started, running, mismatch or the stored reply to replay.
+- `BoxError` is `Box<dyn Error + Send + Sync>`, the crate's one name for an error of the app: a store returns its own errors with `?`.
+- `ClaimId` is the key and a random owner token: 128 bits from `getrandom` 0.3, the version `rand` 0.9 already brings into an app. `IdempotencyClaim` holds it, with the request fingerprint, the operation and the contract's idempotency lifetime. `IdempotencyBegin` answers started, running, mismatch or the stored reply to replay.
 - `abandon` and `complete` change only a claim with that token, and `abandon` may be called twice. `complete` also stores the reply when the claim has expired and no other owner holds the key.
-- A guard holds the claim. It is armed before `begin` is awaited, since a cancelled or failed `begin` may already have recorded the claim, and disarmed when the handler's reply goes to `complete`. `complete` runs in a task of the guard's spawner that the route awaits, so a cancelled request still stores its reply. The store is `Arc<S>` and its futures are `Send`, which allows it.
+- A guard holds the claim. It is armed before `begin` is awaited, since a cancelled or failed `begin` may already have recorded the claim, and disarmed when the handler's reply goes to `complete`. `complete` runs in a task of the guard's spawner that the route awaits, so a cancelled request still stores its reply. A `complete` that fails is logged and releases nothing, since the handler has run; the reply goes out. The store is `Arc<S>` and its futures are `Send`, which allows it.
 - What is kept and what is released is ADR 0012's: a handler's 4xx is kept for replay unless marked `no-store`; a rule refusal, a 5xx and a `no-store` error release the claim.
 - A release for a refusal or an error reply is awaited before the reply goes out: when it was only spawned, an immediate retry got the "in progress" 409.
 - A release after a cancellation (a timeout layer, an axum disconnect, a panic) is spawned by the guard's `Drop`. axum uses the current tokio handle; actix-web the system arbiter, since a worker's own runtime is gone at shutdown. The adapter supplies the spawner of this release and of the `complete` task, since a framework may need its own task context around the store; `seampact-runtime` only takes it as a parameter.

@@ -60,8 +60,9 @@ static LIMITED: ErrorContract = ErrorContract::new("api.limited", 429, "refused"
 static LOCKED: ErrorContract = ErrorContract::new("tasks.locked", 409, "refused").sensitive();
 
 static API: ApiContract =
-    ApiContract::new(&["/v1"], &PROBLEM, &INTERNAL).with_not_found(&NOT_FOUND);
-static API_WITHOUT_NOT_FOUND: ApiContract = ApiContract::new(&["/v1"], &PROBLEM, &INTERNAL);
+    ApiContract::new("tasks", &["/v1"], &PROBLEM, &INTERNAL).with_not_found(&NOT_FOUND);
+static API_WITHOUT_NOT_FOUND: ApiContract =
+    ApiContract::new("tasks", &["/v1"], &PROBLEM, &INTERNAL);
 
 static UPDATE_TASK: OperationContract = OperationContract::new(
     &API,

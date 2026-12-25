@@ -14,6 +14,7 @@ const NOT_FOUND_STATUS: u16 = 404;
 /// What the operations of an api share.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct ApiContract {
+    pub(crate) id: &'static str,
     base_paths: &'static [&'static str],
     error_format: &'static ErrorFormat,
     internal_error: &'static ErrorContract,
@@ -21,14 +22,16 @@ pub struct ApiContract {
 }
 
 impl ApiContract {
-    /// An api with the prefixes of its paths, its error format and the code of its 500.
+    /// An api with its id, the prefixes of its paths, its error format and the code of its 500.
     #[must_use]
     pub const fn new(
+        id: &'static str,
         base_paths: &'static [&'static str],
         error_format: &'static ErrorFormat,
         internal_error: &'static ErrorContract,
     ) -> Self {
         Self {
+            id,
             base_paths,
             error_format,
             internal_error,
@@ -90,8 +93,8 @@ impl RefusalContract {
 /// What the contract says of an operation's errors.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct OperationContract {
-    api: &'static ApiContract,
-    id: &'static str,
+    pub(crate) api: &'static ApiContract,
+    pub(crate) id: &'static str,
     error_format: &'static ErrorFormat,
     refusals: &'static [RefusalContract],
 }

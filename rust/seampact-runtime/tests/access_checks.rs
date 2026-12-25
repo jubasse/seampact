@@ -27,7 +27,7 @@ static UNAUTHENTICATED: ErrorContract =
     ErrorContract::new("api.unauthenticated", 401, "unauthenticated");
 static CSRF_INVALID: ErrorContract = ErrorContract::new("api.csrfInvalid", 403, "forbidden");
 static BANNED: ErrorContract = ErrorContract::new("users.banned", 418, "forbidden");
-static API: ApiContract = ApiContract::new(&["/v1"], &FORMAT, &INTERNAL);
+static API: ApiContract = ApiContract::new("tasks", &["/v1"], &FORMAT, &INTERNAL);
 static OPERATION: OperationContract = OperationContract::new(
     &API,
     "updateTask",

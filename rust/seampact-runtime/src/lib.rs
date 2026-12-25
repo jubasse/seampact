@@ -1,7 +1,8 @@
 //! The framework-neutral steps the seampact Rust server targets run around an app's handlers.
 //!
 //! The code `seampact generate` writes into an app calls this crate, through the adapter crate of
-//! its framework. Every step is synchronous and names no framework.
+//! its framework. Every step is synchronous and names no framework, except the idempotency claim, which awaits
+//! the app's store.
 
 mod canonical_json;
 mod content_coding;
@@ -10,6 +11,9 @@ mod error_contract;
 mod failure;
 mod headers;
 mod hook_result;
+mod idempotency;
+mod idempotency_guard;
+mod idempotency_store;
 mod identity;
 mod issue;
 mod json_number;
@@ -23,6 +27,7 @@ mod request;
 mod request_body;
 mod response_contract;
 mod strict_json;
+mod task_spawner;
 mod template;
 
 pub use digest::{
@@ -32,6 +37,11 @@ pub use error_contract::{DelayHeader, DelayUnit, ErrorContract, ErrorFormat};
 pub use failure::{BoxError, Failure, RefusalRole};
 pub use headers::Headers;
 pub use hook_result::{Authentication, Decision, ScopeResolution};
+pub use idempotency::{Caller, Claimed, IdempotencyContract};
+pub use idempotency_guard::IdempotencyGuard;
+pub use idempotency_store::{
+    ClaimId, IdempotencyBegin, IdempotencyClaim, IdempotencyStore, StoredReply,
+};
 pub use identity::{CredentialLocation, CredentialSource, Credentials, IdentityContract};
 pub use issue::{Issue, Issues, RequestPart};
 pub use method::Method;
@@ -42,6 +52,7 @@ pub use reply::Reply;
 pub use request::{DecodedRequest, RequestContract, RequestHead, RequestRefusal};
 pub use request_body::{BodyContract, RawBody};
 pub use response_contract::{EmptyResponse, JsonResponse};
+pub use task_spawner::{StoreTask, TaskSpawner};
 pub use template::{
     AbsentMember, Literal, MemberName, SlotPath, Template, TemplateMember, TextPart,
 };
