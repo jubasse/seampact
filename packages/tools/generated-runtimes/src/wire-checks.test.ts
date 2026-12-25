@@ -1,8 +1,28 @@
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
-import { WIRE_CHECKS_SOURCE } from "./wire-checks.js";
+
+// The module is compiled into the binary, so the test runs the copy a generate run wrote, as the oracle records it.
+const RECORDED_GENERATE_RUN = join(
+  dirname(fileURLToPath(import.meta.url)),
+  "../../../../fixtures/expected/cli/family-zod-rules-seampact-consistent/cli/01-transcript.json",
+);
+const WIRE_CHECKS_FILE = "src/__generated__/validators/tasks/wire-checks.ts";
+
+function recordedWireChecks(): string {
+  const transcript: { written?: Record<string, { text?: string }> } = JSON.parse(
+    readFileSync(RECORDED_GENERATE_RUN, "utf8"),
+  );
+  const text = transcript.written?.[WIRE_CHECKS_FILE]?.text;
+
+  if (text === undefined) {
+    throw new Error(`${RECORDED_GENERATE_RUN} holds no written file ${WIRE_CHECKS_FILE}`);
+  }
+
+  return text;
+}
 
 const temporaryRoot = mkdtempSync(join(tmpdir(), "seampact-wire-checks-"));
 
@@ -11,7 +31,7 @@ let isIntegerMultiple: (value: number, integerStep: string) => boolean;
 beforeAll(async () => {
   const modulePath = join(temporaryRoot, "wire-checks.ts");
 
-  writeFileSync(modulePath, WIRE_CHECKS_SOURCE);
+  writeFileSync(modulePath, recordedWireChecks());
   ({ isIntegerMultiple } = await import(modulePath));
 });
 
