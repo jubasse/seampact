@@ -1135,6 +1135,6 @@ not_in_checklist:
   - source: "A12 (production adoption)"
     reason: A first production adopter migrates after 1.0; the later migration proof steps 2 to 4 (OpenAPI comparison with the adopter's documents, binding swap, deletion) happen then, outside this checklist. CHK-070 replaces step 1 before 1.0.
   - source: "A1 (repository, license)"
-    reason: Repository facts, not product behaviour; the package scope is covered by CHK-071.
+    reason: Repository facts, not product behaviour.
   - source: "A29"
     reason: A development tooling choice; nothing to test in the product.
