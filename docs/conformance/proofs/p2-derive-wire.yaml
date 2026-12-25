@@ -5,91 +5,99 @@ proofs:
       - fixtures/passes/derive-wire/lifecycle/api.yaml
       - fixtures/passes/derive-wire/reference/tasks.derive-wire.json
     tests:
-      - 'core: packages/core/compiler/src/passes/derive/wire/cache.test.ts#cache headers'
+      - 'core: crates/test-server/cases/cache-family-headers.json#CHK-036'
   - id: CHK-038
     fixtures:
       - fixtures/passes/derive-wire/wire/api.yaml
       - fixtures/passes/derive-wire/reference/tasksService.derive-wire.json
     tests:
-      - 'core: packages/core/compiler/src/passes/derive/wire/identity-headers.test.ts#identity headers'
+      - 'core: fixtures/expected/cli/family-fetch-tasks/cli/01-transcript.json#budgetMs: 300'
+      - 'core: fixtures/expected/reference/openapi/tasks/public.yaml#x-seampact-budget-ms'
   - id: CHK-041
     fixtures:
       - fixtures/passes/derive-wire/lifecycle/api.yaml
       - fixtures/passes/derive-wire/reference/tasks.derive-wire.json
     tests:
-      - 'core: packages/core/compiler/src/passes/derive/wire/concurrency.test.ts#version param'
+      - 'core: crates/test-server/cases/stale-body-version-conflict.json#CHK-041'
+      - 'core: crates/test-server/cases/stale-delete-version-conflict.json#CHK-041'
   - id: CHK-042
     fixtures:
       - fixtures/passes/derive-wire/lifecycle/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/derive/wire/concurrency.test.ts#version param'
-      - 'core: packages/core/compiler/src/passes/derive/wire/concurrency.test.ts#if-match and etag'
-      - 'core: packages/core/compiler/src/passes/derive/wire/concurrency.test.ts#relay routes of a versioned operation'
+      - 'core: crates/test-server/cases/member-action-version-conflict.json#CHK-042'
+      - 'core: crates/test-server/cases/if-match-precondition.json#api.precondition_failed'
+      - 'core: fixtures/expected/converted/derive.wire/concurrency/a-relayed-query-version-takes-the-public/ir/tasksService.json#state.conflict'
   - id: CHK-054
     fixtures:
       - fixtures/passes/derive-wire/lifecycle/api.yaml
       - fixtures/passes/derive-wire/reference/tasks.derive-wire.json
     tests:
-      - 'core: packages/core/compiler/src/passes/derive/wire/lifecycle.test.ts#derived maturity'
+      - 'core: fixtures/expected/passes/derive-wire/lifecycle/ir/lifecycle.json#"source": "upstream"'
   - id: CHK-058
     fixtures:
       - fixtures/passes/derive-wire/lifecycle/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/derive/wire/lifecycle.test.ts#deprecation headers'
+      - 'core: crates/test-server/cases/deprecated-route-headers.json#CHK-058'
   - id: CHK-105
     fixtures: []
     tests:
-      - 'core: packages/core/compiler/src/passes/derive/wire/end-to-end.test.ts#bare by default: a contract with no format serves bare payloads and problem+json errors'
+      - 'core: crates/test-server/cases/every-operation-succeeds.json#CHK-105'
+      - 'core: crates/test-server/cases/channel-non-member-not-found.json#application/problem+json'
   - id: CHK-126
     fixtures: []
     tests:
-      - 'core: packages/core/compiler/src/passes/derive/wire/end-to-end.test.ts#error formats write the code: a format whose error writes no $code is refused, one in a text compiles'
+      - 'core: fixtures/expected/passes/tree-nodes/formats-refused/diagnostics.json#writes no $code'
+      - 'core: fixtures/expected/converted/derive.wire/end-to-end/error-formats-write-the-code-a-format-whose/ir/tasks.json#"slot": "code"'
   - id: CHK-127
     fixtures:
       - fixtures/passes/derive-wire/lifecycle/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/derive/wire/concurrency.test.ts#if-match and etag'
-      - 'core: packages/core/compiler/src/passes/derive/wire/concurrency.test.ts#relay routes of a versioned operation'
+      - 'core: crates/test-server/cases/if-match-precondition.json#api.precondition_failed'
+      - 'core: fixtures/expected/converted/derive.wire/concurrency/a-relayed-query-version-takes-the-public/ir/tasksService.json#state.conflict'
   - id: CHK-128
     fixtures:
       - fixtures/passes/derive-wire/lifecycle/api.yaml
       - fixtures/passes/derive-wire/reference/tasks.derive-wire.json
     tests:
-      - 'core: packages/core/compiler/src/passes/derive/wire/paging.test.ts#paging params'
+      - 'core: crates/test-server/cases/stripe-list-more-and-exclusive-cursors.json#CHK-128'
+      - 'core: crates/test-server/cases/split-sort-github-pages.json#CHK-128'
+      - 'core: crates/test-server/cases/limit-above-max-clamped.json#CHK-128'
   - id: CHK-129
     fixtures:
       - fixtures/passes/derive-wire/formats/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/derive/wire/end-to-end.test.ts#format slot values: resourceType, typeName and idProperty reach the IR'
+      - 'core: fixtures/expected/passes/derive-wire/formats/ir/formats.json#todo-items'
+      - 'core: fixtures/expected/passes/derive-wire/formats/ir/formats.json#TodoItem'
   - id: CHK-130
     fixtures:
       - fixtures/passes/derive-wire/formats/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/derive/wire/end-to-end.test.ts#typed convention members'
-      - 'core: packages/core/compiler/src/passes/derive/wire/api-wire.test.ts#derive.wire writes api.wire'
+      - 'core: crates/test-server/cases/absolute-urls-from-public-origin.json#CHK-130'
+      - 'core: fixtures/expected/converted/derive.wire/api-wire/a-written-default-is-accepted/ir/tasksSplitSort.json#"urls": "relative"'
   - id: CHK-138
     fixtures:
       - fixtures/passes/derive-wire/lifecycle/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/derive/wire/cache.test.ts#cache headers'
+      - 'core: crates/test-server/cases/every-cache-directive.json#CHK-138'
   - id: CHK-139
     fixtures:
       - fixtures/passes/derive-wire/lifecycle/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/derive/wire/cache.test.ts#sensitive responses are no-store'
+      - 'core: fixtures/expected/converted/derive.wire/cache/a-cache-family-on-a-route-answering-a-sensitive/diagnostics.json#seampact/derive/cache-sensitive'
   - id: CHK-149
     fixtures:
       - fixtures/passes/derive-wire/wire/api.yaml
       - fixtures/passes/derive-wire/reference/tasks.derive-wire.json
     tests:
-      - 'core: packages/core/compiler/src/passes/derive/wire/idempotency.test.ts#idempotency key'
+      - 'core: crates/test-server/cases/idempotent-replay-of-handler-error.json#CHK-149'
+      - 'core: crates/test-server/cases/refusal-before-handler-not-stored.json#CHK-149'
   - id: CHK-152
     fixtures:
       - fixtures/passes/derive-wire/lifecycle/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/derive/wire/bodies.test.ts#download headers'
+      - 'core: fixtures/expected/passes/derive-wire/lifecycle/ir/lifecycle.json#Content-Disposition'
   - id: CHK-153
     fixtures:
       - fixtures/passes/derive-wire/lifecycle/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/derive/wire/bodies.test.ts#redirect location'
+      - 'core: fixtures/expected/passes/derive-wire/lifecycle/ir/lifecycle.json#"Location"'
