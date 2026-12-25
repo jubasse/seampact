@@ -125,9 +125,10 @@ proofs:
       - 'symfony: php/codegen/tests/Runtime/WireCodecTest.php#testAnEmptyTableAndAnEmptyObjectAreWrittenAsBracesAndAnEmptyListAsBrackets'
   - id: CHK-166
     tests:
-      - 'spring-boot: jvm/seampact-gradle-plugin/src/test/kotlin/io/github/jubasse/seampact/gradle/FileAndDslConflictTest.kt#theDslGeneratesWhatTheFileDoesAndBothAreRefused'
+      - 'spring-boot: jvm/seampact-gradle-plugin/src/test/kotlin/io/github/jubasse/seampact/gradle/FileAndDslConflictTest.kt#handsTheDslTreeToTheBinaryAndRemovesIt'
+      - 'spring-boot: jvm/seampact-gradle-plugin/src/test/kotlin/io/github/jubasse/seampact/gradle/FileAndDslConflictTest.kt#refusesAnAppWithBothAFileAndTheBlock'
       - 'spring-boot: jvm/seampact-ir/src/test/kotlin/io/github/jubasse/seampact/ir/config/ConfigReaderTest.kt#readsTheDslTreeAndRefusesAFileBesideIt'
-      - 'spring-boot: jvm/seampact-gradle-plugin/src/test/kotlin/io/github/jubasse/seampact/gradle/GeneratedDriftTest.kt#aFreshCleanCheckAndBuildPassWhenTheOutputIsUnderTheBuildDirectory'
+      - 'spring-boot: jvm/seampact-gradle-plugin/src/test/kotlin/io/github/jubasse/seampact/gradle/GeneratedDriftTest.kt#checkAloneIsToldTheBuildDirectory'
       - 'spring-boot: jvm/seampact-gradle-plugin/src/test/kotlin/io/github/jubasse/seampact/gradle/GeneratePluginTest.kt#generatesCompilesAndCaches'
       - 'spring-boot: jvm/seampact-maven-plugin/src/test/kotlin/io/github/jubasse/seampact/maven/GenerateMojoIT.kt#generatesCompilesSkipsOnItsStampAndChecks'
       - 'laravel: php/laravel/tests/RegenerationTest.php#testTheGenerateCommandRegistersTheApiUnderARuntimeVersionMismatch'
@@ -143,7 +144,7 @@ proofs:
   - id: CHK-170
     tests:
       - 'spring-boot: jvm/seampact-spring-boot/src/goldenCheck/java/com/example/optins/api/spring/SpringdocDocumentTest.java#frameworkDocsOffTurnsTheDocumentOff'
-      - 'spring-boot: jvm/seampact-gradle-plugin/src/test/kotlin/io/github/jubasse/seampact/gradle/GeneratePluginTest.kt#putsTheFrameworkDocsFileOnTheClasspathAndTurnsSecurityOnFromTheClasspath'
+      - 'spring-boot: jvm/seampact-gradle-plugin/src/test/kotlin/io/github/jubasse/seampact/gradle/GeneratePluginTest.kt#generatesCompilesAndCaches'
       - 'spring-boot: jvm/seampact-maven-plugin/src/test/kotlin/io/github/jubasse/seampact/maven/GenerateMojoIT.kt#putsTheFrameworkDocsFileOnTheClasspath'
   - id: CHK-174
     tests:
