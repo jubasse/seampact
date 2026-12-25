@@ -5,62 +5,62 @@ proofs:
       - fixtures/passes/access-identity/catalogues/api.yaml
       - fixtures/passes/access-identity/routes/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/access/identity/identities.test.ts#identities and principal variants'
-      - 'core: packages/core/compiler/src/passes/access/identity/operations.test.ts#access.identity per operation on the routes fixture'
+      - 'core: fixtures/expected/passes/access-identity/routes/ir/routes.json#viewer_or_device'
+      - 'core: fixtures/expected/passes/access-identity/routes/halves/routes/03-access.identity.json#viewer_or_device'
   - id: CHK-005
     fixtures:
       - fixtures/passes/access-identity/catalogues/api.yaml
       - fixtures/passes/access-identity/catalogues/catalogues.json
     tests:
-      - 'core: packages/core/compiler/src/passes/access/identity/schemes.test.ts#security schemes'
-      - 'core: packages/core/compiler/src/passes/access/identity/identities.test.ts#access.identity diagnostics are located'
+      - 'core: fixtures/expected/passes/access-identity/routes/openapi/routes/default.yaml#securitySchemes'
+      - 'core: fixtures/expected/rules/access-scheme-kind/diagnostics.json#seampact/access/scheme-kind'
   - id: CHK-007
     fixtures:
       - fixtures/passes/access-identity/routes/api.yaml
       - fixtures/passes/access-identity/routes/operations.json
     tests:
-      - 'core: packages/core/compiler/src/passes/access/identity/operations.test.ts#csrf derived on cookie writes'
+      - 'core: fixtures/expected/passes/access-identity/routes/ir/routes.json#api.csrf_invalid'
   - id: CHK-008
     fixtures:
       - fixtures/passes/access-identity/routes/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/access/identity/operations.test.ts#deny by default'
+      - 'core: fixtures/expected/passes/tree-nodes/bodies/diagnostics.json#seampact/access/deny-by-default'
   - id: CHK-009
     fixtures:
       - fixtures/passes/access-identity/routes/api.yaml
       - fixtures/passes/access-identity/routes/operations.json
     tests:
-      - 'core: packages/core/compiler/src/passes/access/identity/operations.test.ts#reasons on access exceptions'
+      - 'core: fixtures/expected/rules/validate-reason-required/diagnostics.json#needs a reason'
   - id: CHK-017
     fixtures:
       - fixtures/reference/tasks-service/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/access/identity/operations.test.ts#service api identity'
-      - 'core: packages/core/compiler/src/passes/access/identity/catalogues.test.ts#access.identity catalogues'
+      - 'core: fixtures/expected/rules/access-service-identity/diagnostics.json#seampact/access/service-identity'
+      - 'core: fixtures/expected/reference/ir/tasksService.json#callerService'
   - id: CHK-073
     fixtures:
       - fixtures/passes/access-identity/routes/api.yaml
       - fixtures/passes/access-identity/routes/operations.json
     tests:
-      - 'core: packages/core/compiler/src/passes/access/identity/operations.test.ts#signed identities'
-      - 'core: packages/core/compiler/src/passes/access/identity/operations.test.ts#raw body on every declared input'
+      - 'core: fixtures/expected/rules/access-signed-access/diagnostics.json#seampact/access/signed-access'
+      - 'core: fixtures/expected/passes/access-identity/routes/ir/routes.json#"rawBody"'
   - id: CHK-131
     fixtures:
       - fixtures/passes/access-identity/catalogues/api.yaml
       - fixtures/passes/access-identity/routes/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/access/identity/schemes.test.ts#an application signature takes headers and an optional key'
-      - 'core: packages/core/compiler/src/passes/access/identity/operations.test.ts#signed identities'
+      - 'core: fixtures/expected/converted/access.identity/schemes/an-application-signature-takes-headers-and-an/halves/a/03-access.identity.json#"verify": "application"'
+      - 'core: fixtures/expected/passes/access-identity/routes/ir/routes.json#signature'
   - id: CHK-132
     fixtures:
       - fixtures/passes/access-identity/catalogues/api.yaml
       - fixtures/passes/access-identity/routes/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/access/identity/schemes.test.ts#security schemes'
-      - 'core: packages/core/compiler/src/passes/access/identity/operations.test.ts#security schemes'
+      - 'core: fixtures/expected/passes/access-identity/catalogues/halves/catalogues/03-access.identity.json#"basic"'
+      - 'core: fixtures/expected/passes/access-identity/catalogues/halves/catalogues/03-access.identity.json#"oauth2"'
   - id: CHK-133
     fixtures:
       - fixtures/passes/access-identity/routes/api.yaml
       - fixtures/passes/access-identity/routes/operations.json
     tests:
-      - 'core: packages/core/compiler/src/passes/access/identity/operations.test.ts#optional access and onRefused'
+      - 'core: fixtures/expected/passes/access-identity/routes/ir/routes.json#"onRefused"'
