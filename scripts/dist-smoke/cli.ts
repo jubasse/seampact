@@ -11,7 +11,7 @@ import {
 import { RELEASE_PATH, RELEASE_TAMPERED_PATH, serveSmokeChannels } from "./channels.ts";
 import { SMOKE_GIT_DIRECTORY, SMOKE_GIT_TAG, SMOKE_GIT_TAMPERED_TAG } from "./git-repository.ts";
 
-// node --experimental-transform-types --import ./scripts/ir-models/register.ts scripts/dist-smoke/cli.ts serve [--work <dir>]
+// node scripts/dist-smoke/cli.ts serve [--work <dir>]
 // Serves the three channels for the native smoke legs and prints what to fetch as one JSON line.
 
 const USAGE = "usage: cli.ts serve [--work <dir>]";

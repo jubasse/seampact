@@ -5,15 +5,15 @@ sources:
     path: ./contract
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: ts
     apis: [notes]
   - id: client
-    use: "@seampact/codegen-fetch"
+    use: fetch
     apis: [notes]
     link:
       types: types
   - id: queries
-    use: "@seampact/codegen-vue"
+    use: vue
     apis: [notes]
     options:
       query: tanstack

@@ -1,18 +1,11 @@
-import {
-  mkdirSync,
-  mkdtempSync,
-  readdirSync,
-  readFileSync,
-  rmSync,
-  symlinkSync,
-  writeFileSync,
-} from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { requiredSeampactBinary, seampactVersion } from "../consumers/seampact-binary.ts";
 import { runSeampact } from "../dist-smoke/cli-process.ts";
-import { REPO_ROOT } from "../golden/repo-root.ts";
-import { contractVariant, readContractTrees } from "../golden/variants.ts";
+import { REPO_ROOT } from "../shared/repo-root.ts";
+import { contractVariant, readContractTrees } from "../shared/variants.ts";
 
 // CHK-103 (FR-9, FR-1, FR-14, FR-38): every Node target generates the same bytes from the reference contract on
 // every run, whatever the time zone and the locale, and from the contract with mappings moved to `$include` files
@@ -22,9 +15,8 @@ import { contractVariant, readContractTrees } from "../golden/variants.ts";
 // proves the independence from them.
 
 const REFERENCE_ROOT = join(REPO_ROOT, "fixtures/reference");
-const TARGET_PACKAGES_ROOT = join(REPO_ROOT, "packages/targets");
-// The runtime a server target's generated code imports: the generator checks that the app installs it.
-const SERVER_RUNTIME_PACKAGE = join(REPO_ROOT, "packages/runtime/server-runtime");
+// The runtime a server target's generated code imports: the generator checks that the app installs it at its version.
+const SERVER_RUNTIME_PACKAGE = "@seampact/server-runtime";
 const CONFIG_FILE = "seampact.config.yaml";
 const CONTRACT_DIRECTORY = "contract";
 const NODE_MODULES_DIRECTORY = "node_modules";
@@ -46,29 +38,35 @@ const OTHER_ENVIRONMENT = { TZ: "Pacific/Kiritimati", LANG: "tr_TR.UTF-8", LC_AL
 const TARGET_TEST_TIMEOUT_MILLISECONDS = 180_000;
 
 const APIS = "apis: [tasks, tasksService]";
-const TYPES_ENTRY = `  - { id: types, use: "@seampact/codegen-ts", ${APIS} }`;
-const VALIDATORS_ENTRY = `  - { id: validators, use: "@seampact/codegen-zod", ${APIS} }`;
+const TYPES_ENTRY = `  - { id: types, use: ts, ${APIS} }`;
+const VALIDATORS_ENTRY = `  - { id: validators, use: zod, ${APIS} }`;
 
-function clientEntry(packageName: string): string {
-  return `  - { id: client, use: "@seampact/${packageName}", ${APIS}, link: { types: types } }`;
+function clientEntry(use: string): string {
+  return `  - { id: client, use: ${use}, ${APIS}, link: { types: types } }`;
 }
 
-function serverEntry(packageName: string): string {
+function serverEntry(use: string): string {
   return `  - id: server
-    use: "@seampact/${packageName}"
+    use: ${use}
     ${APIS}
     options: { bodyValidation: true }
     link: { types: types, validators: validators }
 `;
 }
 
-function queryEntry(packageName: string): string {
+function queryEntry(use: string): string {
   return `  - id: queries
-    use: "@seampact/${packageName}"
+    use: ${use}
     ${APIS}
     options: { query: fetch }
     link: { client: client }
 `;
+}
+
+interface InstalledPackage {
+  name: string;
+  /** A version of the compatibility matrix's tested majors. */
+  version: string;
 }
 
 interface DeterminismCase {
@@ -77,42 +75,47 @@ interface DeterminismCase {
   /** The config's target entries. */
   entries: string[];
   /** The framework package the entry's generated code imports: the matrix check reads it from the app's project. */
-  framework?: string;
+  framework?: InstalledPackage;
 }
 
 const SERVER_ENTRIES = [TYPES_ENTRY, VALIDATORS_ENTRY];
-const CLIENT_ENTRIES = [TYPES_ENTRY, clientEntry("codegen-fetch")];
+const CLIENT_ENTRIES = [TYPES_ENTRY, clientEntry("fetch")];
 
-function serverCase(target: string, framework: string): DeterminismCase {
-  return { target, framework, entries: [...SERVER_ENTRIES, serverEntry(`codegen-${target}`)] };
-}
-
-function validatorsCase(target: string): DeterminismCase {
+function serverCase(target: string, name: string, version: string): DeterminismCase {
   return {
     target,
-    entries: [TYPES_ENTRY, `  - { id: validators, use: "@seampact/codegen-${target}", ${APIS} }`],
+    framework: { name, version },
+    entries: [...SERVER_ENTRIES, serverEntry(target)],
   };
 }
 
-function queryCase(target: string, framework: string): DeterminismCase {
-  return { target, framework, entries: [...CLIENT_ENTRIES, queryEntry(`codegen-${target}`)] };
+function validatorsCase(target: string): DeterminismCase {
+  return { target, entries: [TYPES_ENTRY, `  - { id: validators, use: ${target}, ${APIS} }`] };
+}
+
+function queryCase(target: string, name: string, version: string): DeterminismCase {
+  return {
+    target,
+    framework: { name, version },
+    entries: [...CLIENT_ENTRIES, queryEntry(target)],
+  };
 }
 
 const DETERMINISM_CASES: readonly DeterminismCase[] = [
-  serverCase("nestjs", "@nestjs/core"),
-  serverCase("fastify", "fastify"),
-  serverCase("express", "express"),
-  serverCase("adonis", "@adonisjs/core"),
-  serverCase("hono", "hono"),
-  serverCase("nextjs", "next"),
+  serverCase("nestjs", "@nestjs/core", "12.0.0"),
+  serverCase("fastify", "fastify", "5.0.0"),
+  serverCase("express", "express", "5.0.0"),
+  serverCase("adonis", "@adonisjs/core", "7.0.0"),
+  serverCase("hono", "hono", "4.0.0"),
+  serverCase("nextjs", "next", "16.0.0"),
   { target: "fetch", entries: CLIENT_ENTRIES },
-  { target: "axios", entries: [TYPES_ENTRY, clientEntry("codegen-axios")] },
+  { target: "axios", entries: [TYPES_ENTRY, clientEntry("axios")] },
   validatorsCase("zod"),
   validatorsCase("yup"),
   validatorsCase("class-validator"),
-  queryCase("react", "react"),
-  queryCase("angular", "@angular/core"),
-  queryCase("vue", "vue"),
+  queryCase("react", "react", "19.0.0"),
+  queryCase("angular", "@angular/core", "21.0.0"),
+  queryCase("vue", "vue", "3.5.0"),
 ];
 
 let work: string;
@@ -154,29 +157,12 @@ function referenceContractFiles(): Map<string, string> {
   return files;
 }
 
-function linkFramework(app: string, target: string, framework: string): void {
-  const installed = join(
-    TARGET_PACKAGES_ROOT,
-    `codegen-${target}`,
-    NODE_MODULES_DIRECTORY,
-    framework,
-  );
-  const link = join(app, NODE_MODULES_DIRECTORY, framework);
+// The generator reads only the installed version of a package, never its code.
+function declarePackage(app: string, { name, version }: InstalledPackage): void {
+  const directory = join(app, NODE_MODULES_DIRECTORY, name);
 
-  mkdirSync(dirname(link), { recursive: true });
-  symlinkSync(installed, link, "junction");
-}
-
-function linkTargetPackages(app: string): void {
-  const scope = join(app, NODE_MODULES_DIRECTORY, "@seampact");
-
-  mkdirSync(scope, { recursive: true });
-
-  for (const directory of readdirSync(TARGET_PACKAGES_ROOT)) {
-    symlinkSync(join(TARGET_PACKAGES_ROOT, directory), join(scope, directory), "junction");
-  }
-
-  symlinkSync(SERVER_RUNTIME_PACKAGE, join(scope, "server-runtime"), "junction");
+  mkdirSync(directory, { recursive: true });
+  writeFileSync(join(directory, "package.json"), JSON.stringify({ name, version }));
 }
 
 function writeApp(
@@ -186,10 +172,12 @@ function writeApp(
 ): string {
   const app = join(work, name);
 
-  linkTargetPackages(app);
+  declarePackage(app, {
+    name: SERVER_RUNTIME_PACKAGE,
+    version: seampactVersion(requiredSeampactBinary()),
+  });
 
-  if (determinismCase.framework !== undefined)
-    linkFramework(app, determinismCase.target, determinismCase.framework);
+  if (determinismCase.framework !== undefined) declarePackage(app, determinismCase.framework);
 
   writeFiles(join(app, CONTRACT_DIRECTORY), contract);
   writeFileSync(

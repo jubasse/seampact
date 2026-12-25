@@ -109,7 +109,7 @@ sym	python/compiler/src/seampact/compiler/binary/posix_cache_safety.py	_MODE_BIT
 sym	python/compiler/src/seampact/compiler/binary/posix_cache_safety.py	_OTHER_WRITE	variable	protected		
 sym	python/compiler/src/seampact/compiler/binary/posix_cache_safety.py	_OWNER_ONLY	variable	protected		
 sym	python/compiler/src/seampact/compiler/binary/posix_cache_safety.py	_ROOT_UID	variable	protected		
-file	python/compiler/src/seampact/compiler/binary/release_assets.py	The release assets, one binary per platform: the names of `packages/tools/binary/scripts/binary-names.mjs`.
+file	python/compiler/src/seampact/compiler/binary/release_assets.py	The release assets, one binary per platform: the names of `scripts/release/binary-names.mjs`.
 sym	python/compiler/src/seampact/compiler/binary/release_assets.py	BINARIES	variable	public		
 sym	python/compiler/src/seampact/compiler/binary/release_assets.py	DARWIN_ARM64	variable	public		
 sym	python/compiler/src/seampact/compiler/binary/release_assets.py	DARWIN_X64	variable	public		

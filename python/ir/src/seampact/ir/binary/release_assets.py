@@ -1,5 +1,5 @@
 """The binary contract's release assets: one binary per platform and the manifest of their SHA-256 hashes, the names
-of `packages/tools/binary/scripts/binary-names.mjs`."""
+of `scripts/release/binary-names.mjs`."""
 
 import re
 from typing import Final, TypeGuard

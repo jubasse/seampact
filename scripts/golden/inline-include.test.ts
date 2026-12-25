@@ -2,9 +2,9 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
+import { REPO_ROOT } from "../shared/repo-root.ts";
+import { type ContractVariant, contractVariant, readContractTrees } from "../shared/variants.ts";
 import { loadGoldenCompiler } from "./compiler.ts";
-import { REPO_ROOT } from "./repo-root.ts";
-import { type ContractVariant, contractVariant, readContractTrees } from "./variants.ts";
 
 // CHK-103 (FR-9): the reference contract with random mappings moved to `$include` files and random example
 // values moved to `$file` files compiles to the golden IR bytes. A failing seed is in the message: pass it to

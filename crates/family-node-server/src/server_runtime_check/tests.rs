@@ -88,6 +88,34 @@ fn passes_the_generators_version_and_a_later_patch() -> TestResult {
     Ok(())
 }
 
+// The shared vectors of `fixtures/vectors/`, which the boot checks of the runtimes read too.
+#[test]
+fn gives_the_verdict_of_every_shared_version_vector() -> TestResult {
+    let path = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../fixtures/vectors/runtime-versions.json"
+    );
+    let file: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(path)?)?;
+    let vectors = file["vectors"].as_array().ok_or("no vectors array")?;
+
+    assert_ne!(vectors.len(), 0, "no version vector");
+
+    for vector in vectors {
+        let installed = vector["installed"].as_str().ok_or("no installed version")?;
+        let generator = RuntimeGenerator {
+            package_name: GENERATOR.package_name,
+            package_version: vector["generator"].as_str().ok_or("no generator version")?,
+        };
+        let serves = vector["serves"].as_bool().ok_or("no serves verdict")?;
+        let refusals =
+            server_runtime_refusals(&runtimes_with(JsonValue::text(installed)), &generator)?;
+
+        assert_eq!(refusals.is_empty(), serves, "{vector}");
+    }
+
+    Ok(())
+}
+
 #[test]
 fn a_runtime_the_run_planning_did_not_read_or_a_version_that_is_no_text_is_a_bug() {
     let not_read = server_runtime_refusals(&InstalledRuntimes::default(), &GENERATOR);

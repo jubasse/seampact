@@ -2,9 +2,9 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { homedir, hostname, userInfo } from "node:os";
 import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
+import { REPO_ROOT } from "../shared/repo-root.ts";
 import type { JsonObject } from "./compiler.ts";
 import { GOLDEN_DIRECTORY } from "./golden.ts";
-import { REPO_ROOT } from "./repo-root.ts";
 
 // What the committed golden IR of each case shows, read from the files `scripts/golden --check` keeps current.
 

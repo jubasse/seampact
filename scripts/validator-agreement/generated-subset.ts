@@ -1,7 +1,7 @@
-import { refusedMembers, validatorProviderIds } from "./providers.ts";
+import type { AgreementProject } from "./agreement-project.ts";
 
-// The validators do not generate every form of the agreement contract yet. The runner cuts the IR down to the
-// schemas and operations every provider generates, and the cut is explicit: the schemas it removes are returned
+// The validators do not generate every form of the agreement contract yet. The runner cuts the contract down to the
+// schemas and routes every provider generates, and the cut is explicit: the schemas it removes are returned
 // and the runner's test compares them with a committed list, so a form that starts generating shows up there.
 
 interface IrWithSchemas {
@@ -58,40 +58,39 @@ function withReferrers(ir: IrWithSchemas, removed: Set<string>): Set<string> {
   return removed;
 }
 
-function without(ir: IrWithSchemas, removed: ReadonlySet<string>): IrWithSchemas {
-  const schemas = Object.fromEntries(Object.entries(ir.schemas).filter(([id]) => !removed.has(id)));
-  const operations = ir.operations.filter(
-    (operation) => !removed.has(operation.input?.schema?.schema ?? ""),
-  );
-
-  return { ...ir, schemas, operations };
-}
-
 export interface GeneratedSubset {
-  ir: object;
-  /** The named schemas of that IR. */
+  /** The named schemas of the contract every validators provider generates. */
   schemas: Record<string, unknown>;
   /** The schema ids set aside because some provider does not generate them yet, sorted. */
   setAside: string[];
 }
 
-/** The IR every validators provider generates, and the schema ids that had to go to get there. */
-export async function generatedSubset(whole: object): Promise<GeneratedSubset> {
-  if (!isIrWithSchemas(whole)) throw new Error("the agreement IR holds no schemas and operations");
+// A refusal names the IR location it could not generate, such as `/schemas/Counts`.
+const REFUSED_MEMBER = /\(IR member '([^']+)'\)/g;
 
-  let ir = whole;
+/**
+ * Generates every provider into the project, cutting the schemas the binary refuses until it generates them all.
+ */
+export function generatedSubset(project: AgreementProject): GeneratedSubset {
   const setAside = new Set<string>();
 
   for (;;) {
-    const members = (
-      await Promise.all(validatorProviderIds().map((id) => refusedMembers(id, ir)))
-    ).flat();
+    const ir = project.compileIr();
 
-    if (members.length === 0) return { ir, schemas: ir.schemas, setAside: [...setAside].sort() };
+    if (!isIrWithSchemas(ir)) throw new Error("the agreement IR holds no schemas and operations");
+
+    const outcome = project.generate();
+
+    if (outcome.succeeded) return { schemas: ir.schemas, setAside: [...setAside].sort() };
+
+    const members = [...outcome.output.matchAll(REFUSED_MEMBER)].flatMap((match) => match[1] ?? []);
+
+    if (members.length === 0) throw new Error(`the binary does not generate:\n${outcome.output}`);
 
     const removed = withReferrers(ir, refusedSchemaIds(ir, members));
 
     for (const id of removed) setAside.add(id);
-    ir = without(ir, removed);
+
+    project.cutSchemas(removed);
   }
 }

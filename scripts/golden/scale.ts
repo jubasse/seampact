@@ -1,3 +1,4 @@
+import { pick, seededRandom } from "../shared/seeded-random.ts";
 import {
   API_EXTRA_ERROR_STEMS,
   BILLING_FAMILIES,
@@ -15,7 +16,6 @@ import {
   VALUE_NOUNS,
   VALUE_SCHEMA_COUNT,
 } from "./scale-words.ts";
-import { pick, seededRandom } from "./seeded-random.ts";
 
 // The scale fixture generator (FR-18): the volumes the hand-written part of fixtures/scale does not reach. The
 // output is a pure function of SCALE_SEED, committed, and checked for staleness by `scripts/golden --check`.

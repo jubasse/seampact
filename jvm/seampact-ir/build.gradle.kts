@@ -66,7 +66,7 @@ tasks.test {
     inputs.dir(repositoryRoot.resolve("packages/core/spec/schemas/ir/examples"))
     inputs.dir(repositoryRoot.resolve("fixtures/golden"))
     inputs.dir(repositoryRoot.resolve("fixtures/reference"))
-    inputs.file(repositoryRoot.resolve("packages/tools/binary/scripts/binary-names.mjs"))
+    inputs.file(repositoryRoot.resolve("scripts/release/binary-names.mjs"))
     // A build environment may set NODE_OPTIONS: the runner must not pass it on, and the binary must ignore it.
     environment("NODE_OPTIONS", "--require ./seampact-test-no-such-module.cjs")
     // Nor any other variable outside the binary's contract, such as an OpenSSL configuration.

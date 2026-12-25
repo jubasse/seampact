@@ -6,7 +6,7 @@ import {
   releasePinsFromSha256Sums,
   releasePinsText,
 } from "../src/release-pins.ts";
-import { BINARY_FILE_NAMES } from "./binary-names.mjs";
+import { BINARY_FILE_NAMES } from "../../../../scripts/release/binary-names.mjs";
 
 const [version, manifestFile, outputFile, ...extraArguments] = process.argv.slice(2);
 

@@ -4,7 +4,7 @@
 
 The api and the page live in the same app: the catch-all route is `src/app/v1/[[...path]]/route.ts` (Node.js runtime), the page is `src/app/page.tsx`.
 
-Run these in this folder, after `pnpm install` at the root of the repository.
+Run these in this folder, after `pnpm install` at the root of the repository. `pnpm generate` runs the `seampact` binary `SEAMPACT_BIN` names (absolute path; `cargo build -p seampact-cli` builds `target/debug/seampact`).
 
 ```sh
 cp .env.example .env   # the api URL the page calls

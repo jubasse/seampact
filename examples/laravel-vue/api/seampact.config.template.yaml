@@ -11,5 +11,5 @@ sources:
 targets:
   - id: notes
     out: Notes
-    use: seampact/laravel
+    use: laravel
     api: notes

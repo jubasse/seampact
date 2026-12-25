@@ -1,11 +1,8 @@
-import { mkdirSync, readdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
-import { REPO_ROOT } from "../golden/repo-root.ts";
 
-// An app of the smoke tests: a directory with its `seampact.config.yaml`, generating the reference apis' types
-// with `@seampact/codegen-ts` linked from the repository.
+// An app of the smoke tests: a directory with its `seampact.config.yaml`, generating the reference apis' types.
 
-const CODEGEN_TS = join(REPO_ROOT, "packages/targets/codegen-ts");
 const CONFIG_FILE = "seampact.config.yaml";
 
 export const GENERATED_DIRECTORY = "__generated__";
@@ -15,20 +12,14 @@ export function smokeConfig(source: string): string {
   return `sources:
   contract: ${source}
 targets:
-  - { id: tasks, use: "@seampact/codegen-ts", api: tasks }
-  - { id: service, use: "@seampact/codegen-ts", api: tasksService }
+  - { id: tasks, use: ts, api: tasks }
+  - { id: service, use: ts, api: tasksService }
 `;
 }
 
-/** Creates the app directory (when new), links the target and writes the config. */
+/** Creates the app directory (when new) and writes the config. */
 export function writeSmokeApp(directory: string, config: string): void {
-  const target = join(directory, "node_modules", "@seampact", "codegen-ts");
-
-  mkdirSync(join(target, ".."), { recursive: true });
-
-  if (!readdirSync(join(target, "..")).includes("codegen-ts"))
-    symlinkSync(CODEGEN_TS, target, "junction");
-
+  mkdirSync(directory, { recursive: true });
   writeFileSync(join(directory, CONFIG_FILE), config);
 }
 

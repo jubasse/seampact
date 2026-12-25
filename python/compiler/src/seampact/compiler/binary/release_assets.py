@@ -1,4 +1,4 @@
-"""The release assets, one binary per platform: the names of `packages/tools/binary/scripts/binary-names.mjs`."""
+"""The release assets, one binary per platform: the names of `scripts/release/binary-names.mjs`."""
 
 import re
 from typing import Final, TypeGuard

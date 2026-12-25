@@ -128,7 +128,7 @@ sym	php/compiler/src/Binary/PowerShellPathFacts.php	PowerShellPathFacts.of	metho
 sym	php/compiler/src/Binary/PowerShellPathFacts.php	PowerShellPathFacts.read	method	private	4	
 sym	php/compiler/src/Binary/PowerShellPathFacts.php	PowerShellPathFacts.unreadable	method	private	8	
 file	php/compiler/src/Binary/ReleaseAssets.php	
-sym	php/compiler/src/Binary/ReleaseAssets.php	ReleaseAssets	class	public		The binary contract's release assets: one binary per platform and the manifest of their SHA-256 hashes, the names of `packages/tools/bina...
+sym	php/compiler/src/Binary/ReleaseAssets.php	ReleaseAssets	class	public		The binary contract's release assets: one binary per platform and the manifest of their SHA-256 hashes, the names of `scripts/release/bin...
 sym	php/compiler/src/Binary/ReleaseAssets.php	ReleaseAssets.__construct	method	private		
 sym	php/compiler/src/Binary/ReleaseAssets.php	ReleaseAssets.isSha256	method	public		
 file	php/compiler/src/Binary/RootPackage.php	

@@ -6,7 +6,7 @@ namespace Seampact\Ir\Binary;
 
 /**
  * The binary contract's release assets: one binary per platform and the manifest of their SHA-256 hashes, the
- * names of `packages/tools/binary/scripts/binary-names.mjs`.
+ * names of `scripts/release/binary-names.mjs`.
  */
 final class ReleaseAssets
 {

@@ -13,7 +13,7 @@ import { CONSUMER_PACKAGES } from "../consumers/packed-packages.ts";
 import { runStep } from "../consumers/run-step.ts";
 import { requiredSeampactBinary, seampactVersion } from "../consumers/seampact-binary.ts";
 import { validatorChoice } from "../consumers/validator-choice.ts";
-import { REPO_ROOT } from "../golden/repo-root.ts";
+import { REPO_ROOT } from "../shared/repo-root.ts";
 import type { BenchPair } from "./pairs.ts";
 import { checkTarballContents } from "./tarball-check.ts";
 

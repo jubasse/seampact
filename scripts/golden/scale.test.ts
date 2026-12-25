@@ -1,8 +1,8 @@
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { findStaleFiles } from "../ir-models/generate.ts";
+import { REPO_ROOT } from "../shared/repo-root.ts";
 import { type LoadedApi, loadGoldenCompiler } from "./compiler.ts";
-import { REPO_ROOT } from "./repo-root.ts";
 import { GENERATED_SURFACES, generateScaleFiles, SCALE_DIRECTORY } from "./scale.ts";
 import {
   enumUseCounts,

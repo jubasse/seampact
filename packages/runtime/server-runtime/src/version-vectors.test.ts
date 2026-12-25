@@ -1,12 +1,9 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { afterEach, describe, expect, test } from "vitest";
-import { serverRuntimeRefusals } from "../../../core/codegen-core/src/node-server/server-runtime-check.js";
+import { readFileSync } from "node:fs";
+import { expect, test } from "vitest";
 import { refuseCodeOfOtherVersion } from "./generator-version-check.js";
 
-// The generate-time check (G2, in codegen-core) and the boot check (G3, here) compare versions with two small
-// functions, since neither package may import the other; these vectors keep their verdicts equal.
+// The boot check gives the verdicts of the shared vectors, which the generate-time check of the Rust core
+// (crates/family-node-server) gives too.
 
 interface VersionVector {
   readonly installed: string;
@@ -22,37 +19,6 @@ const VERSION_VECTORS: readonly VersionVector[] = JSON.parse(
   ),
 ).vectors;
 
-const apps: string[] = [];
-
-afterEach(() => {
-  for (const app of apps.splice(0)) rmSync(app, { recursive: true, force: true });
-});
-
-// The api's output directory under a fresh app that installs the runtime at `version`.
-function outputUnderAppWithRuntime(version: string): string {
-  const app = mkdtempSync(join(tmpdir(), "seampact-version-vector-"));
-  const runtime = join(app, "node_modules", "@seampact", "server-runtime");
-
-  apps.push(app);
-  mkdirSync(runtime, { recursive: true });
-  writeFileSync(
-    join(runtime, "package.json"),
-    JSON.stringify({ name: "@seampact/server-runtime", exports: { "./version": "./version.cjs" } }),
-  );
-  writeFileSync(
-    join(runtime, "version.cjs"),
-    `exports.SERVER_RUNTIME_VERSION = ${JSON.stringify(version)};\n`,
-  );
-
-  return join(app, "src", "generated", "tasks");
-}
-
-function generateTimeServes(vector: VersionVector): boolean {
-  const generator = { packageName: "@seampact/codegen-express", packageVersion: vector.generator };
-
-  return serverRuntimeRefusals(outputUnderAppWithRuntime(vector.installed), generator).length === 0;
-}
-
 function bootTimeServes(vector: VersionVector): boolean {
   try {
     refuseCodeOfOtherVersion({ id: "tasks", generatorVersion: vector.generator }, vector.installed);
@@ -63,12 +29,6 @@ function bootTimeServes(vector: VersionVector): boolean {
   }
 }
 
-describe.each(VERSION_VECTORS)("runtime $installed, generator $generator", (vector) => {
-  test("the generate-time check gives the expected verdict", () => {
-    expect(generateTimeServes(vector)).toBe(vector.serves);
-  });
-
-  test("the boot check gives the same verdict", () => {
-    expect(bootTimeServes(vector)).toBe(vector.serves);
-  });
+test.each(VERSION_VECTORS)("runtime $installed, generator $generator", (vector) => {
+  expect(bootTimeServes(vector)).toBe(vector.serves);
 });

@@ -13,7 +13,7 @@ import { consumerSteps } from "../../consumers/consumer-steps.ts";
 import { runStep, StepFailure } from "../../consumers/run-step.ts";
 import { requiredSeampactBinary, seampactVersion } from "../../consumers/seampact-binary.ts";
 import { DEFAULT_VALIDATOR_CHOICE, validatorChoice } from "../../consumers/validator-choice.ts";
-import { REPO_ROOT as REPOSITORY_ROOT } from "../../golden/repo-root.ts";
+import { REPO_ROOT as REPOSITORY_ROOT } from "../../shared/repo-root.ts";
 import { isJsonRecord } from "../json-record.ts";
 import { publishedPackageNames } from "../npm-versions.ts";
 import { parsedArguments, runReleaseCommand } from "../release-cli.ts";
