@@ -87,6 +87,10 @@ impl Issues {
         self.issues.is_empty()
     }
 
+    pub(crate) fn iter(&self) -> impl Iterator<Item = &Issue> {
+        self.issues.iter()
+    }
+
     /// The issues as the `issues` datum of an invalid request.
     pub(crate) fn to_value(&self) -> Value {
         self.issues

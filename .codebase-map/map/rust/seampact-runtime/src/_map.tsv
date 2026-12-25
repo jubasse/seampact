@@ -60,7 +60,7 @@ sym	rust/seampact-runtime/src/failure.rs	RefusalRole.as_str	method	pub		The role
 file	rust/seampact-runtime/src/headers.rs	Header fields as bytes, whatever the framework.
 sym	rust/seampact-runtime/src/headers.rs	Headers	struct	pub	2	Header fields in the order they were added, their names in lower case.
 sym	rust/seampact-runtime/src/headers.rs	Headers.IntoIter	typedef	public		
-sym	rust/seampact-runtime/src/headers.rs	Headers.Item	typedef	public	4	
+sym	rust/seampact-runtime/src/headers.rs	Headers.Item	typedef	public	5	
 sym	rust/seampact-runtime/src/headers.rs	Headers.append	method	pub		Adds a field after the others, keeping those of the same name.
 sym	rust/seampact-runtime/src/headers.rs	Headers.extend	method	public		
 sym	rust/seampact-runtime/src/headers.rs	Headers.fmt	method	public	3	
@@ -68,16 +68,45 @@ sym	rust/seampact-runtime/src/headers.rs	Headers.from_iter	method	public
 sym	rust/seampact-runtime/src/headers.rs	Headers.into_iter	method	public		
 sym	rust/seampact-runtime/src/headers.rs	Headers.iter	method	pub		Every field in the order it was added: its lower-case name, then its value.
 sym	rust/seampact-runtime/src/headers.rs	Headers.new	method	pub		No header field.
-sym	rust/seampact-runtime/src/headers.rs	Headers.text	method	pub(crate)	2	The values of a lower-case name joined as one text, each byte read as Latin-1.
+sym	rust/seampact-runtime/src/headers.rs	Headers.text	method	pub(crate)	2	The same values joined as one text; none without a field of that name.
+sym	rust/seampact-runtime/src/headers.rs	Headers.texts	method	pub(crate)		The value of each field of that name, whatever its case, each byte read as Latin-1.
 sym	rust/seampact-runtime/src/headers.rs	Headers.unsendable	method	pub(crate)		The name of the first field whose value no HTTP message can carry, such as one with a line break.
 sym	rust/seampact-runtime/src/headers.rs	VALUE_SEPARATOR	constant	private		Between the values of a repeated header read as one, as the Web `Headers` joins them.
 sym	rust/seampact-runtime/src/headers.rs	is_field_byte	function	private	2	RFC 9110 section 5.5: a tab, a visible character or a byte above ASCII.
+file	rust/seampact-runtime/src/hook_result.rs	What the app's access hooks answer.
+sym	rust/seampact-runtime/src/hook_result.rs	Authentication	enum	pub		The answer of an authenticate hook.
+sym	rust/seampact-runtime/src/hook_result.rs	Authentication.into_result	method	pub		The principal, to go on with.
+sym	rust/seampact-runtime/src/hook_result.rs	Decision	enum	pub		The answer of a hook that decides a right or a rule.
+sym	rust/seampact-runtime/src/hook_result.rs	Decision.into_result	method	pub	2	Nothing when the caller may go on.
+sym	rust/seampact-runtime/src/hook_result.rs	ScopeResolution	enum	pub		The answer of a hook that resolves a scope of the path.
+sym	rust/seampact-runtime/src/hook_result.rs	ScopeResolution.into_result	method	pub	3	The app's value for the scope, to go on with.
+file	rust/seampact-runtime/src/identity.rs	What the contract says of the callers of an operation, and the credentials a request carries.
+sym	rust/seampact-runtime/src/identity.rs	BEARER_SCHEME	constant	private		
+sym	rust/seampact-runtime/src/identity.rs	COOKIE_WHITESPACE	constant	private		Around the name and the value of a cookie (RFC 6265 section 5.2).
+sym	rust/seampact-runtime/src/identity.rs	CredentialLocation	enum	pub		Where a request carries a credential.
+sym	rust/seampact-runtime/src/identity.rs	CredentialLocation.read	method	private		
+sym	rust/seampact-runtime/src/identity.rs	CredentialSource	struct	pub		A security scheme of the contract and where its credential is.
+sym	rust/seampact-runtime/src/identity.rs	CredentialSource.new	method	pub		The scheme of that name.
+sym	rust/seampact-runtime/src/identity.rs	Credentials	struct	pub	4	The credentials of a request, by the security scheme of each.
+sym	rust/seampact-runtime/src/identity.rs	Credentials.csrf_token	method	pub	5	The value of the CSRF header of a write authenticated by a cookie, for the hook to check.
+sym	rust/seampact-runtime/src/identity.rs	Credentials.fmt	method	public	3	
+sym	rust/seampact-runtime/src/identity.rs	Credentials.get	method	pub		The credential of a scheme, each of its bytes read as Latin-1; none when the request carries another one.
+sym	rust/seampact-runtime/src/identity.rs	IdentityContract	struct	pub		What the contract says of the identity that calls an operation.
+sym	rust/seampact-runtime/src/identity.rs	IdentityContract.credentials	method	pub	4	The credentials of the request, on an operation that also serves an anonymous caller.
+sym	rust/seampact-runtime/src/identity.rs	IdentityContract.csrf_token	method	private	3	
+sym	rust/seampact-runtime/src/identity.rs	IdentityContract.invalid_principal	method	pub		The unexpected failure of a principal that breaks its schema: the hook's bug, never a caller let in.
+sym	rust/seampact-runtime/src/identity.rs	IdentityContract.new	method	pub	2	An identity, the schema of its principal and the credentials the operation accepts of it.
+sym	rust/seampact-runtime/src/identity.rs	IdentityContract.required_credentials	method	pub		The credentials of the request, on an operation that serves no anonymous caller.
+sym	rust/seampact-runtime/src/identity.rs	IdentityContract.with_csrf_header	method	pub		The same on an operation that writes, where a cookie alone also needs this header.
+sym	rust/seampact-runtime/src/identity.rs	bearer_token	function	private	2	
+sym	rust/seampact-runtime/src/identity.rs	cookie	function	private	8	The first cookie of that name.
 file	rust/seampact-runtime/src/issue.rs	What a request got wrong, as the 400 of the contract reports it.
 sym	rust/seampact-runtime/src/issue.rs	Issue	struct	pub		One rule of the contract a request breaks.
 sym	rust/seampact-runtime/src/issue.rs	Issue.new	method	pub		An issue about the value at a JSON Pointer.
 sym	rust/seampact-runtime/src/issue.rs	Issues	struct	pub		The rules of the contract a request breaks, in the order they were found.
 sym	rust/seampact-runtime/src/issue.rs	Issues.from	method	public		
 sym	rust/seampact-runtime/src/issue.rs	Issues.is_empty	method	pub		Whether the request breaks no rule.
+sym	rust/seampact-runtime/src/issue.rs	Issues.iter	method	pub(crate)		
 sym	rust/seampact-runtime/src/issue.rs	Issues.new	method	pub	2	No issue.
 sym	rust/seampact-runtime/src/issue.rs	Issues.push	method	pub		Adds an issue after the others.
 sym	rust/seampact-runtime/src/issue.rs	Issues.to_value	method	pub(crate)		The issues as the `issues` datum of an invalid request.
@@ -95,6 +124,8 @@ sym	rust/seampact-runtime/src/lib.rs	digest	module	private
 sym	rust/seampact-runtime/src/lib.rs	error_contract	module	private		
 sym	rust/seampact-runtime/src/lib.rs	failure	module	private		
 sym	rust/seampact-runtime/src/lib.rs	headers	module	private		
+sym	rust/seampact-runtime/src/lib.rs	hook_result	module	private		
+sym	rust/seampact-runtime/src/lib.rs	identity	module	private		
 sym	rust/seampact-runtime/src/lib.rs	issue	module	private		
 sym	rust/seampact-runtime/src/lib.rs	json_number	module	private		
 sym	rust/seampact-runtime/src/lib.rs	method	module	private		

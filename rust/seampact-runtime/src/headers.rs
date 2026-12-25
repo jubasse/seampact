@@ -40,16 +40,19 @@ impl Headers {
             .map(|(name, _)| name)
     }
 
-    /// The values of a lower-case name joined as one text, each byte read as Latin-1.
+    /// The value of each field of that name, whatever its case, each byte read as Latin-1.
     ///
     /// Node reads header bytes so, and the request fingerprints of the two servers have to agree.
-    pub(crate) fn text(&self, name: &str) -> Option<String> {
-        let values: Vec<String> = self
-            .fields
+    pub(crate) fn texts(&self, name: &str) -> impl Iterator<Item = String> {
+        self.fields
             .iter()
-            .filter(|(field_name, _)| field_name == name)
+            .filter(|(field_name, _)| field_name.eq_ignore_ascii_case(name))
             .map(|(_, value)| value.iter().copied().map(char::from).collect())
-            .collect();
+    }
+
+    /// The same values joined as one text; none without a field of that name.
+    pub(crate) fn text(&self, name: &str) -> Option<String> {
+        let values: Vec<String> = self.texts(name).collect();
 
         (!values.is_empty()).then(|| values.join(VALUE_SEPARATOR))
     }
@@ -103,7 +106,7 @@ mod tests {
     fn a_repeated_header_reads_as_its_values_joined_whatever_the_case_of_its_name() {
         let headers = Headers::from_iter([("X-Tag", "a"), ("other", "z"), ("x-tag", "b")]);
 
-        assert_eq!(headers.text("x-tag").as_deref(), Some("a, b"));
+        assert_eq!(headers.text("X-TAG").as_deref(), Some("a, b"));
         assert_eq!(headers.text("absent"), None);
     }
 

@@ -9,6 +9,8 @@ mod digest;
 mod error_contract;
 mod failure;
 mod headers;
+mod hook_result;
+mod identity;
 mod issue;
 mod json_number;
 mod method;
@@ -29,6 +31,8 @@ pub use digest::{
 pub use error_contract::{DelayHeader, DelayUnit, ErrorContract, ErrorFormat};
 pub use failure::{BoxError, Failure, RefusalRole};
 pub use headers::Headers;
+pub use hook_result::{Authentication, Decision, ScopeResolution};
+pub use identity::{CredentialLocation, CredentialSource, Credentials, IdentityContract};
 pub use issue::{Issue, Issues, RequestPart};
 pub use method::Method;
 pub use operation::{ApiContract, FailureReply, OperationContract, RefusalContract};

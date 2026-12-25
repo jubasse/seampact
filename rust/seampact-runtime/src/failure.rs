@@ -23,6 +23,10 @@ pub enum RefusalRole {
     PayloadTooLarge,
     /// A body in a media type, a charset or a coding the operation does not read.
     UnsupportedMediaType,
+    /// A request without the credentials the operation requires.
+    Unauthenticated,
+    /// A write whose only credential is a cookie, without its CSRF value.
+    CsrfInvalid,
     /// A request that breaks the rules of its schemas.
     SchemaInvalid,
 }
@@ -35,6 +39,8 @@ impl RefusalRole {
             Self::NotFound => "notFound",
             Self::PayloadTooLarge => "payloadTooLarge",
             Self::UnsupportedMediaType => "unsupportedMediaType",
+            Self::Unauthenticated => "unauthenticated",
+            Self::CsrfInvalid => "csrfInvalid",
             Self::SchemaInvalid => "schemaInvalid",
         }
     }

@@ -188,7 +188,7 @@ On actix-web the traits drop `Send`, `Sync` and `+ Send`, while the boxed errors
 - A type that holds a sensitive value gets a written `Debug` that prints `[redacted]`, the list being ADR 0023's [Redaction](0023-laravel-target/09-redaction.md). Serializing it still shows the value.
 - Every operation returns its generated `UpdateTaskResult`, an enum with one variant per success status, even with a single one. Each variant holds a struct with the body and the declared response headers; those the boundary writes itself, such as `Idempotency-Replayed`, are not among them. `From<Task>` is generated when the only success is a body without headers, so a handler writes `Ok(task.into())`. An undeclared status or code cannot be written. The error enums implement `Error` by hand, so the app needs no `thiserror`.
 - The app implements `From<AppError> for UpdateTaskErrors` to use `?`. `Internal` answers the api's 500 and calls the `on_unexpected_error` hook. `actix_web::Error` is not `Send`, so an actix-web app maps it first.
-- The principal is the generated struct of the contract (`UserPrincipal`): the boundary validates it and reads its members for bindings, scopes and the idempotency key (ADR 0012). The value of a resolved scope is an associated type, so the app's own. Record loaders wait, as on the other servers and for the reason ADR 0032 gives: a later release adds them through an entry key that names the resource types.
+- The principal is the generated struct of the contract (`UserPrincipal`): the boundary validates it and reads its members for scopes and the idempotency key (ADR 0012). The value of a resolved scope is an associated type, so the app's own. Record loaders wait, as on the other servers and for the reason ADR 0032 gives: a later release adds them through an entry key that names the resource types.
 
 `TasksHooks` has one method per identity, right (`decide_right_<name>`), rule (`decide_rule_<name>`) and scope the api uses, so a right and a rule of one name do not clash. The three hook results (authenticate, decide, resolve scope) also have an `Internal` variant for an unexpected failure, never read as allow. `on_unexpected_error` is its only method with a default body. It logs through `tracing`, by way of the runtime, and so do the boundary's own messages.
 
@@ -239,7 +239,7 @@ The order is ADR 0012's ([The check order](0012-access-hooks/05-the-check-order.
 | 1. malformed body, 400 | runtime | None: no `Json` extractor runs |
 | 2. authenticate | adapter awaits the hook | The hook's request view comes from the adapter crate and reads the extensions the app's own layers set. axum: `Body` is not `Sync`, so the request is split into parts and body before the first `.await` |
 | 3 to 5. requirements, scopes | runtime decides, adapter awaits the hooks | actix-web: the hook's view never hands out the `extensions()` borrow, since a later `extensions_mut()` would panic |
-| 6 to 8. input, restricted fields, bindings | runtime, on `validate.rs` | None. A failed conversion after a clean validation is a 500 |
+| 6 and 7. input, restricted fields | runtime, on `validate.rs` | None. A failed conversion after a clean validation is a 500 |
 | idempotency claim | runtime guard, adapter awaits | "Idempotency" |
 | 8b. app input rules | adapter awaits the rule | "App input rules" |
 | 9. handler | adapter awaits, a panic caught | A panic is the api's 500 on both, with `catch_unwind`. No effect under `panic = "abort"` |
@@ -247,6 +247,7 @@ The order is ADR 0012's ([The check order](0012-access-hooks/05-the-check-order.
 
 - In step 1, the raw path is an input the adapter gives to the runtime, never read back from the framework's routed URI, which may have been normalised.
 - The async orchestration is generated per operation in `router.rs`: 34 lines on axum and 38 on actix-web for one `PATCH`.
+- The value checks of step 6 (types, lengths, patterns, formats, unions) are generated into `validate.rs`; the runtime holds the list of issues they fill.
 - Patterns run on the `regex` crate: [ADR 0003 section 9](0003-schema-language/09-portable-regular-expressions.md) keeps only patterns a linear engine reads.
 - The decoder refuses a duplicate member as a malformed body, as the Go targets do; `serde_json::Value` alone keeps the last.
 - The decoder follows the PHP and Python servers where Node accepts more. A client sees these differences; "400" is the invalid-request error of step 1:
@@ -349,6 +350,7 @@ An actix-web app on Rust 1.89 to 1.94 runs `cargo update tokio --precise 1.54.0`
 | `generate`, actix-web | more than 16 parameters in one path (`path.parameters.tooMany.unsupported`), where actix-web panics | shorten the path |
 | `generate`, actix-web | two entries with equal or nested base paths that both keep `catchAll: true` (`path.base.shared.unsupported`) | set `catchAll: false` on one |
 | `generate` | two items of one module, struct or trait equal after casing and the trailing `_` (`name.collision`) | rename one |
+| `generate` | an operation with principal bindings, step 8 of the check order, as every server target does until a contract needs them | remove the bindings, or the operation from `operations` |
 | `generate` | the other forms ADR 0012's [target obligations](0012-access-hooks/13-target-obligations.md) name | as that list says |
 | the generated route, on the request | a nest or a scope around the contract routes | set the entry's `mount` |
 | waits for an app that needs it | form, multipart, download and redirect bodies; native access (`artefacts.accessHooks: false`); native OpenAPI annotations; `time` and `chrono` types; every IR form absent from the reference contract | |
