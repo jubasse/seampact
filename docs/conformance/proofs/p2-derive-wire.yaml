@@ -32,7 +32,7 @@ proofs:
       - fixtures/passes/derive-wire/lifecycle/api.yaml
       - fixtures/passes/derive-wire/reference/tasks.derive-wire.json
     tests:
-      - 'core: fixtures/expected/passes/derive-wire/lifecycle/ir/lifecycle.json#"maturity": "experimental"'
+      - 'core: fixtures/expected/passes/derive-wire/lifecycle/ir/lifecycle.json#"source": "upstream"'
   - id: CHK-058
     fixtures:
       - fixtures/passes/derive-wire/lifecycle/api.yaml
