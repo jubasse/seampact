@@ -6,6 +6,8 @@
     reason = "xtask reports gate steps on the terminal"
 )]
 
+#[cfg(feature = "compiler")]
+mod bless;
 mod ci;
 #[cfg(feature = "compiler")]
 mod compiler_tasks;
@@ -15,6 +17,8 @@ mod gate;
 #[cfg(feature = "compiler")]
 mod gate_stamp;
 mod gate_steps;
+#[cfg(feature = "compiler")]
+mod git;
 #[cfg(feature = "compiler")]
 mod oracle;
 mod outcome;
@@ -29,7 +33,7 @@ use std::process::ExitCode;
 use anyhow::Context;
 use camino::Utf8PathBuf;
 
-const USAGE: &str = "usage: cargo xtask (gate [--fail-fast] | oracle [<glob>] [--half <name> | --tool <name>] [--time-limit <seconds>] [--all-mismatches] | ci (plan --base <revision> [--head <revision>] | checks [<step>..] | test [--workspace | <crate>..] | oracle [--all | --half=<name> | --tool=<name> | --fixtures=<directory>].. | binary --out <file>))";
+const USAGE: &str = "usage: cargo xtask (gate [--fail-fast] | oracle [<glob>] [--half <name> | --tool <name>] [--time-limit <seconds>] [--all-mismatches] | oracle --bless [<glob>] [--tool <name>] [--time-limit <seconds>] | ci (plan --base <revision> [--head <revision>] | checks [<step>..] | test [--workspace | <crate>..] | oracle [--all | --half=<name> | --tool=<name> | --fixtures=<directory>].. | binary --out <file>))";
 
 /// The exit code of a command line that names no known task or selects nothing.
 const EXIT_USAGE: u8 = 2;
