@@ -5,7 +5,7 @@ use std::fmt;
 use percent_encoding::percent_decode_str;
 use serde_json::{Map, Value};
 
-use crate::issue::{Issue, RequestPart};
+use crate::issue::{self, Issue, RequestPart};
 use crate::parameter::ParameterRule;
 
 const ESCAPE_DIGITS: usize = 2;
@@ -127,9 +127,9 @@ fn has_malformed_escape(raw_value: &str) -> bool {
 }
 
 fn not_utf8_issue(name: &str) -> Issue {
-    let escaped_name = name.replace('~', "~0").replace('/', "~1");
+    let pointer = format!("/{}", issue::pointer_token(name));
 
-    Issue::new(RequestPart::Path, format!("/{escaped_name}"), "type")
+    Issue::new(RequestPart::Path, pointer, "type")
 }
 
 #[cfg(test)]

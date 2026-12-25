@@ -8,6 +8,10 @@ license.workspace = true
 repository.workspace = true
 publish.workspace = true
 
+[features]
+# `violations_from`, for input rules written with that crate. It needs Rust 1.88.
+validator = ["dep:validator"]
+
 [dependencies]
 flate2.workspace = true
 getrandom.workspace = true
@@ -16,10 +20,16 @@ serde.workspace = true
 serde_json.workspace = true
 sha2.workspace = true
 tracing.workspace = true
+validator = { workspace = true, optional = true }
 
 [dev-dependencies]
 proptest.workspace = true
 ryu-js.workspace = true
+validator = { workspace = true, features = ["derive"] }
+
+[[test]]
+name = "validator_errors"
+required-features = ["validator"]
 
 [lints]
 workspace = true

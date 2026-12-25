@@ -248,7 +248,7 @@ The order is ADR 0012's ([The check order](0012-access-hooks/05-the-check-order.
 - In step 1, the raw path is an input the adapter gives to the runtime, never read back from the framework's routed URI, which may have been normalised.
 - The async orchestration is generated per operation in `router.rs`: 34 lines on axum and 38 on actix-web for one `PATCH`.
 - The value checks of step 6 (types, lengths, patterns, formats, unions) are generated into `validate.rs`; the runtime holds the list of issues they fill.
-- Patterns run on the `regex` crate: [ADR 0003 section 9](0003-schema-language/09-portable-regular-expressions.md) keeps only patterns a linear engine reads.
+- Patterns run on the `regex` crate, which `seampact-runtime` re-exports so that the app has one version of it and adds no dependency: [ADR 0003 section 9](0003-schema-language/09-portable-regular-expressions.md) keeps only patterns a linear engine reads.
 - The decoder refuses a duplicate member as a malformed body, as the Go targets do; `serde_json::Value` alone keeps the last.
 - The decoder follows the PHP and Python servers where Node accepts more. A client sees these differences; "400" is the invalid-request error of step 1:
 
@@ -297,12 +297,12 @@ The guides state the difference: an axum disconnect cancels the handler and free
 ADR 0028 writes a rule in the configured validator library. Rust has none here, since the contract checks are generated, so the rules are the trait of `rules.rs`:
 
 - one method per operation with input, over the whole input as on Spring; the default accepts;
-- it returns the violations, each with its part, its pointer and its rule name, rendered `app.<name>`, or an error: a `Box<dyn Error + Send + Sync>` that is the api's 500 and releases the claim;
+- it returns the violations, each with its part, its pointer and its rule name, rendered `app.<name>` (`app.invalid`, logged once, for a name [ADR 0028](0028-app-input-rules.md) does not accept), or an error: a `Box<dyn Error + Send + Sync>` that is the api's 500 and releases the claim;
 - it takes `&Input`, so it can only refuse;
 - `NoRules` is the empty implementation;
 - a misspelt operation, a missing part and a rule on a relay do not compile, which replaces ADR 0028's boot refusals.
 
-The feature `validator` of `seampact-runtime` adds `violations_from(&ValidationErrors, table)`, for an app that keeps that crate inside its method. `validator` names Rust fields, even with serde renames, so `rules.rs` carries a table of wire names, looked up by path: a field name alone would mix two nested types. The app derives `Validate` on its own struct, with the generated field names; a path the table lacks points at its nearest known parent. Rejected: `ValidationErrors` as the return type, which imposes the crate and its minimum Rust on every app.
+The feature `validator` of `seampact-runtime` adds `violations_from(&ValidationErrors, table)`, for an app that keeps that crate inside its method. `validator` names Rust fields, even with serde renames, so `rules.rs` carries a table of wire names, looked up by path: a field name alone would mix two nested types. The app derives `Validate` on its own struct, with the generated field names; a path the table lacks points at its nearest known parent, and so does a map's entry, since `validator` numbers entries without giving their keys. The table is a graph of `static` values, so a type that contains itself has one. A rule on the whole input points at the body, or at the first part when there is none. Rejected: `ValidationErrors` as the return type, which imposes the crate and its minimum Rust on every app.
 
 ### The boot check
 
@@ -351,7 +351,7 @@ An actix-web app on Rust 1.89 to 1.94 runs `cargo update tokio --precise 1.54.0`
 | `generate`, actix-web | more than 16 parameters in one path (`path.parameters.tooMany.unsupported`), where actix-web panics | shorten the path |
 | `generate`, actix-web | two entries with equal or nested base paths that both keep `catchAll: true` (`path.base.shared.unsupported`) | set `catchAll: false` on one |
 | `generate` | two items of one module, struct or trait equal after casing and the trailing `_` (`name.collision`) | rename one |
-| `generate` | an operation with principal bindings, step 8 of the check order, as every server target does until a contract needs them | remove the bindings, or the operation from `operations` |
+| `generate` | an operation with principal bindings (step 8 of the check order) or principal requirements (step 3), as every server target does until a contract needs them | remove them, or the operation from `operations` |
 | `generate` | the other forms ADR 0012's [target obligations](0012-access-hooks/13-target-obligations.md) name | as that list says |
 | the generated route, on the request | a nest or a scope around the contract routes | set the entry's `mount` |
 | waits for an app that needs it | form, multipart, download and redirect bodies; native access (`artefacts.accessHooks: false`); native OpenAPI annotations; `time` and `chrono` types; every IR form absent from the reference contract | |

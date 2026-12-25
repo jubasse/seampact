@@ -23,6 +23,8 @@ serde_json = { version = "1.0.154", features = ["float_roundtrip", "unbounded_de
 sha2 = { version = "0.10.9", default-features = false }
 # Without `attributes`, whose macro crate brings syn.
 tracing = { version = "0.1.45", default-features = false, features = ["std"] }
+# Behind the feature of that name: it declares Rust 1.88, and its version is part of the runtime's API.
+validator = "0.21.0"
 # Tests.
 proptest = "1.6.0"
 ryu-js = "1.0.3"

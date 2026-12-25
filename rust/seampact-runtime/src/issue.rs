@@ -5,7 +5,7 @@ use std::borrow::Cow;
 use serde_json::{Value, json};
 
 /// The most issues a reply reports, as on every seampact server.
-const MAX_REPORTED_ISSUES: usize = 100;
+pub(crate) const MAX_REPORTED_ISSUES: usize = 100;
 
 /// The part of a request an issue is about.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -59,6 +59,11 @@ impl Issue {
             rule: rule.into(),
         }
     }
+}
+
+/// A name as one step of a JSON Pointer.
+pub(crate) fn pointer_token(name: &str) -> String {
+    name.replace('~', "~0").replace('/', "~1")
 }
 
 /// The rules of the contract a request breaks, in the order they were found.

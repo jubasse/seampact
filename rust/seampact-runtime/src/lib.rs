@@ -3,6 +3,8 @@
 //! The code `seampact generate` writes into an app calls this crate, through the adapter crate of
 //! its framework. Every step is synchronous and names no framework, except the idempotency claim, which awaits
 //! the app's store.
+//!
+//! The feature `validator` adds `violations_from`, for input rules written with that crate. It needs Rust 1.88.
 
 mod canonical_json;
 mod content_coding;
@@ -15,6 +17,7 @@ mod idempotency;
 mod idempotency_guard;
 mod idempotency_store;
 mod identity;
+mod input_names;
 mod issue;
 mod json_number;
 mod method;
@@ -29,6 +32,9 @@ mod response_contract;
 mod strict_json;
 mod task_spawner;
 mod template;
+#[cfg(feature = "validator")]
+mod validator_errors;
+mod violation;
 
 pub use digest::{
     IdempotencyKeyParts, idempotency_key, request_fingerprint, strong_etag, throttle_key,
@@ -43,6 +49,7 @@ pub use idempotency_store::{
     ClaimId, IdempotencyBegin, IdempotencyClaim, IdempotencyStore, StoredReply,
 };
 pub use identity::{CredentialLocation, CredentialSource, Credentials, IdentityContract};
+pub use input_names::{InputNames, WireFields, WireMember, WireShape};
 pub use issue::{Issue, Issues, RequestPart};
 pub use method::Method;
 pub use operation::{ApiContract, FailureReply, OperationContract, RefusalContract};
@@ -56,3 +63,6 @@ pub use task_spawner::{StoreTask, TaskSpawner};
 pub use template::{
     AbsentMember, Literal, MemberName, SlotPath, Template, TemplateMember, TextPart,
 };
+#[cfg(feature = "validator")]
+pub use validator_errors::violations_from;
+pub use violation::Violation;

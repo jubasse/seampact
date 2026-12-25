@@ -1,7 +1,8 @@
 //! The claim of a request on its idempotency key, however the request ends.
 
+mod event_log;
+
 use std::collections::HashMap;
-use std::fmt::{self, Write};
 use std::future;
 use std::pin::{Pin, pin};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
@@ -18,9 +19,8 @@ use seampact_runtime::{
     Template, WireDecoding, idempotency_key, request_fingerprint,
 };
 use serde_json::json;
-use tracing::field::{Field, Visit};
-use tracing::span::{Attributes, Id, Record};
-use tracing::{Event, Metadata, Subscriber};
+
+use event_log::Log;
 
 const TEXT: WireDecoding = WireDecoding::One(ScalarDecoding::Text);
 const PATH: &str = "/v1/tasks";
@@ -701,51 +701,10 @@ fn block_on<Answer: Future>(future: Answer) -> Option<Answer::Output> {
     }
 }
 
-/// One line per event: the fields, then the message.
-#[derive(Clone, Default)]
-struct Log {
-    lines: Arc<Mutex<Vec<String>>>,
-}
-
-#[derive(Default)]
-struct LogLine(String);
-
-impl Visit for LogLine {
-    fn record_debug(&mut self, field: &Field, value: &dyn fmt::Debug) {
-        // Writing to a text never fails.
-        let _ = write!(self.0, "{field}={value:?} ");
-    }
-}
-
-impl Subscriber for Log {
-    fn enabled(&self, _: &Metadata<'_>) -> bool {
-        true
-    }
-
-    fn new_span(&self, _: &Attributes<'_>) -> Id {
-        Id::from_u64(1)
-    }
-
-    fn record(&self, _: &Id, _: &Record<'_>) {}
-
-    fn record_follows_from(&self, _: &Id, _: &Id) {}
-
-    fn event(&self, event: &Event<'_>) {
-        let mut line = LogLine::default();
-        event.record(&mut line);
-
-        locked(&self.lines).push(line.0);
-    }
-
-    fn enter(&self, _: &Id) {}
-
-    fn exit(&self, _: &Id) {}
-}
-
 /// One event, which names the operation.
 #[track_caller]
 fn assert_logged(log: &Log, message: &str) {
-    let lines = locked(&log.lines);
+    let lines = log.lines();
 
     assert_eq!(lines.len(), 1, "{lines:?}");
 

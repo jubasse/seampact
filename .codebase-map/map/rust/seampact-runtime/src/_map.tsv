@@ -139,6 +139,14 @@ sym	rust/seampact-runtime/src/identity.rs	IdentityContract.required_credentials	
 sym	rust/seampact-runtime/src/identity.rs	IdentityContract.with_csrf_header	method	pub		The same on an operation that writes, where a cookie alone also needs this header.
 sym	rust/seampact-runtime/src/identity.rs	bearer_token	function	private	2	
 sym	rust/seampact-runtime/src/identity.rs	cookie	function	private	8	The first cookie of that name.
+file	rust/seampact-runtime/src/input_names.rs	Where the fields of a generated input are on the wire.
+sym	rust/seampact-runtime/src/input_names.rs	InputNames	struct	pub		The parts of an operation's input, each with the names its fields have on the wire.
+sym	rust/seampact-runtime/src/input_names.rs	InputNames.new	method	pub		The parts the operation takes.
+sym	rust/seampact-runtime/src/input_names.rs	WireFields	struct	pub	2	
+sym	rust/seampact-runtime/src/input_names.rs	WireFields.new	method	pub	2	The fields, in the order of the contract.
+sym	rust/seampact-runtime/src/input_names.rs	WireMember	struct	pub	3	
+sym	rust/seampact-runtime/src/input_names.rs	WireMember.new	method	pub	3	A field by its Rust name, then its name on the wire and what it holds.
+sym	rust/seampact-runtime/src/input_names.rs	WireShape	enum	pub	3	What a value holds that a pointer can enter.
 file	rust/seampact-runtime/src/issue.rs	What a request got wrong, as the 400 of the contract reports it.
 sym	rust/seampact-runtime/src/issue.rs	Issue	struct	pub		One rule of the contract a request breaks.
 sym	rust/seampact-runtime/src/issue.rs	Issue.new	method	pub		An issue about the value at a JSON Pointer.
@@ -149,9 +157,10 @@ sym	rust/seampact-runtime/src/issue.rs	Issues.iter	method	pub(crate)
 sym	rust/seampact-runtime/src/issue.rs	Issues.new	method	pub	2	No issue.
 sym	rust/seampact-runtime/src/issue.rs	Issues.push	method	pub		Adds an issue after the others.
 sym	rust/seampact-runtime/src/issue.rs	Issues.to_value	method	pub(crate)		The issues as the `issues` datum of an invalid request.
-sym	rust/seampact-runtime/src/issue.rs	MAX_REPORTED_ISSUES	constant	private		The most issues a reply reports, as on every seampact server.
+sym	rust/seampact-runtime/src/issue.rs	MAX_REPORTED_ISSUES	constant	pub(crate)		The most issues a reply reports, as on every seampact server.
 sym	rust/seampact-runtime/src/issue.rs	RequestPart	enum	pub		The part of a request an issue is about.
 sym	rust/seampact-runtime/src/issue.rs	RequestPart.as_str	method	pub		The part as an issue names it.
+sym	rust/seampact-runtime/src/issue.rs	pointer_token	function	pub(crate)		A name as one step of a JSON Pointer.
 file	rust/seampact-runtime/src/json_number.rs	Numbers as the decoded request holds them: an integer whenever the value is one.
 sym	rust/seampact-runtime/src/json_number.rs	from_double	function	pub(crate)	2	The value of a double; none when it is infinite or not a number.
 sym	rust/seampact-runtime/src/json_number.rs	is_json_number	function	private	2	
@@ -168,6 +177,7 @@ sym	rust/seampact-runtime/src/lib.rs	idempotency	module	private	2
 sym	rust/seampact-runtime/src/lib.rs	idempotency_guard	module	private		
 sym	rust/seampact-runtime/src/lib.rs	idempotency_store	module	private		
 sym	rust/seampact-runtime/src/lib.rs	identity	module	private		
+sym	rust/seampact-runtime/src/lib.rs	input_names	module	private		
 sym	rust/seampact-runtime/src/lib.rs	issue	module	private		
 sym	rust/seampact-runtime/src/lib.rs	json_number	module	private		
 sym	rust/seampact-runtime/src/lib.rs	method	module	private		
@@ -182,6 +192,8 @@ sym	rust/seampact-runtime/src/lib.rs	response_contract	module	private
 sym	rust/seampact-runtime/src/lib.rs	strict_json	module	private		
 sym	rust/seampact-runtime/src/lib.rs	task_spawner	module	private		
 sym	rust/seampact-runtime/src/lib.rs	template	module	private		
+sym	rust/seampact-runtime/src/lib.rs	validator_errors	module	private		
+sym	rust/seampact-runtime/src/lib.rs	violation	module	private		
 file	rust/seampact-runtime/src/method.rs	The HTTP methods a contract declares.
 sym	rust/seampact-runtime/src/method.rs	Method	enum	pub		The method of a contract operation.
 sym	rust/seampact-runtime/src/method.rs	Method.as_str	method	pub		The method as a request line spells it.
@@ -348,3 +360,33 @@ sym	rust/seampact-runtime/src/template.rs	member_name	function	private	2
 sym	rust/seampact-runtime/src/template.rs	object	function	private	6	
 sym	rust/seampact-runtime/src/template.rs	scalar_text	function	private	3	A string as it is, a number or a boolean as JavaScript writes it; nothing else reads as text.
 sym	rust/seampact-runtime/src/template.rs	text	function	private	6	
+file	rust/seampact-runtime/src/validator_errors.rs	The errors of the `validator` crate, as violations of the app's input rules.
+sym	rust/seampact-runtime/src/validator_errors.rs	COLLECTION_KEY	constant	private		The key under which `validator` keeps the errors of a collection's items inside another collection.
+sym	rust/seampact-runtime/src/validator_errors.rs	Place	struct	private	3	A value of the request, and what is known of its fields.
+sym	rust/seampact-runtime/src/validator_errors.rs	Place.item	method	private		
+sym	rust/seampact-runtime/src/validator_errors.rs	Place.member	method	private		
+sym	rust/seampact-runtime/src/validator_errors.rs	Place.root	method	private	3	
+sym	rust/seampact-runtime/src/validator_errors.rs	Place.unknown	method	private	2	Something inside this value that has no name on the wire: its errors stay here.
+sym	rust/seampact-runtime/src/validator_errors.rs	Violations	struct	private	2	
+sym	rust/seampact-runtime/src/validator_errors.rs	Violations.add_fields	method	private	3	
+sym	rust/seampact-runtime/src/validator_errors.rs	Violations.add_kind	method	private	2	
+sym	rust/seampact-runtime/src/validator_errors.rs	Violations.add_others	method	private	3	The errors of the fields the table does not know, sorted by name since `validator` keeps no order.
+sym	rust/seampact-runtime/src/validator_errors.rs	Violations.is_full	method	private		
+sym	rust/seampact-runtime/src/validator_errors.rs	part_field	function	private	3	The field of the generated input that holds a part.
+sym	rust/seampact-runtime/src/validator_errors.rs	violations_from	function	pub	3	The violations of an input rule written with the `validator` crate (0.21).
+sym	rust/seampact-runtime/src/validator_errors.rs	whole_input	function	private	2	The part a rule on the whole input points at.
+file	rust/seampact-runtime/src/violation.rs	What an app's own input rules refuse, and the names those rules have on the wire.
+sym	rust/seampact-runtime/src/violation.rs	LOGGED_RULES	variable	private		The rules already logged for their name, each with its api and its operation.
+sym	rust/seampact-runtime/src/violation.rs	MAX_LOGGED_RULES	constant	private		An app that builds its names at run time would otherwise fill the memory and the log.
+sym	rust/seampact-runtime/src/violation.rs	MAX_NAME_LENGTH	constant	private		
+sym	rust/seampact-runtime/src/violation.rs	OperationContract.check_violations	method	pub		Refuses the request as invalid when the app's input rules found something.
+sym	rust/seampact-runtime/src/violation.rs	OperationContract.log_unusable_name	method	private	2	
+sym	rust/seampact-runtime/src/violation.rs	OperationContract.rule_on_the_wire	method	private	2	
+sym	rust/seampact-runtime/src/violation.rs	UNNAMED_RULE	constant	private		What a rule without a usable name answers.
+sym	rust/seampact-runtime/src/violation.rs	UUID_GROUPS	constant	private		The lengths of a UUID's groups: a library's own code, no name an app gave.
+sym	rust/seampact-runtime/src/violation.rs	Violation	struct	pub		A rule of the app that a request breaks.
+sym	rust/seampact-runtime/src/violation.rs	Violation.new	method	pub	2	A rule broken by the value at a JSON Pointer.
+sym	rust/seampact-runtime/src/violation.rs	is_first_log	function	private	2	
+sym	rust/seampact-runtime/src/violation.rs	is_usable_name	function	private	2	
+sym	rust/seampact-runtime/src/violation.rs	is_uuid_shaped	function	private	2	
+sym	rust/seampact-runtime/src/violation.rs	str	variable	private	2	The rules already logged for their name, each with its api and its operation.
