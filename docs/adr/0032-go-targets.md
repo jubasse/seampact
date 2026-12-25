@@ -295,7 +295,7 @@ Four modules in this repository, under `go/` as `php/` and `python/` are. A publ
 |---|---|---|
 | `github.com/jubasse/seampact/go/seampact/v2` | `go/seampact/vX.Y.Z` | the standard library only |
 | `github.com/jubasse/seampact/go/seampactecho/v2` | `go/seampactecho/vX.Y.Z` | the core, echo v5 |
-| `github.com/jubasse/seampact/go/seampactgin/v2` | `go/seampactgin/vX.Y.Z` | the core, gin, and patched `x/net`, `x/crypto` and `quic-go` above gin's own minimums |
+| `github.com/jubasse/seampact/go/seampactgin/v2` | `go/seampactgin/vX.Y.Z` | the core, gin, and `x/net` v0.64.0, `x/crypto` v0.60.0, `x/text` v0.44.0 and `quic-go` v0.59.1 at least, since `govulncheck` finds reachable advisories in gin v1.12.0's own minimums |
 | `github.com/jubasse/seampact/go/seampactvalidator/v2` | `go/seampactvalidator/vX.Y.Z` | the core, validator v10 |
 
 - One module per framework, so no app downloads the other framework. The core is not named `runtime`, which would shadow the standard package.
@@ -381,7 +381,6 @@ Each lane is one PR and ends green.
 
 go-1 checks these before anything is built on them. One that fails reopens its section.
 
-5. Whether gin's advisories in `x/net`, `x/crypto` and `quic-go` are reachable, and the patched versions build with gin v1.12.0.
 7. The mapping of validator's namespaces to pointers, map keys holding a `.` included.
 8. The module paths on the public proxy and checksum database, whose entries are permanent: the first pre-release proves them, not go-1.
 
@@ -448,6 +447,18 @@ The same boundary on gin v1.12.0:
 | two parameter names at one position, a static `:`, three apis whose `NoRoute` are chained | each operation gets the contract's names; each api answers its own 404, and a base path that two claim goes to `next` |
 | a handler that waits for the deadline of `timeout`; one that ignores it, then a retry | the middleware's 408; the retry gets the kept 201, one handler call |
 | 8000 concurrent replies within 1 ms of that deadline | a whole 201 or a whole 408, no report, no data race |
+
+`govulncheck` v1.11.0 on the adapter modules alone:
+
+| Case | Result |
+|---|---|
+| the gin adapter with gin v1.12.0's own minimums, on Go 1.27.2 | affected by 7 advisories: 5 in `x/net` v0.51.0, one of them in Go's own copy too, 1 in `quic-go` v0.59.0, 1 in `net/http` alone; those of `x/crypto` v0.48.0 are not reached |
+| the same with the versions of "Runtime modules", or `x/net` v0.65.0, `x/crypto` v0.62.0 and `quic-go` v0.67.0, on Go 1.27.5 | none, called or not |
+| the latter on Go 1.27.2 | 3, all in the standard library, `encoding/json/v2` included; fixed by Go 1.27.5 |
+| the echo adapter with echo v5.4.7, on Go 1.27.5 | none |
+| the gin tests of this section with `x/net` v0.64.0 and `quic-go` v0.60.0, then with the latest versions, on Go 1.27.5 | pass |
+
+A module cannot require a patched Go for the app without forcing its toolchain, so the guide names Go 1.27.5 as the lowest patch release these scans leave clean, and CI scans on the newest one.
 
 The adapter module must require echo's floor, not its latest version: Go takes the highest version any module asks for, so an app could otherwise not stay on the floor.
 
