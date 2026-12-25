@@ -20,6 +20,14 @@ pub(crate) fn canonical_list(values: &[&Value]) -> String {
     text
 }
 
+/// The canonical text of one value.
+pub(crate) fn canonical_value(value: &Value) -> String {
+    let mut text = String::new();
+    push_value(&mut text, value);
+
+    text
+}
+
 fn push_value(text: &mut String, value: &Value) {
     match value {
         Value::Null => text.push_str("null"),

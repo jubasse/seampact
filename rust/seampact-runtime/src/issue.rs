@@ -2,6 +2,11 @@
 
 use std::borrow::Cow;
 
+use serde_json::{Value, json};
+
+/// The most issues a reply reports, as on every seampact server.
+const MAX_REPORTED_ISSUES: usize = 100;
+
 /// The part of a request an issue is about.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum RequestPart {
@@ -22,7 +27,7 @@ impl RequestPart {
         match self {
             Self::Path => "path",
             Self::Query => "query",
-            Self::Headers => "headers",
+            Self::Headers => "header",
             Self::Body => "body",
         }
     }
@@ -52,6 +57,55 @@ impl Issue {
             part,
             pointer: pointer.into(),
             rule: rule.into(),
+        }
+    }
+}
+
+/// The rules of the contract a request breaks, in the order they were found.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Issues {
+    issues: Vec<Issue>,
+}
+
+impl Issues {
+    /// No issue.
+    #[must_use]
+    pub const fn new() -> Self {
+        Self { issues: Vec::new() }
+    }
+
+    /// Adds an issue after the others. A reply reports the first hundred, so later ones are not kept.
+    pub fn push(&mut self, issue: Issue) {
+        if self.issues.len() < MAX_REPORTED_ISSUES {
+            self.issues.push(issue);
+        }
+    }
+
+    /// Whether the request breaks no rule.
+    #[must_use]
+    pub fn is_empty(&self) -> bool {
+        self.issues.is_empty()
+    }
+
+    /// The issues as the `issues` datum of an invalid request.
+    pub(crate) fn to_value(&self) -> Value {
+        self.issues
+            .iter()
+            .map(|issue| {
+                json!({
+                    "in": issue.part.as_str(),
+                    "pointer": issue.pointer,
+                    "rule": issue.rule,
+                })
+            })
+            .collect()
+    }
+}
+
+impl From<Issue> for Issues {
+    fn from(issue: Issue) -> Self {
+        Self {
+            issues: vec![issue],
         }
     }
 }

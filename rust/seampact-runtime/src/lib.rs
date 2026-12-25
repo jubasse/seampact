@@ -6,24 +6,38 @@
 mod canonical_json;
 mod content_coding;
 mod digest;
+mod error_contract;
+mod failure;
 mod headers;
 mod issue;
 mod json_number;
 mod method;
+mod operation;
 mod parameter;
 mod path_template;
 mod query;
+mod reply;
 mod request;
 mod request_body;
+mod response_contract;
 mod strict_json;
+mod template;
 
 pub use digest::{
     IdempotencyKeyParts, idempotency_key, request_fingerprint, strong_etag, throttle_key,
 };
+pub use error_contract::{DelayHeader, DelayUnit, ErrorContract, ErrorFormat};
+pub use failure::{BoxError, Failure, RefusalRole};
 pub use headers::Headers;
-pub use issue::{Issue, RequestPart};
+pub use issue::{Issue, Issues, RequestPart};
 pub use method::Method;
+pub use operation::{ApiContract, FailureReply, OperationContract, RefusalContract};
 pub use parameter::{ParameterRule, ScalarDecoding, WireDecoding};
-pub use path_template::{PathSegment, PathTemplate, is_under_base_path};
+pub use path_template::{PathSegment, PathTemplate};
+pub use reply::Reply;
 pub use request::{DecodedRequest, RequestContract, RequestHead, RequestRefusal};
 pub use request_body::{BodyContract, RawBody};
+pub use response_contract::{EmptyResponse, JsonResponse};
+pub use template::{
+    AbsentMember, Literal, MemberName, SlotPath, Template, TemplateMember, TextPart,
+};

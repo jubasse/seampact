@@ -1,6 +1,7 @@
 //! Header fields as bytes, whatever the framework.
 
 use std::fmt;
+use std::vec;
 
 /// Between the values of a repeated header read as one, as the Web `Headers` joins them.
 const VALUE_SEPARATOR: &str = ", ";
@@ -25,6 +26,20 @@ impl Headers {
         self.fields.push((name.to_ascii_lowercase(), value.into()));
     }
 
+    /// Every field in the order it was added: its lower-case name, then its value.
+    pub fn iter(&self) -> impl Iterator<Item = (&str, &[u8])> {
+        self.fields
+            .iter()
+            .map(|(name, value)| (name.as_str(), value.as_slice()))
+    }
+
+    /// The name of the first field whose value no HTTP message can carry, such as one with a line break.
+    pub(crate) fn unsendable(&self) -> Option<&str> {
+        self.iter()
+            .find(|(_, value)| !value.iter().copied().all(is_field_byte))
+            .map(|(name, _)| name)
+    }
+
     /// The values of a lower-case name joined as one text, each byte read as Latin-1.
     ///
     /// Node reads header bytes so, and the request fingerprints of the two servers have to agree.
@@ -38,6 +53,11 @@ impl Headers {
 
         (!values.is_empty()).then(|| values.join(VALUE_SEPARATOR))
     }
+}
+
+/// RFC 9110 section 5.5: a tab, a visible character or a byte above ASCII.
+fn is_field_byte(byte: u8) -> bool {
+    byte == b'\t' || (byte >= b' ' && byte != 0x7f)
 }
 
 impl<Name: AsRef<str>, FieldValue: Into<Vec<u8>>> Extend<(Name, FieldValue)> for Headers {
@@ -54,6 +74,15 @@ impl<Name: AsRef<str>, FieldValue: Into<Vec<u8>>> FromIterator<(Name, FieldValue
         headers.extend(fields);
 
         headers
+    }
+}
+
+impl IntoIterator for Headers {
+    type Item = (String, Vec<u8>);
+    type IntoIter = vec::IntoIter<Self::Item>;
+
+    fn into_iter(self) -> Self::IntoIter {
+        self.fields.into_iter()
     }
 }
 
@@ -83,6 +112,19 @@ mod tests {
         let headers = Headers::from_iter([("x-name", b"caf\xe9".as_slice())]);
 
         assert_eq!(headers.text("x-name").as_deref(), Some("caf\u{e9}"));
+    }
+
+    #[test]
+    fn a_value_with_a_control_character_is_unsendable() {
+        for value in ["a\r\nset-cookie: b", "a\nb", "a\0", "a\u{7f}"] {
+            let headers = Headers::from_iter([("etag", "fine"), ("Location", value)]);
+
+            assert_eq!(headers.unsendable(), Some("location"), "value {value:?}");
+        }
+
+        let sendable = Headers::from_iter([("location", "/caf\u{e9}\t x"), ("x-empty", "")]);
+
+        assert_eq!(sendable.unsendable(), None);
     }
 
     #[test]

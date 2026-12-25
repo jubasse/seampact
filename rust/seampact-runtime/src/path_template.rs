@@ -66,7 +66,7 @@ impl PathTemplate {
 ///
 /// An empty base path claims nothing: the other paths are the app's.
 #[must_use]
-pub fn is_under_base_path(raw_path: &str, base_paths: &[&str]) -> bool {
+pub(crate) fn is_under_base_path(raw_path: &str, base_paths: &[&str]) -> bool {
     base_paths
         .iter()
         .filter(|base_path| !base_path.is_empty())
