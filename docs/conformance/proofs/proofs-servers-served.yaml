@@ -123,6 +123,7 @@ proofs:
       - "api-platform: ci: api-platform.yml#e2e"
   - id: CHK-170
     tests:
-      - "api-platform: packages/core/cli/src/config/document-plan.test.ts#writes every document of every api a server target serves when the app has no openapi key"
-      - "api-platform: packages/core/cli/src/config/document-plan.test.ts#writes no document for an app with client targets only, or with openapi none"
-      - "api-platform: packages/core/cli/src/commands/native-docs.test.ts#nativeDocs is off by default and needs the boundary"
+      - 'api-platform: fixtures/expected/converted/cli/generate-refusals/documents-default-server/cli/01-transcript.json#openapi/tasks.public.yaml'
+      - 'api-platform: fixtures/expected/converted/cli/runtime-versions/number-version/cli-config/04-planAppDocuments.json#"documents": []'
+      - 'api-platform: fixtures/expected/cli/family-fetch-tasks/cli/01-transcript.json#src/__generated__/client/tasks/client.ts'
+      - 'api-platform: fixtures/expected/converted/cli/native-docs/off-by-default/cli/transcript.json#openapi document ''tasks.full'': written'

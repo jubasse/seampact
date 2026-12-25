@@ -11,8 +11,8 @@ proofs:
     tests:
       - 'core: fixtures/expected/reference/openapi/tasksResponses/default.yaml#format: password'
       - 'core: fixtures/expected/reference/openapi/tasks/full.yaml#format: password'
-      - 'core: packages/core/compiler/src/passes/derive/wire/cache.test.ts#sensitive responses are no-store a response carrying a sensitive field, on a read or a write without cache, is no-store at the field'
-      - 'core: packages/core/spec/src/ir/invariants.test.ts#sensitive responses an operation whose response carries a sensitive field sets noStore'
+      - 'core: fixtures/expected/converted/derive.wire/cache/a-property-holding-sensitive-items-is-a-field/halves/lifecycle/05-derive.wire.json#"noStore": true'
+      - 'core: crates/ir/tests/invariants.rs#an_operation_whose_response_carries_a_sensitive_field_sets_no_store'
   - id: CHK-050
     fixtures: [fixtures/golden/extensions]
     tests:
@@ -20,25 +20,26 @@ proofs:
   - id: CHK-056
     fixtures: [fixtures/reference]
     tests:
-      - 'core: packages/core/cli/src/commands/generate-refusals.test.ts#writes the docs of a side file and the inline ones into the document'
+      - 'core: fixtures/expected/cli/generate-documents-side-file/cli/01-transcript.json#Tasks, read from a side file.'
   - id: CHK-059
     fixtures: [fixtures/reference]
     tests:
-      - 'core: packages/core/cli/src/config/document-plan.test.ts#writes every document of every api a server target serves when the app has no openapi key'
-      - 'core: packages/core/cli/src/config/document-plan.test.ts#writes no document for an app with client targets only, or with openapi none'
-      - 'core: packages/core/cli/src/commands/check-command.test.ts#check names an edited OpenAPI document and the line it differs at'
-      - 'core: packages/core/cli/src/commands/check-command.test.ts#checks.openapi of the root governs the merged documents'
+      - 'core: fixtures/expected/converted/cli/generate-refusals/documents-default-server/cli/01-transcript.json#openapi/tasks.public.yaml'
+      - 'core: fixtures/expected/converted/cli/runtime-versions/number-version/cli-config/04-planAppDocuments.json#"documents": []'
+      - 'core: fixtures/expected/cli/family-fetch-tasks/cli/01-transcript.json#src/__generated__/client/tasks/client.ts'
+      - 'core: fixtures/expected/converted/cli/check-command/openapi-edited/cli/03-transcript.json#openapi.document.edited'
+      - 'core: fixtures/expected/cli/generate-root-checks-warning/cli/02-transcript.json#warning: check.openapi.drift'
       - 'core: crates/openapi/src/drift.rs#a_one_byte_change_names_its_line_with_both_texts'
   - id: CHK-077
     fixtures: [packages/core/spec/schemas/ir/examples/unknown-kind-and-feature.ir.json]
     tests:
-      - 'core: packages/core/spec/src/ir/support.test.ts#checkIrSupport checkIrSupport names the mismatch'
-      - 'core: packages/core/spec/src/ir/support.test.ts#checkIrSupport an unsupported irVersion is named alone, whatever shape the rest has'
+      - 'core: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
+      - 'core: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
   - id: CHK-095
     fixtures: [fixtures/passes/access-rights/crud-rights]
     tests:
-      - 'core: packages/core/compiler/src/passes/access/rights/packs.test.ts#pack-derived rights rights and requirements of the CRUD rights pack, each with its derivation, before the written ones'
-      - 'core: packages/core/compiler/src/passes/access/rights/packs.test.ts#pack-derived rights the same contract without the CRUD rights pack derives no right and no requirement'
+      - 'core: fixtures/expected/passes/access-rights/crud-rights/ir/tasks.json#pack:crud-rights'
+      - 'core: fixtures/expected/converted/access.rights/packs/the-same-contract-without-the-crud-rights-pack/halves/tasks/04-access.rights.json#"rights"'
   - id: CHK-101
     fixtures: [fixtures/bundle-channels]
     tests:
@@ -49,14 +50,14 @@ proofs:
   - id: CHK-107
     fixtures: [fixtures/golden/pack-hal, fixtures/golden/pack-laravel, fixtures/golden/pack-spring]
     tests:
-      - 'core: packages/core/compiler/src/finalize/published-packs.test.ts#the reference contract with a published format pack compiles with pack-hal and records it in each IR'
-      - 'core: packages/core/compiler/src/finalize/published-packs.test.ts#the reference contract with a published format pack compiles with pack-laravel and records it in each IR'
-      - 'core: packages/core/compiler/src/finalize/published-packs.test.ts#the reference contract with a published format pack compiles with pack-spring and records it in each IR'
+      - 'core: fixtures/expected/golden/pack-hal/contract/ir/tasks.json#pack:@seampact/pack-hal'
+      - 'core: fixtures/expected/golden/pack-laravel/contract/ir/tasks.json#pack:@seampact/pack-laravel'
+      - 'core: fixtures/expected/golden/pack-spring/contract/ir/tasks.json#pack:@seampact/pack-spring'
   - id: CHK-112
     fixtures: [fixtures/golden/every-default]
     tests:
-      - 'core: scripts/golden/golden-cases.test.ts#every-default golden case every default is overridable'
-      - 'core: scripts/golden/golden-cases.test.ts#every-default golden case uses no opt-in'
+      - 'core: fixtures/expected/golden/every-default/contract/ir/ledger.json#"house"'
+      - 'core: fixtures/expected/golden/every-default/contract/ir/ledger.json#"packs": []'
   - id: CHK-113
     fixtures: [fixtures/reference]
     tests:
@@ -67,9 +68,10 @@ proofs:
   - id: CHK-114
     fixtures: [fixtures/reference]
     tests:
-      - 'core: packages/core/cli/src/config/artefact-switches.test.ts#switches nativeDocs on and an artefact nothing needs off'
-      - 'core: packages/core/cli/src/config/artefact-switches.test.ts#refuses a switch the target does not declare, naming the declared artefacts'
-      - 'core: packages/core/cli/src/commands/generate-refusals.test.ts#writes the documents an OpenAPI-only app lists, with no target package installed'
+      - 'core: fixtures/expected/converted/cli/native-docs/document-full/cli-config/03-selectArtefacts.json#"nativeDocs"'
+      - 'core: fixtures/expected/converted/cli/artefact-switches/client-switches/cli-config/04-selectArtefacts.json#"queries"'
+      - 'core: fixtures/expected/converted/cli/artefact-switches/unknown-switch/cli/transcript.json#config.artefacts.unknown'
+      - 'core: fixtures/expected/cli/generate-documents-app/cli/01-transcript.json#openapi document ''tasks.full'': written'
   - id: CHK-115
     fixtures: [packages/core/spec/compatibility/matrix.json]
     tests:
@@ -117,12 +119,12 @@ proofs:
   - id: CHK-170
     fixtures: [fixtures/reference]
     tests:
-      - 'core: packages/core/cli/src/config/document-plan.test.ts#writes every document of every api a server target serves when the app has no openapi key'
-      - 'core: packages/core/cli/src/config/document-plan.test.ts#writes no document for an app with client targets only, or with openapi none'
-      - 'core: packages/core/cli/src/commands/generate-refusals.test.ts#writes each document of the api a server target serves by default, and none for a client target'
-      - 'core: packages/core/cli/src/commands/native-docs.test.ts#nativeDocs is off by default and needs the boundary'
-      - 'core: packages/core/cli/src/commands/native-docs.test.ts#frameworkDocs off is refused with each target''s fix'
-      - 'core: packages/core/cli/src/commands/native-docs.test.ts#frameworkDocs is refused on a target that is no server'
+      - 'core: fixtures/expected/converted/cli/generate-refusals/documents-default-server/cli/01-transcript.json#openapi/tasks.public.yaml'
+      - 'core: fixtures/expected/converted/cli/runtime-versions/number-version/cli-config/04-planAppDocuments.json#"documents": []'
+      - 'core: fixtures/expected/cli/family-fetch-tasks/cli/01-transcript.json#src/__generated__/client/tasks/client.ts'
+      - 'core: fixtures/expected/converted/cli/native-docs/off-by-default/cli/transcript.json#openapi document ''tasks.full'': written'
+      - 'core: fixtures/expected/converted/cli/native-docs/framework-docs-off/cli/transcript.json#config.frameworkDocs.unsupported'
+      - 'core: fixtures/expected/converted/cli/native-docs/framework-docs-not-server/cli/transcript.json#config.key.unsupported'
   - id: CHK-171
     fixtures: [fixtures/reference]
     tests:
@@ -132,7 +134,7 @@ proofs:
       - 'core: crates/openapi/src/prefix_document.rs#operation_ids_and_the_schemes_of_security_requirements_take_the_prefix'
       - 'core: crates/openapi/src/merged_document.rs#two_apis_answering_one_method_and_path_clash_even_when_identical'
       - 'core: packages/core/cli/src/config/document-plan.test.ts#takes a merged document''s contributions from server entries and OpenAPI-only apps, none from client apps'
-      - 'core: packages/core/cli/src/commands/check-command.test.ts#generate and check on a root config run each app, then write and check the merged documents'
+      - 'core: fixtures/expected/cli/generate-root-merged/cli/01-transcript.json#openapi document ''all'': written'
   - id: CHK-175
     fixtures: [fixtures/golden]
     tests:

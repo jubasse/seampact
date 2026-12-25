@@ -4,4 +4,4 @@ proofs:
   - id: CHK-170
     tests:
       - 'nestjs: packages/targets/codegen-nestjs/src/framework-docs.test.ts#frameworkDocs off is refused with the fix that removes the SwaggerModule.setup call'
-      - 'nestjs: packages/targets/codegen-nestjs/src/native-docs.test.ts#nativeDocs off generates nothing for the framework document'
+      - 'nestjs: fixtures/expected/cli/family-nestjs-tasks/cli/01-transcript.json#src/__generated__/server/tasks/nestjs.ts'

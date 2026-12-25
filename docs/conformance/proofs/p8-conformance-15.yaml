@@ -64,7 +64,7 @@ proofs:
     tests:
       - 'fetch: packages/targets/codegen-fetch/src/reference-client.test.ts#a request whose enum member is outside the enum fails to type-check'
       - 'fetch: crates/test-client/cases/item-read.json#item-read'
-      - 'zod: packages/targets/codegen-zod/src/generated-validators.test.ts#a state outside the enum is refused in a request and read back in a response'
+      - 'zod: fixtures/expected/cli/family-zod-tasks/cli/01-transcript.json#state: z.string()'
       - 'axios: crates/test-client/cases/item-read.json#item-read'
   - id: CHK-048
     fixtures: [fixtures/golden/extensions]
@@ -97,13 +97,13 @@ proofs:
   - id: CHK-111
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'fetch: packages/targets/codegen-fetch/src/reference-client.test.ts#every operation answers as declared exactly the error codes its IR derives'
-      - 'axios: packages/targets/codegen-axios/src/reference-client-over-axios.test.ts#every error the IR derives for an operation is a declared result over axios, and its 404 is declared once'
+      - 'fetch: fixtures/expected/cli/family-fetch-tasks/cli/01-transcript.json#src/__generated__/client/tasks/client.ts'
+      - 'axios: fixtures/expected/cli/family-axios-tasks/cli/01-transcript.json#src/__generated__/client/tasks/client.ts'
   - id: CHK-116
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'fetch: packages/targets/codegen-fetch/src/reference-client.test.ts#a 404 is declared once per operation, and a nested list answers its scope''s code only'
-      - 'axios: packages/targets/codegen-axios/src/reference-client-over-axios.test.ts#every error the IR derives for an operation is a declared result over axios, and its 404 is declared once'
+      - 'fetch: fixtures/expected/cli/family-fetch-tasks/cli/01-transcript.json#src/__generated__/client/tasks/client.ts'
+      - 'axios: fixtures/expected/cli/family-axios-tasks/cli/01-transcript.json#src/__generated__/client/tasks/client.ts'
   - id: CHK-124
     fixtures: [fixtures/golden/reference]
     tests:
@@ -161,11 +161,11 @@ proofs:
   - id: CHK-118
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'core: packages/core/compiler/src/passes/tree/schemas/derived.test.ts#a derived object compiles to the object its kept properties write out'
-      - 'core: packages/core/compiler/src/passes/tree/schemas/derived.test.ts#omit keeps the source order, required replaces, an overlay replaces what it sets'
-      - 'core: packages/core/compiler/src/passes/tree/schemas/derived.test.ts#a field the source lacks, a bad overlay or source is refused at its pointer'
-      - 'zod: packages/targets/codegen-zod/src/generated-validators.test.ts#a picked schema has the picked members and none of the source''s others'
-      - 'zod: packages/targets/codegen-zod/src/generated-validators.test.ts#a picked schema keeps the refinements and the strictness of the source'
+      - 'core: fixtures/expected/converted/tree.schemas/derived/undefined/halves/t/01-tree.schemas.json#"Picked"'
+      - 'core: fixtures/expected/converted/tree.schemas/derived/undefined/halves/t/01-tree.schemas.json#"Omitted"'
+      - 'core: fixtures/expected/converted/tree.schemas/derived/a-field-the-source-lacks-a-bad-overlay-or/diagnostics.json#seampact/tree/derived-field'
+      - 'core: fixtures/expected/converted/tree.schemas/derived/an-overlay-of-a-property-the-object-does-not/diagnostics.json#seampact/tree/derived-overlay'
+      - 'zod: fixtures/expected/cli/family-zod-tasks/cli/01-transcript.json#export const CreateTaskSchema = z.strictObject'
   - id: CHK-134
     fixtures: [fixtures/golden/agreement]
     refusals:
