@@ -4,19 +4,19 @@ proofs:
   - id: CHK-010
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'core: packages/core/openapi/src/mapping.test.ts#public and full documents leaves internal routes and the components only they use out of the public document'
-      - 'core: packages/core/openapi/src/mapping.test.ts#public and full documents keeps internal routes in the full document, marked'
+      - 'core: fixtures/expected/reference/openapi/tasks/public.yaml#operationId'
+      - 'core: fixtures/expected/reference/openapi/tasks/full.yaml#x-seampact-internal'
   - id: CHK-026
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'core: packages/core/openapi/src/mapping.test.ts#sensitive fields are password writes a sensitive property and a body proof as format password'
+      - 'core: fixtures/expected/reference/openapi/tasksResponses/default.yaml#format: password'
+      - 'core: fixtures/expected/reference/openapi/tasks/full.yaml#format: password'
       - 'core: packages/core/compiler/src/passes/derive/wire/cache.test.ts#sensitive responses are no-store a response carrying a sensitive field, on a read or a write without cache, is no-store at the field'
       - 'core: packages/core/spec/src/ir/invariants.test.ts#sensitive responses an operation whose response carries a sensitive field sets noStore'
   - id: CHK-050
     fixtures: [fixtures/golden/extensions]
     tests:
-      - 'core: packages/core/openapi/src/mapping.test.ts#consumer extensions under their prefix writes each key at the place it is declared'
-      - 'core: packages/core/openapi/src/mapping.test.ts#consumer extensions under their prefix reaches about twenty keys over every place'
+      - 'core: fixtures/expected/golden/extensions/contract/openapi/studio/default.yaml#x-acme-'
   - id: CHK-056
     fixtures: [fixtures/reference]
     tests:
@@ -28,7 +28,7 @@ proofs:
       - 'core: packages/core/cli/src/config/document-plan.test.ts#writes no document for an app with client targets only, or with openapi none'
       - 'core: packages/core/cli/src/commands/check-command.test.ts#check names an edited OpenAPI document and the line it differs at'
       - 'core: packages/core/cli/src/commands/check-command.test.ts#checks.openapi of the root governs the merged documents'
-      - 'core: packages/core/openapi/src/drift.test.ts#drift names the first differing line names the line of a one-byte change, with both texts'
+      - 'core: crates/openapi/src/drift.rs#a_one_byte_change_names_its_line_with_both_texts'
   - id: CHK-071
     fixtures: [fixtures/reference]
     tests:
@@ -65,9 +65,10 @@ proofs:
   - id: CHK-113
     fixtures: [fixtures/reference]
     tests:
-      - 'core: packages/core/cli/src/config/read-root-config.test.ts#reads the apps, the shared sources and the merged documents, defaulting a document''s apps to every app'
-      - 'core: packages/core/cli/src/config/read-root-config.test.ts#refuses the keys of one app in a root config, naming the app config as their place'
-      - 'core: packages/core/cli/src/config/read-root-config.test.ts#reads every app of a workspace with the root folded in, and reports every app''s problems'
+      - 'core: crates/cli-config/tests/read_root_config.rs#the_apps_sources_and_merged_documents_are_read'
+      - 'core: crates/cli-config/tests/read_root_config.rs#the_keys_of_one_app_are_refused_with_their_positions'
+      - 'core: crates/cli-config/tests/read_workspace_and_run_config.rs#every_app_of_a_workspace_is_read_with_the_root_folded_in'
+      - 'core: crates/cli-config/tests/read_workspace_and_run_config.rs#the_problems_of_every_app_are_reported_together_under_the_roots_directory'
   - id: CHK-114
     fixtures: [fixtures/reference]
     tests:
@@ -77,42 +78,47 @@ proofs:
   - id: CHK-115
     fixtures: [packages/core/spec/compatibility/matrix.json]
     tests:
-      - 'core: packages/core/cli/src/config/compatibility-check.test.ts#refuses an incompatible major naming the reason and the tested majors, allowUntested or not (CHK-115)'
+      - 'core: crates/cli-config/tests/compatibility_check.rs#an_incompatible_major_is_refused_with_or_without_allow_untested'
   - id: CHK-120
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'core: packages/core/openapi/src/mapping.test.ts#reference document states every mapped member writes access with its reason, and the cookie write with its CSRF header as one requirement'
-      - 'core: packages/core/openapi/src/mapping.test.ts#reference document states every mapped member writes the signature scheme with its verification'
-      - 'core: packages/core/openapi/src/mapping.test.ts#reference document states every mapped member writes requirements, scopes and field rights'
-      - 'core: packages/core/openapi/src/mapping.test.ts#reference document states every mapped member writes paging with its sort-key rights'
-      - 'core: packages/core/openapi/src/mapping.test.ts#reference document states every mapped member writes concurrency, idempotency and relays'
-      - 'core: packages/core/openapi/src/mapping.test.ts#reference document states every mapped member writes each code of an error response with its derivation or origin'
+      - 'core: fixtures/expected/reference/openapi/tasks/full.yaml#x-seampact-access'
+      - 'core: fixtures/expected/reference/openapi/tasks/full.yaml#csrfToken'
+      - 'core: fixtures/expected/reference/openapi/tasks/full.yaml#x-seampact-signature'
+      - 'core: fixtures/expected/reference/openapi/tasks/full.yaml#x-seampact-requires'
+      - 'core: fixtures/expected/reference/openapi/tasks/full.yaml#x-seampact-scopes'
+      - 'core: fixtures/expected/reference/openapi/tasks/full.yaml#x-seampact-restricted-to'
+      - 'core: fixtures/expected/reference/openapi/tasks/full.yaml#x-seampact-paging'
+      - 'core: fixtures/expected/reference/openapi/tasks/full.yaml#x-seampact-concurrency'
+      - 'core: fixtures/expected/reference/openapi/tasks/full.yaml#x-seampact-idempotency'
+      - 'core: fixtures/expected/reference/openapi/tasksService/default.yaml#x-seampact-relays'
+      - 'core: fixtures/expected/reference/openapi/tasks/full.yaml#derivedFrom'
       - 'core: packages/core/openapi/src/golden-documents.test.ts#golden documents extension values match their schemas'
       - 'core: packages/core/openapi/src/golden-documents.test.ts#golden documents every extension schema is exercised'
   - id: CHK-136
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'core: packages/core/openapi/src/emitter-options.test.ts#emitter options change only what they name gives the committed documents with the defaults, written or left out'
-      - 'core: packages/core/openapi/src/emitter-options.test.ts#emitter options change only what they name keeps every x-seampact extension, none, or those listed'
-      - 'core: packages/core/openapi/src/emitter-options.test.ts#emitter options change only what they name replaces each reason by true, or drops an optional one, under reasons: omit'
-      - 'core: packages/core/openapi/src/emitter-options.test.ts#emitter options change only what they name writes servers and nothing else'
-      - 'core: packages/core/openapi/src/emitter-options.test.ts#emitter options change only what they name points request bodies at strict input components under inputSchemas: strict'
+      - 'core: fixtures/expected/converted/openapi/emitter-options/gives-the-committed-documents-with-the-defaults-wr/openapi/agreement/default.yaml#x-seampact-'
+      - 'core: fixtures/expected/converted/openapi/emitter-options/keeps-every-x-seampact-extension-none-or-those-lis/openapi/agreement/default.yaml#openapi:'
+      - 'core: fixtures/expected/converted/openapi/emitter-options/keeps-every-x-seampact-extension-none-or-those-lis-2/openapi/agreement/default.yaml#x-seampact-'
+      - 'core: fixtures/expected/converted/openapi/emitter-options/replaces-each-reason-by-true-or-drops-an-optional/openapi/agreement/default.yaml#public: true'
+      - 'core: fixtures/expected/converted/openapi/emitter-options/writes-servers-and-nothing-else/openapi/agreement/default.yaml#servers:'
+      - 'core: fixtures/expected/converted/openapi/emitter-options/points-request-bodies-at-strict-input-components-u/openapi/agreement/default.yaml#additionalProperties: false'
   - id: CHK-137
     fixtures: [fixtures/reference]
     tests:
-      - 'core: packages/core/lint/src/engine.test.ts#severity lint.rules sets the severity'
-      - 'core: packages/core/lint/src/engine.test.ts#severity a disabled rule is not run'
-      - 'core: packages/core/lint/src/engine.test.ts#allows a subtree allow reaches a place below it'
+      - 'core: crates/lint/src/resolve.rs#a_rule_reports_at_its_default_severity_unless_the_contract_sets_it'
+      - 'core: crates/cli/tests/command_lines.rs#lint_says_nothing_about_a_rule_the_contract_disables'
+      - 'core: crates/lint/src/resolve.rs#an_allow_covers_its_own_place_and_a_subtree_allow_the_places_below'
       - 'core: packages/core/lint/src/engine.test.ts#allows an allow on a catalogue entry silences the finding on it (CHK-137)'
       - 'core: packages/core/lint/src/core-rules.e2e.test.ts#the core rules over the slice workspace an allow with a reason, a disabled rule and a pack''s severity leave one error'
       - 'core: packages/core/lint/src/core-table.test.ts#the core rules are the grammar''s table, less the reserved ids'
   - id: CHK-141
     fixtures: [packages/core/spec/compatibility/matrix.json]
     tests:
-      - 'core: packages/core/cli/src/config/compatibility-check.test.ts#warns on an untested major, naming the tested ones (CHK-141)'
-      - 'core: packages/core/cli/src/config/compatibility-check.test.ts#refuses an untested major under checks.matrix: error'
-      - 'core: packages/core/cli/src/config/compatibility-check.test.ts#accepts an untested major allowUntested names, under either level'
-      - 'core: packages/core/cli/src/config/compatibility-check.test.ts#refuses an incompatible major naming the reason and the tested majors, allowUntested or not (CHK-115)'
+      - 'core: crates/cli-config/tests/compatibility_check.rs#an_untested_major_warns_naming_the_tested_ones_or_none'
+      - 'core: crates/cli-config/tests/compatibility_check.rs#an_untested_major_is_refused_under_the_error_level'
+      - 'core: crates/cli-config/tests/compatibility_check.rs#an_incompatible_major_is_refused_with_or_without_allow_untested'
   - id: CHK-170
     fixtures: [fixtures/reference]
     tests:
@@ -125,10 +131,11 @@ proofs:
   - id: CHK-171
     fixtures: [fixtures/reference]
     tests:
-      - 'core: packages/core/openapi/src/merge/merge-documents.test.ts#merged document writes an element two inputs give identically once'
-      - 'core: packages/core/openapi/src/merge/merge-documents.test.ts#merged document refuses two different elements under one name, naming both apis and the prefix fix'
-      - 'core: packages/core/openapi/src/merge/merge-documents.test.ts#merged document applies a prefix to operation ids, component keys and every reference to them'
-      - 'core: packages/core/openapi/src/merge/merge-documents.test.ts#merged document always refuses two apis answering the same method and path'
+      - 'core: crates/openapi/src/merged_document.rs#an_element_two_apis_write_identically_is_kept_once'
+      - 'core: crates/openapi/src/merged_document.rs#two_different_elements_under_one_name_are_a_name_clash_naming_both_apis'
+      - 'core: crates/openapi/src/prefix_document.rs#references_and_keys_are_renamed_and_a_data_string_naming_a_component_stays'
+      - 'core: crates/openapi/src/prefix_document.rs#operation_ids_and_the_schemes_of_security_requirements_take_the_prefix'
+      - 'core: crates/openapi/src/merged_document.rs#two_apis_answering_one_method_and_path_clash_even_when_identical'
       - 'core: packages/core/cli/src/config/document-plan.test.ts#takes a merged document''s contributions from server entries and OpenAPI-only apps, none from client apps'
       - 'core: packages/core/cli/src/commands/check-command.test.ts#generate and check on a root config run each app, then write and check the merged documents'
   - id: CHK-175
@@ -136,35 +143,36 @@ proofs:
     tests:
       - 'core: packages/core/diff/src/table/member-rows.test.ts#the member table every IR member has a row'
       - 'core: packages/core/diff/src/table/member-rows.test.ts#the member table every row names an IR member'
-      - 'core: packages/core/diff/src/table/classification.test.ts#the classification table classifies operation.removed removed at none'
-      - 'core: packages/core/diff/src/diff-contracts.test.ts#positions a schema used in input and output gets both classifications'
-      - 'core: packages/core/diff/src/diff-contracts.test.ts#the gate additive-only fails a removed response field naming clients and the operation'
+      - 'core: fixtures/expected/converted/diff/classification/classifies-operation-removed-removed-at-none/diff/report.txt#operation.removed'
+      - 'core: fixtures/expected/converted/diff/classification/classifies-enum-value-added-at-output-when-output/diff/report.txt#enum.value added'
+      - 'core: fixtures/expected/converted/diff/response-rows/classifies-responseheader-removed-required-at-outp/diff/report.txt#diff.policy.breaking'
   - id: CHK-177
     fixtures: [fixtures/golden]
     tests:
-      - 'core: packages/core/diff/src/diff-contracts.test.ts#the gate additive-only fails a removed response field naming clients and the operation'
+      - 'core: fixtures/expected/converted/diff/response-rows/classifies-responseheader-removed-required-at-outp/diff/report.txt#diff.policy.breaking'
   - id: CHK-178
     fixtures: [fixtures/golden]
     tests:
-      - 'core: packages/core/diff/src/diff-contracts.test.ts#the gate none reports and passes'
+      - 'core: fixtures/expected/diff/route-removed/diff/report.txt#breaking clients'
   - id: CHK-179
     fixtures: [fixtures/golden]
     tests:
-      - 'core: packages/core/diff/src/diff-contracts.test.ts#the gate stable is refused on a removed operation'
-      - 'core: packages/core/diff/src/diff-contracts.test.ts#the gate lowering a stable operation to escape the refusal fails too'
+      - 'core: crates/diff/src/gate.rs#a_stable_operation_adds_a_maturity_failure_after_the_policy_failure'
+      - 'core: fixtures/expected/converted/diff/classification/classifies-maturity-lowered-at-none/diff/report.txt#diff.maturity.stable'
   - id: CHK-180
     fixtures: [fixtures/golden]
     tests:
-      - 'core: packages/core/diff/src/diff-contracts.test.ts#the gate provisional additive-only passes an additive diff and fails a breaking one'
+      - 'core: fixtures/expected/converted/diff/classification/classifies-property-added-optional-at-input/diff/report.txt#gate passed'
+      - 'core: fixtures/expected/converted/diff/classification/classifies-property-removed-required-at-input/diff/report.txt#gate failed'
   - id: CHK-181
     fixtures: [fixtures/golden]
     tests:
-      - 'core: packages/core/diff/src/diff-contracts.test.ts#whole-diff refusals refuses two irVersion values naming both'
+      - 'core: fixtures/expected/converted/diff/diff-contracts/refuses-two-irversion-values-naming-both/diff/report.txt#diff.irVersion.differs'
   - id: CHK-182
     fixtures: [fixtures/golden]
     tests:
-      - 'core: packages/core/diff/src/diff-contracts.test.ts#positions reordering properties is info on the wire'
+      - 'core: fixtures/expected/converted/diff/classification/classifies-order-properties-at-input/diff/report.txt#order properties'
   - id: CHK-183
     fixtures: [fixtures/golden]
     tests:
-      - 'core: packages/core/diff/src/diff-contracts.test.ts#positions a pack upgrade carries its pack as cause'
+      - 'core: crates/diff/src/change_sink.rs#a_pack_layer_is_a_cause_only_when_the_pack_changed'
