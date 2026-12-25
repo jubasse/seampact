@@ -3,6 +3,9 @@
 use serde::de::IgnoredAny;
 use serde_json::{Number, Value};
 
+/// 2^63: no double at or past it, on either side of zero, is an `i64`, except -2^63 itself.
+const I64_BOUND: f64 = 9_223_372_036_854_775_808.0;
+
 /// The value of a JSON number text; none when the text is not one, or is past every double.
 pub(crate) fn parse(text: &str) -> Option<Value> {
     if !is_json_number(text) {
@@ -24,16 +27,18 @@ pub(crate) fn parse(text: &str) -> Option<Value> {
 ///
 /// `1.0` and `1e2` are integers in JSON Schema, and serde refuses a double for an `i64` member.
 pub(crate) fn from_double(double: f64) -> Option<Value> {
-    let integer = if double.fract() == 0.0 {
-        // `{:.0}` writes every digit, where `{}` rounds past 2^53.
-        format!("{double:.0}").parse::<i64>().ok()
-    } else {
-        None
-    };
+    let integer = integer_digits(double).and_then(|digits| digits.parse::<i64>().ok());
 
     integer
         .map(Value::from)
         .or_else(|| Number::from_f64(double).map(Value::Number))
+}
+
+/// Every digit of a whole double, where `{}` rounds past 2^53; none for one no `i64` can hold.
+///
+/// The bound is on the work too: a request may hold a great many doubles of three hundred digits.
+fn integer_digits(double: f64) -> Option<String> {
+    (double.fract() == 0.0 && double.abs() <= I64_BOUND).then(|| format!("{double:.0}"))
 }
 
 fn is_json_number(text: &str) -> bool {
@@ -47,6 +52,7 @@ fn is_json_number(text: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::strict_json;
     use serde_json::json;
 
     #[test]
@@ -70,6 +76,32 @@ mod tests {
 
         for (text, expected) in cases {
             assert_eq!(parse(text), Some(expected), "number {text}");
+        }
+    }
+
+    /// Before authentication, 1.5 KB of gzip holds this body: 301 digits written for each number took seconds.
+    #[test]
+    fn a_body_at_its_limit_writes_few_digits_whatever_its_numbers() {
+        const BODY_LIMIT_BYTES: usize = 1024 * 1024;
+        const MOST_DIGITS_PER_BYTE: usize = 5;
+
+        for text in ["1e9", "1e18", "-9e18", "1e19", "1e300", "1.7e308"] {
+            let count = BODY_LIMIT_BYTES / (text.len() + 1) - 1;
+            let body = format!("[{}{text}]", format!("{text},").repeat(count - 1));
+            let value = strict_json::parse(body.as_bytes()).unwrap();
+            let numbers = value.as_array().unwrap();
+            let digit_count: usize = numbers
+                .iter()
+                .filter_map(|number| integer_digits(number.as_f64()?))
+                .map(|digits| digits.len())
+                .sum();
+
+            assert_eq!(numbers.len(), count, "numbers {text}");
+            assert!(
+                digit_count <= MOST_DIGITS_PER_BYTE * body.len(),
+                "{digit_count} digits for {} bytes of {text}",
+                body.len()
+            );
         }
     }
 

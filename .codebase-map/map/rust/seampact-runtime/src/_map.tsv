@@ -162,7 +162,9 @@ sym	rust/seampact-runtime/src/issue.rs	RequestPart	enum	pub		The part of a reque
 sym	rust/seampact-runtime/src/issue.rs	RequestPart.as_str	method	pub		The part as an issue names it.
 sym	rust/seampact-runtime/src/issue.rs	pointer_token	function	pub(crate)		A name as one step of a JSON Pointer.
 file	rust/seampact-runtime/src/json_number.rs	Numbers as the decoded request holds them: an integer whenever the value is one.
+sym	rust/seampact-runtime/src/json_number.rs	I64_BOUND	constant	private		2^63: no double at or past it, on either side of zero, is an `i64`, except -2^63 itself.
 sym	rust/seampact-runtime/src/json_number.rs	from_double	function	pub(crate)	2	The value of a double; none when it is infinite or not a number.
+sym	rust/seampact-runtime/src/json_number.rs	integer_digits	function	private	2	Every digit of a whole double, where `{}` rounds past 2^53; none for one no `i64` can hold.
 sym	rust/seampact-runtime/src/json_number.rs	is_json_number	function	private	2	
 sym	rust/seampact-runtime/src/json_number.rs	parse	function	pub(crate)		The value of a JSON number text; none when the text is not one, or is past every double.
 file	rust/seampact-runtime/src/lib.rs	The framework-neutral steps the seampact Rust server targets run around an app's handlers.
