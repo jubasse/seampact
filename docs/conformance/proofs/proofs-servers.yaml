@@ -6,12 +6,12 @@ proofs:
   - id: CHK-004
     refusals:
       - 'nextjs: packages/targets/codegen-nextjs/src/forms-refused.test.ts#a principal with variants is refused by name'
-      - 'nextjs: packages/targets/codegen-nextjs/src/forms-refused.test.ts#optional authentication is refused by name'
+      - 'nextjs: fixtures/expected/cli/family-nextjs-tasks-optional-auth/cli/01-transcript.json#access.optional.unsupported'
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testTheAccessFormsOneZeroLeavesOutAreRefusedByName'
   - id: CHK-006
     refusals:
       - 'nextjs: packages/targets/codegen-nextjs/src/forms-refused.test.ts#a principal with variants is refused by name'
-      - 'nextjs: packages/targets/codegen-nextjs/src/forms-refused.test.ts#optional authentication is refused by name'
+      - 'nextjs: fixtures/expected/cli/family-nextjs-tasks-optional-auth/cli/01-transcript.json#access.optional.unsupported'
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testTheAccessFormsOneZeroLeavesOutAreRefusedByName'
   - id: CHK-013
     refusals:
@@ -19,30 +19,30 @@ proofs:
       - 'api-platform: php/codegen/tests/HandlerFormsTest.php#testAnIdentityHeaderWrittenOnAResponseIsRefusedByNameAtItsDeclaration'
   - id: CHK-019
     refusals:
-      - 'nextjs: packages/targets/codegen-nextjs/src/forms-refused.test.ts#a principal requirement is refused by name'
+      - 'nextjs: fixtures/expected/cli/family-nextjs-golden-extensions/cli/01-transcript.json#principalRequires.unsupported'
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testTheAccessFormsOneZeroLeavesOutAreRefusedByName'
   - id: CHK-020
     refusals:
-      - 'nextjs: packages/targets/codegen-nextjs/src/forms-refused.test.ts#a principal binding is refused by name'
+      - 'nextjs: fixtures/expected/cli/family-nextjs-golden-extensions/cli/01-transcript.json#bindings.unsupported'
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testTheAccessFormsOneZeroLeavesOutAreRefusedByName'
   - id: CHK-022
     refusals:
-      - 'nextjs: packages/targets/codegen-ts/src/generated-types.test.ts#a response header the route writes itself is refused by name'
+      - 'nextjs: crates/gen-ts/tests/generated_types.rs#a_response_header_the_route_writes_itself_is_refused_by_name'
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testAResponseHeaderTheRouteWritesIsRefusedByName'
   - id: CHK-024
     refusals:
-      - 'nextjs: packages/targets/codegen-ts/src/response-forms-refused.test.ts#a tagged union is refused by name'
+      - 'nextjs: fixtures/expected/cli/family-nextjs-golden-extensions/cli/01-transcript.json#schema.union.unsupported'
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testAUnionIsRefusedByName'
   - id: CHK-027
     refusals:
-      - 'nextjs: packages/targets/codegen-nextjs/src/forms-refused.test.ts#a degradable operation is refused by name'
+      - 'nextjs: fixtures/expected/cli/family-nextjs-golden-extensions/cli/01-transcript.json#degradable.unsupported'
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testADegradableOperationIsRefusedByName'
   - id: CHK-032
     refusals:
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testTheCompletePageFactOfAChangesFeedIsRefusedByName'
   - id: CHK-033
     refusals:
-      - 'nextjs: packages/targets/codegen-nextjs/src/forms-refused.test.ts#a sort key restricted by a right is refused by name'
+      - 'nextjs: fixtures/expected/cli/family-nextjs-golden-bodies/cli/01-transcript.json#paging.sortKey.restricted.unsupported'
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testASortKeyRestrictedByARightIsRefusedByName'
   - id: CHK-094
     refusals:
@@ -50,17 +50,17 @@ proofs:
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testTheAccessFormsOneZeroLeavesOutAreRefusedByName'
   - id: CHK-128
     refusals:
-      - 'nextjs: packages/targets/codegen-nextjs/src/forms-refused.test.ts#a split sort style is refused by name'
+      - 'nextjs: fixtures/expected/cli/family-nextjs-tasks-split-sort/cli/01-transcript.json#paging.sort.style.unsupported'
   - id: CHK-129
     refusals:
       - 'nextjs: packages/targets/codegen-nextjs/src/forms-refused.test.ts#the HAL pack''s pages is refused by name'
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testAPageBodyWritingSlotsThePageReplyDoesNotFillIsRefusedByName'
   - id: CHK-130
     refusals:
-      - 'nextjs: packages/targets/codegen-nextjs/src/forms-refused.test.ts#absolute URLs is refused by name'
+      - 'nextjs: fixtures/expected/cli/family-nextjs-tasks-absolute-urls/cli/01-transcript.json#wire.urls.absolute.unsupported'
   - id: CHK-131
     refusals:
-      - 'nextjs: packages/targets/codegen-nextjs/src/forms-refused.test.ts#a signature verified by the application is refused by name'
+      - 'nextjs: crates/family-node-server/src/route_table/tests.rs#a_signature_the_runtime_cannot_verify_is_refused_and_written_null'
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testASignatureVerifiedByTheApplicationIsRefusedByName'
   - id: CHK-132
     refusals:
@@ -70,26 +70,26 @@ proofs:
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testTheAccessFormsOneZeroLeavesOutAreRefusedByName'
   - id: CHK-133
     refusals:
-      - 'nextjs: packages/targets/codegen-nextjs/src/forms-refused.test.ts#optional authentication is refused by name'
+      - 'nextjs: fixtures/expected/cli/family-nextjs-tasks-optional-auth/cli/01-transcript.json#access.optional.unsupported'
   - id: CHK-150
     refusals:
-      - 'nextjs: packages/targets/codegen-nextjs/src/forms-refused.test.ts#a form body is refused by name'
+      - 'nextjs: fixtures/expected/cli/family-nextjs-golden-bodies/cli/01-transcript.json#input.media.unsupported'
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testAFormBodyIsRefusedByName'
   - id: CHK-151
     refusals:
-      - 'nextjs: packages/targets/codegen-nextjs/src/forms-refused.test.ts#a multipart body is refused by name'
+      - 'nextjs: fixtures/expected/cli/family-nextjs-golden-bodies/cli/01-transcript.json#input.media.unsupported'
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testAMultipartBodyIsRefusedByName'
   - id: CHK-152
     refusals:
-      - 'nextjs: packages/targets/codegen-nextjs/src/forms-refused.test.ts#a file download is refused by name'
+      - 'nextjs: crates/family-node-server/src/route_entry/tests.rs#serves_five_response_shapes_and_refuses_the_others_by_name'
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testAFileDownloadIsRefusedByName'
   - id: CHK-153
     refusals:
-      - 'nextjs: packages/targets/codegen-nextjs/src/forms-refused.test.ts#a redirect response is refused by name'
+      - 'nextjs: fixtures/expected/cli/family-nextjs-golden-bodies/cli/01-transcript.json#response.shape.unsupported'
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testARedirectResponseIsRefusedByName'
   - id: CHK-160
     refusals:
-      - 'nextjs: packages/targets/codegen-nextjs/src/forms-refused.test.ts#a query list in brackets form is refused by name'
+      - 'nextjs: crates/family-node-server/src/param_rules/tests.rs#refuses_a_list_sent_as_brackets_and_a_style_other_than_form'
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testAQueryListInBracketsFormIsRefusedByName'
   - id: CHK-163
     refusals:
@@ -101,8 +101,8 @@ proofs:
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testAnInputFieldRightBelowTheTopLevelIsRefusedByName'
   - id: CHK-188
     refusals:
-      - 'nextjs: packages/targets/codegen-nextjs/src/forms-refused.test.ts#a scope id read from a source other than the path is refused by name at its source'
+      - 'nextjs: crates/family-node-server/src/route_entry/tests.rs#a_scope_is_read_from_the_path_and_any_other_source_is_refused'
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testAScopeIdReadFromAQueryIsRefusedByName'
   - id: CHK-189
     refusals:
-      - 'nextjs: packages/targets/codegen-nextjs/src/forms-refused.test.ts#idempotency enforced by none is refused by name'
+      - 'nextjs: crates/family-node-server/src/route_entry/tests.rs#idempotency_the_boundary_does_not_enforce_is_refused_but_still_written'

@@ -5,11 +5,11 @@ lane: audit-rights-cases
 proofs:
   - id: CHK-188
     refusals:
-      - 'nestjs: packages/targets/codegen-nestjs/src/reference-boundary.test.ts#a scope id read from a source other than the path is refused by name at its source'
-      - 'fastify: packages/targets/codegen-fastify/src/reference-boundary.test.ts#a scope id read from a source other than the path is refused by name at its source'
-      - 'express: packages/targets/codegen-express/src/reference-boundary.test.ts#a scope id read from a source other than the path is refused by name at its source'
-      - 'adonis: packages/targets/codegen-adonis/src/reference-boundary.test.ts#a scope id read from a source other than the path is refused by name at its source'
-      - 'hono: packages/targets/codegen-hono/src/reference-boundary.test.ts#a scope id read from a source other than the path is refused by name at its source'
+      - 'nestjs: crates/family-node-server/src/route_entry/tests.rs#a_scope_is_read_from_the_path_and_any_other_source_is_refused'
+      - 'fastify: crates/family-node-server/src/route_entry/tests.rs#a_scope_is_read_from_the_path_and_any_other_source_is_refused'
+      - 'express: crates/family-node-server/src/route_entry/tests.rs#a_scope_is_read_from_the_path_and_any_other_source_is_refused'
+      - 'adonis: crates/family-node-server/src/route_entry/tests.rs#a_scope_is_read_from_the_path_and_any_other_source_is_refused'
+      - 'hono: crates/family-node-server/src/route_entry/tests.rs#a_scope_is_read_from_the_path_and_any_other_source_is_refused'
       - 'spring-boot: jvm/seampact-spring-boot/src/test/kotlin/io/github/jubasse/seampact/springboot/SpringBootAccessRefusalsTest.kt#refusesAScopeIdReadFromASourceOtherThanThePathAtItsSource'
       - 'laravel: php/codegen/tests/KeptFormsTest.php#testAScopeIdReadFromASourceOtherThanThePathIsRefusedByNameAtItsSource'
       - 'symfony: php/codegen/tests/KeptFormsTest.php#testAScopeIdReadFromASourceOtherThanThePathIsRefusedByNameAtItsSource'

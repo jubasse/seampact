@@ -6,55 +6,57 @@ proofs:
       - fixtures/passes/access-rights/catalogues/catalogues.json
       - fixtures/passes/access-rights/catalogues-refused/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/access/rights/catalogues.test.ts#rights catalogue'
-      - 'core: packages/core/compiler/src/passes/access/rights/requires.test.ts#requirements in order'
-      - 'core: packages/core/compiler/src/passes/access/rights/subjects.test.ts#subjects and scopes'
+      - 'core: fixtures/expected/passes/access-rights/catalogues/halves/shop/04-access.rights.json#"rights"'
+      - 'core: fixtures/expected/converted/access.rights/requires/the-ancestors-from-the-root-down-then-the-route/ir/shop.json#"requires"'
+      - 'core: fixtures/expected/passes/access-rights/tenant/ir/studio.json#"subject"'
   - id: CHK-087
     fixtures:
       - fixtures/passes/access-rights/guest/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/access/rights/requires.test.ts#guest rights on public routes'
+      - 'core: fixtures/expected/passes/access-rights/guest/diagnostics.json#seampact/access/guest-right'
   - id: CHK-089
     fixtures:
       - fixtures/passes/access-rights/catalogues/api.yaml
       - fixtures/passes/access-rights/catalogues-refused/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/access/rights/catalogues.test.ts#rights catalogue'
+      - 'core: fixtures/expected/passes/access-rights/catalogues-refused/diagnostics.json#seampact/access/right-name'
+      - 'core: fixtures/expected/passes/access-rights/catalogues-refused/diagnostics.json#seampact/access/right-pattern'
   - id: CHK-090
     fixtures:
       - fixtures/passes/access-rights/catalogues/api.yaml
       - fixtures/passes/access-rights/catalogues/catalogues.json
     tests:
-      - 'core: packages/core/compiler/src/passes/access/rights/catalogues.test.ts#rights catalogue'
+      - 'core: fixtures/expected/golden/extensions/contract/openapi/studio/default.yaml#right-group'
   - id: CHK-017
     fixtures:
       - fixtures/passes/access-rights/service/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/access/rights/requires.test.ts#service api caller right'
+      - 'core: fixtures/expected/passes/access-rights/service/diagnostics.json#seampact/access/caller-right'
   - id: CHK-009
     fixtures:
       - fixtures/passes/access-rights/guest/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/access/rights/requires.test.ts#guest rights on public routes'
+      - 'core: fixtures/expected/converted/access.rights/requires/a-right-without-guest-reason-inherited-by-two/diagnostics.json#seampact/access/guest-right'
   - id: CHK-033
     fixtures:
       - fixtures/passes/access-rights/fields/api.yaml
       - fixtures/passes/access-rights/fields/operations.json
       - fixtures/passes/access-rights/fields-refused/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/access/rights/sort-keys.test.ts#sort-key rights'
+      - 'core: fixtures/expected/converted/access.rights/sort-keys/a-key-s-resource-right-takes-the-route-s-member/ir/shop.json#"right"'
+      - 'core: fixtures/expected/passes/access-rights/fields-refused/diagnostics.json#seampact/access/sort-key-right'
   - id: CHK-117
     fixtures:
       - fixtures/draft/reference/tasksService.access-delta.json
     tests:
-      - 'core: packages/core/compiler/src/passes/access/rights/field-rights.test.ts#relay routes carry no field rights'
+      - 'core: fixtures/expected/reference/ir/tasksService.json#"fieldRights": []'
   - id: CHK-015
     fixtures:
       - fixtures/passes/access-rights/proofs/api.yaml
       - fixtures/passes/access-rights/refused/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/access/rights/bucket-keys.test.ts#buckets and throttle'
-      - 'core: packages/core/compiler/src/passes/access/rights/diagnostics.test.ts#access.rights diagnostics are located'
+      - 'core: fixtures/expected/reference/ir/tasks.json#"throttle"'
+      - 'core: fixtures/expected/passes/access-rights/catalogues-refused/diagnostics.json#seampact/access/bucket-key'
   - id: CHK-016
     fixtures:
       - fixtures/passes/access-rights/proofs/api.yaml
@@ -62,7 +64,7 @@ proofs:
       - fixtures/passes/access-rights/proofs-refused/api.yaml
       - fixtures/draft/reference/tasks.access-delta.json
     tests:
-      - 'core: packages/core/compiler/src/passes/access/rights/proofs.test.ts#body proofs'
-      - 'core: packages/core/compiler/src/passes/access/rights/proofs.test.ts#header proofs'
-      - 'core: packages/core/compiler/src/passes/access/rights/proofs.test.ts#proof-only input'
-      - 'core: packages/core/compiler/src/passes/access/rights/reference.test.ts#access halves on the reference contract'
+      - 'core: fixtures/expected/passes/access-rights/proofs/ir/vault.json#recentAuth'
+      - 'core: fixtures/expected/converted/access.rights/proofs/two-rules-reading-one-header-name-whatever-its/ir/vault.json#"header"'
+      - 'core: fixtures/expected/passes/access-rights/proofs-refused/diagnostics.json#seampact/access/proof-input'
+      - 'core: fixtures/expected/reference/ir/tasks.json#recentAuth'

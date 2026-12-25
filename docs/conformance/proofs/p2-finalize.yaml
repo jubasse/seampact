@@ -3,15 +3,11 @@ lane: p2-finalize
 proofs:
   - id: CHK-103
     tests:
-      - 'core: packages/core/compiler/src/finalize/serialize.test.ts#byte-stable serialisation the same IR built in two member orders gives the same bytes'
-      - 'core: packages/core/compiler/src/finalize/serialize.test.ts#byte-stable serialisation members sort by UTF-16 code units, integer-like names included'
-      - 'core: packages/core/compiler/src/finalize/canonical-order.test.ts#canonical order is independent of pass order every sorted array of a hand-built draft sorts the same from two orders'
-      - 'core: packages/core/compiler/src/finalize/canonical-order.test.ts#canonical order is independent of pass order tasks finalizes to the same bytes from a shuffled draft'
+      - 'core: crates/json/src/canonical.rs#two_objects_in_another_key_order_have_one_canonical_text_at_any_depth'
+      - 'core: crates/json/src/canonical.rs#the_document_writes_members_in_utf16_order_with_two_space_indent_and_a_final_newline'
+      - 'core: crates/finalize/tests/canonical_order.rs#the_sorted_rows_are_the_rows_of_adr_0004_section_9'
   - id: CHK-172
     fixtures: [fixtures/passes/finalize/id-collisions]
     tests:
-      - 'core: packages/core/compiler/src/finalize/collisions.test.ts#finalize id collisions an error code equal to a declared schema id'
-      - 'core: packages/core/compiler/src/finalize/collisions.test.ts#finalize id collisions an error code equal to a hoisted schema id'
-      - 'core: packages/core/compiler/src/finalize/collisions.test.ts#finalize id collisions an error code equal to the strict input of a schema'
-      - 'core: packages/core/compiler/src/finalize/collisions.test.ts#finalize id collisions an error code equal to an enum id'
-      - 'core: packages/core/compiler/src/finalize/collisions.test.ts#finalize id collisions each names both sides, and a code collision says to rename the code'
+      - 'core: crates/finalize/tests/collisions.rs#an_error_code_equal_to_a_schema_id_collides_at_the_code'
+      - 'core: crates/finalize/tests/collisions.rs#a_strict_input_name_collides_with_an_enum_of_that_name'

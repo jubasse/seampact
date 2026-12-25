@@ -85,8 +85,8 @@ proofs:
       - "api-platform: php/api-platform/tests/GoldenTest.php#testEveryOtherFileIsTheSymfonyTargets"
   - id: CHK-174
     tests:
-      - "api-platform: php/api-platform/tests/ApiPlatformBoundarySubscriberTest.php#testAProcessorRefusesARequestTheBoundaryDidNotAdmit"
-      - "api-platform: php/api-platform/tests/ApiPlatformBoundarySubscriberTest.php#testAProcessorRefusesAContextWithoutARequest"
+      - "api-platform: php/api-platform/tests/OperationProcessorTest.php#testAProcessorRefusesARequestTheBoundaryDidNotAdmit"
+      - "api-platform: php/api-platform/tests/OperationProcessorTest.php#testAProcessorRefusesAContextWithoutARequest"
   - id: CHK-104
     tests:
       - "api-platform: scripts/package-rules/package-rules.test.ts#passes on the repository"

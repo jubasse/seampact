@@ -128,6 +128,10 @@ describe("checklist check", () => {
     );
   });
 
+  it("a test name its file does not hold is refused", () => {
+    expectOne("missing-test-name", proofFile, "CHK-001", "test does not exist: work in src/a.rs");
+  });
+
   it("test for an unlisted target refused", () => {
     expectOne("unlisted-target", proofFile, "CHK-001", "target the item does not list: laravel");
   });
