@@ -272,7 +272,11 @@ type InputRules struct {
 - `Violation{Rule, Pointer}` renders as `app.<rule>`. An error or a panic is a 500.
 - The rule gets a copy made by generated clone functions, so it can only refuse. A body proof field is not in the type it receives.
 - An unknown operation, a part without input and a duplicate do not compile, and a relay operation has no field: ADR 0028's boot refusals become compile errors.
-- `seampactvalidator.Violations(err)` turns `validator.ValidationErrors` into violations, for an app that keeps validator inside its function. Its `JSONTagName`, registered with `RegisterTagNameFunc`, gives it the wire names for the pointers.
+- An app that keeps validator inside its function ends it with `return seampactvalidator.Violations(body, validate.StructCtx(ctx, body))`. The generated types carry no `validate` tag: the app registers its rules on them, with `RegisterStructValidationMapRules` or `RegisterStructValidation`.
+- `Violations` takes the validated value because validator's namespace alone does not give a pointer: a map key may hold `.`, `[` or `]`, and an embedded struct is named although it is no wire member. It follows the namespace along the value and reads the wire names in the `json` tags, so the app registers no tag name function. A place without a wire name, or two map keys that read alike, point at the nearest parent (ADR 0028). Another struct than the validated one is an error that names the fix, and any error that is not validator's comes back as it is, a joined one included.
+- It stops at the 100 issues a reply renders (ADR 0016), since a client chooses how many keys a map has.
+- For these pointers, the fields of the generated path, query and header types carry a `json` tag with the wire name, a header's in lower case. `seampact.Optional` has a `ValidatorValue` method, which validator reads as a pointer, nil when absent or null; the core does not import validator for it.
+- The rule's name is validator's tag. One of alternatives, such as `hexcolor|rgb`, is no usable name and answers `app.invalid` (ADR 0028) until the app gives it an alias. The guide says so, and that validator ignores a rule registered on a misspelt field and refuses a nil pointer without `omitnil`.
 
 ### The boot check
 
@@ -380,10 +384,7 @@ Each lane is one PR and ends green.
 
 ## What rests on reading alone
 
-go-1 checks these before anything is built on them. One that fails reopens its section.
-
-7. The mapping of validator's namespaces to pointers, map keys holding a `.` included.
-8. The module paths on the public proxy and checksum database, whose entries are permanent: the first pre-release proves them, not go-1.
+go-1 checked the other points ("Spike"). One is left: the module paths on the public proxy and checksum database, whose entries are permanent. The first pre-release proves it.
 
 ## Spike
 
@@ -463,6 +464,20 @@ The same boundary on gin v1.12.0:
 | `Precognition: true`; `X-HTTP-Method-Override: DELETE` on a `POST` | served as without it; routed as a `DELETE`, by a middleware the app can remove |
 | `net/http` compression around the contract's routes and around the app; one api value in two apps | whole replies; each app has its own check |
 
+The validator helper, on validator v10.30.6, with types shaped as the generated ones:
+
+| Case | Result |
+|---|---|
+| the namespaces validator gives with a `json` tag name function | an embedded struct's name is in them; the member `a.b` reads as two; the map key `x].city[z` reads as a nested member |
+| pointers of nested, embedded and optional structs, a union, items of lists, a generic type, headers, and map keys holding `.`, `[`, `]`, `/`, `~` or nothing, with and without a tag name function | the wire's |
+| a member with `json:"-"`, a map whose keys are no strings, two keys that read alike | the nearest parent's pointer |
+| about 550,000 random pairs of map keys in nested maps | the right pointer, or the map's when a key holds `]` |
+| `StructLevel.ReportError` with the wire name, the Go name or both; a list body through `Var` | the wire's |
+| no error, a wrapped one, another one, one joined with another, another struct's | none; violations; the last three stay errors |
+| 100,000 refused keys; one key of a million bytes made of `].` | under 1 ms each |
+| `omitnil` on a `seampact.Optional` whose `ValidatorValue` returns a bare nil, then a nil pointer | refused; skipped |
+| a rule on `createTask` served by echo v5.4.7 and v5.5.0, then the corrected body under the same key | 400 with `app.alphanum` on `/title` and `app.max` on `/effort`, the handler not called; 201 |
+
 `govulncheck` v1.11.0 on the adapter modules alone:
 
 | Case | Result |
@@ -471,6 +486,7 @@ The same boundary on gin v1.12.0:
 | the same with the versions of "Runtime modules", or `x/net` v0.65.0, `x/crypto` v0.62.0 and `quic-go` v0.67.0, on Go 1.27.5 | none, called or not |
 | the latter on Go 1.27.2 | 3, all in the standard library, `encoding/json/v2` included; fixed by Go 1.27.5 |
 | the echo adapter with echo v5.4.7, on Go 1.27.5 | none |
+| the validator helper with validator v10.30.6's own minimums, on Go 1.27.5 | none reached |
 | the gin tests of this section with `x/net` v0.64.0 and `quic-go` v0.60.0, then with the latest versions, on Go 1.27.5 | pass |
 
 A module cannot require a patched Go for the app without forcing its toolchain, so the guide names Go 1.27.5 as the lowest patch release these scans leave clean. CI and the sample apps use the newest 1.27 patch.
