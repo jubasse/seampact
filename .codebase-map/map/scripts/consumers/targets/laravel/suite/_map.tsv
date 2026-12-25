@@ -13,9 +13,12 @@ sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	TASK_PATH	consta
 sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	app	constant	private	4	
 sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	bootAppDirectoryOf	constant	private		
 sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	consumerSuite	constant	private		
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	createTaskOn	function	private		
 sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	createTaskThrough	function	private		
 sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	credentials	constant	private		
 sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	jsonApiApp	constant	private		
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	loadScript	function	private		
+sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	openedConnection	function	private		
 sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	packApp	constant	private		
 sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	problemCode	function	private		
 sym	scripts/consumers/targets/laravel/suite/http-suite.suite.ts	readCredentials	function	private	2	The user token of the credentials file the consumer's app reads.
