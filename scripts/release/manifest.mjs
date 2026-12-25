@@ -1,14 +1,11 @@
 // The SHA-256 manifest of the release binaries, in `sha256sum` format. Write it after the macOS binaries are
 // re-signed: signing changes the file, and the hash must be that of the file a consumer downloads.
-// Usage: node scripts/manifest.mjs write <bin-dir>   writes <bin-dir>/SHA256SUMS
-//        node scripts/manifest.mjs check <bin-dir>   fails when a file differs from <bin-dir>/SHA256SUMS
+// Usage: node scripts/release/manifest.mjs write <bin-dir>   writes <bin-dir>/SHA256SUMS
+//        node scripts/release/manifest.mjs check <bin-dir>   fails when a file differs from <bin-dir>/SHA256SUMS
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import {
-  BINARY_FILE_NAMES,
-  MANIFEST_FILE_NAME,
-} from "../../../../scripts/release/binary-names.mjs";
+import { BINARY_FILE_NAMES, MANIFEST_FILE_NAME } from "./binary-names.mjs";
 
 const [mode, directoryArgument] = process.argv.slice(2);
 const directory = resolve(directoryArgument ?? "");

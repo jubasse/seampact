@@ -12,7 +12,7 @@ From this directory, on Linux, with Node 24.21.0 (the `.nvmrc` pin), `gpg`, `cur
 2. `pnpm reference` compiles the smoke apps with the Node CLI and writes `dist/reference`.
 3. `node scripts/smoke.mjs dist/bin/seampact-linux-x64 dist/reference` runs a binary on the same apps (copied outside the repository, so packs come from the binary, and with every PATH directory that holds a Node.js executable left out) and compares the IR, the bundle tarball and the editor schemas of `compile --editor-schemas`, the OpenAPI documents `generate` writes for an app of native entries (the Node CLI's reference lists the same documents in an app with no target), and every file `init` and `init --blank` write in an empty folder, byte for byte and the command answers with the reference.
 4. On a macOS runner: `codesign --force --sign -` then `codesign --verify --strict` (hosted runners run an unsigned binary, so only this gate proves the signature).
-5. `node scripts/manifest.mjs write <dir>` writes `SHA256SUMS` after signing.
+5. `node ../../../scripts/release/manifest.mjs write <dir>` writes `SHA256SUMS` after signing.
 
 The workflow `p3-binary` runs all of this, one smoke job per OS.
 

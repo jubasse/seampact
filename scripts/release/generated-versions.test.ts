@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { cpSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,17 +10,23 @@ import { ReleaseError } from "./release-version.ts";
 
 const REPOSITORY_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
+// The reference outputs the oracle compares against. They keep the version they were recorded at, which the oracle
+// maps to the version of the binary, so the stamp never rewrites them.
+const RECORDED_OUTPUTS_DIRECTORY = "fixtures/expected";
+// A published package: every one is at the version of the repository.
+const VERSION_MANIFEST = "packages/core/spec/package.json";
+
 // The version the committed goldens carry: the last release on develop, the release itself once stamped. Test
 // vectors at other versions are not the stamp's business.
 const STAMPED_VERSION = repositoryVersion();
 
 function repositoryVersion(): string {
   const manifest: unknown = JSON.parse(
-    readFileSync(join(REPOSITORY_ROOT, "packages/core/cli/package.json"), "utf8"),
+    readFileSync(join(REPOSITORY_ROOT, VERSION_MANIFEST), "utf8"),
   );
 
   if (!isJsonRecord(manifest) || typeof manifest.version !== "string")
-    throw new Error("packages/core/cli/package.json has no version: restore its `version` field");
+    throw new Error(`${VERSION_MANIFEST} has no version: restore its \`version\` field`);
 
   return manifest.version;
 }
@@ -39,6 +45,10 @@ function isUnderGoldenTree(file: string): boolean {
   return GOLDEN_TREES.some((tree) => file.startsWith(`${tree.directory}/`));
 }
 
+function isRecordedOutput(file: string): boolean {
+  return file.startsWith(`${RECORDED_OUTPUTS_DIRECTORY}/`);
+}
+
 function carriesGeneratorVersion(file: string): boolean {
   const content = readFileSync(join(REPOSITORY_ROOT, file), "utf8");
 
@@ -52,7 +62,7 @@ function carriesGeneratorVersion(file: string): boolean {
 describe("generated versions", () => {
   it("finds every tracked file that embeds a generator version inside a golden tree", () => {
     const outside = trackedFiles()
-      .filter((file) => !isUnderGoldenTree(file))
+      .filter((file) => !isUnderGoldenTree(file) && !isRecordedOutput(file))
       .filter(carriesGeneratorVersion);
 
     expect(outside, "add the tree to GOLDEN_TREES").toEqual([]);
@@ -62,10 +72,6 @@ describe("generated versions", () => {
     const root = mkdtempSync(join(tmpdir(), "seampact-stamp-"));
 
     try {
-      cpSync(join(REPOSITORY_ROOT, "fixtures/golden"), join(root, "fixtures/golden"), {
-        recursive: true,
-      });
-
       expect(() => generatedVersionEdits(root, "1.0.0")).toThrow(ReleaseError);
       expect(() => generatedVersionEdits(root, "1.0.0")).toThrow(
         /python\/drf\/drf_tests\/golden does not exist/,
