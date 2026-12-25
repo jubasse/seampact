@@ -93,7 +93,7 @@ proofs:
   - id: CHK-109
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'fetch: packages/targets/codegen-fetch/src/reference-client.test.ts#generated types list the properties of every object schema in authored order'
+      - 'fetch: fixtures/expected/cli/family-fetch-tasks/cli/01-transcript.json#src/__generated__/types/tasks/schemas.ts'
   - id: CHK-111
     fixtures: [fixtures/golden/reference]
     tests:
@@ -117,25 +117,41 @@ proofs:
   - id: CHK-077
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'fetch: packages/targets/codegen-fetch/src/ir-reading-proofs.test.ts#an irVersion or irRevision outside what the target reads is refused by name'
-      - 'axios: packages/targets/codegen-axios/src/ir-reading-proofs.test.ts#an irVersion or irRevision outside what the target reads is refused by name'
-      - 'zod: packages/targets/codegen-zod/src/ir-reading-proofs.test.ts#an irVersion or irRevision outside what the target reads is refused by name'
-      - 'yup: packages/targets/codegen-yup/src/ir-reading-proofs.test.ts#an irVersion or irRevision outside what the target reads is refused by name'
-      - 'class-validator: packages/targets/codegen-class-validator/src/ir-reading-proofs.test.ts#an irVersion or irRevision outside what the target reads is refused by name'
-      - 'react: packages/targets/codegen-react/src/ir-reading-proofs.test.ts#an irVersion or irRevision outside what the target reads is refused by name'
-      - 'vue: packages/targets/codegen-vue/src/ir-reading-proofs.test.ts#an irVersion or irRevision outside what the target reads is refused by name'
-      - 'angular: packages/targets/codegen-angular/src/ir-reading-proofs.test.ts#an irVersion or irRevision outside what the target reads is refused by name'
+      - 'fetch: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
+      - 'fetch: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'axios: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
+      - 'axios: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'zod: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
+      - 'zod: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'yup: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
+      - 'yup: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'class-validator: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
+      - 'class-validator: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'react: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
+      - 'react: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'vue: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
+      - 'vue: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'angular: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
+      - 'angular: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
   - id: CHK-078
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'fetch: packages/targets/codegen-fetch/src/ir-reading-proofs.test.ts#an unknown IR field is ignored and an unknown kind is refused by name'
-      - 'axios: packages/targets/codegen-axios/src/ir-reading-proofs.test.ts#an unknown IR field is ignored and an unknown kind is refused by name'
-      - 'zod: packages/targets/codegen-zod/src/ir-reading-proofs.test.ts#an unknown IR field is ignored and an unknown kind is refused by name'
-      - 'yup: packages/targets/codegen-yup/src/ir-reading-proofs.test.ts#an unknown IR field is ignored and an unknown kind is refused by name'
-      - 'class-validator: packages/targets/codegen-class-validator/src/ir-reading-proofs.test.ts#an unknown IR field is ignored and an unknown kind is refused by name'
-      - 'react: packages/targets/codegen-react/src/ir-reading-proofs.test.ts#an unknown IR field is ignored and an unknown kind is refused by name'
-      - 'vue: packages/targets/codegen-vue/src/ir-reading-proofs.test.ts#an unknown IR field is ignored and an unknown kind is refused by name'
-      - 'angular: packages/targets/codegen-angular/src/ir-reading-proofs.test.ts#an unknown IR field is ignored and an unknown kind is refused by name'
+      - 'fetch: crates/ir/tests/round_trip.rs#the_unknown_member_example_differs_by_its_dropped_unknown_members_only'
+      - 'fetch: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'axios: crates/ir/tests/round_trip.rs#the_unknown_member_example_differs_by_its_dropped_unknown_members_only'
+      - 'axios: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'zod: crates/ir/tests/round_trip.rs#the_unknown_member_example_differs_by_its_dropped_unknown_members_only'
+      - 'zod: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'yup: crates/ir/tests/round_trip.rs#the_unknown_member_example_differs_by_its_dropped_unknown_members_only'
+      - 'yup: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'class-validator: crates/ir/tests/round_trip.rs#the_unknown_member_example_differs_by_its_dropped_unknown_members_only'
+      - 'class-validator: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'react: crates/ir/tests/round_trip.rs#the_unknown_member_example_differs_by_its_dropped_unknown_members_only'
+      - 'react: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'vue: crates/ir/tests/round_trip.rs#the_unknown_member_example_differs_by_its_dropped_unknown_members_only'
+      - 'vue: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'angular: crates/ir/tests/round_trip.rs#the_unknown_member_example_differs_by_its_dropped_unknown_members_only'
+      - 'angular: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
   - id: CHK-080
     fixtures: [fixtures/golden/agreement]
     tests:

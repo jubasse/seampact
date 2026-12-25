@@ -5,8 +5,8 @@ lane: proofs-servers-served
 proofs:
   - id: CHK-044
     tests:
-      - "nextjs: packages/targets/codegen-nextjs/src/generation-proofs.test.ts#an error is a union on its code: a declared code type-checks, an undeclared one does not"
-      - "nextjs: packages/targets/codegen-nextjs/src/generation-proofs.test.ts#each error code of the registry is defined once, as a constant of the api"
+      - 'nextjs: scripts/consumers/targets/nestjs/src/contract-exception-types.mts#api.unknown'
+      - 'nextjs: fixtures/expected/cli/family-nextjs-tasks/cli/01-transcript.json#export const ErrorCode'
       - "api-platform: php/api-platform/tests/GoldenTest.php#testTheGeneratedTreeIsTheCommittedGolden"
       - "api-platform: php/api-platform/tests/GoldenTest.php#testEveryOtherFileIsTheSymfonyTargets"
   - id: CHK-061
@@ -18,15 +18,17 @@ proofs:
       - "api-platform: php/api-platform/tests/GoldenTest.php#testEveryOtherFileIsTheSymfonyTargets"
   - id: CHK-066
     tests:
-      - "nextjs: packages/targets/codegen-nextjs/src/generation-proofs.test.ts#the idempotency store is the documented IdempotencyStore interface and the reference store implements it"
+      - 'nextjs: scripts/consumers/template/src/hooks.mts#createMemoryIdempotencyStore'
   - id: CHK-077
     tests:
-      - "nextjs: packages/targets/codegen-nextjs/src/generation-proofs.test.ts#an irVersion outside the range the target reads is refused by name"
+      - 'nextjs: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
+      - 'nextjs: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
       - "api-platform: php/ir/tests/IrReaderTest.php#testRefusesOtherVersion"
       - "api-platform: php/ir/tests/IrReaderTest.php#testRefusesOtherRevision"
   - id: CHK-078
     tests:
-      - "nextjs: packages/targets/codegen-nextjs/src/generation-proofs.test.ts#an unknown IR field is ignored and an unknown kind is refused by name"
+      - 'nextjs: crates/ir/tests/round_trip.rs#the_unknown_member_example_differs_by_its_dropped_unknown_members_only'
+      - 'nextjs: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
       - "api-platform: php/ir/tests/IrReaderTest.php#testDropsUnknownMembersOnly"
       - "api-platform: php/ir/tests/IrReaderTest.php#testRefusesUnknownKind"
   - id: CHK-086
@@ -41,13 +43,15 @@ proofs:
       - "api-platform: php/api-platform/tests/GoldenTest.php#testEveryOtherFileIsTheSymfonyTargets"
   - id: CHK-099
     tests:
-      - "nextjs: packages/targets/codegen-nextjs/src/generation-proofs.test.ts#one neutral hook per concern, a registration export and the boot check"
+      - 'nextjs: fixtures/expected/cli/family-nextjs-tasks/cli/01-transcript.json#hookCheck'
+      - 'nextjs: scripts/consumers/targets/nextjs/src/next-routes.mts#hooks: tasksHooks()'
       - "api-platform: php/api-platform/tests/GoldenTest.php#testTheGeneratedTreeIsTheCommittedGolden"
       - "api-platform: php/symfony/tests/HookCheckWarmerTest.php#testAWrongTypedIdempotencyStoreIsListedWithTheOtherProblems"
   - id: CHK-154
     tests:
-      - "nextjs: packages/targets/codegen-nextjs/src/generation-proofs.test.ts#no framework controller is generated: the developer implements the generated handler interface"
-      - "nextjs: packages/targets/codegen-nextjs/src/generation-proofs.test.ts#every generated path stays below the output directory"
+      - 'nextjs: fixtures/expected/cli/family-nextjs-tasks/cli/01-transcript.json#export interface TasksEndpoints'
+      - 'nextjs: scripts/consumers/targets/nextjs/src/next-routes.mts#TasksEndpoints: tasksHandlers'
+      - 'nextjs: fixtures/expected/cli/family-nextjs-tasks/cli/01-transcript.json#src/__generated__/server/tasks/handlers.ts'
       - "api-platform: php/api-platform/tests/GoldenTest.php#testTheGeneratedTreeIsTheCommittedGolden"
       - "api-platform: php/ir/tests/Config/ConfigReaderTest.php#testAnAppWithoutAnOutDirWritesEachTargetUnderGenerated"
       - "api-platform: php/ir/tests/Write/GeneratedWriterTest.php#testRefusesPathsThatLeaveTheOutputDirectory"
