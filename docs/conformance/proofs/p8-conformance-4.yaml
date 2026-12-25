@@ -29,11 +29,6 @@ proofs:
       - 'core: packages/core/cli/src/commands/check-command.test.ts#check names an edited OpenAPI document and the line it differs at'
       - 'core: packages/core/cli/src/commands/check-command.test.ts#checks.openapi of the root governs the merged documents'
       - 'core: crates/openapi/src/drift.rs#a_one_byte_change_names_its_line_with_both_texts'
-  - id: CHK-071
-    fixtures: [fixtures/reference]
-    tests:
-      - 'core: packages/core/cli/src/config/resolve-target.test.ts#names the package and the install command when a target is missing'
-      - 'core: packages/core/cli/src/commands/generate-refusals.test.ts#writes the documents an OpenAPI-only app lists, with no target package installed'
   - id: CHK-077
     fixtures: [packages/core/spec/schemas/ir/examples/unknown-kind-and-feature.ir.json]
     tests:
