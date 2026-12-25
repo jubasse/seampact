@@ -1,0 +1,17 @@
+# The options and members the consumer app's own tree does not use (static-checks.sh): consistent rules, and body
+# members named like the attributes of a DRF serializer, on the reference contract's tasks api. static-checks.sh
+# writes the app's target in place of APP_TARGET and adds the members to a copy of the contract.
+outDir: static_checks_generated
+openapi: none
+sources:
+  contract: { path: static-checks-contract }
+targets:
+  - id: consistentRules
+    out: consistent_rules
+    use: APP_TARGET
+    api: tasks
+    options: { rules: seampact-consistent }
+  - id: serializerAttributes
+    out: serializer_attributes
+    use: APP_TARGET
+    api: tasks

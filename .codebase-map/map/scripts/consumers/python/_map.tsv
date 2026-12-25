@@ -59,3 +59,5 @@ sym	scripts/consumers/python/python-http-suite.ts	describePythonHttpSuite	functi
 sym	scripts/consumers/python/python-http-suite.ts	rawStatusLine	function	private		Sends [requestHead] as written on a raw socket and gives the status line of the reply.
 sym	scripts/consumers/python/python-http-suite.ts	requiredEnvironment	function	private		
 file	scripts/consumers/python/requirements.sh	Writes a Python consumer's third-party requirements, every file pinned by hash, from the workspace lock `python/uv.lock` (ADR 0011 "Unpub...
+file	scripts/consumers/python/static-checks.sh	Static checks of the Python an assembled consumer app generated: `static-checks.sh <app>`.
+sym	scripts/consumers/python/static-checks.sh	python_files	function	-		Files are named one by one: a directory would let a tool skip some by its exclude rules.
