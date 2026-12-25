@@ -1,0 +1,74 @@
+dir	xtask/src/ci/app		cargo xtask ci app <name>: how each sample app of the fas...
+file	xtask/src/ci/app/README.md	cargo xtask ci app <name>: how each sample app of the fast tier is built and checked with the binary of the change.
+file	xtask/src/ci/app/app_run.rs	What every app build shares: the repository, the binary and the work directory, and how a step runs.
+sym	xtask/src/ci/app/app_run.rs	AppRun	struct	pub		One `ci app` run; every path is absolute, since the steps run from different directories.
+sym	xtask/src/ci/app/app_run.rs	AppRun.command	method	pub		`program`, run from the repository root with [`BINARY_VARIABLE`] set.
+sym	xtask/src/ci/app/app_run.rs	AppRun.script	method	pub	2	A script of the repository, by its path from the root.
+sym	xtask/src/ci/app/app_run.rs	BINARY_VARIABLE	constant	private		The variable the consumer scripts and suites name the `seampact` binary with.
+sym	xtask/src/ci/app/app_run.rs	run_step	function	pub		Runs `command` with its output streamed and says how long it took; a failure names `title`.
+file	xtask/src/ci/app/command.rs	The command line of `cargo xtask ci app`, and the app it runs.
+sym	xtask/src/ci/app/command.rs	AppRequest	struct	pub		What one `ci app` run is asked for.
+sym	xtask/src/ci/app/command.rs	app_request	function	pub		The request of `app <name> --binary <file> [--dir <new>]`, or `None` when the arguments are not that.
+sym	xtask/src/ci/app/command.rs	build_app	function	private	2	
+sym	xtask/src/ci/app/command.rs	family_named	function	private	2	
+sym	xtask/src/ci/app/command.rs	run_app	function	pub		Builds and checks the app `request` names, one `ci plan` writes in its `apps` output.
+sym	xtask/src/ci/app/command.rs	runs_node	function	private	2	Whether the app needs the repository's `node_modules`, for its scripts or its suite.
+file	xtask/src/ci/app/fastapi.rs	The `FastAPI` app, built as `scripts/consumers/targets/fastapi/README.md` says: installed from the wheels of the checkout, assembled, gen...
+sym	xtask/src/ci/app/fastapi.rs	BUILD_WHEELS	constant	pub		
+sym	xtask/src/ci/app/fastapi.rs	ENVIRONMENT_VARIABLE	constant	private		The variable the suite finds the virtual environment with.
+sym	xtask/src/ci/app/fastapi.rs	FASTAPI	constant	pub		
+sym	xtask/src/ci/app/fastapi.rs	INSTALL	constant	pub		
+sym	xtask/src/ci/app/fastapi.rs	REQUIREMENTS	constant	pub		
+sym	xtask/src/ci/app/fastapi.rs	install_environment	function	private	2	The virtual environment a user installs: the third party pinned by hash from the lock file, the seampact packages from their wheels.
+sym	xtask/src/ci/app/fastapi.rs	run_fastapi	function	pub		Installs the environment, assembles and generates each app, then runs the http suite over them.
+file	xtask/src/ci/app/http_suite_app.rs	What the Laravel and `FastAPI` apps share: the contracts bundled, each app the shared http suite needs assembled and generated, then the ...
+sym	xtask/src/ci/app/http_suite_app.rs	BUNDLE_SCRIPT	constant	pub		
+sym	xtask/src/ci/app/http_suite_app.rs	Bundle	struct	pub	4	A contract `bundle.sh` bundles into `bundles/<name>`, where `assemble.sh` reads it.
+sym	xtask/src/ci/app/http_suite_app.rs	INPUT_RULES_BUNDLE	constant	pub		
+sym	xtask/src/ci/app/http_suite_app.rs	PACK_LARAVEL_BUNDLE	constant	pub		
+sym	xtask/src/ci/app/http_suite_app.rs	PACK_PREFIX	constant	private		A variant built from a contract pack is named after its bundle.
+sym	xtask/src/ci/app/http_suite_app.rs	REFERENCE_BUNDLE	constant	pub		
+sym	xtask/src/ci/app/http_suite_app.rs	REFERENCE_BUNDLE_NAME	constant	private		The bundle of the apps that no pack variant names.
+sym	xtask/src/ci/app/http_suite_app.rs	SuiteApp	struct	pub		An app the shared http suite serves, with the variant apps its cases need.
+sym	xtask/src/ci/app/http_suite_app.rs	SuiteApp.assemble	method	pub	5	Bundles the contracts, then assembles each app and hands its directory to `generate`.
+sym	xtask/src/ci/app/http_suite_app.rs	SuiteApp.assemble_script	method	pub		
+sym	xtask/src/ci/app/http_suite_app.rs	SuiteApp.run_suite	method	pub		Runs the http suite over the assembled apps; `variables` are the ones of this target alone.
+sym	xtask/src/ci/app/http_suite_app.rs	SuiteApp.suite_config	method	pub		
+sym	xtask/src/ci/app/http_suite_app.rs	Variant	struct	pub		One app of a suite.
+sym	xtask/src/ci/app/http_suite_app.rs	Variant.bundle_name	method	private		The bundle the app is assembled from.
+sym	xtask/src/ci/app/http_suite_app.rs	Variant.directory	method	private	3	Where `assemble.sh` puts the app.
+sym	xtask/src/ci/app/http_suite_app.rs	generate_and_check	function	pub		Generates with the app's own `seampact` command, then checks what it wrote, as a user does.
+file	xtask/src/ci/app/laravel.rs	The Laravel app, built as `scripts/consumers/targets/laravel/README.md` says.
+sym	xtask/src/ci/app/laravel.rs	COMPOSER_WITH_RETRY	constant	pub		`composer`, run again once after a network error.
+sym	xtask/src/ci/app/laravel.rs	LARAVEL	constant	pub		
+sym	xtask/src/ci/app/laravel.rs	install_and_generate	function	private	2	
+sym	xtask/src/ci/app/laravel.rs	run_laravel	function	pub		Assembles the apps, installs and generates each, then runs the http suite over them.
+file	xtask/src/ci/app/packed_consumer.rs	The Node and React apps: consumers of the packed packages, which `scripts/consumers/cli.ts` runs whole (install, generate, check, typeche...
+sym	xtask/src/ci/app/packed_consumer.rs	CONSUMER_CLI	constant	pub		
+sym	xtask/src/ci/app/packed_consumer.rs	NODE_TARGET	constant	pub		The targets of `scripts/consumers/targets` that stand for the two families.
+sym	xtask/src/ci/app/packed_consumer.rs	REACT_TARGET	constant	pub		
+sym	xtask/src/ci/app/packed_consumer.rs	run_consumer	function	pub		Builds and tests the consumer of `target`.
+file	xtask/src/ci/app/spring.rs	The Spring Boot app: the configured jar built by the app's own Gradle build, then booted.
+sym	xtask/src/ci/app/spring.rs	ANSWER_TIMEOUT	constant	private		
+sym	xtask/src/ci/app/spring.rs	ASSEMBLE	constant	pub		
+sym	xtask/src/ci/app/spring.rs	QUOTED_LOG_LINES	constant	private		How much of the server's output a failed boot quotes; the cause is at its end.
+sym	xtask/src/ci/app/spring.rs	READY_PATH	constant	private		The control route `scripts/consumers/served-app.ts` waits on.
+sym	xtask/src/ci/app/spring.rs	READY_POLL	constant	private		
+sym	xtask/src/ci/app/spring.rs	READY_TIMEOUT	constant	private		
+sym	xtask/src/ci/app/spring.rs	ask_control_route	function	private	2	One request of the control route; the problem says why it is not yet a 200.
+sym	xtask/src/ci/app/spring.rs	binary_version	function	private	2	The version the app's build asks of the `jvm/` modules.
+sym	xtask/src/ci/app/spring.rs	boot	function	private	5	Starts the jar on a free port, waits until its control route answers, then stops it.
+sym	xtask/src/ci/app/spring.rs	end_of	function	private	2	
+sym	xtask/src/ci/app/spring.rs	free_port	function	private	2	
+sym	xtask/src/ci/app/spring.rs	run_spring	function	pub		Assembles the app, runs its own tests and builds its jar, then boots the jar.
+sym	xtask/src/ci/app/spring.rs	status_line	function	private	4	
+sym	xtask/src/ci/app/spring.rs	wait_until_ready	function	private	2	
+file	xtask/src/ci/app/work_directory.rs	Where an app is built: the directory `--dir` names, or a temporary one.
+sym	xtask/src/ci/app/work_directory.rs	TEMPORARY_PREFIX	constant	private		The start of the name of a temporary work directory.
+sym	xtask/src/ci/app/work_directory.rs	WorkDirectory	enum	pub		The work directory of one run.
+sym	xtask/src/ci/app/work_directory.rs	WorkDirectory.create	method	pub		Creates the directory of the app `name`, `given` or temporary; the scripts refuse to build over an earlier app, so it must be new or empty.
+sym	xtask/src/ci/app/work_directory.rs	WorkDirectory.discard	method	pub		Removes a temporary directory, for an app that passed.
+sym	xtask/src/ci/app/work_directory.rs	WorkDirectory.path	method	pub	3	The absolute path of the directory.
+sym	xtask/src/ci/app/work_directory.rs	absolute_path	function	pub	2	`path` against the current directory.
+sym	xtask/src/ci/app/work_directory.rs	create_empty_directory	function	private	2	
+sym	xtask/src/ci/app/work_directory.rs	temporary_path	function	private	2	The temporary directory of the app `name`, one a process.

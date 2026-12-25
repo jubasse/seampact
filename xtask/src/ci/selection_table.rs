@@ -101,7 +101,8 @@ pub struct Row {
     pub runtimes: &'static [Runtime],
 }
 
-const ALL_APPS: &[Family] = &[
+/// Every app, in the order `ci plan` writes them.
+pub const ALL_APPS: &[Family] = &[
     Family::Node,
     Family::React,
     Family::Fastapi,

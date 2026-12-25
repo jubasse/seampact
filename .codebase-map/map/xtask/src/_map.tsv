@@ -1,6 +1,7 @@
 dir	xtask/src		Workspace tasks of the Rust port, run as `cargo xtask <ta...
 sub	xtask/src/ci	cargo xtask ci: the fast CI tier, its selection of a chan...
 file	xtask/src/ci.rs	The fast CI tier, run as `cargo xtask ci <command>`: what a change needs checked, and the checks.
+sym	xtask/src/ci.rs	app	module	private		
 sym	xtask/src/ci.rs	binary	module	private		
 sym	xtask/src/ci.rs	checks	module	private	2	
 sym	xtask/src/ci.rs	command	module	private	2	

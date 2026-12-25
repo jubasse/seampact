@@ -1,5 +1,15 @@
 dir	xtask/src/ci		cargo xtask ci: the fast CI tier, its selection of a chan...
+sub	xtask/src/ci/app	cargo xtask ci app <name>: how each sample app of the fas...
 file	xtask/src/ci/README.md	cargo xtask ci: the fast CI tier, its selection of a change and the checks it runs.
+file	xtask/src/ci/app.rs	`ci app <name>`: one sample app built with the binary of the change, by the scripts a developer runs.
+sym	xtask/src/ci/app.rs	app_run	module	private		
+sym	xtask/src/ci/app.rs	command	module	private		
+sym	xtask/src/ci/app.rs	fastapi	module	private		
+sym	xtask/src/ci/app.rs	http_suite_app	module	private		
+sym	xtask/src/ci/app.rs	laravel	module	private		
+sym	xtask/src/ci/app.rs	packed_consumer	module	private		
+sym	xtask/src/ci/app.rs	spring	module	private		
+sym	xtask/src/ci/app.rs	work_directory	module	private		
 file	xtask/src/ci/binary.rs	`ci binary`: the release binary of the change, written where the app jobs take it.
 sym	xtask/src/ci/binary.rs	write_binary	function	pub		Builds `seampact` on the committed lock file and copies it to `out`.
 file	xtask/src/ci/checks.rs	`ci checks`: the steps of the gate that only read the workspace.
@@ -71,7 +81,7 @@ sym	xtask/src/ci/selection.rs	half_of	function	private	2
 sym	xtask/src/ci/selection.rs	holds_a_file	function	private	3	Whether a file below `directory`, `node_modules` left out, has a name `wanted` accepts.
 sym	xtask/src/ci/selection.rs	leading_segments	function	private	4	The first `count` segments of `path`, when it has something below them.
 file	xtask/src/ci/selection_table.rs	The selection table of the fast tier: what a touched path needs checked.
-sym	xtask/src/ci/selection_table.rs	ALL_APPS	constant	private		
+sym	xtask/src/ci/selection_table.rs	ALL_APPS	constant	pub		Every app, in the order `ci plan` writes them.
 sym	xtask/src/ci/selection_table.rs	CLI_CASES	constant	private		
 sym	xtask/src/ci/selection_table.rs	CONSUMERS	constant	private		The directory of the consumer scripts, whose unit tests run on any change below it.
 sym	xtask/src/ci/selection_table.rs	CONSUMER_TARGETS	constant	pub		Below it, a path that selects no app belongs to a target only the night run builds.
