@@ -1,2 +1,4 @@
 [alias]
 xtask = "run --quiet --package xtask --"
+# xtask without the compiler, for the tasks that do not link it.
+xtask-light = "run --quiet --package xtask --no-default-features --"

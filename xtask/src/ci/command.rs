@@ -1,0 +1,68 @@
+//! The command line of `cargo xtask ci`.
+
+use std::process::ExitCode;
+
+use camino::Utf8Path;
+
+use super::plan::{self, PlanRequest};
+
+/// The revision a plan compares with the base unless `--head` names another.
+const DEFAULT_HEAD: &str = "HEAD";
+
+/// Runs `ci <arguments>`; `None` when the arguments name no command of it.
+pub fn run(workspace_root: &Utf8Path, arguments: &[String]) -> Option<anyhow::Result<ExitCode>> {
+    match arguments.split_first() {
+        Some((command, rest)) if command == "plan" => {
+            let request = plan_request(rest)?;
+
+            Some(plan::run_plan(workspace_root, &request).map(|()| ExitCode::SUCCESS))
+        }
+        _ => None,
+    }
+}
+
+/// The request of `plan --base <revision> [--head <revision>]`, or `None` when the arguments are not
+/// that.
+fn plan_request(arguments: &[String]) -> Option<PlanRequest> {
+    let (base, head) = match arguments {
+        [base_flag, base] if base_flag == "--base" => (base, DEFAULT_HEAD),
+        [base_flag, base, head_flag, head] if base_flag == "--base" && head_flag == "--head" => {
+            (base, head.as_str())
+        }
+        _ => return None,
+    };
+
+    if base.is_empty() {
+        return None;
+    }
+
+    Some(PlanRequest {
+        base: base.clone(),
+        head: head.to_owned(),
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn arguments(text: &str) -> Vec<String> {
+        text.split_whitespace().map(str::to_owned).collect()
+    }
+
+    #[test]
+    fn a_plan_needs_a_base_and_compares_head_by_default() {
+        let request = plan_request(&arguments("--base abc")).unwrap();
+        let ranged = plan_request(&arguments("--base abc --head def")).unwrap();
+
+        assert_eq!(
+            (request.base.as_str(), request.head.as_str()),
+            ("abc", "HEAD")
+        );
+        assert_eq!(ranged.head, "def");
+
+        for refused in ["", "--base", "--head def", "--base abc --head"] {
+            assert!(plan_request(&arguments(refused)).is_none(), "{refused}");
+        }
+    }
+}

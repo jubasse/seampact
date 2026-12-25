@@ -1,0 +1,177 @@
+//! `ci plan`: the selection of a change, printed and written to `GITHUB_OUTPUT`.
+
+use std::fs::OpenOptions;
+use std::io::Write;
+
+use anyhow::Context;
+use camino::Utf8Path;
+
+use super::crate_graph::CrateGraph;
+use super::outside_reads::OutsideReads;
+use super::selection::{CrateSelection, OracleSelection, Repository, Selection};
+use super::touched_paths::touched_paths;
+
+/// The variable GitHub Actions names the file of a step's outputs with.
+const OUTPUT_FILE_VARIABLE: &str = "GITHUB_OUTPUT";
+
+/// The word of `ci test` and `ci oracle` that selects everything.
+const WHOLE_WORKSPACE_WORD: &str = "--workspace";
+const EVERY_CASE_WORD: &str = "--all";
+
+/// How many paths a line of the summary names.
+const NAMED_PATHS: usize = 10;
+
+/// What one plan compares.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PlanRequest {
+    pub base: String,
+    pub head: String,
+}
+
+/// Prints what the change of `request` needs checked, and writes it to `GITHUB_OUTPUT` when set.
+pub fn run_plan(workspace_root: &Utf8Path, request: &PlanRequest) -> anyhow::Result<()> {
+    let touched = touched_paths(workspace_root, &request.base, &request.head)?;
+    let graph = CrateGraph::read(workspace_root)?;
+    let reads = OutsideReads::scan(workspace_root, &graph)?;
+    let selection = Repository {
+        root: workspace_root,
+        graph: &graph,
+        reads: &reads,
+    }
+    .select(&touched)?;
+    let outputs = outputs_of(&selection);
+
+    print_summary(request, touched.len(), &selection, &outputs);
+
+    write_outputs(&outputs)
+}
+
+/// The outputs, by name; an empty value is an empty selection.
+fn outputs_of(selection: &Selection) -> [(&'static str, String); 4] {
+    let crates = match &selection.crates {
+        CrateSelection::Workspace => WHOLE_WORKSPACE_WORD.to_owned(),
+        CrateSelection::Packages(packages) => joined(packages.iter().cloned()),
+    };
+    let apps: Vec<String> = selection
+        .apps
+        .iter()
+        .map(|family| format!("\"{}\"", family.as_str()))
+        .collect();
+
+    [
+        ("crates", crates),
+        (
+            "oracle",
+            joined(oracle_words(&selection.oracle).into_iter()),
+        ),
+        // JSON, so a job matrix reads it.
+        ("apps", format!("[{}]", apps.join(","))),
+        ("vitest", joined(selection.vitest.iter().cloned())),
+    ]
+}
+
+/// The arguments of `ci oracle`, one word a run.
+fn oracle_words(oracle: &OracleSelection) -> Vec<String> {
+    if oracle.everything {
+        return vec![EVERY_CASE_WORD.to_owned()];
+    }
+
+    let half = oracle.half.map(|half| format!("--half={half}"));
+    let tools = oracle.tools.iter().map(|tool| format!("--tool={tool}"));
+    let fixtures = oracle
+        .fixtures
+        .iter()
+        .map(|directory| format!("--fixtures={directory}"));
+
+    half.into_iter().chain(tools).chain(fixtures).collect()
+}
+
+fn joined(words: impl Iterator<Item = String>) -> String {
+    words.collect::<Vec<_>>().join(" ")
+}
+
+fn print_summary(
+    request: &PlanRequest,
+    touched_count: usize,
+    selection: &Selection,
+    outputs: &[(&str, String)],
+) {
+    println!(
+        "ci plan: {touched_count} paths touched from {} to {}",
+        request.base, request.head
+    );
+
+    print_paths("are in no row of the table", &selection.unknown_paths);
+    print_paths("select the whole workspace", &selection.workspace_paths);
+
+    if outputs
+        .iter()
+        .all(|(_, value)| value.is_empty() || value == "[]")
+    {
+        println!("ci plan: empty selection, nothing to test, compare or build");
+    }
+
+    for (name, value) in outputs {
+        println!("{name}={value}");
+    }
+}
+
+/// Says which paths widened the selection, so no wide run is left unexplained.
+fn print_paths(what: &str, paths: &[String]) {
+    if paths.is_empty() {
+        return;
+    }
+
+    let named: Vec<&str> = paths.iter().take(NAMED_PATHS).map(String::as_str).collect();
+
+    println!(
+        "ci plan: {} paths {what}, among them {}",
+        paths.len(),
+        named.join(", ")
+    );
+}
+
+fn write_outputs(outputs: &[(&str, String)]) -> anyhow::Result<()> {
+    let Some(path) = std::env::var_os(OUTPUT_FILE_VARIABLE) else {
+        return Ok(());
+    };
+    let mut file = OpenOptions::new()
+        .append(true)
+        .create(true)
+        .open(&path)
+        .with_context(|| format!("cannot open {OUTPUT_FILE_VARIABLE} {}", path.display()))?;
+
+    for (name, value) in outputs {
+        writeln!(file, "{name}={value}")
+            .with_context(|| format!("cannot write {OUTPUT_FILE_VARIABLE} {}", path.display()))?;
+    }
+
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use std::collections::BTreeSet;
+
+    use super::*;
+
+    #[test]
+    fn the_oracle_words_are_one_run_each_and_all_alone() {
+        let narrow = OracleSelection {
+            everything: false,
+            half: Some("tree.nodes"),
+            tools: BTreeSet::from(["cli"]),
+            fixtures: BTreeSet::from(["golden".to_owned()]),
+        };
+        let all = OracleSelection {
+            everything: true,
+            ..OracleSelection::default()
+        };
+
+        assert_eq!(
+            oracle_words(&narrow),
+            ["--half=tree.nodes", "--tool=cli", "--fixtures=golden"]
+        );
+        assert_eq!(oracle_words(&all), ["--all"]);
+    }
+}
