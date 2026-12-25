@@ -442,6 +442,25 @@ fn path_list(paths: &[Option<&str>]) -> Value {
     )
 }
 
+/// The listed paths whose `source` or `sha256` is not the hash of the file now in `directory`.
+///
+/// # Errors
+///
+/// When the manifest is no JSON.
+pub(crate) fn unhashed_manifest_paths(
+    manifest_text: &[u8],
+    directory: &Utf8Path,
+) -> Result<Vec<String>, String> {
+    let manifest: Value = serde_json::from_slice(manifest_text)
+        .map_err(|error| format!("the manifest is no JSON: {error}"))?;
+
+    Ok(manifest_files(&manifest)
+        .into_iter()
+        .filter(|file| !file_hash_mismatches("", file, directory).is_empty())
+        .map(|file| text_member(file, "path").unwrap_or_default().to_owned())
+        .collect())
+}
+
 /// The `source` and `sha256` of one Rust manifest entry against the bytes on disk.
 fn file_hash_mismatches(file_pointer: &str, file: &Value, directory: &Utf8Path) -> Vec<Mismatch> {
     let on_disk = text_member(file, "path")

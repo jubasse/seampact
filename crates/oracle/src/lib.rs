@@ -28,6 +28,7 @@ mod run_root;
 mod stabilized;
 mod subject;
 mod time_limit;
+mod tool_bless;
 mod tool_cases;
 mod tool_compare;
 mod tool_discovery;

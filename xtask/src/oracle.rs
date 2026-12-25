@@ -191,6 +191,7 @@ pub fn run_oracle_task(
     let tool_selection = ToolSelection {
         tool: request.tool,
         case_glob: request.selection.fixture_glob.clone(),
+        expected_files: request.selection.expected_files,
     };
 
     if request.tool.is_some() {
