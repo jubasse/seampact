@@ -9,7 +9,7 @@ use crate::compare::{Mismatch, MismatchKind, only_in_one, text_mismatches};
 use crate::stabilized::stabilized_text;
 use crate::tool_compare::{line_mismatches, manifest_mismatches, unparsable, yaml_mismatches};
 use crate::yaml_value::yaml_to_json;
-use crate::{OracleError, OutputFile, OutputKind};
+use crate::{BlessedFile, OracleError, OutputFile, OutputKind};
 
 /// How a tool output file is compared.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -49,6 +49,8 @@ pub(crate) enum CaseOutcome {
     NotPorted,
     InternalError(String),
     Compared(Vec<ComparedOutput>),
+    /// The expected files of a bless run.
+    Blessed(Vec<BlessedFile>),
 }
 
 /// The [`OutputFile`] of an output with no api.
@@ -119,14 +121,7 @@ pub(crate) fn compare_outputs(
     expected: Vec<NamedOutput>,
     actual: Vec<NamedOutput>,
 ) -> Result<Vec<ComparedOutput>, OracleError> {
-    let mut actual_by_name: IndexMap<String, NamedOutput> = actual
-        .into_iter()
-        .map(|mut output| {
-            output.text = stabilized_text(&output.name, &output.text, None);
-
-            (output.name.clone(), output)
-        })
-        .collect();
+    let mut actual_by_name = stabilized_by_name(actual);
     let mut compared = Vec::new();
 
     for expected_output in expected {
@@ -175,6 +170,38 @@ pub(crate) fn compare_outputs(
     }
 
     Ok(compared)
+}
+
+/// What a bless run writes below `case_directory`: every actual output, and the deletion of each
+/// expected one the run no longer produces.
+pub(crate) fn blessed_outputs(
+    case_directory: &Utf8Path,
+    expected: Vec<NamedOutput>,
+    actual: Vec<NamedOutput>,
+) -> Vec<BlessedFile> {
+    let actual_by_name = stabilized_by_name(actual);
+    let removed: Vec<BlessedFile> = expected
+        .into_iter()
+        .filter(|output| !actual_by_name.contains_key(&output.name))
+        .map(|output| BlessedFile::removed(case_directory.join(output.name)))
+        .collect();
+
+    actual_by_name
+        .into_values()
+        .map(|output| BlessedFile::written(case_directory.join(output.name), output.text))
+        .chain(removed)
+        .collect()
+}
+
+fn stabilized_by_name(outputs: Vec<NamedOutput>) -> IndexMap<String, NamedOutput> {
+    outputs
+        .into_iter()
+        .map(|mut output| {
+            output.text = stabilized_text(&output.name, &output.text, None);
+
+            (output.name.clone(), output)
+        })
+        .collect()
 }
 
 /// The mismatches below `prefix`: each pointer is prefixed, a text-only mismatch kept as it is.
@@ -257,6 +284,23 @@ mod tests {
                 ("kept.txt", vec![(Some("/1"), MismatchKind::Value)]),
                 ("expected-only.txt", vec![(Some(""), MismatchKind::Removed)]),
                 ("actual-only.txt", vec![(Some(""), MismatchKind::Added)]),
+            ]
+        );
+    }
+
+    #[test]
+    fn a_bless_writes_the_actual_files_and_removes_those_no_longer_produced() {
+        let blessed = blessed_outputs(
+            Utf8Path::new("case"),
+            vec![lines("kept.txt", "a\n"), lines("expected-only.txt", "x\n")],
+            vec![lines("kept.txt", "b\n")],
+        );
+
+        assert_eq!(
+            blessed,
+            vec![
+                BlessedFile::written("case/kept.txt".into(), "b\n"),
+                BlessedFile::removed("case/expected-only.txt".into()),
             ]
         );
     }

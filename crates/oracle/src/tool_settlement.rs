@@ -4,32 +4,40 @@
 use crate::differences::DIFFERENCES_FILE;
 use crate::matcher::{ComparedFile, DifferenceLedger, MatchOutcome};
 use crate::tool_outputs::CaseOutcome;
-use crate::{FirstFailure, ToolTally, ToolVerdict};
+use crate::{ExpectedFilesUse, FirstFailure, ToolTally, ToolVerdict};
 
 /// The ledger and the verdict that settled outcomes go into.
 pub(crate) struct ToolSettlement {
     ledger: DifferenceLedger,
     verdict: ToolVerdict,
+    expected_files: ExpectedFilesUse,
 }
 
 impl ToolSettlement {
-    pub(crate) fn new(ledger: DifferenceLedger) -> Self {
+    pub(crate) fn new(ledger: DifferenceLedger, expected_files: ExpectedFilesUse) -> Self {
         Self {
             ledger,
             verdict: ToolVerdict::default(),
+            expected_files,
         }
     }
 
-    /// The verdict with `tallies`, and a problem for each difference that matched no mismatch.
+    /// The verdict with `tallies`, and a problem for each difference that matched no mismatch; a
+    /// bless run compares nothing, so no difference is looked for.
     pub(crate) fn into_verdict(self, tallies: Vec<ToolTally>) -> ToolVerdict {
         let mut verdict = self.verdict;
 
         verdict.tallies = tallies;
-        verdict
-            .problems
-            .extend(self.ledger.stale_ids().into_iter().map(|id| {
-                format!("difference {id} matched no mismatch: delete it from {DIFFERENCES_FILE}")
-            }));
+
+        if self.expected_files == ExpectedFilesUse::Compare {
+            verdict
+                .problems
+                .extend(self.ledger.stale_ids().into_iter().map(|id| {
+                    format!(
+                        "difference {id} matched no mismatch: delete it from {DIFFERENCES_FILE}"
+                    )
+                }));
+        }
 
         verdict
     }
@@ -41,6 +49,13 @@ impl ToolSettlement {
         let outputs = match outcome {
             CaseOutcome::NotPorted => {
                 tally.not_ported += 1;
+
+                if self.expected_files == ExpectedFilesUse::Bless {
+                    self.verdict.problems.push(format!(
+                        "cannot bless {} case {case}: it is not ported",
+                        tally.tool.as_str()
+                    ));
+                }
 
                 return;
             }
@@ -54,6 +69,12 @@ impl ToolSettlement {
                 return;
             }
             CaseOutcome::Compared(outputs) => outputs,
+            CaseOutcome::Blessed(files) => {
+                tally.matching += 1;
+                self.verdict.blessed.extend(files);
+
+                return;
+            }
         };
 
         let mut has_failure = false;

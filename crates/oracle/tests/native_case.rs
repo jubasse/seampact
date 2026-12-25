@@ -211,6 +211,7 @@ fn run_native_case(name: &str, subject: &NativeSubject) -> ToolVerdict {
     let selection = ToolSelection {
         tool: Some(Tool::Cli),
         case_glob: None,
+        ..ToolSelection::default()
     };
 
     run_tools(&root, &selection, subject, NonZeroUsize::MIN).unwrap()
@@ -286,6 +287,7 @@ fn the_verdict_of_many_cases_is_the_same_on_one_thread_and_on_several() {
     let selection = ToolSelection {
         tool: Some(Tool::Cli),
         case_glob: None,
+        ..ToolSelection::default()
     };
 
     let alone = run_tools(&root, &selection, &changed, NonZeroUsize::MIN).unwrap();
