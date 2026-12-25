@@ -2,9 +2,9 @@
 
 `contract/api.yaml` describes a small notes api. seampact generates the Laravel server (`api/app/Generated`) and the Vue (TanStack Query) client (`src/__generated__`) from it. One app rule, in `api/app/Rules`, refuses a title of only spaces, which the contract cannot say.
 
-Two configs, since two runners generate: `seampact.config.yaml` (the Node CLI, the Vue client) and `api/seampact.config.template.yaml` (Composer, the Laravel server).
+Two configs, since two runners generate: `seampact.config.yaml` (the `seampact` binary, the Vue client) and `api/seampact.config.template.yaml` (Composer, the Laravel server).
 
-Run these in this folder, after `pnpm install` at the root of the repository. You need Composer and PHP 8.3.36 or later, 8.4.27 or later, or 8.5.12 or later (the floors of `api/composer.json`).
+Run these in this folder, after `pnpm install` at the root of the repository. `pnpm generate` runs the `seampact` binary `SEAMPACT_BIN` names (absolute path; `cargo build -p seampact-cli` builds `target/debug/seampact`). You need Composer and PHP 8.3.36 or later, 8.4.27 or later, or 8.5.12 or later (the floors of `api/composer.json`).
 
 ```sh
 cp .env.example .env                  # the api URL the Vue app calls

@@ -1,16 +1,17 @@
 // Generates the Laravel app's code from the contract. The Composer runner reads a bundle, so this packs the contract
-// with the seampact CLI into a local git repository, pins it in api/seampact.config.yaml, then runs `seampact generate`
+// with the binary `SEAMPACT_BIN` names into a local git repository, pins it in api/seampact.config.yaml, then runs `seampact generate`
 // in api/. A real app pins a published bundle instead: see docs/features/sharing-contracts.md.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { requiredSeampactBinary } from "../../../scripts/consumers/seampact-binary.ts";
 
 const exampleDirectory = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const apiDirectory = join(exampleDirectory, "api");
 const contractRepository = join(exampleDirectory, ".contract-repo");
 const contractTag = "v1.0.0";
-const seampactCli = join(exampleDirectory, "node_modules/@seampact/cli/src/bin.ts");
+const seampact = requiredSeampactBinary();
 
 function run(command: string, args: string[], directory: string): string {
   return execFileSync(command, args, {
@@ -25,11 +26,8 @@ function bundleContract(): string {
   mkdirSync(contractRepository);
 
   const printed = run(
-    process.execPath,
+    seampact,
     [
-      "--import",
-      "tsx",
-      seampactCli,
       "bundle",
       "--out",
       join(contractRepository, "bundle"),

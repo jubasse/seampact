@@ -2,7 +2,7 @@ dir	examples/nextjs	seampact-example-nextjs	contract/api.yaml describes a small 
 sub	examples/nextjs/scripts	
 sub	examples/nextjs/src	
 file	examples/nextjs/README.md	contract/api.yaml describes a small notes api.
-doc	examples/nextjs/README.md	#	Next.js from one contract		
+doc	examples/nextjs/README.md	#	Next.js from one contract		seampact-cli
 file	examples/nextjs/next.config.ts	
 sym	examples/nextjs/next.config.ts	API_URL_VARIABLE	constant	private		
 sym	examples/nextjs/next.config.ts	nextConfig	constant	private		

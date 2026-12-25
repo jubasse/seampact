@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "generate": "pnpm generate:web && pnpm generate:api",
-    "generate:web": "node --import tsx node_modules/@seampact/cli/src/bin.ts generate",
+    "generate:web": "\"${SEAMPACT_BIN:?set SEAMPACT_BIN to the absolute path of a seampact binary}\" generate",
     "generate:api": "tsx scripts/generate-api.ts",
     "check:types": "vue-tsc --noEmit",
     "build": "vite build",

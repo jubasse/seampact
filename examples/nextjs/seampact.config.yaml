@@ -4,17 +4,17 @@ sources:
     path: ./contract
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: ts
     apis: [notes]
   # The Next.js server imports without an extension and the fetch client with `.js`: each links its own types entry.
   - id: types-nextjs
-    use: "@seampact/codegen-ts"
+    use: ts
     apis: [notes]
   - id: validators
-    use: "@seampact/codegen-zod"
+    use: zod
     apis: [notes]
   - id: server
-    use: "@seampact/codegen-nextjs"
+    use: nextjs
     apis: [notes]
     options:
       bodyValidation: true
@@ -22,12 +22,12 @@ targets:
       types: types-nextjs
       validators: validators
   - id: client
-    use: "@seampact/codegen-fetch"
+    use: fetch
     apis: [notes]
     link:
       types: types
   - id: queries
-    use: "@seampact/codegen-react"
+    use: react
     apis: [notes]
     options:
       query: tanstack

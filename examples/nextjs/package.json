@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "generate": "node --import tsx node_modules/@seampact/cli/src/bin.ts generate",
+    "generate": "\"${SEAMPACT_BIN:?set SEAMPACT_BIN to the absolute path of a seampact binary}\" generate",
     "check:types": "tsc --noEmit",
     "dev": "next dev --webpack",
     "build": "next build --webpack",
