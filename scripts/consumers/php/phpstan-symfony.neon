@@ -1,0 +1,6 @@
+includes:
+  - phpstan.neon
+parameters:
+  # The configurator functions (`service()`, `tagged_iterator()`) live in a class file no autoloader loads for them.
+  scanFiles:
+    - %currentWorkingDirectory%/vendor/symfony/dependency-injection/Loader/Configurator/ContainerConfigurator.php

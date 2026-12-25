@@ -9,6 +9,7 @@ sym	scripts/consumers/php/php-app.ts	closeAll	function	private	3
 sym	scripts/consumers/php/php-app.ts	dispatcherTo	function	private	2	PHP's built-in server closes the connection after its response, which frees the process for the next request.
 sym	scripts/consumers/php/php-app.ts	startPhpApp	function	export		Serves the app in [appDirectory] through its `public/index.php`, with [env] added to its environment.
 sym	scripts/consumers/php/php-app.ts	startPhpProcesses	function	private	2	
+file	scripts/consumers/php/static-checks.sh	Static checks of the PHP an assembled and installed consumer app generated: `static-checks.sh <app>`.
 file	scripts/consumers/php/use-binary.php	Points an assembled PHP consumer at the `seampact` binary `SEAMPACT_BIN` names: `php use-binary.php <app>` gives the launcher of `seampac...
 sym	scripts/consumers/php/use-binary.php	aliasedConstraint	variable	public	-	
 sym	scripts/consumers/php/use-binary.php	binary	variable	public	-	
