@@ -72,7 +72,7 @@ proofs:
       - 'hono: packages/targets/codegen-hono/src/generation-proofs.test.ts#the decide request of a right or rule without params admits no params'
   - id: CHK-090
     refusals:
-      - 'nestjs: packages/targets/codegen-nestjs/src/authored-surface.test.ts#a right''s custom metadata is refused by name, not dropped'
+      - 'nestjs: fixtures/expected/cli/family-nestjs-golden-extensions/cli/01-transcript.json#right.extensions.unsupported'
   - id: CHK-099
     fixtures: [fixtures/golden/reference]
     tests:
@@ -87,7 +87,7 @@ proofs:
       - 'nestjs: packages/targets/codegen-nestjs/src/authored-surface.test.ts#generated types list the properties of every object schema in authored order'
   - id: CHK-146
     refusals:
-      - 'nestjs: packages/targets/codegen-nestjs/src/authored-surface.test.ts#a codeName on a property is refused by name, as the options codeName, suffixes and perOperation are'
+      - 'nestjs: crates/plan/src/validators/schema_plan.rs#a_property_code_name_is_refused_at_its_member'
   - id: CHK-154
     fixtures: [fixtures/golden/reference]
     tests:

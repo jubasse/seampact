@@ -67,7 +67,7 @@ proofs:
   - id: CHK-048
     fixtures: [fixtures/golden/extensions]
     refusals:
-      - 'fetch: packages/targets/codegen-fetch/src/reference-client.test.ts#an enum fallback is refused by name by the types the client is generated beside'
+      - 'fetch: fixtures/expected/cli/family-fetch-golden-extensions/cli/01-transcript.json#enum.fallback.unsupported'
   - id: CHK-049
     fixtures: [fixtures/golden/reference]
     tests:
@@ -109,8 +109,8 @@ proofs:
   - id: CHK-126
     fixtures: [fixtures/golden/reference]
     refusals:
-      - 'fetch: packages/targets/codegen-fetch/src/codeless-error-refused.test.ts#an error format that writes the code only inside a text template is refused by name'
-      - 'axios: packages/targets/codegen-axios/src/refused-forms.test.ts#an error format that writes the code only inside a text template is refused by name'
+      - 'fetch: crates/plan/tests/client_plan.rs#an_error_format_that_writes_the_code_only_inside_a_text_template_is_refused_by_name'
+      - 'axios: crates/plan/tests/client_plan.rs#an_error_format_that_writes_the_code_only_inside_a_text_template_is_refused_by_name'
   - id: CHK-077
     fixtures: [fixtures/golden/reference]
     tests:
