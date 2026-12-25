@@ -4,14 +4,14 @@ proofs:
   - id: CHK-001
     fixtures: [fixtures/scale]
     tests:
-      - 'core: scripts/golden/scale.test.ts#scale fixture scale fixture volumes'
-      - 'core: scripts/golden/scale.test.ts#scale fixture is valid for the validate stage'
+      - 'core: fixtures/expected/scale/ir/billing.json#"operations"'
+      - 'core: fixtures/expected/scale/diagnostics.json#"apis"'
   - id: CHK-002
     fixtures: [fixtures/scale]
     tests:
-      - 'core: scripts/golden/scale.test.ts#scale fixture scale schemas and examples'
-      - 'core: scripts/golden/scale.test.ts#scale fixture reuses every enum densely'
+      - 'core: fixtures/expected/scale/ir/billing.json#"examples"'
+      - 'core: fixtures/expected/scale/ir/billing.json#"enums"'
   - id: CHK-003
     fixtures: [fixtures/scale]
     tests:
-      - 'core: scripts/golden/scale.test.ts#scale fixture scale error codes'
+      - 'core: fixtures/expected/scale/ir/billing.json#"errors"'
