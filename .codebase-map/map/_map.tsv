@@ -172,14 +172,14 @@ doc	ARCHITECTURE.md	###	3.4 Add a pack		pack-hal
 doc	ARCHITECTURE.md	##	4. Before you open a PR		
 file	CLAUDE.md	
 file	CONTRIBUTING.md	Requirements: Node 24 (see .nvmrc) and pnpm 12 (pinned by packageManager; corepack enable selects it).
-doc	CONTRIBUTING.md	#	Contributing		hooks ir seampact-compiler signed-webhooks
+doc	CONTRIBUTING.md	#	Contributing		hooks ir seampact-compiler signed-webhooks xtask
 doc	CONTRIBUTING.md	##	Setup		hooks ir seampact-compiler signed-webhooks
 doc	CONTRIBUTING.md	##	The gate		
 doc	CONTRIBUTING.md	###	Agent map		
 doc	CONTRIBUTING.md	##	Conventions		
 doc	CONTRIBUTING.md	##	Git flow		
 doc	CONTRIBUTING.md	##	Release		
-doc	CONTRIBUTING.md	##	CI		
+doc	CONTRIBUTING.md	##	CI		xtask
 doc	CONTRIBUTING.md	##	Dependencies		
 file	PORTING.md	The rulebook every port lane follows.
 doc	PORTING.md	#	Porting rules: TypeScript to Rust (2.0.0)		bundle-fetch format generate js json xtask
