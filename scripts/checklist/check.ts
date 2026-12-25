@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
 import type { CiJobResult } from "./ci-jobs.ts";
@@ -13,6 +13,7 @@ import {
 import { loadModel } from "./load.ts";
 import type { Item, Model, Problem, Proof, TestRef } from "./model.ts";
 import { CHECKLIST_FILE, chkNumber } from "./model.ts";
+import { holdsNamedTest } from "./named-test.ts";
 import type { ItemDeferred } from "./release-scope.ts";
 import {
   type DeclaredDeferral,
@@ -111,6 +112,8 @@ export function checkModel(
         if (o.consumers !== undefined && !existsSync(join(o.consumers, t.path)))
           at(`test-consumer test file does not exist: ${t.path} (under ${o.consumers})`);
       } else if (!existsSync(join(o.root, t.path))) at(`test file does not exist: ${t.path}`);
+      else if (!holdsNamedTest(t.path, () => readFileSync(join(o.root, t.path), "utf8"), t.name))
+        at(`test does not exist: ${t.name} in ${t.path}`);
     }
   }
 
