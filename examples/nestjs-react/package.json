@@ -24,12 +24,6 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@seampact/cli": "workspace:*",
-    "@seampact/codegen-fetch": "workspace:*",
-    "@seampact/codegen-nestjs": "workspace:*",
-    "@seampact/codegen-react": "workspace:*",
-    "@seampact/codegen-ts": "workspace:*",
-    "@seampact/codegen-zod": "workspace:*",
     "@types/node": "24.19.2",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
