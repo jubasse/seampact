@@ -230,11 +230,13 @@ type IdempotencyStore interface {
 
 ### Replies and errors
 
-The boundary encodes with `encoding/json/v2` and its own options and writes the status, headers and body once: no app serializer, gin build tag or error handler changes the wire. It recovers a panic on its own routes as an unknown error, except `http.ErrAbortHandler`: the core releases the claim and returns an abort outcome, and the adapter ends the connection. The echo and gin adapters raise the panic again. An adapter whose framework runs handlers in a goroutine of its own must not: nothing recovers it there, and the process exits. Once the client is gone, a handler's `context.Canceled` is not reported and the idempotency claim is released.
+The boundary encodes with `encoding/json/v2` and its own options and writes the status, headers and body once: no app serializer, gin build tag or error handler changes the wire. It recovers a panic on its own routes as an unknown error, except `http.ErrAbortHandler`: the core releases the claim and returns an abort outcome, and the adapter ends the connection. The echo adapter raises the panic again. On gin that does not end the connection: `gin.Recovery`, which `gin.Default` installs, swallows this panic and the client gets an empty 200, and `gin-contrib/timeout` answers its stack in debug mode. What the gin adapter does instead is open: answering the api's internal error was tried behind every stack of "Spike" and works. An adapter whose framework runs handlers in a goroutine of its own must not: nothing recovers it there, and the process exits. Once the client is gone, a handler's `context.Canceled` is not reported and the idempotency claim is released.
 
 To know that a hook wrote, the echo adapter puts its own recording writer in the context while the steps run, and also reads `Committed` before and after them. `Committed` alone misses it: behind `Gzip`, a status without a body, or a body under `MinLength`, waits in the middleware's buffer. One case stays unseen: a middleware placed after `Gzip` that writes such a reply and then still calls `next`. Both replies then leave as one, longer than the declared length, and `net/http` sends an empty, cut response. The guide says that a middleware which answers must not call `next`.
 
-The adapter sets `Content-Length`; echo's `Gzip` removes it when it compresses. The guide names echo's `ContextTimeout` for timeouts, and not `http.TimeoutHandler` through `echo.WrapMiddleware`: once that one expires, the handler still runs on a context that echo has given to another request, with or without a contract route.
+The gin adapter does the same with a writer of its own type, since gin's `Written` misses a body held by `gin-contrib/gzip` under its minimum length or by `gin-contrib/timeout`. A status that a hook sets without writing stays pending on gin, and the reply's status replaces it. What a middleware wrote before the boundary is read once, at entry, from `Written` and `Size`, and not after the request's deadline: `gin-contrib/timeout` then writes both without a lock. Two cases stay unseen, for a middleware that answers and still calls `Next`: a body under `gzip`'s minimum length, and a status alone behind `timeout`. The client then gets both replies mixed.
+
+The echo adapter sets `Content-Length`, and echo's `Gzip` removes it when it compresses. The gin adapter leaves it to `net/http`: `gin-contrib/gzip` sends a reply whose declared length is under its minimum as plain text labelled `gzip`. The gin guide puts `gzip` after `timeout`: the other order loses compressed replies, without any boundary too. The guide names echo's `ContextTimeout` for timeouts, and not `http.TimeoutHandler` through `echo.WrapMiddleware`: once that one expires, the handler still runs on a context that echo has given to another request, with or without a contract route.
 
 No outgoing check is installed. ADR 0016 needs one because app filters may answer on a contract route; here only the boundary writes once its handler has started. The targets thus have no `responses` nor `bodyValidation` option. A middleware that rewrites a reply afterwards is not checked, and the guide says so.
 
@@ -380,7 +382,6 @@ Each lane is one PR and ends green.
 go-1 checks these before anything is built on them. One that fails reopens its section.
 
 5. Whether gin's advisories in `x/net`, `x/crypto` and `quic-go` are reachable, and the patched versions build with gin v1.12.0.
-6. gin's `Written` seen from the boundary behind compression and timeout middleware.
 7. The mapping of validator's namespaces to pointers, map keys holding a `.` included.
 8. The module paths on the public proxy and checksum database, whose entries are permanent: the first pre-release proves them, not go-1.
 9. Telling another api's route on gin by the adapter's handler function in `RouteInfo`.
@@ -436,6 +437,13 @@ The same boundary on gin v1.12.0:
 |---|---|
 | a contract route refused over an app's same route, another parameter name or a catch-all | one error per route; the app's routes and the other operations still serve |
 | 5000 random sets of eight routes, about 14,500 conflicts recovered, each set compared with an engine that never met its refused routes | the same `Routes()` and the same answers; with malformed parameter names too, other answers and panics while serving |
+| a hook that writes a body, a refusal, a status or a flush, behind eleven stacks of `Recovery`, `gin-contrib/gzip` v1.2.11 with and without a minimum length, and `gin-contrib/timeout` v1.2.6 | the answer of a bare gin route that does the same, one report; `Written` alone misses it behind `gzip` with a minimum length and behind `timeout` |
+| a middleware that writes and calls `Next`, behind the same | seen, but for the two cases of "Replies and errors" |
+| replies of 100 and 5000 bytes, a refusal, a 204 and a `HEAD`, behind the same | whole, and compressed ones decode; `timeout` inside `gzip` loses the long one, on gin alone too |
+| `http.ErrAbortHandler` in the handler, raised again | the connection ends without `Recovery`; an empty 200 with it |
+| the same, answered instead | `api.internal` behind every stack; the claim is released both times |
+| a handler that waits for the deadline of `timeout`; one that ignores it, then a retry | the middleware's 408; the retry gets the kept 201, one handler call |
+| 8000 concurrent replies within 1 ms of that deadline | a whole 201 or a whole 408, no report, no data race |
 
 The adapter module must require echo's floor, not its latest version: Go takes the highest version any module asks for, so an app could otherwise not stay on the floor.
 
