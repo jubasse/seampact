@@ -26,16 +26,20 @@ pub(crate) fn read_native_tree(
     repository_root: &Utf8Path,
     case_path: &str,
 ) -> Result<IndexMap<String, ExpectedWrittenFile>, OracleError> {
-    let tree_directory = tree_directory_of(repository_root, case_path)?;
-    let mut names = Vec::new();
+    let tree_directory = native_tree_directory(repository_root, case_path)?;
 
-    files_below(&tree_directory, "", &mut names)?;
-    names.sort();
+    if !tree_directory.is_dir() {
+        return Err(OracleError::Shape {
+            path: tree_directory,
+            problem: format!(
+                "no tree is recorded for {case_path}: record it with `cargo xtask oracle --bless`"
+            ),
+        });
+    }
 
     let mut tree = IndexMap::new();
 
-    for name in names {
-        let relative = name.trim_start_matches('/').to_owned();
+    for relative in native_tree_paths(&tree_directory)? {
         let bytes =
             std::fs::read(tree_directory.join(&relative)).map_err(|source| OracleError::Read {
                 path: tree_directory.join(&relative),
@@ -55,9 +59,31 @@ pub(crate) fn read_native_tree(
     Ok(tree)
 }
 
+/// The files of the tree in `tree_directory`, by path relative to it, in order; none when the
+/// directory is not there yet.
+///
+/// # Errors
+///
+/// [`OracleError::Read`] when the directory cannot be listed.
+pub(crate) fn native_tree_paths(tree_directory: &Utf8Path) -> Result<Vec<String>, OracleError> {
+    let mut names = Vec::new();
+
+    files_below(tree_directory, "", &mut names)?;
+    names.sort();
+
+    Ok(names
+        .iter()
+        .map(|name| name.trim_start_matches('/').to_owned())
+        .collect())
+}
+
 /// `fixtures/expected/native/<id>/<variant>` of the case: the id is the longest recorded target id
-/// the case name continues, the variant the rest.
-fn tree_directory_of(
+/// the case name continues, the variant the rest. The variant directory may not exist yet.
+///
+/// # Errors
+///
+/// [`OracleError::Shape`] when no recorded target id starts the case name.
+pub(crate) fn native_tree_directory(
     repository_root: &Utf8Path,
     case_path: &str,
 ) -> Result<Utf8PathBuf, OracleError> {
@@ -92,15 +118,7 @@ fn tree_directory_of(
         })
         .ok_or_else(|| shape(format!("no recorded target id starts {case_name}")))?;
 
-    let directory = native_root.join(id).join(variant);
-
-    if !directory.is_dir() {
-        return Err(shape(format!(
-            "no tree is recorded for {case_name}, expected {directory}; run the native recorder"
-        )));
-    }
-
-    Ok(directory)
+    Ok(native_root.join(id).join(variant))
 }
 
 #[cfg(test)]

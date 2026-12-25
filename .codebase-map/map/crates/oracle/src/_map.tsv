@@ -256,8 +256,9 @@ sym	crates/oracle/src/native_tokens.rs	word_or_prefixed_string_length	function	p
 file	crates/oracle/src/native_tree.rs	The recorded trees of the native cases: what a 1.x native runtime wrote, which is the TypeScript side of a `native-*` case.
 sym	crates/oracle/src/native_tree.rs	NATIVE_CASE_PREFIX	constant	private		The name prefix of a native case directory.
 sym	crates/oracle/src/native_tree.rs	NATIVE_TREE_DIRECTORY	constant	private		The directory below the repository root that holds one directory per native target id, and below it one tree per case variant.
+sym	crates/oracle/src/native_tree.rs	native_tree_directory	function	pub(crate)	2	`fixtures/expected/native/<id>/<variant>` of the case: the id is the longest recorded target id the case name continues, the variant the ...
+sym	crates/oracle/src/native_tree.rs	native_tree_paths	function	pub(crate)	2	The files of the tree in `tree_directory`, by path relative to it, in order; none when the directory is not there yet.
 sym	crates/oracle/src/native_tree.rs	read_native_tree	function	pub(crate)		The files the 1.x runtime wrote for the native case at `case_path` (`.../native-<id>-<variant>`), by path relative to the project root, w...
-sym	crates/oracle/src/native_tree.rs	tree_directory_of	function	private	2	`fixtures/expected/native/<id>/<variant>` of the case: the id is the longest recorded target id the case name continues, the variant the ...
 file	crates/oracle/src/php_install.rs	The installed packages a PHP app of the harness holds, which `generate` and `check` read.
 sym	crates/oracle/src/php_install.rs	BARE_PROJECT	constant	private		Its autoload maps every directory below the root, so any `outDir` loads.
 sym	crates/oracle/src/php_install.rs	COMPOSER_FILE	constant	private		
@@ -412,11 +413,13 @@ sym	crates/oracle/src/time_limit.rs	State	struct	private
 sym	crates/oracle/src/time_limit.rs	TimeLimitAction	typedef	pub		What runs on the watching thread when a fixture passes the limit while the subject is still working on it, given the fixture path and the...
 sym	crates/oracle/src/time_limit.rs	Watched	struct	private		The fixture being compared and when it stops being on time.
 sym	crates/oracle/src/time_limit.rs	watch	function	private	2	
-file	crates/oracle/src/tool_bless.rs	The expected files of a bless run for the CLI cases, a transcript or a recorded call, in the shape the comparison reads.
+file	crates/oracle/src/tool_bless.rs	The expected files of a bless run for the CLI cases, a transcript, a recorded call or a native tree, in the shape the comparison reads.
 sym	crates/oracle/src/tool_bless.rs	TARBALL_EXTENSION	constant	private		The extension of a written archive, whose entries the expected files list.
 sym	crates/oracle/src/tool_bless.rs	blessed_written_files	function	private	3	The `written` member of a blessed file: each file written under `root`, in path order.
+sym	crates/oracle/src/tool_bless.rs	native_tree_files	function	pub(crate)		The tree of a native case in `tree_directory`: each file written under `root` in its stable form, and the deletion of each file of the tr...
 sym	crates/oracle/src/tool_bless.rs	number	function	private	4	
 sym	crates/oracle/src/tool_bless.rs	recorded_call_text	function	pub(crate)		The file of a recorded call with what the replay in `root` gave: the call is kept, `result` (already stable) and the written files are re...
+sym	crates/oracle/src/tool_bless.rs	stable_files_in_order	function	private	3	The files written under `root` as the expected side holds them, in path order, once every written manifest has been checked to hash the f...
 sym	crates/oracle/src/tool_bless.rs	transcript_text	function	pub(crate)		The `cli/transcript.json` of a command that ran in `root`.
 sym	crates/oracle/src/tool_bless.rs	written_state	function	private	2	One written file: its hash, its text when UTF-8 and the entries of an archive.
 file	crates/oracle/src/tool_cases.rs	The tool cases of layer 3.2 and their expected files, read as `scripts/oracle/README.md` ("Tool outputs") writes them.
@@ -542,6 +545,7 @@ sym	crates/oracle/src/tool_run_cli.rs	NOT_BUILT_CODE	constant	private		The code 
 sym	crates/oracle/src/tool_run_cli.rs	STDERR_STREAM	constant	pub(crate)		
 sym	crates/oracle/src/tool_run_cli.rs	STDOUT_STREAM	constant	pub(crate)		The names a command's streams are stabilised under: they hold no source.
 sym	crates/oracle/src/tool_run_cli.rs	ToolRun.blessed_command_case	method	private	2	
+sym	crates/oracle/src/tool_run_cli.rs	ToolRun.blessed_native_command_case	method	private	2	The tree of a native case is blessed from its `generate`; its other commands hold nothing, so each must still exit 0 and write no file.
 sym	crates/oracle/src/tool_run_cli.rs	ToolRun.cli_case	method	pub(crate)		Runs the steps of a CLI case on one root, comparing each command with its transcript or blessing it; the first command not ported, or fai...
 sym	crates/oracle/src/tool_run_cli.rs	ToolRun.cli_transcript	method	private	3	What the subject answered for `command`: its transcript, or the outcome that ends the case (not ported, not built, or an internal error).
 sym	crates/oracle/src/tool_run_cli.rs	ToolRun.command_case	method	private	2	
@@ -559,9 +563,11 @@ sym	crates/oracle/src/tool_run_cli.rs	expected_bytes_below	function	private	2
 sym	crates/oracle/src/tool_run_cli.rs	file_only_on_one_side	function	private	3	
 sym	crates/oracle/src/tool_run_cli.rs	generated_mismatch	function	private	2	The one mismatch of a generated file: present on one side only, not text, or its tokens.
 sym	crates/oracle/src/tool_run_cli.rs	in_utf16_order	function	pub(crate)	2	`paths` in UTF-16 code unit order, as the TypeScript harness sorts the removed files.
+sym	crates/oracle/src/tool_run_cli.rs	is_generate	function	private	3	
 sym	crates/oracle/src/tool_run_cli.rs	manifest_directories_on_disk	function	private	2	The directories of the manifests under `root` once the step ran, so a file rewritten without its manifest still belongs to its generated ...
 sym	crates/oracle/src/tool_run_cli.rs	manifest_file_mismatches	function	private	2	The mismatches of a manifest written by one side or both.
 sym	crates/oracle/src/tool_run_cli.rs	manifest_owner	function	private	2	The owner a written manifest of `directory` names, the TypeScript one first.
+sym	crates/oracle/src/tool_run_cli.rs	native_bless_problem	function	private	2	Why the answer to a command of a native case cannot be blessed.
 sym	crates/oracle/src/tool_run_cli.rs	path_below	function	private	3	
 sym	crates/oracle/src/tool_run_cli.rs	read_text	function	private	3	
 sym	crates/oracle/src/tool_run_cli.rs	run_root_of	function	private	3	
