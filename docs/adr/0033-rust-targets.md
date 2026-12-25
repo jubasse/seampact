@@ -39,7 +39,7 @@ Three crates on crates.io, at the generators' version ([ADR 0025](0025-runtime-p
 
 | Crate | Holds | Imports |
 |---|---|---|
-| `seampact-runtime` | neutral request and reply types (method, status, headers as bytes); the raw-path match, body decoding, issues, reply and error rendering; the hook result types, the idempotency store trait and its claim guard; the version constant | `serde`, `serde_json`, `flate2`, `form_urlencoded`, `percent-encoding`, `regex`, `sha2`, `tracing`; `validator` behind the feature of that name. No framework, no `http`, no tokio |
+| `seampact-runtime` | neutral request and reply types (method, status, headers as bytes); the raw-path match, body decoding, issues, reply and error rendering; the hook result types, the idempotency store trait and its claim guard; the version constant | `serde`, `serde_json`, `flate2`, `percent-encoding`, `regex`, `sha2`, `tracing`; `validator` behind the feature of that name. No framework, no `http`, no tokio |
 | `seampact-axum` | the body read, the conversion of requests and replies, the panic catch, the guard's spawner, `Options` | `seampact-runtime`, `axum` 0.8, `tokio` (`rt`), `futures-util` |
 | `seampact-actix-web` | the same for actix-web | `seampact-runtime`, `actix-web` 4.18.2 or later without its default features, `futures-util` |
 
@@ -249,6 +249,20 @@ The order is ADR 0012's ([The check order](0012-access-hooks/05-the-check-order.
 - The async orchestration is generated per operation in `router.rs`: 34 lines on axum and 38 on actix-web for one `PATCH`.
 - Patterns run on the `regex` crate: [ADR 0003 section 9](0003-schema-language/09-portable-regular-expressions.md) keeps only patterns a linear engine reads.
 - The decoder refuses a duplicate member as a malformed body, as the Go targets do; `serde_json::Value` alone keeps the last.
+- The decoder follows the PHP and Python servers where Node accepts more. A client sees these differences; "400" is the invalid-request error of step 1:
+
+| Request | Rust | Node |
+|---|---|---|
+| A path parameter that is not UTF-8 (`%FF`) | 400, on that parameter | the validation reads the text still encoded |
+| A body that is not UTF-8 | 400 | the invalid bytes become U+FFFD |
+| A lone surrogate escape in a body (`"\ud800"`) | 400, as on Go | accepted |
+| A member twice in one object of a body | 400 | the last one counts |
+| A body nested deeper than 512 levels | 400 | no limit |
+| A number past every double in a body (`1e400`) | 400, before authentication | an issue of step 6, after it |
+| `Content-Encoding: br` | 415 | decoded, where the platform has a decoder |
+
+- Two answers follow Node where PHP differs. A path parameter that holds `;`, or decodes to `.` or `..`, is served; PHP answers 404. A body both over the limit and of another media type is a 415; PHP and Python answer 413.
+- `Content-Encoding: x-gzip` is a 415; PHP decodes it.
 - `Options` takes a `client_address` function, defaulting to the connection's peer: `ConnectInfo` on axum, present only when the app serves with it, and `peer_addr()` on actix-web. The default reads no forwarded header. A throttle keyed on an absent address refuses the request.
 
 ### Idempotency

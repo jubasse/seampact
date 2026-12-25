@@ -9,6 +9,14 @@ sym	rust/seampact-runtime/src/canonical_json.rs	push_list	function	private	3
 sym	rust/seampact-runtime/src/canonical_json.rs	push_object	function	private	2	
 sym	rust/seampact-runtime/src/canonical_json.rs	push_string	function	private	3	
 sym	rust/seampact-runtime/src/canonical_json.rs	push_value	function	private		
+file	rust/seampact-runtime/src/content_coding.rs	The compression of a request body, undone within the route's limit.
+sym	rust/seampact-runtime/src/content_coding.rs	ContentCoding	enum	pub(crate)		A `Content-Encoding` the boundary reads.
+sym	rust/seampact-runtime/src/content_coding.rs	ContentCoding.decode	method	pub(crate)		The decoded bytes.
+sym	rust/seampact-runtime/src/content_coding.rs	ContentCoding.from_header	method	pub(crate)		The coding a header value names, whatever its case; none for one the boundary does not read.
+sym	rust/seampact-runtime/src/content_coding.rs	DecodeCodingError	enum	pub(crate)		Why a body could not be decoded.
+sym	rust/seampact-runtime/src/content_coding.rs	INFLATE_STEP_BYTES	constant	private		How much room each step of the zlib decoder gets.
+sym	rust/seampact-runtime/src/content_coding.rs	gunzip	function	private	2	
+sym	rust/seampact-runtime/src/content_coding.rs	inflate	function	private	2	Drives the decoder by hand: `flate2::read::ZlibDecoder` gives a stream cut short as if it were whole.
 file	rust/seampact-runtime/src/digest.rs	The SHA-256 digests of the boundary, with the same bytes on every seampact server target.
 sym	rust/seampact-runtime/src/digest.rs	BASE64_URL_ALPHABET	constant	private		
 sym	rust/seampact-runtime/src/digest.rs	IdempotencyKeyParts	struct	pub		What keeps the idempotency keys of two callers, operations or apis apart.
@@ -18,6 +26,123 @@ sym	rust/seampact-runtime/src/digest.rs	idempotency_key	function	pub		The fixed-
 sym	rust/seampact-runtime/src/digest.rs	list_digest	function	private	4	
 sym	rust/seampact-runtime/src/digest.rs	strong_etag	function	pub		The strong `ETag` of a reply's body bytes, quotes included.
 sym	rust/seampact-runtime/src/digest.rs	throttle_key	function	pub		The fixed-size key of a throttle bucket, from the values the contract keys it on.
+file	rust/seampact-runtime/src/headers.rs	Header fields as bytes, whatever the framework.
+sym	rust/seampact-runtime/src/headers.rs	Headers	struct	pub	2	Header fields in the order they were added, their names in lower case.
+sym	rust/seampact-runtime/src/headers.rs	Headers.append	method	pub		Adds a field after the others, keeping those of the same name.
+sym	rust/seampact-runtime/src/headers.rs	Headers.extend	method	public		
+sym	rust/seampact-runtime/src/headers.rs	Headers.fmt	method	public	3	
+sym	rust/seampact-runtime/src/headers.rs	Headers.from_iter	method	public		
+sym	rust/seampact-runtime/src/headers.rs	Headers.new	method	pub		No header field.
+sym	rust/seampact-runtime/src/headers.rs	Headers.text	method	pub(crate)	2	The values of a lower-case name joined as one text, each byte read as Latin-1.
+sym	rust/seampact-runtime/src/headers.rs	VALUE_SEPARATOR	constant	private		Between the values of a repeated header read as one, as the Web `Headers` joins them.
+file	rust/seampact-runtime/src/issue.rs	What a request got wrong, as the 400 of the contract reports it.
+sym	rust/seampact-runtime/src/issue.rs	Issue	struct	pub		One rule of the contract a request breaks.
+sym	rust/seampact-runtime/src/issue.rs	Issue.new	method	pub		An issue about the value at a JSON Pointer.
+sym	rust/seampact-runtime/src/issue.rs	RequestPart	enum	pub		The part of a request an issue is about.
+sym	rust/seampact-runtime/src/issue.rs	RequestPart.as_str	method	pub		The part as an issue names it.
+file	rust/seampact-runtime/src/json_number.rs	Numbers as the decoded request holds them: an integer whenever the value is one.
+sym	rust/seampact-runtime/src/json_number.rs	from_double	function	pub(crate)	2	The value of a double; none when it is infinite or not a number.
+sym	rust/seampact-runtime/src/json_number.rs	is_json_number	function	private	2	
+sym	rust/seampact-runtime/src/json_number.rs	parse	function	pub(crate)		The value of a JSON number text; none when the text is not one, or is past every double.
 file	rust/seampact-runtime/src/lib.rs	The framework-neutral steps the seampact Rust server targets run around an app's handlers.
 sym	rust/seampact-runtime/src/lib.rs	canonical_json	module	private		
+sym	rust/seampact-runtime/src/lib.rs	content_coding	module	private		
 sym	rust/seampact-runtime/src/lib.rs	digest	module	private		
+sym	rust/seampact-runtime/src/lib.rs	headers	module	private		
+sym	rust/seampact-runtime/src/lib.rs	issue	module	private		
+sym	rust/seampact-runtime/src/lib.rs	json_number	module	private		
+sym	rust/seampact-runtime/src/lib.rs	method	module	private		
+sym	rust/seampact-runtime/src/lib.rs	parameter	module	private		
+sym	rust/seampact-runtime/src/lib.rs	path_template	module	private		
+sym	rust/seampact-runtime/src/lib.rs	query	module	private		
+sym	rust/seampact-runtime/src/lib.rs	request	module	private		
+sym	rust/seampact-runtime/src/lib.rs	request_body	module	private		
+sym	rust/seampact-runtime/src/lib.rs	strict_json	module	private		
+file	rust/seampact-runtime/src/method.rs	The HTTP methods a contract declares.
+sym	rust/seampact-runtime/src/method.rs	Method	enum	pub		The method of a contract operation.
+sym	rust/seampact-runtime/src/method.rs	Method.as_str	method	pub		The method as a request line spells it.
+sym	rust/seampact-runtime/src/method.rs	Method.fmt	method	public	3	
+file	rust/seampact-runtime/src/parameter.rs	How the contract writes a parameter as text, and the value that text decodes to.
+sym	rust/seampact-runtime/src/parameter.rs	LIST_SEPARATOR	constant	private		Between the items of a list written as one value.
+sym	rust/seampact-runtime/src/parameter.rs	ParameterRule	struct	pub		A parameter the contract declares.
+sym	rust/seampact-runtime/src/parameter.rs	ParameterRule.decode	method	pub(crate)	3	The value of one occurrence of the parameter; for a repeated list, one of its items.
+sym	rust/seampact-runtime/src/parameter.rs	ParameterRule.new	method	pub		A parameter by its declared name, in lower case for a header.
+sym	rust/seampact-runtime/src/parameter.rs	ScalarDecoding	enum	pub		How one value is written.
+sym	rust/seampact-runtime/src/parameter.rs	ScalarDecoding.decode	method	pub(crate)	2	The value of a text already percent-decoded.
+sym	rust/seampact-runtime/src/parameter.rs	WireDecoding	enum	pub		How a parameter is written.
+file	rust/seampact-runtime/src/path_template.rs	The contract's paths, matched on the path as received.
+sym	rust/seampact-runtime/src/path_template.rs	ESCAPE_DIGITS	constant	private		
+sym	rust/seampact-runtime/src/path_template.rs	PathSegment	enum	pub		One segment of a contract path.
+sym	rust/seampact-runtime/src/path_template.rs	PathTemplate	struct	pub		A contract path, base path included, as `/v1/channels/{channelId}/tasks`.
+sym	rust/seampact-runtime/src/path_template.rs	PathTemplate.match_path	method	pub(crate)		The parameters of a path, still encoded; none when it is another path.
+sym	rust/seampact-runtime/src/path_template.rs	PathTemplate.new	method	pub		The path of these segments; none is the root path.
+sym	rust/seampact-runtime/src/path_template.rs	RawPathValues	struct	pub(crate)	4	The encoded parameters of a matched path.
+sym	rust/seampact-runtime/src/path_template.rs	RawPathValues.decode	method	pub(crate)		The decoded parameters by name, or the issue of the first that is not UTF-8.
+sym	rust/seampact-runtime/src/path_template.rs	RawPathValues.fmt	method	public	3	
+sym	rust/seampact-runtime/src/path_template.rs	decode_component	function	private	2	The decoded text; none when its bytes are not UTF-8.
+sym	rust/seampact-runtime/src/path_template.rs	has_malformed_escape	function	private	2	
+sym	rust/seampact-runtime/src/path_template.rs	is_under_base_path	function	pub		Whether a path as received is one of the base paths or lies below one, so the api answers its 404.
+sym	rust/seampact-runtime/src/path_template.rs	not_utf8_issue	function	private	2	
+file	rust/seampact-runtime/src/query.rs	The query parameters, decoded from the raw query as a form.
+sym	rust/seampact-runtime/src/query.rs	decode	function	pub(crate)		The members of a raw query by name.
+sym	rust/seampact-runtime/src/query.rs	decode_component	function	private	4	One form component: `+` is a space, a malformed escape stays, bytes that are not UTF-8 become U+FFFD.
+sym	rust/seampact-runtime/src/query.rs	find_rule	function	private	3	
+sym	rust/seampact-runtime/src/query.rs	member_value	function	private	2	
+file	rust/seampact-runtime/src/request.rs	Step 1 of the check order: the raw request read as the contract writes it.
+sym	rust/seampact-runtime/src/request.rs	DecodedRequest	struct	pub	3	A request as the contract's types write it, not validated yet.
+sym	rust/seampact-runtime/src/request.rs	DecodedRequest.body	method	pub	20	The body; none when none was sent, which differs from a `null` one.
+sym	rust/seampact-runtime/src/request.rs	DecodedRequest.fmt	method	public	5	
+sym	rust/seampact-runtime/src/request.rs	DecodedRequest.headers	method	pub	13	The declared headers by lower-case name.
+sym	rust/seampact-runtime/src/request.rs	DecodedRequest.path	method	pub	13	The path parameters by name.
+sym	rust/seampact-runtime/src/request.rs	DecodedRequest.query	method	pub	10	The query parameters by name, undeclared ones included.
+sym	rust/seampact-runtime/src/request.rs	DecodedRequest.raw_body	method	pub		The bytes a signature covers, when the contract keeps them and a body was sent.
+sym	rust/seampact-runtime/src/request.rs	RequestContract	struct	pub		What the contract says of an operation's request.
+sym	rust/seampact-runtime/src/request.rs	RequestContract.open	method	pub		Decodes all that comes before the body.
+sym	rust/seampact-runtime/src/request.rs	RequestHead	struct	pub	3	A request decoded up to its body.
+sym	rust/seampact-runtime/src/request.rs	RequestHead.body_limit_bytes	method	pub		The most bytes to read from the body; none when it is not to be read at all.
+sym	rust/seampact-runtime/src/request.rs	RequestHead.decode_body	method	pub		Completes the request with the bytes of its body as received, empty when there is none.
+sym	rust/seampact-runtime/src/request.rs	RequestHead.fmt	method	public	3	
+sym	rust/seampact-runtime/src/request.rs	RequestRefusal	enum	pub	6	Why step 1 refuses a request.
+sym	rust/seampact-runtime/src/request.rs	RequestRefusal.fmt	method	public	7	
+sym	rust/seampact-runtime/src/request.rs	decode_headers	function	private	2	A header the contract does not declare is ignored: clients and proxies add their own.
+file	rust/seampact-runtime/src/request_body.rs	What the contract accepts as a body, and the body decoded from its bytes.
+sym	rust/seampact-runtime/src/request_body.rs	BodyContract	struct	pub		The JSON body an operation accepts.
+sym	rust/seampact-runtime/src/request_body.rs	BodyContract.new	method	pub		A body of a media type, in lower case, whose bytes stay within a limit, compressed or not.
+sym	rust/seampact-runtime/src/request_body.rs	BodyContract.read_headers	method	private		The coding the headers name, or the refusal they already decide.
+sym	rust/seampact-runtime/src/request_body.rs	BodyContract.too_large	method	private	2	
+sym	rust/seampact-runtime/src/request_body.rs	CHARSET_PARAMETER	constant	private		
+sym	rust/seampact-runtime/src/request_body.rs	DecodedBody	struct	pub(crate)	3	A body read as JSON.
+sym	rust/seampact-runtime/src/request_body.rs	DecodedBody.fmt	method	public	3	
+sym	rust/seampact-runtime/src/request_body.rs	PendingBody	struct	pub(crate)		A body still to be read, with what its headers said.
+sym	rust/seampact-runtime/src/request_body.rs	PendingBody.decode	method	pub(crate)		The body's value, or none when it has no byte.
+sym	rust/seampact-runtime/src/request_body.rs	PendingBody.limit_bytes	method	pub(crate)	6	
+sym	rust/seampact-runtime/src/request_body.rs	PendingBody.open	method	pub(crate)		Refuses, before any byte is read, an announced body whose headers do not fit the contract.
+sym	rust/seampact-runtime/src/request_body.rs	RawBody	enum	pub		Whether the decoded request keeps the bytes of its body.
+sym	rust/seampact-runtime/src/request_body.rs	UTF8_CHARSETS	constant	private		
+sym	rust/seampact-runtime/src/request_body.rs	announces_body	function	private	2	
+sym	rust/seampact-runtime/src/request_body.rs	charset	function	private	4	The charset a content type names, in lower case and without quotes.
+sym	rust/seampact-runtime/src/request_body.rs	is_over	function	private	2	Whether a declared length is over the limit.
+sym	rust/seampact-runtime/src/request_body.rs	malformed_body	function	private	3	
+sym	rust/seampact-runtime/src/request_body.rs	media_essence	function	private	2	The media type alone.
+file	rust/seampact-runtime/src/strict_json.rs	A request body read as JSON, stricter than `serde_json` alone.
+sym	rust/seampact-runtime/src/strict_json.rs	MAX_DEPTH	constant	private		The deepest nesting read, as the PHP and Python servers: every later step recurses over the value.
+sym	rust/seampact-runtime/src/strict_json.rs	MalformedJson	struct	pub(crate)		A body that is not one JSON document.
+sym	rust/seampact-runtime/src/strict_json.rs	NUMBER_TOKEN	constant	private		The member under which `serde_json` hands a number over when its `arbitrary_precision` is on.
+sym	rust/seampact-runtime/src/strict_json.rs	NumberForm	enum	private	2	How `serde_json` hands a number to a visitor.
+sym	rust/seampact-runtime/src/strict_json.rs	NumberForm.in_this_build	method	private	2	The app chooses the features of `serde_json`, and `arbitrary_precision` changes the form.
+sym	rust/seampact-runtime/src/strict_json.rs	StrictValue	struct	private	2	
+sym	rust/seampact-runtime/src/strict_json.rs	StrictValue.Value	typedef	public	3	
+sym	rust/seampact-runtime/src/strict_json.rs	StrictValue.Value	typedef	public	5	
+sym	rust/seampact-runtime/src/strict_json.rs	StrictValue.deserialize	method	public	2	
+sym	rust/seampact-runtime/src/strict_json.rs	StrictValue.expecting	method	public		
+sym	rust/seampact-runtime/src/strict_json.rs	StrictValue.visit_bool	method	public		
+sym	rust/seampact-runtime/src/strict_json.rs	StrictValue.visit_f64	method	public		
+sym	rust/seampact-runtime/src/strict_json.rs	StrictValue.visit_i64	method	public		
+sym	rust/seampact-runtime/src/strict_json.rs	StrictValue.visit_map	method	public		
+sym	rust/seampact-runtime/src/strict_json.rs	StrictValue.visit_seq	method	public		
+sym	rust/seampact-runtime/src/strict_json.rs	StrictValue.visit_str	method	public		
+sym	rust/seampact-runtime/src/strict_json.rs	StrictValue.visit_string	method	public		
+sym	rust/seampact-runtime/src/strict_json.rs	StrictValue.visit_u64	method	public		
+sym	rust/seampact-runtime/src/strict_json.rs	StrictValue.visit_unit	method	public		
+sym	rust/seampact-runtime/src/strict_json.rs	nests_too_deep	function	private	2	Counts brackets outside strings, without recursion.
+sym	rust/seampact-runtime/src/strict_json.rs	parse	function	pub(crate)		The value of a body: UTF-8 without a byte order mark, no member twice, no number past every double.

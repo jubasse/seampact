@@ -11,8 +11,12 @@ repository = "https://github.com/jubasse/seampact"
 publish = false
 
 [workspace.dependencies]
+flate2 = "1.1.11"
+percent-encoding = "2.3.2"
+serde = { version = "1.0.229", default-features = false, features = ["std"] }
 # float_roundtrip parses a number to the nearest double, as the other servers do: the digests depend on it.
-serde_json = { version = "1.0.154", features = ["float_roundtrip"] }
+# unbounded_depth lifts its limit of 128 levels: the runtime bounds the depth itself.
+serde_json = { version = "1.0.154", features = ["float_roundtrip", "unbounded_depth"] }
 # 0.11 declares Rust 1.88.
 sha2 = { version = "0.10.9", default-features = false }
 # Tests.

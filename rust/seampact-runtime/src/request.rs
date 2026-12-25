@@ -1,0 +1,210 @@
+//! Step 1 of the check order: the raw request read as the contract writes it.
+
+use std::error::Error;
+use std::fmt;
+
+use serde_json::{Map, Value};
+
+use crate::headers::Headers;
+use crate::issue::Issue;
+use crate::parameter::ParameterRule;
+use crate::path_template::PathTemplate;
+use crate::query;
+use crate::request_body::{BodyContract, DecodedBody, PendingBody};
+
+/// What the contract says of an operation's request.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct RequestContract {
+    /// The path, with its parameters.
+    pub path: PathTemplate,
+    /// The query parameters.
+    pub query: &'static [ParameterRule],
+    /// The headers, named in lower case.
+    pub headers: &'static [ParameterRule],
+    /// The body; none when the operation takes none, and one sent is then never read.
+    pub body: Option<BodyContract>,
+}
+
+impl RequestContract {
+    /// Decodes all that comes before the body.
+    ///
+    /// The path and the query are those of the request line, still percent-encoded and without the
+    /// `?`; never a path the framework decoded or normalised.
+    ///
+    /// # Errors
+    ///
+    /// The refusal of a request that is another path's, has a path parameter that is not UTF-8, or
+    /// announces a body the contract does not accept. No byte of the body needs reading then.
+    pub fn open(
+        &self,
+        raw_path: &str,
+        raw_query: &str,
+        headers: &Headers,
+    ) -> Result<RequestHead, RequestRefusal> {
+        let path = self
+            .path
+            .match_path(raw_path)
+            .ok_or(RequestRefusal::UnknownRoute)?
+            .decode()
+            .map_err(RequestRefusal::Malformed)?;
+        let body = self
+            .body
+            .map(|contract| PendingBody::open(contract, headers))
+            .transpose()?;
+
+        Ok(RequestHead {
+            path,
+            query: query::decode(self.query, raw_query),
+            headers: decode_headers(self.headers, headers),
+            body,
+        })
+    }
+}
+
+/// A header the contract does not declare is ignored: clients and proxies add their own.
+fn decode_headers(rules: &[ParameterRule], headers: &Headers) -> Map<String, Value> {
+    rules
+        .iter()
+        .filter_map(|rule| {
+            let text = headers.text(rule.name)?;
+
+            Some((rule.name.to_owned(), rule.decode(&text, str::to_owned)))
+        })
+        .collect()
+}
+
+/// A request decoded up to its body. `Debug` shows no value.
+#[derive(Clone)]
+pub struct RequestHead {
+    path: Map<String, Value>,
+    query: Map<String, Value>,
+    headers: Map<String, Value>,
+    body: Option<PendingBody>,
+}
+
+impl RequestHead {
+    /// The most bytes to read from the body; none when it is not to be read at all.
+    ///
+    /// A longer body is [`RequestRefusal::PayloadTooLarge`] with this limit.
+    #[must_use]
+    pub fn body_limit_bytes(&self) -> Option<usize> {
+        self.body.as_ref().map(PendingBody::limit_bytes)
+    }
+
+    /// Completes the request with the bytes of its body as received, empty when there is none.
+    ///
+    /// # Errors
+    ///
+    /// The refusal of a body that is over the limit once decompressed, is not of the contract's
+    /// media type, or is not one JSON document: corrupt, with a member twice, or nested too deep.
+    pub fn decode_body(self, encoded_body: &[u8]) -> Result<DecodedRequest, RequestRefusal> {
+        let body = match self.body {
+            Some(pending) => pending.decode(encoded_body)?,
+            None => None,
+        };
+
+        Ok(DecodedRequest {
+            path: self.path,
+            query: self.query,
+            headers: self.headers,
+            body,
+        })
+    }
+}
+
+impl fmt::Debug for RequestHead {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter
+            .debug_struct("RequestHead")
+            .field("body", &self.body)
+            .finish_non_exhaustive()
+    }
+}
+
+/// A request as the contract's types write it, not validated yet. `Debug` shows no value.
+#[derive(Clone, PartialEq)]
+pub struct DecodedRequest {
+    path: Map<String, Value>,
+    query: Map<String, Value>,
+    headers: Map<String, Value>,
+    body: Option<DecodedBody>,
+}
+
+impl DecodedRequest {
+    /// The path parameters by name.
+    #[must_use]
+    pub fn path(&self) -> &Map<String, Value> {
+        &self.path
+    }
+
+    /// The query parameters by name, undeclared ones included.
+    #[must_use]
+    pub fn query(&self) -> &Map<String, Value> {
+        &self.query
+    }
+
+    /// The declared headers by lower-case name.
+    #[must_use]
+    pub fn headers(&self) -> &Map<String, Value> {
+        &self.headers
+    }
+
+    /// The body; none when none was sent, which differs from a `null` one.
+    #[must_use]
+    pub fn body(&self) -> Option<&Value> {
+        self.body.as_ref().map(|body| &body.value)
+    }
+
+    /// The bytes a signature covers, when the contract keeps them and a body was sent.
+    #[must_use]
+    pub fn raw_body(&self) -> Option<&[u8]> {
+        self.body.as_ref()?.raw.as_deref()
+    }
+}
+
+impl fmt::Debug for DecodedRequest {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter
+            .debug_struct("DecodedRequest")
+            .finish_non_exhaustive()
+    }
+}
+
+/// Why step 1 refuses a request.
+#[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
+pub enum RequestRefusal {
+    /// The path is not the operation's: the 404 of an unknown route.
+    UnknownRoute,
+    /// The body is over the contract's limit: the 413.
+    PayloadTooLarge {
+        /// The contract's limit.
+        limit_bytes: usize,
+    },
+    /// A media type, a charset or a content coding the operation does not read: the 415.
+    UnsupportedMediaType,
+    /// A path parameter or a body that cannot be read at all: the 400 of an invalid request.
+    Malformed(Issue),
+}
+
+impl fmt::Display for RequestRefusal {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::UnknownRoute => formatter.write_str("no operation has this path"),
+            Self::PayloadTooLarge { limit_bytes } => {
+                write!(formatter, "the body is over {limit_bytes} bytes")
+            }
+            Self::UnsupportedMediaType => {
+                formatter.write_str("the media type of the body is not supported")
+            }
+            Self::Malformed(issue) => write!(
+                formatter,
+                "the {} cannot be read at '{}'",
+                issue.part.as_str(),
+                issue.pointer
+            ),
+        }
+    }
+}
+
+impl Error for RequestRefusal {}
