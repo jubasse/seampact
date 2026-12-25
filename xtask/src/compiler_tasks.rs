@@ -3,7 +3,7 @@
 use std::process::ExitCode;
 use std::time::Duration;
 
-use seampact_oracle::{ExpectedFilesUse, FixtureGlob, Tool};
+use seampact_oracle::{ExpectedFilesUse, FixtureGlob, OracleError, Tool};
 
 use crate::gate::{self, GateMode};
 use crate::gate_steps::print_reports;
@@ -106,22 +106,16 @@ fn oracle_run(
     workspace_root: &camino::Utf8Path,
     request: &oracle::OracleRequest,
 ) -> anyhow::Result<OracleEnding> {
-    let blesses = request.selection.expected_files == ExpectedFilesUse::Bless;
-
-    if blesses {
-        bless::refuse_uncommitted_expected_files(workspace_root)?;
+    if request.selection.expected_files == ExpectedFilesUse::Bless {
+        return bless_run(workspace_root, request);
     }
 
     match oracle::run_oracle_task(workspace_root, request) {
-        Ok(mut verdict) => {
+        Ok(verdict) => {
             println!("{verdict}");
 
             if request.listing == oracle::MismatchListing::EveryFile {
                 print!("{}", verdict.failing_files_listing());
-            }
-
-            if blesses {
-                println!("{}", bless::write_bless(workspace_root, &mut verdict)?);
             }
 
             Ok(if verdict.passed() {
@@ -130,13 +124,49 @@ fn oracle_run(
                 OracleEnding::Failed
             })
         }
-        Err(error) if error.is_usage() => {
-            eprintln!("xtask: {error}");
-
-            Ok(OracleEnding::Refused)
-        }
+        Err(error) if error.is_usage() => Ok(refused(&error)),
         Err(error) => Err(error.into()),
     }
+}
+
+/// An oracle run that blesses, run again until it changes nothing.
+fn bless_run(
+    workspace_root: &camino::Utf8Path,
+    request: &oracle::OracleRequest,
+) -> anyhow::Result<OracleEnding> {
+    bless::refuse_uncommitted_expected_files(workspace_root)?;
+
+    let ending = bless::bless_until_settled(|| {
+        let verdict = oracle::run_oracle_task(workspace_root, request)?;
+
+        println!("{verdict}");
+
+        Ok(verdict)
+    });
+    let ending = match ending {
+        Ok(ending) => ending,
+        Err(error) => {
+            return match error.downcast_ref::<OracleError>() {
+                Some(usage) if usage.is_usage() => Ok(refused(usage)),
+                _ => Err(error),
+            };
+        }
+    };
+
+    println!("{}", bless::ending_lines(workspace_root, ending)?);
+
+    Ok(match ending {
+        bless::BlessEnding::Settled { .. } => OracleEnding::Passed,
+        bless::BlessEnding::NotPassing | bless::BlessEnding::NotSettled { .. } => {
+            OracleEnding::Failed
+        }
+    })
+}
+
+fn refused(usage_problem: &OracleError) -> OracleEnding {
+    eprintln!("xtask: {usage_problem}");
+
+    OracleEnding::Refused
 }
 
 /// Runs `oracle` once per argument list of `runs`, every one whatever the others answer; an

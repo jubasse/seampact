@@ -1,14 +1,20 @@
 dir	crates/oracle/src		The oracle harness of the Rust port: the acceptance test ...
 file	crates/oracle/src/bless.rs	The expected files `--bless` writes: what a run produced, collected case by case and written only once every case has produced its outputs.
+sym	crates/oracle/src/bless.rs	BlessSession	struct	pub		The expected files a bless wrote, each with the bytes it held before the first write.
+sym	crates/oracle/src/bless.rs	BlessSession.put_back	method	pub		Puts every file back as it was before the first write.
+sym	crates/oracle/src/bless.rs	BlessSession.summary	method	pub	4	What the files hold now against what they held before the first write.
+sym	crates/oracle/src/bless.rs	BlessSession.write	method	pub	2	Writes every file of one run, deleting those without content, and counts what it changed.
 sym	crates/oracle/src/bless.rs	BlessSummary	struct	pub		How many expected files a bless added, changed, removed and left as they were.
+sym	crates/oracle/src/bless.rs	BlessSummary.changes_nothing	method	pub		Whether no file was added, changed or removed.
+sym	crates/oracle/src/bless.rs	BlessSummary.count	method	private		
 sym	crates/oracle/src/bless.rs	BlessedFile	struct	pub		One expected file as blessed: its path and its bytes, none when the run no longer produces it.
 sym	crates/oracle/src/bless.rs	BlessedFile.removed	method	pub(crate)		
 sym	crates/oracle/src/bless.rs	BlessedFile.written	method	pub(crate)	2	
 sym	crates/oracle/src/bless.rs	ExpectedFilesUse	enum	pub		What a run does with the outputs of its subject.
-sym	crates/oracle/src/bless.rs	held_bytes	function	private	2	The bytes of the file at `path`, none when there is no such file.
+sym	crates/oracle/src/bless.rs	held_bytes	function	private	4	The bytes of the file at `path`, none when there is no such file.
 sym	crates/oracle/src/bless.rs	one_content_per_path	function	private	2	
-sym	crates/oracle/src/bless.rs	write_blessed_files	function	pub		Writes every blessed file, deleting those without content.
-sym	crates/oracle/src/bless.rs	write_file	function	private	2	
+sym	crates/oracle/src/bless.rs	set_content	function	private	3	Writes `content` to the file at `path`, or deletes the file when there is none.
+sym	crates/oracle/src/bless.rs	write_blessed_files	function	pub		Writes the files of one bless that nothing will put back.
 file	crates/oracle/src/compare.rs	The differences between an expected file and the compiled one: every JSON pointer where the two values differ, and the lines around one o...
 sym	crates/oracle/src/compare.rs	CONTEXT_LINES	constant	private		How many lines of context are shown each side of a mismatch.
 sym	crates/oracle/src/compare.rs	CONTEXT_LINE_WIDTH	constant	private		The most characters of a context line shown; a longer line is cut around the differing column.

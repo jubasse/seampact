@@ -1,15 +1,19 @@
 //! What `cargo xtask oracle --bless` adds to a run: it starts from committed expected files, writes
-//! what a passing run produced and says what changed and what the oracle leaves out.
+//! what passing runs produce until one changes nothing, and says what changed and what the oracle
+//! leaves out.
 
 use anyhow::{Context, ensure};
 use camino::Utf8Path;
-use seampact_oracle::{BlessSummary, read_excluded};
+use seampact_oracle::{BlessSession, BlessSummary, OracleError, read_excluded};
 
 use crate::git::git_output;
 use crate::oracle::OracleOutcome;
 
 /// The directory a bless writes to.
 const EXPECTED_DIRECTORY: &str = "fixtures/expected";
+
+/// The runs a bless may take, the last one changing nothing.
+const MOST_BLESS_RUNS: usize = 3;
 
 /// The uncommitted paths a refusal names, so its message stays short.
 const NAMED_CHANGES: usize = 5;
@@ -45,22 +49,93 @@ pub fn refuse_uncommitted_expected_files(workspace_root: &Utf8Path) -> anyhow::R
     Ok(())
 }
 
-/// Writes what a passing run produced and gives the lines that say so, with the counts of
-/// `scripts/oracle/excluded.json`; a run that does not pass writes nothing.
+/// How a bless ended: the expected files hold what it wrote only when it settled.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum BlessEnding {
+    /// The last of `runs` runs changed nothing; `summary` is against the start.
+    Settled { runs: usize, summary: BlessSummary },
+    /// A run did not pass.
+    NotPassing,
+    /// The last run allowed still changed files.
+    NotSettled { last_run: BlessSummary },
+}
+
+/// Writes what `run` blesses until a run changes nothing, in at most [`MOST_BLESS_RUNS`] runs; any
+/// other ending, an error included, puts every file back.
+///
+/// One run is not enough: a tool reads expected files that the same bless writes, the compiler's
+/// IR among them.
 ///
 /// # Errors
 ///
-/// When an expected file cannot be written or the exclusions cannot be read.
-pub fn write_bless(
-    workspace_root: &Utf8Path,
-    outcome: &mut OracleOutcome,
-) -> anyhow::Result<String> {
-    let written = outcome.write_blessed()?;
+/// As `run`, or when an expected file cannot be written or put back.
+pub fn bless_until_settled(
+    run: impl FnMut() -> Result<OracleOutcome, OracleError>,
+) -> anyhow::Result<BlessEnding> {
+    let mut session = BlessSession::default();
+    let ending = run_until_settled(&mut session, run);
+
+    if !matches!(ending, Ok(BlessEnding::Settled { .. })) {
+        session.put_back().with_context(|| {
+            let cause = ending
+                .as_ref()
+                .err()
+                .map_or_else(String::new, |error| format!(" after: {error}"));
+
+            format!(
+                "cannot put {EXPECTED_DIRECTORY} back{cause}; run `git restore {EXPECTED_DIRECTORY}` and remove its untracked files"
+            )
+        })?;
+    }
+
+    Ok(ending?)
+}
+
+fn run_until_settled(
+    session: &mut BlessSession,
+    mut run: impl FnMut() -> Result<OracleOutcome, OracleError>,
+) -> Result<BlessEnding, OracleError> {
+    let mut runs = 1;
+
+    loop {
+        let Some(written) = run()?.write_blessed(session)? else {
+            return Ok(BlessEnding::NotPassing);
+        };
+
+        if written.changes_nothing() {
+            return Ok(BlessEnding::Settled {
+                runs,
+                summary: session.summary()?,
+            });
+        }
+
+        if runs == MOST_BLESS_RUNS {
+            return Ok(BlessEnding::NotSettled { last_run: written });
+        }
+
+        runs += 1;
+    }
+}
+
+/// The lines that say how a bless ended, with the counts of `scripts/oracle/excluded.json`.
+///
+/// # Errors
+///
+/// When the exclusions cannot be read.
+pub fn ending_lines(workspace_root: &Utf8Path, ending: BlessEnding) -> anyhow::Result<String> {
     let excluded = read_excluded(workspace_root)?;
-    let summary = written.map_or_else(
-        || "bless: nothing written, the run does not pass".to_owned(),
-        summary_line,
-    );
+    let summary = match ending {
+        BlessEnding::Settled { runs, summary } => {
+            format!("bless: {}, settled after {runs} runs", counts(summary))
+        }
+        BlessEnding::NotPassing => {
+            "bless: every expected file left as it was, a run does not pass".to_owned()
+        }
+        BlessEnding::NotSettled { last_run } => format!(
+            "bless: every expected file put back as it was: run {MOST_BLESS_RUNS} still changed files ({}), and a tool that never settles is a defect",
+            counts(last_run)
+        ),
+    };
 
     Ok(format!(
         "{summary}\nbless: excluded, left as they are: {} fixtures, {} halves",
@@ -69,9 +144,9 @@ pub fn write_bless(
     ))
 }
 
-fn summary_line(summary: BlessSummary) -> String {
+fn counts(summary: BlessSummary) -> String {
     format!(
-        "bless: {} added, {} changed, {} removed, {} unchanged",
+        "{} added, {} changed, {} removed, {} unchanged",
         summary.added, summary.changed, summary.removed, summary.unchanged
     )
 }
@@ -82,6 +157,7 @@ mod tests {
     use std::process::Command;
 
     use camino::Utf8PathBuf;
+    use seampact_oracle::BlessedFile;
 
     use super::*;
 
@@ -149,5 +225,100 @@ mod tests {
         let missing = Utf8PathBuf::from_path_buf(temporary.path().join("missing")).unwrap();
 
         assert!(refuse_uncommitted_expected_files(&missing).is_err());
+    }
+
+    /// What the one file of a fake bless holds after its runs, run number `n` blessing the `n`th
+    /// of `contents` and failing where there is `None`.
+    fn bless_in_turn(contents: &[Option<&str>]) -> (anyhow::Result<BlessEnding>, usize, String) {
+        let temporary = tempfile::tempdir().unwrap();
+        let file = Utf8PathBuf::from_path_buf(temporary.path().join("ir.json")).unwrap();
+        let mut runs = 0;
+
+        fs::write(&file, "start").unwrap();
+
+        let ending = bless_until_settled(|| {
+            let content = contents[runs];
+            let problems = content.map_or_else(|| vec!["not ported".to_owned()], |_| Vec::new());
+
+            runs += 1;
+
+            Ok(OracleOutcome::of_tool_bless(
+                vec![BlessedFile {
+                    path: file.clone(),
+                    content: Some(content.unwrap_or("failed run").into()),
+                }],
+                problems,
+            ))
+        });
+
+        (ending, runs, fs::read_to_string(&file).unwrap())
+    }
+
+    #[test]
+    fn a_bless_runs_again_until_a_run_changes_nothing() {
+        let (ending, runs, held) = bless_in_turn(&[
+            Some("read the old IR"),
+            Some("read the new IR"),
+            Some("read the new IR"),
+        ]);
+
+        assert_eq!(runs, 3);
+        assert_eq!(held, "read the new IR");
+        assert_eq!(
+            ending.unwrap(),
+            BlessEnding::Settled {
+                runs: 3,
+                summary: BlessSummary {
+                    changed: 1,
+                    ..BlessSummary::default()
+                },
+            }
+        );
+    }
+
+    #[test]
+    fn a_bless_that_never_settles_puts_every_file_back() {
+        let (ending, runs, held) = bless_in_turn(&[Some("one"), Some("two"), Some("three")]);
+
+        assert_eq!(runs, MOST_BLESS_RUNS);
+        assert_eq!(held, "start");
+        assert!(matches!(ending.unwrap(), BlessEnding::NotSettled { .. }));
+    }
+
+    #[test]
+    fn a_later_run_that_does_not_pass_puts_back_what_the_earlier_one_wrote() {
+        let (ending, runs, held) = bless_in_turn(&[Some("one"), None]);
+
+        assert_eq!(runs, 2);
+        assert_eq!(held, "start");
+        assert_eq!(ending.unwrap(), BlessEnding::NotPassing);
+    }
+
+    #[test]
+    fn a_later_run_that_errs_puts_back_what_the_earlier_one_wrote() {
+        let temporary = tempfile::tempdir().unwrap();
+        let file = Utf8PathBuf::from_path_buf(temporary.path().join("ir.json")).unwrap();
+        let mut runs = 0;
+
+        fs::write(&file, "start").unwrap();
+
+        let ending = bless_until_settled(|| {
+            runs += 1;
+
+            if runs > 1 {
+                return Err(OracleError::WorkerPanicked);
+            }
+
+            Ok(OracleOutcome::of_tool_bless(
+                vec![BlessedFile {
+                    path: file.clone(),
+                    content: Some("one".into()),
+                }],
+                Vec::new(),
+            ))
+        });
+
+        assert!(ending.is_err());
+        assert_eq!(fs::read_to_string(&file).unwrap(), "start");
     }
 }

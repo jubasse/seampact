@@ -4,6 +4,7 @@ The oracle harness of the Rust port: reads fixtures/expected/, compares a compil
 
 - `cargo xtask oracle --bless [<glob>] [--tool <name>]` makes what the run produces the expected files, then says how many it added, changed, removed and left as they were, and how many fixtures and halves `scripts/oracle/excluded.json` leaves as they were. It compares nothing: review the diff before you commit it.
 - It refuses to start over uncommitted changes under `fixtures/expected/`, and writes nothing unless every selected case produces its outputs.
+- It runs again until a run changes nothing, because a tool reads expected files the same bless writes: at most 3 runs, and a run that does not pass, or a last one that still changes a file, puts every file back.
 - A blessed file holds `<root>` for the run root and `<version>` for the version of this workspace where the build writes it. `rule-coverage.json` is written by an unglobbed run only.
 
 ## Reading a run
