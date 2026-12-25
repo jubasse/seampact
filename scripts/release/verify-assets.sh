@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The check of the release assets before any upload: SHA256SUMS is the manifest the binary call hashed (and, in a
-# real run, attested), and the five binaries match it (the binary package's own manifest check).
+# real run, attested), and the five binaries match it (the check of `manifest.mjs`).
 #   scripts/release/verify-assets.sh <assets-dir> <sums-sha256>
 set -euo pipefail
 
@@ -20,4 +20,4 @@ if [ "$actual" != "$expected" ]; then
   exit 1
 fi
 
-node "$repository/packages/tools/binary/scripts/manifest.mjs" check "$assets"
+node "$repository/scripts/release/manifest.mjs" check "$assets"

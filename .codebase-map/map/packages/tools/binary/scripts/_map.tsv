@@ -40,15 +40,6 @@ sym	packages/tools/binary/scripts/build.mjs	targets	variable	private
 sym	packages/tools/binary/scripts/build.mjs	textImportPlugin	variable	private		esbuild takes Go regular expressions: no `u` flag.
 sym	packages/tools/binary/scripts/build.mjs	textImportPlugin.setup	method	public		
 sym	packages/tools/binary/scripts/build.mjs	used	constant	private		
-file	packages/tools/binary/scripts/manifest.mjs	The SHA-256 manifest of the release binaries, in `sha256sum` format.
-sym	packages/tools/binary/scripts/manifest.mjs	checkManifest	function	private		
-sym	packages/tools/binary/scripts/manifest.mjs	directory	constant	private		
-sym	packages/tools/binary/scripts/manifest.mjs	directoryArgument	constant	private		
-sym	packages/tools/binary/scripts/manifest.mjs	fail	function	private		
-sym	packages/tools/binary/scripts/manifest.mjs	hashOf	function	private		
-sym	packages/tools/binary/scripts/manifest.mjs	mode	constant	private		
-sym	packages/tools/binary/scripts/manifest.mjs	requireExactlyTheFiveBinaries	function	private		
-sym	packages/tools/binary/scripts/manifest.mjs	writeManifest	function	private		
 file	packages/tools/binary/scripts/packed-packs.mjs	The first-party packs as their npm tarballs hold them.
 sym	packages/tools/binary/scripts/packed-packs.mjs	FIRST_PARTY_PACK_PREFIX	constant	private		
 sym	packages/tools/binary/scripts/packed-packs.mjs	extractPackedPacks	function	export		Extracts the tarball of each embedded pack under `outDirectory` and returns each pack's package directory by name.

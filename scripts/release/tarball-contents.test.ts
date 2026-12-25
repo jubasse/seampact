@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { type PackedPackage, REPOSITORY_URL, tarballProblems } from "./tarball-contents.ts";
 
-const DIRECTORY = "packages/core/cli";
-const EXPECTED = { name: "@seampact/cli", version: "1.2.3" };
+const DIRECTORY = "packages/runtime/server-runtime";
+const EXPECTED = { name: "@seampact/server-runtime", version: "1.2.3" };
 
 const PUBLISHABLE_MANIFEST = {
-  name: "@seampact/cli",
+  name: "@seampact/server-runtime",
   version: "1.2.3",
   repository: { type: "git", url: REPOSITORY_URL, directory: DIRECTORY },
   dependencies: { "@seampact/spec": "1.2.3", yaml: "2.9.1" },
@@ -67,7 +67,7 @@ describe("the npm tarball content check", () => {
 
   it("refuses a manifest the stamp did not write, a local specifier and a foreign repository", () => {
     const manifest = {
-      name: "@seampact/cli",
+      name: "@seampact/server-runtime",
       version: "0.0.0",
       private: true,
       repository: { type: "git", url: "https://example.com/fork.git", directory: DIRECTORY },
@@ -105,7 +105,7 @@ describe("the npm tarball content check", () => {
         manifest,
         files,
         trackedFiles,
-        packManifestText: `pack: { name: '@seampact/cli', version: ${version}, extends: [] }\n`,
+        packManifestText: `pack: { name: '@seampact/server-runtime', version: ${version}, extends: [] }\n`,
       });
 
     expect(tarballProblems(at("1.2.3"), EXPECTED)).toEqual([]);

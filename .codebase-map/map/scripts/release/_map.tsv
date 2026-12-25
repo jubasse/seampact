@@ -24,16 +24,18 @@ sym	scripts/release/docs-versions.ts	MAVEN_PLUGIN	constant	private
 sym	scripts/release/docs-versions.ts	SEAMPACT_VERSION_PROPERTY	constant	private		
 sym	scripts/release/docs-versions.ts	docsVersionEdits	function	export		
 file	scripts/release/generated-versions.ts	The generated side of the stamp: the version each committed golden tree embeds.
+sym	scripts/release/generated-versions.ts	GOLDEN_TREES	constant	export		
 sym	scripts/release/generated-versions.ts	GeneratedVersionForm	interface	private		
 sym	scripts/release/generated-versions.ts	GoldenTree	interface	private		
-sym	scripts/release/generated-versions.ts	IR_PACK_VERSION	constant	private		
 sym	scripts/release/generated-versions.ts	JAVA_GENERATOR_VERSION	constant	private		
-sym	scripts/release/generated-versions.ts	NODE_GENERATED_BY_HEADER	constant	private		
-sym	scripts/release/generated-versions.ts	NODE_GOLDEN_HEADER	constant	private		
-sym	scripts/release/generated-versions.ts	NODE_SNAPSHOT_HEADER	constant	private		
+sym	scripts/release/generated-versions.ts	PHPUNIT_UPDATE	constant	private		
 sym	scripts/release/generated-versions.ts	PHP_GENERATED_BY	constant	private		
+sym	scripts/release/generated-versions.ts	PYTEST_UPDATE	constant	private		
 sym	scripts/release/generated-versions.ts	PYTHON_GENERATED_BY	constant	private		
-sym	scripts/release/generated-versions.ts	SOURCE_MAP_PACK_VERSION	constant	private		
+sym	scripts/release/generated-versions.ts	generatedFileEdit	function	private	2	Every generator version of the file at the version; undefined when the file embeds none.
+sym	scripts/release/generated-versions.ts	generatedVersionEdits	function	export		
+sym	scripts/release/generated-versions.ts	goldenTreeEdits	function	private	2	A tree whose files hold no generator version has outgrown the stamp's pattern: refused by name, never skipped.
+sym	scripts/release/generated-versions.ts	treeFiles	function	private	2	
 file	scripts/release/json-record.ts	The JSON object test the release scripts read manifests and registry answers with.
 sym	scripts/release/json-record.ts	isJsonRecord	function	export		The JSON object test the release scripts read manifests and registry answers with.
 file	scripts/release/jvm-versions.ts	The JVM side of the stamp: `version` in `jvm/gradle.properties`, which Gradle gives every project of the build, and the `seampact.version...
@@ -48,6 +50,15 @@ sym	scripts/release/latest-release.ts	STANDARD_INPUT	constant	private
 sym	scripts/release/latest-release.ts	TAG_PREFIX	constant	private		
 sym	scripts/release/latest-release.ts	compareVersions	function	private	2	
 sym	scripts/release/latest-release.ts	isLatestRelease	function	export		Tags outside the `v<MAJOR.MINOR.PATCH>` form this workflow writes are no release of it, and are not compared.
+file	scripts/release/manifest.mjs	The SHA-256 manifest of the release binaries, in `sha256sum` format.
+sym	scripts/release/manifest.mjs	checkManifest	function	private		
+sym	scripts/release/manifest.mjs	directory	constant	private		
+sym	scripts/release/manifest.mjs	directoryArgument	constant	private		
+sym	scripts/release/manifest.mjs	fail	function	private		
+sym	scripts/release/manifest.mjs	hashOf	function	private		
+sym	scripts/release/manifest.mjs	mode	constant	private		
+sym	scripts/release/manifest.mjs	requireExactlyTheFiveBinaries	function	private		
+sym	scripts/release/manifest.mjs	writeManifest	function	private		
 file	scripts/release/npm-versions.ts	The npm side of the stamp: every workspace `package.json` at the release version, and the published packages without `private`.
 sym	scripts/release/npm-versions.ts	MANIFEST	constant	private		
 sym	scripts/release/npm-versions.ts	PUBLISHED_PACKAGES	constant	export		

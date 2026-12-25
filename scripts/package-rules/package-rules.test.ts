@@ -317,7 +317,7 @@ describe("package rules", () => {
   it("refuses a half-stamped copy of the repository, by file", () => {
     const halfStamped = stampedRepositoryCopy();
     const restored = [
-      "packages/tools/binary/package.json",
+      "packages/tools/docs-site/package.json",
       "packages/packs/pack-hal/pack.yaml",
       "packages/runtime/server-runtime/src/version.ts",
       "jvm/gradle.properties",
@@ -331,7 +331,7 @@ describe("package rules", () => {
     const found = checkPackageRules(halfStamped).map(formatViolation);
 
     expect(found).toContain(
-      `packages/tools/binary/package.json: namespaces: version is "0.0.0" in a release stamped at ${RELEASE}: run scripts/release/stamp.ts`,
+      `packages/tools/docs-site/package.json: namespaces: version is "0.0.0" in a release stamped at ${RELEASE}: run scripts/release/stamp.ts`,
     );
     expect(found).toContain(
       `packages/packs/pack-hal/pack.yaml: namespaces: pack.version is "0.0.0", not "${RELEASE}" in a stamped release: run scripts/release/stamp.ts`,
