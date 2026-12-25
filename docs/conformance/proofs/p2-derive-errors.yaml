@@ -7,16 +7,17 @@ proofs:
       - fixtures/passes/derive-errors/reference/registry.json
       - fixtures/passes/derive-errors/registry-refused/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/derive/errors/registry.test.ts#error registry'
-      - 'core: packages/core/compiler/src/passes/derive/errors/registry.test.ts#redeclared default codes'
-      - 'core: packages/core/compiler/src/passes/derive/errors/registry.test.ts#listed error codes'
+      - 'core: fixtures/expected/passes/derive-errors/registry/ir/shop.json#ApiRateLimitedParams'
+      - 'core: fixtures/expected/converted/derive.errors/registry/a-redeclared-default-code-changing-its-status/diagnostics.json#seampact/derive/error-default'
+      - 'core: fixtures/expected/converted/derive.errors/registry/a-code-a-right-a-rule-or-a-scope-lists-that/diagnostics.json#seampact/derive/error-unknown'
   - id: CHK-046
     fixtures:
       - fixtures/passes/derive-errors/registry/api.yaml
       - fixtures/passes/derive-errors/registry/registry.json
       - fixtures/passes/derive-errors/registry-refused/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/derive/errors/registry.test.ts#node error declarations'
+      - 'core: fixtures/expected/converted/derive.errors/registry/a-node-declaration-that-differs-from-another/diagnostics.json#seampact/derive/error-redefined'
+      - 'core: fixtures/expected/passes/derive-errors/registry/ir/shop.json#/surfaces/app/routes/members/collection/errors/members.full'
   - id: CHK-110
     fixtures:
       - fixtures/passes/derive-errors/registry/api.yaml
@@ -24,57 +25,60 @@ proofs:
       - fixtures/passes/derive-errors/bindings/pack.yaml
       - fixtures/passes/derive-errors/bindings-refused/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/derive/errors/registry.test.ts#default codes'
-      - 'core: packages/core/compiler/src/passes/derive/errors/bindings.test.ts#role bindings'
-      - 'core: packages/core/compiler/src/passes/derive/errors/role-params.test.ts#role params'
+      - 'core: crates/test-server/cases/derived-errors-default-codes.json#CHK-110'
+      - 'core: fixtures/expected/converted/derive.errors/registry/a-contract-with-no-pack-registers-every-default/ir/shop.json#api.internal'
+      - 'core: fixtures/expected/passes/derive-errors/bindings/ir/shop.json#/surfaces/app/routes/members/member/routes/history/errorRoles/notFound'
+      - 'core: fixtures/expected/converted/derive.errors/role-params/a-by-name-binding-leaving-a-required-param/diagnostics.json#seampact/derive/role-param-required'
   - id: CHK-124
     fixtures:
       - fixtures/passes/derive-errors/registry/base.yaml
       - fixtures/passes/derive-errors/registry/pack.yaml
       - fixtures/passes/derive-errors/registry-refused/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/derive/errors/registry.test.ts#error registry'
+      - 'core: fixtures/expected/passes/derive-errors/registry/ir/shop.json#TASK_NOT_FOUND'
+      - 'core: fixtures/expected/converted/derive.errors/registry/conventions-errors-pattern-applies-to-a/diagnostics.json#seampact/derive/error-pattern'
   - id: CHK-125
     fixtures:
       - fixtures/passes/derive-errors/registry/base.yaml
       - fixtures/passes/derive-errors/registry/pack.yaml
       - fixtures/passes/derive-errors/registry-refused/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/derive/errors/natures.test.ts#natures'
+      - 'core: fixtures/expected/passes/derive-errors/registry/ir/shop.json#"natureName": "conflicted"'
   - id: CHK-040
     fixtures:
       - fixtures/reference/tasks/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/derive/errors/operations.test.ts#owner caller'
+      - 'core: fixtures/expected/reference/ir/tasks.json#/surfaces/app/routes/me/routes/drafts/owner'
   - id: CHK-045
     fixtures:
       - fixtures/passes/derive-errors/operations/api.yaml
       - fixtures/passes/derive-errors/forbidden-pointer/api.yaml
       - fixtures/passes/derive-errors/triggers/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/derive/errors/operations.test.ts#derived codes'
-      - 'core: packages/core/compiler/src/passes/derive/errors/triggers.test.ts#derived triggers reached through the triggers contract'
-      - 'core: packages/core/compiler/src/passes/derive/errors/operations.test.ts#every derived error carries derivedFrom'
-      - 'core: packages/core/compiler/src/passes/derive/errors/triggers.test.ts#identity.versionToken'
-      - 'core: packages/core/compiler/src/passes/derive/errors/relays.test.ts#relay routes copy domain codes'
-      - 'core: packages/core/compiler/src/passes/derive/errors/relays.test.ts#relay routes to an imported api'
-      - 'core: packages/core/compiler/src/passes/derive/errors/relays.test.ts#relay routes of two public apis'
-      - 'core: packages/core/compiler/src/passes/derive/errors/identity-errors.test.ts#identity errors lists'
+      - 'core: fixtures/expected/reference/ir/tasks.json#csrf.cookieWrite'
+      - 'core: fixtures/expected/passes/derive-errors/triggers/ir/triggers.json#sortKey.restricted'
+      - 'core: fixtures/expected/reference/ir/tasks.json#derivedFrom'
+      - 'core: fixtures/expected/converted/derive.errors/triggers/a-write-answers-the-use-s-stale-code-from-the/ir/shop.json#identity.versionToken'
+      - 'core: fixtures/expected/converted/derive.errors/relays/a-code-a-node-attaches-and-an-identity-also/ir/tasksService.json#relay.route'
+      - 'core: crates/compiler/tests/imported_relays.rs#a_relay_of_an_imported_api_compiles_to_the_ir_of_a_relay_inside_the_workspace'
+      - 'core: crates/compiler/tests/imported_relays.rs#a_code_the_importing_api_lacks_is_refused_at_the_relay_route'
+      - 'core: fixtures/expected/converted/derive.errors/relays/a-code-both-declare-the-same-is-copied-once-and/ir/tasksService.json#relay.route'
+      - 'core: fixtures/expected/converted/derive.errors/identity-errors/each-listed-code-reaches-every-route-the/ir/shop.json#identity.authenticate'
   - id: CHK-111
     fixtures:
       - fixtures/passes/derive-errors/operations/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/derive/errors/operations.test.ts#attached codes reach'
-      - 'core: packages/core/compiler/src/passes/derive/errors/registry.test.ts#attachment examples'
+      - 'core: fixtures/expected/passes/derive-errors/operations/halves/shop/06-derive.errors.json#tasks.locked'
+      - 'core: fixtures/expected/passes/derive-errors/registry/ir/shop.json#conventions.every'
+      - 'core: fixtures/expected/converted/derive.errors/registry/an-attachment-s-example-is-checked-against-the/diagnostics.json#seampact/derive/error-example'
   - id: CHK-116
     fixtures:
       - fixtures/passes/derive-errors/operations/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/derive/errors/operations.test.ts#not found'
-      - 'core: packages/core/compiler/src/passes/derive/errors/operations.test.ts#not found without operations on the collection'
+      - 'core: fixtures/expected/reference/ir/tasks.json#member.notFound'
+      - 'core: fixtures/expected/converted/derive.errors/operations/a-collection-with-no-ops-still-gives-its-member/ir/shop.json#member.notFound'
   - id: CHK-055
     fixtures:
       - fixtures/reference/tasks-service/api.yaml
     tests:
-      - 'core: packages/core/compiler/src/passes/derive/errors/triggers.test.ts#api.gateway'
-      - 'core: packages/core/compiler/src/passes/derive/errors/operations.test.ts#gateway and service codes'
+      - 'core: fixtures/expected/converted/derive.errors/triggers/a-gateway-answers-502-503-and-504-on-every/ir/edge.json#api.gateway'
