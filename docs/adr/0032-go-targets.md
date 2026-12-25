@@ -192,14 +192,14 @@ The steps are ADR 0012's. What each framework does to them:
 | Step | In the generated handler | Where the framework interferes |
 |---|---|---|
 | 1. Transport | raw path match, exact media type, bounded read, decoding | the router answers first: 404 and 405, gin's path redirects. App middleware runs before the boundary |
-| 2. Authenticate | `Hooks.Authenticate<Identity>`, over the raw body when signed | an app decompression middleware changes the bytes a signature covers |
+| 2. Authenticate | `Hooks.Authenticate<Identity>`, over the raw body when signed | none: a signature covers the decoded bytes ([ADR 0013](0013-signed-webhooks.md)), so who decoded them changes nothing |
 | 3 to 5. Principal, scopes, requirements | the generated id checks, then `Resolve<Scope>`, `DecideRight<Name>` and `DecideRule<Name>` | none |
 | 6. Input | every issue of the four parts at once, then the typed input | none: `Bind`, `ShouldBind`, `Validate` and `c.Param` are never called |
 | 7, 8. Restricted fields, bindings | generated | none |
 | Idempotency | replay or claim | none; every store call outlives the request's context ("Idempotency") |
 | 8b. App rules | `InputRules`, "App input rules" below | none |
 | 9. Handler | the interface method | gin: `c.Request.Context()`, since `*gin.Context` has a nil `Done` |
-| 10. Response | projection, encoding, headers, one write | app middleware or a hook, which holds the context, may already have written: the boundary then writes nothing and reports it |
+| 10. Response | projection, encoding, headers, one write | app middleware or a hook, which holds the context, may already have written: the boundary then writes nothing and reports it ("Replies and errors") |
 
 ### Idempotency
 
@@ -224,13 +224,17 @@ type IdempotencyStore interface {
 
 - Full mounted paths are registered. `Register` takes the `AddRoute` interface on echo and `Handle` with `BasePath` on gin. A prefixed group is refused with the fix "set `mount`". The boundary creates no group: on echo, a group with middleware replaces the app's 404 and turns 405 into 404 under its prefix.
 - The raw path is an input the adapter gives to the core, since a framework may normalise the URL first: `URL.EscapedPath()` on echo and gin. The boundary matches it against the contract template and decodes each value itself. When that match and the route the framework ran differ, or a parameter is empty or holds a raw `/`, it answers the `notFound` 404 of ADR 0016. Engine flags such as gin's `UseRawPath` therefore change nothing it accepts.
-- `HEAD` is registered beside each `GET` and runs it, as ADR 0016 says.
+- `HEAD` is registered beside each `GET` and runs it, as ADR 0016 says. On echo the explicit route wins over `AutoHandleHEAD`, which changes nothing on a contract route.
 - gin parameters take the contract's names. When two operations differ at a position, the first name serves both. `Register` recovers gin's panic and returns an error naming both routes; it is fatal, since the tree may be half built.
 - A static `:` is escaped (`\:`) on both. gin rewrites it at the first request, so a route added after that answers 404.
 
 ### Replies and errors
 
 The boundary encodes with `encoding/json/v2` and its own options and writes the status, headers and body once: no app serializer, gin build tag or error handler changes the wire. It recovers a panic on its own routes as an unknown error, except `http.ErrAbortHandler`: the core releases the claim and returns an abort outcome, and the adapter ends the connection. The echo and gin adapters raise the panic again. An adapter whose framework runs handlers in a goroutine of its own must not: nothing recovers it there, and the process exits. Once the client is gone, a handler's `context.Canceled` is not reported and the idempotency claim is released.
+
+To know that a hook wrote, the echo adapter puts its own recording writer in the context while the steps run, and also reads `Committed` before and after them. `Committed` alone misses it: behind `Gzip`, a status without a body, or a body under `MinLength`, waits in the middleware's buffer. One case stays unseen: a middleware placed after `Gzip` that writes such a reply and then still calls `next`. Both replies then leave as one, longer than the declared length, and `net/http` sends an empty, cut response. The guide says that a middleware which answers must not call `next`.
+
+The adapter sets `Content-Length`; echo's `Gzip` removes it when it compresses. The guide names echo's `ContextTimeout` for timeouts, and not `http.TimeoutHandler` through `echo.WrapMiddleware`: once that one expires, the handler still runs on a context that echo has given to another request, with or without a contract route.
 
 No outgoing check is installed. ADR 0016 needs one because app filters may answer on a contract route; here only the boundary writes once its handler has started. The targets thus have no `responses` nor `bodyValidation` option. A middleware that rewrites a reply afterwards is not checked, and the guide says so.
 
@@ -243,8 +247,8 @@ echo's wrapper also renders a 401, 403 or 429 that app middleware returned as an
 ### Body
 
 - The boundary reads the request body itself, under ADR 0016's limits on both the encoded and the decoded bytes. `gzip` and `deflate` are decoded; `br` and any other encoding answer 415, since the standard library has no decoder. A corrupt stream is a malformed body.
-- The JSON is decoded once, in strict mode, then checked, then converted. Bytes after the value are malformed, and so is a lone surrogate escape (`"\ud800"`), which `encoding/json/v2` refuses and the Node targets accept. The contract's openness decides on unknown members, never a decoder default.
-- An app decompression middleware leaves `Content-Encoding` on echo: a body declared `gzip` without the gzip header is the malformed-body 400, and the log names the decompression middleware. On gin the header is removed and nothing can be detected: the decoded limit still holds, and a signed route fails closed. The guide keeps such middleware off contract routes.
+- The JSON is decoded once, in strict mode, then checked, then converted. Bytes after the value are malformed, and so is a lone surrogate escape (`"\ud800"`), which `encoding/json/v2` refuses; the Node, PHP and Python servers answer the same 400, and Spring alone accepts it, since Jackson does. The contract's openness decides on unknown members, never a decoder default.
+- An app decompression middleware leaves `Content-Encoding` on echo: a body declared `gzip` without the gzip header is the malformed-body 400, and the log names the decompression middleware. A compressed request to such a route thus gets that 400 before any hook, signed or not, and a stream the middleware cannot open gets echo's own 500. v5.5.0 decodes `x-gzip` too, v5.4.7 does not. On gin the header is removed and nothing can be detected: the decoded limit still holds, and a signature is checked over the same decoded bytes. The guide keeps such middleware off contract routes.
 
 ### App input rules
 
@@ -375,18 +379,16 @@ Each lane is one PR and ends green.
 
 go-1 checks these before anything is built on them. One that fails reopens its section.
 
-1. `HEAD` registered beside `GET` on echo when the app also sets `AutoHandleHEAD`.
 2. gin's tree after a recovered registration panic.
-3. Telling a body that echo's `Decompress` already decoded by its first bytes, with a chunked request.
 5. Whether gin's advisories in `x/net`, `x/crypto` and `quic-go` are reachable, and the patched versions build with gin v1.12.0.
-6. echo's `Committed` and gin's `Written` seen from the boundary behind compression and timeout middleware.
+6. gin's `Written` seen from the boundary behind compression and timeout middleware.
 7. The mapping of validator's namespaces to pointers, map keys holding a `.` included.
 8. The module paths on the public proxy and checksum database, whose entries are permanent: the first pre-release proves them, not go-1.
 9. Telling another api's route on gin by the adapter's handler function in `RouteInfo`.
 
 ## Spike
 
-No boundary was written and no contract was served. The facts of "Context" come from probes of each framework alone. For this ADR, a throwaway module outside the repository gave:
+When this ADR was accepted, no boundary was written and no contract was served. The facts of "Context" come from probes of each framework alone. For this ADR, a throwaway module outside the repository gave:
 
 | Case | Result |
 |---|---|
@@ -415,7 +417,21 @@ go-1's compile check, outside the repository, on Go 1.27.2 with `-race`:
 | the canonical text and digest of each `canonical` case of `fixtures/vectors/digests.json` | equal |
 | `gzip` in several members, cut, or followed by stray bytes, `deflate`, `br`, a body already decoded, each read one byte at a time | as "Body" says |
 
-The result method, the `DecideRight` and `DecideRule` names and the store of this ADR were not compiled.
+A hand-written boundary for `createTask`, `getTask` and `payments`, served by `net/http` on echo v5.4.7 and v5.5.0, with every request body sent in chunks of one byte:
+
+| Case | Result |
+|---|---|
+| `HEAD` and `GET` on `getTask`, with and without `AutoHandleHEAD` | 200 twice, the same `Content-Type` and `Content-Length`, one handler call each |
+| an app route over the contract's `GET` or `HEAD` | `Check` refuses it |
+| a gzip body behind `Decompress`, on `createTask` and on signed `payments` | the malformed-body 400; the log names the middleware; no hook runs |
+| the same on `payments`, with `Content-Encoding` removed as gin does | 204; 401 when one byte differs |
+| a hook that writes a body, a status or a flush, behind no middleware, `Recover`, `Gzip` with and without `MinLength`, `ContextTimeout` and `http.TimeoutHandler` | the hook's reply alone, one report; `Committed` stays false in three `Gzip` cases; no flush under `http.TimeoutHandler`, which has none |
+| a middleware that writes and calls `next`, behind the same | seen, but for `Gzip` with `MinLength`: an empty, cut 200 |
+| `http.ErrAbortHandler` and another panic in the handler, behind the same | the connection ends; `api.internal`; the claim is released both times |
+| a handler that outlives `ContextTimeout` | `api.internal`, one report, the claim released |
+| a handler of echo alone that outlives `http.TimeoutHandler` | a data race on echo's pooled context |
+
+The adapter module must require echo's floor, not its latest version: Go takes the highest version any module asks for, so an app could otherwise not stay on the floor.
 
 ## Consequences
 
