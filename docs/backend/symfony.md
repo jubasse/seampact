@@ -174,7 +174,7 @@ Each api has its own interfaces in `App\Generated\<Api>\Symfony`: `Decider`, `Sc
 - A decider lists the names it answers in `names()`, or `[self::EVERY_NAME]` for all of them.
 - The listener is told of each 500 the api answers.
 - The `params` of a right or rule in a decider request are an instance of the generated class, not an array.
-- **Idempotency.** Alias the api's store id, `seampact.<api key>.idempotency_store`, to a service of yours that implements `Seampact\Hooks\IdempotencyStore`. A replayed request gets the saved reply and your handler does not run. A 5xx reply releases the key.
+- **Idempotency.** Alias the api's store id, `seampact.<api key>.idempotency_store`, to a service of yours that implements `Seampact\Hooks\IdempotencyStore`. A replayed request gets the saved reply and your handler does not run. A 5xx reply releases the key. `begin` must claim the key atomically: of two simultaneous calls with one key, only one may answer `Started`, or the handler runs twice.
 
 ```yaml
 services:

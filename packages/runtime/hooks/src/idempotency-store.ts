@@ -41,6 +41,10 @@ export type IdempotencyBegin =
 
 /** The replay store the boundary calls when the contract enforces idempotency at the boundary. */
 export interface IdempotencyStore {
+  /**
+   * Claims the key, or answers why the handler must not run. The claim must be atomic: of two simultaneous calls with
+   * one key, only one may answer `started`, or the handler runs twice.
+   */
   begin(claim: IdempotencyClaim): Awaitable<IdempotencyBegin>;
 
   /**

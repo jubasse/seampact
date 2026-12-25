@@ -51,7 +51,7 @@ sym	packages/runtime/hooks/src/idempotency-store.ts	IdempotencyBegin	alias	expor
 sym	packages/runtime/hooks/src/idempotency-store.ts	IdempotencyClaim	interface	export		What the boundary claims before it calls the handler of an idempotent operation.
 sym	packages/runtime/hooks/src/idempotency-store.ts	IdempotencyStore	interface	export		The replay store the boundary calls when the contract enforces idempotency at the boundary.
 sym	packages/runtime/hooks/src/idempotency-store.ts	IdempotencyStore.abandon	method	public		Releases the key after a server error, an error reply marked `no-store` or a refusal of the app's input rules, so the client may retry, a...
-sym	packages/runtime/hooks/src/idempotency-store.ts	IdempotencyStore.begin	method	public		
+sym	packages/runtime/hooks/src/idempotency-store.ts	IdempotencyStore.begin	method	public		Claims the key, or answers why the handler must not run.
 sym	packages/runtime/hooks/src/idempotency-store.ts	IdempotencyStore.complete	method	public		Keeps the final response of a request that reached the handler: a success, `no-store` included, or an error the handler answered without ...
 sym	packages/runtime/hooks/src/idempotency-store.ts	StoredResponse	interface	export		A response kept for replay, already redacted by the generated serializer.
 file	packages/runtime/hooks/src/index.ts	The neutral hook interfaces and the idempotency store interface every generated server boundary types against, types only.

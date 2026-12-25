@@ -166,7 +166,7 @@ $this->app->tag([WorkspaceResolver::class], NotesSeampactServiceProvider::SCOPE_
 
 - A decider lists the names it answers in `names()`, or `Decider::EVERY_NAME` for all of them.
 - To be told of each 500 the api answers, bind its `App\Generated\<Api>\Laravel\UnexpectedErrorListener` to your listener.
-- An idempotent operation needs a store. Bind a `Seampact\Hooks\IdempotencyStore` under `NotesSeampactServiceProvider::IDEMPOTENCY_STORE_KEY`.
+- An idempotent operation needs a store. Bind a `Seampact\Hooks\IdempotencyStore` under `NotesSeampactServiceProvider::IDEMPOTENCY_STORE_KEY`. `begin` must claim the key atomically: of two simultaneous calls with one key, only one may answer `Started`, or the handler runs twice.
 
 The `params` of a right or rule in a decider request are an instance of the generated class, not an array.
 
