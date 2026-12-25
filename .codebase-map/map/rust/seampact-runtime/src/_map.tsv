@@ -1,0 +1,23 @@
+dir	rust/seampact-runtime/src		The framework-neutral steps the seampact Rust server targ...
+file	rust/seampact-runtime/src/canonical_json.rs	JSON text as `JSON.stringify` writes it with object members sorted, the text every digest reads.
+sym	rust/seampact-runtime/src/canonical_json.rs	PLAIN_POINT_MAX	constant	private		ECMAScript writes a number in plain digits while its decimal point sits at most this far right.
+sym	rust/seampact-runtime/src/canonical_json.rs	PLAIN_POINT_MIN	constant	private		And at least this far left: `0.000001` is plain, `1e-7` is not.
+sym	rust/seampact-runtime/src/canonical_json.rs	array_index	function	private	2	The array index a member name spells: a canonical integer below 2^32 - 1.
+sym	rust/seampact-runtime/src/canonical_json.rs	canonical_list	function	pub(crate)		The canonical text of a list of values.
+sym	rust/seampact-runtime/src/canonical_json.rs	compare_names	function	private	2	Array-index names first in numeric order, as a JavaScript object keeps its own keys, then the others by UTF-16 code unit, as JavaScript s...
+sym	rust/seampact-runtime/src/canonical_json.rs	push_list	function	private	3	
+sym	rust/seampact-runtime/src/canonical_json.rs	push_object	function	private	2	
+sym	rust/seampact-runtime/src/canonical_json.rs	push_string	function	private	3	
+sym	rust/seampact-runtime/src/canonical_json.rs	push_value	function	private		
+file	rust/seampact-runtime/src/digest.rs	The SHA-256 digests of the boundary, with the same bytes on every seampact server target.
+sym	rust/seampact-runtime/src/digest.rs	BASE64_URL_ALPHABET	constant	private		
+sym	rust/seampact-runtime/src/digest.rs	IdempotencyKeyParts	struct	pub		What keeps the idempotency keys of two callers, operations or apis apart.
+sym	rust/seampact-runtime/src/digest.rs	IdempotencyKeyParts.fmt	method	public	3	
+sym	rust/seampact-runtime/src/digest.rs	base64_url	function	private	2	
+sym	rust/seampact-runtime/src/digest.rs	idempotency_key	function	pub		The fixed-size key an idempotency store keeps for a request.
+sym	rust/seampact-runtime/src/digest.rs	list_digest	function	private	4	
+sym	rust/seampact-runtime/src/digest.rs	strong_etag	function	pub		The strong `ETag` of a reply's body bytes, quotes included.
+sym	rust/seampact-runtime/src/digest.rs	throttle_key	function	pub		The fixed-size key of a throttle bucket, from the values the contract keys it on.
+file	rust/seampact-runtime/src/lib.rs	The framework-neutral steps the seampact Rust server targets run around an app's handlers.
+sym	rust/seampact-runtime/src/lib.rs	canonical_json	module	private		
+sym	rust/seampact-runtime/src/lib.rs	digest	module	private		

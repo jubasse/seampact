@@ -1,0 +1,221 @@
+//! The SHA-256 digests of the boundary, with the same bytes on every seampact server target.
+
+use std::fmt;
+
+use serde_json::Value;
+use sha2::{Digest, Sha256};
+
+use crate::canonical_json;
+
+const BASE64_URL_ALPHABET: &[u8; 64] =
+    b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+
+/// What keeps the idempotency keys of two callers, operations or apis apart.
+#[derive(Clone, Copy)]
+pub struct IdempotencyKeyParts<'request> {
+    /// The contract's api id.
+    pub api: &'request str,
+    /// The contract's operation id.
+    pub operation: &'request str,
+    /// The identity that authenticated the caller; none on a public operation.
+    pub identity: Option<&'request str>,
+    /// The validated principal; none for an anonymous caller.
+    pub principal: Option<&'request Value>,
+    /// The key the client sent.
+    pub client_key: &'request str,
+}
+
+impl fmt::Debug for IdempotencyKeyParts<'_> {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter
+            .debug_struct("IdempotencyKeyParts")
+            .field("api", &self.api)
+            .field("operation", &self.operation)
+            .field("identity", &self.identity)
+            .finish_non_exhaustive()
+    }
+}
+
+/// The fixed-size key an idempotency store keeps for a request.
+#[must_use]
+pub fn idempotency_key(parts: &IdempotencyKeyParts<'_>) -> String {
+    let principal_digest = parts
+        .principal
+        .map_or_else(String::new, |principal| list_digest(&[principal]));
+
+    list_digest(&[
+        &Value::from(parts.api),
+        &Value::from(parts.operation),
+        &Value::from(parts.identity.unwrap_or_default()),
+        &Value::from(principal_digest),
+        &Value::from(parts.client_key),
+    ])
+}
+
+/// The fixed-size key of a throttle bucket, from the values the contract keys it on.
+#[must_use]
+pub fn throttle_key(api: &str, bucket: &str, values: Vec<Value>) -> String {
+    list_digest(&[
+        &Value::from(api),
+        &Value::from(bucket),
+        &Value::Array(values),
+    ])
+}
+
+/// The strong `ETag` of a reply's body bytes, quotes included.
+#[must_use]
+pub fn strong_etag(body: &[u8]) -> String {
+    format!("\"{}\"", base64_url(&Sha256::digest(body)))
+}
+
+fn list_digest(values: &[&Value]) -> String {
+    format!(
+        "{:x}",
+        Sha256::digest(canonical_json::canonical_list(values))
+    )
+}
+
+fn base64_url(bytes: &[u8]) -> String {
+    let mut encoded = String::with_capacity(bytes.len().div_ceil(3) * 4);
+
+    for group in bytes.chunks(3) {
+        let mut padded = [0; 4];
+
+        for (slot, byte) in padded.iter_mut().skip(1).zip(group) {
+            *slot = *byte;
+        }
+
+        let bits = u32::from_be_bytes(padded);
+        let sextets = [bits >> 18, bits >> 12, bits >> 6, bits].map(|shifted| shifted & 0x3f);
+
+        // A group of n bytes fills n + 1 characters; the rest would be padding.
+        let characters = sextets
+            .into_iter()
+            .take(group.len() + 1)
+            .filter_map(|sextet| BASE64_URL_ALPHABET.get(usize::try_from(sextet).ok()?));
+
+        encoded.extend(characters.map(|character| char::from(*character)));
+    }
+
+    encoded
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    fn shared_vectors() -> Value {
+        let path = concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../fixtures/vectors/digests.json"
+        );
+
+        serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap()
+    }
+
+    #[test]
+    fn canonical_lists_match_the_shared_vectors() {
+        let vectors = shared_vectors();
+        let canonical = vectors["canonical"].as_array().unwrap();
+        assert_ne!(canonical.len(), 0, "no vector read");
+
+        for vector in canonical {
+            let parts: Vec<&Value> = vector["parts"].as_array().unwrap().iter().collect();
+            let text = canonical_json::canonical_list(&parts);
+
+            assert_eq!(vector["text"], text, "vector {}", vector["name"]);
+            assert_eq!(
+                vector["hex"],
+                list_digest(&parts),
+                "vector {}",
+                vector["name"]
+            );
+            assert_eq!(
+                vector["base64Url"],
+                base64_url(&Sha256::digest(text)),
+                "vector {}",
+                vector["name"]
+            );
+        }
+    }
+
+    #[test]
+    fn etags_match_the_shared_vectors() {
+        let vectors = shared_vectors();
+        let bodies = vectors["bodies"].as_array().unwrap();
+        assert_ne!(bodies.len(), 0, "no vector read");
+
+        for vector in bodies {
+            let expected = format!("\"{}\"", vector["base64Url"].as_str().unwrap());
+
+            assert_eq!(
+                strong_etag(vector["body"].as_str().unwrap().as_bytes()),
+                expected,
+                "vector {}",
+                vector["name"]
+            );
+        }
+    }
+
+    #[test]
+    fn base64_url_drops_the_padding() {
+        let cases = [("", ""), ("f", "Zg"), ("fo", "Zm8"), ("foo", "Zm9v")];
+
+        for (bytes, expected) in cases {
+            assert_eq!(base64_url(bytes.as_bytes()), expected, "bytes {bytes:?}");
+        }
+    }
+
+    #[test]
+    fn a_request_without_a_principal_keys_as_the_shared_vector() {
+        let parts = IdempotencyKeyParts {
+            api: "tasks",
+            operation: "createTask",
+            identity: Some("user"),
+            principal: None,
+            client_key: "key-1",
+        };
+
+        assert_eq!(
+            idempotency_key(&parts),
+            shared_vectors()["canonical"][0]["hex"]
+        );
+    }
+
+    #[test]
+    fn principals_split_the_keys_and_the_order_of_their_members_does_not() {
+        let key_of = |principal: &Value| {
+            idempotency_key(&IdempotencyKeyParts {
+                api: "tasks",
+                operation: "createTask",
+                identity: Some("user"),
+                principal: Some(principal),
+                client_key: "key-1",
+            })
+        };
+
+        let first: Value = serde_json::from_str(r#"{"userId":"u1","plan":"pro"}"#).unwrap();
+        let reordered: Value = serde_json::from_str(r#"{"plan":"pro","userId":"u1"}"#).unwrap();
+
+        assert_eq!(key_of(&first), key_of(&reordered));
+        assert_ne!(
+            key_of(&first),
+            key_of(&json!({"userId": "u2", "plan": "pro"}))
+        );
+    }
+
+    #[test]
+    fn debug_shows_neither_the_principal_nor_the_client_key() {
+        let principal = json!({"email": "secret@example.com"});
+        let parts = IdempotencyKeyParts {
+            api: "tasks",
+            operation: "createTask",
+            identity: Some("user"),
+            principal: Some(&principal),
+            client_key: "secret-key",
+        };
+
+        assert!(!format!("{parts:?}").contains("secret"));
+    }
+}
