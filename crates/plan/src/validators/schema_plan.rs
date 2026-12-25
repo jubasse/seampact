@@ -281,6 +281,37 @@ mod tests {
     }
 
     #[test]
+    fn a_property_code_name_is_refused_at_its_member() {
+        let property: Property = serde_json::from_value(serde_json::json!({
+            "name": "title",
+            "codeName": { "segments": ["heading"], "role": "schema" },
+            "type": { "kind": "scalar", "type": "string", "refinements": {} },
+            "optional": false,
+            "nullable": false,
+            "sensitive": false,
+            "deprecated": false,
+            "docs": {},
+            "extensions": {},
+            "origin": { "layer": "api", "pointer": "/schemas/Task" },
+        }))
+        .unwrap();
+        let mut refusals = Vec::new();
+
+        refuse_property_forms(
+            &property,
+            &IrLocation::schema_location("Task"),
+            &mut refusals,
+        );
+
+        assert_eq!(refusals.len(), 1, "{refusals:?}");
+        assert_eq!(refusals[0].code, "property.codeName.unsupported");
+        assert_eq!(
+            refusals[0].member.as_deref(),
+            Some("/schemas/Task/codeName")
+        );
+    }
+
+    #[test]
     fn places_each_schema_after_the_schemas_it_references() {
         let schemas = [
             planned("Page", &["Task", "Label"]),

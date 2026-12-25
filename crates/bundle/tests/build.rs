@@ -13,9 +13,10 @@ use std::collections::HashMap;
 
 use camino::Utf8PathBuf;
 use seampact_bundle::{
-    BundleArchiveRead, BundleBuildOptions, BundleBuildResult, BundleContents, BundleFailureCode,
-    BundleNamedVersion, BundleNamedVersionOverride, BundleOutput, BundleWriteOptions,
-    BundleWriteResult, bundle_tarball, read_bundle_tarball, write_bundle,
+    BundleArchiveExtraction, BundleArchiveRead, BundleBuildOptions, BundleBuildResult,
+    BundleContents, BundleFailureCode, BundleNamedVersion, BundleNamedVersionOverride,
+    BundleOutput, BundleVerifyResult, BundleWriteOptions, BundleWriteResult, bundle_tarball,
+    extract_bundle_tarball, read_bundle_tarball, verify_bundle, write_bundle,
 };
 use seampact_load::{LoadReader, LoadText, MemoryReader};
 
@@ -231,5 +232,22 @@ fn the_tarball_has_fixed_gzip_metadata_and_reads_back_in_path_order() {
             "sources/.packs/@acme/pack-a@1.2.0/package.json",
             "sources/api.yaml",
         ]
+    );
+}
+
+#[test]
+fn an_extracted_tarball_verifies_against_the_pin_of_its_contents() {
+    let contents = contents_of(&MemoryReader::new(pack_contract("\n")));
+    let tarball = bundle_tarball(&contents).unwrap();
+    let BundleArchiveExtraction::Extracted(extracted) = extract_bundle_tarball(&tarball).unwrap()
+    else {
+        panic!("the tarball is refused");
+    };
+    let pin = Some(contents.manifest.integrity.as_str());
+    let result = verify_bundle(extracted.path(), pin, None).unwrap();
+
+    assert!(
+        matches!(result, BundleVerifyResult::Verified { .. }),
+        "{result:?}"
     );
 }

@@ -576,4 +576,44 @@ mod tests {
                 .all(|api| api.ir.is_none() && api.declared.is_none())
         );
     }
+
+    fn warning_of(api: &str) -> Diagnostic {
+        Diagnostic {
+            severity: Severity::Warning,
+            ..error_of(api)
+        }
+    }
+
+    #[test]
+    fn a_warning_never_stops_link_and_finalize() {
+        let mut run = loaded_reference();
+        let relay = workspace_relay_order(&run.workspace).expect("a relay order");
+
+        for (name, api_run) in &mut run.runs {
+            api_run.diagnostics.push(warning_of(name));
+        }
+
+        let result = run
+            .complete(&relay, &IndexMap::new())
+            .expect("no internal error");
+
+        assert!(result.apis.iter().all(|api| api.ir.is_some()));
+    }
+
+    #[test]
+    fn validate_stops_the_run_on_any_diagnostic_a_warning_included() {
+        let mut run = loaded_reference();
+        let api = run.workspace.apis[0].name.clone();
+        let reported = Validated {
+            workspace: Vec::new(),
+            apis: vec![(api.clone(), vec![warning_of(&api)])],
+        };
+        let quiet = Validated {
+            workspace: Vec::new(),
+            apis: vec![(api, Vec::new())],
+        };
+
+        assert!(!run.apply_validation(quiet).expect("a known api"));
+        assert!(run.apply_validation(reported).expect("a known api"));
+    }
 }
