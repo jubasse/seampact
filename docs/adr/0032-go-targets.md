@@ -242,7 +242,7 @@ No outgoing check is installed. ADR 0016 needs one because app filters may answe
 
 The wrappers give the framework's own 404 and 405 the api's format, as the `notFound` 404 of ADR 0016, on paths under the api's base paths only. The contract has no 405. A base path that another api of the app also claims is left to `next`. On echo the wrapper acts on a 404 or a 405 only when the router raised it, where `c.RouteInfo().Path` is empty; an app route's own 404 goes to `next`. The wrappers are opt-in: without them the framework's body answers. On gin, a 405 exists only when the app sets `HandleMethodNotAllowed`.
 
-Each adapter module keeps one process-wide registry of the apis checked on an engine, keyed by the engine given to `Check`, as ADR 0016 keys its base paths by app. The wrappers read it at request time. A route another seampact api registered is never an app route: echo tells it by the `seampact.` prefix of `RouteInfo.Name`, gin by the adapter's handler function in `RouteInfo`.
+Each adapter module keeps one process-wide registry of the apis checked on an engine, keyed by the engine given to `Check`, as ADR 0016 keys its base paths by app. The wrappers read it at request time. A route another seampact api registered is never an app route: echo tells it by the `seampact.` prefix of `RouteInfo.Name`, gin by the code pointer of the adapter's handler in `RouteInfo`, the same for every api since the handler is one method value and not a closure.
 
 echo's wrapper also renders a 401, 403 or 429 that app middleware returned as an error on a path that matches a contract template, in the api's format, as Hono does ([ADR 0012](0012-access-hooks.md) "Native security layers"). On gin the middleware writes its own body, so no wrapper can: the guide says so, and moves such a check into a hook.
 
@@ -384,7 +384,6 @@ go-1 checks these before anything is built on them. One that fails reopens its s
 5. Whether gin's advisories in `x/net`, `x/crypto` and `quic-go` are reachable, and the patched versions build with gin v1.12.0.
 7. The mapping of validator's namespaces to pointers, map keys holding a `.` included.
 8. The module paths on the public proxy and checksum database, whose entries are permanent: the first pre-release proves them, not go-1.
-9. Telling another api's route on gin by the adapter's handler function in `RouteInfo`.
 
 ## Spike
 
@@ -435,6 +434,7 @@ The same boundary on gin v1.12.0:
 
 | Case | Result |
 |---|---|
+| three apis on one engine, two under one base path, and an app route under it, built with `-race`, without it, with `-gcflags=all=-l`, with `-trimpath -ldflags="-s -w"` and with `-cover` | `Check` accepts the apis and refuses the app route alone, a method value included |
 | a contract route refused over an app's same route, another parameter name or a catch-all | one error per route; the app's routes and the other operations still serve |
 | 5000 random sets of eight routes, about 14,500 conflicts recovered, each set compared with an engine that never met its refused routes | the same `Routes()` and the same answers; with malformed parameter names too, other answers and panics while serving |
 | a hook that writes a body, a refusal, a status or a flush, behind eleven stacks of `Recovery`, `gin-contrib/gzip` v1.2.11 with and without a minimum length, and `gin-contrib/timeout` v1.2.6 | the answer of a bare gin route that does the same, one report; `Written` alone misses it behind `gzip` with a minimum length and behind `timeout` |
