@@ -10,7 +10,11 @@ from seampact.hooks.stored_response import StoredResponse
 
 class IdempotencyStore(Protocol):
     def begin(self, claim: IdempotencyClaim, /) -> IdempotencyBegin | Awaitable[IdempotencyBegin]:
-        """Claims the key: started for a new key, or running, mismatch or replay for a known one."""
+        """Claims the key: started for a new key, or running, mismatch or replay for a known one.
+
+        The claim must be atomic: of two simultaneous calls with one key, only one may answer
+        started, or the handler runs twice.
+        """
         ...
 
     def complete(self, key: str, response: StoredResponse, /) -> Awaitable[None] | None:

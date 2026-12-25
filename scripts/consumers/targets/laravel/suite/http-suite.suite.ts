@@ -5,8 +5,10 @@
 // SEAMPACT_LARAVEL_HOOK_CHECK_OFF_APP, SEAMPACT_LARAVEL_PACK_APP, SEAMPACT_LARAVEL_JSONAPI_APP and
 // SEAMPACT_LARAVEL_REPORTS.
 import { mkdirSync, readFileSync } from "node:fs";
+import { request as httpRequest } from "node:http";
+import { connect, type Socket } from "node:net";
 import { join, resolve } from "node:path";
-import { afterAll, beforeAll, describe, expect, test } from "vitest";
+import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
 import { bootAppCommand, type ConsumerBootApp } from "../../../boot-apps.ts";
 import { goldenPackSuite } from "../../../golden-pack-profile.ts";
 import { describeSuiteOnApp } from "../../../served-app-suite.ts";
@@ -252,6 +254,94 @@ describe("Laravel's native layers on identity routes", () => {
     const response = await fetch(`${running?.baseUrl}/sanctum/csrf-cookie`);
 
     expect(response.status).toBe(204);
+  });
+});
+
+// A process that accepted a connection and then holds the request of another one would leave the first without an
+// answer until the hold ends, and a second write with the same key would read the stored reply in place of the 409.
+describe("a write held in its handler", () => {
+  const OPENED_CONNECTIONS = 12;
+  const CREATE_TASK_HOLD = { hook: "hold", operation: "tasks.createTask" };
+  let running: RunningApp | undefined;
+
+  beforeAll(async () => {
+    running = await startLaravelApp(app);
+  }, SUITE_TIMEOUT_MS);
+
+  afterAll(async () => {
+    await running?.close();
+  });
+
+  function loadScript(script: object): Promise<Response> {
+    return fetch(`${running?.baseUrl}/__seampact/script`, {
+      method: "PUT",
+      body: JSON.stringify(script),
+    });
+  }
+
+  async function openedConnection(): Promise<Socket> {
+    const socket = connect(Number(new URL(running?.baseUrl ?? "").port), "127.0.0.1");
+
+    await new Promise((resolve, reject) => {
+      socket.once("connect", resolve);
+      socket.once("error", reject);
+    });
+
+    return socket;
+  }
+
+  function createTaskOn(socket: Socket, idempotencyKey: string): Promise<number | undefined> {
+    return new Promise((resolve, reject) => {
+      const sent = httpRequest(
+        `${running?.baseUrl}${GENERAL_CHANNEL}/tasks`,
+        {
+          method: "POST",
+          createConnection: () => socket,
+          headers: {
+            authorization: `Bearer ${credentials.userToken}`,
+            "content-type": "application/json",
+            "idempotency-key": idempotencyKey,
+          },
+        },
+        (response) => {
+          response.resume();
+          response.once("end", () => resolve(response.statusCode));
+        },
+      );
+
+      sent.once("error", reject);
+      sent.end(JSON.stringify({ title: "Running" }));
+    });
+  }
+
+  test("answers 409 on every connection opened before it", async () => {
+    await loadScript({ holds: [CREATE_TASK_HOLD.operation] });
+
+    const [firstConnection, ...laterConnections] = await Promise.all(
+      Array.from({ length: OPENED_CONNECTIONS }, openedConnection),
+    );
+
+    if (firstConnection === undefined) throw new Error("no connection was opened");
+
+    const idempotencyKey = crypto.randomUUID();
+    const first = createTaskOn(firstConnection, idempotencyKey);
+
+    await vi.waitFor(async () => {
+      const recorded = await fetch(`${running?.baseUrl}/__seampact/hook-calls`);
+
+      expect(await recorded.json()).toMatchObject({
+        calls: expect.arrayContaining([CREATE_TASK_HOLD]),
+      });
+    });
+
+    const later = await Promise.all(
+      laterConnections.map((connection) => createTaskOn(connection, idempotencyKey)),
+    );
+
+    await loadScript({});
+
+    expect(later).toEqual(laterConnections.map(() => 409));
+    expect(await first).toBe(201);
   });
 });
 

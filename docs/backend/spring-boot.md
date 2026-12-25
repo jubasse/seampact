@@ -175,7 +175,7 @@ class UserHook implements UserAuthenticateHook {
 - A decider implements the api's `NotesDecider`. It lists the names it answers in `names()`, or `Decider.EVERY_NAME` for all of them.
 - A scope resolver implements `NotesScopeResolver`.
 - The optional unexpected-error listener implements `NotesUnexpectedErrorListener`. It hears each 500 the api answers.
-- An idempotent operation needs exactly one `IdempotencyStore` bean.
+- An idempotent operation needs exactly one `IdempotencyStore` bean. `begin` must claim the key atomically: of two simultaneous calls with one key, only one may answer `Started`, or the handler runs twice.
 - With two apis, each one calls only the beans of its own interfaces.
 
 The `params` of a right or rule in a decider request are an instance of the generated record, not a map.

@@ -128,6 +128,8 @@ Required when an operation is idempotent. `createMemoryIdempotencyStore()` keeps
 
 The claim holds `key`, `fingerprint` and `lifetimeMs`; keep the key at least that long.
 
+`begin` must claim the key atomically: of two simultaneous calls with one key, only one may answer `started`, or the handler runs twice.
+
 ### Unexpected-error listener
 
 `onUnexpectedError(exceptionOrReply, context)` runs when your code throws, or answers something the contract does not declare. `context` has `api`, `operation`, `method` and `path`. Send it to your logger or error tracker. If the listener itself throws, seampact logs that and goes on.

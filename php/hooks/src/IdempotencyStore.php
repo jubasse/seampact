@@ -7,7 +7,10 @@ namespace Seampact\Hooks;
 /** Where the boundary keeps idempotency keys and the responses to replay; the application provides it. */
 interface IdempotencyStore
 {
-    /** Claims the key, or says why the write does not run. */
+    /**
+     * Claims the key, or says why the write does not run. The claim must be atomic: of two simultaneous calls with one
+     * key, only one may answer `Started`, or the handler runs twice.
+     */
     public function begin(IdempotencyClaim $claim): IdempotencyBegin;
 
     /** Stores the response of the write that claimed the key. */

@@ -2,7 +2,10 @@ package io.github.jubasse.seampact.hooks;
 
 /** The replay store the boundary calls when the contract enforces idempotency at the boundary. */
 public interface IdempotencyStore {
-    /** Claims the key, or answers why the handler must not run. */
+    /**
+     * Claims the key, or answers why the handler must not run. The claim must be atomic: of two simultaneous calls with
+     * one key, only one may answer {@code Started}, or the handler runs twice.
+     */
     IdempotencyBegin begin(IdempotencyClaim claim);
 
     /**
