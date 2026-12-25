@@ -1,4 +1,14 @@
 dir	crates/oracle/src		The oracle harness of the Rust port: the acceptance test ...
+file	crates/oracle/src/bless.rs	The expected files `--bless` writes: what a run produced, collected case by case and written only once every case has produced its outputs.
+sym	crates/oracle/src/bless.rs	BlessSummary	struct	pub		How many expected files a bless added, changed, removed and left as they were.
+sym	crates/oracle/src/bless.rs	BlessedFile	struct	pub		One expected file as blessed: its path and its bytes, none when the run no longer produces it.
+sym	crates/oracle/src/bless.rs	BlessedFile.removed	method	pub(crate)		
+sym	crates/oracle/src/bless.rs	BlessedFile.written	method	pub(crate)	2	
+sym	crates/oracle/src/bless.rs	ExpectedFilesUse	enum	pub		What a run does with the outputs of its subject.
+sym	crates/oracle/src/bless.rs	held_bytes	function	private	2	The bytes of the file at `path`, none when there is no such file.
+sym	crates/oracle/src/bless.rs	one_content_per_path	function	private	2	
+sym	crates/oracle/src/bless.rs	write_blessed_files	function	pub		Writes every blessed file, deleting those without content.
+sym	crates/oracle/src/bless.rs	write_file	function	private	2	
 file	crates/oracle/src/compare.rs	The differences between an expected file and the compiled one: every JSON pointer where the two values differ, and the lines around one o...
 sym	crates/oracle/src/compare.rs	CONTEXT_LINES	constant	private		How many lines of context are shown each side of a mismatch.
 sym	crates/oracle/src/compare.rs	CONTEXT_LINE_WIDTH	constant	private		The most characters of a context line shown; a longer line is cut around the differing column.
@@ -160,6 +170,7 @@ sym	crates/oracle/src/job_threads.rs	run_in_job_order	function	pub(crate)		Runs 
 sym	crates/oracle/src/job_threads.rs	thread_cap	function	pub(crate)		The thread cap `setting` (the value of [`THREADS_VARIABLE`]) names, the default when absent.
 sym	crates/oracle/src/job_threads.rs	thread_cap_from_environment	function	pub		The thread cap of the process environment: [`THREADS_VARIABLE`], 4 when it is not set.
 file	crates/oracle/src/lib.rs	The oracle harness of the Rust port: the acceptance test of every port lane.
+sym	crates/oracle/src/lib.rs	bless	module	private		
 sym	crates/oracle/src/lib.rs	compare	module	private		
 sym	crates/oracle/src/lib.rs	differences	module	private	2	
 sym	crates/oracle/src/lib.rs	error	module	private		
@@ -274,7 +285,12 @@ sym	crates/oracle/src/raw_text.rs	render	function	private	2
 sym	crates/oracle/src/raw_text.rs	render_container	function	private	2	
 sym	crates/oracle/src/raw_text.rs	scan	function	private	2	
 file	crates/oracle/src/rule_ids.rs	The rule ids the stages declare, held against the keys of `fixtures/expected/rule-coverage.json`.
+sym	crates/oracle/src/rule_ids.rs	BlessedRuleCoverage	struct	pub(crate)		`rule-coverage.json` as a bless run writes it.
+sym	crates/oracle/src/rule_ids.rs	ObservedRuleIds	struct	pub(crate)		The rule ids the fixtures' diagnostics reported, each with those fixtures in run order.
+sym	crates/oracle/src/rule_ids.rs	ObservedRuleIds.coverage	method	pub(crate)	9	Every id the registry declares, with the fixtures that reported it, none when uncovered.
+sym	crates/oracle/src/rule_ids.rs	ObservedRuleIds.note	method	pub(crate)		
 sym	crates/oracle/src/rule_ids.rs	RULE_COVERAGE_FILE	constant	pub		The rule coverage file, relative to the repository root.
+sym	crates/oracle/src/rule_ids.rs	RULE_MEMBER	constant	private		The member of a diagnostic that holds its rule id.
 sym	crates/oracle/src/rule_ids.rs	RuleIdCheck	struct	pub		The rule ids of a registry held against the coverage keys.
 sym	crates/oracle/src/rule_ids.rs	RuleIdRegistry	struct	pub		The rule ids of the ported stages, every stage filling its own entry.
 sym	crates/oracle/src/rule_ids.rs	RuleIdRegistry.empty	method	pub		The registry of a subject that has ported no stage.
@@ -291,9 +307,10 @@ sym	crates/oracle/src/run.rs	HALF_DIAGNOSTICS_EXTENSION	constant	private		The ex
 sym	crates/oracle/src/run.rs	HALVES_PREFIX	constant	private		The halves directory of a fixture's expected files.
 sym	crates/oracle/src/run.rs	NO_HALF_DIAGNOSTICS	constant	private		The text of an absent half diagnostics file: the half reported nothing.
 sym	crates/oracle/src/run.rs	NamedDeltas	struct	private		The expected deltas of one api in run order, and the file name of each.
-sym	crates/oracle/src/run.rs	NamedDeltas.push	method	private	2	
+sym	crates/oracle/src/run.rs	NamedDeltas.push	method	private	3	
 sym	crates/oracle/src/run.rs	NamedDeltas.steps	method	private		Every delta in run order, each with the ones before it.
 sym	crates/oracle/src/run.rs	Run	struct	private	3	The state of one run.
+sym	crates/oracle/src/run.rs	Run.bless_file	method	private	2	Keeps what the run produced for the expected file `name`: none, and a half that reported nothing, delete it.
 sym	crates/oracle/src/run.rs	Run.compare_compilation	method	private	2	
 sym	crates/oracle/src/run.rs	Run.compare_file	method	private	5	
 sym	crates/oracle/src/run.rs	Run.compare_fixture	method	private	2	
@@ -307,9 +324,11 @@ sym	crates/oracle/src/run.rs	Run.file_mismatches	method	private	2
 sym	crates/oracle/src/run.rs	Run.note_failure	method	private	3	Keeps the first failure of the run, and every failing file with its first mismatch.
 sym	crates/oracle/src/run.rs	Run.note_internal_error	method	private	5	Fails the run on a subject's internal error, as a problem naming where it happened.
 sym	crates/oracle/src/run.rs	Run.recorded_calls	method	private	2	The recorded schema service calls of `api`, none when the fixture has no file for it.
+sym	crates/oracle/src/run.rs	Run.refuse_to_bless_not_ported	method	private	4	Fails a bless run on an output the subject cannot produce yet, so nothing is written.
 sym	crates/oracle/src/run.rs	Run.report_misnamed_half_files	method	private	2	A file under `halves/` that is not `halves/<api>/<NN>-<half>.json` is compared by no path: it is a problem, never dropped.
 sym	crates/oracle/src/run.rs	SCHEMA_CALLS_PREFIX	constant	private		The schema service call logs of a fixture's expected files, compared by the service replay.
 sym	crates/oracle/src/run.rs	Selection	struct	pub		What a run compares.
+sym	crates/oracle/src/run.rs	Selection.blesses	method	private		
 sym	crates/oracle/src/run.rs	Selection.includes_half	method	private		
 sym	crates/oracle/src/run.rs	Selection.is_whole_run	method	private		
 sym	crates/oracle/src/run.rs	TREE_SCHEMAS_HALF	constant	private		The half that builds the schema service: the replay of the recorded calls runs with it.
@@ -603,7 +622,7 @@ sym	crates/oracle/src/verdict.rs	ServiceCalls	struct	pub		The schema service cal
 sym	crates/oracle/src/verdict.rs	Verdict	struct	pub		The outcome of one oracle run.
 sym	crates/oracle/src/verdict.rs	Verdict.compared	method	pub	5	The fixtures with at least one file compared.
 sym	crates/oracle/src/verdict.rs	Verdict.fmt	method	public	3	
-sym	crates/oracle/src/verdict.rs	Verdict.passed	method	pub		Whether the run passes: no failing mismatch and no problem.
+sym	crates/oracle/src/verdict.rs	Verdict.passed	method	pub	2	Whether the run passes: no failing mismatch and no problem.
 file	crates/oracle/src/yaml_value.rs	A YAML document read as a JSON value under the YAML 1.2 core schema, integers kept exact.
 sym	crates/oracle/src/yaml_value.rs	core_integer_digits	function	private	2	The decimal digits of a core-schema integer (`-12`, `+7`, `0o17`, `0x1F`), or `None`.
 sym	crates/oracle/src/yaml_value.rs	float_value	function	private	2	

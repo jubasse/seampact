@@ -10,9 +10,10 @@ use std::time::Duration;
 
 use seampact_json::JsonValue;
 use seampact_oracle::{
-    ComparedFile, Compilation, DIFFERENCES_FILE, DifferenceLedger, Fixture, FixtureGlob, HalfInput,
-    HalfOutput, MatchOutcome, Mismatch, MismatchKind, OracleSubject, OutputFile, OutputKind,
-    RecordedCall, RuleIdRegistry, Selection, SubjectAnswer, read_differences, run_oracle,
+    BlessSummary, ComparedFile, Compilation, CompiledApi, DIFFERENCES_FILE, DifferenceLedger,
+    ExpectedFilesUse, Fixture, FixtureGlob, HalfInput, HalfOutput, MatchOutcome, Mismatch,
+    MismatchKind, OracleSubject, OutputFile, OutputKind, RecordedCall, RuleIdRegistry, Selection,
+    SubjectAnswer, read_differences, run_oracle, write_blessed_files,
 };
 use support::{
     ExpectedFilesSubject, SCRATCH_FIXTURE, repository_root, scratch_repository, unchanged,
@@ -749,4 +750,99 @@ fn a_refused_local_source_directory_from_the_config_directory_is_accepted_by_the
         ),
         MatchOutcome::Accepted
     );
+}
+
+/// A subject whose compiler answers none of the expected files of the scratch fixture, and names
+/// the build in a diagnostic.
+struct NewOutputs;
+
+impl OracleSubject for NewOutputs {
+    fn compile(&self, _fixture: &Fixture) -> SubjectAnswer<Compilation> {
+        let written_by = format!("written by seampact {}", env!("CARGO_PKG_VERSION"));
+
+        SubjectAnswer::Ported(Compilation {
+            diagnostics: JsonValue::Array(vec![JsonValue::text(&written_by)]),
+            apis: vec![CompiledApi {
+                api: "tasks".to_owned(),
+                ir: Some("{\n  \"new\": true\n}\n".to_owned()),
+                source_map: None,
+            }],
+        })
+    }
+
+    fn run_half(
+        &self,
+        _fixture: &Fixture,
+        _api: &str,
+        _half: &str,
+        _input: &HalfInput<'_>,
+        _calls: &[RecordedCall],
+    ) -> SubjectAnswer<HalfOutput> {
+        SubjectAnswer::NotPorted
+    }
+
+    fn replay_schema_calls(
+        &self,
+        _fixture: &Fixture,
+        _api: &str,
+        _input: &HalfInput<'_>,
+        _calls: &[RecordedCall],
+    ) -> SubjectAnswer<Vec<Option<JsonValue>>> {
+        SubjectAnswer::NotPorted
+    }
+
+    fn rule_id_registry(&self) -> RuleIdRegistry {
+        RuleIdRegistry::empty()
+    }
+}
+
+fn blessing_selection() -> Selection {
+    Selection {
+        expected_files: ExpectedFilesUse::Bless,
+        ..Selection::default()
+    }
+}
+
+#[test]
+fn a_blessed_run_writes_what_the_subject_answers_and_then_matches_it() {
+    let root = scratch_repository(
+        "bless",
+        &[("diagnostics.json", "[]\n"), ("ir/gone.json", "{}\n")],
+    );
+    let expected_directory = root.join("fixtures/expected").join(SCRATCH_FIXTURE);
+
+    let verdict = run_oracle(&root, &blessing_selection(), &NewOutputs).unwrap();
+
+    assert!(verdict.passed(), "{verdict}");
+
+    let summary = write_blessed_files(verdict.blessed).unwrap();
+
+    assert_eq!(
+        summary,
+        BlessSummary {
+            added: 1,
+            changed: 2,
+            removed: 1,
+            unchanged: 0,
+        },
+        "ir/tasks.json is added, diagnostics.json and the rule coverage change, ir/gone.json goes"
+    );
+    assert_eq!(
+        std::fs::read_to_string(expected_directory.join("diagnostics.json")).unwrap(),
+        "[\n  \"written by seampact <version>\"\n]\n"
+    );
+
+    let compared = run_oracle(&root, &Selection::default(), &NewOutputs).unwrap();
+
+    assert!(compared.passed(), "{compared}");
+}
+
+#[test]
+fn a_blessed_run_fails_on_a_fixture_that_is_not_ported() {
+    let root = scratch_repository("bless-not-ported", &[("diagnostics.json", "[]\n")]);
+
+    let verdict = run_oracle(&root, &blessing_selection(), &NothingPorted).unwrap();
+
+    assert!(!verdict.passed(), "{verdict}");
+    assert_eq!(verdict.problems, ["cannot bless one: it is not ported"]);
 }

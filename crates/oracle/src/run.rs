@@ -18,13 +18,14 @@ use crate::expected::{
 use crate::fixtures::{discover_fixtures, read_excluded};
 use crate::matcher::{ComparedFile, DifferenceLedger, MatchOutcome};
 use crate::raw_text::{AcceptedPointers, MemberOrder, identical_outside_accepted};
-use crate::rule_ids::check_rule_ids;
+use crate::rule_ids::{ObservedRuleIds, check_rule_ids};
 use crate::stabilized::stabilized_text;
 use crate::time_limit::FixtureTimer;
 use crate::verdict::{FirstFailure, ServiceCalls, Verdict};
 use crate::{
-    ApiDeltas, ExcludedFixtures, ExpectedDelta, Fixture, FixtureGlob, HalfInput, OracleError,
-    OracleSubject, OutputFile, OutputKind, SubjectAnswer, TimeLimitAction,
+    ApiDeltas, BlessedFile, ExcludedFixtures, ExpectedDelta, ExpectedFilesUse, Fixture,
+    FixtureGlob, HalfInput, OracleError, OracleSubject, OutputFile, OutputKind, RULE_COVERAGE_FILE,
+    SubjectAnswer, TimeLimitAction, rule_id_check,
 };
 
 /// What a run compares.
@@ -40,11 +41,17 @@ pub struct Selection {
     /// Run on a watching thread when a fixture passes the limit and the subject has not returned:
     /// the place to name the fixture and stop a subject that hangs.
     pub on_time_limit: Option<TimeLimitAction>,
+    /// Whether the outputs are compared with the expected files or blessed as them.
+    pub expected_files: ExpectedFilesUse,
 }
 
 impl Selection {
     fn is_whole_run(&self) -> bool {
         self.fixture_glob.is_none() && self.half.is_none()
+    }
+
+    fn blesses(&self) -> bool {
+        self.expected_files == ExpectedFilesUse::Bless
     }
 
     fn includes_half(&self, half: &str) -> bool {
@@ -98,6 +105,7 @@ pub fn run_oracle(
                 .then(ServiceCalls::default),
             ..Verdict::default()
         },
+        observed_rule_ids: ObservedRuleIds::default(),
     };
 
     let expected_by_fixture = expected_files_of(repository_root, &selected_fixtures)?;
@@ -124,11 +132,14 @@ pub fn run_oracle(
 
     drop(timer);
 
-    run.verdict
-        .problems
-        .extend(run.ledger.stale_ids().into_iter().map(|id| {
-            format!("difference {id} matched no mismatch: delete it from {DIFFERENCES_FILE}")
-        }));
+    // A bless run compares nothing, so every difference would look stale.
+    if !selection.blesses() {
+        run.verdict
+            .problems
+            .extend(run.ledger.stale_ids().into_iter().map(|id| {
+                format!("difference {id} matched no mismatch: delete it from {DIFFERENCES_FILE}")
+            }));
+    }
 
     if selection.is_whole_run() {
         run.verdict
@@ -136,7 +147,20 @@ pub fn run_oracle(
             .extend(tree_problems(repository_root, &all_fixtures, &excluded)?);
     }
 
-    let rule_ids = check_rule_ids(repository_root, &subject.rule_id_registry())?;
+    let registry = subject.rule_id_registry();
+    let rule_ids = if selection.blesses() && selection.is_whole_run() {
+        let coverage = run.observed_rule_ids.coverage(&registry);
+
+        run.verdict.blessed.push(BlessedFile::written(
+            repository_root.join(RULE_COVERAGE_FILE),
+            coverage.text,
+        ));
+        run.verdict.problems.extend(coverage.problems);
+
+        rule_id_check(&registry, &coverage.rule_ids)
+    } else {
+        check_rule_ids(repository_root, &registry)?
+    };
 
     run.verdict.rule_ids = Some(rule_ids);
 
@@ -300,6 +324,7 @@ struct Run<'run> {
     excluded: &'run ExcludedFixtures,
     ledger: DifferenceLedger,
     verdict: Verdict,
+    observed_rule_ids: ObservedRuleIds,
 }
 
 /// What comparing one fixture's files found.
@@ -374,13 +399,22 @@ impl Run<'_> {
     ) -> Result<(), OracleError> {
         let compilation = match self.subject.compile(fixture) {
             SubjectAnswer::Ported(compilation) => compilation,
-            SubjectAnswer::NotPorted => return Ok(()),
+            SubjectAnswer::NotPorted => {
+                self.refuse_to_bless_not_ported(&fixture.path);
+
+                return Ok(());
+            }
             SubjectAnswer::InternalError { message } => {
                 self.note_internal_error(&fixture.path, &message, tally);
 
                 return Ok(());
             }
         };
+
+        if self.selection.blesses() {
+            self.observed_rule_ids
+                .note(&fixture.path, &compilation.diagnostics);
+        }
 
         let mut actual_files: IndexMap<String, String> = IndexMap::new();
 
@@ -507,7 +541,13 @@ impl Run<'_> {
 
         let output = match self.subject.run_half(fixture, api, half, input, calls) {
             SubjectAnswer::Ported(output) => output,
-            SubjectAnswer::NotPorted => return Ok(()),
+            SubjectAnswer::NotPorted => {
+                let at = format!("{} (api {api}, half {half})", fixture.path);
+
+                self.refuse_to_bless_not_ported(&at);
+
+                return Ok(());
+            }
             SubjectAnswer::InternalError { message } => {
                 let at = format!("{} (api {api}, half {half})", fixture.path);
 
@@ -567,6 +607,7 @@ impl Run<'_> {
                     counts.not_ported += calls.len();
                     counts.total += calls.len();
                 });
+                self.refuse_to_bless_not_ported(&at);
 
                 return Ok(());
             }
@@ -667,6 +708,13 @@ impl Run<'_> {
         let output_file = OutputFile::of(name);
         let stable_actual_text = actual_text.map(|text| stabilized_text(name, text, None));
         let actual_text = stable_actual_text.as_deref();
+
+        if self.selection.blesses() {
+            self.bless_file(fixture, name, actual_text, tally);
+
+            return Ok(());
+        }
+
         let mismatches: Vec<Mismatch> = self
             .file_mismatches(fixture, name, expected_text, actual_text)?
             .into_iter()
@@ -738,6 +786,36 @@ impl Run<'_> {
         }
 
         Ok(())
+    }
+
+    /// Keeps what the run produced for the expected file `name`: none, and a half that reported
+    /// nothing, delete it.
+    fn bless_file(
+        &mut self,
+        fixture: &Fixture,
+        name: &str,
+        actual_text: Option<&str>,
+        tally: &mut FixtureTally,
+    ) {
+        let is_half_report =
+            OutputFile::of(name).is_some_and(|file| file.output == OutputKind::HalfDiagnostics);
+        let path = self.expected_path(fixture, name);
+        let written = actual_text.filter(|text| !(is_half_report && *text == NO_HALF_DIAGNOSTICS));
+
+        self.verdict.blessed.push(match written {
+            Some(text) => BlessedFile::written(path, text),
+            None => BlessedFile::removed(path),
+        });
+        tally.compared_files += 1;
+    }
+
+    /// Fails a bless run on an output the subject cannot produce yet, so nothing is written.
+    fn refuse_to_bless_not_ported(&mut self, at: &str) {
+        if self.selection.blesses() {
+            self.verdict
+                .problems
+                .push(format!("cannot bless {at}: it is not ported"));
+        }
     }
 
     /// Fails the run on a subject's internal error, as a problem naming where it happened.
