@@ -34,7 +34,7 @@ import { SMOKE_GIT_DIRECTORY, SMOKE_GIT_TAG, SMOKE_GIT_TAMPERED_TAG } from "./gi
 import { isolatedNpmEnvironment } from "./registry.ts";
 import { generatedFiles, smokeConfig, writeSmokeApp } from "./smoke-app.ts";
 
-// The channel smoke tests (ADR 0011, CHK-101): the Node CLI generates from a bundle fetched over each channel the
+// The channel smoke tests (ADR 0011, CHK-101): the binary generates from a bundle fetched over each channel the
 // files it generates from the `path` source, refuses a tampered copy served by the same channel, and reads the
 // second fetch from the cache, checked again.
 
@@ -136,7 +136,7 @@ test(
   "release channel smoke",
   async () => {
     const app = join(work, "release-app");
-    const env = { ...cacheEnvironment("release"), NODE_EXTRA_CA_CERTS: channels.release.caFile };
+    const env = { ...cacheEnvironment("release"), SSL_CERT_FILE: channels.release.caFile };
     const integrity = channels.bundles.integrity;
 
     writeSmokeApp(app, smokeConfig(releaseSource(RELEASE_PATH, integrity)));
@@ -272,7 +272,7 @@ test(
   "missing pin prints the actual integrity",
   async () => {
     const app = join(work, "pin-app");
-    const env = { ...cacheEnvironment("pin"), NODE_EXTRA_CA_CERTS: channels.release.caFile };
+    const env = { ...cacheEnvironment("pin"), SSL_CERT_FILE: channels.release.caFile };
 
     writeSmokeApp(app, smokeConfig(releaseSource(RELEASE_PATH, undefined)));
     const unpinned = await runSeampact(["generate"], app, env);
@@ -293,7 +293,7 @@ test(
   "relay to an imported api matches the sibling relay",
   async () => {
     const app = join(work, "imports-app");
-    const env = { ...cacheEnvironment("imports"), NODE_EXTRA_CA_CERTS: channels.release.caFile };
+    const env = { ...cacheEnvironment("imports"), SSL_CERT_FILE: channels.release.caFile };
     const writeWorkspace = (api: string, integrity: string) =>
       writeFileSync(
         join(app, "contract", "workspace.yaml"),
@@ -306,7 +306,7 @@ test(
     cpSync(IMPORTS_FIXTURE, join(app, "contract"), { recursive: true });
     writeSmokeApp(
       app,
-      'sources:\n  contract: { path: ./contract }\ntargets:\n  - { id: service, use: "@seampact/codegen-ts", api: tasksService }\n',
+      "sources:\n  contract: { path: ./contract }\ntargets:\n  - { id: service, use: ts, api: tasksService }\n",
     );
     writeWorkspace("tasks", channels.bundles.integrity);
 
