@@ -26,7 +26,7 @@ EDITABLE_VERSION: Final = "editable"
 
 # The Linux binaries are static, so one wheel serves glibc and musl hosts: it carries a manylinux and a musllinux tag,
 # each the oldest its installers still ask for. The build isolation keeps this table apart from the other lists of the
-# five asset names, which a rename changes with it: `packages/tools/binary/scripts/binary-names.mjs`, and
+# five asset names, which a rename changes with it: `scripts/release/binary-names.mjs`, and
 # `release_assets.py` and `host_platform.py` of `src/seampact/compiler/binary/`.
 WHEEL_TAG_BY_ASSET: Final = {
     "seampact-linux-x64": "py3-none-manylinux_2_17_x86_64.musllinux_1_2_x86_64",

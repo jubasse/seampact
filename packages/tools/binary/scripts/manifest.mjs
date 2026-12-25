@@ -5,7 +5,10 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { BINARY_FILE_NAMES, MANIFEST_FILE_NAME } from "./binary-names.mjs";
+import {
+  BINARY_FILE_NAMES,
+  MANIFEST_FILE_NAME,
+} from "../../../../scripts/release/binary-names.mjs";
 
 const [mode, directoryArgument] = process.argv.slice(2);
 const directory = resolve(directoryArgument ?? "");

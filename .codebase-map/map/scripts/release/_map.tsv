@@ -4,6 +4,9 @@ sub	scripts/release/php	Release scripts of the PHP mirrors: the mirror commits o
 sub	scripts/release/python	Release scripts of the PyPI publish: the manifest of the ...
 sub	scripts/release/registry-proof	The registry proof of a release: one consumer per family ...
 file	scripts/release/README.md	Release scripts of release.yml: the version stamp and its check, the npm packing with its content check, the idempotent publish to npm, t...
+file	scripts/release/binary-names.mjs	The release assets: one binary per platform, and the manifest of their SHA-256 hashes.
+sym	scripts/release/binary-names.mjs	BINARY_FILE_NAMES	variable	export		The release assets: one binary per platform, and the manifest of their SHA-256 hashes.
+sym	scripts/release/binary-names.mjs	MANIFEST_FILE_NAME	constant	export		
 file	scripts/release/bounded-text.ts	Text from outside the run (a remote's stderr, an index's file names) cut to a length an error message can carry.
 sym	scripts/release/bounded-text.ts	ELLIPSIS	constant	private		Text from outside the run (a remote's stderr, an index's file names) cut to a length an error message can carry.
 sym	scripts/release/bounded-text.ts	boundedText	function	export		The text, or its first `maxLength` characters followed by the count of the ones cut.

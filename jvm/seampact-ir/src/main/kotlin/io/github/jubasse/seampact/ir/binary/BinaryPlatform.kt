@@ -2,7 +2,7 @@ package io.github.jubasse.seampact.ir.binary
 
 /**
  * The platforms the standalone compiler binary is built for (ADR 0010): the release asset name, as
- * `packages/tools/binary/scripts/binary-names.mjs` lists it, and the Maven classifier of
+ * `scripts/release/binary-names.mjs` lists it, and the Maven classifier of
  * `io.github.jubasse:seampact-compiler`, protoc's names for the same platform.
  */
 public enum class BinaryPlatform(public val assetName: String, public val classifier: String) {

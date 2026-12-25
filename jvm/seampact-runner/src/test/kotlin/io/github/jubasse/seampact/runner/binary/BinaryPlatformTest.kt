@@ -38,7 +38,7 @@ class BinaryPlatformTest {
 
     @Test
     fun theAssetNamesAreTheReleaseBinaries() {
-        val namesScript = Path.of(System.getProperty("seampact.repositoryRoot"), "packages/tools/binary/scripts/binary-names.mjs")
+        val namesScript = Path.of(System.getProperty("seampact.repositoryRoot"), "scripts/release/binary-names.mjs")
         val releaseNames = Regex("\"(seampact-[^\"]+)\"").findAll(namesScript.readText()).map { it.groupValues[1] }.toList()
 
         assertEquals(releaseNames.sorted(), BinaryPlatform.entries.map { it.assetName }.sorted())

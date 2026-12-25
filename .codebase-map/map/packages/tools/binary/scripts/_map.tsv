@@ -1,7 +1,4 @@
 dir	packages/tools/binary/scripts		
-file	packages/tools/binary/scripts/binary-names.mjs	The release assets: one binary per platform, and the manifest of their SHA-256 hashes.
-sym	packages/tools/binary/scripts/binary-names.mjs	BINARY_FILE_NAMES	variable	export		The release assets: one binary per platform, and the manifest of their SHA-256 hashes.
-sym	packages/tools/binary/scripts/binary-names.mjs	MANIFEST_FILE_NAME	constant	export		
 file	packages/tools/binary/scripts/build.mjs	Builds the five SEA binaries from one Linux host (ADR 0010).
 sym	packages/tools/binary/scripts/build.mjs	ALLOWED_BUILTINS	constant	private		The bundle may require these Node built-ins only: every package is bundled in, nothing is looked up in node_modules.
 sym	packages/tools/binary/scripts/build.mjs	IMPORT_META_URL_STAND_IN	constant	private		The bundle is CommonJS, which has no `import.meta`.
