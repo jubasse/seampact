@@ -222,7 +222,8 @@ type IdempotencyStore interface {
 
 ### Routes
 
-- Full mounted paths are registered. `Register` takes the `AddRoute` interface on echo and `Handle` with `BasePath` on gin. A prefixed group is refused with the fix "set `mount`". The boundary creates no group: on echo, a group with middleware replaces the app's 404 and turns 405 into 404 under its prefix.
+- Full mounted paths are registered. `Register` takes the `AddRoute` interface on echo and `Handle` with `BasePath` on gin. The boundary creates no group.
+- A prefixed group is accepted when its prefix is the start of `mount`, cut at a segment: `e.Group("/api")` serves a contract mounted on `/api`. The rest of each path is registered under it, so the final routes, `Check`, the wrappers, the OpenAPI document and the clients stay the same. gin gives the prefix through `BasePath`. echo's `Group` does not expose it, so the app states it at `Register`, which compares it with the path echo returns. Any other prefix, one with a parameter or known only at run time included, is refused, and the message names the `mount` to set: `mount` stays the only source of the path (ADR 0011). The guide says that on echo a group with middleware replaces the app's 404 and turns 405 into 404 under its prefix.
 - The raw path is an input the adapter gives to the core, since a framework may normalise the URL first: `URL.EscapedPath()` on echo and gin. The boundary matches it against the contract template and decodes each value itself. When that match and the route the framework ran differ, or a parameter is empty or holds a raw `/`, it answers the `notFound` 404 of ADR 0016. Engine flags such as gin's `UseRawPath` therefore change nothing it accepts.
 - `HEAD` is registered beside each `GET` and runs it, as ADR 0016 says. On echo the explicit route wins over `AutoHandleHEAD`, which changes nothing on a contract route.
 - gin parameters take the contract's names. When two operations differ at a position, the first name serves both. `Register` recovers gin's panic and returns an error with its message, which names the new route and the existing one, or the existing prefix up to the parameter whose name differs. The app must stop on it, since operations are missing. After a conflict the tree still serves every accepted route; only a malformed parameter name, which the generator never writes, breaks it.
@@ -230,7 +231,7 @@ type IdempotencyStore interface {
 
 ### Replies and errors
 
-The boundary encodes with `encoding/json/v2` and its own options and writes the status, headers and body once: no app serializer, gin build tag or error handler changes the wire. It recovers a panic on its own routes as an unknown error, except `http.ErrAbortHandler`: the core releases the claim and returns an abort outcome, and the adapter decides what the client sees. The echo adapter raises the panic again. On gin that does not end the connection: `gin.Recovery`, which `gin.Default` installs, swallows this panic and the client gets an empty 200, and `gin-contrib/timeout` answers its stack in debug mode. So the gin adapter answers the api's internal error while nothing of the reply is written, and raises the panic again once a hook or a middleware has written. A cut connection is then the only honest signal, and `gin.Recovery` hides it there too, as it does on a gin route of the app. An adapter whose framework runs handlers in a goroutine of its own must never raise it: nothing recovers it there, and the process exits. Once the client is gone, a handler's `context.Canceled` is not reported and the idempotency claim is released.
+The boundary encodes with `encoding/json/v2` and its own options and writes the status, headers and body once: no app serializer, gin build tag or error handler changes the wire. It recovers a panic on its own routes as an unknown error, except `http.ErrAbortHandler`: the core releases the claim and returns an abort outcome, and the adapter decides what the client sees. The echo adapter raises the panic again. On gin that does not end the connection: `gin.Recovery`, which `gin.Default` installs, swallows this panic and the client gets an empty 200, and `gin-contrib/timeout` answers its stack in debug mode. So the gin adapter answers the api's internal error while nothing of the reply is written, and raises the panic again once a hook or a middleware has written. A cut connection is then the only honest signal, and `gin.Recovery` hides it there too, as it does on a gin route of the app; the gin guide says so. An adapter whose framework runs handlers in a goroutine of its own must never raise it: nothing recovers it there, and the process exits. Once the client is gone, a handler's `context.Canceled` is not reported and the idempotency claim is released.
 
 To know that a hook wrote, the echo adapter puts its own recording writer in the context while the steps run, and also reads `Committed` before and after them. `Committed` alone misses it: behind `Gzip`, a status without a body, or a body under `MinLength`, waits in the middleware's buffer. One case stays unseen: a middleware placed after `Gzip` that writes such a reply and then still calls `next`. Both replies then leave as one, longer than the declared length, and `net/http` sends an empty, cut response. The guide says that a middleware which answers must not call `next`.
 
@@ -280,7 +281,7 @@ type InputRules struct {
 | Call | Refuses |
 |---|---|
 | `New` | another runtime version (ADR 0025 "Version guards"), checked first on the core and the adapter; nil handlers or hooks; a missing idempotency store |
-| `Register` | a prefixed group; a second call; a route the framework refuses |
+| `Register` | a group whose prefix does not start `mount`; a second call; a route the framework refuses |
 | `Check`, both | an app route under a base path that `frameworkRoutes` does not list; another seampact api's route is none |
 | `Check`, echo | a contract route the app replaced: its `RouteInfo.Name` is no longer `seampact.<api>.<operationId>` |
 | `Check`, gin | `RedirectTrailingSlash` or `RedirectFixedPath` true, with the line to write, such as `e.RedirectTrailingSlash = false` |
@@ -448,6 +449,20 @@ The same boundary on gin v1.12.0:
 | a handler that waits for the deadline of `timeout`; one that ignores it, then a retry | the middleware's 408; the retry gets the kept 201, one handler call |
 | 8000 concurrent replies within 1 ms of that deadline | a whole 201 or a whole 408, no report, no data race |
 
+`createTask`, `getTask` and `payments` on Laravel Go (`go.laravel.com` v0.5.0, its latest release), with the same core, unchanged, and the same generated files but for the context type and the adapter:
+
+| Case | Result |
+|---|---|
+| the api listed as a `laravel.Package` in `Options.Packages`, called through `net/http` and through `laraveltest` | the contract's answers: the 201 and its replay, every issue at once, 401, 413 over Laravel's own body limit, 415, `gzip`, signed `payments`, `HEAD` beside `GET` |
+| `http.ErrAbortHandler` raised in a handler of Laravel alone | the process exits |
+| the same through the boundary, which returns a reply that raises it when Laravel writes, with the default timeout, another one and none | the connection ends, the claim is released, the next request is served |
+| a handler that outlives the route's timeout, then a retry | Laravel's 503, in its own format; the retry gets the kept 201, one handler call |
+| an app route on a contract route's shape; a more specific one; another one under the base path; a prefix on the router | the first stops the start; `Check` refuses the others, and a contract request answers `api.internal` |
+| an unknown path, another method, a trailing or percent-encoded slash, two apis, an app with a fallback page | the contract's 404 under each base path, the app's own answers elsewhere |
+| `GET /v1//channels` in an app with a fallback at its root; `OPTIONS` on a contract path | the app's page; Laravel's 200 with `Allow` |
+| `Precognition: true`; `X-HTTP-Method-Override: DELETE` on a `POST` | served as without it; routed as a `DELETE`, by a middleware the app can remove |
+| `net/http` compression around the contract's routes and around the app; one api value in two apps | whole replies; each app has its own check |
+
 `govulncheck` v1.11.0 on the adapter modules alone:
 
 | Case | Result |
@@ -458,7 +473,7 @@ The same boundary on gin v1.12.0:
 | the echo adapter with echo v5.4.7, on Go 1.27.5 | none |
 | the gin tests of this section with `x/net` v0.64.0 and `quic-go` v0.60.0, then with the latest versions, on Go 1.27.5 | pass |
 
-A module cannot require a patched Go for the app without forcing its toolchain, so the guide names Go 1.27.5 as the lowest patch release these scans leave clean, and CI scans on the newest one.
+A module cannot require a patched Go for the app without forcing its toolchain, so the guide names Go 1.27.5 as the lowest patch release these scans leave clean. CI and the sample apps use the newest 1.27 patch.
 
 The adapter module must require echo's floor, not its latest version: Go takes the highest version any module asks for, so an app could otherwise not stay on the floor.
 
@@ -469,7 +484,7 @@ The adapter module must require echo's floor, not its latest version: Go takes t
 - An app on Go 1.26 cannot use the targets.
 - An app without the wrappers answers unknown paths under a base path in the framework's format.
 - A CORS preflight stays with the app's middleware.
-- Laravel Rust and Laravel Go are later adapters, each on its language's runtime, designed once each ships a stable release; nothing of them is designed here.
+- Laravel Rust and Laravel Go are adapters of their own, each on its language's runtime. The core here serves Laravel Go without a change ("Spike"); the rest of its design is not in this ADR.
 - ADR 0007 gains its Go column, ADR 0012's target table two rows, and ADR 0028 the family without a library, in the lanes that deliver them.
 
 ## Traceability
