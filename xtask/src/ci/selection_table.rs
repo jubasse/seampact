@@ -31,6 +31,25 @@ impl Family {
     }
 }
 
+/// A runtime published for apps of one language, with its own workspace and its own later job.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum Runtime {
+    /// The crates below `rust/`.
+    Rust,
+    /// The modules below `go/`.
+    Go,
+}
+
+impl Runtime {
+    /// The name `ci plan` writes.
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Rust => "rust-runtime",
+            Self::Go => "go-runtime",
+        }
+    }
+}
+
 /// The nextest run a path asks for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TestScope {
@@ -62,6 +81,8 @@ pub enum VitestScope {
     Nothing,
     /// The package holding the path.
     Package,
+    /// This directory, whatever file of it the path is.
+    Directory(&'static str),
     /// Every TypeScript test.
     Everything,
 }
@@ -77,6 +98,7 @@ pub struct Row {
     pub oracle: OracleScope,
     pub apps: &'static [Family],
     pub vitest: VitestScope,
+    pub runtimes: &'static [Runtime],
 }
 
 const ALL_APPS: &[Family] = &[
@@ -102,6 +124,17 @@ pub const EVERYTHING: Row = Row {
     oracle: OracleScope::Everything,
     apps: ALL_APPS,
     vitest: VitestScope::Everything,
+    runtimes: &[Runtime::Rust, Runtime::Go],
+};
+
+/// A row that selects nothing, which the other rows start from.
+const NOTHING: Row = Row {
+    paths: &[],
+    tests: TestScope::Nothing,
+    oracle: OracleScope::Nothing,
+    apps: &[],
+    vitest: VitestScope::Nothing,
+    runtimes: &[],
 };
 
 /// The pass crates the oracle can check alone, with the name of their half.
@@ -125,7 +158,7 @@ const fn crates(
         tests: TestScope::Crate,
         oracle,
         apps,
-        vitest: VitestScope::Nothing,
+        ..NOTHING
     }
 }
 
@@ -133,10 +166,8 @@ const fn crates(
 const fn apps_only(paths: &'static [&'static str], apps: &'static [Family]) -> Row {
     Row {
         paths,
-        tests: TestScope::Nothing,
-        oracle: OracleScope::Nothing,
         apps,
-        vitest: VitestScope::Nothing,
+        ..NOTHING
     }
 }
 
@@ -144,10 +175,25 @@ const fn apps_only(paths: &'static [&'static str], apps: &'static [Family]) -> R
 const fn package(paths: &'static [&'static str], apps: &'static [Family]) -> Row {
     Row {
         paths,
-        tests: TestScope::Nothing,
-        oracle: OracleScope::Nothing,
         apps,
         vitest: VitestScope::Package,
+        ..NOTHING
+    }
+}
+
+/// The directory of the consumer scripts, whose unit tests run on any change below it.
+const CONSUMERS: &str = "scripts/consumers";
+
+/// Below it, a path that selects no app belongs to a target only the night run builds.
+pub const CONSUMER_TARGETS: &str = "scripts/consumers/targets/";
+
+/// A row for consumer scripts: their vitest and the apps they build.
+const fn consumers(paths: &'static [&'static str], apps: &'static [Family]) -> Row {
+    Row {
+        paths,
+        apps,
+        vitest: VitestScope::Directory(CONSUMERS),
+        ..NOTHING
     }
 }
 
@@ -155,16 +201,70 @@ const fn package(paths: &'static [&'static str], apps: &'static [Family]) -> Row
 const fn fixtures(paths: &'static [&'static str], apps: &'static [Family]) -> Row {
     Row {
         paths,
-        tests: TestScope::Nothing,
         oracle: OracleScope::FixtureDirectory,
         apps,
-        vitest: VitestScope::Nothing,
+        ..NOTHING
     }
 }
 
 const CLI_CASES: OracleScope = OracleScope::Tools(&["cli"]);
 
 pub const ROWS: &[Row] = &[
+    // The runtimes, their documentation included.
+    Row {
+        paths: &["rust/"],
+        runtimes: &[Runtime::Rust],
+        ..NOTHING
+    },
+    Row {
+        paths: &["go/"],
+        runtimes: &[Runtime::Go],
+        ..NOTHING
+    },
+    // The Laravel and FastAPI apps read these two files of the Spring Boot target.
+    consumers(
+        &[
+            "scripts/consumers/targets/spring-boot/credentials.json",
+            "scripts/consumers/targets/spring-boot/contract-source.sh",
+        ],
+        &[Family::Fastapi, Family::Laravel, Family::Spring],
+    ),
+    // The overlays of an app are its target and the bases its `overlay.base` files name.
+    consumers(
+        &["scripts/consumers/targets/hono/"],
+        &[Family::Node, Family::React],
+    ),
+    consumers(
+        &[
+            "scripts/consumers/targets/react-tanstack/",
+            "scripts/consumers/targets/react/",
+            "scripts/consumers/targets/vite/",
+            "scripts/consumers/targets/front/",
+            "scripts/consumers/targets/front-queries/",
+            "scripts/consumers/targets/fetch-client/",
+        ],
+        &[Family::React],
+    ),
+    consumers(
+        &[
+            "scripts/consumers/targets/laravel/",
+            "scripts/consumers/php/",
+        ],
+        &[Family::Laravel],
+    ),
+    consumers(
+        &[
+            "scripts/consumers/targets/fastapi/",
+            "scripts/consumers/python/",
+        ],
+        &[Family::Fastapi],
+    ),
+    consumers(
+        &["scripts/consumers/targets/spring-boot/"],
+        &[Family::Spring],
+    ),
+    consumers(&[CONSUMER_TARGETS], &[]),
+    consumers(&["scripts/consumers/"], ALL_APPS),
     Row {
         paths: &[
             "Cargo.toml",
@@ -188,10 +288,10 @@ pub const ROWS: &[Row] = &[
     // Embedded in the binary.
     Row {
         paths: &["packages/core/spec/"],
-        tests: TestScope::Nothing,
         oracle: OracleScope::Everything,
         apps: CORE_APPS,
         vitest: VitestScope::Package,
+        ..NOTHING
     },
     // Inert: the agent map, release notes, agent files, skills and documentation.
     apps_only(

@@ -5,6 +5,7 @@ use std::process::ExitCode;
 use camino::Utf8Path;
 
 use super::plan::{self, PlanRequest};
+use super::{binary, checks, oracle_words, rust_tests};
 
 /// The revision a plan compares with the base unless `--head` names another.
 const DEFAULT_HEAD: &str = "HEAD";
@@ -17,6 +18,22 @@ pub fn run(workspace_root: &Utf8Path, arguments: &[String]) -> Option<anyhow::Re
 
             Some(plan::run_plan(workspace_root, &request).map(|()| ExitCode::SUCCESS))
         }
+        Some((command, rest)) if command == "checks" => {
+            Some(Ok(checks::run_checks(workspace_root, rest)))
+        }
+        Some((command, rest)) if command == "test" => {
+            Some(rust_tests::run_tests(workspace_root, rest))
+        }
+        Some((command, rest)) if command == "oracle" => {
+            Some(oracle_words::run_oracle_words(workspace_root, rest))
+        }
+        Some((command, rest)) if command == "binary" => match rest {
+            [out_flag, out] if out_flag == "--out" && !out.is_empty() => Some(
+                binary::write_binary(workspace_root, Utf8Path::new(out))
+                    .map(|()| ExitCode::SUCCESS),
+            ),
+            _ => None,
+        },
         _ => None,
     }
 }

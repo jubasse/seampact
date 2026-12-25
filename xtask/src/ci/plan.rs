@@ -15,8 +15,8 @@ use super::touched_paths::touched_paths;
 const OUTPUT_FILE_VARIABLE: &str = "GITHUB_OUTPUT";
 
 /// The word of `ci test` and `ci oracle` that selects everything.
-const WHOLE_WORKSPACE_WORD: &str = "--workspace";
-const EVERY_CASE_WORD: &str = "--all";
+pub const WHOLE_WORKSPACE_WORD: &str = "--workspace";
+pub const EVERY_CASE_WORD: &str = "--all";
 
 /// How many paths a line of the summary names.
 const NAMED_PATHS: usize = 10;
@@ -47,16 +47,13 @@ pub fn run_plan(workspace_root: &Utf8Path, request: &PlanRequest) -> anyhow::Res
 }
 
 /// The outputs, by name; an empty value is an empty selection.
-fn outputs_of(selection: &Selection) -> [(&'static str, String); 4] {
+fn outputs_of(selection: &Selection) -> [(&'static str, String); 5] {
     let crates = match &selection.crates {
         CrateSelection::Workspace => WHOLE_WORKSPACE_WORD.to_owned(),
         CrateSelection::Packages(packages) => joined(packages.iter().cloned()),
     };
-    let apps: Vec<String> = selection
-        .apps
-        .iter()
-        .map(|family| format!("\"{}\"", family.as_str()))
-        .collect();
+    let apps = json_array(selection.apps.iter().map(|family| family.as_str()));
+    let runtimes = json_array(selection.runtimes.iter().map(|runtime| runtime.as_str()));
 
     [
         ("crates", crates),
@@ -64,10 +61,17 @@ fn outputs_of(selection: &Selection) -> [(&'static str, String); 4] {
             "oracle",
             joined(oracle_words(&selection.oracle).into_iter()),
         ),
-        // JSON, so a job matrix reads it.
-        ("apps", format!("[{}]", apps.join(","))),
+        ("apps", apps),
+        ("runtimes", runtimes),
         ("vitest", joined(selection.vitest.iter().cloned())),
     ]
+}
+
+/// A JSON array of `names`, so a job matrix reads it.
+fn json_array<'name>(names: impl Iterator<Item = &'name str>) -> String {
+    let quoted: Vec<String> = names.map(|name| format!("\"{name}\"")).collect();
+
+    format!("[{}]", quoted.join(","))
 }
 
 /// The arguments of `ci oracle`, one word a run.
@@ -103,6 +107,13 @@ fn print_summary(
 
     print_paths("are in no row of the table", &selection.unknown_paths);
     print_paths("select the whole workspace", &selection.workspace_paths);
+
+    if !selection.night_targets.is_empty() {
+        println!(
+            "ci plan: left to the night run: targets {}",
+            joined(selection.night_targets.iter().cloned())
+        );
+    }
 
     if outputs
         .iter()

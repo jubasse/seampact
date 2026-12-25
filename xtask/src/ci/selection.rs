@@ -8,7 +8,8 @@ use camino::Utf8Path;
 use super::crate_graph::CrateGraph;
 use super::outside_reads::OutsideReads;
 use super::selection_table::{
-    self, EVERYTHING, Family, OracleScope, PASS_HALVES, Row, TestScope, VitestScope,
+    self, CONSUMER_TARGETS, EVERYTHING, Family, OracleScope, PASS_HALVES, Row, Runtime, TestScope,
+    VitestScope,
 };
 
 /// The files that make a directory of `fixtures/` hold oracle fixtures or tool cases.
@@ -58,6 +59,9 @@ pub struct Selection {
     pub unknown_paths: Vec<String>,
     /// The touched paths that selected the whole workspace.
     pub workspace_paths: Vec<String>,
+    /// The touched sample app targets no app of the fast tier builds.
+    pub night_targets: BTreeSet<String>,
+    pub runtimes: BTreeSet<Runtime>,
 }
 
 /// What the selection reads beside the table.
@@ -80,6 +84,8 @@ struct Gathered {
     vitest: BTreeSet<String>,
     unknown_paths: Vec<String>,
     workspace_paths: Vec<String>,
+    night_targets: BTreeSet<String>,
+    runtimes: BTreeSet<Runtime>,
 }
 
 impl Repository<'_> {
@@ -141,10 +147,20 @@ impl Repository<'_> {
         }
 
         gathered.apps.extend(row.apps);
+        gathered.runtimes.extend(row.runtimes);
+
+        if row.apps.is_empty() {
+            gathered
+                .night_targets
+                .extend(consumer_target_of(path).map(str::to_owned));
+        }
 
         match row.vitest {
             VitestScope::Nothing => {}
             VitestScope::Package => gathered.vitest.extend(self.tested_package(path)?),
+            VitestScope::Directory(directory) => {
+                gathered.vitest.insert(directory.to_owned());
+            }
             VitestScope::Everything => gathered
                 .vitest
                 .extend(["packages".to_owned(), "scripts".to_owned()]),
@@ -222,6 +238,8 @@ impl Repository<'_> {
             vitest: gathered.vitest,
             unknown_paths: gathered.unknown_paths,
             workspace_paths: gathered.workspace_paths,
+            night_targets: gathered.night_targets,
+            runtimes: gathered.runtimes,
         }
     }
 }
@@ -233,6 +251,13 @@ fn half_of(path: &str) -> Option<&'static str> {
         .iter()
         .find(|(pass, _)| *pass == directory)
         .map(|(_, half)| *half)
+}
+
+/// The sample app target holding `path`.
+fn consumer_target_of(path: &str) -> Option<&str> {
+    let below = path.strip_prefix(CONSUMER_TARGETS)?;
+
+    below.split_once('/').map(|(target, _)| target)
 }
 
 /// The first `count` segments of `path`, when it has something below them.
@@ -427,6 +452,80 @@ mod tests {
         assert_eq!(lone.oracle.half, Some("tree.nodes"));
         assert!(!lone.oracle.everything);
         assert!(two.oracle.everything && two.oracle.half.is_none());
+    }
+
+    #[test]
+    fn a_runtime_selects_itself_alone() {
+        for (path, runtime) in [
+            ("rust/README.md", Runtime::Rust),
+            ("rust/runtime/src/lib.rs", Runtime::Rust),
+            ("go/runtime/go.mod", Runtime::Go),
+        ] {
+            let selection = selected(&[path]);
+
+            assert_eq!(selection.runtimes, BTreeSet::from([runtime]), "{path}");
+            assert!(packages(&selection).is_empty(), "{path}");
+            assert_eq!(selection.oracle, OracleSelection::default(), "{path}");
+            assert!(
+                selection.apps.is_empty() && selection.vitest.is_empty(),
+                "{path}"
+            );
+        }
+    }
+
+    #[test]
+    fn a_consumer_target_selects_the_app_that_runs_it_or_is_left_to_the_night_run() {
+        for (path, apps) in [
+            ("targets/laravel/assemble.sh", vec![Family::Laravel]),
+            ("php/bundle.sh", vec![Family::Laravel]),
+            ("python/boot.py", vec![Family::Fastapi]),
+            ("targets/front/tsconfig.json", vec![Family::React]),
+            (
+                "targets/hono/test/server.mts",
+                vec![Family::Node, Family::React],
+            ),
+            ("targets/symfony/composer.json", vec![]),
+        ] {
+            let selection = selected(&[&format!("scripts/consumers/{path}")]);
+            let night_targets = if apps.is_empty() {
+                BTreeSet::from(["symfony".to_owned()])
+            } else {
+                BTreeSet::new()
+            };
+
+            assert_eq!(selection.apps, BTreeSet::from_iter(apps), "{path}");
+            assert_eq!(selection.night_targets, night_targets, "{path}");
+            assert!(!selection.oracle.everything, "{path}");
+            assert!(selection.vitest.contains("scripts/consumers"), "{path}");
+        }
+
+        assert_eq!(selected(&["scripts/consumers/cli.ts"]).apps.len(), 5);
+    }
+
+    #[test]
+    fn every_overlay_of_an_app_target_selects_that_app() {
+        let targets = workspace_root().join("scripts/consumers/targets");
+
+        for (app_target, family) in [
+            ("hono", Family::Node),
+            ("react-tanstack", Family::React),
+            ("laravel", Family::Laravel),
+            ("fastapi", Family::Fastapi),
+            ("spring-boot", Family::Spring),
+        ] {
+            let mut pending = vec![app_target.to_owned()];
+
+            while let Some(overlay) = pending.pop() {
+                let selection = selected(&[&format!("scripts/consumers/targets/{overlay}/a.ts")]);
+
+                assert!(selection.apps.contains(&family), "{app_target}: {overlay}");
+
+                match std::fs::read_to_string(targets.join(&overlay).join("overlay.base")) {
+                    Ok(bases) => pending.extend(bases.split_whitespace().map(str::to_owned)),
+                    Err(error) => assert_eq!(error.kind(), std::io::ErrorKind::NotFound),
+                }
+            }
+        }
     }
 
     #[test]

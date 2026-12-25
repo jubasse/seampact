@@ -6,6 +6,7 @@ use std::time::Duration;
 use seampact_oracle::{FixtureGlob, Tool};
 
 use crate::gate::{self, GateMode};
+use crate::gate_steps::print_reports;
 use crate::outcome::StepOutcome;
 use crate::{gate_stamp, oracle, usage_error};
 
@@ -57,14 +58,7 @@ fn gate_task(workspace_root: &camino::Utf8Path, mode: GateMode) -> ExitCode {
 
     let reports = gate::run_gate(workspace_root, mode);
 
-    for report in &reports {
-        print!("{}", report.stdout);
-        eprint!("{}", report.stderr);
-    }
-
-    for report in &reports {
-        println!("{}", report.outcome);
-    }
+    print_reports(&reports);
 
     // A step left out only follows a failure, but the stamp still needs every step to have passed.
     if reports
@@ -79,10 +73,36 @@ fn gate_task(workspace_root: &camino::Utf8Path, mode: GateMode) -> ExitCode {
     ExitCode::SUCCESS
 }
 
+/// How one oracle run ended.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum OracleEnding {
+    Passed,
+    Failed,
+    /// The request selects nothing or names something unknown.
+    Refused,
+}
+
+impl OracleEnding {
+    fn exit_code(self) -> ExitCode {
+        match self {
+            Self::Passed => ExitCode::SUCCESS,
+            Self::Failed => ExitCode::FAILURE,
+            Self::Refused => usage_error(None),
+        }
+    }
+}
+
 fn oracle_task(
     workspace_root: &camino::Utf8Path,
     request: &oracle::OracleRequest,
 ) -> anyhow::Result<ExitCode> {
+    Ok(oracle_run(workspace_root, request)?.exit_code())
+}
+
+fn oracle_run(
+    workspace_root: &camino::Utf8Path,
+    request: &oracle::OracleRequest,
+) -> anyhow::Result<OracleEnding> {
     match oracle::run_oracle_task(workspace_root, request) {
         Ok(verdict) => {
             println!("{verdict}");
@@ -92,14 +112,51 @@ fn oracle_task(
             }
 
             Ok(if verdict.passed() {
-                ExitCode::SUCCESS
+                OracleEnding::Passed
             } else {
-                ExitCode::FAILURE
+                OracleEnding::Failed
             })
         }
-        Err(error) if error.is_usage() => Ok(usage_error(Some(&error.to_string()))),
+        Err(error) if error.is_usage() => {
+            eprintln!("xtask: {error}");
+
+            Ok(OracleEnding::Refused)
+        }
         Err(error) => Err(error.into()),
     }
+}
+
+/// Runs `oracle` once per argument list of `runs`, every one whatever the others answer; an
+/// argument list `oracle` does not take refuses all of them before the first run.
+pub fn run_oracle_runs(
+    workspace_root: &camino::Utf8Path,
+    runs: &[Vec<String>],
+) -> anyhow::Result<ExitCode> {
+    let mut requests = Vec::with_capacity(runs.len());
+
+    for arguments in runs {
+        let Some(request) = oracle_request(arguments) else {
+            let problem = format!("oracle does not take `{}`", arguments.join(" "));
+
+            return Ok(usage_error(Some(&problem)));
+        };
+
+        requests.push(request);
+    }
+
+    let mut endings = Vec::with_capacity(requests.len());
+
+    for request in &requests {
+        endings.push(oracle_run(workspace_root, request)?);
+    }
+
+    // The worst ending speaks for the runs.
+    let worst = [OracleEnding::Refused, OracleEnding::Failed]
+        .into_iter()
+        .find(|ending| endings.contains(ending))
+        .unwrap_or(OracleEnding::Passed);
+
+    Ok(worst.exit_code())
 }
 
 /// The request of `oracle [<glob>] [--half <name> | --tool <name>] [--time-limit <seconds>]
