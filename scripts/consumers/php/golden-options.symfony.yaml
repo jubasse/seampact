@@ -4,6 +4,7 @@ outDir: src/StaticChecks
 openapi: none
 sources:
   contract: { path: static-checks-contract }
+  reservedWord: { path: static-checks-reserved-word }
 targets:
   - id: tasks
     out: Tasks
@@ -15,3 +16,7 @@ targets:
     use: symfony
     api: tasksAbsoluteUrls
     options: { rules: seampact-consistent, indent: 2 }
+  - id: reservedWord
+    out: ReservedWord
+    use: symfony
+    api: reservedWord

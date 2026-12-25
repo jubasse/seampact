@@ -4,6 +4,7 @@ outDir: app/StaticChecks
 openapi: none
 sources:
   contract: { path: static-checks-contract }
+  reservedWord: { path: static-checks-reserved-word }
 targets:
   - id: tasks
     out: Tasks
@@ -18,3 +19,7 @@ targets:
     use: laravel
     api: tasksAbsoluteUrls
     options: { routes: file, rules: seampact-consistent }
+  - id: reservedWord
+    out: ReservedWord
+    use: laravel
+    api: reservedWord

@@ -2,8 +2,8 @@
 # Static checks of the PHP an assembled and installed consumer app generated: `static-checks.sh <app>`.
 # `php -l` lints every generated file and PHPStan analyses it at level max, with no baseline and no ignore. The Laravel
 # and Symfony apps also generate the reference contract under the options their own tree does not use
-# (`golden-options.<target>.yaml`), with the task title made sensitive, and check that tree too; it is removed when
-# the checks pass. PHPStan is installed once in SEAMPACT_STATIC_TOOLS, `<app>/../static-tools` by default, so the
+# (`golden-options.<target>.yaml`), with the task title made sensitive, and `reserved-word-contract`, whose route is a
+# PHP reserved word, and check that tree too; it is removed when the checks pass. PHPStan is installed once in SEAMPACT_STATIC_TOOLS, `<app>/../static-tools` by default, so the
 # variants of one work directory share it.
 set -eu
 
@@ -35,13 +35,15 @@ esac
 
 golden_options="$here/golden-options.$target.yaml"
 options_contract="$app/static-checks-contract"
+reserved_word_contract="$app/static-checks-reserved-word"
 options_config="$app/seampact.static-checks.config.yaml"
 options_tree=""
 
 if [ -f "$golden_options" ]; then
   # The out directory the config names, beside the app's own tree so that the app autoloads its namespace.
   options_tree="$app/$(sed -n 's/^outDir: //p' "$golden_options")"
-  rm -rf "$options_tree" "$options_contract"
+  rm -rf "$options_tree" "$options_contract" "$reserved_word_contract"
+  cp -R "$here/reserved-word-contract" "$reserved_word_contract"
   cp -R "$repo/fixtures/reference" "$options_contract"
   # `Task.title`, which `CreateTask` picks: a picked member takes no `sensitive` of its own.
   awk '$0 == "    title: { type: string, minLength: 1, maxLength: 200 }" { print "    title: { type: string, minLength: 1, maxLength: 200, sensitive: true }"; sensitive++; next }
@@ -75,5 +77,5 @@ fi
 "$phpstan" analyse --configuration "$config" --no-progress --memory-limit=2G "$generated" ${options_tree:+"$options_tree"}
 
 if [ -n "$options_tree" ]; then
-  rm -rf "$options_tree" "$options_contract" "$options_config"
+  rm -rf "$options_tree" "$options_contract" "$reserved_word_contract" "$options_config"
 fi

@@ -1,0 +1,4 @@
+# A contract whose one operation is named `class` (static-checks.sh): the PHP generated for it must still parse.
+workspace:
+  apis:
+    reservedWord: ./api.yaml
