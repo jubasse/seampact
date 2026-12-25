@@ -13,10 +13,10 @@ use crate::generated_compare::{
     DOCUMENT_OWNER, GENERATED_MANIFEST_FILE, generated_file_mismatch, generated_file_pointer,
     holding_directory, is_token_compared, manifest_directory, manifest_v2_mismatches,
 };
-use crate::native_tree::read_native_tree;
+use crate::native_tree::{native_tree_directory, read_native_tree};
 use crate::run_root::{RunRoot, prepared_run_root};
 use crate::stabilized::{stabilized_files, stabilized_text, stabilized_written_files};
-use crate::tool_bless::{recorded_call_text, transcript_text};
+use crate::tool_bless::{native_tree_files, recorded_call_text, transcript_text};
 use crate::tool_compare::{line_mismatches, unparsable, written_mismatches};
 use crate::tool_discovery::{ToolCaseKind, ToolCasePath};
 use crate::tool_job::{ToolJob, ToolWork};
@@ -245,16 +245,14 @@ impl ToolRun<'_> {
         root: &Utf8Path,
     ) -> Result<CaseOutcome, OracleError> {
         if self.expected_files == ExpectedFilesUse::Bless {
-            return Ok(CaseOutcome::InternalError(
-                "the recorded tree of a native case cannot be blessed yet".to_owned(),
-            ));
+            return self.blessed_native_command_case(cli_case, command, root);
         }
 
         let transcript = match self.cli_transcript(cli_case, command, root) {
             Ok(transcript) => transcript,
             Err(outcome) => return Ok(outcome),
         };
-        let recorded_tree = if command.argv.first().map(String::as_str) == Some(GENERATE_COMMAND) {
+        let recorded_tree = if is_generate(command) {
             read_native_tree(self.repository_root, &cli_case.path)?
         } else {
             IndexMap::new()
@@ -286,6 +284,37 @@ impl ToolRun<'_> {
             fields,
             None,
         )))
+    }
+
+    /// The tree of a native case is blessed from its `generate`; its other commands hold nothing,
+    /// so each must still exit 0 and write no file.
+    fn blessed_native_command_case(
+        &self,
+        cli_case: &CliCase,
+        command: &CliCommand,
+        root: &Utf8Path,
+    ) -> Result<CaseOutcome, OracleError> {
+        let transcript = match self.cli_transcript(cli_case, command, root) {
+            Ok(transcript) => transcript,
+            Err(outcome) => return Ok(outcome),
+        };
+
+        if let Some(problem) = native_bless_problem(command, &transcript) {
+            return Ok(CaseOutcome::InternalError(problem));
+        }
+
+        if !is_generate(command) {
+            return Ok(CaseOutcome::Blessed(Vec::new()));
+        }
+
+        let tree_directory = native_tree_directory(self.repository_root, &cli_case.path)?;
+
+        Ok(
+            match native_tree_files(&tree_directory, &transcript.written, root) {
+                Ok(files) => CaseOutcome::Blessed(files),
+                Err(problem) => CaseOutcome::InternalError(problem),
+            },
+        )
     }
 
     /// One job per recorded call of the unit of `tool` under each selected CLI case.
@@ -449,6 +478,33 @@ fn blessed_file_outcome(path: Utf8PathBuf, text: Result<String, String>) -> Case
         Ok(text) => CaseOutcome::Blessed(vec![BlessedFile::written(path, text)]),
         Err(problem) => CaseOutcome::InternalError(problem),
     }
+}
+
+fn is_generate(command: &CliCommand) -> bool {
+    command.argv.first().map(String::as_str) == Some(GENERATE_COMMAND)
+}
+
+/// Why the answer to a command of a native case cannot be blessed.
+fn native_bless_problem(command: &CliCommand, transcript: &Transcript) -> Option<String> {
+    let command_line = command.argv.join(" ");
+
+    if transcript.exit != NATIVE_EXIT {
+        return Some(format!(
+            "`{command_line}` exited {}, expected {NATIVE_EXIT}: {}",
+            transcript.exit,
+            transcript.stderr.trim_end()
+        ));
+    }
+
+    let wrote = !transcript.written.is_empty();
+    let problem = match (is_generate(command), wrote, transcript.removed.is_empty()) {
+        (true, false, _) => "wrote no file",
+        (true, true, false) => "removed files from a fresh tree",
+        (false, true, _) | (false, false, false) => "changed files, only `generate` may",
+        (true, true, true) | (false, false, true) => return None,
+    };
+
+    Some(format!("`{command_line}` {problem}"))
 }
 
 const fn unit_output(unit: RecordedUnit) -> OutputKind {

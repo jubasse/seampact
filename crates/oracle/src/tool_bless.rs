@@ -1,5 +1,5 @@
-//! The expected files of a bless run for the CLI cases, a transcript or a recorded call, in the
-//! shape the comparison reads.
+//! The expected files of a bless run for the CLI cases, a transcript, a recorded call or a native
+//! tree, in the shape the comparison reads.
 
 use camino::Utf8Path;
 use indexmap::IndexMap;
@@ -8,10 +8,11 @@ use seampact_json::{JsonNumber, JsonObject, JsonValue, indented_json};
 use serde_json::Value;
 
 use crate::generated_compare::{manifest_directory, unhashed_manifest_paths};
+use crate::native_tree::native_tree_paths;
 use crate::stabilized::{stabilized_text, stabilized_written_files};
 use crate::tool_run_cli::{STDERR_STREAM, STDOUT_STREAM, in_utf16_order};
 use crate::ustar_listing::gunzipped_ustar_entries;
-use crate::{RecordedToolFile, Transcript, sha256_hex};
+use crate::{BlessedFile, RecordedToolFile, Transcript, sha256_hex};
 
 /// The extension of a written archive, whose entries the expected files list.
 const TARBALL_EXTENSION: &str = "tgz";
@@ -71,11 +72,52 @@ pub(crate) fn recorded_call_text(
     Ok(indented_json(&JsonValue::object(members)))
 }
 
+/// The tree of a native case in `tree_directory`: each file written under `root` in its stable
+/// form, and the deletion of each file of the tree the command no longer writes.
+///
+/// # Errors
+///
+/// As [`transcript_text`], and when the tree cannot be listed.
+pub(crate) fn native_tree_files(
+    tree_directory: &Utf8Path,
+    written: &IndexMap<String, Vec<u8>>,
+    root: &Utf8Path,
+) -> Result<Vec<BlessedFile>, String> {
+    let removed = native_tree_paths(tree_directory)
+        .map_err(|error| error.to_string())?
+        .into_iter()
+        .filter(|path| !written.contains_key(path))
+        .map(|path| BlessedFile::removed(tree_directory.join(path)));
+    let kept = stable_files_in_order(written, root)?
+        .into_iter()
+        .map(|(path, bytes)| BlessedFile::written(tree_directory.join(path), bytes));
+
+    Ok(kept.chain(removed).collect())
+}
+
 /// The `written` member of a blessed file: each file written under `root`, in path order.
 fn blessed_written_files(
     written: &IndexMap<String, Vec<u8>>,
     root: &Utf8Path,
 ) -> Result<JsonValue, String> {
+    let members = stable_files_in_order(written, root)?
+        .into_iter()
+        .map(|(path, bytes)| {
+            let state = written_state(&path, &bytes)?;
+
+            Ok((path, state))
+        })
+        .collect::<Result<JsonObject, String>>()?;
+
+    Ok(JsonValue::Object(members))
+}
+
+/// The files written under `root` as the expected side holds them, in path order, once every
+/// written manifest has been checked to hash the files on disk.
+fn stable_files_in_order(
+    written: &IndexMap<String, Vec<u8>>,
+    root: &Utf8Path,
+) -> Result<Vec<(String, Vec<u8>)>, String> {
     for (path, bytes) in written {
         let Some(directory) = manifest_directory(path) else {
             continue;
@@ -97,16 +139,7 @@ fn blessed_written_files(
 
     files.sort_by(|(left, _), (right, _)| cmp_utf16(left, right));
 
-    let members = files
-        .into_iter()
-        .map(|(path, bytes)| {
-            let state = written_state(&path, &bytes)?;
-
-            Ok((path, state))
-        })
-        .collect::<Result<JsonObject, String>>()?;
-
-    Ok(JsonValue::Object(members))
+    Ok(files)
 }
 
 /// One written file: its hash, its text when UTF-8 and the entries of an archive.
