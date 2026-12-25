@@ -2,9 +2,10 @@
 //! stamp names the commit it is about to push.
 
 use std::fs;
-use std::process::Command;
 
 use camino::Utf8Path;
+
+use crate::git::git_output;
 
 /// The stamp file, relative to the workspace root.
 const GATE_STAMP_FILE: &str = "target/gate-ok";
@@ -50,20 +51,6 @@ fn stamp_text(porcelain_status: &str, head: &str) -> Option<String> {
         .trim()
         .is_empty()
         .then(|| format!("{}\n", head.trim()))
-}
-
-fn git_output(workspace_root: &Utf8Path, arguments: &[&str]) -> Option<String> {
-    let output = Command::new("git")
-        .args(arguments)
-        .current_dir(workspace_root)
-        .output()
-        .ok()?;
-
-    if !output.status.success() {
-        return None;
-    }
-
-    String::from_utf8(output.stdout).ok()
 }
 
 #[cfg(test)]

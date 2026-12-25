@@ -3,12 +3,12 @@
 use std::process::ExitCode;
 use std::time::Duration;
 
-use seampact_oracle::{FixtureGlob, Tool};
+use seampact_oracle::{ExpectedFilesUse, FixtureGlob, Tool};
 
 use crate::gate::{self, GateMode};
 use crate::gate_steps::print_reports;
 use crate::outcome::StepOutcome;
-use crate::{gate_stamp, oracle, usage_error};
+use crate::{bless, gate_stamp, oracle, usage_error};
 
 /// The flag that leaves out the build and test steps once a read-only step fails.
 const FAIL_FAST_FLAG: &str = "--fail-fast";
@@ -21,6 +21,9 @@ const TOOL_FLAG: &str = "--tool";
 
 /// The flag that sets the seconds one fixture may take.
 const TIME_LIMIT_FLAG: &str = "--time-limit";
+
+/// The flag that makes the outputs of the run the expected files.
+const BLESS_FLAG: &str = "--bless";
 
 /// The flag that lists every failing file of a failing fixture, not the first mismatch only.
 const ALL_MISMATCHES_FLAG: &str = "--all-mismatches";
@@ -103,12 +106,22 @@ fn oracle_run(
     workspace_root: &camino::Utf8Path,
     request: &oracle::OracleRequest,
 ) -> anyhow::Result<OracleEnding> {
+    let blesses = request.selection.expected_files == ExpectedFilesUse::Bless;
+
+    if blesses {
+        bless::refuse_uncommitted_expected_files(workspace_root)?;
+    }
+
     match oracle::run_oracle_task(workspace_root, request) {
-        Ok(verdict) => {
+        Ok(mut verdict) => {
             println!("{verdict}");
 
             if request.listing == oracle::MismatchListing::EveryFile {
                 print!("{}", verdict.failing_files_listing());
+            }
+
+            if blesses {
+                println!("{}", bless::write_bless(workspace_root, &mut verdict)?);
             }
 
             Ok(if verdict.passed() {
@@ -160,8 +173,8 @@ pub fn run_oracle_runs(
 }
 
 /// The request of `oracle [<glob>] [--half <name> | --tool <name>] [--time-limit <seconds>]
-/// [--all-mismatches]`, or
-/// `None` when the arguments are not that.
+/// [--all-mismatches]`, or of `oracle --bless [<glob>] [--tool <name>] [--time-limit <seconds>]`;
+/// `None` when the arguments are not one of these.
 fn oracle_request(arguments: &[String]) -> Option<oracle::OracleRequest> {
     let mut selection = oracle::default_selection();
     let mut tool = None;
@@ -173,6 +186,12 @@ fn oracle_request(arguments: &[String]) -> Option<oracle::OracleRequest> {
             let seconds: u64 = remaining.next()?.parse().ok()?;
 
             selection.fixture_time_limit = Some(Duration::from_secs(seconds));
+
+            continue;
+        }
+
+        if argument == BLESS_FLAG {
+            selection.expected_files = ExpectedFilesUse::Bless;
 
             continue;
         }
@@ -208,6 +227,13 @@ fn oracle_request(arguments: &[String]) -> Option<oracle::OracleRequest> {
         }
 
         selection.fixture_glob = Some(FixtureGlob::new(argument));
+    }
+
+    // A bless compares nothing and writes whole cases: neither one half nor a listing applies.
+    let blesses = selection.expected_files == ExpectedFilesUse::Bless;
+
+    if blesses && (selection.half.is_some() || listing == oracle::MismatchListing::EveryFile) {
+        return None;
     }
 
     Some(oracle::OracleRequest {
@@ -268,6 +294,22 @@ mod tests {
     #[test]
     fn two_globs_a_half_without_a_name_and_an_unknown_flag_are_refused() {
         for refused in ["a b", "--half", "--half a --half b", "--all"] {
+            assert!(oracle_request(&arguments(refused)).is_none(), "{refused}");
+        }
+    }
+
+    #[test]
+    fn the_oracle_blesses_only_when_asked_and_never_one_half_or_with_a_listing() {
+        let default = oracle_request(&[]).unwrap().selection;
+        let asked = oracle_request(&arguments("golden/* --bless"))
+            .unwrap()
+            .selection;
+
+        assert_eq!(default.expected_files, ExpectedFilesUse::Compare);
+        assert_eq!(asked.expected_files, ExpectedFilesUse::Bless);
+        assert_eq!(asked.fixture_glob, Some(FixtureGlob::new("golden/*")));
+
+        for refused in ["--bless --half tree.nodes", "--bless --all-mismatches"] {
             assert!(oracle_request(&arguments(refused)).is_none(), "{refused}");
         }
     }

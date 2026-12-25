@@ -1,5 +1,11 @@
 The oracle harness of the Rust port: reads fixtures/expected/, compares a compiler subject's outputs with it under differences.yaml, and gives the verdict of `cargo xtask oracle`. A run gives each fixture a time limit (120 s by default, `--time-limit <seconds>` changes it): a fixture past it is named and fails the run.
 
+## Writing the expected files
+
+- `cargo xtask oracle --bless [<glob>] [--tool <name>]` makes what the run produces the expected files, then says how many it added, changed, removed and left as they were, and how many fixtures and halves `scripts/oracle/excluded.json` leaves as they were. It compares nothing: review the diff before you commit it.
+- It refuses to start over uncommitted changes under `fixtures/expected/`, and writes nothing unless every selected case produces its outputs.
+- A blessed file holds `<root>` for the run root and `<version>` for the version of this workspace where the build writes it. `rule-coverage.json` is written by an unglobbed run only.
+
 ## Reading a run
 
 - `cargo xtask oracle [<glob>] [--half <name>]`: the glob, quoted, selects fixture paths relative to `fixtures/`; `--half tree.nodes` compares that pass half's delta and diagnostics alone.

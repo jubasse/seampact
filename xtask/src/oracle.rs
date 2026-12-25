@@ -11,9 +11,10 @@ use seampact_cli::oracle::CliToolSubject;
 use seampact_compiler::oracle::CompilerSubject;
 use seampact_json::JsonValue;
 use seampact_oracle::{
-    Compilation, Fixture, HalfInput, HalfOutput, OracleError, OracleSubject, RecordedCall,
-    RuleIdRegistry, Selection, SubjectAnswer, Tool, ToolSelection, ToolVerdict, Verdict,
-    WORKER_STACK_BYTES, run_oracle, run_tools, thread_cap_from_environment,
+    BlessSummary, Compilation, Fixture, HalfInput, HalfOutput, OracleError, OracleSubject,
+    RecordedCall, RuleIdRegistry, Selection, SubjectAnswer, Tool, ToolSelection, ToolVerdict,
+    Verdict, WORKER_STACK_BYTES, run_oracle, run_tools, thread_cap_from_environment,
+    write_blessed_files,
 };
 
 use crate::outcome::{StepOutcome, StepReport};
@@ -148,6 +149,29 @@ impl OracleOutcome {
 }
 
 impl OracleOutcome {
+    /// Writes the expected files both runs of a bless produced, none at all unless every verdict
+    /// passes; `None` when nothing was written for that reason.
+    ///
+    /// # Errors
+    ///
+    /// As [`write_blessed_files`].
+    pub fn write_blessed(&mut self) -> Result<Option<BlessSummary>, OracleError> {
+        if !self.passed() {
+            return Ok(None);
+        }
+
+        let compiler = self
+            .compiler
+            .iter_mut()
+            .flat_map(|verdict| verdict.blessed.drain(..));
+        let tools = self
+            .tools
+            .iter_mut()
+            .flat_map(|verdict| verdict.blessed.drain(..));
+
+        write_blessed_files(compiler.chain(tools).collect()).map(Some)
+    }
+
     /// Every failing file of every failing fixture, the compiler's then the tools', capped per
     /// fixture and per file; empty when nothing fails.
     pub fn failing_files_listing(&self) -> String {
@@ -328,6 +352,7 @@ mod tests {
     use std::fs;
 
     use camino::Utf8PathBuf;
+    use seampact_oracle::BlessedFile;
 
     use super::*;
 
@@ -369,6 +394,54 @@ mod tests {
             problem.is_some_and(|problem| problem.contains("no subject plugged in")),
             "{problem:?}"
         );
+    }
+
+    fn blessing_outcome(directory: &Utf8Path, tool_problems: &[&str]) -> OracleOutcome {
+        let compiler = Verdict {
+            blessed: vec![blessed_file(directory, "compiler.json")],
+            ..Verdict::default()
+        };
+        let tools = ToolVerdict {
+            blessed: vec![blessed_file(directory, "tool.json")],
+            problems: tool_problems.iter().copied().map(str::to_owned).collect(),
+            ..ToolVerdict::default()
+        };
+
+        OracleOutcome {
+            compiler: Some(compiler),
+            tools: Some(tools),
+        }
+    }
+
+    fn blessed_file(directory: &Utf8Path, name: &str) -> BlessedFile {
+        BlessedFile {
+            path: directory.join(name),
+            content: Some(b"{}\n".to_vec()),
+        }
+    }
+
+    #[test]
+    fn one_case_without_output_leaves_every_expected_file_unwritten() {
+        let temporary = tempfile::tempdir().unwrap();
+        let directory = Utf8Path::from_path(temporary.path()).unwrap();
+        let mut outcome = blessing_outcome(directory, &["cannot bless lint case a: not ported"]);
+
+        assert_eq!(outcome.write_blessed().unwrap(), None);
+        assert!(!directory.join("compiler.json").exists());
+        assert!(!directory.join("tool.json").exists());
+    }
+
+    #[test]
+    fn a_passing_bless_writes_the_files_of_both_runs() {
+        let temporary = tempfile::tempdir().unwrap();
+        let directory = Utf8Path::from_path(temporary.path()).unwrap();
+        let mut outcome = blessing_outcome(directory, &[]);
+
+        let summary = outcome.write_blessed().unwrap().unwrap();
+
+        assert_eq!(summary.added, 2);
+        assert!(directory.join("compiler.json").exists());
+        assert!(directory.join("tool.json").exists());
     }
 
     #[test]
