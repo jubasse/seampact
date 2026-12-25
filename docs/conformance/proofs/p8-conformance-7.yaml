@@ -4,18 +4,18 @@ lane: p8-conformance-7
 proofs:
   - id: CHK-130
     refusals:
-      - 'nestjs: packages/targets/codegen-nestjs/src/reference-boundary.test.ts#absolute URLs is refused by name'
-      - 'fastify: packages/targets/codegen-fastify/src/reference-boundary.test.ts#absolute URLs is refused by name'
-      - 'express: packages/targets/codegen-express/src/reference-boundary.test.ts#absolute URLs is refused by name'
-      - 'adonis: packages/targets/codegen-adonis/src/reference-boundary.test.ts#absolute URLs is refused by name'
-      - 'hono: packages/targets/codegen-hono/src/reference-boundary.test.ts#absolute URLs is refused by name'
+      - 'nestjs: fixtures/expected/cli/family-nestjs-tasks-absolute-urls/cli/01-transcript.json#wire.urls.absolute.unsupported'
+      - 'fastify: fixtures/expected/cli/family-fastify-tasks-absolute-urls/cli/01-transcript.json#wire.urls.absolute.unsupported'
+      - 'express: fixtures/expected/cli/family-express-tasks-absolute-urls/cli/01-transcript.json#wire.urls.absolute.unsupported'
+      - 'adonis: fixtures/expected/cli/family-adonis-tasks-absolute-urls/cli/01-transcript.json#wire.urls.absolute.unsupported'
+      - 'hono: fixtures/expected/cli/family-hono-tasks-absolute-urls/cli/01-transcript.json#wire.urls.absolute.unsupported'
   - id: CHK-131
     refusals:
-      - 'nestjs: packages/targets/codegen-nestjs/src/reference-boundary.test.ts#a signature verified by the application is refused by name'
-      - 'fastify: packages/targets/codegen-fastify/src/reference-boundary.test.ts#a signature verified by the application is refused by name'
-      - 'express: packages/targets/codegen-express/src/reference-boundary.test.ts#a signature verified by the application is refused by name'
-      - 'adonis: packages/targets/codegen-adonis/src/reference-boundary.test.ts#a signature verified by the application is refused by name'
-      - 'hono: packages/targets/codegen-hono/src/reference-boundary.test.ts#a signature verified by the application is refused by name'
+      - 'nestjs: crates/family-node-server/src/route_table/tests.rs#a_signature_the_runtime_cannot_verify_is_refused_and_written_null'
+      - 'fastify: crates/family-node-server/src/route_table/tests.rs#a_signature_the_runtime_cannot_verify_is_refused_and_written_null'
+      - 'express: crates/family-node-server/src/route_table/tests.rs#a_signature_the_runtime_cannot_verify_is_refused_and_written_null'
+      - 'adonis: crates/family-node-server/src/route_table/tests.rs#a_signature_the_runtime_cannot_verify_is_refused_and_written_null'
+      - 'hono: crates/family-node-server/src/route_table/tests.rs#a_signature_the_runtime_cannot_verify_is_refused_and_written_null'
       - 'spring-boot: jvm/seampact-spring-boot/src/test/kotlin/io/github/jubasse/seampact/springboot/SpringBootAccessRefusalsTest.kt#refusesASignatureVerifiedByTheApplication'
       - 'laravel: php/codegen/tests/KeptFormsTest.php#testASignatureVerifiedByTheApplicationIsRefusedByNameOnEveryTarget'
       - 'symfony: php/codegen/tests/KeptFormsTest.php#testASignatureVerifiedByTheApplicationIsRefusedByNameOnEveryTarget'
@@ -50,8 +50,8 @@ proofs:
       - 'ninja: python/ninja/ninja_tests/test_kept_forms_refusal.py#test_the_forms_1_0_leaves_out_are_refused_by_name_through_the_generator'
   - id: CHK-133
     refusals:
-      - 'nestjs: packages/targets/codegen-nestjs/src/reference-boundary.test.ts#optional authentication is refused by name'
-      - 'fastify: packages/targets/codegen-fastify/src/reference-boundary.test.ts#optional authentication is refused by name'
-      - 'express: packages/targets/codegen-express/src/reference-boundary.test.ts#optional authentication is refused by name'
-      - 'adonis: packages/targets/codegen-adonis/src/reference-boundary.test.ts#optional authentication is refused by name'
-      - 'hono: packages/targets/codegen-hono/src/reference-boundary.test.ts#optional authentication is refused by name'
+      - 'nestjs: fixtures/expected/cli/family-nestjs-tasks-optional-auth/cli/01-transcript.json#access.optional.unsupported'
+      - 'fastify: fixtures/expected/cli/family-fastify-tasks-optional-auth/cli/01-transcript.json#access.optional.unsupported'
+      - 'express: fixtures/expected/cli/family-express-tasks-optional-auth/cli/01-transcript.json#access.optional.unsupported'
+      - 'adonis: fixtures/expected/cli/family-adonis-tasks-optional-auth/cli/01-transcript.json#access.optional.unsupported'
+      - 'hono: fixtures/expected/cli/family-hono-tasks-optional-auth/cli/01-transcript.json#access.optional.unsupported'
