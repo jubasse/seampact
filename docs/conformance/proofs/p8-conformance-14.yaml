@@ -83,9 +83,9 @@ proofs:
       - 'fastapi: python/codegen/tests/test_generated_tree_determinism.py#test_a_target_writes_the_same_bytes_from_a_crlf_or_reordered_copy_of_the_contract'
       - 'drf: python/codegen/tests/test_generated_tree_determinism.py#test_a_target_writes_the_same_bytes_from_a_crlf_or_reordered_copy_of_the_contract'
       - 'ninja: python/codegen/tests/test_generated_tree_determinism.py#test_a_target_writes_the_same_bytes_from_a_crlf_or_reordered_copy_of_the_contract'
-      - 'fastapi: packages/core/compiler/src/load/property.test.ts#inline equals included'
-      - 'drf: packages/core/compiler/src/load/property.test.ts#inline equals included'
-      - 'ninja: packages/core/compiler/src/load/property.test.ts#inline equals included'
+      - 'fastapi: crates/load/tests/expand/property.rs#inline_equals_included'
+      - 'drf: crates/load/tests/expand/property.rs#inline_equals_included'
+      - 'ninja: crates/load/tests/expand/property.rs#inline_equals_included'
   - id: CHK-154
     fixtures: [fixtures/golden/reference]
     tests:

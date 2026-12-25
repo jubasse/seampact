@@ -8,9 +8,8 @@ proofs:
   - id: CHK-032
     fixtures: [fixtures/reference/tasks-paging/api.yaml]
     tests:
-      - 'fetch: packages/targets/codegen-fetch/src/reference-client.test.ts#a changes feed sends its token, reads the next one and completeness, and a stale token as its 410'
-      - 'axios: packages/targets/codegen-axios/src/reference-client-over-axios.test.ts#a changes feed sends its token, reads the next one and completeness, and a stale token as its 410'
-      - 'fetch: packages/targets/codegen-fetch/src/reference-client.test.ts#a since page reads its next start and whether the feed is complete'
+      - 'fetch: crates/test-client/cases/page-facts-in-body.json#page-facts-in-body'
+      - 'axios: crates/test-client/cases/page-facts-in-body.json#page-facts-in-body'
     refusals:
       - 'laravel: php/laravel/tests/PageFactRefusalTest.php#testTheCompletePageFactOfAChangesFeedIsRefusedByName'
       - 'symfony: php/symfony/tests/PageFactRefusalTest.php#testTheCompletePageFactOfAChangesFeedIsRefusedByName'
