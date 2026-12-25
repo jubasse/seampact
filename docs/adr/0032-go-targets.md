@@ -225,7 +225,7 @@ type IdempotencyStore interface {
 - Full mounted paths are registered. `Register` takes the `AddRoute` interface on echo and `Handle` with `BasePath` on gin. A prefixed group is refused with the fix "set `mount`". The boundary creates no group: on echo, a group with middleware replaces the app's 404 and turns 405 into 404 under its prefix.
 - The raw path is an input the adapter gives to the core, since a framework may normalise the URL first: `URL.EscapedPath()` on echo and gin. The boundary matches it against the contract template and decodes each value itself. When that match and the route the framework ran differ, or a parameter is empty or holds a raw `/`, it answers the `notFound` 404 of ADR 0016. Engine flags such as gin's `UseRawPath` therefore change nothing it accepts.
 - `HEAD` is registered beside each `GET` and runs it, as ADR 0016 says. On echo the explicit route wins over `AutoHandleHEAD`, which changes nothing on a contract route.
-- gin parameters take the contract's names. When two operations differ at a position, the first name serves both. `Register` recovers gin's panic and returns an error naming both routes; it is fatal, since the tree may be half built.
+- gin parameters take the contract's names. When two operations differ at a position, the first name serves both. `Register` recovers gin's panic and returns an error with its message, which names the new route and the existing one, or the existing prefix up to the parameter whose name differs. The app must stop on it, since operations are missing. After a conflict the tree still serves every accepted route; only a malformed parameter name, which the generator never writes, breaks it.
 - A static `:` is escaped (`\:`) on both. gin rewrites it at the first request, so a route added after that answers 404.
 
 ### Replies and errors
@@ -379,7 +379,6 @@ Each lane is one PR and ends green.
 
 go-1 checks these before anything is built on them. One that fails reopens its section.
 
-2. gin's tree after a recovered registration panic.
 5. Whether gin's advisories in `x/net`, `x/crypto` and `quic-go` are reachable, and the patched versions build with gin v1.12.0.
 6. gin's `Written` seen from the boundary behind compression and timeout middleware.
 7. The mapping of validator's namespaces to pointers, map keys holding a `.` included.
@@ -430,6 +429,13 @@ A hand-written boundary for `createTask`, `getTask` and `payments`, served by `n
 | `http.ErrAbortHandler` and another panic in the handler, behind the same | the connection ends; `api.internal`; the claim is released both times |
 | a handler that outlives `ContextTimeout` | `api.internal`, one report, the claim released |
 | a handler of echo alone that outlives `http.TimeoutHandler` | a data race on echo's pooled context |
+
+The same boundary on gin v1.12.0:
+
+| Case | Result |
+|---|---|
+| a contract route refused over an app's same route, another parameter name or a catch-all | one error per route; the app's routes and the other operations still serve |
+| 5000 random sets of eight routes, about 14,500 conflicts recovered, each set compared with an engine that never met its refused routes | the same `Routes()` and the same answers; with malformed parameter names too, other answers and panics while serving |
 
 The adapter module must require echo's floor, not its latest version: Go takes the highest version any module asks for, so an app could otherwise not stay on the floor.
 
