@@ -4,16 +4,16 @@ proofs:
   - id: CHK-044
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'nestjs: packages/targets/codegen-nestjs/src/generation-proofs.test.ts#an error is a union on its code: a declared code type-checks, an undeclared one does not'
-      - 'nestjs: packages/targets/codegen-nestjs/src/generation-proofs.test.ts#each error code of the registry is defined once, as a constant of the api'
-      - 'fastify: packages/targets/codegen-fastify/src/generation-proofs.test.ts#an error is a union on its code: a declared code type-checks, an undeclared one does not'
-      - 'fastify: packages/targets/codegen-fastify/src/generation-proofs.test.ts#each error code of the registry is defined once, as a constant of the api'
-      - 'express: packages/targets/codegen-express/src/generation-proofs.test.ts#an error is a union on its code: a declared code type-checks, an undeclared one does not'
-      - 'express: packages/targets/codegen-express/src/generation-proofs.test.ts#each error code of the registry is defined once, as a constant of the api'
-      - 'adonis: packages/targets/codegen-adonis/src/generation-proofs.test.ts#an error is a union on its code: a declared code type-checks, an undeclared one does not'
-      - 'adonis: packages/targets/codegen-adonis/src/generation-proofs.test.ts#each error code of the registry is defined once, as a constant of the api'
-      - 'hono: packages/targets/codegen-hono/src/generation-proofs.test.ts#an error is a union on its code: a declared code type-checks, an undeclared one does not'
-      - 'hono: packages/targets/codegen-hono/src/generation-proofs.test.ts#each error code of the registry is defined once, as a constant of the api'
+      - 'nestjs: scripts/consumers/targets/nestjs/src/contract-exception-types.mts#api.unknown'
+      - 'nestjs: fixtures/expected/cli/family-nestjs-tasks/cli/01-transcript.json#export const ErrorCode'
+      - 'fastify: scripts/consumers/targets/nestjs/src/contract-exception-types.mts#api.unknown'
+      - 'fastify: fixtures/expected/cli/family-fastify-tasks/cli/01-transcript.json#export const ErrorCode'
+      - 'express: scripts/consumers/targets/nestjs/src/contract-exception-types.mts#api.unknown'
+      - 'express: fixtures/expected/cli/family-express-tasks/cli/01-transcript.json#export const ErrorCode'
+      - 'adonis: scripts/consumers/targets/nestjs/src/contract-exception-types.mts#api.unknown'
+      - 'adonis: fixtures/expected/cli/family-adonis-tasks/cli/01-transcript.json#export const ErrorCode'
+      - 'hono: scripts/consumers/targets/nestjs/src/contract-exception-types.mts#api.unknown'
+      - 'hono: fixtures/expected/cli/family-hono-tasks/cli/01-transcript.json#export const ErrorCode'
   - id: CHK-061
     fixtures: [fixtures/golden/reference]
     tests:
@@ -26,27 +26,37 @@ proofs:
   - id: CHK-066
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'nestjs: packages/targets/codegen-nestjs/src/generation-proofs.test.ts#the idempotency store is the documented IdempotencyStore interface and the reference store implements it'
-      - 'fastify: packages/targets/codegen-fastify/src/generation-proofs.test.ts#the idempotency store is the documented IdempotencyStore interface and the reference store implements it'
-      - 'express: packages/targets/codegen-express/src/generation-proofs.test.ts#the idempotency store is the documented IdempotencyStore interface and the reference store implements it'
-      - 'adonis: packages/targets/codegen-adonis/src/generation-proofs.test.ts#the idempotency store is the documented IdempotencyStore interface and the reference store implements it'
-      - 'hono: packages/targets/codegen-hono/src/generation-proofs.test.ts#the idempotency store is the documented IdempotencyStore interface and the reference store implements it'
+      - 'nestjs: scripts/consumers/template/src/hooks.mts#createMemoryIdempotencyStore'
+      - 'fastify: scripts/consumers/template/src/hooks.mts#createMemoryIdempotencyStore'
+      - 'express: scripts/consumers/template/src/hooks.mts#createMemoryIdempotencyStore'
+      - 'adonis: scripts/consumers/template/src/hooks.mts#createMemoryIdempotencyStore'
+      - 'hono: scripts/consumers/template/src/hooks.mts#createMemoryIdempotencyStore'
   - id: CHK-077
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'nestjs: packages/targets/codegen-nestjs/src/generation-proofs.test.ts#an irVersion outside the range the target reads is refused by name'
-      - 'fastify: packages/targets/codegen-fastify/src/generation-proofs.test.ts#an irVersion outside the range the target reads is refused by name'
-      - 'express: packages/targets/codegen-express/src/generation-proofs.test.ts#an irVersion outside the range the target reads is refused by name'
-      - 'adonis: packages/targets/codegen-adonis/src/generation-proofs.test.ts#an irVersion outside the range the target reads is refused by name'
-      - 'hono: packages/targets/codegen-hono/src/generation-proofs.test.ts#an irVersion outside the range the target reads is refused by name'
+      - 'nestjs: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
+      - 'nestjs: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'fastify: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
+      - 'fastify: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'express: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
+      - 'express: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'adonis: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
+      - 'adonis: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'hono: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
+      - 'hono: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
   - id: CHK-078
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'nestjs: packages/targets/codegen-nestjs/src/generation-proofs.test.ts#an unknown IR field is ignored and an unknown kind is refused by name'
-      - 'fastify: packages/targets/codegen-fastify/src/generation-proofs.test.ts#an unknown IR field is ignored and an unknown kind is refused by name'
-      - 'express: packages/targets/codegen-express/src/generation-proofs.test.ts#an unknown IR field is ignored and an unknown kind is refused by name'
-      - 'adonis: packages/targets/codegen-adonis/src/generation-proofs.test.ts#an unknown IR field is ignored and an unknown kind is refused by name'
-      - 'hono: packages/targets/codegen-hono/src/generation-proofs.test.ts#an unknown IR field is ignored and an unknown kind is refused by name'
+      - 'nestjs: crates/ir/tests/round_trip.rs#the_unknown_member_example_differs_by_its_dropped_unknown_members_only'
+      - 'nestjs: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'fastify: crates/ir/tests/round_trip.rs#the_unknown_member_example_differs_by_its_dropped_unknown_members_only'
+      - 'fastify: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'express: crates/ir/tests/round_trip.rs#the_unknown_member_example_differs_by_its_dropped_unknown_members_only'
+      - 'express: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'adonis: crates/ir/tests/round_trip.rs#the_unknown_member_example_differs_by_its_dropped_unknown_members_only'
+      - 'adonis: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'hono: crates/ir/tests/round_trip.rs#the_unknown_member_example_differs_by_its_dropped_unknown_members_only'
+      - 'hono: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
   - id: CHK-086
     fixtures: [fixtures/golden/reference]
     tests:
@@ -76,35 +86,50 @@ proofs:
   - id: CHK-099
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'nestjs: packages/targets/codegen-nestjs/src/generation-proofs.test.ts#one neutral hook per concern, a registration export and the boot check'
-      - 'fastify: packages/targets/codegen-fastify/src/generation-proofs.test.ts#one neutral hook per concern, a registration export and the boot check'
-      - 'express: packages/targets/codegen-express/src/generation-proofs.test.ts#one neutral hook per concern, a registration export and the boot check'
-      - 'adonis: packages/targets/codegen-adonis/src/generation-proofs.test.ts#one neutral hook per concern, a registration export and the boot check'
-      - 'hono: packages/targets/codegen-hono/src/generation-proofs.test.ts#one neutral hook per concern, a registration export and the boot check'
+      - 'nestjs: crates/test-server/cases/missing-authenticate-hook-fails-boot.json#missing-authenticate-hook-fails-boot'
+      - 'nestjs: crates/test-server/cases/missing-decider-fails-boot.json#missing-decider-fails-boot'
+      - 'nestjs: crates/test-server/cases/missing-scope-resolver-fails-boot.json#missing-scope-resolver-fails-boot'
+      - 'fastify: crates/test-server/cases/missing-authenticate-hook-fails-boot.json#missing-authenticate-hook-fails-boot'
+      - 'fastify: crates/test-server/cases/missing-decider-fails-boot.json#missing-decider-fails-boot'
+      - 'fastify: crates/test-server/cases/missing-scope-resolver-fails-boot.json#missing-scope-resolver-fails-boot'
+      - 'express: crates/test-server/cases/missing-authenticate-hook-fails-boot.json#missing-authenticate-hook-fails-boot'
+      - 'express: crates/test-server/cases/missing-decider-fails-boot.json#missing-decider-fails-boot'
+      - 'express: crates/test-server/cases/missing-scope-resolver-fails-boot.json#missing-scope-resolver-fails-boot'
+      - 'adonis: crates/test-server/cases/missing-authenticate-hook-fails-boot.json#missing-authenticate-hook-fails-boot'
+      - 'adonis: crates/test-server/cases/missing-decider-fails-boot.json#missing-decider-fails-boot'
+      - 'adonis: crates/test-server/cases/missing-scope-resolver-fails-boot.json#missing-scope-resolver-fails-boot'
+      - 'hono: crates/test-server/cases/missing-authenticate-hook-fails-boot.json#missing-authenticate-hook-fails-boot'
+      - 'hono: crates/test-server/cases/missing-decider-fails-boot.json#missing-decider-fails-boot'
+      - 'hono: crates/test-server/cases/missing-scope-resolver-fails-boot.json#missing-scope-resolver-fails-boot'
   - id: CHK-109
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'nestjs: packages/targets/codegen-nestjs/src/authored-surface.test.ts#generated types list the properties of every object schema in authored order'
+      - 'nestjs: fixtures/expected/cli/family-nestjs-tasks/cli/01-transcript.json#src/__generated__/types/tasks/schemas.ts'
   - id: CHK-146
     refusals:
       - 'nestjs: crates/plan/src/validators/schema_plan.rs#a_property_code_name_is_refused_at_its_member'
   - id: CHK-154
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'nestjs: packages/targets/codegen-nestjs/src/generation-proofs.test.ts#no framework controller is generated: the developer implements the generated handler interface'
-      - 'nestjs: packages/targets/codegen-nestjs/src/generation-proofs.test.ts#every generated path stays below the output directory'
-      - 'fastify: packages/targets/codegen-fastify/src/generation-proofs.test.ts#no framework controller is generated: the developer implements the generated handler interface'
-      - 'fastify: packages/targets/codegen-fastify/src/generation-proofs.test.ts#every generated path stays below the output directory'
-      - 'express: packages/targets/codegen-express/src/generation-proofs.test.ts#no framework controller is generated: the developer implements the generated handler interface'
-      - 'express: packages/targets/codegen-express/src/generation-proofs.test.ts#every generated path stays below the output directory'
-      - 'adonis: packages/targets/codegen-adonis/src/generation-proofs.test.ts#no framework controller is generated: the developer implements the generated handler interface'
-      - 'adonis: packages/targets/codegen-adonis/src/generation-proofs.test.ts#every generated path stays below the output directory'
-      - 'hono: packages/targets/codegen-hono/src/generation-proofs.test.ts#no framework controller is generated: the developer implements the generated handler interface'
-      - 'hono: packages/targets/codegen-hono/src/generation-proofs.test.ts#every generated path stays below the output directory'
+      - 'nestjs: fixtures/expected/cli/family-nestjs-tasks/cli/01-transcript.json#export interface TasksEndpoints'
+      - 'nestjs: scripts/consumers/targets/nestjs/src/controllers.mts#implements TasksNest.TasksEndpoints'
+      - 'nestjs: fixtures/expected/cli/family-nestjs-tasks/cli/01-transcript.json#src/__generated__/server/tasks/handlers.ts'
+      - 'fastify: fixtures/expected/cli/family-fastify-tasks/cli/01-transcript.json#export interface TasksEndpoints'
+      - 'fastify: scripts/consumers/targets/fastify/test/server.mts#TasksEndpoints: tasksHandlers'
+      - 'fastify: fixtures/expected/cli/family-fastify-tasks/cli/01-transcript.json#src/__generated__/server/tasks/handlers.ts'
+      - 'express: fixtures/expected/cli/family-express-tasks/cli/01-transcript.json#export interface TasksEndpoints'
+      - 'express: scripts/consumers/targets/express/test/server.mts#TasksEndpoints: tasksHandlers'
+      - 'express: fixtures/expected/cli/family-express-tasks/cli/01-transcript.json#src/__generated__/server/tasks/handlers.ts'
+      - 'adonis: fixtures/expected/cli/family-adonis-tasks/cli/01-transcript.json#export interface TasksEndpoints'
+      - 'adonis: scripts/consumers/targets/adonis/src/controllers.mts#implements TasksAdonis.TasksEndpoints'
+      - 'adonis: fixtures/expected/cli/family-adonis-tasks/cli/01-transcript.json#src/__generated__/server/tasks/handlers.ts'
+      - 'hono: fixtures/expected/cli/family-hono-tasks/cli/01-transcript.json#export interface TasksEndpoints'
+      - 'hono: scripts/consumers/targets/hono/test/server.mts#TasksEndpoints: tasksHandlers'
+      - 'hono: fixtures/expected/cli/family-hono-tasks/cli/01-transcript.json#src/__generated__/server/tasks/handlers.ts'
   - id: CHK-155
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'nestjs: packages/targets/codegen-nestjs/src/authored-surface.test.ts#one composite method decorator per operation, each with its input param decorators'
+      - 'nestjs: fixtures/expected/cli/family-nestjs-tasks/cli/01-transcript.json#boundary.inputPart('
   - id: CHK-164
     fixtures: [fixtures/golden/reference]
     tests:

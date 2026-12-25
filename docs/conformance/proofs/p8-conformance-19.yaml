@@ -4,8 +4,10 @@ lane: p8-conformance-19
 proofs:
   - id: CHK-021
     tests:
-      - 'fetch: packages/targets/codegen-fetch/src/reference-client.test.ts#each 2xx a route declares reaches the caller with its status, and another one is unexpected'
-      - 'axios: packages/targets/codegen-axios/src/reference-client-over-axios.test.ts#each 2xx a route declares reaches the caller with its status, and another one is unexpected'
+      - 'fetch: crates/test-client/cases/two-success-statuses.json#two-success-statuses'
+      - 'fetch: crates/test-client/cases/undeclared-answer.json#undeclared-answer'
+      - 'axios: crates/test-client/cases/two-success-statuses.json#two-success-statuses'
+      - 'axios: crates/test-client/cases/undeclared-answer.json#undeclared-answer'
   - id: CHK-022
     refusals:
       - 'nestjs: crates/gen-ts/tests/generated_types.rs#a_response_header_the_route_writes_itself_is_refused_by_name'

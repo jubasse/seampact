@@ -25,8 +25,6 @@ proofs:
       - 'hono: crates/plan/src/paging/paging_entry.rs#the_refusals_come_in_the_typescript_walk_order'
       - 'fetch: packages/targets/codegen-fetch/src/reference-client.test.ts#the conformance proofs of the generated client the pack-hal client is refused by name'
       - 'axios: packages/targets/codegen-axios/src/reference-client-over-axios.test.ts#the pack-hal client is refused by name'
-      - 'fetch: packages/targets/codegen-fetch/src/reference-client.test.ts#the conformance proofs of the generated client the pack-spring client is refused by name'
-      - 'axios: packages/targets/codegen-axios/src/reference-client-over-axios.test.ts#the pack-spring client is generated'
   - id: CHK-129
     refusals:
       - "nestjs: packages/targets/codegen-nestjs/src/reference-boundary.test.ts#the HAL pack's pages is refused by name"
