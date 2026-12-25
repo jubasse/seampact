@@ -243,7 +243,7 @@ echo's wrapper also renders a 401, 403 or 429 that app middleware returned as an
 ### Body
 
 - The boundary reads the request body itself, under ADR 0016's limits on both the encoded and the decoded bytes. `gzip` and `deflate` are decoded; `br` and any other encoding answer 415, since the standard library has no decoder. A corrupt stream is a malformed body.
-- The JSON is decoded once, in strict mode, then checked, then converted. Bytes after the value are malformed. The contract's openness decides on unknown members, never a decoder default.
+- The JSON is decoded once, in strict mode, then checked, then converted. Bytes after the value are malformed, and so is a lone surrogate escape (`"\ud800"`), which `encoding/json/v2` refuses and the Node targets accept. The contract's openness decides on unknown members, never a decoder default.
 - An app decompression middleware leaves `Content-Encoding` on echo: a body declared `gzip` without the gzip header is the malformed-body 400, and the log names the decompression middleware. On gin the header is removed and nothing can be detected: the decoded limit still holds, and a signed route fails closed. The guide keeps such middleware off contract routes.
 
 ### App input rules
@@ -378,7 +378,6 @@ go-1 checks these before anything is built on them. One that fails reopens its s
 1. `HEAD` registered beside `GET` on echo when the app also sets `AutoHandleHEAD`.
 2. gin's tree after a recovered registration panic.
 3. Telling a body that echo's `Decompress` already decoded by its first bytes, with a chunked request.
-4. Checks over `encoding/json/v2` tokens that report every issue in one pass, and the decoding of sealed unions.
 5. Whether gin's advisories in `x/net`, `x/crypto` and `quic-go` are reachable, and the patched versions build with gin v1.12.0.
 6. echo's `Committed` and gin's `Written` seen from the boundary behind compression and timeout middleware.
 7. The mapping of validator's namespaces to pointers, map keys holding a `.` included.
@@ -405,6 +404,16 @@ Probed later, outside the repository, on Go 1.27.2, gin v1.12.0 and echo v5:
 | a type switch on result values, given a pointer | takes the default arm |
 | gin with `RedirectTrailingSlash` off and `RedirectFixedPath` on, `/v1/tasks/7/` and `/v1//tasks/7` | 301 |
 | `c.RouteInfo().Path` on echo | empty on the router's own 404 and 405, set on an app route |
+
+go-1's compile check, outside the repository, on Go 1.27.2 with `-race`:
+
+| Case | Result |
+|---|---|
+| generated-style checks over a tree read from `encoding/json/v2` tokens, a union nested in an array of its own type | every issue in one pass, with its pointer; checking and converting are one walk |
+| a sealed union decoded by its tag, absent and null told apart, then encoded through `MarshalJSONTo` on each arm | the same text comes back |
+| `1.0`, `1e2`, 2^53 + 1, `1e999999999` and `1e-999999999` read as `int64` | exact, or refused as `type` |
+| the canonical text and digest of each `canonical` case of `fixtures/vectors/digests.json` | equal |
+| `gzip` in several members, cut, or followed by stray bytes, `deflate`, `br`, a body already decoded, each read one byte at a time | as "Body" says |
 
 The result method, the `DecideRight` and `DecideRule` names and the store of this ADR were not compiled.
 
