@@ -421,6 +421,7 @@ items:
     frs: [FR-14, FR-36]
     scenario: SCN-020
     targets: [core]
+    retired: 2.0.0 ships one binary that holds every generator, so there is no target package to install
   - id: CHK-072
     source: "A3"
     fact: Test consumers install unpublished packages from local tarballs, Maven local and Composer path repositories; no registry is contacted.
