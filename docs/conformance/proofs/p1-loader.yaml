@@ -4,7 +4,6 @@ proofs:
   - id: CHK-109
     fixtures: [fixtures/loader/byte-identity]
     tests:
-      - 'core: packages/core/compiler/src/load/property.test.ts#inline equals included'
-      - 'core: packages/core/compiler/src/load/property.test.ts#a moved property keeps its position'
-      - 'core: packages/core/compiler/src/load/fixtures.test.ts#fixture: inline and included routes give the same raw tree'
-      - 'core: packages/core/compiler/src/load/compose.test.ts#include keeps position'
+      - 'core: crates/load/tests/expand/property.rs#inline_equals_included'
+      - 'core: crates/load/tests/loader/fixtures.rs#inline_and_included_routes_give_the_same_raw_tree'
+      - 'core: crates/load/tests/loader/compose.rs#an_include_keeps_its_position'
