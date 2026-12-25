@@ -1,16 +1,9 @@
-import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
-import {
-  AGREEMENT_DIRECTORY,
-  AGREEMENT_ENTRY,
-  type AgreementRow,
-  agreementRows,
-  readAgreementFiles,
-} from "../golden/agreement.ts";
-import { loadGoldenCompiler } from "../golden/compiler.ts";
+import { type AgreementRow, agreementRows, readAgreementFiles } from "../golden/agreement.ts";
 import { REPO_ROOT } from "../golden/repo-root.ts";
+import { createAgreementProject } from "./agreement-project.ts";
 import { generatedSubset } from "./generated-subset.ts";
-import { loadProviderValidators, validatorProviderIds } from "./providers.ts";
+import { loadProviderValidators, providerEntries, validatorProviderIds } from "./providers.ts";
 
 // The schemas of the agreement table that no validator runs yet, each with why: all three providers refuse its
 // form, or it is no named schema of the IR. Removing a name here is the proof that its form now generates.
@@ -29,23 +22,30 @@ const NOT_RUN_YET: Readonly<Record<string, string>> = {
   Tags: "an array root is no named schema of the IR",
 };
 
-const compiler = await loadGoldenCompiler();
-const compiled = compiler.compile(join(REPO_ROOT, AGREEMENT_DIRECTORY), AGREEMENT_ENTRY);
-const irText = compiled.apis[0]?.files?.irText;
+// A failure here happens while vitest collects the tests, where no hook runs to remove the project.
+async function setUp() {
+  const project = createAgreementProject(providerEntries());
 
-if (irText === undefined) {
-  throw new Error(`the agreement contract does not compile: ${compiled.problems.join("; ")}`);
+  try {
+    const subset = generatedSubset(project);
+    const providers = await Promise.all(
+      validatorProviderIds().map((id) => loadProviderValidators(id, project)),
+    );
+
+    return { project, subset, providers };
+  } catch (error) {
+    project.remove();
+
+    throw error;
+  }
 }
 
-const subset = await generatedSubset(JSON.parse(irText));
+const { project, subset, providers } = await setUp();
 const tableRows = agreementRows(readAgreementFiles(REPO_ROOT).table);
 const rows = tableRows.filter((row) => Object.hasOwn(subset.schemas, row.schema));
-const providers = await Promise.all(
-  validatorProviderIds().map((id) => loadProviderValidators(id, subset.ir)),
-);
 
 afterAll(() => {
-  for (const provider of providers) provider.removeProject();
+  project.remove();
 });
 
 function payloadOf(row: AgreementRow): unknown {
