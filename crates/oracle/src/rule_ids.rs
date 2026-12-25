@@ -1,13 +1,17 @@
 //! The rule ids the stages declare, held against the keys of `fixtures/expected/rule-coverage.json`.
 
 use camino::Utf8Path;
-use indexmap::IndexSet;
+use indexmap::{IndexMap, IndexSet};
 use seampact_diagnostics::RuleId;
 use seampact_js::cmp_utf16;
+use seampact_json::{JsonObject, JsonValue, indented_json};
 use serde_json::Value;
 
 use crate::OracleError;
 use crate::fixtures::read_text;
+
+/// The member of a diagnostic that holds its rule id.
+const RULE_MEMBER: &str = "rule";
 
 /// The rule coverage file, relative to the repository root.
 pub const RULE_COVERAGE_FILE: &str = "fixtures/expected/rule-coverage.json";
@@ -62,6 +66,87 @@ pub struct RuleIdCheck {
     pub porting: StagePorting,
     /// One line per problem: an id no key names, or a key no stage declares once all are ported.
     pub problems: Vec<String>,
+}
+
+/// The rule ids the fixtures' diagnostics reported, each with those fixtures in run order.
+#[derive(Debug, Default)]
+pub(crate) struct ObservedRuleIds {
+    fixtures_by_rule_id: IndexMap<String, IndexSet<String>>,
+}
+
+/// `rule-coverage.json` as a bless run writes it.
+#[derive(Debug)]
+pub(crate) struct BlessedRuleCoverage {
+    pub(crate) text: String,
+    pub(crate) rule_ids: IndexSet<String>,
+    /// One line per observed id the registry does not declare.
+    pub(crate) problems: Vec<String>,
+}
+
+impl ObservedRuleIds {
+    pub(crate) fn note(&mut self, fixture: &str, diagnostics: &JsonValue) {
+        match diagnostics {
+            JsonValue::Object(members) => {
+                for (name, member) in members {
+                    if name == RULE_MEMBER
+                        && let JsonValue::String(rule_id) = member
+                    {
+                        self.fixtures_by_rule_id
+                            .entry(rule_id.clone())
+                            .or_default()
+                            .insert(fixture.to_owned());
+                    }
+
+                    self.note(fixture, member);
+                }
+            }
+            JsonValue::Array(items) => {
+                for item in items {
+                    self.note(fixture, item);
+                }
+            }
+            _ => {}
+        }
+    }
+
+    /// Every id the registry declares, with the fixtures that reported it, none when uncovered.
+    pub(crate) fn coverage(&self, registry: &RuleIdRegistry) -> BlessedRuleCoverage {
+        let mut rule_ids: Vec<&str> = registry
+            .stages
+            .iter()
+            .flat_map(|stage| stage.rule_ids.iter().map(RuleId::as_str))
+            .collect();
+
+        rule_ids.sort_by(|left, right| cmp_utf16(left, right));
+        rule_ids.dedup();
+
+        let problems = self
+            .fixtures_by_rule_id
+            .keys()
+            .filter(|observed| !rule_ids.contains(&observed.as_str()))
+            .map(|observed| format!("rule id {observed} is reported but no stage declares it"))
+            .collect();
+        let coverage: JsonObject = rule_ids
+            .iter()
+            .map(|rule_id| {
+                let fixtures = self
+                    .fixtures_by_rule_id
+                    .get(*rule_id)
+                    .into_iter()
+                    .flatten()
+                    .map(|fixture| JsonValue::text(fixture))
+                    .collect();
+
+                ((*rule_id).to_owned(), JsonValue::Array(fixtures))
+            })
+            .collect();
+
+        BlessedRuleCoverage {
+            text: indented_json(&JsonValue::Object(coverage)),
+            rule_ids: rule_ids.into_iter().map(str::to_owned).collect(),
+            problems,
+        }
+    }
 }
 
 /// Holds the registry against the keys of `rule-coverage.json`.
@@ -155,6 +240,35 @@ mod tests {
         ["seampact/load/path-empty", "seampact/tree/default-value"]
             .map(str::to_owned)
             .into()
+    }
+
+    #[test]
+    fn a_blessed_coverage_lists_every_declared_rule_with_the_fixtures_reporting_it() {
+        let diagnostics: JsonValue = serde_json::from_str(
+            r#"[{ "rule": "seampact/load/path-empty" }, { "rule": "seampact/tree/default-value" }]"#,
+        )
+        .unwrap();
+        let registry = RuleIdRegistry {
+            stages: vec![StageRuleIds {
+                stage: "load",
+                rule_ids: LOAD_RULES,
+            }],
+            porting: StagePorting::Complete,
+        };
+        let mut observed = ObservedRuleIds::default();
+
+        observed.note("first", &diagnostics);
+        observed.note("second", &diagnostics);
+        let coverage = observed.coverage(&registry);
+
+        assert_eq!(
+            coverage.text,
+            "{\n  \"seampact/load/path-empty\": [\n    \"first\",\n    \"second\"\n  ],\n  \"seampact/load/path-escpe\": []\n}\n"
+        );
+        assert_eq!(
+            coverage.problems,
+            ["rule id seampact/tree/default-value is reported but no stage declares it"]
+        );
     }
 
     #[test]

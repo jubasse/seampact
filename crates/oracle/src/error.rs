@@ -14,6 +14,14 @@ pub enum OracleError {
         /// The I/O failure.
         source: std::io::Error,
     },
+    /// An expected file could not be written or deleted.
+    #[error("cannot write {path}: {source}")]
+    Write {
+        /// The file.
+        path: Utf8PathBuf,
+        /// The I/O failure.
+        source: std::io::Error,
+    },
     /// A path under the repository is not UTF-8.
     #[error("{path} is not a UTF-8 path")]
     NonUtf8Path {

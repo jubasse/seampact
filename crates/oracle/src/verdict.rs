@@ -2,6 +2,7 @@
 
 use std::fmt;
 
+use crate::BlessedFile;
 use crate::compare::{Mismatch, mismatch_context};
 use crate::failing_files::FailingFiles;
 use crate::matcher::MatchOutcome;
@@ -88,6 +89,8 @@ pub struct Verdict {
     pub rule_ids: Option<RuleIdCheck>,
     /// The schema service replay, when the selection includes `tree.schemas`.
     pub service_calls: Option<ServiceCalls>,
+    /// The expected files a bless run produced, to be written once the whole run has passed.
+    pub blessed: Vec<BlessedFile>,
 }
 
 impl Verdict {

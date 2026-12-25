@@ -6,6 +6,7 @@
 //! states; the [`Verdict`] gives the counts and the first failing mismatch. A subject answers
 //! [`SubjectAnswer::NotPorted`] for what its stages cannot produce yet, which never fails.
 
+mod bless;
 mod compare;
 mod differences;
 mod error;
@@ -41,6 +42,7 @@ mod ustar_listing;
 mod verdict;
 mod yaml_value;
 
+pub use bless::{BlessSummary, BlessedFile, ExpectedFilesUse, write_blessed_files};
 pub use compare::{Mismatch, MismatchKind, text_mismatches, value_mismatches};
 pub use differences::{
     Applies, DIFFERENCES_FILE, Difference, DifferenceChange, Differences, differences_problems,
