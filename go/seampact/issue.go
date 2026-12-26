@@ -29,3 +29,36 @@ var pointerEscapes = strings.NewReplacer("~", "~0", "/", "~1")
 
 // pointerStep is a name as one step of a JSON Pointer.
 func pointerStep(name string) string { return "/" + pointerEscapes.Replace(name) }
+
+// maxReportedIssues is the most issues a reply reports, as on every seampact server.
+const maxReportedIssues = 100
+
+// Issues collects what a request gets wrong, in the order it is found. The first hundred are kept, since a reply
+// reports no more. For generated code; its zero value is ready to use.
+type Issues struct{ list []Issue }
+
+// Any tells whether the request breaks a rule.
+func (i *Issues) Any() bool { return len(i.list) > 0 }
+
+func (i *Issues) isFull() bool { return len(i.list) >= maxReportedIssues }
+
+func (i *Issues) add(issue Issue) {
+	if !i.isFull() {
+		i.list = append(i.list, issue)
+	}
+}
+
+// value is the `issues` datum of an invalid request.
+func (i *Issues) value() Value {
+	issues := Value{kind: kindArray, items: make([]Value, 0, len(i.list))}
+
+	for _, issue := range i.list {
+		issues.items = append(issues.items, Value{kind: kindObject, members: []member{
+			{name: "in", value: textValue(string(issue.In))},
+			{name: "pointer", value: textValue(issue.Pointer)},
+			{name: "rule", value: textValue(issue.Rule)},
+		}})
+	}
+
+	return issues
+}
