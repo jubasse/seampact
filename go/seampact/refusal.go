@@ -5,7 +5,7 @@ import (
 	"fmt"
 )
 
-// RefusalRole is what the boundary refuses by itself, as the contract names it. For generated code.
+// RefusalRole is why a request is refused outside the hooks and the handler, as the contract names it. For generated code.
 type RefusalRole string
 
 const (
@@ -17,6 +17,11 @@ const (
 	RefusalUnsupportedMediaType RefusalRole = "unsupportedMediaType"
 	// RefusalUnauthenticated is a request without the credentials the operation requires.
 	RefusalUnauthenticated RefusalRole = "unauthenticated"
+	// RefusalForbidden is a 403 of the app's middleware.
+	RefusalForbidden RefusalRole = "forbidden"
+	// RefusalRateLimited is a 429 of the app's middleware. Its parameters may read retryAfterMs, which has no value
+	// when the middleware gives no Retry-After.
+	RefusalRateLimited RefusalRole = "rateLimited"
 	// RefusalCSRFInvalid is a write whose only credential is a cookie, without its CSRF value.
 	RefusalCSRFInvalid RefusalRole = "csrfInvalid"
 	// RefusalSchemaInvalid is a request that breaks its schemas. Its parameters may read issues, each with in, pointer

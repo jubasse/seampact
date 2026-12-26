@@ -19,7 +19,8 @@ type API struct {
 	// InternalError is the code of an unexpected error.
 	InternalError *ErrorContract
 	// NotFound is the code of a path no operation has, nil when the contract declares none.
-	NotFound   *ErrorContract
+	NotFound *ErrorContract
+	// Operations are in the order a path is matched: a text of a template before a parameter at the same place.
 	Operations []*Operation
 }
 
