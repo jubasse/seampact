@@ -17,7 +17,7 @@ sym	xtask/src/ci/checks.rs	run_checks	function	pub		Runs the check steps `names`
 sym	xtask/src/ci/checks.rs	selected_checks	function	private	2	The check steps of the gate that `names` asks for, in report order.
 file	xtask/src/ci/command.rs	The command line of `cargo xtask ci`.
 sym	xtask/src/ci/command.rs	DEFAULT_HEAD	constant	private		The revision a plan compares with the base unless `--head` names another.
-sym	xtask/src/ci/command.rs	plan_request	function	private	2	The request of `plan --base <revision> [--head <revision>]`, or `None` when the arguments are not that.
+sym	xtask/src/ci/command.rs	plan_request	function	private	2	The request of `plan (--base <revision> [--head <revision>] | --all)`, or `None` when the arguments are not that.
 sym	xtask/src/ci/command.rs	run	function	pub		Runs `ci <arguments>`; `None` when the arguments name no command of it.
 file	xtask/src/ci/crate_graph.rs	The crates of the workspace and which of them depend on which, from `cargo metadata`.
 sym	xtask/src/ci/crate_graph.rs	CrateGraph	struct	pub		The workspace packages, by directory, and their direct dependencies within the workspace.
@@ -47,7 +47,7 @@ file	xtask/src/ci/plan.rs	`ci plan`: the selection of a change, printed and writ
 sym	xtask/src/ci/plan.rs	EVERY_CASE_WORD	constant	pub		
 sym	xtask/src/ci/plan.rs	NAMED_PATHS	constant	private		How many paths a line of the summary names.
 sym	xtask/src/ci/plan.rs	OUTPUT_FILE_VARIABLE	constant	private		The variable GitHub Actions names the file of a step's outputs with.
-sym	xtask/src/ci/plan.rs	PlanRequest	struct	pub		What one plan compares.
+sym	xtask/src/ci/plan.rs	PlanRequest	enum	pub		What one plan reads.
 sym	xtask/src/ci/plan.rs	WHOLE_WORKSPACE_WORD	constant	pub		The word of `ci test` and `ci oracle` that selects everything.
 sym	xtask/src/ci/plan.rs	joined	function	private	4	
 sym	xtask/src/ci/plan.rs	json_array	function	private	3	A JSON array of `names`, so a job matrix reads it.
@@ -57,6 +57,15 @@ sym	xtask/src/ci/plan.rs	print_paths	function	private	3	Says which paths widened
 sym	xtask/src/ci/plan.rs	print_summary	function	private	2	
 sym	xtask/src/ci/plan.rs	run_plan	function	pub		Prints what the change of `request` needs checked, and writes it to `GITHUB_OUTPUT` when set.
 sym	xtask/src/ci/plan.rs	write_outputs	function	private	2	
+file	xtask/src/ci/runtime.rs	`ci runtime <name>`: the checks of a runtime library that is its own workspace, named as the `runtimes` output of `ci plan` names it.
+sym	xtask/src/ci/runtime.rs	GO_DIRECTORY	constant	private		
+sym	xtask/src/ci/runtime.rs	RUST_DIRECTORY	constant	private		
+sym	xtask/src/ci/runtime.rs	RUST_STEPS	constant	private		The checks of `rust/`.
+sym	xtask/src/ci/runtime.rs	RuntimeStep	struct	private		One cargo command run in the directory of the Rust runtime.
+sym	xtask/src/ci/runtime.rs	refuse_unchecked_go	function	private	2	The Go modules have no check here yet: that passes only while there is nothing to check.
+sym	xtask/src/ci/runtime.rs	run_runtime	function	pub		Runs the checks of the runtime `words` names.
+sym	xtask/src/ci/runtime.rs	run_rust_steps	function	private	2	Runs every step, so one run reports every failure.
+sym	xtask/src/ci/runtime.rs	step	function	private		
 file	xtask/src/ci/rust_tests.rs	`ci test`: the test step of the gate on the selected crates, its output streamed.
 sym	xtask/src/ci/rust_tests.rs	CI_FLAGS	constant	private		What CI asks of nextest beyond the gate: the committed lock file, a selection that holds tests, and every failure in one run.
 sym	xtask/src/ci/rust_tests.rs	nextest_arguments	function	private	2	The arguments of the gate's test step, its workspace scope replaced by the one of `words`.
@@ -68,12 +77,13 @@ sym	xtask/src/ci/selection.rs	EXPECTED_OUTPUTS	constant	private		The directory o
 sym	xtask/src/ci/selection.rs	Gathered	struct	private		The selection being built, before the dependents and the lone pass half are settled.
 sym	xtask/src/ci/selection.rs	OracleSelection	struct	pub		The oracle runs.
 sym	xtask/src/ci/selection.rs	Repository	struct	pub		What the selection reads beside the table.
-sym	xtask/src/ci/selection.rs	Repository.gather	method	private	2	
+sym	xtask/src/ci/selection.rs	Repository.everything	method	pub	3	What a path no row matches selects, for a run with no revision to compare with.
+sym	xtask/src/ci/selection.rs	Repository.gather	method	private	3	
 sym	xtask/src/ci/selection.rs	Repository.gather_fixtures	method	private	2	
 sym	xtask/src/ci/selection.rs	Repository.package_of	method	private	2	
 sym	xtask/src/ci/selection.rs	Repository.row_of	method	private	2	The row of `path`; `None` also for a crate the graph no longer has, as its dependents are unknown.
 sym	xtask/src/ci/selection.rs	Repository.select	method	pub	2	What `touched_paths` select.
-sym	xtask/src/ci/selection.rs	Repository.settled	method	private	3	
+sym	xtask/src/ci/selection.rs	Repository.settled	method	private	4	
 sym	xtask/src/ci/selection.rs	Repository.tested_package	method	private	2	The package directory of `path` when it has vitest tests: vitest fails on a filter that matches no test.
 sym	xtask/src/ci/selection.rs	Selection	struct	pub		What a change needs checked.
 sym	xtask/src/ci/selection.rs	consumer_target_of	function	private	2	The sample app target holding `path`.
@@ -107,3 +117,7 @@ sym	xtask/src/ci/selection_table.rs	package	function	private	2	A row for TypeScr
 sym	xtask/src/ci/selection_table.rs	row_of	function	pub		The row of `path`, `None` when no row matches it.
 file	xtask/src/ci/touched_paths.rs	The paths a change touches, from git.
 sym	xtask/src/ci/touched_paths.rs	touched_paths	function	pub		The paths changed on `head` since it left `base`, repository-relative.
+file	xtask/src/ci/typescript.rs	`ci typescript`: the type check of the TypeScript sources, then the vitest tests of the selected directories.
+sym	xtask/src/ci/typescript.rs	pnpm_succeeds	function	private	3	
+sym	xtask/src/ci/typescript.rs	run_typescript	function	pub		Runs `pnpm typecheck`, then vitest on `filters`, the `vitest` output of `ci plan`; no filter runs no test.
+sym	xtask/src/ci/typescript.rs	vitest_arguments	function	private	2	

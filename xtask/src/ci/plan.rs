@@ -21,27 +21,44 @@ pub const EVERY_CASE_WORD: &str = "--all";
 /// How many paths a line of the summary names.
 const NAMED_PATHS: usize = 10;
 
-/// What one plan compares.
+/// What one plan reads.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct PlanRequest {
-    pub base: String,
-    pub head: String,
+pub enum PlanRequest {
+    /// The paths changed on `head` since it left `base`.
+    Range { base: String, head: String },
+    /// No revision to compare with: everything is selected.
+    Everything,
 }
 
 /// Prints what the change of `request` needs checked, and writes it to `GITHUB_OUTPUT` when set.
 pub fn run_plan(workspace_root: &Utf8Path, request: &PlanRequest) -> anyhow::Result<()> {
-    let touched = touched_paths(workspace_root, &request.base, &request.head)?;
     let graph = CrateGraph::read(workspace_root)?;
     let reads = OutsideReads::scan(workspace_root, &graph)?;
-    let selection = Repository {
+    let repository = Repository {
         root: workspace_root,
         graph: &graph,
         reads: &reads,
-    }
-    .select(&touched)?;
+    };
+    let selection = match request {
+        PlanRequest::Range { base, head } => {
+            let touched = touched_paths(workspace_root, base, head)?;
+
+            println!(
+                "ci plan: {} paths touched from {base} to {head}",
+                touched.len()
+            );
+
+            repository.select(&touched)?
+        }
+        PlanRequest::Everything => {
+            println!("ci plan: no revision to compare with, everything is selected");
+
+            repository.everything()?
+        }
+    };
     let outputs = outputs_of(&selection);
 
-    print_summary(request, touched.len(), &selection, &outputs);
+    print_summary(&selection, &outputs);
 
     write_outputs(&outputs)
 }
@@ -94,17 +111,7 @@ fn joined(words: impl Iterator<Item = String>) -> String {
     words.collect::<Vec<_>>().join(" ")
 }
 
-fn print_summary(
-    request: &PlanRequest,
-    touched_count: usize,
-    selection: &Selection,
-    outputs: &[(&str, String)],
-) {
-    println!(
-        "ci plan: {touched_count} paths touched from {} to {}",
-        request.base, request.head
-    );
-
+fn print_summary(selection: &Selection, outputs: &[(&str, String)]) {
     print_paths("are in no row of the table", &selection.unknown_paths);
     print_paths("select the whole workspace", &selection.workspace_paths);
 

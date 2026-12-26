@@ -49,6 +49,7 @@ on:
       - Docs site
       - Conformance release gate
       - release
+      - CI fast
     types: [completed]
     # A merge group runs on the queue's own branch.
     branches: [develop, "gh-readonly-queue/develop/**"]

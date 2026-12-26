@@ -5,7 +5,7 @@ use std::process::ExitCode;
 use camino::Utf8Path;
 
 use super::plan::{self, PlanRequest};
-use super::{app, binary, checks, oracle_words, rust_tests};
+use super::{app, binary, checks, oracle_words, runtime, rust_tests, typescript};
 
 /// The revision a plan compares with the base unless `--head` names another.
 const DEFAULT_HEAD: &str = "HEAD";
@@ -39,14 +39,21 @@ pub fn run(workspace_root: &Utf8Path, arguments: &[String]) -> Option<anyhow::Re
 
             Some(app::run_app(workspace_root, &request))
         }
+        Some((command, rest)) if command == "typescript" => {
+            Some(typescript::run_typescript(workspace_root, rest))
+        }
+        Some((command, rest)) if command == "runtime" => {
+            Some(runtime::run_runtime(workspace_root, rest))
+        }
         _ => None,
     }
 }
 
-/// The request of `plan --base <revision> [--head <revision>]`, or `None` when the arguments are not
-/// that.
+/// The request of `plan (--base <revision> [--head <revision>] | --all)`, or `None` when the
+/// arguments are not that.
 fn plan_request(arguments: &[String]) -> Option<PlanRequest> {
     let (base, head) = match arguments {
+        [all_flag] if all_flag == "--all" => return Some(PlanRequest::Everything),
         [base_flag, base] if base_flag == "--base" => (base, DEFAULT_HEAD),
         [base_flag, base, head_flag, head] if base_flag == "--base" && head_flag == "--head" => {
             (base, head.as_str())
@@ -58,7 +65,7 @@ fn plan_request(arguments: &[String]) -> Option<PlanRequest> {
         return None;
     }
 
-    Some(PlanRequest {
+    Some(PlanRequest::Range {
         base: base.clone(),
         head: head.to_owned(),
     })
@@ -74,16 +81,30 @@ mod tests {
 
     #[test]
     fn a_plan_needs_a_base_and_compares_head_by_default() {
-        let request = plan_request(&arguments("--base abc")).unwrap();
-        let ranged = plan_request(&arguments("--base abc --head def")).unwrap();
+        let range = |base: &str, head: &str| {
+            Some(PlanRequest::Range {
+                base: base.to_owned(),
+                head: head.to_owned(),
+            })
+        };
 
+        assert_eq!(plan_request(&arguments("--base abc")), range("abc", "HEAD"));
         assert_eq!(
-            (request.base.as_str(), request.head.as_str()),
-            ("abc", "HEAD")
+            plan_request(&arguments("--base abc --head def")),
+            range("abc", "def")
         );
-        assert_eq!(ranged.head, "def");
+        assert_eq!(
+            plan_request(&arguments("--all")),
+            Some(PlanRequest::Everything)
+        );
 
-        for refused in ["", "--base", "--head def", "--base abc --head"] {
+        for refused in [
+            "",
+            "--base",
+            "--head def",
+            "--base abc --head",
+            "--all --base abc",
+        ] {
             assert!(plan_request(&arguments(refused)).is_none(), "{refused}");
         }
     }
