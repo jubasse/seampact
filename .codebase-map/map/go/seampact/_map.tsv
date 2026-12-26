@@ -125,6 +125,7 @@ file	go/seampact/json_value.go
 sym	go/seampact/json_value.go	Value	struct	export	2	Value is one decoded JSON value of a request, which the generated checks read.
 sym	go/seampact/json_value.go	Value.readChild	method	private	2	
 sym	go/seampact/json_value.go	decodeJSON	function	private	2	decodeJSON reads one JSON value: bytes after it, a name twice, a lone surrogate, a number past every double or a nesting past maxJSONDept...
+sym	go/seampact/json_value.go	findMember	function	private		
 sym	go/seampact/json_value.go	member	struct	private	3	member is one member of an object.
 sym	go/seampact/json_value.go	readContainer	function	private	2	
 sym	go/seampact/json_value.go	readValue	function	private	2	
@@ -181,6 +182,39 @@ sym	go/seampact/request.go	malformedError.Error	method	export	2
 sym	go/seampact/request.go	malformedError.Unwrap	method	export		
 sym	go/seampact/request.go	payloadTooLargeError	struct	private	3	payloadTooLargeError is the 413.
 sym	go/seampact/request.go	payloadTooLargeError.Error	method	export		
+file	go/seampact/template.go	
+sym	go/seampact/template.go	Template	interface	export	3	Template is the JSON a wire format of the contract writes, filled with the slots of one reply.
+sym	go/seampact/template.go	TemplateBool	type	export	2	TemplateBool is a fixed boolean.
+sym	go/seampact/template.go	TemplateBool.render	method	private	8	
+sym	go/seampact/template.go	TemplateEach	struct	export	3	TemplateEach is a list of what Item writes for each element of the slot Of, read as the slot "item".
+sym	go/seampact/template.go	TemplateEach.render	method	private	15	
+sym	go/seampact/template.go	TemplateGroup	struct	export	3	TemplateGroup is an object of lists: what Item writes for each element of the slot Of, under the key By writes for it.
+sym	go/seampact/template.go	TemplateGroup.render	method	private	17	
+sym	go/seampact/template.go	TemplateJoin	type	export	2	TemplateJoin is a text made of its parts.
+sym	go/seampact/template.go	TemplateJoin.render	method	private	10	
+sym	go/seampact/template.go	TemplateJoin.text	method	private	13	
+sym	go/seampact/template.go	TemplateList	type	export	2	TemplateList is a list of the templates that have a value.
+sym	go/seampact/template.go	TemplateList.render	method	private	13	
+sym	go/seampact/template.go	TemplateMember	struct	export	3	TemplateMember is a member of an object.
+sym	go/seampact/template.go	TemplateNull	struct	export	2	TemplateNull is null.
+sym	go/seampact/template.go	TemplateNull.render	method	private	9	
+sym	go/seampact/template.go	TemplateNumber	type	export	2	TemplateNumber is a fixed number, as JSON writes it.
+sym	go/seampact/template.go	TemplateNumber.render	method	private	7	
+sym	go/seampact/template.go	TemplateObject	struct	export	2	TemplateObject is an object.
+sym	go/seampact/template.go	TemplateObject.render	method	private	11	
+sym	go/seampact/template.go	TemplatePart	interface	export	2	TemplatePart is a piece of a text a template composes, or the name of a member: a TemplateText or a TemplateSlot.
+sym	go/seampact/template.go	TemplateSlot	struct	export	3	TemplateSlot is a value of the reply as it is: a slot, then the members that lead from it to the value.
+sym	go/seampact/template.go	TemplateSlot.render	method	private	4	
+sym	go/seampact/template.go	TemplateSlot.text	method	private	7	text writes a string as it is, a number or a boolean as JavaScript does.
+sym	go/seampact/template.go	TemplateText	type	export	3	TemplateText is a fixed text.
+sym	go/seampact/template.go	TemplateText.render	method	private	6	
+sym	go/seampact/template.go	TemplateText.text	method	private	9	
+sym	go/seampact/template.go	renderBody	function	private	2	renderBody is the value at the top of a body or of an error's parameters: {} when the template has none.
+sym	go/seampact/template.go	replaceMember	function	private	3	
+sym	go/seampact/template.go	templateScope	struct	private	4	templateScope is what a template reads.
+sym	go/seampact/template.go	templateScope.at	method	private	3	
+sym	go/seampact/template.go	templateScope.elements	method	private		
+sym	go/seampact/template.go	templateScope.slot	method	private	7	
 file	go/seampact/utf8_repair.go	
 sym	go/seampact/utf8_repair.go	invalidSequenceLength	function	private	3	invalidSequenceLength counts the bytes of an invalid sequence that could have started a character (Unicode table 3-7).
 sym	go/seampact/utf8_repair.go	repairedUTF8	function	private	2	repairedUTF8 replaces what is not UTF-8 by U+FFFD, as the WHATWG decoder of the Node servers does: one for each start of a character that...

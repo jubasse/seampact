@@ -43,6 +43,16 @@ type member struct {
 	value Value
 }
 
+func findMember(members []member, name string) (Value, bool) {
+	for _, each := range members {
+		if each.name == name {
+			return each.value, true
+		}
+	}
+
+	return Value{}, false
+}
+
 // textValue is a string. What is not UTF-8 in it is repaired.
 func textValue(text string) Value { return Value{kind: kindText, text: repairedUTF8(text)} }
 
