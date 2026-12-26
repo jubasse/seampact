@@ -164,15 +164,6 @@ impl BlessSession {
     }
 }
 
-/// Writes the files of one bless that nothing will put back.
-///
-/// # Errors
-///
-/// As [`BlessSession::write`].
-pub fn write_blessed_files(files: Vec<BlessedFile>) -> Result<BlessSummary, OracleError> {
-    BlessSession::default().write(files)
-}
-
 fn one_content_per_path(
     files: Vec<BlessedFile>,
 ) -> Result<IndexMap<Utf8PathBuf, Option<Vec<u8>>>, OracleError> {
@@ -227,6 +218,10 @@ fn set_content(path: &Utf8Path, content: Option<&[u8]>) -> Result<(), OracleErro
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn write_blessed_files(files: Vec<BlessedFile>) -> Result<BlessSummary, OracleError> {
+        BlessSession::default().write(files)
+    }
 
     fn directory() -> (tempfile::TempDir, Utf8PathBuf) {
         let temporary = tempfile::tempdir().unwrap();

@@ -43,7 +43,7 @@ mod ustar_listing;
 mod verdict;
 mod yaml_value;
 
-pub use bless::{BlessSession, BlessSummary, BlessedFile, ExpectedFilesUse, write_blessed_files};
+pub use bless::{BlessSession, BlessSummary, BlessedFile, ExpectedFilesUse};
 pub use compare::{Mismatch, MismatchKind, text_mismatches, value_mismatches};
 pub use differences::{
     Applies, DIFFERENCES_FILE, Difference, DifferenceChange, Differences, differences_problems,

@@ -92,12 +92,17 @@ const DEFAULT_FIXTURE_TIME_LIMIT: Duration = Duration::from_secs(120);
     reason = "a subject that hangs never returns: the watcher thread can only end the process"
 )]
 fn stop_on_time_limit(fixture: &str, limit: Duration) {
-    eprintln!(
-        "{ORACLE_STEP}: fixture {fixture} ran past the {} s limit of one fixture: stopping",
-        limit.as_secs()
-    );
+    eprintln!("{}", time_limit_message(fixture, limit));
 
     std::process::exit(1);
+}
+
+/// What the watcher says before it ends the process, a bless with nothing put back.
+fn time_limit_message(fixture: &str, limit: Duration) -> String {
+    format!(
+        "{ORACLE_STEP}: fixture {fixture} ran past the {} s limit of one fixture: stopping\n{ORACLE_STEP}: after a --bless, run `git restore fixtures/expected` and remove its untracked files",
+        limit.as_secs()
+    )
 }
 
 /// Every fixture, every output, the default time limit.
@@ -391,6 +396,17 @@ mod tests {
         fs::create_dir_all(&directory).unwrap();
 
         directory
+    }
+
+    #[test]
+    fn a_run_cut_by_the_time_limit_says_how_to_restore_the_expected_files() {
+        let message = time_limit_message("golden/one", Duration::from_secs(5));
+
+        assert!(message.contains("golden/one"), "{message}");
+        assert!(
+            message.contains("git restore fixtures/expected"),
+            "{message}"
+        );
     }
 
     #[test]
