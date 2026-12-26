@@ -4,15 +4,48 @@
 mod support;
 
 use seampact_ir::ContractIr;
+use seampact_target::{LinkKind, LinkSet};
 use seampact_target_testing::{
-    TestResult, golden_ir, json_at_mut, json_items_at_mut, reference_ir, reference_ir_with,
+    TestResult, golden_ir, json_at_mut, json_items_at_mut, operation_index, reference_ir,
+    reference_ir_with, schema_exports, types_link, validators_link,
 };
 use serde_json::{Value, json};
-use support::{Answer, answer, answers_of, keep_only, refusals_of_generating, server_links};
+use support::{Answer, answer, answers_of, refusals_of_generating};
 
 const NODE_SERVERS: [&str; 6] = ["nestjs", "fastify", "express", "adonis", "hono", "nextjs"];
 
 const ARTEFACTS: [&str; 2] = ["boundary", "index"];
+
+/// Leaves `operation_id` as the only operation of the IR `document`, the smallest contract that
+/// shows a form.
+fn keep_only(document: &mut Value, operation_id: &str) -> TestResult {
+    let index = operation_index(document, operation_id)?;
+    let operations = json_items_at_mut(document, "/operations")?;
+    let kept = operations.swap_remove(index);
+
+    operations.clear();
+    operations.push(kept);
+
+    Ok(())
+}
+
+/// The links a server entry gives: the types of every operation and schema of `ir`, and its
+/// standard-schema validators.
+fn server_links(ir: &ContractIr) -> TestResult<LinkSet> {
+    let mut types = serde_json::to_value(types_link(ir, None)?)?;
+
+    *json_at_mut(&mut types, "/descriptor/schemas")? = schema_exports(ir);
+
+    let mut links = LinkSet::default();
+
+    links.insert(LinkKind::Types, serde_json::from_value(types)?);
+    links.insert(
+        LinkKind::Validators,
+        validators_link(ir, "standard-schema")?,
+    );
+
+    Ok(links)
+}
 
 /// Asserts that every Node server answers `ir` with exactly the `expected` refusals.
 fn assert_every_node_server_answers(

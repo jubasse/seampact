@@ -169,15 +169,15 @@ proofs:
   - id: CHK-134
     fixtures: [fixtures/golden/agreement]
     refusals:
-      - 'zod: packages/targets/codegen-zod/src/unknown-keys-refused.test.ts#an operation input that ignores or keeps its unknown keys is refused by name'
-      - 'yup: packages/targets/codegen-yup/src/unknown-keys-refused.test.ts#an operation input that ignores or keeps its unknown keys is refused by name'
-      - 'class-validator: packages/targets/codegen-class-validator/src/unknown-keys-refused.test.ts#an operation input that ignores or keeps its unknown keys is refused by name'
+      - 'zod: crates/generators/tests/validator_and_client_refusals.rs#every_validator_target_refuses_ignored_and_kept_unknown_keys'
+      - 'yup: crates/generators/tests/validator_and_client_refusals.rs#every_validator_target_refuses_ignored_and_kept_unknown_keys'
+      - 'class-validator: crates/generators/tests/validator_and_client_refusals.rs#every_validator_target_refuses_ignored_and_kept_unknown_keys'
   - id: CHK-135
     fixtures: [fixtures/golden/agreement]
     refusals:
-      - 'zod: packages/targets/codegen-zod/src/unknown-keys-refused.test.ts#an operation input that ignores or keeps its unknown keys is refused by name'
-      - 'yup: packages/targets/codegen-yup/src/unknown-keys-refused.test.ts#an operation input that ignores or keeps its unknown keys is refused by name'
-      - 'class-validator: packages/targets/codegen-class-validator/src/unknown-keys-refused.test.ts#an operation input that ignores or keeps its unknown keys is refused by name'
+      - 'zod: crates/generators/tests/validator_and_client_refusals.rs#every_validator_target_refuses_ignored_and_kept_unknown_keys'
+      - 'yup: crates/generators/tests/validator_and_client_refusals.rs#every_validator_target_refuses_ignored_and_kept_unknown_keys'
+      - 'class-validator: crates/generators/tests/validator_and_client_refusals.rs#every_validator_target_refuses_ignored_and_kept_unknown_keys'
   - id: CHK-075
     fixtures: [fixtures/golden/reference]
     tests:
