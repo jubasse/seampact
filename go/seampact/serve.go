@@ -44,8 +44,13 @@ func Serve(
 
 	x := &Exchange{context: current, api: api, operation: operation, request: request}
 
+	// For a panic, or a goroutine that ends itself. It runs before the recover above.
+	defer x.releaseClaim()
+
 	response, err := x.run(steps)
 	if err == nil {
+		x.settleClaim(response)
+
 		return Outcome{Response: response}
 	}
 
@@ -56,6 +61,13 @@ func Serve(
 	failed := api.failure(operation, err)
 	if failed.unexpected != nil && !isClientGone(received, failed.unexpected) {
 		request.Report(received, failed.unexpected, failure)
+	}
+
+	// A refusal of the app's input rules is never replayed: a corrected retry has the same key.
+	if _, isRefusal := refusalOf(err); isRefusal {
+		x.releaseClaim()
+	} else {
+		x.settleClaim(failed.reply)
 	}
 
 	return Outcome{Response: failed.reply}

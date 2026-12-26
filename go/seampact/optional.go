@@ -38,6 +38,16 @@ func (o Optional[T]) IsNull() bool { return o.state == optionalNull }
 // IsZero reports an absent member, which the omitzero tag then leaves out.
 func (o Optional[T]) IsZero() bool { return o.state == optionalAbsent }
 
+// ValidatorValue is what the validator library reads in place of the member: a pointer to a copy of the value, nil when
+// the member is absent or null.
+func (o Optional[T]) ValidatorValue() any {
+	if o.state != optionalValue {
+		return (*T)(nil)
+	}
+
+	return &o.value
+}
+
 // MarshalJSONTo writes the value, or null without one.
 func (o Optional[T]) MarshalJSONTo(encoder *jsontext.Encoder) error {
 	if o.state != optionalValue {

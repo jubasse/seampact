@@ -45,7 +45,7 @@ func (a *API) internalError(operation *Operation) StoredResponse {
 
 // declaredError is the operation's code for an error. Its own error is the cause of a 500.
 func (a *API) declaredError(operation *Operation, err error) (*ErrorContract, errorData, error) {
-	if _, isHookError := errors.AsType[*hookError](err); isHookError {
+	if isHidden(err) {
 		return nil, errorData{}, err
 	}
 

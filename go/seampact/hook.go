@@ -43,6 +43,24 @@ func (e *hookError) Error() string { return "a hook could not answer: " + e.caus
 
 func (e *hookError) Unwrap() error { return e.cause }
 
+// appCallError is a 500 too, for what the app gives besides its hooks: a store or an input rule.
+type appCallError struct {
+	callee string
+	cause  error
+}
+
+func (e *appCallError) Error() string { return e.callee + " could not answer: " + e.cause.Error() }
+
+func (e *appCallError) Unwrap() error { return e.cause }
+
+// isHidden is true for an error whose declared code, if it wraps one, is not the client's to read.
+func isHidden(err error) bool {
+	_, isHookError := errors.AsType[*hookError](err)
+	_, isAppCallError := errors.AsType[*appCallError](err)
+
+	return isHookError || isAppCallError
+}
+
 // Decide lets a caller go on when a deciding hook answers Allow alone. An error with one of the codes, those of the
 // requirement, denies; everything else is an unexpected error. For generated code.
 func Decide(decision Decision, err error, codes ...string) error {

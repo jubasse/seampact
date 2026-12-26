@@ -1,6 +1,9 @@
 package seampact
 
-import "context"
+import (
+	"context"
+	"fmt"
+)
 
 // Exchange is one request on its way through the check order, as the generated steps of its operation read it. It
 // serves one goroutine, and prints as [redacted]. For generated code.
@@ -12,6 +15,8 @@ type Exchange struct {
 	operation *Operation
 	request   Request
 	decoded   decodedRequest
+	// claim is nil while the request owns no idempotency key.
+	claim *runningClaim
 }
 
 // Context is the one the framework's request holds now, so what a hook puts there reaches the next step.
@@ -31,6 +36,22 @@ func (x *Exchange) RequiredCredentials(identity IdentityContract) (Credentials, 
 
 // RawBody is what a signature covers: the decompressed bytes, when the contract keeps them.
 func (x *Exchange) RawBody() []byte { return x.decoded.rawBody }
+
+// ThrottleKey is the key, of fixed size, of a throttle bucket for the values the contract keys it on.
+func (x *Exchange) ThrottleKey(bucket string, values ...any) (string, error) {
+	keyedOn := make([]Value, 0, len(values))
+
+	for _, value := range values {
+		read, err := ValueOf(value)
+		if err != nil {
+			return "", fmt.Errorf("the key of the throttle bucket %q: %w", bucket, err)
+		}
+
+		keyedOn = append(keyedOn, read)
+	}
+
+	return throttleKey(x.api.ID, bucket, keyedOn), nil
+}
 
 // Path starts the check of the path parameters.
 func (x *Exchange) Path(issues *Issues) ObjectCursor {

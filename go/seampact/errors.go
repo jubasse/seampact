@@ -16,10 +16,6 @@ type ErrorDetail struct {
 	RetryAfterMs int64
 }
 
-// Violation is what an app input rule refuses: its rule, answered as app.<rule>, and the JSON Pointer of the value
-// inside the part of the request the rule reads.
-type Violation struct{ Rule, Pointer string }
-
 // Failure says where an unexpected error happened.
 type Failure struct {
 	// API and Operation are the contract's ids.

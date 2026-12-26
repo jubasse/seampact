@@ -142,6 +142,16 @@ func TestThrottleKey(t *testing.T) {
 	if key := throttleKey("tasks", "writes", mustDecode(t, `["u1",2]`).items); key != want {
 		t.Errorf("got %s, want %s", key, want)
 	}
+
+	x := &Exchange{api: &API{ID: "tasks"}}
+
+	if key, err := x.ThrottleKey("writes", "u1", int64(2)); err != nil || key != want {
+		t.Errorf("of typed values: got %s and %v, want %s", key, err, want)
+	}
+
+	if _, err := x.ThrottleKey("writes", func() {}); err == nil {
+		t.Error("a value without JSON gives a key")
+	}
 }
 
 func TestCompareNames(t *testing.T) {
