@@ -1,15 +1,20 @@
 dir	crates/target-testing/src		Test helpers the generator targets share, a dev-dependenc...
-file	crates/target-testing/src/lib.rs	Test helpers the generator targets share, a dev-dependency only: the reference IR with one edit, JSON pointers into it, and the refusals ...
+file	crates/target-testing/src/lib.rs	Test helpers the generator targets share, a dev-dependency only: the reference IR with one edit, the golden IRs, JSON pointers into them,...
+sym	crates/target-testing/src/lib.rs	GOLDEN_DIRECTORY	constant	private		The directory of the golden fixtures, each set holding one `<api>.ir.json` per contract.
 sym	crates/target-testing/src/lib.rs	REFERENCE_IR_DIRECTORY	constant	private		The directory of the reference contracts' recorded IR, one `<api>.json` each.
 sym	crates/target-testing/src/lib.rs	TestResult	typedef	pub		The result of a test or a test helper: any failure ends the test with its message.
 sym	crates/target-testing/src/lib.rs	client_link	function	pub		A link to the fetch client written at `../client`, in the `error_style` (`result` or `throw`).
 sym	crates/target-testing/src/lib.rs	file_text	function	pub		The contents of the generated file at `path`.
+sym	crates/target-testing/src/lib.rs	golden_ir	function	pub		The recorded IR of the contract `api` of the golden set `set` (`pack-hal`, for example).
 sym	crates/target-testing/src/lib.rs	json_at_mut	function	pub		The value at the JSON Pointer `pointer` of `document`.
 sym	crates/target-testing/src/lib.rs	json_items_at_mut	function	pub		The array at the JSON Pointer `pointer` of `document`.
-sym	crates/target-testing/src/lib.rs	module_reference	function	private	8	
+sym	crates/target-testing/src/lib.rs	module_reference	function	pub	8	The reference of a link descriptor to the `export` of `module`.
 sym	crates/target-testing/src/lib.rs	operation_index	function	pub		The index of the operation `operation_id` in the IR document's `operations`.
 sym	crates/target-testing/src/lib.rs	operation_named	function	pub		The operation `id` of `ir`.
 sym	crates/target-testing/src/lib.rs	reference_ir	function	pub		The reference contract `api` (`tasks`, for example), as a decoded IR.
 sym	crates/target-testing/src/lib.rs	reference_ir_with	function	pub	2	The reference contract `api` (`tasks`, for example) after `edit`, as a decoded IR.
 sym	crates/target-testing/src/lib.rs	refusals_of	function	pub		The refusals of a target that refused the IR.
+sym	crates/target-testing/src/lib.rs	schema_exports	function	pub		The schema entries of a link descriptor of `ir`: each schema's `<id>Input` and `<id>Output` exports of the module `schemas`.
 sym	crates/target-testing/src/lib.rs	types_link	function	pub		A types link for `ir`, one entry per operation except `without`, each with the references `operations/{input,output,errors}` and `<id>Inp...
+sym	crates/target-testing/src/lib.rs	validators_descriptor_json	function	pub		The descriptor of validators of `ir` in the `style` (`standard-schema`, for example), one input validator `<id>Input` of the module `oper...
+sym	crates/target-testing/src/lib.rs	validators_link	function	pub		A link to the validators of [`validators_descriptor_json`], written at `validators`.

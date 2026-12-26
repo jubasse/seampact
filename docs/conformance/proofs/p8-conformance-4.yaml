@@ -90,8 +90,8 @@ proofs:
       - 'core: fixtures/expected/reference/openapi/tasks/full.yaml#x-seampact-idempotency'
       - 'core: fixtures/expected/reference/openapi/tasksService/default.yaml#x-seampact-relays'
       - 'core: fixtures/expected/reference/openapi/tasks/full.yaml#derivedFrom'
-      - 'core: packages/core/openapi/src/golden-documents.test.ts#golden documents extension values match their schemas'
-      - 'core: packages/core/openapi/src/golden-documents.test.ts#golden documents every extension schema is exercised'
+      - 'core: crates/openapi/tests/extension_schemas.rs#every_extension_value_of_the_recorded_documents_matches_its_schema'
+      - 'core: crates/openapi/tests/extension_schemas.rs#every_extension_schema_has_a_name_and_a_recorded_value'
   - id: CHK-136
     fixtures: [fixtures/golden/reference]
     tests:
@@ -133,13 +133,12 @@ proofs:
       - 'core: crates/openapi/src/prefix_document.rs#references_and_keys_are_renamed_and_a_data_string_naming_a_component_stays'
       - 'core: crates/openapi/src/prefix_document.rs#operation_ids_and_the_schemes_of_security_requirements_take_the_prefix'
       - 'core: crates/openapi/src/merged_document.rs#two_apis_answering_one_method_and_path_clash_even_when_identical'
-      - 'core: packages/core/cli/src/config/document-plan.test.ts#takes a merged document''s contributions from server entries and OpenAPI-only apps, none from client apps'
+      - 'core: crates/cli-config/tests/merged_document_plan.rs#a_merged_document_takes_server_entries_and_openapi_only_apps_and_no_client_app'
       - 'core: fixtures/expected/cli/generate-root-merged/cli/01-transcript.json#openapi document ''all'': written'
   - id: CHK-175
     fixtures: [fixtures/golden]
     tests:
-      - 'core: packages/core/diff/src/table/member-rows.test.ts#the member table every IR member has a row'
-      - 'core: packages/core/diff/src/table/member-rows.test.ts#the member table every row names an IR member'
+      - 'core: crates/diff-table/src/member_row.rs#the_table_has_one_row_for_each_member_of_the_ir_schema'
       - 'core: fixtures/expected/converted/diff/classification/classifies-operation-removed-removed-at-none/diff/report.txt#operation.removed'
       - 'core: fixtures/expected/converted/diff/classification/classifies-enum-value-added-at-output-when-output/diff/report.txt#enum.value added'
       - 'core: fixtures/expected/converted/diff/response-rows/classifies-responseheader-removed-required-at-outp/diff/report.txt#diff.policy.breaking'

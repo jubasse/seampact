@@ -37,6 +37,8 @@ seampact-gen-probe.workspace = true
 seampact-ir.workspace = true
 seampact-json.workspace = true
 seampact-plan.workspace = true
+seampact-target-testing.workspace = true
+serde_json.workspace = true
 
 [lints]
 workspace = true

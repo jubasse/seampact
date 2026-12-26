@@ -254,6 +254,9 @@ export const DIFF_TABLE = {
     success: OUTPUT_CS,
     meta: OUTPUT_CS,
     error: OUTPUT_CS,
+    identifier: OUTPUT_CS,
+    relationship: OUTPUT_CS,
+    request: OUTPUT_CS,
   },
   // Read at the input for its request params, at the output for its page body and handler result.
   pagingStyle: {

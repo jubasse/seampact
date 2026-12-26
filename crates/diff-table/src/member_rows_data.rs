@@ -995,6 +995,34 @@ pub(crate) static MEMBER_ROWS: &[(IrDefinition, DefinitionRows)] = &[
             ("type", MemberRow::Kind(DiffKind::Annotation)),
             ("idParam", MemberRow::Kind(DiffKind::Annotation)),
             ("idProperty", MemberRow::Kind(DiffKind::Annotation)),
+            ("relationships", MemberRow::Kind(DiffKind::Annotation)),
+        ],
+    ),
+    (
+        IrDefinition::Relationship,
+        &[
+            ("name", MemberRow::Kind(DiffKind::Annotation)),
+            ("field", MemberRow::Kind(DiffKind::Annotation)),
+            ("many", MemberRow::Kind(DiffKind::Annotation)),
+            ("target", MemberRow::Kind(DiffKind::Annotation)),
+            ("origin", MemberRow::Kind(DiffKind::Annotation)),
+        ],
+    ),
+    (
+        IrDefinition::RelationshipTarget,
+        &[
+            ("type", MemberRow::Kind(DiffKind::Annotation)),
+            ("idParam", MemberRow::Kind(DiffKind::Annotation)),
+            ("idProperty", MemberRow::Kind(DiffKind::Annotation)),
+            ("item", MemberRow::Kind(DiffKind::Annotation)),
+            ("memberPath", MemberRow::Kind(DiffKind::Annotation)),
+        ],
+    ),
+    (
+        IrDefinition::OperationInclude,
+        &[
+            ("param", MemberRow::Kind(DiffKind::Annotation)),
+            ("derivedFrom", MemberRow::Kind(DiffKind::Annotation)),
         ],
     ),
     (
@@ -1049,6 +1077,7 @@ pub(crate) static MEMBER_ROWS: &[(IrDefinition, DefinitionRows)] = &[
             ("maturity", MemberRow::Kind(DiffKind::Maturity)),
             ("internal", MemberRow::Kind(DiffKind::Annotation)),
             ("csrf", MemberRow::Kind(DiffKind::Csrf)),
+            ("include", MemberRow::Kind(DiffKind::Annotation)),
             ("format", MemberRow::Kind(DiffKind::OperationFormat)),
             ("tags", MemberRow::Kind(DiffKind::Annotation)),
             ("examples", MemberRow::Kind(DiffKind::Annotation)),
@@ -1105,7 +1134,22 @@ pub(crate) static MEMBER_ROWS: &[(IrDefinition, DefinitionRows)] = &[
             ("success", fixed(DiffKind::Format, "success")),
             ("meta", fixed(DiffKind::Format, "meta")),
             ("error", fixed(DiffKind::Format, "error")),
+            ("identifier", fixed(DiffKind::Format, "identifier")),
+            ("relationship", fixed(DiffKind::Format, "relationship")),
+            ("request", fixed(DiffKind::Format, "request")),
             ("origin", MemberRow::Kind(DiffKind::Annotation)),
+        ],
+    ),
+    (
+        IrDefinition::FormatRequest,
+        &[("include", MemberRow::Kind(DiffKind::Format))],
+    ),
+    (
+        IrDefinition::IncludeRole,
+        &[
+            ("in", MemberRow::Kind(DiffKind::Format)),
+            ("name", MemberRow::Kind(DiffKind::Format)),
+            ("style", MemberRow::Kind(DiffKind::Format)),
         ],
     ),
     (
@@ -1235,6 +1279,30 @@ pub(crate) static MEMBER_ROWS: &[(IrDefinition, DefinitionRows)] = &[
         &[
             ("kind", MemberRow::Kind(DiffKind::Format)),
             ("of", MemberRow::Kind(DiffKind::Format)),
+            ("as", MemberRow::Kind(DiffKind::Format)),
+        ],
+    ),
+    (
+        IrDefinition::SlotGroupKey,
+        &[
+            ("kind", MemberRow::Kind(DiffKind::Format)),
+            ("slot", MemberRow::Kind(DiffKind::Format)),
+            ("path", MemberRow::Kind(DiffKind::Format)),
+        ],
+    ),
+    (
+        IrDefinition::TextGroupKey,
+        &[
+            ("kind", MemberRow::Kind(DiffKind::Format)),
+            ("parts", MemberRow::Kind(DiffKind::Format)),
+        ],
+    ),
+    (
+        IrDefinition::GroupTemplate,
+        &[
+            ("kind", MemberRow::Kind(DiffKind::Format)),
+            ("of", MemberRow::Kind(DiffKind::Format)),
+            ("by", MemberRow::Kind(DiffKind::Format)),
             ("as", MemberRow::Kind(DiffKind::Format)),
         ],
     ),

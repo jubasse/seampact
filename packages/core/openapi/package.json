@@ -23,12 +23,10 @@
   "type": "module",
   "main": "./src/index.ts",
   "files": [
-    "dist",
-    "schemas"
+    "dist"
   ],
   "exports": {
-    ".": "./src/index.ts",
-    "./schemas/extensions/*.json": "./schemas/extensions/*.json"
+    ".": "./src/index.ts"
   },
   "publishConfig": {
     "main": "./dist/index.js",
@@ -37,8 +35,7 @@
       ".": {
         "types": "./dist/index.d.ts",
         "default": "./dist/index.js"
-      },
-      "./schemas/extensions/*.json": "./schemas/extensions/*.json"
+      }
     }
   },
   "seampact": {

@@ -871,6 +871,38 @@ mod tests {
     }
 
     #[test]
+    fn the_record_templates_and_request_roles_of_a_format_are_format_changes() {
+        let before = sample_ir();
+        let mut after = sample_ir();
+
+        for format in after.formats.values_mut() {
+            format.identifier = Some(ir_value(
+                serde_json::json!({ "kind": "literal", "value": 1 }),
+            ));
+            format.relationship = Some(ir_value(
+                serde_json::json!({ "kind": "literal", "value": 2 }),
+            ));
+            format.request = Some(ir_value(serde_json::json!({
+                "include": { "in": "query", "name": "include", "style": "comma" }
+            })));
+        }
+
+        let changes = changes_of(&before, &after, |context, _| {
+            compare_declarations(context, DeclarationCatalogue::Formats)
+        })
+        .unwrap_or_else(|error| panic!("{error}"));
+
+        assert_eq!(
+            changes,
+            [
+                "Format:identifier@/formats/bare/identifier",
+                "Format:relationship@/formats/bare/relationship",
+                "Format:request@/formats/bare/request",
+            ]
+        );
+    }
+
+    #[test]
     fn a_guest_added_or_removed_moves_the_right_and_a_changed_one_is_an_annotation() {
         let (first, second) = (reason(), ir_value(serde_json::json!("Another reason.")));
 

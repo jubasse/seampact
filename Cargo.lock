@@ -1966,6 +1966,7 @@ dependencies = [
  "seampact-diagnostics",
  "seampact-ir",
  "seampact-json",
+ "serde_json",
  "thiserror",
 ]
 
@@ -2477,6 +2478,7 @@ dependencies = [
  "seampact-compiler",
  "seampact-diagnostics",
  "seampact-finalize",
+ "seampact-gen-nestjs",
  "seampact-gen-probe",
  "seampact-ir",
  "seampact-js",
@@ -2525,6 +2527,8 @@ dependencies = [
  "seampact-json",
  "seampact-plan",
  "seampact-target",
+ "seampact-target-testing",
+ "serde_json",
 ]
 
 [[package]]
@@ -2623,6 +2627,7 @@ name = "seampact-openapi"
 version = "2.0.0-alpha.1"
 dependencies = [
  "indexmap",
+ "jsonschema",
  "proptest",
  "saphyr",
  "seampact-diagnostics",

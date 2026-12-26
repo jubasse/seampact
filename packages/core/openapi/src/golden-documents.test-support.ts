@@ -10,7 +10,10 @@ import { isJsonObject, type JsonValue } from "./json-value.js";
 const REPOSITORY_ROOT = new URL("../../../../", import.meta.url);
 const GOLDEN_DIRECTORY = new URL("fixtures/golden/", REPOSITORY_ROOT);
 const VENDOR_DIRECTORY = new URL("../vendor/oas-3.1/", import.meta.url);
-const EXTENSIONS_DIRECTORY = new URL("../schemas/extensions/", import.meta.url);
+const EXTENSIONS_DIRECTORY = new URL(
+  "../../../../crates/openapi/schemas/extensions/",
+  import.meta.url,
+);
 const DIALECT_ID = "https://spec.openapis.org/oas/3.1/dialect/base";
 const OPENAPI_DIRECTORY = "openapi";
 
@@ -105,7 +108,7 @@ export function createOasValidator(): (document: unknown) => string[] {
         );
 }
 
-/** One validator per extension, from the schemas the package publishes. */
+/** One validator per extension, from the published schemas. */
 export function createExtensionValidators(): Map<ExtensionName, (value: unknown) => string[]> {
   const ajv = new Ajv2020({ strict: true, allErrors: true });
   const validators = new Map<ExtensionName, (value: unknown) => string[]>();
@@ -130,7 +133,7 @@ export function pointerToken(member: string): string {
   return member.replaceAll("~", "~0").replaceAll("/", "~1");
 }
 
-/** The schema files the package publishes under `schemas/extensions`. */
+/** The published extension schema files. */
 export function extensionSchemaFiles(): string[] {
   return readdirSync(EXTENSIONS_DIRECTORY).sort();
 }

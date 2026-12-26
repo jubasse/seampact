@@ -3,5 +3,5 @@ lane: p8-conformance-24
 proofs:
   - id: CHK-170
     tests:
-      - 'nestjs: packages/targets/codegen-nestjs/src/framework-docs.test.ts#frameworkDocs off is refused with the fix that removes the SwaggerModule.setup call'
+      - 'nestjs: crates/generate/src/framework_docs.rs#framework_docs_off_on_nestjs_is_refused_with_the_fix_that_removes_the_swagger_setup_call'
       - 'nestjs: fixtures/expected/cli/family-nestjs-tasks/cli/01-transcript.json#src/__generated__/server/tasks/nestjs.ts'

@@ -4,14 +4,13 @@ proofs:
   - id: CHK-001
     fixtures: [fixtures/scale]
     tests:
-      - 'core: fixtures/expected/scale/ir/billing.json#"operations"'
+      - 'core: crates/compiler/tests/scale_volumes.rs#the_scale_apis_hold_93_90_and_13_operations'
       - 'core: fixtures/expected/scale/diagnostics.json#"apis"'
   - id: CHK-002
     fixtures: [fixtures/scale]
     tests:
-      - 'core: fixtures/expected/scale/ir/billing.json#"examples"'
-      - 'core: fixtures/expected/scale/ir/billing.json#"enums"'
+      - 'core: crates/compiler/tests/scale_volumes.rs#the_scale_contract_holds_241_named_schemas_and_119_named_examples'
   - id: CHK-003
     fixtures: [fixtures/scale]
     tests:
-      - 'core: fixtures/expected/scale/ir/billing.json#"errors"'
+      - 'core: crates/compiler/tests/scale_volumes.rs#the_scale_contract_holds_112_error_codes_in_11_families'

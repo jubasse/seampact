@@ -1,5 +1,5 @@
 //! Test helpers the generator targets share, a dev-dependency only: the reference IR with one
-//! edit, JSON pointers into it, and the refusals and files a target answers.
+//! edit, the golden IRs, JSON pointers into them, links, and the refusals and files a target answers.
 
 use std::error::Error;
 
@@ -40,6 +40,20 @@ pub fn reference_ir_with(
     edit(&mut document)?;
 
     Ok(ContractIr::from_json_text(&document.to_string())?)
+}
+
+/// The directory of the golden fixtures, each set holding one `<api>.ir.json` per contract.
+const GOLDEN_DIRECTORY: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../fixtures/golden");
+
+/// The recorded IR of the contract `api` of the golden set `set` (`pack-hal`, for example).
+///
+/// # Errors
+///
+/// When the recorded IR cannot be read or decoded.
+pub fn golden_ir(set: &str, api: &str) -> TestResult<ContractIr> {
+    let text = std::fs::read_to_string(format!("{GOLDEN_DIRECTORY}/{set}/{api}.ir.json"))?;
+
+    Ok(ContractIr::from_json_text(&text)?)
 }
 
 /// The operation `id` of `ir`.
@@ -130,8 +144,70 @@ pub fn client_link(
     }))?)
 }
 
-fn module_reference(module: &str, export: &str) -> Value {
+/// The reference of a link descriptor to the `export` of `module`.
+#[must_use]
+pub fn module_reference(module: &str, export: &str) -> Value {
     json!({ "module": module, "export": export })
+}
+
+/// The schema entries of a link descriptor of `ir`: each schema's `<id>Input` and `<id>Output`
+/// exports of the module `schemas`.
+#[must_use]
+pub fn schema_exports(ir: &ContractIr) -> Value {
+    let schemas: serde_json::Map<String, Value> = ir
+        .schemas
+        .iter()
+        .map(|(id, _)| {
+            let id = id.as_str();
+
+            (
+                id.to_owned(),
+                json!({
+                    "input": module_reference("schemas", &format!("{id}Input")),
+                    "output": module_reference("schemas", &format!("{id}Output")),
+                }),
+            )
+        })
+        .collect();
+
+    Value::Object(schemas)
+}
+
+/// The descriptor of validators of `ir` in the `style` (`standard-schema`, for example), one input
+/// validator `<id>Input` of the module `operations` per operation.
+#[must_use]
+pub fn validators_descriptor_json(ir: &ContractIr, style: &str) -> Value {
+    let operations: serde_json::Map<String, Value> = ir
+        .operations
+        .iter()
+        .map(|operation| {
+            let id = operation.id.as_str();
+
+            (
+                id.to_owned(),
+                json!({ "input": module_reference("operations", &format!("{id}Input")) }),
+            )
+        })
+        .collect();
+
+    json!({
+        "kind": "validators",
+        "style": style,
+        "schemas": schema_exports(ir),
+        "operations": operations,
+    })
+}
+
+/// A link to the validators of [`validators_descriptor_json`], written at `validators`.
+///
+/// # Errors
+///
+/// When the link cannot be decoded.
+pub fn validators_link(ir: &ContractIr, style: &str) -> TestResult<Link> {
+    Ok(serde_json::from_value(json!({
+        "descriptor": validators_descriptor_json(ir, style),
+        "location": { "kind": "relative", "path": "validators" },
+    }))?)
 }
 
 /// The value at the JSON Pointer `pointer` of `document`.

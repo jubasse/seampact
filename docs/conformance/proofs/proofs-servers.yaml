@@ -5,17 +5,17 @@ lane: proofs-servers
 proofs:
   - id: CHK-004
     refusals:
-      - 'nextjs: packages/targets/codegen-nextjs/src/forms-refused.test.ts#a principal with variants is refused by name'
+      - 'nextjs: crates/generators/tests/node_server_refusals.rs#a_principal_with_variants_is_refused_on_every_node_server'
       - 'nextjs: fixtures/expected/cli/family-nextjs-tasks-optional-auth/cli/01-transcript.json#access.optional.unsupported'
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testTheAccessFormsOneZeroLeavesOutAreRefusedByName'
   - id: CHK-006
     refusals:
-      - 'nextjs: packages/targets/codegen-nextjs/src/forms-refused.test.ts#a principal with variants is refused by name'
+      - 'nextjs: crates/generators/tests/node_server_refusals.rs#a_principal_with_variants_is_refused_on_every_node_server'
       - 'nextjs: fixtures/expected/cli/family-nextjs-tasks-optional-auth/cli/01-transcript.json#access.optional.unsupported'
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testTheAccessFormsOneZeroLeavesOutAreRefusedByName'
   - id: CHK-013
     refusals:
-      - 'nextjs: packages/targets/codegen-nextjs/src/forms-refused.test.ts#is refused by name at generation'
+      - 'nextjs: crates/generators/tests/node_server_refusals.rs#a_response_identity_header_is_refused_on_every_node_server'
       - 'api-platform: php/codegen/tests/HandlerFormsTest.php#testAnIdentityHeaderWrittenOnAResponseIsRefusedByNameAtItsDeclaration'
   - id: CHK-019
     refusals:
@@ -46,14 +46,14 @@ proofs:
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testASortKeyRestrictedByARightIsRefusedByName'
   - id: CHK-094
     refusals:
-      - 'nextjs: packages/targets/codegen-nextjs/src/forms-refused.test.ts#a scope resolved by the application is refused by name'
+      - 'nextjs: crates/generators/tests/node_server_refusals.rs#a_scope_resolved_by_the_application_is_refused_on_every_node_server'
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testTheAccessFormsOneZeroLeavesOutAreRefusedByName'
   - id: CHK-128
     refusals:
       - 'nextjs: fixtures/expected/cli/family-nextjs-tasks-split-sort/cli/01-transcript.json#paging.sort.style.unsupported'
   - id: CHK-129
     refusals:
-      - 'nextjs: packages/targets/codegen-nextjs/src/forms-refused.test.ts#the HAL pack''s pages is refused by name'
+      - 'nextjs: crates/generators/tests/node_server_refusals.rs#a_page_body_the_boundary_does_not_render_is_refused_on_every_node_server'
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testAPageBodyWritingSlotsThePageReplyDoesNotFillIsRefusedByName'
   - id: CHK-130
     refusals:
@@ -64,8 +64,8 @@ proofs:
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testASignatureVerifiedByTheApplicationIsRefusedByName'
   - id: CHK-132
     refusals:
-      - 'nextjs: packages/targets/codegen-nextjs/src/forms-refused.test.ts#a query API key scheme is refused by name'
-      - 'nextjs: packages/targets/codegen-nextjs/src/forms-refused.test.ts#an HTTP Basic scheme is refused by name'
+      - 'nextjs: crates/generators/tests/node_server_refusals.rs#a_query_api_key_scheme_is_refused_on_every_node_server'
+      - 'nextjs: crates/generators/tests/node_server_refusals.rs#an_http_basic_scheme_is_refused_on_every_node_server'
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testAQueryApiKeySchemeIsRefusedByName'
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testTheAccessFormsOneZeroLeavesOutAreRefusedByName'
   - id: CHK-133
@@ -93,11 +93,11 @@ proofs:
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testAQueryListInBracketsFormIsRefusedByName'
   - id: CHK-163
     refusals:
-      - 'nextjs: packages/targets/codegen-nextjs/src/native-access-refused.test.ts#native access is refused by name'
+      - 'nextjs: crates/generators/tests/node_server_refusals.rs#native_access_hooks_are_refused_by_name_on_every_node_server'
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testNativeAccessIsRefusedByName'
   - id: CHK-187
     refusals:
-      - 'nextjs: packages/targets/codegen-nextjs/src/forms-refused.test.ts#an input field right below the top level is refused by name'
+      - 'nextjs: crates/generators/tests/node_server_refusals.rs#a_field_right_below_the_top_level_is_refused_on_every_node_server'
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testAnInputFieldRightBelowTheTopLevelIsRefusedByName'
   - id: CHK-188
     refusals:

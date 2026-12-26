@@ -154,7 +154,7 @@ impl ExtensionName {
             .find(|known| known.as_str() == name)
     }
 
-    /// The path of the extension's JSON Schema, relative to the package.
+    /// The path of the extension's JSON Schema, relative to the crate.
     #[must_use]
     pub fn schema_path(self) -> String {
         format!("schemas/extensions/{}.schema.json", self.as_str())

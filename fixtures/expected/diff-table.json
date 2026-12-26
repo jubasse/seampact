@@ -624,6 +624,18 @@
       "error": {
         "output": "CS",
         "none": "info"
+      },
+      "identifier": {
+        "output": "CS",
+        "none": "info"
+      },
+      "relationship": {
+        "output": "CS",
+        "none": "info"
+      },
+      "request": {
+        "output": "CS",
+        "none": "info"
       }
     },
     "pagingStyle": {
@@ -1848,7 +1860,26 @@
     "OperationResource": {
       "type": "annotation",
       "idParam": "annotation",
-      "idProperty": "annotation"
+      "idProperty": "annotation",
+      "relationships": "annotation"
+    },
+    "Relationship": {
+      "name": "annotation",
+      "field": "annotation",
+      "many": "annotation",
+      "target": "annotation",
+      "origin": "annotation"
+    },
+    "RelationshipTarget": {
+      "type": "annotation",
+      "idParam": "annotation",
+      "idProperty": "annotation",
+      "item": "annotation",
+      "memberPath": "annotation"
+    },
+    "OperationInclude": {
+      "param": "annotation",
+      "derivedFrom": "annotation"
     },
     "OperationExample": {
       "status": "annotation",
@@ -1897,6 +1928,7 @@
       "maturity": "maturity",
       "internal": "annotation",
       "csrf": "csrf",
+      "include": "annotation",
       "format": "operation.format",
       "tags": "annotation",
       "examples": "annotation",
@@ -1950,7 +1982,27 @@
         "kind": "format",
         "case": "error"
       },
+      "identifier": {
+        "kind": "format",
+        "case": "identifier"
+      },
+      "relationship": {
+        "kind": "format",
+        "case": "relationship"
+      },
+      "request": {
+        "kind": "format",
+        "case": "request"
+      },
       "origin": "annotation"
+    },
+    "FormatRequest": {
+      "include": "format"
+    },
+    "IncludeRole": {
+      "in": "format",
+      "name": "format",
+      "style": "format"
     },
     "PagingRequestRole": {
       "role": "pagingStyle",
@@ -2044,6 +2096,21 @@
     "EachTemplate": {
       "kind": "format",
       "of": "format",
+      "as": "format"
+    },
+    "SlotGroupKey": {
+      "kind": "format",
+      "slot": "format",
+      "path": "format"
+    },
+    "TextGroupKey": {
+      "kind": "format",
+      "parts": "format"
+    },
+    "GroupTemplate": {
+      "kind": "format",
+      "of": "format",
+      "by": "format",
       "as": "format"
     },
     "ContractIR": {

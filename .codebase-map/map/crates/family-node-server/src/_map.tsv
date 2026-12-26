@@ -405,14 +405,10 @@ sym	crates/family-node-server/src/template_writes_slot.rs	template_writes_slot	f
 file	crates/family-node-server/src/test_support.rs	The links and lookups the route table and server module tests share.
 sym	crates/family-node-server/src/test_support.rs	FROM_FILE	constant	pub(crate)		
 sym	crates/family-node-server/src/test_support.rs	operation	function	pub(crate)		
-sym	crates/family-node-server/src/test_support.rs	reference	function	private		
-sym	crates/family-node-server/src/test_support.rs	schema_exports	function	private		
 sym	crates/family-node-server/src/test_support.rs	tasks_ir	function	pub(crate)		
 sym	crates/family-node-server/src/test_support.rs	types_descriptor_json	function	pub(crate)		
 sym	crates/family-node-server/src/test_support.rs	types_link	function	pub(crate)		
 sym	crates/family-node-server/src/test_support.rs	validators_descriptor	function	pub(crate)		
-sym	crates/family-node-server/src/test_support.rs	validators_descriptor_json	function	pub(crate)		
-sym	crates/family-node-server/src/test_support.rs	validators_link	function	pub(crate)		
 file	crates/family-node-server/src/type_imports.rs	The types a handler module imports, by namespace alias.
 sym	crates/family-node-server/src/type_imports.rs	ALIAS_PREFIX	constant	private		
 sym	crates/family-node-server/src/type_imports.rs	TypeImports	struct	pub		The types modules of a module's imports, each under the alias it is first used with.

@@ -124,6 +124,34 @@ fn plans_an_item_with_its_declared_errors_and_header_keys() -> TestResult {
 }
 
 #[test]
+fn error_codes_outside_the_dotted_form_are_planned_as_written() -> TestResult {
+    let ir = ContractIr::from_json_text(&std::fs::read_to_string(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../fixtures/expected/passes/derive-errors/registry/ir/shop.json"
+    ))?)?;
+
+    for (operation_id, code) in [
+        ("ping", "E1042"),
+        ("ping", "TASK_NOT_FOUND"),
+        ("getUser", "404-gone"),
+    ] {
+        let (planned, refusals) = plan_of(&ir, operation_id)?;
+
+        assert_eq!(codes(&refusals), Vec::<&str>::new(), "{operation_id}");
+        assert!(
+            planned
+                .plan
+                .errors
+                .iter()
+                .any(|error| error.code.as_str() == code),
+            "{operation_id} plans no error {code}"
+        );
+    }
+
+    Ok(())
+}
+
+#[test]
 fn lowercases_a_header_key_with_the_full_unicode_mapping() -> TestResult {
     let (planned, _) = edited_plan("tasks", "getTask", |operation| {
         operation["params"]["header"][0]["name"] = json!("X-ΟΔΟΣ");
