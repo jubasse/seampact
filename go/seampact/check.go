@@ -17,8 +17,13 @@ type Check[T any] struct {
 	holds func(value T) bool
 }
 
-// checked records every rule the value breaks, and gives the value back.
+// checked records every rule the value breaks, and gives the value back. Once no more issue is reported, the request is
+// refused whatever the rest holds, so no check runs.
 func checked[T any](at Cursor, value T, checks []Check[T]) T {
+	if at.issues.isFull() {
+		return value
+	}
+
 	for _, check := range checks {
 		if !check.holds(value) {
 			at.Refuse(check.rule)

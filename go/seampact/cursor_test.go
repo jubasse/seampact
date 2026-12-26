@@ -270,3 +270,24 @@ func TestCursor_PrintsNoValue(t *testing.T) {
 		}
 	}
 }
+
+func TestCursor_RunsNoCheckOnceTheIssuesAreFull(t *testing.T) {
+	t.Parallel()
+
+	runs := 0
+	broken := Check[string]{"pattern", func(string) bool {
+		runs++
+
+		return false
+	}}
+
+	var issues Issues
+
+	for range 2 * maxReportedIssues {
+		Cursor{value: textValue("a"), in: InBody, issues: &issues}.Text(broken)
+	}
+
+	if runs != maxReportedIssues {
+		t.Errorf("the check ran %d times, want %d", runs, maxReportedIssues)
+	}
+}

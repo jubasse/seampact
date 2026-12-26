@@ -28,20 +28,27 @@ func distinctMembers() string {
 	return "{" + strings.Join(members, ",") + "}"
 }
 
-// BenchmarkDecode reads the bodies and queries that cost the most for their size, before any authentication. A body of
-// 1.5 ("fractions") is the measure of the others.
-func BenchmarkDecode(b *testing.B) {
-	emptyMember := gzipped(b, "")
-	contract := RequestContract{
-		Template: "/",
-		Query:    []Parameter{{Name: "sort", List: CommaList}},
-		Body:     &BodyContract{Media: "application/json", LimitBytes: costLimitBytes},
+// costlyInput is a request that costs much for its size.
+type costlyInput struct {
+	name, coding, body, query string
+	refusal                   error
+}
+
+func (i costlyInput) request() Request {
+	header := jsonHeader()
+	if i.coding != "" {
+		header.Set("Content-Encoding", i.coding)
 	}
 
-	cases := []struct {
-		name, coding, body, query string
-		refusal                   error
-	}{
+	return Request{EscapedPath: "/", RawQuery: i.query, Header: header, Body: strings.NewReader(i.body)}
+}
+
+func costlyInputs(b *testing.B) []costlyInput {
+	b.Helper()
+
+	emptyMember := gzipped(b, "")
+
+	return []costlyInput{
 		{name: "fractions", body: repeated("1.5")},
 		{name: "large doubles", body: repeated("1e300")},
 		{name: "largest doubles", body: repeated("1.7e308")},
@@ -58,26 +65,59 @@ func BenchmarkDecode(b *testing.B) {
 		{name: "query list", query: "sort=" + strings.Repeat(",", costLimitBytes)},
 		{name: "query escapes", query: "a=" + strings.Repeat("%FF", costLimitBytes/3)},
 	}
+}
 
-	for _, test := range cases {
-		b.Run(test.name, func(b *testing.B) {
+// BenchmarkDecode reads the bodies and queries that cost the most for their size, before any authentication. A body of
+// 1.5 ("fractions") is the measure of the others.
+func BenchmarkDecode(b *testing.B) {
+	contract := RequestContract{
+		Template: "/",
+		Query:    []Parameter{{Name: "sort", List: CommaList}},
+		Body:     &BodyContract{Media: "application/json", LimitBytes: costLimitBytes},
+	}
+
+	for _, input := range costlyInputs(b) {
+		b.Run(input.name, func(b *testing.B) {
 			b.ReportAllocs()
 
 			for b.Loop() {
-				header := jsonHeader()
-				if test.coding != "" {
-					header.Set("Content-Encoding", test.coding)
-				}
-
-				request := Request{EscapedPath: "/", RawQuery: test.query, Header: header, Body: strings.NewReader(test.body)}
-
-				decoded, err := contract.decode(request)
-				if !errors.Is(err, test.refusal) {
-					b.Fatalf("got %v, want %v", err, test.refusal)
+				decoded, err := contract.decode(input.request())
+				if !errors.Is(err, input.refusal) {
+					b.Fatalf("got %v, want %v", err, input.refusal)
 				}
 
 				requestFingerprint("POST", "/", decoded, nil)
 			}
 		})
+	}
+}
+
+// BenchmarkServe serves the same requests whole: read as sent and answered back, then checked by rules they break.
+func BenchmarkServe(b *testing.B) {
+	api, operation := wholeInput("/", &BodyContract{Media: "application/json", LimitBytes: costLimitBytes})
+	repeatedText := []costlyInput{
+		{name: "texts", body: repeated(`"a"`)},
+		{name: "one long text", body: `"` + strings.Repeat("a", costLimitBytes-2) + `"`},
+		{name: "one long name", body: `{"` + strings.Repeat("~", costLimitBytes/2) + `":` + repeated("0")[:costLimitBytes/2-9] + `0]}`},
+	}
+
+	for _, input := range append(costlyInputs(b), repeatedText...) {
+		for mode, read := range map[string]func(at Cursor){"as sent": readAsSent, "checked": readChecked} {
+			b.Run(input.name+"/"+mode, func(b *testing.B) {
+				b.ReportAllocs()
+
+				var outcome Outcome
+
+				for b.Loop() {
+					request := input.request()
+					request.ReportUnexpected = func(err error, _ Failure) { b.Fatalf("reported %v", err) }
+
+					outcome = Serve(b.Context, api, operation, request, wholeInputSteps(read))
+				}
+
+				b.ReportMetric(float64(len(outcome.Response.Body)), "reply-B")
+				b.ReportMetric(float64(outcome.Response.Status), "status")
+			})
+		}
 	}
 }
