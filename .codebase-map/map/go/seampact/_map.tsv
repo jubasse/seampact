@@ -133,6 +133,20 @@ sym	go/seampact/failure_reply.go	API.failure	method	private	2	failure renders an
 sym	go/seampact/failure_reply.go	API.internalError	method	private	2	
 sym	go/seampact/failure_reply.go	Operation.refusalError	method	private	2	
 sym	go/seampact/failure_reply.go	failureReply	struct	private	2	failureReply is the reply of a request that fails.
+file	go/seampact/framework_route.go	
+sym	go/seampact/framework_route.go	API.CheckRoutes	method	export	2	CheckRoutes refuses, in one error, the app's routes that the check reads and the contract's config does not allow.
+sym	go/seampact/framework_route.go	API.allows	method	private	3	
+sym	go/seampact/framework_route.go	API.checks	method	private	2	
+sym	go/seampact/framework_route.go	FrameworkRoute	struct	export	2	FrameworkRoute is a route of the app outside the contract, or an entry of the config's frameworkRoutes that allows some.
+sym	go/seampact/framework_route.go	FrameworkRoute.String	method	export	3	String is the route as Check names it.
+sym	go/seampact/framework_route.go	FrameworkRoute.allows	method	private	5	
+sym	go/seampact/framework_route.go	FrameworkRouteCheck	type	export	2	FrameworkRouteCheck is which of the app's routes Check reads.
+sym	go/seampact/framework_route.go	areInOrder	function	private	3	areInOrder takes each text at its first place, which leaves the most room for the next.
+sym	go/seampact/framework_route.go	isSameLiteral	function	private	3	isSameLiteral reads both percent-decoded and without case, since frameworks differ on these: a doubt is checked.
+sym	go/seampact/framework_route.go	overlaps	function	private	3	overlaps tells whether a route can serve a path at or under a base path.
+sym	go/seampact/framework_route.go	pathSegments	function	private	4	
+sym	go/seampact/framework_route.go	segmentMatches	function	private	3	segmentMatches never takes a segment that stands for the rest of the path: only ** does.
+sym	go/seampact/framework_route.go	segmentsMatch	function	private	3	segmentsMatch takes one step per pattern segment and never goes back, however many ** it has: ends[index] says that the pattern so far ca...
 file	go/seampact/header.go	
 sym	go/seampact/header.go	decodeHeaders	function	private	2	decodeHeaders gives the declared headers by their lower-case name.
 sym	go/seampact/header.go	headerText	function	private	3	headerText joins the values of a header.
