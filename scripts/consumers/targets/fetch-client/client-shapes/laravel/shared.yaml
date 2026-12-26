@@ -1,0 +1,8 @@
+packs: ['@seampact/pack-laravel']
+# The pack's 422 params are a map, which the TypeScript types do not write: invalid input answers this code instead.
+conventions:
+  errors:
+    derived:
+      schemaInvalid:
+        code: api.schema_invalid
+        params: { issues: { $each: $issues, $as: { in: $item.in, pointer: $item.pointer, rule: $item.rule } } }

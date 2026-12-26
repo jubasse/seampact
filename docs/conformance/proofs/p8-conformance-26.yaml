@@ -19,10 +19,10 @@ proofs:
   - id: CHK-128
     fixtures: [fixtures/reference/tasks-paging/api.yaml, fixtures/reference/tasks-split-sort/api.yaml]
     tests:
-      - 'fetch: packages/targets/codegen-fetch/src/reference-client.test.ts#a Stripe list sends the cursor it pages after and reads its more flag'
-      - 'axios: packages/targets/codegen-axios/src/reference-client-over-axios.test.ts#a Stripe list sends the cursor it pages after and reads its more flag'
-      - 'fetch: packages/targets/codegen-fetch/src/reference-client.test.ts#GitHub pages send one sort key and its direction, and read the page links'
-      - 'axios: packages/targets/codegen-axios/src/reference-client-over-axios.test.ts#GitHub pages send one sort key and its direction, and read the page links from the Link header'
+      - 'fetch: scripts/consumers/targets/fetch-client/test/client-shapes.test.mts#a Stripe list sends the cursor it pages after and reads its more flag'
+      - 'axios: scripts/consumers/targets/fetch-client/test/client-shapes.test.mts#a Stripe list sends the cursor it pages after and reads its more flag'
+      - 'fetch: scripts/consumers/targets/fetch-client/test/client-shapes.test.mts#GitHub pages send one sort key and its direction, and read the page links'
+      - 'axios: scripts/consumers/targets/fetch-client/test/client-shapes.test.mts#GitHub pages send one sort key and its direction, and read the page links'
     refusals:
       - 'nestjs: fixtures/expected/cli/family-nestjs-tasks-split-sort/cli/01-transcript.json#paging.sort.style.unsupported'
       - 'fastify: fixtures/expected/cli/family-fastify-tasks-split-sort/cli/01-transcript.json#paging.sort.style.unsupported'

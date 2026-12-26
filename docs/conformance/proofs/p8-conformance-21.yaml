@@ -4,19 +4,19 @@ proofs:
   - id: CHK-028
     fixtures: [fixtures/golden/pack-laravel]
     tests:
-      - 'fetch: packages/targets/codegen-fetch/src/reference-client.test.ts#the generated client reads every page shape of its paging style pack-laravel: data-wrapped items and a length-aware page'
-      - 'axios: packages/targets/codegen-axios/src/reference-client-over-axios.test.ts#pack-laravel: data-wrapped items and a length-aware page'
-      - 'fetch: packages/targets/codegen-fetch/src/reference-client.test.ts#the generated client reads every page shape of its paging style pack-laravel: data-wrapped list and table payloads'
+      - 'fetch: scripts/consumers/targets/fetch-client/test/client-shapes.test.mts#pack-laravel: data-wrapped items and a length-aware page'
+      - 'axios: scripts/consumers/targets/fetch-client/test/client-shapes.test.mts#pack-laravel: data-wrapped items and a length-aware page'
+      - 'fetch: scripts/consumers/targets/fetch-client/test/client-shapes.test.mts#pack-laravel: data-wrapped list and table payloads'
   - id: CHK-031
     fixtures: [fixtures/golden/pack-laravel]
     tests:
-      - "fetch: packages/targets/codegen-fetch/src/reference-client.test.ts#the generated client reads every page shape of its paging style pack-laravel: a page-number request writes the style's page and limit names"
-      - "axios: packages/targets/codegen-axios/src/reference-client-over-axios.test.ts#pack-laravel: a page-number request writes the style's page and limit names"
+      - "fetch: scripts/consumers/targets/fetch-client/test/client-shapes.test.mts#pack-laravel: a page-number request writes the style's page and limit names"
+      - "axios: scripts/consumers/targets/fetch-client/test/client-shapes.test.mts#pack-laravel: a page-number request writes the style's page and limit names"
   - id: CHK-107
     fixtures: [fixtures/golden/pack-laravel]
     tests:
-      - 'fetch: packages/targets/codegen-fetch/src/reference-client.test.ts#the generated client reads every page shape of its paging style pack-laravel: data-wrapped items and a length-aware page'
-      - 'axios: packages/targets/codegen-axios/src/reference-client-over-axios.test.ts#pack-laravel: data-wrapped items and a length-aware page'
+      - 'fetch: scripts/consumers/targets/fetch-client/test/client-shapes.test.mts#pack-laravel: data-wrapped items and a length-aware page'
+      - 'axios: scripts/consumers/targets/fetch-client/test/client-shapes.test.mts#pack-laravel: data-wrapped items and a length-aware page'
     refusals:
       - 'nestjs: crates/plan/src/paging/paging_entry.rs#the_refusals_come_in_the_typescript_walk_order'
       - 'fastify: crates/plan/src/paging/paging_entry.rs#the_refusals_come_in_the_typescript_walk_order'

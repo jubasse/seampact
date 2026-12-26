@@ -1,0 +1,5 @@
+# The api in Laravel's wire format: a pack applies to a whole workspace.
+workspace:
+  apis:
+    laravelTasks: ./api.yaml
+  shared: ./shared.yaml
