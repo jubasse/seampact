@@ -92,6 +92,11 @@ sym	go/seampact/digest.go	requestFingerprint	function	private	2	requestFingerpri
 sym	go/seampact/digest.go	strongETag	function	private	2	strongETag is the strong ETag of a reply's body, quotes included.
 sym	go/seampact/digest.go	throttleKey	function	private	2	throttleKey is the key, of fixed size, of a throttle bucket, from the values the contract keys it on.
 file	go/seampact/doc.go	Package seampact is the framework-free runtime of the seampact Go server targets.
+file	go/seampact/engines.go	
+sym	go/seampact/engines.go	Engine.Add	method	export	2	Add records an api on the engine its Check has passed on, once.
+sym	go/seampact/engines.go	Engine.On	method	export	2	On gives the apis checked on an engine so far.
+sym	go/seampact/engines.go	Engine.forget	method	private	2	
+sym	go/seampact/engines.go	Engines	type	export	2	Engines lists the apis checked on each engine of a framework, and keeps no engine alive.
 file	go/seampact/error_contract.go	
 sym	go/seampact/error_contract.go	DelayHeader	struct	export	2	DelayHeader is a header that repeats a delay an error carries, such as Retry-After.
 sym	go/seampact/error_contract.go	DelayUnit	type	export	2	DelayUnit is the unit a header writes a delay in.
@@ -185,6 +190,16 @@ sym	go/seampact/json_value.go	member	struct	private	3	member is one member of an
 sym	go/seampact/json_value.go	readContainer	function	private	2	
 sym	go/seampact/json_value.go	readValue	function	private	2	
 sym	go/seampact/json_value.go	textValue	function	private	2	textValue is a string.
+file	go/seampact/mounted.go	
+sym	go/seampact/mounted.go	API.Matches	method	export	2	Matches tells whether a path as received is one of the api's, whatever the method.
+sym	go/seampact/mounted.go	API.MountedUnder	method	export	2	MountedUnder tells whether the prefix of a group starts every base path, cut at a segment.
+sym	go/seampact/mounted.go	API.operationsAt	method	private	3	
+sym	go/seampact/mounted.go	API.owns	method	private	3	
+sym	go/seampact/mounted.go	Mounted	struct	export	2	Mounted is the apis checked on one engine.
+sym	go/seampact/mounted.go	Mounted.Answers	method	export	2	Answers tells whether an api answers for a path nothing serves: the path is under its base paths, and under those of no other api of the ...
+sym	go/seampact/mounted.go	Mounted.MethodsAt	method	export	2	MethodsAt gives, sorted, the methods the apis serve on a path as received, none when no template matches it.
+sym	go/seampact/mounted.go	Operation.servedMethods	method	private	3	servedMethods counts the HEAD an adapter registers beside each GET.
+sym	go/seampact/mounted.go	isUnder	function	private	4	isUnder tells whether a path is a prefix or goes on after it, cut at a segment.
 file	go/seampact/operation.go	
 sym	go/seampact/operation.go	API	struct	export	2	API is what the contract says of an api.
 sym	go/seampact/operation.go	Operation	struct	export	3	Operation is what the contract says of an operation.
