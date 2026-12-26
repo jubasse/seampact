@@ -92,12 +92,33 @@ func MultipleOf[T int64 | float64](divisor string) Check[T] {
 		panic(fmt.Sprintf("seampact: MultipleOf(%q) needs a positive decimal", divisor))
 	}
 
-	return Check[T]{"multipleOf", func(number T) bool {
-		// %v writes a double as the shortest decimal that reads back to it.
-		exact, isNumber := new(big.Rat).SetString(fmt.Sprintf("%v", number))
+	shortDivisor, isShort := decimalOf(exactDivisor)
 
-		return isNumber && exact.Quo(exact, exactDivisor).IsInt()
+	return Check[T]{"multipleOf", func(number T) bool {
+		if short, fits := shortDecimal(number); isShort && fits {
+			if isMultiple, known := short.isMultipleOf(shortDivisor); known {
+				return isMultiple
+			}
+		}
+
+		return isExactMultiple(number, exactDivisor)
 	}}
+}
+
+func shortDecimal[T int64 | float64](number T) (decimal, bool) {
+	if double, isDouble := any(number).(float64); isDouble {
+		return shortestDecimal(double)
+	}
+
+	return decimal{coefficient: int64(number)}, true
+}
+
+// isExactMultiple holds for numbers of any size, and costs far more than an integer remainder.
+func isExactMultiple[T int64 | float64](number T, divisor *big.Rat) bool {
+	// %v writes a double as the shortest decimal that reads back to it.
+	exact, isNumber := new(big.Rat).SetString(fmt.Sprintf("%v", number))
+
+	return isNumber && exact.Quo(exact, divisor).IsInt()
 }
 
 // MinItems is the least length of a list.
