@@ -680,6 +680,44 @@ fn an_executor_that_drops_a_claim_gives_the_api_s_500() {
 }
 
 #[test]
+fn a_key_header_the_request_does_not_declare_as_a_text_is_the_api_s_500() {
+    static AS_NUMBER: [ParameterRule; 1] = [ParameterRule::new(
+        "idempotency-key",
+        WireDecoding::One(ScalarDecoding::Number),
+    )];
+    static AS_LIST: [ParameterRule; 1] = [ParameterRule::new(
+        "idempotency-key",
+        WireDecoding::CommaList(ScalarDecoding::Text),
+    )];
+    let path = PathTemplate::new(&[PathSegment::Literal("v1"), PathSegment::Literal("tasks")]);
+
+    for header_rules in [&[] as &'static [ParameterRule], &AS_NUMBER, &AS_LIST] {
+        for sent in [None, Some(("idempotency-key", "12"))] {
+            let app = App::default();
+            let request = RequestContract::new(path)
+                .with_headers(header_rules)
+                .open(PATH, "", &Headers::from_iter(sent))
+                .unwrap()
+                .decode_body(b"")
+                .unwrap();
+            let claimed = app.claimed(&request);
+            let Some(Err(failure)) = claimed else {
+                panic!("a failure, not {claimed:?} for {header_rules:?} and {sent:?}");
+            };
+            let answer = CREATE_TASK.failure_reply(failure);
+
+            assert_eq!(answer.reply.status(), 500);
+            assert!(
+                answer
+                    .unexpected
+                    .is_some_and(|cause| cause.to_string().contains("'Idempotency-Key'"))
+            );
+            assert_eq!(app.store.calls(), NO_CALL);
+        }
+    }
+}
+
+#[test]
 fn a_store_that_fails_to_claim_is_the_api_s_500_and_keeps_no_claim() {
     let app = App::default();
     app.store.fail(Call::Begin);

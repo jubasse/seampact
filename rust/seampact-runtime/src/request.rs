@@ -7,7 +7,7 @@ use serde_json::{Map, Value};
 
 use crate::headers::Headers;
 use crate::issue::Issue;
-use crate::parameter::ParameterRule;
+use crate::parameter::{ParameterRule, ScalarDecoding, WireDecoding};
 use crate::path_template::PathTemplate;
 use crate::query;
 use crate::request_body::{BodyContract, DecodedBody, PendingBody};
@@ -87,6 +87,7 @@ impl RequestContract {
             path,
             query: query::decode(self.query, raw_query),
             headers: decode_headers(self.headers, headers),
+            header_rules: self.headers,
             body,
         })
     }
@@ -110,6 +111,7 @@ pub struct RequestHead {
     path: Map<String, Value>,
     query: Map<String, Value>,
     headers: Map<String, Value>,
+    header_rules: &'static [ParameterRule],
     body: Option<PendingBody>,
 }
 
@@ -138,6 +140,7 @@ impl RequestHead {
             path: self.path,
             query: self.query,
             headers: self.headers,
+            header_rules: self.header_rules,
             body,
         })
     }
@@ -158,6 +161,7 @@ pub struct DecodedRequest {
     path: Map<String, Value>,
     query: Map<String, Value>,
     headers: Map<String, Value>,
+    header_rules: &'static [ParameterRule],
     body: Option<DecodedBody>,
 }
 
@@ -178,6 +182,14 @@ impl DecodedRequest {
     #[must_use]
     pub fn headers(&self) -> &Map<String, Value> {
         &self.headers
+    }
+
+    /// Whether the contract declares that header as one text, sent or not.
+    pub(crate) fn declares_text_header(&self, name: &str) -> bool {
+        self.header_rules.iter().any(|rule| {
+            rule.name.eq_ignore_ascii_case(name)
+                && rule.decoding == WireDecoding::One(ScalarDecoding::Text)
+        })
     }
 
     /// The body; none when none was sent, which differs from a `null` one.

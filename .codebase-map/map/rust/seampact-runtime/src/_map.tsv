@@ -94,7 +94,7 @@ sym	rust/seampact-runtime/src/idempotency.rs	Claimed.fmt	method	public	5
 sym	rust/seampact-runtime/src/idempotency.rs	IdempotencyContract	struct	pub		What the contract says of an operation whose retries are safe.
 sym	rust/seampact-runtime/src/idempotency.rs	IdempotencyContract.begin	method	private	2	
 sym	rust/seampact-runtime/src/idempotency.rs	IdempotencyContract.claim	method	pub	4	Claims the key of a request that passed its validation, before the app's input rules and the handler.
-sym	rust/seampact-runtime/src/idempotency.rs	IdempotencyContract.client_key	method	private	3	
+sym	rust/seampact-runtime/src/idempotency.rs	IdempotencyContract.client_key	method	private	3	The key the client sent, if any.
 sym	rust/seampact-runtime/src/idempotency.rs	IdempotencyContract.new	method	pub	2	An operation by its method and its declared path, with the `{name}` parameters.
 sym	rust/seampact-runtime/src/idempotency.rs	IdempotencyContract.new_claim	method	private	2	
 sym	rust/seampact-runtime/src/idempotency.rs	IdempotencyContract.replay	method	private	3	Only a success says it is a replay, as on every seampact server.
@@ -268,8 +268,9 @@ sym	rust/seampact-runtime/src/reply.rs	SERVER_ERROR_STATUS	constant	pub(crate)
 file	rust/seampact-runtime/src/request.rs	Step 1 of the check order: the raw request read as the contract writes it.
 sym	rust/seampact-runtime/src/request.rs	DecodedRequest	struct	pub	3	A request as the contract's types write it, not validated yet.
 sym	rust/seampact-runtime/src/request.rs	DecodedRequest.body	method	pub	24	The body; none when none was sent, which differs from a `null` one.
+sym	rust/seampact-runtime/src/request.rs	DecodedRequest.declares_text_header	method	pub(crate)		Whether the contract declares that header as one text, sent or not.
 sym	rust/seampact-runtime/src/request.rs	DecodedRequest.fmt	method	public	5	
-sym	rust/seampact-runtime/src/request.rs	DecodedRequest.headers	method	pub	16	The declared headers by lower-case name.
+sym	rust/seampact-runtime/src/request.rs	DecodedRequest.headers	method	pub	17	The declared headers by lower-case name.
 sym	rust/seampact-runtime/src/request.rs	DecodedRequest.path	method	pub	15	The path parameters by name.
 sym	rust/seampact-runtime/src/request.rs	DecodedRequest.query	method	pub	13	The query parameters by name, undeclared ones included.
 sym	rust/seampact-runtime/src/request.rs	DecodedRequest.raw_body	method	pub		The bytes a signature covers, when the contract keeps them and a body was sent.

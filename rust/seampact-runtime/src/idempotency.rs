@@ -124,7 +124,8 @@ impl IdempotencyContract {
     /// # Errors
     ///
     /// [`RefusalRole::IdempotencyInProgress`] and [`RefusalRole::IdempotencyKeyReused`], as the store answers, or the
-    /// unexpected failure of the store, once the claim it may have recorded is released.
+    /// unexpected failure of the store, once the claim it may have recorded is released. A request contract that does
+    /// not declare the key header as a text is an unexpected failure too, whatever the client sent.
     pub async fn claim<Store: IdempotencyStore>(
         &self,
         request: &DecodedRequest,
@@ -132,7 +133,7 @@ impl IdempotencyContract {
         store: Arc<Store>,
         spawner: TaskSpawner,
     ) -> Result<Claimed<Store>, Failure> {
-        let Some(client_key) = self.client_key(request) else {
+        let Some(client_key) = self.client_key(request)? else {
             return Ok(Claimed::Started(IdempotencyGuard::new(
                 store, spawner, None,
             )));
@@ -183,13 +184,27 @@ impl IdempotencyContract {
         }
     }
 
-    fn client_key<'request>(&self, request: &'request DecodedRequest) -> Option<&'request str> {
-        let (_, key) = request
+    /// The key the client sent, if any.
+    fn client_key<'request>(
+        &self,
+        request: &'request DecodedRequest,
+    ) -> Result<Option<&'request str>, Failure> {
+        // Taken for a request without a key, it would run every retry again.
+        if !request.declares_text_header(self.key_header) {
+            return Err(Failure::unexpected(format!(
+                "the request contract of the operation '{}' does not declare its idempotency key header '{}' as a \
+                 text. Run `seampact generate` again.",
+                self.operation.id, self.key_header
+            )));
+        }
+
+        let key = request
             .headers()
             .iter()
-            .find(|(name, _)| name.eq_ignore_ascii_case(self.key_header))?;
+            .find(|(name, _)| name.eq_ignore_ascii_case(self.key_header))
+            .and_then(|(_, key)| key.as_str());
 
-        key.as_str()
+        Ok(key)
     }
 
     fn new_claim(
