@@ -2,8 +2,10 @@
 
 use seampact_ir::{ContractIr, Operation};
 use seampact_target::{Link, ValidatorsDescriptor};
-use seampact_target_testing::{TestResult, reference_ir_with};
+use seampact_target_testing::{TestResult, module_reference, reference_ir_with, schema_exports};
 use serde_json::{Value, json};
+
+pub(crate) use seampact_target_testing::{validators_descriptor_json, validators_link};
 
 pub(crate) const FROM_FILE: &str = "boundary/routes.ts";
 
@@ -17,57 +19,6 @@ pub(crate) fn operation<'ir>(ir: &'ir ContractIr, id: &str) -> TestResult<(usize
         .enumerate()
         .find(|(_, operation)| operation.id.as_str() == id)
         .ok_or_else(|| format!("no operation {id}").into())
-}
-
-fn reference(module: &str, export: &str) -> Value {
-    json!({ "module": module, "export": export })
-}
-
-fn schema_exports(ir: &ContractIr) -> Value {
-    let schemas: serde_json::Map<String, Value> = ir
-        .schemas
-        .iter()
-        .map(|(id, _)| {
-            (
-                id.as_str().to_owned(),
-                json!({
-                    "input": reference("schemas", &format!("{}Input", id.as_str())),
-                    "output": reference("schemas", &format!("{}Output", id.as_str())),
-                }),
-            )
-        })
-        .collect();
-
-    Value::Object(schemas)
-}
-
-pub(crate) fn validators_descriptor_json(ir: &ContractIr, style: &str) -> Value {
-    let operations: serde_json::Map<String, Value> = ir
-        .operations
-        .iter()
-        .map(|operation| {
-            let id = operation.id.as_str();
-
-            (
-                id.to_owned(),
-                json!({ "input": reference("operations", &format!("{id}Input")) }),
-            )
-        })
-        .collect();
-
-    json!({
-        "kind": "validators",
-        "style": style,
-        "schemas": schema_exports(ir),
-        "operations": operations,
-    })
-}
-
-pub(crate) fn validators_link(ir: &ContractIr, style: &str) -> TestResult<Link> {
-    Ok(serde_json::from_value(json!({
-        "descriptor": validators_descriptor_json(ir, style),
-        "location": { "kind": "relative", "path": "validators" },
-    }))?)
 }
 
 pub(crate) fn validators_descriptor(
@@ -91,9 +42,9 @@ pub(crate) fn types_descriptor_json(ir: &ContractIr) -> Value {
             (
                 id.to_owned(),
                 json!({
-                    "input": reference("requests", &format!("{id}Input")),
-                    "output": reference("answers", &format!("{id}Output")),
-                    "errors": reference("errors", &format!("{id}Errors")),
+                    "input": module_reference("requests", &format!("{id}Input")),
+                    "output": module_reference("answers", &format!("{id}Output")),
+                    "errors": module_reference("errors", &format!("{id}Errors")),
                 }),
             )
         })

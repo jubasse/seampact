@@ -27,11 +27,11 @@ proofs:
       - 'axios: packages/targets/codegen-axios/src/reference-client-over-axios.test.ts#the pack-hal client is refused by name'
   - id: CHK-129
     refusals:
-      - "nestjs: packages/targets/codegen-nestjs/src/reference-boundary.test.ts#the HAL pack's pages is refused by name"
-      - "fastify: packages/targets/codegen-fastify/src/reference-boundary.test.ts#the HAL pack's pages is refused by name"
-      - "express: packages/targets/codegen-express/src/reference-boundary.test.ts#the HAL pack's pages is refused by name"
-      - "adonis: packages/targets/codegen-adonis/src/reference-boundary.test.ts#the HAL pack's pages is refused by name"
-      - "hono: packages/targets/codegen-hono/src/reference-boundary.test.ts#the HAL pack's pages is refused by name"
+      - 'nestjs: crates/generators/tests/node_server_refusals.rs#a_page_body_the_boundary_does_not_render_is_refused_on_every_node_server'
+      - 'fastify: crates/generators/tests/node_server_refusals.rs#a_page_body_the_boundary_does_not_render_is_refused_on_every_node_server'
+      - 'express: crates/generators/tests/node_server_refusals.rs#a_page_body_the_boundary_does_not_render_is_refused_on_every_node_server'
+      - 'adonis: crates/generators/tests/node_server_refusals.rs#a_page_body_the_boundary_does_not_render_is_refused_on_every_node_server'
+      - 'hono: crates/generators/tests/node_server_refusals.rs#a_page_body_the_boundary_does_not_render_is_refused_on_every_node_server'
       - 'spring-boot: jvm/seampact-spring-boot/src/test/kotlin/io/github/jubasse/seampact/springboot/SpringBootGoldenTest.kt#refusesThePackPagesWhoseResourceSlotsItDoesNotRender'
       - 'laravel: php/codegen/tests/KeptFormsTest.php#testAPageBodyWritingSlotsThePageReplyDoesNotFillIsRefusedByName'
       - 'symfony: php/codegen/tests/KeptFormsTest.php#testAPageBodyWritingSlotsThePageReplyDoesNotFillIsRefusedByName'
