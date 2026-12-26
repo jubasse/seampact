@@ -258,6 +258,7 @@ type Hooks interface {
 ```
 
 - Hooks receive the framework's context, since app middleware leaves its session or token there.
+- The request of an identity, such as `AuthenticateUserRequest`, holds `Credentials`, read by scheme with the value of the CSRF header, and `RawBody`, the decompressed bytes a signature covers, for an operation that keeps them.
 - A right's method is `DecideRight<Name>` and a rule's `DecideRule<Name>`, so a right and a rule of one name do not clash.
 - A missing hook does not compile, and two deciders cannot claim one name. A generic decider is an app function the methods call, so ADR 0012's overrides need no mechanism here.
 - A denial is a declared error of the requirement. The zero `Decision` is `Undecided`, a nil principal or scope is no answer, and each without an error is a 500, as is any other error: nothing falls back to allow. A value and an error together, such as `Allow` with a denial, is a 500 too ([Failures inside hooks](0012-access-hooks/14-failures-inside-hooks.md)).
@@ -378,7 +379,7 @@ type InputRules struct {
 |---|---|
 | `New` | another runtime version (ADR 0025 "Version guards"), checked first on the core and the adapter; nil handlers or hooks; a missing idempotency store |
 | `Register` | a group whose prefix does not start `mount`; a second call; a route the framework refuses |
-| `Check`, both | an app route under a base path that `frameworkRoutes` does not list; another seampact api's route is none |
+| `Check`, both | an app route under a base path that `frameworkRoutes` does not list; another seampact api's route is none. `artefacts.bootCheck.frameworkRoutes` as `strict` reads every app route, and off reads none |
 | `Check`, both | a contract route that is not on this engine, naming `Register`: it ran on another engine, or its error was ignored |
 | `Check`, echo | a contract route the app replaced: its `RouteInfo.Name` is no longer `seampact.<api>.<operationId>` |
 | `Check`, gin | `RedirectTrailingSlash` or `RedirectFixedPath` true, with the line to write, such as `e.RedirectTrailingSlash = false` |
