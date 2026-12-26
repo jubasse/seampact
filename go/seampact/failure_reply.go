@@ -33,10 +33,14 @@ func (a *API) failure(operation *Operation, err error) failureReply {
 
 	contract, data, unexpected := a.declaredError(operation, err)
 	if unexpected != nil {
-		return failureReply{reply: operation.ErrorFormat.reply(a.InternalError, errorData{}), unexpected: unexpected}
+		return failureReply{reply: a.internalError(operation), unexpected: unexpected}
 	}
 
 	return failureReply{reply: operation.ErrorFormat.reply(contract, data)}
+}
+
+func (a *API) internalError(operation *Operation) StoredResponse {
+	return operation.ErrorFormat.reply(a.InternalError, errorData{})
 }
 
 // declaredError is the operation's code for an error. Its own error is the cause of a 500.
