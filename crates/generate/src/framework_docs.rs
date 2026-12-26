@@ -46,3 +46,37 @@ pub fn framework_docs_problems(
         entry_where(&entry.id, None),
     )]
 }
+
+#[cfg(test)]
+mod tests {
+    use seampact_gen_nestjs::NESTJS;
+    use seampact_json::JsonValue;
+    use serde_json::json;
+
+    use super::*;
+
+    #[test]
+    fn framework_docs_off_on_nestjs_is_refused_with_the_fix_that_removes_the_swagger_setup_call() {
+        let written =
+            json!({ "id": "server", "use": "nestjs", "api": "tasks", "frameworkDocs": "off" });
+        let entry = JsonValue::try_from(written)
+            .map(|json| TargetEntrySettings::from_json(&json))
+            .expect("a JSON value")
+            .expect("a target entry");
+
+        let problems: Vec<(String, String, Option<String>)> =
+            framework_docs_problems(&entry, &NESTJS)
+                .into_iter()
+                .map(|problem| (problem.code, problem.fix, problem.location))
+                .collect();
+
+        assert_eq!(
+            problems,
+            [(
+                "config.frameworkDocs.unsupported".to_owned(),
+                "remove the `SwaggerModule.setup` call".to_owned(),
+                Some("entry 'server'".to_owned()),
+            )]
+        );
+    }
+}

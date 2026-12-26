@@ -2478,6 +2478,7 @@ dependencies = [
  "seampact-compiler",
  "seampact-diagnostics",
  "seampact-finalize",
+ "seampact-gen-nestjs",
  "seampact-gen-probe",
  "seampact-ir",
  "seampact-js",
