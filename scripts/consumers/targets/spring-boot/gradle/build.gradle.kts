@@ -43,3 +43,19 @@ tasks.test {
 tasks.bootJar {
     archiveFileName = "consumer.jar"
 }
+
+// The springdoc annotations a `nativeDocs` tree imports, on the swagger-core line springdoc 3.2 uses (ADR 0022).
+val springdocAnnotations: Configuration by configurations.creating
+
+dependencies { springdocAnnotations("io.swagger.core.v3:swagger-annotations-jakarta:2.2.55") }
+
+// The javac check of static-checks.sh: the generated sources alone, the app's and those of golden-options.yaml, with
+// every lint on and no warning allowed. It reads the files as they are on disk and generates nothing.
+tasks.register<JavaCompile>("lintGeneratedSources") {
+    source(layout.buildDirectory.dir("generated/sources/seampact/main"), layout.buildDirectory.dir("static-checks/generated"))
+    include("**/*.java")
+    classpath = sourceSets.main.get().compileClasspath + springdocAnnotations
+    destinationDirectory = layout.buildDirectory.dir("static-checks/classes")
+    options.compilerArgs.addAll(listOf("-Xlint:all", "-Werror"))
+    options.isIncremental = false
+}
