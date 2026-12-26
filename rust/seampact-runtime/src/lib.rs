@@ -67,3 +67,6 @@ pub use template::{
 #[cfg(feature = "validator")]
 pub use validator_errors::violations_from;
 pub use violation::Violation;
+
+/// This crate's version. The boot check compares it with the version of the generator that wrote the app's code.
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");

@@ -196,6 +196,7 @@ sym	rust/seampact-runtime/src/json_number.rs	integer_digits	function	private	2	E
 sym	rust/seampact-runtime/src/json_number.rs	is_json_number	function	private	2	
 sym	rust/seampact-runtime/src/json_number.rs	parse	function	pub(crate)		The value of a JSON number text; none when the text is not one, or is past every double.
 file	rust/seampact-runtime/src/lib.rs	The framework-neutral steps the seampact Rust server targets run around an app's handlers.
+sym	rust/seampact-runtime/src/lib.rs	VERSION	constant	pub		This crate's version.
 sym	rust/seampact-runtime/src/lib.rs	canonical_json	module	private		
 sym	rust/seampact-runtime/src/lib.rs	content_coding	module	private		
 sym	rust/seampact-runtime/src/lib.rs	digest	module	private		
