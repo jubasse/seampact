@@ -70,7 +70,7 @@ func (x *Exchange) Claim(store IdempotencyStore, caller Caller) (StoredResponse,
 		return StoredResponse{}, false, err
 	}
 
-	// Before the call: a store that fails may have recorded the claim.
+	// Before the call: a store that fails may have recorded the claim, and Serve releases it after any 500.
 	x.claim = &runningClaim{store: store, id: claim.ID, context: context.WithoutCancel(x.Context())}
 
 	var begin IdempotencyBegin
@@ -82,8 +82,6 @@ func (x *Exchange) Claim(store IdempotencyStore, caller Caller) (StoredResponse,
 		return beginErr
 	})
 	if err != nil {
-		x.releaseClaim()
-
 		return StoredResponse{}, false, err
 	}
 
@@ -107,8 +105,6 @@ func (x *Exchange) answerBegin(contract *IdempotencyContract, begin IdempotencyB
 
 		return contract.replay(begin.Reply)
 	default:
-		x.releaseClaim()
-
 		return StoredResponse{}, false, &appCallError{idempotencyStoreName, fmt.Errorf("its Begin returned the unknown state %d", begin.State)}
 	}
 }

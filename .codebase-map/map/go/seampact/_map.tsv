@@ -181,7 +181,7 @@ sym	go/seampact/idempotency.go	Exchange.Claim	method	export	2	Claim takes the cl
 sym	go/seampact/idempotency.go	Exchange.answerBegin	method	private	2	
 sym	go/seampact/idempotency.go	Exchange.clientKey	method	private	4	clientKey fails for a contract that does not declare the header as one text: taken for a request without a key, every retry would run again.
 sym	go/seampact/idempotency.go	Exchange.newClaim	method	private	2	
-sym	go/seampact/idempotency.go	Exchange.releaseClaim	method	private	5	releaseClaim frees the key, so that a retry runs.
+sym	go/seampact/idempotency.go	Exchange.releaseClaim	method	private	3	releaseClaim frees the key, so that a retry runs.
 sym	go/seampact/idempotency.go	Exchange.reportStoreFailure	method	private	3	
 sym	go/seampact/idempotency.go	Exchange.settleClaim	method	private	2	settleClaim ends the claim with the reply that goes out, before it does.
 sym	go/seampact/idempotency.go	IdempotencyContract	struct	export	2	IdempotencyContract is what the contract says of an operation whose retries are safe.

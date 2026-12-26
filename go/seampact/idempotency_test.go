@@ -379,12 +379,20 @@ func (s *fixedStore) Begin(context.Context, IdempotencyClaim) (IdempotencyBegin,
 }
 
 func TestClaim_RefusesAStoresBadAnswer(t *testing.T) {
-	for _, begin := range []IdempotencyBegin{
-		{}, {State: 9}, {State: IdempotencyReplay}, {State: IdempotencyReplay, Reply: StoredResponse{Status: 500}},
+	for _, test := range []struct {
+		begin IdempotencyBegin
+		calls []string
+	}{
+		{IdempotencyBegin{}, []string{"abandon"}},
+		{IdempotencyBegin{State: 9}, []string{"abandon"}},
+		{IdempotencyBegin{State: IdempotencyReplay}, nil},
+		{IdempotencyBegin{State: IdempotencyReplay, Reply: StoredResponse{Status: 500}}, nil},
 	} {
+		store := &fixedStore{begin: test.begin}
 		served := newIdempotentBoundary(t, `{"note":"hi"}`)
 
-		served.assertInternalError(t, served.serve(claimed(&fixedStore{begin: begin}, unreachedStep(t))), 1)
+		served.assertInternalError(t, served.serve(claimed(store, unreachedStep(t))), 1)
+		assertCalls(t, &store.memoryStore, test.calls...)
 	}
 
 	bare := &fixedStore{begin: IdempotencyBegin{State: IdempotencyReplay, Reply: StoredResponse{Status: 204}}}
