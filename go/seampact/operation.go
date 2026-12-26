@@ -11,9 +11,11 @@ type API struct {
 	ID string
 	// BasePaths are the prefixes of its paths, as /v1.
 	BasePaths []string
-	// FrameworkRoutes are the app routes the contract allows under the base paths.
-	FrameworkRoutes []string
-	ErrorFormat     *ErrorFormat
+	// FrameworkRoutes are the entries that allow app routes outside the contract.
+	FrameworkRoutes []FrameworkRoute
+	// FrameworkRouteCheck is which app routes have to be allowed.
+	FrameworkRouteCheck FrameworkRouteCheck
+	ErrorFormat         *ErrorFormat
 	// InternalError is the code of an unexpected error.
 	InternalError *ErrorContract
 	// NotFound is the code of a path no operation has, nil when the contract declares none.
