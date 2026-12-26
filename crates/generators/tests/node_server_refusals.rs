@@ -211,6 +211,53 @@ fn a_page_body_the_boundary_does_not_render_is_refused_on_every_node_server() ->
 }
 
 #[test]
+fn the_api_platform_packs_page_slots_are_refused_on_every_node_server() -> TestResult {
+    let ir = golden_ir("pack-api-platform", "tasks")?;
+
+    assert_every_node_server_answers(
+        &ir,
+        &ARTEFACTS,
+        &[
+            answer(
+                "format.template.unsupported",
+                "",
+                "/formats/jsonld/error/body/members/1",
+            ),
+            answer(
+                "format.template.unsupported",
+                "",
+                "/formats/jsonld/error/body/members/3",
+            ),
+            answer(
+                "format.success.envelope.unsupported",
+                "",
+                "/formats/jsonld/success/item/body",
+            ),
+            answer(
+                "paging.response.items.unsupported",
+                "",
+                "/pagings/hydra/response/body",
+            ),
+            answer(
+                "paging.sort.style.unsupported",
+                "",
+                "/pagings/hydra/request/2/style",
+            ),
+            answer(
+                "paging.response.slot.unsupported",
+                "",
+                "/pagings/hydra/response/body",
+            ),
+            answer(
+                "format.template.unsupported",
+                "",
+                "/pagings/hydra/response/body/members/0",
+            ),
+        ],
+    )
+}
+
+#[test]
 fn a_query_api_key_scheme_is_refused_on_every_node_server() -> TestResult {
     let ir = get_task_with_bearer_scheme(json!({ "kind": "query", "name": "api_key" }))?;
 
