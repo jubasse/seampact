@@ -10,9 +10,9 @@ use std::time::Duration;
 
 use seampact_json::JsonValue;
 use seampact_oracle::{
-    BlessSummary, Compilation, CompiledApi, ExpectedFilesUse, Fixture, FixtureGlob, HalfInput,
-    HalfOutput, OracleSubject, RecordedCall, RuleIdRegistry, Selection, SubjectAnswer, run_oracle,
-    write_blessed_files,
+    BlessSession, BlessSummary, Compilation, CompiledApi, ExpectedFilesUse, Fixture, FixtureGlob,
+    HalfInput, HalfOutput, OracleSubject, RecordedCall, RuleIdRegistry, Selection, SubjectAnswer,
+    run_oracle,
 };
 use support::{
     ExpectedFilesSubject, SCRATCH_FIXTURE, repository_root, scratch_repository, unchanged,
@@ -177,7 +177,7 @@ fn one_changed_value_is_the_first_mismatch_at_its_pointer() {
 fn a_half_run_compares_that_half_only() {
     let subject = ExpectedFilesSubject {
         repository_root: repository_root(),
-        rewrite: unchanged,
+        rewrite: tab_indented_ir,
     };
     let selection = Selection {
         fixture_glob: Some(FixtureGlob::new("big-integers/**")),
@@ -597,7 +597,7 @@ fn a_blessed_run_writes_what_the_subject_answers_and_then_matches_it() {
 
     assert!(verdict.passed(), "{verdict}");
 
-    let summary = write_blessed_files(verdict.blessed).unwrap();
+    let summary = BlessSession::default().write(verdict.blessed).unwrap();
 
     assert_eq!(
         summary,

@@ -13,10 +13,10 @@ use camino::{Utf8Path, Utf8PathBuf};
 use indexmap::IndexMap;
 use seampact_json::JsonValue;
 use seampact_oracle::{
-    BundleAnswer, BundleCase, CliCase, CliCommand, DiffAnswer, DiffCase, ExpectedFilesUse, Fixture,
-    MergeCase, OpenApiAnswer, RecordedAnswer, RecordedToolCall, RecordedUnit, RuleIdRegistry,
-    SubjectAnswer, Tool, ToolSelection, ToolSubject, ToolVerdict, Transcript, run_tools,
-    sha256_hex, write_blessed_files,
+    BlessSession, BundleAnswer, BundleCase, CliCase, CliCommand, DiffAnswer, DiffCase,
+    ExpectedFilesUse, Fixture, MergeCase, OpenApiAnswer, RecordedAnswer, RecordedToolCall,
+    RecordedUnit, RuleIdRegistry, SubjectAnswer, Tool, ToolSelection, ToolSubject, ToolVerdict,
+    Transcript, run_tools, sha256_hex,
 };
 use support::{repository_root, scratch_directory};
 
@@ -221,7 +221,7 @@ fn a_blessed_transcript_holds_stable_outputs_and_is_then_matched() {
     let verdict = run(&root, Tool::Cli, ExpectedFilesUse::Bless, &subject);
 
     assert!(verdict.passed(), "{verdict}");
-    write_blessed_files(verdict.blessed).unwrap();
+    BlessSession::default().write(verdict.blessed).unwrap();
 
     let transcript: serde_json::Value =
         serde_json::from_str(&expected_file(&root, "cli/transcript.json")).unwrap();
@@ -268,7 +268,7 @@ fn a_blessed_recorded_call_keeps_the_call_and_takes_the_answer() {
     let verdict = run(&root, Tool::CliConfig, ExpectedFilesUse::Bless, &subject);
 
     assert!(verdict.passed(), "{verdict}");
-    write_blessed_files(verdict.blessed).unwrap();
+    BlessSession::default().write(verdict.blessed).unwrap();
 
     assert_eq!(
         expected_file(&root, "cli-config/01-readAppConfig.json"),
@@ -332,7 +332,7 @@ fn a_bless_lints_the_apis_it_compiles_and_removes_the_files_of_an_api_that_is_go
     let verdict = run(&root, Tool::Lint, ExpectedFilesUse::Bless, &subject);
 
     assert!(verdict.passed(), "{verdict}");
-    write_blessed_files(verdict.blessed).unwrap();
+    BlessSession::default().write(verdict.blessed).unwrap();
     assert!(!expected.join("lint/gone.json").exists());
     assert!(expected.join("lint/renamed.json").exists());
 }

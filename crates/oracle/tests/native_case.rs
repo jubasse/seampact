@@ -13,10 +13,10 @@ use camino::{Utf8Path, Utf8PathBuf};
 use indexmap::IndexMap;
 use seampact_json::JsonValue;
 use seampact_oracle::{
-    BundleAnswer, BundleCase, CliCase, CliCommand, DiffAnswer, DiffCase, ExpectedFilesUse, Fixture,
-    MergeCase, OpenApiAnswer, RecordedAnswer, RecordedToolCall, RecordedUnit, RuleIdRegistry,
-    SubjectAnswer, Tool, ToolSelection, ToolSubject, ToolVerdict, Transcript, run_tools,
-    write_blessed_files,
+    BlessSession, BundleAnswer, BundleCase, CliCase, CliCommand, DiffAnswer, DiffCase,
+    ExpectedFilesUse, Fixture, MergeCase, OpenApiAnswer, RecordedAnswer, RecordedToolCall,
+    RecordedUnit, RuleIdRegistry, SubjectAnswer, Tool, ToolSelection, ToolSubject, ToolVerdict,
+    Transcript, run_tools,
 };
 use sha2::{Digest, Sha256};
 use support::{repository_root, scratch_directory};
@@ -316,7 +316,7 @@ fn a_blessed_native_tree_holds_the_written_files_and_is_then_matched() {
 
     assert!(verdict.passed(), "{:?}", verdict.problems);
 
-    let first = write_blessed_files(verdict.blessed).unwrap();
+    let first = BlessSession::default().write(verdict.blessed).unwrap();
     let generated = fs::read_to_string(tree.join(GENERATED_FILE)).unwrap();
     let manifest = fs::read_to_string(tree.join(MANIFEST_FILE)).unwrap();
 
@@ -332,7 +332,9 @@ fn a_blessed_native_tree_holds_the_written_files_and_is_then_matched() {
     );
     assert_eq!((first.changed, first.removed), (2, 1));
 
-    let again = write_blessed_files(bless_native_case(&root, &subject).blessed).unwrap();
+    let again = BlessSession::default()
+        .write(bless_native_case(&root, &subject).blessed)
+        .unwrap();
 
     assert_eq!((again.changed, again.added, again.removed), (0, 0, 0));
     assert_eq!(again.unchanged, 2);

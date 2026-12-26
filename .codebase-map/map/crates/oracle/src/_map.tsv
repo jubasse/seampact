@@ -15,7 +15,6 @@ sym	crates/oracle/src/bless.rs	ExpectedFilesUse	enum	pub		What a run does with t
 sym	crates/oracle/src/bless.rs	held_bytes	function	private	5	The bytes of the file at `path`, none when there is no such file.
 sym	crates/oracle/src/bless.rs	one_content_per_path	function	private	2	
 sym	crates/oracle/src/bless.rs	set_content	function	private	3	Writes `content` to the file at `path`, or deletes the file when there is none.
-sym	crates/oracle/src/bless.rs	write_blessed_files	function	pub		Writes the files of one bless that nothing will put back.
 file	crates/oracle/src/compare.rs	The differences between an expected file and the compiled one: every JSON pointer where the two values differ, and the lines around one o...
 sym	crates/oracle/src/compare.rs	CONTEXT_LINES	constant	private		How many lines of context are shown each side of a mismatch.
 sym	crates/oracle/src/compare.rs	CONTEXT_LINE_WIDTH	constant	private		The most characters of a context line shown; a longer line is cut around the differing column.
