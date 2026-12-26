@@ -45,7 +45,7 @@ Three crates on crates.io, at the generators' version ([ADR 0025](0025-runtime-p
 
 - The steps in `seampact-runtime` are synchronous, and nothing there asks app code for `Send`. The one exception is the idempotency store: the trait is `Send + Sync` with `Send` futures, which both frameworks accept and real stores satisfy.
 - The crates live in a Cargo workspace of their own, `rust/`, beside `jvm/`, `php/` and `python/`. The root workspace's minimum Rust is its pinned toolchain (ADR 0031), which is too high for apps.
-- ADR 0025's guards apply to `seampact-runtime` and the adapter crate. `generate` reads both installed versions from the app's `Cargo.lock` (`runtime.missing`, `runtime.version-mismatch`), and the constructor checks both again at start (`runtime.generated-for-other-version`).
+- ADR 0025's guards apply to `seampact-runtime` and the adapter crate. `generate` reads both installed versions from the app's `Cargo.lock` (`runtime.missing`, `runtime.version-mismatch`), and the constructor checks both again at start (`runtime.generated-for-other-version`). Each crate's version constant is Cargo's own at compile time (`CARGO_PKG_VERSION`), the exact version the app builds, so the release stamps the manifest only.
 - `Options`, `BootError`, `ClaimId`, `IdempotencyClaim`, `IdempotencyBegin`, `StoredReply` and `Violation` are `#[non_exhaustive]` with constructors, so a minor release can add to them.
 - The tables the generated code writes (`RequestContract`, `IdempotencyContract`, the templates and the others) have private fields: a `const` constructor takes what is required and a `const` `with_` method each optional part, so a patch can add the optional field ADR 0025 allows. The enums only generated code or an adapter writes are `#[non_exhaustive]`.
 - `seampact-axum` also exports its per-request steps (body read, conversions, panic catch) without an `axum::Router`, for an adapter whose router cannot merge one.
@@ -266,6 +266,10 @@ The order is ADR 0012's ([The check order](0012-access-hooks/05-the-check-order.
 - Two answers follow Node where PHP differs. A path parameter that holds `;`, or decodes to `.` or `..`, is served; PHP answers 404. A body both over the limit and of another media type is a 415; PHP and Python answer 413.
 - `Content-Encoding: x-gzip` is a 415; PHP decodes it.
 - A gzip body of more than 1024 members is a 400: each member costs a decoder before authentication, and the other servers have no such limit.
+- A reply header that holds a control character other than a tab is the api's 500, before the reply is stored for a replay. Node finds it only when it writes the reply.
+- A negative delay writes no `Retry-After`; Node writes the negative number.
+- A cookie loses the spaces and tabs around it only, as RFC 6265 says; Node also drops a last byte 0xA0.
+- A decoded body of small objects takes about 83 times its bytes in memory. No server caps the number of values, so the Rust backend guide gives this factor beside `bodyLimit`.
 - A header is read as Latin-1, and a reply header given as text is written so, as on Node. A text with a character past U+00FF goes out as UTF-8, where Node refuses it.
 - `Options` takes a `client_address` function, defaulting to the connection's peer: `ConnectInfo` on axum, present only when the app serves with it, and `peer_addr()` on actix-web. The default reads no forwarded header. A throttle keyed on an absent address refuses the request.
 
@@ -306,7 +310,7 @@ ADR 0028 writes a rule in the configured validator library. Rust has none here, 
 - `NoRules` is the empty implementation;
 - a misspelt operation, a missing part and a rule on a relay do not compile, which replaces ADR 0028's boot refusals.
 
-The feature `validator` of `seampact-runtime` adds `violations_from(&ValidationErrors, table)`, for an app that keeps that crate inside its method. `validator` names Rust fields, even with serde renames, so `rules.rs` carries a table of wire names, looked up by path: a field name alone would mix two nested types. The app derives `Validate` on its own struct, with the generated field names; a path the table lacks points at its nearest known parent, and so does a map's entry, since `validator` numbers entries without giving their keys. The table is a graph of `static` values, so a type that contains itself has one. A rule on the whole input points at the body, or at the first part when there is none. Rejected: `ValidationErrors` as the return type, which imposes the crate and its minimum Rust on every app.
+The feature `validator` of `seampact-runtime` adds `violations_from(&ValidationErrors, table)`, for an app that keeps that crate inside its method. `validator` names Rust fields, even with serde renames, so `rules.rs` carries a table of wire names, looked up by path: a field name alone would mix two nested types. The app derives `Validate` on its own struct, with the generated field names; a path the table lacks points at its nearest known parent, and so does a map's entry, since `validator` numbers entries without giving their keys. The table is a graph of `static` values, so a type that contains itself has one. A rule on the whole input points at the body, or at the first part when there is none. Rejected: `ValidationErrors` as the return type, which imposes the crate and its minimum Rust on every app. The version of `validator` is part of the crate's public API: a later incompatible one gets a second feature beside this one.
 
 ### The boot check
 
