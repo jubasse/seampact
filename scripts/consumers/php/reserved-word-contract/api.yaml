@@ -1,0 +1,21 @@
+api:
+  name: reservedWord
+  version: 1
+  kind: product
+  maturity: provisional
+  summary: A route named after a PHP reserved word.
+
+schemas:
+  Lesson:
+    type: object
+    required: [title]
+    properties: { title: { type: string, maxLength: 200 } }
+
+surfaces:
+  lessons:
+    prefix: /lessons/v{version}
+    routes:
+      class:
+        method: get
+        access: { public: "The check needs an operation and no identity." }
+        output: Lesson

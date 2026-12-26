@@ -1,0 +1,3 @@
+# The analysis of generated PHP (static-checks.sh): the level of the runtime packages, no baseline, no ignore.
+parameters:
+  level: max

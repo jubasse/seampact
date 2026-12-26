@@ -1,0 +1,31 @@
+# The options the consumer app's own tree does not use (static-checks.sh): the defaults, with the Spring Security beans
+# and no matchers, and the springdoc annotations with the matchers, on apis that together hold public, optional and
+# identity access.
+outDir: build/static-checks/generated
+openapi: none
+sources:
+  contract: { path: static-checks-contract }
+targets:
+  - id: defaultsTasks
+    use: spring-boot
+    api: tasks
+    options: { package: com.example.defaults.tasks.api }
+  - id: defaultsTasksService
+    use: spring-boot
+    api: tasksService
+    options: { package: com.example.defaults.tasksservice.api }
+  - id: nativeDocsTasks
+    use: spring-boot
+    api: tasks
+    options: { package: com.example.nativedocs.tasks.api, springSecurity: { matchers: true } }
+    artefacts: { nativeDocs: true }
+  - id: nativeDocsTasksService
+    use: spring-boot
+    api: tasksService
+    options: { package: com.example.nativedocs.tasksservice.api, springSecurity: { matchers: true } }
+    artefacts: { nativeDocs: true }
+  - id: nativeDocsTasksOptionalAuth
+    use: spring-boot
+    api: tasksOptionalAuth
+    options: { package: com.example.nativedocs.tasksoptionalauth.api, springSecurity: { matchers: true } }
+    artefacts: { nativeDocs: true }

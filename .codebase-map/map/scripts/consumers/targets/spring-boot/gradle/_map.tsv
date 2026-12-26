@@ -7,6 +7,9 @@ sym	scripts/consumers/targets/spring-boot/gradle/build.gradle.kts	<lambda>	metho
 sym	scripts/consumers/targets/spring-boot/gradle/build.gradle.kts	<lambda>	method	public	-	
 sym	scripts/consumers/targets/spring-boot/gradle/build.gradle.kts	<lambda>	method	public	-	
 sym	scripts/consumers/targets/spring-boot/gradle/build.gradle.kts	<lambda>	method	public	-	
+sym	scripts/consumers/targets/spring-boot/gradle/build.gradle.kts	<lambda>	method	public	-	
+sym	scripts/consumers/targets/spring-boot/gradle/build.gradle.kts	<lambda>	method	public	-	The javac check of static-checks.sh: the generated sources alone, the app's and those of golden-options.yaml, with every lint on and no w...
 sym	scripts/consumers/targets/spring-boot/gradle/build.gradle.kts	compilerBinary	constant	public		
+sym	scripts/consumers/targets/spring-boot/gradle/build.gradle.kts	springdocAnnotations	constant	public		The springdoc annotations a `nativeDocs` tree imports, on the swagger-core line springdoc 3.2 uses (ADR 0022).
 file	scripts/consumers/targets/spring-boot/gradle/settings.gradle.kts	The consumer's Gradle build root (ADR 0022 "The consumer and the proof"): the seampact plugin and seampact-hooks come from the repository...
 sym	scripts/consumers/targets/spring-boot/gradle/settings.gradle.kts	<lambda>	method	public	-	

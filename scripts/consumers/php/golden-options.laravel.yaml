@@ -1,0 +1,25 @@
+# The options the consumer app's own tree does not use (static-checks.sh): a routes file, consistent rules and two
+# framework routes, on the reference contract's tasks api and on the one with absolute URLs.
+outDir: app/StaticChecks
+openapi: none
+sources:
+  contract: { path: static-checks-contract }
+  reservedWord: { path: static-checks-reserved-word }
+targets:
+  - id: tasks
+    out: Tasks
+    use: laravel
+    api: tasks
+    options: { routes: file, rules: seampact-consistent }
+    frameworkRoutes:
+      - { path: /up, reason: "health" }
+      - { path: "/admin/**", method: GET, reason: "back office" }
+  - id: tasksAbsoluteUrls
+    out: TasksAbsoluteUrls
+    use: laravel
+    api: tasksAbsoluteUrls
+    options: { routes: file, rules: seampact-consistent }
+  - id: reservedWord
+    out: ReservedWord
+    use: laravel
+    api: reservedWord
