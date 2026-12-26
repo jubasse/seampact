@@ -107,11 +107,25 @@ sym	go/seampact/errors.go	ContractError	interface	export	2	ContractError is an e
 sym	go/seampact/errors.go	ErrorDetail	struct	export	3	ErrorDetail is what the boundary renders of a contract error.
 sym	go/seampact/errors.go	Failure	struct	export	2	Failure says where an unexpected error happened.
 sym	go/seampact/errors.go	Violation	struct	export	2	Violation is what an app input rule refuses: its rule, answered as app.<rule>, and the JSON Pointer of the value inside the part of the r...
+file	go/seampact/exchange.go	
+sym	go/seampact/exchange.go	Exchange	struct	export	2	Exchange is one request on its way through the check order, as the generated steps of its operation read it.
+sym	go/seampact/exchange.go	Exchange.Context	method	export	3	Context is the one the framework's request holds now, so what a hook puts there reaches the next step.
+sym	go/seampact/exchange.go	Exchange.Credentials	method	export	2	Credentials are those of an operation that also serves an anonymous caller: false when the request carries none.
+sym	go/seampact/exchange.go	Exchange.Headers	method	export	2	Headers starts the check of the declared headers, by their lower-case names.
+sym	go/seampact/exchange.go	Exchange.Invalid	method	export	2	Invalid is the error of a request with issues.
+sym	go/seampact/exchange.go	Exchange.OptionalBody	method	export	2	OptionalBody starts the check of the body; it is false for a request without one.
+sym	go/seampact/exchange.go	Exchange.Path	method	export	2	Path starts the check of the path parameters.
+sym	go/seampact/exchange.go	Exchange.Query	method	export	2	Query starts the check of the query, with the members the contract does not name.
+sym	go/seampact/exchange.go	Exchange.RawBody	method	export	2	RawBody is what a signature covers: the decompressed bytes, when the contract keeps them.
+sym	go/seampact/exchange.go	Exchange.Reply	method	export	2	Reply encodes the handler's result under the contract of its status.
+sym	go/seampact/exchange.go	Exchange.RequiredBody	method	export	2	RequiredBody starts the check of the body and refuses its absence.
+sym	go/seampact/exchange.go	Exchange.RequiredCredentials	method	export	2	RequiredCredentials are those of an operation without anonymous callers.
 file	go/seampact/failure_reply.go	
 sym	go/seampact/failure_reply.go	API.RenderNotFound	method	export	2	RenderNotFound is the reply of a path the api owns and does not serve: a bare 404 when the contract has no code for it.
 sym	go/seampact/failure_reply.go	API.contractError	method	private	2	
 sym	go/seampact/failure_reply.go	API.declaredError	method	private	3	declaredError is the operation's code for an error.
 sym	go/seampact/failure_reply.go	API.failure	method	private	2	failure renders an error of a step, a hook or the handler.
+sym	go/seampact/failure_reply.go	API.internalError	method	private	2	
 sym	go/seampact/failure_reply.go	Operation.refusalError	method	private	2	
 sym	go/seampact/failure_reply.go	failureReply	struct	private	2	failureReply is the reply of a request that fails.
 file	go/seampact/header.go	
@@ -243,6 +257,15 @@ sym	go/seampact/response_contract.go	ResponseContract.reply	method	private	4	rep
 sym	go/seampact/response_contract.go	holdsTag	function	private	3	holdsTag reads an If-None-Match, whose comparison is weak.
 sym	go/seampact/response_contract.go	isControl	function	private	2	
 sym	go/seampact/response_contract.go	sendableHeader	function	private	3	sendableHeader copies the header of a handler's result under canonical names.
+file	go/seampact/serve.go	
+sym	go/seampact/serve.go	Exchange.run	method	private	2	
+sym	go/seampact/serve.go	Outcome	struct	export	2	Outcome is what an adapter does with a request.
+sym	go/seampact/serve.go	RefuseUnchecked	function	export	2	RefuseUnchecked answers in place of Serve until the api's Check has passed: the api's 500, before the body is read.
+sym	go/seampact/serve.go	Request.Report	method	export	5	Report gives an unexpected error to ReportUnexpected, or logs it.
+sym	go/seampact/serve.go	Serve	function	export	2	Serve runs an operation in the check order: it decodes the request, then runs the generated steps.
+sym	go/seampact/serve.go	isClientGone	function	private	2	
+sym	go/seampact/serve.go	logUnexpected	function	private	4	
+sym	go/seampact/serve.go	panicError	function	private	2	
 file	go/seampact/template.go	
 sym	go/seampact/template.go	Template	interface	export	3	Template is the JSON a wire format of the contract writes, filled with the slots of one reply.
 sym	go/seampact/template.go	TemplateBool	type	export	2	TemplateBool is a fixed boolean.

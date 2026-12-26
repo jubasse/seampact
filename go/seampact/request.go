@@ -24,6 +24,8 @@ type Request struct {
 	Body io.Reader
 	// TooLarge tells which read errors are a body limit of the framework, or is nil. *http.MaxBytesError always is one.
 	TooLarge func(err error) bool
+	// ReportUnexpected gives the app an error the contract does not declare. The default logs it through slog.
+	ReportUnexpected func(err error, failure Failure)
 }
 
 func (r Request) announcesBody() bool { return r.ContentLength > 0 || len(r.TransferEncoding) > 0 }
