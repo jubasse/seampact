@@ -124,8 +124,8 @@ pub trait IdempotencyStore: Send + Sync + 'static {
     /// Records a claim, or answers why the handler must not run.
     ///
     /// It is atomic: of two calls at once with one key, only one answers [`IdempotencyBegin::Started`], or the
-    /// handler runs twice. It may fail, or be dropped midway, after it recorded the claim: the boundary then
-    /// abandons it.
+    /// handler runs twice. It runs to its end when the request is cancelled. It may fail after it recorded the
+    /// claim: the boundary then abandons it.
     fn begin(
         &self,
         claim: &IdempotencyClaim,

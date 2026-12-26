@@ -16,9 +16,12 @@ use crate::method::Method;
 use crate::operation::OperationContract;
 use crate::reply::{CLIENT_ERROR_STATUS, Reply};
 use crate::request::DecodedRequest;
-use crate::task_spawner::TaskSpawner;
+use crate::task_spawner::{TaskEnd, TaskSpawner};
 
 const OWNER_TOKEN_BYTES: usize = 16;
+
+const CLAIM_ENDED_EARLY: &str = "the task that claims a key in the idempotency store ended early. Check that the \
+                                 store does not panic and that the app's runtime outlives its requests.";
 
 /// What the contract says of an operation whose retries are safe.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -81,6 +84,9 @@ impl IdempotencyContract {
     ///
     /// Without a key from the client, the guard it starts records nothing. No `caller` is an anonymous one.
     ///
+    /// The store is called in a task of the spawner. When the request is cancelled meanwhile, the claim is released
+    /// once the store has answered.
+    ///
     /// # Errors
     ///
     /// [`RefusalRole::IdempotencyInProgress`] and [`RefusalRole::IdempotencyKeyReused`], as the store answers, or the
@@ -100,10 +106,25 @@ impl IdempotencyContract {
 
         let claim = self.new_claim(client_key, request, caller)?;
 
-        // Armed first: a store that fails, or whose call is cancelled, may have recorded the claim.
-        let guard = IdempotencyGuard::new(Arc::clone(&store), spawner, Some(claim.clone()));
+        // Armed first: a store that fails, or whose task ends early, may have recorded the claim.
+        let guard = IdempotencyGuard::new(store, spawner.clone(), Some(claim.clone()));
+        let contract = *self;
 
-        match store.begin(&claim).await {
+        // Not in the request's own future: cancelled there, a release could reach the store before the record does.
+        let beginning = spawner.run(async move { contract.begin(&claim, guard).await });
+
+        match beginning.await {
+            TaskEnd::Finished(claimed) => claimed,
+            TaskEnd::Dropped => Err(Failure::unexpected(CLAIM_ENDED_EARLY)),
+        }
+    }
+
+    async fn begin<Store: IdempotencyStore>(
+        &self,
+        claim: &IdempotencyClaim,
+        guard: IdempotencyGuard<Store>,
+    ) -> Result<Claimed<Store>, Failure> {
+        match guard.store().begin(claim).await {
             Ok(IdempotencyBegin::Started) => Ok(Claimed::Started(guard)),
             Ok(IdempotencyBegin::Running) => {
                 guard.disarm();

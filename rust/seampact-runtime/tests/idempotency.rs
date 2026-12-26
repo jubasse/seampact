@@ -72,6 +72,17 @@ fn locked<Shared>(shared: &Mutex<Shared>) -> MutexGuard<'_, Shared> {
     shared.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
+async fn pending_while(is_held: impl Fn() -> bool) {
+    future::poll_fn(|_| {
+        if is_held() {
+            Poll::Pending
+        } else {
+            Poll::Ready(())
+        }
+    })
+    .await;
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Call {
     Begin,
@@ -84,9 +95,20 @@ struct StoreRecord {
     reply: Option<StoredReply>,
 }
 
+impl StoreRecord {
+    fn running(claim: IdempotencyClaim) -> Self {
+        Self { claim, reply: None }
+    }
+}
+
 /// A store in memory that may stop inside a call, or fail there.
+///
+/// A `begin` that stops there has recorded its claim, except on a slow network: the statement is then on its way,
+/// and lands even when no one waits for it any more.
 #[derive(Default)]
 struct MemoryStore {
+    is_network_slow: bool,
+    in_flight: Mutex<Option<IdempotencyClaim>>,
     records: Mutex<HashMap<String, StoreRecord>>,
     calls: Mutex<Vec<Call>>,
     held: Mutex<Option<Call>>,
@@ -98,20 +120,20 @@ impl MemoryStore {
     async fn enter(&self, call: Call) -> Result<(), BoxError> {
         locked(&self.calls).push(call);
 
-        future::poll_fn(|_| {
-            if *locked(&self.held) == Some(call) {
-                Poll::Pending
-            } else {
-                Poll::Ready(())
-            }
-        })
-        .await;
+        pending_while(|| *locked(&self.held) == Some(call)).await;
 
         if *locked(&self.broken) == Some(call) {
             return Err("the store is down".into());
         }
 
         Ok(())
+    }
+
+    /// Records the claim that was on its way.
+    fn land(&self) {
+        if let Some(claim) = locked(&self.in_flight).take() {
+            locked(&self.records).insert(claim.id.key.clone(), StoreRecord::running(claim));
+        }
     }
 
     fn hold(&self, call: Option<Call>) {
@@ -144,6 +166,14 @@ impl MemoryStore {
 
 impl IdempotencyStore for MemoryStore {
     async fn begin(&self, claim: &IdempotencyClaim) -> Result<IdempotencyBegin, BoxError> {
+        if self.is_network_slow {
+            locked(&self.calls).push(Call::Begin);
+            *locked(&self.in_flight) = Some(claim.clone());
+            pending_while(|| locked(&self.in_flight).is_some()).await;
+
+            return Ok(IdempotencyBegin::Started);
+        }
+
         let begun = {
             let mut records = locked(&self.records);
 
@@ -156,11 +186,7 @@ impl IdempotencyStore for MemoryStore {
                 }) => IdempotencyBegin::Replay(reply.clone()),
                 Some(_) => IdempotencyBegin::Running,
                 None => {
-                    let record = StoreRecord {
-                        claim: claim.clone(),
-                        reply: None,
-                    };
-                    records.insert(claim.id.key.clone(), record);
+                    records.insert(claim.id.key.clone(), StoreRecord::running(claim.clone()));
 
                     IdempotencyBegin::Started
                 }
@@ -214,9 +240,14 @@ impl App {
         IDEMPOTENCY.claim(request, None, Arc::clone(&self.store), self.spawner())
     }
 
+    /// The answer to a claim with the executor running; none when the store holds it.
+    fn claimed(&self, request: &DecodedRequest) -> Option<Result<Claimed<MemoryStore>, Failure>> {
+        self.run_with(self.claim(request))
+    }
+
     /// The guard of a request that starts now.
     fn start(&self, request: &DecodedRequest) -> Option<IdempotencyGuard<MemoryStore>> {
-        match finished(self.claim(request))? {
+        match self.claimed(request)? {
             Ok(Claimed::Started(guard)) => Some(guard),
             Ok(Claimed::Replay(_)) | Err(_) => None,
         }
@@ -224,13 +255,13 @@ impl App {
 
     /// The status of a request that does not start.
     fn refusal(&self, request: &DecodedRequest) -> Option<u16> {
-        let failure = finished(self.claim(request))?.err()?;
+        let failure = self.claimed(request)?.err()?;
 
         Some(CREATE_TASK.failure_reply(failure).reply.status())
     }
 
     fn replay(&self, request: &DecodedRequest) -> Option<Reply> {
-        match finished(self.claim(request))? {
+        match self.claimed(request)? {
             Ok(Claimed::Replay(reply)) => Some(reply),
             Ok(Claimed::Started(_)) | Err(_) => None,
         }
@@ -238,26 +269,42 @@ impl App {
 
     /// Settles a reply with the executor running, and says whether that ended.
     fn settle(&self, guard: IdempotencyGuard<MemoryStore>, reply: &Reply) -> bool {
-        let mut settling = pin!(guard.settle(reply));
+        self.run_with(guard.settle(reply)).is_some()
+    }
 
-        if poll_once(settling.as_mut()).is_ready() {
-            return true;
+    /// The output of a future that waits for one round of tasks at most.
+    fn run_with<Answer: Future>(&self, future: Answer) -> Option<Answer::Output> {
+        let mut future = pin!(future);
+
+        if let Poll::Ready(output) = poll_once(future.as_mut()) {
+            return Some(output);
         }
 
         self.run_tasks();
 
-        poll_once(settling).is_ready()
+        match poll_once(future) {
+            Poll::Ready(output) => Some(output),
+            Poll::Pending => None,
+        }
     }
 
-    /// Runs the tasks spawned so far and counts them.
+    /// Runs the tasks spawned so far and counts those that end; the others stay with the executor.
     fn run_tasks(&self) -> usize {
         let tasks: Vec<StoreTask> = locked(&self.tasks).drain(..).collect();
+        let task_count = tasks.len();
+        let waiting: Vec<StoreTask> = tasks
+            .into_iter()
+            .filter_map(|mut task| poll_once(task.as_mut()).is_pending().then_some(task))
+            .collect();
+        let ended_count = task_count - waiting.len();
 
-        tasks.into_iter().filter_map(finished).count()
+        locked(&self.tasks).extend(waiting);
+
+        ended_count
     }
 }
 
-fn poll_once<Answer: Future>(future: Pin<&mut Answer>) -> Poll<Answer::Output> {
+fn poll_once<Answer: Future + ?Sized>(future: Pin<&mut Answer>) -> Poll<Answer::Output> {
     future.poll(&mut Context::from_waker(Waker::noop()))
 }
 
@@ -367,7 +414,7 @@ fn a_claim_names_its_request_and_its_owner() {
     let mut owners = Vec::new();
 
     for _ in 0..2 {
-        let started = finished(IDEMPOTENCY.claim(
+        let started = app.run_with(IDEMPOTENCY.claim(
             &request,
             Some(caller),
             Arc::clone(&app.store),
@@ -456,16 +503,67 @@ fn a_release_ends_before_the_refusal_goes_out() {
 }
 
 #[test]
-fn a_request_cancelled_while_it_claims_releases_what_it_may_have_recorded() {
+fn a_request_cancelled_while_it_claims_releases_its_claim_after_the_store_recorded_it() {
+    for is_network_slow in [false, true] {
+        let app = App {
+            store: Arc::new(MemoryStore {
+                is_network_slow,
+                ..MemoryStore::default()
+            }),
+            ..App::default()
+        };
+        let request = request(Some("k1"), "Plan").unwrap();
+        app.store.hold(Some(Call::Begin));
+
+        assert!(app.claimed(&request).is_none(), "it waits");
+
+        app.run_tasks();
+        app.store.hold(None);
+        app.store.land();
+
+        while app.run_tasks() > 0 {}
+
+        assert_eq!(
+            app.store.records(),
+            NO_RECORD,
+            "slow network: {is_network_slow}"
+        );
+        assert_eq!(
+            app.store.calls(),
+            [Call::Begin, Call::Abandon],
+            "slow network: {is_network_slow}"
+        );
+    }
+}
+
+#[test]
+fn a_request_cancelled_before_it_reads_its_claim_releases_it() {
     let app = App::default();
     let request = request(Some("k1"), "Plan").unwrap();
-    app.store.hold(Some(Call::Begin));
+    let mut claiming = Box::pin(app.claim(&request));
 
-    assert!(finished(app.claim(&request)).is_none(), "it waits");
+    assert!(poll_once(claiming.as_mut()).is_pending());
+    assert_eq!(app.run_tasks(), 1);
     assert_eq!(app.store.records(), [None]);
+
+    drop(claiming);
 
     assert_eq!(app.run_tasks(), 1);
     assert_eq!(app.store.records(), NO_RECORD);
+}
+
+#[test]
+fn a_cancelled_retry_leaves_the_claim_of_the_first_request() {
+    let app = App::default();
+    let request = request(Some("k1"), "Plan").unwrap();
+    let guard = app.start(&request).expect("the first request");
+
+    assert!(finished(app.claim(&request)).is_none(), "it waits");
+    assert_eq!(app.run_tasks(), 1);
+    assert_eq!(app.run_tasks(), 0, "nothing to release");
+    assert_eq!(app.store.records(), [None]);
+
+    assert!(app.settle(guard, &reply(204, &[]).unwrap()));
 }
 
 #[test]
@@ -543,23 +641,50 @@ fn a_reply_waits_for_a_task_on_another_thread() {
 
 #[test]
 fn an_executor_that_drops_its_tasks_holds_no_reply_back() {
+    let app = App::default();
+    let guard = app
+        .start(&request(Some("k1"), "Plan").unwrap())
+        .expect("a guard");
+
+    let log = Log::default();
+    let created = reply(201, &[]).unwrap();
+    let settled = tracing::subscriber::with_default(log.clone(), || {
+        let mut settling = pin!(guard.settle(&created));
+        assert!(poll_once(settling.as_mut()).is_pending());
+
+        locked(&app.tasks).clear();
+
+        poll_once(settling).is_ready()
+    });
+
+    assert!(settled);
+    assert_eq!(
+        app.store.records(),
+        [None],
+        "the handler ran: never released"
+    );
+    assert_eq!(app.store.calls(), [Call::Begin]);
+    assert_logged(&log, "ended early");
+}
+
+#[test]
+fn an_executor_that_drops_a_claim_gives_the_api_s_500() {
     let store = Arc::new(MemoryStore::default());
     let request = request(Some("k1"), "Plan").unwrap();
     let claimed =
         finished(IDEMPOTENCY.claim(&request, None, Arc::clone(&store), TaskSpawner::new(drop)));
-    let Some(Ok(Claimed::Started(guard))) = claimed else {
-        panic!("a guard, not {claimed:?}");
+    let Some(Err(failure)) = claimed else {
+        panic!("a failure, not {claimed:?}");
     };
+    let answer = CREATE_TASK.failure_reply(failure);
 
-    let log = Log::default();
-    let created = reply(201, &[]).unwrap();
-    let settled =
-        tracing::subscriber::with_default(log.clone(), || finished(guard.settle(&created)));
-
-    assert_eq!(settled, Some(()));
-    assert_eq!(store.records(), [None], "the handler ran: never released");
-    assert_eq!(store.calls(), [Call::Begin]);
-    assert_logged(&log, "ended early");
+    assert_eq!(answer.reply.status(), 500);
+    assert!(
+        answer
+            .unexpected
+            .is_some_and(|cause| cause.to_string().contains("ended early"))
+    );
+    assert_eq!(store.records(), NO_RECORD);
 }
 
 #[test]
@@ -567,7 +692,7 @@ fn a_store_that_fails_to_claim_is_the_api_s_500_and_keeps_no_claim() {
     let app = App::default();
     app.store.fail(Call::Begin);
 
-    let claimed = finished(app.claim(&request(Some("k1"), "Plan").unwrap()));
+    let claimed = app.claimed(&request(Some("k1"), "Plan").unwrap());
     let Some(Err(failure)) = claimed else {
         panic!("a failure, not {claimed:?}");
     };

@@ -33,15 +33,23 @@ impl TaskSpawner {
     }
 
     /// Starts the task now. What it returns waits for the end of the task and does not stop it when dropped.
-    pub(crate) fn run(&self, task: impl Future<Output = ()> + Send + 'static) -> TaskCompletion {
-        let progress = Arc::new(Mutex::new(TaskProgress::default()));
+    ///
+    /// An answer no one waits for any more is dropped once the task has ended.
+    pub(crate) fn run<Answer: Send + 'static>(
+        &self,
+        task: impl Future<Output = Answer> + Send + 'static,
+    ) -> TaskCompletion<Answer> {
+        let progress = Arc::new(Mutex::new(TaskProgress {
+            end: None,
+            waiting: None,
+        }));
         let signal = EndSignal {
             progress: Arc::clone(&progress),
         };
 
         self.spawn(async move {
-            task.await;
-            signal.finish();
+            let answer = task.await;
+            signal.finish(answer);
         });
 
         TaskCompletion { progress }
@@ -57,31 +65,29 @@ impl fmt::Debug for TaskSpawner {
 }
 
 /// How a task ended.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(crate) enum TaskEnd {
-    Finished,
+pub(crate) enum TaskEnd<Answer> {
+    Finished(Answer),
     /// It panicked, or its executor dropped it.
     Dropped,
 }
 
-#[derive(Default)]
-struct TaskProgress {
-    end: Option<TaskEnd>,
+struct TaskProgress<Answer> {
+    end: Option<TaskEnd<Answer>>,
     waiting: Option<Waker>,
 }
 
 /// Tells the end of its task, when it is dropped with the task too: no request waits for one that never ends.
-struct EndSignal {
-    progress: Arc<Mutex<TaskProgress>>,
+struct EndSignal<Answer> {
+    progress: Arc<Mutex<TaskProgress<Answer>>>,
 }
 
-impl EndSignal {
-    fn finish(self) {
-        lock(&self.progress).end = Some(TaskEnd::Finished);
+impl<Answer> EndSignal<Answer> {
+    fn finish(self, answer: Answer) {
+        lock(&self.progress).end = Some(TaskEnd::Finished(answer));
     }
 }
 
-impl Drop for EndSignal {
+impl<Answer> Drop for EndSignal<Answer> {
     fn drop(&mut self) {
         let waiting = {
             let mut progress = lock(&self.progress);
@@ -97,17 +103,17 @@ impl Drop for EndSignal {
 }
 
 /// Waits for the end of a task.
-pub(crate) struct TaskCompletion {
-    progress: Arc<Mutex<TaskProgress>>,
+pub(crate) struct TaskCompletion<Answer> {
+    progress: Arc<Mutex<TaskProgress<Answer>>>,
 }
 
-impl Future for TaskCompletion {
-    type Output = TaskEnd;
+impl<Answer> Future for TaskCompletion<Answer> {
+    type Output = TaskEnd<Answer>;
 
-    fn poll(self: Pin<&mut Self>, context: &mut Context<'_>) -> Poll<TaskEnd> {
+    fn poll(self: Pin<&mut Self>, context: &mut Context<'_>) -> Poll<TaskEnd<Answer>> {
         let mut progress = lock(&self.progress);
 
-        if let Some(end) = progress.end {
+        if let Some(end) = progress.end.take() {
             return Poll::Ready(end);
         }
 
@@ -118,6 +124,6 @@ impl Future for TaskCompletion {
 }
 
 /// A poisoned lock still holds a whole value: nothing that can panic runs between two of its writes.
-fn lock(progress: &Mutex<TaskProgress>) -> MutexGuard<'_, TaskProgress> {
+fn lock<Answer>(progress: &Mutex<TaskProgress<Answer>>) -> MutexGuard<'_, TaskProgress<Answer>> {
     progress.lock().unwrap_or_else(PoisonError::into_inner)
 }

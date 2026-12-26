@@ -82,12 +82,14 @@ sym	rust/seampact-runtime/src/hook_result.rs	Decision.into_result	method	pub	2	N
 sym	rust/seampact-runtime/src/hook_result.rs	ScopeResolution	enum	pub		The answer of a hook that resolves a scope of the path.
 sym	rust/seampact-runtime/src/hook_result.rs	ScopeResolution.into_result	method	pub	3	The app's value for the scope, to go on with.
 file	rust/seampact-runtime/src/idempotency.rs	What the contract says of an operation's idempotency, and the claim of a request on its key.
+sym	rust/seampact-runtime/src/idempotency.rs	CLAIM_ENDED_EARLY	constant	private		
 sym	rust/seampact-runtime/src/idempotency.rs	Caller	struct	pub		The authenticated caller of a request: the keys of two callers never meet.
 sym	rust/seampact-runtime/src/idempotency.rs	Caller.fmt	method	public	3	
 sym	rust/seampact-runtime/src/idempotency.rs	Claimed	enum	pub		What a request may do once its key is claimed.
 sym	rust/seampact-runtime/src/idempotency.rs	Claimed.fmt	method	public	5	
 sym	rust/seampact-runtime/src/idempotency.rs	IdempotencyContract	struct	pub		What the contract says of an operation whose retries are safe.
-sym	rust/seampact-runtime/src/idempotency.rs	IdempotencyContract.claim	method	pub	3	Claims the key of a request that passed its validation, before the app's input rules and the handler.
+sym	rust/seampact-runtime/src/idempotency.rs	IdempotencyContract.begin	method	private	2	
+sym	rust/seampact-runtime/src/idempotency.rs	IdempotencyContract.claim	method	pub	4	Claims the key of a request that passed its validation, before the app's input rules and the handler.
 sym	rust/seampact-runtime/src/idempotency.rs	IdempotencyContract.client_key	method	private	3	
 sym	rust/seampact-runtime/src/idempotency.rs	IdempotencyContract.new_claim	method	private	2	
 sym	rust/seampact-runtime/src/idempotency.rs	IdempotencyContract.replay	method	private	3	Only a success says it is a replay, as on every seampact server.
@@ -102,6 +104,7 @@ sym	rust/seampact-runtime/src/idempotency_guard.rs	IdempotencyGuard.fmt	method	p
 sym	rust/seampact-runtime/src/idempotency_guard.rs	IdempotencyGuard.new	method	pub(crate)		
 sym	rust/seampact-runtime/src/idempotency_guard.rs	IdempotencyGuard.release	method	pub	2	Releases the claim of a request that an input rule of the app refuses, before its reply goes out.
 sym	rust/seampact-runtime/src/idempotency_guard.rs	IdempotencyGuard.settle	method	pub		Settles the claim with the reply that goes out, before it does.
+sym	rust/seampact-runtime/src/idempotency_guard.rs	IdempotencyGuard.store	method	pub(crate)	7	
 sym	rust/seampact-runtime/src/idempotency_guard.rs	NO_STORE_DIRECTIVE	constant	private		
 sym	rust/seampact-runtime/src/idempotency_guard.rs	abandon	function	private	3	
 sym	rust/seampact-runtime/src/idempotency_guard.rs	is_kept_for_replay	function	private	2	A success marked `no-store` is kept too: without it, a retry would run the write twice.

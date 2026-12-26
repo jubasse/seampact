@@ -33,6 +33,10 @@ impl<Store: IdempotencyStore> IdempotencyGuard<Store> {
         }
     }
 
+    pub(crate) fn store(&self) -> &Store {
+        &self.store
+    }
+
     /// Gives up a claim that is another request's.
     pub(crate) fn disarm(mut self) {
         self.claim = None;
@@ -73,7 +77,7 @@ impl<Store: IdempotencyStore> IdempotencyGuard<Store> {
             }
         });
 
-        if recording.await == TaskEnd::Dropped {
+        if matches!(recording.await, TaskEnd::Dropped) {
             tracing::error!(
                 api,
                 operation,
