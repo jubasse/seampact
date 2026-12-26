@@ -1,0 +1,131 @@
+dir	go/seampact		The framework-free runtime of seampact's Go server target...
+file	go/seampact/README.md	The framework-free runtime of seampact's Go server targets: request decoding, the check order, replies, errors and idempotency.
+file	go/seampact/body.go	
+sym	go/seampact/body.go	BodyContract	struct	export	2	BodyContract is the JSON body an operation accepts.
+sym	go/seampact/body.go	BodyContract.checkHeaders	method	private	2	
+sym	go/seampact/body.go	BodyContract.decode	method	private	2	decode reads the body.
+sym	go/seampact/body.go	BodyContract.parse	method	private	2	
+sym	go/seampact/body.go	BodyContract.read	method	private	3	
+sym	go/seampact/body.go	BodyContract.tooLarge	method	private	4	
+sym	go/seampact/body.go	Request.isOverAppLimit	method	private	3	isOverAppLimit recognises the limit an app middleware put on the body before the boundary.
+sym	go/seampact/body.go	decodedBody	struct	private		
+sym	go/seampact/body.go	isUTF8Charset	function	private	3	isUTF8Charset is true for media type parameters without a charset.
+sym	go/seampact/body.go	malformedBody	function	private	4	
+file	go/seampact/canonical_json.go	
+sym	go/seampact/canonical_json.go	appendCanonical	function	private	2	appendCanonical writes a value as JSON.stringify writes it once its members are sorted: the text every digest reads.
+sym	go/seampact/canonical_json.go	appendCanonicalList	function	private	2	
+sym	go/seampact/canonical_json.go	appendCanonicalNumber	function	private	3	appendCanonicalNumber writes the double nearest to the number, as ECMAScript does.
+sym	go/seampact/canonical_json.go	appendCanonicalObject	function	private	2	
+sym	go/seampact/canonical_json.go	appendCanonicalText	function	private	2	
+sym	go/seampact/canonical_json.go	arrayIndex	function	private	4	arrayIndex is the array index a name spells: an integer below 2^32 - 1 without a leading zero.
+sym	go/seampact/canonical_json.go	compareNames	function	private	3	compareNames puts array-index names first in numeric order, as a JavaScript object keeps its own keys, then the others by UTF-16 code uni...
+sym	go/seampact/canonical_json.go	compareUTF16	function	private	2	
+sym	go/seampact/canonical_json.go	firstUnit	function	private	3	firstUnit orders a character among those of the basic plane; two past it compare by their own order.
+file	go/seampact/content_coding.go	
+sym	go/seampact/content_coding.go	contentCoding	type	private	2	contentCoding is a Content-Encoding the boundary reads.
+sym	go/seampact/content_coding.go	contentCoding.decode	method	private	2	decode undoes the coding.
+sym	go/seampact/content_coding.go	gunzip	function	private	2	
+sym	go/seampact/content_coding.go	inflate	function	private	2	
+sym	go/seampact/content_coding.go	parseContentCoding	function	private	2	parseContentCoding is false for a coding, or a list of them, that the boundary does not read.
+sym	go/seampact/content_coding.go	readAtMost	function	private	4	readAtMost reads to the end, or fails past the limit, where io.LimitReader alone would cut in silence.
+file	go/seampact/digest.go	
+sym	go/seampact/digest.go	idempotencyKeyParts	struct	private	2	idempotencyKeyParts keeps the idempotency keys of two callers, operations or apis apart.
+sym	go/seampact/digest.go	idempotencyKeyParts.digest	method	private	2	digest is the key, of fixed size, that an idempotency store keeps.
+sym	go/seampact/digest.go	listDigest	function	private	5	
+sym	go/seampact/digest.go	requestFingerprint	function	private	2	requestFingerprint is the digest a retry under the same idempotency key has to match.
+sym	go/seampact/digest.go	strongETag	function	private	2	strongETag is the strong ETag of a reply's body, quotes included.
+sym	go/seampact/digest.go	throttleKey	function	private	2	throttleKey is the key, of fixed size, of a throttle bucket, from the values the contract keys it on.
+file	go/seampact/doc.go	Package seampact is the framework-free runtime of the seampact Go server targets.
+file	go/seampact/errors.go	
+sym	go/seampact/errors.go	ContractError	interface	export	2	ContractError is an error the contract declares.
+sym	go/seampact/errors.go	ErrorDetail	struct	export	3	ErrorDetail is what the boundary renders of a contract error.
+sym	go/seampact/errors.go	Failure	struct	export	2	Failure says where an unexpected error happened.
+sym	go/seampact/errors.go	Violation	struct	export	2	Violation is what an app input rule refuses: its rule, answered as app.<rule>, and the JSON Pointer of the value inside the part of the r...
+file	go/seampact/header.go	
+sym	go/seampact/header.go	decodeHeaders	function	private	2	decodeHeaders gives the declared headers by their lower-case name.
+sym	go/seampact/header.go	headerText	function	private	3	headerText joins the values of a header, each byte read as Latin-1, as Node reads them: the request fingerprints of the two servers have ...
+file	go/seampact/hook.go	
+sym	go/seampact/hook.go	Decision	type	export	2	Decision is the answer of a hook that decides a right or a rule.
+sym	go/seampact/hook.go	ResolvedScope	struct	export	2	ResolvedScope is a scope the app resolved.
+sym	go/seampact/hook.go	ScopeValue	function	export	3	ScopeValue is the value the app attached to a scope; it is false for another type than T.
+file	go/seampact/idempotency_store.go	
+sym	go/seampact/idempotency_store.go	ClaimID	struct	export	4	ClaimID names one claim: the digest of the caller's key and a random token of the request that owns it.
+sym	go/seampact/idempotency_store.go	IdempotencyBegin	struct	export	3	IdempotencyBegin is the store's answer to a claim.
+sym	go/seampact/idempotency_store.go	IdempotencyBegin.LogValue	method	export	2	LogValue shows the state and the reply's status: slog's JSON handler does not ask the reply itself.
+sym	go/seampact/idempotency_store.go	IdempotencyClaim	struct	export	3	IdempotencyClaim is what a request asks the store to record.
+sym	go/seampact/idempotency_store.go	IdempotencyState	type	export	3	IdempotencyState is what a store found under a key.
+sym	go/seampact/idempotency_store.go	IdempotencyStore	interface	export	2	IdempotencyStore keeps the claims and the replies of the app's idempotent operations.
+file	go/seampact/issue.go	
+sym	go/seampact/issue.go	Issue	struct	export	2	Issue is one rule of the contract a request breaks.
+sym	go/seampact/issue.go	RequestPart	type	export	2	RequestPart is the part of a request an issue is about, as a reply names it.
+sym	go/seampact/issue.go	pointerStep	function	private	2	pointerStep is a name as one step of a JSON Pointer.
+file	go/seampact/json_number.go	
+sym	go/seampact/json_number.go	Value.Float64	method	export	2	Float64 is the double nearest to a number; it is false for another value.
+sym	go/seampact/json_number.go	Value.Int64	method	export	2	Int64 is the exact value of a whole number; it is false for another value, and past an int64.
+sym	go/seampact/json_number.go	isDigit	function	private	3	
+sym	go/seampact/json_number.go	numberValue	function	private	2	numberValue keeps the text of a number in JSON's grammar.
+sym	go/seampact/json_number.go	parseNumber	function	private	2	parseNumber reads a parameter's text; it is false for what JSON does not write as a number, such as +1 or 0x10.
+sym	go/seampact/json_number.go	wholeDigits	function	private	3	wholeDigits writes a number without fraction nor exponent; it is false for one that is not whole or has more digits than an int64.
+file	go/seampact/json_value.go	
+sym	go/seampact/json_value.go	Value	struct	export	2	Value is one decoded JSON value of a request, which the generated checks read.
+sym	go/seampact/json_value.go	Value.readChild	method	private	2	
+sym	go/seampact/json_value.go	decodeJSON	function	private	2	decodeJSON reads one JSON value: bytes after it, a name twice, a lone surrogate, a number past every double or a nesting past maxJSONDept...
+sym	go/seampact/json_value.go	member	struct	private	3	member is one member of an object.
+sym	go/seampact/json_value.go	readContainer	function	private	2	
+sym	go/seampact/json_value.go	readValue	function	private	2	
+sym	go/seampact/json_value.go	textValue	function	private	2	textValue is a string.
+file	go/seampact/optional.go	
+sym	go/seampact/optional.go	Null	function	export	2	Null is a present null.
+sym	go/seampact/optional.go	Optional	type	export	2	Optional is a member that may be absent, null or a value.
+sym	go/seampact/optional.go	Some	function	export	2	Some is a present value.
+sym	go/seampact/optional.go	T.Format	method	export	2	Format prints the value as its own type does, so that a type which hides its content stays hidden.
+sym	go/seampact/optional.go	T.Get	method	export	2	Get returns the value; it is false when the member is absent or null.
+sym	go/seampact/optional.go	T.IsNull	method	export	2	IsNull reports a present null.
+sym	go/seampact/optional.go	T.IsZero	method	export	2	IsZero reports an absent member, which the omitzero tag then leaves out.
+sym	go/seampact/optional.go	T.LogValue	method	export	2	LogValue is the value as its own type logs it.
+sym	go/seampact/optional.go	T.MarshalJSONTo	method	export	2	MarshalJSONTo writes the value, or null without one.
+sym	go/seampact/optional.go	optionalState	type	private	2	
+file	go/seampact/parameter.go	
+sym	go/seampact/parameter.go	ListForm	type	export	2	ListForm is how a parameter writes a list.
+sym	go/seampact/parameter.go	Parameter	struct	export	2	Parameter is a path, query or header parameter the contract declares.
+sym	go/seampact/parameter.go	Parameter.decode	method	private	3	decode reads one occurrence of the parameter; of a repeated list, one item.
+sym	go/seampact/parameter.go	ScalarForm	type	export	2	ScalarForm is how a parameter writes one value.
+sym	go/seampact/parameter.go	ScalarForm.decode	method	private	6	
+sym	go/seampact/parameter.go	findParameter	function	private	2	findParameter is the zero Parameter, one text, for a name the contract does not declare.
+file	go/seampact/path.go	
+sym	go/seampact/path.go	between	function	private	3	between is the text, never empty, that has these two around it.
+sym	go/seampact/path.go	decodePath	function	private	2	decodePath gives the parameters of a matched path as an object.
+sym	go/seampact/path.go	decodePathText	function	private	3	decodePathText keeps a text with a malformed escape as received, as the Node servers do.
+sym	go/seampact/path.go	matchPath	function	private	2	matchPath finds the parameters of a contract path, such as /v1/tasks/{taskId}, in the path as received.
+sym	go/seampact/path.go	rawParameter	struct	private	2	rawParameter is a path parameter as received, still encoded.
+file	go/seampact/percent.go	
+sym	go/seampact/percent.go	escapedByte	function	private	2	
+sym	go/seampact/percent.go	hexDigit	function	private	3	
+sym	go/seampact/percent.go	percentDecoded	function	private	2	percentDecoded undoes the escapes of a text.
+file	go/seampact/query.go	
+sym	go/seampact/query.go	decodeFormText	function	private	4	decodeFormText reads + as a space, keeps a malformed escape and repairs what is not UTF-8.
+sym	go/seampact/query.go	decodeQuery	function	private	2	decodeQuery reads a raw query as a form.
+file	go/seampact/redacted.go	
+sym	go/seampact/redacted.go	redacted	struct	private	3	redacted hides from fmt and slog the struct that embeds it: a request may hold credentials.
+sym	go/seampact/redacted.go	redacted.Format	method	export	2	Format writes no value, whatever the verb.
+sym	go/seampact/redacted.go	redacted.LogValue	method	export	2	LogValue shows no value to slog.
+sym	go/seampact/redacted.go	writeText	function	private	2	
+file	go/seampact/reply.go	
+sym	go/seampact/reply.go	Reply	struct	export	2	Reply is what a generated result gives the boundary to encode.
+sym	go/seampact/reply.go	StoredResponse	struct	export	2	StoredResponse is an encoded reply, as an idempotency store keeps it.
+sym	go/seampact/reply.go	StoredResponse.Format	method	export	2	Format writes the status only, whatever the verb.
+sym	go/seampact/reply.go	StoredResponse.LogValue	method	export	2	LogValue shows the status only.
+file	go/seampact/request.go	
+sym	go/seampact/request.go	Request	struct	export	2	Request is what an adapter gives the core of a request: no framework type and no writer.
+sym	go/seampact/request.go	Request.announcesBody	method	private		
+sym	go/seampact/request.go	RequestContract	struct	export	2	RequestContract is what the contract says of an operation's request.
+sym	go/seampact/request.go	RequestContract.decode	method	private	2	decode is step 1 of the check order.
+sym	go/seampact/request.go	decodedRequest	struct	private	2	decodedRequest is a request in the contract's types, not checked yet.
+sym	go/seampact/request.go	malformedError	struct	private	3	malformedError is the 400 of a path parameter or a body that cannot be read at all.
+sym	go/seampact/request.go	malformedError.Error	method	export	2	
+sym	go/seampact/request.go	malformedError.Unwrap	method	export		
+sym	go/seampact/request.go	payloadTooLargeError	struct	private	3	payloadTooLargeError is the 413.
+sym	go/seampact/request.go	payloadTooLargeError.Error	method	export		
+file	go/seampact/utf8_repair.go	
+sym	go/seampact/utf8_repair.go	invalidSequenceLength	function	private	3	invalidSequenceLength counts the bytes of an invalid sequence that could have started a character (Unicode table 3-7).
+sym	go/seampact/utf8_repair.go	repairedUTF8	function	private	2	repairedUTF8 replaces what is not UTF-8 by U+FFFD, as the WHATWG decoder of the Node servers does: one for each start of a character that...
