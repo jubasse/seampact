@@ -11,6 +11,7 @@ mod content_coding;
 mod digest;
 mod error_contract;
 mod failure;
+mod field;
 mod headers;
 mod hook_result;
 mod idempotency;
@@ -42,6 +43,7 @@ pub use digest::{
 };
 pub use error_contract::{DelayHeader, DelayUnit, ErrorContract, ErrorFormat};
 pub use failure::{BoxError, Failure, RefusalRole};
+pub use field::Field;
 pub use headers::{FieldValue, Headers, HeadersIter};
 pub use hook_result::{Authentication, Decision, ScopeResolution};
 pub use idempotency::{Caller, Claimed, IdempotencyContract};
