@@ -9,6 +9,7 @@ sub	docs/adr/0023-laravel-target
 sub	docs/adr/0024-symfony-target	
 sub	docs/adr/0026-python-fastapi-target	
 sub	docs/adr/0027-django-targets	
+sub	docs/adr/0032-go-targets	
 file	docs/adr/0001-toolchain.md	Status: accepted.
 doc	docs/adr/0001-toolchain.md	#	ADR 0001: Toolchain		
 doc	docs/adr/0001-toolchain.md	##	Context		
@@ -407,12 +408,13 @@ doc	docs/adr/0031-rust-core.md	###	Building the port
 doc	docs/adr/0031-rust-core.md	##	Earlier decisions amended		seampact-compiler
 doc	docs/adr/0031-rust-core.md	##	Consequences		
 file	docs/adr/0032-go-targets.md	Status: accepted
-doc	docs/adr/0032-go-targets.md	#	ADR 0032: The Go server targets, echo and gin		generate
+doc	docs/adr/0032-go-targets.md	#	ADR 0032: The Go server targets, echo and gin		generate json validate
 doc	docs/adr/0032-go-targets.md	##	Context		
 doc	docs/adr/0032-go-targets.md	##	Options		
-doc	docs/adr/0032-go-targets.md	##	Decisions		generate
+doc	docs/adr/0032-go-targets.md	##	Decisions		generate json validate
 doc	docs/adr/0032-go-targets.md	###	Placement		
 doc	docs/adr/0032-go-targets.md	###	The generated tree		
+doc	docs/adr/0032-go-targets.md	###	The public API		
 doc	docs/adr/0032-go-targets.md	###	Handlers and types		generate
 doc	docs/adr/0032-go-targets.md	###	Errors		
 doc	docs/adr/0032-go-targets.md	###	Hooks		
@@ -421,7 +423,7 @@ doc	docs/adr/0032-go-targets.md	###	Idempotency
 doc	docs/adr/0032-go-targets.md	###	Routes		
 doc	docs/adr/0032-go-targets.md	###	Replies and errors		
 doc	docs/adr/0032-go-targets.md	###	Body		
-doc	docs/adr/0032-go-targets.md	###	App input rules		
+doc	docs/adr/0032-go-targets.md	###	App input rules		json validate
 doc	docs/adr/0032-go-targets.md	###	The boot check		
 doc	docs/adr/0032-go-targets.md	###	Runtime modules		
 doc	docs/adr/0032-go-targets.md	###	Names and format		generate

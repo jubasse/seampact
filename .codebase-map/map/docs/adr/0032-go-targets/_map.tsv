@@ -1,0 +1,3 @@
+dir	docs/adr/0032-go-targets		
+file	docs/adr/0032-go-targets/01-spike.md	The facts of "Context" come from probes of each framework alone.
+doc	docs/adr/0032-go-targets/01-spike.md	###	Spike		json
