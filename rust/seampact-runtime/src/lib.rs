@@ -1,0 +1,72 @@
+//! The framework-neutral steps the seampact Rust server targets run around an app's handlers.
+//!
+//! The code `seampact generate` writes into an app calls this crate, through the adapter crate of
+//! its framework. Every step is synchronous and names no framework, except the idempotency claim, which awaits
+//! the app's store.
+//!
+//! The feature `validator` adds `violations_from`, for input rules written with that crate. It needs Rust 1.88.
+
+mod canonical_json;
+mod content_coding;
+mod digest;
+mod error_contract;
+mod failure;
+mod headers;
+mod hook_result;
+mod idempotency;
+mod idempotency_guard;
+mod idempotency_store;
+mod identity;
+mod input_names;
+mod issue;
+mod json_number;
+mod method;
+mod operation;
+mod parameter;
+mod path_template;
+mod query;
+mod reply;
+mod request;
+mod request_body;
+mod response_contract;
+mod strict_json;
+mod task_spawner;
+mod template;
+#[cfg(feature = "validator")]
+mod validator_errors;
+mod violation;
+
+pub use digest::{
+    IdempotencyKeyParts, idempotency_key, request_fingerprint, strong_etag, throttle_key,
+};
+pub use error_contract::{DelayHeader, DelayUnit, ErrorContract, ErrorFormat};
+pub use failure::{BoxError, Failure, RefusalRole};
+pub use headers::{FieldValue, Headers, HeadersIter};
+pub use hook_result::{Authentication, Decision, ScopeResolution};
+pub use idempotency::{Caller, Claimed, IdempotencyContract};
+pub use idempotency_guard::IdempotencyGuard;
+pub use idempotency_store::{
+    ClaimId, IdempotencyBegin, IdempotencyClaim, IdempotencyStore, StoredReply,
+};
+pub use identity::{CredentialLocation, CredentialSource, Credentials, IdentityContract};
+pub use input_names::{InputNames, WireFields, WireMember, WireShape};
+pub use issue::{Issue, Issues, RequestPart};
+pub use method::Method;
+pub use operation::{ApiContract, FailureReply, OperationContract, RefusalContract};
+pub use parameter::{ParameterRule, ScalarDecoding, WireDecoding};
+pub use path_template::{PathSegment, PathTemplate};
+pub use reply::Reply;
+pub use request::{DecodedRequest, RequestContract, RequestHead, RequestRefusal};
+pub use request_body::{BodyContract, RawBody};
+pub use response_contract::{EmptyResponse, JsonResponse};
+pub use task_spawner::{StoreTask, TaskSpawner};
+pub use template::{
+    AbsentMember, EachTemplate, GroupTemplate, Literal, MemberName, ObjectTemplate, SlotPath,
+    Template, TemplateMember, TextPart,
+};
+#[cfg(feature = "validator")]
+pub use validator_errors::violations_from;
+pub use violation::Violation;
+
+/// This crate's version. The boot check compares it with the version of the generator that wrote the app's code.
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");

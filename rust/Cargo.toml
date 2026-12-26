@@ -1,0 +1,51 @@
+[workspace]
+resolver = "3"
+members = ["seampact-runtime"]
+
+[workspace.package]
+version = "2.0.0-alpha.1"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+repository = "https://github.com/jubasse/seampact"
+publish = false
+
+[workspace.dependencies]
+flate2 = "1.1.11"
+# The version rand 0.9 brings into an app's tree.
+getrandom = { version = "0.3.4", features = ["std"] }
+percent-encoding = "2.3.2"
+serde = { version = "1.0.229", default-features = false, features = ["std"] }
+# float_roundtrip parses a number to the nearest double, as the other servers do: the digests depend on it.
+# unbounded_depth lifts its limit of 128 levels: the runtime bounds the depth itself.
+serde_json = { version = "1.0.154", features = ["float_roundtrip", "unbounded_depth"] }
+# 0.11 declares Rust 1.88.
+sha2 = { version = "0.10.9", default-features = false }
+# Without `attributes`, whose macro crate brings syn.
+tracing = { version = "0.1.45", default-features = false, features = ["std"] }
+# Behind the feature of that name: it declares Rust 1.88, and its version is part of the runtime's API.
+validator = "0.21.0"
+# Tests.
+proptest = "1.6.0"
+ryu-js = "1.0.3"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+indexing_slicing = "deny"
+string_slice = "deny"
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+unreachable = "deny"
+exit = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+allow_attributes_without_reason = "deny"

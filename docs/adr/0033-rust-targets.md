@@ -39,14 +39,15 @@ Three crates on crates.io, at the generators' version ([ADR 0025](0025-runtime-p
 
 | Crate | Holds | Imports |
 |---|---|---|
-| `seampact-runtime` | neutral request and reply types (method, status, headers as bytes); the raw-path match, body decoding, issues, reply and error rendering; the hook result types, the idempotency store trait and its claim guard; the version constant | `serde`, `serde_json`, `flate2`, `form_urlencoded`, `percent-encoding`, `regex`, `sha2`, `tracing`; `validator` behind the feature of that name. No framework, no `http`, no tokio |
+| `seampact-runtime` | neutral request and reply types (method, status, headers as bytes); the raw-path match, body decoding, issues, reply and error rendering; the hook result types, the idempotency store trait and its claim guard; the version constant | `serde`, `serde_json`, `flate2`, `getrandom`, `percent-encoding`, `regex`, `sha2`, `tracing`; `validator` behind the feature of that name. No framework, no `http`, no tokio |
 | `seampact-axum` | the body read, the conversion of requests and replies, the panic catch, the guard's spawner, `Options` | `seampact-runtime`, `axum` 0.8, `tokio` (`rt`), `futures-util` |
 | `seampact-actix-web` | the same for actix-web | `seampact-runtime`, `actix-web` 4.18.2 or later without its default features, `futures-util` |
 
 - The steps in `seampact-runtime` are synchronous, and nothing there asks app code for `Send`. The one exception is the idempotency store: the trait is `Send + Sync` with `Send` futures, which both frameworks accept and real stores satisfy.
 - The crates live in a Cargo workspace of their own, `rust/`, beside `jvm/`, `php/` and `python/`. The root workspace's minimum Rust is its pinned toolchain (ADR 0031), which is too high for apps.
-- ADR 0025's guards apply to `seampact-runtime` and the adapter crate. `generate` reads both installed versions from the app's `Cargo.lock` (`runtime.missing`, `runtime.version-mismatch`), and the constructor checks both again at start (`runtime.generated-for-other-version`).
-- `Options`, `BootError`, `IdempotencyClaim`, `IdempotencyBegin`, `StoredReply` and `Violation` are `#[non_exhaustive]` with constructors, so a minor release can add to them.
+- ADR 0025's guards apply to `seampact-runtime` and the adapter crate. `generate` reads both installed versions from the app's `Cargo.lock` (`runtime.missing`, `runtime.version-mismatch`), and the constructor checks both again at start (`runtime.generated-for-other-version`). Each crate's version constant is Cargo's own at compile time (`CARGO_PKG_VERSION`), the exact version the app builds, so the release stamps the manifest only.
+- `Options`, `BootError`, `ClaimId`, `IdempotencyClaim`, `IdempotencyBegin`, `StoredReply` and `Violation` are `#[non_exhaustive]` with constructors, so a minor release can add to them.
+- The tables the generated code writes (`RequestContract`, `IdempotencyContract`, the templates and the others) have private fields: a `const` constructor takes what is required and a `const` `with_` method each optional part, so a patch can add the optional field ADR 0025 allows. The enums only generated code or an adapter writes are `#[non_exhaustive]`.
 - `seampact-axum` also exports its per-request steps (body read, conversions, panic catch) without an `axum::Router`, for an adapter whose router cannot merge one.
 - Rust has no launcher: the app downloads the binary (ADR 0031, "Launchers").
 
@@ -188,7 +189,7 @@ On actix-web the traits drop `Send`, `Sync` and `+ Send`, while the boxed errors
 - A type that holds a sensitive value gets a written `Debug` that prints `[redacted]`, the list being ADR 0023's [Redaction](0023-laravel-target/09-redaction.md). Serializing it still shows the value.
 - Every operation returns its generated `UpdateTaskResult`, an enum with one variant per success status, even with a single one. Each variant holds a struct with the body and the declared response headers; those the boundary writes itself, such as `Idempotency-Replayed`, are not among them. `From<Task>` is generated when the only success is a body without headers, so a handler writes `Ok(task.into())`. An undeclared status or code cannot be written. The error enums implement `Error` by hand, so the app needs no `thiserror`.
 - The app implements `From<AppError> for UpdateTaskErrors` to use `?`. `Internal` answers the api's 500 and calls the `on_unexpected_error` hook. `actix_web::Error` is not `Send`, so an actix-web app maps it first.
-- The principal is the generated struct of the contract (`UserPrincipal`): the boundary validates it and reads its members for bindings, scopes and the idempotency key (ADR 0012). The value of a resolved scope is an associated type, so the app's own. Record loaders wait, as on the other servers and for the reason ADR 0032 gives: a later release adds them through an entry key that names the resource types.
+- The principal is the generated struct of the contract (`UserPrincipal`): the boundary validates it and reads its members for scopes and the idempotency key (ADR 0012). The value of a resolved scope is an associated type, so the app's own. Record loaders wait, as on the other servers and for the reason ADR 0032 gives: a later release adds them through an entry key that names the resource types.
 
 `TasksHooks` has one method per identity, right (`decide_right_<name>`), rule (`decide_rule_<name>`) and scope the api uses, so a right and a rule of one name do not clash. The three hook results (authenticate, decide, resolve scope) also have an `Internal` variant for an unexpected failure, never read as allow. `on_unexpected_error` is its only method with a default body. It logs through `tracing`, by way of the runtime, and so do the boundary's own messages.
 
@@ -239,7 +240,7 @@ The order is ADR 0012's ([The check order](0012-access-hooks/05-the-check-order.
 | 1. malformed body, 400 | runtime | None: no `Json` extractor runs |
 | 2. authenticate | adapter awaits the hook | The hook's request view comes from the adapter crate and reads the extensions the app's own layers set. axum: `Body` is not `Sync`, so the request is split into parts and body before the first `.await` |
 | 3 to 5. requirements, scopes | runtime decides, adapter awaits the hooks | actix-web: the hook's view never hands out the `extensions()` borrow, since a later `extensions_mut()` would panic |
-| 6 to 8. input, restricted fields, bindings | runtime, on `validate.rs` | None. A failed conversion after a clean validation is a 500 |
+| 6 and 7. input, restricted fields | runtime, on `validate.rs` | None. A failed conversion after a clean validation is a 500 |
 | idempotency claim | runtime guard, adapter awaits | "Idempotency" |
 | 8b. app input rules | adapter awaits the rule | "App input rules" |
 | 9. handler | adapter awaits, a panic caught | A panic is the api's 500 on both, with `catch_unwind`. No effect under `panic = "abort"` |
@@ -247,8 +248,29 @@ The order is ADR 0012's ([The check order](0012-access-hooks/05-the-check-order.
 
 - In step 1, the raw path is an input the adapter gives to the runtime, never read back from the framework's routed URI, which may have been normalised.
 - The async orchestration is generated per operation in `router.rs`: 34 lines on axum and 38 on actix-web for one `PATCH`.
-- Patterns run on the `regex` crate: [ADR 0003 section 9](0003-schema-language/09-portable-regular-expressions.md) keeps only patterns a linear engine reads.
+- The value checks of step 6 (types, lengths, patterns, formats, unions) are generated into `validate.rs`; the runtime holds the list of issues they fill.
+- Patterns run on the `regex` crate, which `seampact-runtime` re-exports so that the app has one version of it and adds no dependency: [ADR 0003 section 9](0003-schema-language/09-portable-regular-expressions.md) keeps only patterns a linear engine reads.
 - The decoder refuses a duplicate member as a malformed body, as the Go targets do; `serde_json::Value` alone keeps the last.
+- The decoder follows the PHP and Python servers where Node accepts more. A client sees these differences; "400" is the invalid-request error of step 1:
+
+| Request | Rust | Node |
+|---|---|---|
+| A path parameter that is not UTF-8 (`%FF`) | 400, on that parameter | the validation reads the text still encoded |
+| A body that is not UTF-8 | 400 | the invalid bytes become U+FFFD |
+| A lone surrogate escape in a body (`"\ud800"`) | 400, as on Go | accepted |
+| A member twice in one object of a body | 400 | the last one counts |
+| A body nested deeper than 512 levels | 400 | no limit |
+| A number past every double in a body (`1e400`) | 400, before authentication | an issue of step 6, after it |
+| `Content-Encoding: br` | 415 | decoded, where the platform has a decoder |
+
+- Two answers follow Node where PHP differs. A path parameter that holds `;`, or decodes to `.` or `..`, is served; PHP answers 404. A body both over the limit and of another media type is a 415; PHP and Python answer 413.
+- `Content-Encoding: x-gzip` is a 415; PHP decodes it.
+- A gzip body of more than 1024 members is a 400: each member costs a decoder before authentication, and the other servers have no such limit.
+- A reply header that holds a control character other than a tab is the api's 500, before the reply is stored for a replay. Node finds it only when it writes the reply.
+- A negative delay writes no `Retry-After`; Node writes the negative number.
+- A cookie loses the spaces and tabs around it only, as RFC 6265 says; Node also drops a last byte 0xA0.
+- A decoded body of small objects takes about 83 times its bytes in memory. No server caps the number of values, so the Rust backend guide gives this factor beside `bodyLimit`.
+- A header is read as Latin-1, and a reply header given as text is written so, as on Node. A text with a character past U+00FF goes out as UTF-8, where Node refuses it.
 - `Options` takes a `client_address` function, defaulting to the connection's peer: `ConnectInfo` on axum, present only when the app serves with it, and `peer_addr()` on actix-web. The default reads no forwarded header. A throttle keyed on an absent address refuses the request.
 
 ### Idempotency
@@ -257,18 +279,20 @@ The store trait has the three calls of the other runtimes, with two additions: a
 
 ```rust
 pub trait IdempotencyStore: Send + Sync + 'static {
-    fn begin(&self, claim: &IdempotencyClaim) -> impl Future<Output = Result<IdempotencyBegin, StoreError>> + Send;
-    fn complete(&self, claim: &ClaimId, reply: StoredReply) -> impl Future<Output = Result<(), StoreError>> + Send;
-    fn abandon(&self, claim: &ClaimId) -> impl Future<Output = Result<(), StoreError>> + Send;
+    fn begin(&self, claim: &IdempotencyClaim) -> impl Future<Output = Result<IdempotencyBegin, BoxError>> + Send;
+    fn complete(&self, claim: &ClaimId, reply: StoredReply) -> impl Future<Output = Result<(), BoxError>> + Send;
+    fn abandon(&self, claim: &ClaimId) -> impl Future<Output = Result<(), BoxError>> + Send;
 }
 ```
 
-- `ClaimId` is the key and a random owner token. `IdempotencyClaim` holds it, with the request fingerprint, the operation and the contract's idempotency lifetime. `IdempotencyBegin` answers started, running, mismatch or the stored reply to replay.
+- `BoxError` is `Box<dyn Error + Send + Sync>`, the crate's one name for an error of the app: a store returns its own errors with `?`.
+- `ClaimId` is the key and a random owner token: 128 bits from `getrandom` 0.3, the version `rand` 0.9 already brings into an app. `IdempotencyClaim` holds it, with the request fingerprint, the operation and the contract's idempotency lifetime. `IdempotencyBegin` answers started, running, mismatch or the stored reply to replay.
 - `abandon` and `complete` change only a claim with that token, and `abandon` may be called twice. `complete` also stores the reply when the claim has expired and no other owner holds the key.
-- A guard holds the claim. It is armed before `begin` is awaited, since a cancelled or failed `begin` may already have recorded the claim, and disarmed when the handler's reply goes to `complete`. `complete` runs in a task of the guard's spawner that the route awaits, so a cancelled request still stores its reply. The store is `Arc<S>` and its futures are `Send`, which allows it.
+- A guard holds the claim. It is armed before `begin` is awaited, since a failed `begin` may already have recorded the claim, and disarmed when the handler's reply goes to `complete`. `begin` and `complete` each run in a task of the guard's spawner that the route awaits. A cancelled request still stores its reply, and one cancelled during `begin` releases its claim once the store has answered: released at once, the claim could be recorded after its release and answer 409 until it expires. A `complete` that fails is logged and releases nothing, since the handler has run; the reply goes out. The store is `Arc<S>` and its futures are `Send`, which allows it.
 - What is kept and what is released is ADR 0012's: a handler's 4xx is kept for replay unless marked `no-store`; a rule refusal, a 5xx and a `no-store` error release the claim.
 - A release for a refusal or an error reply is awaited before the reply goes out: when it was only spawned, an immediate retry got the "in progress" 409.
-- A release after a cancellation (a timeout layer, an axum disconnect, a panic) is spawned by the guard's `Drop`. axum uses the current tokio handle; actix-web the system arbiter, since a worker's own runtime is gone at shutdown. The adapter supplies the spawner of this release and of the `complete` task, since a framework may need its own task context around the store; `seampact-runtime` only takes it as a parameter.
+- A release after a cancellation (a timeout layer, an axum disconnect, a panic) is spawned by the guard's `Drop`. axum uses the current tokio handle; actix-web the system arbiter, since a worker's own runtime is gone at shutdown. The adapter supplies the spawner of this release and of the `begin` and `complete` tasks, since a framework may need its own task context around the store; `seampact-runtime` only takes it as a parameter.
+- The request table has to declare the key header as one text: the generator refuses a contract that types it otherwise, and `claim` answers an unexpected failure on such a table, since a request taken for one without a key would run every retry again.
 - **Every store must expire its claims.** A forced actix-web shutdown, a kill or a crash runs no guard. Expiry is part of the trait's contract. A running claim is kept for the contract's lifetime unless the app sets a shorter expiry, which must exceed its longest handler.
 - The idempotency key, the request fingerprint and the throttle bucket key have the same bytes as on the Node targets: the SHA-256 of the text `JSON.stringify` writes, with members sorted in UTF-16 order (array-index names first, in numeric order) and ECMAScript numbers. They are computed from the decoded JSON tree, never from the typed input. The strong ETag is the SHA-256, base64url, of the reply's body bytes, as on the Node targets. Shared vectors prove all four before the first release.
 
@@ -281,12 +305,12 @@ The guides state the difference: an axum disconnect cancels the handler and free
 ADR 0028 writes a rule in the configured validator library. Rust has none here, since the contract checks are generated, so the rules are the trait of `rules.rs`:
 
 - one method per operation with input, over the whole input as on Spring; the default accepts;
-- it returns the violations, each with its part, its pointer and its rule name, rendered `app.<name>`, or an error: a `Box<dyn Error + Send + Sync>` that is the api's 500 and releases the claim;
+- it returns the violations, each with its part, its pointer and its rule name, rendered `app.<name>` (`app.invalid`, logged once, for a name [ADR 0028](0028-app-input-rules.md) does not accept), or an error: a `Box<dyn Error + Send + Sync>` that is the api's 500 and releases the claim;
 - it takes `&Input`, so it can only refuse;
 - `NoRules` is the empty implementation;
 - a misspelt operation, a missing part and a rule on a relay do not compile, which replaces ADR 0028's boot refusals.
 
-The feature `validator` of `seampact-runtime` adds `violations_from(&ValidationErrors, table)`, for an app that keeps that crate inside its method. `validator` names Rust fields, even with serde renames, so `rules.rs` carries a table of wire names, looked up by path: a field name alone would mix two nested types. The app derives `Validate` on its own struct, with the generated field names; a path the table lacks points at its nearest known parent. Rejected: `ValidationErrors` as the return type, which imposes the crate and its minimum Rust on every app.
+The feature `validator` of `seampact-runtime` adds `violations_from(&ValidationErrors, table)`, for an app that keeps that crate inside its method. `validator` names Rust fields, even with serde renames, so `rules.rs` carries a table of wire names, looked up by path: a field name alone would mix two nested types. The app derives `Validate` on its own struct, with the generated field names; a path the table lacks points at its nearest known parent, and so does a map's entry, since `validator` numbers entries without giving their keys. The table is a graph of `static` values, so a type that contains itself has one. A rule on the whole input points at the body, or at the first part when there is none. Rejected: `ValidationErrors` as the return type, which imposes the crate and its minimum Rust on every app. The version of `validator` is part of the crate's public API: a later incompatible one gets a second feature beside this one.
 
 ### The boot check
 
@@ -335,6 +359,7 @@ An actix-web app on Rust 1.89 to 1.94 runs `cargo update tokio --precise 1.54.0`
 | `generate`, actix-web | more than 16 parameters in one path (`path.parameters.tooMany.unsupported`), where actix-web panics | shorten the path |
 | `generate`, actix-web | two entries with equal or nested base paths that both keep `catchAll: true` (`path.base.shared.unsupported`) | set `catchAll: false` on one |
 | `generate` | two items of one module, struct or trait equal after casing and the trailing `_` (`name.collision`) | rename one |
+| `generate` | an operation with principal bindings (step 8 of the check order) or principal requirements (step 3), as every server target does until a contract needs them | remove them, or the operation from `operations` |
 | `generate` | the other forms ADR 0012's [target obligations](0012-access-hooks/13-target-obligations.md) name | as that list says |
 | the generated route, on the request | a nest or a scope around the contract routes | set the entry's `mount` |
 | waits for an app that needs it | form, multipart, download and redirect bodies; native access (`artefacts.accessHooks: false`); native OpenAPI annotations; `time` and `chrono` types; every IR form absent from the reference contract | |
@@ -369,7 +394,7 @@ The spike ran on rustc 1.99.1, axum 0.8.9, actix-web 4.24.2, tokio 1.55.0 and va
 | Case | Result |
 |---|---|
 | synchronous steps under both frameworks; an actix-web handler and hook holding an `Rc` across `.await` | served |
-| axum `TimeoutLayer` during the handler; during `begin`, already recorded; during `complete` | released; released; still held, as wanted then. The design now runs `complete` in its own task ("Idempotency"), which axum-2 proves |
+| axum `TimeoutLayer` during the handler; during `begin`, already recorded; during `complete` | released; released; still held, as wanted then. The design now runs `begin` and `complete` in tasks of their own ("Idempotency"), which axum-2 proves |
 | client disconnect on axum; on actix-web | the future dropped and the claim released; the handler completed and its reply stored |
 | actix-web shutdown, release spawned on the worker; on the system arbiter | never released; released only when `main` lives on for a moment |
 | the same files as a module and as a crate, clippy with `-D warnings` | clean, with the two `allow`s in the module layout |
