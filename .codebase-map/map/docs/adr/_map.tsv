@@ -9,6 +9,7 @@ sub	docs/adr/0023-laravel-target
 sub	docs/adr/0024-symfony-target	
 sub	docs/adr/0026-python-fastapi-target	
 sub	docs/adr/0027-django-targets	
+sub	docs/adr/0032-go-targets	
 file	docs/adr/0001-toolchain.md	Status: accepted.
 doc	docs/adr/0001-toolchain.md	#	ADR 0001: Toolchain		
 doc	docs/adr/0001-toolchain.md	##	Context		
@@ -432,7 +433,7 @@ doc	docs/adr/0032-go-targets.md	###	Compatibility floors
 doc	docs/adr/0032-go-targets.md	###	The consumer and the proof		
 doc	docs/adr/0032-go-targets.md	##	Delivery		
 doc	docs/adr/0032-go-targets.md	##	What rests on reading alone		
-doc	docs/adr/0032-go-targets.md	##	Spike		json
+doc	docs/adr/0032-go-targets.md	##	Spike		
 doc	docs/adr/0032-go-targets.md	##	Consequences		
 doc	docs/adr/0032-go-targets.md	##	Traceability		
 file	docs/adr/0033-rust-targets.md	Status: accepted

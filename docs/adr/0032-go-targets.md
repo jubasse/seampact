@@ -309,18 +309,18 @@ type IdempotencyStore interface {
 - A prefixed group is accepted when its prefix is the start of `mount`, cut at a segment: `e.Group("/api")` serves a contract mounted on `/api`. The rest of each path is registered under it, so the final routes, `Check`, the wrappers, the OpenAPI document and the clients stay the same. gin gives the prefix through `BasePath`. echo's `Group` does not expose it, so the app states it at `RegisterGroup`, which compares it with the path echo returns. Any other prefix, one with a parameter or known only at run time included, is refused, and the message names the `mount` to set: `mount` stays the only source of the path (ADR 0011). `Group.Use` called after `RegisterGroup`, on a group whose prefix is the base path, replaces the api's 404 routes: `Check` refuses that and says to call `Use` first. The guide says that on echo a group with middleware replaces the app's 404 and turns 405 into 404 under its prefix, outside the api's base paths.
 - The raw path is an input the adapter gives to the core, since a framework may normalise the URL first: `URL.EscapedPath()` on echo and gin. The boundary matches it against the contract template and decodes each value itself. When that match and the route the framework ran differ, or a parameter is empty or holds a raw `/`, it answers the `notFound` 404 of ADR 0016. Engine flags such as gin's `UseRawPath` therefore change nothing it accepts.
 - `HEAD` is registered beside each `GET` and runs it, as ADR 0016 says. On echo the explicit route wins over `AutoHandleHEAD`, which changes nothing on a contract route.
-- gin parameters take the contract's names. When two operations differ at a position, the first name serves both. `Register` recovers gin's panic and returns an error with its message, which names the new route and the existing one, or the existing prefix up to the parameter whose name differs. The app must stop on it, since operations are missing. After a conflict the tree still serves every accepted route; only a malformed parameter name, which the generator never writes, breaks it.
+- gin parameters take the contract's names. When two operations differ at a position, the first name serves both. `Register` recovers gin's panic and returns an error with its message, which names the new route and the existing one or its prefix. The app must stop on it, since operations are missing.
 - A static `:` is escaped (`\:`) on both. gin rewrites it at the first request, so a route added after that answers 404. `Check` compares paths without the escape, since `Routes()` loses it at that request.
 
 ### Replies and errors
 
-The boundary encodes with `encoding/json/v2` and its own options and writes the status, headers and body once: no app serializer, gin build tag or error handler changes the wire. It recovers a panic on its own routes as an unknown error, except `http.ErrAbortHandler`: the core releases the claim and returns an abort outcome, and the adapter decides what the client sees. The echo adapter raises the panic again. On gin that does not end the connection: `gin.Recovery`, which `gin.Default` installs, swallows this panic and the client gets an empty 200, and `gin-contrib/timeout` answers its stack in debug mode. So the gin adapter answers the api's internal error while nothing of the reply is written, and raises the panic again once a hook or a middleware has written. A cut connection is then the only honest signal, and `gin.Recovery` hides it there too, as it does on a gin route of the app; the gin guide says so. An adapter whose framework runs handlers in a goroutine of its own must never raise it: nothing recovers it there, and the process exits. Once the client is gone, a handler's `context.Canceled` is not reported and the idempotency claim is released. The context the request came in with tells it, not the current one: a hook that cancels the context it leaves hides no error.
+The boundary encodes with `encoding/json/v2` and its own options and writes the status, headers and body once: no app serializer, gin build tag or error handler changes the wire. It recovers a panic on its own routes as an unknown error, except `http.ErrAbortHandler`: the core releases the claim and returns an abort outcome, and the adapter decides what the client sees. The echo adapter raises the panic again. On gin, `gin.Recovery` would turn it into an empty 200, so the gin adapter answers the api's internal error while nothing of the reply is written, and raises the panic again once a hook or a middleware has written: a cut connection is then the only honest signal. An adapter whose framework runs handlers in a goroutine of its own must never raise it: nothing recovers it there, and the process exits. Once the client is gone, a handler's `context.Canceled` is not reported and the idempotency claim is released. The context the request came in with tells it, not the current one: a hook that cancels the context it leaves hides no error.
 
-To know that a hook wrote, the echo adapter puts its own recording writer in the context while the steps run, and also reads `Committed` before and after them. `Committed` alone misses it: behind `Gzip`, a status without a body, or a body under `MinLength`, waits in the middleware's buffer. One case stays unseen: a middleware placed after `Gzip` that writes such a reply and then still calls `next`. Both replies then leave as one, longer than the declared length, and `net/http` sends an empty, cut response. The guide says that a middleware which answers must not call `next`.
+To know that a hook wrote, the echo adapter puts its own recording writer in the context while the steps run, and also reads `Committed` before and after them: `Committed` alone misses a short reply that waits in `Gzip`'s buffer. One case stays unseen: a middleware placed after `Gzip` that writes such a reply and then still calls `next`; the client gets an empty, cut response. The guide says that a middleware which answers must not call `next`.
 
-The gin adapter does the same with a writer of its own type, since gin's `Written` misses a body held by `gin-contrib/gzip` under its minimum length or by `gin-contrib/timeout`. A status that a hook sets without writing stays pending on gin, and the reply's status replaces it. What a middleware wrote before the boundary is read once, at entry, from `Written` and `Size`, and not after the request's deadline: `gin-contrib/timeout` then writes both without a lock. Two cases stay unseen, for a middleware that answers and still calls `Next`: a body under `gzip`'s minimum length, and a status alone behind `timeout`. The client then gets both replies mixed, and the guide says, as on echo, that a middleware which answers must not call `Next`.
+The gin adapter does the same with a writer of its own type, since gin's `Written` misses a body held by `gin-contrib/gzip` or `gin-contrib/timeout`. A status that a hook sets without writing stays pending on gin, and the reply's status replaces it. What a middleware wrote before the boundary is read once, at entry, from `Written` and `Size`, and not after the request's deadline: `gin-contrib/timeout` then writes both without a lock. Two cases stay unseen, for a middleware that answers and still calls `Next`: a body under `gzip`'s minimum length, and a status alone behind `timeout`. The client then gets both replies mixed, and the guide says, as on echo, that a middleware which answers must not call `Next`.
 
-The echo adapter sets `Content-Length`, and echo's `Gzip` removes it when it compresses. The gin adapter leaves it to `net/http`: `gin-contrib/gzip` sends a reply whose declared length is under its minimum as plain text labelled `gzip`. So on gin a reply over `net/http`'s buffer, and a `HEAD`, may carry no `Content-Length`, unlike on the other servers. The gin guide puts `gzip` after `timeout`: the other order loses compressed replies, without any boundary too. The guide names echo's `ContextTimeout` for timeouts, and not `http.TimeoutHandler` through `echo.WrapMiddleware`: once that one expires, the handler still runs on a context that echo has given to another request, with or without a contract route.
+The echo adapter sets `Content-Length`, and echo's `Gzip` removes it when it compresses. The gin adapter leaves it to `net/http`, since `gin-contrib/gzip` sends a reply whose declared length is under its minimum as plain text labelled `gzip`. So on gin a reply over `net/http`'s buffer, and a `HEAD`, may carry no `Content-Length`, unlike on the other servers. The guides give the order of these middlewares and the timeout to use ("Spike").
 
 No outgoing check is installed. ADR 0016 needs one because app filters may answer on a contract route; here, once the boundary's handler has started, only a hook can write besides it, which is reported ("The check order"). The targets thus have no `responses` nor `bodyValidation` option. A middleware that rewrites a reply afterwards is not checked, and the guide says so.
 
@@ -341,7 +341,7 @@ echo's wrapper also renders a 401, 403 or 429 that app middleware returned as an
 - The boundary reads the request body itself, under ADR 0016's limits on both the encoded and the decoded bytes. `gzip` and `deflate` are decoded; any other encoding answers 415, `br` included, unlike on the Node targets, since the standard library has no decoder for it. A corrupt stream is a malformed body, and so is a read that fails because the client left, which is not reported.
 - A read error that says the body is too large, `*http.MaxBytesError` or an error whose framework status is 413, is the contract's 413: an app's body limit placed before the boundary keeps the contract's answer. A limit that refuses the declared length first, as echo's `BodyLimit` does, answers the framework's own 413. On gin, `gin-contrib/size` writes its own 413 while the body is read: the client gets that one and the boundary reports it, so the gin guide names `http.MaxBytesReader`.
 - The JSON is decoded once, in strict mode, then checked, then converted. Bytes after the value are malformed, and so is a lone surrogate escape (`"\ud800"`), which `encoding/json/v2` refuses; the Node, PHP and Python servers answer the same 400, and Spring alone accepts it, since Jackson does. The contract's openness decides on unknown members, never a decoder default.
-- An app decompression middleware leaves `Content-Encoding` on echo: a body declared `gzip` without the gzip header is the malformed-body 400, and the log names the decompression middleware. A compressed request to such a route thus gets that 400 before any hook, signed or not, and a stream the middleware cannot open gets echo's own 500. v5.5.0 decodes `x-gzip` too, v5.4.7 does not. On gin, the decompression of `gin-contrib/gzip` removes the header and nothing can be detected: the decoded limit still holds, and a signature is checked over the same decoded bytes. It answers some requests itself, without a body: 415 for `x-gzip` or any coding but `gzip`, 400 for a body without the gzip header, an empty one included. The guide keeps such middleware off contract routes.
+- An app decompression middleware leaves `Content-Encoding` on echo: a body declared `gzip` without the gzip header is the malformed-body 400, before any hook, and the log names the decompression middleware. On gin, the decompression of `gin-contrib/gzip` removes the header and nothing can be detected: the decoded limit still holds, and a signature is checked over the same decoded bytes. The guide keeps such middleware off contract routes.
 
 ### App input rules
 
@@ -363,7 +363,7 @@ type InputRules struct {
 - The rule gets a copy made by generated clone functions, so it can only refuse. A body proof field is not in the type it receives.
 - An unknown operation, a part without input and a duplicate do not compile, and a relay operation has no field: ADR 0028's boot refusals become compile errors.
 - An app that keeps validator inside its function ends it with `return seampactvalidator.Violations(body, validate.StructCtx(ctx, body))`. The generated types carry no `validate` tag: the app registers its rules on them, with `RegisterStructValidationMapRules` or `RegisterStructValidation`.
-- `Violations` takes the validated value because validator's namespace alone does not give a pointer: a map key may hold `.`, `[` or `]`, and an embedded struct is named although it is no wire member. It follows the namespace along the value and reads the wire names in the `json` tags, so the app registers no tag name function. A place without a wire name, or two map keys that read alike, point at the nearest parent (ADR 0028). Another struct than the validated one is an error that names the fix, and any error that is not validator's comes back as it is, a joined one included.
+- `Violations` takes the validated value because validator's namespace alone does not give a pointer: a map key may hold `.`, `[` or `]`. It follows the namespace along the value and reads the wire names in the `json` tags, so the app registers no tag name function. A place without a wire name points at the nearest parent (ADR 0028). Another struct than the validated one is an error that names the fix, and any error that is not validator's comes back as it is, a joined one included.
 - It stops at the 100 issues a reply renders (ADR 0016), since a client chooses how many keys a map has. The issues of one map come in no fixed order, as validator reads it, so which ones are kept varies too.
 - For these pointers, the fields of the generated path, query and header types carry a `json` tag with the wire name, a header's in lower case. `seampact.Optional` has a `ValidatorValue` method, which validator reads as a pointer, nil when absent or null; the core does not import validator for it.
 - The rule's name is validator's tag. One of alternatives, such as `hexcolor|rgb`, is no usable name and answers `app.invalid` (ADR 0028) until the app gives it an alias. The guide says so, and that validator ignores a rule registered on a misspelt field and refuses a nil pointer without `omitnil`.
@@ -455,7 +455,7 @@ On gin, dispatching several mixed segments from one route was rejected: gin's ro
 | gin | v1.12.0 | the current release; its advisories are fixed by v1.9.1 ([index](https://vuln.go.dev/index/modules.json)) |
 | validator, optional | v10.30.6 | the version probed |
 
-CI runs each framework at its floor and at its latest release.
+CI runs each framework at its floor and at its latest release, on the newest 1.27 patch, as the sample apps do. A module cannot require a patched Go without forcing the app's toolchain, so the guide names Go 1.27.5, the lowest patch that `govulncheck` leaves clean ("Spike"). An adapter module requires its framework's floor, not its latest version: Go takes the highest version any module asks for, so an app could otherwise not stay on the floor.
 
 ### The consumer and the proof
 
@@ -467,7 +467,7 @@ Each lane is one PR and ends green.
 
 | Lane | Delivers | Proof |
 |---|---|---|
-| go-1 | the compile check: a hand-written boundary for `createTask`, `getTask` and `payments` on both frameworks, covering the nine points checked in "Spike" | tests at the floor and the latest versions |
+| go-1 | the compile check: a hand-written boundary for `createTask`, `getTask` and `payments` on both frameworks, covering the points of "Spike" | tests at the floor and the latest versions |
 | go-2 | `go/seampact`: decoding, path match, steps 1 to 10, idempotency, versions | unit tests; the shared vectors |
 | go-3 | the Go column of ADR 0007, the Go printer, the shared generator family: types, checks, errors, rules | naming vectors; goldens under `gofmt`, `go vet`, golangci-lint |
 | echo-1 | `go/seampactecho`, the `echo` generator, its compatibility row | golden compiled |
@@ -489,110 +489,7 @@ go-1 checked the points this section listed ("Spike"), but for the module paths 
 
 ## Spike
 
-When this ADR was accepted, no boundary was written and no contract was served. The facts of "Context" come from probes of each framework alone. For this ADR, a throwaway module outside the repository gave:
-
-| Case | Result |
-|---|---|
-| the registration, handler, type, error and hook samples, as first written, against echo v5.4.7 and v5.5.0; gin's `Router` interface and engine settings against v1.12.0 | `go vet` passes |
-| an app route registered on echo over a contract route | replaced; its `RouteInfo.Name` changed |
-| `errors.As` to `ContractError` on a value and on a pointer | both match |
-| a package that does not type-check under `__generated__/` | `go vet ./...` passes without seeing it; importing a valid one works |
-| the four module paths tagged `go/<module>/v2.0.0-trial.1` on one commit of the GitHub repository, fetched without the public proxy, the tags deleted since | `go get` resolves the four, and a program that imports the three adapters builds against the core |
-
-Probed later, outside the repository, on Go 1.27.2, gin v1.12.0 and echo v5:
-
-| Case | Result |
-|---|---|
-| `slog.NewJSONHandler` on a struct holding a value with `LogValue` | writes the secret; the text handler prints the redaction |
-| a type switch on result values, given a pointer | takes the default arm |
-| gin with `RedirectTrailingSlash` off and `RedirectFixedPath` on, `/v1/tasks/7/` and `/v1//tasks/7` | 301 |
-| `c.RouteInfo().Path` on echo | empty on the router's own 404 and 405, set on an app route |
-
-go-1's compile check, outside the repository, on Go 1.27.2 with `-race`:
-
-| Case | Result |
-|---|---|
-| generated-style checks over a tree read from `encoding/json/v2` tokens, a union nested in an array of its own type | every issue in one pass, with its pointer; checking and converting are one walk |
-| a sealed union decoded by its tag, absent and null told apart, then encoded through `MarshalJSONTo` on each arm | the same text comes back |
-| `1.0`, `1e2`, 2^53 + 1, `1e999999999` and `1e-999999999` read as `int64` | exact, or refused as `type` |
-| the canonical text and digest of each `canonical` case of `fixtures/vectors/digests.json` | equal |
-| `gzip` in several members, cut, or followed by stray bytes, `deflate`, `br`, a body already decoded, each read one byte at a time | as "Body" says |
-
-A hand-written boundary for `createTask`, `getTask` and `payments`, served by `net/http` on echo v5.4.7 and v5.5.0, with every request body sent in chunks of one byte:
-
-| Case | Result |
-|---|---|
-| `HEAD` and `GET` on `getTask`, with and without `AutoHandleHEAD` | 200 twice, the same `Content-Type` and `Content-Length`, one handler call each |
-| an app route over the contract's `GET` or `HEAD` | `Check` refuses it |
-| a gzip body behind `Decompress`, on `createTask` and on signed `payments` | the malformed-body 400; the log names the middleware; no hook runs |
-| the same on `payments`, with `Content-Encoding` removed as gin does | 204; 401 when one byte differs |
-| a hook that writes a body, a status or a flush, behind no middleware, `Recover`, `Gzip` with and without `MinLength`, `ContextTimeout` and `http.TimeoutHandler` | the hook's reply alone, one report; `Committed` stays false in three `Gzip` cases; no flush under `http.TimeoutHandler`, which has none |
-| a middleware that writes and calls `next`, behind the same | seen, but for `Gzip` with `MinLength`: an empty, cut 200 |
-| `http.ErrAbortHandler` and another panic in the handler, behind the same | the connection ends; `api.internal`; the claim is released both times |
-| a handler that outlives `ContextTimeout` | `api.internal`, one report, the claim released |
-| a handler of echo alone that outlives `http.TimeoutHandler` | a data race on echo's pooled context |
-
-The same boundary on gin v1.12.0:
-
-| Case | Result |
-|---|---|
-| three apis on one engine, two under one base path, and an app route under it, built with `-race`, without it, with `-gcflags=all=-l`, with `-trimpath -ldflags="-s -w"` and with `-cover` | `Check` accepts the apis and refuses the app route alone, a method value included |
-| a contract route refused over an app's same route, another parameter name or a catch-all | one error per route; the app's routes and the other operations still serve |
-| `createTask` and signed `payments` behind the decompression of `gin-contrib/gzip` v1.2.11, alone and with its compression | the answers of an uncompressed request; 401 when one byte differs or the signature covers the compressed bytes; a cut stream is the malformed-body 400, a decoded body over the limit the 413 |
-| 5000 random sets of eight routes, about 14,500 conflicts recovered, each set compared with an engine that never met its refused routes | the same `Routes()` and the same answers; with malformed parameter names too, other answers and panics while serving |
-| a hook that writes a body, a refusal, a status or a flush, behind eleven stacks of `Recovery`, `gin-contrib/gzip` v1.2.11 with and without a minimum length, and `gin-contrib/timeout` v1.2.6 | the answer of a bare gin route that does the same, one report; `Written` alone misses it behind `gzip` with a minimum length and behind `timeout` |
-| a middleware that writes and calls `Next`, behind the same | seen, but for the two cases of "Replies and errors" |
-| replies of 100 and 5000 bytes, a refusal, a 204 and a `HEAD`, behind the same | whole, and compressed ones decode; `timeout` inside `gzip` loses the long one, on gin alone too |
-| `http.ErrAbortHandler` in the handler, always raised again | the connection ends without `Recovery`; an empty 200 with it |
-| the same, answered while nothing is written | `api.internal` behind every stack; the claim is released |
-| the same after a hook wrote, raised again | the result of a bare gin route that does the same: the connection ends without `Recovery`, a 200 that looks whole with it |
-| an unknown path, another method, a trailing, double or percent-encoded slash, with each of `UseRawPath`, `UseEscapedPath` and `RemoveExtraSlash` | the contract's 404 under the base path, the app's own 404 or 405 elsewhere; no handler runs |
-| two parameter names at one position, a static `:`, three apis whose `NoRoute` are chained | each operation gets the contract's names; each api answers its own 404, and a base path that two claim goes to `next` |
-| a handler that waits for the deadline of `timeout`; one that ignores it, then a retry | the middleware's 408; the retry gets the kept 201, one handler call |
-| 8000 concurrent replies within 1 ms of that deadline | a whole 201 or a whole 408, no report, no data race |
-
-`createTask`, `getTask` and `payments` on Laravel Go (`go.laravel.com` v0.5.0, its latest release), with the same core, unchanged, and the same generated files but for the context type and the adapter:
-
-| Case | Result |
-|---|---|
-| the api listed as a `laravel.Package` in `Options.Packages`, called through `net/http` and through `laraveltest` | the contract's answers: the 201 and its replay, every issue at once, 401, 413 over Laravel's own body limit, 415, `gzip`, signed `payments`, `HEAD` beside `GET` |
-| `http.ErrAbortHandler` raised in a handler of Laravel alone | the process exits |
-| the same through the boundary, which returns a reply that raises it when Laravel writes, with the default timeout, another one and none | the connection ends, the claim is released, the next request is served |
-| a handler that outlives the route's timeout, then a retry | Laravel's 503, in its own format; the retry gets the kept 201, one handler call |
-| an app route on a contract route's shape; a more specific one; another one under the base path; a prefix on the router | the first stops the start; `Check` refuses the others, and a contract request answers `api.internal` |
-| an unknown path, another method, a trailing or percent-encoded slash, two apis, an app with a fallback page | the contract's 404 under each base path, the app's own answers elsewhere |
-| `GET /v1//channels` in an app with a fallback at its root; `OPTIONS` on a contract path | the app's page; Laravel's 200 with `Allow` |
-| `Precognition: true`; `X-HTTP-Method-Override: DELETE` on a `POST` | served as without it; routed as a `DELETE`, by a middleware the app can remove |
-| `net/http` compression around the contract's routes and around the app; one api value in two apps | whole replies; each app has its own check |
-
-The validator helper, on validator v10.30.6, with types shaped as the generated ones:
-
-| Case | Result |
-|---|---|
-| the namespaces validator gives with a `json` tag name function | an embedded struct's name is in them; the member `a.b` reads as two; the map key `x].city[z` reads as a nested member |
-| pointers of nested, embedded and optional structs, a union, items of lists, a generic type, headers, and map keys holding `.`, `[`, `]`, `/`, `~` or nothing, with and without a tag name function | the wire's |
-| a member with `json:"-"`, a map whose keys are no strings, two keys that read alike | the nearest parent's pointer |
-| about 550,000 random pairs of map keys in nested maps | the right pointer, or the map's when a key holds `]` |
-| `StructLevel.ReportError` with the wire name, the Go name or both; a list body through `Var` | the wire's |
-| no error, a wrapped one, another one, one joined with another, another struct's | none; violations; the last three stay errors |
-| 100,000 refused keys; one key of a million bytes made of `].` | under 1 ms each |
-| `omitnil` on a `seampact.Optional` whose `ValidatorValue` returns a bare nil, then a nil pointer | refused; skipped |
-| a rule on `createTask` served by echo v5.4.7 and v5.5.0, then the corrected body under the same key | 400 with `app.alphanum` on `/title` and `app.max` on `/effort`, the handler not called; 201 |
-
-`govulncheck` v1.11.0 on the adapter modules alone:
-
-| Case | Result |
-|---|---|
-| the gin adapter with gin v1.12.0's own minimums, on Go 1.27.2 | affected by 7 advisories: 5 in `x/net` v0.51.0, one of them in Go's own copy too, 1 in `quic-go` v0.59.0, 1 in `net/http` alone; those of `x/crypto` v0.48.0 are not reached |
-| the same with the versions of "Runtime modules", or `x/net` v0.65.0, `x/crypto` v0.62.0 and `quic-go` v0.67.0, on Go 1.27.5 | none, called or not |
-| the latter on Go 1.27.2 | 3, all in the standard library, `encoding/json/v2` included; fixed by Go 1.27.5 |
-| the echo adapter with echo v5.4.7, on Go 1.27.5 | none |
-| the validator helper with validator v10.30.6's own minimums, on Go 1.27.5 | none reached |
-| the gin tests of this section with `x/net` v0.64.0 and `quic-go` v0.60.0, then with the latest versions, on Go 1.27.5 | pass |
-
-A module cannot require a patched Go for the app without forcing its toolchain, so the guide names Go 1.27.5 as the lowest patch release these scans leave clean. CI and the sample apps use the newest 1.27 patch.
-
-The adapter module must require echo's floor, not its latest version: Go takes the highest version any module asks for, so an app could otherwise not stay on the floor.
+What was probed or served, with its results, and the framework facts kept for the guides: [0032-go-targets/01-spike.md](0032-go-targets/01-spike.md).
 
 ## Consequences
 
