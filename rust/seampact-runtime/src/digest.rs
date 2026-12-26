@@ -2,10 +2,10 @@
 
 use std::fmt;
 
-use serde_json::{Map, Value};
+use serde_json::Value;
 use sha2::{Digest, Sha256};
 
-use crate::canonical_json;
+use crate::canonical_json::{self, CanonicalInput};
 use crate::method::Method;
 use crate::request::DecodedRequest;
 
@@ -72,9 +72,9 @@ impl fmt::Debug for IdempotencyKeyParts<'_> {
 pub fn idempotency_key(parts: &IdempotencyKeyParts<'_>) -> String {
     let principal_digest = parts
         .principal
-        .map_or_else(String::new, |principal| list_digest(&[principal]));
+        .map_or_else(String::new, |principal| list_digest([principal]));
 
-    list_digest(&[
+    list_digest([
         &Value::from(parts.api),
         &Value::from(parts.operation),
         &Value::from(parts.identity.unwrap_or_default()),
@@ -95,33 +95,34 @@ pub fn request_fingerprint(
     request: &DecodedRequest,
     counted_headers: &[&str],
 ) -> String {
-    let headers: Map<String, Value> = request
+    let headers = request
         .headers()
         .iter()
         .filter(|(name, _)| counted_headers.contains(&name.as_str()))
-        .map(|(name, value)| (name.clone(), value.clone()))
+        .map(|(name, value)| (name.as_str(), CanonicalInput::Value(value)))
         .collect();
 
-    let mut input = Map::new();
-    input.insert("path".to_owned(), Value::Object(request.path().clone()));
-    input.insert("query".to_owned(), Value::Object(request.query().clone()));
-    input.insert("headers".to_owned(), Value::Object(headers));
+    let mut input = vec![
+        ("path", CanonicalInput::Object(request.path())),
+        ("query", CanonicalInput::Object(request.query())),
+        ("headers", CanonicalInput::Members(headers)),
+    ];
 
     if let Some(body) = request.body() {
-        input.insert("body".to_owned(), body.clone());
+        input.push(("body", CanonicalInput::Value(body)));
     }
 
-    list_digest(&[
-        &Value::from(method.as_str().to_ascii_lowercase()),
-        &Value::from(contract_path),
-        &Value::Object(input),
+    list_digest([
+        CanonicalInput::Value(&Value::from(method.as_str().to_ascii_lowercase())),
+        CanonicalInput::Value(&Value::from(contract_path)),
+        CanonicalInput::Members(input),
     ])
 }
 
 /// The fixed-size key of a throttle bucket, from the values the contract keys it on.
 #[must_use]
 pub fn throttle_key(api: &str, bucket: &str, values: Vec<Value>) -> String {
-    list_digest(&[
+    list_digest([
         &Value::from(api),
         &Value::from(bucket),
         &Value::Array(values),
@@ -134,10 +135,12 @@ pub fn strong_etag(body: &[u8]) -> String {
     format!("\"{}\"", base64_url(&Sha256::digest(body)))
 }
 
-fn list_digest(values: &[&Value]) -> String {
+fn list_digest<'request>(
+    inputs: impl IntoIterator<Item = impl Into<CanonicalInput<'request>>>,
+) -> String {
     format!(
         "{:x}",
-        Sha256::digest(canonical_json::canonical_list(values))
+        Sha256::digest(canonical_json::canonical_list(inputs))
     )
 }
 
@@ -188,12 +191,12 @@ mod tests {
 
         for vector in canonical {
             let parts: Vec<&Value> = vector["parts"].as_array().unwrap().iter().collect();
-            let text = canonical_json::canonical_list(&parts);
+            let text = canonical_json::canonical_list(parts.iter().copied());
 
             assert_eq!(vector["text"], text, "vector {}", vector["name"]);
             assert_eq!(
                 vector["hex"],
-                list_digest(&parts),
+                list_digest(parts.iter().copied()),
                 "vector {}",
                 vector["name"]
             );

@@ -10,12 +10,30 @@ const PLAIN_POINT_MAX: i32 = 21;
 /// And at least this far left: `0.000001` is plain, `1e-7` is not.
 const PLAIN_POINT_MIN: i32 = -5;
 
+/// What a digest reads, borrowed: a request's body may be large.
+pub(crate) enum CanonicalInput<'request> {
+    /// One value.
+    Value(&'request Value),
+    /// An object by its members.
+    Object(&'request Map<String, Value>),
+    /// An object put together from members that live apart.
+    Members(Vec<(&'request str, CanonicalInput<'request>)>),
+}
+
+impl<'request> From<&'request Value> for CanonicalInput<'request> {
+    fn from(value: &'request Value) -> Self {
+        Self::Value(value)
+    }
+}
+
 /// The canonical text of a list of values.
 ///
 /// Recurses once per nesting level of the values: the body decoder bounds a request's.
-pub(crate) fn canonical_list(values: &[&Value]) -> String {
+pub(crate) fn canonical_list<'request>(
+    inputs: impl IntoIterator<Item = impl Into<CanonicalInput<'request>>>,
+) -> String {
     let mut text = String::new();
-    push_list(&mut text, values.iter().copied());
+    push_list(&mut text, inputs.into_iter().map(Into::into), push_input);
 
     text
 }
@@ -26,6 +44,14 @@ pub(crate) fn canonical_value(value: &Value) -> String {
     push_value(&mut text, value);
 
     text
+}
+
+fn push_input(text: &mut String, input: CanonicalInput<'_>) {
+    match input {
+        CanonicalInput::Value(value) => push_value(text, value),
+        CanonicalInput::Object(members) => push_object(text, members),
+        CanonicalInput::Members(members) => push_members(text, members, push_input),
+    }
 }
 
 fn push_value(text: &mut String, value: &Value) {
@@ -39,12 +65,16 @@ fn push_value(text: &mut String, value: &Value) {
             None => text.push_str("null"),
         },
         Value::String(string) => push_string(text, string),
-        Value::Array(items) => push_list(text, items),
+        Value::Array(items) => push_list(text, items, push_value),
         Value::Object(members) => push_object(text, members),
     }
 }
 
-fn push_list<'value>(text: &mut String, items: impl IntoIterator<Item = &'value Value>) {
+fn push_list<Item>(
+    text: &mut String,
+    items: impl IntoIterator<Item = Item>,
+    push_item: impl Fn(&mut String, Item),
+) {
     text.push('[');
 
     for (index, item) in items.into_iter().enumerate() {
@@ -52,26 +82,38 @@ fn push_list<'value>(text: &mut String, items: impl IntoIterator<Item = &'value 
             text.push(',');
         }
 
-        push_value(text, item);
+        push_item(text, item);
     }
 
     text.push(']');
 }
 
 fn push_object(text: &mut String, members: &Map<String, Value>) {
-    let mut sorted: Vec<(&String, &Value)> = members.iter().collect();
-    sorted.sort_unstable_by(|(left, _), (right, _)| compare_names(left, right));
+    let members = members
+        .iter()
+        .map(|(name, value)| (name.as_str(), value))
+        .collect();
+
+    push_members(text, members, push_value);
+}
+
+fn push_members<Member>(
+    text: &mut String,
+    mut members: Vec<(&str, Member)>,
+    push_member: impl Fn(&mut String, Member),
+) {
+    members.sort_unstable_by(|(left, _), (right, _)| compare_names(left, right));
 
     text.push('{');
 
-    for (index, (name, value)) in sorted.into_iter().enumerate() {
+    for (index, (name, value)) in members.into_iter().enumerate() {
         if index > 0 {
             text.push(',');
         }
 
         push_string(text, name);
         text.push(':');
-        push_value(text, value);
+        push_member(text, value);
     }
 
     text.push('}');
@@ -200,7 +242,7 @@ mod tests {
         let object = json!({"b": 1, "": 2, "00": 3, "+1": 4, "4294967295": 5, "4294967294": 6, "0": 7, "10": 8, "9": 9});
 
         assert_eq!(
-            canonical_list(&[&object]),
+            canonical_list([&object]),
             r#"[{"0":7,"9":9,"10":8,"4294967294":6,"":2,"+1":4,"00":3,"4294967295":5,"b":1}]"#
         );
     }
