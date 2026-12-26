@@ -33,19 +33,32 @@ func pointerStep(name string) string { return "/" + pointerEscapes.Replace(name)
 // maxReportedIssues is the most issues a reply reports, as on every seampact server.
 const maxReportedIssues = 100
 
-// Issues collects what a request gets wrong, in the order it is found. The first hundred are kept, since a reply
-// reports no more. For generated code; its zero value is ready to use.
-type Issues struct{ list []Issue }
+// maxPointerBytes ends the list once its pointers hold as much. A pointer repeats the names the client sent: one long
+// map key over a hundred wrong values would otherwise be answered a hundred times.
+const maxPointerBytes = 64 << 10
+
+// Issues collects what a request gets wrong, in the order it is found. It stops at a hundred issues, or once their
+// pointers hold maxPointerBytes, so that the reply never grows much past the request. For generated code; its zero
+// value is ready to use.
+type Issues struct {
+	list         []Issue
+	pointerBytes int
+}
 
 // Any tells whether the request breaks a rule.
 func (i *Issues) Any() bool { return len(i.list) > 0 }
 
-func (i *Issues) isFull() bool { return len(i.list) >= maxReportedIssues }
+func (i *Issues) isFull() bool {
+	return len(i.list) >= maxReportedIssues || i.pointerBytes >= maxPointerBytes
+}
 
 func (i *Issues) add(issue Issue) {
-	if !i.isFull() {
-		i.list = append(i.list, issue)
+	if i.isFull() {
+		return
 	}
+
+	i.list = append(i.list, issue)
+	i.pointerBytes += len(issue.Pointer)
 }
 
 // value is the `issues` datum of an invalid request.

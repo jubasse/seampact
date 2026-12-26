@@ -215,6 +215,35 @@ func TestIssues_KeepsTheFirstHundred(t *testing.T) {
 	}
 }
 
+func TestIssues_StopsOnceItsPointersAreLong(t *testing.T) {
+	for _, test := range []struct {
+		keyBytes, want int
+	}{
+		{keyBytes: 1_000_000, want: 1},
+		{keyBytes: maxPointerBytes/2 - len("/") - len("/0"), want: 2},
+		{keyBytes: maxPointerBytes / 200, want: 100},
+	} {
+		var issues Issues
+
+		body := `{"` + strings.Repeat("k", test.keyBytes) + `":[0` + strings.Repeat(",0", 99) + `]}`
+		object, _ := bodyCursor(t, body, &issues).Object()
+
+		for _, list := range object.Members() {
+			for _, item := range list.Items() {
+				item.Text()
+			}
+		}
+
+		if got := len(issues.list); got != test.want {
+			t.Errorf("a key of %d bytes gives %d issues, want %d", test.keyBytes, got, test.want)
+		}
+
+		if reply := appendJSON(nil, issues.value()); len(reply) > len(body)+2*maxPointerBytes {
+			t.Errorf("a body of %d bytes is answered %d bytes of issues", len(body), len(reply))
+		}
+	}
+}
+
 func TestMultipleOf_RefusesABadDivisor(t *testing.T) {
 	for _, divisor := range []string{"0", "-1", "x", ""} {
 		func() {

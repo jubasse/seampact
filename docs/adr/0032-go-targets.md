@@ -322,6 +322,8 @@ The gin adapter does the same with a writer of its own type, since gin's `Writte
 
 The echo adapter sets `Content-Length`, and echo's `Gzip` removes it when it compresses. The gin adapter leaves it to `net/http`, since `gin-contrib/gzip` sends a reply whose declared length is under its minimum as plain text labelled `gzip`. So on gin a reply over `net/http`'s buffer, and a `HEAD`, may carry no `Content-Length`, unlike on the other servers. The guides give the order of these middlewares and the timeout to use ("Spike").
 
+The reply to an invalid request stops at 100 issues, or once their pointers hold 64 KiB, and always keeps the first one: a pointer repeats the names the client sent, so one long map key over many wrong values would otherwise make a reply many times the size of the request.
+
 No outgoing check is installed. ADR 0016 needs one because app filters may answer on a contract route; here, once the boundary's handler has started, only a hook can write besides it, which is reported ("The check order"). The targets thus have no `responses` nor `bodyValidation` option. A middleware that rewrites a reply afterwards is not checked, and the guide says so.
 
 Go compiles a literal that omits a required field. So the generated encoder refuses, as an unexpected error, an enum value the contract does not list and a nil union that is required. A forgotten string, number or date-time still leaves as its zero value: the guide says so and names the `exhaustruct` linter.
