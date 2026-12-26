@@ -1,0 +1,98 @@
+package seampact
+
+import (
+	"net/http"
+	"strings"
+)
+
+const bearerScheme = "Bearer"
+
+// cookieWhitespace may stand around the name and the value of a cookie (RFC 6265 section 5.2).
+const cookieWhitespace = " \t"
+
+// CredentialPlace is where a request carries a credential.
+type CredentialPlace int
+
+// The places of a credential.
+const (
+	// CredentialInBearer is the Authorization header, after Bearer.
+	CredentialInBearer CredentialPlace = iota
+	// CredentialInCookie is the cookie of the source's name.
+	CredentialInCookie
+	// CredentialInHeader is the header of the source's name.
+	CredentialInHeader
+)
+
+// CredentialSource is a security scheme of the contract and where its credential is. For generated code.
+type CredentialSource struct {
+	Scheme string
+	Place  CredentialPlace
+	// Name is the cookie's or the header's, empty for a bearer token.
+	Name string
+}
+
+func (s CredentialSource) read(header http.Header) (string, bool) {
+	switch s.Place {
+	case CredentialInCookie:
+		return cookie(header, s.Name)
+	case CredentialInHeader:
+		return headerText(header, s.Name)
+	default:
+		return bearerToken(header)
+	}
+}
+
+// Credentials are those of a request, by the security scheme of each, for the hook to check. They print as
+// [redacted].
+type Credentials struct {
+	redacted
+
+	carried   []carriedCredential
+	csrfToken string
+	hasCSRF   bool
+}
+
+type carriedCredential struct {
+	source CredentialSource
+	value  string
+}
+
+// Get is the credential of a scheme, each of its bytes read as Latin-1; it is false when the request has none.
+func (c Credentials) Get(scheme string) (string, bool) {
+	for _, each := range c.carried {
+		if each.source.Scheme == scheme {
+			return each.value, true
+		}
+	}
+
+	return "", false
+}
+
+// CSRFToken is the CSRF header of a write that carries a cookie. The boundary only asks for one: the hook checks it.
+func (c Credentials) CSRFToken() (string, bool) { return c.csrfToken, c.hasCSRF }
+
+func bearerToken(header http.Header) (string, bool) {
+	authorization, _ := headerText(header, "Authorization")
+
+	scheme, token, hasToken := strings.Cut(authorization, " ")
+	if !hasToken || !strings.EqualFold(scheme, bearerScheme) {
+		return "", false
+	}
+
+	return strings.TrimLeft(token, " "), true
+}
+
+// cookie is the first of that name. HTTP/2 may send one Cookie field per cookie.
+func cookie(header http.Header, name string) (string, bool) {
+	for _, field := range header.Values("Cookie") {
+		for pair := range strings.SplitSeq(field, ";") {
+			sentName, value, isPair := strings.Cut(pair, "=")
+
+			if isPair && strings.Trim(sentName, cookieWhitespace) == name {
+				return latin1Text(strings.Trim(value, cookieWhitespace)), true
+			}
+		}
+	}
+
+	return "", false
+}

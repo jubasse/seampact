@@ -53,6 +53,16 @@ sym	go/seampact/content_coding.go	gunzip	function	private	2
 sym	go/seampact/content_coding.go	inflate	function	private	2	
 sym	go/seampact/content_coding.go	parseContentCoding	function	private	2	parseContentCoding is false for a coding, or a list of them, that the boundary does not read.
 sym	go/seampact/content_coding.go	readAtMost	function	private	4	readAtMost reads to the end, or fails past the limit, where io.LimitReader alone would cut in silence.
+file	go/seampact/credentials.go	
+sym	go/seampact/credentials.go	CredentialPlace	type	export	2	CredentialPlace is where a request carries a credential.
+sym	go/seampact/credentials.go	CredentialSource	struct	export	2	CredentialSource is a security scheme of the contract and where its credential is.
+sym	go/seampact/credentials.go	CredentialSource.read	method	private		
+sym	go/seampact/credentials.go	Credentials	struct	export	2	Credentials are those of a request, by the security scheme of each, for the hook to check.
+sym	go/seampact/credentials.go	Credentials.CSRFToken	method	export	2	CSRFToken is the CSRF header of a write that carries a cookie.
+sym	go/seampact/credentials.go	Credentials.Get	method	export	2	Get is the credential of a scheme, each of its bytes read as Latin-1; it is false when the request has none.
+sym	go/seampact/credentials.go	bearerToken	function	private	2	
+sym	go/seampact/credentials.go	carriedCredential	struct	private	2	
+sym	go/seampact/credentials.go	cookie	function	private	7	cookie is the first of that name.
 file	go/seampact/cursor.go	
 sym	go/seampact/cursor.go	Cursor	struct	export	2	Cursor is a value of a request, its place, and where its issues go.
 sym	go/seampact/cursor.go	Cursor.Boolean	method	export	2	Boolean reads a boolean.
@@ -106,7 +116,8 @@ sym	go/seampact/failure_reply.go	Operation.refusalError	method	private	2
 sym	go/seampact/failure_reply.go	failureReply	struct	private	2	failureReply is the reply of a request that fails.
 file	go/seampact/header.go	
 sym	go/seampact/header.go	decodeHeaders	function	private	2	decodeHeaders gives the declared headers by their lower-case name.
-sym	go/seampact/header.go	headerText	function	private	3	headerText joins the values of a header, each byte read as Latin-1, as Node reads them: the request fingerprints of the two servers have ...
+sym	go/seampact/header.go	headerText	function	private	3	headerText joins the values of a header.
+sym	go/seampact/header.go	latin1Text	function	private	3	latin1Text reads each byte as Latin-1, as Node reads a header: the request fingerprints of the two servers have to agree.
 file	go/seampact/hook.go	
 sym	go/seampact/hook.go	Answered	function	export	2	Answered is the principal or the scope a hook returns, a pointer or an interface.
 sym	go/seampact/hook.go	Decide	function	export	2	Decide lets a caller go on when a deciding hook answers Allow alone.
@@ -125,6 +136,11 @@ sym	go/seampact/idempotency_store.go	IdempotencyBegin.LogValue	method	export	2	L
 sym	go/seampact/idempotency_store.go	IdempotencyClaim	struct	export	3	IdempotencyClaim is what a request asks the store to record.
 sym	go/seampact/idempotency_store.go	IdempotencyState	type	export	3	IdempotencyState is what a store found under a key.
 sym	go/seampact/idempotency_store.go	IdempotencyStore	interface	export	2	IdempotencyStore keeps the claims and the replies of the app's idempotent operations.
+file	go/seampact/identity.go	
+sym	go/seampact/identity.go	IdentityContract	struct	export	2	IdentityContract is what the contract says of the caller of an operation.
+sym	go/seampact/identity.go	IdentityContract.CheckPrincipal	method	export	2	CheckPrincipal runs the generated check of its schema on the principal a hook returned.
+sym	go/seampact/identity.go	IdentityContract.credentials	method	private	3	credentials are those of the request, false when it carries none.
+sym	go/seampact/identity.go	IdentityContract.requiredCredentials	method	private	2	requiredCredentials are those of an operation without anonymous callers.
 file	go/seampact/issue.go	
 sym	go/seampact/issue.go	Issue	struct	export	2	Issue is one rule of the contract a request breaks.
 sym	go/seampact/issue.go	Issues	struct	export	2	Issues collects what a request gets wrong, in the order it is found.

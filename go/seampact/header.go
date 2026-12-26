@@ -23,17 +23,21 @@ func decodeHeaders(declared []Parameter, header http.Header) Value {
 	return headers
 }
 
-// headerText joins the values of a header, each byte read as Latin-1, as Node reads them: the request fingerprints of
-// the two servers have to agree.
+// headerText joins the values of a header.
 func headerText(header http.Header, name string) (string, bool) {
 	values := header.Values(name)
-	joined := strings.Join(values, ", ")
 
+	return latin1Text(strings.Join(values, ", ")), len(values) > 0
+}
+
+// latin1Text reads each byte as Latin-1, as Node reads a header: the request fingerprints of the two servers have to
+// agree.
+func latin1Text(sent string) string {
 	var text strings.Builder
 
-	for position := range len(joined) {
-		text.WriteRune(rune(joined[position]))
+	for position := range len(sent) {
+		text.WriteRune(rune(sent[position]))
 	}
 
-	return text.String(), len(values) > 0
+	return text.String()
 }

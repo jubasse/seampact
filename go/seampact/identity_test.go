@@ -1,0 +1,144 @@
+package seampact
+
+import (
+	"errors"
+	"fmt"
+	"log/slog"
+	"net/http"
+	"strings"
+	"testing"
+)
+
+var staffIdentity = IdentityContract{
+	ID:              "staff",
+	PrincipalSchema: "StaffPrincipal",
+	Sources: []CredentialSource{
+		{Scheme: "session", Place: CredentialInCookie, Name: "sid"},
+		{Scheme: "token", Place: CredentialInBearer},
+		{Scheme: "apiKey", Place: CredentialInHeader, Name: "X-Api-Key"},
+	},
+	CSRFHeader: "X-Csrf-Token",
+}
+
+func assertRefusedAs(t *testing.T, err error, role RefusalRole) {
+	t.Helper()
+
+	refused, isRefused := errors.AsType[*refusedError](err)
+	if !isRefused || refused.role != role {
+		t.Errorf("got %v, want a refusal as %s", err, role)
+	}
+}
+
+func TestIdentityContract_Credentials(t *testing.T) {
+	for _, test := range []struct {
+		name   string
+		header http.Header
+		scheme string
+		want   string
+	}{
+		{"a bearer token", http.Header{"Authorization": {"bearer   t1"}}, "token", "t1"},
+		{"a header", http.Header{"X-Api-Key": {"caf\xe9"}}, "apiKey", "café"},
+		{"the first cookie of the name", http.Header{"Cookie": {"flag; SID=no", "a=b;\tsid = c=1 ; sid=2"}, "X-Csrf-Token": {"x"}}, "session", "c=1"},
+		{"a cookie beside a token needs no CSRF header", http.Header{"Cookie": {"sid=1"}, "Authorization": {"Bearer t1"}}, "session", "1"},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			credentials, err := staffIdentity.requiredCredentials(test.header)
+			if err != nil {
+				t.Fatal(err)
+			}
+
+			if value, _ := credentials.Get(test.scheme); value != test.want {
+				t.Errorf("got %q, want %q", value, test.want)
+			}
+
+			if value, isSent := credentials.Get("other"); isSent {
+				t.Errorf("got %q for a scheme the contract does not name", value)
+			}
+		})
+	}
+}
+
+func TestIdentityContract_CredentialsOfNoOne(t *testing.T) {
+	for _, header := range []http.Header{
+		{},
+		{"Authorization": {"Bearer"}},
+		{"Authorization": {"Basic dTpw"}},
+		{"Cookie": {"SID=1; sid2=1; sid"}},
+	} {
+		if _, isSent, err := staffIdentity.credentials(header); isSent || err != nil {
+			t.Errorf("%v: got %v and %v, want an anonymous caller", header, isSent, err)
+		}
+
+		_, err := staffIdentity.requiredCredentials(header)
+		assertRefusedAs(t, err, RefusalUnauthenticated)
+	}
+}
+
+func TestIdentityContract_CSRFToken(t *testing.T) {
+	for _, header := range []http.Header{{"Cookie": {"sid=1"}}, {"Cookie": {"sid=1"}, "X-Csrf-Token": {""}}} {
+		_, err := staffIdentity.requiredCredentials(header)
+		assertRefusedAs(t, err, RefusalCSRFInvalid)
+	}
+
+	header := http.Header{"Cookie": {"sid=1"}, "X-Csrf-Token": {"x1"}}
+
+	credentials, err := staffIdentity.requiredCredentials(header)
+	if token, isSent := credentials.CSRFToken(); token != "x1" || !isSent || err != nil {
+		t.Errorf("got %q, %v and %v, want the token for the hook", token, isSent, err)
+	}
+
+	reading := staffIdentity
+	reading.CSRFHeader = ""
+
+	credentials, err = reading.requiredCredentials(header)
+	if token, isSent := credentials.CSRFToken(); isSent || err != nil {
+		t.Errorf("got %q and %v on an operation that reads, want none", token, err)
+	}
+}
+
+func TestCredentials_PrintNoValue(t *testing.T) {
+	credentials, err := staffIdentity.requiredCredentials(http.Header{"Authorization": {"Bearer hunter2"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	var logged strings.Builder
+
+	slog.New(slog.NewJSONHandler(&logged, nil)).Info("request", "credentials", credentials, "in", []any{credentials})
+
+	for _, printed := range []string{fmt.Sprintf("%+v", credentials), fmt.Sprintf("%#v", &credentials), logged.String()} {
+		if strings.Contains(printed, "hunter2") {
+			t.Errorf("got %s", printed)
+		}
+	}
+}
+
+func TestIdentityContract_CheckPrincipal(t *testing.T) {
+	type principal struct {
+		ID   string `json:"id"`
+		Role any    `json:"role"`
+	}
+
+	check := func(at Cursor) {
+		object, _ := at.Object()
+		if role, isSent := object.Required("role"); isSent {
+			role.Text(OneOf("owner", "editor"))
+		}
+	}
+
+	if err := staffIdentity.CheckPrincipal(principal{ID: "u_1", Role: "owner"}, check); err != nil {
+		t.Errorf("got %v, want no error", err)
+	}
+
+	for want, wrong := range map[string]principal{
+		`breaks its schema "StaffPrincipal" at "/role" (enum)`: {ID: "u_1", Role: "hunter2"},
+		`the principal of the identity "staff" is not JSON`:    {ID: "u_1", Role: func() {}},
+	} {
+		err := staffIdentity.CheckPrincipal(wrong, check)
+		assertHookError(t, err, nil)
+
+		if !strings.Contains(err.Error(), want) || strings.Contains(err.Error(), "hunter2") {
+			t.Errorf("got %v, want %s", err, want)
+		}
+	}
+}
