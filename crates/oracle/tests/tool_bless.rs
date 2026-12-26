@@ -5,6 +5,7 @@
 
 mod support;
 
+use std::collections::BTreeMap;
 use std::fs;
 use std::num::NonZeroUsize;
 
@@ -97,7 +98,11 @@ impl ToolSubject for GeneratingSubject {
     }
 
     fn lint(&self, _: &Fixture, _: &str) -> SubjectAnswer<JsonValue> {
-        SubjectAnswer::NotPorted
+        SubjectAnswer::Ported(JsonValue::text("linted"))
+    }
+
+    fn compiled_irs(&self, _: &Fixture) -> SubjectAnswer<BTreeMap<String, String>> {
+        SubjectAnswer::Ported(BTreeMap::from([("renamed".to_owned(), "{}".to_owned())]))
     }
 
     fn diff_table(&self) -> SubjectAnswer<JsonValue> {
@@ -305,4 +310,29 @@ fn a_bless_with_a_case_not_ported_or_a_wrong_manifest_hash_has_a_problem() {
             verdict.problems
         );
     }
+}
+
+#[test]
+fn a_bless_lints_the_apis_it_compiles_and_removes_the_files_of_an_api_that_is_gone() {
+    let root = cli_repository("tool-bless-renamed-api");
+    let expected = root.join("fixtures/expected/golden/one");
+    let files = [
+        (root.join("fixtures/golden/one/workspace.yaml"), "{}\n"),
+        (expected.join("ir/gone.json"), "{}\n"),
+        (expected.join("lint/gone.json"), "[]\n"),
+    ];
+
+    for (path, text) in files {
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(path, text).unwrap();
+    }
+
+    let subject = GeneratingSubject::writing(1);
+
+    let verdict = run(&root, Tool::Lint, ExpectedFilesUse::Bless, &subject);
+
+    assert!(verdict.passed(), "{verdict}");
+    write_blessed_files(verdict.blessed).unwrap();
+    assert!(!expected.join("lint/gone.json").exists());
+    assert!(expected.join("lint/renamed.json").exists());
 }

@@ -493,7 +493,7 @@ sym	crates/oracle/src/tool_discovery.rs	walk	function	private	2
 file	crates/oracle/src/tool_job.rs	One tool case planned to run on any thread: its tool, the case it settles as and what to run.
 sym	crates/oracle/src/tool_job.rs	ToolJob	struct	pub(crate)		One case of one tool.
 sym	crates/oracle/src/tool_job.rs	ToolJob.new	method	pub(crate)		
-sym	crates/oracle/src/tool_job.rs	ToolJob.run	method	pub(crate)	2	Runs the case and compares its outputs; nothing is settled yet.
+sym	crates/oracle/src/tool_job.rs	ToolJob.run	method	pub(crate)	3	Runs the case and compares its outputs; nothing is settled yet.
 sym	crates/oracle/src/tool_job.rs	ToolWork	enum	pub(crate)		What a job runs.
 file	crates/oracle/src/tool_outputs.rs	The files of one tool case on both sides, and their mismatches in the format each file has.
 sym	crates/oracle/src/tool_outputs.rs	CaseOutcome	enum	pub(crate)		What one tool case gave.
@@ -516,6 +516,7 @@ sym	crates/oracle/src/tool_run.rs	CONVERTED_IR_FILE	constant	private		The IR of 
 sym	crates/oracle/src/tool_run.rs	DIFF_TABLE_CASE	constant	private		How the verdict and `differences.yaml` name the global diff table case, which has no path.
 sym	crates/oracle/src/tool_run.rs	DIFF_TABLE_FILE	constant	private		The expected file of the global diff table case, under `fixtures/expected/`.
 sym	crates/oracle/src/tool_run.rs	OPENAPI_OPTIONS_FILE	constant	private		The options file of a fixture or converted OpenAPI case.
+sym	crates/oracle/src/tool_run.rs	PlannedApis	struct	private		The apis of one fixture that lint and openapi run for.
 sym	crates/oracle/src/tool_run.rs	SLOWEST_FIRST	constant	private		The tools that take longest, in the order their cases should start: with fewer threads than cases, the others fill the threads left.
 sym	crates/oracle/src/tool_run.rs	ToolRun	struct	pub(crate)	2	What the cases of one tool run share: the repository, the case selection and the subject.
 sym	crates/oracle/src/tool_run.rs	ToolRun.bundle_case	method	pub(crate)		
@@ -525,16 +526,18 @@ sym	crates/oracle/src/tool_run.rs	ToolRun.diff_case	method	pub(crate)
 sym	crates/oracle/src/tool_run.rs	ToolRun.diff_table_case	method	pub(crate)		
 sym	crates/oracle/src/tool_run.rs	ToolRun.expected_api_names	method	private	2	Each api of `fixture` with an expected IR, in api name order.
 sym	crates/oracle/src/tool_run.rs	ToolRun.expected_directory	method	pub(crate)		The expected directory of the case at `path`.
-sym	crates/oracle/src/tool_run.rs	ToolRun.fixture_openapi_case	method	pub(crate)		The api of `fixture` the job names, converted from its expected IR.
+sym	crates/oracle/src/tool_run.rs	ToolRun.fixture_openapi_case	method	pub(crate)		The api of `fixture` the job names, converted from `compiled_ir`, else from its expected IR.
 sym	crates/oracle/src/tool_run.rs	ToolRun.lint_case	method	pub(crate)		
 sym	crates/oracle/src/tool_run.rs	ToolRun.merge_case	method	pub(crate)		
 sym	crates/oracle/src/tool_run.rs	ToolRun.openapi_case	method	private	3	
+sym	crates/oracle/src/tool_run.rs	ToolRun.openapi_files	method	private	2	The expected OpenAPI files of `api`.
 sym	crates/oracle/src/tool_run.rs	ToolRun.outcome	method	private	4	The outcome of an answer: not ported, an internal error, or its files compared with `expected` or blessed in their place.
 sym	crates/oracle/src/tool_run.rs	ToolRun.plan_cases	method	private	5	One job of `work` per selected case of `kind`, in case order.
 sym	crates/oracle/src/tool_run.rs	ToolRun.plan_diff_table	method	private	2	The global diff table, a job only when no glob selects cases.
 sym	crates/oracle/src/tool_run.rs	ToolRun.plan_lint	method	private	2	
 sym	crates/oracle/src/tool_run.rs	ToolRun.plan_openapi	method	private	2	
 sym	crates/oracle/src/tool_run.rs	ToolRun.plan_tool	method	private	2	The jobs of `tool`, one per selected case, in case order.
+sym	crates/oracle/src/tool_run.rs	ToolRun.planned_apis	method	private	2	The apis of `fixture` lint and openapi run for: those with an expected IR, or when blessing those this run compiles.
 sym	crates/oracle/src/tool_run.rs	ToolRun.selects	method	pub(crate)		Whether the case at `path` is selected.
 sym	crates/oracle/src/tool_run.rs	ToolSelection	struct	pub		What a tool run compares.
 sym	crates/oracle/src/tool_run.rs	YAML_EXTENSION	constant	private		The extension of an expected OpenAPI document.
@@ -605,6 +608,7 @@ sym	crates/oracle/src/tool_subject.rs	RecordedUnit.as_str	method	pub		The unit's
 sym	crates/oracle/src/tool_subject.rs	ToolSubject	interface	pub		The tools of layer 3.2 the oracle checks beside the compiler.
 sym	crates/oracle/src/tool_subject.rs	ToolSubject.bundle	method	public	11	Builds the bundle of a bundle case.
 sym	crates/oracle/src/tool_subject.rs	ToolSubject.cli	method	public	2	Runs `command`, one command of a CLI case, in `root`: a copy of the case's tree the harness owns, as the case's earlier steps left it.
+sym	crates/oracle/src/tool_subject.rs	ToolSubject.compiled_irs	method	public		The text of the IR of each api of `fixture` that compiles to one, by api name.
 sym	crates/oracle/src/tool_subject.rs	ToolSubject.diff	method	public	6	Compiles both sides of a diff case and diffs them.
 sym	crates/oracle/src/tool_subject.rs	ToolSubject.diff_table	method	public		The diff codes and table, `{ "codes", "table" }`.
 sym	crates/oracle/src/tool_subject.rs	ToolSubject.first_party_packages	method	public		Every 1.x first-party package name with the short id that stands for it, as `FIRST_PARTY_TARGETS` lists them.
