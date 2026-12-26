@@ -37,6 +37,8 @@ type Operation struct {
 	Errors []*ErrorContract
 	// Refusals are the codes of what the boundary refuses by itself.
 	Refusals []RefusalContract
+	// Idempotency is nil for an operation whose retries run again.
+	Idempotency *IdempotencyContract
 	// Responses are its successes, one per status. A 304 is derived, never listed.
 	Responses []ResponseContract
 }

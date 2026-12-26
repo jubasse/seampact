@@ -120,7 +120,6 @@ file	go/seampact/errors.go
 sym	go/seampact/errors.go	ContractError	interface	export	2	ContractError is an error the contract declares.
 sym	go/seampact/errors.go	ErrorDetail	struct	export	3	ErrorDetail is what the boundary renders of a contract error.
 sym	go/seampact/errors.go	Failure	struct	export	2	Failure says where an unexpected error happened.
-sym	go/seampact/errors.go	Violation	struct	export	2	Violation is what an app input rule refuses: its rule, answered as app.<rule>, and the JSON Pointer of the value inside the part of the r...
 file	go/seampact/exchange.go	
 sym	go/seampact/exchange.go	Exchange	struct	export	2	Exchange is one request on its way through the check order, as the generated steps of its operation read it.
 sym	go/seampact/exchange.go	Exchange.Context	method	export	3	Context is the one the framework's request holds now, so what a hook puts there reaches the next step.
@@ -134,6 +133,7 @@ sym	go/seampact/exchange.go	Exchange.RawBody	method	export	2	RawBody is what a s
 sym	go/seampact/exchange.go	Exchange.Reply	method	export	2	Reply encodes the handler's result under the contract of its status.
 sym	go/seampact/exchange.go	Exchange.RequiredBody	method	export	2	RequiredBody starts the check of the body and refuses its absence.
 sym	go/seampact/exchange.go	Exchange.RequiredCredentials	method	export	2	RequiredCredentials are those of an operation without anonymous callers.
+sym	go/seampact/exchange.go	Exchange.ThrottleKey	method	export	2	ThrottleKey is the key, of fixed size, of a throttle bucket for the values the contract keys it on.
 file	go/seampact/failure_reply.go	
 sym	go/seampact/failure_reply.go	API.RenderNotFound	method	export	2	RenderNotFound is the reply of a path the api owns and does not serve: a bare 404 when the contract has no code for it.
 sym	go/seampact/failure_reply.go	API.contractError	method	private	2	
@@ -166,11 +166,30 @@ sym	go/seampact/hook.go	Decide	function	export	2	Decide lets a caller go on when
 sym	go/seampact/hook.go	Decision	type	export	2	Decision is the answer of a hook that decides a right or a rule.
 sym	go/seampact/hook.go	ResolvedScope	struct	export	2	ResolvedScope is a scope the app resolved.
 sym	go/seampact/hook.go	ScopeValue	function	export	3	ScopeValue is the value the app attached to a scope; it is false for another type than T.
+sym	go/seampact/hook.go	appCallError	struct	private	2	appCallError is a 500 too, for what the app gives besides its hooks: a store or an input rule.
+sym	go/seampact/hook.go	appCallError.Error	method	export	2	
+sym	go/seampact/hook.go	appCallError.Unwrap	method	export	2	
 sym	go/seampact/hook.go	denial	function	private	5	
 sym	go/seampact/hook.go	hookError	struct	private	2	hookError is a 500, whatever it wraps: a hook may only deny with the codes of its requirement.
 sym	go/seampact/hook.go	hookError.Error	method	export		
 sym	go/seampact/hook.go	hookError.Unwrap	method	export		
+sym	go/seampact/hook.go	isHidden	function	private	2	isHidden is true for an error whose declared code, if it wraps one, is not the client's to read.
 sym	go/seampact/hook.go	isNil	function	private	3	isNil also finds the nil pointer an interface holds.
+file	go/seampact/idempotency.go	
+sym	go/seampact/idempotency.go	Caller	struct	export	2	Caller is the authenticated caller of a request, so the keys of two callers never meet.
+sym	go/seampact/idempotency.go	Exchange.Claim	method	export	2	Claim takes the client's key for a request whose input is valid, before the app's input rules and the handler.
+sym	go/seampact/idempotency.go	Exchange.answerBegin	method	private	2	
+sym	go/seampact/idempotency.go	Exchange.clientKey	method	private	4	clientKey fails for a contract that does not declare the header as one text: taken for a request without a key, every retry would run again.
+sym	go/seampact/idempotency.go	Exchange.newClaim	method	private	2	
+sym	go/seampact/idempotency.go	Exchange.releaseClaim	method	private	5	releaseClaim frees the key, so that a retry runs.
+sym	go/seampact/idempotency.go	Exchange.reportStoreFailure	method	private	3	
+sym	go/seampact/idempotency.go	Exchange.settleClaim	method	private	2	settleClaim ends the claim with the reply that goes out, before it does.
+sym	go/seampact/idempotency.go	IdempotencyContract	struct	export	2	IdempotencyContract is what the contract says of an operation whose retries are safe.
+sym	go/seampact/idempotency.go	IdempotencyContract.replay	method	private	3	replay marks a success only, as on every seampact server.
+sym	go/seampact/idempotency.go	isKeptForReplay	function	private	3	isKeptForReplay also keeps a success marked no-store: without it, a retry would write twice.
+sym	go/seampact/idempotency.go	runningClaim	struct	private	2	runningClaim is a key this request owns, or may own while the store records it.
+sym	go/seampact/idempotency.go	runningClaim.call	method	private	7	call runs one call of the store to its end, whatever becomes of the client.
+sym	go/seampact/idempotency.go	saysNoStore	function	private	2	
 file	go/seampact/idempotency_store.go	
 sym	go/seampact/idempotency_store.go	ClaimID	struct	export	4	ClaimID names one claim: the digest of the caller's key and a random token of the request that owns it.
 sym	go/seampact/idempotency_store.go	IdempotencyBegin	struct	export	3	IdempotencyBegin is the store's answer to a claim.
@@ -183,6 +202,14 @@ sym	go/seampact/identity.go	IdentityContract	struct	export	2	IdentityContract is
 sym	go/seampact/identity.go	IdentityContract.CheckPrincipal	method	export	2	CheckPrincipal runs the generated check of its schema on the principal a hook returned.
 sym	go/seampact/identity.go	IdentityContract.credentials	method	private	3	credentials are those of the request, false when it carries none.
 sym	go/seampact/identity.go	IdentityContract.requiredCredentials	method	private	2	requiredCredentials are those of an operation without anonymous callers.
+file	go/seampact/input_rule.go	
+sym	go/seampact/input_rule.go	ApplyRule	function	export	2	ApplyRule gives a part of a valid input to the app's rule, nil for none, and adds what it refuses to the issues.
+sym	go/seampact/input_rule.go	Exchange.ruleOnTheWire	method	private	2	
+sym	go/seampact/input_rule.go	Violation	struct	export	2	Violation is what an app's own input rule refuses in the part of the request it reads.
+sym	go/seampact/input_rule.go	loggedRule	struct	private	2	
+sym	go/seampact/input_rule.go	ruleLog	struct	private	3	ruleLog remembers what is logged, so that a request does not write a line each time.
+sym	go/seampact/input_rule.go	ruleLog.isFirst	method	private	2	
+sym	go/seampact/input_rule.go	shownRule	function	private	2	
 file	go/seampact/issue.go	
 sym	go/seampact/issue.go	Issue	struct	export	2	Issue is one rule of the contract a request breaks.
 sym	go/seampact/issue.go	Issues	struct	export	2	Issues collects what a request gets wrong, in the order it is found.
@@ -246,6 +273,7 @@ sym	go/seampact/optional.go	T.IsNull	method	export	2	IsNull reports a present nu
 sym	go/seampact/optional.go	T.IsZero	method	export	2	IsZero reports an absent member, which the omitzero tag then leaves out.
 sym	go/seampact/optional.go	T.LogValue	method	export	2	LogValue is the value as its own type logs it.
 sym	go/seampact/optional.go	T.MarshalJSONTo	method	export	2	MarshalJSONTo writes the value, or null without one.
+sym	go/seampact/optional.go	T.ValidatorValue	method	export	2	ValidatorValue is what the validator library reads in place of the member: a pointer to a copy of the value, nil when the member is absen...
 sym	go/seampact/optional.go	optionalState	type	private	2	
 file	go/seampact/parameter.go	
 sym	go/seampact/parameter.go	ListForm	type	export	2	ListForm is how a parameter writes a list.
