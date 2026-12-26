@@ -9,10 +9,12 @@ sym	xtask/src/ci.rs	crate_graph	module	private
 sym	xtask/src/ci.rs	oracle_words	module	private		
 sym	xtask/src/ci.rs	outside_reads	module	private		
 sym	xtask/src/ci.rs	plan	module	private		
+sym	xtask/src/ci.rs	runtime	module	private		
 sym	xtask/src/ci.rs	rust_tests	module	private		
 sym	xtask/src/ci.rs	selection	module	private		
 sym	xtask/src/ci.rs	selection_table	module	private		
 sym	xtask/src/ci.rs	touched_paths	module	private		
+sym	xtask/src/ci.rs	typescript	module	private		
 file	xtask/src/compiler_tasks.rs	The command lines of `gate` and `oracle`, the tasks that link the compiler.
 sym	xtask/src/compiler_tasks.rs	ALL_MISMATCHES_FLAG	constant	private		The flag that lists every failing file of a failing fixture, not the first mismatch only.
 sym	xtask/src/compiler_tasks.rs	FAIL_FAST_FLAG	constant	private		The flag that leaves out the build and test steps once a read-only step fails.

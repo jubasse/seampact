@@ -61,6 +61,8 @@ pub struct Selection {
     pub workspace_paths: Vec<String>,
     /// The touched sample app targets no app of the fast tier builds.
     pub night_targets: BTreeSet<String>,
+    /// Whether a path asked for every vitest test, which only the night run has the time for.
+    pub vitest_of_every_package_left_to_night: bool,
     pub runtimes: BTreeSet<Runtime>,
 }
 
@@ -85,6 +87,7 @@ struct Gathered {
     unknown_paths: Vec<String>,
     workspace_paths: Vec<String>,
     night_targets: BTreeSet<String>,
+    vitest_of_every_package_left_to_night: bool,
     runtimes: BTreeSet<Runtime>,
 }
 
@@ -104,6 +107,20 @@ impl Repository<'_> {
         }
 
         Ok(self.settled(gathered))
+    }
+
+    /// What a path no row matches selects, for a run with no revision to compare with.
+    pub fn everything(&self) -> anyhow::Result<Selection> {
+        let mut gathered = Gathered::default();
+
+        self.gather("", &EVERYTHING, &mut gathered)?;
+
+        let mut selection = self.settled(gathered);
+
+        // No path was touched, so none is named.
+        selection.workspace_paths.clear();
+
+        Ok(selection)
     }
 
     /// The row of `path`; `None` also for a crate the graph no longer has, as its dependents are
@@ -161,9 +178,7 @@ impl Repository<'_> {
             VitestScope::Directory(directory) => {
                 gathered.vitest.insert(directory.to_owned());
             }
-            VitestScope::Everything => gathered
-                .vitest
-                .extend(["packages".to_owned(), "scripts".to_owned()]),
+            VitestScope::NightRun => gathered.vitest_of_every_package_left_to_night = true,
         }
 
         Ok(())
@@ -239,6 +254,7 @@ impl Repository<'_> {
             unknown_paths: gathered.unknown_paths,
             workspace_paths: gathered.workspace_paths,
             night_targets: gathered.night_targets,
+            vitest_of_every_package_left_to_night: gathered.vitest_of_every_package_left_to_night,
             runtimes: gathered.runtimes,
         }
     }
@@ -374,6 +390,30 @@ mod tests {
             assert_eq!(selection.unknown_paths, [unknown]);
             assert_eq!(selection.workspace_paths, [unknown]);
         }
+    }
+
+    #[test]
+    fn a_run_with_no_base_selects_what_an_unknown_path_does() {
+        let root = workspace_root();
+        let graph = CrateGraph::read(&root).unwrap();
+        let reads = OutsideReads::scan(&root, &graph).unwrap();
+        let everything = Repository {
+            root: &root,
+            graph: &graph,
+            reads: &reads,
+        }
+        .everything()
+        .unwrap();
+        let unknown = selected(&["new-directory/file"]);
+
+        assert_eq!(
+            everything,
+            Selection {
+                unknown_paths: Vec::new(),
+                workspace_paths: Vec::new(),
+                ..unknown
+            }
+        );
     }
 
     #[test]

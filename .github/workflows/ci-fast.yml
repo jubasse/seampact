@@ -1,0 +1,311 @@
+name: CI fast
+
+# The fast tier of a feature branch: Linux, the touched parts only, one binary built once and handed to the sample
+# apps. Every step is a setup action or a `cargo xtask ci` command: `ci plan` decides what a change needs, from the
+# table of xtask/src/ci/selection_table.rs, and each job asks a developer's command for it. `ci fast` is the one
+# required check; no other job may take the name of a required check of another workflow.
+
+on:
+  pull_request:
+    branches: ["feat/**"]
+  # Only the shared branch: a push to a working branch would run everything and save 2 GB of caches of its own.
+  push:
+    branches: ["feat/rust-core"]
+
+permissions:
+  contents: read
+
+# A new push to a pull request replaces its run. A push to a branch keeps its own: it saves the caches.
+concurrency:
+  group: ci-fast-${{ github.event_name }}-${{ github.event_name == 'push' && github.sha || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: never
+  CARGO_INCREMENTAL: "0"
+  # No debug info: the test and oracle builds are minutes shorter without it.
+  CARGO_PROFILE_DEV_DEBUG: "0"
+
+# Only a push saves a Rust cache: a pull request restores the one of its base branch.
+
+jobs:
+  plan:
+    name: fast plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      crates: ${{ steps.plan.outputs.crates }}
+      oracle: ${{ steps.plan.outputs.oracle }}
+      apps: ${{ steps.plan.outputs.apps }}
+      runtimes: ${{ steps.plan.outputs.runtimes }}
+      vitest: ${{ steps.plan.outputs.vitest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Full history: the plan compares two revisions.
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Toolchain
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          shared-key: ci-fast-light
+          save-if: ${{ github.event_name == 'push' }}
+      - name: Plan
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.base_ref }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          range=$(bash .github/actions/lane-changes/change-range.sh)
+          # A new branch or a force push over a lost tip has no base: everything is selected.
+          if [ -n "$range" ]; then
+            cargo xtask-light ci plan --base "${range%%..*}"
+          else
+            cargo xtask-light ci plan --all
+          fi
+
+  # The read-only steps of the gate, then the TypeScript type check and the planned vitest directories.
+  checks:
+    name: fast checks
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        run: rustup toolchain install
+      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
+        with:
+          tool: cargo-deny@0.20.2,cargo-machete@0.9.2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          shared-key: ci-fast-checks
+          save-if: ${{ github.event_name == 'push' }}
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Rust checks
+        run: cargo xtask-light ci checks
+      - name: TypeScript checks
+        if: ${{ !cancelled() }}
+        env:
+          VITEST: ${{ needs.plan.outputs.vitest }}
+        run: cargo xtask-light ci typescript $VITEST
+
+  tests:
+    name: fast tests
+    needs: plan
+    if: needs.plan.outputs.crates != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        run: rustup toolchain install
+      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
+        with:
+          tool: cargo-nextest@0.9.151
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          shared-key: ci-fast-tests
+          save-if: ${{ github.event_name == 'push' }}
+      - name: Test the planned crates
+        env:
+          CRATES: ${{ needs.plan.outputs.crates }}
+        run: cargo xtask-light ci test $CRATES
+
+  oracle:
+    name: fast oracle
+    needs: plan
+    if: needs.plan.outputs.oracle != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        run: rustup toolchain install
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          shared-key: ci-fast-oracle
+          save-if: ${{ github.event_name == 'push' }}
+      - name: Compare the planned cases
+        env:
+          ORACLE: ${{ needs.plan.outputs.oracle }}
+        run: cargo xtask ci oracle $ORACLE
+
+  binary:
+    name: fast binary
+    needs: plan
+    if: needs.plan.outputs.apps != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          shared-key: ci-fast-binary
+          save-if: ${{ github.event_name == 'push' }}
+      - name: Build the release binary
+        run: cargo xtask-light ci binary --out "$RUNNER_TEMP/seampact"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: seampact
+          path: ${{ runner.temp }}/seampact
+          retention-days: 1
+          if-no-files-found: error
+
+  app:
+    name: fast app ${{ matrix.app }}
+    needs: [plan, binary]
+    if: needs.plan.outputs.apps != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.plan.outputs.apps) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          shared-key: ci-fast-light
+          save-if: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        if: matrix.app != 'spring'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: matrix.app != 'spring'
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Workspace packages
+        if: matrix.app != 'spring'
+        run: pnpm install --frozen-lockfile
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        if: matrix.app == 'laravel'
+        with:
+          php-version: "8.5"
+          tools: composer:2.10.2
+          coverage: none
+      - uses: ./.github/actions/composer-cache
+        if: matrix.app == 'laravel'
+        with:
+          dependency-hash: ${{ hashFiles('php/*/composer.json', 'scripts/consumers/targets/laravel/composer.json') }}
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: matrix.app == 'fastapi'
+        with:
+          python-version: "3.x"
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        if: matrix.app == 'fastapi'
+        with:
+          version: "0.13.6"
+          enable-cache: false
+
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        if: matrix.app == 'spring'
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        if: matrix.app == 'spring'
+      - uses: ./.github/actions/gradle-retry
+        if: matrix.app == 'spring'
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: seampact
+          path: ${{ runner.temp }}
+      - name: Build and check the app
+        env:
+          APP: ${{ matrix.app }}
+        run: |
+          set -euo pipefail
+          # An artifact keeps no file mode.
+          chmod +x "$RUNNER_TEMP/seampact"
+          cargo xtask-light ci app "$APP" --binary "$RUNNER_TEMP/seampact" --dir "$RUNNER_TEMP/app"
+
+  # The runtime libraries, each its own workspace.
+  runtime:
+    name: fast ${{ matrix.runtime }}
+    needs: plan
+    if: needs.plan.outputs.runtimes != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        runtime: ${{ fromJSON(needs.plan.outputs.runtimes) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        run: rustup toolchain install
+      - name: Oldest toolchains of the Rust runtime
+        if: matrix.runtime == 'rust-runtime'
+        run: rustup toolchain install 1.85.0 1.88.0 --profile minimal
+      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
+        if: matrix.runtime == 'rust-runtime'
+        with:
+          tool: cargo-nextest@0.9.151,cargo-deny@0.20.2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        if: matrix.runtime == 'rust-runtime'
+        with:
+          workspaces: rust
+          shared-key: ci-fast-rust-runtime
+          save-if: ${{ github.event_name == 'push' }}
+      - name: Check the runtime
+        env:
+          RUNTIME: ${{ matrix.runtime }}
+        run: cargo xtask-light ci runtime "$RUNTIME"
+
+  # The required check: a job may be skipped only when the plan selected nothing for it.
+  ci-fast:
+    name: ci fast
+    needs: [plan, checks, tests, oracle, binary, app, runtime]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github/actions
+          persist-credentials: false
+      - uses: ./.github/actions/lane-aggregate
+        with:
+          needs: ${{ toJSON(needs) }}
+          should-run: "true"
+          allow-skip: |
+            ${{ needs.plan.outputs.crates == '' && 'tests' || '' }}
+            ${{ needs.plan.outputs.oracle == '' && 'oracle' || '' }}
+            ${{ needs.plan.outputs.apps == '[]' && 'binary app' || '' }}
+            ${{ needs.plan.outputs.runtimes == '[]' && 'runtime' || '' }}

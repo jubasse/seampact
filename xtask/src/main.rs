@@ -29,7 +29,7 @@ use std::process::ExitCode;
 use anyhow::Context;
 use camino::Utf8PathBuf;
 
-const USAGE: &str = "usage: cargo xtask (gate [--fail-fast] | oracle [<glob>] [--half <name> | --tool <name>] [--time-limit <seconds>] [--all-mismatches] | ci (plan --base <revision> [--head <revision>] | checks [<step>..] | test [--workspace | <crate>..] | oracle [--all | --half=<name> | --tool=<name> | --fixtures=<directory>].. | binary --out <file> | app <name> --binary <file> [--dir <new>]))";
+const USAGE: &str = "usage: cargo xtask (gate [--fail-fast] | oracle [<glob>] [--half <name> | --tool <name>] [--time-limit <seconds>] [--all-mismatches] | ci (plan (--base <revision> [--head <revision>] | --all) | checks [<step>..] | test [--workspace | <crate>..] | oracle [--all | --half=<name> | --tool=<name> | --fixtures=<directory>].. | binary --out <file> | app <name> --binary <file> [--dir <new>] | typescript [<filter>..] | runtime <name>))";
 
 /// The exit code of a command line that names no known task or selects nothing.
 const EXIT_USAGE: u8 = 2;

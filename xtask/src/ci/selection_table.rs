@@ -83,8 +83,8 @@ pub enum VitestScope {
     Package,
     /// This directory, whatever file of it the path is.
     Directory(&'static str),
-    /// Every TypeScript test.
-    Everything,
+    /// Every TypeScript test: longer than the fast tier allows, so left to the night run.
+    NightRun,
 }
 
 /// One row: paths and what they select.
@@ -124,7 +124,7 @@ pub const EVERYTHING: Row = Row {
     tests: TestScope::Workspace,
     oracle: OracleScope::Everything,
     apps: ALL_APPS,
-    vitest: VitestScope::Everything,
+    vitest: VitestScope::NightRun,
     runtimes: &[Runtime::Rust, Runtime::Go],
 };
 

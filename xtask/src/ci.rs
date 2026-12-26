@@ -8,9 +8,11 @@ mod crate_graph;
 mod oracle_words;
 mod outside_reads;
 mod plan;
+mod runtime;
 mod rust_tests;
 mod selection;
 mod selection_table;
 mod touched_paths;
+mod typescript;
 
 pub use command::run;
