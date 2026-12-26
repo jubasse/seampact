@@ -97,6 +97,13 @@ sym	go/seampact/errors.go	ContractError	interface	export	2	ContractError is an e
 sym	go/seampact/errors.go	ErrorDetail	struct	export	3	ErrorDetail is what the boundary renders of a contract error.
 sym	go/seampact/errors.go	Failure	struct	export	2	Failure says where an unexpected error happened.
 sym	go/seampact/errors.go	Violation	struct	export	2	Violation is what an app input rule refuses: its rule, answered as app.<rule>, and the JSON Pointer of the value inside the part of the r...
+file	go/seampact/failure_reply.go	
+sym	go/seampact/failure_reply.go	API.RenderNotFound	method	export	2	RenderNotFound is the reply of a path the api owns and does not serve: a bare 404 when the contract has no code for it.
+sym	go/seampact/failure_reply.go	API.contractError	method	private	2	
+sym	go/seampact/failure_reply.go	API.declaredError	method	private	3	declaredError is the operation's code for an error.
+sym	go/seampact/failure_reply.go	API.failure	method	private	2	failure renders an error of a step, a hook or the handler.
+sym	go/seampact/failure_reply.go	Operation.refusalError	method	private	2	
+sym	go/seampact/failure_reply.go	failureReply	struct	private	2	failureReply is the reply of a request that fails.
 file	go/seampact/header.go	
 sym	go/seampact/header.go	decodeHeaders	function	private	2	decodeHeaders gives the declared headers by their lower-case name.
 sym	go/seampact/header.go	headerText	function	private	3	headerText joins the values of a header, each byte read as Latin-1, as Node reads them: the request fingerprints of the two servers have ...
@@ -141,6 +148,10 @@ sym	go/seampact/json_value.go	member	struct	private	3	member is one member of an
 sym	go/seampact/json_value.go	readContainer	function	private	2	
 sym	go/seampact/json_value.go	readValue	function	private	2	
 sym	go/seampact/json_value.go	textValue	function	private	2	textValue is a string.
+file	go/seampact/operation.go	
+sym	go/seampact/operation.go	API	struct	export	2	API is what the contract says of an api.
+sym	go/seampact/operation.go	Operation	struct	export	3	Operation is what the contract says of an operation.
+sym	go/seampact/operation.go	Operation.response	method	private	2	response encodes a handler's result under the contract of its status.
 file	go/seampact/optional.go	
 sym	go/seampact/optional.go	Null	function	export	2	Null is a present null.
 sym	go/seampact/optional.go	Optional	type	export	2	Optional is a member that may be absent, null or a value.
@@ -177,6 +188,14 @@ sym	go/seampact/redacted.go	redacted	struct	private	3	redacted hides from fmt an
 sym	go/seampact/redacted.go	redacted.Format	method	export	2	Format writes no value, whatever the verb.
 sym	go/seampact/redacted.go	redacted.LogValue	method	export	2	LogValue shows no value to slog.
 sym	go/seampact/redacted.go	writeText	function	private	2	
+file	go/seampact/refusal.go	
+sym	go/seampact/refusal.go	Issues.refusal	method	private	3	refusal is the error of a request that breaks its schemas.
+sym	go/seampact/refusal.go	RefusalContract	struct	export	2	RefusalContract is the code an operation answers a refusal with.
+sym	go/seampact/refusal.go	RefusalContract.data	method	private		
+sym	go/seampact/refusal.go	RefusalRole	type	export	2	RefusalRole is what the boundary refuses by itself, as the contract names it.
+sym	go/seampact/refusal.go	refusalOf	function	private	2	refusalOf is false for an error that is not a refusal of the boundary.
+sym	go/seampact/refusal.go	refusedError	struct	private	2	refusedError ends a request the boundary refuses after step 1.
+sym	go/seampact/refusal.go	refusedError.Error	method	export	2	
 file	go/seampact/reply.go	
 sym	go/seampact/reply.go	Reply	struct	export	2	Reply is what a generated result gives the boundary to encode.
 sym	go/seampact/reply.go	StoredResponse	struct	export	2	StoredResponse is an encoded reply, as an idempotency store keeps it.
