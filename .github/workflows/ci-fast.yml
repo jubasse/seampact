@@ -8,8 +8,9 @@ name: CI fast
 on:
   pull_request:
     branches: ["feat/**"]
+  # Only the shared branch: a push to a working branch would run everything and save 2 GB of caches of its own.
   push:
-    branches: ["feat/**"]
+    branches: ["feat/rust-core"]
 
 permissions:
   contents: read
