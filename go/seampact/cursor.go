@@ -204,13 +204,12 @@ func (o ObjectCursor) RefuseUnknown(known ...string) {
 
 // Optional reads a member; it is false when the member is absent.
 func (o ObjectCursor) Optional(name string) (Cursor, bool) {
-	for _, each := range o.at.value.members {
-		if each.name == name {
-			return o.at.child(name, each.value), true
-		}
+	value, isPresent := findMember(o.at.value.members, name)
+	if !isPresent {
+		return Cursor{}, false
 	}
 
-	return Cursor{}, false
+	return o.at.child(name, value), true
 }
 
 // Required reads a member and refuses its absence.
