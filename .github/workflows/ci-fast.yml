@@ -283,6 +283,18 @@ jobs:
           workspaces: rust
           shared-key: ci-fast-rust-runtime
           save-if: ${{ github.event_name == 'push' }}
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        if: matrix.runtime == 'go-runtime'
+        with:
+          go-version: "1.27.x"
+          check-latest: true
+          cache: false
+      - uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
+        if: matrix.runtime == 'go-runtime'
+        with:
+          version: v2.16.0
+          install-only: true
+          skip-cache: true
       - name: Check the runtime
         env:
           RUNTIME: ${{ matrix.runtime }}

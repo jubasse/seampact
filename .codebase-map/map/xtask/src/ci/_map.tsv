@@ -59,13 +59,17 @@ sym	xtask/src/ci/plan.rs	run_plan	function	pub		Prints what the change of `reque
 sym	xtask/src/ci/plan.rs	write_outputs	function	private	2	
 file	xtask/src/ci/runtime.rs	`ci runtime <name>`: the checks of a runtime library that is its own workspace, named as the `runtimes` output of `ci plan` names it.
 sym	xtask/src/ci/runtime.rs	GO_DIRECTORY	constant	private		
+sym	xtask/src/ci/runtime.rs	GO_STEPS	constant	private		The checks of each module of `go/`.
 sym	xtask/src/ci/runtime.rs	RUST_DIRECTORY	constant	private		
 sym	xtask/src/ci/runtime.rs	RUST_STEPS	constant	private		The checks of `rust/`.
-sym	xtask/src/ci/runtime.rs	RuntimeStep	struct	private		One cargo command run in the directory of the Rust runtime.
-sym	xtask/src/ci/runtime.rs	refuse_unchecked_go	function	private	2	The Go modules have no check here yet: that passes only while there is nothing to check.
+sym	xtask/src/ci/runtime.rs	RuntimeStep	struct	private		One command run in the directory of a runtime library.
+sym	xtask/src/ci/runtime.rs	RuntimeStep.command_line	method	private		
+sym	xtask/src/ci/runtime.rs	cargo	function	private		
+sym	xtask/src/ci/runtime.rs	go_modules	function	private	2	The Go modules, each a directory of its own, so a new one is checked as soon as it exists.
+sym	xtask/src/ci/runtime.rs	program_step	function	private	2	
 sym	xtask/src/ci/runtime.rs	run_runtime	function	pub		Runs the checks of the runtime `words` names.
-sym	xtask/src/ci/runtime.rs	run_rust_steps	function	private	2	Runs every step, so one run reports every failure.
-sym	xtask/src/ci/runtime.rs	step	function	private		
+sym	xtask/src/ci/runtime.rs	run_step	function	private	2	
+sym	xtask/src/ci/runtime.rs	run_steps	function	private	3	Runs every step in every directory, so one run reports every failure.
 file	xtask/src/ci/rust_tests.rs	`ci test`: the test step of the gate on the selected crates, its output streamed.
 sym	xtask/src/ci/rust_tests.rs	CI_FLAGS	constant	private		What CI asks of nextest beyond the gate: the committed lock file, a selection that holds tests, and every failure in one run.
 sym	xtask/src/ci/rust_tests.rs	nextest_arguments	function	private	2	The arguments of the gate's test step, its workspace scope replaced by the one of `words`.
